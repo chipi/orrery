@@ -75,6 +75,16 @@ cylinder with fins). The launch stack's ship (F5) could serve as the cruise mode
   coast rode the CSM as a fairing payload: a stowed stand-in on top, the CSM hidden). Luna 17/21
   fly Lunokhod on its E-8 stage, ramps and lid stowed. `STOWED` and `lunokhodOnStage` moved to
   `lander-stacks.ts`, shared by the descent and the cruise.
+- Group D: Starship demo and Mars crew cruise as the launch stack's ship (`starshipShip`, a
+  neutral rim as the showcase craft get).
+- Group C: Viking 1/2, Mars 2/3 and Tianwen-1 fly their showcase orbiters, which already carry
+  the lander. The other twelve fly new cruise stacks (`showcase/cruise-stacks.ts`, sizes and
+  sources in `2026-11-27-w5-cruise-sourced.md`): Curiosity and Perseverance (MSL), Spirit and
+  Opportunity (MER), Pathfinder, Phoenix, InSight, Schiaparelli on top of the TGO, Chang'e 5/6
+  (orbiter, returner, lander, ascender), Chandrayaan-3 (Vikram on the propulsion module) and
+  Luna 9 (Ye-6). Every group C model is 5 to 35 meshes merged. Open: Chang'e 5/6 and
+  Chandrayaan-3 geometry is unsourced (estimates), and Starship Flight 5 still draws no cruise
+  craft (the launch scenes draw it).
 
 ## Proposed order
 

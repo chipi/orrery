@@ -40,8 +40,8 @@ describe('fly-craft', () => {
   }, 60_000);
 
   it('missions without a showcase craft resolve false', async () => {
-    expect(await preloadFlyCraft('curiosity')).toBe(false);
-    expect(flyCraft('curiosity')).toBeNull();
+    expect(await preloadFlyCraft('starship-demo')).toBe(false);
+    expect(flyCraft('starship-demo')).toBeNull();
   });
 });
 
@@ -152,5 +152,35 @@ describe('fly-craft: the W5 cruise craft', () => {
     expect(await preloadFlyCraft('change4')).toBe(true);
     expect(flyCraft('change4')!.getObjectByName('ramps')!.visible).toBe(false);
     expect(flyCraftSource('artemis2')).toEqual(['capsules-commercial', 'orion']);
+  });
+});
+
+describe('fly-craft: the W5 group C cruise stacks (docs/wip/2026-11-27-w5-cruise-sourced.md)', () => {
+  const size = (id: string) =>
+    new THREE.Box3().setFromObject(flyCraft(id)!).getSize(new THREE.Vector3());
+
+  it('draws each stack at its published size', async () => {
+    for (const id of ['curiosity', 'spirit', 'phoenix', 'insight', 'luna9'])
+      expect(await preloadFlyCraft(id), id).toBe(true);
+    // MSL press kit: 4.5 m aeroshell, 3.0 m stack.
+    expect(size('curiosity').x).toBeCloseTo(4.5, 1);
+    expect(size('curiosity').y).toBeCloseTo(3.0, 1);
+    // MER press kit: 2.65 m by 1.6 m.
+    expect(size('spirit').x).toBeCloseTo(2.65, 1);
+    expect(size('spirit').y).toBeCloseTo(1.6, 1);
+    // Phoenix press kit: 1.74 m tall, arrays spanning 3.6 m; InSight's span 3.4 m.
+    expect(size('phoenix').y).toBeCloseTo(1.74, 1);
+    expect(size('phoenix').x).toBeCloseTo(3.6, 1);
+    expect(size('insight').x).toBeCloseTo(3.4, 1);
+    // Luna 9: 2.7 m long.
+    expect(size('luna9').y).toBeCloseTo(2.7, 1);
+  });
+
+  it('flies Schiaparelli on top of the TGO and Vikram on its propulsion module', async () => {
+    expect(await preloadFlyCraft('schiaparelli')).toBe(true);
+    expect(await preloadFlyCraft('chandrayaan3')).toBe(true);
+    // TGO 3.2 m + the 1.8 m EDM above it.
+    expect(size('schiaparelli').y).toBeGreaterThan(4.8);
+    expect(size('chandrayaan3').y).toBeGreaterThan(2.5);
   });
 });

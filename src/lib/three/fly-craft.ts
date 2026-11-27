@@ -86,6 +86,12 @@ const FLY_CRAFT: Record<string, readonly [string, string]> = {
   ),
   luna17: ['lunar-landers-east', 'lunokhodOnStage'],
   luna21: ['lunar-landers-east', 'lunokhodOnStage'],
+  // The Mars orbiters that carried their landers, drawn with them (showcase/mars-orbiters.ts).
+  viking1: ['mars-orbiters', 'viking1-orbiter'],
+  viking2: ['mars-orbiters', 'viking1-orbiter'],
+  mars2: ['mars-orbiters', 'mars2-orbiter'],
+  mars3: ['mars-orbiters', 'mars3-orbiter'],
+  tianwen1: ['mars-orbiters', 'tianwen-1'],
   beresheet: ['lunar-landers-west', 'beresheet'],
   'blue-moon-mk1': ['lunar-landers-west', 'blue-moon-mk1'],
   slim: ['lunar-landers-west', 'slim'],

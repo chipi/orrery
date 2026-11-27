@@ -9,9 +9,9 @@
  */
 import { parseGet } from './return-profile';
 
-/** Where a hold point sits from the target port: below the station (on the R-bar), or out along
- *  the port's own axis. */
-export type HoldFrom = 'below' | 'axis';
+/** Where a hold point sits from the target port: below the station (on the R-bar), out along
+ *  the port's own axis, or behind the station on the same axis (its range from the far end). */
+export type HoldFrom = 'below' | 'axis' | 'behind';
 
 export interface DockingHold {
   /** 'wp0', 'wp1', 'wp2' (Dragon), 'parking' (Shenzhou): also the beat's label key. */
@@ -25,6 +25,9 @@ export interface DockingHold {
   /** The craft passes ahead of the station and turns round before it reaches this point
    *  (Shenzhou 12 to Tianhe's forward port). */
   uTurn?: boolean;
+  /** The craft flies round the station by hand to reach this point (Soyuz T-15 at Mir, from
+   *  behind the station to its forward port). */
+  flyAround?: boolean;
   /** When it arrives: a sourced MET, or minutes before the capture (an estimate). One of the two. */
   met?: string;
   minBeforeCapture?: number;
@@ -36,6 +39,7 @@ export interface DockingHold {
 export const TARGET_PORTS = {
   iss: ['harmony-forward', 'zvezda-aft'],
   tiangong: ['tianhe-forward'],
+  mir: ['mir-forward'],
 } as const;
 export type DockingTarget = keyof typeof TARGET_PORTS;
 
@@ -129,8 +133,10 @@ export function isValidDockingProfile(d: unknown): d is DockingProfileRaw {
   let prev = Infinity;
   for (const h of p.holds as Record<string, unknown>[]) {
     if (typeof h?.id !== 'string' || !isPos(h.rangeM) || (h.rangeM as number) >= prev) return false;
-    if (h.from !== 'below' && h.from !== 'axis') return false;
-    for (const k of ['hold', 'goNoGo', 'uTurn'])
+    // a fly-around ends on the port's axis; a U-turn and a fly-around do not mix
+    if (h.flyAround && (h.from !== 'axis' || h.uTurn)) return false;
+    if (h.from !== 'below' && h.from !== 'axis' && h.from !== 'behind') return false;
+    for (const k of ['hold', 'goNoGo', 'uTurn', 'flyAround'])
       if (h[k] !== undefined && typeof h[k] !== 'boolean') return false;
     // the arrival: one of a sourced MET or an estimate before the capture, after the burn
     const at =

@@ -20,6 +20,7 @@ import {
   dockingYaw,
 } from './fly-docking-scene';
 import { buildTianhe2021 } from './tiangong-docking-end';
+import { buildMirCore1986 } from './mir-core-1986';
 import { SHOWCASE as FREIGHTERS } from './showcase/station-freighters';
 import { SHOWCASE as CLASSIC } from './showcase/capsules-classic';
 import { buildIssProxyStation, buildIssVisitor } from '$lib/iss-proxy-model';
@@ -430,6 +431,102 @@ describe('Soyuz TM-31 to Zvezda aft (W9 step 3)', () => {
   ]) {
     it(`at ${w}x${h}: the craft is in frame, and the port once it is near`, () => {
       const eases = dockingSteps(tp).map((s) => s.t0);
+      for (let t = 0; t <= d.end; t += 0.5) {
+        const pose = d.update(t, w / h);
+        d.scene.updateMatrixWorld(true);
+        d.camera.updateMatrixWorld(true);
+        if (eases.some((s0) => t >= s0 && t < s0 + 1.8)) continue;
+        const c = new THREE.Box3().setFromObject(d.parts.chaser).getCenter(new THREE.Vector3());
+        const subjects = [c];
+        if (pose.rangeM < 60) subjects.push(port());
+        for (const s of subjects) {
+          const ndc = s.clone().project(d.camera);
+          expect(Math.abs(ndc.x), `t=${t} ${pose.beat} x`).toBeLessThan(0.9);
+          expect(Math.abs(ndc.y), `t=${t} ${pose.beat} y`).toBeLessThan(0.9);
+          expect(ndc.z, `t=${t} in front`).toBeLessThan(1);
+        }
+      }
+    });
+  }
+});
+
+describe('Soyuz T-15 to Mir (W9 step 4)', () => {
+  const mraw = json('static/data/docking-profiles/soyuz-t-15.json') as DockingProfileRaw;
+  const mp: DockingProfile = expandDockingProfile(mraw);
+  const mstep = (id: string) => dockingSteps(mp).find((s) => s.id === id)!;
+  const d = createFlyDocking(mp, {
+    station: buildMirCore1986(),
+    chaser: CLASSIC['soyuz-t'].build(),
+  });
+  const ring = () => {
+    d.scene.updateMatrixWorld(true);
+    return d.parts.chaser.getObjectByName('docking-port')!.getWorldPosition(new THREE.Vector3());
+  };
+  const port = () => d.parts.port.getWorldPosition(new THREE.Vector3());
+  const nose = () => {
+    const c = new THREE.Box3().setFromObject(d.parts.chaser).getCenter(new THREE.Vector3());
+    return ring().sub(c).normalize();
+  };
+
+  it('validates; the docking is 13:38:42 UTC on 15 March 1986', () => {
+    expect(isValidDockingProfile(mraw)).toBe(true);
+    const l = Date.parse(mraw.launchZeroUtc);
+    expect(mp.captureS).toBeCloseTo((Date.parse('1986-03-15T13:38:42Z') - l) / 1000, 1);
+    expect(dockingBeatsFor(mp).map((b) => b.id)).toEqual([
+      'establish',
+      'iglaOff',
+      'flyaround',
+      'final',
+      'capture',
+      'hardDock',
+    ]);
+    // a fly-around must end on the port's axis
+    const [a, b] = mraw.holds;
+    expect(isValidDockingProfile({ ...mraw, holds: [a, { ...b, from: 'below' }] })).toBe(false);
+  });
+
+  it('Igla brings it 200 m behind the core, nose forward; it flies round, nose in, to the front', () => {
+    const aft = port().x - 13.13;
+    d.update(mstep('to:iglaOff').t1, 16 / 9);
+    expect(aft - ring().x).toBeGreaterThan(190);
+    expect(Math.abs(ring().y - port().y)).toBeLessThan(1);
+    expect(nose().x).toBeGreaterThan(0.9);
+    // half way round: beside the station, nose toward it
+    const fly = mstep('to:flyaround');
+    d.update((fly.t0 + fly.t1) / 2, 16 / 9);
+    const c = new THREE.Box3().setFromObject(d.parts.station).getCenter(new THREE.Vector3());
+    const toStation = c.clone().sub(ring()).normalize();
+    expect(nose().dot(toStation)).toBeGreaterThan(0.9);
+    expect(ring().distanceTo(c)).toBeGreaterThan(100);
+    d.update(fly.t1, 16 / 9);
+    expect(ring().x - port().x).toBeCloseTo(60, 0);
+    expect(nose().x).toBeLessThan(-0.9);
+  });
+
+  it('the probe meets the drogue at contact and the frames close', () => {
+    d.update(mstep('capture').t0, 16 / 9);
+    expect(ring().distanceTo(port())).toBeLessThan(0.02);
+    d.update(dockingEnd(mp), 16 / 9);
+    expect(port().x - ring().x).toBeCloseTo(0.3, 2);
+  });
+
+  it('the craft stays clear of the station until it touches the port', () => {
+    const station = new THREE.Box3().setFromObject(d.parts.station);
+    for (let t = 0; t < mstep('capture').t0; t += 0.25) {
+      d.update(t, 16 / 9);
+      d.scene.updateMatrixWorld(true);
+      const body = new THREE.Box3().setFromObject(d.parts.chaser);
+      if (t < mstep('final').t0) expect(body.intersectsBox(station), `t=${t}`).toBe(false);
+      else expect(body.min.x, `t=${t}`).toBeGreaterThan(port().x - 0.35);
+    }
+  });
+
+  for (const [w, h] of [
+    [1280, 800],
+    [390, 844],
+  ]) {
+    it(`at ${w}x${h}: the craft is in frame, and the port once it is near`, () => {
+      const eases = dockingSteps(mp).map((s) => s.t0);
       for (let t = 0; t <= d.end; t += 0.5) {
         const pose = d.update(t, w / h);
         d.scene.updateMatrixWorld(true);

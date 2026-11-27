@@ -782,6 +782,8 @@
   "fly_docking_beat_uturn": "Passing ahead of the station and turning round",
   "fly_docking_beat_parking": "Parking point · {m} m out, holding",
   "fly_docking_beat_hover": "Hovering · {m} m from the port",
+  "fly_docking_beat_igla_off": "Igla brings it to {m} m behind the station, then is switched off",
+  "fly_docking_beat_flyaround": "Flown round the station by hand to the forward port",
   "fly_winged_title": "Return to a runway",
   "fly_winged_beat_deorbit": "Deorbit burn · OMS engines",
   "fly_winged_beat_coast": "Coast down to the atmosphere",

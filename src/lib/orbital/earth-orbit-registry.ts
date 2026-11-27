@@ -297,6 +297,19 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     revolutions: 18,
     coastDurationS: 96000,
   },
+  // Soyuz T-15 (Kizim and Solovyov, 1986): launch 13 Mar 12:33:08.879 UTC to landing 16 Jul
+  // 12:34:05 UTC (Spacefacts). Mir's 332 x 339 km at 51.6 deg at the first docking (Orbital Focus;
+  // NASA RP-1357); the flight to Salyut 7 and back is not drawn apart. Revolutions derived: the
+  // coast over the Kepler period at 335.5 km (5,475 s).
+  'soyuz-t-15': {
+    missionId: 'soyuz-t-15',
+    capsuleId: 'soyuz',
+    apogeeKm: 339,
+    perigeeKm: 332,
+    inclinationDeg: 51.6,
+    revolutions: 1973,
+    coastDurationS: 10800056,
+  },
   // Soyuz TM-31 (Expedition 1's ride, 2000): launch 31 Oct 07:52:47.241 UTC to the Soyuz's own
   // landing on 6 May 2001 05:41:28 UTC (Spacefacts; it brought the TM-32 visitors home, the
   // Expedition 1 crew came back on STS-102). The station's 379 x 388 km at 51.6 deg at the docking

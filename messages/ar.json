@@ -1281,6 +1281,8 @@
   "fly_docking_beat_uturn": "التجاوز إلى أمام المحطة والاستدارة",
   "fly_docking_beat_parking": "نقطة التوقف · على بُعد {m} م، في الانتظار",
   "fly_docking_beat_hover": "تحويم · على بُعد {m} م من المنفذ",
+  "fly_docking_beat_igla_off": "يقوده نظام إيغلا إلى {m} م خلف المحطة ثم يُطفأ",
+  "fly_docking_beat_flyaround": "الدوران حول المحطة يدويًا إلى المنفذ الأمامي",
   "fly_winged_title": "العودة إلى مدرج",
   "fly_winged_beat_deorbit": "إشعال الخروج من المدار · محركات OMS",
   "fly_winged_beat_coast": "هبوط حر حتى الغلاف الجوي",

@@ -32,6 +32,7 @@
     "diameter_m": 2.95
   },
   "linked_missions": [
+    "soyuz-t-15",
     "soyuz-tm-31"
   ]
 }

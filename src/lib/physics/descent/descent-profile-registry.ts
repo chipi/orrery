@@ -739,6 +739,7 @@ export const DESCENT_MISSION_IDS = new Set<string>([
   'shenzhou-1',
   'shenzhou-12', // after the first crew's 92 days on Tiangong (W9)
   'soyuz-tm-31', // Expedition 1's Soyuz, home with the TM-32 visitors (W9)
+  'soyuz-t-15', // home from Mir after the flight to Salyut 7 and back (W9)
 ]);
 
 /** True when a mission plays a descent act (has a hand-authored profile). */

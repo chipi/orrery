@@ -1281,6 +1281,8 @@
   "fly_docking_beat_uturn": "Langs naar de voorkant van het station en keren",
   "fly_docking_beat_parking": "Parkeerpunt · {m} m uit, wachten",
   "fly_docking_beat_hover": "Stilhangen · {m} m van de poort",
+  "fly_docking_beat_igla_off": "Igla brengt het tot {m} m achter het station en wordt dan uitgeschakeld",
+  "fly_docking_beat_flyaround": "Met de hand om het station heen naar de voorste poort",
   "fly_winged_title": "Terugkeer naar een landingsbaan",
   "fly_winged_beat_deorbit": "Deorbit-ontsteking · OMS-motoren",
   "fly_winged_beat_coast": "Vrije daling tot de dampkring",

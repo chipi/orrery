@@ -1281,6 +1281,8 @@
   "fly_docking_beat_uturn": "Passaggio davanti alla stazione e inversione",
   "fly_docking_beat_parking": "Punto di sosta · a {m} m, in attesa",
   "fly_docking_beat_hover": "Stazionamento · a {m} m dal portello",
+  "fly_docking_beat_igla_off": "Igla lo porta a {m} m dietro la stazione, poi viene spento",
+  "fly_docking_beat_flyaround": "Giro manuale intorno alla stazione fino al portello anteriore",
   "fly_winged_title": "Rientro su una pista",
   "fly_winged_beat_deorbit": "Accensione di deorbitazione · motori OMS",
   "fly_winged_beat_coast": "Discesa libera fino all’atmosfera",

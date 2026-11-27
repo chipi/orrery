@@ -82,6 +82,8 @@
     uturn: m.fly_docking_beat_uturn,
     parking: () => m.fly_docking_beat_parking({ m: holdM('parking') }),
     hover: () => m.fly_docking_beat_hover({ m: holdM('hover') }),
+    iglaOff: () => m.fly_docking_beat_igla_off({ m: holdM('iglaOff') }),
+    flyaround: m.fly_docking_beat_flyaround,
   };
   const rmsLabel: Record<RmsBeat, () => string> = {
     establish: m.fly_deploy_rms_establish,
@@ -147,33 +149,41 @@
     // The models load on demand: /fly's first load stays free of them.
     if (isDockingProfile(p)) {
       const models =
-        p.target === 'tiangong'
+        p.target === 'mir'
           ? Promise.all([
-              import('$lib/three/tiangong-docking-end'),
-              import('$lib/three/showcase/station-freighters'),
-            ]).then(([tg, fr]) => ({
-              models: {
-                station: tg.buildTianhe2021(),
-                chaser: fr.SHOWCASE[p.chaser].build(),
-                visitor: (id: string) => fr.SHOWCASE[id]?.build(),
-              },
+              import('$lib/three/mir-core-1986'),
+              import('$lib/three/showcase/capsules-classic'),
+            ]).then(([mir, caps]) => ({
+              models: { station: mir.buildMirCore1986(), chaser: caps.SHOWCASE[p.chaser].build() },
               epochs: undefined,
             }))
-          : Promise.all([
-              import('$lib/iss-proxy-model'),
-              // the Soyuz is a classic capsule, Crew Dragon a commercial one
-              p.chaser.startsWith('soyuz')
-                ? import('$lib/three/showcase/capsules-classic')
-                : import('$lib/three/showcase/capsules-commercial'),
-              import('$lib/ar/ar-assembly').then((a) => a.loadStationEpochs('iss')),
-            ]).then(([iss, caps, epochs]) => ({
-              models: {
-                station: iss.buildIssProxyStation(),
-                chaser: caps.SHOWCASE[p.chaser].build(),
-                visitor: (id: string) => iss.buildIssVisitor(id as 'soyuz_ms' | 'progress_ms'),
-              },
-              epochs,
-            }));
+          : p.target === 'tiangong'
+            ? Promise.all([
+                import('$lib/three/tiangong-docking-end'),
+                import('$lib/three/showcase/station-freighters'),
+              ]).then(([tg, fr]) => ({
+                models: {
+                  station: tg.buildTianhe2021(),
+                  chaser: fr.SHOWCASE[p.chaser].build(),
+                  visitor: (id: string) => fr.SHOWCASE[id]?.build(),
+                },
+                epochs: undefined,
+              }))
+            : Promise.all([
+                import('$lib/iss-proxy-model'),
+                // the Soyuz is a classic capsule, Crew Dragon a commercial one
+                p.chaser.startsWith('soyuz')
+                  ? import('$lib/three/showcase/capsules-classic')
+                  : import('$lib/three/showcase/capsules-commercial'),
+                import('$lib/ar/ar-assembly').then((a) => a.loadStationEpochs('iss')),
+              ]).then(([iss, caps, epochs]) => ({
+                models: {
+                  station: iss.buildIssProxyStation(),
+                  chaser: caps.SHOWCASE[p.chaser].build(),
+                  visitor: (id: string) => iss.buildIssVisitor(id as 'soyuz_ms' | 'progress_ms'),
+                },
+                epochs,
+              }));
       void Promise.all([models, import('$lib/three/fly-docking-scene')]).then(
         ([{ models: mdl, epochs }, dock]) => {
           if (unmounted) return;

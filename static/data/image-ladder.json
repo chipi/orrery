@@ -21544,5 +21544,25 @@
   ],
   "/images/missions/thumbnails/card/soyuz-tm-31": [
     420
+  ],
+  "/images/missions/soyuz-t-15/01": [
+    320,
+    640,
+    801
+  ],
+  "/images/missions/soyuz-t-15/02": [
+    320,
+    1280,
+    2048
+  ],
+  "/images/missions/soyuz-t-15/03": [
+    320,
+    872
+  ],
+  "/images/missions/thumbnails/soyuz-t-15": [
+    736
+  ],
+  "/images/missions/thumbnails/card/soyuz-t-15": [
+    420
   ]
 }

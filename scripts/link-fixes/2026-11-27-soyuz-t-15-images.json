@@ -1,0 +1,74 @@
+{
+  "missions/soyuz-t-15/01": {
+    "source": "commons",
+    "id": "Salyut-7kosmos1686mayakT-15.jpg",
+    "focal": [0.5, 0.5],
+    "category": "diagram",
+    "subject": "A line drawing of Salyut 7 with Cosmos 1686 and a Soyuz T-15 ship at its far end, the Mayak truss extended, dated 31 May 1986.",
+    "alt": {
+      "en-US": "A black-and-white line drawing of the Salyut 7 station with Cosmos 1686 at one end and a Soyuz T-15 ship at the other, four large solar panels spread open and a long lattice truss hanging down from the middle, with the captions \"Salyut-7 station\", \"31 мая 1986\" and \"The Lighthouse\"",
+      "ar": "رسم خطي بالأبيض والأسود لمحطة Salyut 7 وفي أحد طرفيها Cosmos 1686 وفي الطرف الآخر سفينة Soyuz T-15، وأربعة ألواح شمسية كبيرة مفتوحة وعارضة شبكية طويلة تتدلى من الوسط، مع التعليقات \"Salyut-7 station\" و\"31 мая 1986\" و\"The Lighthouse\"",
+      "de": "Eine Schwarz-Weiß-Strichzeichnung der Station Salyut 7 mit Cosmos 1686 an einem Ende und einem Raumschiff Soyuz T-15 am anderen, vier große aufgespannte Solarflächen und ein langer Gitterträger, der in der Mitte nach unten hängt, dazu die Beschriftungen \"Salyut-7 station\", \"31 мая 1986\" und \"The Lighthouse\"",
+      "es": "Un dibujo lineal en blanco y negro de la estación Salyut 7 con Cosmos 1686 en un extremo y una nave Soyuz T-15 en el otro, cuatro grandes paneles solares desplegados y una larga estructura reticulada que cuelga del centro, con los rótulos \"Salyut-7 station\", \"31 мая 1986\" y \"The Lighthouse\"",
+      "fr": "Un dessin au trait noir et blanc de la station Salyut 7 avec Cosmos 1686 à une extrémité et un vaisseau Soyuz T-15 à l'autre, quatre grands panneaux solaires déployés et une longue poutre en treillis qui pend du milieu, avec les légendes \"Salyut-7 station\", \"31 мая 1986\" et \"The Lighthouse\"",
+      "hi": "Salyut 7 स्टेशन का श्वेत-श्याम रेखाचित्र, जिसके एक सिरे पर Cosmos 1686 और दूसरे सिरे पर Soyuz T-15 यान है; चार बड़े सौर पैनल खुले हैं और बीच से एक लंबी जालीदार बीम नीचे लटक रही है; कैप्शन \"Salyut-7 station\", \"31 мая 1986\" और \"The Lighthouse\" हैं",
+      "it": "Un disegno al tratto in bianco e nero della stazione Salyut 7 con Cosmos 1686 a un'estremità e una nave Soyuz T-15 all'altra, quattro grandi pannelli solari aperti e un lungo traliccio che pende dal centro, con le didascalie \"Salyut-7 station\", \"31 мая 1986\" e \"The Lighthouse\"",
+      "ja": "Salyut 7ステーションの白黒の線画。一方の端にCosmos 1686、もう一方の端にSoyuz T-15宇宙船が付き、四枚の大きな太陽電池パネルが広がり、中央から長いトラスが下に垂れている。\"Salyut-7 station\"、\"31 мая 1986\"、\"The Lighthouse\"の文字が添えられている",
+      "ko": "Salyut 7 정거장의 흑백 선화. 한쪽 끝에는 Cosmos 1686이, 반대쪽 끝에는 Soyuz T-15 우주선이 붙어 있고, 큰 태양전지판 네 장이 펼쳐져 있으며 가운데에서 긴 격자 트러스가 아래로 늘어져 있다. \"Salyut-7 station\", \"31 мая 1986\", \"The Lighthouse\"라는 글귀가 달려 있다",
+      "nl": "Een zwart-wit lijntekening van het station Salyut 7 met Cosmos 1686 aan het ene uiteinde en een Soyuz T-15-ruimteschip aan het andere, vier grote uitgeklapte zonnepanelen en een lange vakwerkbalk die in het midden naar beneden hangt, met de bijschriften \"Salyut-7 station\", \"31 мая 1986\" en \"The Lighthouse\"",
+      "pt-BR": "Um desenho em traços preto e branco da estação Salyut 7 com Cosmos 1686 em uma ponta e uma nave Soyuz T-15 na outra, quatro grandes painéis solares abertos e uma longa treliça pendendo do meio, com as legendas \"Salyut-7 station\", \"31 мая 1986\" e \"The Lighthouse\"",
+      "ru": "Чёрно-белый контурный рисунок станции «Салют-7»: на одном конце «Космос-1686», на другом корабль «Союз Т-15», четыре больших раскрытых солнечных панели и длинная ферма, свисающая из середины; подписи «Salyut-7 station», «31 мая 1986» и «The Lighthouse»",
+      "sr-Cyrl": "Црно-бели линијски цртеж станице Salyut 7 са Cosmos 1686 на једном крају и бродом Soyuz T-15 на другом, четири велика раширена соларна панела и дуга решеткаста греда која виси из средине, са натписима „Salyut-7 station“, „31 мая 1986“ и „The Lighthouse“",
+      "zh-CN": "礼炮7号空间站的黑白线描图：一端连着Cosmos 1686，另一端连着Soyuz T-15飞船，四块大太阳能板展开，中部垂下一根长长的桁架，图上标有“Salyut-7 station”“31 мая 1986”和“The Lighthouse”字样"
+    },
+    "agency": "NASA"
+  },
+  "missions/soyuz-t-15/02": {
+    "source": "commons",
+    "id": "Mir-78.png",
+    "focal": [0.5, 0.5],
+    "category": "diagram",
+    "subject": "A NASA line drawing of Salyut 7 joined to Cosmos 1686, from Mir Hardware Heritage (NASA RP-1357).",
+    "alt": {
+      "en-US": "A black-and-white line drawing of the Salyut 7 station joined to Cosmos 1686, seen from above and to one side: the conical end of Cosmos 1686 with its small capsule at the lower left, four large solar panels spread open and the cylindrical Salyut 7 body at the upper right, no captions",
+      "ar": "رسم خطي بالأبيض والأسود لمحطة Salyut 7 متصلة بـ Cosmos 1686 من منظور علوي جانبي: الطرف المخروطي لـ Cosmos 1686 مع كبسولته الصغيرة في الأسفل على اليسار، وأربعة ألواح شمسية كبيرة مفتوحة، وجسم Salyut 7 الأسطواني في الأعلى على اليمين، بلا تعليقات",
+      "de": "Eine Schwarz-Weiß-Strichzeichnung der mit Cosmos 1686 verbundenen Station Salyut 7, von schräg oben gesehen: unten links das kegelförmige Ende von Cosmos 1686 mit seiner kleinen Kapsel, vier große aufgespannte Solarflächen und oben rechts der zylindrische Körper von Salyut 7, ohne Beschriftung",
+      "es": "Un dibujo lineal en blanco y negro de la estación Salyut 7 unida a Cosmos 1686, visto desde arriba y de lado: el extremo cónico de Cosmos 1686 con su pequeña cápsula abajo a la izquierda, cuatro grandes paneles solares desplegados y el cuerpo cilíndrico de Salyut 7 arriba a la derecha, sin rótulos",
+      "fr": "Un dessin au trait noir et blanc de la station Salyut 7 reliée à Cosmos 1686, vu de dessus et de côté : l'extrémité conique de Cosmos 1686 avec sa petite capsule en bas à gauche, quatre grands panneaux solaires déployés et le corps cylindrique de Salyut 7 en haut à droite, sans légende",
+      "hi": "Cosmos 1686 से जुड़े Salyut 7 स्टेशन का श्वेत-श्याम रेखाचित्र, ऊपर और एक तरफ़ से देखा हुआ: नीचे बाईं ओर Cosmos 1686 का शंक्वाकार सिरा अपने छोटे कैप्सूल के साथ, चार बड़े सौर पैनल खुले हुए, और ऊपर दाईं ओर Salyut 7 का बेलनाकार ढाँचा; कोई कैप्शन नहीं है",
+      "it": "Un disegno al tratto in bianco e nero della stazione Salyut 7 unita a Cosmos 1686, visto dall'alto e di lato: l'estremità conica di Cosmos 1686 con la sua piccola capsula in basso a sinistra, quattro grandi pannelli solari aperti e il corpo cilindrico di Salyut 7 in alto a destra, senza didascalie",
+      "ja": "Cosmos 1686と結合したSalyut 7ステーションを斜め上から見た白黒の線画。左下にCosmos 1686の円錐形の端と小さなカプセル、四枚の大きな太陽電池パネルが広がり、右上にSalyut 7の円筒形の本体がある。文字は入っていない",
+      "ko": "Cosmos 1686과 결합한 Salyut 7 정거장을 위쪽 비스듬히 본 흑백 선화. 왼쪽 아래에는 작은 캡슐이 달린 Cosmos 1686의 원뿔형 끝부분이, 큰 태양전지판 네 장이 펼쳐져 있고, 오른쪽 위에는 Salyut 7의 원통형 본체가 있다. 글자는 없다",
+      "nl": "Een zwart-wit lijntekening van het met Cosmos 1686 verbonden station Salyut 7, van boven en opzij gezien: linksonder het kegelvormige uiteinde van Cosmos 1686 met zijn kleine capsule, vier grote uitgeklapte zonnepanelen en rechtsboven het cilindrische lichaam van Salyut 7, zonder bijschriften",
+      "pt-BR": "Um desenho em traços preto e branco da estação Salyut 7 unida a Cosmos 1686, visto de cima e de lado: a ponta cônica de Cosmos 1686 com sua pequena cápsula embaixo à esquerda, quatro grandes painéis solares abertos e o corpo cilíndrico de Salyut 7 no alto à direita, sem legendas",
+      "ru": "Чёрно-белый контурный рисунок станции «Салют-7», соединённой с «Космосом-1686», вид сверху и сбоку: внизу слева конический конец «Космоса-1686» с его малой капсулой, четыре больших раскрытых солнечных панели, вверху справа цилиндрический корпус «Салюта-7»; подписей нет",
+      "sr-Cyrl": "Црно-бели линијски цртеж станице Salyut 7 спојене са Cosmos 1686, гледан одозго и са стране: доле лево конусни крај Cosmos 1686 са малом капсулом, четири велика раширена соларна панела и горе десно цилиндрично тело Salyut 7, без натписа",
+      "zh-CN": "与Cosmos 1686对接的礼炮7号空间站的黑白线描图，自上方斜侧面观看：左下是Cosmos 1686带有小型返回舱的锥形一端，四块大太阳能板展开，右上是Salyut 7的圆柱形舱体，图上没有文字"
+    },
+    "agency": "NASA"
+  },
+  "missions/soyuz-t-15/03": {
+    "source": "commons",
+    "id": "Mir-30.jpg",
+    "focal": [0.5, 0.5],
+    "category": "diagram",
+    "subject": "A NASA line drawing of a Soyuz T spacecraft, from Mir Hardware Heritage (NASA RP-1357).",
+    "alt": {
+      "en-US": "A black-and-white line drawing of a Soyuz T spacecraft: the round orbital module with its docking probe at the lower left, the bell-shaped descent module in the middle and the ribbed service module at the upper right with two long solar panels spread out to the sides",
+      "ar": "رسم خطي بالأبيض والأسود لمركبة Soyuz T: الوحدة المدارية المستديرة ومسبار الالتحام فيها في الأسفل على اليسار، ووحدة الهبوط الجرسية الشكل في الوسط، ووحدة الخدمة المضلعة في الأعلى على اليمين مع لوحين شمسيين طويلين ممدودين إلى الجانبين",
+      "de": "Eine Schwarz-Weiß-Strichzeichnung eines Raumschiffs Soyuz T: unten links das runde Orbitalmodul mit seinem Kopplungsstutzen, in der Mitte die glockenförmige Landekapsel und oben rechts das gerippte Servicemodul mit zwei langen, zu den Seiten ausgebreiteten Solarflächen",
+      "es": "Un dibujo lineal en blanco y negro de una nave Soyuz T: el módulo orbital redondo con su sonda de acoplamiento abajo a la izquierda, el módulo de descenso en forma de campana en el centro y el módulo de servicio acanalado arriba a la derecha, con dos largos paneles solares extendidos a los lados",
+      "fr": "Un dessin au trait noir et blanc d'un vaisseau Soyuz T : le module orbital rond avec sa sonde d'amarrage en bas à gauche, le module de descente en forme de cloche au centre et le module de service nervuré en haut à droite, avec deux longs panneaux solaires déployés de chaque côté",
+      "hi": "Soyuz T अंतरिक्ष यान का श्वेत-श्याम रेखाचित्र: नीचे बाईं ओर डॉकिंग प्रोब वाला गोल ऑर्बिटल मॉड्यूल, बीच में घंटी जैसा डिसेंट मॉड्यूल और ऊपर दाईं ओर धारीदार सर्विस मॉड्यूल, जिसके दोनों ओर दो लंबे सौर पैनल फैले हैं",
+      "it": "Un disegno al tratto in bianco e nero di una nave Soyuz T: il modulo orbitale rotondo con la sua sonda di aggancio in basso a sinistra, il modulo di discesa a campana al centro e il modulo di servizio nervato in alto a destra, con due lunghi pannelli solari aperti ai lati",
+      "ja": "Soyuz T宇宙船の白黒の線画。左下にドッキング用プローブを備えた丸い軌道モジュール、中央に釣鐘形の帰還モジュール、右上に畝のある機械船があり、左右に二枚の長い太陽電池パネルが広がっている",
+      "ko": "Soyuz T 우주선의 흑백 선화. 왼쪽 아래에는 도킹 프로브가 달린 둥근 궤도 모듈이, 가운데에는 종 모양의 귀환 모듈이, 오른쪽 위에는 주름진 서비스 모듈이 있고, 양옆으로 긴 태양전지판 두 장이 펼쳐져 있다",
+      "nl": "Een zwart-wit lijntekening van een Soyuz T-ruimteschip: linksonder de ronde orbitale module met zijn koppelingssonde, in het midden de klokvormige landingsmodule en rechtsboven de geribbelde servicemodule met twee lange, naar de zijkanten uitgeklapte zonnepanelen",
+      "pt-BR": "Um desenho em traços preto e branco de uma nave Soyuz T: o módulo orbital redondo com sua sonda de acoplamento embaixo à esquerda, o módulo de descida em forma de sino no centro e o módulo de serviço nervurado no alto à direita, com dois longos painéis solares abertos para os lados",
+      "ru": "Чёрно-белый контурный рисунок корабля «Союз Т»: внизу слева круглый бытовой отсек со стыковочной штангой, в центре колоколообразный спускаемый аппарат, вверху справа ребристый приборно-агрегатный отсек с двумя длинными солнечными панелями, раскрытыми в стороны",
+      "sr-Cyrl": "Црно-бели линијски цртеж летелице Soyuz T: округли орбитални модул са сондом за спајање доле лево, звонаст модул за повратак у средини и ребрасти сервисни модул горе десно са две дугачке соларне плоче раширене у страну",
+      "zh-CN": "Soyuz T飞船的黑白线描图：左下是带对接探头的圆形轨道舱，中间是钟形返回舱，右上是带肋纹的服务舱，两侧各展开一块长长的太阳能板"
+    },
+    "agency": "NASA"
+  }
+}

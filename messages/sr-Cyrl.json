@@ -1281,6 +1281,8 @@
   "fly_docking_beat_uturn": "Пролазак испред станице и окрет",
   "fly_docking_beat_parking": "Тачка чекања · на {m} м, задржавање",
   "fly_docking_beat_hover": "Лебдење · {m} м од прикључка",
+  "fly_docking_beat_igla_off": "„Игла“ доводи брод на {m} м иза станице, па се искључује",
+  "fly_docking_beat_flyaround": "Ручни облет станице до предњег прикључка",
   "fly_winged_title": "Повратак на писту",
   "fly_winged_beat_deorbit": "Паљење за силазак из орбите · мотори OMS",
   "fly_winged_beat_coast": "Слободно спуштање до атмосфере",

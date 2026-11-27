@@ -24,6 +24,7 @@ import { addDeployBackdrop } from './fly-deploy-scene';
 import { portraitFit } from './phone-framing';
 import { buildHarmonyForwardEnd, buildHtv, buildZvezdaAftEnd } from './iss-docking-end';
 import { TIANHE_LEN_M, type TianheModel } from './tiangong-docking-end';
+import { MIR_CORE_LEN_M } from './mir-core-1986';
 
 /** The diagram station's unit (iss-proxy-model.ts: 1 unit = 12.7 m). */
 export const ISS_UNIT_M = 12.7;
@@ -47,11 +48,16 @@ const MIN = 60;
 /** Zvezda's aft end on the diagram station (its centre -2.58 less half its 1.03 length). */
 const ZVEZDA_AFT_X = (2.58 + 1.03 / 2) * ISS_UNIT_M;
 
-/** Which way the port faces (+1 forward, the direction of flight; -1 aft) and how far its face
- *  stands from the station's centre along that way (m). */
-export function portFacing(p: DockingProfile): { dir: 1 | -1; back: number } {
-  if (p.port === 'zvezda-aft') return { dir: -1, back: ZVEZDA_AFT_X };
-  return { dir: 1, back: p.target === 'tiangong' ? TIANHE_LEN_M / 2 : HARMONY_FWD_X };
+/** The stations drawn whole, in metres: their length, the port's face to the far end. */
+const WHOLE_LEN_M = { tiangong: TIANHE_LEN_M, mir: MIR_CORE_LEN_M } as const;
+
+/** Which way the port faces (+1 forward, the direction of flight; -1 aft), how far its face stands
+ *  from the station's centre along that way, and the station's length along that axis (m). */
+export function portFacing(p: DockingProfile): { dir: 1 | -1; back: number; len: number } {
+  if (p.port === 'zvezda-aft') return { dir: -1, back: ZVEZDA_AFT_X, len: 2 * ZVEZDA_AFT_X };
+  if (p.target === 'iss') return { dir: 1, back: HARMONY_FWD_X, len: 2 * HARMONY_FWD_X };
+  const len = WHOLE_LEN_M[p.target];
+  return { dir: 1, back: len / 2, len };
 }
 
 /** 'establish', 'burn', 'uturn', a hold's id ('wp0', 'parking'), 'hold', 'final', 'capture',
@@ -59,7 +65,16 @@ export function portFacing(p: DockingProfile): { dir: 1 | -1; back: number } {
 export type DockingBeat = string;
 
 type Phase =
-  'establish' | 'burn' | 'uturn' | 'leg' | 'hold' | 'final' | 'capture' | 'retract' | 'docked';
+  | 'establish'
+  | 'burn'
+  | 'uturn'
+  | 'leg'
+  | 'fly'
+  | 'hold'
+  | 'final'
+  | 'capture'
+  | 'retract'
+  | 'docked';
 
 export interface DockingStep {
   /** Unique: 'burn', 'uturn:parking', 'to:wp0', 'hold:wp2', 'final', 'capture', ... */
@@ -98,8 +113,11 @@ export function dockingSteps(p: DockingProfile): DockingStep[] {
     // A stop's own name (Shenzhou's parking point, Soyuz's hover) shows once the craft is there;
     // a waypoint's (Dragon's) from the leg toward it, its go/no-go stop after it.
     const named = h.hold && !h.goNoGo;
+    // a fly-around is the leg itself, round the station to the point on the port's axis
     push(
-      { id: `to:${h.id}`, phase: 'leg', beat: named ? undefined : h.id, hold: h },
+      h.flyAround
+        ? { id: `to:${h.id}`, phase: 'fly', beat: 'flyaround', hold: h }
+        : { id: `to:${h.id}`, phase: 'leg', beat: named ? undefined : h.id, hold: h },
       7.5,
       h.hold ? 0 : 0.5,
     );
@@ -159,7 +177,7 @@ export function dockingMetAt(t: number, p: DockingProfile): number {
     if (s.phase === 'burn') {
       k.push([s.t0, p.lastBurnS!], [s.t1, p.lastBurnS! + p.lastBurn!.burnS]);
     } else if (s.phase === 'uturn') k.push([s.t1, arrival(s.hold!, p) - UTURN_LEAD_S]);
-    else if (s.phase === 'leg') k.push([s.t1, arrival(s.hold!, p)]);
+    else if (s.phase === 'leg' || s.phase === 'fly') k.push([s.t1, arrival(s.hold!, p)]);
     else if (s.phase === 'hold') k.push([s.t1, c - s.hold!.holdUntilMinBeforeCapture! * MIN]);
     else if (s.phase === 'capture') k.push([s.t0, c]);
     else if (s.phase === 'retract') k.push([s.t1, p.hardDockS ?? c + LATCH_EST_S]);
@@ -206,9 +224,16 @@ export interface DockingPose {
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
-/** A hold's point from the port face: below the station's centre, or out on the docking axis. */
-const holdPoint = (h: DockingHold, back: number) =>
-  h.from === 'below' ? V(-back, -h.rangeM, 0) : V(h.rangeM, 0, 0);
+/** A hold's point from the port face: below the station's centre, out on the docking axis, or on
+ *  the same axis behind the station's far end. */
+const holdPoint = (h: DockingHold, back: number, len: number) =>
+  h.from === 'below'
+    ? V(-back, -h.rangeM, 0)
+    : h.from === 'behind'
+      ? V(-len - h.rangeM, 0, 0)
+      : V(h.rangeM, 0, 0);
+/** How far out a fly-around swings, beside the station on the cameras' side (ESTIMATE). */
+const FLY_AROUND_M = 260;
 /** Where a U-turn happens: ahead of the point it leads to and below the axis (ESTIMATE). */
 const turnPoint = (h: DockingHold) => V(h.rangeM * 1.6, -h.rangeM * 0.7, 0);
 
@@ -226,7 +251,7 @@ const legCache = new WeakMap<DockingProfile, Leg[]>();
 function legs(p: DockingProfile): Leg[] {
   const hit = legCache.get(p);
   if (hit) return hit;
-  const { dir, back } = portFacing(p);
+  const { dir, back, len } = portFacing(p);
   const first = p.holds[0];
   const below = first.from === 'below' ? first.rangeM : 400;
   // the chaser comes up from behind the station (-x in the world, whichever way the port faces)
@@ -234,7 +259,7 @@ function legs(p: DockingProfile): Leg[] {
   const START = W(-900, -below - 500);
   const AFTER_BURN = W(-820, -below - 420);
   const steps = dockingSteps(p);
-  const firstTarget = first.uTurn ? turnPoint(first) : holdPoint(first, back);
+  const firstTarget = first.uTurn ? turnPoint(first) : holdPoint(first, back, len);
   const out: Leg[] = [];
   let at = START;
   for (const s of steps) {
@@ -244,8 +269,11 @@ function legs(p: DockingProfile): Leg[] {
       to = p.lastBurn ? START.clone().lerp(AFTER_BURN, 0.15) : START.clone().lerp(firstTarget, 0.1);
     else if (s.phase === 'burn') to = AFTER_BURN;
     else if (s.phase === 'uturn') to = turnPoint(s.hold!);
-    else if (s.phase === 'leg') {
-      to = holdPoint(s.hold!, back);
+    else if (s.phase === 'fly') {
+      to = holdPoint(s.hold!, back, len);
+      via = V(-back, 0, -FLY_AROUND_M);
+    } else if (s.phase === 'leg') {
+      to = holdPoint(s.hold!, back, len);
       if (at.y < -1 && s.hold!.from === 'axis' && !s.hold!.uTurn)
         via = V(to.x * 0.9, at.y * 0.75, 0);
     } else if (s.phase === 'final') to = V(0, 0, 0);
@@ -276,9 +304,20 @@ export function dockingOffset(t: number, p: DockingProfile): THREE.Vector3 {
   return all[all.length - 1].to.clone();
 }
 
-/** The craft's yaw: nose forward until its U-turn, which it makes over the turn's last part. */
+/** The craft's yaw: nose forward until its U-turn, which it makes over the turn's last part; on a
+ *  fly-around, nose to the station's centre all the way round. */
 export function dockingYaw(t: number, p: DockingProfile): number {
-  const turn = dockingSteps(p).find((s) => s.phase === 'uturn');
+  const steps = dockingSteps(p);
+  const fly = steps.find((s) => s.phase === 'fly');
+  if (fly) {
+    if (t <= fly.t0) return Math.PI;
+    if (t >= fly.t1) return 0;
+    const d = V(-portFacing(p).back, 0, 0).sub(dockingOffset(t, p));
+    const a = Math.atan2(d.z, -d.x);
+    // from PI (facing forward from behind) down through the side to 0
+    return a < 0 ? a + 2 * Math.PI : a;
+  }
+  const turn = steps.find((s) => s.phase === 'uturn');
   if (!turn) return 0;
   return Math.PI * (1 - smooth((t - lerp(turn.t0, turn.t1, 0.55)) / ((turn.t1 - turn.t0) * 0.45)));
 }
@@ -422,15 +461,15 @@ function rigIss(
   return end.userData.dockingPort;
 }
 
-/** Tianhe, its centre on the origin (its own origin is the forward port's face), and Tianzhou-2
- *  on its aft port. */
-function rigTiangong(
+/** A station drawn whole (Tianhe, Mir's core), its centre on the origin (its own origin is the
+ *  forward port's face), and Tianzhou-2 on Tianhe's aft port. */
+function rigWhole(
   scene: THREE.Scene,
   profile: DockingProfile,
   models: FlyDockingModels,
 ): THREE.Object3D {
   const station = models.station as TianheModel;
-  station.position.x = TIANHE_LEN_M / 2;
+  station.position.x = portFacing(profile).back;
   scene.add(station);
   for (const n of profile.neighbours) {
     const ship = n.id === 'tianzhou' ? models.visitor?.('tianzhou') : null;
@@ -463,11 +502,13 @@ export function createFlyDocking(
   const station = models.station;
   const { dir } = portFacing(profile);
   const portObj =
-    profile.target === 'tiangong'
-      ? rigTiangong(scene, profile, models)
+    profile.target !== 'iss'
+      ? rigWhole(scene, profile, models)
       : rigIss(scene, profile, models, opts.epochs ?? new Map());
   scene.updateMatrixWorld(true);
   const portWorld = portObj.getWorldPosition(new THREE.Vector3());
+  // the station's centre on its axis (the frame's origin)
+  const stationCentre = new THREE.Vector3(0, 0, 0);
 
   // The chaser: its nose (+y in its model) turned to -x, toward the port; its ring at `offset`.
   const chaser = models.chaser;
@@ -570,13 +611,13 @@ export function createFlyDocking(
     // Over the craft's shoulder toward the port (on the sunlit -z side): the craft near and large,
     // the station beyond it. From a long way out (Shenzhou's 200 m), a long lens from further
     // back, so the station is more than a speck.
-    const shoulder = (back: number, fov: number) => {
-      const u = portWorld.clone().sub(cc).normalize();
+    const shoulder = (back: number, fov: number, toward = portWorld) => {
+      const u = toward.clone().sub(cc).normalize();
       const eye = cc
         .clone()
         .addScaledVector(u, -back * fit)
         .add(V(0, 4, portrait ? -4 : -11));
-      return { position: eye, look: cc.clone().lerp(portWorld, 0.5), fov };
+      return { position: eye, look: cc.clone().lerp(toward, 0.5), fov };
     };
     const pair = (lookK: number, off: THREE.Vector3, fov: number, min: number) => {
       const look = cc.clone().lerp(portWorld, lookK);
@@ -592,6 +633,8 @@ export function createFlyDocking(
       if (s.phase === 'burn') shots.push([s.t0, beside(V(-11, 4, -17), 44)]);
       // the craft turns about its centre: the shot holds on it
       else if (s.phase === 'uturn') shots.push([s.t0, beside(V(-12, 6, -26), 46, V(0, -1, 0))]);
+      // round the station: over the shoulder toward its centre, so it stays in the shot
+      else if (s.phase === 'fly') shots.push([s.t0, shoulder(30, 46, stationCentre)]);
       else if (s.phase === 'leg')
         shots.push([s.t0, shoulder(s === legSteps[legSteps.length - 1] ? 26 : 30, 42)]);
       else if (s.phase === 'hold')

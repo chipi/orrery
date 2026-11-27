@@ -1281,6 +1281,8 @@
   "fly_docking_beat_uturn": "Pasando por delante de la estación y dando la vuelta",
   "fly_docking_beat_parking": "Punto de espera · a {m} m, en espera",
   "fly_docking_beat_hover": "Mantenimiento de posición · a {m} m del puerto",
+  "fly_docking_beat_igla_off": "Igla lo lleva a {m} m detrás de la estación y luego se apaga",
+  "fly_docking_beat_flyaround": "Vuelo manual alrededor de la estación hasta el puerto delantero",
   "fly_winged_title": "Regreso a una pista",
   "fly_winged_beat_deorbit": "Encendido de salida de órbita · motores OMS",
   "fly_winged_beat_coast": "Descenso libre hasta la atmósfera",

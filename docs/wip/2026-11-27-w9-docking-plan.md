@@ -102,3 +102,16 @@ the docking (as after the deploys); no native translation review; no e2e run.
   docs/wip/2026-11-27-w9-soyuz-tm31-sourced.md.
 - After it: the Soyuz's own flight to its landing on 6 May 2001 near Arkalyk (the TM-32
   visitors flew it home; Expedition 1 came back on STS-102).
+
+## Step 4 built: Soyuz T-15 to Mir's forward port (2026-11-27)
+
+- The first of T-15's three dockings: 15 March 1986, Mir's core alone. The Soyuz T had Igla only,
+  Mir's forward port Kurs; Igla brought it to 200 m behind the station (its aft port's target),
+  was switched off, and Kizim flew round the core by hand to the forward port (NASA RP-1357,
+  RussianSpaceWeb). The Salyut 7 docking and the return are in the mission record, not drawn.
+- New: `mir-core-1986.ts` (13.13 m, 4.15 m, the 7.6 m work compartment, the five-port node, two
+  wings spanning 20.73 m; the rest estimated), a `behind` hold point and a `flyAround` leg (nose on
+  the station's centre all the way round, the shot over the craft's shoulder toward it),
+  `buildSsvpDrogue` shared with Zvezda's aft end.
+- Not found: when Igla reached 200 m, the fly-around's side, radius and length, the closing speed,
+  contact against capture. Drawn on the orbit-normal side, 260 m out, meeting the axis 60 m out.

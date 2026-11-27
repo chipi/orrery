@@ -1281,6 +1281,8 @@
   "fly_docking_beat_uturn": "स्टेशन के आगे निकलकर मुड़ते हुए",
   "fly_docking_beat_parking": "पार्किंग बिंदु · {m} मी बाहर, ठहराव",
   "fly_docking_beat_hover": "स्थिर ठहराव · पोर्ट से {m} मी",
+  "fly_docking_beat_igla_off": "इग्ला इसे स्टेशन के पीछे {m} मी तक लाता है, फिर बंद कर दिया जाता है",
+  "fly_docking_beat_flyaround": "हाथ से स्टेशन का चक्कर लगाकर आगे के पोर्ट तक",
   "fly_winged_title": "रनवे पर वापसी",
   "fly_winged_beat_deorbit": "कक्षा छोड़ने का दहन · OMS इंजन",
   "fly_winged_beat_coast": "वायुमंडल तक उतरना",

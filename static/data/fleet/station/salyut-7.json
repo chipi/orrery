@@ -26,5 +26,8 @@
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1982-033A",
       "t": "deep"
     }
+  ],
+  "linked_missions": [
+    "soyuz-t-15"
   ]
 }

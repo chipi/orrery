@@ -1281,6 +1281,8 @@
   "fly_docking_beat_uturn": "Vorbei nach vorn vor die Station und Wende",
   "fly_docking_beat_parking": "Parkpunkt · {m} m draußen, Halt",
   "fly_docking_beat_hover": "Schwebeflug · {m} m vor dem Port",
+  "fly_docking_beat_igla_off": "Igla bringt es bis {m} m hinter die Station und wird dann abgeschaltet",
+  "fly_docking_beat_flyaround": "Von Hand um die Station herum zum vorderen Port",
   "fly_winged_title": "Rückkehr auf eine Landebahn",
   "fly_winged_beat_deorbit": "Deorbit-Zündung · OMS-Triebwerke",
   "fly_winged_beat_coast": "Freier Sinkflug bis zur Atmosphäre",

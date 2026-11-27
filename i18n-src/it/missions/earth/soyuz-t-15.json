@@ -1,0 +1,60 @@
+{
+  "name": "Soyuz T-15",
+  "vehicle": "Soyuz-U2 + veicolo Soyuz T-15",
+  "payload": "Leonid Kizim (comandante) e Vladimir Solov'ëv (ingegnere di volo)",
+  "delta_v": "~7,8 km/s (LEO)",
+  "type": "MISSIONE CON EQUIPAGGIO VERSO UNA STAZIONE SPAZIALE · COMPLETATA",
+  "first": "Il primo equipaggio su Mir e la prima nave ad agganciarsi a due stazioni spaziali in un solo volo",
+  "description": "Soyuz T-15 portò Leonid Kizim e Vladimir Solov'ëv, il primo equipaggio di Mir. Un Soyuz-U2 decollò dal sito 1/5 di Bajkonur il 1986-03-13 alle 12:33:09 UTC. La vecchia Soyuz T aveva solo il sistema di rendezvous Igla, mentre il portello anteriore di Mir era predisposto per Kurs: Igla portò la nave da dietro fino a 200 m, poi Kizim girò attorno alla stazione a mano e si agganciò al portello anteriore il 1986-03-15 alle 13:38:42 UTC. Dopo 50 giorni su Mir l'equipaggio si sganciò il 1986-05-05 e si agganciò al portello posteriore di Salyut 7 il 1986-05-06 alle 16:57:52 UTC; lo lasciò il 1986-06-25 e tornò al portello anteriore di Mir il 1986-06-26 alle 19:46:07 UTC. Fu la prima volta che una nave si agganciò a due stazioni spaziali nella stessa missione. La Soyuz si sganciò da Mir il 1986-07-16 alle 09:09:50 UTC e atterrò alle 12:34:05 UTC, a circa 55 km a nord-est di Arkalyk, in Kazakistan, dopo 125 giorni.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCIO",
+      "note": "Soyuz-U2 dal sito 1/5 di Bajkonur, 1986-03-13, 12:33:09 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.0455,
+      "label": "AGGANCIO · MIR",
+      "note": "Si aggancia al portello anteriore di Mir alle 13:38:42 UTC del 1986-03-15: Igla porta la nave a 200 m dietro la stazione, poi Kizim la gira attorno a mano fino al lato anteriore.",
+      "type": "nominal"
+    },
+    {
+      "met": 52.9854,
+      "label": "SGANCIO · MIR",
+      "note": "Si sgancia da Mir alle 12:12:09 UTC del 1986-05-05, diretta a Salyut 7.",
+      "type": "nominal"
+    },
+    {
+      "met": 54.1838,
+      "label": "AGGANCIO · SALYUT 7",
+      "note": "Si aggancia al portello posteriore di Salyut 7 alle 16:57:52 UTC del 1986-05-06.",
+      "type": "nominal"
+    },
+    {
+      "met": 104.1006,
+      "label": "SGANCIO · SALYUT 7",
+      "note": "Si sgancia da Salyut 7 alle 14:58:00 UTC del 1986-06-25.",
+      "type": "nominal"
+    },
+    {
+      "met": 105.3007,
+      "label": "AGGANCIO · MIR DI NUOVO",
+      "note": "Si aggancia di nuovo al portello anteriore di Mir alle 19:46:07 UTC del 1986-06-26.",
+      "type": "nominal"
+    },
+    {
+      "met": 124.8588,
+      "label": "SGANCIO · MIR",
+      "note": "Si sgancia da Mir alle 09:09:50 UTC del 1986-07-16.",
+      "type": "nominal"
+    },
+    {
+      "met": 125.0006,
+      "label": "ATTERRAGGIO",
+      "note": "Atterra alle 12:34:05 UTC del 1986-07-16 in Kazakistan, a circa 55 km a nord-est di Arkalyk, dopo 125 giorni.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Soyuz-U2"
+}

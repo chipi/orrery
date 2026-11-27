@@ -1281,6 +1281,8 @@
   "fly_docking_beat_uturn": "정거장 앞쪽으로 지나가 방향 전환",
   "fly_docking_beat_parking": "정지점 · {m} m 앞에서 대기",
   "fly_docking_beat_hover": "위치 유지 · 포트에서 {m} m",
+  "fly_docking_beat_igla_off": "이글라가 정거장 뒤 {m} m까지 유도한 뒤 꺼짐",
+  "fly_docking_beat_flyaround": "수동으로 정거장을 돌아 전방 포트로",
   "fly_winged_title": "활주로로 귀환",
   "fly_winged_beat_deorbit": "궤도 이탈 연소 · OMS 엔진",
   "fly_winged_beat_coast": "대기권까지 하강",

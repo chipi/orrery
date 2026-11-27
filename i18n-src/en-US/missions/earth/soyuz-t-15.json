@@ -1,0 +1,60 @@
+{
+  "name": "Soyuz T-15",
+  "vehicle": "Soyuz-U2 + Soyuz T-15 spacecraft",
+  "payload": "Leonid Kizim (commander) and Vladimir Solovyov (flight engineer)",
+  "delta_v": "~7.8 km/s (LEO)",
+  "type": "CREWED SPACE STATION MISSION · FLOWN",
+  "first": "The first crew to Mir, and the first ship to dock with two space stations in one flight",
+  "description": "Soyuz T-15 carried Leonid Kizim and Vladimir Solovyov, the first crew to Mir. A Soyuz-U2 lifted off from Baikonur Site 1/5 on 1986-03-13 at 12:33:09 UTC. The older Soyuz T had only the Igla rendezvous system, while Mir's forward port was fitted for Kurs: Igla brought the ship in from behind to 200 m, then Kizim flew round the station by hand and docked at the forward port on 1986-03-15 at 13:38:42 UTC. After 50 days at Mir the crew undocked on 1986-05-05 and docked at the aft port of Salyut 7 on 1986-05-06 at 16:57:52 UTC; they left it on 1986-06-25 and returned to Mir's forward port on 1986-06-26 at 19:46:07 UTC. It was the first time a spacecraft docked with two space stations in one mission. The Soyuz undocked from Mir on 1986-07-16 at 09:09:50 UTC and landed at 12:34:05 UTC, about 55 km north-east of Arkalyk in Kazakhstan, after 125 days.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Soyuz-U2 from Baikonur Site 1/5, 1986-03-13, 12:33:09 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.0455,
+      "label": "DOCKING · MIR",
+      "note": "Docks with Mir's forward port at 13:38:42 UTC on 1986-03-15: Igla brings the ship to 200 m behind the station, then Kizim flies round to the front by hand.",
+      "type": "nominal"
+    },
+    {
+      "met": 52.9854,
+      "label": "UNDOCKING · MIR",
+      "note": "Undocks from Mir at 12:12:09 UTC on 1986-05-05, bound for Salyut 7.",
+      "type": "nominal"
+    },
+    {
+      "met": 54.1838,
+      "label": "DOCKING · SALYUT 7",
+      "note": "Docks with the aft port of Salyut 7 at 16:57:52 UTC on 1986-05-06.",
+      "type": "nominal"
+    },
+    {
+      "met": 104.1006,
+      "label": "UNDOCKING · SALYUT 7",
+      "note": "Undocks from Salyut 7 at 14:58:00 UTC on 1986-06-25.",
+      "type": "nominal"
+    },
+    {
+      "met": 105.3007,
+      "label": "DOCKING · MIR AGAIN",
+      "note": "Docks with Mir's forward port again at 19:46:07 UTC on 1986-06-26.",
+      "type": "nominal"
+    },
+    {
+      "met": 124.8588,
+      "label": "UNDOCKING · MIR",
+      "note": "Undocks from Mir at 09:09:50 UTC on 1986-07-16.",
+      "type": "nominal"
+    },
+    {
+      "met": 125.0006,
+      "label": "LANDING",
+      "note": "Lands at 12:34:05 UTC on 1986-07-16 in Kazakhstan, about 55 km north-east of Arkalyk, after 125 days.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Soyuz-U2"
+}

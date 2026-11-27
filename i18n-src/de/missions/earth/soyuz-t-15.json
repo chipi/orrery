@@ -1,0 +1,60 @@
+{
+  "name": "Soyuz T-15",
+  "vehicle": "Soyuz-U2 + Raumschiff Soyuz T-15",
+  "payload": "Leonid Kisim (Kommandant) und Wladimir Solowjow (Bordingenieur)",
+  "delta_v": "~7,8 km/s (LEO)",
+  "type": "BEMANNTE RAUMSTATIONSMISSION · GEFLOGEN",
+  "first": "Die erste Besatzung auf Mir und das erste Raumschiff, das in einem Flug an zwei Raumstationen andockte",
+  "description": "Soyuz T-15 brachte Leonid Kisim und Wladimir Solowjow zur Mir, die erste Besatzung der Station. Eine Soyuz-U2 startete am 1986-03-13 um 12:33:09 UTC vom Startplatz 1/5 in Baikonur. Die ältere Soyuz T hatte nur das Rendezvous-System Igla, während der vordere Anschluss der Mir für Kurs ausgerüstet war: Igla brachte das Schiff von hinten bis auf 200 m heran, dann flog Kisim von Hand um die Station herum und dockte am 1986-03-15 um 13:38:42 UTC am vorderen Anschluss an. Nach 50 Tagen auf der Mir koppelte die Besatzung am 1986-05-05 ab und dockte am 1986-05-06 um 16:57:52 UTC am hinteren Anschluss von Salyut 7 an; sie verließ ihn am 1986-06-25 und kehrte am 1986-06-26 um 19:46:07 UTC zum vorderen Anschluss der Mir zurück. Es war das erste Mal, dass ein Raumschiff in einer Mission an zwei Raumstationen andockte. Die Soyuz koppelte am 1986-07-16 um 09:09:50 UTC von der Mir ab und landete um 12:34:05 UTC rund 55 km nordöstlich von Arkalyk in Kasachstan, nach 125 Tagen.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Soyuz-U2 vom Startplatz 1/5 in Baikonur, 1986-03-13, 12:33:09 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.0455,
+      "label": "ANDOCKEN · MIR",
+      "note": "Dockt am 1986-03-15 um 13:38:42 UTC am vorderen Anschluss der Mir an: Igla bringt das Schiff bis auf 200 m hinter die Station, dann fliegt Kisim von Hand nach vorn.",
+      "type": "nominal"
+    },
+    {
+      "met": 52.9854,
+      "label": "ABKOPPELN · MIR",
+      "note": "Koppelt am 1986-05-05 um 12:12:09 UTC von der Mir ab, Ziel Salyut 7.",
+      "type": "nominal"
+    },
+    {
+      "met": 54.1838,
+      "label": "ANDOCKEN · SALYUT 7",
+      "note": "Dockt am 1986-05-06 um 16:57:52 UTC am hinteren Anschluss von Salyut 7 an.",
+      "type": "nominal"
+    },
+    {
+      "met": 104.1006,
+      "label": "ABKOPPELN · SALYUT 7",
+      "note": "Koppelt am 1986-06-25 um 14:58:00 UTC von Salyut 7 ab.",
+      "type": "nominal"
+    },
+    {
+      "met": 105.3007,
+      "label": "ANDOCKEN · MIR ERNEUT",
+      "note": "Dockt am 1986-06-26 um 19:46:07 UTC erneut am vorderen Anschluss der Mir an.",
+      "type": "nominal"
+    },
+    {
+      "met": 124.8588,
+      "label": "ABKOPPELN · MIR",
+      "note": "Koppelt am 1986-07-16 um 09:09:50 UTC von der Mir ab.",
+      "type": "nominal"
+    },
+    {
+      "met": 125.0006,
+      "label": "LANDUNG",
+      "note": "Landet am 1986-07-16 um 12:34:05 UTC in Kasachstan, rund 55 km nordöstlich von Arkalyk, nach 125 Tagen.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Soyuz-U2"
+}

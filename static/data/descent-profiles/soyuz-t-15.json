@@ -1,0 +1,64 @@
+{
+  "missionId": "soyuz-t-15",
+  "siteId": "soyuz-t-15",
+  "body": "earth",
+  "landingSite": {
+    "lat": 51.0,
+    "lon": 68.0
+  },
+  "entryState": {
+    "altitudeM": 122000,
+    "velocityMs": 7820,
+    "flightPathAngleDeg": 1.578
+  },
+  "entryMassKg": 2900,
+  "entryCdA": 5.44,
+  "liftToDragRatio": 0.3,
+  "targetDownrangeKm": 3000,
+  "estimatedFields": [
+    "beats.engine_cutoff",
+    "beats.heatshield_sep",
+    "beats.retro_ignition",
+    "entryCdA",
+    "entryMassKg",
+    "flightPathAngleDeg",
+    "landingSite",
+    "targetDownrangeKm"
+  ],
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "params": {
+    "chuteDeployAltM": 7000,
+    "terminalHandoffAltM": 3000,
+    "parachuteCdA": 193,
+    "terminalCdA": 726
+  },
+  "source_tier": "flagship",
+  "provenance": [
+    {
+      "l": "Spacefacts: Soyuz T-15 landed 16 July 1986, 12:34:05 UTC, 55 km north-east of Arkalyk",
+      "u": "https://spacefacts.de/mission/english/soyuz-t15.htm"
+    },
+    {
+      "l": "Weebau: the landing at 51° N, 68° E (to the whole degree only; drawn there)",
+      "u": "https://weebau.com/flights/soyuzt15.htm"
+    },
+    {
+      "l": "Soyuz: the descent module of every flight; the entry figures are the Soyuz 11 profile's, not this landing's own",
+      "u": "https://en.wikipedia.org/wiki/Soyuz_(spacecraft)"
+    }
+  ],
+  "beats": [
+    {
+      "type": "heatshield_sep",
+      "altM": 2000
+    },
+    {
+      "type": "retro_ignition",
+      "altM": 1.5
+    },
+    {
+      "type": "engine_cutoff",
+      "altM": 0.2
+    }
+  ]
+}

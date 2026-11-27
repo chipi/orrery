@@ -212,8 +212,14 @@ export function buildHtv(): THREE.Group {
  * station's frame, once turned); `userData.dockingPort` is the frame's face.
  */
 export function buildZvezdaAftEnd(): DockingEnd {
+  return buildSsvpDrogue(true);
+}
+
+/** A passive probe-and-drogue docking unit (Zvezda's aft port with its two engines; Mir's ports
+ *  without). Same frame as `buildZvezdaAftEnd`. */
+export function buildSsvpDrogue(engines = false): DockingEnd {
   const g = new THREE.Group() as DockingEnd;
-  g.name = 'zvezda-aft-end';
+  g.name = engines ? 'zvezda-aft-end' : 'ssvp-drogue';
   const metal = mat(0xb9bdc3, 0.6, 0.35);
   const dark = mat(0x2a2c31, 0.3, 0.6);
   const inside = mat(0x3a3c42, 0.4, 0.5, THREE.DoubleSide);
@@ -230,7 +236,7 @@ export function buildZvezdaAftEnd(): DockingEnd {
   socket.rotation.z = Math.PI / 2;
   socket.position.x = -0.4;
   g.add(socket);
-  for (const s of [-1, 1]) {
+  for (const s of engines ? [-1, 1] : []) {
     const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.4, 0.7, 20, 1, true), dark);
     bell.rotation.z = -Math.PI / 2;
     bell.position.set(base + 0.1, 0, s * 1.35);

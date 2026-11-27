@@ -123034,6 +123034,126 @@
       "pageid": 19966065,
       "nasa_id": null,
       "fetched_at": "2026-11-27T08:26:25.163Z"
+    },
+    {
+      "id": "f4de2e4d22980fb3",
+      "path": "/images/missions/soyuz-t-15/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Salyut-7kosmos1686mayakT-15.jpg (NASA line drawing)",
+      "author": "NASA/David S. F. Portree, part NASA / part markk (credit as given on Wikimedia Commons)",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Salyut-7kosmos1686mayakT-15.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Salyut-7kosmos1686mayakT-15.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain (as stated on the Wikimedia Commons file page; part of the drawing is by markk)",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 105162385,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T08:56:55.302Z"
+    },
+    {
+      "id": "16d131699220034c",
+      "path": "/images/missions/soyuz-t-15/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Salyut-7kosmos1686mayakT-15.jpg (NASA line drawing)",
+      "author": "NASA/David S. F. Portree, part NASA / part markk (credit as given on Wikimedia Commons)",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Salyut-7kosmos1686mayakT-15.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Salyut-7kosmos1686mayakT-15.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain (as stated on the Wikimedia Commons file page; part of the drawing is by markk)",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 105162385,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T08:56:55.303Z"
+    },
+    {
+      "id": "f74fc6eee33dda45",
+      "path": "/images/missions/soyuz-t-15/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Mir-78.png (NASA line drawing)",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mir-78.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Mir-78.png",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 2182896,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T08:56:56.531Z"
+    },
+    {
+      "id": "96c46fc8b20a448f",
+      "path": "/images/missions/soyuz-t-15/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Mir-78.png (NASA line drawing)",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mir-78.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Mir-78.png",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 2182896,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T08:56:56.532Z"
+    },
+    {
+      "id": "e0173c57b19c4fea",
+      "path": "/images/missions/soyuz-t-15/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Mir-30.jpg (NASA line drawing)",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mir-30.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Mir-30.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 2126361,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T08:56:57.785Z"
+    },
+    {
+      "id": "1cc4d7195e008013",
+      "path": "/images/missions/soyuz-t-15/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Mir-30.jpg (NASA line drawing)",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mir-30.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Mir-30.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 2126361,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T08:56:57.785Z"
     }
   ]
 }

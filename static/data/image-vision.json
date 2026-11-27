@@ -31594,6 +31594,45 @@
       "rejected_by": null,
       "scored_at": "2026-11-27T08:26:25.388Z",
       "scoring_cost_usd": 0
+    },
+    "/images/missions/soyuz-t-15/01.jpg": {
+      "score": 8,
+      "subject": "A line drawing of Salyut 7 with Cosmos 1686 and a Soyuz T-15 ship at its far end, the Mayak truss extended, dated 31 May 1986.",
+      "category": "diagram",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T08:56:57.979Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/soyuz-t-15/02.jpg": {
+      "score": 8,
+      "subject": "A NASA line drawing of Salyut 7 joined to Cosmos 1686, from Mir Hardware Heritage (NASA RP-1357).",
+      "category": "diagram",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T08:56:57.982Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/soyuz-t-15/03.jpg": {
+      "score": 8,
+      "subject": "A NASA line drawing of a Soyuz T spacecraft, from Mir Hardware Heritage (NASA RP-1357).",
+      "category": "diagram",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T08:56:57.986Z",
+      "scoring_cost_usd": 0
     }
   }
 }

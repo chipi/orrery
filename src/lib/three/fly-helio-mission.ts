@@ -120,9 +120,10 @@ export function buildHelioMissionOverlays(deps: HelioMissionDeps): HelioMissionO
       // warm rim and doubled emissive turned every one the same beige at flyby size (Giotto's
       // dark solar drum, gold bands and white dish all read tan), so it gets a faint neutral
       // edge that only separates it from black space.
-      const rim = craft
-        ? { color: 0xc8d6ec, strength: 0.22, power: 5.0, emissiveGain: 1 }
-        : { color: 0xffd9a3, strength: 0.5, power: 3.0, emissiveGain: 2 };
+      const rim =
+        craft || scModel.userData.detailed
+          ? { color: 0xc8d6ec, strength: 0.22, power: 5.0, emissiveGain: 1 }
+          : { color: 0xffd9a3, strength: 0.5, power: 3.0, emissiveGain: 2 };
       scModel.traverse((obj) => {
         const mesh = obj as THREE.Mesh;
         if (!mesh.isMesh) return;

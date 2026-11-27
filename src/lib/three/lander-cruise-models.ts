@@ -1,5 +1,13 @@
 import * as THREE from 'three';
 import { heroGold, heroSolar, heroDark, heroWhite, heroMetal } from './hero-materials';
+import { buildStarshipShip } from './starship-ship';
+
+/** The detailed ship, lit like a showcase craft (a neutral rim, not the stand-ins' warm one). */
+function starshipShip(): THREE.Group {
+  const g = buildStarshipShip();
+  g.userData.detailed = true;
+  return g;
+}
 
 /**
  * Per-mission CRUISE-configuration models for /fly's cruise + approach act —
@@ -765,41 +773,6 @@ function buildNearShoemakerCruise(): THREE.Group {
   return g;
 }
 
-// ── Starship (its own vehicle — the cruise/transit upper stage) ────────────
-
-function buildStarshipCruise(): THREE.Group {
-  // Stainless Starship: tall cylinder + ogive nose, 2 fwd + 2 aft flaps, Raptors.
-  const g = new THREE.Group();
-  const steelMat = heroMetal(0xc4c8cc, 0.35);
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 1.5, 32), steelMat);
-  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.4, 0.55, 32), heroMetal(0xc4c8cc, 0.35));
-  nose.position.y = 1.025;
-  g.add(body, nose);
-  // Forward + aft flaps.
-  const flap = (y: number, x: number, w: number): THREE.Mesh => {
-    const f = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.45, w), heroMetal(0xb8bcc2, 0.4));
-    f.position.set(x, y, 0);
-    return f;
-  };
-  g.add(
-    flap(0.6, 0.42, 0.35),
-    flap(0.6, -0.42, 0.35),
-    flap(-0.65, 0.44, 0.5),
-    flap(-0.65, -0.44, 0.5),
-  );
-  // Raptor cluster — open-ended cone nozzles → DoubleSide.
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2;
-    const raptorMat = heroDark();
-    raptorMat.side = THREE.DoubleSide;
-    const r = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.16, 12, 1, true), raptorMat);
-    r.position.set(Math.cos(a) * 0.2, -0.83, Math.sin(a) * 0.2);
-    r.rotation.x = Math.PI;
-    g.add(r);
-  }
-  return g;
-}
-
 // ── Dispatch ──────────────────────────────────────────────────────────────
 
 const BUILDERS: Record<string, () => THREE.Group> = {
@@ -848,9 +821,10 @@ const BUILDERS: Record<string, () => THREE.Group> = {
   hayabusa1: buildHayabusa1Cruise,
   'osiris-rex': buildOsirisRexCruise,
   'near-shoemaker': buildNearShoemakerCruise,
-  // Starship (its own transit vehicle)
-  'starship-demo': buildStarshipCruise,
-  'starship-mars-crew': buildStarshipCruise,
+  // Starship is its own transit vehicle: the ship the coast, the Earth return and the Mars
+  // landings fly (starship-ship.ts; W5).
+  'starship-demo': starshipShip,
+  'starship-mars-crew': starshipShip,
 };
 
 /**

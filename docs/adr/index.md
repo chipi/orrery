@@ -100,3 +100,4 @@
 | ADR-097 | No staging tier: releases go straight to prod, GitHub Pages serves only the docs (supersedes the staging parts of ADR-014, 070, 071, 082, 083) | Accepted | Nov 2026 |
 | ADR-098 | Per-locale UI message catalogues: Paraglide output split into per-locale modules loaded before render, stubs keep `m.<key>()` | Accepted | Nov 2026 |
 | ADR-099 | Mir: one station model in metres, built up by date, shared by /mir, its AR replay and the T-15 and STS-71 dockings | Accepted | Nov 2026 |
+| ADR-100 | ISS: one station model in metres, built up by date, shared by /iss, its AR replay, the line-up and the Demo-2 and TM-31 dockings; replaces the diagram model | Accepted | Nov 2026 |

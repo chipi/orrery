@@ -35,8 +35,18 @@
  */
 import * as THREE from 'three';
 import { mergeStatic } from './merge-static';
-import { buildSsvpDrogue, xCyl, xRing } from './iss-docking-end';
-import { addPort, dockAt, frozenVisitor, mat, tag, wingPair, type Visit } from './station-kit';
+import {
+  addPort,
+  buildSsvpDrogue,
+  dockAt,
+  frozenVisitor,
+  mat,
+  tag,
+  wingPair,
+  xCyl,
+  xRing,
+  type Visit,
+} from './station-kit';
 import { SHOWCASE as CLASSIC } from './showcase/capsules-classic';
 import { buildShuttleWithOds } from './showcase/orbiter-ods';
 

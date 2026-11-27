@@ -1,7 +1,8 @@
 /**
- * The parts every station model shares (tiangong-station.ts, mir-station.ts): module tagging for
- * the page's picking and assembly walker, flexible wing pairs with the sun-tracking and deploy
- * contract, ports, placing a ship on a port, and freezing a showcase ship as a docked visitor.
+ * The parts every station model shares (tiangong-station.ts, mir-station.ts, iss-station.ts):
+ * module tagging for the page's picking and assembly walker, hull cylinders and rings, flexible
+ * wing pairs with the sun-tracking and deploy contract, ports, the probe-and-drogue docking unit,
+ * placing a ship on a port, and freezing a showcase ship as a docked visitor.
  * The station level-of-detail standard: docs/wip/2026-11-27-station-lod-standard.md.
  */
 import * as THREE from 'three';
@@ -71,11 +72,16 @@ export function wingPair(
   look: WingLook = {},
 ): THREE.Group {
   const pair = new THREE.Group();
+  const cellMap = cells(look.base ?? '#2b3d70', look.line ?? '#51649c', look.spine ?? '#8f7a42');
   const blanket = new THREE.MeshStandardMaterial({
-    map: cells(look.base ?? '#2b3d70', look.line ?? '#51649c', look.spine ?? '#8f7a42'),
+    map: cellMap,
     metalness: 0.35,
     roughness: 0.45,
     side: THREE.DoubleSide,
+    // the side turned from the Sun reads as dark cells, not a black slab (no environment map)
+    emissive: 0xffffff,
+    emissiveMap: cellMap,
+    emissiveIntensity: 0.22,
   });
   const frame = mat(0xc9a24a, 0.6, 0.4);
   const boom = mat(0xbcc0c6, 0.6, 0.35);
@@ -200,4 +206,78 @@ export function frozenVisitor(ship: THREE.Object3D, v: Visit): THREE.Group {
   // while the assembly replay passes its time.
   if (v.replacedBy) holder.visible = false;
   return holder;
+}
+
+/** A cylinder along +x from x0 to x1 (radii at each end). */
+export function xCyl(
+  g: THREE.Object3D,
+  m: THREE.Material,
+  r0: number,
+  r1: number,
+  x0: number,
+  x1: number,
+  seg = 40,
+): THREE.Mesh {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, x1 - x0, seg), m);
+  mesh.rotation.z = -Math.PI / 2;
+  mesh.position.x = (x0 + x1) / 2;
+  g.add(mesh);
+  return mesh;
+}
+
+/** A ring in the y-z plane at x. */
+export function xRing(
+  g: THREE.Object3D,
+  m: THREE.Material,
+  R: number,
+  r: number,
+  x: number,
+): THREE.Mesh {
+  const t = new THREE.Mesh(new THREE.TorusGeometry(R, r, 8, 48), m);
+  t.rotation.y = Math.PI / 2;
+  t.position.x = x;
+  g.add(t);
+  return t;
+}
+
+export interface DockingEnd extends THREE.Group {
+  userData: { dockingPort: THREE.Object3D; length: number };
+}
+
+/** A passive probe-and-drogue docking unit (Zvezda's aft port with its two engines; Mir's ports
+ *  without): the flange, the docking frame and the receiving cone with the socket the probe
+ *  latches in. SCHEMATIC: the frame's and the cone's sizes, the engines' place. Frame: the origin
+ *  on the docking frame's face on the axis, +x out of the port; `userData.dockingPort` is the
+ *  frame's face. */
+export function buildSsvpDrogue(engines = false): DockingEnd {
+  const g = new THREE.Group() as DockingEnd;
+  g.name = engines ? 'zvezda-aft-end' : 'ssvp-drogue';
+  const metal = mat(0xb9bdc3, 0.6, 0.35);
+  const dark = mat(0x2a2c31, 0.3, 0.6);
+  const inside = mat(0x3a3c42, 0.4, 0.5);
+  inside.side = THREE.DoubleSide;
+  const base = -0.32;
+  xCyl(g, metal, 0.75, 0.75, base, base + 0.12, 40);
+  xCyl(g, mat(0xd2d4d6, 0.3, 0.55), 0.6, 0.6, base + 0.12, -0.05, 40);
+  xRing(g, metal, 0.62, 0.05, 0);
+  // the receiving cone, open toward the probe, its socket at the bottom
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.06, 0.4, 32, 1, true), inside);
+  cone.rotation.z = Math.PI / 2;
+  cone.position.x = -0.2;
+  g.add(cone);
+  const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.04, 16), dark);
+  socket.rotation.z = Math.PI / 2;
+  socket.position.x = -0.4;
+  g.add(socket);
+  for (const s of engines ? [-1, 1] : []) {
+    const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.4, 0.7, 20, 1, true), dark);
+    bell.rotation.z = -Math.PI / 2;
+    bell.position.set(base + 0.1, 0, s * 1.35);
+    g.add(bell);
+  }
+  const port = new THREE.Object3D();
+  port.name = 'docking-port';
+  g.add(port);
+  g.userData = { dockingPort: port, length: -base };
+  return g;
 }

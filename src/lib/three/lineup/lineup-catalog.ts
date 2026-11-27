@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { buildLauncherModel, LAUNCHER_MODEL_IDS } from '../launcher-models';
 import { buildCapsuleById } from '../capsule-models';
 import { buildLanderCruiseCraft } from '../lander-cruise-models';
-import { buildIssVisitor, type IssVisitorId } from '$lib/iss-proxy-model';
+import { buildIssVisitor, type IssVisitorId } from '$lib/three/iss-station';
 import { buildMoonLanderModel } from '$lib/moon-lander-models';
 import { LAUNCHER_ID_CANON } from '$lib/physics/ascent/launch-profile-registry';
 import type { LineupItem } from './lineup-scene';
@@ -113,10 +113,9 @@ interface SpacecraftModel {
 }
 
 const upright = (g: THREE.Object3D) => {
-  // Station visitors are modelled docking end down; flip so the service end sits on the ground,
-  // then turn about the long axis to the narrowest silhouette, so solar wings are seen edge-on
-  // (as from the side) instead of spreading the row by their full span.
-  g.rotation.x = Math.PI;
+  // The station visitors are the showcase craft, standing docking end up (the service end on the
+  // ground); turn each about its long axis to the narrowest silhouette, so solar wings are seen
+  // edge-on (as from the side) instead of spreading the row by their full span.
   const wrap = new THREE.Group();
   wrap.add(g);
   let best = 0;

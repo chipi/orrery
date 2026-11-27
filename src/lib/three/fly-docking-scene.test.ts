@@ -24,8 +24,7 @@ import { buildMir } from './mir-station';
 import { SHOWCASE as FREIGHTERS } from './showcase/station-freighters';
 import { SHOWCASE as CLASSIC } from './showcase/capsules-classic';
 import { buildShuttleWithOds } from './showcase/orbiter-ods';
-import { buildIssProxyStation, buildIssVisitor } from '$lib/iss-proxy-model';
-import { ISS_DOCK_EVENTS, ISS_TRUSS_PHASES } from '$lib/iss-assembly-phases';
+import { buildIss, buildShowcaseCraft, ZVEZDA_AFT_X } from './iss-station';
 import { SHOWCASE } from './showcase/capsules-commercial';
 
 const root = resolve(__dirname, '../../..');
@@ -34,28 +33,12 @@ const raw = json('static/data/docking-profiles/crew-dragon-demo-2.json') as Dock
 const p: DockingProfile = expandDockingProfile(raw);
 const step = (id: string) => dockingSteps(p).find((s) => s.id === id)!;
 
-function epochs(): Map<string, number> {
-  const m = new Map<string, number>();
-  const rows = [
-    ...(json('static/data/iss-modules.json') as { id: string; launch_date?: string }[]),
-    ...(json('static/data/iss-visitors.json') as { id: string; launch_date?: string }[]),
-    ...ISS_DOCK_EVENTS,
-    ...ISS_TRUSS_PHASES,
-  ];
-  for (const r of rows) if (r.launch_date) m.set(r.id, Date.parse(r.launch_date));
-  return m;
-}
-
 const build = () =>
-  createFlyDocking(
-    p,
-    {
-      station: buildIssProxyStation(),
-      chaser: SHOWCASE['crew-dragon'].build(),
-      visitor: (id: string) => buildIssVisitor(id as 'soyuz_ms' | 'progress_ms'),
-    },
-    { epochs: epochs() },
-  );
+  createFlyDocking(p, {
+    station: buildIss({ date: p.stationDate }),
+    chaser: SHOWCASE['crew-dragon'].build(),
+    visitor: buildShowcaseCraft,
+  });
 
 describe('the docking profile (W9)', () => {
   it('Demo-2 validates, and a capture before the burn ends does not', () => {
@@ -125,7 +108,8 @@ describe('the docking: geometry', () => {
       }
       return true;
     };
-    expect(vis('pma2')).toBe(false);
+    // PMA-2 with IDA-2 on Harmony's forward port is part of the model now
+    expect(vis('pma2')).toBe(true);
     let nauka = 0;
     let dock = 0;
     s.traverse((o) => {
@@ -134,22 +118,29 @@ describe('the docking: geometry', () => {
     });
     expect(nauka).toBe(0);
     expect(dock).toBe(0);
-    let harmony = 0;
-    s.traverse((o) => {
-      if (o.userData.moduleId === 'harmony' && o.visible) harmony++;
-    });
-    expect(harmony).toBeGreaterThan(0);
+    const count = (pred: (o: THREE.Object3D) => boolean) => {
+      let n = 0;
+      s.traverse((o) => {
+        if (pred(o) && o.visible) n++;
+      });
+      return n;
+    };
+    expect(count((o) => o.userData.moduleId === 'harmony')).toBeGreaterThan(0);
+    // Pirs still on Zvezda's nadir port; no iROSA (June 2021), no Bishop (December 2020)
+    expect(count((o) => o.userData.moduleId === 'pirs')).toBeGreaterThan(0);
+    expect(count((o) => o.name.startsWith('irosa_'))).toBe(0);
+    expect(count((o) => o.userData.animModuleId === 'add-bishop')).toBe(0);
     // the ships docked that day on their ports: Soyuz MS-16 above Poisk, Progress 74 below Pirs,
     // Progress 75 behind Zvezda's aft end
     const at = (port: string) =>
       new THREE.Box3()
         .setFromObject(s.getObjectByName(`neighbour-${port}`)!)
         .getCenter(new THREE.Vector3());
-    const zvezda = -2.58 * 12.7;
     expect(at('poisk-zenith').y).toBeGreaterThan(8);
     expect(at('pirs-nadir').y).toBeLessThan(-8);
-    expect(at('zvezda-aft').x).toBeLessThan(zvezda - 8);
-    expect(vis('pirs-2020')).toBe(true);
+    expect(at('zvezda-aft').x).toBeLessThan(ZVEZDA_AFT_X - 2);
+    // HTV-9 under Harmony
+    expect(at('harmony-nadir').y).toBeLessThan(-4);
   });
 
   it('the rings meet at contact, the waypoints sit at their ranges, the ring retracts', () => {
@@ -348,15 +339,11 @@ describe('Soyuz TM-31 to Zvezda aft (W9 step 3)', () => {
   const traw = json('static/data/docking-profiles/soyuz-tm-31.json') as DockingProfileRaw;
   const tp: DockingProfile = expandDockingProfile(traw);
   const tstep = (id: string) => dockingSteps(tp).find((s) => s.id === id)!;
-  const d = createFlyDocking(
-    tp,
-    {
-      station: buildIssProxyStation(),
-      chaser: CLASSIC['soyuz-tm'].build(),
-      visitor: (id: string) => buildIssVisitor(id as 'soyuz_ms' | 'progress_ms'),
-    },
-    { epochs: epochs() },
-  );
+  const d = createFlyDocking(tp, {
+    station: buildIss({ date: tp.stationDate }),
+    chaser: CLASSIC['soyuz-tm'].build(),
+    visitor: buildShowcaseCraft,
+  });
   const ring = () => {
     d.scene.updateMatrixWorld(true);
     return d.parts.chaser.getObjectByName('docking-port')!.getWorldPosition(new THREE.Vector3());
@@ -397,12 +384,11 @@ describe('Soyuz TM-31 to Zvezda aft (W9 step 3)', () => {
     expect(shown((o) => o.userData.animModuleId === 'truss-z1')).toBeGreaterThan(0);
     expect(shown((o) => o.name === 'pma3')).toBe(1);
     expect(shown((o) => o.name === 'pma2')).toBe(1);
-    expect(shown((o) => o.name === 'zvezda_engine_bell')).toBe(0);
+    expect(shown((o) => o.userData.animModuleId === 'truss-s0')).toBe(0);
   });
 
   it('comes in from behind along the aft axis, nose first, and the frames close', () => {
-    const zvezdaAft = -(2.58 + 1.03 / 2) * 12.7;
-    expect(port().x).toBeLessThan(zvezdaAft);
+    expect(port().x).toBeCloseTo(ZVEZDA_AFT_X, 3);
     d.update(tstep('hold:hover').t0 + 1, 16 / 9);
     expect(port().x - ring().x).toBeCloseTo(150, 0);
     const c = new THREE.Box3().setFromObject(d.parts.chaser).getCenter(new THREE.Vector3());

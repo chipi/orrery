@@ -6,8 +6,8 @@
  * data becomes independently importable + testable.
  *
  * Each entry's `id` matches a `userData.animModuleId` tag assigned to the
- * corresponding visiting-craft / truss segGroup / wingPair Group / iROSA
- * Mesh in `src/lib/iss-proxy-model.ts`. The assembly walker animates each
+ * corresponding visiting craft / truss segment / wing pair / iROSA in
+ * `src/lib/three/iss-station.ts`. The assembly walker animates each
  * part in at its real launch / install date instead of from frame 0.
  *
  * Companion data sources:
@@ -15,8 +15,8 @@
  *   - `getIssVisitors()` — flagship missions chosen as the synthetic
  *     "first-arrival" representatives for each visiting-craft family
  *
- * Note on "iROSA arrays": the 3 iROSA roll-out campaigns (Expeditions 65,
- * 67, 69) live inside `ISS_TRUSS_PHASES` as rows (ids prefixed
+ * Note on "iROSA arrays": the 4 iROSA campaigns (Expeditions 65, 68, 69,
+ * 75; 8 arrays, NASA Assembly Elements) live inside `ISS_TRUSS_PHASES` as rows (ids prefixed
  * `truss-irosa-…`), not a separate array — they're physically mounted on
  * the existing truss mast bases and animate in via the same walker.
  */
@@ -52,7 +52,7 @@ export const ISS_DOCK_EVENTS: readonly IssDockEvent[] = [
   {
     id: 'dock-progress_ms',
     name: 'Progress M1-3 — first ISS resupply',
-    launcher: 'Soyuz-U · uncrewed cargo to Zarya',
+    launcher: 'Soyuz-U · uncrewed cargo to Zvezda',
     launch_date: '2000-08-06',
   },
   {
@@ -69,7 +69,7 @@ export const ISS_DOCK_EVENTS: readonly IssDockEvent[] = [
   },
   {
     id: 'dock-cygnus',
-    name: 'Cygnus Orb-D1 — first Orbital ATK resupply',
+    name: 'Cygnus Orb-D1 — first Orbital Sciences resupply',
     launcher: 'Antares · demonstration cargo flight',
     launch_date: '2013-09-18',
   },
@@ -88,8 +88,9 @@ export const ISS_DOCK_EVENTS: readonly IssDockEvent[] = [
 ];
 
 /**
- * Truss-segment STS install flights (10 segments) + the 3 iROSA EVA
- * roll-out campaigns (`truss-irosa-*`) that mount on the existing mast
+ * Truss-segment STS install flights (10 segments), P6's move from Z1 to
+ * the port end, AMS-02, the Bishop airlock (`add-` for an element off the
+ * truss) and the 4 iROSA campaigns (`truss-irosa-*`) on the existing mast
  * bases. Animated in chronological order by the assembly walker.
  */
 export const ISS_TRUSS_PHASES: readonly IssTrussPhase[] = [
@@ -103,8 +104,8 @@ export const ISS_TRUSS_PHASES: readonly IssTrussPhase[] = [
   {
     id: 'truss-p6',
     name: 'P6 truss + first solar arrays (STS-97)',
-    launcher: 'STS-97 Endeavour · arrays 4A + 4B, first ISS solar power',
-    launch_date: '2000-12-01',
+    launcher: 'STS-97 Endeavour · arrays 2B + 4B on Z1, first US solar arrays',
+    launch_date: '2000-11-30',
   },
   {
     id: 'truss-s0',
@@ -149,27 +150,51 @@ export const ISS_TRUSS_PHASES: readonly IssTrussPhase[] = [
     launch_date: '2007-08-08',
   },
   {
+    id: 'truss-p6-move',
+    name: 'P6 moved to the port end of the truss (STS-120)',
+    launcher: 'STS-120 Discovery · P6 off Z1 onto P5, its arrays redeployed',
+    launch_date: '2007-10-23',
+  },
+  {
     id: 'truss-s6',
     name: 'S6 truss + final solar arrays 1B + 3B (STS-119)',
     launcher: 'STS-119 Discovery · completed the 8-wing solar array',
     launch_date: '2009-03-15',
   },
   {
+    id: 'truss-ams',
+    name: 'AMS-02 on the S3 truss (STS-134)',
+    launcher: 'STS-134 Endeavour · the Alpha Magnetic Spectrometer',
+    launch_date: '2011-05-16',
+  },
+  {
+    id: 'add-bishop',
+    name: 'Bishop airlock on Tranquility (SpaceX CRS-21)',
+    launcher: 'Falcon 9 · the first commercial airlock',
+    launch_date: '2020-12-06',
+  },
+  {
     id: 'truss-irosa-1',
-    name: 'iROSA arrays 2A + 4A roll-out (Expedition 65)',
-    launcher: 'EVA roll-out on existing 2A + 4A mast bases',
-    launch_date: '2021-06-25',
+    name: 'iROSA arrays 2B + 4B on P6 (Expedition 65)',
+    launcher: 'EVA installs on 16 and 25 June 2021',
+    launch_date: '2021-06-16',
   },
   {
     id: 'truss-irosa-2',
-    name: 'iROSA arrays 3A + 4B roll-out (Expedition 67)',
-    launcher: 'EVA roll-out continuing the upgrade',
-    launch_date: '2022-12-22',
+    name: 'iROSA arrays 3A + 4A on S4 and P4 (Expedition 68)',
+    launcher: 'EVA installs on 3 and 22 December 2022',
+    launch_date: '2022-12-03',
   },
   {
     id: 'truss-irosa-3',
-    name: 'iROSA arrays 1A + 1B roll-out (Expedition 69)',
-    launcher: 'EVA roll-out completing the iROSA upgrade',
-    launch_date: '2023-06-15',
+    name: 'iROSA arrays 1B + 1A on S6 and S4 (Expedition 69)',
+    launcher: 'EVA installs on 9 and 15 June 2023',
+    launch_date: '2023-06-09',
+  },
+  {
+    id: 'truss-irosa-4',
+    name: 'iROSA arrays 2A + 3B on P4 and S6 (Expedition 75)',
+    launcher: 'EVA installs on 29 October and 5 November 2026',
+    launch_date: '2026-10-29',
   },
 ];

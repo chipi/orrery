@@ -81,6 +81,43 @@ export type ApplyKind =
 //                                deployAnchor along a chosen deployAxis.
 
 /**
+ * A part's stay in the replay beyond its own event, from its userData; each value an event id (dock
+ * event, truss phase, module) or an ISO date:
+ * - `replacedBy` / `until`: gone from then (the craft that took its port; a ship that left);
+ * - `notBefore`: not in before then (a ship drawn on a port whose module came later);
+ * - `away: [from, to]`: not in between (its port lent to another ship).
+ */
+export interface AssemblyStay {
+  depart?: number;
+  from?: number;
+  away?: [number, number];
+}
+
+export function assemblyStay(
+  ud: Record<string, unknown>,
+  epochOf: (id: string) => number | undefined,
+): AssemblyStay {
+  const at = (x: unknown): number | undefined => {
+    if (typeof x !== 'string') return undefined;
+    const e = epochOf(x);
+    if (e !== undefined && !Number.isNaN(e)) return e;
+    const d = Date.parse(x);
+    return Number.isNaN(d) ? undefined : d;
+  };
+  const stay: AssemblyStay = {};
+  const depart = at(ud.replacedBy) ?? at(ud.until);
+  if (depart !== undefined) stay.depart = depart;
+  const from = at(ud.notBefore);
+  if (from !== undefined) stay.from = from;
+  if (Array.isArray(ud.away)) {
+    const a = at(ud.away[0]);
+    const b = at(ud.away[1]);
+    if (a !== undefined && b !== undefined) stay.away = [a, b];
+  }
+  return stay;
+}
+
+/**
  * Apply assembly state to a scene object (Mesh OR Group).
  *
  * - body: t<0 hidden, 0..1 fly-in from above (scale + y-pos), t>1 home
@@ -97,23 +134,28 @@ export function applyAssembly(
   state: AssemblyState,
   launchEpoch: number,
   kind: ApplyKind = 'body',
-  /** When the craft that takes this one's port arrives (`userData.replacedBy`): gone from then. A
-   *  replaced craft is hidden at home (the station's last state) and shown while the replay passes
-   *  its time. */
-  departEpoch?: number,
+  /** Its stay (`assemblyStay`), or when the craft that takes this one's port arrives: gone from
+   *  then. A departed craft is hidden at home (the station's last state) and shown while the
+   *  replay passes its time. */
+  stay?: number | AssemblyStay,
 ): void {
+  const s: AssemblyStay = typeof stay === 'number' ? { depart: stay } : (stay ?? {});
   if (!state.active) {
     obj.position.copy(home.pos);
     obj.scale.copy(home.scale);
     obj.visible = home.visible;
     return;
   }
-  const t = (state.nowEpoch - launchEpoch) / ANIM_WINDOW_MS;
-  if (t < 0 || (departEpoch !== undefined && state.nowEpoch >= departEpoch)) {
+  const now = state.nowEpoch;
+  const t = (now - Math.max(launchEpoch, s.from ?? -Infinity)) / ANIM_WINDOW_MS;
+  const gone =
+    (s.depart !== undefined && now >= s.depart) ||
+    (s.away !== undefined && now >= s.away[0] && now < s.away[1]);
+  if (t < 0 || gone) {
     obj.visible = false;
     return;
   }
-  const shown = departEpoch !== undefined || home.visible;
+  const shown = s.depart !== undefined || home.visible;
   if (t >= 1) {
     obj.visible = shown;
     obj.position.copy(home.pos);

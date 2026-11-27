@@ -57,6 +57,7 @@
     ANIM_WINDOW_MS,
     captureHomes,
     applyAssembly,
+    assemblyStay,
     currentChip,
     buildPiecewiseMapping,
   } from '$lib/station-assembly-anim';
@@ -334,7 +335,7 @@
       viewMode = '3d';
       syncUrl({ view: '3d' });
       // Restart 3D scene
-      void Promise.resolve().then(() => startThree());
+      void Promise.resolve().then(() => startThreeWithStation());
     } else {
       // From list, jump to top
       viewMode = '2d-top';
@@ -431,6 +432,7 @@
   });
 
   function stopThree() {
+    stationSeq++;
     cleanupThree?.();
     cleanupThree = undefined;
     // Imperative teardown of the Three.js canvas mounted below — not a
@@ -449,7 +451,7 @@
   function startThreeWhenSized() {
     if (!container) return;
     if (container.clientWidth > 0 && container.clientHeight > 0) {
-      startThree();
+      startThreeWithStation();
       return;
     }
     // Subscribe to the container's first non-zero size. ResizeObserver
@@ -458,7 +460,7 @@
       for (const entry of entries) {
         if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
           ro.disconnect();
-          startThree();
+          startThreeWithStation();
           return;
         }
       }
@@ -466,7 +468,22 @@
     ro.observe(container);
   }
 
-  function startThree() {
+  // A station may load on demand (the ISS's model is its own chunk); a stop or a newer start
+  // while it loads drops it.
+  let stationSeq = 0;
+  function startThreeWithStation() {
+    const seq = ++stationSeq;
+    Promise.resolve(config.buildStation()).then(
+      (station) => {
+        if (seq === stationSeq) startThree(station);
+      },
+      () => {
+        if (seq === stationSeq) viewMode = 'list';
+      },
+    );
+  }
+
+  function startThree(station: THREE.Group) {
     if (!browser || !container) return;
 
     // No WebGL context (the constructor throws on some devices, prod ORRERY-PROD-24, or hands
@@ -726,7 +743,6 @@
       }
     }
 
-    const station = config.buildStation();
     scene.add(station);
 
     // F.3 — microgravity axis overlay. Hidden by default; the lens
@@ -850,14 +866,13 @@
           mesh.visible = home.visible;
           continue;
         }
-        const replacedBy = mesh.userData.replacedBy as string | undefined;
         applyAssembly(
           mesh,
           home,
           state,
           launchEpoch,
           kind,
-          replacedBy ? launchEpochOf(replacedBy) : undefined,
+          assemblyStay(mesh.userData, launchEpochOf),
         );
       }
       assemblyApplied = true;

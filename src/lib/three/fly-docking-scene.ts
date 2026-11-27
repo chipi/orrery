@@ -13,10 +13,10 @@
  * the ring's travel, the turn, every camera move.
  *
  * Frame: world metres, the station's axes: +x its direction of flight (the port faces it), +y
- * zenith (the Earth below), z the orbit's normal, the origin on the station's centre. The ISS is
- * the /iss diagram model scaled to metres and drawn as of the profile's `stationDate`, its port
- * end at its sourced sizes (iss-docking-end.ts); Tiangong is the station's one model
- * (tiangong-station.ts), drawn whole as of the profile's date, and Mir likewise (mir-station.ts).
+ * zenith (the Earth below), z the orbit's normal, the origin on the station's centre. Each station
+ * is its one model, drawn whole in metres as of the profile's `stationDate`: the ISS
+ * (iss-station.ts, Destiny's centre on the origin), Tiangong (tiangong-station.ts) and Mir
+ * (mir-station.ts), the ships of the day on the model's own ports.
  * On the R-bar (STS-71 to Kristall) the port faces the Earth: the same frame, with the Earth and
  * the light turned so the Earth lies along +x and the zenith along -x.
  */
@@ -25,32 +25,17 @@ import type { DockingHold, DockingProfile } from '$lib/fly/docking-profile';
 import { parseGet } from '$lib/fly/return-profile';
 import { addDeployBackdrop } from './fly-deploy-scene';
 import { portraitFit } from './phone-framing';
-import { buildHarmonyForwardEnd, buildHtv, buildZvezdaAftEnd } from './iss-docking-end';
+import { ISS_HARMONY_FORWARD_X_M, ZVEZDA_AFT_X } from './iss-geometry';
 import { TIANHE_LEN_M, type TianheModel } from './tiangong-station';
 import { dockAt } from './station-kit';
 import { MIR_CORE_LEN_M, MIR_KRISTALL_APAS_X_M, MIR_KVANT1_LEN_M } from './mir-station';
 
-/** The diagram station's unit (iss-proxy-model.ts: 1 unit = 12.7 m). */
-export const ISS_UNIT_M = 12.7;
-/** Harmony's forward end face on the diagram station (its centre 0.66 + half its 0.57 length). */
-const HARMONY_FWD_X = (0.66 + 0.57 / 2) * ISS_UNIT_M;
-const HARMONY_X = 0.66 * ISS_UNIT_M;
-const HARMONY_R = 0.173 * ISS_UNIT_M;
+/** The ISS's pressurised stack, Harmony's forward port to Zvezda's aft one (iss-station.ts). */
+const ISS_STACK_M = ISS_HARMONY_FORWARD_X_M - ZVEZDA_AFT_X;
 const NMI_PER_KM = 1 / 1.852;
-/** The Russian ports on the diagram station (its units; iss-proxy-model.ts MODULE_BOXES): Poisk
- *  zenith and Pirs nadir on Zvezda (x -2.58), Zvezda's aft end, Rassvet nadir on Zarya. */
-const RUSSIAN_PORTS = {
-  'poisk-zenith': { pos: [-2.58, 0.531, 0], out: 'plusY' },
-  'pirs-nadir': { pos: [-2.58, -0.531, 0], out: 'minusY' },
-  'zvezda-aft': { pos: [-3.095, 0, 0], out: 'minusX' },
-  'rassvet-nadir': { pos: [-1.53, -0.67, 0], out: 'minusY' },
-} as const;
 /** Tianzhou's length, its docking face to its aft end (showcase/station-freighters.ts). */
 const TIANZHOU_LEN_M = 10.6;
 const MIN = 60;
-
-/** Zvezda's aft end on the diagram station (its centre -2.58 less half its 1.03 length). */
-const ZVEZDA_AFT_X = (2.58 + 1.03 / 2) * ISS_UNIT_M;
 
 /** The stations drawn whole, in metres: their length, the port's face to the far end. */
 const WHOLE_LEN_M = { tiangong: TIANHE_LEN_M, mir: MIR_CORE_LEN_M } as const;
@@ -58,13 +43,13 @@ const WHOLE_LEN_M = { tiangong: TIANHE_LEN_M, mir: MIR_CORE_LEN_M } as const;
 /** Which way the port faces (+1 forward, the direction of flight; -1 aft), how far its face stands
  *  from the station's centre along that way, and the station's length along that axis (m). */
 export function portFacing(p: DockingProfile): { dir: 1 | -1; back: number; len: number } {
-  if (p.port === 'zvezda-aft') return { dir: -1, back: ZVEZDA_AFT_X, len: 2 * ZVEZDA_AFT_X };
+  if (p.port === 'zvezda-aft') return { dir: -1, back: -ZVEZDA_AFT_X, len: ISS_STACK_M };
   // Kristall on Mir's forward port: its APAS out beyond the core's front, Kvant-1 behind the core
   if (p.port === 'kristall-apas') {
     const back = MIR_CORE_LEN_M / 2 + MIR_KRISTALL_APAS_X_M;
     return { dir: 1, back, len: back + MIR_CORE_LEN_M / 2 + MIR_KVANT1_LEN_M };
   }
-  if (p.target === 'iss') return { dir: 1, back: HARMONY_FWD_X, len: 2 * HARMONY_FWD_X };
+  if (p.target === 'iss') return { dir: 1, back: ISS_HARMONY_FORWARD_X_M, len: ISS_STACK_M };
   const len = WHOLE_LEN_M[p.target];
   return { dir: 1, back: len / 2, len };
 }
@@ -358,14 +343,12 @@ export function dockingPose(t: number, p: DockingProfile): DockingPose {
 }
 
 export interface FlyDockingModels {
-  /** The ISS: the /iss diagram station (buildIssProxyStation), at its own 1 unit = 12.7 m.
-   *  Tiangong: the station model in metres as of the date (buildTiangong). */
+  /** The station's model in metres as of the date (buildIss, buildTiangong, buildMir). */
   station: THREE.Group;
   /** The chaser's showcase model, standing nose up (+y): userData.dockingPort, and setNoseOpen
    *  (Dragon) or setRingRetract (Shenzhou). */
   chaser: THREE.Group;
-  /** The ships docked on the date: the /iss diagram's ('soyuz_ms', 'progress_ms';
-   *  `buildIssVisitor`), Tianzhou's showcase model ('tianzhou'). */
+  /** The ships docked on the date, by the profile's neighbour id: their showcase models. */
   visitor?: (id: string) => THREE.Group | null | undefined;
 }
 
@@ -379,122 +362,24 @@ export interface FlyDocking {
   dispose: () => void;
 }
 
-/**
- * Show the diagram station as it stood on `dateMs`: each part with a launch epoch after it is
- * hidden; the visiting ships of the /iss model (`dock-*`), its PMA-2 and Harmony's forward wrap
- * (the docking end is drawn here at its real size) are hidden always.
- */
-export function configureStation(
-  station: THREE.Object3D,
-  epochs: ReadonlyMap<string, number>,
-  dateMs: number,
-): void {
-  station.traverse((o) => {
-    if (o === station) return;
-    // PMA-2 and Harmony's forward blanket wrap: the docking end is drawn at its real size instead.
-    // The model's dashed approach corridors belong to its present-day visitors.
-    if (o.name === 'pma2' || o.name === 'mli_harmony' || o.name.startsWith('corridor_')) {
-      o.visible = false;
-      return;
-    }
-    const id = (o.userData.animModuleId ?? o.userData.moduleId) as string | undefined;
-    if (!id) return;
-    if (id.startsWith('dock-')) {
-      o.visible = false;
-      return;
-    }
-    const e = epochs.get(id);
-    if (e !== undefined && e > dateMs) o.visible = false;
-  });
-}
-
-/** The ISS as of the date, its forward port end, and the ships on its other ports. */
-function rigIss(
-  scene: THREE.Scene,
-  profile: DockingProfile,
-  models: FlyDockingModels,
-  epochs: ReadonlyMap<string, number>,
-): THREE.Object3D {
-  const station = models.station;
-  station.scale.setScalar(ISS_UNIT_M);
-  configureStation(station, epochs, Date.parse(profile.stationDate));
-  scene.add(station);
-  // Before Destiny (February 2001) PMA-2 sat on Unity's forward port and PMA-3 (October 2000) on
-  // its nadir port; the diagram draws them where they are now.
-  const dateMs = Date.parse(profile.stationDate);
-  const destiny = epochs.get('destiny');
-  if (destiny !== undefined && dateMs < destiny) {
-    const unityFwd = -0.59 + 0.43 / 2 + 0.075;
-    station.traverse((o) => {
-      if (o.name === 'pma2') {
-        o.visible = true;
-        o.position.set(unityFwd, 0, 0);
-      } else if (o.name === 'pma3') {
-        o.visible = dateMs >= (epochs.get('truss-z1') ?? Infinity);
-        o.position.set(-0.59, -(0.18 + 0.075), 0);
-      }
-    });
-  }
-  let end;
-  if (profile.port === 'zvezda-aft') {
-    // the diagram's engine bell sits on the docking axis: the docking unit replaces it
-    station.traverse((o) => {
-      if (o.name === 'zvezda_engine_bell') o.visible = false;
-    });
-    end = buildZvezdaAftEnd();
-    end.rotation.y = Math.PI;
-    end.position.x = -ZVEZDA_AFT_X - 0.32;
-  } else {
-    end = buildHarmonyForwardEnd();
-    end.position.x = HARMONY_FWD_X;
-  }
-  scene.add(end);
-  for (const n of profile.neighbours) {
-    if (n.id === 'htv') {
-      const htv = buildHtv();
-      htv.position.set(HARMONY_X, -HARMONY_R, 0);
-      scene.add(htv);
-      continue;
-    }
-    // The Soyuz and Progress: the diagram's own ships on the diagram's ports, scaled with it.
-    const ship = models.visitor?.(n.id === 'soyuz-ms' ? 'soyuz_ms' : 'progress_ms');
-    const at = RUSSIAN_PORTS[n.port as keyof typeof RUSSIAN_PORTS];
-    if (!ship || !at) continue;
-    ship.position.set(at.pos[0], at.pos[1], at.pos[2]);
-    if (at.out === 'minusY') ship.rotation.x = Math.PI;
-    else if (at.out === 'minusX') ship.rotation.z = Math.PI / 2;
-    ship.name = `neighbour-${n.port}`;
-    station.add(ship);
-    // Pirs was still on Zvezda's nadir port in 2020; the diagram no longer draws it (deorbited
-    // 2021), so it is drawn here at the diagram's Pirs size when a ship sits on it.
-    if (n.port === 'pirs-nadir') {
-      const pirs = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.1, 0.1, 0.32, 20),
-        new THREE.MeshStandardMaterial({ color: 0xe8e8ec, roughness: 0.6 }),
-      );
-      pirs.name = 'pirs-2020';
-      pirs.position.set(-2.58, -0.371, 0);
-      station.add(pirs);
-    }
-  }
-  return end.userData.dockingPort;
-}
-
-/** A station drawn whole (Tianhe, Mir's core), its centre on the origin (its own origin is the
- *  forward port's face), and Tianzhou-2 on Tianhe's aft port. */
+/** The station drawn whole: Tianhe and Mir's core with their centre on the origin (their own
+ *  origin is the forward port's face), the ISS with Destiny's centre on it (its own origin); the
+ *  ships of the day on the model's ports, Tianzhou-2 on Tianhe's aft port. */
 function rigWhole(
   scene: THREE.Scene,
   profile: DockingProfile,
   models: FlyDockingModels,
 ): THREE.Object3D {
   const station = models.station as TianheModel;
-  // its own origin is the front face of the core (Tianhe, Mir's core)
-  station.position.x = WHOLE_LEN_M[profile.target as keyof typeof WHOLE_LEN_M] / 2;
+  // its own origin is the front face of the core (Tianhe, Mir's core); the ISS's is Destiny's centre
+  if (profile.target !== 'iss')
+    station.position.x = WHOLE_LEN_M[profile.target as keyof typeof WHOLE_LEN_M] / 2;
   scene.add(station);
+  const ports = (station.userData as { ports?: Record<string, THREE.Object3D> }).ports;
   for (const n of profile.neighbours) {
-    // Mir's ships sit on the model's own ports, as on /mir (Soyuz TM-21 on Kvant-1's aft port)
-    const port = (station.userData as { ports?: Record<string, THREE.Object3D> }).ports?.[n.port];
-    if (profile.target === 'mir' && port) {
+    // the ISS's and Mir's ships sit on the model's own ports, as on their pages
+    const port = ports?.[n.port];
+    if (profile.target !== 'tiangong' && port) {
       const ship = models.visitor?.(n.id);
       if (!ship) continue;
       dockAt(ship, port, station);
@@ -510,13 +395,14 @@ function rigWhole(
     ship.name = `neighbour-${n.port}`;
     station.add(ship);
   }
+  if (profile.target === 'iss') return ports![profile.port];
   return station.userData.dockingPort;
 }
 
 export function createFlyDocking(
   profile: DockingProfile,
   models: FlyDockingModels,
-  opts: { earthTextureUrl?: string; epochs?: ReadonlyMap<string, number> } = {},
+  opts: { earthTextureUrl?: string } = {},
 ): FlyDocking {
   const scene = new THREE.Scene();
   const km = profile.altitudeKm * NMI_PER_KM;
@@ -543,10 +429,7 @@ export function createFlyDocking(
   });
   const station = models.station;
   const { dir } = portFacing(profile);
-  const portObj =
-    profile.target !== 'iss'
-      ? rigWhole(scene, profile, models)
-      : rigIss(scene, profile, models, opts.epochs ?? new Map());
+  const portObj = rigWhole(scene, profile, models);
   scene.updateMatrixWorld(true);
   const portWorld = portObj.getWorldPosition(new THREE.Vector3());
   // the station's centre on its axis (the frame's origin)

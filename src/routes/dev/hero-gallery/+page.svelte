@@ -38,7 +38,7 @@
   import { buildLauncherModel } from '$lib/three/launcher-models';
   import { buildSatelliteModel } from '$lib/earth-satellite-models';
   import { buildLaunchpadModel } from '$lib/earth-launchpad-models';
-  import { buildIssProxyStation } from '$lib/iss-proxy-model';
+  import { buildIssPage } from '$lib/three/iss-station';
   import { buildTiangongPage } from '$lib/three/tiangong-station';
   import { buildVenusLanderModel } from '$lib/venus-lander-models';
 
@@ -213,7 +213,7 @@
       ['__generic__', '#9aa'],
     ].map(([id, col]) => ({ id, label: id, build: () => buildSatelliteModel(id, col) })),
     facilities: [
-      { id: 'iss', label: 'ISS', build: () => buildIssProxyStation() },
+      { id: 'iss', label: 'ISS', build: () => buildIssPage() },
       { id: 'tiangong', label: 'Tiangong', build: () => buildTiangongPage() },
       {
         id: 'venera',

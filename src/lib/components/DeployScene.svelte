@@ -168,7 +168,6 @@
                 // the Soyuz already on the station (Soyuz TM-21 during STS-71)
                 visitor: (id: string) => caps.SHOWCASE[id]?.build(),
               },
-              epochs: undefined,
             }))
           : p.target === 'tiangong'
             ? Promise.all([
@@ -180,27 +179,25 @@
                   chaser: fr.SHOWCASE[p.chaser].build(),
                   visitor: (id: string) => fr.SHOWCASE[id]?.build(),
                 },
-                epochs: undefined,
               }))
             : Promise.all([
-                import('$lib/iss-proxy-model'),
+                import('$lib/three/iss-station'),
                 // the Soyuz is a classic capsule, Crew Dragon a commercial one
                 p.chaser.startsWith('soyuz')
                   ? import('$lib/three/showcase/capsules-classic')
                   : import('$lib/three/showcase/capsules-commercial'),
-                import('$lib/ar/ar-assembly').then((a) => a.loadStationEpochs('iss')),
-              ]).then(([iss, caps, epochs]) => ({
+              ]).then(([iss, caps]) => ({
                 models: {
-                  station: iss.buildIssProxyStation(),
+                  station: iss.buildIss({ date: p.stationDate }),
                   chaser: caps.SHOWCASE[p.chaser].build(),
-                  visitor: (id: string) => iss.buildIssVisitor(id as 'soyuz_ms' | 'progress_ms'),
+                  // the ships on the station that day (HTV-9, Soyuz MS-16, two Progress)
+                  visitor: (id: string) => iss.buildShowcaseCraft(id),
                 },
-                epochs,
               }));
       void Promise.all([models, import('$lib/three/fly-docking-scene')]).then(
-        ([{ models: mdl, epochs }, dock]) => {
+        ([{ models: mdl }, dock]) => {
           if (unmounted) return;
-          const d = dock.createFlyDocking(p, mdl, { earthTextureUrl, epochs });
+          const d = dock.createFlyDocking(p, mdl, { earthTextureUrl });
           stop = start(d);
         },
       );

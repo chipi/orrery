@@ -10,7 +10,7 @@ export const isArStation = (t: string): t is ModularStationId =>
   t === 'iss' || t === 'tiangong' || t === 'mir';
 
 export async function loadArStation(type: ModularStationId): Promise<THREE.Group> {
-  if (type === 'iss') return (await import('../iss-proxy-model')).buildIssProxyStation();
+  if (type === 'iss') return (await import('../three/iss-station')).buildIssPage();
   if (type === 'tiangong') return (await import('../three/tiangong-station')).buildTiangongPage();
   return (await import('../three/mir-station')).buildMirPage();
 }

@@ -23,8 +23,7 @@
  */
 import * as THREE from 'three';
 import { mergeStatic } from './merge-static';
-import { addPort, dockAt, frozenVisitor, mat, tag, wingPair } from './station-kit';
-import { xCyl, xRing } from './iss-docking-end';
+import { addPort, dockAt, frozenVisitor, mat, tag, wingPair, xCyl, xRing } from './station-kit';
 import { SHOWCASE as FREIGHTERS } from './showcase/station-freighters';
 
 export { dockAt };

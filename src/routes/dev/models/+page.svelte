@@ -54,7 +54,7 @@
   import { buildBeagle2Hotspot } from '$lib/hotspot-models/beagle-2';
   import { buildSatelliteModel } from '$lib/earth-satellite-models';
   import { buildLaunchpadModel } from '$lib/earth-launchpad-models';
-  import { buildIssProxyStation } from '$lib/iss-proxy-model';
+  import { buildIssPage } from '$lib/three/iss-station';
   import { buildTiangongPage } from '$lib/three/tiangong-station';
   import { buildMir, buildMirPage } from '$lib/three/mir-station';
   import { buildLauncherModel } from '$lib/three/launcher-models';
@@ -388,7 +388,7 @@
       family: 'venus',
       build: () => buildVenusLanderModel('venera-13', 'lander', '#c9a45a', 'Roscosmos'),
     },
-    { id: 'iss', label: 'ISS proxy', family: 'station', build: () => buildIssProxyStation() },
+    { id: 'iss', label: 'ISS', family: 'station', build: () => buildIssPage() },
     {
       id: 'tiangong',
       label: 'Tiangong',

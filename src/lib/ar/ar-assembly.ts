@@ -21,6 +21,7 @@ import * as THREE from 'three';
 import {
   captureHomes,
   applyAssembly,
+  assemblyStay,
   buildPiecewiseMapping,
   ANIM_WINDOW_MS,
   type AssemblyState,
@@ -151,14 +152,13 @@ export function startArStationAssembly(
         mesh.visible = home.visible;
         continue;
       }
-      const replacedBy = mesh.userData.replacedBy as string | undefined;
       applyAssembly(
         mesh,
         home,
         state,
         launchEpoch,
         kind,
-        replacedBy ? epochs.get(replacedBy) : undefined,
+        assemblyStay(mesh.userData, (id) => epochs.get(id)),
       );
     }
   }

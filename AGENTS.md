@@ -191,7 +191,7 @@ Superseded (do not use): ADR-002 (vanilla JS), ADR-003 (Vite standalone), ADR-00
 │   │   │   ├── types.ts                  ← SurfaceSceneConfig — 8 body-justified knobs
 │   │   │   ├── README.md                 ← contract: before adding a 9th knob, read this
 │   │   │   └── debug-info.ts, register-{moon,mars}-hotspot-builders.ts
-│   │   ├── iss-proxy-model.ts            ← ISS proxy model + module pickability (ADR-040/041)
+│   │   ├── three/iss-station.ts          ← one ISS model by date, page + AR + dockings (ADR-100)
 │   │   ├── three/tiangong-station.ts     ← one Tiangong model, page + AR + docking (ADR-048 amendment)
 │   │   ├── three/mir-station.ts          ← one Mir model by date, page + AR + dockings (ADR-099)
 │   │   ├── moon-marker-category.ts       ← category fallback for unknown lunar mission ids

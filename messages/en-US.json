@@ -857,7 +857,7 @@
   "iss_btn_spin": "SPIN",
   "iss_btn_spin_title": "Pause / resume station spin",
   "iss_canvas_aria": "Interactive 3D model of the International Space Station. Drag to orbit the view; tap a module to open details.",
-  "iss_docked_legend": "DOCKED · RU 2 · US 4 · JP 1",
+  "iss_docked_legend": "DOCKED · RU 2 · US 3 · JP 1",
   "iss_fallback_memory": "Low-memory mode: list view first. Use the toggle to try 3D.",
   "iss_fallback_perf": "3D mode looked slow on this device — switched to the list. Use the toggle to try 3D again.",
   "iss_hud_aria": "ISS view controls",

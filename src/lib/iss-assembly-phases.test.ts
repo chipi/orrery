@@ -45,10 +45,10 @@ describe('ISS_TRUSS_PHASES', () => {
     expect(ISS_TRUSS_PHASES.length).toBeGreaterThan(0);
   });
 
-  it('has 10 STS truss installs + 3 iROSA roll-out campaigns = 13 phases', () => {
-    expect(ISS_TRUSS_PHASES).toHaveLength(13);
+  it('has 10 STS truss installs, the P6 move, AMS-02, Bishop and 4 iROSA pairs = 17 phases', () => {
+    expect(ISS_TRUSS_PHASES).toHaveLength(17);
     const iROSAs = ISS_TRUSS_PHASES.filter((p) => p.id.startsWith('truss-irosa-'));
-    expect(iROSAs).toHaveLength(3);
+    expect(iROSAs).toHaveLength(4);
   });
 
   it('all entries have the required fields populated', () => {
@@ -60,9 +60,9 @@ describe('ISS_TRUSS_PHASES', () => {
     }
   });
 
-  it('all ids carry the "truss-" prefix', () => {
+  it('all ids carry the "truss-" prefix, or "add-" for an element off the truss', () => {
     for (const p of ISS_TRUSS_PHASES) {
-      expect(p.id.startsWith('truss-')).toBe(true);
+      expect(/^(truss|add)-/.test(p.id)).toBe(true);
     }
   });
 

@@ -69,7 +69,7 @@ export interface StationRouteConfig {
   loadModules(locale: string): Promise<StationModule[]>;
   loadVisitors(locale: string): Promise<StationModule[]>;
   loadGallery(moduleId: string): Promise<string[]>;
-  buildStation(): THREE.Group;
+  buildStation(): THREE.Group | Promise<THREE.Group>;
 
   blueprint: {
     build(modules: StationModule[], visitors: StationModule[]): BlueprintModule[];

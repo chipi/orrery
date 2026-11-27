@@ -263,6 +263,9 @@ export function buildPayload(
   // A winged orbiter (the Shuttle) is the showcase craft in its bay, not a capsule on the stack.
   const coastOfCraft = !probe && spacecraftId ? getEarthOrbitCoast(spacecraftId) : null;
   const capsuleId = coastOfCraft && !coastOfCraft.winged ? coastOfCraft.capsuleId : undefined;
+  // An Apollo CSM rides exposed under its escape tower on every flight, the Moon flights too
+  // (which have no Earth-orbit coast, so no capsule id).
+  const apolloCsm = !!craft && !!spacecraftId && APOLLO_CSM_MISSIONS.has(spacecraftId);
   // Artemis flights ride Orion (crew module + service module + wings): the cruise model, not
   // the generic bus every SLS flight showed before.
   const orion =
@@ -311,14 +314,14 @@ export function buildPayload(
   model.position.copy(center.multiplyScalar(-k));
   // A capsule rides heat-shield-down ON the stage: seat its base at the mount
   // rather than centre-mounting it like a satellite (else it sinks into the stage).
-  if (capsuleId) model.position.y += (size.y * k) / 2;
+  if (capsuleId || apolloCsm) model.position.y += (size.y * k) / 2;
   const holder = new THREE.Group();
   holder.add(model);
   // A true-scale craft narrower than its stage rides on a tapered adapter (Saturn's SLA,
   // ~3 × the radius step tall), not perched on the flat stage top.
   const craftR = ((craft?.userData.bodyDiameterM as number | undefined) ?? 0) * k * 0.5;
   const topR = stageTopRadius ?? bodyRadius ?? 0;
-  if (craft && capsuleId && launcherHeightM && craftR > 0 && craftR < topR * 0.9) {
+  if (craft && (capsuleId || apolloCsm) && launcherHeightM && craftR > 0 && craftR < topR * 0.9) {
     const taperH = (topR - craftR) * 6;
     const taper = new THREE.Mesh(
       new THREE.CylinderGeometry(craftR, topR, taperH, 32, 1, false),
@@ -343,7 +346,7 @@ export function buildPayload(
   }
   // Apollo CSMs fly under the launch escape tower (~10 m, a 0.66 m motor on a truss), jettisoned
   // early in the ascent with the boost protective cover.
-  if (craft && launcherHeightM && spacecraftId && APOLLO_CSM_MISSIONS.has(spacecraftId)) {
+  if (apolloCsm && launcherHeightM) {
     const top = new THREE.Box3().setFromObject(holder).max.y;
     const les = new THREE.Group();
     const white = new THREE.MeshStandardMaterial({ color: 0xe9e7e1, roughness: 0.5 });
@@ -371,15 +374,16 @@ export function buildPayload(
   }
   // Orion flies under the launch-abort tower and panels, not a payload fairing: once they
   // jettison it rides in the open, so the scene shows it rather than a stowed shroud.
-  if (orion) holder.userData.exposedAfterFairing = true;
-  if (capsuleId) {
+  if (orion || (craft && spacecraftId && ORION_MISSIONS.test(spacecraftId)))
+    holder.userData.exposedAfterFairing = true;
+  if (capsuleId || apolloCsm) {
     holder.userData.isCapsule = true;
     // Soviet/Chinese capsules flew under an aerodynamic nose fairing that
     // jettisoned once past the atmosphere (Vostok's shroud dropped at ~T+2:34) —
     // they did NOT ride a bare capsule exposed the way Mercury/Gemini/Apollo/
     // Dragon did. Tag them so the scene rides them under a shroud, then exposes
     // the capsule after jettison.
-    if (FAIRED_CAPSULES.has(capsuleId)) holder.userData.fairedCapsule = true;
+    if (capsuleId && FAIRED_CAPSULES.has(capsuleId)) holder.userData.fairedCapsule = true;
   }
   return holder;
 }
@@ -387,7 +391,16 @@ export function buildPayload(
 /** Missions whose payload is a full Apollo CSM (with its launch escape tower). */
 const APOLLO_CSM_MISSIONS = new Set([
   'apollo7',
+  'apollo8',
   'apollo9',
+  'apollo10',
+  'apollo11',
+  'apollo12',
+  'apollo13',
+  'apollo14',
+  'apollo15',
+  'apollo16',
+  'apollo17',
   'skylab-2',
   'skylab-3',
   'skylab-4',

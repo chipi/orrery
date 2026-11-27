@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { FLY_CRAFT_MISSIONS, flyCraft, flyCraftSource, preloadFlyCraft } from './fly-craft';
+import {
+  FLY_CRAFT_MISSIONS,
+  fitCraft,
+  flyCraft,
+  flyCruiseCraft,
+  flyCraftSource,
+  preloadFlyCraft,
+} from './fly-craft';
 import { buildPayload } from './ascent-scene';
 
 describe('fly-craft', () => {
@@ -15,6 +22,22 @@ describe('fly-craft', () => {
     // Taller than wide (the full CSM, not the bare CM), body width ≈ 0.92 × the stage.
     expect(w.y).toBeGreaterThan(2 * 2 * 0.92);
   });
+
+  it('fits every showcase cruise craft in at most 120 meshes (merged by material)', async () => {
+    const over: string[] = [];
+    for (const id of FLY_CRAFT_MISSIONS) {
+      await preloadFlyCraft(id);
+      const g = flyCraft(id);
+      if (!g) continue;
+      const fitted = fitCraft(g, 2);
+      let n = 0;
+      fitted.traverse((o) => {
+        if ((o as THREE.Mesh).isMesh && o.visible) n++;
+      });
+      if (n > 120) over.push(`${id} ${n}`);
+    }
+    expect(over).toEqual([]);
+  }, 60_000);
 
   it('missions without a showcase craft resolve false', async () => {
     expect(await preloadFlyCraft('curiosity')).toBe(false);
@@ -94,4 +117,40 @@ describe('fly-craft: a mission flies its own craft wherever one exists', () => {
     // No 3D craft exists for these (Starship Flight 5 is drawn by the launch scenes).
     expect(generic.sort()).toEqual(['starship-flight-5']);
   }, 60_000);
+});
+
+describe('fly-craft: the W5 cruise craft', () => {
+  it('flies Apollo 11 to the Moon as the CSM docked nose-down on the LM', async () => {
+    expect(await preloadFlyCraft('apollo11')).toBe(true);
+    const stack = flyCruiseCraft('apollo11')!;
+    expect(stack.children).toHaveLength(2);
+    const [lm, csm] = stack.children;
+    const lmBox = new THREE.Box3().setFromObject(lm);
+    const csmBox = new THREE.Box3().setFromObject(csm);
+    expect(csmBox.min.y).toBeGreaterThanOrEqual(lmBox.max.y - 1e-6);
+    expect(csm.rotation.x).toBeCloseTo(Math.PI, 6);
+    // the launch and the parking orbit fly the CSM alone
+    expect(flyCraft('apollo11')!.children.length).toBeGreaterThan(0);
+    expect(new THREE.Box3().setFromObject(flyCraft('apollo11')!).max.y).toBeLessThan(
+      new THREE.Box3().setFromObject(stack).max.y,
+    );
+  });
+
+  it('flies Lunokhod on its landing stage, ramps and lid stowed', async () => {
+    expect(await preloadFlyCraft('luna17')).toBe(true);
+    const g = flyCraft('luna17')!;
+    expect(g.getObjectByName('rover')).toBeDefined();
+    for (const name of ['ramps', 'lid']) {
+      const parts: THREE.Object3D[] = [];
+      g.traverse((o) => void (o.name === name && parts.push(o)));
+      expect(parts.length, name).toBeGreaterThan(0);
+      for (const p of parts) expect(p.visible, name).toBe(false);
+    }
+  });
+
+  it('flies Chang’e 4 with its ramps stowed and Artemis on Orion', async () => {
+    expect(await preloadFlyCraft('change4')).toBe(true);
+    expect(flyCraft('change4')!.getObjectByName('ramps')!.visible).toBe(false);
+    expect(flyCraftSource('artemis2')).toEqual(['capsules-commercial', 'orion']);
+  });
 });

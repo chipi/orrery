@@ -14,6 +14,10 @@
  * are added to `root` with the sources' transforms baked in, each placed at its own centre.
  * Materials are bucketed by identity: give each pickable module its own materials, or the
  * selection highlight (which writes the material's emissive) lights every module sharing one.
+ *
+ * `intoPinned`: a pinned part is kept as it is, but its own static parts are merged into it (as
+ * if it were a root of its own). For a model nothing reaches inside, such as a /fly cruise craft
+ * whose solar-array groups carry a flag: the group still turns and is still found by name.
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -38,12 +42,14 @@ function mergeable(m: THREE.Mesh): boolean {
   );
 }
 
-/** The geometry in `root`'s frame, indexed, with exactly position, normal and uv. */
+/** The geometry in `root`'s frame, indexed, with position, normal, uv and any vertex colours. */
 function baked(m: THREE.Mesh, toRoot: THREE.Matrix4): THREE.BufferGeometry {
   const src = m.geometry as THREE.BufferGeometry;
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', src.attributes.position.clone());
   if (src.attributes.normal) g.setAttribute('normal', src.attributes.normal.clone());
+  // vertex-coloured parts (the orbiter's tiles) keep their colours
+  if (src.attributes.color) g.setAttribute('color', src.attributes.color.clone());
   const n = src.attributes.position.count;
   g.setAttribute(
     'uv',
@@ -69,7 +75,7 @@ export interface MergeStats {
   after: number;
 }
 
-export function mergeStatic(root: THREE.Object3D): MergeStats {
+export function mergeStatic(root: THREE.Object3D, opts: { intoPinned?: boolean } = {}): MergeStats {
   root.updateMatrixWorld(true);
   const rootInv = root.matrixWorld.clone().invert();
   const buckets = new Map<
@@ -78,9 +84,16 @@ export function mergeStatic(root: THREE.Object3D): MergeStats {
   >();
   const matIds = new Map<THREE.Material, number>();
   let before = 0;
+  let inner = 0;
 
   const walk = (o: THREE.Object3D) => {
     if (o !== root && pinned(o)) {
+      if (opts.intoPinned && !(o as THREE.Mesh).isMesh) {
+        const st = mergeStatic(o, opts);
+        before += st.before;
+        inner += st.before - st.after;
+        return;
+      }
       o.traverse((d) => {
         if ((d as THREE.Mesh).isMesh) before++;
       });
@@ -130,5 +143,5 @@ export function mergeStatic(root: THREE.Object3D): MergeStats {
     root.add(b.mesh);
     merged += b.src.length - 1;
   }
-  return { before, after: before - merged };
+  return { before, after: before - merged - inner };
 }

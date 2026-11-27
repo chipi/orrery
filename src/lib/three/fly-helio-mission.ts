@@ -4,7 +4,7 @@ import { SCALE_3D } from '$lib/fly-scene-constants';
 import type { Vec2 } from '$lib/physics/transfer/mission-arc';
 import { buildInterplanetarySpacecraft } from '$lib/three/interplanetary-spacecraft-models';
 import { buildLanderCruiseCraft } from '$lib/three/lander-cruise-models';
-import { fitCraft, flyCraft, flyCraftSource, preloadFlyCraft } from '$lib/three/fly-craft';
+import { fitCraft, flyCruiseCraft, flyCraftSource, preloadFlyCraft } from '$lib/three/fly-craft';
 import type { OrbitInsertionEngineKind } from '$lib/physics/transfer/orbit-insertion-burns';
 import {
   buildTubeGeometry,
@@ -97,7 +97,7 @@ export function buildHelioMissionOverlays(deps: HelioMissionDeps): HelioMissionO
       scModel = null;
     }
     // The mission's central model (fly-craft.ts) when it has one, else the older builders.
-    const craft = flyCraft(missionId);
+    const craft = flyCruiseCraft(missionId);
     scModel =
       (craft ? fitCraft(craft, 2) : null) ??
       buildInterplanetarySpacecraft(missionId) ??

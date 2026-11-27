@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { buildInterplanetarySpacecraft } from '$lib/three/interplanetary-spacecraft-models';
 import { buildLanderCruiseCraft } from '$lib/three/lander-cruise-models';
-import { fitCraft, flyCraft, flyCraftSource, preloadFlyCraft } from '$lib/three/fly-craft';
+import { fitCraft, flyCruiseCraft, flyCraftSource, preloadFlyCraft } from '$lib/three/fly-craft';
 import { buildTubeFromPoints } from '$lib/three/glow-line';
 import { phaseIndexAt } from '$lib/orbital/sample-cislunar-spacecraft';
 import { onLayerChange } from '$lib/science-layers';
@@ -147,7 +147,7 @@ export function buildCislunarReactiveOverlays(
       craftModel = null;
     }
     // The mission's central model (fly-craft.ts) when it has one, else the older builders.
-    const shown = flyCraft(missionId);
+    const shown = flyCruiseCraft(missionId);
     const built =
       (shown ? fitCraft(shown, 2) : null) ??
       buildLanderCruiseCraft(missionId) ??

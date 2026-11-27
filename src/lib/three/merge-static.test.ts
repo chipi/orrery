@@ -95,6 +95,39 @@ describe('mergeStatic', () => {
     expect(wing.children).toHaveLength(2);
   });
 
+  it('with intoPinned, merges inside a moving subtree and keeps the subtree', () => {
+    const { root, wing, bell } = model();
+    const t0 = tris(root);
+    const stats = mergeStatic(root, { intoPinned: true });
+    expect(stats.before).toBe(11);
+    // as before, and the wing's two panels -> 1 inside the wing
+    expect(stats.after).toBe(5);
+    expect(meshes(root)).toHaveLength(5);
+    expect(tris(root)).toBe(t0);
+    expect(wing.parent).toBe(root);
+    expect(wing.userData.tracksSun).toBe(true);
+    expect(wing.children).toHaveLength(1);
+    expect(root.getObjectByName('engine_bell')).toBe(bell);
+  });
+
+  it('keeps vertex colours (the orbiter tiles)', () => {
+    const root = new THREE.Group();
+    const vc = new THREE.MeshStandardMaterial({ vertexColors: true });
+    for (let i = 0; i < 2; i++) {
+      const g = new THREE.BoxGeometry(1, 1, 1);
+      const n = g.attributes.position.count;
+      g.setAttribute('color', new THREE.Float32BufferAttribute(new Array(n * 3).fill(0.6), 3));
+      const m = new THREE.Mesh(g, vc);
+      m.position.x = i * 2;
+      root.add(m);
+    }
+    mergeStatic(root);
+    expect(meshes(root)).toHaveLength(1);
+    const col = meshes(root)[0].geometry.attributes.color;
+    expect(col).toBeDefined();
+    expect(col.getX(0)).toBeCloseTo(0.6, 5);
+  });
+
   it('rewinds a mirrored part so its faces still point outward', () => {
     const root = new THREE.Group();
     const mat = new THREE.MeshStandardMaterial();

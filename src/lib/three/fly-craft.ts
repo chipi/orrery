@@ -5,6 +5,8 @@
  */
 import * as THREE from 'three';
 import type { ShowcaseModel } from './showcase/types';
+import { mergeStatic } from './merge-static';
+import { lunokhodOnStage, STOWED } from './lander-stacks';
 
 type Family = Record<string, unknown> & { SHOWCASE?: Record<string, ShowcaseModel> };
 
@@ -72,6 +74,25 @@ const FLY_CRAFT: Record<string, readonly [string, string]> = {
   // IM-1 (Nova-C Odysseus), shown upright on its legs.
   'im-1': ['landers', 'buildNovaC'],
   'im-2': ['landers', 'buildNovaC'],
+  // W5 (2026-11-27): craft that flew to the Moon as they landed, and Orion.
+  ...Object.fromEntries(
+    [1, 2, 3, 4, 5].map((n) => [`artemis${n}`, ['capsules-commercial', 'orion'] as const]),
+  ),
+  ...Object.fromEntries(
+    [10, 11, 12, 13, 14, 15, 16, 17].map((n) => [
+      `apollo${n}`,
+      ['station-freighters', 'apollo-csm-block-ii'] as const,
+    ]),
+  ),
+  luna17: ['lunar-landers-east', 'lunokhodOnStage'],
+  luna21: ['lunar-landers-east', 'lunokhodOnStage'],
+  beresheet: ['lunar-landers-west', 'beresheet'],
+  'blue-moon-mk1': ['lunar-landers-west', 'blue-moon-mk1'],
+  slim: ['lunar-landers-west', 'slim'],
+  change3: ['lunar-landers-east', 'change-3'],
+  change4: ['lunar-landers-east', 'change-4'],
+  luna16: ['lunar-landers-east', 'luna-16'],
+  luna24: ['lunar-landers-east', 'luna24'],
   'hakuto-r-m1': ['lunar-landers-west', 'hakuto-r'],
   'ispace-m2': ['lunar-landers-west', 'hakuto-r'],
   'blue-ghost-m1': ['lunar-landers-west', 'blue-ghost'],
@@ -144,11 +165,26 @@ const DOCKED: Record<string, { target: readonly [string, string]; dockingModuleM
   'apollo-soyuz': { target: ['capsules-classic', 'soyuz-7k-ok'], dockingModuleM: 3.15 },
 };
 
+/** The cruise between Earth and the Moon: the CSM docked to the LM it pulled from the S-IVB (the
+ *  launch and the Earth parking orbit fly the CSM alone, the LM inside the adapter). */
+const CRUISE_DOCKED: Record<string, readonly [string, string]> = Object.fromEntries(
+  [10, 11, 12, 13, 14, 15, 16, 17].map((n) => [
+    `apollo${n}`,
+    ['lunar-module', 'apollo-lm'] as const,
+  ]),
+);
+
+/** Stacks built from a family's own builders (the name in `FLY_CRAFT` is the key here). */
+const COMPOSED: Record<string, (family: Record<string, unknown>) => THREE.Group> = {
+  lunokhodOnStage,
+};
+
 /** Every mission with a showcase craft (for the completeness test). */
 export const FLY_CRAFT_MISSIONS = Object.keys(FLY_CRAFT);
 
 const loaded = new Map<string, { build: () => THREE.Group; diameterM?: number }>();
 const loadedTargets = new Map<string, () => THREE.Group>();
+const loadedCruiseTargets = new Map<string, () => THREE.Group>();
 
 async function loadBuilder(
   src: readonly [string, string],
@@ -157,7 +193,10 @@ async function loadBuilder(
   if (!load) return null;
   const mod = await load();
   const show = mod.SHOWCASE?.[src[1]];
-  const fn = show?.build ?? (mod[src[1]] as (() => THREE.Group) | undefined);
+  const compose = COMPOSED[src[1]];
+  const fn =
+    show?.build ??
+    (compose ? () => compose(mod) : (mod[src[1]] as (() => THREE.Group) | undefined));
   // An exported builder may carry its body diameter (winged.ts buildColumbiaSts1 …).
   const diameterM = show?.diameterM ?? (fn as { diameterM?: number } | undefined)?.diameterM;
   return typeof fn === 'function' ? { build: fn, diameterM } : null;
@@ -174,12 +213,15 @@ export async function preloadFlyCraft(missionId: string): Promise<boolean> {
   const src = FLY_CRAFT[missionId];
   if (!src) return false;
   const dock = DOCKED[missionId];
-  const [craft, target] = await Promise.all([
+  const cruise = CRUISE_DOCKED[missionId];
+  const [craft, target, cruiseTarget] = await Promise.all([
     loadBuilder(src),
     dock ? loadBuilder(dock.target) : Promise.resolve(null),
+    cruise ? loadBuilder(cruise) : Promise.resolve(null),
   ]);
   if (!craft) return false;
   if (target) loadedTargets.set(missionId, target.build);
+  if (cruiseTarget) loadedCruiseTargets.set(missionId, cruiseTarget.build);
   loaded.set(missionId, craft);
   return true;
 }
@@ -191,11 +233,34 @@ export function flyCraft(missionId: string | undefined): THREE.Group | null {
   if (!entry) return null;
   const g = entry.build();
   g.userData.bodyDiameterM = entry.diameterM;
+  // A lander flies with its ramps, petals and lid stowed, as the descent flies it.
+  const stowed = STOWED[missionId!];
+  if (stowed) g.traverse((o) => void (stowed.includes(o.name) && (o.visible = false)));
   return g;
 }
 
-/** Scale a craft so its largest dimension is `size` and centre it on the origin. */
+/** The mission's craft as it flew between Earth and the Moon: the CSM docked nose-down on the
+ *  LM's tunnel for Apollo 10 to 17, else the craft alone. Metres, LM base at y = 0. */
+export function flyCruiseCraft(missionId: string | undefined): THREE.Group | null {
+  const craft = flyCraft(missionId);
+  const target = missionId ? loadedCruiseTargets.get(missionId) : undefined;
+  if (!craft || !target) return craft;
+  const stack = new THREE.Group();
+  const lm = target();
+  stack.add(lm);
+  const h = new THREE.Box3().setFromObject(craft).max.y;
+  craft.rotation.x = Math.PI;
+  craft.position.y = new THREE.Box3().setFromObject(lm).max.y + h;
+  stack.add(craft);
+  stack.userData.bodyDiameterM = craft.userData.bodyDiameterM;
+  return stack;
+}
+
+/** Scale a craft so its largest dimension is `size` and centre it on the origin. Its static parts
+ *  are merged by material first: a showcase craft is built from hundreds of parts (Orion 818), and
+ *  nothing in the cruise reaches inside it. */
 export function fitCraft(g: THREE.Group, size: number): THREE.Group {
+  mergeStatic(g, { intoPinned: true });
   const box = new THREE.Box3().setFromObject(g);
   const dim = box.getSize(new THREE.Vector3());
   const k = size / (Math.max(dim.x, dim.y, dim.z) || 1);

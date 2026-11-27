@@ -32205,6 +32205,32 @@
       "rejected_by": null,
       "scored_at": "2026-11-27T22:48:16.475Z",
       "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/spectrum/01.jpg": {
+      "score": 8,
+      "subject": "Orrery rendering of its Spectrum launcher model (no free photograph or artist impression exists; operator 2026-11-27).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T23:10:03.803Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/spectrum/02.jpg": {
+      "score": 8,
+      "subject": "Orrery rendering of its Spectrum launcher model, the whole vehicle.",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T23:10:03.808Z",
+      "scoring_cost_usd": 0
     }
   }
 }

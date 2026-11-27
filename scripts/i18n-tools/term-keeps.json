@@ -791,6 +791,10 @@
     "why": "burning propellant = combustion (تحرق)",
     "tr": "2112fc5608"
   },
+  "burn|ar|fleet/launcher/spectrum.json :: description": {
+    "why": "read 2026-11-28 (F11 Spectrum): combustion sense, the engines burn propane with liquid oxygen; not a propulsive burn",
+    "tr": "9cedded8f1"
+  },
   "burn|ar|fleet/launcher/sr75.json :: description": {
     "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
     "tr": "59c19a07d7"
@@ -1299,6 +1303,10 @@
     "why": "burning propellant = combustion",
     "tr": "5092ccf3b7"
   },
+  "burn|hi|fleet/launcher/spectrum.json :: description": {
+    "why": "read 2026-11-28 (F11 Spectrum): combustion sense, the engines burn propane with liquid oxygen; not a propulsive burn",
+    "tr": "fcdeb3b271"
+  },
   "burn|hi|fleet/launcher/sr75.json :: description": {
     "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
     "tr": "ea6b90fde9"
@@ -1570,6 +1578,10 @@
   "burn|ja|fleet/lander/blue-ghost.json :: description": {
     "why": "read 2026-11-26: \"burns MMH and MON-3\" is an engine consuming propellant, not a burn (an engine firing); the translation uses the verb for burning fuel",
     "tr": "9c290a0432"
+  },
+  "burn|ja|fleet/launcher/spectrum.json :: description": {
+    "why": "read 2026-11-28 (F11 Spectrum): combustion sense, the engines burn propane with liquid oxygen; not a propulsive burn",
+    "tr": "0fc0daf4db"
   },
   "burn|ja|fleet/launcher/sr75.json :: description": {
     "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
@@ -2079,6 +2091,10 @@
     "why": "сагоревали тона погонског горива = combustion",
     "tr": "b987ab13ab"
   },
+  "burn|sr-Cyrl|fleet/launcher/spectrum.json :: description": {
+    "why": "read 2026-11-28 (F11 Spectrum): combustion sense, the engines burn propane with liquid oxygen; not a propulsive burn",
+    "tr": "a1769d2892"
+  },
   "burn|sr-Cyrl|fleet/launcher/sr75.json :: description": {
     "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
     "tr": "2029388565"
@@ -2242,6 +2258,10 @@
   "burn|zh-CN|fleet/launcher/new-glenn.json :: description": {
     "why": "hydrogen-burning = combustion: 烧氢",
     "tr": "7f8da2299e"
+  },
+  "burn|zh-CN|fleet/launcher/spectrum.json :: description": {
+    "why": "read 2026-11-28 (F11 Spectrum): combustion sense, the engines burn propane with liquid oxygen; not a propulsive burn",
+    "tr": "f3e52f0d3d"
   },
   "burn|zh-CN|fleet/launcher/sr75.json :: description": {
     "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",

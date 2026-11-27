@@ -2268,6 +2268,18 @@
     "tagline": "Orbiter + ET + SRBs; 135 missions"
   },
   {
+    "id": "spectrum",
+    "name": "Spectrum",
+    "category": "launcher",
+    "agency": "Isar Aerospace",
+    "country": "Germany",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2025-03-30",
+    "tagline": "Isar Aerospace's small launcher: lost on its first flight in March 2025, in orbit on its second in September 2026"
+  },
+  {
     "id": "spektr-rg",
     "name": "Spektr-RG",
     "category": "observatory",

@@ -11,6 +11,9 @@
  *        focal: [x, y], category, subject, alt: { "<locale>": "<text>" … all 14 },
  *        agency: "<gallery credit label>", author?: "<only when the source's author field is wrong>" } }
  * `agency` is required: the credit tools keep a row's old agency, which belonged to the old picture.
+ * `source: "local"` takes a picture Orrery made itself (a render of one of its own models, where no
+ * free picture exists): `id` is the repo path of the file, and `title` and `source_url` (the code
+ * that made it) are required; its credit row is written here, under the Orrery-Render licence.
  * A key that names the NEXT free slot of a gallery (the slot after the last served one) adds a new
  * picture instead of replacing one, as does slot 01 of a gallery with no served image and a slot that
  * follows another slot of the same map (a new gallery); run rebuild-gallery-manifests.ts after it.
@@ -53,8 +56,10 @@ if (!mapPath) {
 }
 
 interface Slot {
-  source: 'commons' | 'nasa';
+  source: 'commons' | 'nasa' | 'local';
   id: string;
+  title?: string;
+  source_url?: string;
   focal: [number, number];
   category: string;
   subject: string;
@@ -83,8 +88,13 @@ for (const [rel, s] of Object.entries(map)) {
     !(nn === 1 && galleryEmpty)
   )
     problems.push(`${rel}: no served slot to replace, and it is not the next free slot`);
-  if (s.source !== 'commons' && s.source !== 'nasa')
-    problems.push(`${rel}: source must be commons or nasa`);
+  if (s.source !== 'commons' && s.source !== 'nasa' && s.source !== 'local')
+    problems.push(`${rel}: source must be commons, nasa or local`);
+  if (s.source === 'local') {
+    if (!existsSync(s.id)) problems.push(`${rel}: local file ${s.id} not found`);
+    if (!s.title?.trim() || !/^https:\/\//.test(s.source_url ?? ''))
+      problems.push(`${rel}: a local picture needs title and an https source_url`);
+  }
   if (!s.id || !s.subject || !s.category || !s.agency)
     problems.push(`${rel}: id, subject, category and agency are required`);
   if (!Array.isArray(s.focal) || s.focal.some((v) => !(v >= 0 && v <= 1)))
@@ -134,6 +144,13 @@ const fetched: Record<string, Buffer> = {};
 
 // 1. Fetch every original first, so a failed download leaves the tree untouched.
 for (const [rel, s] of Object.entries(map)) {
+  if (s.source === 'local') {
+    fetched[rel] = readFileSync(s.id);
+    const md = await sharp(fetched[rel]).metadata();
+    console.log(`  ${rel} ← local:${s.id} ${md.width}×${md.height} ${md.format}`);
+    dirs.add(dirname(rel));
+    continue;
+  }
   const url = await originalUrl(s);
   await sleep(500);
   const res = await fetch(url, { headers: { 'User-Agent': UA } });
@@ -228,7 +245,7 @@ const commons: Record<string, string> = {};
 const nasa: Record<string, string> = {};
 for (const [rel, s] of Object.entries(map))
   for (const p of [`/images/${rel}.webp`, `/images/${rel}.1x1.jpg`])
-    (s.source === 'commons' ? commons : nasa)[p] = s.id;
+    if (s.source !== 'local') (s.source === 'commons' ? commons : nasa)[p] = s.id;
 const tmp = '.cache/replace-gallery-slots';
 mkdirSync(tmp, { recursive: true });
 if (Object.keys(commons).length) {
@@ -245,6 +262,41 @@ if (Object.keys(nasa).length) {
 }
 const PROV = 'static/data/image-provenance.json';
 const prov = readJson(PROV);
+const rows: Record<string, unknown>[] = prov.entries ?? prov;
+for (const [rel, s] of Object.entries(map)) {
+  if (s.source !== 'local') continue;
+  for (const path of [`/images/${rel}.webp`, `/images/${rel}.1x1.jpg`]) {
+    const row = {
+      // the id build-image-provenance.ts gives a path
+      id: createHash('sha256').update(path).digest('hex').slice(0, 16),
+      path,
+      source_type: 'direct-other',
+      title: s.title,
+      author: 'Orrery',
+      agency: s.agency,
+      source_url: s.source_url,
+      image_url: null,
+      license_short: 'Orrery-Render',
+      license_url: 'https://github.com/chipi/orrery/blob/main/LICENSE',
+      license_rationale:
+        'Rendered by Orrery from a model in its own source code and released under the project MIT license. Reuse permitted under MIT terms.',
+      modifications: ['rendered-from-orrery-model'],
+      revid: null,
+      pageid: null,
+      nasa_id: null,
+      fetched_at: new Date().toISOString(),
+    };
+    const at = rows.findIndex((e) => e.path === path);
+    if (at !== -1) {
+      rows[at] = row;
+      continue;
+    }
+    // next to its gallery's other rows (the file is not sorted; a sort would rewrite all of it)
+    const dir = path.slice(0, path.lastIndexOf('/') + 1);
+    const last = rows.findLastIndex((e) => String(e.path).startsWith(dir));
+    rows.splice(last === -1 ? rows.length : last + 1, 0, row);
+  }
+}
 for (const e of prov.entries ?? prov) {
   const rel = String(e.path).match(/^\/images\/(.+?)(?:\.webp|\.1x1\.jpg)$/)?.[1];
   const s = rel ? map[rel] : undefined;

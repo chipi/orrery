@@ -1,0 +1,42 @@
+{
+  "id": "spectrum",
+  "name": "Spectrum",
+  "category": "launcher",
+  "agency": "Isar Aerospace",
+  "country": "Germany",
+  "manufacturer": "Isar Aerospace",
+  "first_flight": "2025-03-30",
+  "last_flight": "2026-09-05",
+  "status": "ACTIVE",
+  "era": "2011-now",
+  "epoch": "commercial-era",
+  "best_known_for": "Isar Aerospace's two-stage rocket from Andøya: on its second flight it made Isar the first European commercial launch company to put satellites in orbit",
+  "credit": "Specs from Wikipedia (Spectrum (rocket), read 2026-11-28): 28 m, 2 m, nine Aquila engines on the first stage and one on the second, propane and liquid oxygen, 1,000 kg to low Earth orbit, 700 kg to sun-synchronous orbit, Andøya Spaceport, Norway. Flight 1 (2025-03-30, demonstration, no payload): a vent valve opened unexpectedly and the rocket lost attitude control at the start of its roll manoeuvre (Wikipedia); the flight termination system ended the flight at about 30 s and it fell into the sea (Isar Aerospace mission updates; Smithsonian). An 18 s figure for the loss of control appears in one search summary only and is not used. Flight 2 \"Onward and Upward\" (2026-09-05): five cubesats and one experiment released into a sun-synchronous orbit of about 500 km after a circularisation burn (Wikipedia; Space.com gives the 180 x 500 km transfer orbit); Isar became the first European commercial launch company to put satellites in orbit (Isar Aerospace; ESA: the first European company to reach orbit with its own launch vehicle). The claim needs \"commercial\": Ariane and Vega have long reached orbit from Kourou. Flight 3, with R-Space's AT-Astra: launch window 2026-11-26 to 2027-02-17 (Isar); still in final assembly on 2026-11-10 (New Space Economy); not flown as of 2026-11-28. Picture: no free photograph or artist impression of Spectrum was found (Isar's and ESA's photographs are not freely licensed), so the gallery shows Orrery's own rendering of its Spectrum model (operator 2026-11-27); the livery follows the ESA photograph of the vehicle on the pad, and the stage and fairing lengths are judged from it, not published. Checked 2026-11-28.",
+  "specs": {
+    "height_m": 28,
+    "diameter_m": 2,
+    "stages": 2
+  },
+  "links": [
+    {
+      "l": "Spectrum (rocket) — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Spectrum_(rocket)",
+      "t": "intro"
+    },
+    {
+      "l": "Mission updates — Isar Aerospace",
+      "u": "https://isaraerospace.com/mission-updates-overview",
+      "t": "core"
+    },
+    {
+      "l": "Isar Aerospace reaches orbit on its second flight — Startbase",
+      "u": "https://www.startbase.com/news/isar-aerospace-erreicht-beim-zweiten-flug-den-orbit-und-setzt-satelliten-aus/",
+      "t": "deep"
+    },
+    {
+      "l": "Isar Aerospace achieves first launch to orbit from continental Europe — ESA",
+      "u": "https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Isar_Aerospace_achieves_first_launch_to_orbit_from_continental_Europe",
+      "t": "core"
+    }
+  ]
+}

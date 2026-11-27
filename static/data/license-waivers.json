@@ -49,6 +49,18 @@
       "justification": "Second rendering of an ICEYE SAR satellite by Defensie Nederland (Commons, CC BY-SA 4.0), in the same gallery; the same waiver as slot 01 (operator, 2026-11-27, decision 16).",
       "reviewer": "chipi",
       "decided_at": "2026-11-27"
+    },
+    {
+      "scope": "/images/fleet-galleries/spectrum/01",
+      "justification": "Orrery's own rendering of its Spectrum launcher model (scripts/render-launcher-hero.mjs, MIT). No freely licensed photograph or artist impression of Spectrum was found (Isar's and ESA's photographs are not free); the operator chose an Orrery render as its hero on 2026-11-27, and the caption says it is one.",
+      "reviewer": "chipi",
+      "decided_at": "2026-11-27"
+    },
+    {
+      "scope": "/images/fleet-galleries/spectrum/02",
+      "justification": "Second Orrery rendering of the same Spectrum model, the whole vehicle; the same waiver as slot 01 (operator, 2026-11-27).",
+      "reviewer": "chipi",
+      "decided_at": "2026-11-27"
     }
   ],
   "not_concept": [

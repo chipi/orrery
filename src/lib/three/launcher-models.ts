@@ -4024,6 +4024,70 @@ function buildAntares(vehLen: number): LauncherModel {
 }
 
 /**
+ * Isar Aerospace Spectrum — 28 m, 2 m, two stages: nine Aquila engines on the first, one on the
+ * second (Wikipedia, ESA). The carbon-composite stages are black, the interstage band, skirt and
+ * ogive fairing white (ESA photo of the vehicle on the pad at Andøya, 2025). The stage, interstage
+ * and fairing lengths are judged from that photo, not published. No marks.
+ */
+function buildSpectrum(vehLen: number): LauncherModel {
+  const H = 28;
+  const m = (x: number): number => vehLen * (x / H);
+  const carbon = new THREE.MeshStandardMaterial({
+    color: 0x1b1c20,
+    roughness: 0.42,
+    metalness: 0.22,
+    roughnessMap: stringerRoughness(40),
+  });
+  const white = heroWhite(0xeef0f2);
+  const dark = heroDark(0x111215);
+  const frame = heroMetal(0xb9bec6, 0.3);
+  const eng = heroMetal(0x3c4048, 0.5);
+  const r = m(1.0);
+  const root = new THREE.Group();
+
+  const booster = new THREE.Group();
+  const stage1 = new THREE.Mesh(new THREE.CylinderGeometry(r, r, m(16.9), 48), carbon);
+  stage1.position.y = m(0.9 + 8.45);
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.01, r * 1.01, m(1.2), 48), white);
+  skirt.position.y = m(0.9 + 0.6);
+  booster.add(
+    stage1,
+    skirt,
+    ringFrames(r, m(2.4), m(17.3), 5, frame),
+    raceway(r, m(2.2), m(17.6), dark),
+  );
+  booster.add(engineCluster('octaweb-9', 9, r, m(0.9), m(0.9), frame, eng)); // nine Aquila
+  const inter = new THREE.Mesh(new THREE.CylinderGeometry(r, r, m(2.4), 48), white);
+  inter.position.y = m(17.8 + 1.2);
+  booster.add(inter);
+  root.add(booster);
+
+  const upperStage = new THREE.Group();
+  const stage2 = new THREE.Mesh(new THREE.CylinderGeometry(r, r, m(2.8), 48), carbon);
+  stage2.position.y = m(20.2 + 1.4);
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.01, r * 1.01, m(0.5), 48), dark);
+  ring.position.y = m(23.0 + 0.25);
+  const vacBell = detailBell(m(0.45), m(1.3), frame, eng); // the vacuum Aquila, in the interstage
+  vacBell.position.y = m(20.2);
+  upperStage.add(stage2, ring, vacBell);
+  root.add(upperStage);
+
+  const fairingBaseY = m(23.5);
+  const fair = ogiveFairing(root, white, fairingBaseY, m(4.5), r, 0.42);
+  return {
+    root,
+    booster,
+    boosterPlumeAnchor: stage1,
+    upperStage,
+    upperPlumeAnchor: stage2,
+    ...fair,
+    upperStageBaseY: stage2.position.y,
+    fairingBaseY,
+    payloadMountY: m(23.7),
+  };
+}
+
+/**
  * Ariane 6 — the 5.4 m Vulcain 2.1 core (LLPM), the Vinci upper stage (ULPM) and the 20 m
  * fairing, with two (A62) or four (A64) 3.4 m × 13.5 m P120C boosters. 63 m, 5.4 m, P120C and
  * fairing sizes from Wikipedia; the core / upper-stage split is estimated, not published.
@@ -4589,6 +4653,7 @@ const BUILDERS: Record<
   'new-glenn': buildNewGlenn,
   'proton-m-briz-m': buildProtonMBriz,
   antares: buildAntares,
+  spectrum: buildSpectrum,
   'ariane-6': buildAriane6,
   vulcan: buildVulcan,
   'long-march-7': buildLongMarch7,

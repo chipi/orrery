@@ -685,6 +685,12 @@
    "reason": "The only picture is a tall, narrow artist impression of SL1 (1427 x 5520): frame the nose, not the band of flags in the middle",
    "approved_at": "2026-11-27",
    "position": "50% 6%"
+  },
+  "spectrum": {
+   "slot": "01.jpg",
+   "reason": "Orrery's own render of the upper vehicle (2400 x 1600): frame the fairing and the upper stage, not the middle of the stack",
+   "approved_at": "2026-11-28",
+   "position": "50% 20%"
   }
  }
 }

@@ -60,7 +60,17 @@ is not in them is an ESTIMATE and goes in `estimatedFields`.
   altitude, not a payload rating; Koonibba's facilities are Southern Launch's), heroes through
   `scripts/link-fixes/2026-11-28-f11-waiver-images.json` with `artistic_impressions` waivers.
   Spectrum has no free artist impression either (only Isar logos; ESA and DLR images are Isar's,
-  not free): operator 2026-11-27 chose an Orrery render of a Spectrum model as its hero (in progress).
+  not free): operator 2026-11-27 chose an Orrery render of a Spectrum model as its hero. Done
+  2026-11-28: `buildSpectrum` in `launcher-models.ts` (28 m, 2 m, 9+1 Aquila; livery from the ESA pad
+  photo, stage lengths judged from it), `scripts/render-launcher-hero.mjs` renders it,
+  `replace-gallery-slots.ts` takes it as a `source: "local"` slot credited to a new "Orrery" source
+  (`source-logos.json`, licence `Orrery-Render`, MIT), with `artistic_impressions` waivers. Card in
+  14 locales, science-reviewed (three should-fixes applied: flight 1 ended by flight termination at
+  about 30 s, not "18 s"; the "first" is Isar as a commercial launch company, not the vehicle; flight
+  3 has a window 2026-11-26 to 2027-02-17).
+- Open for the operator: every card labels its picture "PHOTO:" (`card_label_photo`), so the SR75,
+  ICEYE and Spectrum cards say PHOTO over an impression or render; a label per picture kind would
+  re-render all 319 cards. Spectrum has no colophon (/colophon models) entry: no /fly flight uses it.
 - Fleet pages centre the hero and ignore `fleet-hero-overrides.json` positions (the cards use them):
   SR75's page shows the middle of its tall SL1 render. Not changed; open for the operator.
 - **Not done:** /colophon entries and thumbnails for the Hakuto-R, Blue Ghost and Peregrine models

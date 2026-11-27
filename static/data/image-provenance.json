@@ -124914,6 +124914,86 @@
       "pageid": 171415159,
       "nasa_id": null,
       "fetched_at": "2026-11-27T22:48:16.267Z"
+    },
+    {
+      "id": "7547eb2099621ddf",
+      "path": "/images/fleet-galleries/spectrum/01.webp",
+      "source_type": "direct-other",
+      "title": "Isar Aerospace Spectrum, upper stage and fairing (Orrery rendering of its own model)",
+      "author": "Orrery",
+      "agency": "Orrery",
+      "source_url": "https://github.com/chipi/orrery/blob/main/scripts/render-launcher-hero.mjs",
+      "image_url": null,
+      "license_short": "Orrery-Render",
+      "license_url": "https://github.com/chipi/orrery/blob/main/LICENSE",
+      "license_rationale": "Rendered by Orrery from a model in its own source code and released under the project MIT license. Reuse permitted under MIT terms.",
+      "modifications": [
+        "rendered-from-orrery-model"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T23:10:03.662Z"
+    },
+    {
+      "id": "d31ef668f238f36e",
+      "path": "/images/fleet-galleries/spectrum/01.1x1.jpg",
+      "source_type": "direct-other",
+      "title": "Isar Aerospace Spectrum, upper stage and fairing (Orrery rendering of its own model)",
+      "author": "Orrery",
+      "agency": "Orrery",
+      "source_url": "https://github.com/chipi/orrery/blob/main/scripts/render-launcher-hero.mjs",
+      "image_url": null,
+      "license_short": "Orrery-Render",
+      "license_url": "https://github.com/chipi/orrery/blob/main/LICENSE",
+      "license_rationale": "Rendered by Orrery from a model in its own source code and released under the project MIT license. Reuse permitted under MIT terms.",
+      "modifications": [
+        "rendered-from-orrery-model"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T23:10:03.663Z"
+    },
+    {
+      "id": "eab36a2fb9fc5c14",
+      "path": "/images/fleet-galleries/spectrum/02.webp",
+      "source_type": "direct-other",
+      "title": "Isar Aerospace Spectrum, the whole vehicle (Orrery rendering of its own model)",
+      "author": "Orrery",
+      "agency": "Orrery",
+      "source_url": "https://github.com/chipi/orrery/blob/main/scripts/render-launcher-hero.mjs",
+      "image_url": null,
+      "license_short": "Orrery-Render",
+      "license_url": "https://github.com/chipi/orrery/blob/main/LICENSE",
+      "license_rationale": "Rendered by Orrery from a model in its own source code and released under the project MIT license. Reuse permitted under MIT terms.",
+      "modifications": [
+        "rendered-from-orrery-model"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T23:10:03.664Z"
+    },
+    {
+      "id": "b637608045c868d4",
+      "path": "/images/fleet-galleries/spectrum/02.1x1.jpg",
+      "source_type": "direct-other",
+      "title": "Isar Aerospace Spectrum, the whole vehicle (Orrery rendering of its own model)",
+      "author": "Orrery",
+      "agency": "Orrery",
+      "source_url": "https://github.com/chipi/orrery/blob/main/scripts/render-launcher-hero.mjs",
+      "image_url": null,
+      "license_short": "Orrery-Render",
+      "license_url": "https://github.com/chipi/orrery/blob/main/LICENSE",
+      "license_rationale": "Rendered by Orrery from a model in its own source code and released under the project MIT license. Reuse permitted under MIT terms.",
+      "modifications": [
+        "rendered-from-orrery-model"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T23:10:03.664Z"
     }
   ]
 }

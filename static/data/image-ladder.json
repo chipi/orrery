@@ -21831,5 +21831,18 @@
     529,
     640,
     794
+  ],
+  "/images/fleet-galleries/spectrum/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2400
+  ],
+  "/images/fleet-galleries/spectrum/02": [
+    320,
+    747,
+    1195,
+    1400
   ]
 }

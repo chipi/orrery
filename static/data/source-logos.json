@@ -451,6 +451,13 @@
       "license_summary": "Outbound reference links only; Antares launcher + Cygnus cargo + SBIRS-HEO IR-sensor builder."
     },
     {
+      "id": "orrery",
+      "name": "Orrery",
+      "kind": "publisher",
+      "url": "https://github.com/chipi/orrery",
+      "license_summary": "Renderings Orrery makes from its own 3D models, where no free photograph or artist impression exists; released with the site under the MIT licence."
+    },
+    {
       "id": "pds-geosciences",
       "name": "NASA PDS Geosciences Node (WashU)",
       "kind": "research-institute",

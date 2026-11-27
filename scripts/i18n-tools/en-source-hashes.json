@@ -3409,6 +3409,12 @@
     "name": "348988e7ab",
     "tagline": "e7c0fa745c"
   },
+  "fleet/launcher/spectrum.json": {
+    "best_known_for": "412c38e315",
+    "description": "6ea97d33a5",
+    "name": "9620cf2803",
+    "tagline": "f00556cce6"
+  },
   "fleet/launcher/sr75.json": {
     "best_known_for": "cc9ae4688c",
     "description": "4c47a7fb6e",
@@ -21515,6 +21521,7 @@
     "northrop-grumman": "77d74bfff1",
     "nrao": "dd20ee1ffb",
     "nss": "e6b19f80a8",
+    "orrery": "4c2d3f162f",
     "pds-geosciences": "0e74ffd23c",
     "phys-org": "6dcc64aca0",
     "planet-labs": "6a759106c0",

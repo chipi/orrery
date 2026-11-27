@@ -158,6 +158,8 @@ The size rule:
 
 ### 3.4 How the parts are built
 
+- **Merging is the pattern for every station, wherever possible** (operator, 2026-11-27): one
+  shared helper (`src/lib/three/merge-static.ts`), applied by every station builder.
 - Each module is **merged once at build time**: its static parts become one mesh per material.
   Moving parts stay separate, among them array and radiator gimbals, arms, docking rings,
   hatches and anything a walker or a scene animates.

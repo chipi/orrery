@@ -2,9 +2,11 @@
 // call before merging), triangles, distinct materials and geometries. W3/W11 level-of-detail
 // assessment, 2026-11-27. Run: npx tsx docs/wip/2026-11-27-station-lod/census.ts
 import * as THREE from 'three';
+import { mergeStatic } from '../../../src/lib/three/merge-static';
 import { buildIssProxyStation } from '../../../src/lib/iss-proxy-model';
 import { buildTiangongProxyStation } from '../../../src/lib/tiangong-proxy-model';
 import { buildTianhe2021 } from '../../../src/lib/three/tiangong-docking-end';
+import { buildTiangong, buildTiangongPage } from '../../../src/lib/three/tiangong-station';
 import { buildMirCore1986 } from '../../../src/lib/three/mir-core-1986';
 import { SHOWCASE as COMMERCIAL } from '../../../src/lib/three/showcase/capsules-commercial';
 import { SHOWCASE as CLASSIC } from '../../../src/lib/three/showcase/capsules-classic';
@@ -41,16 +43,19 @@ function census(name: string, g: THREE.Object3D) {
     if (k > 1) instanced++;
     if (m.isMesh) tris += (n / 3) * k;
   });
+  const merged = mergeStatic(g).after;
   const box = new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3());
   console.log(
-    [name, meshes, Math.round(tris), mats.size, geos.size, instanced, `${box.x.toFixed(1)}x${box.y.toFixed(1)}x${box.z.toFixed(1)}`].join('\t'),
+    [name, meshes, merged, Math.round(tris), mats.size, geos.size, instanced, `${box.x.toFixed(1)}x${box.y.toFixed(1)}x${box.z.toFixed(1)}`].join('\t'),
   );
 }
 
-console.log('model\tmeshes\ttriangles\tmaterials\tgeometries\tinstanced\tsize (model units)');
+console.log('model\tmeshes\tmerged\ttriangles\tmaterials\tgeometries\tinstanced\tsize (model units)');
 census('ISS proxy (/iss)', buildIssProxyStation());
 census('Tiangong proxy (/tiangong)', buildTiangongProxyStation());
 census('Tianhe 2021 (Shenzhou 12 docking)', buildTianhe2021());
+census('Tiangong 2021-06-17 (new, docking)', buildTiangong({ date: '2021-06-17' }));
+census('Tiangong page (new, with visitors)', buildTiangongPage());
 census('Mir core 1986 (T-15 docking)', buildMirCore1986());
 census('Skylab (showcase)', EARLY.skylab.build());
 census('Crew Dragon', COMMERCIAL['crew-dragon'].build());

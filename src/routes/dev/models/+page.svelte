@@ -55,7 +55,7 @@
   import { buildSatelliteModel } from '$lib/earth-satellite-models';
   import { buildLaunchpadModel } from '$lib/earth-launchpad-models';
   import { buildIssProxyStation } from '$lib/iss-proxy-model';
-  import { buildTiangongProxyStation } from '$lib/tiangong-proxy-model';
+  import { buildTiangongPage } from '$lib/three/tiangong-station';
   import { buildLauncherModel } from '$lib/three/launcher-models';
   import { buildDescentModel } from '$lib/three/descent-models';
   import { buildPadShowcase } from '$lib/three/launch-pads';
@@ -392,7 +392,7 @@
       id: 'tiangong',
       label: 'Tiangong proxy',
       family: 'station',
-      build: () => buildTiangongProxyStation(),
+      build: () => buildTiangongPage(),
     },
 
     // ── Launch vehicles — per-vehicle ascent silhouettes (launcher-models.ts) ─

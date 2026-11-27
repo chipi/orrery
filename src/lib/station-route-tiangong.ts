@@ -1,5 +1,5 @@
 import { getTiangongModules, getTiangongVisitors, getTiangongModuleGallery } from '$lib/data';
-import { buildTiangongProxyStation } from '$lib/tiangong-proxy-model';
+import { buildTiangongPage, tiangongPageLayout } from '$lib/three/tiangong-station';
 import { TIANGONG_DOCK_EVENTS } from '$lib/tiangong-assembly-phases';
 import type { BlueprintModule } from '$lib/station-blueprint';
 import type { StationModule, StationRouteConfig } from '$lib/station-route';
@@ -15,141 +15,15 @@ function buildTiangongBlueprint(
   if (modules.length === 0) return [] as BlueprintModule[];
   const all = [...modules, ...visitors];
   const nameById = new Map(all.map((x) => [x.id, x.name]));
-  const layout: BlueprintModule[] = [
-    {
-      id: 'tianhe',
-      name: nameById.get('tianhe') ?? 'Tianhe',
-      x: 0,
-      y: 0,
-      z: 0,
-      len: 2.6,
-      radius: 0.22,
-      axis: 'x',
-    },
-    // Wentian + Mengtian: long axis along Y, branching from Tianhe forward node
-    {
-      id: 'wentian',
-      name: nameById.get('wentian') ?? 'Wentian',
-      x: 1.44,
-      y: 1.2,
-      z: 0,
-      len: 2.4,
-      radius: 0.24,
-      axis: 'y',
-    },
-    {
-      id: 'mengtian',
-      name: nameById.get('mengtian') ?? 'Mengtian',
-      x: 1.44,
-      y: -1.2,
-      z: 0,
-      len: 2.4,
-      radius: 0.24,
-      axis: 'y',
-    },
-    // Chinarm — small box rendered as a short cylinder
-    {
-      id: 'chinarm',
-      name: nameById.get('chinarm') ?? 'Chinarm',
-      x: 1.44,
-      y: 0.55,
-      z: 0.7,
-      len: 1.1,
-      radius: 0.04,
-      axis: 'z',
-    },
-  ];
-  if (visitors.length > 0) {
-    // Shenzhou docks aft of Tianhe; Tianzhou docks forward of node.
-    layout.push(
-      {
-        id: 'shenzhou',
-        name: nameById.get('shenzhou') ?? 'Shenzhou',
-        x: -1.95,
-        y: 0,
-        z: 0,
-        len: 1.45,
-        radius: 0.21,
-        axis: 'x',
-        kind: 'visitor',
-      },
-      {
-        id: 'tianzhou',
-        name: nameById.get('tianzhou') ?? 'Tianzhou',
-        x: 2.55,
-        y: 0,
-        z: 0,
-        len: 1.66,
-        radius: 0.27,
-        axis: 'x',
-        kind: 'visitor',
-      },
-    );
-  }
-
-  // Tiangong solar arrays — gold/bronze gallium-arsenide. 4 wings on
-  // Tianhe (2 pairs along ±Z, perpendicular to module long axis X);
-  // 2 wings each at the outboard tips of Wentian (+Y end) and Mengtian
-  // (−Y end). Arrays extend perpendicular to the module's long axis.
-  //
-  // Excluded by design: tiny detail bits (truss not present on
-  // Tiangong — modules connect via the spherical hub, not a truss);
-  // Chinarm-related rails (already shown as the chinarm module);
-  // visiting-craft solar panels (would clutter; the visitor rectangles
-  // already convey their presence).
-
-  // Tianhe arrays: 4 wings deployed along ±Z from 2 mast positions
-  // along Tianhe's X axis (aft half of the core).
-  const tianheMastXs = [-tianheLen() * 0.45, -tianheLen() * 0.1];
-  function tianheLen() {
-    return 2.6;
-  }
-  for (const mastX of tianheMastXs) {
-    for (const zSign of [-1, 1] as const) {
-      layout.push({
-        id: `tianhe_array_${mastX.toFixed(2)}_${zSign}`,
-        name: '',
-        x: mastX,
-        y: 0,
-        z: zSign * 1.2,
-        len: 1.6, // wing length along Z (12.6m / 12.7 ≈ 1)
-        radius: 0.18, // wing depth perpendicular (4.65m / 12.7 ≈ 0.37, half = 0.18)
-        axis: 'z',
-        kind: 'solar-gold',
-      });
-    }
-  }
-
-  // Wentian arrays: 2 wings at outboard tip (top of +Y), extending ±X.
-  for (const xSign of [-1, 1] as const) {
-    layout.push({
-      id: `wentian_array_${xSign}`,
-      name: '',
-      x: xSign * 1.8,
-      y: 2.4, // outboard tip of Wentian (z=0, y=1.2 + len/2 + offset)
-      z: 0,
-      len: 3.6, // 27m / 12.7 ≈ 2.13... using 3.6 to match the 3D model
-      radius: 0.18,
-      axis: 'x',
-      kind: 'solar-gold',
-    });
-  }
-
-  // Mengtian arrays: mirrored to -Y.
-  for (const xSign of [-1, 1] as const) {
-    layout.push({
-      id: `mengtian_array_${xSign}`,
-      name: '',
-      x: xSign * 1.8,
-      y: -2.4,
-      z: 0,
-      len: 3.6,
-      radius: 0.18,
-      axis: 'x',
-      kind: 'solar-gold',
-    });
-  }
-
+  // Computed from the station model's own constants (tiangong-station.ts), so the blueprint
+  // draws the 3D model's layout: the modules, Chinarm, each visitor on its last port, the wings.
+  const layout: BlueprintModule[] = tiangongPageLayout()
+    .filter((it) => visitors.length > 0 || it.kind !== 'visitor')
+    .map((it) => ({
+      ...it,
+      name: it.kind === 'solar' ? '' : (nameById.get(it.id) ?? it.id),
+      kind: it.kind === 'solar' ? 'solar-gold' : it.kind,
+    }));
   return layout;
 }
 
@@ -189,7 +63,7 @@ export const tiangongRouteConfig: StationRouteConfig = {
   loadModules: getTiangongModules,
   loadVisitors: getTiangongVisitors,
   loadGallery: getTiangongModuleGallery,
-  buildStation: buildTiangongProxyStation,
+  buildStation: buildTiangongPage,
   blueprint: { build: buildTiangongBlueprint },
   // T-silhouette: framed slightly off-axis so both Tianhe (along X) and the
   // Wentian/Mengtian cross-bar (along Y) are visible at first paint. Camera
@@ -204,7 +78,7 @@ export const tiangongRouteConfig: StationRouteConfig = {
   assembly: {
     durationMs: 24_000,
     // Each dock fly-in is tied to a real CMSA mission; the dockEventId values
-    // mirror userData.animModuleId in tiangong-proxy-model.ts. The data lives
+    // mirror userData.animModuleId in tiangong-station.ts. The data lives
     // in $lib/tiangong-assembly-phases so the AR replay shares it (#408).
     dockEvents: TIANGONG_DOCK_EVENTS,
     trussPhases: [],

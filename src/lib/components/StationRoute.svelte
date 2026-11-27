@@ -850,7 +850,15 @@
           mesh.visible = home.visible;
           continue;
         }
-        applyAssembly(mesh, home, state, launchEpoch, kind);
+        const replacedBy = mesh.userData.replacedBy as string | undefined;
+        applyAssembly(
+          mesh,
+          home,
+          state,
+          launchEpoch,
+          kind,
+          replacedBy ? launchEpochOf(replacedBy) : undefined,
+        );
       }
       assemblyApplied = true;
     }

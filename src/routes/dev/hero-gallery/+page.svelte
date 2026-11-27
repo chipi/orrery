@@ -39,7 +39,7 @@
   import { buildSatelliteModel } from '$lib/earth-satellite-models';
   import { buildLaunchpadModel } from '$lib/earth-launchpad-models';
   import { buildIssProxyStation } from '$lib/iss-proxy-model';
-  import { buildTiangongProxyStation } from '$lib/tiangong-proxy-model';
+  import { buildTiangongPage } from '$lib/three/tiangong-station';
   import { buildVenusLanderModel } from '$lib/venus-lander-models';
 
   type Item = { id: string; label: string; build: () => THREE.Group | null };
@@ -214,7 +214,7 @@
     ].map(([id, col]) => ({ id, label: id, build: () => buildSatelliteModel(id, col) })),
     facilities: [
       { id: 'iss', label: 'ISS', build: () => buildIssProxyStation() },
-      { id: 'tiangong', label: 'Tiangong', build: () => buildTiangongProxyStation() },
+      { id: 'tiangong', label: 'Tiangong', build: () => buildTiangongPage() },
       {
         id: 'venera',
         label: 'Venus lander',

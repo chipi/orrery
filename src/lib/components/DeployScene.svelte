@@ -159,11 +159,11 @@
             }))
           : p.target === 'tiangong'
             ? Promise.all([
-                import('$lib/three/tiangong-docking-end'),
+                import('$lib/three/tiangong-station'),
                 import('$lib/three/showcase/station-freighters'),
               ]).then(([tg, fr]) => ({
                 models: {
-                  station: tg.buildTianhe2021(),
+                  station: tg.buildTiangong({ date: p.stationDate }),
                   chaser: fr.SHOWCASE[p.chaser].build(),
                   visitor: (id: string) => fr.SHOWCASE[id]?.build(),
                 },

@@ -10,7 +10,6 @@ import { buildLauncherModel, LAUNCHER_MODEL_IDS } from '../launcher-models';
 import { buildCapsuleById } from '../capsule-models';
 import { buildLanderCruiseCraft } from '../lander-cruise-models';
 import { buildIssVisitor, type IssVisitorId } from '$lib/iss-proxy-model';
-import { buildTiangongVisitor } from '$lib/tiangong-proxy-model';
 import { buildMoonLanderModel } from '$lib/moon-lander-models';
 import { LAUNCHER_ID_CANON } from '$lib/physics/ascent/launch-profile-registry';
 import type { LineupItem } from './lineup-scene';
@@ -167,8 +166,6 @@ const SPACECRAFT_MODELS: Record<string, SpacecraftModel> = {
   'cygnus-enhanced': { build: visitor('cygnus'), size: 'length_m' },
   'htv-x': { build: visitor('htv_x'), size: 'length_m' },
   starliner: { build: visitor('starliner'), size: 'length_m' },
-  shenzhou: { build: () => upright(buildTiangongVisitor('shenzhou')), size: 'length_m' },
-  tianzhou: { build: () => upright(buildTiangongVisitor('tianzhou')), size: 'length_m' },
 };
 
 /** Fleet spacecraft ids the line-up can draw. */

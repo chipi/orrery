@@ -6,7 +6,7 @@ import { chromium, devices } from 'playwright';
 
 const BASE = process.env.DEV_URL ?? 'http://localhost:5199';
 const THROTTLE = Number(process.argv[2] ?? 4);
-const ROUTES = [
+const ROUTES = process.env.LOD_ROUTES ? process.env.LOD_ROUTES.split(',').map((r) => [r, 8000]) : [
   ['/iss', 8000],
   ['/tiangong', 8000],
   ['/fly?mission=shenzhou-12&launch=1&deploy=1', 14000],

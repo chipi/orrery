@@ -15,7 +15,8 @@
  * Frame: world metres, the station's axes: +x its direction of flight (the port faces it), +y
  * zenith (the Earth below), z the orbit's normal, the origin on the station's centre. The ISS is
  * the /iss diagram model scaled to metres and drawn as of the profile's `stationDate`, its port
- * end at its sourced sizes (iss-docking-end.ts); Tianhe is drawn whole (tiangong-docking-end.ts).
+ * end at its sourced sizes (iss-docking-end.ts); Tiangong is the station's one model
+ * (tiangong-station.ts), drawn whole as of the profile's date.
  */
 import * as THREE from 'three';
 import type { DockingHold, DockingProfile } from '$lib/fly/docking-profile';
@@ -23,7 +24,7 @@ import { parseGet } from '$lib/fly/return-profile';
 import { addDeployBackdrop } from './fly-deploy-scene';
 import { portraitFit } from './phone-framing';
 import { buildHarmonyForwardEnd, buildHtv, buildZvezdaAftEnd } from './iss-docking-end';
-import { TIANHE_LEN_M, type TianheModel } from './tiangong-docking-end';
+import { TIANHE_LEN_M, type TianheModel } from './tiangong-station';
 import { MIR_CORE_LEN_M } from './mir-core-1986';
 
 /** The diagram station's unit (iss-proxy-model.ts: 1 unit = 12.7 m). */
@@ -340,7 +341,7 @@ export function dockingPose(t: number, p: DockingProfile): DockingPose {
 
 export interface FlyDockingModels {
   /** The ISS: the /iss diagram station (buildIssProxyStation), at its own 1 unit = 12.7 m.
-   *  Tiangong: Tianhe in metres (buildTianhe2021). */
+   *  Tiangong: the station model in metres as of the date (buildTiangong). */
   station: THREE.Group;
   /** The chaser's showcase model, standing nose up (+y): userData.dockingPort, and setNoseOpen
    *  (Dragon) or setRingRetract (Shenzhou). */

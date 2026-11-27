@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { buildIssProxyStation } from '$lib/iss-proxy-model';
-import { buildTiangongProxyStation } from '$lib/tiangong-proxy-model';
+import { buildTiangongPage } from '$lib/three/tiangong-station';
 import { buildHullDecal } from '$lib/station-decals';
 import { buildSkydome } from './skydome';
 import { buildSunLensFlare } from './sun-lens-flare';
@@ -48,7 +48,7 @@ describe('texture colour spaces', () => {
   });
 
   it('Tiangong proxy: solar-array maps are sRGB', () => {
-    expectSlots(buildTiangongProxyStation(), 1);
+    expectSlots(buildTiangongPage(), 1);
   });
 
   it('hull decal banner is sRGB', () => {

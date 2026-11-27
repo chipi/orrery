@@ -18,7 +18,7 @@ import { getObserverLocation } from '../geolocation';
 import { buildRealNowEarth, positionPlanetsRealNow, type RealNowEarth } from './real-now';
 import { resolveStationTle, STATION_IDS, type StationId, type Tle } from '../satellite';
 import { buildIssProxyStation } from '../iss-proxy-model';
-import { buildTiangongProxyStation } from '../tiangong-proxy-model';
+import { buildTiangongPage } from '../three/tiangong-station';
 import { loadStationEpochs, startArStationAssembly, type ArStationAssembly } from './ar-assembly';
 import { updateArListener, createSpatialSource, initHeadphoneDetection } from './ar-audio';
 import { arHaptic } from './ar-haptics';
@@ -82,7 +82,7 @@ export function buildArSceneContent(
   // Station tabletop model (#407) — reuse the flat routes' procedural proxy,
   // fit to the tabletop and centred so it places like a globe.
   if (type === 'iss' || type === 'tiangong') {
-    const station = type === 'iss' ? buildIssProxyStation() : buildTiangongProxyStation();
+    const station = type === 'iss' ? buildIssProxyStation() : buildTiangongPage();
     const box = new THREE.Box3().setFromObject(station);
     const size = new THREE.Vector3();
     const center = new THREE.Vector3();

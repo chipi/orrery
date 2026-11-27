@@ -52,6 +52,23 @@ export function captureHomes(objects: THREE.Object3D[]): WeakMap<THREE.Object3D,
   return m;
 }
 
+const DEFAULT_DROP = new THREE.Vector3(0, 3, 0);
+const _m3 = new THREE.Matrix3();
+
+/**
+ * The fly-in's drop in the frame of `obj`'s parent. A model drawn inside a scaled or turned
+ * wrapper (Tiangong's metre model on the page) gives it as `userData.assemblyDrop` on an ancestor,
+ * in that ancestor's frame; otherwise it is 3 units up the parent's y.
+ */
+function dropOf(obj: THREE.Object3D): THREE.Vector3 {
+  let a = obj.parent;
+  while (a && !a.userData.assemblyDrop) a = a.parent;
+  if (!a || !obj.parent) return DEFAULT_DROP;
+  const v = (a.userData.assemblyDrop as THREE.Vector3).clone();
+  v.applyMatrix3(_m3.setFromMatrix4(a.matrixWorld));
+  return v.applyMatrix3(_m3.setFromMatrix4(obj.parent.matrixWorld).invert());
+}
+
 function easeOutCubic(t: number): number {
   const c = 1 - t;
   return 1 - c * c * c;
@@ -80,6 +97,10 @@ export function applyAssembly(
   state: AssemblyState,
   launchEpoch: number,
   kind: ApplyKind = 'body',
+  /** When the craft that takes this one's port arrives (`userData.replacedBy`): gone from then. A
+   *  replaced craft is hidden at home (the station's last state) and shown while the replay passes
+   *  its time. */
+  departEpoch?: number,
 ): void {
   if (!state.active) {
     obj.position.copy(home.pos);
@@ -88,12 +109,13 @@ export function applyAssembly(
     return;
   }
   const t = (state.nowEpoch - launchEpoch) / ANIM_WINDOW_MS;
-  if (t < 0) {
+  if (t < 0 || (departEpoch !== undefined && state.nowEpoch >= departEpoch)) {
     obj.visible = false;
     return;
   }
+  const shown = departEpoch !== undefined || home.visible;
   if (t >= 1) {
-    obj.visible = home.visible;
+    obj.visible = shown;
     obj.position.copy(home.pos);
     obj.scale.copy(home.scale);
     return;
@@ -104,7 +126,7 @@ export function applyAssembly(
       obj.visible = false;
       return;
     }
-    obj.visible = home.visible;
+    obj.visible = shown;
     const localT = (t - startFrac) / (1 - startFrac);
     const e = easeOutCubic(localT);
     const axis = (obj.userData.deployAxis as 'x' | 'y' | 'z' | undefined) ?? 'y';
@@ -123,18 +145,18 @@ export function applyAssembly(
       obj.visible = false;
       return;
     }
-    obj.visible = home.visible;
+    obj.visible = shown;
     const localT = (t - startFrac) / (1 - startFrac);
     const e = easeOutCubic(localT);
     obj.scale.set(home.scale.x * e, home.scale.y * e, home.scale.z * e);
     obj.position.copy(home.pos);
     return;
   }
-  obj.visible = home.visible;
+  obj.visible = shown;
   const e = easeOutCubic(t);
   obj.scale.set(home.scale.x * e, home.scale.y * e, home.scale.z * e);
-  // Fly in from above (positive Y) — drops onto the resting position.
-  obj.position.set(home.pos.x, home.pos.y + (1 - e) * 3, home.pos.z);
+  // Fly in from above — drops onto the resting position.
+  obj.position.copy(home.pos).addScaledVector(dropOf(obj), 1 - e);
 }
 
 /**

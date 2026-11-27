@@ -19,7 +19,7 @@ import {
   dockingSteps,
   dockingYaw,
 } from './fly-docking-scene';
-import { buildTianhe2021 } from './tiangong-docking-end';
+import { buildTiangong } from './tiangong-station';
 import { buildMirCore1986 } from './mir-core-1986';
 import { SHOWCASE as FREIGHTERS } from './showcase/station-freighters';
 import { SHOWCASE as CLASSIC } from './showcase/capsules-classic';
@@ -229,7 +229,7 @@ describe('Shenzhou 12 to Tianhe (W9 step 2)', () => {
   const sstep = (id: string) => dockingSteps(sp).find((s) => s.id === id)!;
   const sbuild = () =>
     createFlyDocking(sp, {
-      station: buildTianhe2021(),
+      station: buildTiangong({ date: sp.stationDate }),
       chaser: FREIGHTERS.shenzhou.build(),
       visitor: (id: string) => FREIGHTERS[id]?.build(),
     });

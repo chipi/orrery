@@ -111,6 +111,9 @@
     "The 1997 crises": {
       "note": "un incendio a bordo e poi la collisione di un cargo Progress che perforò il modulo Spektr e depressurizzò parte della stazione — la peggiore collisione che un equipaggio abbia mai superato in orbita",
       "name": "Le crisi del 1997"
+    },
+    "mission:sts-71": {
+      "note": "il primo aggancio di uno Space Shuttle alla Mir — l'Atlantis si unì al modulo Kristall il 29 giugno 1995 e l'equipaggio della Mir-19 subentrò alla Mir-18, di cui Norman Thagard, Vladimir Dežurov e Gennadij Strekalov tornarono a casa con lo Shuttle"
     }
   }
 }

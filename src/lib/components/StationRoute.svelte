@@ -1000,7 +1000,9 @@
     // and z<1). Mobile viewports are narrow, so the first module is not
     // always on-screen — we pick the first that is. Forces a world-
     // matrix update so the test can call this before the first render.
-    window[`__${config.id}PickAt` as '__issPickAt' | '__tiangongPickAt'] = (moduleId?: string) => {
+    window[`__${config.id}PickAt` as '__issPickAt' | '__tiangongPickAt' | '__mirPickAt'] = (
+      moduleId?: string,
+    ) => {
       camera.updateMatrixWorld(true);
       const tryMesh = (id: string) => {
         const meshes = meshById.get(id);
@@ -1766,7 +1768,8 @@
 
 <style>
   :global(.iss-root),
-  :global(.tiangong-root) {
+  :global(.tiangong-root),
+  :global(.mir-root) {
     position: absolute;
     inset: var(--nav-height) 0 0 0;
     overflow: hidden;

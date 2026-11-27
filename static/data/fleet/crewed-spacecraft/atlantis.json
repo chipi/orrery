@@ -76,6 +76,7 @@
     "payload_bay_diameter_m": 4.6
   },
   "linked_missions": [
-    "compton-gro"
+    "compton-gro",
+    "sts-71"
   ]
 }

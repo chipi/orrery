@@ -37,6 +37,9 @@ const FLY_CRAFT: Record<string, readonly [string, string]> = {
   hubble: ['winged', 'buildShuttleFlying'],
   'compton-gro': ['winged', 'buildShuttleFlying'],
   chandra: ['winged', 'buildColumbiaFlying'],
+  // Atlantis to Mir: the coast and the landing fly the orbiter; the docking builds the one with
+  // its docking system (showcase/orbiter-ods.ts).
+  'sts-71': ['winged', 'buildShuttleFlying'],
   inspiration4: ['capsules-commercial', 'crew-dragon'],
   'polaris-dawn': ['capsules-commercial', 'crew-dragon'],
   'crew-dragon-demo-2': ['capsules-commercial', 'crew-dragon'],

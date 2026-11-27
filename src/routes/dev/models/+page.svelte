@@ -56,6 +56,7 @@
   import { buildLaunchpadModel } from '$lib/earth-launchpad-models';
   import { buildIssProxyStation } from '$lib/iss-proxy-model';
   import { buildTiangongPage } from '$lib/three/tiangong-station';
+  import { buildMir, buildMirPage } from '$lib/three/mir-station';
   import { buildLauncherModel } from '$lib/three/launcher-models';
   import { buildDescentModel } from '$lib/three/descent-models';
   import { buildPadShowcase } from '$lib/three/launch-pads';
@@ -390,9 +391,16 @@
     { id: 'iss', label: 'ISS proxy', family: 'station', build: () => buildIssProxyStation() },
     {
       id: 'tiangong',
-      label: 'Tiangong proxy',
+      label: 'Tiangong',
       family: 'station',
       build: () => buildTiangongPage(),
+    },
+    { id: 'mir', label: 'Mir (1996)', family: 'station', build: () => buildMirPage() },
+    {
+      id: 'mir-1995',
+      label: 'Mir at STS-71 (1995-06-29)',
+      family: 'station',
+      build: () => buildMir({ date: '1995-06-29' }),
     },
 
     // ── Launch vehicles — per-vehicle ascent silhouettes (launcher-models.ts) ─

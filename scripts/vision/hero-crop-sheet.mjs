@@ -35,6 +35,7 @@ const SURFACES = {
   belts: 'belts',
   'iss-modules': 'iss-modules',
   'tiangong-modules': 'tiangong-modules',
+  'mir-modules': 'mir-modules',
   stars: 'stars',
   'black-holes': 'black-holes',
 };

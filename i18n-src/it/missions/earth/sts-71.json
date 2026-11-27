@@ -1,0 +1,36 @@
+{
+  "name": "STS-71",
+  "vehicle": "Space Shuttle Atlantis (OV-104)",
+  "payload": "Robert Gibson (comandante), Charles Precourt (pilota), Ellen Baker, Bonnie Dunbar e Gregory Harbaugh; saliti alla Mir: i cosmonauti Anatolij Solov'ëv e Nikolaj Budarin (Mir-19); tornati dalla Mir: Norman Thagard, Vladimir Dežurov e Gennadij Strekalov (Mir-18)",
+  "delta_v": "~9.4 km/s (LEO)",
+  "type": "MISSIONE CON EQUIPAGGIO VERSO UNA STAZIONE SPAZIALE · COMPLETATA",
+  "first": "Il primo aggancio di uno Space Shuttle alla stazione spaziale Mir e il primo cambio di equipaggio di una stazione fatto con uno Shuttle",
+  "description": "STS-71 fu il primo aggancio di uno Space Shuttle alla stazione spaziale Mir e la 100ª missione spaziale con equipaggio degli Stati Uniti. L'Atlantis decollò dalla rampa 39A del Kennedy Space Center il 1995-06-27 alle 19:32:18.988 UTC (3:32 p.m. EDT) con cinque astronauti e i due cosmonauti dell'equipaggio Mir-19. Il comandante Robert Gibson portò l'orbiter alla Mir da direttamente sotto, così che la gravità terrestre frenasse l'avvicinamento, si fermò a 250 ft (76 m) finché entrambi i centri di controllo diedero il via, poi si avvicinò a 0,1 ft/s e si agganciò il 1995-06-29 alle 13:00:13.9 UTC, a 216 miglia nautiche (400 km) sulla regione del lago Bajkal, con uno scarto inferiore a un pollice e mezzo grado. Il sistema di aggancio dell'orbiter si unì alla porta di aggancio del modulo Kristall della Mir. Insieme, Atlantis e Mir erano la più grande struttura mai assemblata nello spazio. La Mir-19 (Solov'ëv, Budarin) subentrò alla Mir-18 (Dežurov, Strekalov, Thagard), il primo cambio di equipaggio di una stazione fatto con lo Shuttle. Il 1995-07-04, verso le 11:10 UTC, l'Atlantis si sganciò mentre l'equipaggio della Mir-19, sulla sua Soyuz a breve distanza, la fotografava. L'Atlantis atterrò sulla pista 15 del Kennedy Space Center il 1995-07-07 alle 14:54:36 UTC, dopo 9 giorni, 19 ore e 22 minuti, riportando a casa Thagard dopo quasi quattro mesi sulla Mir.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCIO",
+      "note": "Atlantis dalla rampa 39A, 1995-06-27, 19:32:18.988 UTC (3:32 p.m. EDT).",
+      "type": "nominal"
+    },
+    {
+      "met": 1.7277,
+      "label": "AGGANCIO · MIR",
+      "note": "Si aggancia alla porta di Kristall sulla Mir alle 13:00:13.9 UTC del 1995-06-29: salita da direttamente sotto, sosta a 250 ft, poi 0,1 ft/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.6512,
+      "label": "SGANCIO · MIR",
+      "note": "Si sgancia dalla Mir verso le 11:10 UTC del 1995-07-04, fotografata dalla Soyuz della Mir-19.",
+      "type": "nominal"
+    },
+    {
+      "met": 9.8071,
+      "label": "ATTERRAGGIO",
+      "note": "Atterra alle 14:54:36 UTC del 1995-07-07 sulla pista 15 del Kennedy Space Center, dopo 9 giorni, 19 ore e 22 minuti.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Space Shuttle"
+}

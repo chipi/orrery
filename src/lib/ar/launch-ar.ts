@@ -73,6 +73,7 @@ const PLACE_HINT: Record<ArSceneType, () => string> = {
   mars: m.ar_hint_place_mars,
   iss: m.ar_hint_place_iss,
   tiangong: m.ar_hint_place_tiangong,
+  mir: m.ar_hint_place_mir,
 };
 
 /** Remove the AR overlay DOM + restore the page (idempotent). */

@@ -103,6 +103,7 @@ const SEED_DATA = {
   '/venus': ['static/data/venus-sites.json'],
   '/iss': ['static/data/iss-modules.json'],
   '/tiangong': ['static/data/tiangong-modules.json'],
+  '/mir': ['static/data/mir-modules.json'],
   '/lab': ['static/data/lab-formulas.json'],
   '/gallery/deep-sky': ['static/data/deep-sky.json'],
   '/programs': ['static/data/programs/index.json'],

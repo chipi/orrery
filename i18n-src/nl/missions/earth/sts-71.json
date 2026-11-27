@@ -1,0 +1,36 @@
+{
+  "name": "STS-71",
+  "vehicle": "Space Shuttle Atlantis (OV-104)",
+  "payload": "Robert Gibson (commandant), Charles Precourt (piloot), Ellen Baker, Bonnie Dunbar en Gregory Harbaugh; omhoog naar Mir: de kosmonauten Anatoli Solovjov en Nikolaj Boedarin (Mir-19); terug van Mir: Norman Thagard, Vladimir Dezjoerov en Gennadi Strekalov (Mir-18)",
+  "delta_v": "~9.4 km/s (LEO)",
+  "type": "BEMANDE RUIMTESTATIONMISSIE · GEVLOGEN",
+  "first": "De eerste koppeling van de Space Shuttle aan het ruimtestation Mir en de eerste bemanningswissel van een station met een shuttle",
+  "description": "STS-71 was de eerste koppeling van de Space Shuttle aan het ruimtestation Mir en de 100e Amerikaanse bemande ruimtemissie. Atlantis steeg op van lanceerplatform 39A van het Kennedy Space Center op 1995-06-27 om 19:32:18.988 UTC (3:32 p.m. EDT) met vijf astronauten en de twee kosmonauten van de bemanning Mir-19. Commandant Robert Gibson bracht de orbiter van recht onderen naar Mir toe, zodat de zwaartekracht van de aarde de nadering afremde, hield halt op 250 ft (76 m) tot beide controlecentra groen licht gaven, naderde daarna met 0,1 ft/s en koppelde aan op 1995-06-29 om 13:00:13.9 UTC, op 216 zeemijl (400 km) hoogte boven de regio van het Baikalmeer, met een afwijking van minder dan een inch en een halve graad. Het koppelsysteem van de orbiter maakte verbinding met de koppelpoort van de Mir-module Kristall. Samen vormden Atlantis en Mir de grootste constructie die ooit in de ruimte was samengesteld. Mir-19 (Solovjov, Boedarin) nam het over van Mir-18 (Dezjoerov, Strekalov, Thagard), de eerste bemanningswissel van een station met een shuttle. Op 1995-07-04 omstreeks 11:10 UTC koppelde Atlantis af, terwijl de bemanning van Mir-19 haar vanuit hun Soyuz op korte afstand fotografeerde. Atlantis landde op 1995-07-07 om 14:54:36 UTC op baan 15 van het Kennedy Space Center, na 9 dagen, 19 uur en 22 minuten, en bracht Thagard na bijna vier maanden op Mir naar huis.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Atlantis van lanceerplatform 39A, 1995-06-27, 19:32:18.988 UTC (3:32 p.m. EDT).",
+      "type": "nominal"
+    },
+    {
+      "met": 1.7277,
+      "label": "KOPPELING · MIR",
+      "note": "Koppelt op 1995-06-29 om 13:00:13.9 UTC aan de poort van Kristall op Mir: van recht onderen omhoog, halt op 250 ft, dan 0,1 ft/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.6512,
+      "label": "AFKOPPELEN · MIR",
+      "note": "Koppelt omstreeks 11:10 UTC op 1995-07-04 af van Mir, gefotografeerd vanuit de Soyuz van Mir-19.",
+      "type": "nominal"
+    },
+    {
+      "met": 9.8071,
+      "label": "LANDING",
+      "note": "Landt op 1995-07-07 om 14:54:36 UTC op baan 15 van het Kennedy Space Center, na 9 dagen, 19 uur en 22 minuten.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Space Shuttle"
+}

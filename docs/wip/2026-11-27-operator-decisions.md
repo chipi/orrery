@@ -26,6 +26,7 @@ Answers to the decision list after the night of 2026-11-26. Numbers are the list
 | 20 | Order and sign-off for the station rebuild (operator, 2026-11-27) | Level-of-detail standard first (measure /iss and /tiangong on a phone profile, write the station standard, operator signs off), then Tiangong, then Mir (with the new /mir page, W11), then the ISS (W3) |
 | 21 | Soyuz T-15 on the interim Mir core (operator, 2026-11-27) | Finish and push it now; the full Mir model replaces the core in the Mir step |
 | 22 | Station level-of-detail standard (operator, 2026-11-27) | Signed off (`2026-11-27-station-lod-standard.md`): budgets as a starting point, the geometry / texture lines, metre models scaled per page; no phone check (the operator's phone is not a reference) |
+| 23 | /mir's default scene (operator, 2026-11-27) | The Shuttle stays docked on the Docking Module in the page's default view, in the foreground of the default camera, and the docked ship is listed by name: "Space Shuttle Atlantis" (the visitor's name and the DOCKED legend, Latin in all 14 locales) |
 
 ## Work order from these answers
 

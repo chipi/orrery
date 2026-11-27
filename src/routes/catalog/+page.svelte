@@ -37,6 +37,12 @@
       desc: m.landing_card_tiangong_desc(),
     },
     {
+      route: '/mir',
+      name: m.nav_mir(),
+      title: m.landing_card_mir_title(),
+      desc: m.landing_card_mir_desc(),
+    },
+    {
       route: '/live',
       name: m.nav_live(),
       title: m.landing_card_live_title(),

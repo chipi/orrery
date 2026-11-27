@@ -44,13 +44,15 @@ export function isExpectedNoise(msg: ConsoleMessage): boolean {
       // missing ones fire one 404 and the panel's onerror handler then
       // hides the figure.
       /\/images\/missions\/thumbnails\/[^/]+\.png$/.test(url) ||
-      // /images/iss-modules/<id>/<n>.jpg + /images/tiangong-modules/...
+      // /images/iss-modules/<id>/<n>.jpg + /images/tiangong-modules/... + /images/mir-modules/...
       // — per-module hero thumbnails rendered in the assembly-timeline
       // panel. Same fallback contract as the mission thumbnails: some
       // modules / visitors don't ship one yet, the panel's onerror
       // handler hides the figure. (#342 mobile audit — ISS Poisk, HTV-X
       // visitor.)
-      /\/images\/(?:iss-modules|tiangong-modules)\/[^/]+\/\d+\.(?:jpg|png|webp)$/.test(url) ||
+      /\/images\/(?:iss-modules|tiangong-modules|mir-modules)\/[^/]+\/\d+\.(?:jpg|png|webp)$/.test(
+        url,
+      ) ||
       // /images/missions/<id>/<n>.(jpg|png|webp) — per-mission gallery
       // images probed by MissionCard for the catalog grid hero. Same
       // fallback contract: not every mission ships a gallery; missing

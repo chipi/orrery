@@ -2742,6 +2742,12 @@
       "cover": false
     },
     {
+      "title": "STS-71",
+      "file": "/images/missions/thumbnails/sts-71.webp",
+      "route": "/missions?id=sts-71",
+      "cover": false
+    },
+    {
       "title": "Tianwen-1",
       "file": "/images/missions/thumbnails/tianwen1.webp",
       "route": "/missions?id=tianwen1",
@@ -5717,7 +5723,7 @@
     "exploded_art": 76,
     "landing_art": 39,
     "blueprint_art": 18,
-    "mission_trajectories": 154,
+    "mission_trajectories": 155,
     "site_illustrations": 16,
     "lab_illustrations": 25,
     "diagrams_science": 117,

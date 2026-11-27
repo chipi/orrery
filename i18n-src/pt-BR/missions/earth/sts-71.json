@@ -1,0 +1,36 @@
+{
+  "name": "STS-71",
+  "vehicle": "Space Shuttle Atlantis (OV-104)",
+  "payload": "Robert Gibson (comandante), Charles Precourt (piloto), Ellen Baker, Bonnie Dunbar e Gregory Harbaugh; rumo à Mir: os cosmonautas Anatoli Soloviov e Nikolai Budarin (Mir-19); de volta da Mir: Norman Thagard, Vladimir Dejurov e Gennadi Strekalov (Mir-18)",
+  "delta_v": "~9.4 km/s (LEO)",
+  "type": "MISSÃO TRIPULADA A UMA ESTAÇÃO ESPACIAL · REALIZADA",
+  "first": "O primeiro acoplamento do Space Shuttle à estação espacial Mir e a primeira troca de tripulação de uma estação feita por um ônibus espacial",
+  "description": "A STS-71 foi o primeiro acoplamento do Space Shuttle à estação espacial Mir e a 100ª missão espacial tripulada dos Estados Unidos. A Atlantis decolou da plataforma 39A do Centro Espacial Kennedy em 1995-06-27 às 19:32:18.988 UTC (3:32 p.m. EDT) com cinco astronautas e os dois cosmonautas da tripulação Mir-19. O comandante Robert Gibson levou o orbitador até a Mir vindo de diretamente abaixo, de modo que a gravidade da Terra freasse a aproximação, parou a 250 ft (76 m) até os dois centros de controle darem o sinal verde, aproximou-se então a 0,1 ft/s e acoplou em 1995-06-29 às 13:00:13.9 UTC, a 216 milhas náuticas (400 km) sobre a região do lago Baikal, com um desvio de menos de uma polegada e meio grau. O sistema de acoplamento do orbitador se uniu à porta de acoplamento do módulo Kristall da Mir. Juntas, Atlantis e Mir formavam a maior estrutura já montada no espaço. A Mir-19 (Soloviov, Budarin) rendeu a Mir-18 (Dejurov, Strekalov, Thagard), a primeira troca de tripulação de uma estação feita por um ônibus espacial. Em 1995-07-04, por volta das 11:10 UTC, a Atlantis desacoplou enquanto a tripulação da Mir-19, em sua Soyuz a pouca distância, a fotografava. A Atlantis pousou na pista 15 do Centro Espacial Kennedy em 1995-07-07 às 14:54:36 UTC, após 9 dias, 19 horas e 22 minutos, trazendo Thagard de volta após quase quatro meses na Mir.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANÇAMENTO",
+      "note": "Atlantis da plataforma 39A, 1995-06-27, 19:32:18.988 UTC (3:32 p.m. EDT).",
+      "type": "nominal"
+    },
+    {
+      "met": 1.7277,
+      "label": "ACOPLAMENTO · MIR",
+      "note": "Acopla à porta de Kristall na Mir às 13:00:13.9 UTC de 1995-06-29: subida vinda de diretamente abaixo, parada a 250 ft e depois 0,1 ft/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.6512,
+      "label": "DESACOPLAMENTO · MIR",
+      "note": "Desacopla da Mir por volta das 11:10 UTC de 1995-07-04, fotografada da Soyuz da Mir-19.",
+      "type": "nominal"
+    },
+    {
+      "met": 9.8071,
+      "label": "POUSO",
+      "note": "Pousa às 14:54:36 UTC de 1995-07-07 na pista 15 do Centro Espacial Kennedy, após 9 dias, 19 horas e 22 minutos.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Space Shuttle"
+}

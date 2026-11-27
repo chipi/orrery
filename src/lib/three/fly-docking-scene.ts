@@ -16,7 +16,9 @@
  * zenith (the Earth below), z the orbit's normal, the origin on the station's centre. The ISS is
  * the /iss diagram model scaled to metres and drawn as of the profile's `stationDate`, its port
  * end at its sourced sizes (iss-docking-end.ts); Tiangong is the station's one model
- * (tiangong-station.ts), drawn whole as of the profile's date.
+ * (tiangong-station.ts), drawn whole as of the profile's date, and Mir likewise (mir-station.ts).
+ * On the R-bar (STS-71 to Kristall) the port faces the Earth: the same frame, with the Earth and
+ * the light turned so the Earth lies along +x and the zenith along -x.
  */
 import * as THREE from 'three';
 import type { DockingHold, DockingProfile } from '$lib/fly/docking-profile';
@@ -25,7 +27,7 @@ import { addDeployBackdrop } from './fly-deploy-scene';
 import { portraitFit } from './phone-framing';
 import { buildHarmonyForwardEnd, buildHtv, buildZvezdaAftEnd } from './iss-docking-end';
 import { TIANHE_LEN_M, type TianheModel } from './tiangong-station';
-import { MIR_CORE_LEN_M } from './mir-core-1986';
+import { MIR_CORE_LEN_M, MIR_KRISTALL_APAS_X_M, MIR_KVANT1_LEN_M } from './mir-station';
 
 /** The diagram station's unit (iss-proxy-model.ts: 1 unit = 12.7 m). */
 export const ISS_UNIT_M = 12.7;
@@ -56,6 +58,11 @@ const WHOLE_LEN_M = { tiangong: TIANHE_LEN_M, mir: MIR_CORE_LEN_M } as const;
  *  from the station's centre along that way, and the station's length along that axis (m). */
 export function portFacing(p: DockingProfile): { dir: 1 | -1; back: number; len: number } {
   if (p.port === 'zvezda-aft') return { dir: -1, back: ZVEZDA_AFT_X, len: 2 * ZVEZDA_AFT_X };
+  // Kristall on Mir's forward port: its APAS out beyond the core's front, Kvant-1 behind the core
+  if (p.port === 'kristall-apas') {
+    const back = MIR_CORE_LEN_M / 2 + MIR_KRISTALL_APAS_X_M;
+    return { dir: 1, back, len: back + MIR_CORE_LEN_M / 2 + MIR_KVANT1_LEN_M };
+  }
   if (p.target === 'iss') return { dir: 1, back: HARMONY_FWD_X, len: 2 * HARMONY_FWD_X };
   const len = WHOLE_LEN_M[p.target];
   return { dir: 1, back: len / 2, len };
@@ -114,11 +121,18 @@ export function dockingSteps(p: DockingProfile): DockingStep[] {
     // A stop's own name (Shenzhou's parking point, Soyuz's hover) shows once the craft is there;
     // a waypoint's (Dragon's) from the leg toward it, its go/no-go stop after it.
     const named = h.hold && !h.goNoGo;
+    // from one stop to the next (the Shuttle's 250 ft hold to its 30 ft one): closing in slowly
+    const fromStop = steps[steps.length - 1]?.phase === 'hold';
     // a fly-around is the leg itself, round the station to the point on the port's axis
     push(
       h.flyAround
         ? { id: `to:${h.id}`, phase: 'fly', beat: 'flyaround', hold: h }
-        : { id: `to:${h.id}`, phase: 'leg', beat: named ? undefined : h.id, hold: h },
+        : {
+            id: `to:${h.id}`,
+            phase: 'leg',
+            beat: named ? (fromStop ? 'closeIn' : undefined) : h.id,
+            hold: h,
+          },
       7.5,
       h.hold ? 0 : 0.5,
     );
@@ -255,8 +269,11 @@ function legs(p: DockingProfile): Leg[] {
   const { dir, back, len } = portFacing(p);
   const first = p.holds[0];
   const below = first.from === 'below' ? first.rangeM : 400;
-  // the chaser comes up from behind the station (-x in the world, whichever way the port faces)
-  const W = (x: number, y: number) => V(dir * (-dir * back + x), y, 0);
+  // the chaser comes up from behind the station (-x in the world, whichever way the port faces);
+  // on the R-bar the flight direction is +y and the Earth +x, so behind is -y and below +x
+  const W = p.rBar
+    ? (x: number, y: number) => V(-back - y, x, 0)
+    : (x: number, y: number) => V(dir * (-dir * back + x), y, 0);
   const START = W(-900, -below - 500);
   const AFTER_BURN = W(-820, -below - 420);
   const steps = dockingSteps(p);
@@ -470,7 +487,8 @@ function rigWhole(
   models: FlyDockingModels,
 ): THREE.Object3D {
   const station = models.station as TianheModel;
-  station.position.x = portFacing(profile).back;
+  // its own origin is the front face of the core (Tianhe, Mir's core)
+  station.position.x = WHOLE_LEN_M[profile.target as keyof typeof WHOLE_LEN_M] / 2;
   scene.add(station);
   for (const n of profile.neighbours) {
     const ship = n.id === 'tianzhou' ? models.visitor?.('tianzhou') : null;
@@ -492,13 +510,25 @@ export function createFlyDocking(
   const scene = new THREE.Scene();
   const km = profile.altitudeKm * NMI_PER_KM;
   const { stars, earthTex } = addDeployBackdrop(scene, [km, km], opts.earthTextureUrl, 1 / 50);
+  // On the R-bar the port faces the Earth: the Earth and the light turn a quarter round, so the
+  // Earth lies beyond the port (+x) and the zenith is -x (the camera's up).
+  if (profile.rBar) {
+    const sky = new THREE.Group();
+    sky.name = 'r-bar-sky';
+    sky.rotation.z = Math.PI / 2;
+    for (const o of [...scene.children]) if (o !== stars) sky.add(o);
+    scene.add(sky);
+  }
   const steps = dockingSteps(profile);
   const at = (id: string) => stepOf(profile, id);
 
   // The Sun on the orbit-normal side the cameras take (-z), a little above and ahead (ESTIMATE:
-  // the Sun's direction at the docking is not modelled), so the craft and the port face it.
+  // the Sun's direction at the docking is not modelled), so the craft and the port face it. On the
+  // R-bar the craft comes up belly first: the Sun a little below the local horizontal (it can be,
+  // down to the horizon's 19.8 deg dip at 400 km), so the belly and the port's face are lit.
   scene.traverse((o) => {
-    if ((o as THREE.DirectionalLight).isDirectionalLight) o.position.set(260, 200, -620);
+    if ((o as THREE.DirectionalLight).isDirectionalLight)
+      o.position.set(260, profile.rBar ? -120 : 200, -620);
   });
   const station = models.station;
   const { dir } = portFacing(profile);
@@ -525,6 +555,9 @@ export function createFlyDocking(
     chaser.rotation.y = -Math.PI / 2;
   }
   cu.setRingRetract?.(0);
+  // The Shuttle comes up bay first, rolled so its nose points along the flight direction (ESTIMATE:
+  // no source gives the nose's direction on the R-bar).
+  if (profile.rBar) chaser.rotation.y = Math.PI / 2;
   chaser.updateMatrixWorld(true);
   const portLocal = cu.dockingPort.getWorldPosition(new THREE.Vector3());
   // measured standing, in the model's own frame, before it is turned
@@ -541,6 +574,12 @@ export function createFlyDocking(
   const portInYaw = portLocal.clone().applyQuaternion(attitude.quaternion);
   const centreInYaw = chaserBox.getCenter(new THREE.Vector3()).applyQuaternion(attitude.quaternion);
   const chaserLen = chaserBox.getSize(new THREE.Vector3()).y;
+  // The shots are framed for a capsule (Dragon to Shenzhou, 10-20 m across); a larger craft (the
+  // orbiter, 46 m) is shot from proportionally further.
+  const k = Math.max(1, chaserBox.getSize(new THREE.Vector3()).length() / 20);
+  // A shot's offset in the gravity frame (+x ahead, +y zenith) into the scene's: on the R-bar the
+  // zenith is -x and ahead is +y.
+  const G = (v: THREE.Vector3) => (profile.rBar ? V(-v.y, v.x, v.z) : v.clone());
   const UP = new THREE.Vector3(0, 1, 0);
   // the same, turned round, for an aft port
   const portInAft = portInYaw.clone().applyAxisAngle(UP, Math.PI);
@@ -572,6 +611,7 @@ export function createFlyDocking(
   // The 1/50 Earth's horizon lies ~46 km off: the stars sit beyond it, the far plane past them.
   stars.scale.setScalar(5);
   const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 2e5);
+  if (profile.rBar) camera.up.set(-1, 0, 0);
   const total = dockingEnd(profile);
   const lastHold = profile.holds[profile.holds.length - 1];
   // A long final approach (Shenzhou's from 200 m) is followed over the shoulder until 40 m out.
@@ -605,8 +645,10 @@ export function createFlyDocking(
     // station is a speck that far); on the way in, over the craft's shoulder toward the port; at
     // the port, side views that frame the craft and the port end together.
     const beside = (off: THREE.Vector3, fov: number, lead = V(4, -1.5, 0)) => ({
-      position: cc.clone().addScaledVector(portrait ? V(off.x * 0.6, off.y, off.z) : off, fit),
-      look: cc.clone().add(lead),
+      position: cc
+        .clone()
+        .addScaledVector(G(portrait ? V(off.x * 0.6, off.y, off.z) : off), fit * k),
+      look: cc.clone().addScaledVector(G(lead), k),
       fov,
     });
     // Over the craft's shoulder toward the port (on the sunlit -z side): the craft near and large,
@@ -616,13 +658,13 @@ export function createFlyDocking(
       const u = toward.clone().sub(cc).normalize();
       const eye = cc
         .clone()
-        .addScaledVector(u, -back * fit)
-        .add(V(0, 4, portrait ? -4 : -11));
+        .addScaledVector(u, -back * fit * k)
+        .addScaledVector(G(V(0, 4, portrait ? -4 : -11)), k);
       return { position: eye, look: cc.clone().lerp(toward, 0.5), fov };
     };
     const pair = (lookK: number, off: THREE.Vector3, fov: number, min: number) => {
       const look = cc.clone().lerp(portWorld, lookK);
-      const sep = Math.max(min, cc.distanceTo(portWorld));
+      const sep = Math.max(min * k, cc.distanceTo(portWorld));
       // on a phone the eye swings toward the docking axis, foreshortening the craft-to-port line
       const o = (portrait ? V(off.x + 0.9, off.y, off.z) : off.clone()).normalize();
       o.x *= dir;
@@ -651,7 +693,9 @@ export function createFlyDocking(
         shots.push([
           s.t0,
           {
-            position: portWorld.clone().add(V(dir * 48, 16, -38).multiplyScalar(fit)),
+            position: portWorld
+              .clone()
+              .add(V(dir * 48, 16, -38).multiplyScalar(fit * Math.sqrt(k))),
             look: portWorld.clone().add(V(-dir * 4, -1, 0)),
             fov: 40,
           },

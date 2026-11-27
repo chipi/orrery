@@ -4683,6 +4683,7 @@
   },
   "messages": {
     "a11y_iss_modules_list_aria": "37c2d9053e",
+    "a11y_mir_modules_list_aria": "a6dc58c4b4",
     "a11y_moon_sites_list_aria": "46d57c6cb3",
     "a11y_select_module_template": "fcc0b4e837",
     "a11y_select_site_template": "fcc0b4e837",
@@ -4701,6 +4702,7 @@
     "ar_hint_place_explore": "20f6efa4c3",
     "ar_hint_place_iss": "38177ca537",
     "ar_hint_place_mars": "4d5f263862",
+    "ar_hint_place_mir": "1037c5b709",
     "ar_hint_place_moon": "8fa0ea6f8e",
     "ar_hint_place_tiangong": "31866ff2b7",
     "ar_hint_sky": "4116bfe28f",
@@ -5670,8 +5672,10 @@
     "fly_deploy_rms_unberth": "cabe726d00",
     "fly_deploy_title": "f52026d45a",
     "fly_descent_dossier_title": "1348d4ace0",
+    "fly_docking_beat_align": "a7f92a4d58",
     "fly_docking_beat_burn": "9a144fe772",
     "fly_docking_beat_capture": "742a377e25",
+    "fly_docking_beat_close_in": "abef575a2b",
     "fly_docking_beat_establish": "d2071319e0",
     "fly_docking_beat_final": "9b1f345913",
     "fly_docking_beat_flyaround": "20119233c9",
@@ -5681,6 +5685,8 @@
     "fly_docking_beat_igla_off": "4ef4f2a080",
     "fly_docking_beat_latches": "08a7f60344",
     "fly_docking_beat_parking": "e641c98f90",
+    "fly_docking_beat_rbar_hold": "30029ed359",
+    "fly_docking_beat_stationkeep": "b7da221f47",
     "fly_docking_beat_uturn": "2332973db7",
     "fly_docking_beat_wp0": "1a19599f7c",
     "fly_docking_beat_wp1": "ddb3be8dec",
@@ -7190,6 +7196,8 @@
     "landing_card_live_title": "58cf75e25a",
     "landing_card_mars_desc": "bc7e167fa7",
     "landing_card_mars_title": "2bbf5e0a96",
+    "landing_card_mir_desc": "353b5330c8",
+    "landing_card_mir_title": "0de3d5fed8",
     "landing_card_missions_desc": "b428a862d6",
     "landing_card_missions_title": "3c8b04791f",
     "landing_card_moon_desc": "3f43710169",
@@ -7450,6 +7458,32 @@
     "microgravity_legend_read_more": "7753a6f6bd",
     "microgravity_legend_zenith_nadir": "ba5b24ec25",
     "microgravity_legend_zenith_nadir_desc": "e864020602",
+    "mir_blueprint_label_3d": "64fe85d796",
+    "mir_blueprint_label_front": "bf753d1d75",
+    "mir_blueprint_label_side": "bab9fdd5c9",
+    "mir_blueprint_label_top": "b48813fa0a",
+    "mir_blueprint_view_front": "27562e7811",
+    "mir_blueprint_view_side": "92e96b644a",
+    "mir_blueprint_view_top": "daed177526",
+    "mir_btn_blueprint_title": "418462b921",
+    "mir_btn_modules_title": "54d2e5d07c",
+    "mir_btn_reset_title": "7392686079",
+    "mir_btn_spin": "9623247c88",
+    "mir_btn_spin_title": "fe604d5b71",
+    "mir_canvas_aria": "fcf24e01bf",
+    "mir_docked_legend": "69f728349e",
+    "mir_fallback_memory": "1d9fd0e738",
+    "mir_fallback_perf": "c846344f25",
+    "mir_hud_aria": "157b3f6ec8",
+    "mir_hud_hint": "c18386fc12",
+    "mir_index_close": "9087028546",
+    "mir_list_heading": "479396de59",
+    "mir_load_failed": "be5c0647f5",
+    "mir_page_title": "ba2b43758d",
+    "mir_timeline_title": "e117a4befd",
+    "mir_toggle_timeline_aria": "563603ad82",
+    "mir_visitors_heading": "8de5ba730f",
+    "mir_watch_assembly_title": "9e76cc7354",
     "mission_card_full": "eda3b886d7",
     "mission_open_in_fleet_title": "cdb6c31615",
     "mission_status_active": "c72633f673",
@@ -7603,6 +7637,7 @@
     "nav_locale_picker_tooltip": "94d0c90db5",
     "nav_locale_suggest_label": "c1024e9532",
     "nav_mars": "22c42e79c7",
+    "nav_mir": "7f8ca8f11e",
     "nav_missions": "3bb15c52cb",
     "nav_mobile_menu_close_aria": "53cad4d7b5",
     "nav_mobile_menu_open_aria": "5f83b0b608",
@@ -8525,6 +8560,56 @@
     "world_back_to_explore": "38824a3d18",
     "worlds_hub_intro": "d536c26b42",
     "worlds_page_title": "f5ae3857b1"
+  },
+  "mir-modules/docking-module.json": {
+    "description": "fe5ea77a5a",
+    "function_detail": "aa32843f2b",
+    "name": "0be5944683"
+  },
+  "mir-modules/kristall.json": {
+    "description": "921a91eb80",
+    "function_detail": "8b76ec4513",
+    "name": "7cdbd5f433"
+  },
+  "mir-modules/kvant-1.json": {
+    "description": "7f91fa3829",
+    "function_detail": "bac80b162c",
+    "name": "9b9c136c9a"
+  },
+  "mir-modules/kvant-2.json": {
+    "description": "9c6f54adc2",
+    "function_detail": "859cdec691",
+    "name": "c56dcad103"
+  },
+  "mir-modules/mir-core.json": {
+    "description": "e01f88e9e3",
+    "function_detail": "37c557e97a",
+    "name": "ee2ceef8de"
+  },
+  "mir-modules/priroda.json": {
+    "description": "7d4ac3d51f",
+    "function_detail": "3f5c029d85",
+    "name": "8a7b26a8e3"
+  },
+  "mir-modules/spektr.json": {
+    "description": "a41cb653d7",
+    "function_detail": "c56f0b4a05",
+    "name": "9488024225"
+  },
+  "mir-visitors/progress-m.json": {
+    "description": "f83a506c28",
+    "function_detail": "a10283116a",
+    "name": "d0a20b5d8e"
+  },
+  "mir-visitors/soyuz-tm.json": {
+    "description": "e2a09b54a8",
+    "function_detail": "6be8482621",
+    "name": "ef8405454d"
+  },
+  "mir-visitors/space-shuttle.json": {
+    "description": "afade7a400",
+    "function_detail": "548c782e67",
+    "name": "bef8c2975d"
   },
   "missions/asteroid/hayabusa2.json": {
     "delta_v": "39495375d4",
@@ -9647,6 +9732,28 @@
     "payload": "452be35e32",
     "type": "ddf134ba2f",
     "vehicle": "ce76b52181"
+  },
+  "missions/earth/sts-71.json": {
+    "delta_v": "dba9cc13e9",
+    "description": "33b8e9dd92",
+    "events.0.label": "89006102d3",
+    "events.0.note": "bbcd7862c0",
+    "events.0.type": "586d612861",
+    "events.1.label": "1a1023c7ec",
+    "events.1.note": "6f87c0c912",
+    "events.1.type": "586d612861",
+    "events.2.label": "0056c7d6b9",
+    "events.2.note": "9befe2766d",
+    "events.2.type": "586d612861",
+    "events.3.label": "062b45fc77",
+    "events.3.note": "d7dc50e799",
+    "events.3.type": "586d612861",
+    "first": "f36f5b1788",
+    "name": "e33124ca50",
+    "payload": "7752a8d036",
+    "type": "336b4b556d",
+    "vehicle": "62acc81646",
+    "vehicle_stage": "21a1b7c238"
   },
   "missions/earth/voskhod-1.json": {
     "delta_v": "dba9cc13e9",
@@ -15652,7 +15759,8 @@
     "Shuttle-Mir.name": "d999840cba",
     "Shuttle-Mir.note": "70f421649d",
     "The 1997 crises.name": "28ecb29638",
-    "The 1997 crises.note": "bd0e1c4e33"
+    "The 1997 crises.note": "bd0e1c4e33",
+    "mission:sts-71.note": "d710960ba5"
   },
   "programs-roster/new-horizons.json": {
     "Arrokoth.name": "b7755328b6",
@@ -15708,6 +15816,7 @@
     "mission:sts-1.note": "5ace888797",
     "mission:sts-107.note": "a5b9c784f7",
     "mission:sts-51-l.note": "3084a6b7fb",
+    "mission:sts-71.note": "fc8a96650c",
     "mission:ulysses.note": "80921b22d0"
   },
   "programs-roster/spacex.json": {

@@ -39,6 +39,7 @@ const SEED_ROUTES = [
   '/venus',
   '/iss',
   '/tiangong',
+  '/mir',
   '/science',
   '/lab',
   '/live',

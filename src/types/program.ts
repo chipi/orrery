@@ -1,3 +1,4 @@
+import type { ModularStationId } from './station';
 // Program — editorial grouping layer over missions + fleet (PRD-029).
 // Base record (static/data/programs/{id}.json) + per-locale editorial overlay
 // (i18n-src/{locale}/programs/{id}.json), merged by getProgram().
@@ -11,8 +12,8 @@ export type ProgramStatus = 'PLANNED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED';
 export interface ProgramRosterLink {
   ref: 'fleet' | 'module';
   id: string;
-  /** The station whose page opens the module (`iss` | `tiangong`); required when `ref` is `module`. */
-  station?: 'iss' | 'tiangong';
+  /** The station whose page opens the module (`iss` | `tiangong` | `mir`); required when `ref` is `module`. */
+  station?: ModularStationId;
 }
 
 /**

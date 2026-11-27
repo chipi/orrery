@@ -84,6 +84,10 @@
     hover: () => m.fly_docking_beat_hover({ m: holdM('hover') }),
     iglaOff: () => m.fly_docking_beat_igla_off({ m: holdM('iglaOff') }),
     flyaround: m.fly_docking_beat_flyaround,
+    align: () => m.fly_docking_beat_align({ m: holdM('align') }),
+    rbarHold: () => m.fly_docking_beat_rbar_hold({ m: holdM('rbarHold') }),
+    stationkeep: () => m.fly_docking_beat_stationkeep({ m: holdM('stationkeep') }),
+    closeIn: m.fly_docking_beat_close_in,
   };
   const rmsLabel: Record<RmsBeat, () => string> = {
     establish: m.fly_deploy_rms_establish,
@@ -151,10 +155,18 @@
       const models =
         p.target === 'mir'
           ? Promise.all([
-              import('$lib/three/mir-core-1986'),
-              import('$lib/three/showcase/capsules-classic'),
-            ]).then(([mir, caps]) => ({
-              models: { station: mir.buildMirCore1986(), chaser: caps.SHOWCASE[p.chaser].build() },
+              import('$lib/three/mir-station'),
+              // the Shuttle with its docking system, or a Soyuz
+              p.chaser === 'space-shuttle'
+                ? import('$lib/three/showcase/orbiter-ods').then((o) => o.buildShuttleWithOds)
+                : import('$lib/three/showcase/capsules-classic').then(
+                    (caps) => () => caps.SHOWCASE[p.chaser].build(),
+                  ),
+            ]).then(([mir, buildChaser]) => ({
+              models: {
+                station: mir.buildMir({ date: p.stationDate }),
+                chaser: buildChaser(),
+              },
               epochs: undefined,
             }))
           : p.target === 'tiangong'

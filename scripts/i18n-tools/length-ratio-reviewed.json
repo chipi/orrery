@@ -654,6 +654,11 @@
     "en": "466d71e18a",
     "tr": "209ed3e1ae"
   },
+  "zh-CN|messages|mir_docked_legend": {
+    "why": "the docked ships are names kept in Latin (Soyuz TM, Progress M, Space Shuttle Atlantis); only the first word is translated",
+    "en": "69f728349e",
+    "tr": "3bb596a4e8"
+  },
   "zh-CN|missions/earth/otv-6.json|events.0.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
     "en": "b02b1359da",

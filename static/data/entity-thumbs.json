@@ -146,6 +146,7 @@
     "sts-1": "01",
     "sts-107": "01",
     "sts-51-l": "01",
+    "sts-71": "01",
     "tianwen1": "01",
     "ulysses": "01",
     "vega-1": "02",
@@ -649,6 +650,22 @@
     "tianhe": "01",
     "tianzhou": "01",
     "wentian": "01"
+   },
+   "none": []
+  },
+  "mir-modules": {
+   "dir": "mir-modules",
+   "slots": {
+    "docking-module": "01",
+    "kristall": "01",
+    "kvant-1": "01",
+    "kvant-2": "01",
+    "mir-core": "01",
+    "priroda": "01",
+    "progress-m": "01",
+    "soyuz-tm": "01",
+    "space-shuttle": "01",
+    "spektr": "01"
    },
    "none": []
   },

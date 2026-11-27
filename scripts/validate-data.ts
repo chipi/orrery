@@ -148,6 +148,9 @@ const issVisitorSchema = loadSchema('iss-visitor.schema.json');
 const tiangongModuleSchema = loadSchema('tiangong-module.schema.json');
 const tiangongModuleOverlaySchema = loadSchema('tiangong-module-overlay.schema.json');
 const tiangongVisitorSchema = loadSchema('tiangong-visitor.schema.json');
+const mirModuleSchema = loadSchema('mir-module.schema.json');
+const mirModuleOverlaySchema = loadSchema('mir-module-overlay.schema.json');
+const mirVisitorSchema = loadSchema('mir-visitor.schema.json');
 // PRD-008 / ADR-034 — /science encyclopedia.
 const scienceSectionSchema = loadSchema('science-section.schema.json');
 const scienceSectionOverlaySchema = loadSchema('science-section-overlay.schema.json');
@@ -201,6 +204,9 @@ const validateIssVisitors = ajv.compile(issVisitorSchema);
 const validateTiangongModules = ajv.compile(tiangongModuleSchema);
 const validateTiangongModuleOverlay = ajv.compile(tiangongModuleOverlaySchema);
 const validateTiangongVisitors = ajv.compile(tiangongVisitorSchema);
+const validateMirModules = ajv.compile(mirModuleSchema);
+const validateMirModuleOverlay = ajv.compile(mirModuleOverlaySchema);
+const validateMirVisitors = ajv.compile(mirVisitorSchema);
 const validateScienceSection = ajv.compile(scienceSectionSchema);
 const validateScienceSectionOverlay = ajv.compile(scienceSectionOverlaySchema);
 const validateScienceTabIntro = ajv.compile(scienceTabIntroSchema);
@@ -738,6 +744,8 @@ validateFile(join(DATA_ROOT, 'universe', 'black-holes.json'), validateBlackHoles
 validateFile(join(DATA_ROOT, 'iss-visitors.json'), validateIssVisitors);
 validateFile(join(DATA_ROOT, 'tiangong-modules.json'), validateTiangongModules);
 validateFile(join(DATA_ROOT, 'tiangong-visitors.json'), validateTiangongVisitors);
+validateFile(join(DATA_ROOT, 'mir-modules.json'), validateMirModules);
+validateFile(join(DATA_ROOT, 'mir-visitors.json'), validateMirVisitors);
 // ADR-046 Milestone C: image provenance + license waivers.
 validateFile(join(DATA_ROOT, 'image-provenance.json'), validateImageProvenance);
 validateFile(join(DATA_ROOT, 'license-waivers.json'), validateLicenseWaivers);
@@ -812,6 +820,7 @@ for (const f of [
   'planet-galleries',
   'small-body-galleries',
   'tiangong-galleries',
+  'mir-galleries',
 ]) {
   validateFile(join(DATA_ROOT, `${f}.json`), validateGalleryCounts);
 }
@@ -830,6 +839,7 @@ for (const f of [
   'stars',
   'black-holes',
   'tiangong-modules',
+  'mir-modules',
 ]) {
   validateFile(join(DATA_ROOT, `${f}-hero-overrides.json`), validateHeroOverrides);
 }
@@ -1555,6 +1565,12 @@ if (existsSync(i18nDir)) {
       for (const file of listJson(tiangongVisitorOvDir)) {
         validateFile(file, validateTiangongModuleOverlay);
       }
+    }
+    // Mir module and visitor overlays (the /mir page; same shape as Tiangong's)
+    for (const sub of ['mir-modules', 'mir-visitors']) {
+      const dir = join(i18nDir, locale, sub);
+      if (existsSync(dir))
+        for (const file of listJson(dir)) validateFile(file, validateMirModuleOverlay);
     }
     // Fleet overlays per locale (PRD-012 v0.2 Phase G). Nested by
     // category subdirectory matching static/data/fleet/{category}/{id}.json.

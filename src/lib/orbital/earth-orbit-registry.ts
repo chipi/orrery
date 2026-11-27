@@ -424,6 +424,19 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     revolutions: 79,
     coastDurationS: 427776,
   },
+  'sts-71': {
+    // STS-71 (Atlantis to Mir, 1995), from the mission report (NSTS-08298): 218 x 208 nmi
+    // (404 x 385 km) after the TI burn, the orbit Atlantis docked in, 51.6 degrees; 9 d 19 h 22 min
+    // 17 s from liftoff to main-gear touchdown. 153 revolutions (NASA's STS-71 mission summary).
+    missionId: 'sts-71',
+    capsuleId: 'orbiter',
+    winged: true,
+    apogeeKm: 404,
+    perigeeKm: 385,
+    inclinationDeg: 51.6,
+    revolutions: 153,
+    coastDurationS: 847337,
+  },
   // Shenzhou 5 (Yang Liwei, 2003), from CMSE's mission summary (cmse.gov.cn, 2008-09-17): 14
   // orbits, inclination 42.4 degrees, a 199 x 348 km insertion ellipse made circular at 343 km on
   // the fifth orbit (drawn as the 343 km circle it flew most of the flight on), and "21小时23分"

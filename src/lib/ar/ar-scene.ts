@@ -9,6 +9,7 @@
 //   • createArScene(...)         — wires the ArBackend session + tap-to-place +
 //     the render loop that drives Camera B from the backend pose. Needs a device.
 
+import type { ModularStationId } from '../../types/station';
 import * as THREE from 'three';
 import { newWebGLRenderer } from '$lib/three/scene-renderer';
 import { base } from '$app/paths';
@@ -19,6 +20,7 @@ import { buildRealNowEarth, positionPlanetsRealNow, type RealNowEarth } from './
 import { resolveStationTle, STATION_IDS, type StationId, type Tle } from '../satellite';
 import { buildIssProxyStation } from '../iss-proxy-model';
 import { buildTiangongPage } from '../three/tiangong-station';
+import { buildMirPage } from '../three/mir-station';
 import { loadStationEpochs, startArStationAssembly, type ArStationAssembly } from './ar-assembly';
 import { updateArListener, createSpatialSource, initHeadphoneDetection } from './ar-audio';
 import { arHaptic } from './ar-haptics';
@@ -27,7 +29,10 @@ import { audioEngine } from '../sensory/audio-engine';
 import { audioBus } from '../audio-bus';
 import { dataLoadFailed } from '$lib/data/core';
 
-export type ArSceneType = 'explore' | 'earth' | 'moon' | 'mars' | 'iss' | 'tiangong';
+const isStation = (t: ArSceneType): t is ModularStationId =>
+  t === 'iss' || t === 'tiangong' || t === 'mir';
+
+export type ArSceneType = 'explore' | 'earth' | 'moon' | 'mars' | ModularStationId;
 
 // Tabletop scale — the whole scene fits in ~40 cm so it sits on a table.
 const TABLE_RADIUS = 0.2;
@@ -81,8 +86,13 @@ export function buildArSceneContent(
 
   // Station tabletop model (#407) — reuse the flat routes' procedural proxy,
   // fit to the tabletop and centred so it places like a globe.
-  if (type === 'iss' || type === 'tiangong') {
-    const station = type === 'iss' ? buildIssProxyStation() : buildTiangongPage();
+  if (isStation(type)) {
+    const station =
+      type === 'iss'
+        ? buildIssProxyStation()
+        : type === 'tiangong'
+          ? buildTiangongPage()
+          : buildMirPage();
     const box = new THREE.Box3().setFromObject(station);
     const size = new THREE.Vector3();
     const center = new THREE.Vector3();
@@ -213,7 +223,7 @@ export function createArScene(
     root.add(content);
     // Station proxies replay their assembly once anchored (#408); keep a handle
     // to the proxy root so the driver can traverse + animate its tagged parts.
-    if (type === 'iss' || type === 'tiangong') {
+    if (isStation(type)) {
       stationRoot = content.getObjectByName(type) ?? content;
     }
   }
@@ -324,7 +334,7 @@ export function createArScene(
     narrator = scheduleArNarration(type, (id) => opts.playNarration?.(id));
     offNarrationEnd = audioBus.on('ended', () => arHaptic('narrator-end'));
     // Station proxies rebuild themselves module-by-module in launch order (#408).
-    if (stationRoot && (type === 'iss' || type === 'tiangong')) {
+    if (stationRoot && isStation(type)) {
       const sr = stationRoot;
       void loadStationEpochs(type)
         .then((epochs) => {

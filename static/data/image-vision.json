@@ -31633,6 +31633,539 @@
       "rejected_by": null,
       "scored_at": "2026-11-27T08:56:57.986Z",
       "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/mir-core/01.jpg": {
+      "score": 8,
+      "subject": "Mir core module with solar arrays seen from Atlantis during STS-71",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.35
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.548Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/mir-core/02.jpg": {
+      "score": 8,
+      "subject": "Cosmonaut floating inside the Mir base block among cables and equipment",
+      "category": "people",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.559Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/mir-core/03.jpg": {
+      "score": 8,
+      "subject": "Interior of the Mir docking node with hatches to the modules",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.577Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/mir-core/04.jpg": {
+      "score": 8,
+      "subject": "Close-up of a solar array on the Mir base block",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.606Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kvant-1/01.jpg": {
+      "score": 8,
+      "subject": "Kvant-1 module of Mir seen from Discovery during STS-63",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.632Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kvant-1/02.jpg": {
+      "score": 8,
+      "subject": "Mir base block, Kvant and Kvant-2 modules and solar arrays from Atlantis",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.4,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.637Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kvant-1/03.jpg": {
+      "score": 8,
+      "subject": "Mir Spektr, base block, Kvant-1 and a docked Soyuz from Atlantis",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.710Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kvant-2/01.jpg": {
+      "score": 8,
+      "subject": "Kvant-2 module of Mir with radiator panels and solar arrays",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.759Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kvant-2/02.jpg": {
+      "score": 8,
+      "subject": "Kvant-2 module of Mir joined to Kristall, with solar arrays",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.785Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kvant-2/03.jpg": {
+      "score": 8,
+      "subject": "Kvant-2 module of Mir from Endeavour during STS-89",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.812Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kristall/01.jpg": {
+      "score": 8,
+      "subject": "Kristall module of Mir seen from Atlantis after undocking at the end of STS-81",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.823Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kristall/02.jpg": {
+      "score": 8,
+      "subject": "Atlantis approaching the docking node on Mir Kristall module",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.830Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kristall/03.jpg": {
+      "score": 8,
+      "subject": "Mir docked with Atlantis on 29 June 1995 seen from the aft flight deck",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.853Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kristall/04.jpg": {
+      "score": 8,
+      "subject": "Damaged docking target on the Kristall module hatch",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.918Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/spektr/01.jpg": {
+      "score": 8,
+      "subject": "Spektr module with its solar arrays before the Progress M-34 collision",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.939Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/spektr/02.jpg": {
+      "score": 8,
+      "subject": "Spektr module with damaged radiator and solar array after the collision",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.950Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/spektr/03.jpg": {
+      "score": 8,
+      "subject": "Torn Spektr solar array after the Progress M-34 collision",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.973Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/docking-module/01.jpg": {
+      "score": 8,
+      "subject": "Mir Docking Module in the payload bay of Atlantis on STS-74",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.999Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/docking-module/02.jpg": {
+      "score": 8,
+      "subject": "Mir Docking Module in the Atlantis payload bay on STS-74",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.4,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.004Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/docking-module/03.jpg": {
+      "score": 8,
+      "subject": "Crew members giving thumbs up at the Mir docking module hatch before Atlantis separated on STS-76",
+      "category": "people",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.010Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/docking-module/04.jpg": {
+      "score": 8,
+      "subject": "Atlantis docking system linked to the Mir Docking Module during STS-76",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.026Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/docking-module/05.jpg": {
+      "score": 8,
+      "subject": "Docking target at the end of the Mir Docking Module",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.041Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/priroda/01.jpg": {
+      "score": 8,
+      "subject": "Priroda module of Mir seen from Endeavour during STS-89",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.047Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/priroda/02.jpg": {
+      "score": 8,
+      "subject": "Priroda module with scan platforms and radar antenna seen from Discovery during STS-91",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.054Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/priroda/03.jpg": {
+      "score": 8,
+      "subject": "Travers radar antenna on the Priroda module",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.059Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/priroda/04.jpg": {
+      "score": 8,
+      "subject": "Astronaut entering the Priroda module with stowage items",
+      "category": "people",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.063Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/soyuz-tm/01.jpg": {
+      "score": 8,
+      "subject": "A Soyuz spacecraft docked to Mir seen from the window of Atlantis",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.083Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/soyuz-tm/02.jpg": {
+      "score": 8,
+      "subject": "Cosmonauts inside the docked Soyuz checking communications",
+      "category": "people",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.099Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/soyuz-tm/03.jpg": {
+      "score": 8,
+      "subject": "Astronaut entering the Soyuz docked at Mir",
+      "category": "people",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.182Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/soyuz-tm/04.jpg": {
+      "score": 8,
+      "subject": "Mir with a Soyuz at one end and a Progress at the other, from Discovery",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.197Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/progress-m/01.jpg": {
+      "score": 8,
+      "subject": "Mir complex with the docked Progress at the top, photographed during STS-81",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.220Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/progress-m/02.jpg": {
+      "score": 8,
+      "subject": "Mir complex with a Progress at the top and a Soyuz at the bottom, photographed during STS-74",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.254Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/progress-m/03.jpg": {
+      "score": 8,
+      "subject": "Mir complex with a Progress at the top edge and a Soyuz at the bottom",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.290Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/progress-m/04.jpg": {
+      "score": 8,
+      "subject": "Progress M cargo spacecraft undocking from the ISS Zvezda module",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.315Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/space-shuttle/01.jpg": {
+      "score": 8,
+      "subject": "Atlantis still docked to Mir, photographed from a Soyuz on 4 July 1995",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.65,
+        "y": 0.6
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.325Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/space-shuttle/02.jpg": {
+      "score": 8,
+      "subject": "Fisheye view of Atlantis docked to Mir through a Kvant-2 window",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.363Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/space-shuttle/03.jpg": {
+      "score": 8,
+      "subject": "Forward part of Atlantis seen from Mir with a Mir solar array in the foreground",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.434Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/space-shuttle/04.jpg": {
+      "score": 8,
+      "subject": "Atlantis separating from Mir at the end of STS-76",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.469Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/sts-71/01.jpg": {
+      "score": 8,
+      "subject": "Space Shuttle Atlantis docked to the Mir station, photographed from Soyuz TM-21 on 4 July 1995, shortly before undocking.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:33:44.547Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/sts-71/02.jpg": {
+      "score": 8,
+      "subject": "Atlantis docked to Mir, seen through a Kvant-2 window against the Black Sea and the Crimean peninsula.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:33:44.583Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/sts-71/03.jpg": {
+      "score": 8,
+      "subject": "The ten STS-71, Mir-18 and Mir-19 crew members pose in the Spacelab module.",
+      "category": "people",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:33:44.652Z",
+      "scoring_cost_usd": 0
     }
   }
 }

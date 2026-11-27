@@ -4,10 +4,8 @@
 import * as THREE from 'three';
 import { mergeStatic } from '../../../src/lib/three/merge-static';
 import { buildIssProxyStation } from '../../../src/lib/iss-proxy-model';
-import { buildTiangongProxyStation } from '../../../src/lib/tiangong-proxy-model';
-import { buildTianhe2021 } from '../../../src/lib/three/tiangong-docking-end';
 import { buildTiangong, buildTiangongPage } from '../../../src/lib/three/tiangong-station';
-import { buildMirCore1986 } from '../../../src/lib/three/mir-core-1986';
+import { buildMir, buildMirPage } from '../../../src/lib/three/mir-station';
 import { SHOWCASE as COMMERCIAL } from '../../../src/lib/three/showcase/capsules-commercial';
 import { SHOWCASE as CLASSIC } from '../../../src/lib/three/showcase/capsules-classic';
 import { SHOWCASE as FREIGHTERS } from '../../../src/lib/three/showcase/station-freighters';
@@ -52,11 +50,11 @@ function census(name: string, g: THREE.Object3D) {
 
 console.log('model\tmeshes\tmerged\ttriangles\tmaterials\tgeometries\tinstanced\tsize (model units)');
 census('ISS proxy (/iss)', buildIssProxyStation());
-census('Tiangong proxy (/tiangong)', buildTiangongProxyStation());
-census('Tianhe 2021 (Shenzhou 12 docking)', buildTianhe2021());
 census('Tiangong 2021-06-17 (new, docking)', buildTiangong({ date: '2021-06-17' }));
 census('Tiangong page (new, with visitors)', buildTiangongPage());
-census('Mir core 1986 (T-15 docking)', buildMirCore1986());
+census('Mir 1986-03-15 (new)', buildMir({ date: '1986-03-15' }));
+census('Mir 1995-06-29 (new, STS-71)', buildMir({ date: '1995-06-29' }));
+census('Mir page (new, with visitors)', buildMirPage());
 census('Skylab (showcase)', EARLY.skylab.build());
 census('Crew Dragon', COMMERCIAL['crew-dragon'].build());
 census('Apollo CSM Block II', FREIGHTERS['apollo-csm-block-ii'].build());

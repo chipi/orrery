@@ -5,6 +5,7 @@ import type {
   TiangongModuleBase,
   TiangongModuleOverlay,
 } from '$types/tiangong-module';
+import type { MirModule, MirModuleBase, MirModuleOverlay } from '$types/mir-module';
 
 /**
  * All ISS pressurised modules + Canadarm2 (PRD-010 / ADR-017). Base rows
@@ -235,4 +236,50 @@ export function getTiangongModulesBase(fetchFn: FetchLike = fetch): Promise<Tian
 }
 export function getTiangongVisitorsBase(fetchFn: FetchLike = fetch): Promise<TiangongModuleBase[]> {
   return get<TiangongModuleBase[]>('tiangong-visitors.json', fetchFn);
+}
+
+/**
+ * Mir's base records merged with a locale's overlays (en-US when the locale's is missing), as
+ * getTiangongModules does: `surface` is `mir-modules` or `mir-visitors`.
+ */
+async function getMirRecords(
+  file: 'mir-modules.json' | 'mir-visitors.json',
+  surface: 'mir-modules' | 'mir-visitors',
+  locale: string,
+): Promise<MirModule[]> {
+  const list = await get<MirModuleBase[]>(file);
+  return Promise.all(
+    list.map(async (baseRecord) => {
+      const overlay =
+        (await get<MirModuleOverlay>(`i18n/${locale}/${surface}/${baseRecord.id}.json`).catch(
+          () => null,
+        )) ??
+        (locale === 'en-US'
+          ? null
+          : await get<MirModuleOverlay>(`i18n/en-US/${surface}/${baseRecord.id}.json`).catch(
+              () => null,
+            ));
+      if (!overlay) {
+        throw new Error(`Missing Mir overlay for ${surface}/${baseRecord.id} (locale ${locale})`);
+      }
+      return { ...baseRecord, ...overlay };
+    }),
+  );
+}
+
+/** Mir's modules, 1986–1996 (the /mir page). */
+export function getMirModules(locale = 'en-US'): Promise<MirModule[]> {
+  return getMirRecords('mir-modules.json', 'mir-modules', locale);
+}
+
+/** The craft that visited Mir: Soyuz TM, Progress M, the Space Shuttle. */
+export function getMirVisitors(locale = 'en-US'): Promise<MirModule[]> {
+  return getMirRecords('mir-visitors.json', 'mir-visitors', locale);
+}
+
+export function getMirModulesBase(fetchFn: FetchLike = fetch): Promise<MirModuleBase[]> {
+  return get<MirModuleBase[]>('mir-modules.json', fetchFn);
+}
+export function getMirVisitorsBase(fetchFn: FetchLike = fetch): Promise<MirModuleBase[]> {
+  return get<MirModuleBase[]>('mir-visitors.json', fetchFn);
 }

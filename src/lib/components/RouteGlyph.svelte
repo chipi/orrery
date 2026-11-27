@@ -18,6 +18,7 @@
     'fly',
     'iss',
     'tiangong',
+    'mir',
     'science',
     'programs',
     'live',
@@ -355,6 +356,99 @@
   <!-- Center docking port glow -->
   <circle cx="24" cy="24" r="2.5" fill="url(#ic-glow-accent)" />
   <circle cx="24" cy="24" r="1.2" style:fill="var(--color-accent)" />
+{:else if glyph === 'mir'}
+  <!-- Mir: the core and Kvant-1 across, the node's modules up, down and out, the arrays -->
+  <ellipse cx="24" cy="46" rx="24" ry="6" fill="rgba(193,68,14,0.18)" />
+  <rect
+    x="4"
+    y="21"
+    width="30"
+    height="6"
+    fill="rgba(255,200,120,0.18)"
+    stroke="rgba(255,216,160,0.85)"
+    stroke-width="0.9"
+  />
+  <line x1="14" y1="21" x2="14" y2="27" stroke="rgba(255,216,160,0.5)" stroke-width="0.4" />
+  <circle
+    cx="36"
+    cy="24"
+    r="3"
+    style:fill="color-mix(in srgb, var(--color-accent) 30%, transparent)"
+    style:stroke="var(--color-accent)"
+    stroke-width="0.9"
+  />
+  <rect
+    x="33.5"
+    y="4"
+    width="5"
+    height="17"
+    style:fill="color-mix(in srgb, var(--color-accent) 18%, transparent)"
+    style:stroke="var(--color-accent)"
+    stroke-width="0.9"
+  />
+  <rect
+    x="33.5"
+    y="27"
+    width="5"
+    height="15"
+    style:fill="color-mix(in srgb, var(--color-accent) 18%, transparent)"
+    style:stroke="var(--color-accent)"
+    stroke-width="0.9"
+  />
+  <rect
+    x="39"
+    y="21.5"
+    width="8"
+    height="5"
+    style:fill="color-mix(in srgb, var(--color-accent) 18%, transparent)"
+    style:stroke="var(--color-accent)"
+    stroke-width="0.9"
+  />
+  <rect
+    x="17"
+    y="10"
+    width="3"
+    height="10"
+    fill="rgba(90,130,220,0.35)"
+    stroke="rgba(150,180,255,0.85)"
+    stroke-width="0.6"
+  />
+  <rect
+    x="17"
+    y="28"
+    width="3"
+    height="10"
+    fill="rgba(90,130,220,0.35)"
+    stroke="rgba(150,180,255,0.85)"
+    stroke-width="0.6"
+  />
+  <rect
+    x="26"
+    y="8"
+    width="7"
+    height="3"
+    fill="rgba(90,130,220,0.35)"
+    stroke="rgba(150,180,255,0.85)"
+    stroke-width="0.6"
+  />
+  <rect
+    x="39"
+    y="8"
+    width="7"
+    height="3"
+    fill="rgba(90,130,220,0.35)"
+    stroke="rgba(150,180,255,0.85)"
+    stroke-width="0.6"
+  />
+  <line
+    x1="8"
+    y1="21"
+    x2="8"
+    y2="6"
+    stroke="rgba(255,255,255,0.55)"
+    stroke-width="0.7"
+    stroke-dasharray="1 1"
+  />
 {:else if glyph === 'science'}
   <!-- Atomic / orbital science glyph: nucleus + 3 multi-colored electron orbits + ∆v formula -->
   <ellipse

@@ -111,6 +111,9 @@
     "The 1997 crises": {
       "note": "un incendio a bordo y luego la colisión de un carguero Progress que perforó el módulo Spektr y despresurizó parte de la estación — la peor colisión que una tripulación ha sobrevivido en órbita",
       "name": "Las crisis de 1997"
+    },
+    "mission:sts-71": {
+      "note": "el primer acoplamiento de un transbordador espacial con la Mir — el Atlantis se unió al módulo Kristall el 29 de junio de 1995, y la tripulación de la Mir-19 relevó a la Mir-18, cuyos Norman Thagard, Vladímir Dezhúrov y Guennadi Strekálov volvieron a casa en el transbordador"
     }
   }
 }

@@ -20,9 +20,10 @@ import {
   dockingYaw,
 } from './fly-docking-scene';
 import { buildTiangong } from './tiangong-station';
-import { buildMirCore1986 } from './mir-core-1986';
+import { buildMir } from './mir-station';
 import { SHOWCASE as FREIGHTERS } from './showcase/station-freighters';
 import { SHOWCASE as CLASSIC } from './showcase/capsules-classic';
+import { buildShuttleWithOds } from './showcase/orbiter-ods';
 import { buildIssProxyStation, buildIssVisitor } from '$lib/iss-proxy-model';
 import { ISS_DOCK_EVENTS, ISS_TRUSS_PHASES } from '$lib/iss-assembly-phases';
 import { SHOWCASE } from './showcase/capsules-commercial';
@@ -455,7 +456,7 @@ describe('Soyuz T-15 to Mir (W9 step 4)', () => {
   const mp: DockingProfile = expandDockingProfile(mraw);
   const mstep = (id: string) => dockingSteps(mp).find((s) => s.id === id)!;
   const d = createFlyDocking(mp, {
-    station: buildMirCore1986(),
+    station: buildMir({ date: '1986-03-15' }),
     chaser: CLASSIC['soyuz-t'].build(),
   });
   const ring = () => {
@@ -544,4 +545,139 @@ describe('Soyuz T-15 to Mir (W9 step 4)', () => {
       }
     });
   }
+});
+
+describe('STS-71 to Mir (W9 step 5): the Shuttle up the R-bar to Kristall', () => {
+  const sraw = json('static/data/docking-profiles/sts-71.json') as DockingProfileRaw;
+  const sp: DockingProfile = expandDockingProfile(sraw);
+  const sstep = (id: string) => dockingSteps(sp).find((s) => s.id === id)!;
+  const d = createFlyDocking(sp, {
+    station: buildMir({ date: sraw.stationDate }),
+    chaser: buildShuttleWithOds(),
+  });
+  const ring = () => {
+    d.scene.updateMatrixWorld(true);
+    return (
+      d.parts.chaser.children[0].children[0].children[0].userData.dockingPort as THREE.Object3D
+    ).getWorldPosition(new THREE.Vector3());
+  };
+  const port = () => d.parts.port.getWorldPosition(new THREE.Vector3());
+
+  it('validates; the capture is 13:00:13.9 UTC on 29 June 1995, the holds at 300, 250 and 30 ft', () => {
+    expect(isValidDockingProfile(sraw)).toBe(true);
+    const l = Date.parse(sraw.launchZeroUtc);
+    expect(sp.captureS).toBeCloseTo((Date.parse('1995-06-29T13:00:13.9Z') - l) / 1000, 1);
+    expect(sraw.holds.map((h) => Math.round(h.rangeM / 0.3048))).toEqual([299, 249, 30]);
+    expect(dockingBeatsFor(sp).map((b) => b.id)).toEqual([
+      'establish',
+      'align',
+      'rbarHold',
+      'hold',
+      'closeIn',
+      'stationkeep',
+      'final',
+      'capture',
+      'hardDock',
+    ]);
+    expect(isValidDockingProfile({ ...sraw, rBar: 'yes' })).toBe(false);
+  });
+
+  it("Kristall's port faces the Earth: the Earth beyond it, the zenith the camera's up", () => {
+    const earth = d.scene.getObjectByName('r-bar-sky')!;
+    d.scene.updateMatrixWorld(true);
+    let far = new THREE.Vector3();
+    earth.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) far = o.getWorldPosition(new THREE.Vector3());
+    });
+    expect(far.x).toBeGreaterThan(1e4);
+    expect(Math.abs(far.y)).toBeLessThan(1);
+    expect(d.camera.up.x).toBe(-1);
+    expect(port().x).toBeCloseTo(13.13 / 2 + 12.25, 1);
+  });
+
+  it('comes up from below and behind, then straight up the axis, the bay toward the port', () => {
+    d.update(0, 16 / 9);
+    expect(ring().x - port().x).toBeGreaterThan(400);
+    expect(ring().y).toBeLessThan(-300);
+    for (const id of ['to:align', 'to:rbarHold', 'to:stationkeep']) {
+      d.update(sstep(id).t1, 16 / 9);
+      expect(Math.abs(ring().y - port().y), id).toBeLessThan(0.5);
+      expect(Math.abs(ring().z - port().z), id).toBeLessThan(0.5);
+    }
+    expect(ring().x - port().x).toBeCloseTo(9.1, 1);
+    // the ODS on the side toward Mir, the orbiter beyond it (only the fin stands higher)
+    const body = new THREE.Box3().setFromObject(d.parts.chaser);
+    expect(body.max.x).toBeGreaterThan(ring().x + 5);
+  });
+
+  it('the APAS rings meet at contact and the hooks draw them together', () => {
+    d.update(sstep('capture').t0, 16 / 9);
+    expect(ring().distanceTo(port())).toBeLessThan(0.02);
+    d.update(dockingEnd(sp), 16 / 9);
+    expect(port().x - ring().x).toBeCloseTo(0.3, 2);
+  });
+
+  it('the orbiter stays clear of the station until it touches the port, the fin beside Kristall', () => {
+    const station = new THREE.Box3().setFromObject(d.parts.station);
+    const boxes = (o: THREE.Object3D) => {
+      const out: THREE.Box3[] = [];
+      o.traverse((m) => {
+        if ((m as THREE.Mesh).isMesh && m.visible) out.push(new THREE.Box3().setFromObject(m));
+      });
+      return out;
+    };
+    d.scene.updateMatrixWorld(true);
+    const parts = boxes(d.parts.station);
+    for (let t = 0; t < sstep('capture').t0; t += 0.25) {
+      d.update(t, 16 / 9);
+      d.scene.updateMatrixWorld(true);
+      const body = new THREE.Box3().setFromObject(d.parts.chaser);
+      if (t < sstep('final').t0) {
+        expect(body.intersectsBox(station), `t=${t}`).toBe(false);
+        continue;
+      }
+      // past the port's plane only the fin, clear of every part of the station
+      for (const b of boxes(d.parts.chaser).filter((b) => b.min.x < port().x - 0.35))
+        expect(
+          parts.some((s) => s.intersectsBox(b)),
+          `t=${t}`,
+        ).toBe(false);
+    }
+  });
+
+  for (const [w, h] of [
+    [1280, 800],
+    [390, 844],
+  ]) {
+    it(`at ${w}x${h}: the orbiter is in frame, and the port once it is near`, () => {
+      const eases = dockingSteps(sp).map((s) => s.t0);
+      for (let t = 0; t <= d.end; t += 0.5) {
+        const pose = d.update(t, w / h);
+        d.scene.updateMatrixWorld(true);
+        d.camera.updateMatrixWorld(true);
+        if (eases.some((s0) => t >= s0 && t < s0 + 1.8)) continue;
+        const c = new THREE.Box3().setFromObject(d.parts.chaser).getCenter(new THREE.Vector3());
+        const subjects = [c];
+        if (pose.rangeM < 60) subjects.push(port());
+        for (const s of subjects) {
+          const ndc = s.clone().project(d.camera);
+          expect(Math.abs(ndc.x), `t=${t} ${pose.beat} x`).toBeLessThan(0.9);
+          expect(Math.abs(ndc.y), `t=${t} ${pose.beat} y`).toBeLessThan(0.9);
+          expect(ndc.z, `t=${t} in front`).toBeLessThan(1);
+        }
+      }
+    });
+  }
+});
+
+describe('every docking profile', () => {
+  it('has each beat once (the HUD keys its beat list by id)', () => {
+    for (const id of ['crew-dragon-demo-2', 'shenzhou-12', 'soyuz-tm-31', 'soyuz-t-15', 'sts-71']) {
+      const pr = expandDockingProfile(
+        json(`static/data/docking-profiles/${id}.json`) as DockingProfileRaw,
+      );
+      const ids = dockingBeatsFor(pr).map((b) => b.id);
+      expect(new Set(ids).size, `${id}: ${ids.join(' ')}`).toBe(ids.length);
+    }
+  });
 });

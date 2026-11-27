@@ -13,6 +13,7 @@
     "/venus": 295,
     "/iss": 215,
     "/tiangong": 210,
+    "/mir": 210,
     "/missions": 75,
     "/plan": 50,
     "/fleet": 75,
@@ -41,6 +42,7 @@
       "/venus": 25,
       "/iss": 15,
       "/tiangong": 15,
+      "/mir": 15,
       "/missions": 15,
       "/fleet": 15,
       "layout /science": 15
@@ -58,6 +60,7 @@
       "/venus": 70,
       "/iss": 45,
       "/tiangong": 50,
+      "/mir": 50,
       "/fly": 175,
       "/fleet": 45,
       "/missions": 35,

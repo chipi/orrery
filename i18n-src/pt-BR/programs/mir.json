@@ -111,6 +111,9 @@
     "The 1997 crises": {
       "note": "um incêndio a bordo e depois a colisão de um cargueiro Progress que perfurou o módulo Spektr e despressurizou parte da estação — a pior colisão que uma tripulação já sobreviveu em órbita",
       "name": "As crises de 1997"
+    },
+    "mission:sts-71": {
+      "note": "o primeiro acoplamento de um ônibus espacial à Mir — a Atlantis uniu-se ao módulo Kristall em 29 de junho de 1995, e a tripulação da Mir-19 rendeu a da Mir-18, da qual Norman Thagard, Vladimir Dejurov e Gennadi Strekalov voltaram para casa no ônibus espacial"
     }
   }
 }

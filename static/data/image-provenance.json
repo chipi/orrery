@@ -123154,6 +123154,1646 @@
       "pageid": 2126361,
       "nasa_id": null,
       "fetched_at": "2026-11-27T08:56:57.785Z"
+    },
+    {
+      "id": "3a202018279c5312",
+      "path": "/images/mir-modules/mir-core/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Mir Core Module - cropped and shaded.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mir_Core_Module_-_cropped_and_shaded.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Mir_Core_Module_-_cropped_and_shaded.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743619,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:30.038Z"
+    },
+    {
+      "id": "808c8196388c054e",
+      "path": "/images/mir-modules/mir-core/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Mir Core Module - cropped and shaded.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mir_Core_Module_-_cropped_and_shaded.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Mir_Core_Module_-_cropped_and_shaded.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743619,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:30.039Z"
+    },
+    {
+      "id": "1c98bce1b11337f5",
+      "path": "/images/mir-modules/mir-core/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Interior of Mir Core Module.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Interior_of_Mir_Core_Module.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Interior_of_Mir_Core_Module.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743798,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:31.272Z"
+    },
+    {
+      "id": "fd9b34678498e8fe",
+      "path": "/images/mir-modules/mir-core/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Interior of Mir Core Module.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Interior_of_Mir_Core_Module.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Interior_of_Mir_Core_Module.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743798,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:31.272Z"
+    },
+    {
+      "id": "30fef007d25274d2",
+      "path": "/images/mir-modules/mir-core/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Mir node interior STS-84, 2.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mir_node_interior_STS-84,_2.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Mir_node_interior_STS-84%2C_2.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 13052846,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:32.499Z"
+    },
+    {
+      "id": "dead9e779c28b981",
+      "path": "/images/mir-modules/mir-core/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Mir node interior STS-84, 2.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mir_node_interior_STS-84,_2.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Mir_node_interior_STS-84%2C_2.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 13052846,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:32.499Z"
+    },
+    {
+      "id": "447e2c2695d023e8",
+      "path": "/images/mir-modules/mir-core/04.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS074-345-023 - STS-074 - Solar arrays on the Mir Base Block - DPLA - 6f527bebb060c84027737e6157da5ebb.jpg",
+      "author": "National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2/17/1973",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS074-345-023_-_STS-074_-_Solar_arrays_on_the_Mir_Base_Block_-_DPLA_-_6f527bebb060c84027737e6157da5ebb.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/STS074-345-023_-_STS-074_-_Solar_arrays_on_the_Mir_Base_Block_-_DPLA_-_6f527bebb060c84027737e6157da5ebb.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 96599902,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:33.741Z"
+    },
+    {
+      "id": "878a153b2c17fdce",
+      "path": "/images/mir-modules/mir-core/04.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS074-345-023 - STS-074 - Solar arrays on the Mir Base Block - DPLA - 6f527bebb060c84027737e6157da5ebb.jpg",
+      "author": "National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2/17/1973",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS074-345-023_-_STS-074_-_Solar_arrays_on_the_Mir_Base_Block_-_DPLA_-_6f527bebb060c84027737e6157da5ebb.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/STS074-345-023_-_STS-074_-_Solar_arrays_on_the_Mir_Base_Block_-_DPLA_-_6f527bebb060c84027737e6157da5ebb.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 96599902,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:33.741Z"
+    },
+    {
+      "id": "568fc88012e99c1a",
+      "path": "/images/mir-modules/kvant-1/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Kvant-1 (1995-02-06) cropped.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kvant-1_(1995-02-06)_cropped.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Kvant-1_%281995-02-06%29_cropped.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743219,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:34.986Z"
+    },
+    {
+      "id": "941108732a4d5b8b",
+      "path": "/images/mir-modules/kvant-1/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Kvant-1 (1995-02-06) cropped.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kvant-1_(1995-02-06)_cropped.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Kvant-1_%281995-02-06%29_cropped.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743219,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:34.986Z"
+    },
+    {
+      "id": "922b057913eb2373",
+      "path": "/images/mir-modules/kvant-1/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS-76 Mir Space Station survey - Base Block, Kvant and Kvant-2.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS-76_Mir_Space_Station_survey_-_Base_Block,_Kvant_and_Kvant-2.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/STS-76_Mir_Space_Station_survey_-_Base_Block%2C_Kvant_and_Kvant-2.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 37200475,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:36.221Z"
+    },
+    {
+      "id": "0f4e6920fdfcb272",
+      "path": "/images/mir-modules/kvant-1/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS-76 Mir Space Station survey - Base Block, Kvant and Kvant-2.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS-76_Mir_Space_Station_survey_-_Base_Block,_Kvant_and_Kvant-2.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/STS-76_Mir_Space_Station_survey_-_Base_Block%2C_Kvant_and_Kvant-2.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 37200475,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:36.221Z"
+    },
+    {
+      "id": "c4226eb1727c389f",
+      "path": "/images/mir-modules/kvant-1/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS-76 Mir Space Station survey - Spektr, Base Block, Kvant and Soyuz.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS-76_Mir_Space_Station_survey_-_Spektr,_Base_Block,_Kvant_and_Soyuz.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/STS-76_Mir_Space_Station_survey_-_Spektr%2C_Base_Block%2C_Kvant_and_Soyuz.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 37043990,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:37.476Z"
+    },
+    {
+      "id": "ffdfe3148621bc24",
+      "path": "/images/mir-modules/kvant-1/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS-76 Mir Space Station survey - Spektr, Base Block, Kvant and Soyuz.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS-76_Mir_Space_Station_survey_-_Spektr,_Base_Block,_Kvant_and_Soyuz.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/STS-76_Mir_Space_Station_survey_-_Spektr%2C_Base_Block%2C_Kvant_and_Soyuz.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 37043990,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:37.476Z"
+    },
+    {
+      "id": "7f9b4027c3b4aebf",
+      "path": "/images/mir-modules/kvant-2/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS071-329-014 - STS-071 - Kvant-2 module - DPLA - c128f217d72c100085f745f157da2815.jpg",
+      "author": "National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2/17/1973",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS071-329-014_-_STS-071_-_Kvant-2_module_-_DPLA_-_c128f217d72c100085f745f157da2815.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/STS071-329-014_-_STS-071_-_Kvant-2_module_-_DPLA_-_c128f217d72c100085f745f157da2815.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 96303274,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:38.732Z"
+    },
+    {
+      "id": "a91f4c7941fcfde6",
+      "path": "/images/mir-modules/kvant-2/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS071-329-014 - STS-071 - Kvant-2 module - DPLA - c128f217d72c100085f745f157da2815.jpg",
+      "author": "National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2/17/1973",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS071-329-014_-_STS-071_-_Kvant-2_module_-_DPLA_-_c128f217d72c100085f745f157da2815.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/STS071-329-014_-_STS-071_-_Kvant-2_module_-_DPLA_-_c128f217d72c100085f745f157da2815.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 96303274,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:38.732Z"
+    },
+    {
+      "id": "d9dc4bc68830b938",
+      "path": "/images/mir-modules/kvant-2/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS071-329-010 - STS-071 - Kvant-2 module and solar arrays - DPLA - cb86bb04b1fa686cc29777233cf89a50.jpg",
+      "author": "National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2/17/1973",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS071-329-010_-_STS-071_-_Kvant-2_module_and_solar_arrays_-_DPLA_-_cb86bb04b1fa686cc29777233cf89a50.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/STS071-329-010_-_STS-071_-_Kvant-2_module_and_solar_arrays_-_DPLA_-_cb86bb04b1fa686cc29777233cf89a50.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 96847957,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:39.970Z"
+    },
+    {
+      "id": "2d22e2a787490778",
+      "path": "/images/mir-modules/kvant-2/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS071-329-010 - STS-071 - Kvant-2 module and solar arrays - DPLA - cb86bb04b1fa686cc29777233cf89a50.jpg",
+      "author": "National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2/17/1973",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS071-329-010_-_STS-071_-_Kvant-2_module_and_solar_arrays_-_DPLA_-_cb86bb04b1fa686cc29777233cf89a50.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/STS071-329-010_-_STS-071_-_Kvant-2_module_and_solar_arrays_-_DPLA_-_cb86bb04b1fa686cc29777233cf89a50.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 96847957,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:39.970Z"
+    },
+    {
+      "id": "22b6f65811865793",
+      "path": "/images/mir-modules/kvant-2/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS089-703-092 cropped to show only Kvant-2.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS089-703-092_cropped_to_show_only_Kvant-2.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/STS089-703-092_cropped_to_show_only_Kvant-2.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15734757,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:41.199Z"
+    },
+    {
+      "id": "0caafe3e134bd585",
+      "path": "/images/mir-modules/kvant-2/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS089-703-092 cropped to show only Kvant-2.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS089-703-092_cropped_to_show_only_Kvant-2.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/STS089-703-092_cropped_to_show_only_Kvant-2.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15734757,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:41.199Z"
+    },
+    {
+      "id": "0f8003b22f5473b6",
+      "path": "/images/mir-modules/kristall/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Kristall module (1997).jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kristall_module_(1997).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Kristall_module_%281997%29.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743348,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:42.457Z"
+    },
+    {
+      "id": "f00c4671fed61ccd",
+      "path": "/images/mir-modules/kristall/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Kristall module (1997).jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kristall_module_(1997).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Kristall_module_%281997%29.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743348,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:42.457Z"
+    },
+    {
+      "id": "c61919a5cd2d86fd",
+      "path": "/images/mir-modules/kristall/04.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS074-342-015 - STS-074 - View of Docking Target on Kristall module - DPLA - bf95fb6eecef1a12e42e1d8c03f3efb6.jpg",
+      "author": "National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2/17/1973",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS074-342-015_-_STS-074_-_View_of_Docking_Target_on_Kristall_module_-_DPLA_-_bf95fb6eecef1a12e42e1d8c03f3efb6.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/STS074-342-015_-_STS-074_-_View_of_Docking_Target_on_Kristall_module_-_DPLA_-_bf95fb6eecef1a12e42e1d8c03f3efb6.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 96793321,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:43.683Z"
+    },
+    {
+      "id": "bce40b7d56931e3c",
+      "path": "/images/mir-modules/kristall/04.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS074-342-015 - STS-074 - View of Docking Target on Kristall module - DPLA - bf95fb6eecef1a12e42e1d8c03f3efb6.jpg",
+      "author": "National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2/17/1973",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS074-342-015_-_STS-074_-_View_of_Docking_Target_on_Kristall_module_-_DPLA_-_bf95fb6eecef1a12e42e1d8c03f3efb6.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/STS074-342-015_-_STS-074_-_View_of_Docking_Target_on_Kristall_module_-_DPLA_-_bf95fb6eecef1a12e42e1d8c03f3efb6.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 96793321,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:43.683Z"
+    },
+    {
+      "id": "5d71f99fe54a8911",
+      "path": "/images/mir-modules/kristall/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "Space shuttle Atlantis preparing to dock with Mir space station (NM18-309-026)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NM18-309-026",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NM18-309-026",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "ff56aee049591eae",
+      "path": "/images/mir-modules/kristall/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Space shuttle Atlantis preparing to dock with Mir space station (NM18-309-026)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NM18-309-026",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NM18-309-026",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "de939f31e81a0e5d",
+      "path": "/images/mir-modules/kristall/03.webp",
+      "source_type": "nasa-images-api",
+      "title": "View of Mir docked with Atlantis (sts071-723-033)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts071-723-033",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts071-723-033",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "7c3136fb6bfd64dd",
+      "path": "/images/mir-modules/kristall/03.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "View of Mir docked with Atlantis (sts071-723-033)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts071-723-033",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts071-723-033",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "ff663ed9bbee7f95",
+      "path": "/images/mir-modules/spektr/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Spektr before collision - cropped.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Spektr_before_collision_-_cropped.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Spektr_before_collision_-_cropped.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743290,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:44.920Z"
+    },
+    {
+      "id": "bdfbf21533a02df5",
+      "path": "/images/mir-modules/spektr/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Spektr before collision - cropped.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Spektr_before_collision_-_cropped.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Spektr_before_collision_-_cropped.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743290,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:44.920Z"
+    },
+    {
+      "id": "db6c8e4b0181fd9a",
+      "path": "/images/mir-modules/spektr/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Spektr - cropped.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Spektr_-_cropped.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Spektr_-_cropped.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15735007,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:46.171Z"
+    },
+    {
+      "id": "0fa98f5b47b3bc91",
+      "path": "/images/mir-modules/spektr/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Spektr - cropped.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Spektr_-_cropped.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Spektr_-_cropped.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15735007,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:46.172Z"
+    },
+    {
+      "id": "58fa1f0754c9111c",
+      "path": "/images/mir-modules/spektr/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Damaged Spektr solar array.jpg",
+      "author": "NASA/Crew of STS-86",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Damaged_Spektr_solar_array.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Damaged_Spektr_solar_array.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 160815,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:47.409Z"
+    },
+    {
+      "id": "a67e1c931f19ebf3",
+      "path": "/images/mir-modules/spektr/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Damaged Spektr solar array.jpg",
+      "author": "NASA/Crew of STS-86",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Damaged_Spektr_solar_array.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Damaged_Spektr_solar_array.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 160815,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:47.409Z"
+    },
+    {
+      "id": "9940505536cbdc09",
+      "path": "/images/mir-modules/docking-module/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Docking Module (STS-74).jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Docking_Module_(STS-74).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Docking_Module_%28STS-74%29.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 3155157,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:48.659Z"
+    },
+    {
+      "id": "42c6a8dce4b24fcc",
+      "path": "/images/mir-modules/docking-module/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Docking Module (STS-74).jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Docking_Module_(STS-74).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Docking_Module_%28STS-74%29.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 3155157,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:48.659Z"
+    },
+    {
+      "id": "98a6b0458d072879",
+      "path": "/images/mir-modules/docking-module/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Mir Docking Module in Atlantis's payload bay.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mir_Docking_Module_in_Atlantis%27s_payload_bay.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Mir_Docking_Module_in_Atlantis%27s_payload_bay.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 61220210,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:49.904Z"
+    },
+    {
+      "id": "b0ae6b74da6ddcca",
+      "path": "/images/mir-modules/docking-module/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Mir Docking Module in Atlantis's payload bay.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mir_Docking_Module_in_Atlantis%27s_payload_bay.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Mir_Docking_Module_in_Atlantis%27s_payload_bay.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 61220210,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:49.904Z"
+    },
+    {
+      "id": "e77ef91c89bd839d",
+      "path": "/images/mir-modules/docking-module/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Docking Module entrance.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Docking_Module_entrance.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Docking_Module_entrance.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743923,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:51.163Z"
+    },
+    {
+      "id": "febff239dd45662b",
+      "path": "/images/mir-modules/docking-module/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Docking Module entrance.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Docking_Module_entrance.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Docking_Module_entrance.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743923,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:51.163Z"
+    },
+    {
+      "id": "c5a781ffa87b12c1",
+      "path": "/images/mir-modules/docking-module/04.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS-76 docking with MIR.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS-76_docking_with_MIR.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/STS-76_docking_with_MIR.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 8720818,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:52.402Z"
+    },
+    {
+      "id": "8546035c525bd35c",
+      "path": "/images/mir-modules/docking-module/04.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS-76 docking with MIR.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS-76_docking_with_MIR.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/STS-76_docking_with_MIR.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 8720818,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:52.402Z"
+    },
+    {
+      "id": "2984b5d81c10b596",
+      "path": "/images/mir-modules/docking-module/05.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Docking Module forward mechanism on Mir.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Docking_Module_forward_mechanism_on_Mir.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Docking_Module_forward_mechanism_on_Mir.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 18305190,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:53.638Z"
+    },
+    {
+      "id": "f7da1692ed7ed9c4",
+      "path": "/images/mir-modules/docking-module/05.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Docking Module forward mechanism on Mir.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Docking_Module_forward_mechanism_on_Mir.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Docking_Module_forward_mechanism_on_Mir.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 18305190,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:53.638Z"
+    },
+    {
+      "id": "e96fd23feb4c3b86",
+      "path": "/images/mir-modules/priroda/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Priroda module (1998) - cropped.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Priroda_module_(1998)_-_cropped.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Priroda_module_%281998%29_-_cropped.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743437,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:54.869Z"
+    },
+    {
+      "id": "c44b582fdc045488",
+      "path": "/images/mir-modules/priroda/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Priroda module (1998) - cropped.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Priroda_module_(1998)_-_cropped.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Priroda_module_%281998%29_-_cropped.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15743437,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:54.869Z"
+    },
+    {
+      "id": "f0f4f0de65ddc293",
+      "path": "/images/mir-modules/priroda/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Priroda (STS-91).jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Priroda_(STS-91).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Priroda_%28STS-91%29.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 3818060,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:56.132Z"
+    },
+    {
+      "id": "599bd32ad063943d",
+      "path": "/images/mir-modules/priroda/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Priroda (STS-91).jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Priroda_(STS-91).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Priroda_%28STS-91%29.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 3818060,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:56.132Z"
+    },
+    {
+      "id": "f1bf19d222f85d10",
+      "path": "/images/mir-modules/priroda/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:S79e5219.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:S79e5219.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/S79e5219.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15706824,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:57.360Z"
+    },
+    {
+      "id": "10de613f4a9fadd1",
+      "path": "/images/mir-modules/priroda/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:S79e5219.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:S79e5219.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/S79e5219.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 15706824,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:57.360Z"
+    },
+    {
+      "id": "24c36c0c9590e309",
+      "path": "/images/mir-modules/priroda/04.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS079-350-027 - STS-079 - STS-79 and Mir 22 crew activities in the Priroda module - DPLA - 989e0c9b536c8a01ba7d7d8bd401ed4e.jpg",
+      "author": "National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2/17/1973",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS079-350-027_-_STS-079_-_STS-79_and_Mir_22_crew_activities_in_the_Priroda_module_-_DPLA_-_989e0c9b536c8a01ba7d7d8bd401ed4e.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/STS079-350-027_-_STS-079_-_STS-79_and_Mir_22_crew_activities_in_the_Priroda_module_-_DPLA_-_989e0c9b536c8a01ba7d7d8bd401ed4e.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 96615966,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:58.601Z"
+    },
+    {
+      "id": "de112b05666e2337",
+      "path": "/images/mir-modules/priroda/04.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:STS079-350-027 - STS-079 - STS-79 and Mir 22 crew activities in the Priroda module - DPLA - 989e0c9b536c8a01ba7d7d8bd401ed4e.jpg",
+      "author": "National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2/17/1973",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:STS079-350-027_-_STS-079_-_STS-79_and_Mir_22_crew_activities_in_the_Priroda_module_-_DPLA_-_989e0c9b536c8a01ba7d7d8bd401ed4e.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/STS079-350-027_-_STS-079_-_STS-79_and_Mir_22_crew_activities_in_the_Priroda_module_-_DPLA_-_989e0c9b536c8a01ba7d7d8bd401ed4e.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 96615966,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:58.601Z"
+    },
+    {
+      "id": "3296c9bd103cadfc",
+      "path": "/images/mir-modules/progress-m/04.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Progress M-47 2.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Progress_M-47_2.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Progress_M-47_2.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 112035,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:59.847Z"
+    },
+    {
+      "id": "8a356c1d984a672c",
+      "path": "/images/mir-modules/progress-m/04.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Progress M-47 2.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Progress_M-47_2.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Progress_M-47_2.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 112035,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:29:59.847Z"
+    },
+    {
+      "id": "fce57fd9265bd86e",
+      "path": "/images/mir-modules/progress-m/01.webp",
+      "source_type": "nasa-images-api",
+      "title": "Space Shuttle Projects (9702655)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/9702655",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "9702655",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "2a10283d0809a3e1",
+      "path": "/images/mir-modules/progress-m/01.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Space Shuttle Projects (9702655)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/9702655",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "9702655",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "034f494f4cd77f40",
+      "path": "/images/mir-modules/progress-m/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "Space Shuttle Projects (9702743)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/9702743",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "9702743",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "9e143a65c330a8e9",
+      "path": "/images/mir-modules/progress-m/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Space Shuttle Projects (9702743)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/9702743",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "9702743",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "76960e542c13d49c",
+      "path": "/images/mir-modules/progress-m/03.webp",
+      "source_type": "nasa-images-api",
+      "title": "Mir space station as seen from STS-63 Discovery (STS063-712-017)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/STS063-712-017",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "STS063-712-017",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "6dc620511639e785",
+      "path": "/images/mir-modules/progress-m/03.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Mir space station as seen from STS-63 Discovery (STS063-712-017)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/STS063-712-017",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "STS063-712-017",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "910e138f93147fa3",
+      "path": "/images/mir-modules/space-shuttle/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Atlantis docked to MIR - GPN-2000-001315.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Atlantis_docked_to_MIR_-_GPN-2000-001315.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Atlantis_docked_to_MIR_-_GPN-2000-001315.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 12044011,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:30:01.090Z"
+    },
+    {
+      "id": "bb7b02e54f003f75",
+      "path": "/images/mir-modules/space-shuttle/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Atlantis docked to MIR - GPN-2000-001315.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Atlantis_docked_to_MIR_-_GPN-2000-001315.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Atlantis_docked_to_MIR_-_GPN-2000-001315.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 12044011,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:30:01.090Z"
+    },
+    {
+      "id": "57e8bd4852763c8b",
+      "path": "/images/mir-modules/space-shuttle/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "Fisheye view of Atlantis from Mir space station (sts071-741-004)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts071-741-004",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts071-741-004",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "f7812260b9797335",
+      "path": "/images/mir-modules/space-shuttle/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Fisheye view of Atlantis from Mir space station (sts071-741-004)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts071-741-004",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts071-741-004",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "ac05bf7276aad7c4",
+      "path": "/images/mir-modules/space-shuttle/03.webp",
+      "source_type": "nasa-images-api",
+      "title": "View of the shuttle orbiter Atlantis from the Mir Space Station (sts076-370-020)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts076-370-020",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts076-370-020",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "44ea00b253222c6c",
+      "path": "/images/mir-modules/space-shuttle/03.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "View of the shuttle orbiter Atlantis from the Mir Space Station (sts076-370-020)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts076-370-020",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts076-370-020",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "f09f8e38e333a068",
+      "path": "/images/mir-modules/space-shuttle/04.webp",
+      "source_type": "nasa-images-api",
+      "title": "View of Space Shuttle Atlantis during approach and docking to Mir Space Station (NM21-401-012)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NM21-401-012",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NM21-401-012",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "39c7912b5bf461d1",
+      "path": "/images/mir-modules/space-shuttle/04.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "View of Space Shuttle Atlantis during approach and docking to Mir Space Station (NM21-401-012)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NM21-401-012",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NM21-401-012",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "025b1208f539eb95",
+      "path": "/images/mir-modules/soyuz-tm/01.webp",
+      "source_type": "nasa-images-api",
+      "title": "Survey views of the Mir space station (s79e5216)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/s79e5216",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "s79e5216",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "684f482579b52241",
+      "path": "/images/mir-modules/soyuz-tm/01.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Survey views of the Mir space station (s79e5216)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/s79e5216",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "s79e5216",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "f8284219b794d875",
+      "path": "/images/mir-modules/soyuz-tm/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "Cosmonauts Solovyev and Budarin conduct checkout of communications systems (sts071-763-007)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts071-763-007",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts071-763-007",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "7794a06b8214111d",
+      "path": "/images/mir-modules/soyuz-tm/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Cosmonauts Solovyev and Budarin conduct checkout of communications systems (sts071-763-007)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts071-763-007",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts071-763-007",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "71f7784d69982f7b",
+      "path": "/images/mir-modules/soyuz-tm/03.webp",
+      "source_type": "nasa-images-api",
+      "title": "STS-76 crewmembers in Mir Space Station (sts076-356-019)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts076-356-019",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts076-356-019",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "58b0ab0570eb4abd",
+      "path": "/images/mir-modules/soyuz-tm/03.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "STS-76 crewmembers in Mir Space Station (sts076-356-019)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts076-356-019",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts076-356-019",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "779459e0ef94a215",
+      "path": "/images/mir-modules/soyuz-tm/04.webp",
+      "source_type": "nasa-images-api",
+      "title": "Mir space station as seen from STS-63 Discovery (sts063-712-068)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts063-712-068",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts063-712-068",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "c9c46279da3cbc94",
+      "path": "/images/mir-modules/soyuz-tm/04.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Mir space station as seen from STS-63 Discovery (sts063-712-068)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts063-712-068",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts063-712-068",
+      "fetched_at": "2026-11-27T10:30:04.304Z"
+    },
+    {
+      "id": "c4053d154074fcf5",
+      "path": "/images/missions/sts-71/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Atlantis docked to MIR - GPN-2000-001315.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Atlantis_docked_to_MIR_-_GPN-2000-001315.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Atlantis_docked_to_MIR_-_GPN-2000-001315.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 12044011,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:33:42.823Z"
+    },
+    {
+      "id": "58c872ab9c809f68",
+      "path": "/images/missions/sts-71/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Atlantis docked to MIR - GPN-2000-001315.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Atlantis_docked_to_MIR_-_GPN-2000-001315.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Atlantis_docked_to_MIR_-_GPN-2000-001315.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 12044011,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:33:42.823Z"
+    },
+    {
+      "id": "56dd73b53be47447",
+      "path": "/images/missions/sts-71/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Crewmembers of STS-71, Mir-18 and Mir-19 Pose for Inflight Picture - GPN-2002-000061.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Crewmembers_of_STS-71,_Mir-18_and_Mir-19_Pose_for_Inflight_Picture_-_GPN-2002-000061.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Crewmembers_of_STS-71%2C_Mir-18_and_Mir-19_Pose_for_Inflight_Picture_-_GPN-2002-000061.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 6459784,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:33:44.070Z"
+    },
+    {
+      "id": "53199ef803d8a88a",
+      "path": "/images/missions/sts-71/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Crewmembers of STS-71, Mir-18 and Mir-19 Pose for Inflight Picture - GPN-2002-000061.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Crewmembers_of_STS-71,_Mir-18_and_Mir-19_Pose_for_Inflight_Picture_-_GPN-2002-000061.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Crewmembers_of_STS-71%2C_Mir-18_and_Mir-19_Pose_for_Inflight_Picture_-_GPN-2002-000061.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 6459784,
+      "nasa_id": null,
+      "fetched_at": "2026-11-27T10:33:44.071Z"
+    },
+    {
+      "id": "711987eaec1331ec",
+      "path": "/images/missions/sts-71/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "Fisheye view of Atlantis from Mir space station (sts071-741-004)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts071-741-004",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts071-741-004",
+      "fetched_at": "2026-11-27T10:33:44.356Z"
+    },
+    {
+      "id": "9d5cce1f349c27cf",
+      "path": "/images/missions/sts-71/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Fisheye view of Atlantis from Mir space station (sts071-741-004)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sts071-741-004",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sts071-741-004",
+      "fetched_at": "2026-11-27T10:33:44.356Z"
     }
   ]
 }

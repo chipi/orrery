@@ -262,6 +262,8 @@ const GAZETTEER_SKIP = new Set([
   'Cygnus Standard',
   'Cygnus Enhanced',
   'Hope',
+  // "Docking Module" (Mir): once its generic tail is stripped, "Docking" is the ordinary word
+  'Docking',
   // launch sites named for their place: the place is geography (Алкантара), the rest
   // a description (Raumfahrtzentrum Alcântara, Centre spatial d'Alcântara)
   'Alcântara Space Center',

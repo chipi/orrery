@@ -54,6 +54,7 @@ const GALLERY_MANIFESTS: Record<string, string> = {
   missions: 'mission-galleries.json',
   'iss-modules': 'iss-galleries.json',
   'tiangong-modules': 'tiangong-galleries.json',
+  'mir-modules': 'mir-galleries.json',
   'mars-sites': 'mars-site-galleries.json',
   'moon-sites': 'moon-site-galleries.json',
   'earth-objects': 'earth-object-galleries.json',

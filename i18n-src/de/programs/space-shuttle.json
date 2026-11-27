@@ -113,6 +113,9 @@
     },
     "mission:sts-107": {
       "note": "beim Wiedereintritt verloren, nachdem Schaumtrümmer beim Start den Flügel durchlöchert hatten; sieben Besatzungsmitglieder starben, und es zeigte sich, dass sich dasselbe organisatorische Versagen wiederholt hatte"
+    },
+    "mission:sts-71": {
+      "note": "das erste Andocken eines Shuttles an die Mir — die Atlantis koppelte am 29. Juni 1995 am Anschluss von Kristall an, die Besatzung von Mir-18 kehrte heim, Mir-19 blieb, der erste Besatzungswechsel einer Station per Shuttle"
     }
   }
 }

@@ -123,6 +123,54 @@
       ]
     },
     {
+      "mission_id": "sts-71",
+      "flight_designation": "STS-71 Atlantis (1995-06-27) · first Shuttle docking with Mir; Mir-18 and Mir-19 crews exchanged",
+      "crew": [
+        {
+          "name": "Robert Gibson",
+          "role": "Commander",
+          "agency": "NASA",
+          "country": "USA"
+        },
+        {
+          "name": "Charles Precourt",
+          "role": "Pilot",
+          "agency": "NASA",
+          "country": "USA"
+        },
+        {
+          "name": "Ellen Baker",
+          "role": "Mission specialist",
+          "agency": "NASA",
+          "country": "USA"
+        },
+        {
+          "name": "Bonnie Dunbar",
+          "role": "Mission specialist",
+          "agency": "NASA",
+          "country": "USA"
+        },
+        {
+          "name": "Gregory Harbaugh",
+          "role": "Mission specialist",
+          "agency": "NASA",
+          "country": "USA"
+        },
+        {
+          "name": "Anatoly Solovyev",
+          "role": "Mir-19 commander (to Mir)",
+          "agency": "Roscosmos",
+          "country": "Russia"
+        },
+        {
+          "name": "Nikolai Budarin",
+          "role": "Mir-19 flight engineer (to Mir)",
+          "agency": "Roscosmos",
+          "country": "Russia"
+        }
+      ]
+    },
+    {
       "mission_id": "sts-107",
       "flight_designation": "STS-107 Columbia (2003-01-16) · disaster on reentry",
       "crew": [

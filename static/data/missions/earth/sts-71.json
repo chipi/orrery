@@ -1,0 +1,97 @@
+{
+  "id": "sts-71",
+  "agency": "NASA",
+  "agency_full": "National Aeronautics and Space Administration (Shuttle-Mir, with the Russian space agency)",
+  "sector": "gov",
+  "dest": "EARTH",
+  "color": "#0B3D91",
+  "year": 1995,
+  "status": "FLOWN",
+  "departure_date": "1995-06-27",
+  "arrival_date": "1995-07-07",
+  "transit_days": 10,
+  "round_trip": true,
+  "vehicle": "Space Shuttle Atlantis (OV-104)",
+  "payload": "Robert Gibson (commander), Charles Precourt (pilot), Ellen Baker, Bonnie Dunbar and Gregory Harbaugh; up to Mir: cosmonauts Anatoly Solovyev and Nikolai Budarin (Mir-19); back from Mir: Norman Thagard, Vladimir Dezhurov and Gennady Strekalov (Mir-18)",
+  "delta_v": "~9.4 km/s (LEO)",
+  "data_quality": "partial",
+  "credit": "Sources: NASA, STS-71 mission summary (launch 27 June 1995 at 3:32:19.044 p.m. EDT from Pad 39A, Kennedy Space Center; docking 29 June 1995 at 9 a.m. EDT with Mir; undocking 4 July 1995 at 7:10 a.m. EDT; landing 7 July 1995 at 10:54:34 a.m. EDT on Runway 15 at Kennedy Space Center; mission duration 9 days 19 hours 22 minutes 17 seconds, 153 revolutions; 100th U.S. human spaceflight mission; the first Shuttle-Mir docking and joint on-orbit operations, the largest spacecraft ever in orbit and the first on-orbit change-out of a Shuttle crew); NASA Shuttle-Mir history, STS-71 (Atlantis approached Mir directly from below so that Earth's gravity braked the approach, the docking was off by less than one inch and one-half degree, the docked Shuttle and Mir weighed almost 500,000 pounds, and on 4 July the Mir-19 crew left Mir in their Soyuz to videotape the separation, a \"cosmic ballet\" in Gibson's words); NASA Mir Mission Chronicle, Mir-18 and Mir-19 chapters (docking on 29 June at 13:00 UTC to the Kristall module's docking port, 216 nautical miles above the Lake Baikal region; manual control by Gibson, alignment at 300 ft, a hold at 250 ft until both ground teams gave a go, then 0.1 ft/s to 30 ft; the docking module's androgynous APAS, built by RSC Energia, joined Kristall's APAS-89; Mir-18 (Dezhurov, Strekalov, Thagard) returned on Atlantis and Mir-19 (Solovyev, Budarin) went up on it; on 4 July Soyuz TM-21 undocked to a stationkeeping point and photographed Mir with Atlantis still docked, about 15 minutes before Atlantis undocked); Spacefacts, STS-71 (launch 19:32:18.988 UTC, docking 13:00:16 UTC, undocking 11:09:42 UTC, landing 14:54:33.975 UTC); NASA JSC, STS-71 Space Shuttle Mission Report (NSTS-08298, August 1995: launch at 178:19:32:18.988 G.m.t.; the terminal phase initiation burn at 180:09:31:01.2 G.m.t., leaving an orbit of 218 by 208 nautical miles; a closing rate of approximately 0.107 ft/s at contact against a target of 0.1 ft/s, lateral misalignment under one inch and angular misalignment under 0.5 degree per axis; capture-latch indication at approximately 180:13:00:13.9 G.m.t. and docking completed, ring drawn in and structural hooks closed, at 180:13:08:17.9 G.m.t.; undocking completed at 185:11:09:41.8 G.m.t.; main landing gear touchdown on concrete runway 15 of the Shuttle Landing Facility at 188:14:54:36 G.m.t.; flight duration 9 days 19 hours 22 minutes 17 seconds). Details are not all agreed: NASA's summary gives the launch at 3:32:19.044 p.m. EDT (19:32:19 UTC), Spacefacts and the mission report 19:32:18.988 (178:19:32:18.988 G.m.t.); NASA gives the undocking to the minute, 11:10 UTC, Spacefacts 11:09:42, the mission report 185:11:09:41.8 G.m.t.; the landing is 10:54:34 a.m. EDT (14:54:34 UTC) in NASA's summary, 14:54:33.975 in Spacefacts, and 14:54:36 G.m.t. for main landing gear touchdown in the mission report, which this record uses; the docking is 13:00 UTC in NASA's chronicle and 13:00:16 in Spacefacts, while the mission report gives the capture-latch indication at approximately 13:00:13.9 and the docking completed at 13:08:17.9 G.m.t., which this record uses. The mission report's own mission elapsed time strings for the capture and the docking do not match its G.m.t. values (it prints two different MET values for the capture), so the G.m.t. values are used. NASA's mission page and the mission report give the duration as 9 days 19 hours 22 minutes 17 seconds, Spacefacts 9 d 19 h 22 m 15 s. The chronicle puts the start of the approach 8 nautical miles below Mir and NASA's summary 8 nautical miles behind it; the combined mass is almost 500,000 pounds in NASA's summary and 220 tons in the chronicle. NASA's launch summary gives the first orbit as 170 nautical miles, 51.6 degrees; the docking was at 216 nautical miles (400 km, converted here). No source used gives the duration of the hold at 30 ft or the orbiter's nose direction. Times are UTC; EDT is UTC-4. Images: NASA photographs, public domain (Wikimedia Commons and NASA Images).",
+  "links": [
+    {
+      "l": "STS-71 — NASA Shuttle-Mir history",
+      "u": "https://www.nasa.gov/history/SP-4225/sts71/sts-71.htm",
+      "t": "core"
+    },
+    {
+      "l": "STS-71 — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/STS-71",
+      "t": "intro"
+    },
+    {
+      "l": "STS-71 — Spacefacts",
+      "u": "https://spacefacts.de/mission/english/sts-71.htm",
+      "t": "core"
+    },
+    {
+      "l": "STS-71 Space Shuttle Mission Report (NASA JSC)",
+      "u": "https://ibiblio.org/apollo/Shuttle/Reports/Mission%20Reports/STS-71%20Space%20Shuttle%20Mission%20Report.pdf",
+      "t": "deep"
+    },
+    {
+      "l": "Mir Mission Chronicle, Mir-18 — NASA (TP-1998-208920)",
+      "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir18.pdf",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "space-shuttle-stack",
+      "role": "launcher"
+    },
+    {
+      "id": "atlantis",
+      "role": "spacecraft"
+    },
+    {
+      "id": "mir",
+      "role": "station"
+    },
+    {
+      "id": "lc-39a",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Space Shuttle",
+      "source": "NASA STS-71 mission summary: launch on 27 June 1995 at 3:32:19.044 p.m. EDT (19:32:19 UTC) from Pad 39A, Kennedy Space Center. Spacefacts and the STS-71 Space Shuttle Mission Report (NASA JSC, NSTS-08298): 19:32:18.988 UTC (178:19:32:18.988 G.m.t.)"
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch — Atlantis from Pad 39A",
+        "description": "27 June 1995 at 19:32:18.988 UTC (3:32 p.m. EDT) from Pad 39A at Kennedy Space Center: five astronauts and the two cosmonauts of the Mir-19 crew, the 100th U.S. human spaceflight mission."
+      },
+      {
+        "met_days": 1.7277,
+        "type": "arrival",
+        "label": "Docking at Kristall's port on Mir",
+        "description": "29 June 1995, 216 nautical miles (400 km) above the Lake Baikal region (NASA Mir Mission Chronicle). Gibson flew the last stretch by hand, up to Mir from directly below so that Earth's gravity braked the approach, held at 250 ft (76 m) until both ground teams gave a go, then closed at 0.1 ft/s. Capture latch at about 13:00:13.9 UTC and hooks closed at 13:08:17.9 UTC (mission report); contact at about 0.107 ft/s, off by under one inch and 0.5 degree per axis."
+      },
+      {
+        "met_days": 6.6512,
+        "type": "separation",
+        "label": "Undocking from Mir",
+        "description": "4 July 1995 at 11:10 UTC (7:10 a.m. EDT; Spacefacts 11:09:42). The Mir-19 crew had left Mir in their Soyuz TM-21 to a point a short way off and photographed Mir with Atlantis still docked; Atlantis undocked about 15 minutes later and flew round the station."
+      },
+      {
+        "met_days": 9.8071,
+        "type": "earth_return",
+        "label": "Landing at Kennedy Space Center",
+        "description": "7 July 1995 at 14:54:36 UTC (10:54 a.m. EDT) on Runway 15 at Kennedy Space Center, after 9 days 19 hours 22 minutes and 153 revolutions; Mir-18's Thagard, Dezhurov and Strekalov came home aboard."
+      }
+    ]
+  }
+}

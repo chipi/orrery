@@ -4,6 +4,7 @@
  * i18n keys, scene numbers, assembly phases, blueprint layout, test-hook
  * ids) lives in one of these objects; the component holds none of it.
  */
+import type { ModularStationId } from '../types/station';
 import type * as THREE from 'three';
 import type { IssModule } from '$types/iss-module';
 import type { BlueprintModule } from '$lib/station-blueprint';
@@ -56,11 +57,11 @@ export interface StationAssemblyEvent {
 
 export interface StationRouteConfig {
   /**
-   * 'iss' | 'tiangong'. Prefixes every data-testid / data-audio-stage, the
+   * 'iss' | 'tiangong' | 'mir'. Prefixes every data-testid / data-audio-stage, the
    * `window.__<id>PickAt` test hook, the `<id>-root` class, the URL path
    * (`/<id>`) and the AR scene type.
    */
-  id: 'iss' | 'tiangong';
+  id: ModularStationId;
   /** Display name used in the blueprint aria-label and timeline heading. */
   stationName: string;
   msg: StationRouteMessages;

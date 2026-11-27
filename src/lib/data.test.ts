@@ -178,7 +178,8 @@ describe('getMissionIndex', () => {
     // 2026-11-27 — shenzhou-12 (Earth, the first crew to Tiangong) (151 → 152).
     // 2026-11-27 — soyuz-tm-31 (Earth, Expedition 1 to the ISS) (152 → 153).
     // 2026-11-27 — soyuz-t-15 (Earth, the first crew to Mir, then Salyut 7 and back) (153 → 154).
-    expect(missions).toHaveLength(154); // 0.9.11 F3: starship-flight-5 (Earth); escapade (Mars); falcon-heavy-demo (Sun)
+    // 2026-11-27 — sts-71 (Earth, the first Shuttle docking with Mir) (154 → 155).
+    expect(missions).toHaveLength(155); // 0.9.11 F3: starship-flight-5 (Earth); escapade (Mars); falcon-heavy-demo (Sun)
   });
 
   it('every entry has the required language-neutral fields', async () => {
@@ -458,7 +459,7 @@ describe('getSun', () => {
 describe('getMissionsForLibrary', () => {
   it('returns all 115 missions merged with their en-US overlays', async () => {
     const list = await getMissionsForLibrary();
-    expect(list).toHaveLength(154);
+    expect(list).toHaveLength(155);
     // Every mission should have its base fields…
     for (const m of list) {
       expect(m.id).toBeTruthy();
@@ -504,7 +505,7 @@ describe('getMissionsForLibrary', () => {
 
   it('falls back to en-US for missing locale', async () => {
     const list = await getMissionsForLibrary('xx-TEST');
-    expect(list).toHaveLength(154);
+    expect(list).toHaveLength(155);
   });
 
   it('count matches what filterMissions reports', async () => {

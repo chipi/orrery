@@ -392,6 +392,7 @@ const CARD_SURFACES: ReadonlySet<string> = new Set([
   'satellites',
   'iss-modules',
   'tiangong-modules',
+  'mir-modules',
   'belts',
 ]);
 

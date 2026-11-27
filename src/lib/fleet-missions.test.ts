@@ -85,8 +85,8 @@ describe('fleetMissionRows over the fleet data', () => {
   it('Soyuz 7K-OK and the Shuttle orbiter list their flights', () => {
     expect(rowsOf(byId('soyuz-7k-ok'))).toHaveLength(7);
     expect(linked(byId('soyuz-7k-ok'))).toHaveLength(3);
-    expect(rowsOf(byId('space-shuttle-orbiter'))).toHaveLength(8);
-    expect(linked(byId('space-shuttle-orbiter'))).toHaveLength(5);
+    expect(rowsOf(byId('space-shuttle-orbiter'))).toHaveLength(9);
+    expect(linked(byId('space-shuttle-orbiter'))).toHaveLength(6);
   });
 
   it('a row without a mission is plain text: the designation, the crew as names', () => {

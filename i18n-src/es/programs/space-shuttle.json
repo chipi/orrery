@@ -113,6 +113,9 @@
     },
     "mission:sts-107": {
       "note": "perdido durante la reentrada, cuando restos de espuma habían perforado el ala en el lanzamiento; murieron siete tripulantes, y se comprobó que se había repetido el mismo fallo organizativo"
+    },
+    "mission:sts-71": {
+      "note": "el primer acoplamiento de un transbordador con la Mir — el Atlantis se unió al puerto de Kristall el 29 de junio de 1995, y la tripulación de la Mir-18 volvió a casa mientras la Mir-19 se quedaba, el primer cambio de tripulación de una estación hecho con un transbordador"
     }
   }
 }

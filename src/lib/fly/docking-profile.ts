@@ -39,7 +39,7 @@ export interface DockingHold {
 export const TARGET_PORTS = {
   iss: ['harmony-forward', 'zvezda-aft'],
   tiangong: ['tianhe-forward'],
-  mir: ['mir-forward'],
+  mir: ['mir-forward', 'kristall-apas'],
 } as const;
 export type DockingTarget = keyof typeof TARGET_PORTS;
 
@@ -70,9 +70,12 @@ export interface DockingProfileRaw {
   port: (typeof TARGET_PORTS)[DockingTarget][number];
   /** The station as it stood (its assembly is drawn as of this date). */
   stationDate: string;
-  /** The docking mechanism: the soft-capture ring (IDSS), China's APAS-derived one (CDM), or
-   *  the Soviet probe and drogue (SSVP). */
-  mechanism: 'idss' | 'cdm' | 'ssvp';
+  /** The docking mechanism: the soft-capture ring (IDSS), China's APAS-derived one (CDM), the
+   *  Soviet probe and drogue (SSVP), or the androgynous APAS-89 (the Shuttle's ODS to Mir). */
+  mechanism: 'idss' | 'cdm' | 'ssvp' | 'apas';
+  /** The port faces the Earth and the craft comes straight up from below, along the R-bar (the
+   *  Shuttle to Mir's Kristall): the holds' `axis` then points down. */
+  rBar?: boolean;
   launchZeroUtc: string;
   altitudeKm: number;
   /** The last burn before the approach (Dragon's approach initiation), when a source times it. */
@@ -111,7 +114,8 @@ export function isValidDockingProfile(d: unknown): d is DockingProfileRaw {
     if (typeof p[k] !== 'string' || !p[k]) return false;
   const ports = TARGET_PORTS[p.target as DockingTarget] as readonly string[] | undefined;
   if (!ports || !ports.includes(p.port as string)) return false;
-  if (!['idss', 'cdm', 'ssvp'].includes(p.mechanism as string)) return false;
+  if (!['idss', 'cdm', 'ssvp', 'apas'].includes(p.mechanism as string)) return false;
+  if (p.rBar !== undefined && typeof p.rBar !== 'boolean') return false;
   for (const k of ['launchZeroUtc', 'stationDate'])
     if (typeof p[k] !== 'string' || Number.isNaN(Date.parse(p[k] as string))) return false;
   if (!isPos(p.altitudeKm)) return false;

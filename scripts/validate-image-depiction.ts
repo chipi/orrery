@@ -45,6 +45,10 @@ const statuses = {
   'earth-objects': byId(read('earth-objects.json')),
   'iss-modules': byId(read('iss-modules.json')),
   'tiangong-modules': byId(read('tiangong-modules.json')),
+  'mir-modules': byId([
+    ...read<{ id: string; status?: string }[]>('mir-modules.json'),
+    ...read<{ id: string; status?: string }[]>('mir-visitors.json'),
+  ]),
   'moon-sites': moonSites,
   'mars-sites': marsSites,
   'site:moon': moonSites,

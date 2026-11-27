@@ -65,6 +65,7 @@ const SURFACES = {
   belts: 'belts',
   'iss-modules': 'iss-modules',
   'tiangong-modules': 'tiangong-modules',
+  'mir-modules': 'mir-modules',
 };
 
 const exists = (p) =>
@@ -88,6 +89,7 @@ const GALLERY_FILES = {
   belts: 'belt-galleries',
   'iss-modules': 'iss-galleries',
   'tiangong-modules': 'tiangong-galleries',
+  'mir-modules': 'mir-galleries',
 };
 
 function galleryKeys(surface) {

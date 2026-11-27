@@ -21564,5 +21564,256 @@
   ],
   "/images/missions/thumbnails/card/soyuz-t-15": [
     420
+  ],
+  "/images/mir-modules/docking-module/01": [
+    320,
+    640,
+    914
+  ],
+  "/images/mir-modules/docking-module/02": [
+    320,
+    1280,
+    2048,
+    2256
+  ],
+  "/images/mir-modules/docking-module/03": [
+    320,
+    1280,
+    2048,
+    3060
+  ],
+  "/images/mir-modules/docking-module/04": [
+    320,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/mir-modules/docking-module/05": [
+    320,
+    790
+  ],
+  "/images/mir-modules/kristall/01": [
+    320,
+    640,
+    1146,
+    1171
+  ],
+  "/images/mir-modules/kristall/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kristall/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kristall/04": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kvant-1/01": [
+    320,
+    640,
+    915
+  ],
+  "/images/mir-modules/kvant-1/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kvant-1/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kvant-2/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kvant-2/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kvant-2/03": [
+    320,
+    844,
+    1351,
+    1716
+  ],
+  "/images/mir-modules/mir-core/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2460
+  ],
+  "/images/mir-modules/mir-core/02": [
+    320,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/mir-modules/mir-core/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/mir-core/04": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/priroda/01": [
+    320,
+    640,
+    997,
+    1122
+  ],
+  "/images/mir-modules/priroda/02": [
+    320,
+    617
+  ],
+  "/images/mir-modules/priroda/03": [
+    320,
+    881
+  ],
+  "/images/mir-modules/priroda/04": [
+    320,
+    804,
+    1286,
+    1929
+  ],
+  "/images/mir-modules/progress-m/01": [
+    320,
+    640,
+    1208,
+    1933,
+    2832
+  ],
+  "/images/mir-modules/progress-m/02": [
+    320,
+    1134,
+    1815,
+    2658
+  ],
+  "/images/mir-modules/progress-m/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/progress-m/04": [
+    320,
+    1280,
+    2048,
+    3032
+  ],
+  "/images/mir-modules/soyuz-tm/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3060
+  ],
+  "/images/mir-modules/soyuz-tm/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/soyuz-tm/03": [
+    320,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/mir-modules/soyuz-tm/04": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/space-shuttle/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/mir-modules/space-shuttle/02": [
+    320,
+    1276,
+    2042,
+    3063
+  ],
+  "/images/mir-modules/space-shuttle/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/space-shuttle/04": [
+    320,
+    834,
+    1334,
+    2002
+  ],
+  "/images/mir-modules/spektr/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2848
+  ],
+  "/images/mir-modules/spektr/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/spektr/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/sts-71/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/missions/sts-71/02": [
+    320,
+    1276,
+    2042,
+    3063
+  ],
+  "/images/missions/sts-71/03": [
+    320,
+    834,
+    1335,
+    1955
+  ],
+  "/images/missions/thumbnails/sts-71": [
+    736
+  ],
+  "/images/missions/thumbnails/card/sts-71": [
+    420
   ]
 }

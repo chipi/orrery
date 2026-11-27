@@ -105,6 +105,12 @@
       href: '/tiangong',
       keywords: 'space station modules china',
     },
+    {
+      id: 'mir',
+      label: m.nav_mir(),
+      href: '/mir',
+      keywords: 'space station modules russia soviet shuttle',
+    },
     { id: 'science', label: m.nav_science(), href: '/science', keywords: 'encyclopedia physics' },
   ]);
 
@@ -134,6 +140,7 @@
     '/venus',
     '/iss',
     '/tiangong',
+    '/mir',
     '/fly',
     '/plan',
   ];

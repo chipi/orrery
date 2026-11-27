@@ -111,6 +111,9 @@
     "The 1997 crises": {
       "note": "舱内起火，随后一艘Progress货运飞船碰撞，撞穿Spektr舱并使空间站部分泄压——乘组在轨道上幸存下来的最严重的一次碰撞",
       "name": "1997年的危机"
+    },
+    "mission:sts-71": {
+      "note": "Space Shuttle 首次与 Mir 对接：Atlantis 于 1995 年 6 月 29 日与 Kristall 舱相连，Mir-19 乘组接替 Mir-18，后者的诺曼·萨加德、弗拉基米尔·杰日罗夫和根纳季·斯特列卡洛夫乘航天飞机返回"
     }
   }
 }

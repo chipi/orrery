@@ -50,6 +50,7 @@
     '/venus',
     '/iss',
     '/tiangong',
+    '/mir',
     '/plan',
   ]);
 

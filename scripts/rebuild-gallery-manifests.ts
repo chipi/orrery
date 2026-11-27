@@ -51,6 +51,8 @@ const SURFACES: Array<{ label: string; imageDir: string; manifest: string }> = [
   // to flat {asteroid: N, kuiper: N} matching the other gallery manifests.
   // Walker counts disk files under static/images/belts/<beltId>/.
   { label: 'belt-galleries', imageDir: 'belts', manifest: 'belt-galleries.json' },
+  // Mir page: modules and visiting vehicles share the one image directory.
+  { label: 'mir-galleries', imageDir: 'mir-modules', manifest: 'mir-galleries.json' },
 ];
 
 // Display slots ship as WebP only (RFC-030 / ADR-080): NN.webp base,

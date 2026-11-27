@@ -48,6 +48,7 @@ export type HeroSurface =
   | 'belts'
   | 'iss-modules'
   | 'tiangong-modules'
+  | 'mir-modules'
   | 'stars'
   | 'black-holes';
 
@@ -63,6 +64,7 @@ const SURFACE_TO_DIR: Record<HeroSurface, string> = {
   belts: 'belts',
   'iss-modules': 'iss-modules',
   'tiangong-modules': 'tiangong-modules',
+  'mir-modules': 'mir-modules',
   stars: 'stars',
   'black-holes': 'black-holes',
 };

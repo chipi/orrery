@@ -41,6 +41,7 @@ const OVERRIDE_BUCKET = {
   belts: 'belts',
   'iss-modules': 'iss-modules',
   'tiangong-modules': 'tiangong-modules',
+  'mir-modules': 'mir-modules',
 };
 // bucket → { item → heroStem } (e.g. "05.jpg" → "05"). Default hero stem is "01".
 const heroOverride = {};

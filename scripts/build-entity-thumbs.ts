@@ -45,6 +45,7 @@ export const SURFACES: SurfaceSpec[] = [
   { key: 'mars-sites', dir: 'mars-sites', overrides: 'mars-sites' },
   { key: 'iss-modules', dir: 'iss-modules', overrides: 'iss-modules' },
   { key: 'tiangong-modules', dir: 'tiangong-modules', overrides: 'tiangong-modules' },
+  { key: 'mir-modules', dir: 'mir-modules', overrides: 'mir-modules' },
   { key: 'sun', dir: 'sun', overrides: null, flat: true },
   { key: 'stars', dir: 'stars', overrides: 'stars' },
 ];

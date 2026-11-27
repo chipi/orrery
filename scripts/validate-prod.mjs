@@ -68,6 +68,7 @@ const TOP_ROUTES = [
   '/venus',
   '/iss',
   '/tiangong',
+  '/mir',
   '/science',
   '/live',
   '/credits',

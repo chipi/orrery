@@ -1,4 +1,8 @@
-# Station level-of-detail standard (W3 + W11), for operator sign-off
+# Station level-of-detail standard (W3 + W11)
+
+**Signed off by the operator, 2026-11-27:** the budgets (1) as a starting point to try; the
+modelled / texture lines (2); one metre model scaled by each page (3). The phone check (4) is
+dropped: the operator's phone is not a reference device, so a reading from it adds nothing.
 
 2026-11-27. Operator decisions 19–21 (`2026-11-27-operator-decisions.md`): one model per station,
 used on its page, in AR, in the lineup and in every docking scene, and raised in detail; this

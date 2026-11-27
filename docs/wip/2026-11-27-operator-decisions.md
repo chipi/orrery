@@ -25,6 +25,7 @@ Answers to the decision list after the night of 2026-11-26. Numbers are the list
 | 19 | One station model per station, everywhere (operator, 2026-11-27) | The same model on the station's page, in AR, the lineup and every docking scene, and each one raised in detail ("upping the game"). The interim docking models (`tiangong-docking-end.ts` for Shenzhou 12, `mir-core-1986.ts` for T-15) become the start of the page models |
 | 20 | Order and sign-off for the station rebuild (operator, 2026-11-27) | Level-of-detail standard first (measure /iss and /tiangong on a phone profile, write the station standard, operator signs off), then Tiangong, then Mir (with the new /mir page, W11), then the ISS (W3) |
 | 21 | Soyuz T-15 on the interim Mir core (operator, 2026-11-27) | Finish and push it now; the full Mir model replaces the core in the Mir step |
+| 22 | Station level-of-detail standard (operator, 2026-11-27) | Signed off (`2026-11-27-station-lod-standard.md`): budgets as a starting point, the geometry / texture lines, metre models scaled per page; no phone check (the operator's phone is not a reference) |
 
 ## Work order from these answers
 

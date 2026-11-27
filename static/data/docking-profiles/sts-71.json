@@ -36,7 +36,13 @@
   ],
   "captureMet": "41:27:54.9",
   "hardDockMet": "41:35:58.9",
-  "neighbours": [],
+  "neighbours": [
+    {
+      "id": "soyuz-tm",
+      "port": "mir-aft",
+      "name": "Soyuz TM-21"
+    }
+  ],
   "source_tier": "flagship",
   "estimatedFields": [
     "the METs are the report's GMT less the launch (178:19:32:18.988 GMT); the report's own MET for the capture (01:17:27:18.9) and the docking (01:18:35:22.9) do not match its GMT, which is used",
@@ -46,7 +52,7 @@
     "the frames' 0.3 m gap at capture (the ring's travel)",
     "the orbiter's attitude: the bay up toward Mir on the R-bar (from the approach from directly below with the ODS in the bay); the nose drawn along the flight direction, which no source gives",
     "the altitude: 216 nmi (400 km) at the docking, drawn as a circular orbit",
-    "Soyuz TM-21 on Mir that day is not drawn: no source found for its port",
+    "Soyuz TM-21's port: no source found names it; drawn on Kvant-1's aft port, the one docking port free that day (Kristall on the forward port since 10 June, a move that needed that port empty; Kvant-2 and Spektr on the node's side ports). Drawn as the /mir page's Soyuz TM model",
     "Mir's arrays as built (the sources say they were turned edge-on to the Shuttle's jets; drawn sun-tracking)",
     "the Sun's direction"
   ],

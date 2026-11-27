@@ -554,6 +554,7 @@ describe('STS-71 to Mir (W9 step 5): the Shuttle up the R-bar to Kristall', () =
   const d = createFlyDocking(sp, {
     station: buildMir({ date: sraw.stationDate }),
     chaser: buildShuttleWithOds(),
+    visitor: (id: string) => CLASSIC[id]?.build(),
   });
   const ring = () => {
     d.scene.updateMatrixWorld(true);
@@ -608,6 +609,23 @@ describe('STS-71 to Mir (W9 step 5): the Shuttle up the R-bar to Kristall', () =
     // the ODS on the side toward Mir, the orbiter beyond it (only the fin stands higher)
     const body = new THREE.Box3().setFromObject(d.parts.chaser);
     expect(body.max.x).toBeGreaterThan(ring().x + 5);
+  });
+
+  it("Soyuz TM-21 sits on Kvant-1's aft port, nose in", () => {
+    d.scene.updateMatrixWorld(true);
+    const soyuz = d.parts.station.getObjectByName('neighbour-mir-aft')!;
+    expect(soyuz).toBeTruthy();
+    const aft = (d.parts.station.userData.aftPort as THREE.Object3D).getWorldPosition(
+      new THREE.Vector3(),
+    );
+    const probe = (soyuz.userData.dockingPort as THREE.Object3D).getWorldPosition(
+      new THREE.Vector3(),
+    );
+    expect(probe.distanceTo(aft)).toBeLessThan(0.02);
+    // the ship lies behind the port, away from the station
+    expect(new THREE.Box3().setFromObject(soyuz).getCenter(new THREE.Vector3()).x).toBeLessThan(
+      aft.x - 2,
+    );
   });
 
   it('the APAS rings meet at contact and the hooks draw them together', () => {

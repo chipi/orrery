@@ -156,16 +156,17 @@
         p.target === 'mir'
           ? Promise.all([
               import('$lib/three/mir-station'),
+              import('$lib/three/showcase/capsules-classic'),
               // the Shuttle with its docking system, or a Soyuz
               p.chaser === 'space-shuttle'
                 ? import('$lib/three/showcase/orbiter-ods').then((o) => o.buildShuttleWithOds)
-                : import('$lib/three/showcase/capsules-classic').then(
-                    (caps) => () => caps.SHOWCASE[p.chaser].build(),
-                  ),
-            ]).then(([mir, buildChaser]) => ({
+                : null,
+            ]).then(([mir, caps, buildShuttle]) => ({
               models: {
                 station: mir.buildMir({ date: p.stationDate }),
-                chaser: buildChaser(),
+                chaser: buildShuttle ? buildShuttle() : caps.SHOWCASE[p.chaser].build(),
+                // the Soyuz already on the station (Soyuz TM-21 during STS-71)
+                visitor: (id: string) => caps.SHOWCASE[id]?.build(),
               },
               epochs: undefined,
             }))

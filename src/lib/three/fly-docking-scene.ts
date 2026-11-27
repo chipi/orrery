@@ -27,6 +27,7 @@ import { addDeployBackdrop } from './fly-deploy-scene';
 import { portraitFit } from './phone-framing';
 import { buildHarmonyForwardEnd, buildHtv, buildZvezdaAftEnd } from './iss-docking-end';
 import { TIANHE_LEN_M, type TianheModel } from './tiangong-station';
+import { dockAt } from './station-kit';
 import { MIR_CORE_LEN_M, MIR_KRISTALL_APAS_X_M, MIR_KVANT1_LEN_M } from './mir-station';
 
 /** The diagram station's unit (iss-proxy-model.ts: 1 unit = 12.7 m). */
@@ -491,6 +492,16 @@ function rigWhole(
   station.position.x = WHOLE_LEN_M[profile.target as keyof typeof WHOLE_LEN_M] / 2;
   scene.add(station);
   for (const n of profile.neighbours) {
+    // Mir's ships sit on the model's own ports, as on /mir (Soyuz TM-21 on Kvant-1's aft port)
+    const port = (station.userData as { ports?: Record<string, THREE.Object3D> }).ports?.[n.port];
+    if (profile.target === 'mir' && port) {
+      const ship = models.visitor?.(n.id);
+      if (!ship) continue;
+      dockAt(ship, port, station);
+      ship.name = `neighbour-${n.port}`;
+      station.add(ship);
+      continue;
+    }
     const ship = n.id === 'tianzhou' ? models.visitor?.('tianzhou') : null;
     if (!ship) continue;
     // standing on its docking face, nose up: turned so it points forward, into the aft port

@@ -63,6 +63,7 @@
   import PAD_GALLERY from '$lib/launches/pad-gallery.json';
   import { VARIANT_FAMILY, type PadVariant } from '$lib/launches/pad-family';
   import { buildLanderCruiseCraft } from '$lib/three/lander-cruise-models';
+  import { flyCruiseCraft, preloadFlyCraft } from '$lib/three/fly-craft';
   import { buildVenusLanderModel } from '$lib/venus-lander-models';
   import { installHeroEnvironment } from '$lib/three/hero-materials';
   import type { ShowcaseModel } from '$lib/three/showcase/types';
@@ -750,7 +751,7 @@
       'tianwen1',
       // Moon — one representative per distinct builder (shared stacks framed once)
       'apollo11',
-      'artemis4',
+      'artemis3',
       'luna9',
       'luna16',
       'luna17',
@@ -769,7 +770,8 @@
       id,
       label: id,
       family: 'cruise',
-      build: () => buildLanderCruiseCraft(id),
+      // What /fly draws in the cruise: the showcase craft or stack, else the older stand-in.
+      build: () => flyCruiseCraft(id) ?? buildLanderCruiseCraft(id),
     })),
 
     // ── Showcase spacecraft (true-size, /fleet line-ups) + the cartoon cast ─────
@@ -937,7 +939,10 @@
   }
 
   onMount(() => {
-    requestAnimationFrame(() => {
+    requestAnimationFrame(async () => {
+      await Promise.all(
+        ENTRIES.filter((e) => e.family === 'cruise').map((e) => preloadFlyCraft(e.id)),
+      );
       sharedCanvas = document.createElement('canvas');
       sharedCanvas.style.position = 'fixed';
       sharedCanvas.style.top = '0';

@@ -1386,7 +1386,7 @@
     },
     "/images/colophon/model-cruise-curiosity_webp": {
       "title": "Curiosity 크루즈 단계",
-      "what": "로버를 감싸는 에어로셸 위의 MSL 크루즈 단계 디스크.",
+      "what": "로버를 감싼 에어로셸 위에 얹힌 MSL의 고리 모양 순항단.",
       "where": "비행 · 크루즈/접근"
     },
     "/images/colophon/model-cruise-perseverance_webp": {
@@ -1396,7 +1396,7 @@
     },
     "/images/colophon/model-cruise-insight_webp": {
       "title": "InSight 순항 단계",
-      "what": "착륙선을 운반하는 에어로셸 위의 순항 단계 원판.",
+      "what": "착륙선을 실은 에어로셸 위에 얹힌, 태양전지 날개 두 개를 단 순항단.",
       "where": "비행 · 순항/접근"
     },
     "/images/colophon/model-cruise-phoenix_webp": {

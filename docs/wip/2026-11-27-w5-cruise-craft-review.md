@@ -85,6 +85,11 @@ cylinder with fins). The launch stack's ship (F5) could serve as the cruise mode
   Luna 9 (Ye-6). Every group C model is 5 to 35 meshes merged. Open: Chang'e 5/6 and
   Chandrayaan-3 geometry is unsourced (estimates), and Starship Flight 5 still draws no cruise
   craft (the launch scenes draw it).
+- The stand-ins in `lander-cruise-models.ts` no /fly path reached any more are removed (the
+  build had /fly JS 346 > 345 KB after the groups above); kept: the line-up's Orion, the three
+  small-body craft the asteroid descents draw, Starship. /colophon's cruise thumbnails are
+  recaptured from what /fly draws (`/dev/models` cruise cards build through `fly-craft.ts`), and
+  the Curiosity and InSight descriptions, which said "disk", are rewritten in all 14 locales.
 
 ## Proposed order
 

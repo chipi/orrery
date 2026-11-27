@@ -1386,7 +1386,7 @@
     },
     "/images/colophon/model-cruise-curiosity_webp": {
       "title": "Curiosity クルーズ段",
-      "what": "ローバーを囲むエアロシェル上のMSL巡航段階ディスク。",
+      "what": "ローバーを包むエアロシェルの上に載るMSLのリング状巡航段。",
       "where": "飛行・巡航/接近"
     },
     "/images/colophon/model-cruise-perseverance_webp": {
@@ -1396,7 +1396,7 @@
     },
     "/images/colophon/model-cruise-insight_webp": {
       "title": "InSightクルーズステージ",
-      "what": "クルーズステージディスク(ランダーを搭載したエアロシェルの上)。",
+      "what": "ランダーを収めたエアロシェルの上に載る、2枚の太陽電池翼を持つ巡航段。",
       "where": "飛行 · クルーズ/接近段階"
     },
     "/images/colophon/model-cruise-phoenix_webp": {

@@ -1386,7 +1386,7 @@
     },
     "/images/colophon/model-cruise-curiosity_webp": {
       "title": "Étage de croisière Curiosity",
-      "what": "Disque d'étage de croisière MSL au-dessus de l'aéroshell contenant le rover.",
+      "what": "Étage de croisière annulaire de MSL au-dessus de l'aéroshell contenant le rover.",
       "where": "Vol · croisière/approche"
     },
     "/images/colophon/model-cruise-perseverance_webp": {
@@ -1396,7 +1396,7 @@
     },
     "/images/colophon/model-cruise-insight_webp": {
       "title": "Étage de croisière InSight",
-      "what": "Disque d'étage de croisière au-dessus du bouclier thermique portant l'atterrisseur.",
+      "what": "Étage de croisière à deux ailes solaires au-dessus de l'aéroshell portant l'atterrisseur.",
       "where": "Voler · croisière/approche"
     },
     "/images/colophon/model-cruise-phoenix_webp": {

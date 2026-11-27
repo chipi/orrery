@@ -1386,7 +1386,7 @@
     },
     "/images/colophon/model-cruise-curiosity_webp": {
       "title": "Curiosity巡航级",
-      "what": "MSL巡航级盘体，位于封装火星车的气动罩上方。",
+      "what": "MSL的环形巡航级，位于封装火星车的气动罩上方。",
       "where": "飞行 · 巡航/接近"
     },
     "/images/colophon/model-cruise-perseverance_webp": {
@@ -1396,7 +1396,7 @@
     },
     "/images/colophon/model-cruise-insight_webp": {
       "title": "InSight巡航级",
-      "what": "巡航段盘体位于运载着着陆器的隔热罩上方。",
+      "what": "带两片太阳翼的巡航级，位于装载着陆器的气动罩上方。",
       "where": "飞行 · 巡航/接近"
     },
     "/images/colophon/model-cruise-phoenix_webp": {

@@ -591,14 +591,18 @@ const cruiseModels = [
   [
     'curiosity',
     'Curiosity cruise stage',
-    'MSL cruise-stage disk over the aeroshell enclosing the rover.',
+    'MSL’s ring-shaped cruise stage over the aeroshell enclosing the rover.',
   ],
   [
     'perseverance',
     'Perseverance cruise stage',
     'Mars 2020 cruise stage + aeroshell (rover + Ingenuity sealed inside).',
   ],
-  ['insight', 'InSight cruise stage', 'Cruise-stage disk over the aeroshell carrying the lander.'],
+  [
+    'insight',
+    'InSight cruise stage',
+    'Cruise stage with two solar wings over the aeroshell carrying the lander.',
+  ],
   ['phoenix', 'Phoenix cruise stage', 'Cruise stage + aeroshell for the polar lander.'],
   [
     'mars-pathfinder',

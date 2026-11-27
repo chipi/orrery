@@ -1386,7 +1386,7 @@
     },
     "/images/colophon/model-cruise-curiosity_webp": {
       "title": "Estágio de cruzeiro de Curiosity",
-      "what": "Disco de estágio de cruzeiro MSL sobre o aeroscudo que envolve o rover.",
+      "what": "Estágio de cruzeiro anular da MSL sobre o aeroscudo que envolve o rover.",
       "where": "Voar · cruzeiro/aproximação"
     },
     "/images/colophon/model-cruise-perseverance_webp": {
@@ -1396,7 +1396,7 @@
     },
     "/images/colophon/model-cruise-insight_webp": {
       "title": "Estágio de cruzeiro do InSight",
-      "what": "Disco estágio de cruzeiro sobre a concha térmica que transporta o módulo de pouso.",
+      "what": "Estágio de cruzeiro com duas asas solares sobre o aeroscudo que transporta o módulo de pouso.",
       "where": "Voo · cruzeiro/aproximação"
     },
     "/images/colophon/model-cruise-phoenix_webp": {

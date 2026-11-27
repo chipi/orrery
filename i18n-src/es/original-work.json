@@ -1386,7 +1386,7 @@
     },
     "/images/colophon/model-cruise-curiosity_webp": {
       "title": "Etapa de crucero de Curiosity",
-      "what": "Disco de etapa de crucero de MSL sobre el caparazón aerodinámico que envuelve el rover.",
+      "what": "Etapa de crucero anular de MSL sobre el caparazón aerodinámico que envuelve el rover.",
       "where": "Volar · crucero/aproximación"
     },
     "/images/colophon/model-cruise-perseverance_webp": {
@@ -1396,7 +1396,7 @@
     },
     "/images/colophon/model-cruise-insight_webp": {
       "title": "Etapa de crucero de InSight",
-      "what": "Disco de etapa de crucero sobre el escudo térmico que transporta el módulo de aterrizaje.",
+      "what": "Etapa de crucero con dos alas solares sobre el caparazón aerodinámico que transporta el módulo de aterrizaje.",
       "where": "Vuelo · crucero/aproximación"
     },
     "/images/colophon/model-cruise-phoenix_webp": {

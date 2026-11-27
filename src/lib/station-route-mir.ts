@@ -9,7 +9,7 @@ import * as m from '$lib/paraglide/messages';
 const DOCK_VISITOR: Record<string, string> = {
   'dock-soyuz-tm-2': 'soyuz-tm',
   'dock-progress-m-1': 'progress-m',
-  'dock-sts-71': 'space-shuttle',
+  'dock-sts-74': 'space-shuttle',
 };
 
 // Computed from the station model's own constants (mir-station.ts), so the blueprint draws the

@@ -18,9 +18,6 @@ import { getArBackend, type ArBackend, type ArHit } from '../ar';
 import { getObserverLocation } from '../geolocation';
 import { buildRealNowEarth, positionPlanetsRealNow, type RealNowEarth } from './real-now';
 import { resolveStationTle, STATION_IDS, type StationId, type Tle } from '../satellite';
-import { buildIssProxyStation } from '../iss-proxy-model';
-import { buildTiangongPage } from '../three/tiangong-station';
-import { buildMirPage } from '../three/mir-station';
 import { loadStationEpochs, startArStationAssembly, type ArStationAssembly } from './ar-assembly';
 import { updateArListener, createSpatialSource, initHeadphoneDetection } from './ar-audio';
 import { arHaptic } from './ar-haptics';
@@ -29,8 +26,9 @@ import { audioEngine } from '../sensory/audio-engine';
 import { audioBus } from '../audio-bus';
 import { dataLoadFailed } from '$lib/data/core';
 
-const isStation = (t: ArSceneType): t is ModularStationId =>
-  t === 'iss' || t === 'tiangong' || t === 'mir';
+import { isArStation } from './ar-station-model';
+
+const isStation = (t: ArSceneType): t is ModularStationId => isArStation(t);
 
 export type ArSceneType = 'explore' | 'earth' | 'moon' | 'mars' | ModularStationId;
 
@@ -72,7 +70,8 @@ export type SurfaceArType = Exclude<ArSceneType, 'explore'>;
  */
 export function buildArSceneContent(
   type: SurfaceArType,
-  opts: { loadTexture?: TextureFn } = {},
+  /** `station`: a station type's model, loaded by the caller (`loadArStation`). */
+  opts: { loadTexture?: TextureFn; station?: THREE.Group } = {},
 ): THREE.Group {
   const load = opts.loadTexture;
   const group = new THREE.Group();
@@ -87,12 +86,8 @@ export function buildArSceneContent(
   // Station tabletop model (#407) — reuse the flat routes' procedural proxy,
   // fit to the tabletop and centred so it places like a globe.
   if (isStation(type)) {
-    const station =
-      type === 'iss'
-        ? buildIssProxyStation()
-        : type === 'tiangong'
-          ? buildTiangongPage()
-          : buildMirPage();
+    const station = opts.station;
+    if (!station) throw new Error(`AR ${type}: the station model was not loaded`);
     const box = new THREE.Box3().setFromObject(station);
     const size = new THREE.Vector3();
     const center = new THREE.Vector3();
@@ -140,6 +135,9 @@ export interface ArSceneOptions {
   /** Called once the user taps a surface and the scene anchors — lets the caller
    *  dismiss the "tap to place" instruction. */
   onPlaced?: () => void;
+  /** A station type's model, loaded on demand by the caller (`loadArStation`), so the globe
+   *  and sky scenes never pull the station models in. */
+  station?: THREE.Group;
 }
 
 // Soft, quiet per-body voices for AR spatial sonification (#209, RFC-021 §6).
@@ -219,7 +217,7 @@ export function createArScene(
     realEarth = buildRealNowEarth(loadTexture, new Date());
     root.add(realEarth.group);
   } else {
-    const content = buildArSceneContent(type, { loadTexture });
+    const content = buildArSceneContent(type, { loadTexture, station: opts.station });
     root.add(content);
     // Station proxies replay their assembly once anchored (#408); keep a handle
     // to the proxy root so the driver can traverse + animate its tagged parts.

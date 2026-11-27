@@ -49,7 +49,7 @@ export const NEIGHBOUR_PORTS = {
   tianzhou: ['tianhe-aft'],
   'soyuz-ms': ['poisk-zenith', 'pirs-nadir', 'zvezda-aft', 'rassvet-nadir'],
   'progress-ms': ['poisk-zenith', 'pirs-nadir', 'zvezda-aft', 'rassvet-nadir'],
-  // Mir's Soyuz on Kvant-1's aft port (Soyuz TM-21 during STS-71)
+  // Mir's Soyuz on Kvant-1's aft port (Soyuz TM-21 during STS-71, NASA Mir Mission Chronicle)
   'soyuz-tm': ['mir-aft'],
 } as const;
 export type NeighbourId = keyof typeof NEIGHBOUR_PORTS;

@@ -37,6 +37,7 @@ const GATED_ROUTES: { path: string; label: string; exclude?: string }[] = [
   { path: '/mars', label: 'mars (landing sites)' },
   { path: '/iss', label: 'ISS (modules)' },
   { path: '/tiangong', label: 'Tiangong (modules)' },
+  { path: '/mir', label: 'Mir (modules)' },
   // Phase 6 (2026-10-31): every other static route. Surveyed first; the serious
   // findings (muted text below 4.5:1, links told apart by colour only, aria-label on
   // a role-less div, the fixed footer over /fleet cards) were fixed, not excluded.

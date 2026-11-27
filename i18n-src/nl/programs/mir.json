@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir — het station in 3D",
     "/earth": "Aarde — banen, rendez-vous & lanceerplaatsen",
     "/fleet?id=mir": "Vloot — ruimtestation Mir"
   },

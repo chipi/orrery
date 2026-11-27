@@ -27,6 +27,7 @@
       "t": "deep"
     }
   ],
+  "explorer_route": "/mir",
   "linked_missions": [
     "soyuz-t-15",
     "sts-71"

@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir: la estación en 3D",
     "/earth": "Tierra: órbitas, encuentros y bases de lanzamiento",
     "/fleet?id=mir": "Flota — la estación espacial Mir"
   },

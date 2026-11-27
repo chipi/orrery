@@ -141,6 +141,8 @@ export async function launchArScene(type: ArSceneType): Promise<boolean> {
   document.documentElement.classList.add('ar-active');
 
   const { createArScene } = await import('./ar-scene');
+  const { isArStation, loadArStation } = await import('./ar-station-model');
+  const station = isArStation(type) ? await loadArStation(type) : undefined;
   const cleanup = () => {
     teardownArDom(canvas, exitBtn, hint);
     active = null;
@@ -149,6 +151,7 @@ export async function launchArScene(type: ArSceneType): Promise<boolean> {
     onExit: cleanup,
     playNarration: (id) => void playGuideNarration(type, id),
     onPlaced: () => hint.remove(),
+    station,
   });
 
   // A rejected start() (WebXR permission denial, unsupported device) must NOT

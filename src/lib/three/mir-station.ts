@@ -16,11 +16,14 @@
  * 2nd; the Docking Module 4.7 m by 2.2 m on Kristall from 15 Nov 1995; Priroda about 12 m with no
  * arrays, forward 26 Apr 1996 and +Z the 27th; Sofora a 14.5 m girder topped by the VDU thruster.
  *
- * ESTIMATES: Kvant-2 on +Y (by elimination); which NASA Z sign is which side; Kristall's length
- * (11.9 m, against NASA's 13.73 m that the same table prints for Kvant-2); Priroda's (12 m, against
- * 9.7 m); every section length and the narrow-end radius of the 77K modules; the size and place of
- * every array and of Sofora on Kvant-1, and when Sofora (July 1991) and the VDU (September 1992)
- * were fitted; how far the retracted Kristall wing stayed out; the docking units' shapes; every
+ * ESTIMATES: Kvant-2 on +Y (the Mir Mission Chronicle's schematics draw it on top, Spektr and
+ * Kristall below; no text says so); which NASA Z sign is which side; Kristall's length (11.9 m, the
+ * hull as most sources give it, against NASA's 13.73 m, which the same table prints for Kvant-2
+ * with no basis stated; Kvant-2 is drawn at NASA's 13.73 m); Priroda's (12 m, NASA, against 9.7 m);
+ * every section length and the narrow-end radius of the 77K modules; the size and place of every
+ * array and of Sofora on Kvant-1, and when Sofora (July 1991) and the VDU (the EVAs of 3–11
+ * September 1992) were fitted; Spektr's fourth array is drawn open, though it stayed jammed from 5
+ * June to 14 July 1995; how far the retracted Kristall wing stayed out; the docking units' shapes; every
  * colour. Not drawn: the Strela cranes, the Kurs and other antennas, the Rapana truss, handrails,
  * Spektr's damage after June 1997, the dates in between each module's arrival on the forward port
  * and its move to a lateral one.
@@ -110,7 +113,7 @@ const MOVES: Record<'kvant-2' | 'kristall' | 'spektr' | 'priroda', [string, Port
 const KVANT1_AT = '1987-04-09';
 const THIRD_ARRAY_AT = '1987-06-16';
 const SOFORA_AT = '1991-07-27';
-const VDU_AT = '1992-09-15';
+const VDU_AT = '1992-09-11';
 const KRISTALL_WING_MOVED = '1995-05-17';
 const KRISTALL_WING_RETRACTED = '1995-05-22';
 const DM_AT = '1995-11-15';
@@ -123,13 +126,15 @@ const portOn = (id: keyof typeof MOVES, date: string): Port | null => {
   return at;
 };
 
-/** The page's dock events (mir-assembly-phases.ts): Soyuz on the forward port, Progress on
- *  Kvant-1's aft port (where Progress docked from 1987, NASA RP-1357), a Shuttle on the Docking
- *  Module (where every Shuttle docked from STS-74). */
+/** The page's ships, where they sit on the complete station of 1996: Soyuz on the forward port,
+ *  Progress on Kvant-1's aft port, the Shuttle on the Docking Module (where every Shuttle docked
+ *  from STS-74). The ports show the 1996 station, not the dock events' own day: Soyuz TM-2 docked
+ *  at the aft port in 1987 and Progress M-1 at the forward port in 1989 (Wikipedia); both ships
+ *  used both ports over the years (NASA Mir Mission Chronicle). */
 const VISITS: (Visit & { port: MirPortId })[] = [
   { id: 'soyuz-tm', event: 'dock-soyuz-tm-2', port: 'mir-forward' },
   { id: 'progress-m', event: 'dock-progress-m-1', port: 'mir-aft' },
-  { id: 'space-shuttle', event: 'dock-sts-71', port: 'docking-module' },
+  { id: 'space-shuttle', event: 'dock-sts-74', port: 'docking-module' },
 ];
 
 export interface MirModel extends THREE.Group {

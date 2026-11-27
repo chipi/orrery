@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir — a estação em 3D",
     "/earth": "Terra — órbitas, encontros e bases de lançamento",
     "/fleet?id=mir": "Frota — a estação espacial Mir"
   },

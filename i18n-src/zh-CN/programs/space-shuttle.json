@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "3D Mir — 对接在空间站上的 Atlantis",
     "/earth": "地球 — 轨道与发射场",
     "/fleet?id=discovery": "航天器 — Space Shuttle 轨道器"
   },

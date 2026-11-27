@@ -1,5 +1,5 @@
 {
   "name": "Docking Module (module d'amarrage)",
-  "description": "Construit par Energia et amené à Mir dans la soute d'Atlantis lors de STS-74, en novembre 1995. Ses 4,7 m de long permettaient à la navette de s'amarrer sans qu'il faille déplacer Kristall vers le port avant.",
+  "description": "Construit par Energia et amené à Mir dans la soute d'Atlantis lors de STS-74, en novembre 1995. Il laissait Kristall sur son port latéral, sans le déplacer vers le port avant, et ses 4,7 m de long tenaient la navette à l'écart des panneaux solaires de Mir.",
   "function_detail": "Un tube court doté d'un port APAS androgyne à chaque extrémité : l'un relié à Kristall, l'autre recevant le système d'amarrage de la navette. Il transportait aussi des conteneurs de nouveaux panneaux solaires pour Mir."
 }

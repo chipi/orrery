@@ -57,6 +57,7 @@ const ROUTES = [
   '/earth?site=lc-39a',
   '/iss?module=zarya',
   '/tiangong?module=wentian',
+  '/mir?module=kristall',
   '/fleet?id=perseverance',
   '/missions?id=apollo11',
 ];

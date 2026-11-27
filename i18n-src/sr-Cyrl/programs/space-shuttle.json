@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir у 3D — Atlantis спојен са станицом",
     "/earth": "Земља — орбите и места лансирања",
     "/fleet?id=discovery": "Флота — орбитери Space Shuttle"
   },

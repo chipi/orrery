@@ -8562,7 +8562,7 @@
     "worlds_page_title": "f5ae3857b1"
   },
   "mir-modules/docking-module.json": {
-    "description": "fe5ea77a5a",
+    "description": "4a9182b582",
     "function_detail": "aa32843f2b",
     "name": "0be5944683"
   },
@@ -8587,7 +8587,7 @@
     "name": "ee2ceef8de"
   },
   "mir-modules/priroda.json": {
-    "description": "7d4ac3d51f",
+    "description": "4e06808ab3",
     "function_detail": "3f5c029d85",
     "name": "8a7b26a8e3"
   },
@@ -9735,12 +9735,12 @@
   },
   "missions/earth/sts-71.json": {
     "delta_v": "dba9cc13e9",
-    "description": "33b8e9dd92",
+    "description": "3bcc346193",
     "events.0.label": "89006102d3",
     "events.0.note": "bbcd7862c0",
     "events.0.type": "586d612861",
     "events.1.label": "1a1023c7ec",
-    "events.1.note": "6f87c0c912",
+    "events.1.note": "6dae5892ee",
     "events.1.type": "586d612861",
     "events.2.label": "0056c7d6b9",
     "events.2.note": "9befe2766d",
@@ -16959,6 +16959,7 @@
     "lessons.1.type": "ca70aa1fca",
     "link_labels./earth": "680de3802d",
     "link_labels./fleet?id=mir": "141a840d59",
+    "link_labels./mir": "53d97ddc6f",
     "name": "f08a252911",
     "narrative.0.md": "137fdd0713",
     "narrative.0.type": "ca70aa1fca",
@@ -17358,6 +17359,7 @@
     "lessons.1.type": "ca70aa1fca",
     "link_labels./earth": "ad07a5b56a",
     "link_labels./fleet?id=discovery": "3f5c3a052e",
+    "link_labels./mir": "a602011f45",
     "name": "21a1b7c238",
     "narrative.0.md": "83ec297d0b",
     "narrative.0.type": "ca70aa1fca",

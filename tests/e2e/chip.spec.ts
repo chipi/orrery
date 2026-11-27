@@ -35,6 +35,7 @@ const ROUTES: Route[] = [
   { path: '/programs' },
   { path: '/iss' },
   { path: '/tiangong' },
+  { path: '/mir' },
   { path: '/colophon' },
   { path: '/fly' },
   { path: '/plan' },
@@ -261,8 +262,8 @@ test.describe('Reset view (E8) and Watch live (ISS1)', () => {
     }
   });
 
-  test('Reset view on /iss and /tiangong is a chip', async ({ page }) => {
-    for (const id of ['iss', 'tiangong']) {
+  test('Reset view on /iss, /tiangong and /mir is a chip', async ({ page }) => {
+    for (const id of ['iss', 'tiangong', 'mir']) {
       await settle(page, { path: `/${id}` });
       const fine = await isFinePointer(page);
       const reset = page.getByTestId(fine ? `${id}-reset-camera` : `${id}-reset-camera-mobile`);

@@ -114,10 +114,10 @@
     "launch_date": "1990-05-31",
     "flight_designation": "77KST (Kristall)",
     "mass_kg": 19640,
-    "length_m": 13.73,
+    "length_m": 11.9,
     "year_first_of": "First Mir module with APAS-89 docking ports",
     "status": "RETIRED",
-    "credit": "NASA — Mir Hardware Heritage (RP-1357) and Mir Mission Chronicle references",
+    "credit": "NASA — Mir Hardware Heritage (RP-1357) and Mir Mission Chronicle references; the length is the hull's 11.9 m (RussianSpaceWeb and others), as NASA's 13.73 m states no basis",
     "links": [
       {
         "l": "Wikipedia · Kristall",

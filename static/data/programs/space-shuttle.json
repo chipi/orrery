@@ -25,6 +25,7 @@
   ],
   "related_programs": ["apollo", "mir", "iss", "buran", "esa-human"],
   "see_also": [
+    { "label": "Mir in 3D — Atlantis docked to the station", "href": "/mir", "kind": "body" },
     { "label": "Earth — orbits & launch sites", "href": "/earth", "kind": "body" },
     { "label": "Fleet — Space Shuttle orbiters", "href": "/fleet?id=discovery", "kind": "fleet" }
   ],

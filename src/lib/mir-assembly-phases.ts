@@ -5,8 +5,11 @@
  * at their own launch dates from `mir-modules.json`.
  *
  * Dates are launch dates (UTC), as for Tiangong: Soyuz TM-2 (5 February 1987, 21:38:16 UTC) and
- * Progress M-1 (23 August 1989, 03:09:32 UTC) from Wikipedia's infoboxes; STS-71 from NASA's
- * Shuttle-Mir chronicle (docs/wip/2026-11-27-mir-model-sourced.md §5).
+ * Progress M-1 (23 August 1989, 03:09:32 UTC) from Wikipedia's infoboxes. The Shuttle's event is
+ * STS-74 (12 November 1995, 12:30:43 UTC; Wikipedia), not STS-71: the page draws the Shuttle on
+ * the Docking Module, which STS-74 brought up and docked with, so it cannot arrive before that
+ * module (science review, 2026-11-27). STS-71, the first docking, went to Kristall directly; it is
+ * the /fly docking.
  */
 import type { TiangongDockEvent } from './tiangong-assembly-phases';
 
@@ -26,9 +29,9 @@ export const MIR_DOCK_EVENTS: readonly MirDockEvent[] = [
     launch_date: '1989-08-23',
   },
   {
-    id: 'dock-sts-71',
-    name: 'STS-71 Atlantis — first Shuttle docking',
-    launcher: 'Space Shuttle · Gibson + Precourt + Baker + Harbaugh + Dunbar + Solovyev + Budarin',
-    launch_date: '1995-06-27',
+    id: 'dock-sts-74',
+    name: 'STS-74 Atlantis — brought the Docking Module',
+    launcher: 'Space Shuttle · Cameron + Halsell + Hadfield + Ross + McArthur',
+    launch_date: '1995-11-12',
   },
 ];

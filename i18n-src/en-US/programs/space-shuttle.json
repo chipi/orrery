@@ -86,6 +86,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir in 3D — Atlantis docked to the station",
     "/earth": "Earth — orbits & launch sites",
     "/fleet?id=discovery": "Fleet — Space Shuttle orbiters"
   }

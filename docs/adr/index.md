@@ -99,3 +99,4 @@
 | ADR-096 | Indexable entity pages (missions, fleet, sites, bodies, Lab formulas) and the SEO surface: head tags, JSON-LD, split sitemaps, mirror noindex, the `check-seo` gate | Accepted | Nov 2026 |
 | ADR-097 | No staging tier: releases go straight to prod, GitHub Pages serves only the docs (supersedes the staging parts of ADR-014, 070, 071, 082, 083) | Accepted | Nov 2026 |
 | ADR-098 | Per-locale UI message catalogues: Paraglide output split into per-locale modules loaded before render, stubs keep `m.<key>()` | Accepted | Nov 2026 |
+| ADR-099 | Mir: one station model in metres, built up by date, shared by /mir, its AR replay and the T-15 and STS-71 dockings | Accepted | Nov 2026 |

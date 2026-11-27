@@ -1,5 +1,5 @@
 {
   "name": "Docking Module (도킹 모듈)",
-  "description": "Energia가 제작해 1995년 11월 STS-74에서 Atlantis의 화물칸에 실어 Mir로 운반했다. 길이 4.7 m 덕분에 Kristall을 앞쪽 포트로 옮기지 않고도 Shuttle이 도킹할 수 있었다.",
+  "description": "Energia가 제작해 1995년 11월 STS-74에서 Atlantis의 화물칸에 실어 Mir로 운반했다. 덕분에 Kristall은 앞쪽 포트로 옮기지 않고 옆 포트에 그대로 있을 수 있었고, 길이 4.7 m로 Shuttle이 Mir의 태양전지판에서 떨어져 있을 수 있었다.",
   "function_detail": "양 끝에 양성형 APAS 포트가 하나씩 달린 짧은 관으로, 한쪽은 Kristall에 연결되고 다른 쪽은 Shuttle의 도킹 장치를 받아들인다. Mir용 새 태양전지판을 담은 컨테이너도 실어 날랐다."
 }

@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir en 3D — Atlantis amarré à la station",
     "/earth": "Terre — orbites et sites de lancement",
     "/fleet?id=discovery": "Flotte — les orbiteurs du Space Shuttle"
   },

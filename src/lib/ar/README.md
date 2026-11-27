@@ -6,7 +6,9 @@ that offer AR entry. Two scene families, two platform substrates:
 - **Surface-anchored scenes** — `ar-scene.ts` builds the three single-globe
   AR scenes (pure builder; texture loader injected so it tests without a
   DOM). `ar-assembly.ts` is the tabletop station-assembly replay for the
-  ISS/Tiangong proxies (reuses the routes' assembly primitives).
+  ISS, Tiangong and Mir (reuses the routes' assembly primitives; Mir's
+  dock events from `mir-assembly-phases.ts`, the narrator skips a station
+  with no guide episode).
 - **Sky-pointing scenes** — `sky-scene.ts` renders the whole night sky at
   true ENU directions: Sun/Moon/planet/station markers **plus** the RFC-041
   content layers (constellation figures + stars + deep-sky + horizon +

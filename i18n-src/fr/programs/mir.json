@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir — la station en 3D",
     "/earth": "Terre — orbites, rendez-vous et sites de lancement",
     "/fleet?id=mir": "Flotte — la station spatiale Mir"
   },

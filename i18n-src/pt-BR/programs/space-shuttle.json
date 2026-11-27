@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir em 3D — o Atlantis acoplado à estação",
     "/earth": "Terra — órbitas e bases de lançamento",
     "/fleet?id=discovery": "Frota — os orbitadores do Space Shuttle"
   },

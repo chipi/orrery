@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir in 3D — Atlantis an der Station angedockt",
     "/earth": "Erde — Umlaufbahnen & Startplätze",
     "/fleet?id=discovery": "Flotte — Space-Shuttle-Orbiter"
   },

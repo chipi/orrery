@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir — 3D 空间站",
     "/earth": "地球 — 轨道、交会对接与发射场",
     "/fleet?id=mir": "航天器 — Mir 空间站"
   },

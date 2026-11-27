@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir — die Station in 3D",
     "/earth": "Erde — Umlaufbahnen, Rendezvous & Startplätze",
     "/fleet?id=mir": "Flotte — Raumstation Mir"
   },

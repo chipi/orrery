@@ -52,9 +52,9 @@
     "the frames' 0.3 m gap at capture (the ring's travel)",
     "the orbiter's attitude: the bay up toward Mir on the R-bar (from the approach from directly below with the ODS in the bay); the nose drawn along the flight direction, which no source gives",
     "the altitude: 216 nmi (400 km) at the docking, drawn as a circular orbit",
-    "Soyuz TM-21's port: no source found names it; drawn on Kvant-1's aft port, the one docking port free that day (Kristall on the forward port since 10 June, a move that needed that port empty; Kvant-2 and Spektr on the node's side ports). Drawn as the /mir page's Soyuz TM model",
     "Mir's arrays as built (the sources say they were turned edge-on to the Shuttle's jets; drawn sun-tracking)",
-    "the Sun's direction"
+    "the Sun's direction",
+    "Spektr's fourth array drawn open: it stayed partly furled from 5 June to 14 July 1995 (NASA Mir Mission Chronicle, Mir 18 p.17)"
   ],
   "provenance": [
     {
@@ -62,7 +62,7 @@
       "u": "https://ibiblio.org/apollo/Shuttle/Reports/Mission%20Reports/STS-71%20Space%20Shuttle%20Mission%20Report.pdf"
     },
     {
-      "l": "NASA, Mir Mission Chronicle (TP-1998-208920), Mir 18 chapter: launched on June 27 at 3:32 p.m. EDT; on June 29 at 13:00 UTC Gibson guided Atlantis to the docking port on the Kristall module and Harbaugh engaged the docking mechanism, 216 nmi above Lake Baikal; the R-bar approach from below; refined alignment at 300 ft; station-keeping at 250 ft for a go from both control centres; 0.1 ft/s to 30 ft; low-Z jets; Mir's arrays turned edge-on; the ODS and its APAS",
+      "l": "NASA, Mir Mission Chronicle (TP-1998-208920), Mir 18 chapter: launched on June 27 at 3:32 p.m. EDT; on June 29 at 13:00 UTC Gibson guided Atlantis to the docking port on the Kristall module and Harbaugh engaged the docking mechanism, 216 nmi above Lake Baikal; the R-bar approach from below; refined alignment at 300 ft; station-keeping at 250 ft for a go from both control centres; 0.1 ft/s to 30 ft; low-Z jets; Mir's arrays turned edge-on; the ODS and its APAS; Soyuz-TM 21 docked at the Kvant docking port on 16 March 1995 (p.9); the configuration on 29 June 1995, 'Atlantis - Kristall - Mir - Kvant - Soyuz-TM 21', with TM-21 drawn at Kvant's aft end (p.20); one of Spektr's arrays failed to unfurl fully on 5 June and was freed on 14 July (p.17)",
       "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir18.pdf"
     },
     {

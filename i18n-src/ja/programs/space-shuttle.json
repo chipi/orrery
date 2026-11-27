@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "3D で見る Mir — ステーションにドッキングした Atlantis",
     "/earth": "地球 — 軌道と打ち上げ地点",
     "/fleet?id=discovery": "フリート — Space Shuttle オービター"
   },

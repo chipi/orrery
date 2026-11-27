@@ -19,6 +19,7 @@
   ],
   "related_programs": ["salyut", "soyuz", "space-shuttle", "iss"],
   "see_also": [
+    { "label": "Mir — the station in 3D", "href": "/mir", "kind": "body" },
     { "label": "Earth — orbits, rendezvous & launch sites", "href": "/earth", "kind": "body" },
     { "label": "Fleet — Mir space station", "href": "/fleet?id=mir", "kind": "fleet" }
   ],

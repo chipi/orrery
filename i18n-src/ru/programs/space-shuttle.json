@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "«Мир» в 3D — Atlantis, пристыкованный к станции",
     "/earth": "Земля — орбиты и космодромы",
     "/fleet?id=discovery": "Флот — орбитальные корабли Space Shuttle"
   },

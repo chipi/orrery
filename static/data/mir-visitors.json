@@ -73,11 +73,11 @@
     "launch_vehicle": "Space Shuttle stack",
     "launch_date": "1995-06-27",
     "flight_designation": "STS-71 Atlantis (first Shuttle-Mir docking, 29 June 1995)",
-    "mass_kg": 78000,
+    "mass_kg": 68635,
     "length_m": 37.2,
     "year_first_of": "First Space Shuttle to dock with Mir",
     "status": "RETIRED",
-    "credit": "NASA — Mir Mission Chronicle and STS-71 references",
+    "credit": "NASA — Mir Mission Chronicle and STS-71 references; the mass is Atlantis empty at its 1985 rollout, 151,314 lb (Wikipedia, Space Shuttle Atlantis)",
     "links": [
       {
         "l": "Wikipedia · STS-71",

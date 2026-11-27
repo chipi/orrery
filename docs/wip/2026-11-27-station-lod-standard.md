@@ -96,7 +96,7 @@ already in three), with repeated parts instanced (truss bays, array blankets, ra
 | Station | Draw calls, merged | vs today |
 |---|---:|---|
 | Tiangong | ~60–90 | below today's 134 |
-| Mir | ~120–160 | (no page yet) |
+| Mir | ~120–160 | built: 110 on /mir with the visitors (136,808 triangles); 58 as of STS-71 (31,412) and 18 in 1986 (9,504), the station alone (census.ts, 2026-11-27) |
 | ISS | ~350–450 | below today's 652 |
 
 ## 3. The standard
@@ -176,7 +176,7 @@ The size rule:
 | Station | Verdict | Why |
 |---|---|---|
 | **Tiangong** | **Go** | Three modules plus arrays and visitors. Merged, about 60–90 draw calls, below today's 134. It replaces both `tiangong-proxy-model.ts` and `tiangong-docking-end.ts` (the Shenzhou 12 docking's Tianhe, the start of the new Tianhe module). |
-| **Mir** | **Go** | Core plus six modules, 1986–1996 by date. About 120–160 draw calls merged. It serves /mir (W11), Soyuz T-15 (replaces `mir-core-1986.ts`) and STS-71. |
+| **Mir** | **Go** | Core plus six modules, 1986–1996 by date. About 120–160 draw calls merged. It serves /mir (W11), Soyuz T-15 (replaces `mir-core-1986.ts`) and STS-71. Built (ADR-099): 110 draw calls on the page, under the 200 budget. |
 | **ISS** | **Go, on condition** | Only with the merge and instancing of 3.4: unmerged it is about ten times today's draw calls. The largest job: about 45 elements, 38 module ids, the assembly walker, the AR replay, three docking ports already in use. Last, as agreed. |
 | **Skylab** | Go (merge pass) | The showcase model is 316 meshes; it needs the merge, the ports and the page hooks, not a rebuild. |
 

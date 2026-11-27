@@ -3865,7 +3865,7 @@
   "mir_btn_spin": "GIRO",
   "mir_btn_spin_title": "Pausar / reanudar giro de la estación",
   "mir_canvas_aria": "Modelo 3D interactivo de la estación espacial Mir tal como quedó completada en 1996. Arrastra para orbitar la vista; toca un módulo para ver detalles.",
-  "mir_docked_legend": "ATRACADOS · SOYUZ TM · PROGRESS M · SPACE SHUTTLE ATLANTIS",
+  "mir_docked_legend": "ACOPLADOS · SOYUZ TM · PROGRESS M · SPACE SHUTTLE ATLANTIS",
   "mir_fallback_memory": "Modo de poca memoria: lista primero. Usa el interruptor para probar 3D.",
   "mir_fallback_perf": "El modo 3D iba lento en este dispositivo — se muestra la lista. Usa el interruptor para probar 3D de nuevo.",
   "mir_hud_aria": "Controles de la vista de Mir",

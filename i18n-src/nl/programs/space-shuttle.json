@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir in 3D — Atlantis gekoppeld aan het station",
     "/earth": "Aarde — banen & lanceerplaatsen",
     "/fleet?id=discovery": "Vloot — Space Shuttle-orbiters"
   },

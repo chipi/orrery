@@ -133,7 +133,7 @@ test.describe(`mobile invariants — ${VIEWPORT_HINT}`, () => {
   }
 
   // ─── Phase 28 — Panel close + iss/tiangong index-close are 44×44 ─
-  for (const path of ['/iss', '/tiangong'] as const) {
+  for (const path of ['/iss', '/tiangong', '/mir'] as const) {
     test(`${path} index-close button is ≥ 44×44 px`, async ({ page }) => {
       await page.goto(path, { waitUntil: 'networkidle' });
       // Open the module index so .index-close mounts. On mobile the LIST tab

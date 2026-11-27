@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "3D로 보는 Mir — 정거장에 도킹한 Atlantis",
     "/earth": "지구 — 궤도와 발사장",
     "/fleet?id=discovery": "함대 — Space Shuttle 궤도선"
   },

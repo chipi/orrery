@@ -65,7 +65,7 @@ The production app ships a set of user-facing routes (the core experience below;
 | --- | --- |
 | User-facing routes (top-level) | **28** |
 | Missions | **155** |
-| Fleet entries | **316** |
+| Fleet entries | **318** |
 | Science sections | **178** |
 | Programs | **42** |
 | Descent profiles | **94** |

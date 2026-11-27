@@ -1,0 +1,74 @@
+{
+  "fleet-galleries/sr75/01": {
+    "source": "commons",
+    "id": "Artists Impression of the SL1 from HyImpulse.png",
+    "agency": "Alpha2221 (Wikimedia Commons)",
+    "focal": [0.5, 0.07],
+    "category": "render",
+    "subject": "Artist's impression of HyImpulse's planned SL1 orbital rocket (no free photograph of SR75 exists; operator waiver 2026-11-27).",
+    "alt": {
+      "en-US": "An artist's impression of HyImpulse's SL1 rocket: a slender white rocket standing upright on a black background, with the company's green, blue and yellow logo near the nose",
+      "ar": "تصور فني لصاروخ SL1 من HyImpulse: صاروخ أبيض نحيل قائم على خلفية سوداء، وقرب مقدمته شعار الشركة بالأخضر والأزرق والأصفر",
+      "de": "Künstlerische Darstellung der SL1-Rakete von HyImpulse: eine schlanke weiße Rakete, aufrecht vor schwarzem Hintergrund, mit dem grün-blau-gelben Firmenlogo nahe der Spitze",
+      "es": "Recreación artística del cohete SL1 de HyImpulse: un cohete blanco y esbelto, de pie sobre un fondo negro, con el logotipo verde, azul y amarillo de la empresa cerca de la punta",
+      "fr": "Vue d'artiste de la fusée SL1 de HyImpulse : une fusée blanche et élancée, dressée sur un fond noir, avec le logo vert, bleu et jaune de l'entreprise près de la coiffe",
+      "hi": "HyImpulse के SL1 रॉकेट का कलात्मक चित्रण: काली पृष्ठभूमि पर सीधा खड़ा एक पतला सफ़ेद रॉकेट, जिसके शीर्ष के पास कंपनी का हरा, नीला और पीला लोगो है",
+      "it": "Rappresentazione artistica del razzo SL1 di HyImpulse: un razzo bianco e slanciato, in verticale su sfondo nero, con il logo verde, blu e giallo dell'azienda vicino all'ogiva",
+      "ja": "HyImpulse社のSL1ロケットの想像図。黒い背景に直立する細身の白いロケットで、先端近くに同社の緑・青・黄のロゴがある",
+      "ko": "HyImpulse의 SL1 로켓 상상도. 검은 배경 위에 똑바로 선 가늘고 흰 로켓으로, 머리 부분 가까이에 회사의 초록·파랑·노랑 로고가 있다",
+      "nl": "Artistieke impressie van de SL1-raket van HyImpulse: een slanke witte raket die rechtop staat tegen een zwarte achtergrond, met het groen-blauw-gele bedrijfslogo bij de neus",
+      "pt-BR": "Concepção artística do foguete SL1 da HyImpulse: um foguete branco e esguio, em pé sobre um fundo preto, com o logotipo verde, azul e amarelo da empresa perto da ponta",
+      "ru": "Художественное изображение ракеты SL1 компании HyImpulse: стройная белая ракета стоит вертикально на чёрном фоне, у носовой части — зелёно-сине-жёлтый логотип компании",
+      "sr-Cyrl": "Уметнички приказ ракете SL1 компаније HyImpulse: витка бела ракета усправно на црној позадини, са зелено-плаво-жутим логом компаније близу врха",
+      "zh-CN": "HyImpulse公司SL1火箭的艺术想象图：一枚细长的白色火箭竖立在黑色背景上，箭头附近有公司的绿、蓝、黄三色标志"
+    }
+  },
+  "fleet-galleries/iceye/01": {
+    "source": "commons",
+    "id": "ICEYE SAR satellite Netherlands.png",
+    "agency": "Defensie Nederland",
+    "focal": [0.6, 0.35],
+    "category": "render",
+    "subject": "Rendering of an ICEYE SAR satellite over the Earth (no free photograph of a flown ICEYE satellite exists; operator waiver 2026-11-27).",
+    "alt": {
+      "en-US": "A rendering of an ICEYE radar satellite above the Earth: a long flat antenna panel with dark solar cells on its back, on a short boom, over clouds and a coastline lit by the Sun at the horizon",
+      "ar": "تصوير مُنشأ لقمر رادار من ICEYE فوق الأرض: لوح هوائي طويل ومسطح تكسو ظهره خلايا شمسية داكنة، على ذراع قصيرة، فوق السحب وساحل تضيئه الشمس عند الأفق",
+      "de": "Darstellung eines ICEYE-Radarsatelliten über der Erde: eine lange, flache Antennenplatte mit dunklen Solarzellen auf der Rückseite, an einem kurzen Ausleger, über Wolken und einer Küste im Licht der Sonne am Horizont",
+      "es": "Representación de un satélite radar de ICEYE sobre la Tierra: un panel de antena largo y plano con células solares oscuras en el dorso, sobre un brazo corto, encima de nubes y una costa iluminada por el Sol en el horizonte",
+      "fr": "Rendu d'un satellite radar ICEYE au-dessus de la Terre : un long panneau d'antenne plat couvert au dos de cellules solaires sombres, sur un mât court, au-dessus de nuages et d'une côte éclairée par le Soleil à l'horizon",
+      "hi": "पृथ्वी के ऊपर ICEYE के एक रडार उपग्रह का चित्रण: एक लंबा, चपटा एंटीना पैनल जिसकी पीठ पर गहरे रंग के सौर सेल हैं, एक छोटे बूम पर, बादलों और क्षितिज पर सूर्य से प्रकाशित तट के ऊपर",
+      "it": "Rendering di un satellite radar ICEYE sopra la Terra: un lungo pannello d'antenna piatto con celle solari scure sul retro, su un braccio corto, sopra nuvole e una costa illuminata dal Sole all'orizzonte",
+      "ja": "地球上空のICEYEレーダー衛星の描画。背面に暗い色の太陽電池を並べた細長く平たいアンテナパネルが短いブームの先にあり、眼下には雲と、地平線の太陽に照らされた海岸線が広がる",
+      "ko": "지구 위 ICEYE 레이더 위성의 렌더링. 뒷면에 어두운 태양전지가 붙은 길고 납작한 안테나 판이 짧은 붐 위에 있고, 아래로 구름과 지평선의 햇빛을 받은 해안선이 보인다",
+      "nl": "Weergave van een ICEYE-radarsatelliet boven de aarde: een lang, plat antennepaneel met donkere zonnecellen op de achterkant, aan een korte arm, boven wolken en een kust die bij de horizon door de zon wordt verlicht",
+      "pt-BR": "Representação de um satélite radar da ICEYE sobre a Terra: um painel de antena longo e plano com células solares escuras no verso, sobre um braço curto, acima de nuvens e de um litoral iluminado pelo Sol no horizonte",
+      "ru": "Изображение радарного спутника ICEYE над Землёй: длинная плоская антенная панель с тёмными солнечными элементами на обороте, на короткой штанге, над облаками и побережьем, освещённым Солнцем у горизонта",
+      "sr-Cyrl": "Приказ радарског сателита ICEYE изнад Земље: дуга равна антенска плоча са тамним соларним ћелијама на полеђини, на краткој шипки, изнад облака и обале коју обасјава Сунце на хоризонту",
+      "zh-CN": "ICEYE雷达卫星在地球上空的渲染图：一块狭长扁平的天线板，背面覆盖深色太阳能电池，装在一根短杆上，下方是云层和被地平线上的太阳照亮的海岸"
+    }
+  },
+  "fleet-galleries/iceye/02": {
+    "source": "commons",
+    "id": "ICEYE SAR satellite Netherlands 2.jpg",
+    "agency": "Defensie Nederland",
+    "focal": [0.35, 0.65],
+    "category": "render",
+    "subject": "Rendering of an ICEYE SAR satellite against the darkened Earth.",
+    "alt": {
+      "en-US": "A rendering of an ICEYE radar satellite against the darkened Earth, its flat panel and solar cells catching the light of the Sun just above the horizon",
+      "ar": "تصوير مُنشأ لقمر رادار من ICEYE أمام الأرض المظلمة، يلتقط لوحه المسطح وخلاياه الشمسية ضوء الشمس فوق الأفق مباشرة",
+      "de": "Darstellung eines ICEYE-Radarsatelliten vor der dunklen Erde; seine flache Platte und die Solarzellen fangen das Licht der Sonne knapp über dem Horizont ein",
+      "es": "Representación de un satélite radar de ICEYE ante la Tierra en penumbra; su panel plano y sus células solares reciben la luz del Sol, justo por encima del horizonte",
+      "fr": "Rendu d'un satellite radar ICEYE devant la Terre dans l'ombre ; son panneau plat et ses cellules solaires captent la lumière du Soleil juste au-dessus de l'horizon",
+      "hi": "अंधेरी पृथ्वी की पृष्ठभूमि में ICEYE के एक रडार उपग्रह का चित्रण; उसका चपटा पैनल और सौर सेल क्षितिज के ठीक ऊपर सूर्य की रोशनी पकड़ते हैं",
+      "it": "Rendering di un satellite radar ICEYE davanti alla Terra in ombra; il suo pannello piatto e le celle solari colgono la luce del Sole appena sopra l'orizzonte",
+      "ja": "暗いままの地球を背にしたICEYEレーダー衛星の描画。平たいパネルと太陽電池が、地平線のすぐ上の太陽の光を受けている",
+      "ko": "어두운 지구를 배경으로 한 ICEYE 레이더 위성의 렌더링. 납작한 판과 태양전지가 지평선 바로 위 태양의 빛을 받고 있다",
+      "nl": "Weergave van een ICEYE-radarsatelliet voor de donkere aarde; het platte paneel en de zonnecellen vangen het licht van de zon net boven de horizon",
+      "pt-BR": "Representação de um satélite radar da ICEYE diante da Terra na sombra; seu painel plano e suas células solares captam a luz do Sol logo acima do horizonte",
+      "ru": "Изображение радарного спутника ICEYE на фоне затемнённой Земли; его плоская панель и солнечные элементы ловят свет Солнца прямо над горизонтом",
+      "sr-Cyrl": "Приказ радарског сателита ICEYE наспрам замрачене Земље; његова равна плоча и соларне ћелије хватају светлост Сунца тик изнад хоризонта",
+      "zh-CN": "ICEYE雷达卫星在昏暗地球前的渲染图，它扁平的面板和太阳能电池正迎着地平线上方的阳光"
+    }
+  }
+}

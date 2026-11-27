@@ -2343,6 +2343,12 @@
     "name": "6fd99bedbd",
     "tagline": "2cac097a56"
   },
+  "fleet/constellation/iceye.json": {
+    "best_known_for": "93d26c3a33",
+    "description": "5117c3f961",
+    "name": "1b0b79503e",
+    "tagline": "e5778c87dd"
+  },
   "fleet/constellation/inmarsat.json": {
     "best_known_for": "36840ad6ba",
     "description": "0320d73ae3",
@@ -3402,6 +3408,12 @@
     "description": "d62c4dca2d",
     "name": "348988e7ab",
     "tagline": "e7c0fa745c"
+  },
+  "fleet/launcher/sr75.json": {
+    "best_known_for": "cc9ae4688c",
+    "description": "4c47a7fb6e",
+    "name": "02a603b99a",
+    "tagline": "f7301d7316"
   },
   "fleet/launcher/starship.json": {
     "best_known_for": "72bb7bf45e",

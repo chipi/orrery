@@ -31,6 +31,24 @@
       "justification": "A NASA line drawing (Portree, Mir Hardware Heritage) of Salyut 7 with Cosmos 1686 and a Soyuz T-15 ship, dated 31 May 1986. No free photograph of Soyuz T-15 or of its dockings was found on Wikimedia Commons or in the NASA archives searched; every gallery picture is a drawing. Added by the agent, not yet reviewed by the operator.",
       "reviewer": "agent (operator review pending)",
       "decided_at": "2026-11-27"
+    },
+    {
+      "scope": "/images/fleet-galleries/sr75/01",
+      "justification": "Artist's impression of HyImpulse's planned SL1 orbital rocket (Commons, CC BY-SA 4.0). No freely licensed photograph of SR75, the flown suborbital rocket, was found (the flight photos are HyImpulse's, under ESA's standard licence); the card says the picture is SL1. The operator approved the artist-impression waiver for SR75 on 2026-11-27 (decision 16).",
+      "reviewer": "chipi",
+      "decided_at": "2026-11-27"
+    },
+    {
+      "scope": "/images/fleet-galleries/iceye/01",
+      "justification": "Rendering of an ICEYE SAR satellite by Defensie Nederland (Commons, CC BY-SA 4.0). No freely licensed photograph of a flown ICEYE satellite was found. The operator approved the artist-impression waiver for ICEYE on 2026-11-27 (decision 16).",
+      "reviewer": "chipi",
+      "decided_at": "2026-11-27"
+    },
+    {
+      "scope": "/images/fleet-galleries/iceye/02",
+      "justification": "Second rendering of an ICEYE SAR satellite by Defensie Nederland (Commons, CC BY-SA 4.0), in the same gallery; the same waiver as slot 01 (operator, 2026-11-27, decision 16).",
+      "reviewer": "chipi",
+      "decided_at": "2026-11-27"
     }
   ],
   "not_concept": [

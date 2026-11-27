@@ -54,9 +54,15 @@ is not in them is an ESTIMATE and goes in `estimatedFields`.
   a mislabelled helicopter photo removed from the IM-1 story). Model credits regenerated.
 - **F11 committed:** Vega, Vega C, Miura 1, RFA One, Maia, Latitude (PLANNED for the unflown three; the
   schema has no development status). Science review running.
-- **Operator decision needed:** Isar Spectrum (no free photo, only logos), HyImpulse SR75 (only an SL1
-  artist impression) and ICEYE (only renders) need either an `artistic_impressions` waiver in
-  `static/data/license-waivers.json` (operator reviewer + date) or another hero rule. Held back.
+- **Waivers (operator 2026-11-27, decision 16: yes).** SR75 and ICEYE are in (2026-11-27): cards in
+  14 locales, science-reviewed (four should-fixes applied: ICEYE's 16 cm is the unlaunched Gen5, so
+  the card quotes 25 cm; SR75 flight 2 from SaxaVord slipped to spring 2027; 200 km is a service
+  altitude, not a payload rating; Koonibba's facilities are Southern Launch's), heroes through
+  `scripts/link-fixes/2026-11-28-f11-waiver-images.json` with `artistic_impressions` waivers.
+  Spectrum has no free artist impression either (only Isar logos; ESA and DLR images are Isar's,
+  not free): operator 2026-11-27 chose an Orrery render of a Spectrum model as its hero (in progress).
+- Fleet pages centre the hero and ignore `fleet-hero-overrides.json` positions (the cards use them):
+  SR75's page shows the middle of its tall SL1 render. Not changed; open for the operator.
 - **Not done:** /colophon entries and thumbnails for the Hakuto-R, Blue Ghost and Peregrine models
   (`scripts/build-original-work.mjs` + `capture-colophon-thumbs.ts` + 14-locale `original-work` text);
   frame audit of the new descents on a phone profile.

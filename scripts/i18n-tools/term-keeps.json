@@ -791,6 +791,10 @@
     "why": "burning propellant = combustion (تحرق)",
     "tr": "2112fc5608"
   },
+  "burn|ar|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "59c19a07d7"
+  },
   "burn|ar|fleet/launcher/starship.json :: description": {
     "why": "methane-burning = combustion",
     "tr": "9e530c7c89"
@@ -954,6 +958,10 @@
   "burn|de|fleet/launcher/new-glenn.json :: description": {
     "why": "hydrogen-burning = fuel type, combustion",
     "tr": "d8d8b7cf91"
+  },
+  "burn|de|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "ceb01a3447"
   },
   "burn|de|fleet/launcher/starship.json :: description": {
     "why": "methane-burning = fuel type, combustion",
@@ -1291,6 +1299,10 @@
     "why": "burning propellant = combustion",
     "tr": "5092ccf3b7"
   },
+  "burn|hi|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "ea6b90fde9"
+  },
   "burn|hi|fleet/launcher/starship.json :: description": {
     "why": "combustion sense (burning propellant / X-burning engine), not an engine firing",
     "tr": "a0156dc430"
@@ -1431,6 +1443,10 @@
     "why": "combustion: hydrogen-burning engines, rendered a idrogeno; not an engine firing",
     "tr": "5cbc090323"
   },
+  "burn|it|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "d4961bede3"
+  },
   "burn|it|fleet/launcher/starship.json :: description": {
     "why": "combustion: methane-burning Raptor, rendered alimentato a metano; not an engine firing",
     "tr": "7d4bb0c859"
@@ -1555,6 +1571,10 @@
     "why": "read 2026-11-26: \"burns MMH and MON-3\" is an engine consuming propellant, not a burn (an engine firing); the translation uses the verb for burning fuel",
     "tr": "9c290a0432"
   },
+  "burn|ja|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "ee261926c1"
+  },
   "burn|ja|fleet/launcher/starship.json :: description": {
     "why": "methane-burning = fuel: 燃料とする",
     "tr": "f08c5dcb12"
@@ -1622,6 +1642,10 @@
   "burn|ko|essays/reusable-launchers.json :: body.8.md": {
     "why": "burn here = combustion / consumption of propellant (or burned manuscript), not an engine firing",
     "tr": "060d222e7f"
+  },
+  "burn|ko|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "35b01fd350"
   },
   "burn|ko|fleet/launcher/titan-ii-glv.json :: dispatch": {
     "why": "combustion: 태워",
@@ -1883,6 +1907,10 @@
     "why": "burning propellant per second = combustion",
     "tr": "c69a276fda"
   },
+  "burn|ru|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "5abacbe5b1"
+  },
   "burn|ru|fleet/launcher/starship.json :: description": {
     "why": "methane-burning engine = combustion",
     "tr": "13ced310c1"
@@ -2051,6 +2079,10 @@
     "why": "сагоревали тона погонског горива = combustion",
     "tr": "b987ab13ab"
   },
+  "burn|sr-Cyrl|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "2029388565"
+  },
   "burn|sr-Cyrl|fleet/launcher/starship.json :: description": {
     "why": "methane-burning engine = combustion",
     "tr": "d0c745ac74"
@@ -2210,6 +2242,10 @@
   "burn|zh-CN|fleet/launcher/new-glenn.json :: description": {
     "why": "hydrogen-burning = combustion: 烧氢",
     "tr": "7f8da2299e"
+  },
+  "burn|zh-CN|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "5ef94ac5e8"
   },
   "burn|zh-CN|fleet/launcher/titan-ii-glv.json :: dispatch": {
     "why": "burned storable liquids = combustion: 燃烧",

@@ -32166,6 +32166,45 @@
       "rejected_by": null,
       "scored_at": "2026-11-27T10:33:44.652Z",
       "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/sr75/01.jpg": {
+      "score": 8,
+      "subject": "Artist's impression of HyImpulse's planned SL1 orbital rocket (no free photograph of SR75 exists; operator waiver 2026-11-27).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.07
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T22:52:21.872Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/iceye/01.jpg": {
+      "score": 8,
+      "subject": "Rendering of an ICEYE SAR satellite over the Earth (no free photograph of a flown ICEYE satellite exists; operator waiver 2026-11-27).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.35
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T22:48:16.472Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/iceye/02.jpg": {
+      "score": 8,
+      "subject": "Rendering of an ICEYE SAR satellite against the darkened Earth.",
+      "category": "render",
+      "focal_point": {
+        "x": 0.35,
+        "y": 0.65
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T22:48:16.475Z",
+      "scoring_cost_usd": 0
     }
   }
 }

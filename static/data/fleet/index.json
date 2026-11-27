@@ -588,6 +588,18 @@
     "tagline": "ESA's first planetary defence mission, surveying Didymos and the crater left by NASA's DART"
   },
   {
+    "id": "iceye",
+    "name": "ICEYE",
+    "category": "constellation",
+    "agency": "ICEYE",
+    "country": "Finland",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2018-01-12",
+    "tagline": "Finland's radar satellites: 84 launched since 2018, imaging through cloud and at night"
+  },
+  {
     "id": "latitude-zephyr",
     "name": "Latitude Zephyr",
     "category": "launcher",
@@ -2302,6 +2314,18 @@
     "status": "RETIRED",
     "first_flight": "2003-08-25",
     "tagline": "Infrared Great Observatory; 16 years of data"
+  },
+  {
+    "id": "sr75",
+    "name": "SR75",
+    "category": "launcher",
+    "agency": "HyImpulse",
+    "country": "Germany",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "FLOWN",
+    "first_flight": "2024-05-03",
+    "tagline": "HyImpulse's hybrid sounding rocket: first flight from South Australia in May 2024, the second due in 2027"
   },
   {
     "id": "sriharikota-slp",

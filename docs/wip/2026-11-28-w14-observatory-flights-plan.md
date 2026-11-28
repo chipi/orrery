@@ -116,7 +116,14 @@ Status:
   No free photo of the flight unit or the launch exists on Commons: the hero is the full-size
   mock-up at ESOC.
 
+- **Planck + Herschel: moved to a later release** (operator, 2026-11-28). Two craft on one
+  launch need the L2 view and the ascent to carry both, and both need new fleet cards and
+  models. W14 closes for 0.9.12 with Spektr-RG, Hitomi and XMM-Newton.
+
 ### For a later release (operator: keep on the to-do list)
+
+- Planck + Herschel (2009, Ariane 5 ECA, one launch to L2): two craft in the L2 view and on
+  the ascent; new cards and models.
 
 Fits a view /fly has, but needs a card and a model (and some a rocket profile):
 

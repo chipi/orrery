@@ -1,0 +1,48 @@
+{
+  "name": "Hitomi",
+  "vehicle": "H-IIA (F30)",
+  "payload": "Hitomi (ASTRO-H), 2,7 t: telescópios de raios X que alimentam um espectrômetro resfriado a 50 milésimos de grau acima do zero absoluto, com geradores de imagem de raios X duros em uma estrutura que se estendeu em órbita",
+  "delta_v": "~9,5 km/s (órbita terrestre baixa; estimativa)",
+  "type": "OBSERVATÓRIO DE RAIOS X · PERDIDO",
+  "first": "Nas palavras da NASA, mapeou pela primeira vez os ventos quentes de um aglomerado de galáxias, o de Perseu",
+  "description": "Hitomi (ASTRO-H), o observatório de raios X do Japão construído com a NASA e instituições no Canadá e na Europa, deixou Tanegashima em um H-IIA em 17 de fevereiro de 2016 às 08:45 UTC e se separou cerca de 14 minutos depois em uma órbita circular a cerca de 575 km de altitude, com cerca de 96 minutos por volta. Por volta de 22 de fevereiro seu espectrômetro de raios X chegou a 50 milésimos de grau acima do zero absoluto, e até 29 de fevereiro ele havia sido testado e a estrutura com os geradores de imagem de raios X duros havia sido estendida. Nas primeiras semanas observou o aglomerado de galáxias de Perseu e, nas palavras da NASA, mapeou pela primeira vez os ventos quentes de um aglomerado de galáxias: o movimento do gás em seu coração. No fim de 25 de março UTC, após uma virada planejada para um núcleo galáctico ativo, seu controle de atitude julgou erroneamente que ele estava girando; as rodas de reação destinadas a parar a rotação iniciaram uma rotação real, e propulsores disparados com ajustes de controle errados o fizeram girar mais rápido. Por volta das 01:37 UTC de 26 de março ele se partiu, com os dois painéis solares muito provavelmente arrancados de suas bases. Em 28 de abril a JAXA parou de tentar restaurá-lo.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANÇAMENTO",
+      "note": "H-IIA voo 30 de Tanegashima, 17 de fevereiro de 2016, 08:45 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0099,
+      "label": "HITOMI SE SEPARA",
+      "note": "Cerca de 14 min 15 s após a decolagem.",
+      "type": "nominal"
+    },
+    {
+      "met": 5,
+      "label": "ESPECTRÔMETRO FRIO",
+      "note": "Por volta de 22 de fevereiro: 50 milikelvins.",
+      "type": "nominal"
+    },
+    {
+      "met": 12,
+      "label": "FASE CRÍTICA CONCLUÍDA",
+      "note": "29 de fevereiro: resfriador ligado, SXS testado, estrutura estendida.",
+      "type": "nominal"
+    },
+    {
+      "met": 37.434,
+      "label": "ANOMALIA DE ATITUDE",
+      "note": "Por volta das 19:10 UTC de 25 de março; julgou erroneamente que estava girando.",
+      "type": "warning"
+    },
+    {
+      "met": 37.7028,
+      "label": "DESINTEGRAÇÃO",
+      "note": "Por volta das 01:37 UTC de 26 de março; os dois painéis solares muito provavelmente se soltaram.",
+      "type": "warning"
+    }
+  ],
+  "vehicle_stage": "segundo estágio do H-IIA"
+}

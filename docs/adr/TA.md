@@ -64,7 +64,7 @@ The production app ships a set of user-facing routes (the core experience below;
 | Corpus | Count |
 | --- | --- |
 | User-facing routes (top-level) | **28** |
-| Missions | **160** |
+| Missions | **162** |
 | Fleet entries | **319** |
 | Science sections | **178** |
 | Programs | **42** |

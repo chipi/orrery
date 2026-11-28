@@ -44,6 +44,11 @@ export interface EarthOrbitCoast {
    */
   satellite?: boolean;
   /**
+   * The satellite broke up in orbit (Hitomi, W14): the coast ends at the breakup, and the HUD counts
+   * down to it where a craft that comes home counts down to its deorbit burn.
+   */
+  breakup?: boolean;
+  /**
    * A cruise out to the Sun–Earth L2 point instead of a loop round the Earth (Roman, W14): the coast
    * act shows the Earth-centred transfer view (`L2TransferScene`), not the low orbit. The apogee
    * is then the Earth–L2 distance and `revolutions` 0; the HUD draws neither.
@@ -590,6 +595,23 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     revolutions: 4139,
     coastDurationS: 24267000, // 280.87 days
   },
+  hitomi: {
+    // H-IIA F30 from Tanegashima on 2016-02-17 at 17:45 JST (08:45 UTC), released about 14 min 15 s
+    // after liftoff (JAXA release). Circular, about 575 km, 31.0 deg, about 96 min (JAXA, Hitomi
+    // experience report, 24 May 2016, slide 9). The attitude anomaly began about 04:10 JST on 26
+    // March (slide 22); JAXA's final report of 8 June 2016 puts the objects' separation at about
+    // 10:37 JST (slide 30): 01:37 UTC on 26 March, where the coast ends. Revolutions: 37 d 16 h
+    // 52 min at the two-body period at 575 km, about 96.2 min.
+    missionId: 'hitomi',
+    capsuleId: 'satellite',
+    satellite: true,
+    breakup: true,
+    apogeeKm: 575,
+    perigeeKm: 575,
+    inclinationDeg: 31,
+    revolutions: 565,
+    coastDurationS: 3257520, // 37 d 16 h 52 min
+  },
   roman: {
     // Falcon Heavy from LC-39A on 2026-08-30 11:26 UTC, released at T+31:31 on a direct transfer to
     // Sun–Earth L2, about 1.5 million km out (NASA Roman launch page). Orbit insertion "approximately
@@ -682,6 +704,32 @@ const COASTS: Record<string, EarthOrbitCoast> = {
       burnsApprox: true,
       orbit: 'lissajous',
       orbitKm: { y: 340000, z: 180000 },
+    },
+  },
+  'spektr-rg': {
+    // Spektr-RG (W14): Proton-M / Blok DM-03 from Baikonur LC-81/24 on 13 July 2019 at 15:30:57
+    // Moscow time, 12:30:57 UTC; released at 17:30 Moscow time, about two hours after liftoff
+    // (RussianSpaceWeb; ILS). Two corrections, 22 July (13.59 m/s) and 6 August (3.49 m/s); a
+    // third, planned for about day 40, was "not needed"; in the nominal orbit near L2 on day 100
+    // (Predehl et al. 2021, A&A 656 A132, table 2), 21 October (RussianSpaceWeb). No insertion
+    // burn is published. The burns' times are not on an opened page, so both are whole days. The
+    // orbit's design limits reach about 920,000 km from L2 in the ecliptic and about 700,000 km
+    // north and 550,000 km south of it (same paper; its abstract gives about 750,000 by 400,000
+    // km): drawn with semi-axes of 920,000 km and 625,000 km (the mean), a schematic reading.
+    missionId: 'spektr-rg',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 1500000,
+    perigeeKm: 1500000,
+    inclinationDeg: 51.5, // Baikonur's usual inclination; the transfer's plane is not drawn
+    revolutions: 0,
+    coastDurationS: 8640000, // 100 days, to 21 October
+    l2: {
+      distanceKm: 1500000,
+      launchUtc: '2019-07-13T12:30:57Z',
+      burnsDays: [9, 24],
+      burnsApprox: true,
+      orbitKm: { y: 920000, z: 625000 },
     },
   },
 };

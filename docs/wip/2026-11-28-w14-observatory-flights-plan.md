@@ -99,6 +99,16 @@ operator agreed to close W14 with the four that fit a view /fly already has:
 | XMM-Newton | 1999, Kourou | `ariane-5` (flew Ariane 5G) | coast on its 48 h ellipse | have both |
 | Planck + Herschel | 2009, Kourou, one launch | `ariane-5` | L2, two craft | new cards and models |
 
+Status:
+
+- **Spektr-RG: done.** It flies the `proton-k` profile (`LAUNCHER_ID_CANON` maps proton-m to it),
+  with its 16,072 kg payload and a 6,590 s separation delay. The hero is the 2011 Paris Air Show
+  photo of the model; the DLR render is slot 03.
+- **Hitomi: done.** It flies the `h-iia` profile with its 2.7 t payload and a 117 s separation
+  delay. The coast ends at the breakup JAXA estimated in its final report (8 June 2016, slide
+  30): about 01:37 UTC on 26 March 2016, 565 revolutions. A new registry flag, `breakup`, swaps
+  the coast HUD's deorbit row for a "BREAKUP IN" countdown (`hud_breakup_in`, 14 locales).
+
 ### For a later release (operator: keep on the to-do list)
 
 Fits a view /fly has, but needs a card and a model (and some a rocket profile):

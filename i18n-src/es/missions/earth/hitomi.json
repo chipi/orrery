@@ -1,0 +1,48 @@
+{
+  "name": "Hitomi",
+  "vehicle": "H-IIA (F30)",
+  "payload": "Hitomi (ASTRO-H), 2,7 t: telescopios de rayos X que alimentan un espectrómetro enfriado a 50 milésimas de grado por encima del cero absoluto, con generadores de imágenes de rayos X duros en un banco que se extendió en órbita",
+  "delta_v": "~9,5 km/s (órbita terrestre baja; estimación)",
+  "type": "OBSERVATORIO DE RAYOS X · PERDIDO",
+  "first": "En palabras de la NASA, cartografió por primera vez los vientos calientes de un cúmulo de galaxias, el de Perseo",
+  "description": "Hitomi (ASTRO-H), el observatorio de rayos X de Japón construido con la NASA y instituciones de Canadá y Europa, partió de Tanegashima en un H-IIA el 17 de febrero de 2016 a las 08:45 UTC y se separó unos 14 minutos después en una órbita circular a unos 575 km de altura, con unos 96 minutos por vuelta. Hacia el 22 de febrero su espectrómetro de rayos X alcanzó 50 milésimas de grado por encima del cero absoluto, y para el 29 de febrero se había probado y se había extendido el banco que lleva los generadores de imágenes de rayos X duros. En sus primeras semanas observó el cúmulo de galaxias de Perseo y, en palabras de la NASA, cartografió por primera vez los vientos calientes de un cúmulo de galaxias: el movimiento del gas en su corazón. A última hora del 25 de marzo UTC, tras un giro programado hacia un núcleo galáctico activo, su control de actitud juzgó erróneamente que estaba girando; las ruedas de reacción destinadas a detener la rotación iniciaron una real, y los propulsores, disparados con ajustes de control equivocados, lo hicieron girar más rápido. Hacia las 01:37 UTC del 26 de marzo se rompió en pedazos, con ambos paneles solares muy probablemente arrancados de sus bases. El 28 de abril la JAXA dejó de intentar recuperarlo.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DESPEGUE",
+      "note": "H-IIA vuelo 30 desde Tanegashima, 17 de febrero de 2016, 08:45 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0099,
+      "label": "HITOMI SE SEPARA",
+      "note": "Unos 14 min 15 s después del despegue.",
+      "type": "nominal"
+    },
+    {
+      "met": 5,
+      "label": "ESPECTRÓMETRO FRÍO",
+      "note": "Hacia el 22 de febrero: 50 milikelvin.",
+      "type": "nominal"
+    },
+    {
+      "met": 12,
+      "label": "FASE CRÍTICA COMPLETADA",
+      "note": "29 de febrero: refrigerador encendido, SXS probado, banco extendido.",
+      "type": "nominal"
+    },
+    {
+      "met": 37.434,
+      "label": "ANOMALÍA DE ACTITUD",
+      "note": "Hacia las 19:10 UTC del 25 de marzo; juzgó erróneamente que estaba girando.",
+      "type": "warning"
+    },
+    {
+      "met": 37.7028,
+      "label": "DESINTEGRACIÓN",
+      "note": "Hacia las 01:37 UTC del 26 de marzo; ambos paneles solares se desprendieron muy probablemente.",
+      "type": "warning"
+    }
+  ],
+  "vehicle_stage": "segunda etapa del H-IIA"
+}

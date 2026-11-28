@@ -3422,6 +3422,7 @@
   "hud_suborbital": "СУБОРБИТАЛЬНЫЙ",
   "hud_rev": "ВИТОК",
   "hud_deorbit_in": "СХОД С ОРБИТЫ ЧЕРЕЗ",
+  "hud_breakup_in": "РАЗРУШЕНИЕ ЧЕРЕЗ",
   "hud_apogee": "АПОГЕЙ",
   "hud_splashdown_in": "ПРИВОДНЕНИЕ ЧЕРЕЗ",
   "coast_skip": "ПЕРЕЙТИ К СХОДУ С ОРБИТЫ →",

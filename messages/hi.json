@@ -3418,6 +3418,7 @@
   "hud_suborbital": "उप-कक्षीय",
   "hud_rev": "परिक्रमा",
   "hud_deorbit_in": "कक्षा छोड़ने में",
+  "hud_breakup_in": "विघटन में",
   "hud_apogee": "भू-दूरस्थ बिंदु",
   "hud_splashdown_in": "जल-अवतरण में",
   "coast_skip": "कक्षा छोड़ने तक जाएँ →",

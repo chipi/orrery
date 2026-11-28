@@ -1,0 +1,54 @@
+{
+  "name": "Spektr-RG",
+  "vehicle": "Proton-M / Blok DM-03",
+  "payload": "Spektr-RG, unos 2712 kg: el bus Navigator con dos telescopios de rayos X, el eROSITA de Alemania y el ART-XC de Rusia",
+  "delta_v": "~12,5 km/s (hacia una transferencia al punto L2 Sol-Tierra; estimación)",
+  "type": "SONDEO DEL CIELO EN RAYOS X · ACTIVO",
+  "first": "En palabras del MPE, el mayor catálogo de rayos X jamás publicado: unas 900 000 fuentes de la mitad del cielo en el primer sondeo de eROSITA",
+  "description": "Spektr-RG, el observatorio de rayos X de Rusia construido con Alemania, partió de Baikonur en un Proton-M el 13 de julio de 2019 a las 12:30:57 UTC. La etapa superior Blok DM-03 del cohete se encendió dos veces, un cuarto de hora después del despegue y de nuevo una hora y media más tarde, y liberó el observatorio unas dos horas después del lanzamiento rumbo al punto L2 Sol-Tierra, a unos 1,5 millones de km más allá de la Tierra, en el lado opuesto al Sol. Llevaba dos telescopios de rayos X, el eROSITA de Alemania y el ART-XC de Rusia. Siguieron dos pequeñas correcciones de rumbo, de 13,59 m/s el 22 de julio y de 3,49 m/s el 6 de agosto; una tercera, prevista hacia el día 40, no hizo falta. El 21 de octubre, día 100, el control en tierra informó de que Spektr-RG estaba en su gran órbita de halo alrededor de L2. Del primer sondeo de todo el cielo de eROSITA, realizado entre diciembre de 2019 y junio de 2020, el equipo alemán publicó lo que el MPE llama el mayor catálogo de rayos X jamás creado: unas 900 000 fuentes en su mitad del cielo. El 26 de febrero de 2022, tras la invasión de Ucrania por parte de Rusia y una recomendación de congelar la cooperación con Rusia, eROSITA fue puesto en modo seguro; ART-XC siguió trabajando.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DESPEGUE",
+      "note": "Proton-M / Blok DM-03 desde el sitio 81, Baikonur, 13 de julio de 2019, 12:30:57 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01093,
+      "label": "ETAPA SUPERIOR, PRIMER ENCENDIDO",
+      "note": "3 min 11 s a partir de los 15 min 44 s después del despegue.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.06736,
+      "label": "ETAPA SUPERIOR, SEGUNDO ENCENDIDO",
+      "note": "9 min 27 s a partir de 1 h 37 min después del despegue, rumbo a L2.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0827,
+      "label": "SPEKTR-RG SE SEPARA",
+      "note": "A las 14:30 UTC, unas dos horas después del despegue.",
+      "type": "nominal"
+    },
+    {
+      "met": 9,
+      "label": "CORRECCIÓN DE RUMBO 1",
+      "note": "22 de julio: 13,59 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 24,
+      "label": "CORRECCIÓN DE RUMBO 2",
+      "note": "6 de agosto: 3,49 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 100,
+      "label": "EN ÓRBITA ALREDEDOR DE L2",
+      "note": "21 de octubre, día 100; la corrección prevista hacia el día 40 no hizo falta.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "etapa superior Blok DM-03"
+}

@@ -3418,6 +3418,7 @@
   "hud_suborbital": "SUBORBITAAL",
   "hud_rev": "OMLOOP",
   "hud_deorbit_in": "DEORBIT OVER",
+  "hud_breakup_in": "UITEENVALLEN OVER",
   "hud_apogee": "APOGEUM",
   "hud_splashdown_in": "LANDING IN ZEE OVER",
   "coast_skip": "NAAR DE DEORBIT →",

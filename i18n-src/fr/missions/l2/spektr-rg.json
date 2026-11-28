@@ -1,0 +1,54 @@
+{
+  "name": "Spektr-RG",
+  "vehicle": "Proton-M / Blok DM-03",
+  "payload": "Spektr-RG, environ 2 712 kg : la plateforme Navigator portant deux télescopes à rayons X, l'eROSITA allemand et l'ART-XC russe",
+  "delta_v": "~12,5 km/s (vers un transfert vers le point L2 Soleil-Terre ; estimation)",
+  "type": "RELEVÉ DU CIEL EN RAYONS X · ACTIF",
+  "first": "Selon le MPE, le plus grand catalogue de sources X jamais publié : environ 900 000 sources sur la moitié du ciel lors du premier relevé d'eROSITA",
+  "description": "Spektr-RG, l'observatoire de rayons X russe construit avec l'Allemagne, a quitté Baïkonour sur une Proton-M le 13 juillet 2019 à 12:30:57 UTC. L'étage supérieur Blok DM-03 de la fusée s'est allumé deux fois, un quart d'heure après le décollage puis une heure et demie plus tard, et a libéré l'observatoire environ deux heures après le lancement en route vers le point L2 Soleil-Terre, à environ 1,5 million de km au-delà de la Terre, du côté opposé au Soleil. Il emportait deux télescopes à rayons X, l'eROSITA allemand et l'ART-XC russe. Deux petites corrections de trajectoire ont suivi, 13,59 m/s le 22 juillet et 3,49 m/s le 6 août ; une troisième, prévue vers le jour 40, n'était pas nécessaire. Le 21 octobre, jour 100, le contrôle au sol a signalé Spektr-RG sur sa grande orbite de halo autour de L2. À partir du premier relevé de tout le ciel d'eROSITA, réalisé entre décembre 2019 et juin 2020, l'équipe allemande a publié ce que le MPE appelle le plus grand catalogue de rayons X jamais réalisé : environ 900 000 sources dans sa moitié du ciel. Le 26 février 2022, après l'invasion de l'Ukraine par la Russie et une recommandation de geler la coopération avec la Russie, eROSITA a été mis en mode sécurisé ; ART-XC a continué de fonctionner.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DÉCOLLAGE",
+      "note": "Proton-M / Blok DM-03 depuis le site 81, Baïkonour, 13 juillet 2019, 12:30:57 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01093,
+      "label": "ÉTAGE SUPÉRIEUR, PREMIER ALLUMAGE",
+      "note": "3 min 11 s à partir de 15 min 44 s après le décollage.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.06736,
+      "label": "ÉTAGE SUPÉRIEUR, SECOND ALLUMAGE",
+      "note": "9 min 27 s à partir de 1 h 37 min après le décollage, vers L2.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0827,
+      "label": "SPEKTR-RG SE SÉPARE",
+      "note": "À 14 h 30 UTC, environ deux heures après le décollage.",
+      "type": "nominal"
+    },
+    {
+      "met": 9,
+      "label": "CORRECTION DE TRAJECTOIRE 1",
+      "note": "22 juillet : 13,59 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 24,
+      "label": "CORRECTION DE TRAJECTOIRE 2",
+      "note": "6 août : 3,49 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 100,
+      "label": "EN ORBITE AUTOUR DE L2",
+      "note": "21 octobre, jour 100 ; la correction prévue vers le jour 40 n'était pas nécessaire.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "étage supérieur Blok DM-03"
+}

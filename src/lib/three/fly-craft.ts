@@ -54,6 +54,8 @@ const FLY_CRAFT: Record<string, readonly [string, string]> = {
   jwst: ['observatories', 'jwst'],
   euclid: ['observatories', 'euclid'],
   gaia: ['observatories', 'gaia'],
+  'spektr-rg': ['observatories', 'spektr-rg'],
+  hitomi: ['observatories', 'hitomi'],
   'parker-solar-probe': ['inner-solar', 'parker-solar-probe'],
   'solar-orbiter': ['inner-solar', 'solar-orbiter'],
   // The Roadster on its adapter; the second stage it stayed on is not drawn.

@@ -19,6 +19,11 @@
     "en": "9fe391e853",
     "tr": "03bf08fa7c"
   },
+  "ar|missions/l2/spektr-rg.json|events.2.note": {
+    "why": "Arabic writes \"1 h 37 min\" as the noun ساعة (an hour) with no digit: \"ساعة و37 دقيقة\"; the 1 is carried by the word, as in the reviewed Roman and Gaia overlays",
+    "en": "dc08dc3953",
+    "tr": "a0d241e90a"
+  },
   "ar|missions/mars/escapade.json|description": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "061c8546bb",

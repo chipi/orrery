@@ -3422,6 +3422,7 @@
   "hud_suborbital": "СУБОРБИТАЛНИ",
   "hud_rev": "КРУГ",
   "hud_deorbit_in": "СИЛАЗАК СА ОРБИТЕ ЗА",
+  "hud_breakup_in": "РАСПАД ЗА",
   "hud_apogee": "АПОГЕЈ",
   "hud_splashdown_in": "СЛЕТАЊЕ У ВОДУ ЗА",
   "coast_skip": "ПРЕСКОЧИ НА СИЛАЗАК СА ОРБИТЕ →",

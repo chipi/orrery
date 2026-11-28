@@ -1,0 +1,125 @@
+{
+  "id": "hitomi",
+  "agency": "JAXA",
+  "agency_full": "Japan Aerospace Exploration Agency (ISAS), with NASA and institutions in Canada and Europe",
+  "sector": "gov",
+  "dest": "EARTH",
+  "color": "#003087",
+  "year": 2016,
+  "status": "FLOWN",
+  "departure_date": "2016-02-17",
+  "arrival_date": "2016-03-26",
+  "transit_days": 38,
+  "round_trip": false,
+  "vehicle": "H-IIA (F30)",
+  "payload": "Hitomi (ASTRO-H), 2.7 t: X-ray telescopes feeding a spectrometer cooled to 50 thousandths of a degree above absolute zero, with hard X-ray imagers on a bench that extended in orbit",
+  "delta_v": "~9.5 km/s (low Earth orbit; estimate)",
+  "data_quality": "good",
+  "credit": "Sources: JAXA, launch release of 17 February 2016 (H-IIA flight 30 from Tanegashima at 17:45 JST; separation about 14 min 15 s after liftoff); JAXA, Hitomi experience report, 24 May 2016 (slide 9: circular, about 575 km, 31.0 deg, about 96 min, 2.7 t; slide 22: an attitude manoeuvre 03:01 to 03:22 JST on 26 March, the anomaly from about 04:10 JST; slide 24: 11 objects tracked by JSpOC); JAXA, Hitomi experience report, 8 June 2016 (slide 29: the presumed mechanism, the attitude wrongly determined as rotating, the reaction wheel starting a real rotation, magnetic unloading failing, the thrusters in safe hold commanded with inappropriate control parameters and accelerating the rotation, the solar array paddles most likely broken off at their bases; slide 30: objects separation about 10:37 JST, JAXA's estimate); JAXA, release of 29 February 2016 (the SXS at 50 millikelvin around 22 February; the cooler on, the SXS tested and the extensible optical bench extended, the critical phase complete); JAXA, release of 28 April 2016 (\"both solar array paddles had broken off at their bases\"; JAXA ceases the efforts to restore it); NASA, Hitomi mission charts hot winds of a galaxy cluster for the first time (Hitomi Collaboration, Nature, 2016: the Perseus cluster). Estimate: the delta-v. Not published on a page read: the H-IIA's flight sequence and configuration and the liftoff's seconds; the rocket on /fly is the H-IIA 202 profile. Revolutions: 37 days 16 h 52 min at the two-body period of about 96.2 min for 575 km. Hardware photo CC BY 4.0 (JAXA/ISAS); the illustration public domain (NASA, science.nasa.gov/resource/hitomi); the Perseus map public domain (NASA Goddard; NASA/CXC/SAO/E. Bulbul et al.).",
+  "links": [
+    {
+      "l": "Hitomi (satellite) — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Hitomi_(satellite)",
+      "t": "intro"
+    },
+    {
+      "l": "X-ray Astronomy Satellite Hitomi (ASTRO-H) — JAXA",
+      "u": "https://global.jaxa.jp/projects/sas/astro_h/",
+      "t": "core"
+    },
+    {
+      "l": "Hitomi — NASA HEASARC",
+      "u": "https://heasarc.gsfc.nasa.gov/docs/hitomi/hitomi.html",
+      "t": "core"
+    },
+    {
+      "l": "Launch result of ASTRO-H on H-IIA F30 — JAXA",
+      "u": "https://global.jaxa.jp/press/2016/02/20160217_h2af30.html",
+      "t": "deep"
+    },
+    {
+      "l": "Hitomi critical operation phase completed — JAXA",
+      "u": "https://global.jaxa.jp/press/2016/02/20160229_hitomi.html",
+      "t": "deep"
+    },
+    {
+      "l": "Hitomi experience report: investigation of anomalies — JAXA",
+      "u": "https://global.jaxa.jp/projects/sat/astro_h/files/topics_20160524.pdf",
+      "t": "deep"
+    },
+    {
+      "l": "Hitomi experience report: investigation of anomalies, 8 June 2016 — JAXA",
+      "u": "https://global.jaxa.jp/projects/sat/astro_h/files/topics_20160608.pdf",
+      "t": "deep"
+    },
+    {
+      "l": "Operation plan of Hitomi — JAXA",
+      "u": "https://global.jaxa.jp/press/2016/04/20160428_hitomi.html",
+      "t": "deep"
+    },
+    {
+      "l": "Hitomi mission charts hot winds of a galaxy cluster for the first time — NASA",
+      "u": "https://www.nasa.gov/universe/hitomi-mission-charts-hot-winds-of-a-galaxy-cluster-for-the-first-time/",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "h-iia",
+      "role": "launcher"
+    },
+    {
+      "id": "hitomi",
+      "role": "spacecraft"
+    },
+    {
+      "id": "tanegashima-yoshinobu",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "H-IIA second stage",
+      "source": "JAXA: liftoff 17:45 JST (08:45 UTC) from Tanegashima on H-IIA flight 30; separation about 14 min 15 s after liftoff. The flight sequence is not on a page read."
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch from Tanegashima",
+        "description": "17 February 2016 at 17:45 JST (08:45 UTC), H-IIA flight 30."
+      },
+      {
+        "met_days": 0.0099,
+        "type": "separation",
+        "label": "Hitomi separates",
+        "description": "About 14 min 15 s after liftoff, into a circular orbit about 575 km up."
+      },
+      {
+        "met_days": 5,
+        "type": "phasing",
+        "label": "Spectrometer cold",
+        "description": "Around 22 February the SXS reached 50 millikelvin, 50 thousandths of a degree above absolute zero."
+      },
+      {
+        "met_days": 12,
+        "type": "phasing",
+        "label": "Critical phase complete",
+        "description": "By 29 February the cooler was on, the SXS tested and the extensible optical bench extended."
+      },
+      {
+        "met_days": 37.434,
+        "type": "anomaly",
+        "label": "Attitude anomaly",
+        "description": "From about 04:10 JST on 26 March (19:10 UTC on 25 March), after a planned turn: the attitude control wrongly judged the craft to be rotating, and the reaction wheels meant to stop it set it spinning."
+      },
+      {
+        "met_days": 37.7028,
+        "type": "anomaly",
+        "label": "Breakup",
+        "description": "Estimated by JAXA at about 10:37 JST (01:37 UTC) on 26 March: thrusters fired with the wrong settings had spun it faster, and both solar arrays most likely broke off at their bases."
+      }
+    ]
+  }
+}

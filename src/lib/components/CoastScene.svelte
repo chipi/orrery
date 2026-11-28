@@ -335,8 +335,15 @@
               >{m.mp_flight_unit_km({ value: `${coast.perigeeKm}×${coast.apogeeKm}` })} · {coast.inclinationDeg}°</span
             >
           </div>
-          <!-- A satellite left in orbit (SPHEREx) never deorbits: no countdown. -->
-          {#if !coast.satellite}
+          <!-- A satellite left in orbit (SPHEREx) never deorbits: no countdown; one that broke up
+               (Hitomi) counts down to the breakup. -->
+          {#if coast.breakup}
+            <div class="ro">
+              <span class="k">{m.hud_breakup_in()}</span><span class="v"
+                >{fmtDays(deorbitInS / 86400)}</span
+              >
+            </div>
+          {:else if !coast.satellite}
             <div class="ro">
               <span class="k"
                 >{m.hud_deorbit_in()}<ScienceChip

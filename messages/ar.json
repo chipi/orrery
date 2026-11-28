@@ -3422,6 +3422,7 @@
   "hud_suborbital": "دون مداري",
   "hud_rev": "دورة",
   "hud_deorbit_in": "الخروج من المدار خلال",
+  "hud_breakup_in": "التفكك خلال",
   "hud_apogee": "الأوج",
   "hud_splashdown_in": "الهبوط في الماء خلال",
   "coast_skip": "انتقل إلى الخروج من المدار ←",

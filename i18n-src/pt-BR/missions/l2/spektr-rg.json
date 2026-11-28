@@ -1,0 +1,54 @@
+{
+  "name": "Spektr-RG",
+  "vehicle": "Proton-M / Blok DM-03",
+  "payload": "Spektr-RG, cerca de 2.712 kg: a plataforma Navigator com dois telescópios de raios X, o eROSITA da Alemanha e o ART-XC da Rússia",
+  "delta_v": "~12,5 km/s (para uma transferência rumo ao ponto L2 Sol-Terra; estimativa)",
+  "type": "LEVANTAMENTO DO CÉU EM RAIOS X · ATIVO",
+  "first": "Nas palavras do MPE, o maior catálogo de raios X já publicado: cerca de 900.000 fontes de metade do céu no primeiro levantamento do eROSITA",
+  "description": "Spektr-RG, o observatório de raios X da Rússia construído com a Alemanha, deixou Baikonur em um Proton-M em 13 de julho de 2019 às 12:30:57 UTC. O estágio superior Blok DM-03 do foguete queimou duas vezes, um quarto de hora após a decolagem e de novo uma hora e meia depois, e soltou o observatório cerca de duas horas após o lançamento, a caminho do ponto L2 Sol-Terra, a cerca de 1,5 milhão de km além da Terra, no lado oposto ao Sol. Levava dois telescópios de raios X, o eROSITA da Alemanha e o ART-XC da Rússia. Seguiram-se duas pequenas correções de curso, de 13,59 m/s em 22 de julho e de 3,49 m/s em 6 de agosto; uma terceira, planejada para cerca do dia 40, não foi necessária. Em 21 de outubro, dia 100, o controle em solo informou que o Spektr-RG estava em sua grande órbita de halo ao redor de L2. Do primeiro levantamento de todo o céu do eROSITA, feito entre dezembro de 2019 e junho de 2020, a equipe alemã publicou o que o MPE chama de o maior catálogo de raios X já feito: cerca de 900.000 fontes em sua metade do céu. Em 26 de fevereiro de 2022, após a invasão da Ucrânia pela Rússia e uma recomendação de congelar a cooperação com a Rússia, o eROSITA foi colocado em modo de segurança; o ART-XC continuou trabalhando.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANÇAMENTO",
+      "note": "Proton-M / Blok DM-03 do sítio 81, Baikonur, 13 de julho de 2019, 12:30:57 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01093,
+      "label": "ESTÁGIO SUPERIOR, PRIMEIRA QUEIMA",
+      "note": "3 min 11 s a partir de 15 min 44 s após a decolagem.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.06736,
+      "label": "ESTÁGIO SUPERIOR, SEGUNDA QUEIMA",
+      "note": "9 min 27 s a partir de 1 h 37 min após a decolagem, rumo a L2.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0827,
+      "label": "SPEKTR-RG SE SEPARA",
+      "note": "Às 14:30 UTC, cerca de duas horas após a decolagem.",
+      "type": "nominal"
+    },
+    {
+      "met": 9,
+      "label": "CORREÇÃO DE CURSO 1",
+      "note": "22 de julho: 13,59 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 24,
+      "label": "CORREÇÃO DE CURSO 2",
+      "note": "6 de agosto: 3,49 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 100,
+      "label": "EM ÓRBITA AO REDOR DE L2",
+      "note": "21 de outubro, dia 100; a correção planejada para cerca do dia 40 não foi necessária.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "estágio superior Blok DM-03"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Spektr-RG",
+  "vehicle": "Proton-M / Blok DM-03",
+  "payload": "Spektr-RG, etwa 2.712 kg: der Navigator-Bus mit zwei Röntgenteleskopen, Deutschlands eROSITA und Russlands ART-XC",
+  "delta_v": "~12,5 km/s (zu einem Transfer in Richtung Sonne–Erde-L2; Schätzung)",
+  "type": "RÖNTGEN-HIMMELSDURCHMUSTERUNG · AKTIV",
+  "first": "Nach Angaben des MPE der größte je veröffentlichte Röntgenkatalog: etwa 900.000 Quellen aus der Hälfte des Himmels in der ersten Durchmusterung von eROSITA",
+  "description": "Spektr-RG, Russlands in Zusammenarbeit mit Deutschland gebautes Röntgenobservatorium, verließ Baikonur am 13. Juli 2019 um 12:30:57 UTC auf einer Proton-M. Die Oberstufe Blok DM-03 der Rakete zündete zweimal, eine Viertelstunde nach dem Start und noch einmal anderthalb Stunden später, und setzte das Observatorium etwa zwei Stunden nach dem Start auf dem Weg zum Punkt L2 des Systems Sonne–Erde aus, etwa 1,5 Millionen km hinter der Erde auf der sonnenabgewandten Seite. Es trug zwei Röntgenteleskope, Deutschlands eROSITA und Russlands ART-XC. Zwei kleine Kurskorrekturen folgten, 13,59 m/s am 22. Juli und 3,49 m/s am 6. August; eine dritte, für etwa Tag 40 geplant, war nicht nötig. Am 21. Oktober, Tag 100, meldete die Bodenkontrolle Spektr-RG in seinem großen Halo-Orbit um L2. Aus der ersten Himmelsdurchmusterung von eROSITA zwischen Dezember 2019 und Juni 2020 veröffentlichte das deutsche Team den laut MPE größten Röntgenkatalog überhaupt: etwa 900.000 Quellen in seiner Himmelshälfte. Am 26. Februar 2022, nach Russlands Einmarsch in die Ukraine und einer Empfehlung, die Zusammenarbeit mit Russland einzufrieren, wurde eROSITA in den Safe Mode versetzt; ART-XC arbeitete weiter.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Proton-M / Blok DM-03 von Startplatz 81, Baikonur, 13. Juli 2019, 12:30:57 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01093,
+      "label": "OBERSTUFE, ERSTE ZÜNDUNG",
+      "note": "3 min 11 s ab 15 min 44 s nach dem Start.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.06736,
+      "label": "OBERSTUFE, ZWEITE ZÜNDUNG",
+      "note": "9 min 27 s ab 1 h 37 min nach dem Start, in Richtung L2.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0827,
+      "label": "SPEKTR-RG TRENNT SICH",
+      "note": "Um 14:30 UTC, etwa zwei Stunden nach dem Start.",
+      "type": "nominal"
+    },
+    {
+      "met": 9,
+      "label": "KURSKORREKTUR 1",
+      "note": "22. Juli: 13,59 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 24,
+      "label": "KURSKORREKTUR 2",
+      "note": "6. August: 3,49 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 100,
+      "label": "IM ORBIT UM L2",
+      "note": "21. Oktober, Tag 100; die für etwa Tag 40 geplante Korrektur war nicht nötig.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Oberstufe Blok DM-03"
+}

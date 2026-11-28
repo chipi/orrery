@@ -125634,6 +125634,246 @@
       "pageid": null,
       "nasa_id": "NHQ202112250011",
       "fetched_at": "2026-11-28T09:53:47.486Z"
+    },
+    {
+      "id": "19e008d25b8ddd29",
+      "path": "/images/missions/spektr-rg/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Spektr-RG russian X-ray space telescope P1110968.jpg",
+      "author": "Pline",
+      "agency": "Roscosmos",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Spektr-RG_russian_X-ray_space_telescope_P1110968.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Spektr-RG_russian_X-ray_space_telescope_P1110968.jpg",
+      "license_short": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 17986093,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T15:46:03.357Z"
+    },
+    {
+      "id": "9934d279e4f5bb9a",
+      "path": "/images/missions/spektr-rg/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Spektr-RG russian X-ray space telescope P1110968.jpg",
+      "author": "Pline",
+      "agency": "Roscosmos",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Spektr-RG_russian_X-ray_space_telescope_P1110968.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Spektr-RG_russian_X-ray_space_telescope_P1110968.jpg",
+      "license_short": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 17986093,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T15:46:03.357Z"
+    },
+    {
+      "id": "7dec65f3ad3e96c8",
+      "path": "/images/missions/spektr-rg/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:All-sky survey with the ART-XC telescope (Dec 2019 - Dec 2020).png",
+      "author": "IKI RAN",
+      "agency": "IKI",
+      "source_url": "https://commons.wikimedia.org/wiki/File:All-sky_survey_with_the_ART-XC_telescope_(Dec_2019_-_Dec_2020).png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/All-sky_survey_with_the_ART-XC_telescope_%28Dec_2019_-_Dec_2020%29.png",
+      "license_short": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 114307801,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T15:46:04.467Z"
+    },
+    {
+      "id": "f88b0807e0b7fd32",
+      "path": "/images/missions/spektr-rg/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:All-sky survey with the ART-XC telescope (Dec 2019 - Dec 2020).png",
+      "author": "IKI RAN",
+      "agency": "IKI",
+      "source_url": "https://commons.wikimedia.org/wiki/File:All-sky_survey_with_the_ART-XC_telescope_(Dec_2019_-_Dec_2020).png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/All-sky_survey_with_the_ART-XC_telescope_%28Dec_2019_-_Dec_2020%29.png",
+      "license_short": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 114307801,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T15:46:04.467Z"
+    },
+    {
+      "id": "336f763f06ea5021",
+      "path": "/images/missions/spektr-rg/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Spektr-RG payloads.png (artist's concept)",
+      "author": "DLR German Aerospace Center",
+      "agency": "DLR",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Spektr-RG_payloads.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Spektr-RG_payloads.png",
+      "license_short": "CC-BY-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "license_rationale": "Creative Commons Attribution 2.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 87145461,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T15:46:05.576Z"
+    },
+    {
+      "id": "5f67de1b16108eb6",
+      "path": "/images/missions/spektr-rg/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Spektr-RG payloads.png (artist's concept)",
+      "author": "DLR German Aerospace Center",
+      "agency": "DLR",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Spektr-RG_payloads.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Spektr-RG_payloads.png",
+      "license_short": "CC-BY-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "license_rationale": "Creative Commons Attribution 2.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 87145461,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T15:46:05.576Z"
+    },
+    {
+      "id": "6c2e49ad70849233",
+      "path": "/images/missions/hitomi/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:ASTRO-H 'HITOMI'.jpg",
+      "author": "JAXA/ISAS",
+      "agency": "JAXA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ASTRO-H_%27HITOMI%27.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/ASTRO-H_%27HITOMI%27.jpg",
+      "license_short": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "license_rationale": "Creative Commons Attribution 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 155688621,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T15:50:48.341Z"
+    },
+    {
+      "id": "b4537d6acc10a14f",
+      "path": "/images/missions/hitomi/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:ASTRO-H 'HITOMI'.jpg",
+      "author": "JAXA/ISAS",
+      "agency": "JAXA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ASTRO-H_%27HITOMI%27.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/ASTRO-H_%27HITOMI%27.jpg",
+      "license_short": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "license_rationale": "Creative Commons Attribution 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 155688621,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T15:50:48.342Z"
+    },
+    {
+      "id": "a8809005901c943a",
+      "path": "/images/missions/hitomi/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Hitomi.png (artist's concept)",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hitomi.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Hitomi.png",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 137242960,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T15:50:49.451Z"
+    },
+    {
+      "id": "4d3c56d819f07b67",
+      "path": "/images/missions/hitomi/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Hitomi.png (artist's concept)",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hitomi.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Hitomi.png",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 137242960,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T15:50:49.451Z"
+    },
+    {
+      "id": "4fe90e25499c0d23",
+      "path": "/images/missions/hitomi/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:PerA Chandra+SXS.jpg",
+      "author": "NASA Goddard and NASA/CXC/SAO/E. Bulbul, et al.",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:PerA_Chandra%2BSXS.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/PerA_Chandra%2BSXS.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 137242961,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T15:50:50.559Z"
+    },
+    {
+      "id": "2a69fe1c3fa6c096",
+      "path": "/images/missions/hitomi/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:PerA Chandra+SXS.jpg",
+      "author": "NASA Goddard and NASA/CXC/SAO/E. Bulbul, et al.",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:PerA_Chandra%2BSXS.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/PerA_Chandra%2BSXS.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 137242961,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T15:50:50.559Z"
     }
   ]
 }

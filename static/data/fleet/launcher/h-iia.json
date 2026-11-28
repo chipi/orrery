@@ -32,7 +32,8 @@
     "akatsuki",
     "hayabusa2",
     "hope-probe",
-    "slim"
+    "slim",
+    "hitomi"
   ],
   "specs": {
     "height_m": 53,

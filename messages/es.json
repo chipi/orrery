@@ -3418,6 +3418,7 @@
   "hud_suborbital": "SUBORBITAL",
   "hud_rev": "VUELTA",
   "hud_deorbit_in": "SALIDA DE ÓRBITA EN",
+  "hud_breakup_in": "DESINTEGRACIÓN EN",
   "hud_apogee": "APOGEO",
   "hud_splashdown_in": "AMERIZAJE EN",
   "coast_skip": "SALTAR A LA SALIDA DE ÓRBITA →",

@@ -1,0 +1,75 @@
+{
+  "missions/hitomi/01": {
+    "source": "commons",
+    "id": "ASTRO-H 'HITOMI'.jpg",
+    "focal": [0.5, 0.45],
+    "category": "hardware",
+    "subject": "Hitomi (ASTRO-H) unveiled to the press at the Tsukuba Space Center before launch, its X-ray mirrors at the top (JAXA/ISAS).",
+    "alt": {
+      "en-US": "A tall spacecraft wrapped in gold foil stands on a yellow transport frame in a large hall with a green floor: an octagonal body with silver panels below, a gold cylinder above it topped by several round dark mirror openings, and two people in white cleanroom suits watching at the side",
+      "ar": "مركبة فضائية طويلة ملفوفة برقائق ذهبية تقف على إطار نقل أصفر في قاعة كبيرة أرضيتها خضراء: جسم ثماني الأضلاع بألواح فضية في الأسفل، وأسطوانة ذهبية فوقه يعلوها عدة فتحات مرايا دائرية داكنة، وشخصان بملابس بيضاء للغرف النظيفة يراقبان من الجانب",
+      "de": "Ein hohes, in Goldfolie gehülltes Raumfahrzeug steht auf einem gelben Transportgestell in einer großen Halle mit grünem Boden: ein achteckiger Körper mit silbernen Paneelen unten, darüber ein goldener Zylinder, der von mehreren runden dunklen Spiegelöffnungen gekrönt wird, und zwei Personen in weißen Reinraumanzügen, die seitlich zuschauen",
+      "es": "Una nave espacial alta envuelta en lámina dorada se alza sobre un bastidor de transporte amarillo en una gran nave con suelo verde: un cuerpo octogonal con paneles plateados abajo, un cilindro dorado encima coronado por varias aberturas redondas y oscuras de espejos, y dos personas con trajes blancos de sala limpia mirando a un lado",
+      "fr": "Un grand engin spatial enveloppé de feuille d'or se dresse sur un châssis de transport jaune dans un vaste hall au sol vert : un corps octogonal avec des panneaux argentés en bas, un cylindre doré au-dessus, surmonté de plusieurs ouvertures de miroirs rondes et sombres, et deux personnes en combinaison blanche de salle blanche qui regardent sur le côté",
+      "hi": "सोने की पन्नी में लिपटा एक ऊँचा अंतरिक्ष यान हरे फर्श वाले एक बड़े हॉल में पीले परिवहन ढाँचे पर खड़ा है: नीचे चाँदी जैसे पैनलों वाला अष्टकोणीय ढाँचा, उसके ऊपर सुनहरा बेलन जिसके शीर्ष पर कई गोल गहरे दर्पण-छिद्र हैं, और किनारे से देखते सफेद क्लीनरूम सूट पहने दो लोग",
+      "it": "Un alto veicolo spaziale avvolto in lamina dorata sta su un telaio di trasporto giallo in un grande capannone con il pavimento verde: un corpo ottagonale con pannelli argentati in basso, un cilindro dorato sopra, sormontato da diverse aperture circolari scure degli specchi, e due persone in tute bianche da camera bianca che osservano di lato",
+      "ja": "金色の箔に包まれた背の高い宇宙機が、緑の床の広いホールで黄色い輸送フレームの上に立っている：下部に銀色のパネルをもつ八角形の本体、その上に金色の円筒があり、先端には暗い円形の鏡の開口部がいくつも並び、脇では白いクリーンルーム服の2人が見守っている",
+      "ko": "금박에 싸인 키 큰 우주선이 초록색 바닥의 넓은 홀에서 노란 운반 틀 위에 서 있다: 아래쪽에 은색 패널이 달린 팔각형 몸체, 그 위의 금색 원통, 그 꼭대기의 어두운 둥근 거울 구멍 여러 개, 그리고 옆에서 지켜보는 흰 클린룸복 차림의 두 사람",
+      "nl": "Een hoog ruimtevaartuig, ingepakt in gouden folie, staat op een geel transportframe in een grote hal met een groene vloer: een achthoekig lichaam met zilveren panelen onderaan, daarboven een gouden cilinder met bovenaan meerdere ronde donkere spiegelopeningen, en twee mensen in witte cleanroompakken die opzij toekijken",
+      "pt-BR": "Uma nave espacial alta envolta em folha dourada fica em uma estrutura de transporte amarela em um grande galpão de piso verde: um corpo octogonal com painéis prateados embaixo, um cilindro dourado acima, coroado por várias aberturas circulares escuras de espelhos, e duas pessoas em trajes brancos de sala limpa observando de lado",
+      "ru": "Высокий космический аппарат, обёрнутый золотистой фольгой, стоит на жёлтой транспортной раме в большом зале с зелёным полом: восьмиугольный корпус с серебристыми панелями внизу, над ним золотистый цилиндр, увенчанный несколькими круглыми тёмными отверстиями зеркал, и двое людей в белых костюмах чистой комнаты, наблюдающие сбоку",
+      "sr-Cyrl": "Високо свемирско возило умотано у златну фолију стоји на жутом транспортном оквиру у великој хали са зеленим подом: осмоугаоно тело са сребрним панелима при дну, изнад њега златни цилиндар на чијем врху је неколико округлих тамних отвора огледала, и двоје људи у белим оделима за чисте собе који посматрају са стране",
+      "zh-CN": "一艘裹着金箔的高大航天器立在绿色地面的大厅里的黄色运输架上：下方是带银色面板的八角形主体，上方是金色圆柱，顶端有几个圆形的深色镜面开口，旁边有两个身穿白色洁净服的人在观看"
+    },
+    "agency": "JAXA",
+    "author": "JAXA/ISAS"
+  },
+  "missions/hitomi/02": {
+    "source": "commons",
+    "id": "Hitomi.png",
+    "focal": [0.5, 0.5],
+    "category": "render",
+    "subject": "Illustration of Hitomi in orbit: the X-ray mirrors at the front, the extended optical bench reaching back, solar arrays on both sides (NASA).",
+    "alt": {
+      "en-US": "A flat blue illustration of a satellite seen at an angle: an octagonal body with a cylinder at the front holding four round mirror openings, a long boom reaching back to a small box at its end, and dark rectangular solar panels spreading out on both sides",
+      "ar": "رسم أزرق مسطح لقمر صناعي يُرى بزاوية: جسم ثماني الأضلاع تتقدمه أسطوانة فيها أربع فتحات مرايا دائرية، وذراع طويلة تمتد إلى الخلف حتى صندوق صغير في طرفها، وألواح شمسية مستطيلة داكنة تنتشر على الجانبين",
+      "de": "Eine flache blaue Illustration eines schräg gesehenen Satelliten: ein achteckiger Körper mit einem Zylinder vorn, der vier runde Spiegelöffnungen enthält, ein langer Ausleger, der nach hinten zu einem kleinen Kasten an seinem Ende reicht, und dunkle rechteckige Solarmodule, die sich nach beiden Seiten ausbreiten",
+      "es": "Una ilustración plana en azul de un satélite visto en ángulo: un cuerpo octogonal con un cilindro al frente que contiene cuatro aberturas redondas de espejos, un largo brazo que se extiende hacia atrás hasta una pequeña caja en su extremo, y oscuros paneles solares rectangulares que se abren a ambos lados",
+      "fr": "Une illustration plate en bleu d'un satellite vu en biais : un corps octogonal avec un cylindre à l'avant contenant quatre ouvertures de miroirs rondes, une longue perche qui s'étend vers l'arrière jusqu'à une petite boîte à son extrémité, et de sombres panneaux solaires rectangulaires qui s'étalent de chaque côté",
+      "hi": "तिरछे कोण से दिखते एक उपग्रह का सपाट नीला चित्रण: अष्टकोणीय ढाँचा, जिसके आगे एक बेलन में चार गोल दर्पण-छिद्र हैं, एक लंबी भुजा जो पीछे उसके सिरे पर एक छोटे डिब्बे तक जाती है, और दोनों ओर फैले गहरे आयताकार सौर पैनल",
+      "it": "Un'illustrazione piatta in blu di un satellite visto di sbieco: un corpo ottagonale con un cilindro davanti che contiene quattro aperture circolari degli specchi, un lungo braccio che si estende all'indietro fino a una piccola scatola alla sua estremità, e scuri pannelli solari rettangolari che si aprono su entrambi i lati",
+      "ja": "斜めから見た衛星の青い平面イラスト：八角形の本体の前面に4つの円形の鏡の開口部をもつ円筒があり、後方へ長いブームが伸びて先端の小さな箱につながり、両側に暗い長方形の太陽電池パネルが広がっている",
+      "ko": "비스듬히 본 위성의 납작한 파란색 일러스트: 팔각형 몸체 앞쪽에 둥근 거울 구멍 네 개가 있는 원통, 뒤로 뻗어 끝의 작은 상자에 이르는 긴 붐, 양옆으로 펼쳐진 어두운 직사각형 태양전지판",
+      "nl": "Een platte blauwe illustratie van een satelliet die schuin wordt gezien: een achthoekig lichaam met vooraan een cilinder met vier ronde spiegelopeningen, een lange giek die naar achteren reikt tot een klein kastje aan het uiteinde, en donkere rechthoekige zonnepanelen die zich aan beide kanten uitspreiden",
+      "pt-BR": "Uma ilustração plana em azul de um satélite visto em ângulo: um corpo octogonal com um cilindro na frente contendo quatro aberturas circulares de espelhos, uma longa haste que se estende para trás até uma pequena caixa na ponta, e escuros painéis solares retangulares que se abrem para os dois lados",
+      "ru": "Плоская синяя иллюстрация спутника, увиденного под углом: восьмиугольный корпус с цилиндром спереди, в котором четыре круглых отверстия зеркал, длинная штанга, уходящая назад к небольшому ящику на конце, и тёмные прямоугольные солнечные панели, раскинутые по обе стороны",
+      "sr-Cyrl": "Равна плава илустрација сателита виђеног под углом: осмоугаоно тело са цилиндром напред који садржи четири округла отвора огледала, дугачка потпорна греда која се пружа уназад до мале кутије на свом крају, и тамни правоугаони соларни панели који се шире на обе стране",
+      "zh-CN": "一幅从斜角看的卫星的蓝色平面插图：八角形主体前方有一个带四个圆形镜面开口的圆柱，一根长臂向后伸到末端的小盒子，两侧展开深色的矩形太阳能电池板"
+    },
+    "agency": "NASA"
+  },
+  "missions/hitomi/03": {
+    "source": "commons",
+    "id": "PerA Chandra+SXS.jpg",
+    "focal": [0.55, 0.45],
+    "category": "other",
+    "subject": "Hitomi's spectrometer measured the motion of the hot gas at the heart of the Perseus galaxy cluster, shown in colour over Chandra's X-ray image (NASA Goddard; NASA/CXC/SAO/E. Bulbul et al.).",
+    "alt": {
+      "en-US": "A hazy purple glow of hot gas on a black background with a grid of tinted squares laid over its bright centre, red for gas moving away and blue for gas moving toward us, beside a colour scale of gas velocity in kilometres and miles per hour and a scale bar of 100,000 light-years",
+      "ar": "توهج بنفسجي ضبابي من غاز ساخن على خلفية سوداء، وفوق مركزه الساطع شبكة من مربعات ملونة، حمراء للغاز المبتعد وزرقاء للغاز المقترب منا، بجانب مقياس ألوان لسرعة الغاز بالكيلومترات والأميال في الساعة وشريط مقياس طوله 100,000 سنة ضوئية",
+      "de": "Ein diffus violett leuchtendes heißes Gas auf schwarzem Grund, über dessen hellem Zentrum ein Raster getönter Quadrate liegt, rot für Gas, das sich entfernt, und blau für Gas, das auf uns zukommt, daneben eine Farbskala der Gasgeschwindigkeit in Kilometern und Meilen pro Stunde und ein Maßstabsbalken von 100.000 Lichtjahren",
+      "es": "Un brillo púrpura brumoso de gas caliente sobre fondo negro, con una cuadrícula de cuadrados teñidos sobre su centro brillante, rojos para el gas que se aleja y azules para el que se acerca a nosotros, junto a una escala de color de la velocidad del gas en kilómetros y millas por hora y una barra de escala de 100 000 años luz",
+      "fr": "Une lueur violette brumeuse de gaz chaud sur fond noir, avec une grille de carrés teintés posée sur son centre brillant, rouges pour le gaz qui s'éloigne et bleus pour celui qui vient vers nous, à côté d'une échelle de couleurs de la vitesse du gaz en kilomètres et en miles par heure et d'une barre d'échelle de 100 000 années-lumière",
+      "hi": "काली पृष्ठभूमि पर गर्म गैस की धुँधली बैंगनी चमक, जिसके चमकीले केंद्र पर रंगीन वर्गों की एक जाली बिछी है, दूर जाती गैस के लिए लाल और हमारी ओर आती गैस के लिए नीले, साथ में किलोमीटर और मील प्रति घंटे में गैस के वेग का रंग-पैमाना और 100,000 प्रकाश-वर्ष की पैमाना-पट्टी",
+      "it": "Un alone viola sfumato di gas caldo su sfondo nero, con una griglia di quadrati colorati sovrapposta al centro luminoso, rossi per il gas che si allontana e blu per quello che si avvicina a noi, accanto a una scala di colori della velocità del gas in chilometri e miglia orarie e a una barra di scala di 100.000 anni luce",
+      "ja": "黒い背景に広がる高温ガスのかすんだ紫色の輝きで、その明るい中心に色付きの正方形の格子が重ねられている。遠ざかるガスは赤、近づくガスは青で、横にはガスの速度をキロメートル毎時とマイル毎時で示すカラースケールと、10万光年のスケールバーがある",
+      "ko": "검은 배경 위에 뜨거운 가스가 내는 흐릿한 보라색 빛이 있고, 그 밝은 중심 위에 색이 입혀진 정사각형 격자가 겹쳐 있다. 멀어지는 가스는 빨강, 우리 쪽으로 다가오는 가스는 파랑이며, 옆에는 시속 킬로미터와 마일로 나타낸 가스 속도 색 눈금과 10만 광년 축척 막대가 있다",
+      "nl": "Een vage paarse gloed van heet gas op een zwarte achtergrond, met over het heldere centrum een raster van gekleurde vierkanten, rood voor gas dat zich verwijdert en blauw voor gas dat naar ons toe beweegt, naast een kleurschaal van de gassnelheid in kilometers en mijlen per uur en een schaalbalk van 100.000 lichtjaar",
+      "pt-BR": "Um brilho roxo nebuloso de gás quente sobre fundo preto, com uma grade de quadrados coloridos sobre o centro brilhante, vermelhos para o gás que se afasta e azuis para o que se aproxima de nós, ao lado de uma escala de cores da velocidade do gás em quilômetros e milhas por hora e de uma barra de escala de 100.000 anos-luz",
+      "ru": "Туманное фиолетовое свечение горячего газа на чёрном фоне, поверх его яркого центра наложена сетка окрашенных квадратов: красные для удаляющегося газа и синие для приближающегося к нам; рядом цветовая шкала скорости газа в километрах и милях в час и масштабная линейка в 100 000 световых лет",
+      "sr-Cyrl": "Магловит љубичасти сјај врелог гаса на црној позадини, а преко његовог светлог центра положена је мрежа обојених квадрата, црвених за гас који се удаљава и плавих за гас који се креће ка нама, поред колорне скале брзине гаса у километрима и миљама на сат и размерне линије од 100.000 светлосних година",
+      "zh-CN": "黑色背景上一团朦胧的紫色高温气体光晕，在其明亮的中心上叠有一层着色方格网，红色表示远离的气体，蓝色表示朝我们而来的气体，旁边是以千米每小时和英里每小时表示气体速度的色标，以及10万光年的比例尺"
+    },
+    "agency": "NASA"
+  }
+}

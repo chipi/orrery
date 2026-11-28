@@ -1610,5 +1610,25 @@
     "sector": "gov",
     "color": "#003247",
     "crewed": false
+  },
+  {
+    "id": "spektr-rg",
+    "agency": "Roscosmos",
+    "dest": "L2",
+    "status": "ACTIVE",
+    "year": 2019,
+    "sector": "gov",
+    "color": "#cc4444",
+    "crewed": false
+  },
+  {
+    "id": "hitomi",
+    "agency": "JAXA",
+    "dest": "EARTH",
+    "status": "FLOWN",
+    "year": 2016,
+    "sector": "gov",
+    "color": "#003087",
+    "crewed": false
   }
 ]

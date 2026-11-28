@@ -32439,6 +32439,84 @@
       "rejected_by": null,
       "scored_at": "2026-11-28T09:53:49.050Z",
       "scoring_cost_usd": 0
+    },
+    "/images/missions/spektr-rg/01.jpg": {
+      "score": 8,
+      "subject": "A Roscosmos model of Spektr-RG at the 2011 Paris Air Show (photo: Pline).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T15:46:05.794Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spektr-rg/02.jpg": {
+      "score": 8,
+      "subject": "The whole sky in hard X-rays from ART-XC's first survey, December 2019 to December 2020, with Sco X-1, Cyg X-1, the Crab and the Galactic centre marked (IKI RAN).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T15:46:05.808Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spektr-rg/03.jpg": {
+      "score": 8,
+      "subject": "Artist's render of Spektr-RG with its two X-ray telescopes, eROSITA's seven mirror modules in front and ART-XC behind (DLR).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T15:46:05.817Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hitomi/01.jpg": {
+      "score": 8,
+      "subject": "Hitomi (ASTRO-H) unveiled to the press at the Tsukuba Space Center before launch, its X-ray mirrors at the top (JAXA/ISAS).",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T15:50:50.766Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hitomi/02.jpg": {
+      "score": 8,
+      "subject": "Illustration of Hitomi in orbit: the X-ray mirrors at the front, the extended optical bench reaching back, solar arrays on both sides (NASA).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T15:50:50.770Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hitomi/03.jpg": {
+      "score": 8,
+      "subject": "Hitomi's spectrometer measured the motion of the hot gas at the heart of the Perseus galaxy cluster, shown in colour over Chandra's X-ray image (NASA Goddard; NASA/CXC/SAO/E. Bulbul et al.).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T15:50:50.778Z",
+      "scoring_cost_usd": 0
     }
   }
 }

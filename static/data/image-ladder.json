@@ -21960,6 +21960,18 @@
   "/images/missions/thumbnails/card/euclid": [
     420
   ],
+  "/images/missions/thumbnails/spektr-rg": [
+    736
+  ],
+  "/images/missions/thumbnails/card/spektr-rg": [
+    420
+  ],
+  "/images/missions/thumbnails/hitomi": [
+    736
+  ],
+  "/images/missions/thumbnails/card/hitomi": [
+    420
+  ],
   "/images/missions/thumbnails/gaia": [
     736
   ],
@@ -21971,5 +21983,39 @@
   ],
   "/images/missions/thumbnails/card/jwst": [
     420
+  ],
+  "/images/missions/spektr-rg/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/spektr-rg/02": [
+    320,
+    1280,
+    2048,
+    2395
+  ],
+  "/images/missions/spektr-rg/03": [
+    320,
+    1240
+  ],
+  "/images/missions/hitomi/01": [
+    320,
+    640,
+    677
+  ],
+  "/images/missions/hitomi/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/hitomi/03": [
+    320,
+    1280,
+    2048,
+    3072
   ]
 }

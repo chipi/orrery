@@ -3418,6 +3418,7 @@
   "hud_suborbital": "弾道飛行",
   "hud_rev": "周回",
   "hud_deorbit_in": "軌道離脱まで",
+  "hud_breakup_in": "分解まで",
   "hud_apogee": "遠地点",
   "hud_splashdown_in": "着水まで",
   "coast_skip": "軌道離脱へスキップ →",

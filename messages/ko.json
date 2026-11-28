@@ -3418,6 +3418,7 @@
   "hud_suborbital": "준궤도",
   "hud_rev": "회전",
   "hud_deorbit_in": "궤도 이탈까지",
+  "hud_breakup_in": "분해까지",
   "hud_apogee": "원지점",
   "hud_splashdown_in": "착수까지",
   "coast_skip": "궤도 이탈로 건너뛰기 →",

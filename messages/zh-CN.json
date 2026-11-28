@@ -3422,6 +3422,7 @@
   "hud_suborbital": "亚轨道",
   "hud_rev": "圈",
   "hud_deorbit_in": "离轨倒计时",
+  "hud_breakup_in": "解体倒计时",
   "hud_apogee": "远地点",
   "hud_splashdown_in": "溅落倒计时",
   "coast_skip": "跳到离轨 →",

@@ -47,11 +47,16 @@
   let playing = $state(true);
   let finished = false;
   let pose = $state<WingedPose | null>(null);
+  // The corner view (CSS px from the stage's top-left), up while the shot has one.
+  let inset = $state<{ x: number; y: number; w: number; h: number } | null>(null);
 
+  // The X-37B's approach, airspeed and engine burn are not published (W12, operator 2026-11-27):
+  // its HUD names the beats without the Shuttle's figures, and every time on it is "~".
+  const x37b = $derived(profile.vehicle === 'x37b');
   const beatLabel: Record<WingedBeat, () => string> = {
-    deorbit: m.fly_winged_beat_deorbit,
+    deorbit: () => (x37b ? m.fly_winged_beat_deorbit_plain() : m.fly_winged_beat_deorbit()),
     coast: m.fly_winged_beat_coast,
-    entry: m.fly_winged_beat_entry,
+    entry: () => (x37b ? m.fly_winged_beat_entry_plain() : m.fly_winged_beat_entry()),
     reversal: () =>
       m.fly_winged_beat_reversal({
         // "about" Mach 18.5 and so on: a secondary source, so the HUD says "~"
@@ -60,14 +65,22 @@
     taem: m.fly_winged_beat_taem,
     hac: m.fly_winged_beat_hac,
     // the press kit's plan: the flown glideslope was not found
-    final: () => m.fly_winged_beat_final({ deg: `~${profile.approach.outerGlideDeg}` }),
+    final: () =>
+      x37b
+        ? m.fly_winged_beat_final_plain()
+        : m.fly_winged_beat_final({ deg: `~${profile.approach.outerGlideDeg}` }),
     preflare: m.fly_winged_beat_preflare,
     gear: m.fly_winged_beat_gear,
-    touchdown: () => m.fly_winged_beat_touchdown({ keas: String(profile.touchdown.keas) }),
+    touchdown: () =>
+      profile.touchdown.keas === undefined
+        ? m.fly_winged_beat_touchdown_plain()
+        : m.fly_winged_beat_touchdown({ keas: String(profile.touchdown.keas) }),
     nose: m.fly_winged_beat_nose,
     rollout: m.fly_winged_beat_rollout,
   };
-  const metText = $derived(pose ? `${metIsEstimate(pose.t) ? '~' : ''}${formatGet(pose.met)}` : '');
+  const metText = $derived(
+    pose ? `${x37b || metIsEstimate(pose.t) ? '~' : ''}${formatGet(pose.met)}` : '',
+  );
   const progressPct = $derived(Math.min(100, (t / end) * 100));
   const fade = $derived(Math.max(0, Math.min(1, (t - (end - 1.5)) / 1.5)));
 
@@ -88,7 +101,9 @@
       if (unmounted) return;
       const look = orbiterLook(profile.orbiter, launchDate);
       stop = start(
-        winged.buildOrbiterOpenable(look.variant, look.silts),
+        profile.vehicle === 'x37b'
+          ? winged.SHOWCASE.x37b.build()
+          : winged.buildOrbiterOpenable(look.variant, look.silts),
         runwayMod.buildRunway(profile.runway),
       );
     });
@@ -119,9 +134,23 @@
       } as unknown as Parameters<typeof createAscentRenderer>[1],
       { iblEnabled: resolveQualitySync().iblEnabled },
     );
-    const apply = () => {
-      pose = sceneRef.update(t, aspectOf());
+    // Top right, under the clock: a 16:10 window, a third of the width (wider on a phone).
+    const insetRect = () => {
+      const cw = container.clientWidth;
+      const w = Math.round(Math.min(340, Math.max(150, cw * (cw < 600 ? 0.42 : 0.28))));
+      return { x: cw - w - 16, y: 86, w, h: Math.round(w * 0.625) };
     };
+    const apply = () => {
+      const r = insetRect();
+      pose = sceneRef.update(t, aspectOf(), r.w / r.h);
+      inset = sceneRef.shot?.inset ? r : null;
+    };
+    const draw = () =>
+      ar?.render(
+        inset
+          ? { scene: sceneRef.scene, camera: sceneRef.insetCamera, rect: inset, sameScene: true }
+          : null,
+      );
     apply();
     // Debug-only seek for screenshots: the pose is a pure function of t, so a jump is exact.
     const dbg = import.meta.env.DEV || new URLSearchParams(location.search).get('debug') === '1';
@@ -131,7 +160,7 @@
         playing = false;
         t = Math.max(0, Math.min(end, v));
         apply();
-        ar?.render();
+        draw();
       };
       w.__flyWingedDuration = () => end;
     }
@@ -142,7 +171,7 @@
           if (t >= end) finish();
         }
         apply();
-        ar!.render();
+        draw();
       },
       // The scene's clock is what the visitor came to watch, not a passive drift: reduced motion
       // must not freeze it on the first frame (the coast does the same).
@@ -174,12 +203,21 @@
 >
   <div class="stage" bind:this={container}></div>
   <div class="scrim" aria-hidden="true"></div>
+  {#if inset}<div
+      class="inset-frame"
+      data-testid="winged-inset"
+      style="left:{inset.x}px;top:{inset.y}px;width:{inset.w}px;height:{inset.h}px"
+      aria-hidden="true"
+    ></div>{/if}
   <div class="blackout" style="opacity:{fade}" aria-hidden="true"></div>
   <div class="header">
     <div class="mission">
       {missionName}{profile.flight !== missionName ? ` · ${profile.flight}` : ''}
     </div>
     <div class="sub"><span class="live-dot"></span>{m.fly_winged_title()}</div>
+    {#if x37b}<div class="note" data-testid="winged-note">
+        {m.fly_winged_estimated_track()}
+      </div>{/if}
   </div>
   <div class="clock">
     <span class="met-label">{m.fly_hud_met()}</span><span class="met" data-testid="winged-met"
@@ -249,6 +287,25 @@
     letter-spacing: 2px;
     color: #9fc6ff;
     text-transform: uppercase;
+  }
+  .note {
+    margin-top: 6px;
+    max-width: 260px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    color: #b8c4d6;
+  }
+  .inset-frame {
+    position: absolute;
+    box-sizing: border-box;
+    border: 1px solid rgba(220, 232, 255, 0.55);
+    border-radius: 3px;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+  }
+  .hud-hidden .inset-frame {
+    display: none;
   }
   .live-dot {
     display: inline-block;

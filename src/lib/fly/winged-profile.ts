@@ -20,6 +20,11 @@ export interface WingedRunway {
   widthM: number;
   /** Magnetic heading of the landing direction (deg), from the runway number. */
   headingDeg: number;
+  /** True heading of the landing direction (deg): turns the Sun and the surroundings. */
+  trueHeadingDeg: number;
+  /** Where the Sun is computed for the touchdown's light (deg, east positive). */
+  latDeg: number;
+  lonDeg: number;
 }
 
 export interface WingedProfileRaw {
@@ -46,7 +51,10 @@ export interface WingedProfileRaw {
   };
   touchdown: {
     met: string;
-    keas: number;
+    /** The flown main-gear touchdown, ISO UTC: the scene's sky is the Sun at the runway then. */
+    utc: string;
+    /** Equivalent airspeed at the main-gear touchdown; none for the X-37B (not published). */
+    keas?: number;
     /** Main-gear touchdown, feet past the threshold. Negative only on a lakebed, where the
      *  surface runs on before the threshold (STS-37 touched down 537 ft short of it). */
     mainFt: number;
@@ -87,7 +95,10 @@ export function isValidWingedProfile(d: unknown): d is WingedProfileRaw {
   if (!rw || typeof rw.id !== 'string' || typeof rw.name !== 'string') return false;
   if (rw.surface !== 'lakebed' && rw.surface !== 'concrete') return false;
   if (!isPos(rw.lengthM) || !isPos(rw.widthM)) return false;
-  if (typeof rw.headingDeg !== 'number' || rw.headingDeg < 0 || rw.headingDeg >= 360) return false;
+  for (const h of [rw.headingDeg, rw.trueHeadingDeg])
+    if (typeof h !== 'number' || h < 0 || h >= 360) return false;
+  if (typeof rw.latDeg !== 'number' || Math.abs(rw.latDeg) > 90) return false;
+  if (typeof rw.lonDeg !== 'number' || Math.abs(rw.lonDeg) > 180) return false;
   const de = p.deorbit as Record<string, unknown> | undefined;
   const en = p.entry as Record<string, unknown> | undefined;
   const ta = p.taem as Record<string, unknown> | undefined;
@@ -105,7 +116,9 @@ export function isValidWingedProfile(d: unknown): d is WingedProfileRaw {
   if (!isPos(ap.outerGlideDeg) || !isPos(ap.innerGlideDeg) || !isPos(ap.preflareFt)) return false;
   if (!isPos(ap.gearDownFt) || (ap.gearDownFt as number) >= (ap.preflareFt as number)) return false;
   const shortOk = rw.surface === 'lakebed' && typeof td.mainFt === 'number' && td.mainFt > -3000;
-  if (!isPos(td.keas) || !(isPos(td.mainFt) || shortOk) || !isPos(td.noseAfterMainFt)) {
+  const keasOk = isPos(td.keas) || (p.vehicle === 'x37b' && td.keas === undefined);
+  const utcOk = typeof td.utc === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(td.utc);
+  if (!utcOk || !keasOk || !(isPos(td.mainFt) || shortOk) || !isPos(td.noseAfterMainFt)) {
     return false;
   }
   if (!isPos(ro.brakeAfterMainFt) || !isPos(ro.stopFt) || typeof ro.chute !== 'boolean')

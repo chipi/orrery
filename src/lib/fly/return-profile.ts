@@ -89,7 +89,7 @@ export interface ReturnProfile extends ReturnProfileRaw {
   teiMetDays: number;
 }
 
-const GET_RE = /^(\d{1,3}):([0-5]\d):([0-5]\d(?:\.\d+)?)$/;
+const GET_RE = /^(\d{1,5}):([0-5]\d):([0-5]\d(?:\.\d+)?)$/;
 
 /** "124:22:00.8" to seconds; null when it is not a GET. */
 export function parseGet(s: unknown): number | null {

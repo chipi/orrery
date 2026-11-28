@@ -9,7 +9,10 @@
     "surface": "concrete",
     "lengthM": 4572,
     "widthM": 91,
-    "headingDeg": 330
+    "headingDeg": 330,
+    "trueHeadingDeg": 330,
+    "latDeg": 28.615,
+    "lonDeg": -80.694
   },
   "deorbit": {
     "met": "117:48:00.1",
@@ -38,7 +41,8 @@
     "met": "118:49:36.0",
     "keas": 195,
     "mainFt": 2696,
-    "noseAfterMainFt": 2762
+    "noseAfterMainFt": 2762,
+    "utc": "1999-07-28T03:20:35Z"
   },
   "rollout": {
     "brakeAfterMainFt": 3565,
@@ -46,7 +50,7 @@
     "chute": true
   },
   "estimatedFields": [
-    "runway.headingDeg (from the runway number)",
+    "runway.headingDeg (magnetic, from the runway number)",
     "rollout.brakeAfterMainFt (the report gives brake initiation at 117.2 kt and 32.48 s of braking, not the distance: the 6,777 ft rollout less 3,212 ft of uniform deceleration from 117.2 kt over 32.48 s)",
     "taem.mach, taem.altFt, taem.rangeNmi (the 2006 guidance workbook's nominal values; taem.met is the report's major mode change 305, which it labels terminal area energy management)",
     "approach (the workbook's 20 deg and 1.5 deg glideslopes and preflare at 2,000 ft; gear down at 250 ft from the STS-1 press-kit plan; the flown values were not found)",
@@ -64,6 +68,14 @@
     {
       "l": "Wikipedia, Shuttle Landing Facility: runway 15/33, 15,000 ft (4,572 m) by 300 ft (91 m), concrete",
       "u": "https://en.wikipedia.org/wiki/Shuttle_Landing_Facility"
+    },
+    {
+      "l": "AirNav, KTTS: the Shuttle Landing Facility reference point (28.615 N, 80.694 W), runway 15/33, 15,001 x 300 ft; today high-intensity edge lights, ALSF-2 approach lights and a PAPI at each end; True heading 330 (AirNav KTTS: runway 33 lies 330 deg true)",
+      "u": "https://www.airnav.com/airport/KTTS"
+    },
+    {
+      "l": "Wikipedia, STS-93: main-gear touchdown 1999-07-28 03:20:35 UTC (the scene's light is the Sun at the runway at that instant)",
+      "u": "https://en.wikipedia.org/wiki/STS-93"
     }
   ]
 }

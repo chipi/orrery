@@ -39,6 +39,9 @@ export interface InsetView {
   rect: { x: number; y: number; w: number; h: number };
   /** The view fills the frame: the composed main scene is not drawn under it. */
   full?: boolean;
+  /** The main scene seen from a second camera (the /fly winged return's corner view): its
+   *  environment is the main view's, so the inset leaves it as the quality tier set it. */
+  sameScene?: boolean;
 }
 
 /**
@@ -100,7 +103,8 @@ export function createAscentRenderer(
       if (!inset || inset.rect.w < 2 || inset.rect.h < 2) return;
       // Stainless boosters are full metal: without an environment they render black. The inset
       // is a small viewport, so it gets the hero IBL whatever the main scene's tier.
-      if (!inset.scene.environment) inset.scene.environment = heroEnvironment(renderer);
+      if (!inset.sameScene && !inset.scene.environment)
+        inset.scene.environment = heroEnvironment(renderer);
       const { x, y, w: iw, h: ih } = inset.rect;
       const bottom = container.clientHeight - (y + ih);
       renderer.setViewport(x, bottom, iw, ih);

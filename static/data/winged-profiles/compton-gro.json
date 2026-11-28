@@ -9,7 +9,10 @@
     "surface": "lakebed",
     "lengthM": 10000,
     "widthM": 90,
-    "headingDeg": 330
+    "headingDeg": 330,
+    "trueHeadingDeg": 343,
+    "latDeg": 34.922,
+    "lonDeg": -117.828
   },
   "deorbit": {
     "met": "142:23:05.1",
@@ -38,7 +41,8 @@
     "met": "143:32:44.0",
     "keas": 156.6,
     "mainFt": -537,
-    "noseAfterMainFt": 1500
+    "noseAfterMainFt": 1500,
+    "utc": "1991-04-11T13:55:29Z"
   },
   "rollout": {
     "brakeAfterMainFt": 4093,
@@ -46,14 +50,15 @@
     "chute": false
   },
   "estimatedFields": [
-    "runway.lengthM (Wikipedia, Rogers Dry Lake 15/33, 10.0 km), runway.widthM (not found; the STS-1 profile's 90 m) and runway.headingDeg (from the runway number)",
+    "runway.lengthM (Wikipedia, Rogers Dry Lake 15/33, 10.0 km), runway.widthM (not found; the STS-1 profile's 90 m) and runway.headingDeg (magnetic, from the runway number)",
     "touchdown.keas (the report gives 156.6 knots without saying whether equivalent or ground speed)",
     "touchdown.noseAfterMainFt (the report gives the nose gear 6 s after the mains, not the distance: about 6 s at 250 ft/s)",
     "rollout.stopFt (the report gives the wheels-stop time, 56 s after the mains, not the distance: constant deceleration from 156.6 kt over 56 s, 7,400 ft, from the main-gear point at -537 ft)",
     "rollout.brakeAfterMainFt (brake speed not reported; 118 kt assumed from STS-31's 119 and STS-93's 117.2, at 6 ft/s2, 3,307 ft before the stop)",
     "taem.mach, taem.altFt, taem.rangeNmi (the 2006 guidance workbook's nominal values; taem.met is the report's major mode change 305, which it labels terminal area energy management)",
     "approach (the workbook's 20 deg and 1.5 deg glideslopes and preflare at 2,000 ft; gear down at 250 ft from the STS-1 press-kit plan; the flown values were not found)",
-    "entry.reversalsMach (no per-flight list of the roll-reversal Mach numbers was sourced; left empty)"
+    "entry.reversalsMach (no per-flight list of the roll-reversal Mach numbers was sourced; left empty)",
+    "runway.trueHeadingDeg (the runway number's magnetic heading plus about 13 deg E of variation for the time; the lakebed runway's surveyed bearing was not found)"
   ],
   "provenance": [
     {
@@ -67,6 +72,10 @@
     {
       "l": "Wikipedia, Rogers Dry Lake: lakebed runway 15/33, 6.2 mi (10.0 km)",
       "u": "https://en.wikipedia.org/wiki/Rogers_Dry_Lake"
+    },
+    {
+      "l": "Wikipedia, STS-37: main-gear touchdown 1991-04-11 13:55:29 UTC (the scene's light is the Sun at the runway at that instant)",
+      "u": "https://en.wikipedia.org/wiki/STS-37"
     }
   ]
 }

@@ -19,7 +19,15 @@
  * - X-37B: the small black-tile spaceplane, canted V-tail, closed bay doors.
  */
 import * as THREE from 'three';
-import { MAIN_GROUND_Z, MAIN_H, MAIN_STN, NOSE_GROUND_Z, NOSE_STN } from './orbiter-stance';
+import {
+  MAIN_GROUND_Z,
+  MAIN_H,
+  MAIN_STN,
+  NOSE_GROUND_Z,
+  NOSE_STN,
+  X37B_MAIN_STN,
+  X37B_GROUND_Z,
+} from './orbiter-stance';
 import { crinkle, hash3 } from './kit';
 import type { ShowcaseModel, ShowcaseRef } from './types';
 
@@ -1868,197 +1876,253 @@ export function buildOrbiter(o: OrbiterOpts): THREE.Group {
 
 // ── X-37B ────────────────────────────────────────────────────────────────────
 
+/**
+ * The X-37B at full scale (nose +y, belly +z, metres; station a from the tail tips, which set the
+ * 8.92 m overall length). Wikipedia gives the length, the 4.55 m span and the 2.90 m height; the
+ * shapes are measured off the landing photos (refs below), so they are ESTIMATES to a few
+ * centimetres: a 1.6 m tall body, rounded on top, near-vertical sides and a flat belly, ending
+ * 0.6 m ahead of the tail tips; the mains 4.9 m behind the nose and 0.68 m of ground clearance
+ * (the OTV-1 side photo, scaled by the height); the V-tails canted 50 deg (the OTV-4 rear
+ * photo); black tiles on the nose cap, belly, lower sides and wings, grey-white blankets above,
+ * a black band of tiles along each side.
+ */
 function buildX37b(): THREE.Group {
   const M = mats();
   const root = new THREE.Group();
   const g = new THREE.Group();
   root.add(g);
   const L = 8.92;
-  const WHITE = col(0xf0eee6);
-  const BLACK = col(0x18181c);
-  const spread = 0.15;
+  const AFT = 0.6; // the body's aft face; the tail tips run on to a = 0
+  const WHITE = col(0xe9e7df);
+  const STAIN = col(0xd8cfb4);
+  const BLACK = col(0x16161a);
+  const spread = 0.18;
+  // v: up from the body's axis; the belly at -0.75, the top at +0.85
   const stns: Stn[] = [
-    { a: 0.35, w: 0.95, t: 0.4, b: 0.3 },
-    { a: 1.0, w: 1.08, t: 0.45, b: 0.32 },
-    { a: 5.0, w: 1.08, t: 0.45, b: 0.3 },
-    { a: 6.6, w: 0.8, t: 0.36, b: 0.26 },
-    { a: 7.9, w: 0.42, t: 0.24, b: 0.17 },
-    { a: 8.65, w: 0.17, t: 0.11, b: 0.08 },
-    { a: L, w: 0.03, t: 0.03, b: 0.03 },
+    { a: AFT, w: 0.8, t: 0.62, b: 0.7 },
+    { a: AFT + 0.45, w: 0.86, t: 0.76, b: 0.74 },
+    { a: 1.4, w: 0.9, t: 0.85, b: 0.75 },
+    { a: 7.2, w: 0.9, t: 0.85, b: 0.75 },
+    { a: 7.9, w: 0.82, t: 0.74, b: 0.73, c: -0.02 },
+    { a: 8.4, w: 0.64, t: 0.56, b: 0.6, c: -0.04 },
+    { a: 8.72, w: 0.38, t: 0.32, b: 0.34, c: -0.02 },
+    { a: 8.88, w: 0.14, t: 0.12, b: 0.12, c: 0.02 },
+    { a: L, w: 0.02, t: 0.02, b: 0.02, c: 0.04 },
   ];
-  const N = 3.2;
+  const N = { t: 2.6, b: 5 };
+  // Black where the tiles are: the nose cap (it sweeps up the sides toward the nose), the lower
+  // half of the body, a band along each side, the aft lower body.
+  const black = (x: number, a: number, v: number): boolean => {
+    const nose = a > 7.4 && v < -0.2 + (a - 7.4) * 0.9;
+    const lower = v < -0.18 + (a < 1.6 ? 0.35 * (1.6 - a) : 0);
+    const band = a > 3.4 && a < 6.5 && v > 0.08 && v < 0.17 && Math.abs(x) > 0.6;
+    return nose || lower || band;
+  };
   const hull = loft(stns, {
     n: N,
-    ring: 40,
-    step: 0.25,
+    ring: 64,
+    step: 0.15,
     color: (x, a, v) =>
-      a > 8.0 || v < -0.08 ? jit(BLACK, x, a, v, spread) : jit(WHITE, x, a, v, 0.03, 9),
-    capColor: new THREE.Color(0x55524b),
+      black(x, a, v)
+        ? jit(BLACK, x, a, v, spread)
+        : jit(WHITE.clone().lerp(STAIN, v > 0.6 ? 0.45 : 0.1), x, a, v, 0.05, 9),
+    capColor: new THREE.Color(0x111114),
   });
   mesh(hull, M.vc, g).name = 'fuselage';
+  const vSurf = (a: number, x: number, top: boolean) => surfV(stns, N, a, x, top);
 
-  // wings: small, thin, black below, the right one authored and mirrored
+  // Chines: a flat black ledge along the bottom of each side, from the wing root to under the nose.
+  const chineZ = 0.7;
+  for (const sg of [-1, 1]) {
+    const rows: THREE.Vector3[][] = [];
+    for (let i = 0; i <= 12; i++) {
+      const a = 5.0 + (8.3 - 5.0) * (i / 12);
+      const half = surfX(stns, N, a, -0.6);
+      const out = 0.2 * Math.max(0, 1 - (a - 5.0) / 3.3) ** 0.7;
+      rows.push([
+        new THREE.Vector3(sg * (half - 0.02), a, chineZ),
+        new THREE.Vector3(sg * (half + out), a, chineZ + 0.02),
+      ]);
+    }
+    mesh(
+      gridGeo(rows, (c) => jit(BLACK, c.x, c.y, c.z, spread), false),
+      M.vc,
+      g,
+    );
+  }
+
+  // Wings: thin, low on the body, a little dihedral; black below, dark grey above, the right one
+  // authored and mirrored. Planform: the 4.55 m span; the sweep and chords off the photos.
   const XT = 2.275;
-  const X0 = 0.7;
-  const wLE = (x: number): number => 5.2 + (3.1 - 5.2) * ((x - X0) / (XT - X0));
-  const wTE = (x: number): number =>
-    x < 0.9 ? 0.35 : 0.35 + (1.05 - 0.35) * ((x - 0.9) / (XT - 0.9));
-  const wT = (x: number): number => 0.34 + (0.1 - 0.34) * ((x - X0) / (XT - X0));
-  const wZb = 0.3;
+  const X0 = 0.82;
+  const wLE = (x: number): number => 5.0 + (2.95 - 5.0) * ((x - X0) / (XT - X0));
+  const wTE = (x: number): number => AFT + 0.05 + 0.45 * ((x - X0) / (XT - X0));
+  const wT = (x: number): number => 0.3 + (0.08 - 0.3) * ((x - X0) / (XT - X0));
+  const wZ = (x: number): number => chineZ - (x - X0) * Math.tan((5 * Math.PI) / 180);
+  const GREY = col(0x3b3e44);
   const sideR = new THREE.Group();
   slab(
     {
-      ns: 8,
-      nf: 8,
+      ns: 10,
+      nf: 10,
       le: (u) => wLE(X0 + u * (XT - X0)),
       te: (u) => wTE(X0 + u * (XT - X0)),
       pos: (u, c, f, s) => {
         const x = X0 + u * (XT - X0);
-        const p = 0.88 - 0.7 * f;
-        return new THREE.Vector3(x, c, s === 0 ? wZb - wT(x) * p : wZb - wT(x) * 0.06 * p);
+        // a thin, flat-bottomed section, thickest a third of the way back
+        const p = Math.sin(Math.PI * Math.min(1, f * 1.5) ** 0.7) * (1 - 0.4 * f);
+        return new THREE.Vector3(x, c, s === 0 ? wZ(x) - wT(x) * p * 0.7 : wZ(x) + wT(x) * 0.05);
       },
       color: (s, p) =>
-        s === 1 ? jit(BLACK, p.x, p.y, p.z, spread) : jit(WHITE, p.x, p.y, p.z, 0.06, 11),
+        s === 1 ? jit(BLACK, p.x, p.y, p.z, spread) : jit(GREY, p.x, p.y, p.z, 0.1, 11),
       edgeColor: (p) => jit(BLACK, p.x, p.y, p.z, spread),
     },
     M.vc,
     sideR,
   );
-  {
-    const a = new THREE.Vector3(X0, wLE(X0), wZb - wT(X0) * 0.44);
-    const b = new THREE.Vector3(XT, wLE(XT), wZb - wT(XT) * 0.44);
-    taper(sideR, M.rcc, a, b, wT(X0) * 0.46, wT(XT) * 0.46, 10);
-  }
   g.add(sideR);
   const sideL = sideR.clone(true);
   sideL.scale.x = -1;
   g.add(sideL);
+  // elevons along the trailing edges: a seam where they hinge
+  for (const sg of [-1, 1])
+    seam(
+      g,
+      M.line,
+      new THREE.Vector3(sg * (X0 + 0.15), wTE(X0 + 0.15) + 0.42, wZ(X0 + 0.15) - 0.06),
+      new THREE.Vector3(sg * (XT - 0.15), wTE(XT - 0.15) + 0.3, wZ(XT - 0.15) - 0.03),
+      0.025,
+      0.02,
+    );
 
-  // canted V-tail, the roots on the dorsal side
-  const phi = (28 * Math.PI) / 180;
+  // V-tails (ruddervators): roots on the shoulders of the aft body, canted 50 deg, swept, their
+  // tips past the body's end; light grey, a dark leading edge.
+  const phi = (50 * Math.PI) / 180;
+  const TGREY = col(0xc9c8c2);
   for (const sg of [-1, 1]) {
     const ey = new THREE.Vector3(sg * Math.sin(phi), 0, -Math.cos(phi));
     const nrm = new THREE.Vector3(sg * Math.cos(phi), 0, Math.sin(phi));
-    const org = new THREE.Vector3(sg * 0.35, 0, -0.3);
-    const H = 2.15;
+    const org = new THREE.Vector3(sg * 0.5, 0, -0.66);
+    const H = 1.3;
     const tail = new THREE.Group();
     slab(
       {
         ns: 6,
-        nf: 6,
-        le: (u) => 2.55 - (u * H + 0.1) / 2.15,
-        te: (u) => 0.55 + (0.2 * (u * H + 0.1)) / 2.15,
+        nf: 8,
+        le: (u) => 1.85 - 1.3 * u,
+        te: (u) => AFT + 0.1 - 0.7 * u,
         pos: (u, c, f, s) => {
-          const t = (0.1 - 0.06 * u) * Math.min(1, Math.sqrt(f / 0.1)) * (1 - 0.5 * f);
+          const t = (0.07 - 0.03 * u) * Math.min(1, Math.sqrt(f / 0.12)) * (1 - 0.6 * f);
           return org
             .clone()
-            .addScaledVector(ey, u * H - 0.1)
+            .addScaledVector(ey, u * H)
             .addScaledVector(nrm, (s === 0 ? -1 : 1) * t)
             .setY(c);
         },
-        color: (_s, p) => jit(WHITE, p.x, p.y, p.z, 0.035, 13),
-        edgeColor: (p) => jit(BLACK, p.x, p.y, p.z, spread),
+        color: (_s, p) => jit(TGREY, p.x, p.y, p.z, 0.05, 13),
+        edgeColor: (p) => jit(col(0x55565a), p.x, p.y, p.z, 0.1),
       },
       M.vc,
       tail,
     );
     g.add(tail);
+    // the ruddervator's hinge line
     seam(
       g,
       M.line,
-      org.clone().addScaledVector(ey, 0.4).setY(1.05),
-      org.clone().addScaledVector(ey, 1.9).setY(1.2),
-      0.03,
-      0.03,
+      org
+        .clone()
+        .addScaledVector(ey, 0.1)
+        .setY(AFT + 0.45),
+      org
+        .clone()
+        .addScaledVector(ey, H - 0.08)
+        .setY(0.08),
+      0.02,
+      0.02,
     );
   }
 
-  // payload-bay doors, closed: two leaves on the back, with the seam between them
-  {
-    const bayA0 = 1.7;
-    const bayA1 = 3.8;
-    for (const sg of [-1, 1]) {
-      const rows: THREE.Vector3[][] = [];
-      for (let i = 0; i <= 8; i++) {
-        const a = bayA0 + ((bayA1 - bayA0) * i) / 8;
-        const row: THREE.Vector3[] = [];
-        for (let j = 0; j <= 3; j++) {
-          const x = sg * (0.025 + (0.62 - 0.025) * (j / 3));
-          row.push(new THREE.Vector3(x, a, -(surfV(stns, N, a, x, true) + 0.018)));
-        }
-        rows.push(row);
-      }
-      mesh(
-        gridGeo(rows, (c) => jit(col(0xeae9e2), c.x, c.y, c.z, 0.03, 15), false),
-        M.vc,
-        g,
-      );
-    }
-    for (const a of [bayA0, bayA1]) {
-      const p = new THREE.Vector3(-0.63, a, -(surfV(stns, N, a, 0.0, true) + 0.03));
-      seam(g, M.line, p, p.clone().setX(0.63), 0.04, 0.03);
-    }
-    seam(
-      g,
-      M.line,
-      new THREE.Vector3(0, bayA0, -0.47),
-      new THREE.Vector3(0, bayA1, -0.47),
-      0.03,
-      0.03,
-    );
-    for (const sg of [-1, 1])
-      seam(
-        g,
-        M.line,
-        new THREE.Vector3(sg * 0.63, bayA0, -0.42),
-        new THREE.Vector3(sg * 0.63, bayA1, -0.42),
-        0.03,
-        0.03,
-      );
-  }
-
-  // aft: the single engine nozzle on the tail face, the black tail plate under it
-  bellMesh(0.3, 0.1, 0.5, M.bell, g, 0, 0, 0, 0.6);
-  box(1.4, 0.35, 0.12, M.dark, g, 0, 0.17, 0.3);
-  tileBox(1.5, 0.4, 0.14, BLACK, spread, g, M.vc, 0, 0.2, 0.31);
-  // belly: gear-door outlines, the nose sensor window and the nose dark cap
-  for (const sg of [-1, 1]) {
-    seam(
-      g,
-      M.line,
-      new THREE.Vector3(sg * 0.45, 1.9, 0.34),
-      new THREE.Vector3(sg * 0.45, 3.0, 0.34),
-      0.04,
-      0.03,
-    );
-  }
+  // Payload-bay doors, closed: two leaves on the back, a seam down the middle and at each end;
+  // the 2.1 m bay (Wikipedia) a little ahead of the wing's root.
+  const bayA0 = 2.4;
+  const bayA1 = 6.4;
   seam(
     g,
     M.line,
-    new THREE.Vector3(-0.15, 6.1, 0.28),
-    new THREE.Vector3(0.15, 6.1, 0.28),
-    0.04,
-    0.03,
+    new THREE.Vector3(0, bayA0, -(vSurf(bayA0, 0, true) + 0.01)),
+    new THREE.Vector3(0, bayA1, -(vSurf(bayA1, 0, true) + 0.01)),
+    0.025,
+    0.02,
   );
-  box(0.24, 0.34, 0.04, M.glass, g, 0, 7.75, -0.2);
+  for (const sg of [-1, 1]) {
+    const x = sg * 0.66;
+    seam(
+      g,
+      M.line,
+      new THREE.Vector3(x, bayA0, -(vSurf(bayA0, x, true) + 0.01)),
+      new THREE.Vector3(x, bayA1, -(vSurf(bayA1, x, true) + 0.01)),
+      0.025,
+      0.02,
+    );
+  }
+  for (const a of [bayA0, bayA1, (bayA0 + bayA1) / 2]) {
+    const pts: THREE.Vector3[] = [];
+    for (let k = 0; k <= 10; k++) {
+      const x = -0.66 + (1.32 * k) / 10;
+      pts.push(new THREE.Vector3(x, a, -(vSurf(a, x, true) + 0.012)));
+    }
+    for (let k = 0; k < pts.length - 1; k++) seam(g, M.line, pts[k], pts[k + 1], 0.025, 0.02);
+  }
 
-  // deployed gear: two mains, a nose leg
+  // Aft: the single engine's bell in the aft face, the black body flap under it.
+  bellMesh(0.2, 0.07, 0.35, M.bell, g, 0, 0.02, AFT - 0.12);
+  tileBox(1.4, 0.5, 0.1, BLACK, spread, g, M.vc, 0, AFT - 0.15, 0.62);
+
+  // Nose: two small air-data ports above the cap (OTV-4 front photo).
+  for (const sg of [-1, 1]) {
+    const p = mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.08, 12), M.dark, g);
+    p.position.set(sg * 0.07, 8.52, -0.38);
+  }
+
+  // Deployed gear: the mains (one wheel each) on legs outboard of the belly, their doors hanging
+  // open beside them; the nose leg with one wheel (the OTV-4 and OTV-6 photos).
   const gear = new THREE.Group();
   gear.name = 'landing-gear';
   g.add(gear);
-  const GR = 1.1;
-  const leg = (x: number, a: number, z0: number, r: number, wr: number): void => {
-    const c = mesh(new THREE.CylinderGeometry(r, r, GR - z0 - wr, 10), M.engine, gear);
+  const GR = X37B_GROUND_Z; // the wheels' bottoms: the belly plus the ground clearance
+  const leg = (x: number, a: number, top: number, r: number, wr: number, ww: number): void => {
+    const len = GR - top - wr;
+    const c = mesh(new THREE.CylinderGeometry(r, r, len, 10), M.engine, gear);
     c.rotation.x = Math.PI / 2;
-    c.position.set(x, a, z0 + (GR - z0 - wr) / 2);
-    for (const dx of [-0.11, 0.11]) {
-      const w = mesh(new THREE.CylinderGeometry(wr, wr, 0.1, 16), M.tyre, gear);
-      w.rotation.z = Math.PI / 2;
-      w.position.set(x + dx, a, GR - wr);
-    }
+    c.position.set(x, a, top + len / 2);
+    // the trailing link to the axle
+    seam(
+      gear,
+      M.engine,
+      new THREE.Vector3(x, a, GR - wr - 0.05),
+      new THREE.Vector3(x, a - 0.12, GR - wr),
+      0.05,
+      0.05,
+    );
+    const w = mesh(new THREE.CylinderGeometry(wr, wr, ww, 20), M.tyre, gear);
+    w.rotation.z = Math.PI / 2;
+    w.position.set(x, a - 0.12, GR - wr);
+    const hub = mesh(
+      new THREE.CylinderGeometry(wr * 0.45, wr * 0.45, ww + 0.01, 14),
+      M.engine,
+      gear,
+    );
+    hub.rotation.z = Math.PI / 2;
+    hub.position.copy(w.position);
   };
-  for (const sg of [-1, 1]) leg(sg * 0.55, 2.3, 0.4, 0.045, 0.3);
-  leg(0, 6.7, 0.35, 0.04, 0.25);
+  for (const sg of [-1, 1]) {
+    leg(sg * 0.95, X37B_MAIN_STN, 0.7, 0.05, 0.24, 0.16);
+    // the door, hinged on its outer edge, hanging open
+    box(0.04, 0.85, 0.45, M.engine, gear, sg * 0.62, X37B_MAIN_STN + 0.1, 0.75 + 0.24);
+  }
+  leg(0, 8.0, 0.68, 0.04, 0.17, 0.12);
+  for (const sg of [-1, 1]) box(0.03, 0.5, 0.3, M.engine, gear, sg * 0.2, 8.05, 0.75 + 0.15);
   return root;
 }
 

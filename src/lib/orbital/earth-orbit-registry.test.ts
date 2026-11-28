@@ -229,8 +229,8 @@ describe('coast ↔ descent ↔ capsule join guard', () => {
 
 describe('winged coast ↔ winged return join guard (W12)', () => {
   // Winged coasts whose runway landing is not built yet: the act holds at the end of the coast.
-  // X-37B: its approach speeds and deorbit times were not found (W12 plan, operator question 2).
-  const WINGED_PENDING = new Set(['otv-1', 'otv-2', 'otv-3', 'otv-4', 'otv-5', 'otv-6', 'otv-7']);
+  // Empty since the X-37B returns (0.9.12): their approach is estimated and marked on the HUD.
+  const WINGED_PENDING = new Set<string>();
   const dir = resolve(ROOT, 'static/data/missions/earth');
   const winged = readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
@@ -241,6 +241,7 @@ describe('winged coast ↔ winged return join guard (W12)', () => {
 
   it('every winged coast has a winged-return profile or is listed as pending', () => {
     expect(winged).toContain('sts-1');
+    expect(winged).toContain('otv-7');
     expect(winged.filter((id) => !hasProfile(id) && !WINGED_PENDING.has(id))).toEqual([]);
   });
 

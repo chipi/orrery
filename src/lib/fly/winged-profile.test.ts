@@ -74,6 +74,10 @@ describe('winged-return profiles (W12)', () => {
     expect(bad((p) => (p.approach.gearDownFt = 3000))).toBe(false);
     expect(bad((p) => (p.runway.lengthM = 3000))).toBe(false);
     expect(bad((p) => (p.runway.headingDeg = 360))).toBe(false);
+    expect(bad((p) => (p.runway.trueHeadingDeg = -1))).toBe(false);
+    expect(bad((p) => (p.runway.latDeg = 91))).toBe(false);
+    // the light is the Sun at the touchdown: no time, no profile
+    expect(bad((p) => (p.touchdown.utc = '14 April 1981'))).toBe(false);
     expect(bad((p) => ((p as { vehicle: string }).vehicle = 'capsule'))).toBe(false);
     expect(bad((p) => (p.deorbit.burnS = 3600))).toBe(false);
   });

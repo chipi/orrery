@@ -9,7 +9,10 @@
     "surface": "concrete",
     "lengthM": 4572,
     "widthM": 91,
-    "headingDeg": 150
+    "headingDeg": 150,
+    "trueHeadingDeg": 150,
+    "latDeg": 28.615,
+    "lonDeg": -80.694
   },
   "deorbit": {
     "met": "234:13:00.3",
@@ -38,7 +41,8 @@
     "met": "235:22:17.0",
     "keas": 200.6,
     "mainFt": 2324,
-    "noseAfterMainFt": 3150
+    "noseAfterMainFt": 3150,
+    "utc": "1995-07-07T14:54:36Z"
   },
   "rollout": {
     "brakeAfterMainFt": 3347,
@@ -46,7 +50,7 @@
     "chute": true
   },
   "estimatedFields": [
-    "runway.headingDeg (from the runway number)",
+    "runway.headingDeg (magnetic, from the runway number)",
     "entry.met, taem.met, touchdown.met (the report gives these as GMT; converted to MET from the launch 178:19:32:18.988 GMT, to 0.1 s for the entry and TAEM events, which the report gives to whole seconds)",
     "rollout.brakeAfterMainFt (the report gives brake initiation at 148.3 keas and 40.0 s of braking, not the distance: the 8,353 ft rollout less 5,006 ft of uniform deceleration from 148.3 kt over 40.0 s)",
     "taem.mach, taem.altFt, taem.rangeNmi (the 2006 guidance workbook's nominal values; taem.met is the report's major mode change 305, which it labels terminal area energy management)",
@@ -65,6 +69,14 @@
     {
       "l": "Wikipedia, Shuttle Landing Facility: runway 15/33, 15,000 ft (4,572 m) by 300 ft (91 m), concrete",
       "u": "https://en.wikipedia.org/wiki/Shuttle_Landing_Facility"
+    },
+    {
+      "l": "AirNav, KTTS: the Shuttle Landing Facility reference point (28.615 N, 80.694 W), runway 15/33, 15,001 x 300 ft; today high-intensity edge lights, ALSF-2 approach lights and a PAPI at each end; True heading 150 (AirNav KTTS: runway 15 lies 150 deg true)",
+      "u": "https://www.airnav.com/airport/KTTS"
+    },
+    {
+      "l": "Wikipedia, STS-71: landing 7 July 1995 (its 14:55:28 UTC is the wheel stop; the main-gear touchdown 14:54:36 UTC is launch 19:32:19 UTC plus the mission report's 235:22:17)",
+      "u": "https://en.wikipedia.org/wiki/STS-71"
     }
   ]
 }

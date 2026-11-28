@@ -74,3 +74,18 @@ mission record and no Energia launch profile, so it cannot launch on /fly.
   the final starts at the press kit's 18,500 ft turn onto final; the bank is the workbook's generic
   figure. Not verified by the reviewer: the SYM PDF's numbers (too large to open), the OFP.
 - Not yet: a production build for the route budget of the lazy chunk; slices of step 7.
+
+## Status (2026-11-28): the X-37B slice, the light and the runway
+
+- X-37B OTV-1..7: profiles (`static/data/winged-profiles/otv-*.json`, landing time and runway as
+  flown, the rest Shuttle spacing marked "~"), no airspeed on the HUD, a note that the track is
+  estimated. The X-37B model rebuilt from the landing photos (the old one was half the body's
+  height): 1.6 m body, black tile cap and lower sides, 50 deg V-tails, single-wheel gear with open
+  doors; its stance in `orbiter-stance.ts` (`X37B_*`).
+- Operator 2026-11-28: the landing seen from the cockpit and from beside the runway, as in the
+  photos, a corner view allowed; real-looking runways and surroundings; day and night matching
+  the real landing times. Done: every profile has `touchdown.utc` (Wikipedia) and the runway's
+  coordinates (AirNav, Wikipedia); the Sun at that instant lights the scene. `buildRunway` draws
+  the FAA precision markings, overruns, lights with ALSF-2 flashers, and the site.
+- Night landings: STS-93, OTV-1, OTV-5, OTV-6, OTV-7; dawn OTV-2; low sun STS-31, STS-37, OTV-4.
+- Still to do: the drag chute; Buran.

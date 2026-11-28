@@ -19,6 +19,20 @@ test('STS-1 plays its runway landing, and Skip ends on the landing card', async 
   await expect(page.getByTestId('recovery-runway')).toContainText('23', { timeout: 10_000 });
 });
 
+test('the X-37B (OTV-5) lands with its track marked estimated, every time "~"', async ({
+  page,
+}) => {
+  test.slow();
+  await page.goto('/fly?mission=otv-5&winged=1');
+  const scene = page.getByTestId('winged-scene');
+  await expect(scene).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId('winged-note')).toBeVisible();
+  await expect(page.getByTestId('winged-met')).toHaveText(/^~\d+:\d\d:\d\d\.\d$/);
+  await page.getByTestId('winged-skip').click();
+  await expect(scene).toBeHidden({ timeout: 10_000 });
+  await expect(page.getByTestId('recovery-runway')).toContainText('33', { timeout: 10_000 });
+});
+
 test('a capsule return (Friendship 7) never shows the winged scene', async ({ page }) => {
   await page.goto('/fly?mission=friendship-7&descent=1');
   await expect(page.locator('[data-testid="descent-scene"]')).toBeVisible({ timeout: 20_000 });

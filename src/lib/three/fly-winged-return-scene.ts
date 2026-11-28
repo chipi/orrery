@@ -25,7 +25,15 @@ import * as THREE from 'three';
 import type { WingedProfile } from '$lib/fly/winged-profile';
 import { plumeCone } from './engine-plume';
 import { portraitFit } from './phone-framing';
-import { MAIN_GROUND_Z, MAIN_STN, ORBITER_REST_PITCH_DEG } from './showcase/orbiter-stance';
+import {
+  MAIN_GROUND_Z,
+  MAIN_STN,
+  NOSE_STN,
+  ORBITER_REST_PITCH_DEG,
+  X37B_GROUND_Z,
+  X37B_MAIN_STN,
+} from './showcase/orbiter-stance';
+import { sunAt } from '$lib/orbital/launch-sun';
 
 const FT = 0.3048;
 const NMI = 1852;
@@ -83,6 +91,48 @@ const BEATS: { id: WingedBeat; t: number }[] = [
   { id: 'rollout', t: WT.rollout },
 ];
 const REV_T = [WT.rev1, WT.rev2, WT.rev3, WT.rev4];
+
+/** What differs between the craft a profile flies, in the model's authored frame (showcase/
+ *  winged.ts: metres, nose +y, belly +z). `size` scales the camera, shadow and glow distances,
+ *  which are set for the 37 m orbiter. */
+export interface CraftRig {
+  /** Where the main wheels touch the ground. */
+  contact: THREE.Vector3;
+  /** Nose-down pitch standing on all three gears (deg). */
+  restPitchDeg: number;
+  size: number;
+  /** The cockpit view's eye: above the forward fuselage, the nose ahead and below it (ESTIMATE). */
+  eye: THREE.Vector3;
+  /** Engine nozzles fired for the deorbit burn: x, y (along the body), z, plume radius. */
+  nozzles: [number, number, number, number][];
+}
+
+export function craftRig(vehicle: WingedProfile['vehicle']): CraftRig {
+  if (vehicle === 'x37b')
+    return {
+      // buildX37b: the main wheels' axles 0.12 m behind their legs, the ground under the wheels
+      contact: new THREE.Vector3(0, X37B_MAIN_STN - 0.12, X37B_GROUND_Z),
+      restPitchDeg: 0,
+      size: 8.92 / 37.24,
+      // one engine in the tail (ESTIMATE: its place on the model, not a drawing)
+      nozzles: [[0, 0.48, 0.02, 0.15]],
+      // uncrewed: a camera on the nose
+      eye: new THREE.Vector3(0, 7.5, -1.02),
+    };
+  return {
+    contact: new THREE.Vector3(0, MAIN_STN, MAIN_GROUND_Z),
+    // the commander's eye over the windscreen, 0.3 m above the skin there (the model's top at
+    // station 32.0 is z -2.71), the nose ahead and below
+    eye: new THREE.Vector3(-0.6, NOSE_STN - 1.5, -3.0),
+    restPitchDeg: ORBITER_REST_PITCH_DEG,
+    size: 1,
+    // the two OMS nozzles
+    nozzles: [
+      [-1.75, 1.2, -2.35, 0.4],
+      [1.75, 1.2, -2.35, 0.4],
+    ],
+  };
+}
 
 export function beatsFor(): readonly { id: WingedBeat; t: number }[] {
   return BEATS;
@@ -307,7 +357,7 @@ function runwayPose(t: number, p: WingedProfile): Omit<WingedPose, 't' | 'met' |
     pos = new THREE.Vector3(0, 0, z);
     pitchDeg = lerp(
       PITCH_TOUCHDOWN,
-      ORBITER_REST_PITCH_DEG,
+      craftRig(p.vehicle).restPitchDeg,
       smooth((z - L.zTd) / (L.zNose - L.zTd)),
     );
   }
@@ -327,13 +377,24 @@ function runwayPose(t: number, p: WingedProfile): Omit<WingedPose, 't' | 'met' |
 
 export function wingedPose(t: number, p: WingedProfile): WingedPose {
   const base = t < WT.taem ? entryPose(t, p) : runwayPose(t, p);
-  return { ...base, t, met: metAt(t, p), beat: beatAt(t) };
+  // With no sourced roll reversals the entry beat stays up: a reversal label had no Mach to show.
+  const b = beatAt(t);
+  const beat = b === 'reversal' && p.entry.reversalsMach.length === 0 ? 'entry' : b;
+  return { ...base, t, met: metAt(t, p), beat };
 }
 
 export interface WingedCamera {
   position: THREE.Vector3;
   look: THREE.Vector3;
   fov: number;
+}
+
+/** What the camera does at a scene time: the main view, and a corner view when there is one. */
+export interface WingedShot extends WingedCamera {
+  /** chase: beside or behind the craft; cockpit: from the flight deck (the X-37B's nose);
+   *  ground: a fixed camera at the runway, as the broadcast and the photographers filmed it. */
+  view: 'chase' | 'cockpit' | 'ground';
+  inset: (WingedCamera & { view: 'chase' | 'cockpit' }) | null;
 }
 
 /** The craft's forward and left vectors for a pose (yaw only). */
@@ -343,83 +404,162 @@ function axes(pose: WingedPose) {
   return { fwd, left };
 }
 
-export function wingedCamera(t: number, aspect: number, pose: WingedPose): WingedCamera {
-  const fit = portraitFit(aspect);
-  // Side-on shots of the 37 m orbiter need its length across a narrow frame, not only its height.
-  const side = Math.max(fit, aspect < 1 ? 1 / aspect : 1);
-  const c = pose.pos.clone().add(new THREE.Vector3(0, pose.frame === 'runway' ? 3 : 0, 0));
-  const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-  const shot = (pos: THREE.Vector3, look: THREE.Vector3, fov = 40): WingedCamera => ({
+/** The craft's attitude as a quaternion (the scene's craft rotation, order YXZ). */
+function attitude(pose: WingedPose): THREE.Quaternion {
+  return new THREE.Quaternion().setFromEuler(
+    new THREE.Euler(-pose.pitchDeg * DEG, pose.yaw, pose.bankDeg * DEG, 'YXZ'),
+  );
+}
+
+/** The vertical field of view (deg) that makes `extent` metres at `dist` fill `frac` of the
+ *  frame's width: the long lenses of the runway cameras. */
+function fitFov(dist: number, extent: number, aspect: number, frac: number): number {
+  const h = 2 * Math.atan(extent / (2 * frac * dist));
+  const v = 2 * Math.atan(Math.tan(h / 2) / aspect);
+  return Math.min(55, Math.max(0.8, v / DEG));
+}
+
+/** The pilot's eye: `eye` (craft frame: +z forward, +y up, metres from the main-gear contact)
+ *  carried with the craft. The gaze is most of the way from the body axis to the touchdown point,
+ *  as a pilot's eyes hold the runway over the nose (ESTIMATE). */
+function cockpitView(pose: WingedPose, eye: THREE.Vector3, aim: THREE.Vector3): WingedCamera {
+  const q = attitude(pose);
+  const position = eye.clone().applyQuaternion(q).add(pose.pos);
+  const body = new THREE.Vector3(0, -Math.sin(6 * DEG), Math.cos(6 * DEG)).applyQuaternion(q);
+  const toAim = aim.clone().sub(position).normalize();
+  const dir = body.lerp(toAim, toAim.z > 0.2 ? 0.7 : 0).normalize();
+  return { position, look: position.clone().addScaledVector(dir, 100), fov: 46 };
+}
+
+export function wingedCamera(
+  t: number,
+  aspect: number,
+  pose: WingedPose,
+  p: WingedProfile,
+  rig: Pick<CraftRig, 'size'> & { eye: THREE.Vector3; side?: 1 | -1 } = {
+    size: 1,
+    eye: new THREE.Vector3(0, 6, 20),
+  },
+): WingedShot {
+  // Distances are set for the 37 m orbiter; `size` scales them to a smaller craft (the X-37B).
+  // V() offsets carry `size`; the bare distances below take it through `fit` and `side`.
+  const size = rig.size;
+  const fit0 = portraitFit(aspect);
+  const fit = fit0 * size;
+  const c = pose.pos.clone().add(new THREE.Vector3(0, pose.frame === 'runway' ? 3 * size : 0, 0));
+  const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z).multiplyScalar(size);
+  const off = (o: THREE.Vector3) => c.clone().addScaledVector(o, fit0);
+  const { fwd, left } = axes(pose);
+  const chase = (pos: THREE.Vector3, look: THREE.Vector3, fov = 40): WingedCamera => ({
     position: pos,
     look,
     fov,
   });
-  const off = (o: THREE.Vector3) => c.clone().addScaledVector(o, fit);
-  const { fwd, left } = axes(pose);
-  const shots: [number, () => WingedCamera][] = [
-    [WT.deorbit, () => shot(off(V(30, 14, 58)), c)],
-    [WT.coast, () => shot(off(V(52, 16, 10)), c)],
-    [WT.entry, () => shot(off(V(-58, 10, -24)), c)],
-    [WT.rev1, () => shot(off(V(14, 24, -72)), c)],
+  const main = (
+    cam: WingedCamera,
+    view: WingedShot['view'] = 'chase',
+    inset: WingedShot['inset'] = null,
+  ): WingedShot => ({
+    ...cam,
+    view,
+    inset,
+  });
+  // A fixed camera on the ground by the runway, its lens zoomed to hold the craft. `drop` aims
+  // that fraction of the craft's height below it, so the ground stays in the frame.
+  const ground = (at: THREE.Vector3, extent: number, frac: number, drop = 0): WingedCamera => {
+    const fov = fitFov(at.distanceTo(c), extent * size, aspect, frac);
+    const flat = Math.hypot(c.x - at.x, c.z - at.z);
+    const elev = Math.atan2(c.y - at.y, flat);
+    const aimElev = elev - Math.min(elev * drop, 0.6 * (fov / 2) * DEG);
+    const look = new THREE.Vector3(c.x, at.y + Math.tan(aimElev) * flat, c.z);
+    return { position: at, look, fov };
+  };
+  const L = runwayLeg(p);
+  const W = p.runway.widthM;
+  // The runway cameras stand on the side the Sun lights (+x the left of the landing direction).
+  const sd = rig.side ?? -1;
+  const aim = new THREE.Vector3(0, 0, L.zTd);
+  const pilot = () => ({ ...cockpitView(pose, rig.eye, aim), view: 'cockpit' as const });
+  // Where the craft crosses the approach lights, low: the first runway camera stands abeam it.
+  const zLow = wingedPose(WT.gear + 2, p).pos.z;
+  const sideChase = () => ({
+    ...chase(
+      c
+        .clone()
+        .addScaledVector(left, 170 * fit)
+        .add(V(0, 25, 60)),
+      c,
+      34,
+    ),
+    view: 'chase' as const,
+  });
+  // [start, shot, cut]: a cut is a cut (a new camera), the rest blend over 1.6 s.
+  const shots: [number, () => WingedShot, boolean][] = [
+    [WT.deorbit, () => main(chase(off(V(30, 14, 58)), c)), true],
+    [WT.coast, () => main(chase(off(V(52, 16, 10)), c)), false],
+    [WT.entry, () => main(chase(off(V(-58, 10, -24)), c)), false],
+    [WT.rev1, () => main(chase(off(V(14, 24, -72)), c)), false],
     [
       WT.taem,
       () =>
-        shot(
-          c
-            .clone()
-            .addScaledVector(fwd, -140 * fit)
-            .add(V(0, 45 * fit, 0)),
-          c.clone().addScaledVector(fwd, 300),
+        main(
+          chase(
+            c
+              .clone()
+              .addScaledVector(fwd, -140 * fit)
+              .add(V(0, 45 * fit0, 0)),
+            c.clone().addScaledVector(fwd, 300),
+          ),
         ),
+      true,
+    ],
+    // Final: the runway through the windscreen, the craft from beside it in the corner.
+    [WT.final, () => main(pilot(), 'cockpit', sideChase()), true],
+    // Low over the approach: the cameras at the runway take over, the pilot's view in the corner.
+    // First abeam where it comes over the approach lights, then nose-on from far down the
+    // runway on a long lens, then beside the touchdown point.
+    [
+      WT.gear,
+      () =>
+        main(
+          ground(new THREE.Vector3(sd * (W / 2 + 260), 1.7, zLow), 37, 0.3, 0.45),
+          'ground',
+          pilot(),
+        ),
+      true,
     ],
     [
-      WT.final,
-      () =>
-        shot(
-          c
-            .clone()
-            .addScaledVector(left, 170 * fit)
-            .add(V(0, 25, 60)),
-          c,
-          34,
-        ),
-    ],
-    // From the flare on the camera rides beside the craft (the left side, the turn's inside).
-    [
-      WT.preflare,
-      () =>
-        shot(
-          c
-            .clone()
-            .addScaledVector(left, 70 * side)
-            .add(V(0, 6, -25)),
-          c,
-          34,
-        ),
+      WT.gear + 2.5,
+      () => main(ground(new THREE.Vector3(sd * 8, 1.6, L.zTd + 1500), 24, 0.5), 'ground', pilot()),
+      true,
     ],
     [
-      WT.touchdown,
+      WT.touchdown - 0.8,
       () =>
-        shot(
-          c
-            .clone()
-            .addScaledVector(left, 58 * side)
-            .add(V(0, 2.5, 18 * fit)),
-          c,
-          36,
+        main(
+          ground(new THREE.Vector3(sd * (W / 2 + 45), 1.5, L.zTd + 40), 37, 0.6),
+          'ground',
+          pilot(),
         ),
+      true,
     ],
-    [WT.rollout, () => shot(c.clone().add(V(60 * fit, 7, -45 * fit)), c, 36)],
+    // The rollout from behind, down the runway's lights, then beside it at the stop.
+    [
+      WT.rollout,
+      () => main(ground(new THREE.Vector3(sd * 6, 2.2, L.zTd - 250), 24, 0.32), 'ground'),
+      true,
+    ],
+    [WT.stop - 3, () => main(chase(c.clone().add(V(sd * 60 * fit0, 7, -45 * fit0)), c, 36)), true],
   ];
   let i = shots.length - 1;
   while (i > 0 && t < shots[i][0]) i--;
   const cur = shots[i][1]();
-  // The cut from the entry to the runway frame is a cut, not a pan.
-  if (i === 0 || shots[i][0] === WT.taem) return cur;
+  if (shots[i][2]) return cur;
   const k = smooth((t - shots[i][0]) / 1.6);
   if (k >= 1) return cur;
   const prev = shots[i - 1][1]();
   return {
+    ...cur,
     position: prev.position.clone().lerp(cur.position, k),
     look: prev.look.clone().lerp(cur.look, k),
     fov: lerp(prev.fov, cur.fov, k),
@@ -427,7 +567,8 @@ export function wingedCamera(t: number, aspect: number, pose: WingedPose): Winge
 }
 
 export interface FlyWingedModels {
-  /** buildOrbiter({ ..., gear: 'animated' }): nose +y, belly +z, stance in showcase/orbiter-stance.ts. */
+  /** The craft the profile flies: buildOrbiter({ ..., gear: 'animated' }) for the orbiter (stance
+   *  in showcase/orbiter-stance.ts), the X-37B's showcase model for 'x37b'. Nose +y, belly +z. */
   orbiter: THREE.Group;
   /** buildRunway(profile.runway). */
   runway: THREE.Group;
@@ -440,16 +581,31 @@ export interface FlyWingedOptions {
 export interface FlyWinged {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
+  /** The corner view's camera; `shot.inset` says when it is drawn. */
+  insetCamera: THREE.PerspectiveCamera;
   profile: WingedProfile;
   end: number;
+  /** The Sun at the runway at the flown touchdown (deg above the horizon). */
+  sunElevDeg: number;
   parts: { craft: THREE.Object3D };
-  update: (t: number, aspect: number) => WingedPose;
+  /** The last update's shot. */
+  shot: WingedShot | null;
+  update: (t: number, aspect: number, insetAspect?: number) => WingedPose;
   dispose: () => void;
 }
 
-/** Where the main wheels touch, in the orbiter's authored frame before its length scale
- *  (showcase/orbiter-stance.ts). */
-const MAIN_CONTACT = new THREE.Vector3(0, MAIN_STN, MAIN_GROUND_Z);
+/** The runway's light from the Sun's elevation (deg): night past civil twilight, the warm band
+ *  either side of sunrise and sunset, full day above ~12 deg. ESTIMATE: the colours. */
+export function runwayLight(elevDeg: number) {
+  const sm = (a: number, b: number, x: number) => {
+    const u = clamp01((x - a) / (b - a));
+    return u * u * (3 - 2 * u);
+  };
+  const day = sm(-4, 12, elevDeg);
+  const night = 1 - sm(-12, -3, elevDeg);
+  const warm = Math.exp(-(((elevDeg - 1) / 6) ** 2));
+  return { day, night, warm, sun: sm(-1, 10, elevDeg) };
+}
 
 export function createFlyWinged(
   profile: WingedProfile,
@@ -459,9 +615,25 @@ export function createFlyWinged(
   const scene = new THREE.Scene();
   const sun = new THREE.DirectionalLight(0xfff6ea, 3.2);
   sun.position.set(-50, 80, 30);
-  scene.add(sun, new THREE.HemisphereLight(0xa9c4e8, 0x4a4032, 0.9));
+  const hemi = new THREE.HemisphereLight(0xa9c4e8, 0x4a4032, 0.9);
+  scene.add(sun, sun.target, hemi);
 
-  // Entry frame: stars and the Earth at 1/1000.
+  // The Sun at the runway at the flown touchdown: its height sets day or night, its bearing where
+  // the light comes from in the runway frame (+z the landing heading, +x the left).
+  const rw = profile.runway;
+  const sunPos = sunAt(Date.parse(profile.touchdown.utc), rw.latDeg, rw.lonDeg);
+  const rel = (sunPos.azDeg - rw.trueHeadingDeg) * DEG;
+  const el = Math.max(sunPos.elevDeg, -8) * DEG;
+  const sunDir = new THREE.Vector3(
+    -Math.sin(rel) * Math.cos(el),
+    Math.sin(el),
+    Math.cos(rel) * Math.cos(el),
+  ).normalize();
+  const lit = runwayLight(sunPos.elevDeg);
+  // The runway cameras stand with the Sun behind them; at night, on the left.
+  const camSide: 1 | -1 = lit.sun > 0.05 && sunDir.x < 0 ? -1 : 1;
+
+  // Entry frame: the Earth at 1/1000. Stars in both frames (the runway's only at night).
   const entryGroup = new THREE.Group();
   scene.add(entryGroup);
   const starGeo = new THREE.BufferGeometry();
@@ -481,10 +653,12 @@ export function createFlyWinged(
     sizeAttenuation: false,
     fog: false,
     transparent: true,
+    depthWrite: false,
   });
   const stars = new THREE.Points(starGeo, starMat);
   stars.frustumCulled = false;
-  entryGroup.add(stars);
+  stars.renderOrder = -1;
+  scene.add(stars);
   const earthMat = new THREE.MeshStandardMaterial({ color: 0x2f5d8a, roughness: 0.9, fog: false });
   let earthTex: THREE.Texture | null = null;
   if (opts.earthTextureUrl) {
@@ -498,22 +672,67 @@ export function createFlyWinged(
   const earth = new THREE.Mesh(new THREE.SphereGeometry(EARTH_R_M * EARTH_SCALE, 96, 64), earthMat);
   entryGroup.add(earth);
 
-  // Runway frame: the runway, a wide ground under it and fog to the horizon.
+  // Runway frame: the runway and its surroundings, a wide ground to the horizon, a sky dome.
   const runwayGroup = new THREE.Group();
   runwayGroup.add(models.runway);
   const far = new THREE.Mesh(
     new THREE.PlaneGeometry(600_000, 600_000),
     new THREE.MeshStandardMaterial({ roughness: 1 }),
   );
-  const near = models.runway.getObjectByName('ground') as THREE.Mesh | undefined;
-  const nearColor = (near?.material as THREE.MeshStandardMaterial | undefined)?.color;
-  (far.material as THREE.MeshStandardMaterial).color.set(nearColor ?? 0xcdbb98);
+  (far.material as THREE.MeshStandardMaterial).color.set(
+    (models.runway.userData.farColor as number | undefined) ?? 0xcdbb98,
+  );
   far.rotation.x = -Math.PI / 2;
-  far.position.y = -8; // well below the runway ground, which it meets only far out: no depth fight
+  far.position.y = -8;
+  // Flat ground: painted before the runway's own ground (showcase/runway.ts), without depth.
+  far.renderOrder = -0.9;
+  far.material.depthWrite = false;
+  far.material.depthTest = false;
   runwayGroup.add(far);
+  // The sky: zenith to horizon, brighter and warmer towards the Sun (ESTIMATE: the colours).
+  const zenith = new THREE.Color(0x04081a)
+    .lerp(new THREE.Color(0x1d2a52), clamp01(lit.warm + (1 - lit.night) * 0.5))
+    .lerp(new THREE.Color(0x2c68bf), lit.day);
+  const horizon = new THREE.Color(0x0b1430)
+    .lerp(new THREE.Color(0x9fb7d6), lit.day)
+    .lerp(new THREE.Color(0xe8a27a), lit.warm * 0.55);
+  const skyMat = new THREE.ShaderMaterial({
+    uniforms: {
+      zenith: { value: zenith },
+      horizon: { value: horizon },
+      glow: {
+        value: new THREE.Color(0xffd2a0).multiplyScalar((0.25 + 0.75 * lit.warm) * (1 - lit.night)),
+      },
+      sunDir: { value: sunDir },
+      sunUp: { value: lit.sun },
+    },
+    vertexShader: /* glsl */ `
+      varying vec3 vDir;
+      void main() {
+        vDir = normalize(position);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 zenith; uniform vec3 horizon; uniform vec3 glow; uniform vec3 sunDir; uniform float sunUp;
+      varying vec3 vDir;
+      void main() {
+        float h = clamp(vDir.y, 0.0, 1.0);
+        vec3 c = mix(horizon, zenith, pow(h, 0.45));
+        float s = max(dot(normalize(vDir), sunDir), 0.0);
+        c += glow * (pow(s, 6.0) * 0.5 + pow(s, 300.0) * 2.0 * sunUp) * (0.4 + 0.6 * (1.0 - h));
+        gl_FragColor = vec4(c, 1.0);
+      }`,
+    side: THREE.BackSide,
+    depthWrite: false,
+    fog: false,
+  });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(3e5, 48, 24), skyMat);
+  sky.renderOrder = -2;
+  sky.frustumCulled = false;
+  runwayGroup.add(sky);
   scene.add(runwayGroup);
-  // A soft shadow under the craft near the ground, the only cue on a featureless lakebed of how
-  // high the wheels are (ESTIMATE: an overhead sun).
+  // A soft shadow under the craft near the ground, the cue of how high the wheels are, fading
+  // with the light (ESTIMATE: an overhead sun).
   const shadowMat = new THREE.MeshBasicMaterial({
     color: 0x000000,
     transparent: true,
@@ -522,56 +741,116 @@ export function createFlyWinged(
   });
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 32), shadowMat);
   shadow.rotation.x = -Math.PI / 2;
-  shadow.scale.set(11, 17, 1);
+  const rig = craftRig(profile.vehicle);
+  shadow.scale.set(11 * rig.size, 17 * rig.size, 1);
   runwayGroup.add(shadow);
-  const fog = new THREE.Fog(0xb9cde0, 20_000, 140_000);
+  const fog = new THREE.Fog(horizon, 20_000, 140_000);
+
+  // The light: the Sun from its bearing, a sky fill, and at night a dim fill so the craft's shape
+  // reads against the dark. The Shuttle's night landings were lit by xenon floodlights beside
+  // the runway (ESTIMATE: their place and strength); the X-37B's by the runway's own lights.
+  sun.color.set(0xffa868).lerp(new THREE.Color(0xfff6ea), clamp01(sunPos.elevDeg / 25));
+  hemi.color.set(0x34446e).lerp(new THREE.Color(0xa9c4e8), lit.day);
+  hemi.groundColor.set(0x141a22).lerp(new THREE.Color(0x4a4032), lit.day);
+  // At night and in twilight a dim fill from the camera side and above, so the ground and the craft read
+  // as shapes, not black (ESTIMATE: no moon phase is modelled).
+  const nightFill = new THREE.DirectionalLight(
+    0xaabbe8,
+    1.1 * Math.max(lit.night, 0.8 * (1 - lit.day)),
+  );
+  nightFill.position.set(camSide * 600, 900, -300);
+  runwayGroup.add(nightFill);
+  const floods: THREE.SpotLight[] = [];
+  if (lit.night > 0.3 && rw.surface === 'concrete' && profile.vehicle !== 'x37b') {
+    const L0 = runwayLeg(profile);
+    for (const s of [-1, 1]) {
+      const f = new THREE.SpotLight(0xeef2ff, 6 * lit.night, 4500, 0.22, 0.6, 0);
+      f.position.set(s * (rw.widthM / 2 + 120), 18, L0.zTd - 600);
+      f.target.position.set(0, 0, L0.zTd + 600);
+      runwayGroup.add(f, f.target);
+      floods.push(f);
+    }
+  }
 
   // The craft: hung from the main-gear contact point, nose +z, belly down.
   const craft = new THREE.Group();
   const orbiter = models.orbiter;
   orbiter.rotation.x = Math.PI / 2;
   const g0 = orbiter.children[0];
+  const toCraft = (v: THREE.Vector3) =>
+    v
+      .clone()
+      .sub(rig.contact)
+      .multiplyScalar(g0.scale.x)
+      .applyEuler(new THREE.Euler(Math.PI / 2, 0, 0));
   orbiter.position
-    .copy(MAIN_CONTACT)
+    .copy(rig.contact)
     .multiplyScalar(g0.scale.x)
     .applyEuler(new THREE.Euler(Math.PI / 2, 0, 0))
     .negate();
+  const eye = toCraft(rig.eye);
   craft.add(orbiter);
   craft.rotation.order = 'YXZ';
   scene.add(craft);
   const setGear = orbiter.userData.setGear as ((t: number) => void) | undefined;
+  // A model without the gear rig (the X-37B) shows its fixed gear from the gear-down beat on.
+  const fixedGear = setGear ? undefined : orbiter.getObjectByName('landing-gear');
 
-  // OMS flames at the nozzles (model frame, firing aft along -y), and the entry glow under the belly.
+  // Engine flames at the nozzles (model frame, firing aft along -y), and the entry glow under the belly.
   const oms: THREE.Group[] = [];
-  for (const s of [-1, 1]) {
+  for (const [x, y, z, rad] of rig.nozzles) {
     const f = new THREE.Group();
+    const k = rad / 0.4;
     for (const [r, l, c, o] of [
       [0.4, 4, 0x8fa8ff, 0.45],
       [0.18, 2.2, 0xe8eeff, 0.85],
     ] as const) {
-      const cone = plumeCone(r, l, c, o);
+      const cone = plumeCone(r * k, l * k, c, o);
       cone.rotation.x = Math.PI;
-      cone.position.y = -l / 2;
+      cone.position.y = (-l * k) / 2;
       f.add(cone);
     }
-    f.position.set(s * 1.75, 1.2, -2.35);
+    f.position.set(x, y, z);
     f.visible = false;
     g0.add(f);
     oms.push(f);
   }
   // The entry heating: an orange light under the belly, which faces the flow at this angle of attack.
-  const glow = new THREE.PointLight(0xff6a2a, 0, 60, 1.2);
-  glow.position.set(0, -9, 6);
+  const glow = new THREE.PointLight(0xff6a2a, 0, 60 * rig.size, 1.2);
+  glow.position.set(0, -9 * rig.size, 6 * rig.size);
   craft.add(glow);
 
-  const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.5, 4e5);
+  const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.3, 4e5);
+  const insetCamera = new THREE.PerspectiveCamera(40, 16 / 10, 0.3, 4e5);
   const space = new THREE.Color(0x000000);
   const dusk = new THREE.Color(0x0e2140);
-  const day = new THREE.Color(0xb9cde0);
-  const sky = new THREE.Color();
+  const bg = new THREE.Color();
   const end = WT.end;
+  const setNight = models.runway.userData.setNight as ((k: number) => void) | undefined;
+  const setTime = models.runway.userData.setTime as ((t: number, n: number) => void) | undefined;
+  setNight?.(lit.night);
+  const out: FlyWinged = {
+    scene,
+    camera,
+    insetCamera,
+    profile,
+    end,
+    sunElevDeg: sunPos.elevDeg,
+    parts: { craft },
+    shot: null,
+    update: () => null as unknown as WingedPose,
+    dispose: () => {},
+  };
 
-  const update = (tIn: number, aspect: number): WingedPose => {
+  const place = (cam: THREE.PerspectiveCamera, v: WingedCamera, aspect: number) => {
+    cam.position.copy(v.position);
+    cam.fov = v.fov;
+    cam.aspect = aspect;
+    cam.lookAt(v.look);
+    cam.updateProjectionMatrix();
+  };
+
+  out.update = (tIn: number, aspect: number, insetAspect = 16 / 10): WingedPose => {
     const t = Math.min(end, Math.max(0, tIn));
     const pose = wingedPose(t, profile);
     const inEntry = pose.frame === 'entry';
@@ -582,33 +861,43 @@ export function createFlyWinged(
       earth.position.set(0, -(EARTH_R_M + pose.altM) * EARTH_SCALE, 0);
       earth.rotation.set(0.3 + t * 0.004, 1.1, 0);
       const k = clamp01((80_000 - pose.altM) / 55_000);
-      sky.copy(space).lerp(dusk, k);
+      bg.copy(space).lerp(dusk, k);
       starMat.opacity = 1 - k;
+      sun.position.set(-50, 80, 30);
+      sun.intensity = 3.2;
+      hemi.intensity = 0.9;
+      scene.background = bg;
     } else {
-      sky.copy(dusk).lerp(day, clamp01(1 - pose.altM / 25_000));
+      // High up the sky is the upper air's; it settles to the runway's own as the craft comes down.
+      const k = clamp01(1 - pose.altM / 25_000);
+      starMat.opacity = Math.max(lit.night, (1 - k) * 0.6 * (1 - lit.day));
+      sun.position.copy(pose.pos).addScaledVector(sunDir, 1000);
+      sun.target.position.copy(pose.pos);
+      sun.intensity = 3.2 * lit.sun;
+      hemi.intensity = lerp(0.75, 0.9, lit.day);
+      scene.background = horizon;
     }
-    scene.background = sky;
-    fog.color.copy(sky);
     craft.position.copy(pose.pos);
-    shadow.position.set(pose.pos.x, 0.05, pose.pos.z - 6 * Math.cos(pose.yaw));
+    shadow.position.set(pose.pos.x, 0.05, pose.pos.z - 6 * rig.size * Math.cos(pose.yaw));
     shadow.rotation.z = pose.yaw;
-    shadowMat.opacity = inEntry ? 0 : 0.35 * clamp01(1 - pose.altM / 80);
+    shadowMat.opacity = inEntry ? 0 : 0.35 * lit.day * clamp01(1 - pose.altM / 80);
     craft.rotation.set(-pose.pitchDeg * DEG, pose.yaw, pose.bankDeg * DEG);
     setGear?.(pose.gear);
+    if (fixedGear) fixedGear.visible = pose.gear > 0.5;
     for (const f of oms) f.visible = pose.oms;
     glow.intensity = 2500 * pose.plasma;
+    setTime?.(t, lit.night);
 
-    const cam = wingedCamera(t, aspect, pose);
-    camera.position.copy(cam.position);
-    camera.fov = cam.fov;
-    camera.aspect = aspect;
-    camera.lookAt(cam.look);
-    camera.updateProjectionMatrix();
+    const shot = wingedCamera(t, aspect, pose, profile, { size: rig.size, eye, side: camSide });
+    out.shot = shot;
+    place(camera, shot, aspect);
+    if (shot.inset) place(insetCamera, shot.inset, insetAspect);
     stars.position.copy(camera.position);
+    sky.position.copy(camera.position);
     return pose;
   };
 
-  const dispose = () => {
+  out.dispose = () => {
     scene.traverse((o) => {
       const m = o as THREE.Mesh;
       m.geometry?.dispose();
@@ -617,7 +906,8 @@ export function createFlyWinged(
       else mat?.dispose();
     });
     earthTex?.dispose();
+    for (const f of floods) f.dispose();
   };
 
-  return { scene, camera, profile, end, parts: { craft }, update, dispose };
+  return out;
 }

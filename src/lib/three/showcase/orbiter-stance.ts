@@ -37,3 +37,9 @@ export function orbiterLook(orbiter: string | undefined, date: string | undefine
 /** Body pitch standing on all three gears (deg, nose up +): nose-down. */
 export const ORBITER_REST_PITCH_DEG =
   (-Math.atan((MAIN_GROUND_Z - NOSE_GROUND_Z) / (NOSE_STN - MAIN_STN)) * 180) / Math.PI;
+
+/** The X-37B on its gear (showcase/winged.ts buildX37b, nose +y, belly +z): the main legs at
+ *  station 4.0 m from the tail tips, the wheels' axles 0.12 m behind on their trailing links,
+ *  the ground 0.68 m below the belly (the OTV-1 side photo scaled by the 2.90 m height). */
+export const X37B_MAIN_STN = 4.0;
+export const X37B_GROUND_Z = 0.75 + 0.68;

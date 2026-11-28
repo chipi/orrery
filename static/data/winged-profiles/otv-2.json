@@ -1,0 +1,83 @@
+{
+  "missionId": "otv-2",
+  "flight": "OTV-2",
+  "vehicle": "x37b",
+  "runway": {
+    "id": "vandenberg-12",
+    "name": "Vandenberg Runway 12",
+    "surface": "concrete",
+    "lengthM": 4572,
+    "widthM": 61,
+    "headingDeg": 120,
+    "trueHeadingDeg": 137,
+    "latDeg": 34.737,
+    "lonDeg": -120.584
+  },
+  "deorbit": {
+    "met": "11244:50:00.0",
+    "burnS": 180
+  },
+  "entry": {
+    "met": "11245:31:30.0",
+    "altFt": 400000,
+    "reversalsMach": []
+  },
+  "taem": {
+    "met": "11245:55:42.0",
+    "mach": 2.5,
+    "altFt": 83000,
+    "rangeNmi": 60
+  },
+  "approach": {
+    "outerGlideDeg": 20,
+    "innerGlideDeg": 1.5,
+    "preflareFt": 2000,
+    "gearDownFt": 250
+  },
+  "touchdown": {
+    "met": "11246:02:00.0",
+    "mainFt": 1500,
+    "noseAfterMainFt": 800,
+    "utc": "2012-06-16T12:48:00Z"
+  },
+  "rollout": {
+    "brakeAfterMainFt": 1500,
+    "stopFt": 5000,
+    "chute": false
+  },
+  "source_tier": "flagship",
+  "estimatedFields": [
+    "deorbit, entry and taem times (the Shuttle's spacing before touchdown, STS-31's flown 72 min, 30.5 min and 6.3 min, applied to the X-37B's landing; its own were not published) and deorbit.burnS",
+    "entry.altFt, taem (the Shuttle guidance workbook's nominal values) and approach (the Shuttle's glideslopes, preflare and gear-down heights): the X-37B's approach was not published, so the track is drawn as a Shuttle-like approach scaled to the craft and the HUD shows no airspeed and no glideslope",
+    "touchdown.mainFt, touchdown.noseAfterMainFt and the rollout distances (not published)",
+    "touchdown.met and touchdown.utc to the minute: the published landing time, which may be the touchdown or the wheel stop",
+    "rollout.chute (no drag chute is mentioned in a source read)",
+    "runway.headingDeg (magnetic, from the runway number)"
+  ],
+  "provenance": [
+    {
+      "l": "Wikipedia, Boeing X-37: OTV-2 launched 05 March 2011 22:46 UTC and landed 16 June 2012 12:48 UTC on Vandenberg Runway 12; the landings are autonomous, on a runway",
+      "u": "https://en.wikipedia.org/wiki/Boeing_X-37"
+    },
+    {
+      "l": "Air & Space Forces Magazine, X-37B: it reenters autonomously on command from a ground station and lands conventionally on a runway",
+      "u": "https://www.airandspaceforces.com/weapons/x-37b/"
+    },
+    {
+      "l": "Wikipedia, Vandenberg Space Force Base: runway 12/30, 15,000 ft (4,572 m) concrete, extended from 8,500 ft for the Shuttle",
+      "u": "https://en.wikipedia.org/wiki/Vandenberg_Space_Force_Base"
+    },
+    {
+      "l": "STS-31 Mission Report (NASA, 1990): the Shuttle spacing used for the estimated times (deorbit burn, entry interface and the major mode change 305 before the main-gear touchdown)",
+      "u": "https://ibiblio.org/apollo/Shuttle/Reports/Mission%20Reports/STS-31%20National%20Space%20Transportation%20System%20Mission%20Report.pdf"
+    },
+    {
+      "l": "AirNav, KVBG: the airfield reference point (34.737 N, 120.584 W) and runway 12/30, 15,000 x 200 ft (61 m), grooved concrete; True heading 137 (AirNav KVBG: runway 12 lies 137 deg true; magnetic variation 12 deg E)",
+      "u": "https://www.airnav.com/airport/KVBG"
+    },
+    {
+      "l": "Wikipedia, USA-226: landing time (to the minute; touchdown or wheel stop not said) 2012-06-16 12:48 UTC (the scene's light is the Sun at the runway at that instant)",
+      "u": "https://en.wikipedia.org/wiki/USA-226"
+    }
+  ]
+}

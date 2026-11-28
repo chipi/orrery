@@ -1,0 +1,79 @@
+{
+  "missionId": "otv-4",
+  "flight": "OTV-4",
+  "vehicle": "x37b",
+  "runway": {
+    "id": "ksc-slf-15",
+    "name": "Kennedy Space Center Shuttle Landing Facility Runway 15",
+    "surface": "concrete",
+    "lengthM": 4572,
+    "widthM": 91,
+    "headingDeg": 150,
+    "trueHeadingDeg": 150,
+    "latDeg": 28.615,
+    "lonDeg": -80.694
+  },
+  "deorbit": {
+    "met": "17227:30:00.0",
+    "burnS": 180
+  },
+  "entry": {
+    "met": "17228:11:30.0",
+    "altFt": 400000,
+    "reversalsMach": []
+  },
+  "taem": {
+    "met": "17228:35:42.0",
+    "mach": 2.5,
+    "altFt": 83000,
+    "rangeNmi": 60
+  },
+  "approach": {
+    "outerGlideDeg": 20,
+    "innerGlideDeg": 1.5,
+    "preflareFt": 2000,
+    "gearDownFt": 250
+  },
+  "touchdown": {
+    "met": "17228:42:00.0",
+    "mainFt": 1500,
+    "noseAfterMainFt": 800,
+    "utc": "2017-05-07T11:47:00Z"
+  },
+  "rollout": {
+    "brakeAfterMainFt": 1500,
+    "stopFt": 5000,
+    "chute": false
+  },
+  "source_tier": "flagship",
+  "estimatedFields": [
+    "deorbit, entry and taem times (the Shuttle's spacing before touchdown, STS-31's flown 72 min, 30.5 min and 6.3 min, applied to the X-37B's landing; its own were not published) and deorbit.burnS",
+    "entry.altFt, taem (the Shuttle guidance workbook's nominal values) and approach (the Shuttle's glideslopes, preflare and gear-down heights): the X-37B's approach was not published, so the track is drawn as a Shuttle-like approach scaled to the craft and the HUD shows no airspeed and no glideslope",
+    "touchdown.mainFt, touchdown.noseAfterMainFt and the rollout distances (not published)",
+    "touchdown.met and touchdown.utc to the minute: the published landing time, which may be the touchdown or the wheel stop",
+    "rollout.chute (no drag chute is mentioned in a source read)",
+    "runway.headingDeg (magnetic, from the runway number)"
+  ],
+  "provenance": [
+    {
+      "l": "Wikipedia, Boeing X-37: OTV-4 launched 20 May 2015 15:05 UTC and landed 07 May 2017 11:47 UTC on Shuttle Landing Facility Runway 15; the landings are autonomous, on a runway; Wikipedia, Boeing X-37: landing time (to the minute; touchdown or wheel stop not said) 2017-05-07 11:47 UTC (the scene's light is the Sun at the runway at that instant)",
+      "u": "https://en.wikipedia.org/wiki/Boeing_X-37"
+    },
+    {
+      "l": "Air & Space Forces Magazine, X-37B: it reenters autonomously on command from a ground station and lands conventionally on a runway",
+      "u": "https://www.airandspaceforces.com/weapons/x-37b/"
+    },
+    {
+      "l": "Wikipedia, Shuttle Landing Facility: 15,000 x 300 ft (4,572 x 91 m), runway 15/33",
+      "u": "https://en.wikipedia.org/wiki/Shuttle_Landing_Facility"
+    },
+    {
+      "l": "STS-31 Mission Report (NASA, 1990): the Shuttle spacing used for the estimated times (deorbit burn, entry interface and the major mode change 305 before the main-gear touchdown)",
+      "u": "https://ibiblio.org/apollo/Shuttle/Reports/Mission%20Reports/STS-31%20National%20Space%20Transportation%20System%20Mission%20Report.pdf"
+    },
+    {
+      "l": "AirNav, KTTS: the Shuttle Landing Facility reference point (28.615 N, 80.694 W), runway 15/33, 15,001 x 300 ft; today high-intensity edge lights, ALSF-2 approach lights and a PAPI at each end; True heading 150 (AirNav KTTS: runway 15 lies 150 deg true)",
+      "u": "https://www.airnav.com/airport/KTTS"
+    }
+  ]
+}

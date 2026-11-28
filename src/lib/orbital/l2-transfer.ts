@@ -6,7 +6,9 @@
  * the halo orbit are schematic, and the view says so: NASA publishes neither Roman's transfer
  * trajectory nor its halo's size, only that the halo is "much larger than the Moon's orbit".
  *
- * Kilometres throughout; the scene divides by 1000.
+ * Points are in the scene's axes, km: X along the Sun–Earth line (L2 on +X), Y up out of the
+ * ecliptic, Z across the Sun–Earth line in the ecliptic. The scene and the mission thumbnail both
+ * draw Y as up; an orbit size's in-ecliptic semi-axis (`y`) therefore lies on Z.
  */
 
 export type Vec3 = [number, number, number];
@@ -44,7 +46,7 @@ export function haloPoint(
   distanceKm: number,
   size: OrbitSize = HALO_SCHEMATIC_KM,
 ): Vec3 {
-  return [distanceKm, size.y * Math.cos(angle), size.z * Math.sin(angle)];
+  return [distanceKm, size.z * Math.sin(angle), size.y * Math.cos(angle)];
 }
 
 /** Lissajous frequency ratio and loops drawn: schematic, enough to show the weave. */
@@ -56,8 +58,8 @@ export const LISSAJOUS_LOOPS = 3;
 export function lissajousPoint(angle: number, distanceKm: number, size: OrbitSize): Vec3 {
   return [
     distanceKm,
-    size.y * Math.cos(angle),
     size.z * Math.sin(LISSAJOUS_RATIO * (angle - HALO_ARRIVAL_ANGLE) + HALO_ARRIVAL_ANGLE),
+    size.y * Math.cos(angle),
   ];
 }
 

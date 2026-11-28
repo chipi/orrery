@@ -68,11 +68,22 @@ describe('L2 transfer view (W14, Roman)', () => {
     for (let k = 0; k < 3; k++) expect(liss[0]![k]).toBeCloseTo(join[k]!, 6);
     for (let k = 0; k < 3; k++) expect(halo.at(-1)![k]).toBeCloseTo(halo[0]![k]!, 6);
     expect(liss.length).toBe(64 * LISSAJOUS_LOOPS + 1);
-    expect(Math.abs(liss[64]![2] - liss[0]![2])).toBeGreaterThan(1000);
+    expect(Math.abs(liss[64]![1] - liss[0]![1])).toBeGreaterThan(1000);
     for (const p of liss) {
-      expect(Math.abs(p[1])).toBeLessThanOrEqual(size.y + 1e-6);
-      expect(Math.abs(p[2])).toBeLessThanOrEqual(size.z + 1e-6);
+      expect(Math.abs(p[1])).toBeLessThanOrEqual(size.z + 1e-6);
+      expect(Math.abs(p[2])).toBeLessThanOrEqual(size.y + 1e-6);
     }
+  });
+
+  it('points are in scene axes: out of the ecliptic (z) is up, Y; across the Sun–Earth line (y) is Z', () => {
+    // JWST: about 800,000 km across in the ecliptic, 520,000 km out of it. The scene and the
+    // thumbnail draw Y as up, so the loop must be 520,000 km tall and 800,000 km wide.
+    const size = { y: 800_000, z: 520_000 };
+    const halo = orbitLoop('halo', 1_500_000, size, 360);
+    const up = Math.max(...halo.map((p) => Math.abs(p[1])));
+    const across = Math.max(...halo.map((p) => Math.abs(p[2])));
+    expect(up).toBeCloseTo(520_000, -3);
+    expect(across).toBeCloseTo(800_000, -3);
   });
 
   it('lastBurnIndex names the latest burn already made', () => {

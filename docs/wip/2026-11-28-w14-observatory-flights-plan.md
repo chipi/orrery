@@ -87,6 +87,35 @@ JWST, Euclid and Gaia, built the same day (research: `2026-11-28-l2-missions-res
   unfolded over two weeks (no stowed model); Gaia's Soyuz variant (above). Next: Planck, Herschel,
   WMAP, Spektr-RG; L1 needs the mirrored view.
 
+## Closing W14: the observatory gap (operator, 2026-11-28)
+
+The observatories on /fly: Hubble, Compton, Chandra, SPHEREx, Roman, JWST, Euclid, Gaia. The
+operator agreed to close W14 with the four that fit a view /fly already has:
+
+| Mission | Launch | Rocket profile | View | Card / model |
+|---|---|---|---|---|
+| Spektr-RG | 2019, Baikonur | `proton-m-briz-m` (flew Blok DM-03: vehicle approximate, as Gaia's) | L2 | have both |
+| Hitomi | 2016, Tanegashima | `h-iia` | low-orbit coast, ends with its loss | have both |
+| XMM-Newton | 1999, Kourou | `ariane-5` (flew Ariane 5G) | coast on its 48 h ellipse | have both |
+| Planck + Herschel | 2009, Kourou, one launch | `ariane-5` | L2, two craft | new cards and models |
+
+### For a later release (operator: keep on the to-do list)
+
+Fits a view /fly has, but needs a card and a model (and some a rocket profile):
+
+- IXPE (2021, Falcon 9, low equatorial orbit, stays up).
+- XRISM (2023, H-IIA, low orbit, stays up).
+- WISE / NEOWISE (2009, Delta II, polar orbit).
+- CHEOPS (2019, Soyuz, polar orbit).
+- NuSTAR (2012, Pegasus XL: no profile).
+- Einstein Probe and SVOM (2024, Long March 2C: no profile).
+
+Needs a new view:
+
+- Kepler and Spitzer (Earth-trailing orbits round the Sun; both have card and model).
+- TESS (lunar flyby into the 2:1 lunar-resonant orbit; has card and model).
+- SOHO, DSCOVR, Aditya-L1 (Sun–Earth L1: the L2 view mirrored sunward).
+
 ## Not in scope / flagged
 
 - DART also launched from SLC-4E. Step 1 was built as `launchSiteForPad` (the flight's resolved pad

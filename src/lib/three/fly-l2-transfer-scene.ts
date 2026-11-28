@@ -348,7 +348,7 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
   const halo = orbitLoop(opts.orbitKind ?? 'halo', D, orbitKm).map((p) => new THREE.Vector3(...p));
   scene.add(wideLine(halo, LOOP, 1.8, 0.8, { glow: 0.1 }));
   const haloLabel = labelSprite(opts.labels.halo, '#c4a8ff');
-  haloLabel.position.set(D, -orbitKm.y - 90_000, 0);
+  haloLabel.position.set(D, -orbitKm.z - 90_000, 0);
   scene.add(haloLabel);
 
   // The schematic path: dim in full, bright where flown.

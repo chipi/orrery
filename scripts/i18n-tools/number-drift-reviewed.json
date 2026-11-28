@@ -9,6 +9,11 @@
     "en": "7ee63315ba",
     "tr": "47cd8fc30e"
   },
+  "ar|missions/l2/roman.json|events.3.note": {
+    "why": "\"1 h 23 min\" is \"ساعة و23 دقيقة\" (an hour and 23 minutes): the one is the word \"ساعة\"",
+    "en": "9fe391e853",
+    "tr": "03bf08fa7c"
+  },
   "ar|missions/mars/escapade.json|description": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "061c8546bb",

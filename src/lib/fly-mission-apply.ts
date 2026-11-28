@@ -173,7 +173,7 @@ function computeTimeline(
   const isReturnTrip = m.round_trip === true;
   const flybyOffset = totalT;
   const recorded =
-    m.dest === 'EARTH'
+    m.dest === 'EARTH' || m.dest === 'L2'
       ? undefined
       : m.flight?.events?.find((e) => e.type === 'earth_return')?.met_days;
   const earthReturn = recorded != null && recorded > flybyOffset ? recorded : undefined;
@@ -320,7 +320,7 @@ export function computeMissionApply(
   // LEO sorties, ISS expeditions) reuses the cislunar / Earth-centric view
   // since there is no heliocentric trajectory to draw — Apollo 7 + 9 ride
   // this branch with /fly's cislunar parametric fallback.
-  const isMoonMission = m.dest === 'MOON' || m.dest === 'EARTH';
+  const isMoonMission = m.dest === 'MOON' || m.dest === 'EARTH' || m.dest === 'L2';
   const activeDestination = flyDestinationOf(m) ?? ('mars' as DestinationId);
 
   let cislunarTrajectory: CislunarTrajectory | null = null;

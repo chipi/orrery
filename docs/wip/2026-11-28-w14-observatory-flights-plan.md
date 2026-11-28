@@ -51,6 +51,27 @@ Build:
   1.5 million km; the arc over about 100 days, then a halo loop drawn schematic (its size is not
   published) and labelled so. A lazy chunk: /fly's JS is at 344 of 345 KB.
 
+### Roman: what was built (2026-11-28)
+
+- Sources (NASA unless named): launch 7:26 a.m. EDT; TDRS at 7:33; SECO-2 after a ~2 min burn, a
+  5 min coast, separation T+31:31 (7:57); side boosters at LZ-2 and LZ-40 (centre core expended:
+  NASASpaceFlight; landing ~T+7:40: Space.com, so `approx`); Solar Array Sun Shield from 1 h 23 min;
+  first correction 31 Aug 12:02 EDT, ~3 min, ~40 of 441 lb of fuel; high-gain antenna by 2:03 p.m.
+  EDT 31 Aug; aperture cover by 6:05 a.m. EDT 1 Sep; Wide Field Instrument 11 to 14 Sep;
+  Coronagraph first light 22 Sep; insertion "approximately 100 days after launch, or about early
+  December" (planned: not flown on 2026-11-28). The second correction burn has no published date
+  and is not drawn. Only SpaceX-credited photos exist of the pad and the booster landings: not used.
+- The view is the coast act's lazy `fly-l2-transfer-scene.ts`; pacing in log time; the Moon by date.
+- Open: the master scrubber's coast band stays linear in days, so the first days take a sliver of
+  the bar while playback gives them seconds; the ascent models the side boosters' cutoff at 183 s
+  (Europa Clipper's, expended), not Roman's ~144 s with boostback.
+
+### Next L2 and L1 missions (operator asked 2026-11-28: "should we bring l2 view to some other missions?")
+
+Proposed: JWST, Euclid and Gaia first (fleet cards exist, no missions; JWST's transfer and insertion
+are well documented); then Planck, Herschel, WMAP, Spektr-RG. L1 (SOHO, DSCOVR, Aditya-L1, IMAP)
+needs the view mirrored sunward. Waiting on the operator's pick.
+
 ## Not in scope / flagged
 
 - DART also launched from SLC-4E. Step 1 was built as `launchSiteForPad` (the flight's resolved pad

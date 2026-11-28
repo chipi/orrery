@@ -32283,6 +32283,45 @@
       "rejected_by": null,
       "scored_at": "2026-11-28T01:20:08.419Z",
       "scoring_cost_usd": 0
+    },
+    "/images/missions/roman/01.jpg": {
+      "score": 8,
+      "subject": "Falcon Heavy lifting off from Launch Complex 39A with the Nancy Grace Roman Space Telescope, 30 August 2026 (NASA/Joel Kowsky).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.62,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T08:00:52.510Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/roman/02.jpg": {
+      "score": 8,
+      "subject": "Falcon Heavy with Roman seen crossing the face of the Sun during its climb from Launch Complex 39A, 30 August 2026 (NASA/John Kraus).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T08:00:52.542Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/roman/03.jpg": {
+      "score": 8,
+      "subject": "Falcon Heavy with Roman climbing away above its exhaust cloud, 30 August 2026 (NASA/Joel Kowsky).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T08:00:52.567Z",
+      "scoring_cost_usd": 0
     }
   }
 }

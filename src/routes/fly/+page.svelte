@@ -954,6 +954,7 @@
   const TRAJECTORY_TYPE_LABEL: Record<TrajectoryType, () => string> = {
     suborbital: m.fly_traj_type_suborbital,
     'earth-orbit': m.fly_traj_type_earth_orbit,
+    'l2-transfer': m.fly_traj_type_l2_transfer,
     'cislunar-free-return': m.fly_traj_type_cislunar_free_return,
     cislunar: m.fly_traj_type_cislunar,
     'helio-flyby': m.fly_traj_type_helio_flyby,
@@ -2597,7 +2598,8 @@
       id: m.id,
       dest: m.dest,
       status: m.status ?? 'unknown',
-      view: m.dest === 'MOON' || m.dest === 'EARTH' ? 'cislunar' : 'heliocentric',
+      view:
+        m.dest === 'MOON' || m.dest === 'EARTH' || m.dest === 'L2' ? 'cislunar' : 'heliocentric',
     });
     completedForId = null; // new mission loaded — re-arm the completion event
     applyMissionToPage(flyApplyCtx, m, trajectoryOverride);

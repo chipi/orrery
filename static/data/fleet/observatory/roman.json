@@ -37,5 +37,8 @@
       "u": "https://science.nasa.gov/blogs/roman/2026/06/21/nasas-next-generation-telescope-arrives-in-florida-ahead-of-launch/",
       "t": "deep"
     }
+  ],
+  "linked_missions": [
+    "roman"
   ]
 }

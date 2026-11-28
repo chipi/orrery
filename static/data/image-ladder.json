@@ -21875,5 +21875,30 @@
     1280,
     2048,
     2708
+  ],
+  "/images/missions/roman/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/roman/02": [
+    320,
+    1024,
+    1639,
+    2170
+  ],
+  "/images/missions/roman/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/thumbnails/roman": [
+    736
+  ],
+  "/images/missions/thumbnails/card/roman": [
+    420
   ]
 }

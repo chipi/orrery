@@ -101,6 +101,7 @@ import type { createCinematicBeatState } from '$lib/fly-cinematic-beats';
 import type { resolveQualitySync } from '$lib/quality/quality-tier';
 import type { attachFrameMonitor } from '$lib/quality/frame-monitor';
 import type { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
+import { l2PlayRateDaysPerS } from '$lib/orbital/l2-transfer';
 import type { FlyUpdaters } from '$lib/three/fly-updaters';
 import type { createFlySceneHost } from '$lib/three/fly-scene-host';
 
@@ -1111,10 +1112,11 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // real scale via the hybrid rule), then cross to re-entry at the deorbit seam.
     if (bridge.showCoast && bridge.isPlaying && bridge.coastDurationDays > 0) {
       const COAST_PLAY_S = 22;
-      bridge.coastMetDays = Math.min(
-        bridge.coastDurationDays,
-        bridge.coastMetDays + dt * (bridge.coastDurationDays / COAST_PLAY_S),
-      );
+      // An L2 cruise (Roman) is paced in log time: its first days hold the departure and the Moon.
+      const daysPerS = bridge.earthCoast?.l2
+        ? l2PlayRateDaysPerS(bridge.coastMetDays, bridge.coastDurationDays)
+        : bridge.coastDurationDays / COAST_PLAY_S;
+      bridge.coastMetDays = Math.min(bridge.coastDurationDays, bridge.coastMetDays + dt * daysPerS);
       if (bridge.coastMetDays >= bridge.coastDurationDays && bridge.descentProfile) {
         // Cross to re-entry only once the descent profile has finished its
         // async load — otherwise hold at the final coast frame (coastMetDays

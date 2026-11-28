@@ -41,6 +41,23 @@ export interface EarthOrbitCoast {
    * orbit (no descent and no runway). `capsuleId` is then only a label ('satellite').
    */
   satellite?: boolean;
+  /**
+   * A cruise out to the Sun–Earth L2 point instead of a loop round the Earth (Roman, W14): the coast
+   * act shows the Earth-centred transfer view (`L2TransferScene`), not the low orbit. The apogee
+   * is then the Earth–L2 distance and `revolutions` 0; the HUD draws neither.
+   */
+  l2?: L2Transfer;
+}
+
+export interface L2Transfer {
+  /** Earth to the L2 point, km: about 1.5 million. */
+  distanceKm: number;
+  /** Liftoff, ISO UTC: places the Moon where it was on each day of the cruise. */
+  launchUtc: string;
+  /** Mid-course correction burns, days after launch. */
+  burnsDays: number[];
+  /** The halo-orbit insertion has not happened yet: the view says "planned". */
+  insertionPlanned?: boolean;
 }
 
 const COASTS: Record<string, EarthOrbitCoast> = {
@@ -564,6 +581,27 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     inclinationDeg: 97.99,
     revolutions: 4139,
     coastDurationS: 24267000, // 280.87 days
+  },
+  roman: {
+    // Falcon Heavy from LC-39A on 2026-08-30 11:26 UTC, released at T+31:31 on a direct transfer to
+    // Sun–Earth L2, about 1.5 million km out (NASA Roman launch page). Orbit insertion "approximately
+    // 100 days after launch, or about early December" (NASA Roman blog, 2026-09-14): planned, not
+    // flown, as of 2026-11-28. The first mid-course correction began 2026-08-31 16:02 UTC (NASA
+    // blog); the second, "later this month" (September), has no published date, so it is not drawn.
+    missionId: 'roman',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 1500000,
+    perigeeKm: 1500000,
+    inclinationDeg: 28.6, // LC-39A's latitude; the transfer's plane is not published and not drawn
+    revolutions: 0,
+    coastDurationS: 8640000, // 100 days
+    l2: {
+      distanceKm: 1500000,
+      launchUtc: '2026-08-30T11:26:00Z',
+      burnsDays: [1.19],
+      insertionPlanned: true,
+    },
   },
 };
 

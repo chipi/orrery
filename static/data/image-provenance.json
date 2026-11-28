@@ -125154,6 +125154,126 @@
       "pageid": null,
       "nasa_id": "PIA26280",
       "fetched_at": "2026-11-28T01:20:07.989Z"
+    },
+    {
+      "id": "67ff107395a04364",
+      "path": "/images/missions/roman/01.webp",
+      "source_type": "nasa-images-api",
+      "title": "Nancy Grace Roman Space Telescope Launch (NHQ202608300013)",
+      "author": "NASA/Joel Kowsky",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NHQ202608300013",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NHQ202608300013",
+      "fetched_at": "2026-11-28T08:00:52.244Z"
+    },
+    {
+      "id": "55be7a4b72610d60",
+      "path": "/images/missions/roman/01.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Nancy Grace Roman Space Telescope Launch (NHQ202608300013)",
+      "author": "NASA/Joel Kowsky",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NHQ202608300013",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NHQ202608300013",
+      "fetched_at": "2026-11-28T08:00:52.244Z"
+    },
+    {
+      "id": "61cf4b835122562a",
+      "path": "/images/missions/roman/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "Nancy Grace Roman Space Telescope Launch (NHQ20260830_admin_0001)",
+      "author": "NASA/John Kraus",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NHQ20260830_admin_0001",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NHQ20260830_admin_0001",
+      "fetched_at": "2026-11-28T08:00:52.245Z"
+    },
+    {
+      "id": "5dc8627be728da46",
+      "path": "/images/missions/roman/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Nancy Grace Roman Space Telescope Launch (NHQ20260830_admin_0001)",
+      "author": "NASA/John Kraus",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NHQ20260830_admin_0001",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NHQ20260830_admin_0001",
+      "fetched_at": "2026-11-28T08:00:52.245Z"
+    },
+    {
+      "id": "ca80eb9a8ae58183",
+      "path": "/images/missions/roman/03.webp",
+      "source_type": "nasa-images-api",
+      "title": "Nancy Grace Roman Space Telescope Launch (NHQ202608300040)",
+      "author": "NASA/Joel Kowsky",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NHQ202608300040",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NHQ202608300040",
+      "fetched_at": "2026-11-28T08:00:52.245Z"
+    },
+    {
+      "id": "e8bf1d2bdd62cad0",
+      "path": "/images/missions/roman/03.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Nancy Grace Roman Space Telescope Launch (NHQ202608300040)",
+      "author": "NASA/Joel Kowsky",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NHQ202608300040",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NHQ202608300040",
+      "fetched_at": "2026-11-28T08:00:52.245Z"
     }
   ]
 }

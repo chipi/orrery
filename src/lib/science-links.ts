@@ -74,7 +74,8 @@ export type MissionClass =
   | 'outer-planet'
   | 'small-body'
   | 'inner-system'
-  | 'earth-uncrewed';
+  | 'earth-uncrewed'
+  | 'l2-observatory';
 
 // Mercury, Vostok, Voskhod and Gemini: the first flights, before Apollo and the stations.
 const EARLY_CREWED_LAST_YEAR = 1966;
@@ -95,6 +96,8 @@ export function classifyMission(m: MissionScienceInput): MissionClass {
       return entry ? 'lunar-lander' : 'lunar-orbiter';
     case 'MARS':
       return entry ? 'mars-lander' : 'mars-orbiter';
+    case 'L2':
+      return 'l2-observatory';
     default:
       if (OUTER.has(m.dest)) return 'outer-planet';
       if (INNER.has(m.dest)) return 'inner-system';
@@ -183,6 +186,13 @@ export const MISSION_SCIENCE_CLASSES: Record<MissionClass, ScienceRef[]> = {
     { tab: 'orbits', section: 'orbit-regimes' },
     { tab: 'orbits', section: 'inclination' },
     { tab: 'orbits', section: 'space-debris' },
+  ],
+  'l2-observatory': [
+    { tab: 'orbits', section: 'lagrange-points' },
+    { tab: 'mission-phases', section: 'trans-x-injection' },
+    { tab: 'mission-phases', section: 'tcm' },
+    { tab: 'mission-phases', section: 'launch' },
+    { tab: 'propulsion', section: 'rocket-stages' },
   ],
 };
 

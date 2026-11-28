@@ -2,6 +2,7 @@
 export type TrajectoryType =
   | 'suborbital'
   | 'earth-orbit'
+  | 'l2-transfer'
   | 'cislunar-free-return'
   | 'cislunar'
   | 'helio-flyby'
@@ -25,6 +26,8 @@ export function trajectoryType(o: {
   activeDestination: string;
 }): TrajectoryType {
   if (o.earthCoast?.suborbital) return 'suborbital';
+  // Checked before Earth orbit: the L2 flight rides the Earth-orbit coast act to its own view.
+  if (o.dest?.toUpperCase() === 'L2') return 'l2-transfer';
   if (o.earthCoast || o.dest?.toUpperCase() === 'EARTH') return 'earth-orbit';
   if (o.isMoonMission) return o.isFreeReturn ? 'cislunar-free-return' : 'cislunar';
   if (HELIO_FLYBY_DESTINATIONS.has(o.activeDestination)) return 'helio-flyby';

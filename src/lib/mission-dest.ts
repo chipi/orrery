@@ -9,6 +9,7 @@ import type { DestinationId } from '$lib/physics/transfer/lambert-grid.constants
 /** Every allowed `Mission.dest` / `MissionIndex.dest` value. */
 export const MISSION_CATALOG_DESTS: readonly Destination[] = [
   'EARTH',
+  'L2',
   'MARS',
   'MOON',
   'MERCURY',
@@ -64,6 +65,7 @@ export function missionDestToHeliocentricDestinationId(dest: Destination): Desti
       // grouped with MOON for the cislunar branch).
       return null;
     case 'MOON':
+    case 'L2':
       return null;
     case 'MERCURY':
       return 'mercury';

@@ -3,6 +3,12 @@
   "name": "Falcon Heavy",
   "source_tier": "flagship",
   "payloadKg": 6065,
+  "byMission": {
+    "roman": { "payloadKg": 8200 }
+  },
+  "payloadSeparationDelayByMissionS": {
+    "roman": 1408
+  },
   "recovery": [
     { "part": "strapOns", "outcome": "landed" },
     { "part": "booster", "outcome": "expended" }
@@ -50,6 +56,17 @@
         "landingBurnS": 480,
         "touchdownS": 497,
         "timeClass": "typical"
+      },
+      { "part": "booster", "outcome": "expended" }
+    ],
+    "roman": [
+      {
+        "part": "strapOns",
+        "outcome": "landed",
+        "site": "landing-zone",
+        "siteNames": ["LZ-2", "LZ-40"],
+        "touchdownS": 460,
+        "timeClass": "approx"
       },
       { "part": "booster", "outcome": "expended" }
     ],
@@ -103,6 +120,10 @@
     }
   ],
   "provenance": [
+    {
+      "l": "Roman (W14): side boosters landed at LZ-2 and LZ-40, centre core expended (NASA Roman launch page; NASASpaceFlight launch preview); side-booster engine cutoff ~T+2:24 and landing scheduled ~T+7:40 (NASA Roman blog, 30 August; no flown time found), so the touchdown is approx; separation T+31:31 scheduled (NASA blog), 7:57 EDT flown; delay 1408 s from this model's integrated SECO (483 s), not the flown SECO-1. Payload 8,200 kg: NASA's arrival mass before fuelling (NASA Roman blog, 2026-06-21); the fuelled mass is not published",
+      "u": "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/"
+    },
     {
       "l": "Booster recovery per flight (0.9.11 F2): Psyche's side boosters landing burn T+8:00, landing 8:17 on LZ-1 and LZ-2, centre core expended (NASA); OTV-7 same landing zones, centre core expended, times are Psyche's (none found); Europa Clipper expended all three cores. docs/wip/2026-11-22-booster-recovery-sourced.md",
       "u": "https://science.nasa.gov/blogs/psyche/2023/10/13/key-milestones-for-todays-psyche-launch"

@@ -1,0 +1,75 @@
+/**
+ * Geometry and timing of the /fly transfer view out to the Sun–Earth L2 point (Roman, W14).
+ *
+ * Earth-centred, in the frame that turns with the Sun–Earth line: the Sun lies along −X, L2 on +X
+ * about 1.5 million km out. Only the Moon's orbit and the L2 distance are to scale. The path and
+ * the halo orbit are schematic, and the view says so: NASA publishes neither Roman's transfer
+ * trajectory nor its halo's size, only that the halo is "much larger than the Moon's orbit".
+ *
+ * Kilometres throughout; the scene divides by 1000.
+ */
+
+export type Vec3 = [number, number, number];
+
+/** Mean Earth–Moon distance, km. */
+export const MOON_ORBIT_KM = 384_400;
+
+/** Halo semi-axes, km: schematic, chosen larger than the Moon's orbit as NASA describes. */
+export const HALO_SCHEMATIC_KM = { y: 700_000, z: 400_000 } as const;
+
+/** Where on the halo the path joins it (radians round the loop): a schematic choice. */
+export const HALO_ARRIVAL_ANGLE = -2.3;
+
+/**
+ * Time constant of the schematic outbound distance profile, days: fast while the launch speed
+ * lasts, past the Moon's distance in about two days, then a long, slow approach. Roman's own
+ * distance over time is not published.
+ */
+export const DEPART_TAU_DAYS = 6.6;
+
+/** A point on the schematic halo round L2 at `angle` (radians), km. */
+export function haloPoint(angle: number, distanceKm: number): Vec3 {
+  return [distanceKm, HALO_SCHEMATIC_KM.y * Math.cos(angle), HALO_SCHEMATIC_KM.z * Math.sin(angle)];
+}
+
+/** Control points of the schematic path from the Earth to where it joins the halo, km. */
+export function transferControlPoints(distanceKm: number): Vec3[] {
+  const [hx, hy, hz] = haloPoint(HALO_ARRIVAL_ANGLE, distanceKm);
+  return [
+    [8_000, 0, 0],
+    [0.12 * hx, 0.1 * hy, 0.1 * hz],
+    [0.4 * hx, 0.45 * hy, 0.4 * hz],
+    [0.75 * hx, 0.85 * hy, 0.8 * hz],
+    [hx, hy, hz],
+  ];
+}
+
+/** Share of the path (0..1) flown `days` into a cruise of `totalDays`: schematic, see DEPART_TAU_DAYS. */
+export function l2PathShare(days: number, totalDays: number): number {
+  if (totalDays <= 0) return 1;
+  const d = Math.min(Math.max(days, 0), totalDays);
+  return (1 - Math.exp(-d / DEPART_TAU_DAYS)) / (1 - Math.exp(-totalDays / DEPART_TAU_DAYS));
+}
+
+/** Index of the last burn at or before `days` (−1 if none yet). */
+export function lastBurnIndex(burnsDays: readonly number[], days: number): number {
+  let i = -1;
+  for (let k = 0; k < burnsDays.length; k++) if (burnsDays[k]! <= days) i = k;
+  return i;
+}
+
+/** Wall seconds an L2 cruise plays for on /fly (the low-orbit coast plays 22). */
+export const L2_PLAY_S = 26;
+/** Days constant of the cruise's playback pace: below it the clock slows, so the departure and the
+ *  pass through the Moon's distance get seconds on screen instead of a blink. */
+export const L2_PACE_DAYS = 0.5;
+
+/**
+ * How fast /fly's play clock advances an L2 cruise, days per wall second, `days` into it: even
+ * in log(1 + days / L2_PACE_DAYS), so the whole cruise takes L2_PLAY_S and its first day about a
+ * fifth of that. The HUD clock still reads the real mission time.
+ */
+export function l2PlayRateDaysPerS(days: number, totalDays: number): number {
+  const u = Math.log(1 + totalDays / L2_PACE_DAYS);
+  return ((L2_PACE_DAYS + Math.max(0, days)) * u) / L2_PLAY_S;
+}

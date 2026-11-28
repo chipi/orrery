@@ -37,6 +37,12 @@ import { orbitPath, earthOrbitPath } from '../src/lib/physics/transfer/mission-a
 import { predictShipPosAtMet } from '../src/lib/physics/transfer/predict-ship-pos';
 import { getEarthOrbitCoast } from '../src/lib/orbital/earth-orbit-registry';
 import {
+  MOON_ORBIT_KM,
+  haloPoint,
+  transferControlPoints,
+  type Vec3,
+} from '../src/lib/orbital/l2-transfer';
+import {
   A_MOON_KM,
   R_EARTH_KM,
   R_MOON_KM,
@@ -364,6 +370,64 @@ function leoScene(m: MissionRec): Scene {
   return { kind: 'leo', paths: [], rings: [], discs: [], marks: [], fit: [], caption, leo: c };
 }
 
+/** The L2 cruise (Roman, W14) as /fly's transfer view draws it: the Moon's orbit and the distance to
+ *  scale, the path and the halo schematic (geometry in $lib/orbital/l2-transfer), seen obliquely. */
+function l2Scene(m: MissionRec): Scene {
+  const c = getEarthOrbitCoast(m.id);
+  if (!c?.l2) throw new Error('no L2 descriptor');
+  const D = c.l2.distanceKm;
+  const k = 1 / D;
+  const P = ([x, y, z]: Vec3): Pt => ({ x: (x + 0.4 * z) * k, y: (-0.8 * y + 0.45 * z) * k });
+  // A uniform Catmull-Rom through the control points, close to the scene's curve.
+  const cp = transferControlPoints(D);
+  const path: Pt[] = [];
+  for (let i = 0; i < cp.length - 1; i++) {
+    const p0 = cp[Math.max(0, i - 1)]!;
+    const p1 = cp[i]!;
+    const p2 = cp[i + 1]!;
+    const p3 = cp[Math.min(cp.length - 1, i + 2)]!;
+    for (let j = 0; j < 24; j++) {
+      const t = j / 24;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const v = [0, 1, 2].map(
+        (a) =>
+          0.5 *
+          (2 * p1[a]! +
+            (-p0[a]! + p2[a]!) * t +
+            (2 * p0[a]! - 5 * p1[a]! + 4 * p2[a]! - p3[a]!) * t2 +
+            (-p0[a]! + 3 * p1[a]! - 3 * p2[a]! + p3[a]!) * t3),
+      ) as Vec3;
+      path.push(P(v));
+    }
+  }
+  path.push(P(cp[cp.length - 1]!));
+  const halo: Pt[] = [];
+  for (let i = 0; i <= 120; i++) halo.push(P(haloPoint((i / 120) * Math.PI * 2, D)));
+  const moon: Pt[] = [];
+  for (let i = 0; i <= 120; i++) {
+    const a = (i / 120) * Math.PI * 2;
+    moon.push(P([MOON_ORBIT_KM * Math.cos(a), 0, MOON_ORBIT_KM * Math.sin(a)]));
+  }
+  const scene: Scene = {
+    kind: 'cislunar',
+    paths: [{ pts: path }, { pts: halo, dashed: true, hot: true }],
+    rings: [{ pts: moon, body: 'moon' }],
+    discs: [{ p: { x: 0, y: 0 }, r: 0.012, color: BODY.earth }],
+    marks: [
+      { p: path[0]!, label: 'LAUNCH', kind: 'launch' },
+      {
+        p: path[path.length - 1]!,
+        label: c.l2.insertionPlanned ? 'L2 HALO (PLANNED)' : 'L2 HALO',
+        kind: 'arrival',
+      },
+    ],
+    fit: [...path, ...halo, ...moon],
+    caption: `${m.transit_days} D · SUN–EARTH L2 · 1.5 MILLION KM · PATH AND HALO SCHEMATIC`,
+  };
+  return scene;
+}
+
 function placeholderScene(m: MissionRec): Scene {
   const o = overlayFor(m);
   return {
@@ -382,6 +446,7 @@ function placeholderScene(m: MissionRec): Scene {
 export function sceneFor(m: MissionRec): Scene {
   if (m.dest === 'MOON' && m.flight) return cislunarScene(m);
   if (m.dest === 'EARTH') return getEarthOrbitCoast(m.id) ? leoScene(m) : placeholderScene(m);
+  if (m.dest === 'L2') return getEarthOrbitCoast(m.id)?.l2 ? l2Scene(m) : placeholderScene(m);
   if (m.flight) return helioScene(m);
   return placeholderScene(m);
 }

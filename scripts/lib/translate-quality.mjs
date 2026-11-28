@@ -167,7 +167,10 @@ export function knownDigitNames() {
               // "Earth-Moon L2" → "L2" (ordinary words get translated), but only if
               // a letter-bearing designation remains: "Mars 3" is a mission name.
               const stripped = base
-                .replace(/^((Earth|Moon|Sun|Mars|Lunar|Earth-Moon|Sun-Earth|Earth–Moon)\s+)+/, '')
+                .replace(
+                  /^((Earth|Moon|Sun|Mars|Lunar|Earth-Moon|Sun-Earth|Sun–Earth|Earth–Moon)\s+)+/,
+                  '',
+                )
                 .trim();
               if (stripped !== base && /[A-Za-z]/.test(stripped)) base = stripped;
               if (/\d/.test(base) && /[A-Za-z]/.test(base)) KNOWN.add(base);
@@ -262,6 +265,9 @@ const GAZETTEER_SKIP = new Set([
   'Cygnus Standard',
   'Cygnus Enhanced',
   'Hope',
+  // the mission's "Roman Space Telescope" leaves the adjective ("Greek and Roman mythology");
+  // "Nancy Grace Roman" from the fleet entry still guards the telescope's name
+  'Roman',
   // "Docking Module" (Mir): once its generic tail is stripped, "Docking" is the ordinary word
   'Docking',
   // launch sites named for their place: the place is geography (Алкантара), the rest

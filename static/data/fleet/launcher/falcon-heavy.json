@@ -36,7 +36,8 @@
     "falcon-heavy-demo",
     "otv-7",
     "psyche-mission",
-    "europa-clipper"
+    "europa-clipper",
+    "roman"
   ],
   "specs": {
     "height_m": 70,

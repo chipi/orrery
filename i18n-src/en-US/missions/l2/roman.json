@@ -1,0 +1,72 @@
+{
+  "name": "Roman Space Telescope",
+  "vehicle": "Falcon Heavy",
+  "payload": "Nancy Grace Roman Space Telescope, about 8,200 kg before fuelling: a 2.4 m telescope with the Wide Field Instrument and the Coronagraph Instrument",
+  "delta_v": "~12.5 km/s (to a transfer toward Sun–Earth L2; estimate)",
+  "type": "WIDE-FIELD INFRARED SURVEY · ACTIVE",
+  "first": "Built to send home more data than any NASA astrophysics mission before it: Hubble's infrared sharpness over a field of view at least 100 times larger",
+  "description": "The Nancy Grace Roman Space Telescope left Kennedy Space Center on a Falcon Heavy on 30 August 2026 at 11:26 UTC. The two side boosters flew back to Landing Zones 2 and 40 at Cape Canaveral; the centre core was expended. The second stage burned twice and released Roman 31 minutes after liftoff on a roughly three-month transfer to the Sun–Earth L2 point, about 1.5 million km beyond the Earth on the side away from the Sun. Within an hour and a half its Solar Array Sun Shield was confirmed deployed; the next day it made its first course correction, so precise that it used about a tenth of the fuel set aside for it, and swung out its high-gain antenna, and on 1 September it raised its aperture cover. In September the team switched on the Wide Field Instrument, its main camera, and the Coronagraph saw its first starlight. It is due to enter a halo orbit round L2 about 100 days after launch, in early December 2026, where it will map the sky to study dark energy, dark matter and planets round other stars.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Falcon Heavy from LC-39A, Kennedy Space Center, 30 August 2026, 11:26 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0053,
+      "label": "SIDE BOOSTERS LAND",
+      "note": "Back at Landing Zones 2 and 40, scheduled about T+7:40; the centre core expended.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0219,
+      "label": "ROMAN SEPARATES",
+      "note": "T+31:31, after the second stage's second burn, on its way to L2.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0576,
+      "label": "SOLAR ARRAY SUN SHIELD",
+      "note": "Confirmed deployed 1 h 23 min after launch.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.19,
+      "label": "COURSE CORRECTION 1",
+      "note": "About 3 min from 12:02 p.m. EDT on 31 August; about 40 of 441 lb of fuel used.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.28,
+      "label": "HIGH-GAIN ANTENNA",
+      "note": "Swung out in about 4 min, done at 18:03 UTC on 31 August.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.94,
+      "label": "APERTURE COVER",
+      "note": "Raised on three booms, done at 6:05 a.m. EDT on 1 September.",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "WIDE FIELD INSTRUMENT ON",
+      "note": "Cooled from 11 September, 18 detectors on; focus checked 13 September.",
+      "type": "nominal"
+    },
+    {
+      "met": 23,
+      "label": "CORONAGRAPH FIRST LIGHT",
+      "note": "22 September: a faint star in the Large Magellanic Cloud.",
+      "type": "nominal"
+    },
+    {
+      "met": 100,
+      "label": "L2 INSERTION (PLANNED)",
+      "note": "About 100 days after launch, early December 2026: a halo orbit round L2.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Falcon Heavy second stage"
+}

@@ -634,6 +634,9 @@ export default defineConfig(({ mode, command }) => {
           // instantiate Three.js jsdom can't run; the pure earth-orbit-registry
           // keeps its *.test.ts.
           'src/lib/three/fly-leo-coast-scene.ts',
+          // The L2 transfer view (W14) is the same kind of render; its geometry and timing
+          // ($lib/orbital/l2-transfer) keep their *.test.ts.
+          'src/lib/three/fly-l2-transfer-scene.ts',
           'src/lib/three/capsule-models.ts',
           // Cruise-phase procedural craft — the per-mission interplanetary
           // spacecraft (interplanetary-spacecraft-models) + their lander-cruise

@@ -1,0 +1,72 @@
+{
+  "name": "Roman Space Telescope",
+  "vehicle": "Falcon Heavy",
+  "payload": "Nancy Grace Roman Space Telescope, cerca de 8.200 kg antes do abastecimento: um telescópio de 2,4 m com o Wide Field Instrument e o Coronagraph Instrument",
+  "delta_v": "~12,5 km/s (para uma transferência rumo ao ponto L2 Sol-Terra; estimativa)",
+  "type": "LEVANTAMENTO INFRAVERMELHO DE CAMPO AMPLO · ATIVO",
+  "first": "Construído para enviar à Terra mais dados do que qualquer missão de astrofísica da NASA anterior: a nitidez infravermelha do Hubble sobre um campo de visão pelo menos 100 vezes maior",
+  "description": "O Nancy Grace Roman Space Telescope deixou o Centro Espacial Kennedy em um Falcon Heavy em 30 de agosto de 2026 às 11:26 UTC. Os dois propulsores laterais voltaram às Landing Zones 2 e 40 no Cabo Canaveral; o núcleo central foi descartado. O segundo estágio queimou duas vezes e soltou o Roman 31 minutos após a decolagem em uma transferência de cerca de três meses rumo ao ponto L2 Sol-Terra, a cerca de 1,5 milhão de km além da Terra, no lado oposto ao Sol. Em uma hora e meia, o desdobramento de seu escudo solar com painéis solares foi confirmado; no dia seguinte fez sua primeira correção de curso, tão precisa que usou cerca de um décimo do combustível reservado para ela, e abriu sua antena de alto ganho, e em 1º de setembro levantou a tampa de sua abertura. Em setembro, a equipe ligou o Wide Field Instrument, sua câmera principal, e o Coronagraph viu sua primeira luz estelar. Está previsto que entre em uma órbita de halo ao redor de L2 cerca de 100 dias após o lançamento, no início de dezembro de 2026, onde mapeará o céu para estudar a energia escura, a matéria escura e planetas ao redor de outras estrelas.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANÇAMENTO",
+      "note": "Falcon Heavy de LC-39A, Centro Espacial Kennedy, 30 de agosto de 2026, 11:26 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0053,
+      "label": "PROPULSORES LATERAIS POUSAM",
+      "note": "De volta às Landing Zones 2 e 40, previsto por volta de T+7:40; o núcleo central descartado.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0219,
+      "label": "ROMAN SE SEPARA",
+      "note": "T+31:31, após a segunda queima do segundo estágio, a caminho de L2.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0576,
+      "label": "ESCUDO SOLAR COM PAINÉIS SOLARES",
+      "note": "Desdobramento confirmado 1 h 23 min após o lançamento.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.19,
+      "label": "CORREÇÃO DE CURSO 1",
+      "note": "Cerca de 3 min a partir das 12:02 EDT de 31 de agosto; cerca de 40 de 441 lb de combustível usados.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.28,
+      "label": "ANTENA DE ALTO GANHO",
+      "note": "Aberta em cerca de 4 min, concluída às 18:03 UTC de 31 de agosto.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.94,
+      "label": "TAMPA DA ABERTURA",
+      "note": "Levantada em três hastes, concluída às 6:05 EDT de 1º de setembro.",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "WIDE FIELD INSTRUMENT LIGADO",
+      "note": "Resfriado desde 11 de setembro, 18 detectores ligados; foco verificado em 13 de setembro.",
+      "type": "nominal"
+    },
+    {
+      "met": 23,
+      "label": "PRIMEIRA LUZ DO CORONAGRAPH",
+      "note": "22 de setembro: uma estrela fraca na Grande Nuvem de Magalhães.",
+      "type": "nominal"
+    },
+    {
+      "met": 100,
+      "label": "INSERÇÃO EM ÓRBITA AO REDOR DE L2 (PREVISTA)",
+      "note": "Cerca de 100 dias após o lançamento, início de dezembro de 2026: uma órbita de halo ao redor de L2.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "segundo estágio do Falcon Heavy"
+}

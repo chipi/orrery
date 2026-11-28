@@ -48,6 +48,8 @@ const FLY_CRAFT: Record<string, readonly [string, string]> = {
   ...Object.fromEntries(
     [1, 2, 3, 4, 5, 6, 7].map((n) => [`otv-${n}`, ['winged', 'x37b'] as const]),
   ),
+  // An observatory left in Earth orbit (W14): the coast flies the observatory alone.
+  spherex: ['observatories', 'spherex'],
   'parker-solar-probe': ['inner-solar', 'parker-solar-probe'],
   'solar-orbiter': ['inner-solar', 'solar-orbiter'],
   // The Roadster on its adapter; the second stage it stayed on is not drawn.
@@ -193,6 +195,12 @@ const CRUISE_DOCKED: Record<string, readonly [string, string]> = Object.fromEntr
   ]),
 );
 
+/** What rode under the craft on the launcher and stayed on the stage when the craft left (ascent
+ *  only): the ESPA ring with the four PUNCH satellites under SPHEREx (showcase/rideshare.ts). */
+const ASCENT_STACK: Record<string, readonly [string, string]> = {
+  spherex: ['rideshare', 'buildPunchEspaRing'],
+};
+
 /** Stacks built from a family's own builders (the name in `FLY_CRAFT` is the key here). */
 const COMPOSED: Record<string, (family: Record<string, unknown>) => THREE.Group> = {
   lunokhodOnStage,
@@ -204,6 +212,7 @@ export const FLY_CRAFT_MISSIONS = Object.keys(FLY_CRAFT);
 const loaded = new Map<string, { build: () => THREE.Group; diameterM?: number }>();
 const loadedTargets = new Map<string, () => THREE.Group>();
 const loadedCruiseTargets = new Map<string, () => THREE.Group>();
+const loadedAscentStacks = new Map<string, () => THREE.Group>();
 
 async function loadBuilder(
   src: readonly [string, string],
@@ -233,14 +242,17 @@ export async function preloadFlyCraft(missionId: string): Promise<boolean> {
   if (!src) return false;
   const dock = DOCKED[missionId];
   const cruise = CRUISE_DOCKED[missionId];
-  const [craft, target, cruiseTarget] = await Promise.all([
+  const below = ASCENT_STACK[missionId];
+  const [craft, target, cruiseTarget, ascentStack] = await Promise.all([
     loadBuilder(src),
     dock ? loadBuilder(dock.target) : Promise.resolve(null),
     cruise ? loadBuilder(cruise) : Promise.resolve(null),
+    below ? loadBuilder(below) : Promise.resolve(null),
   ]);
   if (!craft) return false;
   if (target) loadedTargets.set(missionId, target.build);
   if (cruiseTarget) loadedCruiseTargets.set(missionId, cruiseTarget.build);
+  if (ascentStack) loadedAscentStacks.set(missionId, ascentStack.build);
   loaded.set(missionId, craft);
   return true;
 }
@@ -256,6 +268,13 @@ export function flyCraft(missionId: string | undefined): THREE.Group | null {
   const stowed = STOWED[missionId!];
   if (stowed) g.traverse((o) => void (stowed.includes(o.name) && (o.visible = false)));
   return g;
+}
+
+/** What rode under the mission's craft and stayed on the launcher's stage after separation
+ *  (SPHEREx's PUNCH ring), if preloaded. Metres, base at y = 0. */
+export function flyAscentStack(missionId: string | undefined): THREE.Group | null {
+  const below = missionId ? loadedAscentStacks.get(missionId) : undefined;
+  return below ? below() : null;
 }
 
 /** The mission's craft as it flew between Earth and the Moon: the CSM docked nose-down on the

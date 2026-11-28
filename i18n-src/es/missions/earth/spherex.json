@@ -1,0 +1,48 @@
+{
+  "name": "SPHEREx",
+  "vehicle": "Falcon 9 Block 5",
+  "payload": "Telescopio de sondeo infrarrojo de todo el cielo SPHEREx, 502 kg, con los cuatro satélites de heliofísica PUNCH de la NASA sobre un anillo debajo de él",
+  "delta_v": "~9,8 km/s (órbita terrestre baja polar; estimación)",
+  "type": "SONDEO INFRARROJO DE TODO EL CIELO · ACTIVO",
+  "first": "La primera misión de la NASA que cartografía todo el cielo en 102 colores infrarrojos, lanzada con los cuatro satélites PUNCH",
+  "description": "SPHEREx, el telescopio de sondeo infrarrojo de todo el cielo de la NASA, partió de Vandenberg en un Falcon 9 el 12 de marzo de 2025 a las 03:10 UTC, volando hacia el sur sobre el Pacífico. El propulsor aterrizó junto a la plataforma unos ocho minutos después. La segunda etapa avanzó sin empuje, se reencendió durante unos 40 segundos y liberó a SPHEREx 42 minutos después del despegue en una órbita polar heliosíncrona de unos 650 km de altura que lo mantiene sobre la línea entre el día y la noche, a unos 98 minutos por vuelta. Diez minutos después, los cuatro satélites PUNCH, que habían viajado sobre un anillo debajo de él, se liberaron en pares. SPHEREx expulsó su cubierta antipolvo el 18 de marzo, empezó a cartografiar en mayo y terminó su primer mapa de todo el cielo en diciembre de 2025; otros tres siguen en su misión principal de dos años.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DESPEGUE",
+      "note": "Falcon 9 desde SLC-4E, Vandenberg, 12 de marzo de 2025, 03:10 UTC; hacia el sur sobre el Pacífico.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0054,
+      "label": "ATERRIZA EL PROPULSOR",
+      "note": "B1088, tercer vuelo, en la Landing Zone 4 poco menos de 8 min después del despegue.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0292,
+      "label": "SPHEREX SE SEPARA",
+      "note": "42 min después del despegue, tras un reencendido de 40 s de la segunda etapa hacia la órbita de 650 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0365,
+      "label": "PUNCH DESPLEGADOS",
+      "note": "Los cuatro satélites PUNCH dejan el anillo en pares a los 52 y 53 min aproximadamente.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.0,
+      "label": "CUBIERTA ANTIPOLVO FUERA",
+      "note": "Expulsada el 18 de marzo de 2025, abriendo el telescopio.",
+      "type": "nominal"
+    },
+    {
+      "met": 281,
+      "label": "PRIMER MAPA DE TODO EL CIELO",
+      "note": "Completado en diciembre de 2025, tras cartografiar desde mayo; faltan tres más.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "segunda etapa del Falcon 9"
+}

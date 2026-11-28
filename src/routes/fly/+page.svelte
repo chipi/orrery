@@ -105,7 +105,7 @@
   import FdPhaseMarkerLabel from '$lib/components/FdPhaseMarkerLabel.svelte';
   import FlybyDebugViewer from '$lib/components/FlybyDebugViewer.svelte';
   import LaunchDirectorDebugViewer from '$lib/components/LaunchDirectorDebugViewer.svelte';
-  import { resolveLaunchContext } from '$lib/launches/launch-instant';
+  import { launchSiteForPad, resolveLaunchContext } from '$lib/launches/launch-instant';
   import type { PadSpec } from '$lib/launches/pad-family';
   import type { LaunchInstant } from '$lib/orbital/launch-sun';
   import type { DirectorDebugData } from '$lib/orbital/launch-director-debug-plot';
@@ -407,6 +407,7 @@
     missionId: mission.id,
     launcherHeightM,
     injectionBurn: launchInjectionBurn,
+    launchAzimuthDeg: mission.flight?.launch?.azimuth_deg,
     // The Shuttle's orbiter and its era (SILTS, the white tanks of STS-1 and STS-2).
     flight: {
       orbiterId: mission.fleet_refs?.find((r) => r.role === 'spacecraft')?.id,
@@ -453,7 +454,9 @@
         launchSepDelayS = payloadSeparationDelayFor(p, mission.id);
         // The flight's own launch (payload, a suborbital cutoff) merged once here, so the scene
         // and the play bar integrate the same ascent.
-        launchProfile = profileForMission(p, mission.id);
+        // A flight from another pad than the vehicle's usual one (DART, SPHEREx) is drawn there.
+        const flown = profileForMission(p, mission.id);
+        launchProfile = { ...flown, launchSite: launchSiteForPad(flown.launchSite, ctx?.pad) };
         dispatchPhase({ type: 'startLaunch' });
       })
       .catch(dataLoadFailed);

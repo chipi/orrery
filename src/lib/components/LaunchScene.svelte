@@ -109,6 +109,8 @@
     launcherHeightM?: number;
     /** The flight the launcher is drawn for (the Shuttle's orbiter and launch date). */
     flight?: LauncherLook;
+    /** The flight's launch azimuth (deg from north) when it did not head east. */
+    launchAzimuthDeg?: number;
     /** The post-SECO injection burn (RFC-034 §3.1); null when the mission has no
      *  kick/upper injection stage — the beat is then absent. */
     injectionBurn?: InjectionBurnParams | null;
@@ -481,6 +483,7 @@
       launchSite,
       lonTextureOffsetDeg: dbgNum('off'),
       siteYawDeg: dbgNum('yaw'),
+      launchAzimuthDeg: dbgNum('az') ?? mission.launchAzimuthDeg,
       vehicleLengthKm: VEHICLE_LENGTH_KM,
       schedule,
       events: summary.events,

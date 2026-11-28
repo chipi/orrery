@@ -760,7 +760,7 @@ function paintLeo(ctx: CanvasRenderingContext2D, scene: Scene, geo: Geo) {
     ctx.textAlign = 'left';
     ctx.fillText('LAUNCH', a0.X + 10 * SW, a0.Y + 2 * SW);
     ctx.textAlign = 'right';
-    ctx.fillText('DEORBIT BURN', a1.X - 10 * SW, a1.Y + 2 * SW);
+    ctx.fillText(c.satellite ? 'IN ORBIT' : 'DEORBIT BURN', a1.X - 10 * SW, a1.Y + 2 * SW);
   }
   ctx.fillStyle = AMBER;
   ctx.textAlign = 'center';

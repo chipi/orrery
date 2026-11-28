@@ -81,6 +81,9 @@ export interface FlightLaunch {
   c3_km2_s2?: number;
   declination_deg?: number;
   mass_at_tli_kg?: number;
+  /** Launch azimuth (deg from north) when the flight did not head east: the /fly ascent turns
+   *  the globe so this bearing faces downrange. */
+  azimuth_deg?: number;
   source?: string;
 }
 

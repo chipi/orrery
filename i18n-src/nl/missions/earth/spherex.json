@@ -1,0 +1,48 @@
+{
+  "name": "SPHEREx",
+  "vehicle": "Falcon 9 Block 5",
+  "payload": "SPHEREx, infraroodtelescoop voor een survey van de hele hemel, 502 kg, met de vier heliofysicasatellieten PUNCH van NASA op een ring eronder",
+  "delta_v": "~9,8 km/s (polaire lage baan om de aarde; schatting)",
+  "type": "INFRAROOD-SURVEY VAN DE HELE HEMEL · ACTIEF",
+  "first": "NASA's eerste missie die de hele hemel in kaart brengt in 102 infraroodkleuren, gelanceerd met de vier PUNCH-satellieten",
+  "description": "SPHEREx, de infraroodtelescoop van NASA voor een survey van de hele hemel, verliet Vandenberg op een Falcon 9 op 12 maart 2025 om 03:10 UTC en vloog naar het zuiden over de Stille Oceaan. De booster landde ongeveer acht minuten later naast het lanceerplatform. De tweede trap gleed door, ontstak opnieuw voor ongeveer 40 seconden en zette SPHEREx 42 minuten na de lancering uit in een polaire, zonsynchrone baan op ongeveer 650 km hoogte die hem boven de lijn tussen dag en nacht houdt, ongeveer 98 minuten per omloop. Tien minuten later werden de vier PUNCH-satellieten, die op een ring eronder hadden meegereisd, in paren uitgezet. SPHEREx wierp zijn stofkap op 18 maart af, begon in mei met het in kaart brengen en voltooide in december 2025 zijn eerste kaart van de hele hemel; drie volgen er nog in zijn tweejarige hoofdmissie.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Falcon 9 vanaf SLC-4E, Vandenberg, 12 maart 2025, 03:10 UTC; naar het zuiden over de Stille Oceaan.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0054,
+      "label": "BOOSTER LANDT",
+      "note": "B1088, derde vlucht, op Landing Zone 4 iets minder dan 8 min na de lancering.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0292,
+      "label": "SPHEREX SCHEIDT",
+      "note": "42 min na de lancering, na een herstart van 40 s van de tweede trap naar de baan van 650 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0365,
+      "label": "PUNCH UITGEZET",
+      "note": "De vier PUNCH-satellieten verlaten de ring in paren na ongeveer 52 en 53 min.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.0,
+      "label": "STOFKAP AF",
+      "note": "Afgeworpen op 18 maart 2025, waarmee de telescoop opengaat.",
+      "type": "nominal"
+    },
+    {
+      "met": 281,
+      "label": "EERSTE KAART VAN DE HELE HEMEL",
+      "note": "Voltooid in december 2025, na in kaart brengen sinds mei; nog drie te gaan.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "tweede trap van de Falcon 9"
+}

@@ -247,6 +247,12 @@
               "minimum": 0,
               "maximum": 500000
             },
+            "azimuth_deg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 360,
+              "description": "Launch azimuth (deg from north) for a flight that did not head east (a polar launch). The /fly ascent turns the globe so this bearing faces downrange. Absent = eastbound."
+            },
             "source": {
               "type": "string",
               "minLength": 1

@@ -32231,6 +32231,58 @@
       "rejected_by": null,
       "scored_at": "2026-11-27T23:10:03.808Z",
       "scoring_cost_usd": 0
+    },
+    "/images/missions/spherex/01.jpg": {
+      "score": 8,
+      "subject": "Falcon 9 lifting off from Space Launch Complex 4 East at Vandenberg with SPHEREx and the four PUNCH satellites, 11 March 2025 (NASA/Jim Ross).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.53,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T01:20:08.188Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spherex/02.jpg": {
+      "score": 8,
+      "subject": "Long exposure of the Falcon 9 first stage coming back to Landing Zone 4 at Vandenberg after the SPHEREx/PUNCH launch, 11 March 2025 (NASA/Jim Ross).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T01:20:08.244Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spherex/03.jpg": {
+      "score": 8,
+      "subject": "The Falcon 9 carrying SPHEREx and PUNCH standing at Space Launch Complex 4 East on the California coast, three days before launch, 8 March 2025 (NASA/Jim Ross).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.47,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T01:20:08.266Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spherex/04.jpg": {
+      "score": 8,
+      "subject": "Some of SPHEREx's first images, taken 27 March 2025: the six detector images of one exposure, infrared wavelengths shown in assigned visible colours (NASA/JPL-Caltech).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T01:20:08.419Z",
+      "scoring_cost_usd": 0
     }
   }
 }

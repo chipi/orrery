@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { resolveLaunchContext, resolveLaunchInstant } from './launch-instant';
+import { launchSiteForPad, resolveLaunchContext, resolveLaunchInstant } from './launch-instant';
 
 const sts34 = {
   orrery_mission_ref: null,
@@ -182,5 +182,29 @@ describe('resolveLaunchInstant', () => {
       ),
     ).toBeNull();
     expect(await resolveLaunchInstant({ missionId: 'dart' }, cape, fakeFetch({}))).toBeNull();
+  });
+});
+
+describe('launchSiteForPad', () => {
+  const slc40 = { lat: 28.56, lon: -80.58, name: 'SLC-40 · Cape Canaveral' };
+  it("keeps the profile's site when the pad is that site", () => {
+    expect(launchSiteForPad(slc40, { lat: 28.5618, lon: -80.577, name: 'SLC-40' })).toBe(slc40);
+    expect(launchSiteForPad(slc40, null)).toBe(slc40);
+  });
+  it('moves the launch to a pad elsewhere (DART and SPHEREx from Vandenberg SLC-4E)', () => {
+    expect(
+      launchSiteForPad(slc40, {
+        id: 'vandenberg-slc-4e',
+        lat: 34.632,
+        lon: -120.6107,
+        name: 'SLC-4E',
+      }),
+    ).toEqual({ lat: 34.632, lon: -120.6107, name: 'SLC-4E' });
+  });
+  it('uses the pad when the profile has no site', () => {
+    expect(launchSiteForPad(undefined, { lat: 5.236, lon: -52.77 })).toEqual({
+      lat: 5.236,
+      lon: -52.77,
+    });
   });
 });

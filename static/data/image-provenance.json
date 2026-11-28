@@ -124994,6 +124994,166 @@
       "pageid": null,
       "nasa_id": null,
       "fetched_at": "2026-11-27T23:10:03.664Z"
+    },
+    {
+      "id": "c6513801bafe5948",
+      "path": "/images/missions/spherex/01.webp",
+      "source_type": "nasa-images-api",
+      "title": "SPHEREx/PUNCH Rocket launch (AFRC2025-0036-22)",
+      "author": "NASA/Jim Ross",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/AFRC2025-0036-22",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "AFRC2025-0036-22",
+      "fetched_at": "2026-11-28T01:20:07.989Z"
+    },
+    {
+      "id": "62a42d35a390b47d",
+      "path": "/images/missions/spherex/01.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "SPHEREx/PUNCH Rocket launch (AFRC2025-0036-22)",
+      "author": "NASA/Jim Ross",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/AFRC2025-0036-22",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "AFRC2025-0036-22",
+      "fetched_at": "2026-11-28T01:20:07.989Z"
+    },
+    {
+      "id": "4d30b9f23fdde2b7",
+      "path": "/images/missions/spherex/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "SPHEREx/PUNCH Booster Landing (AFRC2025-0036-26)",
+      "author": "NASA/Jim Ross",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/AFRC2025-0036-26",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "AFRC2025-0036-26",
+      "fetched_at": "2026-11-28T01:20:07.989Z"
+    },
+    {
+      "id": "86465c87ced5e5f4",
+      "path": "/images/missions/spherex/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "SPHEREx/PUNCH Booster Landing (AFRC2025-0036-26)",
+      "author": "NASA/Jim Ross",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/AFRC2025-0036-26",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "AFRC2025-0036-26",
+      "fetched_at": "2026-11-28T01:20:07.989Z"
+    },
+    {
+      "id": "5b94df4437418aef",
+      "path": "/images/missions/spherex/03.webp",
+      "source_type": "nasa-images-api",
+      "title": "SPHEREx/PUNCH Rocket Vertical (AFRC2025-0036-18)",
+      "author": "NASA/Jim Ross",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/AFRC2025-0036-18",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "AFRC2025-0036-18",
+      "fetched_at": "2026-11-28T01:20:07.989Z"
+    },
+    {
+      "id": "daa3f6aefac0776a",
+      "path": "/images/missions/spherex/03.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "SPHEREx/PUNCH Rocket Vertical (AFRC2025-0036-18)",
+      "author": "NASA/Jim Ross",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/AFRC2025-0036-18",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "AFRC2025-0036-18",
+      "fetched_at": "2026-11-28T01:20:07.989Z"
+    },
+    {
+      "id": "4d40cf5635284922",
+      "path": "/images/missions/spherex/04.webp",
+      "source_type": "nasa-images-api",
+      "title": "First Images From NASA's SPHEREx (PIA26280)",
+      "author": "NASA/JPL-Caltech",
+      "agency": "NASA/JPL-Caltech",
+      "source_url": "https://images.nasa.gov/details/PIA26280",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "PIA26280",
+      "fetched_at": "2026-11-28T01:20:07.989Z"
+    },
+    {
+      "id": "144da9dcd1026942",
+      "path": "/images/missions/spherex/04.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "First Images From NASA's SPHEREx (PIA26280)",
+      "author": "NASA/JPL-Caltech",
+      "agency": "NASA/JPL-Caltech",
+      "source_url": "https://images.nasa.gov/details/PIA26280",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "PIA26280",
+      "fetched_at": "2026-11-28T01:20:07.989Z"
     }
   ]
 }

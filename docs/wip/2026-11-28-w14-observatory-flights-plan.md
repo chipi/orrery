@@ -1,0 +1,78 @@
+# W14 — Roman and SPHEREx on /fly: plan (2026-11-28)
+
+Operator, 2026-11-28 (two calls): Roman gets **a new L2 transfer view** (launch, separation, a
+zoomed-out Earth-Moon view with the arc out to Sun-Earth L2 and a halo loop, labelled schematic);
+SPHEREx gets **launch, coast, stays up** (ascent from SLC-4E, polar loops at 650 km, separation with
+PUNCH drawn, the flight ends in orbit). Both fleet cards and models exist (`showcase/observatories.ts`
+`buildRoman`, `buildSpherex`); neither has a mission record. Sources:
+`2026-11-26-roman-spherex-sourced.md` and the list below.
+
+## SPHEREx (first: its "stays in orbit" ending is reused)
+
+Sourced (opened pages):
+
+- Launch 2025-03-12 03:10 UTC (11 Mar 8:10 p.m. PDT), Falcon 9 from SLC-4E, Vandenberg (Spaceflight
+  Now; NASA SPHEREx blog).
+- Booster B1088, third flight, back at Landing Zone 4 "a little less than eight minutes after
+  liftoff" (Spaceflight Now).
+- Second-stage timeline (JPL press kit, mission overview): MECO, staging and SES1 at 2:14; fairing
+  3:05; SECO1 7:09, then a coast; SES2 at 39 min, a roughly 40 s burn, SECO2; separation at 42 min.
+- PUNCH: four satellites on a gold ESPA ring below SPHEREx (NASA PUNCH blog), deployed in pairs at
+  about 52 and 53 min (Spaceflight Now).
+- Orbit: about 650 km, polar and Sun-synchronous over the terminator, about 98 min, about 14.5 orbits
+  a day (JPL press kit; JPL first-map news). Inclination is not on an opened page: derived from the
+  Sun-synchronous condition at 650 km and listed as derived.
+- Dust cover ejected 2025-03-18 (SPHEREx blog); mapping began in May 2025; first all-sky map
+  completed December 2025 (JPL news, 2025-12-18). Mass 502 kg (JPL quick facts).
+
+Build:
+
+1. `launchSiteByMission` on `LaunchProfile` (as `recoveryByMission`), `launchSiteFor(profile, id)`
+   used by `LaunchScene` and the ascent physics (rotation credit). SPHEREx: SLC-4E (the Vandenberg
+   ground crop already exists, used by Titan II G). The downrange heading faces south.
+2. `falcon-9.json`: `recoveryByMission.spherex` (booster, landed, landing zone LZ-4, touchdown about
+   470 s, `timeClass: approx`), `payloadSeparationDelayByMissionS.spherex` from SECO to separation.
+3. `FLY_CRAFT.spherex = ['observatories', 'spherex']`; on the ascent the payload is SPHEREx over an
+   ESPA ring with four PUNCH satellites.
+4. `earth-orbit-registry.ts` entry: 650 km circular, the derived inclination, revolutions and
+   duration from launch to the first all-sky map (2025-12-18, the news date: the completion day is
+   not given). No descent and no winged profile: the coast act holds at its end, which is the
+   "stays up" ending; the end card says the mission continues.
+5. Mission record `static/data/missions/earth/spherex.json`, the index row, 14 locale overlays,
+   `linked_missions` on the fleet card, science review, the mission count tests.
+
+## Roman (second)
+
+- New destination `L2` ("Sun-Earth L2") in `Destination`, its name in 14 locales, the missions
+  filter; reusable for later L2 observatories (JWST, Gaia, Euclid have fleet cards, no missions).
+- Launch: Falcon Heavy from LC-39A 2026-08-30 11:26 UTC, side boosters at LZ-2 and LZ-40,
+  separation about 31 min (sourced). Centre core's fate not confirmed on a NASA page: not drawn.
+- The transfer view: Earth-centred, rotating with the Sun-Earth line, Earth, the Moon's orbit, L2 at
+  1.5 million km; the arc over about 100 days, then a halo loop drawn schematic (its size is not
+  published) and labelled so. A lazy chunk: /fly's JS is at 344 of 345 KB.
+
+## Not in scope / flagged
+
+- DART also launched from SLC-4E. Step 1 was built as `launchSiteForPad` (the flight's resolved pad
+  wins when it lies more than 0.6° from the profile's site) rather than a per-mission table, so DART
+  moved to Vandenberg with no data change; a pad probe over every mission found no other.
+
+## SPHEREx: what landed (2026-11-28)
+
+- Steps 1–5 as above, plus `flight.launch.azimuth_deg` (189.7°, derived from the 97.99° orbit) that
+  turns the globe and the pad patch, `ASCENT_STACK` / `showcase/rideshare.ts` for the PUNCH ring, and
+  `CoastScene` without the deorbit row for `satellite: true`.
+- Gallery: four NASA pictures (`scripts/link-fixes/2026-11-28-spherex-images.json`): the launch and
+  the booster's return (NASA/Jim Ross), the rocket on SLC-4E, the first-light frames (PIA26280). The
+  SpaceX-credited launch photos on NASA Images were passed over. Card hero crop "50% 95%".
+- Trajectory thumbnail: the end marker reads IN ORBIT for a satellite (was DEORBIT BURN).
+- `fleet/spherex` card pruned: the mission card is canonical, the fleet URL an alias stub.
+- Science review: SHIP, 0 must-fix.
+
+Open, for the operator:
+- The card footer URL overflows the card for ids with no hyphen (spherex, akatsuki, apollo11 …):
+  a template defect, not fixed here (every such card re-renders).
+- The card title upper-cases "SPHEREx" to "SPHEREX" (template `text-transform`).
+- The ascent does not draw SES2's circularisation burn: the stage stays near 180 km until separation.
+- The ascent physics credits Earth's rotation as for an eastward launch; a southward launch gets
+  almost none in reality.

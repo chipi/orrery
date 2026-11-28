@@ -32,5 +32,8 @@
       "u": "https://www.jpl.nasa.gov/press-kits/spherex/mission-overview/spacecraft/",
       "t": "deep"
     }
+  ],
+  "linked_missions": [
+    "spherex"
   ]
 }

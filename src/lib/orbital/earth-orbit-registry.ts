@@ -35,6 +35,12 @@ export interface EarthOrbitCoast {
    * landing is a runway. `capsuleId` is then only a label ('orbiter'), never a builder id.
    */
   winged?: boolean;
+  /**
+   * An uncrewed satellite left in orbit (SPHEREx, W14): the craft is the /fleet showcase model,
+   * carried in the fairing like any satellite (not exposed like a capsule), and the flight ends in
+   * orbit (no descent and no runway). `capsuleId` is then only a label ('satellite').
+   */
+  satellite?: boolean;
 }
 
 const COASTS: Record<string, EarthOrbitCoast> = {
@@ -544,6 +550,20 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     inclinationDeg: 59.1,
     revolutions: 901,
     coastDurationS: 37497600, // 434 days
+  },
+  spherex: {
+    // About 650 km, polar and Sun-synchronous, about 98 min (JPL press kit). The inclination is
+    // derived from the Sun-synchronous condition at 650 km (97.99 deg, period 97.7 min); the coast
+    // runs from launch (2025-03-12 03:10 UTC) to the first all-sky map's news, 2025-12-18
+    // (281 days at 14.73 orbits a day; JPL rounds it to about 14.5).
+    missionId: 'spherex',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 650,
+    perigeeKm: 650,
+    inclinationDeg: 97.99,
+    revolutions: 4139,
+    coastDurationS: 24267000, // 280.87 days
   },
 };
 

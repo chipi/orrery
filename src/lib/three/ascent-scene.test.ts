@@ -3,7 +3,12 @@ import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { createAscentScene, recoveredParts, stageDropRotation } from './ascent-scene';
+import {
+  azimuthYawRad,
+  createAscentScene,
+  recoveredParts,
+  stageDropRotation,
+} from './ascent-scene';
 import {
   recoveryFor,
   type AscentEvent,
@@ -169,5 +174,48 @@ describe('the camera keeps both pieces in frame for the first seconds after stag
     const [lo2, hi2] = at(170);
     expect(lo2).toBeGreaterThan(0.3 * vehLen); // the upper stage only
     expect(hi2).toBe(vehLen);
+  });
+});
+
+describe('azimuthYawRad', () => {
+  // The bearing on the globe that the scene sends downrange, after the site normal is turned onto +Y
+  // and the globe spun by the yaw (the same steps as createAscentScene).
+  function downrangeBearing(latDeg: number, lonDeg: number, azDeg: number): THREE.Vector3 {
+    const latR = (latDeg * Math.PI) / 180;
+    const lonR = (lonDeg * Math.PI) / 180;
+    const n = new THREE.Vector3(
+      Math.cos(latR) * Math.cos(lonR),
+      Math.sin(latR),
+      -Math.cos(latR) * Math.sin(lonR),
+    );
+    const q = new THREE.Quaternion().setFromUnitVectors(n, new THREE.Vector3(0, 1, 0));
+    const yaw = azimuthYawRad(q, latR, lonR, azDeg);
+    const spun = new THREE.Quaternion()
+      .setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw)
+      .multiply(q);
+    const east = new THREE.Vector3(-Math.sin(lonR), 0, -Math.cos(lonR));
+    const north = new THREE.Vector3(
+      -Math.sin(latR) * Math.cos(lonR),
+      Math.cos(latR),
+      Math.sin(latR) * Math.sin(lonR),
+    );
+    const az = (azDeg * Math.PI) / 180;
+    return north
+      .multiplyScalar(Math.cos(az))
+      .add(east.multiplyScalar(Math.sin(az)))
+      .applyQuaternion(spun);
+  }
+  it('turns the bearing onto downrange (+X), level with the pad', () => {
+    for (const [lat, lon, az] of [
+      [28.56, -80.58, 90],
+      [34.632, -120.6107, 189.7],
+      [62.93, 40.51, 0],
+      [-5, 120, 270],
+    ]) {
+      const d = downrangeBearing(lat, lon, az);
+      expect(d.x).toBeCloseTo(1, 6);
+      expect(d.y).toBeCloseTo(0, 6);
+      expect(d.z).toBeCloseTo(0, 6);
+    }
   });
 });

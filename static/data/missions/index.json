@@ -1560,5 +1560,15 @@
     "sector": "gov",
     "color": "#0B3D91",
     "crewed": true
+  },
+  {
+    "id": "spherex",
+    "agency": "NASA",
+    "dest": "EARTH",
+    "status": "ACTIVE",
+    "year": 2025,
+    "sector": "gov",
+    "color": "#0B3D91",
+    "crewed": false
   }
 ]

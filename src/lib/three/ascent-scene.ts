@@ -36,7 +36,7 @@ import {
 import { buildInterplanetarySpacecraft } from '$lib/three/interplanetary-spacecraft-models';
 import { buildCapsuleById } from '$lib/three/capsule-models';
 import { buildLanderCruiseCraft } from '$lib/three/lander-cruise-models';
-import { flyCraft } from '$lib/three/fly-craft';
+import { flyAscentStack, flyCraft } from '$lib/three/fly-craft';
 import { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
 import { buildLauncherModel, type LauncherLook } from '$lib/three/launcher-models';
 import { plumeCone, plumeCore as plumeCoreMesh } from '$lib/three/engine-plume';
@@ -107,6 +107,10 @@ export interface AscentSceneOptions {
   lonTextureOffsetDeg?: number;
   /** Spin the globe about the pad-vertical so a green coastline faces downrange. */
   siteYawDeg?: number;
+  /** The flight's launch azimuth (deg from north): the globe and the pad's ground patch turn so
+   *  this bearing faces downrange (+X). Absent = the eastbound framing every launch had before
+   *  (SPHEREx's polar launch from Vandenberg flies south, 2026-11-28). */
+  launchAzimuthDeg?: number;
   /** Real cloudless satellite crop of the launch complex, laid as a ground patch (S8). */
   groundSite?: LaunchGroundSite;
 }
@@ -262,7 +266,10 @@ export function buildPayload(
   const probe = !craft && spacecraftId ? buildInterplanetarySpacecraft(spacecraftId) : null;
   // A winged orbiter (the Shuttle) is the showcase craft in its bay, not a capsule on the stack.
   const coastOfCraft = !probe && spacecraftId ? getEarthOrbitCoast(spacecraftId) : null;
-  const capsuleId = coastOfCraft && !coastOfCraft.winged ? coastOfCraft.capsuleId : undefined;
+  const capsuleId =
+    coastOfCraft && !coastOfCraft.winged && !coastOfCraft.satellite
+      ? coastOfCraft.capsuleId
+      : undefined;
   // An Apollo CSM rides exposed under its escape tower on every flight, the Moon flights too
   // (which have no Earth-orbit coast, so no capsule id).
   const apolloCsm = !!craft && !!spacecraftId && APOLLO_CSM_MISSIONS.has(spacecraftId);
@@ -452,6 +459,29 @@ export function recoveredParts(recovery: PartRecovery[] | undefined): {
   return { booster: home('booster'), strapOns: home('strapOns') };
 }
 
+/**
+ * The spin about the pad-vertical (world +Y, radians, for `rotateOnWorldAxis`) that turns the compass
+ * bearing `azimuthDeg` at the site onto downrange (+X), once the site normal `n` has been turned onto
+ * +Y by `q`. East and north are the derivatives of the texture point in the sphere-UV frame.
+ */
+export function azimuthYawRad(
+  q: THREE.Quaternion,
+  latR: number,
+  lonR: number,
+  azimuthDeg: number,
+): number {
+  const east = new THREE.Vector3(-Math.sin(lonR), 0, -Math.cos(lonR));
+  const north = new THREE.Vector3(
+    -Math.sin(latR) * Math.cos(lonR),
+    Math.cos(latR),
+    Math.sin(latR) * Math.sin(lonR),
+  );
+  const az = (azimuthDeg * Math.PI) / 180;
+  const dir = north.multiplyScalar(Math.cos(az)).add(east.multiplyScalar(Math.sin(az)));
+  dir.applyQuaternion(q);
+  return Math.atan2(dir.z, dir.x);
+}
+
 export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const vehLen = opts.vehicleLengthKm ?? VEHICLE_LENGTH_KM;
   const scene = new THREE.Scene();
@@ -515,8 +545,13 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   // pad's vertical (which compass bearing faces downrange). Pick it so the
   // green coastline sits in shot rather than open ocean — a real launch pad is
   // ringed by land. Rotate about the WORLD +Y (the pad-up axis).
-  const yawDeg = opts.siteYawDeg ?? DEFAULT_SITE_YAW_DEG;
-  if (yawDeg) earth.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), (yawDeg * Math.PI) / 180);
+  if (opts.launchAzimuthDeg != null) {
+    const yaw = azimuthYawRad(earth.quaternion, latR, lonR, opts.launchAzimuthDeg);
+    earth.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), yaw);
+  } else {
+    const yawDeg = opts.siteYawDeg ?? DEFAULT_SITE_YAW_DEG;
+    if (yawDeg) earth.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), (yawDeg * Math.PI) / 180);
+  }
   scene.add(earth);
 
   // ── Launch-site ground detail (S8): a real cloudless satellite crop of the
@@ -524,7 +559,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   //    green land — the global daymap is far too coarse this close.
   let launchGround: LaunchGround | null = null;
   if (opts.groundSite) {
-    launchGround = buildLaunchGround(opts.groundSite);
+    launchGround = buildLaunchGround(opts.groundSite, opts.launchAzimuthDeg);
     scene.add(launchGround.group);
   }
 
@@ -664,8 +699,24 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const fairingHalfL = model.fairingL;
   const fairingHalfR = model.fairingR;
   const fairingBaseY = model.fairingBaseY;
-  const payloadBaseY = model.payloadMountY;
   vehicle.add(model.root);
+  // What rode under the payload and stayed on the stage when it left (SPHEREx on the ESPA ring with
+  // the four PUNCH satellites): true size against the rocket, on the mount, the payload above it.
+  // Hidden under the fairing like the payload; it stays with the stage after separation.
+  const rideshare =
+    opts.launcherId !== 'starship' && opts.launcherHeightM
+      ? flyAscentStack(opts.spacecraftId)
+      : null;
+  let rideshareH = 0;
+  if (rideshare) {
+    rideshare.scale.setScalar(vehLen / opts.launcherHeightM!);
+    rideshare.position.y = model.payloadMountY;
+    rideshare.visible = false;
+    vehicle.add(rideshare);
+    const rb = new THREE.Box3().setFromObject(rideshare);
+    rideshareH = rb.max.y - rb.min.y;
+  }
+  const payloadBaseY = model.payloadMountY + rideshareH;
 
   // Measure the upper-stage body radius so a capsule payload is sized to the
   // rocket it mates to (never wider than the body). Half the stage's X extent.
@@ -1253,6 +1304,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       // unfolding over the deploy window.
       const exposed = fairingT != null ? s.t >= fairingT : s.stageIndex < 0;
       const separated = payloadSepT != null && s.t >= payloadSepT;
+      if (rideshare) rideshare.visible = exposed && !bay;
       payload.position.y = payloadBaseY + pp * vehLen * 1.1;
       if (isExposedAfterFairing) {
         // Orion: in the open from the abort-tower jettison, wings folded; they open in

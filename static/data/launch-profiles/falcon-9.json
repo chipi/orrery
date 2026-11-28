@@ -3,7 +3,11 @@
   "name": "Falcon 9 Block 5",
   "source_tier": "flagship",
   "payloadKg": 15000,
+  "byMission": {
+    "spherex": { "payloadKg": 758 }
+  },
   "payloadSeparationDelayByMissionS": {
+    "spherex": 2067,
     "inspiration4": 198,
     "polaris-dawn": 197,
     "crew-dragon-demo-2": 199
@@ -11,6 +15,16 @@
   "recovery": [{ "part": "booster", "outcome": "landed" }],
   "recoveryByMission": {
     "hera": [{ "part": "booster", "outcome": "expended" }],
+    "spherex": [
+      {
+        "part": "booster",
+        "outcome": "landed",
+        "site": "landing-zone",
+        "siteNames": ["LZ-4"],
+        "touchdownS": 470,
+        "timeClass": "approx"
+      }
+    ],
     "dart": [
       {
         "part": "booster",

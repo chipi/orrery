@@ -401,6 +401,12 @@
    "slot": "06.jpg",
    "reason": "site panel hero of viking1-lander, merged gallery 2026-11-09",
    "approved_at": "2026-11-09"
+  },
+  "spherex": {
+   "slot": "01.jpg",
+   "reason": "night launch photo: a centred landscape crop shows only the dark middle of the rocket; lower crop keeps the flame and the lit exhaust cloud (position only, 0.9.12 W14)",
+   "approved_at": "2026-11-28",
+   "position": "50% 95%"
   }
  }
 }

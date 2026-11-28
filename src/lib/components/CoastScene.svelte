@@ -239,15 +239,18 @@
               >{m.mp_flight_unit_km({ value: `${coast.perigeeKm}×${coast.apogeeKm}` })} · {coast.inclinationDeg}°</span
             >
           </div>
-          <div class="ro">
-            <span class="k"
-              >{m.hud_deorbit_in()}<ScienceChip
-                tab="mission-phases"
-                section="deorbit-corridor"
-                label={m.chip_label_deorbit()}
-              /></span
-            ><span class="v">{fmtClock(deorbitInS)}</span>
-          </div>
+          <!-- A satellite left in orbit (SPHEREx) never deorbits: no countdown. -->
+          {#if !coast.satellite}
+            <div class="ro">
+              <span class="k"
+                >{m.hud_deorbit_in()}<ScienceChip
+                  tab="mission-phases"
+                  section="deorbit-corridor"
+                  label={m.chip_label_deorbit()}
+                /></span
+              ><span class="v">{fmtClock(deorbitInS)}</span>
+            </div>
+          {/if}
         {:else}
           <div class="ro">
             <span class="k"

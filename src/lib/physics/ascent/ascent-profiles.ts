@@ -15,7 +15,10 @@ export const FALCON9_SAMPLE: LaunchProfile = {
   id: 'falcon-9',
   name: 'Falcon 9 Block 5',
   payloadKg: 15_000,
+  // SPHEREx with the four PUNCH satellites (502 + 4 x 64 kg; the ESPA ring's mass is not published).
+  byMission: { spherex: { payloadKg: 758 } },
   payloadSeparationDelayByMissionS: {
+    spherex: 2067,
     inspiration4: 198,
     'polaris-dawn': 197,
     'crew-dragon-demo-2': 199,

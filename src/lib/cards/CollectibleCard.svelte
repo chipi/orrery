@@ -20,6 +20,8 @@
   import * as m from '$lib/paraglide/messages';
   import type { CardSpec } from './card-spec';
   import { heroPositionFor } from '$lib/image-hero';
+  import { says } from '$lib/image-depiction';
+  import { titleRuns } from './card-title';
 
   type Props = { spec: CardSpec };
   let { spec }: Props = $props();
@@ -51,10 +53,13 @@
     s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'");
 
   let heroCredit = $state<string | null>(null);
+  // A render, an artist's impression or a drawing is credited as an image, not a photo (ADR-053).
+  let heroIsConcept = $state(false);
   let creditResolved = $state(false);
   $effect(() => {
     const hero = spec.heroUrl;
     heroCredit = null;
+    heroIsConcept = false;
     creditResolved = !hero;
     if (!hero) return;
     getImageProvenance(hero)
@@ -63,6 +68,7 @@
         if (e) {
           const author = e.author && !junkAuthor(e.author) ? e.author : e.agency;
           heroCredit = `${decodeEntities(author)} · ${e.license_short}`;
+          heroIsConcept = says(e.title);
         }
       })
       .catch(() => {})
@@ -91,7 +97,8 @@
     {/if}
     <div class="hero-fade"></div>
     <h2 class="title" class:long={spec.title.length > 12} class:longer={spec.title.length > 20}>
-      {spec.title}
+      {#each titleRuns(spec.title) as run, ri (ri)}{#if run.lower}<span class="lc">{run.text}</span
+          >{:else}{run.text}{/if}{/each}
     </h2>
   </div>
 
@@ -134,11 +141,15 @@
   <footer class="foot">
     <div class="foot-row">
       <span class="foot-num">№ {spec.number}</span>
-      <span class="foot-slug">{spec.slug}</span>
+      <span class="foot-slug"
+        >{#each spec.slug.split('/') as part, pi (pi)}{#if pi > 0}/<wbr />{/if}{part}{/each}</span
+      >
     </div>
     {#if heroCredit || spec.creditLine}
       <div class="foot-credit">
-        {heroCredit ? `${m.card_label_photo()}: ${heroCredit}` : spec.creditLine}
+        {heroCredit
+          ? `${heroIsConcept ? m.card_label_image() : m.card_label_photo()}: ${heroCredit}`
+          : spec.creditLine}
       </div>
     {/if}
   </footer>
@@ -224,6 +235,11 @@
   }
   .title.longer {
     font-size: 26px;
+  }
+  /* The display face has capitals only: the lowercase of a mixed-case name ("SPHEREx",
+     "NuSTAR") is set smaller, so the name still reads as it is spelled. */
+  .title .lc {
+    font-size: 0.72em;
   }
 
   .body {
@@ -366,8 +382,16 @@
     gap: 10px;
   }
   .foot-num {
+    flex: none;
+    white-space: nowrap;
     font-weight: 700;
     color: var(--card-grey);
+  }
+  /* A slug with no hyphen ("spherex") has nowhere to wrap and ran off the card. */
+  .foot-slug {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: right;
   }
   .foot-credit {
     margin-top: 3px;

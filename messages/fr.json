@@ -3157,6 +3157,7 @@
   "card_cat_station": "STATION",
   "card_cat_constellation": "CONSTELLATION",
   "card_label_photo": "PHOTO",
+  "card_label_image": "IMAGE",
   "card_label_sources": "SOURCES",
   "ar_exit": "Quitter la RA",
   "ar_hint_place_explore": "Pointez une surface et appuyez pour placer le Système solaire",

@@ -6,6 +6,7 @@
 <script lang="ts">
   import '$lib/components/entity-page.css';
   import { responsive } from '$lib/responsive-image.svelte';
+  import { loadHeroPositionFor } from '$lib/image-hero';
   import { IMAGE_SIZES } from '$lib/image-sizes';
   import { localHref } from '$lib/locale';
   import * as m from '$lib/paraglide/messages';
@@ -26,6 +27,15 @@
 
   let { data }: { data: PageData } = $props();
   let entry = $derived(data.entry);
+  // The reviewed crop the cards use (`*-hero-overrides.json` position), once it is loaded.
+  let heroPos = $state<string | undefined>(undefined);
+  $effect(() => {
+    const hero = data.hero;
+    heroPos = undefined;
+    void loadHeroPositionFor(hero).then((p) => {
+      if (data.hero === hero) heroPos = p;
+    });
+  });
   let section = $derived(ogTitle(m.fleet_page_title()).split(/\s[—–]\s/)[0]);
   let summary = $derived(
     metaDescription([entry.tagline, entry.description].filter(Boolean).join(' ')),
@@ -89,7 +99,12 @@
 
   {#if data.hero}
     <figure class="hero">
-      <img {...responsive(data.hero, IMAGE_SIZES.full)} alt={entry.name} decoding="async" />
+      <img
+        {...responsive(data.hero, IMAGE_SIZES.full)}
+        alt={entry.name}
+        decoding="async"
+        style:object-position={heroPos}
+      />
     </figure>
   {/if}
 

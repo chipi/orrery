@@ -147,13 +147,17 @@
               moonOrbit: m.l2_label_moon_orbit(),
               sun: m.l2_label_sun(),
               l2: m.l2_label_l2(),
-              halo: m.l2_label_halo(),
+              halo: l2.orbit === 'lissajous' ? m.l2_label_lissajous() : m.l2_label_halo(),
             },
+            orbitKind: l2.orbit,
+            orbitKm: l2.orbitKm,
+            burnsDays: l2.burnsDays,
             buildCraft: () => {
               const craft = flyCraftInOrbit(coast.missionId);
               return craft ? fitCraft(craft, 1) : null;
             },
             earthTextureUrl: `${base}/textures/2k_earth_daymap.jpg`,
+            moonTextureUrl: `${base}/textures/2k_moon.jpg`,
           }),
         );
       });
@@ -285,7 +289,7 @@
             >
           </div>
           <div class="ro">
-            <span class="k">{m.hud_l2_insertion_in()}</span><span class="v"
+            <span class="k">{m.hud_l2_arrival_in()}</span><span class="v"
               >{m.plan_sandbox_days({ value: Math.ceil(insertionInDays) })}{coast.l2
                 .insertionPlanned
                 ? ` · ${m.hud_l2_planned()}`
@@ -300,10 +304,16 @@
                   section="tcm"
                   label={m.chip_label_tcm()}
                 /></span
-              ><span class="v">{burnIdx + 1} · T+{fmtDays(coast.l2.burnsDays[burnIdx]!)}</span>
+              ><span class="v"
+                >{burnIdx + 1} · {coast.l2.burnsApprox
+                  ? `~T+${m.plan_sandbox_days({ value: Math.round(coast.l2.burnsDays[burnIdx]!) })}`
+                  : `T+${fmtDays(coast.l2.burnsDays[burnIdx]!)}`}</span
+              >
             </div>
           {/if}
-          <div class="ro note">{m.hud_l2_schematic()}</div>
+          <div class="ro note">
+            {coast.l2.orbit === 'lissajous' ? m.hud_l2_schematic_lissajous() : m.hud_l2_schematic()}
+          </div>
         {:else if !coast.suborbital}
           <div class="ro rev">
             <span class="k"

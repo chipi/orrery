@@ -3,7 +3,8 @@
   "name": "Ariane 5 ECA",
   "source_tier": "flagship",
   "payloadKg": 10000,
-  "payloadSeparationDelayByMissionS": { "smart-1": 884 },
+  "byMission": { "jwst": { "payloadKg": 6200 } },
+  "payloadSeparationDelayByMissionS": { "smart-1": 884, "jwst": 1018 },
   "liftoffThrustKN": 13140,
   "fairingKg": 2900,
   "fairingJettisonAltM": 110000,
@@ -79,6 +80,10 @@
     }
   ],
   "provenance": [
+    {
+      "l": "JWST (W14): about 6,200 kg (NASA Webb blog, 27 Dec 2021, ESA's account); boosters off 2:14 and fairing 3:19 after liftoff, separation about 27 min (same blog; the ArianeGroup VA256 kit's times are 7 s later as it counts from main-engine ignition); one upper-stage burn of about 16 min straight to the transfer. Delay 1018 s from this model's integrated SECO (602 s), not the flown one.",
+      "u": "https://science.nasa.gov/blogs/webb/2021/12/27/more-details-on-webbs-launch"
+    },
     {
       "l": "ArianeGroup / Arianespace — Ariane 5 User's Manual",
       "u": "https://web.archive.org/web/20240814145416/https://www.arianespace.com/vehicle/ariane-5/"

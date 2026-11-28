@@ -1,0 +1,72 @@
+{
+  "name": "Télescope spatial James Webb",
+  "vehicle": "Ariane 5 ECA",
+  "payload": "Télescope spatial James Webb, environ 6 200 kg : un miroir de 6,5 m recouvert d'or, de 18 segments, derrière un bouclier solaire de cinq couches de la taille approximative d'un court de tennis",
+  "delta_v": "~12,5 km/s (vers un transfert vers le point L2 Soleil-Terre ; estimation)",
+  "type": "OBSERVATOIRE SPATIAL INFRAROUGE · ACTIF",
+  "first": "Selon les mots de la NASA, le plus grand et le plus complexe observatoire de science spatiale au monde",
+  "description": "Le télescope spatial James Webb, construit par la NASA avec l'ESA et l'Agence spatiale canadienne, a quitté Kourou, en Guyane française, sur une Ariane 5 le 25 décembre 2021 à 12:20 UTC. La fusée l'a libéré environ 27 minutes après le décollage, à environ 1 400 km d'altitude, en route vers le point L2 Soleil-Terre, à environ 1,5 million de km au-delà de la Terre, du côté opposé au Soleil, et son panneau solaire s'est déployé quelques minutes plus tard. Ariane a visé volontairement un peu court, car les propulseurs de Webb ne peuvent que le pousser en l'éloignant du Soleil, jamais vers lui : un allumage de 65 minutes une demi-journée après le début du vol a fait l'essentiel de la correction, et un second allumage, plus petit, le 28 décembre l'a affinée. Pendant les deux semaines suivantes, Webb s'est déplié lui-même : le bouclier solaire à cinq couches a été entièrement tendu le 4 janvier, le miroir secondaire s'est verrouillé en place le lendemain, et le 8 janvier la seconde aile du miroir primaire s'est verrouillée, achevant tous les déploiements majeurs. Le 24 janvier 2022, 30 jours après le lancement, un allumage de 297 secondes a placé Webb sur son orbite de halo autour de L2, d'où il étudie les premières galaxies, la naissance des étoiles et les atmosphères des planètes autour d'autres étoiles.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DÉCOLLAGE",
+      "note": "Ariane 5 ECA (VA256) depuis ELA-3, Kourou, 25 décembre 2021, 12:20 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00155,
+      "label": "SÉPARATION DES PROPULSEURS D'APPOINT",
+      "note": "Les deux propulseurs d'appoint à poudre se sont détachés 2 min 14 s après le décollage.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01875,
+      "label": "WEBB SE SÉPARE",
+      "note": "Environ 27 min après le décollage, à environ 1 400 km d'altitude.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0208,
+      "label": "PANNEAU SOLAIRE",
+      "note": "A commencé à se déployer environ 30 min après le lancement.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.5208,
+      "label": "CORRECTION DE TRAJECTOIRE 1A",
+      "note": "Environ 65 min à partir de 00 h 50 UTC le 26 décembre ; environ 20 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.5,
+      "label": "CORRECTION DE TRAJECTOIRE 1B",
+      "note": "9 min 27 s à partir de 00 h 20 UTC le 28 décembre.",
+      "type": "nominal"
+    },
+    {
+      "met": 10.1938,
+      "label": "BOUCLIER SOLAIRE DÉPLOYÉ",
+      "note": "La cinquième couche a été tendue vers 16 h 59 UTC le 4 janvier.",
+      "type": "nominal"
+    },
+    {
+      "met": 11.2104,
+      "label": "MIROIR SECONDAIRE",
+      "note": "Verrouillé en place vers 17 h 23 UTC le 5 janvier.",
+      "type": "nominal"
+    },
+    {
+      "met": 14.2479,
+      "label": "MIROIR PRIMAIRE DÉPLOYÉ",
+      "note": "La seconde aile s'est verrouillée vers 18 h 17 UTC le 8 janvier ; tous les déploiements majeurs terminés.",
+      "type": "nominal"
+    },
+    {
+      "met": 30.2778,
+      "label": "INSERTION EN ORBITE AUTOUR DE L2",
+      "note": "MCC-2, 297 s à partir de 19 h 00 UTC le 24 janvier 2022, sur l'orbite de halo.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "étage supérieur d'Ariane 5"
+}

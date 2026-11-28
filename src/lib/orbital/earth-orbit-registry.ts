@@ -13,6 +13,8 @@
  * launch/descent profiles when the full ~31-mission set lands.
  */
 
+import type { L2OrbitKind, OrbitSize } from './l2-transfer';
+
 export interface EarthOrbitCoast {
   missionId: string;
   /** Capsule family id → capsule-models builder (e.g. 'mercury'). */
@@ -56,8 +58,14 @@ export interface L2Transfer {
   launchUtc: string;
   /** Mid-course correction burns, days after launch. */
   burnsDays: number[];
+  /** Only the burns' dates are published, not their times: the HUD shows whole days, "~". */
+  burnsApprox?: boolean;
   /** The halo-orbit insertion has not happened yet: the view says "planned". */
   insertionPlanned?: boolean;
+  /** The loop round L2: a halo (default) or a Lissajous orbit. */
+  orbit?: L2OrbitKind;
+  /** The loop's published semi-axes, km; without them the schematic halo size is drawn. */
+  orbitKm?: OrbitSize;
 }
 
 const COASTS: Record<string, EarthOrbitCoast> = {
@@ -601,6 +609,79 @@ const COASTS: Record<string, EarthOrbitCoast> = {
       launchUtc: '2026-08-30T11:26:00Z',
       burnsDays: [1.19],
       insertionPlanned: true,
+    },
+  },
+  jwst: {
+    // Ariane 5 ECA (VA256) from ELA-3 on 2021-12-25 12:20 UTC, released about 27 min after liftoff
+    // (NASA Webb blog, 27 Dec 2021). The launcher under-burns on purpose; three corrections
+    // finish the job (Petersen et al., NASA MCC paper, NTRS 20220010207): MCC-1a from 2021-12-26
+    // 00:50 UTC (12.5 h), MCC-1b from 2021-12-28 00:20 UTC (2.5 d), and MCC-2 on 2022-01-24 19:00
+    // UTC, which is the L2 insertion (no separate burn). The halo: 250,000 to 832,000 km from L2,
+    // up to 520,000 km out of the ecliptic (STScI JWST orbit page); the semi-axes drawn are a
+    // schematic reading of those ranges.
+    missionId: 'jwst',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 1500000,
+    perigeeKm: 1500000,
+    inclinationDeg: 5.2, // Kourou's latitude; the transfer's plane is not drawn
+    revolutions: 0,
+    coastDurationS: 2616000, // 30 d 6 h 40 min, to MCC-2
+    l2: {
+      distanceKm: 1500000,
+      launchUtc: '2021-12-25T12:20:00Z',
+      burnsDays: [0.5208, 2.5, 30.2778],
+      orbitKm: { y: 800000, z: 520000 },
+    },
+  },
+  euclid: {
+    // Falcon 9 from SLC-40 on 2023-07-01 15:12 UTC, released at 15:53 UTC (ESA). No insertion
+    // burn: Euclid rode a stable manifold into its halo (Euclid Collaboration, "Euclid I", A&A,
+    // arXiv 2405.13491 §3.2); ESA counts it "at destination orbit" in the window 19-28 July,
+    // drawn at 28 July 00:00 UTC (a convention). Two corrections flew: TCM1 "one day into the
+    // mission" (ESA's entry of 2 July, 2.14 m/s) and 0.19 m/s three weeks after launch; neither
+    // time is published, so both are whole days. Halo radius about 400,000 to 800,000 km (ESA
+    // operations, "Euclid's large halo"); the semi-axes drawn are a schematic reading of it.
+    missionId: 'euclid',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 1500000,
+    perigeeKm: 1500000,
+    inclinationDeg: 28.6, // Cape Canaveral's latitude; the transfer's plane is not drawn
+    revolutions: 0,
+    coastDurationS: 2278080, // 26.37 days, to 28 July 00:00 UTC
+    l2: {
+      distanceKm: 1500000,
+      launchUtc: '2023-07-01T15:12:00Z',
+      burnsDays: [1, 21],
+      burnsApprox: true,
+      orbitKm: { y: 800000, z: 400000 },
+    },
+  },
+  gaia: {
+    // Soyuz-STB/Fregat-MT (VS06) from the ELS pad at Kourou on 2013-12-19 09:12:19 UTC, released
+    // at T+41:59 (Arianespace VS06 launch kit). Corrections: 23.5 m/s on 20 December, then the
+    // insertion split in two, an almost two-hour burn on the night of 7 January and a small one
+    // on 14 January about 15:30 UTC, 166.3 m/s in all (Gaia Collaboration 2016, A&A 595 A1 §4.1;
+    // ESA, "The experts behind Gaia's arrival at nothingness"); the 20 December and 7 January
+    // burns' times are not published. A Lissajous orbit,
+    // amplitudes about 340,000 km in the ecliptic and 180,000 km out of it (Gaia Collaboration
+    // 2016 §5.1). Retired in 2025.
+    missionId: 'gaia',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 1500000,
+    perigeeKm: 1500000,
+    inclinationDeg: 5.2, // Kourou's latitude; the transfer's plane is not drawn
+    revolutions: 0,
+    coastDurationS: 2269080, // 26.26 days, to 14 January 15:30 UTC
+    l2: {
+      distanceKm: 1500000,
+      launchUtc: '2013-12-19T09:12:19Z',
+      burnsDays: [1, 19.5, 26.26],
+      burnsApprox: true,
+      orbit: 'lissajous',
+      orbitKm: { y: 340000, z: 180000 },
     },
   },
 };

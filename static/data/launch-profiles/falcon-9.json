@@ -4,16 +4,28 @@
   "source_tier": "flagship",
   "payloadKg": 15000,
   "byMission": {
-    "spherex": { "payloadKg": 758 }
+    "spherex": { "payloadKg": 758 },
+    "euclid": { "payloadKg": 1988 }
   },
   "payloadSeparationDelayByMissionS": {
     "spherex": 2067,
     "inspiration4": 198,
     "polaris-dawn": 197,
-    "crew-dragon-demo-2": 199
+    "crew-dragon-demo-2": 199,
+    "euclid": 2003
   },
   "recovery": [{ "part": "booster", "outcome": "landed" }],
   "recoveryByMission": {
+    "euclid": [
+      {
+        "part": "booster",
+        "outcome": "landed",
+        "site": "droneship",
+        "siteNames": ["A Shortfall of Gravitas"],
+        "touchdownS": 480,
+        "timeClass": "approx"
+      }
+    ],
     "hera": [{ "part": "booster", "outcome": "expended" }],
     "spherex": [
       {
@@ -131,6 +143,10 @@
     }
   ],
   "provenance": [
+    {
+      "l": "Euclid (W14): 1,988 kg at launch, propellant and adapter included (Euclid Collaboration, Euclid I, A&A, arXiv 2405.13491, Table 2); B1080 landed on A Shortfall of Gravitas about 8 min after liftoff (Space.com, NASASpaceFlight; no SpaceX time found, so approx); separation 15:53 UTC, 41 min after the 15:12 liftoff (ESA). The flown second stage burned twice with a coast of about 9 min (NASASpaceFlight); delay 2003 s from this model's integrated SECO (457 s), not the flown one.",
+      "u": "https://www.nasaspaceflight.com/2023/07/euclid-launch/"
+    },
     {
       "l": "Booster recovery per flight (0.9.11 F2): DART stage 1 landing T+8:52 on the drone ship (SpaceX's sequence, Spaceflight Now); Inspiration4 entry burn 7:30, landing burn 9:04, landing 9:31 on JRTI, 543 km downrange (Everyday Astronaut; Wikipedia launch list: Success (JRTI)); Polaris Dawn ~9.5 min (JRTI); OTV-5 ~8 min (LZ-1); Hera's B1061 expended. Beresheet's time is a sibling flight's (no time found); IM-1 has its own timeline, below. Full table: docs/wip/2026-11-22-booster-recovery-sourced.md",
       "u": "https://spaceflightnow.com/?p=54465"

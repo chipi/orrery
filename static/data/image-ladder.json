@@ -21900,5 +21900,76 @@
   ],
   "/images/missions/thumbnails/card/roman": [
     420
+  ],
+  "/images/missions/euclid/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/euclid/02": [
+    320,
+    1280,
+    1920
+  ],
+  "/images/missions/euclid/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/gaia/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/gaia/02": [
+    320,
+    1280,
+    1880
+  ],
+  "/images/missions/gaia/03": [
+    320,
+    1280,
+    1784
+  ],
+  "/images/missions/jwst/01": [
+    320,
+    640,
+    1024,
+    1638,
+    2458
+  ],
+  "/images/missions/jwst/02": [
+    320,
+    1024,
+    1481
+  ],
+  "/images/missions/jwst/03": [
+    320,
+    1000,
+    1600,
+    2400
+  ],
+  "/images/missions/thumbnails/euclid": [
+    736
+  ],
+  "/images/missions/thumbnails/card/euclid": [
+    420
+  ],
+  "/images/missions/thumbnails/gaia": [
+    736
+  ],
+  "/images/missions/thumbnails/card/gaia": [
+    420
+  ],
+  "/images/missions/thumbnails/jwst": [
+    736
+  ],
+  "/images/missions/thumbnails/card/jwst": [
+    420
   ]
 }

@@ -1,0 +1,72 @@
+{
+  "name": "Telescopio espacial James Webb",
+  "vehicle": "Ariane 5 ECA",
+  "payload": "Telescopio espacial James Webb, unos 6200 kg: un espejo de 6,5 m recubierto de oro y formado por 18 segmentos, tras un escudo solar de cinco capas del tamaño aproximado de una pista de tenis",
+  "delta_v": "~12,5 km/s (hacia una transferencia al punto L2 Sol-Tierra; estimación)",
+  "type": "OBSERVATORIO ESPACIAL INFRARROJO · ACTIVO",
+  "first": "En palabras de la NASA, el mayor y más complejo observatorio de ciencia espacial del mundo",
+  "description": "El telescopio espacial James Webb, construido por la NASA con la ESA y la Agencia Espacial Canadiense, partió de Kourou, en la Guayana Francesa, en un Ariane 5 el 25 de diciembre de 2021 a las 12:20 UTC. El cohete lo liberó unos 27 minutos después del despegue, a unos 1400 km de altura, rumbo al punto L2 Sol-Tierra, a unos 1,5 millones de km más allá de la Tierra, en el lado opuesto al Sol, y su panel solar se desplegó pocos minutos después. El Ariane apuntó algo corto a propósito, porque los propulsores de Webb solo pueden empujarlo alejándolo del Sol, nunca de vuelta hacia él: un encendido de 65 minutos medio día después del inicio del vuelo hizo la mayor parte de la corrección, y un segundo encendido, menor, el 28 de diciembre la afinó. Durante las dos semanas siguientes Webb se desplegó por sí mismo: el escudo solar de cinco capas quedó totalmente tensado el 4 de enero, el espejo secundario se fijó en su sitio al día siguiente, y el 8 de enero la segunda ala del espejo primario se enclavó, con lo que se completaron todos los despliegues principales. El 24 de enero de 2022, 30 días después del lanzamiento, un encendido de 297 segundos situó a Webb en su órbita de halo alrededor de L2, desde donde estudia las primeras galaxias, el nacimiento de las estrellas y las atmósferas de planetas de otras estrellas.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DESPEGUE",
+      "note": "Ariane 5 ECA (VA256) desde ELA-3, Kourou, 25 de diciembre de 2021, 12:20 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00155,
+      "label": "SE SEPARAN LOS PROPULSORES",
+      "note": "Los dos propulsores de combustible sólido se desprendieron 2 min 14 s después del despegue.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01875,
+      "label": "WEBB SE SEPARA",
+      "note": "Unos 27 min después del despegue, a unos 1400 km de altura.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0208,
+      "label": "PANEL SOLAR",
+      "note": "Empezó a desplegarse unos 30 min después del lanzamiento.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.5208,
+      "label": "CORRECCIÓN DE RUMBO 1A",
+      "note": "Unos 65 min a partir de las 00:50 UTC del 26 de diciembre; unos 20 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.5,
+      "label": "CORRECCIÓN DE RUMBO 1B",
+      "note": "9 min 27 s a partir de las 00:20 UTC del 28 de diciembre.",
+      "type": "nominal"
+    },
+    {
+      "met": 10.1938,
+      "label": "ESCUDO SOLAR DESPLEGADO",
+      "note": "La quinta capa se tensó hacia las 16:59 UTC del 4 de enero.",
+      "type": "nominal"
+    },
+    {
+      "met": 11.2104,
+      "label": "ESPEJO SECUNDARIO",
+      "note": "Fijado en su sitio hacia las 17:23 UTC del 5 de enero.",
+      "type": "nominal"
+    },
+    {
+      "met": 14.2479,
+      "label": "ESPEJO PRIMARIO DESPLEGADO",
+      "note": "La segunda ala se enclavó hacia las 18:17 UTC del 8 de enero; todos los despliegues principales completados.",
+      "type": "nominal"
+    },
+    {
+      "met": 30.2778,
+      "label": "INSERCIÓN ORBITAL EN L2",
+      "note": "MCC-2, 297 s a partir de las 19:00 UTC del 24 de enero de 2022, hacia la órbita de halo.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "etapa superior del Ariane 5"
+}

@@ -125274,6 +125274,366 @@
       "pageid": null,
       "nasa_id": "NHQ202608300040",
       "fetched_at": "2026-11-28T08:00:52.245Z"
+    },
+    {
+      "id": "60a0b019f88ebcdf",
+      "path": "/images/missions/euclid/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Euclid’s new image of star-forming region Messier 78 ESA497237.jpg",
+      "author": "European Space Agency",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Euclid%E2%80%99s_new_image_of_star-forming_region_Messier_78_ESA497237.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Euclid%E2%80%99s_new_image_of_star-forming_region_Messier_78_ESA497237.jpg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 148652633,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T09:53:40.669Z"
+    },
+    {
+      "id": "5042b662916f34c8",
+      "path": "/images/missions/euclid/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Euclid’s new image of star-forming region Messier 78 ESA497237.jpg",
+      "author": "European Space Agency",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Euclid%E2%80%99s_new_image_of_star-forming_region_Messier_78_ESA497237.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Euclid%E2%80%99s_new_image_of_star-forming_region_Messier_78_ESA497237.jpg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 148652633,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T09:53:40.669Z"
+    },
+    {
+      "id": "d98e444685aca5a3",
+      "path": "/images/missions/euclid/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Euclid early commissioning test images ESA25030295.png",
+      "author": "ESA/Euclid/Euclid Consortium/NASA",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Euclid_early_commissioning_test_images_ESA25030295.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Euclid_early_commissioning_test_images_ESA25030295.png",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 135342481,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T09:53:41.912Z"
+    },
+    {
+      "id": "b710a34acdf2c98b",
+      "path": "/images/missions/euclid/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Euclid early commissioning test images ESA25030295.png",
+      "author": "ESA/Euclid/Euclid Consortium/NASA",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Euclid_early_commissioning_test_images_ESA25030295.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Euclid_early_commissioning_test_images_ESA25030295.png",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 135342481,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T09:53:41.912Z"
+    },
+    {
+      "id": "e9d5fbddaf636d34",
+      "path": "/images/missions/euclid/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Euclid image of a bright Einstein ring around galaxy NGC 6505.jpg",
+      "author": "ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre, G. Anselmi, T. Li",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Euclid_image_of_a_bright_Einstein_ring_around_galaxy_NGC_6505.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Euclid_image_of_a_bright_Einstein_ring_around_galaxy_NGC_6505.jpg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 159498559,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T09:53:43.161Z"
+    },
+    {
+      "id": "6e079651785396a1",
+      "path": "/images/missions/euclid/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Euclid image of a bright Einstein ring around galaxy NGC 6505.jpg",
+      "author": "ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre, G. Anselmi, T. Li",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Euclid_image_of_a_bright_Einstein_ring_around_galaxy_NGC_6505.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Euclid_image_of_a_bright_Einstein_ring_around_galaxy_NGC_6505.jpg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 159498559,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T09:53:43.161Z"
+    },
+    {
+      "id": "32f6c043667ee358",
+      "path": "/images/missions/gaia/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Gaia’s first sky map ESA365175.png",
+      "author": "European Space Agency",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gaia%E2%80%99s_first_sky_map_ESA365175.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Gaia%E2%80%99s_first_sky_map_ESA365175.png",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 62706981,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T09:53:44.400Z"
+    },
+    {
+      "id": "247005271ae4fd82",
+      "path": "/images/missions/gaia/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Gaia’s first sky map ESA365175.png",
+      "author": "European Space Agency",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gaia%E2%80%99s_first_sky_map_ESA365175.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Gaia%E2%80%99s_first_sky_map_ESA365175.png",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 62706981,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T09:53:44.400Z"
+    },
+    {
+      "id": "158be577faa90ac3",
+      "path": "/images/missions/gaia/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:VST Snaps Gaia en Route to a Billion Stars.jpg",
+      "author": "ESO",
+      "agency": "ESO",
+      "source_url": "https://commons.wikimedia.org/wiki/File:VST_Snaps_Gaia_en_Route_to_a_Billion_Stars.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/VST_Snaps_Gaia_en_Route_to_a_Billion_Stars.jpg",
+      "license_short": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "license_rationale": "Creative Commons Attribution 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 31346369,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T09:53:45.628Z"
+    },
+    {
+      "id": "377833b6b7799358",
+      "path": "/images/missions/gaia/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:VST Snaps Gaia en Route to a Billion Stars.jpg",
+      "author": "ESO",
+      "agency": "ESO",
+      "source_url": "https://commons.wikimedia.org/wiki/File:VST_Snaps_Gaia_en_Route_to_a_Billion_Stars.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/VST_Snaps_Gaia_en_Route_to_a_Billion_Stars.jpg",
+      "license_short": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "license_rationale": "Creative Commons Attribution 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 31346369,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T09:53:45.628Z"
+    },
+    {
+      "id": "223fcdf2fe6779ed",
+      "path": "/images/missions/gaia/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Gaia snaps photo of Webb ESA23998648.png",
+      "author": "ESA/Gaia/DPAC, CC BY-SA 3.0 IGO",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gaia_snaps_photo_of_Webb_ESA23998648.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Gaia_snaps_photo_of_Webb_ESA23998648.png",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 116117318,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T09:53:46.880Z"
+    },
+    {
+      "id": "4da8d5538bdd4a33",
+      "path": "/images/missions/gaia/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Gaia snaps photo of Webb ESA23998648.png",
+      "author": "ESA/Gaia/DPAC, CC BY-SA 3.0 IGO",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gaia_snaps_photo_of_Webb_ESA23998648.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Gaia_snaps_photo_of_Webb_ESA23998648.png",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 116117318,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T09:53:46.880Z"
+    },
+    {
+      "id": "9d6a98c9cca05ad6",
+      "path": "/images/missions/jwst/01.webp",
+      "source_type": "nasa-images-api",
+      "title": "James Webb Space Telescope Launch (NHQ202112250022)",
+      "author": "NASA/Chris Gunn",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NHQ202112250022",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NHQ202112250022",
+      "fetched_at": "2026-11-28T09:53:47.486Z"
+    },
+    {
+      "id": "7add53b901a054e1",
+      "path": "/images/missions/jwst/01.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "James Webb Space Telescope Launch (NHQ202112250022)",
+      "author": "NASA/Chris Gunn",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NHQ202112250022",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NHQ202112250022",
+      "fetched_at": "2026-11-28T09:53:47.486Z"
+    },
+    {
+      "id": "1fa343f99c2b004f",
+      "path": "/images/missions/jwst/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "James Webb Space Telescope Launch (NHQ202112250006)",
+      "author": "NASA/Chris Gunn",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NHQ202112250006",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NHQ202112250006",
+      "fetched_at": "2026-11-28T09:53:47.486Z"
+    },
+    {
+      "id": "b653b8e1d6a65769",
+      "path": "/images/missions/jwst/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "James Webb Space Telescope Launch (NHQ202112250006)",
+      "author": "NASA/Chris Gunn",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NHQ202112250006",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NHQ202112250006",
+      "fetched_at": "2026-11-28T09:53:47.486Z"
+    },
+    {
+      "id": "ac9322c7e79d219f",
+      "path": "/images/missions/jwst/03.webp",
+      "source_type": "nasa-images-api",
+      "title": "James Webb Space Telescope Launch (NHQ202112250011)",
+      "author": "NASA/Bill Ingalls",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NHQ202112250011",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NHQ202112250011",
+      "fetched_at": "2026-11-28T09:53:47.486Z"
+    },
+    {
+      "id": "14b87d74bdec0aca",
+      "path": "/images/missions/jwst/03.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "James Webb Space Telescope Launch (NHQ202112250011)",
+      "author": "NASA/Bill Ingalls",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/NHQ202112250011",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "NHQ202112250011",
+      "fetched_at": "2026-11-28T09:53:47.486Z"
     }
   ]
 }

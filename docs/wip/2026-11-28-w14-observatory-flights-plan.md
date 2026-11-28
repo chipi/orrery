@@ -70,7 +70,22 @@ Build:
 
 Proposed: JWST, Euclid and Gaia first (fleet cards exist, no missions; JWST's transfer and insertion
 are well documented); then Planck, Herschel, WMAP, Spektr-RG. L1 (SOHO, DSCOVR, Aditya-L1, IMAP)
-needs the view mirrored sunward. Waiting on the operator's pick.
+needs the view mirrored sunward. **Operator's pick (2026-11-28): "Bring l2 view to them also"**:
+JWST, Euclid and Gaia, built the same day (research: `2026-11-28-l2-missions-research.md`).
+
+- **JWST:** Ariane 5 ECA from ELA-3; separation about 27 min; MCC-1a, MCC-1b and MCC-2 (the
+  insertion) at their published times; the halo at STScI's size (800,000 × 520,000 km drawn).
+- **Euclid:** Falcon 9 from SLC-40, B1080 on A Shortfall of Gravitas (approx, second sources);
+  separation 15:53 UTC; two corrections known by date only (`burnsApprox`, shown "~T+N d"); no
+  insertion burn, so the HUD reads "arrival at L2" for every mission now.
+- **Gaia:** Soyuz-STB/Fregat-MT from ELS, drawn with the Soyuz-FG/Fregat profile (approximate core
+  and third stage, said in the credit); a Lissajous orbit at the Gaia Collaboration's amplitudes.
+- **Pictures:** no allowlisted launch photo of Euclid or Gaia exists (ESA's launch photos are under
+  the ESA Standard Licence); their galleries lead with what the craft saw (Euclid's Messier 78,
+  Gaia's first sky map) and an ESO photo of Gaia in flight; JWST has three NASA launch photos.
+- **Open:** JWST's model is drawn fully deployed from separation, though its sunshield and mirror
+  unfolded over two weeks (no stowed model); Gaia's Soyuz variant (above). Next: Planck, Herschel,
+  WMAP, Spektr-RG; L1 needs the mirrored view.
 
 ## Not in scope / flagged
 

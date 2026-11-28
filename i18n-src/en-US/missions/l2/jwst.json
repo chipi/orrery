@@ -1,0 +1,72 @@
+{
+  "name": "James Webb Space Telescope",
+  "vehicle": "Ariane 5 ECA",
+  "payload": "James Webb Space Telescope, about 6,200 kg: a 6.5 m gold-coated mirror of 18 segments behind a five-layer sunshield about the size of a tennis court",
+  "delta_v": "~12.5 km/s (to a transfer toward Sun–Earth L2; estimate)",
+  "type": "INFRARED SPACE OBSERVATORY · ACTIVE",
+  "first": "In NASA's words, the world's largest and most complex space science observatory",
+  "description": "The James Webb Space Telescope, built by NASA with ESA and the Canadian Space Agency, left Kourou in French Guiana on an Ariane 5 on 25 December 2021 at 12:20 UTC. The rocket released it about 27 minutes after liftoff, about 1,400 km up, on its way to the Sun–Earth L2 point, about 1.5 million km beyond the Earth on the side away from the Sun, and its solar array unfolded a few minutes later. The Ariane aimed slightly short on purpose, because Webb's thrusters can only push it away from the Sun, never back toward it: a 65-minute burn half a day into the flight did most of the correcting, and a second, smaller burn on 28 December refined it. Over the next two weeks Webb unfolded itself: the five-layer sunshield was fully tensioned on 4 January, the secondary mirror locked into place the next day, and on 8 January the second wing of the primary mirror latched, completing every major deployment. On 24 January 2022, 30 days after launch, a 297-second burn put Webb into its halo orbit round L2, from where it studies the first galaxies, the birth of stars and the atmospheres of planets round other stars.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Ariane 5 ECA (VA256) from ELA-3, Kourou, 25 December 2021, 12:20 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00155,
+      "label": "BOOSTERS SEPARATE",
+      "note": "The two solid boosters dropped away 2 min 14 s after liftoff.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01875,
+      "label": "WEBB SEPARATES",
+      "note": "About 27 min after liftoff, about 1,400 km up.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0208,
+      "label": "SOLAR ARRAY",
+      "note": "Began unfolding about 30 min after launch.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.5208,
+      "label": "COURSE CORRECTION 1A",
+      "note": "About 65 min from 00:50 UTC on 26 December; about 20 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.5,
+      "label": "COURSE CORRECTION 1B",
+      "note": "9 min 27 s from 00:20 UTC on 28 December.",
+      "type": "nominal"
+    },
+    {
+      "met": 10.1938,
+      "label": "SUNSHIELD DEPLOYED",
+      "note": "The fifth layer tensioned at about 16:59 UTC on 4 January.",
+      "type": "nominal"
+    },
+    {
+      "met": 11.2104,
+      "label": "SECONDARY MIRROR",
+      "note": "Locked in place at about 17:23 UTC on 5 January.",
+      "type": "nominal"
+    },
+    {
+      "met": 14.2479,
+      "label": "PRIMARY MIRROR UNFOLDED",
+      "note": "The second wing latched at about 18:17 UTC on 8 January; every major deployment done.",
+      "type": "nominal"
+    },
+    {
+      "met": 30.2778,
+      "label": "L2 ORBIT INSERTION",
+      "note": "MCC-2, 297 s from 19:00 UTC on 24 January 2022, into the halo orbit.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Ariane 5 upper stage"
+}

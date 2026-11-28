@@ -8,6 +8,8 @@ import {
   L2_PLAY_S,
   l2PlayRateDaysPerS,
   lastBurnIndex,
+  LISSAJOUS_LOOPS,
+  orbitLoop,
   transferControlPoints,
 } from './l2-transfer';
 import { getEarthOrbitCoast } from './earth-orbit-registry';
@@ -55,6 +57,22 @@ describe('L2 transfer view (W14, Roman)', () => {
     expect(l2PathShare(2, 100)).toBeGreaterThan(0.2);
     expect(l2PathShare(2, 100)).toBeLessThan(0.35);
     expect(l2PathShare(5, 0)).toBe(1);
+  });
+
+  it('a halo closes on itself; a Lissajous orbit weaves and does not, and both start where the path joins', () => {
+    const size = { y: 300_000, z: 150_000 };
+    const halo = orbitLoop('halo', 1_500_000, size, 64);
+    const liss = orbitLoop('lissajous', 1_500_000, size, 64);
+    const join = transferControlPoints(1_500_000, size).at(-1)!;
+    expect(halo[0]).toEqual(join);
+    for (let k = 0; k < 3; k++) expect(liss[0]![k]).toBeCloseTo(join[k]!, 6);
+    for (let k = 0; k < 3; k++) expect(halo.at(-1)![k]).toBeCloseTo(halo[0]![k]!, 6);
+    expect(liss.length).toBe(64 * LISSAJOUS_LOOPS + 1);
+    expect(Math.abs(liss[64]![2] - liss[0]![2])).toBeGreaterThan(1000);
+    for (const p of liss) {
+      expect(Math.abs(p[1])).toBeLessThanOrEqual(size.y + 1e-6);
+      expect(Math.abs(p[2])).toBeLessThanOrEqual(size.z + 1e-6);
+    }
   });
 
   it('lastBurnIndex names the latest burn already made', () => {

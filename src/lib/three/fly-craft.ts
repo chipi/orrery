@@ -51,6 +51,9 @@ const FLY_CRAFT: Record<string, readonly [string, string]> = {
   // An observatory left in Earth orbit (W14): the coast flies the observatory alone.
   spherex: ['observatories', 'spherex'],
   roman: ['observatories', 'roman'],
+  jwst: ['observatories', 'jwst'],
+  euclid: ['observatories', 'euclid'],
+  gaia: ['observatories', 'gaia'],
   'parker-solar-probe': ['inner-solar', 'parker-solar-probe'],
   'solar-orbiter': ['inner-solar', 'solar-orbiter'],
   // The Roadster on its adapter; the second stage it stayed on is not drawn.

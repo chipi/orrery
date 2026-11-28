@@ -37,8 +37,9 @@ import { orbitPath, earthOrbitPath } from '../src/lib/physics/transfer/mission-a
 import { predictShipPosAtMet } from '../src/lib/physics/transfer/predict-ship-pos';
 import { getEarthOrbitCoast } from '../src/lib/orbital/earth-orbit-registry';
 import {
+  HALO_SCHEMATIC_KM,
   MOON_ORBIT_KM,
-  haloPoint,
+  orbitLoop,
   transferControlPoints,
   type Vec3,
 } from '../src/lib/orbital/l2-transfer';
@@ -379,7 +380,9 @@ function l2Scene(m: MissionRec): Scene {
   const k = 1 / D;
   const P = ([x, y, z]: Vec3): Pt => ({ x: (x + 0.4 * z) * k, y: (-0.8 * y + 0.45 * z) * k });
   // A uniform Catmull-Rom through the control points, close to the scene's curve.
-  const cp = transferControlPoints(D);
+  const size = c.l2.orbitKm ?? HALO_SCHEMATIC_KM;
+  const liss = c.l2.orbit === 'lissajous';
+  const cp = transferControlPoints(D, size);
   const path: Pt[] = [];
   for (let i = 0; i < cp.length - 1; i++) {
     const p0 = cp[Math.max(0, i - 1)]!;
@@ -402,8 +405,7 @@ function l2Scene(m: MissionRec): Scene {
     }
   }
   path.push(P(cp[cp.length - 1]!));
-  const halo: Pt[] = [];
-  for (let i = 0; i <= 120; i++) halo.push(P(haloPoint((i / 120) * Math.PI * 2, D)));
+  const halo: Pt[] = orbitLoop(liss ? 'lissajous' : 'halo', D, size, 120).map(P);
   const moon: Pt[] = [];
   for (let i = 0; i <= 120; i++) {
     const a = (i / 120) * Math.PI * 2;
@@ -418,12 +420,12 @@ function l2Scene(m: MissionRec): Scene {
       { p: path[0]!, label: 'LAUNCH', kind: 'launch' },
       {
         p: path[path.length - 1]!,
-        label: c.l2.insertionPlanned ? 'L2 HALO (PLANNED)' : 'L2 HALO',
+        label: `L2 ${liss ? 'LISSAJOUS' : 'HALO'}${c.l2.insertionPlanned ? ' (PLANNED)' : ''}`,
         kind: 'arrival',
       },
     ],
     fit: [...path, ...halo, ...moon],
-    caption: `${m.transit_days} D · SUN–EARTH L2 · 1.5 MILLION KM · PATH AND HALO SCHEMATIC`,
+    caption: `${m.transit_days} D · SUN–EARTH L2 · 1.5 MILLION KM · PATH AND ${liss ? 'LISSAJOUS ORBIT' : 'HALO'} SCHEMATIC`,
   };
   return scene;
 }

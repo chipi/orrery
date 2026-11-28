@@ -32322,6 +32322,123 @@
       "rejected_by": null,
       "scored_at": "2026-11-28T08:00:52.567Z",
       "scoring_cost_usd": 0
+    },
+    "/images/missions/jwst/01.jpg": {
+      "score": 8,
+      "subject": "Ariane 5 (VA256) lifting off from ELA-3, Kourou, with the James Webb Space Telescope, 25 December 2021 (NASA/Chris Gunn).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.35
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:47.726Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/jwst/02.jpg": {
+      "score": 8,
+      "subject": "Ariane 5 climbing away from Kourou with the James Webb Space Telescope, 25 December 2021 (NASA/Chris Gunn).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.3
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:47.855Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/jwst/03.jpg": {
+      "score": 8,
+      "subject": "Ariane 5 with the James Webb Space Telescope seen from a distance as it climbs from Kourou, 25 December 2021 (NASA/Bill Ingalls).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.35
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:47.871Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/euclid/01.jpg": {
+      "score": 8,
+      "subject": "Euclid early release observation of the star-forming region Messier 78, released 23 May 2024 (ESA/Euclid/Euclid Consortium/NASA).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:47.903Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/euclid/02.jpg": {
+      "score": 8,
+      "subject": "Euclid's first test images from its two instruments, July 2023 (ESA/Euclid/Euclid Consortium/NASA).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:48.851Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/euclid/03.jpg": {
+      "score": 8,
+      "subject": "Euclid image of the Einstein ring around the galaxy NGC 6505 (ESA/Euclid/Euclid Consortium/NASA).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:48.860Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/gaia/01.jpg": {
+      "score": 8,
+      "subject": "Gaia's first all-sky map, from its first 14 months of observations, July 2014 to September 2015 (ESA/Gaia/DPAC).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:49.027Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/gaia/02.jpg": {
+      "score": 8,
+      "subject": "ESO's VLT Survey Telescope images of Gaia in its orbit round L2, about 1.5 million km away, 23 January 2014 (ESO).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:49.040Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/gaia/03.jpg": {
+      "score": 8,
+      "subject": "Gaia's sky mapper image of the James Webb Space Telescope at L2, 18 February 2022 (ESA/Gaia/DPAC).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:49.050Z",
+      "scoring_cost_usd": 0
     }
   }
 }

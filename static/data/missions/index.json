@@ -1580,5 +1580,35 @@
     "sector": "gov",
     "color": "#0B3D91",
     "crewed": false
+  },
+  {
+    "id": "jwst",
+    "agency": "NASA",
+    "dest": "L2",
+    "status": "ACTIVE",
+    "year": 2021,
+    "sector": "gov",
+    "color": "#0B3D91",
+    "crewed": false
+  },
+  {
+    "id": "euclid",
+    "agency": "ESA",
+    "dest": "L2",
+    "status": "ACTIVE",
+    "year": 2023,
+    "sector": "gov",
+    "color": "#003247",
+    "crewed": false
+  },
+  {
+    "id": "gaia",
+    "agency": "ESA",
+    "dest": "L2",
+    "status": "FLOWN",
+    "year": 2013,
+    "sector": "gov",
+    "color": "#003247",
+    "crewed": false
   }
 ]

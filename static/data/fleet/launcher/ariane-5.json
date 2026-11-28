@@ -31,7 +31,7 @@
     "smart-1",
     "rosetta",
     "bepicolombo",
-    "juice"
+    "juice", "jwst"
   ],
   "specs": {
     "height_m": 52.5,

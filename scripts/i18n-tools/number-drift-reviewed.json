@@ -9,6 +9,11 @@
     "en": "7ee63315ba",
     "tr": "47cd8fc30e"
   },
+  "ar|missions/l2/gaia.json|events.1.note": {
+    "why": "Arabic writes \"one minute\" as the noun دقيقة (a minute) with no digit: \"بعد دقيقة و58 ثانية\"; the 1 is carried by the word, as in the reviewed Roman overlay \"ساعة و23 دقيقة\"",
+    "en": "27eb613b70",
+    "tr": "8d06a4c321"
+  },
   "ar|missions/l2/roman.json|events.3.note": {
     "why": "\"1 h 23 min\" is \"ساعة و23 دقيقة\" (an hour and 23 minutes): the one is the word \"ساعة\"",
     "en": "9fe391e853",

@@ -1,0 +1,66 @@
+{
+  "name": "Euclid",
+  "vehicle": "Falcon 9",
+  "payload": "Euclid, 1 988 kg avec ses ergols et son adaptateur : un télescope de 1,2 m alimentant un imageur en lumière visible et un spectromètre et photomètre dans le proche infrarouge",
+  "delta_v": "~12,5 km/s (vers un transfert vers le point L2 Soleil-Terre ; estimation)",
+  "type": "RELEVÉ DE L'UNIVERS SOMBRE · ACTIF",
+  "first": "Première mission scientifique de l'ESA à renvoyer ses données par la bande K à 26 GHz depuis le point L2 Soleil-Terre",
+  "description": "Euclid, le télescope de relevé de l'ESA pour la matière noire et l'énergie noire, a quitté le cap Canaveral sur une Falcon 9 le 1er juillet 2023 à 15:12 UTC. Le premier étage s'est posé sur le navire-drone A Shortfall of Gravitas environ huit minutes plus tard ; le deuxième étage s'est allumé deux fois et a libéré Euclid 41 minutes après le décollage en route vers le point L2 Soleil-Terre, à environ 1,5 million de km au-delà de la Terre, du côté opposé au Soleil. Le lendemain, il a effectué sa première correction de trajectoire, 2,14 m/s. En juillet, l'équipe a réchauffé son optique pour chasser la glace, allumé les instruments et pris les premières images de test ; une seconde correction, beaucoup plus petite, a suivi environ trois semaines après le lancement. Euclid n'a eu besoin d'aucun allumage d'insertion à la fin : sa trajectoire l'a conduit sur une grande orbite de halo autour de L2, et fin juillet l'ESA l'a compté comme arrivé sur son orbite de destination. De là, il cartographie des milliards de galaxies pour retracer comment la matière noire et l'énergie noire ont façonné l'Univers.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DÉCOLLAGE",
+      "note": "Falcon 9 depuis SLC-40, cap Canaveral, 1er juillet 2023, 15:12 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00556,
+      "label": "ATTERRISSAGE DU PREMIER ÉTAGE",
+      "note": "Sur le navire-drone A Shortfall of Gravitas, environ 8 min après le décollage.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.02847,
+      "label": "EUCLID SE SÉPARE",
+      "note": "À 15 h 53 UTC, 41 min après le décollage.",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "CORRECTION DE TRAJECTOIRE 1",
+      "note": "2 juillet : 2,14 m/s pour affiner le lancement.",
+      "type": "nominal"
+    },
+    {
+      "met": 3,
+      "label": "DÉGIVRAGE",
+      "note": "Du 4 au 8 juillet : l'optique réchauffée pour chasser la glace.",
+      "type": "nominal"
+    },
+    {
+      "met": 10,
+      "label": "RÉVEIL DES INSTRUMENTS",
+      "note": "Du 11 au 12 juillet : l'imageur en lumière visible allumé.",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "PREMIÈRES IMAGES DE TEST",
+      "note": "Du 15 au 18 juillet : les premières images d'ingénierie.",
+      "type": "nominal"
+    },
+    {
+      "met": 21,
+      "label": "CORRECTION DE TRAJECTOIRE 2",
+      "note": "Environ trois semaines après le lancement : 0,19 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 26.37,
+      "label": "À L2",
+      "note": "Fin juillet : sur son orbite de halo, atteinte sans allumage d'insertion.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "deuxième étage de la Falcon 9"
+}

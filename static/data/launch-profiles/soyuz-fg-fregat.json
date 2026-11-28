@@ -4,7 +4,9 @@
   "source_tier": "flagship",
   "payloadKg": 7458,
   "liftoffThrustKN": 4146.4,
+  "byMission": { "gaia": { "payloadKg": 2034 } },
   "payloadSeparationDelayS": 3.3,
+  "payloadSeparationDelayByMissionS": { "gaia": 2043 },
   "fairingKg": 1000,
   "fairingJettisonAltM": 110000,
   "refAreaM2": 30,
@@ -45,6 +47,10 @@
     }
   ],
   "provenance": [
+    {
+      "l": "Gaia (W14): flew a Soyuz-STB/Fregat-MT from the ELS pad at Kourou (VS06), drawn with this Soyuz-FG/Fregat profile, so the core and third stage are approximate. 2,034 kg at liftoff; boosters off +1:58, fairing +3:40, Fregat burns of 2:16 and 15:34 with a 9 min coast, separation +41:59 (Arianespace VS06 launch kit). Delay 2043 s from this model's integrated SECO (476 s), not the flown one. /fly launches it from the ELS pad at Kourou (the flight's pad wins over this profile's Baikonur site), so only the vehicle is approximate, not the place.",
+      "u": "https://sky-brokers.com/wp-content/uploads/2025/07/ArianespaceStarsem-Launchkit-VS06-ESA-Gaia.pdf"
+    },
     {
       "l": "Soyuz-FG — Wikipedia (Blocks B–D, A and I: masses, thrust, Isp, burn times)",
       "u": "https://en.wikipedia.org/wiki/Soyuz-FG"

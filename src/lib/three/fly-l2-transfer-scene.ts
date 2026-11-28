@@ -7,12 +7,22 @@
  * so they shrink to their markers in the wide shot. The path and the halo orbit are schematic
  * (geometry in `$lib/orbital/l2-transfer`), and the halo's label says so.
  *
+ * Drawn like the other /fly cruises (operator, 2026-11-28: match the rest of the site): the
+ * heliocentric view's star field, trajectory blue (flown bright with a glow, ahead dim), labels and
+ * event diamonds, lines a few pixels wide (Line2, as a GL line is one pixel), and the craft's own
+ * model in every shot, enlarged to a fixed share of the view.
+ *
  * Camera: it starts beside the departing craft, with the Earth large behind it, pulls back past
  * the Moon's orbit over the first days and holds the whole Earth–L2 system for the long approach.
  * Kilometres throughout, like `fly-leo-coast-scene`. Implements FlightPhaseScene so the coast's
  * `createAscentRenderer` drives it unchanged.
  */
 import * as THREE from 'three';
+import { Line2 } from 'three/examples/jsm/lines/Line2.js';
+import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
+import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
+import { buildSpacecraftSprite } from './fly-helio-overlays';
+import { createLayeredStarField } from './star-field';
 import type { FlightPhaseScene, ForceKey } from './flight-phase-scene';
 import type { CoastCamDebug } from './fly-leo-coast-scene';
 import { portraitFov } from './phone-framing';
@@ -20,14 +30,22 @@ import { moonPhase } from '$lib/physics/ephemeris/moon-observer';
 import {
   HALO_SCHEMATIC_KM,
   MOON_ORBIT_KM,
-  haloPoint,
   l2PathShare,
+  orbitLoop,
   transferControlPoints,
+  type L2OrbitKind,
+  type OrbitSize,
 } from '$lib/orbital/l2-transfer';
 
 const R_EARTH_KM = 6371;
 const R_MOON_KM = 1737;
 const FOV = 46;
+
+/** The /fly cruise palette (fly-helio-mission): the trajectory blue, flown bright and ahead dim;
+ *  the violet of a second leg for the loop round L2; the body-orbit grey for the Moon's orbit. */
+const TRAJ = 0x4488ff;
+const LOOP = 0x9966ff;
+const BODY_ORBIT = 0x8a93ad;
 
 export interface L2TransferLabels {
   earth: string;
@@ -45,9 +63,15 @@ export interface L2TransferSceneOptions {
   /** Liftoff, ms since the epoch: the Moon is drawn where it was each day. */
   launchUtcMs: number;
   labels: L2TransferLabels;
+  /** The loop round L2 and its size (default: the schematic halo). */
+  orbitKind?: L2OrbitKind;
+  orbitKm?: OrbitSize;
+  /** The course corrections, days after launch: a marker on the path at each. */
+  burnsDays?: readonly number[];
   /** The craft model (the /fleet showcase), shown while the camera is near it. */
   buildCraft?: () => THREE.Group | null;
   earthTextureUrl?: string;
+  moonTextureUrl?: string;
 }
 
 export interface L2TransferState {
@@ -74,10 +98,10 @@ function labelSprite(text: string, color: string): THREE.Sprite {
   canvas.height = 64;
   const ctx = canvas.getContext('2d');
   if (ctx) {
-    ctx.font = "26px 'Space Mono', monospace";
+    ctx.font = "bold 28px 'Space Mono', monospace";
     ctx.textBaseline = 'middle';
-    ctx.shadowColor = 'rgba(0,0,0,0.95)';
-    ctx.shadowBlur = 6;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+    ctx.shadowBlur = 8;
     ctx.fillStyle = color;
     ctx.fillText(text, 8, 32);
   }
@@ -129,25 +153,38 @@ function dotSprite(color: number, size: number): THREE.Sprite {
   return s;
 }
 
-function loop(
-  points: THREE.Vector3[],
-  color: number,
-  opacity: number,
-  dashed: boolean,
-): THREE.Line {
-  const geo = new THREE.BufferGeometry().setFromPoints(points);
-  const mat = dashed
-    ? new THREE.LineDashedMaterial({
-        color,
-        transparent: true,
-        opacity,
-        dashSize: 18_000,
-        gapSize: 12_000,
-      })
-    : new THREE.LineBasicMaterial({ color, transparent: true, opacity });
-  const line = new THREE.Line(geo, mat);
-  if (dashed) line.computeLineDistances();
-  return line;
+/** A diamond marker, the /fly event glyph, a fixed size on screen. */
+function diamondSprite(color: number, size: number): THREE.Sprite {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.translate(32, 32);
+    ctx.rotate(Math.PI / 4);
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+    ctx.shadowBlur = 6;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(-14, -14, 28, 28);
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(-14, -14, 28, 28);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: tex,
+      color,
+      depthTest: false,
+      depthWrite: false,
+      transparent: true,
+      sizeAttenuation: false,
+    }),
+  );
+  s.scale.set(size, size, 1);
+  s.renderOrder = 11;
+  return s;
 }
 
 export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferScene {
@@ -155,28 +192,71 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
   const camera = new THREE.PerspectiveCamera(portraitFov(FOV, opts.aspect), opts.aspect, 10, 1e7);
   const D = opts.distanceKm;
 
+  // Lines a fixed number of pixels wide (a GL line is one pixel): every material needs the canvas
+  // size, set here and on each resize.
+  const lineMats: LineMaterial[] = [];
+  const fitLines = (): void => {
+    const w = Math.max(1, opts.container.clientWidth);
+    const h = Math.max(1, opts.container.clientHeight);
+    for (const m of lineMats) m.resolution.set(w, h);
+  };
+  const lineMat = (
+    color: number,
+    px: number,
+    opacity: number,
+    extra: Partial<ConstructorParameters<typeof LineMaterial>[0]> = {},
+  ): LineMaterial => {
+    const m = new LineMaterial({
+      color,
+      linewidth: px,
+      transparent: true,
+      opacity,
+      depthWrite: false,
+      ...extra,
+    });
+    lineMats.push(m);
+    return m;
+  };
+  /** A line `px` wide; `glow` lays a wide faint additive copy under it, like the glow tubes. */
+  const wideLine = (
+    points: THREE.Vector3[],
+    color: number,
+    px: number,
+    opacity: number,
+    o: { dashed?: boolean; dashKm?: number; glow?: number } = {},
+  ): THREE.Group => {
+    const geo = new LineGeometry();
+    geo.setPositions(points.flatMap((p) => [p.x, p.y, p.z]));
+    const g = new THREE.Group();
+    if (o.glow) {
+      g.add(new Line2(geo, lineMat(color, px * 3.5, o.glow, { blending: THREE.AdditiveBlending })));
+    }
+    const dash = o.dashKm ?? 18_000;
+    const core = new Line2(
+      geo,
+      lineMat(
+        color,
+        px,
+        opacity,
+        o.dashed ? { dashed: true, dashSize: dash, gapSize: dash * 0.66 } : {},
+      ),
+    );
+    if (o.dashed) core.computeLineDistances();
+    g.add(core);
+    return g;
+  };
+
   const sun = new THREE.DirectionalLight(0xfff2d8, 2.6);
   sun.position.set(-1, 0.05, 0.1).multiplyScalar(1e6);
   scene.add(sun);
   scene.add(new THREE.AmbientLight(0x223044, 0.7));
 
-  // Stars on a shell well beyond the system.
-  const starN = 1600;
-  const starPos = new Float32Array(starN * 3);
-  for (let i = 0; i < starN; i++) {
-    const u = Math.random() * 2 - 1;
-    const a = Math.random() * Math.PI * 2;
-    const r = 6e6;
-    const k = Math.sqrt(1 - u * u);
-    starPos.set([r * k * Math.cos(a), r * u, r * k * Math.sin(a)], i * 3);
-  }
-  const starGeo = new THREE.BufferGeometry();
-  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  // The /fly star field (dim, bright and the Milky Way band) on a shell well beyond the system.
   scene.add(
-    new THREE.Points(
-      starGeo,
-      new THREE.PointsMaterial({ color: 0xcfd8ff, size: 1.6, sizeAttenuation: false }),
-    ),
+    createLayeredStarField({
+      counts: { dim: 2200, bright: 420, milkyWay: 1800 },
+      shellRadius: 6e6,
+    }),
   );
 
   // Earth at its real size, with a marker for the wide shot.
@@ -192,6 +272,18 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
   const earth = new THREE.Mesh(new THREE.SphereGeometry(R_EARTH_KM, 64, 64), earthMat);
   earth.rotation.z = (23.44 * Math.PI) / 180;
   scene.add(earth);
+  // The atmosphere limb of the Earth-orbit coast, a little thicker so it reads from farther out.
+  scene.add(
+    new THREE.Mesh(
+      new THREE.SphereGeometry(R_EARTH_KM + 160, 64, 64),
+      new THREE.MeshBasicMaterial({
+        color: 0x6fb7ff,
+        transparent: true,
+        opacity: 0.2,
+        side: THREE.BackSide,
+      }),
+    ),
+  );
   const earthDot = dotSprite(0x6fb7ff, 0.022);
   scene.add(earthDot);
   const earthLabel = labelSprite(opts.labels.earth, '#9fc8ff');
@@ -204,11 +296,17 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
     const a = (i / 256) * Math.PI * 2;
     moonRing.push(new THREE.Vector3(MOON_ORBIT_KM * Math.cos(a), 0, MOON_ORBIT_KM * Math.sin(a)));
   }
-  scene.add(loop(moonRing, 0x8a93ad, 0.45, false));
-  const moon = new THREE.Mesh(
-    new THREE.SphereGeometry(R_MOON_KM, 32, 32),
-    new THREE.MeshStandardMaterial({ color: 0xb9b4aa, roughness: 1 }),
-  );
+  scene.add(wideLine(moonRing, BODY_ORBIT, 1.6, 0.6));
+  const moonMat = new THREE.MeshStandardMaterial({ color: 0xb9b4aa, roughness: 1 });
+  if (opts.moonTextureUrl) {
+    new THREE.TextureLoader().load(opts.moonTextureUrl, (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      moonMat.map = tex;
+      moonMat.color.set(0xffffff);
+      moonMat.needsUpdate = true;
+    });
+  }
+  const moon = new THREE.Mesh(new THREE.SphereGeometry(R_MOON_KM, 48, 48), moonMat);
   // Placed each frame from the date: the Sun lies along −X, so the Moon's angle round the Earth is
   // 180° plus its age (Moon minus Sun in ecliptic longitude), counter-clockwise seen from +Y.
   const placeMoon = (days: number): void => {
@@ -230,51 +328,82 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
   sunLabel.position.set(-0.55 * D, 0, 0);
   scene.add(sunLabel);
   scene.add(
-    loop(
+    wideLine(
       [new THREE.Vector3(-0.08 * D, 0, 0), new THREE.Vector3(-0.5 * D, 0, 0)],
       0xffd27a,
-      0.25,
-      true,
+      1.6,
+      0.4,
+      { dashed: true, dashKm: 24_000 },
     ),
   );
 
   // L2 and its schematic halo.
-  const l2Dot = dotSprite(0xffd166, 0.016);
+  const l2Dot = diamondSprite(LOOP, 0.024);
   l2Dot.position.set(D, 0, 0);
   scene.add(l2Dot);
-  const l2Label = labelSprite(opts.labels.l2, '#ffd166');
+  const l2Label = labelSprite(opts.labels.l2, '#c4a8ff');
   l2Label.position.set(D + 40_000, 0, 0);
   scene.add(l2Label);
-  const halo: THREE.Vector3[] = [];
-  for (let i = 0; i <= 256; i++)
-    halo.push(new THREE.Vector3(...haloPoint((i / 256) * Math.PI * 2, D)));
-  const haloLine = loop(halo, 0xffd166, 0.5, true);
-  scene.add(haloLine);
-  const haloLabel = labelSprite(opts.labels.halo, '#e8c870');
-  haloLabel.position.set(D, -HALO_SCHEMATIC_KM.y - 90_000, 0);
+  const orbitKm = opts.orbitKm ?? HALO_SCHEMATIC_KM;
+  const halo = orbitLoop(opts.orbitKind ?? 'halo', D, orbitKm).map((p) => new THREE.Vector3(...p));
+  scene.add(wideLine(halo, LOOP, 1.8, 0.8, { glow: 0.1 }));
+  const haloLabel = labelSprite(opts.labels.halo, '#c4a8ff');
+  haloLabel.position.set(D, -orbitKm.y - 90_000, 0);
   scene.add(haloLabel);
 
   // The schematic path: dim in full, bright where flown.
   const curve = new THREE.CatmullRomCurve3(
-    transferControlPoints(D).map((p) => new THREE.Vector3(...p)),
+    transferControlPoints(D, orbitKm).map((p) => new THREE.Vector3(...p)),
     false,
     'centripetal',
   );
   const pathPts = curve.getSpacedPoints(600);
-  scene.add(loop(pathPts, 0x889fe7, 0.28, false));
-  const flownGeo = new THREE.BufferGeometry().setFromPoints(pathPts);
-  const flown = new THREE.Line(
-    flownGeo,
-    new THREE.LineBasicMaterial({ color: 0xb8c8ff, transparent: true, opacity: 0.95 }),
+  // The trajectory as on every /fly cruise: the way ahead dim, the part flown bright, with a glow.
+  scene.add(wideLine(pathPts, TRAJ, 3, 0.32));
+  const flownGeo = new LineGeometry();
+  const flownXyz = pathPts.flatMap((p) => [p.x, p.y, p.z]);
+  scene.add(
+    new Line2(flownGeo, lineMat(TRAJ, 12, 0.22, { blending: THREE.AdditiveBlending })),
+    new Line2(flownGeo, lineMat(TRAJ, 3.5, 1)),
   );
-  scene.add(flown);
+  let flownN = -1;
+  const setFlown = (n: number): void => {
+    const k = Math.max(2, Math.min(pathPts.length, n));
+    if (k === flownN) return;
+    flownN = k;
+    flownGeo.setPositions(flownXyz.slice(0, k * 3));
+  };
+  // A diamond on the path at each course correction.
+  for (const day of opts.burnsDays ?? []) {
+    const mark = diamondSprite(0x8fb0ff, 0.016);
+    mark.position.copy(curve.getPointAt(l2PathShare(day, opts.totalDays)));
+    scene.add(mark);
+  }
+  fitLines();
 
-  // The craft: a marker always, the model while the camera is close.
-  const craftDot = dotSprite(0xffc850, 0.02);
+  // The craft: its own model in every shot; the /fly cruise glyph only for a craft without one.
+  const craftDot = buildSpacecraftSprite().sprite;
+  (craftDot.material as THREE.SpriteMaterial).sizeAttenuation = false;
+  craftDot.scale.set(0.036, 0.036, 1);
   scene.add(craftDot);
   const craftHolder = new THREE.Group();
   const craftModel = opts.buildCraft?.() ?? null;
-  if (craftModel) craftHolder.add(craftModel);
+  if (craftModel) {
+    craftHolder.add(craftModel);
+    // The Earth-orbit coast's self-lit fill: a share of each material's own colour, so the model
+    // reads from its shadowed side too in the wide shots.
+    craftModel.traverse((o) => {
+      const mats = (o as THREE.Mesh).material;
+      for (const m of Array.isArray(mats) ? mats : mats ? [mats] : []) {
+        const std = m as THREE.MeshStandardMaterial;
+        if (std.emissive && std.color && std.emissive.getHex() === 0) {
+          std.emissive.copy(std.color).multiplyScalar(0.25);
+        }
+      }
+    });
+  }
+  craftDot.visible = craftModel == null;
+  craftHolder.visible = craftModel != null;
   scene.add(craftHolder);
 
   const lookAt = new THREE.Vector3();
@@ -288,7 +417,7 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
     moonDot.position.copy(moon.position);
     const craftPos = curve.getPointAt(share);
     craftDot.position.copy(craftPos);
-    flownGeo.setDrawRange(0, Math.max(2, Math.round(share * pathPts.length)));
+    setFlown(Math.round(share * pathPts.length));
 
     // Shot: 0 = beside the craft, 1 = the Earth–Moon system, 2 = the whole way to L2.
     const pullOut = smooth(0.15, 2.5, days);
@@ -320,12 +449,11 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
     camera.far = dist * 4 + 8e6;
     camera.updateProjectionMatrix();
 
-    // The model at a fixed share of the view while it can be seen at all; gone in the wide shot.
+    // The model at a fixed share of the view, enlarged like every /fly subject: large beside the
+    // craft, smaller once the shot holds the whole system.
     const camToCraft = camera.position.distanceTo(craftPos);
     craftHolder.position.copy(craftPos);
-    craftHolder.scale.setScalar(camToCraft * 0.09);
-    craftHolder.visible = craftModel != null && wide < 0.05 && pullOut < 0.6;
-    craftDot.visible = !craftHolder.visible;
+    craftHolder.scale.setScalar(camToCraft * (0.09 - 0.035 * pullOut));
     // The markers stand in for the Earth and the Moon only once they are too small to see.
     const camToEarth = camera.position.length();
     earthDot.visible = R_EARTH_KM / camToEarth < 0.012;
@@ -347,6 +475,7 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
       camera.aspect = aspect;
       camera.fov = portraitFov(FOV, aspect);
       opts.aspect = aspect;
+      fitLines();
       frame(fraction);
     },
     setForceVisible(_f: ForceKey, _on: boolean) {},

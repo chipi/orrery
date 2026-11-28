@@ -1,0 +1,72 @@
+{
+  "name": "James-Webb-Weltraumteleskop",
+  "vehicle": "Ariane 5 ECA",
+  "payload": "James-Webb-Weltraumteleskop, etwa 6.200 kg: ein vergoldeter 6,5-m-Spiegel aus 18 Segmenten hinter einem fünflagigen Sonnenschild von etwa der Größe eines Tennisplatzes",
+  "delta_v": "~12,5 km/s (zu einem Transfer in Richtung Sonne–Erde-L2; Schätzung)",
+  "type": "INFRAROT-WELTRAUMOBSERVATORIUM · AKTIV",
+  "first": "In den Worten der NASA das größte und komplexeste weltraumwissenschaftliche Observatorium der Welt",
+  "description": "Das James-Webb-Weltraumteleskop, von der NASA zusammen mit ESA und der Kanadischen Weltraumagentur gebaut, verließ Kourou in Französisch-Guayana am 25. Dezember 2021 um 12:20 UTC auf einer Ariane 5. Die Rakete setzte es etwa 27 Minuten nach dem Start in etwa 1.400 km Höhe aus, auf dem Weg zum Punkt L2 des Systems Sonne–Erde, etwa 1,5 Millionen km hinter der Erde auf der sonnenabgewandten Seite, und sein Solarmodul entfaltete sich wenige Minuten später. Die Ariane zielte absichtlich etwas zu kurz, weil Webbs Triebwerke es nur von der Sonne wegschieben können, nie wieder zu ihr zurück: eine 65-minütige Zündung einen halben Tag nach dem Start erledigte den größten Teil der Korrektur, und eine zweite, kleinere Zündung am 28. Dezember verfeinerte sie. In den folgenden zwei Wochen entfaltete sich Webb selbst: der fünflagige Sonnenschild war am 4. Januar vollständig gespannt, der Sekundärspiegel rastete am nächsten Tag ein, und am 8. Januar rastete der zweite Flügel des Primärspiegels ein, womit jede größere Entfaltung abgeschlossen war. Am 24. Januar 2022, 30 Tage nach dem Start, brachte eine 297 Sekunden lange Zündung Webb in seinen Halo-Orbit um L2, von wo aus er die ersten Galaxien, die Geburt von Sternen und die Atmosphären von Planeten um andere Sterne erforscht.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Ariane 5 ECA (VA256) von ELA-3, Kourou, 25. Dezember 2021, 12:20 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00155,
+      "label": "BOOSTER TRENNEN SICH",
+      "note": "Die beiden Feststoffbooster fielen 2 min 14 s nach dem Start ab.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01875,
+      "label": "WEBB TRENNT SICH",
+      "note": "Etwa 27 min nach dem Start, in etwa 1.400 km Höhe.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0208,
+      "label": "SOLARMODUL",
+      "note": "Begann sich etwa 30 min nach dem Start zu entfalten.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.5208,
+      "label": "KURSKORREKTUR 1A",
+      "note": "Etwa 65 min ab 00:50 UTC am 26. Dezember; etwa 20 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.5,
+      "label": "KURSKORREKTUR 1B",
+      "note": "9 min 27 s ab 00:20 UTC am 28. Dezember.",
+      "type": "nominal"
+    },
+    {
+      "met": 10.1938,
+      "label": "SONNENSCHILD ENTFALTET",
+      "note": "Die fünfte Lage wurde am 4. Januar gegen 16:59 UTC gespannt.",
+      "type": "nominal"
+    },
+    {
+      "met": 11.2104,
+      "label": "SEKUNDÄRSPIEGEL",
+      "note": "Am 5. Januar gegen 17:23 UTC eingerastet.",
+      "type": "nominal"
+    },
+    {
+      "met": 14.2479,
+      "label": "PRIMÄRSPIEGEL ENTFALTET",
+      "note": "Der zweite Flügel rastete am 8. Januar gegen 18:17 UTC ein; jede größere Entfaltung abgeschlossen.",
+      "type": "nominal"
+    },
+    {
+      "met": 30.2778,
+      "label": "EINSCHWENKEN IN DEN L2-ORBIT",
+      "note": "MCC-2, 297 s ab 19:00 UTC am 24. Januar 2022, in den Halo-Orbit.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Oberstufe der Ariane 5"
+}

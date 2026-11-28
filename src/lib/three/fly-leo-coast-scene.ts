@@ -36,6 +36,9 @@ const R_EARTH_KM = 6371;
 const ARC_END_KM = 120;
 /** Rendered orbit loops are capped here; the REV counter still shows real N. */
 export const LOOP_CAP = 3;
+/** Above this apogee an eccentric orbit gets the high-orbit shots (OTV-7's 38,838 km keeps the
+ *  low-orbit ones). */
+const HIGH_ORBIT_APOGEE_KM = 50_000;
 
 /** The headless state the clock feeds the coast scene each frame. */
 export interface CoastState {
@@ -233,6 +236,13 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     closed: !opts.suborbital,
   });
   scene.add(ring);
+  // The 28 km tube is a single pixel from a high orbit's wide, 200,000 km out, and a 180 km one
+  // fills a close shot: the high orbit draws the thick one in its wides only.
+  const wideRing =
+    eccentric && (opts.apogeeKm as number) > HIGH_ORBIT_APOGEE_KM
+      ? buildGlowTube(ringPts, { color: 0x5fb0ef, radius: 180, opacity: 0.9, closed: true })
+      : null;
+  if (wideRing) scene.add(wideRing);
 
   // ── Capsule ───────────────────────────────────────────────────────────
   const capsule = opts.buildCapsule();
@@ -350,6 +360,69 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
   //    atmosphere rim behind → a high ground-track shot. The pose lerps toward
   //    each shot's target so the cuts read as smooth crane/dolly moves.
   const baseCamPos = new THREE.Vector3(camDist * 0.7, camDist * 0.55, camDist * 0.7);
+
+  // A high ellipse (XMM-Newton's 7,000 x 114,000 km) seen from the fixed diagonal lay edge-on, a
+  // straight line, and the low-orbit offsets put the craft against empty sky. Its wides look down
+  // on the orbit plane instead, and its close shots aim between the craft and the Earth.
+  const highOrbit = eccentric && (opts.apogeeKm as number) > HIGH_ORBIT_APOGEE_KM;
+  let orbitNormal = new THREE.Vector3(0, 1, 0);
+  const orbitCentre = new THREE.Vector3();
+  let apoDir = new THREE.Vector3(1, 0, 0);
+  let wideDist = camDist;
+  if (highOrbit) {
+    let peri = ringPts[0];
+    let apo = ringPts[0];
+    for (const p of ringPts) {
+      if (p.lengthSq() < peri.lengthSq()) peri = p;
+      if (p.lengthSq() > apo.lengthSq()) apo = p;
+    }
+    orbitCentre.copy(peri).add(apo).multiplyScalar(0.5);
+    apoDir = apo.clone().normalize();
+    const quarter = ringPts[Math.round(RING_STEPS / 4)];
+    orbitNormal = peri.clone().cross(quarter).normalize();
+    if (orbitNormal.y < 0) orbitNormal.negate();
+    const halfMajor = peri.distanceTo(apo) / 2;
+    const halfFov = (camera.fov * Math.PI) / 360;
+    wideDist = (halfMajor * 1.5) / (Math.tan(halfFov) * Math.min(1, opts.aspect));
+  }
+  const widePose = (tilt: number, swing: number): CoastShot => {
+    const across = orbitNormal.clone().cross(apoDir).normalize();
+    const dir = orbitNormal
+      .clone()
+      .multiplyScalar(Math.cos(tilt))
+      .addScaledVector(apoDir, -Math.sin(tilt) * Math.cos(swing))
+      .addScaledVector(across, Math.sin(tilt) * Math.sin(swing))
+      .normalize();
+    return { pos: orbitCentre.clone().addScaledVector(dir, wideDist), target: orbitCentre.clone() };
+  };
+  // Near the craft, looking along the bisector of craft and Earth: the craft in the foreground,
+  // the Earth small behind it.
+  const homewardPose = (
+    pos: THREE.Vector3,
+    offset: { radial: number; side: number; tangent: number },
+    radial: THREE.Vector3,
+    side: THREE.Vector3,
+    tangent: THREE.Vector3,
+  ): CoastShot => {
+    const cam = pos
+      .clone()
+      .addScaledVector(radial, offset.radial)
+      .addScaledVector(side, offset.side)
+      .addScaledVector(tangent, offset.tangent);
+    const toCraft = pos.clone().sub(cam);
+    const dist = toCraft.length();
+    const craftDir = toCraft.normalize();
+    const earthDir = cam.clone().negate().normalize();
+    // Swing from the craft toward the Earth by half the angle between them, but never so far that
+    // the craft leaves the frame (near perigee the Earth is too wide an angle away to share it).
+    const between = craftDir.angleTo(earthDir);
+    const swing = Math.min(between / 2, ((camera.fov * Math.PI) / 360) * 0.6);
+    const axis = craftDir.clone().cross(earthDir);
+    const look =
+      axis.lengthSq() > 1e-12 ? craftDir.applyAxisAngle(axis.normalize(), swing) : craftDir;
+    return { pos: cam, target: cam.clone().addScaledVector(look, dist) };
+  };
+  if (highOrbit) baseCamPos.copy(widePose(0.45, 0).pos);
   camera.position.copy(baseCamPos);
   const camLookAt = new THREE.Vector3(0, 0, 0);
   camera.lookAt(camLookAt);
@@ -360,11 +433,18 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
   // ground-track sequence.
   const SHOT_NAMES = opts.suborbital
     ? ['ESTABLISH', 'TRACK']
-    : ['ESTABLISH', 'TRACK', 'LIMB', 'GROUND-TRACK'];
+    : highOrbit
+      ? ['ESTABLISH', 'TRACK', 'HOMEWARD', 'WIDE']
+      : ['ESTABLISH', 'TRACK', 'LIMB', 'GROUND-TRACK'];
   const shotIndexAt = (f: number): number =>
     opts.suborbital ? (f < 0.5 ? 0 : 1) : f < 0.28 ? 0 : f < 0.55 ? 1 : f < 0.82 ? 2 : 3;
 
   type CoastShot = { pos: THREE.Vector3; target: THREE.Vector3 };
+  // The high orbit's last shot is a wide, fixed like the establishing one.
+  const followShot = (f: number): boolean => {
+    const i = shotIndexAt(f);
+    return i > 0 && !(highOrbit && i === 3);
+  };
   const coastShotPose = (f: number, pos: THREE.Vector3, radial: THREE.Vector3): CoastShot => {
     // In-plane basis around the capsule: tangent (velocity) + side.
     const ahead2 = orbitPointAt(
@@ -373,6 +453,25 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     const tangent = ahead2.clone().sub(pos).normalize();
     const side = tangent.clone().cross(radial).normalize();
     const shot = shotIndexAt(f);
+    if (highOrbit) {
+      if (shot === 1)
+        return homewardPose(
+          pos,
+          { radial: 3000, side: 1500, tangent: -1500 },
+          radial,
+          side,
+          tangent,
+        );
+      if (shot === 2)
+        return homewardPose(
+          pos,
+          { radial: 1600, side: -3600, tangent: 900 },
+          radial,
+          side,
+          tangent,
+        );
+      return shot === 3 ? widePose(0.7, 2.2) : widePose(0.45, 0);
+    }
     switch (shot) {
       case 1: // TRACK — trail behind + above the capsule
         return {
@@ -473,12 +572,16 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     // The follow shots (track, limb, ground-track) ride with the craft: the camera is carried by the
     // craft's own motion each frame and only the shot's offset is eased, so a fast pass (perigee of
     // an eccentric orbit, a quick coast) never leaves it behind. The establishing wide stays fixed.
-    if (shotIndexAt(s.coastFraction) > 0 && lastCraftPos) {
+    if (followShot(s.coastFraction) && lastCraftPos) {
       const carry = pos.clone().sub(lastCraftPos);
       camera.position.add(carry);
       camLookAt.add(carry);
     }
     lastCraftPos = pos.clone();
+    if (wideRing) {
+      wideRing.visible = !followShot(s.coastFraction);
+      ring.visible = !wideRing.visible;
+    }
     camera.position.lerp(shot.pos, kCam);
     camLookAt.lerp(shot.target, kCam);
     camera.lookAt(camLookAt);

@@ -32517,6 +32517,45 @@
       "rejected_by": null,
       "scored_at": "2026-11-28T15:50:50.778Z",
       "scoring_cost_usd": 0
+    },
+    "/images/missions/xmm-newton/01.jpg": {
+      "score": 8,
+      "subject": "A full-size mock-up of XMM-Newton at ESA's operations centre, ESOC, in Darmstadt (photo: Kucharek).",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T20:03:08.111Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/xmm-newton/02.jpg": {
+      "score": 8,
+      "subject": "Artist's rendering of XMM-Newton above the Earth: the three X-ray mirror modules at the front, the long tube behind, the solar arrays spread wide (ESA).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T20:03:08.127Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/xmm-newton/03.jpg": {
+      "score": 8,
+      "subject": "Every X-ray source XMM-Newton detected by chance from 2000 to 2017 (the 3XMM-DR8 catalogue), plotted on the whole sky in galactic coordinates (ESA/XMM-Newton/N. Webb, XMM-Newton Survey Science Centre).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T20:03:08.140Z",
+      "scoring_cost_usd": 0
     }
   }
 }

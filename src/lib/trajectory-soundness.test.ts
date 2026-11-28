@@ -151,7 +151,7 @@ function buildMissionArcs(m: MissionFile): {
 }
 
 describe('Trajectory soundness — every mission renders a valid arc', () => {
-  it(`fixture loads expected counts (24 Mars + 42 Moon + 56 Earth + 12 outer + 9 inner)`, () => {
+  it(`fixture loads expected counts (24 Mars + 42 Moon + 57 Earth + 12 outer + 9 inner)`, () => {
     const mars = MISSIONS.filter((m) => m.destDir === 'mars');
     const moon = MISSIONS.filter((m) => m.destDir === 'moon');
     const earth = MISSIONS.filter((m) => m.destDir === 'earth');
@@ -179,15 +179,16 @@ describe('Trajectory soundness — every mission renders a valid arc', () => {
     // 2026-11-27 — STS-71. 53 → 54 Earth.
     // 2026-11-28 — SPHEREx. 54 → 55 Earth.
     // 2026-11-28 — Hitomi. 55 → 56 Earth.
+    // 2026-11-28 — XMM-Newton. 56 → 57 Earth.
     if (
       mars.length !== 24 ||
       moon.length !== 42 ||
-      earth.length !== 56 ||
+      earth.length !== 57 ||
       outer.length !== 12 ||
       inner.length !== 9
     ) {
       throw new Error(
-        `Expected 24 Mars + 42 Moon + 56 Earth + 12 outer + 9 inner; got ${mars.length} + ${moon.length} + ${earth.length} + ${outer.length} + ${inner.length}`,
+        `Expected 24 Mars + 42 Moon + 57 Earth + 12 outer + 9 inner; got ${mars.length} + ${moon.length} + ${earth.length} + ${outer.length} + ${inner.length}`,
       );
     }
   });

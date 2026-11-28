@@ -71383,7 +71383,7 @@
       "id": "1cd16379304b769a",
       "path": "/images/earth-objects/xmm/04.webp",
       "source_type": "wikimedia-commons",
-      "title": "File:Artist rendering of the XMM-Newton telescope against Earth.jpg",
+      "title": "File:Artist rendering of the XMM-Newton telescope against Earth.jpg (artist's concept)",
       "author": "ESA/XMM-Newton, CC BY-SA 3.0 IGO",
       "agency": "ESA",
       "source_url": "https://commons.wikimedia.org/wiki/File:Artist_rendering_of_the_XMM-Newton_telescope_against_Earth.jpg",
@@ -71405,7 +71405,7 @@
       "id": "4744d324b3a018f4",
       "path": "/images/earth-objects/xmm/04.1x1.jpg",
       "source_type": "wikimedia-commons",
-      "title": "File:Artist rendering of the XMM-Newton telescope against Earth.jpg",
+      "title": "File:Artist rendering of the XMM-Newton telescope against Earth.jpg (artist's concept)",
       "author": "ESA/XMM-Newton, CC BY-SA 3.0 IGO",
       "agency": "ESA",
       "source_url": "https://commons.wikimedia.org/wiki/File:Artist_rendering_of_the_XMM-Newton_telescope_against_Earth.jpg",
@@ -125874,6 +125874,126 @@
       "pageid": 137242961,
       "nasa_id": null,
       "fetched_at": "2026-11-28T15:50:50.559Z"
+    },
+    {
+      "id": "e46483b61703ef81",
+      "path": "/images/missions/xmm-newton/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:XMM-Newton Mock-up in Darmstadt.jpg",
+      "author": "Kucharek",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:XMM-Newton_Mock-up_in_Darmstadt.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/XMM-Newton_Mock-up_in_Darmstadt.jpg",
+      "license_short": "PD-Old",
+      "license_url": "https://en.wikipedia.org/wiki/Public_domain",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 1341987,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T20:03:05.686Z"
+    },
+    {
+      "id": "922325342be59aa1",
+      "path": "/images/missions/xmm-newton/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:XMM-Newton Mock-up in Darmstadt.jpg",
+      "author": "Kucharek",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:XMM-Newton_Mock-up_in_Darmstadt.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/XMM-Newton_Mock-up_in_Darmstadt.jpg",
+      "license_short": "PD-Old",
+      "license_url": "https://en.wikipedia.org/wiki/Public_domain",
+      "license_rationale": "Public domain",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 1341987,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T20:03:05.687Z"
+    },
+    {
+      "id": "20b44fe84064f7a5",
+      "path": "/images/missions/xmm-newton/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Artist rendering of the XMM-Newton telescope against Earth.jpg (artist's concept)",
+      "author": "ESA/XMM-Newton",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Artist_rendering_of_the_XMM-Newton_telescope_against_Earth.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Artist_rendering_of_the_XMM-Newton_telescope_against_Earth.jpg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 131640697,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T20:03:06.796Z"
+    },
+    {
+      "id": "b84f6ce10742f84a",
+      "path": "/images/missions/xmm-newton/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Artist rendering of the XMM-Newton telescope against Earth.jpg (artist's concept)",
+      "author": "ESA/XMM-Newton",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Artist_rendering_of_the_XMM-Newton_telescope_against_Earth.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Artist_rendering_of_the_XMM-Newton_telescope_against_Earth.jpg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 131640697,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T20:03:06.796Z"
+    },
+    {
+      "id": "484a9e5032401a03",
+      "path": "/images/missions/xmm-newton/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:X-ray serendipity ESA19473451.jpeg",
+      "author": "ESA/XMM-Newton/N. Webb (XMM-Newton Survey Science Centre)",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:X-ray_serendipity_ESA19473451.jpeg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/X-ray_serendipity_ESA19473451.jpeg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 91013298,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T20:03:07.905Z"
+    },
+    {
+      "id": "aa1011fe3d01e422",
+      "path": "/images/missions/xmm-newton/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:X-ray serendipity ESA19473451.jpeg",
+      "author": "ESA/XMM-Newton/N. Webb (XMM-Newton Survey Science Centre)",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:X-ray_serendipity_ESA19473451.jpeg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/X-ray_serendipity_ESA19473451.jpeg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 91013298,
+      "nasa_id": null,
+      "fetched_at": "2026-11-28T20:03:07.905Z"
     }
   ]
 }

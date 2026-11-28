@@ -612,6 +612,22 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     revolutions: 565,
     coastDurationS: 3257520, // 37 d 16 h 52 min
   },
+  'xmm-newton': {
+    // Ariane 504 from Kourou on 1999-12-10 at 14:32 UTC, released twenty-nine minutes later at
+    // 826 km into 825.6 x 113,946 km (ESA, A faultless launch). Four perigee burns lifted it to the
+    // working orbit by 16 December: 7,000 x 114,000 km, 40 deg, 48 h (ESA fact sheet), the orbit
+    // the coast flies throughout (it has drifted since). The coast ends on 19 January 2000, when the
+    // EPIC cameras began their first views (ESA PR 07-2000).
+    // Revolutions: about 3 while the perigee was raised (44.5 h at injection), then about 17 at 48 h.
+    missionId: 'xmm-newton',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 114000,
+    perigeeKm: 7000,
+    inclinationDeg: 40,
+    revolutions: 20,
+    coastDurationS: 3456000, // 40 days
+  },
   roman: {
     // Falcon Heavy from LC-39A on 2026-08-30 11:26 UTC, released at T+31:31 on a direct transfer to
     // Sun–Earth L2, about 1.5 million km out (NASA Roman launch page). Orbit insertion "approximately

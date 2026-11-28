@@ -21960,6 +21960,12 @@
   "/images/missions/thumbnails/card/euclid": [
     420
   ],
+  "/images/missions/thumbnails/xmm-newton": [
+    736
+  ],
+  "/images/missions/thumbnails/card/xmm-newton": [
+    420
+  ],
   "/images/missions/thumbnails/spektr-rg": [
     736
   ],
@@ -22017,5 +22023,23 @@
     1280,
     2048,
     3072
+  ],
+  "/images/missions/xmm-newton/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/xmm-newton/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/xmm-newton/03": [
+    320,
+    1280,
+    1437
   ]
 }

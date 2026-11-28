@@ -108,6 +108,13 @@ Status:
   delay. The coast ends at the breakup JAXA estimated in its final report (8 June 2016, slide
   30): about 01:37 UTC on 26 March 2016, 565 revolutions. A new registry flag, `breakup`, swaps
   the coast HUD's deorbit row for a "BREAKUP IN" countdown (`hud_breakup_in`, 14 locales).
+- **XMM-Newton: done.** It flies the `ariane-5g` profile (flight 504 was a 5G; the profile is the
+  G+, vehicle approximate) with 3,800 kg and a 1,154 s separation delay (released at T+29 min).
+  The coast flies the 1999 working orbit, 7,000 x 114,000 km at 40 deg, for 40 days to the EPIC
+  cameras' first views on 19 January 2000. The coast camera gained high-orbit shots for it (apogee
+  above 50,000 km): wides over the orbit plane and close shots aimed between craft and Earth.
+  No free photo of the flight unit or the launch exists on Commons: the hero is the full-size
+  mock-up at ESOC.
 
 ### For a later release (operator: keep on the to-do list)
 

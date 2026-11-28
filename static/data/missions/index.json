@@ -1630,5 +1630,15 @@
     "sector": "gov",
     "color": "#003087",
     "crewed": false
+  },
+  {
+    "id": "xmm-newton",
+    "agency": "ESA",
+    "dest": "EARTH",
+    "status": "ACTIVE",
+    "year": 1999,
+    "sector": "gov",
+    "color": "#003247",
+    "crewed": false
   }
 ]

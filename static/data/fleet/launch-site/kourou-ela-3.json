@@ -31,5 +31,5 @@
       "t": "deep"
     }
   ],
-  "linked_missions": ["jwst"]
+  "linked_missions": ["jwst", "xmm-newton"]
 }

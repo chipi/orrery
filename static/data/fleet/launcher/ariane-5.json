@@ -31,7 +31,8 @@
     "smart-1",
     "rosetta",
     "bepicolombo",
-    "juice", "jwst"
+    "juice", "jwst",
+    "xmm-newton"
   ],
   "specs": {
     "height_m": 52.5,

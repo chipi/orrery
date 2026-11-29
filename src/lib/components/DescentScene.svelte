@@ -15,6 +15,7 @@
   import * as m from '$lib/paraglide/messages';
   import Chip from '$lib/components/Chip.svelte';
   import { hudLabel } from '$lib/orbital/hud-labels';
+  import { advanceLandedHold, LANDED_HOLD_S } from '$lib/fly/landed-hold';
   import { base } from '$app/paths';
   import {
     createDescentScene,
@@ -85,6 +86,9 @@
      *  (a Moon landing's "Continue: the way home" next to the surface hand-off); `onComplete`
      *  is then the page's business, not fired here. */
     landedActions?: Snippet;
+    /** Real seconds the camera stays on the landed craft before the hand-off (W8 G1); 0 for a
+     *  mission that ended in a loss. */
+    landedHoldS?: number;
   }
   let {
     profile,
@@ -98,6 +102,7 @@
     externalClock = false,
     precomputedSummary,
     landedActions,
+    landedHoldS = LANDED_HOLD_S,
   }: Props = $props();
 
   const summary: DescentSummary = $derived(precomputedSummary ?? integrateDescent(profile));
@@ -275,9 +280,13 @@
       onLayerChange(layer, (on) => sceneObj?.setForceVisible(force, on)),
     );
 
+    let holdT = 0;
     const applyState = () => {
       const tt = warpDescentTime(t);
-      const s = sampleDescentAt(summary.states, tt);
+      const last = sampleDescentAt(summary.states, tt);
+      // During the landed hold the craft rests on its last state while scene time runs on, so the
+      // director's landed shots move.
+      const s = holdT > 0 ? { ...last, t: last.t + holdT } : last;
       // The state 2 s earlier: the lander's attitude comes from the trajectory, not the frame
       // before (a scrub kept the old tilt).
       sceneObj!.setState(s, tt > 2 ? sampleDescentAt(summary.states, tt - 2) : undefined);
@@ -287,10 +296,10 @@
 
     loop = createAnimateLoop({
       onFrame: ({ dt }) => {
-        if (playing) {
-          if (!externalClock) t = Math.min(duration, t + dt * speed);
-          if (t >= duration) complete();
-        }
+        if (playing && !externalClock) t = Math.min(duration, t + dt * speed);
+        const hold = advanceLandedHold(holdT, { t, duration, dt, playing, holdS: landedHoldS });
+        holdT = hold.holdT;
+        if (playing && hold.over) complete();
         applyState();
         if (flashing) {
           flashProgress = Math.min(1, flashProgress + dt / FLASH_S);

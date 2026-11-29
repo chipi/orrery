@@ -6,6 +6,7 @@ import {
   CURATED,
   eraOf,
   missionDirection,
+  missionTone,
   signatureFactsHold,
   type CatalogueEntry,
   type SignatureFacts,
@@ -106,6 +107,12 @@ describe('mission direction (ADR-101)', () => {
       last.set(fam, d.signature);
     }
     expect(clashes).toEqual([]);
+  });
+
+  it('reads the tone by id', () => {
+    expect(missionTone('beresheet')).toBe('loss');
+    expect(missionTone('perseverance')).toBe('triumph');
+    expect(missionTone('apollo12')).toBe('routine');
   });
 
   it('dates its era by the flight year', () => {

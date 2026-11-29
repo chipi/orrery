@@ -205,3 +205,8 @@ export function signatureFactsHold(d: MissionDirection, f: SignatureFacts): bool
       return f.hasReturnProfile === true && d.eyes.includes('crew');
   }
 }
+
+/** A mission's tone by id alone (the curated losses and triumphs; everything else routine). */
+export function missionTone(id: string): Tone {
+  return CURATED[id]?.tone ?? 'routine';
+}

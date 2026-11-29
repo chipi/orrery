@@ -386,24 +386,41 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
         // F ring outer halo — diffuse.
         { inner: 0.94, outer: 1.0, color: 0xe4d191, opacity: 0.28 },
       ];
-      for (const b of ringBands) {
-        const rg = new THREE.RingGeometry(r0 + b.inner * span, r0 + b.outer * span, 96);
-        const rm = new THREE.MeshBasicMaterial({
-          color: b.color,
-          transparent: true,
-          opacity: b.opacity,
-          side: THREE.DoubleSide,
-          depthWrite: false,
-        });
-        const ringMesh = new THREE.Mesh(rg, rm);
-        // PRD-023 Slice A — ring bands cast the shadow that lands on
-        // Saturn's cloud tops. The Cassini Division + Encke Gap bands
-        // also cast, but their low opacity means the shadow they
-        // produce reads as a faint break in the main ring shadow —
-        // matches the real photographic look.
-        ringMesh.castShadow = true;
-        ringsGroup.add(ringMesh);
+      // One mesh, coloured per vertex ring: each band breaks into ringlets of slightly varying
+      // brightness and density, the way the real rings look in a photograph. Six flat discs
+      // read as painted stripes.
+      const RINGLETS = 96;
+      const ringletHash = (n: number) => {
+        const x = Math.sin(n * 12.9898) * 43758.5453;
+        return x - Math.floor(x);
+      };
+      const rg = new THREE.RingGeometry(r0, rOuter, 128, RINGLETS);
+      const rPos = rg.attributes.position;
+      const rgba = new Float32Array(rPos.count * 4);
+      const bandColor = new THREE.Color();
+      for (let i = 0; i < rPos.count; i++) {
+        const f = (Math.hypot(rPos.getX(i), rPos.getY(i)) - r0) / span;
+        const b =
+          ringBands.find((x) => f >= x.inner && f <= x.outer) ?? ringBands[ringBands.length - 1];
+        const k = Math.round(f * RINGLETS);
+        const shade = 0.88 + 0.12 * ringletHash(k);
+        bandColor.setHex(b.color).multiplyScalar(shade);
+        rgba.set(
+          [bandColor.r, bandColor.g, bandColor.b, b.opacity * (0.82 + 0.18 * ringletHash(k + 7))],
+          i * 4,
+        );
       }
+      rg.setAttribute('color', new THREE.BufferAttribute(rgba, 4));
+      const rm = new THREE.MeshBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      const ringMesh = new THREE.Mesh(rg, rm);
+      // PRD-023 Slice A — the ring casts the shadow that lands on Saturn's cloud tops.
+      ringMesh.castShadow = true;
+      ringsGroup.add(ringMesh);
       ringsGroup.rotation.x = Math.PI / 2.2;
       group.add(ringsGroup);
     }
@@ -1197,7 +1214,9 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
       new THREE.LineBasicMaterial({
         color: trajColor,
         transparent: true,
-        opacity: b.type === 'interstellar' ? 0.4 : 0.35,
+        // Quieter than the planet orbits (0.4): two dozen small-body ellipses at the planets'
+        // weight tangled the solar system into a wire ball, worst on a phone.
+        opacity: b.type === 'interstellar' ? 0.28 : 0.2,
         depthWrite: false,
       }),
     );

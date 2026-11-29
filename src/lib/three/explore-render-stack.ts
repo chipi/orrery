@@ -12,7 +12,7 @@ import {
 } from '$lib/quality/quality-tier';
 import { createAaComposer } from '$lib/three/aa-composer';
 import { createSceneRenderer, WebGLUnavailableError } from '$lib/three/scene-renderer';
-import { createLayeredStarField } from '$lib/three/star-field';
+import { createLayeredStarField, createStarField } from '$lib/three/star-field';
 
 export interface ExploreRenderStack {
   scene: THREE.Scene;
@@ -217,27 +217,9 @@ export function createExploreRenderStack(
       sunLodLevel = '2k';
     }
   }
-  const glowConfigs: Array<{ r: number; color: number; opacity: number }> = [
-    { r: 22, color: 0xffdd66, opacity: 0.18 },
-    { r: 40, color: 0xff9922, opacity: 0.08 },
-    { r: 58, color: 0xff6600, opacity: 0.04 },
-    { r: 76, color: 0xff4400, opacity: 0.02 },
-  ];
-  for (const g of glowConfigs) {
-    scene.add(
-      new THREE.Mesh(
-        new THREE.SphereGeometry(g.r, 16, 16),
-        new THREE.MeshBasicMaterial({
-          color: g.color,
-          transparent: true,
-          opacity: g.opacity,
-          side: THREE.BackSide,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        }),
-      ),
-    );
-  }
+  // The corona glow: one camera-facing sprite with a smooth radial falloff. Four nested additive
+  // shells drew it before, and their edges read as hard orange rings around the Sun.
+  scene.add(createSunGlow(SUN_RADIUS * 4.4));
 
   // Layered cinematic star field — dim background + bright sparkle +
   // Milky Way band, counts gated by quality tier so low-end devices
@@ -251,6 +233,17 @@ export function createExploreRenderStack(
         milkyWay: quality.starsMilkyWay,
       },
       shellRadius: 3000,
+    }),
+  );
+  // A faint, dense dust of stars under the layered field: at 2x and above the shared field alone
+  // reads as a sparse, even sprinkle. /explore only, so /fly and the stations keep their look.
+  scene.add(
+    createStarField({
+      count: quality.starsDim * 3,
+      radius: 3000,
+      jitter: 1000,
+      size: 0.6,
+      opacity: 0.4,
     }),
   );
 
@@ -317,4 +310,33 @@ export function createExploreRenderStack(
       if (refreshPixelRatio()) window.dispatchEvent(new Event('resize'));
     },
   };
+}
+
+function createSunGlow(radius: number): THREE.Sprite {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    g.addColorStop(0, 'rgba(255, 228, 150, 0.55)');
+    g.addColorStop(0.22, 'rgba(255, 196, 96, 0.3)');
+    g.addColorStop(0.45, 'rgba(255, 140, 50, 0.1)');
+    g.addColorStop(0.7, 'rgba(255, 100, 30, 0.03)');
+    g.addColorStop(1, 'rgba(255, 80, 20, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  sprite.scale.setScalar(radius * 2);
+  return sprite;
 }

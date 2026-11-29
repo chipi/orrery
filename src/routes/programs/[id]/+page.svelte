@@ -6,6 +6,7 @@
   static/images/programs/{id}/).
 -->
 <script lang="ts">
+  import CasedName from '$lib/components/CasedName.svelte';
   import { responsive } from '$lib/responsive-image.svelte';
   import { localHref } from '$lib/locale';
   import { IMAGE_SIZES } from '$lib/image-sizes';
@@ -182,7 +183,7 @@
         >
       </p>
       <div class="title-row">
-        <h1 class="page-title">{p.name}</h1>
+        <h1 class="page-title"><CasedName text={p.name} /></h1>
         {#if badges[`program:${p.id}`]}
           <img class="prog-badge" src={assetUrl(badges[`program:${p.id}`])} alt="" />
         {/if}

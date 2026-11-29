@@ -4,6 +4,7 @@
   prerendered HTML, with a link into the app (the /fleet?id= panel).
 -->
 <script lang="ts">
+  import CasedName from '$lib/components/CasedName.svelte';
   import '$lib/components/entity-page.css';
   import { responsive } from '$lib/responsive-image.svelte';
   import { loadHeroPositionFor } from '$lib/image-hero';
@@ -93,7 +94,7 @@
       {entry.agency} · {fleetCategoryLabel(entry.category)} ·
       <span class="status">{fleetStatusLabel(entry.status)}</span>
     </p>
-    <h1 class="page-title">{entry.name}</h1>
+    <h1 class="page-title"><CasedName text={entry.name} /></h1>
     {#if entry.tagline}<p class="lede page-lead">{entry.tagline}</p>{/if}
   </header>
 

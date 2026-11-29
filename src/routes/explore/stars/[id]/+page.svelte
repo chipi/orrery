@@ -5,6 +5,7 @@
   HTML, with links into the 3D explorer (?goto= or ?system=).
 -->
 <script lang="ts">
+  import CasedName from '$lib/components/CasedName.svelte';
   import '$lib/components/entity-page.css';
   import { localHref } from '$lib/locale';
   import * as m from '$lib/paraglide/messages';
@@ -77,7 +78,7 @@
 
   <header>
     {#if data.kind}<p class="meta">{data.kind}</p>{/if}
-    <h1 class="page-title">{star.name}</h1>
+    <h1 class="page-title"><CasedName text={star.name} /></h1>
     {#if star.fact}<p class="lede page-lead">{star.fact}</p>{/if}
   </header>
 

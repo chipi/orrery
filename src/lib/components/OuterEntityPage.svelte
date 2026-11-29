@@ -7,6 +7,7 @@
   its panel shows (panel-heroes.json, a part-of photo captioned with what it pictures), or none.
 -->
 <script lang="ts">
+  import CasedName from './CasedName.svelte';
   import '$lib/components/entity-page.css';
   import { localHref } from '$lib/locale';
   import * as m from '$lib/paraglide/messages';
@@ -78,7 +79,7 @@
 
   <header>
     <p class="meta">{data.kind}</p>
-    <h1 class="page-title">{data.title}</h1>
+    <h1 class="page-title"><CasedName text={data.title} /></h1>
     <p class="lede page-lead">{data.text.fact}</p>
   </header>
 

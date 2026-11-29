@@ -5,6 +5,7 @@
   inline [text](/route) deep-links — the essay's cross-link spine — resolve.
 -->
 <script lang="ts">
+  import CasedName from '$lib/components/CasedName.svelte';
   import { responsive } from '$lib/responsive-image.svelte';
   import { localHref } from '$lib/locale';
   import { IMAGE_SIZES } from '$lib/image-sizes';
@@ -83,7 +84,7 @@
   </nav>
 
   <header class="head">
-    <h1 class="page-title">{essay.title}</h1>
+    <h1 class="page-title"><CasedName text={essay.title} /></h1>
     <!-- eslint-disable-next-line svelte/no-at-html-tags -- author-controlled overlay, escaped by essayInlineHtml -->
     <p class="dek page-lead">{@html essayInlineHtml(essay.dek)}</p>
   </header>

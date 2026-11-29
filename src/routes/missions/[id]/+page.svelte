@@ -4,6 +4,7 @@
   the app (the /missions?id= panel, /fly) and to the vehicles in /fleet.
 -->
 <script lang="ts">
+  import CasedName from '$lib/components/CasedName.svelte';
   import '$lib/components/entity-page.css';
   import { responsive } from '$lib/responsive-image.svelte';
   import { loadHeroPositionFor } from '$lib/image-hero';
@@ -83,7 +84,7 @@
       {mission.agency} · {mission.year} ·
       <span class="status">{missionStatusLabel(mission.status)}</span>
     </p>
-    <h1 class="page-title">{name}</h1>
+    <h1 class="page-title"><CasedName text={name} /></h1>
     {#if mission.first}<p class="lede page-lead">{mission.first}</p>{/if}
   </header>
 

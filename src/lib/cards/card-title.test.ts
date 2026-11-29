@@ -24,8 +24,19 @@ describe('titleRuns: the lowercase of mixed-case names on the capitals-only card
     expect(show('Weltraumteleskop SPHEREx')).toBe('Weltraumteleskop SPHERE[x]');
   });
 
+  it('judges each word of a hyphenated or run-on title on its own', () => {
+    expect(show('Apollo-Soyuz')).toBe('Apollo-Soyuz');
+    expect(show('XMM-Newton')).toBe('XMM-Newton');
+    expect(show('Spektr-RG')).toBe('Spektr-RG');
+    expect(show('Mars-Express')).toBe('Mars-Express');
+    expect(show('Hubble空间望远镜（STS-31）')).toBe('Hubble空间望远镜（STS-31）');
+    expect(show('Zhurong（Tianwen-1')).toBe('Zhurong（Tianwen-1');
+    expect(show('ExoMars-Rover')).toBe('E[xo]M[ars]-Rover');
+    expect(show('OSIRIS-REx（实际尺寸）')).toBe('OSIRIS-RE[x]（实际尺寸）');
+  });
+
   it('keeps every character in order', () => {
-    for (const t of ['SPHEREx mission', 'X-37B', 'eROSITA', 'Mars 2020'])
+    for (const t of ['SPHEREx mission', 'X-37B', 'eROSITA', 'Mars 2020', 'Apollo-Soyuz'])
       expect(
         titleRuns(t)
           .map((r) => r.text)

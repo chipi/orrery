@@ -41,6 +41,11 @@
   margin: 0 0 10px;
   color: var(--color-text);
 }
+/* The display face has capitals only: the lowercase of a mixed-case name (CasedName) is set
+   smaller so "SPHEREx" still reads as it is spelled; same size as on the cards. */
+.page-title .lc {
+  font-size: 0.72em;
+}
 
 .page-lead {
   font-size: var(--size-lead);

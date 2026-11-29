@@ -2115,6 +2115,9 @@
     role="region"
     aria-label={m.explore_canvas_aria_3d()}
   ></div>
+  <!-- A lens vignette over every scale (shot language T7). CSS, not a composer pass: five of the
+       eight scales draw without a composer, and an overlay costs no GPU time. -->
+  <div class="vignette" class:hidden={view !== '3d'} aria-hidden="true"></div>
   <canvas
     class="layer"
     bind:this={canvas2d}
@@ -2591,6 +2594,20 @@
     touch-action: none;
   }
   .layer.hidden {
+    display: none;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 75% 70% at 50% 50%,
+      transparent 55%,
+      rgb(0 0 0 / 0.28) 85%,
+      rgb(0 0 0 / 0.5) 100%
+    );
+  }
+  .vignette.hidden {
     display: none;
   }
 

@@ -465,7 +465,9 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   let indexSelectStarFn: ((id: string) => void) | null = null;
   let tourCameraTeardown: (() => void) | null = null;
   let camR = 680;
-  let camP = 1.05;
+  // About 17 degrees above the ecliptic (polar 1.27 rad): low enough that the orbits read as
+  // arcs toward a horizon rather than a ring of ellipses seen from above (shot language T3).
+  let camP = 1.27;
   let camT = 0.6;
   // Focus origin — the point the camera orbits + looks at. Heliocentric
   // by default (Sun at origin); when the user picks a planet, this
@@ -493,7 +495,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   // Default heliocentric pose — captured once so the Reset View
   // button can fly back to a stable known framing.
   const HELIO_DEFAULT_CAMR = 680;
-  const HELIO_DEFAULT_CAMP = 1.05;
+  const HELIO_DEFAULT_CAMP = 1.27;
   const HELIO_DEFAULT_CAMT = 0.6;
 
   const updateCam = () => {
@@ -1854,6 +1856,9 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   // the animate loop below (`if (flyActive) ...`).
   const FLY_DURATION_MS = 600;
   let flyActive = false;
+  const IDLE_DRIFT_DELAY_MS = 8000;
+  const IDLE_DRIFT_RAD_PER_S = 0.006;
+  let lastInputAt = performance.now();
   let flyStart = 0;
   const flyFromOrigin = new THREE.Vector3();
   const flyToOrigin = new THREE.Vector3();
@@ -2146,6 +2151,12 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     onCover: (cover) => {
       bridge.panelCoverPx = cover;
     },
+    // The wide solar-system view sits the ecliptic a little below centre, sky above it (rule of
+    // thirds, shot language T2). Vertical only: the side panels own the horizontal shift.
+    getYShift: () =>
+      contextGraph.active.id === 'solar-system' && !focusFollow && !bridge.activeBlackHole
+        ? -0.07 * (bridge.container?.clientHeight ?? window.innerHeight)
+        : 0,
   });
   watchPanels(framer, lifecycle);
   function applyPanelFraming(dt: number): void {
@@ -3518,6 +3529,13 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   lifecycle.on(el3d, 'touchmove', on3dTouchMove, { passive: true });
   lifecycle.on(el3d, 'touchend', on3dTouchEnd);
   lifecycle.on(el3d, 'mousemove', onHover);
+  // Any input holds the idle drift off for IDLE_DRIFT_DELAY_MS.
+  const markInput = () => {
+    lastInputAt = performance.now();
+  };
+  for (const type of ['pointerdown', 'wheel', 'touchstart'] as const)
+    lifecycle.on(el3d, type, markInput, { passive: true });
+  lifecycle.on(window, 'keydown', markInput);
   lifecycle.on(el3d, 'mouseleave', onHoverLeave);
 
   // ──────────────────────────────────────────────────────────────
@@ -4439,6 +4457,22 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
       if (exhibit.active && !flyActive && !isDrag3d && !touchActive3d) {
         camT += dt * 0.05;
         updateCam();
+      } else if (
+        !flyActive &&
+        !isDrag3d &&
+        !touchActive3d &&
+        bridge.view === '3d' &&
+        !bridge.activeBlackHole &&
+        !deps.getReducedMotion()
+      ) {
+        // Idle drift (shot language P6): after a quiet spell the camera orbits slowly, so near and
+        // far bodies slide against each other and a still frame breathes. It eases in over 3 s and
+        // stops at the first input; off under reduced motion.
+        const idle = now - lastInputAt - IDLE_DRIFT_DELAY_MS;
+        if (idle > 0) {
+          camT += dt * IDLE_DRIFT_RAD_PER_S * Math.min(1, idle / 3000);
+          updateCam();
+        }
       }
 
       // #287 per-planet 4K LOD swap. Cheap per-frame — a single

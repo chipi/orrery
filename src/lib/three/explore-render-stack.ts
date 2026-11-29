@@ -89,8 +89,6 @@ export function createExploreRenderStack(
   try {
     renderer = createSceneRenderer(container, {
       pixelRatioCap: ratioFor(),
-      // Pure black surrounding space (matches /earth /moon /mars) rather than the
-      // default dark-indigo clear (0x04040c).
       clearColor: 0x000000,
     });
   } catch (e) {
@@ -99,6 +97,13 @@ export function createExploreRenderStack(
     if (e instanceof WebGLUnavailableError) return null;
     throw e;
   }
+  // Space is dark, not black (shot language P1): a near-black with a faint blue cast, measured
+  // rgb(2, 4, 14) on screen. Set in linear light: the clear passes through ACES and the sRGB
+  // encode, so a hex like 0x020309 came out navy (6, 12, 35).
+  renderer.setClearColor(
+    new THREE.Color().setRGB(0.0003, 0.00045, 0.0011, THREE.LinearSRGBColorSpace),
+    1,
+  );
 
   // Per-frame scratch vectors for the velocity-arrow overlay — reused
   // each frame instead of allocating `new THREE.Vector3()` per visible

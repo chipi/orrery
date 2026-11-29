@@ -111,6 +111,17 @@ export interface LaunchBoosters {
    *  liftoff thrust and its max-Q bucket) and burns out at the last gate. Absent = constant
    *  thrust until the propellant is spent. */
   impulseGates?: ImpulseGate[];
+  /** Propellant PER booster (kg) kept for the flight home (boostback, entry and landing burns):
+   *  the ascent burns only the rest, cuts off with this aboard and jettisons it with the booster
+   *  (Falcon Heavy side boosters that land). Absent = burnt to depletion. */
+  returnReserveKg?: number;
+}
+
+/** The propellant PER booster (kg) burnt on the ascent: all of it less any return reserve. */
+export function boosterAscentPropKg(
+  b: Pick<LaunchBoosters, 'wetKg' | 'dryKg' | 'returnReserveKg'>,
+): number {
+  return Math.max(0, b.wetKg - b.dryKg - (b.returnReserveKg ?? 0));
 }
 
 /** A direct-insertion MECO target (altitudes in m above the surface). */
@@ -213,7 +224,15 @@ export interface LaunchProfile {
    *  the profile (its payload, target, a suborbital cutoff). */
   byMission?: Record<
     string,
-    Partial<Pick<LaunchProfile, 'payloadKg' | 'targetOrbitAltM' | 'suborbitalCutoff'>>
+    Partial<
+      Pick<LaunchProfile, 'payloadKg' | 'targetOrbitAltM' | 'suborbitalCutoff' | 'fairingJettisonS'>
+    > & {
+      /** Booster fields this flight flew differently (a landed side booster's cutoff and
+       *  return reserve), merged over the vehicle's. */
+      boosters?: Partial<LaunchBoosters>;
+      /** Stage fields by stage index (the Falcon Heavy core's throttle), merged over each. */
+      stages?: Partial<LaunchStage>[];
+    }
   >;
   /** How the vehicle's reusable parts come home on its usual flight (0.9.11 F2); a part not
    *  listed is expended. Sources per flight: docs/wip/2026-11-22-booster-recovery-sourced.md. */
@@ -482,7 +501,8 @@ export function combinedBoosterStage(b: LaunchBoosters): LaunchStage {
   return {
     name: b.name,
     wetKg: b.count * b.wetKg,
-    dryKg: b.count * b.dryKg,
+    // A return reserve rides the ascent as dead mass and leaves with the booster.
+    dryKg: b.count * (b.dryKg + (b.returnReserveKg ?? 0)),
     thrustVacKN: b.count * (b.thrustVacKN ?? b.thrustSlKN),
     thrustSlKN: b.count * b.thrustSlKN,
     ispVacS: b.ispVacS ?? b.ispSlS,
@@ -835,9 +855,7 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
       ]
     : [];
   for (const g of groups) g.prop = stagePropellant(g.stage);
-  const boosterPropEach = profile.boosters
-    ? Math.max(0, profile.boosters.wetKg - profile.boosters.dryKg)
-    : 0;
+  const boosterPropEach = profile.boosters ? boosterAscentPropKg(profile.boosters) : 0;
   // A lit group's thrust (and mass flow) follows the booster's impulse gates, timed from when
   // the group lit. The gates fix the MASS FLOW of each segment; at altitude the thrust is that
   // flow times the local Isp, so a motor whose sea-level and vacuum flows differ (H-IIA SRB-A,
@@ -1704,7 +1722,15 @@ export function profileForMission(
   missionId: string | undefined,
 ): LaunchProfile {
   const own = missionId ? profile.byMission?.[missionId] : undefined;
-  return own ? { ...profile, ...own } : profile;
+  if (!own) return profile;
+  const { boosters, stages, ...rest } = own;
+  return {
+    ...profile,
+    ...rest,
+    boosters:
+      profile.boosters && boosters ? { ...profile.boosters, ...boosters } : profile.boosters,
+    stages: stages ? profile.stages.map((s, i) => ({ ...s, ...stages[i] })) : profile.stages,
+  };
 }
 
 /** Seconds of landing burn before touchdown where a flight's start is not published (0.9.11 F2:

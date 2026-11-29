@@ -425,6 +425,37 @@ describe('launcher staging timelines vs the real nominal flight', () => {
     });
   });
 
+  // Falcon Heavy flights that land their side boosters (W14, 2026-11-29): the boosters cut off
+  // early with a return reserve. NASA Psyche milestones: Max Q 1:09, side boosters separate 2:28,
+  // MECO 3:55 (the core throttle's fit), stage separation 3:59, SECO-1 8:26 (not fitted). NASA
+  // Roman blog: side-booster cutoff about 2:24, MECO planned 3:51.
+  describe('falcon-heavy, side boosters landed (Psyche, Roman)', () => {
+    const fh = load('falcon-heavy');
+    const psyche = integrateAscent(profileForMission(fh, 'psyche-mission'));
+    const roman = integrateAscent(profileForMission(fh, 'roman'));
+    it('Psyche: max-Q ~69 s, booster sep ~148 s, MECO ~235 s, stage sep ~239 s, SECO-1 ~506 s', () => {
+      expect(Math.abs(psyche.maxQ.t - 69)).toBeLessThanOrEqual(5);
+      expect(Math.abs(first(psyche.events, 'staging')! - 148)).toBeLessThanOrEqual(3);
+      expect(Math.abs(first(psyche.events, 'meco')! - 235)).toBeLessThanOrEqual(5);
+      expect(Math.abs(first(psyche.events, 'staging', 1)! - 239)).toBeLessThanOrEqual(5);
+      expect(Math.abs(first(psyche.events, 'seco')! - 506)).toBeLessThanOrEqual(10);
+    });
+    it('Roman: side boosters away ~3 s after their ~144 s cutoff, MECO ~231 s', () => {
+      expect(Math.abs(first(roman.events, 'staging')! - 147)).toBeLessThanOrEqual(3);
+      expect(Math.abs(first(roman.events, 'meco')! - 231)).toBeLessThanOrEqual(10);
+    });
+    it('the boosters leave with their return reserve aboard', () => {
+      const before = roman.states.filter((s) => s.t < 146).at(-1)!;
+      expect(before.boosterPropRemainingKg).toBeLessThan(2 * 5000);
+      const p = profileForMission(fh, 'roman');
+      expect(p.boosters!.returnReserveKg).toBe(84000);
+      expect(p.boosters!.wetKg).toBe(fh.boosters!.wetKg);
+    });
+    it('Europa Clipper (the vehicle profile, all cores expended) keeps its 183 s burn', () => {
+      expect(Math.abs(first(integrateAscent(fh).events, 'staging')! - 187)).toBeLessThanOrEqual(1);
+    });
+  });
+
   // ILS Proton guide: "fairing jettison occurs at approximately 340 to 350 seconds into the flight
   // at an altitude of 121 to 125 kilometers or more". The 0.9.10 profile dropped it at 254 km.
   it('proton-m-briz-m: the fairing goes at 121-125 km or a little more (guide)', () => {

@@ -183,6 +183,9 @@ export interface DescentSceneOptions {
   /** Peak aero-heating proxy from the summary — normalises the entry fireball
    *  glow so it peaks at peak heating regardless of body. */
   peakHeatFlux?: number;
+  /** Sun shadow map size (px), from the quality tier; 0 or absent = no shadows (W8 G2). The
+   *  renderer must have its shadow map on. */
+  shadowMapSize?: number;
 }
 
 export interface DescentScene extends FlightPhaseScene<DescentState> {
@@ -191,6 +194,27 @@ export interface DescentScene extends FlightPhaseScene<DescentState> {
   /** `prior`: the state a moment earlier on the trajectory, from which an airless lander's
    *  braking attitude is read (scrub-exact). */
   setState(s: DescentState, prior?: DescentState): void;
+}
+
+/**
+ * Where the sun's shadow camera looks for a craft at `craft` (scene km, ground at y = 0) under a
+ * sun along unit `sunDir`: at the point on the ground where the craft's shadow falls, from far
+ * enough up the sun's ray to take in the craft, so one small square of shadow map covers the craft
+ * and its shadow at any height. Pure.
+ */
+export function sunShadowFrame(
+  craft: { x: number; y: number; z: number },
+  sunDir: { x: number; y: number; z: number },
+  extentKm: number,
+): { target: [number, number, number]; light: [number, number, number]; far: number } {
+  const up = Math.max(0, craft.y) / Math.max(0.05, sunDir.y);
+  const target: [number, number, number] = [craft.x - sunDir.x * up, 0, craft.z - sunDir.z * up];
+  const back = up + extentKm * 2;
+  return {
+    target,
+    light: [target[0] + sunDir.x * back, sunDir.y * back, target[2] + sunDir.z * back],
+    far: back + extentKm * 2,
+  };
 }
 
 /**
@@ -1005,6 +1029,39 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     );
     return Math.atan2(aH, aV);
   };
+  // W8 G2: the sun casts the craft's shadow on the ground (the shadow shot, the landed hold). One
+  // small shadow camera follows the shadow (sunShadowFrame) rather than one map over the whole
+  // landing region, whose texels would be larger than the craft. Plumes, glows and the dust are
+  // transparent and cast nothing.
+  const shadowExtent =
+    new THREE.Box3().setFromObject(model.root).getSize(new THREE.Vector3()).length() * craftK;
+  if (opts.shadowMapSize) {
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(opts.shadowMapSize, opts.shadowMapSize);
+    const sc = sun.shadow.camera;
+    sc.left = sc.bottom = -shadowExtent * 1.2;
+    sc.right = sc.top = shadowExtent * 1.2;
+    sc.near = 0;
+    sun.shadow.bias = -0.0005;
+    sun.shadow.normalBias = shadowExtent * 0.002;
+    scene.add(sun.target);
+    vehicle.traverse((o) => {
+      const mat = (o as THREE.Mesh).material as THREE.Material | undefined;
+      if ((o as THREE.Mesh).isMesh && mat && !mat.transparent) o.castShadow = true;
+    });
+    bodyMesh.receiveShadow = true;
+    if (groundRocks) groundRocks.castShadow = groundRocks.receiveShadow = true;
+  }
+  const followSun = (): void => {
+    const f = sunShadowFrame(vehicle.position, sunDir, shadowExtent);
+    sun.target.position.set(...f.target);
+    sun.position.set(...f.light);
+    if (sun.shadow.camera.far !== f.far) {
+      sun.shadow.camera.far = f.far;
+      sun.shadow.camera.updateProjectionMatrix();
+    }
+  };
+
   const setState = (s: DescentState, prior?: DescentState): void => {
     frame++;
     activePhaseKind = s.phaseKind;
@@ -1022,6 +1079,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
           ? s.altM * ball.k
           : BALL_SCALE_ALT_M * ball.k + (s.altM - BALL_SCALE_ALT_M) / 1000;
     vehicle.position.set(0, craftY + smallLift, 0);
+    if (opts.shadowMapSize) followSun();
     if (contactShadow) {
       contactMat.opacity = 0.6 * Math.exp((-Math.max(0, s.altM) / craftM) * 0.7);
       contactShadow.visible = contactMat.opacity > 0.01;

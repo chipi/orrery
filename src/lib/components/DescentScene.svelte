@@ -258,6 +258,7 @@
     const w = container.clientWidth;
     const h = container.clientHeight;
 
+    const quality = resolveQualitySync();
     sceneObj = createDescentScene({
       aspect: w / h,
       body: mission.body,
@@ -268,11 +269,13 @@
       events: summary.events,
       durationS: summary.states[summary.states.length - 1]?.t,
       peakHeatFlux: summary.peakHeat.flux,
+      shadowMapSize: quality.shadowMapSize,
     });
-    // Hero IBL only on capable GPUs (high+); software-GL / weak renderers skip
-    // the per-frame reflection cost. quality-tier.ts iblEnabled.
+    // Hero IBL and the sun shadow only on capable GPUs (high+); software-GL / weak renderers skip
+    // the per-frame cost. quality-tier.ts iblEnabled, shadowMapSize.
     ar = createAscentRenderer(container, sceneObj, {
-      iblEnabled: resolveQualitySync().iblEnabled,
+      iblEnabled: quality.iblEnabled,
+      shadows: quality.shadowMapSize > 0,
     });
 
     // Science-Lens force vectors — the lens layers drive the scene's arrows.

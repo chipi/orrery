@@ -56,6 +56,8 @@ export interface AscentRendererOptions {
    *  GPU-less renderers (it tipped the /fly-descent CI e2e handoff over its wall),
    *  so opt in only when the quality tier can afford it. See quality-tier.ts. */
   iblEnabled?: boolean;
+  /** Turn the renderer's shadow map on (the descent's sun shadow, W8 G2). Default false. */
+  shadows?: boolean;
 }
 
 export function createAscentRenderer(
@@ -76,6 +78,10 @@ export function createAscentRenderer(
   // exhaust glows are MeshBasic (untouched). Layers on top of the scene's own
   // sun light rather than replacing it. Tier-gated (high+) by the caller.
   if (opts.iblEnabled) scene.scene.environment = heroEnvironment(renderer);
+  if (opts.shadows) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  }
   container.appendChild(renderer.domElement);
 
   const composer = new EffectComposer(renderer);

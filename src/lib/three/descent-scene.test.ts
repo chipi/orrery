@@ -2,7 +2,7 @@
 import type * as THREE from 'three';
 import { beforeAll, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { createDescentScene, type DescentScene } from './descent-scene';
+import { createDescentScene, sunShadowFrame, type DescentScene } from './descent-scene';
 import { preloadDescentModels } from './descent-landers';
 import {
   expandDescentProfile,
@@ -311,5 +311,30 @@ describe('Apollo 15 main collapse on camera', () => {
       expect(Math.abs(c.x), `aspect ${aspect}`).toBeLessThan(1);
       expect(Math.abs(c.y), `aspect ${aspect}`).toBeLessThan(1);
     }
+  });
+});
+
+describe('sunShadowFrame (W8 G2)', () => {
+  const sun = { x: 0.6, y: 0.6, z: 0.52915 };
+  it('aims at the ground under the craft once it has landed', () => {
+    const f = sunShadowFrame({ x: 0, y: 0, z: 0 }, sun, 1);
+    expect(f.target).toEqual([0, 0, 0]);
+    expect(f.light[1]).toBeCloseTo(sun.y * 2);
+  });
+
+  it('follows the shadow down-sun of a craft in the air, with the craft inside its depth', () => {
+    const f = sunShadowFrame({ x: 0, y: 3, z: 0 }, sun, 1);
+    expect(f.target[0]).toBeCloseTo(-3);
+    expect(f.target[1]).toBe(0);
+    // The light sits on the sun's ray through the craft, beyond it.
+    const toCraft = Math.hypot(0 - f.light[0], 3 - f.light[1], 0 - f.light[2]);
+    const toGround = Math.hypot(f.target[0] - f.light[0], -f.light[1], f.target[2] - f.light[2]);
+    expect(toCraft).toBeLessThan(toGround);
+    expect(f.far).toBeGreaterThan(toGround);
+  });
+
+  it('keeps a grazing sun bounded', () => {
+    const f = sunShadowFrame({ x: 0, y: 1, z: 0 }, { x: 1, y: 0, z: 0 }, 1);
+    expect(Number.isFinite(f.far)).toBe(true);
   });
 });

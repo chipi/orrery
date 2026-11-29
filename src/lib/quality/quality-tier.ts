@@ -103,6 +103,10 @@ export interface QualityConfig {
    *  per-frame screen-space math is the kind of thing the runtime
    *  adaptive layer would notice. */
   lensFlareEnabled: boolean;
+  /** Sun shadow map size (px) for the /fly descent's landed craft (W8 G2); 0 = no shadows. High+
+   *  only, as the IBL: the depth pass is a per-frame cost the CI SwiftShader runner (medium or
+   *  minimal) cannot spare. */
+  shadowMapSize: number;
   /** Largest route-tile ladder rung (px) the surface scenes load as a texture
    *  (RFC-030 D4): the rover-route HiRISE / LROC tiles come in 512 / 1024 /
    *  2048 WebP rungs and each tier takes the largest within this cap. */
@@ -133,6 +137,7 @@ const CONFIGS: Record<QualityTier, QualityConfig> = {
     skydomeEnabled: false,
     iblEnabled: false,
     lensFlareEnabled: false,
+    shadowMapSize: 0,
     routeTileMaxPx: 512,
   },
   low: {
@@ -158,6 +163,7 @@ const CONFIGS: Record<QualityTier, QualityConfig> = {
     skydomeEnabled: false,
     iblEnabled: false,
     lensFlareEnabled: false,
+    shadowMapSize: 0,
     routeTileMaxPx: 512,
   },
   medium: {
@@ -183,6 +189,7 @@ const CONFIGS: Record<QualityTier, QualityConfig> = {
     skydomeEnabled: false,
     iblEnabled: false,
     lensFlareEnabled: false,
+    shadowMapSize: 0,
     routeTileMaxPx: 1024,
   },
   high: {
@@ -208,6 +215,7 @@ const CONFIGS: Record<QualityTier, QualityConfig> = {
     skydomeEnabled: true,
     iblEnabled: true,
     lensFlareEnabled: false,
+    shadowMapSize: 2048,
     routeTileMaxPx: 2048,
   },
   cinematic: {
@@ -233,6 +241,7 @@ const CONFIGS: Record<QualityTier, QualityConfig> = {
     skydomeEnabled: true,
     iblEnabled: true,
     lensFlareEnabled: true,
+    shadowMapSize: 4096,
     routeTileMaxPx: 2048,
   },
 };

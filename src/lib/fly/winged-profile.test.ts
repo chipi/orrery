@@ -82,6 +82,21 @@ describe('winged-return profiles (W12)', () => {
     expect(bad((p) => (p.deorbit.burnS = 3600))).toBe(false);
   });
 
+  it('a jettison needs a deployed chute and comes after it', () => {
+    const ok = raw('sts-71');
+    const chute = (patch: (r: WingedProfileRaw['rollout']) => void) => {
+      const p = structuredClone(ok);
+      patch(p.rollout);
+      return isValidWingedProfile(p);
+    };
+    expect(ok.rollout.chuteJettisonAfterMainS).toBeGreaterThan(ok.rollout.chuteAfterMainS!);
+    expect(chute(() => {})).toBe(true);
+    expect(chute((r) => delete r.chuteJettisonAfterMainS)).toBe(true);
+    expect(chute((r) => delete r.chuteAfterMainS)).toBe(false);
+    expect(chute((r) => (r.chuteJettisonAfterMainS = r.chuteAfterMainS))).toBe(false);
+    expect(chute((r) => (r.chuteJettisonAfterMainS = -1))).toBe(false);
+  });
+
   it('loads through fetch and returns null on a miss or bad JSON', async () => {
     const body = raw('sts-1');
     const ok = (async () => ({ ok: true, json: async () => body })) as unknown as typeof fetch;

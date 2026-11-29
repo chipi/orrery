@@ -15,7 +15,12 @@
  * heading (`trueHeadingDeg`).
  * Yubileyniy (Baikonur, Buran's runway) is not an FAA runway: buran.ru names its touchdown marks,
  * two white lengthwise strips, and the white diamond 1,000 m from the threshold; no FAA aiming
- * point, touchdown-zone bars, overruns or approach lights are drawn there.
+ * point, touchdown-zone bars, overruns or approach lights are drawn there. Measured on Esri World
+ * Imagery (zoom 17, 0.83 m/px, 2026-11-29): the threshold stripes 20 m long from 6 m in, and the
+ * strip pair whose far end lies 770 m in (buran.ru: Buran touched down 20-30 m past it), each
+ * 22 x 3 m, 12.6 m either side of the centre line. Today's imagery also shows an aiming-point pair
+ * and touchdown-zone pairs that buran.ru does not name for 1988; they are not drawn. The diamond is
+ * gone: its size is not measured.
  * ESTIMATED (not sourced): every marking's exact place, the colours, the rubber on the touchdown
  * zones, the canals' and forest's layout, the hills' heights and distances, the coastline and
  * lagoons, the lakebed's extent. They are drawn to look like the place, not surveyed.
@@ -510,8 +515,8 @@ export function buildRunway(
   const q = new Quads();
   const edge = lake ? 1.5 : 3 * FT;
   for (const s of [-1, 1]) q.add(s * (W / 2 - edge / 2 - 0.5), L / 2, edge, L);
-  const thrLen = 150 * FT;
-  const thrStart = 20 * FT;
+  const thrLen = faa ? 150 * FT : 20;
+  const thrStart = faa ? 20 * FT : 6;
   const numStart = thrStart + thrLen + 20 * FT;
   const numEnd = numStart + 60 * FT;
   // Centre line: 120 ft stripes, 80 ft gaps, 3 ft wide, between the runway numbers.
@@ -532,10 +537,10 @@ export function buildRunway(
     }
     paintNumber(q, String(s === 1 ? n0 : n1), z0 + s * numStart, s);
     if (!faa) {
-      // Yubileyniy: the two touchdown strips (Buran touched down 20-30 m past their far end, about
-      // 800 m in) and the white diamond centred 1,000 m from the threshold (buran.ru). ESTIMATE:
-      // their sizes and the strips' spacing.
-      for (const side of [-1, 1]) q.add(side * 11, z0 + s * 740, 6, 60);
+      // Yubileyniy: the two touchdown strips, 748-770 m in (measured; Buran touched down 20-30 m
+      // past their far end, about 800 m in), and the white diamond centred 1,000 m from the
+      // threshold (buran.ru). ESTIMATE: the diamond's size.
+      for (const side of [-1, 1]) q.add(side * 12.6, z0 + s * 759, 3, 22);
       q.add(0, z0 + s * 1000, 12, 12, Math.PI / 4);
     }
     if (!lake && faa) {

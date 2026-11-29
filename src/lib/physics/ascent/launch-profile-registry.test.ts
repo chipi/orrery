@@ -89,8 +89,8 @@ describe('matchFlagship — every flagship id reachable from free text (#6)', ()
     ).toBe('sputnik-8k71ps');
     expect(resolveLauncher([{ id: 'proton-m', role: 'launcher' }], 'Proton-M / Briz-M')!.id).toBe(
       'proton-m-briz-m',
-      'energia',
     );
+    expect(resolveLauncher(undefined, 'Energiya / Buran')!.id).toBe('energia');
     expect(resolveLauncher([{ id: 'ariane-5', role: 'launcher' }], 'Ariane 5G+')!.id).toBe(
       'ariane-5g',
     );

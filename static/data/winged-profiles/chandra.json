@@ -47,7 +47,10 @@
   "rollout": {
     "brakeAfterMainFt": 3565,
     "stopFt": 9473,
-    "chute": true
+    "chute": true,
+    "chuteAfterMainS": 1.1,
+    "chuteJettisonAfterMainS": 29.2,
+    "stopAfterMainS": 43
   },
   "estimatedFields": [
     "runway.headingDeg (magnetic, from the runway number)",
@@ -58,7 +61,7 @@
   ],
   "provenance": [
     {
-      "l": "STS-93 Space Shuttle Mission Report (NASA, 1999): deorbit burn 209:02:19:00.1 GMT, 133.6 s, 134.4 ft/s; entry interface 209:02:48:47.7; major mode change 305 at 209:03:13:59; main gear 209:03:20:36 on SLF concrete runway 33 at 2,695.7 ft, 195.0 KEAS; nose gear 5,457.4 ft; brakes at 117.2 kt, 32.48 s; rollout 6,776.9 ft in 43.29 s; drag chute deployed and jettisoned; wheels stop 209:03:21:19; no blackout (TDRS). Launch 204:04:30:59.984 GMT. The report's text puts the chute at 03:20:48 and wheels stop at 03:21:22, its event table at 03:20:37.1 and 03:21:19; the table is used. Wheels stop = main gear 2,695.7 ft + rollout 6,776.9 ft",
+      "l": "STS-93 Space Shuttle Mission Report (NASA, 1999): deorbit burn 209:02:19:00.1 GMT, 133.6 s, 134.4 ft/s; entry interface 209:02:48:47.7; major mode change 305 at 209:03:13:59; main gear 209:03:20:36 on SLF concrete runway 33 at 2,695.7 ft, 195.0 KEAS; nose gear 5,457.4 ft; brakes at 117.2 kt, 32.48 s; rollout 6,776.9 ft in 43.29 s; drag chute deployed and jettisoned; wheels stop 209:03:21:19; no blackout (TDRS). Launch 204:04:30:59.984 GMT. The report's text puts the chute at 03:20:48 and wheels stop at 03:21:22, its event table at 03:20:37.1 and 03:21:19; the table is used. Wheels stop = main gear 2,695.7 ft + rollout 6,776.9 ft. STS-93 Space Shuttle Mission Report (NASA, 1999), event table: drag chute deploy 209:03:20:37.1 and jettison 209:03:21:05.2 GMT, 1.1 s and 29.2 s after the main gear (209:03:20:36); wheels stop 209:03:21:19, 43 s after it (its text gives 03:20:48 and 03:21:08 for the chute; the table is used, as for the other times)",
       "u": "https://ibiblio.org/apollo/Shuttle/Reports/Mission%20Reports/STS-93%20Space%20Shuttle%20Mission%20Report.pdf"
     },
     {

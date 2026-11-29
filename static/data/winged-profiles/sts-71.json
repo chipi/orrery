@@ -47,7 +47,10 @@
   "rollout": {
     "brakeAfterMainFt": 3347,
     "stopFt": 10677,
-    "chute": true
+    "chute": true,
+    "chuteAfterMainS": 2.8,
+    "chuteJettisonAfterMainS": 33.2,
+    "stopAfterMainS": 52
   },
   "estimatedFields": [
     "runway.headingDeg (magnetic, from the runway number)",
@@ -77,6 +80,10 @@
     {
       "l": "Wikipedia, STS-71: landing 7 July 1995 (its 14:55:28 UTC is the wheel stop; the main-gear touchdown 14:54:36 UTC is launch 19:32:19 UTC plus the mission report's 235:22:17)",
       "u": "https://en.wikipedia.org/wiki/STS-71"
+    },
+    {
+      "l": "STS-71 Space Shuttle Mission Report (NASA, 1995), event table: drag chute deploy 188:14:54:38.8 and jettison 188:14:55:09.2 GMT, 2.8 s and 33.2 s after the main gear (188:14:54:36); wheels stop 188:14:55:28, 52 s after it. The chute's look and lay from NASA photo STS071-S-070 (the STS-71 deploy) and NASA's 40 ft diameter (src/lib/three/fly-winged-return-scene.ts CHUTES)",
+      "u": "https://commons.wikimedia.org/wiki/File:STS-71_chute_deploy.jpg"
     }
   ]
 }

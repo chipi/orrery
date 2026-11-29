@@ -13,7 +13,9 @@
     "latDeg": 46.05,
     "lonDeg": 63.2333
   },
-  "weather": { "cloudBaseM": 550 },
+  "weather": {
+    "cloudBaseM": 550
+  },
   "deorbit": {
     "met": "2:20:05.8",
     "burnS": 158,
@@ -49,7 +51,6 @@
     "stopFt": 7940,
     "chute": true,
     "chuteAfterMainS": 9.2,
-    "chuteCanopies": 3,
     "stopAfterMainS": 42
   },
   "source_tier": "flagship",
@@ -68,7 +69,7 @@
       "u": "http://www.buran.ru/htm/cikmain.htm"
     },
     {
-      "l": "buran.ru, the flight narrative: 120 km at 08:48:11; entry at 100 km at 08:51; radio blackout 08:53 to 09:11 (18 min); the 20 km key point at 09:19, 32.7 km from the runway; the left bank onto the northern course-alignment cylinder and the approach from the north-east banked 45 deg right; the true landing course 246 deg 36 min 22 s; wind 210 deg at 15 m/s gusting 18-20; ten tenths of cloud at 550 m; the glide path -17.7 deg at the 4 km key point; touchdown at 262.8 km/h; the touchdown strips and the white diamond 1,000 m from the threshold; three braking canopies 9.2 s after touchdown, 2 s before the nose wheels; 42 s and 1,635 m to the stop, 2.4 m off the centre line. The Sun at the runway at 06:24:42 UTC lights the scene; the clouds hide it",
+      "l": "buran.ru, the flight narrative: 120 km at 08:48:11; entry at 100 km at 08:51; radio blackout 08:53 to 09:11 (18 min); the 20 km key point at 09:19, 32.7 km from the runway; the left bank onto the northern course-alignment cylinder and the approach from the north-east banked 45 deg right; the true landing course 246 deg 36 min 22 s; wind 210 deg at 15 m/s gusting 18-20; ten tenths of cloud at 550 m; the glide path -17.7 deg at the 4 km key point; touchdown at 262.8 km/h; the touchdown strips and the white diamond 1,000 m from the threshold; three braking canopies 9.2 s after touchdown, 2 s before the nose wheels; 42 s and 1,635 m to the stop, 2.4 m off the centre line. The Sun at the runway at 06:24:42 UTC lights the scene; the clouds hide it. Also buran.ru, the film of the 1K1 landing (flight.htm, landing100.gif), measured on the 23.92 m wingspan: three cruciform canopies about 4 m across, centres 8-13 m above the runway and 1-6 m to the craft's right (downwind); colour-corrected on the sky and concrete of the landing-day photograph bbur11ss.jpg, a pale fabric. Riser length (canopies about 26 m behind the tail) and the three pilot chutes about 66 m behind, from buran.ru's photograph of the analogue BTS-02 braking on the same system (images/jpg/parash.jpg). Each measurement about ±25 %",
       "u": "http://www.buran.ru/htm/flight.htm"
     },
     {
@@ -82,6 +83,10 @@
     {
       "l": "Wikipedia, Yubileyniy Airport: runway 06/24, 4,500 x 84 m of M-600 concrete; 46 deg 03 min N, 63 deg 14 min E",
       "u": "https://en.wikipedia.org/wiki/Yubileyniy_Airport"
+    },
+    {
+      "l": "Esri World Imagery (zoom 17, 0.83 m/px), runway 24's threshold end, measured 2026-11-29: threshold stripes 20 m long from 6 m in; the touchdown strips 748-770 m in, each 22 x 3 m, 12.6 m either side of the centre line; the runway 84.5 m wide and 4,480 m long on a 245.7 deg bearing. buran.ru: Buran touched down 20-30 m past these strips. The sky and concrete colours from bbur11ss.jpg (buran.ru, the landing day): sky about #d6d6d6 above, #aaa8a3 at the horizon, concrete #a5a5a4",
+      "u": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
     }
   ]
 }

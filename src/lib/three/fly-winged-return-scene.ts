@@ -437,6 +437,248 @@ function fitFov(dist: number, extent: number, aspect: number, frac: number): num
 /** The pilot's eye: `eye` (craft frame: +z forward, +y up, metres from the main-gear contact)
  *  carried with the craft. The gaze is most of the way from the body axis to the touchdown point,
  *  as a pilot's eyes hold the runway over the nose (ESTIMATE). */
+/** The overcast of 15 November 1988 at Yubileyniy, sampled from buran.ru's photograph of Buran
+ *  on the runway after the landing (bbur11ss.jpg): the sky overhead, the sky at the horizon, and
+ *  the concrete, which the light is set to match (concrete about 0.77 of the sky overhead). */
+const OVERCAST = { sky: 0xd6d6d6, horizon: 0xaaa8a3, concrete: 0xa5a5a4 };
+
+interface ChuteSpec {
+  shape: 'cruciform' | 'ribbon';
+  /** Canopy span across (m). */
+  spanM: number;
+  /** The fabric; a ribbon canopy's outer band and centre vent. */
+  colour: number;
+  band?: number;
+  vent?: number;
+  seam: number;
+  /** Behind the riser root (m), to the canopies' mouths. */
+  backM: number;
+  /** Each canopy's centre: x (m, + the craft's left) and its height above the runway (m). */
+  canopies: { x: number; h: number }[];
+  /** A cluster of pilot chutes left on a line behind the main canopies. */
+  pilot?: { n: number; spanM: number; backM: number };
+}
+
+// Measured, not drawn by eye (each ±25 %: one picture, its camera distance solved from a known
+// dimension):
+// - Buran: buran.ru's film of the 1K1 landing (landing100.gif, flight.htm), scaled on the 23.92 m
+//   wingspan, filmed from behind: three cruciform canopies about 4 m across, their centres 8-13 m
+//   up and 1-6 m to the craft's right (downwind of the 210 deg wind); the film, colour-corrected on
+//   the sky and the concrete of a landing-day photograph (bbur11ss.jpg), shows a pale fabric. The
+//   riser length and the pilot cluster from buran.ru's photograph of the analogue BTS-02 braking on
+//   the same system (parash.jpg): canopies about 26 m behind the tail, three pilot chutes on a line
+//   about 66 m behind. flight.htm names both stages: "the three-canopy pilot chute, then the three
+//   braking canopies".
+// - The Shuttle: NASA's 40 ft (12.2 m) ribbon chute; NASA photo STS071-S-070 (the STS-71 deploy,
+//   7 July 1995) for its colours (white, a red outer band, a dark vent) and lay, solved on the
+//   orbiter's 17.25 m height on its gear: the canopy's centre about 16 m up and 22 m behind the root.
+const CHUTES: Partial<Record<WingedProfile['vehicle'], ChuteSpec>> = {
+  buran: {
+    shape: 'cruciform',
+    spanM: 4,
+    colour: 0xd9dcd9,
+    seam: 0x9ea19e,
+    backM: 26,
+    canopies: [
+      { x: -1.2, h: 13.4 },
+      { x: -5.9, h: 11.6 },
+      { x: -2.4, h: 8.1 },
+    ],
+    pilot: { n: 3, spanM: 1.1, backM: 66 },
+  },
+  orbiter: {
+    shape: 'ribbon',
+    spanM: 12.2,
+    colour: 0xeeeae4,
+    band: 0xc8504a,
+    vent: 0x2b2f36,
+    seam: 0xa8a49e,
+    backM: 22,
+    canopies: [{ x: 0, h: 16 }],
+  },
+};
+
+/** One canopy, mouth toward +z, its crown trailing to -z, span 1 (scaled by the caller). Returns
+ *  the mesh, its seam lines and the riser attachment points on its rim. */
+function chuteCanopy(spec: ChuteSpec, light: number) {
+  const depth = spec.shape === 'cruciform' ? 0.3 : 0.22;
+  const crown = (x: number, y: number) => -depth * Math.max(0, 1 - 4 * (x * x + y * y));
+  let geo: THREE.BufferGeometry;
+  const seam: THREE.Vector3[] = [];
+  const rim: THREE.Vector3[] = [];
+  if (spec.shape === 'cruciform') {
+    // two crossed strips, each a third of the span wide
+    const w = 1 / 6;
+    const plane = new THREE.PlaneGeometry(1, 1, 12, 12).toNonIndexed();
+    const p = plane.getAttribute('position');
+    const keep: number[] = [];
+    for (let i = 0; i < p.count; i += 3) {
+      const cx = (p.getX(i) + p.getX(i + 1) + p.getX(i + 2)) / 3;
+      const cy = (p.getY(i) + p.getY(i + 1) + p.getY(i + 2)) / 3;
+      if (Math.abs(cx) < w || Math.abs(cy) < w)
+        for (let k = 0; k < 3; k++) {
+          const x = p.getX(i + k);
+          const y = p.getY(i + k);
+          keep.push(x, y, crown(x, y));
+        }
+    }
+    geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(keep, 3));
+    const outline: [number, number][] = [
+      [w, 0.5],
+      [w, w],
+      [0.5, w],
+      [0.5, -w],
+      [w, -w],
+      [w, -0.5],
+      [-w, -0.5],
+      [-w, -w],
+      [-0.5, -w],
+      [-0.5, w],
+      [-w, w],
+      [-w, 0.5],
+    ];
+    outline.forEach(([x, y], i) => {
+      const [nx, ny] = outline[(i + 1) % outline.length];
+      seam.push(new THREE.Vector3(x, y, crown(x, y)), new THREE.Vector3(nx, ny, crown(nx, ny)));
+    });
+    for (const [x, y] of [
+      [w, 0.5],
+      [-w, 0.5],
+      [w, -0.5],
+      [-w, -0.5],
+      [0.5, w],
+      [0.5, -w],
+      [-0.5, w],
+      [-0.5, -w],
+    ])
+      rim.push(new THREE.Vector3(x, y, 0));
+  } else {
+    // a round ribbon canopy: the vent open at the crown, the outer band coloured
+    const pts = Array.from({ length: 10 }, (_, i) => {
+      const r = 0.06 + (i / 9) * 0.44;
+      return new THREE.Vector2(r, -crown(r, 0));
+    });
+    geo = new THREE.LatheGeometry(pts, 32);
+    geo.rotateX(-Math.PI / 2);
+    const pos = geo.getAttribute('position');
+    const col: number[] = [];
+    const c = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) {
+      const r = Math.hypot(pos.getX(i), pos.getY(i));
+      c.set(r > 0.41 ? (spec.band as number) : r < 0.1 ? (spec.vent as number) : spec.colour);
+      col.push(c.r, c.g, c.b);
+    }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    for (const r of [0.18, 0.26, 0.34, 0.41]) {
+      for (let k = 0; k < 32; k++) {
+        const a0 = (k / 32) * Math.PI * 2;
+        const a1 = ((k + 1) / 32) * Math.PI * 2;
+        seam.push(
+          new THREE.Vector3(Math.cos(a0) * r, Math.sin(a0) * r, crown(r, 0) + 0.002),
+          new THREE.Vector3(Math.cos(a1) * r, Math.sin(a1) * r, crown(r, 0) + 0.002),
+        );
+      }
+    }
+    for (let k = 0; k < 16; k++) {
+      const a = (k / 16) * Math.PI * 2;
+      rim.push(new THREE.Vector3(Math.cos(a) * 0.5, Math.sin(a) * 0.5, 0));
+    }
+  }
+  geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(
+    geo,
+    new THREE.MeshStandardMaterial({
+      color: spec.shape === 'ribbon' ? 0xffffff : spec.colour,
+      vertexColors: spec.shape === 'ribbon',
+      roughness: 0.9,
+      side: THREE.DoubleSide,
+    }),
+  );
+  mesh.name = 'canopy';
+  mesh.add(
+    new THREE.LineSegments(
+      new THREE.BufferGeometry().setFromPoints(seam),
+      new THREE.LineBasicMaterial({ color: new THREE.Color(spec.seam).multiplyScalar(light) }),
+    ),
+  );
+  return { mesh, rim };
+}
+
+/** The drag chute: its canopies, the risers from the root, a pilot cluster. `update(open,
+ *  rootH, fall)`: `open` 0..1 as it deploys, `rootH` the root's height above the runway, `fall`
+ *  0..1 after it is let go (it drops and collapses where it was released). Lines take no light,
+ *  so `light` (0..1, the daylight) dims the seams and risers: at night they do not glow. */
+function buildChute(spec: ChuteSpec, light: number) {
+  const group = new THREE.Group();
+  const canopies = spec.canopies.map(() => {
+    const c = chuteCanopy(spec, light);
+    group.add(c.mesh);
+    return c;
+  });
+  const pilots = spec.pilot
+    ? Array.from({ length: spec.pilot.n }, () => {
+        const c = chuteCanopy({ ...spec, shape: 'cruciform' }, light);
+        group.add(c.mesh);
+        return c;
+      })
+    : [];
+  const nRisers = canopies.reduce((s, c) => s + c.rim.length, 0) + (spec.pilot ? 1 : 0);
+  const riserGeo = new THREE.BufferGeometry();
+  riserGeo.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(new Float32Array(nRisers * 6), 3),
+  );
+  const risers = new THREE.LineSegments(
+    riserGeo,
+    new THREE.LineBasicMaterial({ color: new THREE.Color(0x9a978f).multiplyScalar(light) }),
+  );
+  group.add(risers);
+  const tmp = new THREE.Vector3();
+  const centre = new THREE.Vector3();
+  function update(open: number, rootH: number, fall: number) {
+    const k = 0.15 + 0.85 * open;
+    const back = spec.backM * (0.25 + 0.75 * open);
+    const pos = riserGeo.getAttribute('position') as THREE.BufferAttribute;
+    let r = 0;
+    centre.set(0, 0, 0);
+    spec.canopies.forEach((c, i) => {
+      const m = canopies[i].mesh;
+      // released: it settles to the runway and folds flat
+      const y = THREE.MathUtils.lerp(c.h - rootH, -rootH + spec.spanM * 0.12, fall);
+      m.position.set(c.x, y, -back);
+      m.scale.set(spec.spanM * k, spec.spanM * k * (1 - 0.8 * fall), spec.spanM * k);
+      m.rotation.x = (fall * Math.PI) / 2.4;
+      centre.add(m.position);
+      for (const p of canopies[i].rim) {
+        tmp.copy(p).multiply(m.scale).applyQuaternion(m.quaternion).add(m.position);
+        pos.setXYZ(r * 2, 0, 0, 0);
+        pos.setXYZ(r * 2 + 1, tmp.x, tmp.y, tmp.z);
+        r++;
+      }
+    });
+    centre.multiplyScalar(1 / spec.canopies.length);
+    if (spec.pilot) {
+      const pk = spec.pilot.spanM * k;
+      pilots.forEach((pc, i) => {
+        const a = (i / pilots.length) * Math.PI * 2;
+        pc.mesh.position.set(
+          centre.x + Math.cos(a) * pk * 0.6,
+          centre.y + Math.sin(a) * pk * 0.6,
+          -spec.pilot!.backM * (0.25 + 0.75 * open),
+        );
+        pc.mesh.scale.setScalar(pk);
+        pc.mesh.visible = fall === 0;
+      });
+      pos.setXYZ(r * 2, centre.x, centre.y, centre.z);
+      pos.setXYZ(r * 2 + 1, centre.x, centre.y, -spec.pilot.backM * (0.25 + 0.75 * open));
+    }
+    pos.needsUpdate = true;
+    risers.visible = fall === 0;
+  }
+  return { group, update };
+}
+
 function cockpitView(pose: WingedPose, eye: THREE.Vector3, aim: THREE.Vector3): WingedCamera {
   const q = attitude(pose);
   const position = eye.clone().applyQuaternion(q).add(pose.pos);
@@ -736,10 +978,10 @@ export function createFlyWinged(
     .lerp(new THREE.Color(0x9fb7d6), lit.day)
     .lerp(new THREE.Color(0xe8a27a), lit.warm * 0.55);
   if (overcast) {
-    // a flat grey cloud base, lighter toward the horizon (ESTIMATE: the greys, from the landing
-    // photographs on buran.ru)
-    zenith.set(0xa3a8ac).multiplyScalar(0.35 + 0.65 * lit.day);
-    horizon.set(0xaeb2b4).multiplyScalar(0.35 + 0.65 * lit.day);
+    // the cloud base as photographed on the landing day (buran.ru bbur11ss.jpg, sampled): a
+    // neutral grey overhead, a little darker and warmer at the horizon
+    zenith.set(OVERCAST.sky).multiplyScalar(0.35 + 0.65 * lit.day);
+    horizon.set(OVERCAST.horizon).multiplyScalar(0.35 + 0.65 * lit.day);
   }
   const skyMat = new THREE.ShaderMaterial({
     uniforms: {
@@ -781,7 +1023,7 @@ export function createFlyWinged(
     // The deck: an even grey from below, brighter from above, so the craft drops out of it on
     // final. Unlit: a cloud base takes no shadow, and the scene's lights would darken its underside.
     const deckMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(0xb3b7ba).multiplyScalar(0.35 + 0.65 * lit.day),
+      color: new THREE.Color(OVERCAST.sky).multiplyScalar(0.35 + 0.65 * lit.day),
       transparent: true,
       opacity: 0.94,
       side: THREE.DoubleSide,
@@ -891,82 +1133,23 @@ export function createFlyWinged(
   glow.position.set(0, -9 * rig.size, 6 * rig.size);
   craft.add(glow);
 
-  // The drag chute (profile.rollout.chuteAfterMainS): its canopies trail from the base of the
-  // fin on long risers and open in about a second. Buran's three (buran.ru); size, risers and
-  // colour are ESTIMATES.
+  // The drag chute (profile.rollout.chuteAfterMainS, chuteJettisonAfterMainS): its look and lay
+  // per vehicle in CHUTES, its timing from the profile. Built in the craft's yaw frame: +x the
+  // craft's left, -z behind it, y up from the riser root; each canopy opens over 1.2 s.
   const chute = new THREE.Group();
   chute.name = 'drag-chute';
-  // the risers run from the root to the canopies' mouths; the canopies ride high enough that
-  // the lowest clears the runway, so the far ends are rewritten each frame
-  const riserGeo = new THREE.BufferGeometry();
-  const riserEnds: THREE.Vector3[] = [];
-  let chuteDrop = 0;
-  const chuteT =
-    profile.rollout.chuteAfterMainS !== undefined
-      ? WT.touchdown +
-        (WT.stop - WT.touchdown) *
-          (profile.rollout.chuteAfterMainS / (profile.rollout.stopAfterMainS ?? ROLLOUT_S))
-      : null;
-  if (chuteT !== null) {
-    const n = profile.rollout.chuteCanopies ?? 1;
-    const canopyMat = new THREE.MeshStandardMaterial({
-      color: 0xf2efe6,
-      roughness: 0.9,
-      side: THREE.DoubleSide,
-    });
-    const lineMat = new THREE.LineBasicMaterial({ color: 0x9a978f });
-    const dome = new THREE.LatheGeometry(
-      Array.from({ length: 9 }, (_, i) => {
-        const a = (i / 8) * (Math.PI / 2);
-        return new THREE.Vector2(Math.sin(a), Math.cos(a) * 0.45);
-      }),
-      24,
-    );
-    // the canopy's mouth faces the craft (+z), the dome trails (-z)
-    dome.rotateX(-Math.PI / 2);
-    // the gore seams, meridians over the dome, so a canopy reads as cloth and not a ball
-    const seamPts: THREE.Vector3[] = [];
-    for (let g = 0; g < 16; g++) {
-      const b = (g / 16) * Math.PI * 2;
-      for (let j = 0; j < 8; j++) {
-        for (const a of [(j / 8) * (Math.PI / 2), ((j + 1) / 8) * (Math.PI / 2)]) {
-          const r = Math.sin(a) * 1.004;
-          seamPts.push(
-            new THREE.Vector3(Math.cos(b) * r, Math.sin(b) * r, -Math.cos(a) * 0.45 * 1.004),
-          );
-        }
-      }
-    }
-    const seams = new THREE.BufferGeometry().setFromPoints(seamPts);
-    const seamMat = new THREE.LineBasicMaterial({ color: 0x8c8880 });
-    const R = n > 1 ? 4.5 : 6;
-    const back = 60;
-    const canopies = new THREE.Group();
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2 + Math.PI / 2;
-      const off =
-        n > 1
-          ? new THREE.Vector3(Math.cos(a) * R * 1.05, Math.sin(a) * R * 1.05, 0)
-          : new THREE.Vector3();
-      const c = new THREE.Mesh(dome, canopyMat);
-      c.scale.setScalar(R);
-      c.position.set(off.x, off.y, -back);
-      c.name = 'canopy';
-      c.add(new THREE.LineSegments(seams, seamMat));
-      canopies.add(c);
-      for (let k = 0; k < 8; k++) {
-        const b = (k / 8) * Math.PI * 2;
-        riserEnds.push(new THREE.Vector3(off.x + Math.cos(b) * R, off.y + Math.sin(b) * R, -back));
-      }
-    }
-    chute.add(canopies);
-    riserGeo.setAttribute(
-      'position',
-      new THREE.Float32BufferAttribute(new Float32Array(riserEnds.length * 6), 3),
-    );
-    chute.add(new THREE.LineSegments(riserGeo, lineMat));
-    // the lowest canopy's depth below the cluster's centre
-    chuteDrop = (n > 1 ? 2.05 * R : R) + 1.5;
+  const chuteSpec = CHUTES[profile.vehicle];
+  const toScene = (afterMain: number | undefined) =>
+    afterMain === undefined
+      ? null
+      : WT.touchdown +
+        (WT.stop - WT.touchdown) * (afterMain / (profile.rollout.stopAfterMainS ?? ROLLOUT_S));
+  const chuteT = chuteSpec ? toScene(profile.rollout.chuteAfterMainS) : null;
+  const chuteOffT = toScene(profile.rollout.chuteJettisonAfterMainS);
+  const chuteParts =
+    chuteT !== null && chuteSpec ? buildChute(chuteSpec, 0.2 + 0.8 * lit.day) : null;
+  if (chuteParts) {
+    chute.add(chuteParts.group);
     chute.visible = false;
     scene.add(chute);
   }
@@ -1026,9 +1209,10 @@ export function createFlyWinged(
       starMat.opacity = overcast ? 0 : Math.max(lit.night, (1 - k) * 0.6 * (1 - lit.day));
       sun.position.copy(pose.pos).addScaledVector(sunDir, 1000);
       sun.target.position.copy(pose.pos);
-      // under cloud: almost no direct light, a stronger even fill from the sky
+      // under cloud: almost no direct light, an even fill from the sky, set so the concrete renders
+      // at about 0.77 of the sky overhead, as in the landing-day photograph (OVERCAST)
       sun.intensity = 3.2 * lit.sun * (overcast ? 0.12 : 1);
-      hemi.intensity = lerp(0.75, 0.9, lit.day) * (overcast ? 1.7 : 1);
+      hemi.intensity = lerp(0.75, 0.9, lit.day) * (overcast ? 3.2 : 1);
       scene.background = horizon;
     }
     craft.position.copy(pose.pos);
@@ -1041,18 +1225,19 @@ export function createFlyWinged(
     setGear?.(pose.gear);
     if (fixedGear) fixedGear.visible = pose.gear > 0.5;
     for (const f of oms) f.visible = pose.oms;
-    if (chuteT !== null) {
-      const k = smooth((t - chuteT) / 1.2);
+    if (chuteT !== null && chuteParts) {
+      const released = chuteOffT !== null && t >= chuteOffT;
       chute.visible = t >= chuteT;
-      chute.position.copy(chuteRoot).applyEuler(craft.rotation).add(craft.position);
-      // trails level behind the craft along its heading, swaying a little in the gusts
-      chute.rotation.set(0, pose.yaw + Math.sin(t * 1.7) * 0.03, 0);
-      chute.scale.set(0.15 + 0.85 * k, 0.15 + 0.85 * k, 0.2 + 0.8 * k);
-      const lift = Math.max(0, chuteDrop - chute.position.y) / chute.scale.y;
-      chute.children[0].position.y = lift;
-      const pos = riserGeo.getAttribute('position') as THREE.BufferAttribute;
-      riserEnds.forEach((e, i) => pos.setXYZ(2 * i + 1, e.x, e.y + lift, e.z));
-      pos.needsUpdate = true;
+      if (!released) {
+        chute.position.copy(chuteRoot).applyEuler(craft.rotation).add(craft.position);
+        // trails level behind the craft along its heading, swaying a little in the gusts
+        chute.rotation.set(0, pose.yaw + Math.sin(t * 1.7) * 0.03, 0);
+      }
+      chuteParts.update(
+        smooth((t - chuteT) / 1.2),
+        chute.position.y,
+        released ? smooth((t - (chuteOffT as number)) / 2.5) : 0,
+      );
     }
     glow.intensity = 2500 * pose.plasma;
     setTime?.(t, lit.night);

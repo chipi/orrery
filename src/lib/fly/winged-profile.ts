@@ -74,10 +74,12 @@ export interface WingedProfileRaw {
     /** Wheels stopped this many feet past the threshold. */
     stopFt: number;
     chute: boolean;
-    /** The drag chute opens this long after the main-gear touchdown (s), with this many canopies;
-     *  absent = not drawn (its timing not found). */
+    /** The drag chute opens this long after the main-gear touchdown (s); absent = not drawn (its
+     *  timing not found). Its look per vehicle: CHUTES in fly-winged-return-scene.ts. */
     chuteAfterMainS?: number;
-    chuteCanopies?: number;
+    /** The drag chute is let go this long after the main-gear touchdown (s); absent = kept to the
+     *  stop (Buran's was not released on the runway). */
+    chuteJettisonAfterMainS?: number;
     /** Seconds from the main-gear touchdown to the stop (Buran: 42); absent = not found. */
     stopAfterMainS?: number;
   };
@@ -142,8 +144,10 @@ export function isValidWingedProfile(d: unknown): d is WingedProfileRaw {
   if (ro.chuteAfterMainS !== undefined && (!ro.chute || !isPos(ro.chuteAfterMainS))) return false;
   if (ro.stopAfterMainS !== undefined && !isPos(ro.stopAfterMainS)) return false;
   if (
-    ro.chuteCanopies !== undefined &&
-    !(Number.isInteger(ro.chuteCanopies) && isPos(ro.chuteCanopies))
+    ro.chuteJettisonAfterMainS !== undefined &&
+    (ro.chuteAfterMainS === undefined ||
+      !isPos(ro.chuteJettisonAfterMainS) ||
+      !((ro.chuteJettisonAfterMainS as number) > (ro.chuteAfterMainS as number)))
   )
     return false;
   const main = td.mainFt as number;

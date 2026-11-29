@@ -28,9 +28,13 @@ describe('colour pipeline rule', () => {
   it('A: every EffectComposer chain has exactly one OutputPass, added last (6 sites)', () => {
     const sites: string[] = [];
     const bad: string[] = [];
-    for (const f of files) {
+    // createAaComposer (three/aa-composer.ts) builds the composer for its callers; each caller's
+    // chain is checked where it assigns the result.
+    for (const f of files.filter((x) => !x.path.endsWith('aa-composer.ts'))) {
       f.lines.forEach((l) => {
-        const name = code(l) ? /(\w+)\s*=\s*new EffectComposer\(/.exec(l)?.[1] : undefined;
+        const name = code(l)
+          ? /(\w+)\s*=\s*(?:new EffectComposer|createAaComposer)\(/.exec(l)?.[1]
+          : undefined;
         if (!name) return;
         sites.push(f.path);
         const passes = f.lines.filter(

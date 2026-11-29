@@ -753,6 +753,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         strength: Math.min(0.9, Math.max(0.8, quality.bloomStrength)),
         radius: 0.6,
         threshold: 0.5,
+        msaaSamples: quality.msaaSamples,
       });
       const w = bridge.container?.clientWidth ?? 1;
       const h = bridge.container?.clientHeight ?? 1;
@@ -806,6 +807,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         strength: Math.min(0.9, Math.max(0.8, quality.bloomStrength)),
         radius: 0.8,
         threshold: 0.5,
+        msaaSamples: quality.msaaSamples,
       });
       lgScene.setSize(bridge.container?.clientWidth ?? 1, bridge.container?.clientHeight ?? 1);
       return lgScene;

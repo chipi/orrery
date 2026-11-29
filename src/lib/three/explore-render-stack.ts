@@ -1,13 +1,16 @@
 import * as THREE from 'three';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import type { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import {
+  budgetPixelRatio,
   kickOffBackgroundDetect,
+  resolveQualitySource,
   resolveQualitySync,
   type QualityConfig,
 } from '$lib/quality/quality-tier';
+import { createAaComposer } from '$lib/three/aa-composer';
 import { createSceneRenderer, WebGLUnavailableError } from '$lib/three/scene-renderer';
 import { createLayeredStarField } from '$lib/three/star-field';
 
@@ -29,6 +32,12 @@ export interface ExploreRenderStack {
   updateSunLod: (distanceToSun: number) => void;
   composer: EffectComposer;
   bloomPass: UnrealBloomPass | null;
+  /** Re-fit the pixel ratio to the viewport and tier (on resize and when the GPU detect lands);
+   *  true when it changed. */
+  refreshPixelRatio: () => boolean;
+  /** Give up the small-screen budget boost and render at the tier's plain cap (sustained slow
+   *  frames). */
+  dropBudgetBoost: () => void;
 }
 
 /**
@@ -57,7 +66,19 @@ export function createExploreRenderStack(
   // threaded in at construction (single set, no post-hoc override).
   const url = new URL(window.location.href);
   const quality = resolveQualitySync(url);
-  void kickOffBackgroundDetect();
+  // The resolution in use: the tier's cap as a pixel budget (budgetPixelRatio). A first visit runs
+  // on the medium fallback until the background detect lands; its cap then replaces this one.
+  let ratioCap = quality.pixelRatioCap;
+  let boost = true;
+  const ratioFor = () =>
+    boost
+      ? budgetPixelRatio(
+          ratioCap,
+          container.clientWidth,
+          container.clientHeight,
+          window.devicePixelRatio,
+        )
+      : Math.min(window.devicePixelRatio, ratioCap);
   // Gate the per-planet 4K texture LOD on tier — on minimal/low (mobile,
   // weak GPU) the 4K fetch + GPU upload cost outweighs the visual win, so
   // those tiers stay at 2K throughout. Mirrors SurfaceScene's tex4kAllowed.
@@ -67,7 +88,7 @@ export function createExploreRenderStack(
   let renderer: THREE.WebGLRenderer;
   try {
     renderer = createSceneRenderer(container, {
-      pixelRatioCap: quality.pixelRatioCap,
+      pixelRatioCap: ratioFor(),
       // Pure black surrounding space (matches /earth /moon /mars) rather than the
       // default dark-indigo clear (0x04040c).
       clearColor: 0x000000,
@@ -240,9 +261,7 @@ export function createExploreRenderStack(
   // without changing the underlying material). Selection halo +
   // material-based outline still work because the composer just
   // wraps the same scene.render call.
-  const composer = new EffectComposer(renderer);
-  composer.setSize(container.clientWidth, container.clientHeight);
-  composer.setPixelRatio(Math.min(window.devicePixelRatio, quality.pixelRatioCap));
+  const composer = createAaComposer(renderer, quality.msaaSamples);
   composer.addPass(new RenderPass(scene, camera));
   let bloomPass: UnrealBloomPass | null = null;
   if (quality.bloomEnabled) {
@@ -255,6 +274,23 @@ export function createExploreRenderStack(
     composer.addPass(bloomPass);
   }
   composer.addPass(new OutputPass());
+
+  const refreshPixelRatio = (): boolean => {
+    const next = ratioFor();
+    if (Math.abs(next - renderer.getPixelRatio()) < 1e-3) return false;
+    renderer.setPixelRatio(next);
+    composer.setPixelRatio(next);
+    return true;
+  };
+  // A first visit (no cached detect) starts on the fallback tier: take the detected tier's
+  // resolution the moment it is known instead of on the next visit. The resize event lets every
+  // scale's own composer and the line materials follow.
+  const fromFallback = resolveQualitySource(url) === 'fallback';
+  void kickOffBackgroundDetect().then(() => {
+    if (!fromFallback) return;
+    ratioCap = resolveQualitySync(url).pixelRatioCap;
+    if (refreshPixelRatio()) window.dispatchEvent(new Event('resize'));
+  });
 
   return {
     scene,
@@ -274,5 +310,11 @@ export function createExploreRenderStack(
     updateSunLod,
     composer,
     bloomPass,
+    refreshPixelRatio,
+    dropBudgetBoost: () => {
+      if (!boost) return;
+      boost = false;
+      if (refreshPixelRatio()) window.dispatchEvent(new Event('resize'));
+    },
   };
 }

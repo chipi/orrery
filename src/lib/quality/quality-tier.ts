@@ -40,6 +40,9 @@ export interface QualityConfig {
    *  pixelRatio 1 (no retina upscale); 2.0 = let the device decide
    *  up to the renderer's clamp. */
   pixelRatioCap: number;
+  /** MSAA samples of a post-processing composer's scene target. The renderer's own antialias does
+   *  not reach a scene drawn into a composer, so without this every edge steps in pixels. */
+  msaaSamples: number;
   /** Share of the renderer pixel ratio the black-hole lensing takeover renders at
    *  (1 = full; 0.75 = 56 % of the pixels). Applied on enter, restored on exit. */
   lensScale: number;
@@ -110,6 +113,7 @@ const CONFIGS: Record<QualityTier, QualityConfig> = {
   minimal: {
     tier: 'minimal',
     pixelRatioCap: 0.75,
+    msaaSamples: 0,
     lensScale: 0.75,
     postEnabled: false,
     bloomEnabled: false,
@@ -134,6 +138,7 @@ const CONFIGS: Record<QualityTier, QualityConfig> = {
   low: {
     tier: 'low',
     pixelRatioCap: 1.0,
+    msaaSamples: 2,
     lensScale: 1,
     postEnabled: false,
     bloomEnabled: false,
@@ -158,6 +163,7 @@ const CONFIGS: Record<QualityTier, QualityConfig> = {
   medium: {
     tier: 'medium',
     pixelRatioCap: 1.25,
+    msaaSamples: 4,
     lensScale: 0.75,
     postEnabled: true,
     bloomEnabled: true,
@@ -182,6 +188,7 @@ const CONFIGS: Record<QualityTier, QualityConfig> = {
   high: {
     tier: 'high',
     pixelRatioCap: 2.0,
+    msaaSamples: 4,
     lensScale: 1,
     postEnabled: true,
     bloomEnabled: true,
@@ -206,6 +213,7 @@ const CONFIGS: Record<QualityTier, QualityConfig> = {
   cinematic: {
     tier: 'cinematic',
     pixelRatioCap: 2.0,
+    msaaSamples: 4,
     lensScale: 1,
     postEnabled: true,
     bloomEnabled: true,
@@ -379,6 +387,25 @@ export async function kickOffBackgroundDetect(): Promise<void> {
   if (typeof localStorage !== 'undefined') {
     localStorage.setItem(DETECTED_KEY, auto);
   }
+}
+
+/** The viewport a tier's pixel ratio cap was set for: the cap there is its pixel budget. */
+const BUDGET_VIEWPORT_PX = 1440 * 900;
+
+/**
+ * The pixel ratio to render at: the tier's cap, or more on a viewport smaller than 1440 × 900, up
+ * to the device ratio, while the drawn pixels stay within what the cap costs at 1440 × 900. A 3×
+ * phone on the medium tier renders about 2.5× instead of 1.25×, for fewer pixels than a laptop.
+ */
+export function budgetPixelRatio(
+  cap: number,
+  cssWidth: number,
+  cssHeight: number,
+  devicePixelRatio: number,
+): number {
+  const area = Math.max(1, cssWidth) * Math.max(1, cssHeight);
+  const fit = Math.sqrt((BUDGET_VIEWPORT_PX * cap * cap) / area);
+  return Math.min(Math.max(devicePixelRatio, 0.5), Math.max(cap, fit));
 }
 
 export function configFor(tier: QualityTier): QualityConfig {

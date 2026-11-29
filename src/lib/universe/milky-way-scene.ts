@@ -11,7 +11,8 @@
  * placement maths live in milky-way-visual.ts (unit-tested).
  */
 import * as THREE from 'three';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import type { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { createAaComposer } from '$lib/three/aa-composer';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
@@ -76,6 +77,8 @@ export interface MilkyWayBloomOptions {
   strength: number;
   radius: number;
   threshold: number;
+  /** MSAA samples of the composer's scene target (the tier's msaaSamples); absent = 4. */
+  msaaSamples?: number;
 }
 const DEFAULT_BLOOM: MilkyWayBloomOptions = {
   enabled: true,
@@ -716,7 +719,7 @@ export function createMilkyWayScene(
     const size = renderer.getSize(new THREE.Vector2());
     sizeW = Math.max(1, size.x);
     sizeH = Math.max(1, size.y);
-    composer = new EffectComposer(renderer);
+    composer = createAaComposer(renderer, bloom.msaaSamples ?? 4);
     composer.setSize(sizeW, sizeH);
     composer.addPass(new RenderPass(scene, camera));
     bloomPass = new UnrealBloomPass(
@@ -784,6 +787,7 @@ export function createMilkyWayScene(
     setSize(w, h) {
       sizeW = Math.max(1, w);
       sizeH = Math.max(1, h);
+      if (boundRenderer) composer?.setPixelRatio(boundRenderer.getPixelRatio());
       composer?.setSize(sizeW, sizeH);
       bloomPass?.setSize(sizeW, sizeH);
     },

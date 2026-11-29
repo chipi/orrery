@@ -1432,10 +1432,15 @@
     liveBloomPass = bloomPass;
     activeQualityTier = quality.tier;
     // Drive the DebugPanel Rendering tab's frame-monitor readout uniformly
-    // with the other 3D routes (#89). Observability only — onStruggle no-op.
-    const frameMonitor = attachFrameMonitor({ onStruggle: () => {} });
+    // with the other 3D routes (#89). Sustained slow frames give back the small-screen
+    // resolution boost (budgetPixelRatio) and fall to the tier's plain cap.
+    const frameMonitor = attachFrameMonitor({ onStruggle: () => stack.dropBudgetBoost() });
     liveFrameMonitor = frameMonitor;
     lifecycle.add(() => frameMonitor.stop());
+    // A rotated phone or a resized window changes the pixel budget's fit (budgetPixelRatio).
+    const onResizeRatio = () => void stack.refreshPixelRatio();
+    window.addEventListener('resize', onResizeRatio);
+    lifecycle.add(() => window.removeEventListener('resize', onResizeRatio));
 
     // Solar-system scene layer (RFC-036 WS-C/C2a) — belts, planets + satellites +
     // orbiters + science overlays, small bodies, the selection ring, the science-layer

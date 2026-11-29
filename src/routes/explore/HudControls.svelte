@@ -863,6 +863,12 @@
   @media ((hover: none) or (pointer: coarse)) and (max-height: 520px) {
     .hud-top-mobile {
       left: calc(8px + var(--hud-clear-left, 0px) + var(--hud-nav-inset, 0px));
+      /* The inset moves the left edge, so it comes off the width too: without it the box ran
+         32 px past its clearance, over an open side drawer's edge (hud-under-panel). */
+      max-width: calc(
+        100vw - 8px - var(--hud-clear-left, 0px) - var(--hud-nav-inset, 0px) -
+          var(--hud-clear-right, 16px)
+      );
     }
   }
 </style>

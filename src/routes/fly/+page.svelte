@@ -229,6 +229,7 @@
     DESCENT_SPEED_MULTIPLIERS,
     type JourneyTimeline,
   } from '$lib/orbital/ascent-clock';
+  import { L2_PACE_DAYS } from '$lib/orbital/l2-transfer';
   import { T_MINUS_S, launchActEndS, payloadSepTFor, secoTimeS } from '$lib/orbital/ascent-hud';
   import { launchCoastWarp, toMissionT, toSceneT } from '$lib/orbital/launch-coast-warp';
   import { resolveInjectionBurn } from '$lib/physics/transfer/injection-burn';
@@ -2025,6 +2026,8 @@
       // terminal EDL — parachute, skycrane, touchdown — is actually reachable by
       // scrubbing, not crushed into a sliver next to the huge cruise.
       descentProfile ? 0.2 : 0,
+      // An L2 cruise plays in log time; its band follows, so the bar moves at the play speed.
+      earthCoast?.l2 ? L2_PACE_DAYS : undefined,
     ),
   );
   let hasLaunchAct = $derived(!!launchProfile);

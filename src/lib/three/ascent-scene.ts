@@ -524,6 +524,14 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     map: dayTex ?? null,
     color: dayTex ? 0xffffff : 0x2a5a8c,
     roughness: 0.6,
+    // The cloud deck (4 km up) and night lights (0.4 km up) of the launch conditions sit closer
+    // to the surface than the depth buffer resolves from orbit (near 0.01 km, the Earth thousands
+    // of km away): they lost the depth test in strips and the Earth showed through as black
+    // dashes. Pushing the Earth's depth back a few steps keeps them on top; near the pad a step
+    // is centimetres, so nothing on the ground moves.
+    polygonOffset: true,
+    polygonOffsetFactor: 2,
+    polygonOffsetUnits: 8,
   });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(R_EARTH_KM, 128, 128), earthMat);
   earth.position.set(0, -R_EARTH_KM, 0);

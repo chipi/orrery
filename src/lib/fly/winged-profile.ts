@@ -48,12 +48,19 @@ export interface WingedProfileRaw {
     innerGlideDeg: number;
     preflareFt: number;
     gearDownFt: number;
+    /** The side of the heading alignment turn onto final; absent = left (STS-1's 210 deg turn).
+     *  Buran turned right, onto final from the north-east. */
+    hacTurn?: 'left' | 'right';
   };
+  /** Overcast down to `cloudBaseM` above the runway (Buran: ten tenths at 550 m); absent = the
+   *  sky as the Sun makes it. */
+  weather?: { cloudBaseM: number };
   touchdown: {
     met: string;
     /** The flown main-gear touchdown, ISO UTC: the scene's sky is the Sun at the runway then. */
     utc: string;
-    /** Equivalent airspeed at the main-gear touchdown; none for the X-37B (not published). */
+    /** Equivalent airspeed at the main-gear touchdown; none for the X-37B (not published) or
+     *  Buran (262.8 km/h, which speed not said). */
     keas?: number;
     /** Main-gear touchdown, feet past the threshold. Negative only on a lakebed, where the
      *  surface runs on before the threshold (STS-37 touched down 537 ft short of it). */
@@ -67,6 +74,12 @@ export interface WingedProfileRaw {
     /** Wheels stopped this many feet past the threshold. */
     stopFt: number;
     chute: boolean;
+    /** The drag chute opens this long after the main-gear touchdown (s), with this many canopies;
+     *  absent = not drawn (its timing not found). */
+    chuteAfterMainS?: number;
+    chuteCanopies?: number;
+    /** Seconds from the main-gear touchdown to the stop (Buran: 42); absent = not found. */
+    stopAfterMainS?: number;
   };
   source_tier: string;
   estimatedFields: string[];
@@ -115,13 +128,23 @@ export function isValidWingedProfile(d: unknown): d is WingedProfileRaw {
   if (!isPos(ta.mach) || !isPos(ta.altFt) || !isPos(ta.rangeNmi)) return false;
   if (!isPos(ap.outerGlideDeg) || !isPos(ap.innerGlideDeg) || !isPos(ap.preflareFt)) return false;
   if (!isPos(ap.gearDownFt) || (ap.gearDownFt as number) >= (ap.preflareFt as number)) return false;
+  if (ap.hacTurn !== undefined && ap.hacTurn !== 'left' && ap.hacTurn !== 'right') return false;
+  const wx = p.weather as Record<string, unknown> | undefined;
+  if (wx !== undefined && (!wx || !isPos(wx.cloudBaseM))) return false;
   const shortOk = rw.surface === 'lakebed' && typeof td.mainFt === 'number' && td.mainFt > -3000;
-  const keasOk = isPos(td.keas) || (p.vehicle === 'x37b' && td.keas === undefined);
+  const keasOk = isPos(td.keas) || (p.vehicle !== 'orbiter' && td.keas === undefined);
   const utcOk = typeof td.utc === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(td.utc);
   if (!utcOk || !keasOk || !(isPos(td.mainFt) || shortOk) || !isPos(td.noseAfterMainFt)) {
     return false;
   }
   if (!isPos(ro.brakeAfterMainFt) || !isPos(ro.stopFt) || typeof ro.chute !== 'boolean')
+    return false;
+  if (ro.chuteAfterMainS !== undefined && (!ro.chute || !isPos(ro.chuteAfterMainS))) return false;
+  if (ro.stopAfterMainS !== undefined && !isPos(ro.stopAfterMainS)) return false;
+  if (
+    ro.chuteCanopies !== undefined &&
+    !(Number.isInteger(ro.chuteCanopies) && isPos(ro.chuteCanopies))
+  )
     return false;
   const main = td.mainFt as number;
   if (main + (td.noseAfterMainFt as number) >= (ro.stopFt as number)) return false;

@@ -423,6 +423,19 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     revolutions: 37,
     coastDurationS: 195000,
   },
+  // Buran 1K1 (W12): buran.ru's flight timeline: after the second ODU burn (06:46:48 Moscow time)
+  // 263 x 251 km (its other figure 256 x 252) at 51.64 degrees, 89.45 min a revolution; two
+  // revolutions; liftoff 06:00:01.25 to touchdown 09:24:42, 12,281 s.
+  'buran-1k1': {
+    missionId: 'buran-1k1',
+    capsuleId: 'orbiter',
+    winged: true,
+    apogeeKm: 263,
+    perigeeKm: 251,
+    inclinationDeg: 51.64,
+    revolutions: 2,
+    coastDurationS: 12281,
+  },
   // The Shuttle-launched observatories (W10): after the deploy the orbiter coasts on to its
   // runway. From the post-flight mission reports: the orbit, 28.45 degrees, and the flight length
   // from liftoff to main-gear touchdown; revolutions are derived (seconds / the Kepler period of

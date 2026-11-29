@@ -125994,6 +125994,86 @@
       "pageid": 91013298,
       "nasa_id": null,
       "fetched_at": "2026-11-28T20:03:07.905Z"
+    },
+    {
+      "id": "8a69cec81b0f92e0",
+      "path": "/images/missions/buran-1k1/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:The Soviet Union 1988 CPA 6036 souvenir sheet (Inaugural Spaceflight of the Buran Spacecraft. Buran. Buran with an Energia rocket) 1200dpi.jpg",
+      "author": "USSR Post (artist R. Strelnikov)",
+      "agency": "USSR Post",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1988_CPA_6036_souvenir_sheet_(Inaugural_Spaceflight_of_the_Buran_Spacecraft._Buran._Buran_with_an_Energia_rocket)_1200dpi.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/The_Soviet_Union_1988_CPA_6036_souvenir_sheet_%28Inaugural_Spaceflight_of_the_Buran_Spacecraft._Buran._Buran_with_an_Energia_rocket%29_1200dpi.jpg",
+      "license_short": "PD-Russia",
+      "license_url": "https://commons.wikimedia.org/wiki/Template:PD-RU-exempt",
+      "license_rationale": "A postage stamp of the USSR: state signs, postage stamps included, are not subject to copyright under Article 1259 of the Civil Code of the Russian Federation (Commons tag PD-RU-exempt).",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 192623741,
+      "nasa_id": null,
+      "fetched_at": "2026-11-29T08:11:45.453Z"
+    },
+    {
+      "id": "d4f1c2a481b51d04",
+      "path": "/images/missions/buran-1k1/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:The Soviet Union 1988 CPA 6036 souvenir sheet (Inaugural Spaceflight of the Buran Spacecraft. Buran. Buran with an Energia rocket) 1200dpi.jpg",
+      "author": "USSR Post (artist R. Strelnikov)",
+      "agency": "USSR Post",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1988_CPA_6036_souvenir_sheet_(Inaugural_Spaceflight_of_the_Buran_Spacecraft._Buran._Buran_with_an_Energia_rocket)_1200dpi.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/The_Soviet_Union_1988_CPA_6036_souvenir_sheet_%28Inaugural_Spaceflight_of_the_Buran_Spacecraft._Buran._Buran_with_an_Energia_rocket%29_1200dpi.jpg",
+      "license_short": "PD-Russia",
+      "license_url": "https://commons.wikimedia.org/wiki/Template:PD-RU-exempt",
+      "license_rationale": "A postage stamp of the USSR: state signs, postage stamps included, are not subject to copyright under Article 1259 of the Civil Code of the Russian Federation (Commons tag PD-RU-exempt).",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 192623741,
+      "nasa_id": null,
+      "fetched_at": "2026-11-29T08:11:45.454Z"
+    },
+    {
+      "id": "87371e72a8826fac",
+      "path": "/images/missions/buran-1k1/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Buran rear view (Le Bourget 1989).JPEG",
+      "author": "MSgt Dave Casey, USAF",
+      "agency": "USAF",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Buran_rear_view_(Le_Bourget_1989).JPEG",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Buran_rear_view_%28Le_Bourget_1989%29.JPEG",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.usa.gov/government-works",
+      "license_rationale": "Photographed by a U.S. Air Force service member as part of official duties (Commons tag PD-USGov-Military) — not subject to U.S. copyright.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 1448046,
+      "nasa_id": null,
+      "fetched_at": "2026-11-29T08:11:46.688Z"
+    },
+    {
+      "id": "96888e3ebba8a6b4",
+      "path": "/images/missions/buran-1k1/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Buran rear view (Le Bourget 1989).JPEG",
+      "author": "MSgt Dave Casey, USAF",
+      "agency": "USAF",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Buran_rear_view_(Le_Bourget_1989).JPEG",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Buran_rear_view_%28Le_Bourget_1989%29.JPEG",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.usa.gov/government-works",
+      "license_rationale": "Photographed by a U.S. Air Force service member as part of official duties (Commons tag PD-USGov-Military) — not subject to U.S. copyright.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 1448046,
+      "nasa_id": null,
+      "fetched_at": "2026-11-29T08:11:46.689Z"
     }
   ]
 }

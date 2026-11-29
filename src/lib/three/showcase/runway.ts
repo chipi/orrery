@@ -13,6 +13,9 @@
  * Wikipedia. A lakebed runway (Rogers Dry Lake) is a strip marked on the lake, not a pavement,
  * and has no lights. The runway number is the magnetic heading's; the compass turns by the true
  * heading (`trueHeadingDeg`).
+ * Yubileyniy (Baikonur, Buran's runway) is not an FAA runway: buran.ru names its touchdown marks,
+ * two white lengthwise strips, and the white diamond 1,000 m from the threshold; no FAA aiming
+ * point, touchdown-zone bars, overruns or approach lights are drawn there.
  * ESTIMATED (not sourced): every marking's exact place, the colours, the rubber on the touchdown
  * zones, the canals' and forest's layout, the hills' heights and distances, the coastline and
  * lagoons, the lakebed's extent. They are drawn to look like the place, not surveyed.
@@ -23,12 +26,14 @@ import type { WingedRunway } from '$lib/fly/winged-profile';
 const FT = 0.3048;
 const DEG = Math.PI / 180;
 
-export type RunwaySite = 'ksc' | 'edwards-lakebed' | 'edwards' | 'vandenberg' | 'generic';
+export type RunwaySite =
+  'ksc' | 'edwards-lakebed' | 'edwards' | 'vandenberg' | 'baikonur' | 'generic';
 
 export function runwaySite(id: string, surface: WingedRunway['surface']): RunwaySite {
   if (id.startsWith('ksc')) return 'ksc';
   if (id.startsWith('edwards')) return surface === 'lakebed' ? 'edwards-lakebed' : 'edwards';
   if (id.startsWith('vandenberg')) return 'vandenberg';
+  if (id.startsWith('yubileyniy')) return 'baikonur';
   return 'generic';
 }
 
@@ -209,6 +214,15 @@ const SITES: Record<RunwaySite, SitePalette> = {
     water: [[270, 6]],
     trees: false,
   },
+  // Yubileyniy: the flat Syr Darya steppe in November, dry grass and bare ground to the horizon
+  // (buran.ru's landing photographs).
+  baikonur: {
+    far: [0x8a836c, 0x7b7560],
+    near: [0x958d74, 0x878068],
+    hills: [],
+    water: [],
+    trees: false,
+  },
   generic: {
     far: [0x77745a, 0x6a6850],
     near: [0x7f7c60, 0x77745a],
@@ -373,6 +387,8 @@ export function buildRunway(
   const n0 = runwayNumber(rw.headingDeg);
   const hdg = rw.trueHeadingDeg;
   const n1 = ((n0 + 17) % 36) + 1;
+  // The FAA pattern (US runways) or Yubileyniy's own marks.
+  const faa = siteId !== 'baikonur';
 
   // The ground: far (mottled, 60 km) and near the runway (finer mottling, mown grass on the SLF),
   // fading into the far ground at its border.
@@ -439,6 +455,8 @@ export function buildRunway(
     strip.position.set(0, 0, L / 2);
     strip.name = 'strip';
     g.add(strip);
+  }
+  if (!lake && faa) {
     // Paved overruns at both ends (1,001 ft at the SLF), a shade darker, yellow chevrons.
     const ovL = 1001 * FT;
     const ov = new Quads();
@@ -465,8 +483,11 @@ export function buildRunway(
       }
     }
     g.add(chev.mesh(mat(0xd9b23a, 0.8), 0, 'chevrons'));
+  }
+  if (!lake && faa) {
     // Tyre rubber on both touchdown zones: thin streaks along the main gears' tracks, a few metres
-    // either side of the centre line (ESTIMATE: extent and tone).
+    // either side of the centre line (ESTIMATE: extent and tone). Not at Yubileyniy, which saw a
+    // few landings a year.
     const rub = new Quads();
     for (const [z0, s] of [
       [0, 1],
@@ -510,7 +531,14 @@ export function buildRunway(
       }
     }
     paintNumber(q, String(s === 1 ? n0 : n1), z0 + s * numStart, s);
-    if (!lake) {
+    if (!faa) {
+      // Yubileyniy: the two touchdown strips (Buran touched down 20-30 m past their far end, about
+      // 800 m in) and the white diamond centred 1,000 m from the threshold (buran.ru). ESTIMATE:
+      // their sizes and the strips' spacing.
+      for (const side of [-1, 1]) q.add(side * 11, z0 + s * 740, 6, 60);
+      q.add(0, z0 + s * 1000, 12, 12, Math.PI / 4);
+    }
+    if (!lake && faa) {
       // Aiming point (1,020 ft) and touchdown-zone bars (500 ft apart, 3-3-2-2-1-1), FAA.
       for (const side of [-1, 1]) {
         q.add(side * (36 * FT + 15 * FT), z0 + s * (1020 * FT + 75 * FT), 30 * FT, 150 * FT);
@@ -557,14 +585,16 @@ export function buildRunway(
       [0, 1],
       [L, -1],
     ] as const) {
-      for (let z = 100 * FT; z <= 3000 * FT; z += 100 * FT)
-        for (const side of [-1, 1])
-          for (let k = 0; k < 3; k++) tdz.push(side * (11 + k * 1.5), 0.05, z0 + s * z);
+      if (faa)
+        for (let z = 100 * FT; z <= 3000 * FT; z += 100 * FT)
+          for (const side of [-1, 1])
+            for (let k = 0; k < 3; k++) tdz.push(side * (11 + k * 1.5), 0.05, z0 + s * z);
       // The landing end shows green to an approaching pilot, the far end red; drawn both ways.
       for (let x = -W / 2; x <= W / 2 + 0.1; x += 3) {
         green.push(x, 0.4, z0 - s * 1);
         red.push(x, 0.4, z0 + s * 1);
       }
+      if (!faa) continue;
       for (let ft = 100; ft <= 2400; ft += 100) {
         const d = ft * FT;
         for (let k = -2; k <= 2; k++) appr.push(k * 1.07, 0.6 + d * 0.004, z0 - s * d);
@@ -585,10 +615,12 @@ export function buildRunway(
       lamps(apprRed, 0xff4a3a, 'lights-approach-red'),
     );
     // Sequenced flashers: the ALSF "rabbit", running toward the threshold twice a second.
-    for (const [z0, s] of [
-      [0, 1],
-      [L, -1],
-    ] as const) {
+    for (const [z0, s] of faa
+      ? ([
+          [0, 1],
+          [L, -1],
+        ] as const)
+      : []) {
       for (let ft = 1000; ft <= 2400; ft += 100) {
         const d = ft * FT;
         const f = lamps([0, 1.2 + d * 0.004, z0 - s * d], 0xffffff, 'flasher');

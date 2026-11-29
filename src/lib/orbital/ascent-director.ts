@@ -786,10 +786,12 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
 
   const shots: DirectedShot[] = [];
   const last = (): DirectedShot | undefined => shots[shots.length - 1];
-  // The Shuttle's orbiter rides on one face of the tank (+z, launcher-models buildSpaceShuttle):
+  // The Shuttle's orbiter rides on one face of the tank (+z, launcher-models buildSpaceShuttle;
+  // Buran on Energia's core likewise, buildEnergia):
   // from the other side the shots showed a bare tank (operator 2026-11-23). The draw is kept so
   // the rest of the plan stays the same sequence.
-  const fixedSide = inp.vehicleId === 'space-shuttle-stack' ? 1 : null;
+  const fixedSide =
+    inp.vehicleId === 'space-shuttle-stack' || inp.vehicleId === 'energia' ? 1 : null;
   const side = (): 1 | -1 => {
     const s = r() < 0.5 ? -1 : 1;
     return fixedSide ?? s;

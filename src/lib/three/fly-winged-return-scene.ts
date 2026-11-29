@@ -119,6 +119,10 @@ export function craftRig(vehicle: WingedProfile['vehicle']): CraftRig {
       // uncrewed: a camera on the nose
       eye: new THREE.Vector3(0, 7.5, -1.02),
     };
+  // Buran is drawn from the Shuttle's authored frame (showcase/winged.ts, scaled to its length),
+  // gear included; its tail holds the two ODU orbital engines (buran.ru), not three SSMEs and OMS
+  // pods. Uncrewed: the "cockpit" view is the TV camera on the commander's seat (buran.ru).
+  const buran = vehicle === 'buran';
   return {
     contact: new THREE.Vector3(0, MAIN_STN, MAIN_GROUND_Z),
     // the commander's eye over the windscreen, 0.3 m above the skin there (the model's top at
@@ -126,11 +130,16 @@ export function craftRig(vehicle: WingedProfile['vehicle']): CraftRig {
     eye: new THREE.Vector3(-0.6, NOSE_STN - 1.5, -3.0),
     restPitchDeg: ORBITER_REST_PITCH_DEG,
     size: 1,
-    // the two OMS nozzles
-    nozzles: [
-      [-1.75, 1.2, -2.35, 0.4],
-      [1.75, 1.2, -2.35, 0.4],
-    ],
+    // the two OMS nozzles; Buran's two ODU bells in the tail (winged.ts, ESTIMATE: their exits)
+    nozzles: buran
+      ? [
+          [-1.35, 0.5, -0.9, 0.3],
+          [1.35, 0.5, -0.9, 0.3],
+        ]
+      : [
+          [-1.75, 1.2, -2.35, 0.4],
+          [1.75, 1.2, -2.35, 0.4],
+        ],
   };
 }
 
@@ -160,7 +169,8 @@ const smooth = (x: number) => {
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const ramp = (t: number, t0: number, t1: number) => smooth((t - t0) / (t1 - t0));
 
-/** Real rollout length (s) after the touchdown, for the clock: ESTIMATE (not found flown). */
+/** Real rollout length (s) after the touchdown, for the clock, where the profile has none:
+ *  ESTIMATE. */
 const ROLLOUT_S = 60;
 
 /** The real MET (s) on the HUD, piecewise linear through the profile's times. */
@@ -171,7 +181,7 @@ export function metAt(t: number, p: WingedProfile): number {
     [WT.entry, p.entryS],
     [WT.taem, p.taemS],
     [WT.touchdown, p.touchdownS],
-    [WT.stop, p.touchdownS + ROLLOUT_S],
+    [WT.stop, p.touchdownS + (p.rollout.stopAfterMainS ?? ROLLOUT_S)],
   ];
   if (t <= k[0][0]) return k[0][1] - (k[0][0] - t);
   for (let i = 1; i < k.length; i++) {
@@ -343,6 +353,11 @@ function runwayPose(t: number, p: WingedProfile): Omit<WingedPose, 't' | 'met' |
       bankDeg = -40 * ramp(s, L.lTaem, L.lTaem + 1500) * (1 - ramp(s, hacEnd - 1500, hacEnd));
     }
     pitchDeg = lerp(4, PITCH_FINAL, ramp(t, WT.hac, WT.final));
+    if (p.approach.hacTurn === 'right') {
+      pos.x = -pos.x;
+      yaw = -yaw;
+      bankDeg = -bankDeg;
+    }
   } else if (t < WT.touchdown) {
     // Final: along the runway centreline, decelerating into the flare.
     const u = (t - WT.final) / (WT.touchdown - WT.final);
@@ -482,6 +497,8 @@ export function wingedCamera(
   const pilot = () => ({ ...cockpitView(pose, rig.eye, aim), view: 'cockpit' as const });
   // Where the craft crosses the approach lights, low: the first runway camera stands abeam it.
   const zLow = wingedPose(WT.gear + 2, p).pos.z;
+  // Where the craft is a few seconds after its chute opens.
+  const zChute = wingedPose(lerp(WT.rollout, WT.stop, 0.55), p).pos.z;
   const sideChase = () => ({
     ...chase(
       c
@@ -513,8 +530,16 @@ export function wingedCamera(
         ),
       true,
     ],
-    // Final: the runway through the windscreen, the craft from beside it in the corner.
-    [WT.final, () => main(pilot(), 'cockpit', sideChase()), true],
+    // Final: the runway through the windscreen, the craft from beside it in the corner. Above a
+    // cloud deck the windscreen holds only cloud: the craft from beside it until it breaks out.
+    [
+      WT.final,
+      () =>
+        p.weather && pose.altM > p.weather.cloudBaseM
+          ? main(sideChase(), 'chase', pilot())
+          : main(pilot(), 'cockpit', sideChase()),
+      true,
+    ],
     // Low over the approach: the cameras at the runway take over, the pilot's view in the corner.
     // First abeam where it comes over the approach lights, then nose-on from far down the
     // runway on a long lens, then beside the touchdown point.
@@ -543,10 +568,21 @@ export function wingedCamera(
         ),
       true,
     ],
-    // The rollout from behind, down the runway's lights, then beside it at the stop.
+    // The rollout from behind, down the runway's lights, then beside it at the stop. Behind a
+    // drag chute the canopies would fill that frame: from beside the runway, abeam where it opens.
     [
       WT.rollout,
-      () => main(ground(new THREE.Vector3(sd * 6, 2.2, L.zTd - 250), 24, 0.32), 'ground'),
+      () =>
+        p.rollout.chuteAfterMainS !== undefined
+          ? main(
+              ground(
+                new THREE.Vector3(sd * (W / 2 + 140), 1.8, zChute),
+                aspect < 1 ? 55 : 90,
+                aspect < 1 ? 0.95 : 0.75,
+              ),
+              'ground',
+            )
+          : main(ground(new THREE.Vector3(sd * 6, 2.2, L.zTd - 250), 24, 0.32), 'ground'),
       true,
     ],
     [WT.stop - 3, () => main(chase(c.clone().add(V(sd * 60 * fit0, 7, -45 * fit0)), c, 36)), true],
@@ -630,8 +666,11 @@ export function createFlyWinged(
     Math.cos(rel) * Math.cos(el),
   ).normalize();
   const lit = runwayLight(sunPos.elevDeg);
-  // The runway cameras stand with the Sun behind them; at night, on the left.
-  const camSide: 1 | -1 = lit.sun > 0.05 && sunDir.x < 0 ? -1 : 1;
+  // Overcast (Buran): the cloud hides the Sun; its height above the horizon still sets how bright
+  // the day is under the deck.
+  const overcast = profile.weather?.cloudBaseM;
+  // The runway cameras stand with the Sun behind them; at night or under cloud, on the left.
+  const camSide: 1 | -1 = !overcast && lit.sun > 0.05 && sunDir.x < 0 ? -1 : 1;
 
   // Entry frame: the Earth at 1/1000. Stars in both frames (the runway's only at night).
   const entryGroup = new THREE.Group();
@@ -696,12 +735,20 @@ export function createFlyWinged(
   const horizon = new THREE.Color(0x0b1430)
     .lerp(new THREE.Color(0x9fb7d6), lit.day)
     .lerp(new THREE.Color(0xe8a27a), lit.warm * 0.55);
+  if (overcast) {
+    // a flat grey cloud base, lighter toward the horizon (ESTIMATE: the greys, from the landing
+    // photographs on buran.ru)
+    zenith.set(0xa3a8ac).multiplyScalar(0.35 + 0.65 * lit.day);
+    horizon.set(0xaeb2b4).multiplyScalar(0.35 + 0.65 * lit.day);
+  }
   const skyMat = new THREE.ShaderMaterial({
     uniforms: {
       zenith: { value: zenith },
       horizon: { value: horizon },
       glow: {
-        value: new THREE.Color(0xffd2a0).multiplyScalar((0.25 + 0.75 * lit.warm) * (1 - lit.night)),
+        value: new THREE.Color(0xffd2a0).multiplyScalar(
+          overcast ? 0 : (0.25 + 0.75 * lit.warm) * (1 - lit.night),
+        ),
       },
       sunDir: { value: sunDir },
       sunUp: { value: lit.sun },
@@ -730,6 +777,22 @@ export function createFlyWinged(
   sky.renderOrder = -2;
   sky.frustumCulled = false;
   runwayGroup.add(sky);
+  if (overcast) {
+    // The deck: an even grey from below, brighter from above, so the craft drops out of it on
+    // final. Unlit: a cloud base takes no shadow, and the scene's lights would darken its underside.
+    const deckMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(0xb3b7ba).multiplyScalar(0.35 + 0.65 * lit.day),
+      transparent: true,
+      opacity: 0.94,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const deck = new THREE.Mesh(new THREE.PlaneGeometry(400_000, 400_000), deckMat);
+    deck.rotation.x = -Math.PI / 2;
+    deck.position.set(0, overcast, 0);
+    deck.name = 'cloud-deck';
+    runwayGroup.add(deck);
+  }
   scene.add(runwayGroup);
   // A soft shadow under the craft near the ground, the cue of how high the wheels are, fading
   // with the light (ESTIMATE: an overhead sun).
@@ -744,7 +807,10 @@ export function createFlyWinged(
   const rig = craftRig(profile.vehicle);
   shadow.scale.set(11 * rig.size, 17 * rig.size, 1);
   runwayGroup.add(shadow);
-  const fog = new THREE.Fog(horizon, 20_000, 140_000);
+  // Under cloud the far ground greys out sooner (ESTIMATE: the visibility).
+  const fog = overcast
+    ? new THREE.Fog(horizon, 4_000, 45_000)
+    : new THREE.Fog(horizon, 20_000, 140_000);
 
   // The light: the Sun from its bearing, a sky fill, and at night a dim fill so the craft's shape
   // reads against the dark. The Shuttle's night landings were lit by xenon floodlights beside
@@ -752,6 +818,11 @@ export function createFlyWinged(
   sun.color.set(0xffa868).lerp(new THREE.Color(0xfff6ea), clamp01(sunPos.elevDeg / 25));
   hemi.color.set(0x34446e).lerp(new THREE.Color(0xa9c4e8), lit.day);
   hemi.groundColor.set(0x141a22).lerp(new THREE.Color(0x4a4032), lit.day);
+  if (overcast) {
+    // light from the whole grey sky, no blue
+    hemi.color.set(0xdfe1e2);
+    hemi.groundColor.set(0x5c584c);
+  }
   // At night and in twilight a dim fill from the camera side and above, so the ground and the craft read
   // as shapes, not black (ESTIMATE: no moon phase is modelled).
   const nightFill = new THREE.DirectionalLight(
@@ -820,6 +891,88 @@ export function createFlyWinged(
   glow.position.set(0, -9 * rig.size, 6 * rig.size);
   craft.add(glow);
 
+  // The drag chute (profile.rollout.chuteAfterMainS): its canopies trail from the base of the
+  // fin on long risers and open in about a second. Buran's three (buran.ru); size, risers and
+  // colour are ESTIMATES.
+  const chute = new THREE.Group();
+  chute.name = 'drag-chute';
+  // the risers run from the root to the canopies' mouths; the canopies ride high enough that
+  // the lowest clears the runway, so the far ends are rewritten each frame
+  const riserGeo = new THREE.BufferGeometry();
+  const riserEnds: THREE.Vector3[] = [];
+  let chuteDrop = 0;
+  const chuteT =
+    profile.rollout.chuteAfterMainS !== undefined
+      ? WT.touchdown +
+        (WT.stop - WT.touchdown) *
+          (profile.rollout.chuteAfterMainS / (profile.rollout.stopAfterMainS ?? ROLLOUT_S))
+      : null;
+  if (chuteT !== null) {
+    const n = profile.rollout.chuteCanopies ?? 1;
+    const canopyMat = new THREE.MeshStandardMaterial({
+      color: 0xf2efe6,
+      roughness: 0.9,
+      side: THREE.DoubleSide,
+    });
+    const lineMat = new THREE.LineBasicMaterial({ color: 0x9a978f });
+    const dome = new THREE.LatheGeometry(
+      Array.from({ length: 9 }, (_, i) => {
+        const a = (i / 8) * (Math.PI / 2);
+        return new THREE.Vector2(Math.sin(a), Math.cos(a) * 0.45);
+      }),
+      24,
+    );
+    // the canopy's mouth faces the craft (+z), the dome trails (-z)
+    dome.rotateX(-Math.PI / 2);
+    // the gore seams, meridians over the dome, so a canopy reads as cloth and not a ball
+    const seamPts: THREE.Vector3[] = [];
+    for (let g = 0; g < 16; g++) {
+      const b = (g / 16) * Math.PI * 2;
+      for (let j = 0; j < 8; j++) {
+        for (const a of [(j / 8) * (Math.PI / 2), ((j + 1) / 8) * (Math.PI / 2)]) {
+          const r = Math.sin(a) * 1.004;
+          seamPts.push(
+            new THREE.Vector3(Math.cos(b) * r, Math.sin(b) * r, -Math.cos(a) * 0.45 * 1.004),
+          );
+        }
+      }
+    }
+    const seams = new THREE.BufferGeometry().setFromPoints(seamPts);
+    const seamMat = new THREE.LineBasicMaterial({ color: 0x8c8880 });
+    const R = n > 1 ? 4.5 : 6;
+    const back = 60;
+    const canopies = new THREE.Group();
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.PI / 2;
+      const off =
+        n > 1
+          ? new THREE.Vector3(Math.cos(a) * R * 1.05, Math.sin(a) * R * 1.05, 0)
+          : new THREE.Vector3();
+      const c = new THREE.Mesh(dome, canopyMat);
+      c.scale.setScalar(R);
+      c.position.set(off.x, off.y, -back);
+      c.name = 'canopy';
+      c.add(new THREE.LineSegments(seams, seamMat));
+      canopies.add(c);
+      for (let k = 0; k < 8; k++) {
+        const b = (k / 8) * Math.PI * 2;
+        riserEnds.push(new THREE.Vector3(off.x + Math.cos(b) * R, off.y + Math.sin(b) * R, -back));
+      }
+    }
+    chute.add(canopies);
+    riserGeo.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(new Float32Array(riserEnds.length * 6), 3),
+    );
+    chute.add(new THREE.LineSegments(riserGeo, lineMat));
+    // the lowest canopy's depth below the cluster's centre
+    chuteDrop = (n > 1 ? 2.05 * R : R) + 1.5;
+    chute.visible = false;
+    scene.add(chute);
+  }
+  // Where the risers leave the orbiter: the base of the fin, in the authored frame (ESTIMATE).
+  const chuteRoot = toCraft(new THREE.Vector3(0, 1.6, -5.2));
+
   const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.3, 4e5);
   const insetCamera = new THREE.PerspectiveCamera(40, 16 / 10, 0.3, 4e5);
   const space = new THREE.Color(0x000000);
@@ -870,21 +1023,37 @@ export function createFlyWinged(
     } else {
       // High up the sky is the upper air's; it settles to the runway's own as the craft comes down.
       const k = clamp01(1 - pose.altM / 25_000);
-      starMat.opacity = Math.max(lit.night, (1 - k) * 0.6 * (1 - lit.day));
+      starMat.opacity = overcast ? 0 : Math.max(lit.night, (1 - k) * 0.6 * (1 - lit.day));
       sun.position.copy(pose.pos).addScaledVector(sunDir, 1000);
       sun.target.position.copy(pose.pos);
-      sun.intensity = 3.2 * lit.sun;
-      hemi.intensity = lerp(0.75, 0.9, lit.day);
+      // under cloud: almost no direct light, a stronger even fill from the sky
+      sun.intensity = 3.2 * lit.sun * (overcast ? 0.12 : 1);
+      hemi.intensity = lerp(0.75, 0.9, lit.day) * (overcast ? 1.7 : 1);
       scene.background = horizon;
     }
     craft.position.copy(pose.pos);
     shadow.position.set(pose.pos.x, 0.05, pose.pos.z - 6 * rig.size * Math.cos(pose.yaw));
     shadow.rotation.z = pose.yaw;
-    shadowMat.opacity = inEntry ? 0 : 0.35 * lit.day * clamp01(1 - pose.altM / 80);
+    shadowMat.opacity = inEntry
+      ? 0
+      : (overcast ? 0.2 : 0.35) * lit.day * clamp01(1 - pose.altM / 80);
     craft.rotation.set(-pose.pitchDeg * DEG, pose.yaw, pose.bankDeg * DEG);
     setGear?.(pose.gear);
     if (fixedGear) fixedGear.visible = pose.gear > 0.5;
     for (const f of oms) f.visible = pose.oms;
+    if (chuteT !== null) {
+      const k = smooth((t - chuteT) / 1.2);
+      chute.visible = t >= chuteT;
+      chute.position.copy(chuteRoot).applyEuler(craft.rotation).add(craft.position);
+      // trails level behind the craft along its heading, swaying a little in the gusts
+      chute.rotation.set(0, pose.yaw + Math.sin(t * 1.7) * 0.03, 0);
+      chute.scale.set(0.15 + 0.85 * k, 0.15 + 0.85 * k, 0.2 + 0.8 * k);
+      const lift = Math.max(0, chuteDrop - chute.position.y) / chute.scale.y;
+      chute.children[0].position.y = lift;
+      const pos = riserGeo.getAttribute('position') as THREE.BufferAttribute;
+      riserEnds.forEach((e, i) => pos.setXYZ(2 * i + 1, e.x, e.y + lift, e.z));
+      pos.needsUpdate = true;
+    }
     glow.intensity = 2500 * pose.plasma;
     setTime?.(t, lit.night);
 

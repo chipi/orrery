@@ -1,0 +1,175 @@
+{
+  "id": "energia",
+  "name": "Energia",
+  "source_tier": "flagship",
+  "liftoffThrustKN": 35104,
+  "payloadKg": 0,
+  "fairingKg": 0,
+  "fairingJettisonAltM": 320000,
+  "payloadInBay": true,
+  "refAreaM2": 95,
+  "cd": 0.4,
+  "launchSite": {
+    "lat": 45.9647,
+    "lon": 63.3049,
+    "name": "Site 110/37 · Baikonur"
+  },
+  "pitchProgram": [
+    [
+      0,
+      90
+    ],
+    [
+      3.75,
+      90
+    ],
+    [
+      15,
+      70.6
+    ],
+    [
+      30,
+      64
+    ],
+    [
+      50,
+      59.2
+    ],
+    [
+      80,
+      54.5
+    ],
+    [
+      115,
+      28.9
+    ],
+    [
+      145,
+      25.8
+    ],
+    [
+      250,
+      16
+    ]
+  ],
+  "boosters": {
+    "name": "Block A",
+    "count": 4,
+    "wetKg": 340000,
+    "dryKg": 35000,
+    "thrustSlKN": 7250,
+    "thrustVacKN": 7906.1,
+    "ispSlS": 309,
+    "ispVacS": 337,
+    "chamberTempK": 3600,
+    "impulseGates": [
+      {
+        "t": 37.75,
+        "fraction": 0.2961
+      },
+      {
+        "t": 73.75,
+        "fraction": 0.5273
+      },
+      {
+        "t": 108.25,
+        "fraction": 0.7979
+      },
+      {
+        "t": 129.75,
+        "fraction": 0.9497
+      },
+      {
+        "t": 142.7,
+        "fraction": 1
+      }
+    ],
+    "separationDelayS": 1.9
+  },
+  "stages": [
+    {
+      "name": "Block Ts",
+      "wetKg": 870000,
+      "dryKg": 85000,
+      "thrustSlKN": 6104,
+      "thrustVacKN": 7845,
+      "ispSlS": 354,
+      "ispVacS": 455,
+      "engines": 4,
+      "separationDelayS": 15,
+      "chamberTempK": 3500,
+      "throttle": [
+        {
+          "t": 28.75,
+          "level": 0.7
+        },
+        {
+          "t": 129.75,
+          "level": 1
+        }
+      ],
+      "maxAccelG": 2.95
+    },
+    {
+      "name": "Buran (ODU)",
+      "wetKg": 90000,
+      "dryKg": 80000,
+      "thrustVacKN": 90,
+      "ispVacS": 362,
+      "engines": 1,
+      "chamberTempK": 3300
+    }
+  ],
+  "mecoTarget": {
+    "altM": 113000,
+    "apogeeAltM": 154200,
+    "perigeeAltM": -11200
+  },
+  "insertionBurn": {
+    "t": 686.75,
+    "dvMs": 66.7
+  },
+  "provenance": [
+    {
+      "l": "buran.ru, the flight timeline (циклограмма, V. Lukashevich), times from liftoff at 06:00:01.25 Moscow time: pitch from 3.75 s; RD-0120s at 70 % from 28.75 s; RD-170s throttled for dynamic pressure 37.75-73.75 s and for the 2.95 g limit from 108.25 s, to final thrust (49.5 %) at 129.75 s and off at 142.70 s; Block A separation 144.60 s at 53 km and 1.8 km/s; the RD-0120s throttled for 2.95 g from 411.75 s, to final thrust at 440.25 s, off at 466.55 s; Buran separates at 481.55 s, 115 km up, onto -11.2 x 154.2 km; the first ODU burn at 686.75 s for 67 s and 66.7 m/s. The table gives the RD-0120s' 70 % until 129.75 s (the narrative ends it at 77 s); the profile flies the table",
+      "u": "http://www.buran.ru/htm/cikmain.htm"
+    },
+    {
+      "l": "buran.ru, the flight narrative: launch azimuth 63.6 deg; the max-q region from the 38th second; Block A off at 144 s, separated 8 s later at 53.7 km and 1.8 km/s; Buran separated at 482 s about 110 km up; the first ODU burn at apogee 3.5 min later gave 114 x 256 km (as the narrative has it: a 66.7 m/s prograde burn at a 154 km apogee cannot give 114 x 256 km, though the sum of the two heights fits a burn away from apogee; the model follows the cyclogram's time and delta-v and ends at about 108 x 263 km); launch mass of the orbiter about 90 t (105 t design), about 80 t at landing; one of its two orbital engines unused (its nozzle damaged on the ground)",
+      "u": "http://www.buran.ru/htm/flight.htm"
+    },
+    {
+      "l": "buran.ru, the ODU: two orbital manoeuvring engines of 90 kN, vacuum Isp 362 s; the ODU performs the two-burn insertion after separation",
+      "u": "http://www.buran.ru/htm/odu.htm"
+    },
+    {
+      "l": "Wikipedia, RD-170: 7,250 kN sea level, 7,900 kN vacuum, Isp 309 / 337 s, throttle 40-100 %; Encyclopedia Astronautica gives 7,906.1 kN vacuum, the profile's figure",
+      "u": "https://en.wikipedia.org/wiki/RD-170"
+    },
+    {
+      "l": "Wikipedia, RD-0120: 1,526 kN sea level and 1,961.3 kN vacuum at 106 %, Isp 354 / 455 s; four on the core",
+      "u": "https://en.wikipedia.org/wiki/RD-0120"
+    },
+    {
+      "l": "Wikipedia, Energia: Block A 340 t with fuel, the core 7.75 m across, liftoff mass 2,400 t; Encyclopedia Astronautica: Block A empty 35 t; the core 905 t gross and 85 t empty. The profile's core is 870 t: calibrated to the 466.55 s cutoff (905 t cut off 14 s late)",
+      "u": "https://en.wikipedia.org/wiki/Energia_(rocket)"
+    },
+    {
+      "l": "Encyclopedia Astronautica, Energia: stage data (Block A 355 t gross, 35 t empty, 7,906.1 kN vacuum; core 905 t gross, 85 t empty, 7,848.1 kN vacuum)",
+      "u": "http://www.astronautix.com/e/energia.html"
+    },
+    {
+      "l": "Wikipedia, Baikonur Cosmodrome Site 110: Energia-Buran flew from Site 110/37; 45.9647 N, 63.3049 E",
+      "u": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_110"
+    }
+  ],
+  "estimatedFields": [
+    "boosters.impulseGates: the throttle times are the timeline's; the levels for dynamic pressure (0.82) and the g limit (0.9) are not published: the first closes the 305 t propellant budget at the cutoff, the second is assumed",
+    "stages[0].wetKg (870 t, calibrated to the core cutoff time; Encyclopedia Astronautica 905 t)",
+    "stages[1] (Buran): about 90 t at launch and about 80 t at landing, rounded figures; the ODU propellant is their difference",
+    "mecoTarget.altM (113 km: the core cut off 15 s before the 115 km separation; the narrative says about 110 km)",
+    "pitchProgram (fitted to the Block A separation time and altitude, the max-q window and the core cutoff); the model separates Block A at about 61 km and 2.39 km/s inertial, the flight at 53 km and 1.8 km/s (ground-relative, about 2.06 inertial): with these masses and thrusts the model gains speed faster",
+    "refAreaM2 and cd (the core, four boosters and the orbiter in cross-section; not published)",
+    "chamberTempK (the plume colour only)"
+  ]
+}

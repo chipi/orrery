@@ -1,0 +1,41 @@
+{
+  "name": "Buran 1K1",
+  "vehicle": "Energia / Buran",
+  "payload": "Unbemannt; in der Nutzlastbucht ein Block zusätzlicher Instrumente mit Telemetrieausrüstung und zusätzlichen Batterien",
+  "delta_v": "~9,4 km/s (LEO)",
+  "type": "UNBEMANNTER ORBITALTEST · GEFLOGEN",
+  "first": "Der einzige Raumflug eines Buran-Orbiters, gestartet, geflogen und gelandet ohne jemanden an Bord",
+  "description": "Buran 1K1 war der einzige Raumflug des sowjetischen Buran-Orbiters, geflogen ohne Besatzung. Eine Energia-Rakete hob ihn am 1988-11-15 um 06:00 Moskauer Zeit (03:00 UTC) vom Startplatz 110 in Baikonur ab, bei einer Sturmwarnung wegen Nebel und Windböen bis 20 m/s. Acht Minuten später trennte sich Buran in 115 km Höhe von der ausgebrannten Zentralstufe und zündete sein eigenes Triebwerk zweimal, um eine Umlaufbahn von etwa 250 mal 260 km mit 51,6 Grad Neigung zu erreichen. Im zweiten Umlauf zündete er über dem Pazifik erneut, trat über dem Atlantik in die Atmosphäre ein und flog unter eigener Computersteuerung nach Baikonur zurück. Er wählte seinen Weg selbst, schwenkte nördlich der Piste herum, kam wieder auf den Endanflug und landete bei böigem Seitenwind in Yubileyniy um 09:24:42 Moskauer Zeit, etwa 205 Minuten nach dem Start. Seine Bremsfallschirme öffneten sich, und er kam nach einem Ausrollen von etwa 1,6 km wenige Meter von der Mittellinie entfernt zum Stehen. Er flog nie wieder: Das Programm wurde 1993 eingestellt, und dieser Orbiter wurde 2002 zerstört, als das Dach seiner Halle einstürzte.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Die Energia hebt am 1988-11-15 um 06:00 Moskauer Zeit (03:00 UTC) vom Startplatz 110 in Baikonur ab.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0056,
+      "label": "BURAN TRENNT SICH",
+      "note": "Acht Minuten nach dem Start trennt sich Buran in 115 km Höhe von der ausgebrannten Zentralstufe.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0325,
+      "label": "BAHNEINSCHUSS",
+      "note": "Die zweite Zündung des eigenen Triebwerks bringt ihn in seine Arbeitsbahn von etwa 250 mal 260 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0973,
+      "label": "BAHNVERLASSENSZÜNDUNG",
+      "note": "Über dem Pazifik, 08:20 Moskauer Zeit: Eine 158 s lange Zündung bremst ihn um 162 m/s ab.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.1421,
+      "label": "LANDUNG",
+      "note": "Yubileyniy, Baikonur, 09:24:42 Moskauer Zeit, nach zwei Umläufen.",
+      "type": "nominal"
+    }
+  ]
+}

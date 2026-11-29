@@ -1640,5 +1640,15 @@
     "sector": "gov",
     "color": "#003247",
     "crewed": false
+  },
+  {
+    "id": "buran-1k1",
+    "agency": "Roscosmos",
+    "dest": "EARTH",
+    "status": "FLOWN",
+    "year": 1988,
+    "sector": "gov",
+    "color": "#cc4444",
+    "crewed": false
   }
 ]

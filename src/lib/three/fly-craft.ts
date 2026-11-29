@@ -42,6 +42,8 @@ const FLY_CRAFT: Record<string, readonly [string, string]> = {
   // Atlantis to Mir: the coast and the landing fly the orbiter; the docking builds the one with
   // its docking system (showcase/orbiter-ods.ts).
   'sts-71': ['winged', 'buildShuttleFlying'],
+  // Buran 1K1: the orbiter as it flew, gear up.
+  'buran-1k1': ['winged', 'buildBuranFlying'],
   inspiration4: ['capsules-commercial', 'crew-dragon'],
   'polaris-dawn': ['capsules-commercial', 'crew-dragon'],
   'crew-dragon-demo-2': ['capsules-commercial', 'crew-dragon'],

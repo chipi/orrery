@@ -252,6 +252,14 @@ export interface LaunchProfile {
    */
   mecoTarget?: MecoTarget;
   /**
+   * Direct insertion with a flown insertion burn (Buran 1K1): the final stage lights at mission
+   * time `t` (s), wherever it is on the MECO orbit, burns prograde and cuts off once it has
+   * delivered `dvMs`. Buran lit its ODU 205 s after separation, near 115 km, not at the apogee of
+   * the -11 x 154 km orbit (its result, 114 x 256 km, puts the burn near the new perigee). Absent =
+   * the burn centres on the apogee and runs to the circular orbit (the Shuttle's OMS-2).
+   */
+  insertionBurn?: { t: number; dvMs: number };
+  /**
    * An elliptical injection by the final stage (plan item 4, 2026-11-19): it climbs to orbit at
    * `perigeeAltM` as usual, then keeps burning prograde, raising the apogee, and cuts off when the
    * apogee reaches `apogeeAltM` (LVM3 C25 into Chandrayaan-3's 170 x 36,500 km, one continuous
@@ -765,6 +773,9 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
   let circulariseAtM: number | null = null;
   // OMS-2 lit: the circularising burn has started (it then runs to the circular orbit).
   let insertionBurnLit = false;
+  // Delta-v delivered by a flown insertion burn (profile.insertionBurn), m/s.
+  let insertionDvMs = 0;
+  const flownBurn = directInsertion ? profile.insertionBurn : undefined;
   const refArea = profile.refAreaM2 ?? 10;
   const cd = profile.cd ?? 0.3;
 
@@ -1163,10 +1174,13 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
       const rA = R_EARTH_M + circulariseAtM;
       const dvCirc = Math.max(0, Math.sqrt(MU_EARTH_M3_S2 / rA) - (r * vhAbs) / rA);
       const burnS = (dvCirc * m) / coreThrustLit;
-      if (!insertionBurnLit && (timeToApoapsisS(r, velUp, vhAbs) <= burnS / 2 || velUp <= 0)) {
+      const lightNow = flownBurn
+        ? t >= flownBurn.t
+        : timeToApoapsisS(r, velUp, vhAbs) <= burnS / 2 || velUp <= 0;
+      if (!insertionBurnLit && lightNow) {
         insertionBurnLit = true;
         // the apogee it lights at (drag trims it on the coast); an unbound orbit keeps the target
-        if (Number.isFinite(apoapsisAltM)) circulariseAtM = apoapsisAltM;
+        if (!flownBurn && Number.isFinite(apoapsisAltM)) circulariseAtM = apoapsisAltM;
         pushEvent('insertion_burn', profile.stages[stageIndex].name);
       }
       pitch = Math.atan2(velUp, vhAbs);
@@ -1258,6 +1272,7 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
     lastPitch = pitch;
     lastThrust = thrust; // HUD reads the real delivered thrust (0 on coast, B2/S3)
     lastCoreLit = coreThrust > 0;
+    if (insertionBurnLit && coreThrust > 0) insertionDvMs += (coreThrust / m) * dt;
     const thrustDirX = Math.cos(pitch) * horizX + Math.sin(pitch) * upX;
     const thrustDirY = Math.cos(pitch) * horizY + Math.sin(pitch) * upY;
 
@@ -1436,16 +1451,26 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
     }
 
     // Direct insertion: the circularising burn ends once the orbit is circular at the target
-    // (its perigee within 2 km of the apoapsis target), not at the first stable perigee.
+    // (its perigee within 2 km of the apoapsis target), not at the first stable perigee; a flown
+    // burn ends on its delta-v.
     if (
       directInsertion &&
       secoT < 0 &&
       stageIndex === profile.stages.length - 1 &&
-      perigeeAltM >= (circulariseAtM ?? mecoTarget!.apogeeAltM) - 2_000
+      (flownBurn
+        ? insertionDvMs >= flownBurn.dvMs
+        : perigeeAltM >= (circulariseAtM ?? mecoTarget!.apogeeAltM) - 2_000)
     ) {
+      // The flown orbit is the flight's own (Buran's 114 x 256 km, raised 34 min later): an orbit
+      // when its perigee is above the Karman line, below the 140 km of a held parking orbit.
+      if (flownBurn && !orbitSeen && perigeeAltM >= KARMAN_LINE_M) {
+        pushEvent('orbit');
+        orbitSeen = true;
+        reachedOrbit = true;
+      }
       pushEvent(
         'seco',
-        `${profile.stages[stageIndex].name} — circular`,
+        `${profile.stages[stageIndex].name} — ${flownBurn ? 'insertion burn' : 'circular'}`,
         profile.payloadInBay === true,
       );
       stageIndex = -1;

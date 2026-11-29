@@ -92,10 +92,10 @@ describe('determinism', () => {
 });
 
 describe('variety', () => {
-  it('forty profiles: at least 38 distinct shot sequences', () => {
+  it('forty-one profiles: at least 39 distinct shot sequences', () => {
     const seqs = new Set(PROFILES.map((p) => sequence(planFor(p))));
-    expect(PROFILES.length).toBe(40);
-    expect(seqs.size).toBeGreaterThanOrEqual(38);
+    expect(PROFILES.length).toBe(41);
+    expect(seqs.size).toBeGreaterThanOrEqual(39);
   });
 
   it('Falcon 9: 200 seeds give at least 150 distinct sequences', () => {

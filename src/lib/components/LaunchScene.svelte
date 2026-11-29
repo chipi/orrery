@@ -243,7 +243,14 @@
       }),
     ],
     [m.hud_ideal_dv(), m.mp_flight_unit_kms({ value: summary.idealDvKms.toFixed(2) })],
-    [m.hud_payload(), m.mp_flight_unit_kg({ value: profile.payloadKg.toLocaleString() })],
+    // Energia's payload is the orbiter itself (its last stage); what rode in Buran's bay has no
+    // published mass, so no figure rather than 0.
+    [
+      m.hud_payload(),
+      profile.payloadKg > 0
+        ? m.mp_flight_unit_kg({ value: profile.payloadKg.toLocaleString() })
+        : '—',
+    ],
   ]);
 
   const beats = $derived(buildAscentBeats(summary));

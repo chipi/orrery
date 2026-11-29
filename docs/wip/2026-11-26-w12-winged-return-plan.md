@@ -89,3 +89,26 @@ mission record and no Energia launch profile, so it cannot launch on /fly.
   the FAA precision markings, overruns, lights with ALSF-2 flashers, and the site.
 - Night landings: STS-93, OTV-1, OTV-5, OTV-6, OTV-7; dawn OTV-2; low sun STS-31, STS-37, OTV-4.
 - Still to do: the drag chute; Buran.
+
+## Status (2026-11-29): Buran 1K1, Energia and the drag chute
+
+- Operator 2026-11-28: "Continue" after the X-37B: Buran with an Energia launch, "do your best".
+- **Runway end changed: 24, sourced, not 06 estimated.** buran.ru (flight.htm) gives the true landing
+  course 246 deg 36 min and the approach from the north-east, wind 210 deg 15 m/s gusting 18-20,
+  cloud 10/10 at 550 m.
+- Energia: `static/data/launch-profiles/energia.json`, fitted to buran.ru's cyclogram
+  (`scripts/launch-fits/energia.json`). Block A separation 144.6 s, MECO 466.55 s, Buran separation
+  481.55 s, ODU-1 at 686.75 s for 66.7 m/s; the model ends at 108 x 263 km (flown 114 x 256).
+  New physics: `LaunchProfile.insertionBurn` (a final-stage burn at a flown time and delta-v).
+  Carried mismatch: the model separates Block A at ~61 km and 2.39 km/s inertial against the real
+  53 km and ~2.06 km/s; the core is calibrated to 870 t wet (sources 905 t) to hit MECO.
+  Conflict carried: flight.htm gives the RD-0120 throttle-up at 77 s, the cyclogram 129.75 s; the
+  cyclogram is used (77 s puts max-q at 70 kPa).
+- Landing: `static/data/winged-profiles/buran-1k1.json` (deorbit 08:20:07, 158 s, 162.4 m/s; EI;
+  the 20 km key point at M1.9, 32.7 km out; 17.7 deg outer glide path; touchdown 09:24:42 MSK about
+  200 m short of the 1,000 m diamond; three chutes 9.2 s after the main gear, 2 s before the nose
+  gear; stop 42 s and ~1,620-1,635 m after touchdown). Overcast scene, right-hand turn onto final.
+- Not done / not covered: no launch-site card for Site 110 (the mission's fleet refs are the
+  launcher and the spacecraft only); Shuttle profiles with a drag chute (STS-49 on) do not draw
+  theirs yet (only `chuteAfterMainS` draws one: the Shuttle chute timings are not sourced in the
+  profiles); the chute size and colour, the strip and diamond sizes, the cloud greys are estimates.

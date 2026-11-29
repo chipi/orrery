@@ -435,6 +435,23 @@ export const LAUNCHER_ENGINES: Record<string, LauncherEngineSpec> = {
       }),
     ],
   },
+  energia: {
+    name: 'Energia',
+    agency: 'Roscosmos',
+    confidence: 'high',
+    sources: [
+      'https://en.wikipedia.org/wiki/Energia_(rocket)',
+      'https://en.wikipedia.org/wiki/RD-170',
+      'https://en.wikipedia.org/wiki/RD-0120',
+    ],
+    stages: [
+      S('Block A ×4', 'RD-170', 4, 4, 'per-booster', { boosterCount: 4 }),
+      S('Block Ts (core)', 'RD-0120', 4, 1, 'quad'),
+      S('Buran ODU', 'ODU orbital manoeuvring engine', 2, 1, 'pair', {
+        note: 'Two orbital manoeuvring engines in the orbiter tail (not ascent thrust); the first flight used one.',
+      }),
+    ],
+  },
   'sls-block-1': {
     name: 'SLS Block 1',
     agency: 'NASA',

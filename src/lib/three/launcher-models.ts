@@ -1112,12 +1112,18 @@ export type StackOrbiter = (variant: 'shuttle' | 'columbia', silts?: boolean) =>
 let stackOrbiter: StackOrbiter | null = null;
 let stackLook: ((orbiter?: string, date?: string) => OrbiterLook) | null = null;
 let stackBuilder: typeof import('./launcher-shuttle-stack').buildShuttleStack | null = null;
+/** Buran as it flew (showcase/winged.ts buildBuranFlying), once preloadLauncherModel has loaded it. */
+let energiaOrbiter: (() => THREE.Group) | null = null;
 
 /**
  * Load what a launcher's model needs beyond this module (the Shuttle's stack and orbiter, lazy
  * chunks), so buildLauncherModel can stay synchronous. Resolves at once for every other launcher.
  */
 export async function preloadLauncherModel(launcherId: string | undefined): Promise<void> {
+  if (launcherId === 'energia' && !energiaOrbiter) {
+    energiaOrbiter = (await import('./showcase/winged')).buildBuranFlying;
+    return;
+  }
   if (launcherId !== 'space-shuttle-stack' || stackBuilder) return;
   const [stack, winged, stance] = await Promise.all([
     import('./launcher-shuttle-stack'),
@@ -4363,17 +4369,17 @@ function buranOrbiter(): { group: THREE.Group; fuselage: THREE.Mesh } {
 /**
  * Energia–Buran — the 7.75 m LH2/LOX core (four RD-0120) with four 3.92 m Zenit-derived
  * RD-170 strap-ons, Buran riding on the core's flank rather than on top. 58.765 m, 7.75 m core and
- * 39.46 m strap-ons from Wikipedia; the Buran dimensions (36.4 m, 24 m span) and its mounting
- * height are from memory, and the core's buff and the strap-ons' white are not photo-verified.
+ * 39.46 m strap-ons from Wikipedia; Buran is the /fleet orbiter (36.37 m, 23.92 m span) once
+ * preloaded; its mounting height is an estimate. The white core with its dark band and the white
+ * strap-ons are from photos of the flight hardware (2026-11-29).
  */
 function buildEnergia(vehLen: number): LauncherModel {
   const H = 58.765;
   const m = (x: number): number => vehLen * (x / H);
-  const coreMat = new THREE.MeshStandardMaterial({
-    color: 0xc98a4a,
-    roughness: 0.62,
-    metalness: 0.06,
-  });
+  // The core is white like the strap-ons, with a dark band over the intertank (Commons: the 1988
+  // rollout, Energia-rocket-transporter-1.jpg; the Energia in the MIK hangar; the 1:160 pad model).
+  const coreMat = heroWhite(0xe6e8e6);
+  const band = heroDark(0x3a3c3e);
   const white = heroWhite(0xeceff1);
   const frame = heroMetal(0xbfc4ca, 0.3);
   const dark = heroDark(0x1c1f24);
@@ -4399,7 +4405,13 @@ function buildEnergia(vehLen: number): LauncherModel {
     coreMat,
   );
   nose.position.y = m(51);
-  booster.add(stage, nose, ringFrames(r, m(6), m(49), 8, frame));
+  // The band from about 29 to 37 m (read off the hangar photo against the core's length; ESTIMATE).
+  const intertank = new THREE.Mesh(
+    new THREE.CylinderGeometry(r * 1.004, r * 1.004, m(8), 56),
+    band,
+  );
+  intertank.position.y = m(33);
+  booster.add(stage, nose, intertank, ringFrames(r, m(6), m(49), 8, frame));
   booster.add(engineCluster('quad', 4, r, m(4), m(4), frame, eng)); // four RD-0120
   root.add(booster);
 
@@ -4422,12 +4434,38 @@ function buildEnergia(vehLen: number): LauncherModel {
   }
   root.add(strapOnGroup);
 
-  // Buran on the +z flank between the two front strap-ons, belly to the core.
+  // Buran on the +z flank between the two front strap-ons, belly to the core. Preloaded, it is
+  // the /fleet orbiter (winged.ts frame: the fin tip's trailing corner at y 0, nose +y, belly +z),
+  // turned to face the core with its belly; its reference line sits 3.48 m off the core's skin,
+  // as the Shuttle's does off its tank (launcher-shuttle-stack.ts). The tail's height on the
+  // core is an ESTIMATE (the 1:160 pad model).
   const upperStage = new THREE.Group();
-  const { group: buran, fuselage } = buranOrbiter();
-  buran.scale.setScalar(vehLen / H);
-  buran.position.set(0, m(8), m(3.875 + 2.8 + 0.4));
-  upperStage.add(buran);
+  let fuselage: THREE.Object3D;
+  if (energiaOrbiter) {
+    const k = vehLen / H;
+    const mount = new THREE.Group();
+    mount.scale.setScalar(k);
+    const og = energiaOrbiter();
+    og.rotation.y = Math.PI;
+    og.position.set(0, 8, 3.875 + 3.48);
+    mount.add(og);
+    upperStage.add(mount);
+    // The plume anchor: a hidden box over the two orbital-engine bells in the tail.
+    const odu = new THREE.Mesh(
+      new THREE.BoxGeometry(3.6 * k, 1.4 * k, 1.4 * k),
+      new THREE.MeshBasicMaterial(),
+    );
+    odu.visible = false;
+    odu.position.set(0, (8 + 0.9) * k, (3.875 + 3.48 + 0.9) * k);
+    upperStage.add(odu);
+    fuselage = odu;
+  } else {
+    const coarse = buranOrbiter();
+    coarse.group.scale.setScalar(vehLen / H);
+    coarse.group.position.set(0, m(8), m(3.875 + 2.8 + 0.4));
+    upperStage.add(coarse.group);
+    fuselage = coarse.fuselage;
+  }
   for (const yy of [14, 34]) {
     const strut = new THREE.Mesh(new THREE.CylinderGeometry(m(0.3), m(0.3), m(0.7), 10), frame);
     strut.rotation.x = Math.PI / 2;

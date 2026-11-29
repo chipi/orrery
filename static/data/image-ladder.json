@@ -22041,5 +22041,24 @@
     320,
     1280,
     1437
+  ],
+  "/images/missions/buran-1k1/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/buran-1k1/02": [
+    320,
+    829,
+    1327,
+    1950
+  ],
+  "/images/missions/thumbnails/buran-1k1": [
+    736
+  ],
+  "/images/missions/thumbnails/card/buran-1k1": [
+    420
   ]
 }

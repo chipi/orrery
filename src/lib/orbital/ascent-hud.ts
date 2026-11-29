@@ -136,9 +136,15 @@ export const BEAT_LABEL: Record<string, string> = {
   fairing_jettison: 'FAIRING',
   seco: 'SECO',
   orbit: 'ORBIT',
-  // The Shuttle's direct-insertion circularising burn (the only vehicle that flies one).
+  // The Shuttle's direct-insertion circularising burn; Buran's is its first ODU burn (insertionLabel).
   insertion_burn: 'OMS-2',
 };
+
+/** The insertion burn's HUD code: an acronym, the same in every locale. The event's note is the
+ *  burning stage's name: Buran's orbital engines are its ODU (the Shuttle's, its OMS). */
+function insertionLabel(note: string | undefined): string {
+  return /\bODU\b/.test(note ?? '') ? 'ODU-1' : 'OMS-2';
+}
 
 /** A labelled beat on the ascent timeline strip. */
 export interface AscentBeat {
@@ -157,7 +163,10 @@ export function buildAscentBeats(summary: AscentSummary): AscentBeat[] {
     { label: 'MAX-Q', t: summary.maxQ.t },
     ...summary.events
       .filter((e) => BEAT_LABEL[e.type] && !e.silent)
-      .map((e) => ({ label: BEAT_LABEL[e.type], t: e.t })),
+      .map((e) => ({
+        label: e.type === 'insertion_burn' ? insertionLabel(e.note) : BEAT_LABEL[e.type],
+        t: e.t,
+      })),
   ].filter((b) => b.t > 0 && b.t <= duration);
   const hasSepNear = (t: number) =>
     raw.some((b) => b.label === 'STAGE SEP' && Math.abs(b.t - t) < 2);
@@ -198,7 +207,7 @@ export function directInsertionCoastStatus(
 /** Seconds an event label stays up after its beat. */
 export const EVENT_LABEL_HOLD_S = 20;
 /** Beat labels that describe a lasting state rather than a moment. */
-const STATE_LABELS = new Set(['MECO', 'SECO', 'ORBIT', 'OMS-2']);
+const STATE_LABELS = new Set(['MECO', 'SECO', 'ORBIT', 'OMS-2', 'ODU-1']);
 
 /** Whole seconds remaining in the countdown, or null once t ≥ 0. */
 export function countdownSeconds(t: number): number | null {

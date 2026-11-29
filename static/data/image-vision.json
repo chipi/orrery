@@ -32556,6 +32556,32 @@
       "rejected_by": null,
       "scored_at": "2026-11-28T20:03:08.140Z",
       "scoring_cost_usd": 0
+    },
+    "/images/missions/buran-1k1/01.jpg": {
+      "score": 8,
+      "subject": "The USSR Post souvenir sheet of 15 November 1988 for the first flight of Buran: the orbiter in orbit on the 50-kopek stamp, Energia lifting it off beside it (artist R. Strelnikov).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-29T08:11:46.895Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/buran-1k1/02.jpg": {
+      "score": 8,
+      "subject": "The tail of the Buran that flew 1K1, at the Paris Air Show at Le Bourget in June 1989: the two ODU orbital engines that put it in orbit and brought it home, under the black tiles of the base heat shield (USAF photo).",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-29T08:11:46.921Z",
+      "scoring_cost_usd": 0
     }
   }
 }

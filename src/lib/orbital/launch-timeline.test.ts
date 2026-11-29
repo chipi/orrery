@@ -238,6 +238,21 @@ const TIMELINES: Record<string, Row[]> = {
     // ILS guide Table 2.3.1-1: maximum dynamic pressure T+65.5 s.
     { event: 'max-Q', type: 'max_q', real: 65.5, tol: 5 },
   ],
+  energia: [
+    // Buran 1K1, buran.ru's flight timeline, from liftoff at 06:00:01.25 Moscow time: Block A
+    // separation 06:02:25.85, core cutoff 06:07:47.80, Buran separation 06:08:02.80, the first ODU
+    // burn 06:11:28 for 67 s (the profile's insertionBurn, ending on its 66.7 m/s). The pitch table
+    // was fitted with scripts/launch-fits/energia.json on Encyclopedia Astronautica's 905 t core,
+    // which then cut off 14 s late; the core's mass was then calibrated to the cutoff (870 t).
+    { event: 'Block A sep', type: 'staging', nth: 0, real: 144.6, tol: 10 },
+    { event: 'core cutoff', type: 'meco', real: 466.55, tol: 10 },
+    { event: 'Buran sep', type: 'staging', nth: 1, real: 481.55, tol: 10 },
+    { event: 'first ODU burn', type: 'insertion_burn', real: 686.75, tol: 10 },
+    { event: 'first ODU burn ends', type: 'seco', real: 753.75, tol: 30 },
+    // The max-q region from the 38th second, where the RD-170s throttle down until 73.75 s (the
+    // narrative and the timeline); the peak itself is not given.
+    { event: 'max-Q (in the throttle-down window)', type: 'max_q', real: 56, tol: 18 },
+  ],
   'long-march-2f': [
     // Strap-ons jettisoned at T+126 s, first stage burn 166 s (secondary: spaceflight101).
     { event: 'booster jettison', type: 'staging', nth: 0, real: 126, tol: 10 },

@@ -119,6 +119,8 @@ export const FLAGSHIP_IDS = new Set<string>([
   'soyuz-fg-fregat',
   'proton-m-briz-m',
   'ariane-5g',
+  // Buran 1K1 (W12, 2026-11-29).
+  'energia',
 ]);
 
 interface FleetRef {
@@ -178,6 +180,7 @@ const FLAGSHIP_ALIASES: [needles: string[], id: string][] = [
   [['m-v', 'mu-5', 'mu-v'], 'm-v'],
   [['h3-', 'h-3', 'h3 '], 'h3'],
   [['ariane 1', 'ariane-1'], 'ariane-1'],
+  [['energia', 'energiya'], 'energia'],
 ];
 
 /**

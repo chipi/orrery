@@ -53,8 +53,10 @@
   // The X-37B's approach, airspeed and engine burn are not published (W12, operator 2026-11-27):
   // its HUD names the beats without the Shuttle's figures, and every time on it is "~".
   const x37b = $derived(profile.vehicle === 'x37b');
+  // Buran fired its ODU, not OMS engines: the plain deorbit label.
+  const notOms = $derived(profile.vehicle !== 'orbiter');
   const beatLabel: Record<WingedBeat, () => string> = {
-    deorbit: () => (x37b ? m.fly_winged_beat_deorbit_plain() : m.fly_winged_beat_deorbit()),
+    deorbit: () => (notOms ? m.fly_winged_beat_deorbit_plain() : m.fly_winged_beat_deorbit()),
     coast: m.fly_winged_beat_coast,
     entry: () => (x37b ? m.fly_winged_beat_entry_plain() : m.fly_winged_beat_entry()),
     reversal: () =>
@@ -103,7 +105,9 @@
       stop = start(
         profile.vehicle === 'x37b'
           ? winged.SHOWCASE.x37b.build()
-          : winged.buildOrbiterOpenable(look.variant, look.silts),
+          : profile.vehicle === 'buran'
+            ? winged.buildBuranFlying()
+            : winged.buildOrbiterOpenable(look.variant, look.silts),
         runwayMod.buildRunway(profile.runway),
       );
     });

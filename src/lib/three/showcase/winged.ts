@@ -576,6 +576,9 @@ const BAY_X = 2.1;
 const L0 = 37.07;
 const NOSE_A = L0;
 const SPAN0 = 23.79;
+/** Buran's length and span (Wikipedia, Buran (spacecraft)): the Shuttle-scale model scaled down. */
+export const BURAN_L = 36.37;
+const BURAN_SPAN = 23.92;
 const stn = (x: number): number => NOSE_A - x;
 /** Piecewise-linear lookup in (key, value) pairs sorted by key, clamped at the ends. */
 const pl = (pts: [number, number][], k: number): number => {
@@ -2220,6 +2223,20 @@ const flying = (variant: 'shuttle' | 'columbia', silts?: boolean) =>
 export const buildColumbiaSts1 = flying('columbia', false);
 export const buildColumbiaFlying = flying('columbia');
 export const buildShuttleFlying = flying('shuttle');
+/** Buran as it flew (1K1): gear up; setGear lowers it for the landing. */
+export const buildBuranFlying = Object.assign(
+  (): THREE.Group => {
+    const root = buildOrbiter({
+      variant: 'buran',
+      length: BURAN_L,
+      span: BURAN_SPAN,
+      gear: 'animated',
+    });
+    (root.userData.setGear as (t: number) => void)(0);
+    return root;
+  },
+  { diameterM: 4.65 },
+);
 
 function orbiter(variant: Variant, extra: ShowcaseRef[] = []): ShowcaseModel {
   return {
@@ -2258,8 +2275,8 @@ export const SHOWCASE: Record<string, ShowcaseModel> = {
     },
   ]),
   buran: {
-    build: () => buildOrbiter({ variant: 'buran', length: 36.37, span: 23.92 }),
-    heightM: 36.37,
+    build: () => buildOrbiter({ variant: 'buran', length: BURAN_L, span: BURAN_SPAN }),
+    heightM: BURAN_L,
     pose: { kind: 'runway', top: '-z' },
     diameterM: 4.65,
     refs: R_BURAN,

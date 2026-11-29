@@ -33,6 +33,20 @@ test('the X-37B (OTV-5) lands with its track marked estimated, every time "~"', 
   await expect(page.getByTestId('recovery-runway')).toContainText('33', { timeout: 10_000 });
 });
 
+test('Buran (1K1) fires its own engines, not OMS, and lands on Yubileyniy 24', async ({ page }) => {
+  test.slow();
+  await page.goto('/fly?mission=buran-1k1&winged=1');
+  const scene = page.getByTestId('winged-scene');
+  await expect(scene).toBeVisible({ timeout: 30_000 });
+  await expect(scene.locator('canvas')).toBeAttached({ timeout: 30_000 });
+  const beat = page.getByTestId('winged-beat');
+  await expect(beat).toHaveAttribute('data-beat', 'deorbit');
+  await expect(beat).not.toContainText('OMS');
+  await page.getByTestId('winged-skip').click();
+  await expect(scene).toBeHidden({ timeout: 10_000 });
+  await expect(page.getByTestId('recovery-runway')).toContainText('24', { timeout: 10_000 });
+});
+
 test('a capsule return (Friendship 7) never shows the winged scene', async ({ page }) => {
   await page.goto('/fly?mission=friendship-7&descent=1');
   await expect(page.locator('[data-testid="descent-scene"]')).toBeVisible({ timeout: 20_000 });

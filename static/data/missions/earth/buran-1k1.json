@@ -1,0 +1,57 @@
+{
+  "id": "buran-1k1",
+  "agency": "Roscosmos",
+  "agency_full": "Soviet space programme: NPO Energia (rocket) and NPO Molniya (orbiter)",
+  "sector": "gov",
+  "dest": "EARTH",
+  "color": "#cc4444",
+  "year": 1988,
+  "status": "FLOWN",
+  "departure_date": "1988-11-15",
+  "arrival_date": "1988-11-15",
+  "transit_days": 0,
+  "round_trip": true,
+  "vehicle": "Energia / Buran",
+  "payload": "Uncrewed; in the payload bay a block of extra instruments with telemetry equipment and extra batteries",
+  "delta_v": "~9.4 km/s (LEO)",
+  "data_quality": "good",
+  "credit": "Sources: buran.ru, the flight timeline (V. Lukashevich): liftoff 06:00:01.25 Moscow time; the Block A cutoff 06:02:23.95 and separation 06:02:25.85 at 53 km, 1.8 km/s; core cutoff 06:07:47.80; Buran separates 06:08:02.80 at 115 km onto -11.2 x 154.2 km; ODU burns at 06:11:28 (67 s, 66.7 m/s) and 06:46:07 (40 s, 41.7 m/s) to 256 x 252 km (other data 263 x 251), 89.45 min, 51.6 deg; deorbit 08:20:07 (158 s, 162.4 m/s); touchdown 09:24:42; stop 09:25:24 after 1,620 m. buran.ru, the flight narrative: the storm warning; the landing course 246 deg 36 min true from the north-east, the wind 210 deg at 15 m/s gusting 18-20; the turn onto the northern course-alignment cylinder; touchdown at 262.8 km/h, the parachutes 9.2 s later, a roll of 1,635 m. Wikipedia (Buran): 03:00:02 UTC, 206 minutes, two orbits; Russian Wikipedia (Buran) after Brovkin and Kravets (2014). Revolutions: 2. Estimate: the delta-v.",
+  "links": [
+    {
+      "l": "Buran (spacecraft) — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Buran_(spacecraft)",
+      "t": "intro"
+    },
+    {
+      "l": "Полёт «Бурана» 15 ноября 1988 г. — buran.ru",
+      "u": "http://www.buran.ru/htm/flight.htm",
+      "t": "core"
+    },
+    {
+      "l": "Циклограмма полёта «Бурана» — buran.ru",
+      "u": "http://www.buran.ru/htm/cikmain.htm",
+      "t": "core"
+    },
+    {
+      "l": "Energia (rocket) — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Energia_(rocket)",
+      "t": "deep"
+    },
+    {
+      "l": "Yubileyniy Airport — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Yubileyniy_Airport",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "reconstructed",
+  "fleet_refs": [
+    {
+      "id": "energia",
+      "role": "launcher"
+    },
+    {
+      "id": "buran",
+      "role": "spacecraft"
+    }
+  ]
+}

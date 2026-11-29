@@ -617,6 +617,17 @@ test.describe('/explore direction pills: only for their owner', () => {
       .toBe(true);
     expect((await labels(page)).oumuamua.drawn, 'hidden at load').toBe(false);
 
+    // Turn the view first. The scene runs at today's date, and from the default camera
+    // ʻOumuamua can sit straight behind the Sun (it did from 2026-11-29 on), so the click selects
+    // the Sun, rightly. Orbiting the camera takes that coincidence out of the test.
+    const canvas = (await page.locator('canvas').first().boundingBox())!;
+    const cx = canvas.x + canvas.width * 0.3;
+    const cy = canvas.y + canvas.height * 0.8;
+    await page.mouse.move(cx, cy);
+    await page.mouse.down();
+    await page.mouse.move(cx + 160, cy, { steps: 8 });
+    await page.mouse.up();
+
     const at = await clickablePoint(page, 'small:oumuamua');
     await page.mouse.move(at.x, at.y);
     await expect

@@ -3529,12 +3529,14 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   lifecycle.on(el3d, 'touchmove', on3dTouchMove, { passive: true });
   lifecycle.on(el3d, 'touchend', on3dTouchEnd);
   lifecycle.on(el3d, 'mousemove', onHover);
-  // Any input holds the idle drift off for IDLE_DRIFT_DELAY_MS.
+  // Any input holds the idle drift off for IDLE_DRIFT_DELAY_MS, a moving pointer included: a body
+  // under a hovering cursor must not slide away from it before the click lands.
   const markInput = () => {
     lastInputAt = performance.now();
   };
   for (const type of ['pointerdown', 'wheel', 'touchstart'] as const)
     lifecycle.on(el3d, type, markInput, { passive: true });
+  lifecycle.on(window, 'pointermove', markInput, { passive: true });
   lifecycle.on(window, 'keydown', markInput);
   lifecycle.on(el3d, 'mouseleave', onHoverLeave);
 

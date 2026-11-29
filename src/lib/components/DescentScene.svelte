@@ -270,6 +270,8 @@
       durationS: summary.states[summary.states.length - 1]?.t,
       peakHeatFlux: summary.peakHeat.flux,
       shadowMapSize: quality.shadowMapSize,
+      touchdownUtc: profile.touchdownUtc,
+      earthTextureUrl: `${base}/textures/2k_earth_daymap.jpg`,
     });
     // Hero IBL and the sun shadow only on capable GPUs (high+); software-GL / weak renderers skip
     // the per-frame cost. quality-tier.ts iblEnabled, shadowMapSize.

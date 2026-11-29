@@ -6,6 +6,7 @@
     "lat": 38.2376,
     "lon": -35.0016
   },
+  "touchdownUtc": "1970-11-17T03:46:50Z",
   "entryState": {
     "altitudeM": 16000,
     "velocityMs": 1690,
@@ -50,6 +51,10 @@
     {
       "l": "Luna 17 / Lunokhod 1 — NSSDC spacecraft record",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-095A"
+    },
+    {
+      "l": "Touchdown time: NASA NSSDCA, Luna 17: landed 03:46:50 UT",
+      "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-095D"
     }
   ]
 }

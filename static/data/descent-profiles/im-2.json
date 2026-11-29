@@ -6,6 +6,7 @@
     "lat": -84.7906,
     "lon": 29.1957
   },
+  "touchdownUtc": "2025-03-06T17:30:00Z",
   "entryState": {
     "altitudeM": 10000,
     "velocityMs": 1800,
@@ -44,6 +45,10 @@
     {
       "l": "Nova-C VR900 engine: 3,100 N per Wikipedia (a 4,000 N figure also circulates). IM-2 launched at 2,120 kg (Wikipedia); the mass at the start of the descent is not published: estimates",
       "u": "https://en.wikipedia.org/wiki/IM-2"
+    },
+    {
+      "l": "Touchdown time: NASA (6 Mar 2025): landed about 11:30 a.m. CST = 17:30 UTC (press: 17:31-17:32)",
+      "u": "https://www.nasa.gov/blogs/missions/2025/03/06/intuitive-machines-mission-lands-near-south-pole-carrying-nasa-science"
     }
   ],
   "estimatedFields": [

@@ -6,6 +6,7 @@
     "lat": -41.6385,
     "lon": -153.9852
   },
+  "touchdownUtc": "2024-06-01T22:23:00Z",
   "entryState": {
     "altitudeM": 16000,
     "velocityMs": 1700,
@@ -52,6 +53,10 @@
     {
       "l": "Chang'e-6 Mission — CNSA / NSSDC record",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2024-089A"
+    },
+    {
+      "l": "Touchdown time: collectSPACE, Chang'e 6 far-side landing: 06:23 Beijing time 2 Jun = 22:23 UTC 1 Jun",
+      "u": "https://www.collectspace.com/news/news-060124a-china-chang'e-6-moon-far-side-sample-landing.html"
     }
   ],
   "beats": [

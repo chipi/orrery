@@ -6,6 +6,7 @@
     "lat": 32.594,
     "lon": 19.348
   },
+  "touchdownUtc": "2019-04-11T19:23:01Z",
   "entryState": {
     "altitudeM": 2500,
     "velocityMs": 150,
@@ -37,6 +38,10 @@
     {
       "l": "Beresheet (docs/wip/2026-11-23-lunar-landings-record.md): an IMU fault from about 14 km; the main engine cut at about 10 km and restarted too late; last telemetry at 149 m: 134 m/s vertical and 947 m/s horizontal (The Planetary Society); no impact speed was published. This profile starts at 2.5 km, so the cut and the late restart are not drawn: the plume is shown going out at 2.4 km (an estimate) and the fall is the recorded impact",
       "u": "https://www.space.com/beresheet-moon-crash-engine-glitch.html"
+    },
+    {
+      "l": "Touchdown time: The Planetary Society, \"Beresheet comes close, crashes\": signal lost 19:23:01 UTC (the impact)",
+      "u": "https://www.planetary.org/articles/beresheet-comes-close-crashes"
     }
   ],
   "estimatedFields": [

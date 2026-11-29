@@ -338,3 +338,55 @@ describe('sunShadowFrame (W8 G2)', () => {
     expect(Number.isFinite(f.far)).toBe(true);
   });
 });
+
+describe('the real lunar sky (W8 G3)', () => {
+  const build = (id: string) => {
+    const raw = JSON.parse(
+      readFileSync(`static/data/descent-profiles/${id}.json`, 'utf-8'),
+    ) as RawDescentProfile & { touchdownUtc: string };
+    const sum = integrateDescent(expandDescentProfile(raw));
+    const scene = createDescentScene({
+      aspect: 1.6,
+      body: 'moon',
+      siteId: id,
+      landingSite: raw.landingSite,
+      durationS: sum.totalDurationS,
+      events: sum.events,
+      touchdownUtc: raw.touchdownUtc,
+      earthTextureUrl: 'earth.jpg',
+    });
+    let sun: THREE.DirectionalLight | undefined;
+    let earth: THREE.Mesh | undefined;
+    scene.scene.traverse((o) => {
+      if ((o as THREE.DirectionalLight).isDirectionalLight) sun = o as THREE.DirectionalLight;
+      const mat = (o as THREE.Mesh).material as THREE.ShaderMaterial | undefined;
+      if (mat?.uniforms?.map && mat.uniforms.sunDir) earth = o as THREE.Mesh;
+    });
+    const el = (v: THREE.Vector3) => (Math.asin(v.y / v.length()) * 180) / Math.PI;
+    return { sun: sun!, earth, el };
+  };
+
+  beforeAll(async () => {
+    await preloadDescentModels();
+  });
+
+  // Computed, not published: Blue Ghost landed near local sunrise (2.3 days after new Moon).
+  it('lights Blue Ghost M1 with its low dawn sun and puts Earth in its sky', () => {
+    const { sun, earth, el } = build('blue-ghost-m1');
+    expect(el(sun.position.clone().sub(sun.target.position))).toBeCloseTo(3.7, 0);
+    expect(earth).toBeDefined();
+    expect(el(earth!.position)).toBeCloseTo(26, 0);
+    // True angular size: Earth is about 1.9° across from the Moon.
+    const r = (earth!.geometry as THREE.SphereGeometry).parameters.radius;
+    const deg = (2 * Math.atan(r / earth!.position.length()) * 180) / Math.PI;
+    expect(deg).toBeGreaterThan(1.7);
+    expect(deg).toBeLessThan(2.1);
+  });
+
+  it('has no Earth over the far side (Chang’e 4) and earthshine at night (Luna 16)', () => {
+    expect(build('change4').earth).toBeUndefined();
+    const luna16 = build('luna16');
+    expect(luna16.sun.color.getHex()).toBe(0x9fb4d8);
+    expect(luna16.earth).toBeDefined();
+  });
+});

@@ -6,6 +6,7 @@
     "lat": -80.1276,
     "lon": 1.4367
   },
+  "touchdownUtc": "2024-02-22T23:23:45Z",
   "entryState": {
     "altitudeM": 8018,
     "velocityMs": 543.3,
@@ -44,6 +45,10 @@
     {
       "l": "NASA LRO: Odysseus near Malapert A, 80.13 S, 1.44 E, on a 12 degree slope",
       "u": "https://www.nasa.gov/missions/lro/nasas-lro-images-intuitive-machines-odysseus-lander/"
+    },
+    {
+      "l": "Touchdown time: NASA Artemis blog (22 Feb 2024): touchdown 5:23 p.m. CST = 23:23 UTC; first contact 23:23:45.0 UTC per the NASA TM above",
+      "u": "https://www.nasa.gov/blogs/artemis/2024/02/22"
     }
   ],
   "estimatedFields": [

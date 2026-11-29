@@ -6,6 +6,7 @@
     "lat": 43.0576,
     "lon": -51.9161
   },
+  "touchdownUtc": "2020-12-01T15:11:00Z",
   "entryState": {
     "altitudeM": 18000,
     "velocityMs": 1700,
@@ -48,6 +49,10 @@
     {
       "l": "Chang'e-5 Mission — CNSA / NSSDC record",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-087A"
+    },
+    {
+      "l": "Touchdown time: collectSPACE, Chang'e 5 landing: 23:11 Beijing time = 15:11 UTC",
+      "u": "https://www.collectspace.com/news/news-120120a-china-chang'e5-moon-sample-landing.html"
     }
   ],
   "beats": [

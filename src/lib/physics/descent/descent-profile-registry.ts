@@ -580,6 +580,8 @@ export interface RawDescentProfile {
   siteId: string;
   body: DescentBody;
   landingSite: { lat: number; lon: number };
+  /** Touchdown (or impact) instant, ISO UTC; sourced in `provenance` (DescentProfile.touchdownUtc). */
+  touchdownUtc?: string;
   entryState: { altitudeM: number; velocityMs: number; flightPathAngleDeg: number };
   entryMassKg: number;
   entryCdA: number;
@@ -622,6 +624,7 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
     body: raw.body,
     landingSite: raw.landingSite,
     ...(raw.estimatedFields?.includes('landingSite') ? { landingSiteEstimated: true } : {}),
+    ...(raw.touchdownUtc ? { touchdownUtc: raw.touchdownUtc } : {}),
     entryState: raw.entryState,
     entryMassKg: raw.entryMassKg,
     entryCdA: raw.entryCdA,

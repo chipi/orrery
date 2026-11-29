@@ -6,6 +6,7 @@
     "lat": 18.5623,
     "lon": 61.8103
   },
+  "touchdownUtc": "2025-03-02T08:34:00Z",
   "entryState": {
     "altitudeM": 20000,
     "velocityMs": 1700,
@@ -53,6 +54,10 @@
     {
       "l": "NASA LRO: the lander at 18.5623 N, 61.8103 E (LROC 1407)",
       "u": "https://www.lroc.im-ldi.com/images/1407"
+    },
+    {
+      "l": "Touchdown time: Spaceflight Now (2 Mar 2025) and NASA: touchdown 08:34 UTC (3:34 a.m. EST)",
+      "u": "https://spaceflightnow.com/2025/03/02/firefly-aerospace-aces-moon-landing-on-first-attempt/"
     }
   ],
   "estimatedFields": [

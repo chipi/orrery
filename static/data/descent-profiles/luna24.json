@@ -6,6 +6,7 @@
     "lat": 12.7142,
     "lon": 62.2129
   },
+  "touchdownUtc": "1976-08-18T06:36:00Z",
   "entryState": {
     "altitudeM": 12000,
     "velocityMs": 1695,
@@ -49,6 +50,10 @@
     {
       "l": "Luna 24 — NSSDC spacecraft record",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1976-081A"
+    },
+    {
+      "l": "Touchdown time: Russian Space Web, Luna-24: landed 09:36 Moscow time = 06:36 UTC (Wikipedia agrees; the NSSDCA Soviet missions table gives 02:00 UT, taken as its error)",
+      "u": "https://www.russianspaceweb.com/luna24.html"
     }
   ]
 }

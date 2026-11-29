@@ -226,6 +226,9 @@ export interface DescentProfile {
   landingSite: { lat: number; lon: number };
   /** The landing point is a model estimate (no source gives it): the UI does not print it. */
   landingSiteEstimated?: boolean;
+  /** Touchdown (or impact) instant, ISO UTC, from the profile's provenance: the scene lights the
+   *  site with the real Sun and Earth of that minute (W8 G3). Absent = the fixed studio sun. */
+  touchdownUtc?: string;
   /** Entry-interface state: top of the simulation. */
   entryState: {
     altitudeM: number;

@@ -6,6 +6,7 @@
     "lat": 44.12,
     "lon": -19.51
   },
+  "touchdownUtc": "2013-12-14T13:11:00Z",
   "entryState": {
     "altitudeM": 15000,
     "velocityMs": 1692,
@@ -51,6 +52,10 @@
     {
       "l": "Chang'e-3 Mission — CNSA / NSSDC record",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2013-070A"
+    },
+    {
+      "l": "Touchdown time: Chang'e 3 landing, 21:11 Beijing time = 13:11 UTC (press reports of the CNSA announcement)",
+      "u": "https://en.wikipedia.org/wiki/Chang%27e_3"
     }
   ],
   "beats": [

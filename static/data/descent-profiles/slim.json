@@ -6,6 +6,7 @@
     "lat": -13.316,
     "lon": 25.251
   },
+  "touchdownUtc": "2024-01-19T15:20:00Z",
   "entryState": {
     "altitudeM": 15000,
     "velocityMs": 1690,
@@ -43,6 +44,10 @@
     {
       "l": "SLIM (docs/wip/2026-11-23-lunar-landings-record.md): one of two main engines lost at about 50 m; touchdown under 1.4 m/s but sideways; the planned two-step landing ended nose-down. The simulation keeps the soft touchdown and shows the plume going out at 50 m, then the lander tipping nose-down",
       "u": "https://global.jaxa.jp/press/2024/01/20240125-1_e.html"
+    },
+    {
+      "l": "Touchdown time: JAXA press release (20 Jan 2024): landed 0:20 a.m. JST 20 Jan = 15:20 UTC 19 Jan",
+      "u": "https://global.jaxa.jp/press/2024/01/20240120-1_e.html"
     }
   ],
   "estimatedFields": [

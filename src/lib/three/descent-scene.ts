@@ -22,6 +22,7 @@ import {
 } from './descent-ground';
 import * as THREE from 'three';
 import { buildDescentShots, descentPoseAt, shotAt } from '../orbital/descent-director';
+import { lunarSkyAt, surfaceVector, type LunarSky } from '../orbital/lunar-sky';
 import { BoldArrow } from './bold-arrow';
 import { SeparationBurst } from './separation-burst';
 import {
@@ -186,6 +187,11 @@ export interface DescentSceneOptions {
   /** Sun shadow map size (px), from the quality tier; 0 or absent = no shadows (W8 G2). The
    *  renderer must have its shadow map on. */
   shadowMapSize?: number;
+  /** Touchdown instant (ISO UTC): on the Moon, light the site with that minute's Sun and put Earth
+   *  in its sky (W8 G3). */
+  touchdownUtc?: string;
+  /** Earth's day map, for Earth in the lunar sky. */
+  earthTextureUrl?: string;
 }
 
 export interface DescentScene extends FlightPhaseScene<DescentState> {
@@ -194,6 +200,54 @@ export interface DescentScene extends FlightPhaseScene<DescentState> {
   /** `prior`: the state a moment earlier on the trajectory, from which an airless lander's
    *  braking attitude is read (scrub-exact). */
   setState(s: DescentState, prior?: DescentState): void;
+}
+
+/** Earth is drawn this far off (km): its true 384 000 km is past the far plane; scaled to keep
+ *  its true angular size. */
+const SKY_EARTH_KM = 60_000;
+const R_EARTH_KM = 6371;
+
+/**
+ * Earth in the lunar sky (W8 G3): at its true angular size, lit by the Sun from the true direction
+ * (so its phase is right, the night side dark, no ambient), and turned on its axis so the side
+ * facing the Moon is the side that faced it.
+ */
+function makeSkyEarth(
+  url: string,
+  sky: LunarSky,
+  dir: THREE.Vector3,
+  pole: THREE.Vector3,
+  sunDir: THREE.Vector3,
+): THREE.Mesh {
+  const r = (R_EARTH_KM * SKY_EARTH_KM) / sky.earthDistanceKm;
+  const tex = new THREE.TextureLoader().load(url);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mesh = new THREE.Mesh(
+    new THREE.SphereGeometry(r, 64, 32),
+    new THREE.ShaderMaterial({
+      uniforms: { map: { value: tex }, sunDir: { value: sunDir.clone() } },
+      vertexShader: `varying vec2 vUv; varying vec3 vN;
+void main() { vUv = uv; vN = normalize(mat3(modelMatrix) * normal);
+gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform sampler2D map; uniform vec3 sunDir; varying vec2 vUv; varying vec3 vN;
+void main() { float l = max(0.0, dot(normalize(vN), sunDir));
+gl_FragColor = vec4(texture2D(map, vUv).rgb * (0.06 + 1.1 * l), 1.0);
+#include <colorspace_fragment>
+}`,
+    }),
+  );
+  // Earth's own frame: north +Y, the meridian of longitude 0 at +X, east toward -Z (SphereGeometry
+  // with an equirectangular map). Map its axis and its sub-Moon point onto the scene's.
+  const subMoonLocal = new THREE.Vector3(...surfaceVector(sky.subMoon.latDeg, sky.subMoon.lonDeg));
+  const basis = (up: THREE.Vector3, toward: THREE.Vector3) => {
+    const a = toward.clone().addScaledVector(up, -toward.dot(up)).normalize();
+    return new THREE.Matrix4().makeBasis(a, up, new THREE.Vector3().crossVectors(a, up));
+  };
+  const local = basis(new THREE.Vector3(0, 1, 0), subMoonLocal);
+  const world = basis(pole.clone().normalize(), dir.clone().negate().normalize());
+  mesh.quaternion.setFromRotationMatrix(world.multiply(local.transpose()));
+  mesh.position.copy(dir).normalize().multiplyScalar(SKY_EARTH_KM);
+  return mesh;
 }
 
 /**
@@ -289,7 +343,15 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   );
   sun.position.copy(sunDir).multiplyScalar(1000);
   scene.add(sun);
-  scene.add(new THREE.AmbientLight(0xeeeeff, (SMALL_BODIES.has(opts.body) ? 0.12 : 0.3) * Math.PI));
+  // Under the real lunar sun the fill drops to about what earthshine gives: shadows on the airless
+  // Moon are near black, and the shadow shot (W8 shot 4) is the shadow.
+  const realLunarSky = opts.body === 'moon' && !!opts.touchdownUtc;
+  scene.add(
+    new THREE.AmbientLight(
+      0xeeeeff,
+      (SMALL_BODIES.has(opts.body) ? 0.12 : realLunarSky ? 0.1 : 0.3) * Math.PI,
+    ),
+  );
 
   // ── Destination body: a big textured sphere a full radius below the landing
   //    site (surface at y=0), oriented so the site's geography sits under the
@@ -326,6 +388,35 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     -Math.cos(latR) * Math.sin(lonR),
   );
   bodyMesh.quaternion.setFromUnitVectors(shape?.up ?? siteNormal, new THREE.Vector3(0, 1, 0));
+  let earthInSky: THREE.Mesh | null = null;
+  if (realLunarSky) {
+    const lunar = lunarSkyAt(new Date(opts.touchdownUtc!));
+    // The site's north is free in the scene: turn the Moon about the vertical so the real sun
+    // stands at the azimuth the director lights from, keeping its real height and Earth with it.
+    const v = (a: [number, number, number]) =>
+      new THREE.Vector3(...a).applyQuaternion(bodyMesh.quaternion);
+    // A landing in the lunar night (Luna 16 and 24 at their sourced times) is lit by Earth alone:
+    // the key light becomes earthshine, dim and blue-grey, from Earth's direction.
+    const night = v(lunar.sun).y < 0;
+    const key = night ? v(lunar.earth) : v(lunar.sun);
+    const yaw = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      Math.atan2(sunDir.x, sunDir.z) - Math.atan2(key.x, key.z),
+    );
+    bodyMesh.quaternion.premultiply(yaw);
+    const trueSun = v(lunar.sun).normalize();
+    const earthDir = v(lunar.earth);
+    sunDir.copy(night ? earthDir : trueSun).normalize();
+    sun.position.copy(sunDir).multiplyScalar(1000);
+    if (night) {
+      sun.color.set(0x9fb4d8);
+      sun.intensity = earthDir.y > 0 ? 0.3 * Math.PI : 0;
+    }
+    if (earthDir.y > -0.05 && opts.earthTextureUrl) {
+      earthInSky = makeSkyEarth(opts.earthTextureUrl, lunar, earthDir, v(lunar.earthPole), trueSun);
+      scene.add(earthInSky);
+    }
+  }
   if (shape) {
     // Pivot the shape so its touchdown point (not its centre) sits at the origin.
     bodyMesh.position
@@ -1831,6 +1922,10 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   };
   const dispose = (): void => {
     bodyTex?.dispose();
+    (
+      (earthInSky?.material as THREE.ShaderMaterial | undefined)?.uniforms.map.value as
+        THREE.Texture | undefined
+    )?.dispose();
     scene.traverse((o) => {
       const mm = o as THREE.Mesh;
       if (mm.geometry) mm.geometry.dispose();

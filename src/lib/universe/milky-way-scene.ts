@@ -304,7 +304,7 @@ export function createMilkyWayScene(
       const jit = pr * 0.06;
       const s = softSprite(
         rng() < 0.5 ? hiiTex : blueTex,
-        R * (0.04 + rng() * 0.045),
+        R * (0.028 + rng() * 0.03),
         0.5 + rng() * 0.26,
       );
       s.position.set(
@@ -427,7 +427,8 @@ export function createMilkyWayScene(
           ])
         : radialTexture([
             [0, 'rgba(240,248,255,0.85)'],
-            [0.5, 'rgba(200,228,255,0.5)'],
+            [0.2, 'rgba(214,234,255,0.45)'],
+            [0.5, 'rgba(200,228,255,0.12)'],
             [1, 'rgba(160,200,255,0)'],
           ]),
     );
@@ -478,7 +479,7 @@ export function createMilkyWayScene(
       anchor: obj.id === 'sun',
       slot,
       position,
-      baseScale: isBH ? 0.07 : 0.08,
+      baseScale: isBH ? 0.07 : 0.06,
     };
     pins.push(pin);
     byId.set(obj.id, pin);
@@ -531,7 +532,8 @@ export function createMilkyWayScene(
           map: track(
             radialTexture([
               [0, 'rgba(226,232,255,0.82)'],
-              [0.5, 'rgba(198,214,255,0.36)'],
+              [0.2, 'rgba(210,222,255,0.4)'],
+              [0.5, 'rgba(198,214,255,0.1)'],
               [1, 'rgba(176,200,255,0)'],
             ]),
           ),
@@ -577,9 +579,11 @@ export function createMilkyWayScene(
       track(
         new THREE.SpriteMaterial({
           map: track(
+            // A steep, soft falloff: a straight ramp to the rim read as a hard-edged disc.
             radialTexture([
               [0, 'rgba(214,226,255,0.6)'],
-              [0.45, 'rgba(190,210,255,0.28)'],
+              [0.2, 'rgba(200,216,255,0.32)'],
+              [0.5, 'rgba(190,210,255,0.08)'],
               [1, 'rgba(170,196,255,0)'],
             ]),
           ),
@@ -615,7 +619,7 @@ export function createMilkyWayScene(
       anchor: false,
       slot,
       position,
-      baseScale: 0.11,
+      baseScale: 0.08,
     };
     pins.push(pin);
     byId.set(mc.id, pin);

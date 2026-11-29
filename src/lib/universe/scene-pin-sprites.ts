@@ -1,29 +1,29 @@
 /**
- * Canvas-backed sprite builders shared by the /explore pin scenes: the radial glow texture,
+ * Sprite texture builders shared by the /explore pin scenes: the radial glow texture,
  * the 12 px label sprite and the 44 px ring (UXD-020). The sizing, placement and ring-state
  * rules are in scene-pins.ts (pure, tested).
  *
  * WebGL / DOM builder — coverage-excluded (see vite.config.ts).
  */
 import * as THREE from 'three';
-import { RING_PX, RING_SPRITE_PX, RING_STROKE_PX, ringOpacity, ringTint } from './scene-pins';
+import {
+  RING_PX,
+  RING_SPRITE_PX,
+  RING_STROKE_PX,
+  radialGlowPixels,
+  ringOpacity,
+  ringTint,
+} from './scene-pins';
 
-export function radialTexture(stops: Array<[number, string]>, size = 128): THREE.CanvasTexture {
-  const cvs = document.createElement('canvas');
-  cvs.width = cvs.height = size;
-  const ctx = cvs.getContext('2d')!;
-  const c = size / 2;
-  const g = ctx.createRadialGradient(c, c, 0, c, c, c);
-  for (const [o, col] of stops) g.addColorStop(o, col);
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.arc(c, c, c, 0, Math.PI * 2);
-  ctx.fill();
-  const t = new THREE.CanvasTexture(cvs);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.needsUpdate = true;
+export function radialTexture(stops: Array<[number, string]>, size = 128): THREE.DataTexture {
+  const px = radialGlowPixels(stops, size);
+  const half = new Uint16Array(px.length);
+  for (let i = 0; i < px.length; i++) half[i] = THREE.DataUtils.toHalfFloat(px[i]);
+  const t = new THREE.DataTexture(half, size, size, THREE.RGBAFormat, THREE.HalfFloatType);
+  t.colorSpace = THREE.LinearSRGBColorSpace;
   t.minFilter = THREE.LinearFilter;
   t.magFilter = THREE.LinearFilter;
+  t.needsUpdate = true;
   return t;
 }
 

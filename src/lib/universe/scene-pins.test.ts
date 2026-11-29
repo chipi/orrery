@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import {
+  radialGlowPixels,
   ANCHOR_RING_IDLE_OPACITY,
   applyRing,
   LABEL_SPRITE_PX,
@@ -439,5 +440,50 @@ describe('labelRect and snapshotPins: remaining branches', () => {
     expect(l.y).toBeCloseTo(l.cy - l.h / 2, 9);
     expect(snap.rings[0].visible).toBe(false);
     expect(snap.rings[0].opacity).toBeCloseTo(0.4, 9);
+  });
+});
+
+describe('radialGlowPixels', () => {
+  const at = (px: Float32Array, size: number, x: number, y: number) =>
+    Array.from(px.slice((y * size + x) * 4, (y * size + x) * 4 + 4));
+
+  it('runs from the centre stop to clear at the rim, linear colour, straight alpha', () => {
+    const size = 64;
+    const px = radialGlowPixels(
+      [
+        [0, 'rgba(255,128,0,0.8)'],
+        [1, 'rgba(255,128,0,0)'],
+      ],
+      size,
+    );
+    const [r, g, b, a] = at(px, size, 32, 32);
+    expect(r).toBeCloseTo(1, 6);
+    expect(g).toBeCloseTo(0.2158, 3);
+    expect(b).toBe(0);
+    expect(a).toBeGreaterThan(0.78);
+    expect(at(px, size, 0, 0)).toEqual([0, 0, 0, 0]);
+    expect(at(px, size, 32, 0)[3]).toBeLessThan(0.02);
+  });
+
+  it('keeps a faint aura smooth: alpha falls monotonically with no 8-bit steps', () => {
+    const size = 128;
+    const px = radialGlowPixels(
+      [
+        [0, 'rgba(80,110,190,0.05)'],
+        [0.6, 'rgba(70,100,180,0.02)'],
+        [1, 'rgba(60,90,170,0)'],
+      ],
+      size,
+    );
+    const row = Array.from({ length: 63 }, (_, i) => at(px, size, 64 + i, 64)[3]);
+    for (let i = 1; i < row.length; i++) expect(row[i]).toBeLessThanOrEqual(row[i - 1]);
+    expect(new Set(row.map((v) => v.toFixed(5))).size).toBeGreaterThan(50);
+  });
+
+  it('holds the last stop out to the rim and rejects a non-rgba stop', () => {
+    const px = radialGlowPixels([[0.5, 'rgb(255,255,255)']], 8);
+    expect(at(px, 8, 4, 4)).toEqual([1, 1, 1, 1]);
+    expect(at(px, 8, 7, 4)[3]).toBe(1);
+    expect(() => radialGlowPixels([[0, '#fff']], 4)).toThrow(/rgba/);
   });
 });

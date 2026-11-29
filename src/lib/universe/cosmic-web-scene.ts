@@ -66,7 +66,11 @@ export function createCosmicWebScene(data: CosmicWebData): CosmicWebScene {
   };
 
   const R = COSMIC_WEB_SCENE_RADIUS;
-  const scale = R / (data.extent_mpc || 320);
+  // The xyz layout is hand-drawn topology, not Mpc (cosmic-web.json _note): fit it to 0.4 of the
+  // scene radius, which still fits a portrait phone. Scaled by extent_mpc it spanned a twentieth
+  // of the view, one knot of glows.
+  const layoutR = Math.max(1, ...data.members.map((m) => Math.hypot(m.x, m.y, m.z)));
+  const scale = (R * 0.4) / layoutR;
   const toScene = (m: CosmicWebMember) => new THREE.Vector3(m.x * scale, m.y * scale, m.z * scale);
 
   // Faint web aura.
@@ -178,7 +182,10 @@ export function createCosmicWebScene(data: CosmicWebData): CosmicWebScene {
     const slot = newLabelSlot(label, aspect, isAnchor ? 0 : m.headliner ? 1 : 10);
     slots.push(slot);
 
-    const baseScale = Math.max(0.05, Math.min(0.26, Math.sqrt(m.diam_mly) * 0.011));
+    // Screen-constant glow, a share of the view. Capped low: the members sit a few degrees apart,
+    // and at the old cap (a fifth of the view) their glows summed into one white mass. The 0.05
+    // floor keeps every glow a 44 px tap target.
+    const baseScale = Math.max(0.05, Math.min(0.11, Math.sqrt(m.diam_mly) * 0.006));
     const pin: Pin = {
       id: m.id,
       glow,

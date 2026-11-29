@@ -1,0 +1,207 @@
+/**
+ * ADR-101: every mission its own film. The facts a /fly director may use to make a mission look
+ * like itself: the film look of its era, the eyes it really had (a crew, the cameras it carried),
+ * at most one signature moment it is remembered for, and its tone. Era and crew come from the
+ * catalogue; eyes beyond the crew, signatures and losses are curated below, each with its source.
+ * A shot plays only where its facts hold (`signatureFactsHold`, checked for every mission by
+ * mission-direction.test.ts).
+ */
+
+/** The film look of a flight's time: 16 mm film, video, or today's clean long-lens coverage. */
+export type Era = 'film16' | 'video' | 'digital';
+
+/** A view a director may use because it was really there. */
+export type Eye =
+  | 'crew' // a human on board: eye-height views, windows
+  | 'descent_cam' // a camera looking down during the landing
+  | 'leg_cam' // a camera on or beside a landing leg
+  | 'deck_cam' // a camera on the lander's deck looking out
+  | 'arm_cam' // a camera on a robotic arm (rover selfies)
+  | 'tracking_cam'; // long-lens ground or ship cameras following the vehicle
+
+/** The W8 shots a mission may own as its signature moment. */
+export type Signature =
+  | 'shadow' // shot 4: the lander known by its shadow, Earth above
+  | 'skycrane_over' // shot 12: the sky crane from above
+  | 'tower_catch' // shot 1: the booster caught by the tower, full frame
+  | 'twin_landing' // shot 2: two side boosters landing together
+  | 'rover_still' // shot 15: LM, flag and rover, a surface still
+  | 'rover_selfie' // shot 11: the rover from its own arm
+  | 'leg_cam' // shot 5: the last metres seen down a leg
+  | 'tower_up' // shot 14: up the umbilical tower before liftoff
+  | 'csm_window'; // shot 9: the LM seen from the command module
+
+export type Tone = 'triumph' | 'routine' | 'loss';
+
+export interface CatalogueEntry {
+  id: string;
+  year: number;
+  crewed: boolean;
+}
+
+interface Curated {
+  eyes?: Eye[];
+  signature?: Signature;
+  tone?: Tone;
+  /** Where the curated facts come from. */
+  source: string;
+}
+
+export interface MissionDirection {
+  id: string;
+  era: Era;
+  eyes: Eye[];
+  signature: Signature | null;
+  tone: Tone;
+  /** Sources of the curated fields; empty when everything is derived. */
+  sources: string[];
+}
+
+/**
+ * The era rule: 16 mm film to 1985 (Vostok, Gemini, Apollo, Luna and Viking were filmed on it),
+ * video to 2009, then today's digital coverage.
+ */
+export function eraOf(year: number): Era {
+  if (year <= 1985) return 'film16';
+  if (year <= 2009) return 'video';
+  return 'digital';
+}
+
+export const CURATED: Readonly<Record<string, Curated>> = {
+  'blue-ghost-m1': {
+    eyes: ['deck_cam'],
+    signature: 'shadow',
+    tone: 'triumph',
+    source:
+      'NASA, "Blue Ghost Lands on Moon" (2 Mar 2025): the lander’s shadow on Mare Crisium, Earth above, from its deck cameras',
+  },
+  perseverance: {
+    eyes: ['descent_cam', 'arm_cam'],
+    signature: 'skycrane_over',
+    tone: 'triumph',
+    source:
+      'NASA/JPL, Mars 2020 EDL camera footage (22 Feb 2021): the descent stage’s down-look camera on the rover below its bridles; WATSON selfies',
+  },
+  curiosity: {
+    eyes: ['descent_cam', 'arm_cam'],
+    signature: 'rover_selfie',
+    source:
+      'NASA/JPL: MARDI descent imager (2012); MAHLI arm-camera selfies, e.g. "Curiosity’s Dusty Selfie" (2018)',
+  },
+  'im-1': {
+    eyes: ['leg_cam'],
+    signature: 'leg_cam',
+    source:
+      'Intuitive Machines, IM-1 images released 28 Feb 2024: an onboard camera looking down a landing leg at the regolith in the last metres',
+  },
+  'starship-flight-5': {
+    eyes: ['tracking_cam'],
+    signature: 'tower_catch',
+    tone: 'triumph',
+    source:
+      'SpaceX, Starship Flight 5 (13 Oct 2024): Super Heavy booster caught by the launch tower arms',
+  },
+  'falcon-heavy-demo': {
+    eyes: ['tracking_cam'],
+    signature: 'twin_landing',
+    tone: 'triumph',
+    source:
+      'SpaceX, Falcon Heavy demo (6 Feb 2018): both side boosters landed together at LZ-1 and LZ-2',
+  },
+  apollo11: {
+    signature: 'tower_up',
+    tone: 'triumph',
+    source:
+      'NASA, Apollo 11 launch film (16 Jul 1969): the tower-mounted cameras up the umbilical tower and swing arms',
+  },
+  apollo15: {
+    signature: 'rover_still',
+    source:
+      'NASA, AS15-88-11863: Irwin, the LM Falcon and the first Lunar Roving Vehicle below Hadley Delta',
+  },
+  apollo17: {
+    signature: 'csm_window',
+    source:
+      'NASA, Apollo 17 rendezvous photos (14 Dec 1972): the LM ascent stage over the Moon, seen from the CSM',
+  },
+  beresheet: {
+    tone: 'loss',
+    source:
+      'SpaceIL, 11 Apr 2019: engine failure in the final descent; crashed in Mare Serenitatis',
+  },
+  'hakuto-r-m1': {
+    tone: 'loss',
+    source: 'ispace, 26 Apr 2023: altitude estimate error; ran out of propellant and crashed',
+  },
+  'ispace-m2': {
+    tone: 'loss',
+    source:
+      'ispace, 6 Jun 2025: Resilience’s laser rangefinder failed; hard landing in Mare Frigoris',
+  },
+  schiaparelli: {
+    tone: 'loss',
+    source: 'ESA, ExoMars 2016 (19 Oct 2016): early parachute release; struck the surface',
+  },
+  chandrayaan2: {
+    tone: 'loss',
+    source: 'ISRO, Chandrayaan-2 (6 Sep 2019): the Vikram lander’s hard landing',
+  },
+  'apollo-1': {
+    tone: 'loss',
+    source: 'NASA, Apollo 1 (27 Jan 1967): cabin fire in a pad test; the crew died',
+  },
+};
+
+export function missionDirection(entry: CatalogueEntry): MissionDirection {
+  const c = CURATED[entry.id];
+  const eyes = new Set<Eye>(entry.crewed ? ['crew'] : []);
+  for (const e of c?.eyes ?? []) eyes.add(e);
+  return {
+    id: entry.id,
+    era: eraOf(entry.year),
+    eyes: [...eyes],
+    signature: c?.signature ?? null,
+    tone: c?.tone ?? 'routine',
+    sources: c ? [c.source] : [],
+  };
+}
+
+/** The facts each signature needs, as read from the data the scenes already load. */
+export interface SignatureFacts {
+  /** The descent archetype, when the mission lands (descent-profiles/<id>.json). */
+  descentArchetype?: string;
+  descentBody?: string;
+  /** Booster recoveries from the launch profile (site and outcome per part). */
+  recoveries?: { part: string; site: string; outcome: string }[];
+  /** The launch profile's vehicle file, e.g. "saturn-v". */
+  launchVehicle?: string;
+  /** The mission has a way-home (return) profile. */
+  hasReturnProfile?: boolean;
+}
+
+/** Whether a mission's signature can be shown truthfully. The sun-height test of the shadow shot
+ * joins this once the descent scene has the real sun (W8 groundwork G3). */
+export function signatureFactsHold(d: MissionDirection, f: SignatureFacts): boolean {
+  switch (d.signature) {
+    case null:
+      return true;
+    case 'shadow':
+      return f.descentBody === 'moon' && f.descentArchetype === 'LUNAR_POWERED';
+    case 'skycrane_over':
+      return f.descentArchetype === 'MARS_SKYCRANE' && d.eyes.includes('descent_cam');
+    case 'rover_selfie':
+      return f.descentBody === 'mars' && d.eyes.includes('arm_cam');
+    case 'leg_cam':
+      return f.descentBody != null && d.eyes.includes('leg_cam');
+    case 'tower_catch':
+      return (f.recoveries ?? []).some((r) => r.site === 'tower' && r.outcome === 'caught');
+    case 'twin_landing':
+      return (f.recoveries ?? []).some((r) => r.part === 'strapOns' && r.outcome === 'landed');
+    case 'tower_up':
+      return f.launchVehicle === 'saturn-v';
+    case 'rover_still':
+      return f.descentBody === 'moon' && d.eyes.includes('crew');
+    case 'csm_window':
+      return f.hasReturnProfile === true && d.eyes.includes('crew');
+  }
+}

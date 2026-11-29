@@ -1854,7 +1854,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   // null to fly back to the heliocentric default. Ease-out cubic
   // over 600 ms; cancelled by any subsequent fly-to call. Read by
   // the animate loop below (`if (flyActive) ...`).
-  const FLY_DURATION_MS = 600;
+  const FLY_DURATION_MS = 900;
   let flyActive = false;
   const IDLE_DRIFT_DELAY_MS = 8000;
   const IDLE_DRIFT_RAD_PER_S = 0.006;
@@ -4422,7 +4422,9 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
       if (flyActive) {
         if (focusFollow) focusFollow(flyToOrigin);
         const t = Math.min(1, (now - flyStart) / FLY_DURATION_MS);
-        const e = 1 - Math.pow(1 - t, 3); // ease-out cubic
+        // Ease in and out: a move that starts at full speed reads as a cut, one that gathers
+        // speed reads as a camera with weight (shot language P6).
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         focusOrigin.lerpVectors(flyFromOrigin, flyToOrigin, e);
         camR = flyFromR + (flyToR - flyFromR) * e;
         camP = flyFromP + (flyToP - flyFromP) * e;

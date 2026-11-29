@@ -809,6 +809,7 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
     // soft halo on the silhouette rather than a colored sphere
     // covering the planet. Hidden by default; same reveal gating as
     // the satellite layer flips it on at close zoom.
+    addLitRim(mat, p.halo?.color ?? p.color3);
     let haloMesh: THREE.Mesh | null = null;
     let haloMaterial: THREE.MeshBasicMaterial | null = null;
     if (p.halo) {
@@ -1374,5 +1375,26 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
     tmpWorldPos,
     updatePlanetLods,
     updateSatellites,
+  };
+}
+
+/**
+ * A thin rim of light on a planet's sunlit limb (shot language T6): grazing-angle pixels brighten
+ * in the planet's own tint, weighted by the direct sunlight the pixel receives, so the night limb
+ * stays dark (P2, one source) and the planet reads as a sphere against the sky.
+ */
+function addLitRim(mat: THREE.MeshStandardMaterial, tint: THREE.ColorRepresentation): void {
+  const uRimColor = { value: new THREE.Color(tint).lerp(new THREE.Color(0xffffff), 0.45) };
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uRimColor = uRimColor;
+    shader.fragmentShader = shader.fragmentShader
+      .replace('void main() {', 'uniform vec3 uRimColor;\nvoid main() {')
+      .replace(
+        '#include <lights_fragment_end>',
+        `#include <lights_fragment_end>
+        float rimGrazing = pow(1.0 - saturate(dot(geometryNormal, geometryViewDir)), 3.0);
+        float rimLit = saturate(dot(reflectedLight.directDiffuse, vec3(4.0)));
+        totalEmissiveRadiance += uRimColor * rimGrazing * rimLit * 0.4;`,
+      );
   };
 }

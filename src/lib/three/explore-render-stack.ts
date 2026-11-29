@@ -11,6 +11,7 @@ import {
   type QualityConfig,
 } from '$lib/quality/quality-tier';
 import { createAaComposer } from '$lib/three/aa-composer';
+import { radialTexture } from '$lib/universe/scene-pin-sprites';
 import { createSceneRenderer, WebGLUnavailableError } from '$lib/three/scene-renderer';
 import { createLayeredStarField, createStarField } from '$lib/three/star-field';
 
@@ -208,6 +209,7 @@ export function createExploreRenderStack(
     );
   }
   function updateSunLod(distanceToSun: number): void {
+    sunStreak.scale.set(distanceToSun * 0.62, distanceToSun * 0.011, 1);
     const ratio = distanceToSun / SUN_RADIUS;
     if (ratio <= PLANET_LOD_IN_RATIO) {
       ensureSun4kLoaded();
@@ -225,6 +227,23 @@ export function createExploreRenderStack(
   // The corona glow: one camera-facing sprite with a smooth radial falloff. Four nested additive
   // shells drew it before, and their edges read as hard orange rings around the Sun.
   scene.add(createSunGlow(SUN_RADIUS * 4.4));
+  // One faint horizontal streak through the Sun, the anamorphic lens cue (shot language T10: a
+  // single subtle streak, never a flare show). A stretched radial glow; sized per frame to a
+  // constant share of the view, so it neither vanishes far out nor floods the screen up close.
+  const sunStreak = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: radialTexture([
+        [0, 'rgba(255, 226, 180, 0.34)'],
+        [0.25, 'rgba(255, 206, 150, 0.12)'],
+        [0.6, 'rgba(255, 190, 130, 0.03)'],
+        [1, 'rgba(255, 180, 120, 0)'],
+      ]),
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  scene.add(sunStreak);
 
   // Layered cinematic star field — dim background + bright sparkle +
   // Milky Way band, counts gated by quality tier so low-end devices

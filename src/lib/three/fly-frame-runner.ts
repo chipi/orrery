@@ -373,7 +373,6 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     FLYBY_PEAK_DAYS,
     SCALE_CISLUNAR,
   } = refs;
-  let lastTime = performance.now();
   // Wall-clock seconds accumulator that drives decorative moon orbits.
   // Advances at real dt (NOT dt × simSpeed) and only while the sim is
   // actually playing — see the gated increment in onFrame. Decoupling
@@ -1011,15 +1010,16 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       bridge.phaseMarkerScreens = [];
     }
   }
-  function frame() {
+  /** `dt` is the animate loop's, from the frame's own vsync timestamp: timing with
+   *  performance.now() read here wobbled by however long the work before this callback took,
+   *  so every clock advanced in uneven steps (±20 % frame to frame) and flights stuttered. */
+  function frame({ dt }: { dt: number }) {
     const now = performance.now();
     // Feed the runtime adaptive frame monitor — fires onStruggle if
     // the rolling-window average frame time stays over budget. The
     // monitor itself is non-blocking and drops backgrounded-tab dt
     // samples (>500 ms) so a tab-switch doesn't trip the toast.
     frameMonitor.tick();
-    const dt = Math.min((now - lastTime) / 1000, 0.05);
-    lastTime = now;
     // Polish-wave-3 cinematic-beat dispatch — single pure call into
     // $lib/fly-cinematic-frame.runCinematicFrame. Handles cruise-hold
     // arming (W3.7), cut overlay (W3.6), peak-hold arm + afterglow

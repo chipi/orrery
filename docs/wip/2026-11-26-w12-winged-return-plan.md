@@ -108,7 +108,24 @@ mission record and no Energia launch profile, so it cannot launch on /fly.
   the 20 km key point at M1.9, 32.7 km out; 17.7 deg outer glide path; touchdown 09:24:42 MSK about
   200 m short of the 1,000 m diamond; three chutes 9.2 s after the main gear, 2 s before the nose
   gear; stop 42 s and ~1,620-1,635 m after touchdown). Overcast scene, right-hand turn onto final.
-- Not done / not covered: no launch-site card for Site 110 (the mission's fleet refs are the
+- Not done / not covered (superseded by the next section): no launch-site card for Site 110 (the mission's fleet refs are the
   launcher and the spacecraft only); Shuttle profiles with a drag chute (STS-49 on) do not draw
   theirs yet (only `chuteAfterMainS` draws one: the Shuttle chute timings are not sourced in the
   profiles); the chute size and colour, the strip and diamond sizes, the cloud greys are estimates.
+
+## Status (2026-11-29, later): the Shuttle chute, measured values, Site 110
+
+- Operator 2026-11-29 ("non-negotiable"): Shuttle chutes from STS-49 on; a Site 110 card; the chute,
+  runway marks and cloud colours sourced, not estimated.
+- Shuttle chute (STS-71, STS-93): NASA's 40 ft ribbon canopy placed from photo STS071-S-070; deploy
+  and jettison times from the mission reports' event tables (`chuteJettisonAfterMainS`). Commit
+  `5a9e03d49d7`.
+- Buran's chutes measured on the 1K1 landing film (pale, cruciform, about 4 m; ±25 %); Yubileyniy's
+  touchdown strips and threshold stripes measured on Esri World Imagery; sky and concrete colours
+  sampled from buran.ru's landing-day photo (its date inferred from its place in flight.htm).
+- Still estimated: the diamond's size, the centre-line dashes, the threshold stripes' count and
+  width, the fog distances.
+- Site 110: fleet `baikonur-110` (launch-site card, 14 locales, gallery, Tier-2 tiles, sidecar);
+  buran-1k1 names it in `fleet_refs`; the five launches carry it (pad mapping), with the launcher
+  (N1 / Energia, rocket mapping) and Buran 1K1's mission ref (curation); Polyus 1987 now carries
+  Energia too. Pad model: generic (`pad-family.ts` null; no model of its towers).

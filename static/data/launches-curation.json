@@ -261,6 +261,13 @@
       "reason": "Viking 2 (orbiter and lander)",
       "added_by": "operator decision 2026-11-18 (F9 / L56: curation field)",
       "added_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "launch_id": "1988-11-15-energiya-buran-buran-ok-1k-no-711-1k1",
+      "orrery_mission_ref": "buran-1k1",
+      "reason": "Buran 1K1, the only Buran flight; GCAT names the launch after the orbiter's serial (OK-1K No. 711)",
+      "added_by": "W12 Buran 1K1 (Site 110 card, 2026-11-29)",
+      "added_at": "2026-11-29T00:00:00Z"
     }
   ],
   "first_flight_configs": [

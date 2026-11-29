@@ -1,0 +1,36 @@
+{
+  "id": "baikonur-110",
+  "name": "Baikonur Site 110",
+  "category": "launch-site",
+  "agency": "Roscosmos",
+  "country": "Kazakhstan",
+  "manufacturer": "Soviet space programme (N1 complex, rebuilt for Energia-Buran)",
+  "first_flight": "1969-02-21",
+  "status": "RETIRED",
+  "era": "1969-1981",
+  "epoch": "lunar-era",
+  "lat": 45.9647,
+  "lon": 63.3049,
+  "best_known_for": "The N1 Moon rocket's pads, rebuilt for Energia: the only flight of Buran, 15 November 1988",
+  "credit": "Facts from the English Wikipedia article on Baikonur Cosmodrome Site 110, RussianSpaceWeb's pages on the Energia-Buran pads at Site 110, the N1 and the N1 5L launch of 3 July 1969 (about 200 m up, back on the pad at about 23 s), and Encyclopedia Astronautica's Baikonur LC110L and LC110R pages. Coordinates are the site position on English Wikipedia (45.9647, 63.3049). Site 110 has two pads 500 m apart, 110/38 (right, east) and 110/37 (left, west).",
+  "links": [
+    {
+      "l": "Energia-Buran launch pads at Site 110 — RussianSpaceWeb",
+      "u": "https://www.russianspaceweb.com/baikonur_energia_110.html",
+      "t": "intro"
+    },
+    {
+      "l": "Baikonur Cosmodrome Site 110 — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_110",
+      "t": "core"
+    },
+    {
+      "l": "N1 Moon rocket — RussianSpaceWeb",
+      "u": "https://www.russianspaceweb.com/n1.html",
+      "t": "deep"
+    }
+  ],
+  "linked_missions": [
+    "buran-1k1"
+  ]
+}

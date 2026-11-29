@@ -196,7 +196,7 @@ describe('the Worlds INDEX sites on the real manifest (T2)', () => {
   it('every launch pad is a fleet launch-site entry with a thumb', () => {
     const dir = 'static/data/fleet/launch-site';
     const pads = readdirSync(dir).map((f) => f.replace(/\.json$/, ''));
-    expect(pads.length).toBe(42);
+    expect(pads.length).toBe(43);
     for (const id of pads) expect(thumbOf('fleet', id), id).not.toBeNull();
   });
 });
@@ -248,7 +248,7 @@ describe('the station, belt, fleet, program and museum lists on the real manifes
           expect(existsSync(join('static', path as string)), `${e.id} -> ${mid}`).toBe(true);
         }
       }
-    expect(rows).toBe(432); // +2: energia and buran link buran-1k1 (2026-11-29)
+    expect(rows).toBe(433); // +2: energia and buran link buran-1k1, +1: baikonur-110 links it (2026-11-29)
   });
 
   it('every fleet entry has a thumb (hardware lists link only fleet ids)', () => {

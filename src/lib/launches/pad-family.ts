@@ -101,6 +101,7 @@ export const PAD_SITE_FAMILY: Record<string, EraRule | null> = {
   'sriharikota-slp': always('sriharikota'),
   // Deliberately generic: no pad reference worth a family
   alcantara: null,
+  'baikonur-110': null,
   hammaguir: null,
   'kourou-zlv': null,
   'naro-space-center': null,

@@ -126074,6 +126074,172 @@
       "pageid": 1448046,
       "nasa_id": null,
       "fetched_at": "2026-11-29T08:11:46.689Z"
+    },
+    {
+      "id": "41df387a59046574",
+      "path": "/images/hotspots/earth/baikonur-110/tier2-regional.jpg",
+      "source_type": "derived-mosaic",
+      "title": "EOxCloudless Sentinel-2 cloudless 2025 — regional patch over Baikonur Site 110 (45.9647°, 63.3049°)",
+      "author": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025)",
+      "agency": "ESA",
+      "source_url": "https://cloudless.eox.at/",
+      "image_url": "https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless-2025&styles=&srs=EPSG:4326&bbox=63.098124725362126,45.82097021200144,63.51167527463788,46.10842978799856&width=3200&height=3200&format=image/jpeg",
+      "license_short": "CC-BY-NC-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_rationale": "EOX Sentinel-2 cloudless mosaic, CC BY-NC-SA 4.0 for non-commercial use; Orrery is non-commercial. This crop is a derivative and is shared under the same licence. Underlying data: Copernicus Sentinel-2 (ESA).",
+      "modifications": [
+        "wms-crop-32000m-to-3200px-around-site-coords",
+        "reencoded-jpeg-q88"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": null,
+      "fetched_at": "2026-11-29T09:59:59.218Z",
+      "spacecraft_name": "Sentinel-2",
+      "instrument": "Sentinel-2 MSI"
+    },
+    {
+      "id": "e4ada7696bc99758",
+      "path": "/images/hotspots/earth/baikonur-110/tier2-detail.jpg",
+      "source_type": "derived-mosaic",
+      "title": "EOxCloudless Sentinel-2 cloudless 2025 — detail patch over Baikonur Site 110 (45.9647°, 63.3049°)",
+      "author": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025)",
+      "agency": "ESA",
+      "source_url": "https://cloudless.eox.at/",
+      "image_url": "https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless-2025&styles=&srs=EPSG:4326&bbox=63.288357978028976,45.953201616960115,63.32144202197103,45.976198383039886&width=512&height=512&format=image/jpeg",
+      "license_short": "CC-BY-NC-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_rationale": "EOX Sentinel-2 cloudless mosaic, CC BY-NC-SA 4.0 for non-commercial use; Orrery is non-commercial. This crop is a derivative and is shared under the same licence. Underlying data: Copernicus Sentinel-2 (ESA).",
+      "modifications": [
+        "wms-crop-2560m-to-512px-around-site-coords",
+        "reencoded-jpeg-q88"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": null,
+      "fetched_at": "2026-11-29T09:59:59.633Z",
+      "spacecraft_name": "Sentinel-2",
+      "instrument": "Sentinel-2 MSI"
+    },
+    {
+      "id": "799aeaf9d5804984",
+      "path": "/images/fleet-galleries/baikonur-110/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Baikonur Cosmodrome IMG 2922 Baikonur (37291437951).jpg",
+      "author": "Ninara from Helsinki, Finland",
+      "agency": "Ninara (Flickr)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baikonur_Cosmodrome_IMG_2922_Baikonur_(37291437951).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Baikonur_Cosmodrome_IMG_2922_Baikonur_%2837291437951%29.jpg",
+      "license_short": "CC-BY-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "license_rationale": "Creative Commons Attribution 2.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 69183351,
+      "nasa_id": null,
+      "fetched_at": "2026-11-29T10:07:11.695Z"
+    },
+    {
+      "id": "0adb309e0ad15f18",
+      "path": "/images/fleet-galleries/baikonur-110/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Baikonur Cosmodrome IMG 2922 Baikonur (37291437951).jpg",
+      "author": "Ninara from Helsinki, Finland",
+      "agency": "Ninara (Flickr)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baikonur_Cosmodrome_IMG_2922_Baikonur_(37291437951).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Baikonur_Cosmodrome_IMG_2922_Baikonur_%2837291437951%29.jpg",
+      "license_short": "CC-BY-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "license_rationale": "Creative Commons Attribution 2.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 69183351,
+      "nasa_id": null,
+      "fetched_at": "2026-11-29T10:07:11.695Z"
+    },
+    {
+      "id": "bcdb322d4da60cc7",
+      "path": "/images/fleet-galleries/baikonur-110/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Стартовый комплекс советской ракеты для полета на Луну Н-1 - 53263327737.jpg",
+      "author": "Linar Khalitov",
+      "agency": "Linar Khalitov",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B9_%D1%80%D0%B0%D0%BA%D0%B5%D1%82%D1%8B_%D0%B4%D0%BB%D1%8F_%D0%BF%D0%BE%D0%BB%D0%B5%D1%82%D0%B0_%D0%BD%D0%B0_%D0%9B%D1%83%D0%BD%D1%83_%D0%9D-1_-_53263327737.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/%D0%A1%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B9_%D1%80%D0%B0%D0%BA%D0%B5%D1%82%D1%8B_%D0%B4%D0%BB%D1%8F_%D0%BF%D0%BE%D0%BB%D0%B5%D1%82%D0%B0_%D0%BD%D0%B0_%D0%9B%D1%83%D0%BD%D1%83_%D0%9D-1_-_53263327737.jpg",
+      "license_short": "CC-BY-SA-2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 2.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 145099302,
+      "nasa_id": null,
+      "fetched_at": "2026-11-29T10:07:12.942Z"
+    },
+    {
+      "id": "9c1bb0315e8be851",
+      "path": "/images/fleet-galleries/baikonur-110/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Стартовый комплекс советской ракеты для полета на Луну Н-1 - 53263327737.jpg",
+      "author": "Linar Khalitov",
+      "agency": "Linar Khalitov",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B9_%D1%80%D0%B0%D0%BA%D0%B5%D1%82%D1%8B_%D0%B4%D0%BB%D1%8F_%D0%BF%D0%BE%D0%BB%D0%B5%D1%82%D0%B0_%D0%BD%D0%B0_%D0%9B%D1%83%D0%BD%D1%83_%D0%9D-1_-_53263327737.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/%D0%A1%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B9_%D1%80%D0%B0%D0%BA%D0%B5%D1%82%D1%8B_%D0%B4%D0%BB%D1%8F_%D0%BF%D0%BE%D0%BB%D0%B5%D1%82%D0%B0_%D0%BD%D0%B0_%D0%9B%D1%83%D0%BD%D1%83_%D0%9D-1_-_53263327737.jpg",
+      "license_short": "CC-BY-SA-2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 2.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 145099302,
+      "nasa_id": null,
+      "fetched_at": "2026-11-29T10:07:12.942Z"
+    },
+    {
+      "id": "d08e6b34de755bc2",
+      "path": "/images/fleet-galleries/baikonur-110/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Baikonur Cosmodrome Launch Pad 110 Construction 1966-05-18 KH-7.jpg",
+      "author": "National Reconnaissance Office (NRO)",
+      "agency": "NRO (KH-7)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baikonur_Cosmodrome_Launch_Pad_110_Construction_1966-05-18_KH-7.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Baikonur_Cosmodrome_Launch_Pad_110_Construction_1966-05-18_KH-7.jpg",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.usa.gov/government-works",
+      "license_rationale": "KH-7 reconnaissance satellite photograph by the U.S. National Reconnaissance Office, declassified; a work of the U.S. federal government, not subject to U.S. copyright.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 163068684,
+      "nasa_id": null,
+      "fetched_at": "2026-11-29T10:07:14.168Z"
+    },
+    {
+      "id": "f364ff103b4f6d87",
+      "path": "/images/fleet-galleries/baikonur-110/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Baikonur Cosmodrome Launch Pad 110 Construction 1966-05-18 KH-7.jpg",
+      "author": "National Reconnaissance Office (NRO)",
+      "agency": "NRO (KH-7)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baikonur_Cosmodrome_Launch_Pad_110_Construction_1966-05-18_KH-7.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Baikonur_Cosmodrome_Launch_Pad_110_Construction_1966-05-18_KH-7.jpg",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.usa.gov/government-works",
+      "license_rationale": "KH-7 reconnaissance satellite photograph by the U.S. National Reconnaissance Office, declassified; a work of the U.S. federal government, not subject to U.S. copyright.",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 163068684,
+      "nasa_id": null,
+      "fetched_at": "2026-11-29T10:07:14.168Z"
     }
   ]
 }

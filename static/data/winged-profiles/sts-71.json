@@ -82,7 +82,7 @@
       "u": "https://en.wikipedia.org/wiki/STS-71"
     },
     {
-      "l": "STS-71 Space Shuttle Mission Report (NASA, 1995), event table: drag chute deploy 188:14:54:38.8 and jettison 188:14:55:09.2 GMT, 2.8 s and 33.2 s after the main gear (188:14:54:36); wheels stop 188:14:55:28, 52 s after it. The chute's look and lay from NASA photo STS071-S-070 (the STS-71 deploy) and NASA's 40 ft diameter (src/lib/three/fly-winged-return-scene.ts CHUTES)",
+      "l": "NASA photo STS071-S-070, the STS-71 drag chute deploying: the chute's look and lay (canopy about 16 m up and 22 m behind, solved on the 17.25 m height on gear and the horizon), with NASA's 40 ft main-canopy diameter (src/lib/three/fly-winged-return-scene.ts CHUTES). The runway is taken from the mission report (15), not from this file's description (33). The deploy (2.8 s), jettison (33.2 s) and wheels stop (52 s after the main gear) are the mission report's times above",
       "u": "https://commons.wikimedia.org/wiki/File:STS-71_chute_deploy.jpg"
     }
   ]

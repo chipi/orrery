@@ -22060,5 +22060,23 @@
   ],
   "/images/missions/thumbnails/card/buran-1k1": [
     420
+  ],
+  "/images/fleet-galleries/baikonur-110/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/baikonur-110/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/baikonur-110/03": [
+    320,
+    1280,
+    2025
   ]
 }

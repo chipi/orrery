@@ -3394,6 +3394,29 @@
         "lon_max": 65.9275
       }
     },
+    "baikonur-110": {
+      "hotspot_model": "launchpad-generic",
+      "hotspot_tier_max": 2,
+      "hotspot_tier2_source": "/images/hotspots/earth/baikonur-110/tier2-detail.jpg",
+      "hotspot_tier2_ground_m": 2560,
+      "hotspot_tier2_regional_source": "/images/hotspots/earth/baikonur-110/tier2-regional.jpg",
+      "hotspot_tier2_regional_ground_m": 32000,
+      "location_uncertainty_m": 10,
+      "region_bounds": {
+        "lat_min": 45.9532,
+        "lat_max": 45.9762,
+        "lon_min": 63.28836,
+        "lon_max": 63.32144
+      },
+      "region_kind": "roi_quad",
+      "hotspot_context_source": "/images/hotspots/earth/baikonur-1-5/context.webp",
+      "hotspot_context_bounds": {
+        "lat_min": 44.1214,
+        "lat_max": 47.7186,
+        "lon_min": 60.7565,
+        "lon_max": 65.9275
+      }
+    },
     "vostochny-1s": {
       "hotspot_model": "launchpad-generic",
       "hotspot_tier_max": 2,

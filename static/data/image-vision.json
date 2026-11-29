@@ -32582,6 +32582,45 @@
       "rejected_by": null,
       "scored_at": "2026-11-29T08:11:46.921Z",
       "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/baikonur-110/01.jpg": {
+      "score": 8,
+      "subject": "Both pads of Site 110 in September 2017, abandoned, their service, fuelling and lightning towers standing in the steppe, with the rail tracks of the complex in front.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.6
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-29T10:07:14.356Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/baikonur-110/02.jpg": {
+      "score": 8,
+      "subject": "One of Site 110's pads in September 2023 seen from beside it: its rusting towers, with a fence in front.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-29T10:07:14.393Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/baikonur-110/03.jpg": {
+      "score": 8,
+      "subject": "Site 110 under construction for the N1, photographed by the American KH-7 reconnaissance satellite on 18 May 1966 (mission 4028): the two pads with their three-way flame trenches, top left and bottom centre, joined by roads and rail lines.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-29T10:07:14.558Z",
+      "scoring_cost_usd": 0
     }
   }
 }

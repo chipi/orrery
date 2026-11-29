@@ -480,6 +480,22 @@
         "gik-5"
       ]
     },
+    "baikonur-110": {
+      "pad_name": [
+        "LC110L",
+        "LC110R",
+        "LC110",
+        "Site 110/37",
+        "Site 110/38",
+        "110/37",
+        "110/38"
+      ],
+      "pad_location_includes": [
+        "Baikonur",
+        "niip-5",
+        "gik-5"
+      ]
+    },
     "cape-canaveral-lc-17": {
       "pad_name": [
         "LC17A",

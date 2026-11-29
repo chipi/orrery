@@ -5921,18 +5921,10 @@
   <!-- The way back to the same body on /explore (UXD-028): the first control of the view row. -->
   <!-- On touch only the ‹ shows, as on /explore's own back chip: the full label pushed SKY onto
        a second row on a phone. -->
-  {#snippet backToExplore(testid: string, compact = false)}
-    {#if explorePath && compact}
-      <Chip
-        kind="link"
-        href={localHref(explorePath)}
-        data-testid={testid}
-        aria-label={m.world_back_to_explore()}
-        title={m.world_back_to_explore()}
-      >
-        {#snippet icon()}‹{/snippet}
-      </Chip>
-    {:else if explorePath}
+  <!-- Words on every device, a phone too: no arrow glyph, nothing to mirror in RTL (UXD-028).
+       The touch cluster wraps where the width runs out. -->
+  {#snippet backToExplore(testid: string)}
+    {#if explorePath}
       <Chip kind="link" href={localHref(explorePath)} data-testid={testid}
         >{m.world_back_to_explore()}</Chip
       >
@@ -6049,7 +6041,7 @@
       role="group"
       aria-label={m.ui_view_controls()}
     >
-      {@render backToExplore('surface-back-to-explore-mobile', true)}
+      {@render backToExplore('surface-back-to-explore-mobile')}
       {#if !config.disable2D}
         <ViewToggleButton
           is2d={view === '2d'}

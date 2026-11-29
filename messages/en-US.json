@@ -1862,6 +1862,7 @@
   "privacy_collect_interactions": "Which things you open, click, filter and toggle — a mission, a fleet entry, a marker in the 3D view, a science section, a panel tab.",
   "privacy_collect_outbound": "When you follow a link off the site, and where it went — so we know which sources people actually read.",
   "privacy_collect_pages": "Which pages you visit, in what order, roughly how long you stay on each, and how far down you read the longer articles — plus your browser, operating system, screen size, language, approximate location (country, region and city, derived from your IP), and the referring site or campaign link that brought you here.",
+  "privacy_collect_performance": "How quickly each page loaded and responded on your device: how long until it appeared, how fast it reacted when you tapped or clicked, and whether the layout jumped while it loaded. It measures the site, not you, and shows us which pages are slow.",
   "privacy_collect_search": "What you search for, truncated to the first 40 characters. Enough to see which topics people look for; never a full transcript of what you typed.",
   "privacy_controls_body": "Turning this off stops the usage analytics and the crash reports described above. It does not affect the server logs — those are part of serving the page at all. The choice is remembered in a single cookie on this device, and the page reloads so collection stops immediately rather than at the next visit.",
   "privacy_controls_heading": "Your choice",

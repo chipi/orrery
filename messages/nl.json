@@ -3055,6 +3055,7 @@
   "privacy_collect_interactions": "Wat je opent, klikt, filtert en schakelt — een missie, een vlootitem, een marker in de 3D-weergave, een wetenschapssectie, een paneeltab.",
   "privacy_collect_outbound": "Wanneer je een link van de site volgt en waar deze heen ging — zodat we weten welke bronnen mensen daadwerkelijk lezen.",
   "privacy_collect_pages": "Welke pagina's je bezoekt, in welke volgorde, ongeveer hoe lang je op elke pagina blijft en hoe ver je de langere artikelen leest — plus je browser, besturingssysteem, schermgrootte, taal, geschatte locatie (land, regio en stad, afgeleid van je IP-adres) en de verwijzende site of campagnelink waarmee je hier kwam.",
+  "privacy_collect_performance": "Hoe snel elke pagina op jouw apparaat laadde en reageerde: hoelang het duurde voor ze verscheen, hoe snel ze reageerde toen je tikte of klikte, en of de opmaak verschoof tijdens het laden. Het meet de site, niet jou, en laat ons zien welke pagina's traag zijn.",
   "privacy_collect_search": "Waarnaar je zoekt, afgekapt tot de eerste 40 tekens. Genoeg om te zien naar welke onderwerpen mensen zoeken; nooit een volledig transcript van wat je typte.",
   "privacy_controls_body": "Dit uitschakelen stopt de gebruiksanalyse en de crashrapporten hierboven. Het beïnvloedt niet de serverlogboeken — die maken deel uit van het serveren van de pagina. De keuze wordt onthouden in één cookie op dit apparaat en de pagina herlaadt zodat de verzameling onmiddellijk stopt in plaats van bij het volgende bezoek.",
   "privacy_controls_heading": "Jouw keuze",

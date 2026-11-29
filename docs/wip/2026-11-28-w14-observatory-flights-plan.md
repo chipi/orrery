@@ -62,8 +62,9 @@ Build:
   December" (planned: not flown on 2026-11-28). The second correction burn has no published date
   and is not drawn. Only SpaceX-credited photos exist of the pad and the booster landings: not used.
 - The view is the coast act's lazy `fly-l2-transfer-scene.ts`; pacing in log time; the Moon by date.
-- Open: the master scrubber's coast band stays linear in days, so the first days take a sliver of
-  the bar while playback gives them seconds. ~~The ascent models the side boosters' cutoff at 183 s
+- ~~Open: the master scrubber's coast band stays linear in days, so the first days take a sliver of
+  the bar while playback gives them seconds.~~ Done 2026-11-29 (`157d10fbcf0`): every L2 cruise's
+  band is even in the same log time as its playback. ~~The ascent models the side boosters' cutoff at 183 s
   (Europa Clipper's, expended), not Roman's ~144 s with boostback.~~ Done 2026-11-29 (`65b2ec711b5`):
   landed side boosters keep an 84 t return reserve and cut off at the published time (Roman 144 s,
   Psyche 145 s, OTV-7 Psyche's); the core throttle is fitted to Psyche's MECO.

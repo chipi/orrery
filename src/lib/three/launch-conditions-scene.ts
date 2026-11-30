@@ -22,7 +22,7 @@ import {
   trenchFlame,
   type PadSmokeSite,
 } from './pad-smoke';
-import { plumeCone } from './engine-plume';
+import type { RocketFlame } from './rocket-flame';
 import { puffTexture } from './smoke-texture';
 import { smokeClusterM } from './launch-pads';
 import { SeparationBurst } from './separation-burst';
@@ -689,26 +689,34 @@ export function attachLaunchConditions(
   // down the trench and it blows out of both ends, the bright tongues under the cloud in liftoff
   // footage (the engines' own jets are clipped at the ground, ascent-scene.ts). Sized to the
   // trench: about as long as half of it (ESTIMATE, to footage).
+  // The same glowing-gas jet as every engine flame (rocket-flame.ts), opening wide as it leaves
+  // the mouth: drawn as stacked cones it read as solid geometry (operator 2026-11-30, "perfect
+  // cones"). Kerosene-orange: the trench fire is the first stage's, and the big pads' first
+  // stages burn kerosene or solids, both orange.
+  // Loaded on demand: the jet shader already ships with the lazy descent and return scenes, and
+  // imported here it pushed /fly's first load over its budget (check-route-budget, 347 > 345 KB).
+  // Until it arrives (the countdown, well before ignition) there is no trench fire to draw.
   const tongueLen = 0.9 * site.trenchHalfM * perM;
-  const tongues = [1, -1].map((dir) => {
-    const g = new THREE.Group();
-    const layers = [
-      plumeCone(tongueLen * 0.28, tongueLen, 0xff8a3c, 0.55, THREE.AdditiveBlending, true),
-      plumeCone(tongueLen * 0.12, tongueLen * 0.55, 0xffd27a, 0.8, THREE.AdditiveBlending, true),
-    ];
-    for (const m of layers) {
-      m.position.y = -(m.geometry as THREE.ConeGeometry).parameters.height / 2;
-      m.renderOrder = OVER_GROUND;
-      g.add(m);
-      disposables.push(m.geometry, m.material as THREE.Material);
+  const endOn = new THREE.Vector3();
+  const tongues: { g: THREE.Group; flame: RocketFlame }[] = [];
+  let gone = false;
+  void import('./rocket-flame').then(({ createRocketFlame }) => {
+    if (gone) return;
+    for (const dir of [1, -1]) {
+      const flame = createRocketFlame([[0, 0]], tongueLen * 0.14, tongueLen, 'kerosene', 4.5);
+      const g = flame.group;
+      g.traverse((o) => {
+        o.renderOrder = OVER_GROUND;
+      });
+      // the jet fires down its -y; turned to blow out along the trench, away from the pad
+      g.rotation.x = -dir * (Math.PI / 2);
+      g.position.set(0, 3 * perM, dir * site.trenchHalfM * perM);
+      g.visible = false;
+      scene.add(g);
+      owned.push(g);
+      disposables.push(flame);
+      tongues.push({ g, flame });
     }
-    // the cone fires down its -y; turned to blow out along the trench, away from the pad
-    g.rotation.x = -dir * (Math.PI / 2);
-    g.position.set(0, 3 * perM, dir * site.trenchHalfM * perM);
-    g.visible = false;
-    scene.add(g);
-    owned.push(g);
-    return { g, base: layers.map((m) => (m.material as THREE.MeshBasicMaterial).opacity) };
   });
   for (let i = 0; i < N; i++) {
     const sp = new THREE.Sprite(
@@ -792,14 +800,16 @@ export function attachLaunchConditions(
       (fireCore.material as THREE.SpriteMaterial).opacity = Math.min(1, 1.1 * fire);
       engines.set(s.downrangeKm, s.altKm, 0);
       const blow = lit * trenchFlame(site, altM(t));
-      for (const { g, base } of tongues) {
-        g.visible = blow > 0.02;
+      for (const { g, flame } of tongues) {
+        // Looking down the trench into a mouth, the jet's view-dependent alpha leaves only its rim,
+        // a bright ring at the pad (W8 shot 6 captures); faded out as its axis turns to the lens.
+        endOn.copy(g.position).sub(camera.position).normalize();
+        const facing = Math.abs(endOn.z);
+        const g2 = blow * (1 - smoothstep01((facing - 0.6) / 0.3));
+        flame.update(t, g2 > 0.02 ? g2 : 0);
         if (!g.visible) continue;
         const flick = 1 + 0.08 * Math.sin(t * 23 + g.position.z);
         g.scale.set(0.6 + 0.4 * blow, (0.4 + 0.6 * blow) * flick, 0.6 + 0.4 * blow);
-        g.children.forEach((m, j) => {
-          ((m as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = base[j] * blow;
-        });
       }
       pool.visible = glowSprite.visible;
       poolMat.opacity = (0.9 + 0.6 * fire) * lit * nearPad * boost;
@@ -835,6 +845,7 @@ export function attachLaunchConditions(
       flameB.position.set(s.downrangeKm, s.altKm + vehLen * 0.7, -vehLen * 1.15);
     },
     dispose() {
+      gone = true;
       for (const o of owned) scene.remove(o);
       for (const d of disposables) d.dispose();
     },

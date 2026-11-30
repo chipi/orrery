@@ -477,7 +477,11 @@ const POOL: ShotDef[] = [
   },
 ];
 
-/** Per-vehicle signature weights (the brief's per-vehicle override map). */
+/** Per-vehicle signature weights (the brief's per-vehicle override map). W8 shot 6: the four
+ *  biggest stacks (Saturn V, Shuttle, SLS, Falcon Heavy) draw the pad-level opening about as
+ *  often as all the others together, the cloud rolling across the pad at the lens; weighted, not
+ *  forced, so the ADR-101 variety table and the Saturn V's straight-down opening keep their
+ *  missions. */
 const SIGNATURE: Record<
   string,
   { opening?: Partial<Record<OpeningId, number>>; pool?: Record<string, number> }
@@ -487,13 +491,14 @@ const SIGNATURE: Record<
     pool: { lowangle_hero: 1.5, threeq_high: 1.5 },
   },
   'sls-block-1': {
-    opening: { overhead_drop: 2.5 },
+    opening: { overhead_drop: 2.5, pad_wide: 3 },
     pool: { lookdown_chase: 2.5, overhead_drop: 2.5, threeq_high: 1.5, lookdown_high: 1.4 },
   },
   'falcon-9': { pool: { lowangle_hero: 2, wide_trail: 1.8, push_in: 1.3 } },
   // W8 shot 13: the Saturn V seen from straight above, climbing at the lens (about half of the
   // Apollo launches draw it; the others keep their openings, ADR-101 variety).
-  'saturn-v': { opening: { straight_down: 3 } },
+  'saturn-v': { opening: { straight_down: 3, pad_wide: 3 } },
+  'falcon-heavy': { opening: { pad_wide: 3 } },
   'atlas-v': { pool: { wide_trail: 1.5, threeq_low: 1.5 } },
 };
 

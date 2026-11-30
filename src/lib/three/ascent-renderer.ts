@@ -28,6 +28,9 @@ export interface AscentRenderer {
   /** Render one composed frame, then an inset view over it when given (the booster-landing
    *  inset, 0.9.11 F2): its scene drawn straight into `rect` (CSS px from the canvas's top-left). */
   render: (inset?: InsetView | null) => void;
+  /** Ready a scene before it is first drawn: its environment and its shaders, so the frame it
+   *  cuts to (a seek straight into a booster return) does not stall building them. */
+  prepare: (scene: THREE.Scene, camera: THREE.Camera) => void;
   /** Tear down the GL context + passes (call from onDestroy). */
   dispose: () => void;
 }
@@ -120,6 +123,10 @@ export function createAscentRenderer(
       renderer.render(inset.scene, inset.camera);
       renderer.setScissorTest(false);
       renderer.setViewport(0, 0, container.clientWidth, container.clientHeight);
+    },
+    prepare: (s, cam) => {
+      if (!s.environment) s.environment = heroEnvironment(renderer);
+      renderer.compile(s, cam);
     },
     dispose: () => {
       composer.dispose();

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import {
-  CATCH_BURN_ALT_M,
+  CATCH_BURN_SPEED,
+  THIRTEEN_S,
+  catchBurnAltM,
   catchWindow,
   towerCatchCamera,
   towerCatchPose,
@@ -43,11 +45,25 @@ describe('the tower catch, full frame (W8 shot 1)', () => {
   });
 
   it('comes down from the burn height to rest in the arms, diverting in from offshore', () => {
-    expect(towerCatchPose(388, l).altM).toBeCloseTo(CATCH_BURN_ALT_M, 0);
+    // the sourced "~1 km" at the burn, from the sourced ~1200 km/h and the burn's length
+    expect(catchBurnAltM(l)).toBeGreaterThan(850);
+    expect(catchBurnAltM(l)).toBeLessThan(1150);
+    expect(towerCatchPose(388, l).altM).toBeCloseTo(catchBurnAltM(l), 0);
+    // continuous through the hand-off from 13 to 3 engines
+    const h = 388 + THIRTEEN_S;
+    expect(
+      Math.abs(towerCatchPose(h - 0.001, l).altM - towerCatchPose(h + 0.001, l).altM),
+    ).toBeLessThan(1);
+    // falling at the burn's speed before it
+    expect(towerCatchPose(387, l).altM - towerCatchPose(388, l).altM).toBeCloseTo(
+      CATCH_BURN_SPEED,
+      0,
+    );
     expect(towerCatchPose(412, l).altM).toBe(0);
     expect(towerCatchPose(388, l).offsetM).toBeGreaterThan(300);
     expect(towerCatchPose(411, l).offsetM).toBeLessThan(5);
     expect(towerCatchPose(390, l).engines).toBe(13);
+    expect(towerCatchPose(388 + THIRTEEN_S + 0.5, l).engines).toBe(3);
     expect(towerCatchPose(405, l).engines).toBe(3);
     expect(towerCatchPose(411.5, l).arms).toBeGreaterThan(0);
     expect(towerCatchPose(412, l).arms).toBe(1);

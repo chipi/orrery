@@ -1118,8 +1118,8 @@ export function createFlyWinged(
       [0.4, 4, 0x8fa8ff, 0.45],
       [0.18, 2.2, 0xe8eeff, 0.85],
     ] as const) {
-      const cone = plumeCone(r * k, l * k, c, o);
-      cone.rotation.x = Math.PI;
+      // OMS in vacuum: the jet opens out from the nozzle and fades (point at the nozzle).
+      const cone = plumeCone(r * k * 2.4, l * k, c, o, THREE.AdditiveBlending, true);
       cone.position.y = (-l * k) / 2;
       f.add(cone);
     }

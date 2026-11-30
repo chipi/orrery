@@ -29,6 +29,25 @@ The table has no entry-burn row: between the boostback and the landing burn it l
 hot-stage jettison and the supersonic mark. Super Heavy falls back on its grid fins after the
 boostback. NOT FOUND: a source that says outright "no entry burn"; the table's silence is the evidence.
 
+## The landing burn
+
+| Item | Value | Source | Grade |
+|---|---|---|---|
+| Altitude at the 13-engine light | about 1 km | "At ~1 km altitude, the 13 center engines started up" (search snippet of NSF / SpaceX text) | snippet, page not read |
+| Speed at the brakes | about 1200 km/h | "Super Heavy was doing 1200km/h at 2km when it put on its brakes" (kazoo-chinchilla-marr.squarespace.com, "Starship Flight 5: a quick overview") | blog; its 2 km conflicts with the 1 km above |
+| 13 then 3 | 13 lit, the 10 outer cut "soon after" | "Soon after it cut the 10 center engines leaving just 3 Raptors" (thespacebucket.com) | secondary; no time |
+| Approach | at an angle, then upright | "descending at an angle and then straightening up as it approached the gantry" (Spaceflight Now, spaceflightnow.com/?p=67550) | read via a summary |
+| Last metres | near hover, sideways slide | "slowed to a near hover and did a horizontal slide maneuver" (Wikipedia) | read via a summary |
+| Deluge | on for the catch | "the launch mount reactivated its water deluge system" (Wikipedia; its citation not read) | read via a summary |
+| Abort path | a water landing in the Gulf unless checks passed | SpaceX text (search snippet); Spaceflight Now | snippet |
+
+Derived (tower-catch-scene.ts): 13 Raptors on a near-empty booster brake at about 10 g (ESTIMATE),
+so 333 m/s falls to about 40 m/s in about 3 s over about 550 m; the centre 3 then slow it evenly
+over the remaining 21 s, about 420 m. The burn therefore starts about 970 m up, which agrees with
+the 1 km snippet and not with the blog's 2 km. NOT FOUND: the offshore distance of the divert, the
+lean angles, any telemetry series (no webcast transcription was found; web.archive.org and NSF
+were not reachable).
+
 ## Light
 
 Sunrise in Brownsville on 13 Oct 2024: 07:28 CDT (timeanddate.com). The catch at about 07:31 CDT came

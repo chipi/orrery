@@ -381,12 +381,13 @@ export interface FlyDeploy {
 
 function flame(r: number, len: number, hot: number, cool: number): THREE.Group {
   const g = new THREE.Group();
+  // In vacuum nothing holds the jet in: it opens out from the nozzle into a wide fan and fades,
+  // so the cone's point sits at the nozzle (y = 0) and its wide end aft (-y).
   for (const [rr, ll, c, o] of [
-    [r, len, cool, 0.45],
-    [r * 0.45, len * 0.55, hot, 0.85],
+    [r * 2.6, len, cool, 0.45],
+    [r * 0.9, len * 0.55, hot, 0.85],
   ] as const) {
-    const cone = plumeCone(rr, ll, c, o);
-    cone.rotation.x = Math.PI; // wide end at the nozzle (y = 0), tapering aft (-y)
+    const cone = plumeCone(rr, ll, c, o, THREE.AdditiveBlending, true);
     cone.position.y = -ll / 2;
     g.add(cone);
   }

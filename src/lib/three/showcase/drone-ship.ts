@@ -191,6 +191,8 @@ function rippleNormalMap(): THREE.Texture | null {
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.NoColorSpace;
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  // seen at a grazing angle from high up, plain mipmaps alias the ripples into a moire
+  tex.anisotropy = 8;
   return tex;
 }
 

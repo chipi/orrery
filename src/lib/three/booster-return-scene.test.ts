@@ -103,6 +103,63 @@ describe('booster return pose (Inspiration4)', () => {
   });
 });
 
+describe('booster return framing (Inspiration4), every frame', () => {
+  // The whole booster in frame, and large enough to read, on every half second from the entry
+  // burn to touchdown, desktop and phone (W8: one quality across all frames).
+  const cases: [string, BoosterReturnLanding, (typeof RETURN_SPECS)['falcon-9']][] = [
+    ['Inspiration4', i4, RETURN_SPECS['falcon-9']],
+    [
+      'IM-1 RTLS',
+      {
+        part: 'booster',
+        outcome: 'landed',
+        site: 'landing-zone',
+        entryBurnS: 371,
+        entryBurnEndS: 382,
+        landingBurnS: 437,
+        touchdownS: 454,
+      },
+      RETURN_SPECS['falcon-9'],
+    ],
+    [
+      'ESCAPADE New Glenn',
+      {
+        part: 'booster',
+        outcome: 'landed',
+        site: 'droneship',
+        entryBurnS: 420,
+        landingBurnS: 515,
+        touchdownS: 540,
+      },
+      RETURN_SPECS['new-glenn'],
+    ],
+  ];
+  it('keeps the booster in frame and readable from the entry burn to touchdown', () => {
+    const misses: string[] = [];
+    for (const [name, l, spec] of cases)
+      for (const aspect of [1.6, 390 / 844])
+        for (let t = l.entryBurnS; t <= l.touchdownS; t += 0.5) {
+          const pose = boosterReturnPose(t, l, spec);
+          const c = returnCamera(t, l, pose.altM, aspect, spec);
+          const cam = new THREE.PerspectiveCamera(35, aspect, 0.5, 700_000);
+          cam.position.copy(c.pos);
+          cam.lookAt(c.look);
+          cam.updateMatrixWorld(true);
+          const base = new THREE.Vector3(8, pose.altM, 0).project(cam);
+          const top = new THREE.Vector3(8, pose.altM + spec.boosterH, 0).project(cam);
+          const inside = [base, top].every(
+            (p) => Math.abs(p.x) < 0.97 && Math.abs(p.y) < 0.97 && p.z < 1,
+          );
+          const big = top.y - base.y > 0.12;
+          if (!inside || !big)
+            misses.push(
+              `${name} t=${t} a=${aspect.toFixed(2)} in=${inside} h=${(top.y - base.y).toFixed(3)}`,
+            );
+        }
+    expect(misses).toEqual([]);
+  });
+});
+
 describe('booster return pose (New Glenn, ESCAPADE)', () => {
   const ng: BoosterReturnLanding = {
     part: 'booster',
@@ -186,6 +243,17 @@ describe('booster return (IM-1, return to launch site)', () => {
     });
     expect(feet.isEmpty()).toBe(false);
     expect(Math.abs(feet.min.y)).toBeLessThan(0.5);
+  });
+
+  it('carries the near sea to the horizon in the same water, so its edge never shows', () => {
+    const r = createBoosterReturn(i4);
+    const near = r.scene.getObjectByName('sea') as THREE.Mesh;
+    const far = r.scene.getObjectByName('far-sea') as THREE.Mesh;
+    const [a, b] = [near.material, far.material] as THREE.MeshStandardMaterial[];
+    expect(b.roughness).toBe(a.roughness);
+    expect(b.metalness).toBe(a.metalness);
+    expect(b.color.getHex()).toBe(a.color.getHex());
+    r.dispose();
   });
 
   it('keeps the drone ship for a droneship landing', () => {

@@ -15,7 +15,7 @@ import * as THREE from 'three';
 import type { LaunchConditions, LightId } from '$lib/orbital/ascent-director';
 import type { AscentState } from '$lib/physics/ascent/ascent-physics';
 import { GENERIC_PAD, GENERIC_TOWER, type AscentScene } from './ascent-scene';
-import { padSmokeAt, smokeFeedEndS, type PadSmokeSite } from './pad-smoke';
+import { jetStrength, padSmokeAt, smokeFeedEndS, type PadSmokeSite } from './pad-smoke';
 import { puffTexture } from './smoke-texture';
 import { smokeClusterM } from './launch-pads';
 import { SeparationBurst } from './separation-burst';
@@ -627,6 +627,23 @@ export function attachLaunchConditions(
   scene.add(glowSprite);
   owned.push(glowSprite);
   disposables.push(glowSprite.material);
+  // The white-hot heart of the fireball where the jets meet the deck and the trench; blended
+  // normally, since an additive glow vanishes against a bright daytime sky.
+  const fireCore = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: glowTex,
+      color: 0xffdca8,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.NormalBlending,
+      depthWrite: false,
+    }),
+  );
+  fireCore.renderOrder = OVER_GROUND;
+  scene.add(fireCore);
+  owned.push(fireCore);
+  disposables.push(fireCore.material);
+  const engines = new THREE.Vector3();
   const poolMat = new THREE.MeshBasicMaterial({
     map: glowTex,
     color: 0xff9a40,
@@ -726,13 +743,23 @@ export function attachLaunchConditions(
       const nearPad = 1 - smoothstep01((s.altKm - 0.2) / 2.2);
       const boost = 0.55 + pal.flameLight * 0.6;
       glowSprite.visible = lit * nearPad > 0.01;
+      // The fireball: while the jets still hit the deck the base blazes, fading as the stack
+      // climbs off it (the same height law as the pad smoke's feed, pad-smoke.ts).
+      const fire = lit * jetStrength(altM(t));
       // The plume's own glow (not a sunset): centred on the engines, so it lights the base and
       // the smoke instead of a dome over the pad. Before ignition (thrust 0) it is off.
       glowSprite.position.set(s.downrangeKm, s.altKm - vehLen * 0.1, 0);
-      glowSprite.scale.setScalar(vehLen * 2.2);
-      (glowSprite.material as THREE.SpriteMaterial).opacity = 0.8 * lit * nearPad * boost;
+      glowSprite.scale.setScalar(vehLen * (2.2 + 2.2 * fire));
+      (glowSprite.material as THREE.SpriteMaterial).opacity =
+        (0.8 + 0.7 * fire) * lit * nearPad * boost;
+      fireCore.visible = fire > 0.02;
+      fireCore.position.set(s.downrangeKm, s.altKm * 0.5, 0);
+      fireCore.scale.setScalar(vehLen * (0.35 + 0.7 * fire));
+      // self-luminous: as bright by day as by night
+      (fireCore.material as THREE.SpriteMaterial).opacity = Math.min(1, 1.1 * fire);
+      engines.set(s.downrangeKm, s.altKm, 0);
       pool.visible = glowSprite.visible;
-      poolMat.opacity = 0.9 * lit * nearPad * boost;
+      poolMat.opacity = (0.9 + 0.6 * fire) * lit * nearPad * boost;
 
       puffs.forEach((p, i) => {
         const f = padSmokeAt(i, N, t, smoke);
@@ -749,10 +776,12 @@ export function attachLaunchConditions(
           (p.sp.position.distanceTo(camera.position) - vehLen * 0.5) / vehLen,
         );
         m.opacity = 0.85 * nearCam * f.opacity;
-        // lit from below by the plume while the engines burn near the pad
-        const glow = f.heat * lit * nearPad;
-        tmp.copy(smokeBase).lerp(flameWarm, Math.min(1, glow * boost * 1.4));
-        m.color.copy(tmp).multiplyScalar(0.5 + 0.6 * pal.groundEmissive + glow * 0.5);
+        // lit from below by the plume while the engines burn near the pad, and from inside by
+        // the fireball where it sits close to it
+        const near = Math.exp(-p.sp.position.distanceTo(engines) / (vehLen * 0.7));
+        const glow = Math.max(f.heat * lit * nearPad, near * fire);
+        tmp.copy(smokeBase).lerp(flameWarm, Math.min(1, glow * boost * 1.6));
+        m.color.copy(tmp).multiplyScalar(0.5 + 0.6 * pal.groundEmissive + glow * 0.9);
       });
 
       // mid-stack and well out to the sides: a low light makes a hot spot on the ground photo

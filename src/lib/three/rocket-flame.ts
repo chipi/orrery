@@ -76,18 +76,31 @@ function jet(r0: number, r1: number, len: number, mat: THREE.Material): THREE.Me
   return new THREE.Mesh(g, mat);
 }
 
-function glowTexture(): THREE.CanvasTexture {
-  const c = document.createElement('canvas');
-  c.width = c.height = 64;
-  const x = c.getContext('2d')!;
-  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-  g.addColorStop(0, 'rgba(255,240,215,1)');
-  g.addColorStop(0.25, 'rgba(255,190,120,0.55)');
-  g.addColorStop(1, 'rgba(255,140,60,0)');
-  x.fillStyle = g;
-  x.fillRect(0, 0, 64, 64);
-  const tex = new THREE.CanvasTexture(c);
+/** A radial glow, computed rather than painted on a canvas so the scenes also build without a
+ *  DOM (their unit tests run under Node). */
+function glowTexture(): THREE.DataTexture {
+  const N = 64;
+  const stops: [number, number, number, number, number][] = [
+    [0, 255, 240, 215, 1],
+    [0.25, 255, 190, 120, 0.55],
+    [1, 255, 140, 60, 0],
+  ];
+  const px = new Uint8Array(N * N * 4);
+  for (let j = 0; j < N; j++)
+    for (let i = 0; i < N; i++) {
+      const d = Math.min(1, Math.hypot(i + 0.5 - N / 2, j + 0.5 - N / 2) / (N / 2));
+      const k = d < stops[1][0] ? 0 : 1;
+      const [d0, ...c0] = stops[k];
+      const [d1, ...c1] = stops[k + 1];
+      const u = (d - d0) / (d1 - d0);
+      const o = (j * N + i) * 4;
+      for (let ch = 0; ch < 3; ch++) px[o + ch] = Math.round(c0[ch] + (c1[ch] - c0[ch]) * u);
+      px[o + 3] = Math.round(255 * (c0[3] + (c1[3] - c0[3]) * u));
+    }
+  const tex = new THREE.DataTexture(px, N, N, THREE.RGBAFormat);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.magFilter = tex.minFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
   return tex;
 }
 

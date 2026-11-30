@@ -43,7 +43,8 @@ import {
   type ReturnLauncher,
 } from './booster-return-timing';
 import type { LightId } from '$lib/orbital/ascent-director';
-import { LEG_DEPLOY_S, SKY, landingPlume } from './landing-inset';
+import { LEG_DEPLOY_S, SKY, thinAirPlume } from './landing-inset';
+import { createRocketFlame } from './rocket-flame';
 import { plumeCone } from './engine-plume';
 import {
   FH_SIDE_BOOSTER_HEIGHT_M,
@@ -251,10 +252,70 @@ export interface ReturnCamera {
   look: THREE.Vector3;
 }
 
+/** The booster's height on screen (NDC units, 2 = the frame) in the 35-degree return camera. */
+const probeCam = new THREE.PerspectiveCamera(35, 1.6, 0.5, 1e6);
+const probeA = new THREE.Vector3();
+const probeB = new THREE.Vector3();
+function onScreen(c: ReturnCamera, base: number, boosterH: number, aspect: number): number {
+  probeCam.aspect = aspect;
+  probeCam.updateProjectionMatrix();
+  probeCam.position.copy(c.pos);
+  probeCam.lookAt(c.look);
+  probeCam.updateMatrixWorld(true);
+  const a = probeA.set(PAD_X, base, 0).project(probeCam);
+  const b = probeB.set(PAD_X, base + boosterH, 0).project(probeCam);
+  const inside = [a, b].every((p) => Math.abs(p.x) < 0.95 && Math.abs(p.y) < 0.95 && p.z < 1);
+  return inside ? b.y - a.y : 0;
+}
+
+/** Readable: the booster at least this tall on screen (NDC) when the camera cuts to the deck. */
+const DECK_CUT_MIN = 0.16;
+const cutCache = new Map<string, number>();
+
 /**
- * A chase cam a few booster lengths off while it is high; then a low, wide view across the deck
- * that dollies in as the booster comes down, so the ship and the booster both read, ending close on
- * the legs. `base` is the bell-exit height above the deck.
+ * When the chase cuts to the deck view: the first moment the deck view shows the booster in
+ * frame and large enough to read, so no frame loses it (a glide between the two views threw it
+ * out of frame, W8). Cached per landing and frame shape.
+ */
+function deckCutTime(l: BoosterReturnLanding, aspect: number, spec: ReturnSpec): number {
+  const key = `${l.entryBurnS}|${l.landingBurnS}|${l.touchdownS}|${l.entryBurnEndS}|${spec.boosterH}|${aspect.toFixed(2)}`;
+  const hit = cutCache.get(key);
+  if (hit != null) return hit;
+  let cut = l.touchdownS;
+  for (let t = l.landingBurnS - 30; t <= l.touchdownS; t += 0.25) {
+    const base = returnAltitude(t, l, spec) + spec.footDropM;
+    if (onScreen(deckView(base, aspect, spec), base, spec.boosterH, aspect) >= DECK_CUT_MIN) {
+      cut = t;
+      break;
+    }
+  }
+  cutCache.set(key, cut);
+  return cut;
+}
+
+/** The low view across the deck; its distance grows with the height to frame both. */
+function deckView(base: number, aspect: number, spec: ReturnSpec): ReturnCamera {
+  const sc = spec.boosterH / RETURN_SPECS['falcon-9'].boosterH;
+  const k = portraitFit(aspect) * sc;
+  const h = Math.max(0, base - spec.footDropM);
+  const dd = Math.max(90 * sc, 2 * (h + 60 * sc)) * (k / sc);
+  const camY = 5 + 0.04 * dd + 0.12 * Math.max(0, dd - 90);
+  // Aim between the pad and the booster's top by angle, a little toward the pad so it clears the
+  // HUD along the bottom.
+  const reach = Math.hypot(0.42 * dd, 0.9 * dd);
+  const aimAngle =
+    0.45 * Math.atan2(h + spec.boosterH - camY, reach) + 0.55 * Math.atan2(-camY, reach);
+  const lookY = Math.max(18 * sc, camY + reach * Math.tan(aimAngle));
+  return {
+    pos: new THREE.Vector3(PAD_X - 0.42 * dd, camY, 0.9 * dd),
+    look: new THREE.Vector3(PAD_X, lookY, 0),
+  };
+}
+
+/**
+ * A chase cam a few booster lengths off while it is high; then a cut to a low, wide view across
+ * the deck that dollies in as the booster comes down, so the ship and the booster both read,
+ * ending close on the legs. `base` is the bell-exit height above the deck.
  */
 export function returnCamera(
   t: number,
@@ -275,25 +336,8 @@ export function returnCamera(
     pos: new THREE.Vector3(PAD_X + Math.sin(phi) * dc, aim + 12 * sc, Math.cos(phi) * dc),
     look: new THREE.Vector3(PAD_X, aim, 0),
   };
-  // Deck: from the +z side, a little aft, low; distance grows with the height to frame both.
-  const h = Math.max(0, base - spec.footDropM);
-  const dd = Math.max(90 * sc, 2 * (h + 60 * sc)) * (k / sc);
-  const camY = 5 + 0.04 * dd + 0.12 * Math.max(0, dd - 90);
-  // Aim between the pad and the booster's top by angle, a little toward the pad so it clears the
-  // HUD along the bottom; both stay in frame from 2 km up to touchdown.
-  const reach = Math.hypot(0.42 * dd, 0.9 * dd);
-  const aimAngle =
-    0.45 * Math.atan2(h + spec.boosterH - camY, reach) + 0.55 * Math.atan2(-camY, reach);
-  const lookY = Math.max(18 * sc, camY + reach * Math.tan(aimAngle));
-  const deck: ReturnCamera = {
-    pos: new THREE.Vector3(PAD_X - 0.42 * dd, camY, 0.9 * dd),
-    look: new THREE.Vector3(PAD_X, lookY, 0),
-  };
-  // A short landing burn starts lower, so the cut waits until the booster is as low as on a 27 s burn.
-  const burn = Math.max(1, l.touchdownS - l.landingBurnS);
-  const shipIn = Math.min(SHIP_IN_S, (burn * (SHIP_IN_S + CUT_S)) / 27 - CUT_S);
-  const s = smooth((t - (l.touchdownS - shipIn - CUT_S)) / CUT_S);
-  return { pos: chase.pos.lerp(deck.pos, s), look: chase.look.lerp(deck.look, s) };
+  // Deck: from the +z side, a little aft, low; a cut, once the booster reads in it.
+  return t >= deckCutTime(l, aspect, spec) ? deckView(base, aspect, spec) : chase;
 }
 
 /** Where the twin-booster camera stands: south-west of the pads, looking north-east to the sea. */
@@ -444,10 +488,18 @@ export function createBoosterReturn(
   } else {
     const ship = launcher === 'new-glenn' ? buildJacklyn() : buildDroneShip();
     const sea = buildSeaPlane(SEA_M);
-    const farSea = new THREE.Mesh(
-      new THREE.RingGeometry(SEA_M / 2, HORIZON_M, 48, 1),
-      new THREE.MeshStandardMaterial({ color: 0x0c2a45, roughness: 0.4, metalness: 0.1 }),
-    );
+    // The far sea is the near sea's water to the horizon: the same ripples at the same 40 m
+    // tile, so the sun's glint runs on past the detailed square instead of outlining it (seen
+    // whole from the chase camera high up, W8).
+    const seaMat = sea.material as THREE.MeshStandardMaterial;
+    const farMat = seaMat.clone();
+    if (seaMat.normalMap) {
+      farMat.normalMap = seaMat.normalMap.clone();
+      farMat.normalMap.repeat.setScalar((2 * HORIZON_M) / 40);
+      farMat.normalMap.needsUpdate = true;
+    }
+    const farSea = new THREE.Mesh(new THREE.RingGeometry(SEA_M / 2, HORIZON_M, 48, 1), farMat);
+    farSea.name = 'far-sea';
     farSea.rotation.x = -Math.PI / 2;
     farSea.position.y = -FREEBOARD_M - 1.5; // under the detailed plane's corners: no z-fight
     scene.add(ship, sea, farSea);
@@ -483,11 +535,14 @@ export function createBoosterReturn(
     scene.add(gimbal);
     const anchor = (n: string) => booster.getObjectByName(n)!;
     const entryPlumes = spec.entryEngines.map((i) => {
-      const p = landingPlume(spec.plumeR, spec.entryPlumeLen);
+      const p = thinAirPlume(spec.plumeR, spec.entryPlumeLen);
       anchor(`engine-${i}`).add(p);
       return p;
     });
-    const landingP = landingPlume(spec.plumeR, spec.landingPlumeLen);
+    // The landing burn in thick air: the full jet with its nozzle glow (rocket-flame.ts), as the
+    // tower catch's, so every landing flame reads alike.
+    const landingFlame = createRocketFlame([[0, 0]], spec.plumeR * 2, spec.landingPlumeLen);
+    const landingP = landingFlame.group;
     anchor(`engine-${spec.landingEngine}`).add(landingP);
     // Cold gas: a white translucent cone from the nozzle along its +z.
     const rcs = Array.from({ length: spec.rcsN }, (_, i) => {
@@ -497,7 +552,7 @@ export function createBoosterReturn(
       anchor(`rcs-${i}`).add(puff);
       return puff;
     });
-    return { pad, booster, gimbal, entryPlumes, landingP, rcs };
+    return { pad, booster, gimbal, entryPlumes, landingP, landingFlame, rcs };
   });
 
   const lostRig = lost ? buildLostCore(scene, lost, landing) : null;
@@ -549,8 +604,7 @@ export function createBoosterReturn(
             e.visible = p.entryPlumes > 0;
             e.scale.set(1, flick, 1);
           });
-          b.landingP.visible = p.landingPlumes > 0;
-          b.landingP.scale.set(1, flick, 1);
+          b.landingFlame.update(t, p.landingPlumes > 0 ? 1 : 0);
           b.rcs.forEach((r, i) => (r.visible = p.rcs[i]));
         });
         cam = twin
@@ -568,6 +622,8 @@ export function createBoosterReturn(
       return true;
     },
     dispose: () => {
+      for (const b of boosters) b.landingFlame.dispose();
+      lostRig?.dispose();
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
         m.geometry?.dispose();
@@ -595,8 +651,9 @@ function buildLostCore(scene: THREE.Scene, lost: BoosterReturnLanding, pair: Boo
   const gimbal = new THREE.Group();
   gimbal.add(core);
   scene.add(gimbal);
-  const plume = landingPlume(0.23, 44);
-  core.getObjectByName('engine-0')!.add(plume);
+  // its one lit landing engine: the same jet as every landing burn (rocket-flame.ts)
+  const flame = createRocketFlame([[0, 0]], 0.46, 44);
+  core.getObjectByName('engine-0')!.add(flame.group);
 
   // Spray: a burst of white droplets thrown up and out on ballistic paths, and a foam ring, all
   // growing and fading after the impact (ESTIMATE: sizes, speeds, how long it hangs).
@@ -644,6 +701,7 @@ function buildLostCore(scene: THREE.Scene, lost: BoosterReturnLanding, pair: Boo
   park();
   return {
     on,
+    dispose: () => flame.dispose(),
     update(t: number, aspect: number): ReturnCamera {
       const T = lost.touchdownS;
       const alt = lostAltitude(t, lost);
@@ -656,8 +714,7 @@ function buildLostCore(scene: THREE.Scene, lost: BoosterReturnLanding, pair: Boo
         fins: 1,
         legs: clamp01((t - (T - 1 - LEG_DEPLOY_S)) / LEG_DEPLOY_S),
       });
-      plume.visible = down;
-      plume.scale.set(1, 0.85 + 0.15 * Math.sin(t * 47), 1);
+      flame.update(t, down ? 1 : 0);
       const k = clamp01((t - T) / 1.6);
       const fade = 1 - clamp01((t - T - 1) / (LOST_HOLD_S - 1));
       drops.visible = foam.visible = t >= T;

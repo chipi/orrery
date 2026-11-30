@@ -124,6 +124,21 @@ export function landingPlume(r: number, len: number): THREE.Group {
   return g;
 }
 
+/** A burn high in thin air (a booster's entry burn, 40-70 km): nothing holds the jets in, so each
+ *  opens from the nozzle into a broad fan that merges with its neighbours and fades. */
+export function thinAirPlume(r: number, len: number): THREE.Group {
+  const g = new THREE.Group();
+  // a fan of about 18 degrees half-angle round a hot core (ESTIMATE, to footage of entry burns);
+  // faint, because the three lit engines overlap and add
+  const outer = plumeCone(len * 0.32, len, 0xff8a3c, 0.1, THREE.AdditiveBlending, true);
+  const inner = plumeCone(len * 0.06, len * 0.45, 0xffd6a0, 0.18, THREE.AdditiveBlending, true);
+  // point at the nozzle (y = 0), opening out along -y
+  outer.position.y = -len / 2;
+  inner.position.y = (-len * 0.45) / 2;
+  g.add(outer, inner);
+  return g;
+}
+
 const mat = (color: number, roughness = 0.8) =>
   new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.1 });
 

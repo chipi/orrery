@@ -351,27 +351,40 @@
     const floor = Math.min(host.height - PLAY_BAR_PX, ro ? ro.top - host.top - 8 : Infinity);
     return insetPlacement(ceiling, floor, maxW);
   }
-  /** The inset for this frame: posed at mission time, drawn into its frame's box. Built ~20 s
-   *  before it opens (a flight that never gets there never pays for it), in the launch's light. */
+  /** Build the full-frame return and ready it on the renderer (its environment and shaders),
+   *  posed inside its window so the flames and the smoke compile too: a seek straight into the
+   *  return then cuts to a finished frame. */
+  function readyReturn(scene: Omit<BoosterReturn, 'landing'>, window: [number, number]): void {
+    returnScene = scene;
+    if (!ar) return;
+    scene.update(window[0] + (window[1] - window[0]) * 0.8, 16 / 10);
+    ar.prepare(scene.scene, scene.camera);
+  }
+  /** The inset for this frame: posed at mission time, drawn into its frame's box. A full-frame
+   *  return is built as the launch opens, in its light, and readied before it plays. */
   function insetView(): InsetView | null {
     if (returnLanding || catchLanding) {
-      const opens = returnLanding ? returnWindow(returnLanding)[0] : catchWindow(catchLanding!)[0];
-      if (!returnLoading && t >= opens - 20) {
+      if (!returnLoading && director) {
         returnLoading = true;
         if (returnLanding) {
           const landing = returnLanding;
-          const light = director?.plan.conditions.light;
+          const light = director.plan.conditions.light;
           const launcher = returnLauncher ?? 'falcon-9';
           const lost = returnLost;
           void import('$lib/three/booster-return-scene').then(({ createBoosterReturn }) => {
-            if (!returnDisposed) returnScene = createBoosterReturn(landing, light, launcher, lost);
+            if (!returnDisposed)
+              readyReturn(
+                createBoosterReturn(landing, light, launcher, lost),
+                returnWindow(landing),
+              );
           });
         } else {
           const landing = catchLanding!;
           const launcherId = insetLauncherId || profile.id;
           const at = launchInstant;
           void import('$lib/three/tower-catch-scene').then(({ createTowerCatch }) => {
-            if (!returnDisposed) returnScene = createTowerCatch(landing, launcherId, at);
+            if (!returnDisposed)
+              readyReturn(createTowerCatch(landing, launcherId, at), catchWindow(landing));
           });
         }
       }

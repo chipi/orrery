@@ -7,8 +7,15 @@
  * Sourced (Flight 5, docs/wip/2026-11-30-starship-flight-5-return-sourced.md): the boostback
  * (T+163-219 s), no entry burn, the landing burn start (T+388 s) and the catch (T+412 s); the
  * catch about 3 minutes after sunrise (the sun comes from the launch instant, launch-sun.ts).
- * ESTIMATES: the altitude at the landing burn, the divert from offshore, when the 13-engine phase
- * drops to 3, the lean, the camera's place on South Padre Island and its lens, the shoreline.
+ * The landing burn, docs/wip/2026-11-30-starship-flight-5-return-sourced.md: the 13 engines lit
+ * "at ~1 km altitude" (a search snippet of NSF / SpaceX text) at about 1200 km/h (a blog); the 10
+ * outer ones cut "soon after", leaving the centre 3; it came in "descending at an angle and then
+ * straightening up" (Spaceflight Now), then a "near hover and ... horizontal slide" into the arms
+ * (Wikipedia); the mount's water deluge came back on for the catch (Wikipedia), so its cloud is
+ * steam. DERIVED from those with 13 then 3 Raptors on a near-empty booster: about 10 g to 40 m/s
+ * in about 3 s, then an even slowing over the rest, which lands the burn's start at about 1 km.
+ * ESTIMATES: the braking rates, the divert's distance, the lean angles, the camera's place on
+ * South Padre Island and its lens, the shoreline.
  */
 import * as THREE from 'three';
 import { RETURN_HOLD_S, catchWindow, type TowerCatchLanding } from './booster-return-timing';
@@ -28,12 +35,23 @@ import { sunAt, type LaunchInstant } from '$lib/orbital/launch-sun';
 export { catchWindow, RETURN_HOLD_S };
 export type { TowerCatchLanding };
 
-/** ESTIMATE: height of the booster's base over the catch line when the landing burn lights (m). */
-export const CATCH_BURN_ALT_M = 1900;
+/** Speed when the landing burn lights (m/s): about 1200 km/h (blog, see the header). */
+export const CATCH_BURN_SPEED = 1200 / 3.6;
+/** ESTIMATE: the 13-engine braking (m/s^2), about 10 g, and the speed it leaves for the centre 3. */
+const BRAKE13 = 100;
+const HANDOFF_SPEED = 40;
+/** The 13-engine phase's length and drop (s, m). */
+export const THIRTEEN_S = (CATCH_BURN_SPEED - HANDOFF_SPEED) / BRAKE13;
+const THIRTEEN_DROP_M = (CATCH_BURN_SPEED ** 2 - HANDOFF_SPEED ** 2) / (2 * BRAKE13);
+/** Height of the booster's base over the catch line when the landing burn lights (m), derived. */
+export function catchBurnAltM(l: TowerCatchLanding): number {
+  const rest = Math.max(1, l.touchdownS - l.landingBurnS - THIRTEEN_S);
+  return THIRTEEN_DROP_M + (HANDOFF_SPEED * rest) / 2;
+}
 /** ESTIMATE: it falls offshore over the Gulf, east of the tower, and diverts in on the burn (m). */
 export const CATCH_DIVERT_M = 450;
-/** ESTIMATE: share of the landing burn on 13 engines before it drops to the centre 3. */
-const THIRTEEN_SHARE = 0.3;
+/** ESTIMATE: the angle it comes in at before straightening up (rad). */
+const APPROACH_LEAN = 0.14;
 /** ESTIMATE: the camera on South Padre Island's south tip, about 8 km north across the pass. */
 const CAMERA = new THREE.Vector3(600, 12, -8000);
 /** ESTIMATE: the Gulf shore this far east of the mount (m), the pass this far north. */
@@ -64,21 +82,35 @@ export interface TowerCatchPose {
 export function towerCatchPose(t: number, l: TowerCatchLanding): TowerCatchPose {
   const [a, b] = catchWindow(l);
   const burn = Math.max(1, l.touchdownS - l.landingBurnS);
-  const ttg = (l.touchdownS - t) / burn;
+  const h0 = catchBurnAltM(l);
+  const handoff = l.landingBurnS + THIRTEEN_S;
+  const rest = Math.max(1, l.touchdownS - handoff);
   let altM: number;
   if (t >= l.touchdownS) altM = 0;
-  else if (t >= l.landingBurnS) altM = CATCH_BURN_ALT_M * ttg * ttg;
-  // before the burn it falls at the speed the burn then takes out
-  else altM = CATCH_BURN_ALT_M + (l.landingBurnS - t) * ((2 * CATCH_BURN_ALT_M) / burn);
+  else if (t >= handoff) {
+    // the centre 3 slow it evenly from the hand-off speed to rest in the arms
+    const ttg = l.touchdownS - t;
+    altM = ((HANDOFF_SPEED / rest) * ttg * ttg) / 2;
+  } else if (t >= l.landingBurnS) {
+    const u = t - l.landingBurnS;
+    altM = h0 - (CATCH_BURN_SPEED * u - (BRAKE13 * u * u) / 2);
+  } else altM = h0 + (l.landingBurnS - t) * CATCH_BURN_SPEED;
   const burning = t >= l.landingBurnS && t < l.touchdownS;
-  const s = clamp01(1 - ttg);
+  const s = clamp01((t - l.landingBurnS) / burn);
+  // in at an angle, straightening up by mid-burn; the last metres a slide sideways into the arms
+  const lean = burning
+    ? APPROACH_LEAN * (1 - smooth(s / 0.55))
+    : t < l.landingBurnS
+      ? APPROACH_LEAN
+      : 0;
+  const slide = smooth((s - 0.7) / 0.3);
   return {
     visible: t >= a && t <= b,
     altM,
-    offsetM: CATCH_DIVERT_M * (1 - smooth(s / 0.85)),
-    engines: burning ? (s < THIRTEEN_SHARE ? 13 : 3) : 0,
+    offsetM: CATCH_DIVERT_M * (1 - smooth(s / 0.7)) * 0.85 + CATCH_DIVERT_M * 0.15 * (1 - slide),
+    engines: burning ? (t < handoff ? 13 : 3) : 0,
     arms: clamp01((t - (l.touchdownS - CATCH_CLOSE_S)) / CATCH_CLOSE_S),
-    lean: burning ? 0.1 * Math.sin(Math.PI * clamp01(s / 0.85)) : 0,
+    lean,
   };
 }
 
@@ -241,7 +273,8 @@ export function createTowerCatch(
 
   const smokeOpts = landingSmokeOptions(landing);
   const puffTex = puffTexture();
-  const smokeTint = new THREE.Color(0.86, 0.82, 0.78);
+  // the mount's deluge was running: the jet throws up steam, white
+  const smokeTint = new THREE.Color(0.95, 0.95, 0.96);
   const puffs = Array.from({ length: LANDING_SMOKE_N }, () => {
     const sp = new THREE.Sprite(
       new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false }),

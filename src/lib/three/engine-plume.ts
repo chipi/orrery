@@ -43,11 +43,11 @@ function shadeAsJet(mat: THREE.MeshBasicMaterial, len: number, nozzleAtApex: boo
       )
       .replace(
         '#include <opaque_fragment>',
-        `float jetDepth = pow(abs(dot(normalize(vJetN), normalize(vJetV))), 0.9);
+        `float jetDepth = pow(abs(dot(normalize(vJetN), normalize(vJetV))), 1.8);
         float jetAlong = exp(-1.7 * vJetS) * (1.0 - smoothstep(0.7, 1.0, vJetS));
         float jetDiamonds = pow(0.5 + 0.5 * cos(6.2831 * vJetS * 6.0), 10.0) * exp(-6.0 * vJetS);
         outgoingLight = mix(outgoingLight, vec3(1.0, 0.97, 0.9), 0.75 * exp(-4.0 * vJetS));
-        diffuseColor.a = clamp(diffuseColor.a * jetDepth * (3.6 * jetAlong + 1.6 * jetDiamonds), 0.0, 1.0);
+        diffuseColor.a = 1.0 - exp(-diffuseColor.a * jetDepth * (5.5 * jetAlong + 2.2 * jetDiamonds));
         #include <opaque_fragment>`,
       );
   };

@@ -183,6 +183,7 @@ export type ReturnShot =
   | 'rendezvous_over'
   | 'rendezvous_side'
   | 'dock_csm'
+  | 'cm_view'
   | 'jettison_high'
   | 'tei_front'
   | 'tei_high'
@@ -217,6 +218,7 @@ const SHOT_IDS: ReadonlySet<string> = new Set<ReturnShot>([
   'rendezvous_over',
   'rendezvous_side',
   'dock_csm',
+  'cm_view',
   'jettison_high',
   'tei_front',
   'tei_high',
@@ -825,6 +827,28 @@ export function returnCamera(
       const look = drogue.clone().add(V(0, Math.min(gap, 4) * 0.2, 0));
       const pos = tip.clone().add(V(2.3 * (0.8 + 0.2 * k), 1.9 + 0.04 * Math.min(gap, 24), 0.9));
       return { pos, look, fov: 50 };
+    }
+    case 'cm_view': {
+      // W8 shot 9: from the command module, a long lens on the ascent stage as it closes, the
+      // CSM a little above it so the LM sits against the lunar surface with the limb high in
+      // frame, like the Apollo 17 ascent-stage frame taken from the CM (W8 page, ref 9-1). No
+      // window frame is drawn: that frame shows none.
+      // On the CSM's bearing and at its range, but raised to 50 degrees above the LM: the scene's
+      // CSM sits nearly level with it, and from there the lens saw the LM over black with the
+      // Moon only at the frame's edge. Constructed, not the CSM's real position at the time.
+      const look = V(0, 2, 0);
+      const range = tip.length();
+      const bearing = V(tip.x, 0, tip.z).normalize();
+      const up = (50 * Math.PI) / 180;
+      const pos = look
+        .clone()
+        .addScaledVector(bearing, range * Math.cos(up))
+        .add(V(0, range * Math.sin(up), 0));
+      // the stage (about 3 m either side of its centre) across 40 % of the narrower half-frame
+      const half = Math.atan(3 / pos.distanceTo(look)) / 0.4;
+      const vHalf = aspect >= 1 ? half : Math.atan(Math.tan(half) / aspect);
+      const fov = (2 * vHalf * 180) / Math.PI;
+      return { pos, look, fov: Math.min(40, Math.max(10, fov)) };
     }
     case 'jettison_high': {
       // From the other side and above: the ascent stage drops away below the CSM.

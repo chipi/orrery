@@ -70,7 +70,7 @@
       "insertion": "orbit_limb",
       "vernier": "rendezvous_over",
       "tpi": "rendezvous_side",
-      "terminal": "rendezvous_side",
+      "terminal": "cm_view",
       "jettison": "jettison_high",
       "tei_coast": "tei_side",
       "tei_burn": "tei_side",

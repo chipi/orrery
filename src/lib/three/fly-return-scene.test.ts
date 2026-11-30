@@ -453,6 +453,7 @@ for (const id of ALL) {
             pose.csmVisible &&
             pose.shot !== 'dock_close' &&
             pose.shot !== 'dock_csm' &&
+            pose.shot !== 'cm_view' && // the view from the CSM: it is behind the lens
             pose.shot !== 'dock_close_low' &&
             pose.shot !== 'dock_orbit' &&
             !pullStart
@@ -465,3 +466,27 @@ for (const id of ALL) {
     }
   });
 }
+
+describe('the view from the CM (W8 shot 9)', () => {
+  it('plays on the terminal beat for Apollo 12 and 14-17, looking down on the LM in frame', () => {
+    for (const id of ['apollo12', 'apollo14', 'apollo15', 'apollo16', 'apollo17']) {
+      const p = load(id);
+      expect(shotFor('terminal', p)).toBe('cm_view');
+      for (const aspect of [1.6, 390 / 844]) {
+        const pose = returnPose(RT.terminal + 2, p);
+        expect(pose.shot).toBe('cm_view');
+        const c = returnCamera(RT.terminal + 2, aspect, pose);
+        const down = Math.asin((c.pos.y - c.look.y) / c.pos.distanceTo(c.look));
+        expect(down).toBeGreaterThan((40 * Math.PI) / 180);
+        const cam = new THREE.PerspectiveCamera(c.fov, aspect, 0.1, 1e7);
+        cam.position.copy(c.pos);
+        cam.lookAt(c.look);
+        cam.updateMatrixWorld(true);
+        const lm = new THREE.Vector3(0, 2, 0).project(cam);
+        expect(Math.abs(lm.x)).toBeLessThan(0.5);
+        expect(Math.abs(lm.y)).toBeLessThan(0.5);
+      }
+    }
+    expect(shotFor('terminal', load('apollo11'))).not.toBe('cm_view');
+  });
+});

@@ -125,6 +125,9 @@ export interface DirectedShot {
   anchor?: { x: number; y: number; z: number };
   /** Window was lengthened to absorb a too-short neighbouring gap. */
   extended?: boolean;
+  /** The frame holds part of the stack on purpose (the countdown up the tower): it is not
+   *  stepped back to fit both ends on screen. */
+  partial?: boolean;
   minS?: number;
   maxS?: number;
 }
@@ -177,6 +180,9 @@ export interface DirectorInputs {
   reducedMotion?: boolean;
   /** Review overrides. */
   force?: { opening?: OpeningId; light?: LightId; cover?: CoverId };
+  /** The mission's signature is the countdown up the umbilical tower (Apollo 11's tower
+   *  cameras, mission-direction.ts); only a Saturn V on its mobile launcher has the tower. */
+  towerUp?: boolean;
   /** The mission's opening for variety (ADR-101 OPENING_VARIETY), in place of the drawn one. */
   opening?: OpeningId;
   /** The real launch instant and pad (a real mission with a time of day): the light comes from
@@ -772,6 +778,9 @@ export function pickConditions(
 
 // ─── Plan builder ───────────────────────────────────────────────────────────
 
+/** The countdown shot's length (s): the HUD's T-minus clock (ascent-hud.ts T_MINUS_S). */
+export const TOWER_UP_S = 12;
+
 export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
   const seedKey = inp.seed != null ? `seed:${inp.seed}` : `${inp.vehicleId}|${inp.missionId ?? ''}`;
   const seed = fnv1a32(seedKey);
@@ -932,6 +941,31 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
           dist: lin(1, 1),
           fov: lin(60, 44),
           look: lin(0.95, 0.7),
+        },
+      }),
+    );
+  }
+  // W8 shot 14, the countdown before the opening: low beside the umbilical tower, looking up its
+  // lattice and the swing arms to the Saturn V, tilting up as the clock runs down (the Apollo 11
+  // tower-camera film). The tower stands 22 m out on +x (launch-pads.ts apolloLut); from 55 m to
+  // the side of the line between them the tower, the arms and the stack stand side by side.
+  // From behind the tower its lattice filled half the frame and hid the arms. Cut, not blended,
+  // to the opening at T-0.
+  if (inp.towerUp) {
+    shots.unshift(
+      base({
+        id: 'tower_up',
+        family: 'ground',
+        partial: true,
+        tStart: -TOWER_UP_S,
+        tEnd: 0,
+        anchor: { x: 0.14, y: 0.012, z: 0.5 },
+        ch: {
+          az: lin(0, 0),
+          el: lin(0, 0),
+          dist: lin(1, 1),
+          fov: lin(50, 44),
+          look: lin(0.45, 0.8),
         },
       }),
     );
@@ -1378,6 +1412,7 @@ export function directedPoseAt(
     ? [[focus.x, focus.y, focus.z ?? 0]]
     : // The tail end reaches past the nozzles so the exhaust stays on screen too.
       [along(lo - PLUME_ROOM * vehLen), along(hi)];
+  if (sh.partial) return { pose, index: i, progress, blend };
   return { pose: applySafeArea(pose, safe, centre, ends), index: i, progress, blend };
 }
 

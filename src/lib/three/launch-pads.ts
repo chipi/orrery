@@ -104,6 +104,9 @@ interface Mats {
   dark: THREE.MeshStandardMaterial;
   concrete: THREE.MeshStandardMaterial;
   paint: THREE.MeshStandardMaterial;
+  /** The Apollo umbilical tower's red-orange ("international orange": apollomaniacs.com, Mobile
+   *  Launcher; the colour photos of LC-39). No NASA text states it; the hex is read from photos. */
+  lut?: THREE.MeshStandardMaterial;
   /** The flame trench seen into: a deep slot is near black whatever lights the pad. */
   slot: THREE.MeshBasicMaterial;
 }
@@ -271,6 +274,7 @@ function swingArms(
   thick: number,
   openAt = 0,
   openFor = 1.2,
+  mat: THREE.MeshStandardMaterial = kit.mats.steel,
 ): void {
   for (const y of heights)
     hinged(
@@ -278,7 +282,7 @@ function swingArms(
       hingeX,
       y,
       hingeZ,
-      (a) => a.box(-len / 2, 0, 0, len, thick, thick * 0.9, kit.mats.steel),
+      (a) => a.box(-len / 2, 0, 0, len, thick, thick * 0.9, mat),
       (t, g) => {
         g.rotation.y = smooth01((t - openAt) / openFor) * 1.45;
       },
@@ -296,7 +300,9 @@ function apolloLut(kit: Kit, rel: { towerM: number; masts: boolean }): void {
     (a) => {
       // The LUT is an open truss to the top, crowned by its hammerhead crane: a solid cap read
       // from above as a big orange slab (W8 shot 13).
-      a.lattice(22, 0, 12, 12, rel.towerM, mats.steel);
+      // Apollo's tower and its arms in their red-orange (W8 shot 14); SLS's mobile launcher, built
+      // here too, keeps the steel grey.
+      a.lattice(22, 0, 12, 12, rel.towerM, rel.masts ? mats.steel : (mats.lut ?? mats.steel));
       const top = rel.towerM;
       a.box(22, top + 1.2, 0, 1.2, 2.4, 1.2, mats.paint);
       a.box(22, top + 2.6, 0, 1.0, 0.8, 24, mats.paint);
@@ -312,6 +318,9 @@ function apolloLut(kit: Kit, rel: { towerM: number; masts: boolean }): void {
     [0.1, 0.22, 0.34, 0.47, 0.6, 0.72, 0.83, 0.93].map((f) => f * top),
     11,
     2.2,
+    0,
+    1.2,
+    rel.masts ? mats.steel : (mats.lut ?? mats.steel),
   );
   if (rel.masts) {
     addStatic(kit, (a) => {
@@ -651,6 +660,7 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
     dark: mk(0x1d1f24, 0.9, 0.1),
     concrete: mk(0x9b9a93, 0.9, 0.05),
     paint: mk(spec.family === 'spacex' ? 0xc9cbce : 0xa9532f, 0.7, 0.15),
+    lut: mk(0xc8482a, 0.7, 0.15),
     slot: new THREE.MeshBasicMaterial({ color: TRENCH_SHADE }),
   };
   const root = new THREE.Group();
@@ -706,7 +716,7 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
       root.traverse((o) => {
         if (o instanceof THREE.Mesh) (o.geometry as THREE.BufferGeometry).dispose();
       });
-      for (const m of Object.values(mats)) m.dispose();
+      for (const m of Object.values(mats)) m?.dispose();
     },
   };
 }

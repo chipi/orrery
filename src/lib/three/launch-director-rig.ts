@@ -9,7 +9,7 @@
  * and seeking never jump.
  */
 
-import { missionOpening } from '$lib/fly/mission-direction';
+import { missionOpening, missionSignature } from '$lib/fly/mission-direction';
 import type { AscentScene } from './ascent-scene';
 import {
   directorTimesOnPlayClock,
@@ -113,6 +113,8 @@ export function createLaunchDirector(o: LaunchDirectorOptions): LaunchDirector {
     speed: o.speed ?? 5,
     reducedMotion: o.reducedMotion,
     force: o.force,
+    towerUp:
+      profile.id === 'saturn-v' && !!o.missionId && missionSignature(o.missionId) === 'tower_up',
   });
   const rig: ConditionsRig | null =
     o.conditions === false

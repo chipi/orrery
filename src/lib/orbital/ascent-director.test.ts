@@ -20,6 +20,7 @@ import {
   applySafeArea,
   ndcOf,
   TOWER_CLEAR_ALT_KM,
+  TOWER_UP_S,
   mulberry32,
   pickConditions,
   shotIndexAt,
@@ -847,5 +848,43 @@ describe('liftoff straight down (W8 shot 13)', () => {
     expect(at(20).py).toBeGreaterThan(at(20).ty);
     // The smoke the shot is about is always there.
     expect(plan.conditions.padSmoke).toBe(true);
+  });
+});
+
+// W8 shot 14: Apollo 11's countdown from the foot of the umbilical tower.
+describe('up the umbilical tower in the countdown (W8 shot 14)', () => {
+  const sv = byId('saturn-v');
+  it('opens the plan with the countdown shot only when asked, ending at T-0', () => {
+    const plan = planFor(sv, { towerUp: true, missionId: 'apollo11' });
+    expect(plan.shots[0].id).toBe('tower_up');
+    expect(plan.shots[0].tStart).toBe(-TOWER_UP_S);
+    expect(plan.shots[0].tEnd).toBe(0);
+    expect(plan.shots[1].tStart).toBe(0);
+    expect(plan.shots[1].blendInS).toBe(0);
+    expect(planFor(sv, { missionId: 'apollo11' }).shots[0].id).not.toBe('tower_up');
+  });
+
+  it('stands low beside the tower and the stack and looks up them', () => {
+    const plan = planFor(sv, { towerUp: true, missionId: 'apollo11' });
+    const vehLen = 0.1106;
+    const s0 = sampleAscentAt(sv.summary.states, 0);
+    for (const t of [-11, -6, -1]) {
+      const { pose } = directedPoseAt(plan, t, { ...s0, t }, vehLen);
+      // to the side of the line from the stack to the tower (22 m out on +x), low
+      expect(Math.abs(pose.pz)).toBeGreaterThan(0.04);
+      // low on the tower: the director keeps every camera 15 m up, about the launcher deck's height
+      expect(pose.py).toBeLessThan(0.02);
+      // looking up the stack
+      expect(pose.ty).toBeGreaterThan(pose.py + 0.02);
+    }
+    // a phone's safe area does not push it back off the tower to fit the whole stack
+    const phone = { top: 0.12, bottom: 0.2, aspect: 390 / 844 };
+    const onPhone = directedPoseAt(plan, -6, { ...s0, t: -6 }, vehLen, null, phone).pose;
+    const bare = directedPoseAt(plan, -6, { ...s0, t: -6 }, vehLen).pose;
+    expect(onPhone.px).toBeCloseTo(bare.px, 9);
+    expect(onPhone.py).toBeCloseTo(bare.py, 9);
+    const early = directedPoseAt(plan, -11, { ...s0, t: -11 }, vehLen).pose;
+    const late = directedPoseAt(plan, -1, { ...s0, t: -1 }, vehLen).pose;
+    expect(late.ty).toBeGreaterThan(early.ty);
   });
 });

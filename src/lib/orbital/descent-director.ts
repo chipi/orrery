@@ -25,7 +25,8 @@ export type DescentShotKind =
   | 'shadow' // W8 shot 4: from the deck down the landed craft's long shadow, tilting up to Earth
   | 'crane' // W8 shot 12: from under the sky crane, straight down the bridles at the rover
   | 'leg' // W8 shot 5: a camera on the craft looking down a landing leg at the ground coming up
-  | 'still'; // W8 shot 15: the Apollo surface photo, from eye height on the ground
+  | 'still' // W8 shot 15: the Apollo surface photo, from eye height on the ground
+  | 'selfie'; // W8 shot 11: the rover from its own arm camera, the plain behind it
 
 export interface DescentShot {
   kind: DescentShotKind;
@@ -103,7 +104,12 @@ export interface LandedShots {
   /** The crew's surface photo of the LM, flag and rover (Apollo 15): the sun's azimuth, as for
    *  the shadow shot. */
   still?: { sunAz: number };
+  /** The rover's arm camera took its own portrait on the surface (Curiosity's MAHLI selfies). */
+  selfie?: boolean;
 }
+
+/** The rover selfie's length (s) in the landed hold. */
+export const SELFIE_SHOT_S = 10;
 
 /** The surface still's length (s) in the landed hold. */
 export const STILL_SHOT_S = 10;
@@ -209,6 +215,10 @@ export function buildDescentShots(
     );
     shots.push({ kind: 'still', t0: settled, t1: settled + STILL_SHOT_S, az, dir: 1 });
     settled += STILL_SHOT_S;
+  }
+  if (landed.selfie) {
+    shots.push({ kind: 'selfie', t0: settled, t1: settled + SELFIE_SHOT_S, az: 0, dir: 1 });
+    settled += SELFIE_SHOT_S;
   }
   // After touchdown: a slow orbit of the landed craft.
   push('orbit', settled, Infinity);
@@ -380,6 +390,28 @@ function shotPoseAt(
         pos[2] + Math.cos(look) * Math.cos(pitch) * far,
       ],
       fov: 64,
+    };
+  }
+
+  if (sh.kind === 'selfie' && subject.metre) {
+    // MAHLI on the end of the arm, held out in front of the rover (+z, the arm's side) and to its
+    // right a little over 2 m up, looking back down over the deck at the wheels, the mast standing
+    // up into the plain behind (NASA's selfies are mosaics with the arm left out; this is one wide
+    // frame from the same place).
+    const m = subject.metre;
+    const ground = -altKm;
+    const pos: [number, number, number] = [0.9 * m, ground + 2.1 * m, 2.7 * m];
+    const target: [number, number, number] = [-0.25 * m, ground + 0.75 * m, -0.4 * m];
+    // wide enough for the whole rover across (about 3 m) at this range on a phone too
+    const range = Math.hypot(pos[0] - target[0], pos[1] - target[1], pos[2] - target[2]);
+    const halfW = Math.atan((2.2 * m) / range);
+    return {
+      pos,
+      target,
+      fov: Math.min(
+        100,
+        Math.max(84, (2 * Math.atan(Math.tan(halfW) / Math.min(1, aspect))) / DEG),
+      ),
     };
   }
 

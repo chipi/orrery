@@ -7,6 +7,7 @@ import {
   GROUND_SHOT_S,
   LEG_AFTER_S,
   LEG_SHOT_S,
+  SELFIE_SHOT_S,
   SHADOW_SHOT_S,
   STILL_SHOT_S,
   shotAt,
@@ -322,6 +323,52 @@ describe('the Apollo surface still (W8 shot 15)', () => {
         const q = new THREE.Vector3(x * m, y * m - alt, z * m).project(cam);
         expect(Math.abs(q.x)).toBeLessThan(0.95);
         expect(Math.abs(q.y)).toBeLessThan(0.95);
+      }
+    },
+  );
+});
+
+// W8 shot 11: Curiosity's MAHLI selfies, the rover from its own arm over the plain.
+describe('the rover selfie (W8 shot 11)', () => {
+  const EV = [
+    { type: 'skycrane_lower', t: 410 },
+    { type: 'touchdown', t: 435 },
+  ];
+  const m = 0.3;
+
+  it('holds a selfie after touchdown only where the rover had the arm camera', () => {
+    const shots = buildDescentShots(439, EV, 'curiosity', { selfie: true });
+    const sf = shots.find((x) => x.kind === 'selfie')!;
+    expect(sf.t0).toBeGreaterThanOrEqual(435);
+    expect(sf.t1 - sf.t0).toBe(SELFIE_SHOT_S);
+    expect(buildDescentShots(439, EV, 'curiosity').some((x) => x.kind === 'selfie')).toBe(false);
+  });
+
+  it.each([1.6, 390 / 844])(
+    'from arm height in front, the whole rover and the horizon (aspect %f)',
+    (aspect) => {
+      const shots = buildDescentShots(439, EV, 'curiosity', { selfie: true });
+      const sf = shots.find((x) => x.kind === 'selfie')!;
+      const alt = 0.01;
+      const p = descentPoseAt(shots, sf.t0 + 2, { ...subject, metre: m }, alt, aspect);
+      expect(p.pos[1] + alt).toBeGreaterThan(1.8 * m);
+      expect(p.pos[1] + alt).toBeLessThan(2.5 * m);
+      expect(p.pos[2]).toBeGreaterThan(0); // the arm's side, the front
+      const cam = new THREE.PerspectiveCamera(p.fov, aspect, 0.001, 100);
+      cam.position.set(...p.pos);
+      cam.lookAt(...p.target);
+      cam.updateMatrixWorld();
+      // the rover's corners (wheels 1.4 m out, 1 m fore and aft) and its mast top (2.2 m)
+      for (const [x, y, z] of [
+        [1.4, 0, 1],
+        [-1.4, 0, 1],
+        [1.4, 0, -1],
+        [-1.4, 0, -1],
+        [0.6, 2.2, 0.9],
+      ]) {
+        const q = new THREE.Vector3(x * m, y * m - alt, z * m).project(cam);
+        expect(Math.abs(q.x)).toBeLessThan(0.97);
+        expect(Math.abs(q.y)).toBeLessThan(0.97);
       }
     },
   );

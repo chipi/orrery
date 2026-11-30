@@ -23,6 +23,7 @@ import {
 import * as THREE from 'three';
 import { buildDescentShots, descentPoseAt, shotAt } from '../orbital/descent-director';
 import { lunarSkyAt, surfaceVector, type LunarSky } from '../orbital/lunar-sky';
+import { createDustStream } from './descent-dust';
 import { BoldArrow } from './bold-arrow';
 import { SeparationBurst } from './separation-burst';
 import {
@@ -817,6 +818,12 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   dust.visible = false;
   const dustMat = dust.material as THREE.MeshBasicMaterial;
   scene.add(dust);
+  // The streaming grains over the disc (W8 G4): flat sheets on an airless body, a billow with air.
+  // The sea landing keeps its spray disc alone.
+  const dustStream = overSea
+    ? null
+    : createDustStream(dustColor, vehLen, body === 'moon' || body === 'mercury');
+  if (dustStream) scene.add(dustStream.points);
 
   // Crash debris: a few dark pieces thrown out of the impact, shown from touchdown.
   const debris = new THREE.Group();
@@ -1696,6 +1703,13 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       dustMat.opacity = (overSea ? 0.07 : 0.12) * prox;
       dust.scale.setScalar((0.4 + 0.6 * prox) * plumeK * (overSea ? 0.6 : 1));
     }
+    // Lit as the ground is: a low sun or earthshine gives dim dust.
+    const groundLight = Math.min(1, Math.max(0, sunDir.y) * 2.5) * (sun.intensity / Math.PI);
+    dustStream?.update(
+      s.t,
+      kicking ? (1 - Math.min(1, s.altKm / (vehLen * 4))) ** 1.5 : 0,
+      groundLight,
+    );
 
     // The directed camera: the subject is the craft, plus the chute or the departing CSM when
     // they are out.

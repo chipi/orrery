@@ -4,7 +4,7 @@ import { beforeAll, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createDescentScene, sunShadowFrame, type DescentScene } from './descent-scene';
 import { preloadDescentModels } from './descent-landers';
-import { PLUME_LOOK } from './engine-plume';
+import { JET_RAMP } from './rocket-flame';
 import {
   LANDER_PROPELLANT_CLASS,
   landerPropellantClassOf,
@@ -45,7 +45,7 @@ describe('a powered lunar landing with a contact beat', () => {
     });
     scene.scene.traverse((o) => {
       if (o.userData.flightOnly) probes = o;
-      if (o.type === 'Group' && o.rotation.z === Math.PI && o.children.length === 2) plume = o;
+      if (o.name === 'retro-plume') plume = o;
     });
     vehicle = probes;
     while (vehicle.parent && vehicle.parent !== scene.scene) vehicle = vehicle.parent;
@@ -535,7 +535,11 @@ describe('a single-engine lander’s flame starts at its bell and burns down', (
       const plume = sc.scene.getObjectByName('retro-plume')!;
       expect(plume.visible).toBe(true);
       const exitY = plume.parent!.getWorldPosition(new THREE.Vector3()).y;
-      const b = new THREE.Box3().setFromObject(plume);
+      // the jet's meshes: its glow sprite is light at the nozzle plane, wider than the bell
+      const b = new THREE.Box3();
+      plume.traverse((o) => {
+        if ((o as THREE.Mesh).isMesh) b.expandByObject(o, true);
+      });
       const tol = (b.max.y - b.min.y) * 0.02;
       expect(b.max.y).toBeLessThanOrEqual(exitY + tol);
       expect(b.min.y).toBeLessThan(exitY);
@@ -546,14 +550,25 @@ describe('a single-engine lander’s flame starts at its bell and burns down', (
 // Operator 2026-11-30 ("cover 2 things not covered"): every landing burns as its engine does
 // (lander-propellant.ts), not one orange flame for the LM, the Mars sky cranes and Blue Moon alike.
 describe('a landing flame burns as its propellant does', () => {
-  const outerOf = (siteId: string, body: 'moon' | 'mars'): number => {
+  const outerOf = (siteId: string, body: 'moon' | 'mars'): number[] => {
     const sc = createDescentScene({ aspect: 1.6, body, siteId, durationS: 600, events: [] });
-    // the sky cranes burn from their eight engines (mlePlume), the others from the retro plume
-    const layer =
-      sc.scene.getObjectByName('mlePlume') ?? sc.scene.getObjectByName('retro-plume')?.children[0];
-    const hex = ((layer as THREE.Mesh).material as THREE.MeshBasicMaterial).color.getHex();
+    // the sky cranes burn from their eight engines' jets, the others from the retro plume's
+    let jet: THREE.Mesh | undefined;
+    const root =
+      sc.scene.getObjectByName('mlePlume')?.parent ?? sc.scene.getObjectByName('retro-plume')!;
+    root.traverse((o) => {
+      if (
+        !jet &&
+        (o as THREE.Mesh).isMesh &&
+        (o as THREE.Mesh).material instanceof THREE.ShaderMaterial
+      )
+        jet = o as THREE.Mesh;
+    });
+    const mid = (
+      (jet!.material as THREE.ShaderMaterial).uniforms.uMid.value as THREE.Vector3
+    ).toArray();
     sc.dispose();
-    return hex;
+    return mid;
   };
   beforeAll(async () => {
     await preloadDescentModels();
@@ -568,12 +583,12 @@ describe('a landing flame burns as its propellant does', () => {
     ['viking1-lander', 'mars', 'hydrazine'],
     ['zhurong', 'mars', 'hypergolic'],
   ] as const)('%s burns %s', (siteId, body, cls) => {
-    expect(outerOf(siteId, body)).toBe(PLUME_LOOK[cls].outer);
+    expect(outerOf(siteId, body)).toEqual(JET_RAMP[cls].mid);
   });
 
   it('a lander no source names the propellant of keeps the default flame', () => {
     expect(landerPropellantClassOf('change3')).toBeNull();
-    expect(outerOf('change3', 'moon')).toBe(0xff8a3c);
+    expect(outerOf('change3', 'moon')).toEqual(JET_RAMP.kerosene.mid);
   });
 
   it('every sourced lander has its evidence, and only those', () => {

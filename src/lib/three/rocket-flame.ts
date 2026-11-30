@@ -21,7 +21,13 @@ export const JET_RAMP: Record<
     diamonds: number;
   }
 > = {
-  hydrazine: { white: [0.96, 0.97, 1], mid: [0.82, 0.86, 1], tail: [0.6, 0.64, 0.8], diamonds: 2 },
+  // dim: an additive jet's brightness is its colour, and decomposed hydrazine is all but clear
+  hydrazine: {
+    white: [0.62, 0.65, 0.74],
+    mid: [0.42, 0.46, 0.58],
+    tail: [0.24, 0.27, 0.36],
+    diamonds: 2,
+  },
   methalox: { white: [1, 0.97, 0.88], mid: [1, 0.58, 0.24], tail: [0.62, 0.36, 0.62], diamonds: 6 },
   kerosene: { white: [1, 0.95, 0.8], mid: [1, 0.55, 0.16], tail: [0.72, 0.3, 0.1], diamonds: 4 },
   hydrolox: { white: [0.95, 0.97, 1], mid: [0.72, 0.8, 1], tail: [0.42, 0.48, 0.8], diamonds: 8 },
@@ -139,13 +145,16 @@ function glowTexture(): THREE.DataTexture {
 
 /**
  * One jet per nozzle at `nozzles` (x, z in metres), each `nozzleR` at the exit and `len` long,
- * plus a glow at the nozzle plane, coloured as `cls` burns.
+ * plus a glow at the nozzle plane, coloured as `cls` burns. `fan` is the sheath's width at its
+ * end in exit radii: about 3 in air, which holds a jet in; in vacuum the exhaust opens into a
+ * wide fan from the bell (the landers, W8 shot 3).
  */
 export function createRocketFlame(
   nozzles: [number, number][],
   nozzleR: number,
   len: number,
   cls: PropellantClass,
+  fan = 3.4,
 ): RocketFlame {
   const group = new THREE.Group();
   // a wide faint sheath and a narrow hot core per nozzle; shared materials
@@ -153,7 +162,7 @@ export function createRocketFlame(
   const core = jetMaterial(len * 0.55, 1.4, 1, cls);
   const jets: THREE.Mesh[] = [];
   for (const [x, z] of nozzles) {
-    const outer = jet(nozzleR * 1.1, nozzleR * 3.4, len, sheath);
+    const outer = jet(nozzleR * 1.1, nozzleR * fan, len, sheath);
     const inner = jet(nozzleR * 0.8, nozzleR * 0.9, len * 0.55, core);
     outer.position.set(x, 0, z);
     inner.position.set(x, 0, z);

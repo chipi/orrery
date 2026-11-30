@@ -1,5 +1,7 @@
+// @vitest-environment jsdom
 import { describe, it, expect } from 'vitest';
-import { DUST_GRAINS, dustGrainAt } from './descent-dust';
+import * as THREE from 'three';
+import { createDustStream, DUST_GRAINS, dustGrainAt } from './descent-dust';
 
 const all = (t: number, airless: boolean) =>
   Array.from({ length: DUST_GRAINS }, (_, i) => dustGrainAt(i, t, airless));
@@ -38,5 +40,34 @@ describe('engine dust (W8 G4)', () => {
     const b = r(10.1);
     // Unless it was reborn in between, it is further out.
     expect(b > a || b < 1).toBe(true);
+  });
+});
+
+// W8 shot 3: grains alone read as specks from a camera on the surface; on an airless body the
+// stream also lays a streaked sheet over the ground. A grain past the lens is capped in size.
+describe('the dust sheet and the grain cap', () => {
+  it('lays a flat sheet on an airless body only, shown while the engine blows', () => {
+    const moon = createDustStream(0x9a968e, 1, true);
+    const mars = createDustStream(0xa0583a, 1, false);
+    expect(mars.sheet).toBeNull();
+    const sheet = moon.sheet!;
+    expect(sheet).not.toBeNull();
+    const box = new THREE.Box3().setFromObject(sheet);
+    expect(box.max.y - box.min.y).toBeLessThan(1e-6);
+    expect(box.min.y).toBeGreaterThan(0);
+    moon.update(1, 0, 1);
+    expect(sheet.visible).toBe(false);
+    moon.update(1, 0.6, 1);
+    expect(sheet.visible).toBe(true);
+    expect((sheet.material as THREE.ShaderMaterial).uniforms.uK.value).toBeGreaterThan(0);
+  });
+
+  it('caps a grain near the lens at a few tens of pixels', () => {
+    const { points } = createDustStream(0x9a968e, 1, true);
+    const shader = {
+      vertexShader: 'gl_PointSize = size;\n#include <logdepthbuf_vertex>',
+    } as unknown as THREE.WebGLProgramParametersWithUniforms;
+    (points.material as THREE.PointsMaterial).onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+    expect(shader.vertexShader).toMatch(/gl_PointSize = min\(gl_PointSize, \d+\.\d\)/);
   });
 });

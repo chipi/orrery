@@ -142,12 +142,14 @@ export interface PlumeLook {
 }
 
 export const PLUME_LOOK: Record<PropellantClass, PlumeLook> = {
+  // Dim, not white: an additive flame's brightness is its colour, and decomposed hydrazine is all
+  // but clear.
   hydrazine: {
-    outer: 0xd8e2ff,
+    outer: 0x5a6680,
     outerOpacity: 0.05,
-    inner: 0xeef2ff,
+    inner: 0x8892ad,
     innerOpacity: 0.14,
-    core: 0xffffff,
+    core: 0xc8d0e4,
     coreOpacity: 0.4,
     diamonds: 1,
     hot: 0.5,
@@ -220,22 +222,6 @@ export const PLUME_LOOK: Record<PropellantClass, PlumeLook> = {
     opaque: false,
   },
 };
-
-/** Colours flame layers given outer, inner, core (repeating per engine) as `cls` burns, keeping
- *  each layer's own opacity: the landers' flames are tuned to read against a lit surface, and how
- *  faint a near-clear exhaust should be drawn is W8-S6's open question. */
-export function tintPlumeLayers(
-  layers: THREE.Object3D[],
-  cls: PropellantClass,
-  perEngine = 2,
-): void {
-  const look = PLUME_LOOK[cls];
-  const colours = [look.outer, look.inner, look.core];
-  layers.forEach((o, i) => {
-    const mat = (o as THREE.Mesh).material as THREE.MeshBasicMaterial | undefined;
-    mat?.color.setHex(colours[i % perEngine]);
-  });
-}
 
 /** Recolours a flame built as [outer cone, inner cone, core] (the ascent plumes) for a propellant. */
 export function applyPlumeLook(flame: THREE.Object3D, cls: PropellantClass): void {

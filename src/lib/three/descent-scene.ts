@@ -22,7 +22,8 @@ import {
   makeGroundTexture,
 } from './descent-ground';
 import * as THREE from 'three';
-import { plumeCone, tintPlumeLayers } from './engine-plume';
+import { plumeCone } from './engine-plume';
+import { createRocketFlame, type RocketFlame } from './rocket-flame';
 import { landerPropellantClassOf } from '$lib/physics/propulsion/lander-propellant';
 import { buildDescentShots, descentPoseAt, shotAt } from '../orbital/descent-director';
 import { lunarSkyAt, surfaceVector, type LunarSky } from '../orbital/lunar-sky';
@@ -667,27 +668,40 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
 
   scene.add(vehicle);
 
-  // Retro plume — a layered downward exhaust, lit only while braking (engine-plume.ts, shared
-  // with the launch and the booster returns, so every flame reads alike).
+  // Retro plume, lit only while braking: the same glowing-gas jet as every booster landing
+  // (rocket-flame.ts), from the exit downstream, coloured as the landing engine burns
+  // (lander-propellant.ts; a lander no source names keeps the default) and shaped to the air it
+  // fires into: in vacuum the exhaust opens from the bell into a wide fan, in Mars's thin air less,
+  // in Earth's air (and under a Starship) it holds a column. Layered cones, widest at the nozzle
+  // and coming to a point, read as solid geometry (operator 2026-11-30: "perfect cones").
+  const landingFlip = opts.events?.some((e) => e.type === 'landing_flip') ?? false;
+  const burns = landerPropellantClassOf(opts.siteId) ?? 'kerosene';
+  const spread = body === 'earth' || landingFlip ? 3.4 : body === 'mars' ? 5 : 7;
+  const landingJet = createRocketFlame([[0, 0]], rBodyRef * 0.22, vehLen * 0.32, burns, spread);
+  landingJet.group.rotation.z = Math.PI; // the plume group below is turned to fire down
+  const jets: RocketFlame[] = [landingJet];
+  // How much of the exhaust shows: decomposed hydrazine is all but clear (Viking's and the sky
+  // crane's plumes are invisible in every frame of film), a hypergolic plume in vacuum a faint
+  // glow (the Apollo LM's in the 16 mm landing films); what shows is the dust they raise.
+  const jetGain = burns === 'hydrazine' ? 0.28 : burns === 'hypergolic' ? 0.3 : 1;
   const plume = new THREE.Group();
-  plume.add(
-    plumeCone(rBodyRef * 0.7, vehLen * 0.3, 0xff8a3c, 0.16),
-    plumeCone(rBodyRef * 0.45, vehLen * 0.22, 0xffcf80, 0.4),
-  );
-  // Raptors burn white-hot at the core: orange alone vanishes against Mars's orange ground.
-  if (opts.events?.some((e) => e.type === 'landing_flip'))
-    plume.add(plumeCone(rBodyRef * 0.3, vehLen * 0.28, 0xffffff, 0.75));
-  // Each cone burns from the exit downstream: drawn centred, half of every flame sat inside the
-  // hull and a short one (Blue Moon's) hid behind the legs (W8).
-  for (const m of plume.children as THREE.Mesh[])
-    m.position.y = (m.geometry as THREE.ConeGeometry).parameters.height / 2;
-  // Coloured as the landing engine burns (lander-propellant.ts), the sky crane's eight engines
-  // too; a lander no source names the propellant of keeps the default flame.
-  const burns = landerPropellantClassOf(opts.siteId);
-  if (burns) {
-    tintPlumeLayers(plume.children, burns, plume.children.length);
-    const mle = model.descentStage?.userData.plumes as THREE.Object3D[] | undefined;
-    if (mle) tintPlumeLayers(mle, burns);
+  plume.add(landingJet.group);
+  // The sky crane's eight engines: the model's cones become jets from each bell (Mars, hydrazine).
+  for (const cone of (model.descentStage?.userData.plumes as THREE.Mesh[] | undefined) ?? []) {
+    const g = cone.geometry as THREE.ConeGeometry;
+    // two cones per engine, outer first: one jet each
+    if (g.parameters.radius < 0.3) {
+      (cone.material as THREE.Material).visible = false;
+      continue;
+    }
+    (cone.material as THREE.Material).visible = false;
+    const j = createRocketFlame([[0, 0]], 0.15, g.parameters.height * 1.2, burns, spread);
+    j.group.position.y = g.parameters.height / 2; // the cone's apex, at the bell's exit
+    j.group.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) o.name = 'mlePlume'; // not part of the stage's framed bounds
+    });
+    cone.add(j.group);
+    jets.push(j);
   }
   plume.name = 'retro-plume';
   plume.rotation.z = Math.PI; // fire down (−Y)
@@ -696,20 +710,10 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   // A lander with its engine exits known burns a plume at each (Viking's three pods, the deck
   // landers' three), and cuts them at contact; others burn the one central plume.
   const sitePlumes = (model.plumeSites ?? []).map((at) => {
+    // A clone shares the jet's materials, so the one update drives every exit. (Cloning the
+    // materials dropped their shading hook: Viking's three burned as flat white cones.)
     const c = plume.clone();
     c.name = 'site-plume';
-    // Each exit burns from its nozzle, base on the exit and tip downstream (the cones are drawn
-    // centred, which buried half of every small plume in the hull), and brighter than the one
-    // central retro so a ring of small thrusters reads against a lit surface.
-    for (const m of c.children as THREE.Mesh[]) {
-      const g = m.geometry as THREE.ConeGeometry;
-      m.position.y = g.parameters.height / 2;
-      m.material = (m.material as THREE.MeshBasicMaterial).clone();
-      (m.material as THREE.MeshBasicMaterial).opacity = Math.min(
-        0.9,
-        (m.material as THREE.MeshBasicMaterial).opacity * 2.5,
-      );
-    }
     c.position.copy(at);
     c.visible = false;
     model.root.add(c);
@@ -870,6 +874,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     ? null
     : createDustStream(dustColor, vehLen, body === 'moon' || body === 'mercury');
   if (dustStream) scene.add(dustStream.points);
+  if (dustStream?.sheet) scene.add(dustStream.sheet);
 
   // Crash debris: a few dark pieces thrown out of the impact, shown from touchdown.
   const debris = new THREE.Group();
@@ -1556,10 +1561,11 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       const flick = 1 + 0.1 * Math.sin(frame * 0.7) + 0.05 * Math.sin(frame * 1.9);
       plume.scale.set(plumeK, flick * plumeK * (small ? 0.4 : 1), plumeK);
       for (const v of vernierPlumes) v.scale.set(0.3 * plumeK, 0.3 * flick * plumeK, 0.3 * plumeK);
-      const lowK = isViking && s.altKm * 1000 < 40 ? 1.6 : 1;
+      const lowK = isViking ? 0.7 : 1;
       for (const c of sitePlumes)
         c.scale.set(plumeK * 0.8 * lowK, flick * plumeK * 0.8 * lowK, plumeK * 0.8 * lowK);
     }
+    for (const j of jets) j.update(s.t, jetGain);
 
     // Entry attitude flip (Earth crewed re-entry, RFC-034 §13): the capsule comes
     // off the deorbit burn falling TIP-FIRST (nose down), then rotates to HEAT-

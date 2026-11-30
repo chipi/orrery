@@ -271,8 +271,38 @@ function shotPoseAt(
   const distFor = (r: number, fill: number, fov: number): number => r / (fill * halfTan(fov));
   const floor = -altKm + subject.core.r * 0.15; // never below the ground
 
+  if (sh.kind === 'ground' && !subject.capsule) {
+    // W8 shot 3, landing in its own dust: low on the surface, a lens taking in the craft and the
+    // ground under it, so the sheets the engine blows off race out across the lower frame toward
+    // the lens (flat on the Moon, billowing on Mars: descent-dust.ts). The aim sits between the
+    // craft and the ground beneath it; the camera stands off in proportion to the craft's height,
+    // so it never looks steeply up at a craft against the black sky, and closes in to under four
+    // radii as it lands. From 9 radii off aimed at the craft, the ground was a strip at the
+    // frame's foot and the dust a line on the horizon.
+    const { cy, r } = subject.core;
+    const ground = -altKm;
+    const d = Math.max(r * 3.6, (cy - ground) * 2.2);
+    const x = Math.sin(sh.az) * d;
+    const z = Math.cos(sh.az) * d;
+    const pos: [number, number, number] = [x, floor + r * 0.25, z];
+    const target: [number, number, number] = [0, lerp(cy, ground + r * 0.3, 0.55), 0];
+    // Tall enough for the craft's top and the ground under it; wide enough for the craft across
+    // (a phone's narrow frame cut InSight's arrays), each with a margin.
+    const halfV = Math.atan((Math.max(cy + r - target[1], target[1] - ground) * 1.25) / d);
+    // the craft about three fifths of the width at most: legs and plumes reach past its radius
+    const halfFromW = Math.atan((r * 1.6) / d / Math.min(1, aspect));
+    const fov = Math.min(80, Math.max(24, (2 * Math.max(halfV, halfFromW)) / DEG));
+    // A frame taller than the craft needs (a phone's) puts the ground under the craft about half
+    // way down the lower frame, the dust sheet across it, the craft's top still inside.
+    if (halfFromW > halfV) {
+      const tanHalf = Math.tan((fov * DEG) / 2) * d;
+      target[1] = Math.max(ground + 0.45 * tanHalf, cy + r * 1.1 - 0.9 * tanHalf);
+    }
+    return { pos, target, fov };
+  }
+
   if (sh.kind === 'ground') {
-    // Fixed on the surface, a few craft-lengths off, tracking the craft with a long lens.
+    // A capsule: fixed on the surface, a few craft-lengths off, tracking it with a long lens.
     const d = subject.core.r * 9;
     const x = Math.sin(sh.az) * d;
     const z = Math.cos(sh.az) * d;

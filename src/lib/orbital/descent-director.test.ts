@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import {
   buildDescentShots,
@@ -40,10 +41,11 @@ describe('descent director', () => {
   it("a capsule's ground shot sits it low in a wider frame, the canopy's risers above it", () => {
     const t = 435 - 5;
     const subj = { core: { cy: 0, r: 2 }, whole: { cy: 0, r: 4 } };
-    const lander = descentPoseAt(shots, t, subj, 0.05, 1.6);
     const capsule = descentPoseAt(shots, t, { ...subj, capsule: true }, 0.05, 1.6);
     expect(capsule.target[1]).toBeGreaterThan(subj.core.cy + subj.core.r);
-    expect(capsule.fov).toBeGreaterThan(lander.fov * 1.5);
+    // wide: a fifth of the frame for the capsule (it was compared with the lander's long lens,
+    // which shot 3 replaced with a wide low one)
+    expect(capsule.fov).toBeGreaterThan(40);
   });
 
   it('varies the shots: no kind twice in a row, several kinds over the descent', () => {
@@ -186,4 +188,38 @@ describe('the sky crane from above (W8 shot 12)', () => {
     // Steeply down: within about 15 degrees of straight down.
     expect(-d[1] / Math.hypot(d[0], d[1], d[2])).toBeGreaterThan(Math.cos((15 * Math.PI) / 180));
   });
+});
+
+// W8 shot 3, landing in its own dust: low and close, the ground under the craft well into the
+// frame, so the sheets of dust race out across it toward the lens (For All Mankind's LM; on the
+// Moon they stay flat, on Mars they billow). From 9 craft radii off and aimed at the craft's
+// centre the ground was a strip at the frame's foot and the dust a line on the horizon.
+describe('the ground shot sees the dust', () => {
+  const project = (pose: ReturnType<typeof descentPoseAt>, aspect: number, p: number[]) => {
+    const cam = new THREE.PerspectiveCamera(pose.fov, aspect, 0.001, 1e4);
+    cam.position.set(...pose.pos);
+    cam.lookAt(...pose.target);
+    cam.updateMatrixWorld(true);
+    return new THREE.Vector3(...p).project(cam);
+  };
+  const lander = { core: { cy: 0.36, r: 0.5 }, whole: { cy: 0.36, r: 0.5 } };
+  for (const aspect of [1.6, 390 / 844]) {
+    it(`aspect ${aspect.toFixed(2)}: ground in the lower frame, craft whole, camera low and close`, () => {
+      for (const alt of [2, 0.6, 0.2, 0.05]) {
+        const pose = descentPoseAt(shots, 435 - 3, lander, alt, aspect);
+        // camera above the ground, within about five craft radii, low
+        expect(pose.pos[1]).toBeGreaterThan(-alt);
+        expect(pose.pos[1]).toBeLessThan(-alt + lander.core.r * 0.5);
+        if (alt < 1) expect(Math.hypot(pose.pos[0], pose.pos[2])).toBeLessThan(lander.core.r * 6.5);
+        // the craft's top and its feet in frame
+        for (const y of [lander.core.cy + lander.core.r, lander.core.cy - lander.core.r]) {
+          const s = project(pose, aspect, [0, y, 0]);
+          expect(Math.abs(s.y), `alt ${alt} y ${y}`).toBeLessThan(0.95);
+        }
+        // the ground under the craft (where the dust leaves) well below the frame's centre
+        if (alt < 1)
+          expect(project(pose, aspect, [0, -alt, 0]).y, `alt ${alt}`).toBeLessThan(-0.25);
+      }
+    });
+  }
 });

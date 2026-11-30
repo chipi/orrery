@@ -83,7 +83,7 @@ export type ShotFamily =
 
 export type ShotKind = 'opening' | 'pool' | 'beat' | 'kept';
 export type Ease = 'smooth' | 'linear' | 'out';
-export type OpeningId = 'tower_clear' | 'pad_wide' | 'overhead_drop' | 'pad_dusk';
+export type OpeningId = 'tower_clear' | 'pad_wide' | 'overhead_drop' | 'pad_dusk' | 'straight_down';
 
 /** Keyframes [progress 0→1, value]; eased between neighbours. */
 export type KF = [number, number][];
@@ -177,6 +177,8 @@ export interface DirectorInputs {
   reducedMotion?: boolean;
   /** Review overrides. */
   force?: { opening?: OpeningId; light?: LightId; cover?: CoverId };
+  /** The mission's opening for variety (ADR-101 OPENING_VARIETY), in place of the drawn one. */
+  opening?: OpeningId;
   /** The real launch instant and pad (a real mission with a time of day): the light comes from
    *  the Sun there. Absent for a Plan flight or a date-only mission: the light is seeded. */
   launch?: LaunchInstant;
@@ -483,6 +485,9 @@ const SIGNATURE: Record<
     pool: { lookdown_chase: 2.5, overhead_drop: 2.5, threeq_high: 1.5, lookdown_high: 1.4 },
   },
   'falcon-9': { pool: { lowangle_hero: 2, wide_trail: 1.8, push_in: 1.3 } },
+  // W8 shot 13: the Saturn V seen from straight above, climbing at the lens (about half of the
+  // Apollo launches draw it; the others keep their openings, ADR-101 variety).
+  'saturn-v': { opening: { straight_down: 3 } },
   'atlas-v': { pool: { wide_trail: 1.5, threeq_low: 1.5 } },
 };
 
@@ -491,6 +496,8 @@ const OPENING_WEIGHTS: Record<OpeningId, number> = {
   pad_wide: 1,
   overhead_drop: 0.8,
   pad_dusk: 0.8,
+  // Only where a vehicle's signature weights it (the Saturn V).
+  straight_down: 0,
 };
 
 // ─── Easing and channel evaluation ──────────────────────────────────────────
@@ -806,15 +813,18 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
   // The real Sun at the pad when the real launch instant is known (else null: seeded light).
   const realSun = inp.launch ? sunAt(inp.launch.utcMs, inp.launch.latDeg, inp.launch.lonDeg) : null;
   const realLight = realSun ? lightFromSunElevation(realSun.elevDeg) : null;
-  const rolledOpening: OpeningId =
-    inp.force?.opening ??
-    pickWeighted<OpeningId>(
-      r,
-      (Object.keys(OPENING_WEIGHTS) as OpeningId[]).map((id) => [
-        id,
-        OPENING_WEIGHTS[id] * (sig?.opening?.[id] ?? 1),
-      ]),
-    );
+  // Drawn even when overridden, so the rest of the plan's draws stay as they were.
+  const drawnOpening = pickWeighted<OpeningId>(
+    r,
+    (Object.keys(OPENING_WEIGHTS) as OpeningId[]).map((id) => [
+      id,
+      // A zero base weight is an opening only a vehicle's signature unlocks, at its weight.
+      OPENING_WEIGHTS[id] === 0
+        ? (sig?.opening?.[id] ?? 0)
+        : OPENING_WEIGHTS[id] * (sig?.opening?.[id] ?? 1),
+    ]),
+  );
+  const rolledOpening: OpeningId = inp.force?.opening ?? inp.opening ?? drawnOpening;
   // The dusk opening is a dusk look: a real daylight launch takes the plain pad-level wide.
   const opening: OpeningId =
     !inp.force?.opening &&
@@ -871,6 +881,25 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
         },
       }),
     );
+  } else if (opening === 'straight_down') {
+    shots.push(
+      base({
+        id: 'straight_down_open',
+        family: 'overhead',
+        tStart: 0,
+        tEnd: openEnd,
+        // Just over the escape tower, a few degrees off the axis (so the frame's roll holds),
+        // riding up with the stack: the nose large, the smoke spreading over the pad below and
+        // the ground falling away (the Apollo 13 film's launch from above).
+        ch: {
+          az: lin(30, 40),
+          el: lin(84, 81),
+          dist: lin(1.25, 1.6),
+          fov: lin(58, 52),
+          look: lin(0.95, 0.85),
+        },
+      }),
+    );
   } else if (opening === 'overhead_drop') {
     shots.push(
       base({
@@ -913,7 +942,10 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
       light: inp.force?.light ?? (opening === 'pad_dusk' && !realSun ? 'dusk' : undefined),
       cover: inp.force?.cover,
     },
-    opening === 'pad_wide' || opening === 'pad_dusk' || opening === 'overhead_drop',
+    opening === 'pad_wide' ||
+      opening === 'pad_dusk' ||
+      opening === 'overhead_drop' ||
+      opening === 'straight_down',
     realSun,
   );
 
@@ -1249,7 +1281,9 @@ function channelPose(
     }
     [px, py, pz] = at(d);
   }
-  if (!reduced) {
+  // Looking almost straight down, a wobble swings the frame's roll: such a shot holds still.
+  const steep = Math.abs(py - ty) > 3 * Math.hypot(px - tx, pz);
+  if (!reduced && !steep) {
     const wob = vehLen * 0.025;
     px += Math.sin(s.t * 0.7) * wob;
     py += Math.cos(s.t * 0.9) * wob;

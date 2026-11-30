@@ -7,6 +7,8 @@
  * mission-direction.test.ts).
  */
 
+import type { OpeningId } from '$lib/orbital/ascent-director';
+
 /** The film look of a flight's time: 16 mm film, video, or today's clean long-lens coverage. */
 export type Era = 'film16' | 'video' | 'digital';
 
@@ -214,6 +216,47 @@ export function signatureFactsHold(d: MissionDirection, f: SignatureFacts): bool
     case 'csm_window':
       return f.hasReturnProfile === true && d.eyes.includes('crew');
   }
+}
+
+/**
+ * ADR-101's variety rule for launch openings: the seeded opening, except where it would repeat the
+ * opening (and signature) of the mission before it in its rocket family, in catalogue order. Kept
+ * free of repeats by mission-direction.test.ts, which replays every family; never pad_dusk (a
+ * daylight launch turns it into pad_wide).
+ */
+export const OPENING_VARIETY: Readonly<Record<string, OpeningId>> = {
+  mars3: 'tower_clear', // proton-k
+  dawn: 'tower_clear', // delta-ii
+  mangalyaan: 'tower_clear', // pslv
+  schiaparelli: 'overhead_drop', // proton-k
+  tianwen1: 'tower_clear', // long-march-5
+  slim: 'tower_clear', // h-iia
+  artemis3: 'overhead_drop', // sls-block-1
+  artemis5: 'tower_clear', // sls-block-1
+  'starship-mars-crew': 'pad_wide', // starship
+  'vega-2': 'pad_wide', // proton-k
+  ulysses: 'tower_clear', // space-shuttle-stack
+  apollo10: 'pad_wide', // saturn-v
+  'vostok-3': 'pad_wide', // vostok-k
+  'voskhod-1': 'pad_wide', // voskhod-11a57
+  'skylab-2': 'tower_clear', // saturn-ib
+  'skylab-4': 'pad_wide', // saturn-ib
+  inspiration4: 'tower_clear', // falcon-9
+  mariner10: 'tower_clear', // atlas-centaur
+  'osiris-rex': 'tower_clear', // atlas-v
+  dart: 'pad_wide', // falcon-9
+  gemini8: 'pad_wide', // titan-ii-glv
+  'soyuz-11': 'tower_clear', // soyuz
+  'sts-1': 'tower_clear', // space-shuttle-stack
+  'compton-gro': 'tower_clear', // space-shuttle-stack
+  mro: 'pad_wide', // atlas-v
+  jwst: 'pad_wide', // ariane-5
+  euclid: 'pad_wide', // falcon-9
+};
+
+/** The opening a mission's launch must use for variety, if any. */
+export function missionOpening(id: string): OpeningId | undefined {
+  return OPENING_VARIETY[id];
 }
 
 /** A mission's curated signature by id alone (null when it has none). */

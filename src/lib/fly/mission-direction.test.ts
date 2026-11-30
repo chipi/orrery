@@ -3,11 +3,15 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { missionLauncherId, LAUNCHER_ID_CANON } from '$lib/physics/ascent/launch-profile-registry';
 import { elevationAt, lunarSkyAt } from '$lib/orbital/lunar-sky';
+import { buildDirectorPlan } from '$lib/orbital/ascent-director';
 import {
   CURATED,
   eraOf,
   missionDirection,
   missionTone,
+  missionOpening,
+  missionSignature,
+  OPENING_VARIETY,
   signatureFactsHold,
   type CatalogueEntry,
   type SignatureFacts,
@@ -126,6 +130,39 @@ describe('mission direction (ADR-101)', () => {
     expect(missionTone('beresheet')).toBe('loss');
     expect(missionTone('perseverance')).toBe('triumph');
     expect(missionTone('apollo12')).toBe('routine');
+  });
+
+  it('no rocket family repeats an opening and signature back to back (variety rule)', () => {
+    const last = new Map<string, string>();
+    const clashes: string[] = [];
+    let launches = 0;
+    for (const m of index) {
+      const v = factsOf(m.id).launchVehicle;
+      if (!v) continue;
+      launches++;
+      const o = buildDirectorPlan({
+        vehicleId: v,
+        missionId: m.id,
+        opening: missionOpening(m.id),
+        events: [],
+        maxQt: 80,
+        duration: 700,
+        altAt: (t) => t * 0.1,
+        hasBoosters: false,
+      }).opening;
+      const key = `${o}|${missionSignature(m.id)}`;
+      if (last.get(v) === key) clashes.push(`${m.id} (${v}: ${o})`);
+      last.set(v, key);
+    }
+    expect(launches).toBeGreaterThan(120);
+    expect(clashes).toEqual([]);
+    for (const [id, o] of Object.entries(OPENING_VARIETY)) {
+      expect(
+        index.some((m) => m.id === id),
+        id,
+      ).toBe(true);
+      expect(o).not.toBe('pad_dusk');
+    }
   });
 
   it('dates its era by the flight year', () => {

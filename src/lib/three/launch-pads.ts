@@ -101,6 +101,8 @@ interface Mats {
   dark: THREE.MeshStandardMaterial;
   concrete: THREE.MeshStandardMaterial;
   paint: THREE.MeshStandardMaterial;
+  /** The flame trench seen into: a deep slot is near black whatever lights the pad. */
+  slot: THREE.MeshBasicMaterial;
 }
 
 const smooth01 = (x: number): number => {
@@ -211,12 +213,14 @@ function addStatic(kit: Kit, fn: (a: Acc) => void, name?: string): THREE.Group {
   return g;
 }
 
-/** Pad slab and the flame trench / pit (a dark strip along z). */
+/** Pad slab and the flame trench / pit: a flat dark slot along z on the slab's top. It was a box
+ *  standing proud of the slab, lit by the sun and the plume: from above (the straight-down launch
+ *  opening, W8 shot 13) it read as two solid bars across the pad. */
 function ground(kit: Kit, slabW: number, slabD: number, trenchW: number, trenchL: number): void {
   const s = kit.slab;
   addStatic(kit, (a) => {
     a.box(0, s / 2, 0, slabW, s, slabD, kit.mats.concrete);
-    a.box(0, s * 0.62, 0, trenchW, s * 1.25, trenchL, kit.mats.dark);
+    a.box(0, s * 1.01, 0, trenchW, s * 0.02, trenchL, kit.mats.slot);
   });
 }
 
@@ -271,9 +275,13 @@ function apolloLut(kit: Kit, rel: { towerM: number; masts: boolean }): void {
   addStatic(
     kit,
     (a) => {
-      a.lattice(22, 0, 12, 12, rel.towerM - 6, mats.steel);
-      a.mast(22, 0, 6, mats.steel);
-      a.box(22, rel.towerM - 6, 0, 14, 2.5, 14, mats.paint);
+      // The LUT is an open truss to the top, crowned by its hammerhead crane: a solid cap read
+      // from above as a big orange slab (W8 shot 13).
+      a.lattice(22, 0, 12, 12, rel.towerM, mats.steel);
+      const top = rel.towerM;
+      a.box(22, top + 1.2, 0, 1.2, 2.4, 1.2, mats.paint);
+      a.box(22, top + 2.6, 0, 1.0, 0.8, 24, mats.paint);
+      a.box(22, top + 2.0, -10, 0.6, 1.2, 0.6, mats.paint);
     },
     'pad-tower',
   );
@@ -577,6 +585,7 @@ export function buildStarbaseTowerM(): THREE.Group {
     dark: mk(0x1d1f24, 0.9, 0.1),
     concrete: mk(0x9b9a93, 0.9, 0.05),
     paint: mk(0xc9cbce, 0.7, 0.15),
+    slot: new THREE.MeshBasicMaterial({ color: 0x0b0c0e }),
   };
   const a = new Acc(mats);
   a.lattice(-24, 0, 10, 10, 146, mats.steel);
@@ -617,6 +626,7 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
     dark: mk(0x1d1f24, 0.9, 0.1),
     concrete: mk(0x9b9a93, 0.9, 0.05),
     paint: mk(spec.family === 'spacex' ? 0xc9cbce : 0xa9532f, 0.7, 0.15),
+    slot: new THREE.MeshBasicMaterial({ color: 0x0b0c0e }),
   };
   const root = new THREE.Group();
   root.name = `pad-${spec.variant}`;

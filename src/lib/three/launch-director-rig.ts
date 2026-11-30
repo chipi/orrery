@@ -9,6 +9,7 @@
  * and seeking never jump.
  */
 
+import { missionOpening } from '$lib/fly/mission-direction';
 import type { AscentScene } from './ascent-scene';
 import {
   directorTimesOnPlayClock,
@@ -97,6 +98,7 @@ export function createLaunchDirector(o: LaunchDirectorOptions): LaunchDirector {
     vehicleId: profile.id,
     missionId: o.missionId,
     seed: o.seed,
+    opening: o.missionId ? missionOpening(o.missionId) : undefined,
     launch: o.launch ?? undefined,
     ...directorTimesOnPlayClock(w, {
       events: summary.events,

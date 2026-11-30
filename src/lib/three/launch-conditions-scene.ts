@@ -14,7 +14,7 @@
 import * as THREE from 'three';
 import type { LaunchConditions, LightId } from '$lib/orbital/ascent-director';
 import type { AscentState } from '$lib/physics/ascent/ascent-physics';
-import type { AscentScene } from './ascent-scene';
+import { GENERIC_PAD, GENERIC_TOWER, type AscentScene } from './ascent-scene';
 import { SeparationBurst } from './separation-burst';
 import { buildPad, type PadBuild } from './launch-pads';
 import type { PadSpec } from '$lib/launches/pad-family';
@@ -573,6 +573,12 @@ export function attachLaunchConditions(
   if (pad?.spec) {
     padBuild = buildPad(pad.spec, pad.vehicleM ?? 55, vehLen);
     scene.add(padBuild.group);
+    for (const name of [GENERIC_PAD, GENERIC_TOWER]) {
+      const o = scene.getObjectByName(name);
+      if (!o) continue;
+      o.visible = false;
+      disposables.push({ dispose: () => void (o.visible = true) });
+    }
     owned.push(padBuild.group);
     disposables.push(padBuild);
   } else {
@@ -626,6 +632,9 @@ export function attachLaunchConditions(
   // ── Plume glow: a halo at the pad and a pool of light on the ground, lighting the smoke ──
   const glowTex = softGlowTexture();
   disposables.push(glowTex);
+  // The ground photo patch is transparent and drawn at renderOrder 2 (launch-ground.ts): the
+  // smoke, the plume glow and its pool are drawn after it, or seen from above it covers them.
+  const OVER_GROUND = 3;
   const glowSprite = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: glowTex,
@@ -636,6 +645,7 @@ export function attachLaunchConditions(
       depthWrite: false,
     }),
   );
+  glowSprite.renderOrder = OVER_GROUND;
   scene.add(glowSprite);
   owned.push(glowSprite);
   disposables.push(glowSprite.material);
@@ -650,6 +660,7 @@ export function attachLaunchConditions(
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), poolMat);
   pool.position.y = 0.01;
   pool.scale.setScalar(vehLen * 4.2);
+  pool.renderOrder = OVER_GROUND;
   scene.add(pool);
   owned.push(pool);
   disposables.push(poolMat, pool.geometry);
@@ -668,6 +679,7 @@ export function attachLaunchConditions(
       new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, opacity: 0 }),
     );
     sp.visible = false;
+    sp.renderOrder = OVER_GROUND;
     scene.add(sp);
     owned.push(sp);
     disposables.push(sp.material);

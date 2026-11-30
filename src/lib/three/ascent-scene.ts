@@ -395,6 +395,11 @@ export function buildPayload(
   return holder;
 }
 
+/** The placeholder pad disc and strongback: a launch with a modelled pad hides them (a dark disc
+ *  under the real pad's slab reads from above, W8 shot 13). */
+export const GENERIC_PAD = 'generic-pad';
+export const GENERIC_TOWER = 'generic-tower';
+
 /** Missions whose payload is a full Apollo CSM (with its launch escape tower). */
 const APOLLO_CSM_MISSIONS = new Set([
   'apollo7',
@@ -669,12 +674,14 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     padMat,
   );
   pad.position.y = vehLen * 0.025;
+  pad.name = GENERIC_PAD;
   scene.add(pad);
   const tower = new THREE.Mesh(
     new THREE.BoxGeometry(vehLen * 0.03, vehLen * 1.05, vehLen * 0.03),
     padMat,
   );
   tower.position.set(vehLen * 0.1, vehLen * 0.52, 0);
+  tower.name = GENERIC_TOWER;
   scene.add(tower);
 
   // ── Vehicle: the launcher's procedural model — a per-vehicle silhouette

@@ -509,7 +509,13 @@ describe('first seconds rise vertically (ground-relative)', () => {
     for (const [id, seed] of CFGS) {
       const p = byId(id);
       const lat = p.profile.launchSite?.lat ?? 28.5;
-      for (const opening of ['tower_clear', 'pad_wide', 'pad_dusk', 'overhead_drop'] as const) {
+      for (const opening of [
+        'tower_clear',
+        'pad_wide',
+        'pad_dusk',
+        'overhead_drop',
+        'straight_down',
+      ] as const) {
         const plan = planFor(p, { seed, force: { opening } });
         const xs: number[] = [];
         for (let t = 3; t <= 22; t += 1) {
@@ -627,7 +633,13 @@ describe('HUD-safe area (phones)', () => {
     for (const id of ['sls-block-1', 'space-shuttle-stack', 'atlas-v', 'falcon-9']) {
       const p = byId(id);
       const lat = p.profile.launchSite?.lat ?? 28.5;
-      for (const opening of ['tower_clear', 'pad_wide', 'pad_dusk', 'overhead_drop'] as const) {
+      for (const opening of [
+        'tower_clear',
+        'pad_wide',
+        'pad_dusk',
+        'overhead_drop',
+        'straight_down',
+      ] as const) {
         const plan = planFor(p, { seed: 3, force: { opening } });
         for (let t = 0; t <= 21; t += 1.5) {
           const s = groundRelative(sampleAscentAt(p.summary.states, t), lat);
@@ -650,7 +662,13 @@ describe('HUD-safe area (phones)', () => {
     for (const id of ['sls-block-1', 'space-shuttle-stack', 'falcon-9']) {
       const p = byId(id);
       const lat = p.profile.launchSite?.lat ?? 28.5;
-      for (const opening of ['tower_clear', 'pad_wide', 'pad_dusk', 'overhead_drop'] as const) {
+      for (const opening of [
+        'tower_clear',
+        'pad_wide',
+        'pad_dusk',
+        'overhead_drop',
+        'straight_down',
+      ] as const) {
         const plan = planFor(p, { seed: 3, force: { opening } });
         for (let t = 3; t <= 21; t += 2) {
           const s = groundRelative(sampleAscentAt(p.summary.states, t), lat);
@@ -791,5 +809,43 @@ describe('reduced motion', () => {
     const b = directedPoseAt(plan, sq.tEnd - 0.1, s, 1.2).pose.fov;
     expect(a).toBeCloseTo(b, 6);
     expect(a).toBeLessThan(30);
+  });
+});
+
+describe('liftoff straight down (W8 shot 13)', () => {
+  it('a share of the Saturn V launches open on it, no other rocket does', () => {
+    const sat = new Set<string>();
+    let n = 0;
+    for (let s = 0; s < 40; s++) {
+      const o = planFor(byId('saturn-v'), { seed: s }).opening;
+      sat.add(o);
+      if (o === 'straight_down') n++;
+    }
+    expect(n).toBeGreaterThan(8);
+    expect(n).toBeLessThan(32);
+    for (let s = 0; s < 40; s++)
+      expect(planFor(byId('falcon-9'), { seed: s }).opening).not.toBe('straight_down');
+  });
+
+  it('looks steeply down from just over the nose, riding up with the stack, over pad smoke', () => {
+    const p = byId('saturn-v');
+    const lat = p.profile.launchSite?.lat ?? 28.5;
+    const plan = planFor(p, { seed: 1, force: { opening: 'straight_down' } });
+    const at = (t: number) =>
+      directedPoseAt(plan, t, groundRelative(sampleAscentAt(p.summary.states, t), lat), 1.2).pose;
+    const range = (t: number) => {
+      const q = at(t);
+      return Math.hypot(q.tx - q.px, q.ty - q.py, q.tz - q.pz);
+    };
+    for (const t of [1, 10, 20]) {
+      const q = at(t);
+      const down = (q.py - q.ty) / Math.hypot(q.tx - q.px, q.ty - q.py, q.tz - q.pz);
+      expect(down, `T+${t}`).toBeGreaterThan(Math.sin((75 * Math.PI) / 180));
+    }
+    // Close all through: the nose stays large.
+    expect(range(20)).toBeLessThan(range(1) * 1.5);
+    expect(at(20).py).toBeGreaterThan(at(20).ty);
+    // The smoke the shot is about is always there.
+    expect(plan.conditions.padSmoke).toBe(true);
   });
 });

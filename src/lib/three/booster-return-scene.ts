@@ -491,7 +491,7 @@ export function createBoosterReturn(
     anchor(`engine-${spec.landingEngine}`).add(landingP);
     // Cold gas: a white translucent cone from the nozzle along its +z.
     const rcs = Array.from({ length: spec.rcsN }, (_, i) => {
-      const puff = plumeCone(0.32, 2.4, 0xffffff, 0.45, THREE.NormalBlending);
+      const puff = plumeCone(0.32, 2.4, 0xffffff, 0.45, THREE.NormalBlending, true);
       puff.rotation.x = -Math.PI / 2; // tip at the nozzle, opening along +z
       puff.position.z = 1.2;
       anchor(`rcs-${i}`).add(puff);

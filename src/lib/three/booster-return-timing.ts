@@ -24,3 +24,15 @@ export const RETURN_HOLD_S = LANDING_HOLD_S;
 export function returnWindow(l: BoosterReturnLanding): [number, number] {
   return [l.entryBurnS - RETURN_LEAD_S, l.touchdownS + RETURN_HOLD_S];
 }
+
+/** A tower catch with a sourced return (UXD-052 amendment): Super Heavy has no entry burn, so its
+ *  sourced boostback dates the return instead. */
+export type TowerCatchLanding = Landing & { boostbackEndS: number };
+
+/** The catch opens this long before the landing burn: Flight 5's "Super Heavy is supersonic" mark
+ *  (T+6:06) falls 22 s before its landing burn (docs/wip/2026-11-30-starship-flight-5-return-sourced.md). */
+export const CATCH_LEAD_S = 22;
+
+export function catchWindow(l: TowerCatchLanding): [number, number] {
+  return [l.landingBurnS - CATCH_LEAD_S, l.touchdownS + RETURN_HOLD_S];
+}

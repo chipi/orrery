@@ -22,6 +22,7 @@ import {
   makeGroundTexture,
 } from './descent-ground';
 import * as THREE from 'three';
+import { plumeCone } from './engine-plume';
 import { buildDescentShots, descentPoseAt, shotAt } from '../orbital/descent-director';
 import { lunarSkyAt, surfaceVector, type LunarSky } from '../orbital/lunar-sky';
 import { createDustStream } from './descent-dust';
@@ -665,18 +666,8 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
 
   scene.add(vehicle);
 
-  // Retro plume — a layered downward exhaust, lit only while braking.
-  const plumeCone = (r: number, len: number, color: number, opacity: number): THREE.Mesh =>
-    new THREE.Mesh(
-      new THREE.ConeGeometry(r, len, 24, 1, true),
-      new THREE.MeshBasicMaterial({
-        color,
-        transparent: true,
-        opacity,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      }),
-    );
+  // Retro plume — a layered downward exhaust, lit only while braking (engine-plume.ts, shared
+  // with the launch and the booster returns, so every flame reads alike).
   const plume = new THREE.Group();
   plume.add(
     plumeCone(rBodyRef * 0.7, vehLen * 0.3, 0xff8a3c, 0.16),

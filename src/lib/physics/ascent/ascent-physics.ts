@@ -172,6 +172,10 @@ export interface PartRecovery {
   entryBurnS?: number;
   /** Entry-burn cutoff, mission seconds; absent = the scene's estimated burn length. */
   entryBurnEndS?: number;
+  /** Boostback burn start and cutoff, mission seconds (Super Heavy: it has no entry burn, so a
+   *  sourced boostback is what dates its return); absent = not known. */
+  boostbackS?: number;
+  boostbackEndS?: number;
   /** Landing-burn start; absent = `LANDING_BURN_DEFAULT_S` before touchdown. */
   landingBurnS?: number;
   /** How the time is known: this flight's timeline, "about N minutes", or a sibling flight's. */

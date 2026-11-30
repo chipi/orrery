@@ -400,6 +400,22 @@ export function buildPayload(
 export const GENERIC_PAD = 'generic-pad';
 export const GENERIC_TOWER = 'generic-tower';
 
+/**
+ * The exhaust's shape against the air around it (W8, the operator's "same level of quality across
+ * all frames"): at sea level the air holds a first stage's jets to a long, fairly narrow column
+ * (here about half the vehicle's length); as the air thins the under-expanded jets balloon wider
+ * and longer, the great high-altitude plumes of ascent footage, to about three times as wide by
+ * 45 km. An upper stage fires in near-vacuum: long and wide from its first second. Multipliers on
+ * the layered plume's built size (outer cone about a quarter of the vehicle long). Tuned to
+ * footage, not sourced.
+ */
+export function plumeShapeAt(altKm: number, upper: boolean): { len: number; width: number } {
+  const thin = Math.min(1, Math.max(0, altKm / 45));
+  const t = thin * thin * (3 - 2 * thin);
+  if (upper) return { len: 2.6, width: 2.2 };
+  return { len: 2 + 1.2 * t, width: 1.8 + 1.4 * t };
+}
+
 /** Missions whose payload is a full Apollo CSM (with its launch escape tower). */
 const APOLLO_CSM_MISSIONS = new Set([
   'apollo7',
@@ -1403,11 +1419,10 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
         plumeStage = stageForPlume;
       }
       const flick = 1 + 0.09 * Math.sin(frame * 0.7) + 0.05 * Math.sin(frame * 1.9);
-      // Upper-stage plume is longer + thinner in vacuum; wider in thick air.
-      const vac = s.stageIndex >= 1 ? 1.6 : 1;
-      plume.scale.set(1, flick * vac, 1);
+      const { len, width } = plumeShapeAt(s.altKm, s.stageIndex >= 1);
+      plume.scale.set(width, flick * len, width);
       // Start just below the firing stage's nozzles (bells hang ~vehLen × 0.04 under it).
-      plume.position.y = anchorOf(firing).exitY - PLUME_HALF * flick * vac;
+      plume.position.y = anchorOf(firing).exitY - PLUME_HALF * flick * len;
     } else if (injecting) {
       // Post-SECO injection: the kick/upper stage re-lights — a long, thin
       // vacuum plume from the last stage's bell (the payload is still attached).

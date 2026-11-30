@@ -386,7 +386,7 @@ function flame(r: number, len: number, hot: number, cool: number): THREE.Group {
     [r * 0.45, len * 0.55, hot, 0.85],
   ] as const) {
     const cone = plumeCone(rr, ll, c, o);
-    cone.rotation.x = Math.PI; // apex at the nozzle, opening aft (-y)
+    cone.rotation.x = Math.PI; // wide end at the nozzle (y = 0), tapering aft (-y)
     cone.position.y = -ll / 2;
     g.add(cone);
   }

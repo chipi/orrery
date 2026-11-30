@@ -2713,6 +2713,7 @@ function buildStarship(vehLen: number): LauncherModel {
     dark,
   );
   hotStage.position.y = vehLen * 0.585;
+  hotStage.name = 'hot-stage-ring';
   booster.add(hotStage);
   root.add(booster);
 

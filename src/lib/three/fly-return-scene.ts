@@ -1037,7 +1037,7 @@ function exhaust(
     [r, len, cool, 0.5 * opacity],
     [r * 0.45, len * 0.55, hot, 0.85 * opacity],
   ] as const) {
-    const cone = plumeCone(rr, ll, c, o);
+    const cone = plumeCone(rr, ll, c, o, THREE.AdditiveBlending, true);
     cone.rotation.x = Math.PI; // apex to the nozzle
     cone.position.y = ll / 2;
     g.add(cone);

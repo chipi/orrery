@@ -29,9 +29,11 @@
   } from '$lib/three/landing-inset';
   import type { BoosterReturn } from '$lib/three/booster-return-scene';
   import {
+    catchWindow,
     returnLauncherFor,
     returnWindow,
     type BoosterReturnLanding,
+    type TowerCatchLanding,
   } from '$lib/three/booster-return-timing';
   import { resolveQualitySync } from '$lib/quality/quality-tier';
   import { resolveLaunchGround } from '$lib/three/launch-ground';
@@ -285,6 +287,22 @@
       ? { ...insetLanding, entryBurnS: insetLanding.entryBurnS }
       : null,
   );
+  /** A tower catch whose return is sourced (Super Heavy has no entry burn: its boostback dates
+   *  it) plays full frame too (W8 shot 1, UXD-052 amendment). */
+  const catchLanding = $derived<TowerCatchLanding | null>(
+    insetLanding?.site === 'tower' &&
+      insetLanding.outcome === 'caught' &&
+      insetLanding.timeClass === 'sourced' &&
+      insetLanding.boostbackEndS != null
+      ? { ...insetLanding, boostbackEndS: insetLanding.boostbackEndS }
+      : null,
+  );
+  // Fetch the return scene's module as the launch opens, so a seek straight into the return does
+  // not wait on the network for its first frames (the scene itself is still built near its time).
+  $effect(() => {
+    if (catchLanding) void import('$lib/three/tower-catch-scene');
+    else if (returnLanding) void import('$lib/three/booster-return-scene');
+  });
   /** Falcon Heavy's first centre core, which missed its drone ship: played after the pair. */
   const returnLost = $derived.by<BoosterReturnLanding | undefined>(() => {
     const l = landings.find((x) => x.outcome === 'lost' && x.site === 'droneship');
@@ -299,7 +317,7 @@
       ? [hudLabel('CENTRE CORE LOST'), ...(returnLost.siteNames ?? [])].join(' · ')
       : insetCaption,
   );
-  let returnScene: BoosterReturn | undefined;
+  let returnScene: Omit<BoosterReturn, 'landing'> | undefined;
   /** The scene module is imported on demand (route budget); set once the import is under way. */
   let returnLoading = false;
   let returnDisposed = false;
@@ -336,16 +354,26 @@
   /** The inset for this frame: posed at mission time, drawn into its frame's box. Built ~20 s
    *  before it opens (a flight that never gets there never pays for it), in the launch's light. */
   function insetView(): InsetView | null {
-    if (returnLanding) {
-      if (!returnLoading && t >= returnWindow(returnLanding)[0] - 20) {
+    if (returnLanding || catchLanding) {
+      const opens = returnLanding ? returnWindow(returnLanding)[0] : catchWindow(catchLanding!)[0];
+      if (!returnLoading && t >= opens - 20) {
         returnLoading = true;
-        const landing = returnLanding;
-        const light = director?.plan.conditions.light;
-        const launcher = returnLauncher ?? 'falcon-9';
-        const lost = returnLost;
-        void import('$lib/three/booster-return-scene').then(({ createBoosterReturn }) => {
-          if (!returnDisposed) returnScene = createBoosterReturn(landing, light, launcher, lost);
-        });
+        if (returnLanding) {
+          const landing = returnLanding;
+          const light = director?.plan.conditions.light;
+          const launcher = returnLauncher ?? 'falcon-9';
+          const lost = returnLost;
+          void import('$lib/three/booster-return-scene').then(({ createBoosterReturn }) => {
+            if (!returnDisposed) returnScene = createBoosterReturn(landing, light, launcher, lost);
+          });
+        } else {
+          const landing = catchLanding!;
+          const launcherId = insetLauncherId || profile.id;
+          const at = launchInstant;
+          void import('$lib/three/tower-catch-scene').then(({ createTowerCatch }) => {
+            if (!returnDisposed) returnScene = createTowerCatch(landing, launcherId, at);
+          });
+        }
       }
       const w = container.clientWidth;
       const h = container.clientHeight;
@@ -760,7 +788,7 @@
   <!-- Booster-landing inset (0.9.11 F2): the WebGL renderer draws the landing into this box at
        the flight's real landing time; the box is the frame and the caption. Scene content, so it
        stays when the HUD is hidden. -->
-  {#if returnLanding}
+  {#if returnLanding || catchLanding}
     <div
       class="return-cap"
       class:on={returnOn}

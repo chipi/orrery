@@ -3,8 +3,32 @@
  * drawn additively, bright where it is seen through its full depth and fading to nothing at its
  * silhouette, white-hot at the nozzle, orange downstream and a faint violet tail, with shock
  * diamonds near the nozzle and a running flicker. In metres, the nozzle exit at y = 0, firing -y.
+ * The ramp is the propellant's (`JET_RAMP`): it was tuned to Raptor footage, then lit Merlins too.
  */
 import * as THREE from 'three';
+import type { PropellantClass } from '$lib/physics/propulsion/propellant';
+
+/** White-hot at the exit, the body colour, the tail colour (linear RGB), and the shock-diamond
+ *  count: methane's violet tail (Super Heavy, New Glenn); kerosene's fuel-rich orange fading to a
+ *  sooty amber (the Falcon 9 landing burn); hydrogen pale blue and near-clear; hypergolics and
+ *  alcohol a translucent orange-pink; a solid stays white-yellow. Tuned to footage, not sourced. */
+export const JET_RAMP: Record<
+  PropellantClass,
+  {
+    white: [number, number, number];
+    mid: [number, number, number];
+    tail: [number, number, number];
+    diamonds: number;
+  }
+> = {
+  hydrazine: { white: [0.96, 0.97, 1], mid: [0.82, 0.86, 1], tail: [0.6, 0.64, 0.8], diamonds: 2 },
+  methalox: { white: [1, 0.97, 0.88], mid: [1, 0.58, 0.24], tail: [0.62, 0.36, 0.62], diamonds: 6 },
+  kerosene: { white: [1, 0.95, 0.8], mid: [1, 0.55, 0.16], tail: [0.72, 0.3, 0.1], diamonds: 4 },
+  hydrolox: { white: [0.95, 0.97, 1], mid: [0.72, 0.8, 1], tail: [0.42, 0.48, 0.8], diamonds: 8 },
+  hypergolic: { white: [1, 0.9, 0.8], mid: [1, 0.52, 0.34], tail: [0.7, 0.34, 0.3], diamonds: 4 },
+  solid: { white: [1, 0.99, 0.94], mid: [1, 0.86, 0.6], tail: [0.9, 0.7, 0.5], diamonds: 1 },
+  alcohol: { white: [1, 0.95, 0.85], mid: [1, 0.66, 0.36], tail: [0.6, 0.45, 0.6], diamonds: 7 },
+};
 
 const VERT = /* glsl */ `
   uniform float uLen;
@@ -26,6 +50,9 @@ const FRAG = /* glsl */ `
   uniform float uGain;
   uniform float uHot;
   uniform float uDiamonds;
+  uniform vec3 uWhite;
+  uniform vec3 uMid;
+  uniform vec3 uTail;
   varying float vS;
   varying vec3 vN;
   varying vec3 vV;
@@ -36,11 +63,8 @@ const FRAG = /* glsl */ `
     float along = exp(-2.4 * vS) * (1.0 - smoothstep(0.65, 1.0, vS));
     float diamonds = pow(0.5 + 0.5 * cos(6.2831 * vS * uDiamonds), 10.0) * exp(-6.0 * vS);
     float flicker = 0.82 + 0.18 * sin(vS * 41.0 - uTime * 47.0 + 3.0 * sin(vAng * 3.0 + uTime * 9.0));
-    vec3 white = vec3(1.0, 0.97, 0.88);
-    vec3 orange = vec3(1.0, 0.58, 0.24);
-    vec3 violet = vec3(0.62, 0.36, 0.62);
-    vec3 col = mix(white, orange, smoothstep(0.03 + 0.25 * uHot, 0.4 + 0.3 * uHot, vS));
-    col = mix(col, violet, smoothstep(0.45, 0.95, vS));
+    vec3 col = mix(uWhite, uMid, smoothstep(0.03 + 0.25 * uHot, 0.4 + 0.3 * uHot, vS));
+    col = mix(col, uTail, smoothstep(0.45, 0.95, vS));
     float a = uGain * depth * (along * flicker + 1.4 * diamonds);
     gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));
   }`;
@@ -52,7 +76,13 @@ export interface RocketFlame {
   dispose(): void;
 }
 
-function jetMaterial(len: number, gain: number, hot: number): THREE.ShaderMaterial {
+function jetMaterial(
+  len: number,
+  gain: number,
+  hot: number,
+  cls: PropellantClass,
+): THREE.ShaderMaterial {
+  const ramp = JET_RAMP[cls];
   return new THREE.ShaderMaterial({
     vertexShader: VERT,
     fragmentShader: FRAG,
@@ -61,7 +91,10 @@ function jetMaterial(len: number, gain: number, hot: number): THREE.ShaderMateri
       uTime: { value: 0 },
       uGain: { value: gain },
       uHot: { value: hot },
-      uDiamonds: { value: 6 },
+      uDiamonds: { value: ramp.diamonds },
+      uWhite: { value: new THREE.Vector3(...ramp.white) },
+      uMid: { value: new THREE.Vector3(...ramp.mid) },
+      uTail: { value: new THREE.Vector3(...ramp.tail) },
     },
     transparent: true,
     depthWrite: false,
@@ -106,17 +139,18 @@ function glowTexture(): THREE.DataTexture {
 
 /**
  * One jet per nozzle at `nozzles` (x, z in metres), each `nozzleR` at the exit and `len` long,
- * plus a glow at the nozzle plane.
+ * plus a glow at the nozzle plane, coloured as `cls` burns.
  */
 export function createRocketFlame(
   nozzles: [number, number][],
   nozzleR: number,
   len: number,
+  cls: PropellantClass,
 ): RocketFlame {
   const group = new THREE.Group();
   // a wide faint sheath and a narrow hot core per nozzle; shared materials
-  const sheath = jetMaterial(len, 0.9, 0);
-  const core = jetMaterial(len * 0.55, 1.4, 1);
+  const sheath = jetMaterial(len, 0.9, 0, cls);
+  const core = jetMaterial(len * 0.55, 1.4, 1, cls);
   const jets: THREE.Mesh[] = [];
   for (const [x, z] of nozzles) {
     const outer = jet(nozzleR * 1.1, nozzleR * 3.4, len, sheath);

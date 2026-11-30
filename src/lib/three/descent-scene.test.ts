@@ -4,6 +4,12 @@ import { beforeAll, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createDescentScene, sunShadowFrame, type DescentScene } from './descent-scene';
 import { preloadDescentModels } from './descent-landers';
+import { PLUME_LOOK } from './engine-plume';
+import {
+  LANDER_PROPELLANT_CLASS,
+  landerPropellantClassOf,
+} from '$lib/physics/propulsion/lander-propellant';
+import { LANDER_PROPELLANT_SOURCE } from '$lib/physics/propulsion/lander-propellant-sources';
 import {
   expandDescentProfile,
   type RawDescentProfile,
@@ -535,4 +541,48 @@ describe('a single-engine lander’s flame starts at its bell and burns down', (
       expect(b.min.y).toBeLessThan(exitY);
     },
   );
+});
+
+// Operator 2026-11-30 ("cover 2 things not covered"): every landing burns as its engine does
+// (lander-propellant.ts), not one orange flame for the LM, the Mars sky cranes and Blue Moon alike.
+describe('a landing flame burns as its propellant does', () => {
+  const outerOf = (siteId: string, body: 'moon' | 'mars'): number => {
+    const sc = createDescentScene({ aspect: 1.6, body, siteId, durationS: 600, events: [] });
+    // the sky cranes burn from their eight engines (mlePlume), the others from the retro plume
+    const layer =
+      sc.scene.getObjectByName('mlePlume') ?? sc.scene.getObjectByName('retro-plume')?.children[0];
+    const hex = ((layer as THREE.Mesh).material as THREE.MeshBasicMaterial).color.getHex();
+    sc.dispose();
+    return hex;
+  };
+  beforeAll(async () => {
+    await preloadDescentModels();
+  });
+
+  it.each([
+    ['apollo11', 'moon', 'hypergolic'],
+    ['blue-moon-mk1', 'moon', 'hydrolox'],
+    ['im-1', 'moon', 'methalox'],
+    ['luna16', 'moon', 'hypergolic'],
+    ['curiosity', 'mars', 'hydrazine'],
+    ['viking1-lander', 'mars', 'hydrazine'],
+    ['zhurong', 'mars', 'hypergolic'],
+  ] as const)('%s burns %s', (siteId, body, cls) => {
+    expect(outerOf(siteId, body)).toBe(PLUME_LOOK[cls].outer);
+  });
+
+  it('a lander no source names the propellant of keeps the default flame', () => {
+    expect(landerPropellantClassOf('change3')).toBeNull();
+    expect(outerOf('change3', 'moon')).toBe(0xff8a3c);
+  });
+
+  it('every sourced lander has its evidence, and only those', () => {
+    expect(Object.keys(LANDER_PROPELLANT_SOURCE).sort()).toEqual(
+      Object.keys(LANDER_PROPELLANT_CLASS).sort(),
+    );
+    for (const [id, s] of Object.entries(LANDER_PROPELLANT_SOURCE)) {
+      expect(s.source, id).not.toBe('');
+      expect(s.quote, id).not.toBe('');
+    }
+  });
 });

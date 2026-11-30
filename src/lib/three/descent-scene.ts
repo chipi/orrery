@@ -22,7 +22,8 @@ import {
   makeGroundTexture,
 } from './descent-ground';
 import * as THREE from 'three';
-import { plumeCone } from './engine-plume';
+import { plumeCone, tintPlumeLayers } from './engine-plume';
+import { landerPropellantClassOf } from '$lib/physics/propulsion/lander-propellant';
 import { buildDescentShots, descentPoseAt, shotAt } from '../orbital/descent-director';
 import { lunarSkyAt, surfaceVector, type LunarSky } from '../orbital/lunar-sky';
 import { createDustStream } from './descent-dust';
@@ -680,6 +681,14 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   // hull and a short one (Blue Moon's) hid behind the legs (W8).
   for (const m of plume.children as THREE.Mesh[])
     m.position.y = (m.geometry as THREE.ConeGeometry).parameters.height / 2;
+  // Coloured as the landing engine burns (lander-propellant.ts), the sky crane's eight engines
+  // too; a lander no source names the propellant of keeps the default flame.
+  const burns = landerPropellantClassOf(opts.siteId);
+  if (burns) {
+    tintPlumeLayers(plume.children, burns, plume.children.length);
+    const mle = model.descentStage?.userData.plumes as THREE.Object3D[] | undefined;
+    if (mle) tintPlumeLayers(mle, burns);
+  }
   plume.name = 'retro-plume';
   plume.rotation.z = Math.PI; // fire down (−Y)
   plume.visible = false;

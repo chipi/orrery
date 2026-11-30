@@ -199,6 +199,10 @@ class Acc {
   }
 }
 
+/** The flame trench seen from above: shadowed concrete. It was near-black, a pit or a black
+ *  wedge across the pad by daylight (W8-S10). */
+export const TRENCH_SHADE = 0x3b3a36;
+
 interface Kit {
   mats: Mats;
   root: THREE.Group;
@@ -224,6 +228,10 @@ function addStatic(kit: Kit, fn: (a: Acc) => void, name?: string): THREE.Group {
  *  opening, W8 shot 13) it read as two solid bars across the pad. */
 function ground(kit: Kit, slabW: number, slabD: number, trenchW: number, trenchL: number): void {
   const s = kit.slab;
+  // The trench is cut in the hardstand, so the slab runs its whole length and a little either
+  // side of it. Shorter, the slot ran on over the ground photo and read as a green strip (W8-S10).
+  slabW = Math.max(slabW, trenchW + 8);
+  slabD = Math.max(slabD, trenchL + 4);
   kit.trenchHalfM = trenchL / 2;
   // Unless a pad gives its opening, the exhaust goes down a hole as wide as the trench.
   kit.holeHalfM = trenchW / 2;
@@ -596,7 +604,7 @@ export function buildStarbaseTowerM(): THREE.Group {
     dark: mk(0x1d1f24, 0.9, 0.1),
     concrete: mk(0x9b9a93, 0.9, 0.05),
     paint: mk(0xc9cbce, 0.7, 0.15),
-    slot: new THREE.MeshBasicMaterial({ color: 0x0b0c0e }),
+    slot: new THREE.MeshBasicMaterial({ color: TRENCH_SHADE }),
   };
   const a = new Acc(mats);
   a.lattice(-24, 0, 10, 10, 146, mats.steel);
@@ -643,7 +651,7 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
     dark: mk(0x1d1f24, 0.9, 0.1),
     concrete: mk(0x9b9a93, 0.9, 0.05),
     paint: mk(spec.family === 'spacex' ? 0xc9cbce : 0xa9532f, 0.7, 0.15),
-    slot: new THREE.MeshBasicMaterial({ color: 0x0b0c0e }),
+    slot: new THREE.MeshBasicMaterial({ color: TRENCH_SHADE }),
   };
   const root = new THREE.Group();
   root.name = `pad-${spec.variant}`;

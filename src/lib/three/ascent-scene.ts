@@ -39,9 +39,15 @@ import { buildLanderCruiseCraft } from '$lib/three/lander-cruise-models';
 import { flyAscentStack, flyCraft } from '$lib/three/fly-craft';
 import { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
 import { buildLauncherModel, type LauncherLook } from '$lib/three/launcher-models';
-import { plumeCone, plumeCore as plumeCoreMesh } from '$lib/three/engine-plume';
+import {
+  applyPlumeLook,
+  plumeCone,
+  plumeCore as plumeCoreMesh,
+  setPlumeFlare,
+} from '$lib/three/engine-plume';
 import { clusterOffsets } from '$lib/three/launcher-detail';
 import { getLauncherEngines } from '$lib/physics/propulsion/launcher-engines';
+import { propellantClassOf, type PropellantClass } from '$lib/physics/propulsion/propellant';
 import {
   buildLaunchGround,
   type LaunchGround,
@@ -935,7 +941,8 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     const bellR = Math.min(stageR * 0.34, (stageR * 0.92) / (spread + 1));
     return { offsets, bellR };
   };
-  const refBellR = Math.max(stageNozzleLayout(0).bellR, rBody * 0.18);
+  const bellFloor = rBody * 0.18;
+  const refBellR = Math.max(stageNozzleLayout(0).bellR, bellFloor);
   const nozzleCount = Math.max(
     ...Array.from({ length: INJECTION_SLOT + 1 }, (_, i) => stageNozzleLayout(i).offsets.length),
   );
@@ -943,19 +950,37 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const nozzlePlumes: THREE.Group[] = [];
   for (let i = 0; i < nozzleCount; i++) {
     const nz = new THREE.Group();
+    nz.name = 'nozzle-plume';
     nz.add(plumeCone(refBellR * 1.35, vehLen * 0.26, 0xff8a3c, 0.15));
     nz.add(plumeCone(refBellR * 0.85, vehLen * 0.2, 0xffcf80, 0.38));
     nz.add(plumeCore(refBellR * 0.6));
     plume.add(nz);
     nozzlePlumes.push(nz);
   }
+  // Each stage's flame burns as its propellant does (propellant.ts); kerosene when the launcher
+  // or stage is unknown, the look the scene always had.
+  const lookOf = (engine: string | undefined): PropellantClass =>
+    (engine && propellantClassOf(engine)) || 'kerosene';
   const layoutPlumes = (stageIdx: number): void => {
     const { offsets, bellR } = stageNozzleLayout(stageIdx);
+    const cls = lookOf(coreRows?.[stageIdx]?.engine);
+    // Built for the first stage's bells; an upper stage's own bells set its flames' width.
+    const k = Math.max(bellR, bellFloor) / refBellR;
     nozzlePlumes.forEach((nz, i) => {
       const on = i < offsets.length;
       nz.visible = on;
-      if (on) nz.position.set(offsets[i][0] * bellR, 0, offsets[i][1] * bellR);
+      if (on) {
+        nz.position.set(offsets[i][0] * bellR, 0, offsets[i][1] * bellR);
+        nz.scale.set(k, 1, k);
+        applyPlumeLook(nz, cls);
+      }
     });
+  };
+  let plumeFlare = 1;
+  const flarePlume = (f: number): void => {
+    if (f === plumeFlare) return;
+    plumeFlare = f;
+    setPlumeFlare(plume, f);
   };
   let plumeStage = 0;
   layoutPlumes(0);
@@ -969,6 +994,9 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const strapOnPlumes: THREE.Group[] = [];
   if (strapOnGroup && engSpec?.stages.some((st) => st.arrangement === 'per-booster')) {
     model.root.updateMatrixWorld(true);
+    const strapOnLook = lookOf(
+      engSpec.stages.find((st) => st.arrangement === 'per-booster')?.engine,
+    );
     // strapOnBodies is a copy taken before the flames are added to this same group.
     for (const sb of strapOnBodies) {
       const box = new THREE.Box3().setFromObject(sb);
@@ -979,6 +1007,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       // than the core's bells (the Shuttle's SRB flames drew as threads beside the SSMEs).
       const rS = Math.min(box.max.x - box.min.x, box.max.z - box.min.z) / 2;
       const p = new THREE.Group();
+      p.name = 'strapon-plume';
       p.add(plumeCone(rS * 1.0, vehLen * 0.26, 0xff8a3c, 0.18));
       p.add(plumeCone(rS * 0.65, vehLen * 0.2, 0xffcf80, 0.42));
       p.add(plumeCore(rS * 0.5));
@@ -986,6 +1015,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       p.position.set(base.x, base.y - PLUME_HALF * 0.85, base.z);
       p.scale.setScalar(0.85);
       p.visible = false;
+      applyPlumeLook(p, strapOnLook);
       strapOnGroup.add(p);
       strapOnPlumes.push(p);
     }
@@ -1025,6 +1055,11 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     kickPlume.add(plumeCone(rm * 1.1, vehLen * 0.26, 0xff8a3c, 0.15));
     kickPlume.add(plumeCone(rm * 0.75, vehLen * 0.2, 0xffcf80, 0.38));
     kickPlume.add(plumeCore(rm * 0.5));
+    // Every kick motor /fly flies is a solid: the IUS (Galileo, Magellan, Ulysses with its
+    // PAM-S), Star 37 (Lunar Prospector, Pioneer, Voyager) and Star 48 (Delta II's PAM-D, Parker's
+    // Star 48BV, New Horizons). The mission names none of them, so the look is not looked up.
+    kickPlume.name = 'kick-plume';
+    applyPlumeLook(kickPlume, 'solid');
     kickPlume.rotation.z = Math.PI;
     kickPlume.position.y = nozzleExitY - PLUME_HALF * 0.7;
     kickPlume.scale.setScalar(0.7);
@@ -1428,7 +1463,10 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       }
       const flick = 1 + 0.09 * Math.sin(frame * 0.7) + 0.05 * Math.sin(frame * 1.9);
       const { len, width } = plumeShapeAt(s.altKm, s.stageIndex >= 1);
-      plume.scale.set(width, flick * len, width);
+      // Only the length scales the group: its x/z would move the nozzles too. The air's widening
+      // is the jet's flare downstream of each exit.
+      plume.scale.set(1, flick * len, 1);
+      flarePlume(width);
       // Start just below the firing stage's nozzles (bells hang ~vehLen × 0.04 under it).
       plume.position.y = anchorOf(firing).exitY - PLUME_HALF * flick * len;
     } else if (injecting) {
@@ -1444,7 +1482,8 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
         plumeStage = INJECTION_SLOT;
       }
       const flick = 1 + 0.09 * Math.sin(frame * 0.7);
-      plume.scale.set(0.85, flick * 1.9, 0.85);
+      plume.scale.set(1, flick * 1.9, 1);
+      flarePlume(1);
       plume.position.y = anchorOf(firing).exitY - PLUME_HALF * flick * 1.9;
     }
     // Strap-on flames: each group only while it burns (ground-lit, air-lit, or both at once).

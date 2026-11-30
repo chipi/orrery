@@ -608,7 +608,7 @@ export function attachLaunchConditions(
     `,
   });
   const grain = new THREE.Mesh(new THREE.PlaneGeometry(64, 64).rotateX(-Math.PI / 2), grainMat);
-  grain.position.y = 0.004;
+  grain.position.y = 0; // with the photo: higher, it veiled the pad slab (W8-S10)
   grain.renderOrder = 1;
   scene.add(grain);
   owned.push(grain);
@@ -660,7 +660,7 @@ export function attachLaunchConditions(
     depthWrite: false,
   });
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), poolMat);
-  pool.position.y = 0.01;
+  pool.position.y = 0.0002; // on the ground, under the pad slabs; 10 m up it veiled them
   pool.scale.setScalar(vehLen * 4.2);
   pool.renderOrder = OVER_GROUND;
   scene.add(pool);

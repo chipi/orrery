@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import { VARIANT_FAMILY, type PadSpec, type PadVariant } from '$lib/launches/pad-family';
-import { buildPad, padTowerHeightM } from './launch-pads';
+import { buildPad, padTowerHeightM, TRENCH_SHADE } from './launch-pads';
 
 const VEH_LEN = 1.2;
 /** A representative vehicle height (m) per variant, for the true-scale check. */
@@ -138,6 +138,40 @@ describe('pad builders (G4)', () => {
     expect(hinges[0].rotation.y).toBe(0);
     b.update(3);
     expect(hinges[0].rotation.y).toBeGreaterThan(1.3);
+    b.dispose();
+  });
+});
+
+// W8-S10 (operator: the pad's slab "reads green"): most trenches were longer than the slab they
+// are cut into (Apollo's 137 m in a 20 m slab), so the dark slot ran on over the ground photo,
+// which tinted it green. A trench is cut in the hardstand: concrete under it end to end.
+describe('a flame trench lies in concrete', () => {
+  const isSlot = (m: THREE.Material): boolean =>
+    m instanceof THREE.MeshBasicMaterial && m.color.getHex() === TRENCH_SHADE;
+  const isConcrete = (m: THREE.Material): boolean =>
+    m instanceof THREE.MeshStandardMaterial && m.color.getHex() === 0x9b9a93;
+  it.each(variants)('%s: concrete under both ends of the slot', (v) => {
+    const b = buildPad(spec(v), VEH_M[v], VEH_LEN);
+    b.group.updateMatrixWorld(true);
+    let hasSlot = false;
+    b.group.traverse((o) => {
+      if (o instanceof THREE.Mesh && isSlot(o.material as THREE.Material)) hasSlot = true;
+    });
+    if (hasSlot) {
+      const k = VEH_LEN / VEH_M[v];
+      const endM = b.smokeSite.trenchHalfM - 0.5;
+      for (const z of [-endM, endM]) {
+        const ray = new THREE.Raycaster(
+          new THREE.Vector3(0, 1000 * k, z * k),
+          new THREE.Vector3(0, -1, 0),
+        );
+        const hits = ray.intersectObject(b.group, true);
+        expect(
+          hits.some((h) => isConcrete((h.object as THREE.Mesh).material as THREE.Material)),
+          `${v} at z=${z.toFixed(0)} m`,
+        ).toBe(true);
+      }
+    }
     b.dispose();
   });
 });

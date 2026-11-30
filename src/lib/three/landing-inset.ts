@@ -9,7 +9,9 @@ import * as THREE from 'three';
 import { LANDING_HOLD_S, type PartRecovery } from '$lib/physics/ascent/ascent-physics';
 import type { LightId } from '$lib/orbital/ascent-director';
 import { buildLauncherModel } from './launcher-models';
-import { plumeCone } from './engine-plume';
+import { PLUME_LOOK, plumeCone } from './engine-plume';
+import { getLauncherEngines } from '$lib/physics/propulsion/launcher-engines';
+import { propellantClassOf, type PropellantClass } from '$lib/physics/propulsion/propellant';
 import { buildStarbaseTowerM } from './launch-pads';
 
 export type Landing = PartRecovery & { touchdownS: number; landingBurnS: number };
@@ -112,11 +114,20 @@ function hingeLegs(part: THREE.Object3D): { pivot: THREE.Group; axis: THREE.Vect
   });
 }
 
-/** A landing-burn flame for a body of radius `r` and length `len` (model units). */
-export function landingPlume(r: number, len: number): THREE.Group {
+/** What a returning booster of `launcherId` burns: its first stage row's engine (a Falcon
+ *  Heavy side booster's row is Merlins too), kerosene when the launcher has no engine table. */
+export function boosterPropellant(launcherId: string): PropellantClass {
+  const engine = getLauncherEngines(launcherId)?.stages[0]?.engine;
+  return (engine && propellantClassOf(engine)) || 'kerosene';
+}
+
+/** A landing-burn flame for a body of radius `r` and length `len` (model units), coloured as
+ *  `cls` burns (engine-plume.ts `PLUME_LOOK`). */
+export function landingPlume(r: number, len: number, cls: PropellantClass): THREE.Group {
   const g = new THREE.Group();
-  const outer = plumeCone(r * 2.6, len * 0.5, 0xff8a3d, 0.5);
-  const inner = plumeCone(r * 1.3, len * 0.3, 0xffd27a, 0.8);
+  const look = PLUME_LOOK[cls];
+  const outer = plumeCone(r * 2.6, len * 0.5, look.outer, 0.5);
+  const inner = plumeCone(r * 1.3, len * 0.3, look.inner, 0.8);
   outer.position.y = len * 0.25;
   inner.position.y = len * 0.15;
   g.add(outer, inner);
@@ -125,13 +136,15 @@ export function landingPlume(r: number, len: number): THREE.Group {
 }
 
 /** A burn high in thin air (a booster's entry burn, 40-70 km): nothing holds the jets in, so each
- *  opens from the nozzle into a broad fan that merges with its neighbours and fades. */
-export function thinAirPlume(r: number, len: number): THREE.Group {
+ *  opens from the nozzle into a broad fan that merges with its neighbours and fades. Coloured as
+ *  `cls` burns; the opacities stay this burn's own. */
+export function thinAirPlume(r: number, len: number, cls: PropellantClass): THREE.Group {
   const g = new THREE.Group();
+  const look = PLUME_LOOK[cls];
   // a fan of about 18 degrees half-angle round a hot core (ESTIMATE, to footage of entry burns);
   // faint, because the three lit engines overlap and add
-  const outer = plumeCone(len * 0.32, len, 0xff8a3c, 0.1, THREE.AdditiveBlending, true);
-  const inner = plumeCone(len * 0.06, len * 0.45, 0xffd6a0, 0.18, THREE.AdditiveBlending, true);
+  const outer = plumeCone(len * 0.32, len, look.outer, 0.1, THREE.AdditiveBlending, true);
+  const inner = plumeCone(len * 0.06, len * 0.45, look.inner, 0.18, THREE.AdditiveBlending, true);
   // point at the nozzle (y = 0), opening out along -y
   outer.position.y = -len / 2;
   inner.position.y = (-len * 0.45) / 2;
@@ -308,7 +321,7 @@ export function createLandingInset(
     const foot = keep.worldToLocal(
       new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.min.y, (bb.min.z + bb.max.z) / 2),
     );
-    const p = landingPlume(rBody, len);
+    const p = landingPlume(rBody, len, boosterPropellant(launcherId));
     p.position.copy(foot);
     keep.add(p);
     return p;

@@ -264,8 +264,8 @@ export function createTowerCatch(
   booster.scale.setScalar(SUPER_HEAVY_M);
   booster.add(holder);
   // ESTIMATE: a Raptor's sea-level exit about 1.3 m across; the jets about 32 and 26 m long
-  const flame13 = createRocketFlame(superHeavyNozzles(13), 0.65, 32);
-  const flame3 = createRocketFlame(superHeavyNozzles(3), 0.65, 26);
+  const flame13 = createRocketFlame(superHeavyNozzles(13), 0.65, 32, 'methalox');
+  const flame3 = createRocketFlame(superHeavyNozzles(3), 0.65, 26, 'methalox');
   const flameLight = new THREE.PointLight(0xffb070, 0, 260, 1.6);
   flameLight.position.y = -12;
   rig.add(booster, flame13.group, flame3.group, flameLight);

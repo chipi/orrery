@@ -9,6 +9,7 @@ import {
   recoveredParts,
   stageDropRotation,
 } from './ascent-scene';
+import { PLUME_LOOK } from './engine-plume';
 import {
   recoveryFor,
   type AscentEvent,
@@ -247,4 +248,145 @@ describe('azimuthYawRad', () => {
       expect(d.z).toBeCloseTo(0, 6);
     }
   });
+});
+
+// Operator 2026-11-30 ("yes on plume coloring based on propellant"): each flame burns as its
+// stage's propellant does (propellant.ts), not one kerosene orange for every rocket.
+describe('every launch flame is coloured by what its engines burn', () => {
+  const liftoff = {
+    t: 5,
+    altKm: 0.2,
+    downrangeKm: 0,
+    speedKms: 0.05,
+    velUpKms: 0.05,
+    massKg: 1e6,
+    stageIndex: 0,
+    qPa: 0,
+    twr: 1.3,
+    thrustN: 1e7,
+    dragN: 0,
+    pitchRad: Math.PI / 2,
+    propRemainingKg: 1e5,
+    boosterPropRemainingKg: 1e5,
+    boostersActive: true,
+    groundLitBurning: true,
+  } as AscentState;
+  const events = [
+    { type: 'staging', t: 160, altKm: 70, speedKms: 2.4, massKg: 1e6 },
+    { type: 'seco', t: 480, altKm: 200, speedKms: 7.7, massKg: 1e5 },
+  ] as AscentEvent[];
+  const outerOf = (launcherId: string, name: string): number[] => {
+    const sc = createAscentScene({ aspect: 1, vehicleLengthKm: 0.1, launcherId, events });
+    sc.setState(liftoff);
+    const hex: number[] = [];
+    sc.scene.traverse((o) => {
+      if (o.name !== name || !o.visible) return;
+      hex.push(((o.children[0] as THREE.Mesh).material as THREE.MeshBasicMaterial).color.getHex());
+    });
+    return hex;
+  };
+
+  it('kerosene, methane, hypergolics and alcohol each light their own first stage', () => {
+    const cases: [string, keyof typeof PLUME_LOOK][] = [
+      ['falcon-9', 'kerosene'],
+      ['saturn-v', 'kerosene'],
+      ['starship', 'methalox'],
+      ['proton-m-briz-m', 'hypergolic'],
+      ['mercury-redstone', 'alcohol'],
+      ['delta-iv-heavy', 'hydrolox'],
+    ];
+    for (const [id, cls] of cases) {
+      const hex = outerOf(id, 'nozzle-plume');
+      expect(hex.length, id).toBeGreaterThan(0);
+      for (const h of hex) expect(h, id).toBe(PLUME_LOOK[cls].outer);
+    }
+  });
+
+  it('a kick motor burns as the solid it is', () => {
+    const sc = createAscentScene({
+      aspect: 1,
+      vehicleLengthKm: 0.1,
+      launcherId: 'delta-ii',
+      events,
+      kickStage: true,
+    });
+    const kick = sc.scene.getObjectByName('kick-plume')!;
+    expect(kick).toBeDefined();
+    const mat = (kick.children[0] as THREE.Mesh).material as THREE.MeshBasicMaterial;
+    expect(mat.color.getHex()).toBe(PLUME_LOOK.solid.outer);
+  });
+
+  it('SLS: hydrogen core engines between two solid boosters', () => {
+    for (const h of outerOf('sls-block-1', 'nozzle-plume'))
+      expect(h).toBe(PLUME_LOOK.hydrolox.outer);
+    const solids = outerOf('sls-block-1', 'strapon-plume');
+    expect(solids.length).toBe(2);
+    for (const h of solids) expect(h).toBe(PLUME_LOOK.solid.outer);
+  });
+});
+
+// Operator 2026-11-30 ("single stage and multiple engines don't look right"): at altitude the
+// whole flame group was widened, nozzle positions with it, so the SLS core's four RS-25 flames
+// stood outside the core and the S-II's five J-2s showed as a ring of discs. A jet leaves its
+// bell at the bell's size, wherever the nozzle is; the thin air widens it downstream.
+describe('a flame stays on its nozzle as the air thins', () => {
+  const at = (altKm: number, stageIndex: number) =>
+    ({
+      t: 100,
+      altKm,
+      downrangeKm: 0,
+      speedKms: 1,
+      velUpKms: 1,
+      massKg: 1e6,
+      stageIndex,
+      qPa: 0,
+      twr: 1.3,
+      thrustN: 1e7,
+      dragN: 0,
+      pitchRad: Math.PI / 2,
+      propRemainingKg: 1e5,
+      boosterPropRemainingKg: 0,
+      boostersActive: false,
+    }) as AscentState;
+  const events = [
+    { type: 'staging', t: 160, altKm: 70, speedKms: 2.4, massKg: 1e6 },
+    { type: 'seco', t: 480, altKm: 200, speedKms: 7.7, massKg: 1e5 },
+  ] as AscentEvent[];
+  // Each lit nozzle's offset from the plume axis and its flame's width at the exit, both in the
+  // firing stage's own frame.
+  const nozzles = (launcherId: string, s: AscentState): [number, number][] => {
+    const sc = createAscentScene({ aspect: 1, vehicleLengthKm: 0.1, launcherId, events });
+    sc.setState(s);
+    sc.scene.updateMatrixWorld(true);
+    const out: [number, number][] = [];
+    sc.scene.traverse((o) => {
+      if (o.name !== 'nozzle-plume' || !o.visible) return;
+      const stage = o.parent!.parent!;
+      const p = stage.worldToLocal(o.getWorldPosition(new THREE.Vector3()));
+      const sx = new THREE.Vector3();
+      o.children[0].matrixWorld.decompose(new THREE.Vector3(), new THREE.Quaternion(), sx);
+      const ss = new THREE.Vector3();
+      stage.matrixWorld.decompose(new THREE.Vector3(), new THREE.Quaternion(), ss);
+      out.push([Math.hypot(p.x, p.z), sx.x / ss.x]);
+    });
+    return out;
+  };
+
+  for (const [id, stage] of [
+    ['sls-block-1', 0],
+    ['saturn-v', 1],
+    ['falcon-9', 0],
+  ] as const) {
+    it(`${id} stage ${stage}: nozzles and exit widths at 95 km match the pad`, () => {
+      const low = nozzles(id, at(0.2, stage));
+      const high = nozzles(id, at(95, stage));
+      expect(high.length).toBeGreaterThan(0);
+      expect(high.length).toBe(low.length);
+      high.forEach(([r, w], i) => {
+        expect(r).toBeCloseTo(low[i][0], 6);
+        expect(w).toBeCloseTo(low[i][1], 6);
+        expect(w).toBeLessThanOrEqual(1);
+      });
+    });
+  }
 });

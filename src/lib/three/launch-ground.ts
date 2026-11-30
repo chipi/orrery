@@ -89,7 +89,11 @@ export function buildLaunchGround(site: LaunchGroundSite, azimuthDeg = 90): Laun
   const az = (azimuthDeg * Math.PI) / 180;
   group.rotation.y =
     ((site.orientationDeg ?? 0) * Math.PI) / 180 + Math.atan2(-Math.cos(az), Math.sin(az));
-  mesh.position.y = 0.02; // 20 m above the sphere top — kills z-fighting, invisible
+  // At the ground. It lay 20 m up, a transparent sheet over the pad's slab, the launcher's deck,
+  // the vehicle's base and its jets, all of which read green through it (W8-S10). The globe's
+  // facets sit inside the true sphere and its material is pushed back (polygonOffset in
+  // ascent-scene.ts), so the photo still wins where they meet.
+  mesh.position.y = 0;
   mesh.renderOrder = 2; // composite over the opaque sphere
   group.add(mesh);
 

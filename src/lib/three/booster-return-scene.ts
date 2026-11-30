@@ -45,6 +45,7 @@ import {
 import type { LightId } from '$lib/orbital/ascent-director';
 import { LEG_DEPLOY_S, SKY, thinAirPlume } from './landing-inset';
 import { createRocketFlame } from './rocket-flame';
+import { propellantClassOf } from '$lib/physics/propulsion/propellant';
 import { plumeCone } from './engine-plume';
 import {
   FH_SIDE_BOOSTER_HEIGHT_M,
@@ -84,6 +85,8 @@ export interface ReturnSpec {
   entryPlumeLen: number;
   landingPlumeLen: number;
   rcsN: number;
+  /** The landing engine's designation in propellant.ts, which colours its flames. */
+  engine: string;
 }
 
 const FALCON9_SPEC: ReturnSpec = {
@@ -96,6 +99,7 @@ const FALCON9_SPEC: ReturnSpec = {
   entryPlumeLen: 56,
   landingPlumeLen: 44,
   rcsN: 6,
+  engine: 'Merlin 1D',
 };
 
 export const RETURN_SPECS: Record<ReturnLauncher, ReturnSpec> = {
@@ -115,6 +119,7 @@ export const RETURN_SPECS: Record<ReturnLauncher, ReturnSpec> = {
     entryPlumeLen: 80,
     landingPlumeLen: 62,
     rcsN: 4,
+    engine: 'BE-4',
   },
 };
 
@@ -541,14 +546,15 @@ export function createBoosterReturn(
     gimbal.add(booster);
     scene.add(gimbal);
     const anchor = (n: string) => booster.getObjectByName(n)!;
+    const burns = propellantClassOf(spec.engine) ?? 'kerosene';
     const entryPlumes = spec.entryEngines.map((i) => {
-      const p = thinAirPlume(spec.plumeR, spec.entryPlumeLen);
+      const p = thinAirPlume(spec.plumeR, spec.entryPlumeLen, burns);
       anchor(`engine-${i}`).add(p);
       return p;
     });
     // The landing burn in thick air: the full jet with its nozzle glow (rocket-flame.ts), as the
     // tower catch's, so every landing flame reads alike.
-    const landingFlame = createRocketFlame([[0, 0]], spec.plumeR * 2, spec.landingPlumeLen);
+    const landingFlame = createRocketFlame([[0, 0]], spec.plumeR * 2, spec.landingPlumeLen, burns);
     const landingP = landingFlame.group;
     anchor(`engine-${spec.landingEngine}`).add(landingP);
     // Cold gas: a white translucent cone from the nozzle along its +z.
@@ -659,7 +665,7 @@ function buildLostCore(scene: THREE.Scene, lost: BoosterReturnLanding, pair: Boo
   gimbal.add(core);
   scene.add(gimbal);
   // its one lit landing engine: the same jet as every landing burn (rocket-flame.ts)
-  const flame = createRocketFlame([[0, 0]], 0.46, 44);
+  const flame = createRocketFlame([[0, 0]], 0.46, 44, 'kerosene');
   core.getObjectByName('engine-0')!.add(flame.group);
 
   // Spray: a burst of white droplets thrown up and out on ballistic paths, and a foam ring, all

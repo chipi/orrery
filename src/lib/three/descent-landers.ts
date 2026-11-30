@@ -61,16 +61,23 @@ const buildFrom = (src: Source | undefined): THREE.Group | null => {
  * the landers "looked like two-year-old children toys"). Keyed by descent site id.
  */
 const LM = builder('lunar-module', 'buildApolloLunarModule');
+/** Apollo 15-17 flew the extended J-mission LM, the rover folded in its quadrant-1 bay. */
+const LM_J: Source = {
+  family: 'lunar-module',
+  build: (m) =>
+    (m.buildApolloLunarModule as (o: { extended: boolean }) => THREE.Group)({ extended: true }),
+};
+const J_MISSIONS = new Set(['apollo15', 'apollo16', 'apollo17']);
 const LUNOKHOD: Source = { family: 'lunar-landers-east', build: lunokhodOnStage };
 const DETAILED: Record<string, Source> = {
   apollo11: LM,
   apollo12: LM,
   apollo14: LM,
-  apollo15: LM,
-  apollo16: LM,
+  apollo15: LM_J,
+  apollo16: LM_J,
   artemis4: builder('starship-hls', 'buildStarshipHls'),
   artemis5: builder('blue-moon-mk2', 'buildBlueMoonMk2'),
-  apollo17: LM,
+  apollo17: LM_J,
   curiosity: builder('mars-rovers', 'buildCuriosity'),
   // Scale-out (2026-11-23): the central models of every robotic Moon and Mars landing.
   luna9: model('lunar-landers-east', 'luna-9'),
@@ -312,6 +319,22 @@ function plantedFlag(k: number): THREE.Group {
   return holder;
 }
 
+/** The rover parked where the crew left it (W8 shot 15, AS15-88-11863): to the right of the LM
+ *  seen from the front, the flag on the left; about 8 m out and nearer the photographer, broadside, an estimate from the photo. In metres at
+ *  `k` scene units per metre. Null before the rovers family is loaded. */
+function parkedRover(k: number): THREE.Group | null {
+  const lrv = loaded['rovers']?.SHOWCASE?.['lrv-apollo']?.build();
+  if (!lrv) return null;
+  lrv.name = 'lrv-parked';
+  lrv.position.set(6.5, 0, 5);
+  lrv.rotation.y = 1.25;
+  const holder = new THREE.Group();
+  holder.add(lrv);
+  holder.scale.setScalar(k);
+  holder.userData.surfaceOnly = true;
+  return holder;
+}
+
 /** Site ids that fly a detailed model. */
 export const DETAILED_DESCENT_LANDER_IDS = Object.keys(DETAILED);
 
@@ -364,6 +387,13 @@ export function detailedDescentLander(siteId: string, tier0: THREE.Group): THREE
     const probes = contactProbes(k, (own.max.x - own.min.x) / 2 - 0.47);
     probes.position.y = craft.position.y;
     holder.add(probes);
+  }
+  if (J_MISSIONS.has(siteId)) {
+    // the rover rides folded in its bay down to the surface; the crew drove it from beside the LM
+    const folded = craft.getObjectByName('lrv-folded');
+    if (folded) folded.userData.flightOnly = true;
+    const parked = parkedRover(k);
+    if (parked) holder.add(parked);
   }
   holder.userData.metresToScene = k;
   const thrusters = craft.userData.thrusterSites as THREE.Vector3[] | undefined;

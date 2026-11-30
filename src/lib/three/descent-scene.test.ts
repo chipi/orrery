@@ -670,3 +670,74 @@ describe('IM-1 down its leg (W8 shot 5)', () => {
     plain.dispose();
   });
 });
+
+describe('the Apollo 15 surface still (W8 shot 15)', () => {
+  beforeAll(async () => {
+    await preloadDescentModels();
+  });
+
+  const sceneFor = (id: string, signature?: 'rover_still') => {
+    const raw = JSON.parse(
+      readFileSync(`static/data/descent-profiles/${id}.json`, 'utf-8'),
+    ) as RawDescentProfile & { siteId: string };
+    const sum = integrateDescent(expandDescentProfile(raw));
+    const last = sum.states[sum.states.length - 1];
+    const sc = createDescentScene({
+      aspect: 1.6,
+      body: 'moon',
+      siteId: raw.siteId,
+      landingSite: raw.landingSite,
+      durationS: last.t + 60,
+      events: sum.events,
+      ...(signature ? { signature } : {}),
+    });
+    const td = sum.events.find((e) => e.type === 'touchdown')!.t;
+    return { sc, sum, last, td };
+  };
+
+  it('flies the rover folded in its bay and parks it beside the LM on the surface', () => {
+    const { sc, sum, last, td } = sceneFor('apollo15', 'rover_still');
+    const shown = (name: string) => {
+      const o = sc.scene.getObjectByName(name)!;
+      for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return false;
+      return true;
+    };
+    sc.setState(sampleDescentAt(sum.states, td - 30), sampleDescentAt(sum.states, td - 30.5));
+    expect(shown('lrv-folded')).toBe(true);
+    expect(shown('lrv-parked')).toBe(false);
+    sc.setState({ ...last, t: td + 5 }, sampleDescentAt(sum.states, last.t - 1));
+    expect(shown('lrv-folded')).toBe(false);
+    expect(shown('lrv-parked')).toBe(true);
+    sc.dispose();
+  });
+
+  it('frames the LM and the rover from chest height after touchdown', () => {
+    const { sc, sum, last, td } = sceneFor('apollo15', 'rover_still');
+    // the landed hold opens on the still: find a moment inside it
+    let inStill = -1;
+    for (let t = td; t < td + 40 && inStill < 0; t += 0.5) {
+      sc.setState({ ...last, t }, sampleDescentAt(sum.states, last.t - 1));
+      sc.camera.updateMatrixWorld();
+      if (sc.camera.fov >= 49 && sc.camera.position.y < 0.5) inStill = t;
+    }
+    expect(inStill).toBeGreaterThan(0);
+    sc.scene.updateMatrixWorld(true);
+    const k = sc.scene.getObjectByName('lrv-parked')!.parent!.scale.x;
+    expect(sc.camera.position.y).toBeCloseTo(1.4 * k, 1);
+    for (const name of ['lrv-parked']) {
+      const p = sc.scene
+        .getObjectByName(name)!
+        .getWorldPosition(new THREE.Vector3())
+        .project(sc.camera);
+      expect(Math.abs(p.x)).toBeLessThan(0.95);
+      expect(Math.abs(p.y)).toBeLessThan(0.95);
+    }
+    sc.dispose();
+  });
+
+  it('parks no rover at an H-mission site', () => {
+    const { sc } = sceneFor('apollo11');
+    expect(sc.scene.getObjectByName('lrv-parked')).toBeUndefined();
+    sc.dispose();
+  });
+});

@@ -1157,6 +1157,10 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       ...(shadowShot ? { shadow: { sunAz: Math.atan2(sunDir.x, sunDir.z) } } : {}),
       // Only Perseverance's descent stage carried a down-look camera (ADR-101 eyes).
       ...(opts.signature === 'skycrane_over' ? { crane: true } : {}),
+      // Apollo 15's surface photo of the LM, flag and rover, where the rover is parked.
+      ...(opts.signature === 'rover_still' && model.lander.getObjectByName('lrv-parked')
+        ? { still: { sunAz: Math.atan2(sunDir.x, sunDir.z) } }
+        : {}),
       // IM-1's camera looking down a landing leg (ADR-101 eyes), where the model marks that leg.
       ...(opts.signature === 'leg_cam' && model.lander.getObjectByName('legCamHip')
         ? { leg: true }
@@ -1883,7 +1887,16 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     const pose = descentPoseAt(
       shots,
       s.t,
-      { core, whole, capsule, opening, openingS: openAfterS, crane, leg },
+      {
+        core,
+        whole,
+        capsule,
+        opening,
+        openingS: openAfterS,
+        crane,
+        leg,
+        metre: model.lander.userData.metresToScene as number | undefined,
+      },
       floorAlt,
       camera.aspect,
     );
@@ -1909,7 +1922,8 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       (ejectT == null || s.t < ejectT) &&
       shotAt(shots, s.t).kind !== 'shadow' &&
       shotAt(shots, s.t).kind !== 'crane' &&
-      shotAt(shots, s.t).kind !== 'leg'
+      shotAt(shots, s.t).kind !== 'leg' &&
+      shotAt(shots, s.t).kind !== 'still'
     )
       keepCraftInFrame(
         s.t,

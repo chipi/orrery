@@ -24,7 +24,8 @@ export type DescentShotKind =
   | 'ground' // a tracking telephoto from the surface (the last seconds, touchdown)
   | 'shadow' // W8 shot 4: from the deck down the landed craft's long shadow, tilting up to Earth
   | 'crane' // W8 shot 12: from under the sky crane, straight down the bridles at the rover
-  | 'leg'; // W8 shot 5: a camera on the craft looking down a landing leg at the ground coming up
+  | 'leg' // W8 shot 5: a camera on the craft looking down a landing leg at the ground coming up
+  | 'still'; // W8 shot 15: the Apollo surface photo, from eye height on the ground
 
 export interface DescentShot {
   kind: DescentShotKind;
@@ -53,6 +54,8 @@ export interface DescentSubject {
   /** The leg the craft's camera looked down: where it leaves the body and its footpad (scene
    *  units, the craft's frame, attitude included), for the leg shot. */
   leg?: { hip: [number, number, number]; foot: [number, number, number]; side?: 1 | -1 };
+  /** Scene units per metre, for shots framed in the crew's own measures (the surface still). */
+  metre?: number;
 }
 
 export interface DescentPose {
@@ -97,7 +100,17 @@ export interface LandedShots {
   crane?: boolean;
   /** A camera on the craft looked down a landing leg in the last metres (IM-1). */
   leg?: boolean;
+  /** The crew's surface photo of the LM, flag and rover (Apollo 15): the sun's azimuth, as for
+   *  the shadow shot. */
+  still?: { sunAz: number };
 }
+
+/** The surface still's length (s) in the landed hold. */
+export const STILL_SHOT_S = 10;
+/** How far the surface still may swing round from the front of the LM (rad) to stand with the
+ *  sun behind: the flag stands to the left of the ladder and the rover to the right, so a frame
+ *  from far round the side would line them up behind each other. */
+const STILL_SWING = 0.7;
 
 /** The leg camera's share of the end: from this long before touchdown to just after it. */
 export const LEG_SHOT_S = 7;
@@ -188,6 +201,14 @@ export function buildDescentShots(
       dir: 1,
     });
     settled += SHADOW_SHOT_S;
+  }
+  if (landed.still) {
+    const az = Math.max(
+      -STILL_SWING,
+      Math.min(STILL_SWING, Math.atan2(Math.sin(landed.still.sunAz), Math.cos(landed.still.sunAz))),
+    );
+    shots.push({ kind: 'still', t0: settled, t1: settled + STILL_SHOT_S, az, dir: 1 });
+    settled += STILL_SHOT_S;
   }
   // After touchdown: a slow orbit of the landed craft.
   push('orbit', settled, Infinity);
@@ -359,6 +380,24 @@ function shotPoseAt(
         pos[2] + Math.cos(look) * Math.cos(pitch) * far,
       ],
       fov: 64,
+    };
+  }
+
+  if (sh.kind === 'still' && subject.metre) {
+    // AS15-88-11863: from the ground at a crewman's chest height (the Hasselblad rode on the
+    // suit's front), some 17 m out (farther on a phone, to keep the flag and the rover in): the LM square in the frame, the flag left of the
+    // ladder, the rover parked to its right, the horizon a third of the way up. The 60 mm lens on
+    // 55 mm square film sees about 49° across; a phone's narrow frame opens up to keep the flag
+    // and the rover (some 14 m apart) in.
+    const m = subject.metre;
+    const ground = -altKm;
+    const d = (17 * m) / Math.min(1, 1.6 * aspect);
+    // the flag stands 6 m nearer the lens than the LM: it needs the wider angle
+    const halfW = Math.atan((9.5 * m) / d);
+    return {
+      pos: [Math.sin(sh.az) * d, ground + 1.4 * m, Math.cos(sh.az) * d],
+      target: [1.5 * m, ground + 2.2 * m, 0],
+      fov: Math.min(84, Math.max(49, (2 * Math.atan(Math.tan(halfW) / Math.min(1, aspect))) / DEG)),
     };
   }
 

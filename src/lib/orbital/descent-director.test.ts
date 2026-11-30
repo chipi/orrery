@@ -8,6 +8,7 @@ import {
   LEG_AFTER_S,
   LEG_SHOT_S,
   SHADOW_SHOT_S,
+  STILL_SHOT_S,
   shotAt,
 } from './descent-director';
 
@@ -273,6 +274,55 @@ describe('the leg camera (W8 shot 5)', () => {
       expect(foot.y).toBeGreaterThan(-0.95);
       // looking down at the ground, not out at the sky
       expect(p.target[1]).toBeLessThan(p.pos[1]);
+    },
+  );
+});
+
+// W8 shot 15: AS15-88-11863, the LM, flag and rover from the ground at chest height.
+describe('the Apollo surface still (W8 shot 15)', () => {
+  const EV = [
+    { type: 'retro_ignition', t: 0 },
+    { type: 'touchdown', t: 740 },
+  ];
+  const m = 0.08;
+
+  it('holds a still after touchdown, only where the facts allow, then the landed orbit', () => {
+    const shots = buildDescentShots(740, EV, 'apollo15', { still: { sunAz: 0.3 } });
+    const st = shots.find((x) => x.kind === 'still')!;
+    expect(st.t0).toBeGreaterThanOrEqual(740);
+    expect(st.t1 - st.t0).toBe(STILL_SHOT_S);
+    expect(shots[shots.length - 1].kind).toBe('orbit');
+    expect(buildDescentShots(740, EV, 'apollo15').some((x) => x.kind === 'still')).toBe(false);
+  });
+
+  it('stands to the front of the LM even with the sun behind it', () => {
+    const shots = buildDescentShots(740, EV, 'apollo15', { still: { sunAz: 3 } });
+    expect(Math.abs(shots.find((x) => x.kind === 'still')!.az)).toBeLessThanOrEqual(0.7);
+  });
+
+  it.each([1.6, 390 / 844])(
+    'at chest height, the LM, flag and rover in frame (aspect %f)',
+    (aspect) => {
+      const shots = buildDescentShots(740, EV, 'apollo15', { still: { sunAz: 0.3 } });
+      const st = shots.find((x) => x.kind === 'still')!;
+      const alt = 0.02;
+      const p = descentPoseAt(shots, st.t0 + 2, { ...subject, metre: m }, alt, aspect);
+      expect(p.pos[1] + alt).toBeCloseTo(1.4 * m, 6);
+      const cam = new THREE.PerspectiveCamera(p.fov, aspect, 0.001, 100);
+      cam.position.set(...p.pos);
+      cam.lookAt(...p.target);
+      cam.updateMatrixWorld();
+      // the LM's top (7 m), the flag (left of the ladder) and the rover (to the right), in metres
+      for (const [x, y, z] of [
+        [0, 7, 0],
+        [-3.2, 2.4, 6.5],
+        [6.5, 1.1, 5],
+        [0, 0, 0],
+      ]) {
+        const q = new THREE.Vector3(x * m, y * m - alt, z * m).project(cam);
+        expect(Math.abs(q.x)).toBeLessThan(0.95);
+        expect(Math.abs(q.y)).toBeLessThan(0.95);
+      }
     },
   );
 });

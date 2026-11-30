@@ -284,14 +284,29 @@ describe('constraints over many generated sequences', () => {
     }
   });
 
-  it('boosters get the signature peel on the first staging', () => {
+  it('boosters get the peel or the view from above on the first staging', () => {
     const peels = plans.filter(
       ({ p }) => (p.profile.boosters?.count ?? 0) > 0 && p.id === 'sls-block-1',
     );
     expect(peels.length).toBeGreaterThan(0);
-    expect(peels.filter(({ plan }) => plan.shots.some((s) => s.id === 'booster_peel')).length).toBe(
-      peels.length,
-    );
+    const drop = (plan: DirectorPlan) =>
+      plan.shots.some((s) => s.id === 'booster_peel' || s.id === 'sep_above');
+    expect(peels.filter(({ plan }) => drop(plan)).length).toBe(peels.length);
+  });
+
+  it('W8 shot 7: some booster drops are seen from high above, never for a core-only stack', () => {
+    const boosted = plans.filter(({ p }) => (p.profile.boosters?.count ?? 0) > 0);
+    const above = boosted.flatMap(({ plan }) => plan.shots.filter((s) => s.id === 'sep_above'));
+    expect(above.length).toBeGreaterThan(0);
+    expect(boosted.some(({ plan }) => plan.shots.some((s) => s.id === 'booster_peel'))).toBe(true);
+    for (const s of above) {
+      expect(s.event).toBe('staging');
+      expect(s.ch!.el[0][1]).toBeGreaterThanOrEqual(60);
+    }
+    for (const { p, plan } of plans) {
+      if ((p.profile.boosters?.count ?? 0) > 0) continue;
+      expect(plan.shots.some((s) => s.id === 'sep_above')).toBe(false);
+    }
   });
 
   it('at x20 every beat survives and pool pieces are at least 3 s of screen time long', () => {
@@ -396,7 +411,8 @@ describe('framing', () => {
             const pose = directedPoseAt(plan, t, s, 1.2).pose;
             const fill = vehicleFill(pose, s, 1.2);
             checked++;
-            if (sh.id === 'wide_trail') {
+            // both are wide on purpose: the trail, and the stack small over the coast (W8 shot 7)
+            if (sh.id === 'wide_trail' || sh.id === 'sep_above') {
               expect(fill).toBeGreaterThan(0.2);
               expect(fill).toBeLessThan(0.45);
             } else {

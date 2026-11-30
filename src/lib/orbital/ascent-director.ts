@@ -77,6 +77,7 @@ export type ShotFamily =
   | 'squeeze'
   | 'sepPush'
   | 'peel'
+  | 'sepAbove'
   | 'fairing'
   | 'separation'
   | 'orbitHold';
@@ -631,6 +632,18 @@ const boosterPeel = (r: Rng, s: 1 | -1): Channels => ({
   ],
 });
 
+// W8 shot 7: the boosters falling away seen from high above and behind, the stack small over
+// the coast and the cloud deck (the brief's reference is a film, Ad Astra; no range camera films
+// a separation from above, so this is a constructed view, not a sourced one).
+const sepAbove = (r: Rng, s: 1 | -1): Channels => ({
+  az: lin(s * JD(r, 30, 6), s * JD(r, 40, 6)),
+  el: lin(JD(r, 66, 3), JD(r, 72, 3)),
+  dist: lin(J(r, 5, 0.06), J(r, 5.6, 0.06)),
+  fov: lin(34, 30),
+  look: lin(0.25, 0.15),
+  fill: lin(0.32, 0.26),
+});
+
 // ─── Views (for the 30-degree rule) ─────────────────────────────────────────
 
 export function viewOf(sh: DirectedShot): View {
@@ -1152,7 +1165,12 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
       const wantPeel = firstStaging && inp.hasBoosters === true;
       const prevFam = last()?.family;
       const peel = wantPeel ? prevFam !== 'peel' : prevFam === 'sepPush';
-      if (peel) pushBeat('booster_peel', 'peel', bStart, bEnd, 'staging', boosterPeel);
+      // the first booster drop is the peel from the side or, half the time, the view from
+      // above; not straight after a look-down shot, which the cut rule would only half separate
+      const above =
+        wantPeel && peel && prevFam !== 'lookdown' && prevFam !== 'overhead' && r() < 0.5;
+      if (above) pushBeat('sep_above', 'sepAbove', bStart, bEnd, 'staging', sepAbove);
+      else if (peel) pushBeat('booster_peel', 'peel', bStart, bEnd, 'staging', boosterPeel);
       else pushBeat('sep_pushin', 'sepPush', bStart, bEnd, 'staging', sepPushIn);
       firstStaging = false;
     }

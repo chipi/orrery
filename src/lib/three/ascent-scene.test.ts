@@ -99,6 +99,35 @@ describe('Starship is its own spacecraft (operator 2026-11-23: Flight 5 after SE
     }
   });
 
+  // At liftoff the jets go down into the trench; the ground photo is transparent, so without a
+  // clip they drew on underground, through the earth in front of the pad (Apollo 11, W8).
+  it('clips every engine flame at the ground, so none draws below the pad', () => {
+    const sc = createAscentScene({
+      aspect: 1,
+      vehicleLengthKm: 1.2,
+      launcherId: 'starship',
+      spacecraftId: 'starship-flight-5',
+      events,
+    });
+    sc.setState(state(1));
+    const lit: THREE.Material[] = [];
+    sc.scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+      // the flames are cones (the atmosphere rim and the sun glow are additive spheres)
+      const cone = (o as THREE.Mesh).geometry?.type === 'ConeGeometry';
+      if (!cone || !m || m.blending !== THREE.AdditiveBlending) return;
+      for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return;
+      lit.push(m);
+    });
+    expect(lit.length).toBeGreaterThan(0);
+    for (const m of lit) {
+      const g = m.clippingPlanes?.[0];
+      expect(g).toBeDefined();
+      expect(g!.normal.y).toBe(1);
+      expect(g!.constant).toBe(0);
+    }
+  });
+
   // Operator 2026-11-25 ("doesn't have a spaceship on top"): Flight 5's registry capsule is the
   // Ship itself, so it rode as a crewed-capsule payload that hid the launcher's nose cone.
   it('Starship climbs as its own ship: no capsule payload, the nose cone stays on', () => {

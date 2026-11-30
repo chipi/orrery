@@ -15,7 +15,14 @@ import * as THREE from 'three';
 import type { LaunchConditions, LightId } from '$lib/orbital/ascent-director';
 import type { AscentState } from '$lib/physics/ascent/ascent-physics';
 import { GENERIC_PAD, GENERIC_TOWER, type AscentScene } from './ascent-scene';
-import { jetStrength, padSmokeAt, smokeFeedEndS, type PadSmokeSite } from './pad-smoke';
+import {
+  jetStrength,
+  padSmokeAt,
+  smokeFeedEndS,
+  trenchFlame,
+  type PadSmokeSite,
+} from './pad-smoke';
+import { plumeCone } from './engine-plume';
 import { puffTexture } from './smoke-texture';
 import { smokeClusterM } from './launch-pads';
 import { SeparationBurst } from './separation-burst';
@@ -632,7 +639,7 @@ export function attachLaunchConditions(
   const fireCore = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: glowTex,
-      color: 0xffdca8,
+      color: 0xffa64d,
       transparent: true,
       opacity: 0,
       blending: THREE.NormalBlending,
@@ -677,6 +684,32 @@ export function attachLaunchConditions(
     ? (t: number) => (t <= 0 ? 0 : altKmAt(t) * 1000)
     : (t: number) => (t <= 0 ? 0 : 0.6 * t * t);
   const smoke = { site, altM, feedEndS: smokeFeedEndS(altM), seed: c.cloudSeed };
+
+  // Flame out of the two trench mouths: in the first seconds the deflector turns the whole jet
+  // down the trench and it blows out of both ends, the bright tongues under the cloud in liftoff
+  // footage (the engines' own jets are clipped at the ground, ascent-scene.ts). Sized to the
+  // trench: about as long as half of it (ESTIMATE, to footage).
+  const tongueLen = 0.9 * site.trenchHalfM * perM;
+  const tongues = [1, -1].map((dir) => {
+    const g = new THREE.Group();
+    const layers = [
+      plumeCone(tongueLen * 0.28, tongueLen, 0xff8a3c, 0.55, THREE.AdditiveBlending, true),
+      plumeCone(tongueLen * 0.12, tongueLen * 0.55, 0xffd27a, 0.8, THREE.AdditiveBlending, true),
+    ];
+    for (const m of layers) {
+      m.position.y = -(m.geometry as THREE.ConeGeometry).parameters.height / 2;
+      m.renderOrder = OVER_GROUND;
+      g.add(m);
+      disposables.push(m.geometry, m.material as THREE.Material);
+    }
+    // the cone fires down its -y; turned to blow out along the trench, away from the pad
+    g.rotation.x = -dir * (Math.PI / 2);
+    g.position.set(0, 3 * perM, dir * site.trenchHalfM * perM);
+    g.visible = false;
+    scene.add(g);
+    owned.push(g);
+    return { g, base: layers.map((m) => (m.material as THREE.MeshBasicMaterial).opacity) };
+  });
   for (let i = 0; i < N; i++) {
     const sp = new THREE.Sprite(
       new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, opacity: 0 }),
@@ -758,6 +791,16 @@ export function attachLaunchConditions(
       // self-luminous: as bright by day as by night
       (fireCore.material as THREE.SpriteMaterial).opacity = Math.min(1, 1.1 * fire);
       engines.set(s.downrangeKm, s.altKm, 0);
+      const blow = lit * trenchFlame(site, altM(t));
+      for (const { g, base } of tongues) {
+        g.visible = blow > 0.02;
+        if (!g.visible) continue;
+        const flick = 1 + 0.08 * Math.sin(t * 23 + g.position.z);
+        g.scale.set(0.6 + 0.4 * blow, (0.4 + 0.6 * blow) * flick, 0.6 + 0.4 * blow);
+        g.children.forEach((m, j) => {
+          ((m as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = base[j] * blow;
+        });
+      }
       pool.visible = glowSprite.visible;
       poolMat.opacity = (0.9 + 0.6 * fire) * lit * nearPad * boost;
 

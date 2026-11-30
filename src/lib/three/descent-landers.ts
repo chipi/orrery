@@ -123,6 +123,7 @@ function zhurongOnPlatform(east: Family): THREE.Group {
   rover.position.y = deckTop;
   const g = new THREE.Group();
   g.add(stage, rover);
+  g.userData.engineExitY = (stage.userData.engineExitY as number) * TIANWEN_PLATFORM_SCALE;
   g.userData.groundDeploy = platformEgress(g, stage, rover, ramps, deckTop);
   return g;
 }
@@ -374,6 +375,15 @@ export function detailedDescentLander(siteId: string, tier0: THREE.Group): THREE
         .add(new THREE.Vector3(0, craft.position.y, 0)),
     );
   }
+  const rcs = craft.userData.rcsSites as { at: THREE.Vector3; dir: THREE.Vector3 }[] | undefined;
+  if (rcs)
+    holder.userData.rcsSites = rcs.map(({ at, dir }) => ({
+      at: at
+        .clone()
+        .multiplyScalar(k)
+        .add(new THREE.Vector3(0, craft.position.y, 0)),
+      dir: dir.clone(),
+    }));
   for (const key of ['engineExitY', 'dockY'] as const) {
     const y = craft.userData[key] as number | undefined;
     if (y != null) holder.userData[key] = craft.position.y + y * k;

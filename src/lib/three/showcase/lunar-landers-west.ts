@@ -164,6 +164,12 @@ function bell(
   add(g, rim);
 }
 
+/** A thruster's exit and the way it fires, for the descent scene's plumes. */
+export interface RcsSite {
+  at: THREE.Vector3;
+  dir: THREE.Vector3;
+}
+
 /** A small thruster: a cone nozzle at p opening along dir. */
 function thruster(
   g: THREE.Object3D,
@@ -206,6 +212,12 @@ function stand(g: THREE.Group, heightM: number, exitY?: number): THREE.Group {
   const out = new THREE.Group();
   out.add(g);
   if (exitY != null) out.userData.engineExitY = (exitY - b.min.y) * g.scale.y;
+  const rcs = g.userData.rcsSites as RcsSite[] | undefined;
+  if (rcs)
+    out.userData.rcsSites = rcs.map(({ at, dir }) => ({
+      at: new THREE.Vector3(at.x, at.y - b.min.y, at.z).multiplyScalar(g.scale.y),
+      dir: dir.clone(),
+    }));
   return out;
 }
 
@@ -445,10 +457,13 @@ export function buildVikram(): THREE.Group {
     box(g, M.glass, 0.12, 0.1, 0.02, x, y, half + 0.03);
   box(g, M.black, 0.5, 0.22, 0.01, -0.5, bot + 0.2, half + 0.02);
 
-  // Engines: four 800 N throttleable bells at the bottom corners.
+  // Engines: four 800 N throttleable bells at the bottom corners; their exits are the descent
+  // burn's plume sites.
+  const exits: THREE.Vector3[] = [];
   for (const sx of [-1, 1])
     for (const sz of [-1, 1]) {
       bell(g, M.bell, sx * 0.62, bot - 0.2, sz * 0.62, 0.09, 0.24);
+      exits.push(V(sx * 0.62, bot - 0.2, sz * 0.62));
       box(g, M.gold, 0.28, 0.07, 0.28, sx * 0.62, bot + 0.02, sz * 0.62);
       for (const [dx, dz] of [
         [1, 0],
@@ -525,6 +540,7 @@ export function buildVikram(): THREE.Group {
   const out = new THREE.Group();
   out.add(g);
   g.add(rover);
+  out.userData.thrusterSites = exits.map((e) => V(e.x * k, (e.y - b.min.y) * k, e.z * k));
   return out;
 }
 
@@ -680,7 +696,7 @@ export function buildSlim(): THREE.Group {
   latticePad(g, M, 0, 0.66, padR * 1.15);
   strut(g, M.steel, V(0, padR * 1.15, 0.66), V(0, bot, 0.5), 0.045, 8);
 
-  return stand(g, SLIM_HEIGHT_M);
+  return stand(g, SLIM_HEIGHT_M, bot - 0.58);
 }
 
 // ─── Beresheet ──────────────────────────────────────────────────────────────
@@ -857,7 +873,7 @@ export function buildBeresheet(): THREE.Group {
     box(g, M.silver, 0.1, 0.07, 0.1, K.x, K.y, K.z).rotation.y = a;
     footpad(g, M, F.x, F.z, 0.15);
   }
-  return stand(g, BERESHEET_HEIGHT_M);
+  return stand(g, BERESHEET_HEIGHT_M, lowY - 0.38);
 }
 
 // ─── Blue Moon MK1 ──────────────────────────────────────────────────────────
@@ -1013,7 +1029,7 @@ export function buildBlueMoonMk1(): THREE.Group {
     for (const y of [yLow + 0.4, yLow + 2.7, yLow + 5.0])
       strut(g, M.silver, V(s * 0.45, y, R - 0.02), V(s * 0.45, y, R + 0.15), 0.025, 6);
   }
-  return stand(g, BLUE_MOON_HEIGHT_M);
+  return stand(g, BLUE_MOON_HEIGHT_M, 0.9);
 }
 
 // ─── HAKUTO-R Series 1 ──────────────────────────────────────────────────────
@@ -1273,7 +1289,9 @@ export function buildBlueGhost(): THREE.Group {
   tankA.position.set(0, lowY + 0.3, 0);
   add(g, tankA);
 
-  // RCS pods with paired nozzles at the four corners, canted outward and down.
+  // RCS pods with paired nozzles at the four corners, canted outward and down: the eight Spectre
+  // thrusters.
+  const rcs: RcsSite[] = [];
   for (const sx of [-1, 1])
     for (const sz of [-1, 1]) {
       const at = V(sx * (ht + 0.08), topY - 0.2, sz * (ht + 0.08));
@@ -1281,9 +1299,15 @@ export function buildBlueGhost(): THREE.Group {
       pod.position.copy(at);
       add(g, pod);
       const out = V(sx, -0.6, sz).normalize();
-      for (const s of [-1, 1])
-        thruster(g, M, at.clone().add(V(-sz * s * 0.045, -0.05, sx * s * 0.045)), out, 0.035);
+      for (const s of [-1, 1]) {
+        const p = at.clone().add(V(-sz * s * 0.045, -0.05, sx * s * 0.045));
+        thruster(g, M, p, out, 0.035);
+        rcs.push({ at: p.clone().addScaledVector(out, 0.07), dir: out.clone() });
+      }
     }
+  // The main engine shuts off under two minutes before touchdown and these bring it down
+  // (Firefly's live updates): the descent scene burns them then.
+  g.userData.rcsSites = rcs;
 
   // Payload deck: lunar payload boxes in foil, a silver instrument box, a mast with a star tracker.
   const dk = topY + 0.05;

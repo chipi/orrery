@@ -253,6 +253,9 @@ describe('booster return (IM-1, return to launch site)', () => {
     expect(b.roughness).toBe(a.roughness);
     expect(b.metalness).toBe(a.metalness);
     expect(b.color.getHex()).toBe(a.color.getHex());
+    // both fade their ripples with distance, so neither aliases far off
+    expect(a.customProgramCacheKey()).toMatch(/^sea-ripple-fade-/);
+    expect(b.customProgramCacheKey()).toBe(a.customProgramCacheKey());
     r.dispose();
   });
 

@@ -72,6 +72,13 @@ export function jetStrength(hM: number): number {
   return 1 / (1 + Math.max(0, hM) / DECAY_M);
 }
 
+/** How hard the flame blows out of each trench mouth, 0..1: the share still going down the
+ *  opening times the jet's strength at the deck. Full on the pad; gone once the plume overflows
+ *  the opening and the stack has climbed off it. */
+export function trenchFlame(site: PadSmokeSite, hM: number): number {
+  return trenchShare(site, hM) * jetStrength(hM);
+}
+
 /** The mission time the jet stops feeding the cloud, given the nozzle height over time. */
 export function smokeFeedEndS(altM: (t: number) => number, maxS = 120): number {
   for (let t = 0; t < maxS; t += 0.25) if (jetStrength(altM(t)) < FEED_MIN) return t;

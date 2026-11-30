@@ -72,6 +72,8 @@ export function createAscentRenderer(
   const h = container.clientHeight;
 
   const renderer = newWebGLRenderer({ antialias: true }, container);
+  // Engine flames carry a ground clipping plane (ascent-scene.ts).
+  renderer.localClippingEnabled = true;
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
   renderer.setSize(w, h);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;

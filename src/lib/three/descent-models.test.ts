@@ -274,3 +274,43 @@ describe('the airbag stack (Pathfinder, Spirit, Opportunity)', () => {
     expect(buildDescentModel('apollo11', 'moon', 1).airbagBall).toBeUndefined();
   });
 });
+
+describe("every powered landing burns from its craft's own engines", () => {
+  const profiles = import.meta.glob<{ siteId: string; body: string }>(
+    '../../../static/data/descent-profiles/*.json',
+    { eager: true, import: 'default' },
+  );
+  const body = new Map(Object.values(profiles).map((p) => [p.siteId, p.body]));
+  // A number: one plume per drawn main engine (plumeSites). 'bell': the one main bell's exit.
+  // Absent on purpose: mars3, whose capsule draws no engine (its retro rocket rode the parachute
+  // container, which is not modelled), so it keeps the generic nozzle.
+  const expected: Record<string, number | 'bell'> = {
+    beresheet: 'bell',
+    'blue-moon-mk1': 'bell',
+    chandrayaan2: 4, // shared model: the real CY-2 had a fifth, central engine, not drawn
+    chandrayaan3: 4,
+    change3: 'bell',
+    change4: 'bell',
+    change5: 'bell',
+    change6: 'bell',
+    slim: 'bell',
+    luna16: 'bell',
+    luna17: 'bell',
+    luna21: 'bell',
+    luna24: 'bell',
+    schiaparelli: 9, // three clusters of three
+    zhurong: 'bell', // the Chang'e 3 stage's bell
+  };
+
+  it.each(Object.entries(expected))('%s', (id, want) => {
+    const b = body.get(id);
+    expect(b, `${id} has a descent profile`).toBeDefined();
+    const m = buildDescentModel(id, b as 'moon' | 'mars', 1);
+    if (want === 'bell') {
+      expect(m.plumeSites, id).toBeUndefined();
+      expect(typeof m.lander.userData.engineExitY, id).toBe('number');
+    } else {
+      expect(m.plumeSites, id).toHaveLength(want);
+    }
+  });
+});

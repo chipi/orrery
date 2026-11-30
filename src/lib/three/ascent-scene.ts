@@ -990,6 +990,14 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       strapOnPlumes.push(p);
     }
   }
+  // The ground is y = 0. At liftoff the jets go down into the trench: clipped there, they stop at
+  // the pad instead of drawing on underground through the transparent ground photo (W8).
+  const groundClip = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)];
+  for (const g of [plume, ...strapOnPlumes])
+    g.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+      if (m) m.clippingPlanes = groundClip;
+    });
 
   if (opts.kickStage) {
     // The kick motor itself, under the spacecraft (a Star 48B on a Delta II, the IUS on the

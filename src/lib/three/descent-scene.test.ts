@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type * as THREE from 'three';
+import * as THREE from 'three';
 import { beforeAll, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createDescentScene, sunShadowFrame, type DescentScene } from './descent-scene';
@@ -445,4 +445,94 @@ describe('Blue Ghost M1’s shadow shot (W8 shot 4)', () => {
     const toSun = sun!.position.clone().sub(sun!.target.position);
     expect(look.x * toSun.x + look.z * toSun.z).toBeLessThan(0);
   });
+});
+
+describe('Blue Ghost M1’s last 100 s on its thrusters', () => {
+  beforeAll(async () => {
+    await preloadDescentModels();
+  });
+
+  // Firefly: the main engine shut off under two minutes before touchdown and the RCS thrusters
+  // brought the lander down (descent profile provenance); its eight Spectre thrusters burn then,
+  // not the Luna stage's verniers.
+  it('burns its eight corner thrusters, outward and down, from main cutoff to touchdown', () => {
+    const raw = JSON.parse(
+      readFileSync('static/data/descent-profiles/blue-ghost-m1.json', 'utf-8'),
+    ) as RawDescentProfile & { touchdownUtc: string };
+    const sum = integrateDescent(expandDescentProfile(raw));
+    const last = sum.states[sum.states.length - 1];
+    const sc = createDescentScene({
+      aspect: 1.6,
+      body: 'moon',
+      siteId: 'blue-ghost-m1',
+      landingSite: raw.landingSite,
+      durationS: last.t,
+      events: sum.events,
+      touchdownUtc: raw.touchdownUtc,
+    });
+    const cut = sum.events.find((e) => e.type === 'main_cutoff')!.t;
+    const touchdown = sum.events.find((e) => e.type === 'touchdown')!.t;
+    const lit = (t: number, name: string) => {
+      sc.setState(sampleDescentAt(sum.states, t), sampleDescentAt(sum.states, t - 0.5));
+      sc.scene.updateMatrixWorld(true);
+      const on: THREE.Object3D[] = [];
+      sc.scene.traverse((o) => {
+        if (o.name !== name) return;
+        for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return;
+        on.push(o);
+      });
+      return on;
+    };
+    const mid = (cut + touchdown) / 2;
+    const rcs = lit(mid, 'rcs-plume');
+    expect(rcs).toHaveLength(8);
+    expect(lit(mid, 'vernier-plume')).toHaveLength(0);
+    for (const p of rcs) {
+      const dir = new THREE.Vector3(0, -1, 0).applyQuaternion(
+        p.getWorldQuaternion(new THREE.Quaternion()),
+      );
+      expect(dir.y).toBeLessThan(-0.3);
+      expect(Math.hypot(dir.x, dir.z)).toBeGreaterThan(0.3);
+    }
+    expect(lit(cut - 5, 'rcs-plume')).toHaveLength(0);
+    expect(lit(touchdown + 1, 'rcs-plume')).toHaveLength(0);
+  });
+});
+
+describe('a single-engine lander’s flame starts at its bell and burns down', () => {
+  beforeAll(async () => {
+    await preloadDescentModels();
+  });
+
+  // Drawn centred on the exit, half of each flame sat inside the hull and Blue Moon's
+  // short plume hid entirely behind its legs (W8).
+  it.each(['apollo11', 'blue-moon-mk1', 'change3', 'change5', 'luna16', 'im-1'])(
+    '%s: every lit retro flame lies below the engine exit',
+    (id) => {
+      const raw = JSON.parse(
+        readFileSync(`static/data/descent-profiles/${id}.json`, 'utf-8'),
+      ) as RawDescentProfile;
+      const sum = integrateDescent(expandDescentProfile(raw));
+      const last = sum.states[sum.states.length - 1];
+      const sc = createDescentScene({
+        aspect: 1.6,
+        body: 'moon',
+        siteId: (raw as RawDescentProfile & { siteId: string }).siteId,
+        landingSite: raw.landingSite,
+        durationS: last.t,
+        events: sum.events,
+      });
+      const ign = sum.events.find((e) => e.type === 'retro_ignition')?.t ?? 0;
+      const t = ign + 2;
+      sc.setState(sampleDescentAt(sum.states, t), sampleDescentAt(sum.states, t - 0.5));
+      sc.scene.updateMatrixWorld(true);
+      const plume = sc.scene.getObjectByName('retro-plume')!;
+      expect(plume.visible).toBe(true);
+      const exitY = plume.parent!.getWorldPosition(new THREE.Vector3()).y;
+      const b = new THREE.Box3().setFromObject(plume);
+      const tol = (b.max.y - b.min.y) * 0.02;
+      expect(b.max.y).toBeLessThanOrEqual(exitY + tol);
+      expect(b.min.y).toBeLessThan(exitY);
+    },
+  );
 });

@@ -4,6 +4,7 @@ import {
   padSmokeAt,
   plumeFootprintM,
   smokeFeedEndS,
+  trenchFlame,
   trenchShare,
   type PadSmokePuff,
 } from './pad-smoke';
@@ -20,6 +21,19 @@ const live = (t: number): PadSmokePuff[] =>
   Array.from({ length: N }, (_, i) => padSmokeAt(i, N, t, opts)).filter(
     (p): p is PadSmokePuff => p !== null,
   );
+
+describe('flame out of the trench mouths at liftoff (W8)', () => {
+  it('blows full on the pad, fades as the stack climbs, and is gone within seconds', () => {
+    expect(trenchFlame(site, 0)).toBeCloseTo(1, 6);
+    let prev = Infinity;
+    for (let t = 0; t <= 20; t += 0.5) {
+      const k = trenchFlame(site, altM(t));
+      expect(k).toBeLessThanOrEqual(prev + 1e-12);
+      prev = k;
+    }
+    expect(trenchFlame(site, altM(10))).toBeLessThan(0.15);
+  });
+});
 
 describe('pad smoke: trench, then ring (W8 shot 13)', () => {
   it('sends all the exhaust down the opening while the plume fits it', () => {

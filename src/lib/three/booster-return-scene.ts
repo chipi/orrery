@@ -51,7 +51,13 @@ import {
   buildFalcon9Booster,
   setFalcon9BoosterPose,
 } from './showcase/falcon9-booster';
-import { buildDroneShip, buildSeaPlane, DECK_WIDTH_M, FREEBOARD_M } from './showcase/drone-ship';
+import {
+  buildDroneShip,
+  buildSeaPlane,
+  DECK_WIDTH_M,
+  fadeRipplesWithDistance,
+  FREEBOARD_M,
+} from './showcase/drone-ship';
 import { buildLandGround, buildLandingZone1 } from './showcase/landing-zone-1';
 import {
   NEW_GLENN_BOOSTER_HEIGHT_M,
@@ -498,6 +504,7 @@ export function createBoosterReturn(
       farMat.normalMap.repeat.setScalar((2 * HORIZON_M) / 40);
       farMat.normalMap.needsUpdate = true;
     }
+    fadeRipplesWithDistance(farMat);
     const farSea = new THREE.Mesh(new THREE.RingGeometry(SEA_M / 2, HORIZON_M, 48, 1), farMat);
     farSea.name = 'far-sea';
     farSea.rotation.x = -Math.PI / 2;

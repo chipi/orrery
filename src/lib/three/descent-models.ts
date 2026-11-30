@@ -73,6 +73,9 @@ export interface DescentModel {
   /** The terminal engines' exits (root frame): the scene burns a plume at each, and cuts them at
    *  contact. Absent: one plume at `retroPlumeAnchor`. */
   plumeSites?: THREE.Vector3[];
+  /** Thrusters that land the craft after its main engine cuts (Blue Ghost's eight), root frame:
+   *  each exit and the way it fires. The scene burns them from main_cutoff to contact. */
+  rcsSites?: { at: THREE.Vector3; dir: THREE.Vector3 }[];
   /** Where the camera frames the landed craft (root frame), legs and arrays out. */
   landedFrame?: { cy: number; r: number };
 }
@@ -596,6 +599,7 @@ function buildLunarStack(lander: THREE.Group, vehLen: number): DescentModel {
     m.retro.position.y = -vehLen * 0.04;
   }
   m.root.add(m.retro);
+  m.rcsSites = lander.userData.rcsSites as DescentModel['rcsSites'];
   m.retroPlumeAnchor.position.y = exitY ?? -vehLen * 0.14;
   m.root.add(m.retroPlumeAnchor);
   return m;
@@ -719,10 +723,22 @@ function buildMarsRetroStack(lander: THREE.Group, vehLen: number, legs = 3): Des
 
   lander.position.y = -vehLen * 0.02;
   m.root.add(lander);
-  m.retro = retroNozzles(legs, vehLen * 0.12, vehLen * 0.1, p.eng);
-  m.retro.position.y = -vehLen * 0.08;
+  // A detailed lander burns from its own engines (nine nozzles, or one bell); only a bare one
+  // gets the generic ring.
+  const exitY = lander.userData.engineExitY as number | undefined;
+  const own = lander.userData.plumeSites as THREE.Vector3[] | undefined;
+  if (own) {
+    m.retro = new THREE.Group();
+    m.plumeSites = own.map((s) => s.clone().setY(s.y + lander.position.y));
+  } else if (exitY != null) {
+    m.retro = new THREE.Group();
+    m.retro.position.y = lander.position.y + exitY;
+  } else {
+    m.retro = retroNozzles(legs, vehLen * 0.12, vehLen * 0.1, p.eng);
+    m.retro.position.y = -vehLen * 0.08;
+  }
   m.root.add(m.retro);
-  m.retroPlumeAnchor.position.y = -vehLen * 0.16;
+  m.retroPlumeAnchor.position.y = exitY != null ? lander.position.y + exitY : -vehLen * 0.16;
   m.root.add(m.retroPlumeAnchor);
   return m;
 }

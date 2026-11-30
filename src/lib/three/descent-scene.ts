@@ -676,6 +676,11 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   // Raptors burn white-hot at the core: orange alone vanishes against Mars's orange ground.
   if (opts.events?.some((e) => e.type === 'landing_flip'))
     plume.add(plumeCone(rBodyRef * 0.3, vehLen * 0.28, 0xffffff, 0.75));
+  // Each cone burns from the exit downstream: drawn centred, half of every flame sat inside the
+  // hull and a short one (Blue Moon's) hid behind the legs (W8).
+  for (const m of plume.children as THREE.Mesh[])
+    m.position.y = (m.geometry as THREE.ConeGeometry).parameters.height / 2;
+  plume.name = 'retro-plume';
   plume.rotation.z = Math.PI; // fire down (−Y)
   plume.visible = false;
   model.retroPlumeAnchor.add(plume);
@@ -683,6 +688,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   // landers' three), and cuts them at contact; others burn the one central plume.
   const sitePlumes = (model.plumeSites ?? []).map((at) => {
     const c = plume.clone();
+    c.name = 'site-plume';
     // Each exit burns from its nozzle, base on the exit and tip downstream (the cones are drawn
     // centred, which buried half of every small plume in the hull), and brighter than the one
     // central retro so a ring of small thrusters reads against a lit surface.
@@ -704,11 +710,32 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   // The Luna E-8 stage: the main engine cuts at main_cutoff and two small verniers burn on until
   // engine_cutoff (drawn: their size and spacing).
   const mainCutT = (opts.events ?? []).find((e) => e.type === 'main_cutoff')?.t;
-  const vernierPlumes =
+  // A lander whose own thrusters bring it down after the main engine cuts (Blue Ghost) burns
+  // those instead: each a small vacuum fan from its exit, the way it fires.
+  const rcsK = (model.lander.userData.metresToScene as number | undefined) ?? vehLen * 0.5;
+  const rcsPlumes =
     mainCutT == null
+      ? []
+      : (model.rcsSites ?? []).map(({ at, dir }) => {
+          const g = new THREE.Group();
+          g.name = 'rcs-plume';
+          // about 200 N each on hypergolics in vacuum: a faint short wisp (ESTIMATE, sized by eye)
+          const len = 0.6 * rcsK;
+          const cone = plumeCone(0.12 * rcsK, len, 0xffe2b0, 0.16, THREE.AdditiveBlending, true);
+          cone.position.y = -len / 2;
+          g.add(cone);
+          g.position.copy(at);
+          g.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir);
+          g.visible = false;
+          model.root.add(g);
+          return g;
+        });
+  const vernierPlumes =
+    mainCutT == null || rcsPlumes.length > 0
       ? []
       : [-1, 1].map((sx) => {
           const v = plume.clone();
+          v.name = 'vernier-plume';
           v.position.set(sx * rBodyRef * 2.2, 0, 0);
           v.visible = false;
           model.retroPlumeAnchor.add(v);
@@ -1510,6 +1537,11 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     const mainOn = mainCutT == null || s.t < mainCutT;
     plume.visible = engineOn && sitePlumes.length === 0 && mainOn;
     for (const v of vernierPlumes) v.visible = engineOn && !mainOn;
+    const touchedDown = touchdownT != null && s.t >= touchdownT;
+    for (const r of rcsPlumes) {
+      r.visible = engineOn && !mainOn && !touchedDown;
+      r.scale.setScalar(1 + 0.12 * Math.sin(frame * 0.9 + r.position.x * 7));
+    }
     for (const c of sitePlumes) c.visible = engineOn && !cutoff;
     if (engineOn) {
       const flick = 1 + 0.1 * Math.sin(frame * 0.7) + 0.05 * Math.sin(frame * 1.9);

@@ -283,6 +283,13 @@
     ar = createAscentRenderer(container, sceneObj, {
       iblEnabled: quality.iblEnabled,
       shadows: quality.shadowMapSize > 0,
+      bloom: quality.bloomEnabled
+        ? {
+            strength: quality.bloomStrength,
+            radius: quality.bloomRadius,
+            threshold: quality.bloomThreshold,
+          }
+        : null,
     });
 
     // Science-Lens force vectors — the lens layers drive the scene's arrows.

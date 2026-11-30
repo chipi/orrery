@@ -558,6 +558,13 @@
     const quality = resolveQualitySync();
     ar = createAscentRenderer(container, sceneObj, {
       iblEnabled: quality.iblEnabled,
+      bloom: quality.bloomEnabled
+        ? {
+            strength: quality.bloomStrength,
+            radius: quality.bloomRadius,
+            threshold: quality.bloomThreshold,
+          }
+        : null,
     });
     insetLauncherId = dbg?.get('launcher') || profile.id;
 

@@ -16,6 +16,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { FilmPass } from 'three/examples/jsm/postprocessing/FilmPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { VignetteShader } from 'three/examples/jsm/shaders/VignetteShader.js';
 import type { FlightPhaseScene } from './flight-phase-scene';
 import { heroEnvironment } from './hero-materials';
@@ -61,6 +62,9 @@ export interface AscentRendererOptions {
   iblEnabled?: boolean;
   /** Turn the renderer's shadow map on (the descent's sun shadow, W8 G2). Default false. */
   shadows?: boolean;
+  /** Bloom on the engine flames and the sun (W8 G5): the cruise's pass and tier values
+   *  (quality-tier.ts). Absent = none, as on the tiers that skip post-processing. */
+  bloom?: { strength: number; radius: number; threshold: number } | null;
 }
 
 export function createAscentRenderer(
@@ -92,7 +96,18 @@ export function createAscentRenderer(
 
   const composer = new EffectComposer(renderer);
   composer.setSize(w, h);
-  composer.addPass(new RenderPass(scene.scene, scene.camera));
+  const scenePass = new RenderPass(scene.scene, scene.camera);
+  composer.addPass(scenePass);
+  // Before the grain and vignette, so the glow is graded with the frame like the rest of it.
+  if (opts.bloom)
+    composer.addPass(
+      new UnrealBloomPass(
+        new THREE.Vector2(w, h),
+        opts.bloom.strength,
+        opts.bloom.radius,
+        opts.bloom.threshold,
+      ),
+    );
   composer.addPass(new FilmPass(0.1));
   const vignette = new ShaderPass(VignetteShader);
   vignette.uniforms['offset'].value = 0.95;
@@ -111,12 +126,22 @@ export function createAscentRenderer(
       composer.setSize(cw, ch);
     },
     render: (inset) => {
-      if (!inset?.full) composer.render();
-      if (!inset || inset.rect.w < 2 || inset.rect.h < 2) return;
       // Stainless boosters are full metal: without an environment they render black. The inset
       // is a small viewport, so it gets the hero IBL whatever the main scene's tier.
-      if (!inset.sameScene && !inset.scene.environment)
+      if (inset && !inset.sameScene && !inset.scene.environment)
         inset.scene.environment = heroEnvironment(renderer);
+      if (inset?.full) {
+        // A full-frame cut (the booster return) goes through the same passes as the launch, so it
+        // gets the same glow, grain and vignette (W8 G5); drawn straight to the canvas it had none.
+        scenePass.scene = inset.scene;
+        scenePass.camera = inset.camera;
+        composer.render();
+        scenePass.scene = scene.scene;
+        scenePass.camera = scene.camera;
+        return;
+      }
+      composer.render();
+      if (!inset || inset.rect.w < 2 || inset.rect.h < 2) return;
       const { x, y, w: iw, h: ih } = inset.rect;
       const bottom = container.clientHeight - (y + ih);
       renderer.setViewport(x, bottom, iw, ih);

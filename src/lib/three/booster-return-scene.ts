@@ -261,6 +261,8 @@ export function boosterReturnPose(
 export interface ReturnCamera {
   pos: THREE.Vector3;
   look: THREE.Vector3;
+  /** Vertical field of view, degrees; absent = the scene's 35. */
+  fov?: number;
 }
 
 /** The booster's height on screen (NDC units, 2 = the frame) in the 35-degree return camera. */
@@ -323,8 +325,35 @@ function deckView(base: number, aspect: number, spec: ReturnSpec): ReturnCamera 
   };
 }
 
+/** W8 shot 2: the long lens opens this long before the landing burn (ESTIMATE, to the range
+ *  tracking footage, which picks the booster up in the sky well before the burn lights). */
+const LONG_LEAD_S = 12;
+/** The booster's share of the frame height on the long lens. */
+const LONG_FILL = 0.22;
+
 /**
- * A chase cam a few booster lengths off while it is high; then a cut to a low, wide view across
+ * The long lens: a tracking camera on the ground inland of the pad (or on a ship off the drone
+ * ship), 2.5 km out (1.8 km at sea), its lens solved each frame to hold the booster at the same
+ * size, so it widens as the booster comes down, the way the landing footage is shot. About 35
+ * degrees round from the deck view so the cut to it reads as a new angle.
+ */
+function longLens(l: BoosterReturnLanding, base: number, spec: ReturnSpec): ReturnCamera | null {
+  const d = l.site === 'landing-zone' ? 2500 : 1800;
+  const pos = new THREE.Vector3(PAD_X - 0.87 * d, 12, 0.5 * d);
+  const h = Math.max(0, base - spec.footDropM);
+  // a little under the middle: the plume below the bells is part of the picture
+  const look = new THREE.Vector3(PAD_X, h + 0.4 * spec.boosterH, 0);
+  const range = pos.distanceTo(look);
+  // Looking steeply up, the booster's length lies along the line of sight: it reads shorter by
+  // the ratio of the ground range to the full range.
+  const seen = (spec.boosterH * Math.hypot(look.x - pos.x, look.z - pos.z)) / range;
+  const fov = (2 * Math.atan(seen / 2 / range) * 180) / Math.PI / LONG_FILL;
+  // Narrower than 1 degree the booster would shrink below a readable size: still too high for it.
+  return fov < 1 ? null : { pos, look, fov: Math.min(35, fov) };
+}
+
+/**
+ * A chase cam a few booster lengths off while it is high, then a long lens from the ground; then a cut to a low, wide view across
  * the deck that dollies in as the booster comes down, so the ship and the booster both read,
  * ending close on the legs. `base` is the bell-exit height above the deck.
  */
@@ -348,7 +377,10 @@ export function returnCamera(
     look: new THREE.Vector3(PAD_X, aim, 0),
   };
   // Deck: from the +z side, a little aft, low; a cut, once the booster reads in it.
-  return t >= deckCutTime(l, aspect, spec) ? deckView(base, aspect, spec) : chase;
+  const deckAt = deckCutTime(l, aspect, spec);
+  if (t >= deckAt) return deckView(base, aspect, spec);
+  const lens = t >= l.landingBurnS - LONG_LEAD_S ? longLens(l, base, spec) : null;
+  return lens ?? chase;
 }
 
 /** Where the twin-booster camera stands: south-west of the pads, looking north-east to the sea. */
@@ -628,6 +660,7 @@ export function createBoosterReturn(
       } else return false;
       camera.position.copy(cam.pos);
       camera.lookAt(cam.look);
+      camera.fov = cam.fov ?? 35;
       camera.aspect = aspect;
       camera.updateProjectionMatrix();
       dome.position.copy(cam.pos);

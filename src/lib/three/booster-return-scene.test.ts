@@ -141,7 +141,7 @@ describe('booster return framing (Inspiration4), every frame', () => {
         for (let t = l.entryBurnS; t <= l.touchdownS; t += 0.5) {
           const pose = boosterReturnPose(t, l, spec);
           const c = returnCamera(t, l, pose.altM, aspect, spec);
-          const cam = new THREE.PerspectiveCamera(35, aspect, 0.5, 700_000);
+          const cam = new THREE.PerspectiveCamera(c.fov ?? 35, aspect, 0.5, 700_000);
           cam.position.copy(c.pos);
           cam.lookAt(c.look);
           cam.updateMatrixWorld(true);
@@ -157,6 +157,27 @@ describe('booster return framing (Inspiration4), every frame', () => {
             );
         }
     expect(misses).toEqual([]);
+  });
+});
+
+describe('booster return long lens (W8 shot 2)', () => {
+  it('cuts from the chase to a long lens on the ground before the landing burn, then the deck', () => {
+    const l = { ...i4 };
+    const before = returnCamera(l.landingBurnS - 20, l, 5000, 1.6);
+    expect(before.fov ?? 35).toBe(35);
+    const lens = returnCamera(l.landingBurnS - 5, l, 3000, 1.6);
+    expect(lens.fov!).toBeLessThan(10);
+    expect(lens.pos.y).toBe(12);
+    expect(Math.hypot(lens.pos.x - 8, lens.pos.z)).toBeGreaterThan(1500);
+    const end = returnCamera(l.touchdownS, l, FOOT_DROP_M, 1.6);
+    expect(end.fov ?? 35).toBe(35);
+  });
+
+  it('widens as the booster comes down, holding its size', () => {
+    const l = { ...i4 };
+    const hi = returnCamera(l.landingBurnS - 5, l, 3000, 1.6);
+    const lo = returnCamera(l.landingBurnS - 5, l, 600, 1.6);
+    expect(lo.fov!).toBeGreaterThan(hi.fov!);
   });
 });
 

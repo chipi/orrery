@@ -22,7 +22,8 @@ export type DescentShotKind =
   | 'legs' // from below and the side, up into an open backshell where the legs swing out
   | 'close' // tight on the hardware
   | 'ground' // a tracking telephoto from the surface (the last seconds, touchdown)
-  | 'shadow'; // W8 shot 4: from the deck down the landed craft's long shadow, tilting up to Earth
+  | 'shadow' // W8 shot 4: from the deck down the landed craft's long shadow, tilting up to Earth
+  | 'crane'; // W8 shot 12: from under the sky crane, straight down the bridles at the rover
 
 export interface DescentShot {
   kind: DescentShotKind;
@@ -45,6 +46,9 @@ export interface DescentSubject {
   openingS?: number;
   /** An Earth capsule's chute still opening: side-on, the whole chute and capsule in frame. */
   opening?: boolean;
+  /** A sky crane over its rover: the stage's and the rover's heights (scene units, the craft's
+   *  frame), for the crane shot. */
+  crane?: { stageY: number; roverY: number };
 }
 
 export interface DescentPose {
@@ -85,7 +89,12 @@ export const SHADOW_SHOT_S = 8;
  *  scene (rad, the shots' azimuth convention). */
 export interface LandedShots {
   shadow?: { sunAz: number };
+  /** The sky crane's own down-look camera filmed the lowering to touchdown (Perseverance). */
+  crane?: boolean;
 }
+
+/** The crane shot runs on past touchdown this long (s), to the bridles going slack. */
+export const CRANE_AFTER_S = 1.5;
 
 /** The last seconds before touchdown are filmed from the ground. */
 export const GROUND_SHOT_S = 18;
@@ -102,7 +111,10 @@ export function buildDescentShots(
 ): DescentShot[] {
   const r = mulberry32(fnv1a32(`descent:${seedKey}`));
   const touchdown = events.find((e) => e.type === 'touchdown')?.t ?? duration;
-  const groundT = Math.max(0, touchdown - GROUND_SHOT_S);
+  const lowerT = events.find((e) => e.type === 'skycrane_lower')?.t;
+  const crane = landed.crane && lowerT != null && lowerT < touchdown;
+  // A sky crane with its own camera is filmed from it from the lowering on, not from the ground.
+  const groundT = crane ? lowerT! : Math.max(0, touchdown - GROUND_SHOT_S);
   const anchors = events
     .filter((e) => BEAT_SHOT[e.type] && e.t > 0 && e.t < groundT - 4)
     .sort((a, b) => a.t - b.t);
@@ -135,7 +147,10 @@ export function buildDescentShots(
   // An airbag ball keeps the ground shot through its bounces and roll, to rest; then a close
   // shot while its petals open.
   const rest = events.find((e) => e.type === 'at_rest')?.t ?? touchdown;
-  push('ground', groundT, rest);
+  if (crane) {
+    shots.push({ kind: 'crane', t0: groundT, t1: touchdown + CRANE_AFTER_S, az: 0, dir: 1 });
+    if (rest > touchdown + CRANE_AFTER_S) push('ground', touchdown + CRANE_AFTER_S, rest);
+  } else push('ground', groundT, rest);
   const petals = events.find((e) => e.type === 'petals_open' || e.type === 'arrays_open')?.t;
   let settled = rest;
   if (petals != null && petals >= rest) {
@@ -298,6 +313,18 @@ function shotPoseAt(
         pos[2] + Math.cos(look) * Math.cos(pitch) * far,
       ],
       fov: 64,
+    };
+  }
+
+  if (sh.kind === 'crane' && subject.crane) {
+    // Just under the stage, a little off its axis as the camera was, looking down the bridles past
+    // the rover to the ground it is lowered onto.
+    const { stageY, roverY } = subject.crane;
+    const gap = Math.max(subject.core.r * 0.5, stageY - roverY);
+    return {
+      pos: [gap * 0.06, stageY - gap * 0.04, gap * 0.04],
+      target: [gap * 0.25, roverY - gap * 2.5, 0],
+      fov: 58,
     };
   }
 

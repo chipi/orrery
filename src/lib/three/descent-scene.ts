@@ -605,6 +605,8 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     const box = restBox(o);
     if (box) parts.push({ o, box });
   }
+  const roverRestCy =
+    parts.find((p) => p.o === model.lander)?.box.getCenter(new THREE.Vector3()).y ?? 0;
   const liveCore = (t: number): { cy: number; r: number } => {
     // A legged lander on the ground: frame it whole, legs and arrays out.
     if (model.landedFrame && touchdownT != null && t >= touchdownT) return model.landedFrame;
@@ -1119,7 +1121,11 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     opts.durationS ?? opts.events?.find((e) => e.type === 'touchdown')?.t ?? 600,
     opts.events ?? [],
     opts.siteId,
-    shadowShot ? { shadow: { sunAz: Math.atan2(sunDir.x, sunDir.z) } } : {},
+    {
+      ...(shadowShot ? { shadow: { sunAz: Math.atan2(sunDir.x, sunDir.z) } } : {}),
+      // Only Perseverance's descent stage carried a down-look camera (ADR-101 eyes).
+      ...(opts.signature === 'skycrane_over' ? { crane: true } : {}),
+    },
   );
   // Big airless/atmosphere bodies open on an establishing wide of the landing region (small bodies
   // already open wide on the whole body; Earth capsules keep their own framing).
@@ -1791,10 +1797,18 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       marker.visible = camera.position.distanceTo(vehicle.position) > 30 * (SMALL_CRAFT_M / 1000);
     }
     const floorAlt = body === 'jupiter' ? Math.max(0, camY) : camY;
+    const craneDs = model.descentStage.userData as { restY?: number };
+    const crane =
+      craneDs.restY != null && model.descentStage.visible
+        ? {
+            stageY: model.descentStage.position.y * craftK,
+            roverY: (model.lander.position.y + roverRestCy) * craftK,
+          }
+        : undefined;
     const pose = descentPoseAt(
       shots,
       s.t,
-      { core, whole, capsule, opening, openingS: openAfterS },
+      { core, whole, capsule, opening, openingS: openAfterS, crane },
       floorAlt,
       camera.aspect,
     );
@@ -1815,7 +1829,11 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     }
     // Vostok after the ejection follows the cosmonaut, not the capsule. The shadow shot leaves
     // the craft out of frame on purpose: its shadow is the subject.
-    if ((ejectT == null || s.t < ejectT) && shotAt(shots, s.t).kind !== 'shadow')
+    if (
+      (ejectT == null || s.t < ejectT) &&
+      shotAt(shots, s.t).kind !== 'shadow' &&
+      shotAt(shots, s.t).kind !== 'crane'
+    )
       keepCraftInFrame(
         s.t,
         camY,

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildDescentShots,
+  CRANE_AFTER_S,
   descentPoseAt,
   GROUND_SHOT_S,
   SHADOW_SHOT_S,
@@ -156,5 +157,33 @@ describe('the shadow shot (W8 shot 4)', () => {
     // On the deck: above the craft's centre, on the sun's side of it.
     expect(first.pos[1]).toBeGreaterThan(subject.core.cy);
     expect(first.pos[0] * Math.sin(sunAz) + first.pos[2] * Math.cos(sunAz)).toBeGreaterThan(0);
+  });
+});
+
+describe('the sky crane from above (W8 shot 12)', () => {
+  const EV = [
+    { type: 'parachute_deploy', t: 200 },
+    { type: 'skycrane_lower', t: 380 },
+    { type: 'touchdown', t: 400 },
+  ];
+  const crane = { stageY: 7, roverY: 0.4 };
+  const sub = { ...subject, crane };
+
+  it('films the lowering from the stage to just past touchdown, only with that camera', () => {
+    const shots = buildDescentShots(400, EV, 'perseverance', { crane: true });
+    const c = shots.find((s) => s.kind === 'crane')!;
+    expect(c.t0).toBe(380);
+    expect(c.t1).toBe(400 + CRANE_AFTER_S);
+    expect(buildDescentShots(400, EV, 'curiosity').some((s) => s.kind === 'crane')).toBe(false);
+  });
+
+  it('looks down the bridles from just under the stage, past the rover', () => {
+    const shots = buildDescentShots(400, EV, 'perseverance', { crane: true });
+    const p = descentPoseAt(shots, 390, sub, 0.02, 1.6);
+    expect(p.pos[1]).toBeLessThan(crane.stageY);
+    expect(p.pos[1]).toBeGreaterThan(crane.stageY - 1);
+    const d = [p.target[0] - p.pos[0], p.target[1] - p.pos[1], p.target[2] - p.pos[2]];
+    // Steeply down: within about 15 degrees of straight down.
+    expect(-d[1] / Math.hypot(d[0], d[1], d[2])).toBeGreaterThan(Math.cos((15 * Math.PI) / 180));
   });
 });

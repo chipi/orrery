@@ -21,6 +21,8 @@ import {
   findActiveBurn,
   plumeScale,
 } from '$lib/fly/fly-frame-burn';
+import { ionThrusting } from '$lib/fly/ion-thrust';
+import type { BurnConfig } from '$lib/fly/fly-frame-burn';
 import {
   clampToFrame,
   clearOfBody,
@@ -269,6 +271,12 @@ export interface FlyFrameRefs extends Pick<
 }
 
 /** MET (days) of a mission's kinetic-impact event (DART), or null. */
+/** The ion glow, small and faint. Its direction is illustrative, against the heliocentric velocity:
+ *  the real thrust direction varied (Dawn braked toward Vesta and Ceres on each approach) and is
+ *  not sourced here. */
+const ION_PLUME: BurnConfig = { scale: 0.45, mode: 'retro' };
+const ION_OPACITY = 0.3;
+
 function impactEventOf(mission: {
   flight?: { events?: { type: string; met_days?: number; label?: string; label_en?: string }[] };
 }): number | null {
@@ -2196,8 +2204,14 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           : bridge.mission.flight.events,
         bridge.simDay - bridge.arcTimeline.dep_day,
       );
-      if (activeBurn) {
-        const cfg = BURN_TABLE[activeBurn.type];
+      // W8 shot 10: between the chemical burns, a sourced ion-thrust window (ion-thrust.ts) draws
+      // the same plume as a faint xenon blue, small and steady. Illustrative: the real exhaust is
+      // not seen against sunlit space, so it stays far fainter than the film look.
+      const ion = !activeBurn && ionThrusting(bridge.mission.id, bridge.simDay);
+      if (activeBurn || ion) {
+        const cfg = activeBurn ? BURN_TABLE[activeBurn.type] : ION_PLUME;
+        plumeMat.uniforms.uColorBase.value.setHex(ion ? 0x5f8cff : 0xffaa44);
+        plumeMat.uniforms.uColorTip.value.setHex(ion ? 0xb8ccff : 0xfff0aa);
         // Sample next-frame position for velocity vector
         const sc1 = spacecraftPos(
           bridge.simDay + 0.5,
@@ -2226,7 +2240,9 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         // per-event window (launch's wider window gives a sustained
         // dramatic plume).
         const winOpacity = cfg.windowDays ?? BURN_WINDOW_DAYS_DEFAULT;
-        const opacity = 0.85 * Math.max(0, 1 - activeBurn.daysFromEvent / winOpacity);
+        const opacity = activeBurn
+          ? 0.85 * Math.max(0, 1 - activeBurn.daysFromEvent / winOpacity)
+          : ION_OPACITY;
         plumeMat.uniforms.uOpacity.value = opacity;
         plumeMesh.visible = opacity > 0.02;
       } else {

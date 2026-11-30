@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { missionLauncherId, LAUNCHER_ID_CANON } from '$lib/physics/ascent/launch-profile-registry';
+import { elevationAt, lunarSkyAt } from '$lib/orbital/lunar-sky';
 import {
   CURATED,
   eraOf,
@@ -30,6 +31,12 @@ function factsOf(id: string): SignatureFacts {
     const d = json(`descent-profiles/${id}.json`);
     facts.descentBody = d.body;
     facts.descentArchetype = d.archetype;
+    if (d.body === 'moon' && d.touchdownUtc)
+      facts.sunElevationDeg = elevationAt(
+        lunarSkyAt(new Date(d.touchdownUtc)).sun,
+        d.landingSite.lat,
+        d.landingSite.lon,
+      );
   }
   const file = missionFiles.get(id);
   const raw = missionLauncherId(file ? json(file).fleet_refs : undefined);
@@ -73,6 +80,7 @@ describe('mission direction (ADR-101)', () => {
     expect(factsOf('apollo11').launchVehicle).toBe('saturn-v');
     expect(factsOf('perseverance').descentArchetype).toBe('MARS_SKYCRANE');
     expect(factsOf('blue-ghost-m1').descentBody).toBe('moon');
+    expect(factsOf('blue-ghost-m1').sunElevationDeg).toBeCloseTo(3.7, 0);
     expect(factsOf('starship-flight-5').recoveries).toEqual([
       expect.objectContaining({ site: 'tower', outcome: 'caught' }),
     ]);
@@ -90,6 +98,11 @@ describe('mission direction (ADR-101)', () => {
     expect(
       signatureFactsHold(sel, { descentBody: 'mars', descentArchetype: 'MARS_SKYCRANE' }),
     ).toBe(false);
+    const moon = { descentBody: 'moon', descentArchetype: 'LUNAR_POWERED' };
+    expect(signatureFactsHold(sel, { ...moon, sunElevationDeg: 4 })).toBe(true);
+    // A high sun casts a short shadow: no shadow shot (nor without a known touchdown time).
+    expect(signatureFactsHold(sel, { ...moon, sunElevationDeg: 40 })).toBe(false);
+    expect(signatureFactsHold(sel, moon)).toBe(false);
   });
 
   it('no two missions of a family in a row share a signature', () => {

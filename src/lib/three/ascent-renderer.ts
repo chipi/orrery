@@ -80,7 +80,8 @@ export function createAscentRenderer(
   if (opts.iblEnabled) scene.scene.environment = heroEnvironment(renderer);
   if (opts.shadows) {
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // r185 folds PCFSoftShadowMap into PCFShadowMap (and warns).
+    renderer.shadowMap.type = THREE.PCFShadowMap;
   }
   container.appendChild(renderer.domElement);
 

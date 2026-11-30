@@ -177,16 +177,26 @@ export interface SignatureFacts {
   launchVehicle?: string;
   /** The mission has a way-home (return) profile. */
   hasReturnProfile?: boolean;
+  /** The Sun's height over the site at touchdown (deg), where the touchdown time is known. */
+  sunElevationDeg?: number;
 }
 
-/** Whether a mission's signature can be shown truthfully. The sun-height test of the shadow shot
- * joins this once the descent scene has the real sun (W8 groundwork G3). */
+/** The shadow shot needs a low sun: a long shadow, and the horizon and Earth in the same frame. */
+export const SHADOW_SUN_MAX_DEG = 15;
+
+/** Whether a mission's signature can be shown truthfully. */
 export function signatureFactsHold(d: MissionDirection, f: SignatureFacts): boolean {
   switch (d.signature) {
     case null:
       return true;
     case 'shadow':
-      return f.descentBody === 'moon' && f.descentArchetype === 'LUNAR_POWERED';
+      return (
+        f.descentBody === 'moon' &&
+        f.descentArchetype === 'LUNAR_POWERED' &&
+        f.sunElevationDeg != null &&
+        f.sunElevationDeg > 0 &&
+        f.sunElevationDeg < SHADOW_SUN_MAX_DEG
+      );
     case 'skycrane_over':
       return f.descentArchetype === 'MARS_SKYCRANE' && d.eyes.includes('descent_cam');
     case 'rover_selfie':
@@ -204,6 +214,11 @@ export function signatureFactsHold(d: MissionDirection, f: SignatureFacts): bool
     case 'csm_window':
       return f.hasReturnProfile === true && d.eyes.includes('crew');
   }
+}
+
+/** A mission's curated signature by id alone (null when it has none). */
+export function missionSignature(id: string): Signature | null {
+  return CURATED[id]?.signature ?? null;
 }
 
 /** A mission's tone by id alone (the curated losses and triumphs; everything else routine). */

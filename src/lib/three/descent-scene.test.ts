@@ -390,3 +390,59 @@ describe('the real lunar sky (W8 G3)', () => {
     expect(luna16.earth).toBeDefined();
   });
 });
+
+describe('sunShadowFrame under a grazing sun (W8 shot 4)', () => {
+  it('reaches the far end of a long shadow', () => {
+    const el = (3.7 * Math.PI) / 180;
+    const sun = { x: Math.cos(el), y: Math.sin(el), z: 0 };
+    const f = sunShadowFrame({ x: 0, y: 0, z: 0 }, sun, 1);
+    // The tip of a shadow cast by the craft's top (height ~ its extent): 1/tan(3.7°) ≈ 15.5 out.
+    const tip = [-1 / Math.tan(el), 0, 0];
+    const depth =
+      (f.light[0] - tip[0]) * sun.x + (f.light[1] - tip[1]) * sun.y + (f.light[2] - tip[2]) * sun.z;
+    expect(f.far).toBeGreaterThan(depth);
+  });
+});
+
+describe('Blue Ghost M1’s shadow shot (W8 shot 4)', () => {
+  beforeAll(async () => {
+    await preloadDescentModels();
+  });
+
+  it('looks down-sun along the shadow and ends with Earth in frame', () => {
+    const raw = JSON.parse(
+      readFileSync('static/data/descent-profiles/blue-ghost-m1.json', 'utf-8'),
+    ) as RawDescentProfile & { touchdownUtc: string };
+    const sum = integrateDescent(expandDescentProfile(raw));
+    const last = sum.states[sum.states.length - 1];
+    const sc = createDescentScene({
+      aspect: 1.6,
+      body: 'moon',
+      siteId: 'blue-ghost-m1',
+      landingSite: raw.landingSite,
+      durationS: last.t,
+      events: sum.events,
+      touchdownUtc: raw.touchdownUtc,
+      earthTextureUrl: 'earth.jpg',
+      shadowMapSize: 2048,
+      signature: 'shadow',
+    });
+    let earth: THREE.Object3D | undefined;
+    let sun: THREE.DirectionalLight | undefined;
+    sc.scene.traverse((o) => {
+      const mat = (o as THREE.Mesh).material as THREE.ShaderMaterial | undefined;
+      if (mat?.uniforms?.sunDir) earth = o;
+      if ((o as THREE.DirectionalLight).isDirectionalLight) sun = o as THREE.DirectionalLight;
+    });
+    const touchdown = sum.events.find((e) => e.type === 'touchdown')!.t;
+    sc.setState({ ...last, t: touchdown + 7.8 }, sampleDescentAt(sum.states, last.t - 2));
+    sc.camera.updateMatrixWorld();
+    const p = earth!.position.clone().project(sc.camera);
+    expect(Math.abs(p.x)).toBeLessThan(0.9);
+    expect(Math.abs(p.y)).toBeLessThan(0.9);
+    // Facing away from the sun: the shadow runs ahead of the camera.
+    const look = sc.camera.getWorldDirection(earth!.position.clone());
+    const toSun = sun!.position.clone().sub(sun!.target.position);
+    expect(look.x * toSun.x + look.z * toSun.z).toBeLessThan(0);
+  });
+});

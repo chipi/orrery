@@ -21,7 +21,8 @@ export type DescentShotKind =
   | 'flipOrbit' // a close orbit through Starship's landing flip
   | 'legs' // from below and the side, up into an open backshell where the legs swing out
   | 'close' // tight on the hardware
-  | 'ground'; // a tracking telephoto from the surface (the last seconds, touchdown)
+  | 'ground' // a tracking telephoto from the surface (the last seconds, touchdown)
+  | 'shadow'; // W8 shot 4: from the deck down the landed craft's long shadow, tilting up to Earth
 
 export interface DescentShot {
   kind: DescentShotKind;
@@ -77,6 +78,15 @@ const BEAT_SHOT: Record<string, DescentShotKind> = {
 const FILL: DescentShotKind[] = ['wide', 'orbit', 'under', 'over', 'pushIn', 'pullOut', 'close'];
 /** The lit side: azimuths near this keep the sun behind the camera. */
 const LIT_AZ = 0.6;
+/** The shadow shot's length (s) in the landed hold, before the landed orbit. */
+export const SHADOW_SHOT_S = 8;
+
+/** Landed shots a mission's facts allow (ADR-101): `shadow` carries the sun's azimuth in the
+ *  scene (rad, the shots' azimuth convention). */
+export interface LandedShots {
+  shadow?: { sunAz: number };
+}
+
 /** The last seconds before touchdown are filmed from the ground. */
 export const GROUND_SHOT_S = 18;
 
@@ -88,6 +98,7 @@ export function buildDescentShots(
   duration: number,
   events: { type: string; t: number }[],
   seedKey: string,
+  landed: LandedShots = {},
 ): DescentShot[] {
   const r = mulberry32(fnv1a32(`descent:${seedKey}`));
   const touchdown = events.find((e) => e.type === 'touchdown')?.t ?? duration;
@@ -136,6 +147,16 @@ export function buildDescentShots(
   if (egress != null && egress >= settled) {
     push('close', settled, egress + 24);
     settled = egress + 24;
+  }
+  if (landed.shadow) {
+    shots.push({
+      kind: 'shadow',
+      t0: settled,
+      t1: settled + SHADOW_SHOT_S,
+      az: landed.shadow.sunAz,
+      dir: 1,
+    });
+    settled += SHADOW_SHOT_S;
   }
   // After touchdown: a slow orbit of the landed craft.
   push('orbit', settled, Infinity);
@@ -254,6 +275,30 @@ function shotPoseAt(
     const fill = subject.capsule ? 0.2 : 0.4;
     const fov = Math.min(55, Math.max(6, (2 * Math.atan(subject.core.r / (fill * range))) / DEG));
     return { pos, target, fov: fov / Math.min(1, Math.max(0.5, aspect)) ** 0.5 };
+  }
+
+  if (sh.kind === 'shadow') {
+    // On the deck, a little to the sun's side, looking straight down-sun along the shadow; the
+    // tilt runs from the shadow on the ground up to the horizon, where Earth stood (Blue Ghost's
+    // deck-camera photo). A wide lens keeps the shadow's root and the sky in one frame.
+    const back = subject.core.r * 0.3;
+    const pos: [number, number, number] = [
+      Math.sin(sh.az) * back,
+      subject.core.cy + subject.core.r * 0.75,
+      Math.cos(sh.az) * back,
+    ];
+    const pitch = lerp(-12, 3, p) * DEG;
+    const look = sh.az + Math.PI;
+    const far = subject.core.r * 40;
+    return {
+      pos,
+      target: [
+        pos[0] + Math.sin(look) * Math.cos(pitch) * far,
+        pos[1] + Math.sin(pitch) * far,
+        pos[2] + Math.cos(look) * Math.cos(pitch) * far,
+      ],
+      fov: 64,
+    };
   }
 
   type Frame = { fill: number; el: number; az: number; fov: number; who: 'core' | 'whole' };

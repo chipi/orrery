@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { buildDescentShots, descentPoseAt, GROUND_SHOT_S, shotAt } from './descent-director';
+import {
+  buildDescentShots,
+  descentPoseAt,
+  GROUND_SHOT_S,
+  SHADOW_SHOT_S,
+  shotAt,
+} from './descent-director';
 
 const EVENTS = [
   { type: 'parachute_deploy', t: 248 },
@@ -110,5 +116,45 @@ describe('descent director: an airbag landing', () => {
     expect(c.t0).toBe(382);
     expect(c.t1).toBe(398);
     expect(shotAt(ball, 400).kind).toBe('orbit');
+  });
+});
+
+describe('the shadow shot (W8 shot 4)', () => {
+  const LANDING = [{ type: 'touchdown', t: 600 }];
+  const sunAz = 0.44;
+  const shots = buildDescentShots(600, LANDING, 'blue-ghost-m1', { shadow: { sunAz } });
+  const shadow = shots.find((s) => s.kind === 'shadow')!;
+
+  it('plays in the landed hold for SHADOW_SHOT_S, then the landed orbit', () => {
+    expect(shadow.t0).toBe(600);
+    expect(shadow.t1).toBe(600 + SHADOW_SHOT_S);
+    expect(shotAt(shots, 600 + SHADOW_SHOT_S + 1).kind).toBe('orbit');
+  });
+
+  it('only when the facts allow it', () => {
+    expect(buildDescentShots(600, LANDING, 'blue-ghost-m1').some((s) => s.kind === 'shadow')).toBe(
+      false,
+    );
+  });
+
+  it('looks down-sun along the shadow, from the deck, tilting up to the horizon', () => {
+    const at = (t: number) => descentPoseAt(shots, t, subject, 0, 1.6);
+    const dirOf = (p: ReturnType<typeof at>) => [
+      p.target[0] - p.pos[0],
+      p.target[1] - p.pos[1],
+      p.target[2] - p.pos[2],
+    ];
+    const first = at(600.01);
+    const last = at(600 + SHADOW_SHOT_S - 0.01);
+    const d0 = dirOf(first);
+    // Horizontal aim opposite the sun.
+    const aim = Math.atan2(d0[0], d0[2]);
+    expect(Math.cos(aim - (sunAz + Math.PI))).toBeGreaterThan(0.99);
+    // Down at the shadow first, up past level at the end.
+    expect(d0[1]).toBeLessThan(0);
+    expect(dirOf(last)[1]).toBeGreaterThan(0);
+    // On the deck: above the craft's centre, on the sun's side of it.
+    expect(first.pos[1]).toBeGreaterThan(subject.core.cy);
+    expect(first.pos[0] * Math.sin(sunAz) + first.pos[2] * Math.cos(sunAz)).toBeGreaterThan(0);
   });
 });

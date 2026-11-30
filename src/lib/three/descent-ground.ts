@@ -309,3 +309,34 @@ export function makeGroundRocks(body: GroundBody): THREE.InstancedMesh | null {
   mesh.frustumCulled = false;
   return mesh;
 }
+
+/** The Lambert direct term, as three's physical lighting writes it. */
+const LAMBERT_IRRADIANCE = 'vec3 irradiance = dotNL * directLight.color;';
+
+/**
+ * Light the Moon's ground with the lunar-Lambert law (McEwen 1991, at its small-phase limit):
+ * regolith returns 2·μ0/(μ0+μ) of a flat Lambert surface's μ0, so it stays bright under a grazing
+ * sun and seen from above (the full Moon has no darker limb). A Lambert ground at a 4° sun sits
+ * near black and the lander's shadow cannot read on it; on the Moon the ground glows and the
+ * shadow is black (W8 shot 4). Chains after any patch the material already has.
+ */
+export function applyLunarLambert(mat: THREE.MeshStandardMaterial): void {
+  const prior = mat.onBeforeCompile.bind(mat);
+  const priorKey = mat.customProgramCacheKey.bind(mat);
+  mat.onBeforeCompile = (sh, r) => {
+    prior(sh, r);
+    sh.fragmentShader = sh.fragmentShader.replace(
+      '#include <lights_physical_pars_fragment>',
+      THREE.ShaderChunk.lights_physical_pars_fragment.replace(
+        LAMBERT_IRRADIANCE,
+        'vec3 irradiance = 2.0 * dotNL / (dotNL + saturate(dot(geometryNormal, geometryViewDir)) + 1e-3) * directLight.color;',
+      ),
+    );
+  };
+  mat.customProgramCacheKey = () => `${priorKey()}-lunar-lambert`;
+}
+
+/** Whether three's lighting chunk still has the Lambert line the lunar patch replaces. */
+export function lunarLambertApplies(): boolean {
+  return THREE.ShaderChunk.lights_physical_pars_fragment.includes(LAMBERT_IRRADIANCE);
+}

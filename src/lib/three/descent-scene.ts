@@ -16,6 +16,7 @@
 
 import {
   applyGroundDetail,
+  applyLunarLambert,
   hasGroundDetail,
   makeGroundRocks,
   makeGroundTexture,
@@ -24,6 +25,7 @@ import * as THREE from 'three';
 import { buildDescentShots, descentPoseAt, shotAt } from '../orbital/descent-director';
 import { lunarSkyAt, surfaceVector, type LunarSky } from '../orbital/lunar-sky';
 import { createDustStream } from './descent-dust';
+import { SHADOW_SUN_MAX_DEG, type Signature } from '$lib/fly/mission-direction';
 import { BoldArrow } from './bold-arrow';
 import { SeparationBurst } from './separation-burst';
 import {
@@ -193,6 +195,8 @@ export interface DescentSceneOptions {
   touchdownUtc?: string;
   /** Earth's day map, for Earth in the lunar sky. */
   earthTextureUrl?: string;
+  /** The mission's ADR-101 signature: `shadow` asks for the shadow shot in the landed hold. */
+  signature?: Signature | null;
 }
 
 export interface DescentScene extends FlightPhaseScene<DescentState> {
@@ -202,6 +206,10 @@ export interface DescentScene extends FlightPhaseScene<DescentState> {
    *  braking attitude is read (scrub-exact). */
   setState(s: DescentState, prior?: DescentState): void;
 }
+
+/** The key light's colour on a landing in the lunar night. */
+const EARTHSHINE = 0x9fb4d8;
+const DEG_RAD = Math.PI / 180;
 
 /** Earth is drawn this far off (km): its true 384 000 km is past the far plane; scaled to keep
  *  its true angular size. */
@@ -230,6 +238,10 @@ function makeSkyEarth(
       vertexShader: `varying vec2 vUv; varying vec3 vN;
 void main() { vUv = uv; vN = normalize(mat3(modelMatrix) * normal);
 gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      // 60 000 km out is at the far plane's edge of the depth range (0.01 km near): drawn first
+      // without a depth test, so the ground drawn after it still hides it below the horizon.
+      depthTest: false,
+      depthWrite: false,
       fragmentShader: `uniform sampler2D map; uniform vec3 sunDir; varying vec2 vUv; varying vec3 vN;
 void main() { float l = max(0.0, dot(normalize(vN), sunDir));
 gl_FragColor = vec4(texture2D(map, vUv).rgb * (0.06 + 1.1 * l), 1.0);
@@ -248,6 +260,7 @@ gl_FragColor = vec4(texture2D(map, vUv).rgb * (0.06 + 1.1 * l), 1.0);
   const world = basis(pole.clone().normalize(), dir.clone().negate().normalize());
   mesh.quaternion.setFromRotationMatrix(world.multiply(local.transpose()));
   mesh.position.copy(dir).normalize().multiplyScalar(SKY_EARTH_KM);
+  mesh.renderOrder = -1;
   return mesh;
 }
 
@@ -268,7 +281,8 @@ export function sunShadowFrame(
   return {
     target,
     light: [target[0] + sunDir.x * back, sunDir.y * back, target[2] + sunDir.z * back],
-    far: back + extentKm * 2,
+    // A low sun throws the shadow 1/tan(elevation) craft heights down-sun, deeper from the light.
+    far: back + extentKm * (2 + 2 / Math.max(0.05, sunDir.y)),
   };
 }
 
@@ -379,6 +393,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     const gt = makeGroundTexture(body);
     if (gt) applyGroundDetail(bodyMat, body, gt);
   }
+  if (body === 'moon') applyLunarLambert(bodyMat);
   bodyMesh.position.set(0, -rBody, 0);
   const siteC = opts.landingSite ?? { lat: 0, lon: 0 };
   const latR = (siteC.lat * Math.PI) / 180;
@@ -410,7 +425,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     sunDir.copy(night ? earthDir : trueSun).normalize();
     sun.position.copy(sunDir).multiplyScalar(1000);
     if (night) {
-      sun.color.set(0x9fb4d8);
+      sun.color.set(EARTHSHINE);
       sun.intensity = earthDir.y > 0 ? 0.3 * Math.PI : 0;
     }
     if (earthDir.y > -0.05 && opts.earthTextureUrl) {
@@ -442,6 +457,8 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   }
   const groundRocks = hasGroundDetail(body) ? makeGroundRocks(body) : null;
   if (groundRocks) scene.add(groundRocks);
+  if (groundRocks && body === 'moon')
+    applyLunarLambert(groundRocks.material as THREE.MeshStandardMaterial);
 
   // A soft contact shadow on the ground under a small-body lander: it fades as the craft lifts, so
   // a bounce (Philae) reads. A spherical cap hugging the local surface.
@@ -1088,10 +1105,21 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   const UNDOCK_S = 16;
 
   // The camera director: cuts and moves keyed to trajectory time (descent-director.ts).
+  // The shadow shot only where it is true (ADR-101): the mission's signature, the real sun low
+  // over the site, and a tier that draws shadows.
+  const sunEl = Math.asin(sunDir.y) / DEG_RAD;
+  const shadowShot =
+    opts.signature === 'shadow' &&
+    realLunarSky &&
+    !!opts.shadowMapSize &&
+    sun.color.getHex() !== EARTHSHINE &&
+    sunEl > 0 &&
+    sunEl < SHADOW_SUN_MAX_DEG;
   const shots = buildDescentShots(
     opts.durationS ?? opts.events?.find((e) => e.type === 'touchdown')?.t ?? 600,
     opts.events ?? [],
     opts.siteId,
+    shadowShot ? { shadow: { sunAz: Math.atan2(sunDir.x, sunDir.z) } } : {},
   );
   // Big airless/atmosphere bodies open on an establishing wide of the landing region (small bodies
   // already open wide on the whole body; Earth capsules keep their own framing).
@@ -1785,8 +1813,9 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       const range = camera.position.distanceTo(vehicle.position);
       marker.visible = core.r / (range * Math.tan((camera.fov * Math.PI) / 360)) < 0.02;
     }
-    // Vostok after the ejection follows the cosmonaut, not the capsule.
-    if (ejectT == null || s.t < ejectT)
+    // Vostok after the ejection follows the cosmonaut, not the capsule. The shadow shot leaves
+    // the craft out of frame on purpose: its shadow is the subject.
+    if ((ejectT == null || s.t < ejectT) && shotAt(shots, s.t).kind !== 'shadow')
       keepCraftInFrame(
         s.t,
         camY,

@@ -16,6 +16,7 @@
   import Chip from '$lib/components/Chip.svelte';
   import { hudLabel } from '$lib/orbital/hud-labels';
   import { advanceLandedHold, LANDED_HOLD_S } from '$lib/fly/landed-hold';
+  import type { Signature } from '$lib/fly/mission-direction';
   import { base } from '$app/paths';
   import {
     createDescentScene,
@@ -89,6 +90,8 @@
     /** Real seconds the camera stays on the landed craft before the hand-off (W8 G1); 0 for a
      *  mission that ended in a loss. */
     landedHoldS?: number;
+    /** The mission's ADR-101 signature moment (the shadow shot plays in the landed hold). */
+    signature?: Signature | null;
   }
   let {
     profile,
@@ -103,6 +106,7 @@
     precomputedSummary,
     landedActions,
     landedHoldS = LANDED_HOLD_S,
+    signature = null,
   }: Props = $props();
 
   const summary: DescentSummary = $derived(precomputedSummary ?? integrateDescent(profile));
@@ -271,6 +275,7 @@
       peakHeatFlux: summary.peakHeat.flux,
       shadowMapSize: quality.shadowMapSize,
       touchdownUtc: profile.touchdownUtc,
+      signature,
       earthTextureUrl: `${base}/textures/2k_earth_daymap.jpg`,
     });
     // Hero IBL and the sun shadow only on capable GPUs (high+); software-GL / weak renderers skip

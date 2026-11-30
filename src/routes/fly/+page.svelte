@@ -123,7 +123,7 @@
   import { type ShotKind } from '$lib/orbital/flyby-shots';
   import { installFlyTestHooks } from '$lib/fly/fly-test-hooks';
   import { trajectoryType, type TrajectoryType } from '$lib/fly/trajectory-type';
-  import { missionTone } from '$lib/fly/mission-direction';
+  import { missionSignature, missionTone } from '$lib/fly/mission-direction';
   import { LANDED_HOLD_S } from '$lib/fly/landed-hold';
   import {
     applyMissionToPage,
@@ -3737,6 +3737,7 @@
       bind:speed={descentSpeed}
       externalClock={true}
       landedHoldS={missionTone(mission.id ?? '') === 'loss' ? 0 : LANDED_HOLD_S}
+      signature={missionSignature(mission.id ?? '')}
       onComplete={handleTouchdown}
     />
   {/await}

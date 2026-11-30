@@ -601,3 +601,72 @@ describe('a landing flame burns as its propellant does', () => {
     }
   });
 });
+
+describe('IM-1 down its leg (W8 shot 5)', () => {
+  beforeAll(async () => {
+    await preloadDescentModels();
+  });
+
+  it('mounts the camera on the craft over the marked leg, the footpad and ground in frame', () => {
+    const raw = JSON.parse(
+      readFileSync('static/data/descent-profiles/im-1.json', 'utf-8'),
+    ) as RawDescentProfile & { siteId: string };
+    const sum = integrateDescent(expandDescentProfile(raw));
+    const last = sum.states[sum.states.length - 1];
+    const sc = createDescentScene({
+      aspect: 1.6,
+      body: 'moon',
+      siteId: raw.siteId,
+      landingSite: raw.landingSite,
+      durationS: last.t,
+      events: sum.events,
+      signature: 'leg_cam',
+    });
+    const td = sum.events.find((e) => e.type === 'touchdown')!.t;
+    sc.setState(sampleDescentAt(sum.states, td - 3), sampleDescentAt(sum.states, td - 3.5));
+    sc.scene.updateMatrixWorld(true);
+    sc.camera.updateMatrixWorld();
+    // the marked leg the camera rides: the one whose hip it is nearest
+    const marks = (scene: THREE.Scene, name: string) => {
+      const out: THREE.Object3D[] = [];
+      scene.traverse((o) => {
+        if (o.name === name) out.push(o);
+      });
+      return out;
+    };
+    const hips = marks(sc.scene, 'legCamHip');
+    expect(hips.length).toBeGreaterThan(1);
+    const near = (cam: THREE.Vector3, list: THREE.Object3D[]) =>
+      Math.min(...list.map((h) => cam.distanceTo(h.getWorldPosition(new THREE.Vector3()))));
+    const hipObj = hips.reduce((a, b) =>
+      sc.camera.position.distanceTo(a.getWorldPosition(new THREE.Vector3())) <=
+      sc.camera.position.distanceTo(b.getWorldPosition(new THREE.Vector3()))
+        ? a
+        : b,
+    );
+    const hip = hipObj.getWorldPosition(new THREE.Vector3());
+    const foot = marks(sc.scene, 'legCamFoot')
+      .find((o) => o.userData.leg === hipObj.userData.leg)!
+      .getWorldPosition(new THREE.Vector3());
+    const legLen = hip.distanceTo(foot);
+    expect(sc.camera.position.distanceTo(hip)).toBeLessThan(legLen * 0.85);
+    const p = foot.clone().project(sc.camera);
+    expect(Math.abs(p.x)).toBeLessThan(0.9);
+    expect(p.y).toBeLessThan(0);
+    expect(p.y).toBeGreaterThan(-0.95);
+    // without the signature the camera stays off the craft
+    const plain = createDescentScene({
+      aspect: 1.6,
+      body: 'moon',
+      siteId: raw.siteId,
+      landingSite: raw.landingSite,
+      durationS: last.t,
+      events: sum.events,
+    });
+    plain.setState(sampleDescentAt(sum.states, td - 3), sampleDescentAt(sum.states, td - 3.5));
+    plain.scene.updateMatrixWorld(true);
+    expect(near(plain.camera.position, marks(plain.scene, 'legCamHip'))).toBeGreaterThan(legLen);
+    sc.dispose();
+    plain.dispose();
+  });
+});

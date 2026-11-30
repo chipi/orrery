@@ -1157,6 +1157,10 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       ...(shadowShot ? { shadow: { sunAz: Math.atan2(sunDir.x, sunDir.z) } } : {}),
       // Only Perseverance's descent stage carried a down-look camera (ADR-101 eyes).
       ...(opts.signature === 'skycrane_over' ? { crane: true } : {}),
+      // IM-1's camera looking down a landing leg (ADR-101 eyes), where the model marks that leg.
+      ...(opts.signature === 'leg_cam' && model.lander.getObjectByName('legCamHip')
+        ? { leg: true }
+        : {}),
     },
   );
   // Big airless/atmosphere bodies open on an establishing wide of the landing region (small bodies
@@ -1843,10 +1847,43 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
             roverY: (model.lander.position.y + roverRestCy) * craftK,
           }
         : undefined;
+    // The camera rides the marked leg most nearly across the sun, on its sunward side, so it sees
+    // the leg's lit face: under a low sun the leg pointing down-sun lies in the hull's shadow and
+    // the one pointing up-sun is a silhouette against the light (IM-1 landed with the sun 10° up).
+    let leg:
+      { hip: [number, number, number]; foot: [number, number, number]; side: 1 | -1 } | undefined;
+    if (shotAt(shots, s.t).kind === 'leg') {
+      scene.updateMatrixWorld(true);
+      const at = (o: THREE.Object3D): [number, number, number] => {
+        const w = o.getWorldPosition(new THREE.Vector3());
+        return [w.x, w.y - camY, w.z];
+      };
+      const marks: Record<number, { hip?: THREE.Object3D; foot?: THREE.Object3D }> = {};
+      model.lander.traverse((o) => {
+        if (o.name !== 'legCamHip' && o.name !== 'legCamFoot') return;
+        const m = (marks[o.userData.leg as number] ??= {});
+        if (o.name === 'legCamHip') m.hip = o;
+        else m.foot = o;
+      });
+      let best = -Infinity;
+      for (const m of Object.values(marks)) {
+        if (!m.hip || !m.foot) continue;
+        const hip = at(m.hip);
+        const foot = at(m.foot);
+        const dx = foot[0] - hip[0];
+        const dz = foot[2] - hip[2];
+        const across = -Math.abs(dx * sunDir.x + dz * sunDir.z) / Math.hypot(dx, dz);
+        if (across > best) {
+          best = across;
+          // the director's side vector is (-dz, dx): keep it on the sun's side
+          leg = { hip, foot, side: -dz * sunDir.x + dx * sunDir.z >= 0 ? 1 : -1 };
+        }
+      }
+    }
     const pose = descentPoseAt(
       shots,
       s.t,
-      { core, whole, capsule, opening, openingS: openAfterS, crane },
+      { core, whole, capsule, opening, openingS: openAfterS, crane, leg },
       floorAlt,
       camera.aspect,
     );
@@ -1854,7 +1891,8 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     // behind it, never from below against the black sky (Philae's drift-down and bounces, a lunar
     // lander's pitch-over); the ground shot of the last seconds stays on the surface.
     const noSky = small || body === 'moon' || body === 'mercury';
-    if (noSky && s.altM > 3 && pose.pos[1] < 0 && shotAt(shots, s.t).kind !== 'ground')
+    const fixedKind = shotAt(shots, s.t).kind;
+    if (noSky && s.altM > 3 && pose.pos[1] < 0 && fixedKind !== 'ground' && fixedKind !== 'leg')
       pose.pos[1] = -pose.pos[1];
     camera.position.set(pose.pos[0], camY + pose.pos[1], pose.pos[2]);
     camera.lookAt(pose.target[0], camY + pose.target[1], pose.target[2]);
@@ -1870,7 +1908,8 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     if (
       (ejectT == null || s.t < ejectT) &&
       shotAt(shots, s.t).kind !== 'shadow' &&
-      shotAt(shots, s.t).kind !== 'crane'
+      shotAt(shots, s.t).kind !== 'crane' &&
+      shotAt(shots, s.t).kind !== 'leg'
     )
       keepCraftInFrame(
         s.t,

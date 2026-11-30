@@ -39,7 +39,10 @@ export function buildNovaC(): THREE.Group {
   const hull = mat(0xc9ccd2, 0.55, 0.4);
   const trim = mat(0x8a6a22, 0.6, 0.5);
   const gold = mat(0xc59a3c, 0.85, 0.3);
-  const metal = mat(0x9a9ea5, 0.7, 0.4);
+  // mostly diffuse: below the high quality tier /fly lights its landers without an environment
+  // map (quality-tier.ts iblEnabled), where a metallic strut reflects nothing and the legs drew
+  // black even in full sun (W8 shot 5)
+  const metal = mat(0xb4b8bf, 0.3, 0.5);
   const dark = mat(0x1b1c20, 0.4, 0.6);
   const cell = mat(0x1a2a55, 0.6, 0.3, true);
   const white = mat(0xe8e8e4, 0.2, 0.6);
@@ -194,6 +197,19 @@ export function buildNovaC(): THREE.Group {
     const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.05, 20), dark);
     pad.position.copy(foot).setY(0.025);
     g.add(pad);
+    // Legs a camera may look down (W8 shot 5: IM-1's released frames), marked so the descent can
+    // mount one on the sunlit leg; not the one under the helium tank, which hides it.
+    if (i !== 0) {
+      const hip = new THREE.Object3D();
+      hip.name = 'legCamHip';
+      hip.userData.leg = i;
+      hip.position.copy(lower);
+      const toe = new THREE.Object3D();
+      toe.name = 'legCamFoot';
+      toe.userData.leg = i;
+      toe.position.copy(foot);
+      g.add(hip, toe);
+    }
   }
   return g;
 }

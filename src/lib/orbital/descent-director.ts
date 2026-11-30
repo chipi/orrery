@@ -23,7 +23,8 @@ export type DescentShotKind =
   | 'close' // tight on the hardware
   | 'ground' // a tracking telephoto from the surface (the last seconds, touchdown)
   | 'shadow' // W8 shot 4: from the deck down the landed craft's long shadow, tilting up to Earth
-  | 'crane'; // W8 shot 12: from under the sky crane, straight down the bridles at the rover
+  | 'crane' // W8 shot 12: from under the sky crane, straight down the bridles at the rover
+  | 'leg'; // W8 shot 5: a camera on the craft looking down a landing leg at the ground coming up
 
 export interface DescentShot {
   kind: DescentShotKind;
@@ -49,6 +50,9 @@ export interface DescentSubject {
   /** A sky crane over its rover: the stage's and the rover's heights (scene units, the craft's
    *  frame), for the crane shot. */
   crane?: { stageY: number; roverY: number };
+  /** The leg the craft's camera looked down: where it leaves the body and its footpad (scene
+   *  units, the craft's frame, attitude included), for the leg shot. */
+  leg?: { hip: [number, number, number]; foot: [number, number, number]; side?: 1 | -1 };
 }
 
 export interface DescentPose {
@@ -91,7 +95,13 @@ export interface LandedShots {
   shadow?: { sunAz: number };
   /** The sky crane's own down-look camera filmed the lowering to touchdown (Perseverance). */
   crane?: boolean;
+  /** A camera on the craft looked down a landing leg in the last metres (IM-1). */
+  leg?: boolean;
 }
+
+/** The leg camera's share of the end: from this long before touchdown to just after it. */
+export const LEG_SHOT_S = 7;
+export const LEG_AFTER_S = 1.5;
 
 /** The crane shot runs on past touchdown this long (s), to the bridles going slack. */
 export const CRANE_AFTER_S = 1.5;
@@ -150,6 +160,12 @@ export function buildDescentShots(
   if (crane) {
     shots.push({ kind: 'crane', t0: groundT, t1: touchdown + CRANE_AFTER_S, az: 0, dir: 1 });
     if (rest > touchdown + CRANE_AFTER_S) push('ground', touchdown + CRANE_AFTER_S, rest);
+  } else if (landed.leg) {
+    // The ground shot sees the dust start; the last seconds are seen down the leg, to contact.
+    const legT = Math.max(groundT, touchdown - LEG_SHOT_S);
+    if (legT > groundT) push('ground', groundT, legT);
+    shots.push({ kind: 'leg', t0: legT, t1: touchdown + LEG_AFTER_S, az: 0, dir: 1 });
+    if (rest > touchdown + LEG_AFTER_S) push('ground', touchdown + LEG_AFTER_S, rest);
   } else push('ground', groundT, rest);
   const petals = events.find((e) => e.type === 'petals_open' || e.type === 'arrays_open')?.t;
   let settled = rest;
@@ -343,6 +359,36 @@ function shotPoseAt(
         pos[2] + Math.cos(look) * Math.cos(pitch) * far,
       ],
       fov: 64,
+    };
+  }
+
+  if (sh.kind === 'leg' && subject.leg) {
+    // High on the body's side and off to one side of the leg, a wide lens looking down past it
+    // (IM-1's released frames): the whole leg crosses the frame side-on, its pad low in it, the
+    // ground rising toward it. Mounted on the strut's own line the camera sat inside the strut.
+    const [hx, hy, hz] = subject.leg.hip;
+    const [fx, fy, fz] = subject.leg.foot;
+    const dx = fx - hx;
+    const dy = fy - hy;
+    const dz = fz - hz;
+    const len = Math.hypot(dx, dy, dz);
+    const h = Math.hypot(dx, dz) || 1;
+    const ox = dx / h;
+    const oz = dz / h;
+    // across the leg, horizontal, to the side the scene asks (the lit one)
+    const k = subject.leg.side ?? 1;
+    const sx = -oz * k;
+    const sz = ox * k;
+    const u = 0.6 + 0.35 * (1 - Math.min(1, aspect));
+    return {
+      pos: [
+        hx + ox * len * 0.35 + sx * len * 0.35,
+        hy - len * 0.1,
+        hz + oz * len * 0.35 + sz * len * 0.35,
+      ],
+      // a phone's narrow frame aims further down the leg, or the footpad fell off its side
+      target: [hx + dx * u, hy + dy * u, hz + dz * u],
+      fov: 80,
     };
   }
 

@@ -5,6 +5,8 @@ import {
   CRANE_AFTER_S,
   descentPoseAt,
   GROUND_SHOT_S,
+  LEG_AFTER_S,
+  LEG_SHOT_S,
   SHADOW_SHOT_S,
   shotAt,
 } from './descent-director';
@@ -222,4 +224,55 @@ describe('the ground shot sees the dust', () => {
       }
     });
   }
+});
+
+// W8 shot 5: IM-1's released frames look down a landing leg at the regolith in the last metres.
+describe('the leg camera (W8 shot 5)', () => {
+  const EV = [
+    { type: 'retro_ignition', t: 0 },
+    { type: 'touchdown', t: 262 },
+    { type: 'at_rest', t: 268 },
+  ];
+  const leg = {
+    hip: [0.4, 0.2, 0.7] as [number, number, number],
+    foot: [0.9, -0.4, 1.5] as [number, number, number],
+  };
+
+  it('cuts to the leg for the last seconds, through contact, only where the craft had one', () => {
+    const shots = buildDescentShots(272, EV, 'im-1', { leg: true });
+    const l = shots.find((s) => s.kind === 'leg')!;
+    expect(l.t0).toBeCloseTo(262 - LEG_SHOT_S, 6);
+    expect(l.t1).toBeCloseTo(262 + LEG_AFTER_S, 6);
+    // the ground shot still opens the end, and takes the craft on to rest
+    expect(shotAt(shots, 262 - LEG_SHOT_S - 2).kind).toBe('ground');
+    expect(shotAt(shots, 266).kind).toBe('ground');
+    for (let i = 1; i < shots.length; i++) expect(shots[i].t0).toBeCloseTo(shots[i - 1].t1, 6);
+    expect(buildDescentShots(272, EV, 'im-1').some((s) => s.kind === 'leg')).toBe(false);
+  });
+
+  it.each([1.6, 390 / 844])(
+    'rides beside the hip and sees the footpad low in frame (aspect %f)',
+    (aspect) => {
+      const shots = buildDescentShots(272, EV, 'im-1', { leg: true });
+      const p = descentPoseAt(shots, 262 - 3, { ...subject, leg }, 0.3, aspect);
+      const cam = new THREE.PerspectiveCamera(p.fov, aspect, 0.001, 100);
+      cam.position.set(...p.pos);
+      cam.lookAt(...p.target);
+      cam.updateMatrixWorld();
+      // mounted on the craft: within a leg's length of the hip, above the footpad
+      expect(
+        Math.hypot(p.pos[0] - leg.hip[0], p.pos[1] - leg.hip[1], p.pos[2] - leg.hip[2]),
+      ).toBeLessThan(
+        0.85 *
+          Math.hypot(leg.foot[0] - leg.hip[0], leg.foot[1] - leg.hip[1], leg.foot[2] - leg.hip[2]),
+      );
+      expect(p.pos[1]).toBeGreaterThan(leg.foot[1]);
+      const foot = new THREE.Vector3(...leg.foot).project(cam);
+      expect(Math.abs(foot.x)).toBeLessThan(0.9);
+      expect(foot.y).toBeLessThan(0);
+      expect(foot.y).toBeGreaterThan(-0.95);
+      // looking down at the ground, not out at the sky
+      expect(p.target[1]).toBeLessThan(p.pos[1]);
+    },
+  );
 });

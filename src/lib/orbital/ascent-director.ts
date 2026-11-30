@@ -897,8 +897,10 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
         tStart: 0,
         tEnd: openEnd,
         // Pad level, close, tilted up so the stretched ground photo is out of frame; the
-        // smoke rolls across the bottom (example 5).
-        anchor: { x: -0.25, y: 0.1, z: 1.3 },
+        // smoke rolls across the bottom (example 5). About 60 degrees off the flame trench (it
+        // runs along z): from on its line the lens looked into a mouth, the far lobe and its fire
+        // hidden behind the deck and the near one coming at the lens (W8-S15).
+        anchor: { x: -1.2, y: 0.1, z: 0.7 },
         ch: {
           az: lin(0, 0),
           el: lin(0, 0),

@@ -17,6 +17,7 @@
   import { base } from '$app/paths';
   import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
   import { createAnimateLoop, type AnimateLoop } from '$lib/three/animate-loop';
+  import { page } from '$app/state';
   import { resolveQualitySync } from '$lib/quality/quality-tier';
   import {
     beatsFor,
@@ -268,7 +269,7 @@
           sceneRef.camera.updateProjectionMatrix();
         },
       } as unknown as Parameters<typeof createAscentRenderer>[1],
-      { iblEnabled: resolveQualitySync().iblEnabled },
+      { iblEnabled: resolveQualitySync(page.url).iblEnabled },
     );
     const apply = () => {
       pose = sceneRef.update(t, aspectOf());

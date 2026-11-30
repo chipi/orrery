@@ -269,7 +269,7 @@ export function attachLaunchConditions(
   vehLen: number,
   nightUrl?: string,
   lite = false,
-  pad?: { spec: PadSpec | null; vehicleM?: number } | null,
+  pad?: { spec: PadSpec | null; vehicleM?: number; ignitionS?: number } | null,
   /** The vehicle's altitude (km) at a mission time: the pad smoke is fed by where the plume was. */
   altKmAt?: (t: number) => number,
 ): ConditionsRig {
@@ -683,7 +683,13 @@ export function attachLaunchConditions(
   const altM = altKmAt
     ? (t: number) => (t <= 0 ? 0 : altKmAt(t) * 1000)
     : (t: number) => (t <= 0 ? 0 : 0.6 * t * t);
-  const smoke = { site, altM, feedEndS: smokeFeedEndS(altM), seed: c.cloudSeed };
+  const smoke = {
+    site,
+    altM,
+    feedEndS: smokeFeedEndS(altM),
+    seed: c.cloudSeed,
+    startS: pad?.ignitionS,
+  };
 
   // Flame out of the two trench mouths: in the first seconds the deflector turns the whole jet
   // down the trench and it blows out of both ends, the bright tongues under the cloud in liftoff
@@ -790,9 +796,11 @@ export function attachLaunchConditions(
       // The plume's own glow (not a sunset): centred on the engines, so it lights the base and
       // the smoke instead of a dome over the pad. Before ignition (thrust 0) it is off.
       glowSprite.position.set(s.downrangeKm, s.altKm - vehLen * 0.1, 0);
-      glowSprite.scale.setScalar(vehLen * (2.2 + 2.2 * fire));
+      // About half the old size and strength: at up to 4.4 vehicle lengths across it veiled the
+      // whole lower stack in white (W8-S14); the bloom pass now adds the glow on capable tiers.
+      glowSprite.scale.setScalar(vehLen * (1.2 + 1.1 * fire));
       (glowSprite.material as THREE.SpriteMaterial).opacity =
-        (0.8 + 0.7 * fire) * lit * nearPad * boost;
+        (0.45 + 0.4 * fire) * lit * nearPad * boost;
       fireCore.visible = fire > 0.02;
       fireCore.position.set(s.downrangeKm, s.altKm * 0.5, 0);
       fireCore.scale.setScalar(vehLen * (0.35 + 0.7 * fire));

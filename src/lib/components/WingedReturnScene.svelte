@@ -14,6 +14,7 @@
   import { base } from '$app/paths';
   import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
   import { createAnimateLoop, type AnimateLoop } from '$lib/three/animate-loop';
+  import { page } from '$app/state';
   import { resolveQualitySync } from '$lib/quality/quality-tier';
   import {
     beatsFor,
@@ -136,7 +137,7 @@
           sceneRef.camera.updateProjectionMatrix();
         },
       } as unknown as Parameters<typeof createAscentRenderer>[1],
-      { iblEnabled: resolveQualitySync().iblEnabled },
+      { iblEnabled: resolveQualitySync(page.url).iblEnabled },
     );
     // Top right, under the clock: a 16:10 window, a third of the width (wider on a phone).
     const insetRect = () => {

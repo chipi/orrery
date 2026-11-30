@@ -26,6 +26,7 @@ import {
 } from '$lib/physics/ascent/ascent-physics';
 import type { CameraPose } from '$lib/orbital/ascent-cameras';
 import type { PadSpec } from '$lib/launches/pad-family';
+import { FIRST_IGNITION_S } from './pad-smoke';
 import {
   buildDirectorPlan,
   directedPoseAt,
@@ -125,7 +126,9 @@ export function createLaunchDirector(o: LaunchDirectorOptions): LaunchDirector {
           vehLen,
           o.nightUrl,
           o.lite === true,
-          o.pad ? { spec: o.pad, vehicleM: o.launcherHeightM } : null,
+          o.pad
+            ? { spec: o.pad, vehicleM: o.launcherHeightM, ignitionS: FIRST_IGNITION_S[profile.id] }
+            : null,
           (t) => sampleAscentAt(summary.states, t).altKm,
         );
 

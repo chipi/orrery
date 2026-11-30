@@ -67,6 +67,9 @@ export interface AscentRendererOptions {
   bloom?: { strength: number; radius: number; threshold: number } | null;
 }
 
+/** The lowest bloom threshold in the launch, return and descent (linear, before tone mapping). */
+const BLOOM_FLOOR = 2.5;
+
 export function createAscentRenderer(
   container: HTMLElement,
   scene: FlightPhaseScene,
@@ -98,14 +101,16 @@ export function createAscentRenderer(
   composer.setSize(w, h);
   const scenePass = new RenderPass(scene.scene, scene.camera);
   composer.addPass(scenePass);
-  // Before the grain and vignette, so the glow is graded with the frame like the rest of it.
+  // Before the grain and vignette, so the glow is graded with the frame like the rest of it. The
+  // threshold sits above sunlit white paint: at the cruise's 0.92 a Falcon Heavy's hull in daylight
+  // bloomed into a white blob; only the flames and the sun should glow.
   if (opts.bloom)
     composer.addPass(
       new UnrealBloomPass(
         new THREE.Vector2(w, h),
         opts.bloom.strength,
         opts.bloom.radius,
-        opts.bloom.threshold,
+        Math.max(BLOOM_FLOOR, opts.bloom.threshold),
       ),
     );
   composer.addPass(new FilmPass(0.1));

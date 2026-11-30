@@ -41,6 +41,13 @@ export interface PadSmokePuff {
 
 /** First smoke: the engines light a few seconds before T+0 and fire straight into the trench. */
 export const SMOKE_START_S = -3;
+/** Where the first engine lights before T-0, sourced; the others keep SMOKE_START_S. The Saturn V's
+ *  F-1s lit from T-6.46 s (engine 105) after the T-8.9 s "ignition sequence start" (NASA, Apollo 11
+ *  Flight Journal, 01launch); the Shuttle's main engines start at T-6.6 s (NASA countdown 101). */
+export const FIRST_IGNITION_S: Readonly<Record<string, number>> = {
+  'saturn-v': -6.46,
+  'space-shuttle-stack': -6.6,
+};
 /** A puff lives this long. */
 export const SMOKE_LIFE_S = 34;
 /** Half-angle of the plume's spread below the nozzles. */

@@ -35,6 +35,7 @@
     type BoosterReturnLanding,
     type TowerCatchLanding,
   } from '$lib/three/booster-return-timing';
+  import { page } from '$app/state';
   import { resolveQualitySync } from '$lib/quality/quality-tier';
   import { resolveLaunchGround } from '$lib/three/launch-ground';
   import LaunchTelemetry from '$lib/components/LaunchTelemetry.svelte';
@@ -555,7 +556,7 @@
 
     // Hero IBL only on capable GPUs (high+); software-GL / weak renderers skip
     // the per-frame reflection cost. quality-tier.ts iblEnabled.
-    const quality = resolveQualitySync();
+    const quality = resolveQualitySync(page.url);
     ar = createAscentRenderer(container, sceneObj, {
       iblEnabled: quality.iblEnabled,
       bloom: quality.bloomEnabled

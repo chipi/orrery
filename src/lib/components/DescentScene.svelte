@@ -25,6 +25,7 @@
   } from '$lib/three/descent-scene';
   import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
   import { preloadDescentModels } from '$lib/three/descent-landers';
+  import { page } from '$app/state';
   import { resolveQualitySync } from '$lib/quality/quality-tier';
   import { createAnimateLoop, type AnimateLoop } from '$lib/three/animate-loop';
   import {
@@ -262,7 +263,7 @@
     const w = container.clientWidth;
     const h = container.clientHeight;
 
-    const quality = resolveQualitySync();
+    const quality = resolveQualitySync(page.url);
     sceneObj = createDescentScene({
       aspect: w / h,
       body: mission.body,

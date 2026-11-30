@@ -15,6 +15,9 @@ import * as THREE from 'three';
 import type { LaunchConditions, LightId } from '$lib/orbital/ascent-director';
 import type { AscentState } from '$lib/physics/ascent/ascent-physics';
 import { GENERIC_PAD, GENERIC_TOWER, type AscentScene } from './ascent-scene';
+import { padSmokeAt, smokeFeedEndS, type PadSmokeSite } from './pad-smoke';
+import { puffTexture } from './smoke-texture';
+import { smokeClusterM } from './launch-pads';
 import { SeparationBurst } from './separation-burst';
 import { buildPad, type PadBuild } from './launch-pads';
 import type { PadSpec } from '$lib/launches/pad-family';
@@ -182,33 +185,6 @@ function softGlowTexture(size = 128): THREE.CanvasTexture {
   return tex;
 }
 
-/** A lumpy cloud-puff texture: several overlapping soft discs, so smoke reads as billows. */
-function puffTexture(): THREE.CanvasTexture {
-  const size = 128;
-  const cv = document.createElement('canvas');
-  cv.width = cv.height = size;
-  const ctx = cv.getContext('2d')!;
-  let seed = 12345;
-  const rnd = (): number => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-  for (let i = 0; i < 12; i++) {
-    const x = size * (0.28 + rnd() * 0.44);
-    const y = size * (0.28 + rnd() * 0.44);
-    const r = size * (0.14 + rnd() * 0.16);
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, 'rgba(255,255,255,0.6)');
-    g.addColorStop(0.6, 'rgba(255,255,255,0.3)');
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, size, size);
-  }
-  const tex = new THREE.CanvasTexture(cv);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
 const NOISE_GLSL = /* glsl */ `
   float hash13(vec3 p) {
     p = fract(p * 0.1031);
@@ -287,6 +263,8 @@ export function attachLaunchConditions(
   nightUrl?: string,
   lite = false,
   pad?: { spec: PadSpec | null; vehicleM?: number } | null,
+  /** The vehicle's altitude (km) at a mission time: the pad smoke is fed by where the plume was. */
+  altKmAt?: (t: number) => number,
 ): ConditionsRig {
   const pal = PALETTES[c.light];
   const scene = asc.scene;
@@ -665,15 +643,23 @@ export function attachLaunchConditions(
   owned.push(pool);
   disposables.push(poolMat, pool.geometry);
 
-  // ── Pad smoke: sprites rolling out sideways, every position a pure function of the mission time ──
+  // ── Pad smoke: the trench lobes, then the ring cloud (pad-smoke.ts), in pad metres ──
   const N = c.padSmoke ? (lite ? 70 : 200) : 0;
   const puffTex = puffTexture();
   disposables.push(puffTex);
-  const puffs: { sp: THREE.Sprite; ang: number; spd: number; lift: number; size: number }[] = [];
-  const hash = (i: number, k: number): number => {
-    const x = Math.sin(i * 127.1 + k * 311.7 + c.cloudSeed * 0.13) * 43758.5453;
-    return x - Math.floor(x);
+  const puffs: { sp: THREE.Sprite }[] = [];
+  const vehM = pad?.vehicleM ?? 55;
+  const perM = vehLen / vehM;
+  const site: PadSmokeSite = padBuild?.smokeSite ?? {
+    trenchHalfM: 0.5 * vehM,
+    holeHalfM: 0.06 * vehM,
+    clusterM: smokeClusterM(vehM),
   };
+  // Without a trajectory, a Saturn-like climb: 1.2 m/s² off the pad.
+  const altM = altKmAt
+    ? (t: number) => (t <= 0 ? 0 : altKmAt(t) * 1000)
+    : (t: number) => (t <= 0 ? 0 : 0.6 * t * t);
+  const smoke = { site, altM, feedEndS: smokeFeedEndS(altM), seed: c.cloudSeed };
   for (let i = 0; i < N; i++) {
     const sp = new THREE.Sprite(
       new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, opacity: 0 }),
@@ -683,20 +669,7 @@ export function attachLaunchConditions(
     scene.add(sp);
     owned.push(sp);
     disposables.push(sp.material);
-    // the flame trenches throw most of it out along the pad's sides (+/- z), some everywhere
-    const side = hash(i, 5) < 0.5 ? 1 : -1;
-    // along x, so a camera on the z side sees it roll out to its left and right
-    const ang =
-      hash(i, 6) < 0.75
-        ? (side > 0 ? 0 : Math.PI) + (hash(i, 1) - 0.5) * 0.9
-        : hash(i, 1) * Math.PI * 2;
-    puffs.push({
-      sp,
-      ang,
-      spd: 0.45 + hash(i, 2),
-      lift: hash(i, 3),
-      size: 0.9 + hash(i, 4) * 0.8,
-    });
+    puffs.push({ sp });
   }
   const smokeBase = new THREE.Color(pal.cloudShade).lerp(new THREE.Color(pal.cloudLit), 0.35);
   const flameWarm = new THREE.Color(0xffa040);
@@ -762,30 +735,22 @@ export function attachLaunchConditions(
       poolMat.opacity = 0.9 * lit * nearPad * boost;
 
       puffs.forEach((p, i) => {
-        const age = t - (-3 + i * 0.12);
-        if (age < 0 || age > 34) {
+        const f = padSmokeAt(i, N, t, smoke);
+        if (!f) {
           p.sp.visible = false;
           return;
         }
-        const dist = vehLen * (0.12 + 1.7 * (1 - Math.exp(-age / 6))) * (0.45 + p.spd * 0.6);
         p.sp.visible = true;
-        const size = vehLen * p.size * (0.4 + 0.03 * Math.min(age, 12));
-        p.sp.position.set(
-          Math.cos(p.ang) * dist,
-          size * 0.35 +
-            vehLen * (0.03 + 0.03 * Math.sqrt(age) + 0.1 * p.lift * (1 - Math.exp(-age / 4))),
-          Math.sin(p.ang) * dist * 0.55,
-        );
-        p.sp.scale.setScalar(size);
+        p.sp.position.set(f.x * perM, f.y * perM, f.z * perM);
+        p.sp.scale.setScalar(f.size * perM);
         const m = p.sp.material as THREE.SpriteMaterial;
-        // fade with age, and where a puff would swallow the camera
+        // and fade where a puff would swallow the camera
         const nearCam = smoothstep01(
           (p.sp.position.distanceTo(camera.position) - vehLen * 0.5) / vehLen,
         );
-        m.opacity = 0.85 * nearCam * smoothstep01(age / 0.7) * (1 - smoothstep01((age - 9) / 14));
+        m.opacity = 0.85 * nearCam * f.opacity;
         // lit from below by the plume while the engines burn near the pad
-        const glow =
-          Math.exp(-dist / (vehLen * 0.9)) * lit * nearPad * (1 - smoothstep01(age / 14));
+        const glow = f.heat * lit * nearPad;
         tmp.copy(smokeBase).lerp(flameWarm, Math.min(1, glow * boost * 1.4));
         m.color.copy(tmp).multiplyScalar(0.5 + 0.6 * pal.groundEmissive + glow * 0.5);
       });

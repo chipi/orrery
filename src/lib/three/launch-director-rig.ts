@@ -124,6 +124,7 @@ export function createLaunchDirector(o: LaunchDirectorOptions): LaunchDirector {
           o.nightUrl,
           o.lite === true,
           o.pad ? { spec: o.pad, vehicleM: o.launcherHeightM } : null,
+          (t) => sampleAscentAt(summary.states, t).altKm,
         );
 
   let safe: SafeArea | null = o.safe ?? null;

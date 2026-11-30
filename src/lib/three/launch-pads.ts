@@ -21,12 +21,15 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { PadSpec } from '$lib/launches/pad-family';
+import type { PadSmokeSite } from './pad-smoke';
 
 export interface PadBuild {
   /** In scene units, vehicle at the origin. */
   group: THREE.Group;
   /** Pose every moving part at mission time t (T+0 = 0). */
   update(t: number): void;
+  /** Where the exhaust leaves this pad, in metres (pad-smoke.ts). */
+  smokeSite: PadSmokeSite;
   dispose(): void;
 }
 
@@ -203,6 +206,9 @@ interface Kit {
   /** A ground slab thickness that clears the scene's ground overlay. */
   slab: number;
   moving: ((t: number) => void)[];
+  /** Set by ground(): the trench's half-length and the deck opening's half-width (m). */
+  trenchHalfM: number;
+  holeHalfM: number;
 }
 
 function addStatic(kit: Kit, fn: (a: Acc) => void, name?: string): THREE.Group {
@@ -218,6 +224,9 @@ function addStatic(kit: Kit, fn: (a: Acc) => void, name?: string): THREE.Group {
  *  opening, W8 shot 13) it read as two solid bars across the pad. */
 function ground(kit: Kit, slabW: number, slabD: number, trenchW: number, trenchL: number): void {
   const s = kit.slab;
+  kit.trenchHalfM = trenchL / 2;
+  // Unless a pad gives its opening, the exhaust goes down a hole as wide as the trench.
+  kit.holeHalfM = trenchW / 2;
   addStatic(kit, (a) => {
     a.box(0, s / 2, 0, slabW, s, slabD, kit.mats.concrete);
     a.box(0, s * 1.01, 0, trenchW, s * 0.02, trenchL, kit.mats.slot);
@@ -271,6 +280,8 @@ function swingArms(
 function apolloLut(kit: Kit, rel: { towerM: number; masts: boolean }): void {
   const { mats } = kit;
   ground(kit, 20, 20, 18, 137);
+  // The Saturn V mobile launcher's exhaust opening: 45 ft square (NASA SP-350, ch. 6).
+  if (!rel.masts) kit.holeHalfM = (45 * FT) / 2;
   addStatic(kit, (a) => a.box(0, 0.35, 0, 49, 0.7, 41, mats.concrete));
   addStatic(
     kit,
@@ -617,6 +628,12 @@ export function buildPadShowcase(spec: PadSpec, vehM: number): THREE.Group {
   return g;
 }
 
+/** The engine cluster's radius at the nozzles, metres: about a twentieth of the stack's height
+ *  (the Saturn V's 10 m S-IC on a 110 m stack). */
+export function smokeClusterM(vehM: number): number {
+  return 0.045 * vehM;
+}
+
 /** Build the pad of `spec` for a vehicle of `vehM` metres drawn `vehLen` scene units long. */
 export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild {
   const mk = (color: number, rough = 0.8, metal = 0.2): THREE.MeshStandardMaterial =>
@@ -631,7 +648,15 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
   const root = new THREE.Group();
   root.name = `pad-${spec.variant}`;
   root.scale.setScalar(vehLen / vehM);
-  const kit: Kit = { mats, root, vehM, slab: 0.016 * vehM, moving: [] };
+  const kit: Kit = {
+    mats,
+    root,
+    vehM,
+    slab: 0.016 * vehM,
+    moving: [],
+    trenchHalfM: 0.5 * vehM,
+    holeHalfM: 0.06 * vehM,
+  };
   switch (spec.variant) {
     case 'apollo-lut':
       apolloLut(kit, { towerM: padTowerHeightM(spec, vehM), masts: false });
@@ -663,6 +688,11 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
     group: root,
     update(t) {
       for (const f of moving) f(t);
+    },
+    smokeSite: {
+      trenchHalfM: kit.trenchHalfM,
+      holeHalfM: kit.holeHalfM,
+      clusterM: smokeClusterM(vehM),
     },
     dispose() {
       root.traverse((o) => {

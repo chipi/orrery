@@ -177,7 +177,8 @@ function buildSkylab(opts: { asFound?: boolean } = {}): THREE.Group {
     const a = (i / 24) * TAU;
     strap(g, truss, SKY_R, a, 0.1, 1.65, 0.1, 0.05);
   }
-  cyl(g, hull, SKY_R, SKY_R, 1.7, OWS_TOP, 64);
+  // as found, the wall the shield had covered was bare and gold-coloured (NASA sl2-04-248)
+  cyl(g, opts.asFound ? mat(0xc9a24e, 0.6, 0.35) : hull, SKY_R, SKY_R, 1.7, OWS_TOP, 64);
   torus(g, truss, SKY_R + 0.01, 0.05, 1.7);
   torus(g, truss, SKY_R + 0.01, 0.05, OWS_TOP);
   for (const y of [5.2, 9.0, 12.4]) torus(g, truss, SKY_R + 0.008, 0.035, y);

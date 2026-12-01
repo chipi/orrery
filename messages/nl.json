@@ -3911,5 +3911,6 @@
   "fly_docking_title_skylab": "Koppeling met Skylab",
   "fly_docking_beat_establish_skylab": "Nadering van Skylab",
   "fly_docking_beat_latch_fail": "Zachte koppeling · de grendels sluiten niet: ontkoppeld, dan poging na poging de hele nacht",
-  "fly_docking_beat_flyaround_skylab": "Inspectievlucht: het schild weg, één vleugel afgerukt, de andere vastgelopen"
+  "fly_docking_beat_flyaround_skylab": "Inspectievlucht: het schild weg, één vleugel afgerukt, de andere vastgelopen",
+  "hud_shield_lost": "SCHILD VERLOREN"
 }

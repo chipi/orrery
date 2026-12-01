@@ -95,6 +95,7 @@ const ALL_FLAGSHIPS = [
   'proton-m-briz-m',
   'ariane-5g',
   'energia',
+  'saturn-v-skylab',
 ];
 // All of them reach a genuine orbit (#416).
 const GENUINE_ORBIT = ALL_FLAGSHIPS;

@@ -64,12 +64,12 @@ The production app ships a set of user-facing routes (the core experience below;
 | Corpus | Count |
 | --- | --- |
 | User-facing routes (top-level) | **28** |
-| Missions | **164** |
+| Missions | **165** |
 | Fleet entries | **320** |
 | Science sections | **178** |
 | Programs | **42** |
 | Descent profiles | **94** |
-| Launch profiles | **41** |
+| Launch profiles | **42** |
 | AJV schemas | **90** |
 | Essays | **13** |
 

@@ -1,0 +1,48 @@
+{
+  "name": "Skylab 1",
+  "vehicle": "Saturn V (SA-513, zwei Stufen)",
+  "payload": "Skylab-Orbitalwerkstatt mit Schleuse, Kopplungsadapter und Apollo Telescope Mount (NSSDCA: 90607 kg)",
+  "delta_v": "~9,4 km/s (LEO)",
+  "type": "RAUMSTATIONSSTART · GEFLOGEN",
+  "first": "Amerikas erste Raumstation, getragen von der letzten Saturn V, die je flog",
+  "dispatch": "Skylab 1 ist die Geschichte, wie Amerikas erste Raumstation entstand und wie sie unterwegs beinahe starb. Die letzte Saturn V, die je flog, hob sie ohne dritte Stufe und ohne Besatzung von Rampe 39A: Die Werkstatt selbst, gebaut aus einer S-IVB, saß dort, wo sonst die dritte Stufe gesessen hätte. Etwa eine Minute nach dem Start riss der Schild, der sie vor Mikrometeoroiden und der Sonne schützen sollte, ab, nahm einen Solarflügel mit und blockierte den anderen. Die Station erreichte die Umlaufbahn überhitzt und mit zu wenig Strom, und der Flug der ersten Besatzung wurde um zehn Tage verschoben, während die NASA nach einer Rettung suchte. Die Besatzung von Skylab 2 flog dann hinauf, um die Station zu reparieren, in der sie eigentlich nur hatte leben sollen.",
+  "description": "Gestartet am 1973-05-14 um 17:30 GMT von LC-39A auf der Saturn V SA-513: nur die Stufen S-IC und S-II, mit der Orbitalwerkstatt (einer umgebauten S-IVB-Stufe), ihrer Instrumenteneinheit und, unter einer 6,6 m langen Nutzlastverkleidung, der Schleuse, dem Mehrfach-Kopplungsadapter und dem Apollo Telescope Mount. Nach etwa 63 Sekunden zerbrach der Mikrometeoroidenschild um die Werkstatt unter aerodynamischen Lasten, für die er nicht ausgelegt war (NASA-Untersuchungskommission); sein Verlust riss einen der beiden Solarflügel der Werkstatt ab und ließ den anderen kaum geöffnet blockiert zurück. Die S-II trennte sich bei 591 s, und die Station erreichte ihre 435-km-Bahn bei 599 s; die Nutzlastverkleidung wurde bei 920 s abgeworfen, und der Teleskopträger schwenkte aus. Ohne den Schild überhitzte die Werkstatt, und mit einem fehlenden und einem blockierten Flügel mangelte es ihr an Strom: Der Start der ersten Besatzung, Skylab 2, wurde um zehn Tage verschoben, während ein Sonnenschutz gebaut und die Station gedreht wurde, um sie kühler zu halten. Drei Besatzungen lebten zwischen Mai 1973 und Februar 1974 an Bord. Die Station trat am 1979-07-11 wieder in die Atmosphäre ein.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Saturn V SA-513, zwei Stufen, hebt am 1973-05-14 um 17:30:00 GMT von LC-39A ab.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00073,
+      "label": "SCHILD VERLOREN",
+      "note": "Bei etwa 63 s zerbricht der Mikrometeoroidenschild und reißt ab; beide Solarflügel werden beschädigt.",
+      "type": "warning"
+    },
+    {
+      "met": 0.00693,
+      "label": "BAHNEINSCHUSS",
+      "note": "S-II-Trennung bei 591 s; Bahneinschuss bei 599 s, 435 km, 50° Bahnneigung.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01065,
+      "label": "VERKLEIDUNG ABGEWORFEN",
+      "note": "Die Nutzlastverkleidung wird bei 920 s abgeworfen; der Teleskopträger schwenkt aus.",
+      "type": "nominal"
+    },
+    {
+      "met": 11,
+      "label": "ERSTE BESATZUNG TRIFFT EIN",
+      "note": "Skylab 2, zehn Tage verspätet gestartet, erreicht die beschädigte Station am 25. Mai 1973.",
+      "type": "nominal"
+    },
+    {
+      "met": 2249,
+      "label": "WIEDEREINTRITT",
+      "note": "Skylab tritt am 1979-07-11 wieder in die Atmosphäre ein.",
+      "type": "info"
+    }
+  ]
+}

@@ -297,6 +297,20 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     revolutions: 148,
     coastDurationS: 783000,
   },
+  'skylab-1': {
+    // The station's own launch (NASA TM X-64816, GMT): lift-off 134:17:30:00, 14 May 1973, into
+    // a 435 km circular orbit at 50 degrees; uncrewed and left in orbit. The coast runs to the
+    // first crew's arrival, Skylab 2's soft dock at 145:21:15 (11 d 3 h 45 min). Revolutions: that
+    // time at the two-body period at 435 km, about 93.1 min.
+    missionId: 'skylab-1',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 435,
+    perigeeKm: 435,
+    inclinationDeg: 50,
+    revolutions: 172,
+    coastDurationS: 963900,
+  },
   'skylab-2': {
     missionId: 'skylab-2',
     capsuleId: 'apollo-cm',

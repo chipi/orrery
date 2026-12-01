@@ -239,6 +239,7 @@ export const OPENING_VARIETY: Readonly<Record<string, OpeningId>> = {
   apollo10: 'pad_wide', // saturn-v
   'vostok-3': 'pad_wide', // vostok-k
   'voskhod-1': 'pad_wide', // voskhod-11a57
+  'skylab-1': 'pad_wide', // saturn-v
   'skylab-2': 'tower_clear', // saturn-ib
   'skylab-4': 'pad_wide', // saturn-ib
   inspiration4: 'tower_clear', // falcon-9

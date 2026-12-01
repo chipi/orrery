@@ -32,6 +32,8 @@ export function buildPlanBeats(
   /** The flight's booster landings (`landingsFor`): BOOSTER LANDING or TOWER CATCH at touchdown,
    *  in time order with the rest (0.9.11 F2). */
   landings: (Pick<PartRecovery, 'outcome' | 'timeClass'> & { touchdownS: number })[] = [],
+  /** Parts the flight lost on the way up (launch-shed-events.ts). */
+  shed: readonly { label: string; t: number }[] = [],
 ): PlanBeat[] {
   const duration = summary.totalDurationS;
   const beats = buildAscentBeats(summary);
@@ -66,7 +68,9 @@ export function buildPlanBeats(
     t: l.touchdownS,
     ...(l.timeClass === 'approx' || l.timeClass === 'typical' ? { approx: true } : {}),
   }));
-  return [...plan, ...landingBeats].sort((a, b) => a.t - b.t);
+  return [...plan, ...landingBeats, ...shed.map((x) => ({ label: x.label, t: x.t }))].sort(
+    (a, b) => a.t - b.t,
+  );
 }
 
 /**

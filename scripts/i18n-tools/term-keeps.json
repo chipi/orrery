@@ -4951,6 +4951,14 @@
     "why": "'7 приборов LRO' instrument suite; omitted naturally",
     "tr": "166997390e"
   },
+  "payload|ru|missions/earth/skylab-1.json :: description": {
+    "why": "payload shroud = головной обтекатель, the standard Russian term; no separate payload noun needed",
+    "tr": "198e7c88a5"
+  },
+  "payload|ru|missions/earth/skylab-1.json :: events.3.note": {
+    "why": "payload shroud = головной обтекатель, the standard Russian term; no separate payload noun needed",
+    "tr": "3122abef1e"
+  },
   "payload|ru|missions/moon/blue-ghost-m1.json :: description": {
     "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
     "tr": "b92fd3883a"

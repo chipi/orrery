@@ -140,6 +140,8 @@ const FLY_CRAFT: Record<string, readonly [string, string]> = {
   'lunar-prospector': ['lunar-orbiters', 'lunar-prospector'],
   luna10: ['lunar-orbiters', 'luna10'],
   sputnik1: ['early-stations', 'buildSputnik1'],
+  // in orbit as the first crew found it: the shield gone, one wing torn off, the other jammed
+  'skylab-1': ['early-stations', 'buildSkylabAsFound'],
   // Scale-out batch 5: the probes in cruise.
   cassini: ['probes', 'cassini'],
   // Huygens flew stacked on Cassini (its 'huygens' part) until the 2004-12-25 release.

@@ -46,6 +46,8 @@ export const SMOKE_START_S = -3;
  *  Flight Journal, 01launch); the Shuttle's main engines start at T-6.6 s (NASA countdown 101). */
 export const FIRST_IGNITION_S: Readonly<Record<string, number>> = {
   'saturn-v': -6.46,
+  // SA-513: the same S-IC start sequence assumed (ESTIMATE: not read for Skylab 1)
+  'saturn-v-skylab': -6.46,
   'space-shuttle-stack': -6.6,
 };
 /** A puff lives this long. */

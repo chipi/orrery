@@ -1,0 +1,48 @@
+{
+  "name": "Skylab 1",
+  "vehicle": "Saturn V (SA-513, twee trappen)",
+  "payload": "Skylab-baanwerkplaats met sluis, koppelingsadapter en Apollo Telescope Mount (NSSDCA: 90607 kg)",
+  "delta_v": "~9,4 km/s (LEO)",
+  "type": "LANCERING RUIMTESTATION · GEVLOGEN",
+  "first": "Het eerste ruimtestation van Amerika, omhooggebracht door de laatste Saturn V die ooit vloog",
+  "dispatch": "Skylab 1 is het verhaal van hoe Amerika's eerste ruimtestation tot stand kwam en hoe het onderweg bijna verloren ging. De laatste Saturn V die ooit vloog tilde het zonder derde trap en zonder bemanning van lanceerplatform 39A: de werkplaats zelf, gebouwd uit een S-IVB, zat waar anders de derde trap had gezeten. Ongeveer een minuut na de lancering scheurde het schild dat het tegen micrometeoroïden en de zon moest beschermen af, nam een zonnevleugel mee en klemde de andere vast. Het station bereikte een baan oververhit en met te weinig stroom, en de vlucht van de eerste bemanning werd tien dagen uitgesteld terwijl NASA uitzocht hoe het te redden. De bemanning van Skylab 2 vloog vervolgens omhoog om het station te repareren waarin ze eigenlijk alleen zou wonen.",
+  "description": "Gelanceerd op 1973-05-14 om 17:30 GMT vanaf LC-39A met de Saturn V SA-513: alleen de trappen S-IC en S-II, met de baanwerkplaats (een omgebouwde S-IVB-trap), de instrumenteneenheid en, onder een 6,6 m lange beschermkap van de lading, de sluis, de meervoudige koppelingsadapter en de Apollo Telescope Mount. Na ongeveer 63 seconden brak het micrometeoroïdeschild rond de werkplaats uiteen onder aerodynamische belastingen waarvoor het niet was ontworpen (onderzoekscommissie van NASA); door het verlies werd een van de twee zonnevleugels van de werkplaats weggerukt en bleef de andere nauwelijks geopend vastzitten. De S-II scheidde op 591 s en het station bereikte zijn baan van 435 km op 599 s; de beschermkap van de lading werd afgeworpen op 920 s en de telescoopmontage zwaaide uit. Zonder het schild raakte de werkplaats oververhit en met één vleugel weg en de andere vastgeklemd kampte ze met stroomtekort: de lancering van de eerste bemanning, Skylab 2, werd tien dagen uitgesteld terwijl een zonnescherm werd gebouwd en het station werd gedraaid om het koeler te houden. Tussen mei 1973 en februari 1974 leefden drie bemanningen aan boord. Het station kwam op 1979-07-11 weer de atmosfeer binnen.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Saturn V SA-513, twee trappen, stijgt op van LC-39A op 1973-05-14 om 17:30:00 GMT.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00073,
+      "label": "SCHILD VERLOREN",
+      "note": "Op ongeveer 63 s breekt het micrometeoroïdeschild uiteen en scheurt los, waarbij beide zonnevleugels beschadigd raken.",
+      "type": "warning"
+    },
+    {
+      "met": 0.00693,
+      "label": "BAANINJECTIE",
+      "note": "Scheiding van de S-II op 591 s; baaninsertie op 599 s, 435 km, 50° inclinatie.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01065,
+      "label": "KAP AFGEWORPEN",
+      "note": "De beschermkap van de lading komt los op 920 s; de telescoopmontage zwaait uit.",
+      "type": "nominal"
+    },
+    {
+      "met": 11,
+      "label": "EERSTE BEMANNING ARRIVEERT",
+      "note": "Skylab 2, tien dagen te laat gelanceerd, bereikt het beschadigde station op 25 mei 1973.",
+      "type": "nominal"
+    },
+    {
+      "met": 2249,
+      "label": "HERINTREDE",
+      "note": "Skylab keert op 1979-07-11 de atmosfeer weer binnen.",
+      "type": "info"
+    }
+  ]
+}

@@ -3911,5 +3911,6 @@
   "fly_docking_title_skylab": "与Skylab对接",
   "fly_docking_beat_establish_skylab": "接近Skylab",
   "fly_docking_beat_latch_fail": "软对接 · 锁扣无法闭合：分离后，整夜一次又一次尝试",
-  "fly_docking_beat_flyaround_skylab": "绕飞检查：防护罩脱落，一翼被扯掉，另一翼卡住"
+  "fly_docking_beat_flyaround_skylab": "绕飞检查：防护罩脱落，一翼被扯掉，另一翼卡住",
+  "hud_shield_lost": "防护罩脱落"
 }

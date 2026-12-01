@@ -2064,6 +2064,12 @@
       "cover": false
     },
     {
+      "title": "Buran 1K1",
+      "file": "/images/missions/thumbnails/buran-1k1.webp",
+      "route": "/missions?id=buran-1k1",
+      "cover": false
+    },
+    {
       "title": "Cassini-Huygens",
       "file": "/images/missions/thumbnails/cassini.webp",
       "route": "/missions?id=cassini",
@@ -2172,6 +2178,12 @@
       "cover": false
     },
     {
+      "title": "Euclid",
+      "file": "/images/missions/thumbnails/euclid.webp",
+      "route": "/missions?id=euclid",
+      "cover": false
+    },
+    {
       "title": "Europa Clipper",
       "file": "/images/missions/thumbnails/europa-clipper.webp",
       "route": "/missions?id=europa-clipper",
@@ -2199,6 +2211,12 @@
       "title": "Friendship 7 / MA-6",
       "file": "/images/missions/thumbnails/friendship-7.webp",
       "route": "/missions?id=friendship-7",
+      "cover": false
+    },
+    {
+      "title": "Gaia",
+      "file": "/images/missions/thumbnails/gaia.webp",
+      "route": "/missions?id=gaia",
       "cover": false
     },
     {
@@ -2274,6 +2292,12 @@
       "cover": false
     },
     {
+      "title": "Hitomi",
+      "file": "/images/missions/thumbnails/hitomi.webp",
+      "route": "/missions?id=hitomi",
+      "cover": false
+    },
+    {
       "title": "Hope Probe",
       "file": "/images/missions/thumbnails/hope-probe.webp",
       "route": "/missions?id=hope-probe",
@@ -2331,6 +2355,12 @@
       "title": "Juno",
       "file": "/images/missions/thumbnails/juno.webp",
       "route": "/missions?id=juno",
+      "cover": false
+    },
+    {
+      "title": "James Webb Space Telescope",
+      "file": "/images/missions/thumbnails/jwst.webp",
+      "route": "/missions?id=jwst",
       "cover": false
     },
     {
@@ -2598,6 +2628,12 @@
       "cover": false
     },
     {
+      "title": "Roman Space Telescope",
+      "file": "/images/missions/thumbnails/roman.webp",
+      "route": "/missions?id=roman",
+      "cover": false
+    },
+    {
       "title": "Rosetta",
       "file": "/images/missions/thumbnails/rosetta.webp",
       "route": "/missions?id=rosetta",
@@ -2631,6 +2667,12 @@
       "title": "Sigma 7 / MA-8",
       "file": "/images/missions/thumbnails/sigma-7.webp",
       "route": "/missions?id=sigma-7",
+      "cover": false
+    },
+    {
+      "title": "Skylab 1",
+      "file": "/images/missions/thumbnails/skylab-1.webp",
+      "route": "/missions?id=skylab-1",
       "cover": false
     },
     {
@@ -2691,6 +2733,18 @@
       "title": "Soyuz TM-31",
       "file": "/images/missions/thumbnails/soyuz-tm-31.webp",
       "route": "/missions?id=soyuz-tm-31",
+      "cover": false
+    },
+    {
+      "title": "Spektr-RG",
+      "file": "/images/missions/thumbnails/spektr-rg.webp",
+      "route": "/missions?id=spektr-rg",
+      "cover": false
+    },
+    {
+      "title": "SPHEREx",
+      "file": "/images/missions/thumbnails/spherex.webp",
+      "route": "/missions?id=spherex",
       "cover": false
     },
     {
@@ -2847,6 +2901,12 @@
       "title": "Voyager 2",
       "file": "/images/missions/thumbnails/voyager-2.webp",
       "route": "/missions?id=voyager-2",
+      "cover": false
+    },
+    {
+      "title": "XMM-Newton",
+      "file": "/images/missions/thumbnails/xmm-newton.webp",
+      "route": "/missions?id=xmm-newton",
       "cover": false
     }
   ],
@@ -5723,7 +5783,7 @@
     "exploded_art": 76,
     "landing_art": 39,
     "blueprint_art": 18,
-    "mission_trajectories": 155,
+    "mission_trajectories": 165,
     "site_illustrations": 16,
     "lab_illustrations": 25,
     "diagrams_science": 117,

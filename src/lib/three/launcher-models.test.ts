@@ -108,3 +108,17 @@ describe('the Shuttle stack stands to the HAER drawings (TX-116 sheet 3, TX-116-
     expect(belly).toBeLessThan(5.6);
   });
 });
+
+describe('Skylab 1 (SA-513)', () => {
+  const m = buildLauncherModel('saturn-v-skylab', 100);
+  it('carries the workshop in the shroud group, so it leaves the S-II with the shroud', () => {
+    expect(m.fairingGroup.getObjectByName('ows-shield')).toBeDefined();
+    expect(m.upperStage.getObjectByName('ows-shield')).toBeUndefined();
+  });
+  it('loses the meteoroid shield at 63 s', () => {
+    expect(m.shed).toHaveLength(1);
+    expect(m.shed![0].atS).toBe(63);
+    expect(m.shed![0].part.name).toBe('ows-shield');
+    expect(m.shed![0].debris!.children.length).toBeGreaterThan(0);
+  });
+});

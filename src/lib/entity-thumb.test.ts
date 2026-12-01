@@ -248,7 +248,7 @@ describe('the station, belt, fleet, program and museum lists on the real manifes
           expect(existsSync(join('static', path as string)), `${e.id} -> ${mid}`).toBe(true);
         }
       }
-    expect(rows).toBe(433); // +2: energia and buran link buran-1k1, +1: baikonur-110 links it (2026-11-29)
+    expect(rows).toBe(436); // +2: energia and buran link buran-1k1, +1: baikonur-110 links it (2026-11-29); +3: saturn-v, skylab and lc-39a link skylab-1 (2026-12-01)
   });
 
   it('every fleet entry has a thumb (hardware lists link only fleet ids)', () => {

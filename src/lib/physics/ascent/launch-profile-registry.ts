@@ -121,6 +121,8 @@ export const FLAGSHIP_IDS = new Set<string>([
   'ariane-5g',
   // Buran 1K1 (W12, 2026-11-29).
   'energia',
+  // Skylab 1's two-stage Saturn V (operator 2026-12-01).
+  'saturn-v-skylab',
 ]);
 
 interface FleetRef {
@@ -193,6 +195,8 @@ const VEHICLE_VARIANTS: [needles: string[], id: string][] = [
   [['8k71ps'], 'sputnik-8k71ps'],
   [['briz-m', 'briz m'], 'proton-m-briz-m'],
   [['ariane 5g', 'ariane-5g'], 'ariane-5g'],
+  // Skylab 1 flew the Saturn V without its third stage: the fleet ref stays saturn-v
+  [['sa-513'], 'saturn-v-skylab'],
 ];
 
 /** Match a free-text vehicle string ("Atlas V 411") to a flagship id, if any. */

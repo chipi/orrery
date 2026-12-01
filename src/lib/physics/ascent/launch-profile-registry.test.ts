@@ -35,6 +35,12 @@ describe('resolveLauncher — fleet_refs precedence + vehicle fallback', () => {
     });
   });
 
+  it('flies Skylab 1 on the two-stage SA-513 while its fleet ref stays the Saturn V', () => {
+    expect(
+      resolveLauncher([{ id: 'saturn-v', role: 'launcher' }], 'Saturn V (SA-513, two stages)')?.id,
+    ).toBe('saturn-v-skylab');
+  });
+
   it('falls back to the free-text vehicle string when no refs', () => {
     expect(resolveLauncher(undefined, 'Falcon 9 Block 5')).toEqual({
       id: 'falcon-9',

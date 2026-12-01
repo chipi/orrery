@@ -11,6 +11,7 @@
   "hero": "fleet/skylab/01",
   "roster": [
     { "linked_id": "skylab", "ref": "fleet", "role": "station" },
+    { "linked_id": "skylab-1", "ref": "mission", "year": 1973 },
     { "linked_id": "skylab-2", "ref": "mission", "year": 1973 },
     { "linked_id": "skylab-3", "ref": "mission", "year": 1973 },
     { "linked_id": "skylab-4", "ref": "mission", "year": 1973 },

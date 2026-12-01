@@ -3911,5 +3911,6 @@
   "fly_docking_title_skylab": "Skylabへのドッキング",
   "fly_docking_beat_establish_skylab": "Skylabに接近",
   "fly_docking_beat_latch_fail": "ソフトドッキング · ラッチが閉じない：いったん離脱し、夜通し試行を繰り返す",
-  "fly_docking_beat_flyaround_skylab": "周回点検：シールドは失われ、片翼は脱落、もう片翼は動かない"
+  "fly_docking_beat_flyaround_skylab": "周回点検：シールドは失われ、片翼は脱落、もう片翼は動かない",
+  "hud_shield_lost": "シールド喪失"
 }

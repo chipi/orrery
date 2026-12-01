@@ -1,0 +1,48 @@
+{
+  "name": "Skylab 1",
+  "vehicle": "Saturn V (SA-513, due stadi)",
+  "payload": "Laboratorio orbitale Skylab con camera di equilibrio, adattatore di aggancio e Apollo Telescope Mount (NSSDCA: 90607 kg)",
+  "delta_v": "~9,4 km/s (LEO)",
+  "type": "LANCIO DI STAZIONE SPAZIALE · COMPLETATO",
+  "first": "La prima stazione spaziale americana, portata in orbita dall'ultimo Saturn V mai volato",
+  "dispatch": "Skylab 1 è la storia di come nacque la prima stazione spaziale americana e di come rischiò di morire lungo la strada. L'ultimo Saturn V mai volato la sollevò dalla rampa 39A senza terzo stadio e senza equipaggio: il laboratorio stesso, costruito a partire da un S-IVB, viaggiava dove sarebbe andato il terzo stadio. Circa un minuto dopo il decollo lo scudo che doveva proteggerlo dai micrometeoroidi e dal Sole si strappò, portando via un'ala solare e bloccando l'altra. La stazione raggiunse l'orbita surriscaldata e a corto di energia, e il volo del primo equipaggio fu rinviato di dieci giorni mentre la NASA cercava il modo di salvarla. L'equipaggio dello Skylab 2 salì quindi a riparare la stazione in cui avrebbe dovuto semplicemente vivere.",
+  "description": "Lanciato il 1973-05-14 alle 17:30 GMT da LC-39A su un Saturn V SA-513: solo gli stadi S-IC e S-II, con il laboratorio orbitale (uno stadio S-IVB convertito), la sua unità strumentale e, sotto un'ogiva di carico utile di 6,6 m, la camera di equilibrio, l'adattatore di aggancio multiplo e l'Apollo Telescope Mount. A circa 63 secondi lo scudo antimicrometeoroidi attorno al laboratorio si frantumò sotto carichi aerodinamici per cui non era stato progettato (commissione d'inchiesta della NASA); la sua perdita strappò via una delle due ali solari del laboratorio e lasciò l'altra bloccata, appena socchiusa. L'S-II si separò a 591 s e la stazione raggiunse l'orbita di 435 km a 599 s; l'ogiva del carico utile fu sganciata a 920 s e il telescopio si dispiegò. Senza lo scudo il laboratorio si surriscaldò e, con un'ala persa e l'altra bloccata, era a corto di energia: il lancio del primo equipaggio, lo Skylab 2, fu ritardato di dieci giorni mentre si costruiva un parasole e si orientava la stazione per mantenerla più fresca. Tre equipaggi vissero a bordo tra maggio 1973 e febbraio 1974. La stazione rientrò nell'atmosfera il 1979-07-11.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCIO",
+      "note": "Il Saturn V SA-513, a due stadi, decolla da LC-39A il 1973-05-14 alle 17:30:00 GMT.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00073,
+      "label": "SCUDO PERSO",
+      "note": "A circa 63 s lo scudo antimicrometeoroidi si frantuma e si stacca, danneggiando entrambe le ali solari.",
+      "type": "warning"
+    },
+    {
+      "met": 0.00693,
+      "label": "INSERIMENTO IN ORBITA",
+      "note": "Separazione dell'S-II a 591 s; inserimento in orbita a 599 s, 435 km, inclinazione di 50°.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01065,
+      "label": "SGANCIO DELL'OGIVA",
+      "note": "L'ogiva del carico utile si stacca a 920 s; il telescopio si dispiega.",
+      "type": "nominal"
+    },
+    {
+      "met": 11,
+      "label": "ARRIVO DEL PRIMO EQUIPAGGIO",
+      "note": "Lo Skylab 2, lanciato con dieci giorni di ritardo, raggiunge la stazione danneggiata il 25 maggio 1973.",
+      "type": "nominal"
+    },
+    {
+      "met": 2249,
+      "label": "RIENTRO",
+      "note": "Lo Skylab rientra nell'atmosfera il 1979-07-11.",
+      "type": "info"
+    }
+  ]
+}

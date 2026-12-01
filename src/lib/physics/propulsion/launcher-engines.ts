@@ -98,6 +98,18 @@ export const LAUNCHER_ENGINES: Record<string, LauncherEngineSpec> = {
       S('S-IVB (Stage 3)', 'J-2', 1, 1, 'single'),
     ],
   },
+  'saturn-v-skylab': {
+    name: 'Saturn V (SA-513, Skylab)',
+    agency: 'NASA',
+    confidence: 'high',
+    sources: ['https://ibiblio.org/apollo/Documents/lvfea-SA513-Skylab1.pdf'],
+    stages: [
+      S('S-IC (Stage 1)', 'F-1', 5, 1, 'cross-5'),
+      S('S-II (Stage 2)', 'J-2', 5, 1, 'cross-5', {
+        note: 'No S-IVB: the Skylab workshop, built from one, rode in its place under the payload shroud.',
+      }),
+    ],
+  },
   'saturn-ib': {
     name: 'Saturn IB',
     agency: 'NASA',

@@ -103,6 +103,8 @@ export interface AscentSceneOptions {
   /** The payload stays in the vehicle's bay for the whole launch (LaunchProfile.payloadInBay):
    *  no deployment, burst or separation shot is drawn. */
   payloadInBay?: boolean;
+  /** The profile's own shroud jettison time (LaunchProfile.fairingJettisonS), s. */
+  fairingJettisonS?: number;
   /** A kick stage carrying the spacecraft fires once the spacecraft has left the launcher
    *  (payloadSepT): for the whole burn when it is deployed first (Shuttle + IUS), for the
    *  second part when the last stage fires first (Delta II + Star 48B). */
@@ -144,6 +146,9 @@ export interface AscentScene extends FlightPhaseScene<AscentState> {
    *  freezes at SECO). */
   setInjectionBurn(on: boolean): void;
 }
+
+/** How long the pieces of a shed part stay in view, s. */
+const SHED_DEBRIS_S = 6;
 
 /** Rendered vehicle length (km, world units) — the single source for the scene
  *  default + the HUD/camera-debug callers that used to each hard-code 1.2. */
@@ -1170,6 +1175,14 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const airSepT = airLitN > 0 ? stagingTimes[1] : undefined;
   const fairingT = metOf('fairing_jettison');
   const secoT = metOf('seco');
+  // The shroud is timed to come off after the cutoff, so it is still on when the act ends.
+  const shroudRides =
+    fairingT == null &&
+    secoT != null &&
+    opts.fairingJettisonS != null &&
+    opts.fairingJettisonS > secoT &&
+    !isCapsulePayload &&
+    !isFairedCapsule;
   // The spacecraft leaves the stage at SECO, or after the injection burn when it rides it.
   // A payload that stays in its bay (the Shuttle) never separates during the launch.
   const sepAfterSeco =
@@ -1430,6 +1443,32 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       upperStage.position.y = -pp * vehLen * 1.4;
     }
     if (shipIsCraft) {
+      payload.visible = false;
+      stowedPayload.visible = false;
+    }
+    for (const sh of model.shed ?? []) {
+      const k = s.t - sh.atS;
+      sh.part.visible = k < 0;
+      if (!sh.debris) continue;
+      sh.debris.visible = k >= 0 && k < SHED_DEBRIS_S;
+      if (!sh.debris.visible) continue;
+      // the pieces peel outward and fall behind into the slipstream, tumbling
+      sh.debris.children.forEach((c, i) => {
+        const b = c.userData.base as THREE.Vector3;
+        const out = 1 + k * 0.9;
+        c.position.set(b.x * out, b.y - k * k * vehLen * 0.02, b.z * out);
+        c.rotation.set(k * (1.1 + i * 0.3), 0, k * (0.7 - i * 0.25));
+      });
+    }
+    if (shroudRides) {
+      // The fairing is still on at separation (Skylab 1's came off at 920 s, the S-II at 591 s):
+      // the shrouded payload leaves the stage as one, and nothing under it shows.
+      for (const h of [fairingHalfL, fairingHalfR]) {
+        h.position.set(0, fairingBaseY, 0);
+        h.rotation.z = 0;
+      }
+      fairingGroup.position.y = pp * vehLen * 1.1;
+      fairingGroup.visible = true;
       payload.visible = false;
       stowedPayload.visible = false;
     }

@@ -915,6 +915,16 @@
     "crewed": true
   },
   {
+    "id": "skylab-1",
+    "agency": "NASA",
+    "dest": "EARTH",
+    "status": "FLOWN",
+    "year": 1973,
+    "sector": "gov",
+    "color": "#0B3D91",
+    "crewed": false
+  },
+  {
     "id": "skylab-2",
     "agency": "NASA",
     "dest": "EARTH",

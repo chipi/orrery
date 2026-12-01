@@ -90,3 +90,12 @@ describe('descentPlanBeats — descent beats in the bar’s own (unwarped) clock
     expect(ts.at(-1)!).toBeLessThanOrEqual(dsum.totalDurationS + 1e-6);
   });
 });
+
+describe('buildPlanBeats — parts lost on the way up', () => {
+  it('lists Skylab 1’s shield loss in time order', () => {
+    const beats = buildPlanBeats(summary, null, 0, [], [{ label: 'SHIELD LOST', t: 63 }]);
+    expect(beats).toContainEqual({ label: 'SHIELD LOST', t: 63 });
+    const ts = beats.map((b) => b.t);
+    expect(ts).toEqual([...ts].sort((a, b) => a - b));
+  });
+});

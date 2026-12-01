@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { heroGold, heroWhite, heroDark, heroMetal } from './hero-materials';
 import type { OrbiterLook } from './showcase/orbiter-stance';
 import { getLauncherEngines } from '$lib/physics/propulsion/launcher-engines';
+import { SHED_EVENTS } from '$lib/orbital/launch-shed-events';
 import {
   agencyPalette,
   ringFrames,
@@ -69,6 +70,9 @@ export interface LauncherModel {
   lastCoreStage?: THREE.Group;
   /** The fourth stage's own mesh (Briz-M): its orbit-completing and departure burns fire here. */
   injectionPlumeAnchor?: THREE.Object3D;
+  /** Parts lost in flight (launch-shed-events.ts): hidden from `atS`, with what shows under
+   *  them and the pieces that fly off. */
+  shed?: { part: THREE.Object3D; atS: number; debris?: THREE.Group }[];
 }
 
 interface Palette {
@@ -402,6 +406,111 @@ function buildSaturnV(vehLen: number): LauncherModel {
     fairingBaseY,
     payloadMountY: vehLen * 0.9,
     midStage,
+  };
+}
+
+/**
+ * Saturn V SA-513, Skylab 1 (14 May 1973): the S-IC and S-II of a Saturn V with no third stage and
+ * no Apollo; in their place the Orbital Workshop (built from an S-IVB, 6.6 m across, 14.7 m long)
+ * and the instrument unit, under a payload shroud 6.6 m across and 17.1 m long over the airlock,
+ * docking adapter and telescope mount (NASA EP-107; MSFC SA-513 flight evaluation report: the
+ * shroud "nominally 25,640 lbm", jettisoned at 920 s). The shroud's nose shape is an ESTIMATE.
+ */
+function buildSaturnVSkylab(vehLen: number): LauncherModel {
+  const v = buildSaturnV(vehLen);
+  const r = vehLen * 0.05;
+  const pal = agencyPalette('NASA');
+  // the S-II is the last stage: its group moves from midStage to upperStage
+  v.root.remove(v.upperStage, v.fairingGroup);
+  const upperStage = v.midStage!;
+  const ows0 = vehLen * 0.71;
+  const owsH = (14.7 / 110.6) * vehLen;
+  const ows = new THREE.Mesh(
+    new THREE.CylinderGeometry(r * 0.6, r * 0.99, vehLen * 0.012, 64),
+    pal.body,
+  );
+  ows.position.y = ows0 + vehLen * 0.006;
+  // the white micrometeoroid shield round the workshop, torn off at 63 s; under it the bare tank
+  // wall, gold-coloured in the Skylab 2 crew's fly-around photos (NASA sl2-04-248)
+  const shieldR = r * 0.615;
+  const owsBody = new THREE.Mesh(
+    new THREE.CylinderGeometry(shieldR, shieldR, owsH, 64),
+    heroWhite(0xe4e6e8),
+  );
+  owsBody.name = 'ows-shield';
+  owsBody.position.y = ows0 + vehLen * 0.012 + owsH / 2;
+  const owsBare = new THREE.Mesh(
+    new THREE.CylinderGeometry(r * 0.6, r * 0.6, owsH, 64),
+    new THREE.MeshStandardMaterial({ color: 0xc9a24e, roughness: 0.35, metalness: 0.6 }),
+  );
+  owsBare.position.y = owsBody.position.y;
+  // the shield's pieces (ESTIMATE: four panels; the board found it broke up, not how)
+  const debris = new THREE.Group();
+  const panelMat = new THREE.MeshStandardMaterial({
+    color: 0xe4e6e8,
+    roughness: 0.6,
+    side: THREE.DoubleSide,
+  });
+  for (let i = 0; i < 4; i++) {
+    const a0 = (i / 4) * Math.PI * 2 + 0.2;
+    const geo = new THREE.CylinderGeometry(shieldR, shieldR, owsH * 0.45, 12, 1, true, a0, 1.2);
+    const mid = a0 + 0.6;
+    const cx = Math.sin(mid) * shieldR;
+    const cz = Math.cos(mid) * shieldR;
+    geo.translate(-cx, 0, -cz);
+    const p = new THREE.Mesh(geo, panelMat);
+    p.position.set(cx, owsBody.position.y + (i % 2 ? 0.22 : -0.2) * owsH, cz);
+    p.userData.base = p.position.clone();
+    debris.add(p);
+  }
+  debris.visible = false;
+  const iuY = ows0 + vehLen * 0.012 + owsH;
+  const iu = new THREE.Mesh(
+    new THREE.CylinderGeometry(r * 0.6, r * 0.6, (0.9 / 110.6) * vehLen, 64),
+    pal.dark,
+  );
+  iu.position.y = iuY + (0.45 / 110.6) * vehLen;
+
+  // the payload shroud: a cylinder, then its nose (ESTIMATE: 8 m straight, 9.1 m taper)
+  const fairingBaseY = iuY + (0.9 / 110.6) * vehLen;
+  const cylH = (8 / 110.6) * vehLen;
+  const noseH = (9.1 / 110.6) * vehLen;
+  const half = (theta: number): THREE.Group => {
+    const g = new THREE.Group();
+    const c = new THREE.Mesh(
+      new THREE.CylinderGeometry(r * 0.6, r * 0.6, cylH, 32, 1, true, theta, Math.PI),
+      heroWhite(0xe8eaec),
+    );
+    c.position.y = cylH / 2;
+    const n = new THREE.Mesh(
+      new THREE.CylinderGeometry(r * 0.08, r * 0.6, noseH, 32, 1, true, theta, Math.PI),
+      heroWhite(0xe8eaec),
+    );
+    n.position.y = cylH + noseH / 2;
+    g.add(c, n);
+    // the scene moves each half from the shroud's base (ascent-scene.ts)
+    g.position.y = fairingBaseY;
+    return g;
+  };
+  const fairingL = half(Math.PI / 2);
+  const fairingR = half(-Math.PI / 2);
+  // the workshop is the payload: it leaves the S-II with the shroud still round its forward end
+  const fairingGroup = new THREE.Group();
+  fairingGroup.add(ows, owsBare, owsBody, debris, iu, fairingL, fairingR);
+  v.root.add(fairingGroup);
+  return {
+    root: v.root,
+    booster: v.booster,
+    boosterPlumeAnchor: v.boosterPlumeAnchor,
+    upperStage,
+    upperPlumeAnchor: v.upperPlumeAnchor,
+    fairingL: fairingL as unknown as THREE.Mesh,
+    fairingR: fairingR as unknown as THREE.Mesh,
+    fairingGroup,
+    upperStageBaseY: v.upperStageBaseY,
+    fairingBaseY,
+    payloadMountY: fairingBaseY,
+    shed: [{ part: owsBody, atS: SHED_EVENTS['saturn-v-skylab'][0].t, debris }],
   };
 }
 
@@ -4632,6 +4741,7 @@ const BUILDERS: Record<
   'falcon-9': buildFalcon9,
   starship: buildStarship,
   'saturn-v': buildSaturnV,
+  'saturn-v-skylab': buildSaturnVSkylab,
   'saturn-ib': buildSaturnIB,
   'vostok-k': (v) => buildSoyuz(v),
   'voskhod-11a57': (v) => buildSoyuz(v),

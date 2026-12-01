@@ -9297,6 +9297,7 @@
   ],
   "/images/missions/mars2/02": [
     320,
+    640,
     960
   ],
   "/images/missions/mars2/03": [
@@ -19165,6 +19166,9 @@
   "/images/missions/thumbnails/sigma-7": [
     736
   ],
+  "/images/missions/thumbnails/skylab-1": [
+    736
+  ],
   "/images/missions/thumbnails/skylab-2": [
     736
   ],
@@ -19505,6 +19509,9 @@
     420
   ],
   "/images/missions/thumbnails/card/sigma-7": [
+    420
+  ],
+  "/images/missions/thumbnails/card/skylab-1": [
     420
   ],
   "/images/missions/thumbnails/card/skylab-2": [
@@ -22078,5 +22085,42 @@
     320,
     1280,
     2025
+  ],
+  "/images/missions/skylab-1/01": [
+    320,
+    640,
+    989,
+    1582,
+    2318
+  ],
+  "/images/missions/skylab-1/02": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/skylab-1/03": [
+    1271,
+    2034,
+    3051
+  ],
+  "/images/missions/skylab-1/04": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/skylab-1/05": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/skylab-1/06": [
+    1270,
+    2033,
+    3049
+  ],
+  "/images/missions/skylab-1/07": [
+    1280,
+    2048,
+    3072
   ]
 }

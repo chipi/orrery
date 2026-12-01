@@ -126240,6 +126240,293 @@
       "pageid": 163068684,
       "nasa_id": null,
       "fetched_at": "2026-11-29T10:07:14.168Z"
+    },
+    {
+      "id": "3e9c2693e1a22c7f",
+      "path": "/images/missions/skylab-1/01.webp",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7040208)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7040208",
+      "image_url": "https://images-assets.nasa.gov/image/7040208/7040208~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7040208",
+      "fetched_at": "2026-12-01T10:26:29.606Z"
+    },
+    {
+      "id": "9c2a11daf437d01f",
+      "path": "/images/missions/skylab-1/01.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7040208)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7040208",
+      "image_url": "https://images-assets.nasa.gov/image/7040208/7040208~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7040208",
+      "fetched_at": "2026-12-01T10:26:29.606Z"
+    },
+    {
+      "id": "ef7f5a02c83de64a",
+      "path": "/images/missions/skylab-1/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "Launch of unmanned Skylab 1 space vehicle (S73-26912)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-26912",
+      "image_url": "https://images-assets.nasa.gov/image/S73-26912/S73-26912~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-26912",
+      "fetched_at": "2026-12-01T10:26:29.606Z"
+    },
+    {
+      "id": "6abbbe8cd29aa6a6",
+      "path": "/images/missions/skylab-1/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Launch of unmanned Skylab 1 space vehicle (S73-26912)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-26912",
+      "image_url": "https://images-assets.nasa.gov/image/S73-26912/S73-26912~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-26912",
+      "fetched_at": "2026-12-01T10:26:29.606Z"
+    },
+    {
+      "id": "4eede53850388fe8",
+      "path": "/images/missions/skylab-1/03.webp",
+      "source_type": "nasa-images-api",
+      "title": "Launch of unmanned Skylab 1 space vehicle (S73-26913)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-26913",
+      "image_url": "https://images-assets.nasa.gov/image/S73-26913/S73-26913~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-26913",
+      "fetched_at": "2026-12-01T10:26:29.606Z"
+    },
+    {
+      "id": "5e1f29165efe83f7",
+      "path": "/images/missions/skylab-1/03.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Launch of unmanned Skylab 1 space vehicle (S73-26913)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-26913",
+      "image_url": "https://images-assets.nasa.gov/image/S73-26913/S73-26913~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-26913",
+      "fetched_at": "2026-12-01T10:26:29.606Z"
+    },
+    {
+      "id": "27b6051e7c7f198b",
+      "path": "/images/missions/skylab-1/04.webp",
+      "source_type": "nasa-images-api",
+      "title": "PAD 39A - SKYLAB (SL)-I - KSC (S73-26911)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-26911",
+      "image_url": "https://images-assets.nasa.gov/image/S73-26911/S73-26911~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-26911",
+      "fetched_at": "2026-12-01T10:26:29.606Z"
+    },
+    {
+      "id": "c2f403f6df3a4d49",
+      "path": "/images/missions/skylab-1/04.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "PAD 39A - SKYLAB (SL)-I - KSC (S73-26911)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-26911",
+      "image_url": "https://images-assets.nasa.gov/image/S73-26911/S73-26911~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-26911",
+      "fetched_at": "2026-12-01T10:26:29.606Z"
+    },
+    {
+      "id": "c49752d95e7912e4",
+      "path": "/images/missions/skylab-1/05.webp",
+      "source_type": "nasa-images-api",
+      "title": "Double Exposure - Size Difference Between Skylab (SL)-1 and SL-2 - KSC (S73-25654)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-25654",
+      "image_url": "https://images-assets.nasa.gov/image/S73-25654/S73-25654~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-25654",
+      "fetched_at": "2026-12-01T10:26:29.606Z"
+    },
+    {
+      "id": "1c0aa7ae992ad33d",
+      "path": "/images/missions/skylab-1/05.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Double Exposure - Size Difference Between Skylab (SL)-1 and SL-2 - KSC (S73-25654)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-25654",
+      "image_url": "https://images-assets.nasa.gov/image/S73-25654/S73-25654~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-25654",
+      "fetched_at": "2026-12-01T10:26:29.606Z"
+    },
+    {
+      "id": "c1507f65bebbb91a",
+      "path": "/images/missions/skylab-1/06.webp",
+      "source_type": "nasa-images-api",
+      "title": "Rendezvous and Fly Around Inspection of Skylab I Orbital Space Station (sl2-04-248)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sl2-04-248",
+      "image_url": "https://images-assets.nasa.gov/image/sl2-04-248/sl2-04-248~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sl2-04-248",
+      "fetched_at": "2026-12-01T10:29:09.475Z"
+    },
+    {
+      "id": "5e9b6697e3660af8",
+      "path": "/images/missions/skylab-1/06.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Rendezvous and Fly Around Inspection of Skylab I Orbital Space Station (sl2-04-248)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sl2-04-248",
+      "image_url": "https://images-assets.nasa.gov/image/sl2-04-248/sl2-04-248~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sl2-04-248",
+      "fetched_at": "2026-12-01T10:29:09.475Z"
+    },
+    {
+      "id": "fbecc9eacebe0c2f",
+      "path": "/images/missions/skylab-1/07.webp",
+      "source_type": "nasa-images-api",
+      "title": "View of the Skylab 1 space station cluster from the Skylab 2 Command Module (S73-26738)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-26738",
+      "image_url": "https://images-assets.nasa.gov/image/S73-26738/S73-26738~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-26738",
+      "fetched_at": "2026-12-01T10:29:09.475Z"
+    },
+    {
+      "id": "75577f8b7e2c3c1d",
+      "path": "/images/missions/skylab-1/07.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "View of the Skylab 1 space station cluster from the Skylab 2 Command Module (S73-26738)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-26738",
+      "image_url": "https://images-assets.nasa.gov/image/S73-26738/S73-26738~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-26738",
+      "fetched_at": "2026-12-01T10:29:09.475Z"
     }
   ]
 }

@@ -3911,5 +3911,6 @@
   "fly_docking_title_skylab": "Aggancio allo Skylab",
   "fly_docking_beat_establish_skylab": "In avvicinamento allo Skylab",
   "fly_docking_beat_latch_fail": "Aggancio morbido · i chiavistelli non si chiudono: sganciati, poi un tentativo dopo l'altro per tutta la notte",
-  "fly_docking_beat_flyaround_skylab": "Giro d'ispezione: lo scudo strappato, un'ala persa, l'altra bloccata"
+  "fly_docking_beat_flyaround_skylab": "Giro d'ispezione: lo scudo strappato, un'ala persa, l'altra bloccata",
+  "hud_shield_lost": "SCUDO PERSO"
 }

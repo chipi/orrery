@@ -77,6 +77,7 @@
   } from '$lib/physics/transfer/injection-burn';
   import { formatAscentClock } from '$lib/orbital/ascent-clock';
   import { buildPlanBeats } from '$lib/orbital/flight-plan-beats';
+  import { SHED_EVENTS } from '$lib/orbital/launch-shed-events';
   import { advanceMissionT, launchCoastWarp, toSceneT } from '$lib/orbital/launch-coast-warp';
   import * as m from '$lib/paraglide/messages';
   import Chip from '$lib/components/Chip.svelte';
@@ -264,7 +265,9 @@
   // The flight plan: liftoff, the ascent beats, then the parking orbit, injection burn and
   // spacecraft separation when the mission leaves orbit.
   // (One source with the markers on /fly's play bar: $lib/orbital/flight-plan-beats.)
-  const planBeats = $derived(buildPlanBeats(summary, injection, separationDelayS, landings));
+  const planBeats = $derived(
+    buildPlanBeats(summary, injection, separationDelayS, landings, SHED_EVENTS[profile.id]),
+  );
   /** The inset shows the first landing (Falcon Heavy's two side boosters are one entry). */
   const insetLanding = $derived(landings[0]);
   const insetCaption = $derived(
@@ -546,6 +549,7 @@
       payloadSepT,
       sceneTime: (x: number) => toSceneT(coastWarp, x),
       payloadInBay: profile.payloadInBay === true,
+      fairingJettisonS: profile.fairingJettisonS,
       kickStage: injection?.kickStage === true,
       injectionBurnEndT: injection ? injectionBurnEnd : undefined,
       groundSite: (() => {

@@ -17,6 +17,7 @@ const HUD_LABEL: Record<string, () => string> = {
   ASCENT: m.hud_ascent,
   'PARKING ORBIT': m.hud_parking_orbit,
   'STAGE SEP': m.hud_stage_sep,
+  'SHIELD LOST': m.hud_shield_lost,
   'BOOSTER LANDING': m.hud_booster_landing,
   'TOWER CATCH': m.hud_tower_catch,
   'CENTRE CORE LOST': m.hud_core_lost,

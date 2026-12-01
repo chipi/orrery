@@ -4,6 +4,13 @@
   "demoted": [],
   "mission_refs": [
     {
+      "launch_id": "1973-05-14-saturn-v-skylab-i-ows",
+      "orrery_mission_ref": "skylab-1",
+      "reason": "Skylab 1: the Orbital Workshop's own launch, SA-513 (the source names it 'Skylab I OWS')",
+      "added_by": "operator decision 2026-12-01 (Skylab 1 mission)",
+      "added_at": "2026-12-01T00:00:00Z"
+    },
+    {
       "launch_id": "2010-05-20-h-iia-202-k-sat",
       "orrery_mission_ref": "akatsuki",
       "reason": "H-IIA F17 carried Akatsuki (Planet-C) with IKAROS and K-SAT; the source names the launch after K-SAT",

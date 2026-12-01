@@ -20,6 +20,7 @@
     'tiangong',
     'mir',
     'skylab',
+    'salyut-7',
     'science',
     'programs',
     'live',
@@ -511,6 +512,31 @@
     stroke="rgba(150,180,255,0.85)"
     stroke-width="0.6"
   />
+{:else if glyph === 'salyut-7'}
+  <!-- Salyut 7: the stepped hull across, the narrow transfer compartment forward, the engines aft,
+       the top array above and a side array below -->
+  <ellipse cx="24" cy="46" rx="24" ry="6" fill="rgba(150,160,130,0.16)" />
+  <path
+    d="M5 21 L7 21 L7 18.5 L21 18.5 L25 21 L32 21 L33 22 L39 22 L39 26 L33 26 L32 27 L25 27 L21 29.5 L7 29.5 L7 27 L5 27 Z"
+    fill="rgba(155,161,139,0.35)"
+    stroke="rgba(200,206,180,0.9)"
+    stroke-width="0.9"
+  />
+  <rect
+    x="39"
+    y="22.5"
+    width="2.5"
+    height="3"
+    style:fill="color-mix(in srgb, var(--color-accent) 18%, transparent)"
+    style:stroke="var(--color-accent)"
+    stroke-width="0.8"
+  />
+  <g stroke="rgba(150,180,255,0.85)" stroke-width="0.6" fill="rgba(90,130,220,0.35)">
+    <rect x="10" y="3" width="8" height="13" />
+    <rect x="10" y="32" width="8" height="12" />
+  </g>
+  <line x1="14" y1="16" x2="14" y2="18.5" stroke="rgba(235,235,240,0.6)" stroke-width="0.6" />
+  <line x1="14" y1="29.5" x2="14" y2="32" stroke="rgba(235,235,240,0.6)" stroke-width="0.6" />
 {:else if glyph === 'science'}
   <!-- Atomic / orbital science glyph: nucleus + 3 multi-colored electron orbits + ∆v formula -->
   <ellipse

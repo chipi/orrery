@@ -31,11 +31,14 @@ import { ISS_DOCK_EVENTS, ISS_TRUSS_PHASES } from '../iss-assembly-phases';
 import { TIANGONG_DOCK_EVENTS } from '../tiangong-assembly-phases';
 import { MIR_DOCK_EVENTS } from '../mir-assembly-phases';
 import { SKYLAB_DOCK_EVENTS } from '../skylab-assembly-phases';
+import { SALYUT7_DOCK_EVENTS } from '../salyut7-assembly-phases';
 import {
   getIssModulesBase,
   getIssVisitorsBase,
   getMirModulesBase,
   getMirVisitorsBase,
+  getSalyut7ModulesBase,
+  getSalyut7VisitorsBase,
   getSkylabModulesBase,
   getSkylabVisitorsBase,
   getTiangongModulesBase,
@@ -106,6 +109,10 @@ export async function loadStationEpochs(kind: StationKind): Promise<Map<string, 
     const [mods, vis] = await Promise.all([getSkylabModulesBase(), getSkylabVisitorsBase()]);
     for (const m of [...mods, ...vis]) add(m.id, m.launch_date);
     for (const d of SKYLAB_DOCK_EVENTS) add(d.id, d.launch_date);
+  } else if (kind === 'salyut-7') {
+    const [mods, vis] = await Promise.all([getSalyut7ModulesBase(), getSalyut7VisitorsBase()]);
+    for (const m of [...mods, ...vis]) add(m.id, m.launch_date);
+    for (const d of SALYUT7_DOCK_EVENTS) add(d.id, d.launch_date);
   } else {
     const [mods, vis] = await Promise.all([getMirModulesBase(), getMirVisitorsBase()]);
     for (const m of [...mods, ...vis]) add(m.id, m.launch_date);

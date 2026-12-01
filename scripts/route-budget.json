@@ -15,6 +15,7 @@
     "/tiangong": 220,
     "/mir": 230,
     "/skylab": 230,
+    "/salyut-7": 230,
     "/missions": 75,
     "/plan": 50,
     "/fleet": 75,
@@ -45,6 +46,7 @@
       "/tiangong": 15,
       "/mir": 15,
       "/skylab": 15,
+      "/salyut-7": 15,
       "/missions": 15,
       "/fleet": 15,
       "layout /science": 15
@@ -64,6 +66,7 @@
       "/tiangong": 50,
       "/mir": 50,
       "/skylab": 44,
+      "/salyut-7": 45,
       "/fly": 185,
       "/fleet": 45,
       "/missions": 35,

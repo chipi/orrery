@@ -103,3 +103,4 @@
 | ADR-100 | ISS: one station model in metres, built up by date, shared by /iss, its AR replay, the line-up and the Demo-2 and TM-31 dockings; replaces the diagram model | Accepted | Nov 2026 |
 | ADR-101 | /fly direction: every mission its own film; a per-mission table (era look, real onboard cameras, signature moment, tone) steers the directors, shots only where their facts hold | Proposed | Nov 2026 |
 | ADR-102 | Skylab: the showcase model, tagged and merged by module, as the /skylab station page; its timeline is the launch and the three crews | Accepted | Dec 2026 |
+| ADR-103 | Salyut 7: one dated model in metres, two parts (the station and Kosmos 1686) and Soyuz T-14, as the /salyut-7 station page; its timeline is the launch, ten crews and Kosmos 1686 | Accepted | Dec 2026 |

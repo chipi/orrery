@@ -53,6 +53,10 @@ const statuses = {
     ...read<{ id: string; status?: string }[]>('skylab-modules.json'),
     ...read<{ id: string; status?: string }[]>('skylab-visitors.json'),
   ]),
+  'salyut-7-modules': byId([
+    ...read<{ id: string; status?: string }[]>('salyut-7-modules.json'),
+    ...read<{ id: string; status?: string }[]>('salyut-7-visitors.json'),
+  ]),
   'moon-sites': moonSites,
   'mars-sites': marsSites,
   'site:moon': moonSites,

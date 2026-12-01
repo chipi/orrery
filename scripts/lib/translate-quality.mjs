@@ -476,7 +476,17 @@ export function untranslatedEnglish(src, out) {
       ...(src.match(/\b[A-Z][a-z]+(?:-[A-Z][a-z]+)+\b/g) || []),
     ].flatMap((n) => n.split(/[\s-]+/)),
   );
-  const upperNames = new Set([...gazetteer()].map((n) => n.toUpperCase()));
+  // A nav label writes a numbered name in capitals ("SALYUT 7"): the word of a known numbered
+  // name ("Salyut 7") is a name there too, as "SKYLAB" is through the gazetteer.
+  const upperNames = new Set([
+    ...[...gazetteer()].map((n) => n.toUpperCase()),
+    ...[...knownDigitNames()].flatMap((n) =>
+      n
+        .split(/[\s-]+/)
+        .filter((w) => /^[A-Za-z]+$/.test(w))
+        .map((w) => w.toUpperCase()),
+    ),
+  ]);
   const srcWords = new Set(src.match(/[A-Za-z][A-Za-z'’]*/g) || []);
   const ordinary = ordinaryEnglish();
   return [...new Set(out.match(/[A-Za-z][A-Za-z'’]*(?![A-Za-z'’]*\d)/g) || [])].filter(

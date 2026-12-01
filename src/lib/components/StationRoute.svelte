@@ -1017,7 +1017,7 @@
     // matrix update so the test can call this before the first render.
     window[
       `__${config.id}PickAt` as
-        '__issPickAt' | '__tiangongPickAt' | '__mirPickAt' | '__skylabPickAt'
+        '__issPickAt' | '__tiangongPickAt' | '__mirPickAt' | '__skylabPickAt' | '__salyut-7PickAt'
     ] = (moduleId?: string) => {
       camera.updateMatrixWorld(true);
       const tryMesh = (id: string) => {
@@ -1786,7 +1786,8 @@
   :global(.iss-root),
   :global(.tiangong-root),
   :global(.mir-root),
-  :global(.skylab-root) {
+  :global(.skylab-root),
+  :global(.salyut-7-root) {
     position: absolute;
     inset: var(--nav-height) 0 0 0;
     overflow: hidden;

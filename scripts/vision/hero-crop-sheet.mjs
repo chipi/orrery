@@ -37,6 +37,7 @@ const SURFACES = {
   'tiangong-modules': 'tiangong-modules',
   'mir-modules': 'mir-modules',
   'skylab-modules': 'skylab-modules',
+  'salyut-7-modules': 'salyut-7-modules',
   stars: 'stars',
   'black-holes': 'black-holes',
 };

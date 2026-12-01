@@ -63,17 +63,17 @@ The production app ships a set of user-facing routes (the core experience below;
 
 | Corpus | Count |
 | --- | --- |
-| User-facing routes (top-level) | **29** |
+| User-facing routes (top-level) | **30** |
 | Missions | **166** |
 | Fleet entries | **320** |
 | Science sections | **178** |
 | Programs | **42** |
 | Descent profiles | **95** |
 | Launch profiles | **42** |
-| AJV schemas | **93** |
+| AJV schemas | **96** |
 | Essays | **13** |
 
-_Top-level routes: catalog · colophon · credits · earth · essays · explore · fleet · fly · gallery · iss · lab · learn · library · live · mars · mir · missions · moon · patches · plan · posters · privacy · programs · science · skylab · sourcing · tiangong · venus · worlds_
+_Top-level routes: catalog · colophon · credits · earth · essays · explore · fleet · fly · gallery · iss · lab · learn · library · live · mars · mir · missions · moon · patches · plan · posters · privacy · programs · salyut-7 · science · skylab · sourcing · tiangong · venus · worlds_
 
 <!-- GENERATED:corpus-counts:end -->
 
@@ -92,6 +92,7 @@ _Top-level routes: catalog · colophon · credits · earth · essays · explore 
 | `/tiangong` | Tiangong Explorer · Tianhe + Wentian + Mengtian module overlays | PRD-011 / RFC-014 / ADR-048 / ADR-049 / ADR-050 |
 | `/mir` | Mir Explorer · the complete 1996 station, seven modules, Soyuz TM, Progress M and Space Shuttle Atlantis docked | ADR-048 / ADR-049 / ADR-050 / ADR-099 |
 | `/skylab` | Skylab Explorer · the station after its 1973 repair, five modules, an Apollo CSM docked | ADR-048 / ADR-049 / ADR-050 / ADR-102 |
+| `/salyut-7` | Salyut 7 Explorer · the complex of October 1985, Salyut 7 and Kosmos 1686, Soyuz T-14 docked | ADR-048 / ADR-049 / ADR-050 / ADR-103 |
 | `/science` | Science Encyclopedia · sections × 15 tabs (cosmology tab added RFC-039/WS-5b) · KaTeX · SVG diagrams · ?-chip deep-links · Cmd-K search (counts: generated block above) | PRD-008 / RFC-011 / ADR-034 / ADR-035 / ADR-036 |
 | `/fleet` | Spaceflight Fleet · entries × categories with bidirectional cross-refs (counts: generated block above); a GRID / LINE-UP view radiogroup on the FILTERS row (`?view=lineup&kind=launchers\|spacecraft`, the true-scale `FleetLineup`, FILTERS disabled while it is on; old `category=launcher&view=lineup` links still open it); the panel's one MISSIONS tab and the OVERVIEW count read `fleetMissionRows` (`src/lib/fleet-missions.ts`: flights ∪ linked missions, a link only where the mission exists, crew as names; no portraits or patches, ADR-053 amendment), the same list on `/fleet/<id>` (UXD-035) | PRD-012 / RFC-016 / ADR-052 / ADR-053 / ADR-054 |
 | `/lab` | Physics Lab · prerendered SPA over the pure kernel: goal picker (25 goals) + three views over ONE shared card-state owner — **Notebook** (default), **Canvas** (free-form wiring), **Ask** (LLM ask-box, allowlist-gated sign-in). `/lab/callback` is the OAuth redirect target. See §components "Physics Lab (v0.9)" | PRD-033 / RFC-037 / UXS-015 / ADR-087 / ADR-090 |
@@ -192,6 +193,7 @@ Mission-specific Three.js builders, each composing primitives into a recognisabl
 - `src/lib/three/tiangong-station.ts` — the one Tiangong model (ADR-048 amendment, 2026-11-27): Tianhe, Wentian, Mengtian, Chinarm and the visiting ships in metres, drawn as of a date, each module merged (`merge-static.ts`); `buildTiangongPage` is the page and AR form (scaled 1/6.4, turned so the labs lie along ±y), `tiangongPageLayout` the blueprint, pickability per ADR-049.
 - `src/lib/three/mir-station.ts` — the one Mir model (ADR-099): the core, Kvant-1, Kvant-2, Kristall, Spektr, Priroda, the Docking Module and the visiting ships in metres, each module on the port it had on the date (dated `MOVES`), each merged; `buildMirPage` is the page and AR form (the core 2.6 units), `mirPageLayout` the blueprint; shared pieces (`wingPair`, `addPort`, `dockAt`, `frozenVisitor`) in `station-kit.ts`, also used by `tiangong-station.ts`.
 - `src/lib/three/skylab-station.ts` — Skylab for /skylab and its AR replay (ADR-102): the /fleet showcase model (`showcase/early-stations.ts`) tagged by module, each with its own materials and merged, an Apollo CSM on the axial port; `buildSkylabPage` is the page form (Mir's page unit), `skylabPageLayout` the blueprint. `src/lib/skylab-assembly-phases.ts` — `SKYLAB_DOCK_EVENTS`, the three crews' launches.
+- `src/lib/three/salyut7-station.ts` — Salyut 7 for /salyut-7, its AR replay, the /fleet showcase and the /fly dockings (ADR-103): one model in metres drawn as of a date (the array extensions, Kosmos 1686 on the forward port from 2 Oct 1985), Soyuz T-14 on the aft port on the page; sizes from NASA RP-1357, section lengths estimated.
 - `src/lib/mir-assembly-phases.ts` — `MIR_DOCK_EVENTS` (first Soyuz TM, first Progress M, and STS-74, which brought the Docking Module the page's Shuttle sits on), shared by the /mir assembly walker and the AR replay.
 - `src/lib/tiangong-assembly-phases.ts` — `TIANGONG_DOCK_EVENTS` (3 first-of-kind cargo/crew dockings). Pure data (mirrors `iss-assembly-phases.ts`), shared by the /tiangong assembly walker + the AR replay (#408).
 - `src/lib/ar/ar-assembly.ts` — AR tabletop assembly replay (#408): resolves per-station launch epochs (`loadStationEpochs`) + auto-advances an `applyAssembly` sweep on the anchored proxy (`startArStationAssembly`), reusing the flat routes' primitives so both stay in lockstep.
@@ -399,7 +401,7 @@ Reach for these when (a) another session is using the same Chrome, (b) the openi
 
 ## §rendering
 
-How 3D works on every canvas route. The application has **ten distinct 3D scenes** (`/explore`, `/fly` heliocentric, `/fly` cislunar, `/earth`, `/moon`, `/mars`, `/iss`, `/tiangong`, `/mir`, `/skylab`) and **two 2D map scenes** (`/mars` equirectangular, `/moon` orthographic dual-disc). Each follows the same architectural pattern but with a different scale, coordinate frame, and asset budget.
+How 3D works on every canvas route. The application has **eleven distinct 3D scenes** (`/explore`, `/fly` heliocentric, `/fly` cislunar, `/earth`, `/moon`, `/mars`, `/iss`, `/tiangong`, `/mir`, `/skylab`, `/salyut-7`) and **two 2D map scenes** (`/mars` equirectangular, `/moon` orthographic dual-disc). Each follows the same architectural pattern but with a different scale, coordinate frame, and asset budget.
 
 ### Shared rendering primitives
 
@@ -555,6 +557,10 @@ Per-body steps:
 ### Scene 10 — `/skylab` (Skylab Explorer)
 
 - The station template again (ADR-048 / ADR-102): `src/lib/three/skylab-station.ts` `buildSkylabPage` draws the station as flown after the first crew's repair (the gold workshop wall, the parasol, the one wing, the telescope mount with its windmill) from the /fleet showcase model, each module with its own materials and merged, pickable per ADR-049, the list fallback per ADR-050. An Apollo CSM sits on the axial port; the timeline is the launch (14 May 1973) and the three crews' launches. 52 meshes, under the 200 draw-call page budget.
+
+### Scene 11 — `/salyut-7` (Salyut 7 Explorer)
+
+- The station template again (ADR-048 / ADR-103): `src/lib/three/salyut7-station.ts` `buildSalyut7Page` draws the complex of October 1985 from the one dated model the /fly dockings use: Salyut 7 with its three extended arrays, Kosmos 1686 on the forward port, Soyuz T-14 on the aft port; two parts, pickable per ADR-049, the list fallback per ADR-050. The timeline replays the launch, the ten Soyuz T crews (each row highlights the one Soyuz T drawn) and Kosmos 1686.
 
 ### 2D scenes (non-WebGL)
 

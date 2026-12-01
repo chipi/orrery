@@ -6,11 +6,11 @@ import { buildArSceneContent } from './ar-scene';
 
 describe('AR station models, loaded on demand', () => {
   it('tells the station types from the globes', () => {
-    expect(['iss', 'tiangong', 'mir', 'skylab'].every(isArStation)).toBe(true);
+    expect(['iss', 'tiangong', 'mir', 'skylab', 'salyut-7'].every(isArStation)).toBe(true);
     expect(['earth', 'moon', 'mars', 'explore'].some(isArStation)).toBe(false);
   });
 
-  for (const type of ['iss', 'tiangong', 'mir', 'skylab'] as const) {
+  for (const type of ['iss', 'tiangong', 'mir', 'skylab', 'salyut-7'] as const) {
     it(`${type}: the model loads and the tabletop scene fits it`, async () => {
       const station = await loadArStation(type);
       const ids = new Set<string>();

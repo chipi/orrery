@@ -695,6 +695,15 @@
    },
    "none": []
   },
+  "salyut-7-modules": {
+   "dir": "salyut-7-modules",
+   "slots": {
+    "kosmos-1686": "01",
+    "salyut-7": "01",
+    "soyuz-t": "01"
+   },
+   "none": []
+  },
   "sun": {
    "dir": "sun",
    "slots": {

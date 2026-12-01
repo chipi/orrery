@@ -7,22 +7,25 @@
  * Sourced (NASA RP-1357 Mir Hardware Heritage §2.8, §3.4, §1.12; Orbital Focus's Salyut 7
  * diary): the station about 16 m long and 4.15 m across at most; three steerable arrays, two at
  * the sides and one on top, 17 m across and 51 m² together; two ports; the aft port reached
- * through a small intermediate compartment, the two 300 kg engines beside it; the green blankets
- * faded grey by 1982 and the transfer compartment's a dull grey by 1985 (Lebedev; the T-13 crew).
- * Three EVA pairs added array extensions: 1 and 3 November 1983, 18 May 1984 (two of 9 m² from
- * Progress 21), 2 August 1985. Kosmos 1686, a TKS: 15 m long, 4.15 m across, arrays 16 m across,
- * its return capsule turned into an instrument package; on the forward port 2 Oct 1985 10:16 UTC.
+ * through a small intermediate compartment, the two engines of 300 kgf thrust beside it; the
+ * green blankets faded grey by 1982 and the transfer compartment's a dull grey by 1985 (Lebedev;
+ * the T-13 crew). Three EVA pairs added array extensions: two panels on the top array on 1 and 3
+ * November 1983 (brought by Kosmos 1443), two of 9 m² on 19 May 1984 (from Progress 21), the last
+ * pair on 2 August 1985 (the T-13 crew). Kosmos 1686, a TKS: 15 m long, 4.15 m across, arrays
+ * 16 m across, its return capsule turned into an instrument package; on the forward port 2 Oct
+ * 1985 10:16 UTC.
  * Soyuz T-14 on the aft port from 18 Sep 1985. Soyuz T: 6.98 m, arrays 10.6 m (the showcase).
  *
  * ESTIMATES: every section length, taken from Salyut 1's (RP-1357 §2.2.2: transfer compartment
  * 2 m by 3 m, small work compartment 2.9 m by 3.8 m, a 1.2 m cone) with the large compartment at
  * Salyut 6's 6 m and the aft end making up the 16 m; where the arrays stand along the hull and
- * each array's width (51 m² over three); which array each EVA pair extended (top, then +z, then
- * -z) and the size of the 1983 and 1985 extensions (drawn as Progress 21's); Kosmos 1686's sections,
- * on Zarya's proportions (its FGB hull), docked by its large end as Zarya docks to Zvezda; its
- * instrument package's shape (a return-capsule bell); the width of its arrays; every colour. Not
- * drawn: the conical instrument housing open to space on the underside, the antennas on the
- * array tips, the handrails and EVA foot restraints, Kosmos 1686's girder.
+ * each array's width (51 m² over three); which side array each of the 1984 and 1985 pairs
+ * extended (+z, then -z) and the size of the 1983 and 1985 extensions (drawn as Progress 21's);
+ * Kosmos 1686's sections, on Zarya's proportions (its FGB hull), docked by its large end as Zarya
+ * docks to Zvezda; its instrument package's shape (a return-capsule bell); the width of its
+ * arrays; every colour. Not drawn: the conical instrument housing open to space on the underside,
+ * the antennas on the array tips, the handrails and EVA foot restraints, Kosmos 1686's girder,
+ * Kosmos 1443 (docked in 1983).
  *
  * Frame: metres; the origin on the forward port's docking face, +x forward, +y up (the top
  * array), the side arrays along ±z. `userData.ports` holds each free port's face (local +x out
@@ -77,7 +80,7 @@ const ARRAY_X = X_LARGE - 1.4;
 /** The extension pairs, in the order the EVAs fitted them, and the array each went on. */
 const EXTENSIONS: [string, 'top' | '+z' | '-z'][] = [
   ['1983-11-03', 'top'],
-  ['1984-05-18', '+z'],
+  ['1984-05-19', '+z'],
   ['1985-08-02', '-z'],
 ];
 export const KOSMOS1686_AT = '1985-10-02';

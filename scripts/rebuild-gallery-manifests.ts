@@ -54,6 +54,11 @@ const SURFACES: Array<{ label: string; imageDir: string; manifest: string }> = [
   // Mir page: modules and visiting vehicles share the one image directory.
   { label: 'mir-galleries', imageDir: 'mir-modules', manifest: 'mir-galleries.json' },
   { label: 'skylab-galleries', imageDir: 'skylab-modules', manifest: 'skylab-galleries.json' },
+  {
+    label: 'salyut-7-galleries',
+    imageDir: 'salyut-7-modules',
+    manifest: 'salyut-7-galleries.json',
+  },
 ];
 
 // Display slots ship as WebP only (RFC-030 / ADR-080): NN.webp base,

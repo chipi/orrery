@@ -22255,5 +22255,48 @@
     1280,
     2048,
     3072
+  ],
+  "/images/salyut-7-modules/kosmos-1686/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2255
+  ],
+  "/images/salyut-7-modules/kosmos-1686/02": [
+    1280,
+    2048,
+    2778
+  ],
+  "/images/salyut-7-modules/salyut-7/01": [
+    320,
+    640,
+    1280,
+    1850
+  ],
+  "/images/salyut-7-modules/salyut-7/02": [
+    615
+  ],
+  "/images/salyut-7-modules/salyut-7/03": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/salyut-7-modules/soyuz-t/01": [
+    320,
+    640,
+    1280,
+    2023
+  ],
+  "/images/salyut-7-modules/soyuz-t/02": [
+    960,
+    1536,
+    2304
+  ],
+  "/images/salyut-7-modules/soyuz-t/03": [
+    896
+  ],
+  "/images/salyut-7-modules/soyuz-t/04": [
+    463
   ]
 }

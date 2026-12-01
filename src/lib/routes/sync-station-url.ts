@@ -32,7 +32,7 @@ export interface StationUrlUpdate {
 
 /**
  * Caller passes its route path so the helper can build the canonical
- * URL (`{base}/iss`, `{base}/tiangong`, `{base}/mir` or `{base}/skylab`). The equality short-circuit
+ * URL (`{base}/iss`, `{base}/tiangong`, `{base}/mir`, `{base}/skylab` or `{base}/salyut-7`). The equality short-circuit
  * avoids redundant goto() calls when the URL is already in sync.
  */
 export function syncStationUrl(routePath: `/${ModularStationId}`, partial: StationUrlUpdate): void {

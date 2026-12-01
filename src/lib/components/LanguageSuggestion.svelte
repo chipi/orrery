@@ -52,6 +52,7 @@
     '/tiangong',
     '/mir',
     '/skylab',
+    '/salyut-7',
     '/plan',
   ]);
 

@@ -67,6 +67,7 @@ const SURFACES = {
   'tiangong-modules': 'tiangong-modules',
   'mir-modules': 'mir-modules',
   'skylab-modules': 'skylab-modules',
+  'salyut-7-modules': 'salyut-7-modules',
 };
 
 const exists = (p) =>
@@ -92,6 +93,7 @@ const GALLERY_FILES = {
   'tiangong-modules': 'tiangong-galleries',
   'mir-modules': 'mir-galleries',
   'skylab-modules': 'skylab-galleries',
+  'salyut-7-modules': 'salyut-7-galleries',
 };
 
 function galleryKeys(surface) {

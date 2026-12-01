@@ -47,6 +47,7 @@ export const SURFACES: SurfaceSpec[] = [
   { key: 'tiangong-modules', dir: 'tiangong-modules', overrides: 'tiangong-modules' },
   { key: 'mir-modules', dir: 'mir-modules', overrides: 'mir-modules' },
   { key: 'skylab-modules', dir: 'skylab-modules', overrides: 'skylab-modules' },
+  { key: 'salyut-7-modules', dir: 'salyut-7-modules', overrides: 'salyut-7-modules' },
   { key: 'sun', dir: 'sun', overrides: null, flat: true },
   { key: 'stars', dir: 'stars', overrides: 'stars' },
 ];

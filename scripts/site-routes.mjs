@@ -41,6 +41,7 @@ const SEED_ROUTES = [
   '/tiangong',
   '/mir',
   '/skylab',
+  '/salyut-7',
   '/science',
   '/lab',
   '/live',

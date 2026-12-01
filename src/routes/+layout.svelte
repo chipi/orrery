@@ -117,6 +117,12 @@
       href: '/skylab',
       keywords: 'space station modules nasa apollo telescope 1973',
     },
+    {
+      id: 'salyut-7',
+      label: m.nav_salyut7(),
+      href: '/salyut-7',
+      keywords: 'space station soviet salyut soyuz kosmos 1686 rescue 1985',
+    },
     { id: 'science', label: m.nav_science(), href: '/science', keywords: 'encyclopedia physics' },
   ]);
 
@@ -148,6 +154,7 @@
     '/tiangong',
     '/mir',
     '/skylab',
+    '/salyut-7',
     '/fly',
     '/plan',
   ];

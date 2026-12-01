@@ -20,6 +20,7 @@ export const STAGED_CATEGORIES: ReadonlySet<string> = new Set([
   'tiangong-modules',
   'mir-modules',
   'skylab-modules',
+  'salyut-7-modules',
   'rockets',
   'satellites',
   'earth-objects',

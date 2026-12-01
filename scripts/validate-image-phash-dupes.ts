@@ -62,6 +62,7 @@ const CARD_SURFACES: ReadonlySet<string> = new Set([
   'tiangong-modules',
   'mir-modules',
   'skylab-modules',
+  'salyut-7-modules',
   'belts',
 ]);
 const surfaceOf = (urlPath: string): string => urlPath.split('/')[2] ?? '';

@@ -7,6 +7,7 @@ import type {
 } from '$types/tiangong-module';
 import type { MirModule, MirModuleBase, MirModuleOverlay } from '$types/mir-module';
 import type { SkylabModule, SkylabModuleBase, SkylabModuleOverlay } from '$types/skylab-module';
+import type { Salyut7Module, Salyut7ModuleBase } from '$types/salyut7-module';
 
 /**
  * All ISS pressurised modules + Canadarm2 (PRD-010 / ADR-017). Base rows
@@ -285,10 +286,12 @@ export function getMirVisitorsBase(fetchFn: FetchLike = fetch): Promise<MirModul
   return get<MirModuleBase[]>('mir-visitors.json', fetchFn);
 }
 
-/** Skylab's base records merged with a locale's overlays (en-US when the locale's is missing). */
-async function getSkylabRecords(
-  file: 'skylab-modules.json' | 'skylab-visitors.json',
-  surface: 'skylab-modules' | 'skylab-visitors',
+/** A station page's base records (Skylab's, Salyut 7's) merged with a locale's overlays (en-US
+ *  when the locale's is missing). */
+async function getStationRecords(
+  station: string,
+  file: string,
+  surface: string,
   locale: string,
 ): Promise<SkylabModule[]> {
   const list = await get<SkylabModuleBase[]>(file);
@@ -304,7 +307,7 @@ async function getSkylabRecords(
               () => null,
             ));
       if (!overlay) {
-        throw new Error(`Missing Skylab overlay for ${surface}/${baseRecord.id} (locale ${locale})`);
+        throw new Error(`Missing ${station} overlay for ${surface}/${baseRecord.id} (locale ${locale})`);
       }
       return { ...baseRecord, ...overlay };
     }),
@@ -313,12 +316,12 @@ async function getSkylabRecords(
 
 /** Skylab's modules, launched together on 14 May 1973 (the /skylab page). */
 export function getSkylabModules(locale = 'en-US'): Promise<SkylabModule[]> {
-  return getSkylabRecords('skylab-modules.json', 'skylab-modules', locale);
+  return getStationRecords('Skylab', 'skylab-modules.json', 'skylab-modules', locale);
 }
 
 /** The craft that docked at Skylab: the three crews' Apollo CSMs. */
 export function getSkylabVisitors(locale = 'en-US'): Promise<SkylabModule[]> {
-  return getSkylabRecords('skylab-visitors.json', 'skylab-visitors', locale);
+  return getStationRecords('Skylab', 'skylab-visitors.json', 'skylab-visitors', locale);
 }
 
 export function getSkylabModulesBase(fetchFn: FetchLike = fetch): Promise<SkylabModuleBase[]> {
@@ -326,4 +329,21 @@ export function getSkylabModulesBase(fetchFn: FetchLike = fetch): Promise<Skylab
 }
 export function getSkylabVisitorsBase(fetchFn: FetchLike = fetch): Promise<SkylabModuleBase[]> {
   return get<SkylabModuleBase[]>('skylab-visitors.json', fetchFn);
+}
+
+/** Salyut 7 and Kosmos 1686 (the /salyut-7 page), merged with a locale's overlays. */
+export function getSalyut7Modules(locale = 'en-US'): Promise<Salyut7Module[]> {
+  return getStationRecords('Salyut 7', 'salyut-7-modules.json', 'salyut-7-modules', locale);
+}
+
+/** The Soyuz T that every crew flew to Salyut 7 (Soyuz T-14 drawn). */
+export function getSalyut7Visitors(locale = 'en-US'): Promise<Salyut7Module[]> {
+  return getStationRecords('Salyut 7', 'salyut-7-visitors.json', 'salyut-7-visitors', locale);
+}
+
+export function getSalyut7ModulesBase(fetchFn: FetchLike = fetch): Promise<Salyut7ModuleBase[]> {
+  return get<Salyut7ModuleBase[]>('salyut-7-modules.json', fetchFn);
+}
+export function getSalyut7VisitorsBase(fetchFn: FetchLike = fetch): Promise<Salyut7ModuleBase[]> {
+  return get<Salyut7ModuleBase[]>('salyut-7-visitors.json', fetchFn);
 }

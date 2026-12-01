@@ -49,6 +49,12 @@
       desc: m.landing_card_skylab_desc(),
     },
     {
+      route: '/salyut-7',
+      name: m.nav_salyut7(),
+      title: m.landing_card_salyut7_title(),
+      desc: m.landing_card_salyut7_desc(),
+    },
+    {
       route: '/live',
       name: m.nav_live(),
       title: m.landing_card_live_title(),

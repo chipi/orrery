@@ -50,6 +50,7 @@ export type HeroSurface =
   | 'tiangong-modules'
   | 'mir-modules'
   | 'skylab-modules'
+  | 'salyut-7-modules'
   | 'stars'
   | 'black-holes';
 
@@ -67,6 +68,7 @@ const SURFACE_TO_DIR: Record<HeroSurface, string> = {
   'tiangong-modules': 'tiangong-modules',
   'mir-modules': 'mir-modules',
   'skylab-modules': 'skylab-modules',
+  'salyut-7-modules': 'salyut-7-modules',
   stars: 'stars',
   'black-holes': 'black-holes',
 };

@@ -2567,6 +2567,7 @@ async function buildWalkerFallbackEntries(existing: ProvenanceEntry[]): Promise<
     'tiangong-modules': 'CNSA',
     'mir-modules': 'NASA',
     'skylab-modules': 'NASA',
+    'salyut-7-modules': 'Soviet space programme',
     planets: 'NASA',
     'small-bodies': 'NASA',
     science: 'NASA',

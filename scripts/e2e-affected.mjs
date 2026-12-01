@@ -52,7 +52,7 @@ const STOP = new Set(
 const ALIASES = {
   'surface-scene': ['surface', 'moon', 'mars', 'earth', 'venus'],
   'surface-map': ['surface', 'moon', 'mars'],
-  station: ['iss', 'tiangong', 'mir', 'skylab', 'station'],
+  station: ['iss', 'tiangong', 'mir', 'skylab', 'salyut-7', 'station'],
   orbital: ['fly'],
   physics: ['fly', 'lab', 'plan'],
   universe: ['explore'],

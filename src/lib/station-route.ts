@@ -57,7 +57,7 @@ export interface StationAssemblyEvent {
 
 export interface StationRouteConfig {
   /**
-   * 'iss' | 'tiangong' | 'mir' | 'skylab'. Prefixes every data-testid / data-audio-stage, the
+   * 'iss' | 'tiangong' | 'mir' | 'skylab' | 'salyut-7'. Prefixes every data-testid / data-audio-stage, the
    * `window.__<id>PickAt` test hook, the `<id>-root` class, the URL path
    * (`/<id>`) and the AR scene type.
    */

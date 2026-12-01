@@ -61,6 +61,18 @@
       "justification": "Second Orrery rendering of the same Spectrum model, the whole vehicle; the same waiver as slot 01 (operator, 2026-11-27).",
       "reviewer": "chipi",
       "decided_at": "2026-11-27"
+    },
+    {
+      "scope": "/images/salyut-7-modules/salyut-7/01",
+      "justification": "Line drawing of Salyut 7 (cropped from NASA RP-1357's Salyut 7 and Cosmos 1686 drawing). Wikimedia Commons has no freely licensed photograph of Salyut 7 in orbit (searched 2026-12-01: drawings, stamps, models and debris only). The operator approved the drawing as hero on 2026-12-01.",
+      "reviewer": "chipi",
+      "decided_at": "2026-12-01"
+    },
+    {
+      "scope": "/images/salyut-7-modules/kosmos-1686/01",
+      "justification": "NASA RP-1357 line drawing of Kosmos 1686. Wikimedia Commons has no freely licensed photograph of Kosmos 1686 (searched 2026-12-01: NASA drawings only). The operator approved the drawing as hero on 2026-12-01.",
+      "reviewer": "chipi",
+      "decided_at": "2026-12-01"
     }
   ],
   "not_concept": [

@@ -75,6 +75,7 @@ const PLACE_HINT: Record<ArSceneType, () => string> = {
   tiangong: m.ar_hint_place_tiangong,
   mir: m.ar_hint_place_mir,
   skylab: m.ar_hint_place_skylab,
+  'salyut-7': m.ar_hint_place_salyut7,
 };
 
 /** Remove the AR overlay DOM + restore the page (idempotent). */

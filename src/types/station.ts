@@ -8,5 +8,5 @@ import type { TiangongModule } from './tiangong-module';
 
 export type StationModule = IssModule | TiangongModule;
 
-/** The stations with a module page (StationRoute): /iss, /tiangong, /mir. */
-export type ModularStationId = 'iss' | 'tiangong' | 'mir' | 'skylab';
+/** The stations with a module page (StationRoute): /iss, /tiangong, /mir, /skylab, /salyut-7. */
+export type ModularStationId = 'iss' | 'tiangong' | 'mir' | 'skylab' | 'salyut-7';

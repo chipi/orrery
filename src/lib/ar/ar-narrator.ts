@@ -13,7 +13,7 @@
 
 import type { ArSceneType } from './ar-scene';
 
-/** A scene without a Guide episode (Mir and Skylab have none yet) places silently. */
+/** A scene without a Guide episode (Mir, Skylab and Salyut 7 have none yet) places silently. */
 const GUIDE_EPISODE: Partial<Record<ArSceneType, string>> = {
   explore: 'guide-explore',
   earth: 'guide-earth',

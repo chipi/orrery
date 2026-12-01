@@ -181,6 +181,12 @@
       desc: m.landing_card_skylab_desc(),
     },
     {
+      route: '/salyut-7',
+      glyph: 'salyut-7',
+      title: m.landing_card_salyut7_title(),
+      desc: m.landing_card_salyut7_desc(),
+    },
+    {
       route: '/live',
       glyph: 'live',
       title: m.landing_card_live_title(),

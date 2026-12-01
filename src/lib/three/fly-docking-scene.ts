@@ -29,7 +29,7 @@ import { ISS_HARMONY_FORWARD_X_M, ZVEZDA_AFT_X } from './iss-geometry';
 import { TIANHE_LEN_M, type TianheModel } from './tiangong-station';
 import { dockAt } from './station-kit';
 import { MIR_CORE_LEN_M, MIR_KRISTALL_APAS_X_M, MIR_KVANT1_LEN_M } from './mir-station';
-import { SALYUT7_LEN_M } from './salyut7-station';
+import { KOSMOS1686_AT, KOSMOS1686_LEN_M, SALYUT7_AFT_X, SALYUT7_LEN_M } from './salyut7-station';
 
 /** The ISS's pressurised stack, Harmony's forward port to Zvezda's aft one (iss-station.ts). */
 const ISS_STACK_M = ISS_HARMONY_FORWARD_X_M - ZVEZDA_AFT_X;
@@ -87,6 +87,11 @@ export function portFacing(p: DockingProfile): { dir: 1 | -1; back: number; len:
     return { dir: 1, back, len: back + MIR_CORE_LEN_M / 2 + MIR_KVANT1_LEN_M };
   }
   if (p.target === 'iss') return { dir: 1, back: ISS_HARMONY_FORWARD_X_M, len: ISS_STACK_M };
+  // Soyuz T-15 from Mir to the aft port, Kosmos 1686 on the forward one from October 1985
+  if (p.port === 'salyut-aft') {
+    const k = p.stationDate >= KOSMOS1686_AT ? KOSMOS1686_LEN_M : 0;
+    return { dir: -1, back: -SALYUT7_AFT_X - SALYUT7_LEN_M / 2, len: SALYUT7_LEN_M + k };
+  }
   const len = WHOLE_LEN_M[p.target];
   return { dir: 1, back: len / 2, len };
 }
@@ -467,7 +472,7 @@ function rigWhole(
     ship.name = `neighbour-${n.port}`;
     station.add(ship);
   }
-  if (profile.target === 'iss') return ports![profile.port];
+  if (profile.target === 'iss' || profile.port === 'salyut-aft') return ports![profile.port];
   return station.userData.dockingPort;
 }
 

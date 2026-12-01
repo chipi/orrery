@@ -3914,6 +3914,7 @@
   "fly_docking_beat_flyaround_skylab": "Облет ради прегледа: штита нема, једно крило откинуто, друго заглављено",
   "fly_docking_title_salyut7": "Спајање са станицом Salyut 7",
   "fly_docking_beat_establish_salyut7": "Приближавање станици Salyut 7: мрачна, нема, полако се котрља",
+  "fly_docking_beat_establish_salyut7_from_mir": "Са станице Mir, 29 сати касније: приближавање станици Salyut 7 и модулу Kosmos 1686",
   "fly_docking_beat_rangefinder": "Одавде ручно · ласерски даљиномер показује {m} m",
   "fly_docking_beat_flyaround_salyut7": "Ручни облет мртве станице: ниједно светло, панели окренути на све стране",
   "fly_docking_beat_final_roll": "Завршни прилаз ручно · усклађено котрљање станице",

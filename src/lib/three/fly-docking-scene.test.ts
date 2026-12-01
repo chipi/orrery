@@ -10,6 +10,7 @@ import {
   type DockingProfileRaw,
 } from '$lib/fly/docking-profile';
 import { parseGet } from '$lib/fly/return-profile';
+import { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
 import {
   createFlyDocking,
   dockingBeatsFor,
@@ -19,6 +20,7 @@ import {
   dockingRolls,
   dockingSteps,
   dockingSunDir,
+  portFacing,
   uprightAsTarget,
   dockingYaw,
 } from './fly-docking-scene';
@@ -866,5 +868,55 @@ describe('Soyuz T-13 to the dead Salyut 7 (operator 2026-12-01)', () => {
     expect(turned(live).every((z) => z === 0)).toBe(true);
     expect(turned(station).every((z) => z !== 0)).toBe(true);
     expect(station.children.some((o) => o.userData.tracksSun)).toBe(false);
+  });
+});
+
+describe('Soyuz T-15 from Mir to Salyut 7, mid-coast (operator 2026-12-01)', () => {
+  const raw = json('static/data/docking-profiles/coast/soyuz-t-15.json') as DockingProfileRaw;
+  const p = expandDockingProfile(raw);
+  const step = (id: string) => dockingSteps(p).find((s) => s.id === id)!;
+  const station = buildSalyut7({ date: raw.stationDate });
+  const soyuz = CLASSIC['soyuz-t'].build() as THREE.Group;
+  const d = createFlyDocking(p, { station, chaser: soyuz });
+  const ring = () => {
+    d.scene.updateMatrixWorld(true);
+    return d.parts.chaser.getObjectByName('docking-port')!.getWorldPosition(new THREE.Vector3());
+  };
+  const port = () => d.parts.port.getWorldPosition(new THREE.Vector3());
+
+  it('validates; the docking is 16:57:52 UTC on 6 May 1986, 54 days into the coast', () => {
+    expect(isValidDockingProfile(raw)).toBe(true);
+    expect(p.captureS).toBeCloseTo(
+      (Date.parse('1986-05-06T16:57:52Z') - Date.parse(raw.launchZeroUtc)) / 1000,
+      0,
+    );
+    const coast = getEarthOrbitCoast('soyuz-t-15')!;
+    expect(p.captureS / 86400).toBeGreaterThan(54);
+    expect(p.captureS).toBeLessThan(coast.coastDurationS);
+    expect(dockingBeatsFor(p).map((b) => b.id)).toEqual([
+      'establish',
+      'stationkeep',
+      'final',
+      'capture',
+      'hardDock',
+    ]);
+  });
+
+  it('the aft port faces back, Kosmos 1686 on the forward one, the station not rolling', () => {
+    expect(portFacing(p).dir).toBe(-1);
+    expect(portFacing(p).len).toBeCloseTo(31, 6);
+    expect(station.getObjectByName('kosmos-1686')).toBeTruthy();
+    expect(dockingRolls(step('capture').t0, p)).toEqual({ target: 0, chaser: 0 });
+  });
+
+  it('comes in from behind along the aft axis; at contact the probe is in the aft drogue', () => {
+    d.update(step('hold:stationkeep').t0 + 1, 16 / 9);
+    expect(port().x - ring().x).toBeCloseTo(100, 0);
+    d.update(step('capture').t0, 16 / 9);
+    expect(ring().distanceTo(port())).toBeLessThan(0.02);
+    expect(port().x).toBeLessThan(0);
+    // the ring retracts into the aft port, as at Zvezda's
+    d.update(dockingEnd(p), 16 / 9);
+    expect(ring().x - port().x).toBeCloseTo(0.3, 2);
   });
 });

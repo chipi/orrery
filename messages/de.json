@@ -3914,6 +3914,7 @@
   "fly_docking_beat_flyaround_skylab": "Inspektionsflug: der Schild fehlt, ein Flügel abgerissen, der andere verklemmt",
   "fly_docking_title_salyut7": "Andocken an Salyut 7",
   "fly_docking_beat_establish_salyut7": "Annäherung an Salyut 7: dunkel, stumm, langsam rollend",
+  "fly_docking_beat_establish_salyut7_from_mir": "Von Mir, 29 Stunden später: Annäherung an Salyut 7 und Kosmos 1686",
   "fly_docking_beat_rangefinder": "Ab hier von Hand · ein Laser-Entfernungsmesser zeigt {m} m",
   "fly_docking_beat_flyaround_salyut7": "Von Hand um die tote Station herum: kein Licht, die Solarflächen in alle Richtungen gedreht",
   "fly_docking_beat_final_roll": "Endanflug von Hand · die Rollbewegung der Station angeglichen",

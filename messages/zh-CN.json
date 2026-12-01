@@ -3914,6 +3914,7 @@
   "fly_docking_beat_flyaround_skylab": "绕飞检查：防护罩脱落，一翼被扯掉，另一翼卡住",
   "fly_docking_title_salyut7": "与Salyut 7对接",
   "fly_docking_beat_establish_salyut7": "接近Salyut 7：漆黑、无声、缓慢滚转",
+  "fly_docking_beat_establish_salyut7_from_mir": "离开Mir 29小时后：接近Salyut 7和Kosmos 1686",
   "fly_docking_beat_rangefinder": "此后手动 · 激光测距仪读数 {m} 米",
   "fly_docking_beat_flyaround_salyut7": "手动绕飞失效的空间站：没有灯光，太阳能板指向四面八方",
   "fly_docking_beat_final_roll": "手动最终逼近 · 与空间站的滚转同步",

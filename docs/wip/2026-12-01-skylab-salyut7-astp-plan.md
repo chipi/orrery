@@ -86,12 +86,20 @@ standard (`2026-11-27-station-lod-standard.md` §4: Skylab is "Go (merge pass)")
      provenance, the AR replay, discovery, and tests.
    - The Skylab 2 docking: target `skylab`, Apollo probe and drogue, the eight failed attempts as
      one beat.
-3. **Salyut 7.**
+3. **Salyut 7.** DONE 2026-12-01.
    - A new model, `salyut7-station.ts`, from RP-1357, dated so it shows Kosmos 1686 and the
      visitors.
-   - `/salyut-7`, done like `/mir`.
-   - The Soyuz T-13 rescue docking: a manual approach to a tumbling, dark station.
-   - Soyuz T-15's second docking, from Mir.
+   - `/salyut-7`, done like `/mir` (`a651d958122`).
+   - The Soyuz T-13 rescue docking (`4da82cc0e21`): the station dead (`adrift`), rolling about
+     its long axis (`targetRollDegPerS`, 1 deg/s ESTIMATE), the crew taking over 200 m behind,
+     the fly-around to the forward port, the roll matched on the final approach.
+   - Soyuz T-15's second docking: the first docking flown mid-coast. The coast stops on the
+     docking's day (`coastDockDue`, `src/lib/fly/coast-dock.ts`), the docking scene plays,
+     the coast carries on; a scrub past the day skips it. Profile
+     `static/data/docking-profiles/coast/soyuz-t-15.json`: the aft port, 16:57:52 UTC on 6 May
+     1986 (Wikipedia; RP-1357 and Orbital Focus give the date and port). No source read says how
+     the approach was flown, so it is drawn straight in along the aft axis with one 100 m hold,
+     all marked as estimates.
 4. **Fleet, missions, programmes:** links to the new pages, as in Mir plan E.
 
 **Added by the operator, 2026-12-01:**

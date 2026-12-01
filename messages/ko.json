@@ -3914,6 +3914,7 @@
   "fly_docking_beat_flyaround_skylab": "점검 비행: 방패는 사라지고, 날개 하나는 뜯겨 나갔으며, 다른 하나는 걸려 있음",
   "fly_docking_title_salyut7": "Salyut 7 도킹",
   "fly_docking_beat_establish_salyut7": "Salyut 7에 접근: 어둡고, 조용하고, 천천히 회전",
+  "fly_docking_beat_establish_salyut7_from_mir": "Mir에서 29시간 뒤: Salyut 7과 Kosmos 1686에 접근",
   "fly_docking_beat_rangefinder": "여기서부터 수동 · 레이저 거리계 {m} m",
   "fly_docking_beat_flyaround_salyut7": "죽은 정거장을 수동으로 돌며 점검: 불빛 없음, 패널은 제각각",
   "fly_docking_beat_final_roll": "수동 최종 접근 · 정거장의 회전에 맞춤",

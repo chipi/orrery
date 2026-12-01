@@ -750,6 +750,35 @@
     dispatchPhase({ type: 'launchComplete' });
     isPlaying = true;
   }
+  // A second docking in the middle of the coast (Soyuz T-15 from Mir to Salyut 7): the playing
+  // coast stops on its day, the docking plays in its own scene, and the coast carries on.
+  let coastDockProfile = $state<DockingProfile | null>(null);
+  let coastDocking = $state(false);
+  $effect(() => {
+    const id = mission.id;
+    coastDockProfile = null;
+    void import('$lib/fly/docking-profile')
+      .then((k) => k.loadCoastDockingProfile(id, fetch, base))
+      .then((p) => {
+        if (mission.id === id) coastDockProfile = p;
+      })
+      .catch(dataLoadFailed);
+  });
+  $effect(() => {
+    void mission.id;
+    if (flyAct !== 'coast') coastDocking = false;
+  });
+  const coastDockAtDays = $derived(
+    earthCoast && coastDockProfile ? coastDockProfile.captureS / 86400 : null,
+  );
+  function startCoastDock() {
+    coastDocking = true;
+    isPlaying = false;
+  }
+  function endCoastDock() {
+    coastDocking = false;
+    isPlaying = true;
+  }
   function edlSystemLabel(p: DescentProfile): string {
     const kinds = new Set<EDLPhaseKind>(p.phases.map((x) => x.kind));
     if (kinds.has('touch_and_go_contact')) return m.edl_touch_and_go();
@@ -2812,6 +2841,12 @@
         launchT = t;
         isPlaying = false;
       };
+      // Earth-orbit coast seek, paused (a mid-coast docking plays when the clock is played across it)
+      window.__flyCoastDays = (days: number) => {
+        if (!Number.isFinite(days) || days < 0) return;
+        coastMetDays = days;
+        isPlaying = false;
+      };
       window.__flySetSimDay = (met: number) => {
         if (!Number.isFinite(met) || met < 0) return;
         simDay = mission.timeline.dep_day + met;
@@ -3441,6 +3476,9 @@
       get coastDurationDays() {
         return coastDurationDays;
       },
+      get coastDockAtDays() {
+        return coastDockAtDays;
+      },
       get descentDurationS() {
         return descentDurationS;
       },
@@ -3556,6 +3594,7 @@
       flyUpdaters,
       dispatchPhase,
       startDescent,
+      startCoastDock,
       FLYBY_OVERRIDES,
       FLYBY_PEAK_DAYS,
       SCALE_CISLUNAR,
@@ -3640,7 +3679,16 @@
   />
 {/if}
 
-{#if showCoast && earthCoast}
+{#if showCoast && coastDocking && coastDockProfile}
+  {#await import('$lib/components/DeployScene.svelte') then { default: DeployScene }}
+    <DeployScene
+      profile={coastDockProfile}
+      missionName={mission.name}
+      {hudHidden}
+      onComplete={endCoastDock}
+    />
+  {/await}
+{:else if showCoast && earthCoast}
   {#await loadCoastScene() then { default: CoastScene }}
     <CoastScene
       coast={earthCoast}
@@ -4734,7 +4782,7 @@
   <div
     class="scrubber"
     class:cinematic-hidden={inCinematicHeldBeat}
-    class:way-home-hidden={wayHome || deploying || wingedActive}
+    class:way-home-hidden={wayHome || deploying || coastDocking || wingedActive}
     class:launch-active={showLaunch || showCoast || showDescent}
     aria-label={m.fly_scrub_label()}
   >

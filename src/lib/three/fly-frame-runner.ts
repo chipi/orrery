@@ -104,6 +104,7 @@ import type { resolveQualitySync } from '$lib/quality/quality-tier';
 import type { attachFrameMonitor } from '$lib/quality/frame-monitor';
 import type { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
 import { l2PlayRateDaysPerS } from '$lib/orbital/l2-transfer';
+import { coastDockDue } from '$lib/fly/coast-dock';
 import type { FlyUpdaters } from '$lib/three/fly-updaters';
 import type { createFlySceneHost } from '$lib/three/fly-scene-host';
 
@@ -178,6 +179,8 @@ export interface FlyFrameBridge {
   readonly isDrag: boolean;
   readonly touchActive: boolean;
   readonly coastDurationDays: number;
+  /** The coast day of a docking flown mid-coast (Soyuz T-15 to Salyut 7), or null. */
+  readonly coastDockAtDays: number | null;
   readonly descentDurationS: number;
   readonly descentSepTimes: number[];
   readonly earthCoast: ReturnType<typeof getEarthOrbitCoast>;
@@ -266,6 +269,7 @@ export interface FlyFrameRefs extends Pick<
   flyUpdaters: FlyUpdaters | undefined;
   dispatchPhase: (event: FlightPhaseEvent) => void;
   startDescent: () => void;
+  startCoastDock: () => void;
   FLYBY_OVERRIDES: Record<string, { spriteScale: number; modelScale: number; toCameraR: number }>;
   FLYBY_PEAK_DAYS: number;
 }
@@ -377,6 +381,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     flyUpdaters,
     dispatchPhase,
     startDescent,
+    startCoastDock,
     FLYBY_OVERRIDES,
     FLYBY_PEAK_DAYS,
     SCALE_CISLUNAR,
@@ -1124,8 +1129,12 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       const daysPerS = bridge.earthCoast?.l2
         ? l2PlayRateDaysPerS(bridge.coastMetDays, bridge.coastDurationDays)
         : bridge.coastDurationDays / COAST_PLAY_S;
+      const prevDays = bridge.coastMetDays;
       bridge.coastMetDays = Math.min(bridge.coastDurationDays, bridge.coastMetDays + dt * daysPerS);
-      if (bridge.coastMetDays >= bridge.coastDurationDays && bridge.descentProfile) {
+      if (coastDockDue(prevDays, bridge.coastMetDays, bridge.coastDockAtDays)) {
+        bridge.coastMetDays = bridge.coastDockAtDays!;
+        startCoastDock();
+      } else if (bridge.coastMetDays >= bridge.coastDurationDays && bridge.descentProfile) {
         // Cross to re-entry only once the descent profile has finished its
         // async load — otherwise hold at the final coast frame (coastMetDays
         // is clamped, so this branch retries each frame) rather than blanking

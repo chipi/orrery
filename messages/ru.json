@@ -3914,6 +3914,7 @@
   "fly_docking_beat_flyaround_skylab": "Облёт для осмотра: экрана нет, одна панель сорвана, другая заклинена",
   "fly_docking_title_salyut7": "Стыковка с «Салютом-7»",
   "fly_docking_beat_establish_salyut7": "Сближение с «Салютом-7»: тёмная, молчащая, медленно вращается",
+  "fly_docking_beat_establish_salyut7_from_mir": "С «Мира», спустя 29 часов: сближение с «Салютом-7» и «Космосом-1686»",
   "fly_docking_beat_rangefinder": "Дальше вручную · лазерный дальномер показывает {m} м",
   "fly_docking_beat_flyaround_salyut7": "Облёт мёртвой станции вручную: ни огонька, панели развёрнуты как попало",
   "fly_docking_beat_final_roll": "Причаливание вручную · вращение станции уравнено",

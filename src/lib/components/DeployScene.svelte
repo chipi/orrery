@@ -87,7 +87,11 @@
     tiangong: m.fly_docking_beat_establish_tiangong,
     soyuz: m.fly_docking_beat_establish_soyuz,
     skylab: m.fly_docking_beat_establish_skylab,
-    'salyut-7': m.fly_docking_beat_establish_salyut7,
+    // dead and rolling for Soyuz T-13; alive, with Kosmos 1686, when Soyuz T-15 came from Mir
+    'salyut-7': () =>
+      isDockingProfile(profile) && profile.targetRollDegPerS
+        ? m.fly_docking_beat_establish_salyut7()
+        : m.fly_docking_beat_establish_salyut7_from_mir(),
   };
   const dockLabel: Record<DockingBeat, () => string> = {
     establish: () =>

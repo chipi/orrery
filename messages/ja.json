@@ -3914,6 +3914,7 @@
   "fly_docking_beat_flyaround_skylab": "周回点検：シールドは失われ、片翼は脱落、もう片翼は動かない",
   "fly_docking_title_salyut7": "Salyut 7へのドッキング",
   "fly_docking_beat_establish_salyut7": "Salyut 7に接近：暗く、沈黙し、ゆっくり回転",
+  "fly_docking_beat_establish_salyut7_from_mir": "Mirから29時間：Salyut 7とKosmos 1686に接近",
   "fly_docking_beat_rangefinder": "ここから手動 · レーザー測距儀の表示は{m} m",
   "fly_docking_beat_flyaround_salyut7": "死んだステーションを手動で周回：灯りはなく、パネルはばらばらの方向",
   "fly_docking_beat_final_roll": "手動で最終接近 · ステーションの回転に合わせる",

@@ -3914,6 +3914,7 @@
   "fly_docking_beat_flyaround_skylab": "Tour d'inspection : le bouclier arraché, une aile perdue, l'autre coincée",
   "fly_docking_title_salyut7": "Amarrage à Salyut 7",
   "fly_docking_beat_establish_salyut7": "Approche de Salyut 7 : sombre, muette, en lente rotation",
+  "fly_docking_beat_establish_salyut7_from_mir": "Depuis Mir, 29 heures plus tard : approche de Salyut 7 et de Kosmos 1686",
   "fly_docking_beat_rangefinder": "En pilotage manuel désormais · un télémètre laser indique {m} m",
   "fly_docking_beat_flyaround_salyut7": "Tour de la station morte en pilotage manuel : aucune lumière, les panneaux orientés en tous sens",
   "fly_docking_beat_final_roll": "Approche finale en manuel · en suivant la rotation de la station",

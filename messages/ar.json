@@ -3914,6 +3914,7 @@
   "fly_docking_beat_flyaround_skylab": "تحليق تفقدي حول المحطة: الدرع مفقود، وجناح ممزق، والآخر عالق",
   "fly_docking_title_salyut7": "الالتحام بمحطة Salyut 7",
   "fly_docking_beat_establish_salyut7": "الاقتراب من محطة Salyut 7: مظلمة، صامتة، تدور ببطء",
+  "fly_docking_beat_establish_salyut7_from_mir": "من محطة Mir بعد 29 ساعة: الاقتراب من Salyut 7 وKosmos 1686",
   "fly_docking_beat_rangefinder": "يدويًا من هنا · مقياس المسافة الليزري يقرأ {m} م",
   "fly_docking_beat_flyaround_salyut7": "الدوران يدويًا حول المحطة الميتة: لا أضواء، والألواح متجهة في كل اتجاه",
   "fly_docking_beat_final_roll": "الاقتراب النهائي يدويًا · مجاراة دوران المحطة",

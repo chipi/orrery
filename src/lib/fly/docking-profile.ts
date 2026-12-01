@@ -248,3 +248,32 @@ export async function loadDockingProfile(
     return null;
   }
 }
+
+/**
+ * A second docking flown in the middle of the Earth-orbit coast (Soyuz T-15 from Mir to Salyut 7,
+ * 54 days in): one profile per mission under docking-profiles/coast/, its captureMet on the
+ * mission's clock, which is the coast's (the coast runs from the launch to the landing).
+ */
+const COAST_FILES = import.meta.glob('/static/data/docking-profiles/coast/*.json', {
+  query: '?url&no-inline',
+  import: 'default',
+});
+export const COAST_DOCKING_MISSION_IDS: ReadonlySet<string> = new Set(
+  Object.keys(COAST_FILES).map((p) => p.slice(p.lastIndexOf('/') + 1, -'.json'.length)),
+);
+
+export async function loadCoastDockingProfile(
+  missionId: string | undefined | null,
+  fetchFn: typeof fetch = fetch,
+  baseUrl = '',
+): Promise<DockingProfile | null> {
+  if (missionId == null || !COAST_DOCKING_MISSION_IDS.has(missionId)) return null;
+  try {
+    const res = await fetchFn(`${baseUrl}/data/docking-profiles/coast/${missionId}.json`);
+    if (!res.ok) return null;
+    const data: unknown = await res.json();
+    return isValidDockingProfile(data) ? expandDockingProfile(data) : null;
+  } catch {
+    return null;
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "missionId": "soyuz-t-15",
+  "flight": "Soyuz T-15",
+  "chaser": "soyuz-t",
+  "target": "salyut-7",
+  "port": "salyut-aft",
+  "stationDate": "1986-05-06",
+  "mechanism": "ssvp",
+  "launchZeroUtc": "1986-03-13T12:33:08.879Z",
+  "altitudeKm": 339,
+  "holds": [
+    {
+      "id": "stationkeep",
+      "rangeM": 100,
+      "from": "axis",
+      "hold": true,
+      "minBeforeCapture": 10,
+      "holdUntilMinBeforeCapture": 6
+    }
+  ],
+  "captureMet": "1300:24:43.1",
+  "neighbours": [],
+  "source_tier": "flagship",
+  "estimatedFields": [
+    "how the approach was flown: no source read says whether Igla or the crew brought the craft in; it is drawn straight in along the aft axis, with no hand-flown fly-around",
+    "the hold 100 m out on the aft axis, from 10 to 6 min before the docking, and the 0.3 m gap at capture: no source gives ranges or times",
+    "the docking time is to the second (16:57:52 UTC) but is not split into contact and capture; it is drawn as the contact, the latching after it (8 min) is an estimate",
+    "the path from behind and below to the hold, the closing speed and every camera move",
+    "Salyut 7's and Kosmos 1686's section sizes, the docking units' shapes and the arrays' size",
+    "the altitude: 335 x 343 km after the docking (Orbital Focus), drawn at 339 km",
+    "sun"
+  ],
+  "provenance": [
+    {
+      "l": "NASA, Mir Hardware Heritage (RP-1357): Kizim and Solovyov undock from Mir on 5 May and dock with the rear port of the Salyut 7-Cosmos 1686 complex on 6 May; they leave on 25 June and fly back to Mir",
+      "u": "https://ntrs.nasa.gov/citations/19950016829"
+    },
+    {
+      "l": "Wikipedia, Soyuz T-15: Mir lowered by 13 km on 4 May; undocked from Mir on 5 May at 12:12:09 UTC, the stations 2,500 km apart; after a crossing of 29 hours, docked with Salyut 7 on 6 May at 16:57:52 UTC, at the aft port",
+      "u": "https://en.wikipedia.org/wiki/Soyuz_T-15"
+    },
+    {
+      "l": "Orbital Focus, Mir diary 1986: Soyuz T-15 undocks from Mir on 5 May (310 x 345 km) and docks at the aft port of Salyut 7 on 6 May (335 x 343 km)",
+      "u": "https://orbitalfocus.uk/Diaries/StationsMir/1986.php"
+    }
+  ],
+  "sun": {
+    "elevDeg": -7.9,
+    "bearingDeg": 232.8,
+    "note": "Position ESTIMATE, not sourced: a pass over the USSR's ground stations taken, 50N 50E, as for the other Soyuz T dockings. The Sun computed for 16:57:52 UTC on 6 May 1986: 7.9 deg below the ground's horizon in the north-west, above the Earth's limb (18.2 deg dip at 339 km), so the station sunlit, the ground below in night."
+  }
+}

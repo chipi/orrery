@@ -118,6 +118,7 @@ export const SHOWCASE_FAMILY: Readonly<Record<string, string>> = {
   'psyche-spacecraft': 'small-body',
   roman: 'observatories',
   rosetta: 'probes',
+  'salyut-7': 'early-stations',
   schiaparelli: 'mars-landers',
   shenzhou: 'station-freighters',
   skylab: 'early-stations',

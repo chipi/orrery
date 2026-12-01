@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { ShowcaseModel, ShowcaseRef } from './types';
+import { buildSalyut7, SALYUT7_LEN_M } from '../salyut7-station';
 import { add, box, crinkle, foilSheet, lathe, mat, strut, type Mat } from './kit';
 
 const TAU = Math.PI * 2;
@@ -493,6 +494,26 @@ const WIKI = (title: string, what: string): ShowcaseRef => ({
 });
 
 export const SHOWCASE: Record<string, ShowcaseModel> = {
+  'salyut-7': {
+    // the lone station after the last array extensions (2 Aug 1985), forward port up
+    build: () => {
+      const st = buildSalyut7({ date: '1985-08-02' });
+      st.rotation.z = Math.PI / 2;
+      st.updateMatrixWorld(true);
+      st.position.y = -new THREE.Box3().setFromObject(st).min.y;
+      const g = new THREE.Group();
+      g.add(st);
+      return g;
+    },
+    heightM: SALYUT7_LEN_M,
+    diameterM: 4.15,
+    refs: [
+      {
+        l: 'NASA RP-1357 Mir Hardware Heritage §2.8 — Salyut 7 about 16 m long, 4.15 m across, three arrays 17 m across (51 m²), two ports; §2.7.2 the aft port through a small intermediate compartment; §2.2.2 Salyut 1 section sizes',
+        u: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mhh/mirhh-part2.pdf',
+      },
+    ],
+  },
   skylab: {
     build: buildSkylab,
     heightM: SKY_H,

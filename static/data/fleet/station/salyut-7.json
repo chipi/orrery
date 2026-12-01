@@ -29,5 +29,9 @@
   ],
   "linked_missions": [
     "soyuz-t-15"
-  ]
+  ],
+  "specs": {
+    "length_m": 16,
+    "diameter_m": 4.15
+  }
 }

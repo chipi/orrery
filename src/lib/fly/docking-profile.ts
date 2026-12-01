@@ -42,6 +42,8 @@ export const TARGET_PORTS = {
   mir: ['mir-forward', 'kristall-apas'],
   // Apollo–Soyuz: the target is Soyuz 19 itself, its APAS-75 on the orbital module's nose
   soyuz: ['soyuz-apas'],
+  // Skylab 2: the CSM's probe into the docking adapter's axial drogue
+  skylab: ['skylab-axial'],
 } as const;
 export type DockingTarget = keyof typeof TARGET_PORTS;
 
@@ -76,7 +78,7 @@ export interface DockingProfileRaw {
   stationDate: string;
   /** The docking mechanism: the soft-capture ring (IDSS), China's APAS-derived one (CDM), the
    *  Soviet probe and drogue (SSVP), or the androgynous APAS-89 (the Shuttle's ODS to Mir). */
-  mechanism: 'idss' | 'cdm' | 'ssvp' | 'apas';
+  mechanism: 'idss' | 'cdm' | 'ssvp' | 'apas' | 'probe-drogue';
   /** The port faces the Earth and the craft comes straight up from below, along the R-bar (the
    *  Shuttle to Mir's Kristall): the holds' `axis` then points down. */
   rBar?: boolean;
@@ -89,6 +91,9 @@ export interface DockingProfileRaw {
   captureMet: string;
   /** The hooks or latches closed (hard capture), when a source times it apart from contact. */
   hardDockMet?: string;
+  /** The capture latches would not close after the soft dock (Skylab 2): the hours between it and
+   *  the hard dock are one beat, the HUD saying why. */
+  latchFailure?: boolean;
   /** The Sun at the docking (W8-S21): its elevation above the station's local horizontal (the
    *  same as at the ground point beneath it, so it also says whether the Earth below is in day,
    *  dusk or night) and its bearing from the direction of flight, clockwise (90 = right, 180 =
@@ -124,7 +129,9 @@ export function isValidDockingProfile(d: unknown): d is DockingProfileRaw {
     if (typeof p[k] !== 'string' || !p[k]) return false;
   const ports = TARGET_PORTS[p.target as DockingTarget] as readonly string[] | undefined;
   if (!ports || !ports.includes(p.port as string)) return false;
-  if (!['idss', 'cdm', 'ssvp', 'apas'].includes(p.mechanism as string)) return false;
+  if (!['idss', 'cdm', 'ssvp', 'apas', 'probe-drogue'].includes(p.mechanism as string))
+    return false;
+  if (p.latchFailure !== undefined && typeof p.latchFailure !== 'boolean') return false;
   if (p.rBar !== undefined && typeof p.rBar !== 'boolean') return false;
   for (const k of ['launchZeroUtc', 'stationDate'])
     if (typeof p[k] !== 'string' || Number.isNaN(Date.parse(p[k] as string))) return false;

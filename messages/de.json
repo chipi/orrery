@@ -3907,5 +3907,9 @@
   "fly_docking_beat_establish_mir": "Annäherung an Mir",
   "fly_docking_beat_establish_tiangong": "Annäherung an Tiangong",
   "fly_docking_beat_establish_soyuz": "Annäherung an Soyuz 19",
-  "fly_docking_beat_flyaround_soyuz": "Über Soyuz hinweg auf die Andockachse geflogen"
+  "fly_docking_beat_flyaround_soyuz": "Über Soyuz hinweg auf die Andockachse geflogen",
+  "fly_docking_title_skylab": "Andocken an Skylab",
+  "fly_docking_beat_establish_skylab": "Annäherung an Skylab",
+  "fly_docking_beat_latch_fail": "Weiche Kopplung · die Verriegelungen schließen nicht: abgekoppelt, dann Versuch um Versuch die Nacht hindurch",
+  "fly_docking_beat_flyaround_skylab": "Inspektionsflug: der Schild fehlt, ein Flügel abgerissen, der andere verklemmt"
 }

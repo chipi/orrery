@@ -3907,5 +3907,9 @@
   "fly_docking_beat_establish_mir": "Closing on Mir",
   "fly_docking_beat_establish_tiangong": "Closing on Tiangong",
   "fly_docking_beat_establish_soyuz": "Closing on Soyuz 19",
-  "fly_docking_beat_flyaround_soyuz": "Flown over the top of Soyuz onto its docking axis"
+  "fly_docking_beat_flyaround_soyuz": "Flown over the top of Soyuz onto its docking axis",
+  "fly_docking_title_skylab": "Docking with Skylab",
+  "fly_docking_beat_establish_skylab": "Closing on Skylab",
+  "fly_docking_beat_latch_fail": "Soft dock · the latches will not close: undocked, then attempt after attempt through the night",
+  "fly_docking_beat_flyaround_skylab": "Fly-around inspection: the shield gone, one wing torn away, the other jammed"
 }

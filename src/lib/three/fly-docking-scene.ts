@@ -48,21 +48,29 @@ export function dockingSunDir(sun: { elevDeg: number; bearingDeg: number }): THR
 /** The stations drawn whole, in metres: their length, the port's face to the far end. */
 /** Soyuz 19 drawn on the 7K-OK outline (capsules-classic.ts), nose to engine. */
 const SOYUZ_LEN_M = 7.95;
-const WHOLE_LEN_M = { tiangong: TIANHE_LEN_M, mir: MIR_CORE_LEN_M, soyuz: SOYUZ_LEN_M } as const;
+/** Skylab without a CSM, nose to the workshop's aft skirt (early-stations.ts SKY_H). */
+const SKYLAB_LEN_M = 25.1;
+const WHOLE_LEN_M = {
+  tiangong: TIANHE_LEN_M,
+  mir: MIR_CORE_LEN_M,
+  soyuz: SOYUZ_LEN_M,
+  skylab: SKYLAB_LEN_M,
+} as const;
 
 /**
- * A showcase Soyuz (standing nose up, its port on top) as a docking target, laid like the stations:
- * along +x, the port's face on the origin, the body behind it, `userData.dockingPort` kept.
+ * A showcase craft standing port up (Soyuz 19, Skylab) as a docking target, laid like the
+ * stations: along +x, the port's face on the origin, the body behind it, `userData.dockingPort`
+ * kept.
  */
-export function soyuzAsTarget(soyuz: THREE.Group): THREE.Group {
-  const port = soyuz.userData.dockingPort as THREE.Object3D;
-  soyuz.updateMatrixWorld(true);
+export function uprightAsTarget(craft: THREE.Group): THREE.Group {
+  const port = craft.userData.dockingPort as THREE.Object3D;
+  craft.updateMatrixWorld(true);
   const faceY = port.getWorldPosition(new THREE.Vector3()).y;
   // nose up (+y) turned to +x
-  soyuz.rotation.z = -Math.PI / 2;
-  soyuz.position.x = -faceY;
+  craft.rotation.z = -Math.PI / 2;
+  craft.position.x = -faceY;
   const g = new THREE.Group();
-  g.add(soyuz);
+  g.add(craft);
   g.userData.dockingPort = port;
   return g;
 }
@@ -155,9 +163,25 @@ export function dockingSteps(p: DockingProfile): DockingStep[] {
   const firm = p.hardDockS != null;
   push({ id: 'final', phase: 'final', beat: 'final' }, 8);
   push({ id: 'capture', phase: 'capture', beat: 'capture', sourced: firm }, 2);
-  push({ id: 'retract', phase: 'retract', sourced: firm }, 6);
-  // the IDSS closes hooks; China's mechanism latches (twelve of them)
-  push({ id: 'docked', phase: 'docked', beat: p.mechanism === 'cdm' ? 'latches' : 'hardDock' }, 4);
+  // Skylab 2: soft-docked, then a night of latches that would not close; its own longer beat
+  push(
+    {
+      id: 'retract',
+      phase: 'retract',
+      beat: p.latchFailure ? 'latchFail' : undefined,
+      sourced: firm,
+    },
+    p.latchFailure ? 10 : 6,
+  );
+  // the IDSS closes hooks; China's mechanism and Apollo's docking ring latch
+  push(
+    {
+      id: 'docked',
+      phase: 'docked',
+      beat: p.mechanism === 'cdm' || p.mechanism === 'probe-drogue' ? 'latches' : 'hardDock',
+    },
+    4,
+  );
   stepCache.set(p, steps);
   return steps;
 }

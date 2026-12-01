@@ -3907,5 +3907,9 @@
   "fly_docking_beat_establish_mir": "الاقتراب من محطة Mir",
   "fly_docking_beat_establish_tiangong": "الاقتراب من محطة Tiangong",
   "fly_docking_beat_establish_soyuz": "الاقتراب من Soyuz 19",
-  "fly_docking_beat_flyaround_soyuz": "التحليق فوق Soyuz إلى محور الالتحام"
+  "fly_docking_beat_flyaround_soyuz": "التحليق فوق Soyuz إلى محور الالتحام",
+  "fly_docking_title_skylab": "الالتحام بمحطة Skylab",
+  "fly_docking_beat_establish_skylab": "الاقتراب من محطة Skylab",
+  "fly_docking_beat_latch_fail": "التحام مبدئي · المزالج لا تُغلق: انفصال، ثم محاولة تلو الأخرى طوال الليل",
+  "fly_docking_beat_flyaround_skylab": "تحليق تفقدي حول المحطة: الدرع مفقود، وجناح ممزق، والآخر عالق"
 }

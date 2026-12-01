@@ -90,6 +90,18 @@ const PORT_R = 1.05;
 /** Height of the MDA axial docking port face; a CSM docks nose down onto it. */
 export const SKYLAB_AXIAL_PORT = { y: SKY_H };
 
+/** Skylab as the Skylab 2 crew found it, its axial port marked (`userData.dockingPort`): the
+ *  target of the docking scene. */
+export function buildSkylabAsFound(): THREE.Group {
+  const g = buildSkylab({ asFound: true });
+  const port = new THREE.Object3D();
+  port.name = 'docking-port';
+  port.position.y = SKYLAB_AXIAL_PORT.y;
+  g.add(port);
+  g.userData.dockingPort = port;
+  return g;
+}
+
 interface ArrayMats {
   frame: Mat;
   cell: Mat;
@@ -137,7 +149,7 @@ function solarBlade(
  * ring, the airlock shroud with its truss, the docking adapter with the axial port, and the
  * Apollo Telescope Mount swung out to the Sun with its four-blade windmill.
  */
-function buildSkylab(): THREE.Group {
+function buildSkylab(opts: { asFound?: boolean } = {}): THREE.Group {
   const g = new THREE.Group();
   const white = mat(0xe3e3de, 0.2, 0.55);
   const hull = mat(0xd9dad6, 0.45, 0.5);
@@ -288,6 +300,7 @@ function buildSkylab(): THREE.Group {
   const wingLen = 10.3;
   const wingW = 6.4;
   const wing = add(g, new THREE.Group());
+  wing.name = 'ows-wing';
   wing.position.set(SKY_R - 0.05, wingY, 0);
   solarBlade(wing, wingMats, 0.1, wingLen, wingW, 4);
   for (const dy of [-wingW / 2 - 0.05, wingW / 2 + 0.05]) {
@@ -295,6 +308,18 @@ function buildSkylab(): THREE.Group {
   }
   for (const dy of [-wingW / 2, wingW / 2]) box(wing, silver, 0.5, 0.35, 0.3, 0.2, dy, 0);
   wing.userData.solarArray = true;
+  if (opts.asFound) {
+    // As the Skylab 2 crew found it (25 May 1973): the wing's beam still folded down the hull,
+    // held a few degrees open by a strap of the torn shield (NASA: "only partially deployed due
+    // to debris"); freed on 7 June. The beam's length and its 8 deg are ESTIMATES.
+    wing.visible = false;
+    const beam = add(g, new THREE.Group());
+    beam.name = 'ows-wing-jammed';
+    beam.position.set(SKY_R + 0.1, 1.6, 0);
+    beam.rotation.z = -0.14;
+    box(beam, wingMats.frame, 0.45, 9.4, 1.3, 0.22, 4.7, 0);
+    box(beam, truss, 0.5, 0.12, 1.4, 0.22, 9.4, 0);
+  }
   // stump of the wing that was torn off at launch, on -x
   const stump = add(g, new THREE.Group());
   stump.position.set(-(SKY_R - 0.05), wingY, 0);
@@ -305,26 +330,37 @@ function buildSkylab(): THREE.Group {
     box(stump, dark, 0.06, 0.2, 0.2, 1.5, dy, 0);
   }
 
-  // Skylab parasol (SL-2): 6.7 x 7.3 m canopy ~0.2 m over the sun-side tank wall, crinkled
+  // Skylab parasol (SL-2): 6.7 x 7.3 m canopy ~0.2 m over the sun-side tank wall, crinkled; put out
+  // through the scientific airlock the day after the crew arrived, so not on the station they found
   const parasolY = 8.5;
+  const parasol = add(g, new THREE.Group());
+  parasol.name = 'parasol';
+  parasol.visible = !opts.asFound;
   const canopy = mat(0xcf9a35, 0.4, 0.55, true);
   const sheet = foilSheet(canopy, 6.7, 7.3, 0.09);
   sheet.position.set(0, parasolY, SKY_R + 0.2);
-  g.add(sheet);
+  parasol.add(sheet);
   for (const sx of [-1, 1]) {
-    box(g, truss, 0.08, 7.3, 0.06, sx * 3.35, parasolY, SKY_R + 0.2);
+    box(parasol, truss, 0.08, 7.3, 0.06, sx * 3.35, parasolY, SKY_R + 0.2);
   }
-  for (const sy of [-1, 1]) box(g, truss, 6.7, 0.08, 0.06, 0, parasolY + sy * 3.65, SKY_R + 0.2);
+  for (const sy of [-1, 1])
+    box(parasol, truss, 6.7, 0.08, 0.06, 0, parasolY + sy * 3.65, SKY_R + 0.2);
   const hub = new THREE.Vector3(0, parasolY, SKY_R + 0.2);
   for (const sx of [-1, 1]) {
     for (const sy of [-1, 1]) {
-      rod(g, truss, hub, new THREE.Vector3(sx * 3.3, parasolY + sy * 3.6, SKY_R + 0.21), 0.04);
+      rod(
+        parasol,
+        truss,
+        hub,
+        new THREE.Vector3(sx * 3.3, parasolY + sy * 3.6, SKY_R + 0.21),
+        0.04,
+      );
     }
   }
   const hubMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.2, 16), silver);
   hubMesh.rotation.x = Math.PI / 2;
   hubMesh.position.copy(hub).setZ(SKY_R + 0.12);
-  g.add(hubMesh);
+  parasol.add(hubMesh);
 
   // Apollo Telescope Mount, swung out radial on the sun side of the airlock shroud
   const atmY = 16.85;

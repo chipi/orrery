@@ -75,12 +75,14 @@
     mir: m.fly_docking_title_mir,
     tiangong: m.fly_docking_title_tiangong,
     soyuz: m.fly_docking_title_soyuz,
+    skylab: m.fly_docking_title_skylab,
   };
   const dockEstablish = {
     iss: m.fly_docking_beat_establish_iss,
     mir: m.fly_docking_beat_establish_mir,
     tiangong: m.fly_docking_beat_establish_tiangong,
     soyuz: m.fly_docking_beat_establish_soyuz,
+    skylab: m.fly_docking_beat_establish_skylab,
   };
   const dockLabel: Record<DockingBeat, () => string> = {
     establish: () => (isDockingProfile(profile) ? dockEstablish[profile.target]() : ''),
@@ -100,11 +102,14 @@
     flyaround: () =>
       isDockingProfile(profile) && profile.target === 'soyuz'
         ? m.fly_docking_beat_flyaround_soyuz()
-        : m.fly_docking_beat_flyaround(),
+        : isDockingProfile(profile) && profile.target === 'skylab'
+          ? m.fly_docking_beat_flyaround_skylab()
+          : m.fly_docking_beat_flyaround(),
     align: () => m.fly_docking_beat_align({ m: holdM('align') }),
     rbarHold: () => m.fly_docking_beat_rbar_hold({ m: holdM('rbarHold') }),
     stationkeep: () => m.fly_docking_beat_stationkeep({ m: holdM('stationkeep') }),
     closeIn: m.fly_docking_beat_close_in,
+    latchFail: m.fly_docking_beat_latch_fail,
   };
   const rmsLabel: Record<RmsBeat, () => string> = {
     establish: m.fly_deploy_rms_establish,
@@ -195,35 +200,47 @@
               ]).then(([caps, astp, dock]) => ({
                 // Apollo–Soyuz: Soyuz 19 is the target, the CSM with its Docking Module the chaser
                 models: {
-                  station: dock.soyuzAsTarget(caps.buildSoyuz19()),
+                  station: dock.uprightAsTarget(caps.buildSoyuz19()),
                   chaser: astp.buildApolloCsmWithDm(),
                 },
               }))
-            : p.target === 'tiangong'
+            : p.target === 'skylab'
               ? Promise.all([
-                  import('$lib/three/tiangong-station'),
+                  import('$lib/three/showcase/early-stations'),
                   import('$lib/three/showcase/station-freighters'),
-                ]).then(([tg, fr]) => ({
+                  import('$lib/three/fly-docking-scene'),
+                ]).then(([sky, csm, dock]) => ({
+                  // Skylab 2: the station as the crew found it, the CSM's probe into its drogue
                   models: {
-                    station: tg.buildTiangong({ date: p.stationDate }),
-                    chaser: fr.SHOWCASE[p.chaser].build(),
-                    visitor: (id: string) => fr.SHOWCASE[id]?.build(),
+                    station: dock.uprightAsTarget(sky.buildSkylabAsFound()),
+                    chaser: csm.buildApolloCsmForDocking(),
                   },
                 }))
-              : Promise.all([
-                  import('$lib/three/iss-station'),
-                  // the Soyuz is a classic capsule, Crew Dragon a commercial one
-                  p.chaser.startsWith('soyuz')
-                    ? import('$lib/three/showcase/capsules-classic')
-                    : import('$lib/three/showcase/capsules-commercial'),
-                ]).then(([iss, caps]) => ({
-                  models: {
-                    station: iss.buildIss({ date: p.stationDate }),
-                    chaser: caps.SHOWCASE[p.chaser].build(),
-                    // the ships on the station that day (HTV-9, Soyuz MS-16, two Progress)
-                    visitor: (id: string) => iss.buildShowcaseCraft(id),
-                  },
-                }));
+              : p.target === 'tiangong'
+                ? Promise.all([
+                    import('$lib/three/tiangong-station'),
+                    import('$lib/three/showcase/station-freighters'),
+                  ]).then(([tg, fr]) => ({
+                    models: {
+                      station: tg.buildTiangong({ date: p.stationDate }),
+                      chaser: fr.SHOWCASE[p.chaser].build(),
+                      visitor: (id: string) => fr.SHOWCASE[id]?.build(),
+                    },
+                  }))
+                : Promise.all([
+                    import('$lib/three/iss-station'),
+                    // the Soyuz is a classic capsule, Crew Dragon a commercial one
+                    p.chaser.startsWith('soyuz')
+                      ? import('$lib/three/showcase/capsules-classic')
+                      : import('$lib/three/showcase/capsules-commercial'),
+                  ]).then(([iss, caps]) => ({
+                    models: {
+                      station: iss.buildIss({ date: p.stationDate }),
+                      chaser: caps.SHOWCASE[p.chaser].build(),
+                      // the ships on the station that day (HTV-9, Soyuz MS-16, two Progress)
+                      visitor: (id: string) => iss.buildShowcaseCraft(id),
+                    },
+                  }));
       void Promise.all([models, import('$lib/three/fly-docking-scene')]).then(
         ([{ models: mdl }, dock]) => {
           if (unmounted) return;

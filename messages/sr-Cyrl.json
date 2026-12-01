@@ -3907,5 +3907,9 @@
   "fly_docking_beat_establish_mir": "Приближавање станици Mir",
   "fly_docking_beat_establish_tiangong": "Приближавање станици Tiangong",
   "fly_docking_beat_establish_soyuz": "Приближавање летелици Soyuz 19",
-  "fly_docking_beat_flyaround_soyuz": "Облет изнад летелице Soyuz до осе спајања"
+  "fly_docking_beat_flyaround_soyuz": "Облет изнад летелице Soyuz до осе спајања",
+  "fly_docking_title_skylab": "Спајање са станицом Skylab",
+  "fly_docking_beat_establish_skylab": "Приближавање станици Skylab",
+  "fly_docking_beat_latch_fail": "Меко спајање · браве се не затварају: раздвајање, па покушај за покушајем целе ноћи",
+  "fly_docking_beat_flyaround_skylab": "Облет ради прегледа: штита нема, једно крило откинуто, друго заглављено"
 }

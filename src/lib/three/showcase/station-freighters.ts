@@ -1245,6 +1245,23 @@ export interface ApolloCsmOptions extends SimBayOptions {
  * 'sm-sector-1' holds the 'sim-bay' group (apollo-sim-bay.ts) instead of a skin panel, and the
  * umbilical fairing moves round to sector 2 (an estimate: it must clear the bay).
  */
+/** How far the probe's head sits into a drogue at soft capture, short of the cone's apex (ESTIMATE). */
+const PROBE_SEAT_M = 0.4;
+
+/** The Block II CSM as a docking chaser (Skylab): `userData.dockingPort` at the probe's head, set
+ *  back by its seat in the drogue, where the docking scene brings it to the target's port face. */
+export function buildApolloCsmForDocking(): THREE.Group {
+  const g = buildApolloCsm(true);
+  g.updateMatrixWorld(true);
+  const tip = g.getObjectByName('probe-tip')!;
+  const port = new THREE.Object3D();
+  port.name = 'docking-port';
+  port.position.y = tip.getWorldPosition(new THREE.Vector3()).y - PROBE_SEAT_M;
+  g.add(port);
+  g.userData.dockingPort = port;
+  return g;
+}
+
 export function buildApolloCsm(block2: boolean, opts: ApolloCsmOptions = {}): THREE.Group {
   const simBay = !!opts.simBay;
   const g = new THREE.Group();

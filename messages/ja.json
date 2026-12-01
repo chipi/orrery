@@ -3907,5 +3907,9 @@
   "fly_docking_beat_establish_mir": "Mirに接近",
   "fly_docking_beat_establish_tiangong": "Tiangongに接近",
   "fly_docking_beat_establish_soyuz": "Soyuz 19に接近",
-  "fly_docking_beat_flyaround_soyuz": "Soyuzの上を回り込みドッキング軸へ"
+  "fly_docking_beat_flyaround_soyuz": "Soyuzの上を回り込みドッキング軸へ",
+  "fly_docking_title_skylab": "Skylabへのドッキング",
+  "fly_docking_beat_establish_skylab": "Skylabに接近",
+  "fly_docking_beat_latch_fail": "ソフトドッキング · ラッチが閉じない：いったん離脱し、夜通し試行を繰り返す",
+  "fly_docking_beat_flyaround_skylab": "周回点検：シールドは失われ、片翼は脱落、もう片翼は動かない"
 }

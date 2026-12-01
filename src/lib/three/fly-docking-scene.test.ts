@@ -18,7 +18,7 @@ import {
   dockingMetIsEstimate,
   dockingSteps,
   dockingSunDir,
-  soyuzAsTarget,
+  uprightAsTarget,
   dockingYaw,
 } from './fly-docking-scene';
 import { buildTiangong } from './tiangong-station';
@@ -723,7 +723,7 @@ describe('Apollo–Soyuz (W9, operator 2026-12-01)', () => {
   });
 
   it('lays Soyuz 19 along the flight, its APAS-75 on the origin facing ahead', () => {
-    const target = soyuzAsTarget(buildSoyuz19());
+    const target = uprightAsTarget(buildSoyuz19());
     target.updateMatrixWorld(true);
     const port = (target.userData.dockingPort as THREE.Object3D).getWorldPosition(
       new THREE.Vector3(),
@@ -744,5 +744,54 @@ describe('Apollo–Soyuz (W9, operator 2026-12-01)', () => {
     // the module is 3.15 m long, the probe 0.3 m inside its drogue (ESTIMATE)
     expect(port.y - tip.y).toBeGreaterThan(2.8);
     expect(port.y - tip.y).toBeLessThan(3.6);
+  });
+});
+
+describe('Skylab 2 (W9, operator 2026-12-01)', () => {
+  const raw = JSON.parse(
+    readFileSync(
+      resolve(__dirname, '../../../static/data/docking-profiles/skylab-2.json'),
+      'utf-8',
+    ),
+  ) as DockingProfileRaw;
+
+  it('is a valid profile: soft dock at 21:15 GMT, hard dock at 03:52 the next day', () => {
+    expect(isValidDockingProfile(raw)).toBe(true);
+    const p = expandDockingProfile(raw);
+    // NASA TM X-64816: lift-off 13:00, soft dock 21:15, hard docking 03:52 (GMT)
+    expect(p.captureS).toBe(parseGet('08:15:00'));
+    expect(p.hardDockS! - p.captureS).toBe(6 * 3600 + 37 * 60);
+  });
+
+  it('gives the night of failed latches its own beat, and ends on the latches', () => {
+    const p = expandDockingProfile(raw);
+    const beats = dockingBeatsFor(p).map((b) => b.id);
+    expect(beats).toContain('latchFail');
+    expect(beats[beats.length - 1]).toBe('latches');
+  });
+
+  it('lays Skylab as the crew found it along the flight, its axial port on the origin', async () => {
+    const { buildSkylabAsFound } = await import('./showcase/early-stations');
+    const found = buildSkylabAsFound();
+    // no parasol yet, the wing still jammed
+    expect(found.getObjectByName('parasol')!.visible).toBe(false);
+    expect(found.getObjectByName('ows-wing')!.visible).toBe(false);
+    expect(found.getObjectByName('ows-wing-jammed')).toBeTruthy();
+    const target = uprightAsTarget(found);
+    target.updateMatrixWorld(true);
+    const port = (target.userData.dockingPort as THREE.Object3D).getWorldPosition(
+      new THREE.Vector3(),
+    );
+    expect(port.length()).toBeLessThan(1e-6);
+    expect(new THREE.Box3().setFromObject(target).min.x).toBeLessThan(-24);
+  });
+
+  it('puts the CSM’s docking point on its probe, short of the tip', async () => {
+    const { buildApolloCsmForDocking } = await import('./showcase/station-freighters');
+    const csm = buildApolloCsmForDocking();
+    csm.updateMatrixWorld(true);
+    const port = (csm.userData.dockingPort as THREE.Object3D).getWorldPosition(new THREE.Vector3());
+    const tip = csm.getObjectByName('probe-tip')!.getWorldPosition(new THREE.Vector3());
+    expect(tip.y - port.y).toBeCloseTo(0.4, 6);
   });
 });

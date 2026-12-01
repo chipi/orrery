@@ -3907,5 +3907,9 @@
   "fly_docking_beat_establish_mir": "Сближение с «Миром»",
   "fly_docking_beat_establish_tiangong": "Сближение с Tiangong",
   "fly_docking_beat_establish_soyuz": "Сближение с «Союзом-19»",
-  "fly_docking_beat_flyaround_soyuz": "Облёт над «Союзом» на ось стыковки"
+  "fly_docking_beat_flyaround_soyuz": "Облёт над «Союзом» на ось стыковки",
+  "fly_docking_title_skylab": "Стыковка со станцией Skylab",
+  "fly_docking_beat_establish_skylab": "Сближение со станцией Skylab",
+  "fly_docking_beat_latch_fail": "Мягкая стыковка · замки не закрываются: расстыковка, затем попытка за попыткой всю ночь",
+  "fly_docking_beat_flyaround_skylab": "Облёт для осмотра: экрана нет, одна панель сорвана, другая заклинена"
 }

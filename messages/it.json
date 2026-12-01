@@ -3907,5 +3907,9 @@
   "fly_docking_beat_establish_mir": "In avvicinamento alla Mir",
   "fly_docking_beat_establish_tiangong": "In avvicinamento a Tiangong",
   "fly_docking_beat_establish_soyuz": "In avvicinamento alla Soyuz 19",
-  "fly_docking_beat_flyaround_soyuz": "Sorvolo della Soyuz fino al suo asse di aggancio"
+  "fly_docking_beat_flyaround_soyuz": "Sorvolo della Soyuz fino al suo asse di aggancio",
+  "fly_docking_title_skylab": "Aggancio allo Skylab",
+  "fly_docking_beat_establish_skylab": "In avvicinamento allo Skylab",
+  "fly_docking_beat_latch_fail": "Aggancio morbido · i chiavistelli non si chiudono: sganciati, poi un tentativo dopo l'altro per tutta la notte",
+  "fly_docking_beat_flyaround_skylab": "Giro d'ispezione: lo scudo strappato, un'ala persa, l'altra bloccata"
 }

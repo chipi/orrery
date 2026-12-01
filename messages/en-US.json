@@ -768,8 +768,6 @@
   "fly_deploy_rms_antenna_stuck": "High-gain antenna stuck · shaking it loose",
   "fly_deploy_rms_eva": "Spacewalk frees the antenna",
   "fly_deploy_rms_release": "Released from the arm",
-  "fly_docking_title": "Docking with the station",
-  "fly_docking_beat_establish": "Closing on the station",
   "fly_docking_beat_burn": "Approach initiation burn",
   "fly_docking_beat_wp0": "Waypoint 0 · {m} m below the station",
   "fly_docking_beat_wp1": "Waypoint 1 · {m} m out on the docking axis",
@@ -3900,5 +3898,14 @@
   "mir_timeline_title": "Chronological timeline of when each Mir module + visitor joined the station",
   "mir_toggle_timeline_aria": "Toggle Mir assembly timeline",
   "mir_visitors_heading": "VISITING VEHICLES",
-  "mir_watch_assembly_title": "Watch the station's modules join in chronological order"
+  "mir_watch_assembly_title": "Watch the station's modules join in chronological order",
+  "fly_docking_title_iss": "Docking with the ISS",
+  "fly_docking_title_mir": "Docking with Mir",
+  "fly_docking_title_tiangong": "Docking with Tiangong",
+  "fly_docking_title_soyuz": "Docking with Soyuz 19",
+  "fly_docking_beat_establish_iss": "Closing on the ISS",
+  "fly_docking_beat_establish_mir": "Closing on Mir",
+  "fly_docking_beat_establish_tiangong": "Closing on Tiangong",
+  "fly_docking_beat_establish_soyuz": "Closing on Soyuz 19",
+  "fly_docking_beat_flyaround_soyuz": "Flown over the top of Soyuz onto its docking axis"
 }

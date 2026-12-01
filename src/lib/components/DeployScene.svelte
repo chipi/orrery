@@ -69,8 +69,21 @@
       : String(profile.tilt[last ? profile.tilt.length - 1 : 0].deg);
   const holdM = (id: string) =>
     isDockingProfile(profile) ? String(profile.holds.find((h) => h.id === id)?.rangeM ?? '') : '';
+  // Named for the craft being docked with: "the station" read wrong for Soyuz 19 (Apollo–Soyuz)
+  const dockTitle = {
+    iss: m.fly_docking_title_iss,
+    mir: m.fly_docking_title_mir,
+    tiangong: m.fly_docking_title_tiangong,
+    soyuz: m.fly_docking_title_soyuz,
+  };
+  const dockEstablish = {
+    iss: m.fly_docking_beat_establish_iss,
+    mir: m.fly_docking_beat_establish_mir,
+    tiangong: m.fly_docking_beat_establish_tiangong,
+    soyuz: m.fly_docking_beat_establish_soyuz,
+  };
   const dockLabel: Record<DockingBeat, () => string> = {
-    establish: m.fly_docking_beat_establish,
+    establish: () => (isDockingProfile(profile) ? dockEstablish[profile.target]() : ''),
     burn: m.fly_docking_beat_burn,
     wp0: () => m.fly_docking_beat_wp0({ m: holdM('wp0') }),
     wp1: () => m.fly_docking_beat_wp1({ m: holdM('wp1') }),
@@ -84,7 +97,10 @@
     parking: () => m.fly_docking_beat_parking({ m: holdM('parking') }),
     hover: () => m.fly_docking_beat_hover({ m: holdM('hover') }),
     iglaOff: () => m.fly_docking_beat_igla_off({ m: holdM('iglaOff') }),
-    flyaround: m.fly_docking_beat_flyaround,
+    flyaround: () =>
+      isDockingProfile(profile) && profile.target === 'soyuz'
+        ? m.fly_docking_beat_flyaround_soyuz()
+        : m.fly_docking_beat_flyaround(),
     align: () => m.fly_docking_beat_align({ m: holdM('align') }),
     rbarHold: () => m.fly_docking_beat_rbar_hold({ m: holdM('rbarHold') }),
     stationkeep: () => m.fly_docking_beat_stationkeep({ m: holdM('stationkeep') }),
@@ -135,7 +151,8 @@
       : isRmsDeploy(profile)
         ? rmsMetIsEstimate(t, profile)
         : metIsEstimate(t);
-  const title = () => (isDockingProfile(profile) ? m.fly_docking_title() : m.fly_deploy_title());
+  const title = () =>
+    isDockingProfile(profile) ? dockTitle[profile.target]() : m.fly_deploy_title();
   const metText = $derived(pose ? `${estimate(pose.t) ? '~' : ''}${formatGet(pose.met)}` : '');
   const progressPct = $derived(Math.min(100, (t / end) * 100));
   const fade = $derived(Math.max(0, Math.min(1, (t - (end - 1.5)) / 1.5)));
@@ -170,31 +187,43 @@
                 visitor: (id: string) => caps.SHOWCASE[id]?.build(),
               },
             }))
-          : p.target === 'tiangong'
+          : p.target === 'soyuz'
             ? Promise.all([
-                import('$lib/three/tiangong-station'),
-                import('$lib/three/showcase/station-freighters'),
-              ]).then(([tg, fr]) => ({
+                import('$lib/three/showcase/capsules-classic'),
+                import('$lib/three/showcase/astp-docking-module'),
+                import('$lib/three/fly-docking-scene'),
+              ]).then(([caps, astp, dock]) => ({
+                // Apollo–Soyuz: Soyuz 19 is the target, the CSM with its Docking Module the chaser
                 models: {
-                  station: tg.buildTiangong({ date: p.stationDate }),
-                  chaser: fr.SHOWCASE[p.chaser].build(),
-                  visitor: (id: string) => fr.SHOWCASE[id]?.build(),
+                  station: dock.soyuzAsTarget(caps.buildSoyuz19()),
+                  chaser: astp.buildApolloCsmWithDm(),
                 },
               }))
-            : Promise.all([
-                import('$lib/three/iss-station'),
-                // the Soyuz is a classic capsule, Crew Dragon a commercial one
-                p.chaser.startsWith('soyuz')
-                  ? import('$lib/three/showcase/capsules-classic')
-                  : import('$lib/three/showcase/capsules-commercial'),
-              ]).then(([iss, caps]) => ({
-                models: {
-                  station: iss.buildIss({ date: p.stationDate }),
-                  chaser: caps.SHOWCASE[p.chaser].build(),
-                  // the ships on the station that day (HTV-9, Soyuz MS-16, two Progress)
-                  visitor: (id: string) => iss.buildShowcaseCraft(id),
-                },
-              }));
+            : p.target === 'tiangong'
+              ? Promise.all([
+                  import('$lib/three/tiangong-station'),
+                  import('$lib/three/showcase/station-freighters'),
+                ]).then(([tg, fr]) => ({
+                  models: {
+                    station: tg.buildTiangong({ date: p.stationDate }),
+                    chaser: fr.SHOWCASE[p.chaser].build(),
+                    visitor: (id: string) => fr.SHOWCASE[id]?.build(),
+                  },
+                }))
+              : Promise.all([
+                  import('$lib/three/iss-station'),
+                  // the Soyuz is a classic capsule, Crew Dragon a commercial one
+                  p.chaser.startsWith('soyuz')
+                    ? import('$lib/three/showcase/capsules-classic')
+                    : import('$lib/three/showcase/capsules-commercial'),
+                ]).then(([iss, caps]) => ({
+                  models: {
+                    station: iss.buildIss({ date: p.stationDate }),
+                    chaser: caps.SHOWCASE[p.chaser].build(),
+                    // the ships on the station that day (HTV-9, Soyuz MS-16, two Progress)
+                    visitor: (id: string) => iss.buildShowcaseCraft(id),
+                  },
+                }));
       void Promise.all([models, import('$lib/three/fly-docking-scene')]).then(
         ([{ models: mdl }, dock]) => {
           if (unmounted) return;

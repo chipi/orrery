@@ -17,12 +17,14 @@ import {
   dockingMetAt,
   dockingMetIsEstimate,
   dockingSteps,
+  dockingSunDir,
+  soyuzAsTarget,
   dockingYaw,
 } from './fly-docking-scene';
 import { buildTiangong } from './tiangong-station';
 import { buildMir } from './mir-station';
 import { SHOWCASE as FREIGHTERS } from './showcase/station-freighters';
-import { SHOWCASE as CLASSIC } from './showcase/capsules-classic';
+import { SHOWCASE as CLASSIC, buildSoyuz19 } from './showcase/capsules-classic';
 import { buildShuttleWithOds } from './showcase/orbiter-ods';
 import { buildIss, buildShowcaseCraft, ZVEZDA_AFT_X } from './iss-station';
 import { SHOWCASE } from './showcase/capsules-commercial';
@@ -683,5 +685,64 @@ describe('every docking profile', () => {
       const ids = dockingBeatsFor(pr).map((b) => b.id);
       expect(new Set(ids).size, `${id}: ${ids.join(' ')}`).toBe(ids.length);
     }
+  });
+});
+
+describe('the Sun in the docking frame (W8-S21)', () => {
+  it('puts the bearing clockwise from the flight: ahead +x, right -z, astern -x, left +z', () => {
+    const v = (bearingDeg: number) => dockingSunDir({ elevDeg: 0, bearingDeg });
+    expect(v(0).x).toBeCloseTo(1, 9);
+    expect(v(90).z).toBeCloseTo(-1, 9);
+    expect(v(180).x).toBeCloseTo(-1, 9);
+    expect(v(270).z).toBeCloseTo(1, 9);
+  });
+
+  it('lifts it by its elevation, below the horizontal when negative', () => {
+    expect(dockingSunDir({ elevDeg: 90, bearingDeg: 0 }).y).toBeCloseTo(1, 9);
+    const low = dockingSunDir({ elevDeg: -14.4, bearingDeg: 205 });
+    expect(low.y).toBeCloseTo(Math.sin((-14.4 * Math.PI) / 180), 9);
+    expect(low.length()).toBeCloseTo(1, 9);
+  });
+});
+
+describe('Apollo–Soyuz (W9, operator 2026-12-01)', () => {
+  const raw = JSON.parse(
+    readFileSync(
+      resolve(__dirname, '../../../static/data/docking-profiles/apollo-soyuz.json'),
+      'utf-8',
+    ),
+  ) as DockingProfileRaw;
+
+  it('is a valid profile: Soyuz 19 the target, contact before the latches', () => {
+    expect(isValidDockingProfile(raw)).toBe(true);
+    const p = expandDockingProfile(raw);
+    expect(p.target).toBe('soyuz');
+    expect(p.hardDockS!).toBeGreaterThan(p.captureS);
+    // the mission report: contact at 16:09:09 GMT, Apollo up at 19:50:00 GMT two days before
+    expect(p.captureS).toBe(parseGet('44:19:09'));
+  });
+
+  it('lays Soyuz 19 along the flight, its APAS-75 on the origin facing ahead', () => {
+    const target = soyuzAsTarget(buildSoyuz19());
+    target.updateMatrixWorld(true);
+    const port = (target.userData.dockingPort as THREE.Object3D).getWorldPosition(
+      new THREE.Vector3(),
+    );
+    expect(port.length()).toBeLessThan(1e-6);
+    const box = new THREE.Box3().setFromObject(target);
+    // the whole craft behind its port, but for the APAS petals standing proud of the ring
+    expect(box.max.x).toBeLessThan(0.4);
+    expect(box.min.x).toBeLessThan(-7);
+  });
+
+  it('puts the Docking Module’s port ahead of the CSM’s probe', async () => {
+    const { buildApolloCsmWithDm } = await import('./showcase/astp-docking-module');
+    const g = buildApolloCsmWithDm();
+    g.updateMatrixWorld(true);
+    const port = (g.userData.dockingPort as THREE.Object3D).getWorldPosition(new THREE.Vector3());
+    const tip = g.getObjectByName('probe-tip')!.getWorldPosition(new THREE.Vector3());
+    // the module is 3.15 m long, the probe 0.3 m inside its drogue (ESTIMATE)
+    expect(port.y - tip.y).toBeGreaterThan(2.8);
+    expect(port.y - tip.y).toBeLessThan(3.6);
   });
 });

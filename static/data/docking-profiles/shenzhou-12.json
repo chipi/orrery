@@ -36,7 +36,7 @@
     "the approach path, the closing speed and every camera move",
     "Tianhe's section lengths, the small section's and resource cabin's 2.8 m, the wing width (5.2 m, from 67 m2 a wing over its 13 m) and where the wings stand",
     "the docking ring's size and its petals on Shenzhou and on Tianhe",
-    "the Sun's direction"
+    "sun"
   ],
   "provenance": [
     {
@@ -91,5 +91,10 @@
       "l": "Beijing News: CMSA's Ji Qiming at the 16 June press conference, the Tianhe and Tianzhou-2 complex 'adjusted to a near-circular docking orbit about 390 km high' (组合体已调整到高度约390公里的近圆对接轨道)",
       "u": "https://www.bjnews.com.cn/detail/162380724014370.html"
     }
-  ]
+  ],
+  "sun": {
+    "elevDeg": 54,
+    "bearingDeg": 167,
+    "note": "Position ESTIMATE, not sourced: a pass over China taken, 38N 100E. The Sun computed for 07:54 UTC: high anywhere over China (37-67 deg on the ground)."
+  }
 }

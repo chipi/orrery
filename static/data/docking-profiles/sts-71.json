@@ -53,8 +53,8 @@
     "the orbiter's attitude: the bay up toward Mir on the R-bar (from the approach from directly below with the ODS in the bay); the nose drawn along the flight direction, which no source gives",
     "the altitude: 216 nmi (400 km) at the docking, drawn as a circular orbit",
     "Mir's arrays as built (the sources say they were turned edge-on to the Shuttle's jets; drawn sun-tracking)",
-    "the Sun's direction",
-    "Spektr's fourth array drawn open: it stayed partly furled from 5 June to 14 July 1995 (NASA Mir Mission Chronicle, Mir 18 p.17)"
+    "Spektr's fourth array drawn open: it stayed partly furled from 5 June to 14 July 1995 (NASA Mir Mission Chronicle, Mir 18 p.17)",
+    "sun"
   ],
   "provenance": [
     {
@@ -73,5 +73,10 @@
       "l": "Wikipedia: STS-71, the first Space Shuttle docking to Mir, to Kristall's androgynous port",
       "u": "https://en.wikipedia.org/wiki/STS-71"
     }
-  ]
+  ],
+  "sun": {
+    "elevDeg": 2.2,
+    "bearingDeg": 216,
+    "note": "Position sourced (NASA SP-4225: 'above Russia's Lake Baikal region'; 51.5N 104E, the south of the lake, as Mir's 51.6 deg orbit reaches no farther north); capture 13:00:14 UTC (STS-71 Mission Report). The Sun computed: 1-2 deg above the ground's horizon across the region (the ground at sunset), astern and to the left; ascending and descending passes there both give 212-220 deg."
+  }
 }

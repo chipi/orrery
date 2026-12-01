@@ -1269,8 +1269,6 @@
   "fly_deploy_rms_antenna_stuck": "हाई-गेन एंटेना अटका · हिलाकर छुड़ाने का प्रयास",
   "fly_deploy_rms_eva": "अंतरिक्ष में चहलकदमी एंटेना को छुड़ाती है",
   "fly_deploy_rms_release": "भुजा से छोड़ी गई",
-  "fly_docking_title": "स्टेशन से डॉकिंग",
-  "fly_docking_beat_establish": "स्टेशन की ओर बढ़ते हुए",
   "fly_docking_beat_burn": "निकट-पहुँच आरंभ का दहन",
   "fly_docking_beat_wp0": "वेपॉइंट 0 · स्टेशन से {m} मी नीचे",
   "fly_docking_beat_wp1": "वेपॉइंट 1 · डॉकिंग अक्ष पर {m} मी बाहर",
@@ -3900,5 +3898,14 @@
   "mir_timeline_title": "प्रत्येक Mir मॉड्यूल + आगंतुक स्टेशन से कब जुड़ा, इसकी कालानुक्रमिक टाइमलाइन",
   "mir_toggle_timeline_aria": "Mir असेंबली टाइमलाइन टॉगल करें",
   "mir_visitors_heading": "आगंतुक यान",
-  "mir_watch_assembly_title": "स्टेशन के मॉड्यूलों को कालानुक्रमिक क्रम में जुड़ते हुए देखें"
+  "mir_watch_assembly_title": "स्टेशन के मॉड्यूलों को कालानुक्रमिक क्रम में जुड़ते हुए देखें",
+  "fly_docking_title_iss": "आईएसएस से डॉकिंग",
+  "fly_docking_title_mir": "Mir से डॉकिंग",
+  "fly_docking_title_tiangong": "Tiangong से डॉकिंग",
+  "fly_docking_title_soyuz": "Soyuz 19 से डॉकिंग",
+  "fly_docking_beat_establish_iss": "आईएसएस की ओर बढ़ते हुए",
+  "fly_docking_beat_establish_mir": "Mir की ओर बढ़ते हुए",
+  "fly_docking_beat_establish_tiangong": "Tiangong की ओर बढ़ते हुए",
+  "fly_docking_beat_establish_soyuz": "Soyuz 19 की ओर बढ़ते हुए",
+  "fly_docking_beat_flyaround_soyuz": "Soyuz के ऊपर से उड़कर डॉकिंग अक्ष पर"
 }

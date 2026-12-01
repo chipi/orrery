@@ -102,3 +102,40 @@ describe('docking profiles (W9)', () => {
     expect(await loadDockingProfile('crew-dragon-demo-2', boom)).toBeNull();
   });
 });
+
+describe('the Sun at each docking (W8-S21)', () => {
+  const ids = ['crew-dragon-demo-2', 'sts-71', 'soyuz-tm-31', 'soyuz-t-15', 'shenzhou-12'];
+  const load = (id: string) =>
+    JSON.parse(
+      readFileSync(resolve(__dirname, `../../../static/data/docking-profiles/${id}.json`), 'utf-8'),
+    ) as DockingProfileRaw;
+
+  it('every docking says where the Sun stood and how much of that is sourced', () => {
+    for (const id of ids) {
+      const p = load(id);
+      expect(isValidDockingProfile(p), id).toBe(true);
+      expect(p.sun, id).toBeDefined();
+      expect(p.sun!.note.length, id).toBeGreaterThan(40);
+      expect(p.estimatedFields, id).toContain('sun');
+    }
+  });
+
+  it('lights every station: the Sun above the Earth’s limb (its dip at the orbit’s height)', () => {
+    for (const id of ids) {
+      const p = load(id);
+      const dipDeg = (Math.acos(6371 / (6371 + p.altitudeKm)) * 180) / Math.PI;
+      expect(p.sun!.elevDeg, id).toBeGreaterThan(-dipDeg);
+    }
+  });
+
+  it('Demo-2 docked minutes before orbital sunset: the ground below in night, the station lit', () => {
+    expect(load('crew-dragon-demo-2').sun!.elevDeg).toBeLessThan(-6);
+  });
+
+  it('rejects a Sun outside the sky', () => {
+    const base = load('sts-71');
+    expect(isValidDockingProfile({ ...base, sun: { ...base.sun!, elevDeg: 95 } })).toBe(false);
+    expect(isValidDockingProfile({ ...base, sun: { ...base.sun!, bearingDeg: 360 } })).toBe(false);
+    expect(isValidDockingProfile({ ...base, sun: { ...base.sun!, note: '' } })).toBe(false);
+  });
+});

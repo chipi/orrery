@@ -1269,8 +1269,6 @@
   "fly_deploy_rms_antenna_stuck": "高利得アンテナが動かない · 揺すって外す",
   "fly_deploy_rms_eva": "船外活動でアンテナを解放",
   "fly_deploy_rms_release": "アームから放出",
-  "fly_docking_title": "ステーションへのドッキング",
-  "fly_docking_beat_establish": "ステーションに接近",
   "fly_docking_beat_burn": "接近開始の噴射",
   "fly_docking_beat_wp0": "ウェイポイント0 · ステーションの{m} m下",
   "fly_docking_beat_wp1": "ウェイポイント1 · ドッキング軸上 {m} m",
@@ -3900,5 +3898,14 @@
   "mir_timeline_title": "各Mirモジュールおよび訪問機がステーションに結合した時系列タイムライン",
   "mir_toggle_timeline_aria": "Mir組立タイムラインを切替",
   "mir_visitors_heading": "訪問機",
-  "mir_watch_assembly_title": "ステーションのモジュールが時系列順に結合する様子を見る"
+  "mir_watch_assembly_title": "ステーションのモジュールが時系列順に結合する様子を見る",
+  "fly_docking_title_iss": "ISSへのドッキング",
+  "fly_docking_title_mir": "Mirへのドッキング",
+  "fly_docking_title_tiangong": "Tiangongへのドッキング",
+  "fly_docking_title_soyuz": "Soyuz 19へのドッキング",
+  "fly_docking_beat_establish_iss": "ISSに接近",
+  "fly_docking_beat_establish_mir": "Mirに接近",
+  "fly_docking_beat_establish_tiangong": "Tiangongに接近",
+  "fly_docking_beat_establish_soyuz": "Soyuz 19に接近",
+  "fly_docking_beat_flyaround_soyuz": "Soyuzの上を回り込みドッキング軸へ"
 }

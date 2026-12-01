@@ -1269,8 +1269,6 @@
   "fly_deploy_rms_antenna_stuck": "Антена високог појачања заглављена · дрмање",
   "fly_deploy_rms_eva": "Излазак у свемир ослобађа антену",
   "fly_deploy_rms_release": "Рука пушта опсерваторију",
-  "fly_docking_title": "Спајање са станицом",
-  "fly_docking_beat_establish": "Приближавање станици",
   "fly_docking_beat_burn": "Паљење мотора за почетак приближавања",
   "fly_docking_beat_wp0": "Тачка 0 · {m} м испод станице",
   "fly_docking_beat_wp1": "Тачка 1 · {m} м напред на оси спајања",
@@ -3900,5 +3898,14 @@
   "mir_timeline_title": "Хронолошка временска линија придруживања сваког Mir модула и посетиоца станици",
   "mir_toggle_timeline_aria": "Укључи/искључи временску линију склапања станице Mir",
   "mir_visitors_heading": "ЛЕТЕЛИЦЕ У ПОСЕТИ",
-  "mir_watch_assembly_title": "Гледај како се модули станице придружују хронолошким редом"
+  "mir_watch_assembly_title": "Гледај како се модули станице придружују хронолошким редом",
+  "fly_docking_title_iss": "Спајање са МСС",
+  "fly_docking_title_mir": "Спајање са станицом Mir",
+  "fly_docking_title_tiangong": "Спајање са станицом Tiangong",
+  "fly_docking_title_soyuz": "Спајање са летелицом Soyuz 19",
+  "fly_docking_beat_establish_iss": "Приближавање МСС",
+  "fly_docking_beat_establish_mir": "Приближавање станици Mir",
+  "fly_docking_beat_establish_tiangong": "Приближавање станици Tiangong",
+  "fly_docking_beat_establish_soyuz": "Приближавање летелици Soyuz 19",
+  "fly_docking_beat_flyaround_soyuz": "Облет изнад летелице Soyuz до осе спајања"
 }

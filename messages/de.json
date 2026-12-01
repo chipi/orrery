@@ -1269,8 +1269,6 @@
   "fly_deploy_rms_antenna_stuck": "Hochgewinnantenne klemmt · Rütteln",
   "fly_deploy_rms_eva": "Außenbordeinsatz löst die Antenne",
   "fly_deploy_rms_release": "Vom Arm freigegeben",
-  "fly_docking_title": "Andocken an der Station",
-  "fly_docking_beat_establish": "Annäherung an die Station",
   "fly_docking_beat_burn": "Zündung zur Einleitung der Annäherung",
   "fly_docking_beat_wp0": "Wegpunkt 0 · {m} m unter der Station",
   "fly_docking_beat_wp1": "Wegpunkt 1 · {m} m draußen auf der Andockachse",
@@ -3900,5 +3898,14 @@
   "mir_timeline_title": "Chronologische Zeitleiste, wann jedes Mir-Modul + Besucher zur Station gekommen ist",
   "mir_toggle_timeline_aria": "Mir-Aufbau-Zeitleiste umschalten",
   "mir_visitors_heading": "BESUCHENDE RAUMSCHIFFE",
-  "mir_watch_assembly_title": "Module der Station in chronologischer Reihenfolge anzeigen"
+  "mir_watch_assembly_title": "Module der Station in chronologischer Reihenfolge anzeigen",
+  "fly_docking_title_iss": "Andocken an die ISS",
+  "fly_docking_title_mir": "Andocken an Mir",
+  "fly_docking_title_tiangong": "Andocken an Tiangong",
+  "fly_docking_title_soyuz": "Andocken an Soyuz 19",
+  "fly_docking_beat_establish_iss": "Annäherung an die ISS",
+  "fly_docking_beat_establish_mir": "Annäherung an Mir",
+  "fly_docking_beat_establish_tiangong": "Annäherung an Tiangong",
+  "fly_docking_beat_establish_soyuz": "Annäherung an Soyuz 19",
+  "fly_docking_beat_flyaround_soyuz": "Über Soyuz hinweg auf die Andockachse geflogen"
 }

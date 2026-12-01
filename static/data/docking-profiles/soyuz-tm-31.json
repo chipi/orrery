@@ -29,7 +29,7 @@
     "the docking unit's frame, cone and the engines' place on Zvezda's aft end",
     "the altitude: 379 x 388 km (Orbital Focus), drawn at 384 km",
     "PMA-2 and PMA-3 as they sat that day: drawn on Unity's forward and nadir ports",
-    "the Sun's direction"
+    "sun"
   ],
   "provenance": [
     {
@@ -68,5 +68,10 @@
       "l": "Weebau: Zvezda's aft transfer chamber, 2.0 m across and 2.34 m long",
       "u": "https://weebau.com/iss/zvezda.htm"
     }
-  ]
+  ],
+  "sun": {
+    "elevDeg": 19,
+    "bearingDeg": 105,
+    "note": "Position ESTIMATE: the approach was 'timed to coincide with the passage of the ISS in view of the Russian ground stations' (RussianSpaceWeb); 55N 50E taken. The Sun computed for 09:21:40 UTC: the station sunlit anywhere over Russia (6-44 deg above the limb), its elevation and bearing depend on where."
+  }
 }

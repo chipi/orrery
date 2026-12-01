@@ -1269,8 +1269,6 @@
   "fly_deploy_rms_antenna_stuck": "Antenna ad alto guadagno bloccata · scossoni",
   "fly_deploy_rms_eva": "Un’attività extraveicolare libera l’antenna",
   "fly_deploy_rms_release": "Rilasciato dal braccio",
-  "fly_docking_title": "Aggancio alla stazione",
-  "fly_docking_beat_establish": "In avvicinamento alla stazione",
   "fly_docking_beat_burn": "Accensione di inizio avvicinamento",
   "fly_docking_beat_wp0": "Punto di passaggio 0 · {m} m sotto la stazione",
   "fly_docking_beat_wp1": "Punto di passaggio 1 · {m} m fuori sull'asse di aggancio",
@@ -3900,5 +3898,14 @@
   "mir_timeline_title": "Timeline cronologica di quando ogni modulo + visitatore si è unito alla stazione Mir",
   "mir_toggle_timeline_aria": "Mostra/nascondi la cronologia dell'assemblaggio di Mir",
   "mir_visitors_heading": "VEICOLI IN VISITA",
-  "mir_watch_assembly_title": "Guarda i moduli della stazione unirsi in ordine cronologico"
+  "mir_watch_assembly_title": "Guarda i moduli della stazione unirsi in ordine cronologico",
+  "fly_docking_title_iss": "Aggancio alla SSI",
+  "fly_docking_title_mir": "Aggancio alla Mir",
+  "fly_docking_title_tiangong": "Aggancio a Tiangong",
+  "fly_docking_title_soyuz": "Aggancio alla Soyuz 19",
+  "fly_docking_beat_establish_iss": "In avvicinamento alla SSI",
+  "fly_docking_beat_establish_mir": "In avvicinamento alla Mir",
+  "fly_docking_beat_establish_tiangong": "In avvicinamento a Tiangong",
+  "fly_docking_beat_establish_soyuz": "In avvicinamento alla Soyuz 19",
+  "fly_docking_beat_flyaround_soyuz": "Sorvolo della Soyuz fino al suo asse di aggancio"
 }

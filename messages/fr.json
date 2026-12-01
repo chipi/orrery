@@ -1269,8 +1269,6 @@
   "fly_deploy_rms_antenna_stuck": "Antenne à grand gain bloquée · on la secoue",
   "fly_deploy_rms_eva": "Une sortie extravéhiculaire libère l’antenne",
   "fly_deploy_rms_release": "Libéré par le bras",
-  "fly_docking_title": "Amarrage à la station",
-  "fly_docking_beat_establish": "Approche de la station",
   "fly_docking_beat_burn": "Allumage d'initiation de l'approche",
   "fly_docking_beat_wp0": "Point de passage 0 · {m} m sous la station",
   "fly_docking_beat_wp1": "Point de passage 1 · {m} m sur l'axe d'amarrage",
@@ -3900,5 +3898,14 @@
   "mir_timeline_title": "Chronologie de l'arrivée de chaque module + visiteur à la station Mir",
   "mir_toggle_timeline_aria": "Afficher ou masquer la chronologie d'assemblage de Mir",
   "mir_visitors_heading": "VAISSEAUX VISITEURS",
-  "mir_watch_assembly_title": "Voir les modules rejoindre la station en ordre chronologique"
+  "mir_watch_assembly_title": "Voir les modules rejoindre la station en ordre chronologique",
+  "fly_docking_title_iss": "Amarrage à l'ISS",
+  "fly_docking_title_mir": "Amarrage à Mir",
+  "fly_docking_title_tiangong": "Amarrage à Tiangong",
+  "fly_docking_title_soyuz": "Amarrage à Soyuz 19",
+  "fly_docking_beat_establish_iss": "Approche de l'ISS",
+  "fly_docking_beat_establish_mir": "Approche de Mir",
+  "fly_docking_beat_establish_tiangong": "Approche de Tiangong",
+  "fly_docking_beat_establish_soyuz": "Approche de Soyuz 19",
+  "fly_docking_beat_flyaround_soyuz": "Survol de Soyuz jusqu'à son axe d'amarrage"
 }

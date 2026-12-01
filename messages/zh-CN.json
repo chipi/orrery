@@ -1269,8 +1269,6 @@
   "fly_deploy_rms_antenna_stuck": "高增益天线卡住 · 设法晃松",
   "fly_deploy_rms_eva": "太空行走解开天线",
   "fly_deploy_rms_release": "机械臂释放",
-  "fly_docking_title": "与空间站对接",
-  "fly_docking_beat_establish": "接近空间站",
   "fly_docking_beat_burn": "接近启动点火",
   "fly_docking_beat_wp0": "航路点 0 · 空间站下方 {m} 米",
   "fly_docking_beat_wp1": "航路点 1 · 对接轴线上 {m} 米",
@@ -3900,5 +3898,14 @@
   "mir_timeline_title": "每个 Mir 舱段和到访飞行器加入空间站的先后时间线",
   "mir_toggle_timeline_aria": "切换 Mir 组装时间线",
   "mir_visitors_heading": "来访航天器",
-  "mir_watch_assembly_title": "按时间顺序观看空间站舱段加入过程"
+  "mir_watch_assembly_title": "按时间顺序观看空间站舱段加入过程",
+  "fly_docking_title_iss": "与国际空间站对接",
+  "fly_docking_title_mir": "与Mir对接",
+  "fly_docking_title_tiangong": "与天宫空间站对接",
+  "fly_docking_title_soyuz": "与Soyuz 19对接",
+  "fly_docking_beat_establish_iss": "接近国际空间站",
+  "fly_docking_beat_establish_mir": "接近Mir",
+  "fly_docking_beat_establish_tiangong": "接近天宫空间站",
+  "fly_docking_beat_establish_soyuz": "接近Soyuz 19",
+  "fly_docking_beat_flyaround_soyuz": "从Soyuz上方绕飞至对接轴线"
 }

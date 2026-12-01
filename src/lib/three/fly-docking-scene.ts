@@ -37,8 +37,35 @@ const NMI_PER_KM = 1 / 1.852;
 const TIANZHOU_LEN_M = 10.6;
 const MIN = 60;
 
+/** The Sun's direction in the station's frame (+x the flight, +y up, -z right of the flight) from
+ *  its elevation and its bearing clockwise from the flight. Pure. */
+export function dockingSunDir(sun: { elevDeg: number; bearingDeg: number }): THREE.Vector3 {
+  const el = (sun.elevDeg * Math.PI) / 180;
+  const az = (sun.bearingDeg * Math.PI) / 180;
+  return new THREE.Vector3(Math.cos(el) * Math.cos(az), Math.sin(el), -Math.cos(el) * Math.sin(az));
+}
+
 /** The stations drawn whole, in metres: their length, the port's face to the far end. */
-const WHOLE_LEN_M = { tiangong: TIANHE_LEN_M, mir: MIR_CORE_LEN_M } as const;
+/** Soyuz 19 drawn on the 7K-OK outline (capsules-classic.ts), nose to engine. */
+const SOYUZ_LEN_M = 7.95;
+const WHOLE_LEN_M = { tiangong: TIANHE_LEN_M, mir: MIR_CORE_LEN_M, soyuz: SOYUZ_LEN_M } as const;
+
+/**
+ * A showcase Soyuz (standing nose up, its port on top) as a docking target, laid like the stations:
+ * along +x, the port's face on the origin, the body behind it, `userData.dockingPort` kept.
+ */
+export function soyuzAsTarget(soyuz: THREE.Group): THREE.Group {
+  const port = soyuz.userData.dockingPort as THREE.Object3D;
+  soyuz.updateMatrixWorld(true);
+  const faceY = port.getWorldPosition(new THREE.Vector3()).y;
+  // nose up (+y) turned to +x
+  soyuz.rotation.z = -Math.PI / 2;
+  soyuz.position.x = -faceY;
+  const g = new THREE.Group();
+  g.add(soyuz);
+  g.userData.dockingPort = port;
+  return g;
+}
 
 /** Which way the port faces (+1 forward, the direction of flight; -1 aft), how far its face stands
  *  from the station's centre along that way, and the station's length along that axis (m). */
@@ -419,13 +446,18 @@ export function createFlyDocking(
   const steps = dockingSteps(profile);
   const at = (id: string) => stepOf(profile, id);
 
-  // The Sun on the orbit-normal side the cameras take (-z), a little above and ahead (ESTIMATE:
-  // the Sun's direction at the docking is not modelled), so the craft and the port face it. On the
-  // R-bar the craft comes up belly first: the Sun a little below the local horizontal (it can be,
-  // down to the horizon's 19.8 deg dip at 400 km), so the belly and the port's face are lit.
+  // The Sun where it stood at the docking (W8-S21, the profile's `sun`), in the station's own
+  // frame before the R-bar turn: +x ahead, +y up, -z the cameras' side (right of the flight). A
+  // Sun below the local horizontal but above the Earth's limb (down to its dip, about 20 deg at
+  // 400 km) lights the station while the ground below is in night: Demo-2 came in minutes before
+  // orbital sunset. Without one, the Sun on the cameras' side, a little above and ahead
+  // (ESTIMATE), so the craft and the port face it; on the R-bar a little below the horizontal,
+  // so the belly and the port's face are lit.
+  const sunPos = profile.sun
+    ? dockingSunDir(profile.sun).multiplyScalar(700)
+    : new THREE.Vector3(260, profile.rBar ? -120 : 200, -620);
   scene.traverse((o) => {
-    if ((o as THREE.DirectionalLight).isDirectionalLight)
-      o.position.set(260, profile.rBar ? -120 : 200, -620);
+    if ((o as THREE.DirectionalLight).isDirectionalLight) o.position.copy(sunPos);
   });
   const station = models.station;
   const { dir } = portFacing(profile);
@@ -473,7 +505,15 @@ export function createFlyDocking(
   const k = Math.max(1, chaserBox.getSize(new THREE.Vector3()).length() / 20);
   // A shot's offset in the gravity frame (+x ahead, +y zenith) into the scene's: on the R-bar the
   // zenith is -x and ahead is +y.
-  const G = (v: THREE.Vector3) => (profile.rBar ? V(-v.y, v.x, v.z) : v.clone());
+  // The cameras stand on the station's sunlit side of the orbit plane: the shots below are written
+  // for the right of the flight (-z), and a Sun on the left (Demo-2 and STS-71, W8-S21) mirrors
+  // them, or they filmed the shadowed face.
+  const zSide = profile.sun && dockingSunDir(profile.sun).z > 0 ? -1 : 1;
+  const G = (v: THREE.Vector3) => {
+    const w = profile.rBar ? V(-v.y, v.x, v.z) : v.clone();
+    w.z *= zSide;
+    return w;
+  };
   const UP = new THREE.Vector3(0, 1, 0);
   // the same, turned round, for an aft port
   const portInAft = portInYaw.clone().applyAxisAngle(UP, Math.PI);
@@ -562,6 +602,7 @@ export function createFlyDocking(
       // on a phone the eye swings toward the docking axis, foreshortening the craft-to-port line
       const o = (portrait ? V(off.x + 0.9, off.y, off.z) : off.clone()).normalize();
       o.x *= dir;
+      o.z *= zSide;
       return { position: look.clone().addScaledVector(o, sep * 1.5 * fit), look, fov };
     };
     const legSteps = steps.filter((s) => s.phase === 'leg');
@@ -589,7 +630,7 @@ export function createFlyDocking(
           {
             position: portWorld
               .clone()
-              .add(V(dir * 48, 16, -38).multiplyScalar(fit * Math.sqrt(k))),
+              .add(V(dir * 48, 16, -38 * zSide).multiplyScalar(fit * Math.sqrt(k))),
             look: portWorld.clone().add(V(-dir * 4, -1, 0)),
             fov: 40,
           },

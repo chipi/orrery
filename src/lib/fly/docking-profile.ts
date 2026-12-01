@@ -40,6 +40,8 @@ export const TARGET_PORTS = {
   iss: ['harmony-forward', 'zvezda-aft'],
   tiangong: ['tianhe-forward'],
   mir: ['mir-forward', 'kristall-apas'],
+  // Apollo–Soyuz: the target is Soyuz 19 itself, its APAS-75 on the orbital module's nose
+  soyuz: ['soyuz-apas'],
 } as const;
 export type DockingTarget = keyof typeof TARGET_PORTS;
 
@@ -87,6 +89,12 @@ export interface DockingProfileRaw {
   captureMet: string;
   /** The hooks or latches closed (hard capture), when a source times it apart from contact. */
   hardDockMet?: string;
+  /** The Sun at the docking (W8-S21): its elevation above the station's local horizontal (the
+   *  same as at the ground point beneath it, so it also says whether the Earth below is in day,
+   *  dusk or night) and its bearing from the direction of flight, clockwise (90 = right, 180 =
+   *  astern). Computed from the docking time and where the station was; `note` says which parts
+   *  are sourced and which estimated. */
+  sun?: { elevDeg: number; bearingDeg: number; note: string };
   /** The ships already docked on the date, by port (HTV-9 drawn at its real size; the Soyuz and
    *  Progress are the /iss diagram models). */
   neighbours: DockingNeighbour[];
@@ -121,6 +129,14 @@ export function isValidDockingProfile(d: unknown): d is DockingProfileRaw {
   for (const k of ['launchZeroUtc', 'stationDate'])
     if (typeof p[k] !== 'string' || Number.isNaN(Date.parse(p[k] as string))) return false;
   if (!isPos(p.altitudeKm)) return false;
+  if (p.sun !== undefined) {
+    const sun = p.sun as Record<string, unknown>;
+    if (!sun || typeof sun !== 'object') return false;
+    const { elevDeg, bearingDeg, note } = sun;
+    if (typeof elevDeg !== 'number' || Math.abs(elevDeg) > 90) return false;
+    if (typeof bearingDeg !== 'number' || bearingDeg < 0 || bearingDeg >= 360) return false;
+    if (typeof note !== 'string' || !note) return false;
+  }
   const capture = parseGet(p.captureMet);
   if (capture == null) return false;
   if (p.hardDockMet !== undefined) {

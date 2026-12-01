@@ -1269,8 +1269,6 @@
   "fly_deploy_rms_antenna_stuck": "Antena de alto ganho travada · sacudindo-a",
   "fly_deploy_rms_eva": "Uma caminhada espacial solta a antena",
   "fly_deploy_rms_release": "Liberado pelo braço",
-  "fly_docking_title": "Acoplamento com a estação",
-  "fly_docking_beat_establish": "Aproximando-se da estação",
   "fly_docking_beat_burn": "Queima de início da aproximação",
   "fly_docking_beat_wp0": "Ponto de passagem 0 · {m} m abaixo da estação",
   "fly_docking_beat_wp1": "Ponto de passagem 1 · {m} m à frente, no eixo de acoplamento",
@@ -3900,5 +3898,14 @@
   "mir_timeline_title": "Linha do tempo cronológica de quando cada módulo + visitante se juntou à estação Mir",
   "mir_toggle_timeline_aria": "Mostrar/ocultar a linha do tempo de montagem da Mir",
   "mir_visitors_heading": "VEÍCULOS VISITANTES",
-  "mir_watch_assembly_title": "Assistir os módulos da estação se juntarem em ordem cronológica"
+  "mir_watch_assembly_title": "Assistir os módulos da estação se juntarem em ordem cronológica",
+  "fly_docking_title_iss": "Acoplamento com a EEI",
+  "fly_docking_title_mir": "Acoplamento com a Mir",
+  "fly_docking_title_tiangong": "Acoplamento com a Tiangong",
+  "fly_docking_title_soyuz": "Acoplamento com a Soyuz 19",
+  "fly_docking_beat_establish_iss": "Aproximando-se da EEI",
+  "fly_docking_beat_establish_mir": "Aproximando-se da Mir",
+  "fly_docking_beat_establish_tiangong": "Aproximando-se da Tiangong",
+  "fly_docking_beat_establish_soyuz": "Aproximando-se da Soyuz 19",
+  "fly_docking_beat_flyaround_soyuz": "Voo por cima da Soyuz até o eixo de acoplamento"
 }

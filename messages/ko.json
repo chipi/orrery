@@ -1269,8 +1269,6 @@
   "fly_deploy_rms_antenna_stuck": "고이득 안테나 걸림 · 흔들어 풀기",
   "fly_deploy_rms_eva": "우주 유영으로 안테나를 풂",
   "fly_deploy_rms_release": "팔에서 놓아줌",
-  "fly_docking_title": "정거장 도킹",
-  "fly_docking_beat_establish": "정거장에 접근",
   "fly_docking_beat_burn": "접근 개시 연소",
   "fly_docking_beat_wp0": "웨이포인트 0 · 정거장 아래 {m} m",
   "fly_docking_beat_wp1": "웨이포인트 1 · 도킹 축 위 {m} m",
@@ -3900,5 +3898,14 @@
   "mir_timeline_title": "각 Mir 모듈과 방문 우주선이 정거장에 결합한 시점의 시간순 타임라인",
   "mir_toggle_timeline_aria": "Mir 조립 타임라인 전환",
   "mir_visitors_heading": "방문 우주선",
-  "mir_watch_assembly_title": "우주정거장의 모듈이 시간순으로 결합하는 과정 보기"
+  "mir_watch_assembly_title": "우주정거장의 모듈이 시간순으로 결합하는 과정 보기",
+  "fly_docking_title_iss": "ISS 도킹",
+  "fly_docking_title_mir": "Mir 도킹",
+  "fly_docking_title_tiangong": "Tiangong 도킹",
+  "fly_docking_title_soyuz": "Soyuz 19 도킹",
+  "fly_docking_beat_establish_iss": "ISS에 접근",
+  "fly_docking_beat_establish_mir": "Mir에 접근",
+  "fly_docking_beat_establish_tiangong": "Tiangong에 접근",
+  "fly_docking_beat_establish_soyuz": "Soyuz 19에 접근",
+  "fly_docking_beat_flyaround_soyuz": "Soyuz 위로 돌아 도킹 축으로"
 }

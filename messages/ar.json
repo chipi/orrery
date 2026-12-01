@@ -1269,8 +1269,6 @@
   "fly_deploy_rms_antenna_stuck": "الهوائي عالي الكسب عالق · محاولة هزّه",
   "fly_deploy_rms_eva": "سير في الفضاء يحرّر الهوائي",
   "fly_deploy_rms_release": "الذراع تُفلت المرصد",
-  "fly_docking_title": "الالتحام بالمحطة",
-  "fly_docking_beat_establish": "الاقتراب من المحطة",
   "fly_docking_beat_burn": "إشعال بدء الاقتراب",
   "fly_docking_beat_wp0": "نقطة الطريق 0 · {m} م أسفل المحطة",
   "fly_docking_beat_wp1": "نقطة الطريق 1 · {m} م على محور الالتحام",
@@ -3900,5 +3898,14 @@
   "mir_timeline_title": "الجدول الزمني الترتيبي لانضمام كل وحدة وزائر من Mir إلى المحطة",
   "mir_toggle_timeline_aria": "تبديل الجدول الزمني لتجميع Mir",
   "mir_visitors_heading": "المركبات الزائرة",
-  "mir_watch_assembly_title": "شاهد انضمام وحدات المحطة حسب الترتيب الزمني"
+  "mir_watch_assembly_title": "شاهد انضمام وحدات المحطة حسب الترتيب الزمني",
+  "fly_docking_title_iss": "الالتحام بمحطة الفضاء الدولية",
+  "fly_docking_title_mir": "الالتحام بمحطة Mir",
+  "fly_docking_title_tiangong": "الالتحام بمحطة Tiangong",
+  "fly_docking_title_soyuz": "الالتحام بـ Soyuz 19",
+  "fly_docking_beat_establish_iss": "الاقتراب من محطة الفضاء الدولية",
+  "fly_docking_beat_establish_mir": "الاقتراب من محطة Mir",
+  "fly_docking_beat_establish_tiangong": "الاقتراب من محطة Tiangong",
+  "fly_docking_beat_establish_soyuz": "الاقتراب من Soyuz 19",
+  "fly_docking_beat_flyaround_soyuz": "التحليق فوق Soyuz إلى محور الالتحام"
 }

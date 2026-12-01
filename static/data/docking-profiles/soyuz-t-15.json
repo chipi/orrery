@@ -34,7 +34,7 @@
     "Mir's core: the node sphere's and the small section's sizes, every section length but the work compartment's 7.6 m, the wings' width and place, the docking units' shapes",
     "the launch second: Spacefacts gives 12:33:08.879, Weebau and Wikipedia 12:33:09",
     "the altitude: 332 x 339 km (Orbital Focus), drawn at 335 km",
-    "the Sun's direction"
+    "sun"
   ],
   "provenance": [
     {
@@ -61,5 +61,10 @@
       "l": "Mir core data (RDA): 13.13 m long; the solar wings spanning 20.73 m",
       "u": "https://rdataspace.github.io/station_mir/mir-tech-core-module.html"
     }
-  ]
+  ],
+  "sun": {
+    "elevDeg": 9.6,
+    "bearingDeg": 165,
+    "note": "Position ESTIMATE, not sourced: a pass over the USSR's ground stations taken, 50N 50E. The Sun computed for 13:38 UTC: the station sunlit over the European and central USSR, in Earth's shadow only east of about 100E."
+  }
 }

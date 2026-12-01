@@ -1955,10 +1955,8 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       const range = camera.position.distanceTo(vehicle.position);
       marker.visible = core.r / (range * Math.tan((camera.fov * Math.PI) / 360)) < 0.02;
     }
-    // Vostok after the ejection follows the cosmonaut, not the capsule. The shadow shot leaves
-    // the craft out of frame on purpose: its shadow is the subject.
+    // The shadow shot leaves the craft out of frame on purpose: its shadow is the subject.
     if (
-      (ejectT == null || s.t < ejectT) &&
       shotAt(shots, s.t).kind !== 'shadow' &&
       shotAt(shots, s.t).kind !== 'crane' &&
       shotAt(shots, s.t).kind !== 'leg' &&
@@ -1990,10 +1988,26 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   // along its line of sight until they sit inside the usable frame. It never pushes in: a wide
   // shot stays wide. A function of the pose, so a scrub is exact.
   const FRAME_X = 0.94;
+  const FRAME_X_PAIR = 0.6;
   const FRAME_TOP = 0.86;
   const FRAME_BOTTOM = -0.74; // above the play bar
   const corner = new THREE.Vector3();
   const craftCorners: THREE.Vector3[] = [];
+  const meshBox = new THREE.Box3();
+  const drawnBox = (root: THREE.Object3D): THREE.Box3 | null => {
+    const box = new THREE.Box3();
+    const visit = (o: THREE.Object3D) => {
+      if (!o.visible) return;
+      const m = o as THREE.Mesh;
+      if (m.isMesh) {
+        if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+        box.union(meshBox.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld));
+      }
+      for (const c of o.children) visit(c);
+    };
+    visit(root);
+    return box.isEmpty() ? null : box;
+  };
   const keepCraftInFrame = (t: number, camY: number, aim: THREE.Vector3, groundY: number): void => {
     craftCorners.length = 0;
     model.root.updateMatrixWorld(true);
@@ -2007,28 +2021,34 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
             craftCorners.push(corner.add(o.position).applyMatrix4(m).clone());
           }
     };
-    // Landed and opened out (legs and arrays, petals): the span liveCore frames, about the craft.
+    // An airbag lander: what is drawn in its ball (bags, lander, opened petals). A sphere of the
+    // ball's size missed Luna 9's bag halves falling away and the petals opening, both cut at the
+    // sides on a phone (F7).
+    const ballDrawn = ball && model.lander.visible ? drawnBox(ball.pivot) : null;
+    // Landed and opened out (legs and arrays): the span liveCore frames, about the craft.
     const opened =
-      model.landedFrame && touchdownT != null && t >= touchdownT
+      !ballDrawn && model.landedFrame && touchdownT != null && t >= touchdownT
         ? model.landedFrame
-        : ball?.openSpan && petalsT != null && t >= petalsT
-          ? { cy: ball.restY, r: ball.openSpan * 0.6 }
-          : undefined;
-    if (opened) {
+        : undefined;
+    const addDrawn = (box: THREE.Box3) => {
+      for (const x of [box.min.x, box.max.x])
+        for (const y of [box.min.y, box.max.y])
+          for (const z of [box.min.z, box.max.z]) craftCorners.push(new THREE.Vector3(x, y, z));
+    };
+    if (ballDrawn) {
+      addDrawn(ballDrawn);
+    } else if (opened) {
       const h = new THREE.Vector3().setScalar(opened.r);
       const c = new THREE.Vector3(0, camY + opened.cy, 0);
       for (const sx of [-1, 1])
         for (const sy of [-1, 1])
           for (const sz of [-1, 1])
             craftCorners.push(c.clone().add(new THREE.Vector3(sx * h.x, sy * h.y, sz * h.z)));
-    } else if (ball && model.lander.visible) {
-      const r = new THREE.Vector3().setScalar(ballR);
-      add(new THREE.Box3(r.clone().negate(), r), ball.pivot, false);
     }
     // The craft only: a jettisoned backshell or heat shield, or a sky crane flying off after the
     // cut, leaves the frame as it should; fitting them pulled the camera far back.
     for (const p of parts) {
-      if (opened || !p.o.visible || !p.o.parent) continue;
+      if (opened || ballDrawn || !p.o.visible || !p.o.parent) continue;
       if (
         p.o !== model.lander &&
         !(p.o === model.descentStage && (touchdownT == null || t < touchdownT))
@@ -2036,14 +2056,25 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
         continue;
       add(p.box, p.o, true);
     }
+    // Vostok after the ejection: the cosmonaut on the seat, then under the personal chute, is the
+    // story; nothing else frames them (F7 audit: out of frame in ~85% of the samples).
+    const seatDrawn = ejectT != null && t >= ejectT && ejSeatG ? drawnBox(ejSeatG) : null;
     if (!craftCorners.length) return;
+    if (seatDrawn) {
+      addDrawn(seatDrawn);
+      // Aimed at the capsule, the cosmonaut sat at the frame's edge, under the desktop dossier.
+      new THREE.Box3().setFromPoints(craftCorners).getCenter(aim);
+      camera.lookAt(aim);
+    }
+    // The pair spreads sideways: on a wide screen the cosmonaut ended under the dossier panel.
+    const frameX = seatDrawn && camera.aspect > 1 ? FRAME_X_PAIR : FRAME_X;
     const fits = (): boolean => {
       camera.updateMatrixWorld(true);
       for (const w of craftCorners) {
         corner.copy(w).applyMatrix4(camera.matrixWorldInverse);
         if (corner.z > -camera.near) return false;
         corner.copy(w).project(camera);
-        if (Math.abs(corner.x) > FRAME_X || corner.y > FRAME_TOP || corner.y < FRAME_BOTTOM)
+        if (Math.abs(corner.x) > frameX || corner.y > FRAME_TOP || corner.y < FRAME_BOTTOM)
           return false;
       }
       return true;

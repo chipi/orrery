@@ -267,6 +267,114 @@ describe('the craft stays in frame on desktop and phone', () => {
   );
 });
 
+/**
+ * F7: on a phone the airbag landers were cut at the sides in their last seconds (Pathfinder,
+ * Spirit and Opportunity's opened petals; Luna 9's bag halves falling away). The frame fitted a
+ * guessed sphere and opened span, not what is drawn. From the bounce to the end, the ball (bags,
+ * lander, opened petals) is wholly inside the frame above the play bar.
+ */
+describe('an airbag lander stays whole in a phone frame to the end', () => {
+  it.each(['mars-pathfinder', 'spirit', 'opportunity', 'luna9'])(
+    '%s',
+    async (id) => {
+      await preloadDescentModels();
+      const raw = JSON.parse(
+        readFileSync(`static/data/descent-profiles/${id}.json`, 'utf-8'),
+      ) as RawDescentProfile & { body: string };
+      const sum = integrateDescent(expandDescentProfile(raw));
+      const scene = createDescentScene({
+        aspect: 390 / 844,
+        body: raw.body as never,
+        siteId: id,
+        durationS: sum.totalDurationS,
+        events: sum.events,
+      });
+      const shown = (o: THREE.Object3D) => {
+        for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return false;
+        return true;
+      };
+      const pivot = scene.scene.getObjectByName('airbagBall')!;
+      const cutAt: string[] = [];
+      const dur = sum.totalDurationS;
+      for (let t = dur * 0.6; t <= dur; t += dur / 80) {
+        scene.setState(sampleDescentAt(sum.states, t), sampleDescentAt(sum.states, t - 2));
+        scene.scene.updateMatrixWorld(true);
+        const box = new THREE.Box3();
+        pivot.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (!m.isMesh || !shown(m)) return;
+          m.geometry.computeBoundingBox();
+          box.union(m.geometry.boundingBox!.clone().applyMatrix4(m.matrixWorld));
+        });
+        if (box.isEmpty()) continue;
+        for (const x of [box.min.x, box.max.x])
+          for (const y of [box.min.y, box.max.y])
+            for (const z of [box.min.z, box.max.z]) {
+              const p = new THREE.Vector3(x, y, z).project(scene.camera);
+              if (Math.abs(p.x) > 1 || p.y > 0.9 || p.y < -0.78)
+                cutAt.push(`t ${t.toFixed(0)}: ${p.x.toFixed(2)}, ${p.y.toFixed(2)}`);
+            }
+      }
+      expect([...new Set(cutAt.map((c) => c.split(':')[0]))]).toEqual([]);
+      scene.dispose();
+    },
+    15_000,
+  );
+});
+
+describe('Vostok after the ejection keeps the cosmonaut in frame', () => {
+  it.each([
+    ['vostok-1', 1.6],
+    ['vostok-1', 390 / 844],
+    ['vostok-3', 1.6],
+    ['vostok-6', 390 / 844],
+  ])(
+    '%s at aspect %f',
+    async (id, aspect) => {
+      await preloadDescentModels();
+      const raw = JSON.parse(
+        readFileSync(`static/data/descent-profiles/${id}.json`, 'utf-8'),
+      ) as RawDescentProfile & { body: string };
+      const sum = integrateDescent(expandDescentProfile(raw));
+      const scene = createDescentScene({
+        aspect,
+        body: raw.body as never,
+        siteId: id,
+        durationS: sum.totalDurationS,
+        events: sum.events,
+      });
+      const shown = (o: THREE.Object3D) => {
+        for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return false;
+        return true;
+      };
+      const seat = scene.scene.getObjectByName('cosmonaut-seat')!;
+      const ej = sum.events.find((e) => e.type === 'eject')!.t;
+      const step = (sum.totalDurationS - ej) / 60;
+      let samples = 0;
+      const out: string[] = [];
+      for (let t = ej + step; t <= sum.totalDurationS; t += step) {
+        scene.setState(sampleDescentAt(sum.states, t), sampleDescentAt(sum.states, t - 2));
+        scene.scene.updateMatrixWorld(true);
+        const box = new THREE.Box3();
+        seat.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (!m.isMesh || !shown(m)) return;
+          m.geometry.computeBoundingBox();
+          box.union(m.geometry.boundingBox!.clone().applyMatrix4(m.matrixWorld));
+        });
+        samples++;
+        const c = box.getCenter(new THREE.Vector3()).project(scene.camera);
+        if (c.z > 1 || Math.abs(c.x) > 1 || Math.abs(c.y) > 1) out.push(`t ${(t - ej).toFixed(0)}`);
+      }
+      // Before the fix the shot stayed on the capsule: out in about 85% of the samples.
+      expect(samples).toBeGreaterThan(50);
+      expect(out).toEqual([]);
+      scene.dispose();
+    },
+    20_000,
+  );
+});
+
 /** B1 (a): five Apollo command modules turned over apex-down in the water and were righted. */
 describe('Apollo stable II after splashdown', () => {
   it('Apollo 12 turns apex-down, then the bags right it', async () => {

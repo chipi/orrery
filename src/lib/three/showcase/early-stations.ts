@@ -152,7 +152,6 @@ function solarBlade(
 function buildSkylab(opts: { asFound?: boolean } = {}): THREE.Group {
   const g = new THREE.Group();
   const white = mat(0xe3e3de, 0.2, 0.55);
-  const hull = mat(0xd9dad6, 0.45, 0.5);
   const band = mat(0x2a2b2f, 0.3, 0.6);
   const truss = mat(0x9a9da3, 0.7, 0.45);
   const dark = mat(0x16171b, 0.4, 0.6);
@@ -177,8 +176,9 @@ function buildSkylab(opts: { asFound?: boolean } = {}): THREE.Group {
     const a = (i / 24) * TAU;
     strap(g, truss, SKY_R, a, 0.1, 1.65, 0.1, 0.05);
   }
-  // as found, the wall the shield had covered was bare and gold-coloured (NASA sl2-04-248)
-  cyl(g, opts.asFound ? mat(0xc9a24e, 0.6, 0.35) : hull, SKY_R, SKY_R, 1.7, OWS_TOP, 64);
+  // the wall the shield had covered, bare and gold-coloured as found (NASA sl2-04-248); the shield
+  // was never replaced, so it stays gold round the parasol and later the twin-pole sail
+  cyl(g, mat(0xc9a24e, 0.6, 0.35), SKY_R, SKY_R, 1.7, OWS_TOP, 64);
   torus(g, truss, SKY_R + 0.01, 0.05, 1.7);
   torus(g, truss, SKY_R + 0.01, 0.05, OWS_TOP);
   for (const y of [5.2, 9.0, 12.4]) torus(g, truss, SKY_R + 0.008, 0.035, y);

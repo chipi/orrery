@@ -151,6 +151,9 @@ const tiangongVisitorSchema = loadSchema('tiangong-visitor.schema.json');
 const mirModuleSchema = loadSchema('mir-module.schema.json');
 const mirModuleOverlaySchema = loadSchema('mir-module-overlay.schema.json');
 const mirVisitorSchema = loadSchema('mir-visitor.schema.json');
+const skylabModuleSchema = loadSchema('skylab-module.schema.json');
+const skylabModuleOverlaySchema = loadSchema('skylab-module-overlay.schema.json');
+const skylabVisitorSchema = loadSchema('skylab-visitor.schema.json');
 // PRD-008 / ADR-034 — /science encyclopedia.
 const scienceSectionSchema = loadSchema('science-section.schema.json');
 const scienceSectionOverlaySchema = loadSchema('science-section-overlay.schema.json');
@@ -207,6 +210,9 @@ const validateTiangongVisitors = ajv.compile(tiangongVisitorSchema);
 const validateMirModules = ajv.compile(mirModuleSchema);
 const validateMirModuleOverlay = ajv.compile(mirModuleOverlaySchema);
 const validateMirVisitors = ajv.compile(mirVisitorSchema);
+const validateSkylabModules = ajv.compile(skylabModuleSchema);
+const validateSkylabModuleOverlay = ajv.compile(skylabModuleOverlaySchema);
+const validateSkylabVisitors = ajv.compile(skylabVisitorSchema);
 const validateScienceSection = ajv.compile(scienceSectionSchema);
 const validateScienceSectionOverlay = ajv.compile(scienceSectionOverlaySchema);
 const validateScienceTabIntro = ajv.compile(scienceTabIntroSchema);
@@ -746,6 +752,8 @@ validateFile(join(DATA_ROOT, 'tiangong-modules.json'), validateTiangongModules);
 validateFile(join(DATA_ROOT, 'tiangong-visitors.json'), validateTiangongVisitors);
 validateFile(join(DATA_ROOT, 'mir-modules.json'), validateMirModules);
 validateFile(join(DATA_ROOT, 'mir-visitors.json'), validateMirVisitors);
+validateFile(join(DATA_ROOT, 'skylab-modules.json'), validateSkylabModules);
+validateFile(join(DATA_ROOT, 'skylab-visitors.json'), validateSkylabVisitors);
 // ADR-046 Milestone C: image provenance + license waivers.
 validateFile(join(DATA_ROOT, 'image-provenance.json'), validateImageProvenance);
 validateFile(join(DATA_ROOT, 'license-waivers.json'), validateLicenseWaivers);
@@ -821,6 +829,7 @@ for (const f of [
   'small-body-galleries',
   'tiangong-galleries',
   'mir-galleries',
+  'skylab-galleries',
 ]) {
   validateFile(join(DATA_ROOT, `${f}.json`), validateGalleryCounts);
 }
@@ -840,6 +849,7 @@ for (const f of [
   'black-holes',
   'tiangong-modules',
   'mir-modules',
+  'skylab-modules',
 ]) {
   validateFile(join(DATA_ROOT, `${f}-hero-overrides.json`), validateHeroOverrides);
 }
@@ -1571,6 +1581,12 @@ if (existsSync(i18nDir)) {
       const dir = join(i18nDir, locale, sub);
       if (existsSync(dir))
         for (const file of listJson(dir)) validateFile(file, validateMirModuleOverlay);
+    }
+    // Skylab module and visitor overlays (the /skylab page; the same shape)
+    for (const sub of ['skylab-modules', 'skylab-visitors']) {
+      const dir = join(i18nDir, locale, sub);
+      if (existsSync(dir))
+        for (const file of listJson(dir)) validateFile(file, validateSkylabModuleOverlay);
     }
     // Fleet overlays per locale (PRD-012 v0.2 Phase G). Nested by
     // category subdirectory matching static/data/fleet/{category}/{id}.json.

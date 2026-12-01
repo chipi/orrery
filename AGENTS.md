@@ -70,6 +70,7 @@ The eleven primary nav destinations:
 | `/iss` | ISS Explorer (18 pickable modules + visiting spacecraft) | `src/routes/iss/+page.svelte` |
 | `/tiangong` | Tiangong Explorer (Tianhe + Wentian + Mengtian with module overlays) | `src/routes/tiangong/+page.svelte` |
 | `/mir` | Mir Explorer (the 1996 station, seven modules, Space Shuttle Atlantis docked; ADR-099) | `src/routes/mir/+page.svelte` |
+| `/skylab` | Skylab Explorer (the station after its 1973 repair, five modules, an Apollo CSM docked; ADR-102) | `src/routes/skylab/+page.svelte` |
 | `/science` | Encyclopedia (sections × 10 tabs + Space-101 landing; counts in the TA.md generated block) | `src/routes/science/+page.svelte` |
 | `/fleet` | Spaceflight Fleet (entries across the categories `launcher`, `crewed-spacecraft`, `cargo-spacecraft`, `station`, `rover`, `lander`, `orbiter`, `observatory`, `space-suit`, `constellation`, `launch-site`, `engine` — with bidirectional cross-links; counts in the TA.md generated block) | `src/routes/fleet/+page.svelte` |
 
@@ -167,7 +168,7 @@ Superseded (do not use): ADR-002 (vanilla JS), ADR-003 (Vite standalone), ADR-00
 │   │   │   ├── ScienceChip.svelte             ← cross-screen `?` chip (ADR-036)
 │   │   │   ├── FlightDirectorBanner.svelte    ← /fly 5-phase narration
 │   │   │   ├── WhyPopover.svelte              ← inline value-explanations
-│   │   │   ├── StationModulePanel.svelte      ← shared by /iss + /tiangong + /mir
+│   │   │   ├── StationModulePanel.svelte      ← shared by /iss + /tiangong + /mir + /skylab
 │   │   │   ├── ObservatoryShowcase.svelte     ← /science 12-shot strip (v0.6)
 │   │   │   └── ...
 │   │   ├── data.ts                       ← fetch + cache + i18n shallow merge (ADR-017)
@@ -423,7 +424,7 @@ Fleet entries, surface sites, and other localised records follow the same base +
 | `static/data/moon-sites.json` (any new id) | `i18n-src/en-US/moon-sites/{id}.json` |
 | `static/data/mars-sites.json` (any new id) | `i18n-src/en-US/mars-sites/{id}.json` |
 | `static/data/science/{tab}/_index.json` (any new id) | `i18n-src/en-US/science/{tab}/{id}.json` + `static/data/science/{tab}/{id}.json` |
-| `static/data/iss-modules.json` / `static/data/tiangong-modules.json` / `static/data/mir-modules.json` / `static/data/mir-visitors.json` (any new id) | `i18n-src/en-US/{file}/{id}.json` |
+| `static/data/iss-modules.json` / `static/data/tiangong-modules.json` / `static/data/mir-modules.json` / `static/data/mir-visitors.json` / `static/data/skylab-modules.json` / `static/data/skylab-visitors.json` (any new id) | `i18n-src/en-US/{file}/{id}.json` |
 | `static/data/launches.json` (any new id) | (no overlay required — schema is monolingual) |
 
 `validate-data` enforces this at preflight (and pre-push) — missing overlays will fail before push. Since 0.9.8 the translations land in the same change: user-facing text ships in all 14 locales, and the `check-i18n-coverage` gate (`scripts/i18n-coverage-scan.mjs --gate`, reviewed exceptions in `scripts/i18n-tools/coverage-reviewed.json`) fails validate-data on English left in a locale file; `check-i18n-en-source` fails when an English string changes after its translations were checked (refresh `en-source-hashes.json` once they are — see `scripts/i18n-tools/README.md`). The runtime fallback to en-US still exists but is not a shipping path. **History note:** GH #83 (May 2026) shipped 11 constellation entries without overlays, causing CI e2e failures + a follow-up fix commit. Layer 1 validator (added that same day) prevents recurrence.

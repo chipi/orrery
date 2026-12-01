@@ -111,6 +111,12 @@
       href: '/mir',
       keywords: 'space station modules russia soviet shuttle',
     },
+    {
+      id: 'skylab',
+      label: m.nav_skylab(),
+      href: '/skylab',
+      keywords: 'space station modules nasa apollo telescope 1973',
+    },
     { id: 'science', label: m.nav_science(), href: '/science', keywords: 'encyclopedia physics' },
   ]);
 
@@ -141,6 +147,7 @@
     '/iss',
     '/tiangong',
     '/mir',
+    '/skylab',
     '/fly',
     '/plan',
   ];

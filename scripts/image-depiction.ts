@@ -24,6 +24,7 @@ export const VEHICLE_SURFACES = new Set([
   'iss-modules',
   'tiangong-modules',
   'mir-modules',
+  'skylab-modules',
   'earth-objects',
   'mars-sites',
   'moon-sites',

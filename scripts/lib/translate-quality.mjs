@@ -277,6 +277,13 @@ const GAZETTEER_SKIP = new Set([
   'Uchinoura Space Center',
   'Semnan Space Center',
   'Sohae Satellite Launching', // "Station" is stripped as a generic tail
+  // Skylab's parts (/skylab): descriptions every locale translates (Orbitalwerkstatt, 轨道工作舱);
+  // "Apollo Telescope Mount" stays a name, kept in Latin as the existing overlays do
+  'Orbital Workshop',
+  'Instrument Unit',
+  'Multiple Docking Adapter',
+  'Airlock', // "Airlock Module" once its generic tail is stripped
+  'Apollo CSM',
 ]);
 let GAZETTEER = null;
 /** Every entity name the data knows: en-US `name` fields of missions, spacecraft,

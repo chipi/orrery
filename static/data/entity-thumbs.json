@@ -136,7 +136,7 @@
     "sigma-7": "01",
     "skylab-1": "01",
     "skylab-2": "03",
-    "skylab-3": "01",
+    "skylab-3": "05",
     "skylab-4": "04",
     "slim": "01",
     "smart-1": "01",
@@ -681,6 +681,17 @@
     "soyuz-tm": "01",
     "space-shuttle": "01",
     "spektr": "01"
+   },
+   "none": []
+  },
+  "skylab-modules": {
+   "dir": "skylab-modules",
+   "slots": {
+    "airlock-module": "01",
+    "apollo-csm": "01",
+    "docking-adapter": "01",
+    "orbital-workshop": "01",
+    "telescope-mount": "01"
    },
    "none": []
   },

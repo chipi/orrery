@@ -364,10 +364,9 @@
    "position": "50% 20%"
   },
   "skylab-3": {
-   "slot": "01.jpg",
-   "reason": "crop position only: the centred cover crop cut the subject off",
-   "approved_at": "2026-11-08",
-   "position": "50% 25%"
+   "slot": "05.jpg",
+   "reason": "manual hero override — operator 2026-12-01: the crew's own view of the station as they arrived (sl3-114-1682)",
+   "approved_at": "2026-12-01"
   },
   "soyuz-1": {
    "slot": "01.jpg",

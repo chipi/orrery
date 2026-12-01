@@ -40,6 +40,7 @@ const SEED_ROUTES = [
   '/iss',
   '/tiangong',
   '/mir',
+  '/skylab',
   '/science',
   '/lab',
   '/live',

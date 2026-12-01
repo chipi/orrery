@@ -102,3 +102,4 @@
 | ADR-099 | Mir: one station model in metres, built up by date, shared by /mir, its AR replay and the T-15 and STS-71 dockings | Accepted | Nov 2026 |
 | ADR-100 | ISS: one station model in metres, built up by date, shared by /iss, its AR replay, the line-up and the Demo-2 and TM-31 dockings; replaces the diagram model | Accepted | Nov 2026 |
 | ADR-101 | /fly direction: every mission its own film; a per-mission table (era look, real onboard cameras, signature moment, tone) steers the directors, shots only where their facts hold | Proposed | Nov 2026 |
+| ADR-102 | Skylab: the showcase model, tagged and merged by module, as the /skylab station page; its timeline is the launch and the three crews | Accepted | Dec 2026 |

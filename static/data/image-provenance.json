@@ -126773,6 +126773,703 @@
       "pageid": 34870969,
       "nasa_id": null,
       "fetched_at": "2026-12-01T11:17:00.247Z"
+    },
+    {
+      "id": "1c7e70a2f1fd81a5",
+      "path": "/images/skylab-modules/orbital-workshop/01.webp",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (9600880)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/9600880",
+      "image_url": "https://images-assets.nasa.gov/image/9600880/9600880~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "9600880",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "649aba1a13448844",
+      "path": "/images/skylab-modules/orbital-workshop/01.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (9600880)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/9600880",
+      "image_url": "https://images-assets.nasa.gov/image/9600880/9600880~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "9600880",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "b2b7e473bf74f8ee",
+      "path": "/images/skylab-modules/orbital-workshop/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "View of Astronaut Owen Garriott in sleep restraints (sl3-111-1505)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sl3-111-1505",
+      "image_url": "https://images-assets.nasa.gov/image/sl3-111-1505/sl3-111-1505~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sl3-111-1505",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "e43af89897fa0a14",
+      "path": "/images/skylab-modules/orbital-workshop/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "View of Astronaut Owen Garriott in sleep restraints (sl3-111-1505)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sl3-111-1505",
+      "image_url": "https://images-assets.nasa.gov/image/sl3-111-1505/sl3-111-1505~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sl3-111-1505",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "e015b9114a1ba650",
+      "path": "/images/skylab-modules/orbital-workshop/03.webp",
+      "source_type": "nasa-images-api",
+      "title": "Astronaut Joseph Kerwin forms perfect sphere with water droplet (SL2-X9-730)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/SL2-X9-730",
+      "image_url": "https://images-assets.nasa.gov/image/SL2-X9-730/SL2-X9-730~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "SL2-X9-730",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "4525f685b314f16d",
+      "path": "/images/skylab-modules/orbital-workshop/03.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Astronaut Joseph Kerwin forms perfect sphere with water droplet (SL2-X9-730)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/SL2-X9-730",
+      "image_url": "https://images-assets.nasa.gov/image/SL2-X9-730/SL2-X9-730~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "SL2-X9-730",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "b791406d35ba0f8f",
+      "path": "/images/skylab-modules/airlock-module/01.webp",
+      "source_type": "nasa-images-api",
+      "title": "Astronaut Edward Gibson sails through airlock module hatch (sl4-150-5074)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sl4-150-5074",
+      "image_url": "https://images-assets.nasa.gov/image/sl4-150-5074/sl4-150-5074~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sl4-150-5074",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "544bd1793d6315c8",
+      "path": "/images/skylab-modules/airlock-module/01.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Astronaut Edward Gibson sails through airlock module hatch (sl4-150-5074)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sl4-150-5074",
+      "image_url": "https://images-assets.nasa.gov/image/sl4-150-5074/sl4-150-5074~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sl4-150-5074",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "9d0970f87dc1ead9",
+      "path": "/images/skylab-modules/airlock-module/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7017242)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7017242",
+      "image_url": "https://images-assets.nasa.gov/image/7017242/7017242~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7017242",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "e19df723dca85e4d",
+      "path": "/images/skylab-modules/airlock-module/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7017242)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7017242",
+      "image_url": "https://images-assets.nasa.gov/image/7017242/7017242~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7017242",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "95ac2a40ae253d88",
+      "path": "/images/skylab-modules/airlock-module/03.webp",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7027868)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7027868",
+      "image_url": "https://images-assets.nasa.gov/image/7027868/7027868~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7027868",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "78326a3d35a51e06",
+      "path": "/images/skylab-modules/airlock-module/03.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7027868)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7027868",
+      "image_url": "https://images-assets.nasa.gov/image/7027868/7027868~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7027868",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "f82c5c57cd8770ea",
+      "path": "/images/skylab-modules/docking-adapter/01.webp",
+      "source_type": "nasa-images-api",
+      "title": "Astronaut Owen Garriott at the Apollo Telescope Mount console (sl3-108-1288)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sl3-108-1288",
+      "image_url": "https://images-assets.nasa.gov/image/sl3-108-1288/sl3-108-1288~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sl3-108-1288",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "1311f07eb08a750a",
+      "path": "/images/skylab-modules/docking-adapter/01.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Astronaut Owen Garriott at the Apollo Telescope Mount console (sl3-108-1288)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sl3-108-1288",
+      "image_url": "https://images-assets.nasa.gov/image/sl3-108-1288/sl3-108-1288~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sl3-108-1288",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "9aa2db5bc1ee5568",
+      "path": "/images/skylab-modules/docking-adapter/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (SL)-4 - Inflight (Crew) (S74-17306)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S74-17306",
+      "image_url": "https://images-assets.nasa.gov/image/S74-17306/S74-17306~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S74-17306",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "2309002bd48a699d",
+      "path": "/images/skylab-modules/docking-adapter/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (SL)-4 - Inflight (Crew) (S74-17306)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S74-17306",
+      "image_url": "https://images-assets.nasa.gov/image/S74-17306/S74-17306~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S74-17306",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "30302a54d05ab1e3",
+      "path": "/images/skylab-modules/docking-adapter/03.webp",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7020702)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7020702",
+      "image_url": "https://images-assets.nasa.gov/image/7020702/7020702~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7020702",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "ed7b75c17f6204ea",
+      "path": "/images/skylab-modules/docking-adapter/03.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7020702)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7020702",
+      "image_url": "https://images-assets.nasa.gov/image/7020702/7020702~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7020702",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "4c18c3062d33d6f7",
+      "path": "/images/skylab-modules/telescope-mount/01.webp",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7019987)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7019987",
+      "image_url": "https://images-assets.nasa.gov/image/7019987/7019987~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7019987",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "134121f39dd39f35",
+      "path": "/images/skylab-modules/telescope-mount/01.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7019987)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7019987",
+      "image_url": "https://images-assets.nasa.gov/image/7019987/7019987~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7019987",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "159713872529036e",
+      "path": "/images/skylab-modules/telescope-mount/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7023006)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7023006",
+      "image_url": "https://images-assets.nasa.gov/image/7023006/7023006~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7023006",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "f00653c57d4939fb",
+      "path": "/images/skylab-modules/telescope-mount/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7023006)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7023006",
+      "image_url": "https://images-assets.nasa.gov/image/7023006/7023006~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7023006",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "c395b710040d4f28",
+      "path": "/images/skylab-modules/telescope-mount/03.webp",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7461902)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7461902",
+      "image_url": "https://images-assets.nasa.gov/image/7461902/7461902~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7461902",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "2ffa57e40f18e549",
+      "path": "/images/skylab-modules/telescope-mount/03.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Skylab (7461902)",
+      "author": "NASA/MSFC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/7461902",
+      "image_url": "https://images-assets.nasa.gov/image/7461902/7461902~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "7461902",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "4d26736b4ebe591e",
+      "path": "/images/skylab-modules/apollo-csm/01.webp",
+      "source_type": "nasa-images-api",
+      "title": "SKYLAB IV - INFLIGHT (S74-17457)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S74-17457",
+      "image_url": "https://images-assets.nasa.gov/image/S74-17457/S74-17457~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S74-17457",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "314ed431ddade6d0",
+      "path": "/images/skylab-modules/apollo-csm/01.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "SKYLAB IV - INFLIGHT (S74-17457)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S74-17457",
+      "image_url": "https://images-assets.nasa.gov/image/S74-17457/S74-17457~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S74-17457",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "0c2db7ce5c4f00e9",
+      "path": "/images/skylab-modules/apollo-csm/02.webp",
+      "source_type": "nasa-images-api",
+      "title": "SKYLAB (SL)-III - LAUNCH - KSC (S73-32570)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-32570",
+      "image_url": "https://images-assets.nasa.gov/image/S73-32570/S73-32570~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-32570",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "dc9262734ec17680",
+      "path": "/images/skylab-modules/apollo-csm/02.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "SKYLAB (SL)-III - LAUNCH - KSC (S73-32570)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-32570",
+      "image_url": "https://images-assets.nasa.gov/image/S73-32570/S73-32570~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-32570",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "3350ae841625e67a",
+      "path": "/images/skylab-modules/apollo-csm/03.webp",
+      "source_type": "nasa-images-api",
+      "title": "SKYLAB (SL)-4 - LAUNCH - KSC (S73-37929)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-37929",
+      "image_url": "https://images-assets.nasa.gov/image/S73-37929/S73-37929~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-37929",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "923e56b6a1c9d4ac",
+      "path": "/images/skylab-modules/apollo-csm/03.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "SKYLAB (SL)-4 - LAUNCH - KSC (S73-37929)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/S73-37929",
+      "image_url": "https://images-assets.nasa.gov/image/S73-37929/S73-37929~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "S73-37929",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "8df848713412371d",
+      "path": "/images/skylab-modules/apollo-csm/04.webp",
+      "source_type": "nasa-images-api",
+      "title": "View of the Skylab space station cluster photographed against black sky (sl3-114-1682)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sl3-114-1682",
+      "image_url": "https://images-assets.nasa.gov/image/sl3-114-1682/sl3-114-1682~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sl3-114-1682",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "3a43a20a836387d6",
+      "path": "/images/skylab-modules/apollo-csm/04.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "View of the Skylab space station cluster photographed against black sky (sl3-114-1682)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sl3-114-1682",
+      "image_url": "https://images-assets.nasa.gov/image/sl3-114-1682/sl3-114-1682~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sl3-114-1682",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "4b22b85844cc3117",
+      "path": "/images/missions/skylab-3/05.webp",
+      "source_type": "nasa-images-api",
+      "title": "View of the Skylab space station cluster photographed against black sky (sl3-114-1682)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sl3-114-1682",
+      "image_url": "https://images-assets.nasa.gov/image/sl3-114-1682/sl3-114-1682~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sl3-114-1682",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
+    },
+    {
+      "id": "7218a7fc2ee2fcd0",
+      "path": "/images/missions/skylab-3/05.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "View of the Skylab space station cluster photographed against black sky (sl3-114-1682)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/sl3-114-1682",
+      "image_url": "https://images-assets.nasa.gov/image/sl3-114-1682/sl3-114-1682~orig.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-nasa-images-api",
+        "cropped-1x1"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "sl3-114-1682",
+      "fetched_at": "2026-12-01T12:11:42.268Z"
     }
   ]
 }

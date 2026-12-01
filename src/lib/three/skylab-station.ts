@@ -6,6 +6,7 @@
  * Tiangong, the axial port forward.
  */
 import * as THREE from 'three';
+import { mergeStatic } from './merge-static';
 import { addPort, dockAt, frozenVisitor, tag, type Visit } from './station-kit';
 import { SHOWCASE as EARLY, SKYLAB_AXIAL_PORT } from './showcase/early-stations';
 import { buildApolloCsmForDocking } from './showcase/station-freighters';
@@ -48,7 +49,19 @@ export function buildSkylabStation(opts: SkylabOptions = {}): THREE.Group {
   for (const id of SKYLAB_MODULE_IDS) {
     const part = model.getObjectByName(id);
     if (!part) throw new Error(`skylab model has no ${id}`);
+    // the showcase shares materials between modules; the selection highlight writes a material's
+    // emissive, so each module gets its own copies
+    const own = new Map<THREE.Material, THREE.Material>();
+    part.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh || Array.isArray(mesh.material)) return;
+      const src = mesh.material;
+      if (!own.has(src)) own.set(src, src.clone());
+      mesh.material = own.get(src)!;
+    });
     tag(part, id);
+    // a handful of draw calls per module; the wing, the parasol and the windmill stay findable
+    mergeStatic(part, { intoPinned: true });
   }
   const port = addPort(g, 0, SKYLAB_AXIAL_PORT.y, 0, new THREE.Vector3(0, 1, 0));
   g.userData.dockingPort = port;

@@ -46,6 +46,7 @@ export const SURFACES: SurfaceSpec[] = [
   { key: 'iss-modules', dir: 'iss-modules', overrides: 'iss-modules' },
   { key: 'tiangong-modules', dir: 'tiangong-modules', overrides: 'tiangong-modules' },
   { key: 'mir-modules', dir: 'mir-modules', overrides: 'mir-modules' },
+  { key: 'skylab-modules', dir: 'skylab-modules', overrides: 'skylab-modules' },
   { key: 'sun', dir: 'sun', overrides: null, flat: true },
   { key: 'stars', dir: 'stars', overrides: 'stars' },
 ];

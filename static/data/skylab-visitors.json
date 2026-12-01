@@ -1,0 +1,29 @@
+[
+  {
+    "id": "apollo-csm",
+    "builder": "North American Aviation",
+    "builder_country": "USA",
+    "agency": "NASA",
+    "launch_vehicle": "Saturn IB",
+    "launch_date": "1973-05-25",
+    "flight_designation": "Skylab 2 (CSM-116), the first of three crews; Skylab 3 and 4 followed",
+    "mass_kg": 19979,
+    "length_m": 11,
+    "status": "RETIRED",
+    "credit": "NASA — Skylab: A Guidebook (EP-107) references",
+    "links": [
+      {
+        "l": "Wikipedia · Apollo command and service module",
+        "u": "https://en.wikipedia.org/wiki/Apollo_command_and_service_module",
+        "t": "intro"
+      },
+      { "l": "Wikipedia · Skylab 2", "u": "https://en.wikipedia.org/wiki/Skylab_2", "t": "core" },
+      {
+        "l": "NASA EP-107 · Skylab: A Guidebook",
+        "u": "https://ntrs.nasa.gov/citations/19730025070",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "saturn-ib"
+  }
+]

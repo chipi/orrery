@@ -22160,5 +22160,100 @@
     1280,
     2048,
     3072
+  ],
+  "/images/skylab-modules/airlock-module/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2937
+  ],
+  "/images/skylab-modules/airlock-module/02": [
+    922
+  ],
+  "/images/skylab-modules/airlock-module/03": [
+    1109,
+    1775,
+    2600
+  ],
+  "/images/skylab-modules/apollo-csm/01": [
+    320,
+    640,
+    920,
+    1472,
+    2209
+  ],
+  "/images/skylab-modules/apollo-csm/02": [
+    985,
+    1576,
+    2364
+  ],
+  "/images/skylab-modules/apollo-csm/03": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/skylab-modules/apollo-csm/04": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/skylab-modules/docking-adapter/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2901
+  ],
+  "/images/skylab-modules/docking-adapter/02": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/skylab-modules/docking-adapter/03": [
+    1280,
+    2048,
+    3000
+  ],
+  "/images/skylab-modules/orbital-workshop/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/skylab-modules/orbital-workshop/02": [
+    1280,
+    2048,
+    2925
+  ],
+  "/images/skylab-modules/orbital-workshop/03": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/skylab-modules/telescope-mount/01": [
+    320,
+    640,
+    1108,
+    1772,
+    2596
+  ],
+  "/images/skylab-modules/telescope-mount/02": [
+    1280,
+    2048,
+    3000
+  ],
+  "/images/skylab-modules/telescope-mount/03": [
+    1280,
+    2048,
+    3000
+  ],
+  "/images/missions/skylab-3/05": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
   ]
 }

@@ -65,6 +65,7 @@ const OVERRIDE_SURFACE = {
   'iss-modules': 'iss-modules',
   'tiangong-modules': 'tiangong-modules',
   'mir-modules': 'mir-modules',
+  'skylab-modules': 'skylab-modules',
   stars: 'stars',
   'black-holes': 'black-holes',
 };

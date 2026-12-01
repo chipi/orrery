@@ -14,6 +14,7 @@
     "/iss": 210,
     "/tiangong": 220,
     "/mir": 230,
+    "/skylab": 230,
     "/missions": 75,
     "/plan": 50,
     "/fleet": 75,
@@ -43,6 +44,7 @@
       "/iss": 15,
       "/tiangong": 15,
       "/mir": 15,
+      "/skylab": 15,
       "/missions": 15,
       "/fleet": 15,
       "layout /science": 15
@@ -61,6 +63,7 @@
       "/iss": 80,
       "/tiangong": 50,
       "/mir": 50,
+      "/skylab": 44,
       "/fly": 185,
       "/fleet": 45,
       "/missions": 35,

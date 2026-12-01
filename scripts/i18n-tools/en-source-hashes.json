@@ -4711,6 +4711,7 @@
     "a11y_moon_sites_list_aria": "46d57c6cb3",
     "a11y_select_module_template": "fcc0b4e837",
     "a11y_select_site_template": "fcc0b4e837",
+    "a11y_skylab_modules_list_aria": "8eb0b43988",
     "a11y_tiangong_modules_list_aria": "c0df2f69f2",
     "ar_compass_e": "e0184adedf",
     "ar_compass_n": "b51a60734d",
@@ -4728,6 +4729,7 @@
     "ar_hint_place_mars": "4d5f263862",
     "ar_hint_place_mir": "1037c5b709",
     "ar_hint_place_moon": "8fa0ea6f8e",
+    "ar_hint_place_skylab": "67cbc28963",
     "ar_hint_place_tiangong": "31866ff2b7",
     "ar_hint_sky": "4116bfe28f",
     "ar_ios_fallback": "1fe313b6ff",
@@ -7268,6 +7270,8 @@
     "landing_card_programs_title": "bc51f48099",
     "landing_card_science_desc": "a0ebbe799f",
     "landing_card_science_title": "b195e4ffbd",
+    "landing_card_skylab_desc": "8c491fbd34",
+    "landing_card_skylab_title": "6902ae9656",
     "landing_card_tiangong_desc": "be5fc233b7",
     "landing_card_tiangong_title": "f4247bcca3",
     "landing_card_venus_desc": "a800b1e187",
@@ -7712,6 +7716,7 @@
     "nav_search_aria": "a55f6bf7ac",
     "nav_share": "d22a84688b",
     "nav_site_drawer_aria": "880af10448",
+    "nav_skylab": "724941cae9",
     "nav_tiangong": "6f0f99f43b",
     "nav_unavailable_here": "85bda9b8f6",
     "nav_venus": "5cd8569d88",
@@ -8290,6 +8295,32 @@
     "sky_label_hop": "7e4264df60",
     "sky_label_position": "d0b03143ef",
     "sky_months_range": "06f3df106d",
+    "skylab_blueprint_label_3d": "64fe85d796",
+    "skylab_blueprint_label_front": "bf753d1d75",
+    "skylab_blueprint_label_side": "bab9fdd5c9",
+    "skylab_blueprint_label_top": "b48813fa0a",
+    "skylab_blueprint_view_front": "27562e7811",
+    "skylab_blueprint_view_side": "92e96b644a",
+    "skylab_blueprint_view_top": "daed177526",
+    "skylab_btn_blueprint_title": "418462b921",
+    "skylab_btn_modules_title": "54d2e5d07c",
+    "skylab_btn_reset_title": "7392686079",
+    "skylab_btn_spin": "9623247c88",
+    "skylab_btn_spin_title": "fe604d5b71",
+    "skylab_canvas_aria": "8a6dc691aa",
+    "skylab_docked_legend": "ae6779b20e",
+    "skylab_fallback_memory": "1d9fd0e738",
+    "skylab_fallback_perf": "c846344f25",
+    "skylab_hud_aria": "2b9747baa0",
+    "skylab_hud_hint": "c18386fc12",
+    "skylab_index_close": "9087028546",
+    "skylab_list_heading": "479396de59",
+    "skylab_load_failed": "44ba205273",
+    "skylab_page_title": "5130484177",
+    "skylab_timeline_title": "5d5f574c05",
+    "skylab_toggle_timeline_aria": "80c2b587d1",
+    "skylab_visitors_heading": "8de5ba730f",
+    "skylab_watch_assembly_title": "3bd1bc255d",
     "source_open_new_tab_title": "3b1924e58e",
     "sourcing_empty": "a78ff0ed92",
     "sourcing_field_checked": "9281d3be79",
@@ -21618,6 +21649,36 @@
     "chapters.3.subtitle": "3905a10862",
     "chapters.3.title": "d2d0663714",
     "intro": "3aefc37a76"
+  },
+  "skylab-modules/airlock-module.json": {
+    "description": "e597f60b43",
+    "function_detail": "2e71a29d2a",
+    "name": "9b01c7a1c7"
+  },
+  "skylab-modules/docking-adapter.json": {
+    "description": "952dd5c8ef",
+    "function_detail": "79e5ee2146",
+    "name": "053262c25f"
+  },
+  "skylab-modules/instrument-unit.json": {
+    "description": "0503c5233c",
+    "function_detail": "0c7f266ccf",
+    "name": "bd7f1a745d"
+  },
+  "skylab-modules/orbital-workshop.json": {
+    "description": "991c6b76f9",
+    "function_detail": "8daae4bad0",
+    "name": "8c0449ebbc"
+  },
+  "skylab-modules/telescope-mount.json": {
+    "description": "f76cc6d8ab",
+    "function_detail": "ff6dacf73e",
+    "name": "59992eac9d"
+  },
+  "skylab-visitors/apollo-csm.json": {
+    "description": "6cffe98a3a",
+    "function_detail": "756aea2678",
+    "name": "ae16e2bb45"
   },
   "small-bodies/67p.json": {
     "science_sections.0.section": "f373d829ed",

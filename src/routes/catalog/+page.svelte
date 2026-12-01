@@ -43,6 +43,12 @@
       desc: m.landing_card_mir_desc(),
     },
     {
+      route: '/skylab',
+      name: m.nav_skylab(),
+      title: m.landing_card_skylab_title(),
+      desc: m.landing_card_skylab_desc(),
+    },
+    {
       route: '/live',
       name: m.nav_live(),
       title: m.landing_card_live_title(),

@@ -51,6 +51,7 @@
     '/iss',
     '/tiangong',
     '/mir',
+    '/skylab',
     '/plan',
   ]);
 

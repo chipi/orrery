@@ -104,6 +104,7 @@ const SEED_DATA = {
   '/iss': ['static/data/iss-modules.json'],
   '/tiangong': ['static/data/tiangong-modules.json'],
   '/mir': ['static/data/mir-modules.json'],
+  '/skylab': ['static/data/skylab-modules.json'],
   '/lab': ['static/data/lab-formulas.json'],
   '/gallery/deep-sky': ['static/data/deep-sky.json'],
   '/programs': ['static/data/programs/index.json'],

@@ -69,4 +69,12 @@ describe('the /skylab page form', () => {
     }
     expect(SKYLAB_PAGE_UNIT_M).toBeGreaterThan(4);
   });
+
+  it('keeps the page under the 200 draw-call budget (ADR-099)', () => {
+    let n = 0;
+    buildSkylabPage().traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) n++;
+    });
+    expect(n).toBeLessThan(200);
+  });
 });

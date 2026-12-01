@@ -1,0 +1,5 @@
+{
+  "name": "다중 도킹 어댑터",
+  "description": "Apollo 승무원들이 도착하던 곳. 평상시에 쓰는 축방향 도킹 포트와 구조용 측면 포트가 있었다. 내부에는 승무원이 태양 망원경과 지구 자원 카메라를 운용하던 콘솔이 있었다.",
+  "function_detail": "축방향 도킹 포트와 비상용 도킹 포트, Apollo Telescope Mount의 제어·표시 콘솔, 태양 반대쪽을 향한 센서를 갖춘 Earth Resources Experiment Package, M512 재료 가공로, 그리고 정거장의 텔레비전 시스템."
+}

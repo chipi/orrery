@@ -1,0 +1,5 @@
+{
+  "name": "多重对接适配器",
+  "description": "Apollo 乘组到达的地方：一个供日常使用的轴向对接口，和一个用于救援的侧向对接口。内部有控制台，乘组从这里操作太阳望远镜和地球资源相机。",
+  "function_detail": "轴向和应急对接口、Apollo Telescope Mount 的控制与显示台、带有背向太阳传感器的 Earth Resources Experiment Package、M512 材料加工炉，以及空间站的电视系统。"
+}

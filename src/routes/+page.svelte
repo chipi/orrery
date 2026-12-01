@@ -175,6 +175,12 @@
       desc: m.landing_card_mir_desc(),
     },
     {
+      route: '/skylab',
+      glyph: 'skylab',
+      title: m.landing_card_skylab_title(),
+      desc: m.landing_card_skylab_desc(),
+    },
+    {
       route: '/live',
       glyph: 'live',
       title: m.landing_card_live_title(),

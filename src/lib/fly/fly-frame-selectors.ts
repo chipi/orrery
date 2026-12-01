@@ -97,3 +97,44 @@ export function fdLegProgress(phase: SpacecraftArcPhase, progress: number): LegP
         : 1;
   return { outboundT, returnT };
 }
+
+export type FdPhaseId =
+  | 'injection'
+  | 'separation'
+  | 'cruise'
+  | 'approach'
+  | 'arrival'
+  | 'cruise-return'
+  | 'approach-earth'
+  | 'arrival-earth';
+
+const ARRIVAL_STAGE_IDS = new Set(['approach', 'arrival']);
+
+/** A Sun mission's path ends where its record ends (a perihelion, the Roadster's last measured
+ *  day), not at a body, so it has no APPROACH or ARRIVAL beat. */
+export function fdStagesFor<T extends { id: string }>(stages: T[], hasArrival: boolean): T[] {
+  return hasArrival ? stages : stages.filter((s) => !ARRIVAL_STAGE_IDS.has(s.id));
+}
+
+/** The Flight Director phase at a point on the path; thresholds match FD_STAGES' arcThreshold. */
+export function fdPhaseId(
+  phase: SpacecraftArcPhase,
+  progress: number,
+  isRoundTrip: boolean,
+  hasArrival: boolean,
+): FdPhaseId {
+  const { outboundT, returnT } = fdLegProgress(phase, progress);
+  if (phase === 'outbound' || phase === 'pre-launch' || !isRoundTrip) {
+    if (outboundT < 0.005) return 'injection';
+    if (outboundT < 0.025) return 'separation';
+    if (!hasArrival || outboundT < 0.8) return 'cruise';
+    return outboundT < 0.95 ? 'approach' : 'arrival';
+  }
+  if (phase === 'arrived') return 'arrival-earth';
+  return returnT < 0.8 ? 'cruise-return' : returnT < 0.95 ? 'approach-earth' : 'arrival-earth';
+}
+
+/** The HUD phase pill's state: a path with no arrival body never reads ARRIVED. */
+export function flyPhaseKey(phase: SpacecraftArcPhase, hasArrival: boolean): SpacecraftArcPhase {
+  return phase === 'arrived' && !hasArrival ? 'outbound' : phase;
+}

@@ -443,6 +443,10 @@ export const LOST_IMPACT_SPEED = 500 / 3.6;
 const LOST_DECEL = 12;
 /** Sourced: about 100 m from the ship. */
 export const LOST_MISS_M = 100;
+/** ESTIMATE (framing): how much sky under the falling core the wide shot keeps, and its nearest
+ *  distance on a landscape screen. */
+const LOST_SKY_BELOW_M = 120;
+const LOST_WIDE_MIN_M = 260;
 
 /** The lost core's window: right after the pair's (no cut back to the launch between them). */
 export function lostWindow(
@@ -780,18 +784,24 @@ function buildLostCore(scene: THREE.Scene, lost: BoosterReturnLanding, pair: Boo
         ),
         look: new THREE.Vector3(impact.x, aim, impact.z),
       };
-      // Wide: from beyond the ship, far enough that the sea and the whole falling core share the
-      // frame, dollying in as it drops (it covers ~140 m a second at the end).
-      const span = Math.max(0, alt) + H + 30;
-      const dist = Math.max(390 * fit, (span / (2 * Math.tan((17.5 * Math.PI) / 180))) * 1.15);
+      // Wide: from beyond the ship, dollying in as the core drops (~140 m a second at the end).
+      // Framing the whole height down to the sea made the 42 m core a sliver at the top of an
+      // empty sky while it was still 500 m up, so the sky under it is capped and the camera rises
+      // with it; the sea and the ship come into frame over the last second.
+      const span = Math.min(Math.max(0, alt), LOST_SKY_BELOW_M) + H + 30;
+      const dist = Math.max(
+        LOST_WIDE_MIN_M * fit,
+        (span / (2 * Math.tan((17.5 * Math.PI) / 180))) * 1.15,
+      );
       const away = shipAt.clone().sub(impact).setY(0).normalize();
+      const lookY = Math.max(LAND_SEA_Y + Math.max(30, span / 2), aim - 0.15 * span);
       const wide: ReturnCamera = {
         pos: impact
           .clone()
           .addScaledVector(away, dist)
           .add(new THREE.Vector3(0.18 * dist * Math.min(1, aspect), 0, 0))
-          .setY(LAND_SEA_Y + 25 + 0.04 * dist),
-        look: new THREE.Vector3(impact.x, LAND_SEA_Y + Math.max(30, span / 2), impact.z),
+          .setY(Math.max(LAND_SEA_Y + 25 + 0.04 * dist, lookY - 0.1 * dist)),
+        look: new THREE.Vector3(impact.x, lookY, impact.z),
       };
       const s = smooth((t - (T - 10)) / 3);
       return { pos: chase.pos.lerp(wide.pos, s), look: chase.look.lerp(wide.look, s) };

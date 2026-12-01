@@ -222,7 +222,8 @@ function helioScene(m: MissionRec): Scene {
   }
   const last = out[out.length - 1];
   const near = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y) < 0.02 * Math.max(1, maxR * 0.5);
-  if (!scene.marks.some((x) => x.kind !== 'launch' && near(x.p, last))) {
+  // A Sun mission's path ends where its record ends, not at a body (the disc would be the Mars stand-in).
+  if (m.dest !== 'SUN' && !scene.marks.some((x) => x.kind !== 'launch' && near(x.p, last))) {
     scene.marks.push({ p: last, label: 'ARRIVAL', kind: 'arrival', body: dest });
   }
   const yrs = m.transit_days / 365.25;

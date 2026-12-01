@@ -171,6 +171,7 @@
     type FdPhaseMarkerRender,
     type MilestoneRender,
   } from '$lib/fly/fly-frame-projections';
+  import { fdStagesFor, flyPhaseKey } from '$lib/fly/fly-frame-selectors';
   import { AU_TO_KM, MOON_VISUAL_DISTANCE } from '$lib/fly-physics-constants';
   import { onReducedMotionChange, prefersReducedMotion } from '$lib/reduced-motion';
   import type { Mission, MissionEvent } from '$types/mission';
@@ -1556,7 +1557,7 @@
   // Animation always rides the free-return arc; HUDs surface the
   // loaded mission's identity strings around it.
   let scState = $derived(spacecraftPos(simDay, arcTimeline, outPts, retPts));
-  let phase = $derived(scState.phase);
+  let phase = $derived(flyPhaseKey(scState.phase, !mission.sunTarget));
   // PhasePanel modal state — opens when the user clicks the HUD phase
   // pill. ESC + backdrop close. Lives in the regime-panel z-stack at
   // zIndex=28 so the cinematic stays uninterrupted underneath.
@@ -1733,7 +1734,7 @@
       }>;
     const hasReturn = retPts.length >= 2;
     const out = [] as Array<{ id: string; label: string; pct: number; met_days: number }>;
-    for (const s of FD_STAGES) {
+    for (const s of fdStagesFor(FD_STAGES, !mission.sunTarget)) {
       if (s.leg === 'return' && !hasReturn) continue;
       const legSpan = hasReturn ? 0.5 : 1;
       const legStart = s.leg === 'out' ? 0 : 0.5;
@@ -5172,6 +5173,7 @@
         scPhase={scState.phase}
         progress={scState.progress}
         isRoundTrip={retPts.length > 0}
+        hasArrival={!mission.sunTarget}
       />
     </div>
     {#if showConicPanel}

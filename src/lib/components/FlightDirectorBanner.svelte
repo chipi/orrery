@@ -25,6 +25,7 @@
   import { onScienceLensChange } from '$lib/science-lens';
   import * as m from '$lib/paraglide/messages.js';
   import type { ScienceTabId } from '$types/science';
+  import { fdPhaseId, type FdPhaseId } from '$lib/fly/fly-frame-selectors';
 
   type ScPhase = 'pre-launch' | 'outbound' | 'return' | 'arrived';
   type Props = {
@@ -37,19 +38,14 @@
      *  the banner stops at ARRIVAL and never enters the return-leg
      *  phases. */
     isRoundTrip: boolean;
+    /** False for a Sun mission: its path ends with its record, not at a body, so the banner
+     *  stays in CRUISE. */
+    hasArrival?: boolean;
   };
-  let { scPhase, progress, isRoundTrip }: Props = $props();
+  let { scPhase, progress, isRoundTrip, hasArrival = true }: Props = $props();
 
   type Phase = {
-    id:
-      | 'injection'
-      | 'separation'
-      | 'cruise'
-      | 'approach'
-      | 'arrival'
-      | 'cruise-return'
-      | 'approach-earth'
-      | 'arrival-earth';
+    id: FdPhaseId;
     /** Word shown in the eyebrow next to "FLIGHT DIRECTOR · PHASE ·".
      *  Return-leg phases reuse the outbound display words (CRUISE,
      *  APPROACH, ARRIVAL) so the cadence reads consistently with the
@@ -60,18 +56,6 @@
     tab: ScienceTabId;
     section: string;
   };
-
-  // Leg-relative progress (0..1 across each leg's own arc).
-  let outboundT = $derived(
-    scPhase === 'pre-launch' ? 0 : scPhase === 'outbound' ? progress * 2 : 1,
-  );
-  let returnT = $derived(
-    scPhase === 'pre-launch' || scPhase === 'outbound'
-      ? 0
-      : scPhase === 'return'
-        ? (progress - 0.5) * 2
-        : 1,
-  );
 
   // Phase definitions — outbound first, then return-leg counterparts
   // reusing the same content (the physics narration is the same on
@@ -129,26 +113,18 @@
     id: 'arrival-earth',
   };
 
-  let phase = $derived<Phase>(
-    scPhase === 'outbound' || scPhase === 'pre-launch'
-      ? outboundT < 0.005
-        ? INJECTION
-        : outboundT < 0.025
-          ? SEPARATION
-          : outboundT < 0.8
-            ? CRUISE_OUT
-            : outboundT < 0.95
-              ? APPROACH_OUT
-              : ARRIVAL_OUT
-      : !isRoundTrip
-        ? ARRIVAL_OUT
-        : scPhase === 'arrived'
-          ? ARRIVAL_EARTH
-          : returnT < 0.8
-            ? CRUISE_RETURN
-            : returnT < 0.95
-              ? APPROACH_EARTH
-              : ARRIVAL_EARTH,
+  const PHASES = [
+    INJECTION,
+    SEPARATION,
+    CRUISE_OUT,
+    APPROACH_OUT,
+    ARRIVAL_OUT,
+    CRUISE_RETURN,
+    APPROACH_EARTH,
+    ARRIVAL_EARTH,
+  ];
+  let phase = $derived(
+    PHASES.find((p) => p.id === fdPhaseId(scPhase, progress, isRoundTrip, hasArrival))!,
   );
 
   let lensOn = $state(false);

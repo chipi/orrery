@@ -396,4 +396,26 @@ describe('booster return (Falcon Heavy demo, both side boosters at LZ-1 and LZ-2
       }
     }
   });
+
+  it('shows the falling core large and near the middle at T+8:16, not a sliver at the top', () => {
+    for (const aspect of [1.6, 0.46]) {
+      const r = createBoosterReturn(demo, 'midday', 'falcon-heavy', core);
+      for (const t of [494, 496, 497.5]) {
+        r.update(t, aspect);
+        r.scene.updateMatrixWorld(true);
+        r.camera.updateMatrixWorld(true);
+        let booster: THREE.Object3D | undefined;
+        r.scene.traverse((o) => {
+          if (o.name === 'falcon9-booster') booster ??= o;
+        });
+        const bb = new THREE.Box3().setFromObject(booster!);
+        const mid = (bb.min.x + bb.max.x) / 2;
+        const midZ = (bb.min.z + bb.max.z) / 2;
+        const top = new THREE.Vector3(mid, bb.max.y, midZ).project(r.camera).y;
+        const bottom = new THREE.Vector3(mid, bb.min.y, midZ).project(r.camera).y;
+        expect(top - bottom, `aspect ${aspect} t ${t}`).toBeGreaterThan(0.2);
+        expect(Math.abs((top + bottom) / 2), `aspect ${aspect} t ${t}`).toBeLessThan(0.45);
+      }
+    }
+  });
 });

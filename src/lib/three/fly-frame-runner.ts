@@ -94,6 +94,7 @@ import type { CislunarTrajectory } from '$lib/orbital/cislunar/cislunar-geometry
 import type { PhaseMarker } from '$lib/orbital/cislunar/cislunar-events';
 import type { InterplanetaryPhaseMarker } from '$lib/interplanetary-events';
 import type { FdStage, FdPhaseMarkerRender, MilestoneRender } from '$lib/fly/fly-frame-projections';
+import { fdStagesFor } from '$lib/fly/fly-frame-selectors';
 import type { DescentProfile } from '$lib/physics/descent/descent-physics';
 import type { ShotKind } from '$lib/orbital/flyby-shots';
 import type { FlightPhaseEvent } from '$lib/fly/flight-phase-controller';
@@ -2737,7 +2738,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         container: bridge.container,
         factory,
         camera,
-        stages: FD_STAGES,
+        stages: fdStagesFor(FD_STAGES, !bridge.mission.sunTarget),
         scPhase: sc.phase,
         scProgress: sc.progress,
       });

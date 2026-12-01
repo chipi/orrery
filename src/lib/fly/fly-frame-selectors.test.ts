@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { pickVisibleMilestones, fdLegProgress } from './fly-frame-selectors';
+import {
+  pickVisibleMilestones,
+  fdLegProgress,
+  fdStagesFor,
+  fdPhaseId,
+  flyPhaseKey,
+} from './fly-frame-selectors';
 import type { FlightTimelineEvent } from '$types/mission';
 
 // Pure per-frame selection helpers (RFC-036 WS-B/B4). These lock the trickiest
@@ -77,5 +83,31 @@ describe('fdLegProgress', () => {
 
   it('any other phase (e.g. arrived) → both legs complete', () => {
     expect(fdLegProgress('arrived', 1)).toEqual({ outboundT: 1, returnT: 1 });
+  });
+});
+
+describe('Sun missions (no arrival body)', () => {
+  const STAGES = ['injection', 'separation', 'cruise', 'approach', 'arrival'].map((id) => ({ id }));
+
+  it('drops the APPROACH and ARRIVAL stages', () => {
+    expect(fdStagesFor(STAGES, false).map((s) => s.id)).toEqual([
+      'injection',
+      'separation',
+      'cruise',
+    ]);
+    expect(fdStagesFor(STAGES, true)).toEqual(STAGES);
+  });
+
+  it('stays in CRUISE to the end of the path', () => {
+    expect(fdPhaseId('outbound', 0.49, false, false)).toBe('cruise');
+    expect(fdPhaseId('arrived', 1, false, false)).toBe('cruise');
+    expect(fdPhaseId('outbound', 0.45, false, true)).toBe('approach');
+    expect(fdPhaseId('arrived', 1, false, true)).toBe('arrival');
+  });
+
+  it('never reads ARRIVED', () => {
+    expect(flyPhaseKey('arrived', false)).toBe('outbound');
+    expect(flyPhaseKey('arrived', true)).toBe('arrived');
+    expect(flyPhaseKey('pre-launch', false)).toBe('pre-launch');
   });
 });

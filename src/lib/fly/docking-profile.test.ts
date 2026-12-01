@@ -118,7 +118,14 @@ describe('docking profiles (W9)', () => {
 });
 
 describe('the Sun at each docking (W8-S21)', () => {
-  const ids = ['crew-dragon-demo-2', 'sts-71', 'soyuz-tm-31', 'soyuz-t-15', 'shenzhou-12'];
+  const ids = [
+    'crew-dragon-demo-2',
+    'sts-71',
+    'soyuz-tm-31',
+    'soyuz-t-15',
+    'soyuz-t-13',
+    'shenzhou-12',
+  ];
   const load = (id: string) =>
     JSON.parse(
       readFileSync(resolve(__dirname, `../../../static/data/docking-profiles/${id}.json`), 'utf-8'),

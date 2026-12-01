@@ -1,0 +1,65 @@
+{
+  "missionId": "soyuz-t-13",
+  "flight": "Soyuz T-13",
+  "chaser": "soyuz-t",
+  "target": "salyut-7",
+  "port": "salyut-forward",
+  "stationDate": "1985-06-08",
+  "mechanism": "ssvp",
+  "launchZeroUtc": "1985-06-06T06:39:52Z",
+  "altitudeKm": 357,
+  "targetRollDegPerS": 1,
+  "holds": [
+    {
+      "id": "rangefinder",
+      "rangeM": 200,
+      "from": "behind",
+      "minBeforeCapture": 25
+    },
+    {
+      "id": "flyaround",
+      "rangeM": 60,
+      "from": "axis",
+      "flyAround": true,
+      "minBeforeCapture": 8
+    }
+  ],
+  "captureMet": "50:10:08",
+  "neighbours": [],
+  "source_tier": "flagship",
+  "estimatedFields": [
+    "the station's roll rate (drawn at 1 deg/s): the sources say only that it rolled slowly about its long axis",
+    "the craft matching the roll over the last 4 s of the scene's final approach: the sources say only that Dzhanibekov matched it",
+    "the solar arrays' angles: the sources say only that they pointed at random",
+    "where the crew took over by hand and ranged with the laser rangefinder (200 m behind the station, 25 min before the docking) and where the fly-around met the forward axis (60 m out, 8 min before): no source gives ranges or times",
+    "the fly-around: its side (drawn on the orbit-normal side), its 260 m swing and its length",
+    "the docking time is to the minute (08:50 UTC) and is not split into contact and capture; it is drawn as the contact, the latching after it (8 min) and the 0.3 m gap at capture are estimates",
+    "the path from behind and below to 200 m behind the station, the closing speed and every camera move",
+    "Salyut 7's section sizes, the docking units' shapes and the arrays' size",
+    "the altitude: 356 x 359 km (Orbital Focus), drawn at 357 km",
+    "sun"
+  ],
+  "provenance": [
+    {
+      "l": "NASA, Mir Hardware Heritage (RP-1357): the station dead, its arrays pointing at random as it rolled slowly about its long axis; the crew judged the range with a handheld laser rangefinder, flew round the station to inspect it, and Dzhanibekov matched the roll and docked at the forward port by hand",
+      "u": "https://ntrs.nasa.gov/citations/19950016829"
+    },
+    {
+      "l": "Wikipedia, Soyuz T-13: launch 6 June 1985, 06:39:52 UTC; the manual approach, the fly-around and the roll matched; the first docking with a dead station",
+      "u": "https://en.wikipedia.org/wiki/Soyuz_T-13"
+    },
+    {
+      "l": "Orbital Focus, Salyut 7 diary: docking at the forward port on 8 June 1985 at 08:50 UTC; the station at 356 x 359 km",
+      "u": "https://orbitalfocus.uk/Diaries/StationsDOS/Salyut7Ex4.php"
+    },
+    {
+      "l": "Spacefacts: launch 06:39:51.932 UTC; docking at the forward port on 8 June at 08:50 UTC",
+      "u": "https://spacefacts.de/mission/english/soyuz-t13.htm"
+    }
+  ],
+  "sun": {
+    "elevDeg": 62.8,
+    "bearingDeg": 110.5,
+    "note": "Position ESTIMATE, not sourced: a pass over the USSR's ground stations taken, 50N 50E, as for Soyuz T-15. The Sun computed for 08:50 UTC on 8 June 1985: high in the southern sky there, the station in full daylight, the ground below in day."
+  }
+}

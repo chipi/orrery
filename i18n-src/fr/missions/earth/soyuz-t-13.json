@@ -1,0 +1,49 @@
+{
+  "name": "Soyuz T-13",
+  "vehicle": "Soyuz-U2 + vaisseau Soyuz T-13",
+  "payload": "Vladimir Djanibekov (commandant) et Viktor Savinykh (ingénieur de vol)",
+  "delta_v": "~7,8 km/s (LEO)",
+  "type": "MISSION HABITÉE VERS UNE STATION SPATIALE · RÉALISÉE",
+  "first": "Le premier amarrage à une station spatiale morte, et l'équipage qui a ramené Salyut 7 à la vie",
+  "dispatch": "En février 1985, Salyut 7, vide, a cessé de répondre. Quatre mois plus tard, Vladimir Djanibekov et Viktor Savinykh sont montés la trouver sombre et en lente rotation, ses panneaux solaires pointant dans tous les sens. La station n'était plus alimentée, alors ils ont jugé la distance avec un télémètre laser portatif, ont tourné autour d'elle pour examiner la coque, puis Djanibekov a adapté son mouvement de roulis et s'est amarré à la main. À l'intérieur, il faisait un froid glacial, le givre couvrait les parois et les batteries étaient mortes. Ils sont entrés en vêtements d'hiver et en bonnets doublés de fourrure, et se sont mis à recharger les batteries ; en quelques jours son contrôle d'attitude fonctionnait de nouveau et les vaisseaux ravitailleurs pouvaient revenir. Djanibekov est rentré en septembre après 112 jours ; Savinykh est resté avec l'équipage suivant.",
+  "description": "Soyuz T-13 a transporté Vladimir Djanibekov et Viktor Savinykh jusqu'à Salyut 7, sans contact depuis février 1985. Un Soyuz-U2 a décollé du site 1/5 de Baïkonour le 1985-06-06 à 06:39:52 UTC sur une orbite de 198 x 222 km. La station était morte et tournait lentement autour de son axe long ; l'équipage a jugé la distance avec un télémètre laser portatif, a volé autour d'elle pour inspecter la coque, et Djanibekov a adapté le roulis et s'est amarré au port avant à la main le 1985-06-08 à 08:50 UTC, le premier amarrage à une station morte. Les huit batteries étaient à plat, dont deux détruites ; la défaillance d'un capteur du système d'orientation des panneaux les avait empêchées de se recharger. L'équipage les a rechargées, et le 13 juin le système de contrôle d'attitude fonctionnait de nouveau. Le 2 août, il a ajouté la troisième paire d'extensions des panneaux solaires lors d'une sortie extravéhiculaire d'environ 5 heures. Soyuz T-14 est arrivé le 18 septembre ; Djanibekov est parti le 25 septembre avec Gueorgui Gretchko et s'est posé le 1985-09-26 à 09:51:58 UTC, à environ 220 km au nord-est de Djezkazgan, après 112 jours. Savinykh est resté et est rentré à bord de Soyuz T-14 en novembre.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCEMENT",
+      "note": "Soyuz-U2 depuis le site 1/5 de Baïkonour, 1985-06-06, 06:39:52 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.0904,
+      "label": "AMARRAGE DE SAUVETAGE",
+      "note": "S'amarre à la main au port avant de Salyut 7, sombre et en lente rotation, à 08:50 UTC le 1985-06-08.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.7223,
+      "label": "STATION RANIMÉE",
+      "note": "Le 13 juin, le contrôle d'attitude de la station fonctionne de nouveau, ses batteries rechargées.",
+      "type": "nominal"
+    },
+    {
+      "met": 56.7223,
+      "label": "SORTIE EXTRAVÉHICULAIRE",
+      "note": "Le 2 août, Djanibekov et Savinykh ajoutent la troisième paire d'extensions des panneaux solaires, environ 5 heures à l'extérieur.",
+      "type": "nominal"
+    },
+    {
+      "met": 110.8876,
+      "label": "DÉSARRIMAGE",
+      "note": "Djanibekov et Gretchko quittent Salyut 7 à 03:58 UTC le 1985-09-25 ; Savinykh reste à bord.",
+      "type": "nominal"
+    },
+    {
+      "met": 112.1334,
+      "label": "ATTERRISSAGE",
+      "note": "Atterrit à 09:51:58 UTC le 1985-09-26 au Kazakhstan, à environ 220 km au nord-est de Djezkazgan, après 112 jours.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Soyuz-U2"
+}

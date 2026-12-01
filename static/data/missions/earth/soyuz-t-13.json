@@ -1,0 +1,92 @@
+{
+  "id": "soyuz-t-13",
+  "agency": "Roscosmos",
+  "agency_full": "Soviet space program (Roscosmos is the successor agency)",
+  "sector": "gov",
+  "dest": "EARTH",
+  "color": "#CD1F2D",
+  "year": 1985,
+  "status": "FLOWN",
+  "departure_date": "1985-06-06",
+  "arrival_date": "1985-09-26",
+  "transit_days": 112,
+  "round_trip": true,
+  "vehicle": "Soyuz-U2 + Soyuz T-13 spacecraft",
+  "payload": "Vladimir Dzhanibekov (commander) and Viktor Savinykh (flight engineer)",
+  "delta_v": "~7.8 km/s (LEO)",
+  "data_quality": "partial",
+  "credit": "Sources: Wikipedia, Soyuz T-13 (launch of a Soyuz-U2 on 6 June 1985 at 06:39:52 UTC from Baikonur Site 1/5 into a 198 x 222 km orbit at 51.6 degrees; the crew judged the distance with a handheld laser rangefinder and flew round the station to inspect it; the station's arrays pointed at random as it rolled slowly about its long axis; Dzhanibekov flew to the forward port, matched the roll and docked; the first docking with a dead station; landing on 26 September 1985 at 09:51:58 UTC after 112 days, 3 hours and 12 minutes, Dzhanibekov with Georgy Grechko, Savinykh staying aboard; about 30 hours of rendezvous and docking tests before the return); NASA RP-1357, Mir Hardware Heritage (Portree, 1995: the same approach in the same words; the electrical system dead, frost on the walls, all eight batteries flat and two destroyed by a failed sensor in the array pointing system; the attitude control system back on 13 June; Progress 24 from 23 June with three new batteries and the solar array extensions; the third pair of array extensions added on a spacewalk of about 5 hours on 2 August; Soyuz T-14 at the station from 18 September and Soyuz T-13 gone on 25 September); Orbital Focus, Salyut 7 diary (launch at 06:39 UTC into 198 x 222 km; docking at the forward port on 8 June 1985 at 08:50 UTC, the station then at 356 x 359 km; Soyuz T-14 at the aft port on 18 September at 14:15; Soyuz T-13 undocking on 25 September at 03:58 UTC with Dzhanibekov and Grechko; landing 200 km north-east of Dzhezkazgan); Spacefacts, Soyuz T-13 (launch at 06:39:51.932 UTC; docking at the forward port on 8 June at 08:50 UTC; landing 220 km north-east of Dzhezkazgan); Wikipedia, Soyuz T-14 (Savinykh landed with Vasyutin and Volkov on 21 November 1985). Spacefacts dates the undocking 26 September at 03:58 UTC; Orbital Focus gives 25 September at the same time, which RP-1357 (Soyuz T-13 gone on 25 September) and the 30 hours of tests before the landing (Wikipedia) both bear out, so 25 September is used. The landing is 220 km north-east of Dzhezkazgan in Spacefacts and 200 km in Orbital Focus; the first is used. No source gives the ranges, the closing speed, the length of the fly-around or the station's roll rate. Times are UTC.",
+  "links": [
+    {
+      "l": "Soyuz T-13 — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Soyuz_T-13",
+      "t": "intro"
+    },
+    {
+      "l": "Salyut 7 diary — Orbital Focus",
+      "u": "https://orbitalfocus.uk/Diaries/StationsDOS/Salyut7Ex4.php",
+      "t": "core"
+    },
+    {
+      "l": "Soyuz T-13 — Spacefacts",
+      "u": "https://spacefacts.de/mission/english/soyuz-t13.htm",
+      "t": "core"
+    },
+    {
+      "l": "Mir Hardware Heritage — NASA RP-1357",
+      "u": "https://ntrs.nasa.gov/citations/19950016829",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "soyuz-u",
+      "role": "launcher"
+    },
+    {
+      "id": "soyuz-t",
+      "role": "spacecraft"
+    },
+    {
+      "id": "salyut-7",
+      "role": "station"
+    },
+    {
+      "id": "baikonur-1-5",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Soyuz-U2",
+      "source": "Wikipedia (Soyuz T-13): launch on 6 June 1985 at 06:39:52 UTC from Baikonur Site 1/5. Spacefacts: 06:39:51.932 UTC"
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch — Soyuz-U2 and Soyuz T-13 from Baikonur",
+        "description": "6 June 1985 at 06:39:52 UTC from Baikonur Site 1/5: Vladimir Dzhanibekov and Viktor Savinykh, sent to a station that had stopped answering in February."
+      },
+      {
+        "met_days": 2.0904,
+        "type": "arrival",
+        "label": "Docking at the forward port of Salyut 7",
+        "description": "8 June 1985 at 08:50 UTC. The station was dark and rolling slowly about its long axis, its arrays pointing at random; the crew judged the range with a handheld laser rangefinder, flew round it to check the hull, then Dzhanibekov matched its roll and docked by hand (NASA RP-1357, Wikipedia). No source gives the ranges, the closing speed or the roll rate."
+      },
+      {
+        "met_days": 110.8876,
+        "type": "separation",
+        "label": "Undocking from Salyut 7",
+        "description": "25 September 1985 at 03:58 UTC (Orbital Focus; NASA RP-1357), with Dzhanibekov and Georgy Grechko, who had come up on Soyuz T-14; Savinykh stayed aboard. The Soyuz then spent about 30 hours on rendezvous and docking tests (Wikipedia)."
+      },
+      {
+        "met_days": 112.1334,
+        "type": "earth_return",
+        "label": "Landing in Kazakhstan",
+        "description": "26 September 1985 at 09:51:58 UTC, about 220 km north-east of Dzhezkazgan (Spacefacts; 200 km in Orbital Focus), after 112 days, 3 hours and 12 minutes."
+      }
+    ]
+  }
+}

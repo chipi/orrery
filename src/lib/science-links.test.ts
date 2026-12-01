@@ -192,8 +192,8 @@ describe('rankMissionScience (T1, T7)', () => {
 });
 
 describe('the cap (T1)', () => {
-  it('ranks at most five for every one of the 166 missions', () => {
-    expect(missions).toHaveLength(166);
+  it('ranks at most five for every one of the 168 missions', () => {
+    expect(missions).toHaveLength(168);
     const over = missions.filter((m) => rankMissionScience(m).length > SCIENCE_LINK_MAX);
     expect(over.map((m) => m.id)).toEqual([]);
     expect(missions.every((m) => rankMissionScience(m).length >= 3)).toBe(true);

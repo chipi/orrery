@@ -21572,8 +21572,20 @@
     320,
     872
   ],
+  "/images/missions/thumbnails/salyut-7": [
+    736
+  ],
+  "/images/missions/thumbnails/soyuz-t-13": [
+    736
+  ],
   "/images/missions/thumbnails/soyuz-t-15": [
     736
+  ],
+  "/images/missions/thumbnails/card/salyut-7": [
+    420
+  ],
+  "/images/missions/thumbnails/card/soyuz-t-13": [
+    420
   ],
   "/images/missions/thumbnails/card/soyuz-t-15": [
     420
@@ -22298,5 +22310,46 @@
   ],
   "/images/salyut-7-modules/soyuz-t/04": [
     463
+  ],
+  "/images/missions/salyut-7/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/missions/salyut-7/02": [
+    1280,
+    2048,
+    3000
+  ],
+  "/images/missions/salyut-7/03": [
+    1280,
+    2048
+  ],
+  "/images/missions/salyut-7/04": [
+    699
+  ],
+  "/images/missions/salyut-7/05": [
+    368
+  ],
+  "/images/missions/salyut-7/06": [
+    773
+  ],
+  "/images/missions/salyut-7/07": [
+    514
+  ],
+  "/images/missions/soyuz-t-13/01": [
+    320,
+    640,
+    884
+  ],
+  "/images/missions/soyuz-t-13/02": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/soyuz-t-13/03": [
+    508
   ]
 }

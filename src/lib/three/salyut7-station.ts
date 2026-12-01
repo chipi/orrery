@@ -96,6 +96,9 @@ export interface Salyut7Options {
   date?: string;
   /** Soyuz T-14 on the aft port (the page and AR). */
   visitors?: boolean;
+  /** Dead and adrift (June 1985, before Soyuz T-13 docked): the arrays no longer track the Sun
+   *  and stand at random angles. */
+  adrift?: boolean;
 }
 
 export interface Salyut7Model extends THREE.Group {
@@ -123,7 +126,11 @@ function array(single: boolean, extended: boolean, inner: number): THREE.Group {
   return wingPair(ARRAY_LEN, w, inner, 'salyut-7', { single });
 }
 
-function buildStation(g: THREE.Group, date: string): void {
+/** Each array's turn about its own long axis while the station was adrift: side, side, top
+ *  (ESTIMATE: no source gives them, only that they pointed at random). */
+const ADRIFT_ARRAY_RAD = [0.9, -0.35, 1.25];
+
+function buildStation(g: THREE.Group, date: string, adrift: boolean): void {
   // the green blankets faded towards grey; the transfer compartment's to a dull grey
   const p = palette(0x9ba18b);
   const grey = mat(0xa09f98, 0.06, 0.85);
@@ -156,6 +163,7 @@ function buildStation(g: THREE.Group, date: string): void {
     if (s < 0) side.rotation.y = Math.PI;
     side.position.set(ARRAY_X, 0, 0);
     side.userData.deployAnchor = side.position.clone();
+    if (adrift) side.rotation.z = ADRIFT_ARRAY_RAD[s > 0 ? 0 : 1];
     g.add(side);
   }
   const top = array(true, done('top'), ARRAY_INNER);
@@ -163,7 +171,10 @@ function buildStation(g: THREE.Group, date: string): void {
   top.position.set(ARRAY_X, 0, 0);
   top.userData.sadaAxis = 'z';
   top.userData.deployAnchor = top.position.clone();
+  if (adrift) top.rotation.z = ADRIFT_ARRAY_RAD[2];
   g.add(top);
+  if (adrift)
+    for (const a of [...g.children]) if (a.userData.tracksSun) a.userData.tracksSun = false;
 }
 
 /** Kosmos 1686 on the forward port, built along +x from the docking face: its large end and
@@ -202,7 +213,7 @@ export function buildSalyut7(opts: Salyut7Options = {}): Salyut7Model {
   const date = opts.date ?? SALYUT7_PAGE_DATE;
   const g = new THREE.Group() as Salyut7Model;
   g.name = 'salyut-7';
-  buildStation(g, date);
+  buildStation(g, date, opts.adrift ?? false);
   const ports: Partial<Record<Salyut7PortId, THREE.Object3D>> = {};
   ports['salyut-aft'] = addPort(g, SALYUT7_AFT_X, 0, 0, new THREE.Vector3(-1, 0, 0));
   if (date >= KOSMOS1686_AT) {

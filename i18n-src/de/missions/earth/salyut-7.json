@@ -1,0 +1,60 @@
+{
+  "name": "Salyut 7",
+  "vehicle": "Proton-K (drei Stufen)",
+  "payload": "Salyut 7 (DOS-6), die letzte Salyut (19.824 kg)",
+  "delta_v": "~9,3 km/s (LEO)",
+  "type": "RAUMSTATIONSSTART · GEFLOGEN",
+  "first": "Die letzte Salyut, Heimat von zehn Besatzungen der Soyuz T in vier Jahren",
+  "dispatch": "Salyut 7 startete an einem Aprilabend 1982 unbemannt auf einer Proton von Baikonur, als die letzte Salyut. Ihre erste Besatzung, Anatoli Beresowoi und Walentin Lebedew, traf drei Wochen später ein und blieb 211 Tage. Im Lauf von vier Jahren dockten zehn Besatzungen der Soyuz T an. Im Februar 1985, als niemand an Bord war, riss der Kontakt ab, und die Station verstummte und fror ein; im Juni flog die Besatzung der Soyuz T-13 hinauf, dockte von Hand an und erweckte sie wieder zum Leben. Kosmos 1686 kam im Oktober hinzu, und im Mai 1986 flog die Besatzung der Soyuz T-15 von der neuen Mir herüber, die letzten Menschen, die sie besuchten. Salyut 7 stürzte im Februar 1991 über Argentinien zur Erde.",
+  "description": "Gestartet am 1982-04-19 um 19:45 UTC von Baikonur, Startplatz 200/40, auf einer dreistufigen Proton-K: ohne Oberstufe, die Station selbst saß unter einer Nutzlastverkleidung auf der dritten Stufe. Sie erreichte eine Bahn von 213 x 261 km mit 51,6°, und ihre eigenen Triebwerke hoben sie bis zum 5. Mai auf 346 x 347 km an. Soyuz T-5 dockte am 14. Mai am vorderen Anschluss an, mit Anatoli Beresowoi und Walentin Lebedew, der ersten von zehn Besatzungen der Soyuz T, die andockten. Der Kontakt zur leeren Station ging am 11. Februar 1985 verloren; Soyuz T-13 dockte am 8. Juni von Hand an, und ihre Besatzung erweckte sie wieder zum Leben. Kosmos 1686 dockte am 2. Oktober 1985 am vorderen Anschluss an. Die Besatzung der Soyuz T-15, die letzte an Bord, kam im Mai 1986 von der Mir herüber und flog im Juni wieder ab. Die Station trat am 1991-02-07 wieder in die Atmosphäre ein und verstreute Trümmer über Argentinien.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Proton-K, drei Stufen, hebt am 1982-04-19 um 19:45:00 UTC von Baikonur, Startplatz 200/40, ab.",
+      "type": "nominal"
+    },
+    {
+      "met": 15.18,
+      "label": "BETRIEBSBAHN",
+      "note": "Bis zum 5. Mai haben die Triebwerke der Station sie von 213 x 261 km auf 346 x 347 km angehoben.",
+      "type": "nominal"
+    },
+    {
+      "met": 24.66,
+      "label": "ERSTE BESATZUNG DOCKT AN",
+      "note": "Soyuz T-5 dockt am 14. Mai 1982 um 11:35:59 UTC am vorderen Anschluss an.",
+      "type": "nominal"
+    },
+    {
+      "met": 1028.18,
+      "label": "KONTAKT VERLOREN",
+      "note": "Die leere Station antwortet am 11. Februar 1985 nicht mehr und verstummt.",
+      "type": "warning"
+    },
+    {
+      "met": 1145.55,
+      "label": "RETTUNGSANDOCKUNG",
+      "note": "Soyuz T-13 dockt am 8. Juni 1985 um 08:50 UTC von Hand am vorderen Anschluss an.",
+      "type": "nominal"
+    },
+    {
+      "met": 1261.6,
+      "label": "KOSMOS 1686 DOCKT AN",
+      "note": "Das TKS-Raumschiff Kosmos 1686 dockt am 2. Oktober 1985 um 10:16 UTC am vorderen Anschluss an.",
+      "type": "nominal"
+    },
+    {
+      "met": 1477.88,
+      "label": "LETZTE BESATZUNG",
+      "note": "Soyuz T-15 trifft von der Mir ein und dockt am 6. Mai 1986 um 16:57:52 UTC am hinteren Anschluss an.",
+      "type": "nominal"
+    },
+    {
+      "met": 3215.18,
+      "label": "WIEDEREINTRITT",
+      "note": "Salyut 7 und Kosmos 1686 treten am 1991-02-07 über Argentinien wieder in die Atmosphäre ein.",
+      "type": "info"
+    }
+  ]
+}

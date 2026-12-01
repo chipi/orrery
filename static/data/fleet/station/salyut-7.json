@@ -29,6 +29,8 @@
   ],
   "explorer_route": "/salyut-7",
   "linked_missions": [
+    "salyut-7",
+    "soyuz-t-13",
     "soyuz-t-15"
   ],
   "specs": {

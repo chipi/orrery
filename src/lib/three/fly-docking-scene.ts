@@ -29,6 +29,7 @@ import { ISS_HARMONY_FORWARD_X_M, ZVEZDA_AFT_X } from './iss-geometry';
 import { TIANHE_LEN_M, type TianheModel } from './tiangong-station';
 import { dockAt } from './station-kit';
 import { MIR_CORE_LEN_M, MIR_KRISTALL_APAS_X_M, MIR_KVANT1_LEN_M } from './mir-station';
+import { SALYUT7_LEN_M } from './salyut7-station';
 
 /** The ISS's pressurised stack, Harmony's forward port to Zvezda's aft one (iss-station.ts). */
 const ISS_STACK_M = ISS_HARMONY_FORWARD_X_M - ZVEZDA_AFT_X;
@@ -55,6 +56,7 @@ const WHOLE_LEN_M = {
   mir: MIR_CORE_LEN_M,
   soyuz: SOYUZ_LEN_M,
   skylab: SKYLAB_LEN_M,
+  'salyut-7': SALYUT7_LEN_M,
 } as const;
 
 /**
@@ -184,6 +186,25 @@ export function dockingSteps(p: DockingProfile): DockingStep[] {
   );
   stepCache.set(p, steps);
   return steps;
+}
+
+/** How long the craft takes to match a dead station's roll, from the start of the final approach
+ *  (ESTIMATE). */
+const ROLL_MATCH_S = 4;
+const DEG = Math.PI / 180;
+
+/**
+ * A dead station's roll about its long axis (rad), and the craft's as it matches it (Soyuz T-13 at
+ * Salyut 7). In scene seconds, not MET: the compressed clock would turn a slow roll into a spin.
+ * The station's roll is zero when the final approach starts, the craft's then too; the craft's
+ * rate rises to the station's over ROLL_MATCH_S, the two angles the same from then on. Pure.
+ */
+export function dockingRolls(t: number, p: DockingProfile): { target: number; chaser: number } {
+  const w = (p.targetRollDegPerS ?? 0) * DEG;
+  if (!w) return { target: 0, chaser: 0 };
+  const dm = t - stepOf(p, 'final').t0;
+  const k = dm <= 0 ? 0 : smooth(dm / ROLL_MATCH_S);
+  return { target: w * dm, chaser: w * Math.max(0, dm) * k };
 }
 
 export const dockingEnd = (p: DockingProfile): number => {
@@ -508,6 +529,7 @@ export function createFlyDocking(
   // The Shuttle comes up bay first, rolled so its nose points along the flight direction (ESTIMATE:
   // no source gives the nose's direction on the R-bar).
   if (profile.rBar) chaser.rotation.y = Math.PI / 2;
+  const chaserBaseY = chaser.rotation.y;
   chaser.updateMatrixWorld(true);
   const portLocal = cu.dockingPort.getWorldPosition(new THREE.Vector3());
   // measured standing, in the model's own frame, before it is turned
@@ -594,6 +616,13 @@ export function createFlyDocking(
     holder.position.copy(centre).sub(centreNow);
     holder.updateMatrixWorld(true);
     cu.setRingRetract?.(pose.retract);
+    // A dead station rolls about its long axis (its origin is on it); the craft rolls about its
+    // own, its nose (+y) turned to -x at a forward port, to +x at an aft one.
+    if (profile.targetRollDegPerS) {
+      const roll = dockingRolls(t, profile);
+      station.rotation.x = roll.target;
+      chaser.rotation.y = chaserBaseY - dir * roll.chaser;
+    }
     for (const pl of plumes) pl.visible = pose.burn != null;
 
     const fit = portraitFit(aspect);

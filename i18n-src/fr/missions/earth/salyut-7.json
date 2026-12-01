@@ -1,0 +1,60 @@
+{
+  "name": "Salyut 7",
+  "vehicle": "Proton-K (trois étages)",
+  "payload": "Salyut 7 (DOS-6), la dernière station Salyut (19 824 kg)",
+  "delta_v": "~9,3 km/s (LEO)",
+  "type": "LANCEMENT DE STATION SPATIALE · RÉALISÉ",
+  "first": "La dernière des stations Salyut, foyer de dix équipages de Soyuz T en quatre ans",
+  "dispatch": "Salyut 7 est montée sans équipage, sur un Proton depuis Baïkonour, un soir d'avril 1982, comme la dernière des stations Salyut. Son premier équipage, Anatoli Berezovoï et Valentin Lebedev, est arrivé trois semaines plus tard et est resté 211 jours. Dix équipages de Soyuz T s'y sont amarrés en quatre ans. En février 1985, sans personne à bord, le contact a été perdu et la station s'est éteinte et a gelé ; en juin, l'équipage de Soyuz T-13 est monté, s'est amarré à la main et l'a ramenée à la vie. Kosmos 1686 l'a rejointe en octobre, et en mai 1986 l'équipage de Soyuz T-15 est venu de la nouvelle Mir, les derniers hommes à la visiter. Salyut 7 est retombée sur Terre au-dessus de l'Argentine en février 1991.",
+  "description": "Lancée le 1982-04-19 à 19:45 UTC depuis le site 200/40 de Baïkonour par un Proton-K à trois étages : sans étage supérieur, la station elle-même voyageait sur le troisième étage sous une coiffe de charge utile. Elle a atteint une orbite de 213 x 261 km à 51,6° et ses propres moteurs l'ont portée à 346 x 347 km le 5 mai. Soyuz T-5 s'est amarré au port avant le 14 mai avec Anatoli Berezovoï et Valentin Lebedev, le premier des dix équipages de Soyuz T à s'amarrer. Le contact avec la station vide a été perdu le 11 février 1985 ; Soyuz T-13 s'est amarré à la main le 8 juin et son équipage l'a ranimée. Kosmos 1686 s'est amarré au port avant le 2 octobre 1985. L'équipage de Soyuz T-15, le dernier à bord, est venu de Mir en mai 1986 et est reparti en juin. La station est rentrée dans l'atmosphère le 1991-02-07, dispersant des débris au-dessus de l'Argentine.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCEMENT",
+      "note": "Le Proton-K, à trois étages, décolle du site 200/40 de Baïkonour le 1982-04-19 à 19:45:00 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 15.18,
+      "label": "ORBITE OPÉRATIONNELLE",
+      "note": "Le 5 mai, les moteurs de la station l'ont portée de 213 x 261 km à 346 x 347 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 24.66,
+      "label": "AMARRAGE DU PREMIER ÉQUIPAGE",
+      "note": "Soyuz T-5 s'amarre au port avant le 14 mai 1982 à 11:35:59 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 1028.18,
+      "label": "CONTACT PERDU",
+      "note": "La station vide cesse de répondre le 11 février 1985 et s'éteint.",
+      "type": "warning"
+    },
+    {
+      "met": 1145.55,
+      "label": "AMARRAGE DE SAUVETAGE",
+      "note": "Soyuz T-13 s'amarre à la main au port avant le 8 juin 1985 à 08:50 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 1261.6,
+      "label": "AMARRAGE DE KOSMOS 1686",
+      "note": "Le vaisseau TKS Kosmos 1686 s'amarre au port avant le 2 octobre 1985 à 10:16 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 1477.88,
+      "label": "DERNIER ÉQUIPAGE",
+      "note": "Soyuz T-15 arrive de Mir et s'amarre au port arrière le 6 mai 1986 à 16:57:52 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 3215.18,
+      "label": "RENTRÉE",
+      "note": "Salyut 7 et Kosmos 1686 rentrent dans l'atmosphère le 1991-02-07 au-dessus de l'Argentine.",
+      "type": "info"
+    }
+  ]
+}

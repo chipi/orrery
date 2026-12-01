@@ -109,6 +109,19 @@ standard (`2026-11-27-station-lod-standard.md` §4: Skylab is "Go (merge pass)")
     own HUD lines.
 - **Soyuz T-15 in /fly:** after its Mir docking and before the descent, the flight to Salyut 7
   and its docking there (6 May 1986) as the next step of the mission.
+- **Crew, not payload (approved 2026-12-01, after the Salyut and ASTP work):** "lets not consider
+  people a payload, they're always crew ... if mentioned we should name them, fully".
+  1. A `crew: [{name, role}]` field on mission records, full names, sourced, for the 59 flown
+     crewed missions; roles in the overlays (14 locales).
+  2. The mission panel gets a CREW row (full names and roles). PAYLOAD keeps only the hardware, or
+     goes when there is none.
+  3. Share cards show CREW in place of PAYLOAD for crewed missions, **surnames only** to fit the
+     cell (operator: "we can use last names only to save some space").
+  4. Fleet: complete the short Shuttle crew lists (STS-51-L and STS-107 have 3 of 7, STS-31 3 of
+     5) and full names in `flight_designation`.
+  Audit (2026-12-01): 7 missions list only people as payload, 15 mix hardware and people with
+  inconsistent name forms, about 37 give a count or nothing (no Apollo crew named, Vostok 1 without
+  Gagarin), 4 future missions have no crew assigned.
 
 **Skylab 1 sources (read 2026-12-01):**
 

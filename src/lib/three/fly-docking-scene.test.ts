@@ -16,6 +16,7 @@ import {
   dockingEnd,
   dockingMetAt,
   dockingMetIsEstimate,
+  dockingRolls,
   dockingSteps,
   dockingSunDir,
   uprightAsTarget,
@@ -23,6 +24,7 @@ import {
 } from './fly-docking-scene';
 import { buildTiangong } from './tiangong-station';
 import { buildMir } from './mir-station';
+import { buildSalyut7 } from './salyut7-station';
 import { SHOWCASE as FREIGHTERS } from './showcase/station-freighters';
 import { SHOWCASE as CLASSIC, buildSoyuz19 } from './showcase/capsules-classic';
 import { buildShuttleWithOds } from './showcase/orbiter-ods';
@@ -678,7 +680,14 @@ describe('STS-71 to Mir (W9 step 5): the Shuttle up the R-bar to Kristall', () =
 
 describe('every docking profile', () => {
   it('has each beat once (the HUD keys its beat list by id)', () => {
-    for (const id of ['crew-dragon-demo-2', 'shenzhou-12', 'soyuz-tm-31', 'soyuz-t-15', 'sts-71']) {
+    for (const id of [
+      'crew-dragon-demo-2',
+      'shenzhou-12',
+      'soyuz-tm-31',
+      'soyuz-t-15',
+      'soyuz-t-13',
+      'sts-71',
+    ]) {
       const pr = expandDockingProfile(
         json(`static/data/docking-profiles/${id}.json`) as DockingProfileRaw,
       );
@@ -793,5 +802,69 @@ describe('Skylab 2 (W9, operator 2026-12-01)', () => {
     const port = (csm.userData.dockingPort as THREE.Object3D).getWorldPosition(new THREE.Vector3());
     const tip = csm.getObjectByName('probe-tip')!.getWorldPosition(new THREE.Vector3());
     expect(tip.y - port.y).toBeCloseTo(0.4, 6);
+  });
+});
+
+describe('Soyuz T-13 to the dead Salyut 7 (operator 2026-12-01)', () => {
+  const raw = json('static/data/docking-profiles/soyuz-t-13.json') as DockingProfileRaw;
+  const p = expandDockingProfile(raw);
+  const step = (id: string) => dockingSteps(p).find((s) => s.id === id)!;
+  const station = buildSalyut7({ date: raw.stationDate, adrift: true });
+  const soyuz = CLASSIC['soyuz-t'].build() as THREE.Group;
+  const d = createFlyDocking(p, { station, chaser: soyuz });
+  const ring = () => {
+    d.scene.updateMatrixWorld(true);
+    return d.parts.chaser.getObjectByName('docking-port')!.getWorldPosition(new THREE.Vector3());
+  };
+  const port = () => d.parts.port.getWorldPosition(new THREE.Vector3());
+  const unit = (o: THREE.Object3D, v: THREE.Vector3) =>
+    v.applyQuaternion(o.getWorldQuaternion(new THREE.Quaternion()));
+
+  it('validates; the docking is 08:50 UTC on 8 June 1985, at the forward port', () => {
+    expect(isValidDockingProfile(raw)).toBe(true);
+    expect(p.captureS).toBeCloseTo(
+      (Date.parse('1985-06-08T08:50:00Z') - Date.parse(raw.launchZeroUtc)) / 1000,
+      1,
+    );
+    expect(isValidDockingProfile({ ...raw, port: 'salyut-side' })).toBe(false);
+    expect(isValidDockingProfile({ ...raw, targetRollDegPerS: 0 })).toBe(false);
+    expect(dockingBeatsFor(p).map((b) => b.id)).toEqual([
+      'establish',
+      'rangefinder',
+      'flyaround',
+      'final',
+      'capture',
+      'hardDock',
+    ]);
+  });
+
+  it('the station rolls the whole time; the craft is still until the final approach, then matches it', () => {
+    const f = step('final').t0;
+    expect(dockingRolls(0, p).target).not.toBe(0);
+    expect(dockingRolls(f - 1, p).chaser).toBe(0);
+    expect(dockingRolls(f, p)).toEqual({ target: 0, chaser: 0 });
+    const c = dockingRolls(step('capture').t0, p);
+    expect(c.chaser).toBeCloseTo(c.target, 9);
+    expect(c.target).toBeGreaterThan(0);
+  });
+
+  it('at contact the probe is in the drogue and the craft turned with the station', () => {
+    d.update(step('capture').t0, 16 / 9);
+    expect(ring().distanceTo(port())).toBeLessThan(0.02);
+    const s = unit(d.parts.station, new THREE.Vector3(0, 1, 0));
+    // the Soyuz's own x (across it) is turned onto the station's y (across it) by the roll
+    const chaserSide = unit(soyuz, new THREE.Vector3(1, 0, 0));
+    expect(chaserSide.dot(s)).toBeGreaterThan(0.999);
+    d.update(dockingEnd(p), 16 / 9);
+    expect(port().x - ring().x).toBeCloseTo(0.3, 2);
+  });
+
+  it('draws the arrays adrift: off their tracking angles, no longer following the Sun', () => {
+    const live = buildSalyut7({ date: raw.stationDate });
+    const turned = (g: THREE.Group) =>
+      g.children.filter((o) => o.userData.deployAnchor).map((o) => o.rotation.z);
+    expect(turned(live).every((z) => z === 0)).toBe(true);
+    expect(turned(station).every((z) => z !== 0)).toBe(true);
+    expect(station.children.some((o) => o.userData.tracksSun)).toBe(false);
   });
 });

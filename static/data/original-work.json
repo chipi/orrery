@@ -2640,6 +2640,12 @@
       "cover": false
     },
     {
+      "title": "Salyut 7",
+      "file": "/images/missions/thumbnails/salyut-7.webp",
+      "route": "/missions?id=salyut-7",
+      "cover": false
+    },
+    {
       "title": "Schiaparelli EDM",
       "file": "/images/missions/thumbnails/schiaparelli.webp",
       "route": "/missions?id=schiaparelli",
@@ -2727,6 +2733,12 @@
       "title": "Soyuz 19",
       "file": "/images/missions/thumbnails/soyuz-19.webp",
       "route": "/missions?id=soyuz-19",
+      "cover": false
+    },
+    {
+      "title": "Soyuz T-13",
+      "file": "/images/missions/thumbnails/soyuz-t-13.webp",
+      "route": "/missions?id=soyuz-t-13",
       "cover": false
     },
     {
@@ -5789,7 +5801,7 @@
     "exploded_art": 76,
     "landing_art": 39,
     "blueprint_art": 18,
-    "mission_trajectories": 166,
+    "mission_trajectories": 168,
     "site_illustrations": 16,
     "lab_illustrations": 25,
     "diagrams_science": 117,

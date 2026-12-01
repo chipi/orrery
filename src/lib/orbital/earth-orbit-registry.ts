@@ -311,6 +311,21 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     revolutions: 172,
     coastDurationS: 963900,
   },
+  'salyut-7': {
+    // The station's own launch (Wikipedia; Orbital Focus): lift-off 19 April 1982 19:45:00 UTC
+    // into 213 x 261 km at 51.6 degrees, raised by its own engines to 346 x 347 km by 5 May;
+    // uncrewed. The coast runs to the first crew's arrival, Soyuz T-5's docking on 14 May at
+    // 11:35:59 UTC (Spacefacts), drawn at the 343 x 346 km of that day (Orbital Focus).
+    // Revolutions: that time at the two-body period at 344.5 km, about 91.3 min.
+    missionId: 'salyut-7',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 346,
+    perigeeKm: 343,
+    inclinationDeg: 51.6,
+    revolutions: 389,
+    coastDurationS: 2130659,
+  },
   'skylab-2': {
     missionId: 'skylab-2',
     capsuleId: 'apollo-cm',
@@ -346,6 +361,18 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     inclinationDeg: 51.7,
     revolutions: 18,
     coastDurationS: 96000,
+  },
+  // Soyuz T-13 (Dzhanibekov and Savinykh, 1985): launch 6 Jun 06:39:52 UTC to landing 26 Sep
+  // 09:51:58 UTC (Wikipedia). Salyut 7's 356 x 359 km at 51.6 deg at the docking (Orbital Focus).
+  // Revolutions derived: the coast over the Kepler period at 357.5 km (5,502 s).
+  'soyuz-t-13': {
+    missionId: 'soyuz-t-13',
+    capsuleId: 'soyuz',
+    apogeeKm: 359,
+    perigeeKm: 356,
+    inclinationDeg: 51.6,
+    revolutions: 1761,
+    coastDurationS: 9688326,
   },
   // Soyuz T-15 (Kizim and Solovyov, 1986): launch 13 Mar 12:33:08.879 UTC to landing 16 Jul
   // 12:34:05 UTC (Spacefacts). Mir's 332 x 339 km at 51.6 deg at the first docking (Orbital Focus;

@@ -4895,6 +4895,10 @@
     "why": "variant: laadvermogen (payload capacity)",
     "tr": "37b188a275"
   },
+  "payload|nl|missions/earth/salyut-7.json :: description": {
+    "why": "payload shroud = neuskegel, the fairing named on its own as elsewhere on the site; no separate payload noun needed",
+    "tr": "1369d0993c"
+  },
   "payload|nl|missions/venus/magellan.json :: description": {
     "why": "variant: laadruim (payload bay, standard word); re-read 2026-11-06 after the fact-check fixes",
     "tr": "193a66a1ab"
@@ -4951,6 +4955,10 @@
     "why": "'7 приборов LRO' instrument suite; omitted naturally",
     "tr": "166997390e"
   },
+  "payload|ru|missions/earth/salyut-7.json :: description": {
+    "why": "payload shroud = головной обтекатель, the standard Russian term; no separate payload noun needed",
+    "tr": "4f1ee4de62"
+  },
   "payload|ru|missions/earth/skylab-1.json :: description": {
     "why": "payload shroud = головной обтекатель, the standard Russian term; no separate payload noun needed",
     "tr": "198e7c88a5"
@@ -4995,6 +5003,10 @@
     "why": "variant: сателита (the payloads are satellites)",
     "tr": "c62951c682"
   },
+  "payload|sr-Cyrl|missions/earth/salyut-7.json :: description": {
+    "why": "payload shroud = аеродинамички омотач, the fairing named on its own; no separate payload noun needed",
+    "tr": "5689b0ca26"
+  },
   "payload|sr-Cyrl|missions/moon/blue-ghost-m1.json :: description": {
     "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
     "tr": "3f07828121"
@@ -5022,6 +5034,10 @@
   "payload|zh-CN|fleet/orbiter/smart-1.json :: description": {
     "why": "recast: 搭乘 (rideshare); re-read 2026-11-06 after the fact-check fixes",
     "tr": "80c9456143"
+  },
+  "payload|zh-CN|missions/earth/salyut-7.json :: description": {
+    "why": "payload shroud = 整流罩, the standard Chinese term; no separate payload noun needed",
+    "tr": "859ee921a3"
   },
   "payload|zh-CN|missions/moon/apollo8.json :: description": {
     "why": "payload (which craft flies) rendered by 任务; natural omission",

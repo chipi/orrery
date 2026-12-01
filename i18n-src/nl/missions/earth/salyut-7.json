@@ -1,0 +1,60 @@
+{
+  "name": "Salyut 7",
+  "vehicle": "Proton-K (drie trappen)",
+  "payload": "Salyut 7 (DOS-6), het laatste Salyut-station (19.824 kg)",
+  "delta_v": "~9,3 km/s (LEO)",
+  "type": "LANCERING RUIMTESTATION · GEVLOGEN",
+  "first": "Het laatste van de Salyut-stations, thuis voor tien Soyuz T-bemanningen in vier jaar",
+  "dispatch": "Salyut 7 ging onbemand omhoog, op een Proton vanaf Bajkonoer op een aprilavond in 1982, als het laatste van de Salyut-stations. De eerste bemanning, Anatoli Berezovoj en Valentin Lebedev, arriveerde drie weken later en bleef 211 dagen. Tien Soyuz T-bemanningen koppelden in vier jaar aan het station. In februari 1985, met niemand aan boord, ging het contact verloren en werd het station donker en bevroor het; die juni vloog de bemanning van Soyuz T-13 erheen, koppelde met de hand en bracht het weer tot leven. Kosmos 1686 voegde zich in oktober bij het station, en in mei 1986 vloog de bemanning van Soyuz T-15 over vanaf het nieuwe Mir, de laatste mensen die het bezochten. Salyut 7 viel in februari 1991 boven Argentinië terug op aarde.",
+  "description": "Gelanceerd op 1982-04-19 om 19:45 UTC vanaf Bajkonoer, lanceerplatform 200/40, met een driestaps Proton-K: geen bovenste trap, het station zelf zat op de derde trap onder een neuskegel. Het bereikte een baan van 213 x 261 km onder 51,6° en zijn eigen motoren brachten het op 5 mei naar 346 x 347 km. Soyuz T-5 koppelde op 14 mei aan de voorste poort met Anatoli Berezovoj en Valentin Lebedev, de eerste van tien Soyuz T-bemanningen die koppelden. Het contact met het lege station ging verloren op 11 februari 1985; Soyuz T-13 koppelde op 8 juni met de hand en de bemanning bracht het weer tot leven. Kosmos 1686 koppelde op 2 oktober 1985 aan de voorste poort. De bemanning van Soyuz T-15, de laatste aan boord, kwam in mei 1986 over vanaf Mir en vertrok in juni. Het station kwam op 1991-02-07 weer de atmosfeer in en strooide brokstukken uit over Argentinië.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Proton-K, drie trappen, stijgt op van Bajkonoer, lanceerplatform 200/40, op 1982-04-19 om 19:45:00 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 15.18,
+      "label": "OPERATIONELE BAAN",
+      "note": "Op 5 mei hebben de motoren van het station het van 213 x 261 km naar 346 x 347 km gebracht.",
+      "type": "nominal"
+    },
+    {
+      "met": 24.66,
+      "label": "EERSTE BEMANNING KOPPELT",
+      "note": "Soyuz T-5 koppelt op 14 mei 1982 om 11:35:59 UTC aan de voorste poort.",
+      "type": "nominal"
+    },
+    {
+      "met": 1028.18,
+      "label": "CONTACT VERLOREN",
+      "note": "Het lege station antwoordt niet meer op 11 februari 1985 en wordt donker.",
+      "type": "warning"
+    },
+    {
+      "met": 1145.55,
+      "label": "REDDINGSKOPPELING",
+      "note": "Soyuz T-13 koppelt op 8 juni 1985 om 08:50 UTC met de hand aan de voorste poort.",
+      "type": "nominal"
+    },
+    {
+      "met": 1261.6,
+      "label": "KOSMOS 1686 KOPPELT",
+      "note": "Het TKS-ruimteschip Kosmos 1686 koppelt op 2 oktober 1985 om 10:16 UTC aan de voorste poort.",
+      "type": "nominal"
+    },
+    {
+      "met": 1477.88,
+      "label": "LAATSTE BEMANNING",
+      "note": "Soyuz T-15 arriveert vanaf Mir en koppelt op 6 mei 1986 om 16:57:52 UTC aan de achterste poort.",
+      "type": "nominal"
+    },
+    {
+      "met": 3215.18,
+      "label": "HERINTREDE",
+      "note": "Salyut 7 en Kosmos 1686 treden op 1991-02-07 boven Argentinië weer de atmosfeer in.",
+      "type": "info"
+    }
+  ]
+}

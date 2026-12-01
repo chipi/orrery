@@ -44,6 +44,8 @@ export const TARGET_PORTS = {
   soyuz: ['soyuz-apas'],
   // Skylab 2: the CSM's probe into the docking adapter's axial drogue
   skylab: ['skylab-axial'],
+  // Soyuz T-13 to the forward port; Soyuz T-15 from Mir to the aft port, Kosmos 1686 on the front
+  'salyut-7': ['salyut-forward', 'salyut-aft'],
 } as const;
 export type DockingTarget = keyof typeof TARGET_PORTS;
 
@@ -97,6 +99,9 @@ export interface DockingProfileRaw {
   /** The docking as seen from the craft docked with (Soyuz 19's side of Apollo–Soyuz): the shots
    *  stand behind the target's port and look out at the chaser coming in. */
   viewFrom?: 'target';
+  /** The station is dead and rolls about its long axis at this rate (Soyuz T-13 at Salyut 7); the
+   *  craft matches the roll on its final approach. */
+  targetRollDegPerS?: number;
   /** The Sun at the docking (W8-S21): its elevation above the station's local horizontal (the
    *  same as at the ground point beneath it, so it also says whether the Earth below is in day,
    *  dusk or night) and its bearing from the direction of flight, clockwise (90 = right, 180 =
@@ -137,6 +142,7 @@ export function isValidDockingProfile(d: unknown): d is DockingProfileRaw {
   if (p.latchFailure !== undefined && typeof p.latchFailure !== 'boolean') return false;
   if (p.rBar !== undefined && typeof p.rBar !== 'boolean') return false;
   if (p.viewFrom !== undefined && p.viewFrom !== 'target') return false;
+  if (p.targetRollDegPerS !== undefined && !isPos(p.targetRollDegPerS)) return false;
   for (const k of ['launchZeroUtc', 'stationDate'])
     if (typeof p[k] !== 'string' || Number.isNaN(Date.parse(p[k] as string))) return false;
   if (!isPos(p.altitudeKm)) return false;

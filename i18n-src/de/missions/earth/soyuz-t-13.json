@@ -1,0 +1,49 @@
+{
+  "name": "Soyuz T-13",
+  "vehicle": "Soyuz-U2 + Raumschiff Soyuz T-13",
+  "payload": "Wladimir Dschanibekow (Kommandant) und Wiktor Sawinych (Bordingenieur)",
+  "delta_v": "~7,8 km/s (LEO)",
+  "type": "BEMANNTE RAUMSTATIONSMISSION · GEFLOGEN",
+  "first": "Das erste Andocken an eine tote Raumstation und die Besatzung, die Salyut 7 wieder zum Leben erweckte",
+  "dispatch": "Im Februar 1985 antwortete die leere Salyut 7 nicht mehr. Vier Monate später flogen Wladimir Dschanibekow und Wiktor Sawinych hinauf und fanden sie dunkel und sich langsam drehend vor, die Solarflächen in alle Richtungen gedreht. Die Station war ohne Strom, also schätzten sie die Entfernung mit einem handgehaltenen Laser-Entfernungsmesser, umflogen sie, um den Rumpf zu prüfen, und Dschanibekow glich ihre Rollbewegung an und dockte von Hand an. Drinnen war es eiskalt, Frost bedeckte die Wände und die Batterien waren leer. Sie gingen in Winterkleidung und pelzgefütterten Mützen hinein und machten sich daran, die Batterien aufzuladen; binnen Tagen funktionierte die Lageregelung wieder, und Versorgungsschiffe konnten wieder kommen. Dschanibekow flog im September nach 112 Tagen heim; Sawinych blieb bei der nächsten Besatzung.",
+  "description": "Soyuz T-13 brachte Wladimir Dschanibekow und Wiktor Sawinych zu Salyut 7, die seit Februar 1985 ohne Kontakt war. Eine Soyuz-U2 startete am 1985-06-06 um 06:39:52 UTC vom Startplatz 1/5 in Baikonur in eine Bahn von 198 x 222 km. Die Station war tot und drehte sich langsam um ihre Längsachse; die Besatzung schätzte die Entfernung mit einem handgehaltenen Laser-Entfernungsmesser, umflog sie zur Rumpfinspektion, und Dschanibekow glich die Rollbewegung an und dockte am 1985-06-08 um 08:50 UTC von Hand am vorderen Anschluss an, das erste Andocken an eine tote Station. Alle acht Batterien waren leer, zwei davon zerstört; ein ausgefallener Sensor im Ausrichtungssystem der Solarflächen hatte das Wiederaufladen verhindert. Die Besatzung lud sie wieder auf, und am 13. Juni arbeitete die Lageregelung wieder. Am 2. August fügte sie bei einem Weltraumausstieg von etwa 5 Stunden das dritte Paar Verlängerungen der Solarflächen an. Soyuz T-14 traf am 18. September ein; Dschanibekow flog am 25. September mit Georgi Gretschko ab und landete am 1985-09-26 um 09:51:58 UTC rund 220 km nordöstlich von Dscheskasgan, nach 112 Tagen. Sawinych blieb und kehrte im November mit Soyuz T-14 zurück.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Soyuz-U2 vom Startplatz 1/5 in Baikonur, 1985-06-06, 06:39:52 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.0904,
+      "label": "RETTUNGSANDOCKUNG",
+      "note": "Dockt am 1985-06-08 um 08:50 UTC von Hand am vorderen Anschluss der dunklen, sich langsam drehenden Salyut 7 an.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.7223,
+      "label": "STATION WIEDERBELEBT",
+      "note": "Am 13. Juni arbeitet die Lageregelung der Station wieder, ihre Batterien sind aufgeladen.",
+      "type": "nominal"
+    },
+    {
+      "met": 56.7223,
+      "label": "WELTRAUMAUSSTIEG",
+      "note": "Am 2. August fügen Dschanibekow und Sawinych das dritte Paar Verlängerungen der Solarflächen an, etwa 5 Stunden draußen.",
+      "type": "nominal"
+    },
+    {
+      "met": 110.8876,
+      "label": "ABKOPPELN",
+      "note": "Dschanibekow und Gretschko verlassen Salyut 7 am 1985-09-25 um 03:58 UTC; Sawinych bleibt an Bord.",
+      "type": "nominal"
+    },
+    {
+      "met": 112.1334,
+      "label": "LANDUNG",
+      "note": "Landet am 1985-09-26 um 09:51:58 UTC in Kasachstan, rund 220 km nordöstlich von Dscheskasgan, nach 112 Tagen.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Soyuz-U2"
+}

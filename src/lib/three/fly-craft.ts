@@ -30,6 +30,7 @@ const FLY_CRAFT: Record<string, readonly [string, string]> = {
   'shenzhou-5': ['station-freighters', 'shenzhou'],
   'shenzhou-12': ['station-freighters', 'shenzhou'],
   'soyuz-tm-31': ['capsules-classic', 'soyuz-tm'],
+  'soyuz-t-13': ['capsules-classic', 'soyuz-t'],
   'soyuz-t-15': ['capsules-classic', 'soyuz-t'],
   // In flight: gear up (the showcase stands on it). STS-1 predates Columbia's SILTS pod.
   'sts-1': ['winged', 'buildColumbiaSts1'],
@@ -144,6 +145,8 @@ const FLY_CRAFT: Record<string, readonly [string, string]> = {
   sputnik1: ['early-stations', 'buildSputnik1'],
   // in orbit as the first crew found it: the shield gone, one wing torn off, the other jammed
   'skylab-1': ['early-stations', 'buildSkylabAsFound'],
+  // before any array extension or visitor: the station its first crew found
+  'salyut-7': ['early-stations', 'buildSalyut7AtLaunch'],
   // Scale-out batch 5: the probes in cruise.
   cassini: ['probes', 'cassini'],
   // Huygens flew stacked on Cassini (its 'huygens' part) until the 2004-12-25 release.

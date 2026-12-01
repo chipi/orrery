@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+// the station kit paints its array cells on a canvas (Salyut 7 at launch)
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import {

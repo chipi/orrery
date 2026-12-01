@@ -103,6 +103,16 @@ export function buildSkylabAsFound(): THREE.Group {
   return g;
 }
 
+/** Salyut 7 as it reached orbit on 19 April 1982, forward port up, for its launch in /fly. */
+export function buildSalyut7AtLaunch(): THREE.Group {
+  const st = buildSalyut7({ date: '1982-04-19' });
+  st.rotation.z = Math.PI / 2;
+  const g = new THREE.Group();
+  g.add(st);
+  g.userData.dockingPort = st.userData.dockingPort;
+  return g;
+}
+
 interface ArrayMats {
   frame: Mat;
   cell: Mat;

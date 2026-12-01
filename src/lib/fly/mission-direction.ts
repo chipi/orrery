@@ -248,6 +248,7 @@ export const OPENING_VARIETY: Readonly<Record<string, OpeningId>> = {
   dart: 'pad_wide', // falcon-9
   gemini8: 'pad_wide', // titan-ii-glv
   'soyuz-11': 'tower_clear', // soyuz
+  'soyuz-t-13': 'overhead_drop', // soyuz
   'sts-1': 'tower_clear', // space-shuttle-stack
   'compton-gro': 'tower_clear', // space-shuttle-stack
   mro: 'pad_wide', // atlas-v

@@ -4,7 +4,8 @@
   "source_tier": "flagship",
   "payloadKg": 19087,
   "byMission": {
-    "spektr-rg": { "payloadKg": 16072 }
+    "spektr-rg": { "payloadKg": 16072 },
+    "salyut-7": { "payloadKg": 19824, "targetOrbitAltM": 213000 }
   },
   "payloadSeparationDelayByMissionS": {
     "spektr-rg": 6590
@@ -48,6 +49,10 @@
     }
   ],
   "provenance": [
+    {
+      "l": "Salyut 7 (1982): the three stages only, no Blok D; the station (19,824 kg, Wikipedia) rode on the third stage and reached 213 x 261 km at 51.6 degrees (Orbital Focus), the target here its perigee. No source gives the flight's staging times.",
+      "u": "https://orbitalfocus.uk/Diaries/StationsDOS/Salyut7Ex1.php"
+    },
     {
       "l": "Spektr-RG (W14): flew a Proton-M with Blok DM-03 (Proton no. 420, Baikonur LC-81/24, Gunter's Space Page); this Proton-K / Blok D profile stands in for it (Blok D is DM-03's forebear; Proton-M's lower stages are close kin to Proton-K's). Payload = Blok D's gross mass (13,360 kg, below) for DM-03's, whose dry mass and propellant load are not published (capacity 18,700 kg), plus Spektr-RG's 2,712 kg (Predehl et al., A&A 656, A132). DM-03 burned twice, 3 min 11 s from T+15:44 and 9 min 27 s from T+1:37:00, and released the craft at 17:30 Moscow time, about two hours after the 15:30:57 liftoff (RussianSpaceWeb; ILS); delay 6590 s from this model's integrated cutoff (553 s), not the flown one.",
       "u": "https://russianspaceweb.com/spektr-rg-launch-attempt2.html"

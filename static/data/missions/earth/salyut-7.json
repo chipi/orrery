@@ -1,0 +1,41 @@
+{
+  "id": "salyut-7",
+  "agency": "Roscosmos",
+  "agency_full": "Soviet space program (Roscosmos is the successor agency)",
+  "sector": "gov",
+  "dest": "EARTH",
+  "color": "#CD1F2D",
+  "year": 1982,
+  "status": "FLOWN",
+  "departure_date": "1982-04-19",
+  "arrival_date": "1982-04-19",
+  "transit_days": 0,
+  "vehicle": "Proton-K (three stages)",
+  "payload": "Salyut 7 (DOS-6), the last Salyut station (19,824 kg)",
+  "delta_v": "~9.3 km/s (LEO)",
+  "data_quality": "partial",
+  "credit": "Sources: Wikipedia, Salyut 7 (launch on a Proton-K on 19 April 1982 at 19:45:00 UTC from Baikonur Site 200/40; launch mass 19,824 kg; first crew Soyuz T-5), Proton-K (the three-stage version, without Blok D, launched the Salyut stations), Soyuz T-13 (contact lost on 11 February 1985; the crew docked by hand with the unresponsive station) and Kosmos 1686 (re-entered with Salyut 7 on 7 February 1991, debris near Capitán Bermúdez, Argentina); Orbital Focus, Salyut 7 diary (launched into a 213 x 261 km orbit at 51.6 degrees; raised to a 346 x 347 km operational orbit on 5 May 1982; Soyuz T-5 docked at the forward port on 14 May 1982 at 11:35 UTC, the station then at 343 x 346 km; Soyuz T-13 docked at the forward port on 8 June 1985 at 08:50 and Kosmos 1686 at the forward port on 2 October 1985 at 10:16); Spacefacts, Soyuz T-5 (docking at 11:35:59 UTC); Wikipedia, Soyuz T-15 (docked at the aft port on 6 May 1986 at 16:57:52 UTC, left on 25 June, the last crew); Launch Library 2 (Proton-K, DOS 6 (17K No. 125-02), 19:45:00 UTC, LC 200/40). The launch orbit is not agreed: Orbital Focus gives 213 x 261 km, the Wikipedia infobox 219 x 278 km; the first pair is used. The orbit-raising date is given as by 5 May, drawn at that midnight; the loss of contact, the raising and the re-entry are given to the day only. No source used here gives the ascent's staging times, so the flight follows the Proton-K profile with the station as its payload. Times are UTC.",
+  "flight_data_quality": "reconstructed",
+  "links": [
+    {
+      "l": "Salyut 7 — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Salyut_7",
+      "t": "intro"
+    },
+    {
+      "l": "Salyut 7 diary — Orbital Focus",
+      "u": "https://orbitalfocus.uk/Diaries/StationsDOS/Salyut7Ex1.php",
+      "t": "core"
+    },
+    {
+      "l": "Mir Hardware Heritage — NASA RP-1357",
+      "u": "https://ntrs.nasa.gov/citations/19950016829",
+      "t": "deep"
+    }
+  ],
+  "fleet_refs": [
+    { "id": "proton-k", "role": "launcher" },
+    { "id": "salyut-7", "role": "station" },
+    { "id": "baikonur-200", "role": "launch-site" }
+  ]
+}

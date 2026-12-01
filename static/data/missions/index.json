@@ -1306,6 +1306,16 @@
     "crewed": true
   },
   {
+    "id": "soyuz-19",
+    "agency": "Roscosmos",
+    "dest": "EARTH",
+    "status": "FLOWN",
+    "year": 1975,
+    "sector": "gov",
+    "color": "#CD1F2D",
+    "crewed": true
+  },
+  {
     "id": "huygens",
     "agency": "ESA",
     "dest": "SATURN",

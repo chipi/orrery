@@ -1,0 +1,42 @@
+{
+  "name": "Soyuz 19",
+  "vehicle": "Soyuz-U (11A511U)",
+  "payload": "Soyuz 7K-TM mit der Andockeinheit APAS-75; Leonow, Kubassow",
+  "delta_v": "~7,8 km/s (LEO)",
+  "type": "BESATZTER ERDORBIT · GEFLOGEN",
+  "first": "Die sowjetische Hälfte des ersten internationalen Andockens im Weltraum",
+  "dispatch": "Soyuz 19 war die sowjetische Seite des Händedrucks. Alexei Leonow und Waleri Kubassow starteten zuerst, siebeneinhalb Stunden vor Apollo, und ihre Aufgabe war es, der feste Punkt zu sein: eine präzise kreisförmige Umlaufbahn zu fliegen und zu warten, bis die amerikanische Besatzung zu ihnen kam. Die beiden Raumfahrzeuge waren so gebaut worden, dass sie sich über eine Andockeinheit treffen konnten, die beide Seiten nutzen konnten – weder Sonde noch Fangtrichter –, sodass jedes das andere retten konnte. Am 17. Juli 1975, über dem Atlantik, näherte sich Apollo und dockte an, nachdem Leonow Soyuz zur Ausrichtung gedreht hatte, und zwei Tage lang besuchten sich die Besatzungen gegenseitig in den Raumschiffen des anderen. Es verschob keine Grenzen, aber es bewies, dass rivalisierende Raumfahrtprogramme wie eines fliegen konnten.",
+  "description": "Am 15.07.1975 um 12:20:00 UTC von Baikonur mit einer Soyuz-U gestartet, mit Alexei Leonow (Kommandant) und Waleri Kubassow (Bordingenieur), in eine Umlaufbahn von 221,5 × 186,3 km. Eine 3,1 m/s starke Zündung im vierten Umlauf bereitete die Zirkularisierung im 17. Umlauf bei 24:23:35 vor, die Soyuz in eine nahezu kreisförmige Treffbahn von 223,0 × 222,2 km brachte, auf der sie auf Apollo wartete, das 7 h 30 min später startete. Soyuz 19 war eine 7K-TM: eine Soyuz mit wiederhergestellten Solarmodulen und der androgynen Andockeinheit APAS-75 anstelle der Sonde. Apollo war das aktive Raumfahrzeug; der Kontakt erfolgte am 17. Juli um 16:09:09 UTC (51:49:09 nach dem Start von Soyuz). Die Besatzungen trafen sich im Kopplungsmodul und besuchten sich gegenseitig in ihren Raumschiffen. Am 19. Juli trennten sich die Raumfahrzeuge, dockten ein zweites Mal an, nun mit Soyuz als aktiver Seite der Andockeinheiten, und trennten sich um 15:26:12 UTC endgültig. Soyuz zündete am 21. Juli um 10:10:30 UTC zum Verlassen der Umlaufbahn und landete um 10:50:54 UTC in Kasachstan, bei etwa 50°15′ N, 67°36′ O (NASA JSC-10607).",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Soyuz-U hebt am 15.07.1975 um 12:20:00 UTC von Baikonur ab, mit Leonow und Kubassow an Bord.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.0164,
+      "label": "ZIRKULARISIERUNG",
+      "note": "Eine Zündung mit 11,6 m/s bringt Soyuz in ihre Treffbahn von 223,0 × 222,2 km, wo sie auf Apollo wartet.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.1591,
+      "label": "ANGEDOCKT AN APOLLO",
+      "note": "Kontakt um 16:09:09 UTC am 17. Juli: das erste internationale Andocken im Weltraum.",
+      "type": "nominal"
+    },
+    {
+      "met": 4.1293,
+      "label": "ENDGÜLTIGES ABDOCKEN",
+      "note": "Nach einem zweiten Test-Andocken trennen sich die Raumfahrzeuge am 19. Juli um 15:26:12 UTC endgültig.",
+      "type": "nominal"
+    },
+    {
+      "met": 5.9381,
+      "label": "LANDUNG",
+      "note": "Soyuz landet am 21. Juli 1975 um 10:50:54 UTC in Kasachstan.",
+      "type": "nominal"
+    }
+  ]
+}

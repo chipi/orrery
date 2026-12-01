@@ -374,6 +374,18 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     revolutions: 2918,
     coastDurationS: 16148921,
   },
+  'soyuz-19': {
+    // NASA JSC-10607 (GMT): lift-off 196:12:20:00; insertion 221.5 x 186.3 km at 0.90 rad; the
+    // assembly orbit 223.0 x 222.2 km after the circularization at 24:23:35; landing 202:10:50:54,
+    // 142:30:54 after lift-off. Revolutions: that time at the two-body period at 222 km, ~89 min.
+    missionId: 'soyuz-19',
+    capsuleId: 'soyuz',
+    apogeeKm: 223,
+    perigeeKm: 222,
+    inclinationDeg: 51.6,
+    revolutions: 96,
+    coastDurationS: 513054,
+  },
   'soyuz-11': {
     missionId: 'soyuz-11',
     capsuleId: 'soyuz',

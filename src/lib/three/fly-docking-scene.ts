@@ -660,6 +660,20 @@ export function createFlyDocking(
           },
         ]);
     }
+    if (profile.viewFrom === 'target') {
+      // From the craft docked with (Soyuz 19 had its own television camera): behind and beside its
+      // port, looking out along the approach at the chaser, the lens long while it is far off.
+      // ESTIMATE: the eye's place; until the docked shot, every shot is this one.
+      const eye = portWorld
+        .clone()
+        .add(V(-dir * 7, 2.4, -3.2 * zSide).multiplyScalar(Math.sqrt(k)));
+      const dist = eye.distanceTo(cc);
+      const half = (chaserLen * 0.9 * k) / Math.max(dist, 1);
+      const fov = Math.min(50, Math.max(8, (2 * Math.atan(half) * 180) / Math.PI));
+      const fromTarget = { position: eye, look: cc.clone(), fov };
+      const dockedAt = steps.find((s) => s.phase === 'docked')?.t0 ?? Infinity;
+      for (const sh of shots) if (sh[0] < dockedAt) sh[1] = fromTarget;
+    }
     let i = shots.length - 1;
     while (i > 0 && t < shots[i][0]) i--;
     let cam = shots[i][1];

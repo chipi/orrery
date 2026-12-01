@@ -2724,6 +2724,12 @@
       "cover": false
     },
     {
+      "title": "Soyuz 19",
+      "file": "/images/missions/thumbnails/soyuz-19.webp",
+      "route": "/missions?id=soyuz-19",
+      "cover": false
+    },
+    {
       "title": "Soyuz T-15",
       "file": "/images/missions/thumbnails/soyuz-t-15.webp",
       "route": "/missions?id=soyuz-t-15",
@@ -5783,7 +5789,7 @@
     "exploded_art": 76,
     "landing_art": 39,
     "blueprint_art": 18,
-    "mission_trajectories": 165,
+    "mission_trajectories": 166,
     "site_illustrations": 16,
     "lab_illustrations": 25,
     "diagrams_science": 117,

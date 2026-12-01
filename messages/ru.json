@@ -3912,5 +3912,8 @@
   "fly_docking_beat_establish_skylab": "Сближение со станцией Skylab",
   "fly_docking_beat_latch_fail": "Мягкая стыковка · замки не закрываются: расстыковка, затем попытка за попыткой всю ночь",
   "fly_docking_beat_flyaround_skylab": "Облёт для осмотра: экрана нет, одна панель сорвана, другая заклинена",
-  "hud_shield_lost": "ПОТЕРЯ ЭКРАНА"
+  "hud_shield_lost": "ПОТЕРЯ ЭКРАНА",
+  "fly_docking_title_apollo": "Стыковка с кораблём Apollo",
+  "fly_docking_beat_establish_apollo": "Apollo сближается с «Союзом-19»",
+  "fly_docking_beat_flyaround_apollo": "Apollo облетает «Союз» сверху и выходит на ось стыковки"
 }

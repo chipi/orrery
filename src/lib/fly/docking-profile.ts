@@ -94,6 +94,9 @@ export interface DockingProfileRaw {
   /** The capture latches would not close after the soft dock (Skylab 2): the hours between it and
    *  the hard dock are one beat, the HUD saying why. */
   latchFailure?: boolean;
+  /** The docking as seen from the craft docked with (Soyuz 19's side of Apollo–Soyuz): the shots
+   *  stand behind the target's port and look out at the chaser coming in. */
+  viewFrom?: 'target';
   /** The Sun at the docking (W8-S21): its elevation above the station's local horizontal (the
    *  same as at the ground point beneath it, so it also says whether the Earth below is in day,
    *  dusk or night) and its bearing from the direction of flight, clockwise (90 = right, 180 =
@@ -133,6 +136,7 @@ export function isValidDockingProfile(d: unknown): d is DockingProfileRaw {
     return false;
   if (p.latchFailure !== undefined && typeof p.latchFailure !== 'boolean') return false;
   if (p.rBar !== undefined && typeof p.rBar !== 'boolean') return false;
+  if (p.viewFrom !== undefined && p.viewFrom !== 'target') return false;
   for (const k of ['launchZeroUtc', 'stationDate'])
     if (typeof p[k] !== 'string' || Number.isNaN(Date.parse(p[k] as string))) return false;
   if (!isPos(p.altitudeKm)) return false;

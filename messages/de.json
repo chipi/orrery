@@ -3912,5 +3912,8 @@
   "fly_docking_beat_establish_skylab": "Annäherung an Skylab",
   "fly_docking_beat_latch_fail": "Weiche Kopplung · die Verriegelungen schließen nicht: abgekoppelt, dann Versuch um Versuch die Nacht hindurch",
   "fly_docking_beat_flyaround_skylab": "Inspektionsflug: der Schild fehlt, ein Flügel abgerissen, der andere verklemmt",
-  "hud_shield_lost": "SCHILD VERLOREN"
+  "hud_shield_lost": "SCHILD VERLOREN",
+  "fly_docking_title_apollo": "Andocken an Apollo",
+  "fly_docking_beat_establish_apollo": "Apollo nähert sich Soyuz 19",
+  "fly_docking_beat_flyaround_apollo": "Apollo fliegt über Soyuz hinweg auf die Kopplungsachse"
 }

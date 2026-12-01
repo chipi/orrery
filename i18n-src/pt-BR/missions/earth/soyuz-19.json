@@ -1,0 +1,42 @@
+{
+  "name": "Soyuz 19",
+  "vehicle": "Soyuz-U (11A511U)",
+  "payload": "Soyuz 7K-TM com a unidade de acoplamento APAS-75; Leonov, Kubasov",
+  "delta_v": "~7,8 km/s (LEO)",
+  "type": "VOO TRIPULADO EM ÓRBITA TERRESTRE · REALIZADA",
+  "first": "A metade soviética do primeiro acoplamento internacional no espaço",
+  "dispatch": "A Soyuz 19 foi o lado soviético do aperto de mão. Aleksei Leonov e Valeri Kubasov foram lançados primeiro, sete horas e meia antes do Apollo, e a tarefa deles era ser o ponto fixo: voar em uma órbita circular precisa e esperar que a tripulação americana viesse até eles. As duas espaçonaves tinham sido construídas para se encontrar por meio de uma unidade de acoplamento que os dois lados podiam usar, nem sonda nem cone, de modo que qualquer uma pudesse socorrer a outra. Em 17 de julho de 1975, sobre o Atlântico, o Apollo se aproximou e acoplou, depois que Leonov girou a Soyuz para alinhá-la, e por dois dias as tripulações se visitaram mutuamente nas naves uma da outra. Isso não mudou nenhuma fronteira, mas provou que programas espaciais rivais podiam voar como um só.",
+  "description": "Lançada em 1975-07-15 às 12:20:00 UTC de Baikonur em uma Soyuz-U, com Aleksei Leonov (comandante) e Valeri Kubasov (engenheiro de voo), em uma órbita de 221,5 × 186,3 km. Uma queima de 3,1 m/s na quarta revolução preparou a circularização da 17ª revolução, às 24:23:35, que colocou a Soyuz em uma órbita de montagem quase circular de 223,0 × 222,2 km para esperar o Apollo, lançado 7 h 30 min depois. A Soyuz 19 era uma 7K-TM: uma Soyuz com seus painéis solares restaurados e a unidade de acoplamento andrógina APAS-75 no lugar da sonda. O Apollo era a nave ativa; o contato ocorreu às 16:09:09 UTC de 17 de julho (51:49:09 após o lançamento da Soyuz). As tripulações se encontraram no módulo de acoplamento e se visitaram mutuamente. As naves se desacoplaram em 19 de julho, acoplaram uma segunda vez, agora com a Soyuz como o lado ativo das unidades de acoplamento, e se separaram em definitivo às 15:26:12 UTC. A Soyuz fez sua queima de saída de órbita em 21 de julho às 10:10:30 UTC e pousou no Cazaquistão às 10:50:54 UTC, a cerca de 50°15′ N, 67°36′ E (NASA JSC-10607).",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANÇAMENTO",
+      "note": "A Soyuz-U decola de Baikonur em 1975-07-15 às 12:20:00 UTC, com Leonov e Kubasov a bordo.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.0164,
+      "label": "CIRCULARIZAÇÃO",
+      "note": "Uma queima de 11,6 m/s coloca a Soyuz em sua órbita de montagem de 223,0 × 222,2 km para esperar o Apollo.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.1591,
+      "label": "ACOPLADA AO APOLLO",
+      "note": "Contato às 16:09:09 UTC de 17 de julho: o primeiro acoplamento internacional no espaço.",
+      "type": "nominal"
+    },
+    {
+      "met": 4.1293,
+      "label": "DESACOPLAMENTO FINAL",
+      "note": "Após um segundo acoplamento de teste, as naves se separam em definitivo às 15:26:12 UTC de 19 de julho.",
+      "type": "nominal"
+    },
+    {
+      "met": 5.9381,
+      "label": "POUSO",
+      "note": "A Soyuz pousa no Cazaquistão às 10:50:54 UTC de 21 de julho de 1975.",
+      "type": "nominal"
+    }
+  ]
+}

@@ -3912,5 +3912,8 @@
   "fly_docking_beat_establish_skylab": "Приближавање станици Skylab",
   "fly_docking_beat_latch_fail": "Меко спајање · браве се не затварају: раздвајање, па покушај за покушајем целе ноћи",
   "fly_docking_beat_flyaround_skylab": "Облет ради прегледа: штита нема, једно крило откинуто, друго заглављено",
-  "hud_shield_lost": "ШТИТ ИЗГУБЉЕН"
+  "hud_shield_lost": "ШТИТ ИЗГУБЉЕН",
+  "fly_docking_title_apollo": "Спајање са бродом Apollo",
+  "fly_docking_beat_establish_apollo": "Apollo се приближава летелици Soyuz 19",
+  "fly_docking_beat_flyaround_apollo": "Apollo прелеће преко летелице Soyuz и излази на осу спајања"
 }

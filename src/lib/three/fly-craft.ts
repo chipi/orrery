@@ -24,6 +24,8 @@ const FLY_CRAFT: Record<string, readonly [string, string]> = {
   'apollo-soyuz': ['station-freighters', 'apollo-csm-block-ii'],
   'soyuz-1': ['capsules-classic', 'soyuz-7k-ok'],
   'soyuz-11': ['capsules-classic', 'soyuz-7k-ok'],
+  // the 7K-TM with APAS-75, the same craft the Apollo–Soyuz docking draws
+  'soyuz-19': ['capsules-classic', 'buildSoyuz19'],
   'shenzhou-1': ['station-freighters', 'shenzhou'],
   'shenzhou-5': ['station-freighters', 'shenzhou'],
   'shenzhou-12': ['station-freighters', 'shenzhou'],
@@ -197,7 +199,8 @@ const DOCKED: Record<string, { target: readonly [string, string] }> = {
 
 /** Apollo–Soyuz spent its joint orbit as the docking scene leaves it: the CSM with its Docking
  *  Module on Soyuz 19's APAS-75 (the same builders as DeployScene's docking). */
-const ASTP = 'apollo-soyuz';
+/** Both halves of Apollo–Soyuz coast as the pair that docked. */
+const ASTP: ReadonlySet<string> = new Set(['apollo-soyuz', 'soyuz-19']);
 let astpBuilders: { soyuz: () => THREE.Group; chaser: () => THREE.Group } | null = null;
 
 /** The cruise between Earth and the Moon: the CSM docked to the LM it pulled from the S-IVB (the
@@ -264,7 +267,7 @@ export async function preloadFlyCraft(missionId: string): Promise<boolean> {
     below ? loadBuilder(below) : Promise.resolve(null),
   ]);
   if (!craft) return false;
-  if (missionId === ASTP && !astpBuilders) {
+  if (ASTP.has(missionId) && !astpBuilders) {
     const [caps, astp] = await Promise.all([
       import('./showcase/capsules-classic'),
       import('./showcase/astp-docking-module'),
@@ -334,7 +337,8 @@ export function fitCraft(g: THREE.Group, size: number): THREE.Group {
 /** The mission's craft as it spent its orbit: docked nose-down on its target's axial port
  *  (Skylab, Soyuz 19 via the Docking Module), else the craft alone. Metres, target base at 0. */
 export function flyCraftInOrbit(missionId: string | undefined): THREE.Group | null {
-  if (missionId === ASTP && astpBuilders && loaded.has(ASTP)) return astpStack(astpBuilders);
+  if (missionId && ASTP.has(missionId) && astpBuilders && loaded.has(missionId))
+    return astpStack(astpBuilders);
   const craft = flyCraft(missionId);
   const target = missionId ? loadedTargets.get(missionId) : undefined;
   if (!craft || !target || !missionId) return craft;

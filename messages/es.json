@@ -3912,5 +3912,8 @@
   "fly_docking_beat_establish_skylab": "Acercándose a Skylab",
   "fly_docking_beat_latch_fail": "Acoplamiento suave · los cierres no se traban: desacople y luego un intento tras otro durante la noche",
   "fly_docking_beat_flyaround_skylab": "Vuelo de inspección: el escudo arrancado, un ala perdida y la otra atascada",
-  "hud_shield_lost": "ESCUDO PERDIDO"
+  "hud_shield_lost": "ESCUDO PERDIDO",
+  "fly_docking_title_apollo": "Acoplamiento con el Apollo",
+  "fly_docking_beat_establish_apollo": "El Apollo se acerca al Soyuz 19",
+  "fly_docking_beat_flyaround_apollo": "El Apollo pasa por encima del Soyuz hasta su eje de acoplamiento"
 }

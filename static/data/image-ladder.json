@@ -19187,6 +19187,9 @@
   "/images/missions/thumbnails/soyuz-11": [
     736
   ],
+  "/images/missions/thumbnails/soyuz-19": [
+    736
+  ],
   "/images/missions/thumbnails/sputnik1": [
     736
   ],
@@ -19536,6 +19539,9 @@
     420
   ],
   "/images/missions/thumbnails/card/soyuz-11": [
+    420
+  ],
+  "/images/missions/thumbnails/card/soyuz-19": [
     420
   ],
   "/images/missions/thumbnails/card/spirit": [
@@ -22119,6 +22125,38 @@
     3049
   ],
   "/images/missions/skylab-1/07": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/soyuz-19/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/soyuz-19/02": [
+    1224,
+    1959,
+    2938
+  ],
+  "/images/missions/soyuz-19/03": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/soyuz-19/04": [
+    1280,
+    2048,
+    3070
+  ],
+  "/images/missions/soyuz-19/05": [
+    1280,
+    2048,
+    2924
+  ],
+  "/images/missions/soyuz-19/06": [
     1280,
     2048,
     3072

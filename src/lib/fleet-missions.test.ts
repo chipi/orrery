@@ -83,8 +83,8 @@ describe('fleetMissionRows over the fleet data', () => {
   });
 
   it('Soyuz 7K-OK and the Shuttle orbiter list their flights', () => {
-    expect(rowsOf(byId('soyuz-7k-ok'))).toHaveLength(7);
-    expect(linked(byId('soyuz-7k-ok'))).toHaveLength(3);
+    expect(rowsOf(byId('soyuz-7k-ok'))).toHaveLength(8);
+    expect(linked(byId('soyuz-7k-ok'))).toHaveLength(4); // soyuz-1, soyuz-11, apollo-soyuz, soyuz-19
     expect(rowsOf(byId('space-shuttle-orbiter'))).toHaveLength(9);
     expect(linked(byId('space-shuttle-orbiter'))).toHaveLength(6);
   });

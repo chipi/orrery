@@ -77,6 +77,9 @@
     soyuz: m.fly_docking_title_soyuz,
     skylab: m.fly_docking_title_skylab,
   };
+  // Soyuz 19's side of Apollo–Soyuz (viewFrom 'target'): the lines name the craft coming in
+  const fromSoyuz = () =>
+    isDockingProfile(profile) && profile.target === 'soyuz' && profile.viewFrom === 'target';
   const dockEstablish = {
     iss: m.fly_docking_beat_establish_iss,
     mir: m.fly_docking_beat_establish_mir,
@@ -85,7 +88,12 @@
     skylab: m.fly_docking_beat_establish_skylab,
   };
   const dockLabel: Record<DockingBeat, () => string> = {
-    establish: () => (isDockingProfile(profile) ? dockEstablish[profile.target]() : ''),
+    establish: () =>
+      fromSoyuz()
+        ? m.fly_docking_beat_establish_apollo()
+        : isDockingProfile(profile)
+          ? dockEstablish[profile.target]()
+          : '',
     burn: m.fly_docking_beat_burn,
     wp0: () => m.fly_docking_beat_wp0({ m: holdM('wp0') }),
     wp1: () => m.fly_docking_beat_wp1({ m: holdM('wp1') }),
@@ -100,11 +108,13 @@
     hover: () => m.fly_docking_beat_hover({ m: holdM('hover') }),
     iglaOff: () => m.fly_docking_beat_igla_off({ m: holdM('iglaOff') }),
     flyaround: () =>
-      isDockingProfile(profile) && profile.target === 'soyuz'
-        ? m.fly_docking_beat_flyaround_soyuz()
-        : isDockingProfile(profile) && profile.target === 'skylab'
-          ? m.fly_docking_beat_flyaround_skylab()
-          : m.fly_docking_beat_flyaround(),
+      fromSoyuz()
+        ? m.fly_docking_beat_flyaround_apollo()
+        : isDockingProfile(profile) && profile.target === 'soyuz'
+          ? m.fly_docking_beat_flyaround_soyuz()
+          : isDockingProfile(profile) && profile.target === 'skylab'
+            ? m.fly_docking_beat_flyaround_skylab()
+            : m.fly_docking_beat_flyaround(),
     align: () => m.fly_docking_beat_align({ m: holdM('align') }),
     rbarHold: () => m.fly_docking_beat_rbar_hold({ m: holdM('rbarHold') }),
     stationkeep: () => m.fly_docking_beat_stationkeep({ m: holdM('stationkeep') }),
@@ -157,7 +167,11 @@
         ? rmsMetIsEstimate(t, profile)
         : metIsEstimate(t);
   const title = () =>
-    isDockingProfile(profile) ? dockTitle[profile.target]() : m.fly_deploy_title();
+    fromSoyuz()
+      ? m.fly_docking_title_apollo()
+      : isDockingProfile(profile)
+        ? dockTitle[profile.target]()
+        : m.fly_deploy_title();
   const metText = $derived(pose ? `${estimate(pose.t) ? '~' : ''}${formatGet(pose.met)}` : '');
   const progressPct = $derived(Math.min(100, (t / end) * 100));
   const fade = $derived(Math.max(0, Math.min(1, (t - (end - 1.5)) / 1.5)));

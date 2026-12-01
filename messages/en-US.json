@@ -3912,5 +3912,8 @@
   "fly_docking_beat_establish_skylab": "Closing on Skylab",
   "fly_docking_beat_latch_fail": "Soft dock · the latches will not close: undocked, then attempt after attempt through the night",
   "fly_docking_beat_flyaround_skylab": "Fly-around inspection: the shield gone, one wing torn away, the other jammed",
-  "hud_shield_lost": "SHIELD LOST"
+  "hud_shield_lost": "SHIELD LOST",
+  "fly_docking_title_apollo": "Docking with Apollo",
+  "fly_docking_beat_establish_apollo": "Apollo closing in on Soyuz 19",
+  "fly_docking_beat_flyaround_apollo": "Apollo flies over the top of Soyuz onto its docking axis"
 }

@@ -126527,6 +126527,252 @@
       "pageid": null,
       "nasa_id": "S73-26738",
       "fetched_at": "2026-12-01T10:29:09.475Z"
+    },
+    {
+      "id": "f0c94ca3eb7c28cc",
+      "path": "/images/missions/soyuz-19/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Soyuz 19 (Apollo Soyuz Test Project) spacecraft.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Soyuz_19_(Apollo_Soyuz_Test_Project)_spacecraft.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Soyuz_19_%28Apollo_Soyuz_Test_Project%29_spacecraft.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-commons-api"
+      ],
+      "revid": 1138639594,
+      "pageid": 122511,
+      "nasa_id": null,
+      "fetched_at": "2026-12-01T11:17:00.247Z"
+    },
+    {
+      "id": "f9244ca6b4693378",
+      "path": "/images/missions/soyuz-19/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Soyuz 19 (Apollo Soyuz Test Project) spacecraft.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Soyuz_19_(Apollo_Soyuz_Test_Project)_spacecraft.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Soyuz_19_%28Apollo_Soyuz_Test_Project%29_spacecraft.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-commons-api",
+        "cropped-1x1"
+      ],
+      "revid": 1138639594,
+      "pageid": 122511,
+      "nasa_id": null,
+      "fetched_at": "2026-12-01T11:17:00.247Z"
+    },
+    {
+      "id": "90c042a70ca8a604",
+      "path": "/images/missions/soyuz-19/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:AST-01-055 - Apollo Soyuz Test Project - Apollo Soyuz Test Project, Soyuz -19, Top View - NARA - 16626945.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AST-01-055_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project,_Soyuz_-19,_Top_View_-_NARA_-_16626945.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/AST-01-055_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project%2C_Soyuz_-19%2C_Top_View_-_NARA_-_16626945.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-commons-api"
+      ],
+      "revid": 813222715,
+      "pageid": 80085864,
+      "nasa_id": null,
+      "fetched_at": "2026-12-01T11:17:00.247Z"
+    },
+    {
+      "id": "bcefc6c6575c53d4",
+      "path": "/images/missions/soyuz-19/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:AST-01-055 - Apollo Soyuz Test Project - Apollo Soyuz Test Project, Soyuz -19, Top View - NARA - 16626945.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AST-01-055_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project,_Soyuz_-19,_Top_View_-_NARA_-_16626945.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/AST-01-055_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project%2C_Soyuz_-19%2C_Top_View_-_NARA_-_16626945.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-commons-api",
+        "cropped-1x1"
+      ],
+      "revid": 813222715,
+      "pageid": 80085864,
+      "nasa_id": null,
+      "fetched_at": "2026-12-01T11:17:00.247Z"
+    },
+    {
+      "id": "4d700c8c72eff1bb",
+      "path": "/images/missions/soyuz-19/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:AST-09-572 - Apollo Soyuz Test Project - Apollo Soyuz Test Project, Soyuz-19, Docking End - NARA - 16628567.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AST-09-572_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project,_Soyuz-19,_Docking_End_-_NARA_-_16628567.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/AST-09-572_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project%2C_Soyuz-19%2C_Docking_End_-_NARA_-_16628567.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-commons-api"
+      ],
+      "revid": 813269978,
+      "pageid": 80087796,
+      "nasa_id": null,
+      "fetched_at": "2026-12-01T11:17:00.247Z"
+    },
+    {
+      "id": "01c47e7a86699a03",
+      "path": "/images/missions/soyuz-19/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:AST-09-572 - Apollo Soyuz Test Project - Apollo Soyuz Test Project, Soyuz-19, Docking End - NARA - 16628567.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AST-09-572_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project,_Soyuz-19,_Docking_End_-_NARA_-_16628567.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/AST-09-572_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project%2C_Soyuz-19%2C_Docking_End_-_NARA_-_16628567.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-commons-api",
+        "cropped-1x1"
+      ],
+      "revid": 813269978,
+      "pageid": 80087796,
+      "nasa_id": null,
+      "fetched_at": "2026-12-01T11:17:00.247Z"
+    },
+    {
+      "id": "4a4595299b0b11ae",
+      "path": "/images/missions/soyuz-19/04.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:AST-03-185 - Apollo Soyuz Test Project - Apollo Soyuz Test Project, Leonov and Kubasov with TK-6 Soyuz Camera - NARA - 16627355.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AST-03-185_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project,_Leonov_and_Kubasov_with_TK-6_Soyuz_Camera_-_NARA_-_16627355.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/AST-03-185_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project%2C_Leonov_and_Kubasov_with_TK-6_Soyuz_Camera_-_NARA_-_16627355.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-commons-api"
+      ],
+      "revid": 813271051,
+      "pageid": 80086348,
+      "nasa_id": null,
+      "fetched_at": "2026-12-01T11:17:00.247Z"
+    },
+    {
+      "id": "9cc0372647296fc8",
+      "path": "/images/missions/soyuz-19/04.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:AST-03-185 - Apollo Soyuz Test Project - Apollo Soyuz Test Project, Leonov and Kubasov with TK-6 Soyuz Camera - NARA - 16627355.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AST-03-185_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project,_Leonov_and_Kubasov_with_TK-6_Soyuz_Camera_-_NARA_-_16627355.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/AST-03-185_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project%2C_Leonov_and_Kubasov_with_TK-6_Soyuz_Camera_-_NARA_-_16627355.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-commons-api",
+        "cropped-1x1"
+      ],
+      "revid": 813271051,
+      "pageid": 80086348,
+      "nasa_id": null,
+      "fetched_at": "2026-12-01T11:17:00.247Z"
+    },
+    {
+      "id": "5d71b1206ac011fd",
+      "path": "/images/missions/soyuz-19/05.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:AST-05-307 - Apollo Soyuz Test Project - Apollo Soyuz Test Project, Leonov and Kubasov in Soyuz - NARA - 16627739.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AST-05-307_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project,_Leonov_and_Kubasov_in_Soyuz_-_NARA_-_16627739.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/AST-05-307_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project%2C_Leonov_and_Kubasov_in_Soyuz_-_NARA_-_16627739.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-commons-api"
+      ],
+      "revid": 813224943,
+      "pageid": 80086878,
+      "nasa_id": null,
+      "fetched_at": "2026-12-01T11:17:00.247Z"
+    },
+    {
+      "id": "68a6ddb17cf1374f",
+      "path": "/images/missions/soyuz-19/05.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:AST-05-307 - Apollo Soyuz Test Project - Apollo Soyuz Test Project, Leonov and Kubasov in Soyuz - NARA - 16627739.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AST-05-307_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project,_Leonov_and_Kubasov_in_Soyuz_-_NARA_-_16627739.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/AST-05-307_-_Apollo_Soyuz_Test_Project_-_Apollo_Soyuz_Test_Project%2C_Leonov_and_Kubasov_in_Soyuz_-_NARA_-_16627739.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-commons-api",
+        "cropped-1x1"
+      ],
+      "revid": 813224943,
+      "pageid": 80086878,
+      "nasa_id": null,
+      "fetched_at": "2026-12-01T11:17:00.247Z"
+    },
+    {
+      "id": "d456c0d1346bff47",
+      "path": "/images/missions/soyuz-19/06.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Alexey Leonov and Valeriy Kubasov 1974.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Alexey_Leonov_and_Valeriy_Kubasov_1974.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Alexey_Leonov_and_Valeriy_Kubasov_1974.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-commons-api"
+      ],
+      "revid": 908326170,
+      "pageid": 34870969,
+      "nasa_id": null,
+      "fetched_at": "2026-12-01T11:17:00.247Z"
+    },
+    {
+      "id": "f6d3ee8942f5b7c2",
+      "path": "/images/missions/soyuz-19/06.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Alexey Leonov and Valeriy Kubasov 1974.jpg",
+      "author": "NASA",
+      "agency": "NASA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Alexey_Leonov_and_Valeriy_Kubasov_1974.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Alexey_Leonov_and_Valeriy_Kubasov_1974.jpg",
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "downloaded-via-commons-api",
+        "cropped-1x1"
+      ],
+      "revid": 908326170,
+      "pageid": 34870969,
+      "nasa_id": null,
+      "fetched_at": "2026-12-01T11:17:00.247Z"
     }
   ]
 }

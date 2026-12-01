@@ -3912,5 +3912,8 @@
   "fly_docking_beat_establish_skylab": "Skylab की ओर बढ़ते हुए",
   "fly_docking_beat_latch_fail": "सॉफ्ट डॉक · लैच बंद नहीं होते: अलग होकर, फिर रात भर एक के बाद एक प्रयास",
   "fly_docking_beat_flyaround_skylab": "निरीक्षण उड़ान: कवच गायब, एक पंख उखड़ा, दूसरा अटका",
-  "hud_shield_lost": "कवच नष्ट"
+  "hud_shield_lost": "कवच नष्ट",
+  "fly_docking_title_apollo": "Apollo से डॉकिंग",
+  "fly_docking_beat_establish_apollo": "Apollo, Soyuz 19 की ओर बढ़ता हुआ",
+  "fly_docking_beat_flyaround_apollo": "Apollo, Soyuz के ऊपर से होकर उसकी डॉकिंग धुरी पर आता है"
 }

@@ -237,6 +237,9 @@ function slug(s: string): string {
 export const LAUNCHER_ID_CANON: Record<string, string> = {
   'pslv-xl': 'pslv',
   'soyuz-fg': 'soyuz',
+  // The Soyuz-U (11A511U) is the same R-7 four-strap-on stack: Soyuz 19 and Soyuz T-15 flew the
+  // generic stand-in without it.
+  'soyuz-u': 'soyuz',
   'r-7-vostok': 'vostok-k',
   'proton-m': 'proton-k',
   'atlas-slv-3d': 'atlas-centaur',

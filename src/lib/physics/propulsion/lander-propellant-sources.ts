@@ -255,6 +255,13 @@ export const LANDER_PROPELLANT_SOURCE: Record<string, LanderPropellantSource> = 
     quote:
       'At one meter above the ground, solid-fuel braking engines mounted behind the heat shield are fired to give a soft landing.',
   },
+  'soyuz-19': {
+    engine: 'Soyuz soft-landing engines (solid-fuel, fired ~1 m above ground)',
+    propellant: 'solid-fuel',
+    source: 'https://en.wikipedia.org/wiki/Soyuz_(spacecraft)',
+    quote:
+      'At one meter above the ground, solid-fuel braking engines mounted behind the heat shield are fired to give a soft landing.',
+  },
   'soyuz-t-15': {
     engine: 'Soyuz soft-landing engines (solid-fuel, fired ~1 m above ground)',
     propellant: 'solid-fuel',

@@ -1,0 +1,42 @@
+{
+  "name": "Soyuz 19",
+  "vehicle": "Soyuz-U (11A511U)",
+  "payload": "Soyuz 7K-TM avec le dispositif d'amarrage APAS-75 ; Leonov, Koubassov",
+  "delta_v": "~7,8 km/s (LEO)",
+  "type": "VOL HABITÉ EN ORBITE TERRESTRE · RÉALISÉ",
+  "first": "La moitié soviétique du premier amarrage international dans l'espace",
+  "dispatch": "Soyuz 19 était le versant soviétique de la poignée de main. Alexeï Leonov et Valeri Koubassov ont décollé les premiers, sept heures et demie avant Apollo, et leur rôle était d'être le point fixe : voler sur une orbite circulaire précise et attendre que l'équipage américain vienne à eux. Les deux engins avaient été conçus pour se rejoindre grâce à un dispositif d'amarrage utilisable par les deux camps, ni sonde ni cône, afin que chacun puisse secourir l'autre. Le 17 juillet 1975, au-dessus de l'Atlantique, Apollo s'est rapproché et s'est amarré, Leonov ayant fait pivoter Soyuz pour l'aligner, et pendant deux jours les équipages se sont rendu visite dans les vaisseaux l'un de l'autre. Cela n'a déplacé aucune frontière, mais cela a prouvé que des programmes spatiaux rivaux pouvaient voler comme un seul.",
+  "description": "Lancé le 1975-07-15 à 12:20:00 UTC depuis Baïkonour sur une Soyuz-U, avec Alexeï Leonov (commandant) et Valeri Koubassov (ingénieur de bord), sur une orbite de 221,5 × 186,3 km. Un allumage de 3,1 m/s à la quatrième révolution a préparé la circularisation de la 17e révolution, à 24:23:35, qui a placé Soyuz sur une orbite d'assemblage quasi circulaire de 223,0 × 222,2 km pour attendre Apollo, lancé 7 h 30 min plus tard. Soyuz 19 était un 7K-TM : un Soyuz dont les panneaux solaires avaient été rétablis et qui recevait le dispositif d'amarrage androgyne APAS-75 à la place de la sonde. Apollo était l'engin actif ; le contact a eu lieu à 16:09:09 UTC le 17 juillet (51:49:09 après le décollage de Soyuz). Les équipages se sont retrouvés dans le module d'amarrage et se sont rendu visite. Les engins se sont désarrimés le 19 juillet, se sont amarrés une seconde fois, Soyuz étant cette fois le côté actif des dispositifs d'amarrage, et se sont séparés définitivement à 15:26:12 UTC. Soyuz a effectué son allumage de désorbitation le 21 juillet à 10:10:30 UTC et s'est posé au Kazakhstan à 10:50:54 UTC, vers 50°15′ N, 67°36′ E (NASA JSC-10607).",
+  "events": [
+    {
+      "met": 0,
+      "label": "DÉCOLLAGE",
+      "note": "Soyuz-U décolle de Baïkonour le 1975-07-15 à 12:20:00 UTC, avec Leonov et Koubassov à bord.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.0164,
+      "label": "CIRCULARISATION",
+      "note": "Un allumage de 11,6 m/s place Soyuz sur son orbite d'assemblage de 223,0 × 222,2 km pour attendre Apollo.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.1591,
+      "label": "ARRIMAGE À APOLLO",
+      "note": "Contact à 16:09:09 UTC le 17 juillet : le premier arrimage international dans l'espace.",
+      "type": "nominal"
+    },
+    {
+      "met": 4.1293,
+      "label": "DÉSARRIMAGE FINAL",
+      "note": "Après un second arrimage d'essai, les engins se séparent définitivement à 15:26:12 UTC le 19 juillet.",
+      "type": "nominal"
+    },
+    {
+      "met": 5.9381,
+      "label": "ATTERRISSAGE",
+      "note": "Soyuz se pose au Kazakhstan à 10:50:54 UTC le 21 juillet 1975.",
+      "type": "nominal"
+    }
+  ]
+}

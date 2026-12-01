@@ -735,6 +735,7 @@ export const DESCENT_MISSION_IDS = new Set<string>([
   'skylab-4',
   'soyuz-1',
   'soyuz-11',
+  'soyuz-19', // Leonov and Kubasov home after Apollo–Soyuz
   'inspiration4',
   'polaris-dawn',
   'crew-dragon-demo-2',

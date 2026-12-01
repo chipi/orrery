@@ -1,0 +1,42 @@
+{
+  "name": "Soyuz 19",
+  "vehicle": "Soyuz-U (11A511U)",
+  "payload": "Soyuz 7K-TM met de APAS-75-koppelingseenheid; Leonov, Koebasov",
+  "delta_v": "~7,8 km/s (LEO)",
+  "type": "BEMAND AARDBAAN · GEVLOGEN",
+  "first": "De Sovjethelft van de eerste internationale koppeling in de ruimte",
+  "dispatch": "Soyuz 19 was de Sovjetkant van de handdruk. Aleksej Leonov en Valeri Koebasov werden als eerste gelanceerd, zeven en een half uur vóór Apollo, en hun taak was het vaste punt te zijn: een nauwkeurige cirkelvormige baan vliegen en wachten tot de Amerikaanse bemanning naar hen toe kwam. De twee ruimtevaartuigen waren gebouwd om elkaar te ontmoeten via een koppelingseenheid die beide partijen konden gebruiken, geen sonde en geen kegel, zodat elk de ander kon redden. Op 17 juli 1975, boven de Atlantische Oceaan, naderde Apollo en koppelde aan, nadat Leonov Soyuz had gedraaid om hem uit te lijnen, en twee dagen lang bezochten de bemanningen elkaar heen en weer in elkaars schepen. Het verlegde geen enkele grens, maar het bewees dat rivaliserende ruimtevaartprogramma's als één konden vliegen.",
+  "description": "Gelanceerd op 1975-07-15 om 12:20:00 UTC vanaf Bajkonoer met een Soyuz-U, met Aleksej Leonov (commandant) en Valeri Koebasov (boordwerktuigkundige), in een baan van 221,5 × 186,3 km. Een ontsteking van 3,1 m/s in de vierde omloop bereidde de circularisatie in de 17e omloop voor, om 24:23:35, waarmee Soyuz in een bijna cirkelvormige baan van 223,0 × 222,2 km kwam om op Apollo te wachten, die 7 uur en 30 minuten later werd gelanceerd. Soyuz 19 was een 7K-TM: een Soyuz met hersteld zonnepaneel en de androgyne APAS-75-koppelingseenheid in plaats van de sonde. Apollo was het actieve ruimtevaartuig; het contact vond plaats om 16:09:09 UTC op 17 juli (51:49:09 na de lancering van Soyuz). De bemanningen ontmoetten elkaar in de koppelingsmodule en bezochten elkaars schepen. De ruimtevaartuigen koppelden op 19 juli los, koppelden een tweede keer aan, nu met Soyuz als actieve kant van de koppelingseenheden, en gingen om 15:26:12 UTC definitief uit elkaar. Soyuz voerde op 21 juli om 10:10:30 UTC zijn ontsteking uit om de baan te verlaten en landde om 10:50:54 UTC in Kazachstan, op ongeveer 50°15′ N, 67°36′ O (NASA JSC-10607).",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Soyuz-U stijgt op van Bajkonoer op 1975-07-15 om 12:20:00 UTC, met Leonov en Koebasov aan boord.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.0164,
+      "label": "CIRCULARISATIE",
+      "note": "Een ontsteking van 11,6 m/s brengt Soyuz in zijn baan van 223,0 × 222,2 km, waar het op Apollo wacht.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.1591,
+      "label": "GEKOPPELD AAN APOLLO",
+      "note": "Contact om 16:09:09 UTC op 17 juli: de eerste internationale koppeling in de ruimte.",
+      "type": "nominal"
+    },
+    {
+      "met": 4.1293,
+      "label": "DEFINITIEVE ONTKOPPELING",
+      "note": "Na een tweede testkoppeling gaan de ruimtevaartuigen op 19 juli om 15:26:12 UTC definitief uit elkaar.",
+      "type": "nominal"
+    },
+    {
+      "met": 5.9381,
+      "label": "LANDING",
+      "note": "Soyuz landt op 21 juli 1975 om 10:50:54 UTC in Kazachstan.",
+      "type": "nominal"
+    }
+  ]
+}

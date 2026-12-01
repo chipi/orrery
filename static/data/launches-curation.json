@@ -4,6 +4,13 @@
   "demoted": [],
   "mission_refs": [
     {
+      "launch_id": "1975-07-15-soyuz-u-soyuz-7k-tm-no-75",
+      "orrery_mission_ref": "soyuz-19",
+      "reason": "Soyuz 19, the Soviet half of Apollo–Soyuz (the source names the craft 'Soyuz 7K-TM No. 75')",
+      "added_by": "operator decision 2026-12-01 (Soyuz 19 mission)",
+      "added_at": "2026-12-01T00:00:00Z"
+    },
+    {
       "launch_id": "1973-05-14-saturn-v-skylab-i-ows",
       "orrery_mission_ref": "skylab-1",
       "reason": "Skylab 1: the Orbital Workshop's own launch, SA-513 (the source names it 'Skylab I OWS')",

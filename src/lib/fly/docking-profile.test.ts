@@ -86,6 +86,20 @@ describe('docking profiles (W9)', () => {
     expect(isValidDockingProfile(bare)).toBe(true);
   });
 
+  it('plays Soyuz 19 from the craft docked with; no other point of view', () => {
+    expect(hasDockingProfile('soyuz-19')).toBe(true);
+    const s19 = JSON.parse(
+      readFileSync(
+        resolve(__dirname, '../../../static/data/docking-profiles/soyuz-19.json'),
+        'utf-8',
+      ),
+    ) as DockingProfileRaw;
+    expect(isValidDockingProfile(s19)).toBe(true);
+    expect(s19.viewFrom).toBe('target');
+    expect(isValidDockingProfile({ ...raw, viewFrom: 'target' })).toBe(true);
+    expect(isValidDockingProfile({ ...raw, viewFrom: 'chaser' })).toBe(false);
+  });
+
   it('loads and expands the profile; null on a miss, a failed fetch or junk', async () => {
     const ok = (async () => ({ ok: true, json: async () => raw })) as unknown as typeof fetch;
     const p = await loadDockingProfile('crew-dragon-demo-2', ok);

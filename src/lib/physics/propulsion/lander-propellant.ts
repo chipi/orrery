@@ -47,6 +47,7 @@ export const LANDER_PROPELLANT_CLASS: Record<string, PropellantClass> = {
   zhurong: 'hypergolic',
   slim: 'hypergolic',
   'soyuz-11': 'solid',
+  'soyuz-19': 'solid',
   'soyuz-t-15': 'solid',
   'soyuz-tm-31': 'solid',
 };

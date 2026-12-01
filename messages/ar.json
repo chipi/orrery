@@ -3912,5 +3912,8 @@
   "fly_docking_beat_establish_skylab": "الاقتراب من محطة Skylab",
   "fly_docking_beat_latch_fail": "التحام مبدئي · المزالج لا تُغلق: انفصال، ثم محاولة تلو الأخرى طوال الليل",
   "fly_docking_beat_flyaround_skylab": "تحليق تفقدي حول المحطة: الدرع مفقود، وجناح ممزق، والآخر عالق",
-  "hud_shield_lost": "فقدان الدرع"
+  "hud_shield_lost": "فقدان الدرع",
+  "fly_docking_title_apollo": "الالتحام بمركبة Apollo",
+  "fly_docking_beat_establish_apollo": "Apollo تقترب من Soyuz 19",
+  "fly_docking_beat_flyaround_apollo": "Apollo تحلّق فوق Soyuz لتصل إلى محور الالتحام"
 }

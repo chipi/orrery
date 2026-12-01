@@ -1,0 +1,42 @@
+{
+  "name": "Soyuz 19",
+  "vehicle": "Soyuz-U (11A511U)",
+  "payload": "Soyuz 7K-TM con l'unità di aggancio APAS-75; Leonov, Kubasov",
+  "delta_v": "~7,8 km/s (LEO)",
+  "type": "VOLO ABITATO IN ORBITA TERRESTRE · COMPLETATA",
+  "first": "La metà sovietica del primo aggancio internazionale nello spazio",
+  "dispatch": "Soyuz 19 fu il lato sovietico della stretta di mano. Aleksej Leonov e Valerij Kubasov partirono per primi, sette ore e mezza prima dell'Apollo, e il loro compito era essere il punto fisso: volare su un'orbita circolare precisa e attendere che l'equipaggio americano venisse da loro. I due veicoli erano stati costruiti per incontrarsi tramite un'unità di aggancio utilizzabile da entrambe le parti, né sonda né cono, in modo che ciascuno potesse soccorrere l'altro. Il 17 luglio 1975, sopra l'Atlantico, l'Apollo si avvicinò e si agganciò, dopo che Leonov aveva fatto ruotare la Soyuz per allinearla, e per due giorni gli equipaggi si fecero visita a vicenda nelle navi dell'altro. Non cambiò alcun confine, ma dimostrò che programmi spaziali rivali potevano volare come uno solo.",
+  "description": "Lanciata il 1975-07-15 alle 12:20:00 UTC da Bajkonur su un Soyuz-U, con Aleksej Leonov (comandante) e Valerij Kubasov (ingegnere di volo), in un'orbita di 221,5 × 186,3 km. Un'accensione di 3,1 m/s al quarto giro preparò la circolarizzazione del 17º giro, alle 24:23:35, che portò la Soyuz in un'orbita di assemblaggio quasi circolare di 223,0 × 222,2 km in attesa dell'Apollo, lanciato 7 h 30 min dopo. La Soyuz 19 era una 7K-TM: una Soyuz con i pannelli solari ripristinati e l'unità di aggancio androgina APAS-75 al posto della sonda. L'Apollo era il veicolo attivo; il contatto avvenne alle 16:09:09 UTC del 17 luglio (51:49:09 dopo il lancio della Soyuz). Gli equipaggi si incontrarono nel modulo di aggancio e si fecero visita a vicenda. I veicoli si sganciarono il 19 luglio, si agganciarono una seconda volta con la Soyuz ora parte attiva delle unità di aggancio, e si separarono definitivamente alle 15:26:12 UTC. La Soyuz eseguì l'accensione di deorbita il 21 luglio alle 10:10:30 UTC e atterrò in Kazakistan alle 10:50:54 UTC, a circa 50°15′ N, 67°36′ E (NASA JSC-10607).",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCIO",
+      "note": "Il Soyuz-U decolla da Bajkonur il 1975-07-15 alle 12:20:00 UTC, con Leonov e Kubasov a bordo.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.0164,
+      "label": "CIRCOLARIZZAZIONE",
+      "note": "Un'accensione di 11,6 m/s porta la Soyuz nella sua orbita di assemblaggio di 223,0 × 222,2 km in attesa dell'Apollo.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.1591,
+      "label": "AGGANCIO ALL'APOLLO",
+      "note": "Contatto alle 16:09:09 UTC del 17 luglio: il primo aggancio internazionale nello spazio.",
+      "type": "nominal"
+    },
+    {
+      "met": 4.1293,
+      "label": "DISTACCO FINALE",
+      "note": "Dopo un secondo aggancio di prova, i veicoli si separano definitivamente alle 15:26:12 UTC del 19 luglio.",
+      "type": "nominal"
+    },
+    {
+      "met": 5.9381,
+      "label": "ATTERRAGGIO",
+      "note": "La Soyuz atterra in Kazakistan alle 10:50:54 UTC del 21 luglio 1975.",
+      "type": "nominal"
+    }
+  ]
+}

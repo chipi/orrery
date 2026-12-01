@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/skylab": "Skylab — 3D로 보는 정거장",
     "/earth": "지구 — 궤도와 발사장",
     "/fleet?id=skylab": "함대 — 궤도 작업실 Skylab"
   }

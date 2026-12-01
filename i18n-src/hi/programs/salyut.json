@@ -92,7 +92,9 @@
     }
   ],
   "link_labels": {
+    "/salyut-7": "Salyut 7 — 3D में स्टेशन",
     "/earth": "पृथ्वी — कक्षाएँ, मिलन और प्रक्षेपण स्थल",
-    "/fleet?id=salyut-6": "बेड़ा — Salyut स्टेशन"
+    "/fleet?id=salyut-6": "बेड़ा — Salyut स्टेशन",
+    "/fleet?id=salyut-7": "बेड़ा — Salyut 7 अंतरिक्ष स्टेशन"
   }
 }

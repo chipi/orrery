@@ -21,6 +21,7 @@
   ],
   "related_programs": ["apollo", "salyut", "iss"],
   "see_also": [
+    { "label": "Skylab — the station in 3D", "href": "/skylab", "kind": "body" },
     { "label": "Earth — orbits & launch sites", "href": "/earth", "kind": "body" },
     { "label": "Fleet — Skylab orbital workshop", "href": "/fleet?id=skylab", "kind": "fleet" }
   ],

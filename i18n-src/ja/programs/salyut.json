@@ -92,7 +92,9 @@
     }
   ],
   "link_labels": {
+    "/salyut-7": "Salyut 7 — 3D で見るステーション",
     "/earth": "地球 — 軌道、ランデブー、打ち上げ地点",
-    "/fleet?id=salyut-6": "フリート — Salyut 宇宙ステーション"
+    "/fleet?id=salyut-6": "フリート — Salyut 宇宙ステーション",
+    "/fleet?id=salyut-7": "フリート — 宇宙ステーション Salyut 7"
   }
 }

@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/skylab": "Skylab — die Station in 3D",
     "/earth": "Erde — Umlaufbahnen & Startplätze",
     "/fleet?id=skylab": "Flotte — Raumstation Skylab"
   }

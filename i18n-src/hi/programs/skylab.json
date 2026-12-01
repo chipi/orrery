@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/skylab": "Skylab — 3D में स्टेशन",
     "/earth": "पृथ्वी — कक्षाएँ और प्रक्षेपण स्थल",
     "/fleet?id=skylab": "बेड़ा — Skylab कक्षीय कार्यशाला"
   }

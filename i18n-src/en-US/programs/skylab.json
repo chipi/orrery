@@ -86,6 +86,7 @@
     }
   ],
   "link_labels": {
+    "/skylab": "Skylab — the station in 3D",
     "/earth": "Earth — orbits & launch sites",
     "/fleet?id=skylab": "Fleet — Skylab orbital workshop"
   }

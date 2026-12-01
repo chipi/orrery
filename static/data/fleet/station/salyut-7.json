@@ -27,6 +27,7 @@
       "t": "deep"
     }
   ],
+  "explorer_route": "/salyut-7",
   "linked_missions": [
     "soyuz-t-15"
   ],

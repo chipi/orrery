@@ -92,7 +92,9 @@
     }
   ],
   "link_labels": {
+    "/salyut-7": "Salyut 7: la estación en 3D",
     "/earth": "Tierra: órbitas, encuentros y bases de lanzamiento",
-    "/fleet?id=salyut-6": "Flota — las estaciones Salyut"
+    "/fleet?id=salyut-6": "Flota — las estaciones Salyut",
+    "/fleet?id=salyut-7": "Flota — la estación espacial Salyut 7"
   }
 }

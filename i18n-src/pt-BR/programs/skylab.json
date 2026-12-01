@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/skylab": "Skylab — a estação em 3D",
     "/earth": "Terra — órbitas e bases de lançamento",
     "/fleet?id=skylab": "Frota — a oficina orbital Skylab"
   }

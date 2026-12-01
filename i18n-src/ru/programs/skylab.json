@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/skylab": "Skylab — станция в 3D",
     "/earth": "Земля — орбиты и космодромы",
     "/fleet?id=skylab": "Флот — орбитальная станция Skylab"
   }

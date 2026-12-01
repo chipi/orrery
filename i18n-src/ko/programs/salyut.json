@@ -92,7 +92,9 @@
     }
   ],
   "link_labels": {
+    "/salyut-7": "Salyut 7 — 3D로 보는 정거장",
     "/earth": "지구 — 궤도, 랑데부, 발사장",
-    "/fleet?id=salyut-6": "함대 — Salyut 정거장"
+    "/fleet?id=salyut-6": "함대 — Salyut 정거장",
+    "/fleet?id=salyut-7": "함대 — Salyut 7 우주정거장"
   }
 }

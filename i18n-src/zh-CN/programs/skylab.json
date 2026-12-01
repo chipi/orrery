@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/skylab": "Skylab — 3D 空间站",
     "/earth": "地球 — 轨道与发射场",
     "/fleet?id=skylab": "航天器 — Skylab 轨道工作站"
   }

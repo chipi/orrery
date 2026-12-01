@@ -30,6 +30,11 @@ export interface PadBuild {
   update(t: number): void;
   /** Where the exhaust leaves this pad, in metres (pad-smoke.ts). */
   smokeSite: PadSmokeSite;
+  /** How far the launcher's deck (the vehicle's base, y = 0) stands above the hardstand, metres:
+   *  the ground, the trench and the smoke lie that far down (0: the vehicle stands on the ground). */
+  deckM: number;
+  /** A raised deck's half-depth along the trench, metres (0 without one). */
+  deckHalfM: number;
   dispose(): void;
 }
 
@@ -109,12 +114,19 @@ interface Mats {
   lut?: THREE.MeshStandardMaterial;
   /** The flame trench seen into: a deep slot is near black whatever lights the pad. */
   slot: THREE.MeshBasicMaterial;
+  /** The Saturn V launcher base's painted steel: blue-grey, matte (rollout photo, NASA
+   *  624109main 1969-05-20; the hex read from it). */
+  mlGrey?: THREE.MeshStandardMaterial;
 }
 
 const smooth01 = (x: number): number => {
   const c = Math.min(1, Math.max(0, x));
   return c * c * (3 - 2 * c);
 };
+
+/** The Apollo umbilical tower's centre, metres from the rocket's axis, and its half-width. */
+const LUT_X = 22;
+const LUT_HALF = 6;
 
 /** Collects boxes and cylinders (metres, local to one group) and merges them per material. */
 class Acc {
@@ -146,6 +158,24 @@ class Acc {
     this.m.compose(new THREE.Vector3(x, y, z), this.q, new THREE.Vector3(sx, sy, sz));
     g.applyMatrix4(this.m);
     this.push(g, mat);
+  }
+  /** A square beam of side `w` from `p0` to `p1`. */
+  leg(p0: THREE.Vector3, p1: THREE.Vector3, w: number, mat: THREE.Material): void {
+    const d = p1.clone().sub(p0);
+    const hz = Math.hypot(d.x, d.z);
+    const mid = p0.clone().add(p1).multiplyScalar(0.5);
+    // tilt the beam's +y by its angle off the vertical (about z), then turn it to face (dx, dz)
+    this.box(
+      mid.x,
+      mid.y,
+      mid.z,
+      w,
+      d.length(),
+      w,
+      mat,
+      Math.atan2(hz, d.y),
+      Math.atan2(d.z, -d.x),
+    );
   }
   /** An upright cylinder from y0 to y1. */
   cyl(x: number, z: number, y0: number, y1: number, r: number, mat: THREE.Material): void {
@@ -216,6 +246,9 @@ interface Kit {
   /** Set by ground(): the trench's half-length and the deck opening's half-width (m). */
   trenchHalfM: number;
   holeHalfM: number;
+  /** PadBuild.deckM; set before ground(). */
+  deckM: number;
+  deckHalfM: number;
 }
 
 function addStatic(kit: Kit, fn: (a: Acc) => void, name?: string): THREE.Group {
@@ -238,9 +271,10 @@ function ground(kit: Kit, slabW: number, slabD: number, trenchW: number, trenchL
   kit.trenchHalfM = trenchL / 2;
   // Unless a pad gives its opening, the exhaust goes down a hole as wide as the trench.
   kit.holeHalfM = trenchW / 2;
+  const y0 = -kit.deckM;
   addStatic(kit, (a) => {
-    a.box(0, s / 2, 0, slabW, s, slabD, kit.mats.concrete);
-    a.box(0, s * 1.01, 0, trenchW, s * 0.02, trenchL, kit.mats.slot);
+    a.box(0, y0 + s / 2, 0, slabW, s, slabD, kit.mats.concrete);
+    a.box(0, y0 + s * 1.01, 0, trenchW, s * 0.02, trenchL, kit.mats.slot);
   });
 }
 
@@ -291,10 +325,52 @@ function swingArms(
 
 function apolloLut(kit: Kit, rel: { towerM: number; masts: boolean }): void {
   const { mats } = kit;
-  ground(kit, 20, 20, 18, 137);
-  // The Saturn V mobile launcher's exhaust opening: 45 ft square (NASA SP-350, ch. 6).
-  if (!rel.masts) kit.holeHalfM = (45 * FT) / 2;
-  addStatic(kit, (a) => a.box(0, 0.35, 0, 49, 0.7, 41, mats.concrete));
+  // The Saturn V mobile launcher stands on its pedestals, the deck 47 ft over the hardstand: "a
+  // two-story steel structure 25 feet high, 160 feet long and 135 feet wide" resting "on six
+  // 22-foot-tall pedestals" (KSC, Mobile Launch Platforms). Drawn as a slab on the ground, it hid
+  // the fire that blows out under the deck at ignition (W8-S10). SLS's launcher keeps the slab.
+  // over the hardstand's top: the slab under it, so the pedestals stand on it (one slab lower,
+  // it buried their feet and the gap under the deck shrank)
+  if (!rel.masts) kit.deckM = (25 + 22) * FT + kit.slab;
+  // Under a raised deck the hardstand shows round it: a broad concrete apron (its 64 m width an
+  // ESTIMATE, to the pad photos), not the trench's strip, which left the launcher hanging over grass.
+  ground(kit, rel.masts ? 20 : 64, 20, 18, 137);
+  if (rel.masts) addStatic(kit, (a) => a.box(0, 0.35, 0, 49, 0.7, 41, mats.concrete));
+  else {
+    // The exhaust opening: 45 ft square (NASA SP-350, ch. 6).
+    const h = (45 * FT) / 2;
+    kit.holeHalfM = h;
+    const L = (160 * FT) / 2;
+    const W = (135 * FT) / 2;
+    kit.deckHalfM = W;
+    const baseH = 25 * FT;
+    // The deck ends flush with the tower's outer face, the opening off-centre toward the other
+    // end (the rollout photo, NASA 1969-05-20): centred on the rocket, the tower hung off it.
+    const x1 = LUT_X + LUT_HALF;
+    const x0 = x1 - 2 * L;
+    // The base round its opening, as the rollout photo shows it: blue-grey walls ribbed with
+    // vertical panels every 4 m, a seam between its two decks, a dark underside.
+    const ring = (a: Acc, yc: number, hh: number, inset: number, m: THREE.Material): void => {
+      a.box((x0 + inset - h) / 2, yc, 0, -h - x0 - inset, hh, 2 * (W - inset), m);
+      a.box((h + x1 - inset) / 2, yc, 0, x1 - inset - h, hh, 2 * (W - inset), m);
+      for (const sz of [-1, 1]) a.box(0, yc, (sz * (h + W)) / 2, 2 * h, hh, W - h - inset, m);
+    };
+    const wall = mats.mlGrey ?? mats.steel;
+    addStatic(kit, (a) => {
+      ring(a, -baseH * 0.25, baseH * 0.48, 0, wall);
+      ring(a, -baseH * 0.5, 0.35, 0.4, mats.dark);
+      ring(a, -baseH * 0.75, baseH * 0.48, 0, wall);
+      ring(a, -baseH + 0.1, 0.2, -0.1, mats.dark);
+      for (let x = x0 + 2; x < x1; x += 4)
+        for (const sz of [-1, 1]) a.box(x, -baseH / 2, sz * W, 0.2, baseH, 0.12, mats.dark);
+      for (let z = -W + 2; z < W; z += 4)
+        for (const x of [x0, x1]) a.box(x, -baseH / 2, z, 0.12, baseH, 0.2, mats.dark);
+      // six pedestals clear of the trench: concrete, their place and 4 m section ESTIMATES
+      for (const px of [x0 + 5, x1 - 6])
+        for (const pz of [-14, 0, 14])
+          a.box(px, -kit.deckM + kit.slab + (22 * FT) / 2, pz, 4, 22 * FT, 4, mats.concrete);
+    });
+  }
   addStatic(
     kit,
     (a) => {
@@ -302,7 +378,21 @@ function apolloLut(kit: Kit, rel: { towerM: number; masts: boolean }): void {
       // from above as a big orange slab (W8 shot 13).
       // Apollo's tower and its arms in their red-orange (W8 shot 14); SLS's mobile launcher, built
       // here too, keeps the steel grey.
-      a.lattice(22, 0, 12, 12, rel.towerM, rel.masts ? mats.steel : (mats.lut ?? mats.steel));
+      const towerMat = rel.masts ? mats.steel : (mats.lut ?? mats.steel);
+      a.lattice(LUT_X, 0, 2 * LUT_HALF, 2 * LUT_HALF, rel.towerM, towerMat);
+      // The tower's foot splays out onto the deck (the rollout photo): four corner legs from 18 m
+      // up out to 3 m beyond its sides (ESTIMATES, read off the photo), kept on the deck.
+      if (!rel.masts)
+        for (const sx of [-1, 1])
+          for (const sz of [-1, 1]) {
+            const top = new THREE.Vector3(LUT_X + sx * LUT_HALF, 18, sz * LUT_HALF);
+            const foot = new THREE.Vector3(
+              LUT_X + sx * (LUT_HALF + (sx > 0 ? 0 : 3)),
+              0,
+              sz * (LUT_HALF + 3),
+            );
+            a.leg(foot, top, 0.7, towerMat);
+          }
       const top = rel.towerM;
       a.box(22, top + 1.2, 0, 1.2, 2.4, 1.2, mats.paint);
       a.box(22, top + 2.6, 0, 1.0, 0.8, 24, mats.paint);
@@ -662,6 +752,7 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
     paint: mk(spec.family === 'spacex' ? 0xc9cbce : 0xa9532f, 0.7, 0.15),
     lut: mk(0xc8482a, 0.7, 0.15),
     slot: new THREE.MeshBasicMaterial({ color: TRENCH_SHADE }),
+    mlGrey: mk(0x66717d, 0.8, 0.1),
   };
   const root = new THREE.Group();
   root.name = `pad-${spec.variant}`;
@@ -674,6 +765,8 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
     moving: [],
     trenchHalfM: 0.5 * vehM,
     holeHalfM: 0.06 * vehM,
+    deckM: 0,
+    deckHalfM: 0,
   };
   switch (spec.variant) {
     case 'apollo-lut':
@@ -712,6 +805,8 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
       holeHalfM: kit.holeHalfM,
       clusterM: smokeClusterM(vehM),
     },
+    deckM: kit.deckM,
+    deckHalfM: kit.deckHalfM,
     dispose() {
       root.traverse((o) => {
         if (o instanceof THREE.Mesh) (o.geometry as THREE.BufferGeometry).dispose();

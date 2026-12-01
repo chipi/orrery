@@ -5,6 +5,7 @@ import {
   fitCraft,
   flyCraft,
   flyCruiseCraft,
+  flyCraftInOrbit,
   flyCraftSource,
   preloadFlyCraft,
 } from './fly-craft';
@@ -182,5 +183,25 @@ describe('fly-craft: the W5 group C cruise stacks (docs/wip/2026-11-27-w5-cruise
     // TGO 3.2 m + the 1.8 m EDM above it.
     expect(size('schiaparelli').y).toBeGreaterThan(4.8);
     expect(size('chandrayaan3').y).toBeGreaterThan(2.5);
+  });
+});
+
+describe('Apollo–Soyuz in orbit (W9)', () => {
+  it('flies the docking scene’s pair: the CSM and its Docking Module on Soyuz 19, APAS faces met', async () => {
+    expect(await preloadFlyCraft('apollo-soyuz')).toBe(true);
+    const stack = flyCraftInOrbit('apollo-soyuz')!;
+    stack.updateMatrixWorld(true);
+    const ports: THREE.Vector3[] = [];
+    stack.traverse((o) => {
+      if (o.name === 'docking-port') ports.push(o.getWorldPosition(new THREE.Vector3()));
+    });
+    // Soyuz 19's and the Docking Module's APAS-75 faces, at one point
+    expect(ports).toHaveLength(2);
+    expect(ports[0].distanceTo(ports[1])).toBeLessThan(1e-6);
+    expect(stack.getObjectByName('docking-module')).toBeTruthy();
+    // the CSM nose down above Soyuz
+    expect(
+      stack.getObjectByName('probe-tip')!.getWorldPosition(new THREE.Vector3()).y,
+    ).toBeGreaterThan(ports[0].y);
   });
 });

@@ -14,7 +14,14 @@
 import * as THREE from 'three';
 import type { LaunchConditions, LightId } from '$lib/orbital/ascent-director';
 import type { AscentState } from '$lib/physics/ascent/ascent-physics';
-import { GENERIC_PAD, GENERIC_TOWER, type AscentScene } from './ascent-scene';
+import {
+  EARTH_GLOBE,
+  GENERIC_PAD,
+  GENERIC_TOWER,
+  GROUND_CLIP,
+  LAUNCH_GROUND,
+  type AscentScene,
+} from './ascent-scene';
 import {
   jetStrength,
   padSmokeAt,
@@ -572,6 +579,23 @@ export function attachLaunchConditions(
     scene.add(tower);
     owned.push(tower);
   }
+  // A launcher deck above the hardstand (the Saturn V's, launch-pads.ts) puts the ground that far
+  // below the vehicle's base: the globe, the site photo and the jets' clip plane go down with it,
+  // so the jets run on through the deck's opening to the trench.
+  const groundDrop = (padBuild?.deckM ?? 0) * (vehLen / (pad?.vehicleM ?? 55));
+  if (groundDrop > 0) {
+    for (const name of [EARTH_GLOBE, LAUNCH_GROUND]) {
+      const o = scene.getObjectByName(name);
+      if (!o) continue;
+      o.position.y -= groundDrop;
+      disposables.push({ dispose: () => void (o.position.y += groundDrop) });
+    }
+    const clip = scene.userData[GROUND_CLIP] as THREE.Plane | undefined;
+    if (clip) {
+      clip.constant = groundDrop;
+      disposables.push({ dispose: () => void (clip.constant = 0) });
+    }
+  }
   disposables.push(towerMat);
 
   const lvl = pal.groundEmissive;
@@ -608,7 +632,7 @@ export function attachLaunchConditions(
     `,
   });
   const grain = new THREE.Mesh(new THREE.PlaneGeometry(64, 64).rotateX(-Math.PI / 2), grainMat);
-  grain.position.y = 0; // with the photo: higher, it veiled the pad slab (W8-S10)
+  grain.position.y = -groundDrop; // with the photo: higher, it veiled the pad slab (W8-S10)
   grain.renderOrder = 1;
   scene.add(grain);
   owned.push(grain);
@@ -650,6 +674,37 @@ export function attachLaunchConditions(
   scene.add(fireCore);
   owned.push(fireCore);
   disposables.push(fireCore.material);
+  // Under a raised deck (the Saturn V's) the deflector's fire billows out from under its front and
+  // back edges, between the pedestals: a row of glows along each edge. Jets along the trench were
+  // seen end-on from the pad cameras and faded out; glows under the middle were hidden behind the
+  // hardstand (ESTIMATE: their size and spacing, to liftoff footage).
+  const deckHalfM = padBuild?.deckHalfM ?? 0;
+  const padPerM = vehLen / (pad?.vehicleM ?? 55);
+  const underFire: THREE.Sprite[] = [];
+  if (groundDrop > 0)
+    for (const [xM, zM] of [-12, 0, 12].flatMap((x) => [
+      [x, deckHalfM],
+      [x, -deckHalfM],
+    ])) {
+      const sp = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: glowTex,
+          color: 0xff7a24,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.NormalBlending,
+          depthWrite: false,
+        }),
+      );
+      // half-way up the gap: the hardstand slab (1.8 m for the Saturn V) and half the 22 ft
+      sp.position.set(xM * padPerM, 5.2 * padPerM - groundDrop, zM * padPerM);
+      sp.renderOrder = OVER_GROUND;
+      sp.visible = false;
+      scene.add(sp);
+      owned.push(sp);
+      disposables.push(sp.material);
+      underFire.push(sp);
+    }
   const engines = new THREE.Vector3();
   const poolMat = new THREE.MeshBasicMaterial({
     map: glowTex,
@@ -660,7 +715,7 @@ export function attachLaunchConditions(
     depthWrite: false,
   });
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), poolMat);
-  pool.position.y = 0.0002; // on the ground, under the pad slabs; 10 m up it veiled them
+  pool.position.y = 0.0002 - groundDrop; // on the ground, under the pad slabs; 10 m up it veiled them
   pool.scale.setScalar(vehLen * 4.2);
   pool.renderOrder = OVER_GROUND;
   scene.add(pool);
@@ -716,7 +771,7 @@ export function attachLaunchConditions(
       });
       // the jet fires down its -y; turned to blow out along the trench, away from the pad
       g.rotation.x = -dir * (Math.PI / 2);
-      g.position.set(0, 3 * perM, dir * site.trenchHalfM * perM);
+      g.position.set(0, 3 * perM - groundDrop, dir * site.trenchHalfM * perM);
       g.visible = false;
       scene.add(g);
       owned.push(g);
@@ -802,7 +857,14 @@ export function attachLaunchConditions(
       (glowSprite.material as THREE.SpriteMaterial).opacity =
         (0.45 + 0.4 * fire) * lit * nearPad * boost;
       fireCore.visible = fire > 0.02;
-      fireCore.position.set(s.downrangeKm, s.altKm * 0.5, 0);
+      for (const sp of underFire) {
+        sp.visible = fire > 0.02;
+        sp.scale.setScalar(perM * deckHalfM * (0.8 + 0.5 * fire));
+        (sp.material as THREE.SpriteMaterial).opacity = Math.min(1, 1.2 * fire);
+      }
+      // half-way down from the engines to the hardstand: under a raised deck, the fire seen
+      // between its pedestals
+      fireCore.position.set(s.downrangeKm, (s.altKm - groundDrop) * 0.5, 0);
       fireCore.scale.setScalar(vehLen * (0.35 + 0.7 * fire));
       // self-luminous: as bright by day as by night
       (fireCore.material as THREE.SpriteMaterial).opacity = Math.min(1, 1.1 * fire);
@@ -829,7 +891,7 @@ export function attachLaunchConditions(
           return;
         }
         p.sp.visible = true;
-        p.sp.position.set(f.x * perM, f.y * perM, f.z * perM);
+        p.sp.position.set(f.x * perM, f.y * perM - groundDrop, f.z * perM);
         p.sp.scale.setScalar(f.size * perM);
         const m = p.sp.material as THREE.SpriteMaterial;
         // and fade where a puff would swallow the camera

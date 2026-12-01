@@ -187,13 +187,16 @@ const FLY_CRAFT: Record<string, readonly [string, string]> = {
 };
 
 /** Missions whose orbit is spent docked: the craft flies nose-down on the target's port. */
-const DOCKED: Record<string, { target: readonly [string, string]; dockingModuleM?: number }> = {
+const DOCKED: Record<string, { target: readonly [string, string] }> = {
   'skylab-2': { target: ['early-stations', 'skylab'] },
   'skylab-3': { target: ['early-stations', 'skylab'] },
   'skylab-4': { target: ['early-stations', 'skylab'] },
-  // Apollo–Soyuz: CSM + the 3.15 m Docking Module + Soyuz 19 (a 7K-TM, the 7K-OK outline).
-  'apollo-soyuz': { target: ['capsules-classic', 'soyuz-7k-ok'], dockingModuleM: 3.15 },
 };
+
+/** Apollo–Soyuz spent its joint orbit as the docking scene leaves it: the CSM with its Docking
+ *  Module on Soyuz 19's APAS-75 (the same builders as DeployScene's docking). */
+const ASTP = 'apollo-soyuz';
+let astpBuilders: { soyuz: () => THREE.Group; chaser: () => THREE.Group } | null = null;
 
 /** The cruise between Earth and the Moon: the CSM docked to the LM it pulled from the S-IVB (the
  *  launch and the Earth parking orbit fly the CSM alone, the LM inside the adapter). */
@@ -259,6 +262,13 @@ export async function preloadFlyCraft(missionId: string): Promise<boolean> {
     below ? loadBuilder(below) : Promise.resolve(null),
   ]);
   if (!craft) return false;
+  if (missionId === ASTP && !astpBuilders) {
+    const [caps, astp] = await Promise.all([
+      import('./showcase/capsules-classic'),
+      import('./showcase/astp-docking-module'),
+    ]);
+    astpBuilders = { soyuz: caps.buildSoyuz19, chaser: astp.buildApolloCsmWithDm };
+  }
   if (target) loadedTargets.set(missionId, target.build);
   if (cruiseTarget) loadedCruiseTargets.set(missionId, cruiseTarget.build);
   if (ascentStack) loadedAscentStacks.set(missionId, ascentStack.build);
@@ -322,6 +332,7 @@ export function fitCraft(g: THREE.Group, size: number): THREE.Group {
 /** The mission's craft as it spent its orbit: docked nose-down on its target's axial port
  *  (Skylab, Soyuz 19 via the Docking Module), else the craft alone. Metres, target base at 0. */
 export function flyCraftInOrbit(missionId: string | undefined): THREE.Group | null {
+  if (missionId === ASTP && astpBuilders && loaded.has(ASTP)) return astpStack(astpBuilders);
   const craft = flyCraft(missionId);
   const target = missionId ? loadedTargets.get(missionId) : undefined;
   if (!craft || !target || !missionId) return craft;
@@ -329,20 +340,27 @@ export function flyCraftInOrbit(missionId: string | undefined): THREE.Group | nu
   const station = target();
   stack.add(station);
   // Showcase craft stand docking end up, so the target's port is its top.
-  let portY = new THREE.Box3().setFromObject(station).max.y;
-  const dmLen = DOCKED[missionId].dockingModuleM;
-  if (dmLen) {
-    const dm = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.7, 0.7, dmLen, 24),
-      new THREE.MeshStandardMaterial({ color: 0xd9d6cc, roughness: 0.5, metalness: 0.2 }),
-    );
-    dm.position.y = portY + dmLen / 2;
-    stack.add(dm);
-    portY += dmLen;
-  }
+  const portY = new THREE.Box3().setFromObject(station).max.y;
   const h = new THREE.Box3().setFromObject(craft).max.y;
   craft.rotation.x = Math.PI; // nose down onto the port
   craft.position.y = portY + h;
   stack.add(craft);
+  return stack;
+}
+
+/** Soyuz 19 upright, the CSM nose down on it, their APAS-75 faces meeting. Metres, base at 0. */
+function astpStack(b: { soyuz: () => THREE.Group; chaser: () => THREE.Group }): THREE.Group {
+  const stack = new THREE.Group();
+  const soyuz = b.soyuz();
+  const chaser = b.chaser();
+  const portY = (g: THREE.Group): number => {
+    g.updateMatrixWorld(true);
+    return (g.userData.dockingPort as THREE.Object3D).getWorldPosition(new THREE.Vector3()).y;
+  };
+  const soyuzPort = portY(soyuz);
+  const chaserPort = portY(chaser);
+  chaser.rotation.x = Math.PI;
+  chaser.position.y = soyuzPort + chaserPort;
+  stack.add(soyuz, chaser);
   return stack;
 }

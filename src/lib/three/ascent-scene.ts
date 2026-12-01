@@ -405,6 +405,12 @@ export function buildPayload(
  *  under the real pad's slab reads from above, W8 shot 13). */
 export const GENERIC_PAD = 'generic-pad';
 export const GENERIC_TOWER = 'generic-tower';
+/** The globe and the launch-site photo: a pad whose deck stands above the hardstand lowers them
+ *  (launch-conditions-scene.ts). */
+export const EARTH_GLOBE = 'earth-globe';
+export const LAUNCH_GROUND = 'launch-ground';
+/** scene.userData key of the plane the engine jets are clipped at (the ground). */
+export const GROUND_CLIP = 'groundClip';
 
 /**
  * The exhaust's shape against the air around it (W8, the operator's "same level of quality across
@@ -562,6 +568,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(R_EARTH_KM, 128, 128), earthMat);
   earth.position.set(0, -R_EARTH_KM, 0);
+  earth.name = EARTH_GLOBE;
   // Orient the globe so the launch site's real geography sits under the pad
   // (the pad is at the sphere's local +Y). Rotate the site's surface normal
   // onto +Y; default to a mid-Atlantic view when no site is given.
@@ -595,6 +602,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   let launchGround: LaunchGround | null = null;
   if (opts.groundSite) {
     launchGround = buildLaunchGround(opts.groundSite, opts.launchAzimuthDeg);
+    launchGround.group.name = LAUNCH_GROUND;
     scene.add(launchGround.group);
   }
 
@@ -1023,6 +1031,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   // The ground is y = 0. At liftoff the jets go down into the trench: clipped there, they stop at
   // the pad instead of drawing on underground through the transparent ground photo (W8).
   const groundClip = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)];
+  scene.userData[GROUND_CLIP] = groundClip[0];
   for (const g of [plume, ...strapOnPlumes])
     g.traverse((o) => {
       const m = (o as THREE.Mesh).material as THREE.Material | undefined;

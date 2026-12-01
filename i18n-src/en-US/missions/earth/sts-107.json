@@ -1,7 +1,7 @@
 {
   "name": "STS-107",
   "vehicle": "Space Shuttle Columbia (OV-102)",
-  "payload": "SPACEHAB Research Double Module with 80-plus experiments; crew of seven",
+  "payload": "SPACEHAB Research Double Module with 80-plus experiments",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "CREWED RESEARCH FLIGHT · LOST ON RE-ENTRY",
   "first": "A 16-day science flight that ended with the loss of Columbia on re-entry",

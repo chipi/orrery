@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "トム・スタッフォード", "surname": "スタッフォード" },
+    { "name": "ヴァンス・ブランド", "surname": "ブランド" },
+    { "name": "ドナルド・スレイトン", "surname": "スレイトン" }
+  ],
   "name": "Apollo・Soyuzテスト計画（ASTP）",
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
   "payload": "Apollo CSM-111（最後のApollo CSM）＋Soyuz 19（改造型7K-TM）；Apollo 14.4 t＋Soyuz 6.8 t",

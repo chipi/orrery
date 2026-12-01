@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "アレクセイ・レオーノフ", "surname": "レオーノフ" },
+    { "name": "ワレリー・クバソフ", "surname": "クバソフ" }
+  ],
   "name": "Soyuz 19",
   "vehicle": "Soyuz-U（11A511U）",
-  "payload": "APAS-75ドッキング装置を備えたSoyuz 7K-TM；レオーノフ、クバソフ",
+  "payload": "APAS-75ドッキング装置を備えたSoyuz 7K-TM",
   "delta_v": "~7.8 km/s（低軌道）",
   "type": "有人地球周回軌道ミッション · 飛行済み",
   "first": "宇宙で初の国際ドッキングのソ連側",

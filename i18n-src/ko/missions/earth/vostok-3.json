@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "안드리얀 니콜라예프", "surname": "니콜라예프" }
+  ],
   "name": "Vostok 3",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "발사 질량 4722 kg; 우주비행사 1명",
+  "payload": "발사 질량 4722 kg",
   "delta_v": "~9.4 km/s (저궤도)",
   "type": "유인 지구궤도 · 비행 완료",
   "first": "최초의 2기 동시 비행 랑데부 — Vostok 4와 약 6.5 km 이내에서 비행",

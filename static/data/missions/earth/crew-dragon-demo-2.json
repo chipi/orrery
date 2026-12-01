@@ -12,7 +12,11 @@
   "transit_days": 64,
   "round_trip": true,
   "vehicle": "Falcon 9 Block 5 (B1058.1) + Crew Dragon C206 (Endeavour)",
-  "payload": "Crew Dragon Endeavour with 2 NASA astronauts: Douglas Hurley (spacecraft commander) and Robert Behnken (joint operations commander)",
+  "crew": [
+    { "name": "Doug Hurley", "surname": "Hurley", "role": "commander" },
+    { "name": "Bob Behnken", "surname": "Behnken", "role": "joint-operations-commander" }
+  ],
+  "payload": "Crew Dragon Endeavour",
   "delta_v": "~9.4 km/s (LEO)",
   "data_quality": "good",
   "credit": "Sources: NASA news releases and Space Station blog posts (launch, docking and hatch times, crew roles, undocking, splashdown), AmericaSpace (the approach-initiation burn, 12:11 UTC converted from 8:11 am EDT; Hurley's two manual-control tests during the approach), Wikipedia (capsule and booster serials, the recovery ship, the forward port of Harmony). Times are UTC; the 64-day figure is NASA's, the exact flight was 63 d 23 h 25 min. Not in the sources used: closing speeds, burn sizes and the manual-control hand-off ranges of the actual flight. Public domain / archive.",

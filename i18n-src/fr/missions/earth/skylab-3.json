@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Alan Bean", "surname": "Bean" },
+    { "name": "Owen Garriott", "surname": "Garriott" },
+    { "name": "Jack Lousma", "surname": "Lousma" }
+  ],
   "name": "Skylab 3",
   "vehicle": "Saturn IB (SA-207)",
-  "payload": "20121 kg de masse au lancement ; CSM-117 + équipage de 3 personnes",
+  "payload": "20121 kg de masse au lancement ; CSM-117",
   "delta_v": "~9,4 km/s (LEO)",
   "dispatch": "Skylab 3 a saisi la question de l'endurance et a presque doublé la réponse. Là où le premier équipage était resté 28 jours, l'équipage d'Alan Bean en a passé 59 — poussant le corps humain plus loin dans l'apesanteur de longue durée que personne ne l'avait fait, et rentrant en meilleure santé que ne le craignaient les pessimistes. Il a engrangé une énorme moisson d'observations solaires avec l'Apollo Telescope Mount et traversé une alerte lorsque des fuites de propulseurs sur leur vaisseau Apollo de liaison ont brièvement fait envisager un vol de sauvetage. Skylab 3 est le moment où les longs séjours dans l'espace ont commencé à paraître non seulement supportables mais routiniers — le travail de fond discret derrière chaque séjour de plusieurs mois en station depuis.",
   "type": "ÉQUIPAGE DE STATION HABITÉE · RÉALISÉE",

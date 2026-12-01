@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Wally Schirra", "surname": "Schirra" },
+    { "name": "Donn Eisele", "surname": "Eisele" },
+    { "name": "Walter Cunningham", "surname": "Cunningham" }
+  ],
   "name": "Apollo 7",
   "vehicle": "Saturn IB (AS-205)",
   "payload": "14781 kg lancés (CSM d'Apollo 7 (CSM-101), sans LM)",

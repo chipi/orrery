@@ -17,7 +17,7 @@ import {
   readSync,
   closeSync,
 } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { isAllowedLicense } from './license-allowlist.js';
 // Plain .mjs shared enumerator (scripts/site-routes.mjs pattern; JSDoc-typed).
 import { canonicalCardTargets, aliasStubTargets } from './card-targets.mjs';
@@ -1523,6 +1523,24 @@ if (existsSync(i18nDir)) {
     for (const dest of missionDataDirs) {
       for (const file of listJson(join(i18nDir, locale, 'missions', dest))) {
         validateFile(file, validateMissionOverlay);
+        // The overlay localizes the record's crew by position and its payload only where it has
+        // one: a payload line the record dropped (people are crew) would come back translated.
+        const basePath = join(DATA_ROOT, 'missions', dest, basename(file));
+        if (!existsSync(basePath)) continue;
+        const base = readJson(basePath) as { payload?: unknown; crew?: unknown[] };
+        const ov = readJson(file) as { payload?: unknown; crew?: unknown[] };
+        const bad: string[] = [];
+        if (ov.payload !== undefined && base.payload === undefined)
+          bad.push('payload in the overlay, none in the record');
+        if (ov.crew !== undefined && ov.crew.length !== (base.crew?.length ?? 0))
+          bad.push(`crew: ${ov.crew.length} names for ${base.crew?.length ?? 0} in the record`);
+        if (base.crew && locale !== 'en-US' && ov.crew === undefined)
+          bad.push('crew in the record, no localized names');
+        if (bad.length) {
+          failed += bad.length;
+          console.error(`\n  ✗ ${file}`);
+          for (const p of bad) console.error(`      ${p}`);
+        }
       }
     }
     // Rocket overlays

@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "नील आर्मस्ट्रांग", "surname": "आर्मस्ट्रांग" },
+    { "name": "माइकल कोलिन्स", "surname": "कोलिन्स" },
+    { "name": "बज़ एल्ड्रिन", "surname": "एल्ड्रिन" }
+  ],
   "name": "Apollo 11",
   "vehicle": "Saturn V (AS-506)",
   "payload": "46782 kg प्रक्षेपित (CSM Columbia + LM Eagle)",

@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "알렉세이 레오노프", "surname": "레오노프" },
+    { "name": "발레리 쿠바소프", "surname": "쿠바소프" }
+  ],
   "name": "Soyuz 19",
   "vehicle": "Soyuz-U (11A511U)",
-  "payload": "APAS-75 도킹 장치를 갖춘 Soyuz 7K-TM; 레오노프, 쿠바소프",
+  "payload": "APAS-75 도킹 장치를 갖춘 Soyuz 7K-TM",
   "delta_v": "~7.8 km/s (저궤도)",
   "type": "유인 지구 궤도선 · 비행 완료",
   "first": "우주에서 이뤄진 첫 국제 도킹의 소련 측",

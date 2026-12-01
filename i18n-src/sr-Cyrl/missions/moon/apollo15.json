@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Дејвид Скот", "surname": "Скот" },
+    { "name": "Алфред Ворден", "surname": "Ворден" },
+    { "name": "Џејмс Ирвин", "surname": "Ирвин" }
+  ],
   "name": "Apollo 15",
   "vehicle": "Saturn V (AS-510)",
   "payload": "Лансирана маса 48599 kg (CSM Endeavour (CSM-112) + LM Falcon (LM-10))",

@@ -95,6 +95,18 @@
           "role": "Mission specialist · deployed Hubble",
           "agency": "NASA",
           "country": "USA"
+        },
+        {
+          "name": "Bruce McCandless II",
+          "role": "Mission specialist",
+          "agency": "NASA",
+          "country": "USA"
+        },
+        {
+          "name": "Kathryn Sullivan",
+          "role": "Mission specialist",
+          "agency": "NASA",
+          "country": "USA"
         }
       ]
     },
@@ -109,14 +121,38 @@
           "country": "USA"
         },
         {
-          "name": "Christa McAuliffe",
-          "role": "Teacher in Space",
+          "name": "Michael J. Smith",
+          "role": "Pilot",
           "agency": "NASA",
           "country": "USA"
         },
         {
-          "name": "Ronald McNair",
+          "name": "Ellison Onizuka",
           "role": "Mission specialist",
+          "agency": "NASA",
+          "country": "USA"
+        },
+        {
+          "name": "Judith Resnik",
+          "role": "Mission specialist",
+          "agency": "NASA",
+          "country": "USA"
+        },
+        {
+          "name": "Ronald E. McNair",
+          "role": "Mission specialist",
+          "agency": "NASA",
+          "country": "USA"
+        },
+        {
+          "name": "Gregory Jarvis",
+          "role": "Payload specialist",
+          "agency": "NASA",
+          "country": "USA"
+        },
+        {
+          "name": "Christa McAuliffe",
+          "role": "Payload specialist · Teacher in Space",
           "agency": "NASA",
           "country": "USA"
         }
@@ -181,16 +217,40 @@
           "country": "USA"
         },
         {
-          "name": "Ilan Ramon",
-          "role": "Payload specialist · first Israeli astronaut",
+          "name": "William C. McCool",
+          "role": "Pilot",
           "agency": "NASA",
-          "country": "Israel"
+          "country": "USA"
+        },
+        {
+          "name": "Michael P. Anderson",
+          "role": "Payload commander",
+          "agency": "NASA",
+          "country": "USA"
+        },
+        {
+          "name": "David M. Brown",
+          "role": "Mission specialist",
+          "agency": "NASA",
+          "country": "USA"
         },
         {
           "name": "Kalpana Chawla",
           "role": "Mission specialist",
           "agency": "NASA",
           "country": "USA"
+        },
+        {
+          "name": "Laurel Clark",
+          "role": "Mission specialist",
+          "agency": "NASA",
+          "country": "USA"
+        },
+        {
+          "name": "Ilan Ramon",
+          "role": "Payload specialist · first Israeli astronaut",
+          "agency": "NASA",
+          "country": "Israel"
         }
       ]
     },

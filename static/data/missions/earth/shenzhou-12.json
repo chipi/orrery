@@ -12,7 +12,12 @@
   "transit_days": 92,
   "round_trip": true,
   "vehicle": "Long March 2F + Shenzhou 12 spacecraft",
-  "payload": "Three astronauts: Nie Haisheng (commander), Liu Boming and Tang Hongbo",
+  "crew": [
+    { "name": "Nie Haisheng", "surname": "Nie", "role": "commander" },
+    { "name": "Liu Boming", "surname": "Liu", "role": "operator" },
+    { "name": "Tang Hongbo", "surname": "Tang", "role": "operator" }
+  ],
+  "payload": "Shenzhou",
   "delta_v": "~9.4 km/s (LEO)",
   "data_quality": "partial",
   "credit": "Sources: People's Daily, 17 June 2021 (launch at 9:22 a.m. Beijing time, docking at 3:54 p.m. at the front port of Tianhe after about 6.5 hours); People's Daily, 18 June (the crew moved into Tianhe at 6:48 p.m.); People's Daily, 4 July (Liu Boming and Tang Hongbo step out on the first spacewalk); Wikipedia (launch at 01:22:31 UTC); Spaceflight Now (undocking at 0056 GMT on 16 September after a radial rendezvous test, landing at 0534 GMT on 17 September at Dongfeng, 92 days in orbit, two spacewalks on 4 July and 20 August totaling more than 12 hours), China Daily (the second spacewalk on 20 August, Nie Haisheng and Liu Boming, about six hours). Times are UTC, converted from Beijing time (UTC+8). The soft-capture time and the orbit-adjustment burns were not found in any source used. Images: China News Service photographs and video stills on Wikimedia Commons, CC BY 4.0.",

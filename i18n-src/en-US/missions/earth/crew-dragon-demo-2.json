@@ -1,7 +1,7 @@
 {
   "name": "Crew Dragon Demo-2",
   "vehicle": "Falcon 9 Block 5 (B1058.1) + Crew Dragon C206 (Endeavour)",
-  "payload": "Crew Dragon Endeavour with 2 NASA astronauts: Douglas Hurley (spacecraft commander) and Robert Behnken (joint operations commander)",
+  "payload": "Crew Dragon Endeavour",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "COMMERCIAL CREW TEST FLIGHT · FLOWN",
   "first": "The first crewed Crew Dragon flight, and the first crewed orbital launch from the United States since 2011",

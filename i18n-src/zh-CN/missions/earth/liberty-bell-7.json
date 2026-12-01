@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "格斯·格里森", "surname": "格里森" }
+  ],
   "name": "Liberty Bell 7 / MR-4",
   "vehicle": "Mercury-Redstone 4 (MR-4)",
-  "payload": "Mercury 飞船 #11（1832 kg）；格斯·格里森",
+  "payload": "Mercury 飞船 #11（1832 kg）",
   "delta_v": "~2.3 km/s（亚轨道）",
   "type": "载人亚轨道飞行 · 已飞行",
   "first": "美国第二次亚轨道飞行；舱门故障导致航天舱丢失（1999年打捞）",

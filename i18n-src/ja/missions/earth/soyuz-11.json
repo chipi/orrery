@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "ゲオルギー・ドブロボルスキー", "surname": "ドブロボルスキー" },
+    { "name": "ウラディスラフ・ボルコフ", "surname": "ボルコフ" },
+    { "name": "ビクトル・パツァーエフ", "surname": "パツァーエフ" }
+  ],
   "name": "Soyuz 11",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OKS；ドブロボルスキー、ボルコフ、パツァーエフ",
+  "payload": "Soyuz 7K-OKS",
   "delta_v": "~7.8 km/s（低軌道）",
   "type": "有人ステーション · 喪失",
   "first": "宇宙ステーション（Salyut 1）に到達した初の乗員；3名全員が大気圏突入時の減圧で死亡",

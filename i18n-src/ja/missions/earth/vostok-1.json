@@ -1,4 +1,7 @@
 {
+  "crew": [
+    { "name": "ユーリイ・ガガーリン", "surname": "ガガーリン" }
+  ],
   "name": "Vostok 1",
   "vehicle": "Vostok-K (8K72K)",
   "payload": "打上げ質量4725 kg；球形の降下モジュール＋サービスモジュール",

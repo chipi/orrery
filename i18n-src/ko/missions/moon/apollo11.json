@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "닐 암스트롱", "surname": "암스트롱" },
+    { "name": "마이클 콜린스", "surname": "콜린스" },
+    { "name": "버즈 올드린", "surname": "올드린" }
+  ],
   "name": "Apollo 11",
   "vehicle": "Saturn V (AS-506)",
   "payload": "발사 질량 46782 kg (CSM Columbia + LM Eagle)",

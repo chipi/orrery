@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "沃利·施艾拉", "surname": "施艾拉" },
+    { "name": "汤姆·斯塔福德", "surname": "斯塔福德" }
+  ],
   "name": "Gemini 6A / GT-6A",
   "vehicle": "Titan II GLV (GT-6A)",
-  "payload": "Gemini 6A；沃利·施艾拉和汤姆·斯塔福德",
+  "payload": "Gemini 6A",
   "delta_v": "~7.8 km/s（近地轨道）",
   "type": "载人地球轨道 · 已飞行",
   "first": "首次载人空间交会",

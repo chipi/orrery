@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Wladimir Dschanibekow", "surname": "Dschanibekow" },
+    { "name": "Wiktor Sawinych", "surname": "Sawinych" }
+  ],
   "name": "Soyuz T-13",
   "vehicle": "Soyuz-U2 + Raumschiff Soyuz T-13",
-  "payload": "Wladimir Dschanibekow (Kommandant) und Wiktor Sawinych (Bordingenieur)",
+  "payload": "Soyuz T",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "BEMANNTE RAUMSTATIONSMISSION · GEFLOGEN",
   "first": "Das erste Andocken an eine tote Raumstation und die Besatzung, die Salyut 7 wieder zum Leben erweckte",

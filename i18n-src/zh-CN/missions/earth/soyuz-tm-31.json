@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "尤里·吉德津科", "surname": "吉德津科" },
+    { "name": "谢尔盖·克里卡列夫", "surname": "克里卡列夫" },
+    { "name": "威廉·薛佛", "surname": "薛佛" }
+  ],
   "name": "Soyuz TM-31",
   "vehicle": "Soyuz-U + Soyuz TM-31 飞船",
-  "payload": "Expedition 1：威廉·谢泼德（NASA，指令长）、尤里·吉德津科（联盟号指令长）和谢尔盖·克里卡列夫（飞行工程师）",
+  "payload": "Soyuz TM",
   "delta_v": "~7.8 km/s（近地轨道）",
   "type": "载人空间站飞行 · 已飞行",
   "first": "把首批长期驻留乘组送上国际空间站",

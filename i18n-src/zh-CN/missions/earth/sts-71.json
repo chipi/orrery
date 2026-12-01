@@ -1,7 +1,16 @@
 {
+  "crew": [
+    { "name": "罗伯特·吉布森", "surname": "吉布森" },
+    { "name": "查尔斯·普勒科特", "surname": "普勒科特" },
+    { "name": "埃伦·贝克", "surname": "贝克" },
+    { "name": "格里高利·哈巴", "surname": "哈巴" },
+    { "name": "邦尼·邓巴", "surname": "邓巴" },
+    { "name": "阿纳托利·索洛维约夫", "surname": "索洛维约夫" },
+    { "name": "尼古拉·布达林", "surname": "布达林" }
+  ],
   "name": "STS-71",
   "vehicle": "Space Shuttle Atlantis (OV-104)",
-  "payload": "罗伯特·吉布森（指令长）、查尔斯·普雷库特（驾驶员）、艾伦·贝克、邦妮·邓巴和格雷戈里·哈博；前往 Mir：航天员阿纳托利·索洛维约夫和尼古拉·布达林（Mir-19）；从 Mir 返回：诺曼·萨加德、弗拉基米尔·杰日罗夫和根纳季·斯特列卡洛夫（Mir-18）",
+  "payload": "搭载 Spacelab 舱和轨道器对接系统（ODS）的 Atlantis",
   "delta_v": "~9.4 km/s（近地轨道）",
   "type": "载人空间站飞行 · 已飞行",
   "first": "Space Shuttle首次与 Mir 空间站对接，也是首次由航天飞机完成空间站乘组轮换",

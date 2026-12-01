@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Gordon Cooper", "surname": "Cooper" }
+  ],
   "name": "Faith 7 / MA-9",
   "vehicle": "Atlas LV-3B (MA-9)",
-  "payload": "Capsule Mercury n° 20 (1376 kg à sec) ; Gordon Cooper",
+  "payload": "Capsule Mercury n° 20 (1376 kg à sec)",
   "delta_v": "~9,4 km/s (LEO)",
   "dispatch": "Faith 7 a clôturé Mercury, et de la manière la plus ardue. Gordon Cooper a effectué vingt-deux orbites en une journée et demie — plus longtemps que tous les vols Mercury précédents réunis — puis, dans les dernières heures, son système de contrôle automatique est tombé en panne. Il a donc piloté la rentrée à la main, alignant la capsule sur l'horizon et les étoiles et déclenchant ses rétrofusées sur un décompte à voix haute, et l'a posée tout près de la cible. C'était la dernière fois qu'un Américain tournait seul autour de la Terre, et un dernier mot à la mesure d'un programme bâti par des pilotes d'essai : quand l'automatisme a lâché, le pilote a ramené la capsule à bon port.",
   "type": "HABITÉ ORBITE TERRESTRE · RÉALISÉE",

@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "聶海勝", "surname": "聶" },
+    { "name": "劉伯明", "surname": "劉" },
+    { "name": "湯洪波", "surname": "湯" }
+  ],
   "name": "Shenzhou 12",
   "vehicle": "Long March 2F + Shenzhou 12宇宙船",
-  "payload": "宇宙飛行士三名：聶海勝（船長）、劉伯明、湯洪波",
+  "payload": "Shenzhou",
   "delta_v": "~9.4 km/s（低軌道）",
   "type": "有人宇宙ステーション飛行・飛行済み",
   "first": "中国の宇宙ステーションTiangongに、コアモジュールTianheから初めて入った乗組員",

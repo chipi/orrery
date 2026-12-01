@@ -12,7 +12,11 @@
   "transit_days": 0,
   "round_trip": true,
   "vehicle": "Titan II GLV (GT-4)",
-  "payload": "Gemini 4; James McDivitt & Edward White",
+  "crew": [
+    { "name": "James McDivitt", "surname": "McDivitt", "role": "command-pilot" },
+    { "name": "Ed White", "surname": "White", "role": "pilot" }
+  ],
+  "payload": "Gemini 4",
   "delta_v": "~7.8 km/s (LEO)",
   "data_quality": "good",
   "credit": "© NASA — Gemini mission reports. Public domain.",

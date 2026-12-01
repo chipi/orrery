@@ -12,6 +12,11 @@
   "transit_days": 5,
   "round_trip": true,
   "vehicle": "Saturn V (AS-509)",
+  "crew": [
+    { "name": "Alan Shepard", "surname": "Shepard", "role": "commander" },
+    { "name": "Stuart Roosa", "surname": "Roosa", "role": "command-module-pilot" },
+    { "name": "Edgar Mitchell", "surname": "Mitchell", "role": "lunar-module-pilot" }
+  ],
   "payload": "46305 kg launched (CSM Kitty Hawk (CSM-110) + LM Antares (LM-8))",
   "delta_v": "~6 km/s (round trip)",
   "data_quality": "good",

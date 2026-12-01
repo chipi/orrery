@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Jim Lovell", "surname": "Lovell" },
+    { "name": "Buzz Aldrin", "surname": "Aldrin" }
+  ],
   "name": "Gemini 12 / GT-12",
   "vehicle": "Titan II GLV (GT-12)",
-  "payload": "Gemini 12; Jim Lovell e Buzz Aldrin",
+  "payload": "Gemini 12",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "TRIPULADA ÓRBITA TERRESTRE · REALIZADA",
   "first": "EVA resolvida — caminhadas espaciais de Aldrin; último Gemini",

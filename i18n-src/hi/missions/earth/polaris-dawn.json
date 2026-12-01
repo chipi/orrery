@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "जेरेड आइज़कमैन", "surname": "आइज़कमैन" },
+    { "name": "किड पोटीट", "surname": "पोटीट" },
+    { "name": "सारा गिलिस", "surname": "गिलिस" },
+    { "name": "अन्ना मेनन", "surname": "मेनन" }
+  ],
   "name": "Polaris Dawn",
   "vehicle": "Falcon 9 Block 5 (B1083.4) + Crew Dragon C207 (Resilience)",
-  "payload": "~12500 kg LEO में; 4 सदस्यीय चालक दल, पहले व्यावसायिक EVA सूट",
+  "payload": "~12500 kg LEO में; Crew Dragon Resilience, पहले व्यावसायिक EVA सूट",
   "delta_v": "~10.5 km/s (1408 km प्रारंभिक अपभू, फिर 730 km वृत्ताकार)",
   "type": "मानवयुक्त मुक्त-उड़ान · उड़ान पूर्ण",
   "first": "पहली वाणिज्यिक अंतरिक्ष सैर; Apollo 17 के बाद मनुष्यों की सबसे ऊँची पृथ्वी-कक्षा (1408 km)",

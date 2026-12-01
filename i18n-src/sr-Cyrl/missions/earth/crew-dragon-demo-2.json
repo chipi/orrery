@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Даглас Херли", "surname": "Херли" },
+    { "name": "Роберт Бенкен", "surname": "Бенкен" }
+  ],
   "name": "Crew Dragon Demo-2",
   "vehicle": "Falcon 9 Block 5 (B1058.1) + Crew Dragon C206 (Endeavour)",
-  "payload": "Crew Dragon Endeavour са 2 NASA астронаута: Даглас Харли (командант летелице) и Роберт Бенкен (командант заједничких операција)",
+  "payload": "Crew Dragon Endeavour",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "ТЕСТНИ ЛЕТ ПРОГРАМА COMMERCIAL CREW · ОБАВЉЕН",
   "first": "Први лет летелице Crew Dragon са посадом и прво лансирање са посадом у орбиту из Сједињених Држава од 2011.",

@@ -1,7 +1,7 @@
 {
   "name": "Gemini 8 / GT-8",
   "vehicle": "Titan II GLV (GT-8)",
-  "payload": "Gemini 8; Neil Armstrong & David Scott",
+  "payload": "Gemini 8",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "First docking of two spacecraft; emergency return",

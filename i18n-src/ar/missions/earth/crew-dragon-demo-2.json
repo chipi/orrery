@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "دوغلاس هيرلي", "surname": "هيرلي" },
+    { "name": "بوب بينكين", "surname": "بينكين" }
+  ],
   "name": "Crew Dragon Demo-2",
   "vehicle": "Falcon 9 Block 5 (B1058.1) + Crew Dragon C206 (Endeavour)",
-  "payload": "Crew Dragon Endeavour وعلى متنها رائدا فضاء من NASA: دوغلاس هيرلي (قائد المركبة) وروبرت بينكن (قائد العمليات المشتركة)",
+  "payload": "Crew Dragon Endeavour",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "رحلة اختبارية للطاقم التجاري · أُنجزت",
   "first": "أول رحلة مأهولة لمركبة Crew Dragon، وأول إطلاق مأهول إلى المدار من الولايات المتحدة منذ 2011",

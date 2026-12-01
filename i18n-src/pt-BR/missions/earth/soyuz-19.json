@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Aleksei Leonov", "surname": "Leonov" },
+    { "name": "Valeri Kubasov", "surname": "Kubasov" }
+  ],
   "name": "Soyuz 19",
   "vehicle": "Soyuz-U (11A511U)",
-  "payload": "Soyuz 7K-TM com a unidade de acoplamento APAS-75; Leonov, Kubasov",
+  "payload": "Soyuz 7K-TM com a unidade de acoplamento APAS-75",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "VOO TRIPULADO EM ÓRBITA TERRESTRE · REALIZADA",
   "first": "A metade soviética do primeiro acoplamento internacional no espaço",

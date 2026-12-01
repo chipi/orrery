@@ -12,6 +12,11 @@
   "transit_days": 0,
   "round_trip": true,
   "vehicle": "Saturn IB (AS-205)",
+  "crew": [
+    { "name": "Wally Schirra", "surname": "Schirra", "role": "commander" },
+    { "name": "Donn Eisele", "surname": "Eisele", "role": "command-module-pilot" },
+    { "name": "Walter Cunningham", "surname": "Cunningham", "role": "lunar-module-pilot" }
+  ],
   "payload": "14781 kg launched (Apollo 7 CSM (CSM-101), no LM)",
   "delta_v": "~9.5 km/s (to LEO)",
   "data_quality": "good",

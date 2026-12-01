@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Jim Lovell", "surname": "Lovell" },
+    { "name": "Jack Swigert", "surname": "Swigert" },
+    { "name": "Fred Haise", "surname": "Haise" }
+  ],
   "name": "Apollo 13",
   "vehicle": "Saturn V (AS-508)",
   "payload": "44069 kg Startmasse (CSM Odyssey + LM Aquarius)",

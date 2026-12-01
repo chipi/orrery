@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "フランク・ボーマン", "surname": "ボーマン" },
+    { "name": "ジム・ラヴェル", "surname": "ラヴェル" }
+  ],
   "name": "Gemini 7 / GT-7",
   "vehicle": "Titan II GLV (GT-7)",
-  "payload": "Gemini 7；フランク・ボーマンとジム・ラヴェル",
+  "payload": "Gemini 7",
   "delta_v": "~7.8 km/s（低軌道）",
   "type": "有人地球周回軌道 · 飛行済み",
   "first": "14日間耐久飛行; Gemini 6Aのランデブー目標",

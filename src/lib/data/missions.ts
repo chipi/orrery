@@ -1,5 +1,6 @@
 import { get, type FetchLike } from './core';
 import type { Destination, Mission, MissionIndex } from '$types/mission';
+import { mergeCrew } from './crew';
 
 export async function getMissionIndex(fetchFn: FetchLike = fetch): Promise<MissionIndex[]> {
   return get<MissionIndex[]>('missions/index.json', fetchFn);
@@ -19,6 +20,8 @@ export async function getMission(
       fetchFn,
     ).catch(() => ({}) as Partial<Mission>);
     const merged: Mission = { ...baseRecord, ...overlay };
+    merged.crew = mergeCrew(baseRecord.crew, (overlay as { crew?: unknown }).crew);
+    if (!merged.crew) delete merged.crew;
 
     // Inject translated label / description into `flight.events[]` for
     // non-en-US locales (2026-06-22 — #358 micro-enhancement

@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Gus Grissom", "surname": "Grissom" },
+    { "name": "John Young", "surname": "Young" }
+  ],
   "name": "Gemini 3 / GT-3",
   "vehicle": "Titan II GLV (GT-3)",
-  "payload": "Gemini 3 'Molly Brown'; Gus Grissom en John Young",
+  "payload": "Gemini 3 'Molly Brown'",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "BEMAND AARDBAAN · GEVLOGEN",
   "first": "Eerste bemande Gemini; eerste baanmanoeuvre door een bemanning",

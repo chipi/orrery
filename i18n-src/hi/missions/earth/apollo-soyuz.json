@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "टॉम स्टैफ़र्ड", "surname": "स्टैफ़र्ड" },
+    { "name": "वेंस ब्रांड", "surname": "ब्रांड" },
+    { "name": "डीक स्लेटन", "surname": "स्लेटन" }
+  ],
   "name": "Apollo-Soyuz परीक्षण परियोजना (ASTP)",
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
   "payload": "Apollo CSM-111 (अब तक का आख़िरी Apollo CSM) + Soyuz 19 (संशोधित 7K-TM); 14.4 t Apollo + 6.8 t Soyuz",

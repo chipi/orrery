@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "ユーリー・ギジェンコ", "surname": "ギジェンコ" },
+    { "name": "セルゲイ・クリカレフ", "surname": "クリカレフ" },
+    { "name": "ウィリアム・シェパード", "surname": "シェパード" }
+  ],
   "name": "Soyuz TM-31",
   "vehicle": "Soyuz-U + Soyuz TM-31宇宙船",
-  "payload": "Expedition 1：ウィリアム・シェパード（NASA、船長）、ユーリ・ギジェンコ（Soyuz船長）、セルゲイ・クリカレフ（フライトエンジニア）",
+  "payload": "Soyuz TM",
   "delta_v": "~7.8 km/s（低軌道）",
   "type": "有人宇宙ステーション飛行・飛行済み",
   "first": "国際宇宙ステーションへ最初の長期滞在クルーを運んだ",

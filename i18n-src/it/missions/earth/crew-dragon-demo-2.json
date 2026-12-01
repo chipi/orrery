@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Doug Hurley", "surname": "Hurley" },
+    { "name": "Bob Behnken", "surname": "Behnken" }
+  ],
   "name": "Crew Dragon Demo-2",
   "vehicle": "Falcon 9 Block 5 (B1058.1) + Crew Dragon C206 (Endeavour)",
-  "payload": "Crew Dragon Endeavour con 2 astronauti NASA: Douglas Hurley (comandante della navicella) e Robert Behnken (comandante delle operazioni congiunte)",
+  "payload": "Crew Dragon Endeavour",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "VOLO DI PROVA COMMERCIAL CREW · COMPLETATO",
   "first": "Il primo volo con equipaggio della Crew Dragon e il primo lancio con equipaggio in orbita dagli Stati Uniti dal 2011",

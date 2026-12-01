@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "نيل آرمسترونغ", "surname": "آرمسترونغ" },
+    { "name": "مايكل كولينز", "surname": "كولينز" },
+    { "name": "بز ألدرن", "surname": "ألدرن" }
+  ],
   "name": "Apollo 11",
   "vehicle": "Saturn V (AS-506)",
   "payload": "46782 كغ عند الإطلاق (CSM Columbia + LM Eagle)",

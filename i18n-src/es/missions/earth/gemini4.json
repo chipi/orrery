@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "James McDivitt", "surname": "McDivitt" },
+    { "name": "Ed White", "surname": "White" }
+  ],
   "name": "Gemini 4 / GT-4",
   "vehicle": "Titan II GLV (GT-4)",
-  "payload": "Gemini 4; James McDivitt y Edward White",
+  "payload": "Gemini 4",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "MISIÓN TRIPULADA EN ÓRBITA TERRESTRE · REALIZADA",
   "first": "Primer paseo espacial estadounidense (Ed White)",

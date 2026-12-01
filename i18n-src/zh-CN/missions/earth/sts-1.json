@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "约翰·扬", "surname": "扬" },
+    { "name": "罗伯特·克里彭", "surname": "克里彭" }
+  ],
   "name": "STS-1",
   "vehicle": "Space Shuttle Columbia (OV-102)",
-  "payload": "两名航天员（扬、克里彭）；DFI 与 ACIP 测量设备",
+  "payload": "DFI 与 ACIP 测量设备",
   "delta_v": "~9.4 km/s（近地轨道）",
   "type": "载人轨道试飞 · 已飞行",
   "first": "Space Shuttle的首次轨道试飞，由两名航天员驾驶",

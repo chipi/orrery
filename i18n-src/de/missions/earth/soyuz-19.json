@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Alexei Leonow", "surname": "Leonow" },
+    { "name": "Waleri Kubassow", "surname": "Kubassow" }
+  ],
   "name": "Soyuz 19",
   "vehicle": "Soyuz-U (11A511U)",
-  "payload": "Soyuz 7K-TM mit der Andockeinheit APAS-75; Leonow, Kubassow",
+  "payload": "Soyuz 7K-TM mit der Andockeinheit APAS-75",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "BESATZTER ERDORBIT · GEFLOGEN",
   "first": "Die sowjetische Hälfte des ersten internationalen Andockens im Weltraum",

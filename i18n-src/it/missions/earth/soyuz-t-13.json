@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Vladimir Džanibekov", "surname": "Džanibekov" },
+    { "name": "Viktor Savinych", "surname": "Savinych" }
+  ],
   "name": "Soyuz T-13",
   "vehicle": "Soyuz-U2 + veicolo Soyuz T-13",
-  "payload": "Vladimir Džanibekov (comandante) e Viktor Savinych (ingegnere di volo)",
+  "payload": "Soyuz T",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "MISSIONE CON EQUIPAGGIO VERSO UNA STAZIONE SPAZIALE · COMPLETATA",
   "first": "Il primo aggancio a una stazione spaziale morta, e l'equipaggio che riportò in vita Salyut 7",

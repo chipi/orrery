@@ -1,7 +1,7 @@
 {
   "name": "Freedom 7 / MR-3",
   "vehicle": "Mercury-Redstone 3 (MR-3)",
-  "payload": "Mercury capsule #7 'Freedom 7' (1832 kg); Alan Shepard",
+  "payload": "Mercury capsule #7 'Freedom 7' (1832 kg)",
   "delta_v": "~2.3 km/s (suborbital)",
   "type": "CREWED SUBORBITAL · FLOWN",
   "first": "First American in space",

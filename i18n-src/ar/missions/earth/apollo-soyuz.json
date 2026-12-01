@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "توم ستافورد", "surname": "ستافورد" },
+    { "name": "فانس براند", "surname": "براند" },
+    { "name": "ديك سلايتون", "surname": "سلايتون" }
+  ],
   "name": "مشروع Apollo-Soyuz التجريبي (ASTP)",
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
   "payload": "Apollo CSM-111 (آخر CSM لأبولو على الإطلاق) + Soyuz 19 (7K-TM معدّلة)؛ Apollo 14.4 t + Soyuz 6.8 t",

@@ -12,7 +12,12 @@
   "transit_days": 187,
   "round_trip": true,
   "vehicle": "Soyuz-U + Soyuz TM-31 spacecraft",
-  "payload": "Expedition 1: William Shepherd (NASA, commander), Yuri Gidzenko (Soyuz commander) and Sergei Krikalev (flight engineer)",
+  "crew": [
+    { "name": "Yuri Gidzenko", "surname": "Gidzenko", "role": "commander" },
+    { "name": "Sergei Krikalev", "surname": "Krikalev", "role": "flight-engineer" },
+    { "name": "William Shepherd", "surname": "Shepherd", "role": "flight-engineer" }
+  ],
+  "payload": "Soyuz TM",
   "delta_v": "~7.8 km/s (LEO)",
   "data_quality": "partial",
   "credit": "Sources: Wikipedia, Soyuz TM-31 (launch 31 October 2000 at 07:52:47 UTC from Baikonur Site 1/5; docking at the aft port of the Zvezda module on 2 November 2000; undocking at 02:21:09 UTC and landing at 05:41:28 UTC on 6 May 2001, with Talgat Musabayev, Yuri Baturin and Dennis Tito, near Arkalyk; Wikipedia puts it about 90 km north-east of the town, Weebau 82 km north-east, Spacefacts 46 km north-west, so no offset is given); RussianSpaceWeb (launch at 07:52:47.241 UTC, converted from 10:52:47 Moscow time; docking at 12:21:40 Moscow time, 09:21:40 UTC, a fully automated docking; the Expedition 1 crew returned on Space Shuttle Discovery, STS-102); the Russian mission-control report ISSCOM.002 of 2 November 2000 (docking at 09:21:40 UTC in the automatic mode with the Kurs system; hovering at 150 m at 09:12:12 UTC; 130, 100 and 80 m at 09:13:40, 09:14:16 and 09:14:50 UTC); ESA (docking at 0921 GMT, the hatch opened at 10:23 GMT); Wikipedia, Expedition 1 (a stay of 136 days 14 hours 7 minutes at the station; the crew landed on STS-102 on 21 March 2001). The docking time is not agreed: the Russian mission-control report and RussianSpaceWeb give 09:21:40 UTC, which is used here, while Wikipedia and spacefacts give 09:21:03 UTC; no source says whether these are contact and hooks closed. The hatch opening is also reported differently: ESA gives 10:23 GMT, while the mission-control report logs Krikalev's report of the open hatch on a voice pass at 10:46 to 10:52 UTC. RussianSpaceWeb gives the STS-102 return as 8 March 2001, the Shuttle's launch date; Wikipedia gives the landing on 21 March. Times are UTC. No source used gives a separate soft-capture time, the speed at contact or a burn time on 2 November. Images: NASA photographs on Wikimedia Commons, public domain.",

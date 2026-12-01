@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "Reid Wiseman", "surname": "Wiseman" },
+    { "name": "Victor Glover", "surname": "Glover" },
+    { "name": "Christina Koch", "surname": "Koch" },
+    { "name": "Jeremy Hansen", "surname": "Hansen" }
+  ],
   "name": "Artemis II",
   "vehicle": "SLS Block 1 + Orion (bemannt)",
-  "payload": "Orion + vierköpfige Besatzung (Wiseman / Glover / Koch / Hansen)",
+  "payload": "Orion",
   "delta_v": "~3,1 km/s (aus der Erdumlaufbahn, freie Rückkehr)",
   "type": "Vorbeiflug mit Besatzung · GEFLOGEN",
   "first": "Erster bemannter Flug außerhalb der erdnahen Umlaufbahn seit Apollo 17 (1972) – und die Mission, die dieses Projekt inspirierte",

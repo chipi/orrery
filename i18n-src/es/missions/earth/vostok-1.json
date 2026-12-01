@@ -1,4 +1,7 @@
 {
+  "crew": [
+    { "name": "Yuri Gagarin", "surname": "Gagarin" }
+  ],
   "name": "Vostok 1",
   "vehicle": "Vostok-K (8K72K)",
   "payload": "4725 kg de masa de lanzamiento; módulo de descenso esférico + módulo de servicio",

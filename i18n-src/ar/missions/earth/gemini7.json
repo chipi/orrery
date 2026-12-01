@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "فرانك بورمان", "surname": "بورمان" },
+    { "name": "جيم لوفل", "surname": "لوفل" }
+  ],
   "name": "Gemini 7 / GT-7",
   "vehicle": "Titan II GLV (GT-7)",
-  "payload": "Gemini 7؛ فرانك بورمان وجيم لوفل",
+  "payload": "Gemini 7",
   "delta_v": "~7.8 كم/ث (LEO)",
   "type": "مدار أرضي مأهول · أُطلقت",
   "first": "رحلة تحمُّل لمدة 14 يومًا؛ هدف التقاء للمركبة Gemini 6A",

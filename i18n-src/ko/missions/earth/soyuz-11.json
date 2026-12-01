@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "게오르기 도브로볼스키", "surname": "도브로볼스키" },
+    { "name": "블라디슬라프 볼코프", "surname": "볼코프" },
+    { "name": "빅토르 파차예프", "surname": "파차예프" }
+  ],
   "name": "Soyuz 11",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OKS; 도브로볼스키, 볼코프, 파차예프",
+  "payload": "Soyuz 7K-OKS",
   "delta_v": "~7.8 km/s (저궤도)",
   "type": "유인 우주정거장 · 손실",
   "first": "우주 정거장(Salyut 1)에 도착한 첫 번째 승무원; 재진입 시 감압으로 인해 3명 모두 사망",

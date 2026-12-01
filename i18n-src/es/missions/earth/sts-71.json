@@ -1,7 +1,16 @@
 {
+  "crew": [
+    { "name": "Robert Gibson", "surname": "Gibson" },
+    { "name": "Charles Precourt", "surname": "Precourt" },
+    { "name": "Ellen Baker", "surname": "Baker" },
+    { "name": "Gregory Harbaugh", "surname": "Harbaugh" },
+    { "name": "Bonnie Dunbar", "surname": "Dunbar" },
+    { "name": "Anatoli Soloviov", "surname": "Soloviov" },
+    { "name": "Nikolai Budarin", "surname": "Budarin" }
+  ],
   "name": "STS-71",
   "vehicle": "Space Shuttle Atlantis (OV-104)",
-  "payload": "Robert Gibson (comandante), Charles Precourt (piloto), Ellen Baker, Bonnie Dunbar y Gregory Harbaugh; hacia la Mir: los cosmonautas Anatoli Soloviov y Nikolái Budarin (Mir-19); de regreso de la Mir: Norman Thagard, Vladímir Dezhúrov y Guennadi Strekálov (Mir-18)",
+  "payload": "Atlantis, con un módulo Spacelab y el sistema de acoplamiento del orbitador (ODS)",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "MISIÓN TRIPULADA A UNA ESTACIÓN ESPACIAL · REALIZADA",
   "first": "El primer acoplamiento del Space Shuttle con la estación espacial Mir y el primer cambio de tripulación de una estación hecho con un transbordador",

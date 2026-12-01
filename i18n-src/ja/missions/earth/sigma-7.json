@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "ウォーリー・シラー", "surname": "シラー" }
+  ],
   "name": "Sigma 7 / MA-8",
   "vehicle": "Atlas LV-3B (MA-8)",
-  "payload": "Mercury カプセル #16（1962 kg）；ウォーリー・シラー",
+  "payload": "Mercury カプセル #16（1962 kg）",
   "delta_v": "~9.4 km/s（低軌道）",
   "type": "有人地球周回軌道飛行 · 飛行済み",
   "first": "水星計画で初の教科書どおりの飛行 — 軌道を6周、グレンやカーペンターの2倍の飛行時間",

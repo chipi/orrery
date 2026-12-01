@@ -1,7 +1,7 @@
 {
   "name": "Gemini 4 / GT-4",
   "vehicle": "Titan II GLV (GT-4)",
-  "payload": "Gemini 4; James McDivitt & Edward White",
+  "payload": "Gemini 4",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "First American spacewalk (Ed White)",

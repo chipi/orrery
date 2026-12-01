@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Том Стафорд", "surname": "Стафорд" },
+    { "name": "Венс Бренд", "surname": "Бренд" },
+    { "name": "Доналд Слејтон", "surname": "Слејтон" }
+  ],
   "name": "Пробни пројекат Apollo-Soyuz (ASTP)",
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
   "payload": "Apollo CSM-111 (последњи Apollo CSM икада) + Soyuz 19 (модификовани 7K-TM); Apollo 14,4 t + Soyuz 6,8 t",

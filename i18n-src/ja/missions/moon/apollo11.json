@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "ニール・アームストロング", "surname": "アームストロング" },
+    { "name": "マイケル・コリンズ", "surname": "コリンズ" },
+    { "name": "バズ・オルドリン", "surname": "オルドリン" }
+  ],
   "name": "Apollo 11",
   "vehicle": "Saturn V (AS-506)",
   "payload": "打上げ質量 46782 kg（CSM Columbia + LM Eagle）",

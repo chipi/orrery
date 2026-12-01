@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "帕维尔·波波维奇", "surname": "波波维奇" }
+  ],
   "name": "Vostok 4",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "发射质量 4728 kg；单名航天员",
+  "payload": "发射质量 4728 kg",
   "delta_v": "~9.4 km/s（近地轨道）",
   "type": "载人地球轨道飞行 · 已飞行",
   "first": "首次双飞行的后半段——两艘载人航天器之间的首次通信",

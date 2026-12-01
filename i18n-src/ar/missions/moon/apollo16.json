@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "جون يونغ", "surname": "يونغ" },
+    { "name": "كين ماتينجلي", "surname": "ماتينجلي" },
+    { "name": "تشارلز ديوك", "surname": "ديوك" }
+  ],
   "name": "Apollo 16",
   "vehicle": "Saturn V (AS-511)",
   "payload": "52759 كغ عند الإطلاق (CSM Casper (CSM-113) + LM Orion (LM-11))",

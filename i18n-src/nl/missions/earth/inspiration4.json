@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "Jared Isaacman", "surname": "Isaacman" },
+    { "name": "Sian Proctor", "surname": "Proctor" },
+    { "name": "Hayley Arceneaux", "surname": "Arceneaux" },
+    { "name": "Chris Sembroski", "surname": "Sembroski" }
+  ],
   "name": "Inspiration4",
   "vehicle": "Falcon 9 Block 5 (B1062.3) + Crew Dragon C207 (Resilience)",
-  "payload": "~12000 kg naar LEO; 4 bemanningsleden, geen beroepsastronauten",
+  "payload": "~12000 kg naar LEO; Crew Dragon Resilience",
   "delta_v": "~9,4 km/s (LEO; cirkelbaan van 585 km)",
   "type": "BEMANDE FREE-FLYER · GEVLOGEN",
   "first": "Eerste volledig civiele orbitale ruimtevlucht; haalde $243 mln op voor het St. Jude Children's Research Hospital",

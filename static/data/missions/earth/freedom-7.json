@@ -12,7 +12,10 @@
   "transit_days": 0,
   "round_trip": true,
   "vehicle": "Mercury-Redstone 3 (MR-3)",
-  "payload": "Mercury capsule #7 'Freedom 7' (1832 kg); Alan Shepard",
+  "crew": [
+    { "name": "Alan Shepard", "surname": "Shepard", "role": "pilot" }
+  ],
+  "payload": "Mercury capsule #7 'Freedom 7' (1832 kg)",
   "delta_v": "~2.3 km/s (suborbital)",
   "data_quality": "good",
   "credit": "© NASA — Mercury mission reports. Public domain.",

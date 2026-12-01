@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Yang Liwei", "surname": "Yang" }
+  ],
   "name": "Shenzhou 5",
   "vehicle": "Long March 2F",
-  "payload": "Un astronaute (Yang Liwei)",
+  "payload": "Shenzhou",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "VOL ORBITAL HABITÉ · RÉALISÉ",
   "first": "Le premier vol spatial habité de la Chine, effectué par Yang Liwei",

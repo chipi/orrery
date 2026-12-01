@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Aleksej Leonov", "surname": "Leonov" },
+    { "name": "Valerij Kubasov", "surname": "Kubasov" }
+  ],
   "name": "Soyuz 19",
   "vehicle": "Soyuz-U (11A511U)",
-  "payload": "Soyuz 7K-TM con l'unità di aggancio APAS-75; Leonov, Kubasov",
+  "payload": "Soyuz 7K-TM con l'unità di aggancio APAS-75",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "VOLO ABITATO IN ORBITA TERRESTRE · COMPLETATA",
   "first": "La metà sovietica del primo aggancio internazionale nello spazio",

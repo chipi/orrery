@@ -12,6 +12,11 @@
   "transit_days": 3,
   "round_trip": true,
   "vehicle": "Saturn V (AS-503)",
+  "crew": [
+    { "name": "Frank Borman", "surname": "Borman", "role": "commander" },
+    { "name": "Jim Lovell", "surname": "Lovell", "role": "command-module-pilot" },
+    { "name": "Bill Anders", "surname": "Anders", "role": "lunar-module-pilot" }
+  ],
   "payload": "28833 kg launched (Apollo 8 CSM (CSM-103), no LM)",
   "delta_v": "~6 km/s (round trip)",
   "data_quality": "good",

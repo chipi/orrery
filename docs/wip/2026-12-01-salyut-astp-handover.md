@@ -25,7 +25,7 @@ state it was left in and what comes next.
   `fly-frame-runner.ts`), `DeployScene` plays it, its end or Skip resumes the coast. A scrub past
   the day skips it. The master scrubber is hidden while it plays, as for the launch-act docking.
   A DEV hook, `window.__flyCoastDays(days)`, seeks the coast, paused.
-- **Gates at the last commit:** prettier, eslint, check, unit, build and validate-data, run locally
+- **Gates at the Salyut commit:** prettier, eslint, check, unit, build and validate-data, run locally
   with `scratchpad/gates.sh` and `vd.sh` (session scratchpad, gone with it). Re-run `npm run
   preflight:coverage` before the push.
 
@@ -37,12 +37,37 @@ state it was left in and what comes next.
   assumed 50N 50E pass). Each profile's `estimatedFields` lists them.
 - Native-speaker review of the new text in 13 locales (missions, HUD lines, alt text).
 
-## Next: the crew work (approved 2026-12-01)
+## Done: the crew work (plan "Crew, not payload", items 1 to 4)
 
-Plan items 1 to 4 under "Crew, not payload": the `crew: [{name, role}]` field on the 59 flown crewed
-missions (full names, sourced, roles in 14 locales), a CREW row on the mission panel, CREW on share
-cards with **surnames only**, and the fleet Shuttle crew lists completed with full names in
-`flight_designation`. The audit numbers are in the plan.
+- **Data:** `crew: [{name, surname, role}]` on 53 mission records (flown crewed missions, Apollo 1,
+  Artemis III; Artemis IV and V have no announced crew). Roles are the 18 keys of `CREW_ROLES`
+  (`src/types/mission.ts`, the schema enum), labelled by `crew_role_*` in 14 locales
+  (`src/lib/crew-role.ts`). Overlays hold `crew: [{name, surname}]` by position, from the person
+  glossary (`native-terms.json` → `person`, 26 new entries); `mergeCrew` in
+  `src/lib/data/crew.ts`. `validate-data` fails an overlay without localized names when the record
+  has a crew (mutation-checked on de apollo11).
+- **Payload** keeps hardware only: 38 missions rewritten in the base and 14 overlays (people, "+
+  crew" and "crew of N" removed).
+- **UI:** CREW row on MissionPanel (`data-testid="mission-crew"`) and on `/missions/<id>`; the share
+  card's crew line is surnames only (`card-crew`, full width under the stats).
+- **Fleet:** `space-shuttle-orbiter.json` crews for STS-31 (5), STS-51-L (7), STS-107 (7) complete;
+  the Challenger and Columbia `flight_designation` name the crews in full.
+- **Gates** (2026-12-01, before the checkpoint): prettier, eslint, `test:coverage` (631 files,
+  10718 tests, thresholds met), secrets, build, docs build, term gate 0 misses. No e2e.
+- **Looked at** at 375 px: the STS-51-L panel and page rows, the card (7 surnames on two lines),
+  the ja Soyuz 19 panel.
+
+## Open from the crew work
+
+- **The share-card JPGs are stale** (`static/images/cards/mission/*.jpg`, tracked): they still
+  show the old payload and no crew. The card template changed, so `npm run build-cards` would
+  re-render every card (about 74 MB of binary churn, per the script's note); only the 53 crewed
+  cards look different. The operator's call: all, or the 53 by id.
+- Native-speaker review of the 18 role labels and the new person forms in 13 locales (de uses the
+  generic masculine). Some new glossary forms differ from the forms older prose uses (zh
+  普雷库特 vs 普勒科特).
+- Local preflight trips on `.impeccable/hook.cache.json` (untracked, excluded only in
+  `.git/info/exclude`, which prettier does not read). CI never sees it.
 
 ## Seen, not fixed
 

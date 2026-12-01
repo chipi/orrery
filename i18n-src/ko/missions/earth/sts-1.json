@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "존 영", "surname": "영" },
+    { "name": "로버트 크리펜", "surname": "크리펜" }
+  ],
   "name": "STS-1",
   "vehicle": "Space Shuttle Columbia (OV-102)",
-  "payload": "승무원 2명(영, 크리펜); DFI 및 ACIP 계측 장비",
+  "payload": "DFI 및 ACIP 계측 장비",
   "delta_v": "~9.4 km/s (저궤도)",
   "type": "유인 궤도 시험 · 비행 완료",
   "first": "Space Shuttle의 첫 궤도 시험 비행으로, 우주비행사 두 명이 조종했다",

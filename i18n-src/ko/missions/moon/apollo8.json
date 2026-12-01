@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "프랭크 보먼", "surname": "보먼" },
+    { "name": "짐 러벨", "surname": "러벨" },
+    { "name": "빌 앤더스", "surname": "앤더스" }
+  ],
   "name": "Apollo 8호",
   "vehicle": "Saturn V (AS-503)",
   "payload": "발사 질량 28833 kg (Apollo 8 CSM (CSM-103), LM 없음)",

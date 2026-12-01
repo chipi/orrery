@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "리드 와이즈먼", "surname": "와이즈먼" },
+    { "name": "빅터 글로버", "surname": "글로버" },
+    { "name": "크리스티나 코크", "surname": "코크" },
+    { "name": "제러미 핸슨", "surname": "핸슨" }
+  ],
   "name": "Artemis II",
   "vehicle": "SLS Block 1 + Orion (유인)",
-  "payload": "Orion + 승무원 4명(와이즈먼 / 글로버 / 코크 / 핸슨)",
+  "payload": "Orion",
   "delta_v": "~3.1 km/s (지구 궤도에서, 자유 귀환 궤도)",
   "type": "유인 근접 비행 · 비행 완료",
   "first": "Apollo 17(1972) 이후 저지구 궤도 밖 최초 유인 비행 — 이 프로젝트의 영감이 된 임무",

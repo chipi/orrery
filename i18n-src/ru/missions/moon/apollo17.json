@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Юджин Сернан", "surname": "Сернан" },
+    { "name": "Рон Эванс", "surname": "Эванс" },
+    { "name": "Харрисон Шмитт", "surname": "Шмитт" }
+  ],
   "name": "Apollo 17",
   "vehicle": "Saturn V (AS-512)",
   "payload": "Стартовая масса 48609 кг (CSM America + LM Challenger)",

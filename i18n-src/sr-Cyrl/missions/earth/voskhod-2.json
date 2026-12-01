@@ -1,4 +1,8 @@
 {
+  "crew": [
+    { "name": "Павел Бељајев", "surname": "Бељајев" },
+    { "name": "Алексеј Леонов", "surname": "Леонов" }
+  ],
   "name": "Voskhod 2",
   "vehicle": "Voskhod (11A57)",
   "payload": "Лансирна маса 5682 kg; капсула Voskhod + надувна ваздушна комора Volga",

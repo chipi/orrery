@@ -12,6 +12,11 @@
   "transit_days": 4,
   "round_trip": true,
   "vehicle": "Saturn V (AS-507)",
+  "crew": [
+    { "name": "Pete Conrad", "surname": "Conrad", "role": "commander" },
+    { "name": "Dick Gordon", "surname": "Gordon", "role": "command-module-pilot" },
+    { "name": "Alan Bean", "surname": "Bean", "role": "lunar-module-pilot" }
+  ],
   "payload": "46782 kg launched (CSM Yankee Clipper (CSM-108) + LM Intrepid (LM-6))",
   "delta_v": "~6 km/s (round trip)",
   "data_quality": "good",

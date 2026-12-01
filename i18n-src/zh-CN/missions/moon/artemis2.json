@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "里德·怀斯曼", "surname": "怀斯曼" },
+    { "name": "维克多·格洛弗", "surname": "格洛弗" },
+    { "name": "克里斯蒂娜·科克", "surname": "科克" },
+    { "name": "杰瑞米·汉森", "surname": "汉森" }
+  ],
   "name": "Artemis II",
   "vehicle": "SLS Block 1 + Orion（载人）",
-  "payload": "Orion + 4 人乘组（怀斯曼 / 格洛弗 / 科克 / 汉森）",
+  "payload": "Orion",
   "delta_v": "~3.1 km/s（自地球轨道起，自由返回轨道）",
   "type": "载人飞掠 · 已飞行",
   "first": "自 Apollo 17（1972）以来首次载人飞行超越近地轨道——也是激发本项目灵感的任务",

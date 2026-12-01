@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "道格拉斯·赫尔利", "surname": "赫尔利" },
+    { "name": "罗伯特·本肯", "surname": "本肯" }
+  ],
   "name": "Crew Dragon Demo-2",
   "vehicle": "Falcon 9 Block 5 (B1058.1) + Crew Dragon C206 (Endeavour)",
-  "payload": "搭载 2 名 NASA 航天员的 Crew Dragon Endeavour：道格拉斯·赫尔利（飞船指令长）与罗伯特·本肯（联合行动指挥官）",
+  "payload": "Crew Dragon Endeavour",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "商业载人试飞 · 已飞行",
   "first": "首次载人的 Crew Dragon 飞行，也是自 2011 年以来美国首次载人进入轨道的发射",

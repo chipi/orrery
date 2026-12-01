@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Leonid Kisim", "surname": "Kisim" },
+    { "name": "Wladimir Solowjow", "surname": "Solowjow" }
+  ],
   "name": "Soyuz T-15",
   "vehicle": "Soyuz-U2 + Raumschiff Soyuz T-15",
-  "payload": "Leonid Kisim (Kommandant) und Wladimir Solowjow (Bordingenieur)",
+  "payload": "Soyuz T",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "BEMANNTE RAUMSTATIONSMISSION · GEFLOGEN",
   "first": "Die erste Besatzung auf Mir und das erste Raumschiff, das in einem Flug an zwei Raumstationen andockte",

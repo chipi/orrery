@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "टॉम स्टैफ़र्ड", "surname": "स्टैफ़र्ड" },
+    { "name": "जॉन यंग", "surname": "यंग" },
+    { "name": "जीन सर्नन", "surname": "सर्नन" }
+  ],
   "name": "Apollo 10",
   "vehicle": "Saturn V (AS-505)",
   "payload": "42775 kg प्रक्षेपित (CSM Charlie Brown (CSM-106) + LM Snoopy (LM-4))",

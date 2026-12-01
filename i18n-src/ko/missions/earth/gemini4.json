@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "제임스 맥디빗", "surname": "맥디빗" },
+    { "name": "에드 화이트", "surname": "화이트" }
+  ],
   "name": "Gemini 4 / GT-4",
   "vehicle": "Titan II GLV (GT-4)",
-  "payload": "Gemini 4; 제임스 맥디빗 & 에드워드 화이트",
+  "payload": "Gemini 4",
   "delta_v": "~7.8 km/s (저궤도)",
   "type": "유인 지구궤도 · 비행 완료",
   "first": "첫 미국인 우주유영 (에드 화이트)",

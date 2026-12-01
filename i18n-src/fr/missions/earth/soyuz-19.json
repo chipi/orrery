@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Alexeï Leonov", "surname": "Leonov" },
+    { "name": "Valeri Koubassov", "surname": "Koubassov" }
+  ],
   "name": "Soyuz 19",
   "vehicle": "Soyuz-U (11A511U)",
-  "payload": "Soyuz 7K-TM avec le dispositif d'amarrage APAS-75 ; Leonov, Koubassov",
+  "payload": "Soyuz 7K-TM avec le dispositif d'amarrage APAS-75",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "VOL HABITÉ EN ORBITE TERRESTRE · RÉALISÉ",
   "first": "La moitié soviétique du premier amarrage international dans l'espace",

@@ -19,6 +19,7 @@ import type { LocalizedPlanet } from '$types/planet';
 import type { SatelliteEntry } from '$lib/data/small-bodies';
 import { PLANET_STATS } from '$lib/physics/util/planet-stats';
 import * as m from '$lib/paraglide/messages';
+import { crewSurnames } from '$lib/crew-role';
 import { countryLabel } from '$lib/country-label';
 import { SITE_ORIGIN } from '$lib/seo';
 
@@ -49,6 +50,9 @@ export interface CardSpec {
    *  for milestone facts (the mission `first` field), 'FACT' otherwise. */
   fact?: string;
   factLabel?: string;
+  /** The crew line under the stats: surnames only (missions with a crew). */
+  crew?: string;
+  crewLabel?: string;
   heroUrl?: string;
   /** The figure slot — a computed visual (trajectory thumbnail, orbit
    *  glyph…). Rendered monochrome by the template. */
@@ -158,6 +162,8 @@ export function cardForMission(
     kicker,
     story: mission.description ? leadSentences(mission.description, 2) : '',
     stats: stats.slice(0, 6),
+    crew: mission.crew?.length ? crewSurnames(mission.crew) : undefined,
+    crewLabel: mission.crew?.length ? m.card_stat_crew() : undefined,
     fact: mission.first,
     factLabel: mission.first ? m.card_fact_first() : undefined,
     heroUrl,

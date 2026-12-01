@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "نيل آرمسترونغ", "surname": "آرمسترونغ" },
+    { "name": "ديفيد سكوت", "surname": "سكوت" }
+  ],
   "name": "Gemini 8 / GT-8",
   "vehicle": "Titan II GLV (GT-8)",
-  "payload": "Gemini 8؛ نيل آرمسترونغ وديفيد سكوت",
+  "payload": "Gemini 8",
   "delta_v": "~7.8 كم/ث (LEO)",
   "type": "مدار أرضي مأهول · أُطلقت",
   "first": "أول التحام لمركبتين فضائيتين؛ عودة طارئة",

@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Neil Armstrong", "surname": "Armstrong" },
+    { "name": "Michael Collins", "surname": "Collins" },
+    { "name": "Buzz Aldrin", "surname": "Aldrin" }
+  ],
   "name": "Apollo 11",
   "vehicle": "Saturn V (AS-506)",
   "payload": "46782 kg Startmasse (CSM Columbia + LM Eagle)",

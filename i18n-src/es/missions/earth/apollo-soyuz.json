@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Tom Stafford", "surname": "Stafford" },
+    { "name": "Vance Brand", "surname": "Brand" },
+    { "name": "Deke Slayton", "surname": "Slayton" }
+  ],
   "name": "Proyecto de pruebas Apollo-Soyuz (ASTP)",
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
   "payload": "Apollo CSM-111 (el último CSM Apollo) + Soyuz 19 (7K-TM modificada); 14,4 t Apollo + 6,8 t Soyuz",

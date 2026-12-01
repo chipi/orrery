@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "डग हर्ले", "surname": "हर्ले" },
+    { "name": "रॉबर्ट बेनकेन", "surname": "बेनकेन" }
+  ],
   "name": "Crew Dragon Demo-2",
   "vehicle": "Falcon 9 Block 5 (B1058.1) + Crew Dragon C206 (Endeavour)",
-  "payload": "2 NASA अंतरिक्ष यात्रियों के साथ Crew Dragon Endeavour: डगलस हर्ली (यान कमांडर) और रॉबर्ट बेनकेन (संयुक्त संचालन कमांडर)",
+  "payload": "Crew Dragon Endeavour",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "कमर्शियल क्रू परीक्षण उड़ान · उड़ान पूरी",
   "first": "चालक दल सहित Crew Dragon की पहली उड़ान, और 2011 के बाद अमेरिका से कक्षा में पहला मानवयुक्त प्रक्षेपण",

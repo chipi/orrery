@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Frank Borman", "surname": "Borman" },
+    { "name": "Jim Lovell", "surname": "Lovell" }
+  ],
   "name": "Gemini 7 / GT-7",
   "vehicle": "Titan II GLV (GT-7)",
-  "payload": "Gemini 7; Frank Borman & Jim Lovell",
+  "payload": "Gemini 7",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "BEMANNT ERDORBIT · GEFLOGEN",
   "first": "14-tägiger Ausdauerflug; Rendezvous-Ziel für Gemini 6A",

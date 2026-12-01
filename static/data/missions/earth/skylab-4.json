@@ -12,7 +12,12 @@
   "transit_days": 84,
   "round_trip": true,
   "vehicle": "Saturn IB (SA-208)",
-  "payload": "20847 kg launch mass; CSM-118 + 3-person crew",
+  "crew": [
+    { "name": "Gerald Carr", "surname": "Carr", "role": "commander" },
+    { "name": "Edward Gibson", "surname": "Gibson", "role": "science-pilot" },
+    { "name": "William Pogue", "surname": "Pogue", "role": "pilot" }
+  ],
+  "payload": "20847 kg launch mass; CSM-118",
   "delta_v": "~9.4 km/s (LEO)",
   "data_quality": "good",
   "credit": "© NASA mission report. Public domain / archive.",

@@ -17,6 +17,11 @@
   "transit_days": 4,
   "round_trip": true,
   "vehicle": "Saturn V (AS-506)",
+  "crew": [
+    { "name": "Neil Armstrong", "surname": "Armstrong", "role": "commander" },
+    { "name": "Michael Collins", "surname": "Collins", "role": "command-module-pilot" },
+    { "name": "Buzz Aldrin", "surname": "Aldrin", "role": "lunar-module-pilot" }
+  ],
   "payload": "46782 kg launched (CSM Columbia + LM Eagle)",
   "delta_v": "~6 km/s (round trip)",
   "data_quality": "good",

@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "ダグラス・ハーリー", "surname": "ハーリー" },
+    { "name": "ロバート・ベンケン", "surname": "ベンケン" }
+  ],
   "name": "Crew Dragon Demo-2",
   "vehicle": "Falcon 9 Block 5 (B1058.1) + Crew Dragon C206 (Endeavour)",
-  "payload": "NASA宇宙飛行士2名を乗せたCrew Dragon Endeavour：ダグラス・ハーリー（宇宙船船長）とロバート・ベンケン（共同運用指揮官）",
+  "payload": "Crew Dragon Endeavour",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "商業乗員輸送の試験飛行 · 飛行済み",
   "first": "有人Crew Dragon初の飛行であり、2011年以来、米国から有人で軌道へ打ち上げた初の例",

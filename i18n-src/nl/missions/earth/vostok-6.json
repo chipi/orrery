@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Valentina Teresjkova", "surname": "Teresjkova" }
+  ],
   "name": "Vostok 6",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "4713 kg lanceermassa; één kosmonaut",
+  "payload": "4713 kg lanceermassa",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "BEMANDE AARDBAAN · GEVLOGEN",
   "first": "Eerste vrouw in de ruimte — Valentina Teresjkova, 48 banen",

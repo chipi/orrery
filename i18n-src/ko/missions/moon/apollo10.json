@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "톰 스태퍼드", "surname": "스태퍼드" },
+    { "name": "존 영", "surname": "영" },
+    { "name": "유진 서넌", "surname": "서넌" }
+  ],
   "name": "Apollo 10",
   "vehicle": "Saturn V (AS-505)",
   "payload": "발사 질량 42775 kg (CSM Charlie Brown (CSM-106) + LM Snoopy (LM-4))",

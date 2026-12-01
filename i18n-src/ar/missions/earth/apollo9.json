@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "جيمس ماكديفيت", "surname": "ماكديفيت" },
+    { "name": "ديفيد سكوت", "surname": "سكوت" },
+    { "name": "راستي شفايكارت", "surname": "شفايكارت" }
+  ],
   "name": "Apollo 9",
   "vehicle": "Saturn V (AS-504)",
   "payload": "43196 كغ عند الإطلاق (CSM Gumdrop (CSM-104) + LM Spider (LM-3))",

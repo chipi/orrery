@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "월리 시라", "surname": "시라" },
+    { "name": "돈 아이즐리", "surname": "아이즐리" },
+    { "name": "월터 커닝햄", "surname": "커닝햄" }
+  ],
   "name": "Apollo 7",
   "vehicle": "Saturn IB (AS-205)",
   "payload": "발사 질량 14781 kg (Apollo 7 CSM (CSM-101), LM 없음)",

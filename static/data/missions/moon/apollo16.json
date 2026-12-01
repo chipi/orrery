@@ -12,6 +12,11 @@
   "transit_days": 3,
   "round_trip": true,
   "vehicle": "Saturn V (AS-511)",
+  "crew": [
+    { "name": "John Young", "surname": "Young", "role": "commander" },
+    { "name": "Ken Mattingly", "surname": "Mattingly", "role": "command-module-pilot" },
+    { "name": "Charles Duke", "surname": "Duke", "role": "lunar-module-pilot" }
+  ],
   "payload": "52759 kg launched (CSM Casper (CSM-113) + LM Orion (LM-11))",
   "delta_v": "~6 km/s (round trip)",
   "data_quality": "good",

@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "Jared Isaacman", "surname": "Isaacman" },
+    { "name": "Kidd Poteet", "surname": "Poteet" },
+    { "name": "Sarah Gillis", "surname": "Gillis" },
+    { "name": "Anna Menon", "surname": "Menon" }
+  ],
   "name": "Polaris Dawn",
   "vehicle": "Falcon 9 Block 5 (B1083.4) + Crew Dragon C207 (Resilience)",
-  "payload": "~12500 kg a LEO; 4 tripulantes, primeros trajes comerciales para EVA",
+  "payload": "~12500 kg a LEO; Crew Dragon Resilience, primeros trajes comerciales para EVA",
   "delta_v": "~10,5 km/s (apogeo inicial de 1408 km, luego órbita circular de 730 km)",
   "type": "VEHÍCULO LIBRE TRIPULADO · REALIZADA",
   "first": "Primera caminata espacial comercial; órbita terrestre más alta alcanzada por humanos desde el Apollo 17 (1408 km)",

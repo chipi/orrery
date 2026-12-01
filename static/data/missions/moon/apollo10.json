@@ -12,6 +12,11 @@
   "transit_days": 3,
   "round_trip": true,
   "vehicle": "Saturn V (AS-505)",
+  "crew": [
+    { "name": "Tom Stafford", "surname": "Stafford", "role": "commander" },
+    { "name": "John Young", "surname": "Young", "role": "command-module-pilot" },
+    { "name": "Gene Cernan", "surname": "Cernan", "role": "lunar-module-pilot" }
+  ],
   "payload": "42775 kg launched (CSM Charlie Brown (CSM-106) + LM Snoopy (LM-4))",
   "delta_v": "~6 km/s (round trip)",
   "data_quality": "good",

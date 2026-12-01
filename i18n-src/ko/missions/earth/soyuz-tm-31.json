@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "유리 기젠코", "surname": "기젠코" },
+    { "name": "세르게이 크리칼료프", "surname": "크리칼료프" },
+    { "name": "윌리엄 셰퍼드", "surname": "셰퍼드" }
+  ],
   "name": "Soyuz TM-31",
   "vehicle": "Soyuz-U + Soyuz TM-31 우주선",
-  "payload": "Expedition 1: 윌리엄 셰퍼드(NASA, 사령관), 유리 기젠코(Soyuz 선장), 세르게이 크리칼료프(비행 기술자)",
+  "payload": "Soyuz TM",
   "delta_v": "~7.8 km/s (저궤도)",
   "type": "유인 우주정거장 임무 · 비행 완료",
   "first": "국제우주정거장으로 최초의 장기 체류 승무원을 실어 날랐다",

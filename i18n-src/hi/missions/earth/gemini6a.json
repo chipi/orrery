@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "वॉली शिरा", "surname": "शिरा" },
+    { "name": "टॉम स्टैफ़र्ड", "surname": "स्टैफ़र्ड" }
+  ],
   "name": "Gemini 6A / GT-6A",
   "vehicle": "Titan II GLV (GT-6A)",
-  "payload": "Gemini 6A; वॉली शिरा और टॉम स्टैफ़र्ड",
+  "payload": "Gemini 6A",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "मानवयुक्त पृथ्वी-कक्षा · उड़ान पूर्ण",
   "first": "पहला मानवयुक्त अंतरिक्ष मिलन",

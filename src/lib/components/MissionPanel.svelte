@@ -22,6 +22,7 @@
   import type { Mission } from '$types/mission';
   import * as m from '$lib/paraglide/messages';
   import { missionStatusLabel } from '$lib/status-label';
+  import { crewRoleLabel } from '$lib/crew-role';
   import { missionGalleryCredit } from '$lib/image-credits';
   import MediaPlayer from './MediaPlayer.svelte';
   import VideoThumb from './VideoThumb.svelte';
@@ -562,6 +563,20 @@
             {/if}
           {/if}
         </div>
+
+        {#if mission.crew?.length}
+          <section class="crew" data-testid="mission-crew">
+            <div class="cell-label">{m.mp_label_crew()}</div>
+            <ul>
+              {#each mission.crew as c, ci (ci)}
+                <li>
+                  <span class="crew-name">{c.name}</span>
+                  <span class="crew-role">{crewRoleLabel(c.role)}</span>
+                </li>
+              {/each}
+            </ul>
+          </section>
+        {/if}
 
         {#if mission.first}
           <div class="first">{mission.first}</div>
@@ -1119,6 +1134,32 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
+  .crew {
+    margin-bottom: 14px;
+  }
+  .crew ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 4px;
+  }
+  .crew li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 11px;
+  }
+  .crew-name {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+  .crew-role {
+    font-size: var(--size-label);
+    color: var(--color-text-label);
+  }
   .first {
     font-family: var(--font-mono, 'Space Mono', monospace);
     font-size: var(--size-label);

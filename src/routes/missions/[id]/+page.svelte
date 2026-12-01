@@ -13,6 +13,7 @@
   import * as m from '$lib/paraglide/messages';
   import { getLocale } from '$lib/paraglide/runtime';
   import { missionStatusLabel } from '$lib/status-label';
+  import { crewRoleLabel } from '$lib/crew-role';
   import { canonicalUrl, metaDescription, pageTitle, SITE_ORIGIN } from '$lib/seo';
   import { ogTitle } from '$lib/social-meta';
   import { article, breadcrumbList, absoluteUrl } from '$lib/json-ld';
@@ -134,6 +135,16 @@
         </dd>
       </div>
     {/if}
+    {#if mission.crew?.length}
+      <div class="crew">
+        <dt>{m.mp_label_crew()}</dt>
+        <dd>
+          {#each mission.crew as c, ci (ci)}<span class="crew-member"
+              >{c.name} <span class="crew-role">· {crewRoleLabel(c.role)}</span></span
+            >{/each}
+        </dd>
+      </div>
+    {/if}
     {#if mission.payload}
       <div>
         <dt>{m.mp_label_payload()}</dt>
@@ -148,7 +159,10 @@
 
   {#if mission.description}<p class="description">{mission.description}</p>{/if}
 
-  {#if craftRef}<CraftViewer fleetId={craftRef} name={mission.payload ?? mission.name} />{/if}
+  {#if craftRef}<CraftViewer
+      fleetId={craftRef}
+      name={mission.payload ?? mission.name ?? mission.id}
+    />{/if}
 
   {#if mission.events?.length}
     <section class="events">

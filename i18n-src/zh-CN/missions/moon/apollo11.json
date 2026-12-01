@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "尼尔·阿姆斯特朗", "surname": "阿姆斯特朗" },
+    { "name": "迈克尔·柯林斯", "surname": "柯林斯" },
+    { "name": "巴兹·奥尔德林", "surname": "奥尔德林" }
+  ],
   "name": "Apollo 11",
   "vehicle": "Saturn V (AS-506)",
   "payload": "发射质量 46782 kg（CSM Columbia + LM Eagle）",

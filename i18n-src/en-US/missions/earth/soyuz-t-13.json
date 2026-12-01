@@ -1,7 +1,7 @@
 {
   "name": "Soyuz T-13",
   "vehicle": "Soyuz-U2 + Soyuz T-13 spacecraft",
-  "payload": "Vladimir Dzhanibekov (commander) and Viktor Savinykh (flight engineer)",
+  "payload": "Soyuz T",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "CREWED SPACE STATION MISSION · FLOWN",
   "first": "The first docking with a dead space station, and the crew that brought Salyut 7 back to life",

@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "ジャレッド・アイザックマン", "surname": "アイザックマン" },
+    { "name": "シアン・プロクター", "surname": "プロクター" },
+    { "name": "ヘイリー・アルセノー", "surname": "アルセノー" },
+    { "name": "クリス・センブロスキ", "surname": "センブロスキ" }
+  ],
   "name": "Inspiration4",
   "vehicle": "Falcon 9 Block 5 (B1062.3) + Crew Dragon C207 (Resilience)",
-  "payload": "低軌道への投入質量~12000 kg；乗員4名、職業宇宙飛行士なし",
+  "payload": "低軌道への投入質量~12000 kg；Crew Dragon Resilience",
   "delta_v": "~9.4 km/s（低軌道；高度585 kmの円軌道）",
   "type": "有人フリーフライヤー · 飛行済み",
   "first": "初の全員民間人による軌道宇宙飛行。セント・ジュード小児研究病院のために2億4,300万ドルを募金",

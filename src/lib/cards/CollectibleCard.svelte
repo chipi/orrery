@@ -130,6 +130,12 @@
       {/if}
     </div>
 
+    {#if spec.crew}
+      <p class="fact crew" data-testid="card-crew">
+        <span class="fact-label">{spec.crewLabel}</span>
+        {spec.crew}
+      </p>
+    {/if}
     {#if spec.fact}
       <p class="fact">
         <span class="fact-label">{spec.factLabel ?? 'FACT'}</span>

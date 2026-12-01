@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "Reid Wiseman", "surname": "Wiseman" },
+    { "name": "Victor Glover", "surname": "Glover" },
+    { "name": "Christina Koch", "surname": "Koch" },
+    { "name": "Jeremy Hansen", "surname": "Hansen" }
+  ],
   "name": "Artemis II",
   "vehicle": "SLS Block 1 + Orion (con equipaggio)",
-  "payload": "Orion + equipaggio di 4 persone (Wiseman / Glover / Koch / Hansen)",
+  "payload": "Orion",
   "delta_v": "~3,1 km/s (dall'orbita terrestre, ritorno libero)",
   "type": "SORVOLO CON EQUIPAGGIO · COMPLETATA",
   "first": "Primo volo con equipaggio oltre l'orbita terrestre bassa dall'Apollo 17 (1972) — e la missione che ha ispirato questo progetto",

@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "재러드 아이작먼", "surname": "아이작먼" },
+    { "name": "키드 포티트", "surname": "포티트" },
+    { "name": "세라 길리스", "surname": "길리스" },
+    { "name": "애나 메넌", "surname": "메넌" }
+  ],
   "name": "Polaris Dawn",
   "vehicle": "Falcon 9 Block 5 (B1083.4) + Crew Dragon C207 (Resilience)",
-  "payload": "저궤도 투입 질량 ~12500 kg; 승무원 4명, 최초의 민간 선외활동복",
+  "payload": "저궤도 투입 질량 ~12500 kg; Crew Dragon Resilience, 최초의 민간 선외활동복",
   "delta_v": "~10.5 km/s (초기 원지점 1408 km, 이후 730 km 원궤도)",
   "type": "유인 자유비행선 · 비행 완료",
   "first": "최초의 민간 상업 우주유영; Apollo 17 이후 인류가 오른 가장 높은 지구 궤도(1408 km)",

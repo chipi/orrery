@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "John Young", "surname": "Young" },
+    { "name": "Robert Crippen", "surname": "Crippen" }
+  ],
   "name": "STS-1",
   "vehicle": "Space Shuttle Columbia (OV-102)",
-  "payload": "Bemanning van twee astronauten (Young, Crippen); DFI- en ACIP-instrumentatie",
+  "payload": "DFI- en ACIP-instrumentatie",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "BEMANDE ORBITALE TEST · GEVLOGEN",
   "first": "De eerste orbitale testvlucht van de Space Shuttle, gevlogen door twee astronauten",

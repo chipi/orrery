@@ -4870,6 +4870,7 @@
     "card_stat_builder": "68a08071a8",
     "card_stat_coords": "b3641d3b81",
     "card_stat_country": "d1245d2d6e",
+    "card_stat_crew": "27479e42fd",
     "card_stat_day": "9d1fece7b6",
     "card_stat_diameter": "cef9fbb7bf",
     "card_stat_discovered": "504a762344",
@@ -5093,6 +5094,24 @@
     "credits_video_license_summary": "6051ae4568",
     "credits_video_source_label": "292b090199",
     "credits_view_original": "57a08f10df",
+    "crew_role_command_module_pilot": "a40c526b60",
+    "crew_role_command_pilot": "52a403a746",
+    "crew_role_commander": "79056c7ae5",
+    "crew_role_docking_module_pilot": "d270c91e24",
+    "crew_role_engineer": "05fc94b014",
+    "crew_role_flight_engineer": "0d5a6cb6d6",
+    "crew_role_joint_operations_commander": "e8879eebfe",
+    "crew_role_lunar_module_pilot": "5c13d33541",
+    "crew_role_medical_officer": "d8cb92ea6c",
+    "crew_role_mission_specialist": "a9fe059576",
+    "crew_role_operator": "d0e687b079",
+    "crew_role_payload_specialist": "9ec58ba299",
+    "crew_role_physician": "c604889e28",
+    "crew_role_pilot": "3c769675cd",
+    "crew_role_research_engineer": "7da98ddcb2",
+    "crew_role_science_pilot": "33eef6ab6b",
+    "crew_role_station_commander": "216e87765c",
+    "crew_role_station_flight_engineer": "f02b89481f",
     "culture_badge_fiction": "1de800f965",
     "culture_badge_message": "cfc6df9231",
     "culture_badge_visitor": "f8e2a92b87",
@@ -7663,6 +7682,7 @@
     "mp_insignia_aria": "ee1b4afada",
     "mp_label_agency": "d69d451b3e",
     "mp_label_arrival": "4fc5852c1e",
+    "mp_label_crew": "27479e42fd",
     "mp_label_delta_v": "f27adc0744",
     "mp_label_departure": "cee75adf98",
     "mp_label_payload": "fe3d6266a0",
@@ -9021,7 +9041,7 @@
     "description": "0bfc177e4a",
     "first": "d72c26dd91",
     "name": "da77ed29eb",
-    "payload": "e837ed1362",
+    "payload": "2675cf692e",
     "type": "1dd0149285",
     "vehicle": "966d27bac4"
   },
@@ -9040,7 +9060,7 @@
     "events.2.type": "383fd7bf84",
     "first": "7f2ed1d730",
     "name": "a2639cdd1b",
-    "payload": "c006e8164a",
+    "payload": "1d3e4048d2",
     "type": "e27e7ac488",
     "vehicle": "53743c6775"
   },
@@ -9141,7 +9161,7 @@
     "events.6.type": "586d612861",
     "first": "b092ff16fa",
     "name": "6b8854b056",
-    "payload": "049c8cad76",
+    "payload": "d8dd1298ec",
     "type": "6426f5a1f7",
     "vehicle": "83f037e35e",
     "vehicle_stage": "8a883c79ed"
@@ -9164,7 +9184,7 @@
     "events.3.type": "586d612861",
     "first": "a2bfcfbd80",
     "name": "fc3179964a",
-    "payload": "965002db21",
+    "payload": "64a13937b4",
     "type": "e27e7ac488",
     "vehicle": "07dd4fe6fa"
   },
@@ -9183,7 +9203,7 @@
     "events.2.type": "586d612861",
     "first": "75ffe901ac",
     "name": "8ef2a1bd16",
-    "payload": "52406c1311",
+    "payload": "694f80c9b0",
     "type": "1868ef232d",
     "vehicle": "bbabf462c6"
   },
@@ -9205,7 +9225,7 @@
     "events.3.type": "586d612861",
     "first": "190c0301b7",
     "name": "cac9452d18",
-    "payload": "e7b34e63c6",
+    "payload": "5cf40995a4",
     "type": "e27e7ac488",
     "vehicle": "7717183273"
   },
@@ -9224,7 +9244,7 @@
     "events.2.type": "586d612861",
     "first": "3f5c628a40",
     "name": "7172958cfc",
-    "payload": "8e15974fc1",
+    "payload": "e3e2d67c12",
     "type": "e27e7ac488",
     "vehicle": "8cc4475275"
   },
@@ -9243,7 +9263,7 @@
     "events.2.type": "586d612861",
     "first": "2545612bb1",
     "name": "ae6987063a",
-    "payload": "bc7f8fb0dd",
+    "payload": "00a8ac6a93",
     "type": "e27e7ac488",
     "vehicle": "28dd45332a"
   },
@@ -9262,7 +9282,7 @@
     "events.2.type": "586d612861",
     "first": "9b51223bf7",
     "name": "a342db15e9",
-    "payload": "4cbd41f520",
+    "payload": "3b1bba07c5",
     "type": "e27e7ac488",
     "vehicle": "8a02e829c9"
   },
@@ -9284,7 +9304,7 @@
     "events.3.type": "586d612861",
     "first": "67668180ed",
     "name": "b326aa4590",
-    "payload": "ec2ab4bcfa",
+    "payload": "48019f38b8",
     "type": "e27e7ac488",
     "vehicle": "2202e30a95"
   },
@@ -9303,7 +9323,7 @@
     "events.2.type": "586d612861",
     "first": "8885c1a48c",
     "name": "28727c93fa",
-    "payload": "e5de9bb8ee",
+    "payload": "20925e03d9",
     "type": "e27e7ac488",
     "vehicle": "5a7e2936a0"
   },
@@ -9325,7 +9345,7 @@
     "events.3.type": "586d612861",
     "first": "4d29b35a4d",
     "name": "518a5e8570",
-    "payload": "3b457ef04a",
+    "payload": "9c1f412aba",
     "type": "e27e7ac488",
     "vehicle": "47ac05e5c3"
   },
@@ -9399,7 +9419,7 @@
     "events.3.type": "586d612861",
     "first": "133eb4204b",
     "name": "57a2fa36b2",
-    "payload": "e472cd8226",
+    "payload": "c97a52322f",
     "type": "72b789e067",
     "vehicle": "745e93724c"
   },
@@ -9421,7 +9441,7 @@
     "events.3.type": "59bd0a3ff4",
     "first": "6dd1c1938e",
     "name": "bdc8d4471b",
-    "payload": "ed92e1a94a",
+    "payload": "078fd489ec",
     "type": "1868ef232d",
     "vehicle": "68270cc2af"
   },
@@ -9568,7 +9588,7 @@
     "events.3.type": "586d612861",
     "first": "8d29d8cfa9",
     "name": "9d829805b8",
-    "payload": "3f27793245",
+    "payload": "5b22ea2d83",
     "type": "72b789e067",
     "vehicle": "3c6b4d0730"
   },
@@ -9653,7 +9673,7 @@
     "events.6.type": "586d612861",
     "first": "dd9c704b8b",
     "name": "b0bd6f60ec",
-    "payload": "65e5e7b1cf",
+    "payload": "1500902faa",
     "type": "336b4b556d",
     "vehicle": "779361f774",
     "vehicle_stage": "d4bdeac7aa"
@@ -9669,7 +9689,7 @@
     "events.1.type": "586d612861",
     "first": "6ae420d270",
     "name": "4c967a38a2",
-    "payload": "d9224b1ade",
+    "payload": "1500902faa",
     "type": "8133bc47bb",
     "vehicle": "d4bdeac7aa"
   },
@@ -9688,7 +9708,7 @@
     "events.2.type": "586d612861",
     "first": "1283faee21",
     "name": "58fb8c3c1e",
-    "payload": "832f06c445",
+    "payload": "be89e8ebbd",
     "type": "e27e7ac488",
     "vehicle": "699b60408f"
   },
@@ -9738,7 +9758,7 @@
     "events.3.type": "586d612861",
     "first": "ad6de7ad12",
     "name": "5cf390ba75",
-    "payload": "e30893dd45",
+    "payload": "d44577c2bd",
     "type": "3484980cd2",
     "vehicle": "2cdcb24464"
   },
@@ -9760,7 +9780,7 @@
     "events.3.type": "586d612861",
     "first": "f211a46aa3",
     "name": "27dee4bd01",
-    "payload": "a7bce236c8",
+    "payload": "eab66889ae",
     "type": "3484980cd2",
     "vehicle": "8bf68d6bd0"
   },
@@ -9782,7 +9802,7 @@
     "events.3.type": "586d612861",
     "first": "ef09f924da",
     "name": "b2074332e2",
-    "payload": "dc1c2798e7",
+    "payload": "2a013d39ad",
     "type": "3484980cd2",
     "vehicle": "9f5ed5ce0a"
   },
@@ -9801,7 +9821,7 @@
     "events.2.type": "383fd7bf84",
     "first": "4be03d9820",
     "name": "1e969ecb12",
-    "payload": "8324ddfe64",
+    "payload": "1f6fa805be",
     "type": "5c7cb2b971",
     "vehicle": "445aab85db"
   },
@@ -9820,7 +9840,7 @@
     "events.2.type": "383fd7bf84",
     "first": "31c65fc92d",
     "name": "d099d5b718",
-    "payload": "5b03c46fc8",
+    "payload": "e26bf52284",
     "type": "d9a028b408",
     "vehicle": "445aab85db"
   },
@@ -9845,7 +9865,7 @@
     "events.4.type": "586d612861",
     "first": "4b96e71dfc",
     "name": "24ab741afc",
-    "payload": "58b8691110",
+    "payload": "8b62d8cbec",
     "type": "bbea85b361",
     "vehicle": "35f7f8d046"
   },
@@ -9873,7 +9893,7 @@
     "events.5.type": "586d612861",
     "first": "ddd1b62812",
     "name": "966f747f2e",
-    "payload": "1326450fdc",
+    "payload": "8145e09543",
     "type": "336b4b556d",
     "vehicle": "6c6c5f9026",
     "vehicle_stage": "7667e4dc82"
@@ -9907,7 +9927,7 @@
     "events.7.type": "586d612861",
     "first": "2eddaf5548",
     "name": "9baafe4b30",
-    "payload": "9d8e51563d",
+    "payload": "8145e09543",
     "type": "336b4b556d",
     "vehicle": "bd2c5a9af5",
     "vehicle_stage": "7667e4dc82"
@@ -9932,7 +9952,7 @@
     "events.4.type": "586d612861",
     "first": "4fca17a074",
     "name": "ef9d251d89",
-    "payload": "58fc0cdf1e",
+    "payload": "ef8405454d",
     "type": "336b4b556d",
     "vehicle": "a9209a0220",
     "vehicle_stage": "2e9e088854"
@@ -10022,7 +10042,7 @@
     "events.1.type": "586d612861",
     "first": "cea6aa8903",
     "name": "d846165316",
-    "payload": "f26a354478",
+    "payload": "c4689af1e0",
     "type": "61fa040b08",
     "vehicle": "43de68b89d"
   },
@@ -10040,7 +10060,7 @@
     "events.2.type": "383fd7bf84",
     "first": "086e65c529",
     "name": "af0509f8a5",
-    "payload": "e6d569c144",
+    "payload": "e809fa4790",
     "type": "ea60194ef3",
     "vehicle": "43de68b89d"
   },
@@ -10055,7 +10075,7 @@
     "events.1.type": "383fd7bf84",
     "first": "be813a4d02",
     "name": "828b014d3e",
-    "payload": "452be35e32",
+    "payload": "5a88438f78",
     "type": "ddf134ba2f",
     "vehicle": "ce76b52181"
   },
@@ -10076,7 +10096,7 @@
     "events.3.type": "586d612861",
     "first": "f36f5b1788",
     "name": "e33124ca50",
-    "payload": "7752a8d036",
+    "payload": "c1cc5c97aa",
     "type": "336b4b556d",
     "vehicle": "62acc81646",
     "vehicle_stage": "21a1b7c238"
@@ -10096,7 +10116,7 @@
     "events.2.type": "59bd0a3ff4",
     "first": "f596aafec0",
     "name": "4526e6b869",
-    "payload": "3c8b47aaa0",
+    "payload": "e498accb9b",
     "type": "e27e7ac488",
     "vehicle": "69a4d39366"
   },
@@ -10165,7 +10185,7 @@
     "events.3.type": "586d612861",
     "first": "863d553107",
     "name": "4abc667031",
-    "payload": "9f8248e016",
+    "payload": "e2b2f98b82",
     "type": "e27e7ac488",
     "vehicle": "92fe0679ae"
   },
@@ -10184,7 +10204,7 @@
     "events.2.type": "586d612861",
     "first": "9ad44890d8",
     "name": "3d72082c5b",
-    "payload": "740a1eb2ee",
+    "payload": "5c3a6991a0",
     "type": "e27e7ac488",
     "vehicle": "92fe0679ae"
   },
@@ -10203,7 +10223,7 @@
     "events.2.type": "586d612861",
     "first": "ecef12e1e4",
     "name": "2934c7e034",
-    "payload": "8c91a577c4",
+    "payload": "643815c086",
     "type": "e27e7ac488",
     "vehicle": "92fe0679ae"
   },
@@ -10222,7 +10242,7 @@
     "events.2.type": "586d612861",
     "first": "d4c890d816",
     "name": "4b65720f77",
-    "payload": "47555c3711",
+    "payload": "4ffc5a11b0",
     "type": "e27e7ac488",
     "vehicle": "92fe0679ae"
   },
@@ -10241,7 +10261,7 @@
     "events.2.type": "586d612861",
     "first": "2521137a85",
     "name": "722b512eae",
-    "payload": "6593fe4a42",
+    "payload": "0a052b42c3",
     "type": "e27e7ac488",
     "vehicle": "92fe0679ae"
   },
@@ -11691,7 +11711,7 @@
     "events.5.type": "59bd0a3ff4",
     "first": "b66686020d",
     "name": "e6b7de9331",
-    "payload": "56a23907fa",
+    "payload": "942c74190f",
     "type": "9379a0f3b5",
     "vehicle": "37ae545f60",
     "vehicle_stage": "45a3679c69"

@@ -12,7 +12,11 @@
   "transit_days": 0,
   "round_trip": true,
   "vehicle": "Titan II GLV (GT-6A)",
-  "payload": "Gemini 6A; Wally Schirra & Tom Stafford",
+  "crew": [
+    { "name": "Wally Schirra", "surname": "Schirra", "role": "command-pilot" },
+    { "name": "Tom Stafford", "surname": "Stafford", "role": "pilot" }
+  ],
+  "payload": "Gemini 6A",
   "delta_v": "~7.8 km/s (LEO)",
   "data_quality": "good",
   "credit": "© NASA — Gemini mission reports. Public domain.",

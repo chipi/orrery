@@ -12,7 +12,12 @@
   "transit_days": 28,
   "round_trip": true,
   "vehicle": "Saturn IB (SA-206)",
-  "payload": "19979 kg launch mass; CSM-116 + 3-person crew",
+  "crew": [
+    { "name": "Pete Conrad", "surname": "Conrad", "role": "commander" },
+    { "name": "Joseph Kerwin", "surname": "Kerwin", "role": "science-pilot" },
+    { "name": "Paul Weitz", "surname": "Weitz", "role": "pilot" }
+  ],
+  "payload": "19979 kg launch mass; CSM-116",
   "delta_v": "~9.4 km/s (LEO)",
   "data_quality": "good",
   "credit": "© NASA mission report. Public domain / archive.",

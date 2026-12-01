@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Vladimir Dzjanibekov", "surname": "Dzjanibekov" },
+    { "name": "Viktor Savinych", "surname": "Savinych" }
+  ],
   "name": "Soyuz T-13",
   "vehicle": "Soyuz-U2 + ruimteschip Soyuz T-13",
-  "payload": "Vladimir Dzjanibekov (commandant) en Viktor Savinych (boordwerktuigkundige)",
+  "payload": "Soyuz T",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "BEMANDE RUIMTESTATIONMISSIE · GEVLOGEN",
   "first": "De eerste koppeling aan een dood ruimtestation, en de bemanning die Salyut 7 weer tot leven bracht",

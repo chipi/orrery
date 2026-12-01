@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "聂海胜", "surname": "聂" },
+    { "name": "刘伯明", "surname": "刘" },
+    { "name": "汤洪波", "surname": "汤" }
+  ],
   "name": "神舟十二号",
   "vehicle": "Long March 2F + 神舟十二号飞船",
-  "payload": "三名航天员：聂海胜（指令长）、刘伯明、汤洪波",
+  "payload": "神舟",
   "delta_v": "~9.4 km/s（近地轨道）",
   "type": "载人空间站飞行 · 已飞行",
   "first": "首个进入中国空间站天宫、经由天和核心舱的乘组",

@@ -12,7 +12,10 @@
   "transit_days": 1,
   "round_trip": true,
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OK No.4; Vladimir Komarov",
+  "crew": [
+    { "name": "Vladimir Komarov", "surname": "Komarov", "role": "pilot" }
+  ],
+  "payload": "Soyuz 7K-OK No.4",
   "delta_v": "~7.8 km/s (LEO)",
   "data_quality": "good",
   "credit": "© Soviet space program — mission reports. Public domain / CC.",

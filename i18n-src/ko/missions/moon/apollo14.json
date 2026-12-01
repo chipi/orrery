@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "앨런 셰퍼드", "surname": "셰퍼드" },
+    { "name": "스튜어트 루사", "surname": "루사" },
+    { "name": "에드거 미첼", "surname": "미첼" }
+  ],
   "name": "Apollo 14",
   "vehicle": "Saturn V (AS-509)",
   "payload": "발사 질량 46305 kg (CSM Kitty Hawk (CSM-110) + LM Antares (LM-8))",

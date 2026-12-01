@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "녜하이성", "surname": "녜" },
+    { "name": "류보밍", "surname": "류" },
+    { "name": "탕훙보", "surname": "탕" }
+  ],
   "name": "Shenzhou 12",
   "vehicle": "Long March 2F + Shenzhou 12 우주선",
-  "payload": "우주비행사 세 명: 녜하이성(사령관), 류보밍, 탕훙보",
+  "payload": "Shenzhou",
   "delta_v": "~9.4 km/s (저궤도)",
   "type": "유인 우주정거장 임무 · 비행 완료",
   "first": "핵심 모듈 Tianhe를 통해 중국 Tiangong 우주정거장에 처음 들어간 승무원",

@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "ウラジーミル・コマロフ", "surname": "コマロフ" }
+  ],
   "name": "Soyuz 1",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OK No.4；ウラジーミル・コマロフ",
+  "payload": "Soyuz 7K-OK No.4",
   "delta_v": "~7.8 km/s（低軌道）",
   "type": "有人地球周回 · 喪失",
   "first": "初の有人Soyuz飛行 — パラシュート故障によりウラジーミル・コマロフが死亡(飛行中の初の宇宙飛行死亡事故)",

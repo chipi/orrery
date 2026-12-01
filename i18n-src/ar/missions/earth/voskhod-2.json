@@ -1,4 +1,8 @@
 {
+  "crew": [
+    { "name": "بافيل بلياييف", "surname": "بلياييف" },
+    { "name": "ألكسي ليونوف", "surname": "ليونوف" }
+  ],
   "name": "Voskhod 2",
   "vehicle": "Voskhod (11A57)",
   "payload": "كتلة الإطلاق 5682 كغ؛ كبسولة Voskhod + حجرة معادلة قابلة للنفخ Volga",

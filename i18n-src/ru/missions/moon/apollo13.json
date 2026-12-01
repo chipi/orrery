@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Джим Ловелл", "surname": "Ловелл" },
+    { "name": "Джек Суайгерт", "surname": "Суайгерт" },
+    { "name": "Фред Хейз", "surname": "Хейз" }
+  ],
   "name": "Apollo 13",
   "vehicle": "Saturn V (AS-508)",
   "payload": "Стартовая масса 44069 кг (CSM Odyssey + LM Aquarius)",

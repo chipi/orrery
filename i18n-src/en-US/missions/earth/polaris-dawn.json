@@ -1,7 +1,7 @@
 {
   "name": "Polaris Dawn",
   "vehicle": "Falcon 9 Block 5 (B1083.4) + Crew Dragon C207 (Resilience)",
-  "payload": "~12500 kg LEO; 4 crew, first commercial EVA suits",
+  "payload": "~12500 kg LEO; Crew Dragon Resilience, first commercial EVA suits",
   "delta_v": "~10.5 km/s (1408 km initial apogee, then 730 km circular)",
   "type": "CREWED FREE-FLYER · FLOWN",
   "first": "First commercial spacewalk; highest Earth orbit by humans since Apollo 17 (1408 km)",

@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "弗拉迪米尔·扎尼别科夫", "surname": "扎尼别科夫" },
+    { "name": "维克托·萨维内赫", "surname": "萨维内赫" }
+  ],
   "name": "Soyuz T-13",
   "vehicle": "Soyuz-U2 + Soyuz T-13 飞船",
-  "payload": "弗拉迪米尔·扎尼别科夫（指令长）和维克托·萨维内赫（飞行工程师）",
+  "payload": "Soyuz T",
   "delta_v": "~7.8 km/s（近地轨道）",
   "type": "载人空间站飞行 · 已飞行",
   "first": "首次与一座已经“死去”的空间站对接，也是让 Salyut 7 起死回生的乘组",

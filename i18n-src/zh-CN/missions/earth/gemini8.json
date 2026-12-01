@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "尼尔·阿姆斯特朗", "surname": "阿姆斯特朗" },
+    { "name": "大卫·斯科特", "surname": "斯科特" }
+  ],
   "name": "Gemini 8 / GT-8",
   "vehicle": "Titan II GLV (GT-8)",
-  "payload": "Gemini 8；尼尔·阿姆斯特朗和大卫·斯科特",
+  "payload": "Gemini 8",
   "delta_v": "~7.8 km/s（近地轨道）",
   "type": "载人地球轨道 · 已飞行",
   "first": "首次航天器对接；紧急返回",

@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "거스 그리섬", "surname": "그리섬" }
+  ],
   "name": "Liberty Bell 7 / MR-4",
   "vehicle": "Mercury-Redstone 4 (MR-4)",
-  "payload": "Mercury 캡슐 #11 (1832 kg); 거스 그리섬",
+  "payload": "Mercury 캡슐 #11 (1832 kg)",
   "delta_v": "~2.3 km/s (준궤도)",
   "type": "유인 아보궤도 비행 · 비행 완료",
   "first": "미국의 두 번째 준궤도 비행; 해치 오작동으로 캡슐 유실(1999년 인양)",

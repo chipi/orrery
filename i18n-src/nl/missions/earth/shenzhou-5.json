@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Yang Liwei", "surname": "Yang" }
+  ],
   "name": "Shenzhou 5",
   "vehicle": "Long March 2F",
-  "payload": "Één astronaut (Yang Liwei)",
+  "payload": "Shenzhou",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "BEMANDE ORBITALE VLUCHT · GEVLOGEN",
   "first": "Chinas eerste bemande ruimtevlucht, gevlogen door Yang Liwei",

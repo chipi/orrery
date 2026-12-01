@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "블라디미르 자니베코프", "surname": "자니베코프" },
+    { "name": "빅토르 사비니흐", "surname": "사비니흐" }
+  ],
   "name": "Soyuz T-13",
   "vehicle": "Soyuz-U2 + Soyuz T-13 우주선",
-  "payload": "블라디미르 자니베코프(사령관), 빅토르 사비니흐(비행 기술자)",
+  "payload": "Soyuz T",
   "delta_v": "~7.8 km/s (저궤도)",
   "type": "유인 우주정거장 임무 · 비행 완료",
   "first": "죽은 우주정거장과의 첫 도킹, 그리고 Salyut 7을 되살린 승무원",

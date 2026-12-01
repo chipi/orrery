@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Valentina Tereshkova", "surname": "Tereshkova" }
+  ],
   "name": "Vostok 6",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "4713 kg de masa de lanzamiento; un solo cosmonauta",
+  "payload": "4713 kg de masa de lanzamiento",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "NAVE TRIPULADA EN ÓRBITA TERRESTRE · REALIZADA",
   "first": "Primera mujer en el espacio — Valentina Tereshkova, 48 órbitas",

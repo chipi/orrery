@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Даглас Хёрли", "surname": "Хёрли" },
+    { "name": "Роберт Бенкен", "surname": "Бенкен" }
+  ],
   "name": "Crew Dragon Demo-2",
   "vehicle": "Falcon 9 Block 5 (B1058.1) + Crew Dragon C206 (Endeavour)",
-  "payload": "Crew Dragon Endeavour с 2 астронавтами NASA: Дуглас Херли (командир корабля) и Роберт Бенкен (командир совместных операций)",
+  "payload": "Crew Dragon Endeavour",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "ИСПЫТАТЕЛЬНЫЙ ПОЛЁТ COMMERCIAL CREW · ВЫПОЛНЕН",
   "first": "Первый пилотируемый полёт Crew Dragon и первый пилотируемый запуск на орбиту из США с 2011 года",

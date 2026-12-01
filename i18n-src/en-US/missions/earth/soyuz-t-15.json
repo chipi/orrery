@@ -1,7 +1,7 @@
 {
   "name": "Soyuz T-15",
   "vehicle": "Soyuz-U2 + Soyuz T-15 spacecraft",
-  "payload": "Leonid Kizim (commander) and Vladimir Solovyov (flight engineer)",
+  "payload": "Soyuz T",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "CREWED SPACE STATION MISSION · FLOWN",
   "first": "The first crew to Mir, and the first ship to dock with two space stations in one flight",

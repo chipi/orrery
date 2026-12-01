@@ -1,7 +1,7 @@
 {
   "name": "STS-51-L",
   "vehicle": "Space Shuttle Challenger (OV-099)",
-  "payload": "TDRS-B and Spartan-Halley; crew of seven",
+  "payload": "TDRS-B and Spartan-Halley",
   "delta_v": "0 km/s (orbit not reached; vehicle lost 73 s after liftoff)",
   "type": "CREWED SHUTTLE FLIGHT · LOST ON ASCENT",
   "first": "Challenger and its crew of seven were lost 73 seconds after liftoff",

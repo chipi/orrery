@@ -1,7 +1,7 @@
 {
   "name": "Gemini 6A / GT-6A",
   "vehicle": "Titan II GLV (GT-6A)",
-  "payload": "Gemini 6A; Wally Schirra & Tom Stafford",
+  "payload": "Gemini 6A",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "First crewed space rendezvous",

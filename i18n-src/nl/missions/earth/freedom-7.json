@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Alan Shepard", "surname": "Shepard" }
+  ],
   "name": "Freedom 7 / MR-3",
   "vehicle": "Mercury-Redstone 3 (MR-3)",
-  "payload": "Mercury-capsule nr. 7 'Freedom 7' (1832 kg); Alan Shepard",
+  "payload": "Mercury-capsule nr. 7 'Freedom 7' (1832 kg)",
   "delta_v": "~2,3 km/s (suborbitaal)",
   "dispatch": "Freedom 7 is waar de Amerikaanse bemande ruimtevaart begint. Drie weken nadat Gagarin al in een baan om de Aarde was geweest, was de vlucht van Alan Shepard korter, lager en langzamer — vijftien minuten, recht omhoog en recht terug naar beneden, zonder ooit een baan te bereiken — en toch vierde het land feest, want voor het eerst had een Amerikaan de planeet verlaten. Wat haar onderscheidde van Gagarins vlucht was de man: Shepard bepaalde in de ruimte met de hand de oriëntatie van zijn capsule, terwijl Gagarin in een volledig geautomatiseerde capsule had gezeten, en voor een programma dat rond testpiloten was gebouwd, maakte dat verschil alles uit. Twintig dagen later gaf het succes Kennedy de moed om voor het Congres te staan en de natie in te zetten op de Maan. Een kleine vlucht die iets heel groots in gang zette.",
   "type": "BEMAND SUBORBITAAL · GEVLOGEN",

@@ -12,6 +12,11 @@
   "transit_days": 4,
   "round_trip": true,
   "vehicle": "Saturn V (AS-510)",
+  "crew": [
+    { "name": "David Scott", "surname": "Scott", "role": "commander" },
+    { "name": "Alfred Worden", "surname": "Worden", "role": "command-module-pilot" },
+    { "name": "James Irwin", "surname": "Irwin", "role": "lunar-module-pilot" }
+  ],
   "payload": "48599 kg launched (CSM Endeavour (CSM-112) + LM Falcon (LM-10))",
   "delta_v": "~6 km/s (round trip)",
   "data_quality": "good",

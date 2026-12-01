@@ -247,6 +247,38 @@ export interface FleetRef {
   role: 'launcher' | 'spacecraft' | 'payload' | 'launch-site';
 }
 
+/** A crew seat's title, one key per wording (operator 2026-12-01: people are crew, never payload);
+ *  each is translated once in messages (crew_role_*). */
+export const CREW_ROLES = [
+  'commander',
+  'pilot',
+  'command-pilot',
+  'command-module-pilot',
+  'lunar-module-pilot',
+  'docking-module-pilot',
+  'science-pilot',
+  'flight-engineer',
+  'research-engineer',
+  'physician',
+  'mission-specialist',
+  'payload-specialist',
+  'medical-officer',
+  'operator',
+  'engineer',
+  'joint-operations-commander',
+  'station-commander',
+  'station-flight-engineer',
+] as const;
+export type CrewRole = (typeof CREW_ROLES)[number];
+
+/** One person aboard: the full name, the surname alone (share cards), the seat. The overlay
+ *  localizes name and surname by position; the role and the order are the record's. */
+export interface CrewMember {
+  name: string;
+  surname: string;
+  role: CrewRole;
+}
+
 export interface Mission extends MissionIndex {
   agency_full: string;
   departure_date: string;
@@ -256,7 +288,10 @@ export interface Mission extends MissionIndex {
   round_trip?: boolean;
   transit_days: number;
   vehicle: string;
-  payload: string;
+  /** The hardware carried; absent when there is none (the crew is `crew`, not payload). */
+  payload?: string;
+  /** Who flew it (or was assigned, for Apollo 1 and an announced future crew). */
+  crew?: CrewMember[];
   delta_v: string;
   data_quality: DataQuality;
   credit: string;

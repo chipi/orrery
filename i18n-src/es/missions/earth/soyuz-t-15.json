@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Leonid Kizim", "surname": "Kizim" },
+    { "name": "Vladímir Soloviov", "surname": "Soloviov" }
+  ],
   "name": "Soyuz T-15",
   "vehicle": "Soyuz-U2 + nave Soyuz T-15",
-  "payload": "Leonid Kizim (comandante) y Vladímir Soloviov (ingeniero de vuelo)",
+  "payload": "Soyuz T",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "MISIÓN TRIPULADA A UNA ESTACIÓN ESPACIAL · REALIZADA",
   "first": "La primera tripulación en llegar a Mir y la primera nave que se acopló a dos estaciones espaciales en un mismo vuelo",

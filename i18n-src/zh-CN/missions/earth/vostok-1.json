@@ -1,4 +1,7 @@
 {
+  "crew": [
+    { "name": "尤里·加加林", "surname": "加加林" }
+  ],
   "name": "Vostok 1",
   "vehicle": "Vostok-K (8K72K)",
   "payload": "发射质量 4725 kg；球形返回舱 + 服务舱",

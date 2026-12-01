@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Walentina Tereschkowa", "surname": "Tereschkowa" }
+  ],
   "name": "Vostok 6",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "4713 kg Startmasse; einzelner Kosmonaut",
+  "payload": "4713 kg Startmasse",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "BEMANNTE ERDUMMLAUFBAHN · GEFLOGEN",
   "first": "Erste Frau im Weltall — Walentina Tereschkowa, 48 Umläufe",

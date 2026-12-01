@@ -1,7 +1,7 @@
 {
   "name": "Shenzhou 12",
   "vehicle": "Long March 2F + Shenzhou 12 spacecraft",
-  "payload": "Three astronauts: Nie Haisheng (commander), Liu Boming and Tang Hongbo",
+  "payload": "Shenzhou",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "CREWED SPACE STATION MISSION · FLOWN",
   "first": "The first crew to enter China's Tiangong space station, through its Tianhe core module",

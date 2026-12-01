@@ -1,7 +1,7 @@
 {
   "name": "STS-71",
   "vehicle": "Space Shuttle Atlantis (OV-104)",
-  "payload": "Robert Gibson (commander), Charles Precourt (pilot), Ellen Baker, Bonnie Dunbar and Gregory Harbaugh; up to Mir: cosmonauts Anatoly Solovyev and Nikolai Budarin (Mir-19); back from Mir: Norman Thagard, Vladimir Dezhurov and Gennady Strekalov (Mir-18)",
+  "payload": "Atlantis, with a Spacelab module and the Orbiter Docking System (ODS)",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "CREWED SPACE STATION MISSION · FLOWN",
   "first": "The first docking of a Space Shuttle with the Mir space station, and the first change of a station crew by Shuttle",

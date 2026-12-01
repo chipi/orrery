@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "列奥尼德·奇兹米", "surname": "奇兹米" },
+    { "name": "弗拉基米尔·索洛维约夫", "surname": "索洛维约夫" }
+  ],
   "name": "Soyuz T-15",
   "vehicle": "Soyuz-U2 + Soyuz T-15 飞船",
-  "payload": "列昂尼德·基济姆（指令长）和弗拉基米尔·索洛维约夫（飞行工程师）",
+  "payload": "Soyuz T",
   "delta_v": "~7.8 km/s（近地轨道）",
   "type": "载人空间站飞行 · 已飞行",
   "first": "首批前往 Mir 的乘组，也是首艘在一次飞行中与两座空间站对接的飞船",

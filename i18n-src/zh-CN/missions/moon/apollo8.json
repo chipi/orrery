@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "弗兰克·博尔曼", "surname": "博尔曼" },
+    { "name": "吉姆·洛弗尔", "surname": "洛弗尔" },
+    { "name": "比尔·安德斯", "surname": "安德斯" }
+  ],
   "name": "Apollo 8",
   "vehicle": "Saturn V (AS-503)",
   "payload": "发射质量 28833 kg（Apollo 8 CSM (CSM-103)，无 LM）",

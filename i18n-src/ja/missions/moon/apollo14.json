@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "アラン・シェパード", "surname": "シェパード" },
+    { "name": "スチュアート・ルーサ", "surname": "ルーサ" },
+    { "name": "エドガー・ミッチェル", "surname": "ミッチェル" }
+  ],
   "name": "Apollo 14",
   "vehicle": "Saturn V (AS-509)",
   "payload": "打上げ質量 46305 kg（CSM Kitty Hawk (CSM-110) + LM Antares (LM-8)）",

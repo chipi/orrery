@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Leonid Kizim", "surname": "Kizim" },
+    { "name": "Vladimir Solovëv", "surname": "Solovëv" }
+  ],
   "name": "Soyuz T-15",
   "vehicle": "Soyuz-U2 + veicolo Soyuz T-15",
-  "payload": "Leonid Kizim (comandante) e Vladimir Solov'ëv (ingegnere di volo)",
+  "payload": "Soyuz T",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "MISSIONE CON EQUIPAGGIO VERSO UNA STAZIONE SPAZIALE · COMPLETATA",
   "first": "Il primo equipaggio su Mir e la prima nave ad agganciarsi a due stazioni spaziali in un solo volo",

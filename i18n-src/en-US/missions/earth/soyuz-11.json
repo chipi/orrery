@@ -1,7 +1,7 @@
 {
   "name": "Soyuz 11",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OKS; Dobrovolsky, Volkov, Patsayev",
+  "payload": "Soyuz 7K-OKS",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "CREWED STATION · LOST",
   "first": "First crew to a space station (Salyut 1); all 3 died of decompression on reentry",

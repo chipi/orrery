@@ -12,6 +12,11 @@
   "transit_days": 4,
   "round_trip": true,
   "vehicle": "Saturn V (AS-512)",
+  "crew": [
+    { "name": "Gene Cernan", "surname": "Cernan", "role": "commander" },
+    { "name": "Ron Evans", "surname": "Evans", "role": "command-module-pilot" },
+    { "name": "Harrison Schmitt", "surname": "Schmitt", "role": "lunar-module-pilot" }
+  ],
   "payload": "48609 kg launched (CSM America + LM Challenger)",
   "delta_v": "~6 km/s (round trip)",
   "data_quality": "good",

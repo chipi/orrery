@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "غوس غريسوم", "surname": "غريسوم" },
+    { "name": "جون يونغ", "surname": "يونغ" }
+  ],
   "name": "Gemini 3 / GT-3",
   "vehicle": "Titan II GLV (GT-3)",
-  "payload": "Gemini 3 «Molly Brown»؛ غوس غريسوم وجون يونغ",
+  "payload": "Gemini 3 «Molly Brown»",
   "delta_v": "~7.8 كم/ث (LEO)",
   "type": "مدار أرضي مأهول · أُطلقت",
   "first": "أول رحلة Gemini مأهولة؛ أول مناورة مدارية بواسطة طاقم",

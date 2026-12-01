@@ -1,7 +1,7 @@
 {
   "name": "Artemis II",
   "vehicle": "SLS Block 1 + Orion (crewed)",
-  "payload": "Orion + 4-person crew (Wiseman / Glover / Koch / Hansen)",
+  "payload": "Orion",
   "delta_v": "~3.1 km/s (from Earth orbit, free return)",
   "type": "CREWED FLYBY · FLOWN",
   "first": "First crewed flight beyond low-Earth orbit since Apollo 17 (1972) — and the mission that inspired this project",

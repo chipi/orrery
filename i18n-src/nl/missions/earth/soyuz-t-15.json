@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Leonid Kizim", "surname": "Kizim" },
+    { "name": "Vladimir Solovjov", "surname": "Solovjov" }
+  ],
   "name": "Soyuz T-15",
   "vehicle": "Soyuz-U2 + ruimteschip Soyuz T-15",
-  "payload": "Leonid Kizim (commandant) en Vladimir Solovjov (boordwerktuigkundige)",
+  "payload": "Soyuz T",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "BEMANDE RUIMTESTATIONMISSIE · GEVLOGEN",
   "first": "De eerste bemanning naar Mir en het eerste ruimteschip dat in één vlucht aan twee ruimtestations koppelde",

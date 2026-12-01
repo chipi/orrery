@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "John Glenn", "surname": "Glenn" }
+  ],
   "name": "Friendship 7 / MA-6",
   "vehicle": "Atlas LV-3B (MA-6)",
-  "payload": "Cápsula Mercury n.º 13 (1955 kg); John Glenn",
+  "payload": "Cápsula Mercury n.º 13 (1955 kg)",
   "delta_v": "~9,4 km/s (LEO)",
   "dispatch": "Friendship 7 es el vuelo con el que Estados Unidos por fin recuperó el aliento. John Glenn fue el primer estadounidense en orbitar la Tierra —tres vueltas al planeta, diez meses después de Gagarin— y para un país que llevaba cuatro años viendo cómo los soviéticos iban primero, bastó para convertirlo de la noche a la mañana en el hombre más famoso de la nación. El drama llegó casi al final: un sensor defectuoso sugirió que su escudo térmico podría estar suelto, y los controladores le hicieron mantener sujeto el paquete de retrocohetes ya gastado durante la entrada atmosférica, como un último recurso para sostenerlo en su sitio. Aguantó. Glenn volvió a casa, y la ansiedad que pesaba sobre todo el programa se disipó con él.",
   "type": "TRIPULADO ÓRBITA TERRESTRE · REALIZADA",

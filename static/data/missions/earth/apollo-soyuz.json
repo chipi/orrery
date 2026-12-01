@@ -12,6 +12,11 @@
   "transit_days": 2,
   "round_trip": true,
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
+  "crew": [
+    { "name": "Tom Stafford", "surname": "Stafford", "role": "commander" },
+    { "name": "Vance Brand", "surname": "Brand", "role": "command-module-pilot" },
+    { "name": "Deke Slayton", "surname": "Slayton", "role": "docking-module-pilot" }
+  ],
   "payload": "Apollo CSM-111 (last Apollo CSM ever) + Soyuz 19 (modified 7K-TM); 14.4 t Apollo + 6.8 t Soyuz",
   "delta_v": "~9.4 km/s (LEO each)",
   "data_quality": "good",

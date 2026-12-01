@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Gerald Carr", "surname": "Carr" },
+    { "name": "Edward Gibson", "surname": "Gibson" },
+    { "name": "Bill Pogue", "surname": "Pogue" }
+  ],
   "name": "Skylab 4",
   "vehicle": "Saturn IB (SA-208)",
-  "payload": "20847 kg di massa al lancio; CSM-118 + equipaggio di 3 persone",
+  "payload": "20847 kg di massa al lancio; CSM-118",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "EQUIPAGGIO STAZIONE ORBITALE · COMPLETATA",
   "first": "Permanenza su Skylab più lunga — 84 giorni, osservazioni della Cometa Kohoutek, controverso riposo \"sciopero di Skylab\"",

@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "गस ग्रिसम", "surname": "ग्रिसम" },
+    { "name": "एड व्हाइट", "surname": "व्हाइट" },
+    { "name": "रॉजर शैफ़ी", "surname": "शैफ़ी" }
+  ],
   "name": "Apollo 1 (AS-204)",
   "vehicle": "Saturn IB (AS-204) — कभी प्रक्षेपित नहीं हुआ",
   "payload": "Apollo CSM-012 (Block I) — प्रक्षेपण स्थल पर जल गया",

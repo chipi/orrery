@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Nie Haisheng", "surname": "Nie" },
+    { "name": "Liu Boming", "surname": "Liu" },
+    { "name": "Tang Hongbo", "surname": "Tang" }
+  ],
   "name": "Shenzhou 12",
   "vehicle": "Long March 2F + nave Shenzhou 12",
-  "payload": "Três astronautas: Nie Haisheng (comandante), Liu Boming e Tang Hongbo",
+  "payload": "Shenzhou",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "MISSÃO TRIPULADA A UMA ESTAÇÃO ESPACIAL · REALIZADA",
   "first": "A primeira tripulação a entrar na estação espacial chinesa Tiangong, pelo seu módulo central Tianhe",

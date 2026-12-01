@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Andrijan Nikolaev", "surname": "Nikolaev" }
+  ],
   "name": "Vostok 3",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "4722 kg di massa al lancio; un solo cosmonauta",
+  "payload": "4722 kg di massa al lancio",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "VOLO ORBITALE CON EQUIPAGGIO · COMPLETATA",
   "first": "Primo rendezvous in volo doppio — volò a circa 6,5 km da Vostok 4",

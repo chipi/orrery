@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "제임스 맥디빗", "surname": "맥디빗" },
+    { "name": "데이비드 스콧", "surname": "스콧" },
+    { "name": "러스티 슈바이카르트", "surname": "슈바이카르트" }
+  ],
   "name": "Apollo 9",
   "vehicle": "Saturn V (AS-504)",
   "payload": "발사 질량 43196 kg (CSM Gumdrop (CSM-104) + LM Spider (LM-3))",

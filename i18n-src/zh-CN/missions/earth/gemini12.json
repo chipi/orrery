@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "吉姆·洛弗尔", "surname": "洛弗尔" },
+    { "name": "巴兹·奥尔德林", "surname": "奥尔德林" }
+  ],
   "name": "Gemini 12 / GT-12",
   "vehicle": "Titan II GLV (GT-12)",
-  "payload": "Gemini 12；吉姆·洛弗尔和巴兹·奥尔德林",
+  "payload": "Gemini 12",
   "delta_v": "~7.8 km/s（近地轨道）",
   "type": "载人地球轨道 · 已飞行",
   "first": "解决了EVA问题——奥尔德林的太空行走；最后一次Gemini飞行",

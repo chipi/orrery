@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "汤姆·斯塔福德", "surname": "斯塔福德" },
+    { "name": "文斯·布兰德", "surname": "布兰德" },
+    { "name": "迪克·斯雷顿", "surname": "斯雷顿" }
+  ],
   "name": "Apollo-Soyuz测试计划（ASTP）",
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
   "payload": "Apollo CSM-111（最后一艘 Apollo CSM）+ Soyuz 19（改进型 7K-TM）；Apollo 14.4 t + Soyuz 6.8 t",

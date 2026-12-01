@@ -1,4 +1,7 @@
 {
+  "crew": [
+    { "name": "Juri Gagarin", "surname": "Gagarin" }
+  ],
   "name": "Vostok 1",
   "vehicle": "Vostok-K (8K72K)",
   "payload": "4725 kg Startmasse; kugelförmige Landekapsel + Servicemodul",

@@ -12,6 +12,11 @@
   "transit_days": 4,
   "round_trip": true,
   "vehicle": "Saturn V (AS-508)",
+  "crew": [
+    { "name": "Jim Lovell", "surname": "Lovell", "role": "commander" },
+    { "name": "Jack Swigert", "surname": "Swigert", "role": "command-module-pilot" },
+    { "name": "Fred Haise", "surname": "Haise", "role": "lunar-module-pilot" }
+  ],
   "payload": "44069 kg launched (CSM Odyssey + LM Aquarius)",
   "delta_v": "~6 km/s (round trip, aborted landing)",
   "data_quality": "good",

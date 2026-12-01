@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Georgi Dobrovolski", "surname": "Dobrovolski" },
+    { "name": "Vladislav Vólkov", "surname": "Vólkov" },
+    { "name": "Víktor Patsáyev", "surname": "Patsáyev" }
+  ],
   "name": "Soyuz 11",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OKS; Dobrovolski, Vólkov, Patsáyev",
+  "payload": "Soyuz 7K-OKS",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "TRIPULACIÓN · PERDIDA",
   "first": "Primera tripulación en llegar a una estación espacial (Salyut 1); los 3 murieron por descompresión durante la entrada atmosférica",

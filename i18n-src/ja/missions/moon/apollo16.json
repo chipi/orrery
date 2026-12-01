@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "ジョン・ヤング", "surname": "ヤング" },
+    { "name": "ケン・マッティングリー", "surname": "マッティングリー" },
+    { "name": "チャールズ・デューク", "surname": "デューク" }
+  ],
   "name": "Apollo 16",
   "vehicle": "Saturn V (AS-511)",
   "payload": "打上げ質量 52759 kg（CSM Casper (CSM-113) + LM Orion (LM-11)）",

@@ -1,7 +1,16 @@
 {
+  "crew": [
+    { "name": "로버트 깁슨", "surname": "깁슨" },
+    { "name": "찰스 프리코트", "surname": "프리코트" },
+    { "name": "엘런 베이커", "surname": "베이커" },
+    { "name": "그레고리 하보", "surname": "하보" },
+    { "name": "보니 던바", "surname": "던바" },
+    { "name": "아나톨리 솔로비요프", "surname": "솔로비요프" },
+    { "name": "니콜라이 부다린", "surname": "부다린" }
+  ],
   "name": "STS-71",
   "vehicle": "Space Shuttle Atlantis (OV-104)",
-  "payload": "로버트 깁슨(사령관), 찰스 프리코트(조종사), 엘런 베이커, 보니 던바, 그레고리 하보; Mir로: 우주비행사 아나톨리 솔로비요프와 니콜라이 부다린(Mir-19); Mir에서 귀환: 노먼 대거드, 블라디미르 데주로프, 겐나디 스트레칼로프(Mir-18)",
+  "payload": "Spacelab 모듈과 궤도선 도킹 시스템(ODS)을 실은 Atlantis",
   "delta_v": "~9.4 km/s (저궤도)",
   "type": "유인 우주정거장 임무 · 비행 완료",
   "first": "Space Shuttle이 Mir 우주정거장에 처음 도킹한 비행이자, 왕복선으로 정거장 승무원을 처음 교대한 비행",

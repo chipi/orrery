@@ -12,7 +12,13 @@
   "transit_days": 5,
   "round_trip": true,
   "vehicle": "SLS Block 1 + Orion (crewed)",
-  "payload": "Orion + 4-person crew (Wiseman / Glover / Koch / Hansen)",
+  "crew": [
+    { "name": "Reid Wiseman", "surname": "Wiseman", "role": "commander" },
+    { "name": "Victor Glover", "surname": "Glover", "role": "pilot" },
+    { "name": "Christina Koch", "surname": "Koch", "role": "mission-specialist" },
+    { "name": "Jeremy Hansen", "surname": "Hansen", "role": "mission-specialist" }
+  ],
+  "payload": "Orion",
   "delta_v": "~3.1 km/s (from Earth orbit, free return)",
   "data_quality": "good",
   "credit": "© NASA — Artemis II mission, April 2026. First crewed flight beyond LEO since Apollo 17 (1972). Hybrid free-return lunar flyby — Orion swung around the Moon's far side at ~6,545 km altitude and returned to Earth without lunar orbit insertion. The mission that inspired Orrery.",

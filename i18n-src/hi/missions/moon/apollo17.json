@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "जीन सर्नन", "surname": "सर्नन" },
+    { "name": "रॉन इवांस", "surname": "इवांस" },
+    { "name": "हैरिसन श्मिट", "surname": "श्मिट" }
+  ],
   "name": "Apollo 17",
   "vehicle": "Saturn V (AS-512)",
   "payload": "48609 kg प्रक्षेपित (CSM America + LM Challenger)",

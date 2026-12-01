@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "阿列克谢·列昂诺夫", "surname": "列昂诺夫" },
+    { "name": "瓦列里·库巴索夫", "surname": "库巴索夫" }
+  ],
   "name": "Soyuz 19",
   "vehicle": "Soyuz-U（11A511U）",
-  "payload": "配备APAS-75对接装置的Soyuz 7K-TM；列昂诺夫、库巴索夫",
+  "payload": "配备APAS-75对接装置的Soyuz 7K-TM",
   "delta_v": "~7.8 km/s（近地轨道）",
   "type": "载人近地轨道飞行 · 已飞行",
   "first": "太空首次国际对接的苏联一方",

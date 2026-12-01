@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Georgij Dobrovol'skij", "surname": "Dobrovol'skij" },
+    { "name": "Vladislav Volkov", "surname": "Volkov" },
+    { "name": "Viktor Pacaev", "surname": "Pacaev" }
+  ],
   "name": "Soyuz 11",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OKS; Dobrovol'skij, Volkov, Pacaev",
+  "payload": "Soyuz 7K-OKS",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "EQUIPAGGIO STAZIONE · PERDITA",
   "first": "Primo equipaggio di una stazione spaziale (Salyut 1); tutti e 3 morti per depressurizzazione durante il rientro",

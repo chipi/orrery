@@ -1,4 +1,7 @@
 {
+  "crew": [
+    { "name": "유리 가가린", "surname": "가가린" }
+  ],
   "name": "Vostok 1",
   "vehicle": "Vostok-K (8K72K)",
   "payload": "발사 질량 4725 kg; 구형 하강 모듈 + 서비스 모듈",

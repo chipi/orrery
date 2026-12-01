@@ -1,7 +1,16 @@
 {
+  "crew": [
+    { "name": "里克·赫斯本德", "surname": "赫斯本德" },
+    { "name": "威廉·麦库尔", "surname": "麦库尔" },
+    { "name": "戴维·布朗", "surname": "布朗" },
+    { "name": "卡尔帕娜·乔拉", "surname": "乔拉" },
+    { "name": "迈克尔·安德森", "surname": "安德森" },
+    { "name": "劳雷尔·克拉克", "surname": "克拉克" },
+    { "name": "伊兰·拉蒙", "surname": "拉蒙" }
+  ],
   "name": "STS-107",
   "vehicle": "Space Shuttle Columbia (OV-102)",
-  "payload": "SPACEHAB 研究用双模块（80 多项实验）；七名机组成员",
+  "payload": "SPACEHAB 研究用双模块（80 多项实验）",
   "delta_v": "~9.4 km/s（近地轨道）",
   "type": "载人研究飞行 · 再入时损失",
   "first": "一次为期 16 天的科学飞行，以 Columbia 在再入时损失而告终",

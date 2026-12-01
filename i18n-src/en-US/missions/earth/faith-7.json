@@ -1,7 +1,7 @@
 {
   "name": "Faith 7 / MA-9",
   "vehicle": "Atlas LV-3B (MA-9)",
-  "payload": "Mercury capsule #20 (1376 kg dry); Gordon Cooper",
+  "payload": "Mercury capsule #20 (1376 kg dry)",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "Last solo American orbital flight; 22 orbits / 34 hours",

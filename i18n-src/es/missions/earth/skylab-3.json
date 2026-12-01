@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Alan Bean", "surname": "Bean" },
+    { "name": "Owen Garriott", "surname": "Garriott" },
+    { "name": "Jack Lousma", "surname": "Lousma" }
+  ],
   "name": "Skylab 3",
   "vehicle": "Saturn IB (SA-207)",
-  "payload": "20121 kg de masa de lanzamiento; CSM-117 + tripulación de 3 personas",
+  "payload": "20121 kg de masa de lanzamiento; CSM-117",
   "delta_v": "~9,4 km/s (LEO)",
   "dispatch": "Skylab 3 retomó la cuestión de la resistencia y casi duplicó la respuesta. Donde la primera tripulación había permanecido 28 días, la de Alan Bean permaneció 59 — llevando el cuerpo humano más lejos que nadie en la ingravidez de larga duración y regresando en mejor estado de lo que habían temido los pesimistas. Registraron una enorme cantidad de observaciones solares con el Apollo Telescope Mount y superaron un susto cuando unas fugas en los propulsores de su nave Apollo de transporte plantearon brevemente la posibilidad de un vuelo de rescate. Con Skylab 3, las estancias largas en el espacio empezaron a parecer no solo viables sino rutinarias — la base silenciosa de todas las misiones de meses en estaciones desde entonces.",
   "type": "TRIPULACIÓN DE ESTACIÓN · REALIZADA",

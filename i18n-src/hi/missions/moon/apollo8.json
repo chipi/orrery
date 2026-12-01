@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "फ्रैंक बोरमैन", "surname": "बोरमैन" },
+    { "name": "जिम लवेल", "surname": "लवेल" },
+    { "name": "बिल एंडर्स", "surname": "एंडर्स" }
+  ],
   "name": "Apollo 8",
   "vehicle": "Saturn V (AS-503)",
   "payload": "28833 kg प्रक्षेपित (Apollo 8 CSM (CSM-103), LM नहीं)",

@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Нил Армстронг", "surname": "Армстронг" },
+    { "name": "Мајкл Колинс", "surname": "Колинс" },
+    { "name": "Баз Олдрин", "surname": "Олдрин" }
+  ],
   "name": "Apollo 11",
   "vehicle": "Saturn V (AS-506)",
   "payload": "Лансирана маса 46782 kg (CSM Columbia + LM Eagle)",

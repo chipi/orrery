@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "톰 스태퍼드", "surname": "스태퍼드" },
+    { "name": "밴스 브랜드", "surname": "브랜드" },
+    { "name": "디크 슬레이턴", "surname": "슬레이턴" }
+  ],
   "name": "Apollo-Soyuz 시험 계획 (ASTP)",
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
   "payload": "Apollo CSM-111(마지막 Apollo CSM) + Soyuz 19(개조형 7K-TM); Apollo 14.4 t + Soyuz 6.8 t",

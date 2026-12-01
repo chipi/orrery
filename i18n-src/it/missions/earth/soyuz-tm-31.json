@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Jurij Gidzenko", "surname": "Gidzenko" },
+    { "name": "Sergej Krikalëv", "surname": "Krikalëv" },
+    { "name": "William Shepherd", "surname": "Shepherd" }
+  ],
   "name": "Soyuz TM-31",
   "vehicle": "Soyuz-U + veicolo Soyuz TM-31",
-  "payload": "Expedition 1: William Shepherd (NASA, comandante), Jurij Gidzenko (comandante della Soyuz) e Sergej Krikalëv (ingegnere di volo)",
+  "payload": "Soyuz TM",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "MISSIONE CON EQUIPAGGIO VERSO UNA STAZIONE SPAZIALE · COMPLETATA",
   "first": "Portò il primo equipaggio di lunga durata sulla Stazione spaziale internazionale",

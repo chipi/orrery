@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Joeri Gidzenko", "surname": "Gidzenko" },
+    { "name": "Sergej Krikaljov", "surname": "Krikaljov" },
+    { "name": "William Shepherd", "surname": "Shepherd" }
+  ],
   "name": "Soyuz TM-31",
   "vehicle": "Soyuz-U + ruimteschip Soyuz TM-31",
-  "payload": "Expeditie 1: William Shepherd (NASA, commandant), Joeri Gidzenko (Soyuz-commandant) en Sergej Krikaljov (boordwerktuigkundige)",
+  "payload": "Soyuz TM",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "BEMANDE RUIMTESTATIONMISSIE · GEVLOGEN",
   "first": "Bracht de eerste langdurige bemanning naar het Internationale Ruimtestation",

@@ -77,6 +77,7 @@ const SHEET_FRAG = /* glsl */ `
   uniform float uK;
   uniform float uReach;
   uniform vec3 uColor;
+  uniform float uHaze;
   varying vec2 vP;
   float h(float n) { return fract(sin(n * 127.1) * 43758.5453); }
   void main() {
@@ -88,18 +89,68 @@ const SHEET_FRAG = /* glsl */ `
     float bright = 0.35 + 0.65 * h(ray);
     float run = fract(r * 3.0 - uTime * (1.8 + 1.4 * h(ray + 7.0)) + h(ray + 3.0));
     float pulse = smoothstep(0.0, 0.25, run) * smoothstep(1.0, 0.45, run);
-    float haze = 0.8 * smoothstep(0.4, 0.0, r);
+    float haze = uHaze * smoothstep(0.4, 0.0, r);
     float alpha = uK * (1.0 - r) * (1.0 - r) * max(haze, bright * rayW * (0.35 + 0.65 * pulse));
     gl_FragColor = vec4(uColor, clamp(alpha, 0.0, 0.85));
   }`;
+
+// W8-S23a: with air (Mars), the blown dust is a curtain, not a sheet: a ring of cloud the engines
+// push out that slows and climbs as it spreads (Perseverance's descent-stage video: the plume
+// "kicking up dust and small rocks", JPL, 22 Feb 2021). Drawn on an open cylinder round the engine:
+// lumpy, thick at its foot and thinning upward, its billows rolling outward and up with time.
+const CURTAIN_VERT = /* glsl */ `
+  varying vec2 vUv;
+  varying float vDepth;
+  void main() {
+    vUv = uv;
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vDepth = -mv.z;
+    gl_Position = projectionMatrix * mv;
+  }`;
+
+const CURTAIN_FRAG = /* glsl */ `
+  uniform float uTime;
+  uniform float uK;
+  uniform vec3 uColor;
+  uniform float uNear;
+  varying vec2 vUv;
+  varying float vDepth;
+  float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float n(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y);
+  }
+  void main() {
+    // u runs round the ring (wrapped so the seam does not show), v up the curtain
+    vec2 p = vec2(vUv.x * 18.0, vUv.y * 3.0 - uTime * 0.6);
+    float billow = 0.55 * n(p) + 0.3 * n(p * 2.1 + 5.0) + 0.15 * n(p * 4.3 + 9.0);
+    float foot = smoothstep(0.0, 0.15, vUv.y);
+    float top = pow(1.0 - vUv.y, 1.6);
+    // gone near the lens: a camera close beside the lander sits inside the funnel, and its near
+    // wall veiled the whole frame
+    float near = smoothstep(uNear * 0.5, uNear * 1.5, vDepth);
+    float alpha = uK * foot * top * near * smoothstep(0.2, 0.7, billow);
+    gl_FragColor = vec4(uColor, clamp(alpha, 0.0, 0.6));
+  }`;
+
+/** The curtain's reach and height at full strength, craft lengths (ESTIMATE: read off the
+ *  Perseverance descent-stage frames, where the cloud spreads wider than the rover is long). */
+const CURTAIN_R = 1.6;
+const CURTAIN_H = 0.5;
 
 export function createDustStream(
   color: number,
   craftLen: number,
   airless: boolean,
+  /** How much the airless sheet hides the ground under the engine (default 0.8). A camera on a
+   *  leg (IM-1, W8-S23c) looks into that core: an even haze there read as a white wash, not as
+   *  dust streaming past the foot. */
+  haze = 0.8,
 ): {
   points: THREE.Points;
-  /** On an airless body, the sheet the grains fly in, flat on the ground. */
+  /** The cloud the grains fly in: on an airless body a flat sheet on the ground, with air a
+   *  billowing curtain round the engine. */
   sheet: THREE.Mesh | null;
   update: (t: number, k: number, light: number) => void;
 } {
@@ -155,6 +206,7 @@ export function createDustStream(
         uTime: { value: 0 },
         uK: { value: 0 },
         uReach: { value: REACH * craftLen },
+        uHaze: { value: haze },
         uColor: { value: new THREE.Color(color) },
       },
       transparent: true,
@@ -169,21 +221,49 @@ export function createDustStream(
     sheet.renderOrder = 2;
     sheet.frustumCulled = false;
     sheet.visible = false;
+  } else {
+    sheetMat = new THREE.ShaderMaterial({
+      vertexShader: CURTAIN_VERT,
+      fragmentShader: CURTAIN_FRAG,
+      uniforms: {
+        uTime: { value: 0 },
+        uK: { value: 0 },
+        uColor: { value: new THREE.Color(color) },
+        uNear: { value: craftLen },
+      },
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    // A funnel flaring out from under the engines: from the side a rising curtain, and from the
+    // descent stage above (Perseverance's crane view) its inside wall, where a straight cylinder
+    // was seen edge-on and vanished.
+    sheet = new THREE.Mesh(new THREE.CylinderGeometry(1, 0.2, 1, 64, 6, true), sheetMat);
+    sheet.geometry.translate(0, 0.5, 0);
+    sheet.renderOrder = 2;
+    sheet.frustumCulled = false;
+    sheet.visible = false;
   }
   const update = (t: number, k: number, light: number): void => {
     points.visible = k > 0.01;
     if (sheet) sheet.visible = points.visible;
     if (!points.visible) return;
     const shade = 0.35 + 0.65 * light;
+    if (sheet && !airless) {
+      // it grows as the engines come down on it, wider faster than higher
+      const r = CURTAIN_R * craftLen * (0.35 + 0.65 * k);
+      sheet.scale.set(r, CURTAIN_H * craftLen * (0.2 + 0.8 * k), r);
+    }
     if (sheetMat) {
       sheetMat.uniforms.uTime.value = t;
-      sheetMat.uniforms.uK.value = 1.0 * k;
+      sheetMat.uniforms.uK.value = airless ? k : Math.min(1, k * 1.6);
       // Lighter than the regolith it lifts: fine grains in the sun scatter brighter than the
-      // ground beneath them, and in the ground's own colour the sheet vanished into it.
+      // ground beneath them, and in the ground's own colour the sheet vanished into it. Mars dust
+      // only a little lighter: in the Perseverance video it is a brown cloud, not a white one.
       (sheetMat.uniforms.uColor.value as THREE.Color)
         .copy(base)
-        .lerp(WHITE, 0.45)
-        .multiplyScalar(shade * 1.25);
+        .lerp(WHITE, airless ? 0.45 : 0.15)
+        .multiplyScalar(shade * (airless ? 1.25 : 1.05));
     }
     for (let i = 0; i < DUST_GRAINS; i++) {
       const g = dustGrainAt(i, t, airless);

@@ -970,12 +970,14 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
   // tower-camera film). The tower stands 22 m out on +x (launch-pads.ts apolloLut); from 55 m to
   // the side of the line between them the tower, the arms and the stack stand side by side.
   // From behind the tower its lattice filled half the frame and hid the arms. Cut, not blended,
-  // to the opening at T-0.
+  // to the opening at T-0. Side -1 always: the tower stands on the left of frame, as in the film,
+  // not on the opening's seeded side (W8-S23g).
   if (inp.towerUp) {
     shots.unshift(
       base({
         id: 'tower_up',
         family: 'ground',
+        side: -1,
         partial: true,
         tStart: -TOWER_UP_S,
         tEnd: 0,

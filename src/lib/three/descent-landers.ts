@@ -335,6 +335,43 @@ function parkedRover(k: number): THREE.Group | null {
   return holder;
 }
 
+/** Loose rock round a rover on Mars (W8-S23f): the ground is a texture, and Curiosity's MAHLI
+ *  selfies show rocks and sand at its wheels (PIA19142, PIA22207). Scattered 2 to 9 m out, clear of
+ *  the wheels; sizes 3 to 25 cm, an estimate from those frames. One draw. Metres at `k` scene units
+ *  per metre, shown only on the surface. */
+function roverRocks(k: number): THREE.Group {
+  const N = 160;
+  const geo = new THREE.DodecahedronGeometry(1, 0);
+  const mat = new THREE.MeshStandardMaterial({ color: 0x8a5d43, roughness: 0.95 });
+  const rocks = new THREE.InstancedMesh(geo, mat, N);
+  const h = (i: number, j: number) => {
+    const v = Math.sin(i * 91.7 + j * 47.3) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  const m = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const e = new THREE.Euler();
+  for (let i = 0; i < N; i++) {
+    const a = h(i, 1) * Math.PI * 2;
+    const r = 2 + 7 * h(i, 2) ** 1.4;
+    const size = 0.03 + 0.22 * h(i, 3) ** 3;
+    e.set(h(i, 4) * 3, h(i, 5) * 3, h(i, 6) * 3);
+    q.setFromEuler(e);
+    // half sunk, as rocks sit in the sand
+    m.compose(
+      new THREE.Vector3(Math.cos(a) * r, size * 0.25, Math.sin(a) * r),
+      q,
+      new THREE.Vector3(size, size * (0.5 + 0.4 * h(i, 7)), size * (0.7 + 0.5 * h(i, 8))),
+    );
+    rocks.setMatrixAt(i, m);
+  }
+  const holder = new THREE.Group();
+  holder.add(rocks);
+  holder.scale.setScalar(k);
+  holder.userData.surfaceOnly = true;
+  return holder;
+}
+
 /** Site ids that fly a detailed model. */
 export const DETAILED_DESCENT_LANDER_IDS = Object.keys(DETAILED);
 
@@ -389,12 +426,18 @@ export function detailedDescentLander(siteId: string, tier0: THREE.Group): THREE
     holder.add(probes);
   }
   if (J_MISSIONS.has(siteId)) {
-    // the rover rides folded in its bay down to the surface; the crew drove it from beside the LM
+    // The rover rides folded in its bay down to the surface and stays there: the crew unloaded it
+    // hours later. Parked beside the LM only in the surface still, a photo from days later
+    // (AS15-88-11863); swapped at touchdown it jumped out of the bay in the landed orbit (W8-S23e).
     const folded = craft.getObjectByName('lrv-folded');
-    if (folded) folded.userData.flightOnly = true;
+    if (folded) folded.userData.stillHidden = true;
     const parked = parkedRover(k);
-    if (parked) holder.add(parked);
+    if (parked) {
+      parked.userData.stillOnly = true;
+      holder.add(parked);
+    }
   }
+  if (siteId === 'curiosity') holder.add(roverRocks(k));
   holder.userData.metresToScene = k;
   const thrusters = craft.userData.thrusterSites as THREE.Vector3[] | undefined;
   if (thrusters) {

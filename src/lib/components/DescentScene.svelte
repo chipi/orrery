@@ -311,6 +311,14 @@
       liveState = s;
     };
     applyState();
+    // ?debug=1 (dev): seek into the landed hold, which the page's __descentSetT cannot reach (it
+    // clamps at touchdown and pauses, so a still of the hold froze its first frame: W8-S23h).
+    if (import.meta.env.DEV && page.url.searchParams.get('debug') === '1')
+      (window as unknown as Record<string, unknown>).__descentSetHold = (v: number) => {
+        t = duration;
+        holdT = Math.max(0, Math.min(landedHoldS, v));
+        applyState();
+      };
 
     loop = createAnimateLoop({
       onFrame: ({ dt }) => {

@@ -880,6 +880,20 @@ describe('up the umbilical tower in the countdown (W8 shot 14)', () => {
     expect(planFor(sv, { missionId: 'apollo11' }).shots[0].id).not.toBe('tower_up');
   });
 
+  it('keeps the tower on the left of frame, as in the film, whatever the seed (W8-S23g)', () => {
+    const vehLen = 0.1106;
+    const s0 = { ...sampleAscentAt(sv.summary.states, 0), t: -6 };
+    for (const seed of [1, 2, 3, 7, 11, 42]) {
+      const plan = planFor(sv, { towerUp: true, missionId: 'apollo11', seed });
+      const { pose } = directedPoseAt(plan, -6, s0, vehLen);
+      // screen-right of a camera looking along f is (-fz, fx) in x-z; the tower (+x) must fall left
+      const fx = pose.tx - pose.px;
+      const fz = pose.tz - pose.pz;
+      const towerX = 0.2 * vehLen;
+      expect((towerX - pose.px) * -fz + (0 - pose.pz) * fx).toBeLessThan(0);
+    }
+  });
+
   it('stands low beside the tower and the stack and looks up them', () => {
     const plan = planFor(sv, { towerUp: true, missionId: 'apollo11' });
     const vehLen = 0.1106;

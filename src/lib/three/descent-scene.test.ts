@@ -60,13 +60,27 @@ describe('a powered lunar landing with a contact beat', () => {
 
   it('the planted flag waits for touchdown, though the craft is drawn at scale in the last 2 m', () => {
     let flag!: THREE.Object3D;
+    // the flag, not the J-missions' parked rover (shown only in the surface still)
     scene.scene.traverse((o) => {
-      if (o.userData.surfaceOnly) flag = o;
+      if (o.userData.surfaceOnly && !o.userData.stillOnly) flag = o;
     });
     scene.setState(at(t('engine_cutoff')));
     expect(flag.visible).toBe(false);
     scene.setState(at(t('touchdown') + 1));
     expect(flag.visible).toBe(true);
+  });
+
+  it('the rover stays folded on the LM after touchdown: it parks beside it only in the still (W8-S23e)', () => {
+    let parked!: THREE.Object3D;
+    let folded!: THREE.Object3D;
+    scene.scene.traverse((o) => {
+      if (o.userData.stillOnly) parked = o;
+      if (o.userData.stillHidden) folded = o;
+    });
+    scene.setState(at(t('touchdown') + 5));
+    // Apollo 17 has no surface still: the crew unloaded the rover hours after the landing
+    expect(parked.visible).toBe(false);
+    expect(folded.visible).toBe(true);
   });
 
   it('the engine burns until the cutoff, not after it', () => {

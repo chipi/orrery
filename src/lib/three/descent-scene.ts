@@ -28,6 +28,7 @@ import { landerPropellantClassOf } from '$lib/physics/propulsion/lander-propella
 import { buildDescentShots, descentPoseAt, shotAt } from '../orbital/descent-director';
 import { lunarSkyAt, surfaceVector, type LunarSky } from '../orbital/lunar-sky';
 import { createDustStream } from './descent-dust';
+import { createFarRidge, placeFarRidge } from './far-ridge';
 import { SHADOW_SUN_MAX_DEG, type Signature } from '$lib/fly/mission-direction';
 import { BoldArrow } from './bold-arrow';
 import { SeparationBurst } from './separation-burst';
@@ -650,9 +651,15 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     : 0;
   const surfaceOnly: THREE.Object3D[] = [];
   const flightOnly: THREE.Object3D[] = []; // the reverse: Apollo's contact probes
+  // Shown only in the surface still, a photo from days later, and hidden in it (the J-missions'
+  // rover parked beside the LM, and folded in its bay).
+  const stillOnly: THREE.Object3D[] = [];
+  const stillHidden: THREE.Object3D[] = [];
   model.lander.traverse((o) => {
     if (o.userData?.surfaceOnly) surfaceOnly.push(o);
     if (o.userData?.flightOnly) flightOnly.push(o);
+    if (o.userData?.stillOnly) stillOnly.push(o);
+    if (o.userData?.stillHidden) stillHidden.push(o);
   });
 
   // Separation-event bursts (flash + debris) at the heat-shield jettison and the
@@ -872,7 +879,21 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   // The sea landing keeps its spray disc alone.
   const dustStream = overSea
     ? null
-    : createDustStream(dustColor, vehLen, body === 'moon' || body === 'mercury');
+    : createDustStream(
+        dustColor,
+        vehLen,
+        body === 'moon' || body === 'mercury',
+        opts.signature === 'leg_cam' ? 0.2 : undefined,
+      );
+  // The mountain behind a surface still (W8-S23e/f): Mount Sharp in Curiosity's selfie, hazed into
+  // the dust-laden sky; Hadley Delta behind the LM, grey and sunlit with no air to soften it.
+  const farRidge =
+    opts.signature === 'rover_selfie'
+      ? createFarRidge({ heightDeg: 7, widthDeg: 70, color: 0xb98a63, seed: 3 })
+      : opts.signature === 'rover_still'
+        ? createFarRidge({ heightDeg: 11, widthDeg: 80, color: 0x75716c, seed: 7 })
+        : null;
+  if (farRidge) scene.add(farRidge);
   if (dustStream) scene.add(dustStream.points);
   if (dustStream?.sheet) scene.add(dustStream.sheet);
 
@@ -1484,6 +1505,11 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     for (const o of surfaceOnly) o.visible = landed;
     const touched = s.altM <= 0 || (touchdownT != null && s.t >= touchdownT);
     for (const o of flightOnly) o.visible = !touched;
+    if (stillOnly.length || stillHidden.length) {
+      const inStill = landed && shotAt(shots, s.t).kind === 'still';
+      for (const o of stillOnly) o.visible = inStill;
+      for (const o of stillHidden) o.visible = !inStill;
+    }
 
     // Skycrane rigging: shown only during the skycrane phase.
     model.skycraneRigging.visible = s.phaseKind === 'skycrane';
@@ -1913,6 +1939,17 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     camera.lookAt(pose.target[0], camY + pose.target[1], pose.target[2]);
     camera.fov = pose.fov;
     camera.updateProjectionMatrix();
+    if (farRidge) {
+      farRidge.visible = fixedKind === 'selfie' || fixedKind === 'still';
+      if (farRidge.visible)
+        placeFarRidge(
+          farRidge,
+          camera.position,
+          vehicle.position,
+          camY - floorAlt,
+          400 * (model.lander.userData.metresToScene as number),
+        );
+    }
     if (!small) {
       // A big body's opening wide shot holds the craft at a few pixels: the marker finds it.
       const range = camera.position.distanceTo(vehicle.position);

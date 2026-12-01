@@ -46,10 +46,8 @@ describe('engine dust (W8 G4)', () => {
 // W8 shot 3: grains alone read as specks from a camera on the surface; on an airless body the
 // stream also lays a streaked sheet over the ground. A grain past the lens is capped in size.
 describe('the dust sheet and the grain cap', () => {
-  it('lays a flat sheet on an airless body only, shown while the engine blows', () => {
+  it('lays a flat sheet on an airless body, shown while the engine blows', () => {
     const moon = createDustStream(0x9a968e, 1, true);
-    const mars = createDustStream(0xa0583a, 1, false);
-    expect(mars.sheet).toBeNull();
     const sheet = moon.sheet!;
     expect(sheet).not.toBeNull();
     const box = new THREE.Box3().setFromObject(sheet);
@@ -60,6 +58,23 @@ describe('the dust sheet and the grain cap', () => {
     moon.update(1, 0.6, 1);
     expect(sheet.visible).toBe(true);
     expect((sheet.material as THREE.ShaderMaterial).uniforms.uK.value).toBeGreaterThan(0);
+  });
+
+  it('raises a curtain with air instead, growing as the engine nears the ground (W8-S23a)', () => {
+    const mars = createDustStream(0xa0583a, 1, false);
+    const curtain = mars.sheet!;
+    expect(curtain).not.toBeNull();
+    mars.update(1, 0, 1);
+    expect(curtain.visible).toBe(false);
+    mars.update(1, 0.3, 1);
+    const far = curtain.scale.x;
+    const box = new THREE.Box3().setFromObject(curtain);
+    expect(box.max.y - box.min.y).toBeGreaterThan(0.1);
+    mars.update(1, 1, 1);
+    expect(curtain.visible).toBe(true);
+    expect(curtain.scale.x).toBeGreaterThan(far);
+    // it stays low: under the craft's own length, so it does not veil the lander's deck
+    expect(curtain.scale.y).toBeLessThan(1);
   });
 
   it('caps a grain near the lens at a few tens of pixels', () => {

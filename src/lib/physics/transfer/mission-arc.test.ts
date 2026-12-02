@@ -351,6 +351,20 @@ describe('spacecraftHeading', () => {
       expect(Math.hypot(h.x, h.z)).toBeCloseTo(1, 4);
     }
   });
+
+  it('at the target, points along the stretch of its track the craft rides now', () => {
+    // a quarter turn round the Sun at 1 AU, stayed on over 400 days
+    const stay = Array.from({ length: 101 }, (_, i) => {
+      const a = (i / 100) * (Math.PI / 2);
+      return { x: Math.cos(a), z: Math.sin(a) };
+    });
+    const tl = { ...timeline, ret_day: timeline.flyby_day + 400, stay };
+    const early = spacecraftHeading(timeline.flyby_day + 10, tl, out, ret);
+    const late = spacecraftHeading(timeline.flyby_day + 390, tl, out, ret);
+    // the motion at the start of the quarter is +z, at its end -x
+    expect(early.z).toBeGreaterThan(0.95);
+    expect(late.x).toBeLessThan(-0.95);
+  });
 });
 
 describe('spacecraftPos — edge cases (audit batch 5)', () => {

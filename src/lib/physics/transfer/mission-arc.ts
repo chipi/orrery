@@ -422,8 +422,13 @@ export function spacecraftHeading(
     return tangent(ret, i);
   }
   // Arrived (or empty return): hold last outbound heading.
-  if (timeline.stay && timeline.stay.length >= 2 && day <= (timeline.ret_day ?? -Infinity))
-    return tangent(timeline.stay, timeline.stay.length - 2);
+  // At the target: along the stretch of its track the craft rides now (OSIRIS-REx's 889 days at
+  // Bennu go a quarter of the way round the Sun; the last stretch pointed it far off its motion).
+  if (timeline.stay && timeline.stay.length >= 2 && day <= (timeline.ret_day ?? -Infinity)) {
+    const span = timeline.ret_day! - timeline.flyby_day;
+    const t = span > 0 ? (day - timeline.flyby_day) / span : 1;
+    return tangent(timeline.stay, Math.floor(Math.max(0, t) * (timeline.stay.length - 1)));
+  }
   if (ret.length >= 2) return tangent(ret, ret.length - 2);
   if (out.length >= 2) return tangent(out, out.length - 2);
   return { x: 1, z: 0 };

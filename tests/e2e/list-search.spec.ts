@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { waitForHydration } from './_helpers/hydration';
 import { MISSION_COUNT } from './_helpers/mission-index';
 
@@ -10,11 +10,17 @@ import { MISSION_COUNT } from './_helpers/mission-index';
  *   - Typing into the input updates the URL
  *   - Clearing the input widens back to the unfiltered set
  *   - AND semantics with existing filter params (?q + ?dest, ?q + ?category)
- *   - Card count chip on the FILTERS button reflects the searched subset
+ *   - Card count chip on the SEARCH button reflects the searched subset
  *
  * Substring matching is sub-ms at this corpus size (98 missions + 245
  * fleet entries) so no debounce-tolerance is needed in the assertions.
  */
+
+// The input sits inside the SEARCH panel: a ?q= / filter deep-link opens it, a bare route does not.
+async function expandSearch(page: Page) {
+  const toggle = page.locator('button.filters-strip');
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+}
 
 test.describe('/missions search (RFC-027)', () => {
   test('?q=apollo deep-link pre-fills + filters to ≥6 Apollo missions', async ({ page }) => {
@@ -36,6 +42,7 @@ test.describe('/missions search (RFC-027)', () => {
   test('typing into the input updates the URL', async ({ page }) => {
     await page.goto('/missions');
     await waitForHydration(page);
+    await expandSearch(page);
     const input = page.locator('[data-testid="missions-search"]');
     await input.fill('voyager');
     // 10s (matches the sibling card-visibility waits): the search→URL sync is
@@ -104,6 +111,7 @@ test.describe('/fleet search (RFC-027)', () => {
   test('typing into the input updates the URL', async ({ page }) => {
     await page.goto('/fleet');
     await waitForHydration(page);
+    await expandSearch(page);
     const input = page.locator('[data-testid="fleet-search"]');
     await input.fill('hubble');
     await expect(page).toHaveURL(/q=hubble/);

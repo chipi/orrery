@@ -23,7 +23,6 @@
   import { EPOCH_BANDS, epochForYear } from '$lib/epoch-bands';
   import type { FleetEpoch } from '$types/fleet';
   import LaunchesBanner from '$lib/components/LaunchesBanner.svelte';
-  import VisuallyHiddenH1 from '$lib/components/VisuallyHiddenH1.svelte';
   import * as m from '$lib/paraglide/messages';
   import { missionStatusLabel } from '$lib/status-label';
   import { agencyColor, agencyDataColor, agencyFullName, splitAgencies } from '$lib/agencies';
@@ -294,7 +293,7 @@
       url.searchParams.has('status') ||
       url.searchParams.has('agency') ||
       url.searchParams.has('crew') ||
-      url.searchParams.has('epoch')
+      url.searchParams.has('q')
     ) {
       filterState.expanded = true;
     }
@@ -489,30 +488,20 @@
   <title>{m.missions_page_title()}</title>
   <meta name="description" content={metaDescription(m.landing_card_missions_desc())} />
 </svelte:head>
-<VisuallyHiddenH1 title={m.missions_page_title()} />
-
-<LaunchesBanner />
-
 <div class="library entity-browse-page browse-main">
-  <!-- RFC-027 — free-text search across name + agency + type + first.
-       Sits above the FILTERS toggle so it's visible without expanding.
-       Placeholder + aria reuse the same i18n key (the ellipsis suffix
-       reads fine in a screen-reader announcement). -->
-  <div class="search-row">
-    <input
-      type="search"
-      class="search-input"
-      placeholder={m.missions_search_placeholder()}
-      aria-label={m.missions_search_placeholder()}
-      data-testid="missions-search"
-      data-audio-stage="missions-search-input"
-      value={filterState.q}
-      oninput={(e) => setQuery((e.currentTarget as HTMLInputElement).value)}
+  <h1 class="page-title">{m.nav_missions()}</h1>
+  <LaunchesBanner />
+  <!-- Epochs first, then everything that narrows the list behind one SEARCH toggle (operator
+       2026-12-02): the free-text search, the agencies and the chip groups. Same order on /fleet
+       and /programs. -->
+  <div data-audio-stage="missions-epoch-timeline">
+    <EpochTimelineStrip
+      {countByEpoch}
+      {colorsByEpoch}
+      selected={filterState.epoch}
+      onSelect={(v) => setEpoch(v)}
     />
   </div>
-  <!-- Filters + timeline collapsed by default. The count sits right after the
-       FILTERS label — fraction (filtered / total) when active, total-only when
-       not, identical to /fleet and /missions/launches. -->
   <div class="filters-bar">
     <Chip
       kind="action"
@@ -522,7 +511,7 @@
       onclick={() => (filterState.expanded = !filterState.expanded)}
       data-audio-stage="missions-filters-toggle"
     >
-      {m.filters_eyebrow()}
+      {m.nav_search()}
       {#if filtered.length !== missions.length}
         <span class="filters-count count-fraction" aria-hidden="true"
           >{filtered.length} / {missions.length}</span
@@ -541,27 +530,30 @@
       </Chip>
     {/if}
   </div>
-
-  <div data-audio-stage="missions-epoch-timeline">
-    <EpochTimelineStrip
-      {countByEpoch}
-      {colorsByEpoch}
-      selected={filterState.epoch}
-      onSelect={(v) => setEpoch(v)}
-    />
-  </div>
-  <div class="filters agency-row" data-audio-stage="missions-agency-filter">
-    {#if agencies.length > 0}
-      <AgencyFilterRow
-        agencies={agencies.map((name) => ({ name, count: agencyCount.get(name) ?? 0 }))}
-        value={filterState.agency}
-        onSelect={setAgency}
-        label={m.lib_filter_agency_label()}
-        allLabel={m.lib_filter_agency_all()}
-      />
-    {/if}
-  </div>
   {#if filterState.expanded}
+    <div class="search-row">
+      <input
+        type="search"
+        class="search-input"
+        placeholder={m.missions_search_placeholder()}
+        aria-label={m.missions_search_placeholder()}
+        data-testid="missions-search"
+        data-audio-stage="missions-search-input"
+        value={filterState.q}
+        oninput={(e) => setQuery((e.currentTarget as HTMLInputElement).value)}
+      />
+    </div>
+    {#if agencies.length > 0}
+      <div class="filters agency-row" data-audio-stage="missions-agency-filter">
+        <AgencyFilterRow
+          agencies={agencies.map((name) => ({ name, count: agencyCount.get(name) ?? 0 }))}
+          value={filterState.agency}
+          onSelect={setAgency}
+          label={m.lib_filter_agency_label()}
+          allLabel={m.lib_filter_agency_all()}
+        />
+      </div>
+    {/if}
     <nav
       id="missions-filters"
       class="filters"

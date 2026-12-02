@@ -1,5 +1,11 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { waitForHydration } from './_helpers/hydration';
+
+async function expandSearch(page: Page) {
+  const toggle = page.locator('button.filters-strip');
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+}
 
 /**
  * UXD-048: /missions and /fleet are one page pattern. Same parts in the same order from the same
@@ -9,7 +15,7 @@ import { waitForHydration } from './_helpers/hydration';
 
 for (const route of ['/missions', '/fleet']) {
   test.describe(route, () => {
-    test('the parts come in one order: search, strip, agency row, toolbar, grid', async ({
+    test('the parts come in one order: title, strip, SEARCH, search, agency row, toolbar, grid', async ({
       page,
     }) => {
       await page.goto(route);
@@ -17,12 +23,15 @@ for (const route of ['/missions', '/fleet']) {
       await expect(page.locator('.entity-card-grid .card').first()).toBeVisible({
         timeout: 20_000,
       });
+      // The search and the agency row sit inside the SEARCH panel.
+      await expandSearch(page);
       const tops = await page.evaluate(() => {
         const y = (s: string) => document.querySelector(s)!.getBoundingClientRect().top;
         return [
-          y('.search-row'),
-          y('.filters-bar'),
+          y('h1.page-title'),
           y('.era-tiles'),
+          y('.filters-bar'),
+          y('.search-row'),
           y('.agency-filter'),
           y('[data-testid="browse-toolbar"]'),
           y('.entity-card-grid'),
@@ -67,6 +76,7 @@ test('/fleet: the long agency row opens with "Show all" and closes with "Show fe
 }) => {
   await page.goto('/fleet');
   await waitForHydration(page);
+  await expandSearch(page);
   const row = page.locator('.agency-filter');
   const chips = row.locator('.agency-chip');
   const showAll = row.getByRole('button', { name: /^Show all \d+$/ });

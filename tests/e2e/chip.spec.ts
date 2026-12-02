@@ -210,12 +210,15 @@ test.describe('FILTERS strip (MI1, FL1)', () => {
     });
   }
 
-  test('launches shows the same FILTERS word as missions and fleet (one key)', async ({ page }) => {
-    await settle(page, { path: '/missions' });
-    const missions = (await page.locator('.filters-strip').first().innerText()).split(/\s/)[0];
-    await settle(page, { path: '/missions/launches' });
-    const launches = (await page.locator('.filters-strip').first().innerText()).split(/\s/)[0];
-    expect(launches).toBe(missions);
+  // Launches keeps FILTERS (it has no free-text search panel); the three catalogues share SEARCH.
+  test('missions, fleet and programs show the same SEARCH word (one key)', async ({ page }) => {
+    const word = async (path: string) => {
+      await settle(page, { path });
+      return (await page.locator('.filters-strip').first().innerText()).split(/\s/)[0];
+    };
+    const missions = await word('/missions');
+    expect(await word('/fleet')).toBe(missions);
+    expect(await word('/programs')).toBe(missions);
   });
 });
 

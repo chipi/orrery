@@ -1,7 +1,7 @@
 <script lang="ts">
   /**
    * /missions banner — next 1–3 T1 (FEATURED) launches with T-0 countdown.
-   * Mobile: single-card horizontal swipe. Desktop: 3-card row.
+   * One line per launch: four across on desktop, a sideways-scrolling row below 960 px.
    *
    * PRD-020 M7 / US-1 · RFC-023 §8.2.
    */
@@ -66,26 +66,29 @@
     </header>
     <div class="cards">
       {#each entries as e (e.id)}
-        <a class="card" href={localHref(`/missions/launches?id=${e.id}`)} data-launch-id={e.id}>
-          <div class="card-head">
-            <div class="countdown">{formatCountdown(e.net, now)}</div>
-            {#if logoFor(e.agency_name)}
-              <img
-                class="agency-logo"
-                src={logoFor(e.agency_name)}
-                alt={m.launches_logo_alt({ agency: e.agency_name })}
-                title={agencyFullName(e.agency_name) ?? e.agency_name}
-                loading="lazy"
-                decoding="async"
-              />
-            {/if}
-          </div>
-          <h3 class="card-title">{native(e.rocket_config_name)}</h3>
-          <p class="mission">{feedText(native(e.mission_name ?? e.name))}</p>
-          {#if e.editorial_note}
-            <p class="editorial-note">{e.editorial_note}</p>
+        <!-- One line per launch (operator 2026-12-02: a thin strip); the agency, pad and the
+             editorial note stay one tap away on the launches page and in the tooltip. -->
+        <a
+          class="card"
+          href={localHref(`/missions/launches?id=${e.id}`)}
+          data-launch-id={e.id}
+          title={[e.agency_name, e.pad_name ? feedText(e.pad_name) : '', e.editorial_note ?? '']
+            .filter(Boolean)
+            .join(' · ')}
+        >
+          <span class="countdown">{formatCountdown(e.net, now)}</span>
+          {#if logoFor(e.agency_name)}
+            <img
+              class="agency-logo"
+              src={logoFor(e.agency_name)}
+              alt={m.launches_logo_alt({ agency: e.agency_name })}
+              title={agencyFullName(e.agency_name) ?? e.agency_name}
+              loading="lazy"
+              decoding="async"
+            />
           {/if}
-          <p class="meta">{e.agency_name}{e.pad_name ? ` · ${feedText(e.pad_name)}` : ''}</p>
+          <span class="card-title">{native(e.rocket_config_name)}</span>
+          <span class="mission">{feedText(native(e.mission_name ?? e.name))}</span>
         </a>
       {/each}
     </div>
@@ -95,24 +98,16 @@
 <style>
   /* No outer frame — content flows transparently within the page,
      only per-card borders remain. */
+  /* Sits inside the page's own column, so no width or gutter of its own. */
   .banner {
-    max-width: 1400px;
-    margin: 4px auto 12px;
-    padding: 0 22px;
-  }
-
-  @media (max-width: 480px) {
-    .banner {
-      margin: 4px 0 10px;
-      padding: 0 12px;
-    }
+    margin: 0 0 14px;
   }
 
   .banner-header {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
 
   .eyebrow {
@@ -167,38 +162,40 @@
     text-decoration: underline;
   }
 
+  /* Four one-line cards across on desktop; below that a row that scrolls sideways, so the strip
+     stays one line tall on a phone too. */
   .cards {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
   }
 
-  /* Two-up on tablet, four-up on desktop (matches the .library
-     column width and lets us surface 4 featured launches). */
-  @media (min-width: 600px) {
+  @media (max-width: 959px) {
     .cards {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 960px) {
-    .cards {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(280px, 1fr);
+      overflow-x: auto;
+      scrollbar-width: none;
     }
   }
 
   .card {
-    display: block;
-    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 0 10px;
+    min-height: 44px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 4px;
     color: #e6e8ee;
     text-decoration: none;
+    white-space: nowrap;
     transition:
       background-color 120ms,
       border-color 120ms;
-    min-height: 44px;
   }
 
   .card:hover {
@@ -206,15 +203,8 @@
     border-color: var(--color-accent-edge);
   }
 
-  .card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-
   .countdown {
+    flex: none;
     font-family: var(--font-mono, 'Space Mono', monospace);
     font-size: 11px;
     color: #ffc850;
@@ -223,39 +213,30 @@
   }
 
   .agency-logo {
-    height: 18px;
+    flex: none;
+    height: 16px;
     width: auto;
-    max-width: 56px;
+    max-width: 44px;
     opacity: 0.85;
     object-fit: contain;
     filter: brightness(1.05);
   }
 
   .card-title {
-    margin: 0;
+    flex: none;
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 18px;
+    font-size: 17px;
+    line-height: 1;
     color: #fff;
     letter-spacing: 0.5px;
   }
 
   .mission {
-    margin: 2px 0 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-family: var(--font-mono, 'Space Mono', monospace);
     font-size: 12px;
     color: var(--color-state);
-  }
-
-  .editorial-note {
-    margin: 4px 0 0;
-    font-size: var(--size-meta);
-    color: rgba(230, 232, 238, 0.85);
-  }
-
-  .meta {
-    margin: 6px 0 0;
-    font-family: var(--font-mono, 'Space Mono', monospace);
-    font-size: var(--size-label);
-    color: rgba(230, 232, 238, 0.6);
   }
 </style>

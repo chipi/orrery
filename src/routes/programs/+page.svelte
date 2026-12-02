@@ -1,6 +1,6 @@
 <!--
   /programs — the programs index (PRD-029), on the catalogue pattern of /missions and /fleet
-  (UXD-048): search, FILTERS (kind), the era strip, the agency chips, the "N programs | Showing"
+  (UXD-048): the era strip, then SEARCH (the search, the agency chips, the kind), the "N programs | Showing"
   line with sort and Grid / List, then one card of one size per program. The title, lead and patch
   wall stay: this is an editorial index, so its frame is the text-page shell at the catalogue's
   width. A program sits in the era of its start year (`$lib/programs-browse`). A card is a link
@@ -138,7 +138,7 @@
     const so = sp.get('sort');
     filterState.sort = so === 'chrono-asc' || so === 'alpha' ? so : 'chrono-desc';
     filterState.view = sp.get('view') === 'list' ? 'list' : 'grid';
-    if (sp.has('kind')) filterState.expanded = true;
+    if (['kind', 'agency', 'q'].some((k) => sp.has(k))) filterState.expanded = true;
   }
 
   function pushUrl() {
@@ -211,21 +211,17 @@
     </p>
   </header>
 
-  <div class="search-row">
-    <input
-      type="search"
-      class="search-input"
-      placeholder={m.programs_search_placeholder()}
-      aria-label={m.programs_search_placeholder()}
-      data-testid="programs-search"
-      value={filterState.q}
-      oninput={(e) => {
-        filterState.q = (e.currentTarget as HTMLInputElement).value;
-        pushUrl();
-      }}
-    />
-  </div>
-
+  <!-- Epochs first, then everything that narrows the list behind one SEARCH toggle (operator
+       2026-12-02), the same order as /missions and /fleet. -->
+  <EpochTimelineStrip
+    {countByEpoch}
+    {colorsByEpoch}
+    selected={filterState.epoch}
+    onSelect={(v) => {
+      filterState.epoch = v;
+      pushUrl();
+    }}
+  />
   <div class="filters-bar">
     <Chip
       kind="action"
@@ -234,7 +230,7 @@
       aria-controls={filterState.expanded ? 'programs-filters' : undefined}
       onclick={() => (filterState.expanded = !filterState.expanded)}
     >
-      {m.filters_eyebrow()}
+      {m.nav_search()}
       {#if filtered.length !== programs.length}
         <span class="filters-count count-fraction" aria-hidden="true"
           >{filtered.length} / {programs.length}</span
@@ -254,28 +250,34 @@
     {/if}
   </div>
 
-  <EpochTimelineStrip
-    {countByEpoch}
-    {colorsByEpoch}
-    selected={filterState.epoch}
-    onSelect={(v) => {
-      filterState.epoch = v;
-      pushUrl();
-    }}
-  />
-  <div class="filters agency-row">
-    <AgencyFilterRow
-      agencies={agencies.map((name) => ({ name, count: agencyCount.get(name) ?? 0 }))}
-      value={filterState.agency}
-      onSelect={(v) => {
-        filterState.agency = v;
-        pushUrl();
-      }}
-      label={m.lib_filter_agency_label()}
-      allLabel={m.lib_filter_agency_all()}
-    />
-  </div>
   {#if filterState.expanded}
+    <div class="search-row">
+      <input
+        type="search"
+        class="search-input"
+        placeholder={m.programs_search_placeholder()}
+        aria-label={m.programs_search_placeholder()}
+        data-testid="programs-search"
+        value={filterState.q}
+        oninput={(e) => {
+          filterState.q = (e.currentTarget as HTMLInputElement).value;
+          pushUrl();
+        }}
+      />
+    </div>
+
+    <div class="filters agency-row">
+      <AgencyFilterRow
+        agencies={agencies.map((name) => ({ name, count: agencyCount.get(name) ?? 0 }))}
+        value={filterState.agency}
+        onSelect={(v) => {
+          filterState.agency = v;
+          pushUrl();
+        }}
+        label={m.lib_filter_agency_label()}
+        allLabel={m.lib_filter_agency_all()}
+      />
+    </div>
     <nav id="programs-filters" class="filters" aria-label={m.filters_eyebrow()}>
       <ChipGroup role="radiogroup" label={m.programs_filter_kind()} class="filter-group">
         <span class="filter-label">{m.programs_filter_kind()}</span>
@@ -420,6 +422,11 @@
       width: 44px;
       height: 44px;
     }
+  }
+  /* The lead runs the full catalogue width on desktop (operator 2026-12-02), not the 64ch of a
+     text page: it sits over a 1400 px grid. */
+  .intro {
+    max-width: none;
   }
   /* a2-keep: inline emphasis inside the lead (A1 decision 3); its colour is slice A3's */
   .intro :global(em) {

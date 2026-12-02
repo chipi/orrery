@@ -24,11 +24,19 @@ async function open(page: Page, route = '/missions') {
   await expect(page.locator('.entity-card-grid .card').first()).toBeVisible({ timeout: 20_000 });
 }
 
+// The agency row sits inside the SEARCH panel.
+async function expandSearch(page: Page) {
+  const toggle = page.locator('button.filters-strip');
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+  await expect(page.locator('.agency-chip').first()).toBeVisible();
+}
+
 test.describe('catalogue pattern: agency row, toolbar, era photos (UXD-048)', () => {
-  test('agency chips show a palette dot, the name and the mission count, without opening FILTERS', async ({
+  test('agency chips show a palette dot, the name and the mission count, once SEARCH is open', async ({
     page,
   }) => {
     await open(page);
+    await expandSearch(page);
     const nasa = page.locator('.agency-chip', {
       has: page.locator('.agency-name', { hasText: /^NASA$/ }),
     });
@@ -49,6 +57,7 @@ test.describe('catalogue pattern: agency row, toolbar, era photos (UXD-048)', ()
     page,
   }) => {
     await open(page);
+    await expandSearch(page);
     const chips = page.locator('.agency-chip');
     const n = await chips.count();
     expect(n).toBeGreaterThanOrEqual(14);

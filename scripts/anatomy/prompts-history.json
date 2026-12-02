@@ -5950,6 +5950,220 @@
       "raw_original": "masters/originals/anatomy-exploded/latitude-zephyr.png",
       "upscale_4k_job": "5c1715b4-70a3-4518-8db4-9e1a3c01dce1",
       "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/roman": {
+      "generation_id": "3b9b8d94-1809-413b-b266-ab8c36eea719",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "761da16b-90ed-4486-87df-5ba6549beb64"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of NASA's Nancy Grace Roman Space Telescope, watercolor and ink-wash on faint graph paper, exposed internal structure — a 2.4 m primary mirror inside an open-ended tubular telescope barrel with a hinged deployable aperture cover at the top, the Wide Field Instrument and the Coronagraph Instrument in the instrument carrier behind the mirror, one single flat solar-array panel that doubles as a sunshade running straight along one side of the barrel, the hexagonal spacecraft bus at the base with a high-gain dish antenna on a short boom at its side, 12.7 m long. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. NASA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only NASA's Nancy Grace Roman Space Telescope, exactly as described. The only title on the sheet reads exactly \"NANCY GRACE ROMAN SPACE TELESCOPE\". Every label names one of the parts described above, each written once, in clear legible capitals.",
+      "edit": {
+        "date": "2026-12-03",
+        "change": "Two NASA emblems in the lower corners removed.",
+        "rerender_job": "3f387773-9efb-4858-94a7-a75256733dc3",
+        "boxes_xywh": [
+          [80, 1380, 290, 270],
+          [2160, 1380, 310, 270]
+        ],
+        "how": "Re-rendered with nano_banana_pro from the generation as reference, prompt asking to reproduce it unchanged except this change; only the boxes composited back, aligned by matching a ring of surrounding paper, feathered edge; every pixel outside the boxes is the original. Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/anatomy-originals/roman.png"
+      },
+      "upscale_4k_job": "cd04f608-b5d9-48a3-9454-889e0cc17ff7",
+      "upscaled_utc": "2026-12-03",
+      "upscale_source_media": "f27fecc5-1bd4-446b-a23f-1b4813e1384a"
+    },
+    "anatomy/spherex": {
+      "generation_id": "65d277d1-ffbf-4d59-8f63-4346bbd1d929",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "686816fe-6a2f-49a5-8302-3c712a08d737"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of NASA's SPHEREx all-sky survey observatory, watercolor and ink-wash on faint graph paper, exposed internal structure — three nested cone-shaped photon shields opening upward like a megaphone around a small 20 cm telescope that cools itself passively, the telescope and its linear-variable-filter infrared detectors at the bottom of the cones, the hexagonal spacecraft bus underneath with a single fixed solar panel and a small antenna. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. NASA / JPL markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only NASA's SPHEREx all-sky survey observatory, exactly as described. The only title on the sheet reads exactly \"SPHEREX\". The sheet carries exactly these 6 part labels and no others, in clear legible capitals, each arrow ending on its own part: PHOTON SHIELDS; TELESCOPE; INFRARED DETECTORS; SPACECRAFT BUS; SOLAR PANEL; ANTENNA. Each of these 6 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. There are no dimension lines, and no number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The NASA / JPL marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "raw_original": "masters/anatomy-originals/spherex.png",
+      "upscale_4k_job": "680ef783-c2f2-4780-9201-c627de172452",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/mariner-2": {
+      "generation_id": "874f4d27-3436-4b72-b706-65d4d6c2107f",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "fe20fe73-cec9-41c5-8c1c-98ba651308a1"
+        }
+      ],
+      "prompt": "Reproduce the reference image's art style, paper, palette, title, labels and layout, with these corrections to the craft, NASA's Mariner 2 Venus probe: it has only TWO rectangular solar panels, one sticking out on the left side of the hexagonal bus and one on the right side, the right one a little longer than the left; there are no other solar panels. There is no long lattice boom: the magnetometer is a small cylinder mounted on the tall tower just below the omnidirectional antenna, and its label arrow ends on it. The text 'HGA GAIN : 23.5 dB at S-band' is removed, plain graph paper there. The dish high-gain antenna stays below the bus, the tower, both radiometers and the mid-course engine stay as drawn. The sheet carries exactly these 8 part labels and no others, each once: HEXAGONAL BUS; SOLAR PANELS; HIGH-GAIN ANTENNA; OMNIDIRECTIONAL ANTENNA; MICROWAVE RADIOMETER; INFRARED RADIOMETER; MAGNETOMETER; MID-COURSE ENGINE. The words on the boxes inside the bus (GUIDANCE, TELEMETRY, POWER) stay. No number or unit is written anywhere except inside the margin equations. The small NASA box in the bottom-right corner stays; no other emblems.",
+      "raw_original": "masters/anatomy-originals/mariner-2.png",
+      "upscale_4k_job": "688dcd46-0f3c-474d-b11e-634ab42e3a2e",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/im-2-athena": {
+      "generation_id": "8c7da4e4-e4d0-4678-b79f-49cac4f89bb0",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "fe85c14a-168f-47da-887e-9626da5704d1"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of the Intuitive Machines IM-2 Athena lunar lander, watercolor and ink-wash on faint graph paper, exposed internal structure — a tall hexagonal lander body 4.3 m high on six landing legs, the liquid-oxygen and methane tanks inside, the single VR900 main engine underneath, the PRIME-1 ice drill and mass spectrometer, the Micro-Nova hopper Grace and the small MAPP rover carried on the side, solar panels on the body faces. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. Intuitive Machines markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style and overall layout exactly (paper, ink-wash, palette, annotation hand) — it shows a sister craft of the same family; change only the details described above and the name, so the drawing is the Intuitive Machines IM-2 Athena lunar lander. The only title on the sheet reads exactly \"IM-2 ATHENA\". The sheet carries exactly these 9 part labels and no others, in clear legible capitals, each arrow ending on its own part: VR900 MAIN ENGINE; LIQUID-OXYGEN TANK; METHANE TANK; SOLAR PANELS; PRIME-1 ICE DRILL; MASS SPECTROMETER; MICRO-NOVA HOPPER GRACE; MAPP ROVER; LANDING LEGS (6). Each of these 9 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the height of the lander; its only text is 4.3 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The Intuitive Machines marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "raw_original": "masters/anatomy-originals/im-2-athena.png",
+      "upscale_4k_job": "3d0ff27d-1d63-4372-8888-641d82c6e479",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/blue-ghost": {
+      "generation_id": "7d75d5cd-5af3-434f-8fbc-20677e649f4f",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "0491312c-1db7-4ffc-83d7-173b8140a288"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of the Firefly Blue Ghost lunar lander, watercolor and ink-wash on faint graph paper, exposed internal structure — a low, wide octagonal lander about 2 m tall and 3.5 m across on four splayed carbon-composite landing legs with crushable footpads, a single LEROS main engine underneath, small reaction-control thrusters at the corners, propellant tanks inside the body, solar panels on the sides, science payloads bolted around the top deck, an X-band antenna. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. Firefly Aerospace markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only the Firefly Blue Ghost lunar lander, exactly as described. The only title on the sheet reads exactly \"BLUE GHOST\". Every label names one of the parts described above, each written once, in clear legible capitals.",
+      "edit": {
+        "date": "2026-12-03",
+        "change": "The PROPELLANT TANKS arrow, which ended on the body wall, moved onto the tanks. The re-render garbled the Firefly lettering, so only the arrow boxes were taken from it.",
+        "rerender_job": "393b5f51-eb68-49bf-858a-fc8cbde415cf",
+        "boxes_xywh": [
+          [542, 353, 164, 353],
+          [554, 706, 202, 50],
+          [605, 756, 340, 113]
+        ],
+        "how": "Re-rendered with nano_banana_pro from the generation as reference, prompt asking to reproduce it unchanged except this change; only the boxes composited back, aligned by matching a ring of surrounding paper, feathered edge; every pixel outside the boxes is the original. Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/anatomy-originals/blue-ghost.png"
+      },
+      "upscale_4k_job": "25377e59-0b6b-4d02-9926-e5d2353679fd",
+      "upscaled_utc": "2026-12-03",
+      "upscale_source_media": "27dcd8c9-03ce-4e28-b26a-f36d095e825d"
+    },
+    "anatomy-exploded/im-2-athena": {
+      "generation_id": "a9600192-4592-42c4-8b31-e316c6a88c85",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "6f28eab6-8871-438e-8f91-bd219812b108"
+        },
+        {
+          "id": "8c7da4e4-e4d0-4678-b79f-49cac4f89bb0"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Intuitive Machines IM-2 Athena lunar lander, watercolor and ink-wash on faint aged graph paper, exposed internal structure. At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m', with a '4.3 m' dimension line. The parts pulled apart diagonally with thin ruled leader lines: the hexagonal body with the Grace (Micro-Nova) hopper; the MAPP rover in its side deployer; the methane and liquid-oxygen tanks; the VR900 engine; the six landing legs. Handwritten title at the top left: 'IM-2 ATHENA — EXPLODED'. The parts are pulled clearly apart, each drawn on its own with open paper between it and the next, not one assembled craft. The sheet carries exactly these 7 part labels and no others, in English, each arrow ending on its own part: HEXAGONAL BODY; MICRO-NOVA HOPPER GRACE; MAPP ROVER; METHANE TANK; LIQUID-OXYGEN TANK; VR900 ENGINE; LANDING LEGS (6). Each label appears exactly one time; no other word labels a part. The only dimensions written are '4.3 m' and '1.8 m'. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. Intuitive Machines markings on the craft only; no NASA emblem anywhere. The first reference shows only the style: do not copy its lander, its words, its stamp or its markings. The second reference shows this craft: draw its parts as they look there. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/im-2-athena.png",
+      "upscale_4k_job": "44cef5d7-bdcf-4c35-85d7-ed6223cc0f07",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy-exploded/blue-ghost": {
+      "generation_id": "41c227ce-f7d7-486d-8a0d-4c2b94f85353",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "6f28eab6-8871-438e-8f91-bd219812b108"
+        },
+        {
+          "id": "7d75d5cd-5af3-434f-8fbc-20677e649f4f"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Firefly Blue Ghost lunar lander, watercolor and ink-wash on faint aged graph paper, exposed internal structure. At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m', with a '2.0 m' dimension line. The parts pulled apart diagonally with thin ruled leader lines: the composite top deck with its payloads; the solar panels; the LEROS main engine; the propellant tanks inside the body; the four landing legs with footpads. Handwritten title at the top left: 'BLUE GHOST M1 — EXPLODED'. The parts are pulled clearly apart, each drawn on its own with open paper between it and the next, not one assembled craft. The sheet carries exactly these 5 part labels and no others, in English, each arrow ending on its own part: TOP DECK WITH PAYLOADS; SOLAR PANELS; LEROS MAIN ENGINE; PROPELLANT TANKS; LANDING LEGS (4). Each label appears exactly one time; no other word labels a part. The only dimensions written are '2.0 m' and '1.8 m'. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. Firefly markings on the craft only; no NASA emblem anywhere. The first reference shows only the style: do not copy its lander, its words, its stamp or its markings. The second reference shows this craft: draw its parts as they look there. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "edit": {
+        "date": "2026-12-03",
+        "change": "One whole-image edit pass on the generation: the PROPELLANT TANKS arrow, which stopped at the body edge by the leg hinge, now ends on a tank. The raw original is that edit.",
+        "edit_jobs": ["6bd68b4b-eff6-4eb3-bc24-7924cecfecad"],
+        "edit_prompts": [
+          "Reproduce the reference image exactly, unchanged in every line, word, colour and position, except one thing: the thin arrow from the label 'PROPELLANT TANKS' no longer stops at the edge of the body near the leg hinge; it runs on and ends on the left one of the two large golden cylindrical tanks visible inside the open body. The label 'PROPELLANT TANKS' stays where it is. Nothing else changes."
+        ],
+        "raw_original": "masters/originals/anatomy-exploded/blue-ghost.png"
+      },
+      "upscale_4k_job": "2a6919b1-bc2e-4f0a-8ccf-c3943ec7d564",
+      "upscaled_utc": "2026-12-03"
+    },
+    "landing-sequences/blue-ghost-m1": {
+      "generation_id": "fb6599fb-6a1c-414a-b2ca-bcfab3a65e5f",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "e85b0819-443c-49cf-ad50-01b7154b4fca"
+        },
+        {
+          "id": "7d75d5cd-5af3-434f-8fbc-20677e649f4f"
+        }
+      ],
+      "prompt": "Technical landing-sequence illustration of the Firefly Blue Ghost lander, low and wide on four legs arriving in Mare Crisium near Mons Latreille, four stages left to right joined by one dotted descent trajectory, watercolor and ink-wash on faint graph paper — first the lander small and high in lunar orbit above the grey maria; then the long braking burn on its single main engine; next the slow final descent on its small thrusters, touching down upright on the flat mare plain; finally the lander standing upright at sunset, the Sun low on the horizon and long shadows across the plain. Four handwritten titles in one row along the top edge, one above each stage, each written once: lunar orbit, braking burn, touchdown, sunset. Few annotations, each written only once: 'upright', '14 days'. Write only these words, each exactly once; no other words, no date, no coordinates, no logos, no title box, no second row of titles, no title repeated inside the scene. Each stage shows the craft once: never two copies of the same craft side by side in one stage. Equations in Latin letters and numbers only, no other scripts. A few faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. Firefly markings painted on the craft itself only. no sky crane lowering anything on cables. The Moon has no air: no parachute, no entry glow, no clouds in the sky. One continuous scene on a single sheet, no separate boxed panels: a band of black sky only above the grey lunar horizon, the faint graph paper showing above it. no large mountain on the horizon. The first reference is a wordless guide to the layout and the style; the second shows the craft — draw this craft as it looks there, but do not copy that drawing's layout or text.",
+      "raw_original": "masters/originals/landing-sequences/blue-ghost-m1.png",
+      "upscale_4k_job": "abd6df20-9314-4bce-ae65-07b7198e5ee8",
+      "upscaled_utc": "2026-12-03"
+    },
+    "landing-sequences/im-2": {
+      "generation_id": "4db37a27-49a6-494f-b8da-6f658a248c48",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "e85b0819-443c-49cf-ad50-01b7154b4fca"
+        },
+        {
+          "id": "8c7da4e4-e4d0-4678-b79f-49cac4f89bb0"
+        }
+      ],
+      "prompt": "Technical landing-sequence illustration of the Intuitive Machines IM-2 Athena lander, a tall hexagonal body with its solar cells flat on the body faces and no solar wings, on six legs arriving on Mons Mouton near the south pole, four stages left to right joined by one dotted descent trajectory, watercolor and ink-wash on faint graph paper — first the tall six-legged lander in lunar orbit, low sunlight across the polar craters; then the powered descent on its single main engine, a thin dotted laser beam to the ground; next striking the ground too fast at the edge of a small crater and tipping over; finally the lander lying on its side in the small crater, its solar panels turned away from the low Sun, the handwritten note '13 hours' just beside it. Four handwritten titles in one row along the top edge, one above each stage, each written once: lunar orbit, descent, touchdown, on its side. Few annotations, each written only once: 'laser altimeter'. Write only these words, each exactly once; no other words, no date, no coordinates, no logos, no title box, no second row of titles, no title repeated inside the scene. Each stage shows the craft once: never two copies of the same craft side by side in one stage. Equations in Latin letters and numbers only, no other scripts. A few faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. Intuitive Machines markings painted on the craft itself only. no sky crane lowering anything on cables. The Moon has no air: no parachute, no entry glow, no clouds in the sky. One continuous scene on a single sheet, no separate boxed panels: one unbroken band of black sky across the whole width, only above the grey lunar horizon, the faint graph paper showing above it. no large mountain on the horizon. The first reference is a wordless guide to the layout and the style; the second shows the craft — draw this craft as it looks there, but do not copy that drawing's layout or text.",
+      "raw_original": "masters/originals/landing-sequences/im-2.png",
+      "upscale_4k_job": "4415fab4-6ed2-4e81-a219-928f7b458e2d",
+      "upscaled_utc": "2026-12-03"
     }
   }
 }

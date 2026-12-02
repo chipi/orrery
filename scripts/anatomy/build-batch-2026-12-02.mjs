@@ -117,6 +117,8 @@ const TITLE = {
   escapade: 'ESCAPADE',
   promise: 'PROMISE',
   'tesla-roadster': 'TESLA ROADSTER',
+  spherex: 'SPHEREX',
+  'mariner-2': 'MARINER 2',
 };
 const titled = (prompt, title) =>
   `${prompt} The only title on the sheet reads exactly "${title}". Every label names one of the parts described above, each written once, in clear legible capitals.`;
@@ -271,6 +273,74 @@ const LABELS = {
     ],
     dims: null,
   },
+  // Wave 3 left these five unmastered (2026-12-02): Athena wrote VR900 and SOLAR PANELS twice and
+  // pointed MAPP at the hopper; Roman drew four NASA seals; SPHEREx stretched "20 cm" across the
+  // shields; Mariner 2 garbled words and contradicted its own dimensions; Blue Ghost's tank arrow
+  // ended on a thruster. Blue Ghost's legs and footpads: Firefly's carbon-composite legs with
+  // crush-core footpads (Wikipedia, Firefly Aerospace Blue Ghost).
+  'blue-ghost': {
+    labels: [
+      'MAIN ENGINE',
+      'REACTION-CONTROL THRUSTERS',
+      'PROPELLANT TANKS',
+      'SOLAR PANELS',
+      'ANTENNA',
+      'SCIENCE PAYLOADS',
+      'CARBON-COMPOSITE LANDING LEGS',
+      'CRUSHABLE FOOTPADS',
+    ],
+    dims: null,
+  },
+  'im-2-athena': {
+    labels: [
+      'VR900 MAIN ENGINE',
+      'LIQUID-OXYGEN TANK',
+      'METHANE TANK',
+      'SOLAR PANELS',
+      'PRIME-1 ICE DRILL',
+      'MASS SPECTROMETER',
+      'MICRO-NOVA HOPPER GRACE',
+      'MAPP ROVER',
+      'LANDING LEGS (6)',
+    ],
+    dims: null,
+  },
+  roman: {
+    labels: [
+      'PRIMARY MIRROR',
+      'APERTURE COVER',
+      'WIDE FIELD INSTRUMENT',
+      'CORONAGRAPH INSTRUMENT',
+      'SOLAR ARRAY AND SUNSHADE',
+      'SPACECRAFT BUS',
+      'HIGH-GAIN ANTENNA',
+    ],
+    dims: null,
+  },
+  spherex: {
+    labels: [
+      'PHOTON SHIELDS',
+      'TELESCOPE',
+      'INFRARED DETECTORS',
+      'SPACECRAFT BUS',
+      'SOLAR PANEL',
+      'ANTENNA',
+    ],
+    dims: null,
+  },
+  'mariner-2': {
+    labels: [
+      'HEXAGONAL BUS',
+      'SOLAR PANELS',
+      'HIGH-GAIN ANTENNA',
+      'OMNIDIRECTIONAL ANTENNA',
+      'MICROWAVE RADIOMETER',
+      'INFRARED RADIOMETER',
+      'MAGNETOMETER',
+      'MID-COURSE ENGINE',
+    ],
+    dims: null,
+  },
 };
 // "Dimension lines show only "1.5 m" across the dish" came back on the NEAR sheet as `1.5 m" only`,
 // and the redo still doubled labels (LORRI, OKINA) and invented numbers (0.225 m, 4.3 m): the
@@ -284,6 +354,12 @@ const DIMS = {
   mengzhou: [['the width of the crew capsule', '4.5 m']],
   'new-horizons': [['the diameter of the dish', '2.1 m']],
   'near-shoemaker': [['the diameter of the dish', '1.5 m']],
+  'blue-ghost': [
+    ['the height of the lander', '2 m'],
+    ['the width of the lander', '3.5 m'],
+  ],
+  'im-2-athena': [['the height of the lander', '4.3 m']],
+  roman: [['the diameter of the primary mirror', '2.4 m']],
 };
 const closed = (prompt, title, markings, { labels }, id) => {
   const d = DIMS[id] ?? [];

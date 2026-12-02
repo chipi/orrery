@@ -22728,5 +22728,30 @@
     1280,
     2048,
     3072
+  ],
+  "/images/anatomy/blue-ghost": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/im-2-athena": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/mariner-2": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/roman": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/spherex": [
+    1280,
+    2048,
+    3072
   ]
 }

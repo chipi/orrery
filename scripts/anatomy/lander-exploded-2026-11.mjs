@@ -674,6 +674,22 @@ export const CRAFT = [
 // Soviet sheets, swapped Surveyor's fuel and oxidizer, and left three craft barely pulled apart.
 // As with the cutaways (build-batch-2026-12-02.mjs `closed()`), a closed list holds the labels.
 export const LABELS = {
+  'blue-ghost': [
+    'TOP DECK WITH PAYLOADS',
+    'SOLAR PANELS',
+    'LEROS MAIN ENGINE',
+    'PROPELLANT TANKS',
+    'LANDING LEGS (4)',
+  ],
+  'im-2-athena': [
+    'HEXAGONAL BODY',
+    'MICRO-NOVA HOPPER GRACE',
+    'MAPP ROVER',
+    'METHANE TANK',
+    'LIQUID-OXYGEN TANK',
+    'VR900 ENGINE',
+    'LANDING LEGS (6)',
+  ],
   'blue-moon-mk1': [
     'CARGO DECK',
     'LIQUID-HYDROGEN TANK',

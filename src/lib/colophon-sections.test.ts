@@ -74,10 +74,10 @@ describe('the committed manifest', () => {
   }[];
 
   it('gives every cutaway a kind and splits 220 into 170 spacecraft and 50 launchers', () => {
-    expect(j.anatomy_art).toHaveLength(220);
+    expect(j.anatomy_art).toHaveLength(225);
     for (const e of j.anatomy_art) expect(['spacecraft', 'launcher']).toContain(e.kind);
     const { spacecraft, launchers } = splitCutaways(j.anatomy_art);
-    expect(spacecraft).toHaveLength(170);
+    expect(spacecraft).toHaveLength(175);
     expect(launchers).toHaveLength(50);
   });
 

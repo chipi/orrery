@@ -104,6 +104,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Blue Ghost",
+      "file": "/images/anatomy/blue-ghost.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Blue Moon Mk1",
       "file": "/images/anatomy/blue-moon-mk1.webp",
       "cover": false,
@@ -422,6 +428,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "IM-2 Athena",
+      "file": "/images/anatomy/im-2-athena.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "InSight",
       "file": "/images/anatomy/insight.webp",
       "cover": false,
@@ -622,6 +634,12 @@
     {
       "title": "Mangalyaan (MOM)",
       "file": "/images/anatomy/mangalyaan.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Mariner 2",
+      "file": "/images/anatomy/mariner-2.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -902,6 +920,12 @@
       "kind": "launcher"
     },
     {
+      "title": "Nancy Grace Roman Space Telescope",
+      "file": "/images/anatomy/roman.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Rosetta",
       "file": "/images/anatomy/rosetta.webp",
       "cover": false,
@@ -1084,6 +1108,12 @@
     {
       "title": "Spektr-RG",
       "file": "/images/anatomy/spektr-rg.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "SPHEREx",
+      "file": "/images/anatomy/spherex.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -6048,7 +6078,7 @@
     }
   ],
   "totals": {
-    "anatomy_art": 220,
+    "anatomy_art": 225,
     "exploded_art": 95,
     "landing_art": 43,
     "blueprint_art": 18,

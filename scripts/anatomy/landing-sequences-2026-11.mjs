@@ -712,6 +712,41 @@ export const SITES = [
     'Intuitive Machines',
     'im-1-odysseus',
   ],
+  // V6 (2026-12-03): stages from the reviewed site stories (static/data/site-stories/).
+  [
+    'blue-ghost-m1',
+    'moon',
+    'the Firefly Blue Ghost lander, low and wide on four legs',
+    'arriving in Mare Crisium near Mons Latreille',
+    [
+      'the lander small and high in lunar orbit above the grey maria',
+      'the long braking burn on its single main engine',
+      'the slow final descent on its small thrusters, touching down upright on the flat mare plain',
+      'the lander standing upright at sunset, the Sun low on the horizon and long shadows across the plain',
+    ],
+    ['lunar orbit', 'braking burn', 'touchdown', 'sunset'],
+    ['upright', '14 days'],
+    'Firefly',
+    'blue-ghost',
+  ],
+  // The first IM-2 sheet split the sky into boxed panels, gave Athena solar wings it never had and
+  // put "13 hours" on the descent: the body panels, one sky band and the note's place are spelled out.
+  [
+    'im-2',
+    'moon',
+    'the Intuitive Machines IM-2 Athena lander, a tall hexagonal body with its solar cells flat on the body faces and no solar wings, on six legs',
+    'arriving on Mons Mouton near the south pole',
+    [
+      'the tall six-legged lander in lunar orbit, low sunlight across the polar craters',
+      'the powered descent on its single main engine, a thin dotted laser beam to the ground',
+      'striking the ground too fast at the edge of a small crater and tipping over',
+      "the lander lying on its side in the small crater, its solar panels turned away from the low Sun, the handwritten note '13 hours' just beside it",
+    ],
+    ['lunar orbit', 'descent', 'touchdown', 'on its side'],
+    ['laser altimeter'],
+    'Intuitive Machines',
+    'im-2-athena',
+  ],
 ];
 
 export function request(
@@ -748,7 +783,7 @@ export function request(
       ? ''
       : 'no sky crane lowering anything on cables. ') +
     (body === 'moon'
-      ? 'The Moon has no air: no parachute, no entry glow, no clouds in the sky. One continuous scene on a single sheet, no separate boxed panels: a band of black sky only above the grey lunar horizon, the faint graph paper showing above it. '
+      ? 'The Moon has no air: no parachute, no entry glow, no clouds in the sky. One continuous scene on a single sheet, no separate boxed panels: one unbroken band of black sky across the whole width, only above the grey lunar horizon, the faint graph paper showing above it. '
       : '') +
     (stages.some((x) => /mountain|Mount |massif|hill|Mons/.test(x))
       ? ''

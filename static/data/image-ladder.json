@@ -22684,5 +22684,49 @@
     1024,
     1639,
     2458
+  ],
+  "/images/missions/blue-ghost-m1/02": [
+    320,
+    1280,
+    2048
+  ],
+  "/images/missions/blue-ghost-m1/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/blue-ghost-m1/04": [
+    320,
+    1280,
+    1536
+  ],
+  "/images/missions/blue-ghost-m1/05": [
+    320,
+    512
+  ],
+  "/images/missions/im-2/02": [
+    320,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/missions/im-2/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/im-2/04": [
+    320,
+    853,
+    1365,
+    2048
+  ],
+  "/images/missions/im-2/05": [
+    320,
+    1280,
+    2048,
+    3072
   ]
 }

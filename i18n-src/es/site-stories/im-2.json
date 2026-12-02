@@ -2,6 +2,36 @@
   "intro": "IM-2 fue la segunda misión lunar de Intuitive Machines. Su módulo Nova-C, Athena, aterrizó el 6 de marzo de 2025 sobre Mons Mouton, a unos 160 km del polo sur. Su altímetro láser dio lecturas ruidosas durante todo el descenso; Athena tocó la superficie más rápido de lo previsto y quedó de costado en un cráter de 20 m de ancho, con los paneles solares de espaldas al Sol. Funcionó menos de 13 horas.",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "El equipo",
+      "subtitle": "Módulo de aterrizaje Nova-C Athena y el experimento de hielo PRIME-1 de la NASA",
+      "images": [
+        {
+          "src": "/images/missions/im-2/04.webp",
+          "caption": "El espectrómetro de masas MSolo en preparación en el Centro Espacial Kennedy en 2022. Junto con el taladro TRIDENT formaba PRIME-1 de la NASA, que Athena llevó al polo sur para buscar hielo."
+        },
+        {
+          "src": "/images/missions/im-2/05.webp",
+          "caption": "Ingenieros ensayan las operaciones de PRIME-1 en una simulación en el Centro Espacial Kennedy en noviembre de 2023."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Lanzamiento",
+      "subtitle": "26 de febrero de 2025: Falcon 9 desde el Centro Espacial Kennedy",
+      "images": [
+        {
+          "src": "/images/missions/im-2/02.webp",
+          "caption": "El Falcon 9 en el Complejo de Lanzamiento 39A unas horas antes del despegue. Athena compartió el viaje con Lunar Trailblazer de la NASA y Odin de AstroForge."
+        },
+        {
+          "src": "/images/missions/im-2/03.webp",
+          "caption": "Despegue de noche. Athena aterrizó en la Luna ocho días después."
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "Superficie",
       "subtitle": "Mons Mouton: alunizaje el 6 de marzo de 2025",

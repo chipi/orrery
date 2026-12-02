@@ -2,6 +2,36 @@
   "intro": "IM-2 war die zweite Mondmission von Intuitive Machines. Ihr Nova-C-Lander Athena setzte am 6. März 2025 auf Mons Mouton auf, etwa 160 km vom Südpol entfernt. Sein Laser-Höhenmesser lieferte den ganzen Abstieg über verrauschte Werte; Athena traf schneller als vorgesehen auf und kam auf der Seite liegend in einem Krater von 20 m Durchmesser zum Stillstand, die Solarmodule von der Sonne abgewandt. Er arbeitete weniger als 13 Stunden.",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "Technik",
+      "subtitle": "Nova-C-Lander Athena und das Eisexperiment PRIME-1 der NASA",
+      "images": [
+        {
+          "src": "/images/missions/im-2/04.webp",
+          "caption": "Das Massenspektrometer MSolo wird 2022 im Kennedy Space Center vorbereitet. Zusammen mit dem Bohrer TRIDENT bildete es PRIME-1 der NASA, das Athena zum Südpol brachte, um nach Eis zu suchen."
+        },
+        {
+          "src": "/images/missions/im-2/05.webp",
+          "caption": "Ingenieure proben im November 2023 in einer Simulation im Kennedy Space Center den Betrieb von PRIME-1."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Start",
+      "subtitle": "26. Februar 2025 – Falcon 9 vom Kennedy Space Center",
+      "images": [
+        {
+          "src": "/images/missions/im-2/02.webp",
+          "caption": "Die Falcon 9 auf dem Launch Complex 39A wenige Stunden vor dem Abheben. Athena teilte sich den Flug mit Lunar Trailblazer der NASA und Odin von AstroForge."
+        },
+        {
+          "src": "/images/missions/im-2/03.webp",
+          "caption": "Der Start bei Nacht. Athena landete acht Tage später auf dem Mond."
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "Oberfläche",
       "subtitle": "Mons Mouton – gelandet am 6. März 2025",

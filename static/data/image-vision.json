@@ -32677,6 +32677,110 @@
       "rejected_by": null,
       "scored_at": "2026-12-02T20:35:31.699Z",
       "scoring_cost_usd": 0
+    },
+    "/images/missions/blue-ghost-m1/02.jpg": {
+      "score": 8,
+      "subject": "Firefly's Blue Ghost lander encapsulated in the Falcon 9 fairing, January 2025.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.35
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.649Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/blue-ghost-m1/03.jpg": {
+      "score": 8,
+      "subject": "Long exposure of the Falcon 9 launch with Blue Ghost Mission 1, 15 January 2025.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.38,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.666Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/blue-ghost-m1/04.jpg": {
+      "score": 8,
+      "subject": "NASA's SCALPSS 1.1 stereo camera payload for Blue Ghost Mission 1 on a test plate.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.744Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/blue-ghost-m1/05.jpg": {
+      "score": 8,
+      "subject": "The lunar surface beside Blue Ghost at sunset in March 2025, seen by a SCALPSS camera on the lander.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.6
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.749Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/im-2/02.jpg": {
+      "score": 8,
+      "subject": "The Falcon 9 with IM-2 on Launch Complex 39A about three hours before liftoff, 26 February 2025.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.752Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/im-2/03.jpg": {
+      "score": 8,
+      "subject": "The Falcon 9 with IM-2 lifting off from Launch Complex 39A on 26 February 2025.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.772Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/im-2/04.jpg": {
+      "score": 8,
+      "subject": "An engineer preparing NASA's MSolo mass spectrometer for PRIME-1 at Kennedy Space Center, October 2022.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.914Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/im-2/05.jpg": {
+      "score": 8,
+      "subject": "PRIME-1 engineers in simulation training at Kennedy Space Center, November 2023.",
+      "category": "people",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:33.055Z",
+      "scoring_cost_usd": 0
     }
   }
 }

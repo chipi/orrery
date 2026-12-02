@@ -3687,6 +3687,7 @@
   "surface_landed_on": "Landed {date}",
   "surface_landing_site_caps": "LANDING SITE",
   "surface_landed_on_caps": "LANDED {date}",
+  "surface_impact_on": "Impact {date}",
   "fleet_in_orbit": "In {body} orbit",
   "fleet_operating_orbit": "Operating orbit",
   "fleet_operating_sites": "Operating sites",

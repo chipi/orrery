@@ -2,6 +2,32 @@
   "intro": "Blue Ghost Mission 1 war die erste Mondlandung von Firefly Aerospace, durchgeführt für die NASA mit zehn Instrumenten. Nach einem neunminütigen Bremszünden und einem langsamen Endabstieg auf den Triebwerken setzte sie am 2. März 2025 aufrecht im Mare Crisium nahe Mons Latreille auf, innerhalb ihres 100-m-Ziels. Sie arbeitete mehr als 14 Tage, einen vollen Mondtag lang, und sendete mehr als 119 GB Daten zurück.",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "Technik",
+      "subtitle": "Firefly-Lander Blue Ghost – zehn NASA-Instrumente",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/02.webp",
+          "caption": "Blue Ghost vor dem Start in der Nutzlastverkleidung der Falcon 9. Sie teilte sich die Rakete mit dem Lander RESILIENCE von ispace."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/04.webp",
+          "caption": "SCALPSS 1.1, eines der NASA-Instrumente an Bord: Stereokameras, die abbildeten, wie der Triebwerksstrahl den Mondboden vor, während und nach dem Aufsetzen aufwühlte."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Start",
+      "subtitle": "15. Januar 2025 – Falcon 9 vom Kennedy Space Center",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/03.webp",
+          "caption": "Die Falcon 9 steigt vom Launch Complex 39A auf. Blue Ghost verbrachte Wochen in der Erdumlaufbahn und danach in der Mondumlaufbahn und landete 46 Tage nach dem Start."
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "Oberfläche",
       "subtitle": "Mare Crisium – gelandet am 2. März 2025",
@@ -13,6 +39,10 @@
         {
           "src": "/images/fleet-galleries/blue-ghost/01.webp",
           "caption": "Der Lander, vom Lunar Reconnaissance Orbiter senkrecht von oben aufgenommen, bei 18.5623 N, 61.8103 E."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/05.webp",
+          "caption": "Sonnenuntergang am Landeplatz, aufgenommen von einer der SCALPSS-Kameras, die alle 10 Minuten ein Bild machte, während die Sonne unterging. Der Lander stellte planmäßig einige Stunden nach Beginn der Mondnacht den Betrieb ein."
         }
       ]
     }

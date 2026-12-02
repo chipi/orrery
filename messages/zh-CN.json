@@ -3691,6 +3691,7 @@
   "surface_landed_on": "着陆于 {date}",
   "surface_landing_site_caps": "着陆点",
   "surface_landed_on_caps": "着陆于 {date}",
+  "surface_impact_on": "撞击于 {date}",
   "fleet_in_orbit": "环绕{body}运行",
   "fleet_operating_orbit": "工作轨道",
   "fleet_operating_sites": "工作地点",

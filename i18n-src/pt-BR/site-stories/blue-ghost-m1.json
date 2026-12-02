@@ -2,6 +2,32 @@
   "intro": "A Blue Ghost Mission 1 foi o primeiro pouso lunar da Firefly Aerospace, realizado para a NASA com dez instrumentos. Após uma queima de frenagem de nove minutos e uma descida final lenta sobre seus propulsores, tocou o solo em pé em Mare Crisium, perto de Mons Latreille, em 2 de março de 2025, dentro de seu alvo de 100 m. Funcionou por mais de 14 dias, durante um dia lunar inteiro, e enviou mais de 119 GB de dados.",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "Equipamento",
+      "subtitle": "Módulo de pouso Blue Ghost da Firefly — dez instrumentos da NASA",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/02.webp",
+          "caption": "A Blue Ghost dentro da carenagem do Falcon 9 antes do lançamento. Ela dividiu o foguete com o módulo de pouso RESILIENCE, da ispace."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/04.webp",
+          "caption": "O SCALPSS 1.1, um dos instrumentos da NASA a bordo: câmeras estéreo que registraram como o jato do motor perturbou o solo lunar antes, durante e depois do pouso."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Lançamento",
+      "subtitle": "15 de janeiro de 2025 — Falcon 9 a partir do Centro Espacial Kennedy",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/03.webp",
+          "caption": "O Falcon 9 sobe a partir do Complexo de Lançamento 39A. A Blue Ghost passou semanas na órbita da Terra e depois na órbita lunar, e pousou 46 dias após o lançamento."
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "Superfície",
       "subtitle": "Mare Crisium — pouso em 2 de março de 2025",
@@ -13,6 +39,10 @@
         {
           "src": "/images/fleet-galleries/blue-ghost/01.webp",
           "caption": "O módulo visto de cima pelo Lunar Reconnaissance Orbiter, em 18.5623 N, 61.8103 E."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/05.webp",
+          "caption": "Pôr do sol no local de pouso, visto por uma das câmeras SCALPSS, que tirava uma imagem a cada 10 minutos enquanto o Sol se punha. O módulo parou, como planejado, algumas horas depois do início da noite lunar."
         }
       ]
     }

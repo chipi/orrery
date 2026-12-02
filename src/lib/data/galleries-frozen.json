@@ -32,9 +32,9 @@
     "chandrayaan2": ["/images/missions/chandrayaan2/01.webp","/images/missions/chandrayaan2/02.webp","/images/missions/chandrayaan2/03.webp","/images/missions/chandrayaan2/04.webp","/images/missions/chandrayaan2/05.webp","/images/missions/chandrayaan2/06.webp"],
     "hakuto-r-m1": ["/images/missions/hakuto-r-m1/01.webp","/images/missions/hakuto-r-m1/02.webp","/images/missions/hakuto-r-m1/03.webp","/images/missions/hakuto-r-m1/04.webp"],
     "ispace-m2": ["/images/missions/ispace-m2/01.webp","/images/missions/ispace-m2/02.webp","/images/missions/ispace-m2/03.webp","/images/missions/ispace-m2/04.webp"],
-    "blue-ghost-m1": ["/images/missions/blue-ghost-m1/01.webp"],
+    "blue-ghost-m1": ["/images/missions/blue-ghost-m1/01.webp","/images/missions/blue-ghost-m1/02.webp","/images/missions/blue-ghost-m1/03.webp","/images/missions/blue-ghost-m1/04.webp","/images/missions/blue-ghost-m1/05.webp"],
     "im-1": ["/images/missions/im-1/01.webp","/images/missions/im-1/02.webp","/images/missions/im-1/03.webp","/images/missions/im-1/04.webp"],
-    "im-2": ["/images/missions/im-2/01.webp"]
+    "im-2": ["/images/missions/im-2/01.webp","/images/missions/im-2/02.webp","/images/missions/im-2/03.webp","/images/missions/im-2/04.webp","/images/missions/im-2/05.webp"]
   },
   "mars": {
     "mars2": ["/images/missions/mars2/02.webp","/images/missions/mars2/01.webp","/images/missions/mars2/03.webp","/images/missions/mars2/04.webp"],

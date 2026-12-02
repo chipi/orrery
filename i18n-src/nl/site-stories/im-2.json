@@ -2,6 +2,36 @@
   "intro": "IM-2 was de tweede Maanmissie van Intuitive Machines. Zijn Nova-C-lander Athena landde op 6 maart 2025 op Mons Mouton, ongeveer 160 km van de zuidpool. Zijn laserhoogtemeter gaf de hele afdaling lang ruisige metingen; Athena raakte het oppervlak sneller dan bedoeld en kwam op zijn zij tot stilstand in een krater van 20 m breed, met de zonnepanelen van de Zon af gericht. Hij werkte minder dan 13 uur.",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "Hardware",
+      "subtitle": "Nova-C-lander Athena en NASA's ijsexperiment PRIME-1",
+      "images": [
+        {
+          "src": "/images/missions/im-2/04.webp",
+          "caption": "De MSolo-massaspectrometer wordt in 2022 voorbereid in het Kennedy Space Center. Samen met de TRIDENT-boor vormde hij NASA's PRIME-1, dat Athena naar de zuidpool bracht om naar ijs te zoeken."
+        },
+        {
+          "src": "/images/missions/im-2/05.webp",
+          "caption": "Ingenieurs oefenen in november 2023 in het Kennedy Space Center met PRIME-1-operaties in een simulatie."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Lancering",
+      "subtitle": "26 februari 2025 — Falcon 9 vanaf het Kennedy Space Center",
+      "images": [
+        {
+          "src": "/images/missions/im-2/02.webp",
+          "caption": "De Falcon 9 op Launch Complex 39A een paar uur voor het opstijgen. Athena deelde de rit met NASA's Lunar Trailblazer en Odin van AstroForge."
+        },
+        {
+          "src": "/images/missions/im-2/03.webp",
+          "caption": "Opstijgen 's nachts. Athena landde acht dagen later op de Maan."
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "Oppervlak",
       "subtitle": "Mons Mouton — geland op 6 maart 2025",

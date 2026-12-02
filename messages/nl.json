@@ -3687,6 +3687,7 @@
   "surface_landed_on": "Geland op {date}",
   "surface_landing_site_caps": "LANDINGSPLAATS",
   "surface_landed_on_caps": "GELAND {date}",
+  "surface_impact_on": "Inslag op {date}",
   "fleet_in_orbit": "In een baan: {body}",
   "fleet_operating_orbit": "Werkbaan",
   "fleet_operating_sites": "Werkplekken",

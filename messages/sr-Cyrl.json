@@ -3691,6 +3691,7 @@
   "surface_landed_on": "Слетео: {date}",
   "surface_landing_site_caps": "МЕСТО СЛЕТАЊА",
   "surface_landed_on_caps": "СЛЕТЕО: {date}",
+  "surface_impact_on": "Удар: {date}",
   "fleet_in_orbit": "У орбити: {body}",
   "fleet_operating_orbit": "Радна орбита",
   "fleet_operating_sites": "Места рада",

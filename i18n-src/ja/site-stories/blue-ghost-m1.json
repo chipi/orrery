@@ -2,6 +2,32 @@
   "intro": "Blue Ghost Mission 1は、Firefly Aerospaceにとって最初の月着陸で、10の観測機器を載せてNASAのために実施された。9分間の制動噴射と、スラスターによるゆっくりとした最終降下のあと、2025年3月2日に危難の海のMons Latreille付近に直立して着陸し、100 mの目標範囲内に収まった。14日を超え、月の1日をまるごと動作し、119 GBを超えるデータを送り返した。",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "ハードウェア",
+      "subtitle": "FireflyのBlue Ghostランダー — NASAの観測機器10点",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/02.webp",
+          "caption": "打ち上げ前、Falcon 9のフェアリング内に収められたBlue Ghost。ロケットはispaceのRESILIENCEランダーと相乗りだった。"
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/04.webp",
+          "caption": "搭載されたNASAの観測機器のひとつ、SCALPSS 1.1。ステレオカメラで、接地の前・最中・後にエンジンの噴射流が月の土壌をどう乱したかを撮影した。"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "打ち上げ",
+      "subtitle": "2025年1月15日 — ケネディ宇宙センターからFalcon 9で打ち上げ",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/03.webp",
+          "caption": "39A発射施設から上昇するFalcon 9。Blue Ghostは地球周回軌道で、続いて月周回軌道で数週間を過ごし、打ち上げの46日後に着陸した。"
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "月面",
       "subtitle": "危難の海 — 2025年3月2日着陸",
@@ -13,6 +39,10 @@
         {
           "src": "/images/fleet-galleries/blue-ghost/01.webp",
           "caption": "Lunar Reconnaissance Orbiterが真上から撮影したランダー。位置は18.5623 N、61.8103 E。"
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/05.webp",
+          "caption": "着陸地点の日没。SCALPSSのカメラのひとつが、日が沈むあいだ10分ごとに1枚撮影した。ランダーは計画どおり、月の夜に入って数時間後に停止した。"
         }
       ]
     }

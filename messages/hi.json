@@ -3687,6 +3687,7 @@
   "surface_landed_on": "उतरा: {date}",
   "surface_landing_site_caps": "लैंडिंग स्थल",
   "surface_landed_on_caps": "उतरा: {date}",
+  "surface_impact_on": "टकराया: {date}",
   "fleet_in_orbit": "कक्षा में: {body}",
   "fleet_operating_orbit": "परिचालन कक्षा",
   "fleet_operating_sites": "परिचालन स्थल",

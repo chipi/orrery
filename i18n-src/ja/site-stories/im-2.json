@@ -2,6 +2,36 @@
   "intro": "IM-2はIntuitive Machinesの2度目の月ミッションだった。Nova-CランダーのAthenaは、2025年3月6日に南極から約160 km離れたMons Moutonに着陸した。レーザー高度計は降下の最後まで不安定な値を出し続け、Athenaは意図より速く接触して、幅20 mのクレーターの中で太陽電池パネルが太陽と反対を向いたまま横倒しで止まった。動作したのは13時間足らずだった。",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "ハードウェア",
+      "subtitle": "Nova-CランダーAthenaとNASAの氷探査実験PRIME-1",
+      "images": [
+        {
+          "src": "/images/missions/im-2/04.webp",
+          "caption": "2022年、ケネディ宇宙センターで準備される質量分析計MSolo。ドリルTRIDENTとともに、Athenaが氷を探しに南極へ運んだNASAのPRIME-1を構成した。"
+        },
+        {
+          "src": "/images/missions/im-2/05.webp",
+          "caption": "2023年11月、ケネディ宇宙センターのシミュレーションでPRIME-1の運用を予行演習する技術者たち。"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "打ち上げ",
+      "subtitle": "2025年2月26日 — ケネディ宇宙センターからFalcon 9で打ち上げ",
+      "images": [
+        {
+          "src": "/images/missions/im-2/02.webp",
+          "caption": "離昇の数時間前、39A発射施設のFalcon 9。AthenaはNASAのLunar TrailblazerおよびAstroForgeのOdinと相乗りした。"
+        },
+        {
+          "src": "/images/missions/im-2/03.webp",
+          "caption": "夜間の離昇。Athenaは8日後に月に着陸した。"
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "月面",
       "subtitle": "Mons Mouton — 2025年3月6日着陸",

@@ -3691,6 +3691,7 @@
   "surface_landed_on": "هبط في {date}",
   "surface_landing_site_caps": "موقع الهبوط",
   "surface_landed_on_caps": "هبط في {date}",
+  "surface_impact_on": "اصطدم في {date}",
   "fleet_in_orbit": "في المدار: {body}",
   "fleet_operating_orbit": "مدار التشغيل",
   "fleet_operating_sites": "مواقع التشغيل",

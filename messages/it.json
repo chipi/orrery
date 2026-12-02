@@ -3687,6 +3687,7 @@
   "surface_landed_on": "Atterrato il {date}",
   "surface_landing_site_caps": "SITO DI ATTERRAGGIO",
   "surface_landed_on_caps": "ATTERRATO IL {date}",
+  "surface_impact_on": "Impatto il {date}",
   "fleet_in_orbit": "In orbita: {body}",
   "fleet_operating_orbit": "Orbita operativa",
   "fleet_operating_sites": "Siti operativi",

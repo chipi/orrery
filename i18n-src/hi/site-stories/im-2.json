@@ -2,6 +2,36 @@
   "intro": "IM-2 Intuitive Machines का दूसरा चंद्र मिशन था। इसका Nova-C लैंडर Athena 6 मार्च 2025 को दक्षिणी ध्रुव से लगभग 160 किमी दूर Mons Mouton पर उतरा। इसके लेज़र अल्टीमीटर ने पूरे अवरोहण में शोर-भरे मान दिए; Athena इरादे से तेज़ सतह से टकराया और 20 मी चौड़े एक क्रेटर में बग़ल के बल रुका, उसके सौर पैनल सूर्य से दूर थे। यह 13 घंटे से कम काम कर सका।",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "हार्डवेयर",
+      "subtitle": "Nova-C लैंडर Athena और NASA का PRIME-1 बर्फ़ प्रयोग",
+      "images": [
+        {
+          "src": "/images/missions/im-2/04.webp",
+          "caption": "2022 में कैनेडी स्पेस सेंटर में तैयार किया जा रहा MSolo द्रव्यमान स्पेक्ट्रोमीटर। TRIDENT ड्रिल के साथ मिलकर इसने NASA का PRIME-1 बनाया, जिसे Athena बर्फ़ की खोज के लिए दक्षिणी ध्रुव तक ले गया।"
+        },
+        {
+          "src": "/images/missions/im-2/05.webp",
+          "caption": "इंजीनियर नवंबर 2023 में कैनेडी स्पेस सेंटर में एक सिमुलेशन के दौरान PRIME-1 के संचालन का अभ्यास करते हैं।"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "प्रक्षेपण",
+      "subtitle": "26 फरवरी 2025 — कैनेडी स्पेस सेंटर से Falcon 9",
+      "images": [
+        {
+          "src": "/images/missions/im-2/02.webp",
+          "caption": "उड़ान से कुछ घंटे पहले लॉन्च कॉम्प्लेक्स 39A पर Falcon 9। Athena ने यह सवारी NASA के Lunar Trailblazer और AstroForge के Odin के साथ साझा की।"
+        },
+        {
+          "src": "/images/missions/im-2/03.webp",
+          "caption": "रात में प्रक्षेपण। Athena आठ दिन बाद चंद्रमा पर उतरा।"
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "सतह",
       "subtitle": "Mons Mouton — 6 मार्च 2025 को उतरा",

@@ -2,6 +2,32 @@
   "intro": "Blue Ghost Mission 1 è stato il primo allunaggio di Firefly Aerospace, svolto per la NASA con dieci strumenti. Dopo un'accensione di frenata di nove minuti e una lenta discesa finale sui propulsori, è atterrato in posizione verticale a Mare Crisium, vicino a Mons Latreille, il 2 marzo 2025, entro il suo bersaglio di 100 m. Ha operato per più di 14 giorni, per un intero giorno lunare, e ha inviato più di 119 GB di dati.",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "Equipaggiamento",
+      "subtitle": "Lander Blue Ghost di Firefly — dieci strumenti NASA",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/02.webp",
+          "caption": "Blue Ghost dentro la carenatura del Falcon 9 prima del lancio. Condivideva il razzo con il lander RESILIENCE di ispace."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/04.webp",
+          "caption": "SCALPSS 1.1, uno degli strumenti NASA a bordo: telecamere stereo che hanno ripreso come il getto del motore disturbava il suolo lunare prima, durante e dopo il contatto con la superficie."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Lancio",
+      "subtitle": "15 gennaio 2025 — Falcon 9 dal Kennedy Space Center",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/03.webp",
+          "caption": "Il Falcon 9 si allontana dal Launch Complex 39A. Blue Ghost ha trascorso settimane in orbita terrestre e poi in orbita lunare, ed è atterrato 46 giorni dopo il lancio."
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "Superficie",
       "subtitle": "Mare Crisium — allunaggio il 2 marzo 2025",
@@ -13,6 +39,10 @@
         {
           "src": "/images/fleet-galleries/blue-ghost/01.webp",
           "caption": "Il lander visto dall'alto dal Lunar Reconnaissance Orbiter, a 18.5623 N, 61.8103 E."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/05.webp",
+          "caption": "Tramonto nel sito di atterraggio, visto da una delle telecamere SCALPSS, che scattava un'immagine ogni 10 minuti mentre il Sole calava. Il lander si è fermato, come previsto, poche ore dopo l'inizio della notte lunare."
         }
       ]
     }

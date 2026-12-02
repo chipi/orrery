@@ -2,6 +2,36 @@
   "intro": "IM-2 è stata la seconda missione lunare di Intuitive Machines. Il suo lander Nova-C, Athena, è atterrato il 6 marzo 2025 su Mons Mouton, a circa 160 km dal polo sud. Il suo altimetro laser ha dato letture disturbate per tutta la discesa; Athena ha toccato la superficie più velocemente del previsto ed è rimasto su un fianco in un cratere largo 20 m, con i pannelli solari rivolti lontano dal Sole. Ha funzionato per meno di 13 ore.",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "Equipaggiamento",
+      "subtitle": "Lander Nova-C Athena ed esperimento NASA PRIME-1 sul ghiaccio",
+      "images": [
+        {
+          "src": "/images/missions/im-2/04.webp",
+          "caption": "Lo spettrometro di massa MSolo in preparazione al Kennedy Space Center nel 2022. Insieme al trapano TRIDENT formava PRIME-1 della NASA, che Athena ha portato al polo sud in cerca di ghiaccio."
+        },
+        {
+          "src": "/images/missions/im-2/05.webp",
+          "caption": "Ingegneri provano le operazioni di PRIME-1 in una simulazione al Kennedy Space Center nel novembre 2023."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Lancio",
+      "subtitle": "26 febbraio 2025 — Falcon 9 dal Kennedy Space Center",
+      "images": [
+        {
+          "src": "/images/missions/im-2/02.webp",
+          "caption": "Il Falcon 9 sul Launch Complex 39A poche ore prima del decollo. Athena condivideva il passaggio con Lunar Trailblazer della NASA e Odin di AstroForge."
+        },
+        {
+          "src": "/images/missions/im-2/03.webp",
+          "caption": "Decollo di notte. Athena è atterrato sulla Luna otto giorni dopo."
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "Superficie",
       "subtitle": "Mons Mouton — atterraggio il 6 marzo 2025",

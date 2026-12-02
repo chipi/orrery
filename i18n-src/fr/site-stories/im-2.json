@@ -2,6 +2,36 @@
   "intro": "IM-2 a été la deuxième mission lunaire d'Intuitive Machines. Son atterrisseur Nova-C, Athena, s'est posé le 6 mars 2025 sur Mons Mouton, à environ 160 km du pôle sud. Son altimètre laser a donné des mesures bruitées pendant toute la descente ; Athena a touché la surface plus vite que prévu et s'est immobilisé sur le flanc dans un cratère de 20 m de large, ses panneaux solaires tournés à l'opposé du Soleil. Il a fonctionné moins de 13 heures.",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "Le matériel",
+      "subtitle": "Atterrisseur Nova-C Athena et expérience PRIME-1 de la NASA sur la glace",
+      "images": [
+        {
+          "src": "/images/missions/im-2/04.webp",
+          "caption": "Le spectromètre de masse MSolo en préparation au Centre spatial Kennedy en 2022. Avec la foreuse TRIDENT, il formait PRIME-1 de la NASA, qu'Athena a emporté au pôle sud pour chercher de la glace."
+        },
+        {
+          "src": "/images/missions/im-2/05.webp",
+          "caption": "Des ingénieurs répètent les opérations de PRIME-1 lors d'une simulation au Centre spatial Kennedy en novembre 2023."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Le lancement",
+      "subtitle": "26 février 2025 — Falcon 9 depuis le Centre spatial Kennedy",
+      "images": [
+        {
+          "src": "/images/missions/im-2/02.webp",
+          "caption": "Le Falcon 9 sur le complexe de lancement 39A quelques heures avant le décollage. Athena partageait le lancement avec Lunar Trailblazer de la NASA et Odin d'AstroForge."
+        },
+        {
+          "src": "/images/missions/im-2/03.webp",
+          "caption": "Décollage de nuit. Athena s'est posé sur la Lune huit jours plus tard."
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "La surface",
       "subtitle": "Mons Mouton — alunissage le 6 mars 2025",

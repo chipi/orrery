@@ -3687,6 +3687,7 @@
   "surface_landed_on": "착륙 {date}",
   "surface_landing_site_caps": "착륙 지점",
   "surface_landed_on_caps": "착륙 {date}",
+  "surface_impact_on": "충돌 {date}",
   "fleet_in_orbit": "궤도: {body}",
   "fleet_operating_orbit": "운용 궤도",
   "fleet_operating_sites": "운용 지점",

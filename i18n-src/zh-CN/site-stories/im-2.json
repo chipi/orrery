@@ -2,6 +2,36 @@
   "intro": "IM-2是Intuitive Machines的第二次月球任务。其Nova-C着陆器Athena于2025年3月6日在距南极约160 km的Mons Mouton着陆。它的激光高度计在整个下降过程中读数噪声很大；Athena以比预期更快的速度撞上月面，侧躺在一个直径20 m的撞击坑里，太阳能板背向太阳。它工作了不到13小时。",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "硬件",
+      "subtitle": "Nova-C着陆器Athena与NASA的PRIME-1冰实验",
+      "images": [
+        {
+          "src": "/images/missions/im-2/04.webp",
+          "caption": "2022年在肯尼迪航天中心准备中的MSolo质谱仪。它与TRIDENT钻机一起组成NASA的PRIME-1，由Athena带往南极寻找冰。"
+        },
+        {
+          "src": "/images/missions/im-2/05.webp",
+          "caption": "2023年11月，工程师在肯尼迪航天中心的模拟中演练PRIME-1的操作。"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "发射",
+      "subtitle": "2025年2月26日——Falcon 9自肯尼迪航天中心发射",
+      "images": [
+        {
+          "src": "/images/missions/im-2/02.webp",
+          "caption": "起飞前几小时位于39A发射台的Falcon 9。Athena与NASA的Lunar Trailblazer和AstroForge的Odin共乘。"
+        },
+        {
+          "src": "/images/missions/im-2/03.webp",
+          "caption": "夜间升空。Athena八天后在月球着陆。"
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "月面",
       "subtitle": "Mons Mouton——2025年3月6日着陆",

@@ -6559,6 +6559,11 @@
     "en": "b76ab65957",
     "tr": "b76ab65957"
   },
+  "nl|site-stories/blue-ghost-m1.json|chapters.hardware.title": {
+    "why": "nl writes the chapter title Hardware as the English word, as in the reviewed beresheet and slim stories",
+    "en": "b76ab65957",
+    "tr": "b76ab65957"
+  },
   "nl|site-stories/chandrayaan2.json|chapters.hardware.title": {
     "why": "nl writes the chapter title Hardware as the English word, as in the reviewed beresheet and slim stories",
     "en": "b76ab65957",
@@ -6610,6 +6615,11 @@
     "tr": "b76ab65957"
   },
   "nl|site-stories/im-1.json|chapters.hardware.title": {
+    "why": "nl writes the chapter title Hardware as the English word, as in the reviewed beresheet and slim stories",
+    "en": "b76ab65957",
+    "tr": "b76ab65957"
+  },
+  "nl|site-stories/im-2.json|chapters.hardware.title": {
     "why": "nl writes the chapter title Hardware as the English word, as in the reviewed beresheet and slim stories",
     "en": "b76ab65957",
     "tr": "b76ab65957"

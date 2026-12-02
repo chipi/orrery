@@ -28,6 +28,8 @@
   import { formatGet } from '$lib/fly/return-profile';
   import type { WingedProfile } from '$lib/fly/winged-profile';
   import { orbiterLook } from '$lib/three/showcase/orbiter-stance';
+  import ShotCaption from '$lib/components/ShotCaption.svelte';
+  import { wingedCaption } from '$lib/fly/shot-captions';
 
   interface Props {
     profile: WingedProfile;
@@ -50,6 +52,8 @@
   let pose = $state<WingedPose | null>(null);
   // The corner view (CSS px from the stage's top-left), up while the shot has one.
   let inset = $state<{ x: number; y: number; w: number; h: number } | null>(null);
+  let view = $state<'chase' | 'cockpit' | 'ground'>('chase');
+  let insetView = $state<'chase' | 'cockpit' | null>(null);
 
   // The X-37B's approach, airspeed and engine burn are not published (W12, operator 2026-11-27):
   // its HUD names the beats without the Shuttle's figures, and every time on it is "~".
@@ -139,16 +143,19 @@
       } as unknown as Parameters<typeof createAscentRenderer>[1],
       { iblEnabled: resolveQualitySync(page.url).iblEnabled },
     );
-    // Top right, under the clock: a 16:10 window, a third of the width (wider on a phone).
+    // Top right, under the clock: a 16:10 window, a third of the width (wider on a phone, and
+    // lower, under the shot caption that spans the phone's width).
     const insetRect = () => {
       const cw = container.clientWidth;
       const w = Math.round(Math.min(340, Math.max(150, cw * (cw < 600 ? 0.42 : 0.28))));
-      return { x: cw - w - 16, y: 86, w, h: Math.round(w * 0.625) };
+      return { x: cw - w - 16, y: cw < 600 ? 128 : 86, w, h: Math.round(w * 0.625) };
     };
     const apply = () => {
       const r = insetRect();
       pose = sceneRef.update(t, aspectOf(), r.w / r.h);
       inset = sceneRef.shot?.inset ? r : null;
+      view = sceneRef.shot?.view ?? 'chase';
+      insetView = sceneRef.shot?.inset?.view ?? null;
     };
     const draw = () =>
       ar?.render(
@@ -213,7 +220,14 @@
       data-testid="winged-inset"
       style="left:{inset.x}px;top:{inset.y}px;width:{inset.w}px;height:{inset.h}px"
       aria-hidden="true"
-    ></div>{/if}
+    ></div>
+    <div
+      class="inset-caption"
+      style="left:{inset.x}px;top:{inset.y + inset.h + 4}px;width:{inset.w}px"
+    >
+      <ShotCaption caption={insetView ? wingedCaption(profile.vehicle, insetView) : null} />
+    </div>{/if}
+  <div class="caption"><ShotCaption caption={wingedCaption(profile.vehicle, view)} /></div>
   <div class="blackout" style="opacity:{fade}" aria-hidden="true"></div>
   <div class="header">
     <div class="mission">
@@ -307,6 +321,23 @@
     border: 1px solid rgba(220, 232, 255, 0.55);
     border-radius: 3px;
     box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+  }
+  /* Which camera this is: scene content, so it stays when the HUD is hidden. */
+  .caption {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(520px, calc(100vw - 32px));
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .inset-caption {
+    position: absolute;
+    display: flex;
+    justify-content: center;
     pointer-events: none;
   }
   .hud-hidden .inset-frame {
@@ -404,6 +435,9 @@
     color: #fff;
   }
   @media (max-width: 640px) {
+    .caption {
+      top: 64px;
+    }
     .met {
       font-size: 17px;
     }

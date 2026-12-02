@@ -41,7 +41,7 @@
   import LaunchTelemetry from '$lib/components/LaunchTelemetry.svelte';
   import FlightPlan from '$lib/components/FlightPlan.svelte';
   import ShotCaption from '$lib/components/ShotCaption.svelte';
-  import { launchCaption } from '$lib/fly/shot-captions';
+  import { BOOSTER_LONG_LENS_CAPTION, launchCaption } from '$lib/fly/shot-captions';
   import AscentLosses from '$lib/components/AscentLosses.svelte';
   import {
     integrateAscent,
@@ -323,11 +323,16 @@
       ? [hudLabel('CENTRE CORE LOST'), ...(returnLost.siteNames ?? [])].join(' · ')
       : insetCaption,
   );
-  let returnScene: Omit<BoosterReturn, 'landing'> | undefined;
+  /** The tower catch plays in the same slot; only the Falcon return has a long lens. */
+  type ReturnPlayer = Omit<BoosterReturn, 'landing' | 'onLongLens'> & {
+    readonly onLongLens?: boolean;
+  };
+  let returnScene: ReturnPlayer | undefined;
   /** The scene module is imported on demand (route budget); set once the import is under way. */
   let returnLoading = false;
   let returnDisposed = false;
   let returnOn = $state(false);
+  let returnLong = $state(false);
   let insetEl: HTMLDivElement | undefined = $state();
   let insetOn = $state(false);
   let inset: LandingInset | undefined;
@@ -360,7 +365,7 @@
   /** Build the full-frame return and ready it on the renderer (its environment and shaders),
    *  posed inside its window so the flames and the smoke compile too: a seek straight into the
    *  return then cuts to a finished frame. */
-  function readyReturn(scene: Omit<BoosterReturn, 'landing'>, window: [number, number]): void {
+  function readyReturn(scene: ReturnPlayer, window: [number, number]): void {
     returnScene = scene;
     if (!ar) return;
     scene.update(window[0] + (window[1] - window[0]) * 0.8, 16 / 10);
@@ -398,6 +403,7 @@
       const h = container.clientHeight;
       const on = !!returnScene && returnScene.update(t, w / h);
       const phase = on ? returnScene!.phaseAt(t) : null;
+      returnLong = on && phase === 'return' && !!returnScene!.onLongLens;
       if (on !== returnOn || phase !== returnPhase) {
         returnOn = on;
         returnPhase = phase;
@@ -882,7 +888,11 @@
     <span class="plan-next"
       ><FlightPlan beats={planBeats} {t} clock={formatAscentClock} compact /></span
     >
-    <span class="caption"><ShotCaption caption={launchCaption(directorShot)} /></span>
+    <span class="caption"
+      ><ShotCaption
+        caption={returnLong ? BOOSTER_LONG_LENS_CAPTION : launchCaption(directorShot)}
+      /></span
+    >
   </div>
 
   <!-- Post-SECO injection-burn callout (RFC-034 §3.1): the kick/upper stage

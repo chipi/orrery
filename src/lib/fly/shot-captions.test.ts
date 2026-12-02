@@ -1,6 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { DESCENT_CAPTIONS, captionTagLabel, returnCaption } from './shot-captions';
+import {
+  BOOSTER_LONG_LENS_CAPTION,
+  DESCENT_CAPTIONS,
+  captionTagLabel,
+  launchCaption,
+  returnCaption,
+  wingedCaption,
+} from './shot-captions';
 import { RETURN_SHOTS } from '$lib/three/fly-return-scene';
 
 const LOCALES = readdirSync('messages').filter((f) => f.endsWith('.json'));
@@ -14,6 +21,10 @@ const KEYS = [
   'fly_shot_as15_still',
   'fly_shot_lrv_tv',
   'fly_shot_as17_cm',
+  'fly_shot_as11_tower',
+  'fly_shot_buran_tv',
+  'fly_shot_runway',
+  'fly_shot_booster_long',
 ];
 
 describe('shot captions', () => {
@@ -43,6 +54,26 @@ describe('shot captions', () => {
       'rover_tv_lost:camera',
       'rover_tv_track:camera',
     ]);
+  });
+
+  it("the winged returns: Buran's seat camera, the runway views after the footage, nothing else", () => {
+    const captioned: string[] = [];
+    for (const v of ['orbiter', 'x37b', 'buran'] as const)
+      for (const w of ['chase', 'cockpit', 'ground'] as const) {
+        const c = wingedCaption(v, w);
+        if (c) captioned.push(`${v}:${w}:${c.tag}`);
+      }
+    expect(captioned).toEqual([
+      'orbiter:ground:after',
+      'buran:cockpit:camera',
+      'buran:ground:after',
+    ]);
+  });
+
+  it('the launch and booster captions carry their tags', () => {
+    expect(launchCaption('tower_up')?.tag).toBe('after');
+    expect(launchCaption('wide')).toBeNull();
+    expect(BOOSTER_LONG_LENS_CAPTION.tag).toBe('after');
   });
 
   it('every caption string is translated in all 14 locales', () => {

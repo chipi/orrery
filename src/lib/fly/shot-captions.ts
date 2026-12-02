@@ -52,3 +52,26 @@ export function launchCaption(shot: string): ShotCaption | null {
 export function captionTagLabel(tag: CaptionTag): string {
   return tag === 'camera' ? m.fly_shot_tag_camera() : m.fly_shot_tag_after();
 }
+
+/** The winged returns: Buran flew uncrewed with a TV camera in its cabin (buran.ru; its mount on
+ *  the commander's seat is not confirmed), so its flight-deck view is that camera; the Shuttle's
+ *  is the crew's eye and the X-37B's nose camera is unsourced, both ours. The runway views are
+ *  after the Shuttle's and Buran's landing film; the X-37B's landings were not filmed for the
+ *  public that way (science review 2026-12-02), so its runway views are ours. */
+export function wingedCaption(
+  vehicle: 'orbiter' | 'x37b' | 'buran',
+  view: 'chase' | 'cockpit' | 'ground',
+): ShotCaption | null {
+  if (view === 'cockpit')
+    return vehicle === 'buran' ? { tag: 'camera', text: m.fly_shot_buran_tv } : null;
+  return view === 'ground' && vehicle !== 'x37b' ? { tag: 'after', text: m.fly_shot_runway } : null;
+}
+
+/** The booster return's long lens (booster-return-scene longLens): framed after the tracking
+ *  footage of the landings at the landing zones; at sea no such footage is known (science review
+ *  2026-12-02), so the drone-ship long lens, the chase, the deck view and the Falcon Heavy pair
+ *  are ours. */
+export const BOOSTER_LONG_LENS_CAPTION: ShotCaption = {
+  tag: 'after',
+  text: m.fly_shot_booster_long,
+};

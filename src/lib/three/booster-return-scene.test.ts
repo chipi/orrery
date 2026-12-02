@@ -167,10 +167,16 @@ describe('booster return long lens (W8 shot 2)', () => {
     expect(before.fov ?? 35).toBe(35);
     const lens = returnCamera(l.landingBurnS - 5, l, 3000, 1.6);
     expect(lens.fov!).toBeLessThan(10);
+    // at sea no tracking footage is known: the drone-ship long lens is not marked as after it
+    expect([before.long, lens.long]).toEqual([undefined, undefined]);
+    const lz = { ...l, site: 'landing-zone' as const };
+    expect(returnCamera(l.landingBurnS - 5, lz, 3000, 1.6).long).toBe(true);
+    expect(returnCamera(l.landingBurnS - 20, lz, 5000, 1.6).long).toBeUndefined();
     expect(lens.pos.y).toBe(12);
     expect(Math.hypot(lens.pos.x - 8, lens.pos.z)).toBeGreaterThan(1500);
     const end = returnCamera(l.touchdownS, l, FOOT_DROP_M, 1.6);
     expect(end.fov ?? 35).toBe(35);
+    expect(end.long).toBeUndefined();
   });
 
   it('widens as the booster comes down, holding its size', () => {

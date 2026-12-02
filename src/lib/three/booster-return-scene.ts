@@ -263,6 +263,9 @@ export interface ReturnCamera {
   look: THREE.Vector3;
   /** Vertical field of view, degrees; absent = the scene's 35. */
   fov?: number;
+  /** The long lens at a landing zone, framed after the tracking footage there: the scene
+   *  captions it. At sea no such footage is known, so it is not marked. */
+  long?: true;
 }
 
 /** The booster's height on screen (NDC units, 2 = the frame) in the 35-degree return camera. */
@@ -349,7 +352,14 @@ function longLens(l: BoosterReturnLanding, base: number, spec: ReturnSpec): Retu
   const seen = (spec.boosterH * Math.hypot(look.x - pos.x, look.z - pos.z)) / range;
   const fov = (2 * Math.atan(seen / 2 / range) * 180) / Math.PI / LONG_FILL;
   // Narrower than 1 degree the booster would shrink below a readable size: still too high for it.
-  return fov < 1 ? null : { pos, look, fov: Math.min(35, fov) };
+  return fov < 1
+    ? null
+    : {
+        pos,
+        look,
+        fov: Math.min(35, fov),
+        ...(l.site === 'landing-zone' && { long: true as const }),
+      };
 }
 
 /**
@@ -473,6 +483,8 @@ export interface BoosterReturn {
   update: (t: number, aspect: number) => boolean;
   /** Which part is playing at `t`: the landing (or pair), the lost centre core, or neither. */
   phaseAt: (t: number) => 'return' | 'lost' | null;
+  /** The last update framed the booster on the long lens. */
+  readonly onLongLens: boolean;
   dispose: () => void;
 }
 
@@ -630,10 +642,14 @@ export function createBoosterReturn(
     (scene.background as THREE.Color).copy(skyH);
   }
 
+  let onLongLens = false;
   return {
     scene,
     camera,
     landing,
+    get onLongLens() {
+      return onLongLens;
+    },
     phaseAt: (t) =>
       boosterReturnPose(t, landing, spec).visible ? 'return' : lostRig?.on(t) ? 'lost' : null,
     update: (t, aspect) => {
@@ -662,6 +678,7 @@ export function createBoosterReturn(
       } else if (lostRig?.on(t)) {
         cam = lostRig.update(t, aspect);
       } else return false;
+      onLongLens = !!cam.long;
       camera.position.copy(cam.pos);
       camera.lookAt(cam.look);
       camera.fov = cam.fov ?? 35;

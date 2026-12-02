@@ -169,7 +169,7 @@ function computeTimeline(
   m: Mission,
   depFallback: number,
 ): { timeline: MissionTimeline; isReturnTrip: boolean } {
-  const totalT = m.transit_days || 250;
+  const totalT = flyPathDays(m) || 250;
   const depDay = dateToSimDay(m.departure_date) ?? depFallback;
   const isReturnTrip = m.round_trip === true;
   const flybyOffset = totalT;
@@ -323,6 +323,22 @@ const FLY_TARGET: Record<string, DestinationId> = {
   'near-shoemaker': 'eros',
   ulysses: 'jupiter',
 };
+
+/** Flyby missions whose /fly path runs on past the target to the record's last flyby: Giotto
+ *  was a flyby probe, and Halley (1986) was the first of its three encounters, then Earth (1990)
+ *  and Grigg-Skjellerup (1992), operator 2026-12-01. Ending the path at Halley left the craft
+ *  parked there, reading ARRIVED, with two encounters still ahead. */
+const FLY_PATH_TO_LAST_FLYBY = new Set(['giotto']);
+
+/** The MET /fly's outbound path ends at: transit_days, or the last flyby for the missions above. */
+export function flyPathDays(m: Pick<Mission, 'id' | 'transit_days' | 'flight'>): number {
+  const transit = m.transit_days ?? 0;
+  if (!FLY_PATH_TO_LAST_FLYBY.has(m.id)) return transit;
+  const flybys = (m.flight?.events ?? [])
+    .filter((e) => e.type === 'flyby' && e.met_days != null)
+    .map((e) => e.met_days!);
+  return Math.max(transit, ...flybys);
+}
 
 /** The heliocentric body /fly flies a mission to, or null when /fly has no body for it
  *  (Parker and Solar Orbiter end at a perihelion): the scene then keeps Mars as
@@ -482,8 +498,8 @@ export function computeMissionApply(
       // 0..2451 (arr_day - dep_day), so outPts[39] (where the ship
       // looks up its position at t≈0.08) is at spline-MET ~568 not
       // MET 193 — every planet anchor drifts further outboard than
-      // it should. transit_days is the canonical arrival MET.
-      const arrMet = m.transit_days ?? 0;
+      // it should. flyPathDays (transit_days, or the last flyby) is where the path ends.
+      const arrMet = flyPathDays(m);
       const inMission = remapped.filter((wp) => {
         const met = parseWaypointDateToMet(wp.date, m.departure_date!);
         return !isNaN(met) && met <= arrMet + 1;
@@ -497,12 +513,20 @@ export function computeMissionApply(
       // = 4.9 days/sample, so the lerp lands within a few fractions
       // of an AU of every waypoint. A dense path gets 2 samples per waypoint (up to 2400):
       // BepiColombo's and MESSENGER's 88-day Mercury loops at 500 samples were ~25°-a-step
-      // polygons.
+      // polygons. A path that runs on past its target (Giotto) gets a sample a day where the
+      // cap allows: the target is then mid-path, not the exact end point, and at 3.9 days a
+      // sample the lerp put the ship 0.004 AU (640,000 km) off Halley, passed at 596 km and
+      // moving 0.024 AU a day at perihelion.
       const pathPts = inMission.length >= 2 ? inMission : remapped;
+      const metOf = (wp: TrajectoryWaypoint) => parseWaypointDateToMet(wp.date, m.departure_date!);
+      const spanDays =
+        arrMet > (m.transit_days ?? 0)
+          ? Math.ceil(metOf(pathPts[pathPts.length - 1]) - metOf(pathPts[0])) || 0
+          : 0;
       const samples = buildSplineFromTrajectoryWaypoints(
         pathPts,
         m.departure_date,
-        Math.min(2400, Math.max(500, 2 * pathPts.length)),
+        Math.min(2400, Math.max(500, 2 * pathPts.length, spanDays + 1)),
       );
       if (samples && samples.length >= 2) {
         splineOut = samples.map((p) => ({ x: p.x, y: p.y, z: p.z }));

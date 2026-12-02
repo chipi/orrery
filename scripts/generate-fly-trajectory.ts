@@ -17,7 +17,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { earthPos, destinationPos } from '../src/lib/physics/transfer/mission-arc';
-import { labelToPlanetId } from '../src/lib/fly-mission-apply';
+import { flyPathDays, labelToPlanetId } from '../src/lib/fly-mission-apply';
 import { dateToSimDay } from '../src/lib/sim-day';
 import { lambertLeg } from './lib/conic-leg';
 import type { DestinationId } from '../src/lib/physics/transfer/lambert-grid.constants';
@@ -28,6 +28,7 @@ mkdirSync(OUT, { recursive: true });
 
 interface MissionFile {
   departure_date: string;
+  id: string;
   transit_days: number;
   flight?: { events?: { type: string; met_days: number; label?: string }[] };
 }
@@ -50,6 +51,16 @@ const findMission = (id: string): MissionFile => {
 const SUN_PERIHELION_AU: Record<string, number> = {
   'parker-solar-probe': 0.166,
   'solar-orbiter': 0.515,
+};
+
+/** Flybys of a body /fly has no ephemeris for, placed by where the craft was: heliocentric
+ *  distance (AU) and the angle ahead of Earth, prograde. Giotto at Grigg-Skjellerup,
+ *  1992-07-10: 215 million km (1.44 AU) from Earth (ESA, "Giotto's second comet encounter"),
+ *  at the comet's 1992 perihelion distance, ~0.99 AU; the law of cosines then puts it ~91°
+ *  from Earth, ahead, since Giotto's 0.73–1.04 AU orbit after the 1990 Earth flyby ran faster
+ *  than Earth's (the side is inferred from that, not read). */
+const ENCOUNTER_FIX: Record<string, { label: RegExp; r: number; aheadDeg: number }[]> = {
+  giotto: [{ label: /grigg[-\s]skjellerup/i, r: 0.99, aheadDeg: 91 }],
 };
 
 /** The prograde conic from (r1, θ1) at MET t1 down to perihelion rp at MET tp: the
@@ -94,7 +105,7 @@ for (const id of process.argv.slice(2)) {
   const dep = m.departure_date as string;
   const depDay = dateToSimDay(dep) as number;
   const events: { type: string; met_days: number; label?: string }[] = m.flight?.events ?? [];
-  const arrMet = m.transit_days as number;
+  const arrMet = flyPathDays(m);
   const anchors: {
     met: number;
     label: string;
@@ -118,6 +129,24 @@ for (const id of process.argv.slice(2)) {
     if (e.met_days <= 0 || e.met_days > arrMet + 1) continue;
     if (e.type !== 'flyby' && e.type !== 'edl_or_oi' && e.type !== 'arrival') continue;
     const body = labelToPlanetId(e.label ?? '');
+    const fix = ENCOUNTER_FIX[id]?.find((f) => f.label.test(e.label ?? ''));
+    if (!body && fix && e.type === 'flyby') {
+      const a = earthPos(depDay + e.met_days);
+      const b = earthPos(depDay + e.met_days + 1);
+      const th0 = Math.atan2(a.z, a.x);
+      const prograde = Math.sign(Math.sin(Math.atan2(b.z, b.x) - th0)) || 1;
+      const th = th0 + prograde * ((fix.aheadDeg * Math.PI) / 180);
+      anchors.push({
+        met: e.met_days,
+        // unlabelled: /fly snaps a labelled waypoint onto its body, and there is none here
+        label: '',
+        body: 'encounter',
+        stays: false,
+        x: fix.r * Math.cos(th),
+        z: fix.r * Math.sin(th),
+      });
+      continue;
+    }
     if (!body) continue;
     if (anchors.some((a) => Math.abs(a.met - e.met_days) < 1)) continue;
     anchors.push({
@@ -227,6 +256,6 @@ for (const id of process.argv.slice(2)) {
   };
   writeFileSync(resolve(OUT, `${id}.json`), JSON.stringify(file, null, 1) + '\n');
   console.log(
-    `${id}: ${anchors.length} anchors (${anchors.map((a) => a.label.split(' ')[0]).join(', ')}), ${waypoints.length} waypoints, ${solved} conic legs, ${estimated} estimated`,
+    `${id}: ${anchors.length} anchors (${anchors.map((a) => a.label.split(' ')[0] || a.body).join(', ')}), ${waypoints.length} waypoints, ${solved} conic legs, ${estimated} estimated`,
   );
 }

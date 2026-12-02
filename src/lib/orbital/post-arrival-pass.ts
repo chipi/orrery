@@ -1,7 +1,8 @@
 /**
  * Flybys after a one-way mission's arrival event (Lucy after Eurybates, New
- * Horizons at Arrokoth, Parker's later perihelia and Venus assists, Giotto at
- * Grigg-Skjellerup). The outbound arc ends at the arrival, so there is no
+ * Horizons at Arrokoth, Parker's later perihelia and Venus assists). Giotto is
+ * not one: its path runs on to Grigg-Skjellerup (flyPathDays). The outbound
+ * arc ends at the arrival, so there is no
  * trajectory under these events: the flyby cinema gives the ship a stylised
  * pass beside the body instead, and the epilogue waits until the window closes
  * (flyby review call 3).

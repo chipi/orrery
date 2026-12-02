@@ -164,7 +164,7 @@ describe('buildMilestoneScreens', () => {
   });
 
   it('draws none while the ship flies a pass off the arc (a flyby after the arrival)', () => {
-    // Giotto at Grigg-Skjellerup sits at the arc's end, under the Halley arrival chip.
+    // New Horizons at Arrokoth sits at the arc's end, under the Pluto arrival chip.
     const out = buildMilestoneScreens({
       viewMode: 'heliocentric',
       container,

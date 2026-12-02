@@ -11,7 +11,12 @@ import {
   type TrajectoryOverride,
 } from './fly-mission-apply';
 import { ARC_STEPS } from './fly-moon-arc';
-import { destinationPos, marsPos, spacecraftPos } from '$lib/physics/transfer/mission-arc';
+import {
+  destinationPos,
+  earthPos,
+  marsPos,
+  spacecraftPos,
+} from '$lib/physics/transfer/mission-arc';
 import { fdPhaseId } from '$lib/fly/fly-frame-selectors';
 import { resolveLauncher } from '$lib/physics/ascent/launch-profile-registry';
 import type { Mission } from '$types/mission';
@@ -770,12 +775,16 @@ describe('a sample return stays at its target until it leaves', () => {
 
   it('Hayabusa and Hayabusa2 leave their asteroids on the recorded departure, Hayabusa2 off its spline', async () => {
     const { readFileSync } = await import('node:fs');
-    const traj = JSON.parse(readFileSync('static/data/trajectories/hayabusa2.json', 'utf8'));
-    for (const [path, met, target, override] of [
-      ['itokawa/hayabusa1', 1447, 'itokawa', undefined],
-      ['asteroid/hayabusa2', 1806, 'ryugu', { waypoints: traj.waypoints }],
+    // the files /fly loads (flyTrajectoryPath), not /explore's
+    const fly = (id: string) => ({
+      waypoints: JSON.parse(readFileSync(`static/data/fly-trajectories/${id}.json`, 'utf8'))
+        .waypoints,
+    });
+    for (const [path, met, target, id] of [
+      ['itokawa/hayabusa1', 1447, 'itokawa', 'hayabusa1'],
+      ['asteroid/hayabusa2', 1806, 'ryugu', 'hayabusa2'],
     ] as const) {
-      const r = computeMissionApply(await load(path), DEFAULTS, override);
+      const r = computeMissionApply(await load(path), DEFAULTS, fly(id));
       expect(r.timeline.ret_day! - r.timeline.dep_day).toBe(met);
       expect(at(r, met - 10).phase).toBe('arrived');
       expect(at(r, met + 10).phase).toBe('return');
@@ -786,6 +795,30 @@ describe('a sample return stays at its target until it leaves', () => {
       const asteroid = destinationPos(r.timeline.ret_day!, target);
       expect(Math.hypot(r.retPts[0].x - asteroid.x, r.retPts[0].z - asteroid.z)).toBeLessThan(1e-6);
     }
+  });
+
+  it('Giotto flies on past Halley to Earth and Grigg-Skjellerup, and reads ARRIVED only after', async () => {
+    const { readFileSync } = await import('node:fs');
+    const m = await load('comet/giotto');
+    const waypoints = JSON.parse(
+      readFileSync('static/data/fly-trajectories/giotto.json', 'utf8'),
+    ).waypoints;
+    const r = computeMissionApply(m, DEFAULTS, { waypoints });
+    expect(r.timeline.arr_day - r.timeline.dep_day).toBe(2565);
+    const d0 = r.timeline.dep_day;
+    const halley = destinationPos(d0 + 255, 'halley');
+    const atHalley = at(r, 255).pos;
+    // within the comet's drawn radius (0.35 / 80 AU)
+    expect(Math.hypot(atHalley.x - halley.x, atHalley.z - halley.z)).toBeLessThan(0.35 / 80);
+    const earth = earthPos(d0 + 1826);
+    const atEarth = at(r, 1826).pos;
+    expect(Math.hypot(atEarth.x - earth.x, atEarth.z - earth.z)).toBeLessThan(0.01);
+    // ESA: the Grigg-Skjellerup pass was ~215 million km (1.44 AU) from Earth
+    const gs = at(r, 2565).pos;
+    const e2 = earthPos(d0 + 2565);
+    expect(Math.hypot(gs.x - e2.x, gs.z - e2.z)).toBeCloseTo(1.44, 1);
+    for (const met of [300, 1000, 2000, 2564]) expect(at(r, met).phase).toBe('outbound');
+    expect(at(r, 2600).phase).toBe('arrived');
   });
 
   it('a round trip whose record names no departure keeps its return from the arrival', () => {

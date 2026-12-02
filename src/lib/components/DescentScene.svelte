@@ -53,6 +53,9 @@
   import { onLayerChange } from '$lib/science-layers';
   import ScienceChip from '$lib/components/ScienceChip.svelte';
   import FlightPlan from '$lib/components/FlightPlan.svelte';
+  import ShotCaption from '$lib/components/ShotCaption.svelte';
+  import { DESCENT_CAPTIONS } from '$lib/fly/shot-captions';
+  import type { DescentShotKind } from '$lib/orbital/descent-director';
   import { DESCENT_FORCE_LAYER_ENTRIES } from '$lib/orbital/descent-force-layers';
 
   interface DescentDossier {
@@ -174,6 +177,7 @@
   let loop: AnimateLoop | undefined;
 
   let liveState = $state<DescentState>(untrack(() => summary.states[0]));
+  let liveShot = $state<DescentShotKind>('wide');
   let flashing = $state(false);
   let flashProgress = $state(0);
   const FLASH_S = 1.2;
@@ -309,6 +313,7 @@
       // before (a scrub kept the old tilt).
       sceneObj!.setState(s, tt > 2 ? sampleDescentAt(summary.states, tt - 2) : undefined);
       liveState = s;
+      liveShot = sceneObj!.shotKind;
     };
     applyState();
     // ?debug=1 (dev): seek into the landed hold, which the page's __descentSetT cannot reach (it
@@ -405,6 +410,7 @@
       data-testid="descent-status">{hudLabel(status)}</span
     >
   </div>
+  <div class="caption"><ShotCaption caption={DESCENT_CAPTIONS[liveShot]} /></div>
 
   <!-- EDL indicators — parachute + retro lamps (planetary), or the Earth capsule
        blackout → drogue → main sequence (RFC-034 §13). -->
@@ -583,6 +589,7 @@
   .header,
   .clock,
   .lamps,
+  .caption,
   .dossier,
   .timeline,
   .readouts {
@@ -705,6 +712,22 @@
   }
   .status.land {
     color: #6ff0a0;
+  }
+  /* Under the lamps, which sit at a fixed height under the clock. */
+  .caption {
+    position: absolute;
+    top: 130px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 32px));
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  /* The caption says which frames are a real camera's, so it stays when the HUD is hidden (the
+     phone default), alone at the top. */
+  .descent.hud-hidden .caption {
+    top: 16px;
   }
   .lamps {
     position: absolute;

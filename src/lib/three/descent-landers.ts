@@ -319,7 +319,7 @@ function plantedFlag(k: number): THREE.Group {
   return holder;
 }
 
-/** The rover parked where the crew left it (W8 shot 15, AS15-88-11863): to the right of the LM
+/** The rover parked where the crew left it (W8 shot 15, AS15-88-11866): to the right of the LM
  *  seen from the front, the flag on the left; about 8 m out and nearer the photographer, broadside, an estimate from the photo. In metres at
  *  `k` scene units per metre. Null before the rovers family is loaded. */
 function parkedRover(k: number): THREE.Group | null {
@@ -428,7 +428,7 @@ export function detailedDescentLander(siteId: string, tier0: THREE.Group): THREE
   if (J_MISSIONS.has(siteId)) {
     // The rover rides folded in its bay down to the surface and stays there: the crew unloaded it
     // hours later. Parked beside the LM only in the surface still, a photo from days later
-    // (AS15-88-11863); swapped at touchdown it jumped out of the bay in the landed orbit (W8-S23e).
+    // (AS15-88-11866); swapped at touchdown it jumped out of the bay in the landed orbit (W8-S23e).
     const folded = craft.getObjectByName('lrv-folded');
     if (folded) folded.userData.stillHidden = true;
     const parked = parkedRover(k);

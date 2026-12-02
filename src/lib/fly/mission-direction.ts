@@ -75,7 +75,7 @@ export const CURATED: Readonly<Record<string, Curated>> = {
     signature: 'shadow',
     tone: 'triumph',
     source:
-      'NASA, "Blue Ghost Lands on Moon" (2 Mar 2025): the lander’s shadow on Mare Crisium, Earth above, from its deck cameras',
+      'NASA, "Blue Ghost Lands on Moon" (2 Mar 2025): the lander’s shadow on Mare Crisium, Earth above, from its top-deck wide-lens camera',
   },
   perseverance: {
     eyes: ['descent_cam', 'arm_cam'],
@@ -119,7 +119,7 @@ export const CURATED: Readonly<Record<string, Curated>> = {
   apollo15: {
     signature: 'rover_still',
     source:
-      'NASA, AS15-88-11863: Irwin, the LM Falcon and the first Lunar Roving Vehicle below Hadley Delta',
+      'NASA, AS15-88-11866: Irwin salutes by the flag, the LM Falcon and the Lunar Roving Vehicle below Hadley Delta (photo by Scott)',
   },
   apollo17: {
     signature: 'csm_window',

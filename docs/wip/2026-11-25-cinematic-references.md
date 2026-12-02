@@ -50,7 +50,7 @@ operator re-sent 16 Google image-search screenshots, kept in `docs/wip/2026-11-2
 | 32 | Curiosity, Perseverance, Opportunity (real) | Selfies on Mars: the rover filling the frame, the mast close, the plain behind |
 | 33 | Curiosity (real) | The dusty selfie: rover three-quarter, wide lens, flat rock slabs in the foreground, a dusty pink sky |
 | 34, 35, 36 | Perseverance, Curiosity (real and NASA art) | The sky crane from above and from the side: the rover on its cables, four plumes blowing dust, the descent stage's shadow |
-| 37, 38, 39 | Apollo 11, 15 (real) | Surface stills: the LRV and Irwin by Hadley Delta, the salute with flag, LM and rover (AS15-88-11863), AS11-40-5927 the LM with Aldrin |
+| 37, 38, 39 | Apollo 11, 15 (real) | Surface stills: the LRV and Irwin by Hadley Delta, the salute with flag, LM and rover (AS15-88-11866), AS11-40-5927 the LM with Aldrin |
 | 40, 41 | Apollo 13 (film) | The Saturn V's liftoff straight down from above, the cloud spreading over the pad roads; up the red umbilical tower and arms |
 | 42 | Alien (film) | A big craft from underneath, landing lights carving fog |
 | 43, 44 | Gravity (film) | The astronaut large in the foreground, the station small behind over Earth; the Soyuz at the station with its parachute spilling |

@@ -30,6 +30,7 @@ import {
   descentPoseAt,
   LEG_FISHEYE_DEG,
   shotAt,
+  type DescentShotKind,
 } from '../orbital/descent-director';
 import { lunarSkyAt, surfaceVector, type LunarSky } from '../orbital/lunar-sky';
 import { createDustStream } from './descent-dust';
@@ -214,6 +215,8 @@ export interface DescentScene extends FlightPhaseScene<DescentState> {
   /** `prior`: the state a moment earlier on the trajectory, from which an airless lander's
    *  braking attitude is read (scrub-exact). */
   setState(s: DescentState, prior?: DescentState): void;
+  /** The director's shot at the last setState(), for the camera caption. */
+  readonly shotKind: DescentShotKind;
 }
 
 /** The key light's colour on a landing in the lunar night. */
@@ -1214,6 +1217,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   // IM-1's landing frames are ultra-wide, the legs bent round the bottom and the hull squeezed at
   // the edge (Intuitive Machines, 28 Feb 2024): the leg shot is a full-frame fisheye.
   let fisheye: number | null = null;
+  let shotKind: DescentShotKind = 'wide';
   let activePhaseKind = 'ballistic_entry';
 
   // Powered-descent attitude on an airless body: the lander points its engine along its
@@ -1950,6 +1954,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     // lander's pitch-over); the ground shot of the last seconds stays on the surface.
     const noSky = small || body === 'moon' || body === 'mercury';
     const fixedKind = shotAt(shots, s.t).kind;
+    shotKind = fixedKind;
     if (noSky && s.altM > 3 && pose.pos[1] < 0 && fixedKind !== 'ground' && fixedKind !== 'leg')
       pose.pos[1] = -pose.pos[1];
     camera.position.set(pose.pos[0], camY + pose.pos[1], pose.pos[2]);
@@ -2183,6 +2188,9 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     setAspect,
     get activePhaseKind() {
       return activePhaseKind;
+    },
+    get shotKind() {
+      return shotKind;
     },
     setForcesVisible,
     setForceVisible,

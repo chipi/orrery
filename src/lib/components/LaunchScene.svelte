@@ -40,6 +40,8 @@
   import { resolveLaunchGround } from '$lib/three/launch-ground';
   import LaunchTelemetry from '$lib/components/LaunchTelemetry.svelte';
   import FlightPlan from '$lib/components/FlightPlan.svelte';
+  import ShotCaption from '$lib/components/ShotCaption.svelte';
+  import { launchCaption } from '$lib/fly/shot-captions';
   import AscentLosses from '$lib/components/AscentLosses.svelte';
   import {
     integrateAscent,
@@ -880,6 +882,7 @@
     <span class="plan-next"
       ><FlightPlan beats={planBeats} {t} clock={formatAscentClock} compact /></span
     >
+    <span class="caption"><ShotCaption caption={launchCaption(directorShot)} /></span>
   </div>
 
   <!-- Post-SECO injection-burn callout (RFC-034 §3.1): the kick/upper stage
@@ -1129,6 +1132,16 @@
     }
     .launch.hud-hidden .clock {
       max-width: 148px;
+    }
+    /* The compact clock is a top-right corner chip: the caption spans the row under it. */
+    .launch.hud-hidden .caption {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: calc(100vw - 24px);
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
     }
     .launch.hud-hidden .mission {
       font-size: 20px;

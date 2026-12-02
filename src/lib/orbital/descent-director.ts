@@ -419,7 +419,7 @@ function shotPoseAt(
   }
 
   if (sh.kind === 'still' && subject.metre) {
-    // AS15-88-11863: from the ground at a crewman's chest height (the Hasselblad rode on the
+    // AS15-88-11866: from the ground at a crewman's chest height (the Hasselblad rode on the
     // suit's front), some 17 m out (farther on a phone, to keep the flag and the rover in): the LM square in the frame, the flag left of the
     // ladder, the rover parked to its right, the horizon a third of the way up. The 60 mm lens on
     // 55 mm square film sees about 49° across; a phone's narrow frame opens up to keep the flag

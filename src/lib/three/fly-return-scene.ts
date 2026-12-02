@@ -236,6 +236,7 @@ const SHOT_IDS: ReadonlySet<string> = new Set<ReturnShot>([
 
 /** True when the name is a shot the scene can play (a profile's camera.shots is checked with it). */
 export const isReturnShot = (v: string): v is ReturnShot => SHOT_IDS.has(v);
+export const RETURN_SHOTS = [...SHOT_IDS] as ReturnShot[];
 
 /** The shot of a beat for one mission: the profile's camera style over the default table. */
 export function shotFor(beat: ReturnBeat, p?: Pick<ReturnProfile, 'camera'>): ReturnShot {

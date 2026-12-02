@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 /**
  * W8-S23e/f: a far mountain behind a surface still, where the photo it matches shows one: Hadley
- * Delta behind the LM in AS15-88-11863, Mount Sharp "poking up just behind Curiosity's mast" in the
+ * Delta behind the LM in AS15-88-11866, Mount Sharp "poking up just behind Curiosity's mast" in the
  * MAHLI selfie PIA22207 (JPL). The ground is a texture with no relief at that range, so the
  * mountain is a silhouette standing on the horizon behind the subject, turned to the camera. Its
  * size is an angle (ESTIMATE, read off those photos), not the mountain's true height and range:

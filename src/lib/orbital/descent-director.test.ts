@@ -279,7 +279,7 @@ describe('the leg camera (W8 shot 5)', () => {
   );
 });
 
-// W8 shot 15: AS15-88-11863, the LM, flag and rover from the ground at chest height.
+// W8 shot 15: AS15-88-11866, the LM, flag and rover from the ground at chest height.
 describe('the Apollo surface still (W8 shot 15)', () => {
   const EV = [
     { type: 'retro_ignition', t: 0 },

@@ -9,6 +9,8 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
   import * as m from '$lib/paraglide/messages';
+  import ShotCaption from '$lib/components/ShotCaption.svelte';
+  import { returnCaption } from '$lib/fly/shot-captions';
   import { base } from '$app/paths';
   import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
   import { createAnimateLoop, type AnimateLoop } from '$lib/three/animate-loop';
@@ -245,6 +247,8 @@
     <span class="compressed">{m.fly_return_compressed()}</span>
   </div>
 
+  <div class="caption"><ShotCaption caption={pose ? returnCaption(pose.shot) : null} /></div>
+
   {#if pose}
     <div class="beat-label" data-testid="return-beat" data-beat={pose.beat} aria-live="polite">
       {beatLabel[pose.beat]()}
@@ -410,6 +414,16 @@
     letter-spacing: 2px;
     color: #f0d8bf;
   }
+  .caption {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(520px, calc(100vw - 32px));
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
   .beat-label {
     position: absolute;
     left: 50%;
@@ -474,6 +488,9 @@
     }
     .skip {
       bottom: 84px;
+    }
+    .caption {
+      top: 64px;
     }
   }
 </style>

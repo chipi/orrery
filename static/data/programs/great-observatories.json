@@ -44,7 +44,10 @@
       "name": "Nancy Grace Roman",
       "year": 2026,
       "note": "the next in the NASA lineage — a wide-field infrared survey telescope with a field of view over a hundred times Hubble's, built to map the universe rather than stare at one patch of it"
-    }
+    },
+    { "linked_id": "hubble", "ref": "mission", "year": 1990 },
+    { "linked_id": "compton-gro", "ref": "mission", "year": 1991 },
+    { "linked_id": "chandra", "ref": "mission", "year": 1999 }
   ],
   "related_programs": [
     "space-shuttle",

@@ -91,6 +91,7 @@
     }
   ],
   "link_labels": {
+    "/iss": "ISS — la station en 3D",
     "/earth": "Terre — orbites, rendez-vous et sites de lancement",
     "/fleet?id=iss": "Flotte — la Station spatiale internationale",
     "/programs/mir": "Mir — la station dont l'ISS a hérité",

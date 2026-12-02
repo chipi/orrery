@@ -63,7 +63,9 @@
       "ref": "mission",
       "year": 2024,
       "note": "the first commercial spacewalk, from a Crew Dragon in a newly-designed SpaceX suit"
-    }
+    },
+    { "linked_id": "falcon-heavy-demo", "ref": "mission", "year": 2018 },
+    { "linked_id": "crew-dragon-demo-2", "ref": "mission", "year": 2020 }
   ],
   "related_programs": [
     "iss",

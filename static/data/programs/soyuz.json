@@ -17,7 +17,11 @@
     { "linked_id": "baikonur-1-5", "ref": "fleet", "role": "launch-site" },
     { "linked_id": "soyuz", "ref": "fleet", "role": "launcher" },
     { "linked_id": "saturn-ib", "ref": "fleet", "role": "launcher (Apollo-Soyuz)" },
-    { "linked_id": "apollo-csm-block-ii", "ref": "fleet", "role": "spacecraft (Apollo-Soyuz)" }
+    { "linked_id": "apollo-csm-block-ii", "ref": "fleet", "role": "spacecraft (Apollo-Soyuz)" },
+    { "linked_id": "soyuz-19", "ref": "mission", "year": 1975 },
+    { "linked_id": "soyuz-t-13", "ref": "mission", "year": 1985 },
+    { "linked_id": "soyuz-t-15", "ref": "mission", "year": 1986 },
+    { "linked_id": "soyuz-tm-31", "ref": "mission", "year": 2000 }
   ],
   "related_programs": ["voskhod", "salyut", "apollo"],
   "see_also": [

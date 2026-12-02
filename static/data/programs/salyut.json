@@ -21,7 +21,8 @@
     { "linked_id": "salyut-7", "ref": "mission", "year": 1982 },
     { "linked_id": "soyuz-t-13", "ref": "mission", "year": 1985 },
     { "linked_id": "soyuz", "ref": "fleet", "role": "launcher" },
-    { "linked_id": "soyuz-7k-ok", "ref": "fleet", "role": "spacecraft" }
+    { "linked_id": "soyuz-7k-ok", "ref": "fleet", "role": "spacecraft" },
+    { "linked_id": "soyuz-t-15", "ref": "mission", "year": 1986 }
   ],
   "related_programs": ["soyuz", "skylab", "mir"],
   "see_also": [

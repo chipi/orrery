@@ -16,7 +16,7 @@
   import { getMissionsForLibrary, getBadges } from '$lib/data';
   import { localeFromPage, localHref } from '$lib/locale';
   import type { Destination, Mission, MissionStatus } from '$types/mission';
-  import { isMissionDestination } from '$lib/mission-dest';
+  import { isMissionDestination, MISSION_DEST_CHIPS, missionMatchesDest } from '$lib/mission-dest';
   import MissionPanel from '$lib/components/MissionPanel.svelte';
   import { handleGridKeydown } from '$lib/grid-keyboard-nav';
   import EpochTimelineStrip from '$lib/components/EpochTimelineStrip.svelte';
@@ -237,7 +237,7 @@
             ],
             filterState.q,
           ) &&
-          (filterState.dest === 'ALL' || mission.dest === filterState.dest) &&
+          missionMatchesDest(mission.dest, filterState.dest) &&
           (filterState.status === 'ALL' ||
             (filterState.status === 'FAILED'
               ? mission.outcome === 'failure'
@@ -356,16 +356,7 @@
 
   const destOptions: [Destination | 'ALL', () => string][] = [
     ['ALL', m.lib_filter_dest_all],
-    ['MARS', m.lib_filter_dest_mars],
-    ['MOON', m.lib_filter_dest_moon],
-    ['EARTH', m.lib_filter_dest_earth],
-    ['JUPITER', m.lib_filter_dest_jupiter],
-    ['NEPTUNE', m.lib_filter_dest_neptune],
-    ['PLUTO', m.lib_filter_dest_pluto],
-    ['CERES', m.lib_filter_dest_ceres],
-    ['COMET', m.lib_filter_dest_comet],
-    ['ASTEROID', m.lib_filter_dest_asteroid],
-    ['SUN', m.lib_filter_dest_sun],
+    ...MISSION_DEST_CHIPS.map((d): [Destination, () => string] => [d, () => missionDestLabel(d)]),
   ];
   const statusOptions: [MissionStatus | 'FAILED' | 'ALL', () => string][] = [
     ['ALL', m.lib_filter_status_all],

@@ -106,6 +106,7 @@ import type { attachFrameMonitor } from '$lib/quality/frame-monitor';
 import type { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
 import { l2PlayRateDaysPerS } from '$lib/orbital/l2-transfer';
 import { coastDockDue } from '$lib/fly/coast-dock';
+import { hideDiagramLines } from '$lib/three/hero-clean-frame';
 import type { FlyUpdaters } from '$lib/three/fly-updaters';
 import type { createFlySceneHost } from '$lib/three/fly-scene-host';
 
@@ -2629,6 +2630,10 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         }
       }
 
+      const showDiagramLines =
+        bridge.viewMode === 'cislunar' || flyCam.montageShotKind !== 'hero'
+          ? null
+          : hideDiagramLines(scene, helioMission.scModel ?? null, [outLine, retLine]);
       if (bridge.viewMode === 'cislunar') {
         // Cislunar mode bypasses the helio composer + bloom pipeline —
         // the Earth-Moon system framing is sized for diagrammatic
@@ -2674,6 +2679,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         // cinematic glow — see the Settings panel to opt back in.
         renderer.render(scene, camera);
       }
+      showDiagramLines?.();
       // Frame-end debug write. Captures state every frame
       // independent of whether a flyby cinema is active — the
       // mid-update __flyDebug write inside updateHelioAutoZoomTargets

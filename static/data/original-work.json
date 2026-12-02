@@ -158,6 +158,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Chandrayaan-2 orbiter",
+      "file": "/images/anatomy/chandrayaan2.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Chang'e 2",
       "file": "/images/anatomy/change-2.webp",
       "cover": false,
@@ -268,6 +274,12 @@
     {
       "title": "Space Shuttle Enterprise",
       "file": "/images/anatomy/enterprise.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "ESCAPADE",
+      "file": "/images/anatomy/escapade.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -440,10 +452,34 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Kaguya (SELENE)",
+      "file": "/images/anatomy/kaguya.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Kepler",
       "file": "/images/anatomy/kepler.webp",
       "cover": false,
       "kind": "spacecraft"
+    },
+    {
+      "title": "Lanyue",
+      "file": "/images/anatomy/lanyue.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Latitude Zephyr",
+      "file": "/images/anatomy/latitude-zephyr.webp",
+      "cover": false,
+      "kind": "launcher"
+    },
+    {
+      "title": "Long March 10 / 10A",
+      "file": "/images/anatomy/long-march-10.webp",
+      "cover": false,
+      "kind": "launcher"
     },
     {
       "title": "Long March 2F",
@@ -578,6 +614,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Maia",
+      "file": "/images/anatomy/maia.webp",
+      "cover": false,
+      "kind": "launcher"
+    },
+    {
       "title": "Mangalyaan (MOM)",
       "file": "/images/anatomy/mangalyaan.webp",
       "cover": false,
@@ -686,6 +728,12 @@
       "kind": "launcher"
     },
     {
+      "title": "MMX",
+      "file": "/images/anatomy/mmx.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Mars Reconnaissance Orbiter",
       "file": "/images/anatomy/mro.webp",
       "cover": false,
@@ -698,10 +746,22 @@
       "kind": "launcher"
     },
     {
+      "title": "NEAR Shoemaker",
+      "file": "/images/anatomy/near-shoemaker.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "New Glenn",
       "file": "/images/anatomy/new-glenn.webp",
       "cover": false,
       "kind": "launcher"
+    },
+    {
+      "title": "New Horizons",
+      "file": "/images/anatomy/new-horizons.webp",
+      "cover": false,
+      "kind": "spacecraft"
     },
     {
       "title": "New Shepard",
@@ -730,6 +790,12 @@
     {
       "title": "Parker Solar Probe",
       "file": "/images/anatomy/parker-solar-probe.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Peregrine",
+      "file": "/images/anatomy/peregrine.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -788,6 +854,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "PROMISE",
+      "file": "/images/anatomy/promise.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Proton-K",
       "file": "/images/anatomy/proton-k.webp",
       "cover": false,
@@ -820,6 +892,12 @@
     {
       "title": "R-7 / Vostok rocket",
       "file": "/images/anatomy/r-7-vostok.webp",
+      "cover": false,
+      "kind": "launcher"
+    },
+    {
+      "title": "RFA One",
+      "file": "/images/anatomy/rfa-one.webp",
       "cover": false,
       "kind": "launcher"
     },
@@ -5851,7 +5929,7 @@
     }
   ],
   "totals": {
-    "anatomy_art": 207,
+    "anatomy_art": 220,
     "exploded_art": 76,
     "landing_art": 39,
     "blueprint_art": 18,

@@ -68,9 +68,12 @@ const PENCIL = {
     'Latitude Zephyr',
     'A slender two-stage small rocket, 19 m tall and 1.5 m wide, a single straight cylinder: the first stage with seven 3D-printed Navier engines clustered at its base, the second stage stacked directly on it with its single vacuum Navier engine hidden inside the interstage, capped by a short ogive payload fairing.',
   ),
-  maia: pencilRedo(
+  // Three renders drew a gap between the stages, each naming the hidden second-stage engine. The
+  // fourth copies the wording of the shipped Falcon 9 sketch (the same reusable two-stage layout,
+  // one unbroken column) and takes that sketch as its reference (PENCIL_REF_FOR).
+  maia: pencil(
     'MaiaSpace Maia',
-    'A two-stage rocket, 50 m tall and 3.5 m wide, a single straight cylinder: the reusable first stage with three Prometheus methane engines at its base, landing legs folded flat against its base and grid fins folded near its top, the expendable second stage stacked directly on it with its single Prometheus engine hidden inside the interstage, capped by an ogive payload fairing.',
+    'Slender two-stage rocket, three Prometheus engines clustered at the base, four grid fins near the top of the first stage, four landing legs folded against its base, second stage and ogive payload fairing on top, one continuous cylinder from the engines to the nose.',
   ),
   'long-march-10': pencilRedo(
     'Long March 10',
@@ -79,7 +82,8 @@ const PENCIL = {
 };
 
 // ── watercolor anatomy (payload craft) ──────────────────────────────────────
-const SISTER = new Set(['im-2-athena', 'promise']);
+// PROMISE drawn on Curiosity's layout carried Curiosity's filler text and arrows onto the sheet.
+const SISTER = new Set(['im-2-athena']);
 const styleClause = (craft, sister) =>
   sister
     ? `Match the reference image's art style and overall layout exactly (paper, ink-wash, palette, annotation hand) — it shows a sister craft of the same family; change only the details described above and the name, so the drawing is ${craft}.`
@@ -146,7 +150,8 @@ const LABELS = {
     dims: '"2.1 m" across the dish',
   },
   kaguya: {
-    labels: ['SOLAR PADDLE', 'HIGH-GAIN ANTENNA', 'MAGNETOMETER BOOM', 'RADAR SOUNDER ANTENNAS', 'TERRAIN CAMERA', 'MAIN ENGINE', 'PROPELLANT TANKS', 'OKINA', 'OUNA'],
+    // The redo wrote OKINA on both sub-satellites; each name goes on one of them.
+    labels: ['SOLAR PADDLE', 'HIGH-GAIN ANTENNA', 'MAGNETOMETER BOOM', 'RADAR SOUNDER ANTENNAS', 'TERRAIN CAMERA', 'MAIN ENGINE', 'PROPELLANT TANKS', 'OKINA (one sub-satellite)', 'OUNA (the other sub-satellite)'],
     dims: null,
   },
   chandrayaan2: {
@@ -171,8 +176,23 @@ const LABELS = {
     dims: null,
   },
 };
-const closed = (prompt, title, markings, { labels, dims }) =>
-  `${prompt} The only title on the sheet reads exactly "${title}". The sheet carries exactly these ${labels.length} part labels and no others, each written once in clear legible capitals, each arrow ending on its own part: ${labels.join('; ')}. ${dims ? `Dimension lines show only ${dims}, and no other numbers or units appear on the drawing.` : 'There are no dimension lines, and no numbers or units appear on the drawing.'} The margin equations are generic orbital mechanics, never chemistry. The ${markings} marking appears once, small, in one corner; no flags and no other emblems.`;
+// "Dimension lines show only "1.5 m" across the dish" came back on the NEAR sheet as `1.5 m" only`,
+// and the redo still doubled labels (LORRI, OKINA) and invented numbers (0.225 m, 4.3 m): the
+// dimension is now stated as a span plus its label, and the count rule is spelled out.
+const DIMS = {
+  escapade: [['the full width across the two wing tips', '4.9 m']],
+  peregrine: [['the width of the lander', '2.5 m'], ['the height of the lander', '1.9 m']],
+  mengzhou: [['the width of the crew capsule', '4.5 m']],
+  'new-horizons': [['the diameter of the dish', '2.1 m']],
+  'near-shoemaker': [['the diameter of the dish', '1.5 m']],
+};
+const closed = (prompt, title, markings, { labels }, id) => {
+  const d = DIMS[id] ?? [];
+  const dimText = d.length
+    ? `${d.map(([span, v]) => `One dimension line spans ${span}; its only text is ${v}.`).join(' ')} No other number or unit is written anywhere on the sheet.`
+    : 'There are no dimension lines, and no number or unit is written anywhere on the sheet.';
+  return `${prompt} The only title on the sheet reads exactly "${title}". The sheet carries exactly these ${labels.length} part labels and no others, in clear legible capitals, each arrow ending on its own part: ${labels.join('; ')}. Each of these ${labels.length} labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. ${dimText} The margin equations are generic orbital mechanics, never chemistry. The ${markings} marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.`;
+};
 
 const W = {
   // observatories
@@ -197,7 +217,7 @@ const W = {
   ],
   kaguya: [
     "Japan's Kaguya (SELENE) lunar orbiter",
-    'a large box-shaped main orbiter wrapped in gold foil with a single long solar paddle, a high-gain dish antenna, a long magnetometer boom, the four long lunar-radar-sounder wire antennas, the terrain camera and HDTV camera on the Moon-facing deck, the bipropellant main engine and its propellant tanks in the lower body, and the two small octagonal sub-satellites Okina and Ouna released from its top',
+    'a large box-shaped main orbiter wrapped in gold foil with a single long solar paddle, a high-gain dish antenna, a long magnetometer boom, the four long lunar-radar-sounder wire antennas, the terrain camera on the Moon-facing deck, the bipropellant main engine and its propellant tanks in the lower body, and the two small octagonal sub-satellites Okina and Ouna released from its top',
     'JAXA',
     'anatomy/lro',
   ],
@@ -292,6 +312,10 @@ const W = {
   ],
 };
 
+const PENCIL_REF_FOR = {
+  maia: { generation: job('anatomy/falcon-9'), why: 'shipped Falcon 9 pencil sketch: same two-stage reusable layout' },
+};
+
 const requests = [];
 for (const [id, prompt] of Object.entries(PENCIL))
   requests.push({
@@ -300,7 +324,7 @@ for (const [id, prompt] of Object.entries(PENCIL))
     model: 'nano_banana_pro',
     aspect_ratio: '2:3',
     resolution: '2k',
-    reference: { media: PENCIL_REF, why: 'house pencil style reference (2026-08-02 backfills)' },
+    reference: PENCIL_REF_FOR[id] ?? { media: PENCIL_REF, why: 'house pencil style reference (2026-08-02 backfills)' },
     prompt,
   });
 for (const [id, [craft, parts, markings, refPath, palette]] of Object.entries(W))
@@ -312,7 +336,7 @@ for (const [id, [craft, parts, markings, refPath, palette]] of Object.entries(W)
     resolution: '2k',
     reference: { generation: job(refPath), why: `style reference: shipped ${refPath}` },
     prompt: LABELS[id]
-      ? closed(watercolor(craft, parts, markings, refPath, palette, SISTER.has(id)), TITLE[id], markings, LABELS[id])
+      ? closed(watercolor(craft, parts, markings, refPath, palette, SISTER.has(id)), TITLE[id], markings, LABELS[id], id)
       : TITLE[id]
       ? titled(watercolor(craft, parts, markings, refPath, palette, SISTER.has(id)), TITLE[id])
       : watercolor(craft, parts, markings, refPath, palette, SISTER.has(id)),

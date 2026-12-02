@@ -22396,5 +22396,70 @@
     1280,
     2048,
     3072
+  ],
+  "/images/anatomy/chandrayaan2": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/lanyue": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/latitude-zephyr": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/long-march-10": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/mmx": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/rfa-one": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/escapade": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/kaguya": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/maia": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/near-shoemaker": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/new-horizons": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/peregrine": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/promise": [
+    1280,
+    2048,
+    3072
   ]
 }

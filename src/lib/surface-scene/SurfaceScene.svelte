@@ -6767,7 +6767,9 @@ sample      ${debugInfo.projectedPxSample}`}
             </div>
           {:else}
             <div class="cell">
-              <div class="cell-label">{m.moon_panel_landing()}</div>
+              <div class="cell-label">
+                {selected.status === 'CRASHED' ? m.moon_panel_impact() : m.moon_panel_landing()}
+              </div>
               <div class="cell-value">{selected.landing_date ?? '—'}</div>
             </div>
             <div class="cell">

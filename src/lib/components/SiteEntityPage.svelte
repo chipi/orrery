@@ -78,7 +78,7 @@
   <dl class="facts">
     {#if site.landing_date}
       <div>
-        <dt>{m.moon_panel_landing()}</dt>
+        <dt>{site.status === 'CRASHED' ? m.moon_panel_impact() : m.moon_panel_landing()}</dt>
         <dd>{site.landing_date}</dd>
       </div>
     {/if}

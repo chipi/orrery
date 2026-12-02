@@ -276,4 +276,53 @@ export const LANDER_PROPELLANT_SOURCE: Record<string, LanderPropellantSource> = 
     quote:
       'At one meter above the ground, solid-fuel braking engines mounted behind the heat shield are fired to give a soft landing.',
   },
+  // W8-S13 (2026-12-01): the pair is not named for Chang'e or ispace; the class follows the
+  // "bipropellant" wording and is the operator's call, not a sourced composition.
+  ...Object.fromEntries(
+    ['change3', 'change4', 'change5', 'change6'].map((id) => [
+      id,
+      {
+        engine: '7500 N variable-thrust main engine (1500-7500 N)',
+        propellant: 'bipropellant, N2O4 with a hydrazine fuel (pair not confirmed)',
+        source: 'https://www.sciengine.com/doi/pdf/c38afcd031a3454a89628f4456c48602',
+        quote: 'search summary only: N2O4 / MMH for the Chang’e bipropellant system',
+      },
+    ]),
+  ),
+  ...Object.fromEntries(
+    ['hakuto-r-m1', 'ispace-m2'].map((id) => [
+      id,
+      {
+        engine: 'ArianeGroup main engine and bipropellant thrusters',
+        propellant: 'bipropellant (pair not named)',
+        source:
+          'https://www.ispace-inc.com/2020/07/30/commercial-lunar-exploration-program-hakuto-r-reveals-final-design-and-plan-for-mission-1-lunar-lander/',
+        quote:
+          'the main propulsion system (equipped with an apogee engine and bi-propellant thrusters)',
+      },
+    ]),
+  ),
+  ...Object.fromEntries(
+    ['voskhod-1', 'voskhod-2'].map((id) => [
+      id,
+      {
+        engine: 'soft-landing solid rockets on the parachute strings',
+        propellant: 'solid',
+        source: 'https://russianspaceweb.com/voskhod-design.html',
+        quote:
+          'a small cluster of solid rockets was attached to parachute strings. They would fire a moment before the touchdown',
+      },
+    ]),
+  ),
+  ...Object.fromEntries(
+    ['shenzhou-1', 'shenzhou-12'].map((id) => [
+      id,
+      {
+        engine: 'six soft-landing solid motors, fired ~1 m above ground',
+        propellant: 'solid',
+        source: 'https://spaceflight101.com/spacecraft/?p=2354',
+        quote: 'search summary only: Six solid rocket engines ignite 1 meter above the ground',
+      },
+    ]),
+  ),
 };

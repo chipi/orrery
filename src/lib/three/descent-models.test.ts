@@ -22,6 +22,11 @@ describe('buildDescentModel', () => {
     expect(m.root.children).toContain(m.lander);
   });
 
+  it('Mars 3 draws no nozzle under the capsule (W8-S9: the braking rocket rode the lines)', () => {
+    const m = buildDescentModel('mars3', 'mars', 1);
+    expect(m.retro.children.length).toBe(0);
+  });
+
   it('lunar stack (Apollo 11) has a retro + lander but no parachute', () => {
     const m = buildDescentModel('apollo11', 'moon', 1);
     expect(m.lander.children.length).toBeGreaterThan(0);
@@ -283,7 +288,7 @@ describe("every powered landing burns from its craft's own engines", () => {
   const body = new Map(Object.values(profiles).map((p) => [p.siteId, p.body]));
   // A number: one plume per drawn main engine (plumeSites). 'bell': the one main bell's exit.
   // Absent on purpose: mars3, whose capsule draws no engine (its retro rocket rode the parachute
-  // container, which is not modelled), so it keeps the generic nozzle.
+  // container, which is not modelled); it draws no nozzle at all (W8-S9).
   const expected: Record<string, number | 'bell'> = {
     beresheet: 'bell',
     'blue-moon-mk1': 'bell',

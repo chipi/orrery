@@ -733,6 +733,8 @@ function buildMarsRetroStack(lander: THREE.Group, vehLen: number, legs = 3): Des
   } else if (exitY != null) {
     m.retro = new THREE.Group();
     m.retro.position.y = lander.position.y + exitY;
+  } else if (legs === 0) {
+    m.retro = new THREE.Group();
   } else {
     m.retro = retroNozzles(legs, vehLen * 0.12, vehLen * 0.1, p.eng);
     m.retro.position.y = -vehLen * 0.08;
@@ -1416,7 +1418,9 @@ const BUILDERS: Record<string, StackBuilder> = {
   }),
   phoenix: leggedStack({ aeroM: 2.65, chuteM: 11.8, engines: DECK_ENGINES(0.8, 0.95) }),
   insight: leggedStack({ aeroM: 2.65, chuteM: 11.8, engines: DECK_ENGINES(0.9, 1.0) }),
-  mars3: (l, v) => buildMarsRetroStack(l, v, 4),
+  // No nozzles: the braking rocket rode the parachute lines or container (unsourced, W8-S9), and
+  // the generic ring floated as three black cones under the capsule (operator 2026-12-01).
+  mars3: (l, v) => buildMarsRetroStack(l, v, 0),
   zhurong: (l, v) => buildMarsRetroStack(l, v, 4),
   schiaparelli: (l, v) => buildMarsRetroStack(l, v, 3),
   // Asteroid touch-and-go

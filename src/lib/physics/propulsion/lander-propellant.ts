@@ -4,10 +4,10 @@ import type { PropellantClass } from './propellant';
  * What each powered landing burns, by the descent scene's `siteId`, as the class its flame is drawn
  * by (engine-plume.ts `PLUME_LOOK`): the Apollo LM's Aerozine 50, Luna's nitric acid and UDMH, Blue
  * Moon's hydrogen, the hydrazine monopropellant of the Mars landers, the solid RAD rockets, Raptor's
- * methane (W8, 2026-11-30). The evidence for each is in `lander-propellant-sources.ts`. A lander
- * missing here has no source that names its propellant (Chang'e 3-6's 7500 N engine, ispace's
- * landers, Mars 3's braking rocket, the Voskhod and Shenzhou soft-landing engines): it keeps the
- * default flame rather than a guessed one.
+ * methane (W8, 2026-11-30). The evidence for each is in `lander-propellant-sources.ts`. Chang'e 3-6
+ * and ispace's landers are "bipropellant" with the pair not named, drawn hypergolic; Voskhod and
+ * Shenzhou fire solid soft-landing motors (operator 2026-12-01, W8-S13). Mars 3's braking rocket
+ * has no source and keeps the default flame rather than a guessed one.
  */
 export const LANDER_PROPELLANT_CLASS: Record<string, PropellantClass> = {
   apollo11: 'hypergolic',
@@ -50,6 +50,16 @@ export const LANDER_PROPELLANT_CLASS: Record<string, PropellantClass> = {
   'soyuz-19': 'solid',
   'soyuz-t-15': 'solid',
   'soyuz-tm-31': 'solid',
+  change3: 'hypergolic',
+  change4: 'hypergolic',
+  change5: 'hypergolic',
+  change6: 'hypergolic',
+  'hakuto-r-m1': 'hypergolic',
+  'ispace-m2': 'hypergolic',
+  'voskhod-1': 'solid',
+  'voskhod-2': 'solid',
+  'shenzhou-1': 'solid',
+  'shenzhou-12': 'solid',
 };
 
 /** The class a lander's landing engine burns, or null when no source names it. */

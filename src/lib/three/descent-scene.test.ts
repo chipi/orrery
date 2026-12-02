@@ -709,8 +709,14 @@ describe('a landing flame burns as its propellant does', () => {
   });
 
   it('a lander no source names the propellant of keeps the default flame', () => {
-    expect(landerPropellantClassOf('change3')).toBeNull();
-    expect(outerOf('change3', 'moon')).toEqual(JET_RAMP.kerosene.mid);
+    expect(landerPropellantClassOf('mars3')).toBeNull();
+    expect(outerOf('mars3', 'mars')).toEqual(JET_RAMP.kerosene.mid);
+  });
+
+  it("Chang'e burns hypergolic and Voskhod's soft-landing motors solid (W8-S13)", () => {
+    expect(landerPropellantClassOf('change3')).toBe('hypergolic');
+    expect(landerPropellantClassOf('voskhod-1')).toBe('solid');
+    expect(outerOf('change3', 'moon')).not.toEqual(JET_RAMP.kerosene.mid);
   });
 
   it('every sourced lander has its evidence, and only those', () => {

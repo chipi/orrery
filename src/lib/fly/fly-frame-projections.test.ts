@@ -226,7 +226,7 @@ describe('focusMilestones — the flyby label rules (review call 7)', () => {
   it('marks only the active event while a flyby holds the frame', () => {
     const out = focusMilestones(set, {
       activeOnly: true,
-      hideActiveLabel: false,
+      heroBeat: false,
       width: 1280,
       met: 0,
     });
@@ -241,7 +241,7 @@ describe('focusMilestones — the flyby label rules (review call 7)', () => {
     ];
     const out = focusMilestones(early, {
       activeOnly: true,
-      hideActiveLabel: false,
+      heroBeat: false,
       width: 1280,
       met: 150,
     });
@@ -251,27 +251,29 @@ describe('focusMilestones — the flyby label rules (review call 7)', () => {
   it('keeps every marker outside a flyby', () => {
     const out = focusMilestones(set, {
       activeOnly: false,
-      hideActiveLabel: false,
+      heroBeat: false,
       width: 1280,
       met: 0,
     });
     expect(out).toHaveLength(3);
   });
 
-  it('hides the active label at the hero beat, keeping its diamond', () => {
-    const [a] = focusMilestones(set, {
-      activeOnly: true,
-      hideActiveLabel: true,
-      width: 1280,
-      met: 0,
-    });
-    expect(a.labelHidden).toBe(true);
+  // Operator 2026-12-02: the bare diamond left at the hero beat read as an object over Jupiter.
+  // The HUD's ACTIVE row reads the active milestone from this list: it stays, undrawn.
+  it('draws no marker at the hero beat, diamond or label, and keeps the active event', () => {
+    for (const activeOnly of [true, false]) {
+      const out = focusMilestones(set, { activeOnly, heroBeat: true, width: 1280, met: 0 });
+      expect(out.some((x) => x.state === 'active')).toBe(true);
+      expect(out.every((x) => x.markerHidden)).toBe(true);
+    }
+    const shown = focusMilestones(set, { activeOnly: true, heroBeat: false, width: 1280, met: 0 });
+    expect(shown.some((x) => x.markerHidden)).toBe(false);
   });
 
   it('runs a label inward near either edge', () => {
     const out = focusMilestones([m('A', 20, 'past'), m('B', 640, 'past'), m('C', 370, 'past')], {
       activeOnly: false,
-      hideActiveLabel: false,
+      heroBeat: false,
       width: 390,
       met: 0,
     });

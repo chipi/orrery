@@ -4258,7 +4258,7 @@
         ACTIVE EVENT row carries the full description.
       -->
       {#each milestoneScreens as m, idx (idx + '@' + m.met_days + '@' + m.label)}
-        {#if m.screen.onScreen}
+        {#if m.screen.onScreen && !m.markerHidden}
           <span
             class="milestone-diamond"
             class:active={m.state === 'active'}
@@ -4271,18 +4271,16 @@
             data-milestone-label={m.label}
             aria-hidden="true"
           ></span>
-          {#if !m.labelHidden}
-            <span
-              class="milestone-marker-label"
-              class:active={m.state === 'active'}
-              class:past={m.state === 'past'}
-              class:future={m.state === 'future'}
-              class:align-start={m.align === 'start'}
-              class:align-end={m.align === 'end'}
-              style="left: {m.screen.x}px; top: {m.screen.y + (milestoneLabelDy[idx] ?? 12)}px;"
-              aria-hidden="true">{m.label}</span
-            >
-          {/if}
+          <span
+            class="milestone-marker-label"
+            class:active={m.state === 'active'}
+            class:past={m.state === 'past'}
+            class:future={m.state === 'future'}
+            class:align-start={m.align === 'start'}
+            class:align-end={m.align === 'end'}
+            style="left: {m.screen.x}px; top: {m.screen.y + (milestoneLabelDy[idx] ?? 12)}px;"
+            aria-hidden="true">{m.label}</span
+          >
         {/if}
       {/each}
     </div>

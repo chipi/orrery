@@ -2761,7 +2761,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         bridge.milestoneScreens = focusMilestones(msScreens, {
           activeOnly:
             (flyCam.lastHelioSubPhase?.startsWith('flyby-') ?? false) || flyCam.cruiseShot !== null,
-          hideActiveLabel: flyCam.montageShotKind === 'hero',
+          heroBeat: flyCam.montageShotKind === 'hero',
           width: bridge.container?.clientWidth ?? 0,
           met: bridge.simDay - bridge.arcTimeline.dep_day,
         });

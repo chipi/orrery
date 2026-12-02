@@ -11,6 +11,8 @@ import {
   type TrajectoryOverride,
 } from './fly-mission-apply';
 import { ARC_STEPS } from './fly-moon-arc';
+import { destinationPos, marsPos, spacecraftPos } from '$lib/physics/transfer/mission-arc';
+import { fdPhaseId } from '$lib/fly/fly-frame-selectors';
 import { resolveLauncher } from '$lib/physics/ascent/launch-profile-registry';
 import type { Mission } from '$types/mission';
 import type { LocalizedScenario } from '$types/scenario';
@@ -724,5 +726,51 @@ describe('landingDay', () => {
     } as Partial<Mission>);
     const t = computeMissionApply(late, DEFAULTS).timeline;
     expect(landingDay(late, t, 'moon')).toBe(t.arr_day);
+  });
+});
+
+// Decision 8 (operator 2026-12-01): "add stay at location". MMX read RETURN from its Mars orbit
+// insertion, OSIRIS-REx for its 889 days at Bennu: the return leg began at the arrival.
+describe('a sample return stays at its target until it leaves', () => {
+  const load = async (path: string) => {
+    const { readFileSync } = await import('node:fs');
+    return JSON.parse(readFileSync(`static/data/missions/${path}.json`, 'utf8')) as Mission;
+  };
+  const at = (r: ReturnType<typeof computeMissionApply>, met: number) =>
+    spacecraftPos(r.timeline.dep_day + met, r.timeline, r.outPts, r.retPts);
+
+  it('OSIRIS-REx rides Bennu from day 816 to its departure on day 1705, then flies home', async () => {
+    const r = computeMissionApply(await load('bennu/osiris-rex'), DEFAULTS);
+    expect(r.timeline.ret_day! - r.timeline.dep_day).toBe(1705);
+    for (const met of [817, 1200, 1704]) {
+      const sc = at(r, met);
+      expect(sc.phase).toBe('arrived');
+      expect(fdPhaseId(sc.phase, sc.progress, true, true)).toBe('arrival');
+      const bennu = destinationPos(r.timeline.dep_day + met, 'bennu');
+      expect(Math.hypot(sc.pos.x - bennu.x, sc.pos.z - bennu.z)).toBeLessThan(0.01);
+    }
+    expect(at(r, 2000).phase).toBe('return');
+    // the return leg starts where Bennu is at the departure, not where it was at the arrival
+    const dep = destinationPos(r.timeline.ret_day!, 'bennu');
+    expect(Math.hypot(r.retPts[0].x - dep.x, r.retPts[0].z - dep.z)).toBeLessThan(1e-6);
+    expect(at(r, 2572).phase).not.toBe('outbound');
+  });
+
+  it('MMX, its return not yet flown, stays at Mars to the end and never reads RETURN', async () => {
+    const r = computeMissionApply(await load('mars/mmx'), DEFAULTS);
+    expect(r.retPts).toHaveLength(0);
+    const span = r.timeline.arr_day - r.timeline.dep_day;
+    for (const met of [287, span / 2 + 200, span - 1, span + 10]) {
+      const sc = at(r, met);
+      expect(sc.phase).toBe('arrived');
+      const mars = marsPos(Math.min(r.timeline.dep_day + met, r.timeline.arr_day));
+      expect(Math.hypot(sc.pos.x - mars.x, sc.pos.z - mars.z)).toBeLessThan(0.01);
+    }
+  });
+
+  it('a round trip whose record names no departure keeps its return from the arrival', () => {
+    const r = computeMissionApply(makeMission({ round_trip: true, transit_days: 100 }), DEFAULTS);
+    expect(r.timeline.ret_day).toBeUndefined();
+    expect(at(r, 150).phase).toBe('return');
   });
 });

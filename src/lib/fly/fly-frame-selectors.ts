@@ -94,7 +94,9 @@ export function fdLegProgress(phase: SpacecraftArcPhase, progress: number): LegP
       ? 0
       : phase === 'return'
         ? (progress - 0.5) * 2
-        : 1;
+        : progress < 1
+          ? 0 // at the target, the return leg not begun
+          : 1;
   return { outboundT, returnT };
 }
 
@@ -130,7 +132,8 @@ export function fdPhaseId(
     if (!hasArrival || outboundT < 0.8) return 'cruise';
     return outboundT < 0.95 ? 'approach' : 'arrival';
   }
-  if (phase === 'arrived') return 'arrival-earth';
+  // At the target before the return leg (spacecraftPos's stay, progress 0.5): still the arrival.
+  if (phase === 'arrived') return progress < 1 ? 'arrival' : 'arrival-earth';
   return returnT < 0.8 ? 'cruise-return' : returnT < 0.95 ? 'approach-earth' : 'arrival-earth';
 }
 

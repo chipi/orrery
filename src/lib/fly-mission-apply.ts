@@ -1,6 +1,7 @@
 import {
   destinationPos,
   earthPos,
+  marsPos,
   returnArc,
   type MissionTimeline,
   type Vec2,
@@ -276,6 +277,41 @@ function buildMissionMeta(
   };
 }
 
+/** A sample return's stay at its target (decision 8, operator 2026-12-01). From the arrival to
+ *  its recorded departure (a `tli_or_tmi` after the arrival: OSIRIS-REx leaving Bennu on day
+ *  1705) the craft rides the target, and the return leg runs from there to the Earth return;
+ *  before, the return started at the arrival and the badge read RETURN for the whole stay. A
+ *  return not yet flown or recorded (MMX: an arrival, no departure, no Earth return) stays to the
+ *  end with no return leg drawn. Null when the record names neither. */
+export function stayAtTarget(
+  m: Pick<Mission, 'flight'>,
+  timeline: MissionTimeline,
+  dest: DestinationId,
+): { ret_day: number; stay: Vec2[]; retPts: Vec2[] } | null {
+  const events = m.flight?.events ?? [];
+  const transit = timeline.flyby_day - timeline.dep_day;
+  const leaves = events.find((e) => e.type === 'tli_or_tmi' && e.met_days > transit)?.met_days;
+  let retDay: number;
+  let drawReturn: boolean;
+  if (leaves != null && timeline.dep_day + leaves < timeline.arr_day) {
+    retDay = timeline.dep_day + leaves;
+    drawReturn = true;
+  } else if (
+    !events.some((e) => e.type === 'earth_return') &&
+    events.some((e) => e.type === 'arrival' || e.type === 'edl_or_oi')
+  ) {
+    retDay = timeline.arr_day;
+    drawReturn = false;
+  } else return null;
+  const at = (d: number) => (dest === 'mars' ? marsPos(d) : destinationPos(d, dest));
+  const n = Math.max(2, Math.min(400, Math.ceil(retDay - timeline.flyby_day) + 1));
+  const stay = Array.from({ length: n }, (_, i) =>
+    at(timeline.flyby_day + ((retDay - timeline.flyby_day) * i) / (n - 1)),
+  );
+  const retPts = drawReturn ? returnArc(stay[n - 1], earthPos(timeline.arr_day), ARC_STEPS) : [];
+  return { ret_day: retDay, stay, retPts };
+}
+
 /** The body /fly ends at for missions whose dest has none: the comets and asteroids (without
  *  it the generic COMET / ASTEROID dest fell back to Mars, and Giotto, Rosetta, Hayabusa2 and
  *  NEAR flew to Mars) and Ulysses, whose /fly window ends at its Jupiter flyby before the
@@ -315,7 +351,9 @@ export function computeMissionApply(
   defaults: MissionApplyDefaults,
   trajectoryOverride?: TrajectoryOverride,
 ): MissionApplyResult {
-  const { timeline, isReturnTrip } = computeTimeline(m, defaults.depFallback);
+  const computed = computeTimeline(m, defaults.depFallback);
+  let timeline = computed.timeline;
+  const isReturnTrip = computed.isReturnTrip;
   // EARTH (Earth-orbit missions: Apollo 7/9, Mercury/Gemini/Skylab, Shuttle
   // LEO sorties, ISS expeditions) reuses the cislunar / Earth-centric view
   // since there is no heliocentric trajectory to draw — Apollo 7 + 9 ride
@@ -476,6 +514,11 @@ export function computeMissionApply(
       retPts = []; // spline missions end at their target; no return flights (scope rule 2026-11-02)
     } else {
       ({ outPts, retPts } = buildHelioArcs(timeline, activeDestination, isReturnTrip, vInfKms));
+    }
+    const stayed = isReturnTrip ? stayAtTarget(m, timeline, activeDestination) : null;
+    if (stayed) {
+      timeline = { ...timeline, ret_day: stayed.ret_day, stay: stayed.stay };
+      retPts = stayed.retPts;
     }
   }
 

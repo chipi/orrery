@@ -329,6 +329,12 @@ export interface MissionTimeline {
   dep_day: number;
   flyby_day: number;
   arr_day: number;
+  /** A sample return's departure from its target, when it stays there (OSIRIS-REx at Bennu
+   *  for 889 days): from flyby_day to ret_day the craft rides `stay`, the target's own track,
+   *  and the return leg starts here, not at the arrival. Absent: the return starts at arrival. */
+  ret_day?: number;
+  /** The target's position from flyby_day to ret_day, evenly in time. */
+  stay?: Vec2[];
 }
 
 function lerpPoint(arc: Vec2[], t: number): Vec2 {
@@ -357,7 +363,13 @@ export function spacecraftPos(
 ): { pos: Vec2; phase: 'pre-launch' | 'outbound' | 'return' | 'arrived'; progress: number } {
   // One-way mission detection — ret arc is empty, so flyby_day == arr_day.
   const isOneWay = ret.length === 0;
-  const outTerminus = out.length > 0 ? out[out.length - 1] : { x: 0, z: 0 };
+  const stay = timeline.stay && timeline.stay.length > 0 ? timeline.stay : null;
+  const retStart = stay && timeline.ret_day != null ? timeline.ret_day : timeline.flyby_day;
+  const outTerminus = stay
+    ? stay[stay.length - 1]
+    : out.length > 0
+      ? out[out.length - 1]
+      : { x: 0, z: 0 };
 
   if (day <= timeline.dep_day) {
     return { pos: out.length > 0 ? out[0] : { x: 0, z: 0 }, phase: 'pre-launch', progress: 0 };
@@ -367,12 +379,18 @@ export function spacecraftPos(
     const t = span > 0 ? (day - timeline.dep_day) / span : 1;
     return { pos: lerpPoint(out, t), phase: 'outbound', progress: t * 0.5 };
   }
+  // At the target: ARRIVED, at the leg's midpoint (progress 0.5), until it leaves.
+  if (stay && day <= retStart) {
+    const span = retStart - timeline.flyby_day;
+    const t = span > 0 ? (day - timeline.flyby_day) / span : 1;
+    return { pos: lerpPoint(stay, t), phase: 'arrived', progress: 0.5 };
+  }
   if (isOneWay) {
     return { pos: outTerminus, phase: 'arrived', progress: 1 };
   }
   if (day <= timeline.arr_day) {
-    const span = timeline.arr_day - timeline.flyby_day;
-    const t = span > 0 ? (day - timeline.flyby_day) / span : 1;
+    const span = timeline.arr_day - retStart;
+    const t = span > 0 ? (day - retStart) / span : 1;
     return { pos: lerpPoint(ret, t), phase: 'return', progress: 0.5 + t * 0.5 };
   }
   return { pos: ret[ret.length - 1], phase: 'arrived', progress: 1 };
@@ -397,11 +415,15 @@ export function spacecraftHeading(
     return tangent(out, i);
   }
   if (phase === 'return' && ret.length >= 2) {
-    const t = (day - timeline.flyby_day) / (timeline.arr_day - timeline.flyby_day);
+    const retStart =
+      timeline.stay?.length && timeline.ret_day != null ? timeline.ret_day : timeline.flyby_day;
+    const t = (day - retStart) / (timeline.arr_day - retStart);
     const i = Math.min(ret.length - 2, Math.floor(t * (ret.length - 1)));
     return tangent(ret, i);
   }
   // Arrived (or empty return): hold last outbound heading.
+  if (timeline.stay && timeline.stay.length >= 2 && day <= (timeline.ret_day ?? -Infinity))
+    return tangent(timeline.stay, timeline.stay.length - 2);
   if (ret.length >= 2) return tangent(ret, ret.length - 2);
   if (out.length >= 2) return tangent(out, out.length - 2);
   return { x: 1, z: 0 };

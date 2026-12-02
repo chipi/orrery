@@ -661,7 +661,14 @@ export function createFlyDocking(
       const o = (portrait ? V(off.x + 0.9, off.y, off.z) : off.clone()).normalize();
       o.x *= dir;
       o.z *= zSide;
-      return { position: look.clone().addScaledVector(o, sep * 1.5 * fit), look, fov };
+      // Far enough back that the craft (arrays out) and the port both fit the frame's width: from
+      // a hold a few tens of metres out the phone's narrow width cut the craft at the edge.
+      const w = portWorld.clone().sub(cc);
+      const across =
+        w.addScaledVector(o, -w.dot(o)).length() / 2 + chaserLen * (portrait ? 1 : 0.6) * k;
+      const tanHalf = Math.tan((fov / 2) * DEG) * aspect * 0.85;
+      const d = Math.max(sep * 1.5 * fit, across / tanHalf);
+      return { position: look.clone().addScaledVector(o, d), look, fov };
     };
     const legSteps = steps.filter((s) => s.phase === 'leg');
     const shots: [number, ReturnType<typeof beside>][] = [[0, beside(V(-16, 5, -24), 44)]];

@@ -28,6 +28,8 @@
   import { rmsBeatsFor, rmsMetIsEstimate, type RmsBeat } from '$lib/three/fly-rms-deploy-scene';
   import {
     dockingBeatsFor,
+    dockingEnd,
+    dockingMetAt,
     dockingMetIsEstimate,
     type DockingBeat,
   } from '$lib/three/fly-docking-scene';
@@ -41,7 +43,8 @@
     profile: AnyDeployProfile | DockingProfile;
     missionName: string;
     hudHidden?: boolean;
-    onComplete?: () => void;
+    /** The MET (s from launch) the docking ends at, so the coast after it carries on from there. */
+    onComplete?: (endMetS: number | null) => void;
   }
   let { profile, missionName, hudHidden = false, onComplete }: Props = $props();
 
@@ -192,7 +195,7 @@
   function finish() {
     if (finished) return;
     finished = true;
-    onComplete?.();
+    onComplete?.(isDockingProfile(profile) ? dockingMetAt(dockingEnd(profile), profile) : null);
   }
 
   onMount(() => {

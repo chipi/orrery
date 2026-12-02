@@ -746,10 +746,12 @@
     isPlaying = false;
     return true;
   }
-  function endDeploy() {
+  function endDeploy(endMetS: number | null = null) {
     deploying = false;
     deployDone = true;
     dispatchPhase({ type: 'launchComplete' });
+    // After a docking the coast carries on from the docking's end, not from orbit insertion.
+    if (earthCoast) coastMetDays = (endMetS ?? 0) / 86400;
     isPlaying = true;
   }
   // A second docking in the middle of the coast (Soyuz T-15 from Mir to Salyut 7): the playing

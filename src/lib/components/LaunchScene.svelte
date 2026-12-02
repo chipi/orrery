@@ -1188,6 +1188,11 @@
          which is taller with a mouse (all speed chips inline) than the 38 px touch bar. */
       bottom: calc(8px + var(--fly-bar-clear, calc(46px + env(safe-area-inset-bottom, 0px))));
     }
+    /* The booster-landing caption rides above those readouts (36 px tall), not at a fixed height:
+       the taller mouse bar lifted the readouts over it. */
+    .launch.external.hud-hidden .return-cap {
+      bottom: calc(50px + var(--fly-bar-clear, calc(46px + env(safe-area-inset-bottom, 0px))));
+    }
     .launch.hud-hidden .rv {
       font-size: 26px;
     }

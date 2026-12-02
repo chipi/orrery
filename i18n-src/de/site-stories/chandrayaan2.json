@@ -1,0 +1,61 @@
+{
+  "intro": "Chandrayaan-2 war Indiens zweite Mondmission: ein Orbiter, der Lander Vikram und der Rover Pragyan, die am 22. Juli 2019 gemeinsam starteten. Der Verbund schwenkte am 20. August in die Mondumlaufbahn ein, und Vikram trennte sich am 2. September. Am 6. September 2019 (in Indien der 7. September) begann Vikram den Antriebsabstieg zu einem Ort nahe dem Südpol, zwischen den Kratern Manzinus C und Simpelius N. In der Bremsphase bremste er stärker ab als vorgesehen, der Kontakt riss etwa 2,1 km über dem Boden ab, und er setzte höchstens etwa 500 m vom Ziel entfernt hart auf. Der Orbiter war an der Landung nicht beteiligt und arbeitet weiterhin in der Mondumlaufbahn.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Technik",
+      "subtitle": "Orbiter, Lander Vikram und Rover Pragyan – 3,85 t beim Start",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/01.webp",
+          "caption": "Der Orbiter von Chandrayaan-2 vor dem Start in einem Reinraum in Sriharikota. Er trug acht Instrumente und sollte den Mond aus einer polaren Umlaufbahn in 100 km Höhe kartieren."
+        },
+        {
+          "src": "/images/missions/chandrayaan2/02.webp",
+          "caption": "Der Lander Vikram, auf dem Orbiter montiert. Beide flogen als ein Raumfahrzeug, bis sich Vikram am 2. September 2019 in der Mondumlaufbahn trennte."
+        },
+        {
+          "src": "/images/fleet-galleries/vikram-cy2/02.webp",
+          "caption": "Vikram mit heruntergeklappter Rampe. Der sechsrädrige Rover Pragyan fuhr im Inneren des Landers mit und sollte nach dem Aufsetzen diese Rampe hinunterfahren."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Start",
+      "subtitle": "22. Juli 2019 – GSLV Mk III von Sriharikota",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/05.webp",
+          "caption": "Eine GSLV Mk III hebt von der zweiten Startrampe des Satish Dhawan Space Centre ab. Chandrayaan-2 hob anschließend seine Erdumlaufbahn Schritt für Schritt an, bevor es am 14. August zum Mond aufbrach."
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Anflug",
+      "subtitle": "Mondumlaufbahn ab 20. August 2019",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/06.webp",
+          "caption": "Der Mond aus etwa 2.650 km Entfernung, am 21. August 2019 von der Kamera LI4 an Vikram aufgenommen, einen Tag nachdem das Raumfahrzeug in die Mondumlaufbahn eingeschwenkt war."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Oberfläche",
+      "subtitle": "Absturzstelle nahe 70,9° S – 6. September 2019",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/03.webp",
+          "caption": "Der Lunar Reconnaissance Orbiter der NASA fand die Absturzstelle, nachdem ein Amateur, Shanmuga Subramanian, das erste Trümmerteil auf seinen Bildern entdeckt hatte. Die Karte markiert den Einschlagpunkt, Trümmer (grün) und aufgewühlten Boden (blau)."
+        },
+        {
+          "src": "/images/missions/chandrayaan2/04.webp",
+          "caption": "Ein Verhältnisbild aus LRO-Aufnahmen vor und nach dem Absturz zeigt den Einschlagpunkt an seinen dunklen Strahlen und den hellen Hof aus Boden, den Vikram um ihn herum aufgewühlt hat."
+        }
+      ]
+    }
+  ]
+}

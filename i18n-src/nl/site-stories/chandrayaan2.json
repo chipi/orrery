@@ -1,0 +1,61 @@
+{
+  "intro": "Chandrayaan-2 was de tweede Maanmissie van India: een orbiter, de Vikram-lander en de Pragyan-rover, samen gelanceerd op 22 juli 2019. De stapel kwam op 20 augustus in een maanbaan en Vikram scheidde op 2 september af. Op 6 september 2019 (7 september in India) begon Vikram zijn aangedreven afdaling naar een plek nabij de zuidpool, tussen de kraters Manzinus C en Simpelius N. In de remfase vertraagde hij meer dan ontworpen, het contact ging verloren op ongeveer 2,1 km boven de grond, en hij maakte een harde landing binnen ongeveer 500 m van het doel. De orbiter maakte geen deel uit van de landing en werkt nog steeds in een maanbaan.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Hardware",
+      "subtitle": "Orbiter, Vikram-lander en Pragyan-rover — 3,85 t bij de lancering",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/01.webp",
+          "caption": "De Chandrayaan-2-orbiter in een cleanroom in Sriharikota voor de lancering. Hij droeg acht instrumenten en was gebouwd om de Maan in kaart te brengen vanuit een poolbaan van 100 km."
+        },
+        {
+          "src": "/images/missions/chandrayaan2/02.webp",
+          "caption": "De Vikram-lander gemonteerd bovenop de orbiter. De twee vlogen als één ruimtevaartuig tot Vikram op 2 september 2019 in de maanbaan loskwam."
+        },
+        {
+          "src": "/images/fleet-galleries/vikram-cy2/02.webp",
+          "caption": "Vikram met neergeklapte oprijplaat. De zeswielige Pragyan-rover reisde in de lander mee en zou na de landing via deze oprijplaat naar beneden rijden."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Lancering",
+      "subtitle": "22 juli 2019 — GSLV Mk III vanaf Sriharikota",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/05.webp",
+          "caption": "Een GSLV Mk III stijgt op vanaf het tweede lanceerplatform van het Satish Dhawan Space Centre. Chandrayaan-2 verhoogde daarna stap voor stap zijn baan om de Aarde voordat hij op 14 augustus naar de Maan vertrok."
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Nadering",
+      "subtitle": "Maanbaan vanaf 20 augustus 2019",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/06.webp",
+          "caption": "De Maan vanaf ongeveer 2.650 km, genomen op 21 augustus 2019 door de LI4-camera op Vikram, de dag nadat het ruimtevaartuig in een maanbaan kwam."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Oppervlak",
+      "subtitle": "Crashlocatie nabij 70,9° Z — 6 september 2019",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/03.webp",
+          "caption": "NASA's Lunar Reconnaissance Orbiter vond de crashlocatie nadat een amateur, Shanmuga Subramanian, het eerste stuk puin op zijn beelden opmerkte. De kaart markeert het inslagpunt, puin (groen) en verstoorde bodem (blauw)."
+        },
+        {
+          "src": "/images/missions/chandrayaan2/04.webp",
+          "caption": "Een verhoudingsbeeld van LRO-opnamen van voor en na de crash toont het inslagpunt aan zijn donkere stralen en de heldere halo van bodem die Vikram eromheen heeft verstoord."
+        }
+      ]
+    }
+  ]
+}

@@ -36,7 +36,7 @@ import {
  *    fetched Kaguya TC regional crop. Lower-res but real, georegistered, and
  *    can never be the wrong subject.
  *
- * Run: `npx tsx scripts/hotspots/fetch-moon-featured-images.ts`
+ * Run: `npx tsx scripts/hotspots/fetch-moon-featured-images.ts [--only=<site>,<site>]`
  *
  * ⚠️ MANDATORY POST-STEP — REGENERATE VARIANTS. This script writes ONLY the
  * 2048² base `tier2-lroc.jpg`. The /moon deep-zoom DETAIL patch consumes
@@ -57,6 +57,10 @@ interface FeaturedSpec {
   centerLat: number;
   centerLon: number;
   notes: string;
+  /** Square window in source pixels, when the site is not at the image centre or labels must be cut off. */
+  crop?: { left: number; top: number; side: number };
+  /** Degrees clockwise, applied before the crop: LROC obliques are often published with north to the right. */
+  rotate?: number;
 }
 
 const FEATURED_IMAGES: FeaturedSpec[] = [
@@ -147,6 +151,63 @@ const FEATURED_IMAGES: FeaturedSpec[] = [
     notes:
       'SpaceIL Beresheet crash site at 32.5956°N 19.3496°E in Mare Serenitatis. Dark elongated "smudge" from ~1 km/s low-angle impact (Apr 2019). First non-government / non-profit lunar lander attempt.',
   },
+  {
+    siteId: 'chandrayaan2',
+    // Post 1131 publishes only the annotated debris map; the impact is in the upper half, so the
+    // window is centred on the "Impact Site" arrow. 1 km bar = 254 px, so 600 px ≈ 2.36 km.
+    url: 'https://lroc.im-ldi.com/ckeditor_assets/pictures/848/content_Vikram_Ejecta_1100px_scalebar.png',
+    centerLat: -70.881,
+    centerLon: 22.784,
+    crop: { left: 237, top: 14, side: 600 },
+    notes:
+      'Chandrayaan-2 Vikram impact site, 70.8810°S 22.7840°E (LROC post 1131). NAC mosaic of M1328074531L/R + M1328081572L/R, 11 Nov 2019; green dots debris, blue dots soil disturbance.',
+  },
+  {
+    siteId: 'hakuto-r-m1',
+    // Post 1302 cover image; the window drops the title and the scale bar and keeps the box
+    // around the impact. 100 m bar = 116 px, so 900 px ≈ 776 m.
+    url: 'https://lroc.im-ldi.com/ckeditor_assets/pictures/1318/content_ispaceImpact_Cover_scale.png',
+    centerLat: 47.581,
+    centerLon: 44.094,
+    crop: { left: 100, top: 100, side: 900 },
+    notes:
+      'HAKUTO-R Mission 1 impact site, 47.581°N 44.094°E (LROC post 1302), NAC M1437131607R, the day after the attempted landing of 25 Apr 2023.',
+  },
+  {
+    siteId: 'ispace-m2',
+    url: 'https://lroc.im-ldi.com/ckeditor_assets/pictures/1564/content_M1504323448LR_mos.str01.CROP_1300.png',
+    centerLat: 60.4445,
+    centerLon: -4.588,
+    notes:
+      'ispace Mission 2 RESILIENCE impact smudge, 60.4445°N 355.4120°E (LROC post 1456). North up, image width 1040 m, M1504323448R.',
+  },
+  {
+    siteId: 'blue-ghost-m1',
+    url: 'https://lroc.im-ldi.com/ckeditor_assets/pictures/1492/content_M1495619099LR_mos.str01.1300p_full_80cm.png',
+    centerLat: 18.5623,
+    centerLon: 61.8103,
+    notes:
+      'Firefly Blue Ghost lander at the image centre, on the rim of a 12 m crater, 18.5623°N 61.8103°E (LROC post 1407). North up, image width 1040 m, M1495619099LR.',
+  },
+  {
+    siteId: 'im-1',
+    url: 'https://lroc.im-ldi.com/ckeditor_assets/pictures/1426/content_Nova_C_no_arrow_1100x1100_crop.png',
+    centerLat: -80.1276,
+    centerLon: 1.4367,
+    notes:
+      'Intuitive Machines IM-1 Odysseus near the image centre, 80.13°S 1.44°E (LROC post 1360). Image width 973 m, NAC M1463440322L, 24 Feb 2024.',
+  },
+  {
+    siteId: 'im-2',
+    // LROC has only oblique views of Athena (posts 1408, 1409), published with north to the
+    // right; rotating 90° anticlockwise puts north up. Still foreshortened along the view.
+    url: 'https://lroc.im-ldi.com/ckeditor_assets/pictures/1497/content_M1496181900_LRmos.warp.str01.CROP1300p.png',
+    centerLat: -84.7906,
+    centerLon: 29.1957,
+    rotate: -90,
+    notes:
+      'Intuitive Machines IM-2 Athena at the image centre, 84.7906°S 29.1957°E (LROC posts 1408/1409). Oblique M1496181900LR, 10 Mar 2025, image width 1175 m.',
+  },
 ];
 
 const detailPath = (siteId: string) =>
@@ -183,14 +244,14 @@ async function downloadAndCrop(spec: FeaturedSpec): Promise<{ outputPath: string
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${spec.url}`);
   const buf = Buffer.from(await res.arrayBuffer());
 
-  // Read source dimensions and pick the best square crop.
-  const meta = await sharp(buf).metadata();
+  const src = spec.rotate ? await sharp(buf).rotate(spec.rotate).toBuffer() : buf;
+  const meta = await sharp(src).metadata();
   if (!meta.width || !meta.height) throw new Error(`No dimensions parsed from ${spec.url}`);
-  // Centre-crop to square, then resize to 2048².
-  const side = Math.min(meta.width, meta.height);
-  const left = Math.floor((meta.width - side) / 2);
-  const top = Math.floor((meta.height - side) / 2);
-  await sharp(buf)
+  // The spec's window, else a centre-crop to square; then resize to 2048².
+  const side = spec.crop?.side ?? Math.min(meta.width, meta.height);
+  const left = spec.crop?.left ?? Math.floor((meta.width - side) / 2);
+  const top = spec.crop?.top ?? Math.floor((meta.height - side) / 2);
+  await sharp(src)
     .extract({ left, top, width: side, height: side })
     .resize(2048, 2048, { fit: 'fill' })
     .jpeg({ quality: 88, mozjpeg: true })
@@ -248,6 +309,22 @@ const FAILOVER_ONLY: Array<{ siteId: string; centerLat: number; centerLon: numbe
 ];
 
 async function main(): Promise<void> {
+  const only = process.argv
+    .find((a) => a.startsWith('--only='))
+    ?.slice(7)
+    .split(',');
+  if (only) {
+    FEATURED_IMAGES.splice(
+      0,
+      FEATURED_IMAGES.length,
+      ...FEATURED_IMAGES.filter((s) => only.includes(s.siteId)),
+    );
+    FAILOVER_ONLY.splice(
+      0,
+      FAILOVER_ONLY.length,
+      ...FAILOVER_ONLY.filter((s) => only.includes(s.siteId)),
+    );
+  }
   console.log(`Moon detail layer: ${FEATURED_IMAGES.length} Featured Images + Kaguya failover`);
   const entries: ProvenanceEntry[] = [];
   let lroc = 0;

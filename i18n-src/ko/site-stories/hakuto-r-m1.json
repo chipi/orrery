@@ -13,6 +13,21 @@
       ]
     },
     {
+      "id": "launch",
+      "title": "발사",
+      "subtitle": "2022년 12월 11일 — 케이프 커내버럴에서 Falcon 9 발사",
+      "images": [
+        {
+          "src": "/images/missions/hakuto-r-m1/02.webp",
+          "caption": "발사 장면의 장노출 사진. 착륙선은 NASA의 Lunar Flashlight와 Falcon 9에 함께 실렸고, 로켓의 1단은 케이프 커내버럴로 돌아와 착륙했으며, 그 연소는 별개의 줄기로 나타난다."
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/03.webp",
+          "caption": "상승하는 로켓, 단 분리, 귀환하는 1단의 연소가 한 장의 장노출에 담겼다."
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "표면",
       "subtitle": "추위의 바다 — 2023년 4월 25일 충돌",
@@ -20,6 +35,10 @@
         {
           "src": "/images/missions/hakuto-r-m1/01.webp",
           "caption": "NASA의 Lunar Reconnaissance Orbiter가 이튿날 충돌 지점을 찾아냈다. 47.581 N, 44.094 E 부근에서 최소 네 개의 잔해 조각이 확인되었다."
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/04.webp",
+          "caption": "같은 지점의 LRO 비율 영상으로, 이후 영상을 이전 영상으로 나눈 것이다. 충돌로 너비 약 60~80 m의 더 밝은 영역이 생겼다."
         }
       ]
     }

@@ -13,6 +13,21 @@
       ]
     },
     {
+      "id": "launch",
+      "title": "Lanzamiento",
+      "subtitle": "11 de diciembre de 2022: Falcon 9 desde Cabo Cañaveral",
+      "images": [
+        {
+          "src": "/images/missions/hakuto-r-m1/02.webp",
+          "caption": "Una larga exposición del lanzamiento. El módulo compartió el Falcon 9 con Lunar Flashlight de la NASA; la primera etapa del cohete volvió a aterrizar en Cabo Cañaveral y sus encendidos aparecen como estelas separadas."
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/03.webp",
+          "caption": "El cohete en ascenso, la separación de etapas y un encendido de la primera etapa en regreso, vistos en una sola exposición larga."
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "Superficie",
       "subtitle": "Mare Frigoris: impacto el 25 de abril de 2023",
@@ -20,6 +35,10 @@
         {
           "src": "/images/missions/hakuto-r-m1/01.webp",
           "caption": "El Lunar Reconnaissance Orbiter de la NASA halló el lugar del impacto al día siguiente: al menos cuatro fragmentos de restos en torno a 47.581 N, 44.094 E."
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/04.webp",
+          "caption": "Una imagen de razón del LRO del mismo lugar, después dividido por antes: el impacto dejó una mancha más brillante de unos 60 a 80 m de ancho."
         }
       ]
     }

@@ -2,6 +2,32 @@
   "intro": "RESILIENCEと名付けられたHakuto-R ミッション2は、ispaceの2機目のランダーだった。2025年1月15日にFireflyのBlue Ghostと同じFalcon 9で打ち上げられ、2月に月のそばを通過し、2025年5月6日に月周回軌道に入った。2025年6月5日、レーザーレンジファインダーが有効な高度値を出すのが遅く、ランダーは十分に減速できなかった。最後のテレメトリは寒さの海の上空192 mから届いた。",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "ハードウェア",
+      "subtitle": "RESILIENCEランダーとTENACIOUSローバー",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/03.webp",
+          "caption": "2025年5月、羽田空港に展示されたRESILIENCEランダーのレプリカ。本物のランダーはそのとき月周回軌道にあった。"
+        },
+        {
+          "src": "/images/missions/ispace-m2/04.webp",
+          "caption": "ispaceの欧州拠点がルクセンブルクで開発した小型ローバーTENACIOUSの模型。ランダーに搭載され、レゴリスの試料を採取する予定だった。"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "打ち上げ",
+      "subtitle": "2025年1月15日 — ケネディ宇宙センターからFalcon 9で打ち上げ",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/02.webp",
+          "caption": "2機の月ランダーを載せて上昇するFalcon 9。ispaceのRESILIENCEとFireflyのBlue Ghost。RESILIENCEはより長い低エネルギーの経路をとり、5月に月周回軌道に入った。"
+        }
+      ]
+    },
+    {
       "id": "target",
       "title": "目標",
       "subtitle": "寒さの海、60.5 N付近 — 遠い北部",

@@ -2,6 +2,32 @@
   "intro": "RESILIENCE라는 이름의 Hakuto-R 미션 2는 ispace의 두 번째 착륙선이었다. 2025년 1월 15일에 Firefly의 Blue Ghost와 같은 Falcon 9에 실려 발사되었고, 2월에 달 곁을 지나 2025년 5월 6일에 달 궤도에 진입했다. 2025년 6월 5일 레이저 거리계가 유효한 고도값을 내놓는 데 느렸고, 착륙선은 충분히 감속하지 못했다. 마지막 원격 측정은 추위의 바다 상공 192 m에서 왔다.",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "하드웨어",
+      "subtitle": "RESILIENCE 착륙선과 TENACIOUS 로버",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/03.webp",
+          "caption": "2025년 5월 하네다 공항에 전시된 RESILIENCE 착륙선 복제품. 이때 실제 착륙선은 달 궤도에 있었다."
+        },
+        {
+          "src": "/images/missions/ispace-m2/04.webp",
+          "caption": "ispace의 유럽 법인이 룩셈부르크에서 만든 소형 로버 TENACIOUS의 모형. 착륙선에 실려 있었고 레골리스 시료를 채취할 예정이었다."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "발사",
+      "subtitle": "2025년 1월 15일 — 케네디 우주 센터에서 Falcon 9 발사",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/02.webp",
+          "caption": "달 착륙선 두 대, 즉 ispace의 RESILIENCE와 Firefly의 Blue Ghost를 싣고 상승하는 Falcon 9. RESILIENCE는 더 길고 에너지가 적게 드는 경로를 택해 5월에 달 궤도에 도달했다."
+        }
+      ]
+    },
+    {
       "id": "target",
       "title": "목표",
       "subtitle": "추위의 바다, 60.5 N 부근 — 먼 북쪽",

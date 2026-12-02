@@ -14,6 +14,21 @@
       ]
     },
     {
+      "id": "launch",
+      "title": "Launch",
+      "subtitle": "11 December 2022 — Falcon 9 from Cape Canaveral",
+      "images": [
+        {
+          "src": "/images/missions/hakuto-r-m1/02.webp",
+          "caption": "A long exposure of the launch. The lander shared the Falcon 9 with NASA's Lunar Flashlight; the rocket's first stage came back to land at Cape Canaveral, and its burns show as separate streaks."
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/03.webp",
+          "caption": "The climbing rocket, stage separation and a burn of the returning first stage, seen in one long exposure."
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "Surface",
       "subtitle": "Mare Frigoris — impact on 25 April 2023",
@@ -21,6 +36,10 @@
         {
           "src": "/images/missions/hakuto-r-m1/01.webp",
           "caption": "NASA's Lunar Reconnaissance Orbiter found the impact site the next day: at least four pieces of debris around 47.581 N, 44.094 E."
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/04.webp",
+          "caption": "An LRO ratio image of the same site, after divided by before: the impact left a brighter patch about 60 to 80 m across."
         }
       ]
     }

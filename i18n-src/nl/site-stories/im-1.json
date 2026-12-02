@@ -1,6 +1,21 @@
 {
-  "intro": "IM-1 was de eerste Maanmissie van Intuitive Machines en de eerste Amerikaanse Maanlanding sinds Apollo 17. Zijn Nova-C-lander Odysseus werd op 15 februari 2024 gelanceerd en landde op 22 februari nabij Malapert A, ongeveer 300 km van de zuidpool. Hij kwam binnen met ongeveer 7,8 m/s en een zijwaartse beweging, brak een poot en viel om, maar bleef ongeveer zeven dagen werken.",
+  "intro": "IM-1 was de eerste Maanmissie van Intuitive Machines en de eerste Amerikaanse Maanlanding sinds Apollo 17. Zijn Nova-C-lander Odysseus werd op 15 februari 2024 gelanceerd en landde op 22 februari nabij Malapert A, ongeveer 300 km van de zuidpool. Hij kwam neer met ongeveer 3 m/s in plaats van de geplande 1 m/s, met ongeveer 1 m/s zijwaartse beweging, brak een poot en viel om, maar bleef ongeveer zeven dagen werken.",
   "chapters": [
+    {
+      "id": "hardware",
+      "title": "Hardware",
+      "subtitle": "Nova-C-lander Odysseus — 4,3 m hoog, zes poten",
+      "images": [
+        {
+          "src": "/images/missions/im-1/04.webp",
+          "caption": "Voor de vlucht testte Intuitive Machines de navigatiesensoren van Nova-C door ze onder een helikopter te laten vliegen bij het Kennedy Space Center (november 2022)."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/01.webp",
+          "caption": "NASA's Lunar Node-1, een kleine demonstrator voor navigatie en communicatie, in isolatie gewikkeld aan de zijkant van Odysseus. Het was een van de zes NASA-payloads aan boord."
+        }
+      ]
+    },
     {
       "id": "launch",
       "title": "Lancering",
@@ -20,6 +35,10 @@
         {
           "src": "/images/fleet-galleries/im-1-odysseus/02.webp",
           "caption": "Odysseus op zijn landingsplek, gefotografeerd door de Lunar Reconnaissance Orbiter Camera."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/03.webp",
+          "caption": "Voor en na: op LRO-opnamen van voor en na de landing verschijnt de nieuwe lander als een kleine heldere vlek."
         }
       ]
     }

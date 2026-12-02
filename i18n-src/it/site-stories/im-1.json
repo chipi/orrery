@@ -1,6 +1,21 @@
 {
-  "intro": "IM-1 è stata la prima missione lunare di Intuitive Machines e il primo allunaggio americano dopo l'Apollo 17. Il suo lander Nova-C, Odysseus, è stato lanciato il 15 febbraio 2024 ed è atterrato il 22 febbraio vicino a Malapert A, a circa 300 km dal polo sud. È arrivato a circa 7,8 m/s con un movimento laterale, ha rotto una gamba e si è ribaltato, ma ha continuato a funzionare per circa sette giorni.",
+  "intro": "IM-1 è stata la prima missione lunare di Intuitive Machines e il primo allunaggio americano dopo l'Apollo 17. Il suo lander Nova-C, Odysseus, è stato lanciato il 15 febbraio 2024 ed è atterrato il 22 febbraio vicino a Malapert A, a circa 300 km dal polo sud. È sceso a circa 3 m/s invece dell'1 m/s previsto, con un movimento laterale di circa 1 m/s, ha rotto una gamba e si è ribaltato, ma ha continuato a funzionare per circa sette giorni.",
   "chapters": [
+    {
+      "id": "hardware",
+      "title": "Equipaggiamento",
+      "subtitle": "Lander Nova-C Odysseus — alto 4,3 m, sei gambe",
+      "images": [
+        {
+          "src": "/images/missions/im-1/04.webp",
+          "caption": "Prima del volo, Intuitive Machines ha collaudato i sensori di navigazione di Nova-C facendoli volare sotto un elicottero al Kennedy Space Center (novembre 2022)."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/01.webp",
+          "caption": "Lunar Node-1 della NASA, un piccolo dimostratore di navigazione e comunicazione, avvolto in isolante su un lato di Odysseus. Era uno dei sei carichi utili NASA a bordo."
+        }
+      ]
+    },
     {
       "id": "launch",
       "title": "Lancio",
@@ -20,6 +35,10 @@
         {
           "src": "/images/fleet-galleries/im-1-odysseus/02.webp",
           "caption": "Odysseus nel suo sito di atterraggio, ripreso dalla Lunar Reconnaissance Orbiter Camera."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/03.webp",
+          "caption": "Prima e dopo: nelle immagini LRO riprese prima e dopo l'atterraggio, il nuovo lander appare come un piccolo punto luminoso."
         }
       ]
     }

@@ -922,7 +922,10 @@
       "hotspot_tier2_ground_m": 819.2,
       "panorama_metadata": {
         "entry_yaw_deg": 135,
-        "photo_span_deg": [0, 270],
+        "photo_span_deg": [
+          0,
+          270
+        ],
         "synthetic_regions": [
           {
             "pitch_min_deg": -90,
@@ -1149,7 +1152,10 @@
         "caption": "The ALSEP site in the Taurus-Littrow valley, EVA-1 (12 December 1972): the experiment package, the Lunar Roving Vehicle and the valley's massifs, Jack Schmitt's colour pan. The last Apollo landing.",
         "credit_team": "NASA · Apollo 17 / ALSJ",
         "entry_yaw_deg": 131,
-        "photo_span_deg": [30, 270],
+        "photo_span_deg": [
+          30,
+          270
+        ],
         "synthetic_regions": [
           {
             "pitch_min_deg": -90,
@@ -1200,7 +1206,10 @@
         "lon_max": 315.6817
       },
       "panorama_metadata": {
-        "photo_span_deg": [287.5, 270],
+        "photo_span_deg": [
+          287.5,
+          270
+        ],
         "synthetic_regions": [
           {
             "pitch_min_deg": -90,
@@ -1255,7 +1264,10 @@
         "lon_max": 139.3208
       },
       "panorama_metadata": {
-        "photo_span_deg": [300, 270],
+        "photo_span_deg": [
+          300,
+          270
+        ],
         "synthetic_regions": [
           {
             "pitch_min_deg": -90,
@@ -1705,7 +1717,10 @@
       },
       "panorama_metadata": {
         "entry_yaw_deg": 160,
-        "photo_span_deg": [340, 270],
+        "photo_span_deg": [
+          340,
+          270
+        ],
         "synthetic_regions": [
           {
             "pitch_min_deg": -90,
@@ -1730,7 +1745,10 @@
       "hotspot_tier2_regional_source": "/images/hotspots/moon/luna9/tier2-regional.jpg",
       "panorama_metadata": {
         "entry_yaw_deg": 240,
-        "photo_span_deg": [210, 270],
+        "photo_span_deg": [
+          210,
+          270
+        ],
         "synthetic_regions": [
           {
             "pitch_min_deg": -90,
@@ -1862,7 +1880,10 @@
       "hotspot_tier2_ground_m": 281,
       "panorama_metadata": {
         "entry_yaw_deg": 150,
-        "photo_span_deg": [30, 270],
+        "photo_span_deg": [
+          30,
+          270
+        ],
         "synthetic_regions": [
           {
             "pitch_min_deg": -90,
@@ -2217,7 +2238,10 @@
       "hotspot_tier2_ground_m": 1210,
       "panorama_metadata": {
         "entry_yaw_deg": 173,
-        "photo_span_deg": [70, 270],
+        "photo_span_deg": [
+          70,
+          270
+        ],
         "synthetic_regions": [
           {
             "pitch_min_deg": -90,
@@ -2264,7 +2288,10 @@
       "hotspot_tier2_ground_m": 552,
       "panorama_metadata": {
         "entry_yaw_deg": 176,
-        "photo_span_deg": [90, 270],
+        "photo_span_deg": [
+          90,
+          270
+        ],
         "synthetic_regions": [
           {
             "pitch_min_deg": -90,
@@ -2327,7 +2354,10 @@
             "kind": "unphotographed"
           }
         ],
-        "photo_span_deg": [150, 270],
+        "photo_span_deg": [
+          150,
+          270
+        ],
         "entry_yaw_deg": 210
       },
       "hotspot_tier2_ctx_shift_m": {
@@ -2367,7 +2397,10 @@
         "real_extent_pct_vertical": 50,
         "compass_zero_direction": "lander imager +X",
         "entry_yaw_deg": 245,
-        "photo_span_deg": [220, 270],
+        "photo_span_deg": [
+          220,
+          270
+        ],
         "synthetic_regions": [
           {
             "pitch_min_deg": -90,
@@ -2448,7 +2481,10 @@
             "kind": "unphotographed"
           }
         ],
-        "photo_span_deg": [220, 270],
+        "photo_span_deg": [
+          220,
+          270
+        ],
         "entry_yaw_deg": 245
       }
     },
@@ -2772,7 +2808,10 @@
         "instrument": "Aerial photo",
         "caption": "Vandenberg SLC-4E (Falcon 9) and SLC-4W from the air — an aerial view, not a ground-level panorama.",
         "credit_team": "SpacecoasterVBG · Wikimedia Commons (CC BY-SA 4.0)",
-        "photo_span_deg": [304, 55],
+        "photo_span_deg": [
+          304,
+          55
+        ],
         "real_extent_pct_vertical": 31,
         "synthetic_regions": [
           {
@@ -2909,7 +2948,10 @@
         "instrument": "Ground photo",
         "caption": "Gagarin's Start (Site 1/5), Baikonur Cosmodrome, 4 June 2018: the Soyuz for Soyuz MS-09 raised on the pad, the service gantries closing, flags and crews on the apron. NASA / Joel Kowsky.",
         "credit_team": "NASA / Joel Kowsky",
-        "photo_span_deg": [295, 65],
+        "photo_span_deg": [
+          295,
+          65
+        ],
         "synthetic_regions": [
           {
             "pitch_min_deg": 39,
@@ -2976,7 +3018,10 @@
         "instrument": "Ground photo panorama",
         "caption": "Baikonur Site 31/6 from the top of the Soyuz service structure — the pad flame trench below, the steppe and the Zenit facility on the horizon.",
         "credit_team": "Paulsday86 · Wikimedia Commons (CC0)",
-        "photo_span_deg": [260, 100],
+        "photo_span_deg": [
+          260,
+          100
+        ],
         "real_extent_pct_vertical": 37,
         "synthetic_regions": [
           {
@@ -3067,7 +3112,10 @@
         "instrument": "Ground photo (distant)",
         "caption": "Jiuquan Satellite Launch Center main launch tower from a distance — a low-resolution panoramic strip across the Gobi.",
         "credit_team": "AAxanderr · Wikimedia Commons (public domain)",
-        "photo_span_deg": [285, 75],
+        "photo_span_deg": [
+          285,
+          75
+        ],
         "real_extent_pct_vertical": 27,
         "synthetic_regions": [
           {
@@ -3135,7 +3183,10 @@
         "instrument": "Ground photo (distant)",
         "caption": "Wenchang launch site across Qishui Bay — the LC-101 towers seen from the beach, a distant shoreline view.",
         "credit_team": "Shujianyang · Wikimedia Commons (CC BY-SA 4.0)",
-        "photo_span_deg": [265, 95],
+        "photo_span_deg": [
+          265,
+          95
+        ],
         "real_extent_pct_vertical": 23,
         "synthetic_regions": [
           {
@@ -3226,7 +3277,10 @@
         "instrument": "Ground photo panorama",
         "caption": "Satish Dhawan Space Centre, Sriharikota — a GSLV (GSLV-F11 / GSAT-7A) rolling out on its mobile launch pedestal to the Second Launch Pad, December 2018, with the vehicle assembly buildings behind.",
         "credit_team": "ISRO · GODL-India",
-        "photo_span_deg": [285, 75],
+        "photo_span_deg": [
+          285,
+          75
+        ],
         "synthetic_regions": [
           {
             "pitch_min_deg": 26,
@@ -3674,6 +3728,210 @@
       "hotspot_tier_max": 0,
       "hotspot_annotations": [],
       "hotspot_context_source": "/images/hotspots/moon/artemis4/context.webp",
+      "hotspot_context_bounds": {
+        "lat_min": -90,
+        "lat_max": -80.6724,
+        "lon_min": -180,
+        "lon_max": 180,
+        "polar_half_km": 200
+      }
+    },
+    "chandrayaan2": {
+      "hotspot_tier_max": 2,
+      "hotspot_model": "vikram-cy2-crashed",
+      "hotspot_tier2_source": "/images/hotspots/moon/chandrayaan2/tier2-lroc.jpg",
+      "location_uncertainty_m": 50,
+      "crashed": true,
+      "hotspot_annotations": [
+        {
+          "id": "impact-site",
+          "label": "Chandrayaan-2 Vikram impact site",
+          "label_short": "Vikram impact",
+          "lat_offset_m": 0,
+          "lon_offset_m": 0,
+          "explain": "Where India's Vikram lander hit the Moon on 6 September 2019, after contact was lost during its final descent. LRO found the impact point and a debris field in November 2019: green dots mark debris, blue dots disturbed soil. The piece marked S was first spotted by Shanmuga Subramanian, a volunteer comparing LRO images.",
+          "source": [
+            {
+              "label": "LROC post 1131",
+              "url": "https://lroc.im-ldi.com/posts/1131"
+            }
+          ],
+          "confidence": "two sources (LROC post: 'impact site (70.8810°S, 22.7840°E, 834 m elevation)' + the arrow and debris dots drawn on this image)"
+        }
+      ],
+      "hotspot_tier2_regional_source": "/images/hotspots/moon/chandrayaan2/tier2-regional.jpg",
+      "hotspot_tier2_regional_ground_m": 25600,
+      "hotspot_tier2_ground_m": 2358,
+      "hotspot_context_source": "/images/hotspots/moon/chandrayaan2/context.webp",
+      "hotspot_context_bounds": {
+        "lat_min": -77.4766,
+        "lat_max": -64.2854,
+        "lon_min": 2.6468,
+        "lon_max": 42.9212
+      }
+    },
+    "hakuto-r-m1": {
+      "hotspot_tier_max": 2,
+      "hotspot_model": "hakuto-r-crashed",
+      "hotspot_tier2_source": "/images/hotspots/moon/hakuto-r-m1/tier2-lroc.jpg",
+      "location_uncertainty_m": 50,
+      "crashed": true,
+      "hotspot_annotations": [
+        {
+          "id": "impact-site",
+          "label": "HAKUTO-R Mission 1 impact site",
+          "label_short": "Impact site",
+          "lat_offset_m": 0,
+          "lon_offset_m": 0,
+          "explain": "Where ispace's HAKUTO-R Mission 1 lander crashed on 25 April 2023 inside Atlas crater. LRO imaged it the next day: the impact left a patch of brighter soil about 60 to 80 m across, inside the box.",
+          "source": [
+            {
+              "label": "LROC post 1302",
+              "url": "https://lroc.im-ldi.com/posts/1302"
+            }
+          ],
+          "confidence": "two sources (LROC post: '(47.581°N, 44.094°E)', 'an area of higher reflectance, approximately 60-80 m across' + the box drawn on this image)"
+        }
+      ],
+      "hotspot_tier2_regional_source": "/images/hotspots/moon/hakuto-r-m1/tier2-regional.jpg",
+      "hotspot_tier2_regional_ground_m": 24064,
+      "hotspot_tier2_ground_m": 776,
+      "hotspot_context_source": "/images/hotspots/moon/hakuto-r-m1/context.webp",
+      "hotspot_context_bounds": {
+        "lat_min": 40.9854,
+        "lat_max": 54.1766,
+        "lon_min": 34.3162,
+        "lon_max": 53.8718
+      }
+    },
+    "ispace-m2": {
+      "hotspot_tier_max": 2,
+      "hotspot_model": "hakuto-r-crashed",
+      "hotspot_tier2_source": "/images/hotspots/moon/ispace-m2/tier2-lroc.jpg",
+      "location_uncertainty_m": 50,
+      "crashed": true,
+      "hotspot_annotations": [
+        {
+          "id": "impact-smudge",
+          "label": "RESILIENCE impact smudge",
+          "label_short": "Impact smudge",
+          "lat_offset_m": 0,
+          "lon_offset_m": 0,
+          "explain": "The dark smudge with a faint bright halo where ispace's RESILIENCE lander hit Mare Frigoris on 5 June 2025 (UTC), the arrow's target. LRO took this image two weeks later; the view is 1040 m wide, north up.",
+          "source": [
+            {
+              "label": "LROC post 1456",
+              "url": "https://lroc.im-ldi.com/posts/1456"
+            }
+          ],
+          "confidence": "two sources (LROC post: 'The dark smudge (60.4445°N, 355.4120°E, -2431.6 m elevation)' + the arrow drawn on this image)"
+        }
+      ],
+      "hotspot_tier2_regional_source": "/images/hotspots/moon/ispace-m2/tier2-regional.jpg",
+      "hotspot_tier2_regional_ground_m": 26112,
+      "hotspot_tier2_ground_m": 1040,
+      "hotspot_context_source": "/images/hotspots/moon/ispace-m2/context.webp",
+      "hotspot_context_bounds": {
+        "lat_min": 53.8489,
+        "lat_max": 67.0401,
+        "lon_min": -17.9592,
+        "lon_max": 8.7832
+      }
+    },
+    "blue-ghost-m1": {
+      "hotspot_tier_max": 2,
+      "hotspot_model": "blue-ghost",
+      "hotspot_tier2_source": "/images/hotspots/moon/blue-ghost-m1/tier2-lroc.jpg",
+      "location_uncertainty_m": 50,
+      "hotspot_annotations": [
+        {
+          "id": "lander",
+          "label": "Blue Ghost lander",
+          "label_short": "Blue Ghost",
+          "lat_offset_m": 0,
+          "lon_offset_m": 0,
+          "explain": "Firefly's Blue Ghost lander, which touched down near Mons Latreille in Mare Crisium on 2 March 2025 and worked through the lunar day. From orbit it is a few pixels at the centre, most easily found by its shadow, which crosses a 12 m crater; the lander stands on that crater's rim.",
+          "source": [
+            {
+              "label": "LROC post 1407",
+              "url": "https://lroc.im-ldi.com/posts/1407"
+            }
+          ],
+          "confidence": "two sources (LROC post: '( 18.5623°N, 61.8103°E, -3650 meters elevation)', 'in the center of the image ... easily spotted by its distinctive shadow that crosses a 12-m diameter crater')"
+        }
+      ],
+      "hotspot_tier2_regional_source": "/images/hotspots/moon/blue-ghost-m1/tier2-regional.jpg",
+      "hotspot_tier2_regional_ground_m": 16896,
+      "hotspot_tier2_ground_m": 1040,
+      "hotspot_context_source": "/images/hotspots/moon/blue-ghost-m1/context.webp",
+      "hotspot_context_bounds": {
+        "lat_min": 11.9667,
+        "lat_max": 25.1579,
+        "lon_min": 54.8528,
+        "lon_max": 68.7678
+      }
+    },
+    "im-1": {
+      "hotspot_tier_max": 2,
+      "hotspot_model": "nova-c-leaning",
+      "hotspot_tier2_source": "/images/hotspots/moon/im-1/tier2-lroc.jpg",
+      "location_uncertainty_m": 50,
+      "hotspot_annotations": [
+        {
+          "id": "lander",
+          "label": "IM-1 Odysseus lander",
+          "label_short": "Odysseus",
+          "lat_offset_m": 0,
+          "lon_offset_m": 0,
+          "explain": "Intuitive Machines' Odysseus, the first commercial lander to reach the Moon's surface intact, on 22 February 2024. It came to rest tipped over, inside a degraded crater about 1 km across where the ground slopes about 12°. It is the tiny dot at the centre of this 973 m wide image.",
+          "source": [
+            {
+              "label": "LROC post 1360",
+              "url": "https://lroc.im-ldi.com/posts/1360"
+            }
+          ],
+          "confidence": "one source, rounded (LROC post: 'Odysseus came to rest at 80.13°S, 1.44°E', 'the image width is 973 meters'; the post gives two decimals, about 150 m)"
+        }
+      ],
+      "hotspot_tier2_regional_source": "/images/hotspots/moon/im-1/tier2-regional.jpg",
+      "hotspot_tier2_regional_ground_m": 23808,
+      "hotspot_tier2_ground_m": 973,
+      "hotspot_context_source": "/images/hotspots/moon/im-1/context.webp",
+      "hotspot_context_bounds": {
+        "lat_min": -86.7232,
+        "lat_max": -73.532,
+        "lon_min": -37.0317,
+        "lon_max": 39.9051
+      }
+    },
+    "im-2": {
+      "hotspot_tier_max": 2,
+      "hotspot_model": "nova-c-on-side",
+      "hotspot_tier2_source": "/images/hotspots/moon/im-2/tier2-lroc.jpg",
+      "location_uncertainty_m": 50,
+      "hotspot_annotations": [
+        {
+          "id": "lander",
+          "label": "IM-2 Athena lander",
+          "label_short": "Athena",
+          "lat_offset_m": 0,
+          "lon_offset_m": 0,
+          "explain": "Intuitive Machines' Athena, which landed on 6 March 2025 inside a crater about 20 m across near Mons Mouton, about 160 km from the south pole, and lay on its side. LRO has seen it only at a slant, so this view is foreshortened; it is turned so north is up.",
+          "source": [
+            {
+              "label": "LROC post 1408",
+              "url": "https://lroc.im-ldi.com/posts/1408"
+            },
+            {
+              "label": "LROC post 1409",
+              "url": "https://lroc.im-ldi.com/posts/1409"
+            }
+          ],
+          "confidence": "two sources (LROC posts: 'within a 20-meter diameter crater (84.7906° S, 29.1957° E)'; 'The IM-2 Athena lander is at the center of the image')"
+        }
+      ],
+      "hotspot_tier2_ground_m": 1175,
+      "hotspot_context_source": "/images/hotspots/moon/im-2/context.webp",
       "hotspot_context_bounds": {
         "lat_min": -90,
         "lat_max": -80.6724,

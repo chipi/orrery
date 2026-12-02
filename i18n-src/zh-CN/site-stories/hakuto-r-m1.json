@@ -13,6 +13,21 @@
       ]
     },
     {
+      "id": "launch",
+      "title": "发射",
+      "subtitle": "2022年12月11日——Falcon 9自卡纳维拉尔角发射",
+      "images": [
+        {
+          "src": "/images/missions/hakuto-r-m1/02.webp",
+          "caption": "发射过程的长曝光照片。着陆器与NASA的Lunar Flashlight共乘Falcon 9；火箭第一级返回卡纳维拉尔角着陆，其发动机点火显示为分开的光迹。"
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/03.webp",
+          "caption": "上升的火箭、级间分离以及返回的第一级的一次点火，都记录在同一张长曝光照片中。"
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "月面",
       "subtitle": "冷海——2023年4月25日撞击",
@@ -20,6 +35,10 @@
         {
           "src": "/images/missions/hakuto-r-m1/01.webp",
           "caption": "NASA的Lunar Reconnaissance Orbiter在次日找到了撞击点：47.581 N、44.094 E附近有至少四块残骸。"
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/04.webp",
+          "caption": "同一地点的LRO比值图像，即撞击后图像除以撞击前图像：撞击留下了一块更亮的区域，宽约60至80 m。"
         }
       ]
     }

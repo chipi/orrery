@@ -13,6 +13,21 @@
       ]
     },
     {
+      "id": "launch",
+      "title": "Lancering",
+      "subtitle": "11 december 2022 — Falcon 9 vanaf Cape Canaveral",
+      "images": [
+        {
+          "src": "/images/missions/hakuto-r-m1/02.webp",
+          "caption": "Een lange belichting van de lancering. De lander deelde de Falcon 9 met NASA's Lunar Flashlight; de eerste trap van de raket keerde terug om bij Cape Canaveral te landen, en zijn brandperioden zijn te zien als afzonderlijke strepen."
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/03.webp",
+          "caption": "De klimmende raket, de trapscheiding en een brandperiode van de terugkerende eerste trap, samen in één lange belichting."
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "Oppervlak",
       "subtitle": "Mare Frigoris — inslag op 25 april 2023",
@@ -20,6 +35,10 @@
         {
           "src": "/images/missions/hakuto-r-m1/01.webp",
           "caption": "NASA's Lunar Reconnaissance Orbiter vond de inslagplek de volgende dag: minstens vier stukken puin rond 47.581 N, 44.094 E."
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/04.webp",
+          "caption": "Een LRO-verhoudingsbeeld van dezelfde plek, na gedeeld door voor: de inslag liet een helderdere vlek achter van ongeveer 60 tot 80 m breed."
         }
       ]
     }

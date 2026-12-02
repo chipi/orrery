@@ -30,6 +30,10 @@
   import { buildChandrayaan3VikramHotspot } from '$lib/hotspot-models/chandrayaan-3-vikram';
   import { buildSLIMPrecisionLanderHotspot } from '$lib/hotspot-models/slim-precision-lander';
   import { buildBeresheetHotspot } from '$lib/hotspot-models/beresheet';
+  import { buildVikramCy2CrashedHotspot } from '$lib/hotspot-models/vikram-cy2-crashed';
+  import { buildHakutoRCrashedHotspot } from '$lib/hotspot-models/hakuto-r-crashed';
+  import { buildNovaCLeaningHotspot, buildNovaCOnSideHotspot } from '$lib/hotspot-models/nova-c';
+  import { buildBlueGhostHotspot } from '$lib/hotspot-models/blue-ghost';
   import { buildYutuRoverHotspot } from '$lib/hotspot-models/yutu-rover';
   import { buildVikingTripodHotspot } from '$lib/hotspot-models/viking-tripod';
   import { buildPathfinderSojournerHotspot } from '$lib/hotspot-models/pathfinder-sojourner';
@@ -286,6 +290,36 @@
     },
     { id: 'slim', label: 'SLIM', family: 'moon', build: () => buildSLIMPrecisionLanderHotspot(JP) },
     { id: 'beresheet', label: 'Beresheet', family: 'moon', build: () => buildBeresheetHotspot(IL) },
+    {
+      id: 'vikram-cy2-crashed',
+      label: 'Chandrayaan-2 Vikram (crashed)',
+      family: 'moon',
+      build: () => buildVikramCy2CrashedHotspot(IN),
+    },
+    {
+      id: 'hakuto-r-crashed',
+      label: 'HAKUTO-R (crashed)',
+      family: 'moon',
+      build: () => buildHakutoRCrashedHotspot(JP),
+    },
+    {
+      id: 'nova-c-leaning',
+      label: 'Nova-C Odysseus (leaning)',
+      family: 'moon',
+      build: () => buildNovaCLeaningHotspot(US),
+    },
+    {
+      id: 'nova-c-on-side',
+      label: 'Nova-C Athena (on its side)',
+      family: 'moon',
+      build: () => buildNovaCOnSideHotspot(US),
+    },
+    {
+      id: 'blue-ghost',
+      label: 'Blue Ghost',
+      family: 'moon',
+      build: () => buildBlueGhostHotspot(US),
+    },
 
     // ── Mars landers / rovers (Tier-1 engineering meshes) ─────────────
     { id: 'viking', label: 'Viking', family: 'mars', build: () => buildVikingTripodHotspot(US) },

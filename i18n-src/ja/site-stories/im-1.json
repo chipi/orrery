@@ -1,6 +1,21 @@
 {
-  "intro": "IM-1はIntuitive Machinesの最初の月ミッションで、Apollo 17以来となるアメリカの月着陸だった。Nova-CランダーのOdysseusは2024年2月15日に打ち上げられ、2月22日に南極から約300 km離れたMalapert A付近に着陸した。約7.8 m/sで、横方向の動きを伴って進入し、脚が1本折れて転倒したが、約7日間動作を続けた。",
+  "intro": "IM-1はIntuitive Machinesの最初の月ミッションで、Apollo 17以来となるアメリカの月着陸だった。Nova-CランダーのOdysseusは2024年2月15日に打ち上げられ、2月22日に南極から約300 km離れたMalapert A付近に着陸した。計画の約1 m/sではなく約3 m/sで降下し、横方向にも約1 m/sで動いており、脚が1本折れて転倒したが、約7日間動作を続けた。",
   "chapters": [
+    {
+      "id": "hardware",
+      "title": "ハードウェア",
+      "subtitle": "Nova-CランダーOdysseus — 高さ4.3 m、脚は6本",
+      "images": [
+        {
+          "src": "/images/missions/im-1/04.webp",
+          "caption": "飛行前、Intuitive Machinesはケネディ宇宙センターでNova-Cの航法センサーをヘリコプターの下に吊るして飛行させ、試験した(2022年11月)。"
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/01.webp",
+          "caption": "NASAのLunar Node-1。航法・通信の小型実証機で、Odysseusの側面で断熱材に包まれている。搭載されていたNASAの6つのペイロードのひとつ。"
+        }
+      ]
+    },
     {
       "id": "launch",
       "title": "打ち上げ",
@@ -20,6 +35,10 @@
         {
           "src": "/images/fleet-galleries/im-1-odysseus/02.webp",
           "caption": "Lunar Reconnaissance Orbiter Cameraが撮影した、着陸地点のOdysseus。"
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/03.webp",
+          "caption": "前と後:着陸の前後に撮影されたLRO画像では、新しいランダーが小さな明るい点として写っている。"
         }
       ]
     }

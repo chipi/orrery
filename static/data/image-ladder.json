@@ -3383,14 +3383,6 @@
     320,
     960
   ],
-  "/images/fleet-galleries/hakuto-r/04": [
-    320,
-    960
-  ],
-  "/images/fleet-galleries/hakuto-r/05": [
-    320,
-    960
-  ],
   "/images/fleet-galleries/hayabusa-2/01": [
     320,
     1280,
@@ -6710,10 +6702,6 @@
     854,
     1367,
     2050
-  ],
-  "/images/fleet-galleries/vikram-cy2/05": [
-    320,
-    360
   ],
   "/images/fleet-galleries/vikram-cy3/01": [
     320,
@@ -22622,5 +22610,79 @@
     1280,
     2048,
     3072
+  ],
+  "/images/hotspots/moon/chandrayaan2/context": [
+    1024,
+    2048,
+    4096
+  ],
+  "/images/hotspots/moon/hakuto-r-m1/context": [
+    1024,
+    2048,
+    4096
+  ],
+  "/images/hotspots/moon/ispace-m2/context": [
+    1024,
+    2048,
+    4096
+  ],
+  "/images/hotspots/moon/blue-ghost-m1/context": [
+    1024,
+    2048,
+    4096
+  ],
+  "/images/hotspots/moon/im-1/context": [
+    1024,
+    2048,
+    4096
+  ],
+  "/images/hotspots/moon/im-2/context": [
+    1024,
+    2048,
+    4096
+  ],
+  "/images/missions/chandrayaan2/05": [
+    320,
+    1280,
+    2048,
+    2200
+  ],
+  "/images/missions/chandrayaan2/06": [
+    320,
+    1278
+  ],
+  "/images/missions/hakuto-r-m1/02": [
+    320,
+    967,
+    1547,
+    2320
+  ],
+  "/images/missions/hakuto-r-m1/03": [
+    320,
+    1206,
+    1930,
+    2408
+  ],
+  "/images/missions/hakuto-r-m1/04": [
+    320,
+    1100
+  ],
+  "/images/missions/ispace-m2/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/ispace-m2/03": [
+    320,
+    1280,
+    2048,
+    2483
+  ],
+  "/images/missions/ispace-m2/04": [
+    320,
+    1024,
+    1639,
+    2458
   ]
 }

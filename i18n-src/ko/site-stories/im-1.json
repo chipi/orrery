@@ -1,6 +1,21 @@
 {
-  "intro": "IM-1은 Intuitive Machines의 첫 달 임무이자 Apollo 17 이후 처음으로 이루어진 미국의 달 착륙이었다. Nova-C 착륙선 Odysseus는 2024년 2월 15일에 발사되어 2월 22일 남극에서 약 300 km 떨어진 Malapert A 근처에 착륙했다. 약 7.8 m/s의 속도로 옆으로 움직이며 접근해 다리 하나가 부러져 넘어졌지만, 약 7일간 계속 작동했다.",
+  "intro": "IM-1은 Intuitive Machines의 첫 달 임무이자 Apollo 17 이후 처음으로 이루어진 미국의 달 착륙이었다. Nova-C 착륙선 Odysseus는 2024년 2월 15일에 발사되어 2월 22일 남극에서 약 300 km 떨어진 Malapert A 근처에 착륙했다. 계획된 1 m/s가 아니라 약 3 m/s로 내려왔고 옆으로도 약 1 m/s로 움직이다가 다리 하나가 부러져 넘어졌지만, 약 7일간 계속 작동했다.",
   "chapters": [
+    {
+      "id": "hardware",
+      "title": "하드웨어",
+      "subtitle": "Nova-C 착륙선 Odysseus — 높이 4.3 m, 다리 여섯 개",
+      "images": [
+        {
+          "src": "/images/missions/im-1/04.webp",
+          "caption": "비행 전에 Intuitive Machines는 케네디 우주 센터에서 Nova-C의 항법 센서를 헬리콥터 아래에 달아 날려 시험했다(2022년 11월)."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/01.webp",
+          "caption": "NASA의 Lunar Node-1은 항법과 통신을 시연하는 소형 장비로, Odysseus 측면에서 단열재에 싸여 있다. 탑재된 NASA 탑재체 여섯 개 중 하나였다."
+        }
+      ]
+    },
     {
       "id": "launch",
       "title": "발사",
@@ -20,6 +35,10 @@
         {
           "src": "/images/fleet-galleries/im-1-odysseus/02.webp",
           "caption": "Lunar Reconnaissance Orbiter Camera가 촬영한 착륙 지점의 Odysseus."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/03.webp",
+          "caption": "전후 비교: 착륙 전후에 촬영한 LRO 영상에서 새 착륙선은 작고 밝은 점으로 나타난다."
         }
       ]
     }

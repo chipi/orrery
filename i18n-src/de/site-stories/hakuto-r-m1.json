@@ -13,6 +13,21 @@
       ]
     },
     {
+      "id": "launch",
+      "title": "Start",
+      "subtitle": "11. Dezember 2022 – Falcon 9 von Cape Canaveral",
+      "images": [
+        {
+          "src": "/images/missions/hakuto-r-m1/02.webp",
+          "caption": "Eine Langzeitbelichtung des Starts. Der Lander teilte sich die Falcon 9 mit Lunar Flashlight der NASA; die erste Stufe der Rakete kehrte zurück und landete bei Cape Canaveral, ihre Zündungen zeigen sich als einzelne Leuchtspuren."
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/03.webp",
+          "caption": "Die aufsteigende Rakete, die Stufentrennung und eine Zündung der zurückkehrenden ersten Stufe, in einer einzigen Langzeitbelichtung festgehalten."
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "Oberfläche",
       "subtitle": "Mare Frigoris – Einschlag am 25. April 2023",
@@ -20,6 +35,10 @@
         {
           "src": "/images/missions/hakuto-r-m1/01.webp",
           "caption": "Der Lunar Reconnaissance Orbiter der NASA fand die Aufschlagstelle am nächsten Tag: mindestens vier Trümmerteile bei 47.581 N, 44.094 E."
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/04.webp",
+          "caption": "Ein LRO-Verhältnisbild derselben Stelle, Nachher geteilt durch Vorher: Der Einschlag hinterließ einen helleren Fleck von etwa 60 bis 80 m Durchmesser."
         }
       ]
     }

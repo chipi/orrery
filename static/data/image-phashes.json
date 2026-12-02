@@ -706,8 +706,6 @@
     "/images/fleet-galleries/hakuto-r/01.jpg": "593db8034a771137",
     "/images/fleet-galleries/hakuto-r/02.jpg": "0c6ba6eb438341ed",
     "/images/fleet-galleries/hakuto-r/03.jpg": "10b6cd9366d92699",
-    "/images/fleet-galleries/hakuto-r/04.jpg": "5aa54e07e2354ab5",
-    "/images/fleet-galleries/hakuto-r/05.jpg": "ab096ef42b45a81d",
     "/images/fleet-galleries/hammaguir/01.jpg": "06b1e939dcf62063",
     "/images/fleet-galleries/hammaguir/02.jpg": "26a67493cb1c38d3",
     "/images/fleet-galleries/hayabusa-2/01.jpg": "b2d175744e868719",
@@ -1508,7 +1506,6 @@
     "/images/fleet-galleries/vikram-cy2/02.jpg": "863d104f7d699187",
     "/images/fleet-galleries/vikram-cy2/03.jpg": "b11c63e349b2b50d",
     "/images/fleet-galleries/vikram-cy2/04.jpg": "a649b649b0adc22f",
-    "/images/fleet-galleries/vikram-cy2/05.jpg": "0da17ea5815e5ea1",
     "/images/fleet-galleries/vikram-cy3/01.jpg": "5a3efa04ba1f04e1",
     "/images/fleet-galleries/vikram-cy3/02.jpg": "3552aa56b52a56a9",
     "/images/fleet-galleries/vikram-cy3/03.jpg": "422df294f9c1172d",
@@ -3794,6 +3791,20 @@
     "/images/missions/salyut-7/07.jpg": "9843bc074979c3b5",
     "/images/missions/soyuz-t-13/01.jpg": "c7a6a188535a4bcd",
     "/images/missions/soyuz-t-13/02.jpg": "634c92c93cf3498d",
-    "/images/missions/soyuz-t-13/03.jpg": "8d4a2436c3fb058f"
+    "/images/missions/soyuz-t-13/03.jpg": "8d4a2436c3fb058f",
+    "/images/hotspots/moon/chandrayaan2/context.jpg": "6fd8958ca34c11cb",
+    "/images/hotspots/moon/hakuto-r-m1/context.jpg": "cc621ebee9505171",
+    "/images/hotspots/moon/ispace-m2/context.jpg": "81cde1cf4c4b6961",
+    "/images/hotspots/moon/blue-ghost-m1/context.jpg": "21a527254b2d5b6d",
+    "/images/hotspots/moon/im-1/context.jpg": "a10e452edc1f81eb",
+    "/images/hotspots/moon/im-2/context.jpg": "c25aea09095913ff",
+    "/images/missions/chandrayaan2/05.jpg": "6984cbcc9160977b",
+    "/images/missions/chandrayaan2/06.jpg": "f4d4b456845a0fa9",
+    "/images/missions/hakuto-r-m1/02.jpg": "61e136cf31cccc31",
+    "/images/missions/hakuto-r-m1/03.jpg": "692c96b69633cc31",
+    "/images/missions/hakuto-r-m1/04.jpg": "2acc4a397ae4ca99",
+    "/images/missions/ispace-m2/02.jpg": "96b6694996b64949",
+    "/images/missions/ispace-m2/03.jpg": "62630e90dafb6b05",
+    "/images/missions/ispace-m2/04.jpg": "31a59c5c91d3692d"
   }
 }

@@ -1,6 +1,21 @@
 {
-  "intro": "IM-1 a été la première mission lunaire d'Intuitive Machines et le premier alunissage américain depuis Apollo 17. Son atterrisseur Nova-C, Odysseus, a été lancé le 15 février 2024 et s'est posé le 22 février près de Malapert A, à environ 300 km du pôle sud. Il est arrivé à environ 7,8 m/s avec un mouvement latéral, a cassé une jambe et a basculé, mais a continué à fonctionner pendant environ sept jours.",
+  "intro": "IM-1 a été la première mission lunaire d'Intuitive Machines et le premier alunissage américain depuis Apollo 17. Son atterrisseur Nova-C, Odysseus, a été lancé le 15 février 2024 et s'est posé le 22 février près de Malapert A, à environ 300 km du pôle sud. Il est descendu à environ 3 m/s au lieu du 1 m/s prévu, avec un mouvement latéral d'environ 1 m/s, a cassé une jambe et a basculé, mais a continué à fonctionner pendant environ sept jours.",
   "chapters": [
+    {
+      "id": "hardware",
+      "title": "Le matériel",
+      "subtitle": "Atterrisseur Nova-C Odysseus — 4,3 m de haut, six jambes",
+      "images": [
+        {
+          "src": "/images/missions/im-1/04.webp",
+          "caption": "Avant le vol, Intuitive Machines a testé les capteurs de navigation de Nova-C en les faisant voler sous un hélicoptère au Centre spatial Kennedy (novembre 2022)."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/01.webp",
+          "caption": "Lunar Node-1 de la NASA, un petit démonstrateur de navigation et de communication, enveloppé d'isolant sur le côté d'Odysseus. C'était l'une des six charges utiles de la NASA à bord."
+        }
+      ]
+    },
     {
       "id": "launch",
       "title": "Le lancement",
@@ -20,6 +35,10 @@
         {
           "src": "/images/fleet-galleries/im-1-odysseus/02.webp",
           "caption": "Odysseus sur son site d'atterrissage, photographié par la Lunar Reconnaissance Orbiter Camera."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/03.webp",
+          "caption": "Avant et après : sur des images du LRO prises avant et après l'alunissage, le nouvel atterrisseur apparaît comme un petit point brillant."
         }
       ]
     }

@@ -15,6 +15,10 @@ import { buildChangeLanderHotspot } from '$lib/hotspot-models/chang-e-lander';
 import { buildChandrayaan3VikramHotspot } from '$lib/hotspot-models/chandrayaan-3-vikram';
 import { buildSLIMPrecisionLanderHotspot } from '$lib/hotspot-models/slim-precision-lander';
 import { buildBeresheetHotspot } from '$lib/hotspot-models/beresheet';
+import { buildVikramCy2CrashedHotspot } from '$lib/hotspot-models/vikram-cy2-crashed';
+import { buildHakutoRCrashedHotspot } from '$lib/hotspot-models/hakuto-r-crashed';
+import { buildNovaCLeaningHotspot, buildNovaCOnSideHotspot } from '$lib/hotspot-models/nova-c';
+import { buildBlueGhostHotspot } from '$lib/hotspot-models/blue-ghost';
 
 export function registerMoonHotspotBuilders(): void {
   registerHotspotModelBuilder('apollo-lm', buildApolloLMHotspot);
@@ -29,4 +33,9 @@ export function registerMoonHotspotBuilders(): void {
   registerHotspotModelBuilder('chandrayaan-3-vikram', buildChandrayaan3VikramHotspot);
   registerHotspotModelBuilder('slim-precision-lander', buildSLIMPrecisionLanderHotspot);
   registerHotspotModelBuilder('beresheet', buildBeresheetHotspot);
+  registerHotspotModelBuilder('vikram-cy2-crashed', buildVikramCy2CrashedHotspot);
+  registerHotspotModelBuilder('hakuto-r-crashed', buildHakutoRCrashedHotspot);
+  registerHotspotModelBuilder('nova-c-leaning', buildNovaCLeaningHotspot);
+  registerHotspotModelBuilder('nova-c-on-side', buildNovaCOnSideHotspot);
+  registerHotspotModelBuilder('blue-ghost', buildBlueGhostHotspot);
 }

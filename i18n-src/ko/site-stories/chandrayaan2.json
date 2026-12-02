@@ -1,0 +1,61 @@
+{
+  "intro": "Chandrayaan-2는 인도의 두 번째 달 탐사 임무로, 궤도선, Vikram 착륙선, Pragyan 탐사차가 2019년 7월 22일에 함께 발사되었습니다. 결합체는 8월 20일 달 궤도에 진입했고 Vikram은 9월 2일에 분리되었습니다. 2019년 9월 6일(인도에서는 9월 7일) Vikram은 남극 부근, Manzinus C와 Simpelius N 크레이터 사이의 지점을 향해 동력 하강을 시작했습니다. 감속 단계에서 설계보다 더 많이 느려졌고, 지상 약 2.1 km 상공에서 교신이 끊겼으며, 목표 지점에서 약 500 m 이내에 거칠게 착륙했습니다. 궤도선은 착륙에 관여하지 않았으며 지금도 달 궤도에서 작동하고 있습니다.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "하드웨어",
+      "subtitle": "궤도선, Vikram 착륙선, Pragyan 탐사차 — 발사 시 3.85 t",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/01.webp",
+          "caption": "발사 전 스리하리코타의 클린룸에 있는 Chandrayaan-2 궤도선. 관측 장비 8대를 싣고 있었으며 100 km 극궤도에서 달 지도를 작성하도록 만들어졌습니다."
+        },
+        {
+          "src": "/images/missions/chandrayaan2/02.webp",
+          "caption": "궤도선 위에 장착된 Vikram 착륙선. 2019년 9월 2일 달 궤도에서 Vikram이 분리될 때까지 둘은 하나의 우주선으로 비행했습니다."
+        },
+        {
+          "src": "/images/fleet-galleries/vikram-cy2/02.webp",
+          "caption": "경사로를 내린 Vikram. 바퀴가 여섯 개인 Pragyan 탐사차는 착륙선 안에 실려 있었고, 착지 후 이 경사로를 타고 내려가 주행할 예정이었습니다."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "발사",
+      "subtitle": "2019년 7월 22일 — 스리하리코타에서 발사된 GSLV Mk III",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/05.webp",
+          "caption": "사티시 다완 우주 센터의 제2 발사대에서 이륙하는 GSLV Mk III. 이후 Chandrayaan-2는 지구 주위 궤도를 단계적으로 높인 다음 8월 14일 달로 출발했습니다."
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "접근",
+      "subtitle": "2019년 8월 20일부터의 달 궤도",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/06.webp",
+          "caption": "탐사선이 달 궤도에 진입한 다음 날인 2019년 8월 21일, Vikram의 LI4 카메라가 약 2,650 km 거리에서 촬영한 달."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "표면",
+      "subtitle": "남위 70.9° 부근 충돌 지점 — 2019년 9월 6일",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/03.webp",
+          "caption": "아마추어 Shanmuga Subramanian이 영상에서 첫 번째 잔해 조각을 발견한 뒤, NASA의 Lunar Reconnaissance Orbiter가 충돌 지점을 찾아냈습니다. 지도에는 충돌 지점, 잔해(녹색), 교란된 토양(파란색)이 표시되어 있습니다."
+        },
+        {
+          "src": "/images/missions/chandrayaan2/04.webp",
+          "caption": "충돌 전후의 LRO 영상을 비율로 비교하면, 어두운 줄무늬로 충돌 지점이, 그 주변에 Vikram이 교란한 토양의 밝은 후광으로 영향 범위가 드러납니다."
+        }
+      ]
+    }
+  ]
+}

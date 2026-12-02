@@ -2156,22 +2156,6 @@
       "scored_at": "2026-05-22T08:51:07.391Z",
       "scoring_cost_usd": 0.007488
     },
-    "/images/fleet-galleries/hakuto-r/05.jpg": {
-      "score": 5,
-      "subject": "Overhead black-and-white orbital view of a cratered lunar surface showing numerous small impact craters and regolith texture.",
-      "category": "surface",
-      "focal_point": {
-        "x": 0.5,
-        "y": 0.5
-      },
-      "variants": {
-        "1x1": "/images/fleet-galleries/hakuto-r/05.1x1.jpg"
-      },
-      "rejected_by": null,
-      "fallback": false,
-      "scored_at": "2026-05-22T08:51:10.960Z",
-      "scoring_cost_usd": 0.0063809999999999995
-    },
     "/images/fleet-galleries/hayabusa-2/01.jpg": {
       "score": 8,
       "subject": "Close-up black-and-white view of the rocky, boulder-strewn surface of asteroid Ryugu as imaged by the Hayabusa2 mission's MASCOT lander or onboard camera.",
@@ -6298,22 +6282,6 @@
       "scored_at": "2026-11-08T08:29:54.267Z",
       "scoring_cost_usd": 0,
       "subject_match": true
-    },
-    "/images/fleet-galleries/vikram-cy2/05.jpg": {
-      "score": 6,
-      "subject": "A lunar lander spacecraft photographed on the surface of the Moon in black and white, casting a shadow across the regolith.",
-      "category": "surface",
-      "focal_point": {
-        "x": 0.38,
-        "y": 0.52
-      },
-      "variants": {
-        "1x1": "/images/fleet-galleries/vikram-cy2/05.1x1.jpg"
-      },
-      "rejected_by": null,
-      "fallback": false,
-      "scored_at": "2026-05-24T00:32:26.747Z",
-      "scoring_cost_usd": 0.003813
     },
     "/images/fleet-galleries/voskhod/01.jpg": {
       "score": 6,
@@ -11339,22 +11307,6 @@
       "fallback": false,
       "scored_at": "2026-05-24T01:01:54.844Z",
       "scoring_cost_usd": 0.007131
-    },
-    "/images/fleet-galleries/hakuto-r/04.jpg": {
-      "score": 5,
-      "subject": "Lunar Reconnaissance Orbiter Camera before-image of the ispace RESILIENCE lander landing zone, showing cratered lunar surface with 50-metre scale bar dated 2024-12-16.",
-      "category": "surface",
-      "focal_point": {
-        "x": 0.5,
-        "y": 0.5
-      },
-      "variants": {
-        "1x1": "/images/fleet-galleries/hakuto-r/04.1x1.jpg"
-      },
-      "rejected_by": null,
-      "fallback": false,
-      "scored_at": "2026-05-24T01:01:58.193Z",
-      "scoring_cost_usd": 0.006515999999999999
     },
     "/images/fleet-galleries/hayabusa-2/04.jpg": {
       "score": 8,
@@ -32620,6 +32572,110 @@
       "subject_match": true,
       "rejected_by": null,
       "scored_at": "2026-11-29T10:07:14.558Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/chandrayaan2/05.jpg": {
+      "score": 8,
+      "subject": "A GSLV Mk III rocket lifting off with Chandrayaan-2 from Sriharikota on 22 July 2019.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.595Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/chandrayaan2/06.jpg": {
+      "score": 8,
+      "subject": "The Moon seen by the Vikram lander's LI4 camera from about 2,650 km on 21 August 2019.",
+      "category": "orbital",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.608Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hakuto-r-m1/02.jpg": {
+      "score": 8,
+      "subject": "A long exposure of the Falcon 9 launch with HAKUTO-R Mission 1 on 11 December 2022.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.47,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.611Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hakuto-r-m1/03.jpg": {
+      "score": 8,
+      "subject": "Long-exposure streaks of the HAKUTO-R Mission 1 Falcon 9 at stage separation.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.630Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hakuto-r-m1/04.jpg": {
+      "score": 8,
+      "subject": "An LRO after/before ratio image of the HAKUTO-R Mission 1 impact site.",
+      "category": "orbital",
+      "focal_point": {
+        "x": 0.48,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.642Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/ispace-m2/02.jpg": {
+      "score": 8,
+      "subject": "The Falcon 9 carrying RESILIENCE and Blue Ghost climbing after liftoff on 15 January 2025.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.7,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.649Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/ispace-m2/03.jpg": {
+      "score": 8,
+      "subject": "A full-size replica of ispace's RESILIENCE lander at Haneda Airport, May 2025.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.687Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/ispace-m2/04.jpg": {
+      "score": 8,
+      "subject": "A full-size model of ispace's TENACIOUS micro-rover, June 2025.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.6
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.699Z",
       "scoring_cost_usd": 0
     }
   }

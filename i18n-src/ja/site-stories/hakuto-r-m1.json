@@ -13,6 +13,21 @@
       ]
     },
     {
+      "id": "launch",
+      "title": "打ち上げ",
+      "subtitle": "2022年12月11日 — ケープ・カナベラルからFalcon 9で打ち上げ",
+      "images": [
+        {
+          "src": "/images/missions/hakuto-r-m1/02.webp",
+          "caption": "打ち上げの長時間露光写真。ランダーはNASAのLunar FlashlightとFalcon 9に相乗りしており、ロケットの第1段はケープ・カナベラルに帰還して着陸した。その噴射は別々の光の筋として写っている。"
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/03.webp",
+          "caption": "上昇するロケット、段分離、帰還する第1段の噴射が、1枚の長時間露光に収められている。"
+        }
+      ]
+    },
+    {
       "id": "surface",
       "title": "月面",
       "subtitle": "寒さの海 — 2023年4月25日に衝突",
@@ -20,6 +35,10 @@
         {
           "src": "/images/missions/hakuto-r-m1/01.webp",
           "caption": "NASAのLunar Reconnaissance Orbiterは翌日に衝突地点を見つけた。47.581 N、44.094 E付近に、少なくとも4つの破片があった。"
+        },
+        {
+          "src": "/images/missions/hakuto-r-m1/04.webp",
+          "caption": "同じ地点のLRO比画像(後の画像を前の画像で割ったもの)。衝突により、幅約60〜80 mの明るい領域ができた。"
         }
       ]
     }

@@ -2,6 +2,32 @@
   "intro": "Hakuto-R Mission 2, nommée RESILIENCE, était le deuxième atterrisseur d'ispace. Elle a partagé un Falcon 9 avec le Blue Ghost de Firefly le 15 janvier 2025, est passée près de la Lune en février et est entrée en orbite lunaire le 6 mai 2025. Le 5 juin 2025, son télémètre laser a tardé à fournir des altitudes valides et l'atterrisseur n'a pas pu ralentir assez : la dernière télémétrie est venue de 192 m au-dessus de Mare Frigoris.",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "Le matériel",
+      "subtitle": "Atterrisseur RESILIENCE et rover TENACIOUS",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/03.webp",
+          "caption": "Une réplique de l'atterrisseur RESILIENCE exposée à l'aéroport de Haneda en mai 2025, alors que l'atterrisseur réel se trouvait en orbite lunaire."
+        },
+        {
+          "src": "/images/missions/ispace-m2/04.webp",
+          "caption": "Une maquette de TENACIOUS, le petit rover construit par la branche européenne d'ispace au Luxembourg. Il voyageait sur l'atterrisseur et aurait prélevé un échantillon de régolithe."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Le lancement",
+      "subtitle": "15 janvier 2025 — Falcon 9 depuis le Centre spatial Kennedy",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/02.webp",
+          "caption": "Le Falcon 9 s'élève avec deux atterrisseurs lunaires : RESILIENCE d'ispace et Blue Ghost de Firefly. RESILIENCE a suivi une route plus longue, à faible énergie, et a atteint l'orbite lunaire en mai."
+        }
+      ]
+    },
+    {
       "id": "target",
       "title": "La cible",
       "subtitle": "Mare Frigoris, près de 60.5 N — loin au nord",

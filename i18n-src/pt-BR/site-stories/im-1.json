@@ -1,6 +1,21 @@
 {
-  "intro": "A IM-1 foi a primeira missão lunar da Intuitive Machines e o primeiro pouso americano na Lua desde a Apollo 17. Seu módulo Nova-C, Odysseus, foi lançado em 15 de fevereiro de 2024 e pousou em 22 de fevereiro perto de Malapert A, a cerca de 300 km do polo sul. Chegou a cerca de 7,8 m/s com movimento lateral, quebrou uma perna e tombou, mas continuou funcionando por cerca de sete dias.",
+  "intro": "A IM-1 foi a primeira missão lunar da Intuitive Machines e o primeiro pouso americano na Lua desde a Apollo 17. Seu módulo Nova-C, Odysseus, foi lançado em 15 de fevereiro de 2024 e pousou em 22 de fevereiro perto de Malapert A, a cerca de 300 km do polo sul. Desceu a cerca de 3 m/s em vez do 1 m/s planejado, com cerca de 1 m/s de movimento lateral, quebrou uma perna e tombou, mas continuou funcionando por cerca de sete dias.",
   "chapters": [
+    {
+      "id": "hardware",
+      "title": "Equipamento",
+      "subtitle": "Módulo de pouso Nova-C Odysseus — 4,3 m de altura, seis pernas",
+      "images": [
+        {
+          "src": "/images/missions/im-1/04.webp",
+          "caption": "Antes do voo, a Intuitive Machines testou os sensores de navegação da Nova-C fazendo-os voar sob um helicóptero no Centro Espacial Kennedy (novembro de 2022)."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/01.webp",
+          "caption": "A Lunar Node-1 da NASA, um pequeno demonstrador de navegação e comunicação, envolta em isolamento na lateral de Odysseus. Era uma das seis cargas úteis da NASA a bordo."
+        }
+      ]
+    },
     {
       "id": "launch",
       "title": "Lançamento",
@@ -20,6 +35,10 @@
         {
           "src": "/images/fleet-galleries/im-1-odysseus/02.webp",
           "caption": "Odysseus em seu local de pouso, fotografado pela Lunar Reconnaissance Orbiter Camera."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/03.webp",
+          "caption": "Antes e depois: em imagens do LRO feitas antes e depois do pouso, o novo módulo aparece como um pequeno ponto brilhante."
         }
       ]
     }

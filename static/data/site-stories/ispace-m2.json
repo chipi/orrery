@@ -3,6 +3,32 @@
   "intro": "Hakuto-R Mission 2, named RESILIENCE, was ispace's second lander. It shared a Falcon 9 with Firefly's Blue Ghost on 15 January 2025, flew past the Moon in February and entered lunar orbit on 6 May 2025. On 5 June 2025 its laser range finder was slow to give valid altitudes, and the lander could not slow down enough: the last telemetry came from 192 m above Mare Frigoris.",
   "chapters": [
     {
+      "id": "hardware",
+      "title": "Hardware",
+      "subtitle": "RESILIENCE lander and TENACIOUS rover",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/03.webp",
+          "caption": "A replica of the RESILIENCE lander on display at Haneda Airport in May 2025, while the real lander was in lunar orbit."
+        },
+        {
+          "src": "/images/missions/ispace-m2/04.webp",
+          "caption": "A model of TENACIOUS, the small rover built by ispace's European arm in Luxembourg. It rode on the lander and would have collected a sample of regolith."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Launch",
+      "subtitle": "15 January 2025 — Falcon 9 from Kennedy Space Center",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/02.webp",
+          "caption": "The Falcon 9 climbs away with two Moon landers: ispace's RESILIENCE and Firefly's Blue Ghost. RESILIENCE took a longer, low-energy route and reached lunar orbit in May."
+        }
+      ]
+    },
+    {
       "id": "target",
       "title": "Target",
       "subtitle": "Mare Frigoris, near 60.5 N — far in the north",

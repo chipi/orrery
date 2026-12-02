@@ -11,7 +11,8 @@ describe('/fly trajectories', () => {
     expect(flyTrajectoryPath('cassini')).toBe('fly-trajectories/cassini.json');
     expect(flyTrajectoryPath('huygens')).toBe('fly-trajectories/cassini.json');
     expect(flyTrajectoryPath('messenger')).toBe('fly-trajectories/messenger.json');
-    expect(flyTrajectoryPath('vega-1')).toBeNull();
+    expect(flyTrajectoryPath('venera-13')).toBeNull();
+    expect(flyTrajectoryPath('vega-1')).toBe('fly-trajectories/vega-1.json');
     expect(flyTrajectoryPath('curiosity')).toBeNull();
   });
 

@@ -61,6 +61,9 @@ export const FLY_TRAJECTORY_IDS = [
   'near-shoemaker',
   'parker-solar-probe',
   'solar-orbiter',
+  // Generated: the path runs on past Venus to Halley (flyPathDays).
+  'vega-1',
+  'vega-2',
   // The measured orbit from JPL Horizons (scripts/fly/roadster-horizons-path.ts), not generated.
   'falcon-heavy-demo',
 ] as const;
@@ -69,12 +72,7 @@ const FLY_TRAJECTORY_ID_SET: ReadonlySet<string> = new Set(FLY_TRAJECTORY_IDS);
 const FLY_TRAJECTORY_ALIAS: Record<string, string> = { huygens: 'cassini' };
 /** Direct transfers with an /explore file: /fly flies its transfer ellipse instead of the
  *  stylised cruise points. */
-const FLY_DIRECT_IDS: ReadonlySet<string> = new Set([
-  'pioneer-10',
-  'vega-1',
-  'vega-2',
-  'venera-13',
-]);
+const FLY_DIRECT_IDS: ReadonlySet<string> = new Set(['pioneer-10', 'venera-13']);
 
 /** The data path of the trajectory /fly flies for a mission, or null (the ellipse fallback). */
 export function flyTrajectoryPath(id: string): string | null {

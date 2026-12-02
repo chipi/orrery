@@ -327,8 +327,10 @@ const FLY_TARGET: Record<string, DestinationId> = {
 /** Flyby missions whose /fly path runs on past the target to the record's last flyby: Giotto
  *  was a flyby probe, and Halley (1986) was the first of its three encounters, then Earth (1990)
  *  and Grigg-Skjellerup (1992), operator 2026-12-01. Ending the path at Halley left the craft
- *  parked there, reading ARRIVED, with two encounters still ahead. */
-const FLY_PATH_TO_LAST_FLYBY = new Set(['giotto']);
+ *  parked there, reading ARRIVED, with two encounters still ahead. The same holds for New
+ *  Horizons (Pluto 2015, then Arrokoth 2019) and Vega 1 and 2 (Venus 1985, then Halley 1986),
+ *  operator 2026-12-02. */
+const FLY_PATH_TO_LAST_FLYBY = new Set(['giotto', 'new-horizons', 'vega-1', 'vega-2']);
 
 /** The MET /fly's outbound path ends at: transit_days, or the last flyby for the missions above. */
 export function flyPathDays(m: Pick<Mission, 'id' | 'transit_days' | 'flight'>): number {
@@ -345,6 +347,21 @@ export function flyPathDays(m: Pick<Mission, 'id' | 'transit_days' | 'flight'>):
  *  a stand-in, and the HUD must not report a distance to it. */
 export function flyDestinationOf(m: Pick<Mission, 'id' | 'dest'>): DestinationId | null {
   return missionDestToHeliocentricDestinationId(m.dest) ?? FLY_TARGET[m.id] ?? null;
+}
+
+/** The body the HUD's FROM TARGET measures to at `met`. Past the target on a path that runs on
+ *  (flyPathDays) it is the last flyby's body, so Vega at Halley does not read 206 million km
+ *  from Venus; Giotto keeps Halley, as /fly has no ephemeris for Grigg-Skjellerup. */
+export function flyHudTargetAt(
+  m: Pick<Mission, 'id' | 'dest'> & Partial<Pick<Mission, 'transit_days' | 'flight'>>,
+  met: number,
+): DestinationId | null {
+  const dest = flyDestinationOf(m);
+  if (!FLY_PATH_TO_LAST_FLYBY.has(m.id) || met <= (m.transit_days ?? 0)) return dest;
+  const last = (m.flight?.events ?? [])
+    .filter((e) => e.type === 'flyby' && e.met_days != null)
+    .sort((a, b) => b.met_days! - a.met_days!)[0];
+  return (last?.label ? labelToPlanetId(last.label) : null) ?? dest;
 }
 
 /**

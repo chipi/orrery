@@ -48,6 +48,7 @@
     type PlanFlightExtras,
     type TrajectoryOverride,
     flyDestinationOf,
+    flyHudTargetAt,
     landingDay,
   } from '$lib/fly-mission-apply';
   import { resolveRocketHandoff } from '$lib/plan/rocket-handoff';
@@ -1683,8 +1684,16 @@
   // render-state hook stays parseable.
   let distFromMarsAu = $derived(distanceBetween(scState.pos, marsNow));
   let distFromEarthMkm = $derived(auToMkm(distFromEarthAu));
+  let hudTargetNow = $derived(
+    hudTarget && mission.dest
+      ? flyHudTargetAt(
+          { ...mission, id: mission.id ?? '', dest: mission.dest },
+          simDay - arcTimeline.dep_day,
+        )
+      : hudTarget,
+  );
   let distFromTargetAu = $derived(
-    hudTarget ? distanceBetween(scState.pos, destinationPos(simDay, hudTarget)) : null,
+    hudTargetNow ? distanceBetween(scState.pos, destinationPos(simDay, hudTargetNow)) : null,
   );
   let distFromTargetMkm = $derived(distFromTargetAu === null ? null : auToMkm(distFromTargetAu));
   let signalDelayMin = $derived(flySignalDelayMin(distFromEarthAu));

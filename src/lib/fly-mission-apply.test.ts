@@ -6,6 +6,7 @@ import {
   computePlanApplyMoon,
   FLYBY_OFFSET_FRACTION,
   flyDestinationOf,
+  flyHudTargetAt,
   landingDay,
   type MissionApplyDefaults,
   type TrajectoryOverride,
@@ -819,6 +820,44 @@ describe('a sample return stays at its target until it leaves', () => {
     expect(Math.hypot(gs.x - e2.x, gs.z - e2.z)).toBeCloseTo(1.44, 1);
     for (const met of [300, 1000, 2000, 2564]) expect(at(r, met).phase).toBe('outbound');
     expect(at(r, 2600).phase).toBe('arrived');
+  });
+
+  it('New Horizons flies on past Pluto to Arrokoth, Vega 1 and 2 past Venus to Halley', async () => {
+    const { readFileSync } = await import('node:fs');
+    for (const [path, id, first, firstMet, last, lastMet, tol] of [
+      ['pluto/new-horizons', 'new-horizons', 'pluto', 3463, 'arrokoth', 4730, 0.05],
+      ['venus/vega-1', 'vega-1', 'venus', 178, 'halley', 446, 0.35 / 80],
+      ['venus/vega-2', 'vega-2', 'venus', 176, 'halley', 443, 0.35 / 80],
+    ] as const) {
+      const waypoints = JSON.parse(
+        readFileSync(`static/data/fly-trajectories/${id}.json`, 'utf8'),
+      ).waypoints;
+      const r = computeMissionApply(await load(path), DEFAULTS, { waypoints });
+      expect(r.timeline.arr_day - r.timeline.dep_day).toBe(lastMet);
+      const d0 = r.timeline.dep_day;
+      for (const [body, met] of [
+        [first, firstMet],
+        [last, lastMet],
+      ] as const) {
+        const b = destinationPos(d0 + met, body);
+        const p = at(r, met).pos;
+        expect(Math.hypot(p.x - b.x, p.z - b.z), `${id} at ${body}`).toBeLessThan(tol);
+      }
+      expect(at(r, firstMet + 5).phase).toBe('outbound');
+      expect(at(r, lastMet - 1).phase).toBe('outbound');
+      expect(at(r, lastMet + 30).phase).toBe('arrived');
+    }
+  });
+
+  it('FROM TARGET measures to the last body once the path runs on past the target', async () => {
+    const vega = await load('venus/vega-1');
+    expect(flyHudTargetAt(vega, 100)).toBe('venus');
+    expect(flyHudTargetAt(vega, 300)).toBe('halley');
+    expect(flyHudTargetAt(await load('pluto/new-horizons'), 4000)).toBe('arrokoth');
+    // no ephemeris for Grigg-Skjellerup: Giotto keeps Halley
+    expect(flyHudTargetAt(await load('comet/giotto'), 2000)).toBe('halley');
+    // a mission whose path ends at its target is unchanged
+    expect(flyHudTargetAt(await load('saturn/cassini'), 3000)).toBe('saturn');
   });
 
   it('a round trip whose record names no departure keeps its return from the arrival', () => {

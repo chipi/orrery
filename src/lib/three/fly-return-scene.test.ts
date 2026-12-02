@@ -21,6 +21,7 @@ import {
   halfFov,
   returnCamera,
   returnPose,
+  sceneSunDir,
   tipFromAnchor,
 } from './fly-return-scene';
 
@@ -374,6 +375,34 @@ describe('the docking geometry', () => {
     const e = returnPose(RT.teiEnd, profile);
     expect(e.csmNose).toBeCloseTo(Math.PI / 2, 2);
     expect(csmCentreFromAnchor(e, DEFAULT_RIG).x).toBeGreaterThan(10);
+  });
+});
+
+// W8-S8 (operator 2026-12-01): "we cannot have scenes in full dark". Apollo 15's TPI frame showed
+// the LM and the CSM as black silhouettes against a sun behind the CSM.
+describe('the rendezvous is lit toward the lens', () => {
+  it('every Apollo, desktop and phone: the lit side of the LM faces the camera through the rendezvous', () => {
+    for (const id of ['apollo11', 'apollo12', 'apollo14', 'apollo15', 'apollo16', 'apollo17']) {
+      const p = load(id);
+      for (const aspect of [1.6, 390 / 844]) {
+        for (const t of times) {
+          const pose = returnPose(t, p);
+          if (pose.shot !== 'rendezvous') continue;
+          const cam = returnCamera(t, aspect, pose);
+          const sun = sceneSunDir(pose.shot, cam, !!p.jMission);
+          const toCam = cam.pos.clone().normalize(); // the LM ascent stage is at the origin
+          expect(sun.dot(toCam), `${id} ${t} ${aspect}`).toBeGreaterThan(0.25);
+        }
+      }
+    }
+  });
+  it('keeps the fixed sun outside the rendezvous', () => {
+    const p = load('apollo15');
+    const pose = returnPose(RT.closeUp + 1, p);
+    const cam = returnCamera(RT.closeUp + 1, 1.6, pose);
+    expect(sceneSunDir(pose.shot, cam, true).toArray()).toEqual(
+      new THREE.Vector3(80, 50, 70).normalize().toArray(),
+    );
   });
 });
 

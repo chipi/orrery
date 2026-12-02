@@ -630,8 +630,33 @@ export function fovForHalf(half: number, aspect: number): number {
   return (v * 360) / Math.PI;
 }
 
-/** Toward the sun of a J mission's scene (the light's position below), the only missions with a subsatellite. */
+/** Toward the sun of a J mission's scene, the only missions with a subsatellite. */
 const J_SUN_DIR = new THREE.Vector3(80, 50, 70).normalize();
+
+const OTHER_SUN_DIR = new THREE.Vector3(-60, 75, 95).normalize();
+
+/**
+ * Toward the sun as the scene lights it for the shot. Apollo's TPI was flown in the dark of the
+ * far side, with orbital sunrise during the braking (NASA TN D-7388), and from the rendezvous
+ * camera the J missions' sun stood behind the CSM: both craft were black silhouettes. A dark frame
+ * tells the audience nothing, so while a backlit rendezvous plays the light comes from the lens's
+ * side and above (operator 2026-12-01, W8-S8: not true, for the audience).
+ */
+export function sceneSunDir(
+  shot: ReturnShot,
+  cam: { pos: THREE.Vector3; look: THREE.Vector3 },
+  jMission: boolean,
+): THREE.Vector3 {
+  const fixed = (jMission ? J_SUN_DIR : OTHER_SUN_DIR).clone();
+  if (shot !== 'rendezvous') return fixed;
+  const toCam = cam.pos.clone().sub(cam.look).normalize();
+  if (fixed.dot(toCam) > 0.3) return fixed;
+  const side = new THREE.Vector3().crossVectors(toCam, new THREE.Vector3(0, 1, 0)).normalize();
+  return toCam
+    .addScaledVector(side, 0.4)
+    .add(new THREE.Vector3(0, 0.7, 0))
+    .normalize();
+}
 
 /** The docking close-up's aim and distance. `base(g)` is the shot's own distance for a gap of up to
  *  6 m (the drogue to the probe tip), which ends on the ~1.5 m window. While the gap is wide (the
@@ -1088,11 +1113,10 @@ export function createFlyReturn(
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x000000);
   const sun = new THREE.DirectionalLight(0xfff6ea, 3.6);
-  // keep in step with J_SUN_DIR
   // The J missions' rover TV camera stands east of the LM: the sun comes over its shoulder so the
   // rising stage is lit toward the lens.
-  if (profile.jMission) sun.position.set(80, 50, 70);
-  else sun.position.set(-60, 75, 95);
+  const SUN_DIST = Math.hypot(80, 50, 70);
+  sun.position.copy(profile.jMission ? J_SUN_DIR : OTHER_SUN_DIR).multiplyScalar(SUN_DIST);
   scene.add(sun, new THREE.HemisphereLight(0x9fa9c4, 0x2a2724, 0.4));
 
   // Stars: one draw call, kept centred on the camera.
@@ -1344,6 +1368,7 @@ export function createFlyReturn(
       camera.aspect = aspect;
       camera.near = Math.max(0.05, cam.pos.distanceTo(cam.look) * 0.04);
       camera.updateProjectionMatrix();
+      sun.position.copy(sceneSunDir(pose.shot, cam, !!profile.jMission)).multiplyScalar(SUN_DIST);
       stars.position.copy(cam.pos);
       return pose;
     },

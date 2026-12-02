@@ -9,6 +9,7 @@ import {
   LANDER_PROPELLANT_CLASS,
   landerPropellantClassOf,
 } from '$lib/physics/propulsion/lander-propellant';
+import { LEG_FISHEYE_DEG } from '$lib/orbital/descent-director';
 import { LANDER_PROPELLANT_SOURCE } from '$lib/physics/propulsion/lander-propellant-sources';
 import {
   expandDescentProfile,
@@ -836,6 +837,10 @@ describe('IM-1 down its leg (W8 shot 5)', () => {
     expect(Math.abs(p.x)).toBeLessThan(0.9);
     expect(p.y).toBeLessThan(0);
     expect(p.y).toBeGreaterThan(-0.95);
+    // filmed through the fisheye, and only in the leg shot
+    expect(sc.fisheyeDeg?.()).toBe(LEG_FISHEYE_DEG);
+    sc.setState(sampleDescentAt(sum.states, td - 60), sampleDescentAt(sum.states, td - 60.5));
+    expect(sc.fisheyeDeg?.()).toBeNull();
     // without the signature the camera stays off the craft
     const plain = createDescentScene({
       aspect: 1.6,
@@ -848,6 +853,7 @@ describe('IM-1 down its leg (W8 shot 5)', () => {
     plain.setState(sampleDescentAt(sum.states, td - 3), sampleDescentAt(sum.states, td - 3.5));
     plain.scene.updateMatrixWorld(true);
     expect(near(plain.camera.position, marks(plain.scene, 'legCamHip'))).toBeGreaterThan(legLen);
+    expect(plain.fisheyeDeg?.()).toBeNull();
     sc.dispose();
     plain.dispose();
   });

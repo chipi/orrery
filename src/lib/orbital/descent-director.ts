@@ -121,6 +121,9 @@ const STILL_SWING = 0.7;
 /** The leg camera's share of the end: from this long before touchdown to just after it. */
 export const LEG_SHOT_S = 7;
 export const LEG_AFTER_S = 1.5;
+/** The leg camera's fisheye, corner to corner (deg). ESTIMATE: the released frames are
+ *  "ultra-wide-angle"; no source gives the lens, and 180° keeps the leg and the hull edge in frame. */
+export const LEG_FISHEYE_DEG = 180;
 
 /** The crane shot runs on past touchdown this long (s), to the bridles going slack. */
 export const CRANE_AFTER_S = 1.5;

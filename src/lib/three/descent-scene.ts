@@ -25,7 +25,12 @@ import * as THREE from 'three';
 import { plumeCone } from './engine-plume';
 import { createRocketFlame, type RocketFlame } from './rocket-flame';
 import { landerPropellantClassOf } from '$lib/physics/propulsion/lander-propellant';
-import { buildDescentShots, descentPoseAt, shotAt } from '../orbital/descent-director';
+import {
+  buildDescentShots,
+  descentPoseAt,
+  LEG_FISHEYE_DEG,
+  shotAt,
+} from '../orbital/descent-director';
 import { lunarSkyAt, surfaceVector, type LunarSky } from '../orbital/lunar-sky';
 import { createDustStream } from './descent-dust';
 import { createFarRidge, placeFarRidge } from './far-ridge';
@@ -1206,6 +1211,9 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       ? 0
       : 0.3 * (opts.durationS ?? opts.events?.find((e) => e.type === 'touchdown')?.t ?? 600);
   let frame = 0;
+  // IM-1's landing frames are ultra-wide, the legs bent round the bottom and the hull squeezed at
+  // the edge (Intuitive Machines, 28 Feb 2024): the leg shot is a full-frame fisheye.
+  let fisheye: number | null = null;
   let activePhaseKind = 'ballistic_entry';
 
   // Powered-descent attitude on an airless body: the lander points its engine along its
@@ -1948,6 +1956,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     camera.lookAt(pose.target[0], camY + pose.target[1], pose.target[2]);
     camera.fov = pose.fov;
     camera.updateProjectionMatrix();
+    fisheye = fixedKind === 'leg' && leg ? LEG_FISHEYE_DEG : null;
     if (farRidge) {
       farRidge.visible = fixedKind === 'selfie' || fixedKind === 'still';
       if (farRidge.visible)
@@ -2181,5 +2190,6 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     snapCamera: () => {},
     reset,
     dispose,
+    fisheyeDeg: () => fisheye,
   };
 }

@@ -20,6 +20,7 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { VignetteShader } from 'three/examples/jsm/shaders/VignetteShader.js';
 import type { FlightPhaseScene } from './flight-phase-scene';
 import { heroEnvironment } from './hero-materials';
+import { FisheyePass } from './fisheye-pass';
 
 export interface AscentRenderer {
   renderer: THREE.WebGLRenderer;
@@ -101,6 +102,11 @@ export function createAscentRenderer(
   composer.setSize(w, h);
   const scenePass = new RenderPass(scene.scene, scene.camera);
   composer.addPass(scenePass);
+  // Only a scene with a fisheye shot pays for the pass; it draws its cube only while one runs.
+  const fisheye = scene.fisheyeDeg
+    ? new FisheyePass(scene.scene, scene.camera, () => scene.fisheyeDeg!())
+    : null;
+  if (fisheye) composer.addPass(fisheye);
   // Before the grain and vignette, so the glow is graded with the frame like the rest of it. The
   // threshold sits above sunlit white paint: at the cruise's 0.92 a Falcon Heavy's hull in daylight
   // bloomed into a white blob; only the flames and the sun should glow.
@@ -161,6 +167,7 @@ export function createAscentRenderer(
       renderer.compile(s, cam);
     },
     dispose: () => {
+      fisheye?.dispose();
       composer.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

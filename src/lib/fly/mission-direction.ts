@@ -94,7 +94,7 @@ export const CURATED: Readonly<Record<string, Curated>> = {
     eyes: ['leg_cam'],
     signature: 'leg_cam',
     source:
-      'Intuitive Machines, IM-1 images released 28 Feb 2024: an onboard camera looking down a landing leg at the regolith in the last metres',
+      'Intuitive Machines, IM-1 images released 28 Feb 2024: an ultra-wide (fisheye) onboard camera on the lander’s side, a landing leg and the regolith in the last 30 m',
   },
   'starship-flight-5': {
     eyes: ['tracking_cam'],

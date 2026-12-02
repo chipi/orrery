@@ -913,6 +913,27 @@
   // breathes. Tap the floating ◐ top-left to expand. Desktop / mouse
   // devices default to chrome-visible as before (no behavioural change).
   let hudHidden = $state(false);
+  // The bar's height changes with the input (touch: one speed chip; a narrow window with a mouse:
+  // all of them inline), so overlays that sit above it (the launch readouts) read its real top.
+  let scrubberEl: HTMLDivElement | undefined = $state();
+  $effect(() => {
+    const el = scrubberEl;
+    if (!el) return;
+    const root = document.documentElement;
+    const set = () => {
+      const r = el.getBoundingClientRect();
+      if (r.height > 0) root.style.setProperty('--fly-bar-clear', `${innerHeight - r.top}px`);
+    };
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    addEventListener('resize', set);
+    set();
+    return () => {
+      ro.disconnect();
+      removeEventListener('resize', set);
+      root.style.removeProperty('--fly-bar-clear');
+    };
+  });
   function toggleHud() {
     hudHidden = !hudHidden;
   }
@@ -4782,6 +4803,7 @@
   <!-- Timeline scrubber (bottom-left) -->
   <div
     class="scrubber"
+    bind:this={scrubberEl}
     class:cinematic-hidden={inCinematicHeldBeat}
     class:way-home-hidden={wayHome || deploying || coastDocking || wingedActive}
     class:launch-active={showLaunch || showCoast || showDescent}

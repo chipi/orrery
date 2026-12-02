@@ -33,3 +33,19 @@ opened; "snippet" means only a search summary was seen, which is not a source.
 | F8 phase 2 | Scrubber layout for the activity clock; not designed yet | Operator: look at phase 1 first, then a layout proposal |
 | MMX RETURN badge | /fly has no stay at the destination; the return leg starts at MOI. Giotto shows ARRIVED at day 265 with the Earth flyby still ahead (same family) | Operator: a stay phase in `spacecraftPos` (fixes MMX, Hayabusa2, OSIRIS-REx, Giotto), a planned earth_return event, or leave |
 | Juno at JOI | Thin light-grey craft over the bands; it was darker earlier and that was called weak too | Operator: leave, or a rim/outline on the hero ship |
+
+## Operator decisions (2026-12-01)
+
+1. S6/S11/S4: true to life (faint nozzle glow, dust as the sign); Perseverance plumes stay hidden.
+2. S8: not full dark; light the TPI frame for the audience.
+3. S13: as recommended (hypergolic class for Chang'e, Hakuto-R, SLIM, Luna; solid burst for
+   Voskhod and Shenzhou).
+4. S9: remove the placeholder cones.
+5. S12: keep.
+6. S23d: redo the leg cam as a fisheye.
+7. S3: accept as ESTIMATE.
+8. Return badge: add a stay at the destination.
+9. Juno at JOI: find another way to make it more visible.
+10. S5, soyuz-t-15/01, F8 phase 2: left for the end.
+11. S17: on CI.
+Also: fix the Falcon Heavy speed/altitude strip under the play bar on a phone.

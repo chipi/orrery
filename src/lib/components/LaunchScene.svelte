@@ -1161,8 +1161,9 @@
        on a phone they are the only speed + altitude on screen, so bring them back. */
     .launch.external.hud-hidden .readouts {
       display: flex;
-      /* 8 px above /fly's time bar (8 px from the bottom, 38 px tall; operator 2026-11-23). */
-      bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+      /* 8 px above /fly's time bar (operator 2026-11-23); /fly publishes the bar's real top,
+         which is taller with a mouse (all speed chips inline) than the 38 px touch bar. */
+      bottom: calc(8px + var(--fly-bar-clear, calc(46px + env(safe-area-inset-bottom, 0px))));
     }
     .launch.hud-hidden .rv {
       font-size: 26px;

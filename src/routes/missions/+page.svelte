@@ -491,7 +491,7 @@
 <div class="library entity-browse-page browse-main">
   <h1 class="page-title">{m.nav_missions()}</h1>
   <LaunchesBanner />
-  <!-- Epochs first, then everything that narrows the list behind one SEARCH toggle (operator
+  <!-- Epochs first, then everything that narrows the list behind one SEARCH / FILTER toggle (operator
        2026-12-02): the free-text search, the agencies and the chip groups. Same order on /fleet
        and /programs. -->
   <div data-audio-stage="missions-epoch-timeline">
@@ -511,7 +511,7 @@
       onclick={() => (filterState.expanded = !filterState.expanded)}
       data-audio-stage="missions-filters-toggle"
     >
-      {m.nav_search()}
+      {m.browse_search_filter()}
       {#if filtered.length !== missions.length}
         <span class="filters-count count-fraction" aria-hidden="true"
           >{filtered.length} / {missions.length}</span

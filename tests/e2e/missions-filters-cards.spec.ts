@@ -24,7 +24,7 @@ async function open(page: Page, route = '/missions') {
   await expect(page.locator('.entity-card-grid .card').first()).toBeVisible({ timeout: 20_000 });
 }
 
-// The agency row sits inside the SEARCH panel.
+// The agency row sits inside the SEARCH / FILTER panel.
 async function expandSearch(page: Page) {
   const toggle = page.locator('button.filters-strip');
   if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
@@ -32,7 +32,7 @@ async function expandSearch(page: Page) {
 }
 
 test.describe('catalogue pattern: agency row, toolbar, era photos (UXD-048)', () => {
-  test('agency chips show a palette dot, the name and the mission count, once SEARCH is open', async ({
+  test('agency chips show a palette dot, the name and the mission count, once SEARCH / FILTER is open', async ({
     page,
   }) => {
     await open(page);

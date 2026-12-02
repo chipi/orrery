@@ -1,6 +1,6 @@
 <!--
   /programs — the programs index (PRD-029), on the catalogue pattern of /missions and /fleet
-  (UXD-048): the era strip, then SEARCH (the search, the agency chips, the kind), the "N programs | Showing"
+  (UXD-048): the era strip, then SEARCH / FILTER (the search, the agency chips, the kind), the "N programs | Showing"
   line with sort and Grid / List, then one card of one size per program. The title, lead and patch
   wall stay: this is an editorial index, so its frame is the text-page shell at the catalogue's
   width. A program sits in the era of its start year (`$lib/programs-browse`). A card is a link
@@ -211,7 +211,7 @@
     </p>
   </header>
 
-  <!-- Epochs first, then everything that narrows the list behind one SEARCH toggle (operator
+  <!-- Epochs first, then everything that narrows the list behind one SEARCH / FILTER toggle (operator
        2026-12-02), the same order as /missions and /fleet. -->
   <EpochTimelineStrip
     {countByEpoch}
@@ -230,7 +230,7 @@
       aria-controls={filterState.expanded ? 'programs-filters' : undefined}
       onclick={() => (filterState.expanded = !filterState.expanded)}
     >
-      {m.nav_search()}
+      {m.browse_search_filter()}
       {#if filtered.length !== programs.length}
         <span class="filters-count count-fraction" aria-hidden="true"
           >{filtered.length} / {programs.length}</span

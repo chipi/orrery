@@ -1234,6 +1234,7 @@
   "science_rail_search": "Cerca",
   "science_rail_sections": "Sezioni",
   "filters_eyebrow": "FILTRI",
+  "browse_search_filter": "CERCA / FILTRI",
   "filters_count_of": "{shown} su {total}",
   "fleet_filter_category": "CATEGORIA",
   "fleet_filter_status": "STATO",

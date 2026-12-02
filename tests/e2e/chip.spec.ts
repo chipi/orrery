@@ -210,8 +210,10 @@ test.describe('FILTERS strip (MI1, FL1)', () => {
     });
   }
 
-  // Launches keeps FILTERS (it has no free-text search panel); the three catalogues share SEARCH.
-  test('missions, fleet and programs show the same SEARCH word (one key)', async ({ page }) => {
+  // Launches keeps FILTERS (it has no free-text search panel); the three catalogues share SEARCH / FILTER.
+  test('missions, fleet and programs show the same SEARCH / FILTER label (one key)', async ({
+    page,
+  }) => {
     const word = async (path: string) => {
       await settle(page, { path });
       return (await page.locator('.filters-strip').first().innerText()).split(/\s/)[0];

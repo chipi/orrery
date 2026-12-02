@@ -15,7 +15,7 @@ async function expandSearch(page: Page) {
 
 for (const route of ['/missions', '/fleet']) {
   test.describe(route, () => {
-    test('the parts come in one order: title, strip, SEARCH, search, agency row, toolbar, grid', async ({
+    test('the parts come in one order: title, strip, SEARCH / FILTER, search, agency row, toolbar, grid', async ({
       page,
     }) => {
       await page.goto(route);
@@ -23,7 +23,7 @@ for (const route of ['/missions', '/fleet']) {
       await expect(page.locator('.entity-card-grid .card').first()).toBeVisible({
         timeout: 20_000,
       });
-      // The search and the agency row sit inside the SEARCH panel.
+      // The search and the agency row sit inside the SEARCH / FILTER panel.
       await expandSearch(page);
       const tops = await page.evaluate(() => {
         const y = (s: string) => document.querySelector(s)!.getBoundingClientRect().top;

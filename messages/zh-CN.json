@@ -1234,6 +1234,7 @@
   "science_rail_search": "搜索",
   "science_rail_sections": "分类",
   "filters_eyebrow": "筛选",
+  "browse_search_filter": "搜索 / 筛选",
   "filters_count_of": "{total} 项中的 {shown} 项",
   "fleet_filter_category": "类别",
   "fleet_filter_status": "状态",

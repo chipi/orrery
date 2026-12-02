@@ -277,7 +277,7 @@
           ? fromCategory
           : 'launchers';
     query = url.searchParams.get('q') ?? '';
-    // A link that arrives filtered opens the SEARCH panel, so the active filter is in view.
+    // A link that arrives filtered opens the SEARCH / FILTER panel, so the active filter is in view.
     if (['category', 'agency', 'status', 'q'].some((k) => url.searchParams.has(k)))
       filtersExpanded = true;
   }
@@ -504,7 +504,7 @@
   {:else if isError(entriesRequest)}
     <p class="status error">{m.fleet_load_failed()}</p>
   {:else}
-    <!-- Epochs first, then everything that narrows the list behind one SEARCH toggle
+    <!-- Epochs first, then everything that narrows the list behind one SEARCH / FILTER toggle
          (operator 2026-12-02), the same order as /missions and /programs. -->
     {#if !lineupView}
       <div data-audio-stage="fleet-epoch-timeline">
@@ -526,7 +526,7 @@
         disabled={lineupView}
         onclick={() => (filtersExpanded = !filtersExpanded)}
       >
-        {m.nav_search()}
+        {m.browse_search_filter()}
         {#if filtered.length !== entries.length}
           <span class="filters-count count-fraction count" aria-hidden="true"
             >{filtered.length} / {entries.length}</span
@@ -544,7 +544,7 @@
           {m.missions_clear_filters()}
         </Chip>
       {/if}
-      <!-- The view toggle is in the toolbar (BrowseToolbar), the same on /missions. SEARCH is
+      <!-- The view toggle is in the toolbar (BrowseToolbar), the same on /missions. SEARCH / FILTER is
            disabled, not removed, while the line-up is on: it is a fixed true-scale comparison. -->
       {#if lineupView}
         <ChipGroup role="radiogroup" class="view-group" label={m.fleet_lineup_toggle_aria()}>

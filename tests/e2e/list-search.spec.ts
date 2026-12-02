@@ -10,13 +10,13 @@ import { MISSION_COUNT } from './_helpers/mission-index';
  *   - Typing into the input updates the URL
  *   - Clearing the input widens back to the unfiltered set
  *   - AND semantics with existing filter params (?q + ?dest, ?q + ?category)
- *   - Card count chip on the SEARCH button reflects the searched subset
+ *   - Card count chip on the SEARCH / FILTER button reflects the searched subset
  *
  * Substring matching is sub-ms at this corpus size (98 missions + 245
  * fleet entries) so no debounce-tolerance is needed in the assertions.
  */
 
-// The input sits inside the SEARCH panel: a ?q= / filter deep-link opens it, a bare route does not.
+// The input sits inside the SEARCH / FILTER panel: a ?q= / filter deep-link opens it, a bare route does not.
 async function expandSearch(page: Page) {
   const toggle = page.locator('button.filters-strip');
   if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();

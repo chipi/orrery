@@ -51,7 +51,7 @@ async function openLaunches(page: Page, query = '') {
   await page.waitForSelector('div.launches[data-route-ready="true"]', { timeout: 30_000 });
 }
 
-// The search and the agency row sit inside the SEARCH panel on /programs.
+// The search and the agency row sit inside the SEARCH / FILTER panel on /programs.
 async function expandSearch(page: Page) {
   const toggle = page.locator('button.filters-strip');
   if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
@@ -72,7 +72,7 @@ const tops = (page: Page, content: string) =>
   }, content);
 
 test.describe('/programs', () => {
-  test('the parts come in one order: strip, SEARCH, search, agency row, toolbar, grid', async ({
+  test('the parts come in one order: strip, SEARCH / FILTER, search, agency row, toolbar, grid', async ({
     page,
   }) => {
     await openPrograms(page);

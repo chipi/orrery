@@ -76,7 +76,11 @@
             .filter(Boolean)
             .join(' · ')}
         >
-          <span class="countdown">{formatCountdown(e.net, now)}</span>
+          <!-- Only a launch still ahead gets its countdown here; "in flight" on every card said
+               nothing (operator 2026-12-02) and stays on the launches page. -->
+          {#if new Date(e.net).getTime() > now.getTime()}
+            <span class="countdown">{formatCountdown(e.net, now)}</span>
+          {/if}
           {#if logoFor(e.agency_name)}
             <img
               class="agency-logo"

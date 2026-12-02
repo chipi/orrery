@@ -980,7 +980,7 @@
   "planets/pluto/01": {
     "commons_file": "Pluto in True Color - High-Res.jpg",
     "commons_url": "https://commons.wikimedia.org/wiki/File:Pluto%20in%20True%20Color%20-%20High-Res.jpg",
-    "credit": "http://pluto.jhuapl.edu/Galleries/Featured-Images/image.php?page=1&amp;gallery_id=2&amp;image_id=543",
+    "credit": "http://pluto.jhuapl.edu/Galleries/Featured-Images/image.php?page=1&gallery_id=2&image_id=543",
     "license": "public domain",
     "fetched_at": "2026-06-20T22:01:09Z",
     "bodies_iteration": 1,
@@ -1828,7 +1828,7 @@
   "satellites/titan/02": {
     "commons_file": "Saturn & Titan - August 11 2013 (53823523697).png",
     "commons_url": "https://commons.wikimedia.org/wiki/File:Saturn%20%26%20Titan%20-%20August%2011%202013%20(53823523697).png",
-    "credit": "Saturn &amp; Titan - August 11 2013",
+    "credit": "Saturn & Titan - August 11 2013",
     "license": "cc by 2.0",
     "fetched_at": "2026-06-20T22:01:29Z",
     "bodies_iteration": 1,
@@ -1971,7 +1971,7 @@
   "satellites/charon/03": {
     "commons_file": "Charon in True Color - High-Res.png",
     "commons_url": "https://commons.wikimedia.org/wiki/File:Charon%20in%20True%20Color%20-%20High-Res.png",
-    "credit": "http://pluto.jhuapl.edu/Multimedia/Science-Photos/image.php?page=1&amp;gallery_id=2&amp;image_id=544",
+    "credit": "http://pluto.jhuapl.edu/Multimedia/Science-Photos/image.php?page=1&gallery_id=2&image_id=544",
     "license": "public domain",
     "fetched_at": "2026-06-20T22:01:34Z",
     "bodies_iteration": 1,
@@ -2272,7 +2272,7 @@
     "source_type": "wikimedia-commons",
     "source_url": "https://commons.wikimedia.org/wiki/File:Mariner%208%20assembly.jpg",
     "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mariner%208%20assembly.jpg?width=1600",
-    "credit": "http://nix.larc.nasa.gov/info;jsessionid=5nrsh9jo1mk5?id=KSC-71PC-0343&amp;orgid=5",
+    "credit": "http://nix.larc.nasa.gov/info;jsessionid=5nrsh9jo1mk5?id=KSC-71PC-0343&orgid=5",
     "license": "public domain",
     "fetched_at": "2026-06-23T13:39:06Z",
     "slice_a_iteration": "safari-ua-retry-2026-06-23",

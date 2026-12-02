@@ -38,6 +38,12 @@
       "type": "warning"
     },
     {
+      "met": 1447,
+      "label": "RÜCKFLUG BEGINNT",
+      "note": "2007-04-25. Hayabusa beginnt den vollen Rückflug mit Ionenantrieb, gesteuert mit dem letzten Reaktionsrad, Xenon-Kaltgasdüsen und dem Druck des Sonnenlichts; die Ankunft an der Erde verschiebt sich von 2007 auf 2010.",
+      "type": "nominal"
+    },
+    {
       "met": 1900,
       "label": "IONENTRIEBWERK-FRANKENSTEIN",
       "note": "Ein funktionierendes Triebwerk aus überlebenden Hälften zweier beschädigter Triebwerke zusammengesetzt.",

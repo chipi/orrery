@@ -26,6 +26,12 @@
       "type": "nominal"
     },
     {
+      "met": 1806,
+      "label": "PARTENZA DA RYUGU",
+      "note": "2019-11-13. I propulsori chimici allontanano Hayabusa2 dopo 504 giorni a Ryugu; la crociera di ritorno con i motori ionici inizia a dicembre.",
+      "type": "nominal"
+    },
+    {
       "met": 2194,
       "label": "RITORNO SULLA TERRA",
       "note": "La capsula con i campioni si posa a Woomera, Australia, con 5,4 g di materiale da Ryugu.",

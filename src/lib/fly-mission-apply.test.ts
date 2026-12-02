@@ -768,6 +768,26 @@ describe('a sample return stays at its target until it leaves', () => {
     }
   });
 
+  it('Hayabusa and Hayabusa2 leave their asteroids on the recorded departure, Hayabusa2 off its spline', async () => {
+    const { readFileSync } = await import('node:fs');
+    const traj = JSON.parse(readFileSync('static/data/trajectories/hayabusa2.json', 'utf8'));
+    for (const [path, met, target, override] of [
+      ['itokawa/hayabusa1', 1447, 'itokawa', undefined],
+      ['asteroid/hayabusa2', 1806, 'ryugu', { waypoints: traj.waypoints }],
+    ] as const) {
+      const r = computeMissionApply(await load(path), DEFAULTS, override);
+      expect(r.timeline.ret_day! - r.timeline.dep_day).toBe(met);
+      expect(at(r, met - 10).phase).toBe('arrived');
+      expect(at(r, met + 10).phase).toBe('return');
+      const end = r.outPts[r.outPts.length - 1];
+      const stay0 = at(r, r.timeline.flyby_day - r.timeline.dep_day + 0.5).pos;
+      // no jump where the outbound hands over to the stay
+      expect(Math.hypot(end.x - stay0.x, end.z - stay0.z)).toBeLessThan(0.02);
+      const asteroid = destinationPos(r.timeline.ret_day!, target);
+      expect(Math.hypot(r.retPts[0].x - asteroid.x, r.retPts[0].z - asteroid.z)).toBeLessThan(1e-6);
+    }
+  });
+
   it('a round trip whose record names no departure keeps its return from the arrival', () => {
     const r = computeMissionApply(makeMission({ round_trip: true, transit_days: 100 }), DEFAULTS);
     expect(r.timeline.ret_day).toBeUndefined();

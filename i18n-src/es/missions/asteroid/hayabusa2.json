@@ -26,6 +26,12 @@
       "type": "nominal"
     },
     {
+      "met": 1806,
+      "label": "PARTIDA DE RYUGU",
+      "note": "2019-11-13. Los propulsores químicos alejan a Hayabusa2 tras 504 días en Ryugu; el crucero de regreso con motores iónicos comienza en diciembre.",
+      "type": "nominal"
+    },
+    {
       "met": 2194,
       "label": "RETORNO A LA TIERRA",
       "note": "La cápsula de muestras aterriza en Woomera, Australia con 5,4 g de material de Ryugu.",

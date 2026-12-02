@@ -38,6 +38,12 @@
       "type": "warning"
     },
     {
+      "met": 1447,
+      "label": "COMIENZA EL CRUCERO DE REGRESO",
+      "note": "2007-04-25. Hayabusa inicia su crucero de regreso a pleno con motores iónicos, orientada por su última rueda de reacción, chorros de gas frío de xenón y la presión de la luz solar; la llegada a la Tierra se retrasa de 2007 a 2010.",
+      "type": "nominal"
+    },
+    {
       "met": 1900,
       "label": "MOTOR IÓNICO FRANKENSTEIN",
       "note": "Un motor funcional ensamblado a partir de las mitades supervivientes de dos motores dañados.",

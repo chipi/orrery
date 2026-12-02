@@ -5928,6 +5928,28 @@
       "raw_original": "masters/originals/landing-sequences/im-1.png",
       "upscale_4k_job": "b8262618-3aa0-48af-976b-7d9820c1677e",
       "upscaled_utc": "2026-12-02"
+    },
+    "anatomy-exploded/latitude-zephyr": {
+      "generation_id": "1551b088-4b28-4f99-8fab-ef671c506069",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "65c18aab-df0a-4bb1-b6a9-28e030605d05"
+        },
+        {
+          "id": "6aeed3d9-a6ae-4d98-a9e7-8493c16ce5c9"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Zephyr rocket, watercolor and ink-wash on faint aged graph paper, exposed internal structure. The first reference is a wordless structural sketch: follow its layout, preserving the tall-and-narrow proportions of every stage (do NOT make them short or fat): at far left a small assembled scale-reference rocket in correct proportion with a tiny human figure beside it and a '19 m' dimension line; the stages exploded apart in two columns, each stage a TALL SLENDER cylinder cut open with its engines attached at the base. The second reference is a cutaway of this same rocket: draw its stages, colours and markings as they look there, but not its layout or its text. Exposed internals: propellant tanks, feed lines, engine bells. Thin ruled leader lines, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. Latitude logo and French flag markings on the rocket only. KEEP the engine counts exact (seven Navier engines on stage 1, one in the centre and six around it; one Navier vacuum engine on stage 2) and the cut-open LOX / methane tanks. The sheet carries the handwritten title 'ZEPHYR — EXPLODED' and exactly these 4 part labels and no others, in English, each arrow ending on its own part: STAGE 1 (NAVIER ×7); STAGE 2; FAIRING; PAYLOAD. Each label appears exactly one time; no other word labels a part. The only dimensions written are '19 m' and '1.8 m', the 1.8 m beside the human figure. No handwritten notes, sentences or engine counts anywhere: the only words on the sheet are the title, these labels and the two dimensions. At most three short standard equations in the margins (Δv = vₑ ln(m₀/m_f), F = ma), Latin letters only. Every part is drawn exactly once; PAYLOAD points at the payload inside the fairing. No logos, stamps, seals or copyright marks on the paper or in the corners. Stage 1 has exactly 7 engine bells mounted under it in a tight cluster, one in the centre and six around it, no more, never loose in a row. No other flag. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/latitude-zephyr.png",
+      "upscale_4k_job": "5c1715b4-70a3-4518-8db4-9e1a3c01dce1",
+      "upscaled_utc": "2026-12-02"
     }
   }
 }

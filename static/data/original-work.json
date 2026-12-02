@@ -1464,6 +1464,11 @@
       "cover": false
     },
     {
+      "title": "Latitude Zephyr",
+      "file": "/images/anatomy-exploded/latitude-zephyr.webp",
+      "cover": false
+    },
+    {
       "title": "Long March 10 / 10A",
       "file": "/images/anatomy-exploded/long-march-10.webp",
       "cover": false
@@ -6044,7 +6049,7 @@
   ],
   "totals": {
     "anatomy_art": 220,
-    "exploded_art": 94,
+    "exploded_art": 95,
     "landing_art": 43,
     "blueprint_art": 18,
     "mission_trajectories": 168,

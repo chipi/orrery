@@ -669,6 +669,60 @@ describe('a single-engine lander’s flame starts at its bell and burns down', (
   );
 });
 
+// W8-S6 (operator 2026-12-01, "as recommended"): a hypergolic or hydrazine landing jet is a faint
+// glow at the bell, as in the footage, where a flame the length of the descent stage stood before.
+describe('a hypergolic or hydrazine landing jet is a glow at the bell', () => {
+  beforeAll(async () => {
+    await preloadDescentModels();
+  });
+
+  const jetAt = (id: string, body: 'moon' | 'mars') => {
+    const raw = JSON.parse(
+      readFileSync(`static/data/descent-profiles/${id}.json`, 'utf-8'),
+    ) as RawDescentProfile;
+    const sum = integrateDescent(expandDescentProfile(raw));
+    const sc = createDescentScene({
+      aspect: 1.6,
+      body,
+      siteId: (raw as RawDescentProfile & { siteId: string }).siteId,
+      landingSite: raw.landingSite,
+      durationS: sum.states[sum.states.length - 1].t,
+      events: sum.events,
+    });
+    const ign = sum.events.find((e) => e.type === 'retro_ignition')?.t ?? 0;
+    sc.setState(sampleDescentAt(sum.states, ign + 2), sampleDescentAt(sum.states, ign + 1.5));
+    sc.scene.updateMatrixWorld(true);
+    const plume = sc.scene.getObjectByName('retro-plume')!;
+    const jet = new THREE.Box3();
+    let gain = 0;
+    plume.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh || !(m.material instanceof THREE.ShaderMaterial)) return;
+      jet.expandByObject(m, true);
+      gain = Math.max(gain, m.material.uniforms.uGain.value as number);
+    });
+    const craft = new THREE.Box3().setFromObject(plume.parent!.parent!, true);
+    const r = {
+      visible: plume.visible,
+      length: (jet.max.y - jet.min.y) / (craft.max.y - craft.min.y),
+      gain,
+    };
+    sc.dispose();
+    return r;
+  };
+
+  it('Apollo 11 and InSight burn a short dim jet; Blue Moon its full flame', () => {
+    const lm = jetAt('apollo11', 'moon');
+    const insight = jetAt('insight', 'mars');
+    const blueMoon = jetAt('blue-moon-mk1', 'moon');
+    // InSight burns from its pods' clones of this jet, which share its materials
+    expect(lm.visible).toBe(true);
+    for (const faint of [lm, insight]) expect(faint.gain).toBeLessThan(0.35);
+    expect(blueMoon.gain).toBeGreaterThan(1);
+    expect(lm.length).toBeLessThan(blueMoon.length * 0.6);
+  });
+});
+
 // Operator 2026-11-30 ("cover 2 things not covered"): every landing burns as its engine does
 // (lander-propellant.ts), not one orange flame for the LM, the Mars sky cranes and Blue Moon alike.
 describe('a landing flame burns as its propellant does', () => {

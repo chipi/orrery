@@ -684,13 +684,22 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   const landingFlip = opts.events?.some((e) => e.type === 'landing_flip') ?? false;
   const burns = landerPropellantClassOf(opts.siteId) ?? 'kerosene';
   const spread = body === 'earth' || landingFlip ? 3.4 : body === 'mars' ? 5 : 7;
-  const landingJet = createRocketFlame([[0, 0]], rBodyRef * 0.22, vehLen * 0.32, burns, spread);
+  // Decomposed hydrazine is all but clear (Viking's and the sky crane's plumes are invisible in
+  // every frame of film), a hypergolic plume in vacuum nearly so (the LM ascent on TV, Blue Ghost's
+  // SCALPSS footage): what shows is a faint glow at the bell and the dust the jet raises
+  // (operator 2026-12-01, W8-S6: true to life over readable).
+  const faintJet = burns === 'hydrazine' || burns === 'hypergolic';
+  const jetLen = faintJet ? 0.36 : 1;
+  const landingJet = createRocketFlame(
+    [[0, 0]],
+    rBodyRef * 0.22,
+    vehLen * 0.32 * jetLen,
+    burns,
+    spread,
+  );
   landingJet.group.rotation.z = Math.PI; // the plume group below is turned to fire down
   const jets: RocketFlame[] = [landingJet];
-  // How much of the exhaust shows: decomposed hydrazine is all but clear (Viking's and the sky
-  // crane's plumes are invisible in every frame of film), a hypergolic plume in vacuum a faint
-  // glow (the Apollo LM's in the 16 mm landing films); what shows is the dust they raise.
-  const jetGain = burns === 'hydrazine' ? 0.28 : burns === 'hypergolic' ? 0.3 : 1;
+  const jetGain = burns === 'hydrazine' ? 0.14 : burns === 'hypergolic' ? 0.18 : 1;
   const plume = new THREE.Group();
   plume.add(landingJet.group);
   // The sky crane's eight engines: the model's cones become jets from each bell (Mars, hydrazine).
@@ -702,7 +711,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       continue;
     }
     (cone.material as THREE.Material).visible = false;
-    const j = createRocketFlame([[0, 0]], 0.15, g.parameters.height * 1.2, burns, spread);
+    const j = createRocketFlame([[0, 0]], 0.15, g.parameters.height * 1.2 * jetLen, burns, spread);
     j.group.position.y = g.parameters.height / 2; // the cone's apex, at the bell's exit
     j.group.traverse((o) => {
       if ((o as THREE.Mesh).isMesh) o.name = 'mlePlume'; // not part of the stage's framed bounds
@@ -739,9 +748,9 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       : (model.rcsSites ?? []).map(({ at, dir }) => {
           const g = new THREE.Group();
           g.name = 'rcs-plume';
-          // about 200 N each on hypergolics in vacuum: a faint short wisp (ESTIMATE, sized by eye)
-          const len = 0.6 * rcsK;
-          const cone = plumeCone(0.12 * rcsK, len, 0xffe2b0, 0.16, THREE.AdditiveBlending, true);
+          // about 200 N each on hypergolics in vacuum: a glow at the exit, no more (W8-S6; sized by eye)
+          const len = 0.25 * rcsK;
+          const cone = plumeCone(0.08 * rcsK, len, 0xffe2b0, 0.07, THREE.AdditiveBlending, true);
           cone.position.y = -len / 2;
           g.add(cone);
           g.position.copy(at);

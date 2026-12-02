@@ -5,6 +5,7 @@ import type { Vec2 } from '$lib/physics/transfer/mission-arc';
 import { buildInterplanetarySpacecraft } from '$lib/three/interplanetary-spacecraft-models';
 import { buildLanderCruiseCraft } from '$lib/three/lander-cruise-models';
 import { fitCraft, flyCruiseCraft, flyCraftSource, preloadFlyCraft } from '$lib/three/fly-craft';
+import { addSilhouetteOutline } from '$lib/three/silhouette-outline';
 import type { OrbitInsertionEngineKind } from '$lib/physics/transfer/orbit-insertion-burns';
 import {
   buildTubeGeometry,
@@ -156,6 +157,13 @@ export function buildHelioMissionOverlays(deps: HelioMissionDeps): HelioMissionO
         mat.userData = { ...(mat.userData ?? {}), rimPatched: true };
         mat.needsUpdate = true;
       });
+      // The rim separates the craft from black space; over a lit planet the dark edge does.
+      const disposeOutline = addSilhouetteOutline(scModel);
+      const disposeModel = scModel.userData.dispose as (() => void) | undefined;
+      scModel.userData.dispose = () => {
+        disposeOutline();
+        disposeModel?.();
+      };
       scene.add(scModel);
     }
   }

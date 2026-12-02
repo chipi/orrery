@@ -22351,5 +22351,50 @@
   ],
   "/images/missions/soyuz-t-13/03": [
     508
+  ],
+  "/images/anatomy/atlas-agena-b": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/hera": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/miura-1": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/spectrum": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/sr75": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/vega-c": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/vega": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/mengzhou": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/tesla-roadster": [
+    1280,
+    2048,
+    3072
   ]
 }

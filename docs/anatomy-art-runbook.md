@@ -3,7 +3,7 @@
 How to generate the remaining spacecraft anatomy illustrations **in the same
 style** as the shipped set, and wire them in end-to-end.
 
-The art is AI-generated (Higgsfield `nano_banana_2`, "Nano Banana 2") editorial cutaways. The
+The art is AI-generated (Higgsfield; since 2026-12-02 requested as `nano_banana_pro`, see rule 2) editorial cutaways. The
 whole point of this doc is **style consistency** — a new batch must look like
 it came from the same hand as the existing set.
 
@@ -17,8 +17,12 @@ Batches look different when the recipe drifts. To prevent that:
    (`[CRAFT]`, `[KEY PARTS]`, `[AGENCY]`). Do **not** paraphrase the style
    clauses ("watercolor and ink-wash on faint graph paper …"). Those clauses
    ARE the style.
-2. **Never change the model.** Always `nano_banana_2` — the model id every shipped
-   generation records in `scripts/anatomy/prompts-history.json`.
+2. **Request `nano_banana_pro`; check the model the job reports.** Most shipped generations
+   record `nano_banana_2` in `scripts/anatomy/prompts-history.json`. On 2026-12-02 a request
+   for `nano_banana_2` came back as `nano_banana_flash`, which wrote labels twice and pointed
+   arrows at the wrong parts. A request for `nano_banana_pro` came back as `nano_banana_2`
+   with clean labels (4.75 credits instead of 2.25; operator go the same day). If a job
+   reports any other model, stop and compare it before a batch.
 3. **Never change aspect ratio per style:** watercolor = `3:2`, pencil = `2:3`.
 4. **Strongest guard — pass a reference image.** Hand the model one of the
    existing illustrations as a style reference (see §3). This locks the look
@@ -86,7 +90,7 @@ engines, booms…). Accuracy matters — research the actual layout per craft.
 One call per craft (`mcp__claude_ai_Higgsfield__generate_image`):
 
 ```jsonc
-{ "model": "nano_banana_2",
+{ "model": "nano_banana_pro",
   "params": { "prompt": "<recipe>", "aspect_ratio": "3:2", "count": 1 } }
 ```
 
@@ -177,7 +181,7 @@ the responsive ladder (`static/images/anatomy/{id}.webp` + width rungs) via
 Never regenerate the whole picture and never hand-paint it. What works (2026-10-23,
 11 fixes):
 
-1. Re-render from the original with `nano_banana_2`, the original generation as the
+1. Re-render from the original with `nano_banana_pro`, the original generation as the
    reference, and a prompt that asks to reproduce it unchanged except the one detail
    ("…the label 'PHYLIGHT 6C6ET' must read 'CREW CABIN'…"). Say the size for a
    logo ("the same small size as the NASA logo, flat ink, not a 3D badge") — without

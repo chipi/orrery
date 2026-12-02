@@ -56,6 +56,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Atlas-Agena B",
+      "file": "/images/anatomy/atlas-agena-b.webp",
+      "cover": false,
+      "kind": "launcher"
+    },
+    {
       "title": "Atlas LV-3B",
       "file": "/images/anatomy/atlas-lv-3b.webp",
       "cover": false,
@@ -362,6 +368,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Hera",
+      "file": "/images/anatomy/hera.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Hitomi (ASTRO-H)",
       "file": "/images/anatomy/hitomi.webp",
       "cover": false,
@@ -638,6 +650,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Mengzhou",
+      "file": "/images/anatomy/mengzhou.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Mercury capsule",
       "file": "/images/anatomy/mercury-capsule.webp",
       "cover": false,
@@ -660,6 +678,12 @@
       "file": "/images/anatomy/mir.webp",
       "cover": false,
       "kind": "spacecraft"
+    },
+    {
+      "title": "Miura 1",
+      "file": "/images/anatomy/miura-1.webp",
+      "cover": false,
+      "kind": "launcher"
     },
     {
       "title": "Mars Reconnaissance Orbiter",
@@ -974,6 +998,12 @@
       "kind": "launcher"
     },
     {
+      "title": "Spectrum",
+      "file": "/images/anatomy/spectrum.webp",
+      "cover": false,
+      "kind": "launcher"
+    },
+    {
       "title": "Spektr-RG",
       "file": "/images/anatomy/spektr-rg.webp",
       "cover": false,
@@ -990,6 +1020,12 @@
       "file": "/images/anatomy/spitzer.webp",
       "cover": false,
       "kind": "spacecraft"
+    },
+    {
+      "title": "SR75",
+      "file": "/images/anatomy/sr75.webp",
+      "cover": false,
+      "kind": "launcher"
     },
     {
       "title": "Starliner (CST-100)",
@@ -1012,6 +1048,12 @@
     {
       "title": "Surveyor 3",
       "file": "/images/anatomy/surveyor-3.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Elon Musk's Tesla Roadster",
+      "file": "/images/anatomy/tesla-roadster.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -1074,6 +1116,18 @@
       "file": "/images/anatomy/vega-2.webp",
       "cover": false,
       "kind": "spacecraft"
+    },
+    {
+      "title": "Vega C",
+      "file": "/images/anatomy/vega-c.webp",
+      "cover": false,
+      "kind": "launcher"
+    },
+    {
+      "title": "Vega",
+      "file": "/images/anatomy/vega.webp",
+      "cover": false,
+      "kind": "launcher"
     },
     {
       "title": "Venera 13",
@@ -5797,7 +5851,7 @@
     }
   ],
   "totals": {
-    "anatomy_art": 198,
+    "anatomy_art": 207,
     "exploded_art": 76,
     "landing_art": 39,
     "blueprint_art": 18,

@@ -4805,6 +4805,186 @@
       },
       "upscale_4k_job": "828d910a-1474-4a74-b681-810176195b2e",
       "upscale_source_media": "77a2ae0f-bb54-44d7-a883-8ed54e8ef66f"
+    },
+    "anatomy/atlas-agena-b": {
+      "generation_id": "4100fe2d-7c05-43b9-93bc-48205406c307",
+      "created_utc": "2026-12-02T15:30:38.418Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the Atlas-Agena B rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. Stage-and-a-half stainless-steel balloon-tank Atlas LV-3 booster: two outboard LR89 booster engines in a jettisonable skirt at the base, a central LR105 sustainer engine, two small vernier thrusters — a single slim cylinder with no strap-on boosters — topped by a short conical adapter and the slimmer Agena B upper stage with its single Bell 8081 engine, capped by a pointed payload shroud over a Ranger lunar probe. A few sketchy handwritten labels.",
+      "upscale_4k_job": "d6120ac9-f99c-4dd6-a39e-1f9b90c0d0ee",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/vega": {
+      "generation_id": "ac9eb04d-f866-415c-bb5a-023de2978482",
+      "created_utc": "2026-12-02T15:30:39.808Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the Vega rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. A slim four-stage rocket: the large P80 solid first stage with its single nozzle at the base, the Zefiro 23 solid second stage, the Zefiro 9 solid third stage, the small AVUM liquid upper stage with its single engine, capped by an ogive payload fairing; a single straight cylinder with no strap-on boosters. A few sketchy handwritten labels.",
+      "upscale_4k_job": "49e8a906-d800-4795-bff6-c484fb327f34",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/vega-c": {
+      "generation_id": "962db1db-172b-4d6d-87f1-5883fa5d5061",
+      "created_utc": "2026-12-02T15:30:33.651Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the Vega C rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. A slim four-stage rocket, taller and wider at the base than Vega: the large P120C solid first stage with its single nozzle at the base, the Zefiro 40 solid second stage, the Zefiro 9 solid third stage, the AVUM+ liquid upper stage with its single engine, capped by a larger ogive payload fairing; a single straight cylinder with no strap-on boosters. A few sketchy handwritten labels.",
+      "upscale_4k_job": "82943d4b-77ac-46e2-8249-0f7399aa0680",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/spectrum": {
+      "generation_id": "f694c888-a3df-40f4-b487-8d6c1f04cbb6",
+      "created_utc": "2026-12-02T15:30:37.253Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the Isar Aerospace Spectrum rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. A slim two-stage small rocket, 28 m tall and 2 m wide: the first stage with nine Aquila engines (liquid oxygen and propane) clustered at the base, the second stage with a single vacuum Aquila engine, capped by a short ogive payload fairing; no strap-on boosters, no fins. A few sketchy handwritten labels.",
+      "upscale_4k_job": "dcb0edd5-4dcd-4b38-86dd-1a7859a41fd0",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/miura-1": {
+      "generation_id": "965d46ff-fab1-4802-8c4e-0a35369e912b",
+      "created_utc": "2026-12-02T15:30:35.667Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the PLD Space Miura 1 rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. A small single-stage suborbital rocket, 12.7 m tall: one TEPREL-B engine (liquid oxygen and kerosene) at the base, the cylindrical propellant tanks above it, a parachute recovery bay and the payload section under the nose cone; no upper stage, no strap-on boosters. A few sketchy handwritten labels.",
+      "upscale_4k_job": "796076d0-80ac-48a8-aedf-e3cf1c969961",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/sr75": {
+      "generation_id": "5303135d-6c26-4713-b180-ec5c6f0e4ba6",
+      "created_utc": "2026-12-02T15:30:36.367Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the HyImpulse SR75 rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. A slender single-stage suborbital hybrid rocket, about 11 m tall and only 0.64 m wide: the hybrid motor at the base with its paraffin fuel grain inside the combustion chamber and a single nozzle, the liquid-oxygen tank above it, the payload section under a pointed nose cone; no upper stage. A few sketchy handwritten labels.",
+      "upscale_4k_job": "dd36eae3-5460-4208-8faf-54c0c1eabc1f",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/hera": {
+      "generation_id": "6342eb89-beed-4f7a-a045-037593748c4a",
+      "created_utc": "2026-12-02T15:50:28.121Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "7ca38b41-8c31-49ea-8184-f34b4ddd7fb5",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_191356_7ca38b41-8c31-49ea-8184-f34b4ddd7fb5.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of ESA's Hera asteroid probe, watercolor and ink-wash on faint graph paper, exposed internal structure — a box-shaped bus, two solar-array wings, a steerable high-gain dish antenna, the Asteroid Framing Camera, the thermal infrared imager and hyperspectral imager on one face, a laser altimeter, and the two shoebox-sized CubeSats Milani and Juventas inside their deployers. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. ESA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only ESA's Hera asteroid probe, exactly as described. The only title on the sheet reads exactly \"HERA\". Every label names one of the parts described above, each written once, in clear legible capitals.",
+      "upscale_4k_job": "0ede56ae-cb1e-4b09-9f86-309c5ed8ec91",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/tesla-roadster": {
+      "generation_id": "3b1917e0-feee-4588-9e72-55810d30eef4",
+      "created_utc": "2026-12-02T16:07:06.421Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "b53923c2-a941-434d-bbaf-08d3cccd3dea",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_215230_b53923c2-a941-434d-bbaf-08d3cccd3dea.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of Elon Musk's Tesla Roadster, the dummy payload of Falcon Heavy's first flight (2018), watercolor and ink-wash on faint graph paper, exposed internal structure — a cherry-red 2008 first-generation Tesla Roadster sports car with its soft top removed, the Starman mannequin in a white SpaceX pressure suit at the wheel, the lithium-ion battery pack behind the two seats, the electric motor at the rear axle, the car mounted tilted at a steep angle, not level, on the payload adapter bracket above the Falcon Heavy upper stage, three small cameras on booms filming the car, coasting in sunlight with a small blue Earth behind it. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette with cherry-red accents, vintage scientific sketchbook / editorial infographic aesthetic. SpaceX markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only Elon Musk's Tesla Roadster, the dummy payload of Falcon Heavy's first flight (2018), exactly as described. The only title on the sheet reads exactly \"TESLA ROADSTER\". The sheet carries exactly these 6 part labels and no others, each written once in clear legible capitals, each arrow ending on its own part: STARMAN; BATTERY PACK (BEHIND THE SEATS); ELECTRIC MOTOR (REAR AXLE); PAYLOAD ADAPTER; CAMERA BOOMS; FALCON HEAVY UPPER STAGE. There are no dimension lines, and no numbers or units appear on the drawing. The margin equations are generic orbital mechanics, never chemistry. The SpaceX marking appears once, small, in one corner; no flags and no other emblems.",
+      "upscale_4k_job": "e70748d8-cd11-41bb-a511-15bf59070b39",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/mengzhou": {
+      "generation_id": "db92dabd-6ac6-449d-b971-6744130b29a5",
+      "created_utc": "2026-12-02T16:08:57.358Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "55f3a0c5-6cd6-4130-85e9-ce0bff232e16",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_180602_55f3a0c5-6cd6-4130-85e9-ce0bff232e16.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of China's Mengzhou crew spacecraft, watercolor and ink-wash on faint graph paper, exposed internal structure — the spacecraft alone as one single vertical stack: on top, the blunt-cone crew capsule 4.5 m wide with its astronaut seats, heat shield and parachute bay; below it, the cylindrical expendable service module with its engines, propellant tanks and deployable solar arrays. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. CMSA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only China's Mengzhou crew spacecraft, exactly as described. The only title on the sheet reads exactly \"MENGZHOU\". The sheet carries exactly these 8 part labels and no others, each written once in clear legible capitals, each arrow ending on its own part: CREW CAPSULE; ASTRONAUT SEATS; PARACHUTE BAY; HEAT SHIELD; SERVICE MODULE; PROPELLANT TANKS; ENGINES; SOLAR ARRAYS. Dimension lines show only \"4.5 m\" across the capsule, and no other numbers or units appear on the drawing. The margin equations are generic orbital mechanics, never chemistry. The CMSA marking appears once, small, in one corner; no flags and no other emblems.",
+      "upscale_4k_job": "c8474dcd-4772-4ab2-bff5-bfa6ab9aa075",
+      "upscaled_utc": "2026-12-02"
     }
   }
 }

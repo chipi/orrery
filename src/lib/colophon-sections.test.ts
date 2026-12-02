@@ -73,12 +73,12 @@ describe('the committed manifest', () => {
     category: string;
   }[];
 
-  it('gives every cutaway a kind and splits 198 into 158 spacecraft and 40 launchers', () => {
-    expect(j.anatomy_art).toHaveLength(198);
+  it('gives every cutaway a kind and splits 207 into 161 spacecraft and 46 launchers', () => {
+    expect(j.anatomy_art).toHaveLength(207);
     for (const e of j.anatomy_art) expect(['spacecraft', 'launcher']).toContain(e.kind);
     const { spacecraft, launchers } = splitCutaways(j.anatomy_art);
-    expect(spacecraft).toHaveLength(158);
-    expect(launchers).toHaveLength(40);
+    expect(spacecraft).toHaveLength(161);
+    expect(launchers).toHaveLength(46);
   });
 
   it('marks as launchers exactly the fleet launchers (plus the two drawings with no fleet entry)', () => {

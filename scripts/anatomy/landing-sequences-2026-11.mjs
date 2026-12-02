@@ -6,7 +6,7 @@
 // reference is a text-free copy of it (generation 838caee2-b2fd-469a-9460-571902d42e91,
 // title box patched out locally, uploaded as media e85b0819-443c-49cf-ad50-01b7154b4fca).
 // Every sheet passes that as the first reference (layout + style) and the craft's own
-// shipped cutaway as the second (its look), on nano_banana_2 at 3:2 —
+// shipped cutaway as the second (its look), on nano_banana_pro at 3:2 —
 // docs/anatomy-art-runbook.md golden rules.
 //
 //   node scripts/anatomy/landing-sequences-2026-11.mjs            # print every request
@@ -692,7 +692,7 @@ export function request(
       : 'The reference is a wordless guide to the layout and the style; do not copy its craft.');
   const medias = [{ value: ANCHOR, role: 'image_references' }];
   if (ref) medias.push({ value: ref, role: 'image_references' });
-  return { site, body, params: { model: 'nano_banana_2', aspect_ratio: '3:2', prompt, medias } };
+  return { site, body, params: { model: 'nano_banana_pro', aspect_ratio: '3:2', prompt, medias } };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

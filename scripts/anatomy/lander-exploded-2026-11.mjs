@@ -2,7 +2,7 @@
 // style (docs/guides/launcher-cutaway-style.md): assembled to scale at far left beside a 1.8 m
 // figure, the parts pulled apart with leader lines. First reference = an existing exploded
 // cutaway (style only: Soyuz, generation d2ff3ba7-5b70-4319-96ea-bfa28b3f236d); second = the
-// craft's own shipped anatomy cutaway (its look). nano_banana_2, 3:2.
+// craft's own shipped anatomy cutaway (its look). nano_banana_pro, 3:2 (runbook rule 2).
 //
 //   node scripts/anatomy/lander-exploded-2026-11.mjs            # every request
 //   node scripts/anatomy/lander-exploded-2026-11.mjs <id> [...] # some
@@ -530,7 +530,7 @@ export function request([id, craft, title, height, parts, agency], generations) 
   return {
     id,
     params: {
-      model: 'nano_banana_2',
+      model: 'nano_banana_pro',
       aspect_ratio: '3:2',
       prompt,
       medias: [

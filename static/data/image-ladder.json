@@ -22461,5 +22461,159 @@
     1280,
     2048,
     3072
+  ],
+  "/images/anatomy-exploded/atlas-agena-b": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/blue-moon-mk1": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/hakuto-r": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/im-1-odysseus": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/lanyue": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/long-march-10": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/maia": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/mars-polar-lander": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/miura-1": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/peregrine": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/rfa-one": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/spectrum": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/sr75": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/surveyor-3": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/vega-c": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/vega": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/venera-7": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/vikram-cy2": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/landing-sequences/chandrayaan2": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/landing-sequences/hakuto-r-m1": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/landing-sequences/im-1": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/landing-sequences/ispace-m2": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
   ]
 }

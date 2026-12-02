@@ -510,20 +510,238 @@ export const CRAFT = [
     ],
     'USSR',
   ],
+  // V5 (2026-12-02): parts and heights from docs/wip/2026-12-02-lander-exploded-research.md.
+  // A null height has no source: the sheet then carries only the 1.8 m figure.
+  [
+    'blue-ghost',
+    'the Firefly Blue Ghost lunar lander',
+    'BLUE GHOST M1',
+    '2.0 m',
+    [
+      'the composite top deck with its payloads',
+      'the solar panels',
+      'the LEROS main engine',
+      'the propellant tanks inside the body',
+      'the four landing legs with footpads',
+    ],
+    'Firefly',
+  ],
+  [
+    'blue-moon-mk1',
+    'the Blue Origin Blue Moon MK1 cargo lander',
+    'BLUE MOON MK1',
+    '8.05 m',
+    [
+      'the cargo deck at the top',
+      'the cylindrical liquid-hydrogen and liquid-oxygen tank section',
+      'the BE-7 engine at the base',
+      'the landing legs',
+      'the solar array and antenna',
+    ],
+    'Blue Origin',
+  ],
+  [
+    'hakuto-r',
+    'the ispace HAKUTO-R Mission 1 lunar lander',
+    'HAKUTO-R M1',
+    '2.3 m',
+    [
+      'the top deck with the Rashid rover and the SORA-Q ball robot',
+      'the solar panel',
+      'the main engine',
+      'the propellant tanks',
+      'the four landing legs',
+    ],
+    'ispace',
+  ],
+  [
+    'im-1-odysseus',
+    'the Intuitive Machines IM-1 Odysseus lunar lander',
+    'IM-1 ODYSSEUS',
+    '4.3 m',
+    [
+      'the hexagonal body with its payload bays',
+      'the methane and liquid-oxygen tanks',
+      'the gimballed VR900 engine',
+      'the six landing legs',
+      'the solar panels',
+    ],
+    'Intuitive Machines',
+  ],
+  [
+    'im-2-athena',
+    'the Intuitive Machines IM-2 Athena lunar lander',
+    'IM-2 ATHENA',
+    '4.3 m',
+    [
+      'the hexagonal body with the Grace (Micro-Nova) hopper',
+      'the MAPP rover in its side deployer',
+      'the methane and liquid-oxygen tanks',
+      'the VR900 engine',
+      'the six landing legs',
+    ],
+    'Intuitive Machines',
+  ],
+  [
+    'lanyue',
+    "China's Lanyue crewed lunar lander",
+    'LANYUE',
+    null,
+    [
+      'the propulsion module dropped before touchdown',
+      'the landing stage with its four main engines',
+      'the pressurised crew cabin with its docking mechanism and hatch',
+      'the four landing legs with a ladder',
+      'the stowed rover and the two solar arrays',
+    ],
+    'CMSA',
+  ],
+  [
+    'mars-polar-lander',
+    "NASA's Mars Polar Lander",
+    'MARS POLAR LANDER',
+    '1.06 m',
+    [
+      'the hexagonal honeycomb instrument deck on its own, legs and arrays removed',
+      'the robotic arm lifted off the deck',
+      'the two flat rectangular solar arrays (rectangles, not round fans), drawn apart from the deck',
+      'the three landing legs, detached, below',
+      'the cluster of small descent engines, detached, under the deck',
+      'the stereo camera mast, lifted off the deck',
+    ],
+    'NASA',
+  ],
+  [
+    'peregrine',
+    'the Astrobotic Peregrine lunar lander',
+    'PEREGRINE',
+    '1.9 m',
+    [
+      'the flat top payload deck lifted high above the frame',
+      'the single solar panel, which stands upright on one side of the frame (never on top), drawn apart to the side',
+      'the X-band antenna, apart',
+      'the four spherical propellant tanks lifted out of the frame',
+      'the five main engines dropped below',
+      'the four landing legs pulled outward',
+    ],
+    'Astrobotic',
+  ],
+  [
+    'surveyor-3',
+    "NASA's Surveyor 3 lunar lander",
+    'SURVEYOR 3',
+    null,
+    [
+      'the mast with the planar antenna and solar panel',
+      'the triangular aluminium frame',
+      'the TV camera and the surface sampler arm',
+      'the three legs with footpads',
+      'the vernier engines',
+    ],
+    'NASA',
+  ],
+  [
+    'venera-7',
+    'the Soviet Venera 7 lander',
+    'VENERA 7',
+    null,
+    [
+      'the ablative heat shield',
+      'the insulation layers',
+      'the titanium pressure sphere with its instruments',
+      'the parachute',
+      'the antenna',
+    ],
+    'USSR',
+  ],
+  [
+    'vikram-cy2',
+    "ISRO's Vikram lunar lander (Chandrayaan-2)",
+    'VIKRAM',
+    null,
+    [
+      'the Pragyan rover with its ramp',
+      'the top deck with its instruments',
+      'the solar panels',
+      'the propellant tanks and the throttleable engines',
+      'the four landing legs',
+    ],
+    'ISRO',
+  ],
 ];
+
+// The 2026-12-02 first pass doubled labels, invented parts, put a NASA logo on Blue Origin and
+// Soviet sheets, swapped Surveyor's fuel and oxidizer, and left three craft barely pulled apart.
+// As with the cutaways (build-batch-2026-12-02.mjs `closed()`), a closed list holds the labels.
+export const LABELS = {
+  'blue-moon-mk1': [
+    'CARGO DECK',
+    'LIQUID-HYDROGEN TANK',
+    'LIQUID-OXYGEN TANK',
+    'BE-7 ENGINE',
+    'LANDING LEGS',
+    'SOLAR ARRAY',
+    'ANTENNA',
+  ],
+  'im-1-odysseus': [
+    'HEXAGONAL BODY',
+    'PAYLOAD BAYS',
+    'METHANE TANK',
+    'LIQUID-OXYGEN TANK',
+    'VR900 ENGINE',
+    'LANDING LEGS (6)',
+    'SOLAR PANELS',
+  ],
+  'mars-polar-lander': [
+    'INSTRUMENT DECK',
+    'ROBOTIC ARM',
+    'SOLAR ARRAYS',
+    'LANDING LEGS (3)',
+    'DESCENT ENGINES',
+    'CAMERA MAST',
+  ],
+  peregrine: [
+    'PAYLOAD DECK',
+    'SOLAR PANEL',
+    'X-BAND ANTENNA',
+    'PROPELLANT TANKS (4)',
+    'MAIN ENGINES (5)',
+    'LANDING LEGS (4)',
+  ],
+  'surveyor-3': [
+    'PLANAR ANTENNA',
+    'SOLAR PANEL',
+    'MAST',
+    'TRIANGULAR FRAME',
+    'TV CAMERA',
+    'SURFACE SAMPLER',
+    'VERNIER ENGINES (3)',
+    'LANDING LEGS (3)',
+  ],
+};
 
 export function request([id, craft, title, height, parts, agency], generations) {
   const ref = generations[`anatomy/${id}`]?.generation_id;
   if (!ref) throw new Error(`no anatomy generation for ${id}`);
   const prompt =
     `Exploded technical cutaway illustration of ${craft}, watercolor and ink-wash on faint aged graph paper, exposed internal structure. ` +
-    `At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m', with a '${height}' dimension line. ` +
+    (height
+      ? `At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m', with a '${height}' dimension line. `
+      : `At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m'. `) +
     `The parts pulled apart diagonally with thin ruled leader lines: ${parts.join('; ')}. ` +
-    `Handwritten title at the top left: '${title} — EXPLODED'. Short handwritten labels in English on the parts: every label written exactly once, never two labels with the same words, one drawing of each part. The only dimensions written are '${height}' and '1.8 m'. Equations in Latin letters and numbers only, no other scripts. ` +
+    `Handwritten title at the top left: '${title} — EXPLODED'. ` +
+    (LABELS[id]
+      ? `The parts are pulled clearly apart, each drawn on its own with open paper between it and the next, not one assembled craft. The sheet carries exactly these ${LABELS[id].length} part labels and no others, in English, each arrow ending on its own part: ${LABELS[id].join('; ')}. Each label appears exactly one time; no other word labels a part. `
+      : 'Short handwritten labels in English on the parts: every label written exactly once, never two labels with the same words, one drawing of each part. ') +
+    (height
+      ? `The only dimensions written are '${height}' and '1.8 m'. `
+      : `The only dimension written is '1.8 m'; no other number or unit on the sheet. `) +
+    'Equations in Latin letters and numbers only, no other scripts. ' +
     'No logos, stamps, seals or copyright marks on the paper or in the corners. ' +
     'Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), ' +
-    `vintage scientific sketchbook / editorial infographic aesthetic. ${agency} markings on the craft only. ` +
-    (agency === 'CNSA' ? 'No Chinese characters anywhere. ' : '') +
+    `vintage scientific sketchbook / editorial infographic aesthetic. ${agency} markings on the craft only` +
+    (agency === 'NASA' ? '. ' : `; no NASA emblem anywhere. `) +
+    (agency === 'CNSA' || agency === 'CMSA' ? 'No Chinese characters anywhere. ' : '') +
     'The first reference shows only the style: do not copy its rocket, its words, its stamp or its markings. ' +
     'The second reference shows this craft: draw its parts as they look there. ' +
     'A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.';

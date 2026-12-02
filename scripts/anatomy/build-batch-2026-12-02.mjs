@@ -126,53 +126,149 @@ const titled = (prompt, title) =>
 // list, the only numbers allowed and one marking hold it to the parts named.
 const LABELS = {
   escapade: {
-    labels: ['COMPACT BUS', 'PROPELLANT TANKS', 'SOLAR-ARRAY WING', 'FLAT-PANEL HIGH-GAIN ANTENNA', 'MAGNETOMETER BOOM', 'STAR TRACKER', 'THRUSTERS'],
+    labels: [
+      'COMPACT BUS',
+      'PROPELLANT TANKS',
+      'SOLAR-ARRAY WING',
+      'FLAT-PANEL HIGH-GAIN ANTENNA',
+      'MAGNETOMETER BOOM',
+      'STAR TRACKER',
+      'THRUSTERS',
+    ],
     dims: '"4.9 m" across the two wing tips',
   },
   peregrine: {
-    labels: ['PAYLOAD DECK', 'SOLAR PANEL', 'X-BAND ANTENNA', 'PROPELLANT TANKS', 'MAIN ENGINES (5)', 'ATTITUDE-CONTROL THRUSTERS', 'LANDING LEGS'],
+    labels: [
+      'PAYLOAD DECK',
+      'SOLAR PANEL',
+      'X-BAND ANTENNA',
+      'PROPELLANT TANKS',
+      'MAIN ENGINES (5)',
+      'ATTITUDE-CONTROL THRUSTERS',
+      'LANDING LEGS',
+    ],
     dims: '"2.5 m" for the width and "1.9 m" for the height',
   },
   // The first render put the battery and motor arrows in the front trunk; the Roadster is
   // mid-engined, battery behind the seats and motor at the rear axle.
   'tesla-roadster': {
-    labels: ['STARMAN', 'BATTERY PACK (BEHIND THE SEATS)', 'ELECTRIC MOTOR (REAR AXLE)', 'PAYLOAD ADAPTER', 'CAMERA BOOMS', 'FALCON HEAVY UPPER STAGE'],
+    labels: [
+      'STARMAN',
+      'BATTERY PACK (BEHIND THE SEATS)',
+      'ELECTRIC MOTOR (REAR AXLE)',
+      'PAYLOAD ADAPTER',
+      'CAMERA BOOMS',
+      'FALCON HEAVY UPPER STAGE',
+    ],
     dims: null,
   },
   // The first render stood the escape tower beside the craft as a small rocket with boosters; like
   // Orion and Shenzhou, the craft is drawn without its tower.
   mengzhou: {
-    labels: ['CREW CAPSULE', 'ASTRONAUT SEATS', 'PARACHUTE BAY', 'HEAT SHIELD', 'SERVICE MODULE', 'PROPELLANT TANKS', 'ENGINES', 'SOLAR ARRAYS'],
+    labels: [
+      'CREW CAPSULE',
+      'ASTRONAUT SEATS',
+      'PARACHUTE BAY',
+      'HEAT SHIELD',
+      'SERVICE MODULE',
+      'PROPELLANT TANKS',
+      'ENGINES',
+      'SOLAR ARRAYS',
+    ],
     dims: '"4.5 m" across the capsule',
   },
   'new-horizons': {
-    labels: ['HIGH-GAIN ANTENNA', 'RTG', 'LORRI', 'RALPH', 'ALICE', 'SWAP', 'PEPSSI', 'STUDENT DUST COUNTER', 'THRUSTERS'],
+    labels: [
+      'HIGH-GAIN ANTENNA',
+      'RTG',
+      'LORRI',
+      'RALPH',
+      'ALICE',
+      'SWAP',
+      'PEPSSI',
+      'STUDENT DUST COUNTER',
+      'THRUSTERS',
+    ],
     dims: '"2.1 m" across the dish',
   },
   kaguya: {
     // The redo wrote OKINA on both sub-satellites; each name goes on one of them.
-    labels: ['SOLAR PADDLE', 'HIGH-GAIN ANTENNA', 'MAGNETOMETER BOOM', 'RADAR SOUNDER ANTENNAS', 'TERRAIN CAMERA', 'MAIN ENGINE', 'PROPELLANT TANKS', 'OKINA (one sub-satellite)', 'OUNA (the other sub-satellite)'],
+    labels: [
+      'SOLAR PADDLE',
+      'HIGH-GAIN ANTENNA',
+      'MAGNETOMETER BOOM',
+      'RADAR SOUNDER ANTENNAS',
+      'TERRAIN CAMERA',
+      'MAIN ENGINE',
+      'PROPELLANT TANKS',
+      'OKINA (one sub-satellite)',
+      'OUNA (the other sub-satellite)',
+    ],
     dims: null,
   },
   chandrayaan2: {
-    labels: ['SOLAR ARRAY', 'HIGH-GAIN ANTENNA', 'TERRAIN MAPPING CAMERA', 'OHRC', 'IMAGING INFRARED SPECTROMETER', 'DUAL-FREQUENCY SAR', 'MAIN ENGINE'],
+    labels: [
+      'SOLAR ARRAY',
+      'HIGH-GAIN ANTENNA',
+      'TERRAIN MAPPING CAMERA',
+      'OHRC',
+      'IMAGING INFRARED SPECTROMETER',
+      'DUAL-FREQUENCY SAR',
+      'MAIN ENGINE',
+    ],
     dims: null,
   },
   'near-shoemaker': {
-    labels: ['HIGH-GAIN ANTENNA', 'MAGNETOMETER', 'SOLAR PANELS', 'MULTISPECTRAL IMAGER', 'NEAR-INFRARED SPECTROMETER', 'X-RAY / GAMMA-RAY SPECTROMETERS', 'LASER RANGEFINDER', 'MAIN ENGINE'],
+    labels: [
+      'HIGH-GAIN ANTENNA',
+      'MAGNETOMETER',
+      'SOLAR PANELS',
+      'MULTISPECTRAL IMAGER',
+      'NEAR-INFRARED SPECTROMETER',
+      'X-RAY / GAMMA-RAY SPECTROMETERS',
+      'LASER RANGEFINDER',
+      'MAIN ENGINE',
+    ],
     dims: '"1.5 m" across the dish',
   },
   mmx: {
-    labels: ['PROPULSION MODULE', 'EXPLORATION MODULE', 'RETURN MODULE', 'SOLAR-ARRAY WINGS', 'HIGH-GAIN ANTENNA', 'LANDING LEGS', 'CORING SAMPLER ARM', 'PNEUMATIC SAMPLER', 'IDEFIX ROVER'],
+    labels: [
+      'PROPULSION MODULE',
+      'EXPLORATION MODULE',
+      'RETURN MODULE',
+      'SOLAR-ARRAY WINGS',
+      'HIGH-GAIN ANTENNA',
+      'LANDING LEGS',
+      'CORING SAMPLER ARM',
+      'PNEUMATIC SAMPLER',
+      'IDEFIX ROVER',
+    ],
     dims: null,
   },
   // The pro render pointed a "MENGZHOU" label at the docking port; the list holds it to the lander.
   lanyue: {
-    labels: ['ASCENT CABIN', 'DOCKING MECHANISM', 'SOLAR-ARRAY WINGS', 'LANDING LEGS', 'LADDER', 'DESCENT ENGINES', 'PROPELLANT TANKS', 'ROVER', 'PROPULSION MODULE'],
+    labels: [
+      'ASCENT CABIN',
+      'DOCKING MECHANISM',
+      'SOLAR-ARRAY WINGS',
+      'LANDING LEGS',
+      'LADDER',
+      'DESCENT ENGINES',
+      'PROPELLANT TANKS',
+      'ROVER',
+      'PROPULSION MODULE',
+    ],
     dims: null,
   },
   promise: {
-    labels: ['CAMERA MAST', 'MMRTG', 'TRIDENT DRILL', 'NEUTRON SPECTROMETER', 'ROCKER-BOGIE SUSPENSION', 'ROVER BODY'],
+    labels: [
+      'CAMERA MAST',
+      'MMRTG',
+      'TRIDENT DRILL',
+      'NEUTRON SPECTROMETER',
+      'ROCKER-BOGIE SUSPENSION',
+      'ROVER BODY',
+    ],
     dims: null,
   },
 };
@@ -181,7 +277,10 @@ const LABELS = {
 // dimension is now stated as a span plus its label, and the count rule is spelled out.
 const DIMS = {
   escapade: [['the full width across the two wing tips', '4.9 m']],
-  peregrine: [['the width of the lander', '2.5 m'], ['the height of the lander', '1.9 m']],
+  peregrine: [
+    ['the width of the lander', '2.5 m'],
+    ['the height of the lander', '1.9 m'],
+  ],
   mengzhou: [['the width of the crew capsule', '4.5 m']],
   'new-horizons': [['the diameter of the dish', '2.1 m']],
   'near-shoemaker': [['the diameter of the dish', '1.5 m']],
@@ -210,7 +309,7 @@ const W = {
   ],
   // orbiters
   chandrayaan2: [
-    "the Chandrayaan-2 lunar orbiter (ISRO)",
+    'the Chandrayaan-2 lunar orbiter (ISRO)',
     'a cuboid bus wrapped in gold foil, one single solar-array wing on one side only, a steerable high-gain dish antenna, the terrain mapping camera, the high-resolution camera (OHRC), the imaging infrared spectrometer and the dual-frequency synthetic-aperture radar antenna on the lower deck, the 440 N main engine at the base',
     'ISRO',
     'anatomy/chandrayaan1',
@@ -313,7 +412,10 @@ const W = {
 };
 
 const PENCIL_REF_FOR = {
-  maia: { generation: job('anatomy/falcon-9'), why: 'shipped Falcon 9 pencil sketch: same two-stage reusable layout' },
+  maia: {
+    generation: job('anatomy/falcon-9'),
+    why: 'shipped Falcon 9 pencil sketch: same two-stage reusable layout',
+  },
 };
 
 const requests = [];
@@ -324,7 +426,10 @@ for (const [id, prompt] of Object.entries(PENCIL))
     model: 'nano_banana_pro',
     aspect_ratio: '2:3',
     resolution: '2k',
-    reference: PENCIL_REF_FOR[id] ?? { media: PENCIL_REF, why: 'house pencil style reference (2026-08-02 backfills)' },
+    reference: PENCIL_REF_FOR[id] ?? {
+      media: PENCIL_REF,
+      why: 'house pencil style reference (2026-08-02 backfills)',
+    },
     prompt,
   });
 for (const [id, [craft, parts, markings, refPath, palette]] of Object.entries(W))
@@ -336,10 +441,16 @@ for (const [id, [craft, parts, markings, refPath, palette]] of Object.entries(W)
     resolution: '2k',
     reference: { generation: job(refPath), why: `style reference: shipped ${refPath}` },
     prompt: LABELS[id]
-      ? closed(watercolor(craft, parts, markings, refPath, palette, SISTER.has(id)), TITLE[id], markings, LABELS[id], id)
+      ? closed(
+          watercolor(craft, parts, markings, refPath, palette, SISTER.has(id)),
+          TITLE[id],
+          markings,
+          LABELS[id],
+          id,
+        )
       : TITLE[id]
-      ? titled(watercolor(craft, parts, markings, refPath, palette, SISTER.has(id)), TITLE[id])
-      : watercolor(craft, parts, markings, refPath, palette, SISTER.has(id)),
+        ? titled(watercolor(craft, parts, markings, refPath, palette, SISTER.has(id)), TITLE[id])
+        : watercolor(craft, parts, markings, refPath, palette, SISTER.has(id)),
   });
 
 writeFileSync(

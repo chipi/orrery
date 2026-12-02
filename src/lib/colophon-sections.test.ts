@@ -98,6 +98,6 @@ describe('the committed manifest', () => {
   });
 
   it('keeps the exploded cutaways whole', () => {
-    expect(j.exploded_art).toHaveLength(76);
+    expect(j.exploded_art).toHaveLength(94);
   });
 });

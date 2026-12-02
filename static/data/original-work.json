@@ -1349,6 +1349,11 @@
       "cover": false
     },
     {
+      "title": "Atlas-Agena B",
+      "file": "/images/anatomy-exploded/atlas-agena-b.webp",
+      "cover": false
+    },
+    {
       "title": "Atlas LV-3B",
       "file": "/images/anatomy-exploded/atlas-lv-3b.webp",
       "cover": false
@@ -1371,6 +1376,11 @@
     {
       "title": "Beresheet",
       "file": "/images/anatomy-exploded/beresheet.webp",
+      "cover": false
+    },
+    {
+      "title": "Blue Moon Mk1",
+      "file": "/images/anatomy-exploded/blue-moon-mk1.webp",
       "cover": false
     },
     {
@@ -1434,8 +1444,28 @@
       "cover": false
     },
     {
+      "title": "Hakuto-R program",
+      "file": "/images/anatomy-exploded/hakuto-r.webp",
+      "cover": false
+    },
+    {
+      "title": "IM-1 Odysseus",
+      "file": "/images/anatomy-exploded/im-1-odysseus.webp",
+      "cover": false
+    },
+    {
       "title": "InSight",
       "file": "/images/anatomy-exploded/insight.webp",
+      "cover": false
+    },
+    {
+      "title": "Lanyue",
+      "file": "/images/anatomy-exploded/lanyue.webp",
+      "cover": false
+    },
+    {
+      "title": "Long March 10 / 10A",
+      "file": "/images/anatomy-exploded/long-march-10.webp",
       "cover": false
     },
     {
@@ -1499,6 +1529,11 @@
       "cover": false
     },
     {
+      "title": "Maia",
+      "file": "/images/anatomy-exploded/maia.webp",
+      "cover": false
+    },
+    {
       "title": "Mars 2",
       "file": "/images/anatomy-exploded/mars-2.webp",
       "cover": false
@@ -1509,6 +1544,11 @@
       "cover": false
     },
     {
+      "title": "Mars Polar Lander",
+      "file": "/images/anatomy-exploded/mars-polar-lander.webp",
+      "cover": false
+    },
+    {
       "title": "Mars 6",
       "file": "/images/anatomy-exploded/mars6.webp",
       "cover": false
@@ -1516,6 +1556,11 @@
     {
       "title": "Mercury-Redstone",
       "file": "/images/anatomy-exploded/mercury-redstone.webp",
+      "cover": false
+    },
+    {
+      "title": "Miura 1",
+      "file": "/images/anatomy-exploded/miura-1.webp",
       "cover": false
     },
     {
@@ -1531,6 +1576,11 @@
     {
       "title": "Opportunity (MER-B)",
       "file": "/images/anatomy-exploded/opportunity.webp",
+      "cover": false
+    },
+    {
+      "title": "Peregrine",
+      "file": "/images/anatomy-exploded/peregrine.webp",
       "cover": false
     },
     {
@@ -1571,6 +1621,11 @@
     {
       "title": "R-7 / Vostok rocket",
       "file": "/images/anatomy-exploded/r-7-vostok.webp",
+      "cover": false
+    },
+    {
+      "title": "RFA One",
+      "file": "/images/anatomy-exploded/rfa-one.webp",
       "cover": false
     },
     {
@@ -1629,8 +1684,18 @@
       "cover": false
     },
     {
+      "title": "Spectrum",
+      "file": "/images/anatomy-exploded/spectrum.webp",
+      "cover": false
+    },
+    {
       "title": "Spirit (MER-A)",
       "file": "/images/anatomy-exploded/spirit.webp",
+      "cover": false
+    },
+    {
+      "title": "SR75",
+      "file": "/images/anatomy-exploded/sr75.webp",
       "cover": false
     },
     {
@@ -1639,8 +1704,18 @@
       "cover": false
     },
     {
+      "title": "Surveyor 3",
+      "file": "/images/anatomy-exploded/surveyor-3.webp",
+      "cover": false
+    },
+    {
       "title": "Titan II GLV",
       "file": "/images/anatomy-exploded/titan-ii-glv.webp",
+      "cover": false
+    },
+    {
+      "title": "Vega",
+      "file": "/images/anatomy-exploded/vega.webp",
       "cover": false
     },
     {
@@ -1654,8 +1729,18 @@
       "cover": false
     },
     {
+      "title": "Vega C",
+      "file": "/images/anatomy-exploded/vega-c.webp",
+      "cover": false
+    },
+    {
       "title": "Venera 13",
       "file": "/images/anatomy-exploded/venera-13.webp",
+      "cover": false
+    },
+    {
+      "title": "Venera 7-class",
+      "file": "/images/anatomy-exploded/venera-7.webp",
       "cover": false
     },
     {
@@ -1666,6 +1751,11 @@
     {
       "title": "Viking 2 Lander",
       "file": "/images/anatomy-exploded/viking2-lander.webp",
+      "cover": false
+    },
+    {
+      "title": "Vikram (Chandrayaan-2)",
+      "file": "/images/anatomy-exploded/vikram-cy2.webp",
       "cover": false
     },
     {
@@ -1760,6 +1850,12 @@
       "cover": false
     },
     {
+      "title": "Vikram (Chandrayaan-2)",
+      "file": "/images/landing-sequences/chandrayaan2.webp",
+      "route": "/moon",
+      "cover": false
+    },
+    {
       "title": "Chandrayaan-3",
       "file": "/images/landing-sequences/chandrayaan3.webp",
       "route": "/moon",
@@ -1808,9 +1904,27 @@
       "cover": false
     },
     {
+      "title": "Hakuto-R Mission 1",
+      "file": "/images/landing-sequences/hakuto-r-m1.webp",
+      "route": "/moon",
+      "cover": false
+    },
+    {
+      "title": "IM-1 Odysseus",
+      "file": "/images/landing-sequences/im-1.webp",
+      "route": "/moon",
+      "cover": false
+    },
+    {
       "title": "InSight",
       "file": "/images/landing-sequences/insight.webp",
       "route": "/mars",
+      "cover": false
+    },
+    {
+      "title": "RESILIENCE (ispace Mission 2)",
+      "file": "/images/landing-sequences/ispace-m2.webp",
+      "route": "/moon",
       "cover": false
     },
     {
@@ -5930,8 +6044,8 @@
   ],
   "totals": {
     "anatomy_art": 220,
-    "exploded_art": 76,
-    "landing_art": 39,
+    "exploded_art": 94,
+    "landing_art": 43,
     "blueprint_art": 18,
     "mission_trajectories": 168,
     "site_illustrations": 16,

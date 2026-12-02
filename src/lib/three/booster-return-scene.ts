@@ -284,8 +284,10 @@ function onScreen(c: ReturnCamera, base: number, boosterH: number, aspect: numbe
   return inside ? b.y - a.y : 0;
 }
 
-/** Readable: the booster at least this tall on screen (NDC) when the camera cuts to the deck. */
-const DECK_CUT_MIN = 0.16;
+/** Readable: the booster at least this tall on screen (NDC) when the camera cuts to the deck. At
+ *  0.16 the first deck frame was a streak over a sliver of ship (W8-S5, operator 2026-12-02: cut
+ *  later); 0.36 cuts Inspiration4 3.5 s later, about 5 s before touchdown on desktop. */
+const DECK_CUT_MIN = 0.36;
 const cutCache = new Map<string, number>();
 
 /**

@@ -1,4 +1,4 @@
-# /fly heroes: the next four missions (plan, 2026-12-03)
+# /fly heroes: the next five missions (plan, 2026-12-03)
 
 Runbook: [fly-mission-hero-runbook.md](../../guides/fly-mission-hero-runbook.md). One mission at
 a time, in posting order. Each goes through step 1 (pick the moment, below), then step 2 (the board,
@@ -14,6 +14,7 @@ they go on a board or into a `source` line; the science review checks them again
 | 2 | Gemini 7 / 6A | 15 Dec | 61 years since the first crewed rendezvous | neither mission has flight events, and there is no rendezvous profile |
 | 3 | JWST | 25 Dec | 5 years since launch | how the L2 flight looks on /fly today |
 | 4 | Voyager 1 | any time | one light-day from Earth, 18 Nov | the /fly flight ends at Saturn in 1980 |
+| 5 | Chang'e 3 | 14 Dec | 13 years since the landing | the descent and the landed hold today |
 
 ## 1. BepiColombo (`static/data/missions/mercury/bepicolombo.json`)
 
@@ -88,6 +89,25 @@ shown without extending the flight past Saturn. That is a scope decision for the
 Recommendation: decide first whether the flight goes on past Saturn. If it does, the light-day is
 the hero and the Pale Blue Dot the second; if not, Io's volcanoes and Titan are the heroes, and the
 light-day goes in the post's text instead of the film.
+
+## 5. Chang'e 3 (`static/data/missions/moon/change3.json`)
+
+The flight has the launch, TLI, LOI at MET 5 d, the powered descent and landing in Mare Imbrium at
+MET 13 d (2013-12-14), and Yutu's surface operations. It has its own descent profile
+(`static/data/descent-profiles/change3.json`) and models of the lander and of Yutu, so the heroes
+fit the shared descent scene and its landed hold, as Apollo 11's did.
+
+| Candidate | Time | Source | Stages it |
+|---|---|---|---|
+| **The landing**: the hover about 100 m up while the lander picks a clear spot (hazard avoidance), then touchdown in Mare Imbrium, 2013-12-14 about 13:11 UTC (*verify*); the first soft landing on the Moon since Luna 24 in 1976 | MET 13 d | CNSA / Xinhua landing release; the mission's published descent papers | the descent scene; the caption over the `landed` hold |
+| Yutu rolls off the lander onto the surface, about 7 h after landing (*verify*) | MET about 13.3 d | CNSA release | a landed-hold shot with the rover (needs the Yutu model in the descent scene: price it on the board) |
+| Lander and rover photograph each other, 2013-12-15 (*verify*) | MET about 14 d | CNSA release | caption only |
+
+Recommendation: hero 1 is the landing with the hover in shot; hero 2 is Yutu rolling off, if
+the board prices the rover in the descent scene as small.
+
+Before the board: render the descent and the landed hold as they are today, and check the descent
+profile's hover against the source.
 
 ## Per mission, the same steps
 

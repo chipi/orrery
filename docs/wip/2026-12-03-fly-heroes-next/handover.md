@@ -1,7 +1,7 @@
 # /fly heroes: handover (2026-12-03)
 
 For the next session. Branch `tech-debt/0.9.12`, checkpoint commits only, nothing pushed. The plan
-for the next four missions is in [plan-four-missions.md](plan-four-missions.md); the method is the
+for the next five missions is in [plan-four-missions.md](plan-four-missions.md); the method is the
 [runbook](../../guides/fly-mission-hero-runbook.md).
 
 ## Goal
@@ -71,7 +71,7 @@ Anniversaries (well-known dates, not re-checked against sources this session):
 | 7 Dec | Apollo 17 launch, 54 years | yes | **yes** |
 | 7 Dec | Galileo at Jupiter, 1995 | yes | no |
 | 14 Dec | Mariner 2 at Venus, 1962 (first planetary flyby) | yes | no |
-| 14 Dec | Chang'e 3 landing, 2013 | yes | no |
+| 14 Dec | Chang'e 3 landing, 2013 | yes | planned |
 | 15 Dec | Gemini 7 / 6A, first crewed rendezvous, 1965 | yes | planned |
 | 24 Dec | Apollo 8 Earthrise | yes | **yes** |
 | 25 Dec | JWST launch, 5 years | yes | planned |

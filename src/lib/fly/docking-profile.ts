@@ -44,6 +44,8 @@ export const TARGET_PORTS = {
   soyuz: ['soyuz-apas'],
   // Skylab 2: the CSM's probe into the docking adapter's axial drogue
   skylab: ['skylab-axial'],
+  // Gemini 8: the Gemini's nose into the Agena Target Vehicle's docking cone
+  agena: ['agena-tda'],
   // Soyuz T-13 to the forward port; Soyuz T-15 from Mir to the aft port, Kosmos 1686 on the front
   'salyut-7': ['salyut-forward', 'salyut-aft'],
 } as const;

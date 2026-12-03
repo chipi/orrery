@@ -3955,6 +3955,8 @@
   "fly_docking_beat_flyaround_soyuz": "Über Soyuz hinweg auf die Andockachse geflogen",
   "fly_docking_title_skylab": "Andocken an Skylab",
   "fly_docking_beat_establish_skylab": "Annäherung an Skylab",
+  "fly_docking_title_agena": "Andocken an die Agena",
+  "fly_docking_beat_establish_agena": "Annäherung an die Agena",
   "fly_docking_beat_latch_fail": "Weiche Kopplung · die Verriegelungen schließen nicht: abgekoppelt, dann Versuch um Versuch die Nacht hindurch",
   "fly_docking_beat_flyaround_skylab": "Inspektionsflug: der Schild fehlt, ein Flügel abgerissen, der andere verklemmt",
   "fly_docking_title_salyut7": "Andocken an Salyut 7",

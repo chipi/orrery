@@ -817,7 +817,68 @@ function buildGemini(): THREE.Group {
     ring.scale.set(1, 1, 0.9);
     w.position.z = 0.012;
   }
-  return finish(g, 5.736);
+  // The docking scene brings the nose's tip into the Agena's cone.
+  const nose = new THREE.Object3D();
+  nose.name = 'docking-port';
+  nose.position.y = 5.736;
+  g.add(nose);
+  const out = finish(g, 5.736);
+  out.userData.dockingPort = nose;
+  return out;
+}
+
+/** The Agena Target Vehicle's length with its docking adapter, and the depth the Gemini's nose
+ *  sat in the adapter's cone when latched (ESTIMATE). */
+export const AGENA_TARGET_LEN_M = 7.92;
+const AGENA_NOSE_IN_M = 0.55;
+
+/**
+ * Gemini 8's docking target, the Agena Target Vehicle, standing with the Target Docking Adapter up
+ * (the Soyuz 19 convention): the 1.52 m Agena D body, dark aft rack and engine, and the adapter's
+ * flared cone on its collar. Proportions from photographs (ESTIMATE). Not in SHOWCASE: no fleet
+ * page of its own. `userData.dockingPort` is where the Gemini's nose tip seats in the cone.
+ */
+export function buildAgenaTarget(): THREE.Group {
+  const white = mat(0xdcdcd6, 0.5, 0.45, true);
+  const dark = mat(0x1e1e21, 0.5, 0.55, true);
+  const silver = mat(0xb8bcc2, 0.55, 0.35);
+  const cone = mat(0xe2e2dc, 0.45, 0.4);
+  cone.side = THREE.DoubleSide;
+  const g = new THREE.Group();
+  const R = 0.76;
+  const L = AGENA_TARGET_LEN_M;
+  lathe(g, dark, [
+    [0.12, 0],
+    [0.42, 0],
+    [0.24, 0.85],
+    [0.1, 0.95],
+  ]);
+  cyl(g, dark, R, R, 0.9, 1.7, 48);
+  cyl(g, white, R, R, 1.7, 6.2, 48);
+  torus(g, dark, R + 0.005, 0.03, 3.4);
+  cyl(g, dark, R, R, 6.2, 6.7, 48);
+  cyl(g, white, R, 0.8, 6.7, 7.1, 48);
+  torus(g, silver, 0.8, 0.03, 7.1);
+  lathe(
+    g,
+    cone,
+    [
+      [0.32, 7.1],
+      [0.36, 7.35],
+      [0.62, L - 0.06],
+      [0.75, L],
+    ],
+    48,
+  );
+  torus(g, silver, 0.75, 0.025, L);
+  box(g, dark, 0.34, 0.24, 0.05, 0, 6.95, 0.8);
+  const port = new THREE.Object3D();
+  port.name = 'docking-port';
+  port.position.y = L - AGENA_NOSE_IN_M;
+  g.add(port);
+  const out = finish(g, L);
+  out.userData.dockingPort = port;
+  return out;
 }
 
 // ---------------------------------------------------------------------------------------------

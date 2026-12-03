@@ -3955,6 +3955,8 @@
   "fly_docking_beat_flyaround_soyuz": "Over Soyuz heen naar de koppelas gevlogen",
   "fly_docking_title_skylab": "Koppeling met Skylab",
   "fly_docking_beat_establish_skylab": "Nadering van Skylab",
+  "fly_docking_title_agena": "Koppeling met de Agena",
+  "fly_docking_beat_establish_agena": "Nadering van de Agena",
   "fly_docking_beat_latch_fail": "Zachte koppeling · de grendels sluiten niet: ontkoppeld, dan poging na poging de hele nacht",
   "fly_docking_beat_flyaround_skylab": "Inspectievlucht: het schild weg, één vleugel afgerukt, de andere vastgelopen",
   "fly_docking_title_salyut7": "Koppeling met Salyut 7",

@@ -3955,6 +3955,8 @@
   "fly_docking_beat_flyaround_soyuz": "Облёт над «Союзом» на ось стыковки",
   "fly_docking_title_skylab": "Стыковка со станцией Skylab",
   "fly_docking_beat_establish_skylab": "Сближение со станцией Skylab",
+  "fly_docking_title_agena": "Стыковка с Agena",
+  "fly_docking_beat_establish_agena": "Сближение с Agena",
   "fly_docking_beat_latch_fail": "Мягкая стыковка · замки не закрываются: расстыковка, затем попытка за попыткой всю ночь",
   "fly_docking_beat_flyaround_skylab": "Облёт для осмотра: экрана нет, одна панель сорвана, другая заклинена",
   "fly_docking_title_salyut7": "Стыковка с «Салютом-7»",

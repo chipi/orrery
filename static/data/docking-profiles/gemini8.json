@@ -1,0 +1,42 @@
+{
+  "missionId": "gemini8",
+  "flight": "Gemini 8",
+  "chaser": "gemini",
+  "target": "agena",
+  "port": "agena-tda",
+  "stationDate": "1966-03-16",
+  "mechanism": "probe-drogue",
+  "launchZeroUtc": "1966-03-16T16:41:02Z",
+  "altitudeKm": 298,
+  "holds": [
+    {
+      "id": "stationkeep",
+      "rangeM": 45,
+      "from": "axis",
+      "hold": true,
+      "minBeforeCapture": 35,
+      "holdUntilMinBeforeCapture": 6
+    }
+  ],
+  "captureMet": "06:33:52",
+  "neighbours": [],
+  "source_tier": "flagship",
+  "estimatedFields": [
+    "the stationkeeping about 45 m (150 ft) out on the docking axis from about 35 to 6 min before the docking: no transcript line read gives its range or times",
+    "the path to the axis, the closing speed and every camera move; the transcript has the Agena about 2 feet out at 06:32:21 GET",
+    "the docking is drawn as the contact; the latches closing after it is an estimate",
+    "the Agena Target Vehicle's section sizes and the docking adapter's shape, from photographs",
+    "the altitude: the Agena's orbit about 298 km, drawn there",
+    "sun"
+  ],
+  "provenance": [
+    {
+      "l": "Gemini VIII voice communications transcript (NASA GT08_TEC), p. 70: 06:32:21 \"We're sitting about 2 feet out\"; p. 71: 06:33:52 \"Flight, we are docked!\"",
+      "u": "https://archive.org/download/Gemini8/GT08_TEC.PDF"
+    },
+    {
+      "l": "Wikipedia, Gemini 8: launched 16 March 1966 at 16:41:02 UTC; first docking of two spacecraft in orbit, with the Agena Target Vehicle",
+      "u": "https://en.wikipedia.org/wiki/Gemini_8"
+    }
+  ]
+}

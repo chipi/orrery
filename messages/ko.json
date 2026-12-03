@@ -3955,6 +3955,8 @@
   "fly_docking_beat_flyaround_soyuz": "Soyuz 위로 돌아 도킹 축으로",
   "fly_docking_title_skylab": "Skylab 도킹",
   "fly_docking_beat_establish_skylab": "Skylab에 접근",
+  "fly_docking_title_agena": "Agena 도킹",
+  "fly_docking_beat_establish_agena": "Agena에 접근",
   "fly_docking_beat_latch_fail": "소프트 도킹 · 래치가 닫히지 않음: 분리 후 밤새 시도를 거듭",
   "fly_docking_beat_flyaround_skylab": "점검 비행: 방패는 사라지고, 날개 하나는 뜯겨 나갔으며, 다른 하나는 걸려 있음",
   "fly_docking_title_salyut7": "Salyut 7 도킹",

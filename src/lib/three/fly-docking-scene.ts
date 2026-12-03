@@ -51,7 +51,10 @@ export function dockingSunDir(sun: { elevDeg: number; bearingDeg: number }): THR
 const SOYUZ_LEN_M = 7.95;
 /** Skylab without a CSM, nose to the workshop's aft skirt (early-stations.ts SKY_H). */
 const SKYLAB_LEN_M = 25.1;
+/** The Agena Target Vehicle with its docking adapter (capsules-classic.ts). */
+const AGENA_LEN_M = 7.92;
 const WHOLE_LEN_M = {
+  agena: AGENA_LEN_M,
   tiangong: TIANHE_LEN_M,
   mir: MIR_CORE_LEN_M,
   soyuz: SOYUZ_LEN_M,

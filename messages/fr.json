@@ -3955,6 +3955,8 @@
   "fly_docking_beat_flyaround_soyuz": "Survol de Soyuz jusqu'à son axe d'amarrage",
   "fly_docking_title_skylab": "Amarrage à Skylab",
   "fly_docking_beat_establish_skylab": "Approche de Skylab",
+  "fly_docking_title_agena": "Amarrage à l'Agena",
+  "fly_docking_beat_establish_agena": "Approche de l'Agena",
   "fly_docking_beat_latch_fail": "Amarrage souple · les verrous ne se ferment pas : désamarrage, puis tentative sur tentative toute la nuit",
   "fly_docking_beat_flyaround_skylab": "Tour d'inspection : le bouclier arraché, une aile perdue, l'autre coincée",
   "fly_docking_title_salyut7": "Amarrage à Salyut 7",

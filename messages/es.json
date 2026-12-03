@@ -3955,6 +3955,8 @@
   "fly_docking_beat_flyaround_soyuz": "Vuelo por encima de la Soyuz hasta su eje de acoplamiento",
   "fly_docking_title_skylab": "Acoplamiento con Skylab",
   "fly_docking_beat_establish_skylab": "Acercándose a Skylab",
+  "fly_docking_title_agena": "Acoplamiento con el Agena",
+  "fly_docking_beat_establish_agena": "Acercándose al Agena",
   "fly_docking_beat_latch_fail": "Acoplamiento suave · los cierres no se traban: desacople y luego un intento tras otro durante la noche",
   "fly_docking_beat_flyaround_skylab": "Vuelo de inspección: el escudo arrancado, un ala perdida y la otra atascada",
   "fly_docking_title_salyut7": "Acoplamiento con la Salyut 7",

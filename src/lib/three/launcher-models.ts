@@ -704,20 +704,22 @@ function strapOns(
  */
 function buildSoyuz(
   vehLen: number,
-  variant: 'soyuz' | 'molniya' | 'fregat' | 'sputnik' | 'soyuz2' = 'soyuz',
+  variant: 'soyuz' | 'vostok' | 'molniya' | 'fregat' | 'sputnik' | 'soyuz2' = 'soyuz',
 ): LauncherModel {
-  const molniya = variant !== 'soyuz';
+  const molniya = variant !== 'soyuz' && variant !== 'vostok';
   const heightM =
     variant === 'soyuz2' ? 46.3 : variant === 'fregat' ? 46 : variant === 'sputnik' ? 29.2 : 43.4;
-  // Roscosmos grey-white R-7 livery + Russian flag. Shared by soyuz / vostok-k /
-  // voskhod-11a57 — the visible R-7 first stage is identical across them.
+  // Roscosmos grey-white R-7 livery + Russian flag. Vostok-K and Voskhod (1961-66) flew bare
+  // light grey, with no flag: the Russian tricolour on them was 30 years early.
+  const vostok = variant === 'vostok';
+  const base = vostok ? 0xb9bec0 : 0xdfe4ea;
   const body = new THREE.MeshStandardMaterial({
-    map: livery({ base: '#dfe4ea', flag: 'rus' }),
+    map: livery(vostok ? { base: '#b9bec0' } : { base: '#dfe4ea', flag: 'rus' }),
     roughness: 0.52,
     metalness: 0.14,
     roughnessMap: stringerRoughness(50),
   });
-  const plain = heroWhite(0xdfe4ea);
+  const plain = heroWhite(base);
   const frame = heroMetal(0xaab0b8, 0.3);
   const eng = heroMetal(0x3a3f47, 0.5);
   const r = molniya ? vehLen * (1.475 / heightM) : vehLen * 0.05;
@@ -4916,8 +4918,8 @@ const BUILDERS: Record<
   'saturn-v': buildSaturnV,
   'saturn-v-skylab': buildSaturnVSkylab,
   'saturn-ib': buildSaturnIB,
-  'vostok-k': (v) => buildSoyuz(v),
-  'voskhod-11a57': (v) => buildSoyuz(v),
+  'vostok-k': (v) => buildSoyuz(v, 'vostok'),
+  'voskhod-11a57': (v) => buildSoyuz(v, 'vostok'),
   soyuz: (v) => buildSoyuz(v),
   'molniya-m': (v) => buildSoyuz(v, 'molniya'),
   'soyuz-fg-fregat': (v) => buildSoyuz(v, 'fregat'),

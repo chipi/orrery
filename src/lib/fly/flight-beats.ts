@@ -62,6 +62,19 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
         'Freedom 7 air-to-ground transcript (Spacelog, mercury3.spacelog.org): 00:00:04:01 Shepard, "On the periscope. What a beautiful view"; 00:00:04:06 "Cloud cover over Florida. 3 to 4 tenths near the eastern coast. Obscures up to Hatteras"; 00:00:04:21 "I can see Okeechobee. Identify Andros Island. Identify the Reefs"',
     },
   ],
+  'voskhod-2': [
+    {
+      metS: 3600 + 34 * 60 + 51,
+      // Orbit insertion at Stage III separation, about 527 s after liftoff (Russian Space Web).
+      insertMetS: 527,
+      view: 'caption',
+      spanS: 180,
+      wallS: 12,
+      event: 2,
+      source:
+        'Russian Space Web, "Voskhod-2 launch": liftoff 10:00 Moscow Time (07:00 UTC) on 18 March 1965, orbit about 527 s later; EVA start 08:34:51 GMT (Wikipedia / FAI record, not yet checked against a primary source)',
+    },
+  ],
   gemini8: [
     {
       metS: 6 * 3600 + 33 * 60 + 52,

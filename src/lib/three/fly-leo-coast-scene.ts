@@ -842,7 +842,10 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     // is already readable.
     const dCraft = camera.position.distanceTo(pos);
     const frac = craftScreenFraction(craftKm, dCraft, camera.fov);
-    const opening = 1 - THREE.MathUtils.smoothstep(s.coastFraction, 0.12, 0.2);
+    // A beat slows the clock, so the marker is gone before the first beat starts (Freedom 7's
+    // periscope comes inside the opening).
+    const openEnd = Math.min(0.2, ...(opts.beats ?? []).map((b) => b.fromF));
+    const opening = 1 - THREE.MathUtils.smoothstep(s.coastFraction, openEnd - 0.08, openEnd);
     marker.position.copy(pos);
     marker.scale.setScalar(markerWorldSize(dCraft, camera.fov, 0.07));
     (marker.material as THREE.SpriteMaterial).opacity = 0.9 * markerOpacity(frac) * opening;

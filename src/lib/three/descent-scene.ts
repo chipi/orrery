@@ -22,6 +22,7 @@ import {
   makeGroundTexture,
 } from './descent-ground';
 import * as THREE from 'three';
+import { buildAtmosphereGlow } from './atmosphere-glow';
 import { plumeCone } from './engine-plume';
 import { createRocketFlame, type RocketFlame } from './rocket-flame';
 import { landerPropellantClassOf } from '$lib/physics/propulsion/lander-propellant';
@@ -502,20 +503,21 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     scene.add(contactShadow);
   }
 
-  // Thin atmospheric limb (Mars/Venus only) — one back-side rim glow.
-  let rimMesh: THREE.Mesh | null = null;
+  // The atmosphere seen from above: a glow brightest at the limb, fading out 2 % of the radius up,
+  // on the day side only, in the body's own tint (a flat shell drew a hard ring round the body).
+  let rimMesh: THREE.Object3D | null = null;
   if (sky.rim) {
-    const rim = new THREE.Mesh(
-      new THREE.SphereGeometry(rBody + rBody * 0.012, 96, 96),
-      new THREE.MeshBasicMaterial({
-        color: sky.rim.color,
-        transparent: true,
-        opacity: sky.rim.opacity,
-        side: THREE.BackSide,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      }),
-    );
+    const c = new THREE.Color(sky.rim.color);
+    const hi = c.clone().lerp(new THREE.Color(0xffffff), 0.45);
+    const rim = buildAtmosphereGlow({
+      radius: rBody,
+      thickness: rBody * 0.02,
+      sunDir,
+      low: [c.r, c.g, c.b],
+      high: [hi.r, hi.g, hi.b],
+      strength: Math.min(1, sky.rim.opacity * 2),
+      haze: sky.rim.opacity,
+    });
     rim.position.copy(bodyMesh.position);
     rimMesh = rim;
     scene.add(rim);

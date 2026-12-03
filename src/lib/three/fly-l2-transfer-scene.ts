@@ -18,6 +18,7 @@
  * `createAscentRenderer` drives it unchanged.
  */
 import * as THREE from 'three';
+import { buildAtmosphereGlow } from './atmosphere-glow';
 import { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
@@ -279,18 +280,9 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
   const earth = new THREE.Mesh(new THREE.SphereGeometry(R_EARTH_KM, 64, 64), earthMat);
   earth.rotation.z = (23.44 * Math.PI) / 180;
   scene.add(earth);
-  // The atmosphere limb of the Earth-orbit coast, a little thicker so it reads from farther out.
-  scene.add(
-    new THREE.Mesh(
-      new THREE.SphereGeometry(R_EARTH_KM + 160, 64, 64),
-      new THREE.MeshBasicMaterial({
-        color: 0x6fb7ff,
-        transparent: true,
-        opacity: 0.2,
-        side: THREE.BackSide,
-      }),
-    ),
-  );
+  // The Earth-orbit coast's atmosphere glow, a little thicker so it reads from farther out.
+  const atmo = buildAtmosphereGlow({ radius: R_EARTH_KM, thickness: 200, sunDir: sun.position });
+  scene.add(atmo);
   const earthDot = dotSprite(0x6fb7ff, 0.022);
   scene.add(earthDot);
   const earthLabel = labelSprite(opts.labels.earth, '#9fc8ff');
@@ -370,12 +362,12 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
   );
   const pathPts = curve.getSpacedPoints(600);
   // The trajectory as on every /fly cruise: the way ahead dim, the part flown bright, with a glow.
-  scene.add(wideLine(pathPts, TRAJ, 3, 0.32));
+  scene.add(wideLine(pathPts, TRAJ, 1.6, 0.32));
   const flownGeo = new LineGeometry();
   const flownXyz = pathPts.flatMap((p) => [p.x, p.y, p.z]);
   scene.add(
-    new Line2(flownGeo, lineMat(TRAJ, 12, 0.22, { blending: THREE.AdditiveBlending })),
-    new Line2(flownGeo, lineMat(TRAJ, 3.5, 1)),
+    new Line2(flownGeo, lineMat(TRAJ, 6, 0.16, { blending: THREE.AdditiveBlending })),
+    new Line2(flownGeo, lineMat(TRAJ, 2.4, 0.95)),
   );
   let flownN = -1;
   const setFlown = (n: number): void => {

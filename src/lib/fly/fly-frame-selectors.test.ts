@@ -117,4 +117,11 @@ describe('Sun missions (no arrival body)', () => {
     expect(flyPhaseKey('return', true, { ...stay, metDays: 5.7 })).toBe('return');
     expect(flyPhaseKey('return', true)).toBe('return');
   });
+
+  it('once the flight has left the opening, the craft has launched: never PRE-LAUNCH', () => {
+    // the cruise after the ascent starts with the clock at dep_day (MET 0), where the arc still
+    // says pre-launch; Apollo 17 read PRE-LAUNCH in Earth orbit before TLI (storyboard 4)
+    expect(flyPhaseKey('pre-launch', true, undefined, true)).toBe('outbound');
+    expect(flyPhaseKey('pre-launch', true, undefined, false)).toBe('pre-launch');
+  });
 });

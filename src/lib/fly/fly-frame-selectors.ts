@@ -144,7 +144,9 @@ export function flyPhaseKey(
   phase: SpacecraftArcPhase,
   hasArrival: boolean,
   stay?: { metDays: number; teiMetDays: number },
+  launched = false,
 ): SpacecraftArcPhase {
+  if (phase === 'pre-launch' && launched) return 'outbound';
   if (phase === 'arrived' && !hasArrival) return 'outbound';
   if (phase === 'return' && stay && stay.metDays < stay.teiMetDays) return 'arrived';
   return phase;

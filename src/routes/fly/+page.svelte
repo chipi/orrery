@@ -1608,6 +1608,7 @@
       scState.phase,
       !mission.sunTarget,
       teiMetDays != null ? { metDays: simDay - arcTimeline.dep_day, teiMetDays } : undefined,
+      flyAct !== 'opening',
     ),
   );
   // PhasePanel modal state — opens when the user clicks the HUD phase

@@ -4671,26 +4671,45 @@ function buildEnergia(vehLen: number): LauncherModel {
   booster.add(engineCluster('quad', 4, r, m(4), m(4), frame, eng)); // four RD-0120
   root.add(booster);
 
+  // The strap-ons stand in two pairs, one on each flank of the core square to Buran (+z), not in
+  // an X. Measured off the orthographic bottom view of Wikipedia's Energia render (File:Energia
+  // Render 3 corrected.png, core 357 px = 7.75 m): every axis 5.9–6.0 m from the core's, one of
+  // each pair 12° off the flank line toward Buran, the other 31° away from it (4.4 m apart, a gap
+  // between them). Pointed noses; dark grey fairings on the outboard side over the top third and
+  // the base (the render's front and side views: 25.6–35.9 m and 0.6–14.9 m).
+  const toBuran = (12 * Math.PI) / 180;
+  const fromBuran = (31 * Math.PI) / 180;
+  const fairingMat = heroWhite(0xa3a8ad);
   const strapOnGroup = new THREE.Group();
-  for (const a of strapAngles(4)) {
-    const g = barrelStrapOn(
-      m(1.96),
-      m(3),
-      m(35.5),
-      m(39.46),
-      white,
-      engineCluster('quad', 4, m(1.96), m(3), 0, frame, eng), // four RD-170 chambers
-    );
+  for (const a of [toBuran, -fromBuran, Math.PI - toBuran, Math.PI + fromBuran]) {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(m(1.96), m(1.96), m(33.6), 32), white);
+    body.position.y = m(3 + 16.8);
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(m(1.96), m(3.66), 32), white);
+    nose.position.y = m(36.6 + 1.83);
+    const bells = engineCluster('quad', 4, m(1.96), m(3), 0, frame, eng); // four RD-170 chambers
+    bells.position.y = m(3);
+    g.add(body, nose, bells);
+    // outboard fairings, on the side away from the core (local +x after the group's turn)
+    for (const [y0, y1] of [
+      [25.6, 35.9],
+      [0.6, 14.9],
+    ]) {
+      const f = new THREE.Mesh(new THREE.BoxGeometry(m(1.4), m(y1 - y0), m(2.8)), fairingMat);
+      f.position.set(m(1.96 + 0.3), m((y0 + y1) / 2), 0);
+      g.add(f);
+    }
+    g.rotation.y = -a;
     const band = new THREE.Mesh(new THREE.CylinderGeometry(m(1.97), m(1.97), m(0.5), 40), dark);
     band.position.y = m(35.2);
     g.add(band);
     g.add(ringFrames(m(1.96), m(5), m(34), 4, frame));
-    g.position.set(Math.cos(a) * m(5.9), 0, Math.sin(a) * m(5.9));
+    g.position.set(Math.cos(a) * m(5.95), 0, Math.sin(a) * m(5.95));
     strapOnGroup.add(g);
   }
   root.add(strapOnGroup);
 
-  // Buran on the +z flank between the two front strap-ons, belly to the core. Preloaded, it is
+  // Buran on the +z flank between the two strap-on pairs, belly to the core. Preloaded, it is
   // the /fleet orbiter (winged.ts frame: the fin tip's trailing corner at y 0, nose +y, belly +z),
   // turned to face the core with its belly; its reference line sits 3.48 m off the core's skin,
   // as the Shuttle's does off its tank (launcher-shuttle-stack.ts). The tail's height on the

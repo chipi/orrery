@@ -638,11 +638,12 @@ function energia(kit: Kit): void {
     },
     'pad-tower',
   );
+  // the crew-access arm from the fuelling tower to the hatch swings back off the orbiter
+  swingArms(kit, 19.5, 12, [0.62 * vehM], 16, 2);
   addStatic(kit, (a) => {
-    // the stationary fuelling tower beside the orbiter's wing, with its crew-access arm to the
-    // hatch, and the escape tower behind it: heights ESTIMATES against the 58.8 m stack
+    // the stationary fuelling tower beside the orbiter's wing and the escape tower behind it:
+    // heights ESTIMATES against the 58.8 m stack
     a.lattice(24, 14, 9, 9, 1.1 * vehM, mats.steel);
-    a.box(12, 0.62 * vehM, 12, 16, 2, 2.4, mats.steel);
     a.lattice(26, 30, 6, 6, 0.75 * vehM, mats.steel);
     for (const [x, z] of [
       [-80, -80],

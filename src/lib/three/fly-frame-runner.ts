@@ -140,6 +140,8 @@ export interface FlyFrameBridge {
   debugCamWorld: { x: number; y: number; z: number } | null;
   debugMontageShot: ShotKind | null;
   descentProfile: DescentProfile | null;
+  /** A runway landing (winged-profiles/) is loaded: the coast crosses to it at the deorbit seam. */
+  readonly wingedReady: boolean;
   /** The descent act the cruise has reached the gate of (descentDue in fly/return-profile): the
    *  lunar landing, the Earth splashdown after the way home, or none. */
   readonly descentDue: DescentDue;
@@ -1136,7 +1138,10 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       if (coastDockDue(prevDays, bridge.coastMetDays, bridge.coastDockAtDays)) {
         bridge.coastMetDays = bridge.coastDockAtDays!;
         startCoastDock();
-      } else if (bridge.coastMetDays >= bridge.coastDurationDays && bridge.descentProfile) {
+      } else if (
+        bridge.coastMetDays >= bridge.coastDurationDays &&
+        (bridge.descentProfile || bridge.wingedReady)
+      ) {
         // Cross to re-entry only once the descent profile has finished its
         // async load — otherwise hold at the final coast frame (coastMetDays
         // is clamped, so this branch retries each frame) rather than blanking

@@ -3300,6 +3300,9 @@
       get descentProfile() {
         return descentProfile;
       },
+      get wingedReady() {
+        return wingedProfile != null;
+      },
       set descentProfile(v) {
         descentProfile = v;
       },

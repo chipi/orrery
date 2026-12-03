@@ -309,6 +309,12 @@
     scenarioToLoaded(defaultScenarioBase, defaultScenarioOverlay),
   );
   let missionEvents: MissionEvent[] = $state(defaultScenarioOverlay.events as MissionEvent[]);
+  // Where the coast's clock starts on the mission's: a beat's sourced insertion time, else the
+  // simulated ascent's SECO (the HUD ran that far behind the real MET).
+  let coastInsertMetS = $derived(
+    flightBeats(mission.id ?? '').find((b) => b.insertMetS)?.insertMetS ??
+      (launchSummaryFly ? secoTimeS(launchSummaryFly) : 0),
+  );
   let liftoffBeatEvent = $derived.by(() => {
     const b = flightBeats(mission.id ?? '').find((x) => x.view === 'liftoff');
     const e = b ? missionEvents.find((x) => x.met === 0) : null;
@@ -3759,6 +3765,7 @@
       externalClock={true}
       t={coastFrac}
       events={missionEvents}
+      insertMetS={coastInsertMetS}
       onComplete={() => {
         // Deorbit burn → re-entry act. startDescent() dispatches coast→descent
         // (showCoast falls to false via the reducer).

@@ -44,6 +44,8 @@
     externalClock?: boolean;
     /** The mission's events (localised), for the signature beats' captions. */
     events?: ReadonlyArray<{ label?: string; note?: string }>;
+    /** Seconds from liftoff to orbit insertion: the coast starts there, the HUD's MET at liftoff. */
+    insertMetS?: number;
   }
   let {
     coast,
@@ -55,6 +57,7 @@
     t = $bindable(0),
     externalClock = false,
     events = [],
+    insertMetS = 0,
   }: Props = $props();
 
   /** Wall-clock seconds to play the whole compressed coast. */
@@ -302,7 +305,7 @@
         <div class="ro">
           <span class="k"
             >MET<ScienceChip tab="mission-phases" section="met" label={m.chip_label_met()} /></span
-          ><span class="v">T+{coast.l2 ? fmtDays(metDays) : fmtClock(metS)}</span>
+          ><span class="v">T+{coast.l2 ? fmtDays(metDays) : fmtClock(metS + insertMetS)}</span>
         </div>
         {#if coast.l2}
           <div class="ro">

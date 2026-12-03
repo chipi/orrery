@@ -11,6 +11,7 @@ import {
   easeRateToWindow,
   flightBeats,
   flybyBeatAt,
+  frameBeatAt,
   lensFovDeg,
 } from './flight-beats';
 import { readFileSync } from 'node:fs';
@@ -23,7 +24,7 @@ describe('flight beats', () => {
         expect(b.source.length, id).toBeGreaterThan(20);
         expect(b.event, id).toBeGreaterThanOrEqual(-1);
         if (b.view === 'whole_earth' || b.view === 'landed' || b.view === 'liftoff') continue;
-        if (b.view === 'flyby') continue;
+        if (b.view === 'flyby' || b.view === 'milestone') continue;
         const coast = getEarthOrbitCoast(id);
         expect(coast, id).toBeTruthy();
         expect(b.insertMetS, id).toBeGreaterThan(0);
@@ -51,6 +52,30 @@ describe('flight beats', () => {
     expect(flybyBeatAt('bepicolombo', 726)).toBeNull();
     expect(flybyBeatAt('bepicolombo', 1342)).toBeNull();
     expect(flybyBeatAt('apollo11', 2)).toBeNull();
+  });
+
+  it('Voyager 1 plays five moments, each on its own event; Titan and Saturn caption their own pass', () => {
+    const events = JSON.parse(readFileSync('static/data/missions/saturn/voyager-1.json', 'utf8'))
+      .flight.events as { met_days: number; type: string }[];
+    const beats = flightBeats('voyager-1');
+    for (const b of beats) expect(events[b.event].met_days).toBe(b.metS / 86_400);
+    expect(beats.filter((b) => b.view === 'milestone').map((b) => events[b.event].type)).toEqual([
+      'milestone',
+      'milestone',
+      'milestone',
+    ]);
+    expect(frameBeatAt('voyager-1', 1163.3)?.event).toBe(2);
+    expect(frameBeatAt('voyager-1', 1164.2)?.event).toBe(3);
+    expect(frameBeatAt('voyager-1', 4545)?.event).toBe(4);
+    expect(frameBeatAt('voyager-1', 4545 - 14)).toBeNull();
+    expect(frameBeatAt('voyager-1', 8000)).toBeNull();
+    expect(frameBeatAt('voyager-1', 17971.428)?.event).toBe(6);
+  });
+
+  it('a beat on the page is a clean frame: flybys, the Blue Marble and milestones, not coast beats', () => {
+    expect(frameBeatAt('bepicolombo', 1025)?.view).toBe('flyby');
+    expect(frameBeatAt('apollo17', (5 * 3600 + 6 * 60 + 24) / 86_400)?.view).toBe('whole_earth');
+    expect(frameBeatAt('friendship-7', (3600 + 15 * 60 + 24) / 86_400)).toBeNull();
   });
 
   it('Apollo 17 frames the Blue Marble through the 80 mm lens at 005:06:24 GET', () => {

@@ -31,7 +31,15 @@ Read first: [ADR-101](../adr/ADR-101.md) (every mission its own film, shots only
    view and the caption (Voskhod 2's EVA is the Volga airlock out, from close off the beam).
 6. **Don't remove what works.** One-off shots, the cislunar Earth turning to its real hour and the
    existing heroes stay unless the operator says otherwise.
-7. **Time-box each item** (about 10 minutes per flight's hero on the existing beat views). If it
+7. **A beat or hero shot is a clean frame.** The HUD is there for the rest of the flight. When a
+   beat or hero shot plays, the page changes mode and hides everything the moment doesn't need:
+   the HUD panels, the event list, the toggles and the site nav. What is left is the picture, a
+   thin line with the mission and its time (`T+4545d · 1990-02-14`), the caption and the bar.
+   The shared coast scene was already built that way (Friendship 7, board 2b, frames 3-4). Boards
+   4 and 10 show beats under the full HUD: those are the misses, not the model (operator,
+   2026-12-04). On /fly's own page `frameBeatAt` in `flight-beats.ts` decides when a beat plays,
+   and `.fly.beat-frame` in `src/routes/fly/+page.svelte` does the hiding.
+8. **Time-box each item** (about 10 minutes per flight's hero on the existing beat views). If it
    doesn't fit, it goes back on the list with what blocked it, and work moves on.
 
 ## 1. Pick the moment
@@ -47,6 +55,8 @@ from liftoff), the source, and which beat view stages it.
 | `craft_beam` | Earth-orbit coast | close off the craft's beam, what it had out for the moment | Voskhod 2 airlock |
 | `whole_earth` | cislunar | the whole Earth through the crew's lens (`lensMm`, `fullEarth`) | Apollo 17 Blue Marble |
 | `landed` | descent | the caption over the hold on the landed craft | Apollo 11, "The Eagle has landed" |
+| `flyby` | interplanetary cruise | a gravity assist or orbit insertion: the flyby's shots and slow passage hold, the caption tells it | BepiColombo, Voyager 1 at Titan |
+| `milestone` | interplanetary cruise | a moment far from any body: the cruise shot holds, the clock eases to `spanS` over `wallS` | Voyager 1, Pale Blue Dot |
 
 Two heroes are scenes of their own and are not beats: Apollo 8's Earthrise (`earthrise-shot.ts`,
 250 mm) and the dockings (`static/data/docking-profiles/<id>.json`, `fly-docking-scene.ts`; a
@@ -118,7 +128,12 @@ Add the beat to `FLIGHT_BEATS` in `src/lib/fly/flight-beats.ts`:
 - `event`: the index of the event the caption comes from.
 - Add a test in `flight-beats.test.ts`: `beatInView` finds the beat at its moment.
 
-Then render the hero frames and compare them with the board's card. Fix the shared scenes the
+Captions read the compiled overlay bundles in `static/data/i18n/`, not `i18n-src/`. After adding
+an event, run `npm run build-i18n-bundles` before rendering. Without it, the caption falls back
+to the base record's long English `description` (Voyager 1, 2026-12-04).
+
+Then render the hero frames and compare them with the board's card. Check every beat frame is
+clean (rule 7): no panel, no event list, no site nav. Fix the shared scenes the
 board flagged.
 
 ## 4. Truth checks: what went wrong last time

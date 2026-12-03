@@ -15,7 +15,7 @@
   "delta_v": "~17 km/s (cumulative, Jupiter + Saturn assists)",
   "data_quality": "partial",
   "flight_data_quality": "sparse",
-  "credit": "© NASA / JPL-Caltech — U.S. Government work, public domain. Voyager 1 is the most distant human-made object — about 170 AU from the Sun and travelling at ~17 km/s relative to it. Saturn is the catalogued destination because Voyager 1's mission profile ended there; aiming at Titan (1980-11-12) sent it under Saturn's south pole, Saturn's gravity bent its path north out of the ecliptic plane, and after that no further planetary encounter was possible. The spacecraft crossed the heliopause on 2012-08-25 — the first human-made object to enter interstellar space. Pale Blue Dot family photograph taken 1990-02-14 from a heliocentric distance of ~6 billion km. Mission planning credit: Gary Flandro, JPL, who identified the late-1970s outer-planet alignment that made the Grand Tour possible.",
+  "credit": "© NASA / JPL-Caltech — U.S. Government work, public domain. Voyager 1 is the most distant human-made object — about 170 AU from the Sun and travelling at ~17 km/s relative to it. Saturn is the catalogued destination because Voyager 1's mission profile ended there; aiming at Titan (1980-11-12) sent it under Saturn's south pole, Saturn's gravity bent its path north out of the ecliptic plane, and after that no further planetary encounter was possible. The spacecraft crossed the heliopause on 2012-08-25 — the first human-made object to enter interstellar space. The 60-frame portrait of the Solar System that holds the Pale Blue Dot was taken 1990-02-14 from a heliocentric distance of ~6 billion km. Mission planning credit: Gary Flandro, JPL, who identified the late-1970s outer-planet alignment that made the Grand Tour possible.",
   "links": [
     {
       "l": "Voyager 1 — Wikipedia",
@@ -60,6 +60,11 @@
     {
       "l": "Stone, E.C. et al. (2013) — Voyager 1 Observes Low-Energy Galactic Cosmic Rays (heliopause crossing paper, Science 341)",
       "u": "https://www.science.org/doi/10.1126/science.1236408",
+      "t": "deep"
+    },
+    {
+      "l": "Gurnett, D.A. et al. (2013) — In Situ Observations of Interstellar Plasma with Voyager 1 (Science 341; the plasma wave data that dated the crossing)",
+      "u": "https://ui.adsabs.harvard.edu/abs/2013Sci...341.1489G",
       "t": "deep"
     },
     {
@@ -110,7 +115,7 @@
         "met_days": 12773,
         "type": "milestone",
         "label": "Heliopause — into interstellar space",
-        "description": "2012-08-25, about 121 AU from the Sun. Voyager 1 left the heliosphere, the bubble the solar wind blows around the Sun, and became the first human-made object in interstellar space. Nobody saw it happen: in 2013 a solar outburst made the gas around the craft vibrate, its plasma wave instrument measured how dense that gas was, and the date was worked back from the data (NASA)."
+        "description": "2012-08-25, about 121 AU from the Sun. Voyager 1 left the heliosphere, the bubble the solar wind blows around the Sun, and became the first human-made object in interstellar space. Nobody saw it happen: a solar outburst that left the Sun in March 2012 reached the craft in April 2013 and made the gas around it vibrate, its plasma wave instrument measured how dense that gas was, and the date was worked back from the data (NASA)."
       },
       {
         "met_days": 17971.428,

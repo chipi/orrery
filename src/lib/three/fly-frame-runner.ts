@@ -1212,10 +1212,11 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           riseMet,
           effectiveSpeed,
         );
-      // A cislunar beat (the Blue Marble) slows the clock through its view the same way.
-      const cisBeats = bridge.isMoonMission
-        ? flightBeats(bridge.mission.id ?? '').filter((b) => b.view === 'whole_earth')
-        : [];
+      // A cislunar beat (the Blue Marble) and a cruise milestone (Voyager 1's Pale Blue Dot) slow
+      // the clock through their view the same way.
+      const cisBeats = flightBeats(bridge.mission.id ?? '').filter((b) =>
+        bridge.isMoonMission ? b.view === 'whole_earth' : b.view === 'milestone',
+      );
       const dep = bridge.arcTimeline.dep_day;
       let nextMet = bridge.simDay - dep + dt * effectiveSpeed;
       if (cisBeats.length)

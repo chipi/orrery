@@ -126,7 +126,7 @@
   import { trajectoryType, type TrajectoryType } from '$lib/fly/trajectory-type';
   import { missionSignature, missionTone } from '$lib/fly/mission-direction';
   import { LANDED_HOLD_S } from '$lib/fly/landed-hold';
-  import { flightBeats, flybyBeatAt } from '$lib/fly/flight-beats';
+  import { flightBeats, frameBeatAt } from '$lib/fly/flight-beats';
   import {
     applyMissionToPage,
     applyPlanSelectionMoonToPage,
@@ -323,10 +323,14 @@
     return missionEvents.reduce((a, e) => (Math.abs(e.met - d) < Math.abs(a.met - d) ? e : a));
   });
 
-  // A flyby beat: the mission's own event captions the flyby's slow passage (flight-beats.ts).
+  // A beat on this page (a flyby's slow passage, a cislunar view, a cruise milestone): the frame
+  // clears to the picture, and the mission's own event captions it (flight-beats.ts).
+  let frameBeat = $derived.by(() =>
+    flyAct === 'cruise' ? frameBeatAt(mission.id ?? '', met) : null,
+  );
   let flybyBeatEvent = $derived.by(() => {
-    const b = flyAct === 'cruise' ? flybyBeatAt(mission.id ?? '', met) : null;
-    if (!b) return null;
+    const b = frameBeat;
+    if (!b || b.event < 0) return null;
     const d = b.metS / 86_400;
     return missionEvents.find((e) => Math.abs(e.met - d) < 0.5) ?? null;
   });
@@ -1780,6 +1784,11 @@
   // is 0 (Vostok 1 read DAY 500), so these flights show their real time on orbit (plan A10).
   let etaDays = $derived(earthCoast ? earthCoast.coastDurationS / 86400 : totalDays);
   let met = $derived(Math.max(0, arcProgress * totalDays));
+  let beatDate = $derived(
+    /^\d{4}-\d{2}-\d{2}$/.test(mission.dep_label ?? '')
+      ? new Date(Date.parse(mission.dep_label) + met * 86_400_000).toISOString().slice(0, 10)
+      : '',
+  );
 
   // Fire mission-complete once when the trajectory reaches arrival (by
   // playback or scrub). Completes the /fly load→complete funnel.
@@ -4159,7 +4168,7 @@
   />
 {/if}
 
-<div class="fly" class:hud-hidden={hudHidden}>
+<div class="fly" class:hud-hidden={hudHidden} class:beat-frame={frameBeat && !epilogueActive}>
   <!-- Mobile HUD-collapse toggle. Always rendered, hidden on desktop
        via CSS @media. Tapping it hides hud-stack + capcom-panel so the
        canvas is visible; tap again to restore. -->
@@ -4401,6 +4410,12 @@
     ></div>
   {/if}
 
+  {#if frameBeat && !epilogueActive}
+    <div class="beat-title" data-testid="fly-beat-title">
+      <span class="beat-name">{mission.name}</span>
+      <span class="beat-met">T+{Math.floor(met)}d{beatDate ? ` · ${beatDate}` : ''}</span>
+    </div>
+  {/if}
   {#if flybyBeatEvent?.note && !epilogueActive}
     <p class="beat-caption" data-testid="fly-beat-caption">
       {#if flybyBeatEvent.label}<b>{flybyBeatEvent.label}</b>{/if}
@@ -5698,6 +5713,44 @@
   }
 
   /* #82 epilogue caption — top-anchored. */
+  /* A beat is a clean frame (flight-beats.ts): the panels and the site nav clear, the bar stays;
+     the mission and its time sit in a thin line at the top, as on the coast. */
+  .fly.beat-frame .hud-stack,
+  .fly.beat-frame .capcom-panel,
+  .fly.beat-frame .fly-toggle-row,
+  .fly.beat-frame .fly-bottom-strips {
+    display: none;
+  }
+  :global(html:has(.fly.beat-frame) nav:not(.fly nav)),
+  :global(html:has(.fly.beat-frame) .site-footer) {
+    visibility: hidden;
+  }
+  .beat-title {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 1.1rem);
+    left: 1.2rem;
+    right: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.8rem;
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #cfe4ff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+    z-index: 200;
+    animation: beat-in 1.2s ease both;
+  }
+  .beat-name {
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .beat-met {
+    font-variant-numeric: tabular-nums;
+    color: rgba(207, 228, 255, 0.75);
+  }
   /* A film's subtitle: the lower third, as on the coast, kept when the HUD is hidden. */
   .beat-caption {
     position: fixed;
@@ -5731,7 +5784,8 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .beat-caption {
+    .beat-caption,
+    .beat-title {
       animation: none;
     }
   }

@@ -20,9 +20,22 @@ import { FLYBY_SLOWMO_FROM_DAYS, FLYBY_SLOWMO_TO_DAYS } from '$lib/orbital/flyby
  *  `flyby` (an interplanetary cruise): a gravity assist or orbit insertion; the flyby's own shots
  *  and slow passage hold, and the caption tells the moment over the passage. `spanS` and `wallS`
  *  are 0: the flyby slow-motion already sets the clock.
+ *  `milestone` (an interplanetary cruise): a moment far from any body (Voyager 1's Pale Blue Dot);
+ *  the cruise shot holds, the clock eases to `spanS` over `wallS`, and the caption tells it.
+ *
+ *  Every beat on /fly's own page is a clean frame: the HUD and the site nav clear while it plays
+ *  (operator, 2026-12-04: "when we have a beat or hero zone, we change the mode and hide all we
+ *  don't need").
  */
 export type BeatView =
-  'window_sunrise' | 'whole_earth' | 'caption' | 'landed' | 'liftoff' | 'craft_beam' | 'flyby';
+  | 'window_sunrise'
+  | 'whole_earth'
+  | 'caption'
+  | 'landed'
+  | 'liftoff'
+  | 'craft_beam'
+  | 'flyby'
+  | 'milestone';
 
 /** Something seen outside in the beat's view. `fireflies`: Glenn's luminous particles. */
 export type BeatSight = 'fireflies';
@@ -50,6 +63,64 @@ export interface FlightBeat {
 export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
   // Four beats of an eight-year cruise (runbook rule 3): the one Earth assist, the deep Venus pass
   // that set up Mercury, the first look at Mercury, and the capture. The other five flybys run fast.
+  // Five moments of a 49-year flight (plan of 2026-12-03): Jupiter, Titan then Saturn, the Pale
+  // Blue Dot, the heliopause, one light-day. Between them the cruise runs fast (cruise-pace.ts).
+  'voyager-1': [
+    {
+      metS: 546 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 1,
+      source:
+        'NASA/JPL (https://science.nasa.gov/mission/voyager/voyager-1/): Jupiter closest approach 1979-03-05, 348,890 km from the centre',
+    },
+    {
+      metS: 1163.25 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 2,
+      source:
+        'NASA/JPL (https://science.nasa.gov/mission/voyager/voyager-1/): Titan 1980-11-12 05:41 UT at 6,490 km from the centre, 18 hours before Saturn',
+    },
+    {
+      metS: 1164 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 3,
+      source:
+        'NASA/JPL (https://science.nasa.gov/mission/voyager/voyager-1/): Saturn closest approach 1980-11-12, 124,000 km above the cloud tops',
+    },
+    {
+      metS: 4545 * 86_400,
+      view: 'milestone',
+      spanS: 40 * 86_400,
+      wallS: 8,
+      event: 4,
+      source:
+        'NASA PIA00452 (https://science.nasa.gov/photojournal/solar-system-portrait-earth-as-pale-blue-dot): 1990-02-14, about 6 billion km, 32 degrees above the ecliptic',
+    },
+    {
+      metS: 12773 * 86_400,
+      view: 'milestone',
+      spanS: 40 * 86_400,
+      wallS: 8,
+      event: 5,
+      source:
+        'NASA/JPL (https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/): heliopause 2012-08-25 at about 121 AU',
+    },
+    {
+      metS: 17971.428 * 86_400,
+      view: 'milestone',
+      spanS: 40 * 86_400,
+      wallS: 8,
+      event: 6,
+      source:
+        'NASA (https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/): one light-day from Earth 2026-11-18 10:16 UTC',
+    },
+  ],
   bepicolombo: [
     {
       metS: 538 * 86_400,
@@ -210,12 +281,27 @@ export function beatInView(id: string, view: BeatView, metS: number): FlightBeat
 /** The `flyby` beat whose slow passage (flyby-shot-schedule.ts) holds mission day `metDays`, or
  *  null. */
 export function flybyBeatAt(id: string, metDays: number): FlightBeat | null {
+  // The nearest: Voyager 1's Titan and Saturn passes are 18 hours apart, inside one window.
+  let best: FlightBeat | null = null;
   for (const b of flightBeats(id)) {
     if (b.view !== 'flyby') continue;
     const off = metDays - b.metS / 86_400;
-    if (off >= FLYBY_SLOWMO_FROM_DAYS && off <= FLYBY_SLOWMO_TO_DAYS) return b;
+    if (off < FLYBY_SLOWMO_FROM_DAYS || off > FLYBY_SLOWMO_TO_DAYS) continue;
+    if (!best || Math.abs(off) < Math.abs(metDays - best.metS / 86_400)) best = b;
   }
-  return null;
+  return best;
+}
+
+/** The beat /fly's own page plays at mission day `metDays` (a flyby's slow passage, a cislunar
+ *  view, a cruise milestone), or null: while one plays, the page is a clean frame. */
+export function frameBeatAt(id: string, metDays: number): FlightBeat | null {
+  return (
+    flybyBeatAt(id, metDays) ??
+    beatAt(
+      flightBeats(id).filter((b) => b.view === 'whole_earth' || b.view === 'milestone'),
+      metDays * 86_400,
+    )
+  );
 }
 
 export function flightBeats(id: string): readonly FlightBeat[] {

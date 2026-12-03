@@ -11,6 +11,7 @@
  * Positions are Earth-centred km (Earth at the origin), as the cislunar samplers return them.
  */
 import { R_MOON_KM } from './cislunar-geometry';
+import { easeRateToWindow } from '$lib/fly/flight-beats';
 
 export interface P3 {
   x: number;
@@ -85,16 +86,14 @@ export function inEarthrise(met: number, riseMet: number): boolean {
 /** The clock rate (days per second) at `met`: the user's rate away from the rise, the shot's
  *  rate through it, eased between on a log scale so the slow-down reads as a lens, not a stop. */
 export function earthriseSpeed(met: number, riseMet: number, simSpeed: number): number {
-  const slow = Math.min(simSpeed, (EARTHRISE_BEFORE_D + EARTHRISE_AFTER_D) / EARTHRISE_WALL_S);
-  const from = riseMet - EARTHRISE_BEFORE_D;
-  const to = riseMet + EARTHRISE_AFTER_D;
-  let t: number;
-  if (met >= from && met <= to) t = 1;
-  else if (met < from) t = 1 - (from - met) / EARTHRISE_RAMP_D;
-  else t = 1 - (met - to) / EARTHRISE_RAMP_D;
-  t = Math.max(0, Math.min(1, t));
-  const s = t * t * (3 - 2 * t);
-  return Math.exp(Math.log(simSpeed) + (Math.log(slow) - Math.log(simSpeed)) * s);
+  return easeRateToWindow(
+    met,
+    riseMet - EARTHRISE_BEFORE_D,
+    riseMet + EARTHRISE_AFTER_D,
+    EARTHRISE_WALL_S,
+    EARTHRISE_RAMP_D,
+    simSpeed,
+  );
 }
 
 export interface EarthriseFrame {

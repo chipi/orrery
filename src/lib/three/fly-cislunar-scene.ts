@@ -49,9 +49,8 @@ export interface CislunarSceneHandles {
    *  builders for trajectory lines / spacecraft sprites) can scale
    *  ECI-km positions into the same scene without re-deriving it. */
   scaleCislunar: number;
-  /** Directional light proxying the Sun for shading. Component does
-   *  NOT need to repoint it; included so a future addition (sun-tracking
-   *  per simDay) can. */
+  /** Directional light proxying the Sun for shading; the frame loop sets it to the flight's
+   *  date (cislunar-sun.ts). */
   sun: THREE.DirectionalLight;
   /** Earth mesh at origin. Component uses for raycasting / hover. */
   earth: THREE.Mesh;
@@ -102,6 +101,11 @@ export interface CislunarOverlays {
 
 const SCALE_CISLUNAR = 1 / 10000;
 
+/** The diagram's fill light. The crew's own views (Earthrise, the Blue Marble) drop it to
+ *  `CISLUNAR_AMBIENT_CREW`: no fill in space, so Earth's night side is night, as on the film. */
+export const CISLUNAR_AMBIENT = 0.22 * Math.PI;
+export const CISLUNAR_AMBIENT_CREW = 0.02 * Math.PI;
+
 /** Earth SoI radius (km). Pulled out so callers / tests can refer to
  *  the same value if they need to compute related geometry. */
 export const EARTH_SOI_KM = 924_000;
@@ -123,7 +127,9 @@ export function buildCislunarScene(opts: CislunarSceneOptions): CislunarSceneHan
   // × Math.PI restores the r128 look under three r155+ physical lights (#203).
   // The ambient fill is low enough that night sides read as night (Earth's crescent from the
   // Moon, the Moon's dark limb); the frame loop sets the Sun to the flight's date (cislunar-sun.ts).
-  scene.add(new THREE.AmbientLight(0xeeeeff, 0.22 * Math.PI));
+  const ambient = new THREE.AmbientLight(0xeeeeff, CISLUNAR_AMBIENT);
+  ambient.name = 'cislunar-ambient';
+  scene.add(ambient);
   const sun = new THREE.DirectionalLight(0xfff4d0, 1.8 * Math.PI);
   sun.name = 'cislunar-sun';
   sun.position.set(1000, 200, 1000);
@@ -156,6 +162,7 @@ export function buildCislunarScene(opts: CislunarSceneOptions): CislunarSceneHan
     new THREE.SphereGeometry(R_EARTH_KM * SCALE_CISLUNAR, 96, 64),
     earthMaterial,
   );
+  earth.name = 'cislunar-earth';
   scene.add(earth);
   scene.add(
     buildAtmosphereGlow({

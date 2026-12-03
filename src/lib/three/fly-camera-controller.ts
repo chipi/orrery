@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { beatInView, lensFovDeg } from '$lib/fly/flight-beats';
+import { SCENE_NORTH } from '$lib/orbital/cislunar/cislunar-sun';
 import type { HelioSceneHandles } from '$lib/three/fly-helio-scene';
 import type { FlyUpdaters } from '$lib/three/fly-updaters';
 import type { HelioReactiveOverlays } from '$lib/three/fly-helio-reactive';
@@ -1030,6 +1032,29 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     });
     if (!sample) return;
     const { x: scX, y: scY, z: scZ } = sample;
+    // A whole-Earth beat (Apollo 17's Blue Marble): the crew's view back at Earth through their
+    // lens, the craft and the diagram hidden. The outbound leg is reconstructed, so its direction
+    // from Earth is not the flown one; where the source says the Sun stood behind the crew (a full
+    // Earth), the view stands at the craft's range on the Sun's line.
+    const wholeEarth = beatInView(deps.getMission().id ?? '', 'whole_earth', metDays * 86400);
+    if (wholeEarth) {
+      const s = SCALE_CISLUNAR;
+      const at = wholeEarth.fullEarth
+        ? cislunarHandles.sun.position
+            .clone()
+            .normalize()
+            .multiplyScalar(Math.hypot(scX, scY, scZ))
+        : new THREE.Vector3(scX, scY, scZ);
+      craftShot = {
+        pos: { x: at.x * s, y: at.y * s, z: at.z * s },
+        look: { x: 0, y: 0, z: 0 },
+        // North up, the way the photograph is known (the frame itself was shot south up).
+        up: SCENE_NORTH,
+        fovDeg: lensFovDeg(wholeEarth.lensMm ?? 80),
+        crew: true,
+      };
+      return;
+    }
     // Earthrise (ADR-101 signature): the crew's view of Earth clearing the lunar horizon. It owns
     // the frame over the lunar-orbit hero that would otherwise hold it.
     const riseMet = LUNAR_ORBITING.has(activePhase.type)

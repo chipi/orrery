@@ -2935,6 +2935,9 @@
           y: cislunarSpacecraft?.position.y,
           z: cislunarSpacecraft?.position.z,
         },
+        // The globe's turn and the Sun (cislunar-sun.ts): which face of Earth the crew sees.
+        earthQuat: cislunarScene?.getObjectByName('cislunar-earth')?.quaternion.toArray(),
+        sunPos: cislunarScene?.getObjectByName('cislunar-sun')?.position.toArray(),
       });
       // Tier-1 Earth-orbit re-entry diagnostic (RFC-034 §13) — the pad→coast→
       // re-entry counterpart of __flyCislunarDebug, for chrome-devtools + e2e.
@@ -3365,6 +3368,9 @@
       get isMoonMission() {
         return isMoonMission;
       },
+      get launchUtcMs() {
+        return launchInstant?.utcMs ?? null;
+      },
       set isMoonMission(v) {
         isMoonMission = v;
       },
@@ -3737,6 +3743,7 @@
       onToggleHud={toggleHud}
       externalClock={true}
       t={coastFrac}
+      events={missionEvents}
       onComplete={() => {
         // Deorbit burn → re-entry act. startDescent() dispatches coast→descent
         // (showCoast falls to false via the reducer).

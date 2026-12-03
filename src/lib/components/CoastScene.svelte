@@ -27,6 +27,7 @@
   import { fitCraft, flyCraftInOrbit } from '$lib/three/fly-craft';
   import { coastAltitudeKm, type EarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
   import { lastBurnIndex } from '$lib/orbital/l2-transfer';
+  import { beatCoastFractions, flightBeats } from '$lib/fly/flight-beats';
   import type { L2TransferScene, L2CamDebug } from '$lib/three/fly-l2-transfer-scene';
 
   interface Props {
@@ -41,6 +42,8 @@
      *  scene self-advances it and writes it back. */
     t?: number;
     externalClock?: boolean;
+    /** The mission's events (localised), for the signature beats' captions. */
+    events?: ReadonlyArray<{ label?: string; note?: string }>;
   }
   let {
     coast,
@@ -51,6 +54,7 @@
     onToggleHud,
     t = $bindable(0),
     externalClock = false,
+    events = [],
   }: Props = $props();
 
   /** Wall-clock seconds to play the whole compressed coast. */
@@ -91,6 +95,15 @@
     Math.min(coast.revolutions, Math.floor(coastFraction * coast.revolutions) + 1),
   );
   let deorbitInS = $derived((1 - coastFraction) * coast.coastDurationS);
+  // The signature beat playing now (flight-beats.ts): its caption is the mission's own event.
+  const beats = flightBeats(coast.missionId).map((b) => ({
+    b,
+    f: beatCoastFractions(b, coast.coastDurationS),
+  }));
+  let beatEvent = $derived.by(() => {
+    const live = beats.find(({ f }) => coastFraction >= f.fromF && coastFraction <= f.toF);
+    return live ? (events[live.b.event] ?? null) : null;
+  });
   // The L2 cruise (Roman): days flown, days to the insertion, the last correction burn made.
   let metDays = $derived(metS / 86400);
   let insertionInDays = $derived(Math.max(0, coast.coastDurationS / 86400 - metDays));
@@ -187,6 +200,7 @@
           arcDeg: coast.arcDeg,
           buildCapsule: () => buildOrbitCraft(coast),
           earthTextureUrl: `${base}/textures/2k_earth_daymap.jpg`,
+          beats: beats.map(({ b, f }) => ({ ...f, view: b.view, sight: b.sight })),
         }),
       );
     }
@@ -238,6 +252,12 @@
 
 <div class="coast" class:hud-hidden={hudHidden} data-testid="coast-scene">
   <div class="canvas" bind:this={container}></div>
+  {#if beatEvent?.note}
+    <p class="beat-caption" data-testid="coast-beat-caption">
+      {#if beatEvent.label}<b>{beatEvent.label}</b>{/if}
+      {beatEvent.note}
+    </p>
+  {/if}
 
   {#if debugOn && camDbg}
     <div class="cam-debug">
@@ -693,6 +713,42 @@
     .controls {
       bottom: 0.7rem;
       right: 0.8rem;
+    }
+  }
+  /* A film's subtitle: the lower third, clear of the scrubber, and kept when the HUD is hidden. */
+  .beat-caption {
+    position: absolute;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 32px));
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(3, 8, 18, 0.55);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+    color: rgba(234, 250, 255, 0.88);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+    animation: beat-in 1.2s ease both;
+  }
+  .beat-caption b {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #d8f59a;
+  }
+  @keyframes beat-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .beat-caption {
+      animation: none;
     }
   }
 </style>

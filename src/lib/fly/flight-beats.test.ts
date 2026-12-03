@@ -1,0 +1,83 @@
+import { describe, expect, it } from 'vitest';
+import {
+  FLIGHT_BEATS,
+  beatAt,
+  beatInView,
+  beatCoastFractions,
+  beatRate,
+  beatSpan,
+  beatStep,
+  stopAtWindow,
+  easeRateToWindow,
+  flightBeats,
+  lensFovDeg,
+} from './flight-beats';
+import { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
+
+describe('flight beats', () => {
+  it('every coast beat sits inside its mission coast; every beat cites a source', () => {
+    for (const [id, beats] of Object.entries(FLIGHT_BEATS)) {
+      for (const b of beats) {
+        expect(b.source.length, id).toBeGreaterThan(20);
+        expect(b.event, id).toBeGreaterThanOrEqual(-1);
+        if (b.view !== 'window_sunrise') continue;
+        const coast = getEarthOrbitCoast(id);
+        expect(coast, id).toBeTruthy();
+        expect(b.insertMetS, id).toBeGreaterThan(0);
+        const f = beatCoastFractions(b, coast!.coastDurationS);
+        expect(f.fromF, id).toBeGreaterThan(0);
+        expect(f.toF, id).toBeLessThan(1);
+      }
+    }
+  });
+
+  it('Apollo 17 frames the Blue Marble through the 80 mm lens at 005:06:24 GET', () => {
+    expect(beatInView('apollo17', 'whole_earth', 18384)?.lensMm).toBe(80);
+    expect(beatInView('apollo17', 'whole_earth', 18384 + 3600)).toBeNull();
+    expect(beatInView('apollo17', 'window_sunrise', 18384)).toBeNull();
+    expect(lensFovDeg(80)).toBeCloseTo(38.58, 1);
+  });
+
+  it('Friendship 7 stages the fireflies at 01:15:24 GET', () => {
+    const [b] = flightBeats('friendship-7');
+    expect(b.metS).toBe(4524);
+    expect(beatAt([b], 4524)).toBe(b);
+    expect(beatAt([b], beatSpan(b).to + 1)).toBeNull();
+    expect(flightBeats('no-such-mission')).toEqual([]);
+  });
+
+  it('plays the window over its screen seconds and eases back to the given rate', () => {
+    const rate = 800;
+    expect(easeRateToWindow(150, 100, 200, 10, 50, rate)).toBeCloseTo(10);
+    expect(easeRateToWindow(0, 100, 200, 10, 50, rate)).toBeCloseTo(rate);
+    expect(easeRateToWindow(300, 100, 200, 10, 50, rate)).toBeCloseTo(rate);
+    const mid = easeRateToWindow(75, 100, 200, 10, 50, rate);
+    expect(mid).toBeGreaterThan(10);
+    expect(mid).toBeLessThan(rate);
+    // A clock already slower than the window keeps its own rate.
+    expect(easeRateToWindow(150, 100, 200, 10, 50, 2)).toBe(2);
+  });
+
+  it('beatRate slows the coast through the beat only', () => {
+    const beats = flightBeats('friendship-7');
+    const b = beats[0];
+    expect(beatRate(beats, b.metS, 785)).toBeCloseTo(b.spanS / b.wallS);
+    expect(beatRate(beats, b.metS - 10 * b.spanS, 785)).toBeCloseTo(785);
+  });
+
+  it('stopAtWindow stops a step that crosses the start, and lets one already there go on', () => {
+    expect(stopAtWindow(0, 10, 5, 0.5)).toBe(5);
+    expect(stopAtWindow(4.8, 10, 5, 0.5)).toBe(10);
+    expect(stopAtWindow(0, 4, 5, 0.5)).toBe(4);
+    expect(stopAtWindow(6, 10, 5, 0.5)).toBe(10);
+  });
+
+  it('a frame at cruise speed lands on the beat start, never past it', () => {
+    const beats = flightBeats('apollo17');
+    const { from } = beatSpan(beats[0]);
+    // Apollo 17's outbound leg plays at about 0.44 days a second; a dropped frame of a second.
+    expect(beatStep(beats, from - 500, 38000, 1)).toBe(from);
+    expect(beatStep(beats, from + 1, 38000, 1 / 60)).toBeLessThan(from + 2);
+    expect(beatStep(beats, from - 1e-6, 38000, 1 / 60)).toBeGreaterThan(from);
+  });
+});

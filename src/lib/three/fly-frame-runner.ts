@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { beatStep, flightBeats, stopAtWindow } from '$lib/fly/flight-beats';
 import { advanceMissionT, type LaunchCoastWarp } from '$lib/orbital/launch-coast-warp';
 import type { PlayClock } from '$lib/fly/fly-clock';
 import * as m from '$lib/paraglide/messages';
@@ -57,8 +58,8 @@ import {
   helioAuToCanvas2dPx,
 } from '$lib/orbital/cislunar/cislunar-screen-projection';
 import { flybySlowmoSpeed } from '$lib/orbital/flyby-shot-schedule';
-import { earthriseSpeed } from '$lib/orbital/cislunar/earthrise-shot';
-import { cislunarSunDir } from '$lib/orbital/cislunar/cislunar-sun';
+import { EARTHRISE_BEFORE_D, earthriseSpeed } from '$lib/orbital/cislunar/earthrise-shot';
+import { cislunarSunDir, earthTurn, SIM_DAY_EPOCH_MS } from '$lib/orbital/cislunar/cislunar-sun';
 import { flyVelocitySon } from '$lib/sensory/sonify/fly-velocity';
 import { gyro } from '$lib/sensory/device-orientation';
 import { integrateEarthCoastPreview, sampleForwardArc } from '$lib/fly/fly-frame-coast';
@@ -85,6 +86,7 @@ import {
 } from '$lib/fly/fly-2d-scale';
 import { moonPeriodDays, select2dTargets } from '$lib/fly/fly-2d-targets';
 import { DEST_STYLE } from '$lib/three/fly-helio-scene';
+import { CISLUNAR_AMBIENT, CISLUNAR_AMBIENT_CREW } from '$lib/three/fly-cislunar-scene';
 import { sensory } from '$lib/sensory/state.svelte';
 import { sepSlowmoFactor } from '$lib/orbital/ascent-cameras';
 import { portraitFov } from './phone-framing';
@@ -160,6 +162,8 @@ export interface FlyFrameBridge {
   fdPhaseMarkerScreens: FdPhaseMarkerRender[];
   inCinematicHeldBeat: boolean;
   isMoonMission: boolean;
+  /** The real liftoff (ms, UTC) from the launch log, or null when it has no time of day. */
+  readonly launchUtcMs: number | null;
   isPlaying: boolean;
   launchSpeed: number;
   launchT: number;
@@ -335,6 +339,12 @@ function destExtentAu(id: DestinationId): number {
 
 export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs) {
   let cislunarSunLight: THREE.Object3D | null = null;
+  let cislunarEarth: THREE.Object3D | null = null;
+  let cislunarAmbient: THREE.AmbientLight | null = null;
+  const earthSpinQ = new THREE.Quaternion();
+  const EARTH_FLIP_Q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI);
+  const earthTiltAxis = new THREE.Vector3();
+  const Y_AXIS = new THREE.Vector3(0, 1, 0);
   const {
     scene,
     camera,
@@ -1137,8 +1147,16 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       const daysPerS = bridge.earthCoast?.l2
         ? l2PlayRateDaysPerS(bridge.coastMetDays, bridge.coastDurationDays)
         : bridge.coastDurationDays / COAST_PLAY_S;
+      // A signature beat (flight-beats.ts) slows the coast through its moment.
+      const beats = flightBeats(bridge.mission.id ?? '').filter((b) => b.insertMetS != null);
       const prevDays = bridge.coastMetDays;
-      bridge.coastMetDays = Math.min(bridge.coastDurationDays, bridge.coastMetDays + dt * daysPerS);
+      let nextDays = bridge.coastMetDays + dt * daysPerS;
+      if (beats.length) {
+        const insertS = beats[0].insertMetS ?? 0;
+        nextDays =
+          (beatStep(beats, insertS + prevDays * 86400, daysPerS * 86400, dt) - insertS) / 86400;
+      }
+      bridge.coastMetDays = Math.min(bridge.coastDurationDays, nextDays);
       if (coastDockDue(prevDays, bridge.coastMetDays, bridge.coastDockAtDays)) {
         bridge.coastMetDays = bridge.coastDockAtDays!;
         startCoastDock();
@@ -1182,7 +1200,19 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           riseMet,
           effectiveSpeed,
         );
-      bridge.simDay += dt * effectiveSpeed;
+      // A cislunar beat (the Blue Marble) slows the clock through its view the same way.
+      const cisBeats = bridge.isMoonMission
+        ? flightBeats(bridge.mission.id ?? '').filter((b) => b.view === 'whole_earth')
+        : [];
+      const dep = bridge.arcTimeline.dep_day;
+      let nextMet = bridge.simDay - dep + dt * effectiveSpeed;
+      if (cisBeats.length)
+        nextMet =
+          beatStep(cisBeats, (bridge.simDay - dep) * 86400, effectiveSpeed * 86400, dt) / 86400;
+      // A slow frame at cruise speed would carry the clock over the whole Earthrise.
+      if (riseMet != null)
+        nextMet = stopAtWindow(bridge.simDay - dep, nextMet, riseMet - EARTHRISE_BEFORE_D, 1e-5);
+      bridge.simDay = dep + nextMet;
       // At arrival, a landing mission enters the descent act instead of
       // looping the cruise — closing the flight circle (RFC-034 §9).
       const due = bridge.descentProfile ? bridge.descentDue : null;
@@ -2315,10 +2345,35 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       // Per-frame cislunar updates.
       const moonPos = moonEciPos(bridge.simDay);
       // The Sun on the flight's real date, so the Moon and Earth show that day's phases.
+      // The scene clock is the launch date at midnight plus mission time; the Sun and Earth's
+      // turn take the real hour (Apollo 8 lifted off at 12:51 UTC: half a turn of Earth).
+      const realDay =
+        bridge.launchUtcMs != null
+          ? (bridge.launchUtcMs - SIM_DAY_EPOCH_MS) / 86_400_000 +
+            (bridge.simDay - bridge.arcTimeline.dep_day)
+          : bridge.simDay;
       cislunarSunLight ??= cislunarScene.getObjectByName('cislunar-sun') ?? null;
       if (cislunarSunLight) {
-        const sd = cislunarSunDir(bridge.simDay);
+        const sd = cislunarSunDir(bridge.simDay, realDay);
         cislunarSunLight.position.set(sd.x * 1400, sd.y * 1400, sd.z * 1400);
+      }
+      cislunarAmbient ??=
+        (cislunarScene.getObjectByName('cislunar-ambient') as THREE.AmbientLight | undefined) ??
+        null;
+      if (cislunarAmbient)
+        cislunarAmbient.intensity = flyCam.crewViewActive
+          ? CISLUNAR_AMBIENT_CREW
+          : CISLUNAR_AMBIENT;
+      // Earth turned to its hour: the face the Sun stood over that day toward the Sun.
+      cislunarEarth ??= cislunarScene.getObjectByName('cislunar-earth') ?? null;
+      if (cislunarEarth) {
+        const sd = cislunarSunDir(bridge.simDay, realDay);
+        const { spinRad, tiltRad } = earthTurn(realDay, bridge.simDay);
+        earthSpinQ.setFromAxisAngle(Y_AXIS, spinRad);
+        cislunarEarth.quaternion
+          .setFromAxisAngle(earthTiltAxis.set(-sd.z, 0, sd.x).normalize(), tiltRad)
+          .multiply(earthSpinQ)
+          .multiply(EARTH_FLIP_Q);
       }
       if (cislunarMoonMeshRef) {
         cislunarMoonMeshRef.position.set(

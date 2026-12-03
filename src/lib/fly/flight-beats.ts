@@ -45,7 +45,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       wallS: 0,
       event: 0,
       source:
-        'Vostok 1 (Wikipedia, citing the flight\'s air-to-ground record): at liftoff, 06:07 UTC on 12 April 1961, Gagarin answered the launch call with "Poyekhali!" (Let\'s go!). Secondary source; a primary transcript is wanted before this ships',
+        'Vostok 1 (Wikipedia; First Orbit, firstorbit.org): Gagarin\'s recorded cry at liftoff, 06:07 UTC on 12 April 1961, "Poyekhali!" (Let\'s go!). Science review 2026-12-03: no primary transcript found that carries the line (the Spacelog Vostok 1 log has only the countdown at 00:00:00); the onboard recording is the source, not an air-to-ground transcript',
     },
   ],
   'freedom-7': [
@@ -72,13 +72,14 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       wallS: 12,
       event: 2,
       source:
-        'Russian Space Web, "Voskhod-2 launch": liftoff 10:00 Moscow Time (07:00 UTC) on 18 March 1965, orbit about 527 s later; EVA start 08:34:51 GMT (Wikipedia / FAI record, not yet checked against a primary source)',
+        'Russian Space Web, "Voskhod-2 launch": liftoff 10:00 Moscow Time (07:00 UTC) on 18 March 1965, orbit about 527 s later (137 x 498 km, about 65 deg); "Voskhod-2 EVA": Leonov 12 min 9 s outside, from about 11:30 Moscow Time (08:30 GMT). The exact 08:34:51 GMT (Wikipedia / FAI record) is not confirmed by a primary source (science review 2026-12-03)',
     },
   ],
   gemini8: [
     {
       metS: 6 * 3600 + 33 * 60 + 52,
-      // Insertion burn stop at 00:06:13 (GT08_TEC transcript), where the coast's clock starts.
+      // SECO at 00:05:42; the Gemini's own forward burn stopped at 00:06:13 ("Burn stop", GT08_TEC
+      // transcript p. 4), where the coast's clock starts.
       insertMetS: 6 * 60 + 13,
       view: 'caption',
       spanS: 180,

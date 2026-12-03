@@ -52,6 +52,15 @@ describe('pad smoke: trench, then ring (W8 shot 13)', () => {
     expect(early.some((p) => p.z > 0) && early.some((p) => p.z < 0)).toBe(true);
   });
 
+  it("leaves a one-sided pit (Baikonur's) by its one mouth only", () => {
+    const one = { ...opts, site: { ...site, oneSided: true } };
+    const early = Array.from({ length: N }, (_, i) => padSmokeAt(i, N, 1, one)).filter(
+      (p): p is PadSmokePuff => p?.phase === 'trench',
+    );
+    expect(early.length).toBeGreaterThan(10);
+    for (const p of early) expect(p.z).toBeGreaterThan(site.trenchHalfM * 0.9);
+  });
+
   it('spreads in a ring all round the pad once the plume lands on the deck', () => {
     const ring = live(18).filter((p) => p.phase === 'ring');
     expect(ring.length).toBeGreaterThan(40);

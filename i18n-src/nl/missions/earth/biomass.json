@@ -1,11 +1,11 @@
 {
   "name": "Biomass",
   "vehicle": "Vega C (vlucht VV26)",
-  "payload": "Biomass, een P-bandradarsatelliet voor het in kaart brengen van bosbiomassa, met een uitklapbare reflector van 12 m",
+  "payload": "Biomass, een P-bandradarsatelliet voor het in kaart brengen van bosbiomassa, met een uitklapbare reflector van 12 m; 1250 kg inclusief brandstof",
   "delta_v": "~9,8 km/s (polaire lage baan om de aarde; schatting)",
   "type": "BOSONDERZOEK MET P-BAND-RADAR · ACTIEF",
   "first": "De eerste P-bandradar in de ruimte, gebouwd om de koolstof te meten die in de bossen van de wereld is opgeslagen",
-  "description": "Biomass, ESA's Earth Explorer voor boskoolstof, verliet Kourou op een Vega C (vlucht VV26) op 29 april 2025 om 09:15 UTC. De satelliet scheidde 57 minuten na de lancering in een zonsynchrone baan op ongeveer 666 km, en ESA ontving zijn eerste signaal om 10:28 UTC. Op 7 mei was zijn gaasreflector van 12 m, gedragen door een giek van 7,5 m die in drie trappen over drie dagen openklapte, volledig uitgeklapt. Biomass draagt de eerste volledig polarimetrische P-bandradar in de ruimte; de lange golflengte dringt door het bladerdak van het bos. ESA publiceerde de eerste beelden op 23 juni 2025, onder meer van het Amazonegebied in Noord-Brazilië en van bossen in Gabon en Indonesië, terwijl de satelliet nog in inbedrijfstelling was. De ontwerplevensduur is vijf jaar.",
+  "description": "Biomass, ESA's Earth Explorer voor boskoolstof, verliet Kourou op een Vega C (vlucht VV26) op 29 april 2025 om 09:15 UTC. De satelliet scheidde 57 minuten na de lancering in een zonsynchrone baan op ongeveer 666 km, en ESA ontving zijn eerste signaal om 10:28 UTC. Op 7 mei was zijn gaasreflector van 12 m, gedragen door een giek van 7,5 m die in drie trappen over drie dagen openklapte, volledig uitgeklapt. Biomass draagt de eerste volledig polarimetrische P-bandradar in de ruimte; de lange golflengte dringt door het bladerdak van het bos. ESA publiceerde de eerste beelden op 23 juni 2025, onder meer van het Amazonegebied in Noord-Brazilië en van bossen in Gabon en Indonesië, terwijl de satelliet nog in inbedrijfstelling was. ESA noemt een missieduur van minstens 5,5 jaar.",
   "events": [
     {
       "met": 0,

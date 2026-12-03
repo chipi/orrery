@@ -1,0 +1,42 @@
+{
+  "id": "aeolus",
+  "name": "Aeolus",
+  "category": "observatory",
+  "agency": "ESA",
+  "country": "Multi (Europe)",
+  "manufacturer": "Airbus Defence and Space",
+  "first_flight": "2018-08-22",
+  "status": "RETIRED",
+  "era": "2011-now",
+  "epoch": "commercial-era",
+  "best_known_for": "ESA's wind-profiling Doppler lidar satellite, and the first assisted reentry of its kind, in ESA's words",
+  "credit": "Aeolus: launched 2018-08-22 at 21:20 UTC on Vega flight VV12 from Kourou; reentered 2023-07-28. Sources: the mission record (static/data/missions/earth/aeolus.json) and the ESA pages it cites (Aeolus mission page; 'Aeolus: a historic end to a trailblazing mission'; the Rocket Science reentry posts); Wikipedia for the builder. Source conflicts: the mass is 1,360 kg in ESA (used, with 266 kg of fuel), 1,366 kg in Wikipedia and 1,357 kg in the Wikipedia list of Vega launches. Wikipedia's infobox gives 1.74 x 1.9 x 2 m, and the 3D model's stowed bus is 4.3 x 1.9 x 2.0 m from a task brief; no ESA dimension page was opened, so no size is shown. Whether the satellite flew with one solar wing or two was not checked. Builder Airbus Defence and Space from Wikipedia. Status RETIRED: the mission ended and the satellite reentered on 2023-07-28 (ESA). Checked 2026-12-03.",
+  "specs": {
+    "mass_kg": 1360
+  },
+  "links": [
+    {
+      "l": "ADM-Aeolus — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/ADM-Aeolus",
+      "t": "intro"
+    },
+    {
+      "l": "Aeolus — ESA",
+      "u": "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/aeolus",
+      "t": "core"
+    },
+    {
+      "l": "Aeolus: a historic end to a trailblazing mission — ESA",
+      "u": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Aeolus/Aeolus_a_historic_end_to_a_trailblazing_mission",
+      "t": "core"
+    },
+    {
+      "l": "Aeolus assisted reentry: when and where — ESA Rocket Science",
+      "u": "https://blogs.esa.int/rocketscience/2023/07/19/aeolus-assisted-reentry-when-and-where/",
+      "t": "deep"
+    }
+  ],
+  "linked_missions": [
+    "aeolus"
+  ]
+}

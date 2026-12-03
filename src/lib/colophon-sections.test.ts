@@ -74,10 +74,10 @@ describe('the committed manifest', () => {
   }[];
 
   it('gives every cutaway a kind and splits 220 into 170 spacecraft and 50 launchers', () => {
-    expect(j.anatomy_art).toHaveLength(225);
+    expect(j.anatomy_art).toHaveLength(230);
     for (const e of j.anatomy_art) expect(['spacecraft', 'launcher']).toContain(e.kind);
     const { spacecraft, launchers } = splitCutaways(j.anatomy_art);
-    expect(spacecraft).toHaveLength(175);
+    expect(spacecraft).toHaveLength(180);
     expect(launchers).toHaveLength(50);
   });
 
@@ -98,6 +98,6 @@ describe('the committed manifest', () => {
   });
 
   it('keeps the exploded cutaways whole', () => {
-    expect(j.exploded_art).toHaveLength(95);
+    expect(j.exploded_art).toHaveLength(98); // +3: Blue Ghost, IM-2 Athena and IXV (2026-12-03)
   });
 });

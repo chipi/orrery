@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 2",
+  "vehicle": "Spectrum（第2次飞行）",
+  "payload": "五颗CubeSats（CyBEEsat、TriSat-S、Platform 6、FramSat-1、SpaceTeamSat1）和留在末级上的Dcubed实验“Let It Go”；质量未公布",
+  "delta_v": "未公布；180 x 500 km转移轨道，圆化至约500 km，太阳同步",
+  "type": "轨道火箭飞行 · CubeSats已释放",
+  "first": "Isar的首次入轨发射；ESA称其为欧洲大陆首次入轨发射",
+  "description": "Isar Aerospace的Spectrum是一枚高28 m的两级火箭，一级有九台Aquila发动机，二级有一台真空型Aquila。它于2026年9月5日20:12 UTC（当地时间22:12）从挪威的安岛航天港升空，执行第二次任务“Onward and Upward”，这也是它的首次夜间发射。火箭把载荷送入180 x 500 km的转移轨道，随后上面级把轨道圆化到约500 km，即太阳同步的目标轨道；卫星在升空约两小时后释放。它搭载了五颗通过DLR Microlauncher Competition选出、并获ESA Boost!支持的CubeSats：CyBEEsat（柏林工业大学，德国）、TriSat-S（马里博尔大学，斯洛文尼亚）、Platform 6（EnduroSat，保加利亚）、FramSat-1（NTNU，挪威）和SpaceTeamSat1（TU Wien Space Team，奥地利），另有Dcubed的“Let It Go”实验（德国），它没有分离，留在了末级上。ESA称这是欧洲大陆首次入轨发射。第1次飞行于2025年3月在升空30秒后失利；本次发射在2026年早些时候曾多次推迟（流体系统故障、泄漏、天气，以及禁航区内的一艘船）。",
+  "events": [
+    {
+      "met": 0,
+      "label": "升空",
+      "note": "Spectrum于2026年9月5日20:12 UTC（当地时间22:12）从安岛航天港升空，这是它的首次夜间发射。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0833,
+      "label": "卫星释放",
+      "note": "升空约两小时后，五颗CubeSats在约500 km处释放（Isar，经Space.com转述）；“Let It Go”实验留在末级上。",
+      "type": "nominal"
+    }
+  ]
+}

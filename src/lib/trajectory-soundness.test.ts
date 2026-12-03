@@ -86,9 +86,9 @@ const ALL_MISSIONS = loadAllMissions();
 // global expansion added 9 missions whose targets — comets, asteroids,
 // Sun polar orbits — have no porkchop arc on /fly; their trajectories
 // are surfaced only on the /explore PATHS layer. Skip them here, and the
-// L2 flights (W14), which fly their own Earth-centred transfer view.
+// L2 and L1 flights (W14, LISA Pathfinder), which fly their own Earth-centred transfer view.
 const MISSIONS = ALL_MISSIONS.filter(
-  (m) => !['comet', 'asteroid', 'sun', 'l2'].includes(m.destDir),
+  (m) => !['comet', 'asteroid', 'sun', 'l2', 'l1'].includes(m.destDir),
 );
 
 /** Mirrors /fly's `applyMissionAsLoaded` flight-arc construction. */

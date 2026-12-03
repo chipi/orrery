@@ -57,12 +57,18 @@ export interface EarthOrbitCoast {
 }
 
 export interface L2Transfer {
-  /** Earth to the L2 point, km: about 1.5 million. */
+  /** The Sun–Earth point flown to: L2 (default), beyond the Earth, or L1, towards the Sun. */
+  point?: 'L1' | 'L2';
+  /** Earth to the point, km: about 1.5 million. */
   distanceKm: number;
   /** Liftoff, ISO UTC: places the Moon where it was on each day of the cruise. */
   launchUtc: string;
-  /** Mid-course correction burns, days after launch. */
+  /** Mid-course correction burns, days after launch; with `departDays`, the burns up to it raise
+   *  the apogee. */
   burnsDays: number[];
+  /** The craft raised its own apogee from a low orbit and left the Earth on this day (LISA
+   *  Pathfinder): the path starts then. */
+  departDays?: number;
   /** Only the burns' dates are published, not their times: the HUD shows whole days, "~". */
   burnsApprox?: boolean;
   /** The halo-orbit insertion has not happened yet: the view says "planned". */
@@ -647,6 +653,19 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     revolutions: 901,
     coastDurationS: 37497600, // 434 days
   },
+  sputnik1: {
+    // 215 x 939 km, 65.1 deg, 96.2 min (the record's orbit-insert event). The coast runs to the
+    // transmitters going silent on 1957-10-26, day 21, after about 315 orbits (the record); the
+    // decay to re-entry on 1958-01-04 lowered the orbit, so a fixed ellipse is not drawn past it.
+    missionId: 'sputnik1',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 939,
+    perigeeKm: 215,
+    inclinationDeg: 65.1,
+    revolutions: 315,
+    coastDurationS: 1814400, // 21 days
+  },
   spherex: {
     // About 650 km, polar and Sun-synchronous, about 98 min (JPL press kit). The inclination is
     // derived from the Sun-synchronous condition at 650 km (97.99 deg, period 97.7 min); the coast
@@ -663,7 +682,7 @@ const COASTS: Record<string, EarthOrbitCoast> = {
   },
   // The three Vega satellites (2026-12-03) are drawn like SPHEREx, from the altitude each record
   // cites. Their inclinations and revolution counts are derived (Sun-synchronous condition, J2, at
-  // that altitude), not published; Aeolus keeps Wikipedia's 97.0 deg, which its record cites.
+  // that altitude), not published; Aeolus uses the 96.7 deg of the Arianespace VV12 launch kit (Wikipedia: 97.0).
   aeolus: {
     // Vega VV12, 2018-08-22 21:20 UTC, about 320 km (ESA). The coast runs to the assisted reentry
     // on 2023-07-28 at about 18:40 UTC (ESA reentry map); the revolutions use the 320 km period
@@ -673,7 +692,7 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     satellite: true,
     apogeeKm: 320,
     perigeeKm: 320,
-    inclinationDeg: 97.0,
+    inclinationDeg: 96.7,
     revolutions: 28520,
     coastDurationS: 155596900, // 1800.89 days
   },
@@ -700,6 +719,20 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     inclinationDeg: 98.05,
     revolutions: 802,
     coastDurationS: 4718700, // 54.61 days
+  },
+  'spectrum-flight-2': {
+    // Spectrum flight 2, 2026-09-05 22:12 CEST from Andøya: SECO-1 onto 180 x 500 km, then a
+    // circularisation burn at about 500 km (Isar mission updates; Space.com); the six payloads
+    // were deployed about two hours after liftoff, where the coast ends. 97.4 deg is the
+    // Sun-synchronous inclination at 500 km.
+    missionId: 'spectrum-flight-2',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 500,
+    perigeeKm: 500,
+    inclinationDeg: 97.4,
+    revolutions: 1,
+    coastDurationS: 7200,
   },
   hitomi: {
     // H-IIA F30 from Tanegashima on 2016-02-17 at 17:45 JST (08:45 UTC), released about 14 min 15 s
@@ -852,6 +885,36 @@ const COASTS: Record<string, EarthOrbitCoast> = {
       burnsDays: [9, 24],
       burnsApprox: true,
       orbitKm: { y: 920000, z: 625000 },
+    },
+  },
+  'lisa-pathfinder': {
+    // LISA Pathfinder (2026-12-03): Vega VV06 from Kourou on 3 December 2015 at 04:04 UTC into
+    // 200 x 1,540 km at about 6.5 deg (ESA). Its own propulsion module then raised the apogee
+    // six times (ESA Rocket Science blog): ARM1 on the morning of 7 December (no time published,
+    // drawn at 05:00), ARM2 7 December 17:21, ARM3 8 December 07:31, ARM4 planned 8 December 21:02,
+    // ARM5 planned 9 December 23:55, and ARM6, the burn that left the Earth, 12 December 05:18 UTC
+    // (06:18 CET). Corrections: 13 December (+7 m/s, no time) and 20 January 2016 (one of two
+    // planned; no time). At L1 on 22 January 2016, the propulsion module separated at 11:30 GMT
+    // (ESA Operations), which ends the coast. ESA's fact sheet calls the operational orbit a
+    // Lissajous orbit (the operations page says halo) of about 500,000 x 800,000 km; which
+    // semi-axis lies in the ecliptic is not stated, so the larger is drawn there, a reading.
+    missionId: 'lisa-pathfinder',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 1500000,
+    perigeeKm: 1500000,
+    inclinationDeg: 6.5,
+    revolutions: 0,
+    coastDurationS: 4346760, // 50 d 7 h 26 min, to 22 January 2016 11:30 UTC
+    l2: {
+      point: 'L1',
+      distanceKm: 1500000,
+      launchUtc: '2015-12-03T04:04:00Z',
+      burnsDays: [4.04, 4.55, 5.14, 5.71, 6.83, 9.05, 10, 48],
+      burnsApprox: true,
+      departDays: 9.05,
+      orbit: 'lissajous',
+      orbitKm: { y: 400000, z: 250000 },
     },
   },
 };

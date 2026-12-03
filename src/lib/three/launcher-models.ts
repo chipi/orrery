@@ -4204,6 +4204,152 @@ function buildSpectrum(vehLen: number): LauncherModel {
 }
 
 /**
+ * Vega and Vega C — Avio's four-stage solid stack with the liquid AVUM on top, under a
+ * two-shell fairing. Vega: 30 m, 3 m, P80 (3 m, ~11.7 m), Zefiro 23 (1.9 m, ~7.5 m), Zefiro 9
+ * (1.9 m, ~3.85 m), AVUM (1.9 m, ~1.7 m) and a 2.6 m x 7.9 m fairing (ESA Vega page, Wikipedia
+ * Vega / P80 / Zefiro, Arianespace VV04 launch kit). Vega C: 35 m, P120C (3.4 m, ~13.5 m), Zefiro
+ * 40 (2.3 m, ~7.6 m), the same Zefiro 9, AVUM+ and a 3.3 m fairing over 9 m tall (ESA Vega-C
+ * page, Wikipedia Vega C / P120 / Zefiro, Vega C User's Manual Issue 0 Rev 0). The stage lengths
+ * are the "~" figures; their positions are estimated from the published height and photographs,
+ * the Zefiro 9 base nested ~0.9 m into the interstage below it. The Vega C fairing height
+ * (9.9 m) is from memory, not checked. Livery (white solids, dark interstages) from photographs.
+ */
+function buildVegaFamily(vehLen: number, id: 'vega' | 'vega-c'): LauncherModel {
+  const c = id === 'vega-c';
+  const spec = getLauncherEngines(id)!;
+  const H = c ? 35 : 30;
+  const m = (x: number): number => vehLen * (x / H);
+  const r1 = m(c ? 1.7 : 1.5); // P80 / P120C
+  const r2 = m(c ? 1.15 : 0.95); // Zefiro 23 / Zefiro 40
+  const r3 = m(0.95); // Zefiro 9 and the AVUM
+  const fR = m(c ? 1.65 : 1.3);
+  const l1 = c ? 13.5 : 11.7;
+  const l2 = c ? 7.6 : 7.5;
+  const nest = c ? 0 : 0.9;
+  const z2 = l1; // Zefiro 23 / 40 base
+  const z3 = z2 + l2 - nest; // Zefiro 9 base
+  const av = z3 + 3.85; // AVUM base
+  const fairH = c ? 9.9 : 7.9;
+  const solid = new THREE.MeshStandardMaterial({
+    map: livery({
+      base: '#d9dbdc',
+      wordmark: { text: c ? 'V E G A  C' : 'V E G A', color: '#14161b', size: 0.05, y: 0.55 },
+      flag: 'esa',
+    }),
+    roughness: 0.5,
+    metalness: 0.14,
+    roughnessMap: stringerRoughness(50),
+  });
+  const grey = heroWhite(0xd2d4d6);
+  const white = heroWhite(0xeceef0);
+  const dark = heroDark(0x1d2024);
+  const frame = heroMetal(0xb9bec6, 0.3);
+  const eng = heroMetal(0x3c4048, 0.5);
+  const root = new THREE.Group();
+
+  // P80 / P120C: one nozzle, dark forward skirt.
+  const booster = new THREE.Group();
+  const s1 = new THREE.Mesh(new THREE.CylinderGeometry(r1, r1, m(l1), 48), solid);
+  s1.position.y = m(l1 / 2);
+  const skirt = new THREE.Mesh(
+    new THREE.CylinderGeometry(r1 * 1.005, r1 * 1.005, m(0.7), 48),
+    dark,
+  );
+  skirt.position.y = m(l1 - 0.35);
+  booster.add(s1, skirt, ringFrames(r1, m(2), m(l1 - 1.2), 4, frame));
+  booster.add(
+    engineCluster(
+      spec.stages[0].arrangement,
+      spec.stages[0].mainNozzles,
+      r1,
+      m(2.2),
+      m(0.6),
+      frame,
+      eng,
+    ),
+  );
+  root.add(booster);
+
+  // Zefiro 23 / 40: drops at the second staging.
+  const midStage = new THREE.Group();
+  const s2 = new THREE.Mesh(new THREE.CylinderGeometry(r2, r2, m(l2), 48), grey);
+  s2.position.y = m(z2 + l2 / 2);
+  const s2band = new THREE.Mesh(new THREE.CylinderGeometry(r2 * 1.01, r2 * 1.01, m(0.5), 48), dark);
+  s2band.position.y = m(z2 + 0.25);
+  midStage.add(
+    s2,
+    s2band,
+    engineCluster(
+      spec.stages[1].arrangement,
+      spec.stages[1].mainNozzles,
+      r2,
+      m(1.2),
+      m(z2),
+      frame,
+      eng,
+    ),
+  );
+  root.add(midStage);
+
+  // Zefiro 9: drops at the third staging, under the AVUM.
+  const lastCoreStage = new THREE.Group();
+  const s3 = new THREE.Mesh(new THREE.CylinderGeometry(r3, r3, m(3.85), 48), grey);
+  s3.position.y = m(z3 + 3.85 / 2);
+  const s3band = new THREE.Mesh(new THREE.CylinderGeometry(r3 * 1.01, r3 * 1.01, m(0.4), 48), dark);
+  s3band.position.y = m(z3 + 0.2);
+  lastCoreStage.add(
+    s3,
+    s3band,
+    engineCluster(
+      spec.stages[2].arrangement,
+      spec.stages[2].mainNozzles,
+      r3,
+      m(0.8),
+      m(z3),
+      frame,
+      eng,
+    ),
+  );
+  root.add(lastCoreStage);
+
+  // AVUM / AVUM+: short liquid stage with the RD-843, inside the fairing.
+  const upperStage = new THREE.Group();
+  const avum = new THREE.Mesh(new THREE.CylinderGeometry(r3, r3, m(1.7), 48), white);
+  avum.position.y = m(av + 0.85);
+  upperStage.add(
+    avum,
+    engineCluster(
+      spec.stages[3].arrangement,
+      spec.stages[3].mainNozzles,
+      r3,
+      m(0.5),
+      m(av),
+      frame,
+      eng,
+    ),
+  );
+  root.add(upperStage);
+
+  const fairingBaseY = m(H - fairH);
+  const fair = ogiveFairing(root, white, fairingBaseY, m(fairH), fR, 0.5);
+  return {
+    root,
+    booster,
+    boosterPlumeAnchor: s1,
+    upperStage,
+    upperPlumeAnchor: s2,
+    finalPlumeAnchor: s3,
+    injectionPlumeAnchor: avum,
+    midStage,
+    lastCoreStage,
+    ...fair,
+    upperStageBaseY: avum.position.y,
+    fairingBaseY,
+    payloadMountY: m(av + 1.9),
+  };
+}
+
+/**
  * Ariane 6 — the 5.4 m Vulcain 2.1 core (LLPM), the Vinci upper stage (ULPM) and the 20 m
  * fairing, with two (A62) or four (A64) 3.4 m × 13.5 m P120C boosters. 63 m, 5.4 m, P120C and
  * fairing sizes from Wikipedia; the core / upper-stage split is estimated, not published.
@@ -4803,6 +4949,8 @@ const BUILDERS: Record<
   'proton-m-briz-m': buildProtonMBriz,
   antares: buildAntares,
   spectrum: buildSpectrum,
+  vega: (v) => buildVegaFamily(v, 'vega'),
+  'vega-c': (v) => buildVegaFamily(v, 'vega-c'),
   'ariane-6': buildAriane6,
   vulcan: buildVulcan,
   'long-march-7': buildLongMarch7,

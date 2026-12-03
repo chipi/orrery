@@ -22833,9 +22833,9 @@
   "/images/missions/spectrum-flight-1/01": [
     320,
     640,
-    1280,
-    2048,
-    2552
+    747,
+    1195,
+    1400
   ],
   "/images/missions/thumbnails/lisa-pathfinder": [
     736
@@ -22872,5 +22872,156 @@
   ],
   "/images/missions/thumbnails/card/spectrum-flight-1": [
     420
+  ],
+  "/images/missions/thumbnails/spectrum-flight-2": [
+    736
+  ],
+  "/images/missions/thumbnails/card/spectrum-flight-2": [
+    420
+  ],
+  "/images/missions/spectrum-flight-1/02": [
+    320,
+    1280,
+    2048,
+    2552
+  ],
+  "/images/fleet-galleries/andoya/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2552
+  ],
+  "/images/fleet-galleries/andoya/02": [
+    320,
+    640
+  ],
+  "/images/fleet-galleries/andoya/03": [
+    320,
+    1280,
+    1600
+  ],
+  "/images/fleet-galleries/andoya/04": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/spectrum-flight-2/01": [
+    320,
+    640,
+    747,
+    1195,
+    1400
+  ],
+  "/images/missions/spectrum-flight-2/02": [
+    320,
+    1280,
+    2048,
+    2552
+  ],
+  "/images/anatomy/aeolus": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/biomass": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/ixv": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/lisa-pathfinder": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/sentinel-1c": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/aeolus/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/aeolus/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/biomass/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/biomass/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/ixv/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/ixv/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/lisa-pathfinder/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/lisa-pathfinder/02": [
+    320,
+    904,
+    1413
+  ],
+  "/images/fleet-galleries/sentinel-1c/01": [
+    320,
+    640,
+    853,
+    1365,
+    2048
+  ],
+  "/images/fleet-galleries/sentinel-1c/02": [
+    320,
+    853,
+    1366,
+    2048
+  ],
+  "/images/anatomy-exploded/blue-ghost": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/im-2-athena": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/ixv": [
+    1280,
+    2048,
+    3072
   ]
 }

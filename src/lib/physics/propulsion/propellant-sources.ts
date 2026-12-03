@@ -131,6 +131,18 @@ export const ENGINE_PROPELLANT_SOURCE: Record<string, EnginePropellantSource> = 
   'RL10A-3-3A': { propellant: 'LOX / LH2', source: 'https://en.wikipedia.org/wiki/RL10' },
   'RL10B-2': { propellant: 'LOX / LH2', source: 'https://en.wikipedia.org/wiki/RL10' },
   'RL10C-1': { propellant: 'LOX / LH2', source: 'engine-registry.ts:180' },
+  'P120C (solid)': {
+    propellant: 'HTPB solid',
+    source: 'https://en.wikipedia.org/wiki/P120C',
+  },
+  'P80 (solid)': {
+    propellant: 'HTPB solid',
+    source: 'https://en.wikipedia.org/wiki/P80_(rocket_stage)',
+  },
+  'RD-843': {
+    propellant: 'N2O4 / UDMH',
+    source: 'https://en.wikipedia.org/wiki/Vega_(rocket)',
+  },
   'Rocketdyne A-7': { propellant: 'LOX / ethyl alcohol', source: 'engine-registry.ts:203' },
   'RS-25': { propellant: 'LOX / LH2', source: 'engine-registry.ts:157' },
   'RS-27A': { propellant: 'LOX / RP-1', source: 'https://en.wikipedia.org/wiki/RS-27' },
@@ -201,4 +213,16 @@ export const ENGINE_PROPELLANT_SOURCE: Record<string, EnginePropellantSource> = 
   'YF-75': { propellant: 'LOX / LH2', source: 'https://en.wikipedia.org/wiki/YF-75' },
   'YF-75D': { propellant: 'LOX / LH2', source: 'https://en.wikipedia.org/wiki/Long_March_5' },
   'YF-77': { propellant: 'LOX / LH2', source: 'engine-registry.ts:442' },
+  'Zefiro 23 (solid)': {
+    propellant: 'HTPB solid',
+    source: 'https://en.wikipedia.org/wiki/Zefiro_(rocket_stage)',
+  },
+  'Zefiro 40 (solid)': {
+    propellant: 'HTPB solid',
+    source: 'https://en.wikipedia.org/wiki/Zefiro_(rocket_stage)',
+  },
+  'Zefiro 9 (solid)': {
+    propellant: 'HTPB solid',
+    source: 'https://en.wikipedia.org/wiki/Zefiro_(rocket_stage)',
+  },
 };

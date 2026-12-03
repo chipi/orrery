@@ -13,6 +13,20 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 // Camera per picture, in metres of the model at its real length: `upper` looks up at the second
 // stage and fairing (landscape, the card hero), `full` shows the whole vehicle (portrait).
 const FRAMES = {
+  vega: {
+    length: 30,
+    shots: {
+      full: { w: 1000, h: 2200, fov: 30, pos: [20, 6, 72], at: [0, 14, 0] },
+      upper: { w: 1800, h: 1200, fov: 28, pos: [9, 18, 24], at: [0, 20, 0] },
+    },
+  },
+  'vega-c': {
+    length: 35,
+    shots: {
+      full: { w: 1000, h: 2200, fov: 30, pos: [23, 7, 84], at: [0, 16, 0] },
+      upper: { w: 1800, h: 1200, fov: 28, pos: [10, 21, 28], at: [0, 23, 0] },
+    },
+  },
   spectrum: {
     length: 28,
     shots: {

@@ -60,6 +60,14 @@ const CHINESE_FIXED_M: Record<string, number> = {
  *  (RussianSpaceWeb, "Proton launch complex", the service tower). At liftoff the rocket stands
  *  alone; its umbilicals part at the base in the first second, so no arms are drawn. */
 const PROTON_TOWER_M = 60;
+// ZLV, Kourou (ESA, Vega launch complex): a fixed 32 m umbilical mast beside the launch table; the
+// 50 m mobile gantry rolls back along its 80 m rails before launch.
+const VEGA_MAST_M = 32;
+const VEGA_GANTRY_M = 50;
+const VEGA_GANTRY_PARK_M = 80;
+// The R-7 hangs from four arms that close into a ring at its waist (ESA, Soyuz launch pad primary
+// support arms), where the 19.6 m strap-ons end: the same height on Vostok-K as on Soyuz-2.
+const R7_WAIST_M = 19.6;
 const PROTON_TOWER_ROLLBACK_M = 340;
 
 /** Main-tower height above the vehicle's base, metres, for a pad and a vehicle of vehM metres.
@@ -95,12 +103,16 @@ export function padTowerHeightM(spec: PadSpec, vehM: number): number {
       return 0.95 * vehM;
     case 'kourou-a6':
       return 0.95 * vehM;
+    case 'kourou-vega':
+      return VEGA_MAST_M;
     case 'chinese-fst':
       return CHINESE_FIXED_M[spec.siteId] ?? (CHINESE_REL[spec.siteId] ?? 1.5) * vehM;
     case 'tanegashima':
       return 65.5;
     case 'sriharikota':
       return 0.9 * vehM;
+    case 'generic':
+      return 1.1 * vehM;
   }
 }
 
@@ -246,6 +258,8 @@ interface Kit {
   /** Set by ground(): the trench's half-length and the deck opening's half-width (m). */
   trenchHalfM: number;
   holeHalfM: number;
+  /** Set by ground(): the trench opens at +z only. */
+  oneSided: boolean;
   /** PadBuild.deckM; set before ground(). */
   deckM: number;
   deckHalfM: number;
@@ -262,7 +276,14 @@ function addStatic(kit: Kit, fn: (a: Acc) => void, name?: string): THREE.Group {
 /** Pad slab and the flame trench / pit: a flat dark slot along z on the slab's top. It was a box
  *  standing proud of the slab, lit by the sun and the plume: from above (the straight-down launch
  *  opening, W8 shot 13) it read as two solid bars across the pad. */
-function ground(kit: Kit, slabW: number, slabD: number, trenchW: number, trenchL: number): void {
+function ground(
+  kit: Kit,
+  slabW: number,
+  slabD: number,
+  trenchW: number,
+  trenchL: number,
+  trench: 'open' | 'covered' | 'pit' = 'open',
+): void {
   const s = kit.slab;
   // The trench is cut in the hardstand, so the slab runs its whole length and a little either
   // side of it. Shorter, the slot ran on over the ground photo and read as a green strip (W8-S10).
@@ -274,8 +295,48 @@ function ground(kit: Kit, slabW: number, slabD: number, trenchW: number, trenchL
   const y0 = -kit.deckM;
   addStatic(kit, (a) => {
     a.box(0, y0 + s / 2, 0, slabW, s, slabD, kit.mats.concrete);
-    a.box(0, y0 + s * 1.01, 0, trenchW, s * 0.02, trenchL, kit.mats.slot);
+    if (trench === 'pit') {
+      // Baikonur's stands hang over a pit that opens under the rocket and runs out to one side,
+      // where the deflected exhaust leaves; drawn open both ways it read as a black strip across
+      // the pad.
+      kit.oneSided = true;
+      const z1 = slabD / 2;
+      const z0 = -0.5 * trenchW;
+      a.box(0, y0 + s * 1.01, (z0 + z1) / 2, trenchW, s * 0.02, z1 - z0, kit.mats.slot);
+      return;
+    }
+    if (trench === 'open') {
+      a.box(0, y0 + s * 1.01, 0, trenchW, s * 0.02, trenchL, kit.mats.slot);
+      return;
+    }
+    // A rocket standing on the hardstand fires down through the launch mount into a trench
+    // roofed by the pad; the trench shows only where it opens at either end. Drawn open along
+    // its whole length it read as a black strip four rocket widths wide across the pad.
+    const top = y0 + s;
+    const hole = Math.min(trenchW / 2, Math.max(1.5, 1.3 * smokeClusterM(kit.vehM)));
+    const rim = 0.35 * hole;
+    const rimH = Math.max(0.4, 0.6 * s);
+    a.box(0, top + 0.01, 0, 2 * hole, 0.02, 2 * hole, kit.mats.slot);
+    for (const sx of [-1, 1]) {
+      a.box(sx * (hole + rim / 2), top + rimH / 2, 0, rim, rimH, 2 * (hole + rim), kit.mats.dark);
+      a.box(0, top + rimH / 2, sx * (hole + rim / 2), 2 * hole, rimH, rim, kit.mats.dark);
+    }
+    // Each exit is a notch open to the hardstand's edge; short of it, it read as a black tile.
+    const z0 = trenchL / 2 - Math.min(0.12 * trenchL, 8);
+    const mouth = slabD / 2 - z0;
+    for (const sz of [-1, 1])
+      a.box(0, top + 0.01, sz * (z0 + mouth / 2), 0.7 * trenchW, 0.02, mouth, kit.mats.slot);
   });
+}
+
+/** The top of a service tower: an open truss under a small hoist and its jib. A solid cap the
+ *  tower's width read from above as a big red slab on the pad (W8 shot 13 fixed it for the Apollo
+ *  LUT only). */
+function towerCrown(a: Acc, x: number, top: number, wide: number, mat: THREE.Material): void {
+  const k = wide / 12;
+  a.box(x, top + 1.2 * k, 0, 1.2 * k, 2.4 * k, 1.2 * k, mat);
+  a.box(x, top + 2.6 * k, 0, 1.0 * k, 0.8 * k, 2 * wide, mat);
+  a.box(x, top + 2.0 * k, -0.8 * wide, 0.6 * k, 1.2 * k, 0.6 * k, mat);
 }
 
 /** A group hinged at (x, y, z) whose pose `pose(t, group)` is driven by the mission time. */
@@ -394,9 +455,9 @@ function apolloLut(kit: Kit, rel: { towerM: number; masts: boolean }): void {
             a.leg(foot, top, 0.7, towerMat);
           }
       const top = rel.towerM;
-      a.box(22, top + 1.2, 0, 1.2, 2.4, 1.2, mats.paint);
-      a.box(22, top + 2.6, 0, 1.0, 0.8, 24, mats.paint);
-      a.box(22, top + 2.0, -10, 0.6, 1.2, 0.6, mats.paint);
+      a.box(22, top + 1.2, 0, 1.2, 2.4, 1.2, towerMat);
+      a.box(22, top + 2.6, 0, 1.0, 0.8, 24, towerMat);
+      a.box(22, top + 2.0, -10, 0.6, 1.2, 0.6, towerMat);
     },
     'pad-tower',
   );
@@ -433,14 +494,14 @@ function shuttle(kit: Kit): void {
     (a) => {
       a.lattice(22, 0, 12, 12, 350 * FT - 31.4, mats.steel);
       a.cyl(22, 0, 350 * FT - 31.4, 350 * FT, 0.5, mats.steel); // lightning mast
-      a.box(22, 247 * FT - 1, 0, 14, 2, 14, mats.paint); // top deck
+      towerCrown(a, 22, 247 * FT, 12, mats.steel);
     },
     'pad-tower',
   );
   // the Rotating Service Structure, swung back off the stack
   addStatic(kit, (a) => {
     a.lattice(24, 22, 15, 31, 189 * FT, mats.steel);
-    a.box(24, 189 * FT, 22, 17, 2, 33, mats.paint);
+    a.box(24, 189 * FT, 22, 17, 2, 33, mats.steel);
   });
   // the water tower, set back: 290 ft
   addStatic(kit, (a) => {
@@ -452,9 +513,9 @@ function shuttle(kit: Kit): void {
 function soviet(kit: Kit, variant: 'soyuz' | 'proton'): void {
   const { mats, vehM } = kit;
   if (variant === 'soyuz') {
-    ground(kit, 70, 70, 12, 70);
+    ground(kit, 70, 70, 12, 70, 'pit');
     // the four support arms hold the core at its waist, and fall outward at T+0
-    const holdY = 0.36 * vehM;
+    const holdY = R7_WAIST_M;
     const r0 = 6;
     const rHold = 2.7;
     const L = Math.hypot(holdY, r0 - rHold);
@@ -473,7 +534,7 @@ function soviet(kit: Kit, variant: 'soyuz' | 'proton'): void {
         0,
         dir.z * r0,
         (a) => {
-          a.lattice(0, 0, 1.6, 1.6, L, mats.steel);
+          a.lattice(0, 0, 2.6, 2.6, L, mats.steel);
         },
         (t, g) => {
           const fall = smooth01(t / 3.2);
@@ -485,8 +546,8 @@ function soviet(kit: Kit, variant: 'soyuz' | 'proton'): void {
     addStatic(kit, (a) => {
       a.lattice(34, 8, 7, 7, 0.62 * vehM, mats.steel);
       a.lattice(-34, 8, 7, 7, 0.62 * vehM, mats.steel);
-      a.box(34, 0.62 * vehM + 1, 8, 9, 2, 9, mats.paint);
-      a.box(-34, 0.62 * vehM + 1, 8, 9, 2, 9, mats.paint);
+      a.box(34, 0.62 * vehM + 1, 8, 9, 2, 9, mats.steel);
+      a.box(-34, 0.62 * vehM + 1, 8, 9, 2, 9, mats.steel);
     });
     addStatic(
       kit,
@@ -502,14 +563,14 @@ function soviet(kit: Kit, variant: 'soyuz' | 'proton'): void {
       'pad-tower',
     );
   } else {
-    ground(kit, 60, 60, 14, 80);
+    ground(kit, 60, 60, 14, 80, 'pit');
     const h = PROTON_TOWER_M - 2.5;
     const x = PROTON_TOWER_ROLLBACK_M;
     addStatic(
       kit,
       (a) => {
         a.lattice(x, 0, 14, 14, h, mats.steel);
-        a.box(x, h + 1.25, 0, 16, 2.5, 16, mats.paint);
+        a.box(x, h + 1.25, 0, 16, 2.5, 16, mats.steel);
       },
       'pad-tower',
     );
@@ -542,12 +603,12 @@ function strongback(kit: Kit, h: number, side: number): THREE.Group {
 function spacex(kit: Kit, variant: 'f9-39a' | 'f9-cat' | 'f9-te' | 'starbase'): void {
   const { mats, vehM } = kit;
   if (variant === 'starbase') {
-    ground(kit, 40, 40, 16, 60);
+    ground(kit, 40, 40, 16, 60, 'covered');
     addStatic(
       kit,
       (a) => {
         a.lattice(24, 0, 10, 10, 146, mats.steel);
-        a.box(24, 146 + 1, 0, 12, 2, 12, mats.paint);
+        towerCrown(a, 24, 146, 10, mats.paint);
       },
       'pad-tower',
     );
@@ -564,13 +625,13 @@ function spacex(kit: Kit, variant: 'f9-39a' | 'f9-cat' | 'f9-te' | 'starbase'): 
       );
     return;
   }
-  ground(kit, 36, 36, 10, 60);
+  ground(kit, 36, 36, 10, 60, 'covered');
   if (variant === 'f9-39a') {
     addStatic(
       kit,
       (a) => {
         a.lattice(26, 0, 12, 12, 350 * FT, mats.steel);
-        a.box(26, 350 * FT, 0, 14, 2, 14, mats.paint);
+        towerCrown(a, 26, 350 * FT, 12, mats.paint);
       },
       'pad-tower',
     );
@@ -584,7 +645,7 @@ function spacex(kit: Kit, variant: 'f9-39a' | 'f9-cat' | 'f9-te' | 'starbase'): 
       kit,
       (a) => {
         a.lattice(22, 0, 9, 9, 300 * FT, mats.steel);
-        a.box(22, 300 * FT, 0, 11, 2, 11, mats.paint);
+        towerCrown(a, 22, 300 * FT, 9, mats.paint);
       },
       'pad-tower',
     );
@@ -600,14 +661,14 @@ function spacex(kit: Kit, variant: 'f9-39a' | 'f9-cat' | 'f9-te' | 'starbase'): 
 
 function ula(kit: Kit): void {
   const { mats, vehM } = kit;
-  ground(kit, 40, 40, 10, 50);
+  ground(kit, 40, 40, 10, 50, 'covered');
   addStatic(kit, (a) => a.box(0, 0.5, 0, 18, 1, 18, mats.dark)); // the mobile launch platform
   const h = 1.15 * vehM;
   addStatic(
     kit,
     (a) => {
       a.lattice(11, 0, 6, 6, h, mats.steel);
-      a.box(11, h, 0, 8, 1.6, 8, mats.paint);
+      towerCrown(a, 11, h, 6, mats.steel);
     },
     'pad-tower',
   );
@@ -634,15 +695,15 @@ function serviceTower(kit: Kit, spec: PadSpec): void {
   const { mats, vehM } = kit;
   const h = padTowerHeightM(spec, vehM);
   const v = spec.variant;
-  ground(kit, 44, 44, 11, 60);
-  const wide = v === 'chinese-fst' ? 10 : v === 'cape-classic' ? 8 : 6;
-  const x = v === 'chinese-fst' ? 18 : 12;
+  ground(kit, 44, 44, 11, 60, 'covered');
+  const wide = v === 'chinese-fst' ? 10 : v === 'cape-classic' ? 8 : v === 'kourou-vega' ? 4 : 6;
+  const x = v === 'chinese-fst' ? 18 : v === 'kourou-vega' ? 8 : 12;
   addStatic(
     kit,
     (a) => {
       a.lattice(x, 0, wide, wide, h, mats.steel);
       if (v === 'chinese-fst') a.cyl(x, 0, h, h + 8, 0.45, mats.steel);
-      a.box(x, h, 0, wide + 2, 1.5, wide + 2, mats.paint);
+      towerCrown(a, x, h, wide, mats.steel);
     },
     'pad-tower',
   );
@@ -673,8 +734,14 @@ function serviceTower(kit: Kit, spec: PadSpec): void {
   } else if (v === 'kourou-a6') {
     addStatic(kit, (a) => {
       a.lattice(-170, 0, 24, 24, 1.45 * vehM, mats.steel);
-      a.box(-170, 1.45 * vehM, 0, 26, 3, 26, mats.paint);
+      a.box(-170, 1.45 * vehM, 0, 26, 3, 26, mats.steel);
       for (const mz of [-50, 50]) a.mast(-45, mz, 1.6 * vehM, mats.steel);
+    });
+  } else if (v === 'kourou-vega') {
+    addStatic(kit, (a) => {
+      // drawn as an open frame, not a closed box: a liftoff camera can stand where it parks
+      a.lattice(-VEGA_GANTRY_PARK_M, 0, 22, 26, VEGA_GANTRY_M, mats.steel);
+      towerCrown(a, -VEGA_GANTRY_PARK_M, VEGA_GANTRY_M, 22, mats.steel);
     });
   } else if (v === 'tanegashima') {
     addStatic(kit, (a) => {
@@ -683,7 +750,7 @@ function serviceTower(kit: Kit, spec: PadSpec): void {
   } else if (v === 'sriharikota') {
     addStatic(kit, (a) => {
       a.lattice(190, 0, 20, 20, 1.7 * vehM, mats.steel);
-      a.box(190, 1.7 * vehM, 0, 22, 3, 22, mats.paint);
+      a.box(190, 1.7 * vehM, 0, 22, 3, 22, mats.steel);
       a.mast(-50, -50, 1.6 * vehM, mats.steel);
     });
   }
@@ -707,7 +774,7 @@ export function buildStarbaseTowerM(): THREE.Group {
   };
   const a = new Acc(mats);
   a.lattice(-24, 0, 10, 10, 146, mats.steel);
-  a.box(-24, 147, 0, 12, 2, 12, mats.paint);
+  towerCrown(a, -24, 146, 10, mats.paint);
   // Orbital launch mount: a ring table on six legs, about 20 m tall.
   for (let i = 0; i < 6; i++) {
     const ang = (i / 6) * Math.PI * 2;
@@ -765,6 +832,7 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
     moving: [],
     trenchHalfM: 0.5 * vehM,
     holeHalfM: 0.06 * vehM,
+    oneSided: false,
     deckM: 0,
     deckHalfM: 0,
   };
@@ -803,6 +871,7 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
     smokeSite: {
       trenchHalfM: kit.trenchHalfM,
       holeHalfM: kit.holeHalfM,
+      oneSided: kit.oneSided,
       clusterM: smokeClusterM(vehM),
     },
     deckM: kit.deckM,

@@ -2,6 +2,8 @@ export type Destination =
   | 'EARTH'
   // The Sun–Earth L2 point, ~1.5 million km beyond the Earth (Roman, W14): drawn Earth-centred.
   | 'L2'
+  // The Sun–Earth L1 point, ~1.5 million km towards the Sun (LISA Pathfinder): drawn Earth-centred.
+  | 'L1'
   | 'MARS'
   | 'MOON'
   | 'MERCURY'

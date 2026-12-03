@@ -1,0 +1,38 @@
+{
+  "id": "ixv",
+  "name": "IXV",
+  "category": "crewed-spacecraft",
+  "agency": "ESA",
+  "country": "Multi (Europe)",
+  "manufacturer": "Thales Alenia Space",
+  "first_flight": "2015-02-11",
+  "status": "RETIRED",
+  "era": "2011-now",
+  "epoch": "commercial-era",
+  "best_known_for": "ESA's first lifting-body re-entry flight: 100 minutes, entry at 7.5 km/s, recovered from the Pacific",
+  "credit": "IXV: launched 2015-02-11 at 13:40 UTC on Vega flight VV04 from Kourou; one flight, suborbital, recovered after splashdown. Sources: the mission record (static/data/missions/earth/ixv.json) and the ESA pages it cites (press release on the completed flight; 'IXV: 100 minutes of critical teamwork'); Wikipedia for the builder. Listed under crewed-spacecraft for its lifting-body re-entry profile although it never carried a crew, as the X-37B is. Source conflicts: the mass is 'about two tonnes' for ESA (used, as 2,000 kg, a rounded figure), 1,800 kg launch mass in Wikipedia's infobox and 1,845 kg in the Wikipedia list of Vega launches; the height at separation is 340 km in ESA's pages and 333 km in Wikipedia (ESA used); the highest point is 412 km in the ESA press release and about 420 km on the ESA 100-minute page (412 km used). Builder Thales Alenia Space from Wikipedia's infobox; no ESA page was opened for it. Width and height are not shown: the 3D model's 2.2 m by 1.5 m came from a task brief with no page cited. Status RETIRED: the single flight ended at splashdown; no second flight was found. Checked 2026-12-03.",
+  "specs": {
+    "length_m": 5,
+    "mass_kg": 2000
+  },
+  "links": [
+    {
+      "l": "Intermediate eXperimental Vehicle — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Intermediate_eXperimental_Vehicle",
+      "t": "intro"
+    },
+    {
+      "l": "ESA experimental spaceplane completes research flight — ESA",
+      "u": "https://www.esa.int/Enabling_Support/Space_Transportation/IXV/ESA_experimental_spaceplane_completes_research_flight",
+      "t": "core"
+    },
+    {
+      "l": "IXV: 100 minutes of critical teamwork — ESA",
+      "u": "https://www.esa.int/Enabling_Support/Operations/IXV_100_minutes_of_critical_teamwork",
+      "t": "deep"
+    }
+  ],
+  "linked_missions": [
+    "ixv"
+  ]
+}

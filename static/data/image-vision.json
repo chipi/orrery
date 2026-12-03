@@ -32940,6 +32940,19 @@
     },
     "/images/missions/spectrum-flight-1/01.jpg": {
       "score": 8,
+      "subject": "Orrery rendering of its Spectrum launcher model, the whole vehicle: the mission hero, since no free photograph of Spectrum exists (operator 2026-12-03).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T06:52:36.162Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spectrum-flight-1/02.jpg": {
+      "score": 8,
       "subject": "Andoya Space Center at Oksebasen, Norway, seen from a multirotor, 24 August 2016 (the site, not the rocket; no Spectrum picture with a usable licence exists on Commons).",
       "category": "other",
       "focal_point": {
@@ -32948,7 +32961,215 @@
       },
       "subject_match": true,
       "rejected_by": null,
-      "scored_at": "2026-12-03T00:00:11.958Z",
+      "scored_at": "2026-12-03T06:52:36.168Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spectrum-flight-2/01.jpg": {
+      "score": 8,
+      "subject": "Orrery rendering of its Spectrum launcher model, the whole vehicle: the hero of flight 2 as of flight 1, since no free photograph of Spectrum exists (operator 2026-12-03).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T07:39:13.544Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spectrum-flight-2/02.jpg": {
+      "score": 8,
+      "subject": "Andoya Space Center at Oksebasen, Norway, seen from a multirotor, 24 August 2016 (the site, not the rocket and not the orbital pad; no Spectrum picture with a usable licence exists on Commons).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.65,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T07:39:13.550Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/andoya/01.jpg": {
+      "score": 8,
+      "subject": "Andoya Space Center at Oksebasen, Norway, seen from a multirotor, 24 August 2016: the old rocket range, not the orbital pad at Nordmela.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.65,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T07:39:13.574Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/andoya/02.jpg": {
+      "score": 8,
+      "subject": "Andoya Rocket Range in summer from the mountain above: the administration buildings, road and beach near Andenes (not the orbital pad). Public domain; 640 px wide.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T07:39:13.598Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/andoya/03.jpg": {
+      "score": 8,
+      "subject": "Andoya rocket range buildings and radome from a steep gully above, summer 2010 (not the orbital pad). Flickr upload, CC BY-SA 2.0.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T07:39:13.602Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/andoya/04.jpg": {
+      "score": 8,
+      "subject": "ALOMAR (Arctic Lidar Observatory for Middle Atmosphere Research) outside Andenes in winter, 7 March 2008: a research building and two radomes on the old range (not the orbital pad).",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T07:39:13.609Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/lisa-pathfinder/01.jpg": {
+      "score": 8,
+      "subject": "A model of ESA's LISA Pathfinder spacecraft on show at a DLR stand, 21 May 2014.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:00.994Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/lisa-pathfinder/02.jpg": {
+      "score": 8,
+      "subject": "ESA exploded-view render of LISA Pathfinder, April 2015: solar array, science module, gold-foil body and propulsion module drawn apart on black.",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.035Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/ixv/01.jpg": {
+      "score": 8,
+      "subject": "The flown IXV lifting-body vehicle on display at the Paris Air Show, 20 June 2015, four months after its flight of 11 February 2015.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.059Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/ixv/02.jpg": {
+      "score": 8,
+      "subject": "The flown IXV seen end-on at the Paris Air Show, 20 June 2015.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.62,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.119Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/aeolus/01.jpg": {
+      "score": 8,
+      "subject": "ESA-made 1:10 scale model of the Aeolus satellite, photographed 7 October 2015 and cut out on white.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.184Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/aeolus/02.jpg": {
+      "score": 8,
+      "subject": "Scale model of ADM-Aeolus hung at the Paris Air Show, 20 June 2015.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.4,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.218Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/sentinel-1c/01.jpg": {
+      "score": 8,
+      "subject": "Sentinel-1D, the identical sibling of Sentinel-1C, hoisted over its Ariane 6 adaptor at Kourou in autumn 2025; no Sentinel-1C hardware photo with a usable licence exists on Commons.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.53,
+        "y": 0.42
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.280Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/sentinel-1c/02.jpg": {
+      "score": 8,
+      "subject": "A model of the Sentinel-1 satellite design (same family as Sentinel-1C) hung at a DLR stand, 23 July 2012.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.484Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/biomass/01.jpg": {
+      "score": 8,
+      "subject": "Biomass rolled out of its shipping container at Kourou, March 2025, after its sea voyage from France.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.58,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.496Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/biomass/02.jpg": {
+      "score": 8,
+      "subject": "ESA artist's view of Biomass in orbit, its large mesh reflector open, with the P-band radar swath cutting through a block of forest, February 2025.",
+      "category": "render",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.599Z",
       "scoring_cost_usd": 0
     }
   }

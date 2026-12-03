@@ -3252,6 +3252,18 @@
     "tagline": "Original Apollo CSM design — never flew crewed; killed Apollo 1 crew on the pad 1967-01-27. Redesign produced the Block II flown 1968-1975"
   },
   {
+    "id": "andoya",
+    "name": "Andøya Spaceport",
+    "category": "launch-site",
+    "agency": "Andøya Space",
+    "country": "Norway",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2025-03-30",
+    "tagline": "Isar Aerospace's Spectrum launch site in Norway, on an Arctic range that has fired sounding rockets since 1962"
+  },
+  {
     "id": "cape-canaveral-lc-36b",
     "name": "Cape Canaveral Launch Complex 36B (LC-36B)",
     "category": "launch-site",
@@ -3838,5 +3850,65 @@
     "status": "FLOWN",
     "first_flight": "2018-02-06",
     "tagline": "A red sports car with a spacesuited mannequin at the wheel, in orbit around the Sun since Falcon Heavy's first flight"
+  },
+  {
+    "id": "lisa-pathfinder",
+    "name": "LISA Pathfinder",
+    "category": "observatory",
+    "agency": "ESA",
+    "country": "Multi (Europe)",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "RETIRED",
+    "first_flight": "2015-12-03",
+    "tagline": "ESA's gravitational-wave technology demonstrator: two test masses in near-perfect free fall at L1, 2016 to 2017"
+  },
+  {
+    "id": "ixv",
+    "name": "IXV",
+    "category": "crewed-spacecraft",
+    "agency": "ESA",
+    "country": "Multi (Europe)",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "RETIRED",
+    "first_flight": "2015-02-11",
+    "tagline": "ESA's uncrewed lifting-body re-entry test: a 100-minute flight from Kourou in February 2015, recovered from the Pacific"
+  },
+  {
+    "id": "aeolus",
+    "name": "Aeolus",
+    "category": "observatory",
+    "agency": "ESA",
+    "country": "Multi (Europe)",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "RETIRED",
+    "first_flight": "2018-08-22",
+    "tagline": "ESA's wind-profiling lidar satellite, 2018 to 2023, ended by a first-of-its-kind assisted reentry"
+  },
+  {
+    "id": "sentinel-1c",
+    "name": "Sentinel-1C",
+    "category": "observatory",
+    "agency": "ESA",
+    "country": "Multi (Europe)",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2024-12-05",
+    "tagline": "Europe's C-band radar satellite for Copernicus, launched on Vega C's return to flight in December 2024"
+  },
+  {
+    "id": "biomass",
+    "name": "Biomass",
+    "category": "observatory",
+    "agency": "ESA",
+    "country": "Multi (Europe)",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2025-04-29",
+    "tagline": "ESA's forest-carbon satellite, with the first P-band radar in space and a 12 m reflector, launched April 2025"
   }
 ]

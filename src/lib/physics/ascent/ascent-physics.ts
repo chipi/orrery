@@ -229,7 +229,14 @@ export interface LaunchProfile {
   byMission?: Record<
     string,
     Partial<
-      Pick<LaunchProfile, 'payloadKg' | 'targetOrbitAltM' | 'suborbitalCutoff' | 'fairingJettisonS'>
+      Pick<
+        LaunchProfile,
+        | 'payloadKg'
+        | 'targetOrbitAltM'
+        | 'suborbitalCutoff'
+        | 'fairingJettisonS'
+        | 'launchAzimuthDeg'
+      >
     > & {
       /** Booster fields this flight flew differently (a landed side booster's cutoff and
        *  return reserve), merged over the vehicle's. */
@@ -302,8 +309,13 @@ export interface LaunchProfile {
   refAreaM2?: number;
   /** Drag coefficient (dimensionless). Default 0.3. */
   cd?: number;
-  /** Launch site — informational; not used by the S1 planar integration. */
+  /** Launch site: its latitude sets the Earth-rotation credit; the rest is informational. */
   launchSite?: { lat: number; lon: number; name?: string };
+  /** Launch azimuth (degrees from north). The planar integration keeps only the rotation
+   *  credit's downrange share, 465.1·cos(lat)·sin(az): a Vega flying north into a retrograde
+   *  sun-synchronous orbit (Aeolus, 96.7°: az about 353°) gets about -0.05 km/s, not +0.46.
+   *  Absent = 90, due east. */
+  launchAzimuthDeg?: number;
   /**
    * Launch-profile provenance tier — distinct from the cislunar/mission
    * `tier_*` trajectory taxonomy (see cislunar-geometry.ts); same field name,
@@ -808,10 +820,12 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
   // BECAUSE of this free velocity, and it's the reason equatorial sites exist
   // (Kourou at 5.2° gets the most). The vehicle starts with it, and the
   // co-rotating atmosphere means drag acts on air-RELATIVE speed, not inertial.
-  // Assumes an eastward (prograde) launch — true for every flagship LEO profile.
+  // The plane is the launch azimuth's: only the downrange share counts, negative for a launch
+  // west of north (a retrograde sun-synchronous orbit). Absent = due east.
   const EARTH_SURFACE_SPEED_EQ_MS = 465.1;
   const siteLatRad = ((profile.launchSite?.lat ?? 28.5) * Math.PI) / 180;
-  const siteSpeed = EARTH_SURFACE_SPEED_EQ_MS * Math.cos(siteLatRad);
+  const azRad = ((profile.launchAzimuthDeg ?? 90) * Math.PI) / 180;
+  const siteSpeed = EARTH_SURFACE_SPEED_EQ_MS * Math.cos(siteLatRad) * Math.sin(azRad);
 
   // Mass bookkeeping: dropped stages are gone; the current stage carries
   // its dry mass + remaining propellant; upper stages ride as full wet.

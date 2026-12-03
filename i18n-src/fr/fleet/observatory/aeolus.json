@@ -1,0 +1,6 @@
+{
+  "name": "Aeolus",
+  "tagline": "Satellite lidar de profilage des vents de l'ESA, de 2018 à 2023, terminé par la première rentrée assistée de ce type",
+  "description": "Aeolus était le satellite de profilage des vents de l'ESA, avec un seul instrument, le lidar Doppler ALADIN, qui mesurait le vent de la Terre depuis l'espace à l'échelle mondiale. Airbus Defence and Space l'a construit, avec une masse de 1360 kg dont 266 kg de carburant. Un Vega l'a lancé depuis Kourou le 22 août 2018 sur une orbite héliosynchrone à environ 320 km. Sa durée de vie prévue était de 3 ans et il a volé près de 5 ans. Le 28 juillet 2023, il s'est achevé par une rentrée assistée, la première de ce type selon l'ESA : un dernier allumage l'a fait passer de 150 km à 120 km, et il est entré au-dessus de l'Antarctique, sur une trajectoire prévue pour envoyer d'éventuels fragments au-dessus de l'Atlantique.",
+  "best_known_for": "Le satellite lidar Doppler de profilage des vents de l'ESA et, selon l'ESA, la première rentrée assistée de ce type"
+}

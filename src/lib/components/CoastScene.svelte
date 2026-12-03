@@ -95,6 +95,16 @@
   let metDays = $derived(metS / 86400);
   let insertionInDays = $derived(Math.max(0, coast.coastDurationS / 86400 - metDays));
   let burnIdx = $derived(coast.l2 ? lastBurnIndex(coast.l2.burnsDays, metDays) : -1);
+  let isL1 = $derived(coast.l2?.point === 'L1');
+  // Burns up to the departure raised the apogee (LISA Pathfinder); the rest are course corrections,
+  // each kind counted on its own.
+  let raises = $derived(
+    coast.l2?.departDays != null
+      ? coast.l2.burnsDays.filter((d) => d <= coast.l2!.departDays!).length
+      : 0,
+  );
+  let burnIsRaise = $derived(burnIdx >= 0 && burnIdx < raises);
+  let burnNo = $derived(burnIsRaise ? burnIdx + 1 : burnIdx + 1 - raises);
 
   function onScrub(e: Event) {
     playing = false;
@@ -145,13 +155,15 @@
             labels: {
               earth: m.l2_label_earth(),
               moonOrbit: m.l2_label_moon_orbit(),
-              sun: m.l2_label_sun(),
-              l2: m.l2_label_l2(),
+              sun: l2.point === 'L1' ? m.l2_label_sun_l1() : m.l2_label_sun(),
+              l2: l2.point === 'L1' ? m.l2_label_l1() : m.l2_label_l2(),
               halo: l2.orbit === 'lissajous' ? m.l2_label_lissajous() : m.l2_label_halo(),
             },
             orbitKind: l2.orbit,
             orbitKm: l2.orbitKm,
             burnsDays: l2.burnsDays,
+            point: l2.point,
+            departDays: l2.departDays,
             buildCraft: () => {
               const craft = flyCraftInOrbit(coast.missionId);
               return craft ? fitCraft(craft, 1) : null;
@@ -255,7 +267,9 @@
       <div class="title">
         <span class="phase"
           ><span class="live-dot"></span>{coast.l2
-            ? m.hud_l2_cruise()
+            ? isL1
+              ? m.hud_l1_cruise()
+              : m.hud_l2_cruise()
             : coast.suborbital
               ? m.hud_suborbital()
               : m.hud_on_orbit()}</span
@@ -273,7 +287,7 @@
         {#if coast.l2}
           <div class="ro">
             <span class="k"
-              >{m.hud_l2_distance()}<ScienceChip
+              >{isL1 ? m.hud_l1_distance() : m.hud_l2_distance()}<ScienceChip
                 tab="orbits"
                 section="lagrange-points"
                 label={m.science_layer_lagrange_points_label()}
@@ -283,7 +297,8 @@
             >
           </div>
           <div class="ro">
-            <span class="k">{m.hud_l2_arrival_in()}</span><span class="v"
+            <span class="k">{isL1 ? m.hud_l1_arrival_in() : m.hud_l2_arrival_in()}</span><span
+              class="v"
               >{m.plan_sandbox_days({ value: Math.ceil(insertionInDays) })}{coast.l2
                 .insertionPlanned
                 ? ` · ${m.hud_l2_planned()}`
@@ -293,20 +308,28 @@
           {#if burnIdx >= 0}
             <div class="ro">
               <span class="k"
-                >{m.hud_l2_mcc()}<ScienceChip
-                  tab="mission-phases"
-                  section="tcm"
-                  label={m.chip_label_tcm()}
-                /></span
+                >{#if burnIsRaise}{m.hud_apogee_raise()}<ScienceChip
+                    tab="orbits"
+                    section="apsides"
+                    label={m.chip_label_apsides()}
+                  />{:else}{m.hud_l2_mcc()}<ScienceChip
+                    tab="mission-phases"
+                    section="tcm"
+                    label={m.chip_label_tcm()}
+                  />{/if}</span
               ><span class="v"
-                >{burnIdx + 1} · {coast.l2.burnsApprox
+                >{burnNo} · {coast.l2.burnsApprox
                   ? `~T+${m.plan_sandbox_days({ value: Math.round(coast.l2.burnsDays[burnIdx]!) })}`
                   : `T+${fmtDays(coast.l2.burnsDays[burnIdx]!)}`}</span
               >
             </div>
           {/if}
           <div class="ro note">
-            {coast.l2.orbit === 'lissajous' ? m.hud_l2_schematic_lissajous() : m.hud_l2_schematic()}
+            {coast.l2.orbit === 'lissajous'
+              ? isL1
+                ? m.hud_l1_schematic_lissajous()
+                : m.hud_l2_schematic_lissajous()
+              : m.hud_l2_schematic()}
           </div>
         {:else if !coast.suborbital}
           <div class="ro rev">

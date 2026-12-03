@@ -1,11 +1,11 @@
 {
   "name": "Biomass",
   "vehicle": "Vega C (vol VV26)",
-  "payload": "Biomass, satellite radar en bande P pour cartographier la biomasse des forêts, avec un réflecteur déployable de 12 m",
+  "payload": "Biomass, satellite radar en bande P pour cartographier la biomasse des forêts, avec un réflecteur déployable de 12 m ; 1250 kg carburant compris",
   "delta_v": "~9,8 km/s (orbite terrestre basse polaire ; estimation)",
   "type": "RELEVÉ DES FORÊTS PAR RADAR EN BANDE P · ACTIF",
   "first": "Le premier radar en bande P dans l'espace, conçu pour mesurer le carbone stocké dans les forêts du monde",
-  "description": "Biomass, l'Earth Explorer de l'ESA consacré au carbone des forêts, a quitté Kourou sur un Vega C (vol VV26) le 29 avril 2025 à 09:15 UTC. Le satellite s'est séparé 57 minutes après le décollage sur une orbite héliosynchrone à environ 666 km, et l'ESA a reçu son premier signal à 10:28 UTC. Le 7 mai, son réflecteur en maille de 12 m, porté par un mât de 7,5 m déployé en trois étapes sur trois jours, était entièrement déployé. Biomass emporte le premier radar en bande P entièrement polarimétrique dans l'espace ; la grande longueur d'onde traverse la canopée. L'ESA a publié les premières images le 23 juin 2025, dont l'Amazonie dans le nord du Brésil et des forêts au Gabon et en Indonésie, alors que le satellite était encore en mise en service. La durée de vie prévue est de cinq ans.",
+  "description": "Biomass, l'Earth Explorer de l'ESA consacré au carbone des forêts, a quitté Kourou sur un Vega C (vol VV26) le 29 avril 2025 à 09:15 UTC. Le satellite s'est séparé 57 minutes après le décollage sur une orbite héliosynchrone à environ 666 km, et l'ESA a reçu son premier signal à 10:28 UTC. Le 7 mai, son réflecteur en maille de 12 m, porté par un mât de 7,5 m déployé en trois étapes sur trois jours, était entièrement déployé. Biomass emporte le premier radar en bande P entièrement polarimétrique dans l'espace ; la grande longueur d'onde traverse la canopée. L'ESA a publié les premières images le 23 juin 2025, dont l'Amazonie dans le nord du Brésil et des forêts au Gabon et en Indonésie, alors que le satellite était encore en mise en service. L'ESA indique une durée de mission d'au moins 5,5 ans.",
   "events": [
     {
       "met": 0,

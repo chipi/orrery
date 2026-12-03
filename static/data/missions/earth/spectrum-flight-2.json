@@ -1,0 +1,56 @@
+{
+  "id": "spectrum-flight-2",
+  "agency": "Isar Aerospace",
+  "agency_full": "Isar Aerospace (Ottobrunn, near Munich, Germany)",
+  "sector": "private",
+  "dest": "EARTH",
+  "color": "#119955",
+  "year": 2026,
+  "status": "FLOWN",
+  "departure_date": "2026-09-05",
+  "arrival_date": "2026-09-05",
+  "transit_days": 0,
+  "vehicle": "Spectrum (flight 2)",
+  "payload": "Five CubeSats (CyBEEsat, TriSat-S, Platform 6, FramSat-1, SpaceTeamSat1) and Dcubed's \"Let It Go\" experiment, which stayed on the stage; masses not published",
+  "delta_v": "Not published; a 180 x 500 km transfer orbit, circularised to about 500 km, sun-synchronous",
+  "data_quality": "good",
+  "flight_data_quality": "sparse",
+  "credit": "Sources: ESA, 'Isar Aerospace achieves first launch to orbit from continental Europe' (https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Isar_Aerospace_achieves_first_launch_to_orbit_from_continental_Europe: the first launch to orbit from continental Europe and the first milestone of the European Launcher Challenge; Director General Josef Aschbacher called it 'a historic launch'; ESA's Boost! support); Space.com, on Isar's second launch from Andoya Spaceport (the 180 x 500 km transfer orbit; the satellites deployed about two hours after launch, from Isar's post on X); Wikipedia, 'Spectrum (small-lift rocket)' (liftoff on 5 September 2026 at 20:12 UTC, Spectrum's first night launch; the upper stage circularised the orbit at about 500 km, the sun-synchronous target; 28 m, 2 m, nine Aquila engines on the first stage, 1,000 kg to low Earth orbit and 700 kg to sun-synchronous orbit); Isar Aerospace's press kit for the mission 'Onward and Upward' (the five CubeSats and Dcubed's experiment that does not separate; one vacuum Aquila of 95 kN on the second stage; propane and liquid oxygen); DLR, 'First orbital flight of the Spectrum commercial launch vehicle from Germany' (the payloads' countries: Germany, Norway, Austria, Slovenia, Bulgaria; the DLR Microlauncher Competition, which Isar won, is from Isar's press kit p.2); ); Isar Aerospace's update on flight 1, 'First test flight' (a vent valve opened unexpectedly and attitude control was lost at the start of the roll manoeuvre; the fixes were 'enhanced software missionization' and 'additional environmental margins'). Isar's CEO Daniel Metzler is quoted after the launch as saying 'Europe now has sovereign access to space.'; the outlet of that quote was not recorded here, so the page does not rest on it. Derived, not published here: 22:12 local time is 20:12 UTC plus two hours (Norway was on CEST); the orbit's inclination is not published (97.4 degrees would be the sun-synchronous value at 500 km, a derived figure, not a sourced one). Masses of the CubeSats are not published. Source conflicts: some outlets (defence-industry.eu, The Next Web) give 6 September, but they published on the 6th, and ESA, Space.com and Wikipedia place the launch on the evening of 5 September UTC, which is used; ESA wrote 'six' CubeSats plus an experiment, while the press kit, Space.com and Wikipedia say five plus one, which is used; the circular 500 km orbit is Wikipedia's target, and Space.com gives only the 180 x 500 km transfer orbit. ESA calls it the first launch to orbit from continental Europe and Isar the first European company to reach orbit with its own launch vehicle; the page attributes both and does not state either as its own claim. The flight shows no flight block on purpose: no Spectrum launch profile can be built, because Isar publishes no stage masses, specific impulse or event times, so it does not play as a launch on /fly (flight 1 is the same). The hero picture is Orrery's own rendering of its Spectrum model (no free photograph of Spectrum exists); the second picture shows the Andøya range in 2016, not the rocket or the orbital pad; the launch site has its own fleet record, Andøya Spaceport.",
+  "links": [
+    {
+      "l": "Spectrum (small-lift rocket) — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Spectrum_(small-lift_rocket)",
+      "t": "intro"
+    },
+    {
+      "l": "Isar Aerospace achieves first launch to orbit from continental Europe — ESA",
+      "u": "https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Isar_Aerospace_achieves_first_launch_to_orbit_from_continental_Europe",
+      "t": "core"
+    },
+    {
+      "l": "First orbital flight of the Spectrum commercial launch vehicle from Germany — DLR",
+      "u": "https://www.dlr.de/en/latest/news/2026/first-orbital-flight-of-the-spectrum-commercial-launch-vehicle-from-germany",
+      "t": "core"
+    },
+    {
+      "l": "Mission Onward and Upward, press kit — Isar Aerospace",
+      "u": "https://isaraerospace.com/images/Isar-Aerospace-Press-Kit-Mission-Onward-and-Upward.pdf",
+      "t": "deep"
+    },
+    {
+      "l": "Isar Aerospace second launch from Andøya — Space.com",
+      "u": "https://space.com/space-exploration/launches-spacecraft/isar-aerospace-second-launch-norway-andoya-spaceport-spectrum-rocket",
+      "t": "deep"
+    }
+  ],
+  "fleet_refs": [
+    {
+      "id": "spectrum",
+      "role": "launcher"
+    },
+    {
+      "id": "andoya",
+      "role": "launch-site"
+    }
+  ]
+}

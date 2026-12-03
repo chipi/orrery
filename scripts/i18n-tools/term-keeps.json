@@ -5703,9 +5703,13 @@
     "why": "variant: monostage",
     "tr": "556b45b069"
   },
+  "stage|fr|fleet/observatory/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "c39a27761c"
+  },
   "stage|fr|missions/earth/biomass.json :: description": {
-    "why": "the boom opened in three deployment steps, not rocket stages: «étapes», not «étages»",
-    "tr": "f8eed51d56"
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "78b0fafc16"
   },
   "stage|fr|missions/venus/magellan.json :: vehicle": {
     "why": "proper name 'Inertial Upper Stage' left in English as a vehicle name",
@@ -5723,9 +5727,13 @@
     "why": "single-stage-to-orbit kept as English acronym phrase; no rocket stage meant separately",
     "tr": "16403179d7"
   },
+  "stage|hi|fleet/observatory/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "62da0cc23f"
+  },
   "stage|hi|missions/earth/biomass.json :: description": {
-    "why": "the boom opened in three deployment steps, not rocket stages",
-    "tr": "fbb571d443"
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "3d498e934f"
   },
   "stage|hi|missions/venus/magellan.json :: vehicle": {
     "why": "vehicle name: Inertial Upper Stage",
@@ -5748,8 +5756,8 @@
     "tr": "18f99867c7"
   },
   "stage|ja|missions/earth/biomass.json :: description": {
-    "why": "the boom opened in three deployment steps, not rocket stages",
-    "tr": "b581782d1f"
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "48444dd1ff"
   },
   "stage|ja|missions/moon/lunar-prospector.json :: vehicle_stage": {
     "why": "variant: キックステージ (standard name for a kick stage)",
@@ -5767,9 +5775,13 @@
     "why": "variant: 코어 스테이지",
     "tr": "f5e97b37dc"
   },
+  "stage|ko|fleet/observatory/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "f68ebf8fdd"
+  },
   "stage|ko|missions/earth/biomass.json :: description": {
-    "why": "the boom opened in three deployment steps, not rocket stages",
-    "tr": "84fefc2221"
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "78517a0e1d"
   },
   "stage|ko|missions/moon/lunar-prospector.json :: vehicle_stage": {
     "why": "variant: 킥 스테이지 (standard name for a kick stage)",
@@ -5807,9 +5819,13 @@
     "why": "single-stage-to-orbit kept as English phrase",
     "tr": "c70bb875fc"
   },
+  "stage|ru|fleet/observatory/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "4db6cfd798"
+  },
   "stage|ru|missions/earth/biomass.json :: description": {
-    "why": "the boom opened in three deployment steps, not rocket stages: «этапа», not «ступени»",
-    "tr": "ff5702889d"
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "99187fede1"
   },
   "stage|ru|missions/mars/mars3.json :: events.0.note": {
     "why": "variant: разгонный блок (upper stage)",
@@ -5859,9 +5875,13 @@
     "why": "'staging orbit', not a rocket stage",
     "tr": "21867bc815"
   },
+  "stage|sr-Cyrl|fleet/observatory/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "f1add4a95f"
+  },
   "stage|sr-Cyrl|missions/earth/biomass.json :: description": {
-    "why": "the boom opened in three deployment steps, not rocket stages",
-    "tr": "6cad3314e1"
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "9740652679"
   },
   "stage|sr-Cyrl|missions/venus/magellan.json :: vehicle": {
     "why": "Inertial Upper Stage is a proper name left in English",
@@ -5871,9 +5891,13 @@
     "why": "other sense: first phase of a campaign (етапа)",
     "tr": "fe5c3b2427"
   },
+  "stage|zh-CN|fleet/observatory/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "58c8748dcc"
+  },
   "stage|zh-CN|missions/earth/biomass.json :: description": {
-    "why": "the boom opened in three deployment steps, not rocket stages",
-    "tr": "d8598e5c06"
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "ed659f2505"
   },
   "stage|zh-CN|missions/venus/magellan.json :: vehicle": {
     "why": "vehicle line left in English as a name (Inertial Upper Stage)",

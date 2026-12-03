@@ -97,11 +97,16 @@ export function transferControlPoints(
   ];
 }
 
-/** Share of the path (0..1) flown `days` into a cruise of `totalDays`: schematic, see DEPART_TAU_DAYS. */
-export function l2PathShare(days: number, totalDays: number): number {
-  if (totalDays <= 0) return 1;
-  const d = Math.min(Math.max(days, 0), totalDays);
-  return (1 - Math.exp(-d / DEPART_TAU_DAYS)) / (1 - Math.exp(-totalDays / DEPART_TAU_DAYS));
+/**
+ * Share of the path (0..1) flown `days` into a cruise of `totalDays`: schematic, see DEPART_TAU_DAYS.
+ * A craft that raised its own orbit first (LISA Pathfinder) leaves the Earth on day `departDays`
+ * and stays at the path's start until then.
+ */
+export function l2PathShare(days: number, totalDays: number, departDays = 0): number {
+  const span = totalDays - departDays;
+  if (span <= 0) return 1;
+  const d = Math.min(Math.max(days - departDays, 0), span);
+  return (1 - Math.exp(-d / DEPART_TAU_DAYS)) / (1 - Math.exp(-span / DEPART_TAU_DAYS));
 }
 
 /** Index of the last burn at or before `days` (−1 if none yet). */

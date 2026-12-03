@@ -1,0 +1,6 @@
+{
+  "name": "Sentinel-1C",
+  "tagline": "Europe's C-band radar satellite for Copernicus, launched on Vega C's return to flight in December 2024",
+  "description": "Sentinel-1C is the third Copernicus Sentinel-1 radar satellite. It flies a C-band synthetic aperture radar at 5.405 GHz that sees through cloud and darkness. Thales Alenia Space built the satellite and Airbus Defence and Space the radar instrument. A Vega C launched it from Kourou on 5 December 2024, the rocket's return to flight, into a Sun-synchronous orbit at 693 km. It took its first radar images, of Svalbard, 57 hours after liftoff. It replaced Sentinel-1B, whose mission ended in August 2022, and was joined by Sentinel-1D in November 2025.",
+  "best_known_for": "Copernicus C-band radar satellite that restored the Sentinel-1 pair, launched on Vega C's return to flight"
+}

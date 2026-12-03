@@ -15,7 +15,7 @@
   "payload": "IXV Intermediate eXperimental Vehicle, a 5 m long lifting-body re-entry test craft of about 2 tonnes, with more than 300 sensors",
   "delta_v": "Not published; suborbital, entry at 7.5 km/s at 120 km, the speed of a return from low Earth orbit",
   "data_quality": "good",
-  "credit": "Sources: ESA press release on the completed flight (liftoff 13:40 GMT on 11 February 2015 from Kourou on Vega; separation at about 340 km; entry at 7.5 km/s at 120 km; 5 m long, about 2 tonnes; more than 300 sensors; splashdown in the Pacific west of the Galapagos; recovered by the ship Nos Aries; mission control in Turin with stations at Libreville and Malindi); ESA 'IXV: 100 minutes of critical teamwork' (separation about 18 minutes after launch at about 340 km; Malindi takes over at about 23 minutes; peak about 32 minutes after liftoff; reentry begins at 120 km about 64 minutes into the flight; surface temperatures near 1,700 C; splashdown near 3 N, 123 W); Wikipedia (flight VV04; flight duration 100 minutes; the craft travelled over 7,300 km from the start of reentry; estimated cost 150 million euros, not used here). Source conflicts: the height at separation is 340 km in both ESA pages, 333 km in Wikipedia, and 348 km in a search-result text quoting ESA; the ESA figure is used. The highest point is 412 km in the ESA press release and Wikipedia and about 420 km in the ESA 100-minute page; 412 km is used. The mass is 'two tonnes' for ESA, 1,800 kg launch mass in Wikipedia and 1,845 kg in the Wikipedia list of Vega launches; the rounded ESA figure is used. Derived, not published: the minute marks are converted to days (met_days); the 100-minute splashdown time is ESA's round figure, not a clock time. The trajectory shown is the suborbital arc, not a sourced track. Splashdown is entered as the arrival and as the end of the flight; the ship's recovery of the craft followed.",
+  "credit": "Sources: ESA, 'Intermediate eXperimental Vehicle' (the first claim: 'In a world first, Europe launched and landed an unmanned spaceplane that has no wings', its lift from the body shape); ESA press release on the completed flight (liftoff 13:40 GMT on 11 February 2015 from Kourou on Vega; separation at about 340 km; entry at 7.5 km/s at 120 km; 5 m long, about 2 tonnes; more than 300 sensors; splashdown in the Pacific west of the Galapagos; recovered by the ship Nos Aries; mission control in Turin with stations at Libreville and Malindi); ESA 'IXV: 100 minutes of critical teamwork' (separation about 18 minutes after launch at about 340 km; Malindi takes over at about 23 minutes; peak about 32 minutes after liftoff; reentry begins at 120 km about 64 minutes into the flight; surface temperatures near 1,700 C; splashdown near 3 N, 123 W); Wikipedia (flight VV04; flight duration 100 minutes; the craft travelled over 7,300 km from the start of reentry; estimated cost 150 million euros, not used here). Source conflicts: the height at separation is 340 km in both ESA pages, 333 km in Wikipedia, and 348 km in a search-result text quoting ESA; the ESA figure is used. The highest point is 412 km in the ESA press release and Wikipedia and about 420 km in the ESA 100-minute page; 412 km is used. The mass is 'two tonnes' for ESA, 1,800 kg launch mass in Wikipedia and 1,845 kg in the Wikipedia list of Vega launches; the rounded ESA figure is used. Derived, not published: the minute marks are converted to days (met_days); the 100-minute splashdown time is ESA's round figure, not a clock time. The trajectory shown is the suborbital arc, not a sourced track. Splashdown is entered as the arrival and as the end of the flight; the ship's recovery of the craft followed.",
   "links": [
     {
       "l": "Intermediate eXperimental Vehicle — Wikipedia",
@@ -43,6 +43,10 @@
     {
       "id": "vega",
       "role": "launcher"
+    },
+    {
+      "id": "ixv",
+      "role": "spacecraft"
     },
     {
       "id": "kourou-zlv",

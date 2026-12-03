@@ -1,0 +1,84 @@
+{
+  "id": "spectrum",
+  "name": "Spectrum",
+  "source_tier": "flagship",
+  "payloadKg": 50,
+  "liftoffThrustKN": 675,
+  "fairingKg": 250,
+  "fairingJettisonS": 219,
+  "refAreaM2": 3.14,
+  "cd": 0.3,
+  "launchSite": {
+    "lat": 69.1087,
+    "lon": 15.5887,
+    "name": "Andøya Spaceport"
+  },
+  "launchAzimuthDeg": 338.8,
+  "pitchTableStages": 1,
+  "pitchProgram": [
+    [
+      0,
+      90
+    ],
+    [
+      20,
+      88
+    ],
+    [
+      50,
+      72
+    ],
+    [
+      100,
+      44
+    ],
+    [
+      148,
+      14
+    ]
+  ],
+  "targetOrbitAltM": 180000,
+  "injectionOrbit": {
+    "perigeeAltM": 180000,
+    "apogeeAltM": 500000
+  },
+  "stages": [
+    {
+      "name": "Stage 1 (9× Aquila)",
+      "wetKg": 42700,
+      "dryKg": 7000,
+      "thrustSlKN": 675,
+      "thrustVacKN": 760,
+      "ispSlS": 285,
+      "ispVacS": 321,
+      "engines": 9,
+      "chamberTempK": 3500,
+      "separationDelayS": 3
+    },
+    {
+      "name": "Stage 2 (Aquila Vacuum)",
+      "wetKg": 10400,
+      "dryKg": 1150,
+      "thrustVacKN": 95,
+      "ispVacS": 335,
+      "engines": 1,
+      "chamberTempK": 3500,
+      "ignitionS": 153
+    }
+  ],
+  "loftBoost": true,
+  "provenance": [
+    {
+      "l": "Isar Aerospace, Mission \"Onward and Upward\" press kit (Jan 2026): 28 m by 2 m, carbon composite, liquid oxygen and propane; stage 1 nine Aquila engines of 75 kN each, stage 2 one Aquila vacuum engine of 95 kN; 1,000 kg to LEO, 700 kg to SSO",
+      "u": "https://isaraerospace.com/images/260116-Isar-Aerospace-F2-Onward-and-Upward-Press-Kit-2_web.pdf"
+    },
+    {
+      "l": "Isar Aerospace mission updates, flight 2 (2026-09-05, 22:12 CEST, Andøya): max-Q T+1:31, MECO T+2:28, stage separation T+2:31, stage 2 ignition T+2:33, 100 km at T+3:36, fairing separation T+3:39, SECO-1 T+7:40 into a 180 x 500 km orbit, then a circularisation burn; the six payloads deployed about two hours after liftoff",
+      "u": "https://isaraerospace.com/mission-updates-overview"
+    },
+    {
+      "l": "ESTIMATE (no stage masses, propellant loads, specific impulses or payload masses are published; Isar gives them only in its payload user's guide, on request). Thrust is the press kit's: 675 kN at liftoff; the stage 1 vacuum thrust (760 kN) and both stages' Isp (285 s sea level / 321 s vacuum, 335 s for the vacuum engine) are typical propane-oxygen gas-generator values. Masses are fitted so the simulated flight matches the flown times: stage 1 burns its 35.7 t to MECO at 148 s, stage 2 lights at 153 s and reaches the 180 x 500 km orbit at about 460 s (simulated: MECO 147.9 s, SECO 461.6 s, 180 x 517 km, 107 km at 216 s). That gives a liftoff mass of about 53 t; secondary sources say 60 t (FutureSpaceFlight) or 65 t, which the published thrust and the 148 s MECO cannot carry to orbit in this model, and the simulated max-Q comes at about 79 s, not 91 s. Payload 50 kg: five CubeSats (1U to 6U) and their dispensers, masses not published. Fairing 250 kg estimated. Azimuth 338.8 deg: the Sun-synchronous 97.4 deg at 500 km from 69.1 deg N",
+      "u": "https://en.wikipedia.org/wiki/Spectrum_(small-lift_rocket)"
+    }
+  ]
+}

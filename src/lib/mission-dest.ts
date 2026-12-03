@@ -10,6 +10,7 @@ import type { DestinationId } from '$lib/physics/transfer/lambert-grid.constants
 export const MISSION_CATALOG_DESTS: readonly Destination[] = [
   'EARTH',
   'L2',
+  'L1',
   'MARS',
   'MOON',
   'MERCURY',
@@ -66,6 +67,7 @@ export function missionDestToHeliocentricDestinationId(dest: Destination): Desti
       return null;
     case 'MOON':
     case 'L2':
+    case 'L1':
       return null;
     case 'MERCURY':
       return 'mercury';
@@ -158,6 +160,7 @@ export const MISSION_DEST_CHIPS: readonly Destination[] = [
   'MOON',
   'EARTH',
   'L2',
+  'L1',
   'MERCURY',
   'VENUS',
   'JUPITER',

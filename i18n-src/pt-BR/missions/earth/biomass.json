@@ -1,11 +1,11 @@
 {
   "name": "Biomass",
   "vehicle": "Vega C (voo VV26)",
-  "payload": "Biomass, satélite radar em banda P para mapear a biomassa das florestas, com um refletor desdobrável de 12 m",
+  "payload": "Biomass, satélite radar em banda P para mapear a biomassa das florestas, com um refletor desdobrável de 12 m; 1250 kg incluindo o combustível",
   "delta_v": "~9,8 km/s (órbita terrestre baixa polar; estimativa)",
   "type": "LEVANTAMENTO DE FLORESTAS POR RADAR EM BANDA P · ATIVO",
   "first": "O primeiro radar em banda P no espaço, construído para medir o carbono armazenado nas florestas do mundo",
-  "description": "O Biomass, Earth Explorer da ESA para o carbono das florestas, deixou Kourou em um Vega C (voo VV26) em 29 de abril de 2025 às 09:15 UTC. O satélite se separou 57 minutos após a decolagem em uma órbita heliossíncrona a cerca de 666 km, e a ESA recebeu seu primeiro sinal às 10:28 UTC. Em 7 de maio, seu refletor de malha de 12 m, levado em um braço de 7,5 m que se abriu em três estágios ao longo de três dias, estava totalmente desdobrado. O Biomass leva o primeiro radar em banda P totalmente polarimétrico no espaço; o comprimento de onda longo atravessa o dossel da floresta. A ESA divulgou as primeiras imagens em 23 de junho de 2025, entre elas a Amazônia no norte do Brasil e florestas no Gabão e na Indonésia, com o satélite ainda em comissionamento. A vida útil projetada é de cinco anos.",
+  "description": "O Biomass, Earth Explorer da ESA para o carbono das florestas, deixou Kourou em um Vega C (voo VV26) em 29 de abril de 2025 às 09:15 UTC. O satélite se separou 57 minutos após a decolagem em uma órbita heliossíncrona a cerca de 666 km, e a ESA recebeu seu primeiro sinal às 10:28 UTC. Em 7 de maio, seu refletor de malha de 12 m, levado em um braço de 7,5 m que se abriu em três estágios ao longo de três dias, estava totalmente desdobrado. O Biomass leva o primeiro radar em banda P totalmente polarimétrico no espaço; o comprimento de onda longo atravessa o dossel da floresta. A ESA divulgou as primeiras imagens em 23 de junho de 2025, entre elas a Amazônia no norte do Brasil e florestas no Gabão e na Indonésia, com o satélite ainda em comissionamento. A ESA informa uma vida útil da missão de pelo menos 5,5 anos.",
   "events": [
     {
       "met": 0,

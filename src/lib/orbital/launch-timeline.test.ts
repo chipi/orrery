@@ -344,6 +344,26 @@ const TIMELINES: Record<string, Row[]> = {
     { event: '2/3 separation (fitted)', type: 'staging', nth: 1, real: 200, tol: 10 },
     { event: '3/4 separation (fitted)', type: 'staging', nth: 2, real: 370, tol: 10 },
   ],
+  vega: [
+    // Arianespace VV12 (Aeolus) launch kit: P80 separation +1:54, Zefiro 23 separation +3:37,
+    // fairing +3:56, Zefiro 9 separation +6:30, AVUM first cutoff +16:37 (the AVUM dry mass is
+    // fitted to it; the coasts are the stages' separationDelayS).
+    { event: 'P80 sep', type: 'staging', nth: 0, real: 114, tol: 10 },
+    { event: 'Zefiro 23 sep', type: 'staging', nth: 1, real: 217, tol: 10 },
+    { event: 'fairing (scheduled input)', type: 'fairing_jettison', real: 236, tol: 10 },
+    { event: 'Zefiro 9 sep', type: 'staging', nth: 2, real: 390, tol: 10 },
+    { event: 'AVUM first cutoff (fitted)', type: 'seco', real: 997, tol: 30 },
+  ],
+  'vega-c': [
+    // Arianespace VV25 (Sentinel-1C) launch kit: P120C separation +2:22, Zefiro 40 separation
+    // +4:32, fairing +5:04, Zefiro 9 separation +7:08. VV25's AVUM+ cutoff is not printed; the
+    // user's manual's typical SSO flight cuts off at 1,090 s.
+    { event: 'P120C sep', type: 'staging', nth: 0, real: 142, tol: 10 },
+    { event: 'Zefiro 40 sep', type: 'staging', nth: 1, real: 272, tol: 10 },
+    { event: 'fairing (scheduled input)', type: 'fairing_jettison', real: 304, tol: 10 },
+    { event: 'Zefiro 9 sep', type: 'staging', nth: 2, real: 428, tol: 10 },
+    { event: 'AVUM+ first cutoff (user manual, typical)', type: 'seco', real: 1090, tol: 30 },
+  ],
   h3: [
     // JAXA H3 / MMX launch plan (H3-24L), Table 2: SRB-3 separation 116 / 118, fairing 197,
     // MECO 292, stage separation 299, SECO1 640 (boosters fitted; stage 1 flies the plan's

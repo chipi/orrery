@@ -79,6 +79,8 @@ const ALL_FLAGSHIPS = [
   'h3',
   'm-v',
   'ariane-1',
+  'vega',
+  'vega-c',
   'delta-ii',
   'atlas-centaur',
   'atlas-agena',
@@ -96,6 +98,7 @@ const ALL_FLAGSHIPS = [
   'ariane-5g',
   'energia',
   'saturn-v-skylab',
+  'spectrum',
 ];
 // All of them reach a genuine orbit (#416).
 const GENUINE_ORBIT = ALL_FLAGSHIPS;
@@ -115,6 +118,13 @@ const ECCENTRIC_COAST: Record<
   // Buran 1K1: its first ODU burn left it on 114 x 256 km (buran.ru), raised 34 min later to
   // about 251 x 263 km by the second; the ascent ends on the first (the profile's insertionBurn).
   energia: { apoKm: [240, 290], minPeriKm: 100 },
+  // Vega and Vega C: the AVUM's first burn ends on an elliptical transfer orbit and a second burn
+  // circularises (VV12 kit; Vega C user's manual: cutoff at 300 km and 7,885 m/s, about 300 x 680 km
+  // derived). The model's Zefiro 9 runs 0.25-0.4 km/s fast, so its transfer is 140 x 1,500-1,900 km.
+  vega: { apoKm: [1000, 2500] },
+  'vega-c': { apoKm: [1000, 2500] },
+  // Spectrum flight 2: SECO-1 onto 180 x 500 km, circularised later (Isar mission updates).
+  spectrum: { apoKm: [450, 600] },
 };
 
 describe.each(ALL_FLAGSHIPS)('flagship profile %s — data shape', (id) => {

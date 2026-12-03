@@ -1,0 +1,44 @@
+{
+  "id": "lisa-pathfinder",
+  "name": "LISA Pathfinder",
+  "category": "observatory",
+  "agency": "ESA",
+  "country": "Multi (Europe)",
+  "manufacturer": "Airbus Defence and Space",
+  "first_flight": "2015-12-03",
+  "status": "RETIRED",
+  "era": "2011-now",
+  "epoch": "commercial-era",
+  "best_known_for": "ESA's test of gravitational-wave technology: its test masses held in free fall to about ten billionths of a billionth of Earth's gravity",
+  "credit": "LISA Pathfinder: launched 2015-12-03 at 04:04 UTC on Vega flight VV06 from Kourou. Sources: the mission record (static/data/missions/l1/lisa-pathfinder.json) and the ESA pages it cites (LISA Pathfinder overview, launch timeline, launch and journey to L1, end of mission); Wikipedia for the infobox figures. Launch mass 1,910 kg and size 2.9 m by 2.1 m are from Wikipedia's infobox (dry mass 810 kg there); the Wikipedia list of Vega launches gives 1,906 kg for the payload and is not used. Builder Airbus Defence and Space (Wikipedia: assembled at Stevenage, UK, under ESA contract). The ESA overview describes the L1 orbit as 500,000 km by 800,000 km, and ESA calls it a halo in one page and a Lissajous orbit in another; no orbit is drawn on this page. Status RETIRED: ESA concluded the mission on 2017-06-30 (final command 2017-07-18). The 3D model's dimensions are the mission note's (docs/wip/2026-12-03-esa-craft-models-sourced.md): the 2.1 m width agrees with Wikipedia, the stacked 2.9 m height with Wikipedia's 2.9 m; the module split is schematic. Checked 2026-12-03.",
+  "specs": {
+    "length_m": 2.9,
+    "width_m": 2.1,
+    "mass_kg": 1910
+  },
+  "links": [
+    {
+      "l": "LISA Pathfinder — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/LISA_Pathfinder",
+      "t": "intro"
+    },
+    {
+      "l": "LISA Pathfinder overview — ESA",
+      "u": "https://www.esa.int/Science_Exploration/Space_Science/LISA_Pathfinder_overview",
+      "t": "core"
+    },
+    {
+      "l": "LISA Pathfinder: launch and journey to L1 — ESA Science & Technology",
+      "u": "https://sci.esa.int/web/lisa-pathfinder/-/56436-lisa-pathfinder-launch-and-journey-to-l1",
+      "t": "core"
+    },
+    {
+      "l": "LISA Pathfinder to conclude trailblazing mission — ESA Science & Technology",
+      "u": "https://sci.esa.int/web/lisa-pathfinder/-/59238-lisa-pathfinder-to-conclude-trailblazing-mission",
+      "t": "deep"
+    }
+  ],
+  "linked_missions": [
+    "lisa-pathfinder"
+  ]
+}

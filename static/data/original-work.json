@@ -2,6 +2,12 @@
   "generated_by": "scripts/build-original-work.mjs",
   "anatomy_art": [
     {
+      "title": "Aeolus",
+      "file": "/images/anatomy/aeolus.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Akatsuki",
       "file": "/images/anatomy/akatsuki.webp",
       "cover": false,
@@ -100,6 +106,12 @@
     {
       "title": "Beresheet",
       "file": "/images/anatomy/beresheet.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Biomass",
+      "file": "/images/anatomy/biomass.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -446,6 +458,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "IXV",
+      "file": "/images/anatomy/ixv.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "JUICE",
       "file": "/images/anatomy/juice.webp",
       "cover": false,
@@ -486,6 +504,12 @@
       "file": "/images/anatomy/latitude-zephyr.webp",
       "cover": false,
       "kind": "launcher"
+    },
+    {
+      "title": "LISA Pathfinder",
+      "file": "/images/anatomy/lisa-pathfinder.webp",
+      "cover": false,
+      "kind": "spacecraft"
     },
     {
       "title": "Long March 10 / 10A",
@@ -992,6 +1016,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Sentinel-1C",
+      "file": "/images/anatomy/sentinel-1c.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Shenzhou",
       "file": "/images/anatomy/shenzhou.webp",
       "cover": false,
@@ -1409,6 +1439,11 @@
       "cover": false
     },
     {
+      "title": "Blue Ghost",
+      "file": "/images/anatomy-exploded/blue-ghost.webp",
+      "cover": false
+    },
+    {
       "title": "Blue Moon Mk1",
       "file": "/images/anatomy-exploded/blue-moon-mk1.webp",
       "cover": false
@@ -1484,8 +1519,18 @@
       "cover": false
     },
     {
+      "title": "IM-2 Athena",
+      "file": "/images/anatomy-exploded/im-2-athena.webp",
+      "cover": false
+    },
+    {
       "title": "InSight",
       "file": "/images/anatomy-exploded/insight.webp",
+      "cover": false
+    },
+    {
+      "title": "IXV",
+      "file": "/images/anatomy-exploded/ixv.webp",
       "cover": false
     },
     {
@@ -2201,6 +2246,12 @@
   ],
   "mission_trajectories": [
     {
+      "title": "Aeolus",
+      "file": "/images/missions/thumbnails/aeolus.webp",
+      "route": "/missions?id=aeolus",
+      "cover": false
+    },
+    {
       "title": "Akatsuki",
       "file": "/images/missions/thumbnails/akatsuki.webp",
       "route": "/missions?id=akatsuki",
@@ -2330,6 +2381,12 @@
       "title": "Beresheet",
       "file": "/images/missions/thumbnails/beresheet.webp",
       "route": "/missions?id=beresheet",
+      "cover": false
+    },
+    {
+      "title": "Biomass",
+      "file": "/images/missions/thumbnails/biomass.webp",
+      "route": "/missions?id=biomass",
       "cover": false
     },
     {
@@ -2627,6 +2684,12 @@
       "cover": false
     },
     {
+      "title": "IXV",
+      "file": "/images/missions/thumbnails/ixv.webp",
+      "route": "/missions?id=ixv",
+      "cover": false
+    },
+    {
       "title": "JUICE",
       "file": "/images/missions/thumbnails/juice.webp",
       "route": "/missions?id=juice",
@@ -2654,6 +2717,12 @@
       "title": "Liberty Bell 7 / MR-4",
       "file": "/images/missions/thumbnails/liberty-bell-7.webp",
       "route": "/missions?id=liberty-bell-7",
+      "cover": false
+    },
+    {
+      "title": "LISA Pathfinder",
+      "file": "/images/missions/thumbnails/lisa-pathfinder.webp",
+      "route": "/missions?id=lisa-pathfinder",
       "cover": false
     },
     {
@@ -2933,6 +3002,12 @@
       "cover": false
     },
     {
+      "title": "Sentinel-1C",
+      "file": "/images/missions/thumbnails/sentinel-1c.webp",
+      "route": "/missions?id=sentinel-1c",
+      "cover": false
+    },
+    {
       "title": "Shenzhou 1",
       "file": "/images/missions/thumbnails/shenzhou-1.webp",
       "route": "/missions?id=shenzhou-1",
@@ -3032,6 +3107,18 @@
       "title": "Soyuz TM-31",
       "file": "/images/missions/thumbnails/soyuz-tm-31.webp",
       "route": "/missions?id=soyuz-tm-31",
+      "cover": false
+    },
+    {
+      "title": "Spectrum Flight 1",
+      "file": "/images/missions/thumbnails/spectrum-flight-1.webp",
+      "route": "/missions?id=spectrum-flight-1",
+      "cover": false
+    },
+    {
+      "title": "Spectrum Flight 2",
+      "file": "/images/missions/thumbnails/spectrum-flight-2.webp",
+      "route": "/missions?id=spectrum-flight-2",
       "cover": false
     },
     {
@@ -6078,11 +6165,11 @@
     }
   ],
   "totals": {
-    "anatomy_art": 225,
-    "exploded_art": 95,
+    "anatomy_art": 230,
+    "exploded_art": 98,
     "landing_art": 43,
     "blueprint_art": 18,
-    "mission_trajectories": 168,
+    "mission_trajectories": 175,
     "site_illustrations": 16,
     "lab_illustrations": 25,
     "diagrams_science": 117,

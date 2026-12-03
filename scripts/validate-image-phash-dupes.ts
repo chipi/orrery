@@ -442,6 +442,13 @@ const INLINE_ALLOWLIST: ReadonlySet<string> = new Set<string>([
   // "Shenzhou 5 view from orbit.png" (a China News Service video frame). It belongs to Shenzhou 5;
   // the Shenzhou 3 slot shows it too, which is a wrong picture for an uncrewed flight left in place.
   '532ba93cd47e0e81|532ba93cd47e0e81',
+
+  // 2026-12-03 — missions/spectrum-flight-1 and spectrum-flight-2, slots 01 (d=0) and 02 (d=0): the same
+  // two pictures on purpose (operator 2026-12-03). Slot 01 is Orrery's one rendering of its Spectrum model,
+  // since no free photograph of Spectrum exists; slot 02 is the Commons aerial of the Andøya range, the
+  // launch site of both flights.
+  '4e996467cc9930cd|4e996467cc9930cd',
+  '3d4e66de14192d85|3d4e66de14192d85',
 ]);
 
 interface BaselineFile {

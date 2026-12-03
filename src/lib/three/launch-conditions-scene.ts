@@ -31,10 +31,9 @@ import {
 } from './pad-smoke';
 import type { RocketFlame } from './rocket-flame';
 import { puffTexture } from './smoke-texture';
-import { smokeClusterM } from './launch-pads';
 import { SeparationBurst } from './separation-burst';
 import { buildPad, type PadBuild } from './launch-pads';
-import type { PadSpec } from '$lib/launches/pad-family';
+import { genericPadSpec, type PadSpec } from '$lib/launches/pad-family';
 
 const R_EARTH_KM = 6371;
 
@@ -224,51 +223,6 @@ const NOISE_GLSL = /* glsl */ `
     return s;
   }
 `;
-
-/** A lattice service tower (example 5): four posts, rings, diagonals, a lightning mast. */
-function buildPadTower(vehLen: number, mat: THREE.Material): THREE.Group {
-  const g = new THREE.Group();
-  const box = new THREE.BoxGeometry(1, 1, 1);
-  const add = (
-    x: number,
-    y: number,
-    z: number,
-    sx: number,
-    sy: number,
-    sz: number,
-    rz = 0,
-  ): void => {
-    const m = new THREE.Mesh(box, mat);
-    m.position.set(x * vehLen, y * vehLen, z * vehLen);
-    m.scale.set(sx * vehLen, sy * vehLen, sz * vehLen);
-    m.rotation.z = rz;
-    g.add(m);
-  };
-  const H = 1.18;
-  const W = 0.1;
-  const post = 0.009;
-  for (const sx of [-1, 1])
-    for (const sz of [-1, 1]) add((sx * W) / 2, H / 2, (sz * W) / 2, post, H, post);
-  const bays = 12;
-  for (let i = 0; i <= bays; i++) {
-    const y = (H * i) / bays;
-    add(0, y, W / 2, W, post * 0.8, post * 0.8);
-    add(0, y, -W / 2, W, post * 0.8, post * 0.8);
-    add(W / 2, y, 0, post * 0.8, post * 0.8, W);
-    add(-W / 2, y, 0, post * 0.8, post * 0.8, W);
-    if (i < bays) {
-      const bay = H / bays;
-      const len = Math.hypot(W, bay);
-      const ang = Math.atan2(bay, W) * (i % 2 ? 1 : -1);
-      add(0, y + bay / 2, W / 2, len, post * 0.6, post * 0.6, ang);
-      add(0, y + bay / 2, -W / 2, len, post * 0.6, post * 0.6, -ang);
-    }
-  }
-  add(0, H + 0.16, 0, post * 1.6, 0.32, post * 1.6); // lightning mast
-  add(-0.14, 0.7, 0, 0.3, post * 2, post * 2); // swing arm toward the stack
-  add(0, 0.012, 0, 0.5, 0.024, 0.5); // pad slab
-  return g;
-}
 
 export function attachLaunchConditions(
   asc: AscentScene,
@@ -555,34 +509,26 @@ export function attachLaunchConditions(
   owned.push(cloudDeck);
   disposables.push(cloudMat, cloudDeck.geometry);
 
-  // ── Pad: a lattice tower, a grainy ground overlay that breaks up the stretched photo ─
-  const towerMat = new THREE.MeshStandardMaterial({
-    color: 0x8a8e98,
-    roughness: 0.8,
-    metalness: 0.2,
-  });
-  let padBuild: PadBuild | null = null;
-  if (pad?.spec) {
-    padBuild = buildPad(pad.spec, pad.vehicleM ?? 55, vehLen);
-    scene.add(padBuild.group);
-    for (const name of [GENERIC_PAD, GENERIC_TOWER]) {
-      const o = scene.getObjectByName(name);
-      if (!o) continue;
-      o.visible = false;
-      disposables.push({ dispose: () => void (o.visible = true) });
-    }
-    owned.push(padBuild.group);
-    disposables.push(padBuild);
-  } else {
-    const tower = buildPadTower(vehLen, towerMat);
-    tower.position.set(vehLen * 0.34, 0, 0);
-    scene.add(tower);
-    owned.push(tower);
+  // ── Pad: the site's own, or a plain hardstand and lattice tower; a grainy ground overlay that
+  //    breaks up the stretched photo ─
+  const padBuild: PadBuild = buildPad(
+    pad?.spec ?? genericPadSpec(null),
+    pad?.vehicleM ?? 55,
+    vehLen,
+  );
+  scene.add(padBuild.group);
+  for (const name of [GENERIC_PAD, GENERIC_TOWER]) {
+    const o = scene.getObjectByName(name);
+    if (!o) continue;
+    o.visible = false;
+    disposables.push({ dispose: () => void (o.visible = true) });
   }
+  owned.push(padBuild.group);
+  disposables.push(padBuild);
   // A launcher deck above the hardstand (the Saturn V's, launch-pads.ts) puts the ground that far
   // below the vehicle's base: the globe, the site photo and the jets' clip plane go down with it,
   // so the jets run on through the deck's opening to the trench.
-  const groundDrop = (padBuild?.deckM ?? 0) * (vehLen / (pad?.vehicleM ?? 55));
+  const groundDrop = padBuild.deckM * (vehLen / (pad?.vehicleM ?? 55));
   if (groundDrop > 0) {
     for (const name of [EARTH_GLOBE, LAUNCH_GROUND]) {
       const o = scene.getObjectByName(name);
@@ -596,7 +542,6 @@ export function attachLaunchConditions(
       disposables.push({ dispose: () => void (clip.constant = 0) });
     }
   }
-  disposables.push(towerMat);
 
   const lvl = pal.groundEmissive;
   const grainMat = new THREE.ShaderMaterial({
@@ -678,7 +623,7 @@ export function attachLaunchConditions(
   // back edges, between the pedestals: a row of glows along each edge. Jets along the trench were
   // seen end-on from the pad cameras and faded out; glows under the middle were hidden behind the
   // hardstand (ESTIMATE: their size and spacing, to liftoff footage).
-  const deckHalfM = padBuild?.deckHalfM ?? 0;
+  const deckHalfM = padBuild.deckHalfM;
   const padPerM = vehLen / (pad?.vehicleM ?? 55);
   const underFire: THREE.Sprite[] = [];
   if (groundDrop > 0)
@@ -729,11 +674,7 @@ export function attachLaunchConditions(
   const puffs: { sp: THREE.Sprite }[] = [];
   const vehM = pad?.vehicleM ?? 55;
   const perM = vehLen / vehM;
-  const site: PadSmokeSite = padBuild?.smokeSite ?? {
-    trenchHalfM: 0.5 * vehM,
-    holeHalfM: 0.06 * vehM,
-    clusterM: smokeClusterM(vehM),
-  };
+  const site: PadSmokeSite = padBuild.smokeSite;
   // Without a trajectory, a Saturn-like climb: 1.2 m/s² off the pad.
   const altM = altKmAt
     ? (t: number) => (t <= 0 ? 0 : altKmAt(t) * 1000)
@@ -763,7 +704,7 @@ export function attachLaunchConditions(
   let gone = false;
   void import('./rocket-flame').then(({ createRocketFlame }) => {
     if (gone) return;
-    for (const dir of [1, -1]) {
+    for (const dir of site.oneSided ? [1] : [1, -1]) {
       const flame = createRocketFlame([[0, 0]], tongueLen * 0.14, tongueLen, 'kerosene', 4.5);
       const g = flame.group;
       g.traverse((o) => {
@@ -840,7 +781,7 @@ export function attachLaunchConditions(
       (scene.background as THREE.Color).copy(skyGround).lerp(SPACE, skyT);
 
       const t = s.t;
-      padBuild?.update(t);
+      padBuild.update(t);
       const lit = s.thrustN > 0 ? 1 : 0;
       const nearPad = 1 - smoothstep01((s.altKm - 0.2) / 2.2);
       const boost = 0.55 + pal.flameLight * 0.6;

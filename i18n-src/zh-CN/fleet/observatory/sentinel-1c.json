@@ -1,0 +1,6 @@
+{
+  "name": "Sentinel-1C",
+  "tagline": "欧洲为哥白尼计划研制的C波段雷达卫星，于2024年12月搭乘Vega C复飞发射",
+  "description": "Sentinel-1C是哥白尼计划的第三颗Sentinel-1雷达卫星，搭载工作在5.405 GHz的C波段合成孔径雷达，可以穿透云层和黑夜。卫星由Thales Alenia Space制造，雷达仪器由Airbus Defence and Space制造。它于2024年12月5日由Vega C从库鲁发射，即该火箭的复飞，进入693 km的太阳同步轨道。升空57小时后，它拍摄了第一批雷达图像，对象是斯瓦尔巴群岛。它接替了任务于2022年8月结束的Sentinel-1B，并在2025年11月迎来Sentinel-1D与它为伴。",
+  "best_known_for": "使Sentinel-1双星重新成对的哥白尼C波段雷达卫星，搭乘Vega C复飞发射"
+}

@@ -145,7 +145,7 @@
     /** The mission's real launch instant and pad (null for a Plan flight or a date-only mission):
      *  the launch's light comes from the Sun there; else it is seeded. */
     launchInstant?: LaunchInstant | null;
-    /** The launch site's pad model at the launch year (G4); null keeps the generic lattice tower. */
+    /** The launch site's pad model at the launch year (G4); null stands it on the generic pad. */
     launchPadSpec?: PadSpec | null;
     /** ?debug=1: what the camera-debug view draws (the /fly DebugPanel Page tab). */
     onDirectorDebug?: (d: DirectorDebugData) => void;

@@ -6164,6 +6164,119 @@
       "raw_original": "masters/originals/landing-sequences/im-2.png",
       "upscale_4k_job": "4415fab4-6ed2-4e81-a219-928f7b458e2d",
       "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/lisa-pathfinder": {
+      "generation_id": "882731b7-17bd-40ee-84a5-8535828bc823",
+      "created_utc": "2026-12-03",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "c8c1fb79-a13a-45a4-b472-40d974968c98"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of ESA's LISA Pathfinder gravitational-wave technology probe, watercolor and ink-wash on faint graph paper, exposed internal structure — a squat octagonal science spacecraft about 2.1 m across with the flat solar array covering its sun-facing top deck; cut open in the middle, the LISA Technology Package: two small gold-platinum cubes, each floating free inside its own electrode housing in a vacuum enclosure, with the laser-interferometer optical bench between them; small cold-gas micro-thrusters and colloid thrusters on the side panels; below it, the separable cylindrical propulsion module with its main engine, which was dropped before arrival. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. ESA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only ESA's LISA Pathfinder gravitational-wave technology probe, exactly as described. The only title on the sheet reads exactly \"LISA PATHFINDER\". The sheet carries exactly these 6 part labels and no others, in clear legible capitals, each arrow ending on its own part: SOLAR ARRAY; TEST MASSES; OPTICAL BENCH; COLD-GAS MICRO-THRUSTERS; COLLOID THRUSTERS; PROPULSION MODULE. Each of these 6 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the width of the octagonal spacecraft; its only text is 2.1 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The ESA marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "d49f40e8-3c96-42b8-a7f3-db2617294fe9",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/ixv": {
+      "generation_id": "5a2e5217-7a69-477b-9b56-802fba9e12d2",
+      "created_utc": "2026-12-03",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "b65644f5-0d12-4781-9378-d864fd8514bd"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of ESA's IXV (Intermediate eXperimental Vehicle) uncrewed re-entry demonstrator, watercolor and ink-wash on faint graph paper, exposed internal structure — a wingless lifting body 5 m long, shaped like a rounded flat-bottomed wedge with a blunt nose, no wings and no tail fin; the dark ceramic nose cap and dark ceramic panels on the flat underside, light ablative heat-shield panels on the upper body, two small body flaps at the rear for steering, small attitude thrusters at the rear, the parachute bay and the flotation balloons packed inside the upper body, avionics and instrument racks inside. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. ESA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only ESA's IXV (Intermediate eXperimental Vehicle) uncrewed re-entry demonstrator, exactly as described. The only title on the sheet reads exactly \"IXV\". The sheet carries exactly these 7 part labels and no others, in clear legible capitals, each arrow ending on its own part: CERAMIC NOSE CAP; CERAMIC UNDERSIDE PANELS; ABLATIVE UPPER PANELS; BODY FLAPS; ATTITUDE THRUSTERS; PARACHUTE BAY; FLOTATION BALLOONS. Each of these 7 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the length of the vehicle; its only text is 5 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The ESA marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "7c8d689a-9bca-441a-889e-a51c5177c41a",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/aeolus": {
+      "generation_id": "eaed6ef1-1dff-46eb-b665-097732443a73",
+      "created_utc": "2026-12-03",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "9011398f-404e-44ba-90f3-69f337481a1d"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of ESA's Aeolus wind-measuring satellite, watercolor and ink-wash on faint graph paper, exposed internal structure — a box-shaped spacecraft bus with the ALADIN Doppler wind lidar: a large 1.5 m telescope in a short open barrel pointing down and slanted off to one side, the ultraviolet laser transmitter and the receiver inside the bus behind it, two solar-array wings, one on each side, a small antenna. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. ESA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only ESA's Aeolus wind-measuring satellite, exactly as described. The only title on the sheet reads exactly \"AEOLUS\". The sheet carries exactly these 5 part labels and no others, in clear legible capitals, each arrow ending on its own part: ALADIN TELESCOPE; LASER TRANSMITTER; RECEIVER; SOLAR-ARRAY WINGS; SPACECRAFT BUS. Each of these 5 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the diameter of the telescope; its only text is 1.5 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The ESA marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "47199a1a-d8ab-4c32-978a-838b1be1812b",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/sentinel-1c": {
+      "generation_id": "ba0063ac-5ee1-41af-b964-72621b682cb7",
+      "created_utc": "2026-12-03",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "86f07b43-78da-4026-9675-e10be010f66b"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of ESA's Sentinel-1C radar satellite (Copernicus), watercolor and ink-wash on faint graph paper, exposed internal structure — a box-shaped spacecraft bus; the long, thin, flat rectangular C-band radar antenna, 12.3 m long and much longer than the bus, mounted flush against one long side face of the bus with no boom; two solar-array wings on the opposite sides; a small rod-shaped AIS ship-tracking antenna standing on the Earth-facing deck, an X-band data antenna dish and star trackers on the bus. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. ESA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only ESA's Sentinel-1C radar satellite (Copernicus), exactly as described. The only title on the sheet reads exactly \"SENTINEL-1C\". The sheet carries exactly these 5 part labels and no others, in clear legible capitals, each arrow ending on its own part: C-BAND RADAR ANTENNA; SOLAR-ARRAY WINGS; SPACECRAFT BUS; AIS ANTENNA; X-BAND DATA ANTENNA. Each of these 5 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the length of the radar antenna; its only text is 12.3 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The ESA marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "note": "Second generation; the first (b4fdb811-2f72-4925-a2b7-e625cba14160) hung the radar antenna on a boom like a third wing and was rejected.",
+      "upscale_4k_job": "960383b1-6634-4f31-83f2-cb68683e8623",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/biomass": {
+      "generation_id": "f8e48148-cd59-462c-9a05-789ce537e53c",
+      "created_utc": "2026-12-03",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "86f07b43-78da-4026-9675-e10be010f66b"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of ESA's Biomass forest-radar satellite, watercolor and ink-wash on faint graph paper, exposed internal structure — a box-shaped spacecraft bus with the P-band radar feed array on its top deck, a large 12 m round gold mesh reflector held out at the end of a long folding lattice boom so the feed illuminates it from an offset angle, one solar-array wing, the radar electronics inside the bus. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. ESA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only ESA's Biomass forest-radar satellite, exactly as described. The only title on the sheet reads exactly \"BIOMASS\". The sheet carries exactly these 5 part labels and no others, in clear legible capitals, each arrow ending on its own part: MESH REFLECTOR; REFLECTOR BOOM; P-BAND RADAR FEED; SOLAR-ARRAY WING; SPACECRAFT BUS. Each of these 5 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the diameter of the reflector; its only text is 12 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The ESA marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "9407875e-e6bc-46a8-b905-7753a961bfc7",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy-exploded/ixv": {
+      "generation_id": "d85f7edf-b861-455c-b21d-aba095f2cee2",
+      "created_utc": "2026-12-03",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "d2ff3ba7-5b70-4319-96ea-bfa28b3f236d"
+        },
+        {
+          "id": "5a2e5217-7a69-477b-9b56-802fba9e12d2"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of ESA's IXV uncrewed re-entry demonstrator, a wingless lifting body with a flat underside, watercolor and ink-wash on faint aged graph paper, exposed internal structure. At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m', with a '5 m' dimension line. The parts pulled apart diagonally with thin ruled leader lines: the dark ceramic nose cap; the dark ceramic underside panels; the light ablative upper shell panels; the avionics and instrument racks; the parachute and flotation-balloon bay; the two body flaps with their actuators; the attitude thrusters. Handwritten title at the top left: 'IXV — EXPLODED'. The parts are pulled clearly apart, each drawn on its own with open paper between it and the next, not one assembled craft. The sheet carries exactly these 7 part labels and no others, in English, each arrow ending on its own part: CERAMIC NOSE CAP; CERAMIC UNDERSIDE PANELS; ABLATIVE UPPER PANELS; AVIONICS RACKS; PARACHUTE AND BALLOON BAY; BODY FLAPS (2); ATTITUDE THRUSTERS. Each label appears exactly one time; no other word labels a part. The only dimensions written are '5 m' and '1.8 m'. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. ESA markings on the craft only; no NASA emblem anywhere. The first reference shows only the style: do not copy its rocket, its words, its stamp or its markings. The second reference shows this craft: draw its parts as they look there. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/ixv.png",
+      "upscale_4k_job": "4fccd702-ad9e-4e7d-8b09-c9ecb43c7f54",
+      "upscaled_utc": "2026-12-03"
     }
   }
 }

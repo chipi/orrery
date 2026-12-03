@@ -395,6 +395,13 @@ export const AGENCIES: AgencyInfo[] = [
   { short: 'ICEYE', full: 'ICEYE', logo: null, color: null, aliases: ['iceye'] },
   { short: 'ISA', full: 'Iranian Space Agency', logo: null, color: null, aliases: ['isa'] },
   {
+    short: 'Andøya Space',
+    full: 'Andøya Space',
+    logo: null,
+    color: null,
+    aliases: ['andøya space', 'andoya space'],
+  },
+  {
     short: 'Isar Aerospace',
     full: 'Isar Aerospace',
     logo: null,

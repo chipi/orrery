@@ -1,11 +1,11 @@
 {
   "name": "Biomass",
   "vehicle": "Vega C (vuelo VV26)",
-  "payload": "Biomass, satélite radar en banda P para cartografiar la biomasa de los bosques, con un reflector desplegable de 12 m",
+  "payload": "Biomass, satélite radar en banda P para cartografiar la biomasa de los bosques, con un reflector desplegable de 12 m; 1250 kg con el combustible",
   "delta_v": "~9,8 km/s (órbita terrestre baja polar; estimación)",
   "type": "ESTUDIO DE BOSQUES POR RADAR EN BANDA P · ACTIVO",
   "first": "El primer radar en banda P en el espacio, construido para medir el carbono almacenado en los bosques del mundo",
-  "description": "Biomass, el Earth Explorer de la ESA para el carbono de los bosques, partió de Kourou en un Vega C (vuelo VV26) el 29 de abril de 2025 a las 09:15 UTC. El satélite se separó 57 minutos después del despegue en una órbita heliosíncrona a unos 666 km, y la ESA recibió su primera señal a las 10:28 UTC. El 7 de mayo su reflector de malla de 12 m, transportado en un brazo de 7,5 m que se abrió en tres etapas a lo largo de tres días, quedó completamente desplegado. Biomass lleva el primer radar de banda P totalmente polarimétrico en el espacio; la longitud de onda larga atraviesa el dosel del bosque. La ESA publicó las primeras imágenes el 23 de junio de 2025, entre ellas la Amazonia en el norte de Brasil y bosques de Gabón e Indonesia, cuando el satélite aún estaba en puesta en servicio. La vida útil prevista es de cinco años.",
+  "description": "Biomass, el Earth Explorer de la ESA para el carbono de los bosques, partió de Kourou en un Vega C (vuelo VV26) el 29 de abril de 2025 a las 09:15 UTC. El satélite se separó 57 minutos después del despegue en una órbita heliosíncrona a unos 666 km, y la ESA recibió su primera señal a las 10:28 UTC. El 7 de mayo su reflector de malla de 12 m, transportado en un brazo de 7,5 m que se abrió en tres etapas a lo largo de tres días, quedó completamente desplegado. Biomass lleva el primer radar de banda P totalmente polarimétrico en el espacio; la longitud de onda larga atraviesa el dosel del bosque. La ESA publicó las primeras imágenes el 23 de junio de 2025, entre ellas la Amazonia en el norte de Brasil y bosques de Gabón e Indonesia, cuando el satélite aún estaba en puesta en servicio. La ESA da una vida de la misión de al menos 5,5 años.",
   "events": [
     {
       "met": 0,

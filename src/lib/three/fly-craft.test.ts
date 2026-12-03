@@ -117,17 +117,9 @@ describe('fly-craft: a mission flies its own craft wherever one exists', () => {
     }
     // A fleet craft with a showcase model must be mapped (fly-craft.ts FLY_CRAFT).
     expect(missed).toEqual([]);
-    // No 3D craft exists for these (Starship Flight 5 is drawn by the launch scenes; the Vega
-    // payloads of 2026-12-03 have no models yet, and Spectrum flight 1 has no flight).
-    expect(generic.sort()).toEqual([
-      'aeolus',
-      'biomass',
-      'ixv',
-      'lisa-pathfinder',
-      'sentinel-1c',
-      'spectrum-flight-1',
-      'starship-flight-5',
-    ]);
+    // No 3D craft exists for these (Starship Flight 5 is drawn by the launch scenes, and
+    // Spectrum flights 1 and 2 have no flight block).
+    expect(generic.sort()).toEqual(['spectrum-flight-1', 'spectrum-flight-2', 'starship-flight-5']);
   }, 60_000);
 });
 

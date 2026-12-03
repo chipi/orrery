@@ -24,6 +24,8 @@ export interface PadSmokeSite {
   holeHalfM: number;
   /** Radius of the engine cluster at the nozzle exits (m). */
   clusterM: number;
+  /** The trench has its one mouth at +z (Baikonur's pits). */
+  oneSided?: boolean;
 }
 
 export interface PadSmokePuff {
@@ -135,7 +137,7 @@ export function padSmokeAt(
   let z: number;
   if (trench) {
     // out of one mouth or the other, fanning a little as it leaves
-    const side = hash(i, 6, seed) < 0.5 ? 1 : -1;
+    const side = site.oneSided || hash(i, 6, seed) < 0.5 ? 1 : -1;
     const fan = (hash(i, 1, seed) - 0.5) * 0.7;
     const d = site.trenchHalfM + wallJetM(speed, age);
     x = Math.sin(fan) * d;

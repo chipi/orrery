@@ -377,6 +377,7 @@ function leoScene(m: MissionRec): Scene {
 function l2Scene(m: MissionRec): Scene {
   const c = getEarthOrbitCoast(m.id);
   if (!c?.l2) throw new Error('no L2 descriptor');
+  const pt = c.l2.point ?? 'L2';
   const D = c.l2.distanceKm;
   const k = 1 / D;
   const P = ([x, y, z]: Vec3): Pt => ({ x: (x + 0.4 * z) * k, y: (-0.8 * y + 0.45 * z) * k });
@@ -421,12 +422,12 @@ function l2Scene(m: MissionRec): Scene {
       { p: path[0]!, label: 'LAUNCH', kind: 'launch' },
       {
         p: path[path.length - 1]!,
-        label: `L2 ${liss ? 'LISSAJOUS' : 'HALO'}${c.l2.insertionPlanned ? ' (PLANNED)' : ''}`,
+        label: `${pt} ${liss ? 'LISSAJOUS' : 'HALO'}${c.l2.insertionPlanned ? ' (PLANNED)' : ''}`,
         kind: 'arrival',
       },
     ],
     fit: [...path, ...halo, ...moon],
-    caption: `${m.transit_days} D · SUN–EARTH L2 · 1.5 MILLION KM · PATH AND ${liss ? 'LISSAJOUS ORBIT' : 'HALO'} SCHEMATIC`,
+    caption: `${m.transit_days} D · SUN–EARTH ${pt} · 1.5 MILLION KM · PATH AND ${liss ? 'LISSAJOUS ORBIT' : 'HALO'} SCHEMATIC`,
   };
   return scene;
 }
@@ -449,7 +450,8 @@ function placeholderScene(m: MissionRec): Scene {
 export function sceneFor(m: MissionRec): Scene {
   if (m.dest === 'MOON' && m.flight) return cislunarScene(m);
   if (m.dest === 'EARTH') return getEarthOrbitCoast(m.id) ? leoScene(m) : placeholderScene(m);
-  if (m.dest === 'L2') return getEarthOrbitCoast(m.id)?.l2 ? l2Scene(m) : placeholderScene(m);
+  if (m.dest === 'L2' || m.dest === 'L1')
+    return getEarthOrbitCoast(m.id)?.l2 ? l2Scene(m) : placeholderScene(m);
   if (m.flight) return helioScene(m);
   return placeholderScene(m);
 }

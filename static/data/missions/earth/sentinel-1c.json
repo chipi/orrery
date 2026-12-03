@@ -45,6 +45,10 @@
       "role": "launcher"
     },
     {
+      "id": "sentinel-1c",
+      "role": "spacecraft"
+    },
+    {
       "id": "kourou-zlv",
       "role": "launch-site"
     }

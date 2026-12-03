@@ -1694,7 +1694,7 @@
   {
     "id": "lisa-pathfinder",
     "agency": "ESA",
-    "dest": "EARTH",
+    "dest": "L1",
     "status": "FLOWN",
     "year": 2015,
     "sector": "gov",
@@ -1751,5 +1751,15 @@
     "color": "#119955",
     "crewed": false,
     "outcome": "failure"
+  },
+  {
+    "id": "spectrum-flight-2",
+    "agency": "Isar Aerospace",
+    "dest": "EARTH",
+    "status": "FLOWN",
+    "year": 2026,
+    "sector": "private",
+    "color": "#119955",
+    "crewed": false
   }
 ]

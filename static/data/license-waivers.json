@@ -57,6 +57,18 @@
       "decided_at": "2026-11-27"
     },
     {
+      "scope": "/images/missions/spectrum-flight-1/01",
+      "justification": "Orrery's own rendering of its Spectrum launcher model (the fleet entry's slot 02 picture), as the mission hero: no free photograph of Spectrum exists. The operator chose it over the Andøya aerial on 2026-12-03; the caption says it is a rendering.",
+      "reviewer": "chipi",
+      "decided_at": "2026-12-03"
+    },
+    {
+      "scope": "/images/missions/spectrum-flight-2/01",
+      "justification": "Orrery's own rendering of its Spectrum launcher model, the same picture as flight 1's hero, as the mission hero: no free photograph of Spectrum exists. The caption says it is a rendering.",
+      "reviewer": "chipi",
+      "decided_at": "2026-12-03"
+    },
+    {
       "scope": "/images/fleet-galleries/spectrum/02",
       "justification": "Second Orrery rendering of the same Spectrum model, the whole vehicle; the same waiver as slot 01 (operator, 2026-11-27).",
       "reviewer": "chipi",

@@ -196,7 +196,7 @@ describe('the Worlds INDEX sites on the real manifest (T2)', () => {
   it('every launch pad is a fleet launch-site entry with a thumb', () => {
     const dir = 'static/data/fleet/launch-site';
     const pads = readdirSync(dir).map((f) => f.replace(/\.json$/, ''));
-    expect(pads.length).toBe(43);
+    expect(pads.length).toBe(44);
     for (const id of pads) expect(thumbOf('fleet', id), id).not.toBeNull();
   });
 });
@@ -248,7 +248,7 @@ describe('the station, belt, fleet, program and museum lists on the real manifes
           expect(existsSync(join('static', path as string)), `${e.id} -> ${mid}`).toBe(true);
         }
       }
-    expect(rows).toBe(457); // +11: vega links lisa-pathfinder, ixv and aeolus, vega-c sentinel-1c and biomass, spectrum spectrum-flight-1, kourou-zlv all five Vega payloads (2026-12-03); +3: proton-k, salyut-7 and baikonur-200 link salyut-7, +4: soyuz-t, soyuz-u, baikonur-1-5 and salyut-7 link soyuz-t-13 (2026-12-01); +2: energia and buran link buran-1k1, +1: baikonur-110 links it (2026-11-29); +3: saturn-v, skylab and lc-39a link skylab-1 (2026-12-01); +3: soyuz-u, soyuz-7k-ok and baikonur-1-5 link soyuz-19 (2026-12-01)
+    expect(rows).toBe(465); // +5: the five ESA payload fleet entries link their own mission (lisa-pathfinder, ixv, aeolus, sentinel-1c, biomass; 2026-12-03); +3: spectrum links spectrum-flight-2, andoya links spectrum-flight-1 and spectrum-flight-2 (2026-12-03); +11: vega links lisa-pathfinder, ixv and aeolus, vega-c sentinel-1c and biomass, spectrum spectrum-flight-1, kourou-zlv all five Vega payloads (2026-12-03); +3: proton-k, salyut-7 and baikonur-200 link salyut-7, +4: soyuz-t, soyuz-u, baikonur-1-5 and salyut-7 link soyuz-t-13 (2026-12-01); +2: energia and buran link buran-1k1, +1: baikonur-110 links it (2026-11-29); +3: saturn-v, skylab and lc-39a link skylab-1 (2026-12-01); +3: soyuz-u, soyuz-7k-ok and baikonur-1-5 link soyuz-19 (2026-12-01)
   });
 
   it('every fleet entry has a thumb (hardware lists link only fleet ids)', () => {

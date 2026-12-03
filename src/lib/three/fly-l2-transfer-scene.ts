@@ -68,6 +68,10 @@ export interface L2TransferSceneOptions {
   orbitKm?: OrbitSize;
   /** The course corrections, days after launch: a marker on the path at each. */
   burnsDays?: readonly number[];
+  /** L1 puts the Sun beyond the point, on +X; L2 (default) puts it behind the Earth, on −X. */
+  point?: 'L1' | 'L2';
+  /** The day the craft leaves the Earth after raising its own orbit (see `l2PathShare`). */
+  departDays?: number;
   /** The craft model (the /fleet showcase), shown while the camera is near it. */
   buildCraft?: () => THREE.Group | null;
   earthTextureUrl?: string;
@@ -191,6 +195,9 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(portraitFov(FOV, opts.aspect), opts.aspect, 10, 1e7);
   const D = opts.distanceKm;
+  // The path, the point and its loop always lie on +X; only the Sun changes side.
+  const sunSide = opts.point === 'L1' ? 1 : -1;
+  const departDays = opts.departDays ?? 0;
 
   // Lines a fixed number of pixels wide (a GL line is one pixel): every material needs the canvas
   // size, set here and on each resize.
@@ -247,7 +254,7 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
   };
 
   const sun = new THREE.DirectionalLight(0xfff2d8, 2.6);
-  sun.position.set(-1, 0.05, 0.1).multiplyScalar(1e6);
+  sun.position.set(sunSide, 0.05, 0.1).multiplyScalar(1e6);
   scene.add(sun);
   scene.add(new THREE.AmbientLight(0x223044, 0.7));
 
@@ -307,11 +314,12 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
     });
   }
   const moon = new THREE.Mesh(new THREE.SphereGeometry(R_MOON_KM, 48, 48), moonMat);
-  // Placed each frame from the date: the Sun lies along −X, so the Moon's angle round the Earth is
-  // 180° plus its age (Moon minus Sun in ecliptic longitude), counter-clockwise seen from +Y.
+  // Placed each frame from the date: with the Sun along −X the Moon's angle round the Earth is
+  // 180° plus its age (Moon minus Sun in ecliptic longitude), counter-clockwise seen from +Y; with
+  // the Sun along +X (L1) it is the age alone.
   const placeMoon = (days: number): void => {
     const age = moonPhase(new Date(opts.launchUtcMs + days * 86_400_000)).ageDeg;
-    const a = Math.PI + (age * Math.PI) / 180;
+    const a = (sunSide < 0 ? Math.PI : 0) + (age * Math.PI) / 180;
     moon.position.set(MOON_ORBIT_KM * Math.cos(a), 0, -MOON_ORBIT_KM * Math.sin(a));
   };
   placeMoon(0);
@@ -323,13 +331,16 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
   moonLabel.position.set(-MOON_ORBIT_KM * 0.71, 0, MOON_ORBIT_KM * 0.71);
   scene.add(moonLabel);
 
-  // The Sun's direction.
+  // The Sun's direction: behind the Earth for L2; for L1 beyond the point, off the path's side.
   const sunLabel = labelSprite(opts.labels.sun, '#ffd27a');
-  sunLabel.position.set(-0.55 * D, 0, 0);
+  const sunZ = sunSide < 0 ? 0 : 0.42 * D;
+  sunLabel.position.set(sunSide < 0 ? -0.55 * D : 0.56 * D, 0, sunZ);
   scene.add(sunLabel);
   scene.add(
     wideLine(
-      [new THREE.Vector3(-0.08 * D, 0, 0), new THREE.Vector3(-0.5 * D, 0, 0)],
+      sunSide < 0
+        ? [new THREE.Vector3(-0.08 * D, 0, 0), new THREE.Vector3(-0.5 * D, 0, 0)]
+        : [new THREE.Vector3(0.1 * D, 0, sunZ), new THREE.Vector3(0.52 * D, 0, sunZ)],
       0xffd27a,
       1.6,
       0.4,
@@ -374,9 +385,10 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
     flownGeo.setPositions(flownXyz.slice(0, k * 3));
   };
   // A diamond on the path at each course correction.
-  for (const day of opts.burnsDays ?? []) {
+  // Burns before the departure raise the orbit at the path's start: no marker.
+  for (const day of (opts.burnsDays ?? []).filter((d) => d > departDays)) {
     const mark = diamondSprite(0x8fb0ff, 0.016);
-    mark.position.copy(curve.getPointAt(l2PathShare(day, opts.totalDays)));
+    mark.position.copy(curve.getPointAt(l2PathShare(day, opts.totalDays, departDays)));
     scene.add(mark);
   }
   fitLines();
@@ -412,7 +424,9 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
 
   function frame(f: number): void {
     const days = f * opts.totalDays;
-    const share = l2PathShare(days, opts.totalDays);
+    const share = l2PathShare(days, opts.totalDays, departDays);
+    // The shots follow the cruise, not the weeks of orbit raising before it.
+    const cruiseDays = Math.max(0, days - departDays);
     placeMoon(days);
     moonDot.position.copy(moon.position);
     const craftPos = curve.getPointAt(share);
@@ -420,8 +434,8 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
     setFlown(Math.round(share * pathPts.length));
 
     // Shot: 0 = beside the craft, 1 = the Earth–Moon system, 2 = the whole way to L2.
-    const pullOut = smooth(0.15, 2.5, days);
-    const wide = smooth(2.5, 10, days);
+    const pullOut = smooth(0.15, 2.5, cruiseDays);
+    const wide = smooth(2.5, 10, cruiseDays);
     // The departure keeps the Earth in frame: aim two-thirds of the way out to the craft.
     const near = craftPos.clone().multiplyScalar(0.66);
     const mid = new THREE.Vector3(craftPos.x * 0.5, craftPos.y * 0.5, craftPos.z * 0.5);
@@ -439,7 +453,7 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
     const dist = Math.exp(logD);
     // Near the Earth the camera sits sunward of the craft, so its lit side shows; it swings to
     // the high three-quarter view of the whole system as it pulls back.
-    const dir = new THREE.Vector3(-0.9, 0.35, 0.8)
+    const dir = new THREE.Vector3(0.9 * sunSide, 0.35, 0.8)
       .normalize()
       .lerp(new THREE.Vector3(-0.25, 0.62, 1).normalize(), pullOut)
       .normalize();

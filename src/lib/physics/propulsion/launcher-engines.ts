@@ -581,6 +581,42 @@ export const LAUNCHER_ENGINES: Record<string, LauncherEngineSpec> = {
       S('Stage 3', 'HM7', 1, 1, 'single'),
     ],
   },
+  vega: {
+    name: 'Vega',
+    agency: 'ESA / Avio',
+    confidence: 'high',
+    sources: [
+      'https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Vega_launcher',
+      'https://en.wikipedia.org/wiki/Vega_(rocket)',
+      'https://en.wikipedia.org/wiki/P80_(rocket_stage)',
+      'https://en.wikipedia.org/wiki/Zefiro_(rocket_stage)',
+    ],
+    stages: [
+      S('P80 (Stage 1)', 'P80 (solid)', 1, 1, 'single'),
+      S('Zefiro 23 (Stage 2)', 'Zefiro 23 (solid)', 1, 1, 'single'),
+      S('Zefiro 9 (Stage 3)', 'Zefiro 9 (solid)', 1, 1, 'single'),
+      S('AVUM (Stage 4)', 'RD-843', 1, 1, 'single', { note: 'UDMH / N2O4, 2.45 kN, restartable.' }),
+    ],
+  },
+  'vega-c': {
+    name: 'Vega C',
+    agency: 'ESA / Avio',
+    confidence: 'high',
+    sources: [
+      'https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Vega-C',
+      'https://en.wikipedia.org/wiki/Vega_C',
+      'https://en.wikipedia.org/wiki/P120C',
+      'https://en.wikipedia.org/wiki/Zefiro_(rocket_stage)',
+    ],
+    stages: [
+      S('P120C (Stage 1)', 'P120C (solid)', 1, 1, 'single'),
+      S('Zefiro 40 (Stage 2)', 'Zefiro 40 (solid)', 1, 1, 'single'),
+      S('Zefiro 9 (Stage 3)', 'Zefiro 9 (solid)', 1, 1, 'single'),
+      S('AVUM+ (Stage 4)', 'RD-843', 1, 1, 'single', {
+        note: 'UDMH / N2O4, 2.42 kN, restartable.',
+      }),
+    ],
+  },
   h3: {
     name: 'H3 (H3-22)',
     agency: 'JAXA',

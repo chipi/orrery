@@ -75,6 +75,9 @@ export const ENGINE_PROPELLANT_CLASS: Record<string, PropellantClass> = {
   'RL10A-3-3A': 'hydrolox',
   'RL10B-2': 'hydrolox',
   'RL10C-1': 'hydrolox',
+  'P120C (solid)': 'solid',
+  'P80 (solid)': 'solid',
+  'RD-843': 'hypergolic',
   'Rocketdyne A-7': 'alcohol',
   'RS-25': 'hydrolox',
   'RS-27A': 'kerosene',
@@ -106,6 +109,9 @@ export const ENGINE_PROPELLANT_CLASS: Record<string, PropellantClass> = {
   'YF-75': 'hydrolox',
   'YF-75D': 'hydrolox',
   'YF-77': 'hydrolox',
+  'Zefiro 23 (solid)': 'solid',
+  'Zefiro 40 (solid)': 'solid',
+  'Zefiro 9 (solid)': 'solid',
 };
 
 /** The class of an engine designation, or null for one not in the table. */

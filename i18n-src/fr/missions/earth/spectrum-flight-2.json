@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 2",
+  "vehicle": "Spectrum (vol 2)",
+  "payload": "Cinq CubeSats (CyBEEsat, TriSat-S, Platform 6, FramSat-1, SpaceTeamSat1) et l'expérience « Let It Go » de Dcubed, restée sur l'étage ; masses non publiées",
+  "delta_v": "Non publié ; une orbite de transfert de 180 x 500 km, circularisée à environ 500 km, héliosynchrone",
+  "type": "VOL DE FUSÉE ORBITALE · CUBESATS DÉPLOYÉS",
+  "first": "Le premier lancement orbital d'Isar ; l'ESA le qualifie de premier lancement orbital depuis l'Europe continentale",
+  "description": "Le Spectrum d'Isar Aerospace, une fusée à deux étages de 28 m de haut dotée de neuf moteurs Aquila au premier étage et d'un Aquila à tuyère à vide au second, a effectué sa deuxième mission, « Onward and Upward », depuis l'Andøya Spaceport, en Norvège, le 5 septembre 2026, décollant à 20:12 UTC (22:12 heure locale), son premier lancement de nuit. La fusée a placé sa charge utile sur une orbite de transfert de 180 x 500 km, puis l'étage supérieur l'a circularisée à environ 500 km, la cible héliosynchrone ; les satellites ont été déployés environ deux heures après le décollage. Elle emportait cinq CubeSats choisis par le DLR Microlauncher Competition, avec le soutien d'ESA Boost! : CyBEEsat (TU Berlin, Allemagne), TriSat-S (université de Maribor, Slovénie), Platform 6 (EnduroSat, Bulgarie), FramSat-1 (NTNU, Norvège) et SpaceTeamSat1 (TU Wien Space Team, Autriche), plus l'expérience « Let It Go » de Dcubed (Allemagne), qui ne s'est pas séparée et est restée sur l'étage. L'ESA l'a qualifié de premier lancement orbital depuis l'Europe continentale. Le vol 1 avait été perdu 30 secondes après le décollage en mars 2025 ; ce lancement avait été reporté plusieurs fois plus tôt en 2026 (une panne du système de fluides, une fuite, la météo et un bateau dans la zone d'exclusion).",
+  "events": [
+    {
+      "met": 0,
+      "label": "DÉCOLLAGE",
+      "note": "Spectrum décolle de l'Andøya Spaceport le 5 septembre 2026 à 20:12 UTC (22:12 heure locale), son premier lancement de nuit.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0833,
+      "label": "SATELLITES DÉPLOYÉS",
+      "note": "Environ deux heures après le décollage, les cinq CubeSats sont déployés à environ 500 km (Isar, via Space.com) ; l'expérience « Let It Go » reste sur l'étage.",
+      "type": "nominal"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "lisa-pathfinder",
+  "agency": "ESA",
+  "agency_full": "European Space Agency",
+  "sector": "gov",
+  "dest": "L1",
+  "color": "#003247",
+  "year": 2015,
+  "status": "FLOWN",
+  "departure_date": "2015-12-03",
+  "arrival_date": "2017-06-30",
+  "transit_days": 50,
+  "round_trip": false,
+  "vehicle": "Vega (VV06)",
+  "payload": "LISA Pathfinder gravitational-wave technology demonstrator, about 1,910 kg at launch, with a separable propulsion module",
+  "delta_v": "Not published; six apogee-raising burns by the propulsion module, then about six weeks to L1",
+  "data_quality": "good",
+  "credit": "Sources: ESA launch timeline (liftoff 2015-12-03 04:04:00 GMT, separation from the fourth stage at L+01:45:33, orbit raising in mid-December, a six-week cruise to a point 1.5 million km from Earth towards the Sun, propulsion module jettisoned in January, science from March); ESA Science & Technology page on the launch and journey to L1 (Vega from Europe's Spaceport; initial orbit 200 km by 1,540 km at about 6.5 deg; six manoeuvres raising the apogee); ESA LISA Pathfinder overview (propulsion module jettisoned 22 January 2016; science phase 1 March 2016 to 30 June 2017, originally planned for six months; a 500,000 km by 800,000 km orbit around the first Sun-Earth Lagrange point, 1.5 million km from Earth); ESA news on the end of the mission (concluded 30 June 2017; final command 18 July 2017; relative acceleration of the test masses about ten billionths of a billionth of Earth's gravity; low-frequency requirement beaten by more than three times, high-frequency by more than 100); ESA LISA Pathfinder news text seen in search results, not opened as a page (first test mass released 15 February 2016, second on 16 February); Wikipedia (launch mass 1,910 kg; operational position at L1 reached 22 January 2016). Source conflicts: the Wikipedia list of Vega launches gives 1,906 kg for the payload against 1,910 kg in the LISA Pathfinder article; the first is not used. The ESA overview describes the L1 orbit as 500,000 km by 800,000 km, a Lissajous or halo orbit around L1 rather than a point. Filed under the Sun-Earth L1 destination (operator 2026-12-03). The orbit raising, from ESA's Rocket Science blog (posts 2515, 2519, 2527, 2542, 2561): ARM1 on the morning of 7 December, ARM2 7 December 17:21 UTC, ARM3 8 December 07:31 UTC, ARM4 planned for 8 December 21:02 UTC, ARM5 planned for 9 December 23:55 UTC (apogee above 120,000 km by 11 December), ARM6, the departure burn, 12 December at 06:18 CET; a correction of +7 m/s on 13 December. ESA Operations, 'LISA Pathfinder arrives at its worksite': one of two planned final burns, on 20 January 2016, and the propulsion module's separation on 22 January at 11:30 GMT. ESA's operations page calls the L1 orbit a halo and its fact sheet a Lissajous orbit; /fly draws a schematic Lissajous orbit. This replaces the earlier 'mid-December' start, which the blog's dates contradict. Derived, not published: the day counts (met_days), the 50 transit days (3 December 2015 to 22 January 2016; the old 575 counted to the end of operations) and the times of ARM1 and the two corrections, drawn as whole days.",
+  "links": [
+    {
+      "l": "LISA Pathfinder — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/LISA_Pathfinder",
+      "t": "intro"
+    },
+    {
+      "l": "LISA Pathfinder overview — ESA",
+      "u": "https://www.esa.int/Science_Exploration/Space_Science/LISA_Pathfinder_overview",
+      "t": "core"
+    },
+    {
+      "l": "LISA Pathfinder: launch and journey to L1 — ESA Science & Technology",
+      "u": "https://sci.esa.int/web/lisa-pathfinder/-/56436-lisa-pathfinder-launch-and-journey-to-l1",
+      "t": "core"
+    },
+    {
+      "l": "LISA Pathfinder launch timeline — ESA",
+      "u": "https://www.esa.int/Enabling_Support/Operations/LISA_Pathfinder_launch_timeline",
+      "t": "deep"
+    },
+    {
+      "l": "LISA Pathfinder to conclude trailblazing mission — ESA Science & Technology",
+      "u": "https://sci.esa.int/web/lisa-pathfinder/-/59238-lisa-pathfinder-to-conclude-trailblazing-mission",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "vega",
+      "role": "launcher"
+    },
+    {
+      "id": "lisa-pathfinder",
+      "role": "spacecraft"
+    },
+    {
+      "id": "kourou-zlv",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Vega AVUM fourth stage",
+      "source": "ESA LISA Pathfinder launch timeline: liftoff 04:04:00 GMT, separation from the fourth stage at L+01:45:33; ESA Science & Technology: initial orbit 200 km by 1,540 km at about 6.5 degrees."
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch from Kourou",
+        "description": "3 December 2015 at 04:04 UTC, Vega flight VV06 from French Guiana."
+      },
+      {
+        "met_days": 0.0733,
+        "type": "separation",
+        "label": "Separation from Vega",
+        "description": "1 hour 45 minutes 33 seconds after liftoff, into an orbit of 200 km by 1,540 km at about 6.5 degrees."
+      },
+      {
+        "met_days": 4,
+        "type": "phasing",
+        "label": "Orbit raising begins",
+        "description": "From 7 to 12 December 2015 the propulsion module made six burns that raised the apogee; the sixth sent the spacecraft on its way to L1."
+      },
+      {
+        "met_days": 50,
+        "type": "arrival",
+        "label": "Arrival at L1",
+        "description": "On 22 January 2016, 50 days after launch, the spacecraft reached its orbit around the Sun-Earth L1 point, 1.5 million km from Earth, and jettisoned the propulsion module."
+      },
+      {
+        "met_days": 74,
+        "type": "phasing",
+        "label": "Test masses released",
+        "description": "The first test mass was freed from its holding device on 15 February 2016 and the second on 16 February; both floated free inside the spacecraft."
+      },
+      {
+        "met_days": 89,
+        "type": "phasing",
+        "label": "Science operations begin",
+        "description": "The science phase started on 1 March 2016. It was planned for six months and ran for 16."
+      },
+      {
+        "met_days": 575,
+        "type": "arrival",
+        "label": "Mission concluded",
+        "description": "Operations ended on 30 June 2017; the final command followed on 18 July."
+      }
+    ]
+  }
+}

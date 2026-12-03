@@ -59,6 +59,13 @@ const FLY_CRAFT: Record<string, readonly [string, string]> = {
   jwst: ['observatories', 'jwst'],
   euclid: ['observatories', 'euclid'],
   gaia: ['observatories', 'gaia'],
+  // ESA Earth observers and the L1 pathfinder (showcase/esa-earth-observers.ts); LISA Pathfinder
+  // coasts to L1 with its propulsion module still stacked (it separated on arrival).
+  'lisa-pathfinder': ['esa-earth-observers', 'buildLisaPathfinder'],
+  ixv: ['esa-earth-observers', 'buildIxv'],
+  aeolus: ['esa-earth-observers', 'buildAeolus'],
+  'sentinel-1c': ['esa-earth-observers', 'buildSentinel1'],
+  biomass: ['esa-earth-observers', 'buildBiomass'],
   'spektr-rg': ['observatories', 'spektr-rg'],
   hitomi: ['observatories', 'hitomi'],
   'xmm-newton': ['observatories', 'xmm-newton'],

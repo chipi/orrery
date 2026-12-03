@@ -104,6 +104,9 @@ export const FLAGSHIP_IDS = new Set<string>([
   'h3',
   'm-v',
   'ariane-1',
+  // Vega and Vega C from their launch kits and the Vega C user's manual (2026-12-03).
+  'vega',
+  'vega-c',
   'delta-ii',
   'atlas-centaur',
   'atlas-agena',
@@ -123,6 +126,8 @@ export const FLAGSHIP_IDS = new Set<string>([
   'energia',
   // Skylab 1's two-stage Saturn V (operator 2026-12-01).
   'saturn-v-skylab',
+  // Spectrum: published thrust and flight 2's event times, estimated masses (operator 2026-12-03).
+  'spectrum',
 ]);
 
 interface FleetRef {

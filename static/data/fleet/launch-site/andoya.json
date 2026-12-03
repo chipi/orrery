@@ -1,0 +1,37 @@
+{
+  "id": "andoya",
+  "name": "Andøya Spaceport",
+  "category": "launch-site",
+  "agency": "Andøya Space",
+  "country": "Norway",
+  "manufacturer": "Andøya Space",
+  "first_flight": "2025-03-30",
+  "status": "ACTIVE",
+  "era": "2011-now",
+  "epoch": "commercial-era",
+  "lat": 69.1087,
+  "lon": 15.5887,
+  "best_known_for": "Isar Aerospace's Spectrum launch site in Norway, on an Arctic range that has fired sounding rockets since 1962",
+  "credit": "Andøya Spaceport, run by Andøya Space (formerly Andøya Rocket Range and Andøya Space Center), Norway. The orbital pad ('Orbital Launch Pad A') is at Nordmela on the south of the island, 69.1087 N, 15.5887 E: coordinates from Wikipedia (Andøya Space, https://en.wikipedia.org/wiki/And%C3%B8ya_Space) and orbitalradar.com, not confirmed on an official page. The old rocket range near Andenes is at 69.294 N, 16.021 E. Andøya Spaceport was inaugurated on 2 November 2023; Isar Aerospace signed for exclusive use of a pad for up to 20 years on 14 April 2021 (Isar's press release). Range history: the first sounding rocket, Ferdinand 1, flew on 18 August 1962, and more than 1,200 sounding and suborbital rockets have flown since (Wikipedia). Reachable inclinations 87.4 to 108 degrees, polar and sun-synchronous, launching north over the Norwegian Sea (Wikipedia). first_flight is the orbital pad's first launch, Spectrum flight 1 on 2025-03-30; the range itself dates from 1962. Spectrum's two flights from here: 2025-03-30 (lost after about 30 s) and 2026-09-05 (reached orbit; ESA, Isar Aerospace). None of the four pictures shows the orbital pad: they show the old range, the buildings near Andenes and the ALOMAR observatory (Commons descriptions: 'View over Oksebåsen, the area Andøya Space Center is located', 'View to Andøya Rocket Range on summer', 'Andoya rocket center', 'ALOMAR outside Andenes, 2008'); no freely licensed picture of the pad was found. Checked 2026-12-03.",
+  "links": [
+    {
+      "l": "Andøya Space — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/And%C3%B8ya_Space",
+      "t": "intro"
+    },
+    {
+      "l": "Isar Aerospace achieves first launch to orbit from continental Europe — ESA",
+      "u": "https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Isar_Aerospace_achieves_first_launch_to_orbit_from_continental_Europe",
+      "t": "core"
+    },
+    {
+      "l": "Spectrum takes flight and clears the launch pad — ESA",
+      "u": "https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Spectrum_takes_flight_and_clears_the_launch_pad",
+      "t": "deep"
+    }
+  ],
+  "linked_missions": [
+    "spectrum-flight-1",
+    "spectrum-flight-2"
+  ]
+}

@@ -7,7 +7,7 @@
  * mission-direction.test.ts).
  */
 
-import type { OpeningId } from '$lib/orbital/ascent-director';
+import type { CoverId, OpeningId } from '$lib/orbital/ascent-director';
 
 /** The film look of a flight's time: 16 mm film, video, or today's clean long-lens coverage. */
 export type Era = 'film16' | 'video' | 'digital';
@@ -277,6 +277,20 @@ export const OPENING_VARIETY: Readonly<Record<string, OpeningId>> = {
   jwst: 'pad_wide', // ariane-5
   euclid: 'pad_wide', // falcon-9
 };
+
+/**
+ * The low cloud a launch really had, in place of the seeded cover, where the weather record says.
+ * The deck is low cloud only; high cirrus is not drawn. Source: NWS Melbourne, "Apollo Launch
+ * Weather Conditions" (weather.gov/smg/apollo).
+ */
+export const LAUNCH_COVER: Readonly<Record<string, CoverId>> = {
+  apollo8: 'clear', // "Cld: SCTxxx(Ci) Vis: 10SM": scattered cirrus, no low cloud
+};
+
+/** The low cloud of a mission's launch from its weather record, if one is curated. */
+export function missionLaunchCover(id: string): CoverId | undefined {
+  return LAUNCH_COVER[id];
+}
 
 /** The opening a mission's launch must use for variety, if any. */
 export function missionOpening(id: string): OpeningId | undefined {

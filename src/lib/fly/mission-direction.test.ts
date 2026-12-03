@@ -9,6 +9,7 @@ import {
   eraOf,
   missionDirection,
   missionTone,
+  missionLaunchCover,
   missionOpening,
   missionSignature,
   OPENING_VARIETY,
@@ -176,5 +177,26 @@ describe('mission direction (ADR-101)', () => {
     expect(eraOf(1985)).toBe('film16');
     expect(eraOf(1997)).toBe('video');
     expect(eraOf(2021)).toBe('digital');
+  });
+});
+
+describe('launch cover from the weather record', () => {
+  it('Apollo 8 launches with no low cloud deck (NWS: scattered cirrus only)', () => {
+    expect(missionLaunchCover('apollo8')).toBe('clear');
+    const plan = buildDirectorPlan({
+      vehicleId: 'saturn-v',
+      missionId: 'apollo8',
+      seed: 'apollo8',
+      events: [],
+      maxQt: 80,
+      duration: 700,
+      altAt: () => 0,
+      force: { cover: missionLaunchCover('apollo8') },
+    } as never);
+    expect(plan.conditions.cover).toBe('clear');
+    expect(plan.conditions.coverage).toBeLessThan(0.13);
+  });
+  it('a mission with no record keeps the seeded cover', () => {
+    expect(missionLaunchCover('apollo10')).toBeUndefined();
   });
 });

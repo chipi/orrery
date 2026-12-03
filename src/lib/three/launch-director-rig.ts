@@ -9,7 +9,7 @@
  * and seeking never jump.
  */
 
-import { missionOpening, missionSignature } from '$lib/fly/mission-direction';
+import { missionLaunchCover, missionOpening, missionSignature } from '$lib/fly/mission-direction';
 import type { AscentScene } from './ascent-scene';
 import {
   directorTimesOnPlayClock,
@@ -113,7 +113,10 @@ export function createLaunchDirector(o: LaunchDirectorOptions): LaunchDirector {
     payloadInBay: profile.payloadInBay === true,
     speed: o.speed ?? 5,
     reducedMotion: o.reducedMotion,
-    force: o.force,
+    force: {
+      ...o.force,
+      cover: o.force?.cover ?? (o.missionId ? missionLaunchCover(o.missionId) : undefined),
+    },
     towerUp:
       profile.id === 'saturn-v' && !!o.missionId && missionSignature(o.missionId) === 'tower_up',
   });

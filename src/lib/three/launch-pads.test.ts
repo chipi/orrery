@@ -15,7 +15,9 @@ const VEH_M: Record<PadVariant, number> = {
   shuttle: 56,
   sls: 98,
   soyuz: 46,
+  'soyuz-els': 46,
   proton: 58,
+  energia: 58.8,
   'f9-39a': 70,
   'f9-cat': 70,
   'f9-te': 70,
@@ -156,6 +158,44 @@ describe('pad builders (G4)', () => {
     b.dispose();
   });
 
+  it('the Kourou Soyuz gantry is 52 m and parks 80 m from the table (ESA, Soyuz mobile gantry)', () => {
+    const b = buildPad(spec('soyuz-els'), 46, VEH_LEN);
+    b.group.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(b.group.getObjectByName('pad-tower')!);
+    const m = 46 / VEH_LEN;
+    expect(box.max.y * m).toBeGreaterThan(50);
+    expect(box.max.y * m).toBeLessThan(56);
+    expect(box.getCenter(new THREE.Vector3()).x * m).toBeCloseTo(-80, 0);
+    // no Baikonur service cabins: with the arms fallen, nothing stands within 40 m above 20 m
+    const near = new THREE.Box3();
+    b.update(10);
+    b.group.updateMatrixWorld(true);
+    b.group.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const bb = new THREE.Box3().setFromObject(o);
+      if (bb.max.y * m > 20 && Math.min(Math.abs(bb.min.x), Math.abs(bb.max.x)) * m < 40)
+        near.union(bb);
+    });
+    expect(near.isEmpty()).toBe(true);
+    b.dispose();
+  });
+
+  it('Site 110: the rotating tower is 145 - 60 m, its lightning towers 185 m (RussianSpaceWeb, Site 110)', () => {
+    const vehM = VEH_M.energia;
+    const b = buildPad(spec('energia'), vehM, VEH_LEN);
+    b.group.updateMatrixWorld(true);
+    const m = vehM / VEH_LEN;
+    const tower = new THREE.Box3().setFromObject(b.group.getObjectByName('pad-tower')!);
+    expect(tower.max.y * m).toBeGreaterThan(82);
+    expect(tower.max.y * m).toBeLessThan(90);
+    // turned away on its 60 m rail: clear of the stack
+    expect(tower.max.x * m).toBeLessThan(-25);
+    const all = new THREE.Box3().setFromObject(b.group);
+    expect(all.max.y * m).toBeGreaterThan(180);
+    expect(all.max.y * m).toBeLessThan(190);
+    b.dispose();
+  });
+
   it('the Falcon strongback leans 1.5 degrees before liftoff and 45 degrees after', () => {
     const b = buildPad(spec('f9-te'), 70, VEH_LEN);
     const sb = b.group.getObjectByName('pad-tower') as THREE.Object3D;
@@ -226,7 +266,7 @@ describe('seen from above, the pad has no slabs that are not there', () => {
   // The rocket stands on the hardstand over a roofed trench: Baikonur's stands sit over an open
   // pit and the LC-39 launchers stand on a raised deck, so those keep the open slot.
   const covered = variants.filter(
-    (v) => !['soyuz', 'proton', 'apollo-lut', 'sls', 'shuttle'].includes(v),
+    (v) => !['soyuz', 'soyuz-els', 'proton', 'energia', 'apollo-lut', 'sls', 'shuttle'].includes(v),
   );
   it.each(covered)('%s: the trench is roofed between the launch mount and its exits', (v) => {
     const b = buildPad(spec(v), VEH_M[v], VEH_LEN);
@@ -241,7 +281,7 @@ describe('seen from above, the pad has no slabs that are not there', () => {
     }
     b.dispose();
   });
-  it.each(['soyuz', 'proton'] as const)(
+  it.each(['soyuz', 'soyuz-els', 'proton'] as const)(
     '%s: the pit opens under the rocket and out to one side only',
     (v) => {
       const b = buildPad(spec(v), VEH_M[v], VEH_LEN);

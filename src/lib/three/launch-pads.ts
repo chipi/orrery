@@ -69,6 +69,19 @@ const VEGA_GANTRY_PARK_M = 80;
 // support arms), where the 19.6 m strap-ons end: the same height on Vostok-K as on Soyuz-2.
 const R7_WAIST_M = 19.6;
 const PROTON_TOWER_ROLLBACK_M = 340;
+// ELS, Kourou (ESA, Soyuz mobile gantry): the 52 m gantry, to the top of its curved roof, rolls back
+// 80 m from the launch table about an hour before launch. Its 22 x 26 m footprint is an ESTIMATE
+// read from ESA's rollback photos. The table and its four support arms are Baikonur's.
+const ELS_GANTRY_M = 52;
+const ELS_GANTRY_PARK_M = 80;
+// Site 110, Baikonur, as rebuilt for Energia-Buran (RussianSpaceWeb, Site 110; Wikipedia, Site
+// 110): the N1's 145 m rotating service tower, cut down by 60 m, turns away from the stack on a
+// circular rail 60 m across; a stationary fuelling tower and an escape tower were added beside the
+// stack; the N1's lightning towers stood 185 m. Where each stands round the stack is an ESTIMATE
+// from launch photos of 15 November 1988 (Buran on the stack's +z side, launcher-models.ts).
+const ENERGIA_RST_M = 145 - 60;
+const ENERGIA_RAIL_R_M = 30;
+const ENERGIA_LIGHTNING_M = 185;
 
 /** Main-tower height above the vehicle's base, metres, for a pad and a vehicle of vehM metres.
  *  Fixed figures: LUT 380 ft (Wikipedia, Launch Complex 39), 39A FSS + mast 350 ft, the SLS
@@ -85,6 +98,10 @@ export function padTowerHeightM(spec: PadSpec, vehM: number): number {
       return 108;
     case 'soyuz':
       return 1.6 * vehM;
+    case 'soyuz-els':
+      return ELS_GANTRY_M;
+    case 'energia':
+      return ENERGIA_RST_M;
     case 'proton':
       return PROTON_TOWER_M;
     case 'f9-39a':
@@ -510,9 +527,13 @@ function shuttle(kit: Kit): void {
   });
 }
 
-function soviet(kit: Kit, variant: 'soyuz' | 'proton'): void {
+function soviet(kit: Kit, variant: 'soyuz' | 'soyuz-els' | 'proton' | 'energia'): void {
   const { mats, vehM } = kit;
-  if (variant === 'soyuz') {
+  if (variant === 'energia') {
+    energia(kit);
+    return;
+  }
+  if (variant === 'soyuz' || variant === 'soyuz-els') {
     ground(kit, 70, 70, 12, 70, 'pit');
     // the four support arms hold the core at its waist, and fall outward at T+0
     const holdY = R7_WAIST_M;
@@ -541,6 +562,27 @@ function soviet(kit: Kit, variant: 'soyuz' | 'proton'): void {
           g.quaternion.setFromAxisAngle(axis, lean - fall * (lean + 1.35));
         },
       );
+    }
+    if (variant === 'soyuz-els') {
+      // drawn as an open frame, not a closed box: a liftoff camera can stand where it parks
+      addStatic(
+        kit,
+        (a) => {
+          a.lattice(-ELS_GANTRY_PARK_M, 0, 22, 26, ELS_GANTRY_M - 3, mats.steel);
+          towerCrown(a, -ELS_GANTRY_PARK_M, ELS_GANTRY_M - 3, 22, mats.steel);
+        },
+        'pad-tower',
+      );
+      addStatic(kit, (a) => {
+        for (const [x, z] of [
+          [-52, -40],
+          [52, -40],
+          [-52, 40],
+          [52, 40],
+        ] as const)
+          a.mast(x, z, 1.6 * vehM, mats.steel);
+      });
+      return;
     }
     // the two service cabins, rolled back
     addStatic(kit, (a) => {
@@ -579,6 +621,37 @@ function soviet(kit: Kit, variant: 'soyuz' | 'proton'): void {
       a.mast(-40, -40, 1.4 * vehM, mats.steel);
     });
   }
+}
+
+/** Energia-Buran on Site 110: the stack stands on its launch table over the N1's trench, the
+ *  stationary fuelling tower and the escape tower on the orbiter's side, the cut-down rotating
+ *  tower turned away on its rail, four lightning towers round the pad. */
+function energia(kit: Kit): void {
+  const { mats, vehM } = kit;
+  ground(kit, 110, 110, 16, 120, 'open');
+  addStatic(
+    kit,
+    (a) => {
+      const x = -(ENERGIA_RAIL_R_M + 8);
+      a.lattice(x, -14, 16, 16, ENERGIA_RST_M - 3, mats.steel);
+      towerCrown(a, x, ENERGIA_RST_M - 3, 16, mats.steel);
+    },
+    'pad-tower',
+  );
+  addStatic(kit, (a) => {
+    // the stationary fuelling tower beside the orbiter's wing, with its crew-access arm to the
+    // hatch, and the escape tower behind it: heights ESTIMATES against the 58.8 m stack
+    a.lattice(24, 14, 9, 9, 1.1 * vehM, mats.steel);
+    a.box(12, 0.62 * vehM, 12, 16, 2, 2.4, mats.steel);
+    a.lattice(26, 30, 6, 6, 0.75 * vehM, mats.steel);
+    for (const [x, z] of [
+      [-80, -80],
+      [80, -80],
+      [-80, 80],
+      [80, 80],
+    ] as const)
+      a.mast(x, z, ENERGIA_LIGHTNING_M, mats.steel);
+  });
 }
 
 /** The strongback rests against the stack and tilts away: 1.5 degrees before liftoff, 45 at it. */
@@ -847,7 +920,9 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
       shuttle(kit);
       break;
     case 'soyuz':
+    case 'soyuz-els':
     case 'proton':
+    case 'energia':
       soviet(kit, spec.variant);
       break;
     case 'f9-39a':

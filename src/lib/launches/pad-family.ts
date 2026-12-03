@@ -16,7 +16,9 @@ export type PadVariant =
   | 'shuttle'
   | 'sls'
   | 'soyuz'
+  | 'soyuz-els'
   | 'proton'
+  | 'energia'
   | 'f9-39a'
   | 'f9-cat'
   | 'f9-te'
@@ -42,7 +44,9 @@ export const VARIANT_FAMILY: Record<PadVariant, PadFamily> = {
   shuttle: 'apollo-shuttle',
   sls: 'apollo-shuttle',
   soyuz: 'soviet',
+  'soyuz-els': 'soviet',
   proton: 'soviet',
+  energia: 'soviet',
   'f9-39a': 'spacex',
   'f9-cat': 'spacex',
   'f9-te': 'spacex',
@@ -77,7 +81,9 @@ export const PAD_SITE_FAMILY: Record<string, EraRule | null> = {
   'plesetsk-41-1': always('soyuz'),
   'plesetsk-43': always('soyuz'),
   'vostochny-1s': always('soyuz'),
-  'kourou-els': always('soyuz'),
+  'kourou-els': always('soyuz-els'),
+  // Site 110 as rebuilt for Energia-Buran (1987-88); the N1 pads before it are not modelled.
+  'baikonur-110': (y) => (y < 1987 ? null : 'energia'),
   // SpaceX
   'cape-canaveral-slc-40': (y) => (y < 2010 ? 'cape-classic' : y < 2023 ? 'f9-te' : 'f9-cat'),
   'vandenberg-slc-4e': (y) => (y < 2013 ? 'cape-classic' : 'f9-te'),
@@ -107,7 +113,6 @@ export const PAD_SITE_FAMILY: Record<string, EraRule | null> = {
   // Deliberately generic: no pad reference worth a family
   alcantara: null,
   andoya: null,
-  'baikonur-110': null,
   hammaguir: null,
   'naro-space-center': null,
   palmachim: null,

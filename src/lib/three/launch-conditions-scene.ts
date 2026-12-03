@@ -723,32 +723,34 @@ export function attachLaunchConditions(
       disposables.push(flame);
       tongues.push({ g, flame });
     }
+    PIT_FIRE.forEach((k, i) => {
+      const len = tongueLen * (0.55 - 0.12 * i);
+      const flame = createRocketFlame([[0, 0]], len * 0.2, len, 'kerosene', 4.5);
+      const g = flame.group;
+      g.traverse((o) => {
+        o.renderOrder = OVER_GROUND;
+      });
+      // the jet's own halo whites out the pad in daylight; the pad's glow already lights the base
+      g.children.forEach((o) => {
+        if (o instanceof THREE.Sprite) o.visible = false;
+      });
+      // the jet fires down its -y: turned to rise, leaning out along the pit
+      g.rotation.x = Math.PI - 0.3 - 0.15 * i;
+      g.position.set(0, -groundDrop, k * site.trenchHalfM * perM);
+      g.visible = false;
+      scene.add(g);
+      owned.push(g);
+      disposables.push(flame);
+      pitFire.push({ g, flame });
+    });
   });
-  // Baikonur's pit opens under the rocket and out to one side; its mouth is far off the pad
-  // camera's frame, so Vostok's strap-ons lit with no fire in it (storyboard 5). In liftoff footage
-  // the fire boils up out of the pit beside the rocket: a row of fire along the pit from the stand
-  // out (ESTIMATE: spacing and size, to footage).
-  // each a hot yellow heart (even k) in an orange body
-  const pitFire = (site.oneSided ? [0.12, 0.3, 0.5].flatMap((k) => [k, k]) : []).map((k, j) => {
-    const sp = new THREE.Sprite(
-      new THREE.SpriteMaterial({
-        map: glowTex,
-        color: j % 2 ? 0xff8a2a : 0xffd27a,
-        fog: false,
-        transparent: true,
-        opacity: 0,
-        blending: THREE.NormalBlending,
-        depthWrite: false,
-      }),
-    );
-    sp.position.set(0, tongueLen * 0.12 - groundDrop, k * site.trenchHalfM * perM);
-    sp.renderOrder = OVER_GROUND + (j % 2 ? 0 : 1);
-    sp.visible = false;
-    scene.add(sp);
-    owned.push(sp);
-    disposables.push(sp.material);
-    return sp;
-  });
+  // Baikonur's pit (Soyuz, Proton; Kourou's ELS copies it) opens under the rocket and out to one
+  // side; its mouth is far off the pad camera's frame, so Vostok's strap-ons lit with no fire in it
+  // (storyboard 5). In liftoff footage the fire boils up out of the pit beside the rocket: jets
+  // rising from the pit along its length, leaning away from the stand (ESTIMATE: count, spacing,
+  // height and lean, to footage).
+  const PIT_FIRE = site.oneSided ? [0.1, 0.24, 0.4] : [];
+  const pitFire: { g: THREE.Group; flame: RocketFlame }[] = [];
   for (let i = 0; i < N; i++) {
     const sp = new THREE.Sprite(
       new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, opacity: 0 }),
@@ -851,11 +853,10 @@ export function attachLaunchConditions(
         const flick = 1 + 0.08 * Math.sin(t * 23 + g.position.z);
         g.scale.set(0.6 + 0.4 * blow, (0.4 + 0.6 * blow) * flick, 0.6 + 0.4 * blow);
       }
-      pitFire.forEach((sp, i) => {
-        sp.visible = blow > 0.02;
-        const flick = 1 + 0.12 * Math.sin(t * 19 + (i >> 1) * 2.1);
-        sp.scale.setScalar(tongueLen * (0.3 + 0.35 * blow) * flick * (i % 2 ? 1 : 0.45));
-        (sp.material as THREE.SpriteMaterial).opacity = Math.min(1, 1.3 * blow);
+      pitFire.forEach(({ g, flame }, i) => {
+        flame.update(t + i * 0.41, blow > 0.02 ? blow : 0);
+        const flick = 1 + 0.1 * Math.sin(t * 17 + i * 2.1);
+        g.scale.set(0.7 + 0.3 * blow, (0.5 + 0.5 * blow) * flick, 0.7 + 0.3 * blow);
       });
       pool.visible = glowSprite.visible;
       poolMat.opacity = (0.9 + 0.6 * fire) * lit * nearPad * boost;

@@ -96,6 +96,8 @@
     landedHoldS?: number;
     /** The mission's ADR-101 signature moment (the shadow shot plays in the landed hold). */
     signature?: Signature | null;
+    /** The landing's beat (flight-beats.ts), told over the landed hold. */
+    landedCaption?: { label?: string; note?: string } | null;
   }
   let {
     profile,
@@ -111,6 +113,7 @@
     landedActions,
     landedHoldS = LANDED_HOLD_S,
     signature = null,
+    landedCaption = null,
   }: Props = $props();
 
   const summary: DescentSummary = $derived(precomputedSummary ?? integrateDescent(profile));
@@ -236,6 +239,7 @@
 
   // Begin the touchdown flash. The real handoff (onComplete) fires when it ends.
   let landed = $state(false);
+  let holding = $state(false);
   const complete = () => {
     if (done || flashing || landed) return;
     if (landedActions) {
@@ -330,6 +334,7 @@
         if (playing && !externalClock) t = Math.min(duration, t + dt * speed);
         const hold = advanceLandedHold(holdT, { t, duration, dt, playing, holdS: landedHoldS });
         holdT = hold.holdT;
+        holding = holdT > 0;
         if (playing && hold.over) complete();
         applyState();
         if (flashing) {
@@ -411,6 +416,12 @@
     >
   </div>
   <div class="caption"><ShotCaption caption={DESCENT_CAPTIONS[liveShot]} /></div>
+  {#if holding && landedCaption?.note}
+    <p class="beat-caption" data-testid="descent-beat-caption">
+      {#if landedCaption.label}<b>{landedCaption.label}</b>{/if}
+      {landedCaption.note}
+    </p>
+  {/if}
 
   <!-- EDL indicators — parachute + retro lamps (planetary), or the Earth capsule
        blackout → drogue → main sequence (RFC-034 §13). -->
@@ -637,6 +648,30 @@
   .descent.hud-hidden .readouts {
     opacity: 0;
     pointer-events: none;
+  }
+  /* A film's subtitle: the lower third, as on the coast, kept when the HUD is hidden. */
+  .beat-caption {
+    position: absolute;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 32px));
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(3, 8, 18, 0.55);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+    color: rgba(234, 250, 255, 0.88);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .beat-caption b {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.12em;
   }
   .flash {
     position: absolute;

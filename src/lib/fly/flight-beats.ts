@@ -11,8 +11,9 @@
  *  `whole_earth` (a cislunar flight): from the craft, the whole Earth through the crew's lens.
  *  `caption` (an Earth-orbit coast): the coast's own shots hold; the clock slows and the caption
  *  tells the moment.
+ *  `landed` (a landing): the caption plays over the hold on the landed craft.
  */
-export type BeatView = 'window_sunrise' | 'whole_earth' | 'caption';
+export type BeatView = 'window_sunrise' | 'whole_earth' | 'caption' | 'landed';
 
 export interface FlightBeat {
   /** Mission elapsed seconds of the moment (from liftoff, as the source gives it). */
@@ -62,6 +63,17 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       event: 2,
       source:
         'Friendship 7 air-to-ground transcript (Spacelog, mercury6.spacelog.org), 01:15:24 GET, at his first orbital sunrise: "I am in a big mass of some very small particles, that are brilliantly lit up like they\'re luminescent. I never saw anything like it." Later: "They\'re very slow; they\'re not going away from me more than maybe 3 or 4 miles per hour."',
+    },
+  ],
+  apollo11: [
+    {
+      metS: 102 * 3600 + 45 * 60 + 58,
+      view: 'landed',
+      spanS: 0,
+      wallS: 0,
+      event: 3,
+      source:
+        'Apollo 11 Lunar Surface Journal, "The First Lunar Landing" (apollojournals.org/alsj/a11/a11.landing.html): contact light 102:45:40, engine stop, then Armstrong at 102:45:58, "Houston, Tranquility Base here. The Eagle has landed."',
     },
   ],
   apollo17: [

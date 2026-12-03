@@ -126,6 +126,7 @@
   import { trajectoryType, type TrajectoryType } from '$lib/fly/trajectory-type';
   import { missionSignature, missionTone } from '$lib/fly/mission-direction';
   import { LANDED_HOLD_S } from '$lib/fly/landed-hold';
+  import { flightBeats } from '$lib/fly/flight-beats';
   import {
     applyMissionToPage,
     applyPlanSelectionMoonToPage,
@@ -308,6 +309,14 @@
     scenarioToLoaded(defaultScenarioBase, defaultScenarioOverlay),
   );
   let missionEvents: MissionEvent[] = $state(defaultScenarioOverlay.events as MissionEvent[]);
+  let landedBeatEvent = $derived.by(() => {
+    const b = flightBeats(mission.id ?? '').find((x) => x.view === 'landed');
+    // /fly's event list adds the planned burns, so the beat's event is found by its time, not
+    // its index in the mission file.
+    if (!b || !missionEvents.length) return null;
+    const d = b.metS / 86_400;
+    return missionEvents.reduce((a, e) => (Math.abs(e.met - d) < Math.abs(a.met - d) ? e : a));
+  });
 
   // ─── Launch pre-roll (RFC-034 §11 / Track A) — USER CHOICE from the opening ─
   // The #86 opening cinematic shows as before (planetary-orbits backdrop). When
@@ -3832,6 +3841,7 @@
       externalClock={true}
       landedHoldS={missionTone(mission.id ?? '') === 'loss' ? 0 : LANDED_HOLD_S}
       signature={missionSignature(mission.id ?? '')}
+      landedCaption={landedBeatEvent}
       onComplete={handleTouchdown}
     />
   {/await}

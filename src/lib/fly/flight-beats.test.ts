@@ -20,7 +20,7 @@ describe('flight beats', () => {
       for (const b of beats) {
         expect(b.source.length, id).toBeGreaterThan(20);
         expect(b.event, id).toBeGreaterThanOrEqual(-1);
-        if (b.view === 'whole_earth') continue;
+        if (b.view === 'whole_earth' || b.view === 'landed') continue;
         const coast = getEarthOrbitCoast(id);
         expect(coast, id).toBeTruthy();
         expect(b.insertMetS, id).toBeGreaterThan(0);
@@ -52,6 +52,13 @@ describe('flight beats', () => {
     expect(beatInView('freedom-7', 'caption', 241)).toBe(b);
     // Shepard names Okeechobee at 00:04:21: inside the beat.
     expect(beatAt([b], 261)).toBe(b);
+  });
+
+  it('Apollo 11 tells the landing over the landed hold with its TOUCHDOWN event', () => {
+    const [b] = flightBeats('apollo11');
+    expect(b.view).toBe('landed');
+    expect(b.metS).toBe(369958);
+    expect(b.event).toBe(3);
   });
 
   it('plays the window over its screen seconds and eases back to the given rate', () => {

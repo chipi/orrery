@@ -284,7 +284,7 @@ export const OPENING_VARIETY: Readonly<Record<string, OpeningId>> = {
  * Weather Conditions" (weather.gov/smg/apollo).
  */
 export const LAUNCH_COVER: Readonly<Record<string, CoverId>> = {
-  apollo8: 'clear', // "Cld: SCTxxx(Ci) Vis: 10SM": scattered cirrus, no low cloud
+  apollo8: 'clear', // "Cld: SCTxxx(Ci) Vis: 10SM": only scattered cirrus reported
 };
 
 /** The low cloud of a mission's launch from its weather record, if one is curated. */

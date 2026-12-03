@@ -368,8 +368,9 @@ export function flyCraftInOrbit(missionId: string | undefined): THREE.Group | nu
 /**
  * Voskhod 2's Volga airlock, inflated over the descent sphere's entry hatch for Leonov's EVA and
  * jettisoned before retrofire, so only the orbiting craft carries it. Russian Space Web
- * ("Voskhod-2 EVA"): about 2.5 m long inflated, 1.2 m outside diameter, rigid rings at both ends
- * (ESTIMATE from those figures and photographs of the flight article).
+ * ("Voskhod-2 design", russianspaceweb.com/voskhod2-design.html): "2.5 meters long" fully
+ * extended, "outer diameter of the airlock was 1.2 meters"; rigid rings at both ends (ESTIMATE
+ * from photographs of the flight article).
  */
 function addVolgaAirlock(craft: THREE.Group): void {
   const hatch = craft.getObjectByName('entry-hatch');

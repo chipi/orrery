@@ -1596,13 +1596,18 @@
   // Animation always rides the free-return arc; HUDs surface the
   // loaded mission's identity strings around it.
   let scState = $derived(spacecraftPos(simDay, arcTimeline, outPts, retPts));
+  // Orbit-only flights (Apollo 8, 10) have no return profile; their flight record's TEI holds them
+  // at the Moon just the same.
+  let teiMetDays = $derived(
+    returnProfile?.teiMetDays ??
+      mission.flight?.events?.find((e) => e.type === 'tei')?.met_days ??
+      null,
+  );
   let phase = $derived(
     flyPhaseKey(
       scState.phase,
       !mission.sunTarget,
-      returnProfile
-        ? { metDays: simDay - arcTimeline.dep_day, teiMetDays: returnProfile.teiMetDays }
-        : undefined,
+      teiMetDays != null ? { metDays: simDay - arcTimeline.dep_day, teiMetDays } : undefined,
     ),
   );
   // PhasePanel modal state — opens when the user clicks the HUD phase

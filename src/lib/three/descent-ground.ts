@@ -209,12 +209,17 @@ export function makeGroundTexture(body: GroundBody): THREE.Texture | null {
 const PERIODS = [5, 0.5, 0.05, 0.005];
 const FAR_PERIOD = 50;
 
+/** Snow round the landing site (scene origin), for a land landing in winter: white ground broken
+ *  by dark forest from the patch layer, faded out by `SNOW_KM` so the far globe keeps its map. */
+const SNOW_KM = [1200, 2200];
+
 /** Patch the body sphere's standard material so its albedo carries the detail layers. */
 export function applyGroundDetail(
   mat: THREE.MeshStandardMaterial,
   body: GroundBody,
   tex: THREE.Texture,
   unitsPerKm = 1,
+  snow = false,
 ): void {
   const look = LOOK[body];
   mat.onBeforeCompile = (sh) => {
@@ -223,6 +228,7 @@ export function applyGroundDetail(
     sh.uniforms.uRelief = { value: look.relief };
     sh.uniforms.uRipples = { value: look.ripples };
     sh.uniforms.uWater = { value: look.waterMask ? 1 : 0 };
+    sh.uniforms.uSnow = { value: snow ? 1 : 0 };
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vGW;')
       .replace(
@@ -239,6 +245,7 @@ uniform vec3 uPatch;
 uniform float uRelief;
 uniform float uRipples;
 uniform float uWater;
+uniform float uSnow;
 const float PER[5] = float[5](${[...PERIODS, look.far ? FAR_PERIOD : 0].map((p) => (p * (look.periodScale ?? 1) * unitsPerKm).toFixed(4)).join(', ')});`,
       )
       .replace(
@@ -274,10 +281,17 @@ const float PER[5] = float[5](${[...PERIODS, look.far ? FAR_PERIOD : 0].map((p) 
   float shade = 1.0 + uRelief * 0.55 * hh + uRipples * 0.35 * rr;
   vec3 tint = vec3(1.0) + uPatch * pp * 2.0;
   diffuseColor.rgb *= mix(vec3(1.0), clamp(tint, 0.25, 2.0) * clamp(shade, 0.25, 1.9), land);
+  if (uSnow > 0.5) {
+    float near = 1.0 - smoothstep(${(SNOW_KM[0] * unitsPerKm).toFixed(1)}, ${(SNOW_KM[1] * unitsPerKm).toFixed(1)}, length(vGW.xz));
+    float forest = smoothstep(-0.05, 0.12, pp);
+    vec3 snowCol = mix(vec3(0.86, 0.88, 0.9), vec3(0.16, 0.19, 0.16), forest * 0.75);
+    diffuseColor.rgb = mix(diffuseColor.rgb, snowCol * clamp(shade, 0.6, 1.3), land * near);
+  }
 }`,
       );
   };
-  mat.customProgramCacheKey = () => `ground-${body}-${unitsPerKm}-${look.far ? 'far' : ''}`;
+  mat.customProgramCacheKey = () =>
+    `ground-${body}-${unitsPerKm}-${look.far ? 'far' : ''}-${snow ? 'snow' : ''}`;
 }
 
 /** Rocks scattered round the touchdown point: one instanced draw call. */

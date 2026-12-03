@@ -57,6 +57,10 @@ const SMALL_BODIES = new Set<DescentBody>(['comet_67p', 'itokawa', 'ryugu', 'ben
 
 /** Drawn craft size on a small body (m): the real spacecraft, not the exaggerated planetary stack. */
 const SMALL_CRAFT_M = 6;
+/** Land landings on snow: Voskhod 2 came down on 19 March 1965 in "the frozen taiga" 180 km north
+ *  of Perm, the rescuers reaching the crew through chest-deep snow (Russian Space Web, "Voskhod-2
+ *  lands in the wild", russianspaceweb.com/voskhod2-landing.html). */
+const SNOW_SITES = new Set(['voskhod-2']);
 const PHILAE_M = 1;
 
 const R_BODY_KM: Record<DescentBody, number> = {
@@ -404,7 +408,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     shape?.mesh ?? new THREE.Mesh(new THREE.SphereGeometry(rBody, 128, 128), bodyMat);
   if (!shape && hasGroundDetail(body)) {
     const gt = makeGroundTexture(body);
-    if (gt) applyGroundDetail(bodyMat, body, gt);
+    if (gt) applyGroundDetail(bodyMat, body, gt, 1, SNOW_SITES.has(opts.siteId));
   }
   if (body === 'moon') applyLunarLambert(bodyMat);
   bodyMesh.position.set(0, -rBody, 0);

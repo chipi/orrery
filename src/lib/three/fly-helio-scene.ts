@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { farBodyScale } from './far-body-scale';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
@@ -193,6 +194,9 @@ export interface HelioSceneHandles {
    *  its orbit ring takes the highlight colour, the body is drawn larger and stays visible
    *  when the moon layer is off. */
   setTargetMoon: (name: string | null) => void;
+  /** During a flyby (`cam` set): every body but the planet nearest `ship`, and its moons, drawn no
+   *  wider than a point from `cam` (far-body-scale.ts). Null restores the overview sizes. */
+  capFarBodies: (cam: THREE.Vector3 | null, ship: THREE.Vector3) => void;
   /** Show a body the mission only passes (Gaspra, Ida, Lutetia…) at a scene position, or hide it
    *  with null. One mesh, rebuilt when the body changes; the flyby cinema places it. */
   setEncounterBody: (
@@ -888,6 +892,37 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     }
   }
 
+  const bodyRadius = (m: THREE.Mesh): number => {
+    if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+    return m.geometry.boundingSphere?.radius ?? 0;
+  };
+  function capFarBodies(cam: THREE.Vector3 | null, ship: THREE.Vector3): void {
+    const planets: [string, THREE.Mesh][] = [
+      ['earth', earthMesh],
+      [activeDestinationId, destinationMesh],
+      ...contextPlanets,
+    ];
+    let subject: string | null = null;
+    if (cam) {
+      let best = Infinity;
+      for (const [id, m] of planets) {
+        const d = m.visible ? m.position.distanceToSquared(ship) : Infinity;
+        if (d < best) [best, subject] = [d, id];
+      }
+    }
+    for (const [id, m] of planets) {
+      const far = cam && id !== subject;
+      m.scale.setScalar(far ? farBodyScale(bodyRadius(m), m.position.distanceTo(cam)) : 1);
+    }
+    for (const e of moonEntries) {
+      const base = isTargetMoon(e) ? MOON_TARGET_SCALE : 1;
+      const far = cam && e.spec.parent !== subject && !isTargetMoon(e);
+      e.mesh.scale.setScalar(
+        far ? farBodyScale(bodyRadius(e.mesh), e.mesh.position.distanceTo(cam), base) : base,
+      );
+    }
+  }
+
   function applyContextVisibility(): void {
     for (const [id, mesh] of contextPlanets) {
       const isActiveDest = id === activeDestinationId;
@@ -1187,6 +1222,7 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     setMoonsVisible,
     updateMoonsForParent,
     setTargetMoon,
+    capFarBodies,
     setEncounterBody,
   };
 }

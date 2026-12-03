@@ -1798,6 +1798,11 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         helioMission.scModel.rotation.set(0, 0, 0);
       }
     }
+    // A flyby is about one body: the others are points of light, not neighbours.
+    helioHandles.capFarBodies(
+      currentFrameFlybyMet != null && !bridge.isMoonMission ? camera.position : null,
+      scSprite.position,
+    );
 
     // A kinetic impact (DART into Dimorphos): from a day before to just after the impact, the
     // moonlet beside its primary, the craft closing on it, then a flash and nothing (loss of

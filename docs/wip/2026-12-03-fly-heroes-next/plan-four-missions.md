@@ -10,7 +10,7 @@ they go on a board or into a `source` line; the science review checks them again
 
 | Order | Mission | Post date | Why now | Biggest unknown |
 |---|---|---|---|---|
-| 1 | BepiColombo | 9–10 Dec | Mercury orbit 21 Nov; MPO and Mio separate 9–10 Dec | `FLIGHT_BEATS` views are crewed-flight views; an interplanetary caption beat may be new work |
+| 1 | BepiColombo | 9–10 Dec | Mercury orbit 21 Nov; MPO and Mio separate 9–10 Dec | the whole story (nine flybys and the arrival); captions over interplanetary flybys may be new work |
 | 2 | Gemini 7 / 6A | 15 Dec | 61 years since the first crewed rendezvous | neither mission has flight events, and there is no rendezvous profile |
 | 3 | JWST | 25 Dec | 5 years since launch | how the L2 flight looks on /fly today |
 | 4 | Voyager 1 | any time | one light-day from Earth, 18 Nov | the /fly flight ends at Saturn in 1980 |
@@ -18,23 +18,41 @@ they go on a board or into a `source` line; the science review checks them again
 
 ## 1. BepiColombo (`static/data/missions/mercury/bepicolombo.json`)
 
-The flight has the launch, the Earth and Venus flybys, the six Mercury flybys and orbit insertion
-at MET 2954 d (2026-11-21, which matches ESA).
+**The whole story, one hero per encounter** (operator, 2026-12-03). This is an exception to the
+runbook's "one or two heroes": BepiColombo's film is its nine flybys and the arrival, each a short
+beat where the clock slows, the shared flyby shot plays and a caption tells the moment, then the
+cruise speeds on. The flight's event METs already match the dates below (launch 2018-10-20).
 
-| Candidate | MET | Source | Stages it |
-|---|---|---|---|
-| **Mercury orbit insertion**, 2026-11-21 18:27 UTC; the burn ran short (software glitch), leaving a longer first orbit | 2954 d | ESA arrival updates (primary) | the existing orbit-insertion callout and arrival shot |
-| Earth flyby, the M-CAM selfie looking back at Earth, 2020-04-10 about 04:25 UTC, about 12,700 km (*verify*) | 538 d | ESA flyby release | flyby shots; the M-CAM is a real onboard camera |
-| First Mercury flyby, 2021-10-01 about 23:34 UTC, 199 km, first M-CAM images of Mercury (*verify*) | 1077 d | ESA release | flyby shots |
+| # | Moment | Date (MET) | What the caption tells | Source |
+|---|---|---|---|---|
+| 1 | Launch, Ariane 5 from Kourou | 2018-10-20 (0 d) | two orbiters stacked on one transfer module, a 7-year trip to the innermost planet | ESA launch release |
+| 2 | Earth flyby | 2020-04-10 (538 d) | the M-CAM selfie of Earth falling behind; flown while the team worked from home in the first lockdown (*verify*) | ESA flyby release |
+| 3 | Venus flyby 1 | 2020-10-15 (726 d) | about 10,700 km (*verify*) | ESA |
+| 4 | Venus flyby 2 | 2021-08-10 (1025 d) | about 550 km, the closest of the cruise (*verify*) | ESA |
+| 5 | **Mercury flyby 1** | 2021-10-01 (1077 d) | first sight of Mercury, 199 km (*verify*) | ESA |
+| 6 | Mercury flyby 2 | 2022-06-23 (1342 d) | about 200 km (*verify*) | ESA |
+| 7 | Mercury flyby 3 | 2023-06-19 (1703 d) | about 236 km (*verify*) | ESA |
+| 8 | **Mercury flyby 4** | 2024-09-04 (2146 d) | the closest, about 165 km, the first view of the south pole; after the April 2024 thruster power fault that moved arrival from Dec 2025 to Nov 2026 (*verify*) | ESA |
+| 9 | Mercury flyby 5 | 2024-12-01 (2234 d) | north-pole craters in permanent shadow (*verify*) | ESA |
+| 10 | Mercury flyby 6 | 2025-01-08 (2272 d) | the last flyby, about 295 km (*verify*) | ESA |
+| 11 | **Mercury orbit insertion** | 2026-11-21 18:27 UTC (2954 d) | the transfer module gone, captured; the burn ran short (software glitch), a longer first orbit | ESA arrival updates (primary) |
+| 12 | Epilogue | 9–10 Dec 2026 | MPO and Mio separate; science from April 2027 | ESA arrival updates |
 
-Recommendation: hero 1 is orbit insertion, hero 2 is the first Mercury flyby through the M-CAM.
+The bold rows are the three to make the strongest (first sight, closest, arrival); the rest are
+caption beats over the shared flyby shot.
 
 Before the board:
 
-- The event label "Mercury orbit insertion + spacecraft separation" puts separation on 21 Nov;
-  ESA gives 9–10 December. Fix the label and description (all 14 locales; science review).
-- Check what the arrival plays like today (render around 0.97–1.0). Whether a caption can play over
-  the interplanetary arrival with today's beat views goes on the board's card, priced.
+- Check what the flight plays like today: render each flyby's minutes on the GPU. Do the shared
+  flyby shots (`flyby-shots.ts`, `flyby-shot-schedule.ts`) play for all nine encounters, including
+  the two Venus flybys, or only some?
+- Caption beats in `FLIGHT_BEATS` are built for crewed Earth-orbit, cislunar and descent views;
+  a caption over an interplanetary flyby may be new work. Price it on the board's card.
+- The event label "Mercury orbit insertion + spacecraft separation" puts separation on 21 Nov; ESA
+  gives 9–10 Dec. Fix the label and description (14 locales, science review), and decide whether
+  the epilogue (row 12) is a caption after arrival or only post text.
+- Every *verify* figure goes through the science review against ESA's flyby releases before it
+  goes in a caption.
 
 ## 2. Gemini 7 / 6A (`static/data/missions/earth/gemini7.json`, `gemini6a.json`)
 

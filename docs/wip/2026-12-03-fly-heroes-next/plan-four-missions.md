@@ -13,7 +13,7 @@ they go on a board or into a `source` line; the science review checks them again
 | 1 | BepiColombo | 9–10 Dec | Mercury orbit 21 Nov; MPO and Mio separate 9–10 Dec | the whole story (nine flybys and the arrival); captions over interplanetary flybys may be new work |
 | 2 | Gemini 7 / 6A | 15 Dec | 61 years since the first crewed rendezvous | neither mission has flight events, and there is no rendezvous profile |
 | 3 | JWST | 25 Dec | 5 years since launch | how the L2 flight looks on /fly today |
-| 4 | Voyager 1 | any time | one light-day from Earth, 18 Nov | the /fly flight ends at Saturn in 1980 |
+| 4 | Voyager 1 | any time | one light-day from Earth, 18 Nov | extending the flight past Saturn; the Pale Blue Dot view |
 | 5 | Chang'e 3 | 14 Dec | 13 years since the landing | the descent and the landed hold today |
 
 ## 1. BepiColombo (`static/data/missions/mercury/bepicolombo.json`)
@@ -92,21 +92,34 @@ and whether the separation can use the existing launch-to-coast hand-off.
 
 ## 4. Voyager 1 (`static/data/missions/saturn/voyager-1.json`)
 
-The /fly flight ends at Saturn (arrival 1980-11-12, `transit_days` 1164). The news, one light-day
-on 2026-11-18, and the Pale Blue Dot (1990-02-14) are both after that arrival, so neither can be
-shown without extending the flight past Saturn. That is a scope decision for the operator.
+**Decided (operator, 2026-12-03): the flight goes on past Saturn, and the Pale Blue Dot is the key
+shot.** Today the /fly flight ends at Saturn (arrival 1980-11-12, `transit_days` 1164); the
+extension is the main build cost and is priced on the board.
 
-| Candidate | Time | Source | In today's flight? |
-|---|---|---|---|
-| Io's volcanoes found at the Jupiter flyby, 1979-03-05 (Morabito's image, 1979-03-09) | 546 d | JPL | yes |
-| Titan at 6,500 km, then Saturn, 1980-11-12 | 1164 d | JPL | yes |
-| The Pale Blue Dot, 1990-02-14, about 6 billion km | about 4,545 d | JPL / Sagan | no, after arrival |
-| Heliopause, 2012-08-25 | about 12,775 d | JPL | no |
-| **One light-day from Earth**, 2026-11-18 | about 17,970 d | NASA release (two sources disagree by 2 h on the time) | no |
+| # | Moment | Date (MET from 1977-09-05) | What the frame and caption show | Source |
+|---|---|---|---|---|
+| 1 | Jupiter, Io's volcanoes | 1979-03-05 (546 d) | the flyby; the plume Morabito found in an image on 1979-03-09 | JPL |
+| 2 | Titan, then Saturn | 1980-11-12 (1164 d) | Titan at about 6,500 km bends the path out of the ecliptic: no more planets, the way out begins | JPL; the event's own description |
+| 3 | **The Pale Blue Dot** (key shot) | 1990-02-14 (about 4,545 d; *verify* the time of the Earth frame) | from about 6 billion km (about 40 AU), the narrow-angle camera turned back toward the Sun: Earth a speck of less than a pixel inside a band of scattered sunlight; part of the 60-frame Family Portrait, the last images Voyager 1 ever took (the cameras were switched off afterwards) | JPL Photojournal PIA00452; NASA; Sagan, *Pale Blue Dot* (1994) |
+| 4 | Heliopause | 2012-08-25 (about 12,773 d) | out of the Sun's bubble into interstellar space | JPL / NASA 2013 |
+| 5 | **One light-day** (the ending) | 2026-11-18 (about 17,971 d) | about 25.9 billion km; a signal takes 24 h to arrive | NASA release (check the time: two outlets differ by 2 h) |
 
-Recommendation: decide first whether the flight goes on past Saturn. If it does, the light-day is
-the hero and the Pale Blue Dot the second; if not, Io's volcanoes and Titan are the heroes, and the
-light-day goes in the post's text instead of the film.
+How the key shot is staged: from behind the craft, the camera turns with the scan platform toward
+the inner Solar System, then cuts to the narrow-angle camera's view (its real focal length, as
+Apollo 17's Blue Marble uses the crew's 250 mm lens: *verify* 1,500 mm for the NAC). The Sun is a
+glare, scattered light makes the band, and the Earth is the one dot in it. No caption over the dot;
+the caption comes after, with Sagan's line only if a source gives it exactly.
+
+Build cost to price on the board:
+
+- **Extending the flight**: a post-Saturn leg in the interplanetary profile out to 2026 (about
+  160 AU), the events for rows 3–5 in 14 locales, and how the master clock carries 46 years of
+  cruise without the film dragging (the beats slow the clock, the cruise between them runs fast).
+- **The Pale Blue Dot view**: a new beat view, looking back sunward from 40 AU with the Earth,
+  Venus and the Sun's glare where they really were on 1990-02-14. Check first whether the
+  `whole_earth` lens view or the helio cruise shot (`helio-cruise-shot.ts`) can be reused before
+  building one (the runbook's "reuse before building").
+- Science review of every figure, the PIA00452 time and any Sagan quote.
 
 ## 5. Chang'e 3 (`static/data/missions/moon/change3.json`)
 

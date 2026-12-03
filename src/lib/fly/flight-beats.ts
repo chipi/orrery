@@ -13,8 +13,11 @@
  *  tells the moment.
  *  `landed` (a landing): the caption plays over the hold on the landed craft.
  *  `liftoff` (a launch): the caption plays over the first `spanS` seconds off the pad.
+ *  `craft_beam` (an Earth-orbit coast): close off the craft's beam, what it had out for the
+ *  moment across the frame (Voskhod 2's airlock); the caption tells the moment.
  */
-export type BeatView = 'window_sunrise' | 'whole_earth' | 'caption' | 'landed' | 'liftoff';
+export type BeatView =
+  'window_sunrise' | 'whole_earth' | 'caption' | 'landed' | 'liftoff' | 'craft_beam';
 
 export interface FlightBeat {
   /** Mission elapsed seconds of the moment (from liftoff, as the source gives it). */
@@ -67,7 +70,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       metS: 3600 + 34 * 60 + 51,
       // Orbit insertion at Stage III separation, about 527 s after liftoff (Russian Space Web).
       insertMetS: 527,
-      view: 'caption',
+      view: 'craft_beam',
       spanS: 180,
       wallS: 12,
       event: 2,

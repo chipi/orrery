@@ -766,7 +766,21 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     // takes the frame over the schedule.
     const beat = beatOf(s.coastFraction);
     const windowView = beat?.view === 'window_sunrise';
+    const beamView = beat?.view === 'craft_beam';
     let shot = coastShotPose(s.coastFraction, pos, radial);
+    if (beamView) {
+      // Off the beam, a little above and behind: the craft fills about a third of the frame.
+      const side = tangent.clone().cross(radial).normalize();
+      const d = Math.max(60, craftKm * 2.6);
+      shot = {
+        pos: pos
+          .clone()
+          .addScaledVector(side, d)
+          .addScaledVector(radial, d * 0.35)
+          .addScaledVector(tangent, -d * 0.3),
+        target: pos.clone(),
+      };
+    }
     if (windowView) {
       // The crew's eye at the craft: level on the horizon ahead, the horizon in the lower third.
       const dip = Math.acos(R_EARTH_KM / pos.length());
@@ -811,7 +825,7 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     // The follow shots (track, limb, ground-track) ride with the craft: the camera is carried by the
     // craft's own motion each frame and only the shot's offset is eased, so a fast pass (perigee of
     // an eccentric orbit, a quick coast) never leaves it behind. The establishing wide stays fixed.
-    if ((followShot(s.coastFraction) || windowView) && lastCraftPos) {
+    if ((followShot(s.coastFraction) || windowView || beamView) && lastCraftPos) {
       const carry = pos.clone().sub(lastCraftPos);
       camera.position.add(carry);
       camLookAt.add(carry);
@@ -854,7 +868,7 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     // Debug mirror for the DebugPanel + __flyCoastCamDebug hook (dev-only).
     const si = shotIndexAt(s.coastFraction);
     camDebug = {
-      shot: windowView ? 'WINDOW' : (SHOT_NAMES[si] ?? String(si)),
+      shot: windowView ? 'WINDOW' : beamView ? 'BEAM' : (SHOT_NAMES[si] ?? String(si)),
       shotIndex: si,
       shotCount: SHOT_NAMES.length,
       fraction: s.coastFraction,

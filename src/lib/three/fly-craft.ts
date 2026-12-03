@@ -350,6 +350,7 @@ export function flyCraftInOrbit(missionId: string | undefined): THREE.Group | nu
   if (missionId && ASTP.has(missionId) && astpBuilders && loaded.has(missionId))
     return astpStack(astpBuilders);
   const craft = flyCraft(missionId);
+  if (craft && missionId === 'voskhod-2') addVolgaAirlock(craft);
   const target = missionId ? loadedTargets.get(missionId) : undefined;
   if (!craft || !target || !missionId) return craft;
   const stack = new THREE.Group();
@@ -362,6 +363,41 @@ export function flyCraftInOrbit(missionId: string | undefined): THREE.Group | nu
   craft.position.y = portY + h;
   stack.add(craft);
   return stack;
+}
+
+/**
+ * Voskhod 2's Volga airlock, inflated over the descent sphere's entry hatch for Leonov's EVA and
+ * jettisoned before retrofire, so only the orbiting craft carries it. Russian Space Web
+ * ("Voskhod-2 EVA"): about 2.5 m long inflated, 1.2 m outside diameter, rigid rings at both ends
+ * (ESTIMATE from those figures and photographs of the flight article).
+ */
+function addVolgaAirlock(craft: THREE.Group): void {
+  const hatch = craft.getObjectByName('entry-hatch');
+  if (!hatch) return;
+  const fabric = new THREE.MeshStandardMaterial({ color: 0xd9d6cc, roughness: 0.85 });
+  const ring = new THREE.MeshStandardMaterial({ color: 0x9a9ea4, roughness: 0.45, metalness: 0.6 });
+  const L = 2.5;
+  const R = 0.6;
+  const g = new THREE.Group();
+  g.name = 'volga-airlock';
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(R, R, L - 0.3, 40, 1, true), fabric);
+  body.position.y = L / 2;
+  g.add(body);
+  for (let i = 1; i < 8; i++) {
+    const rib = new THREE.Mesh(new THREE.TorusGeometry(R + 0.01, 0.025, 6, 40), fabric);
+    rib.rotation.x = Math.PI / 2;
+    rib.position.y = 0.15 + ((L - 0.3) * i) / 8;
+    g.add(rib);
+  }
+  for (const [y0, y1] of [
+    [0, 0.15],
+    [L - 0.15, L],
+  ]) {
+    const end = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.03, R + 0.03, y1 - y0, 40), ring);
+    end.position.y = (y0 + y1) / 2;
+    g.add(end);
+  }
+  hatch.add(g);
 }
 
 /** Soyuz 19 upright, the CSM nose down on it, their APAS-75 faces meeting. Metres, base at 0. */

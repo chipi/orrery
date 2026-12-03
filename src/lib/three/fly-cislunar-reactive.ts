@@ -20,6 +20,7 @@ import {
   LUNAR_LOCAL_PHASE_TYPES,
   buildCislunarStarField,
   buildCislunarLineMaterial,
+  fitCislunarLine,
   buildCislunarSpacecraftSprite,
   buildAnnotationSprite,
 } from '$lib/three/fly-cislunar-overlays';
@@ -123,6 +124,7 @@ export function buildCislunarReactiveOverlays(
       new THREE.BufferGeometry(),
       buildCislunarLineMaterial(CISLUNAR_PHASE_COLORS[type] ?? 0xffffff),
     );
+    fitCislunarLine(line);
     if (LUNAR_LOCAL_PHASE_TYPES.has(type)) {
       cislunarMoonFrameGroup.add(line);
     } else {
@@ -313,7 +315,12 @@ export function buildCislunarReactiveOverlays(
       else progress = (met_days - phase.start_met_days) / span;
       // The line is drawn by point index; on a coast that runs ahead of time near perigee.
       const last = phase.points.length - 1;
-      mat.uniforms.uProgress.value = last > 0 ? phaseIndexAt(phase, progress) / last : progress;
+      const atIndex = last > 0 ? phaseIndexAt(phase, progress) / last : progress;
+      // Past the phase's end the wake keeps running off its tail, so a finished leg fades to a
+      // trace rather than keeping a bright stub where the craft left it.
+      const over =
+        span > 0 && met_days > phase.end_met_days ? (met_days - phase.end_met_days) / span : 0;
+      mat.uniforms.uProgress.value = atIndex + Math.min(over, 0.5);
     }
   }
 

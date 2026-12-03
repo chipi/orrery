@@ -50,15 +50,15 @@ describe('buildCislunarStarField', () => {
 });
 
 describe('buildCislunarLineMaterial', () => {
-  it('is a ShaderMaterial with the 0.95/0.22 cislunar opacities + the phase colour', () => {
+  it('is an additive ShaderMaterial with the 0.75/0.16 wake opacities + the phase colour', () => {
     const mat = buildCislunarLineMaterial(0xc77dff);
     expect(mat).toBeInstanceOf(THREE.ShaderMaterial);
     expect(mat.uniforms.uProgress.value).toBe(0);
-    expect(mat.uniforms.uBrightOpacity.value).toBe(0.95);
-    expect(mat.uniforms.uDimOpacity.value).toBe(0.22);
+    expect(mat.uniforms.uBrightOpacity.value).toBe(0.75);
+    expect(mat.uniforms.uDimOpacity.value).toBe(0.16);
+    expect(mat.blending).toBe(THREE.AdditiveBlending);
+    expect(mat.depthWrite).toBe(false);
     expect((mat.uniforms.uColor.value as THREE.Color).getHex()).toBe(0xc77dff);
-    expect(mat.transparent).toBe(false);
-    expect(mat.depthWrite).toBe(true);
   });
 });
 

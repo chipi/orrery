@@ -11,7 +11,8 @@ import * as THREE from 'three';
  * past-bright / future-dim trajectory material) can drive a bright-behind /
  * dim-ahead split. The cross-section ring is oriented flat to the XZ plane, so
  * out-of-plane climbs still render with the right vertical shape. Mirrors the
- * heliocentric trajectory tube — used for the cislunar mission arc too.
+ * heliocentric trajectory tube — used for the cislunar mission arc too. Each vertex also carries
+ * its ring's centre (`aCentre`), so a shader can redraw the tube at a fixed pixel width.
  */
 export function buildTubeFromPoints(points: THREE.Vector3[], radius: number): THREE.BufferGeometry {
   const geom = new THREE.BufferGeometry();
@@ -21,6 +22,7 @@ export function buildTubeFromPoints(points: THREE.Vector3[], radius: number): TH
   const vertsPerRing = radialSegs + 1;
   const positions = new Float32Array(ringCount * vertsPerRing * 3);
   const aTArr = new Float32Array(ringCount * vertsPerRing);
+  const centres = new Float32Array(ringCount * vertsPerRing * 3);
   for (let i = 0; i < ringCount; i++) {
     const p = points[i];
     const prev = points[Math.max(0, i - 1)];
@@ -38,6 +40,7 @@ export function buildTubeFromPoints(points: THREE.Vector3[], radius: number): TH
       positions[idx * 3 + 1] = p.y + radius * Math.cos(theta);
       positions[idx * 3 + 2] = p.z + radius * Math.sin(theta) * sNz;
       aTArr[idx] = t;
+      centres.set([p.x, p.y, p.z], idx * 3);
     }
   }
   const indices: number[] = [];
@@ -53,6 +56,7 @@ export function buildTubeFromPoints(points: THREE.Vector3[], radius: number): TH
   geom.setIndex(indices);
   geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   geom.setAttribute('aT', new THREE.BufferAttribute(aTArr, 1));
+  geom.setAttribute('aCentre', new THREE.BufferAttribute(centres, 3));
   geom.computeVertexNormals();
   return geom;
 }

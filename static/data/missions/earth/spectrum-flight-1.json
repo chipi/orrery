@@ -10,6 +10,7 @@
   "departure_date": "2025-03-30",
   "arrival_date": "2025-03-30",
   "transit_days": 0,
+  "round_trip": false,
   "vehicle": "Spectrum (flight 1)",
   "payload": "None; a test flight to collect data on the vehicle",
   "delta_v": "Not published; orbit not reached, the flight ended about 30 s after liftoff",

@@ -10,6 +10,7 @@
   "departure_date": "2026-09-05",
   "arrival_date": "2026-09-05",
   "transit_days": 0,
+  "round_trip": false,
   "vehicle": "Spectrum (flight 2)",
   "payload": "Five CubeSats (CyBEEsat, TriSat-S, Platform 6, FramSat-1, SpaceTeamSat1) and Dcubed's \"Let It Go\" experiment, which stayed on the stage; masses not published",
   "delta_v": "Not published; a 180 x 500 km transfer orbit, circularised to about 500 km, sun-synchronous",

@@ -21,9 +21,15 @@
       "type": "nominal"
     },
     {
+      "met": 1163.25,
+      "label": "DICHTSTE BENADERING TITAN",
+      "note": "Op 6490 km van het middelpunt van Titan, 18 uur vóór Saturnus; een dikke nevel verbergt het oppervlak.",
+      "type": "nominal"
+    },
+    {
       "met": 1164,
-      "label": "VOORBIJVLUCHTEN SATURNUS EN TITAN",
-      "note": "De Titan-flyby boog het traject uit het eclipticavlak — geen verdere ontmoeting met een planeet mogelijk.",
+      "label": "DICHTSTE BENADERING SATURNUS",
+      "note": "De koers naar Titan bracht de sonde onder de zuidpool van Saturnus door; de zwaartekracht van Saturnus boog de baan naar het noorden, uit het eclipticavlak, zonder planeet meer in het verschiet.",
       "type": "nominal"
     }
   ],

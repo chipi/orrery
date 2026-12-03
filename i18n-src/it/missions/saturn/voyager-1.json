@@ -21,9 +21,15 @@
       "type": "nominal"
     },
     {
+      "met": 1163.25,
+      "label": "MASSIMO AVVICINAMENTO A TITANO",
+      "note": "A 6490 km dal centro di Titano, 18 ore prima di Saturno; una densa foschia ne nasconde la superficie.",
+      "type": "nominal"
+    },
+    {
       "met": 1164,
-      "label": "SORVOLI DI SATURNO E TITANO",
-      "note": "Il sorvolo di Titano ha piegato la traiettoria fuori dal piano dell'eclittica — nessun ulteriore incontro planetario possibile.",
+      "label": "MASSIMO AVVICINAMENTO A SATURNO",
+      "note": "La rotta verso Titano portò la sonda sotto il polo sud di Saturno; la gravità di Saturno ne piegò la traiettoria verso nord, fuori dal piano dell'eclittica, senza più pianeti davanti.",
       "type": "nominal"
     }
   ],

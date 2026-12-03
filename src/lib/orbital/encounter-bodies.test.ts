@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { ENCOUNTER_BODIES, encounterScenePos, findEncounterBody } from './encounter-bodies';
+import {
+  ENCOUNTER_BODIES,
+  encounterScenePos,
+  findEncounterBody,
+  moonScenePos,
+} from './encounter-bodies';
 import { findFlybyPlanetFromLabel, PLANET_SIZES } from './find-flyby-planet';
 import { PLANET_COMPOSITION } from './flyby-camera-plan';
 
@@ -22,12 +27,33 @@ describe('encounter-only flyby bodies (flyby review call 1)', () => {
       expect(findEncounterBody(l)).toBeNull();
   });
 
-  it('every body composes with an existing small-body preset', () => {
+  it('every body composes with an existing preset; a small body no bigger than Vesta, a moon at its stand-in size', () => {
     for (const b of ENCOUNTER_BODIES) {
       expect(PLANET_COMPOSITION[b.standIn]).toBeDefined();
       expect(b.size).toBeGreaterThan(0);
-      expect(b.size).toBeLessThanOrEqual(PLANET_SIZES.vesta);
+      expect(b.size).toBeLessThanOrEqual(b.moonOf ? PLANET_SIZES[b.standIn] : PLANET_SIZES.vesta);
     }
+  });
+
+  it('Voyager 1 at Titan is a moon flyby; the Titan rockets and Huygens entering its air are not', () => {
+    expect(findFlybyPlanetFromLabel('Titan — flyby')).toBeNull();
+    expect(findEncounterBody('Titan — flyby')?.moonOf?.parent).toBe('saturn');
+    for (const l of [
+      'Launch — Titan IIIE / Centaur',
+      'Titan atmosphere entry — EDL',
+      'Saturn — flyby',
+    ])
+      expect(findEncounterBody(l)).toBeNull();
+  });
+
+  it('a moon sits on its ring around the planet, toward where the ship came in from', () => {
+    // Saturn 760 units out; the ship two days before, 3 units sunward and 1 across.
+    const p = moonScenePos({ x: 760, z: 0 }, { x: 757, z: 1 }, 14);
+    expect(Math.hypot(p.x - 760, p.z)).toBeCloseTo(14, 6);
+    expect(p.x).toBeLessThan(760);
+    expect(p.z).toBeGreaterThan(0);
+    // the ship at the planet's centre: sunward
+    expect(moonScenePos({ x: 760, z: 0 }, { x: 760, z: 0 }, 14).x).toBeCloseTo(746, 6);
   });
 
   it('sits off the ship’s peak path, across its track and away from the Sun', () => {

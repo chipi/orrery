@@ -48,7 +48,7 @@ import {
   PLANET_SIZES,
   resolveFlybyBody,
 } from '$lib/orbital/find-flyby-planet';
-import { encounterScenePos, findEncounterBody } from '$lib/orbital/encounter-bodies';
+import { encounterScenePos, findEncounterBody, moonScenePos } from '$lib/orbital/encounter-bodies';
 import {
   arcMissesBody,
   isPostArrivalEvent,
@@ -408,17 +408,30 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       const label = activeEvt?.label_en ?? activeEvt?.label;
       const encounter = findFlybyPlanetFromLabel(label) ? null : findEncounterBody(label);
       const encounterPeak = encounter ? sampleShipScene(activeFlybyMet) : null;
+      const moonOf = encounter?.moonOf;
+      const moonParent = moonOf
+        ? destinationPos(arc.dep_day + activeFlybyMet, moonOf.parent)
+        : null;
       const encounterPos =
-        encounter && encounterPeak
+        moonOf && moonParent && encounterPeak
           ? {
-              ...encounterScenePos(
-                encounterPeak,
-                sampleShipScene(activeFlybyMet + 1),
-                encounter.size,
+              ...moonScenePos(
+                { x: moonParent.x * SCALE_3D, z: moonParent.z * SCALE_3D },
+                sampleShipScene(activeFlybyMet - 2) ?? encounterPeak,
+                moonOf.orbitUnits,
               ),
-              y: encounterPeak.y,
+              y: 0,
             }
-          : null;
+          : encounter && encounterPeak
+            ? {
+                ...encounterScenePos(
+                  encounterPeak,
+                  sampleShipScene(activeFlybyMet + 1),
+                  encounter.size,
+                ),
+                y: encounterPeak.y,
+              }
+            : null;
       const flyby =
         encounter && encounterPos
           ? { id: encounter.standIn, size: encounter.size }
@@ -463,6 +476,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
         const nowMet = deps.getSimDay() - arc.dep_day;
         const onPass =
           postArrival ||
+          (!!moonOf && !!encounterPos) ||
           (!encounterPos &&
             arcMissesBody(sampleShipScene(activeFlybyMet), bodyAt(activeFlybyMet), flyby.size));
         const parked =
@@ -480,7 +494,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
         let bodyScene: THREE.Vector3;
         if (encounter && encounterPos) {
           bodyScene = new THREE.Vector3(encounterPos.x, encounterPos.y, encounterPos.z);
-          helioHandles.setEncounterBody({ ...encounter, ...encounterPos });
+          helioHandles.setEncounterBody({ ...encounter, ...encounterPos, round: !!moonOf });
         } else {
           const bodyPos =
             flyby.id === 'earth'

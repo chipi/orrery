@@ -21,9 +21,15 @@
       "type": "nominal"
     },
     {
+      "met": 1163.25,
+      "label": "MÁXIMA APROXIMACIÓN A TITÁN",
+      "note": "A 6490 km del centro de Titán, 18 horas antes de Saturno; una densa neblina oculta su superficie.",
+      "type": "nominal"
+    },
+    {
       "met": 1164,
-      "label": "SOBREVOLOS DE SATURNO Y TITÁN",
-      "note": "El sobrevuelo de Titán curvó la trayectoria hasta sacarla del plano de la eclíptica — ya no era posible ningún otro encuentro planetario.",
+      "label": "MÁXIMA APROXIMACIÓN A SATURNO",
+      "note": "El rumbo hacia Titán llevó la sonda bajo el polo sur de Saturno; la gravedad de Saturno curvó su trayectoria hacia el norte, fuera del plano de la eclíptica, sin ningún planeta por delante.",
       "type": "nominal"
     }
   ],

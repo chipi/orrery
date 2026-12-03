@@ -21,9 +21,15 @@
       "type": "nominal"
     },
     {
+      "met": 1163.25,
+      "label": "APROXIMAÇÃO MÁXIMA DE TITÃ",
+      "note": "A 6.490 km do centro de Titã, 18 horas antes de Saturno; uma névoa espessa esconde a superfície.",
+      "type": "nominal"
+    },
+    {
       "met": 1164,
-      "label": "SOBREVOOS DE SATURNO E TITÃ",
-      "note": "Sobrevoo de Titã desviou a trajetória para fora do plano da eclíptica — nenhum outro encontro planetário possível.",
+      "label": "APROXIMAÇÃO MÁXIMA DE SATURNO",
+      "note": "A rota rumo a Titã levou a sonda por baixo do polo sul de Saturno; a gravidade de Saturno curvou a trajetória para o norte, para fora do plano da eclíptica, sem nenhum planeta à frente.",
       "type": "nominal"
     }
   ],

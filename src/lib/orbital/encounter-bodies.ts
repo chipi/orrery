@@ -5,6 +5,10 @@
  * no label of their own, so the flyby cinema places one where the ship's
  * trajectory puts the encounter, just off its track at the event's peak, and
  * composes it with an existing small-body preset (flyby review call 1).
+ *
+ * A moon (Voyager 1 at Titan) is the exception: near its planet the ship's track runs inside the
+ * planet's drawn size, so the moon sits on its ring in the moon layer instead, round, and the
+ * ship passes it on a drawn pass.
  */
 
 import type { PlanetId } from './flyby-camera-plan';
@@ -20,6 +24,8 @@ export interface EncounterBody {
   stretch: number;
   /** The PLANET_COMPOSITION preset the shot borrows. */
   standIn: PlanetId;
+  /** A moon: its planet and the radius of its ring in the moon layer (fly-helio-scene MOON_SYSTEM). */
+  moonOf?: { parent: 'jupiter' | 'saturn' | 'uranus' | 'neptune'; orbitUnits: number };
 }
 
 export const ENCOUNTER_BODIES: readonly EncounterBody[] = [
@@ -79,11 +85,38 @@ export const ENCOUNTER_BODIES: readonly EncounterBody[] = [
     stretch: 1.4,
     standIn: 'halley',
   },
+  {
+    // 2,575 km, larger than Mercury: drawn at Mercury's size and composed with its preset.
+    id: 'titan',
+    // A Titan flyby only: not the Titan rockets, not Huygens' entry into its air.
+    label: /^titan\b.*\bflyby\b/i,
+    size: 1.0,
+    color: 0xc59b62,
+    stretch: 1,
+    standIn: 'mercury',
+    moonOf: { parent: 'saturn', orbitUnits: 14 },
+  },
 ];
 
 export function findEncounterBody(label: string | null | undefined): EncounterBody | null {
   if (!label) return null;
   return ENCOUNTER_BODIES.find((b) => b.label.test(label)) ?? null;
+}
+
+/** Scene position of a moon on its ring around `parent`, toward where the ship came in from. */
+export function moonScenePos(
+  parent: { x: number; z: number },
+  shipBefore: { x: number; z: number },
+  orbitUnits: number,
+): { x: number; z: number } {
+  let dx = shipBefore.x - parent.x;
+  let dz = shipBefore.z - parent.z;
+  const d = Math.hypot(dx, dz);
+  if (d < 1e-9) {
+    const r = Math.hypot(parent.x, parent.z) || 1;
+    [dx, dz] = [-parent.x / r, -parent.z / r];
+  } else [dx, dz] = [dx / d, dz / d];
+  return { x: parent.x + dx * orbitUnits, z: parent.z + dz * orbitUnits };
 }
 
 /** Separation of the body's centre from the ship's peak position, in body radii. */

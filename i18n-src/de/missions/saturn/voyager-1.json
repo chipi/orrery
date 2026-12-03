@@ -21,9 +21,15 @@
       "type": "nominal"
     },
     {
+      "met": 1163.25,
+      "label": "NÄCHSTE ANNÄHERUNG AN TITAN",
+      "note": "6490 km vom Titan-Mittelpunkt, 18 Stunden vor Saturn; dichter Dunst verbirgt die Oberfläche.",
+      "type": "nominal"
+    },
+    {
       "met": 1164,
-      "label": "SATURN- UND TITAN-VORBEIFLÜGE",
-      "note": "Titan-Vorbeiflug bog Flugbahn aus der Ekliptikebene — keine weiteren Planetenbegegnungen möglich.",
+      "label": "NÄCHSTE ANNÄHERUNG AN SATURN",
+      "note": "Der Kurs auf Titan führte die Sonde unter Saturns Südpol hindurch; Saturns Schwerkraft bog die Bahn nach Norden aus der Ekliptikebene, kein Planet mehr voraus.",
       "type": "nominal"
     }
   ],

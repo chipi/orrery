@@ -208,6 +208,8 @@ export interface HelioSceneHandles {
       size: number;
       color: number;
       stretch: number;
+      /** A moon: a smooth sphere, not a rock. */
+      round?: boolean;
     } | null,
   ) => void;
 }
@@ -916,6 +918,11 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     }
     sunCore.scale.setScalar(cam ? (SUN_TRUE_RADIUS_AU * SCALE_3D) / SUN_SCENE_RADIUS : 1);
     for (const e of moonEntries) {
+      // The moon flown past is the encounter stand-in; the moon layer's copy would be a second one.
+      if (encounterMesh.visible && e.spec.name.toLowerCase() === encounterId) {
+        e.mesh.scale.setScalar(0);
+        continue;
+      }
       const base = isTargetMoon(e) ? MOON_TARGET_SCALE : 1;
       const far = cam && e.spec.parent !== subject && !isTargetMoon(e);
       e.mesh.scale.setScalar(
@@ -1148,6 +1155,13 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     opts.onDestinationChange?.(id);
   }
 
+  // The encounter material takes vertex colours (the rock's shading): a sphere carries white ones.
+  const roundGeometry = (): THREE.BufferGeometry => {
+    const g = new THREE.SphereGeometry(1, 96, 64);
+    const white = new Float32Array(g.attributes.position.count * 3).fill(1);
+    g.setAttribute('color', new THREE.Float32BufferAttribute(white, 3));
+    return g;
+  };
   const encounterMesh = new THREE.Mesh(
     rockGeometry('encounter'),
     new THREE.MeshPhongMaterial({
@@ -1171,6 +1185,7 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
       size: number;
       color: number;
       stretch: number;
+      round?: boolean;
     } | null,
   ): void {
     encounterMesh.visible = !!body;
@@ -1183,7 +1198,7 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
       // A rock about as big as a sphere of `size` (the radius the shot frames), shaped by the
       // body's axis ratios when fly-rock knows them, else stretched by √stretch.
       encounterMesh.geometry.dispose();
-      encounterMesh.geometry = rockGeometry(body.id);
+      encounterMesh.geometry = body.round ? roundGeometry() : rockGeometry(body.id);
       const k = isRockBody(body.id) ? 1 : Math.sqrt(body.stretch);
       encounterMesh.scale.set(body.size * k, body.size / k, body.size / k);
       encounterMesh.rotation.set(0.3, 0.7, 0.2);

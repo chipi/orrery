@@ -16,14 +16,20 @@
     },
     {
       "met": 546,
-      "label": "APPROCHE CLOSEST DE JUPITER",
+      "label": "PASSAGE AU PLUS PRÈS DE JUPITER",
       "note": "Survol à ~349 000 km ; découverte du volcanisme d'Io, cartographie de la surface d'Europe.",
       "type": "nominal"
     },
     {
+      "met": 1163.25,
+      "label": "PASSAGE AU PLUS PRÈS DE TITAN",
+      "note": "À 6490 km du centre de Titan, 18 heures avant Saturne : une brume épaisse cache sa surface.",
+      "type": "nominal"
+    },
+    {
       "met": 1164,
-      "label": "SURVOLS DE SATURNE ET TITAN",
-      "note": "Le survol de Titan a dévié la trajectoire hors du plan de l'écliptique — aucune autre rencontre planétaire possible.",
+      "label": "PASSAGE AU PLUS PRÈS DE SATURNE",
+      "note": "Viser Titan a fait passer la sonde sous le pôle sud de Saturne, dont la gravité a courbé sa trajectoire vers le nord, hors du plan de l'écliptique : plus aucune planète devant elle.",
       "type": "nominal"
     }
   ],

@@ -21,9 +21,15 @@
       "type": "nominal"
     },
     {
+      "met": 1163.25,
+      "label": "TITAN CLOSEST APPROACH",
+      "note": "6,490 km from Titan's centre, 18 hours before Saturn; a thick haze hides its surface.",
+      "type": "nominal"
+    },
+    {
       "met": 1164,
-      "label": "SATURN + TITAN FLYBYS",
-      "note": "Titan flyby bent trajectory out of the ecliptic plane — no further planetary encounter possible.",
+      "label": "SATURN CLOSEST APPROACH",
+      "note": "Aiming at Titan sent the craft under Saturn's south pole; Saturn's gravity bent its path north out of the ecliptic plane, with no planet ahead.",
       "type": "nominal"
     }
   ],

@@ -2070,7 +2070,12 @@
   // F8: the activity clocks — each act plays fast where little changes, at the pill speed where
   // it does, in slow motion at the separations.
   let launchPlayClockFly = $derived(
-    launchPlayClock(launchSummaryFly, launchSepTimes, launchDurationS),
+    launchPlayClock(
+      launchSummaryFly,
+      launchSepTimes,
+      launchDurationS,
+      flightBeats(mission.id ?? '').find((b) => b.view === 'liftoff')?.spanS ?? 0,
+    ),
   );
   let descentPlayClockFly = $derived(descentPlayClock(descentSummaryFly));
   // A direct insertion's coast to OMS-2 plays compressed (launch-coast-warp): the master bar's

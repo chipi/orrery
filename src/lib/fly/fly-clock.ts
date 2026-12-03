@@ -187,6 +187,8 @@ export function launchPlayClock(
   summary: AscentSummary | null,
   sepTimes: readonly number[],
   durationS?: number,
+  /** A liftoff beat (flight-beats.ts): the first seconds off the pad play at 1×. */
+  realTimeUntilS = 0,
 ): PlayClock | null {
   if (!summary || summary.states.length < 2) return null;
   const c = buildActivityClock(
@@ -194,9 +196,23 @@ export function launchPlayClock(
     sepTimes,
   );
   const dur = durationS ?? summary.states[summary.states.length - 1].t;
+  const R = realTimeUntilS;
   return {
-    advance: (t, dt, sp) => c.advance(t, dt, sp),
-    layout: wallTimeLayout(dur, (a, b) => c.wallSeconds(a, b, DEFAULT_LAUNCH_SPEED)),
+    advance: (t, dt, sp) => {
+      if (t < 0 || t >= R) return c.advance(t, dt, sp);
+      const end = t + dt;
+      return end <= R ? end : c.advance(R, end - R, sp);
+    },
+    layout: wallTimeLayout(dur, (a, b) => {
+      const lo = Math.max(a, 0);
+      const hi = Math.min(b, R);
+      if (hi <= lo) return c.wallSeconds(a, b, DEFAULT_LAUNCH_SPEED);
+      return (
+        c.wallSeconds(a, b, DEFAULT_LAUNCH_SPEED) -
+        c.wallSeconds(lo, hi, DEFAULT_LAUNCH_SPEED) +
+        (hi - lo)
+      );
+    }),
   };
 }
 

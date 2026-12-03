@@ -30,6 +30,16 @@ describe('launchPlayClock', () => {
     expect(c.advance(10, 0.25, 5)).toBeGreaterThan(10);
   });
 
+  it('plays a liftoff beat in real time, whatever the pill, then speeds up', () => {
+    const c = launchPlayClock(ascent(600), [150], undefined, 30)!;
+    expect(c.advance(10, 0.5, 5)).toBeCloseTo(10.5, 6);
+    expect(c.advance(29.9, 0.1, 5)).toBeCloseTo(30, 6);
+    expect(c.advance(40, 0.5, 5)).toBeGreaterThan(40.5);
+    const plain = launchPlayClock(ascent(600), [150])!;
+    expect(c.layout.toBar(30) - c.layout.toBar(0)).toBeCloseTo(30, 0);
+    expect(c.layout.total).toBeGreaterThan(plain.layout.total);
+  });
+
   it('takes the act length when one is given', () => {
     const c = launchPlayClock(ascent(600), [150], 300)!;
     expect(c.layout.fromBar(c.layout.total)).toBeCloseTo(300, 0);

@@ -329,15 +329,17 @@ const FLY_TARGET: Record<string, DestinationId> = {
  *  and Grigg-Skjellerup (1992), operator 2026-12-01. Ending the path at Halley left the craft
  *  parked there, reading ARRIVED, with two encounters still ahead. The same holds for New
  *  Horizons (Pluto 2015, then Arrokoth 2019) and Vega 1 and 2 (Venus 1985, then Halley 1986),
- *  operator 2026-12-02. */
-const FLY_PATH_TO_LAST_FLYBY = new Set(['giotto', 'new-horizons', 'vega-1', 'vega-2']);
+ *  operator 2026-12-02. Voyager 1 runs on past Saturn to its last milestone, one light-day from
+ *  Earth in 2026 (operator 2026-12-03). */
+const FLY_PATH_TO_LAST_FLYBY = new Set(['giotto', 'new-horizons', 'vega-1', 'vega-2', 'voyager-1']);
 
-/** The MET /fly's outbound path ends at: transit_days, or the last flyby for the missions above. */
+/** The MET /fly's outbound path ends at: transit_days, or the last flyby or milestone for the
+ *  missions above. */
 export function flyPathDays(m: Pick<Mission, 'id' | 'transit_days' | 'flight'>): number {
   const transit = m.transit_days ?? 0;
   if (!FLY_PATH_TO_LAST_FLYBY.has(m.id)) return transit;
   const flybys = (m.flight?.events ?? [])
-    .filter((e) => e.type === 'flyby' && e.met_days != null)
+    .filter((e) => (e.type === 'flyby' || e.type === 'milestone') && e.met_days != null)
     .map((e) => e.met_days!);
   return Math.max(transit, ...flybys);
 }

@@ -73,7 +73,10 @@ export type FlightEventType =
   | 'descent_start'
   | 'ascent'
   | 'separation'
-  | 'phasing';
+  | 'phasing'
+  // A dated moment on the way that is not a burn or an encounter (Voyager 1's Pale Blue Dot,
+  // its heliopause crossing).
+  | 'milestone';
 
 /** Who leaves Earth orbit — see mission.schema.json `flight.launch.departure`. */
 export type LaunchDeparture = 'launcher' | 'stage-then-kick' | 'kick-stage' | 'spacecraft';

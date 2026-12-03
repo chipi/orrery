@@ -447,7 +447,8 @@
                   "descent_start",
                   "ascent",
                   "separation",
-                  "phasing"
+                  "phasing",
+                  "milestone"
                 ]
               },
               "dv_km_s": {

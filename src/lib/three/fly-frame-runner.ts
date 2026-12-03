@@ -58,6 +58,7 @@ import {
   helioAuToCanvas2dPx,
 } from '$lib/orbital/cislunar/cislunar-screen-projection';
 import { flybySlowmoSpeed } from '$lib/orbital/flyby-shot-schedule';
+import { cruisePace, PACED_CRUISE } from '$lib/fly/cruise-pace';
 import { EARTHRISE_BEFORE_D, earthriseSpeed } from '$lib/orbital/cislunar/earthrise-shot';
 import { cislunarSunDir, earthTurn, SIM_DAY_EPOCH_MS } from '$lib/orbital/cislunar/cislunar-sun';
 import { flyVelocitySon } from '$lib/sensory/sonify/fly-velocity';
@@ -1190,10 +1191,16 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       // effective sim rate down so the gravity-assist swing is
       // watchable instead of a buzz, while a flyby is active.
       let effectiveSpeed = bridge.simSpeed;
+      // Decades of cruise run fast between the mission's events (cruise-pace.ts).
+      if (PACED_CRUISE.has(bridge.mission.id ?? ''))
+        effectiveSpeed *= cruisePace(
+          bridge.simDay - bridge.arcTimeline.dep_day,
+          (bridge.mission.flight?.events ?? []).map((e) => e.met_days),
+        );
       if (currentFrameFlybyMet != null) {
         effectiveSpeed = flybySlowmoSpeed(
           bridge.simDay - (bridge.arcTimeline.dep_day + currentFrameFlybyMet),
-          bridge.simSpeed,
+          effectiveSpeed,
         );
       }
       // Earthrise (ADR-101 signature): the clock eases down so Earth climbs clear of the limb

@@ -205,6 +205,8 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
   let montageShotFrame: ShotFrame | null = null;
   /** The craft-led cruise shot for this frame, or null (helio-cruise-shot.ts). */
   let cruiseShot: CruiseShot | null = null;
+  /** Days after the last flyby the look-back shot takes over: the flyby window has closed. */
+  const FLYBY_LOOK_BACK_AFTER_D = 20;
   let montageShotKind: ShotKind | null = null;
   // The ship's scene position on a pass beside the body (post-arrival-pass.ts), which the frame
   // runner uses instead of the arc: a flyby after the arrival event, or one the stored arc misses.
@@ -350,7 +352,11 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       : destinationPos(deps.getSimDay(), deps.getCurrentDestMeshId());
     const destScene = new THREE.Vector3(dPosLive.x * SCALE_3D, 0, dPosLive.z * SCALE_3D);
     // Live spacecraft scene position (AU × SCALE_3D).
-    const scScene = new THREE.Vector3(sc.pos.x * SCALE_3D, 0, sc.pos.z * SCALE_3D);
+    const scScene = new THREE.Vector3(
+      sc.pos.x * SCALE_3D,
+      (sc.pos.y ?? 0) * SCALE_3D,
+      sc.pos.z * SCALE_3D,
+    );
     // Cruise centre = midpoint of (spacecraft, Sun). Equivalent to
     // weighting the camera target — the cruise sub-phase now picks
     // its own ship-biased centre (see cruise-out / cruise-back blocks
@@ -751,7 +757,19 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     });
     sub = frame.sub;
     // The cruise's middle stretch is craft-led; the Sun as the target would fill that lens.
-    if (!sunTarget && (frame.sub === 'cruise-out' || frame.sub === 'approach'))
+    // Past the last encounter there is no body ahead (Voyager 1 after Saturn): the shot looks back
+    // past the craft at the Sun, the way the Pale Blue Dot was taken.
+    const lastFlybyMet = Math.max(
+      -Infinity,
+      ...flybyEvents.filter((e) => e.type === 'flyby').map((e) => e.met_days),
+    );
+    const pastLastEncounter =
+      sc.phase === 'outbound' &&
+      deps.getSimDay() - deps.getArcTimeline().dep_day > lastFlybyMet + FLYBY_LOOK_BACK_AFTER_D &&
+      lastFlybyMet >= (deps.getMission().transit_days ?? Infinity);
+    if (pastLastEncounter)
+      cruiseShot = cruiseCraftShot(scScene, new THREE.Vector3(0, 0, 0), undefined, camera.aspect);
+    else if (!sunTarget && (frame.sub === 'cruise-out' || frame.sub === 'approach'))
       cruiseShot = cruiseCraftShot(scScene, destScene, undefined, camera.aspect);
     else if (frame.sub === 'cruise-back')
       cruiseShot = cruiseCraftShot(scScene, earthScene, undefined, camera.aspect);

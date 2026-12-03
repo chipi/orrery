@@ -500,16 +500,21 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
   // shot-language guide P1 + T8. The helper builds dim background +
   // bright sparkle + Milky Way band as a single Group; counts come
   // from the quality tier so low-tier devices render fewer points.
-  scene.add(
-    createLayeredStarField({
-      counts: {
-        dim: opts.quality.starsDim,
-        bright: opts.quality.starsBright,
-        milkyWay: opts.quality.starsMilkyWay,
-      },
-      shellRadius: 1500,
-    }),
-  );
+  // The stars are at infinity: the shell travels with the camera. Fixed round the Sun at 1,500
+  // units (19 AU), a camera past Saturn was outside it and saw the sky as a ball of points
+  // (Voyager 1, storyboard 11). 10,000 units, with the jitter under the 16,000 far plane.
+  const stars = createLayeredStarField({
+    counts: {
+      dim: opts.quality.starsDim,
+      bright: opts.quality.starsBright,
+      milkyWay: opts.quality.starsMilkyWay,
+    },
+    shellRadius: 10_000,
+  });
+  scene.add(stars);
+  scene.onBeforeRender = (_r, _s, cam) => {
+    stars.position.copy(cam.position);
+  };
 
   // Asteroid belt + Kuiper belt — same sampling shape as /explore so
   // the cruise view reads the same way at a glance. Belt particles

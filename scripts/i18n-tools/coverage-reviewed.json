@@ -884,6 +884,16 @@
     "en": "9764eaf305",
     "tr": "9764eaf305"
   },
+  "de|missions/saturn/voyager-1.json|events.4.label": {
+    "why": "the photograph's name: German Wikipedia and press call it Pale Blue Dot",
+    "en": "d9619958a8",
+    "tr": "d9619958a8"
+  },
+  "de|missions/saturn/voyager-1.json|events.5.label": {
+    "why": "Heliopause is the German term, spelled as in English",
+    "en": "e1ca9431ae",
+    "tr": "e1ca9431ae"
+  },
   "de|museums/nasm-washington.json|name": {
     "why": "museum name kept in English (German/French/Italian use the English name)",
     "en": "6e5a024082",
@@ -5948,6 +5958,11 @@
     "why": "orbiter and lander are the Italian/Dutch words too",
     "en": "97a7160283",
     "tr": "97a7160283"
+  },
+  "nl|missions/saturn/voyager-1.json|events.4.label": {
+    "why": "the photograph's name: Dutch Wikipedia and press call it Pale Blue Dot",
+    "en": "d9619958a8",
+    "tr": "d9619958a8"
   },
   "nl|observatories/alma.json|name": {
     "why": "instrument/vehicle name with its acronym kept in English in this Latin-script locale (NAME_POLICY)",

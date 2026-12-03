@@ -63,6 +63,18 @@ const ENCOUNTER_FIX: Record<string, { label: RegExp; r: number; aheadDeg: number
   giotto: [{ label: /grigg[-\s]skjellerup/i, r: 0.99, aheadDeg: 91 }],
 };
 
+/** The real path on from the last encounter for a mission that flies on past it
+ *  (scripts/data/horizons/<id>.json, JPL Horizons, ecliptic J2000), or null. Voyager 1's film ends
+ *  at one light-day from Earth in 2026, 46 years after Saturn. */
+function horizonsTail(id: string): [string, number, number, number][] | null {
+  try {
+    return JSON.parse(readFileSync(resolve(ROOT, 'scripts/data/horizons', `${id}.json`), 'utf8'))
+      .points;
+  } catch {
+    return null;
+  }
+}
+
 /** The prograde conic from (r1, θ1) at MET t1 down to perihelion rp at MET tp: the
  *  eccentricity is the one whose inbound fall from r1 takes tp − t1 days. Returns the
  *  position at any MET in [t1, tp]. */
@@ -162,7 +174,8 @@ for (const id of process.argv.slice(2)) {
   // NEAR's Eros is not a /fly body). Launch + arrival alone is fine for a target the transfer
   // ellipse can't reach (Giotto's Halley, e = 0.97).
   const rp = SUN_PERIHELION_AU[id];
-  if (!rp && (anchors.length < 2 || anchors[anchors.length - 1].met < arrMet - 2)) {
+  const tail = horizonsTail(id);
+  if (!rp && !tail && (anchors.length < 2 || anchors[anchors.length - 1].met < arrMet - 2)) {
     console.log(`${id}: skipped (${anchors.length} anchors, last at MET ${anchors.at(-1)?.met})`);
     continue;
   }
@@ -246,6 +259,28 @@ for (const id of process.argv.slice(2)) {
       const met = last.met + ((arrMet - last.met) * j) / n;
       const p = leg(met);
       waypoints.push({ date: iso(dep, met), x: +p.x.toFixed(4), y: 0, z: +p.z.toFixed(4) });
+    }
+  }
+  if (tail) {
+    // The ephemeris joins the path at the last encounter. The scene draws the planets in the
+    // ecliptic from their own elements, so the gap between the two at the join (Saturn: 0.05 AU
+    // in the plane, Saturn's own 0.38 AU north of it) is closed over the first year. Z goes to
+    // the scene's y: north of the ecliptic is up, as the flyby offsets above assume.
+    const last = anchors[anchors.length - 1];
+    const metOf = (date: string) =>
+      (Date.parse(`${date}T00:00:00Z`) - Date.parse(`${dep}T00:00:00Z`)) / 86400000;
+    const join = tail.find((r) => Math.abs(metOf(r[0]) - last.met) < 1);
+    if (!join) throw new Error(`${id}: no Horizons point at the last encounter (MET ${last.met})`);
+    for (const [date, x, y, z] of tail) {
+      const met = metOf(date);
+      if (met <= last.met + 1) continue;
+      const w = Math.max(0, 1 - (met - last.met) / 365);
+      waypoints.push({
+        date,
+        x: +(x + w * (last.x - join[1])).toFixed(4),
+        y: +(z - w * join[3]).toFixed(4),
+        z: +(y + w * (last.z - join[2])).toFixed(4),
+      });
     }
   }
   const file = {

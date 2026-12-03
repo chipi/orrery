@@ -1699,12 +1699,15 @@
     const t = destinationPos(arcTimeline.arr_day, hudTarget);
     return (R_EARTH_AU + Math.hypot(t.x, t.z)) / 2;
   });
-  // A timed spline: the ship's own motion over a day, centred on now.
+  // A timed spline: the ship's own motion over a day, centred on now. The day stays inside the
+  // path: at its end half of it was the craft standing still (Voyager 1 read 15.7 km/s at one
+  // light-day, JPL 16.9).
   let arcSpeedKms = $derived.by(() => {
     if (!mission.arcTimed || scState.phase !== 'outbound') return null;
-    const a = spacecraftPos(simDay - 0.5, arcTimeline, outPts, retPts).pos;
-    const b = spacecraftPos(simDay + 0.5, arcTimeline, outPts, retPts).pos;
-    return (Math.hypot(b.x - a.x, b.z - a.z) * AU_TO_KM) / 86400;
+    const to = Math.min(simDay + 0.5, arcTimeline.flyby_day);
+    const a = spacecraftPos(to - 1, arcTimeline, outPts, retPts).pos;
+    const b = spacecraftPos(to, arcTimeline, outPts, retPts).pos;
+    return (Math.hypot(b.x - a.x, (b.y ?? 0) - (a.y ?? 0), b.z - a.z) * AU_TO_KM) / 86400;
   });
   let heliocentricKms = $derived(
     arcSpeedKms ?? flyHeliocentricSpeed(scR, isMoonMission ? R_EARTH_AU : transferA),

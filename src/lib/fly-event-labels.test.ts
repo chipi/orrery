@@ -30,6 +30,7 @@ describe('defaultEventLabel', () => {
     'edl_or_oi',
     'phasing',
     'separation',
+    'milestone',
   ];
 
   it.each(KNOWN_TYPES)('returns a non-empty string for %s', (type) => {

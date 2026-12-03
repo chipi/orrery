@@ -1210,11 +1210,14 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     },
   );
   // Big airless/atmosphere bodies open on an establishing wide of the landing region (small bodies
-  // already open wide on the whole body; Earth capsules keep their own framing).
+  // already open wide on the whole body; Earth capsules keep their own framing). The Moon's is
+  // short: from 15 km a 7 m LM is a speck, and a minute of screen on it read as no lander at all
+  // (Apollo 17's powered descent, storyboard 4).
   const openAfterS =
     small || body === 'earth' || body === 'jupiter'
       ? 0
-      : 0.3 * (opts.durationS ?? opts.events?.find((e) => e.type === 'touchdown')?.t ?? 600);
+      : (body === 'moon' ? 0.12 : 0.3) *
+        (opts.durationS ?? opts.events?.find((e) => e.type === 'touchdown')?.t ?? 600);
   let frame = 0;
   // IM-1's landing frames are ultra-wide, the legs bent round the bottom and the hull squeezed at
   // the edge (Intuitive Machines, 28 Feb 2024): the leg shot is a full-frame fisheye.

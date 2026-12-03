@@ -23,6 +23,9 @@ interface GroundLook {
   waterMask: boolean;
   /** Multiplies the layer periods: Jupiter's cloud deck is read from hundreds of km up. */
   periodScale?: number;
+  /** A fifth, 50 km layer for the opening wide from 15 km up, where the 2k map alone is soft
+   *  blobs (Apollo 17's powered descent opened on a murky plain, storyboard 4). */
+  far?: boolean;
 }
 
 const LOOK: Record<GroundBody, GroundLook> = {
@@ -34,6 +37,7 @@ const LOOK: Record<GroundBody, GroundLook> = {
     rocks: 170,
     rockColor: 0x8a8884,
     waterMask: false,
+    far: true,
   },
   mars: {
     craters: 380,
@@ -201,8 +205,9 @@ export function makeGroundTexture(body: GroundBody): THREE.Texture | null {
   return tex;
 }
 
-/** Layer periods in km: ~5 km, 500 m, 50 m, 5 m per texture tile. */
+/** Layer periods in km: ~5 km, 500 m, 50 m, 5 m per texture tile; the far layer last. */
 const PERIODS = [5, 0.5, 0.05, 0.005];
+const FAR_PERIOD = 50;
 
 /** Patch the body sphere's standard material so its albedo carries the detail layers. */
 export function applyGroundDetail(
@@ -234,7 +239,7 @@ uniform vec3 uPatch;
 uniform float uRelief;
 uniform float uRipples;
 uniform float uWater;
-const float PER[4] = float[4](${PERIODS.map((p) => (p * (look.periodScale ?? 1) * unitsPerKm).toFixed(4)).join(', ')});`,
+const float PER[5] = float[5](${[...PERIODS, look.far ? FAR_PERIOD : 0].map((p) => (p * (look.periodScale ?? 1) * unitsPerKm).toFixed(4)).join(', ')});`,
       )
       .replace(
         '#include <map_fragment>',
@@ -242,8 +247,9 @@ const float PER[4] = float[4](${PERIODS.map((p) => (p * (look.periodScale ?? 1) 
 {
   float dist = length(vViewPosition);
   float hh = 0.0; float pp = 0.0; float rr = 0.0; float wsum = 0.0;
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 5; i++) {
     float P = PER[i];
+    if (P <= 0.0) continue;
     // fade out within a few tile widths so no tile period is read from afar; the far field is the plain map
     float w = 1.0 - smoothstep(2.5 * P, 11.0 * P, dist);
     if (w <= 0.001) continue;
@@ -258,10 +264,10 @@ const float PER[4] = float[4](${PERIODS.map((p) => (p * (look.periodScale ?? 1) 
     vec3 t = texture2D(uDetail, q).rgb;
     // one extra tap toward the sun gives a bump-style slope term, brighter on sun-facing walls
     float t2 = texture2D(uDetail, q + vec2(0.0012, 0.0026)).r;
-    float lw = w * (i == 0 ? 0.8 : 1.0);
+    float lw = w * (i == 0 || i == 4 ? 0.8 : 1.0);
     hh += lw * ((t.r - 0.5) * 1.6 + (t.r - t2) * 34.0);
     pp += lw * (t.g - 0.5);
-    rr += lw * (t.b - 0.5) * (i >= 2 ? 1.0 : 0.4);
+    rr += lw * (t.b - 0.5) * (i == 2 || i == 3 ? 1.0 : 0.4);
     wsum += w;
   }
   float land = 1.0 - uWater * clamp((diffuseColor.b - diffuseColor.r) * 6.0, 0.0, 1.0);
@@ -271,7 +277,7 @@ const float PER[4] = float[4](${PERIODS.map((p) => (p * (look.periodScale ?? 1) 
 }`,
       );
   };
-  mat.customProgramCacheKey = () => `ground-${body}-${unitsPerKm}`;
+  mat.customProgramCacheKey = () => `ground-${body}-${unitsPerKm}-${look.far ? 'far' : ''}`;
 }
 
 /** Rocks scattered round the touchdown point: one instanced draw call. */

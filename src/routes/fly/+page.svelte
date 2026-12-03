@@ -566,11 +566,9 @@
     trackFlyPhase(m.id, m.dest, act);
   });
 
-  // Segment-transition seam: the full-screen launch/coast/descent overlays swap
-  // instantly on an {#if}. To turn that into a clean film cut we SNAP to full
-  // black in the same tick as the swap (transition disabled → the swap is hidden
-  // behind black), hold a few frames for the incoming scene's first render, then
-  // fade in from black. Skips the initial mount.
+  // Fade-through-black seam for the cuts inside an act (the way home's entry and exit, the
+  // booster-return cuts via onCut): SNAP to full black in the same tick as the cut (transition
+  // disabled), hold a few frames, then fade in from black. Skips the initial mount.
   let seamFadeOpacity = $state(0);
   let seamSnap = $state(false);
   let seamInit = false;
@@ -585,9 +583,11 @@
     }, 90);
   }
   // The way home plays inside the descent segment, so its entry and exit are seams of their own.
-  const seamKey = $derived.by(() => `${flySegment}|${wayHome}`);
+  // An act swap itself (flySegment) is a straight cut: the incoming scene's build stalls the main
+  // thread, so the fade ran inside the stall and the act opened on up to 0.8 s of black (Apollo 17
+  // into the descent, storyboard 4); without the black the last frame holds until the new act paints.
   $effect(() => {
-    void seamKey;
+    void wayHome;
     untrack(() => {
       if (!seamInit) {
         seamInit = true;
@@ -3879,7 +3879,7 @@
   {/await}
 {/if}
 
-<!-- Segment-transition seam: fade-through-black (see seamFadeOpacity effect). -->
+<!-- Cut seam: fade-through-black (see seamFadeOpacity effect). -->
 <div
   class="seam-fade"
   class:snap={seamSnap}

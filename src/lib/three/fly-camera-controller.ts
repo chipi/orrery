@@ -939,6 +939,9 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
   const autoZoomTargetCenter = new THREE.Vector3(0, 0, 0);
   let lastAutoZoomPhase: string | null = null;
   let autoZoomActive = false;
+  /** Last frame's target centre, for the same shot: the camera rides along with it. */
+  const prevTargetCenter = new THREE.Vector3();
+  let prevTargetPhase: string | null = null;
   // Follow-up 4 — full over-the-shoulder hero composition for
   // cislunar LOI / TEI / descent_start / ascent events. Only set
   // while a hero event is active; cleared otherwise so the camera
@@ -1216,6 +1219,15 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
 
   const updateCislunarCam = () => {
     updateAutoZoomTargets();
+    // The camera rides along with a moving target (the Moon in its orbit) while the shot is the
+    // same, so the lerps below only close the offset: on their own they trailed the Moon by more
+    // than the frame at cruise speed, and Apollo 17's LOI hero framed empty space (storyboard 4).
+    if (lastAutoZoomPhase !== null && lastAutoZoomPhase === prevTargetPhase) {
+      cislunarCamTarget.x += autoZoomTargetCenter.x - prevTargetCenter.x;
+      cislunarCamTarget.z += autoZoomTargetCenter.z - prevTargetCenter.z;
+    }
+    prevTargetPhase = lastAutoZoomPhase;
+    prevTargetCenter.copy(autoZoomTargetCenter);
     // Lerp toward target distance + centre only while autoZoomActive
     // (set on phase transitions, cleared by mouse-wheel). Slowed to
     // 0.022 ≈ 2.3 s @60 fps for a steady-cam feel — the previous

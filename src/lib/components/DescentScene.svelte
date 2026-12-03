@@ -240,6 +240,10 @@
   // Begin the touchdown flash. The real handoff (onComplete) fires when it ends.
   let landed = $state(false);
   let holding = $state(false);
+  // Invisible until the first frame is drawn: the scene starts only once the models are loaded, and
+  // the opaque panel and HUD before that opened /fly's descent on a dark frame (Apollo 17, storyboard
+  // 4). Until then the frame behind it (the cruise) stays on screen.
+  let painted = $state(false);
   const complete = () => {
     if (done || flashing || landed) return;
     if (landedActions) {
@@ -345,6 +349,7 @@
           }
         }
         ar!.render();
+        painted = true;
       },
     });
     loop.start();
@@ -368,6 +373,7 @@
   class="descent"
   class:hud-hidden={hudHidden}
   class:external={externalClock}
+  class:unpainted={!painted}
   data-testid="descent-scene"
 >
   <div class="stage" bind:this={container}></div>
@@ -584,6 +590,9 @@
     color: #eaf2ff;
     font-family: var(--font-mono, 'Space Mono', monospace);
     z-index: 200;
+  }
+  .descent.unpainted {
+    opacity: 0;
   }
   /* Driven by the shared /fly master scrubber (externalClock): hide the local
      transport strip + skip + big readouts to avoid a parallel timeline. */

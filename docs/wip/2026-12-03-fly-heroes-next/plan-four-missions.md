@@ -10,7 +10,7 @@ they go on a board or into a `source` line; the science review checks them again
 
 | Order | Mission | Post date | Why now | Biggest unknown |
 |---|---|---|---|---|
-| 1 | BepiColombo | 9–10 Dec | Mercury orbit 21 Nov; MPO and Mio separate 9–10 Dec | the whole story (nine flybys and the arrival); captions over interplanetary flybys may be new work |
+| 1 | BepiColombo | 9–10 Dec | Mercury orbit 21 Nov; MPO and Mio separate 9–10 Dec | four beats (Earth, Venus, Mercury, arrival), the other flybys fast; captions over interplanetary flybys may be new work |
 | 2 | Gemini 7 / 6A | 15 Dec | 61 years since the first crewed rendezvous | neither mission has flight events, and there is no rendezvous profile |
 | 3 | JWST | 25 Dec | 5 years since launch | how the L2 flight looks on /fly today |
 | 4 | Voyager 1 | any time | one light-day from Earth, 18 Nov | extending the flight past Saturn; the Pale Blue Dot view |
@@ -18,41 +18,41 @@ they go on a board or into a `source` line; the science review checks them again
 
 ## 1. BepiColombo (`static/data/missions/mercury/bepicolombo.json`)
 
-**The whole story, one hero per encounter** (operator, 2026-12-03). This is an exception to the
-runbook's "one or two heroes": BepiColombo's film is its nine flybys and the arrival, each a short
-beat where the clock slows, the shared flyby shot plays and a caption tells the moment, then the
-cruise speeds on. The flight's event METs already match the dates below (launch 2018-10-20).
+**The whole story, paced** (operator, 2026-12-03). The film covers every encounter, but only one
+beat per group: the two Venus flybys get one beat, the six Mercury flybys get one beat, and the
+rest fly past fast and back to the cruise. The fast flybys vary their shot (approach from behind,
+side pass, look-back as the planet falls away) so no two in a row look the same; the clock slows
+only at the beats. The flight's event METs already match the dates below (launch 2018-10-20).
 
-| # | Moment | Date (MET) | What the caption tells | Source |
-|---|---|---|---|---|
-| 1 | Launch, Ariane 5 from Kourou | 2018-10-20 (0 d) | two orbiters stacked on one transfer module, a 7-year trip to the innermost planet | ESA launch release |
-| 2 | Earth flyby | 2020-04-10 (538 d) | the M-CAM selfie of Earth falling behind; flown while the team worked from home in the first lockdown (*verify*) | ESA flyby release |
-| 3 | Venus flyby 1 | 2020-10-15 (726 d) | about 10,700 km (*verify*) | ESA |
-| 4 | Venus flyby 2 | 2021-08-10 (1025 d) | about 550 km, the closest of the cruise (*verify*) | ESA |
-| 5 | **Mercury flyby 1** | 2021-10-01 (1077 d) | first sight of Mercury, 199 km (*verify*) | ESA |
-| 6 | Mercury flyby 2 | 2022-06-23 (1342 d) | about 200 km (*verify*) | ESA |
-| 7 | Mercury flyby 3 | 2023-06-19 (1703 d) | about 236 km (*verify*) | ESA |
-| 8 | **Mercury flyby 4** | 2024-09-04 (2146 d) | the closest, about 165 km, the first view of the south pole; after the April 2024 thruster power fault that moved arrival from Dec 2025 to Nov 2026 (*verify*) | ESA |
-| 9 | Mercury flyby 5 | 2024-12-01 (2234 d) | north-pole craters in permanent shadow (*verify*) | ESA |
-| 10 | Mercury flyby 6 | 2025-01-08 (2272 d) | the last flyby, about 295 km (*verify*) | ESA |
-| 11 | **Mercury orbit insertion** | 2026-11-21 18:27 UTC (2954 d) | the transfer module gone, captured; the burn ran short (software glitch), a longer first orbit | ESA arrival updates (primary) |
-| 12 | Epilogue | 9–10 Dec 2026 | MPO and Mio separate; science from April 2027 | ESA arrival updates |
+| # | Moment | Date (MET) | Treatment | What it shows or tells | Source |
+|---|---|---|---|---|---|
+| 1 | Launch, Ariane 5 from Kourou | 2018-10-20 (0 d) | shared launch | two orbiters stacked on one transfer module | ESA launch release |
+| 2 | Earth flyby | 2020-04-10 (538 d) | **beat** | the M-CAM selfie of Earth falling behind; flown while the team worked from home in the first lockdown (*verify*) | ESA flyby release |
+| 3 | Venus flyby 1 | 2020-10-15 (726 d) | fast, side pass | | ESA |
+| 4 | Venus flyby 2 | 2021-08-10 (1025 d) | **beat** (the Venus beat) | about 550 km, the closest of the cruise (*verify*) | ESA |
+| 5 | Mercury flyby 1 | 2021-10-01 (1077 d) | **beat** (the Mercury beat) | first sight of Mercury, 199 km (*verify*) | ESA |
+| 6 | Mercury flyby 2 | 2022-06-23 (1342 d) | fast, from behind | | ESA |
+| 7 | Mercury flyby 3 | 2023-06-19 (1703 d) | fast, look-back | | ESA |
+| 8 | Mercury flyby 4 | 2024-09-04 (2146 d) | fast, side pass | | ESA |
+| 9 | Mercury flyby 5 | 2024-12-01 (2234 d) | fast, from behind | | ESA |
+| 10 | Mercury flyby 6 | 2025-01-08 (2272 d) | fast, look-back | | ESA |
+| 11 | Mercury orbit insertion | 2026-11-21 18:27 UTC (2954 d) | **beat** (the ending) | captured after 8 years, about 11 months later than planned after the April 2024 thruster power fault (*verify*); the burn ran short (software glitch), a longer first orbit | ESA arrival updates (primary) |
+| 12 | Epilogue | 9–10 Dec 2026 | post text, or one caption after arrival | MPO and Mio separate; science from April 2027 | ESA arrival updates |
 
-The bold rows are the three to make the strongest (first sight, closest, arrival); the rest are
-caption beats over the shared flyby shot.
+Four beats in all (Earth, Venus, Mercury, arrival). Which Venus and Mercury flyby carries the beat
+can change on the board if another looks better in the render.
 
 Before the board:
 
 - Check what the flight plays like today: render each flyby's minutes on the GPU. Do the shared
-  flyby shots (`flyby-shots.ts`, `flyby-shot-schedule.ts`) play for all nine encounters, including
-  the two Venus flybys, or only some?
+  flyby shots (`flyby-shots.ts`, `flyby-shot-schedule.ts`) play at all nine encounters, and can a
+  flyby be given a different shot and a fast clock?
 - Caption beats in `FLIGHT_BEATS` are built for crewed Earth-orbit, cislunar and descent views;
   a caption over an interplanetary flyby may be new work. Price it on the board's card.
 - The event label "Mercury orbit insertion + spacecraft separation" puts separation on 21 Nov; ESA
-  gives 9–10 Dec. Fix the label and description (14 locales, science review), and decide whether
-  the epilogue (row 12) is a caption after arrival or only post text.
-- Every *verify* figure goes through the science review against ESA's flyby releases before it
-  goes in a caption.
+  gives 9–10 Dec. Fix the label and description (14 locales, science review).
+- Every *verify* figure goes through the science review against ESA's releases before it goes in
+  a caption.
 
 ## 2. Gemini 7 / 6A (`static/data/missions/earth/gemini7.json`, `gemini6a.json`)
 

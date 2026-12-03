@@ -724,6 +724,31 @@ export function attachLaunchConditions(
       tongues.push({ g, flame });
     }
   });
+  // Baikonur's pit opens under the rocket and out to one side; its mouth is far off the pad
+  // camera's frame, so Vostok's strap-ons lit with no fire in it (storyboard 5). In liftoff footage
+  // the fire boils up out of the pit beside the rocket: a row of fire along the pit from the stand
+  // out (ESTIMATE: spacing and size, to footage).
+  // each a hot yellow heart (even k) in an orange body
+  const pitFire = (site.oneSided ? [0.12, 0.3, 0.5].flatMap((k) => [k, k]) : []).map((k, j) => {
+    const sp = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: glowTex,
+        color: j % 2 ? 0xff8a2a : 0xffd27a,
+        fog: false,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.NormalBlending,
+        depthWrite: false,
+      }),
+    );
+    sp.position.set(0, tongueLen * 0.12 - groundDrop, k * site.trenchHalfM * perM);
+    sp.renderOrder = OVER_GROUND + (j % 2 ? 0 : 1);
+    sp.visible = false;
+    scene.add(sp);
+    owned.push(sp);
+    disposables.push(sp.material);
+    return sp;
+  });
   for (let i = 0; i < N; i++) {
     const sp = new THREE.Sprite(
       new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, opacity: 0 }),
@@ -826,6 +851,12 @@ export function attachLaunchConditions(
         const flick = 1 + 0.08 * Math.sin(t * 23 + g.position.z);
         g.scale.set(0.6 + 0.4 * blow, (0.4 + 0.6 * blow) * flick, 0.6 + 0.4 * blow);
       }
+      pitFire.forEach((sp, i) => {
+        sp.visible = blow > 0.02;
+        const flick = 1 + 0.12 * Math.sin(t * 19 + (i >> 1) * 2.1);
+        sp.scale.setScalar(tongueLen * (0.3 + 0.35 * blow) * flick * (i % 2 ? 1 : 0.45));
+        (sp.material as THREE.SpriteMaterial).opacity = Math.min(1, 1.3 * blow);
+      });
       pool.visible = glowSprite.visible;
       poolMat.opacity = (0.9 + 0.6 * fire) * lit * nearPad * boost;
 

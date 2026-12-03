@@ -62,6 +62,32 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
         'Freedom 7 air-to-ground transcript (Spacelog, mercury3.spacelog.org): 00:00:04:01 Shepard, "On the periscope. What a beautiful view"; 00:00:04:06 "Cloud cover over Florida. 3 to 4 tenths near the eastern coast. Obscures up to Hatteras"; 00:00:04:21 "I can see Okeechobee. Identify Andros Island. Identify the Reefs"',
     },
   ],
+  gemini8: [
+    {
+      metS: 6 * 3600 + 33 * 60 + 52,
+      // Insertion burn stop at 00:06:13 (GT08_TEC transcript), where the coast's clock starts.
+      insertMetS: 6 * 60 + 13,
+      view: 'caption',
+      spanS: 180,
+      wallS: 12,
+      event: 1,
+      source:
+        'Gemini VIII voice transcription (NASA GT08_TEC, Wayback copy of jsc.nasa.gov): 06:32:21 Agena "about 2 feet out"; 06:33:52 Armstrong, "Flight, we are docked"',
+    },
+  ],
+  'apollo-soyuz': [
+    {
+      metS: 159539,
+      // Orbit insertion 9 min 56 s after liftoff (NASA SP-4029, Apollo 18-21 Earth orbit data).
+      insertMetS: 596,
+      view: 'caption',
+      spanS: 180,
+      wallS: 12,
+      event: 1,
+      source:
+        'Russian Space Web, "Apollo and Soyuz dock in space"; NASA, "45 Years Ago: Historic Handshake in Space": docking 16:09:00 GMT on 17 July 1975, Apollo launched 19:50:01 GMT on 15 July (met derived)',
+    },
+  ],
   'friendship-7': [
     {
       metS: 1 * 3600 + 15 * 60 + 24,

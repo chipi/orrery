@@ -14,6 +14,7 @@ Runbooks, style guides and contributor guides, one line each: the title and the 
 - [/fly — Creative-direction gap analysis (post polish wave 2)](fly-cinematic-creative-gap-analysis.md): *Companion to fly-cinematic-creative-direction.md and the technical
 - [/fly Cinematic Gap Analysis — Current State vs Shot-Language Guide](fly-cinematic-gap-analysis.md): Compiled 2026-06-10 after the Cassini hero-shot polish landed.
 - [/fly Cinematic Shot Language — Guide for Polish Waves](fly-cinematic-shot-language.md): Compiled 2026-06-10 to gate the next /fly polish wave (post v0.7 Cassini
+- [Making a mission cinematic on /fly — runbook](fly-mission-hero-runbook.md): The prescribed path for turning a mission that plays the shared /fly scenes into one with its own
 - [Adding a new flyby body to `/fly` — runbook](flyby-body-addition-runbook.md): A new destination (planet / dwarf / comet / asteroid / KBO) needs wiring across ~10 files so its encounter composes an iconic hero shot on /fly.
 - [Orrery i18n Style Guide](i18n-style-guide.md): The rules for every language, UI and content. v1 · 2026-10-30
 - [Orrery translation strategy](i18n-translation-strategy.md): How Orrery is translated, why, and how to do the next round. v1 · 2026-10-17

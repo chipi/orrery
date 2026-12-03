@@ -1,0 +1,166 @@
+# Making a mission cinematic on /fly — runbook
+
+The prescribed path for turning a mission that plays the shared /fly scenes into one with its own
+film: one or two hero moments, true to the flight, with the shared scenes connecting the dots.
+Written 2026-12-03 from the legendary-flights pass on `tech-debt/0.9.12` (Freedom 7, Friendship 7,
+Vostok 1, Voskhod 2, Gemini 8, Apollo 8, 11 and 17, Apollo-Soyuz). Every check below is here
+because that pass got it wrong once.
+
+Read first: [ADR-101](../adr/ADR-101.md) (every mission its own film, shots only where true),
+[the shot language](fly-cinematic-shot-language.md) and
+[the creative direction](fly-cinematic-creative-direction.md).
+
+## The rules
+
+1. **Storyboard first, then build.** Nothing is built before the operator has approved the
+   mission's board. The board is the contract: build what is on it, and nothing else.
+2. **One or two heroes per mission, not a custom film.** The rest of the flight keeps the shared
+   launch, coast, cislunar, docking, descent and return scenes. A hero that needs a one-off scene
+   nobody will reuse is the wrong hero. Reuse a beat view before inventing one.
+3. **Only what really happened, and when.** A hero is staged only where a source gives the moment
+   and its time. Primary sources first: air-to-ground transcripts (Spacelog, NASA `*_TEC`), the
+   Apollo Flight and Lunar Surface Journals, mission reports, NASA SP histories. For Soviet flights,
+   Russian Space Web, marked as secondary. Wikipedia alone is not a source for a caption.
+4. **No figures.** No astronauts, cosmonauts or people are drawn. A crew moment is the craft, the
+   view and the caption (Voskhod 2's EVA is the Volga airlock out, from close off the beam).
+5. **Don't remove what works.** One-off shots, the cislunar Earth turning to its real hour and the
+   existing heroes stay unless the operator says otherwise.
+6. **Time-box each item** (about 10 minutes per flight's hero on the existing beat views). If it
+   doesn't fit, it goes back on the list with what blocked it, and work moves on.
+
+## 1. Pick the moment
+
+For each mission, write one line per candidate: the moment, the mission elapsed time (GET/MET
+from liftoff), the source, and which beat view stages it.
+
+| View (`BeatView`) | Act | What plays | Example |
+|---|---|---|---|
+| `liftoff` | launch | the caption over the first `spanS` s off the pad, played at 1x whatever the speed | Vostok 1, "Poyekhali!" |
+| `caption` | Earth-orbit coast | the coast's shots hold; the clock slows; the caption tells the moment | Freedom 7 periscope, Gemini 8 docking |
+| `window_sunrise` | Earth-orbit coast | from the capsule window, the first orbital dawn, plus a `sight` | Friendship 7 fireflies |
+| `craft_beam` | Earth-orbit coast | close off the craft's beam, what it had out for the moment | Voskhod 2 airlock |
+| `whole_earth` | cislunar | the whole Earth through the crew's lens (`lensMm`, `fullEarth`) | Apollo 17 Blue Marble |
+| `landed` | descent | the caption over the hold on the landed craft | Apollo 11, "The Eagle has landed" |
+
+Two heroes are scenes of their own and are not beats: Apollo 8's Earthrise (`earthrise-shot.ts`,
+250 mm) and the dockings (`static/data/docking-profiles/<id>.json`, `fly-docking-scene.ts`; a
+mid-coast docking goes in `coast/`). A docking needs the partner's model; build one only when
+the board shows the partner.
+
+The caption is the mission's own event (label and note) in
+`i18n-src/<loc>/missions/<body>/<id>.json`, so it is already translated wherever the event is.
+When a quote is added to a note, it goes into all 14 locales (step 5).
+
+## 2. Storyboard
+
+One board per mission, built from real renders of how the flight looks today plus a card for
+every hero not yet built.
+
+- **Render the flight as it is.** Scrub the master timeline to fixed fractions (about 0.03, 0.12,
+  0.25, 0.5, 0.6, 0.75, 0.85, 0.92) and screenshot each at 1280 × 800, plus the hero's own
+  minutes. Wait at least 6 s after each scrub: a 2.5 s wait catches the next scene still loading
+  and looks like a black frame.
+- **One card per planned hero**: the moment, its time, the source, the view and what the frame
+  will show.
+- **Label every frame** with mission time and HERO or SHARED, and number the boards (1 Freedom 7,
+  2a/2b Friendship 7, 3 Apollo 8 and so on) so every later report can point at "board 4,
+  frame 1".
+- **Write down every defect the board shows** (wrong light, wrong ground, a marker that won't go
+  away, a black frame) under the board. They are the board's bug list, fixed with the heroes.
+
+The operator approves the boards. The approved boards and their bug lists are the whole scope.
+
+## 3. Build
+
+Add the beat to `FLIGHT_BEATS` in `src/lib/fly/flight-beats.ts`:
+
+- `metS` from liftoff, as the source gives it. `source` quotes the source and names it.
+- `insertMetS` for an Earth-orbit coast: the sourced orbit insertion, where the coast clock
+  starts. The coast test requires it.
+- `spanS` and `wallS`: the flight seconds the beat spans and the screen seconds they play over.
+  The span runs from a third before the moment to two thirds after it.
+- `event`: the index of the event the caption comes from.
+- Add a test in `flight-beats.test.ts`: `beatInView` finds the beat at its moment.
+
+Then render the hero frames and compare them with the board's card. Fix the shared scenes the
+board flagged.
+
+## 4. Truth checks: what went wrong last time
+
+Check each one for the mission, in a render, before calling it done.
+
+**Light and ground**
+- [ ] The launch light comes from the launch's real local time, and a night launch stays night
+  all the way up: sky, ground, sea and the camera light (Apollo 17 read as day at T+47 s).
+- [ ] The weather under the climb is the real weather, not the default cloud deck (Apollo 8's
+  ground looked like sand).
+- [ ] The landing ground matches season and place (Voskhod 2 came down in snowy March taiga, not
+  on green grass).
+- [ ] The lunar descent opens on a readable cratered plain with the lander readable early
+  (Apollo 17 opened murky).
+
+**The craft as it really was at that minute**
+- [ ] Livery of its era (no Russian tricolour on a 1961 R-7).
+- [ ] The stack changes when the flight's did. Apollo's CSM flies home alone after the LM is left
+  in lunar orbit, except Apollo 13 (Aquarius).
+- [ ] Props appear only when they existed: the Apollo flag is not up at touchdown; it was planted
+  on the moonwalk hours later.
+- [ ] A docking shows the partner (Agena, Soyuz 19), with the profile's sourced times.
+
+**The HUD tells the truth**
+- [ ] The coast MET counts from liftoff, not from orbit insertion.
+- [ ] The phase pill reads ARRIVED while the crew is at the Moon and RETURN only after TEI. That
+  includes orbit-only flights (Apollo 8 and 10 take TEI from their flight record).
+- [ ] The caption's time and words match the cited source exactly. An unconfirmed precise time
+  says so in `source`.
+
+**The film**
+- [ ] The craft marker shows only in the opening and is gone before the first beat.
+- [ ] The clock visibly slows into the beat and recovers after it; a scrub across the beat doesn't
+  skip it.
+- [ ] No black frames across act hand-offs (launch to coast, coast to descent, day 4.2-style
+  cuts). Re-render with a longer wait before calling a black frame a bug.
+- [ ] Desktop and phone (about 375 × 812): the subject is in frame and the caption doesn't cover
+  it.
+
+## 5. Text, translations and review
+
+1. English event note first, then the other 13 locales (a subagent on `sonnet` can draft them;
+   read every leaf it changes). Each locale keeps its own quotation marks. A quote in another
+   language keeps the original word with a gloss ("Poyekhali!" (Let's go!)).
+2. `npm run i18n:compile`, `npm run build-i18n-bundles`,
+   `node scripts/i18n-tools/stale-overlays.mjs --manifest=write`.
+3. `node scripts/i18n-tools/term-drift.mjs --gate`: 0 unreviewed misses.
+4. A **science review** (the `science-reviewer` agent) of every new caption, `source` line and
+   comment that states a fact: times, quotes, dimensions, weather. Apply its corrections in all
+   14 locales and in the code comments.
+
+## 6. Gates and commits
+
+- Targeted unit tests for what changed (`npx vitest run src/lib/fly src/lib/three`). If one fails
+  on a stale cache, re-run with `--fsModuleCache=false` before calling it a real failure.
+- `npm run typecheck` (0 errors), `npx eslint` and `npx prettier --check --no-cache` on the changed
+  files, `npm run validate-data`.
+- `npm run preflight:coverage` before the branch is pushed.
+- e2e only on the operator's go.
+- One checkpoint commit per hero or fix, naming the board and the source in the message.
+
+## 7. Reporting
+
+- **One list, kept the same all the way through.** It names every board item and every bug the
+  boards turned up. Each report gives the same list with each item's state: done (commit and the
+  render that shows it), not done (why), or not reproduced. Don't let the list grow by surprise:
+  a new finding goes under "found, not on the boards" and waits for the operator's yes.
+- Before calling the pass finished, re-read the approved boards and every list given to the
+  operator, and check each item off against a render.
+- Don't ask questions the boards or a recommendation already answer; decide and say what was
+  decided.
+
+## Not covered
+
+- New beat views or one-off scenes (a docking partner, an airlock) are model work, not a 10-minute
+  beat. Price them on the board before the operator approves it.
+- The render and board scripts used in the 2026-12-03 pass (`zz-flyseq`, `zz-board`, `zz-card`,
+  `zz-sheet2`) are untracked scratch tools. Whether to make them permanent tooling is the
+  operator's call.
+- Phone frame rate and real-GPU look are not part of this runbook's checks.

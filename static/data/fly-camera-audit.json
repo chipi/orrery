@@ -522,7 +522,7 @@
       "id": "bepicolombo",
       "dest": "MERCURY",
       "eventType": "edl_or_oi",
-      "label": "Mercury orbit insertion + spacecraft separation",
+      "label": "Mercury orbit insertion",
       "metDays": 2954,
       "planetId": "mercury",
       "shots": {

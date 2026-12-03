@@ -6005,7 +6005,7 @@
   },
   "thrust|zh-CN|missions/mercury/bepicolombo.json :: description": {
     "why": "variant: 电推进 (electric propulsion compound)",
-    "tr": "722c2c8367"
+    "tr": "20c6b52d11"
   },
   "thrust|zh-CN|science/mission-phases/ascent-guidance.json :: body_paragraphs.2": {
     "why": "推重比 is the standard term for thrust-to-weight ratio",

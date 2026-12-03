@@ -5,10 +5,10 @@
   "category": "en-route",
   "color": "#967bdc",
   "schema_version": 1,
-  "_doc": "ESA JUICE — JUpiter ICy moons Explorer. 8-year cruise with first-ever Lunar-Earth Gravity Assist (2024-08-19), Venus 2025-08-31, two more Earth passes (2026, 2029), Jupiter orbit insertion 2031-07-21, then Ganymede orbit 2034-12-31 — first spacecraft ever to orbit a moon of another planet. Today's position reflects cruise state as of June 2026 — past the first Venus assist, heading back toward Earth. Heliocentric ecliptic J2000 AU.",
+  "_doc": "ESA JUICE — JUpiter ICy moons Explorer. 8-year cruise with first-ever Lunar-Earth Gravity Assist (2024-08-19), Venus 2025-08-31, two more Earth passes (2026, 2029), Jupiter orbit insertion 2031-07-21, then Ganymede orbit 2034-12-31 — first spacecraft ever to orbit a moon of another planet. Second Earth flyby 2026-09-28, the last one January 2029, Jupiter arrival July 2031 (ESA). The position is a placeholder, not an ephemeris. Heliocentric ecliptic J2000 AU.",
   "current_position_au": [0.85, 0.4, 0.02],
   "current_distance_au": 0.94,
-  "current_distance_label": "0.94 AU · en route to Earth #2 flyby 2026-09-29 (cruise leg 2 of 5)",
+  "current_distance_label": "Past the second Earth flyby (2026-09-28) · Earth flyby 2029-01 · Jupiter arrival 2031-07",
   "interstellar_since": null,
   "interstellar_since_label": null,
   "waypoints": [

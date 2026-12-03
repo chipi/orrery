@@ -10,8 +10,10 @@ import {
   stopAtWindow,
   easeRateToWindow,
   flightBeats,
+  flybyBeatAt,
   lensFovDeg,
 } from './flight-beats';
+import { readFileSync } from 'node:fs';
 import { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
 
 describe('flight beats', () => {
@@ -21,6 +23,7 @@ describe('flight beats', () => {
         expect(b.source.length, id).toBeGreaterThan(20);
         expect(b.event, id).toBeGreaterThanOrEqual(-1);
         if (b.view === 'whole_earth' || b.view === 'landed' || b.view === 'liftoff') continue;
+        if (b.view === 'flyby') continue;
         const coast = getEarthOrbitCoast(id);
         expect(coast, id).toBeTruthy();
         expect(b.insertMetS, id).toBeGreaterThan(0);
@@ -29,6 +32,25 @@ describe('flight beats', () => {
         expect(f.toF, id).toBeLessThan(1);
       }
     }
+  });
+
+  it('BepiColombo captions four flybys, each on its own mission event, over the slow passage', () => {
+    const events = JSON.parse(readFileSync('static/data/missions/mercury/bepicolombo.json', 'utf8'))
+      .flight.events as { met_days: number; type: string }[];
+    const beats = flightBeats('bepicolombo');
+    expect(beats.map((b) => b.metS / 86_400)).toEqual([538, 1025, 1077, 2954]);
+    for (const b of beats) {
+      expect(b.view).toBe('flyby');
+      expect(events[b.event].met_days).toBe(b.metS / 86_400);
+    }
+    expect(flybyBeatAt('bepicolombo', 1025)?.event).toBe(3);
+    expect(flybyBeatAt('bepicolombo', 1025 - 5)?.event).toBe(3);
+    expect(flybyBeatAt('bepicolombo', 1025 + 17)?.event).toBe(3);
+    expect(flybyBeatAt('bepicolombo', 1025 - 7)).toBeNull();
+    // Venus 1 and the five later Mercury flybys run without a caption.
+    expect(flybyBeatAt('bepicolombo', 726)).toBeNull();
+    expect(flybyBeatAt('bepicolombo', 1342)).toBeNull();
+    expect(flybyBeatAt('apollo11', 2)).toBeNull();
   });
 
   it('Apollo 17 frames the Blue Marble through the 80 mm lens at 005:06:24 GET', () => {

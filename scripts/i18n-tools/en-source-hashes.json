@@ -2758,7 +2758,7 @@
   },
   "fleet/lander/blue-moon-mk1.json": {
     "best_known_for": "8e56dc214e",
-    "description": "c358d3a7c3",
+    "description": "5ebf42ce51",
     "tagline": "4b9bfd5074"
   },
   "fleet/lander/change-3.json": {
@@ -3598,7 +3598,7 @@
   },
   "fleet/orbiter/bepicolombo.json": {
     "best_known_for": "47e88ef8b4",
-    "description": "3c9ae53bcd",
+    "description": "0459a9e431",
     "tagline": "71f646cf8d"
   },
   "fleet/orbiter/cassini.json": {
@@ -11490,7 +11490,7 @@
   },
   "missions/mercury/bepicolombo.json": {
     "delta_v": "93209c25c6",
-    "description": "da09b04b1a",
+    "description": "c1802d3fb1",
     "events.0.label": "89006102d3",
     "events.0.note": "96f6904bfe",
     "events.0.type": "586d612861",
@@ -11507,7 +11507,7 @@
     "events.4.note": "1882ded3e8",
     "events.4.type": "586d612861",
     "events.5.label": "8e70eb8aac",
-    "events.5.note": "6f8b8ee977",
+    "events.5.note": "2871b5e360",
     "events.5.type": "59bd0a3ff4",
     "first": "8de940de06",
     "name": "531834f212",
@@ -22580,7 +22580,7 @@
     "name": "9d0f629b94"
   },
   "trajectories/bepicolombo.json": {
-    "current_distance_label": "b97d43842d",
+    "current_distance_label": "3809e27a79",
     "name": "531834f212",
     "waypoints.0.label": "37a4e53ecc",
     "waypoints.10.label": "988310317b",
@@ -22642,7 +22642,7 @@
     "waypoints.6.label": "8d29acb93b"
   },
   "trajectories/hayabusa2.json": {
-    "current_distance_label": "dc0fbf1bdf",
+    "current_distance_label": "02a093ce99",
     "name": "d031bcfa20",
     "waypoints.0.label": "85c18b7522",
     "waypoints.2.label": "041cb537e4",
@@ -22651,7 +22651,7 @@
     "waypoints.6.label": "f004e2c3e0"
   },
   "trajectories/juice.json": {
-    "current_distance_label": "70e383abfe",
+    "current_distance_label": "7f9811ad31",
     "name": "64b5279f5c",
     "waypoints.0.label": "37a4e53ecc",
     "waypoints.10.label": "c6d203b6bc",

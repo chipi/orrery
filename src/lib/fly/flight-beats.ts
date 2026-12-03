@@ -6,6 +6,8 @@
  * A beat is staged only where a source says what happened and when; `source` names it.
  */
 
+import { FLYBY_SLOWMO_FROM_DAYS, FLYBY_SLOWMO_TO_DAYS } from '$lib/orbital/flyby-shot-schedule';
+
 /** What the camera shows. `window_sunrise` (an Earth-orbit coast): from the capsule window, the
  *  craft's first orbital dawn breaking on the horizon ahead, with what the crew saw outside.
  *  `whole_earth` (a cislunar flight): from the craft, the whole Earth through the crew's lens.
@@ -15,9 +17,12 @@
  *  `liftoff` (a launch): the caption plays over the first `spanS` seconds off the pad.
  *  `craft_beam` (an Earth-orbit coast): close off the craft's beam, what it had out for the
  *  moment across the frame (Voskhod 2's airlock); the caption tells the moment.
+ *  `flyby` (an interplanetary cruise): a gravity assist or orbit insertion; the flyby's own shots
+ *  and slow passage hold, and the caption tells the moment over the passage. `spanS` and `wallS`
+ *  are 0: the flyby slow-motion already sets the clock.
  */
 export type BeatView =
-  'window_sunrise' | 'whole_earth' | 'caption' | 'landed' | 'liftoff' | 'craft_beam';
+  'window_sunrise' | 'whole_earth' | 'caption' | 'landed' | 'liftoff' | 'craft_beam' | 'flyby';
 
 /** Something seen outside in the beat's view. `fireflies`: Glenn's luminous particles. */
 export type BeatSight = 'fireflies';
@@ -43,6 +48,46 @@ export interface FlightBeat {
 }
 
 export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
+  // Four beats of an eight-year cruise (runbook rule 3): the one Earth assist, the deep Venus pass
+  // that set up Mercury, the first look at Mercury, and the capture. The other five flybys run fast.
+  bepicolombo: [
+    {
+      metS: 538 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 1,
+      source:
+        'ESA (https://www.esa.int/Science_Exploration/Space_Science/BepiColombo): Earth flyby 2020-04-10, closest approach 12,700 km',
+    },
+    {
+      metS: 1025 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 3,
+      source:
+        'ESA; JAXA ISAS (https://cosmos.isas.jaxa.jp/bepicolombo-grazes-venus-in-a-second-swing-by-at-an-altitude-of-just-550-km/): second Venus flyby 2021-08-10 at 552 km',
+    },
+    {
+      metS: 1077 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 4,
+      source:
+        'ESA (https://www.esa.int/Science_Exploration/Space_Science/BepiColombo): first Mercury flyby 2021-10-01, 23:34 UTC, 199 km',
+    },
+    {
+      metS: 2954 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 10,
+      source:
+        'ESA, Latest updates: BepiColombo\'s arrival at Mercury (https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury): "On 21 November, starting at 18:24 UTC, BepiColombo entered orbit around Mercury". Science review 2026-12-03',
+    },
+  ],
   'vostok-1': [
     {
       metS: 0,
@@ -160,6 +205,17 @@ export function beatInView(id: string, view: BeatView, metS: number): FlightBeat
     flightBeats(id).filter((b) => b.view === view),
     metS,
   );
+}
+
+/** The `flyby` beat whose slow passage (flyby-shot-schedule.ts) holds mission day `metDays`, or
+ *  null. */
+export function flybyBeatAt(id: string, metDays: number): FlightBeat | null {
+  for (const b of flightBeats(id)) {
+    if (b.view !== 'flyby') continue;
+    const off = metDays - b.metS / 86_400;
+    if (off >= FLYBY_SLOWMO_FROM_DAYS && off <= FLYBY_SLOWMO_TO_DAYS) return b;
+  }
+  return null;
 }
 
 export function flightBeats(id: string): readonly FlightBeat[] {

@@ -1,6 +1,6 @@
 {
   "name": "BepiColombo",
-  "current_distance_label": "0.48 AU·正在驶向2026年12月5日水星轨道交会",
+  "current_distance_label": "自2026年11月21日起在水星轨道运行",
   "waypoints": [
     {
       "label": "发射（Ariane 5）"

@@ -5,7 +5,7 @@
   "delta_v": "~7,2 km/s (cruzeiro iônico + 9 assistências gravitacionais + MOI)",
   "type": "ORBITADOR · ATIVA",
   "first": "Primeira missão conjunta Europa + Japão para um planeta; segunda espaçonave a orbitar Mercúrio (após Messenger)",
-  "description": "Missão conjunta ESA/JAXA para Mercúrio, lançada em 2018-10-20 — nomeada em homenagem ao matemático italiano Giuseppe (Bepi) Colombo, que projetou a trajetória de múltiplos sobrevoos da Mariner 10. O cruzeiro de 8 anos utiliza 9 assistências gravitacionais (Terra 2020, Vênus 2020, Vênus 2021, seguidas por seis sobrevoos de Mercúrio 2021–2025) mais empuxo contínuo de propulsão iônica-elétrica do Módulo de Transferência para Mercúrio para dissipar o enorme gradiente de gravidade solar entre as órbitas da Terra e de Mercúrio. Inserção em órbita de Mercúrio em 2026-11-21; operações científicas começam no início de 2027 após a ejeção do MTM e separação dos dois orbitadores — o MPO da ESA (superfície planetária + composição) e o Mio da JAXA (magnetosfera). Também estão planejados testes da relatividade geral via rastreamento por rádio-ciência através do forte ambiente de gravidade solar de Mercúrio.",
+  "description": "Missão conjunta ESA/JAXA para Mercúrio, lançada em 2018-10-20 — nomeada em homenagem ao matemático italiano Giuseppe (Bepi) Colombo, que projetou a trajetória de múltiplos sobrevoos da Mariner 10. O cruzeiro de 8 anos utiliza 9 assistências gravitacionais (Terra 2020, Vênus 2020, Vênus 2021, seguidas por seis sobrevoos de Mercúrio 2021–2025) mais empuxo contínuo de propulsão iônica-elétrica do Módulo de Transferência para Mercúrio para dissipar o enorme gradiente de gravidade solar entre as órbitas da Terra e de Mercúrio. O MTM foi ejetado em 2026-09-03 e o conjunto entrou em órbita de Mercúrio em 2026-11-21; os dois orbitadores — o MPO da ESA (superfície planetária + composição) e o Mio da JAXA (magnetosfera) — devem se separar em 9–10 de dezembro de 2026, com operações científicas a partir de abril de 2027. Também estão planejados testes da relatividade geral via rastreamento por rádio-ciência através do forte ambiente de gravidade solar de Mercúrio.",
   "events": [
     {
       "met": 0,
@@ -40,7 +40,7 @@
     {
       "met": 2954,
       "label": "INSERÇÃO EM ÓRBITA DE MERCÚRIO",
-      "note": "Ejeção do MTM + separação do orbitador; operações científicas começam no início de 2027.",
+      "note": "Em órbita em 21 de nov. de 2026; MPO e Mio se separam em 9–10 de dez. (previsto); ciência a partir de abril de 2027.",
       "type": "info"
     }
   ],
@@ -48,7 +48,7 @@
     {
       "met": 1342,
       "label": "Mercúrio nº 2 — assistência gravitacional",
-      "description": "Máxima aproximação de 200 km em 2022-06-23. O ∆v acumulado das assistências gravitacionais passa de 6 km/s nesta passagem — um trabalho que o motor químico e os propulsores elétricos não poderiam ter feito sozinhos dentro do orçamento de propelente."
+      "description": "Máxima aproximação de 200 km em 2022-06-23."
     },
     {
       "met": 1703,
@@ -63,12 +63,12 @@
     {
       "met": 2234,
       "label": "Mercúrio nº 5 — assistência gravitacional",
-      "description": "Máxima aproximação prevista para 2024-12-01. Penúltimo sobrevoo de Mercúrio — as duas últimas assistências reduzem a órbita à geometria exigida para a captura."
+      "description": "Máxima aproximação de 37 626 km em 2024-12-01. Penúltimo sobrevoo de Mercúrio — as duas últimas assistências reduzem a órbita à geometria exigida para a captura."
     },
     {
       "met": 2272,
       "label": "Mercúrio nº 6 — assistência gravitacional",
-      "description": "Último sobrevoo previsto para 2025-01-08 — o período orbital da sonda fica próximo o bastante do de Mercúrio para que a captura seja possível na janela seguinte de conjunção solar."
+      "description": "Último sobrevoo em 2025-01-08. Uma falha de energia nos propulsores, descoberta em 26 de abril de 2024, atrasou a chegada em cerca de 11 meses, adiando a inserção em órbita de dezembro de 2025 para novembro de 2026."
     }
   ]
 }

@@ -126,7 +126,7 @@
   import { trajectoryType, type TrajectoryType } from '$lib/fly/trajectory-type';
   import { missionSignature, missionTone } from '$lib/fly/mission-direction';
   import { LANDED_HOLD_S } from '$lib/fly/landed-hold';
-  import { flightBeats } from '$lib/fly/flight-beats';
+  import { flightBeats, flybyBeatAt } from '$lib/fly/flight-beats';
   import {
     applyMissionToPage,
     applyPlanSelectionMoonToPage,
@@ -321,6 +321,14 @@
     if (!b || !missionEvents.length) return null;
     const d = b.metS / 86_400;
     return missionEvents.reduce((a, e) => (Math.abs(e.met - d) < Math.abs(a.met - d) ? e : a));
+  });
+
+  // A flyby beat: the mission's own event captions the flyby's slow passage (flight-beats.ts).
+  let flybyBeatEvent = $derived.by(() => {
+    const b = flyAct === 'cruise' ? flybyBeatAt(mission.id ?? '', met) : null;
+    if (!b) return null;
+    const d = b.metS / 86_400;
+    return missionEvents.find((e) => Math.abs(e.met - d) < 0.5) ?? null;
   });
 
   // ─── Launch pre-roll (RFC-034 §11 / Track A) — USER CHOICE from the opening ─
@@ -4390,6 +4398,13 @@
     ></div>
   {/if}
 
+  {#if flybyBeatEvent?.note && !epilogueActive}
+    <p class="beat-caption" data-testid="fly-beat-caption">
+      {#if flybyBeatEvent.label}<b>{flybyBeatEvent.label}</b>{/if}
+      {flybyBeatEvent.note}
+    </p>
+  {/if}
+
   <!-- #82 epilogue caption — "MISSION FLIGHT PATH · CASSINI-HUYGENS" -->
   {#if epilogueActive && epilogueCaptionOpacity > 0}
     <div
@@ -5680,6 +5695,43 @@
   }
 
   /* #82 epilogue caption — top-anchored. */
+  /* A film's subtitle: the lower third, as on the coast, kept when the HUD is hidden. */
+  .beat-caption {
+    position: fixed;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 32px));
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(3, 8, 18, 0.55);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+    color: rgba(234, 250, 255, 0.88);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+    z-index: 200;
+    animation: beat-in 1.2s ease both;
+  }
+  .beat-caption b {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #d8f59a;
+  }
+  @keyframes beat-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .beat-caption {
+      animation: none;
+    }
+  }
   .epilogue-caption {
     position: fixed;
     top: 12%;

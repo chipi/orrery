@@ -1,6 +1,6 @@
 {
   "name": "BepiColombo",
-  "current_distance_label": "0.48 AU · 2026-12-05 수성 궤도 진입을 향해 비행 중",
+  "current_distance_label": "2026-11-21부터 수성 궤도 비행 중",
   "waypoints": [
     {
       "label": "발사 (Ariane 5)"

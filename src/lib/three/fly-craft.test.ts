@@ -3,12 +3,14 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import {
+  CRUISE_LM,
   FLY_CRAFT_MISSIONS,
   fitCraft,
   flyCraft,
   flyCruiseCraft,
   flyCraftInOrbit,
   flyCraftSource,
+  lmFliesHome,
   preloadFlyCraft,
 } from './fly-craft';
 import { buildPayload } from './ascent-scene';
@@ -138,6 +140,15 @@ describe('fly-craft: the W5 cruise craft', () => {
     expect(new THREE.Box3().setFromObject(flyCraft('apollo11')!).max.y).toBeLessThan(
       new THREE.Box3().setFromObject(stack).max.y,
     );
+  });
+
+  it('names the LM in the stack so the way home drops it, except Apollo 13 (Aquarius)', async () => {
+    expect(await preloadFlyCraft('apollo11')).toBe(true);
+    const stack = fitCraft(flyCruiseCraft('apollo11')!, 2);
+    expect(stack.getObjectByName(CRUISE_LM)).toBeDefined();
+    expect(lmFliesHome('apollo11')).toBe(false);
+    expect(lmFliesHome('apollo17')).toBe(false);
+    expect(lmFliesHome('apollo13')).toBe(true);
   });
 
   it('flies Lunokhod on its landing stage, ramps and lid stowed', async () => {

@@ -313,12 +313,23 @@ export function flyAscentStack(missionId: string | undefined): THREE.Group | nul
 
 /** The mission's craft as it flew between Earth and the Moon: the CSM docked nose-down on the
  *  LM's tunnel for Apollo 10 to 17, else the craft alone. Metres, LM base at y = 0. */
+/** The lander part of a cruise stack, found by name to drop it on the way home. */
+export const CRUISE_LM = 'cruise-lm';
+
+/** Whether the lander still rides with the CSM on the trans-Earth coast: the ascent stage was
+ *  jettisoned in lunar orbit before TEI (Apollo 10 to 17), except Apollo 13's Aquarius, the
+ *  lifeboat, cast off only before entry. */
+export function lmFliesHome(missionId: string): boolean {
+  return missionId === 'apollo13';
+}
+
 export function flyCruiseCraft(missionId: string | undefined): THREE.Group | null {
   const craft = flyCraft(missionId);
   const target = missionId ? loadedCruiseTargets.get(missionId) : undefined;
   if (!craft || !target) return craft;
   const stack = new THREE.Group();
   const lm = target();
+  lm.name = CRUISE_LM;
   stack.add(lm);
   const h = new THREE.Box3().setFromObject(craft).max.y;
   craft.rotation.x = Math.PI;

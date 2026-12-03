@@ -1,7 +1,14 @@
 import * as THREE from 'three';
 import { buildInterplanetarySpacecraft } from '$lib/three/interplanetary-spacecraft-models';
 import { buildLanderCruiseCraft } from '$lib/three/lander-cruise-models';
-import { fitCraft, flyCruiseCraft, flyCraftSource, preloadFlyCraft } from '$lib/three/fly-craft';
+import {
+  CRUISE_LM,
+  fitCraft,
+  flyCruiseCraft,
+  flyCraftSource,
+  lmFliesHome,
+  preloadFlyCraft,
+} from '$lib/three/fly-craft';
 import { buildTubeFromPoints } from '$lib/three/glow-line';
 import { phaseIndexAt } from '$lib/orbital/sample-cislunar-spacecraft';
 import { onLayerChange } from '$lib/science-layers';
@@ -362,6 +369,9 @@ export function buildCislunarReactiveOverlays(
       (a.z + (b.z - a.z) * frac + offsetZ) * scaleCislunar,
     );
     if (craftModel) {
+      // The CSM flies home alone: the ascent stage was left in lunar orbit before TEI.
+      const lm = craftModel.getObjectByName(CRUISE_LM);
+      if (lm) lm.visible = phase.type !== 'tei_coast' || lmFliesHome(craftMissionId);
       craftModel.position.copy(cislunarSpacecraft.position);
       // The camera controller sizes the glyph to a constant on-screen size; the craft follows it,
       // but close to the Moon it stays an accent: at most ~half the Moon's radius long (Apollo's

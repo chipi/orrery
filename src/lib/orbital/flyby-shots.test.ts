@@ -5,6 +5,8 @@ import {
   establishShot,
   departShot,
   heroShot,
+  heroVariant,
+  lookBackShot,
   type FlybyShotContext,
 } from './flyby-shots';
 import { projectToCameraFrame } from './flyby-camera-plan';
@@ -157,5 +159,34 @@ describe('flyby-shots — depart after the trajectory ends', () => {
     );
     expect(f).not.toBeNull();
     expect(Math.hypot(f!.position.x, f!.position.z)).toBeLessThan(500);
+  });
+});
+
+describe('flyby-shots — repeat passes vary the hero', () => {
+  it('cycles composed, behind, look-back from the first pass', () => {
+    expect([0, 1, 2, 3, 4, 5].map((i) => heroVariant(i))).toEqual([
+      'composed',
+      'behind',
+      'lookBack',
+      'composed',
+      'behind',
+      'lookBack',
+    ]);
+    expect(heroVariant()).toBe('composed');
+  });
+
+  it('no two passes in a row hold the same hero frame', () => {
+    const frames = [0, 1, 2, 3].map((repeatIndex) => heroShot(ctx({ repeatIndex }))!);
+    for (let i = 1; i < frames.length; i++) {
+      const a = frames[i - 1].position;
+      const b = frames[i].position;
+      expect(Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z)).toBeGreaterThan(1);
+    }
+  });
+
+  it('look-back sits ahead of the ship and keeps it in front of the lens', () => {
+    const f = lookBackShot(ctx({ met: 100 }))!;
+    expect(f.position.x).toBeGreaterThan(0);
+    expect(depthOf(f, { x: 0, y: 0, z: 0 })!.depth).toBeGreaterThan(0);
   });
 });

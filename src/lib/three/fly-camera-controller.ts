@@ -644,6 +644,16 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
             met: deps.getSimDay() - deps.getArcTimeline().dep_day,
             heroComposition: arrivalComp?.composition,
             heroSeparationRadii: arrivalComp?.iconicSeparationRadii,
+            // Earlier gravity-assist passes of this body: a repeat holds another hero angle.
+            repeatIndex: isArrivalEvent
+              ? 0
+              : flybyEvents.filter(
+                  (e) =>
+                    e.met_days < activeFlybyMet &&
+                    e.type !== 'edl_or_oi' &&
+                    e.type !== 'arrival' &&
+                    findFlybyPlanetFromLabel(e.label_en ?? e.label)?.id === flyby.id,
+                ).length,
           });
           montageShotKind = shotKind;
         }

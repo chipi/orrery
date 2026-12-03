@@ -66,6 +66,18 @@ export interface FlybyShotContext {
   heroComposition?: PlanetComposition;
   /** Optional spatial lead forwarded to the hero shot. */
   heroSeparationRadii?: number;
+  /** How many earlier gravity-assist passes of the same body this flight made (0 = the first).
+   *  A repeat pass holds a different hero angle (`heroVariant`), so a run of passes of one body
+   *  (BepiColombo's six at Mercury) never shows the same frame twice in a row. */
+  repeatIndex?: number;
+}
+
+/** The hero angle a pass holds: the composed planet-dominant frame on the first pass, then from
+ *  behind the ship and looking back at it, in turn (runbook rule 3: repetition varies its shot). */
+export type HeroVariant = 'composed' | 'behind' | 'lookBack';
+const HERO_VARIANTS: readonly HeroVariant[] = ['composed', 'behind', 'lookBack'];
+export function heroVariant(repeatIndex = 0): HeroVariant {
+  return HERO_VARIANTS[Math.max(0, Math.floor(repeatIndex)) % HERO_VARIANTS.length];
 }
 
 // Per-shot camera distance (× planet radius) + pitch above the orbital
@@ -94,6 +106,11 @@ const DEPART_PITCH = 0.5;
 const DEPART_FOV = 55;
 const DEPART_FRAME_MARGIN = 1.4;
 const DEFAULT_FOV = 50;
+// Look-back sits ahead of the ship, a little higher than the chase, looking a third of the way
+// from the ship toward the planet.
+const LOOKBACK_DIST_MULT = 5;
+const LOOKBACK_PITCH = 0.4;
+const LOOKBACK_TOWARD_PLANET = 0.35;
 
 interface Kinematics {
   pos: Vec3;
@@ -134,6 +151,14 @@ function shipKinematics(ctx: FlybyShotContext, atMet: number): Kinematics | null
 /** HERO — the composed planet-dominant frame (flyby-camera-plan), held at
  *  the iconic moment. Returns null when the trajectory can't compose it. */
 export function heroShot(ctx: FlybyShotContext): ShotFrame | null {
+  const variant = heroVariant(ctx.repeatIndex);
+  if (variant === 'behind') {
+    const behind = approachShot({ ...ctx, met: ctx.peakMet });
+    if (behind) return behind;
+  } else if (variant === 'lookBack') {
+    const back = lookBackShot({ ...ctx, met: ctx.peakMet });
+    if (back) return back;
+  }
   const plan = planFlybyShot({
     planetId: ctx.planetId,
     planetPos: ctx.planetPos,
@@ -191,6 +216,29 @@ export function approachShot(ctx: FlybyShotContext): ShotFrame | null {
       y: k.pos.y, // ship's own height — no vertical tilt off the ship
       z: k.pos.z + uz * lead,
     },
+    fovDeg: DEFAULT_FOV,
+    rollRad: 0,
+  };
+}
+
+/** LOOK-BACK — the camera rides ahead of the ship and looks back along its track: the ship
+ *  comes at the lens with the planet behind it. The repeat-pass hero (`heroVariant`). */
+export function lookBackShot(ctx: FlybyShotContext): ShotFrame | null {
+  const k = shipKinematics(ctx, ctx.met);
+  if (!k) return null;
+  const dist = ctx.planetRadius * LOOKBACK_DIST_MULT;
+  const cp = Math.cos(LOOKBACK_PITCH);
+  const sp = Math.sin(LOOKBACK_PITCH);
+  // The look-point sits between the ship and the planet, so both share the frame.
+  const lx = k.pos.x + (ctx.planetPos.x - k.pos.x) * LOOKBACK_TOWARD_PLANET;
+  const lz = k.pos.z + (ctx.planetPos.z - k.pos.z) * LOOKBACK_TOWARD_PLANET;
+  return {
+    position: {
+      x: k.pos.x + k.approachX * dist * cp,
+      y: k.pos.y + dist * sp,
+      z: k.pos.z + k.approachZ * dist * cp,
+    },
+    lookAt: { x: lx, y: k.pos.y, z: lz },
     fovDeg: DEFAULT_FOV,
     rollRad: 0,
   };

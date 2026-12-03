@@ -343,6 +343,13 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   const earthSpinQ = new THREE.Quaternion();
   const EARTH_FLIP_Q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI);
   const earthTiltAxis = new THREE.Vector3();
+  // The montage camera's own eased transform. Eased from what the cruise pipeline wrote that frame,
+  // the glide never built up: it settled 22% of the way to the shot each frame, so a hero stood
+  // off its designed frame (storyboard 10: a backlit Mercury shown half-lit, the ship lost).
+  const montageCam = new THREE.Vector3();
+  const montageLook = new THREE.Vector3();
+  // The flyby the montage camera last framed: a new flyby, or a return to the montage, cuts.
+  let montageFlybyMet: number | null = null;
   const Y_AXIS = new THREE.Vector3(0, 1, 0);
   const {
     scene,
@@ -1441,15 +1448,24 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       // CUT vs glide: a shot-kind change snaps (hard cut); within a
       // shot we ease toward the frame so the chase/depart track the
       // ship smoothly instead of jittering at trajectory waypoints.
-      const isCut = flyCam.montageShotKind !== bridge.lastMontageShotKind;
+      const isCut =
+        flyCam.montageShotKind !== bridge.lastMontageShotKind ||
+        currentFrameFlybyMet !== montageFlybyMet;
       bridge.lastMontageShotKind = flyCam.montageShotKind;
+      montageFlybyMet = currentFrameFlybyMet;
       const ease = isCut ? 1 : 0.22;
-      flyCam.camTarget.x += (f.lookAt.x - flyCam.camTarget.x) * ease;
-      flyCam.camTarget.y += (f.lookAt.y - flyCam.camTarget.y) * ease;
-      flyCam.camTarget.z += (f.lookAt.z - flyCam.camTarget.z) * ease;
-      const npx = camera.position.x + (f.position.x - camera.position.x) * ease;
-      const npy = camera.position.y + (f.position.y - camera.position.y) * ease;
-      const npz = camera.position.z + (f.position.z - camera.position.z) * ease;
+      montageLook.x += (f.lookAt.x - montageLook.x) * ease;
+      montageLook.y += (f.lookAt.y - montageLook.y) * ease;
+      montageLook.z += (f.lookAt.z - montageLook.z) * ease;
+      montageCam.x += (f.position.x - montageCam.x) * ease;
+      montageCam.y += (f.position.y - montageCam.y) * ease;
+      montageCam.z += (f.position.z - montageCam.z) * ease;
+      flyCam.camTarget.x = montageLook.x;
+      flyCam.camTarget.y = montageLook.y;
+      flyCam.camTarget.z = montageLook.z;
+      const npx = montageCam.x;
+      const npy = montageCam.y;
+      const npz = montageCam.z;
       camera.position.set(npx, npy, npz);
       // Sync spherical state from the (eased) transform so leaving the
       // montage hands back to the cruise lerp without a jump.
@@ -1474,6 +1490,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         camera.updateProjectionMatrix();
       }
     } else {
+      montageFlybyMet = null;
       // The craft-led cruise shot replaces the frame without touching the orbit state, so the
       // wide frame is back the moment it ends (helio-cruise-shot.ts).
       const cs = bridge.isMoonMission ? null : flyCam.cruiseShot;

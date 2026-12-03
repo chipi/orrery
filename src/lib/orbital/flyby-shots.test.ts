@@ -6,7 +6,7 @@ import {
   departShot,
   heroShot,
   heroVariant,
-  lookBackShot,
+  horizonShot,
   type FlybyShotContext,
 } from './flyby-shots';
 import { projectToCameraFrame } from './flyby-camera-plan';
@@ -163,30 +163,72 @@ describe('flyby-shots — depart after the trajectory ends', () => {
 });
 
 describe('flyby-shots — repeat passes vary the hero', () => {
-  it('cycles composed, behind, look-back from the first pass', () => {
-    expect([0, 1, 2, 3, 4, 5].map((i) => heroVariant(i))).toEqual([
-      'composed',
-      'behind',
-      'lookBack',
-      'composed',
-      'behind',
-      'lookBack',
-    ]);
+  it('six passes of one body hold six hero angles, then repeat', () => {
+    const six = [0, 1, 2, 3, 4, 5].map((i) => heroVariant(i));
+    expect(new Set(six).size).toBe(6);
+    expect(six[0]).toBe('composed');
+    expect(heroVariant(6)).toBe('composed');
     expect(heroVariant()).toBe('composed');
   });
 
-  it('no two passes in a row hold the same hero frame', () => {
-    const frames = [0, 1, 2, 3].map((repeatIndex) => heroShot(ctx({ repeatIndex }))!);
-    for (let i = 1; i < frames.length; i++) {
-      const a = frames[i - 1].position;
-      const b = frames[i].position;
-      expect(Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z)).toBeGreaterThan(1);
-    }
+  it('horizon skims a ship 0.04 R over the pole: ship just above the horizon, past the near plane', () => {
+    // The /fly scene's BepiColombo Mercury 4 (MET 2146): ship 1.04 R above Mercury's north pole.
+    const f = horizonShot({
+      planetId: 'mercury',
+      planetPos: { x: 17.64, z: 18.06 },
+      planetRadius: 1,
+      shipPosAtMet: () => ({ x: 17.67, y: 1.04, z: 17.95 }),
+      peakMet: 2146,
+      met: 2146,
+    })!;
+    expect(f).not.toBeNull();
+    const c = f.position;
+    const alt = Math.hypot(c.x - 17.64, c.y, c.z - 18.06);
+    // The ground in view lies beyond the helio camera's 0.5-unit near plane.
+    expect(Math.sqrt(alt * alt - 1)).toBeGreaterThan(0.5);
+    // The ship sits above the camera's horizon: its depression is less than the horizon's dip.
+    const toShip = { x: 17.67 - c.x, y: 1.04 - c.y, z: 17.95 - c.z };
+    const down = { x: (17.64 - c.x) / alt, y: -c.y / alt, z: (18.06 - c.z) / alt };
+    const ds = Math.hypot(toShip.x, toShip.y, toShip.z);
+    const depression = Math.asin((toShip.x * down.x + toShip.y * down.y + toShip.z * down.z) / ds);
+    const dip = Math.acos(1 / alt);
+    expect(depression).toBeLessThan(dip);
+    // Within the long lens's half-field, so the horizon is in frame with the ship.
+    expect(dip - depression).toBeLessThan(((f.fovDeg / 2) * Math.PI) / 180);
+    expect(f.fovDeg).toBeLessThan(30);
   });
 
-  it('look-back sits ahead of the ship and keeps it in front of the lens', () => {
-    const f = lookBackShot(ctx({ met: 100 }))!;
-    expect(f.position.x).toBeGreaterThan(0);
-    expect(depthOf(f, { x: 0, y: 0, z: 0 })!.depth).toBeGreaterThan(0);
+  it('BepiColombo-like: six Mercury passes read apart by sunlight or size, not only by position', () => {
+    // Mercury 0.39 AU sunward of the origin Sun; the ship skims its day side at 1.4 R.
+    const mercury = (repeatIndex: number) =>
+      heroShot({
+        planetId: 'mercury',
+        planetPos: { x: 31, z: 0 },
+        planetRadius: 1,
+        shipPosAtMet: (met) => ({ x: 29.6, y: 0, z: (met - 100) * 0.4 }),
+        peakMet: 100,
+        met: 100,
+        repeatIndex,
+      })!;
+    const read = (f: { position: V3; fovDeg: number }) => {
+      const cx = f.position.x - 31;
+      const cy = f.position.y;
+      const cz = f.position.z;
+      const d = Math.hypot(cx, cy, cz);
+      // Phase angle at Mercury between the Sun (origin) and the camera.
+      const phase = (Math.acos(-cx / d) * 180) / Math.PI;
+      // How much of the frame the planet fills: its angular radius over the half-field.
+      return { phase, size: Math.atan(1 / d) / Math.tan(((f.fovDeg / 2) * Math.PI) / 180) };
+    };
+    const reads = [0, 1, 2, 3, 4, 5].map((i) => read(mercury(i)));
+    for (let i = 0; i < reads.length; i++)
+      for (let j = i + 1; j < reads.length; j++) {
+        const dp = Math.abs(reads[i].phase - reads[j].phase);
+        const ds = Math.max(reads[i].size, reads[j].size) / Math.min(reads[i].size, reads[j].size);
+        expect(
+          dp > 30 || ds > 1.8,
+          `passes ${i} and ${j}: ${JSON.stringify([reads[i], reads[j]])}`,
+        ).toBe(true);
+      }
   });
 });

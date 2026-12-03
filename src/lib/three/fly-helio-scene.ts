@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { farBodyScale } from './far-body-scale';
+import { farBodyScale, SUN_TRUE_RADIUS_AU } from './far-body-scale';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
@@ -914,6 +914,7 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
       const far = cam && id !== subject;
       m.scale.setScalar(far ? farBodyScale(bodyRadius(m), m.position.distanceTo(cam)) : 1);
     }
+    sunCore.scale.setScalar(cam ? (SUN_TRUE_RADIUS_AU * SCALE_3D) / SUN_SCENE_RADIUS : 1);
     for (const e of moonEntries) {
       const base = isTargetMoon(e) ? MOON_TARGET_SCALE : 1;
       const far = cam && e.spec.parent !== subject && !isTargetMoon(e);
@@ -1116,7 +1117,8 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     const rock = !map && isRockBody(id);
     destinationMesh.geometry = rock
       ? rockGeometry(id).scale(style.size, style.size, style.size)
-      : new THREE.SphereGeometry(style.size, 32, 32);
+      : // 96 segments: a horizon shot at a few radii showed the 32-segment limb's facets.
+        new THREE.SphereGeometry(style.size, 96, 64);
     // Material — swap to the destination's texture (or null + fallback
     // colour if no texture is shipped for this body).
     const mat = destinationMesh.material as THREE.MeshPhongMaterial;

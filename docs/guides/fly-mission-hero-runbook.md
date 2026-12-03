@@ -70,6 +70,29 @@ every hero not yet built.
 
 The operator approves the boards. The approved boards and their bug lists are the whole scope.
 
+### Reference boards (2026-12-03)
+
+The boards the legendary-flights pass was built from, as approved: the flight as it looked that
+day plus a card for each planned hero. Apollo 8 (board 3) is the one the operator called the
+model to follow. Each board also shows defects that were fixed after it was made, for example
+the sand-coloured ground on board 3 and RETURN in lunar orbit, so use them as examples of the
+format and of what to look for, not as how the flights look now.
+
+| Board | Mission | Heroes on it |
+|---|---|---|
+| [1](#board-1) | Freedom 7 | periscope caption |
+| [2a](#board-2a), [2b](#board-2b) | Friendship 7 | fireflies at the first orbital sunrise |
+| [3](#board-3) | Apollo 8 | Earthrise, 250 mm |
+| [4](#board-4) | Apollo 17 | Blue Marble; night launch |
+| [5](#board-5) | Vostok 1 | "Poyekhali!" at liftoff |
+| [6](#board-6) | Voskhod 2 | the EVA, airlock out |
+| [7](#board-7) | Gemini 8 | docking with the Agena |
+| [8](#board-8) | Apollo 11 | "The Eagle has landed" |
+| [9](#board-9) | Apollo-Soyuz | the docking |
+
+Save a new mission's approved board here as `storyboard-<n>-<mission>.webp` (1600 px wide,
+WebP quality 80, about 150 KB) and add its row and its image under [The boards](#the-boards).
+
 ## 3. Build
 
 Add the beat to `FLIGHT_BEATS` in `src/lib/fly/flight-beats.ts`:
@@ -155,6 +178,68 @@ Check each one for the mission, in a render, before calling it done.
   operator, and check each item off against a render.
 - Don't ask questions the boards or a recommendation already answer; decide and say what was
   decided.
+
+## The boards
+
+### Board 1
+
+Freedom 7.
+
+![Board 1: Freedom 7](fly-storyboards/storyboard-1-freedom-7.webp)
+
+### Board 2a
+
+Friendship 7, the fireflies.
+
+![Board 2a: Friendship 7, the fireflies](fly-storyboards/storyboard-2a-friendship-7-fireflies.webp)
+
+### Board 2b
+
+Friendship 7, the flight.
+
+![Board 2b: Friendship 7, the flight](fly-storyboards/storyboard-2b-friendship-7-flight.webp)
+
+### Board 3
+
+Apollo 8.
+
+![Board 3: Apollo 8](fly-storyboards/storyboard-3-apollo-8.webp)
+
+### Board 4
+
+Apollo 17.
+
+![Board 4: Apollo 17](fly-storyboards/storyboard-4-apollo-17.webp)
+
+### Board 5
+
+Vostok 1.
+
+![Board 5: Vostok 1](fly-storyboards/storyboard-5-vostok-1.webp)
+
+### Board 6
+
+Voskhod 2.
+
+![Board 6: Voskhod 2](fly-storyboards/storyboard-6-voskhod-2.webp)
+
+### Board 7
+
+Gemini 8.
+
+![Board 7: Gemini 8](fly-storyboards/storyboard-7-gemini-8.webp)
+
+### Board 8
+
+Apollo 11.
+
+![Board 8: Apollo 11](fly-storyboards/storyboard-8-apollo-11.webp)
+
+### Board 9
+
+Apollo-Soyuz.
+
+![Board 9: Apollo-Soyuz](fly-storyboards/storyboard-9-apollo-soyuz.webp)
 
 ## Not covered
 

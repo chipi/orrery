@@ -315,7 +315,12 @@ function plantedFlag(k: number): THREE.Group {
   const holder = new THREE.Group();
   holder.add(g);
   holder.scale.setScalar(k);
+  // Planted on the moonwalk hours after landing (Apollo 11: about 110:09 GET, some 7 h after
+  // touchdown), so only the surface still, a photo from that later time, shows it; at touchdown
+  // it stood over the landed hold.
   holder.userData.surfaceOnly = true;
+  holder.userData.stillOnly = true;
+  holder.userData.flag = true;
   return holder;
 }
 

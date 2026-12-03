@@ -59,16 +59,16 @@ describe('a powered lunar landing with a contact beat', () => {
     expect(probes.visible).toBe(false);
   });
 
-  it('the planted flag waits for touchdown, though the craft is drawn at scale in the last 2 m', () => {
+  it('the flag is not up at touchdown: Apollo 11 planted it about 7 hours later', () => {
     let flag!: THREE.Object3D;
-    // the flag, not the J-missions' parked rover (shown only in the surface still)
     scene.scene.traverse((o) => {
-      if (o.userData.surfaceOnly && !o.userData.stillOnly) flag = o;
+      if (o.userData.flag) flag = o;
     });
     scene.setState(at(t('engine_cutoff')));
     expect(flag.visible).toBe(false);
     scene.setState(at(t('touchdown') + 1));
-    expect(flag.visible).toBe(true);
+    expect(flag.visible).toBe(false);
+    expect(flag.userData.stillOnly).toBe(true);
   });
 
   it('the rover stays folded on the LM after touchdown: it parks beside it only in the still (W8-S23e)', () => {

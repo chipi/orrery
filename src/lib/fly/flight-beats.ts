@@ -9,26 +9,10 @@
 /** What the camera shows. `window_sunrise` (an Earth-orbit coast): from the capsule window, the
  *  craft's first orbital dawn breaking on the horizon ahead, with what the crew saw outside.
  *  `whole_earth` (a cislunar flight): from the craft, the whole Earth through the crew's lens.
- *  `periscope` (an Earth-orbit coast): through the capsule's periscope, down at the ground the
- *  pilot named, the Earth turned to its real place under the craft (`ground`). */
-export type BeatView = 'window_sunrise' | 'whole_earth' | 'periscope';
-
-/** Where the craft was at the beat and what the view looks at, for a view tied to the map. */
-export interface BeatGround {
-  /** The ground under the craft and its heading (deg clockwise from north). */
-  latDeg: number;
-  lonDeg: number;
-  headingDeg: number;
-  altKm: number;
-  /** The ground the view centres on. */
-  lookLatDeg: number;
-  lookLonDeg: number;
-  /** The beat's instant (UTC ms), for the Sun. */
-  utcMs: number;
-}
-
-/** Something seen outside in the beat's view. `fireflies`: Glenn's luminous particles. */
-export type BeatSight = 'fireflies';
+ *  `caption` (an Earth-orbit coast): the coast's own shots hold; the clock slows and the caption
+ *  tells the moment.
+ */
+export type BeatView = 'window_sunrise' | 'whole_earth' | 'caption';
 
 export interface FlightBeat {
   /** Mission elapsed seconds of the moment (from liftoff, as the source gives it). */
@@ -41,7 +25,6 @@ export interface FlightBeat {
   fullEarth?: boolean;
   view: BeatView;
   sight?: BeatSight;
-  ground?: BeatGround;
   /** Flight seconds the beat spans, and the screen seconds they play over. */
   spanS: number;
   wallS: number;
@@ -58,23 +41,10 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       // Tower and capsule separation at 00:02:32 (Swenson, Grimwood and Alexander, This New Ocean,
       // NASA SP-4201, ch. 11), where the coast's clock starts.
       insertMetS: 2 * 60 + 32,
-      view: 'periscope',
+      view: 'caption',
       spanS: 90,
       wallS: 12,
       event: 1,
-      // On the range line from LC-5 (28.44 N, 80.57 W) to the splashdown (27.23 N, 75.88 W),
-      // azimuth 106 deg: about 200 km down it at 00:04:01, near the 187 km apogee. The sources give
-      // the two ends, not this point, so it is an estimate; the view looks back to Lake
-      // Okeechobee, which Shepard named twenty seconds later.
-      ground: {
-        latDeg: 27.94,
-        lonDeg: -78.61,
-        headingDeg: 106,
-        altKm: 185,
-        lookLatDeg: 26.95,
-        lookLonDeg: -80.8,
-        utcMs: Date.UTC(1961, 4, 5, 14, 34, 13) + 241_000,
-      },
       source:
         'Freedom 7 air-to-ground transcript (Spacelog, mercury3.spacelog.org): 00:00:04:01 Shepard, "On the periscope. What a beautiful view"; 00:00:04:06 "Cloud cover over Florida. 3 to 4 tenths near the eastern coast. Obscures up to Hatteras"; 00:00:04:21 "I can see Okeechobee. Identify Andros Island. Identify the Reefs"',
     },

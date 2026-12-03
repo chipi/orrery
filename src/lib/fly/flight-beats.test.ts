@@ -46,10 +46,10 @@ describe('flight beats', () => {
     expect(flightBeats('no-such-mission')).toEqual([]);
   });
 
-  it('Freedom 7 looks through the periscope at 00:04:01, four minutes after liftoff', () => {
+  it('Freedom 7 stages the periscope call at 00:04:01, four minutes after liftoff', () => {
     const [b] = flightBeats('freedom-7');
-    expect(b.view).toBe('periscope');
-    expect(beatInView('freedom-7', 'periscope', 241)).toBe(b);
+    expect(b.view).toBe('caption');
+    expect(beatInView('freedom-7', 'caption', 241)).toBe(b);
     // Shepard names Okeechobee at 00:04:21: inside the beat.
     expect(beatAt([b], 261)).toBe(b);
   });

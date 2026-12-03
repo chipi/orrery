@@ -15,6 +15,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.0028,
+      "label": "PERISCOPE",
+      "note": "Shepard at the periscope: \"What a beautiful view.\" Cloud over Florida's east coast; he picks out Lake Okeechobee and Andros Island.",
+      "type": "info"
+    },
+    {
       "met": 0.0035,
       "label": "APOGEE",
       "note": "Apogee 187 km; weightlessness for ~5 min.",

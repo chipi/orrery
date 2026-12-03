@@ -18,6 +18,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.0028,
+      "label": "PERISCOOP",
+      "note": "Shepard aan de periscoop: \"Wat een prachtig uitzicht.\" Bewolking boven de oostkust van Florida; hij herkent het Okeechobeemeer en Andros.",
+      "type": "info"
+    },
+    {
       "met": 0.0035,
       "label": "APOGEUM",
       "note": "Apogeum van 187 km; gewichtloosheid gedurende ~5 min.",

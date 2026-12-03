@@ -20,7 +20,7 @@ describe('flight beats', () => {
       for (const b of beats) {
         expect(b.source.length, id).toBeGreaterThan(20);
         expect(b.event, id).toBeGreaterThanOrEqual(-1);
-        if (b.view !== 'window_sunrise') continue;
+        if (b.view === 'whole_earth') continue;
         const coast = getEarthOrbitCoast(id);
         expect(coast, id).toBeTruthy();
         expect(b.insertMetS, id).toBeGreaterThan(0);
@@ -44,6 +44,14 @@ describe('flight beats', () => {
     expect(beatAt([b], 4524)).toBe(b);
     expect(beatAt([b], beatSpan(b).to + 1)).toBeNull();
     expect(flightBeats('no-such-mission')).toEqual([]);
+  });
+
+  it('Freedom 7 looks through the periscope at 00:04:01, four minutes after liftoff', () => {
+    const [b] = flightBeats('freedom-7');
+    expect(b.view).toBe('periscope');
+    expect(beatInView('freedom-7', 'periscope', 241)).toBe(b);
+    // Shepard names Okeechobee at 00:04:21: inside the beat.
+    expect(beatAt([b], 261)).toBe(b);
   });
 
   it('plays the window over its screen seconds and eases back to the given rate', () => {

@@ -18,6 +18,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.0028,
+      "label": "PÉRISCOPE",
+      "note": "Shepard au périscope : « Quelle vue magnifique. » Des nuages sur la côte est de la Floride ; il repère le lac Okeechobee et l'île d'Andros.",
+      "type": "info"
+    },
+    {
       "met": 0.0035,
       "label": "APOGÉE",
       "note": "Apogée de 187 km ; apesanteur pendant ~5 min.",

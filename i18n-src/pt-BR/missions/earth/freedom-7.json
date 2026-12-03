@@ -18,6 +18,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.0028,
+      "label": "PERISCÓPIO",
+      "note": "Shepard no periscópio: \"Que vista linda.\" Nuvens sobre a costa leste da Flórida; ele identifica o lago Okeechobee e a ilha de Andros.",
+      "type": "info"
+    },
+    {
       "met": 0.0035,
       "label": "APOGEU",
       "note": "Apogeu de 187 km; imponderabilidade por ~5 min.",

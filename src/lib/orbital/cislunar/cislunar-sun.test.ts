@@ -18,7 +18,7 @@ describe('the cislunar Sun on the flight date', () => {
     expect(Math.hypot(s.x, s.y, s.z)).toBeCloseTo(1, 9);
   });
 
-  // Apollo 17's Blue Marble, 005:06 GET after the 05:33:51 UTC launch: 10:40 UTC, 7 Dec 1972.
+  // Apollo 17's Blue Marble, 005:06 GET after the 05:33:00 UTC launch: 10:40 UTC, 7 Dec 1972.
   const blueMarble = (Date.UTC(1972, 11, 7, 10, 40) - Date.UTC(2000, 0, 1)) / 86_400_000;
 
   it('puts the Sun over southern Africa at the Blue Marble', () => {

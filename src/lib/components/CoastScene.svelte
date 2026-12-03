@@ -100,10 +100,10 @@
     b,
     f: beatCoastFractions(b, coast.coastDurationS),
   }));
-  let beatEvent = $derived.by(() => {
-    const live = beats.find(({ f }) => coastFraction >= f.fromF && coastFraction <= f.toF);
-    return live ? (events[live.b.event] ?? null) : null;
-  });
+  let liveBeat = $derived(
+    beats.find(({ f }) => coastFraction >= f.fromF && coastFraction <= f.toF)?.b ?? null,
+  );
+  let beatEvent = $derived(liveBeat ? (events[liveBeat.event] ?? null) : null);
   // The L2 cruise (Roman): days flown, days to the insertion, the last correction burn made.
   let metDays = $derived(metS / 86400);
   let insertionInDays = $derived(Math.max(0, coast.coastDurationS / 86400 - metDays));
@@ -199,8 +199,15 @@
           suborbital: coast.suborbital,
           arcDeg: coast.arcDeg,
           buildCapsule: () => buildOrbitCraft(coast),
-          earthTextureUrl: `${base}/textures/2k_earth_daymap.jpg`,
-          beats: beats.map(({ b, f }) => ({ ...f, view: b.view, sight: b.sight })),
+          // A view down at the ground (the periscope) needs the sharper map.
+          earthTextureUrl: `${base}/textures/${beats.some(({ b }) => b.ground) ? 4 : 2}k_earth_daymap.jpg`,
+          beats: beats.map(({ b, f }) => ({
+            ...f,
+            view: b.view,
+            sight: b.sight,
+            ground: b.ground,
+            atMetS: b.metS - (b.insertMetS ?? 0),
+          })),
         }),
       );
     }
@@ -252,6 +259,7 @@
 
 <div class="coast" class:hud-hidden={hudHidden} data-testid="coast-scene">
   <div class="canvas" bind:this={container}></div>
+  {#if liveBeat?.view === 'periscope'}<div class="periscope" aria-hidden="true"></div>{/if}
   {#if beatEvent?.note}
     <p class="beat-caption" data-testid="coast-beat-caption">
       {#if beatEvent.label}<b>{beatEvent.label}</b>{/if}
@@ -716,6 +724,18 @@
     }
   }
   /* A film's subtitle: the lower third, clear of the scrubber, and kept when the HUD is hidden. */
+  /* The periscope's round field, dark outside it. */
+  .periscope {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at 50% 50%,
+      transparent 0 40vmin,
+      rgba(0, 0, 0, 0.85) 41vmin,
+      #000 46vmin
+    );
+  }
   .beat-caption {
     position: absolute;
     left: 50%;

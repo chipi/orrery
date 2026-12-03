@@ -18,6 +18,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.0028,
+      "label": "PERISCOPIO",
+      "note": "Shepard en el periscopio: «Qué vista tan hermosa». Nubes sobre la costa este de Florida; distingue el lago Okeechobee y la isla Andros.",
+      "type": "info"
+    },
+    {
       "met": 0.0035,
       "label": "APOGEO",
       "note": "Apogeo de 187 km; ingravidez durante ~5 min.",

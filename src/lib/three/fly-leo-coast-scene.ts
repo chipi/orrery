@@ -18,7 +18,9 @@
  */
 
 import * as THREE from 'three';
-import type { BeatSight, BeatView } from '$lib/fly/flight-beats';
+import type { BeatGround, BeatSight, BeatView } from '$lib/fly/flight-beats';
+import { earthSubSolar, SIM_DAY_EPOCH_MS } from '$lib/orbital/cislunar/cislunar-sun';
+import { geoDir, geoRegister } from './geo-register';
 import { parkingOrbit } from '$lib/orbital/cislunar/cislunar-geometry';
 import type { FlightPhaseScene, ForceKey } from './flight-phase-scene';
 import { BoldArrow } from './bold-arrow';
@@ -105,6 +107,9 @@ export interface CoastBeat {
   toF: number;
   view: BeatView;
   sight?: BeatSight;
+  ground?: BeatGround;
+  /** Coast seconds of the beat's moment. */
+  atMetS: number;
 }
 
 export interface LeoCoastScene extends FlightPhaseScene<CoastState> {
@@ -382,6 +387,25 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     const idx = Math.min(RING_STEPS, Math.max(0, Math.round(u * RING_STEPS)));
     return ringPts[idx].clone();
   };
+
+  // A beat tied to the map turns the Earth so the ground under the craft at the beat is the real
+  // one, the craft on its real heading, and puts the Sun where it stood that hour. The drawn arc is
+  // a diagram, so the rest of the coast is only as true as that one moment.
+  const groundBeat = (opts.beats ?? []).find((b) => b.ground) ?? null;
+  const groundQ = (() => {
+    if (!groundBeat?.ground) return null;
+    const g = groundBeat.ground;
+    const u = opts.suborbital ? groundBeat.atF : (groundBeat.atF * renderedLoops) % 1;
+    const p = orbitPointAt(u);
+    const t = orbitPointAt(Math.min(1, u + 0.01)).sub(p);
+    const q = geoRegister(p, t, g.latDeg, g.lonDeg, g.headingDeg);
+    const sub = earthSubSolar((g.utcMs - SIM_DAY_EPOCH_MS) / 86_400_000);
+    sun.position.copy(geoDir(sub.latDeg, sub.lonDeg).applyQuaternion(q).multiplyScalar(100_000));
+    return q;
+  })();
+  const earthAxis = new THREE.Vector3(0, 1, 0);
+  if (groundQ) earthAxis.applyQuaternion(groundQ);
+  const earthQ = new THREE.Quaternion();
 
   // ── Cinematic camera (fly-cinematic-shot-language.md) — a shot schedule that
   //    cuts across the coast: an establishing wide of the capsule against the
@@ -746,28 +770,38 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     arrCentripetal.setDirection(inward);
 
     // Earth rotates through the coast (a full mission is many hours → visible spin).
-    earthSpin = (s.metS / 86_400) * Math.PI * 2; // one turn per day
-    earth.rotation.y = earthSpin;
+    earthSpin = ((s.metS - (groundBeat?.atMetS ?? 0)) / 86_400) * Math.PI * 2; // one turn per day
+    earthQ.setFromAxisAngle(earthAxis, earthSpin);
+    if (groundQ) earthQ.multiply(groundQ);
+    earth.quaternion.copy(earthQ);
 
     // Ground-track: drop a point on the surface under the capsule, at intervals.
     if (s.coastFraction - lastTrackFraction > 0.004 && trackCount < RING_STEPS + 3) {
       const sub = radial.clone().multiplyScalar(R_EARTH_KM + 40);
       // Counter-rotate into Earth's spinning frame so the track "sticks".
-      sub.applyAxisAngle(new THREE.Vector3(0, 1, 0), -earthSpin);
+      sub.applyQuaternion(earthQ.clone().invert());
       trackPositions.set([sub.x, sub.y, sub.z], trackCount * 3);
       trackCount++;
       trackGeo.setDrawRange(0, trackCount);
       trackGeo.attributes.position.needsUpdate = true;
       lastTrackFraction = s.coastFraction;
     }
-    track.rotation.y = earthSpin; // ride the spin so the track stays on the ground
+    track.quaternion.copy(earthQ); // ride the spin so the track stays on the ground
 
     // Cinematic camera: lerp toward the active shot's pose for smooth crane moves. A beat's view
     // takes the frame over the schedule.
     const beat = beatOf(s.coastFraction);
-    const windowView = beat?.view === 'window_sunrise';
+    const periscope = beat?.view === 'periscope' && beat.ground ? beat.ground : null;
+    const windowView = beat?.view === 'window_sunrise' || !!periscope;
     let shot = coastShotPose(s.coastFraction, pos, radial);
-    if (windowView) {
+    if (periscope) {
+      // The pilot's eye at the craft's real height, looking down at the ground he named.
+      const eye = radial.clone().multiplyScalar(R_EARTH_KM + periscope.altKm);
+      const at = geoDir(periscope.lookLatDeg, periscope.lookLonDeg)
+        .applyQuaternion(earthQ)
+        .multiplyScalar(R_EARTH_KM);
+      shot = { pos: eye, target: at };
+    } else if (windowView && !periscope) {
       // The crew's eye at the craft: level on the horizon ahead, the horizon in the lower third.
       const dip = Math.acos(R_EARTH_KM / pos.length());
       const el = -dip + (6 * Math.PI) / 180;
@@ -892,8 +926,8 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     trackCount = 0;
     lastTrackFraction = -1;
     trackGeo.setDrawRange(0, 0);
-    earth.rotation.y = 0;
-    track.rotation.y = 0;
+    earth.quaternion.identity();
+    track.quaternion.identity();
     capsule.position.copy(orbitPointAt(0));
   };
 

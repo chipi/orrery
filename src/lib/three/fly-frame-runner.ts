@@ -248,7 +248,6 @@ export interface FlyFrameRefs extends Pick<
   | 'centripetalArrow'
   | 'coastLine'
   | 'sunCore'
-  | 'sunGlow'
   | 'earthOrbitLine'
   | 'cislunarPhaseLines'
   | 'cisCoastLine'
@@ -379,7 +378,6 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     arrLabelSprite,
     retLabelSprite,
     sunCore,
-    sunGlow,
     earthOrbitLine,
     cislunarMoonMeshRef,
     cislunarMoonFrameGroupRef,
@@ -1515,7 +1513,6 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     if (bridge.isMoonMission) {
       marsMesh.visible = false;
       sunCore.visible = true;
-      sunGlow.visible = true;
       earthOrbitLine.visible = true;
       helioHandles.setDestinationOrbitVisible(false);
       moonMesh.visible = true;
@@ -1531,11 +1528,6 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     } else {
       marsMesh.visible = true;
       sunCore.visible = true;
-      // Sun glow halo dominates the frame during the iconic-photo
-      // flyby cinema (the 20u additive halo overpowers a planet
-      // that fills only ~6u in radius), so hide it while a flyby
-      // sub-phase is active. Restored once cruise resumes.
-      sunGlow.visible = !flyCam.lastHelioSubPhase?.startsWith('flyby-');
       earthOrbitLine.visible = true;
       helioHandles.setDestinationOrbitVisible(true);
       moonMesh.visible = false;

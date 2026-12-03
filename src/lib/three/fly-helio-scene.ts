@@ -125,8 +125,6 @@ export interface HelioSceneHandles {
   sunLensFlare: SunLensFlare | null;
   /** Sun visible-core mesh (solid yellow). */
   sunCore: THREE.Mesh;
-  /** Sun additive-blending halo. */
-  sunGlow: THREE.Mesh;
   /** Context-planet meshes for every non-active planet (Mercury,
    *  Venus, Mars, Jupiter, Saturn, Uranus, Neptune). Component updates
    *  positions per frame via destinationPos(simDay, id). Toggled via
@@ -307,6 +305,12 @@ function buildDestinationMesh(style: DestinationStyle, map: THREE.Texture | null
 
 export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
   const scene = new THREE.Scene();
+  // The sky colour as the scene's background, not only the renderer's clear colour: the clear
+  // value is converted once, for the screen, so the composer's linear target (medium tier and up)
+  // took the sRGB numbers as linear light and the tone-mapped sky came out navy-purple
+  // (16,17,47 instead of 4,4,12; BepiColombo, storyboard 10). A background colour is converted
+  // for whichever target it is drawn into.
+  scene.background = new THREE.Color(0x04040c);
   // Far plane sized for the most distant supported destination —
   // Pluto's wide framing reaches `cameraDistanceFor = max(180, a·SCALE_3D·2)
   // = 6400u` for `a = 40 AU`, plus the Sun-to-spacecraft distance from
@@ -470,10 +474,11 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     }
   }
 
-  // Sun — textured emissive core + additive-blend halo. The texture
-  // ships as `emissiveMap` so the Sun glows from its own surface
-  // detail (granules, sunspots) without needing to be re-lit by an
-  // external light. The additive halo stays unchanged.
+  // Sun — textured emissive core. The texture ships as `emissiveMap` so the Sun glows from its
+  // own surface detail (granules, sunspots) without needing to be re-lit by an external light.
+  // No halo shell: the flat 20u additive sphere read as a red ball around the Sun under the
+  // composer and hid the inner orbits as a dark disc without it (storyboard 10); bloom draws the
+  // halo on medium and up.
   const sunCore = new THREE.Mesh(
     new THREE.SphereGeometry(SUN_SCENE_RADIUS, 64, 64),
     new THREE.MeshBasicMaterial({
@@ -482,18 +487,6 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     }),
   );
   scene.add(sunCore);
-  const sunGlow = new THREE.Mesh(
-    new THREE.SphereGeometry(20, 32, 32),
-    new THREE.MeshBasicMaterial({
-      color: 0xff9922,
-      transparent: true,
-      opacity: 0.06,
-      side: THREE.BackSide,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    }),
-  );
-  scene.add(sunGlow);
 
   // Background = three layered star populations instead of the single
   // sparse field. Cinematic space frames are NOT pure black — they have
@@ -1178,7 +1171,6 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     skydomeMesh,
     sunLensFlare,
     sunCore,
-    sunGlow,
     earthMesh,
     destinationMesh,
     earthOrbitLine,

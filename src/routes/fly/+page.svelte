@@ -309,12 +309,6 @@
     scenarioToLoaded(defaultScenarioBase, defaultScenarioOverlay),
   );
   let missionEvents: MissionEvent[] = $state(defaultScenarioOverlay.events as MissionEvent[]);
-  // Where the coast's clock starts on the mission's: a beat's sourced insertion time, else the
-  // simulated ascent's SECO (the HUD ran that far behind the real MET).
-  let coastInsertMetS = $derived(
-    flightBeats(mission.id ?? '').find((b) => b.insertMetS)?.insertMetS ??
-      (launchSummaryFly ? secoTimeS(launchSummaryFly) : 0),
-  );
   let liftoffBeatEvent = $derived.by(() => {
     const b = flightBeats(mission.id ?? '').find((x) => x.view === 'liftoff');
     const e = b ? missionEvents.find((x) => x.met === 0) : null;
@@ -1967,6 +1961,12 @@
   // right one. When no launch profile is loaded, the bar is the cruise-only
   // `arcProgress`, unchanged.
   let launchSummaryFly = $derived(launchProfile ? integrateAscent(launchProfile) : null);
+  // Where the coast's clock starts on the mission's: a beat's sourced insertion time, else the
+  // simulated ascent's SECO (the HUD ran that far behind the real MET).
+  let coastInsertMetS = $derived(
+    flightBeats(mission.id ?? '').find((b) => b.insertMetS)?.insertMetS ??
+      (launchSummaryFly ? secoTimeS(launchSummaryFly) : 0),
+  );
   // The ascent slice of the unified scrubber spans pad → SECO → (injection beat).
   // When the mission has an injection burn, extend the ascent duration by the
   // coast + burn + spacecraft-separation window so the seam lands after the

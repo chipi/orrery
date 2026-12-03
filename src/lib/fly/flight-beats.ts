@@ -19,6 +19,9 @@
 export type BeatView =
   'window_sunrise' | 'whole_earth' | 'caption' | 'landed' | 'liftoff' | 'craft_beam';
 
+/** Something seen outside in the beat's view. `fireflies`: Glenn's luminous particles. */
+export type BeatSight = 'fireflies';
+
 export interface FlightBeat {
   /** Mission elapsed seconds of the moment (from liftoff, as the source gives it). */
   metS: number;

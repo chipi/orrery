@@ -71,6 +71,12 @@ direct-render tier or scene shows ACES + sRGB. Rules (guarded by `output-step-ru
   (exceptions are listed there with a reason).
 - Bloom thresholds, exposure and light intensities are tuned against the OutputPass output, not
   against raw linear values.
+- **A composer scene's sky colour is `scene.background`, never a non-black clear colour.** The
+  `RenderPass` clears its linear target with the clear value cached from the last canvas draw, which
+  holds sRGB numbers, so a near-black clear tone-maps to navy (the /fly helio sky measured 16,17,47
+  for 0x04040c; storyboard 10). A background colour is converted for each target it is drawn into.
+  Black clears are unaffected. `explore-render-stack.ts` keeps its measured linear clear. Guarded by
+  `output-step-rule.test.ts` (D).
 
 ## `/fly` helio scene — moons and the 2D canvas
 

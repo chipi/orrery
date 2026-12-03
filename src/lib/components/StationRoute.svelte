@@ -544,7 +544,10 @@
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, quality.pixelRatioCap));
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setClearColor(0x04040c, 1);
+    // The sky is the scene's background, not a clear colour: the composer clears its linear target
+    // with the value cached from the last canvas draw (sRGB numbers), which tone-maps to navy.
+    // src/lib/three/README.md, colour pipeline.
+    scene.background = new THREE.Color(0x04040c);
     // ACES filmic tone mapping — HDR → SDR roll-off that keeps
     // highlights from clipping flat-white when the bloom pass +
     // bright Earth backdrop stack on the sun-lit side of the station.

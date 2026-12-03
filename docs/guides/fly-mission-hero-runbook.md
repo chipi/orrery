@@ -95,6 +95,11 @@ WebP quality 80, about 150 KB) and add its row and its image under [The boards](
 
 ## 3. Build
 
+**Reuse before building.** Before writing any scene code, find what already does it for another
+mission or pad (flames, smoke, lighting, cameras) and use that. The Baikonur pit fire cost three
+hand-built rounds before it reused the American pads' trench flame (`createRocketFlame` on the
+`trenchFlame` curve), which is what shipped.
+
 Add the beat to `FLIGHT_BEATS` in `src/lib/fly/flight-beats.ts`:
 
 - `metS` from liftoff, as the source gives it. `source` quotes the source and names it.

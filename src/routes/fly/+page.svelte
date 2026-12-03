@@ -1596,7 +1596,15 @@
   // Animation always rides the free-return arc; HUDs surface the
   // loaded mission's identity strings around it.
   let scState = $derived(spacecraftPos(simDay, arcTimeline, outPts, retPts));
-  let phase = $derived(flyPhaseKey(scState.phase, !mission.sunTarget));
+  let phase = $derived(
+    flyPhaseKey(
+      scState.phase,
+      !mission.sunTarget,
+      returnProfile
+        ? { metDays: simDay - arcTimeline.dep_day, teiMetDays: returnProfile.teiMetDays }
+        : undefined,
+    ),
+  );
   // PhasePanel modal state — opens when the user clicks the HUD phase
   // pill. ESC + backdrop close. Lives in the regime-panel z-stack at
   // zIndex=28 so the cinematic stays uninterrupted underneath.

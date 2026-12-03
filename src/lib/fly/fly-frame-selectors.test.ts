@@ -110,4 +110,11 @@ describe('Sun missions (no arrival body)', () => {
     expect(flyPhaseKey('arrived', true)).toBe('arrived');
     expect(flyPhaseKey('pre-launch', false)).toBe('pre-launch');
   });
+
+  it('a landing reads ARRIVED at the Moon until TEI, then RETURN', () => {
+    const stay = { teiMetDays: 5.64 };
+    expect(flyPhaseKey('return', true, { ...stay, metDays: 4.5 })).toBe('arrived');
+    expect(flyPhaseKey('return', true, { ...stay, metDays: 5.7 })).toBe('return');
+    expect(flyPhaseKey('return', true)).toBe('return');
+  });
 });

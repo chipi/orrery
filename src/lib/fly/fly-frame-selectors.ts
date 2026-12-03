@@ -137,7 +137,15 @@ export function fdPhaseId(
   return returnT < 0.8 ? 'cruise-return' : returnT < 0.95 ? 'approach-earth' : 'arrival-earth';
 }
 
-/** The HUD phase pill's state: a path with no arrival body never reads ARRIVED. */
-export function flyPhaseKey(phase: SpacecraftArcPhase, hasArrival: boolean): SpacecraftArcPhase {
-  return phase === 'arrived' && !hasArrival ? 'outbound' : phase;
+/** The HUD phase pill's state: a path with no arrival body never reads ARRIVED. A landing's crew
+ *  is at the Moon until TEI (`metDays` before `teiMetDays`): the free-return arc turns home at the
+ *  flyby, which read RETURN through Apollo 11's and 17's surface stays. */
+export function flyPhaseKey(
+  phase: SpacecraftArcPhase,
+  hasArrival: boolean,
+  stay?: { metDays: number; teiMetDays: number },
+): SpacecraftArcPhase {
+  if (phase === 'arrived' && !hasArrival) return 'outbound';
+  if (phase === 'return' && stay && stay.metDays < stay.teiMetDays) return 'arrived';
+  return phase;
 }

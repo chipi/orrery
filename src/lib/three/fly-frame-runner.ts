@@ -9,6 +9,7 @@ import {
   buildMilestoneScreens,
   focusMilestones,
   buildPhaseMarkerScreens,
+  clearOfCraft,
   makeProjectorFactory,
 } from '$lib/fly/fly-frame-projections';
 import type { PhaseMarkerRenderState } from '$lib/fly/fly-frame-projections';
@@ -56,6 +57,8 @@ import {
   helioAuToCanvas2dPx,
 } from '$lib/orbital/cislunar/cislunar-screen-projection';
 import { flybySlowmoSpeed } from '$lib/orbital/flyby-shot-schedule';
+import { earthriseSpeed } from '$lib/orbital/cislunar/earthrise-shot';
+import { cislunarSunDir } from '$lib/orbital/cislunar/cislunar-sun';
 import { flyVelocitySon } from '$lib/sensory/sonify/fly-velocity';
 import { gyro } from '$lib/sensory/device-orientation';
 import { integrateEarthCoastPreview, sampleForwardArc } from '$lib/fly/fly-frame-coast';
@@ -331,6 +334,7 @@ function destExtentAu(id: DestinationId): number {
 }
 
 export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs) {
+  let cislunarSunLight: THREE.Object3D | null = null;
   const {
     scene,
     camera,
@@ -1169,6 +1173,15 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           bridge.simSpeed,
         );
       }
+      // Earthrise (ADR-101 signature): the clock eases down so Earth climbs clear of the limb
+      // on screen rather than in a blink.
+      const riseMet = bridge.isMoonMission ? flyCam.earthriseMet : null;
+      if (riseMet != null)
+        effectiveSpeed = earthriseSpeed(
+          bridge.simDay - bridge.arcTimeline.dep_day,
+          riseMet,
+          effectiveSpeed,
+        );
       bridge.simDay += dt * effectiveSpeed;
       // At arrival, a landing mission enters the descent act instead of
       // looping the cruise — closing the flight circle (RFC-034 §9).
@@ -2301,6 +2314,12 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     if (bridge.view === '3d' && bridge.container) {
       // Per-frame cislunar updates.
       const moonPos = moonEciPos(bridge.simDay);
+      // The Sun on the flight's real date, so the Moon and Earth show that day's phases.
+      cislunarSunLight ??= cislunarScene.getObjectByName('cislunar-sun') ?? null;
+      if (cislunarSunLight) {
+        const sd = cislunarSunDir(bridge.simDay);
+        cislunarSunLight.position.set(sd.x * 1400, sd.y * 1400, sd.z * 1400);
+      }
       if (cislunarMoonMeshRef) {
         cislunarMoonMeshRef.position.set(
           moonPos.x * SCALE_CISLUNAR,
@@ -2654,6 +2673,13 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
               line.visible = false;
               hidden.push(line);
             }
+        // The crew's own view (Earthrise) draws neither the craft they sit in nor the labels.
+        if (flyCam.crewViewActive)
+          for (const o of cislunarScene.children)
+            if (o.userData.crewViewHide && o.visible) {
+              o.visible = false;
+              hidden.push(o);
+            }
         renderer.render(cislunarScene, cislunarCamera);
         for (const line of hidden) line.visible = true;
       } else if (quality.postEnabled) {
@@ -2739,7 +2765,22 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       const closeFrame =
         bridge.viewMode === 'heliocentric' &&
         ((flyCam.lastHelioSubPhase?.startsWith('flyby-') ?? false) || flyCam.cruiseShot !== null);
-      if (pmScreens && !closeFrame) bridge.phaseMarkerScreens = pmScreens;
+      // In the Earth–Moon view a marker never sits over the craft, and none show in the crew's
+      // own view (Earthrise).
+      let craftPx: { x: number; y: number } | null = null;
+      if (bridge.viewMode === 'cislunar' && bridge.container) {
+        const craft = cislunarScene.getObjectByName('cislunar-craft');
+        if (craft?.visible) {
+          const v = craft.position.clone().project(cislunarCamera);
+          if (v.z < 1)
+            craftPx = {
+              x: ((v.x + 1) / 2) * bridge.container.clientWidth,
+              y: ((1 - v.y) / 2) * bridge.container.clientHeight,
+            };
+        }
+      }
+      if (pmScreens && !closeFrame && !flyCam.crewViewActive)
+        bridge.phaseMarkerScreens = clearOfCraft(pmScreens, craftPx);
       else if (bridge.phaseMarkerScreens.length > 0) bridge.phaseMarkerScreens = [];
 
       const fdScreens = buildFdPhaseMarkerScreens({

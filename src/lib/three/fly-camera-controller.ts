@@ -58,6 +58,12 @@ import { predictShipPosAtMet } from '$lib/physics/transfer/predict-ship-pos';
 import { sampleCislunarSpacecraftPos } from '$lib/orbital/sample-cislunar-spacecraft';
 import { craftLedCoastShot, inCraftShot, type CraftShot } from '$lib/orbital/cislunar-craft-shot';
 import {
+  earthriseFrame,
+  findEarthriseMet,
+  inEarthrise,
+} from '$lib/orbital/cislunar/earthrise-shot';
+import { missionSignature, missionSignatureMet } from '$lib/fly/mission-direction';
+import {
   cruiseCraftShot,
   smallBodyPassShot,
   type CruiseShot,
@@ -940,6 +946,56 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
 
   /** The craft-led coast shot for this frame, or null (cislunar-craft-shot.ts). */
   let craftShot: CraftShot | null = null;
+  const WORLD_UP = { x: 0, y: 1, z: 0 };
+  /** The mission time Earth clears the limb for an Earthrise signature (earthrise-shot.ts), found
+   *  once per mission and trajectory. */
+  let earthrise: { key: unknown; met: number | null; radiusKm: number } | null = null;
+  /** Phases that hold a craft circling the Moon (Apollo 8's ten orbits are a lunar_flyby phase). */
+  const LUNAR_ORBITING = new Set(['lunar_orbit', 'lunar_flyby']);
+  /** The craft on its orbit's circle: the phase's points are sparse (about ten an orbit), and the
+   *  chord between two sags toward the surface, which a camera at the craft would show. */
+  const onOrbit = (
+    craft: { x: number; y: number; z: number },
+    moon: { x: number; y: number; z: number },
+    r: number,
+  ) => {
+    const dx = craft.x - moon.x;
+    const dy = craft.y - moon.y;
+    const dz = craft.z - moon.z;
+    const k = r / (Math.hypot(dx, dy, dz) || 1);
+    return { x: moon.x + dx * k, y: moon.y + dy * k, z: moon.z + dz * k };
+  };
+  function earthriseMetFor(traj: NonNullable<ReturnType<typeof deps.getCislunarTrajectory>>) {
+    const id = deps.getMission().id ?? '';
+    const at = missionSignature(id) === 'earthrise' ? missionSignatureMet(id) : null;
+    if (at == null) return null;
+    if (earthrise?.key !== traj) {
+      const depDay = deps.getArcTimeline().dep_day;
+      const moonRef = moonEciPos(deps.getArcTimeline().flyby_day);
+      const orbitPhase = traj.phases.find((p) => LUNAR_ORBITING.has(p.type));
+      // The median, so a stay's first elliptical orbits (Apollo 8's LOI-1) do not lift it.
+      const radii = (orbitPhase?.points ?? [])
+        .map((p) => Math.hypot(p.x - moonRef.x, p.y - moonRef.y, p.z - moonRef.z))
+        .sort((x, y) => x - y);
+      const radiusKm = radii.length ? radii[radii.length >> 1] : 0;
+      const craftAt = (met: number) => {
+        const hit = findActiveCislunarPhase(traj.phases, met);
+        if (!hit || !LUNAR_ORBITING.has(hit.activePhase.type)) return null;
+        const moon = moonEciPos(depDay + met);
+        const c = sampleCislunarSpacecraftPos(hit.activePhase, hit.phaseProgress, {
+          moonPos: moon,
+          moonRefPos: moonRef,
+        });
+        return c ? onOrbit(c, moon, radiusKm) : null;
+      };
+      earthrise = {
+        key: traj,
+        met: radiusKm > 0 ? findEarthriseMet(craftAt, (met) => moonEciPos(depDay + met), at) : null,
+        radiusKm,
+      };
+    }
+    return earthrise.met;
+  }
   function updateAutoZoomTargets(): void {
     craftShot = null;
     const cislunarTrajectory = deps.getCislunarTrajectory();
@@ -974,6 +1030,23 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     });
     if (!sample) return;
     const { x: scX, y: scY, z: scZ } = sample;
+    // Earthrise (ADR-101 signature): the crew's view of Earth clearing the lunar horizon. It owns
+    // the frame over the lunar-orbit hero that would otherwise hold it.
+    const riseMet = LUNAR_ORBITING.has(activePhase.type)
+      ? earthriseMetFor(cislunarTrajectory)
+      : null;
+    if (riseMet != null && earthrise && inEarthrise(metDays, riseMet)) {
+      const fr = earthriseFrame(onOrbit(sample, moonPos, earthrise.radiusKm), moonPos);
+      const s = SCALE_CISLUNAR;
+      craftShot = {
+        pos: { x: fr.pos.x * s, y: fr.pos.y * s, z: fr.pos.z * s },
+        look: { x: fr.look.x * s, y: fr.look.y * s, z: fr.look.z * s },
+        up: fr.up,
+        fovDeg: fr.fovDeg,
+        crew: true,
+      };
+      return;
+    }
     const distToMoonKm = Math.hypot(scX - moonPos.x, scY - moonPos.y, scZ - moonPos.z);
     // Earth SoI is ~924 000 km; Moon SoI ~66 100 km. Trigger lunar
     // closeup well outside Moon SoI so the zoom is underway by the
@@ -1158,8 +1231,10 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     const fov = portraitFov(craftShot ? craftShot.fovDeg : CISLUNAR_FOV, cislunarCamera.aspect);
     if (craftShot) {
       cislunarCamera.position.set(craftShot.pos.x, craftShot.pos.y, craftShot.pos.z);
+      const u = craftShot.up ?? WORLD_UP;
+      cislunarCamera.up.set(u.x, u.y, u.z);
       cislunarCamera.lookAt(craftShot.look.x, craftShot.look.y, craftShot.look.z);
-    }
+    } else cislunarCamera.up.set(0, 1, 0);
     if (Math.abs(cislunarCamera.fov - fov) > 0.01) {
       cislunarCamera.fov = fov;
       cislunarCamera.updateProjectionMatrix();
@@ -1317,6 +1392,15 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     /** The craft-led coast shot is on (cislunar-craft-shot.ts). */
     get craftShotActive() {
       return craftShot !== null;
+    },
+    /** The crew's own view is on (Earthrise): draw neither the craft nor the diagram. */
+    get crewViewActive() {
+      return craftShot?.crew === true;
+    },
+    /** The mission time of the Earthrise signature's rise, when the mission has one. */
+    get earthriseMet() {
+      const traj = deps.getCislunarTrajectory();
+      return traj && traj.phases.length ? earthriseMetFor(traj) : null;
     },
     get cislunarCamTarget() {
       return cislunarCamTarget;

@@ -135,6 +135,9 @@ export function buildCislunarReactiveOverlays(
   }
 
   const { sprite: cislunarSpacecraft } = buildCislunarSpacecraftSprite();
+  // `crewViewHide`: left out of a view from inside the craft (the Earthrise shot).
+  cislunarSpacecraft.userData.crewViewHide = true;
+  cislunarSpacecraft.name = 'cislunar-craft';
   scene.add(cislunarSpacecraft);
 
   // The mission's 3D craft rides the glyph's position at the glyph's on-screen size, nose along
@@ -166,6 +169,7 @@ export function buildCislunarReactiveOverlays(
     const holder = new THREE.Group();
     holder.add(built);
     holder.renderOrder = 999;
+    holder.userData.crewViewHide = true;
     holder.visible = cislunarSpacecraft.visible;
     scene.add(holder);
     craftModel = holder;
@@ -250,6 +254,7 @@ export function buildCislunarReactiveOverlays(
         a.position.y * scaleCislunar + 2,
         a.position.z * scaleCislunar,
       );
+      sprite.userData.crewViewHide = true;
       scene.add(sprite);
       cislunarAnnotations.push(sprite);
     }

@@ -22,6 +22,10 @@ export interface CraftShot {
   look: P3;
   /** Vertical field of view (deg), for a landscape frame. */
   fovDeg: number;
+  /** The camera's up, where it is not world up (a horizon levelled to the local vertical). */
+  up?: P3;
+  /** The crew's own view from inside the craft: the craft and the diagram are not drawn. */
+  crew?: boolean;
 }
 
 /** The coast's craft-led stretch, in phase progress: the diagram frame keeps each end. */

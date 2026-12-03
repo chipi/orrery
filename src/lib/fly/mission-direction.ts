@@ -31,7 +31,8 @@ export type Signature =
   | 'rover_selfie' // shot 11: the rover from its own arm
   | 'leg_cam' // shot 5: the last metres seen down a leg
   | 'tower_up' // shot 14: up the umbilical tower before liftoff
-  | 'csm_window'; // shot 9: the LM seen from the command module
+  | 'csm_window' // shot 9: the LM seen from the command module
+  | 'earthrise'; // Earth rising over the lunar horizon, through the crew's long lens
 
 export type Tone = 'triumph' | 'routine' | 'loss';
 
@@ -45,6 +46,8 @@ interface Curated {
   eyes?: Eye[];
   signature?: Signature;
   tone?: Tone;
+  /** When the signature moment happened (mission elapsed days), for a moment that is one instant. */
+  atMetDays?: number;
   /** Where the curated facts come from. */
   source: string;
 }
@@ -109,6 +112,13 @@ export const CURATED: Readonly<Record<string, Curated>> = {
     tone: 'triumph',
     source:
       'SpaceX, Falcon Heavy demo (6 Feb 2018): both side boosters landed together at LZ-1 and LZ-2',
+  },
+  apollo8: {
+    signature: 'earthrise',
+    atMetDays: 75.819 / 24,
+    tone: 'triumph',
+    source:
+      'NASA Apollo 8 Flight Journal, day 4, fourth lunar orbit: Anders sees Earth coming up at 075:49:07 GET and takes AS08-14-2383 on a Hasselblad with a 250 mm lens',
   },
   apollo11: {
     signature: 'tower_up',
@@ -179,6 +189,8 @@ export interface SignatureFacts {
   launchVehicle?: string;
   /** The mission has a way-home (return) profile. */
   hasReturnProfile?: boolean;
+  /** Mission elapsed days in lunar orbit (lunar orbit insertion to trans-Earth injection). */
+  lunarOrbit?: { fromMet: number; toMet: number };
   /** The Sun's height over the site at touchdown (deg), where the touchdown time is known. */
   sunElevationDeg?: number;
 }
@@ -215,6 +227,16 @@ export function signatureFactsHold(d: MissionDirection, f: SignatureFacts): bool
       return f.descentBody === 'moon' && d.eyes.includes('crew');
     case 'csm_window':
       return f.hasReturnProfile === true && d.eyes.includes('crew');
+    case 'earthrise': {
+      const at = CURATED[d.id]?.atMetDays;
+      return (
+        d.eyes.includes('crew') &&
+        at != null &&
+        f.lunarOrbit != null &&
+        at > f.lunarOrbit.fromMet &&
+        at < f.lunarOrbit.toMet
+      );
+    }
   }
 }
 
@@ -264,6 +286,11 @@ export function missionOpening(id: string): OpeningId | undefined {
 /** A mission's curated signature by id alone (null when it has none). */
 export function missionSignature(id: string): Signature | null {
   return CURATED[id]?.signature ?? null;
+}
+
+/** When a mission's signature moment happened (mission elapsed days), if it is one instant. */
+export function missionSignatureMet(id: string): number | null {
+  return CURATED[id]?.atMetDays ?? null;
 }
 
 /** A mission's tone by id alone (the curated losses and triumphs; everything else routine). */

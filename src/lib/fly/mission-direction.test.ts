@@ -50,6 +50,12 @@ function factsOf(id: string): SignatureFacts {
     facts.recoveries = json(`launch-profiles/${launcher}.json`).recoveryByMission?.[id] ?? [];
   }
   facts.hasReturnProfile = existsSync(resolve(DATA, `return-profiles/${id}.json`));
+  const events: { type?: string; met_days?: number }[] = file
+    ? (json(file).flight?.events ?? [])
+    : [];
+  const loi = events.find((e) => e.type === 'loi')?.met_days;
+  const tei = events.find((e) => e.type === 'tei')?.met_days;
+  if (loi != null && tei != null) facts.lunarOrbit = { fromMet: loi, toMet: tei };
   return facts;
 }
 

@@ -7,6 +7,8 @@ import {
   buildFdPhaseMarkerScreens,
   buildMilestoneScreens,
   focusMilestones,
+  clearOfCraft,
+  type PhaseMarkerRenderState,
   type MilestoneRender,
   type FdStage,
 } from './fly-frame-projections';
@@ -278,5 +280,18 @@ describe('focusMilestones — the flyby label rules (review call 7)', () => {
       met: 0,
     });
     expect(out.map((x) => x.align)).toEqual(['start', 'end', 'end']);
+  });
+});
+
+describe('clearOfCraft: a phase marker never sits over the craft', () => {
+  const at = (x: number, y: number): PhaseMarkerRenderState =>
+    ({ screen: { x, y, onScreen: true } }) as unknown as PhaseMarkerRenderState;
+  it('steps aside a marker whose label would cover the craft (TEI beside Apollo 8)', () => {
+    const [m] = clearOfCraft([at(600, 400)], { x: 700, y: 410 });
+    expect(m.screen.onScreen).toBe(false);
+  });
+  it('keeps markers clear of the craft, and all of them with no craft on screen', () => {
+    expect(clearOfCraft([at(100, 100)], { x: 700, y: 410 })[0].screen.onScreen).toBe(true);
+    expect(clearOfCraft([at(600, 400)], null)[0].screen.onScreen).toBe(true);
   });
 });

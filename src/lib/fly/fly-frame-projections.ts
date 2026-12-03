@@ -194,6 +194,29 @@ export function buildPhaseMarkerScreens(
   return next;
 }
 
+/** A phase marker's footprint around its point (px): the dot and the label box to its right,
+ *  grown by the craft's own half-size on screen. */
+const MARKER_CLEAR = { left: 70, right: 230, up: 70, down: 70 };
+
+/** Markers whose footprint would cover the craft step aside (onScreen false): a burn's marker
+ *  sits where the craft just was, so in a close frame its label lay over the subject. */
+export function clearOfCraft(
+  screens: PhaseMarkerRenderState[],
+  craft: { x: number; y: number } | null,
+): PhaseMarkerRenderState[] {
+  if (!craft) return screens;
+  return screens.map((m) => {
+    const dx = craft.x - m.screen.x;
+    const dy = craft.y - m.screen.y;
+    const covers =
+      dx > -MARKER_CLEAR.left &&
+      dx < MARKER_CLEAR.right &&
+      dy > -MARKER_CLEAR.up &&
+      dy < MARKER_CLEAR.down;
+    return covers && m.screen.onScreen ? { ...m, screen: { ...m.screen, onScreen: false } } : m;
+  });
+}
+
 export interface FdPhaseMarkerScreensOpts {
   viewMode: 'heliocentric' | 'cislunar';
   outPts: Vec2[];

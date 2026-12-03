@@ -1,0 +1,100 @@
+# /fly heroes: the next four missions (plan, 2026-12-03)
+
+Runbook: [fly-mission-hero-runbook.md](../../guides/fly-mission-hero-runbook.md). One mission at
+a time, in posting order. Each goes through step 1 (pick the moment, below), then step 2 (the board,
+rendered on the GPU), then the operator's approval, and only then step 3 (build). Nothing below is
+built or approved yet.
+
+Times marked *verify* are from memory and must be checked against the named primary source before
+they go on a board or into a `source` line; the science review checks them again.
+
+| Order | Mission | Post date | Why now | Biggest unknown |
+|---|---|---|---|---|
+| 1 | BepiColombo | 9–10 Dec | Mercury orbit 21 Nov; MPO and Mio separate 9–10 Dec | `FLIGHT_BEATS` views are crewed-flight views; an interplanetary caption beat may be new work |
+| 2 | Gemini 7 / 6A | 15 Dec | 61 years since the first crewed rendezvous | neither mission has flight events, and there is no rendezvous profile |
+| 3 | JWST | 25 Dec | 5 years since launch | how the L2 flight looks on /fly today |
+| 4 | Voyager 1 | any time | one light-day from Earth, 18 Nov | the /fly flight ends at Saturn in 1980 |
+
+## 1. BepiColombo (`static/data/missions/mercury/bepicolombo.json`)
+
+The flight has the launch, the Earth and Venus flybys, the six Mercury flybys and orbit insertion
+at MET 2954 d (2026-11-21, which matches ESA).
+
+| Candidate | MET | Source | Stages it |
+|---|---|---|---|
+| **Mercury orbit insertion**, 2026-11-21 18:27 UTC; the burn ran short (software glitch), leaving a longer first orbit | 2954 d | ESA arrival updates (primary) | the existing orbit-insertion callout and arrival shot |
+| Earth flyby, the M-CAM selfie looking back at Earth, 2020-04-10 about 04:25 UTC, about 12,700 km (*verify*) | 538 d | ESA flyby release | flyby shots; the M-CAM is a real onboard camera |
+| First Mercury flyby, 2021-10-01 about 23:34 UTC, 199 km, first M-CAM images of Mercury (*verify*) | 1077 d | ESA release | flyby shots |
+
+Recommendation: hero 1 is orbit insertion, hero 2 is the first Mercury flyby through the M-CAM.
+
+Before the board:
+
+- The event label "Mercury orbit insertion + spacecraft separation" puts separation on 21 Nov;
+  ESA gives 9–10 December. Fix the label and description (all 14 locales; science review).
+- Check what the arrival plays like today (render around 0.97–1.0). Whether a caption can play over
+  the interplanetary arrival with today's beat views goes on the board's card, priced.
+
+## 2. Gemini 7 / 6A (`static/data/missions/earth/gemini7.json`, `gemini6a.json`)
+
+Neither file has flight events (`met_days` count 0), so there is no caption source, no milestone
+row and no beat hook today. Two Earth-orbit flights; the hero is a single moment shared by both.
+
+| Candidate | Time | Source | Stages it |
+|---|---|---|---|
+| **The rendezvous**: Gemini 6A station-keeps with Gemini 7, as close as about 30 cm, on 1965-12-15 (*verify* time, about 5 h 50 min after 6A's launch at 13:37 UTC) | 6A GET | NASA Gemini 6A/7 mission report; Spacelog transcript | the Gemini 8 docking scene (`fly-docking-scene.ts`), with Gemini 7 as the partner and no contact |
+| The "Beat Army" / "Beat Navy" window signs | same pass | mission report and photos | a caption only (no figures) |
+
+Recommendation: one hero, the rendezvous, on the Gemini 6A flight (the chaser), with Gemini 7 as the
+partner model. Reusing the Gemini capsule model and the docking scene is the cheap path; the profile
+needs a station-keeping end instead of contact.
+
+Before the board:
+
+- Write the flight events (launch, insertion, rendezvous, re-entry) for both missions from the
+  mission report: content work in all 14 locales plus a science review.
+- Check that `fly-docking-scene.ts` can hold off at a distance without docking; if not, price it.
+
+## 3. JWST (`static/data/missions/l2/jwst.json`)
+
+The flight has the launch from ELA-3, booster separation, Webb's separation, the deployments and L2
+insertion (2022-01-24).
+
+| Candidate | Time | Source | Stages it |
+|---|---|---|---|
+| **Webb separates from the Ariane 5**, filmed by the upper stage's camera, about 27 min after the 2021-12-25 12:20 UTC launch (*verify*) | about T+27 min | ESA/Arianespace launch coverage; NASA Webb blog | the craft beam view after the launch; a real onboard camera |
+| Sunshield tensioned, 2022-01-04 (*verify*) | about day 10 | NASA Webb blog | caption |
+| Primary mirror wing latched, deployment complete, 2022-01-08 (*verify*) | about day 14 | NASA Webb blog | caption |
+
+Recommendation: hero 1 is the separation; hero 2 is the mirror latching ("fully deployed").
+
+Before the board: check how the L2 flight looks today (launch from Kourou, the coast, any L2 view),
+and whether the separation can use the existing launch-to-coast hand-off.
+
+## 4. Voyager 1 (`static/data/missions/saturn/voyager-1.json`)
+
+The /fly flight ends at Saturn (arrival 1980-11-12, `transit_days` 1164). The news, one light-day
+on 2026-11-18, and the Pale Blue Dot (1990-02-14) are both after that arrival, so neither can be
+shown without extending the flight past Saturn. That is a scope decision for the operator.
+
+| Candidate | Time | Source | In today's flight? |
+|---|---|---|---|
+| Io's volcanoes found at the Jupiter flyby, 1979-03-05 (Morabito's image, 1979-03-09) | 546 d | JPL | yes |
+| Titan at 6,500 km, then Saturn, 1980-11-12 | 1164 d | JPL | yes |
+| The Pale Blue Dot, 1990-02-14, about 6 billion km | about 4,545 d | JPL / Sagan | no, after arrival |
+| Heliopause, 2012-08-25 | about 12,775 d | JPL | no |
+| **One light-day from Earth**, 2026-11-18 | about 17,970 d | NASA release (two sources disagree by 2 h on the time) | no |
+
+Recommendation: decide first whether the flight goes on past Saturn. If it does, the light-day is
+the hero and the Pale Blue Dot the second; if not, Io's volcanoes and Titan are the heroes, and the
+light-day goes in the post's text instead of the film.
+
+## Per mission, the same steps
+
+1. Render the flight as it is on the GPU (the flags in [handover.md](handover.md)): the fixed
+   fractions plus each candidate's minutes.
+2. Make the board: the frames, one card per hero, the defects underneath. Save it under
+   `docs/guides/fly-storyboards/`.
+3. Operator approval, then build, truth checks, text in 14 locales, science review, gates, a
+   checkpoint commit (runbook steps 3–6).
+4. Record the mission's video with `zz-rec.tmp.mjs` for the post.

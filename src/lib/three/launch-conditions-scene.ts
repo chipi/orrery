@@ -247,8 +247,10 @@ export function attachLaunchConditions(
   // ── Retune the scene's own lights and neutralise its sky, sun, rim and tower ─
   const found: { earth: THREE.Mesh | null } = { earth: null };
   const groundMats: THREE.MeshStandardMaterial[] = [];
+  const sunLights: THREE.DirectionalLight[] = [];
   scene.traverse((o) => {
     if (o instanceof THREE.DirectionalLight) {
+      sunLights.push(o);
       o.color.setHex(pal.sun);
       o.intensity = pal.sunIntensity * Math.PI;
       o.position.copy(sunDir).multiplyScalar(1000);
@@ -278,6 +280,12 @@ export function attachLaunchConditions(
     m.emissiveIntensity = pal.groundEmissive;
     m.emissive.setHex(pal.groundTint);
   }
+  const MIDDAY = PALETTES.midday;
+  const midTint = new THREE.Color(MIDDAY.groundTint);
+  const midLimb = new THREE.Color(MIDDAY.limb);
+  const midCloudLit = new THREE.Color(MIDDAY.cloudLit);
+  const midCloudShade = new THREE.Color(MIDDAY.cloudShade);
+  const midSun = new THREE.Color(MIDDAY.sun);
 
   // ── Sky dome: colours by light, a glow toward the sun ──────────────────
   const skyMat = new THREE.ShaderMaterial({
@@ -807,6 +815,24 @@ export function attachLaunchConditions(
       atmoMat.uniforms.uCamAlt.value = camAlt;
       grainMat.uniforms.uCamAlt.value = camAlt;
       if (lightsMat) lightsMat.uniforms.uCamAlt.value = camAlt;
+      // A low morning sun is warm through the air at the pad, but from 100 km up and 1,000 km
+      // downrange it stands well higher and the sea below reads blue: Apollo 8's Atlantic at
+      // T+8 min read as sand (storyboard 3)
+      if (c.light === 'golden') {
+        const up = smoothstep01((s.altKm - 20) / 100);
+        for (const m of groundMats) {
+          m.emissiveIntensity =
+            pal.groundEmissive + (MIDDAY.groundEmissive - pal.groundEmissive) * up;
+          m.emissive.setHex(pal.groundTint).lerp(midTint, up);
+        }
+        (atmoMat.uniforms.uCol.value as THREE.Color).setHex(pal.limb).lerp(midLimb, up);
+        (cloudMat.uniforms.uLit.value as THREE.Color).setHex(pal.cloudLit).lerp(midCloudLit, up);
+        (cloudMat.uniforms.uShade.value as THREE.Color)
+          .setHex(pal.cloudShade)
+          .lerp(midCloudShade, up);
+        (cloudMat.uniforms.uWarm.value as THREE.Color).setHex(pal.sun).lerp(midSun, up);
+        for (const l of sunLights) l.color.setHex(pal.sun).lerp(midSun, up);
+      }
       // The scene writes its own sky colour each frame; override with this launch's.
       const skyT = Math.min(1, Math.pow(s.altKm / 70, 0.65));
       (scene.background as THREE.Color).copy(skyGround).lerp(SPACE, skyT);

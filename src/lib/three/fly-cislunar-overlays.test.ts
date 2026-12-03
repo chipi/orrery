@@ -17,9 +17,9 @@ import {
 
 describe('cislunar phase constants', () => {
   it('maps every documented phase type to a colour', () => {
-    expect(CISLUNAR_PHASE_COLORS.tli_coast).toBe(0xffd166);
-    expect(CISLUNAR_PHASE_COLORS.lunar_orbit).toBe(0xc77dff);
-    expect(CISLUNAR_PHASE_COLORS.tei_coast).toBe(0x06d6a0);
+    expect(CISLUNAR_PHASE_COLORS.tli_coast).toBe(0xe9dcb8);
+    expect(CISLUNAR_PHASE_COLORS.lunar_orbit).toBe(0xd2c6ee);
+    expect(CISLUNAR_PHASE_COLORS.tei_coast).toBe(0xb9d8e8);
   });
 
   it('flags the Moon-frame-local phase types', () => {

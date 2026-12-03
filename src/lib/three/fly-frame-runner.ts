@@ -654,16 +654,16 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       strokeLine2d(FLY_2D_STYLE.ring);
 
       const PHASE_COLORS_2D: Record<string, string> = {
-        parking: '#4b9cd3', // a3-keep: trajectory phase / Earth identity colour, palette review at the end
-        tli_coast: '#ffd166',
-        lunar_orbit: '#c77dff',
-        lunar_flyby: '#ff9933',
-        descent: '#ef476f',
-        ascent: '#ef476f',
-        tei_coast: '#06d6a0', // a3-keep: trajectory phase / Earth identity colour, palette review at the end
-        reentry: '#ef476f',
-        spiral_earth: '#4b9cd3', // a3-keep: trajectory phase / Earth identity colour, palette review at the end
-        spiral_lunar: '#c77dff',
+        parking: '#a9c8e6',
+        tli_coast: '#e9dcb8',
+        lunar_orbit: '#d2c6ee',
+        lunar_flyby: '#f0cfae',
+        descent: '#efb8c2',
+        ascent: '#efb8c2',
+        tei_coast: '#b9d8e8',
+        reentry: '#efb8c2',
+        spiral_earth: '#a9c8e6',
+        spiral_lunar: '#d2c6ee',
       };
 
       // Render each phase. Lunar-frame phases (orbit, descent, etc.)

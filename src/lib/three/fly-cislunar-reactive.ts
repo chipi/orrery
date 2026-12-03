@@ -201,7 +201,7 @@ export function buildCislunarReactiveOverlays(
         position: tliPhase.points[0],
         line1: 'TLI',
         line2: `${tliDv.toFixed(2)} km/s`,
-        accent: '#ffd166',
+        accent: '#e9dcb8',
       });
     }
 
@@ -214,7 +214,7 @@ export function buildCislunarReactiveOverlays(
         position: last,
         line1: 'PERISELENE',
         line2: `${profile.lunar_arrival.periselene_km.toLocaleString()} km`,
-        accent: '#ff9933',
+        accent: '#f0cfae',
       });
     }
 
@@ -228,7 +228,7 @@ export function buildCislunarReactiveOverlays(
         position: lunarPhase.points[0],
         line1: 'LOI',
         line2: `${loiDv.toFixed(2)} km/s`,
-        accent: '#c77dff',
+        accent: '#d2c6ee',
       });
     }
 
@@ -239,7 +239,7 @@ export function buildCislunarReactiveOverlays(
         position: teiPhase.points[0],
         line1: 'TEI',
         line2: `${teiDv.toFixed(2)} km/s`,
-        accent: '#06d6a0', // a3-keep: trajectory phase colour, palette review at the end
+        accent: '#b9d8e8',
       });
     }
 

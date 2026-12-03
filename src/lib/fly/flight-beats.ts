@@ -12,8 +12,9 @@
  *  `caption` (an Earth-orbit coast): the coast's own shots hold; the clock slows and the caption
  *  tells the moment.
  *  `landed` (a landing): the caption plays over the hold on the landed craft.
+ *  `liftoff` (a launch): the caption plays over the first `spanS` seconds off the pad.
  */
-export type BeatView = 'window_sunrise' | 'whole_earth' | 'caption' | 'landed';
+export type BeatView = 'window_sunrise' | 'whole_earth' | 'caption' | 'landed' | 'liftoff';
 
 export interface FlightBeat {
   /** Mission elapsed seconds of the moment (from liftoff, as the source gives it). */
@@ -36,6 +37,17 @@ export interface FlightBeat {
 }
 
 export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
+  'vostok-1': [
+    {
+      metS: 0,
+      view: 'liftoff',
+      spanS: 30,
+      wallS: 0,
+      event: 0,
+      source:
+        'Vostok 1 (Wikipedia, citing the flight\'s air-to-ground record): at liftoff, 06:07 UTC on 12 April 1961, Gagarin answered the launch call with "Poyekhali!" (Let\'s go!). Secondary source; a primary transcript is wanted before this ships',
+    },
+  ],
   'freedom-7': [
     {
       metS: 4 * 60 + 1,

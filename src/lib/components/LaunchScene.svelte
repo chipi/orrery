@@ -152,6 +152,8 @@
     /** A cut inside the launch (into and out of the full-frame booster return): /fly covers it
      *  with its act seam fade, so it reads like every other act change. */
     onCut?: () => void;
+    /** The launch's beat (flight-beats.ts): told over the first `spanS` seconds off the pad. */
+    liftoffCaption?: { label?: string; note?: string; spanS: number } | null;
   }
   let {
     profile,
@@ -167,6 +169,7 @@
     launchPadSpec = null,
     onDirectorDebug,
     onCut,
+    liftoffCaption = null,
   }: Props = $props();
 
   /** The active director shot (data-director-shot). */
@@ -895,6 +898,13 @@
     >
   </div>
 
+  {#if liftoffCaption?.note && t >= 0 && t <= liftoffCaption.spanS}
+    <p class="beat-caption" data-testid="launch-beat-caption">
+      {#if liftoffCaption.label}<b>{liftoffCaption.label}</b>{/if}
+      {liftoffCaption.note}
+    </p>
+  {/if}
+
   <!-- Post-SECO injection-burn callout (RFC-034 §3.1): the kick/upper stage
        fires to leave parking orbit onto the transfer. -->
   {#if injectionCalloutActive && injection && !warping}
@@ -1574,5 +1584,29 @@
   .continue:hover {
     background: color-mix(in srgb, var(--color-accent) 25%, transparent);
     color: #fff;
+  }
+  /* A film's subtitle: the lower third, as on the coast, kept when the HUD is hidden. */
+  .beat-caption {
+    position: absolute;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 32px));
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(3, 8, 18, 0.55);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+    color: rgba(234, 250, 255, 0.88);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .beat-caption b {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.12em;
   }
 </style>

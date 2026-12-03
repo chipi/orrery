@@ -309,6 +309,11 @@
     scenarioToLoaded(defaultScenarioBase, defaultScenarioOverlay),
   );
   let missionEvents: MissionEvent[] = $state(defaultScenarioOverlay.events as MissionEvent[]);
+  let liftoffBeatEvent = $derived.by(() => {
+    const b = flightBeats(mission.id ?? '').find((x) => x.view === 'liftoff');
+    const e = b ? missionEvents.find((x) => x.met === 0) : null;
+    return b && e ? { ...e, spanS: b.spanS } : null;
+  });
   let landedBeatEvent = $derived.by(() => {
     const b = flightBeats(mission.id ?? '').find((x) => x.view === 'landed');
     // /fly's event list adds the planned burns, so the beat's event is found by its time, not
@@ -3720,6 +3725,7 @@
     onDirectorDebug={(d) => (launchDirectorDebug = d)}
     onCut={seamCut}
     externalClock={true}
+    liftoffCaption={liftoffBeatEvent}
     onComplete={() => {
       // ascent → coast (Tier-1 Earth-orbit: loop Earth → re-entry) or → cruise
       // (interplanetary transfer). The reducer forks on earthCoast; showCoast /

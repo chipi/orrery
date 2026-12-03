@@ -92,13 +92,13 @@
         "met_days": 1163.25,
         "type": "flyby",
         "label": "Titan — flyby",
-        "description": "1980-11-12, 05:41 UT: closest approach 6,490 km from Titan's centre, about 3,900 km above its surface, 18 hours before Saturn. A thick orange haze hides the surface from every camera. The closest Voyager 1 came to any world."
+        "description": "1980-11-12, 05:41 UT: closest approach 6,490 km from Titan's centre, about 3,900 km above its surface, 18 hours before Saturn. A thick orange haze hides the surface from Voyager's cameras. The closest Voyager 1 came to any world."
       },
       {
         "met_days": 1164,
         "type": "flyby",
         "label": "Saturn — flyby",
-        "description": "Closest approach on 1980-11-12, about 124,000 km above the cloud tops, passing under Saturn's south pole. Saturn's gravity bent the path north out of the ecliptic plane, about 35°: the price of aiming at Titan 18 hours earlier, and no further planetary encounter was possible. Voyager 1 crossed the heliopause on 2012-08-25 and is the most distant human-made object."
+        "description": "Closest approach on 1980-11-12, about 124,000 km above the cloud tops, passing under Saturn's south pole. Saturn's gravity bent the path north out of the ecliptic plane, leaving Voyager 1 heading about 35° above it: the price of aiming at Titan 18 hours earlier, and no further planetary encounter was possible. Voyager 1 crossed the heliopause on 2012-08-25 and is the most distant human-made object."
       }
     ],
     "interplanetary_profile": {

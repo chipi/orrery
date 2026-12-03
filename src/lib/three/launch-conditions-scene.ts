@@ -130,21 +130,25 @@ const PALETTES: Record<LightId, Palette> = {
     horizon: 0x16213d,
     zenith: 0x040612,
     ground: 0x070a18,
+    // Night from altitude is dark ground and city lights (Apollo 17, 00:33 local): the moonlit
+    // fill had the coast reading as day by 30 s; the plume's own light carries the pad.
     sun: 0xa8bcff,
-    sunIntensity: 0.6,
+    sunIntensity: 0.15,
     ambient: 0x5a6cae,
-    ambientIntensity: 0.55,
+    ambientIntensity: 0.18,
     cloudLit: 0x8da0d8,
     cloudShade: 0x1c2442,
     glow: 0.25,
-    groundEmissive: 0.38,
+    groundEmissive: 0.06,
     groundTint: 0x8ea4e0,
     flameLight: 1,
     limb: 0x3f64c8,
     limbAmt: 0.7,
     cityLights: 1,
     keyColor: 0xe4e9ff,
-    keyIntensity: 0.8,
+    // The key follows the camera and lights the ground and globe too: at 0.8 the coast below
+    // read as a sunlit afternoon from T+30 s.
+    keyIntensity: 0.3,
   },
 };
 

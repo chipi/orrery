@@ -15,6 +15,7 @@
   "boosters": {
     "name": "SRB-3",
     "count": 4,
+    "solid": true,
     "wetKg": 76200,
     "dryKg": 9000,
     "thrustSlKN": 1461.9,

@@ -83,6 +83,9 @@ export interface LaunchStage {
 export interface LaunchBoosters {
   name: string;
   count: number;
+  /** Solid motors (the Shuttle's SRBs, Atlas V's AJ-60As); absent = liquid strap-ons (Soyuz's
+   *  Blok B–D, Energia's Block A, Falcon Heavy's side cores). The HUD calls them SRB or LRB. */
+  solid?: boolean;
   /** Full / empty mass PER booster (kg). */
   wetKg: number;
   dryKg: number;

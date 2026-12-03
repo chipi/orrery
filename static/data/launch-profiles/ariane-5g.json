@@ -49,6 +49,7 @@
   "boosters": {
     "name": "EAP (P238)",
     "count": 2,
+    "solid": true,
     "wetKg": 270000,
     "dryKg": 32000,
     "thrustSlKN": 4490,

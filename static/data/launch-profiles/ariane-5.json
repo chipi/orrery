@@ -48,6 +48,7 @@
   "boosters": {
     "name": "EAP",
     "count": 2,
+    "solid": true,
     "wetKg": 277000,
     "dryKg": 40000,
     "thrustSlKN": 4910,

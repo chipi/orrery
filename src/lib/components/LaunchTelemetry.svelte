@@ -265,7 +265,7 @@
   <section>
     <header>
       {m.hud_engines_online({ count: activeEngines })}{#if state.boostersActive && boosters}
-        + {boosters.count} SRB{/if}<ScienceChip
+        + {boosters.count} {boosters.solid ? 'SRB' : 'LRB'}{/if}<ScienceChip
         tab={SCI_LINK['engine-clustering'].tab}
         section={SCI_LINK['engine-clustering'].section}
         label={SCI_LINK['engine-clustering'].label()}

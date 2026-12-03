@@ -50,6 +50,7 @@
   "boosters": {
     "name": "SRB-A",
     "count": 2,
+    "solid": true,
     "wetKg": 76000,
     "dryKg": 11000,
     "thrustSlKN": 2260,

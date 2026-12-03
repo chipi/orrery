@@ -17,15 +17,21 @@ Read first: [ADR-101](../adr/ADR-101.md) (every mission its own film, shots only
 2. **One or two heroes per mission, not a custom film.** The rest of the flight keeps the shared
    launch, coast, cislunar, docking, descent and return scenes. A hero that needs a one-off scene
    nobody will reuse is the wrong hero. Reuse a beat view before inventing one.
-3. **Only what really happened, and when.** A hero is staged only where a source gives the moment
+   A long flight with many encounters (BepiColombo's nine flybys) still tells the whole story, but
+   with one beat per group of look-alike moments.
+3. **Pace the film: repetition goes fast.** Beats, hero shots and good fly-past passages carry the
+   value; the rest is connective. Where moments repeat (a run of flybys, orbits, burns), the clock
+   speeds through them and each one varies its shot (from behind, a side pass, a look-back as the
+   body falls away), so no two in a row look the same. The clock slows only at a beat.
+4. **Only what really happened, and when.** A hero is staged only where a source gives the moment
    and its time. Primary sources first: air-to-ground transcripts (Spacelog, NASA `*_TEC`), the
    Apollo Flight and Lunar Surface Journals, mission reports, NASA SP histories. For Soviet flights,
    Russian Space Web, marked as secondary. Wikipedia alone is not a source for a caption.
-4. **No figures.** No astronauts, cosmonauts or people are drawn. A crew moment is the craft, the
+5. **No figures.** No astronauts, cosmonauts or people are drawn. A crew moment is the craft, the
    view and the caption (Voskhod 2's EVA is the Volga airlock out, from close off the beam).
-5. **Don't remove what works.** One-off shots, the cislunar Earth turning to its real hour and the
+6. **Don't remove what works.** One-off shots, the cislunar Earth turning to its real hour and the
    existing heroes stay unless the operator says otherwise.
-6. **Time-box each item** (about 10 minutes per flight's hero on the existing beat views). If it
+7. **Time-box each item** (about 10 minutes per flight's hero on the existing beat views). If it
    doesn't fit, it goes back on the list with what blocked it, and work moves on.
 
 ## 1. Pick the moment
@@ -146,6 +152,8 @@ Check each one for the mission, in a render, before calling it done.
 - [ ] The craft marker shows only in the opening and is gone before the first beat.
 - [ ] The clock visibly slows into the beat and recovers after it; a scrub across the beat doesn't
   skip it.
+- [ ] Repeated moments (a run of flybys or orbits) pass fast, and no two in a row use the same
+  shot.
 - [ ] No black frames across act hand-offs (launch to coast, coast to descent, day 4.2-style
   cuts). Re-render with a longer wait before calling a black frame a bug.
 - [ ] Desktop and phone (about 375 × 812): the subject is in frame and the caption doesn't cover

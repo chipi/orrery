@@ -1,0 +1,16 @@
+[
+  {
+    "term": "stage",
+    "loc": "fr",
+    "rel": "missions/earth/biomass.json",
+    "at": "description",
+    "why": "the boom opened in three deployment steps, not rocket stages: «étapes», not «étages»"
+  },
+  {
+    "term": "stage",
+    "loc": "ru",
+    "rel": "missions/earth/biomass.json",
+    "at": "description",
+    "why": "the boom opened in three deployment steps, not rocket stages: «этапа», not «ступени»"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 1",
+  "vehicle": "Spectrum (volo 1)",
+  "payload": "Nessuno; un volo di prova per raccogliere dati sul veicolo",
+  "delta_v": "Non pubblicato; orbita non raggiunta, il volo è terminato circa 30 s dopo il decollo",
+  "type": "VOLO DI PROVA DI UN RAZZO ORBITALE · PERSO DURANTE LA SALITA",
+  "first": "Il primo tentativo di lancio orbitale dall'Europa occidentale continentale; ha volato per 30 secondi prima di essere terminato",
+  "description": "Lo Spectrum di Isar Aerospace, un razzo a due stadi alto 28 m con dieci motori, ha volato per la prima volta dallo spazioporto di Andøya, in Norvegia, il 30 marzo 2025, decollando intorno alle 10:30 UTC senza carico utile di clienti. Il veicolo ha liberato la rampa, ha perso il controllo d'assetto ed è andato in rotazione; a circa 30 secondi il sistema di terminazione del volo ha spento i motori, e il razzo è caduto in mare vicino alla rampa. L'indagine successiva di Isar ha accertato che una valvola di sfiato si era aperta inaspettatamente, e che il razzo aveva perso il controllo d'assetto all'inizio di una manovra programmata. L'azienda ha definito il volo un successo per i dati restituiti e per il test del sistema di terminazione del volo; il veicolo non si è avvicinato all'orbita. I primi resoconti collocavano la perdita di controllo a circa 18 secondi; l'indagine successiva, come riportato, colloca l'apertura della valvola a circa 25 secondi.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DECOLLO",
+      "note": "Lo Spectrum decolla dallo spazioporto di Andøya, 30 marzo 2025, intorno alle 10:30 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.000347,
+      "label": "VOLO TERMINATO",
+      "note": "Circa 30 s dopo il decollo, dopo aver perso il controllo d'assetto, il volo viene terminato; il razzo cade in mare vicino alla rampa.",
+      "type": "warning"
+    }
+  ]
+}

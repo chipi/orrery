@@ -1,0 +1,42 @@
+{
+  "name": "Biomass",
+  "vehicle": "Vega C (flight VV26)",
+  "payload": "Biomass, a P-band radar satellite for mapping forest biomass, with a 12 m deployable reflector",
+  "delta_v": "~9.8 km/s (polar low Earth orbit; estimate)",
+  "type": "P-BAND RADAR FOREST SURVEY · ACTIVE",
+  "first": "The first P-band radar in space, built to measure the carbon stored in the world's forests",
+  "description": "Biomass, ESA's forest-carbon Earth Explorer, left Kourou on a Vega C (flight VV26) on 29 April 2025 at 09:15 UTC. The satellite separated 57 minutes after liftoff into a Sun-synchronous orbit at about 666 km, and ESA received its first signal at 10:28 UTC. On 7 May its 12 m mesh reflector, carried on a 7.5 m boom that opened in three stages over three days, was fully deployed. Biomass carries the first fully polarimetric P-band radar in space; the long wavelength passes through forest canopy. ESA released the first images on 23 June 2025, among them the Amazon in northern Brazil and forests in Gabon and Indonesia, while the satellite was still in commissioning. The design life is five years.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Vega C VV26 from Kourou, 29 April 2025, 09:15 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0396,
+      "label": "BIOMASS SEPARATES",
+      "note": "57 min after liftoff, in a Sun-synchronous orbit at about 666 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0507,
+      "label": "FIRST SIGNAL",
+      "note": "Received at 10:28 UTC, 73 min after liftoff.",
+      "type": "nominal"
+    },
+    {
+      "met": 8,
+      "label": "REFLECTOR DEPLOYED",
+      "note": "7 May 2025: the 12 m reflector on its 7.5 m boom fully open.",
+      "type": "nominal"
+    },
+    {
+      "met": 55,
+      "label": "FIRST IMAGES",
+      "note": "Released 23 June 2025: the Amazon in northern Brazil; still in commissioning.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Vega C AVUM+ upper stage"
+}

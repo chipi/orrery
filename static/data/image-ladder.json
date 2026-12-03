@@ -22753,5 +22753,124 @@
     1280,
     2048,
     3072
+  ],
+  "/images/missions/aeolus/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/aeolus/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/biomass/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/biomass/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/ixv/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/ixv/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/lisa-pathfinder/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/lisa-pathfinder/02": [
+    320,
+    904,
+    1413
+  ],
+  "/images/missions/lisa-pathfinder/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/sentinel-1c/01": [
+    320,
+    640,
+    853,
+    1365,
+    2048
+  ],
+  "/images/missions/sentinel-1c/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/sentinel-1c/03": [
+    320,
+    853,
+    1366,
+    2048
+  ],
+  "/images/missions/spectrum-flight-1/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2552
+  ],
+  "/images/missions/thumbnails/lisa-pathfinder": [
+    736
+  ],
+  "/images/missions/thumbnails/card/lisa-pathfinder": [
+    420
+  ],
+  "/images/missions/thumbnails/ixv": [
+    736
+  ],
+  "/images/missions/thumbnails/card/ixv": [
+    420
+  ],
+  "/images/missions/thumbnails/aeolus": [
+    736
+  ],
+  "/images/missions/thumbnails/card/aeolus": [
+    420
+  ],
+  "/images/missions/thumbnails/sentinel-1c": [
+    736
+  ],
+  "/images/missions/thumbnails/card/sentinel-1c": [
+    420
+  ],
+  "/images/missions/thumbnails/biomass": [
+    736
+  ],
+  "/images/missions/thumbnails/card/biomass": [
+    420
+  ],
+  "/images/missions/thumbnails/spectrum-flight-1": [
+    736
+  ],
+  "/images/missions/thumbnails/card/spectrum-flight-1": [
+    420
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 1",
+  "vehicle": "Spectrum (vol 1)",
+  "payload": "Aucune ; un vol d'essai pour recueillir des données sur le véhicule",
+  "delta_v": "Non publié ; orbite non atteinte, le vol s'est terminé environ 30 s après le décollage",
+  "type": "VOL D'ESSAI DE FUSÉE ORBITALE · PERDUE À L'ASCENSION",
+  "first": "La première tentative de lancement orbital depuis l'Europe occidentale continentale ; elle a volé 30 secondes avant d'être interrompue",
+  "description": "Le Spectrum d'Isar Aerospace, une fusée à deux étages de 28 m de haut dotée de dix moteurs, a volé pour la première fois depuis l'Andøya Spaceport, en Norvège, le 30 mars 2025, décollant vers 10:30 UTC sans charge utile client. Le véhicule a dégagé le pas de tir, perdu le contrôle d'attitude et basculé ; vers 30 secondes, le système d'arrêt de vol a coupé les moteurs, et la fusée est tombée en mer près du pas de tir. L'enquête menée ensuite par Isar a établi qu'une vanne de purge s'était ouverte de façon inattendue, et que la fusée avait perdu le contrôle d'attitude au début d'une manœuvre programmée. L'entreprise a qualifié le vol de succès pour les données recueillies et pour l'essai du système d'arrêt de vol ; le véhicule n'est pas passé près de l'orbite. Les premiers comptes rendus situaient la perte de contrôle vers 18 secondes ; l'enquête ultérieure, telle que rapportée, place l'ouverture de la vanne vers 25 secondes.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DÉCOLLAGE",
+      "note": "Spectrum décolle de l'Andøya Spaceport, 30 mars 2025, vers 10:30 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.000347,
+      "label": "VOL INTERROMPU",
+      "note": "Environ 30 s après le décollage, après la perte du contrôle d'attitude, le vol est interrompu ; la fusée tombe en mer près du pas de tir.",
+      "type": "warning"
+    }
+  ]
+}

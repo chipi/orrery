@@ -1,0 +1,51 @@
+{
+  "id": "spectrum-flight-1",
+  "agency": "Isar Aerospace",
+  "agency_full": "Isar Aerospace (Ottobrunn, near Munich, Germany)",
+  "sector": "private",
+  "dest": "EARTH",
+  "color": "#119955",
+  "year": 2025,
+  "status": "FLOWN",
+  "departure_date": "2025-03-30",
+  "arrival_date": "2025-03-30",
+  "transit_days": 0,
+  "vehicle": "Spectrum (flight 1)",
+  "payload": "None; a test flight to collect data on the vehicle",
+  "delta_v": "Not published; orbit not reached, the flight ended about 30 s after liftoff",
+  "data_quality": "good",
+  "credit": "Sources: ESA, 'Spectrum takes flight and clears the launch pad' (liftoff from Andoya Spaceport on 2025-03-30; 30 s of powered flight; CEO Daniel Metzler: 'We had a clean liftoff, 30 seconds of flight and even got to validate our flight termination system'; 28 m, 2 m, 10 engines; ESA's Boost! support); Astronomy.com (liftoff 6:30 a.m. EDT, which it dates 'Sunday, April 1, 2025': 1 April was a Tuesday, the date is the page's error, about 30 s, flight termination system shut the engines down, fell into the sea near the spaceport, no payload); The Register 2025-04-01 (the vehicle lost attitude control and tumbled, the flight termination system triggered as designed, fell into the sea near the pad, no infrastructure damage reported); Wikipedia, Isar Aerospace (the later investigation: a vent valve opened unexpectedly and the rocket lost attitude control at the start of the roll manoeuvre; terminated 30 s into the flight). Derived, not published here: 10:30 UTC liftoff (6:30 EDT, and 12:30 CEST in a search summary of Isar's statement; Norway was on CEST). Source conflicts: The Register gives 11:30 UTC, which does not match the other two times and is not used; Space.com says the anomaly came at 18 s and one search summary says 25 s, against 'about 20-30 s' in The Register, so the moment attitude control was lost is not shown; sources also differ on whether the manoeuvre was a roll or a pitch-over (roll used, from the investigation summary). The Register calls Isar's 'great success' framing spin; Isar and ESA call the flight a test that met its goals (data and a flight termination test). The flight shows no flight block and no flight data quality on purpose: it must not play as a launch on /fly. No Andoya launch-site record exists in the fleet data.",
+  "links": [
+    {
+      "l": "Isar Aerospace — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Isar_Aerospace",
+      "t": "intro"
+    },
+    {
+      "l": "Spectrum takes flight and clears the launch pad — ESA",
+      "u": "https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Spectrum_takes_flight_and_clears_the_launch_pad",
+      "t": "core"
+    },
+    {
+      "l": "Debut flight of Isar Aerospace Spectrum rocket ends in explosion — Astronomy",
+      "u": "https://www.astronomy.com/space-exploration/debut-flight-of-isar-aerospace-spectrum-rocket-ends-in-explosion/",
+      "t": "core"
+    },
+    {
+      "l": "Isar's first orbital rocket crashes into sea — The Register",
+      "u": "https://www.theregister.com/2025/04/01/failure_in_new_space/",
+      "t": "deep"
+    },
+    {
+      "l": "1st-ever orbital rocket launch from European soil falls to Earth — Space.com",
+      "u": "https://www.space.com/space-exploration/launches-spacecraft/1st-ever-orbital-rocket-launch-from-european-soil-falls-to-earth-and-explodes-seconds-into-flight",
+      "t": "deep"
+    }
+  ],
+  "fleet_refs": [
+    {
+      "id": "spectrum",
+      "role": "launcher"
+    }
+  ]
+}

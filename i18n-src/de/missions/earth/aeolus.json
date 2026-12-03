@@ -1,0 +1,42 @@
+{
+  "name": "Aeolus",
+  "vehicle": "Vega (VV12)",
+  "payload": "Doppler-Lidar-Satellit zur Windprofilmessung Aeolus (ALADIN), 1360 kg einschließlich 266 kg Treibstoff",
+  "delta_v": "Nicht veröffentlicht; in eine sonnensynchrone Umlaufbahn in etwa 320 km Höhe gebracht",
+  "type": "WIND-LIDAR · ABGESCHLOSSEN",
+  "first": "Der erste Satellit der ESA, der den Wind der Erde global in Profilen vermaß, und der erste unterstützte Wiedereintritt dieser Art, in den Worten der ESA",
+  "description": "Aeolus, der Windprofil-Lidar-Satellit der ESA, verließ Kourou am 22. August 2018 um 21:20 UTC auf einer Vega und wurde 55 Minuten später in einer sonnensynchronen Umlaufbahn in etwa 320 km Höhe ausgesetzt, vom Startplatz aus nach Norden fliegend. Er trug ein einziges Instrument, ein Doppler-Lidar, das den Wind aus dem All global maß. Geplant war eine Lebensdauer von 3 Jahren, er flog fast 5. Ab dem 19. Juni 2023 hielt die ESA ihn nicht mehr auf 320 km und ließ ihn absinken, und am 24. Juli begann die ESA bei 280 km mit einer Reihe von Zündungen mit dem verbliebenen Treibstoff. Die letzte, am 28. Juli, brachte ihn von 150 km auf 120 km. Die ESA nennt es den ersten unterstützten Wiedereintritt dieser Art, für einen Satelliten, der dafür nicht ausgelegt war: Er trat über der Antarktis ein, und nach Angaben der ESA wurde das Risiko durch überlebende Trümmer auf ein 150stel gegenüber einem natürlichen Wiedereintritt gesenkt.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Vega VV12 von Kourou, 22. August 2018, 21:20 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0382,
+      "label": "AEOLUS TRENNT SICH",
+      "note": "54 min 57 s nach dem Start, in etwa 320 km Höhe.",
+      "type": "nominal"
+    },
+    {
+      "met": 1762,
+      "label": "BAHN SINKT AB",
+      "note": "Ab dem 19. Juni 2023 ließ die ESA ihn von 320 km absinken.",
+      "type": "nominal"
+    },
+    {
+      "met": 1797,
+      "label": "WIEDEREINTRITTS-ZÜNDUNGEN BEGINNEN",
+      "note": "24. Juli 2023, bei 280 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 1801,
+      "label": "UNTERSTÜTZTER WIEDEREINTRITT",
+      "note": "28. Juli 2023; letzte Zündung von 150 km auf 120 km; Eintritt über der Antarktis.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "vierte Stufe AVUM der Vega"
+}

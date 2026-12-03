@@ -1,0 +1,42 @@
+{
+  "name": "IXV",
+  "vehicle": "Vega (VV04)",
+  "payload": "IXV, Intermediate eXperimental Vehicle, een 5 m lang testvaartuig voor terugkeer met een draaglichaam van ongeveer 2 ton, met meer dan 300 sensoren",
+  "delta_v": "Niet gepubliceerd; suborbitaal, intrede met 7,5 km/s op 120 km, de snelheid van een terugkeer uit een lage baan om de aarde",
+  "type": "TESTVOERTUIG VOOR TERUGKEER · UITGEVOERD",
+  "first": "ESA's eerste terugkeervlucht met een draaglichaam, een suborbitale test van 100 minuten die eindigde met een geborgen waterlanding in de Stille Oceaan",
+  "description": "IXV, ESA's Intermediate eXperimental Vehicle, verliet Kourou op een Vega op 11 februari 2015 om 13:40 UTC en scheidde ongeveer 18 minuten later op ongeveer 340 km, op een suborbitaal traject. Het bereikte een hoogste punt van ongeveer 412 km en trad daarna op 120 km en met 7,5 km/s de atmosfeer in, de snelheid van een terugkeer uit een lage baan om de aarde, met oppervlaktetemperaturen van bijna 1700 °C. Het vijf meter lange vaartuig vloog zelfstandig en registreerde gegevens van meer dan 300 sensoren, en ongeveer 100 minuten na de lancering kwam het aan parachutes neer in de Stille Oceaan, ten westen van de Galápagoseilanden. Het schip Nos Aries borg het voor onderzoek in Europa.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Vega VV04 vanaf Kourou, 11 februari 2015, 13:40 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0125,
+      "label": "IXV SCHEIDT",
+      "note": "Ongeveer 18 min na de lancering, op ongeveer 340 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0222,
+      "label": "HOOGSTE PUNT",
+      "note": "Ongeveer 32 min na de start, op ongeveer 412 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0444,
+      "label": "INTREDE",
+      "note": "Ongeveer 64 min na de start, op 120 km en met 7,5 km/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0694,
+      "label": "WATERLANDING",
+      "note": "Ongeveer 100 min na de lancering, in de Stille Oceaan ten westen van de Galápagoseilanden; geborgen door de Nos Aries.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "vierde trap AVUM van de Vega"
+}

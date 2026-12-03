@@ -1,0 +1,78 @@
+{
+  "id": "sentinel-1c",
+  "agency": "ESA",
+  "agency_full": "European Space Agency, for the European Union's Copernicus programme",
+  "sector": "gov",
+  "dest": "EARTH",
+  "color": "#003247",
+  "year": 2024,
+  "status": "ACTIVE",
+  "departure_date": "2024-12-05",
+  "arrival_date": "2024-12-08",
+  "transit_days": 3,
+  "round_trip": false,
+  "vehicle": "Vega C (flight VV25)",
+  "payload": "Sentinel-1C, a C-band synthetic aperture radar Earth-observation satellite",
+  "delta_v": "~9.8 km/s (polar low Earth orbit; estimate)",
+  "data_quality": "good",
+  "credit": "Sources: ESA, 'Double win for Europe: Sentinel-1C and Vega-C take to the skies' (Vega C flight VV25 from Europe's Spaceport; liftoff 22:20 CET on 2024-12-05, 18:20 local; separation at about 00:04 CET; first contact at 00:12 CET; the C-band radar; Sentinel-1B's mission ended in August 2022; the December 2022 Vega C failure was a nozzle problem in the Zefiro-40 motor, with firing tests in May and October 2024 validating the fix); ESA Sentinel-1 facts and figures (Sun-synchronous orbit at 693 km, 5.405 GHz radar, minimum seven-year life); Copernicus Sentinels site, 'From launch to images' (first radar images 57 hours after liftoff, of Svalbard; commissioning under way). Derived, not published: the UTC times (22:20 CET is 21:20 UTC, which Wikipedia also gives), the 104 min from liftoff to separation and 112 min to first contact (from the CET times ESA gives), and the date of the first image, 2024-12-08 (liftoff plus 57 h; ESA gives no date). Source conflict and limit: the ESA facts page gives 2,185 kg as the Sentinel-1 launch mass for the series; no source read gives Sentinel-1C's own mass, so none is shown. The launch pad is the Vega complex at Kourou (ZLV), taken from the fleet record, not from the ESA article. Status ACTIVE reflects the ESA facts page listing Sentinel-1C beside Sentinel-1D (launched November 2025); no end-of-mission notice was found.",
+  "links": [
+    {
+      "l": "Sentinel-1C — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Sentinel-1C",
+      "t": "intro"
+    },
+    {
+      "l": "Double win for Europe: Sentinel-1C and Vega-C take to the skies — ESA",
+      "u": "https://esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Double_win_for_Europe_Sentinel-1C_and_Vega-C_take_to_the_skies",
+      "t": "core"
+    },
+    {
+      "l": "Sentinel-1 facts and figures — ESA",
+      "u": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Facts_and_figures",
+      "t": "core"
+    },
+    {
+      "l": "From launch to images: the roadmap to Sentinel-1C operations — Copernicus Sentinels",
+      "u": "https://sentinels.copernicus.eu/-/from-launch-to-images-the-roadmap-to-sentinel-1c-operations",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "vega-c",
+      "role": "launcher"
+    },
+    {
+      "id": "kourou-zlv",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Vega C AVUM+ upper stage",
+      "source": "ESA, 'Double win for Europe': liftoff 22:20 CET (21:20 UTC) on 2024-12-05, space reached in eight minutes, separation at about 00:04 CET, first contact at 00:12 CET; Sun-synchronous orbit at 693 km (ESA Sentinel-1 facts and figures). The upper stage's name is from the fleet record, not from ESA's article."
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch from Kourou",
+        "description": "5 December 2024 at 21:20 UTC (18:20 local), Vega C flight VV25, the rocket's return to flight after its December 2022 failure."
+      },
+      {
+        "met_days": 0.0722,
+        "type": "separation",
+        "label": "Sentinel-1C separates",
+        "description": "About 104 minutes after liftoff the satellite left the upper stage in a Sun-synchronous orbit at 693 km; ESA had first contact eight minutes later."
+      },
+      {
+        "met_days": 2.375,
+        "type": "arrival",
+        "label": "First radar image",
+        "description": "57 hours after liftoff, Sentinel-1C imaged Svalbard; commissioning followed before routine operations."
+      }
+    ]
+  }
+}

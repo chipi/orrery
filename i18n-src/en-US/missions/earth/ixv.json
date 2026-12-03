@@ -1,0 +1,42 @@
+{
+  "name": "IXV",
+  "vehicle": "Vega (VV04)",
+  "payload": "IXV Intermediate eXperimental Vehicle, a 5 m long lifting-body re-entry test craft of about 2 tonnes, with more than 300 sensors",
+  "delta_v": "Not published; suborbital, entry at 7.5 km/s at 120 km, the speed of a return from low Earth orbit",
+  "type": "RE-ENTRY TEST VEHICLE · FLOWN",
+  "first": "ESA's first lifting-body re-entry flight, a 100-minute suborbital test that ended in a recovered splashdown in the Pacific",
+  "description": "IXV, ESA's Intermediate eXperimental Vehicle, left Kourou on a Vega on 11 February 2015 at 13:40 UTC and separated about 18 minutes later at about 340 km, on a suborbital path. It peaked at about 412 km, then entered the atmosphere at 120 km and 7.5 km/s, the speed of a return from low Earth orbit, with surface temperatures near 1,700 C. The five-metre craft flew itself, recording data from more than 300 sensors, and about 100 minutes after launch came down under parachutes in the Pacific west of the Galapagos. The ship Nos Aries recovered it for study in Europe.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Vega VV04 from Kourou, 11 February 2015, 13:40 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0125,
+      "label": "IXV SEPARATES",
+      "note": "About 18 min after liftoff, at about 340 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0222,
+      "label": "HIGHEST POINT",
+      "note": "About 32 min in, at about 412 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0444,
+      "label": "ENTRY",
+      "note": "About 64 min in, at 120 km and 7.5 km/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0694,
+      "label": "SPLASHDOWN",
+      "note": "About 100 min after launch, in the Pacific west of the Galapagos; recovered by Nos Aries.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Vega AVUM fourth stage"
+}

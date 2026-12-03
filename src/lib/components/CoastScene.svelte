@@ -23,7 +23,7 @@
   } from '$lib/three/fly-leo-coast-scene';
   import { onLayerChange } from '$lib/science-layers';
   import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
-  import { buildCapsuleById } from '$lib/three/capsule-models';
+  import { buildOrbitCraft } from '$lib/three/orbit-craft';
   import { fitCraft, flyCraftInOrbit } from '$lib/three/fly-craft';
   import { coastAltitudeKm, type EarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
   import { lastBurnIndex } from '$lib/orbital/l2-transfer';
@@ -173,13 +173,7 @@
           totalRevs: coast.revolutions,
           suborbital: coast.suborbital,
           arcDeg: coast.arcDeg,
-          buildCapsule: () => {
-            // The full showcase craft (CSM, Soyuz, Dragon) when /fly preloaded one; else the capsule.
-            const craft = flyCraftInOrbit(coast.missionId);
-            return craft
-              ? fitCraft(craft, craft.children.length > 1 ? 3 : 1.6)
-              : buildCapsuleById(coast.capsuleId);
-          },
+          buildCapsule: () => buildOrbitCraft(coast),
           earthTextureUrl: `${base}/textures/2k_earth_daymap.jpg`,
         }),
       );

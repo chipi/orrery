@@ -1690,5 +1690,66 @@
     "sector": "gov",
     "color": "#cc4444",
     "crewed": false
+  },
+  {
+    "id": "lisa-pathfinder",
+    "agency": "ESA",
+    "dest": "EARTH",
+    "status": "FLOWN",
+    "year": 2015,
+    "sector": "gov",
+    "color": "#003247",
+    "crewed": false
+  },
+  {
+    "id": "ixv",
+    "agency": "ESA",
+    "dest": "EARTH",
+    "status": "FLOWN",
+    "year": 2015,
+    "sector": "gov",
+    "color": "#003247",
+    "crewed": false
+  },
+  {
+    "id": "aeolus",
+    "agency": "ESA",
+    "dest": "EARTH",
+    "status": "FLOWN",
+    "year": 2018,
+    "sector": "gov",
+    "color": "#003247",
+    "crewed": false
+  },
+  {
+    "id": "sentinel-1c",
+    "agency": "ESA",
+    "dest": "EARTH",
+    "status": "ACTIVE",
+    "year": 2024,
+    "sector": "gov",
+    "color": "#003247",
+    "crewed": false
+  },
+  {
+    "id": "biomass",
+    "agency": "ESA",
+    "dest": "EARTH",
+    "status": "ACTIVE",
+    "year": 2025,
+    "sector": "gov",
+    "color": "#003247",
+    "crewed": false
+  },
+  {
+    "id": "spectrum-flight-1",
+    "agency": "Isar Aerospace",
+    "dest": "EARTH",
+    "status": "FLOWN",
+    "year": 2025,
+    "sector": "private",
+    "color": "#119955",
+    "crewed": false,
+    "outcome": "failure"
   }
 ]

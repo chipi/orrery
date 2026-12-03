@@ -5703,6 +5703,10 @@
     "why": "variant: monostage",
     "tr": "556b45b069"
   },
+  "stage|fr|missions/earth/biomass.json :: description": {
+    "why": "the boom opened in three deployment steps, not rocket stages: «étapes», not «étages»",
+    "tr": "f8eed51d56"
+  },
   "stage|fr|missions/venus/magellan.json :: vehicle": {
     "why": "proper name 'Inertial Upper Stage' left in English as a vehicle name",
     "tr": "7eaa95e254"
@@ -5718,6 +5722,10 @@
   "stage|fr|science/propulsion/fuels-and-oxidizers.json :: body_paragraphs.2": {
     "why": "single-stage-to-orbit kept as English acronym phrase; no rocket stage meant separately",
     "tr": "16403179d7"
+  },
+  "stage|hi|missions/earth/biomass.json :: description": {
+    "why": "the boom opened in three deployment steps, not rocket stages",
+    "tr": "fbb571d443"
   },
   "stage|hi|missions/venus/magellan.json :: vehicle": {
     "why": "vehicle name: Inertial Upper Stage",
@@ -5739,6 +5747,10 @@
     "why": "variant: コアステージ",
     "tr": "18f99867c7"
   },
+  "stage|ja|missions/earth/biomass.json :: description": {
+    "why": "the boom opened in three deployment steps, not rocket stages",
+    "tr": "b581782d1f"
+  },
   "stage|ja|missions/moon/lunar-prospector.json :: vehicle_stage": {
     "why": "variant: キックステージ (standard name for a kick stage)",
     "tr": "67f5ab2ff5"
@@ -5754,6 +5766,10 @@
   "stage|ko|fleet/engine/yf-77.json :: description": {
     "why": "variant: 코어 스테이지",
     "tr": "f5e97b37dc"
+  },
+  "stage|ko|missions/earth/biomass.json :: description": {
+    "why": "the boom opened in three deployment steps, not rocket stages",
+    "tr": "84fefc2221"
   },
   "stage|ko|missions/moon/lunar-prospector.json :: vehicle_stage": {
     "why": "variant: 킥 스테이지 (standard name for a kick stage)",
@@ -5790,6 +5806,10 @@
   "stage|pt-BR|science/propulsion/fuels-and-oxidizers.json :: body_paragraphs.2": {
     "why": "single-stage-to-orbit kept as English phrase",
     "tr": "c70bb875fc"
+  },
+  "stage|ru|missions/earth/biomass.json :: description": {
+    "why": "the boom opened in three deployment steps, not rocket stages: «этапа», not «ступени»",
+    "tr": "ff5702889d"
   },
   "stage|ru|missions/mars/mars3.json :: events.0.note": {
     "why": "variant: разгонный блок (upper stage)",
@@ -5839,6 +5859,10 @@
     "why": "'staging orbit', not a rocket stage",
     "tr": "21867bc815"
   },
+  "stage|sr-Cyrl|missions/earth/biomass.json :: description": {
+    "why": "the boom opened in three deployment steps, not rocket stages",
+    "tr": "6cad3314e1"
+  },
   "stage|sr-Cyrl|missions/venus/magellan.json :: vehicle": {
     "why": "Inertial Upper Stage is a proper name left in English",
     "tr": "7eaa95e254"
@@ -5846,6 +5870,10 @@
   "stage|sr-Cyrl|programs/mars-rovers.json :: outcome.1.md": {
     "why": "other sense: first phase of a campaign (етапа)",
     "tr": "fe5c3b2427"
+  },
+  "stage|zh-CN|missions/earth/biomass.json :: description": {
+    "why": "the boom opened in three deployment steps, not rocket stages",
+    "tr": "d8598e5c06"
   },
   "stage|zh-CN|missions/venus/magellan.json :: vehicle": {
     "why": "vehicle line left in English as a name (Inertial Upper Stage)",

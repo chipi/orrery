@@ -185,8 +185,8 @@ describe('getMissionIndex', () => {
     // 2026-11-28 — spektr-rg (L2, W14: closing the observatory gap) (160 → 161).
     // 2026-11-28 — hitomi (Earth, W14: closing the observatory gap) (161 → 162).
     // 2026-11-28 — xmm-newton (Earth, W14: closing the observatory gap) (162 → 163).
-    // 2026-11-29 — buran-1k1 (Earth, W12: the Buran landing) (163 → 164). 2026-12-01 — skylab-1 (Earth) (164 → 165); soyuz-19 (Earth) (165 → 166); salyut-7, soyuz-t-13 (Earth) (166 → 168).
-    expect(missions).toHaveLength(168); // 0.9.11 F3: starship-flight-5 (Earth); escapade (Mars); falcon-heavy-demo (Sun)
+    // 2026-11-29 — buran-1k1 (Earth, W12: the Buran landing) (163 → 164). 2026-12-01 — skylab-1 (Earth) (164 → 165); soyuz-19 (Earth) (165 → 166); salyut-7, soyuz-t-13 (Earth) (166 → 168). 2026-12-03 — the Vega payloads lisa-pathfinder, ixv, aeolus, sentinel-1c, biomass and spectrum-flight-1 (Earth) (168 → 174).
+    expect(missions).toHaveLength(174); // 0.9.11 F3: starship-flight-5 (Earth); escapade (Mars); falcon-heavy-demo (Sun)
   });
 
   it('every entry has the required language-neutral fields', async () => {
@@ -467,7 +467,7 @@ describe('getSun', () => {
 describe('getMissionsForLibrary', () => {
   it('returns all 115 missions merged with their en-US overlays', async () => {
     const list = await getMissionsForLibrary();
-    expect(list).toHaveLength(168);
+    expect(list).toHaveLength(174);
     // Every mission should have its base fields…
     for (const m of list) {
       expect(m.id).toBeTruthy();
@@ -514,7 +514,7 @@ describe('getMissionsForLibrary', () => {
 
   it('falls back to en-US for missing locale', async () => {
     const list = await getMissionsForLibrary('xx-TEST');
-    expect(list).toHaveLength(168);
+    expect(list).toHaveLength(174);
   });
 
   it('count matches what filterMissions reports', async () => {
@@ -537,6 +537,7 @@ describe('getMissionsForLibrary', () => {
       'peregrine-m1',
       'schiaparelli',
       'soyuz-1',
+      'spectrum-flight-1',
       'sts-107',
       'sts-51-l',
     ]);

@@ -1,0 +1,42 @@
+{
+  "name": "Biomass",
+  "vehicle": "Vega C (Flug VV26)",
+  "payload": "Biomass, ein P-Band-Radarsatellit zur Kartierung der Waldbiomasse, mit einem 12 m großen entfaltbaren Reflektor",
+  "delta_v": "~9,8 km/s (polare niedrige Erdumlaufbahn; Schätzung)",
+  "type": "P-BAND-RADAR-WALDERFASSUNG · AKTIV",
+  "first": "Das erste P-Band-Radar im All, gebaut, um den in den Wäldern der Welt gespeicherten Kohlenstoff zu messen",
+  "description": "Biomass, der Earth Explorer der ESA für den Kohlenstoff der Wälder, verließ Kourou am 29. April 2025 um 09:15 UTC auf einer Vega C (Flug VV26). Der Satellit trennte sich 57 Minuten nach dem Start in einer sonnensynchronen Umlaufbahn in etwa 666 km Höhe, und die ESA empfing sein erstes Signal um 10:28 UTC. Am 7. Mai war sein 12 m großer Netzreflektor, getragen von einem 7,5 m langen Ausleger, der sich in drei Stufen über drei Tage öffnete, vollständig entfaltet. Biomass trägt das erste voll polarimetrische P-Band-Radar im All; die lange Wellenlänge durchdringt das Kronendach des Waldes. Die ESA veröffentlichte die ersten Bilder am 23. Juni 2025, darunter das Amazonasgebiet im Norden Brasiliens sowie Wälder in Gabun und Indonesien, während sich der Satellit noch in der Inbetriebnahme befand. Die Auslegungslebensdauer beträgt fünf Jahre.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Vega C VV26 von Kourou, 29. April 2025, 09:15 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0396,
+      "label": "BIOMASS TRENNT SICH",
+      "note": "57 min nach dem Start, in einer sonnensynchronen Umlaufbahn in etwa 666 km Höhe.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0507,
+      "label": "ERSTES SIGNAL",
+      "note": "Empfangen um 10:28 UTC, 73 min nach dem Start.",
+      "type": "nominal"
+    },
+    {
+      "met": 8,
+      "label": "REFLEKTOR ENTFALTET",
+      "note": "7. Mai 2025: der 12-m-Reflektor an seinem 7,5-m-Ausleger vollständig geöffnet.",
+      "type": "nominal"
+    },
+    {
+      "met": 55,
+      "label": "ERSTE BILDER",
+      "note": "Veröffentlicht am 23. Juni 2025: das Amazonasgebiet im Norden Brasiliens; noch in der Inbetriebnahme.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Oberstufe AVUM+ der Vega C"
+}

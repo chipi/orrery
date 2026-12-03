@@ -1,0 +1,42 @@
+{
+  "name": "IXV",
+  "vehicle": "Vega (VV04)",
+  "payload": "IXV, Intermediate eXperimental Vehicle, nave de teste de reentrada de corpo sustentador, com 5 m de comprimento e cerca de 2 toneladas, com mais de 300 sensores",
+  "delta_v": "Não divulgado; suborbital, entrada a 7,5 km/s a 120 km, a velocidade de um retorno da órbita terrestre baixa",
+  "type": "VEÍCULO DE TESTE DE REENTRADA · CONCLUÍDO",
+  "first": "O primeiro voo de reentrada de corpo sustentador da ESA, um teste suborbital de 100 minutos que terminou em uma amerissagem recuperada no Pacífico",
+  "description": "O IXV, Intermediate eXperimental Vehicle da ESA, deixou Kourou em um Vega em 11 de fevereiro de 2015 às 13:40 UTC e se separou cerca de 18 minutos depois, a cerca de 340 km, em uma trajetória suborbital. Atingiu o ponto máximo de cerca de 412 km e então entrou na atmosfera a 120 km e 7,5 km/s, a velocidade de um retorno da órbita terrestre baixa, com temperaturas de superfície próximas de 1700 °C. A nave de cinco metros voou sozinha, registrando dados de mais de 300 sensores, e cerca de 100 minutos após o lançamento desceu de paraquedas no Pacífico, a oeste de Galápagos. O navio Nos Aries o recuperou para estudo na Europa.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANÇAMENTO",
+      "note": "Vega VV04 de Kourou, 11 de fevereiro de 2015, 13:40 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0125,
+      "label": "IXV SE SEPARA",
+      "note": "Cerca de 18 min após a decolagem, a cerca de 340 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0222,
+      "label": "PONTO MAIS ALTO",
+      "note": "Cerca de 32 min depois, a cerca de 412 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0444,
+      "label": "ENTRADA",
+      "note": "Cerca de 64 min depois, a 120 km e 7,5 km/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0694,
+      "label": "AMERISSAGEM",
+      "note": "Cerca de 100 min após o lançamento, no Pacífico a oeste de Galápagos; recuperado pelo Nos Aries.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "quarto estágio AVUM do Vega"
+}

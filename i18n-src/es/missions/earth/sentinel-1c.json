@@ -1,0 +1,30 @@
+{
+  "name": "Sentinel-1C",
+  "vehicle": "Vega C (vuelo VV25)",
+  "payload": "Sentinel-1C, satélite de observación de la Tierra con radar de apertura sintética en banda C",
+  "delta_v": "~9,8 km/s (órbita terrestre baja polar; estimación)",
+  "type": "OBSERVACIÓN DE LA TIERRA POR RADAR EN BANDA C · ACTIVO",
+  "first": "El satélite radar europeo de Copernicus que restableció la pareja Sentinel-1, en el regreso al vuelo del Vega C",
+  "description": "Sentinel-1C, el tercer satélite radar Sentinel-1 de Copernicus, partió de Kourou en un Vega C (vuelo VV25) el 5 de diciembre de 2024 a las 21:20 UTC. Fue el regreso al vuelo del cohete: el vuelo anterior del Vega C, en diciembre de 2022, fracasó por un problema en la tobera de su motor Zefiro-40, y las pruebas de encendido de mayo y octubre de 2024 validaron la corrección. Unos 104 minutos después del despegue el satélite se separó en una órbita heliosíncrona a 693 km, y la ESA estableció contacto ocho minutos más tarde. Su radar de banda C ve a través de las nubes y en la oscuridad. Tomó sus primeras imágenes 57 horas después del despegue, de Svalbard, y pasó a la fase de puesta en servicio. Con el lanzamiento se unió a Sentinel-1A y sustituyó a Sentinel-1B, cuya misión terminó en agosto de 2022.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DESPEGUE",
+      "note": "Vega C VV25 desde Kourou, 5 de diciembre de 2024, 21:20 UTC; regreso al vuelo del Vega C.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0722,
+      "label": "SENTINEL-1C SE SEPARA",
+      "note": "Unos 104 min después del despegue, en una órbita heliosíncrona a 693 km; primer contacto 8 min más tarde.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.375,
+      "label": "PRIMERA IMAGEN DE RADAR",
+      "note": "57 h después del despegue, de Svalbard; siguió la puesta en servicio.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "etapa superior AVUM+ del Vega C"
+}

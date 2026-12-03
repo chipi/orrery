@@ -172,10 +172,13 @@ describe('Shenzhou 5 coasts from its record', () => {
 });
 
 describe('every launchable Earth mission has a coast descriptor (never the cislunar fall-through)', () => {
-  // Empty: every launchable flown Earth mission with a Fly chip has its coast. Sputnik 1 has no
-  // flight (flightless record: no Fly), so it is not launchable and needs no entry. Add a new Earth
-  // mission's id here only with a reason.
-  const KNOWN_GAPS = new Set<string>();
+  // Sputnik 1 has no flight (flightless record: no Fly), so it is not launchable and needs no entry.
+  // Add a new Earth mission's id here only with a reason:
+  // - ixv: a suborbital lifting body that re-entered and splashed down in the Pacific; no coast type
+  //   draws an arc that ends in a guided entry (2026-12-03).
+  // - lisa-pathfinder: it flew to Sun–Earth L1, and the only transfer view is the L2 one, which would
+  //   put it on the wrong side of the Earth (2026-12-03).
+  const KNOWN_GAPS = new Set<string>(['ixv', 'lisa-pathfinder']);
   const dir = resolve(ROOT, 'static/data/missions/earth');
   const missions = readdirSync(dir)
     .filter((f) => f.endsWith('.json'))

@@ -1,0 +1,42 @@
+{
+  "name": "IXV",
+  "vehicle": "Vega (VV04)",
+  "payload": "IXV, Intermediate eXperimental Vehicle, nave de pruebas de reentrada de cuerpo sustentador de 5 m de largo y unas 2 toneladas, con más de 300 sensores",
+  "delta_v": "No publicado; suborbital, entrada a 7,5 km/s a 120 km, la velocidad de un regreso desde la órbita terrestre baja",
+  "type": "VEHÍCULO DE PRUEBAS DE REENTRADA · COMPLETADO",
+  "first": "El primer vuelo de reentrada de cuerpo sustentador de la ESA, una prueba suborbital de 100 minutos que terminó con un amerizaje recuperado en el Pacífico",
+  "description": "IXV, el Intermediate eXperimental Vehicle de la ESA, partió de Kourou en un Vega el 11 de febrero de 2015 a las 13:40 UTC y se separó unos 18 minutos después a unos 340 km, en una trayectoria suborbital. Alcanzó un máximo de unos 412 km y luego entró en la atmósfera a 120 km y 7,5 km/s, la velocidad de un regreso desde la órbita terrestre baja, con temperaturas superficiales cercanas a 1700 °C. La nave de cinco metros voló por sí sola, registrando datos de más de 300 sensores, y unos 100 minutos después del lanzamiento descendió en paracaídas en el Pacífico, al oeste de las Galápagos. El buque Nos Aries la recuperó para su estudio en Europa.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DESPEGUE",
+      "note": "Vega VV04 desde Kourou, 11 de febrero de 2015, 13:40 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0125,
+      "label": "IXV SE SEPARA",
+      "note": "Unos 18 min después del despegue, a unos 340 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0222,
+      "label": "PUNTO MÁS ALTO",
+      "note": "Unos 32 min después, a unos 412 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0444,
+      "label": "ENTRADA",
+      "note": "Unos 64 min después, a 120 km y 7,5 km/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0694,
+      "label": "AMERIZAJE",
+      "note": "Unos 100 min después del lanzamiento, en el Pacífico al oeste de las Galápagos; recuperado por el Nos Aries.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "cuarta etapa AVUM del Vega"
+}

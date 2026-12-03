@@ -33,5 +33,9 @@
       "u": "https://spaceflightnow.com/2026/09/15/avio-launches-pair-of-climate-monitoring-european-spacecraft-to-study-plants-oceans-and-atmospheric-changes/",
       "t": "deep"
     }
+  ],
+  "linked_missions": [
+    "biomass",
+    "sentinel-1c"
   ]
 }

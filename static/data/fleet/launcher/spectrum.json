@@ -38,5 +38,8 @@
       "u": "https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Isar_Aerospace_achieves_first_launch_to_orbit_from_continental_Europe",
       "t": "core"
     }
+  ],
+  "linked_missions": [
+    "spectrum-flight-1"
   ]
 }

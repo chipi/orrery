@@ -1,0 +1,101 @@
+{
+  "id": "aeolus",
+  "agency": "ESA",
+  "agency_full": "European Space Agency",
+  "sector": "gov",
+  "dest": "EARTH",
+  "color": "#003247",
+  "year": 2018,
+  "status": "FLOWN",
+  "departure_date": "2018-08-22",
+  "arrival_date": "2023-07-28",
+  "transit_days": 1801,
+  "round_trip": false,
+  "vehicle": "Vega (VV12)",
+  "payload": "Aeolus wind-profiling Doppler lidar satellite (ALADIN), 1,360 kg including 266 kg of fuel",
+  "delta_v": "Not published; launched into a Sun-synchronous orbit at about 320 km",
+  "data_quality": "good",
+  "credit": "Sources: ESA Aeolus mission page (launch 22 August 2018 from Kourou on Vega; 1,360 kg including 266 kg of fuel; direct-detection Doppler wind lidar; planned life 3 years, 5 years in orbit; ended 28 July 2023); ESA press release 'Aeolus: a historic end to a trailblazing mission' (initial altitude 320 km; first assisted reentry of its kind; lowered to 120 km; fragments steered to planned Atlantic ground tracks; its figure for the risk reduction is 42 times, before the final optimisation); ESA Rocket Science blog 'Aeolus assisted reentry: when and where' (falling from 320 km from 19 June 2023; first manoeuvres on 24 July at 280 km; final manoeuvre on 28 July from 150 km to 120 km; most of the satellite burns up at about 80 km); ESA 'Right on track' reentry map (reentry over Antarctica on 28 July 2023); ESA launch-day coverage seen in search results (liftoff 21:20:09 UTC, release 54 min 57 s after liftoff); Wikipedia (launch at 21:20 UTC on Vega VV12; Sun-synchronous orbit at 320 km, 97.0 deg inclination; 355 nm laser). Source conflicts: the mass is 1,360 kg in ESA, 1,366 kg in Wikipedia and 1,357 kg in the Wikipedia list of Vega launches; the ESA figure is used. The risk reduction is '150 times' on ESA's reentry map page, after the final optimisation, and '42 times' in the press release and the blog written before it; 150 is used. The reentry time is 20:40-42 CEST (18:40 UTC) on the ESA map page; ESA's article rounds it to around 21:00 CEST. No clock time is given here. Derived, not published: the 97 deg inclination is Wikipedia's, and the launch azimuth (353.0 deg, heading north and slightly west) is computed from that inclination at Kourou's latitude, without Earth's rotation. The day counts (met_days) and the 1,801 days from launch to reentry are counted from the dates.",
+  "links": [
+    {
+      "l": "ADM-Aeolus — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/ADM-Aeolus",
+      "t": "intro"
+    },
+    {
+      "l": "Aeolus — ESA",
+      "u": "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/aeolus",
+      "t": "core"
+    },
+    {
+      "l": "Aeolus: a historic end to a trailblazing mission — ESA",
+      "u": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Aeolus/Aeolus_a_historic_end_to_a_trailblazing_mission",
+      "t": "core"
+    },
+    {
+      "l": "Into space and back — ESA",
+      "u": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Aeolus/Into_space_and_back",
+      "t": "deep"
+    },
+    {
+      "l": "Aeolus assisted reentry: when and where — ESA Rocket Science",
+      "u": "https://blogs.esa.int/rocketscience/2023/07/19/aeolus-assisted-reentry-when-and-where/",
+      "t": "deep"
+    },
+    {
+      "l": "Right on track: Aeolus reentry map — ESA",
+      "u": "https://www.esa.int/ESA_Multimedia/Images/2023/08/Right_on_track_Aeolus_reentry_map",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "vega",
+      "role": "launcher"
+    },
+    {
+      "id": "kourou-zlv",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Vega AVUM fourth stage",
+      "azimuth_deg": 353.0,
+      "source": "ESA launch coverage (seen in search results): liftoff 21:20:09 UTC, release 54 min 57 s after liftoff; ESA press release: initial altitude 320 km; Wikipedia: Sun-synchronous, 97.0 deg. Launch azimuth derived (see credit)."
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch from Kourou",
+        "description": "22 August 2018 at 21:20 UTC, Vega flight VV12 from French Guiana, heading north."
+      },
+      {
+        "met_days": 0.0382,
+        "type": "separation",
+        "label": "Aeolus separates",
+        "description": "54 minutes 57 seconds after liftoff, into a Sun-synchronous orbit at about 320 km."
+      },
+      {
+        "met_days": 1762,
+        "type": "phasing",
+        "label": "Orbit starts to decay",
+        "description": "From 19 June 2023 ESA stopped holding Aeolus at 320 km and let it fall, keeping its fuel for the reentry."
+      },
+      {
+        "met_days": 1797,
+        "type": "phasing",
+        "label": "Reentry manoeuvres begin",
+        "description": "On 24 July 2023, at 280 km, the first of the burns that steered the final path."
+      },
+      {
+        "met_days": 1801,
+        "type": "arrival",
+        "label": "Assisted reentry",
+        "description": "On 28 July 2023 a last burn took Aeolus from 150 km to 120 km, and it entered the atmosphere over Antarctica, with its path planned over the Atlantic. Its planned life was 3 years; it flew almost 5."
+      }
+    ]
+  }
+}

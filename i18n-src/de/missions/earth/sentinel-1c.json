@@ -1,0 +1,30 @@
+{
+  "name": "Sentinel-1C",
+  "vehicle": "Vega C (Flug VV25)",
+  "payload": "Sentinel-1C, ein Erdbeobachtungssatellit mit Radar mit synthetischer Apertur im C-Band",
+  "delta_v": "~9,8 km/s (polare niedrige Erdumlaufbahn; Schätzung)",
+  "type": "C-BAND-RADAR-ERDBEOBACHTUNG · AKTIV",
+  "first": "Europas Copernicus-Radarsatellit, der das Sentinel-1-Paar wiederherstellte, beim Wiedereinstieg der Vega C in den Flugbetrieb",
+  "description": "Sentinel-1C, der dritte Copernicus-Radarsatellit Sentinel-1, verließ Kourou am 5. Dezember 2024 um 21:20 UTC auf einer Vega C (Flug VV25). Es war der Wiedereinstieg der Rakete in den Flugbetrieb: Der vorherige Vega-C-Flug im Dezember 2022 scheiterte an einem Düsenproblem ihres Zefiro-40-Triebwerks, und Zündtests im Mai und Oktober 2024 bestätigten die Korrektur. Etwa 104 Minuten nach dem Start trennte sich der Satellit in einer sonnensynchronen Umlaufbahn in 693 km Höhe, und die ESA nahm acht Minuten später Kontakt auf. Sein C-Band-Radar sieht durch Wolken und Dunkelheit. Er nahm seine ersten Bilder 57 Stunden nach dem Start auf, von Spitzbergen, und ging in die Inbetriebnahme. Mit dem Start stieß er zu Sentinel-1A und ersetzte Sentinel-1B, dessen Mission im August 2022 endete.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Vega C VV25 von Kourou, 5. Dezember 2024, 21:20 UTC; Wiedereinstieg der Vega C in den Flugbetrieb.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0722,
+      "label": "SENTINEL-1C TRENNT SICH",
+      "note": "Etwa 104 min nach dem Start, in einer sonnensynchronen Umlaufbahn in 693 km Höhe; erster Kontakt 8 min später.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.375,
+      "label": "ERSTES RADARBILD",
+      "note": "57 h nach dem Start, von Spitzbergen; die Inbetriebnahme folgte.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Oberstufe AVUM+ der Vega C"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Sentinel-1C",
+  "vehicle": "Vega C（VV25便）",
+  "payload": "Cバンド合成開口レーダーの地球観測衛星Sentinel-1C",
+  "delta_v": "~9.8 km/s（極軌道の低軌道、推定）",
+  "type": "Cバンドレーダー地球観測 · 運用中",
+  "first": "Sentinel-1の2機体制を取り戻した欧州のCopernicusレーダー衛星。Vega Cの飛行再開で打ち上げ",
+  "description": "Copernicusの3機目のSentinel-1レーダー衛星Sentinel-1Cは、2024年12月5日21:20 UTCにVega C（VV25便）でクールーを離れました。これはこのロケットの飛行再開でした。直前のVega Cの飛行（2022年12月）は、Zefiro-40モーターのノズルの問題で失敗し、2024年5月と10月の燃焼試験で対策が確かめられました。打ち上げの約104分後に衛星は高度693 kmの太陽同期軌道へ分離され、8分後にESAが交信を確立しました。Cバンドレーダーは雲や暗闇を通して地表を見ます。打ち上げの57時間後にスヴァールバルの最初の画像を撮影し、試験運用に入りました。打ち上げ時にSentinel-1Aに加わり、2022年8月にミッションを終えたSentinel-1Bに代わりました。",
+  "events": [
+    {
+      "met": 0,
+      "label": "打ち上げ",
+      "note": "Vega C VV25、クールー、2024年12月5日21:20 UTC；Vega Cの飛行再開。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0722,
+      "label": "Sentinel-1C分離",
+      "note": "打ち上げの約104分後、高度693 kmの太陽同期軌道；8分後に初交信。",
+      "type": "nominal"
+    },
+    {
+      "met": 2.375,
+      "label": "最初のレーダー画像",
+      "note": "打ち上げの57時間後、スヴァールバル；その後試験運用に入った。",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Vega C AVUM+上段"
+}

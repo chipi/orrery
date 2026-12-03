@@ -1,0 +1,54 @@
+{
+  "name": "LISA Pathfinder",
+  "vehicle": "Vega (VV06)",
+  "payload": "Technologiedemonstrator für Gravitationswellen LISA Pathfinder, beim Start etwa 1910 kg, mit einem abtrennbaren Antriebsmodul",
+  "delta_v": "Nicht veröffentlicht; sechs Zündungen des Antriebsmoduls zur Anhebung des Apogäums, danach etwa sechs Wochen bis L1",
+  "type": "GRAVITATIONSWELLEN-TECHNOLOGIETEST · ABGESCHLOSSEN",
+  "first": "Der Test der ESA, ob zwei frei schwebende Testmassen im freien Fall gehalten und vermessen werden können, als Grundlage eines Gravitationswellen-Observatoriums im All",
+  "description": "LISA Pathfinder, der Test der ESA für die Technologie eines Gravitationswellen-Observatoriums im Weltraum, verließ Kourou am 3. Dezember 2015 um 04:04 UTC auf einer Vega und trennte sich 1 Stunde 45 Minuten später in einer Umlaufbahn von 200 km mal 1540 km. Sein Antriebsmodul hob das Apogäum ab Mitte Dezember in sechs Zündungen an, und die Sonde erreichte am 22. Januar 2016 ihre Umlaufbahn um den Punkt L1 des Systems Sonne–Erde, etwa 1,5 Millionen km von der Erde entfernt, wo sie das Modul abwarf. Ihre beiden Testmassen wurden am 15. und 16. Februar freigegeben, und die Wissenschaft begann am 1. März, geplant für sechs Monate und fortgeführt über 16. Die Massen blieben im freien Fall bis auf etwa zehn Milliardstel eines Milliardstels der Erdschwerkraft. Die Mission endete am 30. Juni 2017.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Vega VV06 von Kourou, 3. Dezember 2015, 04:04 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0733,
+      "label": "TRENNUNG",
+      "note": "1 h 45 min nach dem Start, in einer Umlaufbahn von 200 km mal 1540 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 12,
+      "label": "BAHNANHEBUNG",
+      "note": "Sechs Zündungen zur Anhebung des Apogäums ab Mitte Dezember 2015.",
+      "type": "nominal"
+    },
+    {
+      "met": 50,
+      "label": "ANKUNFT AN L1",
+      "note": "22. Januar 2016, 1,5 Millionen km von der Erde entfernt; Antriebsmodul abgeworfen.",
+      "type": "nominal"
+    },
+    {
+      "met": 74,
+      "label": "TESTMASSEN FREI",
+      "note": "Freigegeben am 15. und 16. Februar 2016.",
+      "type": "nominal"
+    },
+    {
+      "met": 89,
+      "label": "WISSENSCHAFT BEGINNT",
+      "note": "1. März 2016; es folgten 16 Monate Betrieb.",
+      "type": "nominal"
+    },
+    {
+      "met": 575,
+      "label": "MISSION ABGESCHLOSSEN",
+      "note": "30. Juni 2017; letztes Kommando am 18. Juli.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "vierte Stufe AVUM der Vega"
+}

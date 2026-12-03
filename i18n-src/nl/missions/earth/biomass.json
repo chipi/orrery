@@ -1,0 +1,42 @@
+{
+  "name": "Biomass",
+  "vehicle": "Vega C (vlucht VV26)",
+  "payload": "Biomass, een P-bandradarsatelliet voor het in kaart brengen van bosbiomassa, met een uitklapbare reflector van 12 m",
+  "delta_v": "~9,8 km/s (polaire lage baan om de aarde; schatting)",
+  "type": "BOSONDERZOEK MET P-BAND-RADAR · ACTIEF",
+  "first": "De eerste P-bandradar in de ruimte, gebouwd om de koolstof te meten die in de bossen van de wereld is opgeslagen",
+  "description": "Biomass, ESA's Earth Explorer voor boskoolstof, verliet Kourou op een Vega C (vlucht VV26) op 29 april 2025 om 09:15 UTC. De satelliet scheidde 57 minuten na de lancering in een zonsynchrone baan op ongeveer 666 km, en ESA ontving zijn eerste signaal om 10:28 UTC. Op 7 mei was zijn gaasreflector van 12 m, gedragen door een giek van 7,5 m die in drie trappen over drie dagen openklapte, volledig uitgeklapt. Biomass draagt de eerste volledig polarimetrische P-bandradar in de ruimte; de lange golflengte dringt door het bladerdak van het bos. ESA publiceerde de eerste beelden op 23 juni 2025, onder meer van het Amazonegebied in Noord-Brazilië en van bossen in Gabon en Indonesië, terwijl de satelliet nog in inbedrijfstelling was. De ontwerplevensduur is vijf jaar.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Vega C VV26 vanaf Kourou, 29 april 2025, 09:15 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0396,
+      "label": "BIOMASS SCHEIDT",
+      "note": "57 min na de lancering, in een zonsynchrone baan op ongeveer 666 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0507,
+      "label": "EERSTE SIGNAAL",
+      "note": "Ontvangen om 10:28 UTC, 73 min na de lancering.",
+      "type": "nominal"
+    },
+    {
+      "met": 8,
+      "label": "REFLECTOR UITGEKLAPT",
+      "note": "7 mei 2025: de reflector van 12 m aan zijn giek van 7,5 m volledig geopend.",
+      "type": "nominal"
+    },
+    {
+      "met": 55,
+      "label": "EERSTE BEELDEN",
+      "note": "Gepubliceerd op 23 juni 2025: het Amazonegebied in Noord-Brazilië; nog in inbedrijfstelling.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "bovenste trap AVUM+ van de Vega C"
+}

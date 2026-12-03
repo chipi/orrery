@@ -129232,6 +129232,526 @@
       "spacecraft_id": "lro",
       "spacecraft_name": "Lunar Reconnaissance Orbiter",
       "instrument": "LROC WAC"
+    },
+    {
+      "id": "661a4336cf7f5bae",
+      "path": "/images/missions/lisa-pathfinder/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:LISA Pathfinder (14257775333).jpg",
+      "author": "DLR German Aerospace Center",
+      "agency": "DLR",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LISA_Pathfinder_(14257775333).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/LISA_Pathfinder_%2814257775333%29.jpg",
+      "license_short": "CC-BY-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "license_rationale": "Creative Commons Attribution 2.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 32945545,
+      "nasa_id": null,
+      "fetched_at": "2026-12-02T23:59:56.023Z"
+    },
+    {
+      "id": "f43d8fe49ab2f4d4",
+      "path": "/images/missions/lisa-pathfinder/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:LISA Pathfinder (14257775333).jpg",
+      "author": "DLR German Aerospace Center",
+      "agency": "DLR",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LISA_Pathfinder_(14257775333).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/LISA_Pathfinder_%2814257775333%29.jpg",
+      "license_short": "CC-BY-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "license_rationale": "Creative Commons Attribution 2.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 32945545,
+      "nasa_id": null,
+      "fetched_at": "2026-12-02T23:59:56.024Z"
+    },
+    {
+      "id": "533a385a2e991470",
+      "path": "/images/missions/lisa-pathfinder/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:LISA Pathfinder exploded view.jpg",
+      "author": "ESA/ATG medialab, CC BY-SA 3.0 IGO",
+      "agency": "ESA/ATG medialab",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LISA_Pathfinder_exploded_view.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/LISA_Pathfinder_exploded_view.jpg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 131426710,
+      "nasa_id": null,
+      "fetched_at": "2026-12-02T23:59:57.265Z"
+    },
+    {
+      "id": "4a148e51d5ce337c",
+      "path": "/images/missions/lisa-pathfinder/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:LISA Pathfinder exploded view.jpg",
+      "author": "ESA/ATG medialab, CC BY-SA 3.0 IGO",
+      "agency": "ESA/ATG medialab",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LISA_Pathfinder_exploded_view.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/LISA_Pathfinder_exploded_view.jpg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 131426710,
+      "nasa_id": null,
+      "fetched_at": "2026-12-02T23:59:57.266Z"
+    },
+    {
+      "id": "f1752035db3a3d7e",
+      "path": "/images/missions/lisa-pathfinder/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:LISA Pathfinder launch (22866367684).jpg",
+      "author": "ESA_events",
+      "agency": "ESA/K. Siewert",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LISA_Pathfinder_launch_(22866367684).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/LISA_Pathfinder_launch_%2822866367684%29.jpg",
+      "license_short": "CC-BY-SA-2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 2.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 97337195,
+      "nasa_id": null,
+      "fetched_at": "2026-12-02T23:59:58.511Z"
+    },
+    {
+      "id": "48b58b753f98a980",
+      "path": "/images/missions/lisa-pathfinder/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:LISA Pathfinder launch (22866367684).jpg",
+      "author": "ESA_events",
+      "agency": "ESA/K. Siewert",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LISA_Pathfinder_launch_(22866367684).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/LISA_Pathfinder_launch_%2822866367684%29.jpg",
+      "license_short": "CC-BY-SA-2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 2.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 97337195,
+      "nasa_id": null,
+      "fetched_at": "2026-12-02T23:59:58.511Z"
+    },
+    {
+      "id": "cc4696f8e18937db",
+      "path": "/images/missions/ixv/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Demonstrateur corps portant IXV apres son vol de fevrier 2015 DSC 0037.jpg",
+      "author": "Pline",
+      "agency": "Pline",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Demonstrateur_corps_portant_IXV_apres_son_vol_de_fevrier_2015_DSC_0037.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Demonstrateur_corps_portant_IXV_apres_son_vol_de_fevrier_2015_DSC_0037.jpg",
+      "license_short": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 41091285,
+      "nasa_id": null,
+      "fetched_at": "2026-12-02T23:59:59.767Z"
+    },
+    {
+      "id": "9fba75641dd93f4f",
+      "path": "/images/missions/ixv/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Demonstrateur corps portant IXV apres son vol de fevrier 2015 DSC 0037.jpg",
+      "author": "Pline",
+      "agency": "Pline",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Demonstrateur_corps_portant_IXV_apres_son_vol_de_fevrier_2015_DSC_0037.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Demonstrateur_corps_portant_IXV_apres_son_vol_de_fevrier_2015_DSC_0037.jpg",
+      "license_short": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 41091285,
+      "nasa_id": null,
+      "fetched_at": "2026-12-02T23:59:59.767Z"
+    },
+    {
+      "id": "8d77ca420a3a749c",
+      "path": "/images/missions/ixv/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Demonstrateur corps portant IXV apres son vol de fevrier 2015 DSC 0036.jpg",
+      "author": "Pline",
+      "agency": "Pline",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Demonstrateur_corps_portant_IXV_apres_son_vol_de_fevrier_2015_DSC_0036.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Demonstrateur_corps_portant_IXV_apres_son_vol_de_fevrier_2015_DSC_0036.jpg",
+      "license_short": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 41091286,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:01.001Z"
+    },
+    {
+      "id": "acf6349444ec5af8",
+      "path": "/images/missions/ixv/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Demonstrateur corps portant IXV apres son vol de fevrier 2015 DSC 0036.jpg",
+      "author": "Pline",
+      "agency": "Pline",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Demonstrateur_corps_portant_IXV_apres_son_vol_de_fevrier_2015_DSC_0036.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Demonstrateur_corps_portant_IXV_apres_son_vol_de_fevrier_2015_DSC_0036.jpg",
+      "license_short": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 41091286,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:01.001Z"
+    },
+    {
+      "id": "6eda5c33c4810f04",
+      "path": "/images/missions/aeolus/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:ADM-Aeolus model.jpg",
+      "author": "SkywalkerPL",
+      "agency": "SkywalkerPL",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ADM-Aeolus_model.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/ADM-Aeolus_model.jpg",
+      "license_short": "CC-BY-3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "license_rationale": "Creative Commons Attribution 3.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 46678559,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:02.271Z"
+    },
+    {
+      "id": "e5a71777020ecd52",
+      "path": "/images/missions/aeolus/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:ADM-Aeolus model.jpg",
+      "author": "SkywalkerPL",
+      "agency": "SkywalkerPL",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ADM-Aeolus_model.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/ADM-Aeolus_model.jpg",
+      "license_short": "CC-BY-3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "license_rationale": "Creative Commons Attribution 3.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 46678559,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:02.272Z"
+    },
+    {
+      "id": "4da824788e9e996f",
+      "path": "/images/missions/aeolus/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Maquette satellite ADM Aeolus salon du Bourget 2015 DSC 0055.jpg",
+      "author": "Pline",
+      "agency": "Pline",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Maquette_satellite_ADM_Aeolus_salon_du_Bourget_2015_DSC_0055.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Maquette_satellite_ADM_Aeolus_salon_du_Bourget_2015_DSC_0055.jpg",
+      "license_short": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 41091279,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:03.510Z"
+    },
+    {
+      "id": "a5ced301d4d7a627",
+      "path": "/images/missions/aeolus/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Maquette satellite ADM Aeolus salon du Bourget 2015 DSC 0055.jpg",
+      "author": "Pline",
+      "agency": "Pline",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Maquette_satellite_ADM_Aeolus_salon_du_Bourget_2015_DSC_0055.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Maquette_satellite_ADM_Aeolus_salon_du_Bourget_2015_DSC_0055.jpg",
+      "license_short": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 41091279,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:03.510Z"
+    },
+    {
+      "id": "2344653c1a1bc04b",
+      "path": "/images/missions/sentinel-1c/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Sentinel-1D satellite being lowered onto Ariane 6 launch adaptor ESA514281.jpg",
+      "author": "European Space Agency",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sentinel-1D_satellite_being_lowered_onto_Ariane_6_launch_adaptor_ESA514281.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Sentinel-1D_satellite_being_lowered_onto_Ariane_6_launch_adaptor_ESA514281.jpg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 177979893,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:04.740Z"
+    },
+    {
+      "id": "ebc788d6edc2d966",
+      "path": "/images/missions/sentinel-1c/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Sentinel-1D satellite being lowered onto Ariane 6 launch adaptor ESA514281.jpg",
+      "author": "European Space Agency",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sentinel-1D_satellite_being_lowered_onto_Ariane_6_launch_adaptor_ESA514281.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Sentinel-1D_satellite_being_lowered_onto_Ariane_6_launch_adaptor_ESA514281.jpg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 177979893,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:04.740Z"
+    },
+    {
+      "id": "adc1ce6cebf34058",
+      "path": "/images/missions/sentinel-1c/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Zone de lancement Vega 1.jpg",
+      "author": "Don-vip",
+      "agency": "Don-vip",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Zone_de_lancement_Vega_1.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Zone_de_lancement_Vega_1.jpg",
+      "license_short": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 123338735,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:06.007Z"
+    },
+    {
+      "id": "259f0d8ea08c730e",
+      "path": "/images/missions/sentinel-1c/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Zone de lancement Vega 1.jpg",
+      "author": "Don-vip",
+      "agency": "Don-vip",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Zone_de_lancement_Vega_1.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Zone_de_lancement_Vega_1.jpg",
+      "license_short": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 123338735,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:06.007Z"
+    },
+    {
+      "id": "92c391111b7cfdfe",
+      "path": "/images/missions/sentinel-1c/03.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Sentinel-1 model (7628591172).jpg",
+      "author": "DLR German Aerospace Center",
+      "agency": "DLR",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sentinel-1_model_(7628591172).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Sentinel-1_model_%287628591172%29.jpg",
+      "license_short": "CC-BY-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "license_rationale": "Creative Commons Attribution 2.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 25662321,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:07.266Z"
+    },
+    {
+      "id": "200130af346b032f",
+      "path": "/images/missions/sentinel-1c/03.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Sentinel-1 model (7628591172).jpg",
+      "author": "DLR German Aerospace Center",
+      "agency": "DLR",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sentinel-1_model_(7628591172).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Sentinel-1_model_%287628591172%29.jpg",
+      "license_short": "CC-BY-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "license_rationale": "Creative Commons Attribution 2.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 25662321,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:07.266Z"
+    },
+    {
+      "id": "982f053032399019",
+      "path": "/images/missions/biomass/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Rolling Biomass to the cleanroom ESA507406.jpg",
+      "author": "European Space Agency",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rolling_Biomass_to_the_cleanroom_ESA507406.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Rolling_Biomass_to_the_cleanroom_ESA507406.jpg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 162325473,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:08.499Z"
+    },
+    {
+      "id": "99e6018b2f89d04b",
+      "path": "/images/missions/biomass/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Rolling Biomass to the cleanroom ESA507406.jpg",
+      "author": "European Space Agency",
+      "agency": "ESA",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rolling_Biomass_to_the_cleanroom_ESA507406.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Rolling_Biomass_to_the_cleanroom_ESA507406.jpg",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 162325473,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:08.500Z"
+    },
+    {
+      "id": "7583359e98499a04",
+      "path": "/images/missions/biomass/02.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:ESA Biomass Satellite seeing wood through trees.png (artist's concept)",
+      "author": "ESA/ATG Medialab",
+      "agency": "ESA/ATG Medialab",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ESA_Biomass_Satellite_seeing_wood_through_trees.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/ESA_Biomass_Satellite_seeing_wood_through_trees.png",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 162558911,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:09.750Z"
+    },
+    {
+      "id": "cbaf6c31a3a285d8",
+      "path": "/images/missions/biomass/02.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:ESA Biomass Satellite seeing wood through trees.png (artist's concept)",
+      "author": "ESA/ATG Medialab",
+      "agency": "ESA/ATG Medialab",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ESA_Biomass_Satellite_seeing_wood_through_trees.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/ESA_Biomass_Satellite_seeing_wood_through_trees.png",
+      "license_short": "CC-BY-SA-3.0-IGO",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 162558911,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:09.751Z"
+    },
+    {
+      "id": "5a3a3d555729dad1",
+      "path": "/images/missions/spectrum-flight-1/01.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:ASC panorama small.jpg",
+      "author": "Hoyd",
+      "agency": "Hoyd",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ASC_panorama_small.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/ASC_panorama_small.jpg",
+      "license_short": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 59822600,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:11.032Z"
+    },
+    {
+      "id": "782da8dc08a09bf8",
+      "path": "/images/missions/spectrum-flight-1/01.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:ASC panorama small.jpg",
+      "author": "Hoyd",
+      "agency": "Hoyd",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ASC_panorama_small.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/ASC_panorama_small.jpg",
+      "license_short": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 59822600,
+      "nasa_id": null,
+      "fetched_at": "2026-12-03T00:00:11.032Z"
     }
   ]
 }

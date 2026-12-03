@@ -29,5 +29,10 @@
       "u": "https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Vega",
       "t": "core"
     }
+  ],
+  "linked_missions": [
+    "aeolus",
+    "ixv",
+    "lisa-pathfinder"
   ]
 }

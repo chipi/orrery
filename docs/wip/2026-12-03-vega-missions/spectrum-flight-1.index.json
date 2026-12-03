@@ -1,0 +1,11 @@
+{
+  "id": "spectrum-flight-1",
+  "agency": "Isar Aerospace",
+  "dest": "EARTH",
+  "status": "FLOWN",
+  "year": 2025,
+  "sector": "private",
+  "color": "#00A6A6",
+  "crewed": false,
+  "outcome": "failure"
+}

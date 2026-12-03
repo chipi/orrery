@@ -398,7 +398,7 @@ export const AGENCIES: AgencyInfo[] = [
     short: 'Isar Aerospace',
     full: 'Isar Aerospace',
     logo: null,
-    color: null,
+    color: '#119955', // searched against the UXD-048 checks (2026-12-03): no published brand colour fits them
     aliases: ['isar aerospace', 'isar'],
   },
   { short: 'JPL', full: 'Jet Propulsion Laboratory', logo: null, color: null, aliases: ['jpl'] },

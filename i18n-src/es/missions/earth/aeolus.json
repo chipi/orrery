@@ -1,0 +1,42 @@
+{
+  "name": "Aeolus",
+  "vehicle": "Vega (VV12)",
+  "payload": "Satélite lidar Doppler de perfiles de viento Aeolus (ALADIN), 1360 kg incluidos 266 kg de combustible",
+  "delta_v": "No publicado; lanzado a una órbita heliosíncrona de unos 320 km",
+  "type": "LIDAR DE VIENTO · COMPLETADO",
+  "first": "El primer satélite de la ESA que midió el perfil del viento terrestre a escala global, y la primera reentrada asistida de su tipo, en palabras de la ESA",
+  "description": "Aeolus, el satélite lidar de perfiles de viento de la ESA, partió de Kourou en un Vega el 22 de agosto de 2018 a las 21:20 UTC y fue liberado 55 minutos después en una órbita heliosíncrona de unos 320 km de altura, rumbo al norte desde la base de lanzamiento. Llevaba un solo instrumento, un lidar Doppler que medía el viento desde el espacio a escala global. Se había previsto que durara 3 años y funcionó casi 5. Desde el 19 de junio de 2023 la ESA dejó de mantenerlo a 320 km y lo dejó caer, y el 24 de julio, a 280 km, la ESA inició una serie de encendidos con el combustible que quedaba. El último, el 28 de julio, lo llevó de 150 km a 120 km. La ESA lo considera la primera reentrada asistida de su tipo, para un satélite no diseñado para ella: entró sobre la Antártida y la ESA afirma que el riesgo por fragmentos supervivientes se redujo 150 veces respecto a una reentrada natural.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DESPEGUE",
+      "note": "Vega VV12 desde Kourou, 22 de agosto de 2018, 21:20 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0382,
+      "label": "AEOLUS SE SEPARA",
+      "note": "54 min 57 s después del despegue, a unos 320 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 1762,
+      "label": "LA ÓRBITA DECAE",
+      "note": "Desde el 19 de junio de 2023 la ESA lo dejó caer desde 320 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 1797,
+      "label": "COMIENZAN LOS ENCENDIDOS DE REENTRADA",
+      "note": "24 de julio de 2023, a 280 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 1801,
+      "label": "REENTRADA ASISTIDA",
+      "note": "28 de julio de 2023; último encendido de 150 km a 120 km; entró sobre la Antártida.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "cuarta etapa AVUM del Vega"
+}

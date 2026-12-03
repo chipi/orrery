@@ -107,6 +107,7 @@ const RING_ALIAS: Record<string, { agency?: string; nation?: string }> = {
   'Firefly Aerospace': { nation: 'USA' },
   Astrobotic: { nation: 'USA' },
   ispace: { nation: 'Japan' },
+  'Isar Aerospace': { nation: 'Europe' },
 };
 export function agencyRingColor(agency: string): string {
   const lead = agency.split('/')[0].trim();

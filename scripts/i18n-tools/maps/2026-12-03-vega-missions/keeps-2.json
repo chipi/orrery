@@ -1,0 +1,37 @@
+[
+  {
+    "term": "stage",
+    "loc": "ja",
+    "rel": "missions/earth/biomass.json",
+    "at": "description",
+    "why": "the boom opened in three deployment steps, not rocket stages"
+  },
+  {
+    "term": "stage",
+    "loc": "zh-CN",
+    "rel": "missions/earth/biomass.json",
+    "at": "description",
+    "why": "the boom opened in three deployment steps, not rocket stages"
+  },
+  {
+    "term": "stage",
+    "loc": "ko",
+    "rel": "missions/earth/biomass.json",
+    "at": "description",
+    "why": "the boom opened in three deployment steps, not rocket stages"
+  },
+  {
+    "term": "stage",
+    "loc": "hi",
+    "rel": "missions/earth/biomass.json",
+    "at": "description",
+    "why": "the boom opened in three deployment steps, not rocket stages"
+  },
+  {
+    "term": "stage",
+    "loc": "sr-Cyrl",
+    "rel": "missions/earth/biomass.json",
+    "at": "description",
+    "why": "the boom opened in three deployment steps, not rocket stages"
+  }
+]

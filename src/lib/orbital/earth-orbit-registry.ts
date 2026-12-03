@@ -661,6 +661,46 @@ const COASTS: Record<string, EarthOrbitCoast> = {
     revolutions: 4139,
     coastDurationS: 24267000, // 280.87 days
   },
+  // The three Vega satellites (2026-12-03) are drawn like SPHEREx, from the altitude each record
+  // cites. Their inclinations and revolution counts are derived (Sun-synchronous condition, J2, at
+  // that altitude), not published; Aeolus keeps Wikipedia's 97.0 deg, which its record cites.
+  aeolus: {
+    // Vega VV12, 2018-08-22 21:20 UTC, about 320 km (ESA). The coast runs to the assisted reentry
+    // on 2023-07-28 at about 18:40 UTC (ESA reentry map); the revolutions use the 320 km period
+    // (90.9 min) for the whole flight, though the last weeks were flown lower.
+    missionId: 'aeolus',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 320,
+    perigeeKm: 320,
+    inclinationDeg: 97.0,
+    revolutions: 28520,
+    coastDurationS: 155596900, // 1800.89 days
+  },
+  'sentinel-1c': {
+    // Vega C VV25, 2024-12-05 21:20 UTC, 693 km (ESA). The coast runs to the first images, 57 h
+    // after liftoff (Copernicus); 98.16 deg is the Sun-synchronous inclination at 693 km.
+    missionId: 'sentinel-1c',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 693,
+    perigeeKm: 693,
+    inclinationDeg: 98.16,
+    revolutions: 35,
+    coastDurationS: 205200, // 57 h
+  },
+  biomass: {
+    // Vega C VV26, 2025-04-29 09:15 UTC, about 666 km, 98 deg (CNES). The coast runs to the first
+    // images on 2025-06-23 (ESA); 98.05 deg is the Sun-synchronous inclination at 666 km.
+    missionId: 'biomass',
+    capsuleId: 'satellite',
+    satellite: true,
+    apogeeKm: 666,
+    perigeeKm: 666,
+    inclinationDeg: 98.05,
+    revolutions: 802,
+    coastDurationS: 4718700, // 54.61 days
+  },
   hitomi: {
     // H-IIA F30 from Tanegashima on 2016-02-17 at 17:45 JST (08:45 UTC), released about 14 min 15 s
     // after liftoff (JAXA release). Circular, about 575 km, 31.0 deg, about 96 min (JAXA, Hitomi

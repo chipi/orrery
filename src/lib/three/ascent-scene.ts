@@ -734,6 +734,11 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     ? strapOnGroup.children.filter((c) => !c.userData.noFlame)
     : [];
   const strapOnBase = strapOnBodies.map((b) => b.position.clone());
+  // Falling apart, each strap-on tips its nose outward about the horizontal axis square to its
+  // bearing from the core.
+  const strapOnBaseQ = strapOnBodies.map((b) => b.quaternion.clone());
+  const strapOnTipAxis = strapOnBase.map((b) => new THREE.Vector3(b.z, 0, -b.x).normalize());
+  const _tipQ = new THREE.Quaternion();
   // Air-lit strap-ons, spread evenly round the ring (Delta II: every third GEM).
   const airLitN = Math.min(
     Math.max(0, opts.boosterAirLitCount ?? 0),
@@ -870,7 +875,8 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const boosterBurst = new SeparationBurst({ scale: vehLen * 0.07 });
   // At the interstage, where the stages part: at the stack's base the close separation shot,
   // whose camera sits low on the stack, saw it at twice the size.
-  boosterBurst.position.y = upperStageBaseY;
+  if (model.stageSepAt) boosterBurst.position.set(...model.stageSepAt);
+  else boosterBurst.position.y = upperStageBaseY;
   vehicle.add(boosterBurst);
   const fairingBurst = new SeparationBurst({ scale: vehLen * 0.06, particleColor: 0xeaf1ff });
   fairingBurst.position.y = fairingBaseY;
@@ -1303,6 +1309,13 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     booster.visible = bp < 1;
     booster.position.y = -bp * vehLen * bLen;
     booster.rotation.set(...stageDropRotation(bp, fromVertical, recovered.booster));
+    // A core with the orbiter on its side (Energia) falls back away from the orbiter's belly and
+    // tumbles nose-away, not through it.
+    const side = model.stageSepAt ? Math.sign(model.stageSepAt[2]) : 0;
+    if (side) {
+      booster.position.z = -side * bp * vehLen * bLen * 0.5;
+      booster.rotation.x = -side * Math.abs(booster.rotation.x);
+    }
     // Only a gentle shrink (item 4) — the drift-away already recedes it via
     // perspective; keep it big enough to read as a distinct spent stage.
     booster.scale.setScalar(1 - 0.18 * bp);
@@ -1328,7 +1341,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
 
     // Strap-on solids: at burnout they fall back + tumble away from the still-
     // climbing core (earlier than the core drop above).
-    if (strapOnGroup && airLitN > 0) {
+    if (strapOnGroup && (airLitN > 0 || model.strapOnsFallApart)) {
       // Two groups leave at their own burnouts: each booster falls back and tumbles
       // outward on its own.
       strapOnBodies.forEach((body, i) => {
@@ -1336,7 +1349,15 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
         const b = strapOnBase[i];
         body.visible = sp < 1;
         body.position.set(b.x * (1 + sp * 0.8), b.y - sp * vehLen * 2.6, b.z * (1 + sp * 0.8));
-        body.rotation.z = recovered.strapOns ? sp * fromVertical : -Math.sign(b.x || 1) * sp * 1.2;
+        if (model.strapOnsFallApart) {
+          body.quaternion
+            .copy(strapOnBaseQ[i])
+            .premultiply(_tipQ.setFromAxisAngle(strapOnTipAxis[i], sp * 1.2));
+        } else {
+          body.rotation.z = recovered.strapOns
+            ? sp * fromVertical
+            : -Math.sign(b.x || 1) * sp * 1.2;
+        }
       });
     } else if (strapOnGroup) {
       const sp = sepProgress(s.t, strapOnSepT, BOOSTER_SEP_S);

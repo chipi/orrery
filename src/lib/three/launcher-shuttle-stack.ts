@@ -301,5 +301,10 @@ export function buildShuttleStack(
     payloadMountY: bayY,
     payloadBay: { center: [0, bayY, (ORBITER_Z + 1.5) * s], deployDir: [0, 0.3, 1] },
     strapOns: strapOnGroup,
+    // The separation motors push each booster's nose away from the tank.
+    strapOnsFallApart: true,
+    // The tank parts from the orbiter's belly, between the tank wall and the belly (4.2 and 5.45 m
+    // off the tank's axis), at mid-orbiter.
+    stageSepAt: [0, (ORBITER_Y + 18) * s, 4.8 * s],
   };
 }

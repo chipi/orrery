@@ -122,3 +122,25 @@ describe('Skylab 1 (SA-513)', () => {
     expect(m.shed![0].debris!.children.length).toBeGreaterThan(0);
   });
 });
+
+describe('side-mounted orbiters part from their core sideways', () => {
+  for (const [id, vehLen] of [
+    ['energia', 58.765],
+    ['space-shuttle-stack', 56.4],
+  ] as const) {
+    it(`${id}: the strap-ons fall apart and the core parts between itself and the orbiter`, async () => {
+      await preloadLauncherModel(id);
+      const m = buildLauncherModel(id, vehLen, 2);
+      expect(m.strapOnsFallApart).toBe(true);
+      const [x, y, z] = m.stageSepAt!;
+      expect(x).toBe(0);
+      m.root.updateWorldMatrix(true, true);
+      const orb = new THREE.Box3().setFromObject(m.upperStage);
+      // On the orbiter's side of the core, below its belly, within its length.
+      expect(z).toBeGreaterThan(0);
+      expect(z).toBeLessThan(orb.max.z);
+      expect(y).toBeGreaterThan(orb.min.y);
+      expect(y).toBeLessThan(orb.max.y);
+    });
+  }
+});

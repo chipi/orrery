@@ -58,6 +58,12 @@ export interface LauncherModel {
    *  Atlas V's variable AJ-60A count. Undefined when the vehicle has none or
    *  models them as part of the core `booster` group (Soyuz / Ariane / H-IIA). */
   strapOns?: THREE.Group;
+  /** Each strap-on falls away on its own, tumbling outward from the core (Energia's Block A pairs,
+   *  which parted on each flank), not the whole set as one body. */
+  strapOnsFallApart?: boolean;
+  /** Where the core and the upper stage part (vehicle frame), when that is not on the axis at the
+   *  upper stage's base: the struts between Energia's core and the orbiter on its side. */
+  stageSepAt?: [number, number, number];
   /** Intermediate serial stage that jettisons at the SECOND core staging — the
    *  stage BETWEEN `booster` (first stage) and `upperStage` (final stage), e.g.
    *  Saturn V's S-II sitting between the S-IC and the S-IVB. Undefined for
@@ -4771,6 +4777,8 @@ function buildEnergia(vehLen: number): LauncherModel {
     fairingBaseY: vehLen * 0.9,
     payloadMountY: m(26),
     strapOns: strapOnGroup,
+    strapOnsFallApart: true,
+    stageSepAt: [0, m(24), m(3.875 + 0.35)],
   };
 }
 

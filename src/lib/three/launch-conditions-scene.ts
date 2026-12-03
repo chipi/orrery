@@ -853,7 +853,9 @@ export function attachLaunchConditions(
       });
 
       // mid-stack and well out to the sides: a low light makes a hot spot on the ground photo
-      const k = pal.flameLight * lit * 20 * (1 - Math.min(1, s.altKm / 90));
+      // gone by 3 km up: the drawn vehicle is ~10x its size, so its light reached the ground from
+      // 20 km and a night coast read as day at T+47 s (Apollo 17, storyboard 4)
+      const k = pal.flameLight * lit * 20 * (1 - smoothstep01(s.altKm / 3));
       flameA.intensity = k;
       flameB.intensity = k;
       flameA.position.set(s.downrangeKm, s.altKm + vehLen * 0.7, vehLen * 1.15);

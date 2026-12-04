@@ -22608,40 +22608,40 @@
     "current_distance_label": "3809e27a79",
     "name": "531834f212",
     "waypoints.0.label": "37a4e53ecc",
-    "waypoints.10.label": "988310317b",
-    "waypoints.12.label": "f4f40f51b4",
-    "waypoints.2.label": "a074430f35",
-    "waypoints.3.label": "5dfaa030b6",
-    "waypoints.4.label": "723800a30b",
-    "waypoints.5.label": "17124547ed",
-    "waypoints.6.label": "6db3cfa83c",
-    "waypoints.7.label": "638754ccb7",
-    "waypoints.8.label": "35514e2540",
-    "waypoints.9.label": "ede937902e"
+    "waypoints.108.label": "723800a30b",
+    "waypoints.114.label": "17124547ed",
+    "waypoints.142.label": "6db3cfa83c",
+    "waypoints.179.label": "638754ccb7",
+    "waypoints.224.label": "35514e2540",
+    "waypoints.233.label": "ede937902e",
+    "waypoints.238.label": "988310317b",
+    "waypoints.308.label": "f4f40f51b4",
+    "waypoints.56.label": "a074430f35",
+    "waypoints.76.label": "5dfaa030b6"
   },
   "trajectories/cassini-tour.json": {
     "name": "3a71cda87f"
   },
   "trajectories/cassini.json": {
-    "current_distance_label": "e6339e8cb1",
+    "current_distance_label": "8ad0eb919b",
     "name": "5d8f2aaf60",
     "waypoints.0.label": "4ad48a0259",
-    "waypoints.11.label": "11e0090757",
-    "waypoints.12.label": "8474a7a6c0",
-    "waypoints.2.label": "5dfaa030b6",
-    "waypoints.4.label": "723800a30b",
-    "waypoints.5.label": "a074430f35",
-    "waypoints.7.label": "88d1577dcc"
+    "waypoints.107.label": "11e0090757",
+    "waypoints.28.label": "723800a30b",
+    "waypoints.307.label": "8474a7a6c0",
+    "waypoints.31.label": "a074430f35",
+    "waypoints.53.label": "88d1577dcc",
+    "waypoints.9.label": "5dfaa030b6"
   },
   "trajectories/dawn.json": {
-    "current_distance_label": "61ad270a1b",
+    "current_distance_label": "661031a8c5",
     "name": "d5888e51e8",
     "waypoints.0.label": "4ad48a0259",
-    "waypoints.10.label": "a80789164f",
-    "waypoints.11.label": "b372ae77fe",
-    "waypoints.3.label": "0886f01665",
-    "waypoints.6.label": "0ffa1475b5",
-    "waypoints.7.label": "ef590add2b"
+    "waypoints.121.label": "a80789164f",
+    "waypoints.23.label": "0886f01665",
+    "waypoints.305.label": "b372ae77fe",
+    "waypoints.62.label": "0ffa1475b5",
+    "waypoints.81.label": "ef590add2b"
   },
   "trajectories/galileo-tour.json": {
     "name": "258c6fbce0"
@@ -22650,152 +22650,152 @@
     "current_distance_label": "7f6c5c8907",
     "name": "c04b5f6949",
     "waypoints.0.label": "d2ffe67295",
-    "waypoints.10.label": "b0ca225f34",
-    "waypoints.13.label": "c6d203b6bc",
-    "waypoints.14.label": "422bfe8523",
-    "waypoints.2.label": "7106897246",
-    "waypoints.4.label": "2eb2298b21",
-    "waypoints.6.label": "551f62d3fe",
-    "waypoints.8.label": "377441032c"
+    "waypoints.139.label": "c6d203b6bc",
+    "waypoints.27.label": "2eb2298b21",
+    "waypoints.307.label": "422bfe8523",
+    "waypoints.47.label": "551f62d3fe",
+    "waypoints.72.label": "377441032c",
+    "waypoints.8.label": "7106897246",
+    "waypoints.89.label": "b0ca225f34"
   },
   "trajectories/giotto.json": {
     "current_distance_label": "70fe8a2dec",
     "name": "dc2b9e702d",
     "waypoints.0.label": "2d2a8c98ab",
-    "waypoints.2.label": "f3be671247",
-    "waypoints.4.label": "2eb2298b21",
-    "waypoints.6.label": "8d29acb93b"
+    "waypoints.106.label": "8d29acb93b",
+    "waypoints.26.label": "f3be671247",
+    "waypoints.66.label": "2eb2298b21"
   },
   "trajectories/hayabusa2.json": {
     "current_distance_label": "02a093ce99",
     "name": "d031bcfa20",
     "waypoints.0.label": "85c18b7522",
-    "waypoints.2.label": "041cb537e4",
-    "waypoints.4.label": "438d4f4ff1",
-    "waypoints.5.label": "5c72d16544",
-    "waypoints.6.label": "f004e2c3e0"
+    "waypoints.112.label": "5c72d16544",
+    "waypoints.155.label": "f004e2c3e0",
+    "waypoints.26.label": "041cb537e4",
+    "waypoints.92.label": "438d4f4ff1"
   },
   "trajectories/juice.json": {
     "current_distance_label": "7f9811ad31",
     "name": "64b5279f5c",
     "waypoints.0.label": "37a4e53ecc",
-    "waypoints.10.label": "c6d203b6bc",
-    "waypoints.2.label": "663ac37fb1",
-    "waypoints.4.label": "89775dfdc4",
-    "waypoints.6.label": "377441032c",
-    "waypoints.8.label": "113fbe5b8f"
+    "waypoints.129.label": "377441032c",
+    "waypoints.214.label": "113fbe5b8f",
+    "waypoints.305.label": "c6d203b6bc",
+    "waypoints.50.label": "663ac37fb1",
+    "waypoints.89.label": "89775dfdc4"
   },
   "trajectories/juno-tour.json": {
     "name": "d93c3939cb"
   },
   "trajectories/juno.json": {
-    "current_distance_label": "4d7e3a17ab",
+    "current_distance_label": "74e9ac5696",
     "name": "2e97b8b4ba",
     "waypoints.0.label": "4ad48a0259",
-    "waypoints.10.label": "c264d10b12",
-    "waypoints.3.label": "6a210385ee",
-    "waypoints.5.label": "651ec41512",
-    "waypoints.9.label": "c6d203b6bc"
+    "waypoints.100.label": "c6d203b6bc",
+    "waypoints.22.label": "6a210385ee",
+    "waypoints.304.label": "c264d10b12",
+    "waypoints.45.label": "651ec41512"
   },
   "trajectories/new-horizons.json": {
     "current_distance_label": "3e6456e49d",
     "interstellar_since_label": "8c9fc1db4b",
     "name": "19eed6e6d9",
     "waypoints.0.label": "4ad48a0259",
-    "waypoints.1.label": "2655fcd2df",
-    "waypoints.10.label": "b7755328b6",
-    "waypoints.12.label": "24345a1437",
-    "waypoints.4.label": "3a935b9907",
-    "waypoints.8.label": "bce8c9aca4"
+    "waypoints.140.label": "bce8c9aca4",
+    "waypoints.18.label": "3a935b9907",
+    "waypoints.191.label": "b7755328b6",
+    "waypoints.305.label": "24345a1437",
+    "waypoints.7.label": "2655fcd2df"
   },
   "trajectories/pioneer-10.json": {
-    "current_distance_label": "93e242008a",
+    "current_distance_label": "f72d29b88c",
     "interstellar_since_label": "8a911c1aeb",
     "name": "6421d4c7d5",
     "waypoints.0.label": "4ad48a0259",
-    "waypoints.13.label": "493771fa09",
-    "waypoints.16.label": "24345a1437",
-    "waypoints.5.label": "88d1577dcc",
-    "waypoints.9.label": "f1cc2f95f8"
+    "waypoints.11.label": "88d1577dcc",
+    "waypoints.173.label": "493771fa09",
+    "waypoints.304.label": "24345a1437",
+    "waypoints.64.label": "f1cc2f95f8"
   },
   "trajectories/pioneer-11.json": {
-    "current_distance_label": "52ac11e6e5",
+    "current_distance_label": "6e55576e76",
     "interstellar_since_label": "59af4f9bc3",
     "name": "cf9a6f8ff6",
     "waypoints.0.label": "4ad48a0259",
-    "waypoints.13.label": "7cd631e898",
-    "waypoints.16.label": "24345a1437",
-    "waypoints.4.label": "3a935b9907",
-    "waypoints.9.label": "21cd99870b"
+    "waypoints.11.label": "3a935b9907",
+    "waypoints.130.label": "7cd631e898",
+    "waypoints.304.label": "24345a1437",
+    "waypoints.38.label": "21cd99870b"
   },
   "trajectories/rosetta.json": {
-    "current_distance_label": "7f5def425e",
+    "current_distance_label": "b2feabecf9",
     "name": "db73904ee1",
     "waypoints.0.label": "37a4e53ecc",
-    "waypoints.1.label": "2eb2298b21",
-    "waypoints.10.label": "0411ec1894",
-    "waypoints.11.label": "8b6ecb965b",
-    "waypoints.12.label": "71a0758c3b",
-    "waypoints.13.label": "6d33fbabb7",
-    "waypoints.3.label": "1778011d76",
-    "waypoints.4.label": "377441032c",
-    "waypoints.5.label": "7c69d1b319",
-    "waypoints.6.label": "113fbe5b8f",
-    "waypoints.7.label": "30330d6688"
+    "waypoints.112.label": "7c69d1b319",
+    "waypoints.141.label": "113fbe5b8f",
+    "waypoints.158.label": "30330d6688",
+    "waypoints.25.label": "2eb2298b21",
+    "waypoints.256.label": "0411ec1894",
+    "waypoints.264.label": "8b6ecb965b",
+    "waypoints.282.label": "71a0758c3b",
+    "waypoints.309.label": "6d33fbabb7",
+    "waypoints.74.label": "1778011d76",
+    "waypoints.92.label": "377441032c"
   },
   "trajectories/ulysses.json": {
-    "current_distance_label": "6d13c4d7c5",
+    "current_distance_label": "8805268c98",
     "name": "5ec5d79e96",
     "waypoints.0.label": "d9e639d4b6",
-    "waypoints.2.label": "c01ba55c2c",
-    "waypoints.4.label": "f2031265ed",
-    "waypoints.5.label": "c8c24033f4",
-    "waypoints.7.label": "9d10c86ba1",
-    "waypoints.8.label": "41bc0a3d14",
-    "waypoints.9.label": "bb8fd6774d"
+    "waypoints.182.label": "9d10c86ba1",
+    "waypoints.23.label": "c01ba55c2c",
+    "waypoints.268.label": "41bc0a3d14",
+    "waypoints.306.label": "bb8fd6774d",
+    "waypoints.62.label": "f2031265ed",
+    "waypoints.81.label": "c8c24033f4"
   },
   "trajectories/vega-1.json": {
     "current_distance_label": "7cf25c4931",
     "name": "677fb944a2",
     "waypoints.0.label": "74d39af2e9",
-    "waypoints.2.label": "346414070d",
-    "waypoints.4.label": "f3be671247"
+    "waypoints.18.label": "346414070d",
+    "waypoints.45.label": "f3be671247"
   },
   "trajectories/vega-2.json": {
     "current_distance_label": "692b4bbedd",
     "name": "aa0134b0c9",
     "waypoints.0.label": "74d39af2e9",
-    "waypoints.2.label": "346414070d",
-    "waypoints.4.label": "f3be671247"
+    "waypoints.18.label": "346414070d",
+    "waypoints.45.label": "f3be671247"
   },
   "trajectories/venera-13.json": {
-    "current_distance_label": "5a6895e682",
+    "current_distance_label": "4e75c6de80",
     "name": "4ce67d701c",
     "waypoints.0.label": "74d39af2e9",
-    "waypoints.3.label": "8e0a0f8696"
+    "waypoints.12.label": "8e0a0f8696"
   },
   "trajectories/voyager-1.json": {
-    "current_distance_label": "1a604e863e",
+    "current_distance_label": "53941f2dd5",
     "interstellar_since_label": "f1d34b41b8",
     "name": "ca06cdd1b2",
     "waypoints.0.label": "4ad48a0259",
-    "waypoints.10.label": "69ac6582d2",
-    "waypoints.15.label": "c4884b2ded",
-    "waypoints.18.label": "24345a1437",
-    "waypoints.3.label": "88d1577dcc",
-    "waypoints.6.label": "dcd078c4ad"
+    "waypoints.11.label": "88d1577dcc",
+    "waypoints.218.label": "c4884b2ded",
+    "waypoints.22.label": "dcd078c4ad",
+    "waypoints.305.label": "24345a1437",
+    "waypoints.79.label": "69ac6582d2"
   },
   "trajectories/voyager-2.json": {
-    "current_distance_label": "294c54674f",
+    "current_distance_label": "d728d7959e",
     "interstellar_since_label": "2c50fbc52c",
     "name": "f19068e566",
     "waypoints.0.label": "4ad48a0259",
-    "waypoints.10.label": "e4458dd128",
-    "waypoints.14.label": "125186d5ff",
-    "waypoints.22.label": "c4884b2ded",
-    "waypoints.24.label": "24345a1437",
-    "waypoints.3.label": "88d1577dcc",
-    "waypoints.6.label": "7c14ab20f3"
+    "waypoints.13.label": "88d1577dcc",
+    "waypoints.256.label": "c4884b2ded",
+    "waypoints.27.label": "7c14ab20f3",
+    "waypoints.306.label": "24345a1437",
+    "waypoints.55.label": "e4458dd128",
+    "waypoints.78.label": "125186d5ff"
   },
   "universe/black-holes/cygnus-x-1.json": {
     "bio": "494b13512e",

@@ -66,6 +66,9 @@ export interface IconicTrajectoryData {
   category: 'interstellar-bound' | 'departed' | 'planet-focal';
   color: string;
   current_position_au: [number, number, number];
+  /** When the path runs past today (a planned arrival, JUICE): the date of `current_position_au`.
+   *  The path after it is drawn dashed; absent, the craft is at the last waypoint. */
+  current_date?: string;
   current_distance_au: number;
   current_distance_label: string;
   interstellar_since?: string;
@@ -186,9 +189,12 @@ const NAME_GAP_PX = 6;
 // each craft's Today dot and its name, and no milestone marks. Hovering a legend row or a Today dot
 // (or selecting a mission) brings that mission's line, ticks and boxes up and fades the others
 // further, their names hidden, so the one in focus can be read.
-const LINE_OPACITY_DIM = 0.1;
-const LINE_OPACITY_FADED = 0.05;
+const LINE_OPACITY_DIM = 0.05;
+const LINE_OPACITY_FADED = 0.03;
 const LINE_OPACITY_BRIGHT = 0.95;
+// Out of focus a path is also thinner: with every path in the planets' plane the inner system is a
+// band of overlapping loops, so the quiet ones recede by width as well as by opacity.
+const LINE_WIDTH_QUIET = 0.6;
 // The ticks are gone until their mission is in focus. Hover still hits them (a sprite raycasts
 // whatever its opacity), as it did when they were faint.
 const MARKER_OPACITY_DIM = 0;
@@ -513,12 +519,23 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
     projected.push(v);
     positions.push(v.x, v.y, v.z);
   }
+  // Where the craft is now: `current_position_au` (the last waypoint for a path that ends today or
+  // in the past). A planned path past today is drawn dashed from there on.
+  const [cx, cy, cz] = data.current_position_au;
+  const nowPos = projectWaypoint({ date: data.current_date ?? '', x: cx, y: cy, z: cz }, auToPx);
+  const futureFrom = data.current_date
+    ? data.waypoints.findIndex((w) => w.date > data.current_date!)
+    : -1;
+  const pastPositions =
+    futureFrom > 0
+      ? [...positions.slice(0, futureFrom * 3), nowPos.x, nowPos.y, nowPos.z]
+      : positions;
   const lineGeo = new LineGeometry();
-  lineGeo.setPositions(positions);
+  lineGeo.setPositions(pastPositions);
 
   const lineMaterial = new LineMaterial({
     color: new THREE.Color(data.color).getHex(),
-    linewidth: lineWidth,
+    linewidth: lineWidth * LINE_WIDTH_QUIET,
     transparent: true,
     opacity: LINE_OPACITY_DIM,
     dashed: false,
@@ -528,6 +545,26 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
   line.computeLineDistances();
   line.userData = { kind: 'iconic-trajectory', id: data.id };
   group.add(line);
+  let futureGeo: LineGeometry | null = null;
+  let futureMaterial: LineMaterial | null = null;
+  if (futureFrom > 0) {
+    futureGeo = new LineGeometry();
+    futureGeo.setPositions([nowPos.x, nowPos.y, nowPos.z, ...positions.slice(futureFrom * 3)]);
+    futureMaterial = new LineMaterial({
+      color: new THREE.Color(data.color).getHex(),
+      linewidth: lineWidth,
+      transparent: true,
+      opacity: LINE_OPACITY_DIM,
+      dashed: true,
+      dashSize: 6,
+      gapSize: 5,
+    });
+    futureMaterial.resolution.set(width, height);
+    const future = new Line2(futureGeo, futureMaterial);
+    future.computeLineDistances();
+    future.userData = { kind: 'iconic-trajectory-planned', id: data.id };
+    group.add(future);
+  }
 
   // ── Encounter markers ────────────────────────────────────────────
   // Each labeled waypoint gets a tick (a small dot, hollow for the launch, CSS px at every zoom)
@@ -601,7 +638,7 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
   //    the square Launch marker + the chevron encounter markers. The
   //    halo ring also reads as a click affordance on hover. ─
   const todayWp = data.waypoints[data.waypoints.length - 1];
-  const todayPos = projected[projected.length - 1];
+  const todayPos = futureFrom > 0 ? nowPos : projected[projected.length - 1];
   // The pick sphere is unit-sized and scaled each frame to CLICK_TARGET_RADIUS_PX; it draws nothing
   // (the Today dot is the sprite above it) but keeps the click and hover contract.
   const clickTargetGeo = new THREE.SphereGeometry(1, 12, 12);
@@ -618,7 +655,7 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
     kind: 'iconic-trajectory-today',
     id: data.id,
     missionId: data.mission_id,
-    date: todayWp.date,
+    date: data.current_date ?? todayWp.date,
     label: data.current_distance_label,
   };
   group.add(clickTarget);
@@ -749,6 +786,7 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
     headingStar: data.heading?.star ?? null,
     onResize: (w: number, h: number) => {
       lineMaterial.resolution.set(w, h);
+      futureMaterial?.resolution.set(w, h);
     },
     setVisible: (v: boolean) => {
       group.visible = v;
@@ -762,6 +800,11 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
         : fadedNow
           ? LINE_OPACITY_FADED
           : LINE_OPACITY_DIM;
+      lineMaterial.linewidth = highlighted ? lineWidth : lineWidth * LINE_WIDTH_QUIET;
+      if (futureMaterial) {
+        futureMaterial.opacity = lineMaterial.opacity * 0.8;
+        futureMaterial.linewidth = lineMaterial.linewidth;
+      }
       for (const m of markerMaterials)
         m.opacity = highlighted ? MARKER_OPACITY_BRIGHT : MARKER_OPACITY_DIM;
       todaySprite.material.opacity = highlighted
@@ -867,6 +910,8 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
     dispose: () => {
       lineGeo.dispose();
       lineMaterial.dispose();
+      futureGeo?.dispose();
+      futureMaterial?.dispose();
       for (const t of markerTextures) t.dispose();
       for (const m of markerMaterials) m.dispose();
       clickTargetGeo.dispose();

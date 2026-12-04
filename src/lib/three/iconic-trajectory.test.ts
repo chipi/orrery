@@ -119,6 +119,33 @@ function shown(h: IconicTrajectoryHandle, cam: THREE.PerspectiveCamera) {
 
 // The overview (every path on, none in focus) is faint lines, each craft's Today dot and name, and
 // no milestone marks; a mission in focus shows its ticks, and the others fade and drop their names.
+// The dot is where the craft is now. A path that runs past today (JUICE's planned arrival) keeps its
+// plan, drawn dashed from the dot on; without `current_date` the craft is at the last waypoint.
+describe('iconic today point', () => {
+  it('a path with a plan past today puts the dot at current_position_au and dashes the rest', () => {
+    const h = buildIconicTrajectory({
+      data: { ...data, current_date: '1985-01-01', current_position_au: [12, 0, 0] },
+      auToPx: (au) => au * 10,
+      width: 800,
+      height: 600,
+    });
+    expect(h.clickTarget.position.toArray()).toEqual([120, 0, 0]);
+    expect(h.clickTarget.userData.date).toBe('1985-01-01');
+    const planned = h.group.children.filter((o) => o.userData.kind === 'iconic-trajectory-planned');
+    expect(planned).toHaveLength(1);
+    h.dispose();
+  });
+
+  it('a path that ends today has no dashed leg and the dot on its last waypoint', () => {
+    const h = build();
+    expect(h.clickTarget.position.toArray()).toEqual([1000, 300, 200]);
+    expect(h.group.children.some((o) => o.userData.kind === 'iconic-trajectory-planned')).toBe(
+      false,
+    );
+    h.dispose();
+  });
+});
+
 describe('iconic overview and focus', () => {
   const ticks = (h: IconicTrajectoryHandle) =>
     h.pickTargets.filter(

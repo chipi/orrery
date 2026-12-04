@@ -3,11 +3,11 @@
   "entries": [
     {
       "id": "jpl-horizons-sun",
-      "name": "NASA JPL · Horizons (spacecraft paths and the Sun's position)",
-      "catalog": "JPL Horizons on-line ephemeris system — spacecraft positions (heliocentric ecliptic J2000) and the Sun's apparent right ascension and declination, daily for 2026 (DE441)",
+      "name": "NASA JPL · Horizons (spacecraft paths, small bodies and the Sun's position)",
+      "catalog": "JPL Horizons on-line ephemeris system — spacecraft positions and small-body osculating elements (heliocentric ecliptic J2000), and the Sun's apparent right ascension and declination, daily for 2026 (DE441)",
       "version": "snapshot",
       "category": "planetary-model",
-      "description": "The iconic mission paths in /explore come from Horizons' reconstructed spacecraft positions: 14 craft from Pioneer 10 to JUICE, every flyby on its real date, and where each craft is today. Giotto, Vega 1 and 2 and Venera 13, which Horizons does not carry, are drawn through the Horizons positions of the planets and comets they met. The Sun's apparent position (right ascension and declination) for every day of 2026, from JPL's Horizons system (DE441), kept as a snapshot. A deep-sky object's IN THE SKY tab reads it to find the months in which the object stands at least 20° up while the Sun is more than 18° below the horizon, and for how many hours. The month windows are checked against Horizons tables for four sites and the US Naval Observatory's celestial-navigation service.",
+      "description": "The iconic mission paths in /explore come from Horizons' reconstructed spacecraft positions: 14 craft from Pioneer 10 to JUICE, every flyby on its real date, and where each craft is today. Giotto, Vega 1 and 2 and Venera 13, which Horizons does not carry, are drawn through the Horizons positions of the planets and comets they met. The dwarf planets, comets and asteroids and ʻOumuamua move on Horizons orbits too (a snapshot of each body's elements every two years, 1970 to 2040), and Pluto on its Horizons orbit. The Sun's apparent position (right ascension and declination) for every day of 2026, from JPL's Horizons system (DE441), kept as a snapshot. A deep-sky object's IN THE SKY tab reads it to find the months in which the object stands at least 20° up while the Sun is more than 18° below the horizon, and for how many hours. The month windows are checked against Horizons tables for four sites and the US Naval Observatory's celestial-navigation service.",
       "source_url": "https://ssd.jpl.nasa.gov/horizons/",
       "license_short": "PD-USGov",
       "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy",

@@ -9,14 +9,11 @@
 import * as THREE from 'three';
 import { createLayeredStarField } from '$lib/three/star-field.js';
 import { PLANET_ORBIT_R } from '$lib/explore-orbit-radii';
-import {
-  heliocentric,
-  orbitPath,
-  type OrbitBodyId,
-  type Vec3,
-} from '$lib/physics/ephemeris/planets';
+import { heliocentric, orbitPath, type PlanetId } from '$lib/physics/ephemeris/planets';
 import { julianDay } from '$lib/physics/ephemeris/time';
-import { auToPx } from '$lib/scale';
+import { horizonsOrbitPath, horizonsOrbitPosition } from '$lib/explore/small-bodies';
+import { eclipticToScene } from '$lib/scale';
+export { eclipticToScene };
 
 // ─── Public data types ──────────────────────────────────────────────────────
 
@@ -365,7 +362,7 @@ export const PLANETS: PlanetVisual[] = [
 
 const DAYS_PER_YEAR = 365.25;
 
-const ORBIT_BODIES = new Set<string>([
+const PLANET_IDS = new Set<string>([
   'mercury',
   'venus',
   'earth',
@@ -374,37 +371,29 @@ const ORBIT_BODIES = new Set<string>([
   'saturn',
   'uranus',
   'neptune',
-  'pluto',
 ]);
 
-function orbitBody(planetId: string): OrbitBodyId {
-  if (!ORBIT_BODIES.has(planetId)) throw new Error(`no orbital elements for ${planetId}`);
-  return planetId as OrbitBodyId;
+function planetId(id: string): PlanetId {
+  if (!PLANET_IDS.has(id)) throw new Error(`no orbital elements for ${id}`);
+  return id as PlanetId;
 }
 
-/** Heliocentric ecliptic AU → /explore scene units: the mission paths' projection (log-radial
- *  `auToPx`, ecliptic z as the scene's height), so a flyby point and its planet coincide. */
-export function eclipticToScene(v: Vec3): [number, number, number] {
-  const r = Math.hypot(v.x, v.y, v.z);
-  if (r === 0) return [0, 0, 0];
-  const k = auToPx(r) / r;
-  return [v.x * k, v.z * k, v.y * k];
+/** A /explore body's scene position at `epochMs`: the eight planets from JPL's approximate
+ *  Keplerian elements (Standish), Pluto from its JPL Horizons orbit (the snapshots the small
+ *  bodies use). The only planet model /explore and its AR view use. */
+export function planetScenePosition(id: string, epochMs: number): [number, number, number] {
+  if (id === 'pluto') return horizonsOrbitPosition(id, epochMs);
+  return eclipticToScene(heliocentric(planetId(id), julianDay(new Date(epochMs))));
 }
 
-/** A /explore body's scene position at `epochMs`: the planets from JPL's approximate Keplerian
- *  elements (Standish), Pluto from Horizons' elements (`heliocentric`). The only planet model
- *  /explore and its AR view use. */
-export function planetScenePosition(planetId: string, epochMs: number): [number, number, number] {
-  return eclipticToScene(heliocentric(orbitBody(planetId), julianDay(new Date(epochMs))));
-}
-
-/** The body's orbit as the elements stand at `epochMs`, in scene units. */
+/** The body's orbit as it stands at `epochMs`, in scene units. */
 export function planetSceneOrbit(
-  planetId: string,
+  id: string,
   epochMs: number,
   n = 256,
 ): Array<[number, number, number]> {
-  return orbitPath(orbitBody(planetId), julianDay(new Date(epochMs)), n).map(eclipticToScene);
+  if (id === 'pluto') return horizonsOrbitPath(id, epochMs, n);
+  return orbitPath(planetId(id), julianDay(new Date(epochMs)), n).map(eclipticToScene);
 }
 
 // ─── Public API types ────────────────────────────────────────────────────────

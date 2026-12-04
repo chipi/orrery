@@ -40,7 +40,6 @@
     a: number;
     e: number;
     T: number;
-    L0: number;
     incl: number;
     color: string;
     radius_km?: number;

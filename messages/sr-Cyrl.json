@@ -1065,7 +1065,7 @@
   "credits_storage_fine": "{localStorage} чува само подешавања на уређају (квалитет графике, режим отклањања грешака, офлајн преузимања) и вашу Лаб бележницу; {sessionStorage} чува ознаку поновног учитавања после ажурирања. Нема IndexedDB, ни праћења трећих страна. Све остало — преслушане епизоде, филтери мисија, Science Lens — држи се само у меморији и ресетује се при поновном учитавању.",
   "ui_layer_paths": "ЗНАМЕНИТЕ МИСИЈЕ",
   "explore_layer_tip_paths": "Знакови путеви летелица — Voyager 1/2, Pioneer 10/11, New Horizons, Cassini",
-  "explore_jpl_source": "Положаји планета: орбитални елементи NASA JPL · Путање мисија: NASA JPL Horizons",
+  "explore_jpl_source": "Положаји планета: орбитални елементи NASA JPL · Путање мисија, Плутон и мала тела: NASA JPL Horizons",
   "explore_paths_show_all": "СВЕ ПУТАЊЕ",
   "mp_see_path_on_explore": "Прикажи путању на /explore",
   "mp_see_tour_on_explore": "Прикажи орбиталну турнеју код Сатурна на /explore",

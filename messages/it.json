@@ -1065,7 +1065,7 @@
   "credits_storage_fine": "{localStorage} contiene solo impostazioni del dispositivo (qualità della grafica, modalità debug, download offline) e il tuo taccuino del Laboratorio; {sessionStorage} contiene un indicatore di ricaricamento dopo un aggiornamento. Nessun IndexedDB né tracker di terze parti. Tutto il resto — episodi ascoltati, filtri missione, Science Lens — è conservato solo in memoria e si reimposta al ricaricamento.",
   "ui_layer_paths": "MISSIONI CELEBRI",
   "explore_layer_tip_paths": "Traiettorie iconiche delle sonde — Voyager 1/2, Pioneer 10/11, New Horizons, Cassini",
-  "explore_jpl_source": "Posizioni dei pianeti: elementi orbitali del JPL della NASA · Traiettorie delle missioni: NASA JPL Horizons",
+  "explore_jpl_source": "Posizioni dei pianeti: elementi orbitali del JPL della NASA · Traiettorie delle missioni, Plutone e corpi minori: NASA JPL Horizons",
   "explore_paths_show_all": "TUTTE LE TRAIETTORIE",
   "mp_see_path_on_explore": "Vedi la traiettoria in /explore",
   "mp_see_tour_on_explore": "Vedi il tour orbitale a Saturno in /explore",

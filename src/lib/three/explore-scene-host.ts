@@ -343,7 +343,7 @@ export interface ExploreSceneHostDeps extends Pick<
   SMALL_BODIES: ExploreSmallBody[];
   sampleOrbitPoints: (b: ExploreSmallBody, steps: number) => { x: number; y: number; z: number }[];
   smallBodyById: Map<string, ExploreSmallBody>;
-  smallBodyPosition: (b: ExploreSmallBody, simT: number) => { x: number; y: number; z: number };
+  smallBodyPosition: (b: ExploreSmallBody, epochMs: number) => { x: number; y: number; z: number };
   DAYS_PER_YEAR: number;
   /** A distance in the locale's unit form (format.ts distanceWithUnit). */
   distanceWithUnit: (value: string, unit: string) => string;
@@ -4182,7 +4182,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
       // #287 Slice E — Pluto rendered as a planet, skip the 2D
       // small-body draw to avoid duplicate dot + orbit ring.
       if (b.id === 'pluto') return;
-      const { x: px, z: py } = smallBodyPosition(b, simT);
+      const { x: px, z: py } = smallBodyPosition(b, simMs());
       smallBody2dPos.set(b.id, { x: px, y: py });
 
       // Glow
@@ -4705,7 +4705,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         // pinned-to-perihelion for interstellar visitors (Oumuamua).
         // Comet tails recompute per-frame pointing anti-solar.
         smallBodyObjs.forEach(({ mesh, pickAid, tail, body }) => {
-          const { x: px, y: py, z: pz } = smallBodyPosition(body, simT);
+          const { x: px, y: py, z: pz } = smallBodyPosition(body, simMs());
           mesh.position.set(px, py, pz);
           pickAid.position.set(px, py, pz);
 

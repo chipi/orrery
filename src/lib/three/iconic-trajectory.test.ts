@@ -35,6 +35,23 @@ function build(): IconicTrajectoryHandle {
   return buildIconicTrajectory({ data, auToPx: (au) => au * 10, width: 800, height: 600 });
 }
 
+// The planets orbit in the scene's (x, z) plane with y out of it (explore-scene-host), and the
+// trajectory files are heliocentric ecliptic J2000: ecliptic z, the height above the plane, is the
+// scene's y. Drawn as (x, y, z) a path in the ecliptic stood on its edge across the planets' orbits.
+describe('iconic trajectory plane', () => {
+  it("an ecliptic waypoint lands in the planets' plane, its height above the ecliptic as the scene y", () => {
+    const h = build();
+    const at = (kind: string) => h.pickTargets.find((o) => o.userData.kind === kind)!.position;
+    // Launch at (1, 0, 0) AU and Jupiter flyby at (5, 0, 1) AU, with auToPx = 10 × AU.
+    expect(at(PICK_KINDS.launch).toArray()).toEqual([10, 0, 0]);
+    const jup = h.pickTargets.filter((o) => o.userData.kind === PICK_KINDS.marker)[0]!.position;
+    expect(jup.x).toBeCloseTo(50, 6);
+    expect(jup.y).toBeCloseTo(10, 6);
+    expect(jup.z).toBeCloseTo(0, 6);
+    h.dispose();
+  });
+});
+
 describe('iconic trajectory pick targets', () => {
   it('lists every encounter marker, the launch marker and every label, and not the Today marker', () => {
     const h = build();

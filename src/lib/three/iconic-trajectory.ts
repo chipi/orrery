@@ -220,7 +220,7 @@ function projectWaypoint(
   const r = Math.sqrt(p.x * p.x + p.y * p.y + p.z * p.z);
   if (r < 1e-6) return new THREE.Vector3(0, 0, 0);
   const scaled = auToPx(r);
-  return new THREE.Vector3((p.x / r) * scaled, (p.y / r) * scaled, (p.z / r) * scaled);
+  return new THREE.Vector3((p.x / r) * scaled, (p.z / r) * scaled, (p.y / r) * scaled);
 }
 
 /**

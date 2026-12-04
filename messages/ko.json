@@ -1064,6 +1064,7 @@
   "credits_storage_fine": "{localStorage}에는 기기 쪽 설정(그래픽 품질, 디버그 모드, 오프라인 다운로드)과 실험실 노트북만 저장되고, {sessionStorage}에는 업데이트 후 새로고침 표시가 저장됩니다. IndexedDB도, 외부 추적기도 없습니다. 청취한 에피소드, 임무 필터, Science Lens 등 그 외 모든 것은 메모리에만 보관되며 새로고침 시 초기화됩니다.",
   "ui_layer_paths": "대표 임무",
   "explore_layer_tip_paths": "상징적 우주선 궤적 — Voyager 1/2, Pioneer 10/11, New Horizons, Cassini",
+  "explore_jpl_source": "행성 위치: NASA JPL 궤도 요소 · 탐사선 궤적: NASA JPL Horizons",
   "mp_see_path_on_explore": "/explore에서 궤적 보기",
   "mp_see_tour_on_explore": "/explore에서 토성 궤도 투어 보기",
   "nav_audio_tour_aria": "투어 시작",

@@ -1064,6 +1064,7 @@
   "credits_storage_fine": "{localStorage} 仅保存设备端设置（图形质量、调试模式、离线下载）和你的实验室笔记本；{sessionStorage} 保存更新后的刷新标记。没有 IndexedDB，也没有第三方跟踪器。其他所有内容 — 已听节目、任务筛选、Science Lens — 仅保存在内存中，刷新后即重置。",
   "ui_layer_paths": "代表性任务",
   "explore_layer_tip_paths": "标志性航天器轨迹 — Voyager 1/2、Pioneer 10/11、New Horizons、Cassini",
+  "explore_jpl_source": "行星位置：NASA JPL 轨道根数 · 任务飞行轨道：NASA JPL Horizons",
   "mp_see_path_on_explore": "在 /explore 中查看航迹",
   "mp_see_tour_on_explore": "在 /explore 中查看土星轨道巡游",
   "nav_audio_tour_aria": "开始导览",

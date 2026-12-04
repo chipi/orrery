@@ -1064,6 +1064,7 @@
   "credits_storage_fine": "يحتفظ {localStorage} فقط بإعدادات الجهاز (جودة الرسومات، وضع التصحيح، التنزيلات غير المتصلة) ودفتر ملاحظات المختبر الخاص بك؛ ويحتفظ {sessionStorage} بعلامة إعادة التحميل بعد التحديث. بدون IndexedDB وبدون متتبعات طرف ثالث. كل ما عدا ذلك — الحلقات المسموعة، مرشحات المهام، عدسة العلوم — محفوظ في الذاكرة فقط ويُعاد ضبطه عند إعادة التحميل.",
   "ui_layer_paths": "مهام أيقونية",
   "explore_layer_tip_paths": "مسارات أيقونية للمركبات — Voyager 1/2، Pioneer 10/11، New Horizons، Cassini",
+  "explore_jpl_source": "مواقع الكواكب: العناصر المدارية من NASA JPL · مسارات البعثات: NASA JPL Horizons",
   "mp_see_path_on_explore": "اعرض المسار في /explore",
   "mp_see_tour_on_explore": "اعرض الجولة المدارية حول زحل في /explore",
   "nav_audio_tour_aria": "ابدأ الجولة",

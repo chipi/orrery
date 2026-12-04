@@ -9,6 +9,9 @@
 import * as THREE from 'three';
 import { createLayeredStarField } from '$lib/three/star-field.js';
 import { PLANET_ORBIT_R } from '$lib/explore-orbit-radii';
+import { heliocentric, orbitPath, type PlanetId, type Vec3 } from '$lib/physics/ephemeris/planets';
+import { julianDay } from '$lib/physics/ephemeris/time';
+import { auToPx } from '$lib/scale';
 
 // ─── Public data types ──────────────────────────────────────────────────────
 
@@ -397,6 +400,46 @@ export function realStartAngle(
   const yrSinceJ2000 = (epochMs - J2000_MS) / (daysPerYear * 86_400_000);
   const deg = (((L0 + (360 * yrSinceJ2000) / periodYears) % 360) + 360) % 360;
   return deg * (Math.PI / 180);
+}
+
+const EPHEMERIS_PLANETS = new Set<string>([
+  'mercury',
+  'venus',
+  'earth',
+  'mars',
+  'jupiter',
+  'saturn',
+  'uranus',
+  'neptune',
+]);
+
+/** Heliocentric ecliptic AU → /explore scene units: the mission paths' projection (log-radial
+ *  `auToPx`, ecliptic z as the scene's height), so a flyby point and its planet coincide. */
+export function eclipticToScene(v: Vec3): [number, number, number] {
+  const r = Math.hypot(v.x, v.y, v.z);
+  if (r === 0) return [0, 0, 0];
+  const k = auToPx(r) / r;
+  return [v.x * k, v.z * k, v.y * k];
+}
+
+/** A planet's /explore scene position at `epochMs`, from JPL's approximate Keplerian elements
+ *  (Standish, `heliocentric`). Null for a body those elements do not cover (Pluto). */
+export function planetScenePosition(
+  planetId: string,
+  epochMs: number,
+): [number, number, number] | null {
+  if (!EPHEMERIS_PLANETS.has(planetId)) return null;
+  return eclipticToScene(heliocentric(planetId as PlanetId, julianDay(new Date(epochMs))));
+}
+
+/** The planet's orbit as the elements stand at `epochMs`, in scene units; null as above. */
+export function planetSceneOrbit(
+  planetId: string,
+  epochMs: number,
+  n = 256,
+): Array<[number, number, number]> | null {
+  if (!EPHEMERIS_PLANETS.has(planetId)) return null;
+  return orbitPath(planetId as PlanetId, julianDay(new Date(epochMs)), n).map(eclipticToScene);
 }
 
 // ─── Public API types ────────────────────────────────────────────────────────

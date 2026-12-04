@@ -44,9 +44,8 @@
     class:neighborhood={contextId === 'neighborhood'}
     class:no-dock={!dockBelow}
     style:right={rightOffset}
-    aria-hidden="true"
   >
-    <div class="scale-ladder">
+    <div class="scale-ladder" aria-hidden="true">
       {#each RUNG_LADDER as rung (rung)}
         <span
           class="rung"
@@ -60,7 +59,7 @@
          system) isn't already showing them — keeps the two rulers complementary,
          not redundant. -->
     {#if contextId === 'neighborhood'}
-      <div class="scale-readout">
+      <div class="scale-readout" aria-hidden="true">
         <span class="primary"
           >{distanceWithUnit(fmtScale(readout.primary.value), readout.primary.unit)}</span
         >
@@ -70,17 +69,24 @@
           >
         {/if}
       </div>
-      <div class="scale-light">
+      <div class="scale-light" aria-hidden="true">
         {m.explore_scale_light_prefix()}: {fmtScale(readout.lightTravel.value)}
         {lightUnitLabel(readout.lightTravel.unit)}
       </div>
     {/if}
     {#if barPx > 0}
-      <div class="scale-bar-wrap">
+      <div class="scale-bar-wrap" aria-hidden="true">
         <ScaleBar widthPx={barPx} label={barLabel} stacked />
       </div>
     {/if}
-    <div class="scale-context">{contextLabel(contextId, bodyHostName)}</div>
+    <div class="scale-context" aria-hidden="true">{contextLabel(contextId, bodyHostName)}</div>
+    {#if contextId === 'solar-system'}
+      <!-- Where the positions come from: the planets from JPL's orbital elements, the mission
+           paths from JPL Horizons (credits, data and catalogues). -->
+      <a class="scale-source" href={localHref('/credits#src-data-catalogues')}
+        >{m.explore_jpl_source()}</a
+      >
+    {/if}
   </div>
 {:else if !blackHole && (contextId === 'milky-way' || contextId === 'local-group' || contextId === 'local-sheet' || contextId === 'virgo' || contextId === 'laniakea' || contextId === 'cosmic-web')}
   <div
@@ -219,6 +225,22 @@
     text-transform: uppercase;
     color: var(--color-text-label);
     margin-top: 6px;
+  }
+
+  .scale-source {
+    display: block;
+    margin-top: 6px;
+    font-size: var(--size-label);
+    line-height: 1.35;
+    color: var(--color-text-label);
+    text-decoration: none;
+    pointer-events: auto;
+  }
+
+  .scale-source:hover,
+  .scale-source:focus-visible {
+    color: var(--color-state);
+    text-decoration: underline;
   }
 
   /* Milky Way schematic → the /science overview article (S5 · our-galaxy). */

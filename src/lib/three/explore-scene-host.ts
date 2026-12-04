@@ -44,7 +44,7 @@ import {
   type PlaceSlot,
 } from '$lib/universe/scene-pins';
 import { gravityAccel, logScaleLength, BODY_MASS_KG } from '$lib/orbit-overlays';
-import { PLANETS, realStartAngle } from '$lib/explore-scene';
+import { PLANETS, planetSceneOrbit, planetScenePosition, realStartAngle } from '$lib/explore-scene';
 import { auToPx } from '$lib/scale';
 import { regimeShape, type RegimeShape } from '$lib/orbit-regime-geometry';
 import { buildRegimeHighlight } from '$lib/three/regime-highlight';
@@ -3874,7 +3874,9 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     PLANETS.forEach((p) => {
       const isSel = bridge.selectedId === p.id;
       ctx2.beginPath();
-      ctx2.arc(0, 0, p.orbitR, 0, Math.PI * 2);
+      const ring = orbit2d.get(p.id);
+      if (ring) ring.forEach(([x, , z], i) => (i ? ctx2.lineTo(x, z) : ctx2.moveTo(x, z)));
+      else ctx2.arc(0, 0, p.orbitR, 0, Math.PI * 2);
       ctx2.strokeStyle = isSel ? 'rgba(80,112,255,0.55)' : 'rgba(255,255,255,0.18)';
       ctx2.lineWidth = isSel ? 1.5 : 1;
       ctx2.stroke();
@@ -4049,8 +4051,9 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
       PLANETS.forEach((p) => {
         const ang = p.a0 + simT * ((2 * Math.PI) / p.period);
         const pr = Math.max(3, p.size2);
-        const px = Math.cos(ang) * p.orbitR;
-        const py = Math.sin(ang) * p.orbitR;
+        const real = planetScenePosition(p.id, simMs());
+        const px = real ? real[0] : Math.cos(ang) * p.orbitR;
+        const py = real ? real[2] : Math.sin(ang) * p.orbitR;
         planet2dPos.set(p.id, { x: px, y: py });
 
         const isSel = bridge.selectedId === p.id;
@@ -4351,6 +4354,15 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     const angle = realStartAngle(p.id, p.period, simEpochMs, DAYS_PER_YEAR);
     if (angle !== undefined) p.a0 = angle;
   }
+  /** The 2D view's orbit rings: the 3D rings seen from above (JPL elements; Pluto a circle). */
+  const orbit2d = new Map(
+    PLANETS.flatMap((p) => {
+      const ring = planetSceneOrbit(p.id, simEpochMs, 128);
+      return ring ? [[p.id, ring] as const] : [];
+    }),
+  );
+  /** The sim date, in ms: page-load day plus simT years. */
+  const simMs = () => simEpochMs + simT * DAYS_PER_YEAR * 86_400_000;
   let lastSimDayIndex = Number.NaN;
   let lastDateLocale = '';
   resetSimToToday = () => {
@@ -4515,11 +4527,17 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         }
 
         planetObjs.forEach(({ group, mesh, planet }, idx: number) => {
-          const angle = planet.a0 + (2 * Math.PI * simT) / planet.period;
-          const inc = (planet.inc * Math.PI) / 180;
-          const x = Math.cos(angle) * planet.orbitR;
-          const zf = Math.sin(angle) * planet.orbitR;
-          group.position.set(x, zf * Math.sin(inc), zf * Math.cos(inc));
+          // Where the planet really is on the sim date (JPL elements, the paths' projection);
+          // Pluto, which the elements do not cover, keeps its circle.
+          const real = planetScenePosition(planet.id, simMs());
+          if (real) group.position.set(real[0], real[1], real[2]);
+          else {
+            const angle = planet.a0 + (2 * Math.PI * simT) / planet.period;
+            const inc = (planet.inc * Math.PI) / 180;
+            const x = Math.cos(angle) * planet.orbitR;
+            const zf = Math.sin(angle) * planet.orbitR;
+            group.position.set(x, zf * Math.sin(inc), zf * Math.cos(inc));
+          }
           // ADR-025: gate the per-frame axial spin under reduced-motion
           // alongside the orbit advance. The audit caught this bypass
           // in v1.0 — planets kept spinning even with simT frozen.

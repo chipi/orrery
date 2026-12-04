@@ -1064,6 +1064,7 @@
   "credits_storage_fine": "{localStorage} bevat alleen apparaatinstellingen (grafische kwaliteit, debugmodus, offline downloads) en je Lab-notitieboek; {sessionStorage} bevat een herlaadmarkering na een update. Geen IndexedDB en geen trackers van derden. Al het overige — beluisterde afleveringen, missiefilters, Science Lens — wordt alleen in het geheugen bewaard en wordt bij het herladen gereset.",
   "ui_layer_paths": "BEKENDE MISSIES",
   "explore_layer_tip_paths": "Iconische ruimtevaartuigbanen — Voyager 1/2, Pioneer 10/11, New Horizons, Cassini",
+  "explore_jpl_source": "Planeetposities: baanelementen van NASA JPL · Missietrajecten: NASA JPL Horizons",
   "mp_see_path_on_explore": "Bekijk het traject op /explore",
   "mp_see_tour_on_explore": "Bekijk orbitale tour bij Saturnus op /explore",
   "nav_audio_tour_aria": "Volg de rondleiding",

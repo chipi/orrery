@@ -1064,6 +1064,7 @@
   "credits_storage_fine": "{localStorage} ne contient que des paramètres propres à l'appareil (qualité graphique, mode débogage, téléchargements hors ligne) et votre carnet du Labo ; {sessionStorage} contient un marqueur de rechargement après une mise à jour. Pas d'IndexedDB ni de traceur tiers. Tout le reste — épisodes écoutés, filtres de missions, Lentille scientifique — n'est conservé qu'en mémoire et se réinitialise au rechargement.",
   "ui_layer_paths": "MISSIONS EMBLÉMATIQUES",
   "explore_layer_tip_paths": "Trajectoires emblématiques de sondes — Voyager 1/2, Pioneer 10/11, New Horizons, Cassini",
+  "explore_jpl_source": "Positions des planètes : éléments orbitaux du JPL (NASA) · Trajectoires des missions : NASA JPL Horizons",
   "mp_see_path_on_explore": "Voir la trajectoire dans /explore",
   "mp_see_tour_on_explore": "Voir la tournée orbitale autour de Saturne dans /explore",
   "nav_audio_tour_aria": "Faire la visite",

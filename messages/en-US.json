@@ -401,6 +401,7 @@
   "explore_layer_tip_dwarfs": "Toggle visibility of dwarf planets, asteroids and Arrokoth (Eris, Ceres, Haumea, Makemake, Vesta)",
   "explore_layer_tip_interstellar": "Interstellar visitors — show or hide objects passing through the Solar System (e.g. ʻOumuamua)",
   "explore_layer_tip_paths": "Iconic spacecraft trajectories — Voyager 1/2, Pioneer 10/11, New Horizons, Cassini",
+  "explore_jpl_source": "Planet positions: NASA JPL orbital elements · Mission paths: NASA JPL Horizons",
   "explore_layer_tip_planets": "Toggle visibility of the eight major planet orbits",
   "explore_lens_causality": "Light cones",
   "explore_lens_curvature": "Curvature",

@@ -1064,6 +1064,7 @@
   "credits_storage_fine": "{localStorage} enthält nur Einstellungen auf dem Gerät (Grafikqualität, Debug-Modus, Offline-Downloads) und dein Labor-Notizbuch; {sessionStorage} enthält nach einem Update eine Markierung für das Neuladen. Keine IndexedDB, keine Tracker von Drittanbietern. Alles andere — gehörte Episoden, Missionsfilter, die Wissenschaftslinse — liegt nur im Arbeitsspeicher und wird beim Neuladen zurückgesetzt.",
   "ui_layer_paths": "BERÜHMTE MISSIONEN",
   "explore_layer_tip_paths": "Ikonische Raumsondenflugbahnen — Voyager 1/2, Pioneer 10/11, New Horizons, Cassini",
+  "explore_jpl_source": "Planetenpositionen: Bahnelemente des NASA JPL · Flugbahnen der Missionen: NASA JPL Horizons",
   "mp_see_path_on_explore": "Flugbahn auf /explore anzeigen",
   "mp_see_tour_on_explore": "Orbitaltour an Saturn auf /explore",
   "nav_audio_tour_aria": "Die Tour starten",

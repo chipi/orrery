@@ -1064,6 +1064,7 @@
   "credits_storage_fine": "{localStorage} में केवल डिवाइस-स्तर की सेटिंग्स (ग्राफ़िक्स गुणवत्ता, डिबग मोड, ऑफ़लाइन डाउनलोड) और आपकी लैब नोटबुक रहती है; {sessionStorage} में अपडेट के बाद का रीलोड मार्कर रहता है। कोई IndexedDB नहीं, कोई थर्ड-पार्टी ट्रैकर नहीं। बाकी सब कुछ — सुने गए एपिसोड, मिशन फ़िल्टर, Science Lens — केवल मेमोरी में रखा जाता है और रीलोड पर रीसेट हो जाता है।",
   "ui_layer_paths": "ऐतिहासिक मिशन",
   "explore_layer_tip_paths": "प्रतीकात्मक अंतरिक्ष यान प्रक्षेप-पथ — Voyager 1/2, Pioneer 10/11, New Horizons, Cassini",
+  "explore_jpl_source": "ग्रहों की स्थितियाँ: NASA JPL के कक्षीय तत्व · मिशनों के प्रक्षेपवक्र: NASA JPL Horizons",
   "mp_see_path_on_explore": "/explore पर पथ देखें",
   "mp_see_tour_on_explore": "/explore पर शनि के पास कक्षीय यात्रा देखें",
   "nav_audio_tour_aria": "टूर लें",

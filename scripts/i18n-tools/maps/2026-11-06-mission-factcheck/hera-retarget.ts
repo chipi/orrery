@@ -12,6 +12,9 @@ import { destinationPos } from '../../../../src/lib/physics/transfer/mission-arc
 import { dateToSimDay } from '../../../../src/lib/sim-day';
 import type { DestinationId } from '../../../../src/lib/physics/transfer/lambert-grid.constants';
 import { lambertLeg } from '../../../../src/lib/physics/transfer/conic-leg';
+import { loadHorizonsOrbitsFromDisk } from '../../../../src/lib/physics/ephemeris/horizons-orbits-disk';
+
+loadHorizonsOrbitsFromDisk();
 
 const FILE = 'static/data/missions/didymos/hera.json';
 const write = process.argv.includes('--write');

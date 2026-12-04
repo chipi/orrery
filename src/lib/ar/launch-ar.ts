@@ -143,6 +143,8 @@ export async function launchArScene(type: ArSceneType): Promise<boolean> {
   document.documentElement.classList.add('ar-active');
 
   const { createArScene } = await import('./ar-scene');
+  // The tabletop solar system places Pluto on its JPL Horizons orbit: that table is fetched data.
+  if (type === 'explore') await (await import('$lib/data/horizons-orbits')).ensureHorizonsOrbits();
   const { isArStation, loadArStation } = await import('./ar-station-model');
   const station = isArStation(type) ? await loadArStation(type) : undefined;
   const cleanup = () => {

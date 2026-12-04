@@ -10,6 +10,8 @@ const { start, stop, createArScene } = vi.hoisted(() => {
 });
 
 vi.mock('./ar-scene', () => ({ createArScene }));
+const ensureHorizonsOrbits = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
+vi.mock('$lib/data/horizons-orbits', () => ({ ensureHorizonsOrbits }));
 vi.mock('../audio-state.svelte', () => ({ audio: { loadEpisode: vi.fn(), play: vi.fn() } }));
 vi.mock('../audio-registry.svelte', () => ({
   audioRegistry: {
@@ -96,6 +98,7 @@ describe('exitArScene', () => {
   it('stops the scene, removes the canvas, and clears active', async () => {
     await launchArScene('explore');
     expect(arCanvas()).not.toBeNull();
+    expect(ensureHorizonsOrbits).toHaveBeenCalled(); // Pluto's Horizons orbit, before the tabletop is built
     exitArScene();
     expect(stop).toHaveBeenCalledTimes(1);
     expect(arCanvas()).toBeNull();

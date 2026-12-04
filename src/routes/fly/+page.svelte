@@ -276,6 +276,7 @@
   import defaultScenarioBase from '$data/scenarios/orrery-1.json';
   import defaultScenarioOverlay from '$i18nSrc/en-US/scenarios/orrery-1.json';
   import { dataLoadFailed } from '$lib/data/core';
+  import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
   import { flyTrajectoryPath } from '$lib/data/interstellar';
 
   const FLEET_ROLE_LABEL: Record<string, () => string> = {
@@ -2828,6 +2829,8 @@
     const depParam = url.searchParams.get('dep');
     const tofParam = url.searchParams.get('tof');
     const myLoadId = ++currentLoadId;
+    // Small-body targets and Pluto sit on JPL Horizons orbits: fetched data, needed before any apply.
+    await ensureHorizonsOrbits().catch(dataLoadFailed);
 
     // /plan-driven entry: dep + tof set (no mission). dest is
     // optional — /plan omits it when the user picked the default

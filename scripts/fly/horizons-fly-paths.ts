@@ -19,6 +19,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { bodyPosition } from '../../src/lib/physics/ephemeris/bodies';
 import { labelToPlanetId } from '../../src/lib/fly-mission-apply';
 import { dateToSimDay } from '../../src/lib/sim-day';
+import { loadHorizonsOrbitsFromDisk } from '../../src/lib/physics/ephemeris/horizons-orbits-disk';
+
+loadHorizonsOrbitsFromDisk();
 
 /** Horizons spacecraft IDs, checked against each target's name (2026-12-04). */
 export const FLY_HORIZONS_IDS: Record<string, string> = {

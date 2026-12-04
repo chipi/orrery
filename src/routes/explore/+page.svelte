@@ -3,6 +3,7 @@
   let { data } = $props();
   import { metaDescription } from '$lib/seo';
   import { dataLoadFailed } from '$lib/data/core';
+  import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
   import { onMount, onDestroy, untrack } from 'svelte';
   import { exploreContext } from '$lib/explore-context';
   import { page } from '$app/state';
@@ -1357,7 +1358,7 @@
     }
   }
 
-  onMount(() => {
+  function startScene(): void {
     if (!container || !canvas2d) return;
 
     // Single registry for every listener + disposable this scene
@@ -2094,6 +2095,19 @@
     tourCameraTeardown = exploreHost.tourCameraTeardown;
     iconicTrajectoryHandles = exploreHost.iconicTrajectoryHandles;
     cleanup = () => lifecycle.cleanup();
+  }
+
+  // Pluto and the small bodies sit on JPL Horizons orbits, fetched before the scene is built.
+  let unmounted = false;
+  onMount(() => {
+    ensureHorizonsOrbits()
+      .then(() => {
+        if (!unmounted) startScene();
+      })
+      .catch(dataLoadFailed);
+    return () => {
+      unmounted = true;
+    };
   });
 
   onDestroy(() => {

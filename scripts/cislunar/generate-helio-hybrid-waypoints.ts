@@ -41,6 +41,9 @@ import {
 import type { DestinationId } from '../../src/lib/physics/transfer/lambert-grid.constants.ts';
 import { earthPos, destinationPos } from '../../src/lib/physics/transfer/mission-arc.ts';
 import { lambertLeg } from '../../src/lib/physics/transfer/conic-leg.ts';
+import { loadHorizonsOrbitsFromDisk } from '../../src/lib/physics/ephemeris/horizons-orbits-disk';
+
+loadHorizonsOrbitsFromDisk();
 
 const TARGET_WAYPOINTS = 100;
 

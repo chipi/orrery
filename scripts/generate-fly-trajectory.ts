@@ -22,6 +22,9 @@ import type { FlightTimelineEvent } from '../src/types/mission';
 import { dateToSimDay } from '../src/lib/sim-day';
 import { lambertLeg3 } from '../src/lib/physics/transfer/conic-leg';
 import type { DestinationId } from '../src/lib/physics/transfer/lambert-grid.constants';
+import { loadHorizonsOrbitsFromDisk } from '../src/lib/physics/ephemeris/horizons-orbits-disk';
+
+loadHorizonsOrbitsFromDisk();
 
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT = resolve(ROOT, 'static/data/fly-trajectories');

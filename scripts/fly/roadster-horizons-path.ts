@@ -13,6 +13,9 @@
 import { writeFileSync } from 'node:fs';
 import { earthPos } from '../../src/lib/physics/transfer/mission-arc';
 import { dateToSimDay } from '../../src/lib/sim-day';
+import { loadHorizonsOrbitsFromDisk } from '../../src/lib/physics/ephemeris/horizons-orbits-disk';
+
+loadHorizonsOrbitsFromDisk();
 
 const API = 'https://ssd.jpl.nasa.gov/api/horizons.api';
 

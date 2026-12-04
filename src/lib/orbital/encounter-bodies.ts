@@ -26,6 +26,8 @@ export interface EncounterBody {
   standIn: PlanetId;
   /** A moon: its planet and the radius of its ring in the moon layer (fly-helio-scene MOON_SYSTEM). */
   moonOf?: { parent: 'jupiter' | 'saturn' | 'uranus' | 'neptune'; orbitUnits: number };
+  /** A body under thick air: the colour of the haze that softens its limb and terminator. */
+  haze?: number;
 }
 
 export const ENCOUNTER_BODIES: readonly EncounterBody[] = [
@@ -95,6 +97,8 @@ export const ENCOUNTER_BODIES: readonly EncounterBody[] = [
     stretch: 1,
     standIn: 'mercury',
     moonOf: { parent: 'saturn', orbitUnits: 14 },
+    // The orange haze Voyager 1 saw, extending hundreds of km above the surface: no hard edge.
+    haze: 0xd8a45e,
   },
 ];
 

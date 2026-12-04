@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { CRUISE_SHOT_BACK, cruiseCraftShot, smallBodyPassShot } from './helio-cruise-shot';
+import {
+  CRUISE_SHOT_BACK,
+  LOOK_BACK_OFFSET,
+  cruiseCraftShot,
+  smallBodyPassShot,
+} from './helio-cruise-shot';
 
 describe('helio cruise shot', () => {
   const craft = { x: 100, y: 0, z: 0 };
@@ -56,5 +61,19 @@ describe('small-body pass shot', () => {
     expect(smallBodyPassShot('depart', craft, halley, 0.4, true)).toBeNull();
     expect(smallBodyPassShot('hero', craft, halley, 0.4, false)).toBeNull();
     expect(smallBodyPassShot('establish', craft, halley, 0.4, false)).toBeNull();
+  });
+});
+
+describe('look-back offset', () => {
+  it('sets the camera by its own offset, nearer the line of sight than the default', () => {
+    const craft = { x: 100, y: 0, z: 0 };
+    const sun = { x: 0, y: 0, z: 0 };
+    const base = cruiseCraftShot({ x: 3000, y: 0, z: 0 }, sun)!;
+    const back = cruiseCraftShot({ x: 3000, y: 0, z: 0 }, sun, undefined, 1, LOOK_BACK_OFFSET)!;
+    expect(back.pos.y).toBeCloseTo(LOOK_BACK_OFFSET.low * CRUISE_SHOT_BACK, 6);
+    expect(Math.abs(back.pos.z)).toBeCloseTo(LOOK_BACK_OFFSET.left * CRUISE_SHOT_BACK, 6);
+    expect(back.pos.y).toBeLessThan(base.pos.y);
+    expect(Math.abs(back.pos.z)).toBeLessThan(Math.abs(base.pos.z));
+    expect(cruiseCraftShot(craft, sun, undefined, 1, LOOK_BACK_OFFSET)).not.toBeNull();
   });
 });

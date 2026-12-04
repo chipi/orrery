@@ -126,7 +126,8 @@
   import { trajectoryType, type TrajectoryType } from '$lib/fly/trajectory-type';
   import { missionSignature, missionTone } from '$lib/fly/mission-direction';
   import { LANDED_HOLD_S } from '$lib/fly/landed-hold';
-  import { flightBeats, frameBeatAt } from '$lib/fly/flight-beats';
+  import { beatCaptionEvent, flightBeats, frameBeatAt } from '$lib/fly/flight-beats';
+  import { inEarthrise } from '$lib/orbital/cislunar/earthrise-shot';
   import {
     applyMissionToPage,
     applyPlanSelectionMoonToPage,
@@ -328,11 +329,18 @@
   let frameBeat = $derived.by(() =>
     flyAct === 'cruise' ? frameBeatAt(mission.id ?? '', met) : null,
   );
+  // Apollo 8's Earthrise is a hero shot through the crew's lens: a clean frame like a beat.
+  let earthriseCam: { readonly earthriseMet: number | null } | null = $state.raw(null);
+  let earthriseFrame = $derived.by(() => {
+    const rise = earthriseCam?.earthriseMet;
+    return rise != null && inEarthrise(met, rise);
+  });
   let flybyBeatEvent = $derived.by(() => {
+    const rise = earthriseFrame ? earthriseCam?.earthriseMet : null;
+    if (rise != null) return missionEvents.find((e) => Math.abs(e.met - rise) < 0.01) ?? null;
     const b = frameBeat;
     if (!b || b.event < 0) return null;
-    const d = b.metS / 86_400;
-    return missionEvents.find((e) => Math.abs(e.met - d) < 0.5) ?? null;
+    return beatCaptionEvent(missionEvents, b.metS / 86_400, met);
   });
 
   // ─── Launch pre-roll (RFC-034 §11 / Track A) — USER CHOICE from the opening ─
@@ -3167,6 +3175,7 @@
       plumeMat,
       flyCam,
     } = sceneHost;
+    earthriseCam = flyCam;
     // Backflow — component $state a $lib module can't write. DebugPanel "Rendering"
     // tab live* passes + the mission-swap `let`s the page's $effects bind + the
     // moon-mesh refs, assigned from the scene-host handle.
@@ -3259,6 +3268,10 @@
       helioHandles.composer.setSize(container.clientWidth, container.clientHeight);
     };
     lifecycle.on(window, 'resize', onResize);
+    // A beat frame takes the nav's strip too, so the canvas follows its box, not only the window.
+    const containerRo = new ResizeObserver(onResize);
+    if (container) containerRo.observe(container);
+    lifecycle.add(() => containerRo.disconnect());
 
     // W9 wave B: assemble the typed updater handle. Mirrors the 9
     // freestanding `*Ref` assignments above so callers can address
@@ -4168,7 +4181,11 @@
   />
 {/if}
 
-<div class="fly" class:hud-hidden={hudHidden} class:beat-frame={frameBeat && !epilogueActive}>
+<div
+  class="fly"
+  class:hud-hidden={hudHidden}
+  class:beat-frame={(frameBeat || earthriseFrame) && !epilogueActive}
+>
   <!-- Mobile HUD-collapse toggle. Always rendered, hidden on desktop
        via CSS @media. Tapping it hides hud-stack + capcom-panel so the
        canvas is visible; tap again to restore. -->
@@ -4410,7 +4427,7 @@
     ></div>
   {/if}
 
-  {#if frameBeat && !epilogueActive}
+  {#if (frameBeat || earthriseFrame) && !epilogueActive}
     <div class="beat-title" data-testid="fly-beat-title">
       <span class="beat-name">{mission.name}</span>
       <span class="beat-met">T+{Math.floor(met)}d{beatDate ? ` · ${beatDate}` : ''}</span>
@@ -5715,6 +5732,9 @@
   /* #82 epilogue caption — top-anchored. */
   /* A beat is a clean frame (flight-beats.ts): the panels and the site nav clear, the bar stays;
      the mission and its time sit in a thin line at the top, as on the coast. */
+  .fly.beat-frame {
+    top: 0;
+  }
   .fly.beat-frame .hud-stack,
   .fly.beat-frame .capcom-panel,
   .fly.beat-frame .fly-toggle-row,

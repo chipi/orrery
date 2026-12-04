@@ -5,7 +5,7 @@
   "delta_v": "~17 km/s (cumulatief, zwaartekrachtsteunen van Jupiter + Saturnus)",
   "type": "VOORBIJVLUCHT · GEVLOGEN",
   "first": "Het verste door mensen gemaakte object — momenteel ongeveer 170 AE van de Zon in interstellaire ruimte",
-  "dispatch": "Voyager 1 is het verste wat de mensheid ooit heeft gemaakt, en het is daar bijna per ongeluk gekomen door geometrie. Een dichte passage langs Saturnus' reuzenmaan Titan — gekozen voor de wetenschap — bracht hem onder de zuidpool van Saturnus door, en de zwaartekracht van Saturnus boog zijn baan omhoog en uit het vlak van de planeten en richtte hem op de rand van het zonnestelsel, en hij is sindsdien blijven klimmen. Onderweg ontdekte het actieve vulkanen op Io, voor het eerst ooit buiten de Aarde waargenomen, en in 1990 draaide het zich om om de Pale Blue Dot vast te leggen. In 2012 werd het het eerste apparaat dat de interstellaire ruimte in ging. Het zendt nog steeds uit, op vervagende kernenergie, vanuit meer dan honderd keer de afstand van de Aarde tot de Zon.",
+  "dispatch": "Voyager 1 is het verste wat de mensheid ooit heeft gemaakt. Een dichte passage langs Saturnus' reuzenmaan Titan — gekozen voor de wetenschap — bracht hem onder de zuidpool van Saturnus door, en de zwaartekracht van Saturnus boog zijn baan omhoog en uit het vlak van de planeten en richtte hem op de rand van het zonnestelsel, en hij is sindsdien blijven klimmen. Onderweg ontdekte het actieve vulkanen op Io, voor het eerst ooit buiten de Aarde waargenomen, en in 1990 draaide het zich om om de Pale Blue Dot vast te leggen. In 2012 werd het het eerste apparaat dat de interstellaire ruimte in ging. Het zendt nog steeds uit, op vervagende kernenergie, vanuit meer dan honderd keer de afstand van de Aarde tot de Zon.",
   "description": "Zestien dagen na Voyager 2 gelanceerd, vloog Voyager 1 sneller en kwam het als eerste bij Jupiter aan (1979) en als eerste bij Saturnus (1980). Het mikken op Titan bracht hem onder de zuidpool van Saturnus door, waar de zwaartekracht van Saturnus de baan omhoog uit het eclipticavlak boog, wat de rondreis langs de planeten beëindigde maar hem richting de heliopauze stuurde — die het op 2012-08-25 kruiste, het eerste door mensen gemaakte object dat de interstellaire ruimte in ging. Vanaf een heliocentrische afstand van ongeveer 6 miljard km legde het het portret van het zonnestelsel in 60 beelden vast, waarin de Pale Blue Dot staat (1990-02-14); over dat ene beeld van de Aarde schreef Carl Sagan. Beide Voyagers dragen de Golden Record als visitekaartje van de mensheid.",
   "events": [
     {
@@ -15,19 +15,25 @@
       "type": "nominal"
     },
     {
-      "met": 546,
+      "met": 546.5035,
       "label": "DICHTSTE BENADERING JUPITER",
-      "note": "Flyby op ongeveer 349.000 km; ontdekte het vulkanisme op Io en bracht het oppervlak van Europa in kaart.",
+      "note": "Flyby op ongeveer 349.000 km; ontdekte het vulkanisme op Io en fotografeerde Europa.",
       "type": "nominal"
     },
     {
-      "met": 1163.25,
+      "met": 549,
+      "label": "IO BARST UIT",
+      "note": "Een navigatieopname drie dagen na Jupiter toont een pluim van zo’n 300 km hoog boven de rand van Io; Linda Morabito zag hem de volgende dag. De eerste actieve vulkaan die buiten de aarde is gezien.",
+      "type": "nominal"
+    },
+    {
+      "met": 1164.237,
       "label": "DICHTSTE BENADERING TITAN",
       "note": "Op 6490 km van het middelpunt van Titan, 18 uur vóór Saturnus; een dikke nevel verbergt het oppervlak.",
       "type": "nominal"
     },
     {
-      "met": 1164,
+      "met": 1164.99,
       "label": "DICHTSTE BENADERING SATURNUS",
       "note": "De koers naar Titan bracht de sonde onder de zuidpool van Saturnus door; de zwaartekracht van Saturnus boog de baan naar het noorden, uit het eclipticavlak, zonder planeet meer in het verschiet.",
       "type": "nominal"

@@ -113,7 +113,31 @@ export function buildHelioMissionOverlays(deps: HelioMissionDeps): HelioMissionO
       scModel.scale.setScalar(1.5);
       scModel.renderOrder = 999;
       scModel.userData.showcase = !!craft;
-      const dim = new THREE.Box3().setFromObject(scModel).getSize(new THREE.Vector3());
+      // Sized by the body: a long boom (userData.boom, Voyager's 13 m magnetometer) is left out.
+      const booms: [THREE.Object3D, THREE.Object3D][] = [];
+      scModel.traverse((o) => {
+        if (o.userData.boom && o.parent) booms.push([o, o.parent]);
+      });
+      for (const [b, parent] of booms) parent.remove(b);
+      const bodyBox = new THREE.Box3().setFromObject(scModel);
+      const dim = bodyBox.getSize(new THREE.Vector3());
+      for (const [b, parent] of booms) parent.add(b);
+      // Matte in flight: looking back at the Sun, the gold boom's glint read as a second Sun.
+      for (const [b] of booms)
+        b.traverse((o) => {
+          const mesh = o as THREE.Mesh;
+          const mtl = mesh.material as THREE.MeshStandardMaterial | undefined;
+          if (!mesh.isMesh || !mtl?.isMeshStandardMaterial) return;
+          mesh.material = Object.assign(mtl.clone(), { metalness: 0.1, roughness: 0.85 });
+        });
+      // Centred on the body too: centred on the boom, the craft's marker glow sat mid-boom.
+      if (booms.length) {
+        const c = bodyBox
+          .getCenter(new THREE.Vector3())
+          .sub(scModel.position)
+          .divideScalar(scModel.scale.x);
+        for (const child of scModel.children) child.position.sub(c);
+      }
       scModel.userData.unitSize = Math.max(dim.x, dim.y, dim.z) / 1.5;
       // Rim-light injection (#84 / T6) — Fresnel emissive via onBeforeCompile so the
       // model reads as a glowing silhouette; per-part emissive bump preserves colour

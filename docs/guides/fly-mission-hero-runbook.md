@@ -38,7 +38,12 @@ Read first: [ADR-101](../adr/ADR-101.md) (every mission its own film, shots only
    The shared coast scene was already built that way (Friendship 7, board 2b, frames 3-4). Boards
    4 and 10 show beats under the full HUD: those are the misses, not the model (operator,
    2026-12-04). On /fly's own page `frameBeatAt` in `flight-beats.ts` decides when a beat plays,
-   and `.fly.beat-frame` in `src/routes/fly/+page.svelte` does the hiding.
+   and `.fly.beat-frame` in `src/routes/fly/+page.svelte` does the hiding. A hero shot that is
+   not a beat joins it there (Apollo 8's Earthrise, `earthriseFrame`). The caption is the beat's
+   own event, then any later event the beat reaches (`beatCaptionEvent`: Io erupting three days
+   into Voyager 1's Jupiter pass). A beat taken through the craft's own camera sets
+   `narrowAngleFovDeg` (Voyager 1's Pale Blue Dot, 0.42°): a quarter in, the frame cuts to that
+   lens (`narrow-angle-view.ts`).
 8. **Time-box each item** (about 10 minutes per flight's hero on the existing beat views). If it
    doesn't fit, it goes back on the list with what blocked it, and work moves on.
 

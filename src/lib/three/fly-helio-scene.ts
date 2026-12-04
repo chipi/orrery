@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createHazeShell } from './haze-shell';
 import { farBodyScale, SUN_TRUE_RADIUS_AU } from './far-body-scale';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -1179,6 +1180,9 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
   encounterMesh.name = 'encounter-body';
   encounterMesh.visible = false;
   scene.add(encounterMesh);
+  const encounterHaze = createHazeShell();
+  encounterHaze.mesh.visible = false;
+  encounterMesh.add(encounterHaze.mesh);
   let encounterId: string | null = null;
 
   function setEncounterBody(
@@ -1191,10 +1195,13 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
       color: number;
       stretch: number;
       round?: boolean;
+      haze?: number;
     } | null,
   ): void {
     encounterMesh.visible = !!body;
+    encounterHaze.mesh.visible = !!body?.haze;
     if (!body) return;
+    if (body.haze) encounterHaze.setColor(body.haze);
     if (body.id !== encounterId) {
       encounterId = body.id;
       const mat = encounterMesh.material as THREE.MeshPhongMaterial;

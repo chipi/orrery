@@ -300,9 +300,12 @@ function buildVoyager(): THREE.Group {
   const can = cyl(g, M.gold, 0.14, 0.14, 0.7, 0, 0, 0, 12);
   can.rotation.z = Math.PI / 2;
   can.position.set(BR + 0.2, 0.55, 0);
-  truss(g, M.gold, V(mb.x + 0.55, mb.y, 0), me, 0.07, 0.6, 0.008);
-  box(g, M.silver, 0.1, 0.1, 0.1, 7.5, 0.55, 0.08);
-  box(g, M.silver, 0.12, 0.12, 0.12, 13.95, 0.55, 0);
+  // Marked as a boom: /fly sizes the craft by its body, or the 13 m boom made the dish a speck.
+  const boom = add(g, new THREE.Group());
+  boom.userData.boom = true;
+  truss(boom, M.gold, V(mb.x + 0.55, mb.y, 0), me, 0.07, 0.6, 0.008);
+  box(boom, M.silver, 0.1, 0.1, 0.1, 7.5, 0.55, 0.08);
+  box(boom, M.silver, 0.12, 0.12, 0.12, 13.95, 0.55, 0);
 
   // the two 10 m plasma-wave whips are left out (thin wires that would set the framing)
 

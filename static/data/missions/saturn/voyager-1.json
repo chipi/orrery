@@ -58,7 +58,7 @@
       "t": "deep"
     },
     {
-      "l": "Stone, E.C. et al. (2013) — Voyager 1 Observes Low-Energy Galactic Cosmic Rays (heliopause crossing paper, Science 341)",
+      "l": "Stone, E.C. et al. (2013) — Voyager 1 Observes Low-Energy Galactic Cosmic Rays in a Region Depleted of Heliospheric Ions (Science 341, the heliopause crossing)",
       "u": "https://www.science.org/doi/10.1126/science.1236408",
       "t": "deep"
     },
@@ -88,19 +88,19 @@
         "description": "Cape Canaveral, 1977-09-05. Launched 16 days AFTER Voyager 2 but on a higher-energy direct trajectory that overtakes its twin en route to Jupiter. Gary Flandro's Grand Tour mission profile exploits a late-1970s outer-planet alignment that won't recur for ~175 years; the chemical engine alone can't reach Saturn, so Jupiter's gravity does the bending."
       },
       {
-        "met_days": 546,
+        "met_days": 546.5035,
         "type": "flyby",
         "label": "Jupiter — gravity assist",
-        "description": "Closest approach 348,890 km from Jupiter's centre (about 280,000 km above the cloud tops) on 1979-03-05. The encounter discovers Jupiter's rings, captures Io's active volcanism (Linda Morabito's chance pixel), and maps the magnetic-field structure that traps the Io plasma torus. Jupiter's gravity bends and speeds Voyager 1 on to Saturn, set up for Titan's haze at Saturn 21 months later."
+        "description": "Closest approach 348,890 km from Jupiter's centre (about 280,000 km above the cloud tops) on 1979-03-05. The encounter discovers Jupiter's rings, captures Io's active volcanism (Linda Morabito's chance pixel), and maps the magnetic-field structure that traps the Io plasma torus. Jupiter's gravity bends and speeds Voyager 1 on to Saturn, set up for Titan's haze at Saturn about 20 months later."
       },
       {
-        "met_days": 1163.25,
+        "met_days": 1164.237,
         "type": "flyby",
         "label": "Titan — flyby",
         "description": "1980-11-12, 05:41 UT: closest approach 6,490 km from Titan's centre, about 3,900 km above its surface, 18 hours before Saturn. A thick orange haze hides the surface from Voyager's cameras. The closest Voyager 1 came to any world."
       },
       {
-        "met_days": 1164,
+        "met_days": 1164.99,
         "type": "flyby",
         "label": "Saturn — flyby",
         "description": "Closest approach on 1980-11-12, about 124,000 km above the cloud tops, passing under Saturn's south pole. Saturn's gravity bent the path north out of the ecliptic plane, leaving Voyager 1 heading about 35° above it: the price of aiming at Titan 18 hours earlier, and no further planetary encounter was possible. Voyager 1 crossed the heliopause on 2012-08-25 and is the most distant human-made object."

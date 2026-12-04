@@ -51,6 +51,10 @@ export interface FlightBeat {
   fullEarth?: boolean;
   view: BeatView;
   sight?: BeatSight;
+  /** A `milestone` that cuts, after `NARROW_ANGLE_CUT` of its span, to the craft's own camera
+   *  looking back at Earth: its field of view (degrees). Voyager 1's narrow-angle camera took the
+   *  Pale Blue Dot (plan of 2026-12-03: "cuts to the narrow-angle camera's view"). */
+  narrowAngleFovDeg?: number;
   /** Flight seconds the beat spans, and the screen seconds they play over. */
   spanS: number;
   wallS: number;
@@ -67,7 +71,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
   // Blue Dot, the heliopause, one light-day. Between them the cruise runs fast (cruise-pace.ts).
   'voyager-1': [
     {
-      metS: 546 * 86_400,
+      metS: 546.5035 * 86_400,
       view: 'flyby',
       spanS: 0,
       wallS: 0,
@@ -76,7 +80,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
         'NASA/JPL (https://science.nasa.gov/mission/voyager/voyager-1/): Jupiter closest approach 1979-03-05, 348,890 km from the centre',
     },
     {
-      metS: 1163.25 * 86_400,
+      metS: 1164.237 * 86_400,
       view: 'flyby',
       spanS: 0,
       wallS: 0,
@@ -85,7 +89,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
         'NASA/JPL (https://science.nasa.gov/mission/voyager/voyager-1/): Titan 1980-11-12 05:41 UT at 6,490 km from the centre, 18 hours before Saturn',
     },
     {
-      metS: 1164 * 86_400,
+      metS: 1164.99 * 86_400,
       view: 'flyby',
       spanS: 0,
       wallS: 0,
@@ -96,6 +100,9 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
     {
       metS: 4545 * 86_400,
       view: 'milestone',
+      // PDS Rings Node (https://pds-rings.seti.org/voyager/iss/instrument.html): narrow-angle
+      // camera, 1500 mm, field of view 0.42 degrees.
+      narrowAngleFovDeg: 0.42,
       spanS: 40 * 86_400,
       wallS: 8,
       event: 4,
@@ -313,6 +320,20 @@ export function beatSpan(b: FlightBeat): { from: number; to: number } {
   return { from: b.metS - b.spanS / 3, to: b.metS + (b.spanS * 2) / 3 };
 }
 
+/** The share of a narrow-angle beat's span that plays from behind the craft before the cut: the
+ *  moment itself (a third in) is in the camera's view. */
+export const NARROW_ANGLE_CUT = 0.25;
+
+/** The narrow-angle camera's field of view (degrees) at `metS`, or null outside its cut. */
+export function narrowAngleAt(beats: readonly FlightBeat[], metS: number): number | null {
+  for (const b of beats) {
+    if (!b.narrowAngleFovDeg) continue;
+    const { from, to } = beatSpan(b);
+    if (metS >= from + NARROW_ANGLE_CUT * (to - from) && metS <= to) return b.narrowAngleFovDeg;
+  }
+  return null;
+}
+
 /** The beat whose span holds `metS`, or null. */
 export function beatAt(beats: readonly FlightBeat[], metS: number): FlightBeat | null {
   for (const b of beats) {
@@ -387,4 +408,18 @@ export function beatCoastFractions(
   const { from, to } = beatSpan(b);
   const f = (met: number) => (met - (b.insertMetS ?? 0)) / coastS;
   return { fromF: f(from), atF: f(b.metS), toF: f(to) };
+}
+
+/** The event that captions a beat at `metDays`: the beat's own, or a later one the beat has
+ *  reached (Io erupting three days after Voyager 1's Jupiter pass, inside its flyby window). */
+export function beatCaptionEvent<E extends { met: number }>(
+  events: readonly E[],
+  beatMetDays: number,
+  metDays: number,
+): E | null {
+  let out: E | null = null;
+  for (const e of events)
+    if (e.met >= beatMetDays - 0.5 && e.met <= Math.max(metDays, beatMetDays + 0.5))
+      if (!out || e.met > out.met) out = e;
+  return out;
 }

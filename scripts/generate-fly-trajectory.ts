@@ -111,6 +111,14 @@ function perihelionLeg(r1: number, th1: number, t1: number, rp: number, tp: numb
 
 const iso = (dep: string, met: number): string =>
   new Date(Date.parse(`${dep}T00:00:00Z`) + Math.round(met) * 86400000).toISOString().slice(0, 10);
+/** An encounter at its UTC hour when its event gives one (Voyager 1 passed Saturn at 23:46 UT,
+ *  MET 1164.99): the day alone put the flyby 23 hours early. */
+const isoAt = (dep: string, met: number): string =>
+  Number.isInteger(met)
+    ? iso(dep, met)
+    : new Date(Date.parse(`${dep}T00:00:00Z`) + Math.round(met * 1440) * 60000)
+        .toISOString()
+        .slice(0, 16) + 'Z';
 
 for (const id of process.argv.slice(2)) {
   const m = findMission(id);
@@ -189,7 +197,7 @@ for (const id of process.argv.slice(2)) {
     for (let i = 0; i < list.length; i++) {
       const a = list[i];
       out.push({
-        date: iso(dep, a.met),
+        date: a.label ? isoAt(dep, a.met) : iso(dep, a.met),
         ...(a.label ? { label: a.label } : {}),
         x: +a.x.toFixed(4),
         y: 0,

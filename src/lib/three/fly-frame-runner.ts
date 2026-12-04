@@ -1,5 +1,7 @@
 import * as THREE from 'three';
-import { beatStep, flightBeats, stopAtWindow } from '$lib/fly/flight-beats';
+import { beatStep, flightBeats, narrowAngleAt, stopAtWindow } from '$lib/fly/flight-beats';
+import { createNarrowAngleView } from '$lib/three/narrow-angle-view';
+import { createSunStar } from '$lib/three/sun-star';
 import { advanceMissionT, type LaunchCoastWarp } from '$lib/orbital/launch-coast-warp';
 import type { PlayClock } from '$lib/fly/fly-clock';
 import * as m from '$lib/paraglide/messages';
@@ -69,7 +71,7 @@ import { markerStateFor } from '$lib/orbital/cislunar/cislunar-marker-reveal';
 import { moonHelioPos } from '$lib/fly-moon-arc';
 import { parseFlybyMetFromSubPhase } from '$lib/fly-cinematic-beats';
 import { runCinematicFrame } from '$lib/fly-cinematic-frame';
-import { DESTINATION_LABEL_COLORS, SCALE_3D } from '$lib/fly-scene-constants';
+import { DESTINATION_LABEL_COLORS, SCALE_3D, SUN_SCENE_RADIUS } from '$lib/fly-scene-constants';
 import { destinationLabel } from '$lib/destination-label';
 import {
   FLY_2D_STYLE,
@@ -310,6 +312,10 @@ const HERO_SHOWCASE_PITCH = 0.35;
 const HERO_BUILDER_YAW = 0.75;
 /** The sprite glyph is mostly transparent margin: it needs a larger share than a model. */
 const HERO_SPRITE_FRAME_FRAC = 0.3;
+/** The Sun's drawn angular radius (rad) in the look-back past the last encounter. */
+const LOOK_BACK_SUN_RAD = 0.002;
+/** The share of the scene's sunlight the craft gets in that look-back. */
+const LOOK_BACK_SUNLIGHT = 0.3;
 /** Distance of the 2D scale readout's bar from the canvas bottom: above the scrubber on a
  *  desktop, above the MISSION / EVENTS tabs and the scrubber on a phone. */
 const SCALE_READOUT_BOTTOM_PX = 104;
@@ -418,6 +424,10 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   // play/freeze predicate as simDay keeps the moons held still during
   // the peak-hold hero beat so the composed frame stays composed.
   let moonDriftSec = 0;
+  let narrowView: ReturnType<typeof createNarrowAngleView> | null = null;
+  let sunStar: ReturnType<typeof createSunStar> | null = null;
+  let sunLight: THREE.PointLight | null = null;
+  let sunLightBase: number | null = null;
   // Latest heliocentric spacecraft world position — fed to the
   // cinematic-tier BokehPass focus uniform from the animate loop.
   // Null while the helio frame branch hasn't computed it yet (e.g.
@@ -1828,6 +1838,21 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       currentFrameFlybyMet != null && !bridge.isMoonMission ? camera.position : null,
       scSprite.position,
     );
+    // Looking back from past Saturn the Sun is the brightest star in the sky, not a disc and not
+    // lost: a point with a glow.
+    const lookBackSun = flyCam.lookBackActive && currentFrameFlybyMet == null;
+    if (lookBackSun)
+      sunCore.scale.setScalar((LOOK_BACK_SUN_RAD * camera.position.length()) / SUN_SCENE_RADIUS);
+    sunStar ??= createSunStar(scene);
+    sunStar.update(camera, lookBackSun);
+    // Sunlight past 40 AU is under 1/1600 of Earth's: the uniform scene light lit the craft's metal
+    // into glints that read as more Suns.
+    sunLight ??= (scene.children.find((o) => (o as THREE.PointLight).isPointLight) ??
+      null) as THREE.PointLight | null;
+    if (sunLight) {
+      sunLightBase ??= sunLight.intensity;
+      sunLight.intensity = lookBackSun ? sunLightBase * LOOK_BACK_SUNLIGHT : sunLightBase;
+    }
 
     // A kinetic impact (DART into Dimorphos): from a day before to just after the impact, the
     // moonlet beside its primary, the craft closing on it, then a flash and nothing (loss of
@@ -2731,6 +2756,13 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         }
       }
 
+      const narrowFov =
+        bridge.viewMode === 'cislunar' || bridge.isMoonMission
+          ? null
+          : narrowAngleAt(
+              flightBeats(bridge.mission.id ?? ''),
+              (bridge.simDay - bridge.arcTimeline.dep_day) * 86400,
+            );
       const showDiagramLines =
         bridge.viewMode === 'cislunar' || flyCam.montageShotKind !== 'hero'
           ? null
@@ -2759,6 +2791,13 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
             }
         renderer.render(cislunarScene, cislunarCamera);
         for (const line of hidden) line.visible = true;
+      } else if (narrowFov != null) {
+        // The craft's narrow-angle camera (Voyager 1's Pale Blue Dot): its own layer, no bloom
+        // to smear the dot.
+        narrowView ??= createNarrowAngleView(scene);
+        narrowView.aim(camera, scSprite.position, earthMesh.position, narrowFov);
+        renderer.render(scene, camera);
+        narrowView.restore(camera);
       } else if (quality.postEnabled) {
         // Bokeh DoF focus tracking — wave 2/3 punch #6. When the
         // cinematic-tier composer included a BokehPass, point the

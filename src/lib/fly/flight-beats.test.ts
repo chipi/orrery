@@ -13,6 +13,9 @@ import {
   flybyBeatAt,
   frameBeatAt,
   lensFovDeg,
+  beatCaptionEvent,
+  narrowAngleAt,
+  NARROW_ANGLE_CUT,
 } from './flight-beats';
 import { readFileSync } from 'node:fs';
 import { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
@@ -58,14 +61,14 @@ describe('flight beats', () => {
     const events = JSON.parse(readFileSync('static/data/missions/saturn/voyager-1.json', 'utf8'))
       .flight.events as { met_days: number; type: string }[];
     const beats = flightBeats('voyager-1');
-    for (const b of beats) expect(events[b.event].met_days).toBe(b.metS / 86_400);
+    for (const b of beats) expect(events[b.event].met_days).toBeCloseTo(b.metS / 86_400, 9);
     expect(beats.filter((b) => b.view === 'milestone').map((b) => events[b.event].type)).toEqual([
       'milestone',
       'milestone',
       'milestone',
     ]);
-    expect(frameBeatAt('voyager-1', 1163.3)?.event).toBe(2);
-    expect(frameBeatAt('voyager-1', 1164.2)?.event).toBe(3);
+    expect(frameBeatAt('voyager-1', 1164.3)?.event).toBe(2);
+    expect(frameBeatAt('voyager-1', 1164.95)?.event).toBe(3);
     expect(frameBeatAt('voyager-1', 4545)?.event).toBe(4);
     expect(frameBeatAt('voyager-1', 4545 - 14)).toBeNull();
     expect(frameBeatAt('voyager-1', 8000)).toBeNull();
@@ -148,5 +151,31 @@ describe('flight beats', () => {
     expect(beatStep(beats, from - 500, 38000, 1)).toBe(from);
     expect(beatStep(beats, from + 1, 38000, 1 / 60)).toBeLessThan(from + 2);
     expect(beatStep(beats, from - 1e-6, 38000, 1 / 60)).toBeGreaterThan(from);
+  });
+});
+
+describe('beat captions and the narrow-angle cut', () => {
+  const events = [
+    { met: 546.5035, label: 'JUPITER' },
+    { met: 549, label: 'IO ERUPTING' },
+    { met: 1164.237, label: 'TITAN' },
+  ];
+  it('a beat is captioned by its own event, then by a later one it reaches', () => {
+    expect(beatCaptionEvent(events, 546.5035, 545)?.label).toBe('JUPITER');
+    expect(beatCaptionEvent(events, 546.5035, 548.9)?.label).toBe('JUPITER');
+    expect(beatCaptionEvent(events, 546.5035, 549.3)?.label).toBe('IO ERUPTING');
+    expect(beatCaptionEvent(events, 1164.237, 1164.2)?.label).toBe('TITAN');
+    expect(beatCaptionEvent([], 10, 10)).toBeNull();
+  });
+  it('the Pale Blue Dot cuts to the narrow-angle camera a quarter into its beat', () => {
+    const beats = flightBeats('voyager-1');
+    const pbd = beats.find((b) => b.narrowAngleFovDeg)!;
+    expect(pbd.narrowAngleFovDeg).toBe(0.42);
+    const { from, to } = beatSpan(pbd);
+    const cut = from + NARROW_ANGLE_CUT * (to - from);
+    expect(narrowAngleAt(beats, cut - 1)).toBeNull();
+    expect(narrowAngleAt(beats, pbd.metS)).toBe(0.42);
+    expect(narrowAngleAt(beats, to + 1)).toBeNull();
+    expect(narrowAngleAt(flightBeats('bepicolombo'), 1025 * 86_400)).toBeNull();
   });
 });

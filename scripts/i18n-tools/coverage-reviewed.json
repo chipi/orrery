@@ -884,12 +884,12 @@
     "en": "9764eaf305",
     "tr": "9764eaf305"
   },
-  "de|missions/saturn/voyager-1.json|events.4.label": {
+  "de|missions/saturn/voyager-1.json|events.5.label": {
     "why": "the photograph's name: German Wikipedia and press call it Pale Blue Dot",
     "en": "d9619958a8",
     "tr": "d9619958a8"
   },
-  "de|missions/saturn/voyager-1.json|events.5.label": {
+  "de|missions/saturn/voyager-1.json|events.6.label": {
     "why": "Heliopause is the German term, spelled as in English",
     "en": "e1ca9431ae",
     "tr": "e1ca9431ae"
@@ -5959,7 +5959,7 @@
     "en": "97a7160283",
     "tr": "97a7160283"
   },
-  "nl|missions/saturn/voyager-1.json|events.4.label": {
+  "nl|missions/saturn/voyager-1.json|events.5.label": {
     "why": "the photograph's name: Dutch Wikipedia and press call it Pale Blue Dot",
     "en": "d9619958a8",
     "tr": "d9619958a8"

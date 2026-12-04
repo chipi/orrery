@@ -15,7 +15,7 @@ function wallSeconds(from: number, to: number, events: number[]): number {
 
 describe('cruise pacing', () => {
   // Voyager 1: Saturn, the Pale Blue Dot, the heliopause, one light-day.
-  const v1 = [0, 546, 1163.25, 1164, 4545, 12773, 17971.428];
+  const v1 = [0, 546.5035, 1164.237, 1164.99, 4545, 12773, 17971.428];
 
   it('a 22-year gap (Pale Blue Dot to the heliopause) plays in about a minute, not 20', () => {
     const s = wallSeconds(4545, 12773, v1);
@@ -26,7 +26,7 @@ describe('cruise pacing', () => {
 
   it('runs at the user rate at an event and in a gap short enough to play as it is', () => {
     expect(cruisePace(4545, v1)).toBe(1);
-    expect(cruisePace(1163.6, v1)).toBe(1);
+    expect(cruisePace(1164.6, v1)).toBe(1);
     expect(cruisePace(100, [0, 150])).toBe(1);
   });
 

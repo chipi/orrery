@@ -35,6 +35,10 @@ export interface HelioNonFlybyInputs {
   phase: SpacecraftPhase;
   /** sc.progress (0..1). */
   progress: number;
+  /** Where the departure framing ends, as a share of the outbound leg (default 0.05). A path
+   *  that flies on past its target (Voyager 1 to one light-day) measures it on the transit, or
+   *  5 % of 49 years held the departure past Jupiter. */
+  departEnd?: number;
   /** Spacecraft scene-space position. */
   scScene: { x: number; z: number };
   /** Destination body scene-space position. */
@@ -85,6 +89,7 @@ export function computeHelioNonFlybyFrame(inputs: HelioNonFlybyInputs): HelioNon
   const {
     phase,
     progress,
+    departEnd = 0.05,
     scScene,
     destScene,
     earthScene,
@@ -165,7 +170,7 @@ export function computeHelioNonFlybyFrame(inputs: HelioNonFlybyInputs): HelioNon
 
   if (phase === 'outbound') {
     const t = progress * 2; // 0→1 across outbound
-    if (t < 0.05) {
+    if (t < departEnd) {
       return {
         sub: 'depart',
         centerX: scScene.x,

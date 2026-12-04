@@ -67,6 +67,7 @@ import {
 import { missionSignature, missionSignatureMet } from '$lib/fly/mission-direction';
 import {
   cruiseCraftShot,
+  LOOK_BACK_OFFSET,
   smallBodyPassShot,
   type CruiseShot,
 } from '$lib/orbital/helio-cruise-shot';
@@ -205,6 +206,8 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
   let montageShotFrame: ShotFrame | null = null;
   /** The craft-led cruise shot for this frame, or null (helio-cruise-shot.ts). */
   let cruiseShot: CruiseShot | null = null;
+  /** The cruise shot is the look-back at the Sun past the last encounter. */
+  let lookBack = false;
   /** Days after the last flyby the look-back shot takes over: the flyby window has closed. */
   const FLYBY_LOOK_BACK_AFTER_D = 20;
   let montageShotKind: ShotKind | null = null;
@@ -742,9 +745,12 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       deps.getOpeningActive() &&
       deps.getOpeningStartedAt() > 0 &&
       performance.now() - deps.getOpeningStartedAt() < deps.getOpeningDurationMs() - 1000;
+    const outboundDays = deps.getArcTimeline().arr_day - deps.getArcTimeline().dep_day;
+    const transitDays = deps.getMission().transit_days ?? outboundDays;
     const frame = computeHelioNonFlybyFrame({
       phase: sc.phase,
       progress: sc.progress,
+      departEnd: 0.05 * Math.min(1, transitDays / outboundDays),
       scScene,
       destScene,
       earthScene,
@@ -767,11 +773,35 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       sc.phase === 'outbound' &&
       deps.getSimDay() - deps.getArcTimeline().dep_day > lastFlybyMet + FLYBY_LOOK_BACK_AFTER_D &&
       lastFlybyMet >= (deps.getMission().transit_days ?? Infinity);
+    lookBack = pastLastEncounter;
     if (pastLastEncounter)
-      cruiseShot = cruiseCraftShot(scScene, new THREE.Vector3(0, 0, 0), undefined, camera.aspect);
-    else if (!sunTarget && (frame.sub === 'cruise-out' || frame.sub === 'approach'))
-      cruiseShot = cruiseCraftShot(scScene, destScene, undefined, camera.aspect);
-    else if (frame.sub === 'cruise-back')
+      cruiseShot = cruiseCraftShot(
+        scScene,
+        new THREE.Vector3(0, 0, 0),
+        undefined,
+        camera.aspect,
+        LOOK_BACK_OFFSET,
+      );
+    else if (!sunTarget && (frame.sub === 'cruise-out' || frame.sub === 'approach')) {
+      // Ahead is the next planet flown past, not the destination: through Voyager 1's first
+      // cruise the shot looked at Saturn and Jupiter was out of the frame (storyboard 11).
+      const met = deps.getSimDay() - deps.getArcTimeline().dep_day;
+      const next = flybyEvents
+        .filter((e) => e.type === 'flyby' && e.met_days > met)
+        .sort((x, y) => x.met_days - y.met_days)
+        .map((e) => findFlybyPlanetFromLabel(e.label_en ?? e.label)?.id)
+        .find((id) => id != null);
+      const ahead =
+        next && next !== deps.getCurrentDestMeshId()
+          ? next === 'earth'
+            ? earthScene
+            : (() => {
+                const p = destinationPos(deps.getSimDay(), next as DestinationId);
+                return new THREE.Vector3(p.x * SCALE_3D, 0, p.z * SCALE_3D);
+              })()
+          : destScene;
+      cruiseShot = cruiseCraftShot(scScene, ahead, undefined, camera.aspect);
+    } else if (frame.sub === 'cruise-back')
       cruiseShot = cruiseCraftShot(scScene, earthScene, undefined, camera.aspect);
     centerX = frame.centerX;
     centerZ = frame.centerZ;
@@ -1455,6 +1485,10 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     /** The craft-led cruise shot (helio-cruise-shot.ts), or null. */
     get cruiseShot() {
       return cruiseShot;
+    },
+    /** The cruise shot looks back at the Sun (Voyager 1 past Saturn). */
+    get lookBackActive() {
+      return lookBack && cruiseShot !== null;
     },
     get montageShotKind() {
       return montageShotKind;

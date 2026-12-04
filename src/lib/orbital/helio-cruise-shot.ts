@@ -28,12 +28,16 @@ const CRAFT_LOW = 0.16;
 const CRAFT_LEFT = 0.22;
 /** No cruise shot within this many `back` lengths of the body ahead: the approach frame takes it. */
 const NEAR_TARGET_BACKS = 6;
+/** The look-back past the last encounter (Voyager 1 after Saturn): no body ahead to balance, so
+ *  the craft sits nearer the centre, clear of the side panel and the caption. */
+export const LOOK_BACK_OFFSET = { low: 0.12, left: 0.17 } as const;
 
 export function cruiseCraftShot(
   craft: P3,
   target: P3,
   nearTargetBacks = NEAR_TARGET_BACKS,
   aspect = 1,
+  offset: { low: number; left: number } = { low: CRAFT_LOW, left: CRAFT_LEFT },
 ): CruiseShot | null {
   let fx = target.x - craft.x;
   let fy = target.y - craft.y;
@@ -53,10 +57,10 @@ export function cruiseCraftShot(
   const uy = sz * fx - sx * fz;
   const uz = sx * fy;
   const back = CRUISE_SHOT_BACK;
-  const up = CRAFT_LOW * back;
+  const up = offset.low * back;
   // A tall phone frame keeps the height and loses most of the width (phone-framing.ts): the craft
   // drawn at its hero share then reached past the left edge. Move it in with the width.
-  const right = CRAFT_LEFT * back * Math.min(1, aspect * aspect);
+  const right = offset.left * back * Math.min(1, aspect * aspect);
   return {
     pos: {
       x: craft.x - fx * back + ux * up + sx * right,

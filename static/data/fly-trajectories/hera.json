@@ -1,7 +1,7 @@
 {
  "id": "hera",
  "source": "jpl-horizons",
- "_doc": "JPL Horizons (target -91): the craft's reconstructed heliocentric ecliptic J2000 position, x = X, z = Y, y = Z (AU), every 1 day and daily within 15 days of each event. Labelled waypoints keep the mission's flight-event dates; launch (and any event before Horizons covers the craft) is the body's JPL position. Built by scripts/fly/horizons-fly-paths.ts.",
+ "_doc": "JPL Horizons (target -91): the craft's heliocentric ecliptic J2000 position (reconstructed from tracking up to the fetch date, the planned trajectory after it), x = X, z = Y, y = Z (AU), every 1 day and daily within 15 days of each event. Labelled waypoints keep the mission's flight-event dates; launch (and any event before Horizons covers the craft) is the body's JPL position. Built by scripts/fly/horizons-fly-paths.ts.",
  "waypoints": [
   {
    "date": "2024-10-07",

@@ -4961,7 +4961,14 @@
 
   <!-- Where the positions and paths come from (JPL), above the scrubber; never in a film frame. -->
   {#if !(showLaunch || showCoast || showDescent || inCinematicHeldBeat || wayHome || deploying || coastDocking || wingedActive)}
-    <a class="fly-source" href={localHref('/credits#src-data-catalogues')}>{m.fly_jpl_source()}</a>
+    <a
+      class="fly-source"
+      href={localHref('/credits#src-data-catalogues')}
+      aria-label={m.fly_jpl_source()}
+      ><span class="src-long">{m.fly_jpl_source()}</span><span class="src-short"
+        >{m.jpl_source_short()}</span
+      ></a
+    >
   {/if}
 
   <!-- Timeline scrubber (bottom-left) -->
@@ -5806,7 +5813,16 @@
     color: var(--color-text-label);
     text-decoration: none;
   }
+  .fly-source .src-long {
+    display: none;
+  }
   @media (min-width: 901px) {
+    .fly-source .src-long {
+      display: inline;
+    }
+    .fly-source .src-short {
+      display: none;
+    }
     /* Desktop: above the scrubber, in the left HUD column's width (the strips sit centred). */
     .fly-source {
       bottom: calc(env(safe-area-inset-bottom, 0px) + 72px);

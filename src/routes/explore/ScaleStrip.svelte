@@ -83,8 +83,13 @@
     {#if contextId === 'solar-system'}
       <!-- Where the positions come from: the planets from JPL's orbital elements, the mission
            paths from JPL Horizons (credits, data and catalogues). -->
-      <a class="scale-source" href={localHref('/credits#src-data-catalogues')}
-        >{m.explore_jpl_source()}</a
+      <a
+        class="scale-source"
+        href={localHref('/credits#src-data-catalogues')}
+        aria-label={m.explore_jpl_source()}
+        ><span class="src-long">{m.explore_jpl_source()}</span><span class="src-short"
+          >{m.jpl_source_short()}</span
+        ></a
       >
     {/if}
   </div>
@@ -304,5 +309,16 @@
      8 px above the tabs instead of floating at the portrait height. */
   :global(html[data-touch][data-orientation='landscape']) .scale-strip:not(.no-dock) {
     bottom: 50px;
+  }
+  .scale-source .src-long {
+    display: none;
+  }
+  @media (min-width: 901px) {
+    .scale-source .src-long {
+      display: inline;
+    }
+    .scale-source .src-short {
+      display: none;
+    }
   }
 </style>

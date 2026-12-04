@@ -217,7 +217,7 @@ async function build(id: string, cmd: string): Promise<void> {
   const out: PathFile = {
     id,
     source: 'jpl-horizons',
-    _doc: `JPL Horizons (target ${cmd}): the craft's reconstructed heliocentric ecliptic J2000 position, x = X, z = Y, y = Z (AU), every ${step} day${step > 1 ? 's' : ''} and daily within ${EVENT_WINDOW_DAYS} days of each event. Labelled waypoints keep the mission's flight-event dates; launch (and any event before Horizons covers the craft) is the body's JPL position. Built by scripts/fly/horizons-fly-paths.ts.`,
+    _doc: `JPL Horizons (target ${cmd}): the craft's heliocentric ecliptic J2000 position (reconstructed from tracking up to the fetch date, the planned trajectory after it), x = X, z = Y, y = Z (AU), every ${step} day${step > 1 ? 's' : ''} and daily within ${EVENT_WINDOW_DAYS} days of each event. Labelled waypoints keep the mission's flight-event dates; launch (and any event before Horizons covers the craft) is the body's JPL position. Built by scripts/fly/horizons-fly-paths.ts.`,
     waypoints,
   };
   if (src.ends_at_perihelion_au) {

@@ -186,11 +186,11 @@ function helioScene(m: MissionRec): Scene {
     caption: '',
   };
   if (ret.length) scene.paths.push({ pts: ret, dashed: true });
-  scene.rings.push({ pts: earthOrbitPath().map(pr), body: 'earth' });
+  scene.rings.push({ pts: earthOrbitPath(256, dep).map(pr), body: 'earth' });
   const dest = r.activeDestination as string;
   if (dest && dest !== 'earth') {
     try {
-      scene.rings.push({ pts: orbitPath(dest as never).map(pr), body: dest });
+      scene.rings.push({ pts: orbitPath(dest as never, 256, dep).map(pr), body: dest });
     } catch {
       /* no orbit for this body */
     }
@@ -214,7 +214,7 @@ function helioScene(m: MissionRec): Scene {
     });
     if (!scene.rings.some((x) => x.body === planet)) {
       try {
-        scene.rings.push({ pts: orbitPath(planet as never).map(pr), body: planet });
+        scene.rings.push({ pts: orbitPath(planet as never, 256, dep).map(pr), body: planet });
       } catch {
         /* no orbit for this body */
       }

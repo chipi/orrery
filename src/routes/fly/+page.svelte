@@ -5797,13 +5797,21 @@
   .fly-source {
     position: fixed;
     left: 16px;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 72px);
+    /* Phones: above the MISSION / EVENTS strip (bottom 80px). */
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 132px);
     z-index: 39;
-    max-width: min(52ch, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
     font-size: var(--size-label);
     line-height: 1.35;
     color: var(--color-text-label);
     text-decoration: none;
+  }
+  @media (min-width: 901px) {
+    /* Desktop: above the scrubber, in the left HUD column's width (the strips sit centred). */
+    .fly-source {
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 72px);
+      max-width: 220px;
+    }
   }
   .fly-source:hover,
   .fly-source:focus-visible {

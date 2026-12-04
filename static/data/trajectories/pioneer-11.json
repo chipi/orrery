@@ -5,7 +5,7 @@
   "category": "interstellar-bound",
   "color": "#ff7b72",
   "schema_version": 1,
-  "_doc": "Iconic trajectory for /explore PATHS layer (#306 Slice C). Launch 1973-04-06 → Jupiter gravity-assist 1974-12-03 (bent the path north and outward toward Saturn) → Saturn flyby 1979-09-01 (first ever, demonstrated gravity-assist that later enabled Voyager Grand Tour) → drift outward toward the constellation Aquila / Scutum (ecl. lat ~+11°). Signal lost 1995-11-24 from ~43 AU; coasting today at ~89 AU per JPL Horizons projection. Heliocentric ecliptic J2000 AU.",
+  "_doc": "Iconic trajectory for /explore PATHS layer (#306 Slice C). Launch 1973-04-06 → Jupiter gravity-assist 1974-12-03 (bent the path north and outward toward Saturn) → Saturn flyby 1979-09-01 (first ever, demonstrated gravity-assist that later enabled Voyager Grand Tour) → drift outward toward the constellation Aquila / Scutum (ecl. lat ~+14°). Signal lost 1995-11-24 from ~45 AU; coasting today at ~118 AU (JPL Horizons, 2026-12-04). Heliocentric ecliptic J2000 AU.",
   "current_position_au": [
     29.2374,
     -111.1445,

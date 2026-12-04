@@ -22690,7 +22690,7 @@
     "name": "d93c3939cb"
   },
   "trajectories/juno.json": {
-    "current_distance_label": "74e9ac5696",
+    "current_distance_label": "37f3fe8711",
     "name": "2e97b8b4ba",
     "waypoints.0.label": "4ad48a0259",
     "waypoints.100.label": "c6d203b6bc",
@@ -22700,7 +22700,7 @@
   },
   "trajectories/new-horizons.json": {
     "current_distance_label": "3e6456e49d",
-    "interstellar_since_label": "8c9fc1db4b",
+    "interstellar_since_label": "0901dcea83",
     "name": "19eed6e6d9",
     "waypoints.0.label": "4ad48a0259",
     "waypoints.140.label": "bce8c9aca4",

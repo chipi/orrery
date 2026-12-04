@@ -5,7 +5,7 @@
   "category": "interstellar-bound",
   "color": "#f97583",
   "schema_version": 1,
-  "_doc": "Iconic trajectory for /explore PATHS layer (#306 Slice C). Launch 1972-03-03 → Jupiter flyby 1973-12-04 → drift outward through asteroid belt onto a near-ecliptic interstellar-bound trajectory heading toward the constellation Taurus (RA ~05h, Dec +26°, ecl. lat ~+3°). Final contact 2003-01-23 from ~82 AU; coasting today at ~135 AU per JPL Horizons projection. Heliocentric ecliptic J2000 AU.",
+  "_doc": "Iconic trajectory for /explore PATHS layer (#306 Slice C). Launch 1972-03-03 → Jupiter flyby 1973-12-04 → drift outward through asteroid belt onto a near-ecliptic interstellar-bound trajectory heading toward the constellation Taurus (RA ~05h, Dec +26°, ecl. lat ~+3°). Final contact 2003-01-23 from ~82 AU; coasting today at ~142 AU (JPL Horizons, 2026-12-04). Heliocentric ecliptic J2000 AU.",
   "current_position_au": [
     24.1168,
     140.1156,

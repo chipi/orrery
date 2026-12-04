@@ -5,7 +5,7 @@
   "category": "completed-at-target",
   "color": "#da4453",
   "schema_version": 1,
-  "_doc": "Roscosmos Venera 13 — Venus surface lander, 127 min on Venusian surface (1982-03-01), longest survival of any Venus mission. First colour panoramic images + first audio from another planet's surface. Path terminates at Venus arrival; the lander was destroyed by surface conditions, the flyby bus continued in heliocentric orbit. Heliocentric ecliptic J2000 AU.",
+  "_doc": "Soviet Venera 13 — Venus surface lander, 127 min on Venusian surface (1982-03-01), longest survival of any Venus mission. First colour panoramic images + first audio from another planet's surface. Path terminates at Venus arrival; the lander was destroyed by surface conditions, the flyby bus continued in heliocentric orbit. Heliocentric ecliptic J2000 AU.",
   "current_position_au": [
     -0.7168,
     -0.0596,

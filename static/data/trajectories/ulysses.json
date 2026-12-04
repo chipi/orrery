@@ -5,7 +5,7 @@
   "category": "completed-at-target",
   "color": "#aab2bd",
   "schema_version": 1,
-  "_doc": "NASA + ESA Ulysses — the only spacecraft ever placed into a high-inclination heliocentric orbit (~80° from ecliptic). Used Jupiter gravity assist 1992-02-08 to deflect itself out of the ecliptic plane. Three full polar orbits of the Sun over 18.5 years (1990-2009), with first south polar pass 1994-06-26 and first north polar pass 1995-07-31. Note: the steep z-axis excursions in this path are NOT a rendering bug — Ulysses really did leave the ecliptic plane, which no other spacecraft has done. Heliocentric ecliptic J2000 AU.",
+  "_doc": "NASA + ESA Ulysses — the first spacecraft placed into a near-polar heliocentric orbit (~80° from the ecliptic). Used Jupiter gravity assist 1992-02-08 to deflect itself out of the ecliptic plane. Three full polar orbits of the Sun over 18.5 years (1990-2009), with first south polar pass 1994-06-26 and first north polar pass 1995-07-31. Note: the steep z-axis excursions in this path are NOT a rendering bug — Ulysses really did climb far out of the ecliptic, to 80° solar latitude. Heliocentric ecliptic J2000 AU.",
   "current_position_au": [
     -3.8067,
     1.975,

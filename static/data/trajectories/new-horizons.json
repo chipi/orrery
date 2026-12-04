@@ -5,7 +5,7 @@
   "category": "active-interstellar-bound",
   "color": "#ffd33d",
   "schema_version": 1,
-  "_doc": "Iconic trajectory for /explore PATHS layer (#306 Slice A.2). Launch 2006-01-19 on Atlas V 551 — the fastest spacecraft launched from Earth (Earth-escape velocity 16.26 km/s). Jupiter gravity assist 2007-02-28 raised the heliocentric speed to 23 km/s. Pluto-Charon closest approach 2015-07-14, the first close-range images of the dwarf planet. Arrokoth (2014 MU69) flyby 2019-01-01 — the most distant object ever visited (44 AU). Now in extended mission heading into the Kuiper belt's outer edge; direction toward galactic anti-center near Sagittarius (ecl. lat ~+1.7°). Currently ~62 AU and travelling outward at ~13 km/s. Heliocentric ecliptic J2000 AU.",
+  "_doc": "Iconic trajectory for /explore PATHS layer (#306 Slice A.2). Launch 2006-01-19 on Atlas V 551 — the fastest spacecraft launched from Earth (Earth-escape velocity 16.26 km/s). Jupiter gravity assist 2007-02-28 raised the heliocentric speed to 23 km/s. Pluto-Charon closest approach 2015-07-14, the first close-range images of the dwarf planet. Arrokoth (2014 MU69) flyby 2019-01-01 — the most distant object ever visited (44 AU). Now in extended mission heading into the Kuiper belt's outer edge; direction toward galactic anti-center near Sagittarius (ecl. lat ~+1.7°). About 66 AU on 2026-12-04 (JPL Horizons) and travelling outward at ~13 km/s. Heliocentric ecliptic J2000 AU.",
   "current_position_au": [
     21.0449,
     -62.741,
@@ -14,7 +14,7 @@
   "current_distance_au": 66.2,
   "current_distance_label": "66 AU · in extended mission — heading toward the stagnation region of the heliosphere",
   "interstellar_since": null,
-  "interstellar_since_label": "Will cross the heliopause around 2040 — third probe destined to reach interstellar space",
+  "interstellar_since_label": "Will cross the heliopause around 2040 — the fifth spacecraft leaving the Solar System",
   "agency": "NASA",
   "heading": {
     "star": null,

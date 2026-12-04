@@ -7,13 +7,15 @@
       "catalog": "JPL Horizons on-line ephemeris system — spacecraft positions and small-body osculating elements (heliocentric ecliptic J2000), and the Sun's apparent right ascension and declination, daily for 2026 (DE441)",
       "version": "snapshot",
       "category": "planetary-model",
-      "description": "The iconic mission paths in /explore come from Horizons' reconstructed spacecraft positions: 14 craft from Pioneer 10 to JUICE, every flyby on its real date, and where each craft is today. Giotto, Vega 1 and 2 and Venera 13, which Horizons does not carry, are drawn through the Horizons positions of the planets and comets they met. The dwarf planets, comets and asteroids and ʻOumuamua move on Horizons orbits too (a snapshot of each body's elements every two years, 1970 to 2040), and Pluto on its Horizons orbit. The Sun's apparent position (right ascension and declination) for every day of 2026, from JPL's Horizons system (DE441), kept as a snapshot. A deep-sky object's IN THE SKY tab reads it to find the months in which the object stands at least 20° up while the Sun is more than 18° below the horizon, and for how many hours. The month windows are checked against Horizons tables for four sites and the US Naval Observatory's celestial-navigation service.",
+      "description": "The iconic mission paths in /explore come from Horizons' reconstructed spacecraft positions: 14 craft from Pioneer 10 to JUICE, every flyby on its real date, and where each craft is today. Giotto, Vega 1 and 2 and Venera 13, which Horizons does not carry, are drawn through the Horizons positions of the planets and comets they met. The dwarf planets, comets and asteroids and ʻOumuamua move on Horizons orbits too (a snapshot of each body's elements every two years, 1970 to 2040), and Pluto on its Horizons orbit. /fly flies 23 craft on the same Horizons positions, from Pioneer 10 to Europa Clipper (reconstructed from tracking to date, the planned trajectory ahead for craft still flying); a mission Horizons does not carry flies coasting two-body (Lambert) arcs between the real positions of the bodies it met, on the mission's dates. The Sun's apparent position (right ascension and declination) for every day of 2026, from JPL's Horizons system (DE441), kept as a snapshot. A deep-sky object's IN THE SKY tab reads it to find the months in which the object stands at least 20° up while the Sun is more than 18° below the horizon, and for how many hours. The month windows are checked against Horizons tables for four sites and the US Naval Observatory's celestial-navigation service.",
       "source_url": "https://ssd.jpl.nasa.gov/horizons/",
       "license_short": "PD-USGov",
       "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy",
       "license_rationale": "JPL/NASA reference data is US-Government public domain (same basis as the Physics Lab constants entry).",
       "used_on": [
-        "explore"
+        "explore",
+        "fly",
+        "plan"
       ]
     },
     {
@@ -21,13 +23,15 @@
       "name": "NASA JPL · Planetary positions (Keplerian elements)",
       "catalog": "JPL Solar System Dynamics — approximate positions of the planets, Keplerian elements (Standish)",
       "category": "planetary-model",
-      "description": "JPL's approximate Keplerian elements for the positions of the planets (Standish). /explore places every planet with them: where it really is on the date shown, on its real elliptical orbit. The Physics Lab computes from these elements, and the planet model behind the mission paths is tested to stay within 0.6° of them.",
+      "description": "JPL's approximate Keplerian elements for the positions of the planets (Standish). /explore places every planet with them: where it really is on the date shown, on its real elliptical orbit. /fly and /plan place the planets with them too, in 3D, and /plan's launch windows are solved between those positions; the Physics Lab computes from these elements.",
       "source_url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
       "license_short": "PD-USGov",
       "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy",
       "license_rationale": "JPL/NASA reference data is US-Government public domain (same basis as the Physics Lab constants entry).",
       "used_on": [
         "explore",
+        "fly",
+        "plan",
         "lab"
       ]
     },

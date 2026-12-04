@@ -4959,6 +4959,11 @@
     <SpacecraftInfoCard {heliocentricKms} {distFromEarthAu} {distFromTargetAu} metDays={met} />
   </div>
 
+  <!-- Where the positions and paths come from (JPL), above the scrubber; never in a film frame. -->
+  {#if !(showLaunch || showCoast || showDescent || inCinematicHeldBeat || wayHome || deploying || coastDocking || wingedActive)}
+    <a class="fly-source" href={localHref('/credits#src-data-catalogues')}>{m.fly_jpl_source()}</a>
+  {/if}
+
   <!-- Timeline scrubber (bottom-left) -->
   <div
     class="scrubber"
@@ -5785,8 +5790,25 @@
   .fly.beat-frame .hud-stack,
   .fly.beat-frame .capcom-panel,
   .fly.beat-frame .fly-toggle-row,
-  .fly.beat-frame .fly-bottom-strips {
+  .fly.beat-frame .fly-bottom-strips,
+  .fly.beat-frame .fly-source {
     display: none;
+  }
+  .fly-source {
+    position: fixed;
+    left: 16px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 72px);
+    z-index: 39;
+    max-width: min(52ch, calc(100vw - 32px));
+    font-size: var(--size-label);
+    line-height: 1.35;
+    color: var(--color-text-label);
+    text-decoration: none;
+  }
+  .fly-source:hover,
+  .fly-source:focus-visible {
+    color: var(--color-state);
+    text-decoration: underline;
   }
   :global(html:has(.fly.beat-frame) nav:not(.fly nav)),
   :global(html:has(.fly.beat-frame) .site-footer) {

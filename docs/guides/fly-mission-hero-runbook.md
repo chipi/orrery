@@ -113,6 +113,7 @@ format and of what to look for, not as how the flights look now.
 | [10](#board-10) | BepiColombo | six Mercury flybys, each its own shot; orbit insertion |
 | [11](#board-11) | Voyager 1 | Io erupting; Titan then Saturn; Pale Blue Dot; heliopause; one light-day |
 | [12](#board-12) | Chang'e 3 | the landing, hover in shot; Yutu rolls off |
+| [13](#board-13) | JWST | separation from the Ariane 5; the unfolding, close on the craft |
 
 Save a new mission's approved board here as `storyboard-<n>-<mission>.webp` (1600 px wide,
 WebP quality 80, about 150 KB) and add its row and its image under [The boards](#the-boards).
@@ -295,6 +296,23 @@ Chang'e 3. Approved and built (operator, 2026-12-04); the shared launch→cruise
 empty cislunar cruise were left as they are.
 
 ![Board 12: Chang'e 3](fly-storyboards/storyboard-12-change3.webp)
+
+### Board 13
+
+James Webb Space Telescope. Not yet approved. Heroes: the separation from the Ariane 5 at
+T+27 min; the unfolding from day 3 to day 14, close on the craft, ending on the last mirror wing
+latching. Between them, while Webb is still near Earth, the low-orbit coast's glowing Earth
+(operator, 2026-12-04). Defects the board shows:
+
+1. The liftoff light is golden and dusky; the launch was at 12:20 UTC, 09:20 in Kourou.
+2. The ascent ends at T+10:02 in a "parking orbit"; VA256 flew one upper-stage burn of about
+   16 minutes straight to the transfer, with no parking orbit (the source cited in `jwst.json`).
+3. From T+20:00, before the separation at T+27 min, Webb is shown on its own and fully unfolded;
+   it left the rocket folded.
+4. The cruise model is fully unfolded (sunshield and mirror) from day 0.
+5. From 0.85 of the timeline to the end (about 15 %), the film is one frozen frame at T+30 d 06 h.
+
+![Board 13: James Webb Space Telescope](fly-storyboards/storyboard-13-jwst.webp)
 
 ## Not covered
 

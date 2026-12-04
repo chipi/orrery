@@ -4824,14 +4824,14 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
           b.material.size = b.size * (on ? 1.3 : 1);
         }
 
-        // Iconic-trajectory encounter labels — per-frame screen-space
-        // declutter so clustered waypoints (Rosetta has 3 Earth + Mars
-        // + 2 asteroid flybys in the inner solar system) don't stack
-        // into one unreadable blob on hover. Each handle early-returns
-        // when its labelGroup is hidden, so cost is ~10 cheap ifs.
+        // Iconic trajectories: each sizes its Today dot and name in CSS px and lays out its
+        // milestone boxes when in focus (Rosetta's six inner flybys would stack otherwise); then
+        // every path's name is placed in one pass, so two craft ending close together never
+        // print over each other.
         if (iconicTrajectoryHandles.length > 0) {
           const ch = bridge.container?.clientHeight ?? 1;
           for (const h of iconicTrajectoryHandles) h.relayoutLabels(camera, ch);
+          placeLabels(iconicTrajectoryHandles.map((h) => h.nameSlot));
         }
 
         // v2 scale ruler — keep the HUD's distance/unit readout live across

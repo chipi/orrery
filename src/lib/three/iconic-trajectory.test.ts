@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import * as THREE from 'three';
-import { spriteRectPx } from '$lib/universe/scene-pins';
+import { projectedPx, spriteRectPx } from '$lib/universe/scene-pins';
 import { describe, expect, it, vi } from 'vitest';
 import {
   PICK_KINDS,
@@ -116,6 +116,61 @@ function shown(h: IconicTrajectoryHandle, cam: THREE.PerspectiveCamera) {
   h.relayoutLabels(cam, VIEW_H);
   return h.snapshotBoxes(cam, VIEW_W, VIEW_H);
 }
+
+// The overview (every path on, none in focus) is faint lines, each craft's Today dot and name, and
+// no milestone marks; a mission in focus shows its ticks, and the others fade and drop their names.
+describe('iconic overview and focus', () => {
+  const ticks = (h: IconicTrajectoryHandle) =>
+    h.pickTargets.filter(
+      (o) => o.userData.kind === PICK_KINDS.marker || o.userData.kind === PICK_KINDS.launch,
+    ) as THREE.Sprite[];
+
+  it('the ticks are hidden in the overview and drawn when the mission is in focus', () => {
+    const h = build();
+    for (const t of ticks(h)) expect(t.material.opacity).toBe(0);
+    h.setHighlight(true);
+    for (const t of ticks(h)) expect(t.material.opacity).toBe(1);
+    h.setHighlight(false, true);
+    for (const t of ticks(h)) expect(t.material.opacity).toBe(0);
+    h.dispose();
+  });
+
+  it('a tick is the same size on screen near and far (CSS px, not scene units)', () => {
+    const h = build();
+    h.setHighlight(true);
+    const px = (dist: number) => {
+      const cam = cameraAt(dist);
+      h.setVisible(true);
+      h.relayoutLabels(cam, VIEW_H);
+      const t = ticks(h)[1]!;
+      return projectedPx(cam, t.position, t.scale.y, 1, VIEW_H);
+    };
+    const near = px(400);
+    const far = px(4000);
+    expect(near).toBeGreaterThan(6);
+    expect(near).toBeLessThan(16);
+    expect(far).toBeCloseTo(near, 0);
+    h.dispose();
+  });
+
+  it('the name shows over Today in the overview and hides while another mission is in focus', () => {
+    const h = build();
+    const cam = cameraAt(4000);
+    h.setVisible(true);
+    h.relayoutLabels(cam, VIEW_H);
+    expect(h.nameSlot.visible).toBe(true);
+    h.setHighlight(false, true);
+    h.relayoutLabels(cam, VIEW_H);
+    expect(h.nameSlot.visible).toBe(false);
+    h.setHighlight(false, false);
+    h.relayoutLabels(cam, VIEW_H);
+    expect(h.nameSlot.visible).toBe(true);
+    h.setVisible(false);
+    h.relayoutLabels(cam, VIEW_H);
+    expect(h.nameSlot.visible).toBe(false);
+    h.dispose();
+  });
+});
 
 describe('iconic milestone boxes', () => {
   it('draw nothing until the mission is highlighted', () => {

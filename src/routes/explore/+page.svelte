@@ -536,7 +536,7 @@
   // which is the canonical $effect use case per the Svelte 5 docs.
   $effect(() => {
     const id = iconic.state.hoveredId ?? iconic.state.selectedId;
-    for (const h of iconicTrajectoryHandles) h.setHighlight(h.missionId === id);
+    for (const h of iconicTrajectoryHandles) h.setHighlight(h.missionId === id, id != null);
   });
 
   // ─── Mission overlay (Theme A.A1 — v0.1.10 / issue #16) ──────────

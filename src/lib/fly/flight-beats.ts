@@ -22,6 +22,11 @@ import { FLYBY_SLOWMO_FROM_DAYS, FLYBY_SLOWMO_TO_DAYS } from '$lib/orbital/flyby
  *  are 0: the flyby slow-motion already sets the clock.
  *  `milestone` (an interplanetary cruise): a moment far from any body (Voyager 1's Pale Blue Dot);
  *  the cruise shot holds, the clock eases to `spanS` over `wallS`, and the caption tells it.
+ *  `separation` (a launch): the spacecraft leaving its upper stage, seen from the stage's own
+ *  camera; the launch holds `spanS` seconds past the separation at `metS` and the caption tells
+ *  it (Webb, filmed by the Ariane 5's onboard camera).
+ *  `craft_close` (an L2 cruise): close on the craft through a step of its own unfolding, on the
+ *  step's real hours; a step with an event captions its end.
  *
  *  Every beat on /fly's own page is a clean frame: the HUD and the site nav clear while it plays
  *  (operator, 2026-12-04: "when we have a beat or hero zone, we change the mode and hide all we
@@ -35,7 +40,9 @@ export type BeatView =
   | 'liftoff'
   | 'craft_beam'
   | 'flyby'
-  | 'milestone';
+  | 'milestone'
+  | 'separation'
+  | 'craft_close';
 
 /** Something seen outside in the beat's view. `fireflies`: Glenn's luminous particles. */
 export type BeatSight = 'fireflies';
@@ -284,6 +291,157 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
         'Yutu on the surface at 20:35 UTC on 14 Dec 2013, 7 h 24 min after touchdown (Wikipedia, Yutu (rover); no primary source found).',
     },
   ],
+  // The separation, filmed from the Ariane 5's upper stage, then the unfolding close on the craft:
+  // each step slows the clock over its real hours and the steps with an event caption their end
+  // (board 13, 2026-12-04). The clock and the L2 scene count from liftoff (insertMetS 0).
+  jwst: [
+    {
+      metS: 1627,
+      view: 'separation',
+      spanS: 100,
+      wallS: 0,
+      event: 2,
+      eventMetDays: 0.01875,
+      source:
+        'Arianespace VA256 kit (Webb separation +27:07); ESA, "Webb separation from the Ariane 5" (12:47:14 GMT; the solar array 69 s later, filmed by the upper stage camera)',
+    },
+    {
+      metS: 277773,
+      insertMetS: 0,
+      view: 'craft_close',
+      spanS: 37575,
+      wallS: 6,
+      event: -1,
+      source:
+        'Sunshield pallets, forward 28 Dec 14:21 to 18:21 UTC, aft by 00:27 UTC 29 Dec: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+    },
+    {
+      metS: 303623,
+      insertMetS: 0,
+      view: 'craft_close',
+      spanS: 2400,
+      wallS: 5,
+      event: 0,
+      eventMetDays: 3.5049,
+      source:
+        'Pallets down: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+    },
+    {
+      metS: 361665,
+      insertMetS: 0,
+      view: 'craft_close',
+      spanS: 24866,
+      wallS: 6,
+      event: -1,
+      source:
+        'Tower extended 29 Dec 14:45 to 21:24 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+    },
+    {
+      metS: 379042,
+      insertMetS: 0,
+      view: 'craft_close',
+      spanS: 2400,
+      wallS: 5,
+      event: 0,
+      eventMetDays: 4.3778,
+      source:
+        'Tower extended: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+    },
+    {
+      metS: 550083,
+      insertMetS: 0,
+      view: 'craft_close',
+      spanS: 32841,
+      wallS: 6,
+      event: -1,
+      source:
+        'Mid-booms, port 31 Dec 18:30 to 21:49, starboard 23:31 to 03:13 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+    },
+    {
+      metS: 572777,
+      insertMetS: 0,
+      view: 'craft_close',
+      spanS: 2400,
+      wallS: 5,
+      event: 0,
+      eventMetDays: 6.6201,
+      source:
+        'Mid-booms out: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+    },
+    {
+      metS: 817165,
+      insertMetS: 0,
+      view: 'craft_close',
+      spanS: 95368,
+      wallS: 8,
+      event: -1,
+      source:
+        'Five layers tensioned 3 Jan 15:00 to 4 Jan 16:59 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+    },
+    {
+      metS: 881544,
+      insertMetS: 0,
+      view: 'craft_close',
+      spanS: 2400,
+      wallS: 5,
+      event: 0,
+      eventMetDays: 10.1938,
+      source:
+        'Sunshield tensioned: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+    },
+    {
+      metS: 960998,
+      insertMetS: 0,
+      view: 'craft_close',
+      spanS: 8467,
+      wallS: 5,
+      event: -1,
+      source:
+        'Secondary mirror 5 Jan 14:52 to 16:51 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+    },
+    {
+      metS: 967443,
+      insertMetS: 0,
+      view: 'craft_close',
+      spanS: 2400,
+      wallS: 5,
+      event: 0,
+      eventMetDays: 11.2104,
+      source:
+        'Secondary mirror latched: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+    },
+    {
+      metS: 1133724,
+      insertMetS: 0,
+      view: 'craft_close',
+      spanS: 21203,
+      wallS: 5,
+      event: -1,
+      source:
+        'Port mirror wing 7 Jan 13:36 to 19:11 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+    },
+    {
+      metS: 1219620,
+      insertMetS: 0,
+      view: 'craft_close',
+      spanS: 17099,
+      wallS: 6,
+      event: -1,
+      source:
+        'Starboard mirror wing latched 8 Jan 18:17 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+    },
+    {
+      metS: 1231819,
+      insertMetS: 0,
+      view: 'craft_close',
+      spanS: 2400,
+      wallS: 5,
+      event: 0,
+      eventMetDays: 14.2479,
+      source:
+        'All major deployments done: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+    },
+  ],
   apollo17: [
     {
       metS: 5 * 3600 + 6 * 60 + 24,
@@ -425,6 +583,54 @@ export function beatStep(
  *  `from`, and stopping it again would hold it there. */
 export function stopAtWindow(x: number, next: number, from: number, tol: number): number {
   return x < from - tol && next > from ? from : next;
+}
+
+/** The days an L2 cruise holds close on its craft: from the first `craft_close` beat's start to
+ *  the last one's end (counted from liftoff), or null for a flight without them. */
+export function closeCraftDays(id: string): [number, number] | null {
+  const spans = flightBeats(id)
+    .filter((b) => b.view === 'craft_close')
+    .map((b) => beatSpan(b));
+  if (!spans.length) return null;
+  return [
+    Math.min(...spans.map((x) => x.from)) / 86_400,
+    Math.max(...spans.map((x) => x.to)) / 86_400,
+  ];
+}
+
+/** The coast beat (`insertMetS` set) whose span holds `coastDays` into the coast, or null. */
+export function coastBeatAt(id: string, coastDays: number): FlightBeat | null {
+  const beats = flightBeats(id).filter((b) => b.insertMetS != null);
+  return beats.length ? beatAt(beats, (beats[0].insertMetS ?? 0) + coastDays * 86_400) : null;
+}
+
+/** The mission time a coast beat's title line shows: days and hours on an L2 cruise (its clock
+ *  counts from liftoff), else hours, minutes and seconds from liftoff. */
+export function coastBeatMet(insertMetS: number, coastDays: number, l2: boolean): string {
+  const p2 = (n: number) => String(n).padStart(2, '0');
+  if (l2) {
+    const d = Math.floor(coastDays);
+    return `${d} d ${p2(Math.floor((coastDays - d) * 24))} h`;
+  }
+  const s = Math.floor(insertMetS + coastDays * 86_400);
+  return `${Math.floor(s / 3600)}:${p2(Math.floor((s % 3600) / 60))}:${p2(s % 60)}`;
+}
+
+/** The event a beat captions, or null: the one logged at `eventMetDays` when the beat names a
+ *  day (/fly's list adds the planned burns, so an index into the mission file can miss), else its
+ *  index. */
+export function beatEventFor<E extends { met: number }>(
+  b: FlightBeat,
+  events: readonly E[],
+): E | null {
+  if (b.event < 0) return null;
+  const d = b.eventMetDays;
+  if (d == null) return events[b.event] ?? null;
+  let best: E | null = null;
+  for (const e of events)
+    if (Math.abs(e.met - d) < 0.02 && (!best || Math.abs(e.met - d) < Math.abs(best.met - d)))
+      best = e;
+  return best;
 }
 
 /** A beat as fractions of a coast of `coastS` seconds that starts at orbit insertion. */

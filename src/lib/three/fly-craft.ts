@@ -339,6 +339,35 @@ export function flyCruiseCraft(missionId: string | undefined): THREE.Group | nul
   return stack;
 }
 
+/** Open a craft's deployables as they stood `days` after liftoff, for a model that has them
+ *  (`userData.deployAt`: JWST, folded at launch and opened on its real days). */
+export function deployCraftAt(root: THREE.Object3D, days: number): void {
+  let fn = root.userData.deployFn as ((d: number) => void) | null | undefined;
+  if (fn === undefined) {
+    fn = null;
+    root.traverse((o) => {
+      if (!fn && typeof o.userData.deployAt === 'function') fn = o.userData.deployAt;
+    });
+    root.userData.deployFn = fn;
+  }
+  fn?.(days);
+}
+
+/** Give a craft's metal (metalness ≥ 0.3) an environment to reflect, the craft alone. */
+export function reflectCraft(root: THREE.Object3D, env: THREE.Texture, intensity = 1): void {
+  root.traverse((o) => {
+    const mats = (o as THREE.Mesh).material;
+    for (const m of Array.isArray(mats) ? mats : mats ? [mats] : []) {
+      const std = m as THREE.MeshStandardMaterial;
+      if (std.isMeshStandardMaterial && std.metalness >= 0.3) {
+        std.envMap = env;
+        std.envMapIntensity = intensity;
+        std.needsUpdate = true;
+      }
+    }
+  });
+}
+
 /** Scale a craft so its largest dimension is `size` and centre it on the origin. Its static parts
  *  are merged by material first: a showcase craft is built from hundreds of parts (Orion 818), and
  *  nothing in the cruise reaches inside it. */

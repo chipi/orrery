@@ -5,7 +5,7 @@
   "delta_v": "~12,5 km/s (verso un trasferimento al punto L2 Sole-Terra; stima)",
   "type": "OSSERVATORIO SPAZIALE A INFRAROSSI · ATTIVO",
   "first": "Nelle parole della NASA, il più grande e complesso osservatorio di scienza spaziale del mondo",
-  "description": "Il telescopio spaziale James Webb, costruito dalla NASA con l'ESA e l'Agenzia spaziale canadese, ha lasciato Kourou, nella Guyana francese, su un Ariane 5 il 25 dicembre 2021 alle 12:20 UTC. Il razzo lo ha rilasciato circa 27 minuti dopo il decollo, a circa 1.400 km di quota, in rotta verso il punto L2 Sole-Terra, a circa 1,5 milioni di km oltre la Terra, dalla parte opposta al Sole, e il suo pannello solare si è dispiegato pochi minuti dopo. L'Ariane ha puntato volutamente un po' corto, perché i propulsori di Webb possono solo spingerlo lontano dal Sole, mai di nuovo verso di esso: un'accensione di 65 minuti mezza giornata dopo l'inizio del volo ha fatto la maggior parte della correzione, e una seconda accensione, più piccola, il 28 dicembre l'ha rifinita. Nelle due settimane successive Webb si è dispiegato da solo: lo schermo solare a cinque strati è stato teso del tutto il 4 gennaio, lo specchio secondario si è bloccato in posizione il giorno dopo, e l'8 gennaio la seconda ala dello specchio primario si è agganciata, completando tutti i principali dispiegamenti. Il 24 gennaio 2022, 30 giorni dopo il lancio, un'accensione di 297 secondi ha portato Webb nella sua orbita halo intorno a L2, da dove studia le prime galassie, la nascita delle stelle e le atmosfere dei pianeti intorno ad altre stelle.",
+  "description": "Il telescopio spaziale James Webb, costruito dalla NASA con l'ESA e l'Agenzia spaziale canadese, ha lasciato Kourou, nella Guyana francese, su un Ariane 5 il 25 dicembre 2021 alle 12:20 UTC. Il razzo lo ha rilasciato circa 27 minuti dopo il decollo, in rotta verso il punto L2 Sole-Terra, a circa 1,5 milioni di km oltre la Terra, dalla parte opposta al Sole, e il suo pannello solare si è dispiegato pochi minuti dopo. L'Ariane ha puntato volutamente un po' corto, perché i propulsori di Webb possono solo spingerlo lontano dal Sole, mai di nuovo verso di esso: un'accensione di 65 minuti mezza giornata dopo l'inizio del volo ha fatto la maggior parte della correzione, e una seconda accensione, più piccola, il 28 dicembre l'ha rifinita. Nelle due settimane successive Webb si è dispiegato da solo: lo schermo solare a cinque strati è stato teso del tutto il 4 gennaio, lo specchio secondario si è bloccato in posizione il giorno dopo, e l'8 gennaio la seconda ala dello specchio primario si è agganciata, completando tutti i principali dispiegamenti. Il 24 gennaio 2022, 30 giorni dopo il lancio, un'accensione di 297 secondi ha portato Webb nella sua orbita halo intorno a L2, da dove studia le prime galassie, la nascita delle stelle e le atmosfere dei pianeti intorno ad altre stelle.",
   "events": [
     {
       "met": 0,
@@ -22,7 +22,7 @@
     {
       "met": 0.01875,
       "label": "WEBB SI SEPARA",
-      "note": "Circa 27 min dopo il decollo, a circa 1.400 km di quota.",
+      "note": "Circa 27 min dopo il decollo.",
       "type": "nominal"
     },
     {
@@ -44,6 +44,24 @@
       "type": "nominal"
     },
     {
+      "met": 3.5049,
+      "label": "PALLET DELLO SCHERMO ABBASSATI",
+      "note": "Il pallet posteriore è sceso verso le 00:27 UTC del 29 dicembre, dopo quello anteriore.",
+      "type": "nominal"
+    },
+    {
+      "met": 4.3778,
+      "label": "TORRE ESTESA",
+      "note": "Ha sollevato il telescopio di circa 1,2 m dal veicolo; completata verso le 21:24 UTC del 29 dicembre.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.6201,
+      "label": "BRACCI CENTRALI ESTESI",
+      "note": "Il secondo braccio era fuori verso le 03:13 UTC del 1° gennaio, allargando lo schermo solare a tutta la sua larghezza.",
+      "type": "nominal"
+    },
+    {
       "met": 10.1938,
       "label": "SCHERMO SOLARE DISPIEGATO",
       "note": "Il quinto strato è stato teso verso le 16:59 UTC del 4 gennaio.",
@@ -52,7 +70,7 @@
     {
       "met": 11.2104,
       "label": "SPECCHIO SECONDARIO",
-      "note": "Bloccato in posizione verso le 17:23 UTC del 5 gennaio.",
+      "note": "Agganciato verso le 16:51 UTC del 5 gennaio; il blocco confermato alle 17:23.",
       "type": "nominal"
     },
     {

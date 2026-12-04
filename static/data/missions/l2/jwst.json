@@ -15,7 +15,7 @@
   "payload": "James Webb Space Telescope, about 6,200 kg: a 6.5 m gold-coated mirror of 18 segments behind a five-layer sunshield about the size of a tennis court",
   "delta_v": "~12.5 km/s (to a transfer toward Sun–Earth L2; estimate)",
   "data_quality": "good",
-  "credit": "Sources: NASA, Webb launch page and release of 25 December 2021 (Ariane 5 from ELA-3, Kourou, 12:20 UTC; separation about 1,400 km up; the solar array unfolding about 30 minutes after launch; \"the world's largest and most complex space science observatory\"); NASA Webb blog, 27 December 2021, written with ESA (about 6,200 kg; boosters off 2 min 14 s and fairing 3 min 19 s after liftoff; separation about 27 minutes); NASA Webb blog, 27 December 2021, More than you wanted to know about Webb's mid-course corrections (the thrusters \"can only push Webb away from the Sun, not back toward the Sun\", so the launch aims short); Petersen et al., NASA mid-course correction paper, NTRS 20220010207 (the launch slightly under-energetic by design; MCC-1a from 00:50 UTC on 26 December, planned 3,895 s, about 20 m/s; MCC-1b from 00:20 UTC on 28 December, 567 s; MCC-2 from 19:00 UTC on 24 January 2022, 297 s, the L2 insertion, no separate burn); NASA Webb blog, 28 December 2021 to 8 January 2022 (sunshield fifth layer tensioned about 11:59 a.m. EST on 4 January; secondary mirror locked about 12:23 p.m. EST on 5 January; the second primary-mirror wing latched 1:17 p.m. EST on 8 January, all major deployments complete); STScI JWST User Documentation, JWST orbit (a halo orbit 250,000 to 832,000 km from L2, up to 520,000 km out of the ecliptic, period about six months); NASA, Webb's mirror (6.5 m, 18 segments) and sunshield (about the size of a tennis court). Estimate: the delta-v (low Earth orbit plus a lunar-distance injection). Schematic on /fly: the transfer path and the halo orbit's shape (its size follows STScI). Public domain (NASA).",
+  "credit": "Sources: NASA, Webb launch page and release of 25 December 2021 (Ariane 5 from ELA-3, Kourou, 12:20 UTC; the solar array unfolding about 30 minutes after launch; \"the world's largest and most complex space science observatory\"); NASA Webb blog, 27 December 2021, written with ESA (about 6,200 kg; boosters off 2 min 14 s and fairing 3 min 19 s after liftoff; separation about 27 minutes); NASA Webb blog, 27 December 2021, More than you wanted to know about Webb's mid-course corrections (the thrusters \"can only push Webb away from the Sun, not back toward the Sun\", so the launch aims short); Petersen et al., NASA mid-course correction paper, NTRS 20220010207 (the launch slightly under-energetic by design; MCC-1a from 00:50 UTC on 26 December, planned 3,895 s, about 20 m/s; MCC-1b from 00:20 UTC on 28 December, 567 s; MCC-2 from 19:00 UTC on 24 January 2022, 297 s, the L2 insertion, no separate burn); NASA Webb blog, 28 December 2021 to 8 January 2022 (the aft sunshield pallet lowered by about 7:27 p.m. EST on 28 December, after the forward one; the tower extended 48 inches, finished about 4:24 p.m. EST on 29 December; the second sunshield mid-boom out about 10:13 p.m. EST on 31 December; sunshield fifth layer tensioned about 11:59 a.m. EST on 4 January; secondary mirror latched about 11:51 a.m. EST on 5 January, the lock confirmed about 12:23 p.m.; the second primary-mirror wing latched 1:17 p.m. EST on 8 January, all major deployments complete); STScI JWST User Documentation, JWST orbit (a halo orbit 250,000 to 832,000 km from L2, up to 520,000 km out of the ecliptic, period about six months); NASA, Webb's mirror (6.5 m, 18 segments) and sunshield (about the size of a tennis court). Estimate: the delta-v (low Earth orbit plus a lunar-distance injection). Schematic on /fly: the transfer path and the halo orbit's shape (its size follows STScI). Public domain (NASA).",
   "links": [
     {
       "l": "James Webb Space Telescope — Wikipedia",
@@ -91,7 +91,8 @@
   "flight": {
     "launch": {
       "vehicle_stage": "Ariane 5 upper stage",
-      "source": "NASA Webb blog, 27 December 2021: liftoff 12:20 UTC from ELA-3; boosters off 2 min 14 s and fairing 3 min 19 s after liftoff; separation about 27 minutes after liftoff. One upper-stage burn of about 16 minutes straight to the transfer (ArianeGroup VA256 kit)."
+      "source": "NASA Webb blog, 27 December 2021: liftoff 12:20 UTC from ELA-3; boosters off 2 min 14 s and fairing 3 min 19 s after liftoff; separation about 27 minutes after liftoff. One upper-stage burn of about 16 minutes straight to the transfer (ArianeGroup VA256 kit).",
+      "departure": "direct"
     },
     "events": [
       {
@@ -110,7 +111,7 @@
         "met_days": 0.01875,
         "type": "separation",
         "label": "Webb separates",
-        "description": "Released about 27 minutes after liftoff, about 1,400 km up."
+        "description": "Released about 27 minutes after liftoff."
       },
       {
         "met_days": 0.0208,
@@ -131,6 +132,24 @@
         "description": "A burn of 9 min 27 s from 00:20 UTC on 28 December."
       },
       {
+        "met_days": 3.5049,
+        "type": "phasing",
+        "label": "Sunshield pallets lowered",
+        "description": "The forward sunshield pallet came down on 28 December and the aft one at about 00:27 UTC on 29 December."
+      },
+      {
+        "met_days": 4.3778,
+        "type": "phasing",
+        "label": "Tower extended",
+        "description": "The deployable tower lifted the telescope about 1.2 m clear of the spacecraft, done at about 21:24 UTC on 29 December."
+      },
+      {
+        "met_days": 6.6201,
+        "type": "phasing",
+        "label": "Mid-booms extended",
+        "description": "The second of the two booms was out at about 03:13 UTC on 1 January, pulling the sunshield to its full width."
+      },
+      {
         "met_days": 10.1938,
         "type": "phasing",
         "label": "Sunshield deployed",
@@ -140,7 +159,7 @@
         "met_days": 11.2104,
         "type": "phasing",
         "label": "Secondary mirror",
-        "description": "The secondary mirror was locked in place at about 17:23 UTC on 5 January."
+        "description": "The secondary mirror latched at about 16:51 UTC on 5 January; engineers confirmed the lock at about 17:23."
       },
       {
         "met_days": 14.2479,

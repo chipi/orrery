@@ -522,6 +522,90 @@ function sunshieldLayer(
 }
 
 /**
+ * Webb's deployments after launch, [start, end] in days after the 12:20 UTC liftoff on
+ * 2021-12-25 (NASA Webb blog posts of each day; ESA for the solar array; sources and the UTC
+ * times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md). Where a post gives only the end,
+ * the start is estimated from the motion's usual length (the pallets take 18 to 20 min): both
+ * pallets, the momentum flap, layers 1 and 2 (layer 2's end too), layer 4 (no time published, placed on 4 Jan before layer 5), and the
+ * starboard wing (NASA's coverage from 14:00 UTC). The solar array's end is an estimate too.
+ */
+export const JWST_DEPLOY = {
+  solarArray: [0.0196, 0.0217],
+  palletFwd: [3.2368, 3.2507],
+  palletAft: [3.491, 3.5049],
+  tower: [4.1007, 4.3778],
+  flap: [5.055, 5.0694],
+  boomPort: [6.2569, 6.3951],
+  boomStbd: [6.466, 6.6201],
+  layers: [
+    [9.1111, 9.3528],
+    [9.3674, 9.4188],
+    [9.4361, 9.4854],
+    [9.95, 10.06],
+    [10.0903, 10.1938],
+  ],
+  secondary: [11.1056, 11.188],
+  wingPort: [13.0528, 13.2854],
+  wingStbd: [14.0694, 14.2479],
+} as const;
+
+/** How far a deployment has gone at `days`: 0 before its start, 1 after its end, eased between. */
+function deployK([a, b]: readonly [number, number], days: number): number {
+  const t = Math.min(1, Math.max(0, (days - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+}
+
+/** The model's moving parts, found by name after the /fly merge (named parts are kept). */
+interface JwstParts {
+  array: THREE.Object3D;
+  palletFwd: THREE.Object3D;
+  palletAft: THREE.Object3D;
+  sunshield: THREE.Object3D;
+  layers: THREE.Object3D[];
+  flap: THREE.Object3D;
+  ote: THREE.Object3D;
+  tower: THREE.Object3D;
+  secondary: THREE.Object3D;
+  lowerLeg: THREE.Object3D;
+  wingPort: THREE.Object3D;
+  wingStbd: THREE.Object3D;
+}
+
+/** Folded at launch to deployed by `days` after liftoff (JWST_DEPLOY). */
+function setJwstDeploy(p: JwstParts, days: number): void {
+  const k = (w: readonly [number, number]) => deployK(w, days);
+  p.array.rotation.x = (Math.PI / 2) * (1 - k(JWST_DEPLOY.solarArray));
+  p.palletFwd.rotation.z = (Math.PI / 2) * (1 - k(JWST_DEPLOY.palletFwd));
+  p.palletAft.rotation.z = (-Math.PI / 2) * (1 - k(JWST_DEPLOY.palletAft));
+  // The membranes ride folded in the pallets; each pallet lays its half out along the length,
+  // each mid-boom draws one side out across the width.
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const kf = k(JWST_DEPLOY.palletFwd);
+  p.sunshield.visible = days >= JWST_DEPLOY.palletFwd[0];
+  const xMax = lerp(1.3, 10.6, kf);
+  const xMin = -lerp(1.3, 10.6, k(JWST_DEPLOY.palletAft));
+  const zMin = -lerp(0.6, 7.1, k(JWST_DEPLOY.boomPort));
+  const zMax = lerp(0.6, 7.1, k(JWST_DEPLOY.boomStbd));
+  p.sunshield.scale.set((xMax - xMin) / 21.2, 1, (zMax - zMin) / 14.2);
+  p.sunshield.position.set((xMax + xMin) / 2, 0, (zMax + zMin) / 2);
+  // Slack, the layers lie together on the first; tensioned, each stands at its own height.
+  p.layers.forEach((m, i) => {
+    const kl = k(JWST_DEPLOY.layers[i]);
+    m.position.y = ((m.userData.slackDy as number) ?? 0) * (1 - kl);
+  });
+  p.flap.scale.y = lerp(0.05, 1, k(JWST_DEPLOY.flap));
+  const kt = k(JWST_DEPLOY.tower);
+  p.ote.position.y = -1.22 * (1 - kt);
+  p.tower.scale.y = lerp(0.16, 1, kt);
+  // The secondary mirror rides folded up above the primary and swings down onto its tripod.
+  const ks = k(JWST_DEPLOY.secondary);
+  p.secondary.rotation.x = -1.75 * (1 - ks);
+  p.lowerLeg.visible = ks > 0.97;
+  p.wingPort.rotation.y = (-Math.PI / 2) * (1 - k(JWST_DEPLOY.wingPort));
+  p.wingStbd.rotation.y = (Math.PI / 2) * (1 - k(JWST_DEPLOY.wingStbd));
+}
+
+/**
  * JWST: the five sunshield membranes (kite 21.2 × 14.2 m, purple-pink bound edges) over the
  * amber-wrapped bus; above them the 18 gold hexagons of the 6.5 m mirror (a centre of twelve and a
  * folded-out wing of three each side) on the black backplane, and the secondary mirror on its
@@ -546,12 +630,15 @@ export function buildJwst(): THREE.Group {
   }
   box(bus, M.black, 2.6, 0.1, 2.2, 0, 0.02, 0);
   // Fixed flat solar panel and the sun-side flap on the +z edge; both face the sun (down).
+  // Hinged at the bus's edge: it rode folded down against the bus until after separation.
   const pan = solarWing(bus);
+  pan.name = 'jwst-solar-array';
+  pan.position.set(0, 0.62, 1.3);
   const sp = cellPanel(M, 2.5, 3.4, 10, 14);
   sp.rotation.x = Math.PI / 2;
-  sp.position.set(0, 0.62, 2.9);
+  sp.position.set(0, 0, 1.6);
   pan.add(sp);
-  box(pan, M.alu, 0.1, 0.1, 1.4, 0, 0.6, 1.9);
+  box(pan, M.alu, 0.1, 0.1, 1.4, 0, -0.02, 0.6);
   // Small high-gain antenna and star trackers.
   const hga = dish(M.white, M.dark, 0.42);
   hga.position.set(-1.1, 1.62, -0.5);
@@ -561,30 +648,46 @@ export function buildJwst(): THREE.Group {
   for (const x of [0.5, 1.0]) box(bus, M.black, 0.3, 0.25, 0.3, x, 1.7, -0.7);
   add(g, bus);
 
-  // The unitised pallets and the tower through the sunshield.
+  // The unitised pallets, hinged at the bus (they rode folded up against the telescope), and the
+  // tower through the sunshield, which pushed the telescope 1.22 m up.
+  const pallets: THREE.Group[] = [];
   for (const s of [-1, 1]) {
-    box(g, M.gold, 1.2, 1.1, 2.2, s * 2.3, 1.55, 0);
-    box(g, M.black, 0.1, 0.8, 1.8, s * 2.95, 1.55, 0);
+    const pal = new THREE.Group();
+    pal.name = s > 0 ? 'jwst-pallet-fwd' : 'jwst-pallet-aft';
+    pal.position.set(s * 1.7, 1.55, 0);
+    box(pal, M.gold, 1.2, 1.1, 2.2, s * 0.6, 0, 0);
+    box(pal, M.black, 0.1, 0.8, 1.8, s * 1.25, 0, 0);
+    add(g, pal);
+    pallets.push(pal);
   }
-  cyl(g, M.dark, 0.55, 0.55, 1.55, 3.0, 0, 0, 12);
+  const tower = new THREE.Group();
+  tower.name = 'jwst-tower';
+  tower.position.y = 1.55;
+  cyl(tower, M.dark, 0.55, 0.55, 0, 1.45, 0, 0, 12);
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * Math.PI * 2 + 0.78;
     strut(
-      g,
+      tower,
       M.black,
-      V(Math.sin(a) * 0.9, 1.55, Math.cos(a) * 0.9),
-      V(Math.sin(a) * 0.45, 3.0, Math.cos(a) * 0.45),
+      V(Math.sin(a) * 0.9, 0, Math.cos(a) * 0.9),
+      V(Math.sin(a) * 0.45, 1.45, Math.cos(a) * 0.45),
       0.035,
       6,
     );
   }
+  add(g, tower);
 
   // Sunshield: five membranes stacked with the hot one nearest the bus, booms under them.
   const sun = new THREE.Group();
   sun.name = 'sunshield';
   const ys = [1.75, 1.98, 2.22, 2.46, 2.7];
-  ys.forEach((y, i) => {
-    sun.add(sunshieldLayer(M, y, 0.1 + i * 0.02, i + 3, i === 0 ? M.kapton : M.shield));
+  const layers = ys.map((y, i) => {
+    const layer = sunshieldLayer(M, y, 0.1 + i * 0.02, i + 3, i === 0 ? M.kapton : M.shield);
+    layer.name = `jwst-sunshield-layer-${i + 1}`;
+    // Slack before tensioning: lying a hand's width over the first layer.
+    layer.userData.slackDy = ys[0] + 0.03 * i - y;
+    sun.add(layer);
+    return layer;
   });
   strut(sun, M.black, V(0, 1.66, -7.1), V(0, 1.66, 7.1), 0.04, 6);
   strut(sun, M.black, V(-10.6, 1.66, 0), V(10.6, 1.66, 0), 0.04, 6);
@@ -592,10 +695,18 @@ export function buildJwst(): THREE.Group {
     box(sun, M.gold, 0.22, 0.12, 4.2, s * 10.7, 1.7, 0);
     box(sun, M.white, 0.5, 0.5, 0.5, s * 10.5, 1.75, 0);
   }
-  // Momentum-trim flap on the rear edge.
-  box(sun, M.foil, 3.4, 1.6, 0.04, 0, 2.5, -7.3);
-  strut(sun, M.black, V(0, 1.7, -7.1), V(0, 3.2, -7.3), 0.03, 6);
+  // Momentum-trim flap on the rear edge, folded flat until it swung up.
+  const flap = new THREE.Group();
+  flap.name = 'jwst-flap';
+  flap.position.set(0, 1.7, -7.3);
+  box(flap, M.foil, 3.4, 1.6, 0.04, 0, 0.8, 0);
+  strut(flap, M.black, V(0, 0, 0.2), V(0, 1.5, 0), 0.03, 6);
+  sun.add(flap);
   add(g, sun);
+  // The telescope rides the tower: it stood 1.22 m lower until the tower extended.
+  const ote = new THREE.Group();
+  ote.name = 'jwst-ote';
+  add(g, ote);
 
   // Telescope on the tower: the primary mirror group.
   const mir = new THREE.Group();
@@ -615,10 +726,14 @@ export function buildJwst(): THREE.Group {
   const backGeo = new THREE.CylinderGeometry(R, R, 0.18, 6);
   backGeo.rotateY(Math.PI / 6);
   backGeo.rotateX(Math.PI / 2);
+  // The wings fold about a hinge between the centre block and the outer column.
+  const HINGE_X = 1.735;
   const wingL = new THREE.Group();
   wingL.name = 'mirror-wing-left';
+  wingL.position.x = -HINGE_X;
   const wingR = new THREE.Group();
   wingR.name = 'mirror-wing-right';
+  wingR.position.x = HINGE_X;
   for (const [q, r] of cells) {
     const x = 1.5 * R * q * 1.012;
     const y = Math.sqrt(3) * R * (r + q / 2) * 1.012;
@@ -635,10 +750,11 @@ export function buildJwst(): THREE.Group {
     const back = new THREE.Mesh(backGeo, M.beryl);
     back.position.z = -0.1;
     s.add(back);
-    s.position.set(x, y, 0);
+    const wing = Math.abs(q) === 2 ? (q > 0 ? wingR : wingL) : null;
+    s.position.set(wing ? x - wing.position.x : x, y, 0);
     seg.push(s);
     // Outer columns (|x| beyond the centre block) are the wings.
-    (Math.abs(q) === 2 ? (q > 0 ? wingR : wingL) : mir).add(s);
+    (wing ?? mir).add(s);
   }
   // Wings: a hinge pivot at the centre block's edge (here already unfolded flat).
   mir.add(wingL, wingR);
@@ -653,30 +769,49 @@ export function buildJwst(): THREE.Group {
   box(mir, M.beryl, 3.0, 0.25, 0.3, 0, -3.6, -0.6);
   mir.position.set(0, CY, 0);
   mir.rotation.x = -0.1;
-  add(g, mir);
-  // Secondary mirror on the three-legged tripod.
+  add(ote, mir);
+  // Secondary mirror on the three-legged tripod, hinged at the two upper legs' feet.
   const tipZ = 7.2;
-  const tip = V(0, CY + 0.2, tipZ);
-  for (const [x, y] of [
-    [-2.55, 2.0],
-    [2.55, 2.0],
-    [0, -2.9],
-  ])
-    strut(g, M.black, V(x, CY + y, 0.1), tip, 0.055, 8);
+  const hinge = V(0, CY + 2.0, 0.1);
+  const smss = new THREE.Group();
+  smss.name = 'jwst-secondary';
+  smss.position.copy(hinge);
+  add(ote, smss);
+  const tip = V(0, CY + 0.2, tipZ).sub(hinge);
+  for (const x of [-2.55, 2.55]) strut(smss, M.black, V(x, 0, 0), tip, 0.055, 8);
+  const lowerLeg = new THREE.Group();
+  lowerLeg.name = 'jwst-secondary-lower-leg';
+  strut(lowerLeg, M.black, V(0, CY - 2.9, 0.1), V(0, CY + 0.2, tipZ), 0.055, 8);
+  add(ote, lowerLeg);
   const sec = new THREE.Group();
   cyl(sec, M.black, 0.5, 0.4, 0, 0.5, 0, 0, 16);
-  const sm = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.05, 20), M.mirror);
-  sm.rotation.x = Math.PI / 2;
-  sm.position.z = -0.0;
   sec.rotation.x = Math.PI / 2;
   sec.position.copy(tip);
   sec.position.z += 0.2;
-  add(g, sec);
-  sm.position.set(0, CY + 0.2, tipZ - 0.1);
+  add(smss, sec);
+  const sm = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.05, 20), M.mirror);
+  sm.position.copy(tip);
+  sm.position.z -= 0.1;
   sm.rotation.x = Math.PI / 2;
-  sm.material = M.mirror;
-  add(g, sm);
-  return finish(g, JWST_H);
+  add(smss, sm);
+  const out = finish(g, JWST_H);
+  const parts: JwstParts = {
+    array: pan,
+    palletFwd: pallets[1],
+    palletAft: pallets[0],
+    sunshield: sun,
+    layers,
+    flap,
+    ote,
+    tower,
+    secondary: smss,
+    lowerLeg,
+    wingPort: wingL,
+    wingStbd: wingR,
+  };
+  // /fly folds the observatory at launch and opens it on the real days (`deployCraftAt`).
+  out.userData.deployAt = (days: number) => setJwstDeploy(parts, days);
+  return out;
 }
 
 /** An n-sided wrap of crinkled foil sheets round the y axis, alternating two blankets. */

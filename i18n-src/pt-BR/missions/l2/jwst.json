@@ -5,7 +5,7 @@
   "delta_v": "~12,5 km/s (para uma transferência rumo ao ponto L2 Sol-Terra; estimativa)",
   "type": "OBSERVATÓRIO ESPACIAL INFRAVERMELHO · ATIVO",
   "first": "Nas palavras da NASA, o maior e mais complexo observatório de ciência espacial do mundo",
-  "description": "O Telescópio Espacial James Webb, construído pela NASA com a ESA e a Agência Espacial Canadense, deixou Kourou, na Guiana Francesa, em um Ariane 5 em 25 de dezembro de 2021 às 12:20 UTC. O foguete o soltou cerca de 27 minutos após a decolagem, a cerca de 1.400 km de altitude, a caminho do ponto L2 Sol-Terra, a cerca de 1,5 milhão de km além da Terra, no lado oposto ao Sol, e seu painel solar se desdobrou poucos minutos depois. O Ariane mirou um pouco curto de propósito, porque os propulsores do Webb só podem empurrá-lo para longe do Sol, nunca de volta em direção a ele: uma queima de 65 minutos, meio dia depois do início do voo, fez a maior parte da correção, e uma segunda queima, menor, em 28 de dezembro a refinou. Nas duas semanas seguintes o Webb se desdobrou sozinho: o escudo solar de cinco camadas ficou totalmente tensionado em 4 de janeiro, o espelho secundário travou no lugar no dia seguinte, e em 8 de janeiro a segunda ala do espelho primário se travou, concluindo todos os desdobramentos principais. Em 24 de janeiro de 2022, 30 dias após o lançamento, uma queima de 297 segundos colocou o Webb em sua órbita de halo ao redor de L2, de onde estuda as primeiras galáxias, o nascimento de estrelas e as atmosferas de planetas ao redor de outras estrelas.",
+  "description": "O Telescópio Espacial James Webb, construído pela NASA com a ESA e a Agência Espacial Canadense, deixou Kourou, na Guiana Francesa, em um Ariane 5 em 25 de dezembro de 2021 às 12:20 UTC. O foguete o soltou cerca de 27 minutos após a decolagem, a caminho do ponto L2 Sol-Terra, a cerca de 1,5 milhão de km além da Terra, no lado oposto ao Sol, e seu painel solar se desdobrou poucos minutos depois. O Ariane mirou um pouco curto de propósito, porque os propulsores do Webb só podem empurrá-lo para longe do Sol, nunca de volta em direção a ele: uma queima de 65 minutos, meio dia depois do início do voo, fez a maior parte da correção, e uma segunda queima, menor, em 28 de dezembro a refinou. Nas duas semanas seguintes o Webb se desdobrou sozinho: o escudo solar de cinco camadas ficou totalmente tensionado em 4 de janeiro, o espelho secundário travou no lugar no dia seguinte, e em 8 de janeiro a segunda ala do espelho primário se travou, concluindo todos os desdobramentos principais. Em 24 de janeiro de 2022, 30 dias após o lançamento, uma queima de 297 segundos colocou o Webb em sua órbita de halo ao redor de L2, de onde estuda as primeiras galáxias, o nascimento de estrelas e as atmosferas de planetas ao redor de outras estrelas.",
   "events": [
     {
       "met": 0,
@@ -22,7 +22,7 @@
     {
       "met": 0.01875,
       "label": "WEBB SE SEPARA",
-      "note": "Cerca de 27 min após a decolagem, a cerca de 1.400 km de altitude.",
+      "note": "Cerca de 27 min após a decolagem.",
       "type": "nominal"
     },
     {
@@ -44,6 +44,24 @@
       "type": "nominal"
     },
     {
+      "met": 3.5049,
+      "label": "PALETES DO ESCUDO SOLAR BAIXADOS",
+      "note": "O palete traseiro desceu por volta das 00:27 UTC de 29 de dezembro, depois do dianteiro.",
+      "type": "nominal"
+    },
+    {
+      "met": 4.3778,
+      "label": "TORRE ESTENDIDA",
+      "note": "Afastou o telescópio cerca de 1,2 m da nave; concluída por volta das 21:24 UTC de 29 de dezembro.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.6201,
+      "label": "BRAÇOS CENTRAIS ESTENDIDOS",
+      "note": "O segundo braço ficou estendido por volta das 03:13 UTC de 1º de janeiro, abrindo o escudo solar em toda a sua largura.",
+      "type": "nominal"
+    },
+    {
       "met": 10.1938,
       "label": "ESCUDO SOLAR DESDOBRADO",
       "note": "A quinta camada foi tensionada por volta das 16:59 UTC de 4 de janeiro.",
@@ -52,7 +70,7 @@
     {
       "met": 11.2104,
       "label": "ESPELHO SECUNDÁRIO",
-      "note": "Travado no lugar por volta das 17:23 UTC de 5 de janeiro.",
+      "note": "Travado por volta das 16:51 UTC de 5 de janeiro; a trava confirmada às 17:23.",
       "type": "nominal"
     },
     {

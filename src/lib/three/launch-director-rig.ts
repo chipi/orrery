@@ -158,7 +158,7 @@ export function createLaunchDirector(o: LaunchDirectorOptions): LaunchDirector {
         asc.stackSpan,
       );
       if (opts?.camera !== false) {
-        const p = dp.pose;
+        const p = asc.onboardPose ?? dp.pose;
         asc.camera.position.set(p.px, p.py, p.pz);
         asc.camera.lookAt(p.tx, p.ty, p.tz);
         asc.camera.fov = p.fov;

@@ -24,10 +24,16 @@
   import { onLayerChange } from '$lib/science-layers';
   import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
   import { buildOrbitCraft } from '$lib/three/orbit-craft';
-  import { fitCraft, flyCraftInOrbit } from '$lib/three/fly-craft';
+  import { fitCraft, flyCraftInOrbit, reflectCraft } from '$lib/three/fly-craft';
+  import { heroEnvironment } from '$lib/three/hero-materials';
   import { coastAltitudeKm, type EarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
   import { lastBurnIndex } from '$lib/orbital/l2-transfer';
-  import { beatCoastFractions, flightBeats } from '$lib/fly/flight-beats';
+  import {
+    beatCoastFractions,
+    beatEventFor,
+    closeCraftDays,
+    flightBeats,
+  } from '$lib/fly/flight-beats';
   import type { L2TransferScene, L2CamDebug } from '$lib/three/fly-l2-transfer-scene';
 
   interface Props {
@@ -43,7 +49,7 @@
     t?: number;
     externalClock?: boolean;
     /** The mission's events (localised), for the signature beats' captions. */
-    events?: ReadonlyArray<{ label?: string; note?: string }>;
+    events?: ReadonlyArray<{ met: number; label?: string; note?: string }>;
     /** Seconds from liftoff to orbit insertion: the coast starts there, the HUD's MET at liftoff. */
     insertMetS?: number;
   }
@@ -105,7 +111,7 @@
   }));
   let beatEvent = $derived.by(() => {
     const live = beats.find(({ f }) => coastFraction >= f.fromF && coastFraction <= f.toF);
-    return live ? (events[live.b.event] ?? null) : null;
+    return live ? beatEventFor(live.b, events) : null;
   });
   // The L2 cruise (Roman): days flown, days to the insertion, the last correction burn made.
   let metDays = $derived(metS / 86400);
@@ -148,9 +154,13 @@
 
   onMount(() => {
     let cancelled = false;
+    // A craft filmed close (Webb unfolding) reflects a studio environment on its metal, so the
+    // gold reads as gold; the rest of the scene keeps its plain sunlight.
+    let closeCraft: ReturnType<typeof fitCraft> | null = null;
     const start = (obj: LeoCoastScene | L2TransferScene) => {
       sceneObj = obj;
       ar = createAscentRenderer(container, obj);
+      if (closeCraft) reflectCraft(closeCraft, heroEnvironment(ar.renderer));
       if (debugOn && typeof window !== 'undefined') {
         window.__flyCoastCamDebug = () => sceneObj?.getCameraDebug() ?? null;
       }
@@ -180,9 +190,12 @@
             burnsDays: l2.burnsDays,
             point: l2.point,
             departDays: l2.departDays,
+            closeDays: closeCraftDays(coast.missionId) ?? undefined,
             buildCraft: () => {
               const craft = flyCraftInOrbit(coast.missionId);
-              return craft ? fitCraft(craft, 1) : null;
+              const fitted = craft ? fitCraft(craft, 1) : null;
+              if (closeCraftDays(coast.missionId)) closeCraft = fitted;
+              return fitted;
             },
             earthTextureUrl: `${base}/textures/2k_earth_daymap.jpg`,
             moonTextureUrl: `${base}/textures/2k_moon.jpg`,

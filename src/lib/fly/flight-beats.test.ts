@@ -27,10 +27,11 @@ describe('flight beats', () => {
         expect(b.source.length, id).toBeGreaterThan(20);
         expect(b.event, id).toBeGreaterThanOrEqual(-1);
         if (b.view === 'whole_earth' || b.view === 'landed' || b.view === 'liftoff') continue;
-        if (b.view === 'flyby' || b.view === 'milestone') continue;
+        if (b.view === 'flyby' || b.view === 'milestone' || b.view === 'separation') continue;
         const coast = getEarthOrbitCoast(id);
         expect(coast, id).toBeTruthy();
-        expect(b.insertMetS, id).toBeGreaterThan(0);
+        // An L2 cruise counts from liftoff (Webb), so its insertion can be 0.
+        expect(b.insertMetS, id).toBeGreaterThanOrEqual(getEarthOrbitCoast(id)?.l2 ? 0 : 1);
         const f = beatCoastFractions(b, coast!.coastDurationS);
         expect(f.fromF, id).toBeGreaterThan(0);
         expect(f.toF, id).toBeLessThan(1);

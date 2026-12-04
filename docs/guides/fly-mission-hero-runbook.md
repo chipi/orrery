@@ -299,7 +299,7 @@ empty cislunar cruise were left as they are.
 
 ### Board 13
 
-James Webb Space Telescope. Not yet approved. Heroes: the separation from the Ariane 5 at
+James Webb Space Telescope. Approved and built (operator, 2026-12-04). Heroes: the separation from the Ariane 5 at
 T+27 min; the unfolding from day 3 to day 14, close on the craft, ending on the last mirror wing
 latching. Between them, while Webb is still near Earth, the low-orbit coast's glowing Earth
 (operator, 2026-12-04). Defects the board shows:
@@ -311,6 +311,14 @@ latching. Between them, while Webb is still near Earth, the low-orbit coast's gl
    it left the rocket folded.
 4. The cruise model is fully unfolded (sunshield and mirror) from day 0.
 5. From 0.85 of the timeline to the end (about 15 %), the film is one frozen frame at T+30 d 06 h.
+
+As built: the liftoff in daylight (the launch now linked to the mission); one upper-stage burn to
+T+24:46 and a coast to the separation at T+27:07, seen from the stage's camera with Webb folded;
+the departure framed past the glowing Earth; a staged model that unfolds on the sourced times, the
+camera close on the craft and the clock slowed at each step, with captions on the pallets, the
+tower, the mid-booms, the sunshield, the secondary mirror and the last wing. Defect 5 did not
+reproduce paused (0.85 of the bar is T+16 d 12 h, 0.95 is T+26 d 17 h): the board's sampler
+resumed play while it waited, and the log-paced last 16 days pass in about 6 s.
 
 ![Board 13: James Webb Space Telescope](fly-storyboards/storyboard-13-jwst.webp)
 

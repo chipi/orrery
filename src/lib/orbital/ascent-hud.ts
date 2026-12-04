@@ -102,13 +102,18 @@ export function secoTimeS(summary: {
 }
 
 /** The status line between SECO and a delayed separation on a flight with no injection beat:
- *  null before SECO (the caller falls back to `ascentStatus`), COAST, then SPACECRAFT SEP. */
+ *  null before SECO (the caller falls back to `ascentStatus`), COAST, then SPACECRAFT SEP. On a
+ *  direct ascent (`burnEndT`, upperStageBurnEndFor) the stage is still firing until then: the
+ *  burn's label first. */
 export function separationCoastStatus(
   t: number,
   secoT: number,
   payloadSepT: number | undefined,
+  burnEndT?: number,
+  burnLabel = 'ORBITAL INJECTION',
 ): string | null {
   if (payloadSepT === undefined || t < secoT) return null;
+  if (burnEndT !== undefined && t < burnEndT) return burnLabel;
   return t < payloadSepT ? 'COAST' : 'SPACECRAFT SEP';
 }
 

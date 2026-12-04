@@ -224,6 +224,13 @@ export interface LaunchProfile {
    * Overrides `payloadSeparationDelayS` for that mission.
    */
   payloadSeparationDelayByMissionS?: Record<string, number>;
+  /**
+   * A direct ascent (`flight.launch.departure: 'direct'`): the upper stage keeps burning past the
+   * integrated SECO, where the model reaches orbit, straight onto the transfer and cuts off at
+   * this mission time (s); separation follows at SECO + the separation delay. Keyed by mission id
+   * (Webb on VA256: cutoff T+24:46, separation T+27:07).
+   */
+  upperStageBurnEndByMissionS?: Record<string, number>;
   /** A suborbital flight: the final stage cuts off when the perigee reaches `perigeeAltM`
    *  (negative = below the surface), short of orbit (0.9.11 F3, Starship Flight 5). */
   suborbitalCutoff?: { perigeeAltM: number };
@@ -1734,6 +1741,14 @@ export function payloadSeparationDelayFor(
     (missionId ? profile.payloadSeparationDelayByMissionS?.[missionId] : undefined) ??
     profile.payloadSeparationDelayS
   );
+}
+
+/** When a direct ascent's upper stage cuts off (mission s), or undefined for every other flight. */
+export function upperStageBurnEndFor(
+  profile: Pick<LaunchProfile, 'upperStageBurnEndByMissionS'>,
+  missionId: string | undefined,
+): number | undefined {
+  return missionId ? profile.upperStageBurnEndByMissionS?.[missionId] : undefined;
 }
 
 /** The profile this mission flies: the vehicle's, with the mission's own launch merged over it

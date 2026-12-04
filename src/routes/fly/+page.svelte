@@ -126,7 +126,14 @@
   import { trajectoryType, type TrajectoryType } from '$lib/fly/trajectory-type';
   import { missionSignature, missionTone } from '$lib/fly/mission-direction';
   import { LANDED_HOLD_S } from '$lib/fly/landed-hold';
-  import { beatCaptionEvent, flightBeats, frameBeatAt } from '$lib/fly/flight-beats';
+  import {
+    beatCaptionEvent,
+    coastBeatAt,
+    coastBeatMet,
+    beatEventFor,
+    flightBeats,
+    frameBeatAt,
+  } from '$lib/fly/flight-beats';
   import { inEarthrise } from '$lib/orbital/cislunar/earthrise-shot';
   import {
     applyMissionToPage,
@@ -217,6 +224,7 @@
   import {
     integrateAscent,
     payloadSeparationDelayFor,
+    upperStageBurnEndFor,
     profileForMission,
     landingsEndS,
     landingsFor,
@@ -315,6 +323,15 @@
     const e = b ? missionEvents.find((x) => x.met === 0) : null;
     return b && e ? { ...e, spanS: b.spanS } : null;
   });
+  // The separation beat (Webb off the Ariane 5): the launch holds past it, a clean frame.
+  let separationBeat = $derived(
+    flightBeats(mission.id ?? '').find((x) => x.view === 'separation') ?? null,
+  );
+  let separationBeatEvent = $derived.by(() => {
+    const b = separationBeat;
+    const e = b ? beatEventFor(b, missionEvents) : null;
+    return b && e ? { ...e, atS: b.metS, spanS: b.spanS } : null;
+  });
   // /fly's event list adds the planned burns, so a landed beat's event is found by its time, not
   // its index in the mission file. The first captions touchdown; a second (Chang'e 3) the rover's
   // roll-off.
@@ -332,6 +349,17 @@
   // clears to the picture, and the mission's own event captions it (flight-beats.ts).
   let frameBeat = $derived.by(() =>
     flyAct === 'cruise' ? frameBeatAt(mission.id ?? '', met) : null,
+  );
+  let launchSepBeat = $derived.by(
+    () =>
+      flyAct === 'ascent' &&
+      !!separationBeat &&
+      launchT >= separationBeat.metS &&
+      launchT <= separationBeat.metS + separationBeat.spanS,
+  );
+  // A coast beat (Webb unfolding, Glenn's fireflies) clears the frame the same way.
+  let coastBeat = $derived.by(() =>
+    flyAct === 'coast' ? coastBeatAt(mission.id ?? '', coastMetDays) : null,
   );
   // Apollo 8's Earthrise is a hero shot through the crew's lens: a clean frame like a beat.
   let earthriseCam: { readonly earthriseMet: number | null } | null = $state.raw(null);
@@ -2023,7 +2051,10 @@
           launchSummaryFly.totalDurationS,
           launchInjectionBurn,
           launchSepDelayS,
-          launchProfile ? landingsEndS(landingsFor(launchProfile, mission.id)) : 0,
+          Math.max(
+            launchProfile ? landingsEndS(landingsFor(launchProfile, mission.id)) : 0,
+            separationBeat ? separationBeat.metS + separationBeat.spanS : 0,
+          ),
           secoTimeS(launchSummaryFly),
         )
       : 540,
@@ -2212,6 +2243,10 @@
               launchInjectionBurn,
               launchSepDelayS,
               launchProfile ? landingsFor(launchProfile, mission.id) : [],
+              [],
+              launchProfile && !launchInjectionBurn
+                ? upperStageBurnEndFor(launchProfile, mission.id)
+                : undefined,
             ).map((b) => ({
               label: hudLabel(b.label),
               t: toAscentBar(b.t),
@@ -3786,6 +3821,7 @@
     onCut={seamCut}
     externalClock={true}
     liftoffCaption={liftoffBeatEvent}
+    separationCaption={separationBeatEvent}
     onComplete={() => {
       // ascent → coast (Tier-1 Earth-orbit: loop Earth → re-entry) or → cruise
       // (interplanetary transfer). The reducer forks on earthCoast; showCoast /
@@ -3814,7 +3850,7 @@
       coast={earthCoast}
       missionName={mission.name}
       agency={mission.agency ?? mission.agency_full ?? ''}
-      {hudHidden}
+      hudHidden={hudHidden || coastBeat != null}
       onToggleHud={toggleHud}
       externalClock={true}
       t={coastFrac}
@@ -4189,7 +4225,7 @@
 <div
   class="fly"
   class:hud-hidden={hudHidden}
-  class:beat-frame={(frameBeat || earthriseFrame) && !epilogueActive}
+  class:beat-frame={(frameBeat || earthriseFrame || coastBeat || launchSepBeat) && !epilogueActive}
 >
   <!-- Mobile HUD-collapse toggle. Always rendered, hidden on desktop
        via CSS @media. Tapping it hides hud-stack + capcom-panel so the
@@ -4436,6 +4472,12 @@
     <div class="beat-title" data-testid="fly-beat-title">
       <span class="beat-name">{mission.name}</span>
       <span class="beat-met">T+{Math.floor(met)}d{beatDate ? ` · ${beatDate}` : ''}</span>
+    </div>
+  {:else if coastBeat}
+    <div class="beat-title" data-testid="fly-beat-title">
+      <span class="beat-name">{mission.name}</span>
+      <span class="beat-met">T+{coastBeatMet(coastInsertMetS, coastMetDays, !!earthCoast?.l2)}</span
+      >
     </div>
   {/if}
   {#if flybyBeatEvent?.note && !epilogueActive}

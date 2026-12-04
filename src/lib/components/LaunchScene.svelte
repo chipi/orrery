@@ -48,6 +48,7 @@
     landingsEndS,
     landingsFor,
     payloadSeparationDelayFor,
+    upperStageBurnEndFor,
     recoveryFor,
     sampleAscentAt,
     type AscentSummary,
@@ -154,6 +155,9 @@
     onCut?: () => void;
     /** The launch's beat (flight-beats.ts): told over the first `spanS` seconds off the pad. */
     liftoffCaption?: { label?: string; note?: string; spanS: number } | null;
+    /** A separation beat (flight-beats.ts): the launch holds `spanS` seconds past the separation
+     *  at `atS`, a clean frame from the upper stage's own camera, and the caption tells it. */
+    separationCaption?: { label?: string; note?: string; atS: number; spanS: number } | null;
   }
   let {
     profile,
@@ -170,6 +174,7 @@
     onDirectorDebug,
     onCut,
     liftoffCaption = null,
+    separationCaption = null,
   }: Props = $props();
 
   /** The active director shot (data-director-shot). */
@@ -197,12 +202,25 @@
   /** The flight's published SECO → separation delay (backlog F1, L63 per mission); used without
    *  an injection beat. The same value /fly's play-bar markers use. */
   const separationDelayS = $derived(payloadSeparationDelayFor(profile, mission.missionId) ?? 0);
+  /** A direct ascent's upper-stage cutoff: the stage fires on from SECO to here (Webb, VA256). */
+  const directBurnEndT = $derived(
+    injection ? undefined : upperStageBurnEndFor(profile, mission.missionId),
+  );
   /** This flight's booster landings (0.9.11 F2): a beat each, and the landing inset. */
   const landings = $derived(landingsFor(profile, mission.missionId));
   /** End of the launch phase — SECO, or the end of the injection beat when present, held
    *  until the last landing inset closes. */
   const ascentEnd = $derived(
-    launchActEndS(duration, injection, separationDelayS, landingsEndS(landings), secoT),
+    launchActEndS(
+      duration,
+      injection,
+      separationDelayS,
+      Math.max(
+        landingsEndS(landings),
+        separationCaption ? separationCaption.atS + separationCaption.spanS : 0,
+      ),
+      secoT,
+    ),
   );
   /** When the spacecraft separates, if not at SECO. */
   const payloadSepT = $derived(payloadSepTFor(duration, injection, separationDelayS, secoT));
@@ -216,7 +234,11 @@
     }),
   );
   /** Kick stage actually firing (drives the plume). */
-  const injectionFiring = $derived(!!injection && t >= injectionBurnStart && t < injectionBurnEnd);
+  const injectionFiring = $derived(
+    directBurnEndT !== undefined
+      ? t >= secoT && t < directBurnEndT
+      : !!injection && t >= injectionBurnStart && t < injectionBurnEnd,
+  );
   /** The whole post-SECO injection window (coast, burn, separation) — the HUD stage line. */
   const injectionBeatActive = $derived(!!injection && t >= duration && t < injectionEnd);
   /** The injection callout: parking coast and burn. Once the burn ends the status line
@@ -271,7 +293,14 @@
   // spacecraft separation when the mission leaves orbit.
   // (One source with the markers on /fly's play bar: $lib/orbital/flight-plan-beats.)
   const planBeats = $derived(
-    buildPlanBeats(summary, injection, separationDelayS, landings, SHED_EVENTS[profile.id]),
+    buildPlanBeats(
+      summary,
+      injection,
+      separationDelayS,
+      landings,
+      SHED_EVENTS[profile.id],
+      directBurnEndT,
+    ),
   );
   /** The inset shows the first landing (Falcon Heavy's two side boosters are one entry). */
   const insetLanding = $derived(landings[0]);
@@ -502,6 +531,12 @@
    *  has the frame (operator, W6 2026-11-25); hovering a panel brings it back. */
   const HUD_RECEDE_AFTER_S = 20;
   const hudRecede = $derived(t > HUD_RECEDE_AFTER_S);
+  /** The separation beat playing: a clean frame (flight-beats.ts). */
+  const sepBeatLive = $derived(
+    !!separationCaption &&
+      t >= separationCaption.atS &&
+      t <= separationCaption.atS + separationCaption.spanS,
+  );
   const progressPct = $derived(
     Math.max(0, Math.min(1, toSceneT(coastWarp, t) / sceneDuration)) * 100,
   );
@@ -510,7 +545,7 @@
       ? (injectionPhaseStatus(t, duration, injectionBurnLabel(injection.burnType)) ??
           ascentStatus(t, beats))
       : (directInsertionCoastStatus(t, summary.events) ??
-          separationCoastStatus(t, secoT, payloadSepT) ??
+          separationCoastStatus(t, secoT, payloadSepT, directBurnEndT) ??
           ascentStatus(t, beats)),
   );
 
@@ -558,6 +593,7 @@
       boosterCount: profile.boosters?.count ?? 0,
       boosterAirLitCount: profile.boosters?.airLitCount ?? 0,
       payloadSepT,
+      onboardSepS: separationCaption?.spanS,
       sceneTime: (x: number) => toSceneT(coastWarp, x),
       payloadInBay: profile.payloadInBay === true,
       fairingJettisonS: profile.fairingJettisonS,
@@ -807,11 +843,11 @@
 
 <div
   class="launch"
-  class:hud-hidden={hudHidden}
+  class:hud-hidden={hudHidden || sepBeatLive}
   class:external={externalClock}
   data-testid="launch-scene"
   data-director-shot={directorShot}
-  class:recede={hudRecede}
+  class:recede={hudRecede && !hudHidden && !sepBeatLive}
 >
   <div class="stage" bind:this={container}></div>
 
@@ -898,6 +934,12 @@
     >
   </div>
 
+  {#if separationCaption?.note && sepBeatLive}
+    <p class="beat-caption" data-testid="launch-beat-caption">
+      {#if separationCaption.label}<b>{separationCaption.label}</b>{/if}
+      {separationCaption.note}
+    </p>
+  {/if}
   {#if liftoffCaption?.note && t >= 0 && t <= liftoffCaption.spanS}
     <p class="beat-caption" data-testid="launch-beat-caption">
       {#if liftoffCaption.label}<b>{liftoffCaption.label}</b>{/if}

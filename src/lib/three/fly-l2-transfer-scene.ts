@@ -27,6 +27,7 @@ import { createLayeredStarField } from './star-field';
 import type { FlightPhaseScene, ForceKey } from './flight-phase-scene';
 import type { CoastCamDebug } from './fly-leo-coast-scene';
 import { portraitFov } from './phone-framing';
+import { deployCraftAt } from './fly-craft';
 import { moonPhase } from '$lib/physics/ephemeris/moon-observer';
 import {
   HALO_SCHEMATIC_KM,
@@ -41,6 +42,8 @@ import {
 const R_EARTH_KM = 6371;
 const R_MOON_KM = 1737;
 const FOV = 46;
+/** The camera's distance from the craft in the close shots (km; the model is enlarged to match). */
+const CLOSE_KM = 600;
 
 /** The /fly cruise palette (fly-helio-mission): the trajectory blue, flown bright and ahead dim;
  *  the violet of a second leg for the loop round L2; the body-orbit grey for the Moon's orbit. */
@@ -75,6 +78,9 @@ export interface L2TransferSceneOptions {
   departDays?: number;
   /** The craft model (the /fleet showcase), shown while the camera is near it. */
   buildCraft?: () => THREE.Group | null;
+  /** Days the camera holds close on the craft (Webb unfolding, flight-beats `craft_close`); with
+   *  any, the departure is close too: the craft leaving with the Earth large behind it. */
+  closeDays?: readonly [number, number];
   earthTextureUrl?: string;
   moonTextureUrl?: string;
 }
@@ -407,6 +413,7 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
     });
   }
   craftDot.visible = craftModel == null;
+  const mirrorPart = opts.closeDays ? (craftModel?.getObjectByName('mirror') ?? null) : null;
   craftHolder.visible = craftModel != null;
   scene.add(craftHolder);
 
@@ -422,6 +429,7 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
     placeMoon(days);
     moonDot.position.copy(moon.position);
     const craftPos = curve.getPointAt(share);
+    if (craftModel) deployCraftAt(craftModel, days);
     craftDot.position.copy(craftPos);
     setFlown(Math.round(share * pathPts.length));
 
@@ -442,30 +450,97 @@ export function createL2TransferScene(opts: L2TransferSceneOptions): L2TransferS
       Math.log(distNear) +
       (Math.log(distMid) - Math.log(distNear)) * pullOut +
       (Math.log(distFar) - Math.log(distMid)) * wide;
-    const dist = Math.exp(logD);
+    let dist = Math.exp(logD);
     // Near the Earth the camera sits sunward of the craft, so its lit side shows; it swings to
     // the high three-quarter view of the whole system as it pulls back.
     const dir = new THREE.Vector3(0.9 * sunSide, 0.35, 0.8)
       .normalize()
       .lerp(new THREE.Vector3(-0.25, 0.62, 1).normalize(), pullOut)
       .normalize();
+    // Close on the craft: leaving, beyond it with the Earth behind; unfolding, on its cold side
+    // (away from the Sun, before the mirror), drifting slowly round it.
+    const close = opts.closeDays;
+    const kDepart = close ? 1 - smooth(0.3, 0.8, days) : 0;
+    const kUnfold = close
+      ? smooth(close[0] - 0.35, close[0], days) * (1 - smooth(close[1], close[1] + 0.4, days))
+      : 0;
+    const kClose = Math.max(kDepart, kUnfold);
+    let craftShare = 0.09 - 0.035 * pullOut;
+    if (kClose > 0) {
+      const departing = kDepart >= kUnfold;
+      let closeLook: THREE.Vector3;
+      let closeDir: THREE.Vector3;
+      let closeDist: number;
+      if (departing) {
+        // From the side and a little sunward, as the low-orbit coast does: the Earth half lit,
+        // its air glowing at the limb, with the craft in front of it on its way out.
+        closeLook = craftPos.clone().multiplyScalar(0.62);
+        closeDir = new THREE.Vector3(0.35 * sunSide, 0.3, 1).normalize();
+        closeDist = Math.max(craftPos.length(), 8_000) * 1.5 + 9_000;
+      } else {
+        const ph = (days - (close ? close[0] : 0)) * 0.45;
+        // The mirror's steps close in on the mirror itself (the secondary, then the wings).
+        const kMirror = smooth(10.6, 11.0, days);
+        closeLook = craftPos.clone();
+        if (mirrorPart && kMirror > 0) {
+          craftHolder.updateMatrixWorld(true);
+          closeLook.lerp(mirrorPart.getWorldPosition(new THREE.Vector3()), kMirror);
+        }
+        closeDir = new THREE.Vector3(
+          -sunSide * (0.55 + 0.25 * Math.sin(ph)),
+          0.42,
+          0.78 + 0.2 * Math.cos(ph),
+        )
+          .normalize()
+          // The mirror's last days face the camera: the wings swing up into the frame.
+          .lerp(new THREE.Vector3(-sunSide * 0.3, 0.22, 1).normalize(), smooth(12.4, 13.0, days))
+          .normalize();
+        closeDist = CLOSE_KM * (1 - 0.35 * smooth(10.6, 11.0, days));
+      }
+      dir.lerp(closeDir, kClose).normalize();
+      dist = Math.exp(Math.log(dist) + (Math.log(closeDist) - Math.log(dist)) * kClose);
+      // The aim leaves the close subject only as far as the pulled-back frame still holds it.
+      const off = lookAt
+        .clone()
+        .sub(closeLook)
+        .multiplyScalar(1 - kClose);
+      const len = off.length();
+      off.clampLength(0, dist * 0.22 + len * (1 - kClose) ** 3);
+      lookAt.copy(closeLook).add(off);
+      craftShare += ((departing ? 0.2 : 0.62) - craftShare) * kClose;
+    }
     camera.position.copy(lookAt).addScaledVector(dir, dist);
+    // Close on the unfolding the frame rolls so the sunshield lies below the telescope.
+    camera.up
+      .set(0, 1, 0)
+      .lerp(new THREE.Vector3(-sunSide, 0.15, 0), kUnfold)
+      .normalize();
     camera.lookAt(lookAt);
     camera.near = Math.max(10, dist * 0.002);
     camera.far = dist * 4 + 8e6;
     camera.updateProjectionMatrix();
 
     // The model at a fixed share of the view, enlarged like every /fly subject: large beside the
-    // craft, smaller once the shot holds the whole system.
+    // craft, smaller once the shot holds the whole system. Its sunshield faces the Sun.
     const camToCraft = camera.position.distanceTo(craftPos);
     craftHolder.position.copy(craftPos);
-    craftHolder.scale.setScalar(camToCraft * (0.09 - 0.035 * pullOut));
+    craftHolder.scale.setScalar(camToCraft * craftShare);
+    craftHolder.rotation.z = (sunSide * Math.PI) / 2;
     // The markers stand in for the Earth and the Moon only once they are too small to see.
     const camToEarth = camera.position.length();
     earthDot.visible = R_EARTH_KM / camToEarth < 0.012;
     moonDot.visible = R_MOON_KM / camera.position.distanceTo(moon.position) < 0.006;
     earthLabel.position.set(0, -Math.max(R_EARTH_KM * 1.6, camToEarth * 0.03), 0);
-    shotName = wide > 0.5 ? 'to-l2' : pullOut > 0.5 ? 'earth-moon' : 'depart';
+    shotName =
+      kClose > 0.5
+        ? kDepart >= kUnfold
+          ? 'depart-close'
+          : 'craft-close'
+        : wide > 0.5
+          ? 'to-l2'
+          : pullOut > 0.5
+            ? 'earth-moon'
+            : 'depart';
     fraction = f;
   }
 

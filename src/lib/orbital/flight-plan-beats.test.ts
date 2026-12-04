@@ -62,6 +62,17 @@ describe('buildPlanBeats — the flight plan shared by the HUD list and the play
     expect(buildPlanBeats(summary, null).map((b) => b.label)).not.toContain('SPACECRAFT SEP');
   });
 
+  it('moves SECO to the real cutoff of a direct ascent, with no parking orbit (Webb, VA256)', () => {
+    const seco = summary.events.filter((e) => e.type === 'seco').at(-1)!.t;
+    const beats = buildPlanBeats(summary, null, 1025, [], [], seco + 891);
+    const labels = beats.map((b) => b.label);
+    expect(labels.filter((l) => l === 'SECO')).toHaveLength(1);
+    expect(labels).not.toContain('PARKING ORBIT');
+    expect(labels).not.toContain('ORBIT');
+    expect(beats.find((b) => b.label === 'SECO')?.t).toBe(seco + 891);
+    expect(beats.at(-1)).toEqual({ label: 'SPACECRAFT SEP', t: seco + 1025 });
+  });
+
   it('adds BOOSTER LANDING / TOWER CATCH at touchdown, in time order (0.9.11 F2)', () => {
     const seco = summary.totalDurationS;
     const beats = buildPlanBeats(summary, null, 0, [

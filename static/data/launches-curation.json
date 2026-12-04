@@ -296,6 +296,13 @@
       "reason": "Buran 1K1, the only Buran flight; GCAT names the launch after the orbiter's serial (OK-1K No. 711)",
       "added_by": "W12 Buran 1K1 (Site 110 card, 2026-11-29)",
       "added_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "launch_id": "2021-12-25-ariane-5eca-jwst",
+      "orrery_mission_ref": "jwst",
+      "reason": "James Webb Space Telescope (the source names it JWST)",
+      "added_by": "operator decision 2026-12-04 (board 13: JWST launch light from its real time)",
+      "added_at": "2026-12-04T00:00:00Z"
     }
   ],
   "first_flight_configs": [

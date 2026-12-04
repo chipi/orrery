@@ -30,13 +30,14 @@ import {
   sepProgress,
   PAYLOAD_SEP_HOLD_S,
   type AscentCameraTuning,
+  type CameraPose,
   type AscentShotName,
   type ShotWindow,
 } from '$lib/orbital/ascent-cameras';
 import { buildInterplanetarySpacecraft } from '$lib/three/interplanetary-spacecraft-models';
 import { buildCapsuleById } from '$lib/three/capsule-models';
 import { buildLanderCruiseCraft } from '$lib/three/lander-cruise-models';
-import { flyAscentStack, flyCraft } from '$lib/three/fly-craft';
+import { deployCraftAt, flyAscentStack, flyCraft } from '$lib/three/fly-craft';
 import { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
 import { buildLauncherModel, type LauncherLook } from '$lib/three/launcher-models';
 import {
@@ -96,6 +97,9 @@ export interface AscentSceneOptions {
    *  injection burn it rides the stage through the burn and separates at its end, as on a
    *  real flight. The scene's clock (s.t) runs past the last physics state for this. */
   payloadSepT?: number;
+  /** Seconds after the separation the camera rides the upper stage, looking up the stack at the
+   *  departing spacecraft (Webb, filmed by the Ariane 5's own camera). */
+  onboardSepS?: number;
   /** Mission time → the launch act's play clock (launch-coast-warp; identity when absent): a
    *  dropped stage drifts away over play-clock seconds, so the Shuttle's tank does not vanish
    *  in the first half-second of the compressed coast. */
@@ -141,6 +145,9 @@ export interface AscentScene extends FlightPhaseScene<AscentState> {
   /** The part of the body axis still flying, as of the last setState() (km from the stack's
    *  base): the whole stack, then from the upper stage's base once the first stage has gone. */
   readonly stackSpan: readonly [number, number];
+  /** The upper stage's own camera through a separation beat (`onboardSepS`), else null: a
+   *  director lets it win over its planned shot. */
+  readonly onboardPose: CameraPose | null;
   /** Re-light the plume on the upper stage for the post-SECO injection burn
    *  (RFC-034 §3.1). Driven by the clock (not the clamped physics state, which
    *  freezes at SECO). */
@@ -818,8 +825,10 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const isCapsulePayload = payload.userData.isCapsule === true;
   // A showcase craft's solar arrays (tagged by the family builders), stowed until separation.
   const payloadArrays: THREE.Object3D[] = [];
+  let foldsItself = false;
   payload.traverse((o) => {
     if (o.userData.solarArray) payloadArrays.push(o);
+    if (typeof o.userData.deployAt === 'function') foldsItself = true;
   });
   // …except the Soviet/Chinese capsules, which rode under a nose fairing that
   // jettisoned once past the atmosphere. They still separate at SECO like any
@@ -1146,6 +1155,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     fov: number;
   } | null = null;
   let lastFocus: { x: number; y: number; z: number } | null = null;
+  let onboard: CameraPose | null = null;
   const K_POS = 0.13; // camera-position ease (smooth dolly / pan)
   const K_TGT = 0.45; // look-at ease — fast, so the subject stays framed
   const K_FOV = 0.13; // fov ease (smooth zoom)
@@ -1372,6 +1382,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     // Payload separation. Two regimes: crewed capsules ride exposed on top;
     // everything else rides folded under a jettisonable fairing.
     const pp = sepProgress(s.t, payloadSepT, PAYLOAD_SEP_HOLD_S);
+    deployCraftAt(payload, Math.max(0, s.t) / 86_400);
     // A showcase craft's arrays open in orbit, after separation — never on the climb.
     for (const a of payloadArrays) a.visible = pp > 0;
     stowedPayload.position.y = payloadBaseY;
@@ -1422,7 +1433,12 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       const exposed = fairingT != null ? s.t >= fairingT : s.stageIndex < 0;
       const separated = payloadSepT != null && s.t >= payloadSepT;
       if (rideshare) rideshare.visible = exposed && !bay;
-      payload.position.y = payloadBaseY + pp * vehLen * 1.1;
+      // A craft that folds itself drifts off slowly (Webb: a few of its own lengths in the
+      // minutes the upper stage's camera watched), not sprung a vehicle length away.
+      payload.position.y =
+        foldsItself && payloadSepT != null
+          ? payloadBaseY + Math.max(0, s.t - payloadSepT) * vehLen * 0.006
+          : payloadBaseY + pp * vehLen * 1.1;
       if (isExposedAfterFairing) {
         // Orion: in the open from the abort-tower jettison, wings folded; they open in
         // Earth orbit (Artemis I: ~T+18 min, before TLI), so midway through the parking
@@ -1436,10 +1452,16 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
             : payloadSepT;
         setWingDeploy(payload, sepProgress(s.t, wingT, WING_DEPLOY_S));
       } else {
-        stowedPayload.visible = exposed && !separated && !bay;
-        payload.visible = separated || (payloadSepT == null && exposed && !bay);
-        payload.rotation.y = s.t * 0.12;
-        deployPayload(payload, sepProgress(s.t, payloadSepT, PAYLOAD_DEPLOY_S));
+        // A craft that folds itself (`deployAt`: Webb) rides as it flew, folded on the stage.
+        stowedPayload.visible = exposed && !separated && !bay && !foldsItself;
+        payload.visible = separated || ((payloadSepT == null || foldsItself) && exposed && !bay);
+        if (foldsItself) {
+          // It drifted off without a spin (no sprung release).
+          payload.rotation.y = separated ? (s.t - (payloadSepT ?? 0)) * 0.004 : 0;
+        } else {
+          payload.rotation.y = s.t * 0.12;
+          deployPayload(payload, sepProgress(s.t, payloadSepT, PAYLOAD_DEPLOY_S));
+        }
       }
       if (bay) {
         // Out through the open bay doors, not off the nose.
@@ -1461,7 +1483,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       upperStage.rotation.set(pp * 2.0, 0, pp * 1.0);
       upperStage.scale.setScalar(1 - 0.34 * pp);
     } else {
-      upperStage.position.y = -pp * vehLen * 1.4;
+      upperStage.position.y = foldsItself ? 0 : -pp * vehLen * 1.4;
     }
     if (shipIsCraft) {
       payload.visible = false;
@@ -1497,7 +1519,8 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     // Separation bursts — the visible pyro/pusher event at each sep plane.
     boosterBurst.update(sepProgress(s.t, stagingT, BURST_S));
     fairingBurst.update(sepProgress(s.t, fairingT, BURST_S));
-    payloadBurst.update(sepProgress(s.t, payloadSepT, BURST_S));
+    // Webb left without a flash: springs pushed it off, no pyrotechnic cloud on the camera.
+    payloadBurst.update(foldsItself ? 0 : sepProgress(s.t, payloadSepT, BURST_S));
 
     // Plume: only while a stage burns; re-parent to the firing stage,
     // flicker the length, taper in vacuum.
@@ -1642,6 +1665,33 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     camera.position.set(camS.px + ax, camS.py + ay, camS.pz);
     camera.lookAt(camS.tx + ax, camS.ty + ay, camS.tz);
     camera.fov = camS.fov;
+    // The upper stage's own camera at its rim, looking up the stack at the spacecraft leaving it.
+    if (
+      opts.onboardSepS &&
+      payloadSepT != null &&
+      s.t >= payloadSepT &&
+      s.t <= payloadSepT + opts.onboardSepS
+    ) {
+      vehicle.updateMatrixWorld(true);
+      // Just outside the stage's top rim, the side toward the Earth, looking up the stack and a
+      // little down, so the limb sits in the lower frame as in the footage.
+      const rim = vehicle.localToWorld(
+        new THREE.Vector3(
+          -upperStageRadius * 1.7,
+          payloadBaseY + upperStage.position.y - vehLen * 0.04,
+          upperStageRadius * 0.5,
+        ),
+      );
+      const at = payload.getWorldPosition(new THREE.Vector3());
+      at.y -= rim.distanceTo(at) * 0.22;
+      onboard = { px: rim.x, py: rim.y, pz: rim.z, tx: at.x, ty: at.y, tz: at.z, fov: 52 };
+      camera.position.copy(rim);
+      camera.lookAt(at);
+      camera.fov = 52;
+      camS = null;
+    } else {
+      onboard = null;
+    }
     camera.updateProjectionMatrix();
 
     lastState = s;
@@ -1725,6 +1775,9 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     },
     get focus() {
       return lastFocus;
+    },
+    get onboardPose() {
+      return onboard;
     },
     get stackSpan() {
       return lastSpan;

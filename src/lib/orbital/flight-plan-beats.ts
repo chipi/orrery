@@ -34,9 +34,19 @@ export function buildPlanBeats(
   landings: (Pick<PartRecovery, 'outcome' | 'timeClass'> & { touchdownS: number })[] = [],
   /** Parts the flight lost on the way up (launch-shed-events.ts). */
   shed: readonly { label: string; t: number }[] = [],
+  /** A direct ascent's upper-stage cutoff (upperStageBurnEndFor): the model's SECO is where it
+   *  reaches orbit, not where the real stage cut off, so SECO moves to this time. */
+  burnEndT?: number,
 ): PlanBeat[] {
   const duration = summary.totalDurationS;
-  const beats = buildAscentBeats(summary);
+  const ascent = buildAscentBeats(summary);
+  const beats =
+    burnEndT === undefined
+      ? ascent
+      : [
+          ...ascent.filter((b) => b.label !== 'SECO' && b.label !== 'ORBIT'),
+          { label: 'SECO', t: burnEndT },
+        ];
   const plan: PlanBeat[] = [
     { label: 'LIFTOFF', t: 0 },
     // ORBIT and SECO land on the same second: the cutoff is the beat.

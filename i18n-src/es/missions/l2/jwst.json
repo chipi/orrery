@@ -5,7 +5,7 @@
   "delta_v": "~12,5 km/s (hacia una transferencia al punto L2 Sol-Tierra; estimación)",
   "type": "OBSERVATORIO ESPACIAL INFRARROJO · ACTIVO",
   "first": "En palabras de la NASA, el mayor y más complejo observatorio de ciencia espacial del mundo",
-  "description": "El telescopio espacial James Webb, construido por la NASA con la ESA y la Agencia Espacial Canadiense, partió de Kourou, en la Guayana Francesa, en un Ariane 5 el 25 de diciembre de 2021 a las 12:20 UTC. El cohete lo liberó unos 27 minutos después del despegue, a unos 1400 km de altura, rumbo al punto L2 Sol-Tierra, a unos 1,5 millones de km más allá de la Tierra, en el lado opuesto al Sol, y su panel solar se desplegó pocos minutos después. El Ariane apuntó algo corto a propósito, porque los propulsores de Webb solo pueden empujarlo alejándolo del Sol, nunca de vuelta hacia él: un encendido de 65 minutos medio día después del inicio del vuelo hizo la mayor parte de la corrección, y un segundo encendido, menor, el 28 de diciembre la afinó. Durante las dos semanas siguientes Webb se desplegó por sí mismo: el escudo solar de cinco capas quedó totalmente tensado el 4 de enero, el espejo secundario se fijó en su sitio al día siguiente, y el 8 de enero la segunda ala del espejo primario se enclavó, con lo que se completaron todos los despliegues principales. El 24 de enero de 2022, 30 días después del lanzamiento, un encendido de 297 segundos situó a Webb en su órbita de halo alrededor de L2, desde donde estudia las primeras galaxias, el nacimiento de las estrellas y las atmósferas de planetas de otras estrellas.",
+  "description": "El telescopio espacial James Webb, construido por la NASA con la ESA y la Agencia Espacial Canadiense, partió de Kourou, en la Guayana Francesa, en un Ariane 5 el 25 de diciembre de 2021 a las 12:20 UTC. El cohete lo liberó unos 27 minutos después del despegue, rumbo al punto L2 Sol-Tierra, a unos 1,5 millones de km más allá de la Tierra, en el lado opuesto al Sol, y su panel solar se desplegó pocos minutos después. El Ariane apuntó algo corto a propósito, porque los propulsores de Webb solo pueden empujarlo alejándolo del Sol, nunca de vuelta hacia él: un encendido de 65 minutos medio día después del inicio del vuelo hizo la mayor parte de la corrección, y un segundo encendido, menor, el 28 de diciembre la afinó. Durante las dos semanas siguientes Webb se desplegó por sí mismo: el escudo solar de cinco capas quedó totalmente tensado el 4 de enero, el espejo secundario se fijó en su sitio al día siguiente, y el 8 de enero la segunda ala del espejo primario se enclavó, con lo que se completaron todos los despliegues principales. El 24 de enero de 2022, 30 días después del lanzamiento, un encendido de 297 segundos situó a Webb en su órbita de halo alrededor de L2, desde donde estudia las primeras galaxias, el nacimiento de las estrellas y las atmósferas de planetas de otras estrellas.",
   "events": [
     {
       "met": 0,
@@ -22,7 +22,7 @@
     {
       "met": 0.01875,
       "label": "WEBB SE SEPARA",
-      "note": "Unos 27 min después del despegue, a unos 1400 km de altura.",
+      "note": "Unos 27 min después del despegue.",
       "type": "nominal"
     },
     {
@@ -44,6 +44,24 @@
       "type": "nominal"
     },
     {
+      "met": 3.5049,
+      "label": "PLATAFORMAS DEL ESCUDO SOLAR BAJADAS",
+      "note": "La plataforma trasera bajó hacia las 00:27 UTC del 29 de diciembre, después de la delantera.",
+      "type": "nominal"
+    },
+    {
+      "met": 4.3778,
+      "label": "TORRE EXTENDIDA",
+      "note": "Separó el telescopio unos 1,2 m de la nave; terminada hacia las 21:24 UTC del 29 de diciembre.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.6201,
+      "label": "BRAZOS CENTRALES EXTENDIDOS",
+      "note": "El segundo brazo quedó extendido hacia las 03:13 UTC del 1 de enero y estiró el escudo solar a todo su ancho.",
+      "type": "nominal"
+    },
+    {
       "met": 10.1938,
       "label": "ESCUDO SOLAR DESPLEGADO",
       "note": "La quinta capa se tensó hacia las 16:59 UTC del 4 de enero.",
@@ -52,7 +70,7 @@
     {
       "met": 11.2104,
       "label": "ESPEJO SECUNDARIO",
-      "note": "Fijado en su sitio hacia las 17:23 UTC del 5 de enero.",
+      "note": "Enclavado hacia las 16:51 UTC del 5 de enero; el bloqueo se confirmó a las 17:23.",
       "type": "nominal"
     },
     {

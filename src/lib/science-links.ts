@@ -96,8 +96,8 @@ export function classifyMission(m: MissionScienceInput): MissionClass {
       return entry ? 'lunar-lander' : 'lunar-orbiter';
     case 'MARS':
       return entry ? 'mars-lander' : 'mars-orbiter';
-    case 'L2':
     // L1 (LISA Pathfinder) earns the same picks: the Lagrange points, the transfer, its corrections.
+    case 'L2':
     case 'L1':
       return 'l2-observatory';
     default:

@@ -184,19 +184,10 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
   // the entire planets layer (rings + bodies) in lockstep.
   const planetOrbitLines: THREE.LineLoop[] = [];
   PLANETS.forEach((p) => {
-    const inc = (p.inc * Math.PI) / 180;
     const pts: THREE.Vector3[] = [];
-    // The real orbit (JPL elements as they stand today), so the planet rides its ring; Pluto, which
-    // the elements do not cover, keeps a circle.
-    const real = planetSceneOrbit(p.id, Date.now());
-    if (real) for (const [x, y, z] of real) pts.push(new THREE.Vector3(x, y, z));
-    else
-      for (let i = 0; i <= 128; i++) {
-        const a = (i / 128) * Math.PI * 2;
-        const x = Math.cos(a) * p.orbitR;
-        const zf = Math.sin(a) * p.orbitR;
-        pts.push(new THREE.Vector3(x, zf * Math.sin(inc), zf * Math.cos(inc)));
-      }
+    // The real orbit (the elements as they stand today), so the planet rides its ring.
+    for (const [x, y, z] of planetSceneOrbit(p.id, Date.now()))
+      pts.push(new THREE.Vector3(x, y, z));
     // 2026-06-03 user direction: "Make planet orbits look more
     // like moon orbits (more visible)." Bumped opacity 0.06 → 0.25
     // and tinted the line pale-blue to match the moon-orbit style.

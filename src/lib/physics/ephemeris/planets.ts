@@ -15,7 +15,10 @@ export type PlanetId =
 
 // [a, aDot, e, eDot, I, IDot, L, LDot, longPeri(ϖ), ϖDot, longNode(Ω), ΩDot]
 // a in AU (+ AU/century); angles in degrees (+ deg/century). J2000 epoch.
-const ELEMENTS: Record<PlanetId, number[]> = {
+/** A body the element table places: the eight planets (JPL's approximate elements) and Pluto. */
+export type OrbitBodyId = PlanetId | 'pluto';
+
+const ELEMENTS: Record<OrbitBodyId, number[]> = {
   mercury: [
     0.38709927, 0.00000037, 0.20563593, 0.00001906, 7.00497902, -0.00594749, 252.2503235,
     149472.67411175, 77.45779628, 0.16047689, 48.33076593, -0.12534081,
@@ -48,6 +51,14 @@ const ELEMENTS: Record<PlanetId, number[]> = {
     30.06992276, 0.00026291, 0.00859048, 0.00005105, 1.77004347, 0.00035372, -55.12002969,
     218.45945325, 44.96476227, -0.32241464, 131.78422574, -0.00508664,
   ],
+  // Not in JPL's approximate-elements table: Horizons' osculating heliocentric elements for Pluto
+  // (999) on 2026-12-04, held fixed (mean motion only). Within 0.15° of Horizons' Pluto from 1977
+  // to 2026 (0.1° at the New Horizons flyby); raw reply in
+  // docs/wip/2026-12-04-explore-paths/horizons/pluto-elements.txt.
+  pluto: [
+    39.05124049, 0, 0.24491076, 0, 16.98648311, 0, 238.41996261, 147.51699218, 222.05476115, 0,
+    110.16499611, 0,
+  ],
 };
 
 export interface Vec3 {
@@ -73,7 +84,7 @@ function wrap180(deg: number): number {
 }
 
 /** The orbit's elements at `jd` (radians, AU) and the rotation from its plane to the ecliptic. */
-function orbitAt(id: PlanetId, jd: number) {
+function orbitAt(id: OrbitBodyId, jd: number) {
   const t = centuriesSinceJ2000(jd);
   const el = ELEMENTS[id];
   const a = el[0] + el[1] * t;
@@ -105,7 +116,7 @@ function orbitAt(id: PlanetId, jd: number) {
  * Heliocentric J2000 ecliptic position of a planet (or the Earth–Moon
  * barycentre for `earth`), in AU, at the given Julian Day.
  */
-export function heliocentric(id: PlanetId, jd: number): Vec3 {
+export function heliocentric(id: OrbitBodyId, jd: number): Vec3 {
   const o = orbitAt(id, jd);
   return o.at(solveKepler(o.meanAnomaly, o.e));
 }
@@ -114,7 +125,7 @@ export function heliocentric(id: PlanetId, jd: number): Vec3 {
  * The whole orbit as the elements stand at `jd`: `n` points evenly spaced in eccentric anomaly,
  * the first repeated at the end, in AU. The planet at `jd` lies on it.
  */
-export function orbitPath(id: PlanetId, jd: number, n = 256): Vec3[] {
+export function orbitPath(id: OrbitBodyId, jd: number, n = 256): Vec3[] {
   const o = orbitAt(id, jd);
   return Array.from({ length: n + 1 }, (_, i) => o.at((i / n) * 2 * Math.PI));
 }

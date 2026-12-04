@@ -176,19 +176,23 @@
 
 <!-- The legend's title (IM1) with the (i) behind which the "why one plane" explanation sits:
      the WhyPopover, click-to-open, with its "Read full" link into /science. -->
+<!-- ALL PATHS: every path drawn faintly, not only the hovered / selected one. Its own row under
+     the legend's title on a desktop, beside the ICONIC MISSIONS chip in the phone's drawer. -->
+{#snippet showAllChip()}
+  <Chip
+    kind="toggle"
+    class="ui-chip--sub"
+    dot
+    active={iconic.state.showAll}
+    onclick={() => (iconic.state.showAll = !iconic.state.showAll)}
+    data-testid="paths-show-all"
+  >
+    {m.explore_paths_show_all()}
+  </Chip>
+{/snippet}
 {#snippet legendHead()}
   <div class="paths-legend-head">
     <p class="paths-legend-title">{m.explore_iconic_tagline_placeholder()}</p>
-    <Chip
-      kind="toggle"
-      class="ui-chip--sub"
-      dot
-      active={iconic.state.showAll}
-      onclick={() => (iconic.state.showAll = !iconic.state.showAll)}
-      data-testid="paths-show-all"
-    >
-      {m.explore_paths_show_all()}
-    </Chip>
     <span class="paths-legend-why" data-testid="paths-legend-why">
       <WhyPopover
         title={m.explore_why_plane()}
@@ -234,6 +238,7 @@
       aria-label={m.explore_trajectory_legend_aria()}
     >
       {@render legendHead()}
+      <div class="paths-legend-opts">{@render showAllChip()}</div>
       <!-- Hover brightens the arc + shows the tagline in the card beside the row but does NOT
            open the panel — click commits. Intentional after the 2026-06-19 render-storm from
            async getMission() on every mouseenter. The card is drawn at once; a separate live region
@@ -375,6 +380,7 @@
       >
         {m.ui_layer_paths()}
       </Chip>
+      {@render showAllChip()}
     </div>
     <div class="paths-legend" role="group" aria-label={m.explore_trajectory_legend_aria()}>
       {@render legendHead()}
@@ -537,7 +543,14 @@
     flex: none;
   }
   .iconic-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 8px;
+  }
+  .paths-legend-opts {
+    display: flex;
+    margin: 0 0 6px;
   }
   .paths-legend {
     pointer-events: auto;

@@ -44,7 +44,7 @@ import {
   type PlaceSlot,
 } from '$lib/universe/scene-pins';
 import { gravityAccel, logScaleLength, BODY_MASS_KG } from '$lib/orbit-overlays';
-import { PLANETS, planetSceneOrbit, planetScenePosition, realStartAngle } from '$lib/explore-scene';
+import { PLANETS, planetSceneOrbit, planetScenePosition } from '$lib/explore-scene';
 import { auToPx } from '$lib/scale';
 import { regimeShape, type RegimeShape } from '$lib/orbit-regime-geometry';
 import { buildRegimeHighlight } from '$lib/three/regime-highlight';
@@ -2458,13 +2458,9 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   };
 
   // ── 3D hover tooltip — mean orbital velocity (vis-viva at r=a) ──
-  // The /explore visualisation uses circular orbits at compressed
-  // radii (orbitR), not Keplerian r(t), so the live r is constant
-  // per planet. Vis-viva at r=a simplifies to sqrt(μ/a). When we
-  // ship a true Kepler simulation (slice 4+ for /fly), we'll plumb
-  // the current r through to this tooltip so it varies in real time
-  // along the orbit. Until then the value matches the panel's
-  // MEAN VELOCITY cell — which is intentional, not a bug.
+  // The planets stand at their real positions (JPL elements), so their distance from the Sun
+  // varies along the orbit; the tooltip still gives the MEAN speed, vis-viva at r = a =
+  // sqrt(μ/a), so it matches the panel's MEAN VELOCITY cell. Intentional, not a bug.
   const ray3dHover = new THREE.Raycaster();
   // Hover targets mirror click pickables minus the Sun (Sun has its
   // own hover handling via SunPanel) so dwarfs / comets / interstellar
@@ -3566,9 +3562,8 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   const planet2dPos = new Map<string, { x: number; y: number }>();
   const smallBody2dPos = new Map<string, { x: number; y: number }>();
 
-  // Test-only hook (#351 Layer 2-A): bodies no longer start at a fixed
-  // angle — `a0` is overwritten with each planet's real J2000 mean
-  // longitude — so e2e can't assume Earth sits at (W/2 + orbitR, H/2).
+  // Test-only hook (#351 Layer 2-A): bodies stand where they really are on the sim date (JPL
+  // elements), so e2e can't assume Earth sits at (W/2 + orbitR, H/2).
   // Expose the live 2D offset (canvas-centre-relative, CSS px) so a click
   // test can resolve a body's actual on-screen position deterministically:
   // screen = (canvas.width/2 + off.x, canvas.height/2 + off.y).
@@ -3879,9 +3874,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
       const isSel = bridge.selectedId === p.id;
       if (!isSel && !bridge.layers.orbits) return;
       ctx2.beginPath();
-      const ring = orbit2d.get(p.id);
-      if (ring) ring.forEach(([x, , z], i) => (i ? ctx2.lineTo(x, z) : ctx2.moveTo(x, z)));
-      else ctx2.arc(0, 0, p.orbitR, 0, Math.PI * 2);
+      orbit2d.get(p.id)!.forEach(([x, , z], i) => (i ? ctx2.lineTo(x, z) : ctx2.moveTo(x, z)));
       ctx2.strokeStyle = isSel ? 'rgba(80,112,255,0.55)' : 'rgba(255,255,255,0.18)';
       ctx2.lineWidth = isSel ? 1.5 : 1;
       ctx2.stroke();
@@ -4054,11 +4047,8 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     if (!bridge.layers.planets) planet2dPos.clear();
     if (bridge.layers.planets)
       PLANETS.forEach((p) => {
-        const ang = p.a0 + simT * ((2 * Math.PI) / p.period);
         const pr = Math.max(3, p.size2);
-        const real = planetScenePosition(p.id, simMs());
-        const px = real ? real[0] : Math.cos(ang) * p.orbitR;
-        const py = real ? real[2] : Math.sin(ang) * p.orbitR;
+        const [px, , py] = planetScenePosition(p.id, simMs());
         planet2dPos.set(p.id, { x: px, y: py });
 
         const isSel = bridge.selectedId === p.id;
@@ -4348,24 +4338,8 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   // chip reads a real calendar date. The date label is reformatted only
   // when the integer day (or locale) actually changes, to avoid churn.
   const simEpochMs = Date.now();
-  // #351 Layer 2-A — anchor the planet start-angles to the REAL sky.
-  // Overwrite the artistic a0 with each planet's real heliocentric
-  // ecliptic longitude for the page-load day: J2000 mean longitude +
-  // mean motion (circular 2-body — approximate, a few degrees off for
-  // the eccentric ones, consistent with the stylized orrery). simT=0
-  // stays "today"; small bodies / starfield are untouched. Reverting
-  // this whole block falls back to Layer 2-B's decorative angles.
-  for (const p of PLANETS) {
-    const angle = realStartAngle(p.id, p.period, simEpochMs, DAYS_PER_YEAR);
-    if (angle !== undefined) p.a0 = angle;
-  }
-  /** The 2D view's orbit rings: the 3D rings seen from above (JPL elements; Pluto a circle). */
-  const orbit2d = new Map(
-    PLANETS.flatMap((p) => {
-      const ring = planetSceneOrbit(p.id, simEpochMs, 128);
-      return ring ? [[p.id, ring] as const] : [];
-    }),
-  );
+  /** The 2D view's orbit rings: the 3D rings seen from above. */
+  const orbit2d = new Map(PLANETS.map((p) => [p.id, planetSceneOrbit(p.id, simEpochMs, 128)]));
   /** The sim date, in ms: page-load day plus simT years. */
   const simMs = () => simEpochMs + simT * DAYS_PER_YEAR * 86_400_000;
   let lastSimDayIndex = Number.NaN;
@@ -4540,17 +4514,9 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         }
 
         planetObjs.forEach(({ group, mesh, planet }, idx: number) => {
-          // Where the planet really is on the sim date (JPL elements, the paths' projection);
-          // Pluto, which the elements do not cover, keeps its circle.
-          const real = planetScenePosition(planet.id, simMs());
-          if (real) group.position.set(real[0], real[1], real[2]);
-          else {
-            const angle = planet.a0 + (2 * Math.PI * simT) / planet.period;
-            const inc = (planet.inc * Math.PI) / 180;
-            const x = Math.cos(angle) * planet.orbitR;
-            const zf = Math.sin(angle) * planet.orbitR;
-            group.position.set(x, zf * Math.sin(inc), zf * Math.cos(inc));
-          }
+          // Where the planet really is on the sim date (the elements, the paths' projection).
+          const [x, y, z] = planetScenePosition(planet.id, simMs());
+          group.position.set(x, y, z);
           // ADR-025: gate the per-frame axial spin under reduced-motion
           // alongside the orbit advance. The audit caught this bypass
           // in v1.0 — planets kept spinning even with simT frozen.

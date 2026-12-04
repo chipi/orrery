@@ -1,45 +1,28 @@
 /**
- * Heliocentric state of a body on the mean-element model, and the velocity vectors at both ends
- * of a Lambert transfer — shared by the porkchop grids (planets and moons).
+ * Heliocentric state of a body, and the velocity vectors at both ends of a Lambert transfer —
+ * shared by the porkchop grids (planets and moons).
  *
- * Positions are in the ecliptic plane, AU; velocities AU/yr (the grids' units, µ = MU_SUN).
- * `bodyHelioXY` is the same model as `mission-arc.destinationPos` (x/z → [x, y]).
+ * Positions come from JPL (`ephemeris/bodies.ts`: the planets' Keplerian elements, Horizons
+ * orbits for Pluto and the small bodies), projected onto the ecliptic: the grids solve Lambert
+ * in the plane (3D solver: issue #672). AU; velocities AU/yr (the grids' units, µ = MU_SUN).
  */
-import { eccentricAnomaly } from '../ephemeris/kepler';
-import { inclinedOrbitXY, type InclinedOrbit } from './inclined-orbit';
+import { bodyPosition, bodyVelocity } from '../ephemeris/bodies';
 
 export interface HelioBody {
-  a: number;
-  a0: number;
-  meanMotionRadPerDay: number;
-  e?: number;
-  varpi?: number;
-  orbit?: InclinedOrbit;
+  /** 'earth' or a destination id. */
+  id: string;
 }
 
-/** Position (AU) on `day` (days from J2000). Mean longitude L = a0 + n·day; mean anomaly
- *  M = L − ϖ → Kepler → true anomaly ν, at ecliptic longitude ν + ϖ (S2). e = 0 reduces
- *  exactly to [a·cos L, a·sin L]. */
+/** Position (AU) on `day` (days from 2000-01-01), in the ecliptic plane. */
 export function bodyHelioXY(day: number, body: HelioBody): [number, number] {
-  const e = body.e ?? 0;
-  if (body.orbit) return inclinedOrbitXY(day, body.a, e, body.meanMotionRadPerDay, body.orbit);
-  const L = body.a0 + body.meanMotionRadPerDay * day;
-  if (e === 0) return [body.a * Math.cos(L), body.a * Math.sin(L)];
-  const varpi = body.varpi ?? 0;
-  const E = eccentricAnomaly(L - varpi, e);
-  const r = body.a * (1 - e * Math.cos(E));
-  const nu = Math.atan2(Math.sqrt(1 - e * e) * Math.sin(E), Math.cos(E) - e);
-  return [r * Math.cos(nu + varpi), r * Math.sin(nu + varpi)];
+  const p = bodyPosition(body.id, day);
+  return [p.x, p.y];
 }
 
-/** Velocity (AU/yr) on `day`: central difference of `bodyHelioXY` over ±0.01 day — exact to
- *  ~1e-6 relative for every body the model places, eccentric or inclined. */
+/** Velocity (AU/yr) on `day`, in the ecliptic plane. */
 export function bodyHelioVelXY(day: number, body: HelioBody): [number, number] {
-  const h = 0.01;
-  const a = bodyHelioXY(day - h, body);
-  const b = bodyHelioXY(day + h, body);
-  const perYr = 365.25 / (2 * h);
-  return [(b[0] - a[0]) * perYr, (b[1] - a[1]) * perYr];
+  const v = bodyVelocity(body.id, day);
+  return [v.x * 365.25, v.y * 365.25];
 }
 
 /** Velocity vectors at r1 and r2 of the prograde conic with semi-latus rectum p through them

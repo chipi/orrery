@@ -1,57 +1,74 @@
 /**
- * /fly's planet positions (`destinationPos`, shared with the /plan porkchop grid and the Lab)
- * against the JPL Keplerian ephemeris the blueprints and the sky views use, 1970–2035.
+ * /fly's and /plan's body positions (`destinationPos`, `earthPos`, the porkchop grids'
+ * `bodyHelioXY`) against JPL Horizons: the planets come from JPL's Keplerian elements, Pluto and
+ * the small bodies from their Horizons orbits, in 3D (y = height above the ecliptic).
  *
- * Guards the 2026-11-06 fix: the planets were placed on circles of radius a, so Mercury sat up
- * to 24° from its real longitude, Mars 10.8°, the giants 5–6°, and flyby anchors missed the
- * mission dates' real geometry. With each planet's eccentricity the error is under 0.5°.
- * `scripts/fly/planet-model-check.ts` prints the same table.
+ * Reference vectors: JPL Horizons, heliocentric ecliptic J2000, AU, 00:00 TDB
+ * (Earth 399, Mars 499, Mercury 199, Pluto 999). Sim day 0 = 2000-01-01 00:00.
  */
 import { describe, expect, it } from 'vitest';
 import { destinationPos, earthPos, orbitPath } from './mission-arc';
-import { DESTINATIONS, type DestinationId } from './lambert-grid.constants';
-import { heliocentric, julianDay, type PlanetId } from '../ephemeris';
+import { bodyHelioXY } from './helio-state';
+import { DESTINATIONS, EARTH_ORBIT, type DestinationId } from './lambert-grid.constants';
 import { dateToSimDay } from '../../sim-day';
 
-const PLANETS = [
-  'mercury',
-  'venus',
-  'earth',
-  'mars',
-  'jupiter',
-  'saturn',
-  'uranus',
-  'neptune',
-] as const;
-const wrapDeg = (d: number) => ((d + 540) % 360) - 180;
-const lonDeg = (x: number, y: number) => (Math.atan2(y, x) * 180) / Math.PI;
+const HORIZONS: Array<[string, string, [number, number, number]]> = [
+  ['earth', '2000-01-01', [-0.168524648, 0.968783305, -0.00000412]],
+  ['earth', '2026-12-04', [0.313435699, 0.934575979, -0.000057942]],
+  ['mars', '2000-01-01', [1.390361066, -0.021009722, -0.034618014]],
+  ['mars', '2026-12-04', [-0.708243994, 1.463168759, 0.048028564]],
+  ['mercury', '2000-01-01', [-0.14072808, -0.443900958, -0.023345559]],
+  ['mercury', '2026-12-04', [-0.393670619, -0.117424764, 0.026509494]],
+  ['pluto', '2026-12-04', [20.135, -29.302, -2.688]],
+];
 
-describe('destinationPos matches the JPL ephemeris', () => {
-  for (const p of PLANETS) {
-    it(`${p}: longitude within 0.6°, radius within 1.5 % over 1970–2035`, () => {
-      for (let ms = Date.UTC(1970, 0, 1); ms < Date.UTC(2035, 0, 1); ms += 29 * 86_400_000) {
-        const iso = new Date(ms).toISOString().slice(0, 10);
-        const d = dateToSimDay(iso)!;
-        const sim = p === 'earth' ? earthPos(d) : destinationPos(d, p as DestinationId);
-        const jpl = heliocentric(p as PlanetId, julianDay(new Date(ms + 43_200_000)));
-        expect(Math.abs(wrapDeg(lonDeg(sim.x, sim.z) - lonDeg(jpl.x, jpl.y)))).toBeLessThan(0.6);
-        const rJ = Math.hypot(jpl.x, jpl.y);
-        expect(Math.abs(Math.hypot(sim.x, sim.z) - rJ) / rJ).toBeLessThan(0.015);
-      }
+const posOf = (id: string, day: number) =>
+  id === 'earth' ? earthPos(day) : destinationPos(day, id as DestinationId);
+
+describe('positions match JPL Horizons', () => {
+  for (const [id, date, [x, y, z]] of HORIZONS) {
+    it(`${id} on ${date}`, () => {
+      const p = posOf(id, dateToSimDay(date)!);
+      const r = Math.hypot(x, y, z);
+      // x, z in the ecliptic plane; y the height above it.
+      expect(Math.hypot(p.x - x, p.z - y, (p.y ?? 0) - z) / r).toBeLessThan(0.005);
     });
   }
+
+  it('Mars and Pluto carry their height above the ecliptic', () => {
+    expect(destinationPos(dateToSimDay('2026-12-04')!, 'mars').y).toBeCloseTo(0.048, 2);
+    expect(destinationPos(dateToSimDay('2026-12-04')!, 'pluto').y).toBeCloseTo(-2.69, 1);
+  });
+
+  it("the porkchop grids' departure point is earthPos, in the plane", () => {
+    const d = dateToSimDay('2026-12-04')!;
+    const [gx, gy] = bodyHelioXY(d, EARTH_ORBIT);
+    expect(gx).toBeCloseTo(earthPos(d).x, 12);
+    expect(gy).toBeCloseTo(earthPos(d).z, 12);
+  });
+
+  it('every destination has a position', () => {
+    for (const id of Object.keys(DESTINATIONS) as DestinationId[]) {
+      const p = destinationPos(dateToSimDay('2026-12-04')!, id);
+      expect(Number.isFinite(p.x) && Number.isFinite(p.z)).toBe(true);
+    }
+  });
 });
 
 describe('orbitPath', () => {
-  it('passes through the body on any day (the drawn ring is the eccentric orbit)', () => {
-    const path = orbitPath('mercury', 720);
-    const T = (2 * Math.PI) / DESTINATIONS.mercury.meanMotionRadPerDay;
-    for (const day of [0, 17, 40, 63, 9497]) {
-      const b = destinationPos(day, 'mercury');
-      const miss = Math.min(...path.map((q) => Math.hypot(q.x - b.x, q.z - b.z)));
-      expect(miss).toBeLessThan(0.002);
+  it('passes through the body near the day it is drawn for', () => {
+    for (const id of ['mercury', 'mars', 'pluto', '67p', 'bennu'] as DestinationId[]) {
+      const day = dateToSimDay('2026-12-04')!;
+      const path = orbitPath(id, 2000, day);
+      for (const d of [day - 20, day, day + 20]) {
+        const b = destinationPos(d, id);
+        const r = Math.hypot(b.x, b.z, b.y ?? 0);
+        const miss = Math.min(
+          ...path.map((q) => Math.hypot(q.x - b.x, q.z - b.z, (q.y ?? 0) - (b.y ?? 0))),
+        );
+        expect(miss / r, `${id} ${d}`).toBeLessThan(0.01);
+      }
+      expect(path.length).toBe(2001);
     }
-    expect(path.length).toBe(721);
-    expect(T).toBeCloseTo(87.97, 0);
   });
 });

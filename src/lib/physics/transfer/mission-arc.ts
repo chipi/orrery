@@ -13,16 +13,8 @@
  * trajectory in the app.
  */
 
-import {
-  DESTINATIONS,
-  EARTH_ORBIT,
-  R_EARTH_AU,
-  R_MARS_AU,
-  type DestinationId,
-} from './lambert-grid.constants';
-import { eccentricAnomaly } from '../ephemeris/kepler';
-import { inclinedOrbitXY } from './inclined-orbit';
-import { bodyHelioXY } from './helio-state';
+import { R_EARTH_AU, R_MARS_AU, type DestinationId } from './lambert-grid.constants';
+import { bodyOrbit, bodyPosition } from '../ephemeris/bodies';
 import { MU_SUN_AU3_YR2, AUPYR_TO_KMS } from '../util/constants';
 
 /** Mars-specific Hohmann transfer constants — kept as named exports for
@@ -41,60 +33,38 @@ export const E_TRANSFER = (R_MARS_AU - R_EARTH_AU) / (R_MARS_AU + R_EARTH_AU);
  *  tube geometry and the spacecraft glyph) read `y ?? 0`. */
 export type Vec2 = { x: number; z: number; y?: number };
 
-/** Earth position at simulation day — its eccentric orbit (`EARTH_ORBIT`, the same point the
- *  porkchop grids depart from). */
+/** Ecliptic AU → the arc frame: x, z in the ecliptic plane, y the height above it. */
+const toArc = (p: { x: number; y: number; z: number }): Vec2 => ({ x: p.x, z: p.y, y: p.z });
+
+/** Today as a simulation day (days from 2000-01-01): the default date a ring is drawn for. */
+const todaySimDay = () => (Date.now() - Date.UTC(2000, 0, 1)) / 86_400_000;
+
+/** Earth on `day` (days from 2000-01-01): JPL's Keplerian elements, the point the porkchop grids
+ *  depart from. */
 export function earthPos(day: number): Vec2 {
-  const [x, z] = bodyHelioXY(day, EARTH_ORBIT);
-  return { x, z };
+  return toArc(bodyPosition('earth', day));
 }
 
-/** One revolution of Earth's orbit, sampled from `earthPos` (see `orbitPath`). */
-export function earthOrbitPath(steps = 256): Vec2[] {
-  const period = (2 * Math.PI) / EARTH_ORBIT.meanMotionRadPerDay;
-  return Array.from({ length: steps + 1 }, (_, i) => earthPos((i / steps) * period));
+/** Earth's orbit as it stands on `day`. */
+export function earthOrbitPath(steps = 256, day = todaySimDay()): Vec2[] {
+  return bodyOrbit('earth', day, steps).map(toArc);
 }
 
-/** Mars position at simulation day — the eccentric destination model. */
+/** Mars on `day`. */
 export function marsPos(day: number): Vec2 {
   return destinationPos(day, 'mars');
 }
 
-/** One revolution of a destination's orbit, sampled from `destinationPos` so a drawn ring
- *  passes through the body on every day (an eccentric orbit is not a circle of radius a). */
-export function orbitPath(id: DestinationId, steps = 256): Vec2[] {
-  const period = (2 * Math.PI) / DESTINATIONS[id].meanMotionRadPerDay;
-  const pts: Vec2[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const p = destinationPos((i / steps) * period, id);
-    pts.push({ x: p.x, z: p.z });
-  }
-  return pts;
+/** A destination's orbit as it stands on `day` (JPL elements for a planet, the Horizons
+ *  snapshot for a small body), so a drawn ring passes through the body. */
+export function orbitPath(id: DestinationId, steps = 256, day = todaySimDay()): Vec2[] {
+  return bodyOrbit(id, day, steps).map(toArc);
 }
 
-/** Heliocentric position of any supported destination on a given
- *  simulation day. v0.1.6 — used by /fly to render outbound arcs to
- *  non-Mars destinations. */
+/** Where a destination is on `day`: the planets from JPL's Keplerian elements, Pluto and the
+ *  small bodies from their JPL Horizons orbits. y is the height above the ecliptic. */
 export function destinationPos(day: number, id: DestinationId): Vec2 {
-  const d = DESTINATIONS[id];
-  const e = d.e ?? 0;
-  // `a0 + n·day` is the mean longitude L, not the true anomaly. On an eccentric
-  // orbit perihelion sits at the longitude of perihelion ϖ (`varpi`), not at 0
-  // (S2): phase via mean anomaly M = L − ϖ → Kepler → true anomaly, placing the
-  // body at ecliptic longitude ν + ϖ. The planets carry their e (within 0.5° of JPL,
-  // planet-positions-jpl.test); bodies without e reduce exactly to [a·cos L, a·sin L].
-  // Kept in lockstep with lambert-grid.destinationHelioXY so /fly render and /plan porkchop agree.
-  if (d.orbit) {
-    const [x, z] = inclinedOrbitXY(day, d.a, e, d.meanMotionRadPerDay, d.orbit);
-    return { x, z };
-  }
-  const L = d.a0 + d.meanMotionRadPerDay * day;
-  if (e === 0) return { x: Math.cos(L) * d.a, z: Math.sin(L) * d.a };
-  const varpi = d.varpi ?? 0;
-  const E = eccentricAnomaly(L - varpi, e);
-  const r = d.a * (1 - e * Math.cos(E));
-  const nu = Math.atan2(Math.sqrt(1 - e * e) * Math.sin(E), Math.cos(E) - e);
-  const theta = nu + varpi;
-  return { x: Math.cos(theta) * r, z: Math.sin(theta) * r };
+  return toArc(bodyPosition(id, day));
 }
 
 /**

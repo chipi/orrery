@@ -23,6 +23,7 @@ import {
   destinationPos,
   transferEllipse,
   type Vec2,
+  lambertArc,
 } from '$lib/physics/transfer/mission-arc';
 import type { DestinationId } from '$lib/physics/transfer/lambert-grid.constants';
 
@@ -118,7 +119,9 @@ export function buildInterplanetaryTrajectory(
 
   const depPos = earthPos(depDay);
   const arrPos = arrivalId === 'mars' ? marsPos(arrDay) : destinationPos(arrDay, arrivalId);
-  const cruisePts2D = transferEllipse(depPos, arrPos, 64, opts.arrival_vinf_kms ?? null);
+  const cruisePts2D =
+    lambertArc(depPos, arrPos, depDay, arrDay, 64) ??
+    transferEllipse(depPos, arrPos, 64, opts.arrival_vinf_kms ?? null);
 
   const phases: InterplanetaryPhase[] = [];
 
@@ -148,7 +151,9 @@ export function buildInterplanetaryTrajectory(
     // mirror cruise shape from arrPos back to earthPos at sim-day depDay + 2 × transit.
     const earthRetDay = depDay + transitDays * 2;
     const earthRetPos = earthPos(earthRetDay);
-    const returnPts2D = transferEllipse(arrPos, earthRetPos, 64, null);
+    const returnPts2D =
+      lambertArc(arrPos, earthRetPos, arrDay, earthRetDay, 64) ??
+      transferEllipse(arrPos, earthRetPos, 64, null);
     phases.push({
       type: 'tei_helio',
       start_met_days: transitDays + arrivalHoldDays,

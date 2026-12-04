@@ -1,7 +1,7 @@
 /**
  * conic-leg.ts — the heliocentric conic a coasting craft flies between two positions in a
  * given time (Lambert's problem, prograde, one revolution or less), sampled as positions.
- * Used by generate-fly-trajectory.ts for the cruise between two encounters.
+ * Used by /fly (transferArc) and scripts/generate-fly-trajectory.ts.
  *
  * Solved by bisection on the semi-latus rectum p (the p-iteration method, Bate, Mueller &
  * White §5.4), which covers transfer angles up to 360°. Every answer is checked by
@@ -156,4 +156,47 @@ export function lambertLeg(r1: V2, r2: V2, tof: number, tolAu = 1e-4): ((t: numb
   const end = orbit(tof);
   if (Math.hypot(end.x - r2.x, end.z - r2.z) > tolAu) return null;
   return orbit;
+}
+
+type V3 = { x: number; y: number; z: number };
+
+/**
+ * The prograde transfer between two heliocentric positions in 3D (ecliptic x, y; z the height),
+ * taking `tof` days: Lambert solved in the plane through the Sun and both points, oriented so
+ * the motion is prograde (its pole north of the ecliptic), then turned back into the ecliptic
+ * frame. Null where `lambertLeg` finds none.
+ */
+export function lambertLeg3(r1: V3, r2: V3, tof: number, tolAu = 1e-4): ((t: number) => V3) | null {
+  const R1 = Math.hypot(r1.x, r1.y, r1.z);
+  if (R1 === 0) return null;
+  const e1 = { x: r1.x / R1, y: r1.y / R1, z: r1.z / R1 };
+  let n = {
+    x: r1.y * r2.z - r1.z * r2.y,
+    y: r1.z * r2.x - r1.x * r2.z,
+    z: r1.x * r2.y - r1.y * r2.x,
+  };
+  let nm = Math.hypot(n.x, n.y, n.z);
+  if (nm < 1e-12) {
+    n = { x: 0, y: 0, z: 1 };
+    nm = 1;
+  }
+  // Prograde: the transfer's pole points north; past 180° the cross product points south.
+  const s = n.z < 0 ? -1 / nm : 1 / nm;
+  n = { x: n.x * s, y: n.y * s, z: n.z * s };
+  const e2 = {
+    x: n.y * e1.z - n.z * e1.y,
+    y: n.z * e1.x - n.x * e1.z,
+    z: n.x * e1.y - n.y * e1.x,
+  };
+  const dot = (a: V3, b: V3) => a.x * b.x + a.y * b.y + a.z * b.z;
+  const leg = lambertLeg({ x: R1, z: 0 }, { x: dot(r2, e1), z: dot(r2, e2) }, tof, tolAu);
+  if (!leg) return null;
+  return (t: number) => {
+    const q = leg(t);
+    return {
+      x: q.x * e1.x + q.z * e2.x,
+      y: q.x * e1.y + q.z * e2.y,
+      z: q.x * e1.z + q.z * e2.z,
+    };
+  };
 }

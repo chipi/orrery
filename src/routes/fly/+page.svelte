@@ -1574,7 +1574,7 @@
       moonOrbitRing.visible = moonMode;
       if (moonMode) {
         const ePos = earthPos(simDay);
-        moonOrbitRing.position.set(ePos.x * SCALE_3D, 0, ePos.z * SCALE_3D);
+        moonOrbitRing.position.set(ePos.x * SCALE_3D, (ePos.y ?? 0) * SCALE_3D, ePos.z * SCALE_3D);
       }
     }
     // Context planets — toggle on for missions that have flyby events

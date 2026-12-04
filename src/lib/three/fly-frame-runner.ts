@@ -1553,12 +1553,12 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       moonMesh.visible = true;
       const ePos = earthPos(bridge.simDay);
       const mPos = moonHelioPos(bridge.simDay);
-      earthMesh.position.set(ePos.x * SCALE_3D, 0, ePos.z * SCALE_3D);
-      moonMesh.position.set(mPos.x * SCALE_3D, 0, mPos.z * SCALE_3D);
+      earthMesh.position.set(ePos.x * SCALE_3D, (ePos.y ?? 0) * SCALE_3D, ePos.z * SCALE_3D);
+      moonMesh.position.set(mPos.x * SCALE_3D, (mPos.y ?? 0) * SCALE_3D, mPos.z * SCALE_3D);
       // Track Moon's orbit ring to Earth's heliocentric position so
       // it stays centred on Earth as both drift around the Sun.
       if (moonOrbitRing && moonOrbitRing.visible) {
-        moonOrbitRing.position.set(ePos.x * SCALE_3D, 0, ePos.z * SCALE_3D);
+        moonOrbitRing.position.set(ePos.x * SCALE_3D, (ePos.y ?? 0) * SCALE_3D, ePos.z * SCALE_3D);
       }
     } else {
       marsMesh.visible = true;
@@ -1584,16 +1584,18 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       // the destinationMesh at the swapped body's heliocentric
       // location, not the mission's primary.
       const mPos = destinationPos(bridge.simDay, bridge.currentDestMeshId);
-      earthMesh.position.set(ePos.x * SCALE_3D, 0, ePos.z * SCALE_3D);
-      marsMesh.position.set(mPos.x * SCALE_3D, 0, mPos.z * SCALE_3D);
+      earthMesh.position.set(ePos.x * SCALE_3D, (ePos.y ?? 0) * SCALE_3D, ePos.z * SCALE_3D);
+      marsMesh.position.set(mPos.x * SCALE_3D, (mPos.y ?? 0) * SCALE_3D, mPos.z * SCALE_3D);
       // Earth's Hill sphere + L1/L2 track Earth's per-frame position.
-      helioHandles.updateHillSphereForBody('earth', ePos.x * SCALE_3D, ePos.z * SCALE_3D);
-      helioHandles.updateMagnetosphereForBody('earth', ePos.x * SCALE_3D, ePos.z * SCALE_3D);
+      const eY = (ePos.y ?? 0) * SCALE_3D;
+      helioHandles.updateHillSphereForBody('earth', ePos.x * SCALE_3D, ePos.z * SCALE_3D, eY);
+      helioHandles.updateMagnetosphereForBody('earth', ePos.x * SCALE_3D, ePos.z * SCALE_3D, eY);
       helioHandles.updateMoonsForParent(
         'earth',
         ePos.x * SCALE_3D,
         ePos.z * SCALE_3D,
         moonDriftSec,
+        eY,
       );
       // Context planets — per-frame position updates for any non-
       // active planet rendered for grand-tour context. Each mesh
@@ -1603,23 +1605,32 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       for (const [planetId, mesh] of helioHandles.contextPlanets) {
         if (!mesh.visible) continue;
         const p = destinationPos(bridge.simDay, planetId);
-        mesh.position.set(p.x * SCALE_3D, 0, p.z * SCALE_3D);
+        const pY = (p.y ?? 0) * SCALE_3D;
+        mesh.position.set(p.x * SCALE_3D, pY, p.z * SCALE_3D);
         // Hill sphere + Lagrange overlays follow the planet; they
         // hide via setHillSpheresVisible / setLagrangePointsVisible
         // when the lens layer is off, so this update is cheap when
         // unused (just position writes — no geometry rebuild).
-        helioHandles.updateHillSphereForBody(planetId, p.x * SCALE_3D, p.z * SCALE_3D);
-        helioHandles.updateMagnetosphereForBody(planetId, p.x * SCALE_3D, p.z * SCALE_3D);
-        helioHandles.updateMoonsForParent(planetId, p.x * SCALE_3D, p.z * SCALE_3D, moonDriftSec);
+        helioHandles.updateHillSphereForBody(planetId, p.x * SCALE_3D, p.z * SCALE_3D, pY);
+        helioHandles.updateMagnetosphereForBody(planetId, p.x * SCALE_3D, p.z * SCALE_3D, pY);
+        helioHandles.updateMoonsForParent(
+          planetId,
+          p.x * SCALE_3D,
+          p.z * SCALE_3D,
+          moonDriftSec,
+          pY,
+        );
       }
       // Active destination also gets moon updates so Jupiter/Saturn
       // missions (Cassini, Juno, Voyager) show their moons at the
       // destination they're rendering live.
+      const mY = (mPos.y ?? 0) * SCALE_3D;
       helioHandles.updateMoonsForParent(
         bridge.activeDestination,
         mPos.x * SCALE_3D,
         mPos.z * SCALE_3D,
         moonDriftSec,
+        mY,
       );
       // Active destination — its Hill sphere lives in the same
       // entries map, keyed by planet id.
@@ -1627,11 +1638,13 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         bridge.activeDestination,
         mPos.x * SCALE_3D,
         mPos.z * SCALE_3D,
+        mY,
       );
       helioHandles.updateMagnetosphereForBody(
         bridge.activeDestination,
         mPos.x * SCALE_3D,
         mPos.z * SCALE_3D,
+        mY,
       );
     }
 

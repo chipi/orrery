@@ -343,7 +343,11 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       deps.getRetPts(),
     );
     const ePos = earthPos(deps.getSimDay());
-    const earthScene = new THREE.Vector3(ePos.x * SCALE_3D, 0, ePos.z * SCALE_3D);
+    const earthScene = new THREE.Vector3(
+      ePos.x * SCALE_3D,
+      (ePos.y ?? 0) * SCALE_3D,
+      ePos.z * SCALE_3D,
+    );
     // Track the destinationMesh's CURRENT id rather than the deps.getMission()'s
     // primary, so a transient swap to a secondary flyby body (NH at
     // Arrokoth past Pluto) renders the destinationMesh at the right
@@ -353,7 +357,11 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     const dPosLive = sunTarget
       ? { x: 0, z: 0 }
       : destinationPos(deps.getSimDay(), deps.getCurrentDestMeshId());
-    const destScene = new THREE.Vector3(dPosLive.x * SCALE_3D, 0, dPosLive.z * SCALE_3D);
+    const destScene = new THREE.Vector3(
+      dPosLive.x * SCALE_3D,
+      (dPosLive.y ?? 0) * SCALE_3D,
+      dPosLive.z * SCALE_3D,
+    );
     // Live spacecraft scene position (AU × SCALE_3D).
     const scScene = new THREE.Vector3(
       sc.pos.x * SCALE_3D,
@@ -509,7 +517,11 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
             flyby.id === 'earth'
               ? earthPos(deps.getSimDay())
               : destinationPos(deps.getSimDay(), flyby.id);
-          bodyScene = new THREE.Vector3(bodyPos.x * SCALE_3D, 0, bodyPos.z * SCALE_3D);
+          bodyScene = new THREE.Vector3(
+            bodyPos.x * SCALE_3D,
+            (bodyPos.y ?? 0) * SCALE_3D,
+            bodyPos.z * SCALE_3D,
+          );
         }
         flybyBody = bodyScene;
         sub = `flyby-${activeFlybyMet}-${encounter && encounterPos ? encounter.id : flyby.id}`;
@@ -797,7 +809,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
             ? earthScene
             : (() => {
                 const p = destinationPos(deps.getSimDay(), next as DestinationId);
-                return new THREE.Vector3(p.x * SCALE_3D, 0, p.z * SCALE_3D);
+                return new THREE.Vector3(p.x * SCALE_3D, (p.y ?? 0) * SCALE_3D, p.z * SCALE_3D);
               })()
           : destScene;
       cruiseShot = cruiseCraftShot(scScene, ahead, undefined, camera.aspect);
@@ -1395,7 +1407,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     lastHelioSubPhase = null;
     if (!deps.getIsMoonMission()) {
       const ePos = earthPos(deps.getSimDay());
-      camTarget.set(ePos.x * SCALE_3D, 0, ePos.z * SCALE_3D);
+      camTarget.set(ePos.x * SCALE_3D, (ePos.y ?? 0) * SCALE_3D, ePos.z * SCALE_3D);
       camR = HELIO_EARTH_CLOSEUP_R;
       helioAutoZoomActive = true;
     }

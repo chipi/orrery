@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ellipseFrom, lambertLeg, MU_SUN_AU3_D2 } from './conic-leg';
+import { ellipseFrom, lambertLeg, lambertLeg3, MU_SUN_AU3_D2 } from './conic-leg';
 
 const AU_PER_DAY_TO_KMS = 149_597_870.7 / 86_400;
 const speedKms = (f: (t: number) => { x: number; z: number }, t: number) => {
@@ -56,5 +56,39 @@ describe('lambertLeg', () => {
 
   it('returns null for a whole-revolution leg (same direction from the Sun)', () => {
     expect(lambertLeg({ x: 1, z: 0 }, { x: 1.2, z: 0 }, 365)).toBeNull();
+  });
+});
+
+describe('lambertLeg3', () => {
+  const dist = (a: { x: number; y: number; z: number }, b: { x: number; y: number; z: number }) =>
+    Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+
+  it('in the ecliptic it is lambertLeg', () => {
+    const leg = lambertLeg3({ x: 1, y: 0, z: 0 }, { x: -0.2, y: 1.5, z: 0 }, 200)!;
+    const flat = lambertLeg({ x: 1, z: 0 }, { x: -0.2, z: 1.5 }, 200)!;
+    for (const t of [0, 50, 120, 200]) {
+      const p = leg(t);
+      const q = flat(t);
+      expect(p.x).toBeCloseTo(q.x, 9);
+      expect(p.y).toBeCloseTo(q.z, 9);
+      expect(p.z).toBeCloseTo(0, 9);
+    }
+  });
+
+  it('joins two points off the ecliptic, prograde, short way and long way', () => {
+    for (const [r2, tof] of [
+      [{ x: -0.7, y: 1.4, z: 0.05 }, 260],
+      [{ x: 0.4, y: -1.5, z: -0.08 }, 520],
+    ] as const) {
+      const r1 = { x: 0.98, y: 0.17, z: 0 };
+      const leg = lambertLeg3(r1, r2, tof)!;
+      expect(leg).not.toBeNull();
+      expect(dist(leg(0), r1)).toBeLessThan(1e-6);
+      expect(dist(leg(tof), r2)).toBeLessThan(2e-4);
+      // prograde: angular momentum points north
+      const a = leg(tof * 0.3);
+      const b = leg(tof * 0.3 + 1);
+      expect(a.x * (b.y - a.y) - a.y * (b.x - a.x)).toBeGreaterThan(0);
+    }
   });
 });

@@ -6,6 +6,7 @@ import {
   returnArc,
   type MissionTimeline,
   type Vec2,
+  lambertArc,
 } from '$lib/physics/transfer/mission-arc';
 import type { DestinationId } from '$lib/physics/transfer/lambert-grid.constants';
 
@@ -107,9 +108,14 @@ export function buildArcs(
     destinationId === 'mars'
       ? marsPos(timeline.flyby_day)
       : destinationPos(timeline.flyby_day, destinationId);
-  const out = transferEllipse(earthDep, destArr, ARC_STEPS, arrivalVInfKms);
+  const out =
+    lambertArc(earthDep, destArr, timeline.dep_day, timeline.flyby_day, ARC_STEPS) ??
+    transferEllipse(earthDep, destArr, ARC_STEPS, arrivalVInfKms);
   if (!isFreeReturn) return { out, ret: [] };
   const earthRet = earthPos(timeline.arr_day);
-  const ret = returnArc(out[out.length - 1], earthRet, ARC_STEPS);
+  const from = out[out.length - 1];
+  const ret =
+    lambertArc(from, earthRet, timeline.flyby_day, timeline.arr_day, ARC_STEPS) ??
+    returnArc(from, earthRet, ARC_STEPS);
   return { out, ret };
 }

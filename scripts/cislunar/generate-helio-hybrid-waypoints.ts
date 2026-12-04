@@ -40,7 +40,7 @@ import {
 } from '../../src/lib/interplanetary-geometry.ts';
 import type { DestinationId } from '../../src/lib/physics/transfer/lambert-grid.constants.ts';
 import { earthPos, destinationPos } from '../../src/lib/physics/transfer/mission-arc.ts';
-import { lambertLeg } from '../lib/conic-leg.ts';
+import { lambertLeg } from '../../src/lib/physics/transfer/conic-leg.ts';
 
 const TARGET_WAYPOINTS = 100;
 
@@ -113,7 +113,7 @@ const trajectory = buildInterplanetaryTrajectory(analyticProfile, {
 // The builder's cruise is an endpoint-pinned ellipse with a = (r1 + r2) / 2 that
 // ignores the time of flight; on long transfer angles it swung inside Earth's
 // orbit (Mangalyaan to 0.48 AU). Replace it with the conic that flies Earth →
-// target in exactly transit_days (Lambert, scripts/lib/conic-leg.ts), sampled
+// target in exactly transit_days (Lambert, src/lib/physics/transfer/conic-leg.ts), sampled
 // evenly in time; keep the estimate only where no single-revolution conic fits.
 // The conic starts at the injection burn: a craft that waits in Earth orbit
 // first (Mangalyaan, 25 days of perigee raising) rides with Earth until then.

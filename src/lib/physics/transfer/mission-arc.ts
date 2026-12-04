@@ -15,6 +15,7 @@
 
 import { R_EARTH_AU, R_MARS_AU, type DestinationId } from './lambert-grid.constants';
 import { bodyOrbit, bodyPosition } from '../ephemeris/bodies';
+import { lambertLeg3 } from './conic-leg';
 import { MU_SUN_AU3_YR2, AUPYR_TO_KMS } from '../util/constants';
 
 /** Mars-specific Hohmann transfer constants — kept as named exports for
@@ -413,4 +414,35 @@ function tangent(arc: Vec2[], i: number): Vec2 {
   const dz = b.z - a.z;
   const mag = Math.hypot(dx, dz) || 1;
   return { x: dx / mag, z: dz / mag };
+}
+
+/**
+ * The transfer a coasting craft flies from `from` (on `depDay`) to `to` (on `arrDay`): Lambert's
+ * problem in 3D between the two true positions, prograde, within one revolution, sampled at
+ * `steps` + 1 evenly spaced times (a point per index is a point per time step, so the ship speeds
+ * up near perihelion as it should). Null where no single-revolution conic fits the dates (a
+ * resonant loop, a flight slower than the time allows): the caller keeps its drawn shape.
+ */
+export function lambertArc(
+  from: Vec2,
+  to: Vec2,
+  depDay: number,
+  arrDay: number,
+  steps: number,
+): Vec2[] | null {
+  const tof = arrDay - depDay;
+  if (!(tof > 0)) return null;
+  const leg = lambertLeg3(
+    { x: from.x, y: from.z, z: from.y ?? 0 },
+    { x: to.x, y: to.z, z: to.y ?? 0 },
+    tof,
+    1e-3,
+  );
+  if (!leg) return null;
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    if (i === 0) return { ...from };
+    if (i === steps) return { ...to };
+    const q = leg((tof * i) / steps);
+    return { x: q.x, z: q.y, y: q.z };
+  });
 }

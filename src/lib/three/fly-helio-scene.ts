@@ -168,14 +168,24 @@ export interface HelioSceneHandles {
   /** Update Hill sphere + L1 / L2 positions for a body given its
    *  current world position (after SCALE_3D conversion). Component
    *  calls this once per frame for every body it tracks. */
-  updateHillSphereForBody: (id: DestinationId | 'earth', worldX: number, worldZ: number) => void;
+  updateHillSphereForBody: (
+    id: DestinationId | 'earth',
+    worldX: number,
+    worldZ: number,
+    worldY?: number,
+  ) => void;
   /** Toggle stylised magnetosphere shells around bodies with strong
    *  dynamos (Earth + the four gas giants). PRD-023 Slice D. */
   setMagnetospheresVisible: (visible: boolean) => void;
   /** Update magnetosphere position + orientation for a body. The shell
    *  stretches along the body→anti-Sun axis (the magnetotail direction)
    *  so component calls this each frame with the body's world position. */
-  updateMagnetosphereForBody: (id: DestinationId | 'earth', worldX: number, worldZ: number) => void;
+  updateMagnetosphereForBody: (
+    id: DestinationId | 'earth',
+    worldX: number,
+    worldZ: number,
+    worldY?: number,
+  ) => void;
   /** Toggle the major-moon overlay — Galilean moons at Jupiter, Titan /
    *  Enceladus / Iapetus at Saturn, the Moon at Earth, Phobos / Deimos
    *  at Mars, Triton at Neptune. Each moon ships with a thin orbit
@@ -190,6 +200,7 @@ export interface HelioSceneHandles {
     parentX: number,
     parentZ: number,
     simDay: number,
+    parentY?: number,
   ) => void;
   /** Highlight the moon a plan flight targets (lowercase name, `europa`) or clear it with null:
    *  its orbit ring takes the highlight colour, the body is drawn larger and stays visible
@@ -282,8 +293,13 @@ const EARTH_RADIUS = 2.6;
 /** Build a LineLoop through one revolution of an orbit (AU points from `orbitPath` /
  *  `earthOrbitPath`), so an eccentric body sits on its ring on every day, not on a circle of
  *  radius a. Opacity 0.6 reads clearly against the dark background. */
-function buildPathRing(path: { x: number; z: number }[], color: number): THREE.LineLoop {
-  const pts = path.map((p) => new THREE.Vector3(p.x * SCALE_3D, 0, p.z * SCALE_3D));
+function buildPathRing(
+  path: { x: number; z: number; y?: number }[],
+  color: number,
+): THREE.LineLoop {
+  const pts = path.map(
+    (p) => new THREE.Vector3(p.x * SCALE_3D, (p.y ?? 0) * SCALE_3D, p.z * SCALE_3D),
+  );
   return new THREE.LineLoop(
     new THREE.BufferGeometry().setFromPoints(pts),
     new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.6 }),
@@ -874,12 +890,13 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     parentX: number,
     parentZ: number,
     driftSec: number,
+    parentY = 0,
   ): void {
     if (!moonsVisible && targetMoonName === null) return;
     for (const m of moonEntries) {
       if (m.spec.parent !== parent) continue;
       if (!moonsVisible && !isTargetMoon(m)) continue;
-      m.orbit.position.set(parentX, 0, parentZ);
+      m.orbit.position.set(parentX, parentY, parentZ);
       // Inclination-tilt the orbit ring around the X axis so it
       // visibly diverges from the ecliptic.
       m.orbit.rotation.x = (m.spec.inclDeg * Math.PI) / 180;
@@ -896,7 +913,7 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
         m.spec.name.charCodeAt(0) * 0.37;
       const x = parentX + Math.cos(phase) * m.spec.orbitUnits;
       const z = parentZ + Math.sin(phase) * m.spec.orbitUnits;
-      m.mesh.position.set(x, 0, z);
+      m.mesh.position.set(x, parentY, z);
     }
   }
 
@@ -1039,18 +1056,19 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     id: DestinationId | 'earth',
     worldX: number,
     worldZ: number,
+    worldY = 0,
   ): void {
     const entry = hillEntries.get(id);
     if (!entry) return;
-    entry.hill.position.set(worldX, 0, worldZ);
+    entry.hill.position.set(worldX, worldY, worldZ);
     if (!lagrangePointsVisible) return;
     const r = Math.hypot(worldX, worldZ);
     if (r < 1e-6) return;
     const ux = worldX / r;
     const uz = worldZ / r;
     const offset = entry.planetRadius * 6;
-    entry.l1.position.set(worldX - ux * offset, 0, worldZ - uz * offset);
-    entry.l2.position.set(worldX + ux * offset, 0, worldZ + uz * offset);
+    entry.l1.position.set(worldX - ux * offset, worldY, worldZ - uz * offset);
+    entry.l2.position.set(worldX + ux * offset, worldY, worldZ + uz * offset);
   }
 
   // Magnetosphere shells — same /explore palette (PRD-023 Slice D).
@@ -1093,10 +1111,11 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     id: DestinationId | 'earth',
     worldX: number,
     worldZ: number,
+    worldY = 0,
   ): void {
     const entry = magEntries.get(id);
     if (!entry) return;
-    entry.mesh.position.set(worldX, 0, worldZ);
+    entry.mesh.position.set(worldX, worldY, worldZ);
     // Orient the stretched axis (Z, the 2.4× scale axis) along the
     // anti-Sun direction. Rotation around Y aligns the local +Z with
     // the world vector from the Sun (origin) through the body.

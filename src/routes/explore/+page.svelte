@@ -96,7 +96,13 @@
   import { cue } from '$lib/sensory/feedback';
   import { sensory } from '$lib/sensory/state.svelte';
   import { keplerChord } from '$lib/sensory/sonify/kepler-chord';
-  import { earthPos, outboundArc, type Vec2 } from '$lib/physics/transfer/mission-arc';
+  import {
+    destinationPos,
+    earthPos,
+    lambertArc,
+    outboundArc,
+    type Vec2,
+  } from '$lib/physics/transfer/mission-arc';
   import { PLANET_STATS, auLightTime } from '$lib/physics/util/planet-stats';
   import TacticalScan from '$lib/components/TacticalScan.svelte';
   import { missionDestToHeliocentricDestinationId } from '$lib/mission-dest';
@@ -582,7 +588,13 @@
       const arcBodyId: DestinationId = helioId ?? 'mars';
       const destA = DESTINATIONS[arcBodyId].a;
       const vInf = mission.flight?.arrival?.v_infinity_km_s;
-      const arc: Vec2[] = outboundArc(earthDep, 120, destA, vInf);
+      // The real transfer between Earth and the target on the mission's dates (Lambert, JPL
+      // positions); the Hohmann-shaped arc only when no single-revolution conic fits.
+      const arrDay = depDay + (mission.transit_days ?? 0);
+      const arc: Vec2[] =
+        (mission.transit_days
+          ? lambertArc(earthDep, destinationPos(arrDay, arcBodyId), depDay, arrDay, 120)
+          : null) ?? outboundArc(earthDep, 120, destA, vInf);
       overlayMission = mission;
       overlayArcPx = arc.map((p) => ({ x: auToPx(p.x), z: auToPx(p.z) }));
       const arr = arc[arc.length - 1];

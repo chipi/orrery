@@ -5,6 +5,7 @@ import {
   returnArc,
   type MissionTimeline,
   type Vec2,
+  lambertArc,
 } from '$lib/physics/transfer/mission-arc';
 import {
   type DestinationId,
@@ -239,7 +240,10 @@ function buildHelioArcs(
   const arcs = buildArcs(timeline, false, destination, arrivalVInfKms);
   if (!isReturnTrip) return { outPts: arcs.out, retPts: arcs.ret };
   const earthRet = earthPos(timeline.arr_day);
-  const retPts = returnArc(arcs.out[arcs.out.length - 1], earthRet, ARC_STEPS);
+  const from = arcs.out[arcs.out.length - 1];
+  const retPts =
+    lambertArc(from, earthRet, timeline.flyby_day, timeline.arr_day, ARC_STEPS) ??
+    returnArc(from, earthRet, ARC_STEPS);
   return { outPts: arcs.out, retPts };
 }
 
@@ -308,7 +312,11 @@ export function stayAtTarget(
   const stay = Array.from({ length: n }, (_, i) =>
     at(timeline.flyby_day + ((retDay - timeline.flyby_day) * i) / (n - 1)),
   );
-  const retPts = drawReturn ? returnArc(stay[n - 1], earthPos(timeline.arr_day), ARC_STEPS) : [];
+  const home = earthPos(timeline.arr_day);
+  const retPts = drawReturn
+    ? (lambertArc(stay[n - 1], home, retDay, timeline.arr_day, ARC_STEPS) ??
+      returnArc(stay[n - 1], home, ARC_STEPS))
+    : [];
   return { ret_day: retDay, stay, retPts };
 }
 
@@ -331,6 +339,10 @@ const FLY_TARGET: Record<string, DestinationId> = {
  *  Horizons (Pluto 2015, then Arrokoth 2019) and Vega 1 and 2 (Venus 1985, then Halley 1986),
  *  operator 2026-12-02. Voyager 1 runs on past Saturn to its last milestone, one light-day from
  *  Earth in 2026 (operator 2026-12-03). */
+/** Farthest a labelled waypoint is snapped onto its body: past the planets' element error
+ *  (~0.03 AU at Saturn) a measured pass is kept where it was flown. */
+const SNAP_MAX_AU = 0.03;
+
 const FLY_PATH_TO_LAST_FLYBY = new Set(['giotto', 'new-horizons', 'vega-1', 'vega-2', 'voyager-1']);
 
 /** The MET /fly's outbound path ends at: transit_days, or the last flyby or milestone for the
@@ -501,16 +513,57 @@ export function computeMissionApply(
         // the planet's pole (130 % of radius), so the ship reads as
         // foreground silhouette against the planet's lit disc at
         // peak, never inside or behind it.
+        // A measured pass farther out than the planets' element error (Cassini at Jupiter,
+        // 0.065 AU) is drawn where it was flown, not pulled onto the body.
+        const missAu = Math.hypot(
+          wp.x - realPos.x,
+          (wp.y ?? 0) - (realPos.y ?? 0),
+          (wp.z ?? 0) - realPos.z,
+        );
+        if (missAu > SNAP_MAX_AU) return wp;
         const offsetY = isIntermediateFlyby ? 1.3 * (FLYBY_RADIUS_AU[planet] ?? 0.03) : 0;
         return {
           date: wp.date,
           label: wp.label,
           x: realPos.x,
-          y: offsetY,
+          y: (realPos.y ?? 0) + offsetY,
           z: realPos.z,
         };
       };
-      const remapped = trajectoryOverride.waypoints.map((wp) => remap(wp));
+      const snapped = trajectoryOverride.waypoints.map((wp) => remap(wp));
+      // A measured path (JPL Horizons) has a point every day near each event, and the body sits
+      // up to ~0.03 AU from the craft's measured flyby point (the planets' approximate elements;
+      // a real pass at a few million km). Moving the event point alone would kink the path:
+      // its offset fades out over the neighbouring SNAP_BLEND_DAYS instead.
+      const SNAP_BLEND_DAYS = 15;
+      const shifts = trajectoryOverride.waypoints.flatMap((wp, i) => {
+        const to = snapped[i]!;
+        if (to === wp) return [];
+        const met = parseWaypointDateToMet(wp.date, m.departure_date!);
+        return isNaN(met)
+          ? []
+          : [
+              {
+                met,
+                dx: to.x - wp.x,
+                dy: (to.y ?? 0) - (wp.y ?? 0),
+                dz: (to.z ?? 0) - (wp.z ?? 0),
+              },
+            ];
+      });
+      const remapped = snapped.map((wp, i) => {
+        if (wp !== trajectoryOverride.waypoints[i] || !shifts.length) return wp;
+        const met = parseWaypointDateToMet(wp.date, m.departure_date!);
+        let { x, y = 0, z = 0 } = wp;
+        for (const s of shifts) {
+          const w = 1 - Math.abs(met - s.met) / SNAP_BLEND_DAYS;
+          if (!(w > 0)) continue;
+          x += s.dx * w;
+          y += s.dy * w;
+          z += s.dz * w;
+        }
+        return { ...wp, x, y, z };
+      });
       // Drop any post-arrival waypoints (Cassini's Grand Finale at MET
       // 7269 is in the trajectory file but the mission arc proper ends
       // at SOI MET 2451). Without this clamp, the spline spans MET 0

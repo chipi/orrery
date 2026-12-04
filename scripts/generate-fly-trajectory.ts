@@ -19,7 +19,7 @@ import { resolve } from 'node:path';
 import { earthPos, destinationPos } from '../src/lib/physics/transfer/mission-arc';
 import { flyPathDays, labelToPlanetId } from '../src/lib/fly-mission-apply';
 import { dateToSimDay } from '../src/lib/sim-day';
-import { lambertLeg } from './lib/conic-leg';
+import { lambertLeg3 } from '../src/lib/physics/transfer/conic-leg';
 import type { DestinationId } from '../src/lib/physics/transfer/lambert-grid.constants';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -133,11 +133,16 @@ for (const id of process.argv.slice(2)) {
     stays: boolean;
     x: number;
     z: number;
+    /** Height above the ecliptic, AU (the body's, from JPL). */
+    y: number;
   }[] = [];
-  const pos = (body: DestinationId, met: number) =>
-    body === ('earth' as DestinationId)
-      ? earthPos(depDay + met)
-      : destinationPos(depDay + met, body);
+  const pos = (body: DestinationId, met: number) => {
+    const p =
+      body === ('earth' as DestinationId)
+        ? earthPos(depDay + met)
+        : destinationPos(depDay + met, body);
+    return { x: p.x, z: p.z, y: p.y ?? 0 };
+  };
   anchors.push({
     met: 0,
     label: 'Launch',
@@ -164,6 +169,7 @@ for (const id of process.argv.slice(2)) {
         stays: false,
         x: fix.r * Math.cos(th),
         z: fix.r * Math.sin(th),
+        y: 0,
       });
       continue;
     }
@@ -200,7 +206,7 @@ for (const id of process.argv.slice(2)) {
         date: a.label ? isoAt(dep, a.met) : iso(dep, a.met),
         ...(a.label ? { label: a.label } : {}),
         x: +a.x.toFixed(4),
-        y: 0,
+        y: +a.y.toFixed(4),
         z: +a.z.toFixed(4),
       });
       const b = list[i + 1];
@@ -220,8 +226,13 @@ for (const id of process.argv.slice(2)) {
         240,
         Math.max(2, Math.round(dt / 15), Math.ceil(dTheta / (Math.PI / 22.5))),
       );
-      const push = (met: number, p: { x: number; z: number }) =>
-        out.push({ date: iso(dep, met), x: +p.x.toFixed(4), y: 0, z: +p.z.toFixed(4) });
+      const push = (met: number, p: { x: number; z: number; y?: number }) =>
+        out.push({
+          date: iso(dep, met),
+          x: +p.x.toFixed(4),
+          y: +(p.y ?? 0).toFixed(4),
+          z: +p.z.toFixed(4),
+        });
       if (a.stays && a.body === b.body) {
         // Captured at a body (orbit insertion, then landing): the craft stays with it. Not
         // after a flyby — Rosetta's Earth passes were years apart.
@@ -231,12 +242,17 @@ for (const id of process.argv.slice(2)) {
         }
         continue;
       }
-      // Within one revolution, the real conic between the two encounters (Lambert). Resonant
-      // legs that loop the Sun more than once (MESSENGER's Mercury returns) keep the estimate.
-      const conic = k === 0 ? lambertLeg({ x: a.x, z: a.z }, { x: b.x, z: b.z }, dt) : null;
+      // Within one revolution, the real conic between the two encounters (Lambert, in 3D: the
+      // plane through the Sun and both bodies' true positions). Resonant legs that loop the Sun
+      // more than once keep the estimate.
+      const conic =
+        k === 0 ? lambertLeg3({ x: a.x, y: a.z, z: a.y }, { x: b.x, y: b.z, z: b.y }, dt) : null;
       if (conic) {
         solved += 1;
-        for (let j = 1; j < n; j++) push(a.met + (dt * j) / n, conic((dt * j) / n));
+        for (let j = 1; j < n; j++) {
+          const q = conic((dt * j) / n);
+          push(a.met + (dt * j) / n, { x: q.x, z: q.y, y: q.z });
+        }
         continue;
       }
       estimated += 1;
@@ -246,7 +262,11 @@ for (const id of process.argv.slice(2)) {
         const r =
           r0 + (r1 - r0) * f - 0.12 * rAvg * Math.sin(Math.PI * f) * Math.min(1, dTheta / Math.PI);
         const th = t0 + dTheta * f;
-        push(a.met + dt * f, { x: r * Math.cos(th), z: r * Math.sin(th) });
+        push(a.met + dt * f, {
+          x: r * Math.cos(th),
+          z: r * Math.sin(th),
+          y: a.y + (b.y - a.y) * f,
+        });
       }
     }
   };

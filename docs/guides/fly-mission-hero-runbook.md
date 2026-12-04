@@ -111,7 +111,7 @@ format and of what to look for, not as how the flights look now.
 | [8](#board-8) | Apollo 11 | "The Eagle has landed" |
 | [9](#board-9) | Apollo-Soyuz | the docking |
 | [10](#board-10) | BepiColombo | six Mercury flybys, each its own shot; orbit insertion |
-| [11](#board-11) | Voyager 1 | Earth and Moon on day 13; Pale Blue Dot (the flight ends at Saturn today) |
+| [11](#board-11) | Voyager 1 | Io erupting; Titan then Saturn; Pale Blue Dot; heliopause; one light-day |
 
 Save a new mission's approved board here as `storyboard-<n>-<mission>.webp` (1600 px wide,
 WebP quality 80, about 150 KB) and add its row and its image under [The boards](#the-boards).

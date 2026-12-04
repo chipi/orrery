@@ -204,6 +204,17 @@ describe('iconic overview and focus', () => {
     h.dispose();
   });
 
+  it('a hidden tick keeps its pick size, so hover and the click still find it', () => {
+    const h = build();
+    const cam = cameraAt(4000);
+    h.setVisible(true);
+    h.relayoutLabels(cam, VIEW_H);
+    const t = ticks(h)[1]!;
+    expect(t.material.opacity).toBe(0);
+    expect(projectedPx(cam, t.position, t.scale.y, 1, VIEW_H)).toBeGreaterThan(6);
+    h.dispose();
+  });
+
   it('the name shows over Today in the overview and hides while another mission is in focus', () => {
     const h = build();
     const cam = cameraAt(4000);

@@ -850,12 +850,14 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
         }
       }
       name.sprite.visible = nameSlot.visible;
-      if (!labelGroup.visible) return;
+      // Out of focus too: a hidden tick still takes hover and the click (MARKER_OPACITY_DIM), and
+      // only at its CSS-px size can the pointer find it.
       for (const b of boxes) {
         if (!b.marker) continue;
         const d = viewDepth(camera, b.base);
         if (d > 0.01) b.marker.scale.setScalar(MARKER_PX * worldPerPx(d, fov, canvasHeight));
       }
+      if (!labelGroup.visible) return;
       // The heading pill is an obstacle for the boxes (its sprite is world-sized, its rectangle is
       // read the same way).
       if (dirSlot && dirLabel) dirSlot.visible = labelRect(dirLabel, camera, dirSlot.rect, tmp);

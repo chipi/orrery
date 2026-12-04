@@ -58,9 +58,16 @@ async function openExplore(page: Page, query = '', path = '/explore') {
 
 const panels = (page: Page) => page.locator('aside.panel');
 
-/** A point a click can use: on the 3D canvas itself, not under the HUD, a panel or the edge. */
-async function clickablePoint(page: Page, key: string): Promise<{ x: number; y: number }> {
+/** A point a click can use: on the 3D canvas itself, not under the HUD, a panel or the edge.
+ *  `zoomOut`: each miss zooms out one step over the canvas centre (a phone's narrow view can
+ *  leave the body beyond the edge). */
+async function clickablePoint(
+  page: Page,
+  key: string,
+  { zoomOut = false } = {},
+): Promise<{ x: number; y: number }> {
   let found: { x: number; y: number } | null = null;
+  const vp = page.viewportSize()!;
   await expect
     .poll(
       async () => {
@@ -71,6 +78,11 @@ async function clickablePoint(page: Page, key: string): Promise<{ x: number; y: 
           p,
         );
         if (onCanvas) found = p;
+        else if (zoomOut) {
+          await page.mouse.move(vp.width / 2, vp.height / 2);
+          await page.mouse.wheel(0, 480);
+          await page.waitForTimeout(400);
+        }
         return onCanvas;
       },
       { timeout: 30_000, message: `${key} has a point on the canvas to click` },
@@ -628,7 +640,7 @@ test.describe('/explore direction pills: only for their owner', () => {
     await page.mouse.move(cx + 160, cy, { steps: 8 });
     await page.mouse.up();
 
-    const at = await clickablePoint(page, 'small:oumuamua');
+    const at = await clickablePoint(page, 'small:oumuamua', { zoomOut: true });
     await page.mouse.move(at.x, at.y);
     await expect
       .poll(async () => (await labels(page)).oumuamua.drawn, { timeout: 10_000 })

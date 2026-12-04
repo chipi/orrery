@@ -853,6 +853,11 @@
     .ctrl-row.chips {
       max-width: 100%;
     }
+    /* With ORBITS the en row is 656 px; a docked panel at 1280 leaves 634, and the layers dropped
+       to a second line on every selection. 9 px sides keep it at about 610: one line either way. */
+    .ctrl-row :global(.ui-chip:not(.ui-chip--close)) {
+      padding-inline: 9px;
+    }
   }
 
   /* A narrow window with a mouse: the detail panel (Panel.svelte, z 30) is as wide as the window,

@@ -143,12 +143,13 @@ export function buildHelioMissionOverlays(deps: HelioMissionDeps): HelioMissionO
       // model reads as a glowing silhouette; per-part emissive bump preserves colour
       // through ACES + bloom. A showcase craft (the /fleet model) keeps its own colours: the
       // warm rim and doubled emissive turned every one the same beige at flyby size (Giotto's
-      // dark solar drum, gold bands and white dish all read tan), so it gets a faint neutral
-      // edge that only separates it from black space.
-      const rim =
-        craft || scModel.userData.detailed
-          ? { color: 0xc8d6ec, strength: 0.22, power: 5.0, emissiveGain: 1 }
-          : { color: 0xffd9a3, strength: 0.5, power: 3.0, emissiveGain: 2 };
+      // dark solar drum, gold bands and white dish all read tan). A neutral rim did the same in
+      // grey: on the flat-shaded facets it lit the whole craft, so Cassini's gold foil read as
+      // grey plastic. Its rim takes each part's own colour: gold edges glow gold, dark stays dark.
+      const ownColour = !!(craft || scModel.userData.detailed);
+      const rim = ownColour
+        ? { color: 0xffffff, strength: 0.22, power: 5.0, emissiveGain: 1 }
+        : { color: 0xffd9a3, strength: 0.5, power: 3.0, emissiveGain: 2 };
       scModel.traverse((obj) => {
         const mesh = obj as THREE.Mesh;
         if (!mesh.isMesh) return;
@@ -173,10 +174,11 @@ export function buildHelioMissionOverlays(deps: HelioMissionDeps): HelioMissionO
                 vec3 nrm = normalize(normal);
                 float rim = 1.0 - max(dot(viewDir, nrm), 0.0);
                 rim = pow(rim, rimPower) * rimStrength;
-                totalEmissiveRadiance += rimColor * rim;
+                totalEmissiveRadiance += rimColor * rim${ownColour ? ' * diffuseColor.rgb' : ''};
               }`,
           );
         };
+        mat.customProgramCacheKey = () => (ownColour ? 'rim-own' : 'rim-warm');
         mat.emissiveIntensity = Math.min(1.0, (mat.emissiveIntensity ?? 0.4) * rim.emissiveGain);
         mat.userData = { ...(mat.userData ?? {}), rimPatched: true };
         mat.needsUpdate = true;

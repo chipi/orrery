@@ -72,7 +72,6 @@ Anniversaries (well-known dates, not re-checked against sources this session):
 | 7 Dec | Galileo at Jupiter, 1995 | yes | no |
 | 14 Dec | Mariner 2 at Venus, 1962 (first planetary flyby) | yes | no |
 | 14 Dec | Chang'e 3 landing, 2013 | yes | planned |
-| 15 Dec | Gemini 7 / 6A, first crewed rendezvous, 1965 | yes | planned |
 | 24 Dec | Apollo 8 Earthrise | yes | **yes** |
 | 25 Dec | JWST launch, 5 years | yes | planned |
 | 25 Dec | Huygens released from Cassini, 2004 | yes | no |

@@ -1,4 +1,4 @@
-# /fly heroes: the next five missions (plan, 2026-12-03)
+# /fly heroes: the next four missions (plan, 2026-12-03)
 
 Runbook: [fly-mission-hero-runbook.md](../../guides/fly-mission-hero-runbook.md). One mission at
 a time, in posting order. Each goes through step 1 (pick the moment, below), then step 2 (the board,
@@ -8,10 +8,11 @@ built or approved yet.
 Times marked *verify* are from memory and must be checked against the named primary source before
 they go on a board or into a `source` line; the science review checks them again.
 
+Gemini 7 / 6A is out: the operator ruled it out, more than once. Do not propose it again.
+
 | Order | Mission | Post date | Why now | Biggest unknown |
 |---|---|---|---|---|
 | 1 | BepiColombo | 9–10 Dec | Mercury orbit 21 Nov; MPO and Mio separate 9–10 Dec | four beats (Earth, Venus, Mercury, arrival), the other flybys fast; captions over interplanetary flybys may be new work |
-| 2 | Gemini 7 / 6A | 15 Dec | 61 years since the first crewed rendezvous | neither mission has flight events, and there is no rendezvous profile |
 | 3 | JWST | 25 Dec | 5 years since launch | how the L2 flight looks on /fly today |
 | 4 | Voyager 1 | any time | one light-day from Earth, 18 Nov | extending the flight past Saturn; the Pale Blue Dot view |
 | 5 | Chang'e 3 | 14 Dec | 13 years since the landing | the descent and the landed hold today |
@@ -53,26 +54,6 @@ Before the board:
   gives 9–10 Dec. Fix the label and description (14 locales, science review).
 - Every *verify* figure goes through the science review against ESA's releases before it goes in
   a caption.
-
-## 2. Gemini 7 / 6A (`static/data/missions/earth/gemini7.json`, `gemini6a.json`)
-
-Neither file has flight events (`met_days` count 0), so there is no caption source, no milestone
-row and no beat hook today. Two Earth-orbit flights; the hero is a single moment shared by both.
-
-| Candidate | Time | Source | Stages it |
-|---|---|---|---|
-| **The rendezvous**: Gemini 6A station-keeps with Gemini 7, as close as about 30 cm, on 1965-12-15 (*verify* time, about 5 h 50 min after 6A's launch at 13:37 UTC) | 6A GET | NASA Gemini 6A/7 mission report; Spacelog transcript | the Gemini 8 docking scene (`fly-docking-scene.ts`), with Gemini 7 as the partner and no contact |
-| The "Beat Army" / "Beat Navy" window signs | same pass | mission report and photos | a caption only (no figures) |
-
-Recommendation: one hero, the rendezvous, on the Gemini 6A flight (the chaser), with Gemini 7 as the
-partner model. Reusing the Gemini capsule model and the docking scene is the cheap path; the profile
-needs a station-keeping end instead of contact.
-
-Before the board:
-
-- Write the flight events (launch, insertion, rendezvous, re-entry) for both missions from the
-  mission report: content work in all 14 locales plus a science review.
-- Check that `fly-docking-scene.ts` can hold off at a distance without docking; if not, price it.
 
 ## 3. JWST (`static/data/missions/l2/jwst.json`)
 

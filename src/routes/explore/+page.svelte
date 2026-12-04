@@ -413,6 +413,9 @@
   // Runtime-only state per CLAUDE.md (no localStorage).
   let layers = $state({
     planets: true,
+    // The orbit lines of planets, dwarfs and comets (2026-12-04): off at first, so the scene opens
+    // as the hero shots do (bodies, no rings); a selected body still shows its own orbit.
+    orbits: false,
     dwarfs: true,
     comets: true,
     interstellar: true,
@@ -536,7 +539,8 @@
   // which is the canonical $effect use case per the Svelte 5 docs.
   $effect(() => {
     const id = iconic.state.hoveredId ?? iconic.state.selectedId;
-    for (const h of iconicTrajectoryHandles) h.setHighlight(h.missionId === id, id != null);
+    const all = iconic.state.showAll;
+    for (const h of iconicTrajectoryHandles) h.setHighlight(h.missionId === id, id != null, all);
   });
 
   // ─── Mission overlay (Theme A.A1 — v0.1.10 / issue #16) ──────────
@@ -1935,6 +1939,9 @@
       },
       get layers() {
         return layers;
+      },
+      get iconicShowAll() {
+        return iconic.state.showAll;
       },
       get simSpeed() {
         return simSpeed;

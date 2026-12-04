@@ -23,6 +23,7 @@
 
   type ExploreLayers = {
     planets: boolean;
+    orbits: boolean;
     dwarfs: boolean;
     comets: boolean;
     interstellar: boolean;
@@ -96,11 +97,12 @@
   } = $props();
 
   const LAYER_CHIPS: {
-    key: 'planets' | 'dwarfs' | 'comets' | 'interstellar';
+    key: 'planets' | 'orbits' | 'dwarfs' | 'comets' | 'interstellar';
     label: () => string;
     tip: () => string;
   }[] = [
     { key: 'planets', label: m.ui_layer_planets, tip: m.explore_layer_tip_planets },
+    { key: 'orbits', label: m.ui_layer_orbits, tip: m.explore_layer_tip_orbits },
     { key: 'dwarfs', label: m.ui_layer_dwarfs, tip: m.explore_layer_tip_dwarfs },
     { key: 'comets', label: m.ui_layer_comets, tip: m.explore_layer_tip_comets },
     {
@@ -177,6 +179,16 @@
 {#snippet legendHead()}
   <div class="paths-legend-head">
     <p class="paths-legend-title">{m.explore_iconic_tagline_placeholder()}</p>
+    <Chip
+      kind="toggle"
+      class="ui-chip--sub"
+      dot
+      active={iconic.state.showAll}
+      onclick={() => (iconic.state.showAll = !iconic.state.showAll)}
+      data-testid="paths-show-all"
+    >
+      {m.explore_paths_show_all()}
+    </Chip>
     <span class="paths-legend-why" data-testid="paths-legend-why">
       <WhyPopover
         title={m.explore_why_plane()}

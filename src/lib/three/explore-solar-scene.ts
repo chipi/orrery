@@ -204,7 +204,9 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
     const mat = new THREE.LineBasicMaterial({
       color: 0xc0d0ff,
       transparent: true,
-      opacity: 0.4,
+      // 2026-12-04: 0.4 → 0.16 with the ORBITS layer: the rings are a reference, quieter than
+      // the bodies and the mission paths.
+      opacity: 0.16,
       depthWrite: false,
     });
     const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
@@ -1227,7 +1229,7 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
         transparent: true,
         // Quieter than the planet orbits (0.4): two dozen small-body ellipses at the planets'
         // weight tangled the solar system into a wire ball, worst on a phone.
-        opacity: b.type === 'interstellar' ? 0.28 : 0.2,
+        opacity: b.type === 'interstellar' ? 0.28 : 0.1,
         depthWrite: false,
       }),
     );

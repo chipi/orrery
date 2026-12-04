@@ -226,11 +226,14 @@ export interface ExploreSceneHostBridge {
   lastSystem: string | null;
   readonly layers: {
     planets: boolean;
+    orbits: boolean;
     dwarfs: boolean;
     comets: boolean;
     interstellar: boolean;
     paths: boolean;
   };
+  /** The iconic legend's ALL PATHS: every path drawn, not only the hovered / selected one. */
+  readonly iconicShowAll: boolean;
   lgPanelOpen: boolean;
   localizedStar: LocalizedNamedStar | null;
   lsMembers: LocalSheetMember[];
@@ -2338,6 +2341,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         width: bridge.container?.clientWidth ?? window.innerWidth,
         height: bridge.container?.clientHeight ?? window.innerHeight,
         visible: bridge.layers.paths,
+        showAll: bridge.iconicShowAll,
       });
       scene.add(handle.group);
       iconicTrajectoryHandles.push(handle);
@@ -3873,6 +3877,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     // on most monitors due to subpixel anti-aliasing.
     PLANETS.forEach((p) => {
       const isSel = bridge.selectedId === p.id;
+      if (!isSel && !bridge.layers.orbits) return;
       ctx2.beginPath();
       const ring = orbit2d.get(p.id);
       if (ring) ring.forEach(([x, , z], i) => (i ? ctx2.lineTo(x, z) : ctx2.moveTo(x, z)));
@@ -4516,13 +4521,21 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         // .visible flag on the existing scene refs each frame so
         // toggling the LAYERS panel takes effect on the very next
         // tick without rebuilding any geometry.
-        for (const line of planetOrbitLines) line.visible = bridge.layers.planets;
+        // ORBITS off: only the selected body's orbit is drawn.
+        planetOrbitLines.forEach((line, i) => {
+          line.visible =
+            bridge.layers.planets && (bridge.layers.orbits || bridge.selectedId === PLANETS[i]?.id);
+        });
         for (const o of planetObjs) o.group.visible = bridge.layers.planets;
         for (const o of smallBodyObjs) {
           const on = bridge.layers[chipForSmallBodyType(o.body.type)];
           o.mesh.visible = on;
           o.pickAid.visible = on;
-          o.orbit.visible = on;
+          o.orbit.visible =
+            on &&
+            (o.body.type === 'interstellar' ||
+              bridge.layers.orbits ||
+              bridge.selectedId === o.body.id);
           if (o.tail) o.tail.visible = on;
         }
 

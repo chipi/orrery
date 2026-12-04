@@ -40,6 +40,9 @@ export type IconicSelectionState = {
   hoveredId: string | null;
   /** Whether the MissionPanel is currently visible. */
   panelOpen: boolean;
+  /** Every path drawn (faint), or only the hovered / selected one; the dots and names show
+   *  either way. Kept across reset(): it is the viewer's choice, not a selection. */
+  showAll: boolean;
 };
 
 export type IconicSelectionService = {
@@ -59,6 +62,7 @@ export function createIconicSelectionService(): IconicSelectionService {
     mission: null,
     hoveredId: null,
     panelOpen: false,
+    showAll: false,
   });
 
   // Race-safe open — only the latest call's writes survive; older

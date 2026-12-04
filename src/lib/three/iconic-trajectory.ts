@@ -123,7 +123,7 @@ export interface IconicTrajectoryHandle {
   headingStar: string | null;
   /** Bring the mission into focus (true) or not. `anyFocused`: some mission is in focus, so an
    *  unfocused path fades further and hides its name. Default: the overview. */
-  setHighlight: (highlighted: boolean, anyFocused?: boolean) => void;
+  setHighlight: (highlighted: boolean, anyFocused?: boolean, showAll?: boolean) => void;
   /** The name tag's slot: the host places every path's name in one pass (scene-pins
    *  `placeLabels`) after `relayoutLabels`, so two names never overlap. */
   nameSlot: LabelSlot;
@@ -171,6 +171,9 @@ export interface BuildIconicTrajectoryOpts {
   lineWidth?: number;
   /** Default visibility (PATHS layer is off by default). */
   visible?: boolean;
+  /** The path line drawn before any hover or selection (the legend's ALL PATHS); without it
+   *  only the Today dot and name show until `setHighlight` brings the line up. Default true. */
+  showAll?: boolean;
 }
 
 const DEFAULT_LINE_WIDTH = 2.5;
@@ -544,9 +547,11 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
   const line = new Line2(lineGeo, lineMaterial);
   line.computeLineDistances();
   line.userData = { kind: 'iconic-trajectory', id: data.id };
+  line.visible = opts.showAll ?? true;
   group.add(line);
   let futureGeo: LineGeometry | null = null;
   let futureMaterial: LineMaterial | null = null;
+  let future: Line2 | null = null;
   if (futureFrom > 0) {
     futureGeo = new LineGeometry();
     futureGeo.setPositions([nowPos.x, nowPos.y, nowPos.z, ...positions.slice(futureFrom * 3)]);
@@ -560,9 +565,10 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
       gapSize: 5,
     });
     futureMaterial.resolution.set(width, height);
-    const future = new Line2(futureGeo, futureMaterial);
+    future = new Line2(futureGeo, futureMaterial);
     future.computeLineDistances();
     future.userData = { kind: 'iconic-trajectory-planned', id: data.id };
+    future.visible = line.visible;
     group.add(future);
   }
 
@@ -792,8 +798,11 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
       group.visible = v;
       if (!v) forced = null;
     },
-    setHighlight: (highlighted: boolean, anyFocused = highlighted) => {
+    setHighlight: (highlighted: boolean, anyFocused = highlighted, showAll = true) => {
       highlightedNow = highlighted;
+      // Without "show all" a path is drawn only while it is hovered or selected; its Today dot
+      // and name stay, so every craft can still be found and picked.
+      line.visible = highlighted || showAll;
       fadedNow = anyFocused && !highlighted;
       lineMaterial.opacity = highlighted
         ? LINE_OPACITY_BRIGHT
@@ -802,6 +811,7 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
           : LINE_OPACITY_DIM;
       lineMaterial.linewidth = highlighted ? lineWidth : lineWidth * LINE_WIDTH_QUIET;
       if (futureMaterial) {
+        if (future) future.visible = line.visible;
         futureMaterial.opacity = lineMaterial.opacity * 0.8;
         futureMaterial.linewidth = lineMaterial.linewidth;
       }

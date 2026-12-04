@@ -673,8 +673,17 @@ describe('a single-engine lander’s flame starts at its bell and burns down', (
 // W8-S6 (operator 2026-12-01, "as recommended"): a hypergolic or hydrazine landing jet is a faint
 // glow at the bell, as in the footage, where a flame the length of the descent stage stood before.
 describe('a hypergolic or hydrazine landing jet is a glow at the bell', () => {
+  type Jet = { visible: boolean; length: number; gain: number };
+  let lm: Jet;
+  let insight: Jet;
+  let blueMoon: Jet;
+  // The three scenes are built once: in one test they ran ~5.4 s on CI (the file 6.7x slower
+  // than locally) against the 5 s default.
   beforeAll(async () => {
     await preloadDescentModels();
+    lm = jetAt('apollo11', 'moon');
+    insight = jetAt('insight', 'mars');
+    blueMoon = jetAt('blue-moon-mk1', 'moon');
   });
 
   const jetAt = (id: string, body: 'moon' | 'mars') => {
@@ -712,13 +721,13 @@ describe('a hypergolic or hydrazine landing jet is a glow at the bell', () => {
     return r;
   };
 
-  it('Apollo 11 and InSight burn a short dim jet; Blue Moon its full flame', () => {
-    const lm = jetAt('apollo11', 'moon');
-    const insight = jetAt('insight', 'mars');
-    const blueMoon = jetAt('blue-moon-mk1', 'moon');
+  it('Apollo 11 and InSight burn a short dim jet', () => {
     // InSight burns from its pods' clones of this jet, which share its materials
     expect(lm.visible).toBe(true);
     for (const faint of [lm, insight]) expect(faint.gain).toBeLessThan(0.35);
+  });
+
+  it('Blue Moon burns its full flame, well longer than the LM’s', () => {
     expect(blueMoon.gain).toBeGreaterThan(1);
     expect(lm.length).toBeLessThan(blueMoon.length * 0.6);
   });

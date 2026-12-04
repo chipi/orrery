@@ -18,6 +18,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { earthPos, destinationPos } from '../src/lib/physics/transfer/mission-arc';
 import { flyPathDays, labelToPlanetId } from '../src/lib/fly-mission-apply';
+import type { FlightTimelineEvent } from '../src/types/mission';
 import { dateToSimDay } from '../src/lib/sim-day';
 import { lambertLeg3 } from '../src/lib/physics/transfer/conic-leg';
 import type { DestinationId } from '../src/lib/physics/transfer/lambert-grid.constants';
@@ -30,7 +31,7 @@ interface MissionFile {
   departure_date: string;
   id: string;
   transit_days: number;
-  flight?: { events?: { type: string; met_days: number; label?: string }[] };
+  flight?: { events?: FlightTimelineEvent[] };
 }
 const findMission = (id: string): MissionFile => {
   for (const d of readdirSync(resolve(ROOT, 'static/data/missions'), { withFileTypes: true })) {
@@ -124,7 +125,7 @@ for (const id of process.argv.slice(2)) {
   const m = findMission(id);
   const dep = m.departure_date as string;
   const depDay = dateToSimDay(dep) as number;
-  const events: { type: string; met_days: number; label?: string }[] = m.flight?.events ?? [];
+  const events: FlightTimelineEvent[] = m.flight?.events ?? [];
   const arrMet = flyPathDays(m);
   const anchors: {
     met: number;

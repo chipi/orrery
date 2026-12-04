@@ -1826,7 +1826,10 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
 
     // Exhaust dust: only while an engine fires within a few craft-lengths of the ground; none for
     // chute/airbag landings without a retro burn, none on small bodies.
-    const kicking = body !== 'jupiter' && !small && engineOn && s.altKm < vehLen * 4;
+    // Measured on the drawn height: a lander drawn at its own scale near the ground (lowK) raises
+    // dust from its last ~15 m, not from 4 km up where its exaggerated length would put it.
+    const dustAltKm = lowK ? craftY : s.altKm;
+    const kicking = body !== 'jupiter' && !small && engineOn && dustAltKm < vehLen * 4;
     debris.visible = crashed && touchdownT != null && s.t >= touchdownT;
     const burst = crashed && touchdownT != null && s.t >= touchdownT;
     dust.visible = kicking || burst;
@@ -1837,7 +1840,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       dust.position.y = vehLen * (0.02 + 0.4 * Math.sqrt(e));
     } else if (kicking) {
       dust.position.y = vehLen * 0.02;
-      const prox = 1 - Math.min(1, s.altKm / (vehLen * 4)); // 0 far → 1 at ground
+      const prox = 1 - Math.min(1, dustAltKm / (vehLen * 4)); // 0 far → 1 at ground
       dustMat.opacity = (overSea ? 0.07 : 0.12) * prox;
       dust.scale.setScalar((0.4 + 0.6 * prox) * plumeK * (overSea ? 0.6 : 1));
     }
@@ -1845,7 +1848,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     const groundLight = Math.min(1, Math.max(0, sunDir.y) * 2.5) * (sun.intensity / Math.PI);
     dustStream?.update(
       s.t,
-      kicking ? (1 - Math.min(1, s.altKm / (vehLen * 4))) ** 1.5 : 0,
+      kicking ? (1 - Math.min(1, dustAltKm / (vehLen * 4))) ** 1.5 : 0,
       groundLight,
     );
 

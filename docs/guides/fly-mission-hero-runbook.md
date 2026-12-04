@@ -291,7 +291,7 @@ Voyager 1. Not yet approved.
 
 ### Board 12
 
-Chang'e 3. Not yet approved.
+Chang'e 3. Approved (operator, 2026-12-04).
 
 ![Board 12: Chang'e 3](fly-storyboards/storyboard-12-change3.webp)
 

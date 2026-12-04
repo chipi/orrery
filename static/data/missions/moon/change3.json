@@ -95,13 +95,13 @@
         "met_days": 13,
         "type": "edl_or_oi",
         "label": "Lunar powered descent + landing — Mare Imbrium",
-        "description": "2013-12-14. Lander descended autonomously using LIDAR + camera-based hazard avoidance — China's first soft landing on another world. Landed at Sinus Iridum / Mare Imbrium (44.12°N, 19.51°W). Yutu rover deployed onto the surface that night."
+        "description": "2013-12-14. Lander descended autonomously using LIDAR + camera-based hazard avoidance — China's first soft landing on another world. Touched down in Mare Imbrium (44.12°N, 19.51°W) at 13:11 UTC after a brief hover at 100 m; Yutu drove onto the surface 7 h 24 min later."
       },
       {
         "met_days": 14,
         "type": "arrival",
         "label": "Yutu rover surface operations",
-        "description": "Yutu (\"Jade Rabbit\") rolled off the lander ramp 2013-12-15 and operated for ~114 m of driving before a mechanism failure stopped its mobility on day 42. The lander continued surface science for years afterward; Yutu kept transmitting from the spot it stopped."
+        "description": "Yutu (\"Jade Rabbit\") drove down the lander's ramp at 20:35 UTC on 2013-12-14, 7 h 24 min after touchdown; on 15 December lander and rover photographed each other. Yutu drove 114.8 m before a mechanism failure stopped it, 42 days after landing; the lander kept working for years."
       }
     ],
     "cislunar_profile": {

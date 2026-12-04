@@ -4,6 +4,7 @@ import {
   buildDescentShots,
   CRANE_AFTER_S,
   descentPoseAt,
+  GROUND_SHOT_AFTER_HOVER_S,
   GROUND_SHOT_S,
   LEG_AFTER_S,
   LEG_SHOT_S,
@@ -40,6 +41,20 @@ describe('descent director', () => {
     expect(g.kind).toBe('ground');
     expect(g.t0).toBeCloseTo(435 - GROUND_SHOT_S, 6);
     expect(g.t1).toBe(435);
+  });
+
+  it("holds Chang'e 3's hover close and leaves the ground shot only the last seconds", () => {
+    const ev = [
+      { type: 'retro_ignition', t: 0 },
+      { type: 'hover', t: 606 },
+      { type: 'engine_cutoff', t: 708 },
+      { type: 'touchdown', t: 712 },
+    ];
+    const list = buildDescentShots(760, ev, 'change3');
+    expect(shotAt(list, 606).kind).toBe('close');
+    expect(shotAt(list, 606).t0).toBe(606);
+    expect(shotAt(list, 712 - 2).t0).toBeCloseTo(712 - GROUND_SHOT_AFTER_HOVER_S, 6);
+    expect(shotAt(list, 712 - 2).kind).toBe('ground');
   });
 
   it("a capsule's ground shot sits it low in a wider frame, the canopy's risers above it", () => {

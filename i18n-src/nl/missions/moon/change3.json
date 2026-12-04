@@ -10,14 +10,14 @@
     {
       "met": 14,
       "label": "Oppervlakteactiviteiten van rover Yutu",
-      "description": "Yutu (‘Jadekonijn’) reed op 15 december 2013 van de hellingbaan van de lander en legde zo’n 114 m af voordat een mechanisch defect hem op dag 42 stilzette. De lander deed nog jaren wetenschap op het oppervlak; Yutu bleef zenden vanaf de plek waar hij stilstond."
+      "description": "Yutu (\"Jade Konijn\") reed om 20:35 UTC op 2013-12-14, 7 u 24 min na de landing, de oprijplaat van de lander af; op 15 december fotografeerden lander en rover elkaar. Yutu reed 114,8 m tot een mechanisch defect hem 42 dagen na de landing stilzette; de lander bleef nog jaren werken."
     }
   ],
   "events": [
     { "met": 0, "label": "LANCERING", "note": "Long March 3B vanaf Xichang, 2013-12-01.", "type": "nominal" },
     { "met": 0.01, "label": "TLI", "note": "Directe trans-maaninjection op het bovenste trapje van de LM-3B.", "type": "nominal" },
     { "met": 5, "label": "MAANBAANINSERTIE", "note": "Opvang in baan om de maan op 100 km hoogte, circulaire baan op 2013-12-06.", "type": "nominal" },
-    { "met": 13, "label": "LANDING", "note": "Zachte landing in Mare Imbrium op 2013-12-14. Eerste zachte landing sinds Luna 24 (1976). Yutu-rover enkele uren later ingezet.", "type": "nominal" }
+    { "met": 13, "label": "LANDING", "note": "Geland in Mare Imbrium om 13:11 UTC op 2013-12-14, na een gemotoriseerde afdaling van 12 minuten vanaf 15 km en een korte zweefvlucht op 100 m om een vrije plek te kiezen. De eerste zachte landing op de Maan sinds Luna 24 in 1976; China werd het derde land dat er landde.", "type": "nominal" }
   ],
   "vehicle_stage": "Long March 3B/E met bovenste trap YZ-1"
 }

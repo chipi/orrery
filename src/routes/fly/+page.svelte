@@ -315,14 +315,18 @@
     const e = b ? missionEvents.find((x) => x.met === 0) : null;
     return b && e ? { ...e, spanS: b.spanS } : null;
   });
-  let landedBeatEvent = $derived.by(() => {
-    const b = flightBeats(mission.id ?? '').find((x) => x.view === 'landed');
-    // /fly's event list adds the planned burns, so the beat's event is found by its time, not
-    // its index in the mission file.
-    if (!b || !missionEvents.length) return null;
-    const d = b.metS / 86_400;
-    return missionEvents.reduce((a, e) => (Math.abs(e.met - d) < Math.abs(a.met - d) ? e : a));
-  });
+  // /fly's event list adds the planned burns, so a landed beat's event is found by its time, not
+  // its index in the mission file. The first captions touchdown; a second (Chang'e 3) the rover's
+  // roll-off.
+  let landedBeatEvents = $derived.by(() =>
+    flightBeats(mission.id ?? '')
+      .filter((x) => x.view === 'landed')
+      .map((b) => {
+        if (!missionEvents.length) return null;
+        const d = b.eventMetDays ?? b.metS / 86_400;
+        return missionEvents.reduce((a, e) => (Math.abs(e.met - d) < Math.abs(a.met - d) ? e : a));
+      }),
+  );
 
   // A beat on this page (a flyby's slow passage, a cislunar view, a cruise milestone): the frame
   // clears to the picture, and the mission's own event captions it (flight-beats.ts).
@@ -3904,7 +3908,8 @@
       externalClock={true}
       landedHoldS={missionTone(mission.id ?? '') === 'loss' ? 0 : LANDED_HOLD_S}
       signature={missionSignature(mission.id ?? '')}
-      landedCaption={landedBeatEvent}
+      landedCaption={landedBeatEvents[0] ?? null}
+      egressCaption={landedBeatEvents[1] ?? null}
       onComplete={handleTouchdown}
     />
   {/await}

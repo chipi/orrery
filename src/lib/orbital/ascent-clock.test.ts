@@ -221,6 +221,7 @@ describe('three-segment (descent) timeline', () => {
   it('formats descent as E+MM:SS and phase-dispatches', () => {
     expect(formatDescentClock(7)).toBe('E+00:07');
     expect(formatDescentClock(132)).toBe('E+02:12');
+    expect(formatDescentClock(720 + 26_622)).toBe('E+7:35:42');
     expect(formatClock({ phase: 'descent', ascentT: 540, cruiseMetDays: 259, descentT: 65 })).toBe(
       'E+01:05',
     );

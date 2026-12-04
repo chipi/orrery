@@ -240,9 +240,12 @@ export function cruiseDate(departureDate: string, cruiseMetDays: number): string
 /** Format a descent time as `E+MM:SS` (from the entry interface). */
 export function formatDescentClock(descentT: number): string {
   const abs = Math.max(0, descentT);
-  const mm = Math.floor(abs / 60);
+  const hh = Math.floor(abs / 3600);
+  const mm = Math.floor((abs % 3600) / 60);
   const ss = Math.floor(abs % 60);
-  return `E+${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+  const ms = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+  // Hours only once a landed beat's real time is past one (Yutu rolled off 7 h after touchdown).
+  return hh > 0 ? `E+${hh}:${ms}` : `E+${ms}`;
 }
 
 /** Phase-dispatched readout: `T+MM:SS` ascent, `T+NNNd` cruise, `E+MM:SS` descent. */

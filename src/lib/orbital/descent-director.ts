@@ -78,6 +78,8 @@ const BEAT_SHOT: Record<string, DescentShotKind> = {
   bridle_cut: 'pullOut',
   leg_deploy: 'legs',
   constant_descent: 'close',
+  // Chang'e 3 and Tianwen-1 hold at 100 m to pick a clear spot: held close, the craft filling the frame.
+  hover: 'close',
   landing_flip: 'orbit',
   // Apollo's gates: the pitchover read from the side, the final descent pushed in on.
   high_gate: 'orbit',
@@ -130,6 +132,9 @@ export const CRANE_AFTER_S = 1.5;
 
 /** The last seconds before touchdown are filmed from the ground. */
 export const GROUND_SHOT_S = 18;
+/** A lander that hovered to pick its spot is held close from the hover down; the ground shot takes
+ *  only the last seconds, the craft near its own dust, not high in a black sky (board 12). */
+export const GROUND_SHOT_AFTER_HOVER_S = 8;
 
 /**
  * The shot list for a descent `duration` s long with its beats at `events` (trajectory time).
@@ -146,7 +151,9 @@ export function buildDescentShots(
   const lowerT = events.find((e) => e.type === 'skycrane_lower')?.t;
   const crane = landed.crane && lowerT != null && lowerT < touchdown;
   // A sky crane with its own camera is filmed from it from the lowering on, not from the ground.
-  const groundT = crane ? lowerT! : Math.max(0, touchdown - GROUND_SHOT_S);
+  const hovered = events.some((e) => e.type === 'hover' && e.t < touchdown);
+  const groundS = hovered ? GROUND_SHOT_AFTER_HOVER_S : GROUND_SHOT_S;
+  const groundT = crane ? lowerT! : Math.max(0, touchdown - groundS);
   const anchors = events
     .filter((e) => BEAT_SHOT[e.type] && e.t > 0 && e.t < groundT - 4)
     .sort((a, b) => a.t - b.t);

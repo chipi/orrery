@@ -61,6 +61,9 @@ export interface FlightBeat {
   /** Index of the mission event this beat stages (its caption), in the mission's event list; -1
    *  for none. */
   event: number;
+  /** The MET (days) the mission's event list logs the moment at, when it rounds it away from
+   *  `metS` (Chang'e 3's landing at day 13, Yutu's roll-off at day 14): the caption is found there. */
+  eventMetDays?: number;
   source: string;
 }
 
@@ -255,6 +258,30 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       event: 3,
       source:
         'Apollo 11 Lunar Surface Journal, "The First Lunar Landing" (apollojournals.org/alsj/a11/a11.landing.html): contact light 102:45:40, engine stop, then Armstrong at 102:45:58, "Houston, Tranquility Base here. The Eagle has landed."',
+    },
+  ],
+  // The landing, then Yutu down the ramp 7 h 24 min later: each a clean frame with its caption over
+  // the landed act (board 12, approved 2026-12-04). Launch 2013-12-01 17:30 UTC.
+  change3: [
+    {
+      metS: 12 * 86_400 + 19 * 3600 + 41 * 60 + 18,
+      view: 'landed',
+      spanS: 0,
+      wallS: 0,
+      event: 3,
+      eventMetDays: 13,
+      source:
+        "Touchdown 13:11:18 GMT (Spaceflight Now, spaceflightnow.com/china/change3/131216rover); the 12-minute powered descent from 15 km and the hover at 100 m (Wikipedia, Chang'e 3; Planetary Society, 'Amazing Chang'e 3 descent'); launch 2013-12-01 17:30 UTC (Wikipedia; Planetary Society).",
+    },
+    {
+      metS: 12 * 86_400 + 19 * 3600 + 41 * 60 + 18 + 26_622,
+      view: 'landed',
+      spanS: 0,
+      wallS: 0,
+      event: -1,
+      eventMetDays: 14,
+      source:
+        'Yutu on the surface at 20:35 UTC on 14 Dec 2013, 7 h 24 min after touchdown (Wikipedia, Yutu (rover); no primary source found).',
     },
   ],
   apollo17: [

@@ -85,7 +85,7 @@ const DETAILED: Record<string, Source> = {
   luna24: model('lunar-landers-east', 'luna-16'),
   luna17: LUNOKHOD,
   luna21: LUNOKHOD,
-  change3: model('lunar-landers-east', 'change-3'),
+  change3: { family: 'lunar-landers-east', build: yutuOnStage },
   change4: model('lunar-landers-east', 'change-3'),
   change5: model('lunar-landers-east', 'change-5'),
   change6: model('lunar-landers-east', 'change-5'),
@@ -111,6 +111,27 @@ const DETAILED: Record<string, Source> = {
   perseverance: model('rovers', 'perseverance'),
   zhurong: { family: 'lunar-landers-east', build: zhurongOnPlatform },
 };
+
+/** Chang'e 3: the landing stage comes down with Yutu on its deck; after touchdown the ramps swing
+ *  down and Yutu drives off (platformEgress), as Zhurong does on Tianwen-1. */
+function yutuOnStage(east: Family): THREE.Group {
+  const stage = (east.SHOWCASE!['change-3'].build as () => THREE.Group)();
+  const ramps = stage.getObjectByName('ramps');
+  const parent = ramps?.parent;
+  ramps?.removeFromParent();
+  const deckTop = new THREE.Box3().setFromObject(stage).max.y;
+  if (ramps && parent) parent.add(ramps);
+  const rover = east.SHOWCASE!['yutu'].build();
+  rover.name = 'rover';
+  rover.position.y = deckTop;
+  const g = new THREE.Group();
+  g.add(stage, rover);
+  g.userData.engineExitY = stage.userData.engineExitY as number;
+  // How Chang'e 3 stowed its ramps was not found: they are not drawn until they swing down, so no
+  // folded slab stands over the lander from touchdown to the roll-off hours later.
+  g.userData.groundDeploy = platformEgress(g, stage, rover, ramps, deckTop, true);
+  return g;
+}
 
 /** The Tianwen-1 platform is drawn larger than the Chang'e 3 stage it borrows its legs, engine and
  *  ramps from, so Zhurong (2.6 x 3 m) fits on its deck; an estimate, no platform size was found. */
@@ -146,6 +167,7 @@ function platformEgress(
   rover: THREE.Object3D,
   ramps: THREE.Object3D | undefined,
   deckTop: number,
+  hideStowed = false,
 ): { ramps: (f: number) => void; egress: (f: number) => void } | undefined {
   if (!ramps) return undefined;
   g.updateMatrixWorld(true);
@@ -171,6 +193,7 @@ function platformEgress(
   const u = (x: number): number => x * x * (3 - 2 * x);
   return {
     ramps: (f) => {
+      if (hideStowed) pivot.visible = f > 0;
       pivot.rotation.x = -(Math.PI / 2 + slope) * (1 - u(Math.min(1, Math.max(0, f))));
     },
     egress: (f) => {

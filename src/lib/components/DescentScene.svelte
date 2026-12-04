@@ -98,6 +98,8 @@
     signature?: Signature | null;
     /** The landing's beat (flight-beats.ts), told over the landed hold. */
     landedCaption?: { label?: string; note?: string } | null;
+    /** The rover's roll-off (Chang'e 3's Yutu): captions the egress and the hold after it. */
+    egressCaption?: { label?: string; note?: string } | null;
   }
   let {
     profile,
@@ -114,6 +116,7 @@
     landedHoldS = LANDED_HOLD_S,
     signature = null,
     landedCaption = null,
+    egressCaption = null,
   }: Props = $props();
 
   const summary: DescentSummary = $derived(precomputedSummary ?? integrateDescent(profile));
@@ -236,6 +239,28 @@
   // scaled to a fixed 840 s because the model's path ran ~100 min; the profiles now fly their
   // sourced timelines — 8 min for Freedom 7, 31 min for Apollo 8's skip — so no scaling.)
   const clockT = $derived(warpDescentTime(t));
+  // The landed captions: touchdown's from contact until the first beat done hours later (the
+  // ramps), the rover's from its egress on; either is a clean frame (flight-beats.ts).
+  const shownCaption = $derived.by(() => {
+    const at = (type: string) => summary.events.find((e) => e.type === type)?.t;
+    const egressT = at('rover_egress');
+    if (egressCaption?.note && egressT != null && (holding || clockT >= egressT))
+      return egressCaption;
+    if (!landedCaption?.note) return null;
+    if (holding) return egressT == null ? landedCaption : null;
+    const tdT = at('touchdown');
+    const laterT = summary.events.find((e) => e.realT != null)?.t;
+    return tdT != null && clockT >= tdT && laterT != null && clockT < laterT ? landedCaption : null;
+  });
+  const cleanFrame = $derived(hudHidden || shownCaption != null);
+  // A landed beat drawn seconds after touchdown but done hours later (Yutu down the ramp 7 h on)
+  // jumps the E+ readout to its real time once it is passed.
+  const metT = $derived.by(() => {
+    let jump = 0;
+    for (const e of summary.events)
+      if (e.realT != null && clockT >= e.t) jump = Math.max(jump, e.realT - e.t);
+    return clockT + jump;
+  });
 
   // Begin the touchdown flash. The real handoff (onComplete) fires when it ends.
   let landed = $state(false);
@@ -371,7 +396,7 @@
 
 <div
   class="descent"
-  class:hud-hidden={hudHidden}
+  class:hud-hidden={cleanFrame}
   class:external={externalClock}
   class:unpainted={!painted}
   data-testid="descent-scene"
@@ -382,7 +407,7 @@
        bright surface on every body. -->
   <div class="hud-scrim" aria-hidden="true"></div>
 
-  {#if !flashing && !hudHidden}
+  {#if !flashing && !cleanFrame}
     <!-- 2026 HUD frame — thin blue corner brackets, no panel. -->
     <span class="frame tl"></span>
     <span class="frame tr"></span>
@@ -413,7 +438,7 @@
   </div>
 
   <div class="clock">
-    <span class="met">{formatDescentClock(clockT)}</span>
+    <span class="met">{formatDescentClock(metT)}</span>
     <span
       class="status"
       class:hot={retroOn}
@@ -421,11 +446,13 @@
       data-testid="descent-status">{hudLabel(status)}</span
     >
   </div>
-  <div class="caption"><ShotCaption caption={DESCENT_CAPTIONS[liveShot]} /></div>
-  {#if holding && landedCaption?.note}
+  {#if !shownCaption}
+    <div class="caption"><ShotCaption caption={DESCENT_CAPTIONS[liveShot]} /></div>
+  {/if}
+  {#if shownCaption?.note}
     <p class="beat-caption" data-testid="descent-beat-caption">
-      {#if landedCaption.label}<b>{landedCaption.label}</b>{/if}
-      {landedCaption.note}
+      {#if shownCaption.label}<b>{shownCaption.label}</b>{/if}
+      {shownCaption.note}
     </p>
   {/if}
 

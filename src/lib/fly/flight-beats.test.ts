@@ -111,6 +111,13 @@ describe('flight beats', () => {
     expect(b.event).toBe(3);
   });
 
+  it("Chang'e 3 captions the touchdown at 13:11:18 UTC, then Yutu down the ramp 7 h 24 min on", () => {
+    const [land, yutu] = flightBeats('change3');
+    expect(land.metS).toBe(1_107_678);
+    expect(yutu.metS - land.metS).toBe(7 * 3600 + 23 * 60 + 42);
+    expect([land.eventMetDays, yutu.eventMetDays]).toEqual([13, 14]);
+  });
+
   it('Vostok 1 tells Gagarin\'s "Poyekhali!" over the first half-minute off the pad', () => {
     const [b] = flightBeats('vostok-1');
     expect(b.view).toBe('liftoff');

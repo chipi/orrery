@@ -112,6 +112,7 @@ format and of what to look for, not as how the flights look now.
 | [9](#board-9) | Apollo-Soyuz | the docking |
 | [10](#board-10) | BepiColombo | six Mercury flybys, each its own shot; orbit insertion |
 | [11](#board-11) | Voyager 1 | Io erupting; Titan then Saturn; Pale Blue Dot; heliopause; one light-day |
+| [12](#board-12) | Chang'e 3 | the landing, hover in shot; Yutu rolls off |
 
 Save a new mission's approved board here as `storyboard-<n>-<mission>.webp` (1600 px wide,
 WebP quality 80, about 150 KB) and add its row and its image under [The boards](#the-boards).
@@ -287,6 +288,12 @@ BepiColombo.
 Voyager 1. Not yet approved.
 
 ![Board 11: Voyager 1](fly-storyboards/storyboard-11-voyager-1.webp)
+
+### Board 12
+
+Chang'e 3. Not yet approved.
+
+![Board 12: Chang'e 3](fly-storyboards/storyboard-12-change3.webp)
 
 ## Not covered
 

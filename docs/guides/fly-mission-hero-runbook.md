@@ -286,7 +286,7 @@ BepiColombo.
 
 ### Board 11
 
-Voyager 1. Not yet approved.
+Voyager 1. Approved and built (operator, 2026-12-04): Io erupting, Titan then Saturn, the Pale Blue Dot, the heliopause and one light-day, each a clean frame.
 
 ![Board 11: Voyager 1](fly-storyboards/storyboard-11-voyager-1.webp)
 

@@ -291,7 +291,8 @@ Voyager 1. Not yet approved.
 
 ### Board 12
 
-Chang'e 3. Approved (operator, 2026-12-04).
+Chang'e 3. Approved and built (operator, 2026-12-04); the shared launch→cruise flash and the
+empty cislunar cruise were left as they are.
 
 ![Board 12: Chang'e 3](fly-storyboards/storyboard-12-change3.webp)
 

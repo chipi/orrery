@@ -1,9 +1,11 @@
 import fs from 'node:fs';
 import sharp from 'sharp';
-// node sheet-pick.mjs <regex> <out.png> [cols] [cellW] [cellH] — frames of SHOT_DIR whose file name matches <regex>.
+// node sheet-pick.mjs <pattern> <out.png> [cols] [cellW] [cellH] — frames of SHOT_DIR whose file name
+// contains <pattern>; "a|b" picks either (substrings, not a RegExp built from the argument).
 const DIR = process.env.SHOT_DIR ?? 'test-results/shots';
-const [rx, out, colsArg, wArg, hArg] = process.argv.slice(2);
-const files = fs.readdirSync(DIR).filter((f) => f.endsWith('.png') && !f.startsWith('sheet') && !f.startsWith('view') && new RegExp(rx).test(f)).sort();
+const [pattern, out, colsArg, wArg, hArg] = process.argv.slice(2);
+const wanted = (pattern ?? '').split('|').filter(Boolean);
+const files = fs.readdirSync(DIR).filter((f) => f.endsWith('.png') && !f.startsWith('sheet') && !f.startsWith('view') && wanted.some((w) => f.includes(w))).sort();
 const cols = Number(colsArg ?? 4), W = Number(wArg ?? 480), H = Number(hArg ?? 300), L = 20;
 const comp = [];
 for (const [i, f] of files.entries()) {

@@ -168,8 +168,10 @@ for (const size of HUD_SIZES) {
       for (const [name, sel] of HUD_PARTS) {
         const l = page.locator(sel).first();
         if (!(await l.isVisible())) continue;
-        const b = await l.boundingBox();
-        if (!b) continue; // the welcome hint can fade out between the two calls
+        // The welcome hint can fade out between the two calls. Gone from the DOM, boundingBox()
+        // waits for it until the test times out (docker-e2e 0.9.12, 667x375); null was never seen.
+        const b = await l.boundingBox({ timeout: 2_000 }).catch(() => null);
+        if (!b) continue;
         boxes.push([name, b]);
       }
       expect(boxes.length).toBeGreaterThanOrEqual(6);

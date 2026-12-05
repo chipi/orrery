@@ -94,9 +94,17 @@
       railLeft = null;
       return;
     }
-    placeRail();
-    window.addEventListener('resize', placeRail);
-    return () => window.removeEventListener('resize', placeRail);
+    // Every frame while open, not once on open plus resize: the HUD row reflows as a scene finishes
+    // loading and carries the navigator (with the open ladder) past the edge, and a late web font
+    // widens the rungs; neither fires a resize (docker-e2e 0.9.12, ar Milky Way: right edge 412 at
+    // 393 px). Assigning the same offset is a no-op, so a still ladder costs one measure a frame.
+    let raf = 0;
+    const tick = () => {
+      placeRail();
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => cancelAnimationFrame(raf);
   });
 </script>
 

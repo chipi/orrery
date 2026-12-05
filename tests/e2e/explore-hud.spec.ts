@@ -453,6 +453,32 @@ for (const locale of ['ru', 'fr', 'ar']) {
   });
 }
 
+// docker-e2e (0.9.12, ar Milky Way at 393 px): the ladder's right edge at 412. It was clamped once,
+// on open; the row then reflowed as the scene finished loading and carried the navigator, and the
+// open ladder with it, past the edge. A navigator that moves after the ladder opens must re-clamp it.
+test('the open ladder stays inside [8, viewport - 8] when the navigator moves after it opened', async ({
+  page,
+}) => {
+  test.slow();
+  await page.setViewportSize({ width: 393, height: 780 });
+  await openExplore(page, '?context=milky-way', '/ar/explore');
+  const toggle = page.getByTestId('explore-scale-toggle');
+  await expect(toggle).toBeVisible({ timeout: 45_000 });
+  await toggle.click();
+  const rail = page.locator('[data-testid="explore-scale-picker"] .rail');
+  await expect(rail).toBeVisible();
+  await page.addStyleTag({
+    content: '[data-testid="explore-scale-picker"] { position: relative; left: 120px; }',
+  });
+  await expect
+    .poll(async () => {
+      const b = (await rail.boundingBox())!;
+      return Math.round(b.x + b.width);
+    })
+    .toBeLessThanOrEqual(393 - 8 + 1);
+  expect((await rail.boundingBox())!.x).toBeGreaterThanOrEqual(8 - 1);
+});
+
 for (const locale of ['fr', 'de', 'ru']) {
   test(`at 360 px (${locale}) the top-left chips never meet the navigator (a long Reset wraps)`, async ({
     page,
@@ -690,13 +716,19 @@ test.describe('/explore direction pills: only for their owner', () => {
     }
     // Whichever craft's marker lies on open canvas. A phone's default zoom (about 70 AU across)
     // leaves all four beyond the edge, so each miss zooms out one step over the Sun.
+    // The last milestone, far out: the first is a Jupiter or Saturn flyby, and at that zoom on a
+    // landscape phone it lies within a few px of Juno's today marker, which wins the click by
+    // design (0.9.12, the JPL Horizons positions).
     const found: Array<{ id: string; x: number; y: number }> = [];
     const vp = page.viewportSize()!;
     await expect
       .poll(
         async () => {
           for (const id of craft) {
-            const p = await page.evaluate((k) => window.__exploreBodyScreen!(k), `marker:${id}`);
+            const p = await page.evaluate(
+              (k) => window.__exploreBodyScreen!(k),
+              `marker:${id}:last`,
+            );
             if (!p) continue;
             const onCanvas = await page.evaluate(
               ({ x, y }) => document.elementFromPoint(x, y)?.tagName === 'CANVAS',

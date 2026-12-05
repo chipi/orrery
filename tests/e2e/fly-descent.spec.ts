@@ -86,8 +86,12 @@ test.describe('descent EDL HUD (desktop)', () => {
     // is just slow. Budget generously so it fits (was 30 s → 40 s, both too
     // tight). The deeper /fly IBL/composer perf is a tracked cinematic-vs-perf
     // decision (docs/wip/2026-07-21-latent-bug-class-sweep.md).
+    // 0.9.12: the 12 s landed hold (landed-hold.ts) now plays before the hand-off, and a runner
+    // 1.5x slower than usual took the whole flow past 65 s at 3x. The test is about the hand-off,
+    // not the descent's pace: play it at 10x, as a reader can.
     test.setTimeout(75_000);
     await enterDescent(page, 'beresheet');
+    await page.locator('.speed-desktop-group').getByRole('radio', { name: /^10×$/ }).click();
     await page.waitForURL(/\/moon\?.*site=beresheet/, { timeout: 65_000 });
     expect(page.url()).toContain('from=descent');
   });

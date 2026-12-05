@@ -28,6 +28,11 @@
       "t": "intro"
     },
     {
+      "l": "Japan launches sample return mission to Phobos — Astronomy",
+      "u": "https://www.astronomy.com/space-exploration/japan-prepares-to-launch-sample-return-mission-to-phobos/",
+      "t": "intro"
+    },
+    {
       "l": "Campagnola et al. — MMX mission analysis (Acta Astronautica 2018)",
       "u": "https://doi.org/10.1016/j.actaastro.2018.03.024",
       "t": "deep"
@@ -38,6 +43,10 @@
     {
       "id": "h3",
       "role": "launcher"
+    },
+    {
+      "id": "mmx",
+      "role": "spacecraft"
     }
   ],
   "flight": {

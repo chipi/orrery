@@ -1,0 +1,48 @@
+{
+  "name": "SPHEREx",
+  "vehicle": "Falcon 9 Block 5",
+  "payload": "Télescope de relevé infrarouge de tout le ciel SPHEREx, 502 kg, avec les quatre satellites d'héliophysique PUNCH de la NASA sur un anneau en dessous",
+  "delta_v": "~9,8 km/s (orbite terrestre basse polaire ; estimation)",
+  "type": "RELEVÉ INFRAROUGE DE TOUT LE CIEL · ACTIF",
+  "first": "La première mission de la NASA à cartographier tout le ciel en 102 couleurs infrarouges, lancée avec les quatre satellites PUNCH",
+  "description": "SPHEREx, le télescope de relevé infrarouge de tout le ciel de la NASA, a quitté Vandenberg sur un Falcon 9 le 12 mars 2025 à 03:10 UTC, en volant vers le sud au-dessus du Pacifique. Le propulseur d'appoint s'est posé à côté du pas de tir environ huit minutes plus tard. Le deuxième étage a poursuivi sur son erre, s'est rallumé pendant environ 40 secondes et a libéré SPHEREx 42 minutes après le décollage sur une orbite polaire héliosynchrone à environ 650 km d'altitude qui le maintient au-dessus de la ligne entre le jour et la nuit, à raison d'environ 98 minutes par tour. Dix minutes plus tard, les quatre satellites PUNCH, qui avaient voyagé sur un anneau en dessous, ont été libérés par paires. SPHEREx a éjecté son cache anti-poussière le 18 mars, a commencé à cartographier en mai et a terminé sa première carte de tout le ciel en décembre 2025 ; trois autres suivent durant sa mission principale de deux ans.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DÉCOLLAGE",
+      "note": "Falcon 9 depuis SLC-4E, Vandenberg, 12 mars 2025, 03:10 UTC ; vers le sud au-dessus du Pacifique.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0054,
+      "label": "ATTERRISSAGE DU PROPULSEUR D'APPOINT",
+      "note": "B1088, troisième vol, sur la Landing Zone 4 un peu moins de 8 min après le décollage.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0292,
+      "label": "SPHEREX SE SÉPARE",
+      "note": "42 min après le décollage, après un rallumage de 40 s du deuxième étage vers l'orbite de 650 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0365,
+      "label": "PUNCH DÉPLOYÉS",
+      "note": "Les quatre satellites PUNCH quittent l'anneau par paires à environ 52 et 53 min.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.0,
+      "label": "CACHE ANTI-POUSSIÈRE ÉJECTÉ",
+      "note": "Éjecté le 18 mars 2025, ouvrant le télescope.",
+      "type": "nominal"
+    },
+    {
+      "met": 281,
+      "label": "PREMIÈRE CARTE DE TOUT LE CIEL",
+      "note": "Terminée en décembre 2025, après une cartographie commencée en mai ; trois autres à venir.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "deuxième étage du Falcon 9"
+}

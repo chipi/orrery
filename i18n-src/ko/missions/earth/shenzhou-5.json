@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "양리웨이", "surname": "양" }
+  ],
   "name": "Shenzhou 5",
   "vehicle": "Long March 2F",
-  "payload": "우주비행사 한 명(양리웨이)",
+  "payload": "Shenzhou",
   "delta_v": "~9.4 km/s (저궤도)",
   "type": "유인 궤도 비행 · 비행 완료",
   "first": "양리웨이가 비행한 중국 최초의 유인 우주비행",

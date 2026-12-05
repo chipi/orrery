@@ -1,0 +1,54 @@
+{
+  "missionId": "skylab-2",
+  "flight": "Skylab 2",
+  "chaser": "apollo-csm",
+  "target": "skylab",
+  "port": "skylab-axial",
+  "stationDate": "1973-05-25",
+  "mechanism": "probe-drogue",
+  "launchZeroUtc": "1973-05-25T13:00:00Z",
+  "altitudeKm": 435,
+  "holds": [
+    {
+      "id": "stationkeep",
+      "rangeM": 50,
+      "from": "behind",
+      "hold": true,
+      "minBeforeCapture": 36,
+      "holdUntilMinBeforeCapture": 12
+    },
+    {
+      "id": "flyaround",
+      "rangeM": 30,
+      "from": "axis",
+      "flyAround": true,
+      "minBeforeCapture": 2
+    }
+  ],
+  "captureMet": "08:15:00",
+  "hardDockMet": "14:52:00",
+  "latchFailure": true,
+  "neighbours": [],
+  "source_tier": "flagship",
+  "estimatedFields": [
+    "the stationkeeping and fly-around ranges (50 m, 30 m), their sides, the path from behind, every camera move: the report gives their times only",
+    "when the fly-around reached the docking axis (2 min before the soft dock)",
+    "the night between soft dock and hard dock drawn as one beat: the undocking (23:44), the stand-up EVA at the jammed wing (23:52 to 00:25), the failed attempts (00:25 to 02:13) and the probe work are not drawn",
+    "the altitude: 435 km, the workshop's near-circular orbit, not measured at the docking",
+    "the Sun's direction: no ground position for the docking was found"
+  ],
+  "provenance": [
+    {
+      "l": "NASA TM X-64816 (MSFC, March 1974), SL-2 event timeline, GMT: lift-off 145:13:00; CSM rendezvous 13:00 to 20:37; stationkeeping 20:39; flyaround 21:03; soft dock 21:15; undocking 23:44; SEVA 23:52 to 00:25; unsuccessful docking attempts 146:00:25 to 02:13; hard docking 146:03:52",
+      "u": "https://ntrs.nasa.gov/citations/19740020204"
+    },
+    {
+      "l": "NASA, Skylab 2: 'The frustrated crew docked with Skylab (after several unsuccessful attempts) and ended their 22-hour day'; the fly-around found the micrometeoroid shield gone and one wing missing",
+      "u": "https://www.nasa.gov/feature/skylab-2-we-can-fix-anything"
+    },
+    {
+      "l": "NASA MSFC Solar Physics, Skylab: 'an altitude of 235 nautical miles (270 statute miles or 435 kilometers)'",
+      "u": "https://solarscience.msfc.nasa.gov/Skylab.shtml"
+    }
+  ]
+}

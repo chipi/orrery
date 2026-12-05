@@ -14,6 +14,7 @@ import * as m from '$lib/paraglide/messages';
 import { getLocale } from '$lib/paraglide/runtime';
 import { formatNumber } from '$lib/format';
 import { getImageAlt } from '$lib/image-alt';
+import { arrivalLabel } from '$lib/surface-map/site-formatters';
 import type { LocaleCode } from '$lib/locale';
 import type { OrbiterMarker } from '$lib/three/orbiter-group';
 import type { HotspotEntry } from '$lib/hotspot-lod-dispatcher';
@@ -368,7 +369,7 @@ export function createSurfacePicking(ctx: SurfacePickingContext): SurfacePicking
       if (!site) return null;
       return {
         title: m.surface_landing_site(),
-        label: site.landing_date ? m.surface_landed_on({ date: site.landing_date }) : undefined,
+        label: arrivalLabel(site),
         lat: site.lat,
         lon: site.lon,
         landingOf: site.id,

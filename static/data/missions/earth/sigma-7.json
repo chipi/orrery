@@ -12,7 +12,10 @@
   "transit_days": 0,
   "round_trip": true,
   "vehicle": "Atlas LV-3B (MA-8)",
-  "payload": "Mercury capsule #16 (1962 kg); Wally Schirra",
+  "crew": [
+    { "name": "Wally Schirra", "surname": "Schirra", "role": "pilot" }
+  ],
+  "payload": "Mercury capsule #16 (1962 kg)",
   "delta_v": "~9.4 km/s (LEO)",
   "data_quality": "good",
   "credit": "© NASA — Mercury mission reports. Public domain.",

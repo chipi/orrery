@@ -3383,14 +3383,6 @@
     320,
     960
   ],
-  "/images/fleet-galleries/hakuto-r/04": [
-    320,
-    960
-  ],
-  "/images/fleet-galleries/hakuto-r/05": [
-    320,
-    960
-  ],
   "/images/fleet-galleries/hayabusa-2/01": [
     320,
     1280,
@@ -6710,10 +6702,6 @@
     854,
     1367,
     2050
-  ],
-  "/images/fleet-galleries/vikram-cy2/05": [
-    320,
-    360
   ],
   "/images/fleet-galleries/vikram-cy3/01": [
     320,
@@ -19165,6 +19153,9 @@
   "/images/missions/thumbnails/sigma-7": [
     736
   ],
+  "/images/missions/thumbnails/skylab-1": [
+    736
+  ],
   "/images/missions/thumbnails/skylab-2": [
     736
   ],
@@ -19181,6 +19172,9 @@
     736
   ],
   "/images/missions/thumbnails/soyuz-11": [
+    736
+  ],
+  "/images/missions/thumbnails/soyuz-19": [
     736
   ],
   "/images/missions/thumbnails/sputnik1": [
@@ -19507,6 +19501,9 @@
   "/images/missions/thumbnails/card/sigma-7": [
     420
   ],
+  "/images/missions/thumbnails/card/skylab-1": [
+    420
+  ],
   "/images/missions/thumbnails/card/skylab-2": [
     420
   ],
@@ -19529,6 +19526,9 @@
     420
   ],
   "/images/missions/thumbnails/card/soyuz-11": [
+    420
+  ],
+  "/images/missions/thumbnails/card/soyuz-19": [
     420
   ],
   "/images/missions/thumbnails/card/spirit": [
@@ -21182,5 +21182,1845 @@
   ],
   "/images/missions/thumbnails/card/escapade": [
     420
+  ],
+  "/images/missions/thumbnails/falcon-heavy-demo": [
+    736
+  ],
+  "/images/missions/thumbnails/card/falcon-heavy-demo": [
+    420
+  ],
+  "/images/fleet-galleries/blue-ghost/01": [
+    320,
+    640,
+    1100
+  ],
+  "/images/fleet-galleries/im-2-athena/01": [
+    320,
+    640,
+    1100
+  ],
+  "/images/fleet-galleries/peregrine/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/blue-ghost-m1/01": [
+    320,
+    640,
+    1100
+  ],
+  "/images/missions/hakuto-r-m1/01": [
+    320,
+    640,
+    1100
+  ],
+  "/images/missions/im-2/01": [
+    320,
+    640,
+    1100
+  ],
+  "/images/missions/ispace-m2/01": [
+    320,
+    640,
+    1100
+  ],
+  "/images/missions/peregrine-m1/01": [
+    320,
+    640,
+    1153,
+    1844,
+    2766
+  ],
+  "/images/missions/thumbnails/blue-ghost-m1": [
+    736
+  ],
+  "/images/missions/thumbnails/card/blue-ghost-m1": [
+    420
+  ],
+  "/images/missions/thumbnails/hakuto-r-m1": [
+    736
+  ],
+  "/images/missions/thumbnails/card/hakuto-r-m1": [
+    420
+  ],
+  "/images/missions/thumbnails/im-2": [
+    736
+  ],
+  "/images/missions/thumbnails/card/im-2": [
+    420
+  ],
+  "/images/missions/thumbnails/ispace-m2": [
+    736
+  ],
+  "/images/missions/thumbnails/card/ispace-m2": [
+    420
+  ],
+  "/images/missions/thumbnails/peregrine-m1": [
+    736
+  ],
+  "/images/missions/thumbnails/card/peregrine-m1": [
+    420
+  ],
+  "/images/fleet-galleries/latitude-zephyr/01": [
+    320,
+    640,
+    1280,
+    2000
+  ],
+  "/images/fleet-galleries/latitude-zephyr/02": [
+    320,
+    1280,
+    2000
+  ],
+  "/images/fleet-galleries/maia/01": [
+    320,
+    640,
+    906,
+    1123
+  ],
+  "/images/fleet-galleries/miura-1/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2500
+  ],
+  "/images/fleet-galleries/miura-1/02": [
+    320,
+    854,
+    1366,
+    1667
+  ],
+  "/images/fleet-galleries/miura-1/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/rfa-one/01": [
+    320,
+    640,
+    1280,
+    1325
+  ],
+  "/images/fleet-galleries/rfa-one/02": [
+    320,
+    556
+  ],
+  "/images/fleet-galleries/vega/01": [
+    320,
+    640,
+    960,
+    1536,
+    2304
+  ],
+  "/images/fleet-galleries/vega-c/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/vega-c/02": [
+    297,
+    475,
+    712
+  ],
+  "/images/fleet-galleries/roman/01": [
+    320,
+    640,
+    772,
+    1235,
+    1853
+  ],
+  "/images/fleet-galleries/roman/02": [
+    320,
+    1280
+  ],
+  "/images/fleet-galleries/spherex/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/spherex/02": [
+    320,
+    853,
+    1000
+  ],
+  "/images/fleet-galleries/new-horizons/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2552
+  ],
+  "/images/fleet-galleries/new-horizons/02": [
+    320,
+    1280,
+    1920
+  ],
+  "/images/fleet-galleries/near-shoemaker/01": [
+    320,
+    640,
+    694
+  ],
+  "/images/fleet-galleries/near-shoemaker/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/escapade/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/escapade/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/hera/01": [
+    320,
+    640,
+    1020
+  ],
+  "/images/fleet-galleries/hera/02": [
+    320,
+    1280,
+    2048,
+    2500
+  ],
+  "/images/fleet-galleries/mmx/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/mmx/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/tesla-roadster/01": [
+    320,
+    640,
+    1280,
+    1920
+  ],
+  "/images/fleet-galleries/tesla-roadster/02": [
+    320,
+    1280,
+    1920
+  ],
+  "/images/missions/falcon-heavy-demo/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/missions/chandra/01": [
+    320,
+    640,
+    853,
+    1365,
+    1744
+  ],
+  "/images/missions/chandra/02": [
+    320,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/missions/compton-gro/01": [
+    320,
+    640,
+    1273,
+    2036,
+    3054
+  ],
+  "/images/missions/hubble/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/thumbnails/hubble": [
+    736
+  ],
+  "/images/missions/thumbnails/card/hubble": [
+    420
+  ],
+  "/images/missions/thumbnails/compton-gro": [
+    736
+  ],
+  "/images/missions/thumbnails/card/compton-gro": [
+    420
+  ],
+  "/images/missions/thumbnails/chandra": [
+    736
+  ],
+  "/images/missions/thumbnails/card/chandra": [
+    420
+  ],
+  "/images/missions/crew-dragon-demo-2/01": [
+    320,
+    640,
+    852,
+    1363,
+    2044
+  ],
+  "/images/missions/crew-dragon-demo-2/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/crew-dragon-demo-2/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/thumbnails/crew-dragon-demo-2": [
+    736
+  ],
+  "/images/missions/thumbnails/card/crew-dragon-demo-2": [
+    420
+  ],
+  "/images/missions/shenzhou-12/01": [
+    320,
+    640,
+    1280,
+    1920
+  ],
+  "/images/missions/shenzhou-12/02": [
+    320,
+    960
+  ],
+  "/images/missions/shenzhou-12/03": [
+    320,
+    1280,
+    1920
+  ],
+  "/images/missions/thumbnails/shenzhou-12": [
+    736
+  ],
+  "/images/missions/thumbnails/card/shenzhou-12": [
+    420
+  ],
+  "/images/missions/soyuz-tm-31/01": [
+    320,
+    640,
+    840,
+    1343,
+    2015
+  ],
+  "/images/missions/soyuz-tm-31/02": [
+    320,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/missions/soyuz-tm-31/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/thumbnails/soyuz-tm-31": [
+    736
+  ],
+  "/images/missions/thumbnails/card/soyuz-tm-31": [
+    420
+  ],
+  "/images/missions/soyuz-t-15/01": [
+    320,
+    640,
+    801
+  ],
+  "/images/missions/soyuz-t-15/02": [
+    320,
+    1280,
+    2048
+  ],
+  "/images/missions/soyuz-t-15/03": [
+    320,
+    872
+  ],
+  "/images/missions/thumbnails/salyut-7": [
+    736
+  ],
+  "/images/missions/thumbnails/soyuz-t-13": [
+    736
+  ],
+  "/images/missions/thumbnails/soyuz-t-15": [
+    736
+  ],
+  "/images/missions/thumbnails/card/salyut-7": [
+    420
+  ],
+  "/images/missions/thumbnails/card/soyuz-t-13": [
+    420
+  ],
+  "/images/missions/thumbnails/card/soyuz-t-15": [
+    420
+  ],
+  "/images/mir-modules/docking-module/01": [
+    320,
+    640,
+    914
+  ],
+  "/images/mir-modules/docking-module/02": [
+    320,
+    1280,
+    2048,
+    2256
+  ],
+  "/images/mir-modules/docking-module/03": [
+    320,
+    1280,
+    2048,
+    3060
+  ],
+  "/images/mir-modules/docking-module/04": [
+    320,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/mir-modules/docking-module/05": [
+    320,
+    790
+  ],
+  "/images/mir-modules/kristall/01": [
+    320,
+    640,
+    1146,
+    1171
+  ],
+  "/images/mir-modules/kristall/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kristall/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kristall/04": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kvant-1/01": [
+    320,
+    640,
+    915
+  ],
+  "/images/mir-modules/kvant-1/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kvant-1/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kvant-2/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kvant-2/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/kvant-2/03": [
+    320,
+    844,
+    1351,
+    1716
+  ],
+  "/images/mir-modules/mir-core/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2460
+  ],
+  "/images/mir-modules/mir-core/02": [
+    320,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/mir-modules/mir-core/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/mir-core/04": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/priroda/01": [
+    320,
+    640,
+    997,
+    1122
+  ],
+  "/images/mir-modules/priroda/02": [
+    320,
+    617
+  ],
+  "/images/mir-modules/priroda/03": [
+    320,
+    881
+  ],
+  "/images/mir-modules/priroda/04": [
+    320,
+    804,
+    1286,
+    1929
+  ],
+  "/images/mir-modules/progress-m/01": [
+    320,
+    640,
+    1208,
+    1933,
+    2832
+  ],
+  "/images/mir-modules/progress-m/02": [
+    320,
+    1134,
+    1815,
+    2658
+  ],
+  "/images/mir-modules/progress-m/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/progress-m/04": [
+    320,
+    1280,
+    2048,
+    3032
+  ],
+  "/images/mir-modules/soyuz-tm/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3060
+  ],
+  "/images/mir-modules/soyuz-tm/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/soyuz-tm/03": [
+    320,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/mir-modules/soyuz-tm/04": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/space-shuttle/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/mir-modules/space-shuttle/02": [
+    320,
+    1276,
+    2042,
+    3063
+  ],
+  "/images/mir-modules/space-shuttle/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/space-shuttle/04": [
+    320,
+    834,
+    1334,
+    2002
+  ],
+  "/images/mir-modules/spektr/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2848
+  ],
+  "/images/mir-modules/spektr/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/mir-modules/spektr/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/sts-71/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/missions/sts-71/02": [
+    320,
+    1276,
+    2042,
+    3063
+  ],
+  "/images/missions/sts-71/03": [
+    320,
+    834,
+    1335,
+    1955
+  ],
+  "/images/missions/thumbnails/sts-71": [
+    736
+  ],
+  "/images/missions/thumbnails/card/sts-71": [
+    420
+  ],
+  "/images/fleet-galleries/iceye/01": [
+    320,
+    640,
+    1250
+  ],
+  "/images/fleet-galleries/iceye/02": [
+    320,
+    1250
+  ],
+  "/images/fleet-galleries/sr75/01": [
+    320,
+    331,
+    529,
+    640,
+    794
+  ],
+  "/images/fleet-galleries/spectrum/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2400
+  ],
+  "/images/fleet-galleries/spectrum/02": [
+    320,
+    747,
+    1195,
+    1400
+  ],
+  "/images/missions/thumbnails/spherex": [
+    736
+  ],
+  "/images/missions/thumbnails/card/spherex": [
+    420
+  ],
+  "/images/missions/spherex/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/spherex/02": [
+    320,
+    853,
+    1366,
+    1817
+  ],
+  "/images/missions/spherex/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/spherex/04": [
+    320,
+    1280,
+    2048,
+    2708
+  ],
+  "/images/missions/roman/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/roman/02": [
+    320,
+    1024,
+    1639,
+    2170
+  ],
+  "/images/missions/roman/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/thumbnails/roman": [
+    736
+  ],
+  "/images/missions/thumbnails/card/roman": [
+    420
+  ],
+  "/images/missions/euclid/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/euclid/02": [
+    320,
+    1280,
+    1920
+  ],
+  "/images/missions/euclid/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/gaia/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/gaia/02": [
+    320,
+    1280,
+    1880
+  ],
+  "/images/missions/gaia/03": [
+    320,
+    1280,
+    1784
+  ],
+  "/images/missions/jwst/01": [
+    320,
+    640,
+    1024,
+    1638,
+    2458
+  ],
+  "/images/missions/jwst/02": [
+    320,
+    1024,
+    1481
+  ],
+  "/images/missions/jwst/03": [
+    320,
+    1000,
+    1600,
+    2400
+  ],
+  "/images/missions/thumbnails/euclid": [
+    736
+  ],
+  "/images/missions/thumbnails/card/euclid": [
+    420
+  ],
+  "/images/missions/thumbnails/xmm-newton": [
+    736
+  ],
+  "/images/missions/thumbnails/card/xmm-newton": [
+    420
+  ],
+  "/images/missions/thumbnails/spektr-rg": [
+    736
+  ],
+  "/images/missions/thumbnails/card/spektr-rg": [
+    420
+  ],
+  "/images/missions/thumbnails/hitomi": [
+    736
+  ],
+  "/images/missions/thumbnails/card/hitomi": [
+    420
+  ],
+  "/images/missions/thumbnails/gaia": [
+    736
+  ],
+  "/images/missions/thumbnails/card/gaia": [
+    420
+  ],
+  "/images/missions/thumbnails/jwst": [
+    736
+  ],
+  "/images/missions/thumbnails/card/jwst": [
+    420
+  ],
+  "/images/missions/spektr-rg/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/spektr-rg/02": [
+    320,
+    1280,
+    2048,
+    2395
+  ],
+  "/images/missions/spektr-rg/03": [
+    320,
+    1240
+  ],
+  "/images/missions/hitomi/01": [
+    320,
+    640,
+    677
+  ],
+  "/images/missions/hitomi/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/hitomi/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/xmm-newton/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/xmm-newton/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/xmm-newton/03": [
+    320,
+    1280,
+    1437
+  ],
+  "/images/missions/buran-1k1/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/buran-1k1/02": [
+    320,
+    829,
+    1327,
+    1950
+  ],
+  "/images/missions/thumbnails/buran-1k1": [
+    736
+  ],
+  "/images/missions/thumbnails/card/buran-1k1": [
+    420
+  ],
+  "/images/fleet-galleries/baikonur-110/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/baikonur-110/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/baikonur-110/03": [
+    320,
+    1280,
+    2025
+  ],
+  "/images/missions/skylab-1/01": [
+    320,
+    640,
+    989,
+    1582,
+    2318
+  ],
+  "/images/missions/skylab-1/02": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/skylab-1/03": [
+    1271,
+    2034,
+    3051
+  ],
+  "/images/missions/skylab-1/04": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/skylab-1/05": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/skylab-1/06": [
+    1270,
+    2033,
+    3049
+  ],
+  "/images/missions/skylab-1/07": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/soyuz-19/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/soyuz-19/02": [
+    1224,
+    1959,
+    2938
+  ],
+  "/images/missions/soyuz-19/03": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/soyuz-19/04": [
+    1280,
+    2048,
+    3070
+  ],
+  "/images/missions/soyuz-19/05": [
+    1280,
+    2048,
+    2924
+  ],
+  "/images/missions/soyuz-19/06": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/skylab-modules/airlock-module/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2937
+  ],
+  "/images/skylab-modules/airlock-module/02": [
+    922
+  ],
+  "/images/skylab-modules/airlock-module/03": [
+    1109,
+    1775,
+    2600
+  ],
+  "/images/skylab-modules/apollo-csm/01": [
+    320,
+    640,
+    920,
+    1472,
+    2209
+  ],
+  "/images/skylab-modules/apollo-csm/02": [
+    985,
+    1576,
+    2364
+  ],
+  "/images/skylab-modules/apollo-csm/03": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/skylab-modules/apollo-csm/04": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/skylab-modules/docking-adapter/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2901
+  ],
+  "/images/skylab-modules/docking-adapter/02": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/skylab-modules/docking-adapter/03": [
+    1280,
+    2048,
+    3000
+  ],
+  "/images/skylab-modules/orbital-workshop/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/skylab-modules/orbital-workshop/02": [
+    1280,
+    2048,
+    2925
+  ],
+  "/images/skylab-modules/orbital-workshop/03": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/skylab-modules/telescope-mount/01": [
+    320,
+    640,
+    1108,
+    1772,
+    2596
+  ],
+  "/images/skylab-modules/telescope-mount/02": [
+    1280,
+    2048,
+    3000
+  ],
+  "/images/skylab-modules/telescope-mount/03": [
+    1280,
+    2048,
+    3000
+  ],
+  "/images/missions/skylab-3/05": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/salyut-7-modules/kosmos-1686/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2255
+  ],
+  "/images/salyut-7-modules/kosmos-1686/02": [
+    1280,
+    2048,
+    2778
+  ],
+  "/images/salyut-7-modules/salyut-7/01": [
+    320,
+    640,
+    1280,
+    1850
+  ],
+  "/images/salyut-7-modules/salyut-7/02": [
+    615
+  ],
+  "/images/salyut-7-modules/salyut-7/03": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/salyut-7-modules/soyuz-t/01": [
+    320,
+    640,
+    1280,
+    2023
+  ],
+  "/images/salyut-7-modules/soyuz-t/02": [
+    960,
+    1536,
+    2304
+  ],
+  "/images/salyut-7-modules/soyuz-t/03": [
+    896
+  ],
+  "/images/salyut-7-modules/soyuz-t/04": [
+    463
+  ],
+  "/images/missions/salyut-7/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/missions/salyut-7/02": [
+    1280,
+    2048,
+    3000
+  ],
+  "/images/missions/salyut-7/03": [
+    1280,
+    2048
+  ],
+  "/images/missions/salyut-7/04": [
+    699
+  ],
+  "/images/missions/salyut-7/05": [
+    368
+  ],
+  "/images/missions/salyut-7/06": [
+    773
+  ],
+  "/images/missions/salyut-7/07": [
+    514
+  ],
+  "/images/missions/soyuz-t-13/01": [
+    320,
+    640,
+    884
+  ],
+  "/images/missions/soyuz-t-13/02": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/soyuz-t-13/03": [
+    508
+  ],
+  "/images/anatomy/atlas-agena-b": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/hera": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/miura-1": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/spectrum": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/sr75": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/vega-c": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/vega": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/mengzhou": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/tesla-roadster": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/chandrayaan2": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/lanyue": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/latitude-zephyr": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/long-march-10": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/mmx": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/rfa-one": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/escapade": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/kaguya": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/maia": [
+    860,
+    1376,
+    2063
+  ],
+  "/images/anatomy/near-shoemaker": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/new-horizons": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/peregrine": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/promise": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/atlas-agena-b": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/blue-moon-mk1": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/hakuto-r": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/im-1-odysseus": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/lanyue": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/long-march-10": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/maia": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/mars-polar-lander": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/miura-1": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/peregrine": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/rfa-one": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/spectrum": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/sr75": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/surveyor-3": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/vega-c": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/vega": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/venera-7": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/vikram-cy2": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/landing-sequences/chandrayaan2": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/landing-sequences/hakuto-r-m1": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/landing-sequences/im-1": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/landing-sequences/ispace-m2": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/latitude-zephyr": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/hotspots/moon/chandrayaan2/context": [
+    1024,
+    2048,
+    4096
+  ],
+  "/images/hotspots/moon/hakuto-r-m1/context": [
+    1024,
+    2048,
+    4096
+  ],
+  "/images/hotspots/moon/ispace-m2/context": [
+    1024,
+    2048,
+    4096
+  ],
+  "/images/hotspots/moon/blue-ghost-m1/context": [
+    1024,
+    2048,
+    4096
+  ],
+  "/images/hotspots/moon/im-1/context": [
+    1024,
+    2048,
+    4096
+  ],
+  "/images/hotspots/moon/im-2/context": [
+    1024,
+    2048,
+    4096
+  ],
+  "/images/missions/chandrayaan2/05": [
+    320,
+    1280,
+    2048,
+    2200
+  ],
+  "/images/missions/chandrayaan2/06": [
+    320,
+    1278
+  ],
+  "/images/missions/hakuto-r-m1/02": [
+    320,
+    967,
+    1547,
+    2320
+  ],
+  "/images/missions/hakuto-r-m1/03": [
+    320,
+    1206,
+    1930,
+    2408
+  ],
+  "/images/missions/hakuto-r-m1/04": [
+    320,
+    1100
+  ],
+  "/images/missions/ispace-m2/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/ispace-m2/03": [
+    320,
+    1280,
+    2048,
+    2483
+  ],
+  "/images/missions/ispace-m2/04": [
+    320,
+    1024,
+    1639,
+    2458
+  ],
+  "/images/missions/blue-ghost-m1/02": [
+    320,
+    1280,
+    2048
+  ],
+  "/images/missions/blue-ghost-m1/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/blue-ghost-m1/04": [
+    320,
+    1280,
+    1536
+  ],
+  "/images/missions/blue-ghost-m1/05": [
+    320,
+    512
+  ],
+  "/images/missions/im-2/02": [
+    320,
+    1280,
+    2048,
+    3000
+  ],
+  "/images/missions/im-2/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/im-2/04": [
+    320,
+    853,
+    1365,
+    2048
+  ],
+  "/images/missions/im-2/05": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/blue-ghost": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/im-2-athena": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/mariner-2": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/roman": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/spherex": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/aeolus/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/aeolus/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/biomass/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/biomass/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/ixv/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/ixv/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/lisa-pathfinder/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/lisa-pathfinder/02": [
+    320,
+    904,
+    1413
+  ],
+  "/images/missions/lisa-pathfinder/03": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/sentinel-1c/01": [
+    320,
+    640,
+    853,
+    1365,
+    2048
+  ],
+  "/images/missions/sentinel-1c/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/sentinel-1c/03": [
+    320,
+    853,
+    1366,
+    2048
+  ],
+  "/images/missions/spectrum-flight-1/01": [
+    320,
+    640,
+    747,
+    1195,
+    1400
+  ],
+  "/images/missions/thumbnails/lisa-pathfinder": [
+    736
+  ],
+  "/images/missions/thumbnails/card/lisa-pathfinder": [
+    420
+  ],
+  "/images/missions/thumbnails/ixv": [
+    736
+  ],
+  "/images/missions/thumbnails/card/ixv": [
+    420
+  ],
+  "/images/missions/thumbnails/aeolus": [
+    736
+  ],
+  "/images/missions/thumbnails/card/aeolus": [
+    420
+  ],
+  "/images/missions/thumbnails/sentinel-1c": [
+    736
+  ],
+  "/images/missions/thumbnails/card/sentinel-1c": [
+    420
+  ],
+  "/images/missions/thumbnails/biomass": [
+    736
+  ],
+  "/images/missions/thumbnails/card/biomass": [
+    420
+  ],
+  "/images/missions/thumbnails/spectrum-flight-1": [
+    736
+  ],
+  "/images/missions/thumbnails/card/spectrum-flight-1": [
+    420
+  ],
+  "/images/missions/thumbnails/spectrum-flight-2": [
+    736
+  ],
+  "/images/missions/thumbnails/card/spectrum-flight-2": [
+    420
+  ],
+  "/images/missions/spectrum-flight-1/02": [
+    320,
+    1280,
+    2048,
+    2552
+  ],
+  "/images/fleet-galleries/andoya/01": [
+    320,
+    640,
+    1280,
+    2048,
+    2552
+  ],
+  "/images/fleet-galleries/andoya/02": [
+    320,
+    640
+  ],
+  "/images/fleet-galleries/andoya/03": [
+    320,
+    1280,
+    1600
+  ],
+  "/images/fleet-galleries/andoya/04": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/spectrum-flight-2/01": [
+    320,
+    640,
+    747,
+    1195,
+    1400
+  ],
+  "/images/missions/spectrum-flight-2/02": [
+    320,
+    1280,
+    2048,
+    2552
+  ],
+  "/images/anatomy/aeolus": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/biomass": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/ixv": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/lisa-pathfinder": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy/sentinel-1c": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/aeolus/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/aeolus/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/biomass/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/biomass/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/ixv/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/ixv/02": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/lisa-pathfinder/01": [
+    320,
+    640,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/lisa-pathfinder/02": [
+    320,
+    904,
+    1413
+  ],
+  "/images/fleet-galleries/sentinel-1c/01": [
+    320,
+    640,
+    853,
+    1365,
+    2048
+  ],
+  "/images/fleet-galleries/sentinel-1c/02": [
+    320,
+    853,
+    1366,
+    2048
+  ],
+  "/images/anatomy-exploded/blue-ghost": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/im-2-athena": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/anatomy-exploded/ixv": [
+    1280,
+    2048,
+    3072
   ]
 }

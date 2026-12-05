@@ -1,0 +1,64 @@
+{
+  "crew": [
+    { "name": "Leonid Kizim", "surname": "Kizim" },
+    { "name": "Vladimir Soloviov", "surname": "Soloviov" }
+  ],
+  "name": "Soyuz T-15",
+  "vehicle": "Soyuz-U2 + vaisseau Soyuz T-15",
+  "payload": "Soyuz T",
+  "delta_v": "~7,8 km/s (LEO)",
+  "type": "MISSION HABITÉE VERS UNE STATION SPATIALE · RÉALISÉE",
+  "first": "Le premier équipage de Mir, et le premier vaisseau à s'amarrer à deux stations spatiales en un seul vol",
+  "description": "Soyuz T-15 a transporté Leonid Kizim et Vladimir Soloviov, le premier équipage de Mir. Un Soyuz-U2 a décollé du site 1/5 de Baïkonour le 1986-03-13 à 12:33:09 UTC. L'ancien Soyuz T ne disposait que du système de rendez-vous Igla, alors que le port avant de Mir était équipé pour Kurs : Igla a amené le vaisseau par l'arrière jusqu'à 200 m, puis Kizim a contourné la station à la main et s'est amarré au port avant le 1986-03-15 à 13:38:42 UTC. Après 50 jours sur Mir, l'équipage s'est désarrimé le 1986-05-05 et s'est amarré au port arrière de Salyut 7 le 1986-05-06 à 16:57:52 UTC ; il l'a quitté le 1986-06-25 et est revenu au port avant de Mir le 1986-06-26 à 19:46:07 UTC. C'était la première fois qu'un vaisseau s'amarrait à deux stations spatiales au cours d'une même mission. Le Soyuz s'est désarrimé de Mir le 1986-07-16 à 09:09:50 UTC et s'est posé à 12:34:05 UTC, à environ 55 km au nord-est d'Arkalyk, au Kazakhstan, après 125 jours.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCEMENT",
+      "note": "Soyuz-U2 depuis le site 1/5 de Baïkonour, 1986-03-13, 12:33:09 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.0455,
+      "label": "AMARRAGE · MIR",
+      "note": "S'amarre au port avant de Mir à 13:38:42 UTC le 1986-03-15 : Igla amène le vaisseau à 200 m derrière la station, puis Kizim la contourne à la main jusqu'à l'avant.",
+      "type": "nominal"
+    },
+    {
+      "met": 52.9854,
+      "label": "DÉSARRIMAGE · MIR",
+      "note": "Se désarrime de Mir à 12:12:09 UTC le 1986-05-05, en route vers Salyut 7.",
+      "type": "nominal"
+    },
+    {
+      "met": 54.1838,
+      "label": "AMARRAGE · SALYUT 7",
+      "note": "S'amarre au port arrière de Salyut 7 à 16:57:52 UTC le 1986-05-06.",
+      "type": "nominal"
+    },
+    {
+      "met": 104.1006,
+      "label": "DÉSARRIMAGE · SALYUT 7",
+      "note": "Se désarrime de Salyut 7 à 14:58:00 UTC le 1986-06-25.",
+      "type": "nominal"
+    },
+    {
+      "met": 105.3007,
+      "label": "AMARRAGE · MIR DE NOUVEAU",
+      "note": "S'amarre de nouveau au port avant de Mir à 19:46:07 UTC le 1986-06-26.",
+      "type": "nominal"
+    },
+    {
+      "met": 124.8588,
+      "label": "DÉSARRIMAGE · MIR",
+      "note": "Se désarrime de Mir à 09:09:50 UTC le 1986-07-16.",
+      "type": "nominal"
+    },
+    {
+      "met": 125.0006,
+      "label": "ATTERRISSAGE",
+      "note": "Atterrit à 12:34:05 UTC le 1986-07-16 au Kazakhstan, à environ 55 km au nord-est d'Arkalyk, après 125 jours.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Soyuz-U2"
+}

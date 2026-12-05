@@ -1,0 +1,72 @@
+{
+  "name": "Roman Space Telescope",
+  "vehicle": "Falcon Heavy",
+  "payload": "Nancy Grace Roman Space Telescope, environ 8 200 kg avant l'avitaillement : un télescope de 2,4 m avec le Wide Field Instrument et le Coronagraph Instrument",
+  "delta_v": "~12,5 km/s (vers un transfert vers le point L2 Soleil-Terre ; estimation)",
+  "type": "RELEVÉ INFRAROUGE À GRAND CHAMP · ACTIF",
+  "first": "Conçu pour renvoyer plus de données que n'importe quelle mission d'astrophysique de la NASA avant lui : la netteté infrarouge de Hubble sur un champ de vision au moins 100 fois plus grand",
+  "description": "Le Nancy Grace Roman Space Telescope a quitté le Centre spatial Kennedy sur une Falcon Heavy le 30 août 2026 à 11:26 UTC. Les deux propulseurs d'appoint latéraux sont revenus aux Landing Zones 2 et 40 au cap Canaveral ; le corps central a été sacrifié. Le deuxième étage s'est allumé deux fois et a libéré Roman 31 minutes après le décollage sur un transfert d'environ trois mois vers le point L2 Soleil-Terre, à environ 1,5 million de km au-delà de la Terre, du côté opposé au Soleil. En une heure et demie, le déploiement de son bouclier solaire à panneaux solaires a été confirmé ; le lendemain, il a effectué sa première correction de trajectoire, si précise qu'elle n'a consommé qu'environ un dixième du carburant prévu, et a déployé son antenne à grand gain, et le 1er septembre il a relevé son cache d'ouverture. En septembre, l'équipe a allumé le Wide Field Instrument, sa caméra principale, et le Coronagraph a vu sa première lumière stellaire. Il doit entrer sur une orbite de halo autour de L2 environ 100 jours après le lancement, début décembre 2026, où il cartographiera le ciel pour étudier l'énergie noire, la matière noire et les planètes autour d'autres étoiles.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DÉCOLLAGE",
+      "note": "Falcon Heavy depuis LC-39A, Centre spatial Kennedy, 30 août 2026, 11:26 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0053,
+      "label": "ATTERRISSAGE DES PROPULSEURS D'APPOINT LATÉRAUX",
+      "note": "De retour aux Landing Zones 2 et 40, prévu vers T+7:40 ; le corps central sacrifié.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0219,
+      "label": "ROMAN SE SÉPARE",
+      "note": "T+31:31, après le second allumage du deuxième étage, en route vers L2.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0576,
+      "label": "BOUCLIER SOLAIRE À PANNEAUX SOLAIRES",
+      "note": "Déploiement confirmé 1 h 23 min après le lancement.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.19,
+      "label": "CORRECTION DE TRAJECTOIRE 1",
+      "note": "Environ 3 min à partir de 12 h 02 EDT le 31 août ; environ 40 des 441 lb de carburant utilisées.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.28,
+      "label": "ANTENNE À GRAND GAIN",
+      "note": "Déployée en environ 4 min, terminée à 18 h 03 UTC le 31 août.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.94,
+      "label": "CACHE D'OUVERTURE",
+      "note": "Relevé sur trois mâts, terminé à 6 h 05 EDT le 1er septembre.",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "WIDE FIELD INSTRUMENT ALLUMÉ",
+      "note": "Refroidi depuis le 11 septembre, 18 détecteurs allumés ; mise au point vérifiée le 13 septembre.",
+      "type": "nominal"
+    },
+    {
+      "met": 23,
+      "label": "PREMIÈRE LUMIÈRE DU CORONAGRAPH",
+      "note": "22 septembre : une étoile faible dans le Grand Nuage de Magellan.",
+      "type": "nominal"
+    },
+    {
+      "met": 100,
+      "label": "INSERTION EN ORBITE AUTOUR DE L2 (PRÉVUE)",
+      "note": "Environ 100 jours après le lancement, début décembre 2026 : une orbite de halo autour de L2.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "deuxième étage de la Falcon Heavy"
+}

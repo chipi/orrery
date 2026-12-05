@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Neil Armstrong", "surname": "Armstrong" },
+    { "name": "David Scott", "surname": "Scott" }
+  ],
   "name": "Gemini 8 / GT-8",
   "vehicle": "Titan II GLV (GT-8)",
-  "payload": "Gemini 8; Neil Armstrong e David Scott",
+  "payload": "Gemini 8",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "CON EQUIPAGGIO IN ORBITA TERRESTRE · COMPLETATA",
   "first": "Primo aggancio di due veicoli spaziali; rientro d'emergenza",
@@ -17,7 +21,7 @@
     {
       "met": 0.28,
       "label": "PRIMO AGGANCIO",
-      "note": "Primo aggancio di due veicoli spaziali — Gemini 8 con il veicolo bersaglio Agena.",
+      "note": "Primo aggancio di due veicoli spaziali — Gemini 8 con il veicolo bersaglio Agena. Armstrong: «Flight, siamo agganciati.»",
       "type": "info"
     },
     {

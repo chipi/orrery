@@ -1,0 +1,53 @@
+{
+  "intro": "كانت Hakuto-R المهمة 2، التي سُميت RESILIENCE، ثاني مركبة هبوط لشركة ispace. شاركت صاروخ Falcon 9 مع Blue Ghost من Firefly في 15 يناير 2025، وحلّقت قرب القمر في فبراير ودخلت المدار القمري في 6 مايو 2025. وفي 5 يونيو 2025 تأخر جهاز قياس المسافة بالليزر في إعطاء ارتفاعات صالحة، ولم تستطع مركبة الهبوط أن تبطئ بما يكفي: فقد جاء آخر قياس عن بعد من ارتفاع 192 م فوق بحر البرد.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "العتاد",
+      "subtitle": "مركبة الهبوط RESILIENCE والمستكشف TENACIOUS",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/03.webp",
+          "caption": "نسخة طبق الأصل من مركبة الهبوط RESILIENCE معروضة في مطار هانيدا في مايو 2025، بينما كانت المركبة الحقيقية في المدار القمري."
+        },
+        {
+          "src": "/images/missions/ispace-m2/04.webp",
+          "caption": "نموذج للمستكشف TENACIOUS، وهو المستكشف الصغير الذي بناه فرع ispace الأوروبي في لوكسمبورغ. كان محمولًا على مركبة الهبوط وكان سيجمع عينة من الثرى."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "الإطلاق",
+      "subtitle": "15 يناير 2025 — الصاروخ Falcon 9 من مركز كينيدي للفضاء",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/02.webp",
+          "caption": "ينطلق صاروخ Falcon 9 حاملًا مركبتي هبوط قمريتين: RESILIENCE من ispace وBlue Ghost من Firefly. سلكت RESILIENCE مسارًا أطول منخفض الطاقة ووصلت إلى المدار القمري في مايو."
+        }
+      ]
+    },
+    {
+      "id": "target",
+      "title": "الهدف",
+      "subtitle": "بحر البرد، قرب 60.5 N — في أقصى الشمال",
+      "images": [
+        {
+          "src": "/images/fleet-galleries/hakuto-r/02.webp",
+          "caption": "منطقة الهبوط المخططة في بحر البرد، صوّرها Lunar Reconnaissance Orbiter قبل المحاولة."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "السطح",
+      "subtitle": "الاصطدام في 5 يونيو 2025",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/01.webp",
+          "caption": "موقع الاصطدام عند 60.4445 N، 355.4120 E، صوّره Lunar Reconnaissance Orbiter في 11 يونيو 2025: بقعة داكنة بهالة ساطعة خافتة."
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,16 @@
 {
+  "crew": [
+    { "name": "Rick Husband", "surname": "Husband" },
+    { "name": "William C. McCool", "surname": "McCool" },
+    { "name": "David M. Brown", "surname": "Brown" },
+    { "name": "Kalpana Chawla", "surname": "Chawla" },
+    { "name": "Michael P. Anderson", "surname": "Anderson" },
+    { "name": "Laurel Clark", "surname": "Clark" },
+    { "name": "Ilan Ramon", "surname": "Ramon" }
+  ],
   "name": "STS-107",
   "vehicle": "Space Shuttle Columbia (OV-102)",
-  "payload": "Modulo di ricerca doppio SPACEHAB con oltre 80 esperimenti; sette membri dell’equipaggio",
+  "payload": "Modulo di ricerca doppio SPACEHAB con oltre 80 esperimenti",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "VOLO DI RICERCA CON EQUIPAGGIO · PERSO AL RIENTRO",
   "first": "Un volo scientifico di 16 giorni che si concluse con la perdita del Columbia al rientro",

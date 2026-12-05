@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Valentina Tereškova", "surname": "Tereškova" }
+  ],
   "name": "Vostok 6",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "4713 kg di massa al lancio; un solo cosmonauta",
+  "payload": "4713 kg di massa al lancio",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "NAVICELLA ABITATA ORBITA-TERRESTRE · COMPLETATA",
   "first": "Prima donna nello spazio — Valentina Tereškova, 48 orbite",

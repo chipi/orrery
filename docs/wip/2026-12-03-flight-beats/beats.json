@@ -1,0 +1,818 @@
+[
+  {
+    "id": "sputnik1",
+    "beat_key": "first_beeps",
+    "met_s": null,
+    "met_source_string": null,
+    "phase": "orbit",
+    "tone": "wonder",
+    "what": "Sputnik 1 separated from the second stage and began transmitting on 20.005 and 40.002 MHz in 0.3 s pulses; its signals were first picked up at the IP-1 station by Junior Engineer-Lieutenant V.G. Borisov, with reception lasting two minutes until the satellite set below the horizon. The orbit period was 96.2 minutes.",
+    "caption": "Sputnik 1's beeps, 20.005 and 40.002 MHz, reach a ground station for two minutes",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "A polished 58 cm sphere with four trailing whip antennas against the dark sky, Earth below; launch 4 Oct 1957 19:28:34 UTC from Baikonur (Tyuratam).",
+    "sources": [
+      {
+        "title": "Sputnik 1 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sputnik_1"
+      }
+    ],
+    "confidence": "low",
+    "notes": "Opened only Wikipedia (secondary). Exact GET of first reception not given in the source; met_s null. IP-1 station location not stated in source. Launch time 19:28:34 UTC and 96.20 min period confirmed there. Separation timing: 19.9 s after engine cut-off (source), cut-off GET not verified."
+  },
+  {
+    "id": "vostok-1",
+    "beat_key": "poyekhali_liftoff",
+    "met_s": 0,
+    "met_source_string": "06:07 UTC, 12 April 1961",
+    "phase": "launch",
+    "tone": "triumph",
+    "what": "As Vostok 1 lifted off from Baikonur Site 1/5 at 06:07 UTC, Gagarin answered the launch call with 'Poyekhali!' (Let's go!).",
+    "caption": "Gagarin, at liftoff: 'Poyekhali!' Let's go.",
+    "quote": "Poyekhali!",
+    "quote_speaker": "Yuri Gagarin",
+    "quote_time": "liftoff, 06:07 UTC",
+    "view": "Vostok launch vehicle lifting off from Baikonur Site 1/5 in the early morning.",
+    "sources": [
+      {
+        "title": "Vostok 1 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Vostok_1"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "Secondary source only; no transcript opened. The word is as given there ('Let's go! (Poyekhali!)'). Historian Asif Siddiqi, per the same article, disputes the authenticity of pre-flight statements (speech taped earlier). Exact moment of the word relative to liftoff not verified. 'The Earth is blue' not found in the source; not used."
+  },
+  {
+    "id": "vostok-1",
+    "beat_key": "ejection_parachute_landing",
+    "met_s": 6480,
+    "met_source_string": "07:55 UTC (ejection at 7 km), about 1 h 48 min after 06:07 liftoff",
+    "phase": "landing",
+    "tone": "triumph",
+    "what": "At 7 km altitude Gagarin ejected from the capsule at 07:55 UTC; his parachute opened at 2.5 km and he landed at 08:05 UTC near Engels, Saratov Oblast, about 26 km southwest of the town. The Soviet Union concealed the separate ejection until 1971.",
+    "caption": "Ejected at 7 km, Gagarin lands by parachute near Engels, 108 minutes after liftoff",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "Descent module under reentry, then a single parachute over Saratov farmland (51.27 N, 45.99 E).",
+    "sources": [
+      {
+        "title": "Vostok 1 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Vostok_1"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "met_s computed as 07:55 minus 06:07 = 108 min = 6480 s from the source's UTC times (source also says approx 1 h 48 min). Landing 08:05 = 7080 s. Source gives flight duration 108 min, some sources 106. Smelovka not mentioned in the opened source."
+  },
+  {
+    "id": "freedom-7",
+    "beat_key": "periscope_view",
+    "met_s": 241,
+    "met_source_string": "00:00:04:01 (Spacelog Mercury 3, d:h:m:s)",
+    "phase": "orbit",
+    "tone": "wonder",
+    "what": "About four minutes after liftoff on Mercury-Redstone 3 (5 May 1961), the first American in space reports to the ground from the periscope. The flight peaked at 116.5 statute miles (615,120 ft) and lasted about 15 minutes.",
+    "caption": "Shepard at the periscope, above 100 miles: \"What a beautiful view\"",
+    "quote": "On the periscope. What a beautiful view",
+    "quote_speaker": "Alan Shepard",
+    "quote_time": "00:00:04:01",
+    "view": "Looking back through the periscope at Earth from a suborbital arc (Shepard reported 3 to 4 tenths cloud near the Florida east coast and could see Lake Okeechobee, per the same transcript segment); no stations named for this line.",
+    "sources": [
+      {
+        "title": "Spacelog Mercury 3 search 'beautiful'",
+        "url": "https://mercury3.spacelog.org/search/?q=beautiful"
+      },
+      {
+        "title": "Spacelog Mercury 3 search 'periscope'",
+        "url": "https://mercury3.spacelog.org/search/?q=periscope"
+      },
+      {
+        "title": "NASA Mercury-Redstone 3 Freedom 7 page",
+        "url": "https://nasa.gov/mission/mercury-redstone-3-freedom-7/"
+      },
+      {
+        "title": "NASA SP-4001 Appendix 3 flight data",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4001/app3.htm"
+      }
+    ],
+    "confidence": "high",
+    "notes": "Max altitude 116.5 sm (615,120 ft) confirmed in NASA page and SP-4001 app3; km figure (187.5) is a conversion I did not see in a source I opened. Apogee time-of-flight was not given in any page I opened, so the beat is placed on the periscope line (241 s), not at apogee. Flight duration differs by source: 15:22 (SP-4001 app3) vs 15:28 (NASA mission page). 'Light this candle' is NOT in the recorded air-to-ground transcript: a Spacelog Mercury 3 search for 'candle' returned no results, and the actual liftoff line is 'Ahh, Roger; lift-off and the clock is started' (00:00:02). The phrase is Shepard's own later recollection of a pre-launch remark about the delay, popularised by The Right Stuff (Air & Space article quotes it as 'Why don't you just fix your little problem and light this candle?'); not used here. Spacelog is a transcription of the NASA transcript; I did not open the original NASA PDF for MR-3."
+  },
+  {
+    "id": "friendship-7",
+    "beat_key": "orbital_sunrise_particles",
+    "met_s": 4524,
+    "met_source_string": "00:01:15:24 (Spacelog Mercury 6, d:h:m:s)",
+    "phase": "orbit",
+    "tone": "wonder",
+    "what": "On his first orbit, as the capsule meets sunrise, John Glenn reports a shower of brightly lit particles around Friendship 7. They were later nicknamed the fireflies and traced to ice crystals from the spacecraft.",
+    "caption": "First orbital sunrise: Glenn is surrounded by drifting points of light",
+    "quote": "I am in a big mass of some very small particles, that are brilliantly lit up like they're luminescent. I never saw anything like it.",
+    "quote_speaker": "John Glenn",
+    "quote_time": "00:01:15:24",
+    "view": "Sunrise from the capsule window: bright particles streaming past, 'like little stars' (Glenn); later Glenn said they appeared mainly at sunrise each orbit (00:03:22:44). NASA places this over the Indian/Pacific Ocean sector.",
+    "sources": [
+      {
+        "title": "Spacelog Mercury 6 search 'luminescent'",
+        "url": "https://mercury6.spacelog.org/search/?q=luminescent"
+      },
+      {
+        "title": "Spacelog Mercury 6 search 'particles'",
+        "url": "https://mercury6.spacelog.org/search/?q=particles"
+      },
+      {
+        "title": "NASA: 60 years ago, John Glenn... Friendship 7",
+        "url": "https://www.nasa.gov/history/60-years-ago-john-glenn-the-first-american-to-orbit-the-earth-aboard-friendship-7/"
+      }
+    ],
+    "confidence": "high",
+    "notes": "The word 'fireflies' itself does not occur in the Spacelog transcript (search returned nothing); it is Glenn's later debrief/press wording, so the caption avoids it. Spacelog's full-page URLs timed out; text came from its search-result pages. Quote is a verbatim excerpt (first two sentences of a longer line). The cause (spacecraft-originated ice) is the later Aurora 7 finding, per the Universe Today/search summary, not opened."
+  },
+  {
+    "id": "friendship-7",
+    "beat_key": "reentry_retropack_fireball",
+    "met_s": 17017,
+    "met_source_string": "00:04:43:37 (Spacelog); 04 43 39 (National Archives transcript)",
+    "phase": "reentry",
+    "tone": "tense",
+    "what": "Controllers saw an indication (Segment 51, landing-bag deploy) that the heat shield might be loose, so Glenn was told to keep the retropack strapped on through reentry. At 04:43 the pack let go and he reported a fireball outside.",
+    "caption": "Retropack kept on after a heat-shield warning, Glenn rides through the fireball",
+    "quote": "This is Friendship Seven. A real fireball outside.",
+    "quote_speaker": "John Glenn",
+    "quote_time": "00:04:43:37",
+    "view": "Flaming chunks of the retropack streaming past the capsule window during peak heating; Glenn: 'I had great chunks of that retropack breaking off all the way through' (04 48 08, National Archives).",
+    "sources": [
+      {
+        "title": "Spacelog Mercury 6 search 'fireball'",
+        "url": "https://mercury6.spacelog.org/search/?q=fireball"
+      },
+      {
+        "title": "Spacelog Mercury 6 search 'segment'",
+        "url": "https://mercury6.spacelog.org/search/?q=segment"
+      },
+      {
+        "title": "Spacelog Mercury 6 search 'landing bag'",
+        "url": "https://mercury6.spacelog.org/search/?q=landing+bag"
+      },
+      {
+        "title": "National Archives: Friendship 7 reentry transcript",
+        "url": "https://www.archives.gov/exhibits/featured-documents/friendship-7-transcript/reentry-transcript.html"
+      }
+    ],
+    "confidence": "high",
+    "notes": "Segment 51 call: CAPCOM at 00:04:22:45 'we have been reading an indication on the ground of segment 51, which is Landing Bag Deploy. We suspect this is a erroneous signal.' Retropack-on advice: 04 38 25; 'not sure whether or not your landing bag has deployed': 04 40 36 (Archives). 'I think the pack just let go': 04 43 16 (Archives). Sources differ by 2 s on the fireball line (Spacelog 04:43:37 vs Archives 04:43:39); used Spacelog since it quotes the same line. Glenn was not told explicitly of the heat-shield worry (NASA summary). Spacelog's lines were seen via search results (full pages timed out)."
+  },
+  {
+    "id": "vostok-6",
+    "beat_key": "chaika_launch",
+    "met_s": 0,
+    "met_source_string": "16 June 1963 09:29:52 UTC",
+    "phase": "launch",
+    "tone": "triumph",
+    "what": "Valentina Tereshkova, callsign Chaika (Seagull), launched on Vostok 6 from Baikonur at 09:29:52 UTC on 16 June 1963; she flew 48 orbits in just under three days.",
+    "caption": "Chaika lifts off: Tereshkova, first woman in space, begins 48 orbits",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "Vostok launch vehicle rising from Baikonur at 09:29:52 UTC.",
+    "sources": [
+      {
+        "title": "Vostok 6 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Vostok_6"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "Secondary source only. Duration 2 d 22 h 50 min; landing 19 June 08:20 UTC near Baevo, Altai. A famous radio line attributed to her was not verified; not used."
+  },
+  {
+    "id": "voskhod-2",
+    "beat_key": "leonov_first_spacewalk",
+    "met_s": 5691,
+    "met_source_string": "EVA start 08:34:51 GMT; launch 07:00 UTC",
+    "phase": "eva",
+    "tone": "wonder",
+    "what": "On 18 March 1965 Alexei Leonov left Voskhod 2 through an inflatable airlock at 08:34:51 GMT for the first spacewalk, lasting 12 minutes 9 seconds. His suit ballooned in vacuum, and he had to reduce its pressure to bend enough to re-enter.",
+    "caption": "Leonov steps out: first spacewalk, 12 minutes 9 seconds, his suit stiffening",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "Leonov on a tether outside the Volga inflatable airlock, Voskhod 2 above Earth.",
+    "sources": [
+      {
+        "title": "Voskhod 2 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Voskhod_2"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "met_s = 08:34:51 minus 07:00:00 = 5691 s; launch minute rounded in source. Secondary source only."
+  },
+  {
+    "id": "gemini4",
+    "beat_key": "white_returns_saddest_moment",
+    "met_s": 17326,
+    "met_source_string": "04 48 46 (GT-4 composite transcript)",
+    "phase": "eva",
+    "tone": "wonder",
+    "what": "On 3 June 1965 Ed White spent about twenty minutes outside Gemini 4, the first US spacewalk, after leaving the hatch at 04:30 GET. At 04:48:46, pulled back toward the hatch by McDivitt, he says it is the saddest moment of his life.",
+    "caption": "Ed White, called back to the hatch after the first US spacewalk, does not want to go in",
+    "quote": "Okay. This is the saddest moment of my life.",
+    "quote_speaker": "Ed White (Pilot)",
+    "quote_time": "04 48 46",
+    "view": "White floating on his tether beside the open hatch of Gemini 4 in daylight, McDivitt in the left seat; the EVA began over the Pacific near Hawaii and ended over the Gulf of Mexico (NSSDC).",
+    "sources": [
+      {
+        "title": "NASA Gemini IV composite air-to-ground and onboard voice transcription GT-4 (Wayback copy of jsc.nasa.gov/history/mission_trans/GT04_TEC.PDF)",
+        "url": "http://web.archive.org/web/20161222111238/http://www.jsc.nasa.gov/history/mission_trans/GT04_TEC.PDF"
+      },
+      {
+        "title": "NASA NSSDC: The First U.S. Spacewalk - Gemini 4",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/gemini_4_eva.html"
+      },
+      {
+        "title": "NASA: Gemini IV, Learning to Walk in Space",
+        "url": "https://www.nasa.gov/missions/gemini/gemini-iv-learning-to-walk-in-space-2/"
+      }
+    ],
+    "confidence": "high",
+    "notes": "Transcript OCR; line read 'Okay. This is the saddest moment of my life.' and McDivitt's reply at 04 48 53: 'Well, you're going to find a sadder one when we have to come down from this whole thing.' EVA start: 04 30 19 White 'I'm separating from the spacecraft', 04 30 26 'My feet are out', 04 30 36 'I'm out' (a start-of-EVA alternative beat, met_s 16236). NSSDC gives EVA start 19:45 UT, 23 min; NASA article says 20 min; transcript implies about 18 to 19 min of free time. The hatch-open call is at 04 26 07. The PDF was read from the Internet Archive snapshot (2016) of NASA's own file because the live JSC URL redirects."
+  },
+  {
+    "id": "gemini6a",
+    "beat_key": "rendezvous_gemini7_stationkeeping",
+    "met_s": 21411,
+    "met_source_string": "05:56:51 (GT-6 transcript)",
+    "phase": "rendezvous",
+    "tone": "triumph",
+    "what": "On 15 December 1965 Gemini VI-A, launched that morning, closes on Gemini 7 and station-keeps at 120 feet, the first orbital rendezvous. Houston confirms stationkeeping at 120 feet at 05:56:54.",
+    "caption": "Gemini VI-A holds 120 ft from Gemini 7, the first orbital rendezvous",
+    "quote": "Roger. We have 120 feet steady.",
+    "quote_speaker": "Tom Stafford (Pilot, Gemini VI-A)",
+    "quote_time": "05:56:51",
+    "view": "Gemini 7 hanging ahead in blinding sunlight, 120 ft off, with a loose strap trailing from its rear; the crews read each other's spacecraft (05:55:46 and 05:56:24 'That sun is blinding').",
+    "sources": [
+      {
+        "title": "NASA Gemini VI voice communications transcription (Wayback copy of jsc.nasa.gov GT06_TEC.PDF)",
+        "url": "http://web.archive.org/web/20161222074749/http://www.jsc.nasa.gov/history/mission_trans/GT06_TEC.PDF"
+      },
+      {
+        "title": "NASA: 55 years ago, the spirit of '76, first rendezvous in space",
+        "url": "https://nasa.gov/history/55-years-ago-the-spirit-of-76-the-first-rendezvous-in-space"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "The transcript shows no closest-approach call of about 1 ft. Ranges it does record: 120 ft steady (05:56:51), 20 ft (06:07:13), about 10 ft (06:11:49), 15 ft nose to nose (06:13:41 Gemini 7), 20 ft apart (06:54:16). A NASA History page says VI-A later moved in as close as one foot (about 0.3 m) over three orbits; the GET for that is not verified, so this beat uses the first stationkeeping instead. Sighting: 05:49:43 Stafford 'Look at that bright light' (punctuation unclear in the OCR). NASA's page says Schirra halted at 130 ft; the transcript says 120 ft. The GT-6 file title is 'Gemini VI'; mission is VI-A."
+  },
+  {
+    "id": "gemini8",
+    "beat_key": "first_docking_with_agena",
+    "met_s": 23632,
+    "met_source_string": "06:33:52 (GT-8 transcript)",
+    "phase": "rendezvous",
+    "tone": "triumph",
+    "what": "On 16 March 1966 Neil Armstrong and David Scott complete the first docking of two spacecraft, joining Gemini VIII to the Agena target at 06:33:52 GET. About 11 hours later the roll emergency begins, which is not shown here.",
+    "caption": "Armstrong and Scott dock with the Agena, the first docking in space",
+    "quote": "Flight, we are docked",
+    "quote_speaker": "Neil Armstrong (Command Pilot)",
+    "quote_time": "06:33:52",
+    "view": "Agena target vehicle's docking cone filling the window, reported 'about 2 feet out' at 06:32:21; the crew was in contact with the Rose Knot Victor tracking ship (RKV) at the time.",
+    "sources": [
+      {
+        "title": "NASA Gemini VIII voice transcription (Wayback copy of jsc.nasa.gov GT08_TEC.PDF)",
+        "url": "http://web.archive.org/web/20161222111400/http://www.jsc.nasa.gov/history/mission_trans/GT08_TEC.PDF"
+      }
+    ],
+    "confidence": "high",
+    "notes": "Follow-up lines: 06:33:58 'Yes. It's a - really a smoothie.' (Armstrong); 06:34:24 'the Agena was very stable'. Quote has no terminal punctuation because the OCR shows an ambiguous mark. Tumbling starts later: 'We're rolling up and we can't turn anything off' at 07:17:35. My earlier GET recollections (about 6h33m) match. Speaker 'C' is the Command Pilot (Armstrong); 'P' is Pilot (Scott)."
+  },
+  {
+    "id": "apollo11",
+    "beat_key": "eagle_landed",
+    "met_s": 369958,
+    "met_source_string": "102:45:58",
+    "phase": "lunar_surface",
+    "tone": "triumph",
+    "what": "Eagle touched down in the Sea of Tranquility with Aldrin's 'Contact light' call at 102:45:40; ALSJ gives the landing as 102:45:41 and Armstrong's report of it at 102:45:58, after engine stop. Armstrong had flown beyond a boulder field, so the descent burn ran about 36 s longer than planned.",
+    "caption": "Tranquility Base: Eagle is down, 102 h 45 min into the flight",
+    "quote": "Houston, Tranquility Base here. The Eagle has landed.",
+    "quote_speaker": "Neil Armstrong",
+    "quote_time": "102:45:58",
+    "view": "Eagle's final seconds above the lunar surface and the engine-stop dust settling; the Sea of Tranquility horizon from the landing site, with the Moon's low lunar sun angle. Landing site Tranquility Base.",
+    "sources": [
+      {
+        "title": "Apollo 11 Lunar Surface Journal: Landing at Tranquility Base",
+        "url": "https://apollojournals.org/alsj/a11/a11.landing.html"
+      }
+    ],
+    "confidence": "high",
+    "notes": "met_s = 102*3600+45*60+58 = 369958 (time of the spoken report, per ALSJ). Touchdown itself: 'Contact Light' 102:45:40, ALSJ landing 102:45:41 (369941). Duke's reply at 102:46:06: 'Roger, Twan...(correcting himself) Tranquility. We copy you on the ground. You got a bunch of guys about to turn blue. We're breathing again. Thanks a lot.' ALSJ marks Armstrong's line as spoken on voice-activated comm. Fetched via apollojournals.org (www.nasa.gov/history/alsj and history.nasa.gov redirect to a generic index page that did not carry the transcript)."
+  },
+  {
+    "id": "apollo11",
+    "beat_key": "first_step",
+    "met_s": 393863,
+    "met_source_string": "109:24:23",
+    "phase": "eva",
+    "tone": "wonder",
+    "what": "Armstrong stepped from the LM footpad onto the lunar surface; the ALSJ places the words at 109:24:23 (the raw NASA transcript prints 109:24:48, which the Journal calls inconsistent) and Armstrong's left foot on the surface about 109:24:17.",
+    "caption": "Armstrong steps off the ladder onto the Sea of Tranquility",
+    "quote": "That's one small step for (a) man; one giant leap for mankind.",
+    "quote_speaker": "Neil Armstrong",
+    "quote_time": "109:24:23",
+    "view": "Eagle's descent stage and ladder in low sun with Armstrong's boot reaching the footpad then the powdery surface (the TV camera on the LM's MESA showed this view); Aldrin inside the cabin.",
+    "sources": [
+      {
+        "title": "Apollo 11 Lunar Surface Journal: One Small Step",
+        "url": "https://apollojournals.org/alsj/a11/a11.step.html"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "Time is disputed within the source: raw NASA transcript 109:24:48; Mission Report initial contact 109:24:15 (02:56:15 GMT 21 July 1969); press said first step 109:24:20; ALSJ/Heiko Kueffen audio analysis: 'I'm going to step' 109:24:12, foot on surface 109:24:17, 'That's one small step' 109:24:23. The article 'a' is disputed: the world heard 'one small step for man'; Armstrong said he intended 'for a man'; ALSJ prints '(a)' to honour his intent and states no analysis supports the 'a' being audible. Recommend caption avoids the contested word (done) and, if the quote is shown, either keeps the '(a)' as printed or shows only 'one giant leap for mankind.'"
+  },
+  {
+    "id": "apollo17",
+    "beat_key": "blue_marble",
+    "met_s": 18384,
+    "met_source_string": "between 005:06:24 and 005:08:38 (frame-count call 'magazine November November's on about 123' at 005:08:38)",
+    "phase": "orbit",
+    "tone": "wonder",
+    "what": "On the way to the Moon after trans-lunar injection, the crew photographed the whole sunlit Earth: AS17-148-22725 to 22728, the Blue Marble series, taken from about 29,400 km by Ron Evans (per Flight Journal contributor Woods's inference from the frame-count call). 22727 is generally reckoned the definitive frame.",
+    "caption": "Blue Marble: Earth full and sunlit from 29,400 km, outbound to the Moon",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "Whole Earth, fully lit, filling the frame at about 29,400 km (Earth image 29 mm on the 80 mm Hasselblad frame); S-IVB had just made its evasive burn. Cernan later called it '100 per cent full Earth' at 005:21:27 (a separate remark, not the photo moment).",
+    "sources": [
+      {
+        "title": "Apollo 17 Flight Journal: Day 1, Trans-Lunar Injection and Transposition, Docking and Extraction",
+        "url": "https://apollojournals.org/afj/ap17fj/03_day01_tde.html"
+      },
+      {
+        "title": "Apollo 17 Flight Journal: Day 1, Human Weather Satellite",
+        "url": "https://apollojournals.org/afj/ap17fj/04_day01_human_weathersat.html"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "The Journal does not time the exposure of AS17-148-22727. It brackets the Blue Marble frames between transcript lines 005:06:24 and 005:08:38; met_s uses the earlier bound (005:06:24 = 18384); the window is 18384-18518 s. User's guess of 'GET ~05:06' is consistent with this. Phase 'orbit' is nearest allowed value; the spacecraft was in translunar coast (Earth-escape trajectory). No quote: the only nearby Cernan remark is later, at 005:21:27."
+  },
+  {
+    "id": "apollo17",
+    "beat_key": "cernan_last_words",
+    "met_s": 614460,
+    "met_source_string": "170:41:00",
+    "phase": "lunar_surface",
+    "tone": "triumph",
+    "what": "At the foot of Challenger's ladder at Taurus-Littrow, Cernan spoke the last words said on the lunar surface by an Apollo crewman, before climbing the ladder at 170:42:01 (ALSJ times are GET). The timestamp 170:41:00 is the ALSJ transcript time; the journal notes he composed the speech only minutes beforehand.",
+    "caption": "Cernan on the Moon for the last time, Taurus-Littrow, 170:41 GET",
+    "quote": "That America's challenge of today has forged man's destiny of tomorrow. And, as we leave the Moon at Taurus-Littrow, we leave as we came and, God willing, as we shall return, with peace and hope for all mankind.",
+    "quote_speaker": "Gene Cernan",
+    "quote_time": "170:41:00",
+    "view": "Challenger on the valley floor with the LRV parked at the TV position (Fendell points the TV at the LM), the South Massif beyond, Cernan at the base of the ladder.",
+    "sources": [
+      {
+        "title": "Apollo 17 Lunar Surface Journal: EVA-3 Close-out",
+        "url": "https://apollojournals.org/alsj/a17/a17.clsout3.html"
+      },
+      {
+        "title": "Apollo 17 Lunar Surface Journal: Post-EVA-3 Activities",
+        "url": "https://apollojournals.org/alsj/a17/a17.eva3post.html"
+      }
+    ],
+    "confidence": "high",
+    "notes": "The prompt's 'GET ~166' was wrong; correct time is 170:41:00 (met_s 614460 = 170*3600+41*60). Quote is verbatim from ALSJ, omitting the opening 'Bob, this is Gene, and I'm on the surface; and, as I take man's last step from the surface, back home for some time to come - but we believe not too long into the future - I'd like to just (say) what I believe history will record.' and the closing '\"Godspeed the crew of Apollo 17.\"'; the ALSJ places 'back home for some time to come' within the same utterance. Parker's reply at 170:41:55: 'Roger, Geno. Thank you very much.' Cernan said these were his last words on the surface; he climbed the ladder 170:42:01. Surface beat uses met_s 614460 for the second beat as requested."
+  },
+  {
+    "id": "apollo-soyuz",
+    "beat_key": "docking",
+    "met_s": 159539,
+    "met_source_string": "docking 16:09:00 GMT 17 July 1975; Apollo launch 19:50:01 GMT 15 July 1975 (met_s derived)",
+    "phase": "rendezvous",
+    "tone": "triumph",
+    "what": "Apollo and Soyuz 19 docked in orbit at about 225 km altitude on 17 July 1975 at 16:09:00 GMT; the hatch to the Soyuz Habitation Module was opened at 19:13 GMT and Stafford and Leonov shook hands for live TV. Apollo was the active spacecraft.",
+    "caption": "Apollo docks with Soyuz 19: the first international crewed link-up",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "Soyuz 19, bright green, growing in the Apollo docking window and TV view as the Docking Module nears; Earth below at 225 km altitude.",
+    "sources": [
+      {
+        "title": "Russian Space Web: Apollo and Soyuz dock in space",
+        "url": "https://www.russianspaceweb.com/soyuz19.html"
+      },
+      {
+        "title": "NASA: 45 Years Ago: Historic Handshake in Space",
+        "url": "https://www.nasa.gov/feature/45-years-ago-historic-handshake-in-space"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "met_s is derived: 17 Jul 16:09:00 minus 15 Jul 19:50:01 GMT (both from russianspaceweb) = 159539 s (44:18:59); no mission-report GET string opened. Handshake: russianspaceweb says hatch opened 19:13 GMT (met_s 170578 if wanted); NASA article gives no time. NASA article reports these lines, 'Contact!' (Stafford) and 'Capture! Soyuz and Apollo are shaking hands now!' (Leonov), and at the handshake Leonov 'Very good to see you!', Stafford (in Russian) 'Very happy, my friend!'. These are from a feature article, not an opened transcript, so quote=null per spec. Docking time not cross-checked against the Mission Report (SP-4209 chapter 403'd)."
+  },
+  {
+    "id": "sts-1",
+    "beat_key": "columbia_touchdown_runway_23",
+    "met_s": 195653.35,
+    "met_source_string": "MET 2d 06:20:53 (touchdown 104:18:20:57.254 GMT minus liftoff 102:12:00:03.9 GMT)",
+    "phase": "landing",
+    "tone": "triumph",
+    "what": "Columbia touched down on Edwards AFB lakebed Runway 23 at a sink rate under 1 ft/s, ending the first Shuttle flight (Young, Crippen). The first winged orbiter returned from orbit to a runway.",
+    "caption": "Columbia touches down on Edwards lakebed Runway 23, 54 hours after liftoff",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "Columbia on final over the Mojave lakebed, wheels meeting Runway 23 on Rogers Dry Lake, dust trail behind the main gear.",
+    "sources": [
+      {
+        "title": "STS-1 Orbiter Final Mission Report (NASA, via ibiblio)",
+        "url": "https://ibiblio.org/apollo/Shuttle/Reports/Mission%20Reports/STS-1%20Orbiter%20Final%20Mission%20Report.pdf"
+      },
+      {
+        "title": "NASA: 40 Years Ago, Space Shuttle Columbia Returns Home",
+        "url": "https://www.nasa.gov/history/40-years-ago-space-shuttle-columbia-returns-home/"
+      }
+    ],
+    "confidence": "high",
+    "notes": "Touchdown time and Runway 23 from the Orbiter report (opened, text-extracted). NASA history article attributes 'What a way to come to California!' to Crippen crossing the coast, and 'This is the world's greatest flying machine, I'll tell you that. It worked super.' to Young, but gives no transcript timestamp, so no quote is used. Report's own landing-time is GMT; MET is derived by subtraction."
+  },
+  {
+    "id": "sts-71",
+    "beat_key": "first_shuttle_mir_docking",
+    "met_s": 149238.9,
+    "met_source_string": "01:17:27:18.9 MET (d:h:m:s) capture latch; docking complete 01:18:35:22.9",
+    "phase": "rendezvous",
+    "tone": "triumph",
+    "what": "Atlantis, with Robert Gibson flying the final approach manually from half a mile using the centerline camera, closed on Mir at about 0.1 ft/s and captured with under one inch of lateral misalignment. First Shuttle-Mir docking.",
+    "caption": "Atlantis meets Mir: first Shuttle docking, off by less than one inch",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "Atlantis closing at walking-pace speed on Mir's Kristall module, Spektr's solar panel fully deployed, docking ring beyond the payload bay.",
+    "sources": [
+      {
+        "title": "STS-71 Space Shuttle Mission Report (NASA, via ibiblio)",
+        "url": "https://ibiblio.org/apollo/Shuttle/Reports/Mission%20Reports/STS-71%20Space%20Shuttle%20Mission%20Report.pdf"
+      },
+      {
+        "title": "NASA SP-4225 STS-71",
+        "url": "https://www.nasa.gov/history/SP-4225/sts71/sts-71.htm"
+      },
+      {
+        "title": "NASA STS-71 mission page",
+        "url": "https://www.nasa.gov/mission/sts-71/"
+      }
+    ],
+    "confidence": "high",
+    "notes": "Capture-latch at 180:13:00:13.9 GMT = 01:17:27:18.9 MET; docking completed 180:13:08:17.9 GMT = 01:18:35:22.9 MET (153322.9 s). NASA page gives 'June 29, 1995, 9 a.m. EDT'. Report text says Kristall-Base Module interface; I opened the report text via pdftotext. Whether Atlantis approached along R-bar was not verified in an opened source."
+  },
+  {
+    "id": "hubble",
+    "beat_key": "hst_released_from_arm",
+    "met_s": 111840.0,
+    "met_source_string": "Voice call 115:19:37:51.0 GMT; liftoff 114:12:33:50.99 GMT (MET 1d 07:04:00)",
+    "phase": "deploy",
+    "tone": "wonder",
+    "what": "After the second HST solar array stuck on the first two attempts and deployed on the third, Discovery's arm released the Hubble Space Telescope. RCS separation burns followed at 115:19:38:20 and 19:58:28 GMT.",
+    "caption": "Discovery's arm lets go of Hubble, 380 miles above Earth",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "The telescope held out above the open payload bay on the arm, solar arrays unfurled, then drifting free with Earth beneath.",
+    "sources": [
+      {
+        "title": "STS-31 National Space Transportation System Mission Report (NASA, via ibiblio)",
+        "url": "https://ibiblio.org/apollo/Shuttle/Reports/Mission%20Reports/STS-31%20National%20Space%20Transportation%20System%20Mission%20Report.pdf"
+      },
+      {
+        "title": "NASA: 30 Years Ago, Hubble Launched",
+        "url": "https://www.nasa.gov/history/30-years-ago-hubble-launched-to-unlock-the-secrets-of-the-universe/"
+      },
+      {
+        "title": "NASA STS-31 mission page",
+        "url": "https://www.nasa.gov/mission/sts-31/"
+      }
+    ],
+    "confidence": "high",
+    "notes": "Release time and launch time are from the mission report's text and event table. NASA history article says Hawley grappled and released it. '380-mile orbit' is NASA's figure (330 nmi)."
+  },
+  {
+    "id": "chandra",
+    "beat_key": "cxo_deployed_from_payload_bay",
+    "met_s": 26161,
+    "met_source_string": "00:07:16:01 MET (204:11:47:01 GMT)",
+    "phase": "deploy",
+    "tone": "wonder",
+    "what": "Chandra X-ray Observatory, on its two-stage Inertial Upper Stage, was spring-ejected from Columbia's payload bay (Collins commanding; Coleman had prime deploy responsibility). Columbia then backed away with an RCS separation burn at 00:07:17:25.",
+    "caption": "Columbia releases Chandra; its upper stage fires an hour later",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "The long cylindrical observatory on its IUS cradle tilting up out of the open bay, then pushed away on a spring, Earth below.",
+    "sources": [
+      {
+        "title": "STS-93 Space Shuttle Mission Report (NASA, via ibiblio)",
+        "url": "https://ibiblio.org/apollo/Shuttle/Reports/Mission%20Reports/STS-93%20Space%20Shuttle%20Mission%20Report.pdf"
+      },
+      {
+        "title": "NASA: STS-93 Chandra launch",
+        "url": "https://www.nasa.gov/history/25-years-ago-sts-93-launch-of-the-chandra-x-ray-observatory/"
+      },
+      {
+        "title": "Chandra X-ray Center launch page",
+        "url": "https://www.chandra.harvard.edu/launch/"
+      }
+    ],
+    "confidence": "high",
+    "notes": "Mission report: 00:07:16:01 MET. Two other opened sources disagree (NASA history article: about 7 h 07 min after launch; Chandra X-ray Center: '8 hours and 42 minutes after launch'); the Orbiter mission report is used. IUS first-stage burn about one hour after deployment (report). Launch 23 Jul 1999 04:31 UTC (12:31 a.m. EDT)."
+  },
+  {
+    "id": "compton-gro",
+    "beat_key": "gro_released_after_antenna_eva",
+    "met_s": 202442.0,
+    "met_source_string": "097:22:36:47 GMT (rev 37); liftoff 095:14:22:44.988 GMT",
+    "phase": "deploy",
+    "tone": "tense",
+    "what": "The Gamma Ray Observatory's high-gain antenna would not unfold, so Ross and Apt made an unscheduled contingency EVA; the antenna was freed by shaking the boom, and GRO was released three revolutions later than planned.",
+    "caption": "Compton is released three orbits late, after a spacewalk frees its antenna",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "The observatory raised above Atlantis's bay on the arm, then released, with the freed antenna boom deployed.",
+    "sources": [
+      {
+        "title": "STS-37 Space Shuttle Mission Report (NASA, via ibiblio)",
+        "url": "https://ibiblio.org/apollo/Shuttle/Reports/Mission%20Reports/STS-37%20Space%20Shuttle%20Mission%20Report.pdf"
+      },
+      {
+        "title": "Wikipedia STS-37 (EVA context)",
+        "url": "https://en.wikipedia.org/wiki/STS-37"
+      }
+    ],
+    "confidence": "high",
+    "notes": "Release time from the mission report (opened). The report's EVA description says the EV1 crewman released the antenna 'very quickly' by shaking the boom; the names Ross and Apt, and the 'first since April 1985' claim, are from Wikipedia. met_s computed from report GMT stamps."
+  },
+  {
+    "id": "skylab-2",
+    "beat_key": "solar_wing_freed",
+    "met_s": 1131300,
+    "met_source_string": "EVA start 15:15 UTC 7 June 1973 (Wikipedia; spacefacts gives 15:25 UTC); launch 13:00:00 UTC 25 May 1973; met_s derived",
+    "phase": "eva",
+    "tone": "triumph",
+    "what": "On 7 June 1973, Conrad and Kerwin left the Skylab Airlock Module for a 3 h 25 min EVA (then the longest in Earth orbit). Kerwin closed a pole-mounted cable cutter through the aluminum strap pinning the jammed solar wing; when the frozen hinge held the wing partly shut, both pulled on a rope Conrad had attached, and the wing sprang open, bouncing them against their tethers. Mission Control then reported power being generated.",
+    "caption": "Conrad and Kerwin free Skylab's jammed solar wing, 3 h 25 min outside",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "Skylab workshop with its remaining solar wing strapped by the torn micrometeoroid shield; two suited astronauts on the 25-foot pole and rope, the wing sprung open; Weitz inside as IVA monitor.",
+    "sources": [
+      {
+        "title": "NASA History: Skylab 2 first repair spacewalk",
+        "url": "https://www.nasa.gov/history/skylab-2-first-repair-spacewalk/"
+      },
+      {
+        "title": "Wikipedia: Skylab 2",
+        "url": "https://en.wikipedia.org/wiki/Skylab_2"
+      },
+      {
+        "title": "spacefacts.de: Skylab 2",
+        "url": "https://www.spacefacts.de/mission/english/skylab-2.htm"
+      }
+    ],
+    "confidence": "low",
+    "notes": "met_s is DERIVED and uncertain: EVA start 15:15 UTC (Wikipedia, 3:25 duration consistent) vs 15:25 UTC (spacefacts, with end 18:48 giving 3:23); launch 13:00:00 UTC 25 May (Wikipedia, spacefacts) so met_s 1131300 (13 d 02:15:00); the 15:25 reading would be 1131900. The exact moment the wing deployed is not timed in anything opened. No primary Skylab Mission Report opened (SP-4208 on history.nasa.gov returned only a NTRS stub). A search-result snippet claiming 'MET 13d 0h 15m' is inconsistent with the dates and not used. The NASA page says 'the 14th day in space', consistent. No crew transcript opened, so quote=null. Weitz's role as IVA monitor is from a search snippet only (not on opened pages) - verify."
+  },
+  {
+    "id": "soyuz-t-13",
+    "beat_key": "manual_docking_dead_salyut7",
+    "met_s": null,
+    "met_source_string": null,
+    "phase": "rendezvous",
+    "tone": "triumph",
+    "what": "Vladimir Dzhanibekov flew the approach manually to the dead, rotating Salyut 7 and achieved soft then hard dock, the first Soyuz docking with an inert station. The station was unpowered and frost-covered inside.",
+    "caption": "Dzhanibekov hand-flies Soyuz T-13 to a dead, spinning Salyut 7",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "A dark, tumbling Salyut 7 with Soyuz T-13 matching its rotation.",
+    "sources": [
+      {
+        "title": "Soyuz T-13 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Soyuz_T-13"
+      }
+    ],
+    "confidence": "low",
+    "notes": "Opened source gives launch 6 June 1985 06:39:52 UTC but no docking time. The brief's 'docked 6 Jun' appears wrong: 6 June was launch; docking was a later day (I believe 8 June, not verified). met_s null."
+  },
+  {
+    "id": "inspiration4",
+    "beat_key": "dome_view_at_585_km",
+    "met_s": null,
+    "met_source_string": null,
+    "phase": "orbit",
+    "tone": "wonder",
+    "what": "Resilience reached a circular orbit about 585 km up, higher than any Crew Dragon and the highest crewed orbit since STS-103 (1999). Its docking port was replaced by a glass dome giving the four private citizens a 360-degree view.",
+    "caption": "Four civilians in a glass dome, 585 km above Earth",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "From inside the nose dome: Earth's limb and curvature through the large window, the crew silhouetted.",
+    "sources": [
+      {
+        "title": "Wikipedia: Inspiration4",
+        "url": "https://en.wikipedia.org/wiki/Inspiration4"
+      },
+      {
+        "title": "Space.com: Inspiration4 cupola view",
+        "url": "https://www.space.com/spacex-inspiration4-cupola-view-of-earth"
+      }
+    ],
+    "confidence": "low",
+    "notes": "Exact time the dome was first opened is not in any page I opened (a search snippet said about 15 minutes after launch; unverified). Launch 16 Sep 2021 00:02:56 UTC. Space.com says the view video was posted early 16 Sep. Choose a staged met_s of your own after orbit insertion if needed; do not present it as sourced."
+  },
+  {
+    "id": "polaris-dawn",
+    "beat_key": "isaacman_leaves_the_hatch",
+    "met_s": 177851,
+    "met_source_string": "Exit 12 Sep 2024 6:48 a.m. EDT (10:48 GMT); liftoff 10 Sep 09:23:49 UTC; hatch opened 6:12 a.m. EDT (10:12 GMT) = 175691 s",
+    "phase": "eva",
+    "tone": "wonder",
+    "what": "Jared Isaacman exited the Crew Dragon hatch for the first commercial spacewalk, at about 737 km altitude; Sarah Gillis followed. Isaacman was outside about 7 min 56 s, Gillis about 7 min 15 s; hatch open about 26 min 40 s.",
+    "caption": "First commercial spacewalk: Isaacman steps out at 737 km",
+    "quote": "SpaceX, back at home we have a lot of work to do, but from here it looks like a perfect world.",
+    "quote_speaker": "Jared Isaacman",
+    "quote_time": "about 6:48 a.m. EDT (10:48 GMT), 12 Sep 2024 (as reported by Space.com)",
+    "view": "Dragon's open hatch and a suited crew member in the opening, Earth's limb behind.",
+    "sources": [
+      {
+        "title": "Space.com: Polaris Dawn spacewalk",
+        "url": "https://space.com/spacex-polaris-dawn-first-private-spacewalk"
+      },
+      {
+        "title": "Wikipedia: Polaris Dawn",
+        "url": "https://en.wikipedia.org/wiki/Polaris_Dawn"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "Times come from news/Wikipedia, not SpaceX's own timeline. Space.com says 'approximately 76 hours after launch', which conflicts with the 49 h 24 min from its own clock times; clock times used. The quote comes from a news article's rendering, not a transcript. Altitude 737 km (458 mi) per Space.com; Wikipedia gives 1,400 km apogee for the mission."
+  },
+  {
+    "id": "crew-dragon-demo-2",
+    "beat_key": "endeavour_soft_capture",
+    "met_s": 67995,
+    "met_source_string": "Soft capture 10:16 a.m. EDT 31 May 2020 (14:16 UTC); liftoff 19:22:45 UTC 30 May",
+    "phase": "rendezvous",
+    "tone": "triumph",
+    "what": "Crew Dragon Endeavour (Hurley, Behnken) soft-captured to the ISS Harmony port, about 262 miles over northern China and Mongolia; 12 hooks closed for hard capture at 10:27 a.m. EDT.",
+    "caption": "Endeavour docks at Harmony, 262 miles above China and Mongolia",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "Dragon's nose open with the docking mechanism, closing on the ISS Harmony port with the station's truss and solar arrays framing it.",
+    "sources": [
+      {
+        "title": "NASA: Crew Dragon Docks to Space Station",
+        "url": "https://www.nasa.gov/blogs/spacestation/2020/05/31/crew-dragon-docks-to-space-station/"
+      },
+      {
+        "title": "Wikipedia: Crew Dragon Demo-2",
+        "url": "https://en.wikipedia.org/wiki/Crew_Dragon_Demo-2"
+      }
+    ],
+    "confidence": "high",
+    "notes": "Capture time to the minute (NASA blog, opened); liftoff to the second from Wikipedia (opened). met_s therefore accurate to about a minute. Hatch opening about 12:45 p.m. EDT (scheduled, per NASA)."
+  },
+  {
+    "id": "shenzhou-5",
+    "beat_key": "yang_liwei_lands_inner_mongolia",
+    "met_s": 76965,
+    "met_source_string": "Duration 21 h 22 min 45 s; landing about 06:23 Beijing time 16 Oct 2003 (Wikipedia); 22:22:48 UTC (spacefacts)",
+    "phase": "landing",
+    "tone": "triumph",
+    "what": "Shenzhou 5's return module, carrying Yang Liwei after 14 orbits, landed in Inner Mongolia about 4.8 km from the planned site; Yang emerged about 15 minutes later and waved to the recovery team. China became the third nation to put a person in orbit independently.",
+    "caption": "Yang Liwei lands in Inner Mongolia: China's first astronaut, 14 orbits",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "The return module under its parachute over the Inner Mongolian grassland, recovery helicopters and vehicles converging.",
+    "sources": [
+      {
+        "title": "Wikipedia: Shenzhou 5",
+        "url": "https://en.wikipedia.org/wiki/Shenzhou_5"
+      },
+      {
+        "title": "Spacefacts: Shenzhou 5",
+        "url": "https://www.spacefacts.de/mission/english/shenzhou-5.htm"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "Only secondary sources opened (no Xinhua/CMSA primary). Spacefacts gives landing 22:22:48 UTC 15 Oct and launch 01:00:03.497, Wikipedia gives 21:22:45 duration; consistent. Wikipedia lists Yang's report as 'Everything goes smoothly' (spacefacts) but no timestamped transcript, so no quote. Wikipedia reentry 06:04 Beijing time. Parachute detail and helicopters in the view line are generic, not sourced."
+  },
+  {
+    "id": "sts-51-l",
+    "beat_key": "crew_remembrance",
+    "met_s": null,
+    "met_source_string": null,
+    "phase": "launch",
+    "tone": "loss",
+    "what": "Remembrance of the seven crew of Challenger STS-51L, launched 28 January 1986: Francis R. Scobee, Michael J. Smith, Judith A. Resnik, Ronald E. McNair, Ellison S. Onizuka, Gregory B. Jarvis and S. Christa McAuliffe, the first teacher selected to fly in space.",
+    "caption": "STS-51L, 28 January 1986. Scobee, Smith, Resnik, McNair, Onizuka, Jarvis, McAuliffe.",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "No flight footage or loss: a still orbiter on the pad or the crew names alone, held in silence. Do not stage the accident.",
+    "sources": [
+      {
+        "title": "NASA: The Crew of the Space Shuttle Challenger STS-51L Mission",
+        "url": "https://www.nasa.gov/history/the-crew-of-the-space-shuttle-challenger-sts-51l-mission/"
+      }
+    ],
+    "confidence": "high",
+    "notes": "Names, roles, launch 28 Jan 1986 about 11:40 a.m. EST from NASA page (opened). No met_s: remembrance is not tied to a flight moment."
+  },
+  {
+    "id": "sts-107",
+    "beat_key": "crew_remembrance",
+    "met_s": null,
+    "met_source_string": null,
+    "phase": "orbit",
+    "tone": "loss",
+    "what": "Remembrance of the seven crew of Columbia STS-107, launched 16 January 2003 on a 16-day science mission of 80-plus experiments: Rick D. Husband, William C. McCool, Michael P. Anderson, Kalpana Chawla, David M. Brown, Laurel B. Clark and Ilan Ramon.",
+    "caption": "STS-107, January 2003. Husband, McCool, Anderson, Chawla, Brown, Clark, Ramon.",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "Columbia in orbit on its science mission, payload bay open, quiet; no reentry or loss imagery.",
+    "sources": [
+      {
+        "title": "NASA STS-107 mission page",
+        "url": "https://www.nasa.gov/mission/sts-107/"
+      }
+    ],
+    "confidence": "high",
+    "notes": "Crew roles, launch date (16 Jan 2003 10:39 a.m. EST) from NASA page (opened). Do not stage reentry."
+  },
+  {
+    "id": "soyuz-11",
+    "beat_key": "remembrance_salyut1",
+    "met_s": null,
+    "met_source_string": null,
+    "phase": "orbit",
+    "tone": "loss",
+    "what": "In remembrance of Georgy Dobrovolsky, Vladislav Volkov and Viktor Patsayev, who docked with Salyut 1 on 7 June 1971 and lived aboard the first space station for 22 days.",
+    "caption": "Dobrovolsky, Volkov, Patsayev: 22 days aboard Salyut 1, June 1971",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "Salyut 1 in orbit with Soyuz 11 docked.",
+    "sources": [
+      {
+        "title": "Soyuz 11 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Soyuz_11"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "Launch 6 June 1971 04:55:09 UTC. Plain remembrance, no depiction of the loss. Docking GET not verified."
+  },
+  {
+    "id": "soyuz-1",
+    "beat_key": "remembrance_komarov",
+    "met_s": null,
+    "met_source_string": null,
+    "phase": "orbit",
+    "tone": "loss",
+    "what": "In remembrance of Vladimir Komarov, who flew Soyuz 1 on 23 April 1967 and died on 24 April; he is interred in the Kremlin Wall Necropolis.",
+    "caption": "Vladimir Komarov, Soyuz 1, 23 April 1967",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "Soyuz 1 alone in orbit.",
+    "sources": [
+      {
+        "title": "Soyuz 1 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Soyuz_1"
+      }
+    ],
+    "confidence": "medium",
+    "notes": "Launch 00:35 UTC 23 April 1967. A reported last transmission in the source was not used."
+  },
+  {
+    "id": "apollo-1",
+    "beat_key": "remembrance_grissom_white_chaffee",
+    "met_s": null,
+    "met_source_string": null,
+    "phase": "launch",
+    "tone": "loss",
+    "what": "Virgil I. Grissom, Edward H. White II and Roger B. Chaffee were killed on 27 January 1967 in a fire in their command module during a preflight test at Launch Complex 34. Their flight, AS-204, was set for 21 February 1967 and was named Apollo 1 in their honour.",
+    "caption": "Grissom, White and Chaffee, 27 January 1967. Apollo 1 is their flight.",
+    "quote": null,
+    "quote_speaker": null,
+    "quote_time": null,
+    "view": "Remembrance only: the Saturn IB AS-204 and CSM-012 on Launch Complex 34, Cape Kennedy; no depiction of the event.",
+    "sources": [
+      {
+        "title": "NASA: Apollo 1",
+        "url": "https://www.nasa.gov/missions/apollo/apollo-1/"
+      }
+    ],
+    "confidence": "high",
+    "notes": "The flight never left the ground, so met_s is null (no flight GET exists). Per NASA, Mueller named the mission Apollo 1; no Apollo 2 or 3 flight was designated. Grissom was Command Pilot, White Senior Pilot, Chaffee Pilot. No quote used."
+  }
+]

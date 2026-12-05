@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "Randy Bresnik", "surname": "Bresnik" },
+    { "name": "Luca Parmitano", "surname": "Parmitano" },
+    { "name": "Frank Rubio", "surname": "Rubio" },
+    { "name": "Andre Douglas", "surname": "Douglas" }
+  ],
   "name": "Artemis III",
   "vehicle": "SLS Block 1 (met een niet-aangedreven afstandsstuk in plaats van de bovenste trap)",
-  "payload": "Orion + bemanning van 4 personen; rendez-vous en koppeling met de Starship-pathfinder en Blue Moon-landers in een lage baan om de aarde",
+  "payload": "Orion; rendez-vous en koppeling met de Starship-pathfinder en Blue Moon-landers in een lage baan om de aarde",
   "delta_v": "~9,4 km/s (naar LEO)",
   "type": "BEMANDE TESTVLUCHT · GEPLAND",
   "first": "Eerste bemande test van de commerciële maanlanders — Orion is van plan in een baan om de Aarde aan een of beide te koppelen",

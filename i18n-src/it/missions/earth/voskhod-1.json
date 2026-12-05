@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Vladimir Komarov", "surname": "Komarov" },
+    { "name": "Konstantin Feoktistov", "surname": "Feoktistov" },
+    { "name": "Boris Egorov", "surname": "Egorov" }
+  ],
   "name": "Voskhod 1",
   "vehicle": "Voskhod (11A57)",
-  "payload": "5320 kg di massa al lancio; tre cosmonauti (senza tute spaziali né seggiolini eiettabili)",
+  "payload": "5320 kg di massa al lancio; senza tute spaziali né seggiolini eiettabili",
   "delta_v": "~9,4 km/s (LEO)",
   "dispatch": "Voskhod 1 fu il primo volo a portare nello spazio più di una persona, e ci riuscì per sottrazione. Nella Vostok monoposto non c'era spazio per un equipaggio di tre persone, quindi gli ingegneri tolsero delle cose — i seggiolini eiettabili che avevano salvato ogni cosmonauta precedente e, poiché anche così era troppo stretto, le tute pressurizzate. Komarov, Feoktistov e Egorov volarono per un giorno in maniche di camicia, senza alcun modo di sfuggire a un'emergenza al lancio o all'ingresso atmosferico e senza protezione se la cabina avesse perso aria. Nulla andò storto, quindi sembrò un trionfo. In realtà era una scommessa — che i compromessi accettati per ottenere un primato non sarebbero stati quelli decisivi — e la scommessa, per puro caso, fu vinta.",
   "type": "ORBITA TERRESTRE CON EQUIPAGGIO · COMPLETATA",

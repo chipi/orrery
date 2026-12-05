@@ -1,4 +1,7 @@
 {
+  "crew": [
+    { "name": "Jurij Gagarin", "surname": "Gagarin" }
+  ],
   "name": "Vostok 1",
   "vehicle": "Vostok-K (8K72K)",
   "payload": "4725 kg di massa al lancio; modulo di discesa sferico + modulo di servizio",
@@ -11,7 +14,7 @@
     {
       "met": 0,
       "label": "LANCIO",
-      "note": "Vostok-K da Bajkonur, sito 1 (rampa Gagarin), 1961-04-12 06:07 UTC.",
+      "note": "Vostok-K da Bajkonur, sito 1 (rampa Gagarin), 1961-04-12 06:07 UTC. Gagarin: «Pojechali!» (Andiamo!)",
       "type": "nominal"
     },
     {

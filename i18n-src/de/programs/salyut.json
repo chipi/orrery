@@ -92,7 +92,9 @@
     }
   ],
   "link_labels": {
+    "/salyut-7": "Salyut 7 — die Station in 3D",
     "/earth": "Erde — Umlaufbahnen, Rendezvous & Startplätze",
-    "/fleet?id=salyut-6": "Flotte — Salyut-Stationen"
+    "/fleet?id=salyut-6": "Flotte — Salyut-Stationen",
+    "/fleet?id=salyut-7": "Flotte — Raumstation Salyut 7"
   }
 }

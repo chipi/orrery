@@ -10,6 +10,124 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 
 ## [Unreleased]
 
+## [0.9.12] — 2026-12-05
+
+A release about where things are. /explore and /fly place every planet, small body and mission path
+from JPL Horizons data, with real three-dimensional Lambert transfers where Horizons has no path,
+and JPL is credited on both pages. Three station pages open (/mir, /skylab, /salyut-7), the
+mission index grows from 141 to 175 entries, and mission records now name their crews.
+
+### Added
+
+- **JPL Horizons on /explore and /fly**: planets and their orbits come from JPL's Keplerian
+  elements; comets, dwarf planets, asteroids, ʻOumuamua and Pluto from Horizons orbits; the 14
+  iconic craft on /explore fly their Horizons paths. /fly flies 23 mission paths from Horizons
+  (those 14 plus MESSENGER, OSIRIS-REx, Hera, Lucy, Europa Clipper, Psyche, NEAR, Parker and
+  Solar Orbiter), timed to the hour at encounters where the mission gives one. Planets, moons,
+  rings and camera targets sit at their true height above the ecliptic. A one-line JPL credit
+  shows on both pages and comes first in /credits.
+- **Real transfers on /fly**: every mission without a Horizons path (and Mariner 10, Giotto,
+  Vega 1 and 2 and Hayabusa, which Horizons does not cover) flies a Lambert conic in 3D between
+  the bodies' true positions on the real dates.
+- **New missions**: 34 missions join the index, among them Skylab 1, Soyuz 19, Soyuz T-13,
+  Soyuz T-15, Soyuz TM-31, Shenzhou 12, STS-71, Crew Dragon Demo-2, Falcon Heavy's first flight,
+  Buran 1K1, Spectrum flights 1 and 2, IXV, LISA Pathfinder, Aeolus, Sentinel-1C, Biomass,
+  Hubble, Compton, Chandra, XMM-Newton, Spektr-RG, Hitomi, JWST, Euclid, Gaia, Roman and SPHEREx,
+  and the private Moon landers Peregrine, HAKUTO-R M1, ispace M2, Blue Ghost M1 and IM-2 Athena.
+  Fleet entries grow from 299 to 326: the Vega, Vega C, Miura 1, RFA One, Maia, Latitude,
+  Spectrum and SR75 launchers, the ICEYE constellation, Roman, SPHEREx, New Horizons, NEAR
+  Shoemaker, ESCAPADE, Hera, MMX and the Tesla Roadster, most with their own model on /fly.
+- **Station pages**: /mir, /skylab (with module galleries) and /salyut-7 (the October 1985
+  complex), each on one dated station model shared with /fleet, AR and the docking flights. The
+  Skylab and Salyut programmes link them, and Tiangong gets one merged model for its page, AR and
+  the Shenzhou 12 docking.
+- **Docking flights on /fly**: Skylab 2's docking to the station as its crew found it, Soyuz T-15
+  to Mir and on to the Salyut 7 aft port, the Soyuz T-13 rescue docking, Soyuz TM-31 to Zvezda,
+  Shenzhou 12 to Tianhe, Crew Dragon Demo-2 at the ISS with the Soyuz and two Progress ships
+  that day, STS-71 to Mir, and the Apollo-Soyuz docking.
+- **Crew on mission records**: 53 missions list their crew by name and role (18 role labels in
+  14 languages), shown as a CREW row on the mission panel and the mission page; share cards show
+  surnames. The payload field on 38 missions now names hardware only.
+- **Shuttle on /fly**: the orbiter and the launch stack are rebuilt from the Library of Congress
+  HAER measured drawings, with gear that swings, a payload bay that opens and carries the arm,
+  and the IUS and PAM-S upper stages. The Shuttle deploy plays between launch and cruise for the
+  three IUS missions, Hubble, Compton and Chandra leave the bay, and STS-1's winged return
+  lands on a runway, with drag chutes as flown on the Shuttle and Buran.
+- **Launch pads**: every launch stands on a pad model, with the Kourou ELS and Baikonur Site 110
+  (N1 and Energia-Buran) added; pit pads show the fire boiling out of the pit. The Saturn V lifts
+  off from its pedestals with the fire under the deck.
+- **Mission films on /fly**: Voyager 1 flies on past Saturn to one light-day, with Io, Titan, the
+  Pale Blue Dot and Saturn as beats; Webb flies a direct ascent to separation at T+27:07; Chang'e
+  3 lands on its own clock with Yutu's roll-off; Apollo 8's Earthrise, Glenn's fireflies,
+  Freedom 7's periscope view, Gagarin's call and Armstrong's touchdown call are beats; Voskhod 2
+  flies its orbit with the airlock out. Real-camera shots carry a caption naming the camera.
+- **Flights further out**: JWST, Euclid, Gaia, Roman and Spektr-RG fly to Sun-Earth L2, XMM-Newton
+  flies its 48-hour ellipse, Hitomi flies to its loss, New Horizons flies on to Arrokoth, Vega 1
+  and 2 on to Halley, Giotto on to Grigg-Skjellerup, and Hayabusa and Hayabusa2 leave their
+  asteroids. Flybys of passing comets and asteroids and repeat passes of one body get their own
+  shots.
+- **Landings in their own light**: lunar landings under their real sun with Earth in the sky and
+  the craft's shadow on the ground, landing engines streaming dust, and every flame burning as
+  its propellant does. Super Heavy's tower catch, the sky crane from above and Blue Ghost M1's
+  shadow shot are framed in full.
+- **Landing sites**: the Moon page gets sites, markers and stories for the
+  private landers, Chandrayaan-2, HAKUTO-R M1, ispace M2, Blue Ghost M1, IM-1 and IM-2; crashed
+  sites read "Impact {date}".
+- **Cutaways**: new and remastered cutaway and exploded views at 4K, among them Atlas-Agena B,
+  Vega, Vega C, Spectrum, Miura 1, Hera, Roman, SPHEREx, Mariner 2, Blue Ghost and IM-2 Athena.
+- **Page speed**: real-user Web Vitals (LCP, INP, CLS, FCP, TTFB) are measured through Umami's own
+  tracker; /privacy says so in 14 languages.
+
+### Changed
+
+- **/explore declutter**: the ORBITS layer is off at first and its rings are dimmer; iconic
+  mission paths show only while hovered or selected unless ALL PATHS is on; the overview is faint
+  lines, each craft's Today dot and name, with small milestone dots shown in focus.
+- **/explore look**: a low camera with the ecliptic below centre, an idle drift that a moving
+  pointer holds, a vignette, a smooth corona, ringlets on Saturn and a deeper sky. Scenes are
+  antialiased and start at the detected resolution under a pixel budget.
+- **Catalogue pages**: missions, fleet and programmes open on the epochs; one SEARCH / FILTER
+  panel holds the search, agencies and filters; the next-launches strip is one line.
+- **Trajectory thumbnails**: the 59 heliocentric thumbnails are redrawn from the Horizons paths
+  and Lambert transfers /fly flies, with planet rings on each mission's own departure date.
+- **One planet model**: the mean-longitude circles are deleted; /explore, its 2D view, AR, /plan
+  and /fly all place bodies from JPL data.
+- **Cislunar legs** take pale tints, and the trajectory is a fine wake that is brightest at the
+  craft; Earth entries fly the US Standard Atmosphere 1976; Apollo 8 flies its flown range.
+- **Flybys**: the shot looks from the Sun's side, every body but the one flown past is a point of
+  light, and every small body is one kind of rock. Cruises are craft-led, and twelve landers
+  cruise in their real stacks.
+- **Pace**: launches and landings run fast where little changes, and a liftoff beat plays its
+  seconds at 1x whatever the speed pill says.
+- **Performance**: the Horizons small-body table is fetched at runtime instead of bundled, so
+  /plan, /lab and AR no longer carry it. Each page ships its UI messages in the reader's locale
+  only (/explore 571 to 316 KB, /fly 467 to 340 KB, /moon 452 to 298 KB, brotli). Globe models,
+  descent and orbit-coast scenes, and the Shuttle stacks load on demand.
+- **Budgets**: the route budgets, the /missions image budget (tablet 23 MB, tv 11 MB) and the
+  mobile on-device budget (80 to 86 MB) were raised for the added content.
+
+### Fixed
+
+- **Colour on detailed /fly craft**: the rim light no longer turns Cassini's gold foil grey; it
+  takes each part's own colour on all 63 detailed craft.
+- **Black sky** on heliocentric views at medium and up, and on station routes on GPU tiers; no
+  red ball around the Sun.
+- **Smooth flights**: flights move in even steps, and the Earth from orbit has no black dashes.
+- **Saturn's rings** show on a flyby when Saturn is not the destination.
+- **Landings**: Voskhod 2 lands on snow, not grass; the Apollo flag is not up at touchdown;
+  orbit-only Moon flights read ARRIVED, not RETURN; Falcon Heavy side boosters that land cut off
+  early with fuel for home; Starship climbs with its nose cone on.
+- **Launch looks**: night launches stay night from altitude; Apollo 8 launches under its real
+  cirrus sky; Vostok-K and Voskhod fly bare grey, not with a tricolour; Energia's strap-ons stand
+  in two pairs and part sideways.
+- **Layout**: the footer strip ends content pages instead of floating over them; /explore's scale
+  navigator is top-left at every scale and a deep-sky pick no longer covers the scene with its
+  photo; the top HUD ends before an open side drawer on a landscape phone.
+- **Credits**: HTML entities in Commons credits are decoded, so 25 image and 2 badge credits no
+  longer show "&amp;".
+- **Text past its dates** corrected for BepiColombo, Hayabusa2, JUICE and Blue Moon; Roman is
+  marked launched (August 2026); Voyager 1's Saturn and Titan text follows the science review.
+
 ## [0.9.11] — 2026-11-24
 
 A release about the ends of flights: every descent flies its own craft's model under a directed

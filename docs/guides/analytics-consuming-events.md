@@ -162,9 +162,23 @@ event in `EVENT_NAMES` with no rows is a bug report, not a usage statistic.
   `route-enter`, `science-section-view` and read-depth thresholds already visible
   on load are held until the visitor interacts or reaches 30 s of visible time,
   then sent. A visit that never engages sends only its pageview, so Umami's bounce
-  rate means "left without engaging". `engaged { s: 30 | 120 }` makes visit
-  duration measure attention. Compare windows before and after the deploy
+  rate means "left without engaging". `engaged { s: 30 | 120 }` was meant to make
+  visit duration measure attention, but Umami 3.x ignores custom events in visit
+  duration (below); count `engaged` events instead. Compare windows before and after the deploy
   separately: those counts, bounce and duration all change at that date.
+- **Web Vitals come from Umami's own tracker** (0.9.12, `data-performance="true"` in
+  `initAnalytics`), not from a custom event: one `website_event` row per page view
+  with `event_type = 5` and the `lcp`, `inp`, `cls`, `fcp`, `ttfb` columns filled
+  (ms; `cls` unitless), sent 10 s after the page view or when the page is hidden,
+  whichever is first, so a later interaction or shift is not in it. `inp` is empty
+  when there was no interaction in that window. Device, country and browser are on
+  the row's session. Umami's bounce and visit-duration queries skip type 5, so they
+  do not move; the Umami UI shows them under the Performance report. Checked on the
+  dev site 2026-11-29: a page left after 4 s still wrote its type-5 row.
+- **Visit duration counts page views only** (Umami 3.x: `getWebsiteStats` takes the
+  first and last event of types other than 2 and 5). The `engaged` heartbeat and
+  every other custom event do not lengthen a visit, so a one-page visit is 0 s
+  however long it was read.
 - **Crawlers are filtered in the browser**: no tracker loads for
   `navigator.webdriver`, HeadlessChrome, user agents that name a bot, or the
   impossible `AppleWebKit/605.1.15 … Chrome/` string that was ~40% of sessions

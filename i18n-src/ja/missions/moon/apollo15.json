@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "デイヴィッド・スコット", "surname": "スコット" },
+    { "name": "アルフレッド・ウォーデン", "surname": "ウォーデン" },
+    { "name": "ジェームズ・アーウィン", "surname": "アーウィン" }
+  ],
   "name": "Apollo 15",
   "vehicle": "Saturn V (AS-510)",
   "payload": "打上げ質量 48599 kg（CSM Endeavour (CSM-112) + LM Falcon (LM-10)）",

@@ -1,0 +1,42 @@
+{
+  "name": "XMM-Newton",
+  "vehicle": "Ariane 5G (V504)",
+  "payload": "XMM-Newton, 3,8 t: drie röntgentelescopen, elk met 58 in elkaar geschoven spiegelschalen, met een optische monitor ernaast",
+  "delta_v": "~12 km/s (naar zijn hoge ellips; schatting)",
+  "type": "RÖNTGENOBSERVATORIUM",
+  "first": "In de woorden van ESA de grootste wetenschappelijke satelliet die ooit in Europa is gebouwd",
+  "description": "XMM, het röntgenobservatorium van ESA, verliet Kourou op Ariane 5-vlucht 504 op 10 december 1999 om 14:32 UTC. Negenentwintig minuten later zette de raket het uit op 826 km hoogte, op een ellips die bijna 114.000 km reikte. Zijn eigen stuwraketten verhoogden daarna het laagste punt van de baan, en op 16 december zat hij in zijn werkbaan: 7.000 bij 114.000 km, 40 graden gekanteld, eens per 48 uur rond. Zijn instrumenten werden vanaf 4 januari 2000 een voor een ingeschakeld, en van 19 tot 24 januari maakten zijn drie EPIC-camera’s hun eerste opnamen van de hemel. In februari toonde ESA de eerste beelden en doopte hem om tot XMM-Newton, naar Isaac Newton, die volgens ESA de spectroscopie uitvond. Zijn operaties zijn goedgekeurd tot eind 2026, met een indicatieve verlenging tot 2029.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Ariane 5-vlucht 504 vanaf Kourou, 10 december 1999, 14:32 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0201,
+      "label": "XMM SCHEIDT",
+      "note": "Negenentwintig minuten na de lancering, op 826 km hoogte.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.9,
+      "label": "VERHOGEN VAN HET PERIGEUM",
+      "note": "Ontstekingen in de eerste baan van 53 en 98 min verhogen het perigeum tot 4.900 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 6,
+      "label": "WERKBAAN",
+      "note": "16 december: 7.000 bij 114.000 km, 48 u.",
+      "type": "nominal"
+    },
+    {
+      "met": 40,
+      "label": "EERSTE BLIKKEN VAN EPIC",
+      "note": "19 januari 2000: de EPIC-camera’s beginnen hun eerste waarnemingen.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "bovenste trap van de Ariane 5 (EPS)"
+}

@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "والي شيرا", "surname": "شيرا" },
+    { "name": "دون إيزل", "surname": "إيزل" },
+    { "name": "والتر كانينغهام", "surname": "كانينغهام" }
+  ],
   "name": "Apollo 7",
   "vehicle": "Saturn IB (AS-205)",
   "payload": "14781 كغ عند الإطلاق (Apollo 7 CSM (CSM-101)، بدون LM)",

@@ -72,11 +72,8 @@ function wrap180(deg: number): number {
   return ((((deg + 180) % 360) + 360) % 360) - 180;
 }
 
-/**
- * Heliocentric J2000 ecliptic position of a planet (or the Earth–Moon
- * barycentre for `earth`), in AU, at the given Julian Day.
- */
-export function heliocentric(id: PlanetId, jd: number): Vec3 {
+/** The orbit's elements at `jd` (radians, AU) and the rotation from its plane to the ecliptic. */
+function orbitAt(id: PlanetId, jd: number) {
   const t = centuriesSinceJ2000(jd);
   const el = ELEMENTS[id];
   const a = el[0] + el[1] * t;
@@ -87,30 +84,41 @@ export function heliocentric(id: PlanetId, jd: number): Vec3 {
   const node = el[10] + el[11] * t; // Ω
   const omega = (peri - node) * DEG; // argument of perihelion ω
   const bigOmega = node * DEG;
-
-  const mRad = wrap180(l - peri) * DEG; // mean anomaly
-  const eAnom = solveKepler(mRad, e);
-
-  // Position in the orbital plane (perifocal), AU.
-  const xp = a * (Math.cos(eAnom) - e);
-  const yp = a * Math.sqrt(1 - e * e) * Math.sin(eAnom);
-
-  // Rotate perifocal → J2000 ecliptic (ω, then I, then Ω).
   const cw = Math.cos(omega);
   const sw = Math.sin(omega);
   const cO = Math.cos(bigOmega);
   const sO = Math.sin(bigOmega);
   const ci = Math.cos(inc);
   const si = Math.sin(inc);
-
-  return {
+  /** Perifocal (xp, yp) in AU → J2000 ecliptic (ω, then I, then Ω). */
+  const toEcliptic = (xp: number, yp: number): Vec3 => ({
     x: (cw * cO - sw * sO * ci) * xp + (-sw * cO - cw * sO * ci) * yp,
     y: (cw * sO + sw * cO * ci) * xp + (-sw * sO + cw * cO * ci) * yp,
     z: sw * si * xp + cw * si * yp,
-  };
+  });
+  const at = (eAnom: number): Vec3 =>
+    toEcliptic(a * (Math.cos(eAnom) - e), a * Math.sqrt(1 - e * e) * Math.sin(eAnom));
+  return { e, meanAnomaly: wrap180(l - peri) * DEG, at };
 }
 
-/** Geocentric J2000 ecliptic position of a planet, AU (planet − earth). */
+/**
+ * Heliocentric J2000 ecliptic position of a planet (or the Earth–Moon
+ * barycentre for `earth`), in AU, at the given Julian Day.
+ */
+export function heliocentric(id: PlanetId, jd: number): Vec3 {
+  const o = orbitAt(id, jd);
+  return o.at(solveKepler(o.meanAnomaly, o.e));
+}
+
+/**
+ * The whole orbit as the elements stand at `jd`: `n` points evenly spaced in eccentric anomaly,
+ * the first repeated at the end, in AU. The planet at `jd` lies on it.
+ */
+export function orbitPath(id: PlanetId, jd: number, n = 256): Vec3[] {
+  const o = orbitAt(id, jd);
+  return Array.from({ length: n + 1 }, (_, i) => o.at((i / n) * 2 * Math.PI));
+}
+
 export function geocentricPlanet(id: Exclude<PlanetId, 'earth'>, jd: number): Vec3 {
   const p = heliocentric(id, jd);
   const earth = heliocentric('earth', jd);

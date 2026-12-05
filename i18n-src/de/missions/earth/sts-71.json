@@ -1,0 +1,45 @@
+{
+  "crew": [
+    { "name": "Robert Gibson", "surname": "Gibson" },
+    { "name": "Charles Precourt", "surname": "Precourt" },
+    { "name": "Ellen Baker", "surname": "Baker" },
+    { "name": "Gregory Harbaugh", "surname": "Harbaugh" },
+    { "name": "Bonnie Dunbar", "surname": "Dunbar" },
+    { "name": "Anatoli Solowjow", "surname": "Solowjow" },
+    { "name": "Nikolai Budarin", "surname": "Budarin" }
+  ],
+  "name": "STS-71",
+  "vehicle": "Space Shuttle Atlantis (OV-104)",
+  "payload": "Atlantis mit einem Spacelab-Modul und dem Orbiter Docking System (ODS)",
+  "delta_v": "~9.4 km/s (LEO)",
+  "type": "BEMANNTE RAUMSTATIONSMISSION · GEFLOGEN",
+  "first": "Das erste Andocken eines Space Shuttle an die Raumstation Mir und der erste Besatzungswechsel einer Station per Shuttle",
+  "description": "STS-71 war das erste Andocken eines Space Shuttle an die Raumstation Mir und die 100. bemannte Raumflugmission der USA. Die Atlantis startete am 1995-06-27 um 19:32:18.988 UTC (3:32 p.m. EDT) von Startplatz 39A des Kennedy Space Center, mit fünf Astronauten und den zwei Kosmonauten der Besatzung Mir-19. Kommandant Robert Gibson brachte den Orbiter von direkt unten an die Mir heran, sodass die Schwerkraft der Erde die Annäherung bremste, hielt bei 250 ft (76 m) an, bis beide Kontrollzentren grünes Licht gaben, näherte sich dann mit 0,1 ft/s und dockte am 1995-06-29 an, eingefangen um etwa 13:00:14 UTC, Kopplung abgeschlossen um 13:08:18 UTC, in 216 Seemeilen (400 km) Höhe über der Region des Baikalsees an, mit einer Abweichung von weniger als einem Zoll und einem halben Grad. Das Kopplungssystem des Orbiters verband sich mit dem Kopplungsstutzen am Modul Kristall der Mir. Zusammen waren Atlantis und Mir mit etwa 220 t das bis dahin größte Raumfahrzeug im Orbit. Mir-19 (Solowjow, Budarin) löste Mir-18 (Deschurow, Strekalow, Thagard) ab, der erste Besatzungswechsel einer Station per Shuttle. Am 1995-07-04 um etwa 11:10 UTC koppelte die Atlantis ab, während die Besatzung von Mir-19 sie aus ihrer Soyuz in kurzem Abstand fotografierte. Die Atlantis landete am 1995-07-07 um 14:54:36 UTC auf Piste 15 des Kennedy Space Center, nach 9 Tagen, 19 Stunden und 22 Minuten, und brachte Thagard nach fast vier Monaten auf der Mir heim.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Atlantis von Startplatz 39A, 1995-06-27, 19:32:18.988 UTC (3:32 p.m. EDT).",
+      "type": "nominal"
+    },
+    {
+      "met": 1.7277,
+      "label": "ANDOCKEN · MIR",
+      "note": "Dockt am 1995-06-29 an den Anschluss von Kristall an der Mir an, eingefangen um etwa 13:00:14 UTC, abgeschlossen um 13:08:18 UTC: von direkt unten herauf, Halt bei 250 ft, dann 0,1 ft/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.6512,
+      "label": "ABKOPPELN · MIR",
+      "note": "Koppelt am 1995-07-04 um etwa 11:10 UTC von der Mir ab, fotografiert aus der Soyuz von Mir-19.",
+      "type": "nominal"
+    },
+    {
+      "met": 9.8071,
+      "label": "LANDUNG",
+      "note": "Landet am 1995-07-07 um 14:54:36 UTC auf Piste 15 des Kennedy Space Center, nach 9 Tagen, 19 Stunden und 22 Minuten.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Space Shuttle"
+}

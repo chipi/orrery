@@ -9,6 +9,7 @@ import {
   loadHeroOverrides,
   applyHeroOverride,
   heroPositionFor,
+  loadHeroPositionFor,
   _resetHeroOverrideCache,
   type HeroOverrideFile,
 } from './image-hero';
@@ -282,5 +283,32 @@ describe('heroPositionFor — reviewed crop position', () => {
       overrides: { tianhe: { slot: '01.jpg', position: '40% 30%' } },
     });
     expect(heroPositionFor('/images/tiangong-modules/tianhe/01-320.webp')).toBe('40% 30%');
+  });
+});
+
+describe('loadHeroPositionFor — pages that show a hero without loading its surface', () => {
+  it('loads the surface the URL names, then returns its crop', async () => {
+    const fetchMock = vi.fn(() =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify({
+            version: '1.0',
+            overrides: { spherex: { slot: '01.jpg', position: '50% 95%' } },
+          }),
+          { status: 200 },
+        ),
+      ),
+    );
+    vi.stubGlobal('fetch', fetchMock as unknown as typeof fetch);
+    expect(await loadHeroPositionFor('/images/missions/spherex/01-1280.webp')).toBe('50% 95%');
+    expect(String((fetchMock.mock.calls[0] as unknown[])[0])).toContain('missions-hero-overrides');
+  });
+
+  it('is undefined for a URL outside the hero surfaces, with no fetch', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock as unknown as typeof fetch);
+    expect(await loadHeroPositionFor('/images/colophon/x/01.webp')).toBeUndefined();
+    expect(await loadHeroPositionFor(undefined)).toBeUndefined();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

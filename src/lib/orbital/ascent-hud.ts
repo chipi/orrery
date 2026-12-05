@@ -46,8 +46,10 @@ export function injectionSepT(ascentDurationS: number): number {
 
 /**
  * When the spacecraft leaves the launcher, if not at SECO (undefined = at SECO). With a launcher
- * injection it rides the stage through the burn and leaves at its end; with its own kick stage
- * (Shuttle + IUS) it is deployed midway through the parking coast and the kick stage fires after;
+ * injection it rides the stage through the burn and leaves at its end; with its own kick stage it
+ * is deployed midway through the parking coast and the kick stage fires after (the Shuttle never
+ * gets here: its payload stays in the bay through the launch, `payloadInBay`, and the deploy plays
+ * afterwards in its own scene, W10 `fly-deploy-scene.ts`);
  * when the stage fires first and then the kick stage (Delta II + Star 48B), they share the burn
  * and part halfway through it. With no injection beat it leaves `separationDelayS` after SECO,
  * the vehicle's published delay (LaunchProfile.payloadSeparationDelayS, backlog F1). The
@@ -100,13 +102,18 @@ export function secoTimeS(summary: {
 }
 
 /** The status line between SECO and a delayed separation on a flight with no injection beat:
- *  null before SECO (the caller falls back to `ascentStatus`), COAST, then SPACECRAFT SEP. */
+ *  null before SECO (the caller falls back to `ascentStatus`), COAST, then SPACECRAFT SEP. On a
+ *  direct ascent (`burnEndT`, upperStageBurnEndFor) the stage is still firing until then: the
+ *  burn's label first. */
 export function separationCoastStatus(
   t: number,
   secoT: number,
   payloadSepT: number | undefined,
+  burnEndT?: number,
+  burnLabel = 'ORBITAL INJECTION',
 ): string | null {
   if (payloadSepT === undefined || t < secoT) return null;
+  if (burnEndT !== undefined && t < burnEndT) return burnLabel;
   return t < payloadSepT ? 'COAST' : 'SPACECRAFT SEP';
 }
 
@@ -134,9 +141,15 @@ export const BEAT_LABEL: Record<string, string> = {
   fairing_jettison: 'FAIRING',
   seco: 'SECO',
   orbit: 'ORBIT',
-  // The Shuttle's direct-insertion circularising burn (the only vehicle that flies one).
+  // The Shuttle's direct-insertion circularising burn; Buran's is its first ODU burn (insertionLabel).
   insertion_burn: 'OMS-2',
 };
+
+/** The insertion burn's HUD code: an acronym, the same in every locale. The event's note is the
+ *  burning stage's name: Buran's orbital engines are its ODU (the Shuttle's, its OMS). */
+function insertionLabel(note: string | undefined): string {
+  return /\bODU\b/.test(note ?? '') ? 'ODU-1' : 'OMS-2';
+}
 
 /** A labelled beat on the ascent timeline strip. */
 export interface AscentBeat {
@@ -155,7 +168,10 @@ export function buildAscentBeats(summary: AscentSummary): AscentBeat[] {
     { label: 'MAX-Q', t: summary.maxQ.t },
     ...summary.events
       .filter((e) => BEAT_LABEL[e.type] && !e.silent)
-      .map((e) => ({ label: BEAT_LABEL[e.type], t: e.t })),
+      .map((e) => ({
+        label: e.type === 'insertion_burn' ? insertionLabel(e.note) : BEAT_LABEL[e.type],
+        t: e.t,
+      })),
   ].filter((b) => b.t > 0 && b.t <= duration);
   const hasSepNear = (t: number) =>
     raw.some((b) => b.label === 'STAGE SEP' && Math.abs(b.t - t) < 2);
@@ -196,7 +212,7 @@ export function directInsertionCoastStatus(
 /** Seconds an event label stays up after its beat. */
 export const EVENT_LABEL_HOLD_S = 20;
 /** Beat labels that describe a lasting state rather than a moment. */
-const STATE_LABELS = new Set(['MECO', 'SECO', 'ORBIT', 'OMS-2']);
+const STATE_LABELS = new Set(['MECO', 'SECO', 'ORBIT', 'OMS-2', 'ODU-1']);
 
 /** Whole seconds remaining in the countdown, or null once t ≥ 0. */
 export function countdownSeconds(t: number): number | null {

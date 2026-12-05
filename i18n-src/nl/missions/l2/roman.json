@@ -1,0 +1,72 @@
+{
+  "name": "Roman Space Telescope",
+  "vehicle": "Falcon Heavy",
+  "payload": "Nancy Grace Roman Space Telescope, ongeveer 8.200 kg vóór het tanken: een telescoop van 2,4 m met het Wide Field Instrument en het Coronagraph Instrument",
+  "delta_v": "~12,5 km/s (naar een transfer richting het punt L2 van zon en aarde; schatting)",
+  "type": "INFRAROOD-SURVEY MET GROOT BEELDVELD · ACTIEF",
+  "first": "Gebouwd om meer gegevens naar huis te sturen dan welke astrofysicamissie van NASA ook eerder: de infraroodscherpte van Hubble over een beeldveld dat minstens 100 keer groter is",
+  "description": "De Nancy Grace Roman Space Telescope verliet het Kennedy Space Center op een Falcon Heavy op 30 augustus 2026 om 11:26 UTC. De twee zij-boosters vlogen terug naar Landing Zones 2 en 40 op Cape Canaveral; de middelste kern werd weggegooid. De tweede trap voerde twee ontstekingen uit en zette Roman 31 minuten na de lancering uit op een transfer van ongeveer drie maanden naar het punt L2 van zon en aarde, ongeveer 1,5 miljoen km voorbij de aarde, aan de van de zon afgekeerde kant. Binnen anderhalf uur was de uitvouwing van zijn zonnepaneel-zonnescherm bevestigd; de volgende dag voerde hij zijn eerste koerscorrectie uit, zo nauwkeurig dat hij ongeveer een tiende van de daarvoor gereserveerde brandstof gebruikte, en zwaaide hij zijn hoogwinstantenne uit, en op 1 september tilde hij zijn openingsklep op. In september schakelde het team het Wide Field Instrument in, zijn hoofdcamera, en zag de Coronagraph zijn eerste sterlicht. Hij moet ongeveer 100 dagen na de lancering, begin december 2026, in een halobaan rond L2 komen, waar hij de hemel in kaart zal brengen om donkere energie, donkere materie en planeten rond andere sterren te onderzoeken.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Falcon Heavy vanaf LC-39A, Kennedy Space Center, 30 augustus 2026, 11:26 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0053,
+      "label": "ZIJ-BOOSTERS LANDEN",
+      "note": "Terug op Landing Zones 2 en 40, gepland rond T+7:40; de middelste kern weggegooid.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0219,
+      "label": "ROMAN SCHEIDT",
+      "note": "T+31:31, na de tweede ontsteking van de tweede trap, op weg naar L2.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0576,
+      "label": "ZONNEPANEEL-ZONNESCHERM",
+      "note": "Uitvouwing bevestigd 1 h 23 min na de lancering.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.19,
+      "label": "KOERSCORRECTIE 1",
+      "note": "Ongeveer 3 min vanaf 12:02 EDT op 31 augustus; ongeveer 40 van 441 lb brandstof gebruikt.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.28,
+      "label": "HOOGWINSTANTENNE",
+      "note": "In ongeveer 4 min uitgezwaaid, klaar om 18:03 UTC op 31 augustus.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.94,
+      "label": "OPENINGSKLEP",
+      "note": "Opgetild op drie giek, klaar om 6:05 EDT op 1 september.",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "WIDE FIELD INSTRUMENT AAN",
+      "note": "Gekoeld vanaf 11 september, 18 detectoren aan; scherpstelling gecontroleerd op 13 september.",
+      "type": "nominal"
+    },
+    {
+      "met": 23,
+      "label": "EERSTE LICHT CORONAGRAPH",
+      "note": "22 september: een zwakke ster in de Grote Magelhaense Wolk.",
+      "type": "nominal"
+    },
+    {
+      "met": 100,
+      "label": "BAANINSERTIE BIJ L2 (GEPLAND)",
+      "note": "Ongeveer 100 dagen na de lancering, begin december 2026: een halobaan rond L2.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "tweede trap van de Falcon Heavy"
+}

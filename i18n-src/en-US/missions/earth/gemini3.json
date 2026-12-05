@@ -1,7 +1,7 @@
 {
   "name": "Gemini 3 / GT-3",
   "vehicle": "Titan II GLV (GT-3)",
-  "payload": "Gemini 3 'Molly Brown'; Gus Grissom & John Young",
+  "payload": "Gemini 3 'Molly Brown'",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "First crewed Gemini; first orbital maneuver by a crew",

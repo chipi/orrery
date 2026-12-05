@@ -1,0 +1,89 @@
+{
+  "vehicle": "orbiter",
+  "missionId": "sts-71",
+  "flight": "STS-71",
+  "orbiter": "atlantis",
+  "runway": {
+    "id": "ksc-slf-15",
+    "name": "KSC Shuttle Landing Facility Runway 15",
+    "surface": "concrete",
+    "lengthM": 4572,
+    "widthM": 91,
+    "headingDeg": 150,
+    "trueHeadingDeg": 150,
+    "latDeg": 28.615,
+    "lonDeg": -80.694
+  },
+  "deorbit": {
+    "met": "234:13:00.3",
+    "burnS": 213.3,
+    "dvFts": 373
+  },
+  "entry": {
+    "met": "234:50:50.0",
+    "altFt": 400000,
+    "reversalsMach": []
+  },
+  "taem": {
+    "met": "235:15:54.0",
+    "mach": 2.5,
+    "altFt": 83000,
+    "rangeNmi": 60
+  },
+  "approach": {
+    "outerGlideDeg": 20,
+    "innerGlideDeg": 1.5,
+    "preflareFt": 2000,
+    "gearDownFt": 250
+  },
+  "source_tier": "flagship",
+  "touchdown": {
+    "met": "235:22:17.0",
+    "keas": 200.6,
+    "mainFt": 2324,
+    "noseAfterMainFt": 3150,
+    "utc": "1995-07-07T14:54:36Z"
+  },
+  "rollout": {
+    "brakeAfterMainFt": 3347,
+    "stopFt": 10677,
+    "chute": true,
+    "chuteAfterMainS": 2.8,
+    "chuteJettisonAfterMainS": 33.2,
+    "stopAfterMainS": 52
+  },
+  "estimatedFields": [
+    "runway.headingDeg (magnetic, from the runway number)",
+    "entry.met, taem.met, touchdown.met (the report gives these as GMT; converted to MET from the launch 178:19:32:18.988 GMT, to 0.1 s for the entry and TAEM events, which the report gives to whole seconds)",
+    "rollout.brakeAfterMainFt (the report gives brake initiation at 148.3 keas and 40.0 s of braking, not the distance: the 8,353 ft rollout less 5,006 ft of uniform deceleration from 148.3 kt over 40.0 s)",
+    "taem.mach, taem.altFt, taem.rangeNmi (the 2006 guidance workbook's nominal values; taem.met is the report's major mode change 305, which it labels terminal area energy management)",
+    "approach (the workbook's 20 deg and 1.5 deg glideslopes and preflare at 2,000 ft; gear down at 250 ft from the STS-1 press-kit plan; the flown values were not found)",
+    "entry.reversalsMach (no per-flight list of the roll-reversal Mach numbers was sourced; left empty)"
+  ],
+  "provenance": [
+    {
+      "l": "STS-71 Space Shuttle Mission Report (NASA, 1995): deorbit burn 188:13:45:19.3 GMT (09:18:13:00.3 MET), 213.3 s, 373 ft/s; entry interface 188:14:23:09; major mode change 305 at 188:14:48:13; main gear 188:14:54:36 (09:19:22:17 MET) on SLF concrete runway 15 at 2,324 ft from the threshold, 200.6 KEAS; nose gear 5,474 ft, 6.2 s after the drag chute deployed at 188:14:54:38.8; chute jettisoned 188:14:55:09.2; wheels stop 188:14:55:28; brakes at 148.3 keas, 40.0 s; rollout 8,353 ft in 53.8 s; no blackout. Launch 178:19:32:18.988 GMT (3:32:19 p.m. EDT, 27 June 1995). Wheels stop = main gear 2,324 ft + rollout 8,353 ft",
+      "u": "https://ibiblio.org/apollo/Shuttle/Reports/Mission%20Reports/STS-71%20Space%20Shuttle%20Mission%20Report.pdf"
+    },
+    {
+      "l": "Entry, TAEM and Approach/Landing Guidance Workbook 21002 (2006): TAEM at about Mach 2.5, 60 n mi, 83 kft; 20 deg outer and 1.5 deg inner glideslopes, preflare about 2,000 ft",
+      "u": "https://ibiblio.org/apollo/Shuttle/Crew%20Training/Entry,%20TAEM%20and%20Approach%20Workbook.pdf"
+    },
+    {
+      "l": "Wikipedia, Shuttle Landing Facility: runway 15/33, 15,000 ft (4,572 m) by 300 ft (91 m), concrete",
+      "u": "https://en.wikipedia.org/wiki/Shuttle_Landing_Facility"
+    },
+    {
+      "l": "AirNav, KTTS: the Shuttle Landing Facility reference point (28.615 N, 80.694 W), runway 15/33, 15,001 x 300 ft; today high-intensity edge lights, ALSF-2 approach lights and a PAPI at each end; True heading 150 (AirNav KTTS: runway 15 lies 150 deg true)",
+      "u": "https://www.airnav.com/airport/KTTS"
+    },
+    {
+      "l": "Wikipedia, STS-71: landing 7 July 1995 (its 14:55:28 UTC is the wheel stop; the main-gear touchdown 14:54:36 UTC is launch 19:32:19 UTC plus the mission report's 235:22:17)",
+      "u": "https://en.wikipedia.org/wiki/STS-71"
+    },
+    {
+      "l": "NASA photo STS071-S-070, the STS-71 drag chute deploying: the chute's look and lay (canopy about 16 m up and 22 m behind, solved on the 17.25 m height on gear and the horizon), with NASA's 40 ft main-canopy diameter (src/lib/three/fly-winged-return-scene.ts CHUTES). The runway is taken from the mission report (15), not from this file's description (33). The deploy (2.8 s), jettison (33.2 s) and wheels stop (52 s after the main gear) are the mission report's times above",
+      "u": "https://commons.wikimedia.org/wiki/File:STS-71_chute_deploy.jpg"
+    }
+  ]
+}

@@ -28,6 +28,8 @@
       "dest": {
         "enum": [
           "EARTH",
+          "L2",
+          "L1",
           "MARS",
           "MOON",
           "JUPITER",

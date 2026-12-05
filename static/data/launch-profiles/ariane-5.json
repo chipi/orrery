@@ -3,7 +3,15 @@
   "name": "Ariane 5 ECA",
   "source_tier": "flagship",
   "payloadKg": 10000,
-  "payloadSeparationDelayByMissionS": { "smart-1": 884 },
+  "byMission": {
+    "jwst": {
+      "payloadKg": 6200
+    }
+  },
+  "payloadSeparationDelayByMissionS": {
+    "smart-1": 884,
+    "jwst": 1025
+  },
   "liftoffThrustKN": 13140,
   "fairingKg": 2900,
   "fairingJettisonAltM": 110000,
@@ -47,6 +55,7 @@
   "boosters": {
     "name": "EAP",
     "count": 2,
+    "solid": true,
     "wetKg": 277000,
     "dryKg": 40000,
     "thrustSlKN": 4910,
@@ -80,6 +89,14 @@
   ],
   "provenance": [
     {
+      "l": "JWST (W14): about 6,200 kg (NASA Webb blog, 27 Dec 2021, ESA's account). VA256 flew no parking orbit: the ESC-A lit after the main stage separated (+08:47) and burned about 16 min straight to the transfer, cutting off at +24:53 on the kit's clock; Webb separated at 12:47:14 UTC, 27:07 after the 12:20:07 liftoff (ESA). The kit's times run 7 s after NASA's from liftoff (boosters +02:21 against 2:14, fairing +03:26 against 3:19), so its clock is read as starting 7 s before liftoff: the cutoff at 24:46 after liftoff. Modelled as a direct ascent: separation 1025 s after this model's integrated SECO (602 s), the upper stage firing on to 1486 s.",
+      "u": "https://science.nasa.gov/blogs/webb/2021/12/27/more-details-on-webbs-launch"
+    },
+    {
+      "l": "Arianespace VA256 launch kit (copy): flight sequence, EPC separation +08:47, injection +24:53, Webb separation +27:07",
+      "u": "https://europeanspaceflight.com/wp-content/uploads/2023/11/VA256-launchkit.pdf"
+    },
+    {
       "l": "ArianeGroup / Arianespace — Ariane 5 User's Manual",
       "u": "https://web.archive.org/web/20240814145416/https://www.arianespace.com/vehicle/ariane-5/"
     },
@@ -96,5 +113,8 @@
       "u": "https://destination-orbite.net/documentations/VA256-launchkit-FR.pdf"
     }
   ],
-  "fairingJettisonS": 206
+  "fairingJettisonS": 206,
+  "upperStageBurnEndByMissionS": {
+    "jwst": 1486
+  }
 }

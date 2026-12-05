@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Andrijan Nikolajew", "surname": "Nikolajew" }
+  ],
   "name": "Vostok 3",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "4722 kg Startmasse; einzelner Kosmonaut",
+  "payload": "4722 kg Startmasse",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "BEMANNTE ERDUMLAUFBAHN · GEFLOGEN",
   "first": "Erstes Doppelflug-Rendezvous — flog innerhalb von ~6,5 km an Vostok 4 vorbei",

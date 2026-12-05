@@ -1,4 +1,7 @@
 {
+  "crew": [
+    { "name": "Joeri Gagarin", "surname": "Gagarin" }
+  ],
   "name": "Vostok 1",
   "vehicle": "Vostok-K (8K72K)",
   "payload": "4725 kg lanceermassa; bolvormige afdalingsmodule + servicemodule",
@@ -11,7 +14,7 @@
     {
       "met": 0,
       "label": "LANCERING",
-      "note": "Vostok-K vanaf Bajkonoer, platform 1 (Gagarin's Start), 1961-04-12 06:07 UTC.",
+      "note": "Vostok-K vanaf Bajkonoer, platform 1 (Gagarin's Start), 1961-04-12 06:07 UTC. Gagarin: \"Pojechali!\" (Daar gaan we!)",
       "type": "nominal"
     },
     {

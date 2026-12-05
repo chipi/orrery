@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Воли Шира", "surname": "Шира" },
+    { "name": "Том Стафорд", "surname": "Стафорд" }
+  ],
   "name": "Gemini 6A / GT-6A",
   "vehicle": "Titan II GLV (GT-6A)",
-  "payload": "Gemini 6A; Воли Шира и Том Стафорд",
+  "payload": "Gemini 6A",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "ОРБИТА ЗЕМЉЕ СА ПОСАДОМ · ОБАВЉЕНА",
   "first": "Први свемирски сусрет у орбити с посадом",

@@ -111,6 +111,12 @@
         "description": "Late 2005. After the second touchdown, a hydrazine leak caused attitude loss and battery depletion. Two of its three reaction wheels had already failed; communications lost for 7 weeks. Earth-return window slipped by 3 years. Engineers eventually re-established contact and devised a recovery plan."
       },
       {
+        "met_days": 1447,
+        "type": "tli_or_tmi",
+        "label": "Return cruise begins",
+        "description": "2007-04-25, 14:30 JST. After the late-2005 fuel leak and the seven weeks without contact that followed, JAXA switches Hayabusa to its full-scale return cruise on ion-engine thrust. With two of its three reaction wheels dead, attitude was held by the last wheel, xenon cold-gas jets and sunlight pressure on the solar panels. The missed 2007 Earth-return window put arrival in June 2010."
+      },
+      {
         "met_days": 1900,
         "type": "tcm",
         "label": "Heroic recovery cruise",

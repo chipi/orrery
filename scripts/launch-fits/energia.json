@@ -1,0 +1,20 @@
+{
+  "id": "energia",
+  "set": {
+    "insertionBurn": { "t": 686.75, "dvMs": 66.7 },
+    "mecoTarget": { "altM": 113000, "apogeeAltM": 154200, "perigeeAltM": -11200 }
+  },
+  "fixed": [
+    [0, 90],
+    [3.75, 90]
+  ],
+  "knots": [15, 30, 50, 80, 115, 145, 250],
+  "states": [{ "t": 144.6, "altKm": 53, "kms": 2.06 }],
+  "events": [
+    { "type": "max_q", "real": 55, "tol": 15 },
+    { "type": "staging", "nth": 0, "real": 144.6, "tol": 3 },
+    { "type": "meco", "nth": 0, "real": 466.55, "tol": 5 },
+    { "type": "staging", "nth": 1, "real": 481.55, "tol": 5 }
+  ],
+  "iterations": 600
+}

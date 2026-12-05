@@ -5,7 +5,7 @@ import { SHOWCASE_FAMILY, hasShowcaseModel } from './showcase-index';
 describe('showcase index', () => {
   it('lists every showcase model under the family file that defines it (run scripts/build-showcase-index.ts)', () => {
     const families = import.meta.glob<{ SHOWCASE?: Record<string, ShowcaseModel> }>(
-      './showcase/*.ts',
+      ['./showcase/*.ts', '!./showcase/*.test.ts'],
       { eager: true },
     );
     const actual: Record<string, string> = {};

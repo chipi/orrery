@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "Randy Bresnik", "surname": "Bresnik" },
+    { "name": "Luca Parmitano", "surname": "Parmitano" },
+    { "name": "Frank Rubio", "surname": "Rubio" },
+    { "name": "Andre Douglas", "surname": "Douglas" }
+  ],
   "name": "Artemis III",
   "vehicle": "SLS Block 1 (mit einem antriebslosen Zwischenstück anstelle der Oberstufe)",
-  "payload": "Orion + vierköpfige Besatzung; Rendezvous und Kopplung mit Pathfinder-Landern Starship und Blue Moon im niedrigen Erdorbit",
+  "payload": "Orion; Rendezvous und Kopplung mit Pathfinder-Landern Starship und Blue Moon im niedrigen Erdorbit",
   "delta_v": "~9,4 km/s (bis LEO)",
   "type": "BEMANNTER TESTFLUG · GEPLANT",
   "first": "Erster bemannter Test der kommerziellen Mondlander – Orion will in der Erdumlaufbahn an einem oder beiden andocken",

@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Gene Cernan", "surname": "Cernan" },
+    { "name": "Ron Evans", "surname": "Evans" },
+    { "name": "Harrison Schmitt", "surname": "Schmitt" }
+  ],
   "name": "Apollo 17",
   "vehicle": "Saturn V (AS-512)",
   "payload": "48609 kg lançados (CSM America + LM Challenger)",

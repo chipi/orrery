@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "닐 암스트롱", "surname": "암스트롱" },
+    { "name": "데이비드 스콧", "surname": "스콧" }
+  ],
   "name": "Gemini 8 / GT-8",
   "vehicle": "Titan II GLV (GT-8)",
-  "payload": "Gemini 8; 닐 암스트롱 & 데이비드 스콧",
+  "payload": "Gemini 8",
   "delta_v": "~7.8 km/s (저궤도)",
   "type": "유인 지구궤도 · 비행 완료",
   "first": "최초의 두 우주선 도킹; 긴급 귀환",
@@ -17,7 +21,7 @@
     {
       "met": 0.28,
       "label": "최초 도킹",
-      "note": "최초의 두 우주선 도킹 — Gemini 8과 Agena 목표선.",
+      "note": "최초의 두 우주선 도킹 — Gemini 8과 Agena 목표선. 암스트롱: \"플라이트, 도킹했습니다.\"",
       "type": "info"
     },
     {

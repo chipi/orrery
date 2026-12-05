@@ -1,0 +1,50 @@
+{
+  "intro": "Blue Ghost Mission 1 a été le premier alunissage de Firefly Aerospace, réalisé pour la NASA avec dix instruments. Après une poussée de freinage de neuf minutes et une lente descente finale sur ses propulseurs, il s'est posé bien droit dans Mare Crisium, près de Mons Latreille, le 2 mars 2025, dans sa cible de 100 m. Il a fonctionné plus de 14 jours, pendant un jour lunaire complet, et a renvoyé plus de 119 GB de données.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Le matériel",
+      "subtitle": "Atterrisseur Blue Ghost de Firefly — dix instruments de la NASA",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/02.webp",
+          "caption": "Blue Ghost dans la coiffe du Falcon 9 avant le lancement. Il partageait la fusée avec l'atterrisseur RESILIENCE d'ispace."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/04.webp",
+          "caption": "SCALPSS 1.1, l'un des instruments de la NASA à bord : des caméras stéréo qui ont enregistré comment le jet du moteur a perturbé le sol lunaire avant, pendant et après l'atterrissage."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Le lancement",
+      "subtitle": "15 janvier 2025 — Falcon 9 depuis le Centre spatial Kennedy",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/03.webp",
+          "caption": "Le Falcon 9 s'élève depuis le complexe de lancement 39A. Blue Ghost a passé des semaines en orbite terrestre puis en orbite lunaire, et s'est posé 46 jours après le lancement."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "La surface",
+      "subtitle": "Mare Crisium — alunissage le 2 mars 2025",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/01.webp",
+          "caption": "Blue Ghost (encadré) sur la plaine du mare, vu en oblique par le Lunar Reconnaissance Orbiter."
+        },
+        {
+          "src": "/images/fleet-galleries/blue-ghost/01.webp",
+          "caption": "L'atterrisseur vu à la verticale par le Lunar Reconnaissance Orbiter, à 18.5623 N, 61.8103 E."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/05.webp",
+          "caption": "Coucher de Soleil sur le site d'atterrissage, vu par l'une des caméras SCALPSS, qui prenait une image toutes les 10 minutes pendant que le Soleil descendait. L'atterrisseur s'est arrêté, comme prévu, quelques heures après le début de la nuit lunaire."
+        }
+      ]
+    }
+  ]
+}

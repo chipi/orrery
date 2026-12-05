@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "詹姆斯·麦克迪维特", "surname": "麦克迪维特" },
+    { "name": "埃德·怀特", "surname": "怀特" }
+  ],
   "name": "Gemini 4 / GT-4",
   "vehicle": "Titan II GLV (GT-4)",
-  "payload": "Gemini 4；詹姆斯·麦克迪维特和爱德华·怀特",
+  "payload": "Gemini 4",
   "delta_v": "~7.8 km/s（近地轨道）",
   "type": "载人地球轨道 · 已飞行",
   "first": "首次美国太空行走（埃德·怀特）",

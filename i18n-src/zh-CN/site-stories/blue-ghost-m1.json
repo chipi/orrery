@@ -1,0 +1,50 @@
+{
+  "intro": "Blue Ghost Mission 1是Firefly Aerospace的首次月球着陆，为NASA执行，搭载十台仪器。经过九分钟的制动点火和靠推进器完成的缓慢最终下降，它于2025年3月2日直立着陆在危海的Mons Latreille附近，落在100 m的目标范围内。它工作了超过14天，历经整整一个月昼，传回超过119 GB数据。",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "硬件",
+      "subtitle": "Firefly的Blue Ghost着陆器——十台NASA仪器",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/02.webp",
+          "caption": "发射前位于Falcon 9整流罩内的Blue Ghost。它与ispace的RESILIENCE着陆器共乘这枚火箭。"
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/04.webp",
+          "caption": "SCALPSS 1.1，机上的NASA仪器之一：立体相机，拍摄了发动机羽流在着陆前、着陆时和着陆后如何扰动月壤。"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "发射",
+      "subtitle": "2025年1月15日——Falcon 9自肯尼迪航天中心发射",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/03.webp",
+          "caption": "Falcon 9从39A发射台升空。Blue Ghost先在地球轨道、再在月球轨道上度过数周，于发射46天后着陆。"
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "月面",
+      "subtitle": "危海——2025年3月2日着陆",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/01.webp",
+          "caption": "月海平原上的Blue Ghost（框内），由Lunar Reconnaissance Orbiter从斜侧方拍摄。"
+        },
+        {
+          "src": "/images/fleet-galleries/blue-ghost/01.webp",
+          "caption": "Lunar Reconnaissance Orbiter从正上方拍摄的着陆器，位于18.5623 N、61.8103 E。"
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/05.webp",
+          "caption": "着陆点的日落，由一台SCALPSS相机拍摄，日落过程中它每10分钟拍一张图像。着陆器按计划在月夜开始几小时后停止工作。"
+        }
+      ]
+    }
+  ]
+}

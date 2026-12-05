@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "约翰·扬", "surname": "扬" },
+    { "name": "肯·马丁利", "surname": "马丁利" },
+    { "name": "查尔斯·杜克", "surname": "杜克" }
+  ],
   "name": "Apollo 16",
   "vehicle": "Saturn V (AS-511)",
   "payload": "发射质量 52759 kg（CSM Casper (CSM-113) + LM Orion (LM-11)）",

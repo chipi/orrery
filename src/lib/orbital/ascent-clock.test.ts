@@ -221,8 +221,37 @@ describe('three-segment (descent) timeline', () => {
   it('formats descent as E+MM:SS and phase-dispatches', () => {
     expect(formatDescentClock(7)).toBe('E+00:07');
     expect(formatDescentClock(132)).toBe('E+02:12');
+    expect(formatDescentClock(720 + 26_622)).toBe('E+7:35:42');
     expect(formatClock({ phase: 'descent', ascentT: 540, cruiseMetDays: 259, descentT: 65 })).toBe(
       'E+01:05',
+    );
+  });
+});
+
+describe('cruise band in log time (an L2 cruise, W14)', () => {
+  // Roman: 100 days, paced like its playback (l2PlayRateDaysPerS, L2_PACE_DAYS = 0.5).
+  const tl = makeTimeline(540, 100, 0.15, 0, 0, 0.5);
+  const cruisePos = (d: number) =>
+    (pointToScrubber({ phase: 'cruise', ascentT: 540, cruiseMetDays: d }, tl) - 0.15) / 0.85;
+
+  it('gives the first day about a fifth of the band, as playback does', () => {
+    expect(cruisePos(1)).toBeCloseTo(Math.log(3) / Math.log(201), 6);
+    expect(cruisePos(0)).toBe(0);
+    expect(cruisePos(100)).toBeCloseTo(1, 9);
+  });
+
+  it('round-trips a scrub through the band', () => {
+    for (const d of [0.01, 0.5, 1.19, 14, 23, 99]) {
+      const u = pointToScrubber({ phase: 'cruise', ascentT: 540, cruiseMetDays: d }, tl);
+      expect(scrubberToPoint(u, tl).cruiseMetDays).toBeCloseTo(d, 6);
+    }
+  });
+
+  it('without a pace the band stays linear in days', () => {
+    const lin = makeTimeline(540, 100, 0.15);
+    expect(pointToScrubber({ phase: 'cruise', ascentT: 540, cruiseMetDays: 50 }, lin)).toBeCloseTo(
+      0.15 + 0.85 * 0.5,
+      9,
     );
   });
 });

@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "프랭크 보먼", "surname": "보먼" },
+    { "name": "짐 러벨", "surname": "러벨" }
+  ],
   "name": "Gemini 7 / GT-7",
   "vehicle": "Titan II GLV (GT-7)",
-  "payload": "Gemini 7; 프랭크 보먼 & 짐 러벨",
+  "payload": "Gemini 7",
   "delta_v": "~7.8 km/s (저궤도)",
   "type": "유인 지구궤도 · 비행 완료",
   "first": "14일 내구 비행; Gemini 6A의 랑데부 목표",

@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "トム・スタッフォード", "surname": "スタッフォード" },
+    { "name": "ジョン・ヤング", "surname": "ヤング" },
+    { "name": "ユージン・サーナン", "surname": "サーナン" }
+  ],
   "name": "Apollo 10",
   "vehicle": "Saturn V (AS-505)",
   "payload": "打上げ質量 42775 kg（CSM Charlie Brown (CSM-106) + LM Snoopy (LM-4)）",

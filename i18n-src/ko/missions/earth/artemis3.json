@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "랜디 브레스닉", "surname": "브레스닉" },
+    { "name": "루카 파르미타노", "surname": "파르미타노" },
+    { "name": "프랭크 루비오", "surname": "루비오" },
+    { "name": "안드레 더글러스", "surname": "더글러스" }
+  ],
   "name": "Artemis III",
   "vehicle": "SLS Block 1 (상단 대신 추진 기능이 없는 스페이서 탑재)",
-  "payload": "Orion + 승무원 4명; 저궤도에서 시험용 Starship 및 Blue Moon 착륙선과 랑데부·도킹",
+  "payload": "Orion; 저궤도에서 시험용 Starship 및 Blue Moon 착륙선과 랑데부·도킹",
   "delta_v": "~9.4 km/s (저궤도까지)",
   "type": "유인 시험 비행 · 계획됨",
   "first": "상용 달 착륙선의 첫 유인 시험 — Orion이 지구 궤도에서 착륙선 하나 또는 둘 모두와 도킹할 계획이다",

@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Georgi Dobrowolski", "surname": "Dobrowolski" },
+    { "name": "Wladislaw Wolkow", "surname": "Wolkow" },
+    { "name": "Wiktor Pazajew", "surname": "Pazajew" }
+  ],
   "name": "Soyuz 11",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OKS; Dobrowolski, Wolkow, Pazajew",
+  "payload": "Soyuz 7K-OKS",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "BEMANNTE RAUMSTATION · VERLOREN",
   "first": "Erste Besatzung auf einer Raumstation (Salyut 1); alle 3 starben beim Wiedereintritt durch Dekompression",

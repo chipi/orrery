@@ -139,3 +139,26 @@ lacked), `select-focus.spec.ts` IM5 and `perf-explore-iconic-clicks.spec.ts` re-
 A real device; a production build; the CJK locales' boxes (no screenshot); the legend over the folded ruler header on a window shorter than about
 700 px (they overlap, as the legend overlapped the time dock before); the pill and mission box on a phone (the
 drawer has neither card nor boxes at the same time as the sheet).
+
+## Amendment, 2026-12-04: the overview and the ticks
+
+Operator: the marker circles were unappealing, and with every path on, a craft could not be told apart and its
+milestones could not be read. Two faults lay behind it. The chevron markers and the Today sphere and ring were
+sized in scene units, so they grew into large rings round the planets as the view closed in. And every path's
+launch marker sat on Earth, faint but stacked.
+
+- **The overview** (PATHS on, no mission hovered or selected) draws the faint lines, each craft's Today dot
+  (a soft glow with a bright core, 18 CSS px) and its name over the dot (12 px, its colour, a dark halo, no
+  box). It draws no milestone marks. The names of all paths go through one placement pass in the host
+  (`nameSlot`, `placeLabels`), so two craft that end close together never print over each other.
+- **In focus** (hovered or selected, as before): the line brightens, the milestone ticks and the boxes show,
+  and the other paths fade further (line 0.05, Today dot 0.3) and drop their names. A tick is a 10 CSS px dot in
+  the mission's colour on a dark rim; the launch tick is the same, hollow. Ticks, the Today dot and the Today
+  pick sphere are sized each frame from the view depth, like the boxes.
+- **Kept**: the hover behaviour (a legend row or a Today dot brings the mission into focus with its boxes), the
+  pick contract (`PICK_KINDS`; the ticks stay pick and hover targets, and a hidden tick still raycasts as the
+  faint one did), the box layout and placement.
+
+Verified by unit tests in `iconic-trajectory.test.ts` (ticks hidden in the overview and drawn in focus; a tick's
+size on screen the same at two zooms; the name shown in the overview and hidden while another mission is in
+focus), plus GPU renders of the overview, two hovers and the inner system. The e2e suite has not been re-run.

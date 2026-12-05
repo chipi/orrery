@@ -3,12 +3,19 @@ import { describe, expect, it, vi } from 'vitest';
 import { createPanelFramer, watchPanels } from './panel-framing-host';
 import { createRouteLifecycle } from './route-lifecycle';
 
-function setup(opts: { reduced?: boolean; rects?: { left: number; right: number }[] } = {}) {
+function setup(
+  opts: {
+    reduced?: boolean;
+    rects?: { left: number; right: number }[];
+    yShift?: () => number;
+  } = {},
+) {
   let t = 1000;
   const camera = {
     view: null as { enabled: boolean } | null,
-    setViewOffset: vi.fn((_fw: number, _fh: number, x: number) => {
-      camera.view = { enabled: x !== 0 };
+    // As three.js: any setViewOffset enables the view, whatever the offsets.
+    setViewOffset: vi.fn((_fw: number, _fh: number, _x: number, _y: number) => {
+      camera.view = { enabled: true };
     }),
     clearViewOffset: vi.fn(() => {
       camera.view = null;
@@ -24,6 +31,7 @@ function setup(opts: { reduced?: boolean; rects?: { left: number; right: number 
     getSize: () => ({ w: 1440, h: 900 }),
     now: () => t,
     onCover,
+    getYShift: opts.yShift,
   });
   return { framer, camera, onCover, advance: (ms: number) => (t += ms) };
 }
@@ -112,6 +120,21 @@ describe('createPanelFramer', () => {
     expect(framer.shift()).toBe(200);
     framer.apply(0.016, false);
     expect(framer.shift()).toBe(0);
+    expect(camera.clearViewOffset).toHaveBeenCalled();
+  });
+
+  it('a vertical composition shift joins the panel shift, eased, and leaves when not wanted', () => {
+    let y = -72;
+    const { framer, camera } = setup({ rects: [], yShift: () => y });
+    framer.apply(0.016, true);
+    const first = camera.setViewOffset.mock.calls.at(-1)!;
+    expect(first[2]).toBe(0);
+    expect(first[3]).toBeLessThan(0);
+    expect(first[3]).toBeGreaterThan(-72);
+    for (let i = 0; i < 200; i++) framer.apply(0.016, true);
+    expect(camera.setViewOffset).toHaveBeenLastCalledWith(1440, 900, 0, -72, 1440, 900);
+    y = 0;
+    for (let i = 0; i < 200; i++) framer.apply(0.016, true);
     expect(camera.clearViewOffset).toHaveBeenCalled();
   });
 });

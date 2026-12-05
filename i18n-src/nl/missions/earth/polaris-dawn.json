@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "Jared Isaacman", "surname": "Isaacman" },
+    { "name": "Kidd Poteet", "surname": "Poteet" },
+    { "name": "Sarah Gillis", "surname": "Gillis" },
+    { "name": "Anna Menon", "surname": "Menon" }
+  ],
   "name": "Polaris Dawn",
   "vehicle": "Falcon 9 Block 5 (B1083.4) + Crew Dragon C207 (Resilience)",
-  "payload": "~12500 kg naar LEO; 4 bemanningsleden, eerste commerciële EVA-pakken",
+  "payload": "~12500 kg naar LEO; Crew Dragon Resilience, eerste commerciële EVA-pakken",
   "delta_v": "~10,5 km/s (aanvankelijke apogeum van 1408 km, daarna cirkelbaan van 730 km)",
   "type": "BEMANDE FREE-FLYER · GEVLOGEN",
   "first": "Eerste commerciële ruimtewandeling; hoogste aardbaan met mensen sinds Apollo 17 (1408 km)",

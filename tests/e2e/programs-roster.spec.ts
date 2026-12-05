@@ -88,9 +88,13 @@ test.describe('program roster links and milestones', () => {
     await expect(panel.getByRole('heading', { level: 1, name: /columbus/i })).toBeVisible();
   });
 
-  test('/programs/jwst: Milestones, and no Missions heading above it', async ({ page }) => {
+  test('/programs/jwst: one Missions row (the Webb mission), and the Milestones', async ({
+    page,
+  }) => {
     await page.goto('/programs/jwst');
-    await expect(page.locator('section.roster')).toHaveCount(0);
+    // d859cb2af81: the new missions sit on their programme pages.
+    await expect(page.locator('section.roster .timeline li')).toHaveCount(1);
+    await expect(page.locator('section.roster .timeline li button.t-name')).toHaveCount(1);
     await expect(page.locator('section.milestones .timeline li')).toHaveCount(5);
     await expect(page.locator('section.milestones h2')).toHaveText(/Milestones/i);
   });

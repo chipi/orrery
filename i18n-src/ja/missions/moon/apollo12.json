@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "ピート・コンラッド", "surname": "コンラッド" },
+    { "name": "リチャード・ゴードン", "surname": "ゴードン" },
+    { "name": "アラン・ビーン", "surname": "ビーン" }
+  ],
   "name": "Apollo 12",
   "vehicle": "Saturn V (AS-507)",
   "payload": "打上げ質量 46782 kg（CSM Yankee Clipper (CSM-108) + LM Intrepid (LM-6)）",

@@ -1,7 +1,7 @@
 {
   "name": "Voskhod 1",
   "vehicle": "Voskhod (11A57)",
-  "payload": "5320 kg launch mass; three cosmonauts (no spacesuits, no ejection seats)",
+  "payload": "5320 kg launch mass; no spacesuits, no ejection seats",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "First multi-crew spaceflight — three cosmonauts in a Vostok-derived capsule",

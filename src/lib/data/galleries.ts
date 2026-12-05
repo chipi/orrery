@@ -18,6 +18,24 @@ export async function getIssModuleGallery(moduleId: string): Promise<string[]> {
   return applyHeroOverride('iss-modules', moduleId, gallery);
 }
 
+export async function getMirModuleGallery(moduleId: string): Promise<string[]> {
+  const gallery = await getCategoryGallery('mir-modules', 'mir-galleries.json', moduleId);
+  await loadHeroOverrides('mir-modules');
+  return applyHeroOverride('mir-modules', moduleId, gallery);
+}
+
+export async function getSkylabModuleGallery(moduleId: string): Promise<string[]> {
+  const gallery = await getCategoryGallery('skylab-modules', 'skylab-galleries.json', moduleId);
+  await loadHeroOverrides('skylab-modules');
+  return applyHeroOverride('skylab-modules', moduleId, gallery);
+}
+
+export async function getSalyut7ModuleGallery(moduleId: string): Promise<string[]> {
+  const gallery = await getCategoryGallery('salyut-7-modules', 'salyut-7-galleries.json', moduleId);
+  await loadHeroOverrides('salyut-7-modules');
+  return applyHeroOverride('salyut-7-modules', moduleId, gallery);
+}
+
 export async function getTiangongModuleGallery(moduleId: string): Promise<string[]> {
   const gallery = await getCategoryGallery('tiangong-modules', 'tiangong-galleries.json', moduleId);
   await loadHeroOverrides('tiangong-modules');

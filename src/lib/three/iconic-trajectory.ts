@@ -66,6 +66,9 @@ export interface IconicTrajectoryData {
   category: 'interstellar-bound' | 'departed' | 'planet-focal';
   color: string;
   current_position_au: [number, number, number];
+  /** When the path runs past today (a planned arrival, JUICE): the date of `current_position_au`.
+   *  The path after it is drawn dashed; absent, the craft is at the last waypoint. */
+  current_date?: string;
   current_distance_au: number;
   current_distance_label: string;
   interstellar_since?: string;
@@ -118,8 +121,12 @@ export interface IconicTrajectoryHandle {
   directionLabel: THREE.Sprite | null;
   /** The star's catalogue name as the data has it (the pill's text before it is localised). */
   headingStar: string | null;
-  /** Brighten (true) or dim (false) the line + markers. Default: dim. */
-  setHighlight: (highlighted: boolean) => void;
+  /** Bring the mission into focus (true) or not. `anyFocused`: some mission is in focus, so an
+   *  unfocused path fades further and hides its name. Default: the overview. */
+  setHighlight: (highlighted: boolean, anyFocused?: boolean, showAll?: boolean) => void;
+  /** The name tag's slot: the host places every path's name in one pass (scene-pins
+   *  `placeLabels`) after `relayoutLabels`, so two names never overlap. */
+  nameSlot: LabelSlot;
   /** Per-frame size and placement of the milestone boxes and the mission box (UXD-026). Each
    *  box is `BOX_*` CSS px wherever the camera is (sized from the view depth), lifted a steady
    *  distance above its marker along screen-up, and run through the shared placement pass
@@ -164,45 +171,163 @@ export interface BuildIconicTrajectoryOpts {
   lineWidth?: number;
   /** Default visibility (PATHS layer is off by default). */
   visible?: boolean;
+  /** The path line drawn before any hover or selection (the legend's ALL PATHS); without it
+   *  only the Today dot and name show until `setHighlight` brings the line up. Default true. */
+  showAll?: boolean;
 }
 
 const DEFAULT_LINE_WIDTH = 2.5;
-const CLICK_TARGET_RADIUS_PX = 6;
-const MARKER_TEXTURE_PX = 64;
-// Marker sprite stays in scene units; small enough not to dominate the
-// inner-system but readable at any zoom. Encounter markers get a slim
-// chevron crown around the central dot to read as "trajectory event"
-// rather than "small body".
-const MARKER_SPRITE_SCALE = 18;
-// Launch + current-position markers are the trajectory's endpoints —
-// kept visually small and styled differently from the chevron encounter
-// markers so the eye instantly reads "this is the start" / "this is
-// where the spacecraft is now".
-const ENDPOINT_TEXTURE_PX = 48;
-const ENDPOINT_SPRITE_SCALE = 12;
+// The pick sphere under the Today dot: radius 1, scaled each frame to this many CSS px.
+const CLICK_TARGET_RADIUS_PX = 7;
+// Milestone ticks, the Today dot and the name tag are drawn in CSS px at every zoom (sized each
+// frame from the view depth, like the boxes). The world-sized chevron markers grew into large
+// rings round the planets when the view closed in, and every path's launch stacked on Earth.
+const MARKER_TEXTURE_PX = 32;
+const MARKER_PX = 10;
+const TODAY_TEXTURE_PX = 64;
+const TODAY_PX = 18;
+const NAME_GAP_PX = 6;
 
-// Dim / bright opacity pairs. The PATHS layer renders every iconic
-// trajectory simultaneously, so the default is *very* dim — paths
-// recede into the background and act as subtle context lines until
-// the user singles one out by hovering its legend row or any waypoint
-// marker. The bright state pops to full intensity for high contrast
-// against its now-faded siblings.
-const LINE_OPACITY_DIM = 0.1;
+// The PATHS layer draws every iconic trajectory at once, so the overview is quiet: faint lines,
+// each craft's Today dot and its name, and no milestone marks. Hovering a legend row or a Today dot
+// (or selecting a mission) brings that mission's line, ticks and boxes up and fades the others
+// further, their names hidden, so the one in focus can be read.
+const LINE_OPACITY_DIM = 0.05;
+const LINE_OPACITY_FADED = 0.03;
 const LINE_OPACITY_BRIGHT = 0.95;
-// Encounter + Launch markers vanish almost completely when dim — the
-// PATHS layer reads as faint heliocentric lines until a mission is
-// hovered, at which point its markers + labels surge in. Hover
-// detection still hits the markers because their sprite bounding box
-// is raycastable regardless of pixel opacity.
-const MARKER_OPACITY_DIM = 0.1;
+// Out of focus a path is also thinner: with every path in the planets' plane the inner system is a
+// band of overlapping loops, so the quiet ones recede by width as well as by opacity.
+const LINE_WIDTH_QUIET = 0.6;
+// The ticks are gone until their mission is in focus. Hover still hits them (a sprite raycasts
+// whatever its opacity), as it did when they were faint.
+const MARKER_OPACITY_DIM = 0;
 const MARKER_OPACITY_BRIGHT = 1.0;
-// Today's click target stays a hair more visible than the encounter
-// markers — it's the anchor "current position" pip per mission, also
-// the click target for opening the inline MissionPanel.
-const CLICK_TARGET_OPACITY_DIM = 0.32;
-const CLICK_TARGET_OPACITY_BRIGHT = 1.0;
-const RING_OPACITY_DIM = 0.08;
-const RING_OPACITY_BRIGHT = 0.55;
+const TODAY_OPACITY_IDLE = 0.85;
+const TODAY_OPACITY_FADED = 0.3;
+const TODAY_OPACITY_BRIGHT = 1.0;
+
+/** A milestone tick: a small dot in the mission's colour on a dark rim, so it reads on a bright
+ *  planet or the Sun's glow as well as on black. The launch is the same size, hollow. */
+function buildMarkerSprite(
+  color: string,
+  launch: boolean,
+): { sprite: THREE.Sprite; texture: THREE.CanvasTexture; material: THREE.SpriteMaterial } {
+  const canvas = document.createElement('canvas');
+  canvas.width = MARKER_TEXTURE_PX;
+  canvas.height = MARKER_TEXTURE_PX;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const c = MARKER_TEXTURE_PX / 2;
+    ctx.fillStyle = 'rgba(6, 9, 20, 0.85)';
+    ctx.beginPath();
+    ctx.arc(c, c, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(c, c, launch ? 7 : 8, 0, Math.PI * 2);
+    if (launch) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  const material = new THREE.SpriteMaterial({
+    map: texture,
+    transparent: true,
+    opacity: MARKER_OPACITY_DIM,
+    depthTest: false,
+    depthWrite: false,
+  });
+  const sprite = new THREE.Sprite(material);
+  sprite.renderOrder = 9;
+  return { sprite, texture, material };
+}
+
+/** Where the craft is now: a soft glow with a bright core, the one mark each path keeps. */
+function buildTodaySprite(color: string): THREE.Sprite {
+  const canvas = document.createElement('canvas');
+  canvas.width = TODAY_TEXTURE_PX;
+  canvas.height = TODAY_TEXTURE_PX;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const c = TODAY_TEXTURE_PX / 2;
+    const glow = ctx.createRadialGradient(c, c, 0, c, c, c);
+    const rgb = new THREE.Color(color);
+    const tone = (a: number) =>
+      `rgba(${Math.round(rgb.r * 255)}, ${Math.round(rgb.g * 255)}, ${Math.round(rgb.b * 255)}, ${a})`;
+    glow.addColorStop(0, tone(0.55));
+    glow.addColorStop(0.35, tone(0.22));
+    glow.addColorStop(1, tone(0));
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, TODAY_TEXTURE_PX, TODAY_TEXTURE_PX);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(c, c, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.beginPath();
+    ctx.arc(c, c, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      opacity: TODAY_OPACITY_IDLE,
+      depthTest: false,
+      depthWrite: false,
+    }),
+  );
+  sprite.renderOrder = 9;
+  return sprite;
+}
+
+/** The craft's name beside its Today dot: plain text in its colour with a dark halo, no box. */
+function buildNameSprite(
+  name: string,
+  color: string,
+): { sprite: THREE.Sprite; w: number; h: number } {
+  const dpr = boxDpr();
+  const w = Math.ceil(boxMeasure(BOX_FONT_BODY, BOX_BODY_PX)(name)) + 8;
+  const h = BOX_BODY_LINE + 6;
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.ceil(w * dpr);
+  canvas.height = Math.ceil(h * dpr);
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.scale(dpr, dpr);
+    ctx.font = BOX_FONT_BODY;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(6, 9, 20, 0.9)';
+    ctx.lineWidth = 4;
+    ctx.strokeText(name, w / 2, h / 2);
+    ctx.fillStyle = color;
+    ctx.fillText(name, w / 2, h / 2);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.generateMipmaps = false;
+  texture.minFilter = THREE.LinearFilter;
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+    }),
+  );
+  sprite.renderOrder = 10;
+  sprite.visible = false;
+  return { sprite, w, h };
+}
 
 /**
  * Project a heliocentric-ecliptic AU waypoint into scene units via the
@@ -220,120 +345,7 @@ function projectWaypoint(
   const r = Math.sqrt(p.x * p.x + p.y * p.y + p.z * p.z);
   if (r < 1e-6) return new THREE.Vector3(0, 0, 0);
   const scaled = auToPx(r);
-  return new THREE.Vector3((p.x / r) * scaled, (p.y / r) * scaled, (p.z / r) * scaled);
-}
-
-/**
- * Build a 2D sprite for the LAUNCH endpoint — small filled dot inside
- * a hollow square outline. The square shape distinguishes "start of
- * trajectory" from the round encounter markers and the soon-to-arrive
- * current-position marker.
- */
-function buildLaunchMarkerSprite(color: string): {
-  sprite: THREE.Sprite;
-  texture: THREE.CanvasTexture;
-  material: THREE.SpriteMaterial;
-} {
-  const canvas = document.createElement('canvas');
-  canvas.width = ENDPOINT_TEXTURE_PX;
-  canvas.height = ENDPOINT_TEXTURE_PX;
-  const ctx = canvas.getContext('2d');
-  if (ctx) {
-    const cx = ENDPOINT_TEXTURE_PX / 2;
-    const cy = ENDPOINT_TEXTURE_PX / 2;
-    // Hollow square outline — "departure box" / origin frame.
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.lineJoin = 'round';
-    const half = 10;
-    ctx.strokeRect(cx - half, cy - half, half * 2, half * 2);
-    // Small filled center dot.
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 3, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 4;
-  const material = new THREE.SpriteMaterial({
-    map: texture,
-    transparent: true,
-    opacity: MARKER_OPACITY_DIM,
-    depthTest: false,
-    depthWrite: false,
-  });
-  const sprite = new THREE.Sprite(material);
-  sprite.scale.set(ENDPOINT_SPRITE_SCALE, ENDPOINT_SPRITE_SCALE, 1);
-  sprite.renderOrder = 9;
-  return { sprite, texture, material };
-}
-
-/**
- * Build a 2D sprite for an encounter marker — a small filled dot at
- * the center with four outward-pointing chevrons arranged at the
- * diagonals. Reads as "trajectory event / deflection point" without
- * looking like a small planet (the previous sphere + halo combo did).
- * Pure 2D screen-facing.
- */
-function buildEncounterMarkerSprite(color: string): {
-  sprite: THREE.Sprite;
-  texture: THREE.CanvasTexture;
-  material: THREE.SpriteMaterial;
-} {
-  const canvas = document.createElement('canvas');
-  canvas.width = MARKER_TEXTURE_PX;
-  canvas.height = MARKER_TEXTURE_PX;
-  const ctx = canvas.getContext('2d');
-  if (ctx) {
-    const cx = MARKER_TEXTURE_PX / 2;
-    const cy = MARKER_TEXTURE_PX / 2;
-    // Center dot — solid mission color.
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
-    ctx.fill();
-    // Four outward chevrons at NE / NW / SE / SW. The angled stroke
-    // suggests momentum / deflection rather than a closed planet
-    // ring. Thin line, round caps for a clean minimalist read.
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    const angles = [Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4];
-    const tipR = 22;
-    const armLen = 5.5;
-    const armSpread = 2.4; // radians between chevron arms
-    for (const a of angles) {
-      const tx = cx + tipR * Math.cos(a);
-      const ty = cy + tipR * Math.sin(a);
-      const a1 = a + Math.PI - armSpread / 2;
-      const a2 = a + Math.PI + armSpread / 2;
-      const x1 = tx + armLen * Math.cos(a1);
-      const y1 = ty + armLen * Math.sin(a1);
-      const x2 = tx + armLen * Math.cos(a2);
-      const y2 = ty + armLen * Math.sin(a2);
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(tx, ty);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-    }
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 4;
-  const material = new THREE.SpriteMaterial({
-    map: texture,
-    transparent: true,
-    opacity: MARKER_OPACITY_DIM,
-    depthTest: false,
-    depthWrite: false,
-  });
-  const sprite = new THREE.Sprite(material);
-  sprite.scale.set(MARKER_SPRITE_SCALE, MARKER_SPRITE_SCALE, 1);
-  sprite.renderOrder = 9;
-  return { sprite, texture, material };
+  return new THREE.Vector3((p.x / r) * scaled, (p.z / r) * scaled, (p.y / r) * scaled);
 }
 
 // ── Milestone and mission boxes (UXD-026) ────────────────────────────
@@ -510,12 +522,23 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
     projected.push(v);
     positions.push(v.x, v.y, v.z);
   }
+  // Where the craft is now: `current_position_au` (the last waypoint for a path that ends today or
+  // in the past). A planned path past today is drawn dashed from there on.
+  const [cx, cy, cz] = data.current_position_au;
+  const nowPos = projectWaypoint({ date: data.current_date ?? '', x: cx, y: cy, z: cz }, auToPx);
+  const futureFrom = data.current_date
+    ? data.waypoints.findIndex((w) => w.date > data.current_date!)
+    : -1;
+  const pastPositions =
+    futureFrom > 0
+      ? [...positions.slice(0, futureFrom * 3), nowPos.x, nowPos.y, nowPos.z]
+      : positions;
   const lineGeo = new LineGeometry();
-  lineGeo.setPositions(positions);
+  lineGeo.setPositions(pastPositions);
 
   const lineMaterial = new LineMaterial({
     color: new THREE.Color(data.color).getHex(),
-    linewidth: lineWidth,
+    linewidth: lineWidth * LINE_WIDTH_QUIET,
     transparent: true,
     opacity: LINE_OPACITY_DIM,
     dashed: false,
@@ -524,13 +547,34 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
   const line = new Line2(lineGeo, lineMaterial);
   line.computeLineDistances();
   line.userData = { kind: 'iconic-trajectory', id: data.id };
+  line.visible = opts.showAll ?? true;
   group.add(line);
+  let futureGeo: LineGeometry | null = null;
+  let futureMaterial: LineMaterial | null = null;
+  let future: Line2 | null = null;
+  if (futureFrom > 0) {
+    futureGeo = new LineGeometry();
+    futureGeo.setPositions([nowPos.x, nowPos.y, nowPos.z, ...positions.slice(futureFrom * 3)]);
+    futureMaterial = new LineMaterial({
+      color: new THREE.Color(data.color).getHex(),
+      linewidth: lineWidth,
+      transparent: true,
+      opacity: LINE_OPACITY_DIM,
+      dashed: true,
+      dashSize: 6,
+      gapSize: 5,
+    });
+    futureMaterial.resolution.set(width, height);
+    future = new Line2(futureGeo, futureMaterial);
+    future.computeLineDistances();
+    future.userData = { kind: 'iconic-trajectory-planned', id: data.id };
+    future.visible = line.visible;
+    group.add(future);
+  }
 
   // ── Encounter markers ────────────────────────────────────────────
-  // Each labeled waypoint gets a 2D sprite — center dot + four
-  // outward chevrons — and a hidden label sprite that fades in on
-  // highlight. Sprites always face the camera, so the marker reads
-  // the same from every angle the user orbits around.
+  // Each labeled waypoint gets a tick (a small dot, hollow for the launch, CSS px at every zoom)
+  // and a box, both shown only while the mission is in focus.
   const boxes: Box[] = [];
   const markerTextures: THREE.CanvasTexture[] = [];
   const markerMaterials: THREE.SpriteMaterial[] = [];
@@ -552,8 +596,7 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
     // index because some trajectories have an unlabeled launch-day
     // waypoint before the labeled "Launch (vehicle)" entry.
     const isLaunch = !!wp.label?.toLowerCase().includes('launch');
-    const builder = isLaunch ? buildLaunchMarkerSprite : buildEncounterMarkerSprite;
-    const { sprite: markerSprite, texture, material } = builder(data.color);
+    const { sprite: markerSprite, texture, material } = buildMarkerSprite(data.color, isLaunch);
     markerSprite.position.copy(pos);
     markerSprite.userData = {
       kind: isLaunch ? PICK_KINDS.launch : PICK_KINDS.marker,
@@ -601,41 +644,42 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
   //    the square Launch marker + the chevron encounter markers. The
   //    halo ring also reads as a click affordance on hover. ─
   const todayWp = data.waypoints[data.waypoints.length - 1];
-  const todayPos = projected[projected.length - 1];
-  const clickTargetGeo = new THREE.SphereGeometry(CLICK_TARGET_RADIUS_PX, 16, 16);
+  const todayPos = futureFrom > 0 ? nowPos : projected[projected.length - 1];
+  // The pick sphere is unit-sized and scaled each frame to CLICK_TARGET_RADIUS_PX; it draws nothing
+  // (the Today dot is the sprite above it) but keeps the click and hover contract.
+  const clickTargetGeo = new THREE.SphereGeometry(1, 12, 12);
   const clickTargetMaterial = new THREE.MeshBasicMaterial({
-    color: new THREE.Color(data.color).getHex(),
     transparent: true,
-    opacity: CLICK_TARGET_OPACITY_DIM,
+    opacity: 0,
+    colorWrite: false,
+    depthWrite: false,
   });
   const clickTarget = new THREE.Mesh(clickTargetGeo, clickTargetMaterial);
   clickTarget.position.copy(todayPos);
+  clickTarget.scale.setScalar(CLICK_TARGET_RADIUS_PX);
   clickTarget.userData = {
     kind: 'iconic-trajectory-today',
     id: data.id,
     missionId: data.mission_id,
-    date: todayWp.date,
+    date: data.current_date ?? todayWp.date,
     label: data.current_distance_label,
   };
   group.add(clickTarget);
-
-  // Subtle ring around the Today marker for "this is interactive" affordance.
-  const ringGeo = new THREE.RingGeometry(
-    CLICK_TARGET_RADIUS_PX + 2,
-    CLICK_TARGET_RADIUS_PX + 4,
-    32,
-  );
-  const ringMaterial = new THREE.MeshBasicMaterial({
-    color: new THREE.Color(data.color).getHex(),
-    transparent: true,
-    opacity: RING_OPACITY_DIM,
-    side: THREE.DoubleSide,
-  });
-  const ring = new THREE.Mesh(ringGeo, ringMaterial);
-  ring.position.copy(todayPos);
-  ring.userData = { kind: 'iconic-trajectory-today-ring', id: data.id };
-  group.add(ring);
   hoverTargets.push(clickTarget);
+  const todaySprite = buildTodaySprite(data.color);
+  todaySprite.position.copy(todayPos);
+  todaySprite.userData = { kind: 'iconic-trajectory-today-dot', id: data.id };
+  group.add(todaySprite);
+
+  // The craft's name over its Today dot, in the overview only (a mission in focus has its box).
+  // Every path's name goes through one placement pass in the host (`nameSlot`), so two craft
+  // ending near each other never print over one another.
+  const name = buildNameSprite(data.name, data.color);
+  name.sprite.userData = { kind: 'iconic-trajectory-name', id: data.id };
+  group.add(name.sprite);
+  const nameSlot = newLabelSlot(name.sprite, name.w / name.h, 0);
+  let highlightedNow = false;
+  let fadedNow = false;
 
   // ── #410 heading indicator ───────────────────────────────────────
   //    For an interstellar-bound craft, a short arrow continues past
@@ -748,19 +792,36 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
     headingStar: data.heading?.star ?? null,
     onResize: (w: number, h: number) => {
       lineMaterial.resolution.set(w, h);
+      futureMaterial?.resolution.set(w, h);
     },
     setVisible: (v: boolean) => {
       group.visible = v;
       if (!v) forced = null;
     },
-    setHighlight: (highlighted: boolean) => {
-      lineMaterial.opacity = highlighted ? LINE_OPACITY_BRIGHT : LINE_OPACITY_DIM;
+    setHighlight: (highlighted: boolean, anyFocused = highlighted, showAll = true) => {
+      highlightedNow = highlighted;
+      // Without "show all" a path is drawn only while it is hovered or selected; its Today dot
+      // and name stay, so every craft can still be found and picked.
+      line.visible = highlighted || showAll;
+      fadedNow = anyFocused && !highlighted;
+      lineMaterial.opacity = highlighted
+        ? LINE_OPACITY_BRIGHT
+        : fadedNow
+          ? LINE_OPACITY_FADED
+          : LINE_OPACITY_DIM;
+      lineMaterial.linewidth = highlighted ? lineWidth : lineWidth * LINE_WIDTH_QUIET;
+      if (futureMaterial) {
+        if (future) future.visible = line.visible;
+        futureMaterial.opacity = lineMaterial.opacity * 0.8;
+        futureMaterial.linewidth = lineMaterial.linewidth;
+      }
       for (const m of markerMaterials)
         m.opacity = highlighted ? MARKER_OPACITY_BRIGHT : MARKER_OPACITY_DIM;
-      clickTargetMaterial.opacity = highlighted
-        ? CLICK_TARGET_OPACITY_BRIGHT
-        : CLICK_TARGET_OPACITY_DIM;
-      ringMaterial.opacity = highlighted ? RING_OPACITY_BRIGHT : RING_OPACITY_DIM;
+      todaySprite.material.opacity = highlighted
+        ? TODAY_OPACITY_BRIGHT
+        : fadedNow
+          ? TODAY_OPACITY_FADED
+          : TODAY_OPACITY_IDLE;
       if (highlighted) ensureBoxes();
       else forced = null;
       labelGroup.visible = highlighted;
@@ -769,10 +830,34 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
     setHoveredMilestone: (obj: THREE.Object3D | null) => {
       forced = obj ? (boxes.find((b) => b.marker === obj || b.sprite === obj) ?? null) : null;
     },
+    nameSlot,
     relayoutLabels: (camera: THREE.PerspectiveCamera, canvasHeight: number) => {
-      if (!labelGroup.visible) return;
+      nameSlot.visible = false;
+      if (!group.visible) return;
       camera.updateMatrixWorld();
       const fov = cameraFov(camera);
+      const todayDepth = viewDepth(camera, todayPos);
+      if (todayDepth > 0.01) {
+        const wpp = worldPerPx(todayDepth, fov, canvasHeight);
+        todaySprite.scale.setScalar(TODAY_PX * wpp);
+        clickTarget.scale.setScalar(CLICK_TARGET_RADIUS_PX * wpp);
+        // The name sits over the dot in the overview, and over a mission in focus that has no box.
+        if (!fadedNow && (!highlightedNow || !data.current_distance_label)) {
+          name.sprite.scale.set(name.w * wpp, name.h * wpp, 1);
+          liftOnScreen(name.sprite.position, todayPos, camera, (name.h / 2 + NAME_GAP_PX) * wpp);
+          nameSlot.force = highlightedNow;
+          nameSlot.visible = labelRect(name.sprite, camera, nameSlot.rect, tmp);
+        }
+      }
+      name.sprite.visible = nameSlot.visible;
+      // Out of focus too: a hidden tick still takes hover and the click (MARKER_OPACITY_DIM), and
+      // only at its CSS-px size can the pointer find it.
+      for (const b of boxes) {
+        if (!b.marker) continue;
+        const d = viewDepth(camera, b.base);
+        if (d > 0.01) b.marker.scale.setScalar(MARKER_PX * worldPerPx(d, fov, canvasHeight));
+      }
+      if (!labelGroup.visible) return;
       // The heading pill is an obstacle for the boxes (its sprite is world-sized, its rectangle is
       // read the same way).
       if (dirSlot && dirLabel) dirSlot.visible = labelRect(dirLabel, camera, dirSlot.rect, tmp);
@@ -837,12 +922,16 @@ export function buildIconicTrajectory(opts: BuildIconicTrajectoryOpts): IconicTr
     dispose: () => {
       lineGeo.dispose();
       lineMaterial.dispose();
+      futureGeo?.dispose();
+      futureMaterial?.dispose();
       for (const t of markerTextures) t.dispose();
       for (const m of markerMaterials) m.dispose();
       clickTargetGeo.dispose();
       clickTargetMaterial.dispose();
-      ringGeo.dispose();
-      ringMaterial.dispose();
+      todaySprite.material.map?.dispose();
+      todaySprite.material.dispose();
+      name.sprite.material.map?.dispose();
+      name.sprite.material.dispose();
       disposed = true;
       for (const t of boxTextures) t.dispose();
       for (const b of boxes) b.sprite.material.dispose();

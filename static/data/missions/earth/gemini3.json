@@ -12,7 +12,11 @@
   "transit_days": 0,
   "round_trip": true,
   "vehicle": "Titan II GLV (GT-3)",
-  "payload": "Gemini 3 'Molly Brown'; Gus Grissom & John Young",
+  "crew": [
+    { "name": "Gus Grissom", "surname": "Grissom", "role": "command-pilot" },
+    { "name": "John Young", "surname": "Young", "role": "pilot" }
+  ],
+  "payload": "Gemini 3 'Molly Brown'",
   "delta_v": "~7.8 km/s (LEO)",
   "data_quality": "good",
   "credit": "© NASA — Gemini mission reports. Public domain.",

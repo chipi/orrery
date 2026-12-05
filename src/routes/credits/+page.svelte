@@ -305,6 +305,71 @@
     <p class="disclaimer">{m.no_endorsement_disclaimer()}</p>
   </header>
 
+  <!-- Data & catalogues (PRD-030 / RFC-032), first on the page since 2026-12-04: JPL Horizons and
+       the Keplerian elements lead it, the systems that place everything in /explore and /fly. — the structured public datasets
+       Orrery ingests: star catalogues, launch catalogues, and more as they land.
+       Distinct from the per-image + per-text BoM above. -->
+  <!-- The anchor /explore and /fly link to: here even before the manifest loads (and in the prerender). -->
+  <div id="src-data-catalogues">
+    {#if dataSources && dataSources.entries.length > 0}
+      <article class="source-block data-block">
+        <header class="head-row">
+          <h2>{m.credits_section_data()}</h2>
+        </header>
+        <p class="src-license">
+          <span class="lbl">{m.credits_license_summary_label()}:</span>
+          {[...new Set(dataSources.entries.map((d) => licenseLabel(d.license_short)))].join(' · ')}
+        </p>
+        <p class="storage-blurb">{m.credits_data_intro()}</p>
+        <ul class="data-list">
+          {#each previewList(dataSources.entries, expanded['data']) as d, i (d.id)}
+            {#if d.category === 'model-reference' && dataSources.entries[i - 1]?.category !== 'model-reference'}
+              <li class="data-note">{m.credits_data_models_note()}</li>
+            {/if}
+            <li class="data-entry">
+              <p class="d-name">
+                <a href={d.source_url} target="_blank" rel="noopener noreferrer">{d.name}</a>
+                {#if !d.references}<span class="d-catalog">{d.catalog}</span>{/if}
+              </p>
+              <p class="d-desc">{d.description}</p>
+              {#if d.acknowledgement}<p class="d-ack">{d.acknowledgement}</p>{/if}
+              {#if d.references}
+                <details class="d-refs">
+                  <summary class="ui-hit"
+                    >{m.credits_data_references({ count: d.references.length })}</summary
+                  >
+                  <ul>
+                    {#each d.references as r (r.u)}
+                      <li><a href={r.u} target="_blank" rel="noopener noreferrer">{r.l}</a></li>
+                    {/each}
+                  </ul>
+                </details>
+              {/if}
+              <p class="d-row">
+                <span class="lbl">{m.credits_license_summary_label()}:</span>
+                <a href={d.license_url} target="_blank" rel="noopener noreferrer"
+                  >{licenseLabel(d.license_short)}</a
+                >
+                <span class="sep">·</span>
+                <span class="lbl">{m.credits_used_on()}:</span>
+                {#each d.used_on as route, i (i)}
+                  {#if i > 0}<span class="sep">·</span>{/if}
+                  <span>{routeLabel(route)}</span>
+                {/each}
+              </p>
+            </li>
+          {/each}
+        </ul>
+        <ShowAll
+          count={dataSources.entries.length}
+          expanded={expanded['data']}
+          onexpand={() => expand('data')}
+          list="data"
+        />
+      </article>
+    {/if}
+  </div>
+
   {#if !loaded}
     <p class="loading">{m.credits_loading()}</p>
   {:else}
@@ -670,67 +735,6 @@
         expanded={expanded['insignia']}
         onexpand={() => expand('insignia')}
         list="insignia"
-      />
-    </article>
-  {/if}
-
-  <!-- Data & catalogues (PRD-030 / RFC-032) — the structured public datasets
-       Orrery ingests: star catalogues, launch catalogues, and more as they land.
-       Distinct from the per-image + per-text BoM above. -->
-  {#if dataSources && dataSources.entries.length > 0}
-    <article class="source-block data-block" id="src-data-catalogues">
-      <header class="head-row">
-        <h2>{m.credits_section_data()}</h2>
-      </header>
-      <p class="src-license">
-        <span class="lbl">{m.credits_license_summary_label()}:</span>
-        {[...new Set(dataSources.entries.map((d) => licenseLabel(d.license_short)))].join(' · ')}
-      </p>
-      <p class="storage-blurb">{m.credits_data_intro()}</p>
-      <ul class="data-list">
-        {#each previewList(dataSources.entries, expanded['data']) as d, i (d.id)}
-          {#if d.category === 'model-reference' && dataSources.entries[i - 1]?.category !== 'model-reference'}
-            <li class="data-note">{m.credits_data_models_note()}</li>
-          {/if}
-          <li class="data-entry">
-            <p class="d-name">
-              <a href={d.source_url} target="_blank" rel="noopener noreferrer">{d.name}</a>
-              {#if !d.references}<span class="d-catalog">{d.catalog}</span>{/if}
-            </p>
-            <p class="d-desc">{d.description}</p>
-            {#if d.acknowledgement}<p class="d-ack">{d.acknowledgement}</p>{/if}
-            {#if d.references}
-              <details class="d-refs">
-                <summary class="ui-hit"
-                  >{m.credits_data_references({ count: d.references.length })}</summary
-                >
-                <ul>
-                  {#each d.references as r (r.u)}
-                    <li><a href={r.u} target="_blank" rel="noopener noreferrer">{r.l}</a></li>
-                  {/each}
-                </ul>
-              </details>
-            {/if}
-            <p class="d-row">
-              <span class="lbl">{m.credits_license_summary_label()}:</span>
-              <a href={d.license_url} target="_blank" rel="noopener noreferrer"
-                >{licenseLabel(d.license_short)}</a
-              >
-              <span class="sep">·</span>
-              <span class="lbl">{m.credits_used_on()}:</span>
-              {#each d.used_on as route, i (i)}
-                {#if i > 0}<span class="sep">·</span>{/if}
-                <span>{routeLabel(route)}</span>
-              {/each}
-            </p>
-          </li>
-        {/each}
-      </ul>
-      <ShowAll
-        count={dataSources.entries.length}
-        expanded={expanded['data']}
-        onexpand={() => expand('data')}
-        list="data"
       />
     </article>
   {/if}

@@ -1,0 +1,48 @@
+{
+  "name": "Hitomi",
+  "vehicle": "H-IIA (F30)",
+  "payload": "Hitomi (ASTRO-H), 2.7 t: X-ray telescopes feeding a spectrometer cooled to 50 thousandths of a degree above absolute zero, with hard X-ray imagers on a bench that extended in orbit",
+  "delta_v": "~9.5 km/s (low Earth orbit; estimate)",
+  "type": "X-RAY OBSERVATORY · LOST",
+  "first": "In NASA's words, it charted the hot winds of a galaxy cluster, Perseus, for the first time",
+  "description": "Hitomi (ASTRO-H), Japan's X-ray observatory built with NASA and institutions in Canada and Europe, left Tanegashima on an H-IIA on 17 February 2016 at 08:45 UTC and separated about 14 minutes later into a circular orbit about 575 km up, about 96 minutes a lap. Around 22 February its X-ray spectrometer reached 50 thousandths of a degree above absolute zero, and by 29 February it had been tested and the bench carrying the hard X-ray imagers had been extended. In its first weeks it looked at the Perseus galaxy cluster and, in NASA's words, charted the hot winds of a galaxy cluster for the first time: the motion of the gas at its heart. Late on 25 March UTC, after a planned turn toward an active galactic nucleus, its attitude control wrongly judged it to be rotating; the reaction wheels meant to stop the rotation started a real one, and thrusters fired with the wrong control settings spun it faster. At about 01:37 UTC on 26 March it broke apart, both solar arrays most likely torn off at their bases. On 28 April JAXA stopped trying to restore it.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "H-IIA flight 30 from Tanegashima, 17 February 2016, 08:45 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0099,
+      "label": "HITOMI SEPARATES",
+      "note": "About 14 min 15 s after liftoff.",
+      "type": "nominal"
+    },
+    {
+      "met": 5,
+      "label": "SPECTROMETER COLD",
+      "note": "Around 22 February: 50 millikelvin.",
+      "type": "nominal"
+    },
+    {
+      "met": 12,
+      "label": "CRITICAL PHASE COMPLETE",
+      "note": "29 February: cooler on, SXS tested, bench extended.",
+      "type": "nominal"
+    },
+    {
+      "met": 37.434,
+      "label": "ATTITUDE ANOMALY",
+      "note": "About 19:10 UTC on 25 March; it wrongly judged itself to be rotating.",
+      "type": "warning"
+    },
+    {
+      "met": 37.7028,
+      "label": "BREAKUP",
+      "note": "About 01:37 UTC on 26 March; both solar arrays most likely broke off.",
+      "type": "warning"
+    }
+  ],
+  "vehicle_stage": "H-IIA second stage"
+}

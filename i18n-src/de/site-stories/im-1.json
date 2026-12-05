@@ -1,0 +1,46 @@
+{
+  "intro": "IM-1 war die erste Mondmission von Intuitive Machines und die erste amerikanische Mondlandung seit Apollo 17. Ihr Nova-C-Lander Odysseus startete am 15. Februar 2024 und setzte am 22. Februar nahe Malapert A auf, etwa 300 km vom Südpol entfernt. Er kam mit etwa 3 m/s statt der geplanten 1 m/s herunter und bewegte sich dabei etwa 1 m/s seitwärts, brach ein Bein und kippte um, arbeitete aber etwa sieben Tage lang weiter.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Technik",
+      "subtitle": "Nova-C-Lander Odysseus – 4,3 m hoch, sechs Beine",
+      "images": [
+        {
+          "src": "/images/missions/im-1/04.webp",
+          "caption": "Vor dem Flug testete Intuitive Machines die Navigationssensoren von Nova-C, indem es sie unter einem Hubschrauber am Kennedy Space Center fliegen ließ (November 2022)."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/01.webp",
+          "caption": "Lunar Node-1 der NASA, ein kleiner Demonstrator für Navigation und Kommunikation, in Isolierung gehüllt an der Seite von Odysseus. Er war eine von sechs NASA-Nutzlasten an Bord."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Start",
+      "subtitle": "15. Februar 2024 – Falcon 9 vom Kennedy Space Center",
+      "images": [
+        {
+          "src": "/images/missions/im-1/01.webp",
+          "caption": "Eine Falcon 9 hebt mit dem Nova-C-Lander Odysseus für die Commercial Lunar Payload Services der NASA ab."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Oberfläche",
+      "subtitle": "Malapert A – gelandet am 22. Februar 2024",
+      "images": [
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/02.webp",
+          "caption": "Odysseus an seinem Landeplatz, aufgenommen von der Lunar Reconnaissance Orbiter Camera."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/03.webp",
+          "caption": "Vorher und nachher: Auf LRO-Aufnahmen vor und nach der Landung erscheint der neue Lander als kleiner heller Punkt."
+        }
+      ]
+    }
+  ]
+}

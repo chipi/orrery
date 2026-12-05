@@ -172,10 +172,11 @@ describe('Shenzhou 5 coasts from its record', () => {
 });
 
 describe('every launchable Earth mission has a coast descriptor (never the cislunar fall-through)', () => {
-  // Empty: every launchable flown Earth mission with a Fly chip has its coast. Sputnik 1 has no
-  // flight (flightless record: no Fly), so it is not launchable and needs no entry. Add a new Earth
-  // mission's id here only with a reason.
-  const KNOWN_GAPS = new Set<string>();
+  // Sputnik 1 has no flight (flightless record: no Fly), so it is not launchable and needs no entry.
+  // Add a new Earth mission's id here only with a reason:
+  // - ixv: a suborbital lifting body that re-entered and splashed down in the Pacific; no coast type
+  //   draws an arc that ends in a guided entry (2026-12-03).
+  const KNOWN_GAPS = new Set<string>(['ixv']);
   const dir = resolve(ROOT, 'static/data/missions/earth');
   const missions = readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
@@ -224,5 +225,36 @@ describe('coast ↔ descent ↔ capsule join guard', () => {
       expect(minPerOrbit, `${id} min/orbit`).toBeGreaterThan(85);
       expect(minPerOrbit, `${id} min/orbit`).toBeLessThan(115);
     }
+  });
+});
+
+describe('winged coast ↔ winged return join guard (W12)', () => {
+  // Winged coasts whose runway landing is not built yet: the act holds at the end of the coast.
+  // Empty since the X-37B returns (0.9.12): their approach is estimated and marked on the HUD.
+  const WINGED_PENDING = new Set<string>();
+  const dir = resolve(ROOT, 'static/data/missions/earth');
+  const winged = readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => f.slice(0, -'.json'.length))
+    .filter((id) => getEarthOrbitCoast(id)?.winged);
+  const hasProfile = (id: string) =>
+    existsSync(resolve(ROOT, `static/data/winged-profiles/${id}.json`));
+
+  it('every winged coast has a winged-return profile or is listed as pending', () => {
+    expect(winged).toContain('sts-1');
+    expect(winged).toContain('otv-7');
+    expect(winged.filter((id) => !hasProfile(id) && !WINGED_PENDING.has(id))).toEqual([]);
+  });
+
+  it('the pending list shrinks as returns are built', () => {
+    for (const id of WINGED_PENDING) {
+      expect(winged, id).toContain(id);
+      expect(hasProfile(id), id).toBe(false);
+    }
+  });
+
+  it('a winged return is never also a capsule descent', () => {
+    for (const id of winged.filter(hasProfile))
+      expect(existsSync(resolve(ROOT, `static/data/descent-profiles/${id}.json`)), id).toBe(false);
   });
 });

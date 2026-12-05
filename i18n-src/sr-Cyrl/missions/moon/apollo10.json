@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Том Стафорд", "surname": "Стафорд" },
+    { "name": "Џон Јанг", "surname": "Јанг" },
+    { "name": "Јуџин Сернан", "surname": "Сернан" }
+  ],
   "name": "Apollo 10",
   "vehicle": "Saturn V (AS-505)",
   "payload": "Лансирана маса 42775 kg (CSM Charlie Brown (CSM-106) + LM Snoopy (LM-4))",

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "soyuz-t",
+    "builder": "NPO Energia",
+    "builder_country": "USSR",
+    "agency": "Soviet space programme",
+    "launch_vehicle": "Soyuz-U",
+    "launch_date": "1985-09-17",
+    "flight_designation": "Soyuz T-14, on the aft port from 18 September 1985",
+    "mass_kg": 6850,
+    "length_m": 6.98,
+    "status": "RETIRED",
+    "credit": "NASA — Mir Hardware Heritage (RP-1357) references",
+    "links": [
+      {
+        "l": "Wikipedia · Soyuz-T",
+        "u": "https://en.wikipedia.org/wiki/Soyuz-T",
+        "t": "intro"
+      },
+      {
+        "l": "Wikipedia · Soyuz T-14",
+        "u": "https://en.wikipedia.org/wiki/Soyuz_T-14",
+        "t": "core"
+      },
+      {
+        "l": "NASA RP-1357 · Mir Hardware Heritage",
+        "u": "https://ntrs.nasa.gov/citations/19950016829",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "soyuz-u"
+  }
+]

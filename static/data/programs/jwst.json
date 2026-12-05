@@ -48,7 +48,8 @@
       "year": 2022,
       "note": "the first full-colour images stun the world — the deepest infrared view of the universe ever taken, galaxies from the dawn of cosmic time",
       "milestone": true
-    }
+    },
+    { "linked_id": "jwst", "ref": "mission", "year": 2021 }
   ],
   "related_programs": [
     "great-observatories",

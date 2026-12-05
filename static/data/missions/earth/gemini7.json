@@ -12,7 +12,11 @@
   "transit_days": 0,
   "round_trip": true,
   "vehicle": "Titan II GLV (GT-7)",
-  "payload": "Gemini 7; Frank Borman & Jim Lovell",
+  "crew": [
+    { "name": "Frank Borman", "surname": "Borman", "role": "command-pilot" },
+    { "name": "Jim Lovell", "surname": "Lovell", "role": "pilot" }
+  ],
+  "payload": "Gemini 7",
   "delta_v": "~7.8 km/s (LEO)",
   "data_quality": "good",
   "credit": "© NASA — Gemini mission reports. Public domain.",

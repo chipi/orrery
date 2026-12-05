@@ -53,7 +53,10 @@ for (const size of SIZES) {
 
     test('/: footer is visible inside the viewport', async ({ page }) => {
       await page.goto('/', { waitUntil: 'networkidle' });
-      const f = await box(page.locator('.footer-menu'));
+      // The strip ends the home page (in the flow since F2, 2026-11-25): scrolled to, it fits.
+      const menu = page.locator('.footer-menu');
+      await menu.scrollIntoViewIfNeeded();
+      const f = await box(menu);
       expect(f.x).toBeGreaterThanOrEqual(0);
       expect(f.x + f.width).toBeLessThanOrEqual(size.width);
       expect(f.y + f.height).toBeLessThanOrEqual(size.height);
@@ -64,10 +67,13 @@ for (const size of SIZES) {
 test.describe('footer More disclosure — 800x375 non-touch', () => {
   test.use({ viewport: { width: 800, height: 375 }, hasTouch: false, isMobile: false });
 
+  // The More popover is the floating strip's: since F2 (2026-11-25) content pages such as /
+  // end with the full strip in the flow, so the disclosure is checked on a scene route.
   test('More opens every footer link, has a 44 px target, and Escape closes it', async ({
     page,
   }) => {
-    await page.goto('/', { waitUntil: 'networkidle' });
+    test.slow();
+    await page.goto('/explore', { waitUntil: 'networkidle' });
     const more = page.locator('.footer-more-btn');
     await expect(more).toBeVisible();
     await expect(more).toHaveAttribute('aria-expanded', 'false');
@@ -162,8 +168,10 @@ for (const size of HUD_SIZES) {
       for (const [name, sel] of HUD_PARTS) {
         const l = page.locator(sel).first();
         if (!(await l.isVisible())) continue;
-        const b = await l.boundingBox();
-        if (!b) continue; // the welcome hint can fade out between the two calls
+        // The welcome hint can fade out between the two calls. Gone from the DOM, boundingBox()
+        // waits for it until the test times out (docker-e2e 0.9.12, 667x375); null was never seen.
+        const b = await l.boundingBox({ timeout: 2_000 }).catch(() => null);
+        if (!b) continue;
         boxes.push([name, b]);
       }
       expect(boxes.length).toBeGreaterThanOrEqual(6);
@@ -375,3 +383,19 @@ for (const [route, label] of [
     });
   }
 }
+
+// /science and /plan scroll inside their own full-height pane: the window itself must never
+// scroll (an in-flow strip below that pane made a second, 72 px scroll and hid the links below
+// the fold). They keep the floating strip, inside the viewport.
+test.describe('inner-scroll pages keep the floating strip — 1280x720 non-touch', () => {
+  test.use({ viewport: { width: 1280, height: 720 }, hasTouch: false, isMobile: false });
+  for (const path of ['/science', '/science/orbits', '/plan']) {
+    test(`${path}: one scroll, and the strip sits inside the viewport`, async ({ page }) => {
+      await page.goto(path, { waitUntil: 'networkidle' });
+      const doc = await page.evaluate(() => document.documentElement.scrollHeight);
+      expect(doc).toBeLessThanOrEqual(720);
+      const f = await box(page.locator('.footer-menu'));
+      expect(f.y + f.height).toBeLessThanOrEqual(720);
+    });
+  }
+});

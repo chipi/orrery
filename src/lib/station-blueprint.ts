@@ -1,7 +1,7 @@
 /**
  * 2D blueprint projection + drawing for /iss and /tiangong.
  * Renders the same canonical module positions used by the 3D proxy
- * models (iss-proxy-model.ts, tiangong-proxy-model.ts) as a flat
+ * models (three/iss-station.ts, three/tiangong-station.ts, three/mir-station.ts) as a flat
  * blueprint diagram with selectable modules.
  *
  * Two projections per station: 'top' (XZ-plane) and 'side' (XY-plane).

@@ -264,6 +264,18 @@
     "tagline": "First private lunar landing attempt"
   },
   {
+    "id": "blue-ghost",
+    "name": "Blue Ghost",
+    "category": "lander",
+    "agency": "Firefly Aerospace",
+    "country": "USA",
+    "era": "2011-now",
+    "epoch": "lunar-return",
+    "status": "RETIRED",
+    "first_flight": "2025-01-15",
+    "tagline": "Firefly's first Moon landing: upright, and 14 days of surface work"
+  },
+  {
     "id": "blue-moon-mk1",
     "name": "Blue Moon Mk1",
     "category": "lander",
@@ -540,6 +552,18 @@
     "tagline": "First planetary defense impactor (Dimorphos)"
   },
   {
+    "id": "escapade",
+    "name": "ESCAPADE",
+    "category": "orbiter",
+    "agency": "NASA / UC Berkeley SSL",
+    "country": "USA",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2025-11-13",
+    "tagline": "Twin Blue and Gold orbiters bound for Mars to study its magnetosphere from two places at once"
+  },
+  {
     "id": "europa-clipper",
     "name": "Europa Clipper",
     "category": "orbiter",
@@ -552,6 +576,42 @@
     "tagline": "First mission dedicated to characterising Europa's habitability"
   },
   {
+    "id": "hera",
+    "name": "Hera",
+    "category": "orbiter",
+    "agency": "ESA",
+    "country": "Multi (Europe)",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2024-10-07",
+    "tagline": "ESA's first planetary defence mission, surveying Didymos and the crater left by NASA's DART"
+  },
+  {
+    "id": "iceye",
+    "name": "ICEYE",
+    "category": "constellation",
+    "agency": "ICEYE",
+    "country": "Finland",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2018-01-12",
+    "tagline": "Finland's radar satellites: 84 launched since 2018, imaging through cloud and at night"
+  },
+  {
+    "id": "latitude-zephyr",
+    "name": "Latitude Zephyr",
+    "category": "launcher",
+    "agency": "Latitude",
+    "country": "France",
+    "era": "planned",
+    "epoch": "commercial-era",
+    "status": "PLANNED",
+    "first_flight": "planned",
+    "tagline": "A start-up from Reims: engine tests at SaxaVord, first launch now planned for late 2027"
+  },
+  {
     "id": "lucy",
     "name": "Lucy",
     "category": "orbiter",
@@ -562,6 +622,18 @@
     "status": "ACTIVE",
     "first_flight": "2021-10-16",
     "tagline": "First mission to the Jupiter Trojans"
+  },
+  {
+    "id": "mmx",
+    "name": "MMX",
+    "category": "orbiter",
+    "agency": "JAXA",
+    "country": "Japan",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2026-10-19",
+    "tagline": "JAXA's Phobos sample-return spacecraft, carrying the CNES/DLR rover Idefix"
   },
   {
     "id": "dawn",
@@ -948,6 +1020,18 @@
     "tagline": "First U.S. lunar landing since Apollo; sideways"
   },
   {
+    "id": "im-2-athena",
+    "name": "IM-2 Athena",
+    "category": "lander",
+    "agency": "Intuitive Machines",
+    "country": "USA",
+    "era": "2011-now",
+    "epoch": "lunar-return",
+    "status": "RETIRED",
+    "first_flight": "2025-02-27",
+    "tagline": "Landed on its side in a crater near the lunar south pole"
+  },
+  {
     "id": "inmarsat",
     "name": "Inmarsat",
     "category": "constellation",
@@ -1284,6 +1368,18 @@
     "tagline": "Radar-mapped 98% of Venus's surface"
   },
   {
+    "id": "maia",
+    "name": "Maia",
+    "category": "launcher",
+    "agency": "MaiaSpace",
+    "country": "France",
+    "era": "planned",
+    "epoch": "commercial-era",
+    "status": "PLANNED",
+    "first_flight": "planned",
+    "tagline": "A reusable methane rocket for Kourou: first flight now set for the second half of 2027"
+  },
+  {
     "id": "mangalyaan",
     "name": "Mangalyaan (MOM)",
     "category": "orbiter",
@@ -1416,6 +1512,18 @@
     "tagline": "First modular space station; 15-year service"
   },
   {
+    "id": "miura-1",
+    "name": "Miura 1",
+    "category": "launcher",
+    "agency": "PLD Space",
+    "country": "Spain",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "RETIRED",
+    "first_flight": "2023-10-07",
+    "tagline": "PLD Space's suborbital demonstrator: one flight in October 2023, 46 km up"
+  },
+  {
     "id": "molniya",
     "name": "Molniya",
     "category": "constellation",
@@ -1452,6 +1560,18 @@
     "tagline": "Soviet Moon rocket; four launches all failed"
   },
   {
+    "id": "near-shoemaker",
+    "name": "NEAR Shoemaker",
+    "category": "orbiter",
+    "agency": "NASA / Johns Hopkins APL",
+    "country": "USA",
+    "era": "1981-2011",
+    "epoch": "iss-assembly",
+    "status": "RETIRED",
+    "first_flight": "1996-02-17",
+    "tagline": "First spacecraft to orbit an asteroid and the first to land on one, 433 Eros"
+  },
+  {
     "id": "new-glenn",
     "name": "New Glenn",
     "category": "launcher",
@@ -1462,6 +1582,18 @@
     "status": "ACTIVE",
     "first_flight": "2025-01-16",
     "tagline": "Blue Origin's two-stage reusable heavy-lift orbital launcher"
+  },
+  {
+    "id": "new-horizons",
+    "name": "New Horizons",
+    "category": "orbiter",
+    "agency": "NASA / Johns Hopkins APL",
+    "country": "USA",
+    "era": "1981-2011",
+    "epoch": "iss-assembly",
+    "status": "ACTIVE",
+    "first_flight": "2006-01-19",
+    "tagline": "First spacecraft to fly past Pluto, then on to the Kuiper Belt object Arrokoth"
   },
   {
     "id": "new-shepard",
@@ -1572,6 +1704,30 @@
     "tagline": "First mission to a metal-rich M-class asteroid"
   },
   {
+    "id": "rfa-one",
+    "name": "RFA One",
+    "category": "launcher",
+    "agency": "RFA",
+    "country": "Germany",
+    "era": "planned",
+    "epoch": "commercial-era",
+    "status": "PLANNED",
+    "first_flight": "planned",
+    "tagline": "Germany's small launcher: stacked at SaxaVord in 2026, first launch now in 2027"
+  },
+  {
+    "id": "roman",
+    "name": "Nancy Grace Roman Space Telescope",
+    "category": "observatory",
+    "agency": "NASA",
+    "country": "USA",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2026-08-30",
+    "tagline": "Wide-field infrared survey of the dark universe, launched August 2026"
+  },
+  {
     "id": "solar-orbiter",
     "name": "Solar Orbiter",
     "category": "orbiter",
@@ -1582,6 +1738,18 @@
     "status": "ACTIVE",
     "first_flight": "2020-02-10",
     "tagline": "First detailed imaging of the Sun's polar regions"
+  },
+  {
+    "id": "peregrine",
+    "name": "Peregrine",
+    "category": "lander",
+    "agency": "Astrobotic",
+    "country": "USA",
+    "era": "2011-now",
+    "epoch": "lunar-return",
+    "status": "FAILED",
+    "first_flight": "2024-01-08",
+    "tagline": "A propellant leak ended its Moon flight; it re-entered over the Pacific"
   },
   {
     "id": "perseverance",
@@ -2100,6 +2268,18 @@
     "tagline": "Orbiter + ET + SRBs; 135 missions"
   },
   {
+    "id": "spectrum",
+    "name": "Spectrum",
+    "category": "launcher",
+    "agency": "Isar Aerospace",
+    "country": "Germany",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2025-03-30",
+    "tagline": "Isar Aerospace's small launcher: lost on its first flight in March 2025, in orbit on its second in September 2026"
+  },
+  {
     "id": "spektr-rg",
     "name": "Spektr-RG",
     "category": "observatory",
@@ -2110,6 +2290,18 @@
     "status": "ACTIVE",
     "first_flight": "2019-07-13",
     "tagline": "Russian-German X-ray sky-mapping observatory"
+  },
+  {
+    "id": "spherex",
+    "name": "SPHEREx",
+    "category": "observatory",
+    "agency": "NASA / JPL",
+    "country": "USA",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2025-03-12",
+    "tagline": "A map of the whole sky in 102 infrared colours; first map finished December 2025"
   },
   {
     "id": "spirit",
@@ -2134,6 +2326,18 @@
     "status": "RETIRED",
     "first_flight": "2003-08-25",
     "tagline": "Infrared Great Observatory; 16 years of data"
+  },
+  {
+    "id": "sr75",
+    "name": "SR75",
+    "category": "launcher",
+    "agency": "HyImpulse",
+    "country": "Germany",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "FLOWN",
+    "first_flight": "2024-05-03",
+    "tagline": "HyImpulse's hybrid sounding rocket: first flight from South Australia in May 2024, the second due in 2027"
   },
   {
     "id": "sriharikota-slp",
@@ -2364,6 +2568,18 @@
     "tagline": "Polar / sun-synchronous gateway — Falcon 9 to Starlink + national-security + earth-observation"
   },
   {
+    "id": "vega",
+    "name": "Vega",
+    "category": "launcher",
+    "agency": "ESA / Avio",
+    "country": "Italy",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "RETIRED",
+    "first_flight": "2012-02-13",
+    "tagline": "Europe's small launcher: 22 flights from French Guiana, 2012 to 2024"
+  },
+  {
     "id": "vega-1",
     "name": "Vega 1",
     "category": "orbiter",
@@ -2386,6 +2602,18 @@
     "status": "RETIRED",
     "first_flight": "1984-12-21",
     "tagline": "Sibling of Vega 1 — second Soviet Venus + Halley double mission, lander + balloon then Halley flyby"
+  },
+  {
+    "id": "vega-c",
+    "name": "Vega C",
+    "category": "launcher",
+    "agency": "ESA / Avio",
+    "country": "Italy",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2022-07-13",
+    "tagline": "The larger Vega: back in flight since December 2024, sold by Avio since 2025"
   },
   {
     "id": "venera-13",
@@ -3024,6 +3252,18 @@
     "tagline": "Original Apollo CSM design — never flew crewed; killed Apollo 1 crew on the pad 1967-01-27. Redesign produced the Block II flown 1968-1975"
   },
   {
+    "id": "andoya",
+    "name": "Andøya Spaceport",
+    "category": "launch-site",
+    "agency": "Andøya Space",
+    "country": "Norway",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2025-03-30",
+    "tagline": "Isar Aerospace's Spectrum launch site in Norway, on an Arctic range that has fired sounding rockets since 1962"
+  },
+  {
     "id": "cape-canaveral-lc-36b",
     "name": "Cape Canaveral Launch Complex 36B (LC-36B)",
     "category": "launch-site",
@@ -3238,6 +3478,18 @@
     "status": "ACTIVE",
     "first_flight": "1965-07-16",
     "tagline": "Baikonur's Proton complex: Proton 1, Salyut 1, Mir and ISS modules, Mars and Luna probes"
+  },
+  {
+    "id": "baikonur-110",
+    "name": "Baikonur Site 110",
+    "category": "launch-site",
+    "agency": "Roscosmos",
+    "country": "Kazakhstan",
+    "era": "1969-1981",
+    "epoch": "lunar-era",
+    "status": "RETIRED",
+    "first_flight": "1969-02-21",
+    "tagline": "The N1 Moon rocket's pads, rebuilt for Energia: the only flight of Buran, 15 November 1988"
   },
   {
     "id": "ce-20",
@@ -3586,5 +3838,77 @@
     "status": "RETIRED",
     "first_flight": "1962-08-27",
     "tagline": "Venus flyby, December 1962: NASA's first successful planetary science mission"
+  },
+  {
+    "id": "tesla-roadster",
+    "name": "Elon Musk's Tesla Roadster",
+    "category": "orbiter",
+    "agency": "SpaceX",
+    "country": "USA",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "FLOWN",
+    "first_flight": "2018-02-06",
+    "tagline": "A red sports car with a spacesuited mannequin at the wheel, in orbit around the Sun since Falcon Heavy's first flight"
+  },
+  {
+    "id": "lisa-pathfinder",
+    "name": "LISA Pathfinder",
+    "category": "observatory",
+    "agency": "ESA",
+    "country": "Multi (Europe)",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "RETIRED",
+    "first_flight": "2015-12-03",
+    "tagline": "ESA's gravitational-wave technology demonstrator: two test masses in near-perfect free fall at L1, 2016 to 2017"
+  },
+  {
+    "id": "ixv",
+    "name": "IXV",
+    "category": "crewed-spacecraft",
+    "agency": "ESA",
+    "country": "Multi (Europe)",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "RETIRED",
+    "first_flight": "2015-02-11",
+    "tagline": "ESA's uncrewed lifting-body re-entry test: a 100-minute flight from Kourou in February 2015, recovered from the Pacific"
+  },
+  {
+    "id": "aeolus",
+    "name": "Aeolus",
+    "category": "observatory",
+    "agency": "ESA",
+    "country": "Multi (Europe)",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "RETIRED",
+    "first_flight": "2018-08-22",
+    "tagline": "ESA's wind-profiling lidar satellite, 2018 to 2023, ended by a first-of-its-kind assisted reentry"
+  },
+  {
+    "id": "sentinel-1c",
+    "name": "Sentinel-1C",
+    "category": "observatory",
+    "agency": "ESA",
+    "country": "Multi (Europe)",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2024-12-05",
+    "tagline": "Europe's C-band radar satellite for Copernicus, launched on Vega C's return to flight in December 2024"
+  },
+  {
+    "id": "biomass",
+    "name": "Biomass",
+    "category": "observatory",
+    "agency": "ESA",
+    "country": "Multi (Europe)",
+    "era": "2011-now",
+    "epoch": "commercial-era",
+    "status": "ACTIVE",
+    "first_flight": "2025-04-29",
+    "tagline": "ESA's forest-carbon satellite, with the first P-band radar in space and a 12 m reflector, launched April 2025"
   }
 ]

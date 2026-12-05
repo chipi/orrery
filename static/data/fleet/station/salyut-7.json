@@ -26,5 +26,15 @@
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1982-033A",
       "t": "deep"
     }
-  ]
+  ],
+  "explorer_route": "/salyut-7",
+  "linked_missions": [
+    "salyut-7",
+    "soyuz-t-13",
+    "soyuz-t-15"
+  ],
+  "specs": {
+    "length_m": 16,
+    "diameter_m": 4.15
+  }
 }

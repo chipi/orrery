@@ -57,7 +57,10 @@
       "linked_id": "ariane-5",
       "ref": "fleet",
       "role": "launcher"
-    }
+    },
+    { "linked_id": "xmm-newton", "ref": "mission", "year": 1999 },
+    { "linked_id": "gaia", "ref": "mission", "year": 2013 },
+    { "linked_id": "euclid", "ref": "mission", "year": 2023 }
   ],
   "related_programs": [
     "ariane",

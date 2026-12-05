@@ -817,7 +817,68 @@ function buildGemini(): THREE.Group {
     ring.scale.set(1, 1, 0.9);
     w.position.z = 0.012;
   }
-  return finish(g, 5.736);
+  // The docking scene brings the nose's tip into the Agena's cone.
+  const nose = new THREE.Object3D();
+  nose.name = 'docking-port';
+  nose.position.y = 5.736;
+  g.add(nose);
+  const out = finish(g, 5.736);
+  out.userData.dockingPort = nose;
+  return out;
+}
+
+/** The Agena Target Vehicle's length with its docking adapter, and the depth the Gemini's nose
+ *  sat in the adapter's cone when latched (ESTIMATE). */
+export const AGENA_TARGET_LEN_M = 7.92;
+const AGENA_NOSE_IN_M = 0.55;
+
+/**
+ * Gemini 8's docking target, the Agena Target Vehicle, standing with the Target Docking Adapter up
+ * (the Soyuz 19 convention): the 1.52 m Agena D body, dark aft rack and engine, and the adapter's
+ * flared cone on its collar. Proportions from photographs (ESTIMATE). Not in SHOWCASE: no fleet
+ * page of its own. `userData.dockingPort` is where the Gemini's nose tip seats in the cone.
+ */
+export function buildAgenaTarget(): THREE.Group {
+  const white = mat(0xdcdcd6, 0.5, 0.45, true);
+  const dark = mat(0x1e1e21, 0.5, 0.55, true);
+  const silver = mat(0xb8bcc2, 0.55, 0.35);
+  const cone = mat(0xe2e2dc, 0.45, 0.4);
+  cone.side = THREE.DoubleSide;
+  const g = new THREE.Group();
+  const R = 0.76;
+  const L = AGENA_TARGET_LEN_M;
+  lathe(g, dark, [
+    [0.12, 0],
+    [0.42, 0],
+    [0.24, 0.85],
+    [0.1, 0.95],
+  ]);
+  cyl(g, dark, R, R, 0.9, 1.7, 48);
+  cyl(g, white, R, R, 1.7, 6.2, 48);
+  torus(g, dark, R + 0.005, 0.03, 3.4);
+  cyl(g, dark, R, R, 6.2, 6.7, 48);
+  cyl(g, white, R, 0.8, 6.7, 7.1, 48);
+  torus(g, silver, 0.8, 0.03, 7.1);
+  lathe(
+    g,
+    cone,
+    [
+      [0.32, 7.1],
+      [0.36, 7.35],
+      [0.62, L - 0.06],
+      [0.75, L],
+    ],
+    48,
+  );
+  torus(g, silver, 0.75, 0.025, L);
+  box(g, dark, 0.34, 0.24, 0.05, 0, 6.95, 0.8);
+  const port = new THREE.Object3D();
+  port.name = 'docking-port';
+  port.position.y = L - AGENA_NOSE_IN_M;
+  g.add(port);
+  const out = finish(g, L);
+  out.userData.dockingPort = port;
+  return out;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1020,12 +1081,42 @@ function dockingProbe(g: THREE.Object3D, M: Mats, y: number, top: number): void 
   }
 }
 
+/** The androgynous APAS-75 of Apollo–Soyuz on a module's end, base at y: a collar, and a guide ring
+ *  on six struts with three petals leaning out (schematic: the ring's size and the petals' shape
+ *  are ESTIMATES, from photos of the Docking Module and Soyuz 19). Returns the ring face's height. */
+export function apas75(g: THREE.Object3D, M: Record<string, Mat>, y: number): number {
+  cyl(g, M.silver, 0.62, 0.62, y, y + 0.14, 32);
+  cyl(g, M.dark, 0.42, 0.42, y + 0.14, y + 0.15, 28);
+  const face = y + 0.42;
+  torus(g, M.silver, 0.55, 0.035, face, 40);
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * TAU;
+    strut(g, M.silver, pol(0.56, a, y + 0.14), pol(0.55, a, face), 0.016, 5);
+  }
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * TAU + Math.PI / 6;
+    const petal = new THREE.Group();
+    petal.position.copy(pol(0.55, a, face));
+    petal.rotation.y = a + Math.PI / 2;
+    g.add(petal);
+    box(petal, M.silver, 0.36, 0.3, 0.03, 0, 0.13, -0.04);
+    petal.children[0].rotation.x = 0.35;
+  }
+  return face;
+}
+
 /**
  * Soyuz: the spheroid orbital module in grey-green blanket (side hatch, porthole, antennas)
  * with the docking probe on top; the descent module, a bell with the brown ablative heat shield,
  * three viewports and the top hatch ring; the service module with the two wings.
  */
-function buildSoyuz(total: number, wingSpan: number, wingChord: number): THREE.Group {
+function buildSoyuz(
+  total: number,
+  wingSpan: number,
+  wingChord: number,
+  /** Soyuz 19 (7K-TM): APAS-75 in place of the probe, for Apollo–Soyuz. */
+  apas = false,
+): THREE.Group {
   const M = soyuzMats();
   const g = new THREE.Group();
   serviceModule(g, M, { wingSpan, wingChord, sections: 3 });
@@ -1087,7 +1178,17 @@ function buildSoyuz(total: number, wingSpan: number, wingChord: number): THREE.G
   ).map(([r, f]) => [r, 4.5 + f * L] as [number, number]);
   blanket(om, M.mli, omPts, 0.014, 48, 0.2);
   const omR = profileFn(omPts);
-  dockingProbe(om, M, 4.5 + 0.9 * L, total);
+  // The point the docking scene brings to the station's port at contact: the probe's head in the
+  // drogue's socket, the docking frames then SOYUZ_FRAME_GAP_M apart until the probe draws the
+  // craft in (ESTIMATE: the gap); with APAS-75, the guide ring's face.
+  const dockPort = new THREE.Object3D();
+  dockPort.name = 'docking-port';
+  if (apas) dockPort.position.y = apas75(om, M, 4.5 + 0.9 * L);
+  else {
+    dockingProbe(om, M, 4.5 + 0.9 * L, total);
+    dockPort.position.y = 4.5 + 0.9 * L + 0.06 + SOYUZ_FRAME_GAP_M;
+  }
+  om.add(dockPort);
   const hatch = onProfile(om, omR, 4.5 + 0.4 * L, 0.0, 0.02);
   const hr = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.035, 8, 32), M.silver);
   hr.rotation.x = Math.PI / 2;
@@ -1108,8 +1209,13 @@ function buildSoyuz(total: number, wingSpan: number, wingChord: number): THREE.G
     0.014,
     14,
   );
-  return finish(g, total);
+  const out = finish(g, total);
+  out.userData.dockingPort = dockPort;
+  return out;
 }
+
+/** The docking frames' gap at capture, closed as the probe retracts (ESTIMATE). */
+export const SOYUZ_FRAME_GAP_M = 0.3;
 
 /**
  * Progress: the Soyuz service module and wings (none on the 7K-TG, battery-powered), the dark
@@ -1215,6 +1321,11 @@ const soyuz = (total: number, span: number, chord: number): ShowcaseModel => ({
   diameterM: 2.72,
   refs: [REF_SOYUZ],
 });
+/** Soyuz 19 (Apollo–Soyuz): a 7K-TM, its solar wings back and APAS-75 for the probe
+ *  (RussianSpaceWeb, "Soyuz 7K-TM"); drawn on the 7K-OK outline (its own sizes not found). Not a
+ *  showcase entry: the fleet has no 7K-TM. */
+export const buildSoyuz19 = (): THREE.Group => buildSoyuz(7.95, 9.8, 1.8, true);
+
 const progress = (total: number, refuel: number, span: number | null): ShowcaseModel => ({
   build: () => buildProgress(total, refuel, span),
   heightM: total,

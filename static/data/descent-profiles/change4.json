@@ -6,6 +6,7 @@
     "lat": -45.4561,
     "lon": 177.5885
   },
+  "touchdownUtc": "2019-01-03T02:26:00Z",
   "entryState": {
     "altitudeM": 15000,
     "velocityMs": 1692,
@@ -51,6 +52,10 @@
     {
       "l": "Chang'e-4 Mission — CNSA / NSSDC record",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-103A"
+    },
+    {
+      "l": "Touchdown time: The Planetary Society, Chang'e-4 lands on the far side: 10:26 Beijing time = 02:26 UTC",
+      "u": "https://www.planetary.org/articles/change4-success"
     }
   ],
   "beats": [

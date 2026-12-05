@@ -47,6 +47,26 @@ export interface LaunchContext {
   padSpec: PadSpec | null;
 }
 
+/**
+ * Where the ascent is drawn and integrated: the launch profile's site, unless the flight's resolved
+ * pad is elsewhere (more than 0.6 deg away, the launch-ground match radius). A flagship profile
+ * carries its vehicle's usual site (Falcon 9: SLC-40), so DART and SPHEREx, both from Vandenberg
+ * SLC-4E, were drawn at the Cape until 2026-11-28.
+ */
+export function launchSiteForPad<S extends { lat: number; lon: number; name?: string }>(
+  profileSite: S | undefined,
+  pad: LaunchPad | null | undefined,
+): S | { lat: number; lon: number; name?: string } | undefined {
+  if (!pad) return profileSite;
+  if (
+    profileSite &&
+    Math.abs(pad.lat - profileSite.lat) <= 0.6 &&
+    Math.abs(pad.lon - profileSite.lon) <= 0.6
+  )
+    return profileSite;
+  return { lat: pad.lat, lon: pad.lon, ...(pad.name ? { name: pad.name } : {}) };
+}
+
 async function fetchJson<T>(fetchFn: typeof fetch, url: string): Promise<T | null> {
   try {
     const res = await fetchFn(url);

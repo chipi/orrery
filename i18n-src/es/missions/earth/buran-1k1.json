@@ -1,0 +1,41 @@
+{
+  "name": "Buran 1K1",
+  "vehicle": "Energia / Buran",
+  "payload": "Sin tripulación; la carga útil es un bloque de instrumentos adicionales con equipo de telemetría y baterías adicionales",
+  "delta_v": "~9,4 km/s (LEO)",
+  "type": "PRUEBA ORBITAL NO TRIPULADA · REALIZADA",
+  "first": "El único vuelo espacial de un orbitador Buran, lanzado, pilotado y aterrizado sin nadie a bordo",
+  "description": "Buran 1K1 fue el único vuelo espacial del orbitador soviético Buran, realizado sin nadie a bordo. Un cohete Energia lo lanzó desde el sitio 110 de Baikonur el 1988-11-15 a las 06:00 hora de Moscú (03:00 UTC), con una alerta de tormenta por niebla y ráfagas de viento de hasta 20 m/s. Ocho minutos después, Buran se separó de la etapa central agotada a 115 km de altitud y encendió dos veces su propio motor para alcanzar una órbita de unos 250 por 260 km, inclinada 51,6 grados. En su segunda revolución volvió a encenderlo sobre el Pacífico, entró en la atmósfera sobre el Atlántico y regresó a Baikonur guiado por sus propios ordenadores. Eligiendo su propia trayectoria, giró al norte de la pista, volvió al rumbo de aproximación final y aterrizó en Yubileyniy con un fuerte viento cruzado racheado a las 09:24:42 hora de Moscú, unos 205 minutos después del despegue. Se abrieron sus paracaídas de frenado y se detuvo tras un recorrido de unos 1,6 km, a pocos metros de la línea central. No volvió a volar: el programa se canceló en 1993 y este orbitador quedó destruido en 2002 cuando se derrumbó el techo de su hangar.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DESPEGUE",
+      "note": "El Energia despega del sitio 110 de Baikonur el 1988-11-15 a las 06:00 hora de Moscú (03:00 UTC).",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0056,
+      "label": "SEPARACIÓN DEL BURAN",
+      "note": "Ocho minutos después del despegue, a 115 km de altitud, Buran se separa de la etapa central agotada.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0325,
+      "label": "ÓRBITA",
+      "note": "El segundo encendido de su propio motor lo lleva a su órbita de trabajo, de unos 250 por 260 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0973,
+      "label": "ENCENDIDO DE DESORBITACIÓN",
+      "note": "Sobre el Pacífico, 08:20 hora de Moscú: un encendido de 158 s lo frena 162 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.1421,
+      "label": "ATERRIZAJE",
+      "note": "Yubileyniy, Baikonur, 09:24:42 hora de Moscú, tras dos revoluciones.",
+      "type": "nominal"
+    }
+  ]
+}

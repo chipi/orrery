@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 2",
+  "vehicle": "Spectrum (vlucht 2)",
+  "payload": "Vijf CubeSats (CyBEEsat, TriSat-S, Platform 6, FramSat-1, SpaceTeamSat1) en Dcubeds experiment \"Let It Go\", dat op de trap bleef; massa's niet gepubliceerd",
+  "delta_v": "Niet gepubliceerd; overgangsbaan van 180 x 500 km, gecirculariseerd tot een zonsynchrone baan van ongeveer 500 km",
+  "type": "VLUCHT VAN EEN ORBITALE RAKET · CUBESATS UITGEZET",
+  "first": "Isars eerste lancering naar een baan om de aarde; ESA noemt haar de eerste lancering naar een baan om de aarde vanaf het continentale Europa",
+  "description": "De Spectrum van Isar Aerospace, een tweetrapsraket van 28 m hoog met negen Aquila-motoren in de eerste trap en één vacuüm-Aquila in de tweede, vloog zijn tweede missie, \"Onward and Upward\", vanaf Andøya Spaceport in Noorwegen op 5 september 2026 en steeg op om 20:12 UTC (22:12 lokale tijd), de eerste nachtlancering. De raket bracht zijn lading in een overgangsbaan van 180 x 500 km, en de bovenste trap circulariseerde die daarna op ongeveer 500 km, de zonsynchrone doelbaan; de satellieten werden ongeveer twee uur na de lancering uitgezet. Aan boord waren vijf CubeSats, gekozen via de DLR Microlauncher Competition met steun van ESA Boost!: CyBEEsat (TU Berlin, Duitsland), TriSat-S (Universiteit van Maribor, Slovenië), Platform 6 (EnduroSat, Bulgarije), FramSat-1 (NTNU, Noorwegen) en SpaceTeamSat1 (TU Wien Space Team, Oostenrijk), plus Dcubeds experiment \"Let It Go\" (Duitsland), dat zich niet losmaakte en op de trap bleef. ESA noemde het de eerste lancering naar een baan om de aarde vanaf het continentale Europa. Vlucht 1 ging in maart 2025 30 seconden na de lancering verloren; deze lancering werd eerder in 2026 meermaals uitgesteld (een storing in het vloeistofsysteem, een lek, het weer en een boot in de afsluitingszone).",
+  "events": [
+    {
+      "met": 0,
+      "label": "OPSTIJGING",
+      "note": "Spectrum stijgt op vanaf Andøya Spaceport op 5 september 2026 om 20:12 UTC (22:12 lokale tijd), de eerste nachtlancering.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0833,
+      "label": "SATELLIETEN UITGEZET",
+      "note": "Ongeveer twee uur na de lancering worden de vijf CubeSats op ongeveer 500 km uitgezet (Isar, via Space.com); het experiment \"Let It Go\" blijft op de trap.",
+      "type": "nominal"
+    }
+  ]
+}

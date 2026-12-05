@@ -1,0 +1,54 @@
+{
+  "name": "LISA Pathfinder",
+  "vehicle": "Vega (VV06)",
+  "payload": "Dimostratore tecnologico di onde gravitazionali LISA Pathfinder, circa 1910 kg al lancio, con un modulo di propulsione separabile",
+  "delta_v": "Non pubblicato; sei accensioni del modulo di propulsione per alzare l'apogeo, poi circa sei settimane fino a L1",
+  "type": "TEST TECNOLOGICO PER ONDE GRAVITAZIONALI · COMPLETATO",
+  "first": "Il test dell'ESA che due masse di prova libere potevano essere mantenute in caduta libera e misurate, come base di un osservatorio spaziale di onde gravitazionali",
+  "description": "LISA Pathfinder, il test dell'ESA della tecnologia per un osservatorio di onde gravitazionali nello spazio, ha lasciato Kourou su un Vega il 3 dicembre 2015 alle 04:04 UTC e si è separato 1 ora e 45 minuti dopo in un'orbita di 200 km per 1540 km. Il suo modulo di propulsione ha alzato l'apogeo in sei accensioni dal 7 al 12 dicembre, e la sonda ha raggiunto la sua orbita attorno al punto L1 Sole-Terra, a circa 1,5 milioni di km dalla Terra, il 22 gennaio 2016, dove ha sganciato il modulo. Le sue due masse di prova sono state rilasciate il 15 e il 16 febbraio e la scienza è iniziata il 1° marzo, prevista per sei mesi e proseguita per 16. Le masse sono rimaste in caduta libera con una precisione di circa dieci miliardesimi di miliardesimo della gravità terrestre. La missione si è conclusa il 30 giugno 2017.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCIO",
+      "note": "Vega VV06 da Kourou, 3 dicembre 2015, 04:04 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0733,
+      "label": "SEPARAZIONE",
+      "note": "1 h 45 min dopo il decollo, in un'orbita di 200 km per 1540 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 4,
+      "label": "INNALZAMENTO DELL'ORBITA",
+      "note": "Sei accensioni per alzare l'apogeo dal 7 al 12 dicembre 2015.",
+      "type": "nominal"
+    },
+    {
+      "met": 50,
+      "label": "ARRIVO A L1",
+      "note": "22 gennaio 2016, a 1,5 milioni di km dalla Terra; modulo di propulsione sganciato.",
+      "type": "nominal"
+    },
+    {
+      "met": 74,
+      "label": "MASSE DI PROVA LIBERE",
+      "note": "Rilasciate il 15 e il 16 febbraio 2016.",
+      "type": "nominal"
+    },
+    {
+      "met": 89,
+      "label": "INIZIA LA SCIENZA",
+      "note": "1° marzo 2016; sono seguiti 16 mesi di operazioni.",
+      "type": "nominal"
+    },
+    {
+      "met": 575,
+      "label": "MISSIONE CONCLUSA",
+      "note": "30 giugno 2017; ultimo comando il 18 luglio.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "quarto stadio AVUM del Vega"
+}

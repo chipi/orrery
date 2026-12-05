@@ -83,6 +83,9 @@ export interface LaunchStage {
 export interface LaunchBoosters {
   name: string;
   count: number;
+  /** Solid motors (the Shuttle's SRBs, Atlas V's AJ-60As); absent = liquid strap-ons (Soyuz's
+   *  Blok B–D, Energia's Block A, Falcon Heavy's side cores). The HUD calls them SRB or LRB. */
+  solid?: boolean;
   /** Full / empty mass PER booster (kg). */
   wetKg: number;
   dryKg: number;
@@ -111,6 +114,17 @@ export interface LaunchBoosters {
    *  liftoff thrust and its max-Q bucket) and burns out at the last gate. Absent = constant
    *  thrust until the propellant is spent. */
   impulseGates?: ImpulseGate[];
+  /** Propellant PER booster (kg) kept for the flight home (boostback, entry and landing burns):
+   *  the ascent burns only the rest, cuts off with this aboard and jettisons it with the booster
+   *  (Falcon Heavy side boosters that land). Absent = burnt to depletion. */
+  returnReserveKg?: number;
+}
+
+/** The propellant PER booster (kg) burnt on the ascent: all of it less any return reserve. */
+export function boosterAscentPropKg(
+  b: Pick<LaunchBoosters, 'wetKg' | 'dryKg' | 'returnReserveKg'>,
+): number {
+  return Math.max(0, b.wetKg - b.dryKg - (b.returnReserveKg ?? 0));
 }
 
 /** A direct-insertion MECO target (altitudes in m above the surface). */
@@ -149,7 +163,9 @@ export interface ThrottleStep {
  *  `booster` part (the core stage), its side boosters `strapOns`. */
 export interface PartRecovery {
   part: 'booster' | 'strapOns';
-  outcome: 'landed' | 'caught' | 'expended';
+  /** 'lost': a landing tried and missed (Falcon Heavy's first centre core); `touchdownS` is then
+   *  the impact. */
+  outcome: 'landed' | 'caught' | 'expended' | 'lost';
   site?: 'droneship' | 'landing-zone' | 'tower';
   /** The site's own name, as written (LZ-1 and LZ-2 for two side boosters, a drone ship's name). */
   siteNames?: string[];
@@ -159,6 +175,10 @@ export interface PartRecovery {
   entryBurnS?: number;
   /** Entry-burn cutoff, mission seconds; absent = the scene's estimated burn length. */
   entryBurnEndS?: number;
+  /** Boostback burn start and cutoff, mission seconds (Super Heavy: it has no entry burn, so a
+   *  sourced boostback is what dates its return); absent = not known. */
+  boostbackS?: number;
+  boostbackEndS?: number;
   /** Landing-burn start; absent = `LANDING_BURN_DEFAULT_S` before touchdown. */
   landingBurnS?: number;
   /** How the time is known: this flight's timeline, "about N minutes", or a sibling flight's. */
@@ -204,6 +224,13 @@ export interface LaunchProfile {
    * Overrides `payloadSeparationDelayS` for that mission.
    */
   payloadSeparationDelayByMissionS?: Record<string, number>;
+  /**
+   * A direct ascent (`flight.launch.departure: 'direct'`): the upper stage keeps burning past the
+   * integrated SECO, where the model reaches orbit, straight onto the transfer and cuts off at
+   * this mission time (s); separation follows at SECO + the separation delay. Keyed by mission id
+   * (Webb on VA256: cutoff T+24:46, separation T+27:07).
+   */
+  upperStageBurnEndByMissionS?: Record<string, number>;
   /** A suborbital flight: the final stage cuts off when the perigee reaches `perigeeAltM`
    *  (negative = below the surface), short of orbit (0.9.11 F3, Starship Flight 5). */
   suborbitalCutoff?: { perigeeAltM: number };
@@ -211,7 +238,22 @@ export interface LaunchProfile {
    *  the profile (its payload, target, a suborbital cutoff). */
   byMission?: Record<
     string,
-    Partial<Pick<LaunchProfile, 'payloadKg' | 'targetOrbitAltM' | 'suborbitalCutoff'>>
+    Partial<
+      Pick<
+        LaunchProfile,
+        | 'payloadKg'
+        | 'targetOrbitAltM'
+        | 'suborbitalCutoff'
+        | 'fairingJettisonS'
+        | 'launchAzimuthDeg'
+      >
+    > & {
+      /** Booster fields this flight flew differently (a landed side booster's cutoff and
+       *  return reserve), merged over the vehicle's. */
+      boosters?: Partial<LaunchBoosters>;
+      /** Stage fields by stage index (the Falcon Heavy core's throttle), merged over each. */
+      stages?: Partial<LaunchStage>[];
+    }
   >;
   /** How the vehicle's reusable parts come home on its usual flight (0.9.11 F2); a part not
    *  listed is expended. Sources per flight: docs/wip/2026-11-22-booster-recovery-sourced.md. */
@@ -250,6 +292,14 @@ export interface LaunchProfile {
    */
   mecoTarget?: MecoTarget;
   /**
+   * Direct insertion with a flown insertion burn (Buran 1K1): the final stage lights at mission
+   * time `t` (s), wherever it is on the MECO orbit, burns prograde and cuts off once it has
+   * delivered `dvMs`. Buran lit its ODU 205 s after separation, near 115 km, not at the apogee of
+   * the -11 x 154 km orbit (its result, 114 x 256 km, puts the burn near the new perigee). Absent =
+   * the burn centres on the apogee and runs to the circular orbit (the Shuttle's OMS-2).
+   */
+  insertionBurn?: { t: number; dvMs: number };
+  /**
    * An elliptical injection by the final stage (plan item 4, 2026-11-19): it climbs to orbit at
    * `perigeeAltM` as usual, then keeps burning prograde, raising the apogee, and cuts off when the
    * apogee reaches `apogeeAltM` (LVM3 C25 into Chandrayaan-3's 170 x 36,500 km, one continuous
@@ -269,8 +319,13 @@ export interface LaunchProfile {
   refAreaM2?: number;
   /** Drag coefficient (dimensionless). Default 0.3. */
   cd?: number;
-  /** Launch site — informational; not used by the S1 planar integration. */
+  /** Launch site: its latitude sets the Earth-rotation credit; the rest is informational. */
   launchSite?: { lat: number; lon: number; name?: string };
+  /** Launch azimuth (degrees from north). The planar integration keeps only the rotation
+   *  credit's downrange share, 465.1·cos(lat)·sin(az): a Vega flying north into a retrograde
+   *  sun-synchronous orbit (Aeolus, 96.7°: az about 353°) gets about -0.05 km/s, not +0.46.
+   *  Absent = 90, due east. */
+  launchAzimuthDeg?: number;
   /**
    * Launch-profile provenance tier — distinct from the cislunar/mission
    * `tier_*` trajectory taxonomy (see cislunar-geometry.ts); same field name,
@@ -472,7 +527,8 @@ export function combinedBoosterStage(b: LaunchBoosters): LaunchStage {
   return {
     name: b.name,
     wetKg: b.count * b.wetKg,
-    dryKg: b.count * b.dryKg,
+    // A return reserve rides the ascent as dead mass and leaves with the booster.
+    dryKg: b.count * (b.dryKg + (b.returnReserveKg ?? 0)),
     thrustVacKN: b.count * (b.thrustVacKN ?? b.thrustSlKN),
     thrustSlKN: b.count * b.thrustSlKN,
     ispVacS: b.ispVacS ?? b.ispSlS,
@@ -763,6 +819,9 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
   let circulariseAtM: number | null = null;
   // OMS-2 lit: the circularising burn has started (it then runs to the circular orbit).
   let insertionBurnLit = false;
+  // Delta-v delivered by a flown insertion burn (profile.insertionBurn), m/s.
+  let insertionDvMs = 0;
+  const flownBurn = directInsertion ? profile.insertionBurn : undefined;
   const refArea = profile.refAreaM2 ?? 10;
   const cd = profile.cd ?? 0.3;
 
@@ -771,10 +830,12 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
   // BECAUSE of this free velocity, and it's the reason equatorial sites exist
   // (Kourou at 5.2° gets the most). The vehicle starts with it, and the
   // co-rotating atmosphere means drag acts on air-RELATIVE speed, not inertial.
-  // Assumes an eastward (prograde) launch — true for every flagship LEO profile.
+  // The plane is the launch azimuth's: only the downrange share counts, negative for a launch
+  // west of north (a retrograde sun-synchronous orbit). Absent = due east.
   const EARTH_SURFACE_SPEED_EQ_MS = 465.1;
   const siteLatRad = ((profile.launchSite?.lat ?? 28.5) * Math.PI) / 180;
-  const siteSpeed = EARTH_SURFACE_SPEED_EQ_MS * Math.cos(siteLatRad);
+  const azRad = ((profile.launchAzimuthDeg ?? 90) * Math.PI) / 180;
+  const siteSpeed = EARTH_SURFACE_SPEED_EQ_MS * Math.cos(siteLatRad) * Math.sin(azRad);
 
   // Mass bookkeeping: dropped stages are gone; the current stage carries
   // its dry mass + remaining propellant; upper stages ride as full wet.
@@ -822,9 +883,7 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
       ]
     : [];
   for (const g of groups) g.prop = stagePropellant(g.stage);
-  const boosterPropEach = profile.boosters
-    ? Math.max(0, profile.boosters.wetKg - profile.boosters.dryKg)
-    : 0;
+  const boosterPropEach = profile.boosters ? boosterAscentPropKg(profile.boosters) : 0;
   // A lit group's thrust (and mass flow) follows the booster's impulse gates, timed from when
   // the group lit. The gates fix the MASS FLOW of each segment; at altitude the thrust is that
   // flow times the local Isp, so a motor whose sea-level and vacuum flows differ (H-IIA SRB-A,
@@ -1161,10 +1220,13 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
       const rA = R_EARTH_M + circulariseAtM;
       const dvCirc = Math.max(0, Math.sqrt(MU_EARTH_M3_S2 / rA) - (r * vhAbs) / rA);
       const burnS = (dvCirc * m) / coreThrustLit;
-      if (!insertionBurnLit && (timeToApoapsisS(r, velUp, vhAbs) <= burnS / 2 || velUp <= 0)) {
+      const lightNow = flownBurn
+        ? t >= flownBurn.t
+        : timeToApoapsisS(r, velUp, vhAbs) <= burnS / 2 || velUp <= 0;
+      if (!insertionBurnLit && lightNow) {
         insertionBurnLit = true;
         // the apogee it lights at (drag trims it on the coast); an unbound orbit keeps the target
-        if (Number.isFinite(apoapsisAltM)) circulariseAtM = apoapsisAltM;
+        if (!flownBurn && Number.isFinite(apoapsisAltM)) circulariseAtM = apoapsisAltM;
         pushEvent('insertion_burn', profile.stages[stageIndex].name);
       }
       pitch = Math.atan2(velUp, vhAbs);
@@ -1256,6 +1318,7 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
     lastPitch = pitch;
     lastThrust = thrust; // HUD reads the real delivered thrust (0 on coast, B2/S3)
     lastCoreLit = coreThrust > 0;
+    if (insertionBurnLit && coreThrust > 0) insertionDvMs += (coreThrust / m) * dt;
     const thrustDirX = Math.cos(pitch) * horizX + Math.sin(pitch) * upX;
     const thrustDirY = Math.cos(pitch) * horizY + Math.sin(pitch) * upY;
 
@@ -1434,16 +1497,26 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
     }
 
     // Direct insertion: the circularising burn ends once the orbit is circular at the target
-    // (its perigee within 2 km of the apoapsis target), not at the first stable perigee.
+    // (its perigee within 2 km of the apoapsis target), not at the first stable perigee; a flown
+    // burn ends on its delta-v.
     if (
       directInsertion &&
       secoT < 0 &&
       stageIndex === profile.stages.length - 1 &&
-      perigeeAltM >= (circulariseAtM ?? mecoTarget!.apogeeAltM) - 2_000
+      (flownBurn
+        ? insertionDvMs >= flownBurn.dvMs
+        : perigeeAltM >= (circulariseAtM ?? mecoTarget!.apogeeAltM) - 2_000)
     ) {
+      // The flown orbit is the flight's own (Buran's 114 x 256 km, raised 34 min later): an orbit
+      // when its perigee is above the Karman line, below the 140 km of a held parking orbit.
+      if (flownBurn && !orbitSeen && perigeeAltM >= KARMAN_LINE_M) {
+        pushEvent('orbit');
+        orbitSeen = true;
+        reachedOrbit = true;
+      }
       pushEvent(
         'seco',
-        `${profile.stages[stageIndex].name} — circular`,
+        `${profile.stages[stageIndex].name} — ${flownBurn ? 'insertion burn' : 'circular'}`,
         profile.payloadInBay === true,
       );
       stageIndex = -1;
@@ -1670,6 +1743,14 @@ export function payloadSeparationDelayFor(
   );
 }
 
+/** When a direct ascent's upper stage cuts off (mission s), or undefined for every other flight. */
+export function upperStageBurnEndFor(
+  profile: Pick<LaunchProfile, 'upperStageBurnEndByMissionS'>,
+  missionId: string | undefined,
+): number | undefined {
+  return missionId ? profile.upperStageBurnEndByMissionS?.[missionId] : undefined;
+}
+
 /** The profile this mission flies: the vehicle's, with the mission's own launch merged over it
  *  (`byMission`). Same object when the mission has none. */
 export function profileForMission(
@@ -1677,7 +1758,15 @@ export function profileForMission(
   missionId: string | undefined,
 ): LaunchProfile {
   const own = missionId ? profile.byMission?.[missionId] : undefined;
-  return own ? { ...profile, ...own } : profile;
+  if (!own) return profile;
+  const { boosters, stages, ...rest } = own;
+  return {
+    ...profile,
+    ...rest,
+    boosters:
+      profile.boosters && boosters ? { ...profile.boosters, ...boosters } : profile.boosters,
+    stages: stages ? profile.stages.map((s, i) => ({ ...s, ...stages[i] })) : profile.stages,
+  };
 }
 
 /** Seconds of landing burn before touchdown where a flight's start is not published (0.9.11 F2:

@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "Jared Isaacman", "surname": "Isaacman" },
+    { "name": "Sian Proctor", "surname": "Proctor" },
+    { "name": "Hayley Arceneaux", "surname": "Arceneaux" },
+    { "name": "Chris Sembroski", "surname": "Sembroski" }
+  ],
   "name": "Inspiration4",
   "vehicle": "Falcon 9 Block 5 (B1062.3) + Crew Dragon C207 (Resilience)",
-  "payload": "~12000 kg in LEO; 4 membri dell'equipaggio, nessun astronauta professionista",
+  "payload": "~12000 kg in LEO; Crew Dragon Resilience",
   "delta_v": "~9,4 km/s (LEO; orbita circolare a 585 km)",
   "type": "VOLO LIBERO CON EQUIPAGGIO · COMPLETATA",
   "first": "Primo volo spaziale orbitale interamente civile; raccolse 243 M$ per il St. Jude Children's Research Hospital",

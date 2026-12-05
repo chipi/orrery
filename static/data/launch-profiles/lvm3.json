@@ -16,6 +16,7 @@
   "boosters": {
     "name": "S200",
     "count": 2,
+    "solid": true,
     "wetKg": 235500,
     "dryKg": 31000,
     "thrustSlKN": 3900,

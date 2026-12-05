@@ -5,6 +5,7 @@
   nothing styled as a measurement.
 -->
 <script lang="ts">
+  import CasedName from '$lib/components/CasedName.svelte';
   import '$lib/components/entity-page.css';
   import { responsive } from '$lib/responsive-image.svelte';
   import { IMAGE_SIZES } from '$lib/image-sizes';
@@ -60,7 +61,7 @@
 
   <header>
     <p class="meta">{data.kind}</p>
-    <h1 class="page-title">{hole.name}</h1>
+    <h1 class="page-title"><CasedName text={hole.name} /></h1>
     {#if fiction}<p class="badge" data-testid="bh-fiction-badge">{m.bh_fiction_badge()}</p>{/if}
     {#if hole.fact}<p class="lede page-lead">{hole.fact}</p>{/if}
   </header>

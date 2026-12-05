@@ -23,16 +23,16 @@ import * as THREE from 'three';
 
 /** Per-phase trajectory-line colours (parking, TLI coast, lunar orbit, …). */
 export const CISLUNAR_PHASE_COLORS: Record<string, number> = {
-  parking: 0x4b9cd3, // a3-keep: trajectory phase / Earth identity colour, palette review at the end
-  tli_coast: 0xffd166,
-  lunar_orbit: 0xc77dff,
-  lunar_flyby: 0xff9933,
-  descent: 0xef476f,
-  ascent: 0xef476f,
-  tei_coast: 0x06d6a0, // a3-keep: trajectory phase / Earth identity colour, palette review at the end
-  reentry: 0xef476f,
-  spiral_earth: 0x4b9cd3, // a3-keep: trajectory phase / Earth identity colour, palette review at the end
-  spiral_lunar: 0xc77dff,
+  parking: 0xa9c8e6,
+  tli_coast: 0xe9dcb8,
+  lunar_orbit: 0xd2c6ee,
+  lunar_flyby: 0xf0cfae,
+  descent: 0xefb8c2,
+  ascent: 0xefb8c2,
+  tei_coast: 0xb9d8e8,
+  reentry: 0xefb8c2,
+  spiral_earth: 0xa9c8e6,
+  spiral_lunar: 0xd2c6ee,
 };
 
 /** Phase types whose points are stored Moon-relative and ride the moon-frame
@@ -75,6 +75,18 @@ export function buildCislunarStarField(): THREE.Points {
   );
 }
 
+/** The cislunar trajectory's half-width on screen (CSS px): about the old tube's in the wide view. */
+export const CISLUNAR_LINE_RADIUS_PX = 0.8;
+
+const _viewSize = new THREE.Vector2();
+/** Keeps a cislunar trajectory mesh's pixel width right for the renderer it is drawn by. */
+export function fitCislunarLine(mesh: THREE.Mesh): void {
+  mesh.onBeforeRender = (renderer) => {
+    const mat = mesh.material as THREE.ShaderMaterial;
+    mat.uniforms.uViewH.value = Math.max(1, renderer.getSize(_viewSize).y);
+  };
+}
+
 /**
  * v0.6.3 #228b: cislunar trajectory lines get the same shader-gradient treatment
  * as the helio tubes — per-vertex `aT`, `uProgress` driven per-frame from met_days,
@@ -85,17 +97,30 @@ export function buildCislunarStarField(): THREE.Points {
 export function buildCislunarLineMaterial(colorHex: number): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     uniforms: {
+      // The tube is drawn CISLUNAR_LINE_RADIUS_PX wide at any distance (a world-size tube, 1,600
+      // km across, filled the frame as a slab beside the craft); uViewH is the view's height in
+      // CSS pixels, set by the mesh before each render (`fitCislunarLine`).
+      uRadiusPx: { value: CISLUNAR_LINE_RADIUS_PX },
+      uViewH: { value: 800 },
       uProgress: { value: 0 },
       uColor: { value: new THREE.Color(colorHex) },
-      uBrightOpacity: { value: 0.95 },
-      uDimOpacity: { value: 0.22 },
+      uBrightOpacity: { value: 0.75 },
+      uDimOpacity: { value: 0.16 },
     },
     vertexShader: `
           attribute float aT;
+          attribute vec3 aCentre;
+          uniform float uRadiusPx;
+          uniform float uViewH;
           varying float vT;
           void main() {
             vT = aT;
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            vec4 c = modelViewMatrix * vec4(aCentre, 1.0);
+            vec3 out3 = (modelViewMatrix * vec4(position, 1.0)).xyz - c.xyz;
+            float len = length(out3);
+            vec3 dir = len > 0.0 ? out3 / len : vec3(0.0);
+            float perPx = 2.0 * max(-c.z, 0.0) / (projectionMatrix[1][1] * uViewH);
+            gl_Position = projectionMatrix * vec4(c.xyz + dir * uRadiusPx * perPx, 1.0);
           }
         `,
     fragmentShader: `
@@ -105,19 +130,19 @@ export function buildCislunarLineMaterial(colorHex: number): THREE.ShaderMateria
           uniform float uDimOpacity;
           varying float vT;
           void main() {
-            // Past-vs-future split — see helio buildTubeMaterial for
-            // the rationale. Past at full uColor, future at 30%-mixed
-            // dim. Same alpha-discard gate keeps depth-test correct.
-            bool past = vT < uProgress;
-            vec3 dimColor = uColor * 0.28;
-            vec3 finalColor = past ? uColor : dimColor;
-            float a = past ? uBrightOpacity : uDimOpacity;
-            if (a < 0.05) discard;
-            gl_FragColor = vec4(finalColor, 1.0);
+            // A wake, not a highlighter: the flown path is brightest at the craft and fades out
+            // a fifth of the phase behind it to a faint trace; the path ahead is fainter still.
+            // Additive, so it reads as light over the Moon and the stars, never a painted band.
+            float behind = uProgress - vT;
+            float a = behind >= 0.0
+              ? mix(uDimOpacity, uBrightOpacity, 1.0 - smoothstep(0.0, 0.2, behind))
+              : uDimOpacity * 0.6;
+            gl_FragColor = vec4(uColor * a, 1.0);
           }
         `,
-    transparent: false,
-    depthWrite: true,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
   });
 }
 

@@ -1,0 +1,46 @@
+{
+  "intro": "IM-1是Intuitive Machines的首次月球任务，也是自Apollo 17以来美国的首次月球着陆。其Nova-C着陆器Odysseus于2024年2月15日发射，2月22日在距南极约300 km的Malapert A附近着陆。它以约3 m/s而不是计划的1 m/s的速度下降，并带有约1 m/s的侧向运动，一条着陆腿折断后倾倒，但仍继续工作了约七天。",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "硬件",
+      "subtitle": "Nova-C着陆器Odysseus——高4.3 m，六条着陆腿",
+      "images": [
+        {
+          "src": "/images/missions/im-1/04.webp",
+          "caption": "飞行前，Intuitive Machines在肯尼迪航天中心把Nova-C的导航传感器悬在直升机下方飞行，对其进行了测试（2022年11月）。"
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/01.webp",
+          "caption": "NASA的Lunar Node-1是一台小型导航与通信演示装置，裹着隔热层，位于Odysseus一侧。它是机上六项NASA有效载荷之一。"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "发射",
+      "subtitle": "2024年2月15日——Falcon 9自肯尼迪航天中心发射",
+      "images": [
+        {
+          "src": "/images/missions/im-1/01.webp",
+          "caption": "一枚Falcon 9载着Nova-C着陆器Odysseus升空，执行NASA的Commercial Lunar Payload Services任务。"
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "月面",
+      "subtitle": "Malapert A——2024年2月22日着陆",
+      "images": [
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/02.webp",
+          "caption": "Lunar Reconnaissance Orbiter Camera拍摄的着陆点处的Odysseus。"
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/03.webp",
+          "caption": "前后对比：在着陆前后拍摄的LRO图像中，新出现的着陆器呈现为一个明亮的小点。"
+        }
+      ]
+    }
+  ]
+}

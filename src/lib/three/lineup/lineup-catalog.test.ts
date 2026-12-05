@@ -90,9 +90,12 @@ describe('capsule and spacecraft line-up catalog', () => {
 });
 
 describe('showcase models', () => {
-  const mods = import.meta.glob<{ SHOWCASE?: Record<string, ShowcaseModel> }>('../showcase/*.ts', {
-    eager: true,
-  });
+  const mods = import.meta.glob<{ SHOWCASE?: Record<string, ShowcaseModel> }>(
+    ['../showcase/*.ts', '!../showcase/*.test.ts'],
+    {
+      eager: true,
+    },
+  );
   const all = Object.assign({}, ...Object.values(mods).map((m) => m.SHOWCASE ?? {})) as Record<
     string,
     ShowcaseModel

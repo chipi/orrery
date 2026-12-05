@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "वॉली शिरा", "surname": "शिरा" },
+    { "name": "डॉन आइज़ली", "surname": "आइज़ली" },
+    { "name": "वॉल्टर कनिंघम", "surname": "कनिंघम" }
+  ],
   "name": "Apollo 7",
   "vehicle": "Saturn IB (AS-205)",
   "payload": "14781 kg प्रक्षेपित (Apollo 7 CSM (CSM-101), LM नहीं)",

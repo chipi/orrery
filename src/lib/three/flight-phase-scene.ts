@@ -37,4 +37,7 @@ export interface FlightPhaseScene<TState = unknown> {
   reset(): void;
   /** Tear down GPU resources (call from onDestroy). */
   dispose(): void;
+  /** The diagonal angle (deg) of a fisheye lens the current shot is filmed through, or null for
+   *  the camera's own rectilinear frame (fisheye-pass.ts). */
+  fisheyeDeg?(): number | null;
 }

@@ -1,0 +1,31 @@
+{
+  "id": "iceye",
+  "name": "ICEYE",
+  "category": "constellation",
+  "agency": "ICEYE",
+  "country": "Finland",
+  "manufacturer": "ICEYE",
+  "first_flight": "2018-01-12",
+  "status": "ACTIVE",
+  "era": "2011-now",
+  "epoch": "commercial-era",
+  "best_known_for": "Finland's radar satellites: the first SAR satellite under 100 kg in 2018, 84 launched by October 2026",
+  "credit": "Sources: ICEYE company history and Bandwagon-5 press release (84 SAR satellites launched as of 2026-10-20, the last four on SpaceX's Bandwagon-5 from Cape Canaveral), eoPortal ICEYE-X1 (2018-01-12 on PSLV-C40 from Sriharikota, about 70 kg, sun-synchronous orbit near 505 km, 10 m resolution, operations ended June 2018), ICEYE satellite design page (\"down to 25 cm\", not tied to a generation; its \"up to 16 cm\" is the Gen5 design, announced 2026-11-16 and not yet launched, which Satnews gives as 16 cm in a commercial mode and 11 cm in a government one), Wikipedia (founded 2014 in Espoo as an Aalto University spin-off; launch vehicles PSLV, Falcon 9 rideshares, Soyuz-2, Electron). Not found: how many are in orbit and working (a tracker shows 48, unverified), the mass of the newest satellites, any launch after 2026-10-20. Gallery: renderings by Defensie Nederland (CC BY-SA 4.0), shown under the operator's waiver of 2026-11-27, as no free photograph of a flown ICEYE satellite was found. Checked 2026-11-25.",
+  "links": [
+    {
+      "l": "ICEYE — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/ICEYE",
+      "t": "intro"
+    },
+    {
+      "l": "Company history — ICEYE",
+      "u": "https://www.iceye.com/company/history",
+      "t": "core"
+    },
+    {
+      "l": "ICEYE-X1 — eoPortal",
+      "u": "https://eoportal.org/satellite-missions/iceye-x1",
+      "t": "deep"
+    }
+  ]
+}

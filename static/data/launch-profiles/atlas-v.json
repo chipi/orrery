@@ -44,6 +44,7 @@
   "boosters": {
     "name": "AJ-60A",
     "count": 4,
+    "solid": true,
     "wetKg": 46697,
     "dryKg": 5800,
     "thrustSlKN": 1045,

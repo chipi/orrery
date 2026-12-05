@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "吉姆·洛弗尔", "surname": "洛弗尔" },
+    { "name": "杰克·斯威格特", "surname": "斯威格特" },
+    { "name": "弗莱德·海斯", "surname": "海斯" }
+  ],
   "name": "Apollo 13",
   "vehicle": "Saturn V (AS-508)",
   "payload": "发射质量 44069 kg（CSM Odyssey + LM Aquarius）",

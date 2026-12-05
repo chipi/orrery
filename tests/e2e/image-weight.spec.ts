@@ -53,7 +53,9 @@ const BUDGET_MB: Record<string, Record<Device, number>> = {
   // 2026-11-16 (0.9.9): 13 more missions (139 cards) and the era strip's nine photos; tablet
   // re-measured on the production build at 16.2 MB (phone 7.4, desktop 3.4, tv 7.4), oversize 0.
   // Tablet only, 1.15x rounded up.
-  '/missions': { phone: 16, tablet: 19, desktop: 4, tv: 8 },
+  // 2026-12-04 (operator go): 22 more missions (153 → 175); tablet 19.9 MB and tv 8.8 MB on the
+  // e2e preview build (phone 8.8, desktop 3.9), oversize 0. Tablet and tv, 1.15x rounded up.
+  '/missions': { phone: 16, tablet: 23, desktop: 4, tv: 11 },
   // 2026-11-14 (F1, UXD-038): every list shows 10 rows until "Show all". The same page with every
   // chip opened (the old rendering) was 40.8 MB on a phone; capped it is 3.6 to 3.7 MB on all four
   // devices, oversize 0 (measured on the dev server, which serves the same image files; not a

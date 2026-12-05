@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Алан Шепард", "surname": "Шепард" },
+    { "name": "Стюарт Руса", "surname": "Руса" },
+    { "name": "Эдгар Митчелл", "surname": "Митчелл" }
+  ],
   "name": "Apollo 14",
   "vehicle": "Saturn V (AS-509)",
   "payload": "Стартовая масса 46305 кг (CSM Kitty Hawk (CSM-110) + LM Antares (LM-8))",

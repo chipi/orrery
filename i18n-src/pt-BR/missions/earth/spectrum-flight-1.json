@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 1",
+  "vehicle": "Spectrum (voo 1)",
+  "payload": "Nenhuma; um voo de teste para coletar dados sobre o veículo",
+  "delta_v": "Não divulgado; órbita não alcançada, o voo terminou cerca de 30 s após a decolagem",
+  "type": "VOO DE TESTE DE FOGUETE ORBITAL · PERDIDO NA SUBIDA",
+  "first": "A primeira tentativa de lançamento orbital a partir da Europa Ocidental continental; voou por 30 segundos antes de ser encerrada",
+  "description": "O Spectrum da Isar Aerospace, um foguete de dois estágios com 28 m de altura e dez motores, voou pela primeira vez do Andøya Spaceport, na Noruega, em 30 de março de 2025, decolando por volta das 10:30 UTC sem carga útil de cliente. O veículo livrou a plataforma, perdeu o controle de atitude e girou descontrolado; com cerca de 30 segundos, o sistema de término de voo desligou os motores, e o foguete caiu no mar perto da plataforma. A investigação posterior da Isar concluiu que uma válvula de alívio se abriu inesperadamente, e que o foguete perdeu o controle de atitude no início da manobra de rolagem. A empresa chamou o voo de sucesso pelos dados obtidos e pelo teste do sistema de término de voo; o veículo não chegou perto da órbita. Os primeiros relatos situavam a perda de controle em cerca de 18 segundos; o relatório da Isar não dá o momento de nenhum dos dois eventos.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DECOLAGEM",
+      "note": "O Spectrum decola do Andøya Spaceport, 30 de março de 2025, por volta das 10:30 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.000347,
+      "label": "VOO ENCERRADO",
+      "note": "Cerca de 30 s após a decolagem, depois de perder o controle de atitude, o voo é encerrado; o foguete cai no mar perto da plataforma.",
+      "type": "warning"
+    }
+  ]
+}

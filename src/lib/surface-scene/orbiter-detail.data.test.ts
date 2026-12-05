@@ -26,12 +26,12 @@ describe('Moon and Mars orbiter sites', () => {
     }
   });
 
-  it('shows the drawing of every orbiter that has one, and none for Kaguya, TGO and Tianwen-1', () => {
+  it('shows the drawing of every orbiter that has one, and none for TGO and Tianwen-1', () => {
     const without = orbiters
       .filter((s) => siteAnatomy(s).length === 0)
       .map((s) => s.id)
       .sort();
-    expect(without).toEqual(['kaguya', 'tgo', 'tianwen1-orbiter']);
+    expect(without).toEqual(['tgo', 'tianwen1-orbiter']);
     for (const s of orbiters) {
       const own = spacecraftDiagramPath(s.id);
       const refd = (s.fleet_refs ?? []).some((r) => spacecraftDiagramPath(r.id));

@@ -120,6 +120,9 @@ const NON_PLANET_LABEL_PATTERNS = [
   // simDay) which is the correct cinematic composition for these
   // missions — Parker at perihelion 8 is near Mercury's orbit.
   /perihelion|corona entry|high-latitude polar imaging/i,
+  // An L2 orbit insertion (Roman, W14): the flight ends in its own Earth-centred transfer view,
+  // never the planet-composed cruise camera.
+  /\bL2\b/,
 ];
 
 describe('mission flyby-label corpus', () => {

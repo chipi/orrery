@@ -1,0 +1,144 @@
+{
+  "id": "vega",
+  "name": "Vega",
+  "source_tier": "flagship",
+  "payloadKg": 1436,
+  "fairingKg": 400,
+  "fairingJettisonS": 236,
+  "refAreaM2": 7.1,
+  "cd": 0.3,
+  "launchSite": {
+    "lat": 5.2364,
+    "lon": -52.775,
+    "name": "ZLV · Kourou"
+  },
+  "launchAzimuthDeg": 353.3,
+  "loftBoost": true,
+  "pitchTableStages": 3,
+  "pitchProgram": [
+    [
+      0,
+      90
+    ],
+    [
+      8,
+      87
+    ],
+    [
+      30,
+      70
+    ],
+    [
+      70,
+      42
+    ],
+    [
+      112,
+      20
+    ],
+    [
+      160,
+      8
+    ],
+    [
+      217,
+      2
+    ],
+    [
+      300,
+      8
+    ],
+    [
+      390,
+      6
+    ]
+  ],
+  "stages": [
+    {
+      "name": "P80",
+      "wetKg": 95062,
+      "dryKg": 7330,
+      "thrustVacKN": 2200,
+      "ispVacS": 280,
+      "engines": 1,
+      "chamberTempK": 3300,
+      "separationDelayS": 2
+    },
+    {
+      "name": "Zefiro 23",
+      "wetKg": 26300,
+      "dryKg": 2486,
+      "thrustVacKN": 871,
+      "ispVacS": 287.5,
+      "engines": 1,
+      "chamberTempK": 3300,
+      "separationDelayS": 27
+    },
+    {
+      "name": "Zefiro 9",
+      "wetKg": 11882,
+      "dryKg": 1315,
+      "thrustVacKN": 256,
+      "ispVacS": 295.9,
+      "engines": 1,
+      "chamberTempK": 3300,
+      "ignitionS": 230,
+      "separationDelayS": 41
+    },
+    {
+      "name": "AVUM",
+      "wetKg": 1150,
+      "dryKg": 600,
+      "thrustVacKN": 2.45,
+      "ispVacS": 314.6,
+      "engines": 1,
+      "chamberTempK": 3000,
+      "ignitionS": 480
+    }
+  ],
+  "byMission": {
+    "ixv": {
+      "payloadKg": 1932,
+      "launchAzimuthDeg": 90,
+      "fairingJettisonS": 242,
+      "suborbitalCutoff": {
+        "perigeeAltM": -1160000
+      }
+    },
+    "lisa-pathfinder": {
+      "payloadKg": 1910,
+      "launchAzimuthDeg": 86.2,
+      "fairingJettisonS": 243
+    }
+  },
+  "provenance": [
+    {
+      "l": "Arianespace VV12 (Aeolus) launch kit: P80 separation +1:54, Zefiro 23 separation +3:37, Zefiro 9 ignition +3:51, fairing +3:56, Zefiro 9 separation +6:30, AVUM ignition +8:03 and first cutoff +16:37; Aeolus 1,357 kg plus a 77 kg adapter (1,436 kg, the vehicle payload); sun-synchronous orbit at 96.7 degrees. The vehicle default is this flight",
+      "u": "https://sky-brokers.com/wp-content/uploads/2025/07/Arianespace-Launchkit-VV12-ESA-Aeolus.pdf"
+    },
+    {
+      "l": "Arianespace VV04 (IXV) launch kit: stage propellant loads (P80 87,732 kg, Zefiro 23 23,820 kg, Zefiro 9 10,570 kg, AVUM about 577 kg), P80 3,015 kN maximum, burn times 110 / 77 / 119 s, fairing 2.6 m by 7.9 m; IXV 1,845 kg, 1,932 kg with its adapter; fairing +4:02, AVUM first cutoff +13:49, IXV released at +17:59 at 340 km",
+      "u": "https://sky-brokers.com/wp-content/uploads/2025/07/Arianespace-Launchkit-VV04-ESA-IXV.pdf"
+    },
+    {
+      "l": "Spaceflight Now, Vega / LISA Pathfinder (VV06) launch timeline: fairing +4:03, AVUM first cutoff +16:23; Spaceflight101 (secondary, read through search-result text) gives P80 separation at 49 km and 1.77 km/s, Zefiro 23 separation at 118 km and 3.85 km/s, Zefiro 9 separation at 193 km and 7.14 km/s",
+      "u": "https://spaceflightnow.com/2015/12/02/vegalisa-pathfinder-launch-timeline/"
+    },
+    {
+      "l": "P80 and Zefiro (rocket stage) Wikipedia articles: P80 7,330 kg dry, Isp 280 s, about 2,200 kN average; Zefiro 23 26,300 kg, 23,814 kg propellant, Isp 287.5 s, 77.1 s; Zefiro 9 1,315 kg dry, 10,567 kg propellant, Isp 295.9 s, 119.6 s. The solid thrusts are burn averages that burn the propellant in the published times. P80 wet mass: 7,330 kg dry plus the VV04 kit's 87,732 kg of propellant (95,062 kg); Wikipedia's 95,021 kg gross and 88,365 kg propellant do not add up with its own dry mass. Zefiro 9 dry: 1,315 kg on the Zefiro page, 929 kg empty on the Vega C page; 1,315 kg is used",
+      "u": "https://en.wikipedia.org/wiki/Zefiro_(rocket_stage)"
+    },
+    {
+      "l": "Vega (rocket), Wikipedia: AVUM 147 kg dry, 697 kg gross, Isp 314.6 s, 2.45 kN (RD-843); fairing about 400 kg (another source gives 470 kg). ESA Vega page: AVUM is a propulsion module and an avionics module, 550 kg propellant; Zefiro 9 propellant 10.1 t against the VV04 kit 10,570 kg (the kit is used)",
+      "u": "https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Vega_launcher"
+    },
+    {
+      "l": "Fitted, not published: the AVUM dry mass of 600 kg (the 147 kg figure appears to cover the propulsion module only; Vega C AVUM+ is 695 kg empty), fitted so the first AVUM cutoff lands at VV12 +16:37 and VV06 +16:23; the pitch table, fitted to the VV06 staging altitudes; the coasts between the solid stages (burnout to separation) from the published burn and separation times. The model still reaches Zefiro 9 separation about 0.4 km/s faster than the VV06 figure",
+      "u": "https://en.wikipedia.org/wiki/Vega_(rocket)"
+    },
+    {
+      "l": "Derived: the launch azimuths from the orbit inclinations (Aeolus 96.7 degrees: 353.3; LISA Pathfinder about 6.5 degrees, ESA Science & Technology: 86.2) at Kourou, 5.24 N; IXV flew east. IXV's suborbital cutoff, a perigee of -1,160 km, from ESA's 412 km apogee and 7.5 km/s at 120 km",
+      "u": "https://www.esa.int/Enabling_Support/Space_Transportation/IXV/IXV_mission_recap"
+    }
+  ]
+}

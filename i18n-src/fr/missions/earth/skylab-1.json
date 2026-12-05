@@ -1,0 +1,48 @@
+{
+  "name": "Skylab 1",
+  "vehicle": "Saturn V (SA-513, deux étages)",
+  "payload": "Atelier orbital Skylab avec sas, adaptateur d'amarrage et Apollo Telescope Mount (NSSDCA : 90607 kg)",
+  "delta_v": "~9,4 km/s (LEO)",
+  "type": "LANCEMENT DE STATION SPATIALE · RÉALISÉ",
+  "first": "La première station spatiale américaine, portée par la dernière Saturn V à avoir volé",
+  "dispatch": "Skylab 1 raconte comment la première station spatiale américaine est née, et comment elle a failli mourir en route. La dernière Saturn V à avoir volé l'a élevée depuis le pas de tir 39A sans troisième étage ni équipage : l'atelier lui-même, construit à partir d'un S-IVB, occupait la place du troisième étage. Environ une minute après le décollage, le bouclier censé le protéger des micrométéoroïdes et du Soleil s'est arraché, emportant un panneau solaire et coinçant l'autre. La station a atteint l'orbite en surchauffe et à court d'énergie, et le vol du premier équipage a été retardé de dix jours pendant que la NASA cherchait comment la sauver. L'équipage de Skylab 2 est alors monté réparer la station dans laquelle il devait simplement vivre.",
+  "description": "Lancé le 1973-05-14 à 17:30 GMT depuis LC-39A sur la Saturn V SA-513 : les seuls étages S-IC et S-II, avec l'atelier orbital (un étage S-IVB transformé), son unité d'instruments et, sous une coiffe de charge utile de 6,6 m, le sas, l'adaptateur d'amarrage multiple et l'Apollo Telescope Mount. À environ 63 secondes, le bouclier anti-micrométéoroïdes qui entourait l'atelier s'est disloqué sous des charges aérodynamiques pour lesquelles il n'avait pas été conçu (commission d'enquête de la NASA) ; sa perte a arraché l'un des deux panneaux solaires de l'atelier et laissé l'autre coincé, à peine entrouvert. Le S-II s'est séparé à 591 s et la station a atteint son orbite de 435 km à 599 s ; la coiffe de charge utile a été larguée à 920 s et le télescope s'est déployé. Sans le bouclier, l'atelier a surchauffé et, avec un panneau perdu et l'autre coincé, il manquait d'énergie : le lancement du premier équipage, Skylab 2, a été retardé de dix jours, le temps de construire un pare-soleil et d'orienter la station pour la garder plus fraîche. Trois équipages ont vécu à bord entre mai 1973 et février 1974. La station est rentrée dans l'atmosphère le 1979-07-11.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCEMENT",
+      "note": "La Saturn V SA-513, à deux étages, décolle de LC-39A le 1973-05-14 à 17:30:00 GMT.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00073,
+      "label": "BOUCLIER PERDU",
+      "note": "À environ 63 s, le bouclier anti-micrométéoroïdes se disloque et s'arrache, endommageant les deux panneaux solaires.",
+      "type": "warning"
+    },
+    {
+      "met": 0.00693,
+      "label": "MISE SUR ORBITE",
+      "note": "Séparation du S-II à 591 s ; mise en orbite à 599 s, 435 km, inclinaison de 50°.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01065,
+      "label": "LARGAGE DE LA COIFFE",
+      "note": "La coiffe de charge utile est larguée à 920 s ; le télescope se déploie.",
+      "type": "nominal"
+    },
+    {
+      "met": 11,
+      "label": "ARRIVÉE DU PREMIER ÉQUIPAGE",
+      "note": "Skylab 2, lancé avec dix jours de retard, rejoint la station endommagée le 25 mai 1973.",
+      "type": "nominal"
+    },
+    {
+      "met": 2249,
+      "label": "RENTRÉE",
+      "note": "Skylab rentre dans l'atmosphère le 1979-07-11.",
+      "type": "info"
+    }
+  ]
+}

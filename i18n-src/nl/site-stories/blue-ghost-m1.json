@@ -1,0 +1,50 @@
+{
+  "intro": "Blue Ghost Mission 1 was de eerste Maanlanding van Firefly Aerospace, uitgevoerd voor NASA met tien instrumenten. Na een afremmende ontsteking van negen minuten en een langzame laatste afdaling op zijn stuwraketten landde hij op 2 maart 2025 rechtop in Mare Crisium, nabij Mons Latreille, binnen zijn doel van 100 m. Hij werkte meer dan 14 dagen, een volledige maandag lang, en stuurde meer dan 119 GB aan data terug.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Hardware",
+      "subtitle": "Blue Ghost-lander van Firefly — tien NASA-instrumenten",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/02.webp",
+          "caption": "Blue Ghost in de neuskegel van de Falcon 9 vóór de lancering. De lander deelde de raket met de RESILIENCE-lander van ispace."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/04.webp",
+          "caption": "SCALPSS 1.1, een van de NASA-instrumenten aan boord: stereocamera's die vastlegden hoe de uitlaatstraal van de motor de maanbodem verstoorde vóór, tijdens en na de landing."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Lancering",
+      "subtitle": "15 januari 2025 — Falcon 9 vanaf het Kennedy Space Center",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/03.webp",
+          "caption": "De Falcon 9 stijgt op van Launch Complex 39A. Blue Ghost bracht weken door in een baan om de Aarde en daarna in een maanbaan, en landde 46 dagen na de lancering."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Oppervlak",
+      "subtitle": "Mare Crisium — geland op 2 maart 2025",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/01.webp",
+          "caption": "Blue Ghost (omkaderd) op de mare-vlakte, schuin gezien door de Lunar Reconnaissance Orbiter."
+        },
+        {
+          "src": "/images/fleet-galleries/blue-ghost/01.webp",
+          "caption": "De lander van recht boven gezien door de Lunar Reconnaissance Orbiter, op 18.5623 N, 61.8103 E."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/05.webp",
+          "caption": "Zonsondergang bij de landingsplaats, gezien door een van de SCALPSS-camera's, die elke 10 minuten een beeld maakte terwijl de Zon onderging. De lander stopte, zoals gepland, enkele uren na het begin van de maannacht."
+        }
+      ]
+    }
+  ]
+}

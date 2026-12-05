@@ -7,6 +7,12 @@ value is a sourced sibling flight's (same vehicle, same landing site type) and i
 
 | Mission (id) | Vehicle | Part | Outcome | Site | Landing burn / touchdown T+ | Time class | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| spherex | Falcon 9 | booster (B1088, third flight) | landed | LZ-4 | - / ~7:50 | approx | Spaceflight Now, SPHEREx/PUNCH launch: "a little less than eight minutes after liftoff" (2026-11-28) |
+| roman | Falcon Heavy | side boosters | landed | LZ-2 and LZ-40 | - / ~7:40 | approx | NASA Roman launch page (landing zones); NASA Roman blog (side-booster cutoff ~2:24); Space.com launch timeline (landing ~T+7:40) |
+| roman | Falcon Heavy | centre core | expended | - | - | sourced | NASASpaceFlight launch preview |
+| euclid | Falcon 9 | booster (B1080) | landed | A Shortfall of Gravitas | - / ~8:00 | approx | NASASpaceFlight, Space.com ("just eight minutes"); no SpaceX time found |
+| jwst | Ariane 5 ECA | boosters, core | expended | - | - | sourced | not reusable (NASA Webb blog) |
+| gaia | Soyuz-STB/Fregat-MT | all stages | expended | - | - | sourced | not reusable (Arianespace VS06 kit) |
 | psyche-mission | Falcon Heavy | side boosters | landed | LZ-1 and LZ-2 | 8:00 / 8:17 | sourced | NASA Psyche blog, "Key milestones for today's Psyche launch" (also: boostback 2:40-3:51, entry burn 6:47-7:04) |
 | psyche-mission | Falcon Heavy | centre core | expended | - | - | sourced | same; NASA Psyche blog "Successful landing of side boosters" |
 | europa-clipper | Falcon Heavy | all three cores | expended | - | - | sourced | Spaceflight Now / Space.com, 14 Oct 2024: first Falcon Heavy to expend all three |

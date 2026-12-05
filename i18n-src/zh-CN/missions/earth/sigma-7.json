@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "沃利·施艾拉", "surname": "施艾拉" }
+  ],
   "name": "Sigma 7 / MA-8",
   "vehicle": "Atlas LV-3B (MA-8)",
-  "payload": "Mercury 飞船 #16（1962 kg）；沃利·施艾拉",
+  "payload": "Mercury 飞船 #16（1962 kg）",
   "delta_v": "~9.4 km/s（近地轨道）",
   "type": "载人地球轨道飞行 · 已飞行",
   "first": "首次教科书式的 Mercury 飞行——6圈轨道；飞行时间是格伦 / 卡彭特的两倍",

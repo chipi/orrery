@@ -1,0 +1,79 @@
+{
+  "id": "saturn-v-skylab",
+  "name": "Saturn V (SA-513, Skylab)",
+  "source_tier": "flagship",
+  "payloadKg": 77810,
+  "fairingKg": 11630,
+  "fairingJettisonAltM": 430000,
+  "fairingJettisonS": 920,
+  "targetOrbitAltM": 435000,
+  "refAreaM2": 78.5,
+  "cd": 0.3,
+  "launchSite": {
+    "lat": 28.6,
+    "lon": -80.6,
+    "name": "LC-39A · Kennedy Space Center"
+  },
+  "pitchProgram": [
+    [
+      0,
+      90
+    ],
+    [
+      13,
+      89
+    ],
+    [
+      60,
+      70
+    ],
+    [
+      150,
+      45
+    ],
+    [
+      300,
+      22
+    ],
+    [
+      450,
+      8
+    ],
+    [
+      600,
+      0
+    ]
+  ],
+  "stages": [
+    {
+      "name": "S-IC",
+      "wetKg": 2253700,
+      "dryKg": 138400,
+      "thrustSlKN": 34500,
+      "thrustVacKN": 38700,
+      "ispSlS": 263,
+      "ispVacS": 304,
+      "engines": 5,
+      "chamberTempK": 3500
+    },
+    {
+      "name": "S-II",
+      "wetKg": 496200,
+      "dryKg": 40100,
+      "thrustVacKN": 4400,
+      "ispVacS": 421,
+      "engines": 5,
+      "chamberTempK": 3300
+    }
+  ],
+  "provenance": [
+    {
+      "l": "MSFC, Saturn V Launch Vehicle Flight Evaluation Report SA-513 Skylab 1, Table 2-2 (range time, actual): S-IC CECO 140.1 s, S-IC/S-II separation 159.9 s, S-II ignition about 166 s, S-II cutoff about 588 s, S-II/SWS separation 591.1 s, orbit insertion 599.0 s, payload shroud jettison 920.4 s; text: the S-II burns 'approximately 430 seconds inserting the SWS into its circular orbit', the shroud 'nominally 25,640 lbm', the orbit 435 km circular (MSFC); 'SWS weight after separation is nominally 197,180 lbm' (89,440 kg with the shroud; the payload here is that less the shroud)",
+      "u": "https://ibiblio.org/apollo/Documents/lvfea-SA513-Skylab1.pdf"
+    },
+    {
+      "l": "ESTIMATES: the S-IC's propellant raised from the SA-503 manual's so that it cuts off at 161 s, near the report's separation at 159.9 s (the SA-513 loading was not read); the S-II's 4,400 kN an average (the stage ran two mixture ratios), chosen so the model reaches the 435 km orbit, which it does at 567 s, 21 s before the report's cutoff; the stage dry masses and the pitch program are SA-503's (Saturn V Flight Manual MSFC-MAN-503), the program bent to end level at insertion",
+      "u": "https://web.archive.org/web/20230715220529/https://history.nasa.gov/afj/ap08fj/pdf/sa503-flightmanual.pdf"
+    }
+  ]
+}

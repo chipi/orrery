@@ -30,18 +30,25 @@ import {
   sepProgress,
   PAYLOAD_SEP_HOLD_S,
   type AscentCameraTuning,
+  type CameraPose,
   type AscentShotName,
   type ShotWindow,
 } from '$lib/orbital/ascent-cameras';
 import { buildInterplanetarySpacecraft } from '$lib/three/interplanetary-spacecraft-models';
 import { buildCapsuleById } from '$lib/three/capsule-models';
 import { buildLanderCruiseCraft } from '$lib/three/lander-cruise-models';
-import { flyCraft } from '$lib/three/fly-craft';
+import { deployCraftAt, flyAscentStack, flyCraft } from '$lib/three/fly-craft';
 import { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
-import { buildLauncherModel } from '$lib/three/launcher-models';
-import { plumeCone, plumeCore as plumeCoreMesh } from '$lib/three/engine-plume';
+import { buildLauncherModel, type LauncherLook } from '$lib/three/launcher-models';
+import {
+  applyPlumeLook,
+  plumeCone,
+  plumeCore as plumeCoreMesh,
+  setPlumeFlare,
+} from '$lib/three/engine-plume';
 import { clusterOffsets } from '$lib/three/launcher-detail';
 import { getLauncherEngines } from '$lib/physics/propulsion/launcher-engines';
+import { propellantClassOf, type PropellantClass } from '$lib/physics/propulsion/propellant';
 import {
   buildLaunchGround,
   type LaunchGround,
@@ -75,6 +82,8 @@ export interface AscentSceneOptions {
   launcherHeightM?: number;
   /** Launcher id → the rocket's dedicated procedural model (else a generic body). */
   launcherId?: string;
+  /** The flight the launcher is drawn for (the Shuttle's orbiter id and launch date). */
+  flight?: LauncherLook;
   /** This flight's booster recovery (`recoveryFor(profile, missionId)`): a landed or caught part
    *  turns tail-down after separation, an expended one tumbles. */
   recovery?: PartRecovery[];
@@ -88,6 +97,9 @@ export interface AscentSceneOptions {
    *  injection burn it rides the stage through the burn and separates at its end, as on a
    *  real flight. The scene's clock (s.t) runs past the last physics state for this. */
   payloadSepT?: number;
+  /** Seconds after the separation the camera rides the upper stage, looking up the stack at the
+   *  departing spacecraft (Webb, filmed by the Ariane 5's own camera). */
+  onboardSepS?: number;
   /** Mission time → the launch act's play clock (launch-coast-warp; identity when absent): a
    *  dropped stage drifts away over play-clock seconds, so the Shuttle's tank does not vanish
    *  in the first half-second of the compressed coast. */
@@ -95,6 +107,8 @@ export interface AscentSceneOptions {
   /** The payload stays in the vehicle's bay for the whole launch (LaunchProfile.payloadInBay):
    *  no deployment, burst or separation shot is drawn. */
   payloadInBay?: boolean;
+  /** The profile's own shroud jettison time (LaunchProfile.fairingJettisonS), s. */
+  fairingJettisonS?: number;
   /** A kick stage carrying the spacecraft fires once the spacecraft has left the launcher
    *  (payloadSepT): for the whole burn when it is deployed first (Shuttle + IUS), for the
    *  second part when the last stage fires first (Delta II + Star 48B). */
@@ -105,6 +119,10 @@ export interface AscentSceneOptions {
   lonTextureOffsetDeg?: number;
   /** Spin the globe about the pad-vertical so a green coastline faces downrange. */
   siteYawDeg?: number;
+  /** The flight's launch azimuth (deg from north): the globe and the pad's ground patch turn so
+   *  this bearing faces downrange (+X). Absent = the eastbound framing every launch had before
+   *  (SPHEREx's polar launch from Vandenberg flies south, 2026-11-28). */
+  launchAzimuthDeg?: number;
   /** Real cloudless satellite crop of the launch complex, laid as a ground patch (S8). */
   groundSite?: LaunchGroundSite;
 }
@@ -127,11 +145,17 @@ export interface AscentScene extends FlightPhaseScene<AscentState> {
   /** The part of the body axis still flying, as of the last setState() (km from the stack's
    *  base): the whole stack, then from the upper stage's base once the first stage has gone. */
   readonly stackSpan: readonly [number, number];
+  /** The upper stage's own camera through a separation beat (`onboardSepS`), else null: a
+   *  director lets it win over its planned shot. */
+  readonly onboardPose: CameraPose | null;
   /** Re-light the plume on the upper stage for the post-SECO injection burn
    *  (RFC-034 §3.1). Driven by the clock (not the clamped physics state, which
    *  freezes at SECO). */
   setInjectionBurn(on: boolean): void;
 }
+
+/** How long the pieces of a shed part stay in view, s. */
+const SHED_DEBRIS_S = 6;
 
 /** Rendered vehicle length (km, world units) — the single source for the scene
  *  default + the HUD/camera-debug callers that used to each hard-code 1.2. */
@@ -260,7 +284,13 @@ export function buildPayload(
   const probe = !craft && spacecraftId ? buildInterplanetarySpacecraft(spacecraftId) : null;
   // A winged orbiter (the Shuttle) is the showcase craft in its bay, not a capsule on the stack.
   const coastOfCraft = !probe && spacecraftId ? getEarthOrbitCoast(spacecraftId) : null;
-  const capsuleId = coastOfCraft && !coastOfCraft.winged ? coastOfCraft.capsuleId : undefined;
+  const capsuleId =
+    coastOfCraft && !coastOfCraft.winged && !coastOfCraft.satellite
+      ? coastOfCraft.capsuleId
+      : undefined;
+  // An Apollo CSM rides exposed under its escape tower on every flight, the Moon flights too
+  // (which have no Earth-orbit coast, so no capsule id).
+  const apolloCsm = !!craft && !!spacecraftId && APOLLO_CSM_MISSIONS.has(spacecraftId);
   // Artemis flights ride Orion (crew module + service module + wings): the cruise model, not
   // the generic bus every SLS flight showed before.
   const orion =
@@ -309,14 +339,14 @@ export function buildPayload(
   model.position.copy(center.multiplyScalar(-k));
   // A capsule rides heat-shield-down ON the stage: seat its base at the mount
   // rather than centre-mounting it like a satellite (else it sinks into the stage).
-  if (capsuleId) model.position.y += (size.y * k) / 2;
+  if (capsuleId || apolloCsm) model.position.y += (size.y * k) / 2;
   const holder = new THREE.Group();
   holder.add(model);
   // A true-scale craft narrower than its stage rides on a tapered adapter (Saturn's SLA,
   // ~3 × the radius step tall), not perched on the flat stage top.
   const craftR = ((craft?.userData.bodyDiameterM as number | undefined) ?? 0) * k * 0.5;
   const topR = stageTopRadius ?? bodyRadius ?? 0;
-  if (craft && capsuleId && launcherHeightM && craftR > 0 && craftR < topR * 0.9) {
+  if (craft && (capsuleId || apolloCsm) && launcherHeightM && craftR > 0 && craftR < topR * 0.9) {
     const taperH = (topR - craftR) * 6;
     const taper = new THREE.Mesh(
       new THREE.CylinderGeometry(craftR, topR, taperH, 32, 1, false),
@@ -341,7 +371,7 @@ export function buildPayload(
   }
   // Apollo CSMs fly under the launch escape tower (~10 m, a 0.66 m motor on a truss), jettisoned
   // early in the ascent with the boost protective cover.
-  if (craft && launcherHeightM && spacecraftId && APOLLO_CSM_MISSIONS.has(spacecraftId)) {
+  if (apolloCsm && launcherHeightM) {
     const top = new THREE.Box3().setFromObject(holder).max.y;
     const les = new THREE.Group();
     const white = new THREE.MeshStandardMaterial({ color: 0xe9e7e1, roughness: 0.5 });
@@ -369,23 +399,60 @@ export function buildPayload(
   }
   // Orion flies under the launch-abort tower and panels, not a payload fairing: once they
   // jettison it rides in the open, so the scene shows it rather than a stowed shroud.
-  if (orion) holder.userData.exposedAfterFairing = true;
-  if (capsuleId) {
+  if (orion || (craft && spacecraftId && ORION_MISSIONS.test(spacecraftId)))
+    holder.userData.exposedAfterFairing = true;
+  if (capsuleId || apolloCsm) {
     holder.userData.isCapsule = true;
     // Soviet/Chinese capsules flew under an aerodynamic nose fairing that
     // jettisoned once past the atmosphere (Vostok's shroud dropped at ~T+2:34) —
     // they did NOT ride a bare capsule exposed the way Mercury/Gemini/Apollo/
     // Dragon did. Tag them so the scene rides them under a shroud, then exposes
     // the capsule after jettison.
-    if (FAIRED_CAPSULES.has(capsuleId)) holder.userData.fairedCapsule = true;
+    if (capsuleId && FAIRED_CAPSULES.has(capsuleId)) holder.userData.fairedCapsule = true;
   }
   return holder;
+}
+
+/** The placeholder pad disc and strongback: a launch with a modelled pad hides them (a dark disc
+ *  under the real pad's slab reads from above, W8 shot 13). */
+export const GENERIC_PAD = 'generic-pad';
+export const GENERIC_TOWER = 'generic-tower';
+/** The globe and the launch-site photo: a pad whose deck stands above the hardstand lowers them
+ *  (launch-conditions-scene.ts). */
+export const EARTH_GLOBE = 'earth-globe';
+export const LAUNCH_GROUND = 'launch-ground';
+/** scene.userData key of the plane the engine jets are clipped at (the ground). */
+export const GROUND_CLIP = 'groundClip';
+
+/**
+ * The exhaust's shape against the air around it (W8, the operator's "same level of quality across
+ * all frames"): at sea level the air holds a first stage's jets to a long, fairly narrow column
+ * (here about half the vehicle's length); as the air thins the under-expanded jets balloon wider
+ * and longer, the great high-altitude plumes of ascent footage, to about three times as wide by
+ * 45 km. An upper stage fires in near-vacuum: long and wide from its first second. Multipliers on
+ * the layered plume's built size (outer cone about a quarter of the vehicle long). Tuned to
+ * footage, not sourced.
+ */
+export function plumeShapeAt(altKm: number, upper: boolean): { len: number; width: number } {
+  const thin = Math.min(1, Math.max(0, altKm / 45));
+  const t = thin * thin * (3 - 2 * thin);
+  if (upper) return { len: 2.6, width: 2.2 };
+  return { len: 2 + 1.2 * t, width: 1.8 + 1.4 * t };
 }
 
 /** Missions whose payload is a full Apollo CSM (with its launch escape tower). */
 const APOLLO_CSM_MISSIONS = new Set([
   'apollo7',
+  'apollo8',
   'apollo9',
+  'apollo10',
+  'apollo11',
+  'apollo12',
+  'apollo13',
+  'apollo14',
+  'apollo15',
+  'apollo16',
+  'apollo17',
   'skylab-2',
   'skylab-3',
   'skylab-4',
@@ -437,6 +504,29 @@ export function recoveredParts(recovery: PartRecovery[] | undefined): {
   return { booster: home('booster'), strapOns: home('strapOns') };
 }
 
+/**
+ * The spin about the pad-vertical (world +Y, radians, for `rotateOnWorldAxis`) that turns the compass
+ * bearing `azimuthDeg` at the site onto downrange (+X), once the site normal `n` has been turned onto
+ * +Y by `q`. East and north are the derivatives of the texture point in the sphere-UV frame.
+ */
+export function azimuthYawRad(
+  q: THREE.Quaternion,
+  latR: number,
+  lonR: number,
+  azimuthDeg: number,
+): number {
+  const east = new THREE.Vector3(-Math.sin(lonR), 0, -Math.cos(lonR));
+  const north = new THREE.Vector3(
+    -Math.sin(latR) * Math.cos(lonR),
+    Math.cos(latR),
+    Math.sin(latR) * Math.sin(lonR),
+  );
+  const az = (azimuthDeg * Math.PI) / 180;
+  const dir = north.multiplyScalar(Math.cos(az)).add(east.multiplyScalar(Math.sin(az)));
+  dir.applyQuaternion(q);
+  return Math.atan2(dir.z, dir.x);
+}
+
 export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const vehLen = opts.vehicleLengthKm ?? VEHICLE_LENGTH_KM;
   const scene = new THREE.Scene();
@@ -479,9 +569,18 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     map: dayTex ?? null,
     color: dayTex ? 0xffffff : 0x2a5a8c,
     roughness: 0.6,
+    // The cloud deck (4 km up) and night lights (0.4 km up) of the launch conditions sit closer
+    // to the surface than the depth buffer resolves from orbit (near 0.01 km, the Earth thousands
+    // of km away): they lost the depth test in strips and the Earth showed through as black
+    // dashes. Pushing the Earth's depth back a few steps keeps them on top; near the pad a step
+    // is centimetres, so nothing on the ground moves.
+    polygonOffset: true,
+    polygonOffsetFactor: 2,
+    polygonOffsetUnits: 8,
   });
   const earth = new THREE.Mesh(new THREE.SphereGeometry(R_EARTH_KM, 128, 128), earthMat);
   earth.position.set(0, -R_EARTH_KM, 0);
+  earth.name = EARTH_GLOBE;
   // Orient the globe so the launch site's real geography sits under the pad
   // (the pad is at the sphere's local +Y). Rotate the site's surface normal
   // onto +Y; default to a mid-Atlantic view when no site is given.
@@ -500,8 +599,13 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   // pad's vertical (which compass bearing faces downrange). Pick it so the
   // green coastline sits in shot rather than open ocean — a real launch pad is
   // ringed by land. Rotate about the WORLD +Y (the pad-up axis).
-  const yawDeg = opts.siteYawDeg ?? DEFAULT_SITE_YAW_DEG;
-  if (yawDeg) earth.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), (yawDeg * Math.PI) / 180);
+  if (opts.launchAzimuthDeg != null) {
+    const yaw = azimuthYawRad(earth.quaternion, latR, lonR, opts.launchAzimuthDeg);
+    earth.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), yaw);
+  } else {
+    const yawDeg = opts.siteYawDeg ?? DEFAULT_SITE_YAW_DEG;
+    if (yawDeg) earth.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), (yawDeg * Math.PI) / 180);
+  }
   scene.add(earth);
 
   // ── Launch-site ground detail (S8): a real cloudless satellite crop of the
@@ -509,7 +613,8 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   //    green land — the global daymap is far too coarse this close.
   let launchGround: LaunchGround | null = null;
   if (opts.groundSite) {
-    launchGround = buildLaunchGround(opts.groundSite);
+    launchGround = buildLaunchGround(opts.groundSite, opts.launchAzimuthDeg);
+    launchGround.group.name = LAUNCH_GROUND;
     scene.add(launchGround.group);
   }
 
@@ -611,12 +716,14 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     padMat,
   );
   pad.position.y = vehLen * 0.025;
+  pad.name = GENERIC_PAD;
   scene.add(pad);
   const tower = new THREE.Mesh(
     new THREE.BoxGeometry(vehLen * 0.03, vehLen * 1.05, vehLen * 0.03),
     padMat,
   );
   tower.position.set(vehLen * 0.1, vehLen * 0.52, 0);
+  tower.name = GENERIC_TOWER;
   scene.add(tower);
 
   // ── Vehicle: the launcher's procedural model — a per-vehicle silhouette
@@ -625,7 +732,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   //    choreography is vehicle-agnostic.
   const vehicle = new THREE.Group();
   const rBody = vehLen * 0.05; // plume scale reference
-  const model = buildLauncherModel(opts.launcherId, vehLen, opts.boosterCount ?? 0);
+  const model = buildLauncherModel(opts.launcherId, vehLen, opts.boosterCount ?? 0, opts.flight);
   const recovered = recoveredParts(opts.recovery);
   const strapOnGroup = model.strapOns;
   // The strap-on bodies that flame (before any flames are added to the group; a part marked
@@ -634,6 +741,11 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     ? strapOnGroup.children.filter((c) => !c.userData.noFlame)
     : [];
   const strapOnBase = strapOnBodies.map((b) => b.position.clone());
+  // Falling apart, each strap-on tips its nose outward about the horizontal axis square to its
+  // bearing from the core.
+  const strapOnBaseQ = strapOnBodies.map((b) => b.quaternion.clone());
+  const strapOnTipAxis = strapOnBase.map((b) => new THREE.Vector3(b.z, 0, -b.x).normalize());
+  const _tipQ = new THREE.Quaternion();
   // Air-lit strap-ons, spread evenly round the ring (Delta II: every third GEM).
   const airLitN = Math.min(
     Math.max(0, opts.boosterAirLitCount ?? 0),
@@ -649,8 +761,24 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const fairingHalfL = model.fairingL;
   const fairingHalfR = model.fairingR;
   const fairingBaseY = model.fairingBaseY;
-  const payloadBaseY = model.payloadMountY;
   vehicle.add(model.root);
+  // What rode under the payload and stayed on the stage when it left (SPHEREx on the ESPA ring with
+  // the four PUNCH satellites): true size against the rocket, on the mount, the payload above it.
+  // Hidden under the fairing like the payload; it stays with the stage after separation.
+  const rideshare =
+    opts.launcherId !== 'starship' && opts.launcherHeightM
+      ? flyAscentStack(opts.spacecraftId)
+      : null;
+  let rideshareH = 0;
+  if (rideshare) {
+    rideshare.scale.setScalar(vehLen / opts.launcherHeightM!);
+    rideshare.position.y = model.payloadMountY;
+    rideshare.visible = false;
+    vehicle.add(rideshare);
+    const rb = new THREE.Box3().setFromObject(rideshare);
+    rideshareH = rb.max.y - rb.min.y;
+  }
+  const payloadBaseY = model.payloadMountY + rideshareH;
 
   // Measure the upper-stage body radius so a capsule payload is sized to the
   // rocket it mates to (never wider than the body). Half the stage's X extent.
@@ -682,8 +810,12 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   // wings unfolding at separation. Real payloads ride folded under the fairing
   // and deploy AFTER sep — showing the deployed model bolted to the rocket read
   // wrong.
+  // Starship is its own spacecraft (Flight 5, the Mars flights): the launcher model's ship and
+  // nose ARE the craft. Its registry capsule is that same ship, which as a payload rode as a
+  // crewed capsule, hid the nose and stacked a second ship on top (operator 2026-11-25).
+  const shipIsCraft = opts.launcherId === 'starship';
   const payload = buildPayload(
-    opts.spacecraftId,
+    shipIsCraft ? undefined : opts.spacecraftId,
     vehLen,
     upperStageRadius,
     opts.launcherHeightM,
@@ -693,8 +825,10 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const isCapsulePayload = payload.userData.isCapsule === true;
   // A showcase craft's solar arrays (tagged by the family builders), stowed until separation.
   const payloadArrays: THREE.Object3D[] = [];
+  let foldsItself = false;
   payload.traverse((o) => {
     if (o.userData.solarArray) payloadArrays.push(o);
+    if (typeof o.userData.deployAt === 'function') foldsItself = true;
   });
   // …except the Soviet/Chinese capsules, which rode under a nose fairing that
   // jettisoned once past the atmosphere. They still separate at SECO like any
@@ -750,7 +884,8 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const boosterBurst = new SeparationBurst({ scale: vehLen * 0.07 });
   // At the interstage, where the stages part: at the stack's base the close separation shot,
   // whose camera sits low on the stack, saw it at twice the size.
-  boosterBurst.position.y = upperStageBaseY;
+  if (model.stageSepAt) boosterBurst.position.set(...model.stageSepAt);
+  else boosterBurst.position.y = upperStageBaseY;
   vehicle.add(boosterBurst);
   const fairingBurst = new SeparationBurst({ scale: vehLen * 0.06, particleColor: 0xeaf1ff });
   fairingBurst.position.y = fairingBaseY;
@@ -834,7 +969,8 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     const bellR = Math.min(stageR * 0.34, (stageR * 0.92) / (spread + 1));
     return { offsets, bellR };
   };
-  const refBellR = Math.max(stageNozzleLayout(0).bellR, rBody * 0.18);
+  const bellFloor = rBody * 0.18;
+  const refBellR = Math.max(stageNozzleLayout(0).bellR, bellFloor);
   const nozzleCount = Math.max(
     ...Array.from({ length: INJECTION_SLOT + 1 }, (_, i) => stageNozzleLayout(i).offsets.length),
   );
@@ -842,19 +978,37 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const nozzlePlumes: THREE.Group[] = [];
   for (let i = 0; i < nozzleCount; i++) {
     const nz = new THREE.Group();
+    nz.name = 'nozzle-plume';
     nz.add(plumeCone(refBellR * 1.35, vehLen * 0.26, 0xff8a3c, 0.15));
     nz.add(plumeCone(refBellR * 0.85, vehLen * 0.2, 0xffcf80, 0.38));
     nz.add(plumeCore(refBellR * 0.6));
     plume.add(nz);
     nozzlePlumes.push(nz);
   }
+  // Each stage's flame burns as its propellant does (propellant.ts); kerosene when the launcher
+  // or stage is unknown, the look the scene always had.
+  const lookOf = (engine: string | undefined): PropellantClass =>
+    (engine && propellantClassOf(engine)) || 'kerosene';
   const layoutPlumes = (stageIdx: number): void => {
     const { offsets, bellR } = stageNozzleLayout(stageIdx);
+    const cls = lookOf(coreRows?.[stageIdx]?.engine);
+    // Built for the first stage's bells; an upper stage's own bells set its flames' width.
+    const k = Math.max(bellR, bellFloor) / refBellR;
     nozzlePlumes.forEach((nz, i) => {
       const on = i < offsets.length;
       nz.visible = on;
-      if (on) nz.position.set(offsets[i][0] * bellR, 0, offsets[i][1] * bellR);
+      if (on) {
+        nz.position.set(offsets[i][0] * bellR, 0, offsets[i][1] * bellR);
+        nz.scale.set(k, 1, k);
+        applyPlumeLook(nz, cls);
+      }
     });
+  };
+  let plumeFlare = 1;
+  const flarePlume = (f: number): void => {
+    if (f === plumeFlare) return;
+    plumeFlare = f;
+    setPlumeFlare(plume, f);
   };
   let plumeStage = 0;
   layoutPlumes(0);
@@ -868,6 +1022,9 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const strapOnPlumes: THREE.Group[] = [];
   if (strapOnGroup && engSpec?.stages.some((st) => st.arrangement === 'per-booster')) {
     model.root.updateMatrixWorld(true);
+    const strapOnLook = lookOf(
+      engSpec.stages.find((st) => st.arrangement === 'per-booster')?.engine,
+    );
     // strapOnBodies is a copy taken before the flames are added to this same group.
     for (const sb of strapOnBodies) {
       const box = new THREE.Box3().setFromObject(sb);
@@ -878,6 +1035,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       // than the core's bells (the Shuttle's SRB flames drew as threads beside the SSMEs).
       const rS = Math.min(box.max.x - box.min.x, box.max.z - box.min.z) / 2;
       const p = new THREE.Group();
+      p.name = 'strapon-plume';
       p.add(plumeCone(rS * 1.0, vehLen * 0.26, 0xff8a3c, 0.18));
       p.add(plumeCone(rS * 0.65, vehLen * 0.2, 0xffcf80, 0.42));
       p.add(plumeCore(rS * 0.5));
@@ -885,10 +1043,20 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       p.position.set(base.x, base.y - PLUME_HALF * 0.85, base.z);
       p.scale.setScalar(0.85);
       p.visible = false;
+      applyPlumeLook(p, strapOnLook);
       strapOnGroup.add(p);
       strapOnPlumes.push(p);
     }
   }
+  // The ground is y = 0. At liftoff the jets go down into the trench: clipped there, they stop at
+  // the pad instead of drawing on underground through the transparent ground photo (W8).
+  const groundClip = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)];
+  scene.userData[GROUND_CLIP] = groundClip[0];
+  for (const g of [plume, ...strapOnPlumes])
+    g.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+      if (m) m.clippingPlanes = groundClip;
+    });
 
   if (opts.kickStage) {
     // The kick motor itself, under the spacecraft (a Star 48B on a Delta II, the IUS on the
@@ -916,6 +1084,11 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     kickPlume.add(plumeCone(rm * 1.1, vehLen * 0.26, 0xff8a3c, 0.15));
     kickPlume.add(plumeCone(rm * 0.75, vehLen * 0.2, 0xffcf80, 0.38));
     kickPlume.add(plumeCore(rm * 0.5));
+    // Every kick motor /fly flies is a solid: the IUS (Galileo, Magellan, Ulysses with its
+    // PAM-S), Star 37 (Lunar Prospector, Pioneer, Voyager) and Star 48 (Delta II's PAM-D, Parker's
+    // Star 48BV, New Horizons). The mission names none of them, so the look is not looked up.
+    kickPlume.name = 'kick-plume';
+    applyPlumeLook(kickPlume, 'solid');
     kickPlume.rotation.z = Math.PI;
     kickPlume.position.y = nozzleExitY - PLUME_HALF * 0.7;
     kickPlume.scale.setScalar(0.7);
@@ -982,6 +1155,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     fov: number;
   } | null = null;
   let lastFocus: { x: number; y: number; z: number } | null = null;
+  let onboard: CameraPose | null = null;
   const K_POS = 0.13; // camera-position ease (smooth dolly / pan)
   const K_TGT = 0.45; // look-at ease — fast, so the subject stays framed
   const K_FOV = 0.13; // fov ease (smooth zoom)
@@ -1017,13 +1191,20 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   const airSepT = airLitN > 0 ? stagingTimes[1] : undefined;
   const fairingT = metOf('fairing_jettison');
   const secoT = metOf('seco');
+  // The shroud is timed to come off after the cutoff, so it is still on when the act ends.
+  const shroudRides =
+    fairingT == null &&
+    secoT != null &&
+    opts.fairingJettisonS != null &&
+    opts.fairingJettisonS > secoT &&
+    !isCapsulePayload &&
+    !isFairedCapsule;
   // The spacecraft leaves the stage at SECO, or after the injection burn when it rides it.
   // A payload that stays in its bay (the Shuttle) never separates during the launch.
   const sepAfterSeco =
     !opts.payloadInBay && opts.payloadSepT != null && (secoT == null || opts.payloadSepT > secoT);
-  // Starship is its own spacecraft (Flight 5, the Mars flights): nothing leaves it, and after SECO
-  // the camera stays on the ship, not on a payload that was never drawn (operator 2026-11-23).
-  const shipIsCraft = opts.launcherId === 'starship';
+  // Nothing leaves Starship, and after SECO the camera stays on the ship, not on a payload that
+  // was never drawn (operator 2026-11-23).
   const payloadSepT =
     opts.payloadInBay || shipIsCraft ? undefined : sepAfterSeco ? opts.payloadSepT : secoT;
   // Riding the launcher's stage through its injection burn (not deployed before a kick stage).
@@ -1138,6 +1319,13 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     booster.visible = bp < 1;
     booster.position.y = -bp * vehLen * bLen;
     booster.rotation.set(...stageDropRotation(bp, fromVertical, recovered.booster));
+    // A core with the orbiter on its side (Energia) falls back away from the orbiter's belly and
+    // tumbles nose-away, not through it.
+    const side = model.stageSepAt ? Math.sign(model.stageSepAt[2]) : 0;
+    if (side) {
+      booster.position.z = -side * bp * vehLen * bLen * 0.5;
+      booster.rotation.x = -side * Math.abs(booster.rotation.x);
+    }
     // Only a gentle shrink (item 4) — the drift-away already recedes it via
     // perspective; keep it big enough to read as a distinct spent stage.
     booster.scale.setScalar(1 - 0.18 * bp);
@@ -1163,7 +1351,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
 
     // Strap-on solids: at burnout they fall back + tumble away from the still-
     // climbing core (earlier than the core drop above).
-    if (strapOnGroup && airLitN > 0) {
+    if (strapOnGroup && (airLitN > 0 || model.strapOnsFallApart)) {
       // Two groups leave at their own burnouts: each booster falls back and tumbles
       // outward on its own.
       strapOnBodies.forEach((body, i) => {
@@ -1171,7 +1359,15 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
         const b = strapOnBase[i];
         body.visible = sp < 1;
         body.position.set(b.x * (1 + sp * 0.8), b.y - sp * vehLen * 2.6, b.z * (1 + sp * 0.8));
-        body.rotation.z = recovered.strapOns ? sp * fromVertical : -Math.sign(b.x || 1) * sp * 1.2;
+        if (model.strapOnsFallApart) {
+          body.quaternion
+            .copy(strapOnBaseQ[i])
+            .premultiply(_tipQ.setFromAxisAngle(strapOnTipAxis[i], sp * 1.2));
+        } else {
+          body.rotation.z = recovered.strapOns
+            ? sp * fromVertical
+            : -Math.sign(b.x || 1) * sp * 1.2;
+        }
       });
     } else if (strapOnGroup) {
       const sp = sepProgress(s.t, strapOnSepT, BOOSTER_SEP_S);
@@ -1186,6 +1382,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     // Payload separation. Two regimes: crewed capsules ride exposed on top;
     // everything else rides folded under a jettisonable fairing.
     const pp = sepProgress(s.t, payloadSepT, PAYLOAD_SEP_HOLD_S);
+    deployCraftAt(payload, Math.max(0, s.t) / 86_400);
     // A showcase craft's arrays open in orbit, after separation — never on the climb.
     for (const a of payloadArrays) a.visible = pp > 0;
     stowedPayload.position.y = payloadBaseY;
@@ -1235,7 +1432,13 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       // unfolding over the deploy window.
       const exposed = fairingT != null ? s.t >= fairingT : s.stageIndex < 0;
       const separated = payloadSepT != null && s.t >= payloadSepT;
-      payload.position.y = payloadBaseY + pp * vehLen * 1.1;
+      if (rideshare) rideshare.visible = exposed && !bay;
+      // A craft that folds itself drifts off slowly (Webb: a few of its own lengths in the
+      // minutes the upper stage's camera watched), not sprung a vehicle length away.
+      payload.position.y =
+        foldsItself && payloadSepT != null
+          ? payloadBaseY + Math.max(0, s.t - payloadSepT) * vehLen * 0.006
+          : payloadBaseY + pp * vehLen * 1.1;
       if (isExposedAfterFairing) {
         // Orion: in the open from the abort-tower jettison, wings folded; they open in
         // Earth orbit (Artemis I: ~T+18 min, before TLI), so midway through the parking
@@ -1249,10 +1452,16 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
             : payloadSepT;
         setWingDeploy(payload, sepProgress(s.t, wingT, WING_DEPLOY_S));
       } else {
-        stowedPayload.visible = exposed && !separated && !bay;
-        payload.visible = separated || (payloadSepT == null && exposed && !bay);
-        payload.rotation.y = s.t * 0.12;
-        deployPayload(payload, sepProgress(s.t, payloadSepT, PAYLOAD_DEPLOY_S));
+        // A craft that folds itself (`deployAt`: Webb) rides as it flew, folded on the stage.
+        stowedPayload.visible = exposed && !separated && !bay && !foldsItself;
+        payload.visible = separated || ((payloadSepT == null || foldsItself) && exposed && !bay);
+        if (foldsItself) {
+          // It drifted off without a spin (no sprung release).
+          payload.rotation.y = separated ? (s.t - (payloadSepT ?? 0)) * 0.004 : 0;
+        } else {
+          payload.rotation.y = s.t * 0.12;
+          deployPayload(payload, sepProgress(s.t, payloadSepT, PAYLOAD_DEPLOY_S));
+        }
       }
       if (bay) {
         // Out through the open bay doors, not off the nose.
@@ -1274,9 +1483,35 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       upperStage.rotation.set(pp * 2.0, 0, pp * 1.0);
       upperStage.scale.setScalar(1 - 0.34 * pp);
     } else {
-      upperStage.position.y = -pp * vehLen * 1.4;
+      upperStage.position.y = foldsItself ? 0 : -pp * vehLen * 1.4;
     }
     if (shipIsCraft) {
+      payload.visible = false;
+      stowedPayload.visible = false;
+    }
+    for (const sh of model.shed ?? []) {
+      const k = s.t - sh.atS;
+      sh.part.visible = k < 0;
+      if (!sh.debris) continue;
+      sh.debris.visible = k >= 0 && k < SHED_DEBRIS_S;
+      if (!sh.debris.visible) continue;
+      // the pieces peel outward and fall behind into the slipstream, tumbling
+      sh.debris.children.forEach((c, i) => {
+        const b = c.userData.base as THREE.Vector3;
+        const out = 1 + k * 0.9;
+        c.position.set(b.x * out, b.y - k * k * vehLen * 0.02, b.z * out);
+        c.rotation.set(k * (1.1 + i * 0.3), 0, k * (0.7 - i * 0.25));
+      });
+    }
+    if (shroudRides) {
+      // The fairing is still on at separation (Skylab 1's came off at 920 s, the S-II at 591 s):
+      // the shrouded payload leaves the stage as one, and nothing under it shows.
+      for (const h of [fairingHalfL, fairingHalfR]) {
+        h.position.set(0, fairingBaseY, 0);
+        h.rotation.z = 0;
+      }
+      fairingGroup.position.y = pp * vehLen * 1.1;
+      fairingGroup.visible = true;
       payload.visible = false;
       stowedPayload.visible = false;
     }
@@ -1284,7 +1519,8 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     // Separation bursts — the visible pyro/pusher event at each sep plane.
     boosterBurst.update(sepProgress(s.t, stagingT, BURST_S));
     fairingBurst.update(sepProgress(s.t, fairingT, BURST_S));
-    payloadBurst.update(sepProgress(s.t, payloadSepT, BURST_S));
+    // Webb left without a flash: springs pushed it off, no pyrotechnic cloud on the camera.
+    payloadBurst.update(foldsItself ? 0 : sepProgress(s.t, payloadSepT, BURST_S));
 
     // Plume: only while a stage burns; re-parent to the firing stage,
     // flicker the length, taper in vacuum.
@@ -1318,11 +1554,13 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
         plumeStage = stageForPlume;
       }
       const flick = 1 + 0.09 * Math.sin(frame * 0.7) + 0.05 * Math.sin(frame * 1.9);
-      // Upper-stage plume is longer + thinner in vacuum; wider in thick air.
-      const vac = s.stageIndex >= 1 ? 1.6 : 1;
-      plume.scale.set(1, flick * vac, 1);
+      const { len, width } = plumeShapeAt(s.altKm, s.stageIndex >= 1);
+      // Only the length scales the group: its x/z would move the nozzles too. The air's widening
+      // is the jet's flare downstream of each exit.
+      plume.scale.set(1, flick * len, 1);
+      flarePlume(width);
       // Start just below the firing stage's nozzles (bells hang ~vehLen × 0.04 under it).
-      plume.position.y = anchorOf(firing).exitY - PLUME_HALF * flick * vac;
+      plume.position.y = anchorOf(firing).exitY - PLUME_HALF * flick * len;
     } else if (injecting) {
       // Post-SECO injection: the kick/upper stage re-lights — a long, thin
       // vacuum plume from the last stage's bell (the payload is still attached).
@@ -1336,7 +1574,8 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
         plumeStage = INJECTION_SLOT;
       }
       const flick = 1 + 0.09 * Math.sin(frame * 0.7);
-      plume.scale.set(0.85, flick * 1.9, 0.85);
+      plume.scale.set(1, flick * 1.9, 1);
+      flarePlume(1);
       plume.position.y = anchorOf(firing).exitY - PLUME_HALF * flick * 1.9;
     }
     // Strap-on flames: each group only while it burns (ground-lit, air-lit, or both at once).
@@ -1426,6 +1665,33 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     camera.position.set(camS.px + ax, camS.py + ay, camS.pz);
     camera.lookAt(camS.tx + ax, camS.ty + ay, camS.tz);
     camera.fov = camS.fov;
+    // The upper stage's own camera at its rim, looking up the stack at the spacecraft leaving it.
+    if (
+      opts.onboardSepS &&
+      payloadSepT != null &&
+      s.t >= payloadSepT &&
+      s.t <= payloadSepT + opts.onboardSepS
+    ) {
+      vehicle.updateMatrixWorld(true);
+      // Just outside the stage's top rim, the side toward the Earth, looking up the stack and a
+      // little down, so the limb sits in the lower frame as in the footage.
+      const rim = vehicle.localToWorld(
+        new THREE.Vector3(
+          -upperStageRadius * 1.7,
+          payloadBaseY + upperStage.position.y - vehLen * 0.04,
+          upperStageRadius * 0.5,
+        ),
+      );
+      const at = payload.getWorldPosition(new THREE.Vector3());
+      at.y -= rim.distanceTo(at) * 0.22;
+      onboard = { px: rim.x, py: rim.y, pz: rim.z, tx: at.x, ty: at.y, tz: at.z, fov: 52 };
+      camera.position.copy(rim);
+      camera.lookAt(at);
+      camera.fov = 52;
+      camS = null;
+    } else {
+      onboard = null;
+    }
     camera.updateProjectionMatrix();
 
     lastState = s;
@@ -1509,6 +1775,9 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
     },
     get focus() {
       return lastFocus;
+    },
+    get onboardPose() {
+      return onboard;
     },
     get stackSpan() {
       return lastSpan;

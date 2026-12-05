@@ -77,13 +77,14 @@ export type ShotFamily =
   | 'squeeze'
   | 'sepPush'
   | 'peel'
+  | 'sepAbove'
   | 'fairing'
   | 'separation'
   | 'orbitHold';
 
 export type ShotKind = 'opening' | 'pool' | 'beat' | 'kept';
 export type Ease = 'smooth' | 'linear' | 'out';
-export type OpeningId = 'tower_clear' | 'pad_wide' | 'overhead_drop' | 'pad_dusk';
+export type OpeningId = 'tower_clear' | 'pad_wide' | 'overhead_drop' | 'pad_dusk' | 'straight_down';
 
 /** Keyframes [progress 0→1, value]; eased between neighbours. */
 export type KF = [number, number][];
@@ -125,6 +126,9 @@ export interface DirectedShot {
   anchor?: { x: number; y: number; z: number };
   /** Window was lengthened to absorb a too-short neighbouring gap. */
   extended?: boolean;
+  /** The frame holds part of the stack on purpose (the countdown up the tower): it is not
+   *  stepped back to fit both ends on screen. */
+  partial?: boolean;
   minS?: number;
   maxS?: number;
 }
@@ -177,6 +181,11 @@ export interface DirectorInputs {
   reducedMotion?: boolean;
   /** Review overrides. */
   force?: { opening?: OpeningId; light?: LightId; cover?: CoverId };
+  /** The mission's signature is the countdown up the umbilical tower (Apollo 11's tower
+   *  cameras, mission-direction.ts); only a Saturn V on its mobile launcher has the tower. */
+  towerUp?: boolean;
+  /** The mission's opening for variety (ADR-101 OPENING_VARIETY), in place of the drawn one. */
+  opening?: OpeningId;
   /** The real launch instant and pad (a real mission with a time of day): the light comes from
    *  the Sun there. Absent for a Plan flight or a date-only mission: the light is seeded. */
   launch?: LaunchInstant;
@@ -469,7 +478,11 @@ const POOL: ShotDef[] = [
   },
 ];
 
-/** Per-vehicle signature weights (the brief's per-vehicle override map). */
+/** Per-vehicle signature weights (the brief's per-vehicle override map). W8 shot 6: the four
+ *  biggest stacks (Saturn V, Shuttle, SLS, Falcon Heavy) draw the pad-level opening about as
+ *  often as all the others together, the cloud rolling across the pad at the lens; weighted, not
+ *  forced, so the ADR-101 variety table and the Saturn V's straight-down opening keep their
+ *  missions. */
 const SIGNATURE: Record<
   string,
   { opening?: Partial<Record<OpeningId, number>>; pool?: Record<string, number> }
@@ -479,10 +492,14 @@ const SIGNATURE: Record<
     pool: { lowangle_hero: 1.5, threeq_high: 1.5 },
   },
   'sls-block-1': {
-    opening: { overhead_drop: 2.5 },
+    opening: { overhead_drop: 2.5, pad_wide: 3 },
     pool: { lookdown_chase: 2.5, overhead_drop: 2.5, threeq_high: 1.5, lookdown_high: 1.4 },
   },
   'falcon-9': { pool: { lowangle_hero: 2, wide_trail: 1.8, push_in: 1.3 } },
+  // W8 shot 13: the Saturn V seen from straight above, climbing at the lens (about half of the
+  // Apollo launches draw it; the others keep their openings, ADR-101 variety).
+  'saturn-v': { opening: { straight_down: 3, pad_wide: 3 } },
+  'falcon-heavy': { opening: { pad_wide: 3 } },
   'atlas-v': { pool: { wide_trail: 1.5, threeq_low: 1.5 } },
 };
 
@@ -491,6 +508,8 @@ const OPENING_WEIGHTS: Record<OpeningId, number> = {
   pad_wide: 1,
   overhead_drop: 0.8,
   pad_dusk: 0.8,
+  // Only where a vehicle's signature weights it (the Saturn V).
+  straight_down: 0,
 };
 
 // ─── Easing and channel evaluation ──────────────────────────────────────────
@@ -611,6 +630,18 @@ const boosterPeel = (r: Rng, s: 1 | -1): Channels => ({
     [0.52, 0.62],
     [1, 0.5],
   ],
+});
+
+// W8 shot 7: the boosters falling away seen from high above and behind, the stack small over
+// the coast and the cloud deck (the brief's reference is a film, Ad Astra; no range camera films
+// a separation from above, so this is a constructed view, not a sourced one).
+const sepAbove = (r: Rng, s: 1 | -1): Channels => ({
+  az: lin(s * JD(r, 30, 6), s * JD(r, 40, 6)),
+  el: lin(JD(r, 66, 3), JD(r, 72, 3)),
+  dist: lin(J(r, 5, 0.06), J(r, 5.6, 0.06)),
+  fov: lin(34, 30),
+  look: lin(0.25, 0.15),
+  fill: lin(0.32, 0.26),
 });
 
 // ─── Views (for the 30-degree rule) ─────────────────────────────────────────
@@ -765,6 +796,9 @@ export function pickConditions(
 
 // ─── Plan builder ───────────────────────────────────────────────────────────
 
+/** The countdown shot's length (s): the HUD's T-minus clock (ascent-hud.ts T_MINUS_S). */
+export const TOWER_UP_S = 12;
+
 export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
   const seedKey = inp.seed != null ? `seed:${inp.seed}` : `${inp.vehicleId}|${inp.missionId ?? ''}`;
   const seed = fnv1a32(seedKey);
@@ -786,10 +820,12 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
 
   const shots: DirectedShot[] = [];
   const last = (): DirectedShot | undefined => shots[shots.length - 1];
-  // The Shuttle's orbiter rides on one face of the tank (+z, launcher-models buildSpaceShuttle):
+  // The Shuttle's orbiter rides on one face of the tank (+z, launcher-models buildSpaceShuttle;
+  // Buran on Energia's core likewise, buildEnergia):
   // from the other side the shots showed a bare tank (operator 2026-11-23). The draw is kept so
   // the rest of the plan stays the same sequence.
-  const fixedSide = inp.vehicleId === 'space-shuttle-stack' ? 1 : null;
+  const fixedSide =
+    inp.vehicleId === 'space-shuttle-stack' || inp.vehicleId === 'energia' ? 1 : null;
   const side = (): 1 | -1 => {
     const s = r() < 0.5 ? -1 : 1;
     return fixedSide ?? s;
@@ -804,15 +840,18 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
   // The real Sun at the pad when the real launch instant is known (else null: seeded light).
   const realSun = inp.launch ? sunAt(inp.launch.utcMs, inp.launch.latDeg, inp.launch.lonDeg) : null;
   const realLight = realSun ? lightFromSunElevation(realSun.elevDeg) : null;
-  const rolledOpening: OpeningId =
-    inp.force?.opening ??
-    pickWeighted<OpeningId>(
-      r,
-      (Object.keys(OPENING_WEIGHTS) as OpeningId[]).map((id) => [
-        id,
-        OPENING_WEIGHTS[id] * (sig?.opening?.[id] ?? 1),
-      ]),
-    );
+  // Drawn even when overridden, so the rest of the plan's draws stay as they were.
+  const drawnOpening = pickWeighted<OpeningId>(
+    r,
+    (Object.keys(OPENING_WEIGHTS) as OpeningId[]).map((id) => [
+      id,
+      // A zero base weight is an opening only a vehicle's signature unlocks, at its weight.
+      OPENING_WEIGHTS[id] === 0
+        ? (sig?.opening?.[id] ?? 0)
+        : OPENING_WEIGHTS[id] * (sig?.opening?.[id] ?? 1),
+    ]),
+  );
+  const rolledOpening: OpeningId = inp.force?.opening ?? inp.opening ?? drawnOpening;
   // The dusk opening is a dusk look: a real daylight launch takes the plain pad-level wide.
   const opening: OpeningId =
     !inp.force?.opening &&
@@ -858,14 +897,35 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
         tStart: 0,
         tEnd: openEnd,
         // Pad level, close, tilted up so the stretched ground photo is out of frame; the
-        // smoke rolls across the bottom (example 5).
-        anchor: { x: -0.25, y: 0.1, z: 1.3 },
+        // smoke rolls across the bottom (example 5). About 60 degrees off the flame trench (it
+        // runs along z): from on its line the lens looked into a mouth, the far lobe and its fire
+        // hidden behind the deck and the near one coming at the lens (W8-S15).
+        anchor: { x: -1.2, y: 0.1, z: 0.7 },
         ch: {
           az: lin(0, 0),
           el: lin(0, 0),
           dist: lin(1, 1),
           fov: lin(64, 46),
           look: lin(1.0, 0.75),
+        },
+      }),
+    );
+  } else if (opening === 'straight_down') {
+    shots.push(
+      base({
+        id: 'straight_down_open',
+        family: 'overhead',
+        tStart: 0,
+        tEnd: openEnd,
+        // Just over the escape tower, a few degrees off the axis (so the frame's roll holds),
+        // riding up with the stack: the nose large, the smoke spreading over the pad below and
+        // the ground falling away (the Apollo 13 film's launch from above).
+        ch: {
+          az: lin(30, 40),
+          el: lin(84, 81),
+          dist: lin(1.25, 1.6),
+          fov: lin(58, 52),
+          look: lin(0.95, 0.85),
         },
       }),
     );
@@ -905,13 +965,43 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
       }),
     );
   }
+  // W8 shot 14, the countdown before the opening: low beside the umbilical tower, looking up its
+  // lattice and the swing arms to the Saturn V, tilting up as the clock runs down (the Apollo 11
+  // tower-camera film). The tower stands 22 m out on +x (launch-pads.ts apolloLut); from 55 m to
+  // the side of the line between them the tower, the arms and the stack stand side by side.
+  // From behind the tower its lattice filled half the frame and hid the arms. Cut, not blended,
+  // to the opening at T-0. Side -1 always: the tower stands on the left of frame, as in the film,
+  // not on the opening's seeded side (W8-S23g).
+  if (inp.towerUp) {
+    shots.unshift(
+      base({
+        id: 'tower_up',
+        family: 'ground',
+        side: -1,
+        partial: true,
+        tStart: -TOWER_UP_S,
+        tEnd: 0,
+        anchor: { x: 0.14, y: 0.012, z: 0.5 },
+        ch: {
+          az: lin(0, 0),
+          el: lin(0, 0),
+          dist: lin(1, 1),
+          fov: lin(50, 44),
+          look: lin(0.45, 0.8),
+        },
+      }),
+    );
+  }
   const conditions = pickConditions(
     r,
     {
       light: inp.force?.light ?? (opening === 'pad_dusk' && !realSun ? 'dusk' : undefined),
       cover: inp.force?.cover,
     },
-    opening === 'pad_wide' || opening === 'pad_dusk' || opening === 'overhead_drop',
+    opening === 'pad_wide' ||
+      opening === 'pad_dusk' ||
+      opening === 'overhead_drop' ||
+      opening === 'straight_down',
     realSun,
   );
 
@@ -1079,7 +1169,12 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
       const wantPeel = firstStaging && inp.hasBoosters === true;
       const prevFam = last()?.family;
       const peel = wantPeel ? prevFam !== 'peel' : prevFam === 'sepPush';
-      if (peel) pushBeat('booster_peel', 'peel', bStart, bEnd, 'staging', boosterPeel);
+      // the first booster drop is the peel from the side or, half the time, the view from
+      // above; not straight after a look-down shot, which the cut rule would only half separate
+      const above =
+        wantPeel && peel && prevFam !== 'lookdown' && prevFam !== 'overhead' && r() < 0.5;
+      if (above) pushBeat('sep_above', 'sepAbove', bStart, bEnd, 'staging', sepAbove);
+      else if (peel) pushBeat('booster_peel', 'peel', bStart, bEnd, 'staging', boosterPeel);
       else pushBeat('sep_pushin', 'sepPush', bStart, bEnd, 'staging', sepPushIn);
       firstStaging = false;
     }
@@ -1247,7 +1342,9 @@ function channelPose(
     }
     [px, py, pz] = at(d);
   }
-  if (!reduced) {
+  // Looking almost straight down, a wobble swings the frame's roll: such a shot holds still.
+  const steep = Math.abs(py - ty) > 3 * Math.hypot(px - tx, pz);
+  if (!reduced && !steep) {
     const wob = vehLen * 0.025;
     px += Math.sin(s.t * 0.7) * wob;
     py += Math.cos(s.t * 0.9) * wob;
@@ -1342,6 +1439,7 @@ export function directedPoseAt(
     ? [[focus.x, focus.y, focus.z ?? 0]]
     : // The tail end reaches past the nozzles so the exhaust stays on screen too.
       [along(lo - PLUME_ROOM * vehLen), along(hi)];
+  if (sh.partial) return { pose, index: i, progress, blend };
   return { pose: applySafeArea(pose, safe, centre, ends), index: i, progress, blend };
 }
 

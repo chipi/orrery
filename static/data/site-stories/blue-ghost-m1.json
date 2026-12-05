@@ -1,0 +1,51 @@
+{
+  "site": "blue-ghost-m1",
+  "intro": "Blue Ghost Mission 1 was Firefly Aerospace's first Moon landing, flown for NASA with ten instruments. After a nine-minute braking burn and a slow final descent on its thrusters, it touched down upright in Mare Crisium, near Mons Latreille, on 2 March 2025, within its 100 m target. It worked for more than 14 days, through a full lunar day, and returned more than 119 GB of data.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Hardware",
+      "subtitle": "Firefly Blue Ghost lander — ten NASA instruments",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/02.webp",
+          "caption": "Blue Ghost inside the Falcon 9 fairing before launch. It shared the rocket with ispace's RESILIENCE lander."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/04.webp",
+          "caption": "SCALPSS 1.1, one of NASA's instruments on board: stereo cameras that imaged how the engine plume disturbed the lunar soil before, during and after touchdown."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Launch",
+      "subtitle": "15 January 2025 — Falcon 9 from Kennedy Space Center",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/03.webp",
+          "caption": "The Falcon 9 climbs away from Launch Complex 39A. Blue Ghost spent weeks in Earth orbit and then in lunar orbit, and landed 46 days after launch."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Surface",
+      "subtitle": "Mare Crisium — landed on 2 March 2025",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/01.webp",
+          "caption": "Blue Ghost (boxed) on the mare plain, seen obliquely by the Lunar Reconnaissance Orbiter."
+        },
+        {
+          "src": "/images/fleet-galleries/blue-ghost/01.webp",
+          "caption": "The lander seen from directly above by the Lunar Reconnaissance Orbiter, at 18.5623 N, 61.8103 E."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/05.webp",
+          "caption": "Sunset at the landing site, seen by one of the SCALPSS cameras, which took an image every 10 minutes as the Sun went down. The lander stopped, as planned, a few hours into the lunar night."
+        }
+      ]
+    }
+  ]
+}

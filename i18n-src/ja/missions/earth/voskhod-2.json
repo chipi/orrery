@@ -1,4 +1,8 @@
 {
+  "crew": [
+    { "name": "パーヴェル・ベリャーエフ", "surname": "ベリャーエフ" },
+    { "name": "アレクセイ・レオーノフ", "surname": "レオーノフ" }
+  ],
   "name": "Voskhod 2",
   "vehicle": "Voskhod (11A57)",
   "payload": "打上げ質量5682 kg；Voskhodカプセル＋膨張式Volgaエアロック",

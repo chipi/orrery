@@ -31,10 +31,9 @@ export const TRAJECTORY_IDS = [
 const TRAJECTORY_ID_SET: ReadonlySet<string> = new Set(TRAJECTORY_IDS);
 export const hasTrajectory = (id: string): boolean => TRAJECTORY_ID_SET.has(id);
 
-/** /fly-only trajectories, generated from the mission's events
- *  (scripts/generate-fly-trajectory.ts → static/data/fly-trajectories/). They win over the
- *  /explore file: /explore's cruise points are a stylised layout (most sit near longitude 0°
- *  whatever the date), and /fly's spline through them looped BepiColombo through the Sun. */
+/** /fly trajectories (static/data/fly-trajectories/): the craft's JPL Horizons positions for every
+ *  craft Horizons carries (scripts/fly/horizons-fly-paths.ts), computed from the mission's events
+ *  for the rest (Mariner 10, Giotto, Vega 1 and 2, Hayabusa: scripts/generate-fly-trajectory.ts). */
 export const FLY_TRAJECTORY_IDS = [
   'messenger',
   'osiris-rex',
@@ -61,18 +60,19 @@ export const FLY_TRAJECTORY_IDS = [
   'near-shoemaker',
   'parker-solar-probe',
   'solar-orbiter',
+  // Generated: the path runs on past Venus to Halley (flyPathDays).
+  'vega-1',
+  'vega-2',
+  // The measured orbit from JPL Horizons (scripts/fly/roadster-horizons-path.ts), not generated.
+  'falcon-heavy-demo',
+  'pioneer-10',
 ] as const;
 const FLY_TRAJECTORY_ID_SET: ReadonlySet<string> = new Set(FLY_TRAJECTORY_IDS);
 /** Missions that fly another's path (Huygens rode Cassini). */
 const FLY_TRAJECTORY_ALIAS: Record<string, string> = { huygens: 'cassini' };
 /** Direct transfers with an /explore file: /fly flies its transfer ellipse instead of the
  *  stylised cruise points. */
-const FLY_DIRECT_IDS: ReadonlySet<string> = new Set([
-  'pioneer-10',
-  'vega-1',
-  'vega-2',
-  'venera-13',
-]);
+const FLY_DIRECT_IDS: ReadonlySet<string> = new Set(['venera-13']);
 
 /** The data path of the trajectory /fly flies for a mission, or null (the ellipse fallback). */
 export function flyTrajectoryPath(id: string): string | null {

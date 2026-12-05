@@ -14,6 +14,7 @@
   "boosters": {
     "name": "SRMU",
     "count": 2,
+    "solid": true,
     "wetKg": 352000,
     "dryKg": 39000,
     "thrustSlKN": 5679.5,

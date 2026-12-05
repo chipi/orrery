@@ -14,6 +14,10 @@ describe('parseWaypointDateToMet', () => {
   it('YYYY-MM coalesces to mid-month', () => {
     expect(parseWaypointDateToMet('1998-01', '1997-10-15')).toBe(92); // 31+30+15+15 ≈ 92
   });
+  it('a UTC hour keeps the encounter off midnight (Voyager 1 at Saturn, 23:46 UT)', () => {
+    expect(parseWaypointDateToMet('1980-11-12T23:46Z', '1977-09-05')).toBeCloseTo(1164.9903, 4);
+    expect(parseWaypointDateToMet('1980-11-12T25:46Z', '1977-09-05')).toBeNaN();
+  });
   it('Bad input returns NaN', () => {
     expect(parseWaypointDateToMet('not-a-date', '1997-10-15')).toBeNaN();
   });

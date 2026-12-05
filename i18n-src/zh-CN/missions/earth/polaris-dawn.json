@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "贾里德·伊萨克曼", "surname": "伊萨克曼" },
+    { "name": "基德·波蒂特", "surname": "波蒂特" },
+    { "name": "莎拉·吉利斯", "surname": "吉利斯" },
+    { "name": "安娜·梅农", "surname": "梅农" }
+  ],
   "name": "Polaris Dawn",
   "vehicle": "Falcon 9 Block 5 (B1083.4) + Crew Dragon C207 (Resilience)",
-  "payload": "近地轨道质量~12500 kg；4 名乘组，首批商业舱外活动航天服",
+  "payload": "近地轨道质量~12500 kg；Crew Dragon Resilience，首批商业舱外活动航天服",
   "delta_v": "~10.5 km/s（初始远地点 1408 km，随后转为 730 km 圆轨道）",
   "type": "载人自由飞行 · 已飞行",
   "first": "首次商业太空行走；自 Apollo 17 以来人类到达过的最高地球轨道（1408 km）",

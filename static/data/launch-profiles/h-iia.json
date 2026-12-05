@@ -3,6 +3,10 @@
   "name": "H-IIA 202",
   "source_tier": "flagship",
   "payloadKg": 3020,
+  "byMission": {
+    "hitomi": { "payloadKg": 2700 }
+  },
+  "payloadSeparationDelayByMissionS": { "hitomi": 117 },
   "fairingKg": 1400,
   "payloadSeparationDelayS": 50,
   "fairingJettisonAltM": 110000,
@@ -46,6 +50,7 @@
   "boosters": {
     "name": "SRB-A",
     "count": 2,
+    "solid": true,
     "wetKg": 76000,
     "dryKg": 11000,
     "thrustSlKN": 2260,
@@ -81,6 +86,10 @@
   ],
   "loftBoost": true,
   "provenance": [
+    {
+      "l": "JAXA — H-IIA F30 (Hitomi) launch result: liftoff 17:45 JST, separation about 14 min 15 s (855 s) after liftoff; the 117 s delay is 855 s less this profile's 738.5 s SECO at 2.7 t (Hitomi's mass, JAXA experience report slide 9). F30's own flight sequence is not on a page read",
+      "u": "https://global.jaxa.jp/press/2016/02/20160217_h2af30.html"
+    },
     {
       "l": "MHI — H-IIA launch service, past missions",
       "u": "https://www.mhi.com/business/products-services/space-defense/launch-service/past-missions"

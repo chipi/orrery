@@ -31,6 +31,27 @@ export interface JourneyTimeline {
    *  ~7-min EDL is dense in real time, so it gets a deliberate tail slice to
    *  stay scrubbable. 0 = the mission doesn't land (orbiter). Default 0. */
   descentScrubberFraction: number;
+  /** When set, the cruise band is even in log(1 + days / this), the pace an L2 cruise plays at
+   *  (`l2PlayRateDaysPerS`), so the playhead crosses the band at one speed and the first days get
+   *  their share instead of a sliver. Absent = linear in days. */
+  cruisePaceDays?: number;
+}
+
+/** Share of the cruise band (0..1) at `days` into it: linear, or log-paced (`cruisePaceDays`). */
+export function cruiseBandShare(days: number, tl: JourneyTimeline): number {
+  const T = tl.cruiseDurationDays;
+  if (T <= 0) return 1;
+  const d = Math.min(T, Math.max(0, days));
+  const P = tl.cruisePaceDays;
+  return P && P > 0 ? Math.log1p(d / P) / Math.log1p(T / P) : d / T;
+}
+
+/** Inverse of {@link cruiseBandShare}: the cruise day at band share `f`. */
+export function cruiseBandDays(f: number, tl: JourneyTimeline): number {
+  const T = tl.cruiseDurationDays;
+  const c = Math.min(1, Math.max(0, f));
+  const P = tl.cruisePaceDays;
+  return P && P > 0 ? P * Math.expm1(c * Math.log1p(T / P)) : c * T;
 }
 
 /** A resolved instant on the journey. */
@@ -54,6 +75,7 @@ export function makeTimeline(
   ascentScrubberFraction = DEFAULT_ASCENT_FRACTION,
   descentDurationS = 0,
   descentScrubberFraction = 0,
+  cruisePaceDays?: number,
 ): JourneyTimeline {
   const fA = Math.min(0.9, Math.max(0.01, ascentScrubberFraction));
   // The descent tail can't overrun the cruise: cap so ascent + descent ≤ 0.95.
@@ -64,6 +86,7 @@ export function makeTimeline(
     ascentScrubberFraction: fA,
     descentDurationS: Math.max(0, descentDurationS),
     descentScrubberFraction: Math.max(0, fD),
+    ...(cruisePaceDays && cruisePaceDays > 0 ? { cruisePaceDays } : {}),
   };
 }
 
@@ -83,7 +106,7 @@ export function scrubberToPoint(u: number, tl: JourneyTimeline): ClockPoint {
     return {
       phase: 'cruise',
       ascentT: tl.ascentDurationS,
-      cruiseMetDays: f * tl.cruiseDurationDays,
+      cruiseMetDays: cruiseBandDays(f, tl),
       descentT: 0,
     };
   }
@@ -109,7 +132,7 @@ export function pointToScrubber(p: ClockPoint, tl: JourneyTimeline): number {
     const f = tl.descentDurationS > 0 ? (p.descentT ?? 0) / tl.descentDurationS : 1;
     return Math.min(1, Math.max(cruiseEnd, cruiseEnd + f * fD));
   }
-  const f = tl.cruiseDurationDays > 0 ? p.cruiseMetDays / tl.cruiseDurationDays : 1;
+  const f = cruiseBandShare(p.cruiseMetDays, tl);
   return Math.min(cruiseEnd, Math.max(fA, fA + f * (cruiseEnd - fA)));
 }
 
@@ -217,9 +240,12 @@ export function cruiseDate(departureDate: string, cruiseMetDays: number): string
 /** Format a descent time as `E+MM:SS` (from the entry interface). */
 export function formatDescentClock(descentT: number): string {
   const abs = Math.max(0, descentT);
-  const mm = Math.floor(abs / 60);
+  const hh = Math.floor(abs / 3600);
+  const mm = Math.floor((abs % 3600) / 60);
   const ss = Math.floor(abs % 60);
-  return `E+${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+  const ms = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+  // Hours only once a landed beat's real time is past one (Yutu rolled off 7 h after touchdown).
+  return hh > 0 ? `E+${hh}:${ms}` : `E+${ms}`;
 }
 
 /** Phase-dispatched readout: `T+MM:SS` ascent, `T+NNNd` cruise, `E+MM:SS` descent. */

@@ -1,8 +1,16 @@
 import * as THREE from 'three';
 import { buildInterplanetarySpacecraft } from '$lib/three/interplanetary-spacecraft-models';
 import { buildLanderCruiseCraft } from '$lib/three/lander-cruise-models';
-import { fitCraft, flyCraft, flyCraftSource, preloadFlyCraft } from '$lib/three/fly-craft';
+import {
+  CRUISE_LM,
+  fitCraft,
+  flyCruiseCraft,
+  flyCraftSource,
+  lmFliesHome,
+  preloadFlyCraft,
+} from '$lib/three/fly-craft';
 import { buildTubeFromPoints } from '$lib/three/glow-line';
+import { phaseIndexAt } from '$lib/orbital/sample-cislunar-spacecraft';
 import { onLayerChange } from '$lib/science-layers';
 import { isScienceLensOn, onScienceLensChange } from '$lib/science-lens';
 import {
@@ -19,6 +27,7 @@ import {
   LUNAR_LOCAL_PHASE_TYPES,
   buildCislunarStarField,
   buildCislunarLineMaterial,
+  fitCislunarLine,
   buildCislunarSpacecraftSprite,
   buildAnnotationSprite,
 } from '$lib/three/fly-cislunar-overlays';
@@ -122,6 +131,7 @@ export function buildCislunarReactiveOverlays(
       new THREE.BufferGeometry(),
       buildCislunarLineMaterial(CISLUNAR_PHASE_COLORS[type] ?? 0xffffff),
     );
+    fitCislunarLine(line);
     if (LUNAR_LOCAL_PHASE_TYPES.has(type)) {
       cislunarMoonFrameGroup.add(line);
     } else {
@@ -132,6 +142,9 @@ export function buildCislunarReactiveOverlays(
   }
 
   const { sprite: cislunarSpacecraft } = buildCislunarSpacecraftSprite();
+  // `crewViewHide`: left out of a view from inside the craft (the Earthrise shot).
+  cislunarSpacecraft.userData.crewViewHide = true;
+  cislunarSpacecraft.name = 'cislunar-craft';
   scene.add(cislunarSpacecraft);
 
   // The mission's 3D craft rides the glyph's position at the glyph's on-screen size, nose along
@@ -146,7 +159,7 @@ export function buildCislunarReactiveOverlays(
       craftModel = null;
     }
     // The mission's central model (fly-craft.ts) when it has one, else the older builders.
-    const shown = flyCraft(missionId);
+    const shown = flyCruiseCraft(missionId);
     const built =
       (shown ? fitCraft(shown, 2) : null) ??
       buildLanderCruiseCraft(missionId) ??
@@ -163,6 +176,7 @@ export function buildCislunarReactiveOverlays(
     const holder = new THREE.Group();
     holder.add(built);
     holder.renderOrder = 999;
+    holder.userData.crewViewHide = true;
     holder.visible = cislunarSpacecraft.visible;
     scene.add(holder);
     craftModel = holder;
@@ -198,7 +212,7 @@ export function buildCislunarReactiveOverlays(
         position: tliPhase.points[0],
         line1: 'TLI',
         line2: `${tliDv.toFixed(2)} km/s`,
-        accent: '#ffd166',
+        accent: '#e9dcb8',
       });
     }
 
@@ -211,7 +225,7 @@ export function buildCislunarReactiveOverlays(
         position: last,
         line1: 'PERISELENE',
         line2: `${profile.lunar_arrival.periselene_km.toLocaleString()} km`,
-        accent: '#ff9933',
+        accent: '#f0cfae',
       });
     }
 
@@ -225,7 +239,7 @@ export function buildCislunarReactiveOverlays(
         position: lunarPhase.points[0],
         line1: 'LOI',
         line2: `${loiDv.toFixed(2)} km/s`,
-        accent: '#c77dff',
+        accent: '#d2c6ee',
       });
     }
 
@@ -236,7 +250,7 @@ export function buildCislunarReactiveOverlays(
         position: teiPhase.points[0],
         line1: 'TEI',
         line2: `${teiDv.toFixed(2)} km/s`,
-        accent: '#06d6a0', // a3-keep: trajectory phase colour, palette review at the end
+        accent: '#b9d8e8',
       });
     }
 
@@ -247,6 +261,7 @@ export function buildCislunarReactiveOverlays(
         a.position.y * scaleCislunar + 2,
         a.position.z * scaleCislunar,
       );
+      sprite.userData.crewViewHide = true;
       scene.add(sprite);
       cislunarAnnotations.push(sprite);
     }
@@ -310,7 +325,14 @@ export function buildCislunarReactiveOverlays(
       else if (met_days <= phase.start_met_days) progress = 0;
       else if (met_days >= phase.end_met_days) progress = 1;
       else progress = (met_days - phase.start_met_days) / span;
-      mat.uniforms.uProgress.value = progress;
+      // The line is drawn by point index; on a coast that runs ahead of time near perigee.
+      const last = phase.points.length - 1;
+      const atIndex = last > 0 ? phaseIndexAt(phase, progress) / last : progress;
+      // Past the phase's end the wake keeps running off its tail, so a finished leg fades to a
+      // trace rather than keeping a bright stub where the craft left it.
+      const over =
+        span > 0 && met_days > phase.end_met_days ? (met_days - phase.end_met_days) / span : 0;
+      mat.uniforms.uProgress.value = atIndex + Math.min(over, 0.5);
     }
   }
 
@@ -326,7 +348,7 @@ export function buildCislunarReactiveOverlays(
     const span = phase.end_met_days - phase.start_met_days;
     const t = span > 0 ? Math.max(0, Math.min(1, (met_days - phase.start_met_days) / span)) : 0;
     const last = phase.points.length - 1;
-    const f = t * last;
+    const f = phaseIndexAt(phase, t);
     const i = Math.min(last - 1, Math.max(0, Math.floor(f)));
     const frac = f - i;
     const a = phase.points[i];
@@ -347,6 +369,9 @@ export function buildCislunarReactiveOverlays(
       (a.z + (b.z - a.z) * frac + offsetZ) * scaleCislunar,
     );
     if (craftModel) {
+      // The CSM flies home alone: the ascent stage was left in lunar orbit before TEI.
+      const lm = craftModel.getObjectByName(CRUISE_LM);
+      if (lm) lm.visible = phase.type !== 'tei_coast' || lmFliesHome(craftMissionId);
       craftModel.position.copy(cislunarSpacecraft.position);
       // The camera controller sizes the glyph to a constant on-screen size; the craft follows it,
       // but close to the Moon it stays an accent: at most ~half the Moon's radius long (Apollo's

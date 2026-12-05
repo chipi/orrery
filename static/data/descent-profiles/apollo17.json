@@ -6,6 +6,7 @@
     "lat": 20.19,
     "lon": 30.77
   },
+  "touchdownUtc": "1972-12-11T19:54:58Z",
   "entryState": {
     "altitudeM": 15000,
     "velocityMs": 1695,
@@ -50,6 +51,10 @@
     {
       "l": "Apollo 17 Mission Report (NASA JSC-07904)",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-096C"
+    },
+    {
+      "l": "Touchdown time: NASA SP-4029, Apollo by the Numbers: LM lunar landing table: touchdown GET 110:21:58 + liftoff 05:33:00 GMT",
+      "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-27_LM_Lunar_Landing.htm"
     }
   ]
 }

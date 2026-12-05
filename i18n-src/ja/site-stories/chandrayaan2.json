@@ -1,0 +1,61 @@
+{
+  "intro": "Chandrayaan-2はインドの2番目の月ミッションで、オービター、着陸機Vikram、探査車Pragyanが2019年7月22日にまとめて打ち上げられました。一体となった探査機は8月20日に月周回軌道に入り、Vikramは9月2日に分離しました。2019年9月6日(インドでは9月7日)、Vikramは南極付近の、Manzinus CとSimpelius Nのクレーターの間にある地点に向けて動力降下を開始しました。減速フェーズで設計より大きく減速し、地上約2.1 km付近で通信が途絶え、目標から約500 m以内に硬着陸しました。オービターは着陸に関わっておらず、現在も月周回軌道で稼働しています。",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "ハードウェア",
+      "subtitle": "オービター、着陸機Vikram、探査車Pragyan — 打ち上げ時の質量3.85 t",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/01.webp",
+          "caption": "打ち上げ前、シュリーハリコータのクリーンルームにあるChandrayaan-2のオービター。8基の観測機器を搭載し、高度100 kmの極軌道から月の地図を作るために造られました。"
+        },
+        {
+          "src": "/images/missions/chandrayaan2/02.webp",
+          "caption": "オービターの上に取り付けられた着陸機Vikram。2019年9月2日に月周回軌道でVikramが分離するまで、2機は1機の探査機として飛行しました。"
+        },
+        {
+          "src": "/images/fleet-galleries/vikram-cy2/02.webp",
+          "caption": "スロープを倒した状態のVikram。6輪の探査車Pragyanは着陸機の内部に収まっており、着陸後はこのスロープを降りて走行する予定でした。"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "打ち上げ",
+      "subtitle": "2019年7月22日 — シュリーハリコータからGSLV Mk IIIで打ち上げ",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/05.webp",
+          "caption": "サティシュ・ダワン宇宙センターの第2発射台から離昇するGSLV Mk III。その後Chandrayaan-2は、8月14日に月へ向かうまで、地球周回軌道を段階的に引き上げました。"
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "接近",
+      "subtitle": "2019年8月20日からの月周回軌道",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/06.webp",
+          "caption": "探査機が月周回軌道に入った翌日の2019年8月21日、Vikramに搭載されたLI4カメラが約2,650 kmの距離から撮影した月。"
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "月面",
+      "subtitle": "南緯70.9°付近の墜落地点 — 2019年9月6日",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/03.webp",
+          "caption": "アマチュアのShanmuga Subramanianが画像の中に最初の破片を見つけたことを受けて、NASAのLunar Reconnaissance Orbiterが墜落地点を確認しました。地図には、衝突点、破片(緑)、乱された土壌(青)が示されています。"
+        },
+        {
+          "src": "/images/missions/chandrayaan2/04.webp",
+          "caption": "墜落前後のLRO画像の比を取ると、暗い放射状の筋によって衝突点が、その周囲にVikramが乱した土壌の明るい暈によって影響範囲が分かります。"
+        }
+      ]
+    }
+  ]
+}

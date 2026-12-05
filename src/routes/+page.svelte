@@ -66,7 +66,7 @@
   // Title + description come from message catalogue; route is the
   // canonical app path.
   // Card order matches the Nav (Nav.svelte): explore · missions · fleet ·
-  // plan · fly · earth · moon · mars · venus · iss · tiangong · science.
+  // plan · fly · earth · moon · mars · venus · iss · tiangong · mir · science.
   // Sectioned landing grid (IA.md §home-cards, 2026-08). The home page is a
   // DISCOVERY surface, not the compact wayfinding nav — so it shows every leaf
   // destination with its own rich card, grouped under headers that mirror the nav
@@ -167,6 +167,24 @@
       glyph: 'tiangong',
       title: m.landing_card_tiangong_title(),
       desc: m.landing_card_tiangong_desc(),
+    },
+    {
+      route: '/mir',
+      glyph: 'mir',
+      title: m.landing_card_mir_title(),
+      desc: m.landing_card_mir_desc(),
+    },
+    {
+      route: '/skylab',
+      glyph: 'skylab',
+      title: m.landing_card_skylab_title(),
+      desc: m.landing_card_skylab_desc(),
+    },
+    {
+      route: '/salyut-7',
+      glyph: 'salyut-7',
+      title: m.landing_card_salyut7_title(),
+      desc: m.landing_card_salyut7_desc(),
     },
     {
       route: '/live',

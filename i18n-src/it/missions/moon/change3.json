@@ -10,14 +10,14 @@
     {
       "met": 14,
       "label": "Operazioni in superficie del rover Yutu",
-      "description": "Yutu («Coniglio di giada») è sceso dalla rampa del lander il 15 dicembre 2013 e ha percorso circa 114 m prima che un guasto meccanico lo fermasse al 42° giorno. Il lander ha proseguito la scienza in superficie per anni; Yutu ha continuato a trasmettere dal punto in cui si era fermato."
+      "description": "Yutu («Coniglio di giada») scese dalla rampa del lander alle 20:35 UTC del 2013-12-14, 7 h 24 min dopo l'atterraggio; il 15 dicembre lander e rover si fotografarono a vicenda. Yutu percorse 114,8 m prima che un guasto meccanico lo fermasse, 42 giorni dopo l'atterraggio; il lander continuò a funzionare per anni."
     }
   ],
   "events": [
     { "met": 0, "label": "LANCIO", "note": "Long March 3B da Xichang, 2013-12-01.", "type": "nominal" },
     { "met": 0.01, "label": "TLI", "note": "Iniezione trans-lunare diretta con lo stadio superiore dell'LM-3B.", "type": "nominal" },
     { "met": 5, "label": "INSERIMENTO IN ORBITA LUNARE", "note": "Cattura in orbita lunare circolare a 100 km il 2013-12-06.", "type": "nominal" },
-    { "met": 13, "label": "ATTERRAGGIO", "note": "Allunaggio morbido nel Mare Imbrium il 2013-12-14. Primo allunaggio morbido dai tempi di Luna 24 (1976). Il rover Yutu viene rilasciato dopo alcune ore.", "type": "nominal" }
+    { "met": 13, "label": "ATTERRAGGIO", "note": "Atterrato nel Mare Imbrium alle 13:11 UTC del 2013-12-14, dopo 12 minuti di discesa a motore da 15 km e un breve volo stazionario a 100 m per scegliere un punto sgombro. Il primo allunaggio morbido dai tempi di Luna 24 nel 1976; la Cina divenne il terzo paese a posarsi sulla Luna.", "type": "nominal" }
   ],
   "vehicle_stage": "Long March 3B/E con stadio superiore YZ-1"
 }

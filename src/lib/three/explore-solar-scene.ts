@@ -2,7 +2,12 @@ import * as THREE from 'three';
 import { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
-import { PLANETS, type PlanetVisual, type SatelliteDef } from '$lib/explore-scene';
+import {
+  PLANETS,
+  planetSceneOrbit,
+  type PlanetVisual,
+  type SatelliteDef,
+} from '$lib/explore-scene';
 import { ASTEROID_BELT_R, KUIPER_BELT_R } from '$lib/orbit-regime-geometry';
 import { buildDirectionLabelSprite } from '$lib/three/iconic-trajectory';
 import { onLayerChange } from '$lib/science-layers';
@@ -38,7 +43,6 @@ export interface ExploreSmallBody {
   a: number;
   e: number;
   T: number;
-  L0: number;
   incl: number;
   color: string;
   radius_km?: number;
@@ -179,14 +183,10 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
   // the entire planets layer (rings + bodies) in lockstep.
   const planetOrbitLines: THREE.LineLoop[] = [];
   PLANETS.forEach((p) => {
-    const inc = (p.inc * Math.PI) / 180;
     const pts: THREE.Vector3[] = [];
-    for (let i = 0; i <= 128; i++) {
-      const a = (i / 128) * Math.PI * 2;
-      const x = Math.cos(a) * p.orbitR;
-      const zf = Math.sin(a) * p.orbitR;
-      pts.push(new THREE.Vector3(x, zf * Math.sin(inc), zf * Math.cos(inc)));
-    }
+    // The real orbit (the elements as they stand today), so the planet rides its ring.
+    for (const [x, y, z] of planetSceneOrbit(p.id, Date.now()))
+      pts.push(new THREE.Vector3(x, y, z));
     // 2026-06-03 user direction: "Make planet orbits look more
     // like moon orbits (more visible)." Bumped opacity 0.06 → 0.25
     // and tinted the line pale-blue to match the moon-orbit style.
@@ -194,7 +194,9 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
     const mat = new THREE.LineBasicMaterial({
       color: 0xc0d0ff,
       transparent: true,
-      opacity: 0.4,
+      // 2026-12-04: 0.4 → 0.16 with the ORBITS layer: the rings are a reference, quieter than
+      // the bodies and the mission paths.
+      opacity: 0.16,
       depthWrite: false,
     });
     const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
@@ -386,24 +388,41 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
         // F ring outer halo — diffuse.
         { inner: 0.94, outer: 1.0, color: 0xe4d191, opacity: 0.28 },
       ];
-      for (const b of ringBands) {
-        const rg = new THREE.RingGeometry(r0 + b.inner * span, r0 + b.outer * span, 96);
-        const rm = new THREE.MeshBasicMaterial({
-          color: b.color,
-          transparent: true,
-          opacity: b.opacity,
-          side: THREE.DoubleSide,
-          depthWrite: false,
-        });
-        const ringMesh = new THREE.Mesh(rg, rm);
-        // PRD-023 Slice A — ring bands cast the shadow that lands on
-        // Saturn's cloud tops. The Cassini Division + Encke Gap bands
-        // also cast, but their low opacity means the shadow they
-        // produce reads as a faint break in the main ring shadow —
-        // matches the real photographic look.
-        ringMesh.castShadow = true;
-        ringsGroup.add(ringMesh);
+      // One mesh, coloured per vertex ring: each band breaks into ringlets of slightly varying
+      // brightness and density, the way the real rings look in a photograph. Six flat discs
+      // read as painted stripes.
+      const RINGLETS = 96;
+      const ringletHash = (n: number) => {
+        const x = Math.sin(n * 12.9898) * 43758.5453;
+        return x - Math.floor(x);
+      };
+      const rg = new THREE.RingGeometry(r0, rOuter, 128, RINGLETS);
+      const rPos = rg.attributes.position;
+      const rgba = new Float32Array(rPos.count * 4);
+      const bandColor = new THREE.Color();
+      for (let i = 0; i < rPos.count; i++) {
+        const f = (Math.hypot(rPos.getX(i), rPos.getY(i)) - r0) / span;
+        const b =
+          ringBands.find((x) => f >= x.inner && f <= x.outer) ?? ringBands[ringBands.length - 1];
+        const k = Math.round(f * RINGLETS);
+        const shade = 0.88 + 0.12 * ringletHash(k);
+        bandColor.setHex(b.color).multiplyScalar(shade);
+        rgba.set(
+          [bandColor.r, bandColor.g, bandColor.b, b.opacity * (0.82 + 0.18 * ringletHash(k + 7))],
+          i * 4,
+        );
       }
+      rg.setAttribute('color', new THREE.BufferAttribute(rgba, 4));
+      const rm = new THREE.MeshBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      const ringMesh = new THREE.Mesh(rg, rm);
+      // PRD-023 Slice A — the ring casts the shadow that lands on Saturn's cloud tops.
+      ringMesh.castShadow = true;
+      ringsGroup.add(ringMesh);
       ringsGroup.rotation.x = Math.PI / 2.2;
       group.add(ringsGroup);
     }
@@ -792,6 +811,7 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
     // soft halo on the silhouette rather than a colored sphere
     // covering the planet. Hidden by default; same reveal gating as
     // the satellite layer flips it on at close zoom.
+    addLitRim(mat, p.halo?.color ?? p.color3);
     let haloMesh: THREE.Mesh | null = null;
     let haloMaterial: THREE.MeshBasicMaterial | null = null;
     if (p.halo) {
@@ -1197,7 +1217,9 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
       new THREE.LineBasicMaterial({
         color: trajColor,
         transparent: true,
-        opacity: b.type === 'interstellar' ? 0.4 : 0.35,
+        // Quieter than the planet orbits (0.4): two dozen small-body ellipses at the planets'
+        // weight tangled the solar system into a wire ball, worst on a phone.
+        opacity: b.type === 'interstellar' ? 0.28 : 0.1,
         depthWrite: false,
       }),
     );
@@ -1355,5 +1377,26 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
     tmpWorldPos,
     updatePlanetLods,
     updateSatellites,
+  };
+}
+
+/**
+ * A thin rim of light on a planet's sunlit limb (shot language T6): grazing-angle pixels brighten
+ * in the planet's own tint, weighted by the direct sunlight the pixel receives, so the night limb
+ * stays dark (P2, one source) and the planet reads as a sphere against the sky.
+ */
+function addLitRim(mat: THREE.MeshStandardMaterial, tint: THREE.ColorRepresentation): void {
+  const uRimColor = { value: new THREE.Color(tint).lerp(new THREE.Color(0xffffff), 0.45) };
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uRimColor = uRimColor;
+    shader.fragmentShader = shader.fragmentShader
+      .replace('void main() {', 'uniform vec3 uRimColor;\nvoid main() {')
+      .replace(
+        '#include <lights_fragment_end>',
+        `#include <lights_fragment_end>
+        float rimGrazing = pow(1.0 - saturate(dot(geometryNormal, geometryViewDir)), 3.0);
+        float rimLit = saturate(dot(reflectedLight.directDiffuse, vec3(4.0)));
+        totalEmissiveRadiance += uRimColor * rimGrazing * rimLit * 0.4;`,
+      );
   };
 }

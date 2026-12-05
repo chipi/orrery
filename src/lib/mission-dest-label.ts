@@ -8,6 +8,8 @@ const MISSION_DEST: Record<string, () => string> = {
   COMET: m.lib_filter_dest_comet,
   EARTH: m.lib_filter_dest_earth,
   JUPITER: m.lib_filter_dest_jupiter,
+  L2: m.lib_filter_dest_l2,
+  L1: m.lib_filter_dest_l1,
   MARS: m.lib_filter_dest_mars,
   MOON: m.lib_filter_dest_moon,
   NEPTUNE: m.lib_filter_dest_neptune,

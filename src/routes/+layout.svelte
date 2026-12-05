@@ -105,6 +105,24 @@
       href: '/tiangong',
       keywords: 'space station modules china',
     },
+    {
+      id: 'mir',
+      label: m.nav_mir(),
+      href: '/mir',
+      keywords: 'space station modules russia soviet shuttle',
+    },
+    {
+      id: 'skylab',
+      label: m.nav_skylab(),
+      href: '/skylab',
+      keywords: 'space station modules nasa apollo telescope 1973',
+    },
+    {
+      id: 'salyut-7',
+      label: m.nav_salyut7(),
+      href: '/salyut-7',
+      keywords: 'space station soviet salyut soyuz kosmos 1686 rescue 1985',
+    },
     { id: 'science', label: m.nav_science(), href: '/science', keywords: 'encyclopedia physics' },
   ]);
 
@@ -122,8 +140,33 @@
   // Scene routes whose bottom-left HUD (dock, legend) crowds the full strip: it goes
   // compact (More button) below 1450 px.
   const COMPACT_FOOTER_ROUTES = ['/explore', '/mars', '/moon', '/venus'];
+  // The full-screen scenes keep the floating strip (there is no page end to put it at). Every other
+  // page ends with it in the flow, so it never covers content as the page scrolls under it
+  // (operator 2026-11-25, F2; UXS-013 amendment).
+  const SCENE_FOOTER_ROUTES = [
+    '/explore',
+    '/worlds',
+    '/earth',
+    '/moon',
+    '/mars',
+    '/venus',
+    '/iss',
+    '/tiangong',
+    '/mir',
+    '/skylab',
+    '/salyut-7',
+    '/fly',
+    '/plan',
+  ];
+  // Pages that scroll inside their own full-height pane (the /science layout): the window never
+  // scrolls, so an in-flow strip would sit below the fold behind a second scroll. They float it.
+  const PANE_FOOTER_PREFIXES = ['/science'];
+  let footerInFlow = $derived(
+    !SCENE_FOOTER_ROUTES.includes(seoRoute) &&
+      !PANE_FOOTER_PREFIXES.some((p) => seoRoute === p || seoRoute.startsWith(`${p}/`)),
+  );
   let footerCompact = $derived(
-    narrow1000 || (narrowExplore && COMPACT_FOOTER_ROUTES.includes(seoRoute)),
+    !footerInFlow && (narrow1000 || (narrowExplore && COMPACT_FOOTER_ROUTES.includes(seoRoute))),
   );
   let canonicalHref = $derived(canonicalUrl(seoRoute, activeLocale));
   // Card share stubs (#547, /c/*) and the OAuth callback are en-US-only pages
@@ -556,6 +599,7 @@
   </main>
   <footer
     class="site-footer"
+    class:in-flow={footerInFlow}
     class:immersive-hidden={immersiveMode.active}
     class:more-open={footerMoreOpen}
     aria-label={m.footer_aria()}
@@ -712,6 +756,18 @@
     inset-inline-end: 10px;
     z-index: 35;
     pointer-events: none;
+  }
+  /* A content page: the strip ends the page, right-aligned (start-aligned in RTL), and wraps in a
+     narrow window instead of folding into a More popover. */
+  .site-footer.in-flow {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    padding: 32px 10px max(10px, env(safe-area-inset-bottom));
+  }
+  .site-footer.in-flow .footer-menu {
+    flex-wrap: wrap;
+    row-gap: 2px;
   }
   /* An open More popover must out-stack the explore time dock (z-index 40). */
   .site-footer.more-open {

@@ -1,7 +1,16 @@
 {
+  "crew": [
+    { "name": "릭 허즈번드", "surname": "허즈번드" },
+    { "name": "윌리엄 맥콜", "surname": "맥콜" },
+    { "name": "데이비드 브라운", "surname": "브라운" },
+    { "name": "칼파나 촐라", "surname": "촐라" },
+    { "name": "마이클 앤더슨", "surname": "앤더슨" },
+    { "name": "로럴 클라크", "surname": "클라크" },
+    { "name": "일란 라몬", "surname": "라몬" }
+  ],
   "name": "STS-107",
   "vehicle": "Space Shuttle Columbia (OV-102)",
-  "payload": "SPACEHAB 연구용 이중 모듈(실험 80건 이상); 승무원 7명",
+  "payload": "SPACEHAB 연구용 이중 모듈(실험 80건 이상)",
   "delta_v": "~9.4 km/s (저궤도)",
   "type": "유인 연구 비행 · 재진입 중 상실",
   "first": "16일간의 과학 비행은 Columbia가 재진입 중 상실되면서 끝났다",

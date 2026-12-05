@@ -1,0 +1,54 @@
+{
+  "name": "Gaia",
+  "vehicle": "Soyuz-STB/Fregat-MT",
+  "payload": "Gaia, 2.034 kg na decolagem: dois telescópios que dividem um plano focal de 106 CCDs, atrás de um escudo solar de 10,5 m",
+  "delta_v": "~12,5 km/s (para uma transferência rumo ao ponto L2 Sol-Terra; estimativa)",
+  "type": "MAPA ESTELAR DA VIA LÁCTEA · REALIZADA",
+  "first": "Construiu o que a ESA chama de o maior e mais preciso mapa 3D da Via Láctea",
+  "description": "Gaia, o observatório de mapeamento estelar da ESA, deixou Kourou, na Guiana Francesa, em um Soyuz com um estágio superior Fregat em 19 de dezembro de 2013 às 09:12 UTC. O Fregat queimou duas vezes, com uma fase de inércia de cerca de nove minutos entre elas, e soltou o Gaia 42 minutos após a decolagem, a caminho do ponto L2 Sol-Terra, a cerca de 1,5 milhão de km além da Terra, no lado oposto ao Sol. Cerca de uma hora e meia após o lançamento o Gaia já havia se voltado para o Sol e desdobrado seu escudo solar de 10,5 m em uma sequência automática de dez minutos, e em 20 de dezembro uma manobra de 23,5 m/s ajustou o lançamento. Diferentemente do Webb e do Euclid, o Gaia tinha uma grande queima a fazer no fim: uma queima de quase duas horas na noite de 7 de janeiro de 2014 e uma pequena em 14 de janeiro, 166,3 m/s no total, o puseram em uma órbita de Lissajous ao redor de L2. De lá ele mapeou quase dois bilhões de objetos, a maioria estrelas da nossa Galáxia, medindo as distâncias e os movimentos da maioria deles, até a ESA desligá-lo em março de 2025.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANÇAMENTO",
+      "note": "Soyuz-STB/Fregat-MT (VS06) da plataforma ELS, Kourou, 19 de dezembro de 2013, 09:12 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.001366,
+      "label": "PROPULSORES SE SEPARAM",
+      "note": "Os quatro propulsores laterais se soltaram 1 min 58 s após a decolagem.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.029155,
+      "label": "GAIA SE SEPARA",
+      "note": "41 min 59 s após a decolagem, depois de duas queimas do Fregat.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0611,
+      "label": "ESCUDO SOLAR DESDOBRADO",
+      "note": "Desdobrado em 10 min, concluído cerca de 88 min após o lançamento.",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "CORREÇÃO DE CURSO",
+      "note": "20 de dezembro: 23,5 m/s para ajustar o lançamento.",
+      "type": "nominal"
+    },
+    {
+      "met": 19.5,
+      "label": "QUEIMA DE INSERÇÃO EM L2",
+      "note": "Noite de 7 de janeiro de 2014: uma queima de quase duas horas.",
+      "type": "nominal"
+    },
+    {
+      "met": 26.26,
+      "label": "INSERÇÃO CONCLUÍDA",
+      "note": "14 de janeiro, por volta das 15:30 UTC: 166,3 m/s no total.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "estágio superior Fregat"
+}

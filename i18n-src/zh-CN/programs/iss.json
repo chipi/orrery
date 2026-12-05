@@ -91,6 +91,7 @@
     }
   ],
   "link_labels": {
+    "/iss": "国际空间站 — 3D 空间站",
     "/earth": "地球 — 轨道、交会对接与发射场",
     "/fleet?id=iss": "航天器 — 国际空间站",
     "/programs/mir": "Mir — 国际空间站继承的空间站",

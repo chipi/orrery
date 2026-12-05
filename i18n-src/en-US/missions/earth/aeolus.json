@@ -1,0 +1,42 @@
+{
+  "name": "Aeolus",
+  "vehicle": "Vega (VV12)",
+  "payload": "Aeolus wind-profiling Doppler lidar satellite (ALADIN), 1,360 kg including 266 kg of fuel",
+  "delta_v": "Not published; launched into a Sun-synchronous orbit at about 320 km",
+  "type": "WIND LIDAR · FLOWN",
+  "first": "ESA's first satellite to profile Earth's wind on a global scale, and the first assisted reentry of its kind, in ESA's words",
+  "description": "Aeolus, ESA's wind-profiling lidar satellite, left Kourou on a Vega on 22 August 2018 at 21:20 UTC and was released 55 minutes later into a Sun-synchronous orbit about 320 km up, heading north from the launch site. It carried one instrument, a Doppler lidar that measured wind from space on a global scale. It was planned to last 3 years and flew almost 5. From 19 June 2023 ESA stopped holding it at 320 km and let it fall, and on 24 July, at 280 km, ESA began a series of burns with the fuel left. The last, on 28 July, took it from 150 km to 120 km. ESA calls it the first assisted reentry of its kind, for a satellite not designed for one: it entered over Antarctica and ESA says the risk from surviving fragments was made 150 times lower than from a natural reentry.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Vega VV12 from Kourou, 22 August 2018, 21:20 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0382,
+      "label": "AEOLUS SEPARATES",
+      "note": "54 min 57 s after liftoff, at about 320 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 1762,
+      "label": "ORBIT DECAYS",
+      "note": "From 19 June 2023 ESA let it fall from 320 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 1797,
+      "label": "REENTRY BURNS BEGIN",
+      "note": "24 July 2023, at 280 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 1801,
+      "label": "ASSISTED REENTRY",
+      "note": "28 July 2023; last burn from 150 km to 120 km; entered over Antarctica.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Vega AVUM fourth stage"
+}

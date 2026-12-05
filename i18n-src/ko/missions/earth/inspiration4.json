@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "재러드 아이작먼", "surname": "아이작먼" },
+    { "name": "시안 프록터", "surname": "프록터" },
+    { "name": "헤일리 아세노", "surname": "아세노" },
+    { "name": "크리스 셈브로스키", "surname": "셈브로스키" }
+  ],
   "name": "Inspiration4",
   "vehicle": "Falcon 9 Block 5 (B1062.3) + Crew Dragon C207 (Resilience)",
-  "payload": "저궤도 투입 질량 ~12000 kg; 승무원 4명, 직업 우주비행사 없음",
+  "payload": "저궤도 투입 질량 ~12000 kg; Crew Dragon Resilience",
   "delta_v": "~9.4 km/s (저궤도; 585 km 원궤도)",
   "type": "유인 자유비행선 · 비행 완료",
   "first": "최초 전원 민간인 궤도 비행; St. Jude Children's Research Hospital에 2억 4,300만 달러 모금",

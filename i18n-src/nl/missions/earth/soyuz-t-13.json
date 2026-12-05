@@ -1,0 +1,53 @@
+{
+  "crew": [
+    { "name": "Vladimir Dzjanibekov", "surname": "Dzjanibekov" },
+    { "name": "Viktor Savinych", "surname": "Savinych" }
+  ],
+  "name": "Soyuz T-13",
+  "vehicle": "Soyuz-U2 + ruimteschip Soyuz T-13",
+  "payload": "Soyuz T",
+  "delta_v": "~7,8 km/s (LEO)",
+  "type": "BEMANDE RUIMTESTATIONMISSIE · GEVLOGEN",
+  "first": "De eerste koppeling aan een dood ruimtestation, en de bemanning die Salyut 7 weer tot leven bracht",
+  "dispatch": "In februari 1985 antwoordde het lege Salyut 7 niet meer. Vier maanden later vlogen Vladimir Dzjanibekov en Viktor Savinych erheen en vonden het donker en langzaam rollend, met zonnepanelen die alle kanten op wezen. Het station had geen stroom, dus schatten ze de afstand met een handlaserafstandsmeter, vlogen eromheen om de romp te controleren, en Dzjanibekov nam de rolbeweging over en koppelde met de hand. Binnen was het ijskoud, rijp bedekte de wanden en de accu's waren leeg. Ze gingen naar binnen in winterkleding en met bontgevoerde mutsen, en begonnen de accu's op te laden; binnen enkele dagen werkte de standregeling weer en konden bevoorradingsschepen terugkomen. Dzjanibekov ging in september na 112 dagen naar huis; Savinych bleef bij de volgende bemanning.",
+  "description": "Soyuz T-13 bracht Vladimir Dzjanibekov en Viktor Savinych naar Salyut 7, dat sinds februari 1985 geen contact meer had. Een Soyuz-U2 steeg op 1985-06-06 om 06:39:52 UTC op vanaf lanceerplatform 1/5 in Bajkonoer in een baan van 198 x 222 km. Het station was dood en rolde langzaam om zijn lange as; de bemanning schatte de afstand met een handlaserafstandsmeter, vloog eromheen om de romp te inspecteren, en Dzjanibekov nam de rolbeweging over en koppelde op 1985-06-08 om 08:50 UTC met de hand aan de voorste poort, de eerste koppeling aan een dood station. Alle acht accu's waren leeg, twee ervan vernietigd; een uitgevallen sensor in het richtsysteem van de panelen had het opladen verhinderd. De bemanning laadde ze op en op 13 juni werkte de standregeling weer. Op 2 augustus voegden ze tijdens een ruimtewandeling van ongeveer 5 uur het derde paar zonnepaneelverlengingen toe. Soyuz T-14 arriveerde op 18 september; Dzjanibekov vertrok op 25 september met Georgi Gretsjko en landde op 1985-09-26 om 09:51:58 UTC, zo'n 220 km ten noordoosten van Dzjezkazgan, na 112 dagen. Savinych bleef en keerde in november terug met Soyuz T-14.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Soyuz-U2 vanaf lanceerplatform 1/5 in Bajkonoer, 1985-06-06, 06:39:52 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.0904,
+      "label": "REDDINGSKOPPELING",
+      "note": "Koppelt met de hand aan de voorste poort van het donkere, langzaam rollende Salyut 7 om 08:50 UTC op 1985-06-08.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.7223,
+      "label": "STATION HERSTELD",
+      "note": "Op 13 juni werkt de standregeling van het station weer, de accu's zijn opgeladen.",
+      "type": "nominal"
+    },
+    {
+      "met": 56.7223,
+      "label": "RUIMTEWANDELING",
+      "note": "Op 2 augustus voegen Dzjanibekov en Savinych het derde paar zonnepaneelverlengingen toe, zo'n 5 uur buiten.",
+      "type": "nominal"
+    },
+    {
+      "met": 110.8876,
+      "label": "AFKOPPELEN",
+      "note": "Dzjanibekov en Gretsjko verlaten Salyut 7 om 03:58 UTC op 1985-09-25; Savinych blijft aan boord.",
+      "type": "nominal"
+    },
+    {
+      "met": 112.1334,
+      "label": "LANDING",
+      "note": "Landt om 09:51:58 UTC op 1985-09-26 in Kazachstan, zo'n 220 km ten noordoosten van Dzjezkazgan, na 112 dagen.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Soyuz-U2"
+}

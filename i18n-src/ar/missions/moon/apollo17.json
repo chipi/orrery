@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "يوجين سيرنان", "surname": "سيرنان" },
+    { "name": "رون إيفانز", "surname": "إيفانز" },
+    { "name": "هاريسون شميت", "surname": "شميت" }
+  ],
   "name": "Apollo 17",
   "vehicle": "Saturn V (AS-512)",
   "payload": "48609 كغ عند الإطلاق (CSM America + LM Challenger)",

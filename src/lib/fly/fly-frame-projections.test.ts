@@ -6,6 +6,10 @@ import {
   buildPhaseMarkerScreens,
   buildFdPhaseMarkerScreens,
   buildMilestoneScreens,
+  focusMilestones,
+  clearOfCraft,
+  type PhaseMarkerRenderState,
+  type MilestoneRender,
   type FdStage,
 } from './fly-frame-projections';
 
@@ -161,6 +165,26 @@ describe('buildMilestoneScreens', () => {
     expect(out![0].active).toBe(true);
   });
 
+  it('draws none while the ship flies a pass off the arc (a flyby after the arrival)', () => {
+    // New Horizons at Arrokoth sits at the arc's end, under the Pluto arrival chip.
+    const out = buildMilestoneScreens({
+      viewMode: 'heliocentric',
+      container,
+      factory: makeProjectorFactory(container),
+      camera: cam(),
+      mission,
+      simDay: 45,
+      arcTimeline,
+      outPts: [
+        { x: 0, z: 0 },
+        { x: 10, z: 0 },
+      ],
+      retPts: [],
+      offArc: true,
+    });
+    expect(out).toEqual([]);
+  });
+
   it('leaves out events after the flown window', () => {
     const out = buildMilestoneScreens({
       viewMode: 'heliocentric',
@@ -184,5 +208,90 @@ describe('buildMilestoneScreens', () => {
       retPts: [],
     });
     expect(out!.map((m) => m.label)).toEqual(['Perihelion']);
+  });
+});
+
+describe('focusMilestones — the flyby label rules (review call 7)', () => {
+  const m = (label: string, x: number, state: 'past' | 'active' | 'future'): MilestoneRender => ({
+    label,
+    met_days: 0,
+    screen: { x, y: 300, onScreen: true } as MilestoneRender['screen'],
+    active: state === 'active',
+    state,
+  });
+  const set = [
+    m('VENUS', 640, 'past'),
+    m('MERCURY #1', 650, 'active'),
+    m('MERCURY #2', 660, 'future'),
+  ];
+
+  it('marks only the active event while a flyby holds the frame', () => {
+    const out = focusMilestones(set, {
+      activeOnly: true,
+      heroBeat: false,
+      width: 1280,
+      met: 0,
+    });
+    expect(out.map((x) => x.label)).toEqual(['MERCURY #1']);
+  });
+
+  it('keeps the event nearest in time when none is active yet (an establish beat)', () => {
+    const early = [
+      { ...set[0], state: 'past' as const, met_days: 100 },
+      { ...set[2], state: 'future' as const, met_days: 180 },
+      { ...set[2], label: 'LATER', state: 'future' as const, met_days: 400 },
+    ];
+    const out = focusMilestones(early, {
+      activeOnly: true,
+      heroBeat: false,
+      width: 1280,
+      met: 150,
+    });
+    expect(out.map((x) => x.met_days)).toEqual([180]);
+  });
+
+  it('keeps every marker outside a flyby', () => {
+    const out = focusMilestones(set, {
+      activeOnly: false,
+      heroBeat: false,
+      width: 1280,
+      met: 0,
+    });
+    expect(out).toHaveLength(3);
+  });
+
+  // Operator 2026-12-02: the bare diamond left at the hero beat read as an object over Jupiter.
+  // The HUD's ACTIVE row reads the active milestone from this list: it stays, undrawn.
+  it('draws no marker at the hero beat, diamond or label, and keeps the active event', () => {
+    for (const activeOnly of [true, false]) {
+      const out = focusMilestones(set, { activeOnly, heroBeat: true, width: 1280, met: 0 });
+      expect(out.some((x) => x.state === 'active')).toBe(true);
+      expect(out.every((x) => x.markerHidden)).toBe(true);
+    }
+    const shown = focusMilestones(set, { activeOnly: true, heroBeat: false, width: 1280, met: 0 });
+    expect(shown.some((x) => x.markerHidden)).toBe(false);
+  });
+
+  it('runs a label inward near either edge', () => {
+    const out = focusMilestones([m('A', 20, 'past'), m('B', 640, 'past'), m('C', 370, 'past')], {
+      activeOnly: false,
+      heroBeat: false,
+      width: 390,
+      met: 0,
+    });
+    expect(out.map((x) => x.align)).toEqual(['start', 'end', 'end']);
+  });
+});
+
+describe('clearOfCraft: a phase marker never sits over the craft', () => {
+  const at = (x: number, y: number): PhaseMarkerRenderState =>
+    ({ screen: { x, y, onScreen: true } }) as unknown as PhaseMarkerRenderState;
+  it('steps aside a marker whose label would cover the craft (TEI beside Apollo 8)', () => {
+    const [m] = clearOfCraft([at(600, 400)], { x: 700, y: 410 });
+    expect(m.screen.onScreen).toBe(false);
+  });
+  it('keeps markers clear of the craft, and all of them with no craft on screen', () => {
+    expect(clearOfCraft([at(100, 100)], { x: 700, y: 410 })[0].screen.onScreen).toBe(true);
+    expect(clearOfCraft([at(600, 400)], null)[0].screen.onScreen).toBe(true);
   });
 });

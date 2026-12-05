@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "بيت كونراد", "surname": "كونراد" },
+    { "name": "ريشارد جوردن", "surname": "جوردن" },
+    { "name": "ألان بين", "surname": "بين" }
+  ],
   "name": "Apollo 12",
   "vehicle": "Saturn V (AS-507)",
   "payload": "46782 كغ عند الإطلاق (CSM Yankee Clipper (CSM-108) + LM Intrepid (LM-6))",

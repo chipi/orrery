@@ -11,8 +11,7 @@ import * as THREE from 'three';
 import { latLonToUnitSphere } from '../moon-projection';
 import { skyPosition, julianDay } from '../physics/ephemeris';
 import { gmstRad } from '../physics/ephemeris/time';
-import { heliocentric, type PlanetId } from '../physics/ephemeris/planets';
-import { PLANETS, type SolarSystem } from '../explore-scene';
+import { PLANETS, planetScenePosition, type SolarSystem } from '../explore-scene';
 import { propagate } from '$lib/physics/satellite/propagate';
 import { STATION_IDS, type StationId } from '$lib/physics/satellite/stations';
 import type { Tle } from '$lib/physics/satellite/tle';
@@ -151,35 +150,16 @@ export function buildRealNowEarth(
 
 // ── #403 — real-now Explore ──────────────────────────────────────────────────
 
-// explore-scene planet ids that the astronomy ephemeris covers (Pluto is left at
-// its scene position — not in the JPL major-planet set).
-const REAL_IDS = new Set<string>([
-  'mercury',
-  'venus',
-  'earth',
-  'mars',
-  'jupiter',
-  'saturn',
-  'uranus',
-  'neptune',
-]);
-
 /**
- * Move the /explore AR planets to their TRUE current heliocentric positions on
- * the (compressed) orbit rings — the real configuration of the Solar System now.
- * Call periodically so it tracks live. `scale` is the tabletop scale factor.
+ * Move the /explore AR planets to where they really are now: the same JPL-elements position
+ * /explore draws (`planetScenePosition`), on the same real orbit rings, at the tabletop
+ * `scale`. Call periodically so it tracks live.
  */
 export function positionPlanetsRealNow(solar: SolarSystem, scale: number, date: Date): void {
-  const jd = julianDay(date);
   for (const p of PLANETS) {
-    if (!REAL_IDS.has(p.id)) continue;
     const g = solar.planetById.get(p.id);
     if (!g) continue;
-    const h = heliocentric(p.id as PlanetId, jd);
-    const lon = Math.atan2(h.y, h.x); // true heliocentric ecliptic longitude
-    const inc = (p.inc * Math.PI) / 180;
-    const x = Math.cos(lon) * p.orbitR * scale;
-    const zf = Math.sin(lon) * p.orbitR * scale;
-    g.position.set(x, zf * Math.sin(inc), zf * Math.cos(inc));
+    const [x, y, z] = planetScenePosition(p.id, date.getTime());
+    g.position.set(x * scale, y * scale, z * scale);
   }
 }

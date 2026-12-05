@@ -1,0 +1,50 @@
+{
+  "intro": "IM-2 — вторая лунная миссия Intuitive Machines. Её посадочный аппарат Nova-C по имени Athena 6 марта 2025 года совершил посадку на Mons Mouton, примерно в 160 км от южного полюса. Его лазерный высотомер давал зашумлённые показания на всём спуске; аппарат коснулся поверхности быстрее, чем планировалось, и остановился на боку в кратере шириной 20 м, с солнечными панелями, отвёрнутыми от Солнца. Он проработал менее 13 часов.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Аппаратура",
+      "subtitle": "Посадочный аппарат Nova-C Athena и эксперимент NASA по льду PRIME-1",
+      "images": [
+        {
+          "src": "/images/missions/im-2/04.webp",
+          "caption": "Масс-спектрометр MSolo при подготовке в Космическом центре Кеннеди в 2022 году. Вместе с буром TRIDENT он составлял PRIME-1 от NASA, который Athena доставила к южному полюсу на поиски льда."
+        },
+        {
+          "src": "/images/missions/im-2/05.webp",
+          "caption": "Инженеры отрабатывают операции PRIME-1 на симуляции в Космическом центре Кеннеди в ноябре 2023 года."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Запуск",
+      "subtitle": "26 февраля 2025 года — Falcon 9 из Космического центра Кеннеди",
+      "images": [
+        {
+          "src": "/images/missions/im-2/02.webp",
+          "caption": "Falcon 9 на стартовом комплексе 39A за несколько часов до старта. Athena летела вместе с Lunar Trailblazer от NASA и Odin от AstroForge."
+        },
+        {
+          "src": "/images/missions/im-2/03.webp",
+          "caption": "Старт ночью. Athena села на Луну восемь дней спустя."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Поверхность",
+      "subtitle": "Mons Mouton — посадка 6 марта 2025 года",
+      "images": [
+        {
+          "src": "/images/missions/im-2/01.webp",
+          "caption": "Athena, снятая под углом аппаратом Lunar Reconnaissance Orbiter, в точке 84.7906 S, 29.1957 E."
+        },
+        {
+          "src": "/images/fleet-galleries/im-2-athena/01.webp",
+          "caption": "Athena в своём кратере крупным планом, снимок аппарата Lunar Reconnaissance Orbiter."
+        }
+      ]
+    }
+  ]
+}

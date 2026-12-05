@@ -1,7 +1,7 @@
 {
   "name": "Inspiration4",
   "vehicle": "Falcon 9 Block 5 (B1062.3) + Crew Dragon C207 (Resilience)",
-  "payload": "~12000 kg LEO; 4 crew, no professional astronauts",
+  "payload": "~12000 kg LEO; Crew Dragon Resilience",
   "delta_v": "~9.4 km/s (LEO; 585 km circular)",
   "type": "CREWED FREE-FLYER · FLOWN",
   "first": "First all-civilian orbital spaceflight; raised $243M for St. Jude Children's Research Hospital",

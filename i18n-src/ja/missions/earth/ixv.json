@@ -1,0 +1,42 @@
+{
+  "name": "IXV",
+  "vehicle": "Vega (VV04)",
+  "payload": "IXV Intermediate eXperimental Vehicle、全長5 m、約2トンのリフティングボディ型の大気圏突入試験機。300個以上のセンサーを搭載",
+  "delta_v": "非公表；弾道飛行、高度120 kmへ7.5 km/sで突入、これは低軌道からの帰還の速度",
+  "type": "大気圏突入試験機 · 飛行済み",
+  "first": "ESA初のリフティングボディの大気圏突入飛行。100分間の弾道飛行試験で、太平洋への着水と回収で終わった",
+  "description": "ESAのIntermediate eXperimental Vehicle（IXV）は、2015年2月11日13:40 UTCにVegaでクールーを離れ、約18分後に高度約340 kmで分離されて、弾道飛行の経路に入りました。最高で約412 kmに達したあと、高度120 km、速度7.5 km/sで大気圏に突入しました。これは低軌道からの帰還の速度で、表面温度は1,700 °C近くに達しました。全長5 mの機体は自律で飛行し、300個以上のセンサーのデータを記録して、打ち上げの約100分後にガラパゴス諸島の西の太平洋にパラシュートで降りました。船Nos Ariesが回収し、ヨーロッパでの調査に回されました。",
+  "events": [
+    {
+      "met": 0,
+      "label": "打ち上げ",
+      "note": "Vega VV04、クールー、2015年2月11日13:40 UTC。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0125,
+      "label": "IXV分離",
+      "note": "打ち上げの約18分後、高度約340 km。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0222,
+      "label": "最高点",
+      "note": "飛行約32分、高度約412 km。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0444,
+      "label": "大気圏突入",
+      "note": "飛行約64分、高度120 km、7.5 km/s。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0694,
+      "label": "着水",
+      "note": "打ち上げの約100分後、ガラパゴス諸島の西の太平洋；Nos Ariesが回収。",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Vega AVUM第4段"
+}

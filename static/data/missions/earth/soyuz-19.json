@@ -1,0 +1,41 @@
+{
+  "id": "soyuz-19",
+  "agency": "Roscosmos",
+  "agency_full": "Soviet space program",
+  "sector": "gov",
+  "dest": "EARTH",
+  "color": "#CD1F2D",
+  "year": 1975,
+  "status": "FLOWN",
+  "departure_date": "1975-07-15",
+  "arrival_date": "1975-07-21",
+  "transit_days": 6,
+  "round_trip": true,
+  "vehicle": "Soyuz-U (11A511U)",
+  "crew": [
+    { "name": "Alexei Leonov", "surname": "Leonov", "role": "commander" },
+    { "name": "Valery Kubasov", "surname": "Kubasov", "role": "flight-engineer" }
+  ],
+  "payload": "Soyuz 7K-TM with the APAS-75 docking unit",
+  "delta_v": "~7.8 km/s (LEO)",
+  "data_quality": "good",
+  "credit": "© Soviet space program — mission reports. Public domain / CC.",
+  "links": [
+    {
+      "l": "Apollo Soyuz Mission Evaluation Report (NASA JSC-10607)",
+      "u": "https://ntrs.nasa.gov/citations/19760023154",
+      "t": "core"
+    },
+    {
+      "l": "The Partnership: A History of the Apollo-Soyuz Test Project (NASA SP-4209)",
+      "u": "https://history.nasa.gov/SP-4209/toc.htm",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "reconstructed",
+  "fleet_refs": [
+    { "id": "soyuz-u", "role": "launcher" },
+    { "id": "soyuz-7k-ok", "role": "spacecraft" },
+    { "id": "baikonur-1-5", "role": "launch-site" }
+  ]
+}

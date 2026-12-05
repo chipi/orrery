@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "Randy Bresnik", "surname": "Bresnik" },
+    { "name": "Luca Parmitano", "surname": "Parmitano" },
+    { "name": "Frank Rubio", "surname": "Rubio" },
+    { "name": "Andre Douglas", "surname": "Douglas" }
+  ],
   "name": "Artemis III",
   "vehicle": "SLS Block 1 (con un espaciador no propulsor en lugar de la etapa superior)",
-  "payload": "Orion + tripulación de 4 personas; encuentro y acoplamiento con los Starship de prueba y los módulos de aterrizaje Blue Moon en órbita terrestre baja",
+  "payload": "Orion; encuentro y acoplamiento con los Starship de prueba y los módulos de aterrizaje Blue Moon en órbita terrestre baja",
   "delta_v": "~9,4 km/s (hasta LEO)",
   "type": "VUELO DE PRUEBA TRIPULADO · PLANIFICADA",
   "first": "Primera prueba tripulada de los módulos de aterrizaje comerciales — Orion prevé acoplarse a uno o a ambos en órbita terrestre",

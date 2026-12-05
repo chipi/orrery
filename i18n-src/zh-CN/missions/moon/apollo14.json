@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "艾伦·谢泼德", "surname": "谢泼德" },
+    { "name": "斯图尔特·罗萨", "surname": "罗萨" },
+    { "name": "艾德加·米切尔", "surname": "米切尔" }
+  ],
   "name": "Apollo 14",
   "vehicle": "Saturn V (AS-509)",
   "payload": "发射质量 46305 kg（CSM Kitty Hawk (CSM-110) + LM Antares (LM-8)）",

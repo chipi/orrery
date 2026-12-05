@@ -1,0 +1,109 @@
+{
+  "id": "biomass",
+  "agency": "ESA",
+  "agency_full": "European Space Agency (Earth Explorer programme; satellite built by Airbus Defence and Space)",
+  "sector": "gov",
+  "dest": "EARTH",
+  "color": "#003247",
+  "year": 2025,
+  "status": "ACTIVE",
+  "departure_date": "2025-04-29",
+  "arrival_date": "2025-06-23",
+  "transit_days": 55,
+  "round_trip": false,
+  "vehicle": "Vega C (flight VV26)",
+  "payload": "Biomass, a P-band radar satellite for mapping forest biomass, with a 12 m deployable reflector; 1,250 kg including fuel",
+  "delta_v": "~9.8 km/s (polar low Earth orbit; estimate)",
+  "data_quality": "good",
+  "credit": "Sources: ESA, 'Biomass launched to count forest carbon' (liftoff 29 April 2025 at 11:15 CEST, 06:15 local; separation less than an hour later; first signal at 12:28 CEST; the 12 m reflector on a 7.5 m boom); ESA, 'Forest satellite's big antenna opens up' (reflector fully deployed on 7 May 2025, after a three-stage boom deployment of about five minutes a day; six months of commissioning to follow); CNES VV26 mission page (liftoff 09:15 UTC, separation 57 min after liftoff, about 666 km, Sun-synchronous, inclination 98 deg); CNES press release 2025-04-29 (666 km; the 26th Vega-series launch from the Guiana Space Centre and the fourth Vega C flight; Airbus Defence & Space as builder); ESA, 'Biomass satellite returns striking first images' (23 June 2025, the Amazon in northern Brazil; still in commissioning). Wikipedia: first fully polarimetric P-band radar in space, 5-year design life, against 'a minimum of 5.5 years' on ESA's Facts and figures page, which is used, operations start January 2026. Derived, not published: UTC times from the CEST times (09:15 and 10:28 UTC), 73 min to first signal, and the event offsets in days. Mass: 1,250 kg including fuel, from ESA's Biomass 'Facts and figures' page (operator 2026-12-03). Source conflicts: 1,170 kg on Wikipedia and ESA Earth Online (including 67 kg of fuel) and 1,240 kg on the CNES VV26 page (labelled the satellite's mass; whether it includes the launch adapter is not stated); the altitude is 660 km on Wikipedia and 666 km on ESA's and CNES's pages (666 km used). Wikipedia lists the pad as ELA-1; the fleet record places Vega C at the Vega complex (ZLV), which is used here. Status ACTIVE rests on Wikipedia's January 2026 start of operations; no end-of-mission notice was found.",
+  "links": [
+    {
+      "l": "Biomass (satellite) — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Biomass_(satellite)",
+      "t": "intro"
+    },
+    {
+      "l": "Biomass launched to count forest carbon — ESA",
+      "u": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Biomass/Biomass_launched_to_count_forest_carbon",
+      "t": "core"
+    },
+    {
+      "l": "VV26 mission in a nutshell — CNES, Guiana Space Centre",
+      "u": "https://centrespatialguyanais.cnes.fr/en/vv26-mission-nutshell",
+      "t": "core"
+    },
+    {
+      "l": "Vega-C successfully orbits Biomass — CNES",
+      "u": "https://cnes.fr/en/press-releases/vega-c-successfully-orbits-biomass-fourth-flight",
+      "t": "deep"
+    },
+    {
+      "l": "Forest satellite's big antenna opens up — ESA",
+      "u": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Biomass/Forest_satellite_s_big_antenna_opens_up",
+      "t": "deep"
+    },
+    {
+      "l": "Biomass satellite returns striking first images of forests and more — ESA",
+      "u": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Biomass/Biomass_satellite_returns_striking_first_images_of_forests_and_more",
+      "t": "deep"
+    },
+    {
+      "l": "Biomass facts and figures — ESA",
+      "u": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Biomass/Facts_and_figures",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "vega-c",
+      "role": "launcher"
+    },
+    {
+      "id": "biomass",
+      "role": "spacecraft"
+    },
+    {
+      "id": "kourou-zlv",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Vega C AVUM+ upper stage",
+      "source": "CNES VV26 mission page: liftoff 09:15 UTC on 2025-04-29, separation 57 min after liftoff, about 666 km, Sun-synchronous, 98 deg. The upper stage's name is from the fleet record, not from CNES."
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch from Kourou",
+        "description": "29 April 2025 at 09:15 UTC (06:15 local), Vega C flight VV26."
+      },
+      {
+        "met_days": 0.0396,
+        "type": "separation",
+        "label": "Biomass separates",
+        "description": "57 minutes after liftoff, in a Sun-synchronous orbit at about 666 km."
+      },
+      {
+        "met_days": 0.0507,
+        "type": "phasing",
+        "label": "First signal",
+        "description": "At 12:28 CEST (10:28 UTC) ESA's controllers received the satellite's first signal, 73 minutes after liftoff."
+      },
+      {
+        "met_days": 8,
+        "type": "phasing",
+        "label": "Reflector deployed",
+        "description": "On 7 May 2025 the 12 m reflector on its 7.5 m boom was fully deployed; commissioning followed."
+      },
+      {
+        "met_days": 55,
+        "type": "arrival",
+        "label": "First images released",
+        "description": "On 23 June 2025 ESA showed the first P-band radar images, among them the Amazon in northern Brazil and forests in Gabon and Indonesia, while the satellite was still in commissioning."
+      }
+    ]
+  }
+}

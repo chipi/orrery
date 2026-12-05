@@ -1,0 +1,50 @@
+{
+  "intro": "IM-2 was Intuitive Machines' second Moon mission. Its Nova-C lander Athena touched down on 6 March 2025 on Mons Mouton, about 160 km from the south pole. Its laser altimeter was noisy all the way down; Athena hit faster than intended and came to rest on its side in a crater 20 m across, its solar panels turned away from the Sun. It worked for under 13 hours.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Hardware",
+      "subtitle": "Nova-C lander Athena and NASA's PRIME-1 ice experiment",
+      "images": [
+        {
+          "src": "/images/missions/im-2/04.webp",
+          "caption": "The MSolo mass spectrometer being prepared at Kennedy Space Center in 2022. With the TRIDENT drill it made up NASA's PRIME-1, which Athena carried to the south pole to look for ice."
+        },
+        {
+          "src": "/images/missions/im-2/05.webp",
+          "caption": "Engineers rehearse PRIME-1 operations in a simulation at Kennedy Space Center in November 2023."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Launch",
+      "subtitle": "26 February 2025 — Falcon 9 from Kennedy Space Center",
+      "images": [
+        {
+          "src": "/images/missions/im-2/02.webp",
+          "caption": "The Falcon 9 on Launch Complex 39A a few hours before liftoff. Athena shared the ride with NASA's Lunar Trailblazer and AstroForge's Odin."
+        },
+        {
+          "src": "/images/missions/im-2/03.webp",
+          "caption": "Liftoff at night. Athena landed on the Moon eight days later."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Surface",
+      "subtitle": "Mons Mouton — landed on 6 March 2025",
+      "images": [
+        {
+          "src": "/images/missions/im-2/01.webp",
+          "caption": "Athena seen obliquely by the Lunar Reconnaissance Orbiter, at 84.7906 S, 29.1957 E."
+        },
+        {
+          "src": "/images/fleet-galleries/im-2-athena/01.webp",
+          "caption": "A closer view of Athena in its crater from the Lunar Reconnaissance Orbiter."
+        }
+      ]
+    }
+  ]
+}

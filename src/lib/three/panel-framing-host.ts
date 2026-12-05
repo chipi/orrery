@@ -25,6 +25,9 @@ export interface PanelFramerDeps {
   now?: () => number;
   /** Called when the measured cover changes (px of the right edge the panels cover). */
   onCover?: (coverPx: number) => void;
+  /** A vertical composition shift in px, eased like the panel shift (negative lowers the focus
+   *  point, leaving more sky above it). Read every frame; absent = none. */
+  getYShift?: () => number;
 }
 
 export interface PanelFramer {
@@ -40,6 +43,7 @@ export function createPanelFramer(deps: PanelFramerDeps): PanelFramer {
   const now = deps.now ?? (() => performance.now());
   let shift = 0;
   let target = 0;
+  let yShift = 0;
   let measureUntil = now() + FRAMING_SETTLE_MS;
   let wasWanted = false;
   let lastCover = 0;
@@ -65,13 +69,16 @@ export function createPanelFramer(deps: PanelFramerDeps): PanelFramer {
         deps.onCover?.(cover);
       }
     }
-    shift = deps.getReducedMotion() ? target : easeShift(shift, target, dt);
-    if (shift === 0) {
+    const yTarget = wanted ? (deps.getYShift?.() ?? 0) : 0;
+    const reduced = deps.getReducedMotion();
+    shift = reduced ? target : easeShift(shift, target, dt);
+    yShift = reduced ? yTarget : easeShift(yShift, yTarget, dt, 4);
+    if (shift === 0 && yShift === 0) {
       if (deps.camera.view?.enabled) deps.camera.clearViewOffset();
       return;
     }
     const { w, h } = deps.getSize();
-    deps.camera.setViewOffset(w, h, shift, 0, w, h);
+    deps.camera.setViewOffset(w, h, shift, yShift, w, h);
   }
   return { markDirty, apply, shift: () => shift };
 }

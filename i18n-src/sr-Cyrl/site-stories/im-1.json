@@ -1,0 +1,46 @@
+{
+  "intro": "IM-1 је била прва мисија компаније Intuitive Machines до Месеца и прво америчко слетање на Месец после мисије Apollo 17. Њен лендер Nova-C, Odysseus, лансиран је 15. фебруара 2024. и слетео 22. фебруара код Malapert A, око 300 km од јужног пола. Спуштао се брзином од око 3 m/s уместо планираних 1 m/s, са бочним кретањем од око 1 m/s, сломио ногу и преврнуо се, али је наставио да ради око седам дана.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Опрема",
+      "subtitle": "Лендер Nova-C Odysseus — висок 4,3 m, шест ногу",
+      "images": [
+        {
+          "src": "/images/missions/im-1/04.webp",
+          "caption": "Пре лета Intuitive Machines је тестирао навигационе сензоре лендера Nova-C тако што их је пустио да лете испод хеликоптера у Свемирском центру Кенеди (новембар 2022)."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/01.webp",
+          "caption": "NASA-ин Lunar Node-1, мали демонстратор навигације и комуникације, умотан у изолацију на боку лендера Odysseus. Био је један од шест NASA-иних корисних терета на броду."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Лансирање",
+      "subtitle": "15. фебруар 2024. — Falcon 9 из Свемирског центра Кенеди",
+      "images": [
+        {
+          "src": "/images/missions/im-1/01.webp",
+          "caption": "Falcon 9 полеће са лендером Nova-C Odysseus за NASA-ин програм Commercial Lunar Payload Services."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Површина",
+      "subtitle": "Malapert A — слетање 22. фебруара 2024.",
+      "images": [
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/02.webp",
+          "caption": "Odysseus на месту слетања, снимљен камером Lunar Reconnaissance Orbiter Camera."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/03.webp",
+          "caption": "Пре и после: на снимцима LRO начињеним пре и после слетања нови лендер се види као мала светла тачка."
+        }
+      ]
+    }
+  ]
+}

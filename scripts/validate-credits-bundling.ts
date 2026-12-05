@@ -73,6 +73,7 @@ function agencyToSourceId(agency: string | null): string | null {
   const a = agency.toLowerCase();
   if (a.includes('wikimedia commons contributor')) return null;
   if (a.includes('solar system scope')) return 'solar-system-scope';
+  if (a === 'orrery') return 'orrery';
   if (a.includes('mbrsc') || a.includes('uae space agency')) return 'uaesa';
   if (a.includes('roscosmos') || a === 'soviet') return 'roscosmos';
   if (a.includes('cnsa')) return 'cnsa';

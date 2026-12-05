@@ -26,6 +26,12 @@
       "type": "nominal"
     },
     {
+      "met": 1806,
+      "label": "ABSCHIED VON RYUGU",
+      "note": "2019-11-13. Chemische Triebwerke lösen Hayabusa2 nach 504 Tagen bei Ryugu; die Heimreise mit Ionenantrieb beginnt im Dezember.",
+      "type": "nominal"
+    },
+    {
       "met": 2194,
       "label": "RÜCKKEHR ZUR ERDE",
       "note": "Probenkapsel landet in Woomera, Australien mit 5,4 g Ryugu-Material.",

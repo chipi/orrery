@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Воли Шира", "surname": "Шира" },
+    { "name": "Дон Ајзли", "surname": "Ајзли" },
+    { "name": "Волтер Канингем", "surname": "Канингем" }
+  ],
   "name": "Apollo 7",
   "vehicle": "Saturn IB (AS-205)",
   "payload": "Лансирана маса 14781 kg (Apollo 7 CSM (CSM-101), без LM)",

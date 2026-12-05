@@ -1,5 +1,10 @@
 import { pointToScrubber, scrubberToPoint, type JourneyTimeline } from '$lib/orbital/ascent-clock';
-import { terminalStartTime, unwarpDescentTime } from '$lib/orbital/descent-timewarp';
+import {
+  terminalStartTime,
+  unwarpDescentTime,
+  warpDescentTime,
+} from '$lib/orbital/descent-timewarp';
+import { buildActivityClock } from './activity-clock';
 import { biasJumpToIconicMoment, type FlightEventLite } from '$lib/orbital/jump-to-met-bias';
 import { CINEMATIC_TIMINGS, type CinematicBeatState } from '$lib/fly-cinematic-beats';
 import type { AscentSummary } from '$lib/physics/ascent/ascent-physics';
@@ -93,7 +98,7 @@ export function launchSeparationTimes(
   return sep != null ? [...times, sep] : times;
 }
 
-const DESCENT_SEP_BEATS = new Set([
+export const DESCENT_SEP_BEATS = new Set([
   'entry_flip',
   'parachute_deploy',
   'heatshield_sep',
@@ -110,6 +115,7 @@ const DESCENT_SEP_BEATS = new Set([
   'terrain_nav',
   'hover',
   'arrays_open',
+  'capsule_inverted',
 ]);
 
 /**
@@ -124,6 +130,132 @@ export function descentSeparationTimes(summary: DescentSummary | null): number[]
   return summary.events
     .filter((e) => DESCENT_SEP_BEATS.has(e.type))
     .map((e) => unwarpDescentTime(e.t, dur, tB));
+}
+
+/** A play clock: advances its act's clock by `wallDt` real seconds at the user's speed (F8). */
+export interface PlayClock {
+  advance(t: number, wallDt: number, speed: number): number;
+  /** The act's band of the master bar laid out by watching time at the default pill (F8 phase 2,
+   *  W6 2026-11-25), so the playhead moves evenly while the clock runs fast and slow. */
+  layout: ScrubLayout;
+}
+
+/** A monotone map between an act's clock and its position on the bar, in wall seconds. */
+export interface ScrubLayout {
+  /** Wall seconds the whole act takes at the default pill. */
+  total: number;
+  toBar(t: number): number;
+  fromBar(w: number): number;
+}
+
+const LAYOUT_SAMPLES = 2000;
+
+/** Tabulate `wall(0, t)` over [0, dur] and interpolate both ways. */
+export function wallTimeLayout(dur: number, wall: (a: number, b: number) => number): ScrubLayout {
+  const n = LAYOUT_SAMPLES;
+  const ts = new Float64Array(n + 1);
+  const ws = new Float64Array(n + 1);
+  for (let i = 1; i <= n; i++) {
+    ts[i] = (dur * i) / n;
+    ws[i] = ws[i - 1] + Math.max(0, wall(ts[i - 1], ts[i]));
+  }
+  const total = ws[n];
+  if (!(dur > 0) || !(total > 0)) return { total: dur, toBar: (t) => t, fromBar: (w) => w };
+  const interp = (xs: Float64Array, ys: Float64Array, x: number) => {
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[n]) return ys[n];
+    let lo = 0;
+    let hi = n;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (xs[mid] <= x) lo = mid;
+      else hi = mid;
+    }
+    const seg = xs[hi] - xs[lo];
+    return ys[lo] + (seg > 0 ? ((ys[hi] - ys[lo]) * (x - xs[lo])) / seg : 0);
+  };
+  return { total, toBar: (t) => interp(ts, ws, t), fromBar: (w) => interp(ws, ts, w) };
+}
+
+/** The launch pill the bar's ascent band is laid out at (ASCENT_SPEED_MULTIPLIERS' default). */
+const DEFAULT_LAUNCH_SPEED = 5;
+
+/** The launch act's activity clock over mission time (`launchT`): the liftoff and the first
+ *  stage at the pill speed, the upper-stage burns and coasts up to 30× that, the separations
+ *  in slow motion. */
+export function launchPlayClock(
+  summary: AscentSummary | null,
+  sepTimes: readonly number[],
+  durationS?: number,
+  /** A liftoff beat (flight-beats.ts): the first seconds off the pad play at 1×. */
+  realTimeUntilS = 0,
+): PlayClock | null {
+  if (!summary || summary.states.length < 2) return null;
+  const c = buildActivityClock(
+    summary.states.map((st) => ({ t: st.t, altM: st.altKm * 1000, speedMs: st.speedKms * 1000 })),
+    sepTimes,
+  );
+  const dur = durationS ?? summary.states[summary.states.length - 1].t;
+  const R = realTimeUntilS;
+  return {
+    advance: (t, dt, sp) => {
+      if (t < 0 || t >= R) return c.advance(t, dt, sp);
+      const end = t + dt;
+      return end <= R ? end : c.advance(R, end - R, sp);
+    },
+    layout: wallTimeLayout(dur, (a, b) => {
+      const lo = Math.max(a, 0);
+      const hi = Math.min(b, R);
+      if (hi <= lo) return c.wallSeconds(a, b, DEFAULT_LAUNCH_SPEED);
+      return (
+        c.wallSeconds(a, b, DEFAULT_LAUNCH_SPEED) -
+        c.wallSeconds(lo, hi, DEFAULT_LAUNCH_SPEED) +
+        (hi - lo)
+      );
+    }),
+  };
+}
+
+/** An Earth entry at the default descent pill (3×) plays in at most this many real seconds: the
+ *  operator kept the old fixed-length entry (2026-11-25), the activity clock alone runs 60–140 s. */
+export const EARTH_ENTRY_PLAY_CAP_S = 35;
+const DEFAULT_DESCENT_SPEED = 3;
+
+/** The descent act's activity clock. It runs on trajectory time and returns raw descent time
+ *  (`descentT`, descent-timewarp.ts); its `layout` places that on the bar by watching time. An Earth entry is sped up evenly to fit `EARTH_ENTRY_PLAY_CAP_S`. */
+export function descentPlayClock(summary: DescentSummary | null): PlayClock | null {
+  if (!summary || summary.states.length < 2) return null;
+  const dur = summary.totalDurationS;
+  const tB = terminalStartTime(summary.states, dur, summary.events);
+  const c = buildActivityClock(
+    summary.states.map((st) => ({
+      t: st.t,
+      altM: st.altM,
+      speedMs: st.velocityMs,
+      loadG: st.decelG,
+    })),
+    summary.events.filter((e) => DESCENT_SEP_BEATS.has(e.type)).map((e) => e.t),
+  );
+  const wall = c.wallSeconds(
+    warpDescentTime(0, dur, tB),
+    warpDescentTime(dur, dur, tB),
+    DEFAULT_DESCENT_SPEED,
+  );
+  const k = summary.body === 'earth' ? Math.max(1, wall / EARTH_ENTRY_PLAY_CAP_S) : 1;
+  return {
+    advance: (raw, dt, sp) =>
+      Math.min(
+        dur,
+        unwarpDescentTime(c.advance(warpDescentTime(raw, dur, tB), dt, sp * k), dur, tB),
+      ),
+    layout: wallTimeLayout(dur, (a, b) =>
+      c.wallSeconds(
+        warpDescentTime(a, dur, tB),
+        warpDescentTime(b, dur, tB),
+        DEFAULT_DESCENT_SPEED * k,
+      ),
+    ),
+  };
 }
 
 /** Where the live phase sits, as the inputs `masterScrubFraction` needs. */
@@ -259,6 +391,10 @@ export function jumpToMet(ctx: JumpToMetContext, metDays: number): void {
   // the freeze, so every timeline click yields the iconic hold.
   ctx.cine.peakHoldArmedForFlybyMet = null;
   ctx.cine.peakHoldUntil = 0;
+  // A cruise hold or afterglow still running belongs to the moment left behind: it froze the sim
+  // and hid the HUD at the event jumped to (review F11, Lucy at Eurybates).
+  ctx.cine.cruiseHoldUntil = 0;
+  ctx.cine.afterglowUntil = 0;
   // Jumping back to MET 0 (Launch) replays the cinematic opening (#86) and the
   // W3.3 pre-launch dwell; non-zero jumps want the snap the camSnapUntil
   // window already provides.

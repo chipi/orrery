@@ -1,0 +1,54 @@
+{
+  "name": "LISA Pathfinder",
+  "vehicle": "Vega (VV06)",
+  "payload": "LISA Pathfinder gravitational-wave technology demonstrator, about 1,910 kg at launch, with a separable propulsion module",
+  "delta_v": "Not published; six apogee-raising burns by the propulsion module, then about six weeks to L1",
+  "type": "GRAVITATIONAL-WAVE TECHNOLOGY TEST · FLOWN",
+  "first": "ESA's test that two free-floating test masses could be held in free fall and measured, as the basis for a space gravitational-wave observatory",
+  "description": "LISA Pathfinder, ESA's test of the technology for a gravitational-wave observatory in space, left Kourou on a Vega on 3 December 2015 at 04:04 UTC and separated 1 hour 45 minutes later into an orbit of 200 km by 1,540 km. Its propulsion module raised the apogee in six burns from 7 to 12 December, and the spacecraft reached its orbit around the Sun-Earth L1 point, about 1.5 million km from Earth, on 22 January 2016, where it dropped the module. Its two test masses were released on 15 and 16 February and science began on 1 March, planned for six months and run for 16. The masses held in free fall to about ten billionths of a billionth of Earth's gravity. The mission concluded on 30 June 2017.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Vega VV06 from Kourou, 3 December 2015, 04:04 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0733,
+      "label": "SEPARATION",
+      "note": "1 h 45 min after liftoff, in a 200 km by 1,540 km orbit.",
+      "type": "nominal"
+    },
+    {
+      "met": 4,
+      "label": "ORBIT RAISING",
+      "note": "Six apogee-raising burns from 7 to 12 December 2015.",
+      "type": "nominal"
+    },
+    {
+      "met": 50,
+      "label": "ARRIVAL AT L1",
+      "note": "22 January 2016, 1.5 million km from Earth; propulsion module jettisoned.",
+      "type": "nominal"
+    },
+    {
+      "met": 74,
+      "label": "TEST MASSES FREE",
+      "note": "Released on 15 and 16 February 2016.",
+      "type": "nominal"
+    },
+    {
+      "met": 89,
+      "label": "SCIENCE BEGINS",
+      "note": "1 March 2016; 16 months of operations followed.",
+      "type": "nominal"
+    },
+    {
+      "met": 575,
+      "label": "MISSION CONCLUDED",
+      "note": "30 June 2017; final command on 18 July.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Vega AVUM fourth stage"
+}

@@ -13,7 +13,8 @@
  * scene's bloom-composer idiom; reuses logSpiralPoint / makeRng (unit-tested).
  */
 import * as THREE from 'three';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import type { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { createAaComposer } from '$lib/three/aa-composer';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
@@ -56,6 +57,8 @@ export interface LocalGroupBloomOptions {
   strength: number;
   radius: number;
   threshold: number;
+  /** MSAA samples of the composer's scene target (the tier's msaaSamples); absent = 4. */
+  msaaSamples?: number;
 }
 // The composer ends in an OutputPass (sRGB encode lifts dim bloom), so the glow is tuned against
 // that output: the same warm, unclipped cores as the Milky Way scene (strength 0.8 / threshold 0.5).
@@ -308,7 +311,7 @@ export function createLocalGroupScene(
   let boundRenderer: THREE.WebGLRenderer | null = null;
   function buildComposer(renderer: THREE.WebGLRenderer, camera: THREE.Camera): void {
     const size = renderer.getSize(new THREE.Vector2());
-    composer = new EffectComposer(renderer);
+    composer = createAaComposer(renderer, bloom.msaaSamples ?? 4);
     composer.setSize(Math.max(1, size.x), Math.max(1, size.y));
     composer.addPass(new RenderPass(scene, camera));
     bloomPass = new UnrealBloomPass(
@@ -373,6 +376,7 @@ export function createLocalGroupScene(
       composer!.render();
     },
     setSize(w, h) {
+      if (boundRenderer) composer?.setPixelRatio(boundRenderer.getPixelRatio());
       composer?.setSize(Math.max(1, w), Math.max(1, h));
       bloomPass?.setSize(Math.max(1, w), Math.max(1, h));
     },

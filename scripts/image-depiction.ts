@@ -13,11 +13,9 @@
  * a finding not in the baseline and on a baseline entry that no longer is one.
  */
 
-/** Words that say "this is not a photograph of the real thing". */
-export const CONCEPT_RE =
-  /artist|concept|illustrat|render|impression|computer[- ]graphic|computer[- ]generated|\bCGI?\d*\b|painting|painted|drawing|diagram|schematic|line[- ]art|\bvector\b/i;
-
-export const says = (text: string | undefined): boolean => CONCEPT_RE.test(text ?? '');
+/** Words that say "this is not a photograph of the real thing": shared with the cards. */
+import { says } from '../src/lib/image-depiction';
+export { CONCEPT_RE, says } from '../src/lib/image-depiction';
 
 /** Surfaces whose slots show a flown (or planned) vehicle. */
 export const VEHICLE_SURFACES = new Set([
@@ -25,6 +23,9 @@ export const VEHICLE_SURFACES = new Set([
   'fleet-galleries',
   'iss-modules',
   'tiangong-modules',
+  'mir-modules',
+  'skylab-modules',
+  'salyut-7-modules',
   'earth-objects',
   'mars-sites',
   'moon-sites',

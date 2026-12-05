@@ -1,7 +1,7 @@
 {
   "name": "STS-1",
   "vehicle": "Space Shuttle Columbia (OV-102)",
-  "payload": "Crew of two (Young, Crippen); DFI and ACIP instrumentation",
+  "payload": "DFI and ACIP instrumentation",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "CREWED ORBITAL TEST · FLOWN",
   "first": "The first orbital test flight of the Space Shuttle, flown by two astronauts",

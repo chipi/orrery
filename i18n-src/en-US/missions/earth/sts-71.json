@@ -1,0 +1,36 @@
+{
+  "name": "STS-71",
+  "vehicle": "Space Shuttle Atlantis (OV-104)",
+  "payload": "Atlantis, with a Spacelab module and the Orbiter Docking System (ODS)",
+  "delta_v": "~9.4 km/s (LEO)",
+  "type": "CREWED SPACE STATION MISSION · FLOWN",
+  "first": "The first docking of a Space Shuttle with the Mir space station, and the first change of a station crew by Shuttle",
+  "description": "STS-71 was the first docking of a Space Shuttle with the Mir space station and the 100th U.S. human spaceflight mission. Atlantis lifted off from Pad 39A at Kennedy Space Center on 1995-06-27 at 19:32:18.988 UTC (3:32 p.m. EDT) with five astronauts and the two cosmonauts of the Mir-19 crew. Commander Robert Gibson brought the orbiter up to Mir from directly below, so that Earth's gravity braked the approach, held at 250 ft (76 m) until both control centres gave a go, then closed at 0.1 ft/s and docked on 1995-06-29, captured at about 13:00:14 UTC with docking complete at 13:08:18 UTC, 216 nautical miles (400 km) above Russia's Lake Baikal region, off by less than one inch and half a degree. The orbiter's docking system joined the docking port on Mir's Kristall module. Together Atlantis and Mir, about 220 t, were then the largest spacecraft in orbit. Mir-19 (Solovyev, Budarin) took over from Mir-18 (Dezhurov, Strekalov, Thagard), the first change of a station crew by Shuttle. On 1995-07-04 at about 11:10 UTC Atlantis undocked while the Mir-19 crew, in their Soyuz a short way off, photographed the pair. Atlantis landed on Runway 15 at Kennedy Space Center on 1995-07-07 at 14:54:36 UTC after 9 days 19 hours 22 minutes, bringing Thagard home from nearly four months on Mir.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Atlantis from Pad 39A, 1995-06-27, 19:32:18.988 UTC (3:32 p.m. EDT).",
+      "type": "nominal"
+    },
+    {
+      "met": 1.7277,
+      "label": "DOCKING · MIR",
+      "note": "Docks with Kristall's port on Mir on 1995-06-29, captured at about 13:00:14 UTC and complete at 13:08:18 UTC: up from directly below, a hold at 250 ft, then 0.1 ft/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.6512,
+      "label": "UNDOCKING · MIR",
+      "note": "Undocks from Mir at about 11:10 UTC on 1995-07-04, photographed from the Mir-19 Soyuz.",
+      "type": "nominal"
+    },
+    {
+      "met": 9.8071,
+      "label": "LANDING",
+      "note": "Lands at 14:54:36 UTC on 1995-07-07 on Runway 15 at Kennedy Space Center, after 9 days 19 hours 22 minutes.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Space Shuttle"
+}

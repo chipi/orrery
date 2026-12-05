@@ -4,13 +4,16 @@
   the app (the /missions?id= panel, /fly) and to the vehicles in /fleet.
 -->
 <script lang="ts">
+  import CasedName from '$lib/components/CasedName.svelte';
   import '$lib/components/entity-page.css';
   import { responsive } from '$lib/responsive-image.svelte';
+  import { loadHeroPositionFor } from '$lib/image-hero';
   import { IMAGE_SIZES } from '$lib/image-sizes';
   import { localHref } from '$lib/locale';
   import * as m from '$lib/paraglide/messages';
   import { getLocale } from '$lib/paraglide/runtime';
   import { missionStatusLabel } from '$lib/status-label';
+  import { crewRoleLabel } from '$lib/crew-role';
   import { canonicalUrl, metaDescription, pageTitle, SITE_ORIGIN } from '$lib/seo';
   import { ogTitle } from '$lib/social-meta';
   import { article, breadcrumbList, absoluteUrl } from '$lib/json-ld';
@@ -21,6 +24,15 @@
 
   let { data }: { data: PageData } = $props();
   let mission = $derived(data.mission);
+  // The reviewed crop the cards use (`*-hero-overrides.json` position), once it is loaded.
+  let heroPos = $state<string | undefined>(undefined);
+  $effect(() => {
+    const hero = data.hero;
+    heroPos = undefined;
+    void loadHeroPositionFor(hero).then((p) => {
+      if (data.hero === hero) heroPos = p;
+    });
+  });
   let name = $derived(mission.name ?? mission.id);
   let section = $derived(ogTitle(m.missions_page_title()));
   let summary = $derived(
@@ -73,13 +85,18 @@
       {mission.agency} · {mission.year} ·
       <span class="status">{missionStatusLabel(mission.status)}</span>
     </p>
-    <h1 class="page-title">{name}</h1>
+    <h1 class="page-title"><CasedName text={name} /></h1>
     {#if mission.first}<p class="lede page-lead">{mission.first}</p>{/if}
   </header>
 
   {#if data.hero}
     <figure class="hero">
-      <img {...responsive(data.hero, IMAGE_SIZES.full)} alt={name} decoding="async" />
+      <img
+        {...responsive(data.hero, IMAGE_SIZES.full)}
+        alt={name}
+        decoding="async"
+        style:object-position={heroPos}
+      />
     </figure>
   {/if}
 
@@ -118,6 +135,16 @@
         </dd>
       </div>
     {/if}
+    {#if mission.crew?.length}
+      <div class="crew">
+        <dt>{m.mp_label_crew()}</dt>
+        <dd>
+          {#each mission.crew as c, ci (ci)}<span class="crew-member"
+              >{c.name} <span class="crew-role">· {crewRoleLabel(c.role)}</span></span
+            >{/each}
+        </dd>
+      </div>
+    {/if}
     {#if mission.payload}
       <div>
         <dt>{m.mp_label_payload()}</dt>
@@ -132,7 +159,10 @@
 
   {#if mission.description}<p class="description">{mission.description}</p>{/if}
 
-  {#if craftRef}<CraftViewer fleetId={craftRef} name={mission.payload ?? mission.name} />{/if}
+  {#if craftRef}<CraftViewer
+      fleetId={craftRef}
+      name={mission.payload ?? mission.name ?? mission.id}
+    />{/if}
 
   {#if mission.events?.length}
     <section class="events">

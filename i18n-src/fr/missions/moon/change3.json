@@ -10,14 +10,14 @@
     {
       "met": 14,
       "label": "Opérations de surface du rover Yutu",
-      "description": "Yutu (« Lapin de jade ») a descendu la rampe de l’atterrisseur le 15 décembre 2013 et parcouru environ 114 m avant qu’une panne mécanique ne l’immobilise au 42e jour. L’atterrisseur a poursuivi ses mesures en surface pendant des années ; Yutu a continué d’émettre depuis l’endroit où il s’était arrêté."
+      "description": "Yutu (« Lapin de jade ») descend la rampe de l'atterrisseur à 20 h 35 UTC le 2013-12-14, 7 h 24 min après le contact ; le 15 décembre, l'atterrisseur et le rover se photographient mutuellement. Yutu parcourt 114,8 m avant qu'une panne mécanique ne l'immobilise, 42 jours après l'atterrissage ; l'atterrisseur fonctionne encore des années."
     }
   ],
   "events": [
     { "met": 0, "label": "LANCEMENT", "note": "Long March 3B depuis Xichang, 2013-12-01.", "type": "nominal" },
     { "met": 0.01, "label": "TLI", "note": "Injection trans-lunaire directe sur l'étage supérieur du LM-3B.", "type": "nominal" },
     { "met": 5, "label": "INSERTION EN ORBITE LUNAIRE", "note": "Capture en orbite lunaire circulaire de 100 km le 2013-12-06.", "type": "nominal" },
-    { "met": 13, "label": "ATTERRISSAGE", "note": "Alunissage en douceur dans Mer des Pluies le 2013-12-14. Premier alunissage en douceur depuis Luna 24 (1976). Le rover Yutu a été déployé quelques heures plus tard.", "type": "nominal" }
+    { "met": 13, "label": "ATTERRISSAGE", "note": "Posé dans la Mer des Pluies à 13 h 11 UTC le 2013-12-14, après 12 minutes de descente propulsée depuis 15 km et un bref vol stationnaire à 100 m pour choisir un endroit dégagé. Premier alunissage en douceur depuis Luna 24 en 1976 ; la Chine devient le troisième pays à s'y poser.", "type": "nominal" }
   ],
   "vehicle_stage": "Long March 3B/E avec étage supérieur YZ-1"
 }

@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "Reid Wiseman", "surname": "Wiseman" },
+    { "name": "Victor Glover", "surname": "Glover" },
+    { "name": "Christina Koch", "surname": "Koch" },
+    { "name": "Jeremy Hansen", "surname": "Hansen" }
+  ],
   "name": "Artemis II",
   "vehicle": "SLS Block 1 + Orion (bemand)",
-  "payload": "Orion + bemanning van 4 personen (Wiseman / Glover / Koch / Hansen)",
+  "payload": "Orion",
   "delta_v": "~3,1 km/s (vanuit een baan om de aarde, vrije terugkeer)",
   "type": "BEMAND FLYBY · GEVLOGEN",
   "first": "Eerste bemande vlucht voorbij de lage Aardbaan sinds Apollo 17 (1972) — en de missie die dit project inspireerde",

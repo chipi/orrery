@@ -1,0 +1,52 @@
+{
+  "missions/spectrum-flight-1/01": {
+    "source": "local",
+    "id": ".cache/launcher-heroes/spectrum-full.png",
+    "title": "Isar Aerospace Spectrum, the whole vehicle (Orrery rendering of its own model)",
+    "source_url": "https://github.com/chipi/orrery/blob/main/scripts/render-launcher-hero.mjs",
+    "agency": "Orrery",
+    "focal": [0.5, 0.5],
+    "category": "render",
+    "subject": "Orrery rendering of its Spectrum launcher model, the whole vehicle: the mission hero, since no free photograph of Spectrum exists (operator 2026-12-03).",
+    "alt": {
+      "en-US": "An Orrery rendering of its Spectrum model, the whole rocket upright against a dusk-blue sky: a slender black vehicle with a white nose fairing, a white band between the stages and a white skirt above the nine engines",
+      "ar": "تصيير من Orrery لنموذجه من Spectrum، الصاروخ كاملًا قائمًا على خلفية سماء زرقاء عند الغسق: مركبة سوداء نحيلة بغطاء أمامي أبيض وحلقة بيضاء بين المرحلتين وتنورة بيضاء فوق المحركات التسعة",
+      "de": "Ein Orrery-Rendering seines Spectrum-Modells, die ganze Rakete aufrecht vor einem dämmerblauen Himmel: ein schlankes schwarzes Fahrzeug mit weißer Nutzlastverkleidung, einem weißen Band zwischen den Stufen und einer weißen Schürze über den neun Triebwerken",
+      "es": "Una representación de Orrery de su modelo de Spectrum, el cohete entero en vertical contra un cielo azul de atardecer: un vehículo negro y esbelto con cofia blanca, una banda blanca entre las etapas y una falda blanca sobre los nueve motores",
+      "fr": "Un rendu d’Orrery de son modèle de Spectrum, la fusée entière debout sur un ciel bleu crépusculaire : un lanceur noir élancé avec une coiffe blanche, un anneau blanc entre les étages et une jupe blanche au-dessus des neuf moteurs",
+      "hi": "Orrery के Spectrum मॉडल का रेंडर, पूरा रॉकेट गोधूलि के नीले आकाश के सामने सीधा खड़ा: सफ़ेद नोज़ फ़ेयरिंग वाला पतला काला यान, चरणों के बीच सफ़ेद पट्टी और नौ इंजनों के ऊपर सफ़ेद स्कर्ट",
+      "it": "Un rendering di Orrery del suo modello di Spectrum, il razzo intero in verticale contro un cielo blu al crepuscolo: un veicolo nero e slanciato con ogiva bianca, una fascia bianca tra gli stadi e una gonna bianca sopra i nove motori",
+      "ja": "Orrery が自前の Spectrum モデルから作成したレンダリング。夕暮れの青い空を背に立つロケット全体で、細身の黒い機体に白いフェアリング、段間の白い帯、9基のエンジンの上の白いスカートがある",
+      "ko": "Orrery가 자체 Spectrum 모델로 만든 렌더링. 해 질 녘 푸른 하늘을 배경으로 선 로켓 전체로, 흰 페어링과 단 사이의 흰 띠, 엔진 9기 위의 흰 스커트를 단 가느다란 검은 기체",
+      "nl": "Een render van Orrery van zijn Spectrum-model, de hele raket rechtop tegen een schemerblauwe lucht: een slank zwart voertuig met een witte neuskap, een witte band tussen de trappen en een witte rok boven de negen motoren",
+      "pt-BR": "Uma renderização do Orrery do próprio modelo do Spectrum, o foguete inteiro de pé contra um céu azul de crepúsculo: um veículo preto e esguio com coifa branca, uma faixa branca entre os estágios e uma saia branca acima dos nove motores",
+      "ru": "Рендер модели Spectrum, сделанный Orrery: вся ракета вертикально на фоне сумеречного синего неба — стройный чёрный корпус с белым головным обтекателем, белым поясом между ступенями и белой юбкой над девятью двигателями",
+      "sr-Cyrl": "Orrery-јев рендер сопственог модела ракете Spectrum, цела ракета усправно наспрам сумрачно плавог неба: витко црно возило са белим аеродинамичким оклопом, белом траком између степена и белом сукњом изнад девет мотора",
+      "zh-CN": "Orrery 根据自有 Spectrum 模型制作的渲染图，整枚火箭竖立在黄昏的蓝天下：细长的黑色箭体，白色整流罩，级间的白色环带，以及九台发动机上方的白色裙部"
+    }
+  },
+  "missions/spectrum-flight-1/02": {
+    "source": "commons",
+    "id": "ASC panorama small.jpg",
+    "agency": "Hoyd",
+    "focal": [0.65, 0.55],
+    "category": "other",
+    "subject": "Andoya Space Center at Oksebasen, Norway, seen from a multirotor, 24 August 2016 (the site, not the rocket; no Spectrum picture with a usable licence exists on Commons).",
+    "alt": {
+      "en-US": "Aerial panorama of the Andoya Space Center: low buildings and a launch pad area on a green shore below a steep rocky mountain, with a white beach and turquoise sea at left, August 2016",
+      "ar": "لقطة بانورامية جوية لمركز Andøya Space Center: مبانٍ منخفضة ومنطقة منصات إطلاق على شاطئ أخضر تحت جبل صخري شديد الانحدار، وعلى اليسار شاطئ أبيض وبحر فيروزي، أغسطس 2016",
+      "de": "Luftpanorama des Andøya Space Center: niedrige Gebäude und ein Startplatzgelände an einer grünen Küste unter einem steilen Felsberg, links ein weißer Strand und türkisfarbenes Meer, August 2016",
+      "es": "Panorámica aérea del Andøya Space Center: edificios bajos y plataformas de lanzamiento en una orilla verde bajo una montaña rocosa, con playa blanca y mar turquesa a la izquierda, agosto de 2016",
+      "fr": "Panorama aérien de l’Andøya Space Center : bâtiments bas et aire de rampes de lancement sur un rivage vert sous une montagne rocheuse abrupte, plage blanche et mer turquoise à gauche, août 2016",
+      "hi": "Andøya Space Center का हवाई पैनोरमा: हरे तट पर नीची इमारतें और प्रक्षेपण पैड का क्षेत्र, ऊपर खड़ा चट्टानी पहाड़, और बाईं ओर सफ़ेद समुद्र-तट व फ़िरोज़ी समुद्र, अगस्त 2016",
+      "it": "Panorama aereo dell’Andøya Space Center: edifici bassi e area di rampe di lancio su una costa verde sotto una ripida montagna rocciosa, spiaggia bianca e mare turchese a sinistra, agosto 2016",
+      "ja": "アンドーヤ宇宙センターの空撮パノラマ。緑の海岸に低い建物と発射台の区域が並び、背後に険しい岩山がそびえ、左に白い浜辺とターコイズ色の海が見える。2016年8月",
+      "ko": "Andøya 우주센터의 항공 파노라마. 초록빛 해안에 낮은 건물들과 발사대 구역이 있고 뒤로 가파른 바위산이 솟아 있으며, 왼쪽에는 흰 모래사장과 청록색 바다가 있다. 2016년 8월",
+      "nl": "Luchtpanorama van het Andøya Space Center: lage gebouwen en een lanceerplatformterrein aan een groene kust onder een steile rotsberg, links een wit strand en turkooizen zee, augustus 2016",
+      "pt-BR": "Panorama aéreo do Andøya Space Center: prédios baixos e área de plataformas de lançamento numa orla verde sob uma montanha rochosa íngreme, praia branca e mar turquesa à esquerda, agosto de 2016",
+      "ru": "Панорама космодрома Andøya Space Center с воздуха: низкие здания и стартовая площадка на зелёном берегу под крутой скалистой горой, слева белый пляж и бирюзовое море, август 2016 года",
+      "sr-Cyrl": "Панорама из ваздуха свемирског центра Andøya Space Center: ниске зграде и лансирне платформе на зеленој обали испод стрме планине, бела плажа и тиркизно море лево, август 2016",
+      "zh-CN": "Andøya航天中心航拍全景：绿色海岸上是低矮建筑和发射台区域，背后是陡峭的岩山，左侧有白色沙滩和青绿色海水，2016年8月"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "intro": "Hakuto-R Missione 2, chiamata RESILIENCE, è stato il secondo lander di ispace. Ha condiviso un Falcon 9 con il Blue Ghost di Firefly il 15 gennaio 2025, è passato accanto alla Luna a febbraio ed è entrato in orbita lunare il 6 maggio 2025. Il 5 giugno 2025 il suo telemetro laser è stato lento nel fornire altitudini valide e il lander non ha potuto rallentare abbastanza: l'ultima telemetria è arrivata da 192 m sopra Mare Frigoris.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Equipaggiamento",
+      "subtitle": "Lander RESILIENCE e rover TENACIOUS",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/03.webp",
+          "caption": "Una replica del lander RESILIENCE esposta all'aeroporto di Haneda nel maggio 2025, mentre il lander vero era in orbita lunare."
+        },
+        {
+          "src": "/images/missions/ispace-m2/04.webp",
+          "caption": "Un modello di TENACIOUS, il piccolo rover costruito dalla filiale europea di ispace in Lussemburgo. Viaggiava sul lander e avrebbe raccolto un campione di regolite."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Lancio",
+      "subtitle": "15 gennaio 2025 — Falcon 9 dal Kennedy Space Center",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/02.webp",
+          "caption": "Il Falcon 9 si alza con due lander lunari: RESILIENCE di ispace e Blue Ghost di Firefly. RESILIENCE ha seguito una rotta più lunga, a bassa energia, ed è entrato in orbita lunare a maggio."
+        }
+      ]
+    },
+    {
+      "id": "target",
+      "title": "Obiettivo",
+      "subtitle": "Mare Frigoris, vicino a 60.5 N — lontano, a nord",
+      "images": [
+        {
+          "src": "/images/fleet-galleries/hakuto-r/02.webp",
+          "caption": "La zona di atterraggio prevista in Mare Frigoris, ripresa dal Lunar Reconnaissance Orbiter prima del tentativo."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Superficie",
+      "subtitle": "Impatto il 5 giugno 2025",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/01.webp",
+          "caption": "Il punto d'impatto, a 60.4445 N, 355.4120 E, ripreso dal Lunar Reconnaissance Orbiter l'11 giugno 2025: una macchia scura con un debole alone chiaro."
+        }
+      ]
+    }
+  ]
+}

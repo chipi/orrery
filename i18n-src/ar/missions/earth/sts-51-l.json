@@ -1,7 +1,16 @@
 {
+  "crew": [
+    { "name": "فرانسيس سكوبي", "surname": "سكوبي" },
+    { "name": "مايكل سميث", "surname": "سميث" },
+    { "name": "إليسون اونيزوكا", "surname": "اونيزوكا" },
+    { "name": "جوديث ريسنيك", "surname": "ريسنيك" },
+    { "name": "رونالد ماكنير", "surname": "ماكنير" },
+    { "name": "كريستا ماك أوليف", "surname": "أوليف" },
+    { "name": "جريجوري جارفيس", "surname": "جارفيس" }
+  ],
   "name": "STS-51-L",
   "vehicle": "Space Shuttle Challenger (OV-099)",
-  "payload": "TDRS-B وSpartan-Halley؛ سبعة من أفراد الطاقم",
+  "payload": "TDRS-B وSpartan-Halley",
   "delta_v": "0 كم/ث (لم يبلغ المدار؛ فُقدت المركبة بعد 73 ثانية من الإقلاع)",
   "type": "رحلة Space Shuttle مأهولة · فُقدت أثناء الصعود",
   "first": "فُقدت Challenger وأفراد طاقمها السبعة بعد 73 ثانية من الإقلاع",

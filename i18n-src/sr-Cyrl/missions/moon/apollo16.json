@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Џон Јанг", "surname": "Јанг" },
+    { "name": "Кен Матингли", "surname": "Матингли" },
+    { "name": "Чарлс Дјук", "surname": "Дјук" }
+  ],
   "name": "Apollo 16",
   "vehicle": "Saturn V (AS-511)",
   "payload": "Лансирана маса 52759 kg (CSM Casper (CSM-113) + LM Orion (LM-11))",

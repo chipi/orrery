@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Уолли Ширра", "surname": "Ширра" },
+    { "name": "Донн Айзли", "surname": "Айзли" },
+    { "name": "Уолтер Каннингем", "surname": "Каннингем" }
+  ],
   "name": "Apollo 7",
   "vehicle": "Saturn IB (AS-205)",
   "payload": "Стартовая масса 14781 кг (Apollo 7 CSM (CSM-101), без LM)",

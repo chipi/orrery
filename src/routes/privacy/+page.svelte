@@ -100,6 +100,7 @@
       <li>{m.privacy_collect_search()}</li>
       <li>{m.privacy_collect_outbound()}</li>
       <li>{m.privacy_collect_build()}</li>
+      <li>{m.privacy_collect_performance()}</li>
     </ul>
     <p>{m.privacy_collect_cloudflare()}</p>
   </article>

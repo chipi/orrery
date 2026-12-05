@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "弗拉基米尔·科马罗夫", "surname": "科马罗夫" }
+  ],
   "name": "Soyuz 1",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OK No.4；弗拉基米尔·科马罗夫",
+  "payload": "Soyuz 7K-OK No.4",
   "delta_v": "~7.8 km/s（近地轨道）",
   "type": "载人地球轨道 · 失事",
   "first": "首次载人 Soyuz 飞行——降落伞故障导致弗拉基米尔·科马罗夫遇难（航天史上首例飞行中死亡）",

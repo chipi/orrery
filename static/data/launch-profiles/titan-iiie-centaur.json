@@ -13,6 +13,7 @@
   "boosters": {
     "name": "UA1205 SRM",
     "count": 2,
+    "solid": true,
     "wetKg": 226800,
     "dryKg": 33800,
     "thrustSlKN": 4000,

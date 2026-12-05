@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "जॉन यंग", "surname": "यंग" },
+    { "name": "केन मैटिंगली", "surname": "मैटिंगली" },
+    { "name": "चार्ल्स ड्यूक", "surname": "ड्यूक" }
+  ],
   "name": "Apollo 16",
   "vehicle": "Saturn V (AS-511)",
   "payload": "52759 kg प्रक्षेपित (CSM Casper (CSM-113) + LM Orion (LM-11))",

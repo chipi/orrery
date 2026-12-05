@@ -1,4 +1,8 @@
 {
+  "crew": [
+    { "name": "Pavel Belyayev", "surname": "Belyayev" },
+    { "name": "Aleksei Leonov", "surname": "Leonov" }
+  ],
   "name": "Voskhod 2",
   "vehicle": "Voskhod (11A57)",
   "payload": "5682 kg de massa de lançamento; cápsula Voskhod + câmara de despressurização inflável Volga",

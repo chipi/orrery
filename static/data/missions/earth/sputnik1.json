@@ -14,6 +14,7 @@
   "payload": "83.6 kg polished aluminium-magnesium sphere, Ø 58 cm; two transmitters (20.005 MHz + 40.002 MHz), three silver-zinc batteries (1 W radio output), no instruments beyond a thermometer + pressure sensor",
   "delta_v": "~9.4 km/s (LEO)",
   "data_quality": "good",
+  "flight_data_quality": "reconstructed",
   "credit": "© OKB-1 / Roscosmos archive. Public domain / historical.",
   "links": [
     {

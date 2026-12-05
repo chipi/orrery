@@ -1,0 +1,53 @@
+{
+  "intro": "Hakuto-R Mission 2, RESILIENCE genannt, war der zweite Lander von ispace. Sie teilte sich am 15. Januar 2025 eine Falcon 9 mit Blue Ghost von Firefly, flog im Februar am Mond vorbei und schwenkte am 6. Mai 2025 in die Mondumlaufbahn ein. Am 5. Juni 2025 lieferte ihr Laser-Entfernungsmesser nur verzögert gültige Höhen, und der Lander konnte nicht genug abbremsen: Die letzte Telemetrie kam aus 192 m Höhe über dem Mare Frigoris.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Technik",
+      "subtitle": "Lander RESILIENCE und Rover TENACIOUS",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/03.webp",
+          "caption": "Eine Nachbildung des Landers RESILIENCE, im Mai 2025 am Flughafen Haneda ausgestellt, während sich der echte Lander in der Mondumlaufbahn befand."
+        },
+        {
+          "src": "/images/missions/ispace-m2/04.webp",
+          "caption": "Ein Modell von TENACIOUS, dem kleinen Rover, den der europäische Zweig von ispace in Luxemburg gebaut hat. Er wurde auf dem Lander mitgeführt und hätte eine Regolithprobe gesammelt."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Start",
+      "subtitle": "15. Januar 2025 – Falcon 9 vom Kennedy Space Center",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/02.webp",
+          "caption": "Die Falcon 9 steigt mit zwei Mondlandern auf: RESILIENCE von ispace und Blue Ghost von Firefly. RESILIENCE nahm eine längere, energiearme Route und erreichte im Mai die Mondumlaufbahn."
+        }
+      ]
+    },
+    {
+      "id": "target",
+      "title": "Ziel",
+      "subtitle": "Mare Frigoris, nahe 60.5 N – weit im Norden",
+      "images": [
+        {
+          "src": "/images/fleet-galleries/hakuto-r/02.webp",
+          "caption": "Das geplante Landegebiet im Mare Frigoris, vor dem Versuch vom Lunar Reconnaissance Orbiter aufgenommen."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Oberfläche",
+      "subtitle": "Einschlag am 5. Juni 2025",
+      "images": [
+        {
+          "src": "/images/missions/ispace-m2/01.webp",
+          "caption": "Die Aufschlagstelle bei 60.4445 N, 355.4120 E, am 11. Juni 2025 vom Lunar Reconnaissance Orbiter aufgenommen: ein dunkler Fleck mit einem schwachen hellen Hof."
+        }
+      ]
+    }
+  ]
+}

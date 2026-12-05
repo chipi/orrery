@@ -1,7 +1,7 @@
 {
   "name": "Gemini 8 / GT-8",
   "vehicle": "Titan II GLV (GT-8)",
-  "payload": "Gemini 8; Neil Armstrong & David Scott",
+  "payload": "Gemini 8",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "First docking of two spacecraft; emergency return",
@@ -17,7 +17,7 @@
     {
       "met": 0.28,
       "label": "FIRST DOCKING",
-      "note": "First docking of two spacecraft — Gemini 8 with the Agena target.",
+      "note": "First docking of two spacecraft — Gemini 8 with the Agena target. Armstrong: \"Flight, we are docked.\"",
       "type": "info"
     },
     {

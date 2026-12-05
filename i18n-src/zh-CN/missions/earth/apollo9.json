@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "詹姆斯·麦克迪维特", "surname": "麦克迪维特" },
+    { "name": "大卫·斯科特", "surname": "斯科特" },
+    { "name": "拉塞尔·施威卡特", "surname": "施威卡特" }
+  ],
   "name": "Apollo 9",
   "vehicle": "Saturn V (AS-504)",
   "payload": "发射质量 43196 kg（CSM Gumdrop (CSM-104) + LM Spider (LM-3)）",

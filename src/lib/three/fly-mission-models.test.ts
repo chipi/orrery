@@ -30,6 +30,9 @@ const GENERIC: Record<string, string> = {
   'apollo-1': 'never flew (pad fire)',
   escapade:
     'two small Mars orbiters with no dedicated model yet; rides the generic spacecraft glyph',
+  'spectrum-flight-1': 'a rocket lost at 30 s, with no flight block and so no Fly',
+  'spectrum-flight-2':
+    'five CubeSats with no published masses or shapes; no flight block and so no Fly',
 };
 
 describe('/fly mission models', () => {

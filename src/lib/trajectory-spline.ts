@@ -59,6 +59,10 @@ export function parseWaypointDateToMet(dateStr: string, depDay: string): number 
     date = new Date(dateStr + '-15T00:00:00Z');
   } else if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
     date = new Date(dateStr + 'T00:00:00Z');
+  } else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(dateStr)) {
+    // An encounter at its hour (Voyager 1 passed Saturn at 23:46 UT): not rounded to the day.
+    const t = Date.parse(dateStr);
+    return Number.isNaN(t) ? NaN : (t - dep.getTime()) / MS_PER_DAY;
   } else {
     return NaN;
   }

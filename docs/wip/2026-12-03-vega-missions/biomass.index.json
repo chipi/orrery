@@ -1,0 +1,10 @@
+{
+  "id": "biomass",
+  "agency": "ESA",
+  "dest": "EARTH",
+  "status": "ACTIVE",
+  "year": 2025,
+  "sector": "gov",
+  "color": "#003247",
+  "crewed": false
+}

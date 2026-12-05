@@ -1,7 +1,16 @@
 {
+  "crew": [
+    { "name": "프랜시스 스코비", "surname": "스코비" },
+    { "name": "마이클 J. 스미스", "surname": "스미스" },
+    { "name": "엘리슨 오니즈카", "surname": "오니즈카" },
+    { "name": "주디스 레스닉", "surname": "레스닉" },
+    { "name": "로널드 맥네어", "surname": "맥네어" },
+    { "name": "크리스타 매콜리프", "surname": "매콜리프" },
+    { "name": "그레고리 자비스", "surname": "자비스" }
+  ],
   "name": "STS-51-L",
   "vehicle": "Space Shuttle Challenger (OV-099)",
-  "payload": "TDRS-B 및 Spartan-Halley; 승무원 7명",
+  "payload": "TDRS-B 및 Spartan-Halley",
   "delta_v": "0 km/s (궤도 미도달; 발사 73 s 후 기체 상실)",
   "type": "유인 Space Shuttle 비행 · 상승 중 상실",
   "first": "Challenger와 승무원 7명은 발사 73초 후 상실되었다",

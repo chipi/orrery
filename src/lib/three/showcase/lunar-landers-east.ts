@@ -208,13 +208,15 @@ function solarPanel(M: Record<string, Mat>, w: number, d: number, cell = 0.14): 
   return g;
 }
 
-/** Stand a model on y = 0 at exactly its sourced height. */
-function finish(g: THREE.Group, heightM: number): THREE.Group {
+/** Stand a model on y = 0 at exactly its sourced height. `exitY` (the main bell's exit in g's
+ *  frame) becomes `userData.engineExitY`, where the descent scene lights the braking plume. */
+function finish(g: THREE.Group, heightM: number, exitY?: number): THREE.Group {
   const b = new THREE.Box3().setFromObject(g);
   g.scale.setScalar(heightM / (b.max.y - b.min.y));
   g.position.y = -b.min.y * g.scale.y;
   const out = new THREE.Group();
   out.add(g);
+  if (exitY != null) out.userData.engineExitY = (exitY - b.min.y) * g.scale.y;
   return out;
 }
 
@@ -395,6 +397,7 @@ export function buildLuna9(): THREE.Group {
 
 const KT_TOP = 1.96; // the deck the ascent stage (or the rover bay) stands on
 const KT_PAD_R = 1.95;
+const KT_BELL_EXIT_Y = 0.3; // the KTDU-417 bell's exit, the lowest point of its lathe profile
 
 function buildKtStage(g: THREE.Group, M: Record<string, Mat>): void {
   // KTDU-417 main engine below the hull.
@@ -539,7 +542,7 @@ export function buildLunaSampleReturn(): THREE.Group {
   const g = new THREE.Group();
   buildKtStage(g, M);
   buildKtAscent(g, M);
-  return finish(g, KT_ASCENT_HEIGHT_M);
+  return finish(g, KT_ASCENT_HEIGHT_M, KT_BELL_EXIT_Y);
 }
 
 /** One long ramp from the rover deck edge down to the ground, ribbed, with side rails. */
@@ -591,6 +594,7 @@ export function buildLunaE8LandingStage(): THREE.Group {
   ramp(ramps, M, -1);
   // Hinge brackets where each ramp meets the deck.
   for (const s of [-1, 1]) box(g, M.steel, 1.2, 0.1, 0.12, 0, KT_TOP + 0.08, s * 1.3);
+  g.userData.engineExitY = KT_BELL_EXIT_Y; // metres: the stage is not rescaled
   return g;
 }
 
@@ -1088,7 +1092,7 @@ export function buildChange34(): THREE.Group {
   for (const s of [-1, 1]) box(g, M.dark, 0.14, 0.12, 0.1, s * 0.7, y1 + 0.06, 0.82);
   // Side radiator panels (white) low on the axis faces and the landing camera under the nose.
   for (const s of [-1, 1]) box(g, M.white, 0.02, 0.5, 0.8, s * (half + 0.02), y1 - 0.45, 0);
-  return finish(g, CHANGE34_HEIGHT_M);
+  return finish(g, CHANGE34_HEIGHT_M, y0 - 0.72);
 }
 
 /** Tag a solar wing so a launch can keep it stowed. */
@@ -1353,7 +1357,7 @@ export function buildChange56(): THREE.Group {
     add(g, pivot);
     userData(pivot);
   }
-  return finish(g, CHANGE56_HEIGHT_M);
+  return finish(g, CHANGE56_HEIGHT_M, y0 - 0.78);
 }
 
 const REFS_COMMON: ShowcaseRef[] = [

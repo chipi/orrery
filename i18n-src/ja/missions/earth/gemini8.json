@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "ニール・アームストロング", "surname": "アームストロング" },
+    { "name": "デイヴィッド・スコット", "surname": "スコット" }
+  ],
   "name": "Gemini 8 / GT-8",
   "vehicle": "Titan II GLV (GT-8)",
-  "payload": "Gemini 8；ニール・アームストロングとデイヴィッド・スコット",
+  "payload": "Gemini 8",
   "delta_v": "~7.8 km/s（低軌道）",
   "type": "有人地球周回 · 飛行済み",
   "first": "史上初の2機のドッキング、緊急帰還",
@@ -17,7 +21,7 @@
     {
       "met": 0.28,
       "label": "初ドッキング",
-      "note": "史上初の2機ドッキング ― Gemini 8とAgena標的機。",
+      "note": "史上初の2機ドッキング ― Gemini 8とAgena標的機。 アームストロング:「フライト、ドッキングしました」。",
       "type": "info"
     },
     {

@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Gueorgui Dobrovolski", "surname": "Dobrovolski" },
+    { "name": "Vladislav Volkov", "surname": "Volkov" },
+    { "name": "Viktor Patsaïev", "surname": "Patsaïev" }
+  ],
   "name": "Soyuz 11",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OKS ; Dobrovolski, Volkov, Patsaïev",
+  "payload": "Soyuz 7K-OKS",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "STATION HABITÉE · PERDUE",
   "first": "Premier équipage à rejoindre une station spatiale (Salyut 1) ; les 3 cosmonautes sont morts de décompression lors de la rentrée atmosphérique",

@@ -1,0 +1,49 @@
+{
+  "name": "Soyuz T-13",
+  "vehicle": "Soyuz-U2 + Soyuz T-13 spacecraft",
+  "payload": "Soyuz T",
+  "delta_v": "~7.8 km/s (LEO)",
+  "type": "CREWED SPACE STATION MISSION · FLOWN",
+  "first": "The first docking with a dead space station, and the crew that brought Salyut 7 back to life",
+  "dispatch": "In February 1985 the empty Salyut 7 stopped answering. Four months later Vladimir Dzhanibekov and Viktor Savinykh flew up to find it dark and rolling slowly, its solar panels pointing every which way. The station was unpowered, so they judged the distance with a handheld laser rangefinder, circled it to check the hull, and Dzhanibekov matched its roll and docked by hand. Inside it was freezing, frost covered the walls and the batteries were dead. They went in wearing winter clothes and fur-lined hats, and set about charging the batteries; within days its attitude control was back and supply ships could come again. Dzhanibekov went home in September after 112 days; Savinykh stayed on with the next crew.",
+  "description": "Soyuz T-13 carried Vladimir Dzhanibekov and Viktor Savinykh to Salyut 7, which had been out of contact since February 1985. A Soyuz-U2 lifted off from Baikonur Site 1/5 on 1985-06-06 at 06:39:52 UTC into a 198 x 222 km orbit. The station was dead and rolling slowly about its long axis; the crew judged the range with a handheld laser rangefinder, flew round it to inspect the hull, and Dzhanibekov matched the roll and docked at the forward port by hand on 1985-06-08 at 08:50 UTC, the first docking with a dead station. All eight batteries were flat, two of them destroyed; a failed sensor in the array pointing system had stopped them recharging. The crew recharged them, and on 13 June the attitude control system worked again. On 2 August they added the third pair of solar array extensions on a spacewalk of about 5 hours. Soyuz T-14 arrived on 18 September; Dzhanibekov left on 25 September with Georgy Grechko and landed on 1985-09-26 at 09:51:58 UTC, about 220 km north-east of Dzhezkazgan, after 112 days. Savinykh stayed and returned on Soyuz T-14 in November.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Soyuz-U2 from Baikonur Site 1/5, 1985-06-06, 06:39:52 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.0904,
+      "label": "RESCUE DOCKING",
+      "note": "Docks by hand with the forward port of the dark, slowly rolling Salyut 7 at 08:50 UTC on 1985-06-08.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.7223,
+      "label": "STATION REVIVED",
+      "note": "On 13 June the station's attitude control works again, its batteries recharged.",
+      "type": "nominal"
+    },
+    {
+      "met": 56.7223,
+      "label": "SPACEWALK",
+      "note": "On 2 August Dzhanibekov and Savinykh add the third pair of solar array extensions, about 5 hours outside.",
+      "type": "nominal"
+    },
+    {
+      "met": 110.8876,
+      "label": "UNDOCKING",
+      "note": "Dzhanibekov and Grechko leave Salyut 7 at 03:58 UTC on 1985-09-25; Savinykh stays aboard.",
+      "type": "nominal"
+    },
+    {
+      "met": 112.1334,
+      "label": "LANDING",
+      "note": "Lands at 09:51:58 UTC on 1985-09-26 in Kazakhstan, about 220 km north-east of Dzhezkazgan, after 112 days.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Soyuz-U2"
+}

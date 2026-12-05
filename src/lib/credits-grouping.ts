@@ -202,6 +202,8 @@ function agencyToSourceId(agency: string): string | null {
   // Generic / non-agency authorship — let source_type drive bucketing.
   if (a.includes('wikimedia commons contributor')) return null;
   if (a.includes('solar system scope')) return 'solar-system-scope';
+  // Orrery's own renders of its 3D models, where no free picture exists (Isar Spectrum, 2026-11-28).
+  if (a === 'orrery') return 'orrery';
   if (a.includes('eox')) return 'eox';
   if (a.includes('mbrsc') || a.includes('uae space agency')) return 'uaesa';
   if (a.includes('roscosmos') || a === 'soviet') return 'roscosmos';

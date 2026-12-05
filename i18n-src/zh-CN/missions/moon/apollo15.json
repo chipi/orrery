@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "大卫·斯科特", "surname": "斯科特" },
+    { "name": "阿尔弗雷德·沃尔登", "surname": "沃尔登" },
+    { "name": "詹姆斯·艾尔文", "surname": "艾尔文" }
+  ],
   "name": "Apollo 15",
   "vehicle": "Saturn V (AS-510)",
   "payload": "发射质量 48599 kg（CSM Endeavour (CSM-112) + LM Falcon (LM-10)）",

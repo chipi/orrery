@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "Reid Wiseman", "surname": "Wiseman" },
+    { "name": "Victor Glover", "surname": "Glover" },
+    { "name": "Christina Hammock-Koch", "surname": "Hammock-Koch" },
+    { "name": "Jeremy Hansen", "surname": "Hansen" }
+  ],
   "name": "Artemis II",
   "vehicle": "SLS Block 1 + Orion (tripulado)",
-  "payload": "Orion + tripulação de 4 pessoas (Wiseman / Glover / Koch / Hansen)",
+  "payload": "Orion",
   "delta_v": "~3,1 km/s (a partir da órbita terrestre, retorno livre)",
   "type": "SOBREVOO TRIPULADO · REALIZADA",
   "first": "Primeiro voo tripulado além da órbita baixa da Terra desde a Apollo 17 (1972) — e a missão que inspirou esse projeto",

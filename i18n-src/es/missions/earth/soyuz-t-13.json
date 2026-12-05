@@ -1,0 +1,53 @@
+{
+  "crew": [
+    { "name": "Vladimir Dzhanibekov", "surname": "Dzhanibekov" },
+    { "name": "Viktor Savinykh", "surname": "Savinykh" }
+  ],
+  "name": "Soyuz T-13",
+  "vehicle": "Soyuz-U2 + nave Soyuz T-13",
+  "payload": "Soyuz T",
+  "delta_v": "~7,8 km/s (LEO)",
+  "type": "MISIÓN TRIPULADA A UNA ESTACIÓN ESPACIAL · REALIZADA",
+  "first": "El primer acoplamiento a una estación espacial muerta y la tripulación que devolvió la vida a Salyut 7",
+  "dispatch": "En febrero de 1985 la Salyut 7, vacía, dejó de responder. Cuatro meses después, Vladimir Dzhanibekov y Viktor Savinykh subieron y la encontraron a oscuras y girando despacio, con los paneles solares apuntando en todas direcciones. La estación no tenía energía, así que calcularon la distancia con un telémetro láser de mano, la rodearon para revisar el casco, y Dzhanibekov igualó su giro y se acopló a mano. Dentro hacía un frío helado, la escarcha cubría las paredes y las baterías estaban muertas. Entraron con ropa de invierno y gorros forrados de piel, y se pusieron a cargar las baterías; en pocos días recuperó el control de actitud y volvieron a poder llegar naves de carga. Dzhanibekov volvió a casa en septiembre tras 112 días; Savinykh se quedó con la siguiente tripulación.",
+  "description": "La Soyuz T-13 llevó a Vladimir Dzhanibekov y Viktor Savinykh a Salyut 7, que llevaba sin contacto desde febrero de 1985. Un Soyuz-U2 despegó del sitio 1/5 de Baikonur el 1985-06-06 a las 06:39:52 UTC hacia una órbita de 198 x 222 km. La estación estaba muerta y giraba despacio sobre su eje longitudinal; la tripulación calculó la distancia con un telémetro láser de mano, voló a su alrededor para inspeccionar el casco, y Dzhanibekov igualó el giro y se acopló a mano al puerto delantero el 1985-06-08 a las 08:50 UTC, el primer acoplamiento a una estación muerta. Las ocho baterías estaban descargadas, dos de ellas destruidas; un sensor averiado del sistema de orientación de los paneles les había impedido recargarse. La tripulación las recargó, y el 13 de junio el sistema de control de actitud volvió a funcionar. El 2 de agosto añadieron el tercer par de extensiones de los paneles solares en un paseo espacial de unas 5 horas. La Soyuz T-14 llegó el 18 de septiembre; Dzhanibekov partió el 25 de septiembre con Gueorgui Grechko y aterrizó el 1985-09-26 a las 09:51:58 UTC, a unos 220 km al nordeste de Zhezkazgán, tras 112 días. Savinykh se quedó y regresó en la Soyuz T-14 en noviembre.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANZAMIENTO",
+      "note": "Soyuz-U2 desde el sitio 1/5 de Baikonur, 1985-06-06, 06:39:52 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.0904,
+      "label": "ACOPLAMIENTO DE RESCATE",
+      "note": "Se acopla a mano al puerto delantero de la Salyut 7, a oscuras y girando despacio, a las 08:50 UTC del 1985-06-08.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.7223,
+      "label": "ESTACIÓN REANIMADA",
+      "note": "El 13 de junio el control de actitud de la estación vuelve a funcionar, con las baterías recargadas.",
+      "type": "nominal"
+    },
+    {
+      "met": 56.7223,
+      "label": "PASEO ESPACIAL",
+      "note": "El 2 de agosto Dzhanibekov y Savinykh añaden el tercer par de extensiones de los paneles solares, unas 5 horas en el exterior.",
+      "type": "nominal"
+    },
+    {
+      "met": 110.8876,
+      "label": "DESACOPLAMIENTO",
+      "note": "Dzhanibekov y Grechko dejan Salyut 7 a las 03:58 UTC del 1985-09-25; Savinykh sigue a bordo.",
+      "type": "nominal"
+    },
+    {
+      "met": 112.1334,
+      "label": "ATERRIZAJE",
+      "note": "Aterriza a las 09:51:58 UTC del 1985-09-26 en Kazajistán, a unos 220 km al nordeste de Zhezkazgán, tras 112 días.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Soyuz-U2"
+}

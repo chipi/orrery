@@ -12,7 +12,10 @@
   "transit_days": 0,
   "round_trip": true,
   "vehicle": "Mercury-Redstone 4 (MR-4)",
-  "payload": "Mercury capsule #11 (1832 kg); Gus Grissom",
+  "crew": [
+    { "name": "Gus Grissom", "surname": "Grissom", "role": "pilot" }
+  ],
+  "payload": "Mercury capsule #11 (1832 kg)",
   "delta_v": "~2.3 km/s (suborbital)",
   "data_quality": "good",
   "credit": "© NASA — Mercury mission reports. Public domain.",

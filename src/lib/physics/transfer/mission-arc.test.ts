@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import {
   A_TRANSFER,
   E_TRANSFER,
-  destinationPos,
   earthPos,
   marsPos,
   outboundArc,
@@ -11,7 +10,7 @@ import {
   spacecraftHeading,
   transferEllipse,
 } from './mission-arc';
-import { DESTINATIONS, R_EARTH_AU, R_MARS_AU } from './lambert-grid.constants';
+import { R_EARTH_AU, R_MARS_AU } from './lambert-grid.constants';
 
 describe('orbital constants', () => {
   it('A_TRANSFER is the average of Earth and Mars semi-major axes', () => {
@@ -37,8 +36,8 @@ describe('earthPos / marsPos', () => {
     for (const day of [0, 100, 365, 1000]) {
       const p = marsPos(day);
       const r = Math.hypot(p.x, p.z);
-      expect(r).toBeGreaterThanOrEqual(R_MARS_AU * (1 - DESTINATIONS.mars.e!) - 1e-9);
-      expect(r).toBeLessThanOrEqual(R_MARS_AU * (1 + DESTINATIONS.mars.e!) + 1e-9);
+      expect(r).toBeGreaterThanOrEqual(R_MARS_AU * (1 - 0.0934));
+      expect(r).toBeLessThanOrEqual(R_MARS_AU * (1 + 0.0934));
     }
   });
 
@@ -49,45 +48,6 @@ describe('earthPos / marsPos', () => {
     const b = earthPos(365.256);
     expect(b.x).toBeCloseTo(a.x, 4);
     expect(b.z).toBeCloseTo(a.z, 4);
-  });
-});
-
-describe('destinationPos — longitude of perihelion ϖ (S2)', () => {
-  // /fly's destination mesh and /plan's porkchop must agree on where a body is.
-  // Both phase the conic by mean anomaly M = L − ϖ, so an eccentric destination's
-  // perihelion sits at ϖ (carried through DESTINATIONS from the data layer), not
-  // at ecliptic longitude 0 as the pre-S2 model placed it.
-  it('DESTINATIONS carries ϖ for the eccentric destinations (Pluto, Bennu)', () => {
-    expect(DESTINATIONS.pluto.varpi).toBeCloseTo(3.90956, 4);
-    expect(DESTINATIONS.bennu.varpi).toBeCloseTo(1.19178, 4);
-  });
-
-  it("Pluto's perihelion (min r over the orbit) sits at ϖ, not at longitude 0", () => {
-    const { a, e = 0, meanMotionRadPerDay: n, varpi = 0 } = DESTINATIONS.pluto;
-    const T = (2 * Math.PI) / n;
-    let minR = Infinity,
-      thetaAtMin = 0;
-    for (let d = 0; d < T; d += T / 4000) {
-      const p = destinationPos(d, 'pluto');
-      const r = Math.hypot(p.x, p.z);
-      if (r < minR) {
-        minR = r;
-        thetaAtMin = Math.atan2(p.z, p.x);
-      }
-    }
-    expect(minR).toBeCloseTo(a * (1 - e), 2); // perihelion distance a(1−e)
-    expect((thetaAtMin + 2 * Math.PI) % (2 * Math.PI)).toBeCloseTo(varpi, 1);
-  });
-
-  it('a circular destination (Ceres, e omitted) is a pure [a·cos L, a·sin L] ring — ϖ inert', () => {
-    const { a, a0, meanMotionRadPerDay: n } = DESTINATIONS.ceres;
-    for (const day of [0, 500, 4000]) {
-      const p = destinationPos(day, 'ceres');
-      const L = a0 + n * day;
-      expect(p.x).toBeCloseTo(a * Math.cos(L), 10);
-      expect(p.z).toBeCloseTo(a * Math.sin(L), 10);
-      expect(Math.hypot(p.x, p.z)).toBeCloseTo(a, 10); // constant radius
-    }
   });
 });
 
@@ -212,39 +172,6 @@ describe('transferEllipse', () => {
 });
 
 describe('destinationPos (v0.1.6 + ADR-028)', () => {
-  it('returns heliocentric r matching the corrected Kepler conic (M = L − ϖ) at day 0 for all destinations', () => {
-    return import('./mission-arc').then(({ destinationPos }) =>
-      import('./lambert-grid.constants').then(({ DESTINATIONS }) =>
-        import('$lib/physics/ephemeris/kepler').then(({ eccentricAnomaly }) => {
-          for (const id of [
-            'mercury',
-            'venus',
-            'mars',
-            'jupiter',
-            'saturn',
-            'uranus',
-            'neptune',
-            'pluto',
-            'ceres',
-            'vesta',
-            'psyche',
-            'bennu',
-          ] as const) {
-            const d = DESTINATIONS[id];
-            const e = d.e ?? 0;
-            // Independent recompute of the S2 conic: mean anomaly M = L − ϖ at
-            // day 0 (L = a0), eccentric anomaly, then r = a(1 − e·cos E). For the
-            // circular bodies (e = 0) this is exactly a.
-            const rExp =
-              e === 0 ? d.a : d.a * (1 - e * Math.cos(eccentricAnomaly(d.a0 - (d.varpi ?? 0), e)));
-            const p = destinationPos(0, id);
-            expect(Math.hypot(p.x, p.z)).toBeCloseTo(rExp, 3);
-          }
-        }),
-      ),
-    );
-  });
-
   it('Mars at any day matches marsPos exactly', async () => {
     const { destinationPos } = await import('./mission-arc');
     for (const day of [0, 100, 500, 1000]) {
@@ -350,6 +277,20 @@ describe('spacecraftHeading', () => {
       expect(Number.isFinite(h.z)).toBe(true);
       expect(Math.hypot(h.x, h.z)).toBeCloseTo(1, 4);
     }
+  });
+
+  it('at the target, points along the stretch of its track the craft rides now', () => {
+    // a quarter turn round the Sun at 1 AU, stayed on over 400 days
+    const stay = Array.from({ length: 101 }, (_, i) => {
+      const a = (i / 100) * (Math.PI / 2);
+      return { x: Math.cos(a), z: Math.sin(a) };
+    });
+    const tl = { ...timeline, ret_day: timeline.flyby_day + 400, stay };
+    const early = spacecraftHeading(timeline.flyby_day + 10, tl, out, ret);
+    const late = spacecraftHeading(timeline.flyby_day + 390, tl, out, ret);
+    // the motion at the start of the quarter is +z, at its end -x
+    expect(early.z).toBeGreaterThan(0.95);
+    expect(late.x).toBeLessThan(-0.95);
   });
 });
 

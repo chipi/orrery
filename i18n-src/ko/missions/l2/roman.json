@@ -1,0 +1,72 @@
+{
+  "name": "Roman Space Telescope",
+  "vehicle": "Falcon Heavy",
+  "payload": "Nancy Grace Roman Space Telescope, 연료 주입 전 약 8,200 kg: 지름 2.4 m 망원경으로 Wide Field Instrument와 Coronagraph Instrument를 탑재",
+  "delta_v": "~12.5 km/s (태양-지구 L2점을 향한 전이 궤도까지; 추정)",
+  "type": "광시야 적외선 탐사 · 운용 중",
+  "first": "이전의 어떤 NASA 천체물리 임무보다 더 많은 데이터를 지구로 보내도록 만들어졌다: Hubble의 적외선 선명도를 최소 100배 넓은 시야로",
+  "description": "Nancy Grace Roman Space Telescope는 2026년 8월 30일 11:26 UTC에 Falcon Heavy에 실려 케네디 우주 센터를 떠났습니다. 양쪽 사이드 부스터 2기는 케이프커내버럴의 Landing Zones 2와 40으로 되돌아왔고, 중앙 코어는 버려졌습니다. 2단은 두 번 연소했고, 발사 31분 뒤 지구 너머 태양 반대편으로 약 150만 km 떨어진 태양-지구 L2점을 향한 약 석 달의 전이에 Roman을 내놓았습니다. 한 시간 반 안에 태양전지판 차양막(Solar Array Sun Shield)의 전개가 확인되었고, 이튿날에는 첫 궤도 수정을 했는데 배정된 연료의 약 10분의 1만 쓸 만큼 정밀했으며, 고이득 안테나를 펼쳤고, 9월 1일에는 개구부 덮개를 들어 올렸습니다. 9월에는 팀이 주 카메라인 Wide Field Instrument를 켰고, Coronagraph가 처음 별빛을 보았습니다. 발사 약 100일 뒤인 2026년 12월 초에 L2 둘레의 헤일로 궤도에 들어갈 예정이며, 그곳에서 암흑 에너지, 암흑 물질, 다른 별 둘레의 행성을 연구하기 위해 하늘을 지도화할 것입니다.",
+  "events": [
+    {
+      "met": 0,
+      "label": "발사",
+      "note": "Falcon Heavy, LC-39A, 케네디 우주 센터, 2026년 8월 30일 11:26 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0053,
+      "label": "사이드 부스터 착륙",
+      "note": "Landing Zones 2와 40으로 복귀 예정, 약 T+7:40; 중앙 코어는 버려짐.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0219,
+      "label": "Roman 분리",
+      "note": "T+31:31, 2단의 두 번째 연소 이후, L2로 향하는 중.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0576,
+      "label": "태양전지판 차양막",
+      "note": "발사 1시간 23분 뒤 전개 확인.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.19,
+      "label": "궤도 수정 1",
+      "note": "8월 31일 12:02 EDT부터 약 3분; 연료 441 lb 중 약 40 lb 사용.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.28,
+      "label": "고이득 안테나",
+      "note": "약 4분 만에 펼쳐져 8월 31일 18:03 UTC에 완료.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.94,
+      "label": "개구부 덮개",
+      "note": "붐 3개로 들어 올려 9월 1일 6:05 EDT에 완료.",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "WIDE FIELD INSTRUMENT 켜짐",
+      "note": "9월 11일부터 냉각, 검출기 18개 켜짐; 9월 13일 초점 확인.",
+      "type": "nominal"
+    },
+    {
+      "met": 23,
+      "label": "CORONAGRAPH 첫 빛",
+      "note": "9월 22일: 대마젤란은하의 희미한 별.",
+      "type": "nominal"
+    },
+    {
+      "met": 100,
+      "label": "L2 궤도 진입(예정)",
+      "note": "발사 약 100일 뒤, 2026년 12월 초: L2 둘레의 헤일로 궤도.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Falcon Heavy 2단"
+}

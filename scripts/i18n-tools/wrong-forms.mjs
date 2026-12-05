@@ -18,17 +18,30 @@ const walk = (d) =>
 
 export function findWrongForms() {
   const { forms } = JSON.parse(fs.readFileSync(LIST, 'utf8'));
+  // Each locale's files read once: 64 forms re-walking and re-reading their locale's tree read
+  // some 400 MB, and on a loaded machine the unit test ran past its 5 s limit.
+  const shipped = new Map();
+  const filesOf = (loc) => {
+    if (!shipped.has(loc))
+      shipped.set(
+        loc,
+        [
+          ...walk(`i18n-src/${loc}`),
+          `messages/${loc}.json`,
+          `static/data/image-alt-text/${loc}.json`,
+        ]
+          .filter((p) => fs.existsSync(p))
+          .map((p) => ({ p, text: fs.readFileSync(p, 'utf8') })),
+      );
+    return shipped.get(loc);
+  };
   const hits = [];
   for (const f of forms) {
     const re = new RegExp(f.re, 'gu');
-    const files = [
-      ...walk(`i18n-src/${f.loc}`),
-      `messages/${f.loc}.json`,
-      `static/data/image-alt-text/${f.loc}.json`,
-    ].filter((p) => fs.existsSync(p) && !(f.allow ?? []).some((a) => p.startsWith(a)));
-    for (const p of files)
-      for (const m of fs.readFileSync(p, 'utf8').matchAll(re))
-        hits.push({ loc: f.loc, file: p, form: m[0], why: f.why });
+    for (const { p, text } of filesOf(f.loc)) {
+      if ((f.allow ?? []).some((a) => p.startsWith(a))) continue;
+      for (const m of text.matchAll(re)) hits.push({ loc: f.loc, file: p, form: m[0], why: f.why });
+    }
   }
   return hits;
 }

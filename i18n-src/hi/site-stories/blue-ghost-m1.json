@@ -1,0 +1,50 @@
+{
+  "intro": "Blue Ghost Mission 1 Firefly Aerospace का पहला चंद्र अवतरण था, जो NASA के लिए दस उपकरणों के साथ उड़ाया गया। नौ मिनट के ब्रेकिंग दहन और थ्रस्टरों पर धीमे अंतिम अवरोहण के बाद यह 2 मार्च 2025 को संकट सागर में Mons Latreille के पास सीधा उतरा, अपने 100 मी के लक्ष्य के भीतर। इसने 14 दिन से अधिक, पूरे एक चंद्र दिवस तक काम किया और 119 GB से अधिक डेटा भेजा।",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "हार्डवेयर",
+      "subtitle": "Firefly का Blue Ghost लैंडर — NASA के दस उपकरण",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/02.webp",
+          "caption": "प्रक्षेपण से पहले Falcon 9 के फ़ेयरिंग के भीतर Blue Ghost। इसने रॉकेट को ispace के RESILIENCE लैंडर के साथ साझा किया।"
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/04.webp",
+          "caption": "SCALPSS 1.1, यान पर सवार NASA के उपकरणों में से एक: स्टीरियो कैमरे, जिन्होंने अवतरण से पहले, उसके दौरान और बाद में दर्ज किया कि इंजन की गैस-धार ने चंद्र मिट्टी में कैसी उथल-पुथल मचाई।"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "प्रक्षेपण",
+      "subtitle": "15 जनवरी 2025 — कैनेडी स्पेस सेंटर से Falcon 9",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/03.webp",
+          "caption": "लॉन्च कॉम्प्लेक्स 39A से ऊपर उठता Falcon 9। Blue Ghost ने हफ़्तों पृथ्वी की कक्षा में और फिर चंद्र कक्षा में बिताए, और प्रक्षेपण के 46 दिन बाद उतरा।"
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "सतह",
+      "subtitle": "संकट सागर — 2 मार्च 2025 को उतरा",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/01.webp",
+          "caption": "सागर के मैदान पर Blue Ghost (चौखटे में), Lunar Reconnaissance Orbiter द्वारा तिरछे कोण से देखा गया।"
+        },
+        {
+          "src": "/images/fleet-galleries/blue-ghost/01.webp",
+          "caption": "Lunar Reconnaissance Orbiter द्वारा ठीक ऊपर से देखा गया लैंडर, 18.5623 N, 61.8103 E पर।"
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/05.webp",
+          "caption": "लैंडिंग स्थल पर सूर्यास्त, जैसा SCALPSS के एक कैमरे ने देखा, जो सूर्य के डूबते समय हर 10 मिनट पर एक चित्र लेता रहा। योजना के अनुसार, चंद्र रात शुरू होने के कुछ घंटे बाद लैंडर बंद हो गया।"
+        }
+      ]
+    }
+  ]
+}

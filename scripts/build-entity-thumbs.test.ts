@@ -41,6 +41,9 @@ for (const s of [
   'mars-sites',
   'iss-modules',
   'tiangong-modules',
+  'mir-modules',
+  'skylab-modules',
+  'salyut-7-modules',
   'stars',
 ])
   mkdirSync(join(root, 'static/images', s), { recursive: true });

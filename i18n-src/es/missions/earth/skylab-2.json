@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Pete Conrad", "surname": "Conrad" },
+    { "name": "Joseph Kerwin", "surname": "Kerwin" },
+    { "name": "Paul Weitz", "surname": "Weitz" }
+  ],
   "name": "Skylab 2",
   "vehicle": "Saturn IB (SA-206)",
-  "payload": "19979 kg de masa de lanzamiento; CSM-116 + tripulación de 3 personas",
+  "payload": "19979 kg de masa de lanzamiento; CSM-116",
   "delta_v": "~9,4 km/s (LEO)",
   "dispatch": "Skylab 2 es la misión que salvó la primera estación espacial de Estados Unidos y, al hacerlo, demostró que los astronautas son tanto equipos de reparación como exploradores. Skylab había llegado a la órbita dañado — su escudo solar arrancado durante el lanzamiento, un panel solar perdido, el otro atascado y cerrado, y el interior sobrecalentándose hasta volverse inhabitable. La tripulación de Pete Conrad voló hasta una estación que podía haberse dado por perdida, desplegó un parasol a través de una pequeña esclusa para enfriarla y luego liberó el panel atascado en una peligrosa caminata espacial improvisada que le devolvió la energía. Fue la primera vez que una tripulación rescató en órbita una nave espacial averiada, y echó por tierra la suposición de que el equipo espacial era desechable.",
   "type": "TRIPULACIÓN DE ESTACIÓN · REALIZADA",

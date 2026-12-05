@@ -38,6 +38,12 @@
       "type": "warning"
     },
     {
+      "met": 1447,
+      "label": "RETURN CRUISE BEGINS",
+      "note": "2007-04-25. Hayabusa begins its full-scale ion-engine cruise home, steered by its last reaction wheel, xenon cold-gas jets and sunlight pressure; Earth arrival slips from 2007 to 2010.",
+      "type": "nominal"
+    },
+    {
       "met": 1900,
       "label": "ION ENGINE FRANKENSTEIN",
       "note": "One working engine assembled from surviving halves of two damaged ones.",

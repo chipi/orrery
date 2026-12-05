@@ -17,6 +17,7 @@
     { "linked_id": "endeavour", "ref": "fleet", "role": "orbiter", "year": 1992 },
     { "linked_id": "sts-1", "ref": "mission", "year": 1981, "note": "the first orbital flight — the first time a crewed spacecraft was flown to orbit on its maiden launch, and the first reusable one" },
     { "linked_id": "sts-51-l", "ref": "mission", "year": 1986, "note": "lost 73 seconds after launch when a cold-stiffened booster seal failed; seven crew died, and the disaster exposed a culture that had normalised known risk" },
+    { "linked_id": "sts-71", "ref": "mission", "year": 1995, "note": "the first Shuttle docking with Mir — Atlantis joined Kristall's port on 29 June 1995, and the Mir-18 crew came home while Mir-19 stayed, the first change of a station crew by Shuttle" },
     { "linked_id": "sts-107", "ref": "mission", "year": 2003, "note": "lost during reentry when foam debris had holed the wing at launch; seven crew died, and the same organisational failure was found to have recurred" },
     { "linked_id": "galileo", "ref": "mission", "year": 1989, "note": "deployed from Atlantis's payload bay on STS-34 in October 1989, then sent to Jupiter on an upper stage" },
     { "linked_id": "ulysses", "ref": "mission", "year": 1990, "note": "deployed from Discovery's payload bay on STS-41 in October 1990, then sent past Jupiter into a polar orbit of the Sun" },
@@ -24,6 +25,7 @@
   ],
   "related_programs": ["apollo", "mir", "iss", "buran", "esa-human"],
   "see_also": [
+    { "label": "Mir in 3D — Atlantis docked to the station", "href": "/mir", "kind": "body" },
     { "label": "Earth — orbits & launch sites", "href": "/earth", "kind": "body" },
     { "label": "Fleet — Space Shuttle orbiters", "href": "/fleet?id=discovery", "kind": "fleet" }
   ],

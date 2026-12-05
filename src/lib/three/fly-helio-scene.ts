@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { createHazeShell } from './haze-shell';
+import { farBodyScale, SUN_TRUE_RADIUS_AU } from './far-body-scale';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
@@ -8,6 +10,9 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { VignetteShader } from 'three/examples/jsm/shaders/VignetteShader.js';
 import { buildSkydome } from './skydome';
+import { moonShown } from './fly-moon-visibility';
+import { capPointSize } from './point-size-cap';
+import { addContextPlanetRings, buildSaturnRings } from './fly-helio-rings';
 import { buildSunLensFlare, type SunLensFlare } from './sun-lens-flare';
 import { createLayeredStarField } from '$lib/three/star-field';
 import { createSceneRenderer } from '$lib/three/scene-renderer';
@@ -15,6 +20,7 @@ import { heroEnvironment } from '$lib/three/hero-materials';
 import type { QualityConfig } from '$lib/quality/quality-tier';
 import type { DestinationId } from '$lib/physics/transfer/lambert-grid.constants';
 import { SCALE_3D, SUN_SCENE_RADIUS } from '$lib/fly-scene-constants';
+import { isRockBody, rockGeometry } from '$lib/three/fly-rock';
 import { earthOrbitPath, orbitPath } from '$lib/physics/transfer/mission-arc';
 
 /**
@@ -121,8 +127,6 @@ export interface HelioSceneHandles {
   sunLensFlare: SunLensFlare | null;
   /** Sun visible-core mesh (solid yellow). */
   sunCore: THREE.Mesh;
-  /** Sun additive-blending halo. */
-  sunGlow: THREE.Mesh;
   /** Context-planet meshes for every non-active planet (Mercury,
    *  Venus, Mars, Jupiter, Saturn, Uranus, Neptune). Component updates
    *  positions per frame via destinationPos(simDay, id). Toggled via
@@ -164,19 +168,30 @@ export interface HelioSceneHandles {
   /** Update Hill sphere + L1 / L2 positions for a body given its
    *  current world position (after SCALE_3D conversion). Component
    *  calls this once per frame for every body it tracks. */
-  updateHillSphereForBody: (id: DestinationId | 'earth', worldX: number, worldZ: number) => void;
+  updateHillSphereForBody: (
+    id: DestinationId | 'earth',
+    worldX: number,
+    worldZ: number,
+    worldY?: number,
+  ) => void;
   /** Toggle stylised magnetosphere shells around bodies with strong
    *  dynamos (Earth + the four gas giants). PRD-023 Slice D. */
   setMagnetospheresVisible: (visible: boolean) => void;
   /** Update magnetosphere position + orientation for a body. The shell
    *  stretches along the body→anti-Sun axis (the magnetotail direction)
    *  so component calls this each frame with the body's world position. */
-  updateMagnetosphereForBody: (id: DestinationId | 'earth', worldX: number, worldZ: number) => void;
+  updateMagnetosphereForBody: (
+    id: DestinationId | 'earth',
+    worldX: number,
+    worldZ: number,
+    worldY?: number,
+  ) => void;
   /** Toggle the major-moon overlay — Galilean moons at Jupiter, Titan /
    *  Enceladus / Iapetus at Saturn, the Moon at Earth, Phobos / Deimos
    *  at Mars, Triton at Neptune. Each moon ships with a thin orbit
    *  ring centred on its parent. */
-  setMoonsVisible: (visible: boolean) => void;
+  /** `parent` limits it to one body's moons (the flyby cinema shows the flown-by body's own). */
+  setMoonsVisible: (visible: boolean, parent?: string) => void;
   /** Update moon meshes + orbit-ring centres for one parent planet.
    *  Component calls this each frame for every planet whose moons
    *  should track. Phase angle = simDay × 2π / periodDays. */
@@ -185,11 +200,30 @@ export interface HelioSceneHandles {
     parentX: number,
     parentZ: number,
     simDay: number,
+    parentY?: number,
   ) => void;
   /** Highlight the moon a plan flight targets (lowercase name, `europa`) or clear it with null:
    *  its orbit ring takes the highlight colour, the body is drawn larger and stays visible
    *  when the moon layer is off. */
   setTargetMoon: (name: string | null) => void;
+  /** During a flyby (`cam` set): every body but the planet nearest `ship`, and its moons, drawn no
+   *  wider than a point from `cam` (far-body-scale.ts). Null restores the overview sizes. */
+  capFarBodies: (cam: THREE.Vector3 | null, ship: THREE.Vector3) => void;
+  /** Show a body the mission only passes (Gaspra, Ida, Lutetia…) at a scene position, or hide it
+   *  with null. One mesh, rebuilt when the body changes; the flyby cinema places it. */
+  setEncounterBody: (
+    body: {
+      id: string;
+      x: number;
+      y: number;
+      z: number;
+      size: number;
+      color: number;
+      stretch: number;
+      /** A moon: a smooth sphere, not a rock. */
+      round?: boolean;
+    } | null,
+  ) => void;
 }
 
 interface DestinationStyle {
@@ -259,8 +293,13 @@ const EARTH_RADIUS = 2.6;
 /** Build a LineLoop through one revolution of an orbit (AU points from `orbitPath` /
  *  `earthOrbitPath`), so an eccentric body sits on its ring on every day, not on a circle of
  *  radius a. Opacity 0.6 reads clearly against the dark background. */
-function buildPathRing(path: { x: number; z: number }[], color: number): THREE.LineLoop {
-  const pts = path.map((p) => new THREE.Vector3(p.x * SCALE_3D, 0, p.z * SCALE_3D));
+function buildPathRing(
+  path: { x: number; z: number; y?: number }[],
+  color: number,
+): THREE.LineLoop {
+  const pts = path.map(
+    (p) => new THREE.Vector3(p.x * SCALE_3D, (p.y ?? 0) * SCALE_3D, p.z * SCALE_3D),
+  );
   return new THREE.LineLoop(
     new THREE.BufferGeometry().setFromPoints(pts),
     new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.6 }),
@@ -287,42 +326,14 @@ function buildDestinationMesh(style: DestinationStyle, map: THREE.Texture | null
   );
 }
 
-/** Build a Saturn-style multi-band ring system around a body of the
- *  given radius. Re-uses the canonical C / B / A / Cassini / Encke / F
- *  band ratios shipped for /explore (commit ce7e97a20) but rescaled to
- *  /fly's much smaller body diameters. Returns a group the caller can
- *  add/remove as a unit when the destination switches between Saturn
- *  and another body. */
-function buildSaturnRings(size: number): THREE.Group {
-  const r0 = size * 1.4;
-  const rOuter = size * 2.6;
-  const span = rOuter - r0;
-  const group = new THREE.Group();
-  const bands: Array<{ inner: number; outer: number; color: number; opacity: number }> = [
-    { inner: 0.0, outer: 0.18, color: 0x8a7858, opacity: 0.35 },
-    { inner: 0.18, outer: 0.55, color: 0xf1d7a3, opacity: 0.62 },
-    { inner: 0.55, outer: 0.6, color: 0x4a3f2c, opacity: 0.18 },
-    { inner: 0.6, outer: 0.92, color: 0xddc497, opacity: 0.5 },
-    { inner: 0.92, outer: 0.94, color: 0x4a3f2c, opacity: 0.15 },
-    { inner: 0.94, outer: 1.0, color: 0xe4d191, opacity: 0.28 },
-  ];
-  for (const b of bands) {
-    const geo = new THREE.RingGeometry(r0 + b.inner * span, r0 + b.outer * span, 96);
-    const mat = new THREE.MeshBasicMaterial({
-      color: b.color,
-      transparent: true,
-      opacity: b.opacity,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-    });
-    group.add(new THREE.Mesh(geo, mat));
-  }
-  group.rotation.x = Math.PI / 2.2;
-  return group;
-}
-
 export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
   const scene = new THREE.Scene();
+  // The sky colour as the scene's background, not only the renderer's clear colour: the clear
+  // value is converted once, for the screen, so the composer's linear target (medium tier and up)
+  // took the sRGB numbers as linear light and the tone-mapped sky came out navy-purple
+  // (16,17,47 instead of 4,4,12; BepiColombo, storyboard 10). A background colour is converted
+  // for whichever target it is drawn into.
+  scene.background = new THREE.Color(0x04040c);
   // Far plane sized for the most distant supported destination —
   // Pluto's wide framing reaches `cameraDistanceFor = max(180, a·SCALE_3D·2)
   // = 6400u` for `a = 40 AU`, plus the Sun-to-spacecraft distance from
@@ -486,10 +497,11 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     }
   }
 
-  // Sun — textured emissive core + additive-blend halo. The texture
-  // ships as `emissiveMap` so the Sun glows from its own surface
-  // detail (granules, sunspots) without needing to be re-lit by an
-  // external light. The additive halo stays unchanged.
+  // Sun — textured emissive core. The texture ships as `emissiveMap` so the Sun glows from its
+  // own surface detail (granules, sunspots) without needing to be re-lit by an external light.
+  // No halo shell: the flat 20u additive sphere read as a red ball around the Sun under the
+  // composer and hid the inner orbits as a dark disc without it (storyboard 10); bloom draws the
+  // halo on medium and up.
   const sunCore = new THREE.Mesh(
     new THREE.SphereGeometry(SUN_SCENE_RADIUS, 64, 64),
     new THREE.MeshBasicMaterial({
@@ -498,18 +510,6 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     }),
   );
   scene.add(sunCore);
-  const sunGlow = new THREE.Mesh(
-    new THREE.SphereGeometry(20, 32, 32),
-    new THREE.MeshBasicMaterial({
-      color: 0xff9922,
-      transparent: true,
-      opacity: 0.06,
-      side: THREE.BackSide,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    }),
-  );
-  scene.add(sunGlow);
 
   // Background = three layered star populations instead of the single
   // sparse field. Cinematic space frames are NOT pure black — they have
@@ -517,16 +517,21 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
   // shot-language guide P1 + T8. The helper builds dim background +
   // bright sparkle + Milky Way band as a single Group; counts come
   // from the quality tier so low-tier devices render fewer points.
-  scene.add(
-    createLayeredStarField({
-      counts: {
-        dim: opts.quality.starsDim,
-        bright: opts.quality.starsBright,
-        milkyWay: opts.quality.starsMilkyWay,
-      },
-      shellRadius: 1500,
-    }),
-  );
+  // The stars are at infinity: the shell travels with the camera. Fixed round the Sun at 1,500
+  // units (19 AU), a camera past Saturn was outside it and saw the sky as a ball of points
+  // (Voyager 1, storyboard 11). 10,000 units, with the jitter under the 16,000 far plane.
+  const stars = createLayeredStarField({
+    counts: {
+      dim: opts.quality.starsDim,
+      bright: opts.quality.starsBright,
+      milkyWay: opts.quality.starsMilkyWay,
+    },
+    shellRadius: 10_000,
+  });
+  scene.add(stars);
+  scene.onBeforeRender = (_r, _s, cam) => {
+    stars.position.copy(cam.position);
+  };
 
   // Asteroid belt + Kuiper belt — same sampling shape as /explore so
   // the cruise view reads the same way at a glance. Belt particles
@@ -534,6 +539,8 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
   // their real orbital radii. Visible by default — they fade naturally
   // when the camera is close to a planet, and read as a soft ring at
   // cruise scales (where the user benefits most from seeing them).
+  // Device pixels: a belt reads as dust at cruise and stays dust when a flyby camera sits in it.
+  const BELT_POINT_MAX_PX = 4;
   const sampleBelt = (count: number, innerAu: number, outerAu: number, slabAu: number) => {
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
@@ -561,6 +568,7 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
       opacity: 0.5,
     }),
   );
+  capPointSize(asteroidBelt.material, BELT_POINT_MAX_PX);
   scene.add(asteroidBelt);
   // Kuiper belt — real bounds ~30–50 AU. Cooler bluish, sparser.
   const kuiperBeltGeo = new THREE.BufferGeometry();
@@ -578,6 +586,7 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
       opacity: 0.4,
     }),
   );
+  capPointSize(kuiperBelt.material, BELT_POINT_MAX_PX);
   scene.add(kuiperBelt);
 
   // Earth orbit + initial destination orbit (Mars by default).
@@ -599,6 +608,33 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
   scene.add(earthMesh);
   const destinationMesh = buildDestinationMesh(DEST_STYLE.mars, destinationTextures.mars ?? null);
   scene.add(destinationMesh);
+  const moonlet = new THREE.Mesh(
+    rockGeometry('dimorphos').scale(0.1, 0.1, 0.1),
+    new THREE.MeshPhongMaterial({
+      color: DEST_STYLE.dimorphos?.color ?? 0xa88860,
+      emissive: DEST_STYLE.dimorphos?.color ?? 0xa88860,
+      emissiveIntensity: 0.1,
+      vertexColors: true,
+    }),
+  );
+  moonlet.name = 'dimorphos';
+  moonlet.position.set(1.12, 0, 0.2);
+  // Its 12-hour orbit would hide it behind Didymos from some views, and its true 1.19 km puts it
+  // under the HUD at the arrival framing: drawn above Didymos and a little to the side as seen,
+  // about two Didymos radii out.
+  const sight = new THREE.Vector3();
+  const side = new THREE.Vector3();
+  const at = new THREE.Vector3();
+  moonlet.onBeforeRender = (_r, _s, cam) => {
+    destinationMesh.getWorldPosition(at);
+    sight.copy(at).sub(cam.position).normalize();
+    side.crossVectors(sight, cam.up).normalize();
+    at.addScaledVector(side, 0.4).addScaledVector(cam.up, 0.7);
+    moonlet.position.copy(destinationMesh.worldToLocal(at));
+    moonlet.updateMatrixWorld();
+  };
+  moonlet.visible = false;
+  destinationMesh.add(moonlet);
 
   // Context planets — Mercury through Neptune. Each renders at its
   // canonical DEST_STYLE size (smaller than Earth, but visible). For
@@ -633,6 +669,7 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     scene.add(orbit);
     contextOrbits.set(id, orbit);
   }
+  addContextPlanetRings(contextPlanets, DEST_STYLE.saturn.size);
 
   // Moons + their orbit rings for the major flyby bodies — same
   // /explore satellites pattern (PRD-026, GH #287 Slice D) compressed
@@ -815,16 +852,18 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     moonEntries.push({ spec, mesh, orbit, textured: false });
   }
   let moonsVisible = false;
+  let moonsParent: string | null = null;
   function applyMoonVisibility(): void {
     for (const m of moonEntries) {
-      const show = moonsVisible || isTargetMoon(m);
+      const show = moonShown(m.spec.parent, moonsVisible, moonsParent, isTargetMoon(m));
       m.mesh.visible = show;
       m.orbit.visible = show;
       if (show) ensureMoonTexture(m);
     }
   }
-  function setMoonsVisible(on: boolean): void {
+  function setMoonsVisible(on: boolean, parent?: string): void {
     moonsVisible = on;
+    moonsParent = parent ?? null;
     applyMoonVisibility();
   }
   function setTargetMoon(name: string | null): void {
@@ -851,12 +890,13 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     parentX: number,
     parentZ: number,
     driftSec: number,
+    parentY = 0,
   ): void {
     if (!moonsVisible && targetMoonName === null) return;
     for (const m of moonEntries) {
       if (m.spec.parent !== parent) continue;
       if (!moonsVisible && !isTargetMoon(m)) continue;
-      m.orbit.position.set(parentX, 0, parentZ);
+      m.orbit.position.set(parentX, parentY, parentZ);
       // Inclination-tilt the orbit ring around the X axis so it
       // visibly diverges from the ecliptic.
       m.orbit.rotation.x = (m.spec.inclDeg * Math.PI) / 180;
@@ -873,7 +913,44 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
         m.spec.name.charCodeAt(0) * 0.37;
       const x = parentX + Math.cos(phase) * m.spec.orbitUnits;
       const z = parentZ + Math.sin(phase) * m.spec.orbitUnits;
-      m.mesh.position.set(x, 0, z);
+      m.mesh.position.set(x, parentY, z);
+    }
+  }
+
+  const bodyRadius = (m: THREE.Mesh): number => {
+    if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+    return m.geometry.boundingSphere?.radius ?? 0;
+  };
+  function capFarBodies(cam: THREE.Vector3 | null, ship: THREE.Vector3): void {
+    const planets: [string, THREE.Mesh][] = [
+      ['earth', earthMesh],
+      [activeDestinationId, destinationMesh],
+      ...contextPlanets,
+    ];
+    let subject: string | null = null;
+    if (cam) {
+      let best = Infinity;
+      for (const [id, m] of planets) {
+        const d = m.visible ? m.position.distanceToSquared(ship) : Infinity;
+        if (d < best) [best, subject] = [d, id];
+      }
+    }
+    for (const [id, m] of planets) {
+      const far = cam && id !== subject;
+      m.scale.setScalar(far ? farBodyScale(bodyRadius(m), m.position.distanceTo(cam)) : 1);
+    }
+    sunCore.scale.setScalar(cam ? (SUN_TRUE_RADIUS_AU * SCALE_3D) / SUN_SCENE_RADIUS : 1);
+    for (const e of moonEntries) {
+      // The moon flown past is the encounter stand-in; the moon layer's copy would be a second one.
+      if (encounterMesh.visible && e.spec.name.toLowerCase() === encounterId) {
+        e.mesh.scale.setScalar(0);
+        continue;
+      }
+      const base = isTargetMoon(e) ? MOON_TARGET_SCALE : 1;
+      const far = cam && e.spec.parent !== subject && !isTargetMoon(e);
+      e.mesh.scale.setScalar(
+        far ? farBodyScale(bodyRadius(e.mesh), e.mesh.position.distanceTo(cam), base) : base,
+      );
     }
   }
 
@@ -979,18 +1056,19 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     id: DestinationId | 'earth',
     worldX: number,
     worldZ: number,
+    worldY = 0,
   ): void {
     const entry = hillEntries.get(id);
     if (!entry) return;
-    entry.hill.position.set(worldX, 0, worldZ);
+    entry.hill.position.set(worldX, worldY, worldZ);
     if (!lagrangePointsVisible) return;
     const r = Math.hypot(worldX, worldZ);
     if (r < 1e-6) return;
     const ux = worldX / r;
     const uz = worldZ / r;
     const offset = entry.planetRadius * 6;
-    entry.l1.position.set(worldX - ux * offset, 0, worldZ - uz * offset);
-    entry.l2.position.set(worldX + ux * offset, 0, worldZ + uz * offset);
+    entry.l1.position.set(worldX - ux * offset, worldY, worldZ - uz * offset);
+    entry.l2.position.set(worldX + ux * offset, worldY, worldZ + uz * offset);
   }
 
   // Magnetosphere shells — same /explore palette (PRD-023 Slice D).
@@ -1033,10 +1111,11 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     id: DestinationId | 'earth',
     worldX: number,
     worldZ: number,
+    worldY = 0,
   ): void {
     const entry = magEntries.get(id);
     if (!entry) return;
-    entry.mesh.position.set(worldX, 0, worldZ);
+    entry.mesh.position.set(worldX, worldY, worldZ);
     // Orient the stretched axis (Z, the 2.4× scale axis) along the
     // anti-Sun direction. Rotation around Y aligns the local +Z with
     // the world vector from the Sun (origin) through the body.
@@ -1065,15 +1144,23 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     activeDestinationId = id;
     // Mesh geometry — dispose old, build new at the destination radius.
     destinationMesh.geometry.dispose();
-    destinationMesh.geometry = new THREE.SphereGeometry(style.size, 32, 32);
+    const map = destinationTextures[id] ?? null;
+    // An untextured small body is a rock, as the passing ones are (fly-rock.ts); the rest spheres.
+    const rock = !map && isRockBody(id);
+    destinationMesh.geometry = rock
+      ? rockGeometry(id).scale(style.size, style.size, style.size)
+      : // 96 segments: a horizon shot at a few radii showed the 32-segment limb's facets.
+        new THREE.SphereGeometry(style.size, 96, 64);
     // Material — swap to the destination's texture (or null + fallback
     // colour if no texture is shipped for this body).
     const mat = destinationMesh.material as THREE.MeshPhongMaterial;
-    const map = destinationTextures[id] ?? null;
     mat.map = map;
+    mat.vertexColors = rock;
     mat.color.setHex(map ? 0xffffff : style.color);
     mat.emissive.setHex(style.color);
-    mat.emissiveIntensity = map ? 0.05 : 0.2;
+    mat.emissiveIntensity = map ? 0.05 : rock ? 0.1 : 0.2;
+    // Didymos is a binary: Dimorphos (177 m, drawn a quarter of Didymos's size so it reads) 1.19 km out.
+    moonlet.visible = id === 'didymos';
     mat.needsUpdate = true;
     // Orbit ring — full replace (size + colour change together).
     scene.remove(destinationOrbitLine);
@@ -1093,6 +1180,63 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     opts.onDestinationChange?.(id);
   }
 
+  // The encounter material takes vertex colours (the rock's shading): a sphere carries white ones.
+  const roundGeometry = (): THREE.BufferGeometry => {
+    const g = new THREE.SphereGeometry(1, 96, 64);
+    const white = new Float32Array(g.attributes.position.count * 3).fill(1);
+    g.setAttribute('color', new THREE.Float32BufferAttribute(white, 3));
+    return g;
+  };
+  const encounterMesh = new THREE.Mesh(
+    rockGeometry('encounter'),
+    new THREE.MeshPhongMaterial({
+      color: 0x9c8f80,
+      emissive: 0x9c8f80,
+      emissiveIntensity: 0.1,
+      vertexColors: true,
+    }),
+  );
+  encounterMesh.name = 'encounter-body';
+  encounterMesh.visible = false;
+  scene.add(encounterMesh);
+  const encounterHaze = createHazeShell();
+  encounterHaze.mesh.visible = false;
+  encounterMesh.add(encounterHaze.mesh);
+  let encounterId: string | null = null;
+
+  function setEncounterBody(
+    body: {
+      id: string;
+      x: number;
+      y: number;
+      z: number;
+      size: number;
+      color: number;
+      stretch: number;
+      round?: boolean;
+      haze?: number;
+    } | null,
+  ): void {
+    encounterMesh.visible = !!body;
+    encounterHaze.mesh.visible = !!body?.haze;
+    if (!body) return;
+    if (body.haze) encounterHaze.setColor(body.haze);
+    if (body.id !== encounterId) {
+      encounterId = body.id;
+      const mat = encounterMesh.material as THREE.MeshPhongMaterial;
+      mat.color.setHex(body.color);
+      mat.emissive.setHex(body.color);
+      // A rock about as big as a sphere of `size` (the radius the shot frames), shaped by the
+      // body's axis ratios when fly-rock knows them, else stretched by √stretch.
+      encounterMesh.geometry.dispose();
+      encounterMesh.geometry = body.round ? roundGeometry() : rockGeometry(body.id);
+      const k = isRockBody(body.id) ? 1 : Math.sqrt(body.stretch);
+      encounterMesh.scale.set(body.size * k, body.size / k, body.size / k);
+      encounterMesh.rotation.set(0.3, 0.7, 0.2);
+    }
+    encounterMesh.position.set(body.x, body.y, body.z);
+  }
+
   function setDestinationOrbitVisible(visible: boolean): void {
     destinationOrbitVisible = visible;
     destinationOrbitLine.visible = visible;
@@ -1110,7 +1254,6 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     skydomeMesh,
     sunLensFlare,
     sunCore,
-    sunGlow,
     earthMesh,
     destinationMesh,
     earthOrbitLine,
@@ -1127,5 +1270,7 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     setMoonsVisible,
     updateMoonsForParent,
     setTargetMoon,
+    capFarBodies,
+    setEncounterBody,
   };
 }

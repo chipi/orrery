@@ -210,4 +210,9 @@ describe('separation after SECO on a flight with no injection beat (backlog F1)'
     expect(separationCoastStatus(1184, d, sep)).toBe('SPACECRAFT SEP');
     expect(separationCoastStatus(d + 1, d, undefined)).toBeNull();
   });
+  it('reads the burn until the cutoff of a direct ascent, then COAST (Webb: cutoff T+24:46, sep T+27:07)', () => {
+    expect(separationCoastStatus(700, 602, 1627, 1486)).toBe('ORBITAL INJECTION');
+    expect(separationCoastStatus(1500, 602, 1627, 1486)).toBe('COAST');
+    expect(separationCoastStatus(1630, 602, 1627, 1486)).toBe('SPACECRAFT SEP');
+  });
 });

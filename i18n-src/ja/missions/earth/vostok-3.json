@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "アンドリアン・ニコラエフ", "surname": "ニコラエフ" }
+  ],
   "name": "Vostok 3",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "打上げ質量4722 kg；宇宙飛行士1名",
+  "payload": "打上げ質量4722 kg",
   "delta_v": "~9.4 km/s（低軌道）",
   "type": "有人地球周回軌道 · 飛行済み",
   "first": "初の双機飛行ランデブー — Vostok 4との距離は約6.5 km以内",

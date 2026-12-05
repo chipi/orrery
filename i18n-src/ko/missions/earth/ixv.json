@@ -1,0 +1,42 @@
+{
+  "name": "IXV",
+  "vehicle": "Vega (VV04)",
+  "payload": "IXV Intermediate eXperimental Vehicle, 길이 5 m, 약 2톤의 양력체형 재진입 시험기, 센서 300개 이상 탑재",
+  "delta_v": "미공개; 준궤도 비행, 고도 120 km에서 7.5 km/s로 진입, 저궤도에서 귀환하는 속도",
+  "type": "재진입 시험기 · 비행 완료",
+  "first": "ESA 최초의 양력체 재진입 비행, 태평양 착수와 회수로 끝난 100분의 준궤도 시험",
+  "description": "ESA의 Intermediate eXperimental Vehicle(IXV)은 2015년 2월 11일 13:40 UTC에 Vega에 실려 쿠루를 떠났고, 약 18분 뒤 고도 약 340 km에서 분리되어 준궤도 경로에 올랐습니다. 최고 약 412 km에 이른 뒤 고도 120 km, 7.5 km/s로 대기권에 진입했는데, 이는 저궤도에서 귀환하는 속도이며 표면 온도는 1,700 °C에 가까웠습니다. 5 m 길이의 기체는 스스로 비행하며 센서 300개 이상의 데이터를 기록했고, 발사 약 100분 뒤 낙하산을 펴고 갈라파고스 제도 서쪽의 태평양에 내려왔습니다. 선박 Nos Aries가 이를 회수해 유럽에서 연구하도록 했습니다.",
+  "events": [
+    {
+      "met": 0,
+      "label": "발사",
+      "note": "Vega VV04, 쿠루, 2015년 2월 11일 13:40 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0125,
+      "label": "IXV 분리",
+      "note": "발사 약 18분 뒤, 고도 약 340 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0222,
+      "label": "최고점",
+      "note": "비행 약 32분, 고도 약 412 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0444,
+      "label": "대기권 진입",
+      "note": "비행 약 64분, 고도 120 km, 7.5 km/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0694,
+      "label": "착수",
+      "note": "발사 약 100분 뒤, 갈라파고스 제도 서쪽의 태평양; Nos Aries가 회수.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Vega AVUM 4단"
+}

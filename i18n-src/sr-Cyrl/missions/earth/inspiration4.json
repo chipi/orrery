@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "Џаред Ајзакман", "surname": "Ајзакман" },
+    { "name": "Сијан Проктор", "surname": "Проктор" },
+    { "name": "Хејли Арсено", "surname": "Арсено" },
+    { "name": "Крис Семброски", "surname": "Семброски" }
+  ],
   "name": "Inspiration4",
   "vehicle": "Falcon 9 Block 5 (B1062.3) + Crew Dragon C207 (Resilience)",
-  "payload": "~12000 kg у LEO; 4 члана посаде, ниједан професионални астронаут",
+  "payload": "~12000 kg у LEO; Crew Dragon Resilience",
   "delta_v": "~9,4 km/s (LEO; кружна орбита 585 km)",
   "type": "СЛОБОДНИ ЛЕТ СА ПОСАДОМ · ОБАВЉЕНА",
   "first": "Први искључиво цивилни орбитални свемирски лет; прикупљено је 243 милиона долара за St. Jude Children's Research Hospital",

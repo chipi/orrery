@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 2",
+  "vehicle": "Spectrum (voo 2)",
+  "payload": "Cinco CubeSats (CyBEEsat, TriSat-S, Platform 6, FramSat-1, SpaceTeamSat1) e o experimento \"Let It Go\" da Dcubed, que ficou no estágio; massas não publicadas",
+  "delta_v": "Não publicado; uma órbita de transferência de 180 x 500 km, circularizada a cerca de 500 km, heliossíncrona",
+  "type": "VOO DE FOGUETE ORBITAL · CUBESATS IMPLANTADOS",
+  "first": "O primeiro lançamento orbital da Isar; a ESA o chama de primeiro lançamento orbital a partir da Europa continental",
+  "description": "O Spectrum da Isar Aerospace, um foguete de dois estágios com 28 m de altura, nove motores Aquila no primeiro estágio e um Aquila a vácuo no segundo, fez sua segunda missão, \"Onward and Upward\", do Andøya Spaceport, na Noruega, em 5 de setembro de 2026, decolando às 20:12 UTC (22:12 no horário local), seu primeiro lançamento noturno. O foguete colocou a carga útil em uma órbita de transferência de 180 x 500 km, e o estágio superior a circularizou depois a cerca de 500 km, o alvo heliossíncrono; os satélites foram implantados cerca de duas horas após a decolagem. Levava cinco CubeSats escolhidos pelo DLR Microlauncher Competition, com apoio do ESA Boost!: CyBEEsat (TU Berlin, Alemanha), TriSat-S (Universidade de Maribor, Eslovênia), Platform 6 (EnduroSat, Bulgária), FramSat-1 (NTNU, Noruega) e SpaceTeamSat1 (TU Wien Space Team, Áustria), além do experimento \"Let It Go\" da Dcubed (Alemanha), que não se separou e ficou no estágio. A ESA o chamou de primeiro lançamento orbital a partir da Europa continental. O voo 1 havia sido perdido 30 segundos após a decolagem em março de 2025; este lançamento foi adiado várias vezes antes, em 2026 (uma falha no sistema de fluidos, um vazamento, o clima e um barco na zona de exclusão).",
+  "events": [
+    {
+      "met": 0,
+      "label": "DECOLAGEM",
+      "note": "O Spectrum decola do Andøya Spaceport em 5 de setembro de 2026, às 20:12 UTC (22:12 no horário local), seu primeiro lançamento noturno.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0833,
+      "label": "SATÉLITES IMPLANTADOS",
+      "note": "Cerca de duas horas após a decolagem, os cinco CubeSats são implantados a cerca de 500 km (Isar, via Space.com); o experimento \"Let It Go\" fica no estágio.",
+      "type": "nominal"
+    }
+  ]
+}

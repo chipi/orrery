@@ -1,4 +1,8 @@
 {
+  "crew": [
+    { "name": "帕维尔·别利亚耶夫", "surname": "别利亚耶夫" },
+    { "name": "阿列克谢·列昂诺夫", "surname": "列昂诺夫" }
+  ],
   "name": "Voskhod 2",
   "vehicle": "Voskhod (11A57)",
   "payload": "发射质量 5682 kg；Voskhod 飞船 + 充气式 Volga 气闸舱",

@@ -26,5 +26,10 @@
       "u": "https://history.nasa.gov/SP-4225/documentation/mir-hardware-heritage/mir-hardware-heritage.htm",
       "t": "deep"
     }
+  ],
+  "explorer_route": "/mir",
+  "linked_missions": [
+    "soyuz-t-15",
+    "sts-71"
   ]
 }

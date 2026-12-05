@@ -29,7 +29,7 @@ export interface AgencyInfo {
    */
   logo: string | null;
   /**
-   * The agency's data colour: the mission-card accent and badge, the agency filter dot. The 14
+   * The agency's data colour: the mission-card accent and badge, the agency filter dot. The 17
    * agencies that fly on /missions carry the one palette of UXD-048 (4.5:1 on the page and the
    * card, told apart under colour-blind simulation, no cyan or teal); the rest keep their brand
    * colour. null when no colour applies (e.g. defunct concepts, brand-agnostic shorthands).
@@ -225,7 +225,7 @@ export const AGENCIES: AgencyInfo[] = [
     short: 'ispace',
     full: 'ispace',
     logo: 'ispace.svg',
-    color: '#003E7E',
+    color: '#61d168', // UXD-048 palette
     aliases: ['ispace'],
   },
   {
@@ -307,8 +307,15 @@ export const AGENCIES: AgencyInfo[] = [
     short: 'Firefly',
     full: 'Firefly Aerospace',
     logo: null,
-    color: '#ff6600',
+    color: '#ffff33', // UXD-048 palette
     aliases: ['firefly', 'firefly aerospace'],
+  },
+  {
+    short: 'Astrobotic',
+    full: 'Astrobotic Technology',
+    logo: null,
+    color: '#cb86bd', // UXD-048 palette
+    aliases: ['astrobotic', 'astrobotic technology'],
   },
   {
     short: 'Relativity',
@@ -330,6 +337,139 @@ export const AGENCIES: AgencyInfo[] = [
     logo: null,
     color: '#000000',
     aliases: ['astra', 'astra space'],
+  },
+
+  // ─── Named in the mission and fleet data, no logo or colour sourced: the chip gets the name
+  //     and the tooltip the full name, with no dot rather than a guessed brand colour ─────
+  { short: 'AEB', full: 'Brazilian Space Agency (AEB)', logo: null, color: null, aliases: ['aeb'] },
+  {
+    short: 'BMDO',
+    full: 'Ballistic Missile Defense Organization (US DoD)',
+    logo: null,
+    color: null,
+    aliases: ['bmdo', 'bmdo (dod)'],
+  },
+  {
+    short: 'CNES',
+    full: 'CNES, the French space agency',
+    logo: null,
+    color: null,
+    aliases: ['cnes'],
+  },
+  {
+    short: 'CSNO',
+    full: 'China Satellite Navigation Office',
+    logo: null,
+    color: null,
+    aliases: ['csno', 'china satellite navigation office'],
+  },
+  {
+    short: 'DLR',
+    full: 'German Aerospace Center (DLR)',
+    logo: null,
+    color: null,
+    aliases: ['dlr'],
+  },
+  {
+    short: 'EUSPA',
+    full: 'EU Agency for the Space Programme',
+    logo: null,
+    color: null,
+    aliases: ['euspa', 'eu agency for the space programme (euspa)'],
+  },
+  {
+    short: 'European Commission',
+    full: 'European Commission',
+    logo: null,
+    color: null,
+    aliases: ['european commission'],
+  },
+  {
+    short: 'HyImpulse',
+    full: 'HyImpulse Technologies',
+    logo: null,
+    color: null,
+    aliases: ['hyimpulse', 'hyimpulse technologies'],
+  },
+  { short: 'IAF', full: 'Israeli Air Force', logo: null, color: null, aliases: ['iaf'] },
+  { short: 'ICEYE', full: 'ICEYE', logo: null, color: null, aliases: ['iceye'] },
+  { short: 'ISA', full: 'Iranian Space Agency', logo: null, color: null, aliases: ['isa'] },
+  {
+    short: 'Andøya Space',
+    full: 'Andøya Space',
+    logo: null,
+    color: null,
+    aliases: ['andøya space', 'andoya space'],
+  },
+  {
+    short: 'Isar Aerospace',
+    full: 'Isar Aerospace',
+    logo: null,
+    color: '#119955', // searched against the UXD-048 checks (2026-12-03): no published brand colour fits them
+    aliases: ['isar aerospace', 'isar'],
+  },
+  { short: 'JPL', full: 'Jet Propulsion Laboratory', logo: null, color: null, aliases: ['jpl'] },
+  {
+    short: 'Johns Hopkins APL',
+    full: 'Johns Hopkins University Applied Physics Laboratory',
+    logo: null,
+    color: null,
+    aliases: ['johns hopkins apl', 'jhuapl'],
+  },
+  {
+    short: 'KARI',
+    full: 'Korea Aerospace Research Institute',
+    logo: null,
+    color: null,
+    aliases: ['kari'],
+  },
+  { short: 'Latitude', full: 'Latitude', logo: null, color: null, aliases: ['latitude'] },
+  { short: 'MaiaSpace', full: 'MaiaSpace', logo: null, color: null, aliases: ['maiaspace'] },
+  {
+    short: 'NADA',
+    full: 'National Aerospace Development Administration (North Korea)',
+    logo: null,
+    color: null,
+    aliases: ['nada'],
+  },
+  { short: 'Orbital ATK', full: 'Orbital ATK', logo: null, color: null, aliases: ['orbital atk'] },
+  { short: 'PLD Space', full: 'PLD Space', logo: null, color: null, aliases: ['pld space'] },
+  {
+    short: 'RFA',
+    full: 'Rocket Factory Augsburg',
+    logo: null,
+    color: null,
+    aliases: ['rfa', 'rocket factory augsburg'],
+  },
+  {
+    short: 'IKI',
+    full: 'Space Research Institute (IKI)',
+    logo: null,
+    color: null,
+    aliases: ['iki', 'soviet iki'],
+  },
+  {
+    short: 'UC Berkeley SSL',
+    full: 'Space Sciences Laboratory, University of California, Berkeley',
+    logo: null,
+    color: null,
+    aliases: ['uc berkeley ssl'],
+  },
+  { short: 'UKSA', full: 'UK Space Agency', logo: null, color: null, aliases: ['uksa'] },
+  { short: 'USAF', full: 'United States Air Force', logo: null, color: null, aliases: ['usaf'] },
+  {
+    short: 'Virginia Space',
+    full: 'Virginia Commercial Space Flight Authority',
+    logo: null,
+    color: null,
+    aliases: ['virginia space'],
+  },
+  {
+    short: 'WRE',
+    full: 'Weapons Research Establishment (Australia)',
+    logo: null,
+    color: null,
+    aliases: ['wre'],
   },
 ];
 
@@ -428,7 +568,7 @@ export function agencyColor(input: string | null | undefined): string | null {
 /**
  * The colour to draw an agency as a DATA mark (a dot, a bar) on the dark page: its registry colour,
  * lifted toward white until it clears 4.5:1 on the page and the card for the agencies that still
- * carry a dark brand colour (the 14 agencies of /missions already do, so they are returned as
+ * carry a dark brand colour (the 17 agencies of /missions already do, so they are returned as
  * they are). null when the agency has no colour.
  */
 export function agencyDataColor(input: string | null | undefined): string | null {

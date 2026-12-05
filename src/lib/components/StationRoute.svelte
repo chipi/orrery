@@ -57,6 +57,7 @@
     ANIM_WINDOW_MS,
     captureHomes,
     applyAssembly,
+    assemblyStay,
     currentChip,
     buildPiecewiseMapping,
   } from '$lib/station-assembly-anim';
@@ -334,7 +335,7 @@
       viewMode = '3d';
       syncUrl({ view: '3d' });
       // Restart 3D scene
-      void Promise.resolve().then(() => startThree());
+      void Promise.resolve().then(() => startThreeWithStation());
     } else {
       // From list, jump to top
       viewMode = '2d-top';
@@ -431,6 +432,7 @@
   });
 
   function stopThree() {
+    stationSeq++;
     cleanupThree?.();
     cleanupThree = undefined;
     // Imperative teardown of the Three.js canvas mounted below — not a
@@ -449,7 +451,7 @@
   function startThreeWhenSized() {
     if (!container) return;
     if (container.clientWidth > 0 && container.clientHeight > 0) {
-      startThree();
+      startThreeWithStation();
       return;
     }
     // Subscribe to the container's first non-zero size. ResizeObserver
@@ -458,7 +460,7 @@
       for (const entry of entries) {
         if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
           ro.disconnect();
-          startThree();
+          startThreeWithStation();
           return;
         }
       }
@@ -466,7 +468,22 @@
     ro.observe(container);
   }
 
-  function startThree() {
+  // A station may load on demand (the ISS's model is its own chunk); a stop or a newer start
+  // while it loads drops it.
+  let stationSeq = 0;
+  function startThreeWithStation() {
+    const seq = ++stationSeq;
+    Promise.resolve(config.buildStation()).then(
+      (station) => {
+        if (seq === stationSeq) startThree(station);
+      },
+      () => {
+        if (seq === stationSeq) viewMode = 'list';
+      },
+    );
+  }
+
+  function startThree(station: THREE.Group) {
     if (!browser || !container) return;
 
     // No WebGL context (the constructor throws on some devices, prod ORRERY-PROD-24, or hands
@@ -527,7 +544,10 @@
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, quality.pixelRatioCap));
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setClearColor(0x04040c, 1);
+    // The sky is the scene's background, not a clear colour: the composer clears its linear target
+    // with the value cached from the last canvas draw (sRGB numbers), which tone-maps to navy.
+    // src/lib/three/README.md, colour pipeline.
+    scene.background = new THREE.Color(0x04040c);
     // ACES filmic tone mapping — HDR → SDR roll-off that keeps
     // highlights from clipping flat-white when the bloom pass +
     // bright Earth backdrop stack on the sun-lit side of the station.
@@ -726,7 +746,6 @@
       }
     }
 
-    const station = config.buildStation();
     scene.add(station);
 
     // F.3 — microgravity axis overlay. Hidden by default; the lens
@@ -850,7 +869,14 @@
           mesh.visible = home.visible;
           continue;
         }
-        applyAssembly(mesh, home, state, launchEpoch, kind);
+        applyAssembly(
+          mesh,
+          home,
+          state,
+          launchEpoch,
+          kind,
+          assemblyStay(mesh.userData, launchEpochOf),
+        );
       }
       assemblyApplied = true;
     }
@@ -992,7 +1018,10 @@
     // and z<1). Mobile viewports are narrow, so the first module is not
     // always on-screen — we pick the first that is. Forces a world-
     // matrix update so the test can call this before the first render.
-    window[`__${config.id}PickAt` as '__issPickAt' | '__tiangongPickAt'] = (moduleId?: string) => {
+    window[
+      `__${config.id}PickAt` as
+        '__issPickAt' | '__tiangongPickAt' | '__mirPickAt' | '__skylabPickAt' | '__salyut-7PickAt'
+    ] = (moduleId?: string) => {
       camera.updateMatrixWorld(true);
       const tryMesh = (id: string) => {
         const meshes = meshById.get(id);
@@ -1758,7 +1787,10 @@
 
 <style>
   :global(.iss-root),
-  :global(.tiangong-root) {
+  :global(.tiangong-root),
+  :global(.mir-root),
+  :global(.skylab-root),
+  :global(.salyut-7-root) {
     position: absolute;
     inset: var(--nav-height) 0 0 0;
     overflow: hidden;
@@ -2004,6 +2036,12 @@
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
+  }
+  /* With a mouse the site's footer strip runs along the bottom edge from about the middle, over
+     this handle (F2, 2026-11-25): it sits 46 px up, as /explore's scale strip does. Touch has no
+     footer. */
+  :global(html:not([data-touch])) .handle-bottom {
+    bottom: 46px;
   }
   .hint {
     font-family: var(--font-mono, 'Space Mono', monospace);

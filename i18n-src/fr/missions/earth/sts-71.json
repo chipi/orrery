@@ -1,0 +1,45 @@
+{
+  "crew": [
+    { "name": "Robert Gibson", "surname": "Gibson" },
+    { "name": "Charles Precourt", "surname": "Precourt" },
+    { "name": "Ellen Baker", "surname": "Baker" },
+    { "name": "Gregory Harbaugh", "surname": "Harbaugh" },
+    { "name": "Bonnie Dunbar", "surname": "Dunbar" },
+    { "name": "Anatoli Soloviov", "surname": "Soloviov" },
+    { "name": "Nikolaï Boudarine", "surname": "Boudarine" }
+  ],
+  "name": "STS-71",
+  "vehicle": "Space Shuttle Atlantis (OV-104)",
+  "payload": "Atlantis, avec un module Spacelab et le système d'amarrage de l'orbiteur (ODS)",
+  "delta_v": "~9.4 km/s (LEO)",
+  "type": "MISSION HABITÉE VERS UNE STATION SPATIALE · RÉALISÉE",
+  "first": "Le premier amarrage du Space Shuttle à la station spatiale Mir, et le premier relais d'équipage d'une station assuré par une navette",
+  "description": "STS-71 a été le premier amarrage du Space Shuttle à la station spatiale Mir et la 100e mission spatiale habitée américaine. Atlantis a décollé du pas de tir 39A du Kennedy Space Center le 1995-06-27 à 19:32:18.988 UTC (3:32 p.m. EDT) avec cinq astronautes et les deux cosmonautes de l'équipage Mir-19. Le commandant Robert Gibson a amené l'orbiteur jusqu'à Mir par en dessous, de sorte que la gravité terrestre freinait l'approche, s'est arrêté à 250 ft (76 m) jusqu'au feu vert des deux centres de contrôle, puis s'est rapproché à 0,1 ft/s et s'est amarré le 1995-06-29, capture vers 13:00:14 UTC et amarrage achevé à 13:08:18 UTC, à 216 milles marins (400 km) au-dessus de la région du lac Baïkal, avec un écart de moins d'un pouce et d'un demi-degré. Le système d'amarrage de l'orbiteur s'est joint au port d'amarrage du module Kristall de Mir. Ensemble, Atlantis et Mir, environ 220 t, formaient alors le plus grand engin en orbite. Mir-19 (Soloviov, Boudarine) a relevé Mir-18 (Dejourov, Strekalov, Thagard), le premier relais d'équipage d'une station par une navette. Le 1995-07-04, vers 11:10 UTC, Atlantis s'est désamarrée tandis que l'équipage de Mir-19, à bord de son Soyuz à courte distance, la photographiait. Atlantis s'est posée sur la piste 15 du Kennedy Space Center le 1995-07-07 à 14:54:36 UTC, après 9 jours, 19 heures et 22 minutes, ramenant Thagard après près de quatre mois sur Mir.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCEMENT",
+      "note": "Atlantis depuis le pas de tir 39A, 1995-06-27, 19:32:18.988 UTC (3:32 p.m. EDT).",
+      "type": "nominal"
+    },
+    {
+      "met": 1.7277,
+      "label": "AMARRAGE · MIR",
+      "note": "S'amarre au port de Kristall sur Mir le 1995-06-29, capture vers 13:00:14 UTC et amarrage achevé à 13:08:18 UTC : montée par en dessous, arrêt à 250 ft, puis 0,1 ft/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.6512,
+      "label": "DÉSARRIMAGE · MIR",
+      "note": "Se désamarre de Mir vers 11:10 UTC le 1995-07-04, photographiée depuis le Soyuz de Mir-19.",
+      "type": "nominal"
+    },
+    {
+      "met": 9.8071,
+      "label": "ATTERRISSAGE",
+      "note": "Se pose à 14:54:36 UTC le 1995-07-07 sur la piste 15 du Kennedy Space Center, après 9 jours, 19 heures et 22 minutes.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Space Shuttle"
+}

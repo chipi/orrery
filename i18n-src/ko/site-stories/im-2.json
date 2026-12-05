@@ -1,0 +1,50 @@
+{
+  "intro": "IM-2는 Intuitive Machines의 두 번째 달 임무였다. Nova-C 착륙선 Athena는 2025년 3월 6일 남극에서 약 160 km 떨어진 Mons Mouton에 착륙했다. 레이저 고도계는 하강 내내 불안정한 값을 냈고, Athena는 의도보다 빠르게 표면에 닿아 지름 20 m의 크레이터 안에서 태양전지판이 태양을 등진 채 옆으로 누워 멈췄다. 작동한 시간은 13시간이 채 되지 않는다.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "하드웨어",
+      "subtitle": "Nova-C 착륙선 Athena와 NASA의 얼음 탐사 실험 PRIME-1",
+      "images": [
+        {
+          "src": "/images/missions/im-2/04.webp",
+          "caption": "2022년 케네디 우주 센터에서 준비 중인 MSolo 질량 분석기. 드릴 TRIDENT와 함께 NASA의 PRIME-1을 이루었으며, Athena가 얼음을 찾으러 남극까지 실어 날랐다."
+        },
+        {
+          "src": "/images/missions/im-2/05.webp",
+          "caption": "2023년 11월 케네디 우주 센터의 시뮬레이션에서 PRIME-1 운용을 예행연습하는 엔지니어들."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "발사",
+      "subtitle": "2025년 2월 26일 — 케네디 우주 센터에서 Falcon 9 발사",
+      "images": [
+        {
+          "src": "/images/missions/im-2/02.webp",
+          "caption": "이륙 몇 시간 전 39A 발사 시설의 Falcon 9. Athena는 NASA의 Lunar Trailblazer, AstroForge의 Odin과 함께 실렸다."
+        },
+        {
+          "src": "/images/missions/im-2/03.webp",
+          "caption": "한밤의 이륙. Athena는 8일 뒤 달에 착륙했다."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "표면",
+      "subtitle": "Mons Mouton — 2025년 3월 6일 착륙",
+      "images": [
+        {
+          "src": "/images/missions/im-2/01.webp",
+          "caption": "Lunar Reconnaissance Orbiter가 비스듬히 촬영한 Athena. 위치는 84.7906 S, 29.1957 E."
+        },
+        {
+          "src": "/images/fleet-galleries/im-2-athena/01.webp",
+          "caption": "Lunar Reconnaissance Orbiter가 촬영한, 크레이터 안 Athena의 확대 모습."
+        }
+      ]
+    }
+  ]
+}

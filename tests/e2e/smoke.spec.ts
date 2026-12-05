@@ -19,6 +19,7 @@ const ROUTES = [
   { path: '/earth', titleHint: 'Earth Orbit' },
   { path: '/iss', titleHint: 'ISS Explorer' },
   { path: '/tiangong', titleHint: 'Tiangong Explorer' },
+  { path: '/mir', titleHint: 'Mir Explorer' },
   { path: '/moon', titleHint: 'Moon Map' },
   { path: '/mars', titleHint: 'Mars' },
   { path: '/science', titleHint: 'Science' },

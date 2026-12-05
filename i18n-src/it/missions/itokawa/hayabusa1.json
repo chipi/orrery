@@ -38,6 +38,12 @@
       "type": "warning"
     },
     {
+      "met": 1447,
+      "label": "INIZIA LA CROCIERA DI RITORNO",
+      "note": "2007-04-25. Hayabusa avvia la piena crociera di ritorno con i motori ionici, orientata dall'ultima ruota di reazione, da getti di xeno a gas freddo e dalla pressione della luce solare; l'arrivo a Terra slitta dal 2007 al 2010.",
+      "type": "nominal"
+    },
+    {
       "met": 1900,
       "label": "MOTORE IONICO FRANKENSTEIN",
       "note": "Un motore funzionante assemblato dalle metà superstiti di due motori danneggiati.",

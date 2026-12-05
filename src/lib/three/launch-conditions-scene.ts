@@ -14,10 +14,26 @@
 import * as THREE from 'three';
 import type { LaunchConditions, LightId } from '$lib/orbital/ascent-director';
 import type { AscentState } from '$lib/physics/ascent/ascent-physics';
-import type { AscentScene } from './ascent-scene';
+import {
+  EARTH_GLOBE,
+  GENERIC_PAD,
+  GENERIC_TOWER,
+  GROUND_CLIP,
+  LAUNCH_GROUND,
+  type AscentScene,
+} from './ascent-scene';
+import {
+  jetStrength,
+  padSmokeAt,
+  smokeFeedEndS,
+  trenchFlame,
+  type PadSmokeSite,
+} from './pad-smoke';
+import type { RocketFlame } from './rocket-flame';
+import { puffTexture } from './smoke-texture';
 import { SeparationBurst } from './separation-burst';
 import { buildPad, type PadBuild } from './launch-pads';
-import type { PadSpec } from '$lib/launches/pad-family';
+import { genericPadSpec, type PadSpec } from '$lib/launches/pad-family';
 
 const R_EARTH_KM = 6371;
 
@@ -114,21 +130,25 @@ const PALETTES: Record<LightId, Palette> = {
     horizon: 0x16213d,
     zenith: 0x040612,
     ground: 0x070a18,
+    // Night from altitude is dark ground and city lights (Apollo 17, 00:33 local): the moonlit
+    // fill had the coast reading as day by 30 s; the plume's own light carries the pad.
     sun: 0xa8bcff,
-    sunIntensity: 0.6,
+    sunIntensity: 0.15,
     ambient: 0x5a6cae,
-    ambientIntensity: 0.55,
+    ambientIntensity: 0.18,
     cloudLit: 0x8da0d8,
     cloudShade: 0x1c2442,
     glow: 0.25,
-    groundEmissive: 0.38,
+    groundEmissive: 0.06,
     groundTint: 0x8ea4e0,
     flameLight: 1,
     limb: 0x3f64c8,
     limbAmt: 0.7,
     cityLights: 1,
     keyColor: 0xe4e9ff,
-    keyIntensity: 0.8,
+    // The key follows the camera and lights the ground and globe too: at 0.8 the coast below
+    // read as a sunlit afternoon from T+30 s.
+    keyIntensity: 0.3,
   },
 };
 
@@ -182,33 +202,6 @@ function softGlowTexture(size = 128): THREE.CanvasTexture {
   return tex;
 }
 
-/** A lumpy cloud-puff texture: several overlapping soft discs, so smoke reads as billows. */
-function puffTexture(): THREE.CanvasTexture {
-  const size = 128;
-  const cv = document.createElement('canvas');
-  cv.width = cv.height = size;
-  const ctx = cv.getContext('2d')!;
-  let seed = 12345;
-  const rnd = (): number => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-  for (let i = 0; i < 12; i++) {
-    const x = size * (0.28 + rnd() * 0.44);
-    const y = size * (0.28 + rnd() * 0.44);
-    const r = size * (0.14 + rnd() * 0.16);
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, 'rgba(255,255,255,0.6)');
-    g.addColorStop(0.6, 'rgba(255,255,255,0.3)');
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, size, size);
-  }
-  const tex = new THREE.CanvasTexture(cv);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
 const NOISE_GLSL = /* glsl */ `
   float hash13(vec3 p) {
     p = fract(p * 0.1031);
@@ -235,58 +228,15 @@ const NOISE_GLSL = /* glsl */ `
   }
 `;
 
-/** A lattice service tower (example 5): four posts, rings, diagonals, a lightning mast. */
-function buildPadTower(vehLen: number, mat: THREE.Material): THREE.Group {
-  const g = new THREE.Group();
-  const box = new THREE.BoxGeometry(1, 1, 1);
-  const add = (
-    x: number,
-    y: number,
-    z: number,
-    sx: number,
-    sy: number,
-    sz: number,
-    rz = 0,
-  ): void => {
-    const m = new THREE.Mesh(box, mat);
-    m.position.set(x * vehLen, y * vehLen, z * vehLen);
-    m.scale.set(sx * vehLen, sy * vehLen, sz * vehLen);
-    m.rotation.z = rz;
-    g.add(m);
-  };
-  const H = 1.18;
-  const W = 0.1;
-  const post = 0.009;
-  for (const sx of [-1, 1])
-    for (const sz of [-1, 1]) add((sx * W) / 2, H / 2, (sz * W) / 2, post, H, post);
-  const bays = 12;
-  for (let i = 0; i <= bays; i++) {
-    const y = (H * i) / bays;
-    add(0, y, W / 2, W, post * 0.8, post * 0.8);
-    add(0, y, -W / 2, W, post * 0.8, post * 0.8);
-    add(W / 2, y, 0, post * 0.8, post * 0.8, W);
-    add(-W / 2, y, 0, post * 0.8, post * 0.8, W);
-    if (i < bays) {
-      const bay = H / bays;
-      const len = Math.hypot(W, bay);
-      const ang = Math.atan2(bay, W) * (i % 2 ? 1 : -1);
-      add(0, y + bay / 2, W / 2, len, post * 0.6, post * 0.6, ang);
-      add(0, y + bay / 2, -W / 2, len, post * 0.6, post * 0.6, -ang);
-    }
-  }
-  add(0, H + 0.16, 0, post * 1.6, 0.32, post * 1.6); // lightning mast
-  add(-0.14, 0.7, 0, 0.3, post * 2, post * 2); // swing arm toward the stack
-  add(0, 0.012, 0, 0.5, 0.024, 0.5); // pad slab
-  return g;
-}
-
 export function attachLaunchConditions(
   asc: AscentScene,
   c: LaunchConditions,
   vehLen: number,
   nightUrl?: string,
   lite = false,
-  pad?: { spec: PadSpec | null; vehicleM?: number } | null,
+  pad?: { spec: PadSpec | null; vehicleM?: number; ignitionS?: number } | null,
+  /** The vehicle's altitude (km) at a mission time: the pad smoke is fed by where the plume was. */
+  altKmAt?: (t: number) => number,
 ): ConditionsRig {
   const pal = PALETTES[c.light];
   const scene = asc.scene;
@@ -297,8 +247,10 @@ export function attachLaunchConditions(
   // ── Retune the scene's own lights and neutralise its sky, sun, rim and tower ─
   const found: { earth: THREE.Mesh | null } = { earth: null };
   const groundMats: THREE.MeshStandardMaterial[] = [];
+  const sunLights: THREE.DirectionalLight[] = [];
   scene.traverse((o) => {
     if (o instanceof THREE.DirectionalLight) {
+      sunLights.push(o);
       o.color.setHex(pal.sun);
       o.intensity = pal.sunIntensity * Math.PI;
       o.position.copy(sunDir).multiplyScalar(1000);
@@ -328,6 +280,12 @@ export function attachLaunchConditions(
     m.emissiveIntensity = pal.groundEmissive;
     m.emissive.setHex(pal.groundTint);
   }
+  const MIDDAY = PALETTES.midday;
+  const midTint = new THREE.Color(MIDDAY.groundTint);
+  const midLimb = new THREE.Color(MIDDAY.limb);
+  const midCloudLit = new THREE.Color(MIDDAY.cloudLit);
+  const midCloudShade = new THREE.Color(MIDDAY.cloudShade);
+  const midSun = new THREE.Color(MIDDAY.sun);
 
   // ── Sky dome: colours by light, a glow toward the sun ──────────────────
   const skyMat = new THREE.ShaderMaterial({
@@ -563,25 +521,39 @@ export function attachLaunchConditions(
   owned.push(cloudDeck);
   disposables.push(cloudMat, cloudDeck.geometry);
 
-  // ── Pad: a lattice tower, a grainy ground overlay that breaks up the stretched photo ─
-  const towerMat = new THREE.MeshStandardMaterial({
-    color: 0x8a8e98,
-    roughness: 0.8,
-    metalness: 0.2,
-  });
-  let padBuild: PadBuild | null = null;
-  if (pad?.spec) {
-    padBuild = buildPad(pad.spec, pad.vehicleM ?? 55, vehLen);
-    scene.add(padBuild.group);
-    owned.push(padBuild.group);
-    disposables.push(padBuild);
-  } else {
-    const tower = buildPadTower(vehLen, towerMat);
-    tower.position.set(vehLen * 0.34, 0, 0);
-    scene.add(tower);
-    owned.push(tower);
+  // ── Pad: the site's own, or a plain hardstand and lattice tower; a grainy ground overlay that
+  //    breaks up the stretched photo ─
+  const padBuild: PadBuild = buildPad(
+    pad?.spec ?? genericPadSpec(null),
+    pad?.vehicleM ?? 55,
+    vehLen,
+  );
+  scene.add(padBuild.group);
+  for (const name of [GENERIC_PAD, GENERIC_TOWER]) {
+    const o = scene.getObjectByName(name);
+    if (!o) continue;
+    o.visible = false;
+    disposables.push({ dispose: () => void (o.visible = true) });
   }
-  disposables.push(towerMat);
+  owned.push(padBuild.group);
+  disposables.push(padBuild);
+  // A launcher deck above the hardstand (the Saturn V's, launch-pads.ts) puts the ground that far
+  // below the vehicle's base: the globe, the site photo and the jets' clip plane go down with it,
+  // so the jets run on through the deck's opening to the trench.
+  const groundDrop = padBuild.deckM * (vehLen / (pad?.vehicleM ?? 55));
+  if (groundDrop > 0) {
+    for (const name of [EARTH_GLOBE, LAUNCH_GROUND]) {
+      const o = scene.getObjectByName(name);
+      if (!o) continue;
+      o.position.y -= groundDrop;
+      disposables.push({ dispose: () => void (o.position.y += groundDrop) });
+    }
+    const clip = scene.userData[GROUND_CLIP] as THREE.Plane | undefined;
+    if (clip) {
+      clip.constant = groundDrop;
+      disposables.push({ dispose: () => void (clip.constant = 0) });
+    }
+  }
 
   const lvl = pal.groundEmissive;
   const grainMat = new THREE.ShaderMaterial({
@@ -617,7 +589,7 @@ export function attachLaunchConditions(
     `,
   });
   const grain = new THREE.Mesh(new THREE.PlaneGeometry(64, 64).rotateX(-Math.PI / 2), grainMat);
-  grain.position.y = 0.004;
+  grain.position.y = -groundDrop; // with the photo: higher, it veiled the pad slab (W8-S10)
   grain.renderOrder = 1;
   scene.add(grain);
   owned.push(grain);
@@ -626,6 +598,9 @@ export function attachLaunchConditions(
   // ── Plume glow: a halo at the pad and a pool of light on the ground, lighting the smoke ──
   const glowTex = softGlowTexture();
   disposables.push(glowTex);
+  // The ground photo patch is transparent and drawn at renderOrder 2 (launch-ground.ts): the
+  // smoke, the plume glow and its pool are drawn after it, or seen from above it covers them.
+  const OVER_GROUND = 3;
   const glowSprite = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: glowTex,
@@ -636,9 +611,58 @@ export function attachLaunchConditions(
       depthWrite: false,
     }),
   );
+  glowSprite.renderOrder = OVER_GROUND;
   scene.add(glowSprite);
   owned.push(glowSprite);
   disposables.push(glowSprite.material);
+  // The white-hot heart of the fireball where the jets meet the deck and the trench; blended
+  // normally, since an additive glow vanishes against a bright daytime sky.
+  const fireCore = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: glowTex,
+      color: 0xffa64d,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.NormalBlending,
+      depthWrite: false,
+    }),
+  );
+  fireCore.renderOrder = OVER_GROUND;
+  scene.add(fireCore);
+  owned.push(fireCore);
+  disposables.push(fireCore.material);
+  // Under a raised deck (the Saturn V's) the deflector's fire billows out from under its front and
+  // back edges, between the pedestals: a row of glows along each edge. Jets along the trench were
+  // seen end-on from the pad cameras and faded out; glows under the middle were hidden behind the
+  // hardstand (ESTIMATE: their size and spacing, to liftoff footage).
+  const deckHalfM = padBuild.deckHalfM;
+  const padPerM = vehLen / (pad?.vehicleM ?? 55);
+  const underFire: THREE.Sprite[] = [];
+  if (groundDrop > 0)
+    for (const [xM, zM] of [-12, 0, 12].flatMap((x) => [
+      [x, deckHalfM],
+      [x, -deckHalfM],
+    ])) {
+      const sp = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: glowTex,
+          color: 0xff7a24,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.NormalBlending,
+          depthWrite: false,
+        }),
+      );
+      // half-way up the gap: the hardstand slab (1.8 m for the Saturn V) and half the 22 ft
+      sp.position.set(xM * padPerM, 5.2 * padPerM - groundDrop, zM * padPerM);
+      sp.renderOrder = OVER_GROUND;
+      sp.visible = false;
+      scene.add(sp);
+      owned.push(sp);
+      disposables.push(sp.material);
+      underFire.push(sp);
+    }
+  const engines = new THREE.Vector3();
   const poolMat = new THREE.MeshBasicMaterial({
     map: glowTex,
     color: 0xff9a40,
@@ -648,43 +672,103 @@ export function attachLaunchConditions(
     depthWrite: false,
   });
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), poolMat);
-  pool.position.y = 0.01;
+  pool.position.y = 0.0002 - groundDrop; // on the ground, under the pad slabs; 10 m up it veiled them
   pool.scale.setScalar(vehLen * 4.2);
+  pool.renderOrder = OVER_GROUND;
   scene.add(pool);
   owned.push(pool);
   disposables.push(poolMat, pool.geometry);
 
-  // ── Pad smoke: sprites rolling out sideways, every position a pure function of the mission time ──
+  // ── Pad smoke: the trench lobes, then the ring cloud (pad-smoke.ts), in pad metres ──
   const N = c.padSmoke ? (lite ? 70 : 200) : 0;
   const puffTex = puffTexture();
   disposables.push(puffTex);
-  const puffs: { sp: THREE.Sprite; ang: number; spd: number; lift: number; size: number }[] = [];
-  const hash = (i: number, k: number): number => {
-    const x = Math.sin(i * 127.1 + k * 311.7 + c.cloudSeed * 0.13) * 43758.5453;
-    return x - Math.floor(x);
+  const puffs: { sp: THREE.Sprite }[] = [];
+  const vehM = pad?.vehicleM ?? 55;
+  const perM = vehLen / vehM;
+  const site: PadSmokeSite = padBuild.smokeSite;
+  // Without a trajectory, a Saturn-like climb: 1.2 m/s² off the pad.
+  const altM = altKmAt
+    ? (t: number) => (t <= 0 ? 0 : altKmAt(t) * 1000)
+    : (t: number) => (t <= 0 ? 0 : 0.6 * t * t);
+  const smoke = {
+    site,
+    altM,
+    feedEndS: smokeFeedEndS(altM),
+    seed: c.cloudSeed,
+    startS: pad?.ignitionS,
   };
+
+  // Flame out of the two trench mouths: in the first seconds the deflector turns the whole jet
+  // down the trench and it blows out of both ends, the bright tongues under the cloud in liftoff
+  // footage (the engines' own jets are clipped at the ground, ascent-scene.ts). Sized to the
+  // trench: about as long as half of it (ESTIMATE, to footage).
+  // The same glowing-gas jet as every engine flame (rocket-flame.ts), opening wide as it leaves
+  // the mouth: drawn as stacked cones it read as solid geometry (operator 2026-11-30, "perfect
+  // cones"). Kerosene-orange: the trench fire is the first stage's, and the big pads' first
+  // stages burn kerosene or solids, both orange.
+  // Loaded on demand: the jet shader already ships with the lazy descent and return scenes, and
+  // imported here it pushed /fly's first load over its budget (check-route-budget, 347 > 345 KB).
+  // Until it arrives (the countdown, well before ignition) there is no trench fire to draw.
+  const tongueLen = 0.9 * site.trenchHalfM * perM;
+  const endOn = new THREE.Vector3();
+  const tongues: { g: THREE.Group; flame: RocketFlame }[] = [];
+  let gone = false;
+  void import('./rocket-flame').then(({ createRocketFlame }) => {
+    if (gone) return;
+    for (const dir of site.oneSided ? [1] : [1, -1]) {
+      const flame = createRocketFlame([[0, 0]], tongueLen * 0.14, tongueLen, 'kerosene', 4.5);
+      const g = flame.group;
+      g.traverse((o) => {
+        o.renderOrder = OVER_GROUND;
+      });
+      // the jet fires down its -y; turned to blow out along the trench, away from the pad
+      g.rotation.x = -dir * (Math.PI / 2);
+      g.position.set(0, 3 * perM - groundDrop, dir * site.trenchHalfM * perM);
+      g.visible = false;
+      scene.add(g);
+      owned.push(g);
+      disposables.push(flame);
+      tongues.push({ g, flame });
+    }
+    PIT_FIRE.forEach((k, i) => {
+      const len = tongueLen * (0.55 - 0.12 * i);
+      const flame = createRocketFlame([[0, 0]], len * 0.2, len, 'kerosene', 4.5);
+      const g = flame.group;
+      g.traverse((o) => {
+        o.renderOrder = OVER_GROUND;
+      });
+      // the jet's own halo whites out the pad in daylight; the pad's glow already lights the base
+      g.children.forEach((o) => {
+        if (o instanceof THREE.Sprite) o.visible = false;
+      });
+      // the jet fires down its -y: turned to rise, leaning out along the pit
+      g.rotation.x = Math.PI - 0.3 - 0.15 * i;
+      g.position.set(0, -groundDrop, k * site.trenchHalfM * perM);
+      g.visible = false;
+      scene.add(g);
+      owned.push(g);
+      disposables.push(flame);
+      pitFire.push({ g, flame });
+    });
+  });
+  // Baikonur's pit (Soyuz, Proton; Kourou's ELS copies it) opens under the rocket and out to one
+  // side; its mouth is far off the pad camera's frame, so Vostok's strap-ons lit with no fire in it
+  // (storyboard 5). In liftoff footage the fire boils up out of the pit beside the rocket: jets
+  // rising from the pit along its length, leaning away from the stand (ESTIMATE: count, spacing,
+  // height and lean, to footage).
+  const PIT_FIRE = site.oneSided ? [0.1, 0.24, 0.4] : [];
+  const pitFire: { g: THREE.Group; flame: RocketFlame }[] = [];
   for (let i = 0; i < N; i++) {
     const sp = new THREE.Sprite(
       new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, opacity: 0 }),
     );
     sp.visible = false;
+    sp.renderOrder = OVER_GROUND;
     scene.add(sp);
     owned.push(sp);
     disposables.push(sp.material);
-    // the flame trenches throw most of it out along the pad's sides (+/- z), some everywhere
-    const side = hash(i, 5) < 0.5 ? 1 : -1;
-    // along x, so a camera on the z side sees it roll out to its left and right
-    const ang =
-      hash(i, 6) < 0.75
-        ? (side > 0 ? 0 : Math.PI) + (hash(i, 1) - 0.5) * 0.9
-        : hash(i, 1) * Math.PI * 2;
-    puffs.push({
-      sp,
-      ang,
-      spd: 0.45 + hash(i, 2),
-      lift: hash(i, 3),
-      size: 0.9 + hash(i, 4) * 0.8,
-    });
+    puffs.push({ sp });
   }
   const smokeBase = new THREE.Color(pal.cloudShade).lerp(new THREE.Color(pal.cloudLit), 0.35);
   const flameWarm = new THREE.Color(0xffa040);
@@ -731,61 +815,112 @@ export function attachLaunchConditions(
       atmoMat.uniforms.uCamAlt.value = camAlt;
       grainMat.uniforms.uCamAlt.value = camAlt;
       if (lightsMat) lightsMat.uniforms.uCamAlt.value = camAlt;
+      // A low morning sun is warm through the air at the pad, but from 100 km up and 1,000 km
+      // downrange it stands well higher and the sea below reads blue: Apollo 8's Atlantic at
+      // T+8 min read as sand (storyboard 3)
+      if (c.light === 'golden') {
+        const up = smoothstep01((s.altKm - 20) / 100);
+        for (const m of groundMats) {
+          m.emissiveIntensity =
+            pal.groundEmissive + (MIDDAY.groundEmissive - pal.groundEmissive) * up;
+          m.emissive.setHex(pal.groundTint).lerp(midTint, up);
+        }
+        (atmoMat.uniforms.uCol.value as THREE.Color).setHex(pal.limb).lerp(midLimb, up);
+        (cloudMat.uniforms.uLit.value as THREE.Color).setHex(pal.cloudLit).lerp(midCloudLit, up);
+        (cloudMat.uniforms.uShade.value as THREE.Color)
+          .setHex(pal.cloudShade)
+          .lerp(midCloudShade, up);
+        (cloudMat.uniforms.uWarm.value as THREE.Color).setHex(pal.sun).lerp(midSun, up);
+        for (const l of sunLights) l.color.setHex(pal.sun).lerp(midSun, up);
+      }
       // The scene writes its own sky colour each frame; override with this launch's.
       const skyT = Math.min(1, Math.pow(s.altKm / 70, 0.65));
       (scene.background as THREE.Color).copy(skyGround).lerp(SPACE, skyT);
 
       const t = s.t;
-      padBuild?.update(t);
+      padBuild.update(t);
       const lit = s.thrustN > 0 ? 1 : 0;
       const nearPad = 1 - smoothstep01((s.altKm - 0.2) / 2.2);
       const boost = 0.55 + pal.flameLight * 0.6;
       glowSprite.visible = lit * nearPad > 0.01;
+      // The fireball: while the jets still hit the deck the base blazes, fading as the stack
+      // climbs off it (the same height law as the pad smoke's feed, pad-smoke.ts).
+      const fire = lit * jetStrength(altM(t));
       // The plume's own glow (not a sunset): centred on the engines, so it lights the base and
       // the smoke instead of a dome over the pad. Before ignition (thrust 0) it is off.
       glowSprite.position.set(s.downrangeKm, s.altKm - vehLen * 0.1, 0);
-      glowSprite.scale.setScalar(vehLen * 2.2);
-      (glowSprite.material as THREE.SpriteMaterial).opacity = 0.8 * lit * nearPad * boost;
+      // About half the old size and strength: at up to 4.4 vehicle lengths across it veiled the
+      // whole lower stack in white (W8-S14); the bloom pass now adds the glow on capable tiers.
+      glowSprite.scale.setScalar(vehLen * (1.2 + 1.1 * fire));
+      (glowSprite.material as THREE.SpriteMaterial).opacity =
+        (0.45 + 0.4 * fire) * lit * nearPad * boost;
+      fireCore.visible = fire > 0.02;
+      for (const sp of underFire) {
+        sp.visible = fire > 0.02;
+        sp.scale.setScalar(perM * deckHalfM * (0.8 + 0.5 * fire));
+        (sp.material as THREE.SpriteMaterial).opacity = Math.min(1, 1.2 * fire);
+      }
+      // half-way down from the engines to the hardstand: under a raised deck, the fire seen
+      // between its pedestals
+      fireCore.position.set(s.downrangeKm, (s.altKm - groundDrop) * 0.5, 0);
+      fireCore.scale.setScalar(vehLen * (0.35 + 0.7 * fire));
+      // self-luminous: as bright by day as by night
+      (fireCore.material as THREE.SpriteMaterial).opacity = Math.min(1, 1.1 * fire);
+      engines.set(s.downrangeKm, s.altKm, 0);
+      const blow = lit * trenchFlame(site, altM(t));
+      for (const { g, flame } of tongues) {
+        // Looking down the trench into a mouth, the jet's view-dependent alpha leaves only its rim,
+        // a bright ring at the pad (W8 shot 6 captures); faded out as its axis turns to the lens.
+        endOn.copy(g.position).sub(camera.position).normalize();
+        const facing = Math.abs(endOn.z);
+        const g2 = blow * (1 - smoothstep01((facing - 0.6) / 0.3));
+        flame.update(t, g2 > 0.02 ? g2 : 0);
+        if (!g.visible) continue;
+        const flick = 1 + 0.08 * Math.sin(t * 23 + g.position.z);
+        g.scale.set(0.6 + 0.4 * blow, (0.4 + 0.6 * blow) * flick, 0.6 + 0.4 * blow);
+      }
+      pitFire.forEach(({ g, flame }, i) => {
+        flame.update(t + i * 0.41, blow > 0.02 ? blow : 0);
+        const flick = 1 + 0.1 * Math.sin(t * 17 + i * 2.1);
+        g.scale.set(0.7 + 0.3 * blow, (0.5 + 0.5 * blow) * flick, 0.7 + 0.3 * blow);
+      });
       pool.visible = glowSprite.visible;
-      poolMat.opacity = 0.9 * lit * nearPad * boost;
+      poolMat.opacity = (0.9 + 0.6 * fire) * lit * nearPad * boost;
 
       puffs.forEach((p, i) => {
-        const age = t - (-3 + i * 0.12);
-        if (age < 0 || age > 34) {
+        const f = padSmokeAt(i, N, t, smoke);
+        if (!f) {
           p.sp.visible = false;
           return;
         }
-        const dist = vehLen * (0.12 + 1.7 * (1 - Math.exp(-age / 6))) * (0.45 + p.spd * 0.6);
         p.sp.visible = true;
-        const size = vehLen * p.size * (0.4 + 0.03 * Math.min(age, 12));
-        p.sp.position.set(
-          Math.cos(p.ang) * dist,
-          size * 0.35 +
-            vehLen * (0.03 + 0.03 * Math.sqrt(age) + 0.1 * p.lift * (1 - Math.exp(-age / 4))),
-          Math.sin(p.ang) * dist * 0.55,
-        );
-        p.sp.scale.setScalar(size);
+        p.sp.position.set(f.x * perM, f.y * perM - groundDrop, f.z * perM);
+        p.sp.scale.setScalar(f.size * perM);
         const m = p.sp.material as THREE.SpriteMaterial;
-        // fade with age, and where a puff would swallow the camera
+        // and fade where a puff would swallow the camera
         const nearCam = smoothstep01(
           (p.sp.position.distanceTo(camera.position) - vehLen * 0.5) / vehLen,
         );
-        m.opacity = 0.85 * nearCam * smoothstep01(age / 0.7) * (1 - smoothstep01((age - 9) / 14));
-        // lit from below by the plume while the engines burn near the pad
-        const glow =
-          Math.exp(-dist / (vehLen * 0.9)) * lit * nearPad * (1 - smoothstep01(age / 14));
-        tmp.copy(smokeBase).lerp(flameWarm, Math.min(1, glow * boost * 1.4));
-        m.color.copy(tmp).multiplyScalar(0.5 + 0.6 * pal.groundEmissive + glow * 0.5);
+        m.opacity = 0.85 * nearCam * f.opacity;
+        // lit from below by the plume while the engines burn near the pad, and from inside by
+        // the fireball where it sits close to it
+        const near = Math.exp(-p.sp.position.distanceTo(engines) / (vehLen * 0.7));
+        const glow = Math.max(f.heat * lit * nearPad, near * fire);
+        tmp.copy(smokeBase).lerp(flameWarm, Math.min(1, glow * boost * 1.6));
+        m.color.copy(tmp).multiplyScalar(0.5 + 0.6 * pal.groundEmissive + glow * 0.9);
       });
 
       // mid-stack and well out to the sides: a low light makes a hot spot on the ground photo
-      const k = pal.flameLight * lit * 20 * (1 - Math.min(1, s.altKm / 90));
+      // gone by 3 km up: the drawn vehicle is ~10x its size, so its light reached the ground from
+      // 20 km and a night coast read as day at T+47 s (Apollo 17, storyboard 4)
+      const k = pal.flameLight * lit * 20 * (1 - smoothstep01(s.altKm / 3));
       flameA.intensity = k;
       flameB.intensity = k;
       flameA.position.set(s.downrangeKm, s.altKm + vehLen * 0.7, vehLen * 1.15);
       flameB.position.set(s.downrangeKm, s.altKm + vehLen * 0.7, -vehLen * 1.15);
     },
     dispose() {
+      gone = true;
       for (const o of owned) scene.remove(o);
       for (const d of disposables) d.dispose();
     },

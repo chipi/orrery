@@ -6,6 +6,7 @@
     "lat": -3.01,
     "lon": -23.42
   },
+  "touchdownUtc": "1969-11-19T06:54:36Z",
   "entryState": {
     "altitudeM": 15000,
     "velocityMs": 1697,
@@ -49,6 +50,10 @@
     {
       "l": "Apollo 12 Mission Report (NASA MSC-01855)",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-099C"
+    },
+    {
+      "l": "Touchdown time: NASA SP-4029, Apollo by the Numbers: LM lunar landing table (GMT of touchdown)",
+      "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-27_LM_Lunar_Landing.htm"
     }
   ]
 }

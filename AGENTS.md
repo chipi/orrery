@@ -69,6 +69,9 @@ The eleven primary nav destinations:
 | `/mars` | Martian surface map — rectangular hotspot regions, per-mission lander glyphs, rover traverses with curated stops, atmosphere shell, 25.19° axial tilt, sphere → flat-patch view at deep zoom | `src/routes/mars/+page.svelte` (thin shell over `src/lib/surface-scene/SurfaceScene.svelte` per ADR-072) |
 | `/iss` | ISS Explorer (18 pickable modules + visiting spacecraft) | `src/routes/iss/+page.svelte` |
 | `/tiangong` | Tiangong Explorer (Tianhe + Wentian + Mengtian with module overlays) | `src/routes/tiangong/+page.svelte` |
+| `/mir` | Mir Explorer (the 1996 station, seven modules, Space Shuttle Atlantis docked; ADR-099) | `src/routes/mir/+page.svelte` |
+| `/skylab` | Skylab Explorer (the station after its 1973 repair, five modules, an Apollo CSM docked; ADR-102) | `src/routes/skylab/+page.svelte` |
+| `/salyut-7` | Salyut 7 Explorer (the October 1985 complex: Salyut 7, Kosmos 1686, Soyuz T-14 docked; ADR-103) | `src/routes/salyut-7/+page.svelte` |
 | `/science` | Encyclopedia (sections × 10 tabs + Space-101 landing; counts in the TA.md generated block) | `src/routes/science/+page.svelte` |
 | `/fleet` | Spaceflight Fleet (entries across the categories `launcher`, `crewed-spacecraft`, `cargo-spacecraft`, `station`, `rover`, `lander`, `orbiter`, `observatory`, `space-suit`, `constellation`, `launch-site`, `engine` — with bidirectional cross-links; counts in the TA.md generated block) | `src/routes/fleet/+page.svelte` |
 
@@ -152,6 +155,7 @@ Superseded (do not use): ADR-002 (vanilla JS), ADR-003 (Vite standalone), ADR-00
 │   │   ├── mars/+page.svelte           ← v0.4.0 (PRD-009 / RFC-012)
 │   │   ├── iss/+page.svelte            ← v0.5.0 (PRD-010 / RFC-013)
 │   │   ├── tiangong/+page.svelte       ← v0.5.0 (PRD-011 / RFC-014)
+│   │   ├── mir/+page.svelte            ← 0.9.12 (ADR-099)
 │   │   ├── science/                    ← v0.5.0 (PRD-008 / RFC-011) — encyclopedia
 │   │   ├── fleet/+page.svelte          ← v0.6.0 (PRD-012 / RFC-016 / ADR-052/053/054)
 │   │   ├── credits/+page.svelte        ← v0.4.0 (ADR-047) — image provenance
@@ -165,7 +169,7 @@ Superseded (do not use): ADR-002 (vanilla JS), ADR-003 (Vite standalone), ADR-00
 │   │   │   ├── ScienceChip.svelte             ← cross-screen `?` chip (ADR-036)
 │   │   │   ├── FlightDirectorBanner.svelte    ← /fly 5-phase narration
 │   │   │   ├── WhyPopover.svelte              ← inline value-explanations
-│   │   │   ├── StationModulePanel.svelte      ← shared by /iss + /tiangong
+│   │   │   ├── StationModulePanel.svelte      ← shared by /iss + /tiangong + /mir + /skylab + /salyut-7
 │   │   │   ├── ObservatoryShowcase.svelte     ← /science 12-shot strip (v0.6)
 │   │   │   └── ...
 │   │   ├── data.ts                       ← fetch + cache + i18n shallow merge (ADR-017)
@@ -189,8 +193,9 @@ Superseded (do not use): ADR-002 (vanilla JS), ADR-003 (Vite standalone), ADR-00
 │   │   │   ├── types.ts                  ← SurfaceSceneConfig — 8 body-justified knobs
 │   │   │   ├── README.md                 ← contract: before adding a 9th knob, read this
 │   │   │   └── debug-info.ts, register-{moon,mars}-hotspot-builders.ts
-│   │   ├── iss-proxy-model.ts            ← ISS proxy model + module pickability (ADR-040/041)
-│   │   ├── tiangong-proxy-model.ts       ← Tiangong proxy model (ADR-049)
+│   │   ├── three/iss-station.ts          ← one ISS model by date, page + AR + dockings (ADR-100)
+│   │   ├── three/tiangong-station.ts     ← one Tiangong model, page + AR + docking (ADR-048 amendment)
+│   │   ├── three/mir-station.ts          ← one Mir model by date, page + AR + dockings (ADR-099)
 │   │   ├── moon-marker-category.ts       ← category fallback for unknown lunar mission ids
 │   │   ├── link-provenance.ts            ← LEARN-link locale fallback chain (ADR-051)
 │   │   ├── image-credits.ts              ← per-image TASL parsing for lightbox
@@ -420,7 +425,7 @@ Fleet entries, surface sites, and other localised records follow the same base +
 | `static/data/moon-sites.json` (any new id) | `i18n-src/en-US/moon-sites/{id}.json` |
 | `static/data/mars-sites.json` (any new id) | `i18n-src/en-US/mars-sites/{id}.json` |
 | `static/data/science/{tab}/_index.json` (any new id) | `i18n-src/en-US/science/{tab}/{id}.json` + `static/data/science/{tab}/{id}.json` |
-| `static/data/iss-modules.json` / `static/data/tiangong-modules.json` (any new id) | `i18n-src/en-US/{file}/{id}.json` |
+| `static/data/iss-modules.json` / `static/data/tiangong-modules.json` / `static/data/mir-modules.json` / `static/data/mir-visitors.json` / `static/data/skylab-modules.json` / `static/data/skylab-visitors.json` / `static/data/salyut-7-modules.json` / `static/data/salyut-7-visitors.json` (any new id) | `i18n-src/en-US/{file}/{id}.json` |
 | `static/data/launches.json` (any new id) | (no overlay required — schema is monolingual) |
 
 `validate-data` enforces this at preflight (and pre-push) — missing overlays will fail before push. Since 0.9.8 the translations land in the same change: user-facing text ships in all 14 locales, and the `check-i18n-coverage` gate (`scripts/i18n-coverage-scan.mjs --gate`, reviewed exceptions in `scripts/i18n-tools/coverage-reviewed.json`) fails validate-data on English left in a locale file; `check-i18n-en-source` fails when an English string changes after its translations were checked (refresh `en-source-hashes.json` once they are — see `scripts/i18n-tools/README.md`). The runtime fallback to en-US still exists but is not a shipping path. **History note:** GH #83 (May 2026) shipped 11 constellation entries without overlays, causing CI e2e failures + a follow-up fix commit. Layer 1 validator (added that same day) prevents recurrence.

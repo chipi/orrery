@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "トム・スタッフォード", "surname": "スタッフォード" },
+    { "name": "ヴァンス・ブランド", "surname": "ブランド" },
+    { "name": "ドナルド・スレイトン", "surname": "スレイトン" }
+  ],
   "name": "Apollo・Soyuzテスト計画（ASTP）",
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
   "payload": "Apollo CSM-111（最後のApollo CSM）＋Soyuz 19（改造型7K-TM）；Apollo 14.4 t＋Soyuz 6.8 t",
@@ -17,7 +22,7 @@
     {
       "met": 1.85,
       "label": "ドッキング",
-      "note": "Apollo と Soyuz 19 がドッキング 1975-07-17 16:09 UTC。初の米ソランデブーとドッキング。ハッチ開放 19:17 UTC。スタッフォード–レオーノフ握手 ~3時間後（~22:19 UTC）。",
+      "note": "Apollo と Soyuz 19 が初接触 1975-07-17 16:09 UTC（結合完了 ~16:12 UTC）。初の米ソランデブーとドッキング。ハッチ開放 19:17 UTC。スタッフォードとレオーノフの握手は約2分後（~19:19 UTC）。",
       "type": "info"
     },
     {

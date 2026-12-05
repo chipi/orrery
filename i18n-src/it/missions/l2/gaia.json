@@ -1,0 +1,54 @@
+{
+  "name": "Gaia",
+  "vehicle": "Soyuz-STB/Fregat-MT",
+  "payload": "Gaia, 2.034 kg al decollo: due telescopi che condividono un unico piano focale di 106 CCD, dietro uno schermo solare da 10,5 m",
+  "delta_v": "~12,5 km/s (verso un trasferimento al punto L2 Sole-Terra; stima)",
+  "type": "MAPPA STELLARE DELLA VIA LATTEA · COMPLETATA",
+  "first": "Ha costruito quella che l'ESA definisce la più grande e precisa mappa 3D della Via Lattea",
+  "description": "Gaia, l'osservatorio mappatore di stelle dell'ESA, ha lasciato Kourou, nella Guyana francese, su un Soyuz con uno stadio superiore Fregat il 19 dicembre 2013 alle 09:12 UTC. Il Fregat si è acceso due volte, con una fase di volo inerziale di circa nove minuti nel mezzo, e ha rilasciato Gaia 42 minuti dopo il decollo in rotta verso il punto L2 Sole-Terra, a circa 1,5 milioni di km oltre la Terra, dalla parte opposta al Sole. Circa un'ora e mezza dopo il lancio Gaia si era orientato verso il Sole e aveva dispiegato il suo schermo solare da 10,5 m in una sequenza automatica di dieci minuti, e il 20 dicembre una manovra da 23,5 m/s ha rifinito il lancio. A differenza di Webb ed Euclid, Gaia aveva una grande accensione da compiere alla fine: un'accensione di quasi due ore nella notte del 7 gennaio 2014 e una piccola il 14 gennaio, 166,3 m/s in tutto, lo hanno portato in un'orbita di Lissajous intorno a L2. Da lì ha censito quasi due miliardi di oggetti, in maggioranza stelle della nostra Galassia, misurando le distanze e i moti della maggior parte di essi, fino a quando l'ESA lo ha spento nel marzo 2025.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCIO",
+      "note": "Soyuz-STB/Fregat-MT (VS06) dalla rampa ELS, Kourou, 19 dicembre 2013, 09:12 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.001366,
+      "label": "I BOOSTER SI SEPARANO",
+      "note": "I quattro booster laterali si sono staccati 1 min 58 s dopo il decollo.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.029155,
+      "label": "GAIA SI SEPARA",
+      "note": "41 min 59 s dopo il decollo, dopo due accensioni del Fregat.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0611,
+      "label": "SCHERMO SOLARE DISPIEGATO",
+      "note": "Dispiegato in 10 min, completato circa 88 min dopo il lancio.",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "CORREZIONE DI ROTTA",
+      "note": "20 dicembre: 23,5 m/s per rifinire il lancio.",
+      "type": "nominal"
+    },
+    {
+      "met": 19.5,
+      "label": "ACCENSIONE DI INSERIMENTO IN L2",
+      "note": "Notte del 7 gennaio 2014: un'accensione di quasi due ore.",
+      "type": "nominal"
+    },
+    {
+      "met": 26.26,
+      "label": "INSERIMENTO COMPLETATO",
+      "note": "14 gennaio, verso le 15:30 UTC: 166,3 m/s in tutto.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "stadio superiore Fregat"
+}

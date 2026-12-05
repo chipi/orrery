@@ -128,3 +128,6 @@ ios/App/ipa-output/
 # (.config/workspace/README.md) — per checkout, never committed.
 .env.workspace
 docker-compose.override.yml
+
+# Impeccable design-review workspace (local, per checkout; operator 2026-12-04).
+.impeccable/

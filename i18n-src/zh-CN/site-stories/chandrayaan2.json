@@ -1,0 +1,61 @@
+{
+  "intro": "Chandrayaan-2 是印度的第二次月球任务，包括一个轨道器、Vikram 着陆器和 Pragyan 月球车，于2019年7月22日一同发射。组合体于8月20日进入月球轨道，Vikram 于9月2日分离。2019年9月6日（印度时间为9月7日），Vikram 开始动力下降，飞向南极附近、Manzinus C 与 Simpelius N 两座撞击坑之间的一处地点。在制动阶段，它的减速超出了设计值，在距地面约2.1 km处失去联系，并在距目标约500 m范围内硬着陆。轨道器不参与着陆，至今仍在月球轨道上工作。",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "硬件",
+      "subtitle": "轨道器、Vikram 着陆器与 Pragyan 月球车——发射时质量3.85 t",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/01.webp",
+          "caption": "发射前，Chandrayaan-2 轨道器在斯里赫里戈达的洁净室中。它搭载了八台仪器，用于从100 km高的极轨道绘制月球地图。"
+        },
+        {
+          "src": "/images/missions/chandrayaan2/02.webp",
+          "caption": "安装在轨道器顶部的 Vikram 着陆器。二者作为一个航天器一同飞行，直到2019年9月2日 Vikram 在月球轨道上分离。"
+        },
+        {
+          "src": "/images/fleet-galleries/vikram-cy2/02.webp",
+          "caption": "放下坡道的 Vikram。六轮的 Pragyan 月球车装在着陆器内部，原本要在着陆后从这条坡道驶下。"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "发射",
+      "subtitle": "2019年7月22日——GSLV Mk III 自斯里赫里戈达发射",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/05.webp",
+          "caption": "一枚 GSLV Mk III 从萨迪什·达万航天中心的第二发射台升空。随后 Chandrayaan-2 逐步抬高绕地轨道，并于8月14日启程飞向月球。"
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "接近",
+      "subtitle": "2019年8月20日起进入月球轨道",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/06.webp",
+          "caption": "2019年8月21日，也就是航天器进入月球轨道的次日，Vikram 上的 LI4 相机在约2,650 km处拍摄的月球。"
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "月面",
+      "subtitle": "南纬70.9°附近的坠毁点——2019年9月6日",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/03.webp",
+          "caption": "在一位业余爱好者 Shanmuga Subramanian 于图像中发现第一块残骸后，NASA 的 Lunar Reconnaissance Orbiter 找到了坠毁点。地图标出了撞击点、残骸（绿色）和被扰动的土壤（蓝色）。"
+        },
+        {
+          "src": "/images/missions/chandrayaan2/04.webp",
+          "caption": "坠毁前后 LRO 图像的比值图，通过暗色辐射纹显示出撞击点，并通过 Vikram 在其周围扰动土壤形成的明亮晕圈显示出影响范围。"
+        }
+      ]
+    }
+  ]
+}

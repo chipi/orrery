@@ -23,6 +23,9 @@ interface GroundLook {
   waterMask: boolean;
   /** Multiplies the layer periods: Jupiter's cloud deck is read from hundreds of km up. */
   periodScale?: number;
+  /** A fifth, 50 km layer for the opening wide from 15 km up, where the 2k map alone is soft
+   *  blobs (Apollo 17's powered descent opened on a murky plain, storyboard 4). */
+  far?: boolean;
 }
 
 const LOOK: Record<GroundBody, GroundLook> = {
@@ -34,6 +37,7 @@ const LOOK: Record<GroundBody, GroundLook> = {
     rocks: 170,
     rockColor: 0x8a8884,
     waterMask: false,
+    far: true,
   },
   mars: {
     craters: 380,
@@ -201,8 +205,13 @@ export function makeGroundTexture(body: GroundBody): THREE.Texture | null {
   return tex;
 }
 
-/** Layer periods in km: ~5 km, 500 m, 50 m, 5 m per texture tile. */
+/** Layer periods in km: ~5 km, 500 m, 50 m, 5 m per texture tile; the far layer last. */
 const PERIODS = [5, 0.5, 0.05, 0.005];
+const FAR_PERIOD = 50;
+
+/** Snow round the landing site (scene origin), for a land landing in winter: white ground broken
+ *  by dark forest from the patch layer, faded out by `SNOW_KM` so the far globe keeps its map. */
+const SNOW_KM = [1200, 2200];
 
 /** Patch the body sphere's standard material so its albedo carries the detail layers. */
 export function applyGroundDetail(
@@ -210,6 +219,7 @@ export function applyGroundDetail(
   body: GroundBody,
   tex: THREE.Texture,
   unitsPerKm = 1,
+  snow = false,
 ): void {
   const look = LOOK[body];
   mat.onBeforeCompile = (sh) => {
@@ -218,6 +228,7 @@ export function applyGroundDetail(
     sh.uniforms.uRelief = { value: look.relief };
     sh.uniforms.uRipples = { value: look.ripples };
     sh.uniforms.uWater = { value: look.waterMask ? 1 : 0 };
+    sh.uniforms.uSnow = { value: snow ? 1 : 0 };
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vGW;')
       .replace(
@@ -234,7 +245,8 @@ uniform vec3 uPatch;
 uniform float uRelief;
 uniform float uRipples;
 uniform float uWater;
-const float PER[4] = float[4](${PERIODS.map((p) => (p * (look.periodScale ?? 1) * unitsPerKm).toFixed(4)).join(', ')});`,
+uniform float uSnow;
+const float PER[5] = float[5](${[...PERIODS, look.far ? FAR_PERIOD : 0].map((p) => (p * (look.periodScale ?? 1) * unitsPerKm).toFixed(4)).join(', ')});`,
       )
       .replace(
         '#include <map_fragment>',
@@ -242,8 +254,9 @@ const float PER[4] = float[4](${PERIODS.map((p) => (p * (look.periodScale ?? 1) 
 {
   float dist = length(vViewPosition);
   float hh = 0.0; float pp = 0.0; float rr = 0.0; float wsum = 0.0;
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 5; i++) {
     float P = PER[i];
+    if (P <= 0.0) continue;
     // fade out within a few tile widths so no tile period is read from afar; the far field is the plain map
     float w = 1.0 - smoothstep(2.5 * P, 11.0 * P, dist);
     if (w <= 0.001) continue;
@@ -258,20 +271,27 @@ const float PER[4] = float[4](${PERIODS.map((p) => (p * (look.periodScale ?? 1) 
     vec3 t = texture2D(uDetail, q).rgb;
     // one extra tap toward the sun gives a bump-style slope term, brighter on sun-facing walls
     float t2 = texture2D(uDetail, q + vec2(0.0012, 0.0026)).r;
-    float lw = w * (i == 0 ? 0.8 : 1.0);
+    float lw = w * (i == 0 || i == 4 ? 0.8 : 1.0);
     hh += lw * ((t.r - 0.5) * 1.6 + (t.r - t2) * 34.0);
     pp += lw * (t.g - 0.5);
-    rr += lw * (t.b - 0.5) * (i >= 2 ? 1.0 : 0.4);
+    rr += lw * (t.b - 0.5) * (i == 2 || i == 3 ? 1.0 : 0.4);
     wsum += w;
   }
   float land = 1.0 - uWater * clamp((diffuseColor.b - diffuseColor.r) * 6.0, 0.0, 1.0);
   float shade = 1.0 + uRelief * 0.55 * hh + uRipples * 0.35 * rr;
   vec3 tint = vec3(1.0) + uPatch * pp * 2.0;
   diffuseColor.rgb *= mix(vec3(1.0), clamp(tint, 0.25, 2.0) * clamp(shade, 0.25, 1.9), land);
+  if (uSnow > 0.5) {
+    float near = 1.0 - smoothstep(${(SNOW_KM[0] * unitsPerKm).toFixed(1)}, ${(SNOW_KM[1] * unitsPerKm).toFixed(1)}, length(vGW.xz));
+    float forest = smoothstep(-0.05, 0.12, pp);
+    vec3 snowCol = mix(vec3(0.86, 0.88, 0.9), vec3(0.16, 0.19, 0.16), forest * 0.75);
+    diffuseColor.rgb = mix(diffuseColor.rgb, snowCol * clamp(shade, 0.6, 1.3), land * near);
+  }
 }`,
       );
   };
-  mat.customProgramCacheKey = () => `ground-${body}-${unitsPerKm}`;
+  mat.customProgramCacheKey = () =>
+    `ground-${body}-${unitsPerKm}-${look.far ? 'far' : ''}-${snow ? 'snow' : ''}`;
 }
 
 /** Rocks scattered round the touchdown point: one instanced draw call. */
@@ -308,4 +328,35 @@ export function makeGroundRocks(body: GroundBody): THREE.InstancedMesh | null {
   mesh.instanceMatrix.needsUpdate = true;
   mesh.frustumCulled = false;
   return mesh;
+}
+
+/** The Lambert direct term, as three's physical lighting writes it. */
+const LAMBERT_IRRADIANCE = 'vec3 irradiance = dotNL * directLight.color;';
+
+/**
+ * Light the Moon's ground with the lunar-Lambert law (McEwen 1991, at its small-phase limit):
+ * regolith returns 2·μ0/(μ0+μ) of a flat Lambert surface's μ0, so it stays bright under a grazing
+ * sun and seen from above (the full Moon has no darker limb). A Lambert ground at a 4° sun sits
+ * near black and the lander's shadow cannot read on it; on the Moon the ground glows and the
+ * shadow is black (W8 shot 4). Chains after any patch the material already has.
+ */
+export function applyLunarLambert(mat: THREE.MeshStandardMaterial): void {
+  const prior = mat.onBeforeCompile.bind(mat);
+  const priorKey = mat.customProgramCacheKey.bind(mat);
+  mat.onBeforeCompile = (sh, r) => {
+    prior(sh, r);
+    sh.fragmentShader = sh.fragmentShader.replace(
+      '#include <lights_physical_pars_fragment>',
+      THREE.ShaderChunk.lights_physical_pars_fragment.replace(
+        LAMBERT_IRRADIANCE,
+        'vec3 irradiance = 2.0 * dotNL / (dotNL + saturate(dot(geometryNormal, geometryViewDir)) + 1e-3) * directLight.color;',
+      ),
+    );
+  };
+  mat.customProgramCacheKey = () => `${priorKey()}-lunar-lambert`;
+}
+
+/** Whether three's lighting chunk still has the Lambert line the lunar patch replaces. */
+export function lunarLambertApplies(): boolean {
+  return THREE.ShaderChunk.lights_physical_pars_fragment.includes(LAMBERT_IRRADIANCE);
 }

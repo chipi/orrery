@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Alan Shepard", "surname": "Shepard" },
+    { "name": "Stuart Roosa", "surname": "Roosa" },
+    { "name": "Edgar Mitchell", "surname": "Mitchell" }
+  ],
   "name": "Apollo 14",
   "vehicle": "Saturn V (AS-509)",
   "payload": "46305 kg gelanceerd (CSM Kitty Hawk (CSM-110) + LM Antares (LM-8))",

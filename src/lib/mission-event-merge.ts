@@ -52,6 +52,7 @@ const DEFAULT_FLIGHT_LABELS: Record<FlightEventType, FlightEventLabels> = {
   ascent: { label: 'LUNAR ASCENT', note: '', type: 'nominal' },
   separation: { label: 'SEPARATION', note: '', type: 'nominal' },
   phasing: { label: 'PHASING BURN', note: '', type: 'nominal' },
+  milestone: { label: 'MILESTONE', note: '', type: 'nominal' },
 };
 
 /** MET collision tolerance in days. Editorial and structural events

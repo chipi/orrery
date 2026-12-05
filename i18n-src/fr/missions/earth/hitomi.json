@@ -1,0 +1,48 @@
+{
+  "name": "Hitomi",
+  "vehicle": "H-IIA (F30)",
+  "payload": "Hitomi (ASTRO-H), 2,7 t : des télescopes à rayons X alimentant un spectromètre refroidi à 50 millièmes de degré au-dessus du zéro absolu, avec des imageurs de rayons X durs sur un banc qui s'est déployé en orbite",
+  "delta_v": "~9,5 km/s (orbite terrestre basse ; estimation)",
+  "type": "OBSERVATOIRE DE RAYONS X · PERDU",
+  "first": "Selon la NASA, il a cartographié pour la première fois les vents chauds d'un amas de galaxies, celui de Persée",
+  "description": "Hitomi (ASTRO-H), l'observatoire de rayons X japonais construit avec la NASA et des institutions du Canada et d'Europe, a quitté Tanegashima sur une H-IIA le 17 février 2016 à 08:45 UTC et s'est séparé environ 14 minutes plus tard sur une orbite circulaire à environ 575 km d'altitude, avec environ 96 minutes par tour. Vers le 22 février, son spectromètre de rayons X a atteint 50 millièmes de degré au-dessus du zéro absolu, et le 29 février il avait été testé et le banc portant les imageurs de rayons X durs avait été déployé. Pendant ses premières semaines, il a observé l'amas de galaxies de Persée et, selon les mots de la NASA, cartographié pour la première fois les vents chauds d'un amas de galaxies : le mouvement du gaz en son cœur. Tard le 25 mars UTC, après une rotation programmée vers un noyau actif de galaxie, son contrôle d'attitude a jugé à tort qu'il tournait ; les roues de réaction censées arrêter la rotation en ont lancé une réelle, et des propulseurs allumés avec de mauvais réglages de contrôle l'ont fait tourner plus vite. Vers 01:37 UTC le 26 mars il s'est disloqué, ses deux panneaux solaires très probablement arrachés à leur base. Le 28 avril, la JAXA a cessé d'essayer de le rétablir.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DÉCOLLAGE",
+      "note": "H-IIA vol 30 depuis Tanegashima, 17 février 2016, 08:45 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0099,
+      "label": "HITOMI SE SÉPARE",
+      "note": "Environ 14 min 15 s après le décollage.",
+      "type": "nominal"
+    },
+    {
+      "met": 5,
+      "label": "SPECTROMÈTRE FROID",
+      "note": "Vers le 22 février : 50 millikelvins.",
+      "type": "nominal"
+    },
+    {
+      "met": 12,
+      "label": "PHASE CRITIQUE TERMINÉE",
+      "note": "29 février : refroidisseur allumé, SXS testé, banc déployé.",
+      "type": "nominal"
+    },
+    {
+      "met": 37.434,
+      "label": "ANOMALIE D'ATTITUDE",
+      "note": "Vers 19 h 10 UTC le 25 mars ; il a jugé à tort qu'il tournait.",
+      "type": "warning"
+    },
+    {
+      "met": 37.7028,
+      "label": "DÉSINTÉGRATION",
+      "note": "Vers 01 h 37 UTC le 26 mars ; les deux panneaux solaires se sont très probablement arrachés.",
+      "type": "warning"
+    }
+  ],
+  "vehicle_stage": "deuxième étage de la H-IIA"
+}

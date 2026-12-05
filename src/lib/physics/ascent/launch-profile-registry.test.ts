@@ -35,6 +35,18 @@ describe('resolveLauncher — fleet_refs precedence + vehicle fallback', () => {
     });
   });
 
+  it('flies Skylab 1 on the two-stage SA-513 while its fleet ref stays the Saturn V', () => {
+    expect(
+      resolveLauncher([{ id: 'saturn-v', role: 'launcher' }], 'Saturn V (SA-513, two stages)')?.id,
+    ).toBe('saturn-v-skylab');
+  });
+
+  it('flies the Soyuz-U (Soyuz 19, Soyuz T-15) on the Soyuz profile', () => {
+    expect(resolveLauncher([{ id: 'soyuz-u', role: 'launcher' }], 'Soyuz-U (11A511U)')?.id).toBe(
+      'soyuz',
+    );
+  });
+
   it('falls back to the free-text vehicle string when no refs', () => {
     expect(resolveLauncher(undefined, 'Falcon 9 Block 5')).toEqual({
       id: 'falcon-9',
@@ -90,6 +102,7 @@ describe('matchFlagship — every flagship id reachable from free text (#6)', ()
     expect(resolveLauncher([{ id: 'proton-m', role: 'launcher' }], 'Proton-M / Briz-M')!.id).toBe(
       'proton-m-briz-m',
     );
+    expect(resolveLauncher(undefined, 'Energiya / Buran')!.id).toBe('energia');
     expect(resolveLauncher([{ id: 'ariane-5', role: 'launcher' }], 'Ariane 5G+')!.id).toBe(
       'ariane-5g',
     );

@@ -47,7 +47,8 @@
       "linked_id": "starship-mars-crew",
       "ref": "mission",
       "note": "the intended end state — crewed Starships carrying people to the surface of Mars"
-    }
+    },
+    { "linked_id": "starship-flight-5", "ref": "mission", "year": 2024 }
   ],
   "related_programs": [
     "spacex",

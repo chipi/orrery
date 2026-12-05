@@ -1,0 +1,36 @@
+{
+  "id": "sr75",
+  "name": "SR75",
+  "category": "launcher",
+  "agency": "HyImpulse",
+  "country": "Germany",
+  "manufacturer": "HyImpulse Technologies",
+  "first_flight": "2024-05-03",
+  "last_flight": "2024-05-03",
+  "status": "FLOWN",
+  "era": "2011-now",
+  "epoch": "commercial-era",
+  "best_known_for": "HyImpulse's paraffin and liquid-oxygen hybrid rocket, first flown suborbitally on 2024-05-03",
+  "credit": "One flight found: SR75-1 \"Light this Candle!\", 2024-05-03, Koonibba Test Range, South Australia (Southern Launch), the first mission from the range's new permanent facilities (Australian Defence Magazine). Specs from HyImpulse: 11 m, 0.64 m, 75 kN, paraffin and liquid-oxygen hybrid, payload up to 250 kg, service altitude 200 km (listed separately, not as one figure). Flight 2, the first with customers, from SaxaVord, Scotland, has slipped to spring 2027 (SpaceLaunchSchedule, 2026-10-05, from European Spaceflight; the original not opened). Source conflict: apogee 40 km with 50 km downrange on HyImpulse's page (used) against 50 km, recovered under a parachute, on Wikipedia; the target had been about 200 km (search summary only, not used). SL1, the orbital rocket shown in the gallery: up to 600 kg to low Earth orbit (HyImpulse; Wikipedia 500 kg), three hybrid stages (Wikipedia), first launch 2027 in later sources (2026 in a November 2024 one); its height and launch site were not found. Gallery: an artist's impression of SL1 (CC BY-SA 4.0), shown under the operator's waiver of 2026-11-27, as no free photograph of SR75 was found. Checked 2026-11-25.",
+  "specs": {
+    "height_m": 11,
+    "diameter_m": 0.64
+  },
+  "links": [
+    {
+      "l": "HyImpulse — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/HyImpulse",
+      "t": "intro"
+    },
+    {
+      "l": "Launch with us — HyImpulse",
+      "u": "https://hyimpulse.de/launch-with-us",
+      "t": "core"
+    },
+    {
+      "l": "HyImpulse successfully launches from Koonibba Test Range — Australian Defence Magazine",
+      "u": "https://www.australiandefence.com.au/news/news/hyimpulse-successfully-launches-from-koonibba-test-range",
+      "t": "deep"
+    }
+  ]
+}

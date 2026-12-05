@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 import { paraglideOptions } from './scripts/paraglide-options.mjs';
+import { i18nSplitPlugin } from './scripts/i18n-split-plugin';
 // Per-checkout runtime defaults written by .config/workspace/setup (parallel
 // worktrees). `{}` when absent, so CI and fresh clones are unaffected.
 import { pick, readWorkspaceEnv, workspaceClientEnv } from './scripts/workspace/env.mjs';
@@ -180,6 +181,10 @@ export default defineConfig(({ mode, command }) => {
         },
       },
       sveltekit(),
+      // ADR-098: the client build ships each route's UI messages in the reader's locale only.
+      // Not under MOBILE: the app's JS is on the device, and its non-default locales stream from
+      // STREAM_ORIGIN, a different build without this build's hashed message modules.
+      ...(MOBILE ? [] : [i18nSplitPlugin()]),
       // Prod deploy only (#595): inject Sentry debug ids DURING the build. The
       // plugin prepends the id snippet in renderChunk, before Vite names the chunk,
       // so a chunk's content-hashed name covers the injected bytes, and .br/.gz
@@ -497,6 +502,7 @@ export default defineConfig(({ mode, command }) => {
     },
     test: {
       include: ['src/**/*.{test,spec}.{js,ts}', 'scripts/**/*.test.ts', 'server/**/*.test.ts'],
+      setupFiles: ['src/test-setup-horizons.ts'],
       // S1 (Test-coverage gap-closure plan) wired the v8 coverage reporter;
       // S5/G1-G9 raised the per-file numbers to 94.54 % / 79.71 % / 89.24 %
       // / 96.34 % (stmt / branch / fn / line). Gate locked at observed
@@ -629,6 +635,9 @@ export default defineConfig(({ mode, command }) => {
           // instantiate Three.js jsdom can't run; the pure earth-orbit-registry
           // keeps its *.test.ts.
           'src/lib/three/fly-leo-coast-scene.ts',
+          // The L2 transfer view (W14) is the same kind of render; its geometry and timing
+          // ($lib/orbital/l2-transfer) keep their *.test.ts.
+          'src/lib/three/fly-l2-transfer-scene.ts',
           'src/lib/three/capsule-models.ts',
           // Cruise-phase procedural craft — the per-mission interplanetary
           // spacecraft (interplanetary-spacecraft-models) + their lander-cruise

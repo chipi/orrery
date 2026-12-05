@@ -2,6 +2,12 @@
   "generated_by": "scripts/build-original-work.mjs",
   "anatomy_art": [
     {
+      "title": "Aeolus",
+      "file": "/images/anatomy/aeolus.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Akatsuki",
       "file": "/images/anatomy/akatsuki.webp",
       "cover": false,
@@ -56,6 +62,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Atlas-Agena B",
+      "file": "/images/anatomy/atlas-agena-b.webp",
+      "cover": false,
+      "kind": "launcher"
+    },
+    {
       "title": "Atlas LV-3B",
       "file": "/images/anatomy/atlas-lv-3b.webp",
       "cover": false,
@@ -94,6 +106,18 @@
     {
       "title": "Beresheet",
       "file": "/images/anatomy/beresheet.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Biomass",
+      "file": "/images/anatomy/biomass.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Blue Ghost",
+      "file": "/images/anatomy/blue-ghost.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -148,6 +172,12 @@
     {
       "title": "Chandrayaan-1",
       "file": "/images/anatomy/chandrayaan1.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Chandrayaan-2 orbiter",
+      "file": "/images/anatomy/chandrayaan2.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -266,6 +296,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "ESCAPADE",
+      "file": "/images/anatomy/escapade.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Euclid",
       "file": "/images/anatomy/euclid.webp",
       "cover": false,
@@ -362,6 +398,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Hera",
+      "file": "/images/anatomy/hera.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Hitomi (ASTRO-H)",
       "file": "/images/anatomy/hitomi.webp",
       "cover": false,
@@ -398,6 +440,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "IM-2 Athena",
+      "file": "/images/anatomy/im-2-athena.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "InSight",
       "file": "/images/anatomy/insight.webp",
       "cover": false,
@@ -406,6 +454,12 @@
     {
       "title": "International Space Station",
       "file": "/images/anatomy/iss.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "IXV",
+      "file": "/images/anatomy/ixv.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -428,10 +482,40 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Kaguya (SELENE)",
+      "file": "/images/anatomy/kaguya.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Kepler",
       "file": "/images/anatomy/kepler.webp",
       "cover": false,
       "kind": "spacecraft"
+    },
+    {
+      "title": "Lanyue",
+      "file": "/images/anatomy/lanyue.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Latitude Zephyr",
+      "file": "/images/anatomy/latitude-zephyr.webp",
+      "cover": false,
+      "kind": "launcher"
+    },
+    {
+      "title": "LISA Pathfinder",
+      "file": "/images/anatomy/lisa-pathfinder.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Long March 10 / 10A",
+      "file": "/images/anatomy/long-march-10.webp",
+      "cover": false,
+      "kind": "launcher"
     },
     {
       "title": "Long March 2F",
@@ -566,8 +650,20 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Maia",
+      "file": "/images/anatomy/maia.webp",
+      "cover": false,
+      "kind": "launcher"
+    },
+    {
       "title": "Mangalyaan (MOM)",
       "file": "/images/anatomy/mangalyaan.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Mariner 2",
+      "file": "/images/anatomy/mariner-2.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -638,6 +734,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Mengzhou",
+      "file": "/images/anatomy/mengzhou.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Mercury capsule",
       "file": "/images/anatomy/mercury-capsule.webp",
       "cover": false,
@@ -662,6 +764,18 @@
       "kind": "spacecraft"
     },
     {
+      "title": "Miura 1",
+      "file": "/images/anatomy/miura-1.webp",
+      "cover": false,
+      "kind": "launcher"
+    },
+    {
+      "title": "MMX",
+      "file": "/images/anatomy/mmx.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Mars Reconnaissance Orbiter",
       "file": "/images/anatomy/mro.webp",
       "cover": false,
@@ -674,10 +788,22 @@
       "kind": "launcher"
     },
     {
+      "title": "NEAR Shoemaker",
+      "file": "/images/anatomy/near-shoemaker.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "New Glenn",
       "file": "/images/anatomy/new-glenn.webp",
       "cover": false,
       "kind": "launcher"
+    },
+    {
+      "title": "New Horizons",
+      "file": "/images/anatomy/new-horizons.webp",
+      "cover": false,
+      "kind": "spacecraft"
     },
     {
       "title": "New Shepard",
@@ -706,6 +832,12 @@
     {
       "title": "Parker Solar Probe",
       "file": "/images/anatomy/parker-solar-probe.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Peregrine",
+      "file": "/images/anatomy/peregrine.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -764,6 +896,12 @@
       "kind": "spacecraft"
     },
     {
+      "title": "PROMISE",
+      "file": "/images/anatomy/promise.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
       "title": "Proton-K",
       "file": "/images/anatomy/proton-k.webp",
       "cover": false,
@@ -798,6 +936,18 @@
       "file": "/images/anatomy/r-7-vostok.webp",
       "cover": false,
       "kind": "launcher"
+    },
+    {
+      "title": "RFA One",
+      "file": "/images/anatomy/rfa-one.webp",
+      "cover": false,
+      "kind": "launcher"
+    },
+    {
+      "title": "Nancy Grace Roman Space Telescope",
+      "file": "/images/anatomy/roman.webp",
+      "cover": false,
+      "kind": "spacecraft"
     },
     {
       "title": "Rosetta",
@@ -862,6 +1012,12 @@
     {
       "title": "Schiaparelli",
       "file": "/images/anatomy/schiaparelli.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Sentinel-1C",
+      "file": "/images/anatomy/sentinel-1c.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -974,8 +1130,20 @@
       "kind": "launcher"
     },
     {
+      "title": "Spectrum",
+      "file": "/images/anatomy/spectrum.webp",
+      "cover": false,
+      "kind": "launcher"
+    },
+    {
       "title": "Spektr-RG",
       "file": "/images/anatomy/spektr-rg.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "SPHEREx",
+      "file": "/images/anatomy/spherex.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -990,6 +1158,12 @@
       "file": "/images/anatomy/spitzer.webp",
       "cover": false,
       "kind": "spacecraft"
+    },
+    {
+      "title": "SR75",
+      "file": "/images/anatomy/sr75.webp",
+      "cover": false,
+      "kind": "launcher"
     },
     {
       "title": "Starliner (CST-100)",
@@ -1012,6 +1186,12 @@
     {
       "title": "Surveyor 3",
       "file": "/images/anatomy/surveyor-3.webp",
+      "cover": false,
+      "kind": "spacecraft"
+    },
+    {
+      "title": "Elon Musk's Tesla Roadster",
+      "file": "/images/anatomy/tesla-roadster.webp",
       "cover": false,
       "kind": "spacecraft"
     },
@@ -1074,6 +1254,18 @@
       "file": "/images/anatomy/vega-2.webp",
       "cover": false,
       "kind": "spacecraft"
+    },
+    {
+      "title": "Vega C",
+      "file": "/images/anatomy/vega-c.webp",
+      "cover": false,
+      "kind": "launcher"
+    },
+    {
+      "title": "Vega",
+      "file": "/images/anatomy/vega.webp",
+      "cover": false,
+      "kind": "launcher"
     },
     {
       "title": "Venera 13",
@@ -1217,6 +1409,11 @@
       "cover": false
     },
     {
+      "title": "Atlas-Agena B",
+      "file": "/images/anatomy-exploded/atlas-agena-b.webp",
+      "cover": false
+    },
+    {
       "title": "Atlas LV-3B",
       "file": "/images/anatomy-exploded/atlas-lv-3b.webp",
       "cover": false
@@ -1239,6 +1436,16 @@
     {
       "title": "Beresheet",
       "file": "/images/anatomy-exploded/beresheet.webp",
+      "cover": false
+    },
+    {
+      "title": "Blue Ghost",
+      "file": "/images/anatomy-exploded/blue-ghost.webp",
+      "cover": false
+    },
+    {
+      "title": "Blue Moon Mk1",
+      "file": "/images/anatomy-exploded/blue-moon-mk1.webp",
       "cover": false
     },
     {
@@ -1302,8 +1509,43 @@
       "cover": false
     },
     {
+      "title": "Hakuto-R program",
+      "file": "/images/anatomy-exploded/hakuto-r.webp",
+      "cover": false
+    },
+    {
+      "title": "IM-1 Odysseus",
+      "file": "/images/anatomy-exploded/im-1-odysseus.webp",
+      "cover": false
+    },
+    {
+      "title": "IM-2 Athena",
+      "file": "/images/anatomy-exploded/im-2-athena.webp",
+      "cover": false
+    },
+    {
       "title": "InSight",
       "file": "/images/anatomy-exploded/insight.webp",
+      "cover": false
+    },
+    {
+      "title": "IXV",
+      "file": "/images/anatomy-exploded/ixv.webp",
+      "cover": false
+    },
+    {
+      "title": "Lanyue",
+      "file": "/images/anatomy-exploded/lanyue.webp",
+      "cover": false
+    },
+    {
+      "title": "Latitude Zephyr",
+      "file": "/images/anatomy-exploded/latitude-zephyr.webp",
+      "cover": false
+    },
+    {
+      "title": "Long March 10 / 10A",
+      "file": "/images/anatomy-exploded/long-march-10.webp",
       "cover": false
     },
     {
@@ -1367,6 +1609,11 @@
       "cover": false
     },
     {
+      "title": "Maia",
+      "file": "/images/anatomy-exploded/maia.webp",
+      "cover": false
+    },
+    {
       "title": "Mars 2",
       "file": "/images/anatomy-exploded/mars-2.webp",
       "cover": false
@@ -1377,6 +1624,11 @@
       "cover": false
     },
     {
+      "title": "Mars Polar Lander",
+      "file": "/images/anatomy-exploded/mars-polar-lander.webp",
+      "cover": false
+    },
+    {
       "title": "Mars 6",
       "file": "/images/anatomy-exploded/mars6.webp",
       "cover": false
@@ -1384,6 +1636,11 @@
     {
       "title": "Mercury-Redstone",
       "file": "/images/anatomy-exploded/mercury-redstone.webp",
+      "cover": false
+    },
+    {
+      "title": "Miura 1",
+      "file": "/images/anatomy-exploded/miura-1.webp",
       "cover": false
     },
     {
@@ -1399,6 +1656,11 @@
     {
       "title": "Opportunity (MER-B)",
       "file": "/images/anatomy-exploded/opportunity.webp",
+      "cover": false
+    },
+    {
+      "title": "Peregrine",
+      "file": "/images/anatomy-exploded/peregrine.webp",
       "cover": false
     },
     {
@@ -1439,6 +1701,11 @@
     {
       "title": "R-7 / Vostok rocket",
       "file": "/images/anatomy-exploded/r-7-vostok.webp",
+      "cover": false
+    },
+    {
+      "title": "RFA One",
+      "file": "/images/anatomy-exploded/rfa-one.webp",
       "cover": false
     },
     {
@@ -1497,8 +1764,18 @@
       "cover": false
     },
     {
+      "title": "Spectrum",
+      "file": "/images/anatomy-exploded/spectrum.webp",
+      "cover": false
+    },
+    {
       "title": "Spirit (MER-A)",
       "file": "/images/anatomy-exploded/spirit.webp",
+      "cover": false
+    },
+    {
+      "title": "SR75",
+      "file": "/images/anatomy-exploded/sr75.webp",
       "cover": false
     },
     {
@@ -1507,8 +1784,18 @@
       "cover": false
     },
     {
+      "title": "Surveyor 3",
+      "file": "/images/anatomy-exploded/surveyor-3.webp",
+      "cover": false
+    },
+    {
       "title": "Titan II GLV",
       "file": "/images/anatomy-exploded/titan-ii-glv.webp",
+      "cover": false
+    },
+    {
+      "title": "Vega",
+      "file": "/images/anatomy-exploded/vega.webp",
       "cover": false
     },
     {
@@ -1522,8 +1809,18 @@
       "cover": false
     },
     {
+      "title": "Vega C",
+      "file": "/images/anatomy-exploded/vega-c.webp",
+      "cover": false
+    },
+    {
       "title": "Venera 13",
       "file": "/images/anatomy-exploded/venera-13.webp",
+      "cover": false
+    },
+    {
+      "title": "Venera 7-class",
+      "file": "/images/anatomy-exploded/venera-7.webp",
       "cover": false
     },
     {
@@ -1534,6 +1831,11 @@
     {
       "title": "Viking 2 Lander",
       "file": "/images/anatomy-exploded/viking2-lander.webp",
+      "cover": false
+    },
+    {
+      "title": "Vikram (Chandrayaan-2)",
+      "file": "/images/anatomy-exploded/vikram-cy2.webp",
       "cover": false
     },
     {
@@ -1628,6 +1930,12 @@
       "cover": false
     },
     {
+      "title": "Vikram (Chandrayaan-2)",
+      "file": "/images/landing-sequences/chandrayaan2.webp",
+      "route": "/moon",
+      "cover": false
+    },
+    {
       "title": "Chandrayaan-3",
       "file": "/images/landing-sequences/chandrayaan3.webp",
       "route": "/moon",
@@ -1676,9 +1984,27 @@
       "cover": false
     },
     {
+      "title": "Hakuto-R Mission 1",
+      "file": "/images/landing-sequences/hakuto-r-m1.webp",
+      "route": "/moon",
+      "cover": false
+    },
+    {
+      "title": "IM-1 Odysseus",
+      "file": "/images/landing-sequences/im-1.webp",
+      "route": "/moon",
+      "cover": false
+    },
+    {
       "title": "InSight",
       "file": "/images/landing-sequences/insight.webp",
       "route": "/mars",
+      "cover": false
+    },
+    {
+      "title": "RESILIENCE (ispace Mission 2)",
+      "file": "/images/landing-sequences/ispace-m2.webp",
+      "route": "/moon",
       "cover": false
     },
     {
@@ -1920,6 +2246,12 @@
   ],
   "mission_trajectories": [
     {
+      "title": "Aeolus",
+      "file": "/images/missions/thumbnails/aeolus.webp",
+      "route": "/missions?id=aeolus",
+      "cover": false
+    },
+    {
       "title": "Akatsuki",
       "file": "/images/missions/thumbnails/akatsuki.webp",
       "route": "/missions?id=akatsuki",
@@ -2052,15 +2384,39 @@
       "cover": false
     },
     {
+      "title": "Biomass",
+      "file": "/images/missions/thumbnails/biomass.webp",
+      "route": "/missions?id=biomass",
+      "cover": false
+    },
+    {
+      "title": "Blue Ghost Mission 1",
+      "file": "/images/missions/thumbnails/blue-ghost-m1.webp",
+      "route": "/missions?id=blue-ghost-m1",
+      "cover": false
+    },
+    {
       "title": "Blue Moon MK1",
       "file": "/images/missions/thumbnails/blue-moon-mk1.webp",
       "route": "/missions?id=blue-moon-mk1",
       "cover": false
     },
     {
+      "title": "Buran 1K1",
+      "file": "/images/missions/thumbnails/buran-1k1.webp",
+      "route": "/missions?id=buran-1k1",
+      "cover": false
+    },
+    {
       "title": "Cassini-Huygens",
       "file": "/images/missions/thumbnails/cassini.webp",
       "route": "/missions?id=cassini",
+      "cover": false
+    },
+    {
+      "title": "Chandra X-ray Observatory (STS-93)",
+      "file": "/images/missions/thumbnails/chandra.webp",
+      "route": "/missions?id=chandra",
       "cover": false
     },
     {
@@ -2124,6 +2480,18 @@
       "cover": false
     },
     {
+      "title": "Compton Gamma Ray Observatory (STS-37)",
+      "file": "/images/missions/thumbnails/compton-gro.webp",
+      "route": "/missions?id=compton-gro",
+      "cover": false
+    },
+    {
+      "title": "Crew Dragon Demo-2",
+      "file": "/images/missions/thumbnails/crew-dragon-demo-2.webp",
+      "route": "/missions?id=crew-dragon-demo-2",
+      "cover": false
+    },
+    {
       "title": "Curiosity",
       "file": "/images/missions/thumbnails/curiosity.webp",
       "route": "/missions?id=curiosity",
@@ -2148,6 +2516,12 @@
       "cover": false
     },
     {
+      "title": "Euclid",
+      "file": "/images/missions/thumbnails/euclid.webp",
+      "route": "/missions?id=euclid",
+      "cover": false
+    },
+    {
       "title": "Europa Clipper",
       "file": "/images/missions/thumbnails/europa-clipper.webp",
       "route": "/missions?id=europa-clipper",
@@ -2160,6 +2534,12 @@
       "cover": false
     },
     {
+      "title": "Falcon Heavy Demo Flight",
+      "file": "/images/missions/thumbnails/falcon-heavy-demo.webp",
+      "route": "/missions?id=falcon-heavy-demo",
+      "cover": false
+    },
+    {
       "title": "Freedom 7 / MR-3",
       "file": "/images/missions/thumbnails/freedom-7.webp",
       "route": "/missions?id=freedom-7",
@@ -2169,6 +2549,12 @@
       "title": "Friendship 7 / MA-6",
       "file": "/images/missions/thumbnails/friendship-7.webp",
       "route": "/missions?id=friendship-7",
+      "cover": false
+    },
+    {
+      "title": "Gaia",
+      "file": "/images/missions/thumbnails/gaia.webp",
+      "route": "/missions?id=gaia",
       "cover": false
     },
     {
@@ -2220,6 +2606,12 @@
       "cover": false
     },
     {
+      "title": "Hakuto-R Mission 1",
+      "file": "/images/missions/thumbnails/hakuto-r-m1.webp",
+      "route": "/missions?id=hakuto-r-m1",
+      "cover": false
+    },
+    {
       "title": "Hayabusa",
       "file": "/images/missions/thumbnails/hayabusa1.webp",
       "route": "/missions?id=hayabusa1",
@@ -2238,9 +2630,21 @@
       "cover": false
     },
     {
+      "title": "Hitomi",
+      "file": "/images/missions/thumbnails/hitomi.webp",
+      "route": "/missions?id=hitomi",
+      "cover": false
+    },
+    {
       "title": "Hope Probe",
       "file": "/images/missions/thumbnails/hope-probe.webp",
       "route": "/missions?id=hope-probe",
+      "cover": false
+    },
+    {
+      "title": "Hubble Space Telescope (STS-31)",
+      "file": "/images/missions/thumbnails/hubble.webp",
+      "route": "/missions?id=hubble",
       "cover": false
     },
     {
@@ -2256,6 +2660,12 @@
       "cover": false
     },
     {
+      "title": "IM-2",
+      "file": "/images/missions/thumbnails/im-2.webp",
+      "route": "/missions?id=im-2",
+      "cover": false
+    },
+    {
       "title": "InSight",
       "file": "/images/missions/thumbnails/insight.webp",
       "route": "/missions?id=insight",
@@ -2265,6 +2675,18 @@
       "title": "Inspiration4",
       "file": "/images/missions/thumbnails/inspiration4.webp",
       "route": "/missions?id=inspiration4",
+      "cover": false
+    },
+    {
+      "title": "Hakuto-R Mission 2 RESILIENCE",
+      "file": "/images/missions/thumbnails/ispace-m2.webp",
+      "route": "/missions?id=ispace-m2",
+      "cover": false
+    },
+    {
+      "title": "IXV",
+      "file": "/images/missions/thumbnails/ixv.webp",
+      "route": "/missions?id=ixv",
       "cover": false
     },
     {
@@ -2280,6 +2702,12 @@
       "cover": false
     },
     {
+      "title": "James Webb Space Telescope",
+      "file": "/images/missions/thumbnails/jwst.webp",
+      "route": "/missions?id=jwst",
+      "cover": false
+    },
+    {
       "title": "Kaguya (SELENE)",
       "file": "/images/missions/thumbnails/kaguya.webp",
       "route": "/missions?id=kaguya",
@@ -2289,6 +2717,12 @@
       "title": "Liberty Bell 7 / MR-4",
       "file": "/images/missions/thumbnails/liberty-bell-7.webp",
       "route": "/missions?id=liberty-bell-7",
+      "cover": false
+    },
+    {
+      "title": "LISA Pathfinder",
+      "file": "/images/missions/thumbnails/lisa-pathfinder.webp",
+      "route": "/missions?id=lisa-pathfinder",
       "cover": false
     },
     {
@@ -2502,6 +2936,12 @@
       "cover": false
     },
     {
+      "title": "Peregrine Mission One",
+      "file": "/images/missions/thumbnails/peregrine-m1.webp",
+      "route": "/missions?id=peregrine-m1",
+      "cover": false
+    },
+    {
       "title": "Perseverance",
       "file": "/images/missions/thumbnails/perseverance.webp",
       "route": "/missions?id=perseverance",
@@ -2538,9 +2978,21 @@
       "cover": false
     },
     {
+      "title": "Roman Space Telescope",
+      "file": "/images/missions/thumbnails/roman.webp",
+      "route": "/missions?id=roman",
+      "cover": false
+    },
+    {
       "title": "Rosetta",
       "file": "/images/missions/thumbnails/rosetta.webp",
       "route": "/missions?id=rosetta",
+      "cover": false
+    },
+    {
+      "title": "Salyut 7",
+      "file": "/images/missions/thumbnails/salyut-7.webp",
+      "route": "/missions?id=salyut-7",
       "cover": false
     },
     {
@@ -2550,9 +3002,21 @@
       "cover": false
     },
     {
+      "title": "Sentinel-1C",
+      "file": "/images/missions/thumbnails/sentinel-1c.webp",
+      "route": "/missions?id=sentinel-1c",
+      "cover": false
+    },
+    {
       "title": "Shenzhou 1",
       "file": "/images/missions/thumbnails/shenzhou-1.webp",
       "route": "/missions?id=shenzhou-1",
+      "cover": false
+    },
+    {
+      "title": "Shenzhou 12",
+      "file": "/images/missions/thumbnails/shenzhou-12.webp",
+      "route": "/missions?id=shenzhou-12",
       "cover": false
     },
     {
@@ -2565,6 +3029,12 @@
       "title": "Sigma 7 / MA-8",
       "file": "/images/missions/thumbnails/sigma-7.webp",
       "route": "/missions?id=sigma-7",
+      "cover": false
+    },
+    {
+      "title": "Skylab 1",
+      "file": "/images/missions/thumbnails/skylab-1.webp",
+      "route": "/missions?id=skylab-1",
       "cover": false
     },
     {
@@ -2616,6 +3086,54 @@
       "cover": false
     },
     {
+      "title": "Soyuz 19",
+      "file": "/images/missions/thumbnails/soyuz-19.webp",
+      "route": "/missions?id=soyuz-19",
+      "cover": false
+    },
+    {
+      "title": "Soyuz T-13",
+      "file": "/images/missions/thumbnails/soyuz-t-13.webp",
+      "route": "/missions?id=soyuz-t-13",
+      "cover": false
+    },
+    {
+      "title": "Soyuz T-15",
+      "file": "/images/missions/thumbnails/soyuz-t-15.webp",
+      "route": "/missions?id=soyuz-t-15",
+      "cover": false
+    },
+    {
+      "title": "Soyuz TM-31",
+      "file": "/images/missions/thumbnails/soyuz-tm-31.webp",
+      "route": "/missions?id=soyuz-tm-31",
+      "cover": false
+    },
+    {
+      "title": "Spectrum Flight 1",
+      "file": "/images/missions/thumbnails/spectrum-flight-1.webp",
+      "route": "/missions?id=spectrum-flight-1",
+      "cover": false
+    },
+    {
+      "title": "Spectrum Flight 2",
+      "file": "/images/missions/thumbnails/spectrum-flight-2.webp",
+      "route": "/missions?id=spectrum-flight-2",
+      "cover": false
+    },
+    {
+      "title": "Spektr-RG",
+      "file": "/images/missions/thumbnails/spektr-rg.webp",
+      "route": "/missions?id=spektr-rg",
+      "cover": false
+    },
+    {
+      "title": "SPHEREx",
+      "file": "/images/missions/thumbnails/spherex.webp",
+      "route": "/missions?id=spherex",
+      "cover": false
+    },
+    {
       "title": "Spirit",
       "file": "/images/missions/thumbnails/spirit.webp",
       "route": "/missions?id=spirit",
@@ -2661,6 +3179,12 @@
       "title": "STS-51-L",
       "file": "/images/missions/thumbnails/sts-51-l.webp",
       "route": "/missions?id=sts-51-l",
+      "cover": false
+    },
+    {
+      "title": "STS-71",
+      "file": "/images/missions/thumbnails/sts-71.webp",
+      "route": "/missions?id=sts-71",
       "cover": false
     },
     {
@@ -2763,6 +3287,12 @@
       "title": "Voyager 2",
       "file": "/images/missions/thumbnails/voyager-2.webp",
       "route": "/missions?id=voyager-2",
+      "cover": false
+    },
+    {
+      "title": "XMM-Newton",
+      "file": "/images/missions/thumbnails/xmm-newton.webp",
+      "route": "/missions?id=xmm-newton",
       "cover": false
     }
   ],
@@ -4522,6 +5052,27 @@
       "thumb": "/images/colophon/model-showcase-blue-moon-mk1.webp"
     },
     {
+      "title": "HAKUTO-R Series 1 (true size, 2 variants)",
+      "what": "ispace’s lander for Mission 1 and RESILIENCE, 2.3 m tall and 2.6 m across its four legs — the flown missions’ shared airframe. Height and span from ispace; the deck layout is schematic.",
+      "where": "Fleet · craft page + Fly descent",
+      "route": "/fleet/hakuto-r",
+      "thumb": "/images/colophon/model-showcase-hakuto-r.webp"
+    },
+    {
+      "title": "Blue Ghost (true size)",
+      "what": "Firefly’s lander, 2 m tall and 3.5 m wide — a low body on four legs with its main engine below and the NASA instruments on the deck. Height and width from Firefly; the deck layout is schematic.",
+      "where": "Fleet · craft page + Fly descent",
+      "route": "/fleet/blue-ghost",
+      "thumb": "/images/colophon/model-showcase-blue-ghost.webp"
+    },
+    {
+      "title": "Peregrine (true size)",
+      "what": "Astrobotic’s lander, about 1.9 m high and 2.5 m across — an open octagonal frame round two fuel and two oxidiser tanks and a helium tank, five main engines, four legs and a side solar panel. It never reached the Moon. Sizes from NASA’s NSSDCA; the frame is schematic.",
+      "where": "Fleet · craft page + Fly",
+      "route": "/fleet/peregrine",
+      "thumb": "/images/colophon/model-showcase-peregrine.webp"
+    },
+    {
       "title": "Pragyan",
       "what": "The six-wheeled ISRO rover that rolls down Vikram’s ramp.",
       "where": "Fleet · craft page + Fly descent",
@@ -5202,7 +5753,7 @@
     },
     {
       "title": "Curiosity cruise stage",
-      "what": "MSL cruise-stage disk over the aeroshell enclosing the rover.",
+      "what": "MSL’s ring-shaped cruise stage over the aeroshell enclosing the rover.",
       "where": "Fly · cruise/approach",
       "route": "/fly",
       "thumb": "/images/colophon/model-cruise-curiosity.webp"
@@ -5216,7 +5767,7 @@
     },
     {
       "title": "InSight cruise stage",
-      "what": "Cruise-stage disk over the aeroshell carrying the lander.",
+      "what": "Cruise stage with two solar wings over the aeroshell carrying the lander.",
       "where": "Fly · cruise/approach",
       "route": "/fly",
       "thumb": "/images/colophon/model-cruise-insight.webp"
@@ -5614,16 +6165,16 @@
     }
   ],
   "totals": {
-    "anatomy_art": 198,
-    "exploded_art": 76,
-    "landing_art": 39,
+    "anatomy_art": 230,
+    "exploded_art": 98,
+    "landing_art": 43,
     "blueprint_art": 18,
-    "mission_trajectories": 141,
+    "mission_trajectories": 175,
     "site_illustrations": 16,
     "lab_illustrations": 25,
     "diagrams_science": 117,
     "posters": 27,
-    "models3d": 251,
+    "models3d": 254,
     "capsules": 0,
     "canvas2d": 6,
     "ui": 4,

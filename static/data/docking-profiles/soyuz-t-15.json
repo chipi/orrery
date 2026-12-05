@@ -1,0 +1,70 @@
+{
+  "missionId": "soyuz-t-15",
+  "flight": "Soyuz T-15",
+  "chaser": "soyuz-t",
+  "target": "mir",
+  "port": "mir-forward",
+  "stationDate": "1986-03-15",
+  "mechanism": "ssvp",
+  "launchZeroUtc": "1986-03-13T12:33:08.879Z",
+  "altitudeKm": 335,
+  "holds": [
+    {
+      "id": "iglaOff",
+      "rangeM": 200,
+      "from": "behind",
+      "minBeforeCapture": 25
+    },
+    {
+      "id": "flyaround",
+      "rangeM": 60,
+      "from": "axis",
+      "flyAround": true,
+      "minBeforeCapture": 8
+    }
+  ],
+  "captureMet": "49:05:33.1",
+  "neighbours": [],
+  "source_tier": "flagship",
+  "estimatedFields": [
+    "when Igla brought the craft to 200 m behind Mir (25 min before the docking) and when it was lined up on the forward axis (8 min before): no source times either",
+    "the fly-around: the sources say only that the crew flew round the station by hand from behind it to the forward port; its side (drawn on the orbit-normal side), its 260 m swing, its length and the point where it met the axis (60 m out) are estimates",
+    "the docking time is to the second (13:38:42 UTC) but is not split into contact and capture; it is drawn as the contact, the latching after it (8 min) and the frames' 0.3 m gap at capture are estimates",
+    "the path from behind and below to 200 m behind the station, the closing speed and every camera move",
+    "Mir's core: the node sphere's and the small section's sizes, every section length but the work compartment's 7.6 m, the wings' width and place, the docking units' shapes",
+    "the launch second: Spacefacts gives 12:33:08.879, Weebau and Wikipedia 12:33:09",
+    "the altitude: 332 x 339 km (Orbital Focus), drawn at 335 km",
+    "sun"
+  ],
+  "provenance": [
+    {
+      "l": "NASA, Mir Hardware Heritage (RP-1357): the Soyuz T had Igla only, Mir's forward port Kurs and its aft port Igla; 'At 20 km Soyuz-T 15's Igla system acquired its counterpart on Mir's aft port'; 'At 200 m the Igla system was shut off, and the Mayaks manually maneuvered around the station to dock at the front port'; the core 13.13 m long, 4.15 m across, its work compartment's small and large sections 7.6 m long, a five-port node at the front and one port aft",
+      "u": "https://ntrs.nasa.gov/citations/19950016829"
+    },
+    {
+      "l": "RussianSpaceWeb: the automated approach continued to about 200 m, then Kizim switched to manual control and flew round the core module to the forward port",
+      "u": "https://www.russianspaceweb.com/soyuz-t15.html"
+    },
+    {
+      "l": "Spacefacts: launch 13 March 1986, 12:33:08.879 UTC; docking at Mir 15 March 1986, 13:38:42 UTC",
+      "u": "https://spacefacts.de/mission/english/soyuz-t15.htm"
+    },
+    {
+      "l": "Wikipedia: docking 15 March 1986, 13:38:42 UTC, core forward port",
+      "u": "https://en.wikipedia.org/wiki/Soyuz_T-15"
+    },
+    {
+      "l": "Orbital Focus, Mir 1986: Soyuz T-15 docks at the forward-facing port of Mir on 15 March; Mir's orbit 332 x 339 km at the docking; Progress 25 to the aft port on 21 March",
+      "u": "https://orbitalfocus.uk/Diaries/StationsMir/1986.php"
+    },
+    {
+      "l": "Mir core data (RDA): 13.13 m long; the solar wings spanning 20.73 m",
+      "u": "https://rdataspace.github.io/station_mir/mir-tech-core-module.html"
+    }
+  ],
+  "sun": {
+    "elevDeg": 9.6,
+    "bearingDeg": 165,
+    "note": "Position ESTIMATE, not sourced: a pass over the USSR's ground stations taken, 50N 50E. The Sun computed for 13:38 UTC: the station sunlit over the European and central USSR, in Earth's shadow only east of about 100E."
+  }
+}

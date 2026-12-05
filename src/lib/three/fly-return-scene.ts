@@ -27,6 +27,7 @@
 import * as THREE from 'three';
 import type { RendezvousBurn, ReturnProfile } from '$lib/fly/return-profile';
 import { plumeCone } from './engine-plume';
+import { portraitFit } from './phone-framing';
 
 export const MOON_R_M = 1_737_400;
 const FT = 0.3048;
@@ -182,6 +183,7 @@ export type ReturnShot =
   | 'rendezvous_over'
   | 'rendezvous_side'
   | 'dock_csm'
+  | 'cm_view'
   | 'jettison_high'
   | 'tei_front'
   | 'tei_high'
@@ -216,6 +218,7 @@ const SHOT_IDS: ReadonlySet<string> = new Set<ReturnShot>([
   'rendezvous_over',
   'rendezvous_side',
   'dock_csm',
+  'cm_view',
   'jettison_high',
   'tei_front',
   'tei_high',
@@ -233,6 +236,7 @@ const SHOT_IDS: ReadonlySet<string> = new Set<ReturnShot>([
 
 /** True when the name is a shot the scene can play (a profile's camera.shots is checked with it). */
 export const isReturnShot = (v: string): v is ReturnShot => SHOT_IDS.has(v);
+export const RETURN_SHOTS = [...SHOT_IDS] as ReturnShot[];
 
 /** The shot of a beat for one mission: the profile's camera style over the default table. */
 export function shotFor(beat: ReturnBeat, p?: Pick<ReturnProfile, 'camera'>): ReturnShot {
@@ -621,8 +625,61 @@ export function halfFov(fovDeg: number, aspect: number): { h: number; v: number 
   const v = (fovDeg * Math.PI) / 360;
   return { v, h: Math.atan(Math.tan(v) * aspect) };
 }
-/** A phone's tall frame backs the camera off to keep the craft in shot. */
-const aspectK = (aspect: number) => (aspect < 1 ? 1 + 0.7 * (1 / aspect - 1) : 1);
+/** The vertical fov (deg) whose narrower half-angle (the width on a phone) is `half` radians. */
+export function fovForHalf(half: number, aspect: number): number {
+  const v = aspect >= 1 ? half : Math.atan(Math.tan(half) / aspect);
+  return (v * 360) / Math.PI;
+}
+
+/** Toward the sun of a J mission's scene, the only missions with a subsatellite. */
+const J_SUN_DIR = new THREE.Vector3(80, 50, 70).normalize();
+
+const OTHER_SUN_DIR = new THREE.Vector3(-60, 75, 95).normalize();
+
+/**
+ * Toward the sun as the scene lights it for the shot. Apollo's TPI was flown in the dark of the
+ * far side, with orbital sunrise during the braking (NASA TN D-7388), and from the rendezvous
+ * camera the J missions' sun stood behind the CSM: both craft were black silhouettes. A dark frame
+ * tells the audience nothing, so while a backlit rendezvous plays the light comes from the lens's
+ * side and above (operator 2026-12-01, W8-S8: not true, for the audience).
+ */
+export function sceneSunDir(
+  shot: ReturnShot,
+  cam: { pos: THREE.Vector3; look: THREE.Vector3 },
+  jMission: boolean,
+): THREE.Vector3 {
+  const fixed = (jMission ? J_SUN_DIR : OTHER_SUN_DIR).clone();
+  if (shot !== 'rendezvous') return fixed;
+  const toCam = cam.pos.clone().sub(cam.look).normalize();
+  if (fixed.dot(toCam) > 0.3) return fixed;
+  const side = new THREE.Vector3().crossVectors(toCam, new THREE.Vector3(0, 1, 0)).normalize();
+  return toCam
+    .addScaledVector(side, 0.4)
+    .add(new THREE.Vector3(0, 0.7, 0))
+    .normalize();
+}
+
+/** The docking close-up's aim and distance. `base(g)` is the shot's own distance for a gap of up to
+ *  6 m (the drogue to the probe tip), which ends on the ~1.5 m window. While the gap is wide (the
+ *  first seconds of the beat) the camera backs off further, to hold the LM's roof and the CSM's nose
+ *  cone whole (3.5 m past the drogue and the tip, the LM's width across a phone's frame); that fit
+ *  fades out between a 5 m and a 1 m gap, so the move is continuous. */
+function closeUpFrame(
+  tip: THREE.Vector3,
+  drogue: THREE.Vector3,
+  fov: number,
+  aspect: number,
+  base: (g: number) => number,
+): { look: THREE.Vector3; d: number } {
+  const gap = Math.max(0, tip.y - drogue.y);
+  const s = smooth((gap - 1) / 4);
+  const { h, v } = halfFov(fov, aspect);
+  const fit = s * Math.max((gap / 2 + 3.5) / Math.tan(v), 3.2 / Math.tan(h)) * 1.05;
+  return {
+    look: drogue.clone().add(V(0, gap * 0.5 + 0.15, 0)),
+    d: Math.max(base(Math.min(gap, 6)), fit),
+  };
+}
 
 /** The camera of one scene time: a cut per beat (BEAT_SHOT), with moves inside each shot. */
 export function returnCamera(
@@ -631,7 +688,7 @@ export function returnCamera(
   pose: ReturnPose,
   rig: ReturnRig = DEFAULT_RIG,
 ): ReturnCamera {
-  const k = aspectK(aspect);
+  const k = portraitFit(aspect);
   const tip = tipFromAnchor(pose, rig);
   const drogue = rig.drogue.clone();
   switch (pose.shot) {
@@ -685,10 +742,13 @@ export function returnCamera(
     case 'dock_close': {
       // The probe tip against the drogue: from the side and above, so the LM roof is the backdrop;
       // it starts wide enough for the tip's last 6 m and closes to a ~1.5 m window.
-      const gap = Math.max(0, tip.y - drogue.y);
-      const g = Math.min(gap, 6);
-      const look = drogue.clone().add(V(0, g * 0.5 + 0.15, 0));
-      const d = (2.2 + 2.4 * g) * (0.8 + 0.2 * k);
+      const { look, d } = closeUpFrame(
+        tip,
+        drogue,
+        30,
+        aspect,
+        (g) => (2.2 + 2.4 * g) * (0.8 + 0.2 * k),
+      );
       return { pos: look.clone().add(V(0.5 * d, 0.24 * d, 0.84 * d)), look, fov: 30 };
     }
     case 'dock_pull': {
@@ -794,6 +854,28 @@ export function returnCamera(
       const pos = tip.clone().add(V(2.3 * (0.8 + 0.2 * k), 1.9 + 0.04 * Math.min(gap, 24), 0.9));
       return { pos, look, fov: 50 };
     }
+    case 'cm_view': {
+      // W8 shot 9: from the command module, a long lens on the ascent stage as it closes, the
+      // CSM a little above it so the LM sits against the lunar surface with the limb high in
+      // frame, like the Apollo 17 ascent-stage frame taken from the CM (W8 page, ref 9-1). No
+      // window frame is drawn: that frame shows none.
+      // On the CSM's bearing and at its range, but raised to 50 degrees above the LM: the scene's
+      // CSM sits nearly level with it, and from there the lens saw the LM over black with the
+      // Moon only at the frame's edge. Constructed, not the CSM's real position at the time.
+      const look = V(0, 2, 0);
+      const range = tip.length();
+      const bearing = V(tip.x, 0, tip.z).normalize();
+      const up = (50 * Math.PI) / 180;
+      const pos = look
+        .clone()
+        .addScaledVector(bearing, range * Math.cos(up))
+        .add(V(0, range * Math.sin(up), 0));
+      // the stage (about 3 m either side of its centre) across 40 % of the narrower half-frame
+      const half = Math.atan(3 / pos.distanceTo(look)) / 0.4;
+      const vHalf = aspect >= 1 ? half : Math.atan(Math.tan(half) / aspect);
+      const fov = (2 * vHalf * 180) / Math.PI;
+      return { pos, look, fov: Math.min(40, Math.max(10, fov)) };
+    }
     case 'jettison_high': {
       // From the other side and above: the ascent stage drops away below the CSM.
       const c = csmCentreFromAnchor(pose, rig);
@@ -827,6 +909,29 @@ export function returnCamera(
     case 'dock_bay': {
       // Level with the LM, on the sunlit side the SIM bay faces: the CSM across the gap, its bay toward us.
       const b0 = V(0, Math.max(tip.y, drogue.y), 0).add(V(tip.x, 0, tip.z));
+      if (t >= RT.approach) {
+        // The approach: low beside the LM on the sunlit side, the ascent stage large in the lower
+        // frame and the CSM closing above it, its bay toward the sun.
+        const u = b0.clone().sub(drogue).normalize();
+        const side = J_SUN_DIR.clone().addScaledVector(u, -J_SUN_DIR.dot(u));
+        if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
+        side.normalize();
+        const c = Math.max(26, 1.6 * drogue.distanceTo(b0));
+        const pos = drogue
+          .clone()
+          .addScaledVector(side, c)
+          .addScaledVector(u, -0.22 * c);
+        // Aim off the LM toward the CSM, so the LM sits low in the frame (clear of the play bar)
+        // and the CSM above it; the lens widens to keep the CSM in while the gap is large.
+        const toL = drogue.clone().sub(pos).normalize();
+        const toC = csmCentreFromAnchor(pose, rig).sub(pos).normalize();
+        const ang = toL.angleTo(toC);
+        const half = Math.min(0.85, Math.max(0.42, 0.9 * ang));
+        const a = 0.38 * ang;
+        const axis = new THREE.Vector3().crossVectors(toL, toC);
+        const dir = axis.lengthSq() < 1e-9 ? toC : toL.clone().applyAxisAngle(axis.normalize(), a);
+        return { pos, look: pos.clone().add(dir), fov: fovForHalf(half, aspect) };
+      }
       const mid = drogue.clone().add(b0).multiplyScalar(0.5);
       const sep = drogue.distanceTo(b0);
       const n = bayNormal(pose);
@@ -843,10 +948,13 @@ export function returnCamera(
     }
     case 'dock_close_low': {
       // The probe tip against the drogue from the far side, level with the roof, looking along it.
-      const gap = Math.max(0, tip.y - drogue.y);
-      const g = Math.min(gap, 6);
-      const look = drogue.clone().add(V(0, g * 0.5 + 0.15, 0));
-      const d = (2.4 + 2.4 * g) * (0.8 + 0.2 * k);
+      const { look, d } = closeUpFrame(
+        tip,
+        drogue,
+        34,
+        aspect,
+        (g) => (2.4 + 2.4 * g) * (0.8 + 0.2 * k),
+      );
       return { pos: look.clone().add(V(-0.62 * d, 0.0 * d - 0.2, 0.78 * d)), look, fov: 34 };
     }
     case 'dock_orbit': {
@@ -854,6 +962,20 @@ export function returnCamera(
       // the camera's azimuth turning the whole time.
       const ang = 0.5 + (1.5 * (t - RT.dockWide)) / (RT.hardDock - RT.dockWide);
       const dir = V(Math.sin(ang), 0.14, Math.cos(ang)).normalize();
+      if (t >= RT.approach && t < RT.closeUp) {
+        // The approach as the command module pilot saw it: from beside the CM, along the CSM's
+        // nose to the LM, which grows in the window; the sunlit side, the Moon beyond.
+        const c = csmCentreFromAnchor(pose, rig);
+        const back = c.clone().sub(tip).normalize();
+        const side = J_SUN_DIR.clone().addScaledVector(back, -J_SUN_DIR.dot(back));
+        if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
+        side.normalize();
+        const pos = tip.clone().addScaledVector(back, 2.5).addScaledVector(side, 3);
+        const look = drogue.clone().add(V(0, -1.2, 0));
+        // The LM (~4.3 m across) held to about half the frame's narrower side as it closes.
+        const half = Math.max(0.26, Math.atan(4.5 / pos.distanceTo(look)));
+        return { pos, look, fov: fovForHalf(half, aspect) };
+      }
       if (t < RT.closeUp) {
         const b0 = V(0, Math.max(tip.y, drogue.y), 0).add(V(tip.x, 0, tip.z));
         const mid = drogue.clone().add(b0).multiplyScalar(0.5);
@@ -862,10 +984,13 @@ export function returnCamera(
         const D = ((sep / 2 + 3.5) / Math.tan(Math.min(h, v)) + sep / 2) * 1.05;
         return { pos: mid.clone().addScaledVector(dir, D), look: mid, fov: 36 };
       }
-      const gap = Math.max(0, tip.y - drogue.y);
-      const g = Math.min(gap, 6);
-      const look = drogue.clone().add(V(0, g * 0.5 + 0.15, 0));
-      const d = (2.2 + 2.4 * g) * (0.8 + 0.2 * k);
+      const { look, d } = closeUpFrame(
+        tip,
+        drogue,
+        30,
+        aspect,
+        (g) => (2.2 + 2.4 * g) * (0.8 + 0.2 * k),
+      );
       return { pos: look.clone().addScaledVector(dir, d), look, fov: 30 };
     }
     case 'chase_side': {
@@ -890,15 +1015,20 @@ export function returnCamera(
     case 'subsat_side': {
       // From outside the SIM bay, along its normal and a little above: the subsatellite leaves the
       // bay toward the lens and the CSM fills the frame behind it.
+      // The lens stays on the sunlit side of the bay (Apollo 16's bay faced away from the sun and
+      // the satellite left in shadow), and the aim follows the satellite out at its 3 m/s.
       const c = csmCentreFromAnchor(pose, rig);
       const n = bayNormal(pose);
       const side = new THREE.Vector3().crossVectors(n, V(0, 1, 0)).normalize();
+      if (side.dot(J_SUN_DIR) < 0) side.negate();
+      const out = 3 * Math.max(0, Math.min(t - RT.subsat, RT.teiCoast - RT.subsat));
       const pos = c
         .clone()
         .addScaledVector(n, 10 * k)
         .addScaledVector(side, 14 * k)
         .add(V(0, 3, 0));
-      return { pos, look: c.clone().addScaledVector(n, aspect < 1 ? 2 : 4.5), fov: 46 };
+      const look = c.clone().addScaledVector(n, Math.max(aspect < 1 ? 2 : 4.5, 0.6 * out));
+      return { pos, look, fov: 46 };
     }
     case 'tei_high': {
       // From above and behind: the Moon below the CSM as it pulls away.
@@ -957,7 +1087,7 @@ function exhaust(
     [r, len, cool, 0.5 * opacity],
     [r * 0.45, len * 0.55, hot, 0.85 * opacity],
   ] as const) {
-    const cone = plumeCone(rr, ll, c, o);
+    const cone = plumeCone(rr, ll, c, o, THREE.AdditiveBlending, true);
     cone.rotation.x = Math.PI; // apex to the nozzle
     cone.position.y = ll / 2;
     g.add(cone);
@@ -986,8 +1116,8 @@ export function createFlyReturn(
   const sun = new THREE.DirectionalLight(0xfff6ea, 3.6);
   // The J missions' rover TV camera stands east of the LM: the sun comes over its shoulder so the
   // rising stage is lit toward the lens.
-  if (profile.jMission) sun.position.set(80, 50, 70);
-  else sun.position.set(-60, 75, 95);
+  const SUN_DIST = Math.hypot(80, 50, 70);
+  sun.position.copy(profile.jMission ? J_SUN_DIR : OTHER_SUN_DIR).multiplyScalar(SUN_DIST);
   scene.add(sun, new THREE.HemisphereLight(0x9fa9c4, 0x2a2724, 0.4));
 
   // Stars: one draw call, kept centred on the camera.
@@ -1239,6 +1369,7 @@ export function createFlyReturn(
       camera.aspect = aspect;
       camera.near = Math.max(0.05, cam.pos.distanceTo(cam.look) * 0.04);
       camera.updateProjectionMatrix();
+      sun.position.copy(sceneSunDir(pose.shot, cam, !!profile.jMission)).multiplyScalar(SUN_DIST);
       stars.position.copy(cam.pos);
       return pose;
     },

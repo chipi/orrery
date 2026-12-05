@@ -192,8 +192,8 @@ export function buildHelioReactiveOverlays(deps: HelioReactiveDeps): HelioReacti
     if (!apsides) return;
     const peri = outPts[apsides.periIdx];
     const apo = outPts[apsides.apoIdx];
-    periMarker.position.set(peri.x * SCALE_3D, 0, peri.z * SCALE_3D);
-    apoMarker.position.set(apo.x * SCALE_3D, 0, apo.z * SCALE_3D);
+    periMarker.position.set(peri.x * SCALE_3D, (peri.y ?? 0) * SCALE_3D, peri.z * SCALE_3D);
+    apoMarker.position.set(apo.x * SCALE_3D, (apo.y ?? 0) * SCALE_3D, apo.z * SCALE_3D);
   }
   recomputeApsides();
   stops.push(

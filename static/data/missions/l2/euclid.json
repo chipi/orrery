@@ -1,0 +1,133 @@
+{
+  "id": "euclid",
+  "agency": "ESA",
+  "agency_full": "European Space Agency, with the Euclid Consortium and NASA",
+  "sector": "gov",
+  "dest": "L2",
+  "color": "#003247",
+  "year": 2023,
+  "status": "ACTIVE",
+  "departure_date": "2023-07-01",
+  "arrival_date": "2023-07-28",
+  "transit_days": 27,
+  "round_trip": false,
+  "vehicle": "Falcon 9",
+  "payload": "Euclid, 1,988 kg with its propellant and adapter: a 1.2 m telescope feeding a visible-light imager and a near-infrared spectrometer and photometer",
+  "delta_v": "~12.5 km/s (to a transfer toward Sun–Earth L2; estimate)",
+  "data_quality": "good",
+  "credit": "Sources: ESA, launch release and live page (Falcon 9 from Cape Canaveral, 1 July 2023 at 15:12 UTC; separation 15:53 UTC; signal through New Norcia at 15:57 UTC); Euclid Collaboration, Euclid I overview, A&A, arXiv 2405.13491 (1,988.1 kg at launch, 210.7 kg of propellant and the 70 kg adapter included; TCM1 \"one day into the mission\", 2.14 m/s; a second correction of 0.19 m/s about three weeks after launch; a stable manifold, \"which did not require an orbit-injection manoeuvre\"); Laureijs et al., SPIE 13092 (launch complex 40; \"the first ESA science mission making use of 26 GHz K-band communications for the downlink of science data from the second Sun-Earth Lagrange orbit\"); ESA, Follow Euclid's first months in space (the 2.14 m/s manoeuvre on 2 July; de-icing 4 to 8 July; the visible imager on 11 to 12 July; first test images 15 to 18 July; \"focused and at destination orbit\" in the window 19 to 28 July, drawn at 28 July 00:00 UTC, a convention); ESA operations, Euclid's large halo (a radius of about 400,000 to 800,000 km); NASASpaceFlight and Space.com (booster B1080 on A Shortfall of Gravitas about eight minutes after liftoff; two second-stage burns with a coast of about nine minutes). Not published: the times of day of the two corrections and of the arrival, drawn at whole days. Estimates: the delta-v (low Earth orbit plus a lunar-distance injection), the booster's touchdown time. Schematic on /fly: the transfer path and the halo orbit's shape (its size is a reading of ESA's 400,000 to 800,000 km radius range).",
+  "links": [
+    {
+      "l": "Euclid (spacecraft) — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Euclid_(spacecraft)",
+      "t": "intro"
+    },
+    {
+      "l": "ESA's Euclid lifts off on quest to unravel the cosmic mystery of dark matter and dark energy — ESA",
+      "u": "https://www.esa.int/Newsroom/Press_Releases/ESA_s_Euclid_lifts_off_on_quest_to_unravel_the_cosmic_mystery_of_dark_matter_and_dark_energy",
+      "t": "core"
+    },
+    {
+      "l": "Follow Euclid's first months in space — ESA",
+      "u": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Follow_Euclid_s_first_months_in_space",
+      "t": "core"
+    },
+    {
+      "l": "Euclid's large halo around an indefinitely small point — ESA",
+      "u": "https://www.esa.int/Enabling_Support/Operations/Euclid_s_large_halo_around_indefinitely_small_point",
+      "t": "core"
+    },
+    {
+      "l": "Euclid I: overview of the Euclid mission — arXiv",
+      "u": "https://arxiv.org/abs/2405.13491",
+      "t": "deep"
+    },
+    {
+      "l": "Falcon 9 launches Euclid — NASASpaceFlight",
+      "u": "https://www.nasaspaceflight.com/2023/07/euclid-launch/",
+      "t": "deep"
+    },
+    {
+      "l": "Euclid mission status at the end of the performance verification phase — SPIE",
+      "u": "https://cosmos.esa.int/documents/10647/11799482/Laureijs_2024_SPIE130920M.pdf",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "falcon-9",
+      "role": "launcher"
+    },
+    {
+      "id": "euclid",
+      "role": "spacecraft"
+    },
+    {
+      "id": "cape-canaveral-slc-40",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Falcon 9 second stage",
+      "source": "ESA, 1 July 2023: liftoff 15:12 UTC from SLC-40, separation 15:53 UTC. NASASpaceFlight: the booster landed on A Shortfall of Gravitas; the second stage burned 5 min 15 s, coasted about 9 minutes and burned 78 s more."
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch from SLC-40",
+        "description": "1 July 2023 at 15:12 UTC, Falcon 9 from Cape Canaveral."
+      },
+      {
+        "met_days": 0.00556,
+        "type": "launch",
+        "label": "First stage lands",
+        "description": "Booster B1080 landed on the drone ship A Shortfall of Gravitas about eight minutes after liftoff."
+      },
+      {
+        "met_days": 0.02847,
+        "type": "separation",
+        "label": "Euclid separates",
+        "description": "Released at 15:53 UTC, 41 minutes after liftoff; its signal came through New Norcia four minutes later."
+      },
+      {
+        "met_days": 1,
+        "type": "tcm",
+        "label": "Course correction 1",
+        "description": "On 2 July, one day into the mission, 2.14 m/s to remove the launcher's dispersion (time of day not published)."
+      },
+      {
+        "met_days": 3,
+        "type": "phasing",
+        "label": "De-icing",
+        "description": "From 4 to 8 July the optics were warmed to drive off ice brought from Earth."
+      },
+      {
+        "met_days": 10,
+        "type": "phasing",
+        "label": "Instruments wake",
+        "description": "The visible-light imager was switched on on 11 and 12 July."
+      },
+      {
+        "met_days": 14,
+        "type": "phasing",
+        "label": "First test images",
+        "description": "From 15 to 18 July both instruments took their first engineering images."
+      },
+      {
+        "met_days": 21,
+        "type": "tcm",
+        "label": "Course correction 2",
+        "description": "About three weeks after launch, 0.19 m/s (date not published)."
+      },
+      {
+        "met_days": 26.37,
+        "type": "edl_or_oi",
+        "label": "At L2",
+        "description": "In its halo orbit round L2, reached without an insertion burn; ESA counts it as arrived in the window 19 to 28 July (drawn at 28 July)."
+      }
+    ]
+  }
+}

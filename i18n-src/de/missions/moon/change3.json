@@ -10,14 +10,14 @@
     {
       "met": 14,
       "label": "Oberflächeneinsatz des Rovers Yutu",
-      "description": "Yutu („Jadehase“) rollte am 15. Dezember 2013 von der Rampe des Landers und fuhr rund 114 m, bis ein Mechanikschaden am 42. Tag seine Fahrten beendete. Der Lander betrieb noch jahrelang Wissenschaft auf der Oberfläche; Yutu sendete weiter von der Stelle, an der er stehen blieb."
+      "description": "Yutu („Jadehase“) fuhr um 20:35 UTC am 2013-12-14, 7 h 24 min nach dem Aufsetzen, die Rampe des Landers hinunter; am 15. Dezember fotografierten sich Lander und Rover gegenseitig. Yutu fuhr 114,8 m, bis ein Mechanikschaden ihn 42 Tage nach der Landung stoppte; der Lander arbeitete noch jahrelang weiter."
     }
   ],
   "events": [
     { "met": 0, "label": "START", "note": "Long March 3B von Xichang, 2013-12-01.", "type": "nominal" },
     { "met": 0.01, "label": "TLI", "note": "Direkte Erd-Mond-Übergangsinjektion auf der Oberstufe der LM-3B.", "type": "nominal" },
     { "met": 5, "label": "EINSCHWENKEN IN DIE MONDUMLAUFBAHN", "note": "Einfang in 100-km-zirkuläre Mondumlaufbahn 2013-12-06.", "type": "nominal" },
-    { "met": 13, "label": "LANDUNG", "note": "Weichlandung in Mare Imbrium 2013-12-14. Erste Weichlandung seit Luna 24 (1976). Yutu-Rover Stunden später ausgesetzt.", "type": "nominal" }
+    { "met": 13, "label": "LANDUNG", "note": "Aufsetzen in Mare Imbrium um 13:11 UTC am 2013-12-14, nach einem 12-minütigen Triebwerksabstieg aus 15 km Höhe und einem kurzen Schweben in 100 m Höhe, um eine freie Stelle zu wählen. Die erste Weichlandung auf dem Mond seit Luna 24 im Jahr 1976; China wurde das dritte Land, das dort landete.", "type": "nominal" }
   ],
   "vehicle_stage": "Long March 3B/E mit Oberstufe YZ-1"
 }

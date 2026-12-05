@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "ユージン・サーナン", "surname": "サーナン" },
+    { "name": "ロン・エヴァンス", "surname": "エヴァンス" },
+    { "name": "ハリソン・シュミット", "surname": "シュミット" }
+  ],
   "name": "Apollo 17",
   "vehicle": "Saturn V (AS-512)",
   "payload": "打上げ質量 48609 kg（CSM America + LM Challenger）",

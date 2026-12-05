@@ -27,6 +27,27 @@ export function plainText(html: string | undefined | null): string | null {
       depth = 1;
     }
   }
-  const stripped = out.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+  // Decoded in one pass so "&amp;lt;" stays the text "&lt;"; a decoded < or > is dropped like
+  // a raw one, so decoding cannot bring a tag back.
+  const decoded = out
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, ref: string) => {
+      const r = ref.toLowerCase();
+      if (r.startsWith('#')) {
+        const cp = r[1] === 'x' ? parseInt(r.slice(2), 16) : parseInt(r.slice(1), 10);
+        return cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : m;
+      }
+      return ENTITIES[r] ?? m;
+    })
+    .replace(/[<>]/g, '');
+  const stripped = decoded.replace(/\s+/g, ' ').trim();
   return stripped || null;
 }
+
+const ENTITIES: Record<string, string> = {
+  amp: '&',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  lt: '<',
+  gt: '>',
+};

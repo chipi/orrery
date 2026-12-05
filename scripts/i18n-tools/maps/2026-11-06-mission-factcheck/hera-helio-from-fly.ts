@@ -11,6 +11,9 @@ import { destinationPos, earthPos } from '../../../../src/lib/physics/transfer/m
 import { labelToPlanetId } from '../../../../src/lib/fly-mission-apply';
 import { dateToSimDay } from '../../../../src/lib/sim-day';
 import type { DestinationId } from '../../../../src/lib/physics/transfer/lambert-grid.constants';
+import { loadHorizonsOrbitsFromDisk } from '../../../../src/lib/physics/ephemeris/horizons-orbits-disk';
+
+loadHorizonsOrbitsFromDisk();
 
 const FILE = 'static/data/missions/didymos/hera.json';
 const write = process.argv.includes('--write');

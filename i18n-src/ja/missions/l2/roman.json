@@ -1,0 +1,72 @@
+{
+  "name": "Roman Space Telescope",
+  "vehicle": "Falcon Heavy",
+  "payload": "Nancy Grace Roman Space Telescope、打ち上げ時の燃料充填前で約8,200 kg：口径2.4 mの望遠鏡で、Wide Field InstrumentとCoronagraph Instrumentを搭載",
+  "delta_v": "~12.5 km/s（太陽・地球L2点への遷移軌道まで、推定）",
+  "type": "広視野赤外線サーベイ · 運用中",
+  "first": "NASAのこれまでのどの天体物理ミッションよりも多くのデータを地球に送るために作られた：Hubbleの赤外線の鮮明さを、少なくとも100倍広い視野で",
+  "description": "Nancy Grace Roman Space Telescopeは、2026年8月30日11:26 UTCにFalcon Heavyでケネディ宇宙センターを離れました。2基のサイドブースターはケープカナベラルのLanding Zones 2と40に戻り、中央コアは使い捨てられました。第2段は2回噴射し、打ち上げの31分後に、太陽・地球のL2点、すなわち地球の向こう側で太陽と反対側の約150万 km先に向かう約3か月の遷移軌道にRomanを放出しました。1時間半以内に太陽電池パドル・サンシールドの展開が確認され、翌日には最初の軌道修正を行って、そのために確保された燃料の約10分の1しか使わないほど精密に行い、高利得アンテナを展開し、9月1日には開口部カバーを持ち上げました。9月にはチームが主カメラのWide Field Instrumentを起動し、Coronagraphが最初の星の光を捉えました。打ち上げの約100日後、2026年12月上旬にL2の周りのハロー軌道に入る予定で、そこで暗黒エネルギー、ダークマター、ほかの恒星のまわりの惑星を調べるために空をマッピングします。",
+  "events": [
+    {
+      "met": 0,
+      "label": "打ち上げ",
+      "note": "Falcon Heavy、LC-39A、ケネディ宇宙センター、2026年8月30日11:26 UTC。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0053,
+      "label": "サイドブースター着陸",
+      "note": "Landing Zones 2と40へ戻る予定、約T+7:40；中央コアは使い捨て。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0219,
+      "label": "Roman分離",
+      "note": "T+31:31、第2段の2回目の噴射のあと、L2へ向かう途中。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0576,
+      "label": "太陽電池パドル・サンシールド",
+      "note": "打ち上げの1時間23分後に展開を確認。",
+      "type": "nominal"
+    },
+    {
+      "met": 1.19,
+      "label": "軌道修正1",
+      "note": "8月31日12:02 EDTから約3分；441 lbの燃料のうち約40 lbを使用。",
+      "type": "nominal"
+    },
+    {
+      "met": 1.28,
+      "label": "高利得アンテナ",
+      "note": "約4分で展開し、8月31日18:03 UTCに完了。",
+      "type": "nominal"
+    },
+    {
+      "met": 1.94,
+      "label": "開口部カバー",
+      "note": "3本のブームで持ち上げ、9月1日6:05 EDTに完了。",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "WIDE FIELD INSTRUMENT起動",
+      "note": "9月11日から冷却、検出器18個を起動；9月13日に焦点を確認。",
+      "type": "nominal"
+    },
+    {
+      "met": 23,
+      "label": "CORONAGRAPHファーストライト",
+      "note": "9月22日：大マゼラン雲の暗い星。",
+      "type": "nominal"
+    },
+    {
+      "met": 100,
+      "label": "L2軌道投入（予定）",
+      "note": "打ち上げの約100日後、2026年12月上旬：L2周りのハロー軌道。",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Falcon Heavy 第2段"
+}

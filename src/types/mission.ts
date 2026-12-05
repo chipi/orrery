@@ -1,5 +1,9 @@
 export type Destination =
   | 'EARTH'
+  // The Sun–Earth L2 point, ~1.5 million km beyond the Earth (Roman, W14): drawn Earth-centred.
+  | 'L2'
+  // The Sun–Earth L1 point, ~1.5 million km towards the Sun (LISA Pathfinder): drawn Earth-centred.
+  | 'L1'
   | 'MARS'
   | 'MOON'
   | 'MERCURY'
@@ -69,10 +73,14 @@ export type FlightEventType =
   | 'descent_start'
   | 'ascent'
   | 'separation'
-  | 'phasing';
+  | 'phasing'
+  // A dated moment on the way that is not a burn or an encounter (Voyager 1's Pale Blue Dot,
+  // its heliopause crossing).
+  | 'milestone';
 
 /** Who leaves Earth orbit — see mission.schema.json `flight.launch.departure`. */
-export type LaunchDeparture = 'launcher' | 'stage-then-kick' | 'kick-stage' | 'spacecraft';
+export type LaunchDeparture =
+  'launcher' | 'stage-then-kick' | 'kick-stage' | 'spacecraft' | 'direct';
 
 export interface FlightLaunch {
   vehicle_stage?: string;
@@ -81,6 +89,9 @@ export interface FlightLaunch {
   c3_km2_s2?: number;
   declination_deg?: number;
   mass_at_tli_kg?: number;
+  /** Launch azimuth (deg from north) when the flight did not head east: the /fly ascent turns
+   *  the globe so this bearing faces downrange. */
+  azimuth_deg?: number;
   source?: string;
 }
 
@@ -242,6 +253,38 @@ export interface FleetRef {
   role: 'launcher' | 'spacecraft' | 'payload' | 'launch-site';
 }
 
+/** A crew seat's title, one key per wording (operator 2026-12-01: people are crew, never payload);
+ *  each is translated once in messages (crew_role_*). */
+export const CREW_ROLES = [
+  'commander',
+  'pilot',
+  'command-pilot',
+  'command-module-pilot',
+  'lunar-module-pilot',
+  'docking-module-pilot',
+  'science-pilot',
+  'flight-engineer',
+  'research-engineer',
+  'physician',
+  'mission-specialist',
+  'payload-specialist',
+  'medical-officer',
+  'operator',
+  'engineer',
+  'joint-operations-commander',
+  'station-commander',
+  'station-flight-engineer',
+] as const;
+export type CrewRole = (typeof CREW_ROLES)[number];
+
+/** One person aboard: the full name, the surname alone (share cards), the seat. The overlay
+ *  localizes name and surname by position; the role and the order are the record's. */
+export interface CrewMember {
+  name: string;
+  surname: string;
+  role: CrewRole;
+}
+
 export interface Mission extends MissionIndex {
   agency_full: string;
   departure_date: string;
@@ -251,7 +294,10 @@ export interface Mission extends MissionIndex {
   round_trip?: boolean;
   transit_days: number;
   vehicle: string;
-  payload: string;
+  /** The hardware carried; absent when there is none (the crew is `crew`, not payload). */
+  payload?: string;
+  /** Who flew it (or was assigned, for Apollo 1 and an announced future crew). */
+  crew?: CrewMember[];
   delta_v: string;
   data_quality: DataQuality;
   credit: string;

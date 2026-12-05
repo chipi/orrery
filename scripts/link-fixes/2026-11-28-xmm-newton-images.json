@@ -1,0 +1,76 @@
+{
+  "missions/xmm-newton/01": {
+    "source": "commons",
+    "id": "XMM-Newton Mock-up in Darmstadt.jpg",
+    "focal": [0.6, 0.45],
+    "category": "hardware",
+    "subject": "A full-size mock-up of XMM-Newton at ESA's operations centre, ESOC, in Darmstadt (photo: Kucharek).",
+    "alt": {
+      "en-US": "A full-size model of a long black spacecraft standing outdoors on white gravel among trees: a tube with a wide box at its front end holding three round mirror openings, and blue solar panels spreading out on both sides",
+      "ar": "نموذج بالحجم الكامل لمركبة فضائية سوداء طويلة تقف في العراء على حصى أبيض بين الأشجار: أنبوب في مقدمته صندوق عريض فيه ثلاث فتحات مرايا دائرية، وألواح شمسية زرقاء تمتد على الجانبين",
+      "de": "Ein Modell in Originalgröße eines langen schwarzen Raumfahrzeugs steht im Freien auf weißem Kies zwischen Bäumen: eine Röhre mit einem breiten Kasten am vorderen Ende, der drei runde Spiegelöffnungen enthält, und blaue Solarmodule, die sich nach beiden Seiten ausbreiten",
+      "es": "Una maqueta a tamaño real de una larga nave espacial negra se alza al aire libre sobre grava blanca entre árboles: un tubo con una caja ancha en el extremo delantero que contiene tres aberturas redondas de espejos, y paneles solares azules que se abren a ambos lados",
+      "fr": "Une maquette grandeur nature d'un long engin spatial noir se dresse en plein air sur du gravier blanc entre des arbres : un tube dont l'extrémité avant porte une large boîte contenant trois ouvertures de miroirs rondes, et des panneaux solaires bleus déployés de chaque côté",
+      "hi": "पेड़ों के बीच सफेद बजरी पर खुले में खड़े एक लंबे काले अंतरिक्ष यान का पूर्ण-आकार मॉडल: एक नली, जिसके अगले सिरे पर एक चौड़े डिब्बे में तीन गोल दर्पण-छिद्र हैं, और दोनों ओर फैले नीले सौर पैनल",
+      "it": "Un modello a grandezza naturale di un lungo veicolo spaziale nero sta all'aperto su ghiaia bianca tra gli alberi: un tubo con una scatola larga all'estremità anteriore che ospita tre aperture circolari degli specchi, e pannelli solari blu che si aprono su entrambi i lati",
+      "ja": "木々の間の白い砂利の上に、長い黒い宇宙機の実物大模型が屋外に立っている：筒状の本体の前端に幅広い箱があって3つの円形の鏡の開口部を備え、両側に青い太陽電池パネルが広がっている",
+      "ko": "나무들 사이의 흰 자갈 위에 길쭉한 검은 우주선의 실물 크기 모형이 야외에 서 있다: 앞쪽 끝에 둥근 거울 구멍 세 개가 있는 넓은 상자가 달린 관, 그리고 양옆으로 펼쳐진 파란 태양전지판",
+      "nl": "Een model op ware grootte van een lang zwart ruimtevaartuig staat buiten op wit grind tussen bomen: een buis met vooraan een brede kast met drie ronde spiegelopeningen, en blauwe zonnepanelen die zich aan beide kanten uitspreiden",
+      "pt-BR": "Um modelo em tamanho real de uma longa nave espacial preta fica ao ar livre sobre cascalho branco entre árvores: um tubo com uma caixa larga na ponta dianteira contendo três aberturas circulares de espelhos, e painéis solares azuis que se abrem para os dois lados",
+      "ru": "Полноразмерная модель длинного чёрного космического аппарата стоит под открытым небом на белом гравии среди деревьев: труба с широким ящиком на переднем конце, в котором три круглых отверстия зеркал, и синие солнечные панели, раскинутые по обе стороны",
+      "sr-Cyrl": "Модел у природној величини дугачког црног свемирског возила стоји на отвореном на белом шљунку међу дрвећем: цев са широком кутијом на предњем крају у којој су три округла отвора огледала, и плави соларни панели који се шире на обе стране",
+      "zh-CN": "一架黑色长条形航天器的实物大小模型立在室外白色砾石上的树木之间：一根长筒，前端有一个宽大的箱体，内有三个圆形镜面开口，两侧展开蓝色的太阳能电池板"
+    },
+    "agency": "ESA",
+    "author": "Kucharek"
+  },
+  "missions/xmm-newton/02": {
+    "source": "commons",
+    "id": "Artist rendering of the XMM-Newton telescope against Earth.jpg",
+    "focal": [0.6, 0.45],
+    "category": "render",
+    "subject": "Artist's rendering of XMM-Newton above the Earth: the three X-ray mirror modules at the front, the long tube behind, the solar arrays spread wide (ESA).",
+    "alt": {
+      "en-US": "A rendered spacecraft high above a blue and white Earth: a gold-wrapped front end with three large round mirror openings, a long dark tube reaching back, and a long solar panel stretching toward a bright Sun",
+      "ar": "مركبة فضائية مرسومة عالياً فوق أرض زرقاء وبيضاء: مقدمة ملفوفة بالذهب فيها ثلاث فتحات مرايا دائرية كبيرة، وأنبوب داكن طويل يمتد إلى الخلف، ولوح شمسي طويل يمتد نحو شمس ساطعة",
+      "de": "Ein gerendertes Raumfahrzeug hoch über einer blau-weißen Erde: ein goldumhülltes Vorderende mit drei großen runden Spiegelöffnungen, eine lange dunkle Röhre, die nach hinten reicht, und ein langes Solarmodul, das sich zu einer hellen Sonne hin erstreckt",
+      "es": "Una nave espacial renderizada muy por encima de una Tierra azul y blanca: un extremo delantero envuelto en dorado con tres grandes aberturas redondas de espejos, un largo tubo oscuro que se extiende hacia atrás y un largo panel solar que se estira hacia un Sol brillante",
+      "fr": "Un engin spatial en image de synthèse très haut au-dessus d'une Terre bleue et blanche : une extrémité avant enveloppée d'or avec trois grandes ouvertures de miroirs rondes, un long tube sombre qui s'étend vers l'arrière et un long panneau solaire qui s'étire vers un Soleil éclatant",
+      "hi": "नीली और सफेद पृथ्वी के बहुत ऊपर रेंडर किया गया अंतरिक्ष यान: सोने में लिपटा अगला सिरा जिसमें तीन बड़े गोल दर्पण-छिद्र हैं, पीछे तक फैली एक लंबी गहरी नली, और चमकीले सूर्य की ओर खिंचा एक लंबा सौर पैनल",
+      "it": "Un veicolo spaziale in rendering molto sopra una Terra blu e bianca: un'estremità anteriore avvolta in oro con tre grandi aperture circolari degli specchi, un lungo tubo scuro che si estende all'indietro e un lungo pannello solare teso verso un Sole luminoso",
+      "ja": "青と白の地球のはるか上空にあるレンダリングの宇宙機：金色に包まれた前端に3つの大きな円形の鏡の開口部があり、後方へ長く暗い筒が伸び、明るい太陽の方へ長い太陽電池パネルが伸びている",
+      "ko": "파랗고 하얀 지구 높은 곳에 있는 렌더링 우주선: 금빛으로 감싼 앞쪽 끝에 커다란 둥근 거울 구멍 세 개, 뒤로 뻗은 길고 어두운 관, 밝은 태양을 향해 뻗은 긴 태양전지판",
+      "nl": "Een gerenderd ruimtevaartuig hoog boven een blauw-witte aarde: een met goud omwikkeld voorste uiteinde met drie grote ronde spiegelopeningen, een lange donkere buis die naar achteren reikt en een lang zonnepaneel dat zich naar een heldere zon uitstrekt",
+      "pt-BR": "Uma nave espacial renderizada bem acima de uma Terra azul e branca: uma ponta dianteira envolta em dourado com três grandes aberturas circulares de espelhos, um longo tubo escuro que se estende para trás e um longo painel solar esticado em direção a um Sol brilhante",
+      "ru": "Компьютерное изображение космического аппарата высоко над сине-белой Землёй: передний конец, обёрнутый золотом, с тремя большими круглыми отверстиями зеркал, длинная тёмная труба, уходящая назад, и длинная солнечная панель, протянутая к яркому Солнцу",
+      "sr-Cyrl": "Рендеровано свемирско возило високо изнад плаво-беле Земље: предњи крај умотан у злато са три велика округла отвора огледала, дугачка тамна цев која се пружа уназад и дугачак соларни панел који се протеже ка јаркоме Сунцу",
+      "zh-CN": "一艘渲染的航天器高悬于蓝白相间的地球之上：金箔包裹的前端有三个大的圆形镜面开口，一根深色长筒向后延伸，一块长长的太阳能电池板伸向明亮的太阳"
+    },
+    "agency": "ESA",
+    "author": "ESA/XMM-Newton"
+  },
+  "missions/xmm-newton/03": {
+    "source": "commons",
+    "id": "X-ray serendipity ESA19473451.jpeg",
+    "focal": [0.5, 0.5],
+    "category": "other",
+    "subject": "Every X-ray source XMM-Newton detected by chance from 2000 to 2017 (the 3XMM-DR8 catalogue), plotted on the whole sky in galactic coordinates (ESA/XMM-Newton/N. Webb, XMM-Newton Survey Science Centre).",
+    "alt": {
+      "en-US": "An oval map of the whole sky on black, scattered with thousands of small purple dots and patches, with a thin band of them running across the middle along the plane of the Milky Way",
+      "ar": "خريطة بيضاوية للسماء كلها على خلفية سوداء، تتناثر عليها آلاف النقاط والبقع الأرجوانية الصغيرة، يعبر وسطها شريط رفيع منها على امتداد مستوى درب التبانة",
+      "de": "Eine ovale Karte des gesamten Himmels auf Schwarz, übersät mit Tausenden kleiner violetter Punkte und Flecken, mit einem schmalen Band davon, das sich entlang der Ebene der Milchstraße quer durch die Mitte zieht",
+      "es": "Un mapa ovalado de todo el cielo sobre negro, salpicado de miles de pequeños puntos y manchas púrpura, con una fina banda de ellos que cruza el centro a lo largo del plano de la Vía Láctea",
+      "fr": "Une carte ovale de tout le ciel sur fond noir, parsemée de milliers de petits points et taches violets, avec une fine bande d'entre eux qui traverse le milieu le long du plan de la Voie lactée",
+      "hi": "काली पृष्ठभूमि पर पूरे आकाश का अंडाकार नक्शा, जिस पर हज़ारों छोटे बैंगनी बिंदु और धब्बे बिखरे हैं, और उनकी एक पतली पट्टी आकाशगंगा के तल के साथ बीच से गुज़र रही है",
+      "it": "Una mappa ovale di tutto il cielo su nero, cosparsa di migliaia di piccoli punti e macchie viola, con una sottile fascia di essi che attraversa il centro lungo il piano della Via Lattea",
+      "ja": "黒地に広がる全天の楕円形の地図で、何千もの小さな紫色の点や斑点が散らばり、天の川の面に沿って中央を横切る細い帯をなしている",
+      "ko": "검은 바탕 위의 전천 타원형 지도에 수천 개의 작은 보라색 점과 얼룩이 흩어져 있고, 은하수 면을 따라 가운데를 가로지르는 가느다란 띠를 이룬다",
+      "nl": "Een ovale kaart van de hele hemel op zwart, bezaaid met duizenden kleine paarse stipjes en vlekken, met een smalle band ervan die over het midden loopt langs het vlak van de Melkweg",
+      "pt-BR": "Um mapa oval de todo o céu sobre fundo preto, salpicado de milhares de pequenos pontos e manchas roxos, com uma faixa fina deles cruzando o meio ao longo do plano da Via Láctea",
+      "ru": "Овальная карта всего неба на чёрном фоне, усыпанная тысячами мелких фиолетовых точек и пятен, с тонкой полосой из них, пересекающей середину вдоль плоскости Млечного Пути",
+      "sr-Cyrl": "Овална мапа целог неба на црној позадини, посута хиљадама малих љубичастих тачака и мрља, са уским појасом тих тачака који пресеца средину дуж равни Млечног пута",
+      "zh-CN": "黑色背景上的全天椭圆形地图，散布着数千个紫色小点和斑块，其中一条细带沿银河系平面横贯中部"
+    },
+    "agency": "ESA"
+  }
+}

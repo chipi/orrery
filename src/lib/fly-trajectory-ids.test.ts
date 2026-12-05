@@ -15,7 +15,8 @@ describe('fly-trajectory-ids (pure module)', () => {
   it('flyTrajectoryPath prefers fly-trajectories, aliases Huygens, skips direct transfers', () => {
     expect(flyTrajectoryPath('voyager-2')).toBe('fly-trajectories/voyager-2.json');
     expect(flyTrajectoryPath('huygens')).toBe('fly-trajectories/cassini.json');
-    expect(flyTrajectoryPath('pioneer-10')).toBeNull();
+    expect(flyTrajectoryPath('pioneer-10')).toBe('fly-trajectories/pioneer-10.json');
+    expect(flyTrajectoryPath('venera-13')).toBeNull();
     expect(flyTrajectoryPath('perseverance')).toBeNull();
   });
   it('every path it returns exists on disk', () => {

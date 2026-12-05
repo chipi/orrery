@@ -17,6 +17,7 @@
  *   syncStationUrl({ view: '3d', moduleId: null }); // home view
  */
 
+import type { ModularStationId } from '../../types/station';
 import { goto } from '$app/navigation';
 import { base } from '$app/paths';
 import { page } from '$app/state';
@@ -31,10 +32,10 @@ export interface StationUrlUpdate {
 
 /**
  * Caller passes its route path so the helper can build the canonical
- * URL (`{base}/iss` or `{base}/tiangong`). The equality short-circuit
+ * URL (`{base}/iss`, `{base}/tiangong`, `{base}/mir`, `{base}/skylab` or `{base}/salyut-7`). The equality short-circuit
  * avoids redundant goto() calls when the URL is already in sync.
  */
-export function syncStationUrl(routePath: '/iss' | '/tiangong', partial: StationUrlUpdate): void {
+export function syncStationUrl(routePath: `/${ModularStationId}`, partial: StationUrlUpdate): void {
   const url = page.url;
   const params = new URLSearchParams(url.searchParams);
   if (partial.view === 'list') params.set('view', 'list');

@@ -100,6 +100,9 @@ export function resolveInjectionBurn(
   // The launcher only reached Earth orbit; the spacecraft leaves on its own engines days or
   // weeks later (Chandrayaan, Mangalyaan, SLIM), so the launch act ends at separation.
   if (departure === 'spacecraft') return null;
+  // No parking orbit: the upper stage burns on from the ascent to the transfer in real time
+  // (`upperStageBurnEndFor`), so there is no cinematic coast-and-burn beat (Webb, VA256).
+  if (departure === 'direct') return null;
   // Authored stage wins; else the launcher's standard injection stage.
   const stageName = vehicleStage ?? (launcherId ? LAUNCHER_INJECTION_STAGE[launcherId] : undefined);
   if (!stageName) return null; // LEO-direct or unmodelled launcher → no beat

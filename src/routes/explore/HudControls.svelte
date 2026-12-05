@@ -23,6 +23,7 @@
 
   type ExploreLayers = {
     planets: boolean;
+    orbits: boolean;
     dwarfs: boolean;
     comets: boolean;
     interstellar: boolean;
@@ -36,7 +37,8 @@
     hasSelection,
     onResetView,
     clearRightPx = 16,
-    mobileClearRightPx = clearRightPx,
+    clearLeftPx = 0,
+    legendClearLeftPx = 0,
     layers,
     onToggleLayer,
     onShowPaths,
@@ -67,12 +69,14 @@
     toggleView: () => void;
     hasSelection: boolean;
     onResetView: () => void;
-    /** Pixels kept free at the right edge: a docked panel plus the scale navigator (flush right
-     *  at the solar system, beside the panel). The row wraps before it, the worlds' "stop before
-     *  the panel" rule (hud-beside-panel). */
+    /** Pixels kept free at the right edge for a docked panel. The row wraps before it, the
+     *  worlds' "stop before the panel" rule (hud-beside-panel). */
     clearRightPx?: number;
-    /** The same for the phone's top rows, which also clear the level card under the navigator. */
-    mobileClearRightPx?: number;
+    /** Pixels the rows start right of their left edge: the scale navigator, top-left at every
+     *  scale (operator 2026-11-25, F1). */
+    clearLeftPx?: number;
+    /** The viewport x the paths legend must start at or past: the open level card's right edge. */
+    legendClearLeftPx?: number;
     layers: ExploreLayers;
     onToggleLayer: (key: keyof ExploreLayers) => void;
     onShowPaths: () => void;
@@ -93,11 +97,12 @@
   } = $props();
 
   const LAYER_CHIPS: {
-    key: 'planets' | 'dwarfs' | 'comets' | 'interstellar';
+    key: 'planets' | 'orbits' | 'dwarfs' | 'comets' | 'interstellar';
     label: () => string;
     tip: () => string;
   }[] = [
     { key: 'planets', label: m.ui_layer_planets, tip: m.explore_layer_tip_planets },
+    { key: 'orbits', label: m.ui_layer_orbits, tip: m.explore_layer_tip_orbits },
     { key: 'dwarfs', label: m.ui_layer_dwarfs, tip: m.explore_layer_tip_dwarfs },
     { key: 'comets', label: m.ui_layer_comets, tip: m.explore_layer_tip_comets },
     {
@@ -171,6 +176,20 @@
 
 <!-- The legend's title (IM1) with the (i) behind which the "why one plane" explanation sits:
      the WhyPopover, click-to-open, with its "Read full" link into /science. -->
+<!-- ALL PATHS: every path drawn faintly, not only the hovered / selected one. Its own row under
+     the legend's title on a desktop, beside the ICONIC MISSIONS chip in the phone's drawer. -->
+{#snippet showAllChip()}
+  <Chip
+    kind="toggle"
+    class="ui-chip--sub"
+    dot
+    active={iconic.state.showAll}
+    onclick={() => (iconic.state.showAll = !iconic.state.showAll)}
+    data-testid="paths-show-all"
+  >
+    {m.explore_paths_show_all()}
+  </Chip>
+{/snippet}
 {#snippet legendHead()}
   <div class="paths-legend-head">
     <p class="paths-legend-title">{m.explore_iconic_tagline_placeholder()}</p>
@@ -219,6 +238,7 @@
       aria-label={m.explore_trajectory_legend_aria()}
     >
       {@render legendHead()}
+      <div class="paths-legend-opts">{@render showAllChip()}</div>
       <!-- Hover brightens the arc + shows the tagline in the card beside the row but does NOT
            open the panel — click commits. Intentional after the 2026-06-19 render-storm from
            async getMission() on every mouseenter. The card is drawn at once; a separate live region
@@ -285,6 +305,8 @@
   class="hud-controls"
   class:context-hidden={hidden}
   style:--hud-clear-right="{clearRightPx}px"
+  style:--hud-clear-left="{clearLeftPx}px"
+  style:--legend-clear-left="{legendClearLeftPx}px"
   data-audio-stage="explore-hud"
   role="group"
   aria-label={m.ui_view_controls()}
@@ -297,7 +319,9 @@
   class="hud-top-mobile"
   bind:clientHeight={mobileRowsHeight}
   class:context-hidden={hidden}
-  style:--hud-clear-right="{mobileClearRightPx}px"
+  style:--hud-clear-right="{clearRightPx}px"
+  style:--hud-clear-left="{clearLeftPx}px"
+  style:--hud-nav-inset={clearLeftPx > 0 ? '32px' : '0px'}
   role="group"
   aria-label={m.ui_view_controls()}
 >
@@ -356,6 +380,7 @@
       >
         {m.ui_layer_paths()}
       </Chip>
+      {@render showAllChip()}
     </div>
     <div class="paths-legend" role="group" aria-label={m.explore_trajectory_legend_aria()}>
       {@render legendHead()}
@@ -489,7 +514,7 @@
     /* Mobile: tucked at left:8 / top:nav+8 / gap:6 to fit a 375 px
        viewport. Relaxed at @min-width: 501. */
     top: calc(var(--nav-height) + 8px);
-    left: 8px;
+    left: calc(8px + var(--hud-clear-left, 0px));
     /* Above .time-controls (z-index 40) so the iconic-mission legend that
        hangs off this cluster sits over the time scrubber, not under it.
        Stays below the sizes modal / backdrop (60/61). */
@@ -518,7 +543,14 @@
     flex: none;
   }
   .iconic-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 8px;
+  }
+  .paths-legend-opts {
+    display: flex;
+    margin: 0 0 6px;
   }
   .paths-legend {
     pointer-events: auto;
@@ -772,8 +804,8 @@
   /* ─── ≥ 501 px — relax phone-tight cluster spacing ─────────────── */
   @media (min-width: 501px) {
     .hud-controls {
-      left: 16px;
-      top: calc(var(--nav-height) + 12px);
+      left: calc(8px + var(--hud-clear-left, 0px));
+      top: calc(var(--nav-height) + 8px);
       gap: 8px;
     }
   }
@@ -788,7 +820,8 @@
          below the in-flow children (view row + chip row). */
       position: absolute;
       top: 100%;
-      left: 0;
+      /* Past the open level card under the navigator (the row itself starts at 8 + clear-left). */
+      left: max(0px, calc(var(--legend-clear-left, 0px) - 8px - var(--hud-clear-left, 0px)));
       right: auto;
       bottom: auto;
       margin-top: 8px;
@@ -815,10 +848,15 @@
       align-items: center;
       gap: 6px 12px;
       /* left 16 (above) to the navigator's left edge minus its gutter. */
-      max-width: calc(100vw - 16px - var(--hud-clear-right, 16px));
+      max-width: calc(100vw - 8px - var(--hud-clear-left, 0px) - var(--hud-clear-right, 16px));
     }
     .ctrl-row.chips {
       max-width: 100%;
+    }
+    /* With ORBITS the en row is 656 px; a docked panel at 1280 leaves 634, and the layers dropped
+       to a second line on every selection. 9 px sides keep it at about 610: one line either way. */
+    .ctrl-row :global(.ui-chip:not(.ui-chip--close)) {
+      padding-inline: 9px;
     }
   }
 
@@ -842,13 +880,25 @@
       display: flex;
       position: fixed;
       top: calc(var(--nav-height) + 8px);
-      left: 8px;
+      left: calc(8px + var(--hud-clear-left, 0px));
       gap: 6px;
       z-index: 45;
-      /* Stops before the navigator, as the desktop row does; a long Reset label (fr at 360 px)
-         wraps onto a second line instead of running under the picker. */
+      /* Starts right of the navigator; a long Reset label (fr at 360 px) wraps onto a second
+         line instead of running off the edge. */
       flex-wrap: wrap;
-      max-width: calc(100vw - 8px - var(--hud-clear-right, 16px));
+      max-width: calc(100vw - 8px - var(--hud-clear-left, 0px) - var(--hud-clear-right, 16px));
+    }
+  }
+  /* Landscape phone: the navigator starts 32 px further in, past the pull tabs (ScaleNav). */
+  @media ((hover: none) or (pointer: coarse)) and (max-height: 520px) {
+    .hud-top-mobile {
+      left: calc(8px + var(--hud-clear-left, 0px) + var(--hud-nav-inset, 0px));
+      /* The inset moves the left edge, so it comes off the width too: without it the box ran
+         32 px past its clearance, over an open side drawer's edge (hud-under-panel). */
+      max-width: calc(
+        100vw - 8px - var(--hud-clear-left, 0px) - var(--hud-nav-inset, 0px) -
+          var(--hud-clear-right, 16px)
+      );
     }
   }
 </style>

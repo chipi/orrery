@@ -1,0 +1,41 @@
+{
+  "name": "Buran 1K1",
+  "vehicle": "Energia / Buran",
+  "payload": "Onbemand; in de ladingruimte een blok extra instrumenten met telemetrieapparatuur en extra accu's",
+  "delta_v": "~9,4 km/s (LEO)",
+  "type": "ONBEMANDE ORBITALE TEST · GEVLOGEN",
+  "first": "De enige ruimtevlucht van een Buran-orbiter, gelanceerd, gevlogen en geland zonder iemand aan boord",
+  "description": "Buran 1K1 was de enige ruimtevlucht van de Sovjet-orbiter Buran, gevlogen zonder iemand aan boord. Een Energia-raket tilde hem op 1988-11-15 om 06:00 Moskouse tijd (03:00 UTC) op van lanceerplatform 110 in Baikonoer, met een stormwaarschuwing voor mist en windstoten tot 20 m/s. Acht minuten later maakte Buran zich op 115 km hoogte los van de uitgebrande kerntrap en ontstak hij zijn eigen motor tweemaal om een baan van ongeveer 250 bij 260 km te bereiken, met een inclinatie van 51,6 graden. In zijn tweede omloop vuurde hij boven de Stille Oceaan opnieuw, kwam boven de Atlantische Oceaan de atmosfeer in en vloog onder bestuur van zijn eigen computers terug naar Baikonoer. Hij koos zijn eigen route, zwenkte ten noorden van de landingsbaan om, kwam weer op de eindnadering en landde bij Yubileyniy in een vlagerige zijwind om 09:24:42 Moskouse tijd, ongeveer 205 minuten na de lancering. De remparachutes gingen open en hij kwam na een uitloop van ongeveer 1,6 km tot stilstand, een paar meter van de middellijn. Hij vloog nooit meer: het programma werd in 1993 stopgezet en deze orbiter werd in 2002 vernield toen het dak van zijn hangar instortte.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LIFT-OFF",
+      "note": "Energia stijgt op van lanceerplatform 110 in Baikonoer, 06:00 Moskouse tijd (03:00 UTC), 1988-11-15.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0056,
+      "label": "BURAN SCHEIDT",
+      "note": "Acht minuten na de lift-off maakt Buran zich op 115 km hoogte los van de uitgebrande kerntrap.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0325,
+      "label": "BAAN",
+      "note": "De tweede ontsteking van zijn eigen motor brengt hem in zijn werkbaan, ongeveer 250 bij 260 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0973,
+      "label": "DEORBIT-ONTSTEKING",
+      "note": "Boven de Stille Oceaan, 08:20 Moskouse tijd: een motorontsteking van 158 s remt hem af met 162 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.1421,
+      "label": "LANDING",
+      "note": "Yubileyniy, Baikonoer, 09:24:42 Moskouse tijd, na twee omlopen.",
+      "type": "nominal"
+    }
+  ]
+}

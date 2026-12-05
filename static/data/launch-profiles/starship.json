@@ -18,6 +18,8 @@
         "part": "booster",
         "outcome": "caught",
         "site": "tower",
+        "boostbackS": 163,
+        "boostbackEndS": 219,
         "landingBurnS": 388,
         "touchdownS": 412,
         "timeClass": "sourced"
@@ -61,7 +63,7 @@
   ],
   "provenance": [
     {
-      "l": "Starship Flight 5 (13 Oct 2024, Booster 12 / Ship 30): booster landing burn 6:28, catch 6:52, ship SECO 8:25 after liftoff (SpaceX's mission timeline as Wikipedia carries it, whose clock puts liftoff at T+0:02; spacex.com gave no text); ship trajectory about -15 x 212 km x 26.2 deg (McDowell, JSR 838). The flight flies no payload to that suborbital cutoff; the model's SECO comes about 21 s early (its stage masses are the vehicle's, not Ship 30's). docs/wip/2026-11-22-starship-flight-5-sourced.md",
+      "l": "Starship Flight 5 (13 Oct 2024, Booster 12 / Ship 30): booster boostback 2:43-3:39, landing burn 6:28, catch 6:52 (no entry burn), ship SECO 8:25 after liftoff (SpaceX's mission timeline as Wikipedia carries it, whose clock puts liftoff at T+0:02; spacex.com gave no text); ship trajectory about -15 x 212 km x 26.2 deg (McDowell, JSR 838). The flight flies no payload to that suborbital cutoff; the model's SECO comes about 21 s early (its stage masses are the vehicle's, not Ship 30's). docs/wip/2026-11-22-starship-flight-5-sourced.md, docs/wip/2026-11-30-starship-flight-5-return-sourced.md",
       "u": "https://planet4589.org/space/jsr/back/news.838.txt"
     },
     {

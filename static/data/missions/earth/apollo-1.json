@@ -12,6 +12,11 @@
   "transit_days": 0,
   "round_trip": true,
   "vehicle": "Saturn IB (AS-204) — never launched",
+  "crew": [
+    { "name": "Gus Grissom", "surname": "Grissom", "role": "command-pilot" },
+    { "name": "Ed White", "surname": "White", "role": "pilot" },
+    { "name": "Roger Chaffee", "surname": "Chaffee", "role": "pilot" }
+  ],
   "payload": "Apollo CSM-012 (Block I) — burned on pad",
   "delta_v": "0 km/s (mission cancelled before flight)",
   "data_quality": "good",

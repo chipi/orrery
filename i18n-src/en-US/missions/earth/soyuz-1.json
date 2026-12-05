@@ -1,7 +1,7 @@
 {
   "name": "Soyuz 1",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OK No.4; Vladimir Komarov",
+  "payload": "Soyuz 7K-OK No.4",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "CREWED EARTH-ORBIT · LOST",
   "first": "First crewed Soyuz flight — parachute failure killed Vladimir Komarov (first in-flight spaceflight death)",

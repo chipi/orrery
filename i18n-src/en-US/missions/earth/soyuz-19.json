@@ -1,0 +1,42 @@
+{
+  "name": "Soyuz 19",
+  "vehicle": "Soyuz-U (11A511U)",
+  "payload": "Soyuz 7K-TM with the APAS-75 docking unit",
+  "delta_v": "~7.8 km/s (LEO)",
+  "type": "CREWED ORBITAL · FLOWN",
+  "first": "The Soviet half of the first international docking in space",
+  "dispatch": "Soyuz 19 was the Soviet side of the handshake. Alexei Leonov and Valeri Kubasov launched first, seven and a half hours before Apollo, and their job was to be the fixed point: fly a precise circular orbit and wait for the American crew to come to them. The two craft had been built to meet through a docking unit both sides could use, neither probe nor drogue, so that either could rescue the other. On 17 July 1975, above the Atlantic, Apollo closed in and docked, Leonov having turned Soyuz to line it up, and for two days the crews visited back and forth in each other's ships. It changed no borders, but it proved that rival space programs could fly as one.",
+  "description": "Launched 1975-07-15 at 12:20:00 UTC from Baikonur on a Soyuz-U, with Alexei Leonov (commander) and Valeri Kubasov (flight engineer), into a 221.5 × 186.3 km orbit. A 3.1 m/s burn on the fourth revolution set up the 17th-revolution circularization at 24:23:35, which put Soyuz in a near-circular 223.0 × 222.2 km assembly orbit to wait for Apollo, launched 7 h 30 min later. Soyuz 19 was a 7K-TM: a Soyuz with its solar panels restored and the androgynous APAS-75 docking unit in place of the probe. Apollo was the active craft; contact came at 16:09:09 UTC on 17 July (51:49:09 after Soyuz's lift-off). The crews met in the Docking Module and visited each other's ships. The craft undocked on 19 July, docked a second time with Soyuz now the active side of the docking units, and parted for good at 15:26:12 UTC. Soyuz fired its deorbit burn on 21 July at 10:10:30 UTC and landed in Kazakhstan at 10:50:54 UTC, at about 50°15′ N, 67°36′ E (NASA JSC-10607).",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Soyuz-U lifts off from Baikonur 1975-07-15 12:20:00 UTC, Leonov and Kubasov aboard.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.0164,
+      "label": "CIRCULARIZATION",
+      "note": "An 11.6 m/s burn puts Soyuz in its 223.0 × 222.2 km assembly orbit to wait for Apollo.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.1591,
+      "label": "DOCKED WITH APOLLO",
+      "note": "Contact at 16:09:09 UTC on 17 July: the first international docking in space.",
+      "type": "nominal"
+    },
+    {
+      "met": 4.1293,
+      "label": "FINAL UNDOCKING",
+      "note": "After a second, test docking, the craft part for good at 15:26:12 UTC on 19 July.",
+      "type": "nominal"
+    },
+    {
+      "met": 5.9381,
+      "label": "LANDING",
+      "note": "Soyuz lands in Kazakhstan at 10:50:54 UTC on 21 July 1975.",
+      "type": "nominal"
+    }
+  ]
+}

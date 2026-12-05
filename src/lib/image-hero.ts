@@ -48,6 +48,9 @@ export type HeroSurface =
   | 'belts'
   | 'iss-modules'
   | 'tiangong-modules'
+  | 'mir-modules'
+  | 'skylab-modules'
+  | 'salyut-7-modules'
   | 'stars'
   | 'black-holes';
 
@@ -63,6 +66,9 @@ const SURFACE_TO_DIR: Record<HeroSurface, string> = {
   belts: 'belts',
   'iss-modules': 'iss-modules',
   'tiangong-modules': 'tiangong-modules',
+  'mir-modules': 'mir-modules',
+  'skylab-modules': 'skylab-modules',
+  'salyut-7-modules': 'salyut-7-modules',
   stars: 'stars',
   'black-holes': 'black-holes',
 };
@@ -197,6 +203,18 @@ export function heroPositionFor(src: string | undefined): string | undefined {
   const o = overrideCache.get(surface)?.overrides?.[m[2]!];
   if (!o?.position || o.slot.slice(0, 2) !== m[3]) return undefined;
   return o.position;
+}
+
+/** heroPositionFor once the URL's own surface overrides are loaded: for pages that show a hero
+ *  without having loaded its surface (the fleet and mission pages). */
+export async function loadHeroPositionFor(
+  src: string | null | undefined,
+): Promise<string | undefined> {
+  const dir = src?.match(/\/images\/([^/]+)\//)?.[1];
+  const surface = dir ? DIR_TO_SURFACE[dir] : undefined;
+  if (!surface) return undefined;
+  await loadHeroOverrides(surface);
+  return heroPositionFor(src ?? undefined);
 }
 
 /** Test seam: clear the override cache so the next loadHeroOverrides

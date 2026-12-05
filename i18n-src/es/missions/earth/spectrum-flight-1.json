@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 1",
+  "vehicle": "Spectrum (vuelo 1)",
+  "payload": "Ninguna; un vuelo de prueba para recoger datos del vehículo",
+  "delta_v": "No publicado; no se alcanzó la órbita, el vuelo terminó unos 30 s después del despegue",
+  "type": "VUELO DE PRUEBA DE COHETE ORBITAL · PERDIDO EN EL ASCENSO",
+  "first": "El primer intento de lanzamiento orbital desde la Europa occidental continental; voló durante 30 segundos antes de ser terminado",
+  "description": "El Spectrum de Isar Aerospace, un cohete de dos etapas de 28 m de altura con diez motores, voló por primera vez desde el Andøya Spaceport, en Noruega, el 30 de marzo de 2025, despegando hacia las 10:30 UTC sin carga útil de ningún cliente. El vehículo despejó la plataforma, perdió el control de actitud y cayó dando vueltas; a los 30 segundos aproximadamente el sistema de terminación de vuelo apagó los motores, y el cohete cayó al mar cerca de la plataforma. La investigación posterior de Isar halló que una válvula de venteo se había abierto de forma inesperada, y que el cohete perdió el control de actitud al comienzo de la maniobra de alabeo. La empresa calificó el vuelo de éxito por los datos obtenidos y por probar el sistema de terminación de vuelo; el vehículo no se acercó a la órbita. Los primeros informes situaban la pérdida de control a unos 18 segundos; el informe de Isar no da la hora de ninguno de los dos hechos.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DESPEGUE",
+      "note": "El Spectrum despega del Andøya Spaceport, 30 de marzo de 2025, hacia las 10:30 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.000347,
+      "label": "VUELO TERMINADO",
+      "note": "Unos 30 s después del despegue, tras perder el control de actitud, se da por terminado el vuelo; el cohete cae al mar cerca de la plataforma.",
+      "type": "warning"
+    }
+  ]
+}

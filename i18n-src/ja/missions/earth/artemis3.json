@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "ランディ・ブレスニック", "surname": "ブレスニック" },
+    { "name": "ルカ・パルミターノ", "surname": "パルミターノ" },
+    { "name": "フランク・ルビオ", "surname": "ルビオ" },
+    { "name": "アンドレ・ダグラス", "surname": "ダグラス" }
+  ],
   "name": "Artemis III",
   "vehicle": "SLS Block 1（上段の代わりに推進機能のないスペーサーを搭載）",
-  "payload": "Orion＋乗員4名；低地球軌道でパスファインダー用のStarshipおよびBlue Moonランダーとランデブー・ドッキング",
+  "payload": "Orion；低地球軌道でパスファインダー用のStarshipおよびBlue Moonランダーとランデブー・ドッキング",
   "delta_v": "~9.4 km/s（低軌道まで）",
   "type": "有人試験飛行 · 計画中",
   "first": "民間月着陸機の初の有人試験 — Orionは地球周回軌道上でそのいずれか、または両方とのドッキングを計画している",

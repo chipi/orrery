@@ -1,0 +1,42 @@
+{
+  "name": "XMM-Newton",
+  "vehicle": "Ariane 5G (V504)",
+  "payload": "XMM-Newton, 3,8 t: tres telescopios de rayos X, cada uno con 58 capas de espejos anidadas, con un monitor óptico al lado",
+  "delta_v": "~12 km/s (hasta su elipse alta; estimación)",
+  "type": "OBSERVATORIO DE RAYOS X",
+  "first": "En palabras de la ESA, el mayor satélite científico jamás construido en Europa",
+  "description": "XMM, el observatorio de rayos X de la ESA, partió de Kourou en el vuelo 504 del Ariane 5 el 10 de diciembre de 1999 a las 14:32 UTC. Veintinueve minutos después el cohete lo liberó a 826 km de altura, en una elipse que llegaba a casi 114 000 km. Sus propios propulsores elevaron entonces el punto bajo de la órbita, y el 16 de diciembre ya estaba en su órbita de trabajo: 7000 por 114 000 km, inclinada 40 grados, una vuelta cada 48 horas. Sus instrumentos se encendieron uno tras otro desde el 4 de enero de 2000, y del 19 al 24 de enero sus tres cámaras EPIC tomaron sus primeras vistas del cielo. En febrero la ESA mostró las primeras imágenes y lo rebautizó XMM-Newton, por Isaac Newton, quien, en palabras de la ESA, inventó la espectroscopia. Sus operaciones están aprobadas hasta finales de 2026, con una ampliación indicativa hasta 2029.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DESPEGUE",
+      "note": "Ariane 5, vuelo 504, desde Kourou, 10 de diciembre de 1999, 14:32 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0201,
+      "label": "XMM SE SEPARA",
+      "note": "Veintinueve minutos después del despegue, a 826 km de altura.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.9,
+      "label": "ELEVACIÓN DEL PERIGEO",
+      "note": "Encendidos en la primera órbita de 53 y 98 min elevan el perigeo a 4900 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 6,
+      "label": "ÓRBITA DE TRABAJO",
+      "note": "16 de diciembre: 7000 por 114 000 km, 48 h.",
+      "type": "nominal"
+    },
+    {
+      "met": 40,
+      "label": "PRIMERAS VISTAS DE EPIC",
+      "note": "19 de enero de 2000: las cámaras EPIC inician sus primeras vistas.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "etapa superior del Ariane 5 (EPS)"
+}

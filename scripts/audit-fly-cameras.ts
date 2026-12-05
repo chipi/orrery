@@ -47,6 +47,9 @@ import {
   missionDestToDataFolder,
   missionDestToHeliocentricDestinationId,
 } from '../src/lib/mission-dest';
+import { loadHorizonsOrbitsFromDisk } from '../src/lib/physics/ephemeris/horizons-orbits-disk';
+
+loadHorizonsOrbitsFromDisk();
 
 const SCALE_3D = 80;
 const SHIP_VISIBLE_RADIUS = 0.4;

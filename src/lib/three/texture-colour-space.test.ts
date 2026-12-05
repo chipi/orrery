@@ -4,8 +4,8 @@
 // the tag off every texture by the slot it is plugged into.
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { buildIssProxyStation } from '$lib/iss-proxy-model';
-import { buildTiangongProxyStation } from '$lib/tiangong-proxy-model';
+import { buildIssPage } from '$lib/three/iss-station';
+import { buildTiangongPage } from '$lib/three/tiangong-station';
 import { buildHullDecal } from '$lib/station-decals';
 import { buildSkydome } from './skydome';
 import { buildSunLensFlare } from './sun-lens-flare';
@@ -43,12 +43,12 @@ function expectSlots(root: THREE.Object3D, minColour: number) {
 }
 
 describe('texture colour spaces', () => {
-  it('ISS proxy: solar-array maps are sRGB', () => {
-    expectSlots(buildIssProxyStation(), 1);
+  it('ISS: solar-array maps are sRGB', () => {
+    expectSlots(buildIssPage(), 1);
   });
 
   it('Tiangong proxy: solar-array maps are sRGB', () => {
-    expectSlots(buildTiangongProxyStation(), 1);
+    expectSlots(buildTiangongPage(), 1);
   });
 
   it('hull decal banner is sRGB', () => {

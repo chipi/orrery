@@ -92,7 +92,9 @@
     }
   ],
   "link_labels": {
+    "/salyut-7": "Salyut 7 — станица у 3D",
     "/earth": "Земља — орбите, сусрети и места лансирања",
-    "/fleet?id=salyut-6": "Флота — станице Salyut"
+    "/fleet?id=salyut-6": "Флота — станице Salyut",
+    "/fleet?id=salyut-7": "Флота — свемирска станица Salyut 7"
   }
 }

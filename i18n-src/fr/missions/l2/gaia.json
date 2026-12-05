@@ -1,0 +1,54 @@
+{
+  "name": "Gaia",
+  "vehicle": "Soyuz-STB/Fregat-MT",
+  "payload": "Gaia, 2 034 kg au décollage : deux télescopes partageant un plan focal de 106 CCD, derrière un bouclier solaire de 10,5 m",
+  "delta_v": "~12,5 km/s (vers un transfert vers le point L2 Soleil-Terre ; estimation)",
+  "type": "CARTE STELLAIRE DE LA VOIE LACTÉE · RÉALISÉE",
+  "first": "A construit ce que l'ESA appelle la plus grande et la plus précise carte en 3D de la Voie lactée",
+  "description": "Gaia, l'observatoire cartographe des étoiles de l'ESA, a quitté Kourou, en Guyane française, sur une Soyuz avec un étage supérieur Fregat le 19 décembre 2013 à 09:12 UTC. L'étage Fregat s'est allumé deux fois, avec une phase d'inertie d'environ neuf minutes entre les deux, et a libéré Gaia 42 minutes après le décollage en route vers le point L2 Soleil-Terre, à environ 1,5 million de km au-delà de la Terre, du côté opposé au Soleil. Environ une heure et demie après le lancement, Gaia s'était tourné vers le Soleil et avait déployé son bouclier solaire de 10,5 m en une séquence automatique de dix minutes, et le 20 décembre une manœuvre de 23,5 m/s a affiné le lancement. Contrairement à Webb et à Euclid, Gaia avait un grand allumage à effectuer à la fin : un allumage de près de deux heures dans la nuit du 7 janvier 2014 et un petit le 14 janvier, 166,3 m/s en tout, l'ont placé sur une orbite de Lissajous autour de L2. De là, il a cartographié près de deux milliards d'objets, pour la plupart des étoiles de notre Galaxie, et mesuré les distances et les mouvements de la plupart d'entre eux, jusqu'à ce que l'ESA l'éteigne en mars 2025.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DÉCOLLAGE",
+      "note": "Soyuz-STB/Fregat-MT (VS06) depuis le pas de tir ELS, Kourou, 19 décembre 2013, 09:12 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.001366,
+      "label": "SÉPARATION DES PROPULSEURS D'APPOINT",
+      "note": "Les quatre propulseurs d'appoint latéraux se sont détachés 1 min 58 s après le décollage.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.029155,
+      "label": "GAIA SE SÉPARE",
+      "note": "41 min 59 s après le décollage, après deux allumages de l'étage Fregat.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0611,
+      "label": "BOUCLIER SOLAIRE DÉPLOYÉ",
+      "note": "Déployé en 10 min, terminé environ 88 min après le lancement.",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "CORRECTION DE TRAJECTOIRE",
+      "note": "20 décembre : 23,5 m/s pour affiner le lancement.",
+      "type": "nominal"
+    },
+    {
+      "met": 19.5,
+      "label": "ALLUMAGE D'INSERTION EN L2",
+      "note": "Nuit du 7 janvier 2014 : un allumage de près de deux heures.",
+      "type": "nominal"
+    },
+    {
+      "met": 26.26,
+      "label": "INSERTION TERMINÉE",
+      "note": "14 janvier, vers 15 h 30 UTC : 166,3 m/s au total.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "étage supérieur Fregat"
+}

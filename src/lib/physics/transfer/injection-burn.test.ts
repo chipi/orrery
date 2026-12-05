@@ -66,6 +66,12 @@ describe('resolveInjectionBurn', () => {
     ).toBeNull();
   });
 
+  it('returns null on a direct ascent: no parking orbit, the stage burns on in real time (Webb, VA256)', () => {
+    expect(
+      resolveInjectionBurn('ariane-5', 'Ariane 5 upper stage', undefined, 'L2', 'direct'),
+    ).toBeNull();
+  });
+
   it('flags a kick stage that fires after deployment (Shuttle + IUS · Galileo)', () => {
     const b = resolveInjectionBurn(
       'space-shuttle-stack',

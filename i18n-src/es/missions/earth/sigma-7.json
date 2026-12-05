@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Wally Schirra", "surname": "Schirra" }
+  ],
   "name": "Sigma 7 / MA-8",
   "vehicle": "Atlas LV-3B (MA-8)",
-  "payload": "Cápsula Mercury n.º 16 (1962 kg); Wally Schirra",
+  "payload": "Cápsula Mercury n.º 16 (1962 kg)",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "VUELO TRIPULADO EN ÓRBITA TERRESTRE · REALIZADA",
   "first": "Primer vuelo Mercury de manual — 6 órbitas; el doble de la duración de Glenn / Carpenter",

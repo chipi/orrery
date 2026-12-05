@@ -91,6 +91,7 @@
     }
   ],
   "link_labels": {
+    "/iss": "ISS — die Station in 3D",
     "/earth": "Erde — Umlaufbahnen, Rendezvous & Startplätze",
     "/fleet?id=iss": "Flotte — die Internationale Raumstation",
     "/programs/mir": "Mir — die Station, deren Erbe die ISS antrat",

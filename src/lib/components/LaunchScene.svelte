@@ -29,20 +29,26 @@
   } from '$lib/three/landing-inset';
   import type { BoosterReturn } from '$lib/three/booster-return-scene';
   import {
+    catchWindow,
     returnLauncherFor,
     returnWindow,
     type BoosterReturnLanding,
+    type TowerCatchLanding,
   } from '$lib/three/booster-return-timing';
+  import { page } from '$app/state';
   import { resolveQualitySync } from '$lib/quality/quality-tier';
   import { resolveLaunchGround } from '$lib/three/launch-ground';
   import LaunchTelemetry from '$lib/components/LaunchTelemetry.svelte';
   import FlightPlan from '$lib/components/FlightPlan.svelte';
+  import ShotCaption from '$lib/components/ShotCaption.svelte';
+  import { BOOSTER_LONG_LENS_CAPTION, launchCaption } from '$lib/fly/shot-captions';
   import AscentLosses from '$lib/components/AscentLosses.svelte';
   import {
     integrateAscent,
     landingsEndS,
     landingsFor,
     payloadSeparationDelayFor,
+    upperStageBurnEndFor,
     recoveryFor,
     sampleAscentAt,
     type AscentSummary,
@@ -74,12 +80,12 @@
   } from '$lib/physics/transfer/injection-burn';
   import { formatAscentClock } from '$lib/orbital/ascent-clock';
   import { buildPlanBeats } from '$lib/orbital/flight-plan-beats';
+  import { SHED_EVENTS } from '$lib/orbital/launch-shed-events';
   import { advanceMissionT, launchCoastWarp, toSceneT } from '$lib/orbital/launch-coast-warp';
   import * as m from '$lib/paraglide/messages';
   import Chip from '$lib/components/Chip.svelte';
   import { hudLabel } from '$lib/orbital/hud-labels';
-  import { buildShotSchedule, defaultTuning } from '$lib/orbital/ascent-cameras';
-  import AscentCameraDebug from '$lib/components/AscentCameraDebug.svelte';
+  import { buildShotSchedule } from '$lib/orbital/ascent-cameras';
   import { createAnimateLoop, type AnimateLoop } from '$lib/three/animate-loop';
   import { createLaunchDirector, type LaunchDirector } from '$lib/three/launch-director-rig';
   import type { LaunchInstant } from '$lib/orbital/launch-sun';
@@ -95,6 +101,7 @@
     type Pt,
   } from '$lib/orbital/launch-director-debug-plot';
   import { onLayerChange } from '$lib/science-layers';
+  import type { LauncherLook } from '$lib/three/launcher-models';
   import { LAUNCH_FORCE_LAYER_ENTRIES } from '$lib/orbital/launch-force-layers';
 
   interface MissionDossier {
@@ -107,6 +114,10 @@
     /** The mission's id, for the profile's per-flight values (separation delay, recovery). */
     missionId?: string;
     launcherHeightM?: number;
+    /** The flight the launcher is drawn for (the Shuttle's orbiter and launch date). */
+    flight?: LauncherLook;
+    /** The flight's launch azimuth (deg from north) when it did not head east. */
+    launchAzimuthDeg?: number;
     /** The post-SECO injection burn (RFC-034 §3.1); null when the mission has no
      *  kick/upper injection stage — the beat is then absent. */
     injectionBurn?: InjectionBurnParams | null;
@@ -135,10 +146,18 @@
     /** The mission's real launch instant and pad (null for a Plan flight or a date-only mission):
      *  the launch's light comes from the Sun there; else it is seeded. */
     launchInstant?: LaunchInstant | null;
-    /** The launch site's pad model at the launch year (G4); null keeps the generic lattice tower. */
+    /** The launch site's pad model at the launch year (G4); null stands it on the generic pad. */
     launchPadSpec?: PadSpec | null;
     /** ?debug=1: what the camera-debug view draws (the /fly DebugPanel Page tab). */
     onDirectorDebug?: (d: DirectorDebugData) => void;
+    /** A cut inside the launch (into and out of the full-frame booster return): /fly covers it
+     *  with its act seam fade, so it reads like every other act change. */
+    onCut?: () => void;
+    /** The launch's beat (flight-beats.ts): told over the first `spanS` seconds off the pad. */
+    liftoffCaption?: { label?: string; note?: string; spanS: number } | null;
+    /** A separation beat (flight-beats.ts): the launch holds `spanS` seconds past the separation
+     *  at `atS`, a clean frame from the upper stage's own camera, and the caption tells it. */
+    separationCaption?: { label?: string; note?: string; atS: number; spanS: number } | null;
   }
   let {
     profile,
@@ -153,18 +172,16 @@
     launchInstant = null,
     launchPadSpec = null,
     onDirectorDebug,
+    onCut,
+    liftoffCaption = null,
+    separationCaption = null,
   }: Props = $props();
 
-  // ?cam=classic keeps today's camera and scene for one release (A/B); the default is the director.
-  const classicCam =
-    typeof window !== 'undefined' &&
-    new URLSearchParams(window.location.search).get('cam') === 'classic';
-  /** The active director shot (data-director-shot), '' under the classic camera. */
+  /** The active director shot (data-director-shot). */
   let directorShot = $state('');
   let debugTrail: Pt[] = [];
   let debugFrame = 0;
 
-  const tuning = $state(defaultTuning()); // live per-shot camera tuning (debug sliders → scene)
   const debugMode =
     typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('debug') === '1';
@@ -185,12 +202,25 @@
   /** The flight's published SECO → separation delay (backlog F1, L63 per mission); used without
    *  an injection beat. The same value /fly's play-bar markers use. */
   const separationDelayS = $derived(payloadSeparationDelayFor(profile, mission.missionId) ?? 0);
+  /** A direct ascent's upper-stage cutoff: the stage fires on from SECO to here (Webb, VA256). */
+  const directBurnEndT = $derived(
+    injection ? undefined : upperStageBurnEndFor(profile, mission.missionId),
+  );
   /** This flight's booster landings (0.9.11 F2): a beat each, and the landing inset. */
   const landings = $derived(landingsFor(profile, mission.missionId));
   /** End of the launch phase — SECO, or the end of the injection beat when present, held
    *  until the last landing inset closes. */
   const ascentEnd = $derived(
-    launchActEndS(duration, injection, separationDelayS, landingsEndS(landings), secoT),
+    launchActEndS(
+      duration,
+      injection,
+      separationDelayS,
+      Math.max(
+        landingsEndS(landings),
+        separationCaption ? separationCaption.atS + separationCaption.spanS : 0,
+      ),
+      secoT,
+    ),
   );
   /** When the spacecraft separates, if not at SECO. */
   const payloadSepT = $derived(payloadSepTFor(duration, injection, separationDelayS, secoT));
@@ -204,7 +234,11 @@
     }),
   );
   /** Kick stage actually firing (drives the plume). */
-  const injectionFiring = $derived(!!injection && t >= injectionBurnStart && t < injectionBurnEnd);
+  const injectionFiring = $derived(
+    directBurnEndT !== undefined
+      ? t >= secoT && t < directBurnEndT
+      : !!injection && t >= injectionBurnStart && t < injectionBurnEnd,
+  );
   /** The whole post-SECO injection window (coast, burn, separation) — the HUD stage line. */
   const injectionBeatActive = $derived(!!injection && t >= duration && t < injectionEnd);
   /** The injection callout: parking coast and burn. Once the burn ends the status line
@@ -240,7 +274,14 @@
       }),
     ],
     [m.hud_ideal_dv(), m.mp_flight_unit_kms({ value: summary.idealDvKms.toFixed(2) })],
-    [m.hud_payload(), m.mp_flight_unit_kg({ value: profile.payloadKg.toLocaleString() })],
+    // Energia's payload is the orbiter itself (its last stage); what rode in Buran's bay has no
+    // published mass, so no figure rather than 0.
+    [
+      m.hud_payload(),
+      profile.payloadKg > 0
+        ? m.mp_flight_unit_kg({ value: profile.payloadKg.toLocaleString() })
+        : '—',
+    ],
   ]);
 
   const beats = $derived(buildAscentBeats(summary));
@@ -251,7 +292,16 @@
   // The flight plan: liftoff, the ascent beats, then the parking orbit, injection burn and
   // spacecraft separation when the mission leaves orbit.
   // (One source with the markers on /fly's play bar: $lib/orbital/flight-plan-beats.)
-  const planBeats = $derived(buildPlanBeats(summary, injection, separationDelayS, landings));
+  const planBeats = $derived(
+    buildPlanBeats(
+      summary,
+      injection,
+      separationDelayS,
+      landings,
+      SHED_EVENTS[profile.id],
+      directBurnEndT,
+    ),
+  );
   /** The inset shows the first landing (Falcon Heavy's two side boosters are one entry). */
   const insetLanding = $derived(landings[0]);
   const insetCaption = $derived(
@@ -262,23 +312,59 @@
         ].join(' · ')
       : '',
   );
-  /** A drone-ship landing with a sourced or approximate ("about N minutes") entry burn plays full
+  /** A drone-ship landing (Falcon 9, New Glenn) or a landing-zone one (Falcon 9; Falcon Heavy's two
+   *  side boosters together) with a sourced or approximate ("about N minutes") entry burn plays full
    *  frame (the booster return scene) instead of the inset; a 'typical' time stays an inset. */
   const returnLauncher = $derived(returnLauncherFor(profile.id));
   const returnLanding = $derived<BoosterReturnLanding | null>(
     returnLauncher &&
-      (insetLanding?.site === 'droneship' ||
-        (insetLanding?.site === 'landing-zone' && returnLauncher === 'falcon-9')) &&
+      ((insetLanding?.site === 'droneship' && returnLauncher !== 'falcon-heavy') ||
+        (insetLanding?.site === 'landing-zone' && returnLauncher !== 'new-glenn')) &&
       (insetLanding.timeClass === 'sourced' || insetLanding.timeClass === 'approx') &&
       insetLanding.entryBurnS != null
       ? { ...insetLanding, entryBurnS: insetLanding.entryBurnS }
       : null,
   );
-  let returnScene: BoosterReturn | undefined;
+  /** A tower catch whose return is sourced (Super Heavy has no entry burn: its boostback dates
+   *  it) plays full frame too (W8 shot 1, UXD-052 amendment). */
+  const catchLanding = $derived<TowerCatchLanding | null>(
+    insetLanding?.site === 'tower' &&
+      insetLanding.outcome === 'caught' &&
+      insetLanding.timeClass === 'sourced' &&
+      insetLanding.boostbackEndS != null
+      ? { ...insetLanding, boostbackEndS: insetLanding.boostbackEndS }
+      : null,
+  );
+  // Fetch the return scene's module as the launch opens, so a seek straight into the return does
+  // not wait on the network for its first frames (the scene itself is still built near its time).
+  $effect(() => {
+    if (catchLanding) void import('$lib/three/tower-catch-scene');
+    else if (returnLanding) void import('$lib/three/booster-return-scene');
+  });
+  /** Falcon Heavy's first centre core, which missed its drone ship: played after the pair. */
+  const returnLost = $derived.by<BoosterReturnLanding | undefined>(() => {
+    const l = landings.find((x) => x.outcome === 'lost' && x.site === 'droneship');
+    return returnLanding && returnLauncher === 'falcon-heavy' && l?.entryBurnS != null
+      ? { ...l, entryBurnS: l.entryBurnS }
+      : undefined;
+  });
+  /** Which part of the return scene is on: the caption names the lost core while it plays. */
+  let returnPhase = $state<'return' | 'lost' | null>(null);
+  const returnCaption = $derived(
+    returnPhase === 'lost' && returnLost
+      ? [hudLabel('CENTRE CORE LOST'), ...(returnLost.siteNames ?? [])].join(' · ')
+      : insetCaption,
+  );
+  /** The tower catch plays in the same slot; only the Falcon return has a long lens. */
+  type ReturnPlayer = Omit<BoosterReturn, 'landing' | 'onLongLens'> & {
+    readonly onLongLens?: boolean;
+  };
+  let returnScene: ReturnPlayer | undefined;
   /** The scene module is imported on demand (route budget); set once the import is under way. */
   let returnLoading = false;
   let returnDisposed = false;
   let returnOn = $state(false);
+  let returnLong = $state(false);
   let insetEl: HTMLDivElement | undefined = $state();
   let insetOn = $state(false);
   let inset: LandingInset | undefined;
@@ -308,23 +394,53 @@
     const floor = Math.min(host.height - PLAY_BAR_PX, ro ? ro.top - host.top - 8 : Infinity);
     return insetPlacement(ceiling, floor, maxW);
   }
-  /** The inset for this frame: posed at mission time, drawn into its frame's box. Built ~20 s
-   *  before it opens (a flight that never gets there never pays for it), in the launch's light. */
+  /** Build the full-frame return and ready it on the renderer (its environment and shaders),
+   *  posed inside its window so the flames and the smoke compile too: a seek straight into the
+   *  return then cuts to a finished frame. */
+  function readyReturn(scene: ReturnPlayer, window: [number, number]): void {
+    returnScene = scene;
+    if (!ar) return;
+    scene.update(window[0] + (window[1] - window[0]) * 0.8, 16 / 10);
+    ar.prepare(scene.scene, scene.camera);
+  }
+  /** The inset for this frame: posed at mission time, drawn into its frame's box. A full-frame
+   *  return is built as the launch opens, in its light, and readied before it plays. */
   function insetView(): InsetView | null {
-    if (returnLanding) {
-      if (!returnLoading && t >= returnWindow(returnLanding)[0] - 20) {
+    if (returnLanding || catchLanding) {
+      if (!returnLoading && director) {
         returnLoading = true;
-        const landing = returnLanding;
-        const light = director?.plan.conditions.light;
-        const launcher = returnLauncher ?? 'falcon-9';
-        void import('$lib/three/booster-return-scene').then(({ createBoosterReturn }) => {
-          if (!returnDisposed) returnScene = createBoosterReturn(landing, light, launcher);
-        });
+        if (returnLanding) {
+          const landing = returnLanding;
+          const light = director.plan.conditions.light;
+          const launcher = returnLauncher ?? 'falcon-9';
+          const lost = returnLost;
+          void import('$lib/three/booster-return-scene').then(({ createBoosterReturn }) => {
+            if (!returnDisposed)
+              readyReturn(
+                createBoosterReturn(landing, light, launcher, lost),
+                returnWindow(landing),
+              );
+          });
+        } else {
+          const landing = catchLanding!;
+          const launcherId = insetLauncherId || profile.id;
+          const at = launchInstant;
+          void import('$lib/three/tower-catch-scene').then(({ createTowerCatch }) => {
+            if (!returnDisposed)
+              readyReturn(createTowerCatch(landing, launcherId, at), catchWindow(landing));
+          });
+        }
       }
       const w = container.clientWidth;
       const h = container.clientHeight;
       const on = !!returnScene && returnScene.update(t, w / h);
-      if (on !== returnOn) returnOn = on;
+      const phase = on ? returnScene!.phaseAt(t) : null;
+      returnLong = on && phase === 'return' && !!returnScene!.onLongLens;
+      if (on !== returnOn || phase !== returnPhase) {
+        returnOn = on;
+        returnPhase = phase;
+        onCut?.();
+      }
       if (!on) return null;
       return {
         scene: returnScene!.scene,
@@ -411,6 +527,16 @@
   const countdown = $derived(countdownSeconds(t));
   const speedKmh = $derived(Math.round(hud.velKms * 3600));
   const dossierOpen = $derived(!warping); // keep the mission panel up through the whole launch
+  /** On desktop the telemetry and the dossier recede once the vehicle is clear of the pad, so it
+   *  has the frame (operator, W6 2026-11-25); hovering a panel brings it back. */
+  const HUD_RECEDE_AFTER_S = 20;
+  const hudRecede = $derived(t > HUD_RECEDE_AFTER_S);
+  /** The separation beat playing: a clean frame (flight-beats.ts). */
+  const sepBeatLive = $derived(
+    !!separationCaption &&
+      t >= separationCaption.atS &&
+      t <= separationCaption.atS + separationCaption.spanS,
+  );
   const progressPct = $derived(
     Math.max(0, Math.min(1, toSceneT(coastWarp, t) / sceneDuration)) * 100,
   );
@@ -419,7 +545,7 @@
       ? (injectionPhaseStatus(t, duration, injectionBurnLabel(injection.burnType)) ??
           ascentStatus(t, beats))
       : (directInsertionCoastStatus(t, summary.events) ??
-          separationCoastStatus(t, secoT, payloadSepT) ??
+          separationCoastStatus(t, secoT, payloadSepT, directBurnEndT) ??
           ascentStatus(t, beats)),
   );
 
@@ -455,19 +581,22 @@
       launchSite,
       lonTextureOffsetDeg: dbgNum('off'),
       siteYawDeg: dbgNum('yaw'),
+      launchAzimuthDeg: dbgNum('az') ?? mission.launchAzimuthDeg,
       vehicleLengthKm: VEHICLE_LENGTH_KM,
       schedule,
-      tuning,
       events: summary.events,
       spacecraftId: mission.spacecraftId,
       launcherHeightM: mission.launcherHeightM,
       launcherId: dbg?.get('launcher') || profile.id,
+      flight: mission.flight,
       recovery: recoveryFor(profile, mission.missionId),
       boosterCount: profile.boosters?.count ?? 0,
       boosterAirLitCount: profile.boosters?.airLitCount ?? 0,
       payloadSepT,
+      onboardSepS: separationCaption?.spanS,
       sceneTime: (x: number) => toSceneT(coastWarp, x),
       payloadInBay: profile.payloadInBay === true,
+      fairingJettisonS: profile.fairingJettisonS,
       kickStage: injection?.kickStage === true,
       injectionBurnEndT: injection ? injectionBurnEnd : undefined,
       groundSite: (() => {
@@ -478,91 +607,93 @@
 
     // Hero IBL only on capable GPUs (high+); software-GL / weak renderers skip
     // the per-frame reflection cost. quality-tier.ts iblEnabled.
-    const quality = resolveQualitySync();
+    const quality = resolveQualitySync(page.url);
     ar = createAscentRenderer(container, sceneObj, {
       iblEnabled: quality.iblEnabled,
+      bloom: quality.bloomEnabled
+        ? {
+            strength: quality.bloomStrength,
+            radius: quality.bloomRadius,
+            threshold: quality.bloomThreshold,
+          }
+        : null,
     });
     insetLauncherId = dbg?.get('launcher') || profile.id;
 
     // The launch camera director (G3): shot plan, conditions, ground-relative path. One
-    // implementation shared with /dev/launch-director. Skipped under ?cam=classic.
-    if (!classicCam) {
-      // Frame the vehicle in the part of the screen the HUD leaves free, measured from the HUD as
-      // laid out on this device (operator 2026-11-23): the title and clock at the top, the
-      // readouts and /fly's play bar at the bottom, the telemetry and dossier columns at the
-      // sides where they show. Re-measured as panels open and close.
-      const safeNow = (): SafeArea | null => {
-        const host = container?.getBoundingClientRect();
-        if (!host || host.width < 1 || host.height < 1) return null;
-        const seen = (el: Element | null | undefined) => {
-          if (!el) return null;
-          const r = el.getBoundingClientRect();
-          const cs = getComputedStyle(el);
-          const on = r.width > 0 && cs.display !== 'none' && Number(cs.opacity) > 0.05;
-          return on ? r : null;
-        };
-        let top = 0;
-        for (const q of ['.header', '.clock']) {
-          const r = seen((container.parentElement ?? container).querySelector(q));
-          if (r) top = Math.max(top, r.bottom - host.top);
-        }
-        let bottom = 0;
-        for (const r of [seen(readoutsEl), seen(document.querySelector('.scrubber'))]) {
-          if (r && r.top > host.top + host.height / 2)
-            bottom = Math.max(bottom, host.bottom - r.top);
-        }
-        // A side column counts only beside the frame, not as a sheet across it.
-        const side = (el: Element | null | undefined, edge: 'left' | 'right') => {
-          const r = seen(el);
-          if (!r || r.width > host.width * 0.4 || r.height < host.height * 0.3) return 0;
-          return edge === 'left' ? r.right - host.left : host.right - r.left;
-        };
-        return {
-          top: Math.min(0.35, top / host.height),
-          bottom: Math.min(0.4, bottom / host.height),
-          left: Math.min(0.3, side(telBox, 'left') / host.width),
-          right: Math.min(0.3, side(dossierEl, 'right') / host.width),
-          aspect: host.width / host.height,
-        };
+    // implementation shared with /dev/launch-director.
+    // Frame the vehicle in the part of the screen the HUD leaves free, measured from the HUD as
+    // laid out on this device (operator 2026-11-23): the title and clock at the top, the
+    // readouts and /fly's play bar at the bottom, the telemetry and dossier columns at the
+    // sides where they show. Re-measured as panels open and close.
+    const safeNow = (): SafeArea | null => {
+      const host = container?.getBoundingClientRect();
+      if (!host || host.width < 1 || host.height < 1) return null;
+      const seen = (el: Element | null | undefined) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        const on = r.width > 0 && cs.display !== 'none' && Number(cs.opacity) > 0.05;
+        return on ? r : null;
       };
-      onSafeResize = () => director?.setSafeArea(safeNow());
-      if (import.meta.env.DEV && debugMode)
-        (window as unknown as Record<string, unknown>).__ascentSafe = safeNow;
-      window.addEventListener('resize', onSafeResize);
-      safeTimer = setInterval(() => onSafeResize?.(), 500);
-      director = createLaunchDirector({
-        safe: safeNow(),
-        asc: sceneObj,
-        summary,
-        profile,
-        vehLen: VEHICLE_LENGTH_KM,
-        missionId: mission.spacecraftId,
-        launch: launchInstant,
-        // ?pad=generic keeps the one lattice tower (A/B, frame-time comparison)
-        pad:
-          new URLSearchParams(window.location.search).get('pad') === 'generic'
-            ? null
-            : launchPadSpec,
-        launcherHeightM: mission.launcherHeightM,
-        payloadSepT,
-        endT: ascentEnd,
-        coastWarp,
-        reducedMotion: prefersReducedMotion(),
-        nightUrl: `${base}/textures/2k_earth_nightmap.jpg`,
-        // weak GPUs and touch devices get the lighter conditions rig
-        lite:
-          quality.tier === 'minimal' ||
-          quality.tier === 'low' ||
-          window.matchMedia('(pointer: coarse)').matches,
-      });
-      if (debugMode) {
-        directorDebugModel = buildPlotModel({
-          plan: director.plan,
-          stateAt: (tt) => sampleAscentAt(summary.states, tt),
-          latDeg: profile.launchSite?.lat ?? 28.5,
-          vehLen: VEHICLE_LENGTH_KM,
-        });
+      let top = 0;
+      for (const q of ['.header', '.clock']) {
+        const r = seen((container.parentElement ?? container).querySelector(q));
+        if (r) top = Math.max(top, r.bottom - host.top);
       }
+      let bottom = 0;
+      for (const r of [seen(readoutsEl), seen(document.querySelector('.scrubber'))]) {
+        if (r && r.top > host.top + host.height / 2) bottom = Math.max(bottom, host.bottom - r.top);
+      }
+      // A side column counts only beside the frame, not as a sheet across it.
+      const side = (el: Element | null | undefined, edge: 'left' | 'right') => {
+        const r = seen(el);
+        if (!r || r.width > host.width * 0.4 || r.height < host.height * 0.3) return 0;
+        return edge === 'left' ? r.right - host.left : host.right - r.left;
+      };
+      return {
+        top: Math.min(0.35, top / host.height),
+        bottom: Math.min(0.4, bottom / host.height),
+        left: Math.min(0.3, side(telBox, 'left') / host.width),
+        right: Math.min(0.3, side(dossierEl, 'right') / host.width),
+        aspect: host.width / host.height,
+      };
+    };
+    onSafeResize = () => director?.setSafeArea(safeNow());
+    if (import.meta.env.DEV && debugMode)
+      (window as unknown as Record<string, unknown>).__ascentSafe = safeNow;
+    window.addEventListener('resize', onSafeResize);
+    safeTimer = setInterval(() => onSafeResize?.(), 500);
+    director = createLaunchDirector({
+      safe: safeNow(),
+      asc: sceneObj,
+      summary,
+      profile,
+      vehLen: VEHICLE_LENGTH_KM,
+      missionId: mission.spacecraftId,
+      launch: launchInstant,
+      // ?pad=generic keeps the one lattice tower (A/B, frame-time comparison)
+      pad:
+        new URLSearchParams(window.location.search).get('pad') === 'generic' ? null : launchPadSpec,
+      launcherHeightM: mission.launcherHeightM,
+      payloadSepT,
+      endT: ascentEnd,
+      coastWarp,
+      reducedMotion: prefersReducedMotion(),
+      nightUrl: `${base}/textures/2k_earth_nightmap.jpg`,
+      // weak GPUs and touch devices get the lighter conditions rig
+      lite:
+        quality.tier === 'minimal' ||
+        quality.tier === 'low' ||
+        window.matchMedia('(pointer: coarse)').matches,
+    });
+    if (debugMode) {
+      directorDebugModel = buildPlotModel({
+        plan: director.plan,
+        stateAt: (tt) => sampleAscentAt(summary.states, tt),
+        latDeg: profile.launchSite?.lat ?? 28.5,
+        vehLen: VEHICLE_LENGTH_KM,
+      });
     }
 
     // Science-Lens force vectors — the lens panel's thrust / drag / gravity /
@@ -646,8 +777,6 @@
             seed: director.plan.seed,
           });
         }
-      } else {
-        sceneObj!.setState(s);
       }
       sceneObj!.setInjectionBurn(injectionFiring);
       if (import.meta.env.DEV && debugMode) applyDebugCamera();
@@ -714,11 +843,11 @@
 
 <div
   class="launch"
-  class:hud-hidden={hudHidden}
+  class:hud-hidden={hudHidden || sepBeatLive}
   class:external={externalClock}
   data-testid="launch-scene"
-  data-camera-mode={classicCam ? 'classic' : 'director'}
   data-director-shot={directorShot}
+  class:recede={hudRecede && !hudHidden && !sepBeatLive}
 >
   <div class="stage" bind:this={container}></div>
 
@@ -731,14 +860,14 @@
   <!-- Booster-landing inset (0.9.11 F2): the WebGL renderer draws the landing into this box at
        the flight's real landing time; the box is the frame and the caption. Scene content, so it
        stays when the HUD is hidden. -->
-  {#if returnLanding}
+  {#if returnLanding || catchLanding}
     <div
       class="return-cap"
       class:on={returnOn}
       data-testid="booster-return-cap"
       aria-hidden={!returnOn}
     >
-      {insetCaption}
+      {returnCaption}
     </div>
   {:else if insetLanding}
     <div
@@ -798,7 +927,25 @@
     <span class="plan-next"
       ><FlightPlan beats={planBeats} {t} clock={formatAscentClock} compact /></span
     >
+    <span class="caption"
+      ><ShotCaption
+        caption={returnLong ? BOOSTER_LONG_LENS_CAPTION : launchCaption(directorShot)}
+      /></span
+    >
   </div>
+
+  {#if separationCaption?.note && sepBeatLive}
+    <p class="beat-caption" data-testid="launch-beat-caption">
+      {#if separationCaption.label}<b>{separationCaption.label}</b>{/if}
+      {separationCaption.note}
+    </p>
+  {/if}
+  {#if liftoffCaption?.note && t >= 0 && t <= liftoffCaption.spanS}
+    <p class="beat-caption" data-testid="launch-beat-caption">
+      {#if liftoffCaption.label}<b>{liftoffCaption.label}</b>{/if}
+      {liftoffCaption.note}
+    </p>
+  {/if}
 
   <!-- Post-SECO injection-burn callout (RFC-034 §3.1): the kick/upper stage
        fires to leave parking orbit onto the transfer. -->
@@ -891,25 +1038,6 @@
   {#if !warping}
     <button class="continue" onclick={complete}>{m.fly_launch_skip_cta()}</button>
   {/if}
-
-  <!-- Launch camera-debug (?debug=1): shot timeline, live camera plot,
-       per-shot tuning sliders. -->
-  {#if debugMode && classicCam && !warping}
-    <div class="cam-debug">
-      <AscentCameraDebug
-        {summary}
-        {schedule}
-        vehLen={VEHICLE_LENGTH_KM}
-        {t}
-        {tuning}
-        onJump={(jt) => {
-          t = jt;
-          playing = false;
-          sceneObj?.snapCamera();
-        }}
-      />
-    </div>
-  {/if}
 </div>
 
 <style>
@@ -953,15 +1081,21 @@
     background:
       linear-gradient(
         90deg,
-        rgba(3, 6, 14, 0.72) 0px,
-        rgba(3, 6, 14, 0.5) 290px,
-        transparent 440px
+        rgba(3, 6, 14, 0.7) 0px,
+        rgba(3, 6, 14, 0.52) 200px,
+        rgba(3, 6, 14, 0.3) 330px,
+        rgba(3, 6, 14, 0.13) 450px,
+        rgba(3, 6, 14, 0.04) 560px,
+        transparent 640px
       ),
       linear-gradient(
         270deg,
-        rgba(3, 6, 14, 0.72) 0px,
-        rgba(3, 6, 14, 0.5) 290px,
-        transparent 440px
+        rgba(3, 6, 14, 0.7) 0px,
+        rgba(3, 6, 14, 0.52) 200px,
+        rgba(3, 6, 14, 0.3) 330px,
+        rgba(3, 6, 14, 0.13) 450px,
+        rgba(3, 6, 14, 0.04) 560px,
+        transparent 640px
       ),
       linear-gradient(180deg, rgba(3, 6, 14, 0.55) 0px, transparent 150px),
       radial-gradient(ellipse 130% 90% at 50% 42%, transparent 46%, rgba(3, 6, 14, 0.62) 100%);
@@ -991,6 +1125,20 @@
     opacity: 0;
     pointer-events: none;
   }
+  /* The director still frames around the receded panels (its safe area counts them), so the
+     camera does not move when they fade. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
+    .launch.recede .telemetry,
+    .launch.recede .dossier.open {
+      opacity: 0.32;
+      transition: opacity 1.2s ease;
+    }
+    .launch.recede .telemetry:hover,
+    .launch.recede .dossier.open:hover {
+      opacity: 1;
+      transition: opacity 0.2s ease;
+    }
+  }
   .losses {
     position: absolute;
     right: 22px;
@@ -1001,12 +1149,6 @@
   .launch.hud-hidden .losses {
     opacity: 0;
     pointer-events: none;
-  }
-  .cam-debug {
-    position: absolute;
-    right: 22px;
-    bottom: 108px;
-    z-index: 6;
   }
   /* HUD-hidden — the shared toggle collapses the launch HUD set (matches the
      sim HUD's hudHidden), leaving just the scene + the collapse + skip buttons. */
@@ -1053,6 +1195,16 @@
     .launch.hud-hidden .clock {
       max-width: 148px;
     }
+    /* The compact clock is a top-right corner chip: the caption spans the row under it. */
+    .launch.hud-hidden .caption {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: calc(100vw - 24px);
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+    }
     .launch.hud-hidden .mission {
       font-size: 20px;
       letter-spacing: 2px;
@@ -1084,8 +1236,14 @@
        on a phone they are the only speed + altitude on screen, so bring them back. */
     .launch.external.hud-hidden .readouts {
       display: flex;
-      /* 8 px above /fly's time bar (8 px from the bottom, 38 px tall; operator 2026-11-23). */
-      bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+      /* 8 px above /fly's time bar (operator 2026-11-23); /fly publishes the bar's real top,
+         which is taller with a mouse (all speed chips inline) than the 38 px touch bar. */
+      bottom: calc(8px + var(--fly-bar-clear, calc(46px + env(safe-area-inset-bottom, 0px))));
+    }
+    /* The booster-landing caption rides above those readouts (36 px tall), not at a fixed height:
+       the taller mouse bar lifted the readouts over it. */
+    .launch.external.hud-hidden .return-cap {
+      bottom: calc(50px + var(--fly-bar-clear, calc(46px + env(safe-area-inset-bottom, 0px))));
     }
     .launch.hud-hidden .rv {
       font-size: 26px;
@@ -1468,5 +1626,29 @@
   .continue:hover {
     background: color-mix(in srgb, var(--color-accent) 25%, transparent);
     color: #fff;
+  }
+  /* A film's subtitle: the lower third, as on the coast, kept when the HUD is hidden. */
+  .beat-caption {
+    position: absolute;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 32px));
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(3, 8, 18, 0.55);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+    color: rgba(234, 250, 255, 0.88);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .beat-caption b {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.12em;
   }
 </style>

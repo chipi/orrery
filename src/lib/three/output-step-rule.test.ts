@@ -28,9 +28,13 @@ describe('colour pipeline rule', () => {
   it('A: every EffectComposer chain has exactly one OutputPass, added last (6 sites)', () => {
     const sites: string[] = [];
     const bad: string[] = [];
-    for (const f of files) {
+    // createAaComposer (three/aa-composer.ts) builds the composer for its callers; each caller's
+    // chain is checked where it assigns the result.
+    for (const f of files.filter((x) => !x.path.endsWith('aa-composer.ts'))) {
       f.lines.forEach((l) => {
-        const name = code(l) ? /(\w+)\s*=\s*new EffectComposer\(/.exec(l)?.[1] : undefined;
+        const name = code(l)
+          ? /(\w+)\s*=\s*(?:new EffectComposer|createAaComposer)\(/.exec(l)?.[1]
+          : undefined;
         if (!name) return;
         sites.push(f.path);
         const passes = f.lines.filter(
@@ -63,6 +67,28 @@ describe('colour pipeline rule', () => {
     }
     expect(bad).toEqual([]);
     expect(users).toBe(2);
+  });
+
+  it('D: a composer scene carries its sky in scene.background, never a non-black clear colour', () => {
+    // The RenderPass clears its linear target with the clear value cached from the last canvas
+    // draw (sRGB numbers), so a near-black clear tone-maps to navy (README, colour pipeline).
+    const composer = /new EffectComposer\(|createAaComposer\(|createOutlinePassSetup\(/;
+    const bad: string[] = [];
+    for (const f of files) {
+      if (!f.lines.some((l) => code(l) && composer.test(l))) continue;
+      f.lines.forEach((l, i) => {
+        if (!code(l)) return;
+        const hex = /setClearColor\(\s*(0x[0-9a-fA-F]+|\d+)/.exec(l)?.[1];
+        if (hex && Number(hex) !== 0) bad.push(`${rel(f.path)}:${i + 1}`);
+        // createSceneRenderer's default clear is 0x04040c: a caller without its own clearColor
+        // must set the background.
+        if (/createSceneRenderer\([^)]*\)\s*;?\s*$/.test(l) && !/clearColor/.test(l)) {
+          if (!f.lines.some((b) => code(b) && /\.background\s*=/.test(b)))
+            bad.push(`${rel(f.path)}:${i + 1} (default clear, no background)`);
+        }
+      });
+    }
+    expect(bad).toEqual([]);
   });
 
   it('C: every texture creation tags the texture it creates, within 14 lines', () => {

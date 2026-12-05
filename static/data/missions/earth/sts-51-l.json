@@ -11,7 +11,16 @@
   "arrival_date": "1986-01-28",
   "transit_days": 0,
   "vehicle": "Space Shuttle Challenger (OV-099)",
-  "payload": "TDRS-B and Spartan-Halley; crew of seven",
+  "crew": [
+    { "name": "Francis Scobee", "surname": "Scobee", "role": "commander" },
+    { "name": "Michael J. Smith", "surname": "Smith", "role": "pilot" },
+    { "name": "Ellison Onizuka", "surname": "Onizuka", "role": "mission-specialist" },
+    { "name": "Judith Resnik", "surname": "Resnik", "role": "mission-specialist" },
+    { "name": "Ronald E. McNair", "surname": "McNair", "role": "mission-specialist" },
+    { "name": "Christa McAuliffe", "surname": "McAuliffe", "role": "payload-specialist" },
+    { "name": "Gregory Jarvis", "surname": "Jarvis", "role": "payload-specialist" }
+  ],
+  "payload": "TDRS-B and Spartan-Halley",
   "delta_v": "0 km/s (orbit not reached; vehicle lost 73 s after liftoff)",
   "data_quality": "good",
   "credit": "© NASA / Rogers Commission report. Public domain / archive.",

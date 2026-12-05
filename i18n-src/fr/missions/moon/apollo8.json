@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Frank Borman", "surname": "Borman" },
+    { "name": "Jim Lovell", "surname": "Lovell" },
+    { "name": "Bill Anders", "surname": "Anders" }
+  ],
   "name": "Apollo 8",
   "vehicle": "Saturn V (AS-503)",
   "payload": "28833 kg lancés (CSM d'Apollo 8 (CSM-103), sans LM)",

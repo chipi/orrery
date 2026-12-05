@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Пит Конрад", "surname": "Конрад" },
+    { "name": "Ричард Гордон", "surname": "Гордон" },
+    { "name": "Алан Бин", "surname": "Бин" }
+  ],
   "name": "Apollo 12",
   "vehicle": "Saturn V (AS-507)",
   "payload": "Лансирана маса 46782 kg (CSM Yankee Clipper (CSM-108) + LM Intrepid (LM-6))",

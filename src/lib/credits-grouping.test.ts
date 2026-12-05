@@ -140,6 +140,14 @@ describe('provenanceSourceId', () => {
       ),
     ).toBe('wikimedia-commons');
   });
+  it("credits Orrery's own renders to Orrery, not to the direct-other default", () => {
+    expect(provenanceSourceId(makePhoto({ source_type: 'direct-other', agency: 'Orrery' }))).toBe(
+      'orrery',
+    );
+    expect(
+      provenanceSourceId(makePhoto({ source_type: 'direct-other', agency: 'Solar System Scope' })),
+    ).toBe('solar-system-scope');
+  });
   it('takes the first agency token on partner credits (ADR-046 primary)', () => {
     expect(
       provenanceSourceId(

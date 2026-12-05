@@ -381,6 +381,17 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
     requires_attribution: true,
     share_alike: false,
   },
+  {
+    // An Orrery rendering of one of its own 3D models, used as a hero only where no free
+    // photograph or artist impression exists (Isar Spectrum, operator 2026-11-27).
+    short: 'Orrery-Render',
+    display: 'Rendering by Orrery from its own 3D model (MIT-licensed alongside source)',
+    url: 'https://github.com/chipi/orrery/blob/main/LICENSE',
+    rationale:
+      'Rendered by Orrery from a model in its own source code and released under the project MIT license. Reuse permitted under MIT terms.',
+    requires_attribution: true,
+    share_alike: false,
+  },
 ];
 
 const ALLOWLIST_INDEX = new Map(LICENSE_ALLOWLIST.map((e) => [e.short, e]));

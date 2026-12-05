@@ -1,0 +1,66 @@
+{
+  "name": "Euclid",
+  "vehicle": "Falcon 9",
+  "payload": "Euclid，含推进剂和适配器共1,988 kg：口径1.2 m的望远镜，为一台可见光成像仪和一台近红外光谱仪兼光度计供光",
+  "delta_v": "~12.5 km/s（前往日地L2点的转移轨道；估算）",
+  "type": "暗宇宙巡天 · 运行中",
+  "first": "ESA首个从日地L2点以26 GHz的K波段把数据传回家的科学任务",
+  "description": "ESA用于研究暗物质和暗能量的巡天望远镜Euclid，于2023年7月1日15:12 UTC搭乘Falcon 9离开卡纳维拉尔角。约八分钟后，第一级降落在无人驳船A Shortfall of Gravitas上；第二级两次点火，在发射后41分钟将Euclid释放，使其飞往日地L2点，该点位于地球之外约150万 km、背向太阳的一侧。次日它完成首次中途修正，2.14 m/s。7月，团队加热其光学系统以驱除冰，开启了仪器并拍摄了第一批测试图像；发射约三周后，又进行了第二次小得多的修正。Euclid最后无需入轨点火：它的轨迹把它带入了L2周围的大型晕轨道，7月下旬ESA认定它已抵达目的地轨道。它从那里绘制数十亿个星系的地图，以追踪暗物质和暗能量如何塑造了宇宙。",
+  "events": [
+    {
+      "met": 0,
+      "label": "发射",
+      "note": "Falcon 9从SLC-40升空，卡纳维拉尔角，2023年7月1日15:12 UTC。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00556,
+      "label": "第一级着陆",
+      "note": "降落在无人驳船A Shortfall of Gravitas上，发射后约8分钟。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.02847,
+      "label": "Euclid分离",
+      "note": "15:53 UTC，发射后41分钟。",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "中途修正1",
+      "note": "7月2日：2.14 m/s，用于微调发射入轨。",
+      "type": "nominal"
+    },
+    {
+      "met": 3,
+      "label": "除冰",
+      "note": "7月4日至8日：加热光学系统以驱除冰。",
+      "type": "nominal"
+    },
+    {
+      "met": 10,
+      "label": "仪器唤醒",
+      "note": "7月11日至12日：开启可见光成像仪。",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "首批测试图像",
+      "note": "7月15日至18日：首批工程图像。",
+      "type": "nominal"
+    },
+    {
+      "met": 21,
+      "label": "中途修正2",
+      "note": "发射约三周后：0.19 m/s。",
+      "type": "nominal"
+    },
+    {
+      "met": 26.37,
+      "label": "抵达L2",
+      "note": "7月下旬：在晕轨道上，未经入轨点火抵达。",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Falcon 9 第二级"
+}

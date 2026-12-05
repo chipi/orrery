@@ -13,7 +13,8 @@
 
 import type { ArSceneType } from './ar-scene';
 
-const GUIDE_EPISODE: Record<ArSceneType, string> = {
+/** A scene without a Guide episode (Mir, Skylab and Salyut 7 have none yet) places silently. */
+const GUIDE_EPISODE: Partial<Record<ArSceneType, string>> = {
   explore: 'guide-explore',
   earth: 'guide-earth',
   moon: 'guide-moon',
@@ -23,7 +24,7 @@ const GUIDE_EPISODE: Record<ArSceneType, string> = {
 };
 
 /** The Guide episode id anchoring a globe scene's AR narration. */
-export function guideEpisodeId(scene: ArSceneType): string {
+export function guideEpisodeId(scene: ArSceneType): string | undefined {
   return GUIDE_EPISODE[scene];
 }
 
@@ -41,6 +42,8 @@ export function scheduleArNarration(
   play: (episodeId: string) => void,
   delayMs = 2000,
 ): ArNarratorHandle {
-  const timer = setTimeout(() => play(guideEpisodeId(scene)), delayMs);
+  const id = guideEpisodeId(scene);
+  if (!id) return { cancel: () => {} };
+  const timer = setTimeout(() => play(id), delayMs);
   return { cancel: () => clearTimeout(timer) };
 }

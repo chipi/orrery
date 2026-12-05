@@ -91,6 +91,7 @@
     }
   ],
   "link_labels": {
+    "/iss": "ISS — het station in 3D",
     "/earth": "Aarde — banen, rendez-vous & lanceerplaatsen",
     "/fleet?id=iss": "Vloot — het Internationaal ruimtestation",
     "/programs/mir": "Mir — het station waarvan het ISS de erfgenaam is",

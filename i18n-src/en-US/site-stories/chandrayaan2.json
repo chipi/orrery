@@ -1,0 +1,61 @@
+{
+  "intro": "Chandrayaan-2 was India's second Moon mission: an orbiter, the Vikram lander and the Pragyan rover, launched together on 22 July 2019. The stack entered lunar orbit on 20 August and Vikram separated on 2 September. On 6 September 2019 (7 September in India) Vikram began its powered descent towards a site near the south pole, between the craters Manzinus C and Simpelius N. In the braking phase it slowed down more than designed, contact was lost about 2.1 km above the ground, and it hard-landed within about 500 m of the target. The orbiter was not part of the landing and is still working in lunar orbit.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Hardware",
+      "subtitle": "Orbiter, Vikram lander and Pragyan rover — 3.85 t at launch",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/01.webp",
+          "caption": "The Chandrayaan-2 orbiter in a clean room at Sriharikota before launch. It carried eight instruments and was built to map the Moon from a 100 km polar orbit."
+        },
+        {
+          "src": "/images/missions/chandrayaan2/02.webp",
+          "caption": "The Vikram lander mounted on top of the orbiter. The two flew as one spacecraft until Vikram separated in lunar orbit on 2 September 2019."
+        },
+        {
+          "src": "/images/fleet-galleries/vikram-cy2/02.webp",
+          "caption": "Vikram with its ramp folded down. The six-wheeled Pragyan rover rode inside the lander and was meant to drive down this ramp after touchdown."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Launch",
+      "subtitle": "22 July 2019 — GSLV Mk III from Sriharikota",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/05.webp",
+          "caption": "A GSLV Mk III lifts off from the Second Launch Pad at the Satish Dhawan Space Centre. Chandrayaan-2 then raised its orbit around Earth step by step before leaving for the Moon on 14 August."
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "subtitle": "Lunar orbit from 20 August 2019",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/06.webp",
+          "caption": "The Moon from about 2,650 km, taken on 21 August 2019 by the LI4 camera on Vikram, the day after the spacecraft entered lunar orbit."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Surface",
+      "subtitle": "Crash site near 70.9° S — 6 September 2019",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/03.webp",
+          "caption": "NASA's Lunar Reconnaissance Orbiter found the crash site after an amateur, Shanmuga Subramanian, spotted the first piece of debris in its images. The map marks the impact point, debris (green) and disturbed soil (blue)."
+        },
+        {
+          "src": "/images/missions/chandrayaan2/04.webp",
+          "caption": "A ratio of LRO images from before and after the crash shows the impact point by its dark rays and the bright halo of soil Vikram disturbed around it."
+        }
+      ]
+    }
+  ]
+}

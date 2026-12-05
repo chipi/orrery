@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/skylab": "Skylab — het station in 3D",
     "/earth": "Aarde — banen & lanceerplaatsen",
     "/fleet?id=skylab": "Vloot — orbitale werkplaats Skylab"
   }

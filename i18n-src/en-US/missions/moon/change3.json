@@ -10,7 +10,7 @@
     { "met": 0, "label": "LAUNCH", "note": "Long March 3B from Xichang 2013-12-01.", "type": "nominal" },
     { "met": 0.01, "label": "TLI", "note": "Direct trans-lunar injection on the LM-3B upper stage.", "type": "nominal" },
     { "met": 5, "label": "LUNAR ORBIT INSERTION", "note": "Capture into 100-km circular lunar orbit 2013-12-06.", "type": "nominal" },
-    { "met": 13, "label": "LANDING", "note": "Soft landing in Mare Imbrium 2013-12-14. First soft landing since Luna 24 (1976). Yutu rover deployed hours later.", "type": "nominal" }
+    { "met": 13, "label": "LANDING", "note": "Touched down in Mare Imbrium at 13:11 UTC on 2013-12-14, after a 12-minute powered descent from 15 km and a brief hover at 100 m to pick a clear spot. The first soft landing on the Moon since Luna 24 in 1976; China became the third country to land there.", "type": "nominal" }
   ],
   "vehicle_stage": "Long March 3B/E with YZ-1 upper stage"
 }

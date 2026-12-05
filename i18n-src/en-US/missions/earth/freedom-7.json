@@ -1,7 +1,7 @@
 {
   "name": "Freedom 7 / MR-3",
   "vehicle": "Mercury-Redstone 3 (MR-3)",
-  "payload": "Mercury capsule #7 'Freedom 7' (1832 kg); Alan Shepard",
+  "payload": "Mercury capsule #7 'Freedom 7' (1832 kg)",
   "delta_v": "~2.3 km/s (suborbital)",
   "type": "CREWED SUBORBITAL · FLOWN",
   "first": "First American in space",
@@ -13,6 +13,12 @@
       "label": "LAUNCH",
       "note": "Mercury-Redstone 3 (MR-3) from Cape Canaveral LC-5 1961-05-05 14:34 UTC.",
       "type": "nominal"
+    },
+    {
+      "met": 0.0028,
+      "label": "PERISCOPE",
+      "note": "Shepard at the periscope: \"What a beautiful view.\" Cloud over Florida's east coast; he reports Lake Okeechobee and identifies Andros Island.",
+      "type": "info"
     },
     {
       "met": 0.0035,

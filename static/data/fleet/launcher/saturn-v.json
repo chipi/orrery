@@ -42,7 +42,8 @@
     "apollo14",
     "apollo15",
     "apollo17",
-    "apollo16"
+    "apollo16",
+    "skylab-1"
   ],
   "specs": {
     "height_m": 111,

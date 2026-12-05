@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import { buildArSceneContent, type SurfaceArType } from './ar-scene';
-import { buildSolarSystem, PLANETS } from '../explore-scene';
+import { buildSolarSystem, PLANETS, planetScenePosition } from '../explore-scene';
+import { positionPlanetsRealNow } from './real-now';
 
 // The pure content builders are testable without AR; createArScene's session +
 // render loop needs an AR-capable device (Marko: Android / iPhone).
@@ -36,6 +37,39 @@ describe('buildSolarSystem (real /explore scene, shared with the route)', () => 
     expect(() => s.update(0, 0)).not.toThrow();
     expect(() => s.update(1.5, 0.016)).not.toThrow();
     expect(s.planetById.get('earth')!.position.length()).toBeGreaterThan(0);
+    s.dispose();
+  });
+});
+
+// One model, no split brain: the AR tabletop puts every planet where /explore does (JPL elements,
+// the paths' projection), only at the tabletop scale.
+describe('AR planets match /explore', () => {
+  const stub = () => new THREE.Texture();
+  const scale = 0.0004;
+
+  it('the live AR position is /explore’s position at the tabletop scale', () => {
+    const s = buildSolarSystem({ loadTexture: stub, scale, quality: 'ar' });
+    const now = new Date(Date.UTC(2026, 11, 4));
+    positionPlanetsRealNow(s, scale, now);
+    for (const id of ['mercury', 'earth', 'mars', 'jupiter', 'neptune', 'pluto']) {
+      const want = planetScenePosition(id, now.getTime());
+      const got = s.planetById.get(id)!.position;
+      expect(got.x).toBeCloseTo(want[0] * scale, 9);
+      expect(got.y).toBeCloseTo(want[1] * scale, 9);
+      expect(got.z).toBeCloseTo(want[2] * scale, 9);
+    }
+    s.dispose();
+  });
+
+  it('the scene update puts planets where /explore does on the sim date', () => {
+    const s = buildSolarSystem({ loadTexture: stub, scale, quality: 'ar' });
+    const epoch = Date.UTC(2026, 11, 4);
+    s.setInitialSimT(0, epoch);
+    s.update(0.5, 0);
+    const want = planetScenePosition('mars', epoch + 0.5 * 365.25 * 86_400_000);
+    const got = s.planetById.get('mars')!.position;
+    expect(got.x).toBeCloseTo(want[0] * scale, 9);
+    expect(got.z).toBeCloseTo(want[2] * scale, 9);
     s.dispose();
   });
 });

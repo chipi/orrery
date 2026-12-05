@@ -1,0 +1,74 @@
+{
+  "missions/roman/01": {
+    "source": "nasa",
+    "id": "NHQ202608300013",
+    "focal": [0.62, 0.45],
+    "category": "launch",
+    "subject": "Falcon Heavy lifting off from Launch Complex 39A with the Nancy Grace Roman Space Telescope, 30 August 2026 (NASA/Joel Kowsky).",
+    "alt": {
+      "en-US": "A Falcon Heavy rocket, three white cores side by side, rising from its pad on a column of flame above a huge billowing cloud of white exhaust, a dark line of trees along the bottom of the frame and a clear blue morning sky above",
+      "ar": "صاروخ Falcon Heavy بثلاثة أجسام بيضاء متجاورة يرتفع من منصة إطلاقه على عمود من اللهب فوق سحابة ضخمة متدفقة من العادم الأبيض، مع خط داكن من الأشجار في أسفل الإطار وسماء صباحية زرقاء صافية في الأعلى",
+      "de": "Eine Falcon Heavy, drei weiße Kerne nebeneinander, steigt auf einer Flammensäule von ihrer Startrampe auf, über einer riesigen, wallenden Wolke aus weißem Abgas; am unteren Bildrand verläuft eine dunkle Baumlinie, darüber ein klarer blauer Morgenhimmel",
+      "es": "Un cohete Falcon Heavy, con tres núcleos blancos lado a lado, se eleva desde su plataforma de lanzamiento sobre una columna de llamas, por encima de una enorme nube ondulante de escape blanco, con una línea oscura de árboles en la parte inferior del encuadre y un cielo matutino azul y despejado arriba",
+      "fr": "Une fusée Falcon Heavy, trois corps blancs côte à côte, s'élève depuis son pas de tir sur une colonne de flammes au-dessus d'un immense nuage bouillonnant de gaz d'échappement blancs, une ligne sombre d'arbres au bas du cadre et un ciel matinal bleu et dégagé au-dessus",
+      "hi": "तीन सफ़ेद कोर साथ-साथ जुड़ा Falcon Heavy रॉकेट अपने लॉन्च पैड से लपट के स्तंभ पर ऊपर उठ रहा है, उसके नीचे सफ़ेद निकास गैस का विशाल उमड़ता बादल है, फ़्रेम के निचले हिस्से में पेड़ों की एक गहरी रेखा और ऊपर साफ़ नीला सुबह का आसमान",
+      "it": "Un razzo Falcon Heavy, con tre nuclei bianchi affiancati, si alza dalla sua rampa di lancio su una colonna di fiamma sopra un'enorme nube ribollente di scarico bianco, con una linea scura di alberi lungo il fondo dell'inquadratura e un limpido cielo azzurro del mattino sopra",
+      "ja": "3本の白いコアが並んだFalcon Heavyロケットが、炎の柱に乗って発射台から上昇している。その下には白い排気の巨大な雲が渦巻くように広がり、画面下端には木々の暗い線が走り、上には澄んだ青い朝の空が広がっている",
+      "ko": "흰색 코어 세 개가 나란히 붙은 Falcon Heavy 로켓이 불꽃 기둥에 실려 발사대에서 솟아오르고, 그 아래로 하얀 배기 구름이 거대하게 피어오른다. 화면 아래쪽에는 나무들의 어두운 선이 이어지고 위로는 맑고 푸른 아침 하늘이 펼쳐져 있다",
+      "nl": "Een Falcon Heavy-raket, drie witte kernen naast elkaar, stijgt op van zijn lanceerplatform op een vlammenkolom boven een enorme, opbollende uitlaatwolk van wit gas, met onderaan het beeld een donkere lijn bomen en erboven een heldere blauwe ochtendhemel",
+      "pt-BR": "Um foguete Falcon Heavy, com três núcleos brancos lado a lado, sobe de sua plataforma de lançamento numa coluna de chamas acima de uma enorme nuvem ondulante de exaustão branca, com uma linha escura de árvores na parte inferior do quadro e um céu azul limpo de manhã no alto",
+      "ru": "Ракета Falcon Heavy с тремя белыми ядрами рядом поднимается со своей стартовой площадки на столбе пламени над огромным клубящимся облаком белого выхлопа; внизу кадра тянется тёмная линия деревьев, а сверху — ясное голубое утреннее небо",
+      "sr-Cyrl": "Ракета Falcon Heavy, три беле језгре једна поред друге, уздиже се са своје лансирне рампе на стубу пламена изнад огромног таласастог облака белих издувних гасова, са тамном линијом дрвећа при дну кадра и ведрим плавим јутарњим небом изнад",
+      "zh-CN": "一枚Falcon Heavy火箭，三个白色芯级并排，踏着一道火柱从发射台升起，下方是一大团翻涌的白色尾气云；画面底部是一线深色的树木，上方是晴朗的蓝色晨空"
+    },
+    "agency": "NASA"
+  },
+  "missions/roman/02": {
+    "source": "nasa",
+    "id": "NHQ20260830_admin_0001",
+    "focal": [0.5, 0.5],
+    "category": "launch",
+    "subject": "Falcon Heavy with Roman seen crossing the face of the Sun during its climb from Launch Complex 39A, 30 August 2026 (NASA/John Kraus).",
+    "alt": {
+      "en-US": "Through a long lens, the slender silhouette of the climbing rocket and its bright exhaust trail cross the face of the Sun, a huge glowing disc filling the middle of the frame against a hazy amber sky",
+      "ar": "بعدسة بعيدة المدى، يعبر الشكل الظلي النحيل للصاروخ الصاعد وأثر عادمه الساطع قرص الشمس، وهو قرص ضخم متوهج يملأ وسط الإطار على خلفية سماء ضبابية بلون العنبر",
+      "de": "Durch ein langes Teleobjektiv quert die schlanke Silhouette der aufsteigenden Rakete samt ihrer hellen Abgasspur die Sonne, eine riesige glühende Scheibe, die die Bildmitte vor einem dunstigen bernsteinfarbenen Himmel ausfüllt",
+      "es": "Con un teleobjetivo, la esbelta silueta del cohete en ascenso y su brillante estela de escape cruzan la faz del Sol, un enorme disco resplandeciente que llena el centro del encuadre contra un cielo brumoso de color ámbar",
+      "fr": "À travers un téléobjectif, la silhouette svelte de la fusée en ascension et sa brillante traînée de gaz d'échappement traversent la face du Soleil, un immense disque rayonnant qui remplit le centre du cadre sur un ciel brumeux ambré",
+      "hi": "लंबे लेंस से, चढ़ते रॉकेट की पतली छाया-आकृति और उसकी चमकीली निकास-लकीर सूर्य के मुख को पार करती है, जो फ़्रेम के बीच को भरता एक विशाल दमकता गोला है, धुंधले अंबर रंग के आसमान के सामने",
+      "it": "Attraverso un teleobiettivo, la sottile sagoma del razzo in salita e la sua brillante scia di scarico attraversano la faccia del Sole, un enorme disco incandescente che riempie il centro dell'inquadratura contro un cielo velato color ambra",
+      "ja": "望遠レンズ越しに、上昇するロケットの細いシルエットと明るい排気の尾が太陽の表面を横切っている。太陽は画面の中央を埋める巨大な輝く円盤で、背後にはかすんだ琥珀色の空が広がっている",
+      "ko": "망원 렌즈로 본 장면. 상승하는 로켓의 가느다란 실루엣과 밝은 배기 꼬리가 태양의 표면을 가로지른다. 태양은 화면 한가운데를 가득 채운 거대하게 빛나는 원반이며, 그 뒤로 뿌연 호박색 하늘이 펼쳐져 있다",
+      "nl": "Door een lange lens trekken het slanke silhouet van de opstijgende raket en zijn heldere uitlaatspoor over het oppervlak van de zon, een enorme gloeiende schijf die het midden van het beeld vult tegen een heiige amberkleurige hemel",
+      "pt-BR": "Através de uma lente longa, a silhueta esguia do foguete em subida e seu brilhante rastro de exaustão cruzam a face do Sol, um enorme disco brilhante que preenche o centro do quadro contra um céu enevoado cor de âmbar",
+      "ru": "В длиннофокусный объектив видно, как стройный силуэт поднимающейся ракеты и её яркий выхлопной след пересекают диск Солнца — огромный светящийся круг, заполняющий центр кадра на фоне дымчатого янтарного неба",
+      "sr-Cyrl": "Кроз дугачак објектив, витка силуета ракете која се пење и њен светли траг издувних гасова прелазе преко Сунца, огромног сјајног диска који испуњава средину кадра на фону магловитог ћилибарског неба",
+      "zh-CN": "透过长焦镜头，攀升中的火箭修长的剪影和明亮的尾焰轨迹横穿太阳表面；太阳是一轮巨大的发光圆盘，占据画面中央，背景是朦胧的琥珀色天空"
+    },
+    "agency": "NASA"
+  },
+  "missions/roman/03": {
+    "source": "nasa",
+    "id": "NHQ202608300040",
+    "focal": [0.6, 0.4],
+    "category": "launch",
+    "subject": "Falcon Heavy with Roman climbing away above its exhaust cloud, 30 August 2026 (NASA/Joel Kowsky).",
+    "alt": {
+      "en-US": "The rocket, a small bright flame high in a blue sky, climbs away above towering banks of white and pink-tinged exhaust cloud that fill the lower left of the frame",
+      "ar": "الصاروخ، لهب صغير ساطع عاليًا في سماء زرقاء، يبتعد صاعدًا فوق كتل شاهقة من سحب العادم البيضاء المشوبة بالوردي التي تملأ الجزء السفلي الأيسر من الإطار",
+      "de": "Die Rakete, eine kleine helle Flamme hoch am blauen Himmel, steigt über hoch aufragenden weißen, rosa getönten Abgaswolken auf, die den unteren linken Bildbereich ausfüllen",
+      "es": "El cohete, una pequeña llama brillante en lo alto de un cielo azul, se aleja ascendiendo sobre imponentes bancos de nube de escape blanca con matices rosados que llenan la parte inferior izquierda del encuadre",
+      "fr": "La fusée, petite flamme vive haut dans un ciel bleu, s'éloigne en montant au-dessus d'imposants nuages de gaz d'échappement blancs teintés de rose, qui remplissent le bas gauche du cadre",
+      "hi": "रॉकेट, नीले आसमान में ऊँचाई पर एक छोटी चमकीली लपट के रूप में, फ़्रेम के निचले बाएँ हिस्से को भरते सफ़ेद और गुलाबी आभा वाले निकास बादलों की ऊँची परतों के ऊपर से दूर चढ़ता जा रहा है",
+      "it": "Il razzo, una piccola fiamma brillante in alto in un cielo azzurro, si allontana salendo sopra imponenti banchi di nubi di scarico bianche e sfumate di rosa che riempiono la parte inferiore sinistra dell'inquadratura",
+      "ja": "青い空の高くに小さな明るい炎となったロケットが、フレームの左下を埋める、白とピンクがかった排気の雲の高くそびえる層の上を遠ざかるように上昇している",
+      "ko": "푸른 하늘 높이 작고 밝은 불꽃이 된 로켓이, 화면 왼쪽 아래를 가득 채운 흰색과 분홍빛 도는 배기 구름의 우뚝 솟은 층 위로 멀어지며 상승한다",
+      "nl": "De raket, een kleine felle vlam hoog in een blauwe hemel, stijgt weg boven torenhoge massa's wit en roze getinte uitlaatwolken die de linkeronderhoek van het beeld vullen",
+      "pt-BR": "O foguete, uma pequena chama brilhante no alto de um céu azul, sobe e se afasta acima de imponentes bancos de nuvem de exaustão brancos com tons de rosa que preenchem a parte inferior esquerda do quadro",
+      "ru": "Ракета — маленькое яркое пламя высоко в синем небе — уходит вверх над громадными грядами белого, с розоватым оттенком, облака выхлопа, занимающими левую нижнюю часть кадра",
+      "sr-Cyrl": "Ракета, мали светли пламен високо на плавом небу, пење се изнад громадних наслага белих облака издувних гасова са ружичастим нијансама, који испуњавају доњи леви део кадра",
+      "zh-CN": "火箭是蓝天高处一团小小的明亮火焰，正向上飞离；下方左下角被高耸的白色和泛粉色的尾气云层堆满"
+    },
+    "agency": "NASA"
+  }
+}

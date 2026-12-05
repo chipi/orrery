@@ -1,0 +1,60 @@
+{
+  "name": "Salyut 7",
+  "vehicle": "Proton-K (three stages)",
+  "payload": "Salyut 7 (DOS-6), the last Salyut station (19,824 kg)",
+  "delta_v": "~9.3 km/s (LEO)",
+  "type": "SPACE STATION LAUNCH · FLOWN",
+  "first": "The last of the Salyut stations, home to ten Soyuz T crews in four years",
+  "dispatch": "Salyut 7 went up without a crew, on a Proton from Baikonur on an April evening in 1982, as the last of the Salyut stations. Its first crew, Anatoly Berezovoy and Valentin Lebedev, arrived three weeks later and stayed 211 days. Ten Soyuz T crews docked with it over four years. In February 1985, with no one aboard, contact was lost and the station went dark and froze; that June the Soyuz T-13 crew flew up, docked by hand and brought it back to life. Kosmos 1686 joined it that October, and in May 1986 the Soyuz T-15 crew flew over from the new Mir, the last people to visit. Salyut 7 fell back to Earth over Argentina in February 1991.",
+  "description": "Launched 1982-04-19 at 19:45 UTC from Baikonur Site 200/40 on a three-stage Proton-K: no upper stage, the station itself rode on the third stage under a payload shroud. It reached a 213 x 261 km orbit at 51.6° and its own engines raised it to 346 x 347 km by 5 May. Soyuz T-5 docked at the forward port on 14 May with Anatoly Berezovoy and Valentin Lebedev, the first of ten Soyuz T crews to dock. Contact with the empty station was lost on 11 February 1985; Soyuz T-13 docked by hand on 8 June and its crew revived it. Kosmos 1686 docked at the forward port on 2 October 1985. Soyuz T-15's crew, the last aboard, came over from Mir in May 1986 and left in June. The station re-entered on 1991-02-07, scattering debris over Argentina.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Proton-K, three stages, lifts off from Baikonur Site 200/40 1982-04-19 19:45:00 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 15.18,
+      "label": "OPERATIONAL ORBIT",
+      "note": "By 5 May the station's engines have raised it from 213 x 261 km to 346 x 347 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 24.66,
+      "label": "FIRST CREW DOCKS",
+      "note": "Soyuz T-5 docks at the forward port on 14 May 1982, 11:35:59 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 1028.18,
+      "label": "CONTACT LOST",
+      "note": "The empty station stops answering on 11 February 1985 and goes dark.",
+      "type": "warning"
+    },
+    {
+      "met": 1145.55,
+      "label": "RESCUE DOCKING",
+      "note": "Soyuz T-13 docks by hand at the forward port on 8 June 1985, 08:50 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 1261.6,
+      "label": "KOSMOS 1686 DOCKS",
+      "note": "The TKS craft Kosmos 1686 docks at the forward port on 2 October 1985, 10:16 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 1477.88,
+      "label": "LAST CREW",
+      "note": "Soyuz T-15 arrives from Mir and docks at the aft port on 6 May 1986, 16:57:52 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 3215.18,
+      "label": "RE-ENTRY",
+      "note": "Salyut 7 and Kosmos 1686 re-enter on 1991-02-07 over Argentina.",
+      "type": "info"
+    }
+  ]
+}

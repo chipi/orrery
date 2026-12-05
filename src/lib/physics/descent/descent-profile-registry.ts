@@ -580,6 +580,8 @@ export interface RawDescentProfile {
   siteId: string;
   body: DescentBody;
   landingSite: { lat: number; lon: number };
+  /** Touchdown (or impact) instant, ISO UTC; sourced in `provenance` (DescentProfile.touchdownUtc). */
+  touchdownUtc?: string;
   entryState: { altitudeM: number; velocityMs: number; flightPathAngleDeg: number };
   entryMassKg: number;
   entryCdA: number;
@@ -622,6 +624,7 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
     body: raw.body,
     landingSite: raw.landingSite,
     ...(raw.estimatedFields?.includes('landingSite') ? { landingSiteEstimated: true } : {}),
+    ...(raw.touchdownUtc ? { touchdownUtc: raw.touchdownUtc } : {}),
     entryState: raw.entryState,
     entryMassKg: raw.entryMassKg,
     entryCdA: raw.entryCdA,
@@ -643,7 +646,7 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
 
 /** Every mission that ships a descent profile (Moon, Mars, Venus and other landers, and the Earth-return capsules). */
 export const DESCENT_MISSION_IDS = new Set<string>([
-  // Moon (22)
+  // Moon (27)
   'apollo11',
   'apollo12',
   'apollo14',
@@ -666,6 +669,12 @@ export const DESCENT_MISSION_IDS = new Set<string>([
   'artemis4',
   'artemis5',
   'blue-moon-mk1',
+  // Private landers flown 2023-2025 (0.9.12 F10).
+  'hakuto-r-m1',
+  'ispace-m2',
+  'blue-ghost-m1',
+  'im-1',
+  'im-2',
   // Mars (14)
   'viking1',
   'mars3',
@@ -698,7 +707,7 @@ export const DESCENT_MISSION_IDS = new Set<string>([
   'friendship-7', // Mercury-Atlas 6 — John Glenn, 3 orbits, Atlantic splashdown
   'vostok-1', // Gagarin — first human, 1 orbit, Saratov steppe landing
   'apollo7', // first crewed Apollo — Apollo CM, 163 orbits, Atlantic splashdown
-  'apollo8', // first crewed lunar-return entry — 10.8 km/s SKIP entry (Apollo-4 double pulse)
+  'apollo8', // first crewed lunar-return entry — 10.8 km/s guided double-pulse entry
   // The rest of the Tier-1 set (Mercury/Gemini/Vostok/Voskhod/Apollo CM/Soyuz/
   // Dragon/Shenzhou + 2 Mercury-Redstone suborbital hops).
   'aurora-7',
@@ -726,10 +735,15 @@ export const DESCENT_MISSION_IDS = new Set<string>([
   'skylab-4',
   'soyuz-1',
   'soyuz-11',
+  'soyuz-19', // Leonov and Kubasov home after Apollo–Soyuz
   'inspiration4',
   'polaris-dawn',
+  'crew-dragon-demo-2',
   'starship-flight-5', // Starship's belly-first return, landing flip and burn (0.9.11 F3)
   'shenzhou-1',
+  'shenzhou-12', // after the first crew's 92 days on Tiangong (W9)
+  'soyuz-tm-31', // Expedition 1's Soyuz, home with the TM-32 visitors (W9)
+  'soyuz-t-15', // home from Mir after the flight to Salyut 7 and back (W9)
 ]);
 
 /** True when a mission plays a descent act (has a hand-authored profile). */

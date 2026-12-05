@@ -10,6 +10,7 @@ import {
   resolveQuality,
   kickOffBackgroundDetect,
   __resetAutoTierCacheForTests,
+  budgetPixelRatio,
 } from './quality-tier';
 
 // detect-gpu is dynamically imported inside detectAutoTier. A hoisted
@@ -231,5 +232,30 @@ describe('kickOffBackgroundDetect', () => {
   it('does not throw without localStorage', async () => {
     vi.stubGlobal('localStorage', undefined);
     await expect(kickOffBackgroundDetect()).resolves.toBeUndefined();
+  });
+});
+
+describe('budgetPixelRatio: a tier cap is a pixel budget at 1440 × 900', () => {
+  it('keeps the cap on a 1440 × 900 desktop and on larger screens', () => {
+    expect(budgetPixelRatio(1.25, 1440, 900, 2)).toBeCloseTo(1.25, 9);
+    expect(budgetPixelRatio(2, 2560, 1440, 2)).toBe(2);
+  });
+  it('lets a phone render near its own ratio for no more pixels than the desktop', () => {
+    const r = budgetPixelRatio(1.25, 390, 844, 3);
+    expect(r).toBeGreaterThan(2.4);
+    expect(r).toBeLessThan(2.5);
+    expect(390 * 844 * r * r).toBeLessThanOrEqual(1440 * 900 * 1.25 * 1.25 + 1);
+    expect(budgetPixelRatio(2, 390, 844, 3)).toBe(3);
+  });
+  it('never exceeds the device ratio', () => {
+    expect(budgetPixelRatio(1.25, 390, 844, 1)).toBe(1);
+  });
+});
+
+describe('msaaSamples per tier', () => {
+  it('is off on minimal, 2 on low and 4 from medium up', () => {
+    expect(ALL_TIERS.map((t) => configFor(t).msaaSamples)).toEqual(
+      ALL_TIERS.map((t) => (t === 'minimal' ? 0 : t === 'low' ? 2 : 4)),
+    );
   });
 });

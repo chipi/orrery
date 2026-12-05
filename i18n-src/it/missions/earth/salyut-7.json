@@ -1,0 +1,60 @@
+{
+  "name": "Salyut 7",
+  "vehicle": "Proton-K (tre stadi)",
+  "payload": "Salyut 7 (DOS-6), l'ultima stazione Salyut (19.824 kg)",
+  "delta_v": "~9,3 km/s (LEO)",
+  "type": "LANCIO DI STAZIONE SPAZIALE · COMPLETATO",
+  "first": "L'ultima delle stazioni Salyut, casa di dieci equipaggi di Soyuz T in quattro anni",
+  "dispatch": "Salyut 7 salì senza equipaggio, su un Proton da Bajkonur, in una sera d'aprile del 1982, come l'ultima delle stazioni Salyut. Il suo primo equipaggio, Anatolij Berezovoj e Valentin Lebedev, arrivò tre settimane dopo e rimase 211 giorni. Dieci equipaggi di Soyuz T si agganciarono alla stazione in quattro anni. Nel febbraio 1985, con nessuno a bordo, il contatto andò perso e la stazione si spense e si congelò; a giugno l'equipaggio della Soyuz T-13 salì, si agganciò a mano e la riportò in vita. Kosmos 1686 la raggiunse in ottobre, e nel maggio 1986 l'equipaggio della Soyuz T-15 arrivò dalla nuova Mir, le ultime persone a visitarla. Salyut 7 ricadde sulla Terra sopra l'Argentina nel febbraio 1991.",
+  "description": "Lanciata il 1982-04-19 alle 19:45 UTC dal sito 200/40 di Bajkonur con un Proton-K a tre stadi: senza stadio superiore, la stazione stessa viaggiava sul terzo stadio sotto un'ogiva del carico utile. Raggiunse un'orbita di 213 x 261 km a 51,6° e i suoi stessi motori la portarono a 346 x 347 km entro il 5 maggio. La Soyuz T-5 si agganciò al portello anteriore il 14 maggio con Anatolij Berezovoj e Valentin Lebedev, il primo dei dieci equipaggi di Soyuz T ad agganciarsi. Il contatto con la stazione vuota andò perso l'11 febbraio 1985; la Soyuz T-13 si agganciò a mano l'8 giugno e il suo equipaggio la rianimò. Kosmos 1686 si agganciò al portello anteriore il 2 ottobre 1985. L'equipaggio della Soyuz T-15, l'ultimo a bordo, arrivò da Mir nel maggio 1986 e se ne andò a giugno. La stazione rientrò il 1991-02-07, disperdendo detriti sull'Argentina.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCIO",
+      "note": "Il Proton-K, a tre stadi, decolla dal sito 200/40 di Bajkonur il 1982-04-19 alle 19:45:00 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 15.18,
+      "label": "ORBITA OPERATIVA",
+      "note": "Entro il 5 maggio i motori della stazione l'hanno portata da 213 x 261 km a 346 x 347 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 24.66,
+      "label": "AGGANCIO DEL PRIMO EQUIPAGGIO",
+      "note": "La Soyuz T-5 si aggancia al portello anteriore il 14 maggio 1982 alle 11:35:59 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 1028.18,
+      "label": "CONTATTO PERSO",
+      "note": "La stazione vuota smette di rispondere l'11 febbraio 1985 e si spegne.",
+      "type": "warning"
+    },
+    {
+      "met": 1145.55,
+      "label": "AGGANCIO DI SOCCORSO",
+      "note": "La Soyuz T-13 si aggancia a mano al portello anteriore l'8 giugno 1985 alle 08:50 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 1261.6,
+      "label": "AGGANCIO DI KOSMOS 1686",
+      "note": "La nave TKS Kosmos 1686 si aggancia al portello anteriore il 2 ottobre 1985 alle 10:16 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 1477.88,
+      "label": "ULTIMO EQUIPAGGIO",
+      "note": "La Soyuz T-15 arriva da Mir e si aggancia al portello posteriore il 6 maggio 1986 alle 16:57:52 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 3215.18,
+      "label": "RIENTRO",
+      "note": "Salyut 7 e Kosmos 1686 rientrano il 1991-02-07 sopra l'Argentina.",
+      "type": "info"
+    }
+  ]
+}

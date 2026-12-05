@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "فرانك بورمان", "surname": "بورمان" },
+    { "name": "جيم لوفل", "surname": "لوفل" },
+    { "name": "بيل أندرس", "surname": "أندرس" }
+  ],
   "name": "Apollo 8",
   "vehicle": "Saturn V (AS-503)",
   "payload": "28833 كغ عند الإطلاق (Apollo 8 CSM (CSM-103)، بدون LM)",

@@ -32,9 +32,21 @@ export function buildPlanBeats(
   /** The flight's booster landings (`landingsFor`): BOOSTER LANDING or TOWER CATCH at touchdown,
    *  in time order with the rest (0.9.11 F2). */
   landings: (Pick<PartRecovery, 'outcome' | 'timeClass'> & { touchdownS: number })[] = [],
+  /** Parts the flight lost on the way up (launch-shed-events.ts). */
+  shed: readonly { label: string; t: number }[] = [],
+  /** A direct ascent's upper-stage cutoff (upperStageBurnEndFor): the model's SECO is where it
+   *  reaches orbit, not where the real stage cut off, so SECO moves to this time. */
+  burnEndT?: number,
 ): PlanBeat[] {
   const duration = summary.totalDurationS;
-  const beats = buildAscentBeats(summary);
+  const ascent = buildAscentBeats(summary);
+  const beats =
+    burnEndT === undefined
+      ? ascent
+      : [
+          ...ascent.filter((b) => b.label !== 'SECO' && b.label !== 'ORBIT'),
+          { label: 'SECO', t: burnEndT },
+        ];
   const plan: PlanBeat[] = [
     { label: 'LIFTOFF', t: 0 },
     // ORBIT and SECO land on the same second: the cutoff is the beat.
@@ -57,11 +69,18 @@ export function buildPlanBeats(
         : []),
   ];
   const landingBeats = landings.map((l) => ({
-    label: l.outcome === 'caught' ? 'TOWER CATCH' : 'BOOSTER LANDING',
+    label:
+      l.outcome === 'caught'
+        ? 'TOWER CATCH'
+        : l.outcome === 'lost'
+          ? 'CENTRE CORE LOST'
+          : 'BOOSTER LANDING',
     t: l.touchdownS,
     ...(l.timeClass === 'approx' || l.timeClass === 'typical' ? { approx: true } : {}),
   }));
-  return [...plan, ...landingBeats].sort((a, b) => a.t - b.t);
+  return [...plan, ...landingBeats, ...shed.map((x) => ({ label: x.label, t: x.t }))].sort(
+    (a, b) => a.t - b.t,
+  );
 }
 
 /**

@@ -6,6 +6,7 @@
     "lat": 35,
     "lon": 280
   },
+  "touchdownUtc": "2001-02-12T20:01:52Z",
   "entryState": {
     "altitudeM": 5000,
     "velocityMs": 9,
@@ -32,6 +33,10 @@
     {
       "l": "NEAR Shoemaker — Wikipedia",
       "u": "https://en.wikipedia.org/wiki/NEAR_Shoemaker"
+    },
+    {
+      "l": "Touchdown time: Astronomy.com, NEAR Shoemaker touches down on Eros: about 20:01 UT (20:01:52 UTC per the source above)",
+      "u": "https://www.astronomy.com/today-in-the-history-of-astronomy/feb-12-2001-near-shoemaker-touches-down-on-eros/"
     }
   ],
   "estimatedFields": [

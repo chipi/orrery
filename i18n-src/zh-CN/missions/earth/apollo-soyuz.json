@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "汤姆·斯塔福德", "surname": "斯塔福德" },
+    { "name": "文斯·布兰德", "surname": "布兰德" },
+    { "name": "迪克·斯雷顿", "surname": "斯雷顿" }
+  ],
   "name": "Apollo-Soyuz测试计划（ASTP）",
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
   "payload": "Apollo CSM-111（最后一艘 Apollo CSM）+ Soyuz 19（改进型 7K-TM）；Apollo 14.4 t + Soyuz 6.8 t",
@@ -17,7 +22,7 @@
     {
       "met": 1.85,
       "label": "对接",
-      "note": "Apollo号与Soyuz 19于1975-07-17 16:09 UTC对接。首次美苏航天器交会对接。舱口于19:17 UTC打开；斯塔福德–列昂诺夫握手约3小时后（~22:19 UTC）。",
+      "note": "Apollo号与Soyuz 19于1975-07-17 16:09 UTC首次接触（硬对接约16:12 UTC）。首次美苏航天器交会对接。舱口于19:17 UTC打开；斯塔福德与列昂诺夫约两分钟后握手（~19:19 UTC）。",
       "type": "info"
     },
     {
@@ -29,7 +34,7 @@
     {
       "met": 3.8,
       "label": "分离",
-      "note": "最后分离于1975-07-19 16:26 UTC。联盟19号于1975-07-21在哈萨克斯坦着陆。",
+      "note": "最后分离于1975-07-19 16:26 UTC。Soyuz 19于1975-07-21在哈萨克斯坦着陆。",
       "type": "nominal"
     },
     {

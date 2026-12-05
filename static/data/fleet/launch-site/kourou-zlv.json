@@ -31,6 +31,11 @@
     }
   ],
   "linked_missions": [
+    "aeolus",
+    "biomass",
+    "ixv",
+    "lisa-pathfinder",
+    "sentinel-1c",
     "giotto"
   ]
 }

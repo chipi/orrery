@@ -1,0 +1,46 @@
+{
+  "intro": "IM-1 — первая лунная миссия Intuitive Machines и первая американская посадка на Луну со времён Apollo 17. Её посадочный аппарат Nova-C по имени Odysseus стартовал 15 февраля 2024 года, а 22 февраля совершил посадку вблизи Malapert A, примерно в 300 км от южного полюса. Он снижался со скоростью около 3 м/с вместо запланированного 1 м/с, с боковым движением около 1 м/с, сломал опору и опрокинулся, но продолжал работать около семи суток.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Аппаратура",
+      "subtitle": "Посадочный аппарат Nova-C Odysseus — высота 4,3 м, шесть опор",
+      "images": [
+        {
+          "src": "/images/missions/im-1/04.webp",
+          "caption": "Перед полётом Intuitive Machines испытала навигационные датчики Nova-C, пролетев с ними под вертолётом в Космическом центре Кеннеди (ноябрь 2022 года)."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/01.webp",
+          "caption": "Lunar Node-1 от NASA — небольшой демонстратор навигации и связи — в теплоизоляции на боковой стороне Odysseus. Один из шести полезных грузов NASA на борту."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Запуск",
+      "subtitle": "15 февраля 2024 года — Falcon 9 из Космического центра Кеннеди",
+      "images": [
+        {
+          "src": "/images/missions/im-1/01.webp",
+          "caption": "Falcon 9 стартует с посадочным аппаратом Nova-C Odysseus для программы NASA Commercial Lunar Payload Services."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Поверхность",
+      "subtitle": "Malapert A — посадка 22 февраля 2024 года",
+      "images": [
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/02.webp",
+          "caption": "Odysseus на месте посадки, снимок камеры Lunar Reconnaissance Orbiter Camera."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/03.webp",
+          "caption": "До и после: на снимках LRO, сделанных до и после посадки, новый посадочный аппарат виден как маленькое яркое пятно."
+        }
+      ]
+    }
+  ]
+}

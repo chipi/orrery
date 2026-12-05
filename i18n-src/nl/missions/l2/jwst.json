@@ -1,0 +1,90 @@
+{
+  "name": "James Webb-ruimtetelescoop",
+  "vehicle": "Ariane 5 ECA",
+  "payload": "James Webb-ruimtetelescoop, ongeveer 6.200 kg: een met goud beklede spiegel van 6,5 m uit 18 segmenten achter een vijflaags zonnescherm ter grootte van ongeveer een tennisbaan",
+  "delta_v": "~12,5 km/s (naar een transfer richting het punt L2 van zon en aarde; schatting)",
+  "type": "INFRAROOD-RUIMTEOBSERVATORIUM · ACTIEF",
+  "first": "In de woorden van NASA het grootste en meest complexe ruimtewetenschappelijke observatorium ter wereld",
+  "description": "De James Webb-ruimtetelescoop, gebouwd door NASA met ESA en het Canadese ruimteagentschap, verliet Kourou in Frans-Guyana op een Ariane 5 op 25 december 2021 om 12:20 UTC. De raket zette hem ongeveer 27 minuten na de lancering uit, op weg naar het punt L2 van zon en aarde, ongeveer 1,5 miljoen km voorbij de aarde, aan de van de zon afgekeerde kant, en zijn zonnepaneel vouwde zich enkele minuten later uit. De Ariane mikte met opzet iets te kort, omdat de stuwraketten van Webb hem alleen van de zon af kunnen duwen, nooit terug naar haar toe: een ontsteking van 65 minuten een halve dag na het begin van de vlucht deed het grootste deel van de correctie, en een tweede, kleinere ontsteking op 28 december verfijnde haar. In de twee weken daarna vouwde Webb zichzelf uit: het vijflaagse zonnescherm was op 4 januari volledig gespannen, de secundaire spiegel viel de dag erna op zijn plaats, en op 8 januari vergrendelde de tweede vleugel van de primaire spiegel, waarmee elke grote ontvouwing voltooid was. Op 24 januari 2022, 30 dagen na de lancering, bracht een ontsteking van 297 seconden Webb in zijn halobaan rond L2, vanwaar hij de eerste sterrenstelsels, de geboorte van sterren en de atmosferen van planeten rond andere sterren bestudeert.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Ariane 5 ECA (VA256) vanaf ELA-3, Kourou, 25 december 2021, 12:20 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00155,
+      "label": "BOOSTERS SCHEIDEN",
+      "note": "De twee vastebrandstofboosters vielen 2 min 14 s na de lancering af.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01875,
+      "label": "WEBB SCHEIDT",
+      "note": "Ongeveer 27 min na de lancering.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0208,
+      "label": "ZONNEPANEEL",
+      "note": "Begon zich ongeveer 30 min na de lancering uit te vouwen.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.5208,
+      "label": "KOERSCORRECTIE 1A",
+      "note": "Ongeveer 65 min vanaf 00:50 UTC op 26 december; ongeveer 20 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.5,
+      "label": "KOERSCORRECTIE 1B",
+      "note": "9 min 27 s vanaf 00:20 UTC op 28 december.",
+      "type": "nominal"
+    },
+    {
+      "met": 3.5049,
+      "label": "PALLETS VAN HET ZONNESCHERM NEERGELATEN",
+      "note": "Het achterste pallet ging op 29 december om ongeveer 00:27 UTC omlaag, na het voorste.",
+      "type": "nominal"
+    },
+    {
+      "met": 4.3778,
+      "label": "TOREN UITGESCHOVEN",
+      "note": "Hij tilde de telescoop ongeveer 1,2 m van het ruimtevaartuig; klaar op 29 december om ongeveer 21:24 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.6201,
+      "label": "MIDDENGIEKEN UITGESCHOVEN",
+      "note": "De tweede giek was op 1 januari om ongeveer 03:13 UTC uit en trok het zonnescherm op volle breedte.",
+      "type": "nominal"
+    },
+    {
+      "met": 10.1938,
+      "label": "ZONNESCHERM ONTVOUWD",
+      "note": "De vijfde laag werd op 4 januari om ongeveer 16:59 UTC gespannen.",
+      "type": "nominal"
+    },
+    {
+      "met": 11.2104,
+      "label": "SECUNDAIRE SPIEGEL",
+      "note": "Op 5 januari om ongeveer 16:51 UTC vergrendeld; de vergrendeling om 17:23 bevestigd.",
+      "type": "nominal"
+    },
+    {
+      "met": 14.2479,
+      "label": "PRIMAIRE SPIEGEL ONTVOUWD",
+      "note": "De tweede vleugel vergrendelde op 8 januari om ongeveer 18:17 UTC; elke grote ontvouwing voltooid.",
+      "type": "nominal"
+    },
+    {
+      "met": 30.2778,
+      "label": "BAANINSERTIE BIJ L2",
+      "note": "MCC-2, 297 s vanaf 19:00 UTC op 24 januari 2022, in de halobaan.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "bovenste trap van de Ariane 5"
+}

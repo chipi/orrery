@@ -1,0 +1,42 @@
+{
+  "name": "Aeolus",
+  "vehicle": "Vega (VV12)",
+  "payload": "Satellite lidar Doppler per il profilo del vento Aeolus (ALADIN), 1360 kg inclusi 266 kg di carburante",
+  "delta_v": "Non pubblicato; lanciato in un'orbita eliosincrona a circa 320 km",
+  "type": "LIDAR PER IL VENTO · COMPLETATO",
+  "first": "Il primo satellite dell'ESA a tracciare il profilo del vento terrestre su scala globale, e il primo rientro assistito di questo tipo, secondo l'ESA",
+  "description": "Aeolus, il satellite lidar per il profilo del vento dell'ESA, ha lasciato Kourou su un Vega il 22 agosto 2018 alle 21:20 UTC ed è stato rilasciato 55 minuti dopo in un'orbita eliosincrona a circa 320 km di quota, diretto a nord dal sito di lancio. Portava un solo strumento, un lidar Doppler che misurava il vento dallo spazio su scala globale. Era previsto che durasse 3 anni e ha volato quasi 5. Dal 19 giugno 2023 l'ESA ha smesso di mantenerlo a 320 km e lo ha lasciato scendere, e il 24 luglio, a 280 km, l'ESA ha iniziato una serie di accensioni con il carburante rimasto. L'ultima, il 28 luglio, lo ha portato da 150 km a 120 km. L'ESA lo definisce il primo rientro assistito di questo tipo, per un satellite non progettato per questo: è rientrato sopra l'Antartide e l'ESA afferma che il rischio dovuto ai frammenti sopravvissuti è stato reso 150 volte inferiore a quello di un rientro naturale.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCIO",
+      "note": "Vega VV12 da Kourou, 22 agosto 2018, 21:20 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0382,
+      "label": "AEOLUS SI SEPARA",
+      "note": "54 min 57 s dopo il decollo, a circa 320 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 1762,
+      "label": "L'ORBITA DECADE",
+      "note": "Dal 19 giugno 2023 l'ESA lo ha lasciato scendere da 320 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 1797,
+      "label": "INIZIANO LE ACCENSIONI DI RIENTRO",
+      "note": "24 luglio 2023, a 280 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 1801,
+      "label": "RIENTRO ASSISTITO",
+      "note": "28 luglio 2023; ultima accensione da 150 km a 120 km; rientrato sopra l'Antartide.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "quarto stadio AVUM del Vega"
+}

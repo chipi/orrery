@@ -11,6 +11,7 @@
   "hero": "fleet/skylab/01",
   "roster": [
     { "linked_id": "skylab", "ref": "fleet", "role": "station" },
+    { "linked_id": "skylab-1", "ref": "mission", "year": 1973 },
     { "linked_id": "skylab-2", "ref": "mission", "year": 1973 },
     { "linked_id": "skylab-3", "ref": "mission", "year": 1973 },
     { "linked_id": "skylab-4", "ref": "mission", "year": 1973 },
@@ -20,6 +21,7 @@
   ],
   "related_programs": ["apollo", "salyut", "iss"],
   "see_also": [
+    { "label": "Skylab — the station in 3D", "href": "/skylab", "kind": "body" },
     { "label": "Earth — orbits & launch sites", "href": "/earth", "kind": "body" },
     { "label": "Fleet — Skylab orbital workshop", "href": "/fleet?id=skylab", "kind": "fleet" }
   ],

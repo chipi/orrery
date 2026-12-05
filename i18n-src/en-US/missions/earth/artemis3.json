@@ -1,7 +1,7 @@
 {
   "name": "Artemis III",
   "vehicle": "SLS Block 1 (with a non-propulsive spacer in place of the upper stage)",
-  "payload": "Orion + 4-person crew; rendezvous and docking with pathfinder Starship and Blue Moon landers in low Earth orbit",
+  "payload": "Orion; rendezvous and docking with pathfinder Starship and Blue Moon landers in low Earth orbit",
   "delta_v": "~9.4 km/s (to LEO)",
   "type": "CREWED TEST FLIGHT · PLANNED",
   "first": "First crewed test of the commercial lunar landers — Orion plans to dock with one or both in Earth orbit",

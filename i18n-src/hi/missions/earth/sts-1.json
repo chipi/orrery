@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "जॉन यंग", "surname": "यंग" },
+    { "name": "रॉबर्ट क्रिपेन", "surname": "क्रिपेन" }
+  ],
   "name": "STS-1",
   "vehicle": "Space Shuttle Columbia (OV-102)",
-  "payload": "दो अंतरिक्ष यात्रियों का दल (यंग, क्रिपेन); DFI और ACIP उपकरण",
+  "payload": "DFI और ACIP उपकरण",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "मानवयुक्त कक्षीय परीक्षण · उड़ान पूर्ण",
   "first": "Space Shuttle की पहली कक्षीय परीक्षण उड़ान, जिसे दो अंतरिक्ष यात्रियों ने उड़ाया",

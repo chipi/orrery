@@ -1,0 +1,54 @@
+{
+  "fleet-galleries/spectrum/01": {
+    "source": "local",
+    "id": ".cache/launcher-heroes/spectrum-upper.png",
+    "title": "Isar Aerospace Spectrum, upper stage and fairing (Orrery rendering of its own model)",
+    "source_url": "https://github.com/chipi/orrery/blob/main/scripts/render-launcher-hero.mjs",
+    "agency": "Orrery",
+    "focal": [0.5, 0.45],
+    "category": "render",
+    "subject": "Orrery rendering of its Spectrum launcher model (no free photograph or artist impression exists; operator 2026-11-27).",
+    "alt": {
+      "en-US": "An Orrery rendering of its Spectrum model, seen from below against a dusk-blue sky: the white nose fairing, the black upper stage and the white interstage band of Isar Aerospace's rocket",
+      "ar": "تصيير من Orrery لنموذجه من Spectrum، يُرى من الأسفل على خلفية سماء زرقاء عند الغسق: الغطاء الأمامي الأبيض والمرحلة العليا السوداء وحلقة ما بين المرحلتين البيضاء لصاروخ Isar Aerospace",
+      "de": "Ein Orrery-Rendering seines Spectrum-Modells, von unten vor einem dämmerblauen Himmel: die weiße Nutzlastverkleidung, die schwarze Oberstufe und das weiße Zwischenstufenband der Rakete von Isar Aerospace",
+      "es": "Una representación de Orrery de su modelo de Spectrum, vista desde abajo contra un cielo azul de atardecer: la cofia blanca, la etapa superior negra y la banda blanca de la interetapa del cohete de Isar Aerospace",
+      "fr": "Un rendu d’Orrery de son modèle de Spectrum, vu d’en bas sur un ciel bleu crépusculaire : la coiffe blanche, l’étage supérieur noir et l’anneau blanc de l’interétage de la fusée d’Isar Aerospace",
+      "hi": "Orrery के Spectrum मॉडल का रेंडर, नीचे से गोधूलि के नीले आकाश के सामने: Isar Aerospace के रॉकेट का सफ़ेद नोज़ फ़ेयरिंग, काला ऊपरी चरण और सफ़ेद अंतर-चरण पट्टी",
+      "it": "Un rendering di Orrery del suo modello di Spectrum, visto dal basso contro un cielo blu al crepuscolo: l’ogiva bianca, lo stadio superiore nero e la fascia bianca dell’interstadio del razzo di Isar Aerospace",
+      "ja": "Orrery が自前の Spectrum モデルから作成したレンダリング。夕暮れの青い空を背に下から見上げた Isar Aerospace のロケットで、白いフェアリング、黒い上段、白い段間部の帯が見える",
+      "ko": "Orrery가 자체 Spectrum 모델로 만든 렌더링. 해 질 녘 푸른 하늘을 배경으로 아래에서 올려다본 Isar Aerospace 로켓의 흰 페어링, 검은 상단, 흰 단간부 띠",
+      "nl": "Een render van Orrery van zijn Spectrum-model, van onderen gezien tegen een schemerblauwe lucht: de witte neuskap, de zwarte bovenste trap en de witte tussentrapband van de raket van Isar Aerospace",
+      "pt-BR": "Uma renderização do Orrery do próprio modelo do Spectrum, vista de baixo contra um céu azul de crepúsculo: a coifa branca, o estágio superior preto e a faixa branca do interestágio do foguete da Isar Aerospace",
+      "ru": "Рендер модели Spectrum, сделанный Orrery, вид снизу на фоне сумеречного синего неба: белый головной обтекатель, чёрная верхняя ступень и белый межступенчатый отсек ракеты Isar Aerospace",
+      "sr-Cyrl": "Orrery-јев рендер сопственог модела ракете Spectrum, виђен одоздо наспрам сумрачно плавог неба: бели аеродинамички оклоп, црни горњи степен и бела међустепена трака ракете компаније Isar Aerospace",
+      "zh-CN": "Orrery 根据自有 Spectrum 模型制作的渲染图，在黄昏的蓝天下仰视 Isar Aerospace 的火箭：白色整流罩、黑色上面级和白色级间段"
+    }
+  },
+  "fleet-galleries/spectrum/02": {
+    "source": "local",
+    "id": ".cache/launcher-heroes/spectrum-full.png",
+    "title": "Isar Aerospace Spectrum, the whole vehicle (Orrery rendering of its own model)",
+    "source_url": "https://github.com/chipi/orrery/blob/main/scripts/render-launcher-hero.mjs",
+    "agency": "Orrery",
+    "focal": [0.5, 0.5],
+    "category": "render",
+    "subject": "Orrery rendering of its Spectrum launcher model, the whole vehicle.",
+    "alt": {
+      "en-US": "An Orrery rendering of its Spectrum model, the whole rocket upright against a dusk-blue sky: a slender black vehicle with a white nose fairing, a white band between the stages and a white skirt above the nine engines",
+      "ar": "تصيير من Orrery لنموذجه من Spectrum، الصاروخ كاملًا قائمًا على خلفية سماء زرقاء عند الغسق: مركبة سوداء نحيلة بغطاء أمامي أبيض وحلقة بيضاء بين المرحلتين وتنورة بيضاء فوق المحركات التسعة",
+      "de": "Ein Orrery-Rendering seines Spectrum-Modells, die ganze Rakete aufrecht vor einem dämmerblauen Himmel: ein schlankes schwarzes Fahrzeug mit weißer Nutzlastverkleidung, einem weißen Band zwischen den Stufen und einer weißen Schürze über den neun Triebwerken",
+      "es": "Una representación de Orrery de su modelo de Spectrum, el cohete entero en vertical contra un cielo azul de atardecer: un vehículo negro y esbelto con cofia blanca, una banda blanca entre las etapas y una falda blanca sobre los nueve motores",
+      "fr": "Un rendu d’Orrery de son modèle de Spectrum, la fusée entière debout sur un ciel bleu crépusculaire : un lanceur noir élancé avec une coiffe blanche, un anneau blanc entre les étages et une jupe blanche au-dessus des neuf moteurs",
+      "hi": "Orrery के Spectrum मॉडल का रेंडर, पूरा रॉकेट गोधूलि के नीले आकाश के सामने सीधा खड़ा: सफ़ेद नोज़ फ़ेयरिंग वाला पतला काला यान, चरणों के बीच सफ़ेद पट्टी और नौ इंजनों के ऊपर सफ़ेद स्कर्ट",
+      "it": "Un rendering di Orrery del suo modello di Spectrum, il razzo intero in verticale contro un cielo blu al crepuscolo: un veicolo nero e slanciato con ogiva bianca, una fascia bianca tra gli stadi e una gonna bianca sopra i nove motori",
+      "ja": "Orrery が自前の Spectrum モデルから作成したレンダリング。夕暮れの青い空を背に立つロケット全体で、細身の黒い機体に白いフェアリング、段間の白い帯、9基のエンジンの上の白いスカートがある",
+      "ko": "Orrery가 자체 Spectrum 모델로 만든 렌더링. 해 질 녘 푸른 하늘을 배경으로 선 로켓 전체로, 흰 페어링과 단 사이의 흰 띠, 엔진 9기 위의 흰 스커트를 단 가느다란 검은 기체",
+      "nl": "Een render van Orrery van zijn Spectrum-model, de hele raket rechtop tegen een schemerblauwe lucht: een slank zwart voertuig met een witte neuskap, een witte band tussen de trappen en een witte rok boven de negen motoren",
+      "pt-BR": "Uma renderização do Orrery do próprio modelo do Spectrum, o foguete inteiro de pé contra um céu azul de crepúsculo: um veículo preto e esguio com coifa branca, uma faixa branca entre os estágios e uma saia branca acima dos nove motores",
+      "ru": "Рендер модели Spectrum, сделанный Orrery: вся ракета вертикально на фоне сумеречного синего неба — стройный чёрный корпус с белым головным обтекателем, белым поясом между ступенями и белой юбкой над девятью двигателями",
+      "sr-Cyrl": "Orrery-јев рендер сопственог модела ракете Spectrum, цела ракета усправно наспрам сумрачно плавог неба: витко црно возило са белим аеродинамичким оклопом, белом траком између степена и белом сукњом изнад девет мотора",
+      "zh-CN": "Orrery 根据自有 Spectrum 模型制作的渲染图，整枚火箭竖立在黄昏的蓝天下：细长的黑色箭体，白色整流罩，级间的白色环带，以及九台发动机上方的白色裙部"
+    }
+  }
+}

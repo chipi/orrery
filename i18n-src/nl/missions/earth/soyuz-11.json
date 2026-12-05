@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Georgi Dobrovolski", "surname": "Dobrovolski" },
+    { "name": "Vladislav Volkov", "surname": "Volkov" },
+    { "name": "Viktor Patsajev", "surname": "Patsajev" }
+  ],
   "name": "Soyuz 11",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OKS; Dobrovolski, Volkov, Patsajev",
+  "payload": "Soyuz 7K-OKS",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "BEMANDE STATION · VERLOREN",
   "first": "Eerste bemanning naar een ruimtestation (Salyut 1); alle 3 stierven door decompressie bij de atmosferische intrede",

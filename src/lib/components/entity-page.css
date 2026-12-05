@@ -62,6 +62,16 @@
 .entity .facts dd {
   margin: 2px 0 0;
 }
+/* A crew of seven does not fit a 200 px cell: the row takes the grid's width. */
+.entity .facts .crew {
+  grid-column: 1 / -1;
+}
+.entity .facts .crew-member {
+  display: block;
+}
+.entity .facts .crew-role {
+  color: var(--color-text-label);
+}
 .entity a.inline,
 .entity .facts a,
 .entity .src-line a,

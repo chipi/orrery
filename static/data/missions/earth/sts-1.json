@@ -12,7 +12,11 @@
   "transit_days": 2,
   "round_trip": true,
   "vehicle": "Space Shuttle Columbia (OV-102)",
-  "payload": "Crew of two (Young, Crippen); DFI and ACIP instrumentation",
+  "crew": [
+    { "name": "John Young", "surname": "Young", "role": "commander" },
+    { "name": "Robert Crippen", "surname": "Crippen", "role": "pilot" }
+  ],
+  "payload": "DFI and ACIP instrumentation",
   "delta_v": "~9.4 km/s (LEO)",
   "data_quality": "good",
   "credit": "© NASA mission records. Public domain / archive.",

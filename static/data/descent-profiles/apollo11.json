@@ -6,6 +6,7 @@
     "lat": 0.67,
     "lon": 23.47
   },
+  "touchdownUtc": "1969-07-20T20:17:40Z",
   "entryState": {
     "altitudeM": 14900,
     "velocityMs": 1695,
@@ -47,6 +48,10 @@
     {
       "l": "Apollo 11 Mission Report (NASA SP-238)",
       "u": "https://www.nasa.gov/history/alsj/a11/a11missionreport.html"
+    },
+    {
+      "l": "Touchdown time: NASA SP-4029, Apollo by the Numbers: LM lunar landing table (GMT of touchdown)",
+      "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-27_LM_Lunar_Landing.htm"
     }
   ]
 }

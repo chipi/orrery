@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Pável Popóvich", "surname": "Popóvich" }
+  ],
   "name": "Vostok 4",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "4728 kg de masa de lanzamiento; un solo cosmonauta",
+  "payload": "4728 kg de masa de lanzamiento",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "VUELO TRIPULADO EN ÓRBITA TERRESTRE · REALIZADA",
   "first": "Segunda mitad del primer vuelo dual — primera comunicación entre dos naves tripuladas",

@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Tom Stafford", "surname": "Stafford" },
+    { "name": "Vance Brand", "surname": "Brand" },
+    { "name": "Deke Slayton", "surname": "Slayton" }
+  ],
   "name": "Projeto de Teste Apollo-Soyuz (ASTP)",
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
   "payload": "Apollo CSM-111 (o último CSM Apollo de todos) + Soyuz 19 (7K-TM modificada); 14,4 t Apollo + 6,8 t Soyuz",
@@ -17,7 +22,7 @@
     {
       "met": 1.85,
       "label": "ACOPLAGEM",
-      "note": "Apollo + Soyuz 19 acoplam em 1975-07-17 16:09 UTC. Primeiro encontro + atracação US-URSS. Eclusa abre em 19:17 UTC; aperto de mão Stafford–Leonov ~3 horas depois (~22:19 UTC).",
+      "note": "Apollo + Soyuz 19 fazem o primeiro contato em 1975-07-17 16:09 UTC (acoplamento rígido ~16:12 UTC). Primeiro encontro + atracação US-URSS. Eclusa abre em 19:17 UTC; Stafford e Leonov apertam as mãos cerca de dois minutos depois (~19:19 UTC).",
       "type": "info"
     },
     {

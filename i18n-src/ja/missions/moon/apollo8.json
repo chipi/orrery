@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "フランク・ボーマン", "surname": "ボーマン" },
+    { "name": "ジム・ラヴェル", "surname": "ラヴェル" },
+    { "name": "ビル・アンダース", "surname": "アンダース" }
+  ],
   "name": "Apollo 8",
   "vehicle": "Saturn V (AS-503)",
   "payload": "打上げ質量 28833 kg（Apollo 8 CSM (CSM-103)、LMなし）",

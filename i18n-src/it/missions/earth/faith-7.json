@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Gordon Cooper", "surname": "Cooper" }
+  ],
   "name": "Faith 7 / MA-9",
   "vehicle": "Atlas LV-3B (MA-9)",
-  "payload": "Capsula Mercury n. 20 (1376 kg a secco); Gordon Cooper",
+  "payload": "Capsula Mercury n. 20 (1376 kg a secco)",
   "delta_v": "~9,4 km/s (LEO)",
   "dispatch": "Faith 7 chiuse Mercury, e lo fece nel modo più difficile. Gordon Cooper volò ventidue orbite nell'arco di un giorno e mezzo — più a lungo di tutti i precedenti voli Mercury messi insieme — e poi, nelle ore finali, il suo sistema di controllo automatico si guastò. Così pilotò a mano l'ingresso atmosferico, allineando la capsula rispetto all'orizzonte e alle stelle e accendendo i retrorazzi su un conto scandito a voce, e la fece ammarare molto vicino al bersaglio. Fu l'ultima volta che un americano orbitò da solo attorno alla Terra, e un'ultima parola degna di un programma costruito da piloti collaudatori: quando l'automazione cedette, il pilota la riportò a casa.",
   "type": "EQUIPAGGIO ORBITA TERRESTRE · COMPLETATA",

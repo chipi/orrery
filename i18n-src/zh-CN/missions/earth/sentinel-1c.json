@@ -1,0 +1,30 @@
+{
+  "name": "Sentinel-1C",
+  "vehicle": "Vega C（VV25航次）",
+  "payload": "Sentinel-1C，一颗C波段合成孔径雷达对地观测卫星",
+  "delta_v": "~9.8 km/s（极地近地轨道；估算）",
+  "type": "C波段雷达对地观测 · 运行中",
+  "first": "欧洲哥白尼雷达卫星，使Sentinel-1双星重新成对，搭乘Vega C复飞",
+  "description": "哥白尼计划的第三颗Sentinel-1雷达卫星Sentinel-1C，于2024年12月5日21:20 UTC搭乘Vega C（VV25航次）离开库鲁。这是该火箭的复飞：上一次Vega C飞行在2022年12月失利，原因是其Zefiro-40发动机的喷管出了问题，2024年5月和10月的点火试验验证了修复。升空约104分钟后，卫星分离进入693 km的太阳同步轨道，8分钟后ESA取得联系。它的C波段雷达可以穿透云层和黑夜。升空57小时后，它拍摄了第一批图像，对象是斯瓦尔巴群岛，随后进入在轨调试。发射时它与Sentinel-1A会合，接替了任务于2022年8月结束的Sentinel-1B。",
+  "events": [
+    {
+      "met": 0,
+      "label": "发射",
+      "note": "Vega C VV25从库鲁升空，2024年12月5日，21:20 UTC；Vega C复飞。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0722,
+      "label": "SENTINEL-1C分离",
+      "note": "升空后约104分钟，进入693 km的太阳同步轨道；8分钟后首次取得联系。",
+      "type": "nominal"
+    },
+    {
+      "met": 2.375,
+      "label": "首张雷达图像",
+      "note": "升空后57小时，拍摄斯瓦尔巴群岛；随后进入在轨调试。",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Vega C AVUM+上面级"
+}

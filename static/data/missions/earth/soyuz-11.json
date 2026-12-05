@@ -12,7 +12,12 @@
   "transit_days": 24,
   "round_trip": true,
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OKS; Dobrovolsky, Volkov, Patsayev",
+  "crew": [
+    { "name": "Georgy Dobrovolsky", "surname": "Dobrovolsky", "role": "commander" },
+    { "name": "Vladislav Volkov", "surname": "Volkov", "role": "flight-engineer" },
+    { "name": "Viktor Patsayev", "surname": "Patsayev", "role": "research-engineer" }
+  ],
+  "payload": "Soyuz 7K-OKS",
   "delta_v": "~7.8 km/s (LEO)",
   "data_quality": "good",
   "credit": "© Soviet space program — mission reports. Public domain / CC.",

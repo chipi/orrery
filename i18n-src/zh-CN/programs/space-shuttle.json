@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "3D Mir — 对接在空间站上的 Atlantis",
     "/earth": "地球 — 轨道与发射场",
     "/fleet?id=discovery": "航天器 — Space Shuttle 轨道器"
   },
@@ -113,6 +114,9 @@
     },
     "mission:sts-107": {
       "note": "在再入大气层时损毁，起因是发射时泡沫碎片击穿了机翼；七名乘组成员罹难，调查发现同样的组织性失误再次出现"
+    },
+    "mission:sts-71": {
+      "note": "航天飞机首次与 Mir 对接：Atlantis 于 1995 年 6 月 29 日与 Kristall 舱对接口相连，Mir-18 乘组返回地球而 Mir-19 乘组留下，这是首次由航天飞机完成空间站乘组轮换"
     }
   }
 }

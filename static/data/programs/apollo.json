@@ -139,7 +139,8 @@
       "linked_id": "lc-34",
       "ref": "fleet",
       "role": "launch-site"
-    }
+    },
+    { "linked_id": "apollo-soyuz", "ref": "mission", "year": 1975 }
   ],
   "related_programs": [
     "gemini",

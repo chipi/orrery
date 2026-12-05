@@ -88,7 +88,7 @@ test.describe('/library — outbound LEARN-link bill of links', () => {
     );
     const rows = block.locator('li[data-source-id]');
     await expect(rows).toHaveCount(4);
-    await expect(rows.nth(0).locator('p')).toContainText('within 0.6°');
+    await expect(rows.nth(0).locator('p')).toContainText('real elliptical orbit');
     await expect(rows.nth(3).locator('p')).toContainText('Horizons');
     for (const [i, id, path] of [
       [0, 'jpl-keplerian-elements', '/planets/approx_pos.html'],

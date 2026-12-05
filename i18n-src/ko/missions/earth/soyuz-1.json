@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "블라디미르 코마로프", "surname": "코마로프" }
+  ],
   "name": "Soyuz 1",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OK No.4; 블라디미르 코마로프",
+  "payload": "Soyuz 7K-OK No.4",
   "delta_v": "~7.8 km/s (저궤도)",
   "type": "유인 지구궤도 · 상실",
   "first": "첫 유인 Soyuz 비행 — 낙하산 고장으로 블라디미르 코마로프 사망(우주비행 중 발생한 최초의 사망)",

@@ -1,0 +1,131 @@
+{
+  "id": "spektr-rg",
+  "agency": "Roscosmos",
+  "agency_full": "Roscosmos and the Space Research Institute (IKI), with the German Aerospace Center (DLR) and the Max Planck Institute for Extraterrestrial Physics (MPE)",
+  "sector": "gov",
+  "dest": "L2",
+  "color": "#cc4444",
+  "year": 2019,
+  "status": "ACTIVE",
+  "departure_date": "2019-07-13",
+  "arrival_date": "2019-10-21",
+  "transit_days": 100,
+  "round_trip": false,
+  "vehicle": "Proton-M / Blok DM-03",
+  "payload": "Spektr-RG, about 2,712 kg: the Navigator bus carrying two X-ray telescopes, Germany's eROSITA and Russia's ART-XC",
+  "delta_v": "~12.5 km/s (to a transfer toward Sun–Earth L2; estimate)",
+  "data_quality": "good",
+  "credit": "Sources: RussianSpaceWeb, Spektr-RG launch (Proton-M with Blok DM-03 from Site 81, liftoff 15:30:56.955 Moscow time; DM-03 burns of 3 min 11 s from T+15:44 and 9 min 27 s from T+1:37:00); ILS, launch release (liftoff 3:30:57 p.m. Moscow time; separation at 5:30 p.m. Moscow time, about two hours later; a 100-day flight); Gunter's Space Page, Proton-M Blok-DM-03 (Proton no. 420, Baikonur LC-81/24); Predehl et al. 2021, The eROSITA X-ray telescope on SRG, A&A 656, A132 (2,712 kg; corrections on 22 July, 13.59 m/s, and 6 August, 3.49 m/s, a third \"not needed\"; the nominal orbit near L2 on day 100; among the orbit's design limits, up to about 920,000 km from L2 in the ecliptic and about 700,000 and 550,000 km toward the north and south ecliptic poles; the paper's abstract gives about 750,000 by 400,000 km, so the published sizes differ); RussianSpaceWeb, Spektr-RG (\"on October 21, 2019, ground control successfully inserted the spacecraft into orbit around L2\"; after Russia's full-scale invasion of Ukraine eROSITA was turned off and \"the remaining Russian instrument continued functioning\"); MPE, The X-ray sky opens to the world, 31 January 2024 (eRASS1, 12 December 2019 to 11 June 2020; \"the largest X-ray catalogue ever published\", about 900,000 sources, the German consortium's half of the sky); MPE, Statement on the status of the eROSITA instrument, 2 March 2022 (\"following the recommendation to freeze co-operation with Russia\", safe mode from 26 February 2022). Estimate: the delta-v (low Earth orbit plus a lunar-distance injection). Approximate on /fly: the rocket (a Proton-K with Blok D stands in for the Proton-M with Blok DM-03) and the corrections' times of day (not published, drawn as whole days). Schematic on /fly: the transfer path and the halo orbit's shape (its size is a reading of the paper's).",
+  "links": [
+    {
+      "l": "Spektr-RG — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Spektr-RG",
+      "t": "intro"
+    },
+    {
+      "l": "SRG — NASA HEASARC",
+      "u": "https://heasarc.gsfc.nasa.gov/docs/srg/",
+      "t": "core"
+    },
+    {
+      "l": "eROSITA — MPE",
+      "u": "https://www.mpe.mpg.de/eROSITA",
+      "t": "core"
+    },
+    {
+      "l": "The eROSITA X-ray telescope on SRG — A&A (arXiv)",
+      "u": "https://arxiv.org/abs/2104.13267",
+      "t": "core"
+    },
+    {
+      "l": "Spektr-RG launch — RussianSpaceWeb",
+      "u": "https://russianspaceweb.com/spektr-rg-launch-attempt2.html",
+      "t": "deep"
+    },
+    {
+      "l": "Spektr-RG — RussianSpaceWeb",
+      "u": "https://russianspaceweb.com/spektr_rg.html",
+      "t": "deep"
+    },
+    {
+      "l": "Proton with Spektr-RG observatory successfully launched from Baikonur — ILS",
+      "u": "https://www.ilslaunch.com/proton-with-spektr-rg-observatory-successfully-launched-from-baikonur/",
+      "t": "deep"
+    },
+    {
+      "l": "The X-ray sky opens to the world — MPE",
+      "u": "https://www.mpe.mpg.de/7989698/news20240131",
+      "t": "deep"
+    },
+    {
+      "l": "Statement on the status of the eROSITA instrument aboard Spektr-RG — MPE",
+      "u": "https://www.mpe.mpg.de/7856215/news20220303",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "proton-m",
+      "role": "launcher"
+    },
+    {
+      "id": "spektr-rg",
+      "role": "spacecraft"
+    },
+    {
+      "id": "baikonur-81",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Blok DM-03 upper stage",
+      "source": "RussianSpaceWeb and ILS: liftoff 12:30:57 UTC from Site 81, Baikonur; the Blok DM-03 burned 3 min 11 s from T+15:44 and 9 min 27 s from T+1:37:00, and released Spektr-RG at 17:30 Moscow time, about two hours after liftoff."
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch from Baikonur",
+        "description": "13 July 2019 at 12:30:57 UTC, Proton-M with a Blok DM-03 upper stage from Site 81."
+      },
+      {
+        "met_days": 0.01093,
+        "type": "launch",
+        "label": "Upper stage, first burn",
+        "description": "The Blok DM-03 fired for 3 min 11 s from 15 min 44 s after liftoff."
+      },
+      {
+        "met_days": 0.06736,
+        "type": "launch",
+        "label": "Upper stage, second burn",
+        "description": "A burn of 9 min 27 s from 1 h 37 min after liftoff, toward L2."
+      },
+      {
+        "met_days": 0.0827,
+        "type": "separation",
+        "label": "Spektr-RG separates",
+        "description": "Released at 17:30 Moscow time (14:30 UTC), about two hours after liftoff."
+      },
+      {
+        "met_days": 9,
+        "type": "tcm",
+        "label": "Course correction 1",
+        "description": "22 July: 13.59 m/s (time of day not published)."
+      },
+      {
+        "met_days": 24,
+        "type": "tcm",
+        "label": "Course correction 2",
+        "description": "6 August: 3.49 m/s (time of day not published)."
+      },
+      {
+        "met_days": 100,
+        "type": "edl_or_oi",
+        "label": "In orbit round L2",
+        "description": "On 21 October, day 100, ground control reported Spektr-RG in its halo orbit round L2; the third correction, planned for about day 40, had not been needed."
+      }
+    ]
+  }
+}

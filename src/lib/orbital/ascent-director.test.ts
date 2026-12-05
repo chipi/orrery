@@ -20,6 +20,7 @@ import {
   applySafeArea,
   ndcOf,
   TOWER_CLEAR_ALT_KM,
+  TOWER_UP_S,
   mulberry32,
   pickConditions,
   shotIndexAt,
@@ -92,10 +93,10 @@ describe('determinism', () => {
 });
 
 describe('variety', () => {
-  it('forty profiles: at least 38 distinct shot sequences', () => {
+  it('forty-five profiles: at least 43 distinct shot sequences', () => {
     const seqs = new Set(PROFILES.map((p) => sequence(planFor(p))));
-    expect(PROFILES.length).toBe(40);
-    expect(seqs.size).toBeGreaterThanOrEqual(38);
+    expect(PROFILES.length).toBe(45);
+    expect(seqs.size).toBeGreaterThanOrEqual(43);
   });
 
   it('Falcon 9: 200 seeds give at least 150 distinct sequences', () => {
@@ -283,14 +284,29 @@ describe('constraints over many generated sequences', () => {
     }
   });
 
-  it('boosters get the signature peel on the first staging', () => {
+  it('boosters get the peel or the view from above on the first staging', () => {
     const peels = plans.filter(
       ({ p }) => (p.profile.boosters?.count ?? 0) > 0 && p.id === 'sls-block-1',
     );
     expect(peels.length).toBeGreaterThan(0);
-    expect(peels.filter(({ plan }) => plan.shots.some((s) => s.id === 'booster_peel')).length).toBe(
-      peels.length,
-    );
+    const drop = (plan: DirectorPlan) =>
+      plan.shots.some((s) => s.id === 'booster_peel' || s.id === 'sep_above');
+    expect(peels.filter(({ plan }) => drop(plan)).length).toBe(peels.length);
+  });
+
+  it('W8 shot 7: some booster drops are seen from high above, never for a core-only stack', () => {
+    const boosted = plans.filter(({ p }) => (p.profile.boosters?.count ?? 0) > 0);
+    const above = boosted.flatMap(({ plan }) => plan.shots.filter((s) => s.id === 'sep_above'));
+    expect(above.length).toBeGreaterThan(0);
+    expect(boosted.some(({ plan }) => plan.shots.some((s) => s.id === 'booster_peel'))).toBe(true);
+    for (const s of above) {
+      expect(s.event).toBe('staging');
+      expect(s.ch!.el[0][1]).toBeGreaterThanOrEqual(60);
+    }
+    for (const { p, plan } of plans) {
+      if ((p.profile.boosters?.count ?? 0) > 0) continue;
+      expect(plan.shots.some((s) => s.id === 'sep_above')).toBe(false);
+    }
   });
 
   it('at x20 every beat survives and pool pieces are at least 3 s of screen time long', () => {
@@ -395,7 +411,8 @@ describe('framing', () => {
             const pose = directedPoseAt(plan, t, s, 1.2).pose;
             const fill = vehicleFill(pose, s, 1.2);
             checked++;
-            if (sh.id === 'wide_trail') {
+            // both are wide on purpose: the trail, and the stack small over the coast (W8 shot 7)
+            if (sh.id === 'wide_trail' || sh.id === 'sep_above') {
               expect(fill).toBeGreaterThan(0.2);
               expect(fill).toBeLessThan(0.45);
             } else {
@@ -509,7 +526,13 @@ describe('first seconds rise vertically (ground-relative)', () => {
     for (const [id, seed] of CFGS) {
       const p = byId(id);
       const lat = p.profile.launchSite?.lat ?? 28.5;
-      for (const opening of ['tower_clear', 'pad_wide', 'pad_dusk', 'overhead_drop'] as const) {
+      for (const opening of [
+        'tower_clear',
+        'pad_wide',
+        'pad_dusk',
+        'overhead_drop',
+        'straight_down',
+      ] as const) {
         const plan = planFor(p, { seed, force: { opening } });
         const xs: number[] = [];
         for (let t = 3; t <= 22; t += 1) {
@@ -627,7 +650,13 @@ describe('HUD-safe area (phones)', () => {
     for (const id of ['sls-block-1', 'space-shuttle-stack', 'atlas-v', 'falcon-9']) {
       const p = byId(id);
       const lat = p.profile.launchSite?.lat ?? 28.5;
-      for (const opening of ['tower_clear', 'pad_wide', 'pad_dusk', 'overhead_drop'] as const) {
+      for (const opening of [
+        'tower_clear',
+        'pad_wide',
+        'pad_dusk',
+        'overhead_drop',
+        'straight_down',
+      ] as const) {
         const plan = planFor(p, { seed: 3, force: { opening } });
         for (let t = 0; t <= 21; t += 1.5) {
           const s = groundRelative(sampleAscentAt(p.summary.states, t), lat);
@@ -650,7 +679,13 @@ describe('HUD-safe area (phones)', () => {
     for (const id of ['sls-block-1', 'space-shuttle-stack', 'falcon-9']) {
       const p = byId(id);
       const lat = p.profile.launchSite?.lat ?? 28.5;
-      for (const opening of ['tower_clear', 'pad_wide', 'pad_dusk', 'overhead_drop'] as const) {
+      for (const opening of [
+        'tower_clear',
+        'pad_wide',
+        'pad_dusk',
+        'overhead_drop',
+        'straight_down',
+      ] as const) {
         const plan = planFor(p, { seed: 3, force: { opening } });
         for (let t = 3; t <= 21; t += 2) {
           const s = groundRelative(sampleAscentAt(p.summary.states, t), lat);
@@ -791,5 +826,95 @@ describe('reduced motion', () => {
     const b = directedPoseAt(plan, sq.tEnd - 0.1, s, 1.2).pose.fov;
     expect(a).toBeCloseTo(b, 6);
     expect(a).toBeLessThan(30);
+  });
+});
+
+describe('liftoff straight down (W8 shot 13)', () => {
+  it('a share of the Saturn V launches open on it, no other rocket does', () => {
+    const sat = new Set<string>();
+    let n = 0;
+    for (let s = 0; s < 40; s++) {
+      const o = planFor(byId('saturn-v'), { seed: s }).opening;
+      sat.add(o);
+      if (o === 'straight_down') n++;
+    }
+    expect(n).toBeGreaterThan(8);
+    expect(n).toBeLessThan(32);
+    for (let s = 0; s < 40; s++)
+      expect(planFor(byId('falcon-9'), { seed: s }).opening).not.toBe('straight_down');
+  });
+
+  it('looks steeply down from just over the nose, riding up with the stack, over pad smoke', () => {
+    const p = byId('saturn-v');
+    const lat = p.profile.launchSite?.lat ?? 28.5;
+    const plan = planFor(p, { seed: 1, force: { opening: 'straight_down' } });
+    const at = (t: number) =>
+      directedPoseAt(plan, t, groundRelative(sampleAscentAt(p.summary.states, t), lat), 1.2).pose;
+    const range = (t: number) => {
+      const q = at(t);
+      return Math.hypot(q.tx - q.px, q.ty - q.py, q.tz - q.pz);
+    };
+    for (const t of [1, 10, 20]) {
+      const q = at(t);
+      const down = (q.py - q.ty) / Math.hypot(q.tx - q.px, q.ty - q.py, q.tz - q.pz);
+      expect(down, `T+${t}`).toBeGreaterThan(Math.sin((75 * Math.PI) / 180));
+    }
+    // Close all through: the nose stays large.
+    expect(range(20)).toBeLessThan(range(1) * 1.5);
+    expect(at(20).py).toBeGreaterThan(at(20).ty);
+    // The smoke the shot is about is always there.
+    expect(plan.conditions.padSmoke).toBe(true);
+  });
+});
+
+// W8 shot 14: Apollo 11's countdown from the foot of the umbilical tower.
+describe('up the umbilical tower in the countdown (W8 shot 14)', () => {
+  const sv = byId('saturn-v');
+  it('opens the plan with the countdown shot only when asked, ending at T-0', () => {
+    const plan = planFor(sv, { towerUp: true, missionId: 'apollo11' });
+    expect(plan.shots[0].id).toBe('tower_up');
+    expect(plan.shots[0].tStart).toBe(-TOWER_UP_S);
+    expect(plan.shots[0].tEnd).toBe(0);
+    expect(plan.shots[1].tStart).toBe(0);
+    expect(plan.shots[1].blendInS).toBe(0);
+    expect(planFor(sv, { missionId: 'apollo11' }).shots[0].id).not.toBe('tower_up');
+  });
+
+  it('keeps the tower on the left of frame, as in the film, whatever the seed (W8-S23g)', () => {
+    const vehLen = 0.1106;
+    const s0 = { ...sampleAscentAt(sv.summary.states, 0), t: -6 };
+    for (const seed of [1, 2, 3, 7, 11, 42]) {
+      const plan = planFor(sv, { towerUp: true, missionId: 'apollo11', seed });
+      const { pose } = directedPoseAt(plan, -6, s0, vehLen);
+      // screen-right of a camera looking along f is (-fz, fx) in x-z; the tower (+x) must fall left
+      const fx = pose.tx - pose.px;
+      const fz = pose.tz - pose.pz;
+      const towerX = 0.2 * vehLen;
+      expect((towerX - pose.px) * -fz + (0 - pose.pz) * fx).toBeLessThan(0);
+    }
+  });
+
+  it('stands low beside the tower and the stack and looks up them', () => {
+    const plan = planFor(sv, { towerUp: true, missionId: 'apollo11' });
+    const vehLen = 0.1106;
+    const s0 = sampleAscentAt(sv.summary.states, 0);
+    for (const t of [-11, -6, -1]) {
+      const { pose } = directedPoseAt(plan, t, { ...s0, t }, vehLen);
+      // to the side of the line from the stack to the tower (22 m out on +x), low
+      expect(Math.abs(pose.pz)).toBeGreaterThan(0.04);
+      // low on the tower: the director keeps every camera 15 m up, about the launcher deck's height
+      expect(pose.py).toBeLessThan(0.02);
+      // looking up the stack
+      expect(pose.ty).toBeGreaterThan(pose.py + 0.02);
+    }
+    // a phone's safe area does not push it back off the tower to fit the whole stack
+    const phone = { top: 0.12, bottom: 0.2, aspect: 390 / 844 };
+    const onPhone = directedPoseAt(plan, -6, { ...s0, t: -6 }, vehLen, null, phone).pose;
+    const bare = directedPoseAt(plan, -6, { ...s0, t: -6 }, vehLen).pose;
+    expect(onPhone.px).toBeCloseTo(bare.px, 9);
+    expect(onPhone.py).toBeCloseTo(bare.py, 9);
+    const early = directedPoseAt(plan, -11, { ...s0, t: -11 }, vehLen).pose;
+    const late = directedPoseAt(plan, -1, { ...s0, t: -1 }, vehLen).pose;
+    expect(late.ty).toBeGreaterThan(early.ty);
   });
 });

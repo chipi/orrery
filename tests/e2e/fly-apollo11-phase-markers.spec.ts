@@ -45,12 +45,14 @@ async function loadApollo11(page: Page): Promise<void> {
   // built AND the animate loop has written its first frame of screen
   // positions. Wait on the overlay before any marker query.
   const overlay = page.locator('[data-testid="phase-markers-overlay"]');
-  await expect(overlay).toBeVisible({ timeout: 10_000 });
+  // On touch, expandFlyHud skips the opening, and the departure shot that follows leaves no
+  // marker on screen for ~10 s locally, longer on the CI runner (docker-e2e 0.9.12: flaky at 10 s).
+  await expect(overlay).toBeVisible({ timeout: 30_000 });
   // The overlay mounts with the markers, a frame before the camera has framed them: wait for
   // the first frame that projects one on screen.
   await expect
     .poll(async () => Number(await overlay.getAttribute('data-on-screen-count')), {
-      timeout: 10_000,
+      timeout: 30_000,
     })
     .toBeGreaterThan(0);
 }
@@ -66,6 +68,8 @@ test.beforeEach(({ page: _page }, testInfo) => {
 });
 
 test.describe('/fly Apollo 11 — phase markers (GH #107 reference)', () => {
+  // Room for the load helper's departure-shot wait (up to 30 s) on top of the test itself.
+  test.describe.configure({ timeout: 60_000 });
   test('all 8 flight-event markers exist in the overlay (logical count)', async ({ page }) => {
     await loadApollo11(page);
     // Authoritative count = the COMPUTED markers (phaseMarkerScreens

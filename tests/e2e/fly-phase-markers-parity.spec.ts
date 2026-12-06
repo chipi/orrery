@@ -106,9 +106,11 @@ test.describe('/fly phase-marker parity smoke (#107 Step 6i)', () => {
       // Allow a brief beat for the animate loop to write phaseMarkerScreens.
       await page.waitForTimeout(800);
 
-      // 1. Overlay is mounted.
+      // 1. Overlay is mounted. Right after a SKIP (touch: expandFlyHud skips the opening) the
+      // departure shot leaves no marker on screen for about 10 s (Mariner 4: 2.5 s to 12.7 s, on
+      // desktop too), so the overlay is absent that long by design.
       const overlay = page.locator('[data-testid="phase-markers-overlay"]');
-      await expect(overlay).toBeVisible({ timeout: 10_000 });
+      await expect(overlay).toBeVisible({ timeout: 20_000 });
 
       // 2. data-marker-count > 0.
       const count = await overlay.getAttribute('data-marker-count');

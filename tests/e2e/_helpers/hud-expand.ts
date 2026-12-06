@@ -121,11 +121,25 @@ export async function dismissFlyOpening(page: Page): Promise<void> {
   // no-op, leaving the overlay to appear and swallow the MISSION tap. Wait a
   // bounded grace for the SKIP affordance; absent after it → no overlay.
   await skip.waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
-  if ((await skip.count()) && (await skip.isVisible().catch(() => false))) {
+  // Until the ?mission= JSON lands the page shows the default scenario, and that scenario has an
+  // opening of its own. A SKIP on it is undone when the mission applies and arms a fresh opening
+  // (0.9.12: SKIP at 0.6 s, the JSON at 0.57 s; the real opening then held the MISSION tab for
+  // its full 22 s on landscape). So skip again when an opening that went away is back within the
+  // second. One that never went away (an Earth-orbit SKIP goes straight into the launch) is left.
+  for (let i = 0; i < 3; i++) {
+    if (!(await skip.count()) || !(await skip.isVisible().catch(() => false))) return;
     await skip.click({ timeout: 5_000 }).catch(() => {});
-    // Wait for the overlay to actually tear down before returning so the
-    // MISSION tab underneath is tappable.
-    await skip.waitFor({ state: 'detached', timeout: 3_000 }).catch(() => {});
+    // Wait for the overlay to actually tear down so the MISSION tab underneath is tappable.
+    const gone = await skip
+      .waitFor({ state: 'detached', timeout: 3_000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!gone) return;
+    const back = await skip
+      .waitFor({ state: 'visible', timeout: 1_000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!back) return;
   }
 }
 

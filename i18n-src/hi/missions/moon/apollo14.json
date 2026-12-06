@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "एलन शेपर्ड", "surname": "शेपर्ड" },
+    { "name": "स्टुअर्ट रूसा", "surname": "रूसा" },
+    { "name": "एडगर मिशेल", "surname": "मिशेल" }
+  ],
   "name": "Apollo 14",
   "vehicle": "Saturn V (AS-509)",
   "payload": "46305 kg प्रक्षेपित (CSM Kitty Hawk (CSM-110) + LM Antares (LM-8))",

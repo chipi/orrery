@@ -1,0 +1,66 @@
+{
+  "name": "Euclid",
+  "vehicle": "Falcon 9",
+  "payload": "Euclid, 1.988 kg com seu propelente e o adaptador: um telescópio de 1,2 m que alimenta um gerador de imagens de luz visível e um espectrômetro e fotômetro do infravermelho próximo",
+  "delta_v": "~12,5 km/s (para uma transferência rumo ao ponto L2 Sol-Terra; estimativa)",
+  "type": "LEVANTAMENTO DO UNIVERSO ESCURO · ATIVO",
+  "first": "A primeira missão científica da ESA a enviar seus dados para casa pela banda K de 26 GHz a partir do ponto L2 Sol-Terra",
+  "description": "Euclid, o telescópio de levantamento da ESA para a matéria escura e a energia escura, deixou Cabo Canaveral em um Falcon 9 em 1º de julho de 2023 às 15:12 UTC. O primeiro estágio pousou no navio-drone A Shortfall of Gravitas cerca de oito minutos depois; o segundo estágio queimou duas vezes e soltou o Euclid 41 minutos após a decolagem, a caminho do ponto L2 Sol-Terra, a cerca de 1,5 milhão de km além da Terra, no lado oposto ao Sol. No dia seguinte ele fez sua primeira correção de curso, de 2,14 m/s. Em julho a equipe aqueceu sua óptica para expulsar o gelo, ligou os instrumentos e tirou as primeiras imagens de teste; uma segunda correção, muito menor, veio cerca de três semanas após o lançamento. O Euclid não precisou de uma queima de inserção no fim: sua trajetória o levou a uma grande órbita de halo ao redor de L2, e no fim de julho a ESA o deu como chegado à órbita de destino. De lá ele mapeia bilhões de galáxias para rastrear como a matéria escura e a energia escura moldaram o Universo.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANÇAMENTO",
+      "note": "Falcon 9 de SLC-40, Cabo Canaveral, 1º de julho de 2023, 15:12 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00556,
+      "label": "PRIMEIRO ESTÁGIO POUSA",
+      "note": "No navio-drone A Shortfall of Gravitas, cerca de 8 min após a decolagem.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.02847,
+      "label": "EUCLID SE SEPARA",
+      "note": "Às 15:53 UTC, 41 min após a decolagem.",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "CORREÇÃO DE CURSO 1",
+      "note": "2 de julho: 2,14 m/s para ajustar o lançamento.",
+      "type": "nominal"
+    },
+    {
+      "met": 3,
+      "label": "DEGELO",
+      "note": "4 a 8 de julho: a óptica foi aquecida para expulsar o gelo.",
+      "type": "nominal"
+    },
+    {
+      "met": 10,
+      "label": "INSTRUMENTOS ACORDAM",
+      "note": "11 a 12 de julho: o gerador de imagens de luz visível foi ligado.",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "PRIMEIRAS IMAGENS DE TESTE",
+      "note": "15 a 18 de julho: as primeiras imagens de engenharia.",
+      "type": "nominal"
+    },
+    {
+      "met": 21,
+      "label": "CORREÇÃO DE CURSO 2",
+      "note": "Cerca de três semanas após o lançamento: 0,19 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 26.37,
+      "label": "EM L2",
+      "note": "Fim de julho: em sua órbita de halo, alcançada sem queima de inserção.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "segundo estágio do Falcon 9"
+}

@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Tom Stafford", "surname": "Stafford" },
+    { "name": "Vance Brand", "surname": "Brand" },
+    { "name": "Deke Slayton", "surname": "Slayton" }
+  ],
   "name": "Programma test Apollo-Soyuz (ASTP)",
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
   "payload": "Apollo CSM-111 (l'ultimo CSM Apollo di sempre) + Soyuz 19 (7K-TM modificata); 14,4 t Apollo + 6,8 t Soyuz",
@@ -17,7 +22,7 @@
     {
       "met": 1.85,
       "label": "ATTRACCO",
-      "note": "Apollo + Soyuz 19 si agganciano il 1975-07-17 16:09 UTC. Primo rendezvous + aggancio USA-URSS. Portello aperto alle 19:17 UTC; stretta di mano Stafford–Leonov ~3 ore dopo (~22:19 UTC).",
+      "note": "Apollo + Soyuz 19 stabiliscono il primo contatto il 1975-07-17 16:09 UTC (aggancio rigido ~16:12 UTC). Primo rendezvous + aggancio USA-URSS. Portello aperto alle 19:17 UTC; Stafford e Leonov si stringono la mano circa due minuti dopo (~19:19 UTC).",
       "type": "info"
     },
     {

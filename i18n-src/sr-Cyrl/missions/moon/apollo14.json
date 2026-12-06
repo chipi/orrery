@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Алан Шепард", "surname": "Шепард" },
+    { "name": "Стјуарт Руса", "surname": "Руса" },
+    { "name": "Едгар Мичел", "surname": "Мичел" }
+  ],
   "name": "Apollo 14",
   "vehicle": "Saturn V (AS-509)",
   "payload": "Лансирана маса 46305 kg (CSM Kitty Hawk (CSM-110) + LM Antares (LM-8))",

@@ -57,9 +57,11 @@ export function heliocentricSpeed(rAu: number, aTransferAu: number): number {
 
 // ─── Distance helpers ───────────────────────────────────────────────
 
-/** Euclidean distance between two heliocentric positions (AU). */
+/** Euclidean distance between two heliocentric positions (AU), out of the ecliptic too: at one
+ *  light-day Voyager 1 is 99 AU north of it, and the in-plane distance read 21,200 million km from
+ *  Earth instead of 25,900. */
 export function distanceBetween(a: Vec2, b: Vec2): number {
-  return Math.hypot(a.x - b.x, a.z - b.z);
+  return Math.hypot(a.x - b.x, (a.y ?? 0) - (b.y ?? 0), a.z - b.z);
 }
 
 /** AU → km. */

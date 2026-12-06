@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "ガス・グリソム", "surname": "グリソム" },
+    { "name": "ジョン・ヤング", "surname": "ヤング" }
+  ],
   "name": "Gemini 3 / GT-3",
   "vehicle": "Titan II GLV (GT-3)",
-  "payload": "Gemini 3 'Molly Brown'；ガス・グリソムとジョン・ヤング",
+  "payload": "Gemini 3 'Molly Brown'",
   "delta_v": "~7.8 km/s（低軌道）",
   "type": "有人地球周回 · 飛行済み",
   "first": "初の有人Gemini、クルーによる初の軌道変更",

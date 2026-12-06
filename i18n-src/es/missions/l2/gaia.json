@@ -1,0 +1,54 @@
+{
+  "name": "Gaia",
+  "vehicle": "Soyuz-STB/Fregat-MT",
+  "payload": "Gaia, 2034 kg en el despegue: dos telescopios que comparten un plano focal de 106 CCD, tras un escudo solar de 10,5 m",
+  "delta_v": "~12,5 km/s (hacia una transferencia al punto L2 Sol-Tierra; estimación)",
+  "type": "MAPA ESTELAR DE LA VÍA LÁCTEA · REALIZADA",
+  "first": "Construyó lo que la ESA llama el mapa 3D más grande y preciso de la Vía Láctea",
+  "description": "Gaia, el observatorio cartógrafo de estrellas de la ESA, partió de Kourou, en la Guayana Francesa, en un Soyuz con una etapa superior Fregat el 19 de diciembre de 2013 a las 09:12 UTC. La Fregat se encendió dos veces, con una fase de inercia de unos nueve minutos entre ambas, y liberó a Gaia 42 minutos después del despegue rumbo al punto L2 Sol-Tierra, a unos 1,5 millones de km más allá de la Tierra, en el lado opuesto al Sol. Una hora y media después del lanzamiento, Gaia se había orientado hacia el Sol y había desplegado su escudo solar de 10,5 m en una secuencia automática de diez minutos, y el 20 de diciembre una maniobra de 23,5 m/s ajustó el lanzamiento. A diferencia de Webb y Euclid, Gaia tenía que hacer un gran encendido al final: un encendido de casi dos horas en la noche del 7 de enero de 2014 y otro pequeño el 14 de enero, 166,3 m/s en total, lo situaron en una órbita de Lissajous alrededor de L2. Desde allí catalogó casi dos mil millones de objetos, la mayoría estrellas de nuestra Galaxia, y midió las distancias y los movimientos de la mayoría de ellos, hasta que la ESA lo apagó en marzo de 2025.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DESPEGUE",
+      "note": "Soyuz-STB/Fregat-MT (VS06) desde la rampa ELS, Kourou, 19 de diciembre de 2013, 09:12 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.001366,
+      "label": "SE SEPARAN LOS PROPULSORES",
+      "note": "Los cuatro propulsores laterales se desprendieron 1 min 58 s después del despegue.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.029155,
+      "label": "GAIA SE SEPARA",
+      "note": "41 min 59 s después del despegue, tras dos encendidos de la Fregat.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0611,
+      "label": "ESCUDO SOLAR DESPLEGADO",
+      "note": "Desplegado en 10 min, listo unos 88 min después del lanzamiento.",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "CORRECCIÓN DE RUMBO",
+      "note": "20 de diciembre: 23,5 m/s para ajustar el lanzamiento.",
+      "type": "nominal"
+    },
+    {
+      "met": 19.5,
+      "label": "ENCENDIDO DE INSERCIÓN EN L2",
+      "note": "Noche del 7 de enero de 2014: un encendido de casi dos horas.",
+      "type": "nominal"
+    },
+    {
+      "met": 26.26,
+      "label": "INSERCIÓN COMPLETADA",
+      "note": "14 de enero, hacia las 15:30 UTC: 166,3 m/s en total.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "etapa superior Fregat"
+}

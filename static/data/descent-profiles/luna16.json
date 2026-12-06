@@ -6,6 +6,7 @@
     "lat": -0.5137,
     "lon": 56.3638
   },
+  "touchdownUtc": "1970-09-20T05:18:00Z",
   "entryState": {
     "altitudeM": 15100,
     "velocityMs": 1692,
@@ -49,6 +50,10 @@
     {
       "l": "Luna 16 — NSSDC spacecraft record",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-072A"
+    },
+    {
+      "l": "Touchdown time: NASA NSSDCA, Soviet Missions to the Moon: landed 05:18 UT",
+      "u": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunarussr.html"
     }
   ]
 }

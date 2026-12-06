@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Гас Гриссом", "surname": "Гриссом" },
+    { "name": "Джон Янг", "surname": "Янг" }
+  ],
   "name": "Gemini 3 / GT-3",
   "vehicle": "Titan II GLV (GT-3)",
-  "payload": "Gemini 3 «Molly Brown»; Гас Гриссом и Джон Янг",
+  "payload": "Gemini 3 «Molly Brown»",
   "delta_v": "~7,8 км/с (LEO)",
   "type": "ПИЛОТИРУЕМЫЙ ПОЛЁТ НА ОКОЛОЗЕМНОЙ ОРБИТЕ · ВЫПОЛНЕНА",
   "first": "Первый пилотируемый Gemini; первый орбитальный маневр экипажа",

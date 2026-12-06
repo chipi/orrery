@@ -1,0 +1,114 @@
+{
+  "id": "xmm-newton",
+  "agency": "ESA",
+  "agency_full": "European Space Agency, with instruments built by institutes in ESA member states",
+  "sector": "gov",
+  "dest": "EARTH",
+  "color": "#003247",
+  "year": 1999,
+  "status": "ACTIVE",
+  "departure_date": "1999-12-10",
+  "arrival_date": "2000-01-19",
+  "transit_days": 40,
+  "round_trip": false,
+  "vehicle": "Ariane 5G (V504)",
+  "payload": "XMM-Newton, 3.8 t: three X-ray telescopes, each of 58 nested mirror shells, with an optical monitor alongside",
+  "delta_v": "~12 km/s (to its high ellipse; estimate)",
+  "data_quality": "good",
+  "credit": "Sources: ESA, A faultless launch (lift-off at 14:32 GMT on 10 December 1999; released twenty-nine minutes after liftoff into a perigee of 825.6 km and an apogee of 113,946 km); ESA, XMM into operational orbit (released at 826 km; perigee burns of 53 and 98 min on the first orbit, 40 min on the second and 55 min for the final manoeuvre; perigee raised to 7,000 km, apogee 114,000 km; operational orbit by 16 December after fine-tuning the apogee on orbit 4); ESA, XMM-Newton fact sheet (launch 10-Dec-1999 14:32 UT; launch mass 3,800 kg; 48-hour elliptical orbit, 40 deg, apogee 114,000 km, perigee 7,000 km, the orbit as reached in 1999, which has drifted since; the biggest scientific satellite ever built in Europe; named after Newton, who invented spectroscopy); ESA, A faultless launch also notes the renaming to XMM-Newton in February 2000; ESA, PR 07-2000 (the payloads switched on one after another from 4 January 2000; all three EPIC cameras used in turn between 19 and 24 January; first images shown on 9 February); ESA, Extended life for ESA's science missions (7 March 2023: operations to the end of 2026, indicatively to 2029); Wikipedia, List of Ariane launches (flight 504 an Ariane 5G). Estimate: the delta-v. Not published on a page read: the second of liftoff and Ariane 504's flight sequence; the rocket on /fly is the Ariane 5G+ profile (flight 504 flew an Ariane 5G). Revolutions: about 20 over the 40 days, about 3 while the perigee was raised (the injection ellipse is about 44.5 h) and about 17 on the 48 h working orbit. The coast flies the working orbit throughout.",
+  "links": [
+    {
+      "l": "XMM-Newton — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/XMM-Newton",
+      "t": "intro"
+    },
+    {
+      "l": "XMM-Newton — ESA",
+      "u": "https://www.esa.int/Science_Exploration/Space_Science/XMM-Newton",
+      "t": "core"
+    },
+    {
+      "l": "XMM-Newton fact sheet — ESA",
+      "u": "https://sci.esa.int/xmm-newton/47370-fact-sheet",
+      "t": "core"
+    },
+    {
+      "l": "A faultless launch — ESA",
+      "u": "https://sci.esa.int/web/xmm-newton/-/38447-10-december-launch",
+      "t": "deep"
+    },
+    {
+      "l": "XMM into operational orbit — ESA",
+      "u": "https://sci.esa.int/web/xmm-newton/-/13159-xmm-into-operational-orbit",
+      "t": "deep"
+    },
+    {
+      "l": "ESA's X-ray space observatory XMM takes first pictures — ESA",
+      "u": "https://sci.esa.int/web/xmm-newton/-/13197-pr-07-2000-esa-s-x-ray-space-observatory-xmm-takes-first-pictures",
+      "t": "deep"
+    },
+    {
+      "l": "List of Ariane launches (1990–1999) — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/List_of_Ariane_launches_(1990%E2%80%931999)",
+      "t": "deep"
+    },
+    {
+      "l": "XMM-Newton users handbook: the orbit — NASA HEASARC",
+      "u": "https://heasarc.gsfc.nasa.gov/docs/xmm/uhb/orbit.html",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "ariane-5",
+      "role": "launcher"
+    },
+    {
+      "id": "xmm-newton",
+      "role": "spacecraft"
+    },
+    {
+      "id": "kourou-ela-3",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Ariane 5 upper stage (EPS)",
+      "source": "ESA: lift-off at 14:32 GMT on 10 December 1999 on Ariane 5 flight 504 from Kourou; released twenty-nine minutes after liftoff. The flight sequence is not on a page read."
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch from Kourou",
+        "description": "10 December 1999 at 14:32 UTC, Ariane 5 flight 504."
+      },
+      {
+        "met_days": 0.0201,
+        "type": "separation",
+        "label": "XMM separates",
+        "description": "Twenty-nine minutes after liftoff, 826 km up, on an ellipse reaching 113,946 km."
+      },
+      {
+        "met_days": 1.9,
+        "type": "phasing",
+        "label": "Raising the perigee",
+        "description": "On the first orbit two burns of 53 and 98 minutes raised the low point to 4,900 km; two more followed on the next orbits."
+      },
+      {
+        "met_days": 6,
+        "type": "phasing",
+        "label": "Working orbit",
+        "description": "By 16 December it was on its working orbit: 7,000 by 114,000 km, 40 degrees, 48 hours."
+      },
+      {
+        "met_days": 40,
+        "type": "phasing",
+        "label": "EPIC first views",
+        "description": "From 19 to 24 January 2000 its three EPIC X-ray cameras took turns at their first views of the sky."
+      }
+    ]
+  }
+}

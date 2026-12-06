@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "David Scott", "surname": "Scott" },
+    { "name": "Alfred Worden", "surname": "Worden" },
+    { "name": "James Irwin", "surname": "Irwin" }
+  ],
   "name": "Apollo 15",
   "vehicle": "Saturn V (AS-510)",
   "payload": "48599 kg lançados (CSM Endeavour (CSM-112) + LM Falcon (LM-10))",

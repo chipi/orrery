@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Џејмс Мекдивит", "surname": "Мекдивит" },
+    { "name": "Ед Вајт", "surname": "Вајт" }
+  ],
   "name": "Gemini 4 / GT-4",
   "vehicle": "Titan II GLV (GT-4)",
-  "payload": "Gemini 4; Џејмс Мекдивит и Ед Вајт",
+  "payload": "Gemini 4",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "ОРБИТА ЗЕМЉЕ СА ПОСАДОМ · ОБАВЉЕНА",
   "first": "Прва америчка шетња свемиром (Ед Вајт)",

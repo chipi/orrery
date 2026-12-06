@@ -40,6 +40,7 @@
   ],
   "linked_missions": [
     "sts-1",
+    "chandra",
     "sts-107"
   ],
   "flights": [
@@ -61,7 +62,7 @@
     },
     {
       "mission_id": "sts-107",
-      "flight_designation": "STS-107 (2003-01-16) · LOST on re-entry 2003-02-01 — foam strike breached the RCC left-wing leading edge; all 7 crew (Husband, McCool, Anderson, Brown, Chawla, Clark, Ramon) perished"
+      "flight_designation": "STS-107 (2003-01-16) · LOST on re-entry 2003-02-01 — foam strike breached the RCC left-wing leading edge; all 7 crew (Rick Husband, William C. McCool, Michael P. Anderson, David M. Brown, Kalpana Chawla, Laurel Clark, Ilan Ramon) perished"
     }
   ],
   "specs": {

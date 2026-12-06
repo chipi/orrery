@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 2",
+  "vehicle": "Spectrum (Flug 2)",
+  "payload": "Fünf CubeSats (CyBEEsat, TriSat-S, Platform 6, FramSat-1, SpaceTeamSat1) und Dcubeds Experiment „Let It Go“, das an der Stufe blieb; Massen nicht veröffentlicht",
+  "delta_v": "Nicht veröffentlicht; eine Transferbahn von 180 x 500 km, auf etwa 500 km zirkularisiert, sonnensynchron",
+  "type": "ORBITALRAKETENFLUG · CUBESATS AUSGESETZT",
+  "first": "Isars erster Start in die Umlaufbahn; die ESA nennt ihn den ersten Start in die Umlaufbahn vom europäischen Festland",
+  "description": "Die Spectrum von Isar Aerospace, eine zweistufige, 28 m hohe Rakete mit neun Aquila-Triebwerken in der ersten und einem Vakuum-Aquila in der zweiten Stufe, flog ihre zweite Mission „Onward and Upward“ am 5. September 2026 vom Andøya Spaceport in Norwegen und hob um 20:12 UTC (22:12 Ortszeit) ab, ihr erster Nachtstart. Die Rakete brachte ihre Nutzlast auf eine Transferbahn von 180 x 500 km, und die Oberstufe zirkularisierte sie danach auf etwa 500 km, das sonnensynchrone Ziel; die Satelliten wurden etwa zwei Stunden nach dem Start ausgesetzt. An Bord waren fünf CubeSats, die über den DLR Microlauncher Competition mit Unterstützung von ESA Boost! ausgewählt wurden: CyBEEsat (TU Berlin, Deutschland), TriSat-S (Universität Maribor, Slowenien), Platform 6 (EnduroSat, Bulgarien), FramSat-1 (NTNU, Norwegen) und SpaceTeamSat1 (TU Wien Space Team, Österreich), dazu Dcubeds Experiment „Let It Go“ (Deutschland), das sich nicht trennte und an der Stufe blieb. Die ESA nannte den Start den ersten in die Umlaufbahn vom europäischen Festland. Flug 1 war im März 2025 30 Sekunden nach dem Start verloren gegangen; dieser Start wurde 2026 zuvor mehrmals abgesagt (Fehler im Fluidsystem, ein Leck, Wetter und ein Boot in der Sperrzone).",
+  "events": [
+    {
+      "met": 0,
+      "label": "ABHEBEN",
+      "note": "Spectrum hebt am 5. September 2026 um 20:12 UTC (22:12 Ortszeit) vom Andøya Spaceport ab, ihr erster Nachtstart.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0833,
+      "label": "SATELLITEN AUSGESETZT",
+      "note": "Etwa zwei Stunden nach dem Start werden die fünf CubeSats auf etwa 500 km ausgesetzt (Isar, über Space.com); das Experiment „Let It Go“ bleibt an der Stufe.",
+      "type": "nominal"
+    }
+  ]
+}

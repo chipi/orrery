@@ -2,6 +2,40 @@
   "schema_version": 1,
   "entries": [
     {
+      "id": "jpl-horizons-sun",
+      "name": "NASA JPL · Horizons (spacecraft paths, small bodies and the Sun's position)",
+      "catalog": "JPL Horizons on-line ephemeris system — spacecraft positions and small-body osculating elements (heliocentric ecliptic J2000), and the Sun's apparent right ascension and declination, daily for 2026 (DE441)",
+      "version": "snapshot",
+      "category": "planetary-model",
+      "description": "The iconic mission paths in /explore come from Horizons' reconstructed spacecraft positions: 14 craft from Pioneer 10 to JUICE, every flyby on its real date, and where each craft is today. Giotto, Vega 1 and 2 and Venera 13, which Horizons does not carry, are drawn through the Horizons positions of the planets and comets they met. The dwarf planets, comets and asteroids and ʻOumuamua move on Horizons orbits too (a snapshot of each body's elements every two years, 1970 to 2040), and Pluto on its Horizons orbit. /fly flies 23 craft on the same Horizons positions, from Pioneer 10 to Europa Clipper (reconstructed from tracking to date, the planned trajectory ahead for craft still flying); a mission Horizons does not carry flies coasting two-body (Lambert) arcs between the real positions of the bodies it met, on the mission's dates. The Sun's apparent position (right ascension and declination) for every day of 2026, from JPL's Horizons system (DE441), kept as a snapshot. A deep-sky object's IN THE SKY tab reads it to find the months in which the object stands at least 20° up while the Sun is more than 18° below the horizon, and for how many hours. The month windows are checked against Horizons tables for four sites and the US Naval Observatory's celestial-navigation service.",
+      "source_url": "https://ssd.jpl.nasa.gov/horizons/",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy",
+      "license_rationale": "JPL/NASA reference data is US-Government public domain (same basis as the Physics Lab constants entry).",
+      "used_on": [
+        "explore",
+        "fly",
+        "plan"
+      ]
+    },
+    {
+      "id": "jpl-keplerian-elements",
+      "name": "NASA JPL · Planetary positions (Keplerian elements)",
+      "catalog": "JPL Solar System Dynamics — approximate positions of the planets, Keplerian elements (Standish)",
+      "category": "planetary-model",
+      "description": "JPL's approximate Keplerian elements for the positions of the planets (Standish). /explore places every planet with them: where it really is on the date shown, on its real elliptical orbit. /fly and /plan place the planets with them too, in 3D, and /plan's launch windows are solved between those positions; the Physics Lab computes from these elements.",
+      "source_url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy",
+      "license_rationale": "JPL/NASA reference data is US-Government public domain (same basis as the Physics Lab constants entry).",
+      "used_on": [
+        "explore",
+        "fly",
+        "plan",
+        "lab"
+      ]
+    },
+    {
       "id": "hyg-v41",
       "name": "HYG Database",
       "catalog": "HYG Database v4.1 (astronexus)",
@@ -339,35 +373,6 @@
       ]
     },
     {
-      "id": "jpl-keplerian-elements",
-      "name": "NASA JPL · Planetary positions (Keplerian elements)",
-      "catalog": "JPL Solar System Dynamics — approximate positions of the planets, Keplerian elements (Standish)",
-      "category": "planetary-model",
-      "description": "JPL's approximate Keplerian elements for the positions of the planets (Standish). The Physics Lab computes from these elements, and the planet model behind the mission paths is tested to stay within 0.6° of them.",
-      "source_url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
-      "license_short": "PD-USGov",
-      "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy",
-      "license_rationale": "JPL/NASA reference data is US-Government public domain (same basis as the Physics Lab constants entry).",
-      "used_on": [
-        "lab"
-      ]
-    },
-    {
-      "id": "jpl-horizons-sun",
-      "name": "NASA JPL · Horizons (the Sun's position)",
-      "catalog": "JPL Horizons on-line ephemeris system — the Sun's apparent right ascension and declination, daily for 2026 (DE441)",
-      "version": "snapshot",
-      "category": "planetary-model",
-      "description": "The Sun's apparent position (right ascension and declination) for every day of 2026, from JPL's Horizons system (DE441), kept as a snapshot. A deep-sky object's IN THE SKY tab reads it to find the months in which the object stands at least 20° up while the Sun is more than 18° below the horizon, and for how many hours. The month windows are checked against Horizons tables for four sites and the US Naval Observatory's celestial-navigation service.",
-      "source_url": "https://ssd.jpl.nasa.gov/horizons/",
-      "license_short": "PD-USGov",
-      "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy",
-      "license_rationale": "JPL/NASA reference data is US-Government public domain (same basis as the Physics Lab constants entry).",
-      "used_on": [
-        "explore"
-      ]
-    },
-    {
       "id": "jpl-planetary-parameters",
       "name": "NASA JPL · Planetary physical parameters",
       "catalog": "JPL Solar System Dynamics — planetary physical parameters",
@@ -498,7 +503,7 @@
     {
       "id": "models-ref-wikipedia",
       "name": "3D model references — Wikipedia",
-      "catalog": "207 pages — sizes and proportions for the 3D models",
+      "catalog": "212 pages — sizes and proportions for the 3D models",
       "category": "model-reference",
       "description": "Wikipedia articles (English, Russian and Chinese) that gave the lengths, diameters and proportions of the launcher and spacecraft models and the heights of the landmarks, statues and animals drawn beside them in the /fleet line-ups. The models and outlines are our own; only measurements were read.",
       "source_url": "https://www.wikipedia.org/",
@@ -922,6 +927,10 @@
           "u": "https://en.wikipedia.org/wiki/Beresheet"
         },
         {
+          "l": "Wikipedia — Blue Ghost: Nammo LEROS 4 main engine, eight Spectre RCS thrusters",
+          "u": "https://en.wikipedia.org/wiki/Blue_Ghost"
+        },
+        {
           "l": "Wikipedia — Blue Moon: Mark 1 is 8.05 m high and 3.08 m across, one BE-7",
           "u": "https://en.wikipedia.org/wiki/Blue_Moon_(spacecraft)"
         },
@@ -942,11 +951,15 @@
           "u": "https://en.wikipedia.org/wiki/Chandrayaan-3"
         },
         {
+          "l": "Wikipedia — CM 3.48 m with probe and heat shield, 3.91 m across the base, forward compartment 0.58 m, five windows (side 0.23 m square, rendezvous 0.20 x 0.23 m, hatch window 0.23 m), side hatch 0.74 x 0.86 m, 12 RCS thrusters",
+          "u": "https://en.wikipedia.org/wiki/Apollo_command_module"
+        },
+        {
           "l": "Wikipedia — Compton: BATSE, OSSE, COMPTEL, EGRET",
           "u": "https://en.wikipedia.org/wiki/Compton_Gamma_Ray_Observatory"
         },
         {
-          "l": "Wikipedia — CSM: SM 4.52 m, 3.91 m diameter, SPS nozzle 3.88 m; Block I has no docking probe",
+          "l": "Wikipedia — CSM: SM 4.52 m body, 3.91 m diameter, SPS nozzle 3.88 m; Block I has no docking probe (smooth hatch cover)",
           "u": "https://en.wikipedia.org/wiki/Apollo_command_and_service_module"
         },
         {
@@ -980,6 +993,10 @@
         {
           "l": "Wikipedia — Giotto (spacecraft): 1.86 m drum, 1.47 m despun antenna, dust shield",
           "u": "https://en.wikipedia.org/wiki/Giotto_(spacecraft)"
+        },
+        {
+          "l": "Wikipedia — Hakuto-R: ArianeGroup propulsion, Mission 1 (2023) and Mission 2 RESILIENCE (2025) fly the same Series 1 lander",
+          "u": "https://en.wikipedia.org/wiki/Hakuto-R"
         },
         {
           "l": "Wikipedia — Hayabusa: 1 × 1.6 × 2 m body, 1.5 m antenna, 5.7 m across the panels",
@@ -1054,6 +1071,10 @@
           "u": "https://en.wikipedia.org/wiki/OSIRIS-REx"
         },
         {
+          "l": "Wikipedia — Peregrine Mission One: Astrobotic Peregrine lander, launched 8 January 2024",
+          "u": "https://en.wikipedia.org/wiki/Peregrine_Mission_One"
+        },
+        {
           "l": "Wikipedia — Perseverance (rover): 2.9 x 2.7 x 2.2 m, wheels, MMRTG, Ingenuity",
           "u": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
         },
@@ -1092,6 +1113,10 @@
         {
           "l": "Wikipedia — SLIM: 1.5 × 1.5 × 2 m, solar panel, two-step landing on its side",
           "u": "https://en.wikipedia.org/wiki/Smart_Lander_for_Investigating_Moon"
+        },
+        {
+          "l": "Wikipedia — SM six sectors of 50/70/60/50/70/60 degrees (sector 1 ballast, 4 fuel cells), two 2.8 m2 radiators over sectors 2+3 and 5+6, RCS thruster 0.30 x 0.15 m, high-gain antenna of four 0.79 m dishes round a 0.28 m one",
+          "u": "https://en.wikipedia.org/wiki/Apollo_service_module"
         },
         {
           "l": "Wikipedia — Spektr-RG: eROSITA, ART-XC, Navigator bus",
@@ -1342,7 +1367,7 @@
     {
       "id": "models-ref-nssdca",
       "name": "3D model references — NASA NSSDCA",
-      "catalog": "23 pages — sizes and proportions for the 3D models",
+      "catalog": "24 pages — sizes and proportions for the 3D models",
       "category": "model-reference",
       "description": "NASA Space Science Data Coordinated Archive (NSSDCA) spacecraft and launch-vehicle pages that gave the masses, lengths and diameters of the craft and rockets modelled for /fly and the /fleet line-ups.",
       "source_url": "https://nssdc.gsfc.nasa.gov/",
@@ -1368,6 +1393,10 @@
         {
           "l": "NASA NSSDC — Lunokhod 1: tub with convex lid, helical and cone antennas, TV cameras, polonium-210 heater, French reflector",
           "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-095D"
+        },
+        {
+          "l": "NASA NSSDCA — Peregrine Mission One: about 1.9 m high, about 2.5 m across, four legs",
+          "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=PEREGRN-1"
         },
         {
           "l": "NASA NSSDCA Gemini 3 spacecraft description — dimensions",
@@ -1398,7 +1427,7 @@
           "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-065A"
         },
         {
-          "l": "NSSDCA — Apollo 11 CSM: 11.0 m long, CM 3.65 m high",
+          "l": "NSSDCA — Apollo 11 CSM: 11.0 m long, CM 3.65 m high, SM 7.6 m long incl. nozzle, 3.9 m diameter",
           "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059A"
         },
         {
@@ -1450,7 +1479,7 @@
     {
       "id": "models-ref-nasa",
       "name": "3D model references — NASA",
-      "catalog": "47 pages — sizes and proportions for the 3D models",
+      "catalog": "55 pages — sizes and proportions for the 3D models",
       "category": "model-reference",
       "description": "NASA mission, vehicle and history pages (nasa.gov, history.nasa.gov, science.nasa.gov) that gave the dimensions of the crewed capsules, cargo craft, Shuttle orbiters and launchers modelled for /fly and the /fleet line-ups.",
       "source_url": "https://www.nasa.gov/",
@@ -1472,6 +1501,10 @@
         {
           "l": "Artemis HLS contract award (NASA)",
           "u": "https://www.nasa.gov/news-release/as-artemis-moves-forward-nasa-picks-spacex-to-land-next-americans-on-moon/"
+        },
+        {
+          "l": "Astrobotic payload user guide (hosted by NASA): five main engines, twelve ACS thrusters, two fuel and two oxidiser tanks with a central helium tank",
+          "u": "https://science.nasa.gov/wp-content/uploads/2023/11/astrobotic-lunar-landers-pug.pdf"
         },
         {
           "l": "Boeing Crew Flight Test Press Kit (NASA)",
@@ -1534,12 +1567,24 @@
           "u": "https://www.nasa.gov/centers/kennedy/shuttleoperations/orbiters/discovery-info.html"
         },
         {
+          "l": "NASA — Roman launch: Solar Array Sun Shield doubles as thermal shield",
+          "u": "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/"
+        },
+        {
+          "l": "NASA — Roman observatory: 2.4 m primary mirror, barrel-shaped optical tube",
+          "u": "https://science.nasa.gov/mission/roman-space-telescope/roman-observatory"
+        },
+        {
           "l": "NASA 'About the Russian Progress Spacecraft': Length 7.4 m, Diameter 2.7 m — dimensions",
           "u": "https://www.nasa.gov/wp-json/wp/v2/migration/167910?_fields=content"
         },
         {
           "l": "NASA 'What Was the Saturn V?' - 111 meters (363 feet) tall — dimensions",
           "u": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/"
+        },
+        {
+          "l": "NASA CLPS press kit — Astrobotic Peregrine (TO2-AB): lander, payloads and descent",
+          "u": "https://www.nasa.gov/wp-content/uploads/2023/12/np-2023-12-017-jsc-clps-astrobotic-press-kit-update-508.pdf"
         },
         {
           "l": "NASA Commercial Crew Program Press Kit, SpaceX Falcon 9 technical overview — dimensions",
@@ -1578,6 +1623,10 @@
           "u": "https://science.nasa.gov/mission/psyche/spacecraft/"
         },
         {
+          "l": "NASA Roman FAQ — 12.7 m long, more than 4.4 m wide with the solar panels deployed",
+          "u": "https://science.nasa.gov/mission/roman-space-telescope/frequently-asked-questions"
+        },
+        {
           "l": "NASA Science — Viking spacecraft: 2 m tall from footpads to the top of the S-band dish, 3 m at its widest",
           "u": "https://science.nasa.gov/mission/viking/spacecraft-and-science"
         },
@@ -1594,12 +1643,24 @@
           "u": "https://solarsystem.nasa.gov/missions/beresheet/in-depth/"
         },
         {
+          "l": "NASA SVS 14997 — Roman deployed (drone footage): over 42 ft, 12.8 m with the cover up; panels 4.3 m",
+          "u": "https://svs.gsfc.nasa.gov/14997"
+        },
+        {
           "l": "NASA The Space Shuttle reference page: Shuttle Basics Length 184 feet — dimensions",
           "u": "https://www.nasa.gov/reference/the-space-shuttle/"
         },
         {
           "l": "NASA, The Skylab Parasol (NTRS) — 6.7 x 7.3 m canopy, sun-facing side, 8 in above the OWS skin",
           "u": "https://ntrs.nasa.gov/citations/19760012092"
+        },
+        {
+          "l": "NASA/JPL SPHEREx quick facts — 2.6 m tall, 3.2 m wide and deep, 502 kg",
+          "u": "https://www.jpl.nasa.gov/press-kits/spherex/quick-facts/"
+        },
+        {
+          "l": "NASA/JPL SPHEREx spacecraft — three concentric photon shields (stack 1.7 m x 3.2 m), 20 cm telescope, solar array 2.67 x 1.02 m",
+          "u": "https://www.jpl.nasa.gov/press-kits/spherex/mission-overview/spacecraft/"
         },
         {
           "l": "Orion Spacecraft — NASA",
@@ -1818,7 +1879,7 @@
     {
       "id": "models-ref-agencies",
       "name": "3D model references — agencies and manufacturers",
-      "catalog": "25 pages — sizes and proportions for the 3D models",
+      "catalog": "28 pages — sizes and proportions for the 3D models",
       "category": "model-reference",
       "description": "Official pages of space agencies and manufacturers (Roscosmos, SpaceX, United Launch Alliance, Boeing, Northrop Grumman, Firefly, Arianespace, the China Manned Space Agency and CASC, the U.S. Space Force) that gave vehicle dimensions for the launcher and spacecraft models.",
       "source_url": "https://www.roscosmos.ru/",
@@ -1840,6 +1901,10 @@
         {
           "l": "Arianespace — Ariane heritage",
           "u": "https://www.arianespace.com/legacy/"
+        },
+        {
+          "l": "Astrobotic — Peregrine Mission One: the lander and its payload deck",
+          "u": "https://www.astrobotic.com/missionone/"
         },
         {
           "l": "Atlas V — United Launch Alliance",
@@ -1872,6 +1937,14 @@
         {
           "l": "Falcon User's Guide (SpaceX)",
           "u": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+        },
+        {
+          "l": "Firefly — Blue Ghost Mission 1: 2 m high, 3.5 m wide, four shock-absorbing legs, solar power",
+          "u": "https://fireflyspace.com/missions/blue-ghost-mission-1/"
+        },
+        {
+          "l": "ispace — HAKUTO-R reveals final design (2020): 2.3 m high, 2.6 m wide with the legs extended, four legs",
+          "u": "https://www.ispace-inc.com/2020/07/30/commercial-lunar-exploration-program-hakuto-r-reveals-final-design-and-plan-for-mission-1-lunar-lander/"
         },
         {
           "l": "Long March family — China Aerospace Science and Technology",
@@ -2020,9 +2093,45 @@
       ]
     },
     {
+      "id": "models-ref-loc",
+      "name": "3D model references — Library of Congress (HAER measured drawings)",
+      "catalog": "5 pages — sizes and proportions for the 3D models",
+      "category": "model-reference",
+      "description": "Measured drawings of the Historic American Engineering Record (HAER), held by the Library of Congress Prints and Photographs Division: the elevations and plan of the orbiter Discovery (survey TX-116-A), the full Shuttle stack (TX-116) and the solid rocket booster (TX-116-K), drawn to scale, which the Shuttle orbiter and launch stack models were measured from and checked against. The models are our own geometry; no drawing is reproduced.",
+      "source_url": "https://www.loc.gov/pictures/collection/hh/",
+      "license_short": "PD-USGov",
+      "license_url": "https://hdl.loc.gov/loc.pnp/res.114.habs",
+      "license_rationale": "HABS/HAER documentation is made by the U.S. National Park Service and is in the public domain; the Library of Congress lists no known restrictions on its use.",
+      "used_on": [
+        "fleet"
+      ],
+      "references": [
+        {
+          "l": "HAER TX-116-A, Orbiter Discovery (OV-103), forward and aft elevations (sections, engines, 6.96 m gear track, 16.55 m height)",
+          "u": "https://www.loc.gov/pictures/item/tx1107.sheet.00005a/"
+        },
+        {
+          "l": "HAER TX-116-A, Orbiter Discovery (OV-103), port elevation (Library of Congress measured drawing: the side profile, fin, OMS pods, gear stations)",
+          "u": "https://www.loc.gov/pictures/item/tx1107.sheet.00006a/"
+        },
+        {
+          "l": "HAER TX-116-A, Orbiter Discovery (OV-103), top plan (the planform: glove, wing, 23.80 m span)",
+          "u": "https://www.loc.gov/pictures/item/tx1107.sheet.00007a/"
+        },
+        {
+          "l": "HAER TX-116-K, Solid Rocket Boosters, details and joints (Library of Congress measured drawing: 45.72 m, the case, aft skirt and nozzle diameters, the segment joints)",
+          "u": "https://www.loc.gov/pictures/item/tx1117.sheet.00003a/"
+        },
+        {
+          "l": "HAER TX-116, Space Transportation System, full stack elevations (Library of Congress measured drawing: 56.40 m stack, the tank, the SRBs 6.36 m off its axis, the orbiter’s place on it)",
+          "u": "https://www.loc.gov/pictures/item/tx1106.sheet.00003a/"
+        }
+      ]
+    },
+    {
       "id": "models-ref-commons",
       "name": "3D model references — Wikimedia Commons photographs",
-      "catalog": "108 pages — sizes and proportions for the 3D models",
+      "catalog": "113 pages — sizes and proportions for the 3D models",
       "category": "model-reference",
       "description": "Photographs of flight hardware, test articles and museum replicas on Wikimedia Commons, looked at to get the shapes and layouts of the lander, rover and capsule models right. No photograph is reproduced; the models are our own geometry.",
       "source_url": "https://commons.wikimedia.org/",
@@ -2116,6 +2225,10 @@
         {
           "l": "Wikimedia Commons — BepiColombo stack.jpg: ESA photo: blanketed stack, antenna horn and dish",
           "u": "https://commons.wikimedia.org/wiki/File:BepiColombo_stack.jpg"
+        },
+        {
+          "l": "Wikimedia Commons — Blue Ghost Mission 1 rendering and in-fairing photos: body shape, foil, dishes, RCS pods",
+          "u": "https://commons.wikimedia.org/wiki/Category:Blue_Ghost"
         },
         {
           "l": "Wikimedia Commons — Cassini spacecraft raw uncompressed.png: render: antenna, gold body, pallets, RTGs, Huygens on the side",
@@ -2250,6 +2363,14 @@
           "u": "https://commons.wikimedia.org/wiki/File:Pioneer_10-11_spacecraft.jpg"
         },
         {
+          "l": "Wikimedia Commons — RESILIENCE lander replica (Haneda, 2025) and the HAKUTO-R model at IAC 2022: shape, foil, panels, legs",
+          "u": "https://commons.wikimedia.org/wiki/File:RESILIENCE-lander-replica01_20250528atHanedaAirPort.jpg"
+        },
+        {
+          "l": "Wikimedia Commons — Roman visualization (the silhouette)",
+          "u": "https://commons.wikimedia.org/wiki/File:NASA%27s_Nancy_Grace_Roman_Space_Telescope-_Systems,_Assemble!_(SVS14693).jpg"
+        },
+        {
           "l": "Wikimedia Commons — Rosetta - Philae close-up.jpg: ESA render of Philae on the orbiter",
           "u": "https://commons.wikimedia.org/wiki/File:Rosetta_-_Philae_close-up.jpg"
         },
@@ -2260,6 +2381,14 @@
         {
           "l": "Wikimedia Commons — Spektr-RG payloads render",
           "u": "https://commons.wikimedia.org/wiki/File:Spektr-RG_payloads.png"
+        },
+        {
+          "l": "Wikimedia Commons — SPHEREx concentric cones (NASA/JPL-Caltech/BAE Systems)",
+          "u": "https://commons.wikimedia.org/wiki/File:SPHEREx%E2%80%99s_Concentric_Cones.jpg"
+        },
+        {
+          "l": "Wikimedia Commons — SPHEREx telescope and detectors",
+          "u": "https://commons.wikimedia.org/wiki/File:SPHEREx_telescope_and_detectors.jpg"
         },
         {
           "l": "Wikimedia Commons — Spitzer spacecraft model",

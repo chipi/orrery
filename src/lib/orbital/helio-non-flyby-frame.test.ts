@@ -103,6 +103,16 @@ describe('computeHelioNonFlybyFrame — outbound', () => {
     expect(out.targetR).toBe(HELIO_EARTH_CLOSEUP_R);
   });
 
+  it('a path past its target ends the departure on the transit (Voyager 1, day 300 of 17,971)', () => {
+    const progress = 300 / 17_971 / 2;
+    expect(computeHelioNonFlybyFrame(BASE({ phase: 'outbound', progress })).sub).toBe('depart');
+    expect(
+      computeHelioNonFlybyFrame(
+        BASE({ phase: 'outbound', progress, departEnd: (0.05 * 1164.99) / 17_971 }),
+      ).sub,
+    ).toBe('cruise-out');
+  });
+
   it('cruise-out frames ship + destination at 70/30', () => {
     const out = computeHelioNonFlybyFrame(
       BASE({

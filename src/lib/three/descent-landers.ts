@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { ShowcaseModel } from './showcase/types';
+import { lunokhodOnStage, STOWED } from './lander-stacks';
 
 /**
  * The model families the descents fly, loaded on demand: /fly's first load stays free of them,
@@ -13,6 +14,7 @@ const FAMILIES = import.meta.glob<Family>([
   './showcase/station-freighters.ts',
   './showcase/lunar-landers-east.ts',
   './showcase/lunar-landers-west.ts',
+  './showcase/landers.ts',
   './showcase/mars-landers.ts',
   './showcase/rovers.ts',
   './showcase/capsules-classic.ts',
@@ -59,16 +61,23 @@ const buildFrom = (src: Source | undefined): THREE.Group | null => {
  * the landers "looked like two-year-old children toys"). Keyed by descent site id.
  */
 const LM = builder('lunar-module', 'buildApolloLunarModule');
+/** Apollo 15-17 flew the extended J-mission LM, the rover folded in its quadrant-1 bay. */
+const LM_J: Source = {
+  family: 'lunar-module',
+  build: (m) =>
+    (m.buildApolloLunarModule as (o: { extended: boolean }) => THREE.Group)({ extended: true }),
+};
+const J_MISSIONS = new Set(['apollo15', 'apollo16', 'apollo17']);
 const LUNOKHOD: Source = { family: 'lunar-landers-east', build: lunokhodOnStage };
 const DETAILED: Record<string, Source> = {
   apollo11: LM,
   apollo12: LM,
   apollo14: LM,
-  apollo15: LM,
-  apollo16: LM,
+  apollo15: LM_J,
+  apollo16: LM_J,
   artemis4: builder('starship-hls', 'buildStarshipHls'),
   artemis5: builder('blue-moon-mk2', 'buildBlueMoonMk2'),
-  apollo17: LM,
+  apollo17: LM_J,
   curiosity: builder('mars-rovers', 'buildCuriosity'),
   // Scale-out (2026-11-23): the central models of every robotic Moon and Mars landing.
   luna9: model('lunar-landers-east', 'luna-9'),
@@ -76,7 +85,7 @@ const DETAILED: Record<string, Source> = {
   luna24: model('lunar-landers-east', 'luna-16'),
   luna17: LUNOKHOD,
   luna21: LUNOKHOD,
-  change3: model('lunar-landers-east', 'change-3'),
+  change3: { family: 'lunar-landers-east', build: yutuOnStage },
   change4: model('lunar-landers-east', 'change-3'),
   change5: model('lunar-landers-east', 'change-5'),
   change6: model('lunar-landers-east', 'change-5'),
@@ -85,6 +94,11 @@ const DETAILED: Record<string, Source> = {
   slim: model('lunar-landers-west', 'slim'),
   beresheet: model('lunar-landers-west', 'beresheet'),
   'blue-moon-mk1': model('lunar-landers-west', 'blue-moon-mk1'),
+  'hakuto-r-m1': model('lunar-landers-west', 'hakuto-r'),
+  'ispace-m2': model('lunar-landers-west', 'hakuto-r'),
+  'blue-ghost-m1': model('lunar-landers-west', 'blue-ghost'),
+  'im-1': builder('landers', 'buildNovaC'),
+  'im-2': builder('landers', 'buildNovaC'),
   'viking1-lander': model('mars-landers', 'viking-1'),
   mars3: model('mars-landers', 'mars-3'),
   phoenix: model('mars-landers', 'phoenix'),
@@ -97,6 +111,27 @@ const DETAILED: Record<string, Source> = {
   perseverance: model('rovers', 'perseverance'),
   zhurong: { family: 'lunar-landers-east', build: zhurongOnPlatform },
 };
+
+/** Chang'e 3: the landing stage comes down with Yutu on its deck; after touchdown the ramps swing
+ *  down and Yutu drives off (platformEgress), as Zhurong does on Tianwen-1. */
+function yutuOnStage(east: Family): THREE.Group {
+  const stage = (east.SHOWCASE!['change-3'].build as () => THREE.Group)();
+  const ramps = stage.getObjectByName('ramps');
+  const parent = ramps?.parent;
+  ramps?.removeFromParent();
+  const deckTop = new THREE.Box3().setFromObject(stage).max.y;
+  if (ramps && parent) parent.add(ramps);
+  const rover = east.SHOWCASE!['yutu'].build();
+  rover.name = 'rover';
+  rover.position.y = deckTop;
+  const g = new THREE.Group();
+  g.add(stage, rover);
+  g.userData.engineExitY = stage.userData.engineExitY as number;
+  // How Chang'e 3 stowed its ramps was not found: they are not drawn until they swing down, so no
+  // folded slab stands over the lander from touchdown to the roll-off hours later.
+  g.userData.groundDeploy = platformEgress(g, stage, rover, ramps, deckTop, true);
+  return g;
+}
 
 /** The Tianwen-1 platform is drawn larger than the Chang'e 3 stage it borrows its legs, engine and
  *  ramps from, so Zhurong (2.6 x 3 m) fits on its deck; an estimate, no platform size was found. */
@@ -116,6 +151,7 @@ function zhurongOnPlatform(east: Family): THREE.Group {
   rover.position.y = deckTop;
   const g = new THREE.Group();
   g.add(stage, rover);
+  g.userData.engineExitY = (stage.userData.engineExitY as number) * TIANWEN_PLATFORM_SCALE;
   g.userData.groundDeploy = platformEgress(g, stage, rover, ramps, deckTop);
   return g;
 }
@@ -131,6 +167,7 @@ function platformEgress(
   rover: THREE.Object3D,
   ramps: THREE.Object3D | undefined,
   deckTop: number,
+  hideStowed = false,
 ): { ramps: (f: number) => void; egress: (f: number) => void } | undefined {
   if (!ramps) return undefined;
   g.updateMatrixWorld(true);
@@ -156,6 +193,7 @@ function platformEgress(
   const u = (x: number): number => x * x * (3 - 2 * x);
   return {
     ramps: (f) => {
+      if (hideStowed) pivot.visible = f > 0;
       pivot.rotation.x = -(Math.PI / 2 + slope) * (1 - u(Math.min(1, Math.max(0, f))));
     },
     egress: (f) => {
@@ -179,22 +217,6 @@ function platformEgress(
       rover.rotation.x = pitch;
     },
   };
-}
-
-/** Luna 17 and 21: Lunokhod riding the E-8 landing stage, on its deck between the ramps. */
-function lunokhodOnStage(east: Family): THREE.Group {
-  const stage = (east.buildLunaE8LandingStage as () => THREE.Group)();
-  // The deck top, measured without the ramps (which slope above it).
-  const ramps = stage.getObjectByName('ramps');
-  const parent = ramps?.parent;
-  ramps?.removeFromParent();
-  const deckTop = new THREE.Box3().setFromObject(stage).max.y;
-  if (ramps && parent) parent.add(ramps);
-  const rover = (east.buildLunokhod as () => THREE.Group)();
-  rover.name = 'rover';
-  rover.position.y = deckTop;
-  stage.add(rover);
-  return stage;
 }
 
 /** MER's base petal side, an estimate: the folded lander has to fit the 2.65 m aeroshell. */
@@ -247,32 +269,6 @@ function merOnLander(rovers: Family, id: string): THREE.Group {
   g.add(base);
   return g;
 }
-
-/**
- * Parts stowed in flight and deployed only on the surface (hidden by the descent scene until
- * touchdown): solar arrays, petals and ramps, the rovers' masts and arms, InSight's instruments.
- * By site; a rover's 'rover' group rides on its lander and stays.
- */
-const STOWED: Record<string, readonly string[]> = {
-  luna9: ['petals'],
-  luna17: ['ramps', 'lid'],
-  luna21: ['ramps', 'lid'],
-  change3: ['ramps'],
-  change4: ['ramps'],
-  chandrayaan2: ['ramp', 'ramps', 'rover'],
-  chandrayaan3: ['ramp', 'ramps', 'rover'],
-  mars3: ['petals', 'rover'],
-  phoenix: ['arm'], // the arrays open at arrays_open (descent-models leggedStack)
-  insight: ['arm', 'seis', 'hp3', 'seis-tether', 'hp3-tether'],
-  // Beagle 2's lid and panels open at petals_open (descent-models buildBeagleStack); the arm never did.
-  beagle2: ['arm'],
-  // Pathfinder's and MER's petals fly closed and open at petals_open (descent-scene folds them).
-  'mars-pathfinder': ['mast', 'ramp', 'bagHeap'],
-  spirit: ['mast', 'arm', 'solar-arrays'],
-  opportunity: ['mast', 'arm', 'solar-arrays'],
-  perseverance: ['mast', 'arm'],
-  zhurong: ['ramps', 'mast', 'solar-arrays'],
-};
 
 const FLAG_SITES = new Set([
   'apollo11',
@@ -342,6 +338,64 @@ function plantedFlag(k: number): THREE.Group {
   const holder = new THREE.Group();
   holder.add(g);
   holder.scale.setScalar(k);
+  // Planted on the moonwalk hours after landing (Apollo 11: about 110:09 GET, some 7 h after
+  // touchdown), so only the surface still, a photo from that later time, shows it; at touchdown
+  // it stood over the landed hold.
+  holder.userData.surfaceOnly = true;
+  holder.userData.stillOnly = true;
+  holder.userData.flag = true;
+  return holder;
+}
+
+/** The rover parked where the crew left it (W8 shot 15, AS15-88-11866): to the right of the LM
+ *  seen from the front, the flag on the left; about 8 m out and nearer the photographer, broadside, an estimate from the photo. In metres at
+ *  `k` scene units per metre. Null before the rovers family is loaded. */
+function parkedRover(k: number): THREE.Group | null {
+  const lrv = loaded['rovers']?.SHOWCASE?.['lrv-apollo']?.build();
+  if (!lrv) return null;
+  lrv.name = 'lrv-parked';
+  lrv.position.set(6.5, 0, 5);
+  lrv.rotation.y = 1.25;
+  const holder = new THREE.Group();
+  holder.add(lrv);
+  holder.scale.setScalar(k);
+  holder.userData.surfaceOnly = true;
+  return holder;
+}
+
+/** Loose rock round a rover on Mars (W8-S23f): the ground is a texture, and Curiosity's MAHLI
+ *  selfies show rocks and sand at its wheels (PIA19142, PIA22207). Scattered 2 to 9 m out, clear of
+ *  the wheels; sizes 3 to 25 cm, an estimate from those frames. One draw. Metres at `k` scene units
+ *  per metre, shown only on the surface. */
+function roverRocks(k: number): THREE.Group {
+  const N = 160;
+  const geo = new THREE.DodecahedronGeometry(1, 0);
+  const mat = new THREE.MeshStandardMaterial({ color: 0x8a5d43, roughness: 0.95 });
+  const rocks = new THREE.InstancedMesh(geo, mat, N);
+  const h = (i: number, j: number) => {
+    const v = Math.sin(i * 91.7 + j * 47.3) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  const m = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const e = new THREE.Euler();
+  for (let i = 0; i < N; i++) {
+    const a = h(i, 1) * Math.PI * 2;
+    const r = 2 + 7 * h(i, 2) ** 1.4;
+    const size = 0.03 + 0.22 * h(i, 3) ** 3;
+    e.set(h(i, 4) * 3, h(i, 5) * 3, h(i, 6) * 3);
+    q.setFromEuler(e);
+    // half sunk, as rocks sit in the sand
+    m.compose(
+      new THREE.Vector3(Math.cos(a) * r, size * 0.25, Math.sin(a) * r),
+      q,
+      new THREE.Vector3(size, size * (0.5 + 0.4 * h(i, 7)), size * (0.7 + 0.5 * h(i, 8))),
+    );
+    rocks.setMatrixAt(i, m);
+  }
+  const holder = new THREE.Group();
+  holder.add(rocks);
+  holder.scale.setScalar(k);
   holder.userData.surfaceOnly = true;
   return holder;
 }
@@ -399,6 +453,19 @@ export function detailedDescentLander(siteId: string, tier0: THREE.Group): THREE
     probes.position.y = craft.position.y;
     holder.add(probes);
   }
+  if (J_MISSIONS.has(siteId)) {
+    // The rover rides folded in its bay down to the surface and stays there: the crew unloaded it
+    // hours later. Parked beside the LM only in the surface still, a photo from days later
+    // (AS15-88-11866); swapped at touchdown it jumped out of the bay in the landed orbit (W8-S23e).
+    const folded = craft.getObjectByName('lrv-folded');
+    if (folded) folded.userData.stillHidden = true;
+    const parked = parkedRover(k);
+    if (parked) {
+      parked.userData.stillOnly = true;
+      holder.add(parked);
+    }
+  }
+  if (siteId === 'curiosity') holder.add(roverRocks(k));
   holder.userData.metresToScene = k;
   const thrusters = craft.userData.thrusterSites as THREE.Vector3[] | undefined;
   if (thrusters) {
@@ -409,6 +476,15 @@ export function detailedDescentLander(siteId: string, tier0: THREE.Group): THREE
         .add(new THREE.Vector3(0, craft.position.y, 0)),
     );
   }
+  const rcs = craft.userData.rcsSites as { at: THREE.Vector3; dir: THREE.Vector3 }[] | undefined;
+  if (rcs)
+    holder.userData.rcsSites = rcs.map(({ at, dir }) => ({
+      at: at
+        .clone()
+        .multiplyScalar(k)
+        .add(new THREE.Vector3(0, craft.position.y, 0)),
+      dir: dir.clone(),
+    }));
   for (const key of ['engineExitY', 'dockY'] as const) {
     const y = craft.userData[key] as number | undefined;
     if (y != null) holder.userData[key] = craft.position.y + y * k;

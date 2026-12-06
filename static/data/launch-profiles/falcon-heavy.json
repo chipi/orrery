@@ -3,11 +3,64 @@
   "name": "Falcon Heavy",
   "source_tier": "flagship",
   "payloadKg": 6065,
+  "byMission": {
+    "roman": {
+      "payloadKg": 8200,
+      "boosters": {
+        "returnReserveKg": 84000,
+        "impulseGates": [{ "t": 30, "fraction": 0.2476 }, { "t": 144, "fraction": 1 }],
+        "separationDelayS": 3
+      },
+      "stages": [{ "throttle": [{ "t": 20, "level": 0.35 }, { "t": 147, "level": 1 }] }]
+    },
+    "psyche-mission": {
+      "payloadKg": 2608,
+      "fairingJettisonS": 264,
+      "boosters": {
+        "returnReserveKg": 84000,
+        "impulseGates": [{ "t": 30, "fraction": 0.2476 }, { "t": 145, "fraction": 1 }],
+        "separationDelayS": 3
+      },
+      "stages": [{ "throttle": [{ "t": 20, "level": 0.35 }, { "t": 148, "level": 1 }] }]
+    },
+    "otv-7": {
+      "boosters": {
+        "returnReserveKg": 84000,
+        "impulseGates": [{ "t": 30, "fraction": 0.2476 }, { "t": 145, "fraction": 1 }],
+        "separationDelayS": 3
+      },
+      "stages": [{ "throttle": [{ "t": 20, "level": 0.35 }, { "t": 148, "level": 1 }] }]
+    }
+  },
+  "payloadSeparationDelayByMissionS": {
+    "roman": 1371
+  },
   "recovery": [
     { "part": "strapOns", "outcome": "landed" },
     { "part": "booster", "outcome": "expended" }
   ],
   "recoveryByMission": {
+    "falcon-heavy-demo": [
+      {
+        "part": "strapOns",
+        "outcome": "landed",
+        "site": "landing-zone",
+        "siteNames": ["LZ-1", "LZ-2"],
+        "entryBurnS": 401,
+        "landingBurnS": 461,
+        "touchdownS": 478,
+        "timeClass": "approx"
+      },
+      {
+        "part": "booster",
+        "outcome": "lost",
+        "site": "droneship",
+        "siteNames": ["Of Course I Still Love You"],
+        "entryBurnS": 407,
+        "touchdownS": 499,
+        "timeClass": "approx"
+      }
+    ],
     "psyche-mission": [
       {
         "part": "strapOns",
@@ -29,6 +82,17 @@
         "landingBurnS": 480,
         "touchdownS": 497,
         "timeClass": "typical"
+      },
+      { "part": "booster", "outcome": "expended" }
+    ],
+    "roman": [
+      {
+        "part": "strapOns",
+        "outcome": "landed",
+        "site": "landing-zone",
+        "siteNames": ["LZ-2", "LZ-40"],
+        "touchdownS": 460,
+        "timeClass": "approx"
       },
       { "part": "booster", "outcome": "expended" }
     ],
@@ -83,7 +147,11 @@
   ],
   "provenance": [
     {
-      "l": "Booster recovery per flight (0.9.11 F2): Psyche's side boosters landing burn T+8:00, landing 8:17 on LZ-1 and LZ-2, centre core expended (NASA); OTV-7 same landing zones, centre core expended, times are Psyche's (none found); Europa Clipper expended all three cores. docs/wip/2026-11-22-booster-recovery-sourced.md",
+      "l": "Roman (W14): side boosters landed at LZ-2 and LZ-40, centre core expended (NASA Roman launch page; NASASpaceFlight launch preview); side-booster engine cutoff ~T+2:24 and landing scheduled ~T+7:40 (NASA Roman blog, 30 August; no flown time found), so the touchdown is approx; separation T+31:31 scheduled (NASA blog), 7:57 EDT flown; delay 1371 s from this model's integrated SECO (520 s, with the landed side boosters), not the flown SECO-1. Payload 8,200 kg: NASA's arrival mass before fuelling (NASA Roman blog, 2026-06-21); the fuelled mass is not published",
+      "u": "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/"
+    },
+    {
+      "l": "Booster recovery per flight (0.9.11 F2): Psyche's side boosters landing burn T+8:00, landing 8:17 on LZ-1 and LZ-2, centre core expended (NASA); OTV-7 same landing zones, centre core expended, times are Psyche's (none found); Europa Clipper expended all three cores. docs/wip/2026-11-22-booster-recovery-sourced.md. Landed side boosters (W14, 2026-11-29): the same NASA Psyche milestones: Max Q 1:09, side-booster cutoff 2:25 and separation 2:28, boostback 2:40-3:51, core MECO 3:55, stage separation 3:59, fairing 4:24, entry burns 6:47-7:04, landing burns 8:00-8:17, SECO-1 8:26. Roman (NASA Roman blog, 30 August 2026): side-booster cutoff about 2:24, boostback just over a minute, MECO planned 3:51. The boosters keep 84 t each for the way home, an estimate from Psyche's burn lengths at full flow on 3, 3 and 1 engines (usual Falcon practice, not published per flight); they burn the rest at full thrust to T+30 s and 79 % to the cutoff. The core's 35 % from T+20 s is fitted to Psyche's MECO; it is an average flow on this profile's Falcon 9 first-stage masses, below one Merlin's minimum throttle, so read it as the core's average, not a setting. Psyche's SECO-1 (model about 503 s against 506 s) and Roman's MECO (234 s against 231 s) are the checks. Psyche 2,608 kg at launch (Wikipedia). OTV-7 flies Psyche's values (no timeline found)",
       "u": "https://science.nasa.gov/blogs/psyche/2023/10/13/key-milestones-for-todays-psyche-launch"
     },
     {

@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "피트 콘래드", "surname": "콘래드" },
+    { "name": "리처드 고든", "surname": "고든" },
+    { "name": "앨런 빈", "surname": "빈" }
+  ],
   "name": "Apollo 12",
   "vehicle": "Saturn V (AS-507)",
   "payload": "발사 질량 46782 kg (CSM Yankee Clipper (CSM-108) + LM Intrepid (LM-6))",

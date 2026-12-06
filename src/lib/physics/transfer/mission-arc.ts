@@ -13,16 +13,9 @@
  * trajectory in the app.
  */
 
-import {
-  DESTINATIONS,
-  EARTH_ORBIT,
-  R_EARTH_AU,
-  R_MARS_AU,
-  type DestinationId,
-} from './lambert-grid.constants';
-import { eccentricAnomaly } from '../ephemeris/kepler';
-import { inclinedOrbitXY } from './inclined-orbit';
-import { bodyHelioXY } from './helio-state';
+import { R_EARTH_AU, R_MARS_AU, type DestinationId } from './lambert-grid.constants';
+import { bodyOrbit, bodyPosition } from '../ephemeris/bodies';
+import { lambertLeg3 } from './conic-leg';
 import { MU_SUN_AU3_YR2, AUPYR_TO_KMS } from '../util/constants';
 
 /** Mars-specific Hohmann transfer constants — kept as named exports for
@@ -41,60 +34,38 @@ export const E_TRANSFER = (R_MARS_AU - R_EARTH_AU) / (R_MARS_AU + R_EARTH_AU);
  *  tube geometry and the spacecraft glyph) read `y ?? 0`. */
 export type Vec2 = { x: number; z: number; y?: number };
 
-/** Earth position at simulation day — its eccentric orbit (`EARTH_ORBIT`, the same point the
- *  porkchop grids depart from). */
+/** Ecliptic AU → the arc frame: x, z in the ecliptic plane, y the height above it. */
+const toArc = (p: { x: number; y: number; z: number }): Vec2 => ({ x: p.x, z: p.y, y: p.z });
+
+/** Today as a simulation day (days from 2000-01-01): the default date a ring is drawn for. */
+const todaySimDay = () => (Date.now() - Date.UTC(2000, 0, 1)) / 86_400_000;
+
+/** Earth on `day` (days from 2000-01-01): JPL's Keplerian elements, the point the porkchop grids
+ *  depart from. */
 export function earthPos(day: number): Vec2 {
-  const [x, z] = bodyHelioXY(day, EARTH_ORBIT);
-  return { x, z };
+  return toArc(bodyPosition('earth', day));
 }
 
-/** One revolution of Earth's orbit, sampled from `earthPos` (see `orbitPath`). */
-export function earthOrbitPath(steps = 256): Vec2[] {
-  const period = (2 * Math.PI) / EARTH_ORBIT.meanMotionRadPerDay;
-  return Array.from({ length: steps + 1 }, (_, i) => earthPos((i / steps) * period));
+/** Earth's orbit as it stands on `day`. */
+export function earthOrbitPath(steps = 256, day = todaySimDay()): Vec2[] {
+  return bodyOrbit('earth', day, steps).map(toArc);
 }
 
-/** Mars position at simulation day — the eccentric destination model. */
+/** Mars on `day`. */
 export function marsPos(day: number): Vec2 {
   return destinationPos(day, 'mars');
 }
 
-/** One revolution of a destination's orbit, sampled from `destinationPos` so a drawn ring
- *  passes through the body on every day (an eccentric orbit is not a circle of radius a). */
-export function orbitPath(id: DestinationId, steps = 256): Vec2[] {
-  const period = (2 * Math.PI) / DESTINATIONS[id].meanMotionRadPerDay;
-  const pts: Vec2[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const p = destinationPos((i / steps) * period, id);
-    pts.push({ x: p.x, z: p.z });
-  }
-  return pts;
+/** A destination's orbit as it stands on `day` (JPL elements for a planet, the Horizons
+ *  snapshot for a small body), so a drawn ring passes through the body. */
+export function orbitPath(id: DestinationId, steps = 256, day = todaySimDay()): Vec2[] {
+  return bodyOrbit(id, day, steps).map(toArc);
 }
 
-/** Heliocentric position of any supported destination on a given
- *  simulation day. v0.1.6 — used by /fly to render outbound arcs to
- *  non-Mars destinations. */
+/** Where a destination is on `day`: the planets from JPL's Keplerian elements, Pluto and the
+ *  small bodies from their JPL Horizons orbits. y is the height above the ecliptic. */
 export function destinationPos(day: number, id: DestinationId): Vec2 {
-  const d = DESTINATIONS[id];
-  const e = d.e ?? 0;
-  // `a0 + n·day` is the mean longitude L, not the true anomaly. On an eccentric
-  // orbit perihelion sits at the longitude of perihelion ϖ (`varpi`), not at 0
-  // (S2): phase via mean anomaly M = L − ϖ → Kepler → true anomaly, placing the
-  // body at ecliptic longitude ν + ϖ. The planets carry their e (within 0.5° of JPL,
-  // planet-positions-jpl.test); bodies without e reduce exactly to [a·cos L, a·sin L].
-  // Kept in lockstep with lambert-grid.destinationHelioXY so /fly render and /plan porkchop agree.
-  if (d.orbit) {
-    const [x, z] = inclinedOrbitXY(day, d.a, e, d.meanMotionRadPerDay, d.orbit);
-    return { x, z };
-  }
-  const L = d.a0 + d.meanMotionRadPerDay * day;
-  if (e === 0) return { x: Math.cos(L) * d.a, z: Math.sin(L) * d.a };
-  const varpi = d.varpi ?? 0;
-  const E = eccentricAnomaly(L - varpi, e);
-  const r = d.a * (1 - e * Math.cos(E));
-  const nu = Math.atan2(Math.sqrt(1 - e * e) * Math.sin(E), Math.cos(E) - e);
-  const theta = nu + varpi;
-  return { x: Math.cos(theta) * r, z: Math.sin(theta) * r };
+  return toArc(bodyPosition(id, day));
 }
 
 /**
@@ -329,6 +300,12 @@ export interface MissionTimeline {
   dep_day: number;
   flyby_day: number;
   arr_day: number;
+  /** A sample return's departure from its target, when it stays there (OSIRIS-REx at Bennu
+   *  for 889 days): from flyby_day to ret_day the craft rides `stay`, the target's own track,
+   *  and the return leg starts here, not at the arrival. Absent: the return starts at arrival. */
+  ret_day?: number;
+  /** The target's position from flyby_day to ret_day, evenly in time. */
+  stay?: Vec2[];
 }
 
 function lerpPoint(arc: Vec2[], t: number): Vec2 {
@@ -357,7 +334,13 @@ export function spacecraftPos(
 ): { pos: Vec2; phase: 'pre-launch' | 'outbound' | 'return' | 'arrived'; progress: number } {
   // One-way mission detection — ret arc is empty, so flyby_day == arr_day.
   const isOneWay = ret.length === 0;
-  const outTerminus = out.length > 0 ? out[out.length - 1] : { x: 0, z: 0 };
+  const stay = timeline.stay && timeline.stay.length > 0 ? timeline.stay : null;
+  const retStart = stay && timeline.ret_day != null ? timeline.ret_day : timeline.flyby_day;
+  const outTerminus = stay
+    ? stay[stay.length - 1]
+    : out.length > 0
+      ? out[out.length - 1]
+      : { x: 0, z: 0 };
 
   if (day <= timeline.dep_day) {
     return { pos: out.length > 0 ? out[0] : { x: 0, z: 0 }, phase: 'pre-launch', progress: 0 };
@@ -367,12 +350,18 @@ export function spacecraftPos(
     const t = span > 0 ? (day - timeline.dep_day) / span : 1;
     return { pos: lerpPoint(out, t), phase: 'outbound', progress: t * 0.5 };
   }
+  // At the target: ARRIVED, at the leg's midpoint (progress 0.5), until it leaves.
+  if (stay && day <= retStart) {
+    const span = retStart - timeline.flyby_day;
+    const t = span > 0 ? (day - timeline.flyby_day) / span : 1;
+    return { pos: lerpPoint(stay, t), phase: 'arrived', progress: 0.5 };
+  }
   if (isOneWay) {
     return { pos: outTerminus, phase: 'arrived', progress: 1 };
   }
   if (day <= timeline.arr_day) {
-    const span = timeline.arr_day - timeline.flyby_day;
-    const t = span > 0 ? (day - timeline.flyby_day) / span : 1;
+    const span = timeline.arr_day - retStart;
+    const t = span > 0 ? (day - retStart) / span : 1;
     return { pos: lerpPoint(ret, t), phase: 'return', progress: 0.5 + t * 0.5 };
   }
   return { pos: ret[ret.length - 1], phase: 'arrived', progress: 1 };
@@ -397,11 +386,20 @@ export function spacecraftHeading(
     return tangent(out, i);
   }
   if (phase === 'return' && ret.length >= 2) {
-    const t = (day - timeline.flyby_day) / (timeline.arr_day - timeline.flyby_day);
+    const retStart =
+      timeline.stay?.length && timeline.ret_day != null ? timeline.ret_day : timeline.flyby_day;
+    const t = (day - retStart) / (timeline.arr_day - retStart);
     const i = Math.min(ret.length - 2, Math.floor(t * (ret.length - 1)));
     return tangent(ret, i);
   }
   // Arrived (or empty return): hold last outbound heading.
+  // At the target: along the stretch of its track the craft rides now (OSIRIS-REx's 889 days at
+  // Bennu go a quarter of the way round the Sun; the last stretch pointed it far off its motion).
+  if (timeline.stay && timeline.stay.length >= 2 && day <= (timeline.ret_day ?? -Infinity)) {
+    const span = timeline.ret_day! - timeline.flyby_day;
+    const t = span > 0 ? (day - timeline.flyby_day) / span : 1;
+    return tangent(timeline.stay, Math.floor(Math.max(0, t) * (timeline.stay.length - 1)));
+  }
   if (ret.length >= 2) return tangent(ret, ret.length - 2);
   if (out.length >= 2) return tangent(out, out.length - 2);
   return { x: 1, z: 0 };
@@ -416,4 +414,35 @@ function tangent(arc: Vec2[], i: number): Vec2 {
   const dz = b.z - a.z;
   const mag = Math.hypot(dx, dz) || 1;
   return { x: dx / mag, z: dz / mag };
+}
+
+/**
+ * The transfer a coasting craft flies from `from` (on `depDay`) to `to` (on `arrDay`): Lambert's
+ * problem in 3D between the two true positions, prograde, within one revolution, sampled at
+ * `steps` + 1 evenly spaced times (a point per index is a point per time step, so the ship speeds
+ * up near perihelion as it should). Null where no single-revolution conic fits the dates (a
+ * resonant loop, a flight slower than the time allows): the caller keeps its drawn shape.
+ */
+export function lambertArc(
+  from: Vec2,
+  to: Vec2,
+  depDay: number,
+  arrDay: number,
+  steps: number,
+): Vec2[] | null {
+  const tof = arrDay - depDay;
+  if (!(tof > 0)) return null;
+  const leg = lambertLeg3(
+    { x: from.x, y: from.z, z: from.y ?? 0 },
+    { x: to.x, y: to.z, z: to.y ?? 0 },
+    tof,
+    1e-3,
+  );
+  if (!leg) return null;
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    if (i === 0) return { ...from };
+    if (i === steps) return { ...to };
+    const q = leg((tof * i) / steps);
+    return { x: q.x, z: q.y, y: q.z };
+  });
 }

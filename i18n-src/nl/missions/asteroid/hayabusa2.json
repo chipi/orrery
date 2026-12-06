@@ -26,6 +26,12 @@
       "type": "nominal"
     },
     {
+      "met": 1806,
+      "label": "VERTREK VAN RYUGU",
+      "note": "2019-11-13. Chemische stuwraketten brengen Hayabusa2 na 504 dagen bij Ryugu op afstand; de terugreis op de ionenmotoren begint in december.",
+      "type": "nominal"
+    },
+    {
       "met": 2194,
       "label": "AARDETUGKEER",
       "note": "Monstercapsule landt in Woomera, Australië, met 5,4 g Ryugu-materiaal.",

@@ -1,0 +1,92 @@
+{
+  "missionId": "buran-1k1",
+  "flight": "Buran 1K1",
+  "vehicle": "buran",
+  "runway": {
+    "id": "yubileyniy-24",
+    "name": "Yubileyniy Runway 24",
+    "surface": "concrete",
+    "lengthM": 4500,
+    "widthM": 84,
+    "headingDeg": 240,
+    "trueHeadingDeg": 246.6,
+    "latDeg": 46.05,
+    "lonDeg": 63.2333
+  },
+  "weather": {
+    "cloudBaseM": 550
+  },
+  "deorbit": {
+    "met": "2:20:05.8",
+    "burnS": 158,
+    "dvFts": 532.8
+  },
+  "entry": {
+    "met": "2:48:09.8",
+    "altFt": 393701,
+    "reversalsMach": [],
+    "blackoutMin": 18
+  },
+  "taem": {
+    "met": "3:18:58.8",
+    "mach": 1.9,
+    "altFt": 65617,
+    "rangeNmi": 17.66
+  },
+  "approach": {
+    "outerGlideDeg": 17.7,
+    "innerGlideDeg": 1.5,
+    "preflareFt": 2000,
+    "gearDownFt": 250,
+    "hacTurn": "right"
+  },
+  "touchdown": {
+    "met": "3:24:40.8",
+    "utc": "1988-11-15T06:24:42Z",
+    "mainFt": 2625,
+    "noseAfterMainFt": 2297
+  },
+  "rollout": {
+    "brakeAfterMainFt": 2034,
+    "stopFt": 7940,
+    "chute": true,
+    "chuteAfterMainS": 9.2,
+    "stopAfterMainS": 42
+  },
+  "source_tier": "flagship",
+  "estimatedFields": [
+    "touchdown.mainFt (about 800 m past the threshold: buran.ru, 'almost two hundred metres short' of its mark at 1,000 m, 20-30 m past the touchdown strips)",
+    "touchdown.noseAfterMainFt and rollout.brakeAfterMainFt (about 700 m and 620 m: the nose wheels 11.2 s and the parachutes 9.2 s after the main gear, at the touchdown speed falling; the distances were not found)",
+    "approach.innerGlideDeg, preflareFt and gearDownFt (the Shuttle's plan values; Buran's were not found); outerGlideDeg is the flown -17.7 deg at the 4 km key point",
+    "approach.hacTurn: the right-hand turn onto final from the north-east is sourced; its radius and sweep are the scene's",
+    "taem.met (09:19 to the minute) and entry.reversalsMach (none listed: buran.ru describes an S-turn with banks to 104 deg left and 102 deg right, not its Mach numbers)",
+    "runway.headingDeg (magnetic, from the runway number 24; buran.ru gives the true landing course, 246 deg 36 min, and calls the runway No. 26)",
+    "runway.latDeg and lonDeg (the airfield's coordinates, 46 deg 03 min N, 63 deg 14 min E)"
+  ],
+  "provenance": [
+    {
+      "l": "buran.ru, the flight timeline (V. Lukashevich): liftoff 06:00:01.25 Moscow time; deorbit burn 08:20:07, 158 s, 162.4 m/s; aerodynamic braking 08:51 to 09:18 from 100 to 20 km; contact again at 09:11 at 50 km; pre-landing manoeuvres 09:18 to 09:22 down to 4 km; touchdown 09:24:42; stop 09:25:24 after a 1,620 m roll",
+      "u": "http://www.buran.ru/htm/cikmain.htm"
+    },
+    {
+      "l": "buran.ru, the flight narrative: 120 km at 08:48:11; entry at 100 km at 08:51; radio blackout 08:53 to 09:11 (18 min); the 20 km key point at 09:19, 32.7 km from the runway; the left bank onto the northern course-alignment cylinder and the approach from the north-east banked 45 deg right; the true landing course 246 deg 36 min 22 s; wind 210 deg at 15 m/s gusting 18-20; ten tenths of cloud at 550 m; the glide path -17.7 deg at the 4 km key point; touchdown at 262.8 km/h; the touchdown strips and the white diamond 1,000 m from the threshold; three braking canopies 9.2 s after touchdown, 2 s before the nose wheels; 42 s and 1,635 m to the stop, 2.4 m off the centre line. The Sun at the runway at 06:24:42 UTC lights the scene; the clouds hide it. Also buran.ru, the film of the 1K1 landing (flight.htm, landing100.gif), measured on the 23.92 m wingspan: three cruciform canopies about 4 m across, centres 8-13 m above the runway and 1-6 m to the craft's right (downwind); colour-corrected on the sky and concrete of the landing-day photograph bbur11ss.jpg, a pale fabric. Riser length (canopies about 26 m behind the tail) and the three pilot chutes about 66 m behind, from buran.ru's photograph of the analogue BTS-02 braking on the same system (images/jpg/parash.jpg). Each measurement about ±25 %",
+      "u": "http://www.buran.ru/htm/flight.htm"
+    },
+    {
+      "l": "Russian Wikipedia, Buran (after Brovkin and Kravets, 2014): at the 20 km key point Mach 1.9; the eastern approach into the wind; touchdown 09:24:42 Moscow time; 1,620 m and 3 m off the centre line",
+      "u": "https://ru.wikipedia.org/wiki/%D0%91%D1%83%D1%80%D0%B0%D0%BD_(%D0%BA%D0%BE%D1%81%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%BE%D1%80%D0%B0%D0%B1%D0%BB%D1%8C)"
+    },
+    {
+      "l": "Wikipedia, Buran (spacecraft): touchdown 06:24:42 UTC, stop 06:25:24, 206 minutes after launch",
+      "u": "https://en.wikipedia.org/wiki/Buran_(spacecraft)"
+    },
+    {
+      "l": "Wikipedia, Yubileyniy Airport: runway 06/24, 4,500 x 84 m of M-600 concrete; 46 deg 03 min N, 63 deg 14 min E",
+      "u": "https://en.wikipedia.org/wiki/Yubileyniy_Airport"
+    },
+    {
+      "l": "Esri World Imagery (zoom 17, 0.83 m/px), runway 24's threshold end, measured 2026-11-29: threshold stripes 20 m long from 6 m in; the touchdown strips 748-770 m in, each 22 x 3 m, 12.6 m either side of the centre line; the runway 84.5 m wide and 4,480 m long on a 245.7 deg bearing. buran.ru: Buran touched down 20-30 m past these strips. The sky and concrete colours from bbur11ss.jpg (buran.ru; the landing day, inferred from its place in flight.htm): sky about #d6d6d6 above, #aaa8a3 at the horizon, concrete #a5a5a4",
+      "u": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
+    }
+  ]
+}

@@ -1,4 +1,8 @@
 {
+  "crew": [
+    { "name": "파벨 벨랴예프", "surname": "벨랴예프" },
+    { "name": "알렉세이 레오노프", "surname": "레오노프" }
+  ],
   "name": "Voskhod 2",
   "vehicle": "Voskhod (11A57)",
   "payload": "발사 질량 5682 kg; Voskhod 캡슐 + 팽창식 Volga 에어록",

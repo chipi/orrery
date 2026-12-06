@@ -21,12 +21,20 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { PadSpec } from '$lib/launches/pad-family';
+import type { PadSmokeSite } from './pad-smoke';
 
 export interface PadBuild {
   /** In scene units, vehicle at the origin. */
   group: THREE.Group;
   /** Pose every moving part at mission time t (T+0 = 0). */
   update(t: number): void;
+  /** Where the exhaust leaves this pad, in metres (pad-smoke.ts). */
+  smokeSite: PadSmokeSite;
+  /** How far the launcher's deck (the vehicle's base, y = 0) stands above the hardstand, metres:
+   *  the ground, the trench and the smoke lie that far down (0: the vehicle stands on the ground). */
+  deckM: number;
+  /** A raised deck's half-depth along the trench, metres (0 without one). */
+  deckHalfM: number;
   dispose(): void;
 }
 
@@ -52,7 +60,28 @@ const CHINESE_FIXED_M: Record<string, number> = {
  *  (RussianSpaceWeb, "Proton launch complex", the service tower). At liftoff the rocket stands
  *  alone; its umbilicals part at the base in the first second, so no arms are drawn. */
 const PROTON_TOWER_M = 60;
+// ZLV, Kourou (ESA, Vega launch complex): a fixed 32 m umbilical mast beside the launch table; the
+// 50 m mobile gantry rolls back along its 80 m rails before launch.
+const VEGA_MAST_M = 32;
+const VEGA_GANTRY_M = 50;
+const VEGA_GANTRY_PARK_M = 80;
+// The R-7 hangs from four arms that close into a ring at its waist (ESA, Soyuz launch pad primary
+// support arms), where the 19.6 m strap-ons end: the same height on Vostok-K as on Soyuz-2.
+const R7_WAIST_M = 19.6;
 const PROTON_TOWER_ROLLBACK_M = 340;
+// ELS, Kourou (ESA, Soyuz mobile gantry): the 52 m gantry, to the top of its curved roof, rolls back
+// 80 m from the launch table about an hour before launch. Its 22 x 26 m footprint is an ESTIMATE
+// read from ESA's rollback photos. The table and its four support arms are Baikonur's.
+const ELS_GANTRY_M = 52;
+const ELS_GANTRY_PARK_M = 80;
+// Site 110, Baikonur, as rebuilt for Energia-Buran (RussianSpaceWeb, Site 110; Wikipedia, Site
+// 110): the N1's 145 m rotating service tower, cut down by 60 m, turns away from the stack on a
+// circular rail 60 m across; a stationary fuelling tower and an escape tower were added beside the
+// stack; the N1's lightning towers stood 185 m. Where each stands round the stack is an ESTIMATE
+// from launch photos of 15 November 1988 (Buran on the stack's +z side, launcher-models.ts).
+const ENERGIA_RST_M = 145 - 60;
+const ENERGIA_RAIL_R_M = 30;
+const ENERGIA_LIGHTNING_M = 185;
 
 /** Main-tower height above the vehicle's base, metres, for a pad and a vehicle of vehM metres.
  *  Fixed figures: LUT 380 ft (Wikipedia, Launch Complex 39), 39A FSS + mast 350 ft, the SLS
@@ -69,6 +98,10 @@ export function padTowerHeightM(spec: PadSpec, vehM: number): number {
       return 108;
     case 'soyuz':
       return 1.6 * vehM;
+    case 'soyuz-els':
+      return ELS_GANTRY_M;
+    case 'energia':
+      return ENERGIA_RST_M;
     case 'proton':
       return PROTON_TOWER_M;
     case 'f9-39a':
@@ -87,12 +120,16 @@ export function padTowerHeightM(spec: PadSpec, vehM: number): number {
       return 0.95 * vehM;
     case 'kourou-a6':
       return 0.95 * vehM;
+    case 'kourou-vega':
+      return VEGA_MAST_M;
     case 'chinese-fst':
       return CHINESE_FIXED_M[spec.siteId] ?? (CHINESE_REL[spec.siteId] ?? 1.5) * vehM;
     case 'tanegashima':
       return 65.5;
     case 'sriharikota':
       return 0.9 * vehM;
+    case 'generic':
+      return 1.1 * vehM;
   }
 }
 
@@ -101,12 +138,24 @@ interface Mats {
   dark: THREE.MeshStandardMaterial;
   concrete: THREE.MeshStandardMaterial;
   paint: THREE.MeshStandardMaterial;
+  /** The Apollo umbilical tower's red-orange ("international orange": apollomaniacs.com, Mobile
+   *  Launcher; the colour photos of LC-39). No NASA text states it; the hex is read from photos. */
+  lut?: THREE.MeshStandardMaterial;
+  /** The flame trench seen into: a deep slot is near black whatever lights the pad. */
+  slot: THREE.MeshBasicMaterial;
+  /** The Saturn V launcher base's painted steel: blue-grey, matte (rollout photo, NASA
+   *  624109main 1969-05-20; the hex read from it). */
+  mlGrey?: THREE.MeshStandardMaterial;
 }
 
 const smooth01 = (x: number): number => {
   const c = Math.min(1, Math.max(0, x));
   return c * c * (3 - 2 * c);
 };
+
+/** The Apollo umbilical tower's centre, metres from the rocket's axis, and its half-width. */
+const LUT_X = 22;
+const LUT_HALF = 6;
 
 /** Collects boxes and cylinders (metres, local to one group) and merges them per material. */
 class Acc {
@@ -138,6 +187,24 @@ class Acc {
     this.m.compose(new THREE.Vector3(x, y, z), this.q, new THREE.Vector3(sx, sy, sz));
     g.applyMatrix4(this.m);
     this.push(g, mat);
+  }
+  /** A square beam of side `w` from `p0` to `p1`. */
+  leg(p0: THREE.Vector3, p1: THREE.Vector3, w: number, mat: THREE.Material): void {
+    const d = p1.clone().sub(p0);
+    const hz = Math.hypot(d.x, d.z);
+    const mid = p0.clone().add(p1).multiplyScalar(0.5);
+    // tilt the beam's +y by its angle off the vertical (about z), then turn it to face (dx, dz)
+    this.box(
+      mid.x,
+      mid.y,
+      mid.z,
+      w,
+      d.length(),
+      w,
+      mat,
+      Math.atan2(hz, d.y),
+      Math.atan2(d.z, -d.x),
+    );
   }
   /** An upright cylinder from y0 to y1. */
   cyl(x: number, z: number, y0: number, y1: number, r: number, mat: THREE.Material): void {
@@ -194,6 +261,10 @@ class Acc {
   }
 }
 
+/** The flame trench seen from above: shadowed concrete. It was near-black, a pit or a black
+ *  wedge across the pad by daylight (W8-S10). */
+export const TRENCH_SHADE = 0x3b3a36;
+
 interface Kit {
   mats: Mats;
   root: THREE.Group;
@@ -201,6 +272,14 @@ interface Kit {
   /** A ground slab thickness that clears the scene's ground overlay. */
   slab: number;
   moving: ((t: number) => void)[];
+  /** Set by ground(): the trench's half-length and the deck opening's half-width (m). */
+  trenchHalfM: number;
+  holeHalfM: number;
+  /** Set by ground(): the trench opens at +z only. */
+  oneSided: boolean;
+  /** PadBuild.deckM; set before ground(). */
+  deckM: number;
+  deckHalfM: number;
 }
 
 function addStatic(kit: Kit, fn: (a: Acc) => void, name?: string): THREE.Group {
@@ -211,13 +290,70 @@ function addStatic(kit: Kit, fn: (a: Acc) => void, name?: string): THREE.Group {
   return g;
 }
 
-/** Pad slab and the flame trench / pit (a dark strip along z). */
-function ground(kit: Kit, slabW: number, slabD: number, trenchW: number, trenchL: number): void {
+/** Pad slab and the flame trench / pit: a flat dark slot along z on the slab's top. It was a box
+ *  standing proud of the slab, lit by the sun and the plume: from above (the straight-down launch
+ *  opening, W8 shot 13) it read as two solid bars across the pad. */
+function ground(
+  kit: Kit,
+  slabW: number,
+  slabD: number,
+  trenchW: number,
+  trenchL: number,
+  trench: 'open' | 'covered' | 'pit' = 'open',
+): void {
   const s = kit.slab;
+  // The trench is cut in the hardstand, so the slab runs its whole length and a little either
+  // side of it. Shorter, the slot ran on over the ground photo and read as a green strip (W8-S10).
+  slabW = Math.max(slabW, trenchW + 8);
+  slabD = Math.max(slabD, trenchL + 4);
+  kit.trenchHalfM = trenchL / 2;
+  // Unless a pad gives its opening, the exhaust goes down a hole as wide as the trench.
+  kit.holeHalfM = trenchW / 2;
+  const y0 = -kit.deckM;
   addStatic(kit, (a) => {
-    a.box(0, s / 2, 0, slabW, s, slabD, kit.mats.concrete);
-    a.box(0, s * 0.62, 0, trenchW, s * 1.25, trenchL, kit.mats.dark);
+    a.box(0, y0 + s / 2, 0, slabW, s, slabD, kit.mats.concrete);
+    if (trench === 'pit') {
+      // Baikonur's stands hang over a pit that opens under the rocket and runs out to one side,
+      // where the deflected exhaust leaves; drawn open both ways it read as a black strip across
+      // the pad.
+      kit.oneSided = true;
+      const z1 = slabD / 2;
+      const z0 = -0.5 * trenchW;
+      a.box(0, y0 + s * 1.01, (z0 + z1) / 2, trenchW, s * 0.02, z1 - z0, kit.mats.slot);
+      return;
+    }
+    if (trench === 'open') {
+      a.box(0, y0 + s * 1.01, 0, trenchW, s * 0.02, trenchL, kit.mats.slot);
+      return;
+    }
+    // A rocket standing on the hardstand fires down through the launch mount into a trench
+    // roofed by the pad; the trench shows only where it opens at either end. Drawn open along
+    // its whole length it read as a black strip four rocket widths wide across the pad.
+    const top = y0 + s;
+    const hole = Math.min(trenchW / 2, Math.max(1.5, 1.3 * smokeClusterM(kit.vehM)));
+    const rim = 0.35 * hole;
+    const rimH = Math.max(0.4, 0.6 * s);
+    a.box(0, top + 0.01, 0, 2 * hole, 0.02, 2 * hole, kit.mats.slot);
+    for (const sx of [-1, 1]) {
+      a.box(sx * (hole + rim / 2), top + rimH / 2, 0, rim, rimH, 2 * (hole + rim), kit.mats.dark);
+      a.box(0, top + rimH / 2, sx * (hole + rim / 2), 2 * hole, rimH, rim, kit.mats.dark);
+    }
+    // Each exit is a notch open to the hardstand's edge; short of it, it read as a black tile.
+    const z0 = trenchL / 2 - Math.min(0.12 * trenchL, 8);
+    const mouth = slabD / 2 - z0;
+    for (const sz of [-1, 1])
+      a.box(0, top + 0.01, sz * (z0 + mouth / 2), 0.7 * trenchW, 0.02, mouth, kit.mats.slot);
   });
+}
+
+/** The top of a service tower: an open truss under a small hoist and its jib. A solid cap the
+ *  tower's width read from above as a big red slab on the pad (W8 shot 13 fixed it for the Apollo
+ *  LUT only). */
+function towerCrown(a: Acc, x: number, top: number, wide: number, mat: THREE.Material): void {
+  const k = wide / 12;
+  a.box(x, top + 1.2 * k, 0, 1.2 * k, 2.4 * k, 1.2 * k, mat);
+  a.box(x, top + 2.6 * k, 0, 1.0 * k, 0.8 * k, 2 * wide, mat);
+  a.box(x, top + 2.0 * k, -0.8 * wide, 0.6 * k, 1.2 * k, 0.6 * k, mat);
 }
 
 /** A group hinged at (x, y, z) whose pose `pose(t, group)` is driven by the mission time. */
@@ -250,6 +386,7 @@ function swingArms(
   thick: number,
   openAt = 0,
   openFor = 1.2,
+  mat: THREE.MeshStandardMaterial = kit.mats.steel,
 ): void {
   for (const y of heights)
     hinged(
@@ -257,7 +394,7 @@ function swingArms(
       hingeX,
       y,
       hingeZ,
-      (a) => a.box(-len / 2, 0, 0, len, thick, thick * 0.9, kit.mats.steel),
+      (a) => a.box(-len / 2, 0, 0, len, thick, thick * 0.9, mat),
       (t, g) => {
         g.rotation.y = smooth01((t - openAt) / openFor) * 1.45;
       },
@@ -266,14 +403,78 @@ function swingArms(
 
 function apolloLut(kit: Kit, rel: { towerM: number; masts: boolean }): void {
   const { mats } = kit;
-  ground(kit, 20, 20, 18, 137);
-  addStatic(kit, (a) => a.box(0, 0.35, 0, 49, 0.7, 41, mats.concrete));
+  // The Saturn V mobile launcher stands on its pedestals, the deck 47 ft over the hardstand: "a
+  // two-story steel structure 25 feet high, 160 feet long and 135 feet wide" resting "on six
+  // 22-foot-tall pedestals" (KSC, Mobile Launch Platforms). Drawn as a slab on the ground, it hid
+  // the fire that blows out under the deck at ignition (W8-S10). SLS's launcher keeps the slab.
+  // over the hardstand's top: the slab under it, so the pedestals stand on it (one slab lower,
+  // it buried their feet and the gap under the deck shrank)
+  if (!rel.masts) kit.deckM = (25 + 22) * FT + kit.slab;
+  // Under a raised deck the hardstand shows round it: a broad concrete apron (its 64 m width an
+  // ESTIMATE, to the pad photos), not the trench's strip, which left the launcher hanging over grass.
+  ground(kit, rel.masts ? 20 : 64, 20, 18, 137);
+  if (rel.masts) addStatic(kit, (a) => a.box(0, 0.35, 0, 49, 0.7, 41, mats.concrete));
+  else {
+    // The exhaust opening: 45 ft square (NASA SP-350, ch. 6).
+    const h = (45 * FT) / 2;
+    kit.holeHalfM = h;
+    const L = (160 * FT) / 2;
+    const W = (135 * FT) / 2;
+    kit.deckHalfM = W;
+    const baseH = 25 * FT;
+    // The deck ends flush with the tower's outer face, the opening off-centre toward the other
+    // end (the rollout photo, NASA 1969-05-20): centred on the rocket, the tower hung off it.
+    const x1 = LUT_X + LUT_HALF;
+    const x0 = x1 - 2 * L;
+    // The base round its opening, as the rollout photo shows it: blue-grey walls ribbed with
+    // vertical panels every 4 m, a seam between its two decks, a dark underside.
+    const ring = (a: Acc, yc: number, hh: number, inset: number, m: THREE.Material): void => {
+      a.box((x0 + inset - h) / 2, yc, 0, -h - x0 - inset, hh, 2 * (W - inset), m);
+      a.box((h + x1 - inset) / 2, yc, 0, x1 - inset - h, hh, 2 * (W - inset), m);
+      for (const sz of [-1, 1]) a.box(0, yc, (sz * (h + W)) / 2, 2 * h, hh, W - h - inset, m);
+    };
+    const wall = mats.mlGrey ?? mats.steel;
+    addStatic(kit, (a) => {
+      ring(a, -baseH * 0.25, baseH * 0.48, 0, wall);
+      ring(a, -baseH * 0.5, 0.35, 0.4, mats.dark);
+      ring(a, -baseH * 0.75, baseH * 0.48, 0, wall);
+      ring(a, -baseH + 0.1, 0.2, -0.1, mats.dark);
+      for (let x = x0 + 2; x < x1; x += 4)
+        for (const sz of [-1, 1]) a.box(x, -baseH / 2, sz * W, 0.2, baseH, 0.12, mats.dark);
+      for (let z = -W + 2; z < W; z += 4)
+        for (const x of [x0, x1]) a.box(x, -baseH / 2, z, 0.12, baseH, 0.2, mats.dark);
+      // six pedestals clear of the trench: concrete, their place and 4 m section ESTIMATES
+      for (const px of [x0 + 5, x1 - 6])
+        for (const pz of [-14, 0, 14])
+          a.box(px, -kit.deckM + kit.slab + (22 * FT) / 2, pz, 4, 22 * FT, 4, mats.concrete);
+    });
+  }
   addStatic(
     kit,
     (a) => {
-      a.lattice(22, 0, 12, 12, rel.towerM - 6, mats.steel);
-      a.mast(22, 0, 6, mats.steel);
-      a.box(22, rel.towerM - 6, 0, 14, 2.5, 14, mats.paint);
+      // The LUT is an open truss to the top, crowned by its hammerhead crane: a solid cap read
+      // from above as a big orange slab (W8 shot 13).
+      // Apollo's tower and its arms in their red-orange (W8 shot 14); SLS's mobile launcher, built
+      // here too, keeps the steel grey.
+      const towerMat = rel.masts ? mats.steel : (mats.lut ?? mats.steel);
+      a.lattice(LUT_X, 0, 2 * LUT_HALF, 2 * LUT_HALF, rel.towerM, towerMat);
+      // The tower's foot splays out onto the deck (the rollout photo): four corner legs from 18 m
+      // up out to 3 m beyond its sides (ESTIMATES, read off the photo), kept on the deck.
+      if (!rel.masts)
+        for (const sx of [-1, 1])
+          for (const sz of [-1, 1]) {
+            const top = new THREE.Vector3(LUT_X + sx * LUT_HALF, 18, sz * LUT_HALF);
+            const foot = new THREE.Vector3(
+              LUT_X + sx * (LUT_HALF + (sx > 0 ? 0 : 3)),
+              0,
+              sz * (LUT_HALF + 3),
+            );
+            a.leg(foot, top, 0.7, towerMat);
+          }
+      const top = rel.towerM;
+      a.box(22, top + 1.2, 0, 1.2, 2.4, 1.2, towerMat);
+      a.box(22, top + 2.6, 0, 1.0, 0.8, 24, towerMat);
+      a.box(22, top + 2.0, -10, 0.6, 1.2, 0.6, towerMat);
     },
     'pad-tower',
   );
@@ -285,6 +486,9 @@ function apolloLut(kit: Kit, rel: { towerM: number; masts: boolean }): void {
     [0.1, 0.22, 0.34, 0.47, 0.6, 0.72, 0.83, 0.93].map((f) => f * top),
     11,
     2.2,
+    0,
+    1.2,
+    rel.masts ? mats.steel : (mats.lut ?? mats.steel),
   );
   if (rel.masts) {
     addStatic(kit, (a) => {
@@ -307,14 +511,14 @@ function shuttle(kit: Kit): void {
     (a) => {
       a.lattice(22, 0, 12, 12, 350 * FT - 31.4, mats.steel);
       a.cyl(22, 0, 350 * FT - 31.4, 350 * FT, 0.5, mats.steel); // lightning mast
-      a.box(22, 247 * FT - 1, 0, 14, 2, 14, mats.paint); // top deck
+      towerCrown(a, 22, 247 * FT, 12, mats.steel);
     },
     'pad-tower',
   );
   // the Rotating Service Structure, swung back off the stack
   addStatic(kit, (a) => {
     a.lattice(24, 22, 15, 31, 189 * FT, mats.steel);
-    a.box(24, 189 * FT, 22, 17, 2, 33, mats.paint);
+    a.box(24, 189 * FT, 22, 17, 2, 33, mats.steel);
   });
   // the water tower, set back: 290 ft
   addStatic(kit, (a) => {
@@ -323,12 +527,16 @@ function shuttle(kit: Kit): void {
   });
 }
 
-function soviet(kit: Kit, variant: 'soyuz' | 'proton'): void {
+function soviet(kit: Kit, variant: 'soyuz' | 'soyuz-els' | 'proton' | 'energia'): void {
   const { mats, vehM } = kit;
-  if (variant === 'soyuz') {
-    ground(kit, 70, 70, 12, 70);
+  if (variant === 'energia') {
+    energia(kit);
+    return;
+  }
+  if (variant === 'soyuz' || variant === 'soyuz-els') {
+    ground(kit, 70, 70, 12, 70, 'pit');
     // the four support arms hold the core at its waist, and fall outward at T+0
-    const holdY = 0.36 * vehM;
+    const holdY = R7_WAIST_M;
     const r0 = 6;
     const rHold = 2.7;
     const L = Math.hypot(holdY, r0 - rHold);
@@ -347,7 +555,7 @@ function soviet(kit: Kit, variant: 'soyuz' | 'proton'): void {
         0,
         dir.z * r0,
         (a) => {
-          a.lattice(0, 0, 1.6, 1.6, L, mats.steel);
+          a.lattice(0, 0, 2.6, 2.6, L, mats.steel);
         },
         (t, g) => {
           const fall = smooth01(t / 3.2);
@@ -355,12 +563,33 @@ function soviet(kit: Kit, variant: 'soyuz' | 'proton'): void {
         },
       );
     }
+    if (variant === 'soyuz-els') {
+      // drawn as an open frame, not a closed box: a liftoff camera can stand where it parks
+      addStatic(
+        kit,
+        (a) => {
+          a.lattice(-ELS_GANTRY_PARK_M, 0, 22, 26, ELS_GANTRY_M - 3, mats.steel);
+          towerCrown(a, -ELS_GANTRY_PARK_M, ELS_GANTRY_M - 3, 22, mats.steel);
+        },
+        'pad-tower',
+      );
+      addStatic(kit, (a) => {
+        for (const [x, z] of [
+          [-52, -40],
+          [52, -40],
+          [-52, 40],
+          [52, 40],
+        ] as const)
+          a.mast(x, z, 1.6 * vehM, mats.steel);
+      });
+      return;
+    }
     // the two service cabins, rolled back
     addStatic(kit, (a) => {
       a.lattice(34, 8, 7, 7, 0.62 * vehM, mats.steel);
       a.lattice(-34, 8, 7, 7, 0.62 * vehM, mats.steel);
-      a.box(34, 0.62 * vehM + 1, 8, 9, 2, 9, mats.paint);
-      a.box(-34, 0.62 * vehM + 1, 8, 9, 2, 9, mats.paint);
+      a.box(34, 0.62 * vehM + 1, 8, 9, 2, 9, mats.steel);
+      a.box(-34, 0.62 * vehM + 1, 8, 9, 2, 9, mats.steel);
     });
     addStatic(
       kit,
@@ -376,14 +605,14 @@ function soviet(kit: Kit, variant: 'soyuz' | 'proton'): void {
       'pad-tower',
     );
   } else {
-    ground(kit, 60, 60, 14, 80);
+    ground(kit, 60, 60, 14, 80, 'pit');
     const h = PROTON_TOWER_M - 2.5;
     const x = PROTON_TOWER_ROLLBACK_M;
     addStatic(
       kit,
       (a) => {
         a.lattice(x, 0, 14, 14, h, mats.steel);
-        a.box(x, h + 1.25, 0, 16, 2.5, 16, mats.paint);
+        a.box(x, h + 1.25, 0, 16, 2.5, 16, mats.steel);
       },
       'pad-tower',
     );
@@ -392,6 +621,38 @@ function soviet(kit: Kit, variant: 'soyuz' | 'proton'): void {
       a.mast(-40, -40, 1.4 * vehM, mats.steel);
     });
   }
+}
+
+/** Energia-Buran on Site 110: the stack stands on its launch table over the N1's trench, the
+ *  stationary fuelling tower and the escape tower on the orbiter's side, the cut-down rotating
+ *  tower turned away on its rail, four lightning towers round the pad. */
+function energia(kit: Kit): void {
+  const { mats, vehM } = kit;
+  ground(kit, 110, 110, 16, 120, 'open');
+  addStatic(
+    kit,
+    (a) => {
+      const x = -(ENERGIA_RAIL_R_M + 8);
+      a.lattice(x, -14, 16, 16, ENERGIA_RST_M - 3, mats.steel);
+      towerCrown(a, x, ENERGIA_RST_M - 3, 16, mats.steel);
+    },
+    'pad-tower',
+  );
+  // the crew-access arm from the fuelling tower to the hatch swings back off the orbiter
+  swingArms(kit, 19.5, 12, [0.62 * vehM], 16, 2);
+  addStatic(kit, (a) => {
+    // the stationary fuelling tower beside the orbiter's wing and the escape tower behind it:
+    // heights ESTIMATES against the 58.8 m stack
+    a.lattice(24, 14, 9, 9, 1.1 * vehM, mats.steel);
+    a.lattice(26, 30, 6, 6, 0.75 * vehM, mats.steel);
+    for (const [x, z] of [
+      [-80, -80],
+      [80, -80],
+      [-80, 80],
+      [80, 80],
+    ] as const)
+      a.mast(x, z, ENERGIA_LIGHTNING_M, mats.steel);
+  });
 }
 
 /** The strongback rests against the stack and tilts away: 1.5 degrees before liftoff, 45 at it. */
@@ -416,12 +677,12 @@ function strongback(kit: Kit, h: number, side: number): THREE.Group {
 function spacex(kit: Kit, variant: 'f9-39a' | 'f9-cat' | 'f9-te' | 'starbase'): void {
   const { mats, vehM } = kit;
   if (variant === 'starbase') {
-    ground(kit, 40, 40, 16, 60);
+    ground(kit, 40, 40, 16, 60, 'covered');
     addStatic(
       kit,
       (a) => {
         a.lattice(24, 0, 10, 10, 146, mats.steel);
-        a.box(24, 146 + 1, 0, 12, 2, 12, mats.paint);
+        towerCrown(a, 24, 146, 10, mats.paint);
       },
       'pad-tower',
     );
@@ -438,13 +699,13 @@ function spacex(kit: Kit, variant: 'f9-39a' | 'f9-cat' | 'f9-te' | 'starbase'): 
       );
     return;
   }
-  ground(kit, 36, 36, 10, 60);
+  ground(kit, 36, 36, 10, 60, 'covered');
   if (variant === 'f9-39a') {
     addStatic(
       kit,
       (a) => {
         a.lattice(26, 0, 12, 12, 350 * FT, mats.steel);
-        a.box(26, 350 * FT, 0, 14, 2, 14, mats.paint);
+        towerCrown(a, 26, 350 * FT, 12, mats.paint);
       },
       'pad-tower',
     );
@@ -458,7 +719,7 @@ function spacex(kit: Kit, variant: 'f9-39a' | 'f9-cat' | 'f9-te' | 'starbase'): 
       kit,
       (a) => {
         a.lattice(22, 0, 9, 9, 300 * FT, mats.steel);
-        a.box(22, 300 * FT, 0, 11, 2, 11, mats.paint);
+        towerCrown(a, 22, 300 * FT, 9, mats.paint);
       },
       'pad-tower',
     );
@@ -474,14 +735,14 @@ function spacex(kit: Kit, variant: 'f9-39a' | 'f9-cat' | 'f9-te' | 'starbase'): 
 
 function ula(kit: Kit): void {
   const { mats, vehM } = kit;
-  ground(kit, 40, 40, 10, 50);
+  ground(kit, 40, 40, 10, 50, 'covered');
   addStatic(kit, (a) => a.box(0, 0.5, 0, 18, 1, 18, mats.dark)); // the mobile launch platform
   const h = 1.15 * vehM;
   addStatic(
     kit,
     (a) => {
       a.lattice(11, 0, 6, 6, h, mats.steel);
-      a.box(11, h, 0, 8, 1.6, 8, mats.paint);
+      towerCrown(a, 11, h, 6, mats.steel);
     },
     'pad-tower',
   );
@@ -508,15 +769,15 @@ function serviceTower(kit: Kit, spec: PadSpec): void {
   const { mats, vehM } = kit;
   const h = padTowerHeightM(spec, vehM);
   const v = spec.variant;
-  ground(kit, 44, 44, 11, 60);
-  const wide = v === 'chinese-fst' ? 10 : v === 'cape-classic' ? 8 : 6;
-  const x = v === 'chinese-fst' ? 18 : 12;
+  ground(kit, 44, 44, 11, 60, 'covered');
+  const wide = v === 'chinese-fst' ? 10 : v === 'cape-classic' ? 8 : v === 'kourou-vega' ? 4 : 6;
+  const x = v === 'chinese-fst' ? 18 : v === 'kourou-vega' ? 8 : 12;
   addStatic(
     kit,
     (a) => {
       a.lattice(x, 0, wide, wide, h, mats.steel);
       if (v === 'chinese-fst') a.cyl(x, 0, h, h + 8, 0.45, mats.steel);
-      a.box(x, h, 0, wide + 2, 1.5, wide + 2, mats.paint);
+      towerCrown(a, x, h, wide, mats.steel);
     },
     'pad-tower',
   );
@@ -547,8 +808,14 @@ function serviceTower(kit: Kit, spec: PadSpec): void {
   } else if (v === 'kourou-a6') {
     addStatic(kit, (a) => {
       a.lattice(-170, 0, 24, 24, 1.45 * vehM, mats.steel);
-      a.box(-170, 1.45 * vehM, 0, 26, 3, 26, mats.paint);
+      a.box(-170, 1.45 * vehM, 0, 26, 3, 26, mats.steel);
       for (const mz of [-50, 50]) a.mast(-45, mz, 1.6 * vehM, mats.steel);
+    });
+  } else if (v === 'kourou-vega') {
+    addStatic(kit, (a) => {
+      // drawn as an open frame, not a closed box: a liftoff camera can stand where it parks
+      a.lattice(-VEGA_GANTRY_PARK_M, 0, 22, 26, VEGA_GANTRY_M, mats.steel);
+      towerCrown(a, -VEGA_GANTRY_PARK_M, VEGA_GANTRY_M, 22, mats.steel);
     });
   } else if (v === 'tanegashima') {
     addStatic(kit, (a) => {
@@ -557,7 +824,7 @@ function serviceTower(kit: Kit, spec: PadSpec): void {
   } else if (v === 'sriharikota') {
     addStatic(kit, (a) => {
       a.lattice(190, 0, 20, 20, 1.7 * vehM, mats.steel);
-      a.box(190, 1.7 * vehM, 0, 22, 3, 22, mats.paint);
+      a.box(190, 1.7 * vehM, 0, 22, 3, 22, mats.steel);
       a.mast(-50, -50, 1.6 * vehM, mats.steel);
     });
   }
@@ -577,10 +844,11 @@ export function buildStarbaseTowerM(): THREE.Group {
     dark: mk(0x1d1f24, 0.9, 0.1),
     concrete: mk(0x9b9a93, 0.9, 0.05),
     paint: mk(0xc9cbce, 0.7, 0.15),
+    slot: new THREE.MeshBasicMaterial({ color: TRENCH_SHADE }),
   };
   const a = new Acc(mats);
   a.lattice(-24, 0, 10, 10, 146, mats.steel);
-  a.box(-24, 147, 0, 12, 2, 12, mats.paint);
+  towerCrown(a, -24, 146, 10, mats.paint);
   // Orbital launch mount: a ring table on six legs, about 20 m tall.
   for (let i = 0; i < 6; i++) {
     const ang = (i / 6) * Math.PI * 2;
@@ -608,6 +876,12 @@ export function buildPadShowcase(spec: PadSpec, vehM: number): THREE.Group {
   return g;
 }
 
+/** The engine cluster's radius at the nozzles, metres: about a twentieth of the stack's height
+ *  (the Saturn V's 10 m S-IC on a 110 m stack). */
+export function smokeClusterM(vehM: number): number {
+  return 0.045 * vehM;
+}
+
 /** Build the pad of `spec` for a vehicle of `vehM` metres drawn `vehLen` scene units long. */
 export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild {
   const mk = (color: number, rough = 0.8, metal = 0.2): THREE.MeshStandardMaterial =>
@@ -617,11 +891,25 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
     dark: mk(0x1d1f24, 0.9, 0.1),
     concrete: mk(0x9b9a93, 0.9, 0.05),
     paint: mk(spec.family === 'spacex' ? 0xc9cbce : 0xa9532f, 0.7, 0.15),
+    lut: mk(0xc8482a, 0.7, 0.15),
+    slot: new THREE.MeshBasicMaterial({ color: TRENCH_SHADE }),
+    mlGrey: mk(0x66717d, 0.8, 0.1),
   };
   const root = new THREE.Group();
   root.name = `pad-${spec.variant}`;
   root.scale.setScalar(vehLen / vehM);
-  const kit: Kit = { mats, root, vehM, slab: 0.016 * vehM, moving: [] };
+  const kit: Kit = {
+    mats,
+    root,
+    vehM,
+    slab: 0.016 * vehM,
+    moving: [],
+    trenchHalfM: 0.5 * vehM,
+    holeHalfM: 0.06 * vehM,
+    oneSided: false,
+    deckM: 0,
+    deckHalfM: 0,
+  };
   switch (spec.variant) {
     case 'apollo-lut':
       apolloLut(kit, { towerM: padTowerHeightM(spec, vehM), masts: false });
@@ -633,7 +921,9 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
       shuttle(kit);
       break;
     case 'soyuz':
+    case 'soyuz-els':
     case 'proton':
+    case 'energia':
       soviet(kit, spec.variant);
       break;
     case 'f9-39a':
@@ -654,11 +944,19 @@ export function buildPad(spec: PadSpec, vehM: number, vehLen: number): PadBuild 
     update(t) {
       for (const f of moving) f(t);
     },
+    smokeSite: {
+      trenchHalfM: kit.trenchHalfM,
+      holeHalfM: kit.holeHalfM,
+      oneSided: kit.oneSided,
+      clusterM: smokeClusterM(vehM),
+    },
+    deckM: kit.deckM,
+    deckHalfM: kit.deckHalfM,
     dispose() {
       root.traverse((o) => {
         if (o instanceof THREE.Mesh) (o.geometry as THREE.BufferGeometry).dispose();
       });
-      for (const m of Object.values(mats)) m.dispose();
+      for (const m of Object.values(mats)) m?.dispose();
     },
   };
 }

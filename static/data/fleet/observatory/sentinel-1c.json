@@ -1,0 +1,40 @@
+{
+  "id": "sentinel-1c",
+  "name": "Sentinel-1C",
+  "category": "observatory",
+  "agency": "ESA",
+  "country": "Multi (Europe)",
+  "manufacturer": "Thales Alenia Space / Airbus Defence and Space",
+  "first_flight": "2024-12-05",
+  "status": "ACTIVE",
+  "era": "2011-now",
+  "epoch": "commercial-era",
+  "best_known_for": "Copernicus C-band radar satellite that restored the Sentinel-1 pair, launched on Vega C's return to flight",
+  "credit": "Sentinel-1C: launched 2024-12-05 at 21:20 UTC (22:20 CET) on Vega C flight VV25 from Kourou. Sources: the mission record (static/data/missions/earth/sentinel-1c.json) and the ESA pages it cites; the ESA Sentinel-1 facts and figures page, read again 2026-12-03 (5.405 GHz C-band SAR; Sun-synchronous orbit at 693 km; minimum seven-year life; prime contractors Thales Alenia Space for the satellite and Airbus Defence and Space for the SAR instrument; Sentinel-1D launched 2025-11-04 on Ariane 6). Source conflict and limit: that page gives the whole series as 21 m long, 2.5 m wide and 4 m high with two 10 m solar arrays and a 12 m radar antenna, with a mass of 2,185 kg; Wikipedia's Sentinel-1 article gives 2,300 kg at launch and 3.9 x 2.6 x 2.5 m. No source read gives Sentinel-1C's own mass or size, so none is shown (the mission record does the same). Status ACTIVE: ESA's page lists Sentinel-1C beside Sentinel-1D and gives Sentinel-1A as ended in June 2026; no end-of-mission notice for 1C was found. Checked 2026-12-03.",
+  "specs": {},
+  "links": [
+    {
+      "l": "Sentinel-1C — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Sentinel-1C",
+      "t": "intro"
+    },
+    {
+      "l": "Double win for Europe: Sentinel-1C and Vega-C take to the skies — ESA",
+      "u": "https://esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Double_win_for_Europe_Sentinel-1C_and_Vega-C_take_to_the_skies",
+      "t": "core"
+    },
+    {
+      "l": "Sentinel-1 facts and figures — ESA",
+      "u": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Facts_and_figures",
+      "t": "core"
+    },
+    {
+      "l": "From launch to images: the roadmap to Sentinel-1C operations — Copernicus Sentinels",
+      "u": "https://sentinels.copernicus.eu/-/from-launch-to-images-the-roadmap-to-sentinel-1c-operations",
+      "t": "deep"
+    }
+  ],
+  "linked_missions": [
+    "sentinel-1c"
+  ]
+}

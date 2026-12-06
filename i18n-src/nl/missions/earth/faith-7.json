@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Gordon Cooper", "surname": "Cooper" }
+  ],
   "name": "Faith 7 / MA-9",
   "vehicle": "Atlas LV-3B (MA-9)",
-  "payload": "Mercury-capsule nr. 20 (1376 kg droog); Gordon Cooper",
+  "payload": "Mercury-capsule nr. 20 (1376 kg droog)",
   "delta_v": "~9,4 km/s (LEO)",
   "dispatch": "Faith 7 sloot Mercury af, en deed dat op de harde manier. Gordon Cooper vloog tweeëntwintig banen in anderhalve dag — langer dan alle eerdere Mercury-vluchten samen — en toen, in de laatste uren, viel zijn automatische besturingssysteem uit. Dus vloog hij de atmosferische intrede met de hand, richtte de capsule uit op de horizon en de sterren en vuurde zijn retroraketten af op een hardop uitgesproken aftelling, en zette haar zeer dicht bij het doel neer. Het was de laatste keer dat een Amerikaan alleen om de aarde cirkelde, en een passend slotwoord voor een programma dat door testpiloten was gebouwd: toen de automatisering het begaf, bracht de piloot de capsule thuis.",
   "type": "BEMAND AARDBAAN · GEVLOGEN",

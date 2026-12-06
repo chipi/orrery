@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "汤姆·斯塔福德", "surname": "斯塔福德" },
+    { "name": "约翰·扬", "surname": "扬" },
+    { "name": "尤金·塞尔南", "surname": "塞尔南" }
+  ],
   "name": "Apollo 10",
   "vehicle": "Saturn V (AS-505)",
   "payload": "发射质量 42775 kg（CSM Charlie Brown (CSM-106) + LM Snoopy (LM-4)）",

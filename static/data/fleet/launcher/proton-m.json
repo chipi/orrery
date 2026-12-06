@@ -28,7 +28,8 @@
     }
   ],
   "linked_missions": [
-    "schiaparelli"
+    "schiaparelli",
+    "spektr-rg"
   ],
   "specs": {
     "height_m": 58.2,

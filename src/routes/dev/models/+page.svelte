@@ -30,6 +30,10 @@
   import { buildChandrayaan3VikramHotspot } from '$lib/hotspot-models/chandrayaan-3-vikram';
   import { buildSLIMPrecisionLanderHotspot } from '$lib/hotspot-models/slim-precision-lander';
   import { buildBeresheetHotspot } from '$lib/hotspot-models/beresheet';
+  import { buildVikramCy2CrashedHotspot } from '$lib/hotspot-models/vikram-cy2-crashed';
+  import { buildHakutoRCrashedHotspot } from '$lib/hotspot-models/hakuto-r-crashed';
+  import { buildNovaCLeaningHotspot, buildNovaCOnSideHotspot } from '$lib/hotspot-models/nova-c';
+  import { buildBlueGhostHotspot } from '$lib/hotspot-models/blue-ghost';
   import { buildYutuRoverHotspot } from '$lib/hotspot-models/yutu-rover';
   import { buildVikingTripodHotspot } from '$lib/hotspot-models/viking-tripod';
   import { buildPathfinderSojournerHotspot } from '$lib/hotspot-models/pathfinder-sojourner';
@@ -54,14 +58,16 @@
   import { buildBeagle2Hotspot } from '$lib/hotspot-models/beagle-2';
   import { buildSatelliteModel } from '$lib/earth-satellite-models';
   import { buildLaunchpadModel } from '$lib/earth-launchpad-models';
-  import { buildIssProxyStation } from '$lib/iss-proxy-model';
-  import { buildTiangongProxyStation } from '$lib/tiangong-proxy-model';
+  import { buildIssPage } from '$lib/three/iss-station';
+  import { buildTiangongPage } from '$lib/three/tiangong-station';
+  import { buildMir, buildMirPage } from '$lib/three/mir-station';
   import { buildLauncherModel } from '$lib/three/launcher-models';
   import { buildDescentModel } from '$lib/three/descent-models';
   import { buildPadShowcase } from '$lib/three/launch-pads';
   import PAD_GALLERY from '$lib/launches/pad-gallery.json';
   import { VARIANT_FAMILY, type PadVariant } from '$lib/launches/pad-family';
   import { buildLanderCruiseCraft } from '$lib/three/lander-cruise-models';
+  import { flyCruiseCraft, preloadFlyCraft } from '$lib/three/fly-craft';
   import { buildVenusLanderModel } from '$lib/venus-lander-models';
   import { installHeroEnvironment } from '$lib/three/hero-materials';
   import type { ShowcaseModel } from '$lib/three/showcase/types';
@@ -284,6 +290,36 @@
     },
     { id: 'slim', label: 'SLIM', family: 'moon', build: () => buildSLIMPrecisionLanderHotspot(JP) },
     { id: 'beresheet', label: 'Beresheet', family: 'moon', build: () => buildBeresheetHotspot(IL) },
+    {
+      id: 'vikram-cy2-crashed',
+      label: 'Chandrayaan-2 Vikram (crashed)',
+      family: 'moon',
+      build: () => buildVikramCy2CrashedHotspot(IN),
+    },
+    {
+      id: 'hakuto-r-crashed',
+      label: 'HAKUTO-R (crashed)',
+      family: 'moon',
+      build: () => buildHakutoRCrashedHotspot(JP),
+    },
+    {
+      id: 'nova-c-leaning',
+      label: 'Nova-C Odysseus (leaning)',
+      family: 'moon',
+      build: () => buildNovaCLeaningHotspot(US),
+    },
+    {
+      id: 'nova-c-on-side',
+      label: 'Nova-C Athena (on its side)',
+      family: 'moon',
+      build: () => buildNovaCOnSideHotspot(US),
+    },
+    {
+      id: 'blue-ghost',
+      label: 'Blue Ghost',
+      family: 'moon',
+      build: () => buildBlueGhostHotspot(US),
+    },
 
     // ── Mars landers / rovers (Tier-1 engineering meshes) ─────────────
     { id: 'viking', label: 'Viking', family: 'mars', build: () => buildVikingTripodHotspot(US) },
@@ -387,12 +423,19 @@
       family: 'venus',
       build: () => buildVenusLanderModel('venera-13', 'lander', '#c9a45a', 'Roscosmos'),
     },
-    { id: 'iss', label: 'ISS proxy', family: 'station', build: () => buildIssProxyStation() },
+    { id: 'iss', label: 'ISS', family: 'station', build: () => buildIssPage() },
     {
       id: 'tiangong',
-      label: 'Tiangong proxy',
+      label: 'Tiangong',
       family: 'station',
-      build: () => buildTiangongProxyStation(),
+      build: () => buildTiangongPage(),
+    },
+    { id: 'mir', label: 'Mir (1996)', family: 'station', build: () => buildMirPage() },
+    {
+      id: 'mir-1995',
+      label: 'Mir at STS-71 (1995-06-29)',
+      family: 'station',
+      build: () => buildMir({ date: '1995-06-29' }),
     },
 
     // ── Launch vehicles — per-vehicle ascent silhouettes (launcher-models.ts) ─
@@ -742,7 +785,7 @@
       'tianwen1',
       // Moon — one representative per distinct builder (shared stacks framed once)
       'apollo11',
-      'artemis4',
+      'artemis3',
       'luna9',
       'luna16',
       'luna17',
@@ -761,7 +804,8 @@
       id,
       label: id,
       family: 'cruise',
-      build: () => buildLanderCruiseCraft(id),
+      // What /fly draws in the cruise: the showcase craft or stack, else the older stand-in.
+      build: () => flyCruiseCraft(id) ?? buildLanderCruiseCraft(id),
     })),
 
     // ── Showcase spacecraft (true-size, /fleet line-ups) + the cartoon cast ─────
@@ -929,7 +973,10 @@
   }
 
   onMount(() => {
-    requestAnimationFrame(() => {
+    requestAnimationFrame(async () => {
+      await Promise.all(
+        ENTRIES.filter((e) => e.family === 'cruise').map((e) => preloadFlyCraft(e.id)),
+      );
       sharedCanvas = document.createElement('canvas');
       sharedCanvas.style.position = 'fixed';
       sharedCanvas.style.top = '0';

@@ -1,0 +1,50 @@
+{
+  "intro": "كانت IM-2 ثاني مهمة قمرية لشركة Intuitive Machines. هبطت مركبتها Nova-C، Athena، في 6 مارس 2025 على Mons Mouton، على بعد نحو 160 كم من القطب الجنوبي. وأعطى مقياس الارتفاع بالليزر قراءات مضطربة طوال النزول؛ فاصطدمت Athena بالسطح أسرع مما كان مقصوداً واستقرت على جانبها في فوهة عرضها 20 م، وألواحها الشمسية بعيدة عن الشمس. وعملت أقل من 13 ساعة.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "العتاد",
+      "subtitle": "مركبة الهبوط Nova-C، Athena، وتجربة الجليد PRIME-1 التابعة لـ NASA",
+      "images": [
+        {
+          "src": "/images/missions/im-2/04.webp",
+          "caption": "مطياف الكتلة MSolo أثناء تجهيزه في مركز كينيدي للفضاء عام 2022. وهو مع المثقاب TRIDENT شكّل PRIME-1 التابعة لـ NASA، التي حملتها Athena إلى القطب الجنوبي بحثًا عن الجليد."
+        },
+        {
+          "src": "/images/missions/im-2/05.webp",
+          "caption": "مهندسون يتدرّبون على عمليات PRIME-1 في محاكاة بمركز كينيدي للفضاء في نوفمبر 2023."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "الإطلاق",
+      "subtitle": "26 فبراير 2025 — الصاروخ Falcon 9 من مركز كينيدي للفضاء",
+      "images": [
+        {
+          "src": "/images/missions/im-2/02.webp",
+          "caption": "الصاروخ Falcon 9 على مجمع الإطلاق 39A قبل الإقلاع بساعات قليلة. شاركت Athena الرحلة مع Lunar Trailblazer التابعة لـ NASA وOdin التابعة لـ AstroForge."
+        },
+        {
+          "src": "/images/missions/im-2/03.webp",
+          "caption": "الإقلاع ليلًا. هبطت Athena على القمر بعد ثمانية أيام."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "السطح",
+      "subtitle": "Mons Mouton — الهبوط في 6 مارس 2025",
+      "images": [
+        {
+          "src": "/images/missions/im-2/01.webp",
+          "caption": "Athena كما صوّرها Lunar Reconnaissance Orbiter بزاوية مائلة، عند 84.7906 S، 29.1957 E."
+        },
+        {
+          "src": "/images/fleet-galleries/im-2-athena/01.webp",
+          "caption": "منظر أقرب لـ Athena داخل فوهتها، التقطه Lunar Reconnaissance Orbiter."
+        }
+      ]
+    }
+  ]
+}

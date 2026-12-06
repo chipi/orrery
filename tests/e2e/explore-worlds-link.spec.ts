@@ -42,7 +42,8 @@ for (const w of WORLDS) {
     await expect(row).toBeVisible({ timeout: 60_000 });
     const back = row.locator('.ui-chip').first();
     await expect(back).toHaveAttribute('data-testid', /^surface-back-to-explore/);
-    // A phone shows only the ‹ arrow; the name stays.
+    // Words on every device, a phone included: no arrow glyph (UXD-028 decision 6).
+    await expect(back).toHaveText(/^\s*Back to Explore\s*$/i);
     await expect(back).toHaveAccessibleName('Back to Explore');
     await expect(back).toHaveAttribute('href', `/explore?id=${w.explore}`);
     await expect(back).toBeInViewport();

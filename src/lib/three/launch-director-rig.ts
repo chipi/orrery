@@ -6,9 +6,10 @@
  * drives the camera from the plan.
  *
  * Deterministic for any t (the plan and the pose are pure functions of the state), so scrubbing
- * and seeking never jump. `?cam=classic` skips all of this: LaunchScene then runs today's camera.
+ * and seeking never jump.
  */
 
+import { missionLaunchCover, missionOpening, missionSignature } from '$lib/fly/mission-direction';
 import type { AscentScene } from './ascent-scene';
 import {
   directorTimesOnPlayClock,
@@ -25,6 +26,7 @@ import {
 } from '$lib/physics/ascent/ascent-physics';
 import type { CameraPose } from '$lib/orbital/ascent-cameras';
 import type { PadSpec } from '$lib/launches/pad-family';
+import { FIRST_IGNITION_S } from './pad-smoke';
 import {
   buildDirectorPlan,
   directedPoseAt,
@@ -97,6 +99,7 @@ export function createLaunchDirector(o: LaunchDirectorOptions): LaunchDirector {
     vehicleId: profile.id,
     missionId: o.missionId,
     seed: o.seed,
+    opening: o.missionId ? missionOpening(o.missionId) : undefined,
     launch: o.launch ?? undefined,
     ...directorTimesOnPlayClock(w, {
       events: summary.events,
@@ -110,7 +113,12 @@ export function createLaunchDirector(o: LaunchDirectorOptions): LaunchDirector {
     payloadInBay: profile.payloadInBay === true,
     speed: o.speed ?? 5,
     reducedMotion: o.reducedMotion,
-    force: o.force,
+    force: {
+      ...o.force,
+      cover: o.force?.cover ?? (o.missionId ? missionLaunchCover(o.missionId) : undefined),
+    },
+    towerUp:
+      profile.id === 'saturn-v' && !!o.missionId && missionSignature(o.missionId) === 'tower_up',
   });
   const rig: ConditionsRig | null =
     o.conditions === false
@@ -121,7 +129,10 @@ export function createLaunchDirector(o: LaunchDirectorOptions): LaunchDirector {
           vehLen,
           o.nightUrl,
           o.lite === true,
-          o.pad ? { spec: o.pad, vehicleM: o.launcherHeightM } : null,
+          o.pad
+            ? { spec: o.pad, vehicleM: o.launcherHeightM, ignitionS: FIRST_IGNITION_S[profile.id] }
+            : null,
+          (t) => sampleAscentAt(summary.states, t).altKm,
         );
 
   let safe: SafeArea | null = o.safe ?? null;
@@ -147,7 +158,7 @@ export function createLaunchDirector(o: LaunchDirectorOptions): LaunchDirector {
         asc.stackSpan,
       );
       if (opts?.camera !== false) {
-        const p = dp.pose;
+        const p = asc.onboardPose ?? dp.pose;
         asc.camera.position.set(p.px, p.py, p.pz);
         asc.camera.lookAt(p.tx, p.ty, p.tz);
         asc.camera.fov = p.fov;

@@ -85,8 +85,11 @@ const ALL_MISSIONS = loadAllMissions();
 // gas giants + Pluto / Ceres + Venus / Mercury). The 2026-06-07 #306
 // global expansion added 9 missions whose targets — comets, asteroids,
 // Sun polar orbits — have no porkchop arc on /fly; their trajectories
-// are surfaced only on the /explore PATHS layer. Skip them here.
-const MISSIONS = ALL_MISSIONS.filter((m) => !['comet', 'asteroid', 'sun'].includes(m.destDir));
+// are surfaced only on the /explore PATHS layer. Skip them here, and the
+// L2 and L1 flights (W14, LISA Pathfinder), which fly their own Earth-centred transfer view.
+const MISSIONS = ALL_MISSIONS.filter(
+  (m) => !['comet', 'asteroid', 'sun', 'l2', 'l1'].includes(m.destDir),
+);
 
 /** Mirrors /fly's `applyMissionAsLoaded` flight-arc construction. */
 function buildMissionArcs(m: MissionFile): {
@@ -148,7 +151,7 @@ function buildMissionArcs(m: MissionFile): {
 }
 
 describe('Trajectory soundness — every mission renders a valid arc', () => {
-  it(`fixture loads expected counts (24 Mars + 37 Moon + 46 Earth + 12 outer + 9 inner)`, () => {
+  it(`fixture loads expected counts (24 Mars + 42 Moon + 68 Earth + 12 outer + 9 inner)`, () => {
     const mars = MISSIONS.filter((m) => m.destDir === 'mars');
     const moon = MISSIONS.filter((m) => m.destDir === 'moon');
     const earth = MISSIONS.filter((m) => m.destDir === 'earth');
@@ -167,15 +170,26 @@ describe('Trajectory soundness — every mission renders a valid arc', () => {
     // 2026-11-15 — slice H added Kaguya and Chandrayaan-2 (Moon). 32 → 34 Moon.
     // 2026-11-15 — content4 added Artemis I (Moon) and STS-1, STS-51-L, STS-107 (Earth). 34 → 35 Moon, 41 → 44 Earth.
     // 2026-11-15 — content7 added Viking 2, Mars 2, MRO (Mars), Chang'e 2, IM-1 (Moon), Shenzhou 5 (Earth), Mariner 2 (Venus).
+    // 2026-11-26 — the private Moon missions: Hakuto-R M1, ispace M2, Blue Ghost M1, IM-2, Peregrine M1. 37 → 42 Moon.
+    // 2026-11-26 — the Shuttle-launched observatories: Hubble, Compton GRO, Chandra. 46 → 49 Earth.
+    // 2026-11-27 — Crew Dragon Demo-2. 49 → 50 Earth.
+    // 2026-11-27 — Shenzhou 12. 50 → 51 Earth.
+    // 2026-11-27 — Soyuz TM-31. 51 → 52 Earth.
+    // 2026-11-27 — Soyuz T-15. 52 → 54 Earth.
+    // 2026-11-27 — STS-71. 53 → 54 Earth.
+    // 2026-11-28 — SPHEREx. 54 → 55 Earth.
+    // 2026-11-28 — Hitomi. 55 → 56 Earth.
+    // 2026-11-28 — XMM-Newton. 56 → 57 Earth.
+    // 2026-11-29 — Buran 1K1. 57 → 58 Earth. 2026-12-01 — Skylab 1. 58 → 59 Earth. Soyuz 19. 59 → 60 Earth. Salyut 7, Soyuz T-13. 60 → 62 Earth. 2026-12-03 — the six Vega payloads. 62 → 68 Earth.
     if (
       mars.length !== 24 ||
-      moon.length !== 37 ||
-      earth.length !== 46 ||
+      moon.length !== 42 ||
+      earth.length !== 68 ||
       outer.length !== 12 ||
       inner.length !== 9
     ) {
       throw new Error(
-        `Expected 24 Mars + 37 Moon + 46 Earth + 12 outer + 9 inner; got ${mars.length} + ${moon.length} + ${earth.length} + ${outer.length} + ${inner.length}`,
+        `Expected 24 Mars + 42 Moon + 68 Earth + 12 outer + 9 inner; got ${mars.length} + ${moon.length} + ${earth.length} + ${outer.length} + ${inner.length}`,
       );
     }
   });

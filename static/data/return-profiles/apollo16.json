@@ -57,7 +57,7 @@
       "insertion": "orbit_nadir",
       "vernier": "rendezvous_over",
       "tpi": "rendezvous_side",
-      "terminal": "rendezvous_side",
+      "terminal": "cm_view",
       "dock_closeup": "dock_csm",
       "soft_capture": "dock_csm",
       "hard_dock": "dock_csm",

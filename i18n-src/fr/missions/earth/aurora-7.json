@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Scott Carpenter", "surname": "Carpenter" }
+  ],
   "name": "Aurora 7 / MA-7",
   "vehicle": "Atlas LV-3B (MA-7)",
-  "payload": "Capsule Mercury n° 18 (1956 kg) ; Scott Carpenter",
+  "payload": "Capsule Mercury n° 18 (1956 kg)",
   "delta_v": "~9,4 km/s (LEO)",
   "dispatch": "Aurora 7 devait être une répétition et devint une frayeur. Scott Carpenter vola sur le même profil de trois orbites que Glenn, mais, distrait par des expériences et un système de contrôle capricieux, il épuisa son carburant d'attitude et déclencha ses rétrofusées avec quelques secondes de retard et légèrement hors d'alignement — assez pour l'emporter à quelque 400 kilomètres au-delà de sa cible d'amerrissage. Pendant une longue heure de silence, personne ne sut s'il était vivant, jusqu'à ce qu'un avion de recherche le repère, ballotté dans un radeau de sauvetage. C'est un simple rappel que, dans une machine presque sans marge, les petites erreurs s'accumulent vite — et que s'en sortir est un art à part entière.",
   "type": "HABITÉ ORBITE TERRESTRE · RÉALISÉE",

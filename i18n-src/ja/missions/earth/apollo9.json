@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "ジェームズ・マクディヴィット", "surname": "マクディヴィット" },
+    { "name": "デイヴィッド・スコット", "surname": "スコット" },
+    { "name": "ラッセル・シュウェイカート", "surname": "シュウェイカート" }
+  ],
   "name": "Apollo 9",
   "vehicle": "Saturn V (AS-504)",
   "payload": "打上げ質量 43196 kg（CSM Gumdrop (CSM-104) + LM Spider (LM-3)）",

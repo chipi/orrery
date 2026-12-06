@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "يانغ لي وي", "surname": "يانغ" }
+  ],
   "name": "Shenzhou 5",
   "vehicle": "Long March 2F",
-  "payload": "رائد فضاء واحد (يانغ لي وي)",
+  "payload": "Shenzhou",
   "delta_v": "~9.4 كم/ث (LEO)",
   "type": "رحلة مدارية مأهولة · أُنجزت",
   "first": "أول رحلة فضائية مأهولة للصين، حلّق فيها يانغ لي وي",

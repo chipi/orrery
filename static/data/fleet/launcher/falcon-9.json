@@ -35,11 +35,17 @@
   "linked_missions": [
     "otv-5",
     "beresheet",
+    "crew-dragon-demo-2",
     "inspiration4",
     "dart",
+    "hakuto-r-m1",
     "polaris-dawn",
     "hera",
-    "im-1"
+    "im-1",
+    "ispace-m2",
+    "blue-ghost-m1",
+    "im-2",
+    "spherex", "euclid"
   ],
   "specs": {
     "height_m": 70,

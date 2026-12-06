@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "沃利·施艾拉", "surname": "施艾拉" },
+    { "name": "唐·埃斯利", "surname": "埃斯利" },
+    { "name": "瓦尔特·康尼翰", "surname": "康尼翰" }
+  ],
   "name": "Apollo 7",
   "vehicle": "Saturn IB (AS-205)",
   "payload": "发射质量 14781 kg（Apollo 7 CSM (CSM-101)，无 LM）",

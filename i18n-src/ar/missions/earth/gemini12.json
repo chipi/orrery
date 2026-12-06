@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "جيم لوفل", "surname": "لوفل" },
+    { "name": "بز ألدرن", "surname": "ألدرن" }
+  ],
   "name": "Gemini 12 / GT-12",
   "vehicle": "Titan II GLV (GT-12)",
-  "payload": "Gemini 12؛ جيم لوفل وبز ألدرن",
+  "payload": "Gemini 12",
   "delta_v": "~7.8 كم/ث (LEO)",
   "type": "مدار أرضي مأهول · أُطلقت",
   "first": "حُلّت مشكلة السير الفضائي — بفضل سيرات ألدرن الفضائية؛ آخر رحلة Gemini",

@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Гас Грисом", "surname": "Грисом" },
+    { "name": "Џон Јанг", "surname": "Јанг" }
+  ],
   "name": "Gemini 3 / GT-3",
   "vehicle": "Titan II GLV (GT-3)",
-  "payload": "Gemini 3 „Molly Brown“; Гас Грисом и Џон Јанг",
+  "payload": "Gemini 3 „Molly Brown“",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "ОРБИТА ЗЕМЉЕ СА ПОСАДОМ · ОБАВЉЕНА",
   "first": "Први Gemini с посадом; први орбитални маневар који је извела посада",

@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "skylab-visitor.schema.json",
+  "title": "SkylabVisitors",
+  "description": "The craft that docked at Skylab: the Apollo CSM of each of the three crews. Same shape as skylab-modules so the shared StationModulePanel renders it.",
+  "type": "array",
+  "minItems": 1,
+  "maxItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "builder",
+      "builder_country",
+      "agency",
+      "launch_vehicle",
+      "launch_date",
+      "flight_designation",
+      "mass_kg",
+      "length_m",
+      "status",
+      "credit",
+      "links"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "enum": [
+          "apollo-csm"
+        ]
+      },
+      "builder": {
+        "type": "string",
+        "minLength": 1
+      },
+      "builder_country": {
+        "type": "string",
+        "minLength": 1
+      },
+      "agency": {
+        "type": "string",
+        "minLength": 1
+      },
+      "launch_vehicle": {
+        "type": "string",
+        "minLength": 1
+      },
+      "launch_vehicle_fleet_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Optional cross-link to a static/data/fleet/launcher/<id>.json entry — enables /mir → /fleet navigation for the launcher of this visitor."
+      },
+      "fleet_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Optional cross-link to the static/data/fleet/<category>/<id>.json entry that represents this spacecraft — enables /mir visitor cards to surface the fleet entry's gallery + credit."
+      },
+      "launch_date": {
+        "type": "string",
+        "format": "date"
+      },
+      "flight_designation": {
+        "type": "string",
+        "minLength": 1
+      },
+      "mass_kg": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "length_m": {
+        "type": "number",
+        "minimum": 0
+      },
+      "year_first_of": {
+        "type": "string",
+        "minLength": 1
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "RETIRED"
+        ]
+      },
+      "credit": {
+        "type": "string",
+        "minLength": 1
+      },
+      "links": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "l",
+            "u",
+            "t"
+          ],
+          "properties": {
+            "l": {
+              "type": "string",
+              "minLength": 1
+            },
+            "u": {
+              "type": "string",
+              "format": "uri"
+            },
+            "t": {
+              "type": "string",
+              "enum": [
+                "intro",
+                "core",
+                "deep"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

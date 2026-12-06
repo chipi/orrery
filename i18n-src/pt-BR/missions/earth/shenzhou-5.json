@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Yang Liwei", "surname": "Yang" }
+  ],
   "name": "Shenzhou 5",
   "vehicle": "Long March 2F",
-  "payload": "Um astronauta (Yang Liwei)",
+  "payload": "Shenzhou",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "VOO ORBITAL TRIPULADO · REALIZADO",
   "first": "O primeiro voo espacial tripulado da China, pilotado por Yang Liwei",

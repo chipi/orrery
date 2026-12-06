@@ -1,0 +1,72 @@
+{
+  "name": "Roman Space Telescope",
+  "vehicle": "Falcon Heavy",
+  "payload": "Nancy Grace Roman Space Telescope，约8,200 kg（加注燃料前）：口径2.4 m的望远镜，搭载Wide Field Instrument和Coronagraph Instrument",
+  "delta_v": "~12.5 km/s（前往日地L2点的转移轨道；估算）",
+  "type": "大视场红外巡天 · 运行中",
+  "first": "为向地球传回比此前任何NASA天体物理任务都多的数据而建造：Hubble的红外清晰度，配以至少大100倍的视场",
+  "description": "Nancy Grace Roman Space Telescope于2026年8月30日11:26 UTC搭乘Falcon Heavy离开肯尼迪航天中心。两台侧助推器飞回卡纳维拉尔角的Landing Zones 2和40；中央芯级被抛弃。第二级两次点火，在发射后31分钟将Roman释放到一条前往日地L2点、约三个月的转移轨道上，该点位于地球之外约150万 km、背向太阳的一侧。一个半小时内，太阳能电池阵遮阳罩确认已展开；次日完成首次中途修正，精度之高，只用掉了为其预留燃料的约十分之一，同时展开了高增益天线，9月1日升起了口径盖。9月，团队开启了其主相机Wide Field Instrument，Coronagraph看到了第一缕星光。它预计在发射后约100天，即2026年12月初进入L2周围的晕轨道，在那里绘制天空地图，以研究暗能量、暗物质和其他恒星周围的行星。",
+  "events": [
+    {
+      "met": 0,
+      "label": "发射",
+      "note": "Falcon Heavy从LC-39A升空，肯尼迪航天中心，2026年8月30日11:26 UTC。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0053,
+      "label": "侧助推器着陆",
+      "note": "预定约T+7:40飞回Landing Zones 2和40；中央芯级被抛弃。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0219,
+      "label": "Roman分离",
+      "note": "T+31:31，第二级第二次点火之后，飞往L2途中。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0576,
+      "label": "太阳能电池阵遮阳罩",
+      "note": "发射后1小时23分钟确认展开。",
+      "type": "nominal"
+    },
+    {
+      "met": 1.19,
+      "label": "中途修正1",
+      "note": "8月31日12:02 EDT起约3分钟；441 lb燃料中用掉约40 lb。",
+      "type": "nominal"
+    },
+    {
+      "met": 1.28,
+      "label": "高增益天线",
+      "note": "约4分钟展开，8月31日18:03 UTC完成。",
+      "type": "nominal"
+    },
+    {
+      "met": 1.94,
+      "label": "口径盖",
+      "note": "由三根悬臂升起，9月1日6:05 EDT完成。",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "WIDE FIELD INSTRUMENT开机",
+      "note": "自9月11日起冷却，18个探测器开启；9月13日检查对焦。",
+      "type": "nominal"
+    },
+    {
+      "met": 23,
+      "label": "CORONAGRAPH首次出光",
+      "note": "9月22日：大麦哲伦云中的一颗暗星。",
+      "type": "nominal"
+    },
+    {
+      "met": 100,
+      "label": "L2入轨（计划）",
+      "note": "发射后约100天，2026年12月初：L2周围的晕轨道。",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Falcon Heavy 第二级"
+}

@@ -1,0 +1,50 @@
+{
+  "intro": "Blue Ghost Mission 1은 Firefly Aerospace의 첫 달 착륙으로, 열 개의 관측 장비를 싣고 NASA를 위해 수행되었다. 9분간의 제동 연소와 추력기를 이용한 느린 마지막 하강 끝에 2025년 3월 2일 위난의 바다의 Mons Latreille 근처에 똑바로 착륙했고, 100 m 목표 안에 들었다. 14일 넘게, 달의 하루 전체에 걸쳐 작동하며 119 GB가 넘는 데이터를 보내왔다.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "하드웨어",
+      "subtitle": "Firefly의 Blue Ghost 착륙선 — NASA 관측 장비 열 개",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/02.webp",
+          "caption": "발사 전 Falcon 9 페어링 안에 실린 Blue Ghost. ispace의 RESILIENCE 착륙선과 로켓을 함께 썼다."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/04.webp",
+          "caption": "탑재된 NASA 장비 중 하나인 SCALPSS 1.1. 스테레오 카메라로, 착륙 전과 착륙 중, 착륙 후에 엔진 분사가 달의 토양을 어떻게 흩뜨렸는지 촬영했다."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "발사",
+      "subtitle": "2025년 1월 15일 — 케네디 우주 센터에서 Falcon 9 발사",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/03.webp",
+          "caption": "39A 발사 시설에서 상승하는 Falcon 9. Blue Ghost는 지구 궤도에서, 이어 달 궤도에서 몇 주를 보냈고 발사 46일 뒤 착륙했다."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "표면",
+      "subtitle": "위난의 바다 — 2025년 3월 2일 착륙",
+      "images": [
+        {
+          "src": "/images/missions/blue-ghost-m1/01.webp",
+          "caption": "바다 평원 위의 Blue Ghost(네모 표시). Lunar Reconnaissance Orbiter가 비스듬히 촬영했다."
+        },
+        {
+          "src": "/images/fleet-galleries/blue-ghost/01.webp",
+          "caption": "Lunar Reconnaissance Orbiter가 바로 위에서 촬영한 착륙선. 위치는 18.5623 N, 61.8103 E."
+        },
+        {
+          "src": "/images/missions/blue-ghost-m1/05.webp",
+          "caption": "착륙 지점의 일몰. 해가 지는 동안 10분마다 한 장씩 촬영한 SCALPSS 카메라 중 하나가 담았다. 착륙선은 계획대로 달의 밤이 시작되고 몇 시간 뒤 작동을 멈췄다."
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "거스 그리섬", "surname": "그리섬" },
+    { "name": "에드 화이트", "surname": "화이트" },
+    { "name": "로저 채피", "surname": "채피" }
+  ],
   "name": "Apollo 1 (AS-204)",
   "vehicle": "Saturn IB (AS-204) — 발사되지 않음",
   "payload": "Apollo CSM-012 (Block I) — 발사대 위에서 소실",

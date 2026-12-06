@@ -91,6 +91,7 @@
     }
   ],
   "link_labels": {
+    "/iss": "SSI — la stazione in 3D",
     "/earth": "Terra — orbite, rendezvous e siti di lancio",
     "/fleet?id=iss": "Flotta — la Stazione spaziale internazionale",
     "/programs/mir": "Mir — la stazione da cui la SSI ha ereditato",

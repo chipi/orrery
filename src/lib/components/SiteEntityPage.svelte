@@ -5,6 +5,7 @@
   Used by /moon/[id], /mars/[id], /venus/[id].
 -->
 <script lang="ts">
+  import CasedName from './CasedName.svelte';
   import '$lib/components/entity-page.css';
   import { localHref } from '$lib/locale';
   import * as m from '$lib/paraglide/messages';
@@ -64,7 +65,7 @@
       {site.agency} · {site.year} ·
       <span class="status">{surfaceStatusLabel(site.surface_status ?? site.status)}</span>
     </p>
-    <h1 class="page-title">{name}</h1>
+    <h1 class="page-title"><CasedName text={name} /></h1>
     {#if text.site_name}<p class="lede page-lead">{text.site_name}</p>{/if}
   </header>
 
@@ -77,7 +78,7 @@
   <dl class="facts">
     {#if site.landing_date}
       <div>
-        <dt>{m.moon_panel_landing()}</dt>
+        <dt>{site.status === 'CRASHED' ? m.moon_panel_impact() : m.moon_panel_landing()}</dt>
         <dd>{site.landing_date}</dd>
       </div>
     {/if}

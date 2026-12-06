@@ -5,8 +5,8 @@
   "delta_v": "~17 km/s (cumulativo, fionde di Giove + Saturno)",
   "type": "SORVOLO · COMPLETATA",
   "first": "Oggetto più lontano creato dall'uomo — attualmente a ~170 au dal Sole nello spazio interstellare",
-  "dispatch": "Voyager 1 è la cosa più lontana mai costruita dall'umanità, e c'è arrivata quasi per un caso di geometria. Un passaggio ravvicinato presso Titano, la grande luna di Saturno, scelto per ragioni scientifiche, ne ha piegato la traiettoria verso l'alto, fuori dal piano dei pianeti, puntandola verso il margine del sistema solare, e da allora la sonda non ha smesso di salire. Lungo il cammino ha scoperto vulcani attivi su Io, i primi mai osservati al di fuori della Terra, e nel 1990 si è voltata indietro per scattare il Pale Blue Dot. Nel 2012 è diventata la prima macchina a entrare nello spazio interstellare. Continua a trasmettere, alimentata da un'energia nucleare sempre più debole, da una distanza superiore a cento volte quella tra la Terra e il Sole.",
-  "description": "Lanciato 16 giorni dopo Voyager 2, Voyager 1 ha volato più velocemente e ha raggiunto Giove per primo (1979) e Saturno per primo (1980). Il suo sorvolo di Titano ha piegato la traiettoria verso l'alto fuori dal piano dell'eclittica, terminando il tour planetario ma inviandolo sul percorso più diretto verso l'eliopausa — che ha attraversato il 2012-08-25, il primo manufatto umano a entrare nello spazio interstellare. Da una distanza eliocentrica di ~6 miliardi di km ha scattato il ritratto di famiglia Pale Blue Dot (1990-02-14), la fotografia di cui Carl Sagan ha scritto. Entrambi i Voyager portano il Golden Record come biglietto da visita dell'umanità.",
+  "dispatch": "Voyager 1 è la cosa più lontana mai costruita dall'umanità. Un passaggio ravvicinato presso Titano, la grande luna di Saturno, scelto per ragioni scientifiche, l'ha portata sotto il polo sud di Saturno, la cui gravità ne ha piegato la traiettoria verso l'alto, fuori dal piano dei pianeti, puntandola verso il margine del sistema solare, e da allora la sonda non ha smesso di salire. Lungo il cammino ha scoperto vulcani attivi su Io, i primi mai osservati al di fuori della Terra, e nel 1990 si è voltata indietro per scattare il Pale Blue Dot. Nel 2012 è diventata la prima macchina a entrare nello spazio interstellare. Continua a trasmettere, alimentata da un'energia nucleare sempre più debole, da una distanza superiore a cento volte quella tra la Terra e il Sole.",
+  "description": "Lanciato 16 giorni dopo Voyager 2, Voyager 1 ha volato più velocemente e ha raggiunto Giove per primo (1979) e Saturno per primo (1980). Puntare su Titano lo ha portato sotto il polo sud di Saturno, la cui gravità ha piegato la traiettoria verso l'alto fuori dal piano dell'eclittica, terminando il tour planetario ma inviandolo verso l'eliopausa — che ha attraversato il 2012-08-25, il primo manufatto umano a entrare nello spazio interstellare. Da una distanza eliocentrica di ~6 miliardi di km ha scattato il ritratto del Sistema solare in 60 fotogrammi che contiene il Pale Blue Dot (1990-02-14); Carl Sagan ha scritto di quel solo fotogramma della Terra. Entrambi i Voyager portano il Golden Record come biglietto da visita dell'umanità.",
   "events": [
     {
       "met": 0,
@@ -15,15 +15,45 @@
       "type": "nominal"
     },
     {
-      "met": 546,
+      "met": 546.5035,
       "label": "MASSIMO AVVICINAMENTO A GIOVE",
-      "note": "Sorvolo a ~349.000 km; ha scoperto il vulcanismo di Io, mappato la superficie di Europa.",
+      "note": "Sorvolo a ~349.000 km; ha scoperto il vulcanismo di Io, fotografato Europa.",
       "type": "nominal"
     },
     {
-      "met": 1164,
-      "label": "SORVOLI DI SATURNO E TITANO",
-      "note": "Il sorvolo di Titano ha piegato la traiettoria fuori dal piano dell'eclittica — nessun ulteriore incontro planetario possibile.",
+      "met": 549,
+      "label": "IO IN ERUZIONE",
+      "note": "Un'immagine di navigazione scattata tre giorni dopo Giove mostra un pennacchio alto circa 300 km sopra il bordo di Io; Linda Morabito lo notò il giorno dopo. Il primo vulcano attivo visto fuori dalla Terra.",
+      "type": "nominal"
+    },
+    {
+      "met": 1164.237,
+      "label": "MASSIMO AVVICINAMENTO A TITANO",
+      "note": "A 6490 km dal centro di Titano, 18 ore prima di Saturno; una densa foschia ne nasconde la superficie.",
+      "type": "nominal"
+    },
+    {
+      "met": 1164.99,
+      "label": "MASSIMO AVVICINAMENTO A SATURNO",
+      "note": "La rotta verso Titano portò la sonda sotto il polo sud di Saturno; la gravità di Saturno ne piegò la traiettoria verso nord, fuori dal piano dell'eclittica, senza più pianeti davanti.",
+      "type": "nominal"
+    },
+    {
+      "met": 4545,
+      "label": "PALLIDO PUNTINO AZZURRO",
+      "note": "Uno sguardo indietro da circa 6 miliardi di km: la Terra, più piccola di un pixel, in una banda di luce solare diffusa. Le ultime immagini scattate da Voyager 1.",
+      "type": "nominal"
+    },
+    {
+      "met": 12773,
+      "label": "ELIOPAUSA",
+      "note": "Esce dalla bolla del vento solare a circa 121 au: il primo oggetto umano nello spazio interstellare.",
+      "type": "nominal"
+    },
+    {
+      "met": 17971.428,
+      "label": "A UN GIORNO LUCE DALLA TERRA",
+      "note": "A 25,9 miliardi di km: un segnale impiega 24 ore ad arrivare, una risposta due giorni.",
       "type": "nominal"
     }
   ],

@@ -1,7 +1,7 @@
 {
   "name": "Sigma 7 / MA-8",
   "vehicle": "Atlas LV-3B (MA-8)",
-  "payload": "Mercury capsule #16 (1962 kg); Wally Schirra",
+  "payload": "Mercury capsule #16 (1962 kg)",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "First textbook Mercury flight — 6 orbits; double Glenn / Carpenter duration",

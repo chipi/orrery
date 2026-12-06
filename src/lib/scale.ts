@@ -41,6 +41,16 @@ export function auToPx(au: number): number {
   return 512;
 }
 
+/** Heliocentric ecliptic AU → /explore scene units: the mission paths' projection (log-radial
+ *  `auToPx`, ecliptic z as the scene's height). Planets, small bodies and the paths all go
+ *  through it, so a flyby point and its body coincide. */
+export function eclipticToScene(v: { x: number; y: number; z: number }): [number, number, number] {
+  const r = Math.hypot(v.x, v.y, v.z);
+  if (r === 0) return [0, 0, 0];
+  const k = auToPx(r) / r;
+  return [v.x * k, v.z * k, v.y * k];
+}
+
 /**
  * Earth-orbit 3D scene scale: altitude (km) → scene-units from Earth
  * centre. Used by /earth to place satellites on a single legible scene

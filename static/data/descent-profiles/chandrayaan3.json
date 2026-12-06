@@ -6,6 +6,7 @@
     "lat": -69.3741,
     "lon": 32.32
   },
+  "touchdownUtc": "2023-08-23T12:33:00Z",
   "entryState": {
     "altitudeM": 30000,
     "velocityMs": 1683,
@@ -47,6 +48,10 @@
     {
       "l": "Chandrayaan-3 Vikram EDL — ISRO mission report",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2023-098C"
+    },
+    {
+      "l": "Touchdown time: collectSPACE, Chandrayaan-3 landing (ISRO): 18:03 IST = 12:33 UTC",
+      "u": "https://www.collectspace.com/news/news-082323a-india-chandrayaan-3-moon-landing.html"
     }
   ]
 }

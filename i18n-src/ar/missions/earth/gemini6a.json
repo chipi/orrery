@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "والي شيرا", "surname": "شيرا" },
+    { "name": "توم ستافورد", "surname": "ستافورد" }
+  ],
   "name": "Gemini 6A / GT-6A",
   "vehicle": "Titan II GLV (GT-6A)",
-  "payload": "Gemini 6A؛ والي شيرا وتوم ستافورد",
+  "payload": "Gemini 6A",
   "delta_v": "~7.8 كم/ث (LEO)",
   "type": "مدار أرضي مأهول · أُطلقت",
   "first": "أول التقاء مأهول في الفضاء",

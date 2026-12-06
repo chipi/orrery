@@ -6,6 +6,7 @@
     "lat": -8.97,
     "lon": 15.5
   },
+  "touchdownUtc": "1972-04-21T02:23:35Z",
   "entryState": {
     "altitudeM": 15000,
     "velocityMs": 1695,
@@ -49,6 +50,10 @@
     {
       "l": "Apollo 16 Mission Report (NASA MSC-07230)",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-031C"
+    },
+    {
+      "l": "Touchdown time: NASA SP-4029, Apollo by the Numbers: LM lunar landing table (GMT of touchdown)",
+      "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-27_LM_Lunar_Landing.htm"
     }
   ]
 }

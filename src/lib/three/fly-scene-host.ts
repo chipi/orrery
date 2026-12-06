@@ -94,7 +94,6 @@ export function createFlySceneHost(deps: FlySceneHostDeps) {
   // Rendering tab degrades gracefully (sliders hidden, on/off flag
   // falls back to the static quality value).
   const sunCore = helioHandles.sunCore;
-  const sunGlow = helioHandles.sunGlow;
   const earthMesh = helioHandles.earthMesh;
   const marsMesh = helioHandles.destinationMesh;
   const earthOrbitLine = helioHandles.earthOrbitLine;
@@ -318,7 +317,6 @@ export function createFlySceneHost(deps: FlySceneHostDeps) {
     baseFov,
     renderer,
     sunCore,
-    sunGlow,
     earthMesh,
     marsMesh,
     earthOrbitLine,

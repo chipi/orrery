@@ -9,6 +9,10 @@ import {
   boosterReturnPose,
   createBoosterReturn,
   returnAltitude,
+  returnLauncherFor,
+  lostAltitude,
+  lostWindow,
+  LOST_IMPACT_SPEED,
   returnCamera,
   returnWindow,
   RETURN_SPECS,
@@ -99,6 +103,90 @@ describe('booster return pose (Inspiration4)', () => {
   });
 });
 
+describe('booster return framing (Inspiration4), every frame', () => {
+  // The whole booster in frame, and large enough to read, on every half second from the entry
+  // burn to touchdown, desktop and phone (W8: one quality across all frames).
+  const cases: [string, BoosterReturnLanding, (typeof RETURN_SPECS)['falcon-9']][] = [
+    ['Inspiration4', i4, RETURN_SPECS['falcon-9']],
+    [
+      'IM-1 RTLS',
+      {
+        part: 'booster',
+        outcome: 'landed',
+        site: 'landing-zone',
+        entryBurnS: 371,
+        entryBurnEndS: 382,
+        landingBurnS: 437,
+        touchdownS: 454,
+      },
+      RETURN_SPECS['falcon-9'],
+    ],
+    [
+      'ESCAPADE New Glenn',
+      {
+        part: 'booster',
+        outcome: 'landed',
+        site: 'droneship',
+        entryBurnS: 420,
+        landingBurnS: 515,
+        touchdownS: 540,
+      },
+      RETURN_SPECS['new-glenn'],
+    ],
+  ];
+  it('keeps the booster in frame and readable from the entry burn to touchdown', () => {
+    const misses: string[] = [];
+    for (const [name, l, spec] of cases)
+      for (const aspect of [1.6, 390 / 844])
+        for (let t = l.entryBurnS; t <= l.touchdownS; t += 0.5) {
+          const pose = boosterReturnPose(t, l, spec);
+          const c = returnCamera(t, l, pose.altM, aspect, spec);
+          const cam = new THREE.PerspectiveCamera(c.fov ?? 35, aspect, 0.5, 700_000);
+          cam.position.copy(c.pos);
+          cam.lookAt(c.look);
+          cam.updateMatrixWorld(true);
+          const base = new THREE.Vector3(8, pose.altM, 0).project(cam);
+          const top = new THREE.Vector3(8, pose.altM + spec.boosterH, 0).project(cam);
+          const inside = [base, top].every(
+            (p) => Math.abs(p.x) < 0.97 && Math.abs(p.y) < 0.97 && p.z < 1,
+          );
+          const big = top.y - base.y > 0.12;
+          if (!inside || !big)
+            misses.push(
+              `${name} t=${t} a=${aspect.toFixed(2)} in=${inside} h=${(top.y - base.y).toFixed(3)}`,
+            );
+        }
+    expect(misses).toEqual([]);
+  });
+});
+
+describe('booster return long lens (W8 shot 2)', () => {
+  it('cuts from the chase to a long lens on the ground before the landing burn, then the deck', () => {
+    const l = { ...i4 };
+    const before = returnCamera(l.landingBurnS - 20, l, 5000, 1.6);
+    expect(before.fov ?? 35).toBe(35);
+    const lens = returnCamera(l.landingBurnS - 5, l, 3000, 1.6);
+    expect(lens.fov!).toBeLessThan(10);
+    // at sea no tracking footage is known: the drone-ship long lens is not marked as after it
+    expect([before.long, lens.long]).toEqual([undefined, undefined]);
+    const lz = { ...l, site: 'landing-zone' as const };
+    expect(returnCamera(l.landingBurnS - 5, lz, 3000, 1.6).long).toBe(true);
+    expect(returnCamera(l.landingBurnS - 20, lz, 5000, 1.6).long).toBeUndefined();
+    expect(lens.pos.y).toBe(12);
+    expect(Math.hypot(lens.pos.x - 8, lens.pos.z)).toBeGreaterThan(1500);
+    const end = returnCamera(l.touchdownS, l, FOOT_DROP_M, 1.6);
+    expect(end.fov ?? 35).toBe(35);
+    expect(end.long).toBeUndefined();
+  });
+
+  it('widens as the booster comes down, holding its size', () => {
+    const l = { ...i4 };
+    const hi = returnCamera(l.landingBurnS - 5, l, 3000, 1.6);
+    const lo = returnCamera(l.landingBurnS - 5, l, 600, 1.6);
+    expect(lo.fov!).toBeGreaterThan(hi.fov!);
+  });
+});
+
 describe('booster return pose (New Glenn, ESCAPADE)', () => {
   const ng: BoosterReturnLanding = {
     part: 'booster',
@@ -184,9 +272,156 @@ describe('booster return (IM-1, return to launch site)', () => {
     expect(Math.abs(feet.min.y)).toBeLessThan(0.5);
   });
 
+  it('carries the near sea to the horizon in the same water, so its edge never shows', () => {
+    const r = createBoosterReturn(i4);
+    const near = r.scene.getObjectByName('sea') as THREE.Mesh;
+    const far = r.scene.getObjectByName('far-sea') as THREE.Mesh;
+    const [a, b] = [near.material, far.material] as THREE.MeshStandardMaterial[];
+    expect(b.roughness).toBe(a.roughness);
+    expect(b.metalness).toBe(a.metalness);
+    expect(b.color.getHex()).toBe(a.color.getHex());
+    // both fade their ripples with distance, so neither aliases far off
+    expect(a.customProgramCacheKey()).toMatch(/^sea-ripple-fade-/);
+    expect(b.customProgramCacheKey()).toBe(a.customProgramCacheKey());
+    r.dispose();
+  });
+
   it('keeps the drone ship for a droneship landing', () => {
     const r = createBoosterReturn(i4);
     expect(r.scene.getObjectByName('drone-ship')).toBeTruthy();
     expect(r.scene.getObjectByName('landing-zone-1')).toBeUndefined();
+  });
+});
+
+describe('booster return (Falcon Heavy demo, both side boosters at LZ-1 and LZ-2)', () => {
+  const demo: BoosterReturnLanding = {
+    part: 'strapOns',
+    outcome: 'landed',
+    site: 'landing-zone',
+    siteNames: ['LZ-1', 'LZ-2'],
+    entryBurnS: 401,
+    landingBurnS: 461,
+    touchdownS: 478,
+    timeClass: 'approx',
+  };
+
+  it('plays for the falcon-heavy profile', () => {
+    expect(returnLauncherFor('falcon-heavy')).toBe('falcon-heavy');
+  });
+
+  it('builds both pads 310 m apart and stands a booster on each at touchdown', () => {
+    const r = createBoosterReturn(demo, 'midday', 'falcon-heavy');
+    const lz1 = r.scene.getObjectByName('landing-zone-1')!;
+    const lz2 = r.scene.getObjectByName('landing-zone-2')!;
+    expect(lz1.position.distanceTo(lz2.position)).toBeCloseTo(310, 0);
+    expect(r.update(480, 1.6)).toBe(true);
+    r.scene.updateMatrixWorld(true);
+    for (const lz of [lz1, lz2]) {
+      const feet = new THREE.Box3();
+      r.scene.traverse((o) => {
+        if (!o.name.startsWith('foot')) return;
+        const p = o.getWorldPosition(new THREE.Vector3());
+        if (Math.hypot(p.x - lz.position.x, p.z - lz.position.z) < 20) feet.expandByPoint(p);
+      });
+      expect(feet.isEmpty()).toBe(false);
+      expect(Math.abs(feet.min.y)).toBeLessThan(0.6);
+    }
+  });
+
+  it('keeps both boosters in frame from the entry burn to touchdown, wide and phone', () => {
+    for (const aspect of [1.6, 0.46]) {
+      const r = createBoosterReturn(demo, 'midday', 'falcon-heavy');
+      for (const t of [395, 420, 450, 470, 478, 481]) {
+        expect(r.update(t, aspect)).toBe(true);
+        r.scene.updateMatrixWorld(true);
+        r.camera.updateMatrixWorld(true);
+        r.scene.traverse((o) => {
+          if (o.name !== 'falcon-heavy-side-booster') return;
+          const bb = new THREE.Box3().setFromObject(o);
+          for (const y of [bb.min.y, bb.max.y]) {
+            const p = new THREE.Vector3((bb.min.x + bb.max.x) / 2, y, (bb.min.z + bb.max.z) / 2);
+            const ndc = p.project(r.camera);
+            expect(Math.abs(ndc.x)).toBeLessThan(1);
+            expect(Math.abs(ndc.y)).toBeLessThan(1);
+          }
+        });
+        expect(r.camera.position.y).toBeGreaterThan(5);
+      }
+    }
+  });
+
+  const core: BoosterReturnLanding = {
+    part: 'booster',
+    outcome: 'lost',
+    site: 'droneship',
+    siteNames: ['Of Course I Still Love You'],
+    entryBurnS: 407,
+    landingBurnS: 499 - 17,
+    touchdownS: 499,
+    timeClass: 'approx',
+  };
+
+  it('plays the lost centre core straight after the pair, ending at the impact plus a hold', () => {
+    const [a, b] = lostWindow(core, demo);
+    expect(a).toBe(482); // the pair's window closes at 478 + 4
+    expect(b).toBe(504);
+    expect(lostAltitude(499, core)).toBe(0);
+    // Hits the water at the sourced speed: the slope over the last 0.01 s.
+    expect((lostAltitude(498.99, core) - lostAltitude(499, core)) / 0.01).toBeCloseTo(
+      LOST_IMPACT_SPEED,
+      0,
+    );
+    const r = createBoosterReturn(demo, 'midday', 'falcon-heavy', core);
+    expect(r.phaseAt(470)).toBe('return');
+    expect(r.phaseAt(490)).toBe('lost');
+    expect(r.phaseAt(510)).toBeNull();
+    expect(r.update(490, 1.6)).toBe(true);
+    expect(r.update(510, 1.6)).toBe(false);
+  });
+
+  it('keeps the falling core and then the splash beside the ship in frame', () => {
+    for (const aspect of [1.6, 0.46]) {
+      const r = createBoosterReturn(demo, 'midday', 'falcon-heavy', core);
+      for (const t of [483, 490, 496, 498.5, 500, 503]) {
+        expect(r.update(t, aspect)).toBe(true);
+        r.scene.updateMatrixWorld(true);
+        r.camera.updateMatrixWorld(true);
+        const ship = r.scene.getObjectByName('drone-ship')!;
+        const target = new THREE.Vector3();
+        if (t < 499) {
+          const boosters: THREE.Object3D[] = [];
+          r.scene.traverse((o) => {
+            if (o.name === 'falcon9-booster') boosters.push(o);
+          });
+          new THREE.Box3().setFromObject(boosters[0]).getCenter(target);
+        } else target.copy(ship.position).add(new THREE.Vector3(0, 0, 126));
+        const ndc = target.project(r.camera);
+        expect(Math.abs(ndc.x)).toBeLessThan(1);
+        expect(Math.abs(ndc.y)).toBeLessThan(1);
+        expect(r.camera.position.y).toBeGreaterThan(-2);
+      }
+    }
+  });
+
+  it('shows the falling core large and near the middle at T+8:16, not a sliver at the top', () => {
+    for (const aspect of [1.6, 0.46]) {
+      const r = createBoosterReturn(demo, 'midday', 'falcon-heavy', core);
+      for (const t of [494, 496, 497.5]) {
+        r.update(t, aspect);
+        r.scene.updateMatrixWorld(true);
+        r.camera.updateMatrixWorld(true);
+        let booster: THREE.Object3D | undefined;
+        r.scene.traverse((o) => {
+          if (o.name === 'falcon9-booster') booster ??= o;
+        });
+        const bb = new THREE.Box3().setFromObject(booster!);
+        const mid = (bb.min.x + bb.max.x) / 2;
+        const midZ = (bb.min.z + bb.max.z) / 2;
+        const top = new THREE.Vector3(mid, bb.max.y, midZ).project(r.camera).y;
+        const bottom = new THREE.Vector3(mid, bb.min.y, midZ).project(r.camera).y;
+        expect(top - bottom, `aspect ${aspect} t ${t}`).toBeGreaterThan(0.2);
+        expect(Math.abs((top + bottom) / 2), `aspect ${aspect} t ${t}`).toBeLessThan(0.45);
+      }
+    }
   });
 });

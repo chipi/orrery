@@ -68,6 +68,13 @@ const PROBES = {
     panIdx: null,
     orbitIdx: null,
   },
+  mir: {
+    path: '/mir',
+    expr: `window.__orbitCamera?.() ?? null`,
+    zoomIdx: null,
+    panIdx: null,
+    orbitIdx: null,
+  },
   fly: {
     path: '/fly',
     expr: `window.__orbitCamera?.() ?? null`,

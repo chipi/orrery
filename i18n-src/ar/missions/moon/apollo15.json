@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "ديفيد سكوت", "surname": "سكوت" },
+    { "name": "ألفريد وردن", "surname": "وردن" },
+    { "name": "جيمس إروين", "surname": "إروين" }
+  ],
   "name": "Apollo 15",
   "vehicle": "Saturn V (AS-510)",
   "payload": "48599 كغ عند الإطلاق (CSM Endeavour (CSM-112) + LM Falcon (LM-10))",

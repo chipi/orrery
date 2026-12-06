@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Джеймс Макдивитт", "surname": "Макдивитт" },
+    { "name": "Дэвид Скотт", "surname": "Скотт" },
+    { "name": "Рассел Швайкарт", "surname": "Швайкарт" }
+  ],
   "name": "Apollo 9",
   "vehicle": "Saturn V (AS-504)",
   "payload": "Стартовая масса 43196 кг (CSM Gumdrop (CSM-104) + LM Spider (LM-3))",

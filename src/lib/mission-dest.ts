@@ -9,6 +9,8 @@ import type { DestinationId } from '$lib/physics/transfer/lambert-grid.constants
 /** Every allowed `Mission.dest` / `MissionIndex.dest` value. */
 export const MISSION_CATALOG_DESTS: readonly Destination[] = [
   'EARTH',
+  'L2',
+  'L1',
   'MARS',
   'MOON',
   'MERCURY',
@@ -64,6 +66,8 @@ export function missionDestToHeliocentricDestinationId(dest: Destination): Desti
       // grouped with MOON for the cislunar branch).
       return null;
     case 'MOON':
+    case 'L2':
+    case 'L1':
       return null;
     case 'MERCURY':
       return 'mercury';
@@ -125,3 +129,46 @@ export function missionDestToHeliocentricDestinationId(dest: Destination): Desti
       return 'menoetius';
   }
 }
+
+/** Named asteroids a mission flies to; the /missions ASTEROID chip takes them in, as Ceres and
+ *  the comets keep their own chips. */
+const NAMED_ASTEROIDS: ReadonlySet<string> = new Set([
+  'BENNU',
+  'PSYCHE',
+  'VESTA',
+  'ITOKAWA',
+  'DIDYMOS',
+  'DIMORPHOS',
+  'DONALDJOHANSON',
+  'EURYBATES',
+  'POLYMELE',
+  'LEUCUS',
+  'ORUS',
+  'PATROCLUS',
+  'MENOETIUS',
+]);
+
+/** Whether a mission's `dest` falls under a /missions destination chip. */
+export function missionMatchesDest(dest: string, chip: Destination | 'ALL'): boolean {
+  if (chip === 'ALL' || dest === chip) return true;
+  return chip === 'ASTEROID' && NAMED_ASTEROIDS.has(dest);
+}
+
+/** The /missions destination chips, in order; every catalogue `dest` falls under one of them. */
+export const MISSION_DEST_CHIPS: readonly Destination[] = [
+  'MARS',
+  'MOON',
+  'EARTH',
+  'L2',
+  'L1',
+  'MERCURY',
+  'VENUS',
+  'JUPITER',
+  'SATURN',
+  'NEPTUNE',
+  'PLUTO',
+  'CERES',
+  'COMET',
+  'ASTEROID',
+  'SUN',
+];

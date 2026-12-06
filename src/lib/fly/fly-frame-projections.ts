@@ -81,6 +81,48 @@ export interface MilestoneRender {
   /** Legacy flag — true when `state === 'active'`. */
   active: boolean;
   state: 'past' | 'active' | 'future';
+  /** Which way the label runs from the diamond: inward near a screen edge. */
+  align?: 'start' | 'center' | 'end';
+  /** Not drawn (the hero beat); still the HUD's active event. */
+  markerHidden?: boolean;
+}
+
+export interface MilestoneFocus {
+  /** A flyby (or the craft-led cruise) holds the frame: only the active event is marked. */
+  activeOnly: boolean;
+  /** The hero beat: no marker. Its label sat on the craft, and the bare diamond that replaced it
+   *  read as an object on the planet (operator 2026-12-02); the event card names the moment. */
+  heroBeat: boolean;
+  /** Frame width, px. */
+  width: number;
+  /** The current MET, days: with no active event, the one nearest in time is the body's. */
+  met: number;
+}
+
+/** Labels within this share of the width from an edge run inward from their diamond. */
+const EDGE_SHARE = 0.22;
+
+/** The flyby review's label rules (call 7, 2026-11-26): one marker per body at a flyby, not a
+ *  stack; none at the hero beat; no label running off the screen. */
+export function focusMilestones(ms: MilestoneRender[], o: MilestoneFocus): MilestoneRender[] {
+  let kept = ms;
+  if (o.activeOnly) {
+    kept = ms.filter((m) => m.state === 'active');
+    if (!kept.length && ms.length)
+      kept = [
+        ms.reduce((a, b) => (Math.abs(b.met_days - o.met) < Math.abs(a.met_days - o.met) ? b : a)),
+      ];
+  }
+  return kept.map((m) => ({
+    ...m,
+    markerHidden: o.heroBeat,
+    align:
+      m.screen.x < o.width * EDGE_SHARE
+        ? 'start'
+        : m.screen.x > o.width * (1 - EDGE_SHARE)
+          ? 'end'
+          : 'center',
+  }));
 }
 
 /** The reused `(x,y,z) → MinimalProjector` factory the frame body builds once. */
@@ -152,6 +194,29 @@ export function buildPhaseMarkerScreens(
   return next;
 }
 
+/** A phase marker's footprint around its point (px): the dot and the label box to its right,
+ *  grown by the craft's own half-size on screen. */
+const MARKER_CLEAR = { left: 70, right: 230, up: 70, down: 70 };
+
+/** Markers whose footprint would cover the craft step aside (onScreen false): a burn's marker
+ *  sits where the craft just was, so in a close frame its label lay over the subject. */
+export function clearOfCraft(
+  screens: PhaseMarkerRenderState[],
+  craft: { x: number; y: number } | null,
+): PhaseMarkerRenderState[] {
+  if (!craft) return screens;
+  return screens.map((m) => {
+    const dx = craft.x - m.screen.x;
+    const dy = craft.y - m.screen.y;
+    const covers =
+      dx > -MARKER_CLEAR.left &&
+      dx < MARKER_CLEAR.right &&
+      dy > -MARKER_CLEAR.up &&
+      dy < MARKER_CLEAR.down;
+    return covers && m.screen.onScreen ? { ...m, screen: { ...m.screen, onScreen: false } } : m;
+  });
+}
+
 export interface FdPhaseMarkerScreensOpts {
   viewMode: 'heliocentric' | 'cislunar';
   outPts: Vec2[];
@@ -213,6 +278,9 @@ export interface MilestoneScreensOpts {
   arcTimeline: MissionTimeline;
   outPts: Vec2[];
   retPts: Vec2[];
+  /** The ship flies a pass off the arc (a flyby after the arrival, or one the arc misses;
+   *  post-arrival-pass.ts): the chips mark points on the arc, and the body can sit on one. */
+  offArc?: boolean;
 }
 
 /** The ±day windows bounding a milestone's "active" state (byte-identical consts). */
@@ -223,6 +291,7 @@ const ACTIVE_DEPART_DAYS = 20;
  *  guard fails. Byte-identical to inline (uses `pickVisibleMilestones`). */
 export function buildMilestoneScreens(o: MilestoneScreensOpts): MilestoneRender[] | null {
   if (!(o.viewMode === 'heliocentric' && o.container && o.factory)) return null;
+  if (o.offArc) return [];
   const cwMs = o.container.clientWidth;
   const chMs = o.container.clientHeight;
   const currentMet = o.simDay - o.arcTimeline.dep_day;

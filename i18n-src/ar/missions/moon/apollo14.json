@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "ألان شيبارد", "surname": "شيبارد" },
+    { "name": "ستوارت روزا", "surname": "روزا" },
+    { "name": "إدجار ميتشيل", "surname": "ميتشيل" }
+  ],
   "name": "Apollo 14",
   "vehicle": "Saturn V (AS-509)",
   "payload": "46305 كغ عند الإطلاق (CSM Kitty Hawk (CSM-110) + LM Antares (LM-8))",

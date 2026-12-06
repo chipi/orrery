@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "ウォーリー・シラー", "surname": "シラー" },
+    { "name": "ドン・エイゼル", "surname": "エイゼル" },
+    { "name": "ウォルター・カニンガム", "surname": "カニンガム" }
+  ],
   "name": "Apollo 7",
   "vehicle": "Saturn IB (AS-205)",
   "payload": "打上げ質量 14781 kg（Apollo 7 CSM (CSM-101)、LMなし）",

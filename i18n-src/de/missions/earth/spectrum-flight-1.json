@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 1",
+  "vehicle": "Spectrum (Flug 1)",
+  "payload": "Keine; ein Testflug zur Datengewinnung über das Fahrzeug",
+  "delta_v": "Nicht veröffentlicht; Umlaufbahn nicht erreicht, der Flug endete etwa 30 s nach dem Start",
+  "type": "ORBITALRAKETEN-TESTFLUG · BEIM AUFSTIEG VERLOREN",
+  "first": "Der erste Orbitalstartversuch vom kontinentalen Westeuropa aus; er flog 30 Sekunden, bevor er abgebrochen wurde",
+  "description": "Die Spectrum von Isar Aerospace, eine zweistufige, 28 m hohe Rakete mit zehn Triebwerken, flog am 30. März 2025 zum ersten Mal vom Andøya Spaceport in Norwegen und hob gegen 10:30 UTC ohne Kundennutzlast ab. Das Fahrzeug verließ die Rampe, verlor die Lageregelung und taumelte; nach etwa 30 Sekunden schaltete das Flugabbruchsystem die Triebwerke ab, und die Rakete fiel nahe der Rampe ins Meer. Isars spätere Untersuchung ergab, dass sich ein Entlüftungsventil unerwartet geöffnet hatte und die Rakete die Lageregelung zu Beginn des Rollmanövers verlor. Das Unternehmen nannte den Flug einen Erfolg wegen der gewonnenen Daten und des Tests des Flugabbruchsystems; das Fahrzeug kam der Umlaufbahn nicht nahe. Frühe Berichte setzten den Verlust der Kontrolle bei etwa 18 Sekunden an; Isars Bericht nennt für keines der beiden Ereignisse einen Zeitpunkt.",
+  "events": [
+    {
+      "met": 0,
+      "label": "ABHEBEN",
+      "note": "Spectrum hebt vom Andøya Spaceport ab, 30. März 2025, gegen 10:30 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.000347,
+      "label": "FLUG BEENDET",
+      "note": "Etwa 30 s nach dem Start wird der Flug nach dem Verlust der Lageregelung abgebrochen; die Rakete fällt nahe der Rampe ins Meer.",
+      "type": "warning"
+    }
+  ]
+}

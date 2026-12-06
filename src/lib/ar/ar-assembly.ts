@@ -16,10 +16,12 @@
  * `deployAxis` / `stationPickable`) by the proxy-model builders — the same tags
  * the routes animate against — so no AR-specific tagging is needed.
  */
+import type { ModularStationId } from '../../types/station';
 import * as THREE from 'three';
 import {
   captureHomes,
   applyAssembly,
+  assemblyStay,
   buildPiecewiseMapping,
   ANIM_WINDOW_MS,
   type AssemblyState,
@@ -27,14 +29,23 @@ import {
 } from '../station-assembly-anim';
 import { ISS_DOCK_EVENTS, ISS_TRUSS_PHASES } from '../iss-assembly-phases';
 import { TIANGONG_DOCK_EVENTS } from '../tiangong-assembly-phases';
+import { MIR_DOCK_EVENTS } from '../mir-assembly-phases';
+import { SKYLAB_DOCK_EVENTS } from '../skylab-assembly-phases';
+import { SALYUT7_DOCK_EVENTS } from '../salyut7-assembly-phases';
 import {
   getIssModulesBase,
   getIssVisitorsBase,
+  getMirModulesBase,
+  getMirVisitorsBase,
+  getSalyut7ModulesBase,
+  getSalyut7VisitorsBase,
+  getSkylabModulesBase,
+  getSkylabVisitorsBase,
   getTiangongModulesBase,
   getTiangongVisitorsBase,
 } from '../data';
 
-export type StationKind = 'iss' | 'tiangong';
+export type StationKind = ModularStationId;
 
 /** One full tabletop assembly replay lasts this long, then holds assembled. */
 const AR_ASSEMBLY_DURATION_MS = 9000;
@@ -90,10 +101,22 @@ export async function loadStationEpochs(kind: StationKind): Promise<Map<string, 
     for (const m of [...mods, ...vis]) add(m.id, m.launch_date);
     for (const d of ISS_DOCK_EVENTS) add(d.id, d.launch_date);
     for (const t of ISS_TRUSS_PHASES) add(t.id, t.launch_date);
-  } else {
+  } else if (kind === 'tiangong') {
     const [mods, vis] = await Promise.all([getTiangongModulesBase(), getTiangongVisitorsBase()]);
     for (const m of [...mods, ...vis]) add(m.id, m.launch_date);
     for (const d of TIANGONG_DOCK_EVENTS) add(d.id, d.launch_date);
+  } else if (kind === 'skylab') {
+    const [mods, vis] = await Promise.all([getSkylabModulesBase(), getSkylabVisitorsBase()]);
+    for (const m of [...mods, ...vis]) add(m.id, m.launch_date);
+    for (const d of SKYLAB_DOCK_EVENTS) add(d.id, d.launch_date);
+  } else if (kind === 'salyut-7') {
+    const [mods, vis] = await Promise.all([getSalyut7ModulesBase(), getSalyut7VisitorsBase()]);
+    for (const m of [...mods, ...vis]) add(m.id, m.launch_date);
+    for (const d of SALYUT7_DOCK_EVENTS) add(d.id, d.launch_date);
+  } else {
+    const [mods, vis] = await Promise.all([getMirModulesBase(), getMirVisitorsBase()]);
+    for (const m of [...mods, ...vis]) add(m.id, m.launch_date);
+    for (const d of MIR_DOCK_EVENTS) add(d.id, d.launch_date);
   }
   return map;
 }
@@ -143,7 +166,14 @@ export function startArStationAssembly(
         mesh.visible = home.visible;
         continue;
       }
-      applyAssembly(mesh, home, state, launchEpoch, kind);
+      applyAssembly(
+        mesh,
+        home,
+        state,
+        launchEpoch,
+        kind,
+        assemblyStay(mesh.userData, (id) => epochs.get(id)),
+      );
     }
   }
 

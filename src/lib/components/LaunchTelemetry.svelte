@@ -15,6 +15,7 @@
     AscentState,
     LaunchProfile,
   } from '$lib/physics/ascent/ascent-physics';
+  import { boosterAscentPropKg } from '$lib/physics/ascent/ascent-physics';
   import { IGNITION_T_S, ORBIT_TARGET_KMS } from '$lib/orbital/ascent-hud';
   import ScienceChip from '$lib/components/ScienceChip.svelte';
   import * as m from '$lib/paraglide/messages';
@@ -60,7 +61,7 @@
   // Strap-on booster reservoir: the combined propellant drains through the
   // parallel-boost phase, then reads SEP once the boosters jettison.
   const boosterTotalProp = $derived(
-    boosters ? boosters.count * Math.max(1, boosters.wetKg - boosters.dryKg) : 0,
+    boosters ? boosters.count * Math.max(1, boosterAscentPropKg(boosters)) : 0,
   );
   const boosterFuelPct = $derived.by(() => {
     if (!boosters) return 0;
@@ -264,7 +265,7 @@
   <section>
     <header>
       {m.hud_engines_online({ count: activeEngines })}{#if state.boostersActive && boosters}
-        + {boosters.count} SRB{/if}<ScienceChip
+        + {boosters.count} {boosters.solid ? 'SRB' : 'LRB'}{/if}<ScienceChip
         tab={SCI_LINK['engine-clustering'].tab}
         section={SCI_LINK['engine-clustering'].section}
         label={SCI_LINK['engine-clustering'].label()}

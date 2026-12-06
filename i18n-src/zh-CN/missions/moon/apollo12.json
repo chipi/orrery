@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "皮特·康拉德", "surname": "康拉德" },
+    { "name": "理查德·戈尔登", "surname": "戈尔登" },
+    { "name": "艾伦·宾", "surname": "宾" }
+  ],
   "name": "Apollo 12",
   "vehicle": "Saturn V (AS-507)",
   "payload": "发射质量 46782 kg（CSM Yankee Clipper (CSM-108) + LM Intrepid (LM-6)）",

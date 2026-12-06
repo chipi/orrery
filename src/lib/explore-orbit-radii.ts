@@ -12,5 +12,5 @@ export const PLANET_ORBIT_R = {
   saturn: 320,
   uranus: 378,
   neptune: 430,
-  pluto: 580,
+  pluto: 448, // 39.5 AU on auToPx, where the elements put Pluto
 } as const;

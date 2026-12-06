@@ -1,10 +1,19 @@
 {
   "name": "Venera 13",
-  "current_distance_label": "0,74 au · atterrata su Venere il 1° marzo 1982 (127 min di sopravvivenza in superficie)",
+  "current_distance_label": "0,72 au · atterrata su Venere il 1° marzo 1982 (127 min di sopravvivenza in superficie)",
   "waypoints": [
     {
       "label": "Lancio (Proton-K)"
     },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
     null,
     null,
     {

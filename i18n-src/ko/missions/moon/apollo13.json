@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "짐 러벨", "surname": "러벨" },
+    { "name": "잭 스와이거트", "surname": "스와이거트" },
+    { "name": "프레드 헤이즈", "surname": "헤이즈" }
+  ],
   "name": "Apollo 13",
   "vehicle": "Saturn V (AS-508)",
   "payload": "발사 질량 44069 kg (CSM Odyssey + LM Aquarius)",

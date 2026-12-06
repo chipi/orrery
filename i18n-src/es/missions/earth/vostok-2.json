@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Guerman Titov", "surname": "Titov" }
+  ],
   "name": "Vostok 2",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "4731 kg de masa de lanzamiento; un solo cosmonauta",
+  "payload": "4731 kg de masa de lanzamiento",
   "delta_v": "~9,4 km/s (LEO)",
   "dispatch": "Si Gagarin demostró que una persona podía alcanzar la órbita, Vostok 2 demostró que una persona podía vivir allí. Guerman Titov —con veinticinco años, todavía la persona más joven en orbitar la Tierra— pasó un día completo en el aire, diecisiete órbitas a lo largo de veinticinco horas, tiempo suficiente para comer, dormir y descubrir algo que nadie había sentido antes: el mareo espacial, la náusea de un oído interno sin arriba ni abajo a lo que aferrarse. Lo superó trabajando. El vuelo disipó un miedo genuino —que el cuerpo pudiera simplemente fallar tras horas de ingravidez— y empujó la frontera de una sola vuelta a un día completo, con un avance que los estadounidenses, todavía realizando saltos de quince minutos, no podían igualar.",
   "type": "ÓRBITA TERRESTRE TRIPULADA · REALIZADA",

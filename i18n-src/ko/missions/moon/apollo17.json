@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "유진 서넌", "surname": "서넌" },
+    { "name": "론 에번스", "surname": "에번스" },
+    { "name": "해리슨 슈미트", "surname": "슈미트" }
+  ],
   "name": "Apollo 17",
   "vehicle": "Saturn V (AS-512)",
   "payload": "발사 질량 48609 kg (CSM America + LM Challenger)",

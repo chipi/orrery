@@ -22,6 +22,11 @@ describe('buildDescentModel', () => {
     expect(m.root.children).toContain(m.lander);
   });
 
+  it('Mars 3 draws no nozzle under the capsule (W8-S9: the braking rocket rode the lines)', () => {
+    const m = buildDescentModel('mars3', 'mars', 1);
+    expect(m.retro.children.length).toBe(0);
+  });
+
   it('lunar stack (Apollo 11) has a retro + lander but no parachute', () => {
     const m = buildDescentModel('apollo11', 'moon', 1);
     expect(m.lander.children.length).toBeGreaterThan(0);
@@ -70,6 +75,11 @@ describe('buildDescentModel', () => {
           'slim',
           'beresheet',
           'blue-moon-mk1',
+          'hakuto-r-m1',
+          'ispace-m2',
+          'blue-ghost-m1',
+          'im-1',
+          'im-2',
           'viking1-lander',
           'schiaparelli',
           'beagle2', // its panels fold in the stack and open at petals_open; the arm never deployed
@@ -267,5 +277,45 @@ describe('the airbag stack (Pathfinder, Spirit, Opportunity)', () => {
   it('no other stack has an airbag ball', () => {
     expect(buildDescentModel('curiosity', 'mars', 1).airbagBall).toBeUndefined();
     expect(buildDescentModel('apollo11', 'moon', 1).airbagBall).toBeUndefined();
+  });
+});
+
+describe("every powered landing burns from its craft's own engines", () => {
+  const profiles = import.meta.glob<{ siteId: string; body: string }>(
+    '../../../static/data/descent-profiles/*.json',
+    { eager: true, import: 'default' },
+  );
+  const body = new Map(Object.values(profiles).map((p) => [p.siteId, p.body]));
+  // A number: one plume per drawn main engine (plumeSites). 'bell': the one main bell's exit.
+  // Absent on purpose: mars3, whose capsule draws no engine (its retro rocket rode the parachute
+  // container, which is not modelled); it draws no nozzle at all (W8-S9).
+  const expected: Record<string, number | 'bell'> = {
+    beresheet: 'bell',
+    'blue-moon-mk1': 'bell',
+    chandrayaan2: 4, // shared model: the real CY-2 had a fifth, central engine, not drawn
+    chandrayaan3: 4,
+    change3: 'bell',
+    change4: 'bell',
+    change5: 'bell',
+    change6: 'bell',
+    slim: 'bell',
+    luna16: 'bell',
+    luna17: 'bell',
+    luna21: 'bell',
+    luna24: 'bell',
+    schiaparelli: 9, // three clusters of three
+    zhurong: 'bell', // the Chang'e 3 stage's bell
+  };
+
+  it.each(Object.entries(expected))('%s', (id, want) => {
+    const b = body.get(id);
+    expect(b, `${id} has a descent profile`).toBeDefined();
+    const m = buildDescentModel(id, b as 'moon' | 'mars', 1);
+    if (want === 'bell') {
+      expect(m.plumeSites, id).toBeUndefined();
+      expect(typeof m.lander.userData.engineExitY, id).toBe('number');
+    } else {
+      expect(m.plumeSites, id).toHaveLength(want);
+    }
   });
 });

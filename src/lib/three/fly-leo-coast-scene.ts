@@ -18,10 +18,15 @@
  */
 
 import * as THREE from 'three';
+import type { BeatSight, BeatView } from '$lib/fly/flight-beats';
 import { parkingOrbit } from '$lib/orbital/cislunar/cislunar-geometry';
 import type { FlightPhaseScene, ForceKey } from './flight-phase-scene';
 import { BoldArrow } from './bold-arrow';
-import { buildGlowTube } from './glow-line';
+import { Line2 } from 'three/examples/jsm/lines/Line2.js';
+import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
+import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
+import { portraitFov } from './phone-framing';
+import { buildAtmosphereGlow } from './atmosphere-glow';
 import {
   CRAFT_ENLARGEMENT,
   craftScreenFraction,
@@ -35,6 +40,12 @@ const R_EARTH_KM = 6371;
 const ARC_END_KM = 120;
 /** Rendered orbit loops are capped here; the REV counter still shows real N. */
 export const LOOP_CAP = 3;
+/** Above this apogee an eccentric orbit gets the high-orbit shots (OTV-7's 38,838 km keeps the
+ *  low-orbit ones). */
+const HIGH_ORBIT_APOGEE_KM = 50_000;
+const WORLD_UP = new THREE.Vector3(0, 1, 0);
+/** How far above the craft the SUNRISE camera rides (km). */
+const SUNRISE_RISE_KM = 380;
 
 /** The headless state the clock feeds the coast scene each frame. */
 export interface CoastState {
@@ -83,6 +94,17 @@ export interface LeoCoastSceneOptions {
   buildCapsule: () => THREE.Group;
   /** Earth day-map texture URL (e.g. `${base}/textures/2k_earth_daymap.jpg`). */
   earthTextureUrl?: string;
+  /** The flight's signature beats (flight-beats.ts) as coast fractions: the span the beat's view
+   *  holds and the moment itself. */
+  beats?: CoastBeat[];
+}
+
+export interface CoastBeat {
+  fromF: number;
+  atF: number;
+  toF: number;
+  view: BeatView;
+  sight?: BeatSight;
 }
 
 export interface LeoCoastScene extends FlightPhaseScene<CoastState> {
@@ -102,9 +124,17 @@ function inclined(pt: { x: number; y: number; z: number }, incRad: number): THRE
   return new THREE.Vector3(pt.x, pt.z * s, pt.z * c);
 }
 
+/** The coast camera's landscape field of view (deg); a phone widens it (phone-framing.ts). */
+const COAST_FOV = 48;
+
 export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(48, opts.aspect, 10, 200_000);
+  const camera = new THREE.PerspectiveCamera(
+    portraitFov(COAST_FOV, opts.aspect),
+    opts.aspect,
+    10,
+    200_000,
+  );
 
   const renderedLoops = Math.max(1, Math.min(LOOP_CAP, Math.round(opts.totalRevs)));
   const incRad = (opts.inclinationDeg * Math.PI) / 180;
@@ -119,7 +149,10 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
   // eccentric orbit's width, which a circular LEO ring never needs.
   const camDist =
     eccentric && opts.aspect < 1
-      ? Math.max(rOrbit * 2.4, (rOrbit * 1.15) / (Math.tan((24 * Math.PI) / 180) * opts.aspect))
+      ? Math.max(
+          rOrbit * 2.4,
+          (rOrbit * 1.15) / (Math.tan((camera.fov * Math.PI) / 360) * opts.aspect),
+        )
       : rOrbit * 2.4;
   // The star shell lies beyond the camera at every distance (a star seen from outside the shell
   // was a big square) and the far plane beyond the shell.
@@ -146,17 +179,8 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
   const earth = new THREE.Mesh(new THREE.SphereGeometry(R_EARTH_KM, 96, 96), earthMat);
   scene.add(earth);
 
-  // Thin blue atmosphere limb.
-  const atmo = new THREE.Mesh(
-    new THREE.SphereGeometry(R_EARTH_KM + 90, 64, 64),
-    new THREE.MeshBasicMaterial({
-      color: 0x6fb7ff,
-      transparent: true,
-      opacity: 0.16,
-      side: THREE.BackSide,
-    }),
-  );
-  scene.add(atmo);
+  // The atmosphere: a glow brightest at the limb, fading out ~150 km up, on the day side only.
+  scene.add(buildAtmosphereGlow({ radius: R_EARTH_KM, thickness: 150, sunDir: sun.position }));
 
   // ── Star field (cheap procedural points on a far shell) ───────────────
   const starGeo = new THREE.BufferGeometry();
@@ -212,15 +236,42 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
   const ringPts = ringRaw
     .map((p) => inclined(p, incRad))
     .map((p) => new THREE.Vector3(p.x, p.y, p.z));
-  // Bold glowing orbit tube (was a 1px line). ~28 km radius reads as a clean
-  // ribbon against the 6371 km Earth without swamping it.
-  const ring = buildGlowTube(ringPts, {
-    color: 0x5fb0ef,
-    radius: 28,
-    opacity: 0.9,
-    closed: !opts.suborbital,
-  });
+  // The orbit: a fine line of constant pixel width (a world-size tube was a fat band in the wides
+  // and swamped the close shots), faint all round, with a brighter wake trailing the craft and
+  // fading out over the last eighth of the orbit, so the direction of flight reads.
+  const lineMats: LineMaterial[] = [];
+  const fineLine = (pts: THREE.Vector3[], width: number, opacity: number, colors?: number[]) => {
+    const geo = new LineGeometry();
+    geo.setPositions(pts.flatMap((p) => [p.x, p.y, p.z]));
+    if (colors) geo.setColors(colors);
+    const mat = new LineMaterial({
+      color: colors ? 0xffffff : 0x8cc4ff,
+      vertexColors: !!colors,
+      linewidth: width,
+      transparent: true,
+      opacity,
+      depthWrite: false,
+      blending: colors ? THREE.AdditiveBlending : THREE.NormalBlending,
+    });
+    lineMats.push(mat);
+    return new Line2(geo, mat);
+  };
+  const ring = fineLine(opts.suborbital ? ringPts : [...ringPts, ringPts[0]], 1.4, 0.32);
   scene.add(ring);
+  const WAKE_N = 32;
+  const wakeSpan = opts.suborbital ? 0.25 : 0.125;
+  const wakeColors = Array.from({ length: WAKE_N }, (_, i) => {
+    const k = Math.pow(i / (WAKE_N - 1), 1.6);
+    return [0.62 * k, 0.86 * k, 1.0 * k];
+  }).flat();
+  const wake = fineLine(
+    Array.from({ length: WAKE_N }, () => ringPts[0]),
+    2.6,
+    0.95,
+    wakeColors,
+  );
+  wake.frustumCulled = false;
+  scene.add(wake);
 
   // ── Capsule ───────────────────────────────────────────────────────────
   const capsule = opts.buildCapsule();
@@ -244,7 +295,7 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
   const craftBox = new THREE.Box3().setFromObject(capsule);
   const craftKm = Math.max(...craftBox.getSize(new THREE.Vector3()).toArray()) || 1;
 
-  // A marker ring that keeps the craft findable in the wide establishing shot, where even the
+  // A marker ring that finds the craft for the eye at the start of the establishing shot, where even the
   // enlarged craft is a few pixels: a constant 7 % of the view's height, fading out as the craft
   // itself grows to a readable size (the follow and limb shots show the craft alone).
   const markerTex = (() => {
@@ -338,6 +389,149 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
   //    atmosphere rim behind → a high ground-track shot. The pose lerps toward
   //    each shot's target so the cuts read as smooth crane/dolly moves.
   const baseCamPos = new THREE.Vector3(camDist * 0.7, camDist * 0.55, camDist * 0.7);
+
+  // A high ellipse (XMM-Newton's 7,000 x 114,000 km) seen from the fixed diagonal lay edge-on, a
+  // straight line, and the low-orbit offsets put the craft against empty sky. Its wides look down
+  // on the orbit plane instead, and its close shots aim between the craft and the Earth.
+  const highOrbit = eccentric && (opts.apogeeKm as number) > HIGH_ORBIT_APOGEE_KM;
+  let orbitNormal = new THREE.Vector3(0, 1, 0);
+  const orbitCentre = new THREE.Vector3();
+  let apoDir = new THREE.Vector3(1, 0, 0);
+  let wideDist = camDist;
+  if (highOrbit) {
+    let peri = ringPts[0];
+    let apo = ringPts[0];
+    for (const p of ringPts) {
+      if (p.lengthSq() < peri.lengthSq()) peri = p;
+      if (p.lengthSq() > apo.lengthSq()) apo = p;
+    }
+    orbitCentre.copy(peri).add(apo).multiplyScalar(0.5);
+    apoDir = apo.clone().normalize();
+    const quarter = ringPts[Math.round(RING_STEPS / 4)];
+    orbitNormal = peri.clone().cross(quarter).normalize();
+    if (orbitNormal.y < 0) orbitNormal.negate();
+    const halfMajor = peri.distanceTo(apo) / 2;
+    const halfFov = (camera.fov * Math.PI) / 360;
+    wideDist = (halfMajor * 1.5) / (Math.tan(halfFov) * Math.min(1, opts.aspect));
+  }
+  const widePose = (tilt: number, swing: number): CoastShot => {
+    const across = orbitNormal.clone().cross(apoDir).normalize();
+    const dir = orbitNormal
+      .clone()
+      .multiplyScalar(Math.cos(tilt))
+      .addScaledVector(apoDir, -Math.sin(tilt) * Math.cos(swing))
+      .addScaledVector(across, Math.sin(tilt) * Math.sin(swing))
+      .normalize();
+    return { pos: orbitCentre.clone().addScaledVector(dir, wideDist), target: orbitCentre.clone() };
+  };
+  // Near the craft, looking along the bisector of craft and Earth: the craft in the foreground,
+  // the Earth small behind it.
+  const homewardPose = (
+    pos: THREE.Vector3,
+    offset: { radial: number; side: number; tangent: number },
+    radial: THREE.Vector3,
+    side: THREE.Vector3,
+    tangent: THREE.Vector3,
+  ): CoastShot => {
+    const cam = pos
+      .clone()
+      .addScaledVector(radial, offset.radial)
+      .addScaledVector(side, offset.side)
+      .addScaledVector(tangent, offset.tangent);
+    const toCraft = pos.clone().sub(cam);
+    const dist = toCraft.length();
+    const craftDir = toCraft.normalize();
+    const earthDir = cam.clone().negate().normalize();
+    // Swing from the craft toward the Earth by half the angle between them, but never so far that
+    // the craft leaves the frame (near perigee the Earth is too wide an angle away to share it).
+    const between = craftDir.angleTo(earthDir);
+    const swing = Math.min(between / 2, ((camera.fov * Math.PI) / 360) * 0.6);
+    const axis = craftDir.clone().cross(earthDir);
+    const look =
+      axis.lengthSq() > 1e-12 ? craftDir.applyAxisAngle(axis.normalize(), swing) : craftDir;
+    return { pos: cam, target: cam.clone().addScaledVector(look, dist) };
+  };
+  if (highOrbit) baseCamPos.copy(widePose(0.45, 0).pos);
+
+  // The SUNRISE shot: every orbit flies through about sixteen dawns a day, so the Sun is set where
+  // the craft crosses the terminator into daylight in the middle of that shot, ahead of it on the
+  // horizon, 20° out of the orbit plane (the beta angle). The establishing wide then looks at the
+  // Earth from 55° off the Sun, so it shows the day side with the night beyond the terminator.
+  const sunrise = !opts.suborbital && !highOrbit;
+  // A window-sunrise beat owns the dawn: the craft meets it at the beat's moment, seen from the
+  // window (no camera rise).
+  const dawnBeat = (opts.beats ?? []).find((b) => b.view === 'window_sunrise') ?? null;
+  if (sunrise) {
+    const u = ((dawnBeat ? dawnBeat.atF : 0.69) * renderedLoops) % 1;
+    const p = orbitPointAt(u);
+    const t = orbitPointAt((u + 0.01) % 1)
+      .sub(p)
+      .normalize();
+    const n = p.clone().cross(t).normalize();
+    const beta = (20 * Math.PI) / 180;
+    // On the horizon as the SUNRISE camera (SUNRISE_RISE_KM above the craft) sees it at the shot's
+    // midpoint, so the Sun breaks the limb in frame.
+    const dip = Math.acos(R_EARTH_KM / (p.length() + (dawnBeat ? 0 : SUNRISE_RISE_KM)));
+    const sDir = t
+      .clone()
+      .multiplyScalar(Math.cos(beta) * Math.cos(dip))
+      .addScaledVector(n, Math.sin(beta))
+      .addScaledVector(p.clone().normalize(), -Math.sin(dip))
+      .normalize();
+    sun.position.copy(sDir).multiplyScalar(100_000);
+    const off = new THREE.Vector3(0, 1, 0).addScaledVector(sDir, -sDir.y);
+    if (off.lengthSq() < 1e-6) off.set(1, 0, 0);
+    off.normalize();
+    const away = (55 * Math.PI) / 180;
+    baseCamPos
+      .copy(sDir)
+      .multiplyScalar(Math.cos(away))
+      .addScaledVector(off, Math.sin(away))
+      .normalize()
+      .multiplyScalar(camDist);
+  }
+  // A high orbit's wides look down on the orbit plane from far out: the Sun sits 55° off that
+  // view, so they show a lit Earth with its terminator (the night side alone was a black disc).
+  if (highOrbit) {
+    const c = baseCamPos.clone().normalize();
+    const off = orbitNormal.clone().cross(c);
+    if (off.lengthSq() < 1e-6) off.set(1, 0, 0);
+    off.normalize();
+    const away = (55 * Math.PI) / 180;
+    sun.position
+      .copy(c)
+      .multiplyScalar(Math.cos(away))
+      .addScaledVector(off, Math.sin(away))
+      .normalize()
+      .multiplyScalar(100_000);
+  }
+  const sunGlow = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: (() => {
+        const cv = document.createElement('canvas');
+        cv.width = cv.height = 256;
+        const ctx = cv.getContext('2d')!;
+        const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+        g.addColorStop(0, 'rgba(255,255,250,1)');
+        g.addColorStop(0.06, 'rgba(255,248,225,1)');
+        g.addColorStop(0.14, 'rgba(255,214,150,0.45)');
+        g.addColorStop(0.4, 'rgba(255,170,90,0.1)');
+        g.addColorStop(1, 'rgba(255,150,80,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 256, 256);
+        const tex = new THREE.CanvasTexture(cv);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      })(),
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      transparent: true,
+    }),
+  );
+  const sunDist = starShell * 0.8;
+  sunGlow.position.copy(sun.position).normalize().multiplyScalar(sunDist);
+  sunGlow.scale.setScalar(sunDist * 0.3);
+  scene.add(sunGlow);
   camera.position.copy(baseCamPos);
   const camLookAt = new THREE.Vector3(0, 0, 0);
   camera.lookAt(camLookAt);
@@ -348,11 +542,18 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
   // ground-track sequence.
   const SHOT_NAMES = opts.suborbital
     ? ['ESTABLISH', 'TRACK']
-    : ['ESTABLISH', 'TRACK', 'LIMB', 'GROUND-TRACK'];
+    : highOrbit
+      ? ['ESTABLISH', 'TRACK', 'HOMEWARD', 'WIDE']
+      : ['ESTABLISH', 'TRACK', 'SUNRISE', 'GROUND-TRACK'];
   const shotIndexAt = (f: number): number =>
     opts.suborbital ? (f < 0.5 ? 0 : 1) : f < 0.28 ? 0 : f < 0.55 ? 1 : f < 0.82 ? 2 : 3;
 
   type CoastShot = { pos: THREE.Vector3; target: THREE.Vector3 };
+  // The high orbit's last shot is a wide, fixed like the establishing one.
+  const followShot = (f: number): boolean => {
+    const i = shotIndexAt(f);
+    return i > 0 && !(highOrbit && i === 3);
+  };
   const coastShotPose = (f: number, pos: THREE.Vector3, radial: THREE.Vector3): CoastShot => {
     // In-plane basis around the capsule: tangent (velocity) + side.
     const ahead2 = orbitPointAt(
@@ -361,6 +562,25 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     const tangent = ahead2.clone().sub(pos).normalize();
     const side = tangent.clone().cross(radial).normalize();
     const shot = shotIndexAt(f);
+    if (highOrbit) {
+      if (shot === 1)
+        return homewardPose(
+          pos,
+          { radial: 3000, side: 1500, tangent: -1500 },
+          radial,
+          side,
+          tangent,
+        );
+      if (shot === 2)
+        return homewardPose(
+          pos,
+          { radial: 1600, side: -3600, tangent: 900 },
+          radial,
+          side,
+          tangent,
+        );
+      return shot === 3 ? widePose(0.7, 2.2) : widePose(0.45, 0);
+    }
     switch (shot) {
       case 1: // TRACK — trail behind + above the capsule
         return {
@@ -371,14 +591,14 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
             .addScaledVector(side, 700),
           target: pos.clone().addScaledVector(tangent, 600),
         };
-      case 2: // LIMB — off to the side + slightly below, Earth's blue rim behind
+      case 2: // SUNRISE — trailing the craft just above it, looking ahead along the horizon
         return {
           pos: pos
             .clone()
-            .addScaledVector(side, 4200)
-            .addScaledVector(radial, -500)
-            .addScaledVector(tangent, -1200),
-          target: pos.clone(),
+            .addScaledVector(tangent, -2600)
+            .addScaledVector(radial, SUNRISE_RISE_KM)
+            .addScaledVector(side, 520),
+          target: pos.clone().addScaledVector(tangent, 6000).addScaledVector(radial, -1500),
         };
       case 3: // GROUND-TRACK — high over the sub-satellite point, looking down
         return {
@@ -397,6 +617,100 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
   let lastCamMs: number | null = null;
   let lastCraftPos: THREE.Vector3 | null = null;
   let camDebug: CoastCamDebug | null = null;
+
+  // Glenn's "fireflies": small luminous yellow-green specks drifting slowly past the window, lit as
+  // the Sun came up. They travel with the craft, so they sit in its frame: ahead of the window,
+  // `fwd` km out along the track, `lat` across and `up` above (as fractions of `fwd`).
+  const fireflies = (() => {
+    const tex = (() => {
+      const c = document.createElement('canvas');
+      c.width = c.height = 64;
+      const g = c.getContext('2d');
+      if (g) {
+        const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        r.addColorStop(0, 'rgba(255,255,235,1)');
+        r.addColorStop(0.18, 'rgba(225,250,160,0.9)');
+        r.addColorStop(0.5, 'rgba(170,230,90,0.25)');
+        r.addColorStop(1, 'rgba(150,220,80,0)');
+        g.fillStyle = r;
+        g.fillRect(0, 0, 64, 64);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    })();
+    const sets = [
+      { n: 900, size: 4 },
+      { n: 220, size: 8 },
+      { n: 40, size: 15 },
+    ].map(({ n, size }) => {
+      const local = Array.from({ length: n }, () => ({
+        fwd: 20 + Math.random() * 70,
+        // Across the whole window (wider than the frame, so they drift in from its edges) and
+        // thinning toward the top.
+        lat: (Math.random() - 0.5) * 1.8,
+        up: -0.3 + Math.pow(Math.random(), 1.6) * 0.95,
+        dLat: (Math.random() - 0.5) * 0.12,
+        dUp: (Math.random() - 0.5) * 0.06,
+      }));
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+      const mat = new THREE.PointsMaterial({
+        map: tex,
+        color: 0xffffff,
+        size,
+        sizeAttenuation: false,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      const pts = new THREE.Points(geo, mat);
+      pts.frustumCulled = false;
+      pts.visible = false;
+      scene.add(pts);
+      return { pts, mat, geo, local };
+    });
+    const place = (
+      on: boolean,
+      opacity: number,
+      t: number,
+      pos: THREE.Vector3,
+      look: THREE.Vector3,
+      up: THREE.Vector3,
+    ): void => {
+      const across = look.clone().cross(up).normalize();
+      for (const st of sets) {
+        st.pts.visible = on;
+        if (!on) continue;
+        st.mat.opacity = opacity;
+        const arr = st.geo.attributes.position.array as Float32Array;
+        st.local.forEach((l, i) => {
+          const p = pos
+            .clone()
+            .addScaledVector(look, l.fwd)
+            .addScaledVector(across, l.fwd * (l.lat + l.dLat * t))
+            .addScaledVector(up, l.fwd * (l.up + l.dUp * t));
+          arr.set([p.x, p.y, p.z], i * 3);
+        });
+        st.geo.attributes.position.needsUpdate = true;
+      }
+    };
+    return { place };
+  })();
+  const glowUniforms = (() => {
+    let u: Record<string, THREE.IUniform> | null = null;
+    scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.ShaderMaterial | undefined;
+      if (!u && m?.uniforms?.strength && m.uniforms.haze) u = m.uniforms;
+    });
+    return u as Record<string, THREE.IUniform> | null;
+  })();
+  const glowBase = glowUniforms
+    ? { strength: glowUniforms.strength.value as number, haze: glowUniforms.haze.value as number }
+    : null;
+  const beatOf = (f: number): CoastBeat | null =>
+    (opts.beats ?? []).find((b) => f >= b.fromF && f <= b.toF) ?? null;
 
   const setState = (s: CoastState): void => {
     // Hybrid rule: the rendered angle sweeps `renderedLoops` loops over the coast;
@@ -448,8 +762,58 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     }
     track.rotation.y = earthSpin; // ride the spin so the track stays on the ground
 
-    // Cinematic camera: lerp toward the active shot's pose for smooth crane moves.
-    const shot = coastShotPose(s.coastFraction, pos, radial);
+    // Cinematic camera: lerp toward the active shot's pose for smooth crane moves. A beat's view
+    // takes the frame over the schedule.
+    const beat = beatOf(s.coastFraction);
+    const windowView = beat?.view === 'window_sunrise';
+    const beamView = beat?.view === 'craft_beam';
+    let shot = coastShotPose(s.coastFraction, pos, radial);
+    if (beamView) {
+      // Off the beam, a little above and behind: the craft fills about a third of the frame.
+      const side = tangent.clone().cross(radial).normalize();
+      const d = Math.max(60, craftKm * 2.6);
+      shot = {
+        pos: pos
+          .clone()
+          .addScaledVector(side, d)
+          .addScaledVector(radial, d * 0.35)
+          .addScaledVector(tangent, -d * 0.3),
+        target: pos.clone(),
+      };
+    }
+    if (windowView) {
+      // The crew's eye at the craft: level on the horizon ahead, the horizon in the lower third.
+      const dip = Math.acos(R_EARTH_KM / pos.length());
+      const el = -dip + (6 * Math.PI) / 180;
+      const look = tangent
+        .clone()
+        .multiplyScalar(Math.cos(el))
+        .addScaledVector(radial, Math.sin(el));
+      shot = { pos: pos.clone(), target: pos.clone().addScaledVector(look, 5000) };
+    }
+    capsule.visible = !windowView;
+    wake.visible = !windowView;
+    ring.visible = !windowView;
+    {
+      // Sunlit ice: dark until the Sun clears the horizon, then lit all at once, drifting slowly
+      // across the window.
+      const on = windowView && beat?.sight === 'fireflies';
+      const k = beat
+        ? THREE.MathUtils.smoothstep(
+            s.coastFraction,
+            beat.atF,
+            beat.atF + 0.45 * (beat.toF - beat.atF),
+          )
+        : 0;
+      const t = beat ? (s.coastFraction - beat.fromF) / Math.max(1e-6, beat.toF - beat.fromF) : 0;
+      const look = shot.target.clone().sub(shot.pos).normalize();
+      fireflies.place(on && k > 0, k, t, pos, look, radial);
+    }
+    // From inside the window the limb is a thin line, not the wide glow the outside shots want.
+    if (glowUniforms && glowBase) {
+      glowUniforms.strength.value = windowView ? glowBase.strength * 0.4 : glowBase.strength;
+      glowUniforms.haze.value = windowView ? glowBase.haze * 0.4 : glowBase.haze;
+    }
     // The ease is 0.06 per 60 Hz frame, scaled to the real frame time: a per-frame factor made the
     // camera trail the craft by seconds on a slow device (the craft left the frame in the follow
     // and limb shots).
@@ -461,28 +825,50 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     // The follow shots (track, limb, ground-track) ride with the craft: the camera is carried by the
     // craft's own motion each frame and only the shot's offset is eased, so a fast pass (perigee of
     // an eccentric orbit, a quick coast) never leaves it behind. The establishing wide stays fixed.
-    if (shotIndexAt(s.coastFraction) > 0 && lastCraftPos) {
+    if ((followShot(s.coastFraction) || windowView || beamView) && lastCraftPos) {
       const carry = pos.clone().sub(lastCraftPos);
       camera.position.add(carry);
       camLookAt.add(carry);
     }
     lastCraftPos = pos.clone();
-    camera.position.lerp(shot.pos, kCam);
-    camLookAt.lerp(shot.target, kCam);
+    // The wake: from an eighth of an orbit behind the craft up to it (rebuilt each frame).
+    const wakePts = Array.from({ length: WAKE_N }, (_, i) => {
+      const w = u - wakeSpan * (1 - i / (WAKE_N - 1));
+      return orbitPointAt(opts.suborbital ? Math.max(0, w) : ((w % 1) + 1) % 1);
+    });
+    wake.geometry.setPositions(wakePts.flatMap((p) => [p.x, p.y, p.z]));
+    if (typeof window !== 'undefined') {
+      for (const m of lineMats) m.resolution.set(window.innerWidth, window.innerHeight);
+    }
+    // The window view is the craft's own eye: no ease into it from outside (the camera would fly
+    // through the hull), a cut.
+    const cut = windowView ? 1 : kCam;
+    camera.position.lerp(shot.pos, cut);
+    camLookAt.lerp(shot.target, cut);
+    // The sunrise is framed on the local horizon: the camera's up eases to the craft's vertical.
+    camera.up
+      .lerp(windowView || (sunrise && shotIndexAt(s.coastFraction) === 2) ? radial : WORLD_UP, cut)
+      .normalize();
     camera.lookAt(camLookAt);
 
-    // The craft marker: sized to a constant share of the view, faded out once the craft is readable.
+    // The craft marker draws the eye to the craft as the coast opens, then goes for good: it fades
+    // out between 12 % and 20 % of the coast, inside the establishing shot, and sooner if the craft
+    // is already readable.
     const dCraft = camera.position.distanceTo(pos);
     const frac = craftScreenFraction(craftKm, dCraft, camera.fov);
+    // A beat slows the clock, so the marker is gone before the first beat starts (Freedom 7's
+    // periscope comes inside the opening).
+    const openEnd = Math.min(0.2, ...(opts.beats ?? []).map((b) => b.fromF));
+    const opening = 1 - THREE.MathUtils.smoothstep(s.coastFraction, openEnd - 0.08, openEnd);
     marker.position.copy(pos);
     marker.scale.setScalar(markerWorldSize(dCraft, camera.fov, 0.07));
-    (marker.material as THREE.SpriteMaterial).opacity = 0.9 * markerOpacity(frac);
-    marker.visible = frac < 0.16;
+    (marker.material as THREE.SpriteMaterial).opacity = 0.9 * markerOpacity(frac) * opening;
+    marker.visible = frac < 0.16 && opening > 0 && !windowView;
 
     // Debug mirror for the DebugPanel + __flyCoastCamDebug hook (dev-only).
     const si = shotIndexAt(s.coastFraction);
     camDebug = {
-      shot: SHOT_NAMES[si] ?? String(si),
+      shot: windowView ? 'WINDOW' : beamView ? 'BEAM' : (SHOT_NAMES[si] ?? String(si)),
       shotIndex: si,
       shotCount: SHOT_NAMES.length,
       fraction: s.coastFraction,
@@ -498,6 +884,7 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
 
   const setAspect = (aspect: number): void => {
     camera.aspect = aspect;
+    camera.fov = portraitFov(COAST_FOV, aspect);
     camera.updateProjectionMatrix();
   };
 

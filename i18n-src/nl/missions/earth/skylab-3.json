@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Alan Bean", "surname": "Bean" },
+    { "name": "Owen Garriott", "surname": "Garriott" },
+    { "name": "Jack Lousma", "surname": "Lousma" }
+  ],
   "name": "Skylab 3",
   "vehicle": "Saturn IB (SA-207)",
-  "payload": "20121 kg lanceermassa; CSM-117 + bemanning van 3 personen",
+  "payload": "20121 kg lanceermassa; CSM-117",
   "delta_v": "~9,4 km/s (LEO)",
   "dispatch": "Skylab 3 nam de vraag naar het uithoudingsvermogen en verdubbelde het antwoord bijna. De eerste bemanning was 28 dagen gebleven, de bemanning van Alan Bean bleef er 59 — en bracht het menselijk lichaam verder in langdurige gewichtloosheid dan iemand ooit was gegaan, om gezonder terug te keren dan de pessimisten hadden gevreesd. Ze verzamelden een enorme hoeveelheid zonnewaarnemingen met de Apollo Telescope Mount en doorstonden een schrikmoment toen lekken in de stuurraketten van hun Apollo-pendelschip even de mogelijkheid van een reddingsvlucht opriepen. Bij Skylab 3 begonnen lange verblijven in de ruimte niet alleen overleefbaar maar ook routine te lijken — het stille voorwerk voor elke maandenlange stationsmissie sindsdien.",
   "type": "BEMANDE STATIONSBEMANNING · GEVLOGEN",

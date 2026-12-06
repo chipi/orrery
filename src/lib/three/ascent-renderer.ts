@@ -16,9 +16,11 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { FilmPass } from 'three/examples/jsm/postprocessing/FilmPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { VignetteShader } from 'three/examples/jsm/shaders/VignetteShader.js';
 import type { FlightPhaseScene } from './flight-phase-scene';
 import { heroEnvironment } from './hero-materials';
+import { FisheyePass } from './fisheye-pass';
 
 export interface AscentRenderer {
   renderer: THREE.WebGLRenderer;
@@ -28,6 +30,9 @@ export interface AscentRenderer {
   /** Render one composed frame, then an inset view over it when given (the booster-landing
    *  inset, 0.9.11 F2): its scene drawn straight into `rect` (CSS px from the canvas's top-left). */
   render: (inset?: InsetView | null) => void;
+  /** Ready a scene before it is first drawn: its environment and its shaders, so the frame it
+   *  cuts to (a seek straight into a booster return) does not stall building them. */
+  prepare: (scene: THREE.Scene, camera: THREE.Camera) => void;
   /** Tear down the GL context + passes (call from onDestroy). */
   dispose: () => void;
 }
@@ -39,6 +44,9 @@ export interface InsetView {
   rect: { x: number; y: number; w: number; h: number };
   /** The view fills the frame: the composed main scene is not drawn under it. */
   full?: boolean;
+  /** The main scene seen from a second camera (the /fly winged return's corner view): its
+   *  environment is the main view's, so the inset leaves it as the quality tier set it. */
+  sameScene?: boolean;
 }
 
 /**
@@ -53,7 +61,15 @@ export interface AscentRendererOptions {
    *  GPU-less renderers (it tipped the /fly-descent CI e2e handoff over its wall),
    *  so opt in only when the quality tier can afford it. See quality-tier.ts. */
   iblEnabled?: boolean;
+  /** Turn the renderer's shadow map on (the descent's sun shadow, W8 G2). Default false. */
+  shadows?: boolean;
+  /** Bloom on the engine flames and the sun (W8 G5): the cruise's pass and tier values
+   *  (quality-tier.ts). Absent = none, as on the tiers that skip post-processing. */
+  bloom?: { strength: number; radius: number; threshold: number } | null;
 }
+
+/** The lowest bloom threshold in the launch, return and descent (linear, before tone mapping). */
+const BLOOM_FLOOR = 2.5;
 
 export function createAscentRenderer(
   container: HTMLElement,
@@ -64,6 +80,8 @@ export function createAscentRenderer(
   const h = container.clientHeight;
 
   const renderer = newWebGLRenderer({ antialias: true }, container);
+  // Engine flames carry a ground clipping plane (ascent-scene.ts).
+  renderer.localClippingEnabled = true;
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
   renderer.setSize(w, h);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -73,11 +91,34 @@ export function createAscentRenderer(
   // exhaust glows are MeshBasic (untouched). Layers on top of the scene's own
   // sun light rather than replacing it. Tier-gated (high+) by the caller.
   if (opts.iblEnabled) scene.scene.environment = heroEnvironment(renderer);
+  if (opts.shadows) {
+    renderer.shadowMap.enabled = true;
+    // r185 folds PCFSoftShadowMap into PCFShadowMap (and warns).
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+  }
   container.appendChild(renderer.domElement);
 
   const composer = new EffectComposer(renderer);
   composer.setSize(w, h);
-  composer.addPass(new RenderPass(scene.scene, scene.camera));
+  const scenePass = new RenderPass(scene.scene, scene.camera);
+  composer.addPass(scenePass);
+  // Only a scene with a fisheye shot pays for the pass; it draws its cube only while one runs.
+  const fisheye = scene.fisheyeDeg
+    ? new FisheyePass(scene.scene, scene.camera, () => scene.fisheyeDeg!())
+    : null;
+  if (fisheye) composer.addPass(fisheye);
+  // Before the grain and vignette, so the glow is graded with the frame like the rest of it. The
+  // threshold sits above sunlit white paint: at the cruise's 0.92 a Falcon Heavy's hull in daylight
+  // bloomed into a white blob; only the flames and the sun should glow.
+  if (opts.bloom)
+    composer.addPass(
+      new UnrealBloomPass(
+        new THREE.Vector2(w, h),
+        opts.bloom.strength,
+        opts.bloom.radius,
+        Math.max(BLOOM_FLOOR, opts.bloom.threshold),
+      ),
+    );
   composer.addPass(new FilmPass(0.1));
   const vignette = new ShaderPass(VignetteShader);
   vignette.uniforms['offset'].value = 0.95;
@@ -96,11 +137,22 @@ export function createAscentRenderer(
       composer.setSize(cw, ch);
     },
     render: (inset) => {
-      if (!inset?.full) composer.render();
-      if (!inset || inset.rect.w < 2 || inset.rect.h < 2) return;
       // Stainless boosters are full metal: without an environment they render black. The inset
       // is a small viewport, so it gets the hero IBL whatever the main scene's tier.
-      if (!inset.scene.environment) inset.scene.environment = heroEnvironment(renderer);
+      if (inset && !inset.sameScene && !inset.scene.environment)
+        inset.scene.environment = heroEnvironment(renderer);
+      if (inset?.full) {
+        // A full-frame cut (the booster return) goes through the same passes as the launch, so it
+        // gets the same glow, grain and vignette (W8 G5); drawn straight to the canvas it had none.
+        scenePass.scene = inset.scene;
+        scenePass.camera = inset.camera;
+        composer.render();
+        scenePass.scene = scene.scene;
+        scenePass.camera = scene.camera;
+        return;
+      }
+      composer.render();
+      if (!inset || inset.rect.w < 2 || inset.rect.h < 2) return;
       const { x, y, w: iw, h: ih } = inset.rect;
       const bottom = container.clientHeight - (y + ih);
       renderer.setViewport(x, bottom, iw, ih);
@@ -110,7 +162,12 @@ export function createAscentRenderer(
       renderer.setScissorTest(false);
       renderer.setViewport(0, 0, container.clientWidth, container.clientHeight);
     },
+    prepare: (s, cam) => {
+      if (!s.environment) s.environment = heroEnvironment(renderer);
+      renderer.compile(s, cam);
+    },
     dispose: () => {
+      fisheye?.dispose();
       composer.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

@@ -1,0 +1,74 @@
+{
+  "missions/spektr-rg/01": {
+    "source": "commons",
+    "id": "Spektr-RG russian X-ray space telescope P1110968.jpg",
+    "focal": [0.5, 0.5],
+    "category": "other",
+    "subject": "A Roscosmos model of Spektr-RG at the 2011 Paris Air Show (photo: Pline).",
+    "alt": {
+      "en-US": "A model of the spacecraft on a white background: a tall grey cylindrical telescope above a boxy white base, with three blue solar panels spread out on each side",
+      "ar": "نموذج للمركبة الفضائية على خلفية بيضاء: مقراب أسطواني رمادي طويل فوق قاعدة بيضاء صندوقية الشكل، وثلاثة ألواح شمسية زرقاء ممتدة على كل جانب",
+      "de": "Ein Modell des Raumfahrzeugs vor weißem Hintergrund: ein hohes graues zylindrisches Teleskop über einer kastenförmigen weißen Basis, mit je drei blauen Solarmodulen, die nach beiden Seiten ausgebreitet sind",
+      "es": "Una maqueta de la nave sobre un fondo blanco: un alto telescopio cilíndrico gris sobre una base blanca en forma de caja, con tres paneles solares azules desplegados a cada lado",
+      "fr": "Une maquette de l'engin spatial sur fond blanc : un haut télescope cylindrique gris au-dessus d'une base blanche en forme de boîte, avec trois panneaux solaires bleus déployés de chaque côté",
+      "hi": "सफेद पृष्ठभूमि पर यान का एक मॉडल: एक संदूकनुमा सफेद आधार के ऊपर एक ऊँची भूरी बेलनाकार दूरबीन, और हर ओर फैले तीन नीले सौर पैनल",
+      "it": "Un modello del veicolo spaziale su sfondo bianco: un alto telescopio cilindrico grigio sopra una base bianca squadrata, con tre pannelli solari blu distesi da ciascun lato",
+      "ja": "白い背景に置かれた宇宙機の模型：箱形の白い土台の上に背の高い灰色の円筒形の望遠鏡があり、両側に3枚ずつの青い太陽電池パネルが広がっている",
+      "ko": "흰 배경 위의 우주선 모형: 상자 모양의 흰 받침대 위에 키 큰 회색 원통형 망원경이 서 있고, 양옆으로 파란 태양전지판이 세 장씩 펼쳐져 있다",
+      "nl": "Een model van het ruimtevaartuig tegen een witte achtergrond: een hoge grijze cilindrische telescoop boven een kistvormige witte basis, met aan elke kant drie uitgespreide blauwe zonnepanelen",
+      "pt-BR": "Um modelo da nave espacial sobre fundo branco: um alto telescópio cilíndrico cinza acima de uma base branca em forma de caixa, com três painéis solares azuis abertos de cada lado",
+      "ru": "Модель аппарата на белом фоне: высокий серый цилиндрический телескоп над коробчатым белым основанием, с тремя синими солнечными панелями, раскинутыми с каждой стороны",
+      "sr-Cyrl": "Модел свемирског возила на белој позадини: висок сиви цилиндрични телескоп изнад кутијасте беле базе, са по три плава соларна панела раширена са сваке стране",
+      "zh-CN": "白色背景上的航天器模型：一台高高的灰色圆柱形望远镜立在箱形白色底座上方，每侧展开三块蓝色太阳能电池板"
+    },
+    "agency": "Roscosmos"
+  },
+  "missions/spektr-rg/02": {
+    "source": "commons",
+    "id": "All-sky survey with the ART-XC telescope (Dec 2019 - Dec 2020).png",
+    "focal": [0.5, 0.5],
+    "category": "other",
+    "subject": "The whole sky in hard X-rays from ART-XC's first survey, December 2019 to December 2020, with Sco X-1, Cyg X-1, the Crab and the Galactic centre marked (IKI RAN).",
+    "alt": {
+      "en-US": "An oval map of the whole sky in deep blue, scattered with bright white and orange points of X-ray sources, most of them along a band across the middle; labels circle Sco X-1, Cyg X-1, Cen X-3, the Crab, the Coma cluster and the Galactic centre",
+      "ar": "خريطة بيضاوية للسماء كلها بلون أزرق داكن، تتناثر عليها نقاط بيضاء وبرتقالية ساطعة هي مصادر الأشعة السينية، معظمها على امتداد حزمة تعبر الوسط؛ وتحيط تسميات بـ Sco X-1 وCyg X-1 وCen X-3 وسديم السرطان وعنقود الذؤابة ومركز المجرة",
+      "de": "Eine ovale Karte des gesamten Himmels in tiefem Blau, übersät mit hellen weißen und orangefarbenen Punkten von Röntgenquellen, die meisten entlang eines Bands quer durch die Mitte; Beschriftungen umkreisen Sco X-1, Cyg X-1, Cen X-3, den Krebsnebel, den Coma-Haufen und das Galaktische Zentrum",
+      "es": "Un mapa ovalado de todo el cielo en azul intenso, salpicado de brillantes puntos blancos y naranjas de fuentes de rayos X, la mayoría a lo largo de una banda que cruza el centro; unas etiquetas rodean Sco X-1, Cyg X-1, Cen X-3, la Nebulosa del Cangrejo, el cúmulo de Coma y el centro galáctico",
+      "fr": "Une carte ovale de tout le ciel en bleu profond, parsemée de points blancs et orange brillants qui sont des sources de rayons X, la plupart le long d'une bande traversant le milieu ; des étiquettes entourent Sco X-1, Cyg X-1, Cen X-3, la nébuleuse du Crabe, l'amas de la Chevelure de Bérénice et le centre galactique",
+      "hi": "गहरे नीले रंग में पूरे आकाश का एक अंडाकार नक्शा, जिस पर एक्स-रे स्रोतों के चमकीले सफेद और नारंगी बिंदु बिखरे हैं, ज़्यादातर बीच से गुज़रती एक पट्टी के साथ; लेबल Sco X-1, Cyg X-1, Cen X-3, क्रैब नेबुला, कोमा क्लस्टर और आकाशगंगा के केंद्र को घेरे हुए हैं",
+      "it": "Una mappa ovale di tutto il cielo in blu intenso, cosparsa di punti bianchi e arancioni luminosi che sono sorgenti di raggi X, la maggior parte lungo una fascia che attraversa il centro; delle etichette circondano Sco X-1, Cyg X-1, Cen X-3, la Nebulosa del Granchio, l'ammasso della Chioma e il centro galattico",
+      "ja": "深い青で描かれた全天の楕円形の地図に、X線源の明るい白とオレンジの点が散らばり、その多くは中央を横切る帯に沿っている；ラベルがSco X-1、Cyg X-1、Cen X-3、かに星雲、かみのけ座銀河団、銀河中心を囲んでいる",
+      "ko": "짙은 파란색 전천 타원형 지도에 X선 원천을 나타내는 밝은 흰색과 주황색 점들이 흩어져 있고, 대부분은 가운데를 가로지르는 띠를 따라 놓여 있다; 라벨이 Sco X-1, Cyg X-1, Cen X-3, 게성운, 머리털자리 은하단, 은하 중심을 둘러싸고 있다",
+      "nl": "Een ovale kaart van de hele hemel in diepblauw, bezaaid met heldere witte en oranje punten van röntgenbronnen, de meeste langs een band over het midden; labels omcirkelen Sco X-1, Cyg X-1, Cen X-3, de Krabnevel, de Coma-cluster en het galactische centrum",
+      "pt-BR": "Um mapa oval de todo o céu em azul-escuro, salpicado de pontos brancos e laranja brilhantes de fontes de raios X, a maioria ao longo de uma faixa que cruza o meio; rótulos circundam Sco X-1, Cyg X-1, Cen X-3, a Nebulosa do Caranguejo, o aglomerado de Coma e o centro galáctico",
+      "ru": "Овальная карта всего неба в тёмно-синем цвете, усыпанная яркими белыми и оранжевыми точками рентгеновских источников, большинство из которых вдоль полосы через середину; подписи окружают Sco X-1, Cyg X-1, Cen X-3, Крабовидную туманность, скопление Волос Вероники и центр Галактики",
+      "sr-Cyrl": "Овална мапа целог неба у тамноплавој боји, посута светлим белим и наранџастим тачкама рендгенских извора, већином дуж појаса преко средине; ознаке окружују Sco X-1, Cyg X-1, Cen X-3, Ракасту маглину, јато галаксија у Береникиној коси и центар Галаксије",
+      "zh-CN": "深蓝色的椭圆形全天地图，散布着明亮的白色和橙色X射线源点，多数沿中间横贯的一条带分布；标签圈出Sco X-1、Cyg X-1、Cen X-3、蟹状星云、后发星系团和银河系中心"
+    },
+    "agency": "IKI"
+  },
+  "missions/spektr-rg/03": {
+    "source": "commons",
+    "id": "Spektr-RG payloads.png",
+    "focal": [0.45, 0.45],
+    "category": "other",
+    "subject": "Artist's render of Spektr-RG with its two X-ray telescopes, eROSITA's seven mirror modules in front and ART-XC behind (DLR).",
+    "alt": {
+      "en-US": "A rendered spacecraft against a starry black sky: a large octagonal telescope front with seven round mirror openings, a long cylindrical second telescope behind it and dark solar panels reaching out on both sides",
+      "ar": "مركبة فضائية مرسومة على خلفية سماء سوداء مرصعة بالنجوم: واجهة مقراب كبير ثماني الأضلاع بسبع فتحات مرايا دائرية، ومقراب ثانٍ أسطواني طويل خلفه، وألواح شمسية داكنة تمتد على الجانبين",
+      "de": "Ein gerendertes Raumfahrzeug vor einem sternenübersäten schwarzen Himmel: vorn ein großes achteckiges Teleskop mit sieben runden Spiegelöffnungen, dahinter ein langes zylindrisches zweites Teleskop und dunkle Solarmodule, die nach beiden Seiten ausgreifen",
+      "es": "Una nave espacial renderizada sobre un cielo negro estrellado: al frente un gran telescopio octogonal con siete aberturas redondas de espejo, detrás un segundo telescopio cilíndrico y largo, y oscuros paneles solares que se extienden a ambos lados",
+      "fr": "Un engin spatial en image de synthèse sur un ciel noir étoilé : à l'avant un grand télescope octogonal percé de sept ouvertures rondes de miroirs, derrière lui un second télescope cylindrique allongé et de sombres panneaux solaires déployés de chaque côté",
+      "hi": "तारों भरे काले आसमान के सामने एक रेंडर किया गया अंतरिक्ष यान: सामने सात गोल दर्पण-छिद्रों वाली एक बड़ी अष्टकोणीय दूरबीन, उसके पीछे एक लंबी बेलनाकार दूसरी दूरबीन और दोनों ओर फैले गहरे सौर पैनल",
+      "it": "Un veicolo spaziale in rendering su un cielo nero stellato: davanti un grande telescopio ottagonale con sette aperture circolari degli specchi, dietro un secondo telescopio cilindrico allungato e scuri pannelli solari che si estendono da entrambi i lati",
+      "ja": "星の散らばる黒い空を背にしたレンダリングの宇宙機：前面に7つの円形の鏡の開口部をもつ大きな八角形の望遠鏡、その後ろに細長い円筒形の2基目の望遠鏡、両側に伸びる暗い太陽電池パネル",
+      "ko": "별이 점점이 박힌 검은 하늘을 배경으로 한 렌더링 우주선: 앞쪽에는 일곱 개의 둥근 거울 구멍이 있는 커다란 팔각형 망원경, 그 뒤에는 길쭉한 원통형의 두 번째 망원경, 양옆으로 뻗은 어두운 태양전지판",
+      "nl": "Een gerenderd ruimtevaartuig tegen een sterrenrijke zwarte hemel: voorop een grote achthoekige telescoop met zeven ronde spiegelopeningen, erachter een lange cilindrische tweede telescoop en donkere zonnepanelen die aan beide kanten uitsteken",
+      "pt-BR": "Uma nave espacial renderizada contra um céu preto estrelado: na frente um grande telescópio octogonal com sete aberturas circulares de espelhos, atrás dele um segundo telescópio cilíndrico e comprido e painéis solares escuros que se estendem para os dois lados",
+      "ru": "Компьютерное изображение космического аппарата на фоне звёздного чёрного неба: спереди большой восьмиугольный телескоп с семью круглыми отверстиями зеркал, за ним длинный цилиндрический второй телескоп, а по обе стороны тянутся тёмные солнечные панели",
+      "sr-Cyrl": "Рендеровано свемирско возило на звезданом црном небу: напред велики осмоугаони телескоп са седам округлих отвора огледала, иза њега дуг цилиндрични други телескоп и тамни соларни панели који се протежу на обе стране",
+      "zh-CN": "渲染的航天器，背景是繁星点点的黑色天空：前方是一台带七个圆形镜面开口的大型八角形望远镜，其后是一台细长的圆柱形第二台望远镜，两侧伸出深色的太阳能电池板"
+    },
+    "agency": "DLR"
+  }
+}

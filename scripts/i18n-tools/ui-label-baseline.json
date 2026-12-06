@@ -5,7 +5,8 @@
     "fly_event_edl_or_oi": "pinned to English in every locale by src/lib/fly-event-catalog.test.ts",
     "fly_event_loi": "pinned to English in every locale by src/lib/fly-event-catalog.test.ts",
     "fly_event_tei": "pinned to English in every locale by src/lib/fly-event-catalog.test.ts",
-    "fleet_lineup_landmark_columbus": "Christopher Columbus's monument (Colón, Kolumbus …), not the ISS module; same reviewed exception as ALLOW in name-drift-scan.mjs"
+    "fleet_lineup_landmark_columbus": "Christopher Columbus's monument (Colón, Kolumbus …), not the ISS module; same reviewed exception as ALLOW in name-drift-scan.mjs",
+    "l2_label_sun_l1": "a spatial arrow in the /fly L1 scene: the Sun is on the right of the mirrored view, so the arrow points right in every locale, Arabic included (the L2 label points left the same way)"
   },
   "locales": {
     "es": {
@@ -348,7 +349,8 @@
         "body": "different senses: lab_f_*_body and hud_body name a physical body (the object an experiment or descent acts on); program_link_kind_body tags a link to a planet or moon page — a celestial body",
         "failed": "plural adjective for the missions filter (неудачные, like выполненные/отменённые); НЕУДАЧА as the state of a vehicle",
         "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)",
-        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)"
+        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)",
+        "impact": "the date tile of a crashed lander says when it fell («ПАДЕНИЕ»); the /fly HUD marks the instant of contact («УДАР»)"
       },
       "notes": {
         "plan_destination_psyche": "left \"Psyche\": problems() refuses the native Психея because it reads Psyche as the spacecraft; ja/ko/zh-CN have the native asteroid name"

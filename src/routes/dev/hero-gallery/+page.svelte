@@ -38,8 +38,8 @@
   import { buildLauncherModel } from '$lib/three/launcher-models';
   import { buildSatelliteModel } from '$lib/earth-satellite-models';
   import { buildLaunchpadModel } from '$lib/earth-launchpad-models';
-  import { buildIssProxyStation } from '$lib/iss-proxy-model';
-  import { buildTiangongProxyStation } from '$lib/tiangong-proxy-model';
+  import { buildIssPage } from '$lib/three/iss-station';
+  import { buildTiangongPage } from '$lib/three/tiangong-station';
   import { buildVenusLanderModel } from '$lib/venus-lander-models';
 
   type Item = { id: string; label: string; build: () => THREE.Group | null };
@@ -128,28 +128,10 @@
       { id: 'schiaparelli', label: 'Schiaparelli', build: () => buildSchiaparelliHotspot(EU) },
       { id: 'beagle-2', label: 'Beagle 2', build: () => buildBeagle2Hotspot(EU) },
     ],
-    cruise: [
-      'curiosity',
-      'viking1',
-      'mars3',
-      'tianwen1',
-      'schiaparelli',
-      'apollo11',
-      'artemis4',
-      'luna9',
-      'luna16',
-      'luna17',
-      'change3',
-      'change5',
-      'chandrayaan3',
-      'slim',
-      'beresheet',
-      'blue-moon-mk1',
-      'hayabusa1',
-      'osiris-rex',
-      'near-shoemaker',
-      'starship-demo',
-    ].map((id) => ({ id, label: id, build: () => buildLanderCruiseCraft(id) })),
+    // The stand-ins still in use; the other cruise craft are showcase models (/dev/models).
+    cruise: ['artemis4', 'hayabusa1', 'osiris-rex', 'near-shoemaker', 'starship-demo'].map(
+      (id) => ({ id, label: id, build: () => buildLanderCruiseCraft(id) }),
+    ),
     descent: [
       { id: 'lunar', label: 'Lunar powered', b: () => buildDescentModel('apollo11', 'moon', 1) },
       {
@@ -213,8 +195,8 @@
       ['__generic__', '#9aa'],
     ].map(([id, col]) => ({ id, label: id, build: () => buildSatelliteModel(id, col) })),
     facilities: [
-      { id: 'iss', label: 'ISS', build: () => buildIssProxyStation() },
-      { id: 'tiangong', label: 'Tiangong', build: () => buildTiangongProxyStation() },
+      { id: 'iss', label: 'ISS', build: () => buildIssPage() },
+      { id: 'tiangong', label: 'Tiangong', build: () => buildTiangongPage() },
       {
         id: 'venera',
         label: 'Venus lander',

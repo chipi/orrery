@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Vladimir Komarov", "surname": "Komarov" }
+  ],
   "name": "Soyuz 1",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OK nº 4; Vladimir Komarov",
+  "payload": "Soyuz 7K-OK nº 4",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "TRIPULADA ÓRBITA TERRESTRE · PERDIDA",
   "first": "Primeiro voo tripulado Soyuz — falha do paraquedas matou Vladimir Komarov (primeira morte em voo espacial)",

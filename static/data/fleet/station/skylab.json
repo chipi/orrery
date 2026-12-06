@@ -32,7 +32,9 @@
       "t": "deep"
     }
   ],
+  "explorer_route": "/skylab",
   "linked_missions": [
+    "skylab-1",
     "skylab-2",
     "skylab-3",
     "skylab-4"

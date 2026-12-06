@@ -1,0 +1,60 @@
+{
+  "name": "Salyut 7",
+  "vehicle": "Proton-K (tres etapas)",
+  "payload": "Salyut 7 (DOS-6), la última estación Salyut (19 824 kg)",
+  "delta_v": "~9,3 km/s (LEO)",
+  "type": "LANZAMIENTO DE ESTACIÓN ESPACIAL · REALIZADO",
+  "first": "La última de las estaciones Salyut, hogar de diez tripulaciones de Soyuz T en cuatro años",
+  "dispatch": "Salyut 7 subió sin tripulación, en un Proton desde Baikonur, una tarde de abril de 1982, como la última de las estaciones Salyut. Su primera tripulación, Anatoli Berezovói y Valentín Lébedev, llegó tres semanas después y se quedó 211 días. Diez tripulaciones de Soyuz T se acoplaron a ella a lo largo de cuatro años. En febrero de 1985, sin nadie a bordo, se perdió el contacto y la estación se quedó a oscuras y se congeló; ese junio voló hasta ella la tripulación de la Soyuz T-13, se acopló a mano y la devolvió a la vida. Kosmos 1686 se unió a ella en octubre, y en mayo de 1986 la tripulación de la Soyuz T-15 llegó desde la nueva Mir, las últimas personas que la visitaron. Salyut 7 cayó a la Tierra sobre Argentina en febrero de 1991.",
+  "description": "Lanzada el 1982-04-19 a las 19:45 UTC desde el sitio 200/40 de Baikonur con un Proton-K de tres etapas: sin etapa superior, la propia estación viajaba sobre la tercera etapa bajo una cofia de carga útil. Alcanzó una órbita de 213 x 261 km a 51,6°, y sus propios motores la elevaron hasta 346 x 347 km el 5 de mayo. La Soyuz T-5 se acopló al puerto delantero el 14 de mayo con Anatoli Berezovói y Valentín Lébedev, la primera de diez tripulaciones de Soyuz T que se acoplaron. El contacto con la estación vacía se perdió el 11 de febrero de 1985; la Soyuz T-13 se acopló a mano el 8 de junio y su tripulación la reanimó. Kosmos 1686 se acopló al puerto delantero el 2 de octubre de 1985. La tripulación de la Soyuz T-15, la última a bordo, llegó desde Mir en mayo de 1986 y se marchó en junio. La estación reentró el 1991-02-07 y esparció restos sobre Argentina.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANZAMIENTO",
+      "note": "El Proton-K, de tres etapas, despega del sitio 200/40 de Baikonur el 1982-04-19 a las 19:45:00 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 15.18,
+      "label": "ÓRBITA OPERATIVA",
+      "note": "El 5 de mayo los motores de la estación la han elevado de 213 x 261 km a 346 x 347 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 24.66,
+      "label": "SE ACOPLA LA PRIMERA TRIPULACIÓN",
+      "note": "La Soyuz T-5 se acopla al puerto delantero el 14 de mayo de 1982 a las 11:35:59 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 1028.18,
+      "label": "CONTACTO PERDIDO",
+      "note": "La estación vacía deja de responder el 11 de febrero de 1985 y se queda a oscuras.",
+      "type": "warning"
+    },
+    {
+      "met": 1145.55,
+      "label": "ACOPLAMIENTO DE RESCATE",
+      "note": "La Soyuz T-13 se acopla a mano al puerto delantero el 8 de junio de 1985 a las 08:50 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 1261.6,
+      "label": "SE ACOPLA KOSMOS 1686",
+      "note": "La nave TKS Kosmos 1686 se acopla al puerto delantero el 2 de octubre de 1985 a las 10:16 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 1477.88,
+      "label": "ÚLTIMA TRIPULACIÓN",
+      "note": "La Soyuz T-15 llega desde Mir y se acopla al puerto trasero el 6 de mayo de 1986 a las 16:57:52 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 3215.18,
+      "label": "REENTRADA",
+      "note": "Salyut 7 y Kosmos 1686 reentran el 1991-02-07 sobre Argentina.",
+      "type": "info"
+    }
+  ]
+}

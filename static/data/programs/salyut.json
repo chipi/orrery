@@ -18,13 +18,18 @@
     { "linked_id": "salyut-5", "ref": "fleet", "role": "station", "year": 1976 },
     { "linked_id": "salyut-6", "ref": "fleet", "role": "station", "year": 1977 },
     { "linked_id": "salyut-7", "ref": "fleet", "role": "station", "year": 1982 },
+    { "linked_id": "salyut-7", "ref": "mission", "year": 1982 },
+    { "linked_id": "soyuz-t-13", "ref": "mission", "year": 1985 },
     { "linked_id": "soyuz", "ref": "fleet", "role": "launcher" },
-    { "linked_id": "soyuz-7k-ok", "ref": "fleet", "role": "spacecraft" }
+    { "linked_id": "soyuz-7k-ok", "ref": "fleet", "role": "spacecraft" },
+    { "linked_id": "soyuz-t-15", "ref": "mission", "year": 1986 }
   ],
   "related_programs": ["soyuz", "skylab", "mir"],
   "see_also": [
+    { "label": "Salyut 7 — the station in 3D", "href": "/salyut-7", "kind": "body" },
     { "label": "Earth — orbits, rendezvous & launch sites", "href": "/earth", "kind": "body" },
-    { "label": "Fleet — Salyut stations", "href": "/fleet?id=salyut-6", "kind": "fleet" }
+    { "label": "Fleet — Salyut stations", "href": "/fleet?id=salyut-6", "kind": "fleet" },
+    { "label": "Fleet — Salyut 7 space station", "href": "/fleet?id=salyut-7", "kind": "fleet" }
   ],
   "links": [
     { "l": "Salyut programme — Wikipedia", "u": "https://en.wikipedia.org/wiki/Salyut_programme", "t": "intro" },

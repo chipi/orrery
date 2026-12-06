@@ -1,0 +1,54 @@
+{
+  "name": "Gaia",
+  "vehicle": "Soyuz-STB/Fregat-MT",
+  "payload": "Gaia, 2.034 kg bij de lancering: twee telescopen die één brandvlak van 106 CCD's delen, achter een zonnescherm van 10,5 m",
+  "delta_v": "~12,5 km/s (naar een transfer richting het punt L2 van zon en aarde; schatting)",
+  "type": "STERRENKAART VAN DE MELKWEG · GEVLOGEN",
+  "first": "Bouwde wat ESA de grootste en nauwkeurigste 3D-kaart van de Melkweg noemt",
+  "description": "Gaia, het sterrenkarteringsobservatorium van ESA, verliet Kourou in Frans-Guyana op een Soyuz met een Fregat-boventrap op 19 december 2013 om 09:12 UTC. De Fregat voerde twee ontstekingen uit, met een kustfase van ongeveer negen minuten ertussen, en zette Gaia 42 minuten na de lancering uit, op weg naar het punt L2 van zon en aarde, ongeveer 1,5 miljoen km voorbij de aarde, aan de van de zon afgekeerde kant. Ongeveer anderhalf uur na de lancering had Gaia zich naar de zon gedraaid en zijn zonnescherm van 10,5 m uitgevouwen in een automatische reeks van tien minuten, en op 20 december stelde een manoeuvre van 23,5 m/s de lancering bij. Anders dan Webb en Euclid moest Gaia aan het eind een grote ontsteking uitvoeren: een bijna twee uur durende ontsteking in de nacht van 7 januari 2014 en een kleine op 14 januari, samen 166,3 m/s, brachten hem in een baan van Lissajous rond L2. Van daaruit bracht hij bijna twee miljard objecten in kaart, de meeste ervan sterren in onze Melkweg, en mat hij van de meeste de afstanden en bewegingen, totdat ESA hem in maart 2025 uitschakelde.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Soyuz-STB/Fregat-MT (VS06) vanaf het ELS-platform, Kourou, 19 december 2013, 09:12 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.001366,
+      "label": "BOOSTERS SCHEIDEN",
+      "note": "De vier zij-boosters vielen 1 min 58 s na de lancering af.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.029155,
+      "label": "GAIA SCHEIDT",
+      "note": "41 min 59 s na de lancering, na twee ontstekingen van de Fregat.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0611,
+      "label": "ZONNESCHERM ONTVOUWD",
+      "note": "In 10 min uitgevouwen, ongeveer 88 min na de lancering klaar.",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "KOERSCORRECTIE",
+      "note": "20 december: 23,5 m/s om de lancering bij te stellen.",
+      "type": "nominal"
+    },
+    {
+      "met": 19.5,
+      "label": "INSERTIEONTSTEKING BIJ L2",
+      "note": "Nacht van 7 januari 2014: een bijna twee uur durende ontsteking.",
+      "type": "nominal"
+    },
+    {
+      "met": 26.26,
+      "label": "INSERTIE VOLTOOID",
+      "note": "14 januari, om ongeveer 15:30 UTC: 166,3 m/s in totaal.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Fregat-boventrap"
+}

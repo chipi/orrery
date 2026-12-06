@@ -1,0 +1,46 @@
+{
+  "intro": "IM-1 fue la primera misión lunar de Intuitive Machines y el primer alunizaje estadounidense desde el Apollo 17. Su módulo Nova-C, Odysseus, se lanzó el 15 de febrero de 2024 y aterrizó el 22 de febrero cerca de Malapert A, a unos 300 km del polo sur. Descendió a unos 3 m/s en lugar del 1 m/s previsto, con un movimiento lateral de unos 1 m/s, rompió una pata y se volcó, pero siguió funcionando unos siete días.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "El equipo",
+      "subtitle": "Módulo de aterrizaje Nova-C Odysseus: 4,3 m de alto, seis patas",
+      "images": [
+        {
+          "src": "/images/missions/im-1/04.webp",
+          "caption": "Antes del vuelo, Intuitive Machines probó los sensores de navegación de Nova-C haciéndolos volar bajo un helicóptero en el Centro Espacial Kennedy (noviembre de 2022)."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/01.webp",
+          "caption": "Lunar Node-1 de la NASA, un pequeño demostrador de navegación y comunicación, envuelto en aislante en un costado de Odysseus. Era una de las seis cargas útiles de la NASA a bordo."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Lanzamiento",
+      "subtitle": "15 de febrero de 2024: Falcon 9 desde el Centro Espacial Kennedy",
+      "images": [
+        {
+          "src": "/images/missions/im-1/01.webp",
+          "caption": "Un Falcon 9 despega con el módulo Nova-C Odysseus para los Commercial Lunar Payload Services de la NASA."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Superficie",
+      "subtitle": "Malapert A: alunizaje el 22 de febrero de 2024",
+      "images": [
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/02.webp",
+          "caption": "Odysseus en su lugar de aterrizaje, fotografiado por la Lunar Reconnaissance Orbiter Camera."
+        },
+        {
+          "src": "/images/fleet-galleries/im-1-odysseus/03.webp",
+          "caption": "Antes y después: en imágenes del LRO tomadas antes y después del aterrizaje, el nuevo módulo aparece como un pequeño punto brillante."
+        }
+      ]
+    }
+  ]
+}

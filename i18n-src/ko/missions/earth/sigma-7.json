@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "월리 시라", "surname": "시라" }
+  ],
   "name": "Sigma 7 / MA-8",
   "vehicle": "Atlas LV-3B (MA-8)",
-  "payload": "Mercury 캡슐 #16 (1962 kg); 월리 시라",
+  "payload": "Mercury 캡슐 #16 (1962 kg)",
   "delta_v": "~9.4 km/s (저궤도)",
   "type": "유인 지구궤도 · 비행 완료",
   "first": "교과서적인 첫 Mercury 비행 — 6궤도; 글렌 / 카펜터의 두 배 비행시간",

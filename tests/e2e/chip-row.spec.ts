@@ -23,6 +23,7 @@ const ROWS: Record<string, string[]> = {
   '/explore': [
     'layer-paths',
     'layer-planets',
+    'layer-orbits', // the planets' rings, off by default (863b78ab3ad declutter)
     'layer-dwarfs',
     'layer-comets',
     'layer-interstellar',

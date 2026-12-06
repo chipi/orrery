@@ -1,0 +1,54 @@
+{
+  "name": "Spektr-RG",
+  "vehicle": "Proton-M / Blok DM-03",
+  "payload": "Spektr-RG, circa 2.712 kg: la piattaforma Navigator con due telescopi a raggi X, l'eROSITA tedesco e l'ART-XC russo",
+  "delta_v": "~12,5 km/s (verso un trasferimento al punto L2 Sole-Terra; stima)",
+  "type": "SURVEY DEL CIELO A RAGGI X · ATTIVO",
+  "first": "Nelle parole del MPE, il più grande catalogo di raggi X mai pubblicato: circa 900.000 sorgenti da metà cielo nella prima survey di eROSITA",
+  "description": "Spektr-RG, l'osservatorio a raggi X russo costruito con la Germania, ha lasciato Bajkonur su un Proton-M il 13 luglio 2019 alle 12:30:57 UTC. Lo stadio superiore Blok DM-03 del razzo si è acceso due volte, un quarto d'ora dopo il decollo e di nuovo un'ora e mezza più tardi, e ha rilasciato l'osservatorio circa due ore dopo il lancio in rotta verso il punto L2 Sole-Terra, a circa 1,5 milioni di km oltre la Terra, dalla parte opposta al Sole. Portava due telescopi a raggi X, l'eROSITA tedesco e l'ART-XC russo. Sono seguite due piccole correzioni di rotta, 13,59 m/s il 22 luglio e 3,49 m/s il 6 agosto; una terza, prevista intorno al giorno 40, non è stata necessaria. Il 21 ottobre, giorno 100, il controllo a terra ha riferito che Spektr-RG si trovava nella sua grande orbita halo intorno a L2. Dalla prima survey di tutto il cielo di eROSITA, svolta tra dicembre 2019 e giugno 2020, il team tedesco ha pubblicato quello che il MPE definisce il più grande catalogo di raggi X di sempre: circa 900.000 sorgenti nella sua metà del cielo. Il 26 febbraio 2022, dopo l'invasione russa dell'Ucraina e una raccomandazione di congelare la cooperazione con la Russia, eROSITA è stato messo in modalità sicura; ART-XC ha continuato a lavorare.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCIO",
+      "note": "Proton-M / Blok DM-03 dal sito 81, Bajkonur, 13 luglio 2019, 12:30:57 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01093,
+      "label": "STADIO SUPERIORE, PRIMA ACCENSIONE",
+      "note": "3 min 11 s a partire da 15 min 44 s dopo il decollo.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.06736,
+      "label": "STADIO SUPERIORE, SECONDA ACCENSIONE",
+      "note": "9 min 27 s a partire da 1 h 37 min dopo il decollo, verso L2.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0827,
+      "label": "SPEKTR-RG SI SEPARA",
+      "note": "Alle 14:30 UTC, circa due ore dopo il decollo.",
+      "type": "nominal"
+    },
+    {
+      "met": 9,
+      "label": "CORREZIONE DI ROTTA 1",
+      "note": "22 luglio: 13,59 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 24,
+      "label": "CORREZIONE DI ROTTA 2",
+      "note": "6 agosto: 3,49 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 100,
+      "label": "IN ORBITA INTORNO A L2",
+      "note": "21 ottobre, giorno 100; la correzione prevista intorno al giorno 40 non è stata necessaria.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "stadio superiore Blok DM-03"
+}

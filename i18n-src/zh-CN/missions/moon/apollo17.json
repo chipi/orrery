@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "尤金·塞尔南", "surname": "塞尔南" },
+    { "name": "罗恩·埃文斯", "surname": "埃文斯" },
+    { "name": "哈里森·施密特", "surname": "施密特" }
+  ],
   "name": "Apollo 17",
   "vehicle": "Saturn V (AS-512)",
   "payload": "发射质量 48609 kg（CSM America + LM Challenger）",

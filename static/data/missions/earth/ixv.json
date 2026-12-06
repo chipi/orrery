@@ -1,0 +1,94 @@
+{
+  "id": "ixv",
+  "agency": "ESA",
+  "agency_full": "European Space Agency",
+  "sector": "gov",
+  "dest": "EARTH",
+  "color": "#003247",
+  "year": 2015,
+  "status": "FLOWN",
+  "departure_date": "2015-02-11",
+  "arrival_date": "2015-02-11",
+  "transit_days": 0,
+  "round_trip": true,
+  "vehicle": "Vega (VV04)",
+  "payload": "IXV Intermediate eXperimental Vehicle, a 5 m long lifting-body re-entry test craft of about 2 tonnes, with more than 300 sensors",
+  "delta_v": "Not published; suborbital, entry at 7.5 km/s at 120 km, the speed of a return from low Earth orbit",
+  "data_quality": "good",
+  "credit": "Sources: ESA, 'Intermediate eXperimental Vehicle' (the first claim: 'In a world first, Europe launched and landed an unmanned spaceplane that has no wings', its lift from the body shape); ESA press release on the completed flight (liftoff 13:40 GMT on 11 February 2015 from Kourou on Vega; separation at about 340 km; entry at 7.5 km/s at 120 km; 5 m long, about 2 tonnes; more than 300 sensors; splashdown in the Pacific west of the Galapagos; recovered by the ship Nos Aries; mission control in Turin with stations at Libreville and Malindi); ESA 'IXV: 100 minutes of critical teamwork' (separation about 18 minutes after launch at about 340 km; Malindi takes over at about 23 minutes; peak about 32 minutes after liftoff; reentry begins at 120 km about 64 minutes into the flight; surface temperatures near 1,700 C; splashdown near 3 N, 123 W); Wikipedia (flight VV04; flight duration 100 minutes; the craft travelled over 7,300 km from the start of reentry; estimated cost 150 million euros, not used here). Source conflicts: the height at separation is 340 km in both ESA pages, 333 km in Wikipedia, and 348 km in a search-result text quoting ESA; the ESA figure is used. The highest point is 412 km in the ESA press release and Wikipedia and about 420 km in the ESA 100-minute page; 412 km is used. The mass is 'two tonnes' for ESA, 1,800 kg launch mass in Wikipedia and 1,845 kg in the Wikipedia list of Vega launches; the rounded ESA figure is used. Derived, not published: the minute marks are converted to days (met_days); the 100-minute splashdown time is ESA's round figure, not a clock time. The trajectory shown is the suborbital arc, not a sourced track. Splashdown is entered as the arrival and as the end of the flight; the ship's recovery of the craft followed.",
+  "links": [
+    {
+      "l": "Intermediate eXperimental Vehicle — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Intermediate_eXperimental_Vehicle",
+      "t": "intro"
+    },
+    {
+      "l": "ESA experimental spaceplane completes research flight — ESA",
+      "u": "https://www.esa.int/Enabling_Support/Space_Transportation/IXV/ESA_experimental_spaceplane_completes_research_flight",
+      "t": "core"
+    },
+    {
+      "l": "IXV: 100 minutes of critical teamwork — ESA",
+      "u": "https://www.esa.int/Enabling_Support/Operations/IXV_100_minutes_of_critical_teamwork",
+      "t": "deep"
+    },
+    {
+      "l": "List of Vega launches — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/List_of_Vega_launches",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "vega",
+      "role": "launcher"
+    },
+    {
+      "id": "ixv",
+      "role": "spacecraft"
+    },
+    {
+      "id": "kourou-zlv",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Vega AVUM fourth stage",
+      "source": "ESA press release: liftoff 13:40 GMT, separation at about 340 km; ESA 100-minute page: separation about 18 minutes after launch."
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch from Kourou",
+        "description": "11 February 2015 at 13:40 UTC (10:40 local), Vega flight VV04 from French Guiana."
+      },
+      {
+        "met_days": 0.0125,
+        "type": "separation",
+        "label": "IXV separates",
+        "description": "About 18 minutes after liftoff at about 340 km, on a suborbital path."
+      },
+      {
+        "met_days": 0.0222,
+        "type": "phasing",
+        "label": "Highest point",
+        "description": "About 32 minutes after liftoff the vehicle peaked at about 412 km."
+      },
+      {
+        "met_days": 0.0444,
+        "type": "edl_or_oi",
+        "label": "Entry into Earth's atmosphere",
+        "description": "About 64 minutes in, at 120 km and 7.5 km/s, with surface temperatures near 1,700 C."
+      },
+      {
+        "met_days": 0.0694,
+        "type": "arrival",
+        "label": "Splashdown",
+        "description": "About 100 minutes after launch IXV came down under parachutes in the Pacific, west of the Galapagos, and was recovered by the ship Nos Aries."
+      }
+    ]
+  }
+}

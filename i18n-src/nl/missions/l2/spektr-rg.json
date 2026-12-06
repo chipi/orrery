@@ -1,0 +1,54 @@
+{
+  "name": "Spektr-RG",
+  "vehicle": "Proton-M / Blok DM-03",
+  "payload": "Spektr-RG, ongeveer 2.712 kg: de Navigator-bus met twee röntgentelescopen, het Duitse eROSITA en het Russische ART-XC",
+  "delta_v": "~12,5 km/s (naar een transfer richting het punt L2 van zon en aarde; schatting)",
+  "type": "RÖNTGEN-HEMELSURVEY · ACTIEF",
+  "first": "In de woorden van het MPE de grootste röntgencatalogus ooit gepubliceerd: ongeveer 900.000 bronnen uit de helft van de hemel in de eerste survey van eROSITA",
+  "description": "Spektr-RG, het Russische röntgenobservatorium dat met Duitsland is gebouwd, verliet Bajkonoer op een Proton-M op 13 juli 2019 om 12:30:57 UTC. De bovenste trap Blok DM-03 van de raket voerde twee ontstekingen uit, een kwartier na de lancering en nogmaals anderhalf uur later, en zette het observatorium ongeveer twee uur na de lancering uit, op weg naar het punt L2 van zon en aarde, ongeveer 1,5 miljoen km voorbij de aarde, aan de van de zon afgekeerde kant. Het droeg twee röntgentelescopen, het Duitse eROSITA en het Russische ART-XC. Twee kleine koerscorrecties volgden, 13,59 m/s op 22 juli en 3,49 m/s op 6 augustus; een derde, gepland voor ongeveer dag 40, was niet nodig. Op 21 oktober, dag 100, meldde de grondcontrole dat Spektr-RG zich in zijn grote halobaan rond L2 bevond. Uit de eerste hemelsurvey van eROSITA, uitgevoerd tussen december 2019 en juni 2020, publiceerde het Duitse team wat het MPE de grootste röntgencatalogus ooit noemt: ongeveer 900.000 bronnen in zijn helft van de hemel. Op 26 februari 2022, na de Russische invasie van Oekraïne en een aanbeveling om de samenwerking met Rusland te bevriezen, werd eROSITA in de veilige modus gezet; ART-XC bleef werken.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Proton-M / Blok DM-03 vanaf platform 81, Bajkonoer, 13 juli 2019, 12:30:57 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01093,
+      "label": "BOVENSTE TRAP, EERSTE ONTSTEKING",
+      "note": "3 min 11 s vanaf 15 min 44 s na de lancering.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.06736,
+      "label": "BOVENSTE TRAP, TWEEDE ONTSTEKING",
+      "note": "9 min 27 s vanaf 1 h 37 min na de lancering, richting L2.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0827,
+      "label": "SPEKTR-RG SCHEIDT",
+      "note": "Om 14:30 UTC, ongeveer twee uur na de lancering.",
+      "type": "nominal"
+    },
+    {
+      "met": 9,
+      "label": "KOERSCORRECTIE 1",
+      "note": "22 juli: 13,59 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 24,
+      "label": "KOERSCORRECTIE 2",
+      "note": "6 augustus: 3,49 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 100,
+      "label": "IN EEN BAAN ROND L2",
+      "note": "21 oktober, dag 100; de voor ongeveer dag 40 geplande correctie was niet nodig.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "bovenste trap Blok DM-03"
+}

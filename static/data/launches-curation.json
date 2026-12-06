@@ -4,6 +4,34 @@
   "demoted": [],
   "mission_refs": [
     {
+      "launch_id": "1985-06-06-soyuz-u2-soyuz-7k-st-no-19l",
+      "orrery_mission_ref": "soyuz-t-13",
+      "reason": "Soyuz T-13, the Salyut 7 rescue (the source names the craft 'Soyuz 7K-ST No. 19L')",
+      "added_by": "operator decision 2026-12-01 (Soyuz T-13 mission)",
+      "added_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "launch_id": "1982-04-19-proton-k-dos-6-17k-no-125-02",
+      "orrery_mission_ref": "salyut-7",
+      "reason": "Salyut 7: the station's own launch (the source names it 'DOS 6 (17K No. 125-02)')",
+      "added_by": "operator decision 2026-12-01 (Salyut 7 launch mission)",
+      "added_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "launch_id": "1975-07-15-soyuz-u-soyuz-7k-tm-no-75",
+      "orrery_mission_ref": "soyuz-19",
+      "reason": "Soyuz 19, the Soviet half of Apollo–Soyuz (the source names the craft 'Soyuz 7K-TM No. 75')",
+      "added_by": "operator decision 2026-12-01 (Soyuz 19 mission)",
+      "added_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "launch_id": "1973-05-14-saturn-v-skylab-i-ows",
+      "orrery_mission_ref": "skylab-1",
+      "reason": "Skylab 1: the Orbital Workshop's own launch, SA-513 (the source names it 'Skylab I OWS')",
+      "added_by": "operator decision 2026-12-01 (Skylab 1 mission)",
+      "added_at": "2026-12-01T00:00:00Z"
+    },
+    {
       "launch_id": "2010-05-20-h-iia-202-k-sat",
       "orrery_mission_ref": "akatsuki",
       "reason": "H-IIA F17 carried Akatsuki (Planet-C) with IKAROS and K-SAT; the source names the launch after K-SAT",
@@ -261,6 +289,20 @@
       "reason": "Viking 2 (orbiter and lander)",
       "added_by": "operator decision 2026-11-18 (F9 / L56: curation field)",
       "added_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "launch_id": "1988-11-15-energiya-buran-buran-ok-1k-no-711-1k1",
+      "orrery_mission_ref": "buran-1k1",
+      "reason": "Buran 1K1, the only Buran flight; GCAT names the launch after the orbiter's serial (OK-1K No. 711)",
+      "added_by": "W12 Buran 1K1 (Site 110 card, 2026-11-29)",
+      "added_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "launch_id": "2021-12-25-ariane-5eca-jwst",
+      "orrery_mission_ref": "jwst",
+      "reason": "James Webb Space Telescope (the source names it JWST)",
+      "added_by": "operator decision 2026-12-04 (board 13: JWST launch light from its real time)",
+      "added_at": "2026-12-04T00:00:00Z"
     }
   ],
   "first_flight_configs": [

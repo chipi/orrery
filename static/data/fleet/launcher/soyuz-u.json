@@ -30,5 +30,11 @@
   "specs": {
     "height_m": 50.7,
     "diameter_m": 2.95
-  }
+  },
+  "linked_missions": [
+    "soyuz-19",
+    "soyuz-t-13",
+    "soyuz-t-15",
+    "soyuz-tm-31"
+  ]
 }

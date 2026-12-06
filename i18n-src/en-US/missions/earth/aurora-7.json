@@ -1,7 +1,7 @@
 {
   "name": "Aurora 7 / MA-7",
   "vehicle": "Atlas LV-3B (MA-7)",
-  "payload": "Mercury capsule #18 (1956 kg); Scott Carpenter",
+  "payload": "Mercury capsule #18 (1956 kg)",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "Repeated Glenn's 3-orbit profile; overshot landing target by 400 km",

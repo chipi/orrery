@@ -1,0 +1,74 @@
+{
+  "missions/sts-71/01": {
+    "source": "commons",
+    "id": "Atlantis docked to MIR - GPN-2000-001315.jpg",
+    "focal": [0.5, 0.55],
+    "category": "spacecraft",
+    "subject": "Space Shuttle Atlantis docked to the Mir station, photographed from Soyuz TM-21 on 4 July 1995, shortly before undocking.",
+    "alt": {
+      "en-US": "The Space Shuttle Atlantis at the lower right, payload bay open and tail fin raised, docked to the Mir station: a long chain of white modules with orange-gold solar panels and a lattice crane arm hangs against black space, a curve of blue Earth at the lower right corner and part of a Soyuz spacecraft at the right edge",
+      "ar": "المكوك الفضائي Atlantis في الأسفل على اليمين، وحجرة حمولته مفتوحة وزعنفة ذيله مرفوعة، متصلًا بمحطة Mir: سلسلة طويلة من الوحدات البيضاء ذات الألواح الشمسية البرتقالية الذهبية وذراع رافعة شبكية تتدلى على خلفية الفضاء الأسود، مع انحناءة من الأرض الزرقاء في الزاوية السفلية اليمنى وجزء من مركبة Soyuz عند الحافة اليمنى",
+      "de": "Das Space Shuttle Atlantis unten rechts, mit offener Nutzlastbucht und aufgerichteter Seitenflosse, angedockt an die Station Mir: eine lange Kette weißer Module mit orange-goldenen Solarflächen und einem Gitter-Kranarm hängt vor dem schwarzen Weltraum, unten rechts ein Stück der blauen Erde und am rechten Rand ein Teil eines Raumschiffs Soyuz",
+      "es": "El transbordador espacial Atlantis abajo a la derecha, con la bodega de carga abierta y la aleta de cola alzada, acoplado a la estación Mir: una larga cadena de módulos blancos con paneles solares naranja dorado y un brazo de grúa reticulado cuelga contra el espacio negro, con una curva de la Tierra azul en la esquina inferior derecha y parte de una nave Soyuz en el borde derecho",
+      "fr": "La navette spatiale Atlantis en bas à droite, soute ouverte et dérive dressée, amarrée à la station Mir : une longue chaîne de modules blancs aux panneaux solaires orange doré et un bras de grue en treillis se découpe sur l'espace noir, avec une courbe de la Terre bleue dans le coin inférieur droit et une partie d'un vaisseau Soyuz sur le bord droit",
+      "hi": "नीचे दाईं ओर अंतरिक्ष शटल Atlantis, जिसका पेलोड बे खुला है और पूँछ का पंख ऊपर उठा है, Mir स्टेशन से जुड़ा हुआ है: सफ़ेद मॉड्यूलों की लंबी कड़ी, नारंगी-सुनहरे सौर पैनल और जालीदार क्रेन भुजा काले अंतरिक्ष के सामने लटकी हैं; निचले दाएँ कोने में नीली पृथ्वी की वक्र रेखा और दाएँ किनारे पर Soyuz यान का एक हिस्सा दिखता है",
+      "it": "Lo Space Shuttle Atlantis in basso a destra, con la stiva aperta e la deriva alzata, agganciato alla stazione Mir: una lunga catena di moduli bianchi con pannelli solari arancio dorato e un braccio di gru a traliccio si staglia sullo spazio nero, con una curva della Terra azzurra nell'angolo in basso a destra e parte di una navetta Soyuz sul bordo destro",
+      "ja": "右下にスペースシャトルAtlantis。ペイロードベイが開き、垂直尾翼が立っており、Mir宇宙ステーションにドッキングしている。白いモジュールが連なり、オレンジがかった金色の太陽電池パネルと格子状のクレーンアームが黒い宇宙を背に伸びている。右下隅には青い地球の曲線、右端にはSoyuz宇宙船の一部が写っている",
+      "ko": "오른쪽 아래의 우주왕복선 Atlantis는 화물칸이 열리고 꼬리날개가 세워진 채 Mir 정거장에 도킹해 있다. 흰색 모듈이 길게 이어지고 주황빛 금색 태양전지판과 격자형 크레인 팔이 검은 우주를 배경으로 뻗어 있으며, 오른쪽 아래 모서리에는 푸른 지구의 곡선이, 오른쪽 가장자리에는 Soyuz 우주선 일부가 보인다",
+      "nl": "De spaceshuttle Atlantis rechtsonder, met open laadruimte en opgerichte staartvin, aangekoppeld aan het station Mir: een lange keten van witte modules met oranjegouden zonnepanelen en een roosterkraanarm hangt tegen de zwarte ruimte, met een stuk blauwe aarde in de hoek rechtsonder en een deel van een Soyuz-ruimteschip aan de rechterrand",
+      "pt-BR": "O ônibus espacial Atlantis embaixo à direita, com o compartimento de carga aberto e a deriva erguida, acoplado à estação Mir: uma longa cadeia de módulos brancos com painéis solares laranja-dourados e um braço de guindaste em treliça se destaca contra o espaço negro, com uma curva da Terra azul no canto inferior direito e parte de uma nave Soyuz na borda direita",
+      "ru": "Космический шаттл «Атлантис» справа внизу с открытым грузовым отсеком и поднятым килем, состыкованный со станцией «Мир»: длинная цепочка белых модулей с оранжево-золотистыми солнечными батареями и решётчатая стрела крана на фоне чёрного космоса, в правом нижнем углу изгиб голубой Земли, у правого края часть корабля «Союз»",
+      "sr-Cyrl": "Спејс-шатл Атлантис доле десно, са отвореним теретним простором и подигнутим репним перајем, спојен са станицом Мир: дугачак низ белих модула са наранџасто-златним соларним панелима и решеткастом руком дизалице виси на црном свемиру, у доњем десном углу је кривина плаве Земље, а на десној ивици део летелице Soyuz",
+      "zh-CN": "右下方是航天飞机Atlantis，货舱敞开、垂直尾翼竖起，与Mir空间站对接：一长串白色舱段连着橙金色太阳能板和格状吊臂，悬在漆黑的太空中；右下角露出一弯蓝色地球，右边缘可见Soyuz飞船的一部分"
+    },
+    "agency": "NASA"
+  },
+  "missions/sts-71/02": {
+    "source": "nasa",
+    "id": "sts071-741-004",
+    "focal": [0.5, 0.55],
+    "category": "spacecraft",
+    "subject": "Atlantis docked to Mir, seen through a Kvant-2 window against the Black Sea and the Crimean peninsula.",
+    "alt": {
+      "en-US": "A fisheye view looking out of a Mir window at the Space Shuttle Atlantis docked below, its nose pointing up, the cockpit windows and the open payload bay with the gold-wrapped Spacelab module in view, set against a curved Earth with the dark Black Sea and the Crimean peninsula behind it, the dark edges of Mir's hull framing the bottom and a round dish at the left",
+      "ar": "منظر بعدسة عين السمكة من نافذة في Mir يطل على المكوك Atlantis الملتحم أسفله، وأنفه إلى الأعلى، وتظهر نوافذ قمرة القيادة وحجرة الحمولة المفتوحة مع وحدة Spacelab المغلّفة بالذهبي، على خلفية أرض منحنية يظهر خلفها البحر الأسود الداكن وشبه جزيرة القرم، وتؤطر حواف هيكل Mir المظلمة الجزء السفلي، مع طبق دائري عند اليسار",
+      "de": "Eine Fischaugen-Aufnahme aus einem Fenster von Mir auf das darunter angedockte Space Shuttle Atlantis, die Nase nach oben, mit Cockpitfenstern und der offenen Nutzlastbucht samt goldumhülltem Spacelab-Modul, vor der gekrümmten Erde mit dem dunklen Schwarzen Meer und der Halbinsel Krim dahinter; unten rahmen die dunklen Ränder von Mirs Hülle das Bild, links ist eine runde Schüssel zu sehen",
+      "es": "Una vista de ojo de pez desde una ventana de Mir hacia el transbordador Atlantis acoplado debajo, con el morro hacia arriba, las ventanas de la cabina y la bodega abierta con el módulo Spacelab envuelto en dorado, sobre una Tierra curva con el oscuro mar Negro y la península de Crimea detrás; los bordes oscuros del casco de Mir enmarcan la parte inferior y un plato redondo aparece a la izquierda",
+      "fr": "Une vue fisheye depuis un hublot de Mir sur la navette Atlantis amarrée en dessous, nez vers le haut, avec les vitres du poste de pilotage et la soute ouverte où l'on voit le module Spacelab enveloppé d'or, devant une Terre courbe avec la mer Noire sombre et la péninsule de Crimée derrière ; les bords sombres de la coque de Mir encadrent le bas et une antenne parabolique ronde apparaît à gauche",
+      "hi": "Mir की एक खिड़की से नीचे जुड़े अंतरिक्ष शटल Atlantis का फ़िशआई दृश्य: उसकी नाक ऊपर की ओर है, कॉकपिट की खिड़कियाँ और सुनहरे आवरण वाले Spacelab मॉड्यूल के साथ खुला पेलोड बे दिखता है; पीछे घुमावदार पृथ्वी है जिस पर गहरा काला सागर और क्रीमिया प्रायद्वीप दिखते हैं, नीचे Mir के ढाँचे के गहरे किनारे चित्र को घेरते हैं और बाईं ओर एक गोल डिश है",
+      "it": "Una veduta fisheye da una finestra di Mir sullo Space Shuttle Atlantis agganciato sotto, con il muso rivolto verso l'alto, i finestrini della cabina e la stiva aperta con il modulo Spacelab rivestito d'oro, davanti a una Terra curva con il Mar Nero scuro e la penisola di Crimea alle spalle; i bordi scuri dello scafo di Mir incorniciano il basso e a sinistra si vede un disco rotondo",
+      "ja": "Mirの窓から、下に結合したスペースシャトルAtlantisを魚眼レンズで見た眺め。機首は上を向き、コックピットの窓と、金色に包まれたSpacelabモジュールが見える開いたペイロードベイが写っている。背景には湾曲した地球が広がり、暗い黒海とクリミア半島が見える。下部はMirの船体の暗い縁に囲まれ、左側には丸いディッシュがある",
+      "ko": "Mir의 창문에서 아래에 도킹한 우주왕복선 Atlantis를 어안렌즈로 내려다본 모습. 기수가 위를 향하고 조종석 창문과 금색으로 감싼 Spacelab 모듈이 보이는 열린 화물칸이 보이며, 뒤로는 굽은 지구와 어두운 흑해, 크림반도가 펼쳐진다. 아래쪽은 Mir 선체의 어두운 가장자리가 감싸고 왼쪽에는 둥근 접시 안테나가 있다",
+      "nl": "Een fisheye-opname vanuit een raam van Mir van de eronder aangekoppelde spaceshuttle Atlantis, met de neus omhoog, de cockpitramen en de open laadruimte met de goudkleurig verpakte Spacelab-module, tegen een gebogen aarde met daarachter de donkere Zwarte Zee en het schiereiland de Krim; onderaan omlijsten de donkere randen van Mirs romp het beeld en links is een ronde schotel te zien",
+      "pt-BR": "Uma vista olho de peixe a partir de uma janela da Mir para o ônibus espacial Atlantis acoplado abaixo, com o nariz para cima, as janelas da cabine e o compartimento de carga aberto com o módulo Spacelab envolto em dourado, diante de uma Terra curva com o escuro mar Negro e a península da Crimeia ao fundo; as bordas escuras do casco da Mir emolduram a parte de baixo e há uma antena redonda à esquerda",
+      "ru": "Снимок «рыбьим глазом» из окна станции «Мир» на состыкованный внизу шаттл «Атлантис» носом вверх: видны окна кабины и открытый грузовой отсек с модулем Spacelab в золотистой обшивке на фоне изогнутой Земли, за ним тёмное Чёрное море и Крымский полуостров; тёмные края корпуса «Мира» обрамляют низ кадра, слева круглая антенна",
+      "sr-Cyrl": "Снимак рибљим оком кроз прозор станице Мир на спејс-шатл Атлантис спојен испод, носом нагоре: виде се прозори кабине и отворен теретни простор са модулом Spacelab у златном омотачу, пред заобљеном Земљом са тамним Црним морем и полуострвом Крим иза њега; тамне ивице трупа Мира уоквирују доњи део, а лево је округла антена",
+      "zh-CN": "透过Mir空间站的舷窗，用鱼眼镜头向下拍摄对接在下方的航天飞机Atlantis：机头朝上，可见驾驶舱窗口和敞开的货舱，货舱里有包着金色隔热层的Spacelab舱；背景是弯曲的地球，后方是深色的黑海和克里米亚半岛，画面下方被Mir舱体的暗色边缘框住，左侧有一个圆形天线盘"
+    },
+    "agency": "NASA"
+  },
+  "missions/sts-71/03": {
+    "source": "commons",
+    "id": "Crewmembers of STS-71, Mir-18 and Mir-19 Pose for Inflight Picture - GPN-2002-000061.jpg",
+    "focal": [0.5, 0.55],
+    "category": "people",
+    "subject": "The ten STS-71, Mir-18 and Mir-19 crew members pose in the Spacelab module.",
+    "alt": {
+      "en-US": "Ten people floating in a tight ring inside the Spacelab module, heads pointing in to the middle, all smiling at the camera in blue flight suits and dark pullovers, the photo turned so the man at the bottom with crossed arms and bare feet is upright, handrails and equipment racks behind them",
+      "ar": "عشرة أشخاص يطفون في حلقة متقاربة داخل وحدة Spacelab، ورؤوسهم متجهة نحو الوسط، وجميعهم يبتسمون للكاميرا بأزياء طيران زرقاء وسترات داكنة، والصورة مدارة بحيث يظهر الرجل في الأسفل ذو الذراعين المتقاطعتين والقدمين الحافيتين في وضع قائم، وخلفهم قضبان إمساك وحوامل معدات",
+      "de": "Zehn Personen schweben in einem engen Kreis im Spacelab-Modul, die Köpfe zur Mitte gerichtet, alle lächeln in blauen Fliegeranzügen und dunklen Pullovern in die Kamera; das Foto ist so gedreht, dass der Mann unten mit verschränkten Armen und bloßen Füßen aufrecht steht, dahinter Haltestangen und Geräteschränke",
+      "es": "Diez personas flotan en un círculo apretado dentro del módulo Spacelab, con las cabezas hacia el centro, todas sonriendo a la cámara con trajes de vuelo azules y jerséis oscuros; la foto está girada para que el hombre de abajo, con los brazos cruzados y los pies descalzos, quede de pie, con barras de sujeción y bastidores de equipos detrás",
+      "fr": "Dix personnes flottent en cercle serré dans le module Spacelab, têtes tournées vers le centre, toutes souriant à l'objectif en combinaisons de vol bleues et pulls sombres ; la photo est tournée pour que l'homme du bas, bras croisés et pieds nus, soit à l'endroit, avec des mains courantes et des baies d'équipement derrière eux",
+      "hi": "Spacelab मॉड्यूल के भीतर दस लोग सिर बीच की ओर किए एक घने घेरे में तैर रहे हैं, सभी नीले उड़ान-सूट और गहरे पुलओवर में कैमरे की ओर मुस्कुरा रहे हैं; तस्वीर इस तरह घुमाई गई है कि नीचे बाँहें मोड़े और नंगे पैर वाला व्यक्ति सीधा दिखे, पीछे पकड़ने की रेलिंग और उपकरण रैक हैं",
+      "it": "Dieci persone fluttuano in un cerchio stretto dentro il modulo Spacelab, con le teste verso il centro, tutte sorridenti verso l'obiettivo in tute di volo blu e maglioni scuri; la foto è ruotata in modo che l'uomo in basso, con le braccia incrociate e i piedi nudi, sia in piedi, con corrimano e rack di apparecchiature dietro di loro",
+      "ja": "Spacelabモジュールの中で、十人が頭を中心に向けて輪になって浮かび、青い飛行服や濃い色のプルオーバー姿で全員がカメラに微笑んでいる。写真は、腕を組んで裸足の下の男性が正立するように回転されており、背後には手すりと機器ラックが見える",
+      "ko": "Spacelab 모듈 안에서 열 명이 머리를 가운데로 향한 채 촘촘한 원을 이루어 떠 있고, 파란 비행복과 어두운 풀오버 차림으로 모두 카메라를 향해 웃고 있다. 사진은 팔짱을 끼고 맨발인 아래쪽 남자가 바로 서 보이도록 돌려져 있으며, 뒤에는 손잡이 봉과 장비 랙이 보인다",
+      "nl": "Tien mensen zweven in een strakke kring in de Spacelab-module, met de hoofden naar het midden, allemaal lachend naar de camera in blauwe vliegpakken en donkere truien; de foto is zo gedraaid dat de man onderaan met gekruiste armen en blote voeten rechtop staat, met handgrepen en apparatuurrekken erachter",
+      "pt-BR": "Dez pessoas flutuam em um círculo fechado dentro do módulo Spacelab, com as cabeças voltadas para o centro, todas sorrindo para a câmera em macacões de voo azuis e suéteres escuros; a foto está girada para que o homem embaixo, de braços cruzados e pés descalços, fique em pé, com corrimãos e racks de equipamentos ao fundo",
+      "ru": "Десять человек парят тесным кругом внутри модуля Spacelab головами к центру, все улыбаются в камеру в синих лётных комбинезонах и тёмных свитерах; снимок повёрнут так, что мужчина внизу со скрещёнными руками и босыми ногами стоит прямо, за ними поручни и приборные стойки",
+      "sr-Cyrl": "Десет људи лебди у збијеном кругу унутар модула Spacelab, главама према средини, сви се осмехују у камеру у плавим летачким оделима и тамним џемперима; фотографија је окренута тако да човек доле са прекрштеним рукама и босим ногама стоји усправно, а иза њих су рукохвати и ормани са опремом",
+      "zh-CN": "十个人在Spacelab舱内飘浮成一个紧密的圆圈，头朝中心，身穿蓝色飞行服和深色套头衫，全都面带微笑看向镜头；照片经过旋转，使下方双臂交叉、赤脚的男子保持直立，背后是扶手杆和设备机架"
+    },
+    "agency": "NASA"
+  }
+}

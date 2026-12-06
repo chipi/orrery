@@ -1,0 +1,255 @@
+[
+  {
+    "id": "mir-core",
+    "builder": "NPO Energia / KB Salyut (Khrunichev)",
+    "builder_country": "USSR / Russia",
+    "agency": "Soviet space programme",
+    "launch_vehicle": "Proton-K",
+    "launch_date": "1986-02-19",
+    "flight_designation": "17KS base block (DOS-7)",
+    "mass_kg": 20400,
+    "length_m": 13.13,
+    "year_first_of": "First module of the Mir space station",
+    "status": "RETIRED",
+    "credit": "NASA — Mir Hardware Heritage (RP-1357) and RussianSpaceWeb references",
+    "links": [
+      {
+        "l": "Wikipedia · Mir Core Module",
+        "u": "https://en.wikipedia.org/wiki/Mir_Core_Module",
+        "t": "intro"
+      },
+      {
+        "l": "RussianSpaceWeb · The Mir core module",
+        "u": "https://www.russianspaceweb.com/mir_core.html",
+        "t": "core"
+      },
+      {
+        "l": "NASA RP-1357 · Mir Hardware Heritage",
+        "u": "https://ntrs.nasa.gov/citations/19950016829",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "proton-k",
+    "science": [
+      "space-stations/node-module",
+      "life-in-space/crewed-station-design",
+      "orbits/disposal-end-of-life"
+    ]
+  },
+  {
+    "id": "kvant-1",
+    "builder": "NPO Energia / KB Salyut (Khrunichev)",
+    "builder_country": "USSR / Russia",
+    "agency": "Soviet space programme",
+    "launch_vehicle": "Proton-K",
+    "launch_date": "1987-03-31",
+    "flight_designation": "37KE (Kvant)",
+    "mass_kg": 11000,
+    "length_m": 5.8,
+    "year_first_of": "First module added to Mir",
+    "status": "RETIRED",
+    "credit": "NASA — Mir Hardware Heritage (RP-1357) and RussianSpaceWeb references",
+    "links": [
+      {
+        "l": "Wikipedia · Kvant-1",
+        "u": "https://en.wikipedia.org/wiki/Kvant-1",
+        "t": "intro"
+      },
+      {
+        "l": "RussianSpaceWeb · Mir's Kvant-1 module",
+        "u": "https://www.russianspaceweb.com/mir_kvant.html",
+        "t": "core"
+      },
+      {
+        "l": "NASA RP-1357 · Mir Hardware Heritage",
+        "u": "https://ntrs.nasa.gov/citations/19950016829",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "proton-k",
+    "science": [
+      "observation/spectroscopy",
+      "space-stations/solar-power-budget",
+      "life-in-space/crewed-station-design"
+    ]
+  },
+  {
+    "id": "kvant-2",
+    "builder": "NPO Energia / KB Salyut (Khrunichev)",
+    "builder_country": "USSR / Russia",
+    "agency": "Soviet space programme",
+    "launch_vehicle": "Proton-K",
+    "launch_date": "1989-11-26",
+    "flight_designation": "77KSD (Kvant-2)",
+    "mass_kg": 19565,
+    "length_m": 13.73,
+    "year_first_of": "First Mir module with an EVA airlock",
+    "status": "RETIRED",
+    "credit": "NASA — Mir Hardware Heritage (RP-1357) references",
+    "links": [
+      {
+        "l": "Wikipedia · Kvant-2",
+        "u": "https://en.wikipedia.org/wiki/Kvant-2",
+        "t": "intro"
+      },
+      {
+        "l": "NASA RP-1357 · Mir Hardware Heritage",
+        "u": "https://ntrs.nasa.gov/citations/19950016829",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "proton-k",
+    "science": [
+      "mission-phases/eva",
+      "life-in-space/eva-operations",
+      "life-in-space/eva-suits"
+    ]
+  },
+  {
+    "id": "kristall",
+    "builder": "NPO Energia / KB Salyut (Khrunichev)",
+    "builder_country": "USSR / Russia",
+    "agency": "Soviet space programme",
+    "launch_vehicle": "Proton-K",
+    "launch_date": "1990-05-31",
+    "flight_designation": "77KST (Kristall)",
+    "mass_kg": 19640,
+    "length_m": 11.9,
+    "year_first_of": "First Mir module with APAS-89 docking ports",
+    "status": "RETIRED",
+    "credit": "NASA — Mir Hardware Heritage (RP-1357) and Mir Mission Chronicle references; the length is the hull's 11.9 m (RussianSpaceWeb and others), as NASA's 13.73 m states no basis",
+    "links": [
+      {
+        "l": "Wikipedia · Kristall",
+        "u": "https://en.wikipedia.org/wiki/Kristall",
+        "t": "intro"
+      },
+      {
+        "l": "RussianSpaceWeb · The Kristall module",
+        "u": "https://www.russianspaceweb.com/mir_kristall.html",
+        "t": "core"
+      },
+      {
+        "l": "NASA · Mir Mission Chronicle, Mir 18",
+        "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir18.pdf",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "proton-k",
+    "science": [
+      "space-stations/node-module",
+      "life-in-space/food-production-off-world",
+      "space-stations/solar-power-budget"
+    ]
+  },
+  {
+    "id": "spektr",
+    "builder": "NPO Energia / KB Salyut (Khrunichev)",
+    "builder_country": "USSR / Russia",
+    "agency": "Russian Space Agency (RKA)",
+    "launch_vehicle": "Proton-K",
+    "launch_date": "1995-05-20",
+    "flight_designation": "77KSO (Spektr)",
+    "mass_kg": 19640,
+    "length_m": 14.4,
+    "year_first_of": "Damaged by the Progress M-34 collision of 25 June 1997",
+    "status": "RETIRED",
+    "credit": "NASA — Mir Mission Chronicle and RussianSpaceWeb references",
+    "links": [
+      {
+        "l": "Wikipedia · Spektr",
+        "u": "https://en.wikipedia.org/wiki/Spektr",
+        "t": "intro"
+      },
+      {
+        "l": "RussianSpaceWeb · The Spektr module",
+        "u": "https://www.russianspaceweb.com/mir_spektr.html",
+        "t": "core"
+      },
+      {
+        "l": "NASA · Mir Mission Chronicle, Mir 18",
+        "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir18.pdf",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "proton-k",
+    "science": [
+      "space-stations/solar-power-budget",
+      "orbits/space-debris",
+      "life-in-space/crewed-station-design"
+    ]
+  },
+  {
+    "id": "docking-module",
+    "builder": "RKK Energia",
+    "builder_country": "Russia",
+    "agency": "Russian Space Agency (RKA)",
+    "launch_vehicle": "Space Shuttle Atlantis (STS-74)",
+    "launch_date": "1995-11-12",
+    "flight_designation": "316GK (SO, Docking Module)",
+    "mass_kg": 4090,
+    "length_m": 4.7,
+    "year_first_of": "Delivered to Mir by the Space Shuttle",
+    "status": "RETIRED",
+    "credit": "NASA — Mir Mission Chronicle and RussianSpaceWeb references",
+    "links": [
+      {
+        "l": "Wikipedia · Mir Docking Module",
+        "u": "https://en.wikipedia.org/wiki/Mir_Docking_Module",
+        "t": "intro"
+      },
+      {
+        "l": "RussianSpaceWeb · Mir's Docking Compartment",
+        "u": "https://www.russianspaceweb.com/mir_docking.html",
+        "t": "core"
+      },
+      {
+        "l": "NASA · Mir Mission Chronicle, Mir 20",
+        "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir20.pdf",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "space-shuttle-stack",
+    "science": [
+      "space-stations/node-module",
+      "life-in-space/crewed-station-design"
+    ]
+  },
+  {
+    "id": "priroda",
+    "builder": "NPO Energia / KB Salyut (Khrunichev)",
+    "builder_country": "USSR / Russia",
+    "agency": "Russian Space Agency (RKA)",
+    "launch_vehicle": "Proton-K",
+    "launch_date": "1996-04-23",
+    "flight_designation": "77KSI (Priroda)",
+    "mass_kg": 19700,
+    "length_m": 12,
+    "year_first_of": "Last module added to Mir",
+    "status": "RETIRED",
+    "credit": "NASA — Mir Mission Chronicle and RussianSpaceWeb references",
+    "links": [
+      {
+        "l": "Wikipedia · Priroda",
+        "u": "https://en.wikipedia.org/wiki/Priroda",
+        "t": "intro"
+      },
+      {
+        "l": "RussianSpaceWeb · Mir's Priroda module",
+        "u": "https://www.russianspaceweb.com/mir_priroda.html",
+        "t": "core"
+      },
+      {
+        "l": "NASA · Mir Mission Chronicle, Mir 21",
+        "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir21.pdf",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "proton-k",
+    "science": [
+      "observation/space-photography",
+      "space-stations/solar-power-budget",
+      "life-in-space/crewed-station-design"
+    ]
+  }
+]

@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "제럴드 카", "surname": "카" },
+    { "name": "에드워드 깁슨", "surname": "깁슨" },
+    { "name": "윌리엄 포그", "surname": "포그" }
+  ],
   "name": "Skylab 4",
   "vehicle": "Saturn IB (SA-208)",
-  "payload": "발사 질량 20847 kg; CSM-118 + 승무원 3명",
+  "payload": "발사 질량 20847 kg; CSM-118",
   "delta_v": "~9.4 km/s (저궤도)",
   "type": "유인 스테이션 승무원 · 비행 완료",
   "first": "가장 긴 Skylab 체류 — 84일, 코후테크 혜성 관측, 논란의 \"Skylab 파업\" 휴식일",

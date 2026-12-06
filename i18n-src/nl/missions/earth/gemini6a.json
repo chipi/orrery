@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Wally Schirra", "surname": "Schirra" },
+    { "name": "Tom Stafford", "surname": "Stafford" }
+  ],
   "name": "Gemini 6A / GT-6A",
   "vehicle": "Titan II GLV (GT-6A)",
-  "payload": "Gemini 6A; Wally Schirra en Tom Stafford",
+  "payload": "Gemini 6A",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "BEMAND AARDBAAN · GEVLOGEN",
   "first": "Eerste bemande ruimterendezvous",

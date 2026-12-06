@@ -68,7 +68,7 @@ declare global {
     __flyJumpToMet?: (met: number) => void;
     __flySetSimDay?: (met: number) => void;
     __flyLaunchT?: (t: number) => void;
-    __flyMontage?: (on: boolean) => void;
+    __flyCoastDays?: (days: number) => void;
     __flyCislunarDebug?: () => unknown;
     __flyReentryDebug?: () => unknown;
     __flyCoastCamDebug?: () => import('$lib/three/fly-leo-coast-scene').CoastCamDebug | null;
@@ -140,9 +140,12 @@ declare global {
     __surfaceSceneCamera?: () => { camR: number; camT: number; camP: number; focus: number[] };
     /** Test hook: the /iss, /tiangong, /fly orbit camera as [position xyz, target xyz]. */
     __orbitCamera?: () => number[] | null;
-    /** /iss, /tiangong (StationRoute, as `__${config.id}PickAt`). */
+    /** /iss, /tiangong, /mir, /skylab, /salyut-7 (StationRoute, as `__${config.id}PickAt`). */
     __issPickAt?: (moduleId?: string) => { x: number; y: number; moduleId: string } | null;
     __tiangongPickAt?: (moduleId?: string) => { x: number; y: number; moduleId: string } | null;
+    __mirPickAt?: (moduleId?: string) => { x: number; y: number; moduleId: string } | null;
+    __skylabPickAt?: (moduleId?: string) => { x: number; y: number; moduleId: string } | null;
+    '__salyut-7PickAt'?: (moduleId?: string) => { x: number; y: number; moduleId: string } | null;
     /** Audio tour state (AudioOverlay). */
     __orreryAudio?: unknown;
     /** /dev/sky-preview only. */

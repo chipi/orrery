@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import * as THREE from 'three';
-import { spriteRectPx } from '$lib/universe/scene-pins';
+import { projectedPx, spriteRectPx } from '$lib/universe/scene-pins';
 import { describe, expect, it, vi } from 'vitest';
 import {
   PICK_KINDS,
@@ -34,6 +34,23 @@ const data: IconicTrajectoryData = {
 function build(): IconicTrajectoryHandle {
   return buildIconicTrajectory({ data, auToPx: (au) => au * 10, width: 800, height: 600 });
 }
+
+// The planets orbit in the scene's (x, z) plane with y out of it (explore-scene-host), and the
+// trajectory files are heliocentric ecliptic J2000: ecliptic z, the height above the plane, is the
+// scene's y. Drawn as (x, y, z) a path in the ecliptic stood on its edge across the planets' orbits.
+describe('iconic trajectory plane', () => {
+  it("an ecliptic waypoint lands in the planets' plane, its height above the ecliptic as the scene y", () => {
+    const h = build();
+    const at = (kind: string) => h.pickTargets.find((o) => o.userData.kind === kind)!.position;
+    // Launch at (1, 0, 0) AU and Jupiter flyby at (5, 0, 1) AU, with auToPx = 10 × AU.
+    expect(at(PICK_KINDS.launch).toArray()).toEqual([10, 0, 0]);
+    const jup = h.pickTargets.filter((o) => o.userData.kind === PICK_KINDS.marker)[0]!.position;
+    expect(jup.x).toBeCloseTo(50, 6);
+    expect(jup.y).toBeCloseTo(10, 6);
+    expect(jup.z).toBeCloseTo(0, 6);
+    h.dispose();
+  });
+});
 
 describe('iconic trajectory pick targets', () => {
   it('lists every encounter marker, the launch marker and every label, and not the Today marker', () => {
@@ -99,6 +116,123 @@ function shown(h: IconicTrajectoryHandle, cam: THREE.PerspectiveCamera) {
   h.relayoutLabels(cam, VIEW_H);
   return h.snapshotBoxes(cam, VIEW_W, VIEW_H);
 }
+
+// The overview (every path on, none in focus) is faint lines, each craft's Today dot and name, and
+// no milestone marks; a mission in focus shows its ticks, and the others fade and drop their names.
+// The dot is where the craft is now. A path that runs past today (JUICE's planned arrival) keeps its
+// plan, drawn dashed from the dot on; without `current_date` the craft is at the last waypoint.
+// Without ALL PATHS a path is drawn only while it is hovered or selected; the Today dot stays.
+describe('iconic show all', () => {
+  const lineOf = (h: ReturnType<typeof build>) =>
+    h.group.children.find((o) => o.userData.kind === 'iconic-trajectory')!;
+  it('starts hidden without showAll and shows while highlighted', () => {
+    const h = buildIconicTrajectory({
+      data,
+      auToPx: (au) => au * 10,
+      width: 800,
+      height: 600,
+      showAll: false,
+    });
+    expect(lineOf(h).visible).toBe(false);
+    expect(h.clickTarget.visible).toBe(true);
+    h.setHighlight(true, true, false);
+    expect(lineOf(h).visible).toBe(true);
+    h.setHighlight(false, true, false);
+    expect(lineOf(h).visible).toBe(false);
+    h.setHighlight(false, false, true);
+    expect(lineOf(h).visible).toBe(true);
+    h.dispose();
+  });
+});
+
+describe('iconic today point', () => {
+  it('a path with a plan past today puts the dot at current_position_au and dashes the rest', () => {
+    const h = buildIconicTrajectory({
+      data: { ...data, current_date: '1985-01-01', current_position_au: [12, 0, 0] },
+      auToPx: (au) => au * 10,
+      width: 800,
+      height: 600,
+    });
+    expect(h.clickTarget.position.toArray()).toEqual([120, 0, 0]);
+    expect(h.clickTarget.userData.date).toBe('1985-01-01');
+    const planned = h.group.children.filter((o) => o.userData.kind === 'iconic-trajectory-planned');
+    expect(planned).toHaveLength(1);
+    h.dispose();
+  });
+
+  it('a path that ends today has no dashed leg and the dot on its last waypoint', () => {
+    const h = build();
+    expect(h.clickTarget.position.toArray()).toEqual([1000, 300, 200]);
+    expect(h.group.children.some((o) => o.userData.kind === 'iconic-trajectory-planned')).toBe(
+      false,
+    );
+    h.dispose();
+  });
+});
+
+describe('iconic overview and focus', () => {
+  const ticks = (h: IconicTrajectoryHandle) =>
+    h.pickTargets.filter(
+      (o) => o.userData.kind === PICK_KINDS.marker || o.userData.kind === PICK_KINDS.launch,
+    ) as THREE.Sprite[];
+
+  it('the ticks are hidden in the overview and drawn when the mission is in focus', () => {
+    const h = build();
+    for (const t of ticks(h)) expect(t.material.opacity).toBe(0);
+    h.setHighlight(true);
+    for (const t of ticks(h)) expect(t.material.opacity).toBe(1);
+    h.setHighlight(false, true);
+    for (const t of ticks(h)) expect(t.material.opacity).toBe(0);
+    h.dispose();
+  });
+
+  it('a tick is the same size on screen near and far (CSS px, not scene units)', () => {
+    const h = build();
+    h.setHighlight(true);
+    const px = (dist: number) => {
+      const cam = cameraAt(dist);
+      h.setVisible(true);
+      h.relayoutLabels(cam, VIEW_H);
+      const t = ticks(h)[1]!;
+      return projectedPx(cam, t.position, t.scale.y, 1, VIEW_H);
+    };
+    const near = px(400);
+    const far = px(4000);
+    expect(near).toBeGreaterThan(6);
+    expect(near).toBeLessThan(16);
+    expect(far).toBeCloseTo(near, 0);
+    h.dispose();
+  });
+
+  it('a hidden tick keeps its pick size, so hover and the click still find it', () => {
+    const h = build();
+    const cam = cameraAt(4000);
+    h.setVisible(true);
+    h.relayoutLabels(cam, VIEW_H);
+    const t = ticks(h)[1]!;
+    expect(t.material.opacity).toBe(0);
+    expect(projectedPx(cam, t.position, t.scale.y, 1, VIEW_H)).toBeGreaterThan(6);
+    h.dispose();
+  });
+
+  it('the name shows over Today in the overview and hides while another mission is in focus', () => {
+    const h = build();
+    const cam = cameraAt(4000);
+    h.setVisible(true);
+    h.relayoutLabels(cam, VIEW_H);
+    expect(h.nameSlot.visible).toBe(true);
+    h.setHighlight(false, true);
+    h.relayoutLabels(cam, VIEW_H);
+    expect(h.nameSlot.visible).toBe(false);
+    h.setHighlight(false, false);
+    h.relayoutLabels(cam, VIEW_H);
+    expect(h.nameSlot.visible).toBe(true);
+    h.setVisible(false);
+    h.relayoutLabels(cam, VIEW_H);
+    expect(h.nameSlot.visible).toBe(false);
+    h.dispose();
+  });
+});
 
 describe('iconic milestone boxes', () => {
   it('draw nothing until the mission is highlighted', () => {

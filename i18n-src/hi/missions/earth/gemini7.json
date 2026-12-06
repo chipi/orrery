@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "फ्रैंक बोरमैन", "surname": "बोरमैन" },
+    { "name": "जिम लवेल", "surname": "लवेल" }
+  ],
   "name": "Gemini 7 / GT-7",
   "vehicle": "Titan II GLV (GT-7)",
-  "payload": "Gemini 7; फ्रैंक बोरमैन और जिम लवेल",
+  "payload": "Gemini 7",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "मानवयुक्त पृथ्वी-कक्षा · उड़ान पूर्ण",
   "first": "14-दिवसीय सहनशक्ति उड़ान; Gemini 6A के लिए मिलन लक्ष्य",

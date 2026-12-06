@@ -45,7 +45,7 @@ beforeAll(async () => {
   await new Promise<void>((resolve) => httpServer.on('listening', resolve));
   const { port } = httpServer.address() as AddressInfo;
   baseUrl = `http://127.0.0.1:${port}`;
-});
+}, 30_000); // a cold import of the whole MCP server: see guards.test.ts COLD_SERVER_IMPORT_MS
 
 afterAll(async () => {
   jwksStub?.close();

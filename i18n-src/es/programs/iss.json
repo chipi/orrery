@@ -91,6 +91,7 @@
     }
   ],
   "link_labels": {
+    "/iss": "EEI: la estación en 3D",
     "/earth": "Tierra: órbitas, encuentros y bases de lanzamiento",
     "/fleet?id=iss": "Flota — la Estación Espacial Internacional",
     "/programs/mir": "Mir: la estación de la que heredó la EEI",

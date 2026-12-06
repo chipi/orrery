@@ -1,0 +1,101 @@
+[
+  {
+    "id": "soyuz-tm",
+    "builder": "NPO Energia",
+    "builder_country": "USSR / Russia",
+    "agency": "Roscosmos",
+    "launch_vehicle": "Soyuz-U2",
+    "launch_date": "1986-05-21",
+    "flight_designation": "Soyuz TM-1 (first Soyuz TM, uncrewed, docked 23 May 1986)",
+    "mass_kg": 7070,
+    "length_m": 6.98,
+    "year_first_of": "First Soyuz with the Kurs automatic rendezvous system",
+    "status": "RETIRED",
+    "credit": "NASA — Mir Hardware Heritage (RP-1357) references",
+    "links": [
+      {
+        "l": "Wikipedia · Soyuz-TM",
+        "u": "https://en.wikipedia.org/wiki/Soyuz-TM",
+        "t": "intro"
+      },
+      {
+        "l": "Wikipedia · Soyuz TM-1",
+        "u": "https://en.wikipedia.org/wiki/Soyuz_TM-1",
+        "t": "core"
+      },
+      {
+        "l": "NASA RP-1357 · Mir Hardware Heritage",
+        "u": "https://ntrs.nasa.gov/citations/19950016829",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "soyuz-u",
+    "fleet_id": "soyuz-tm"
+  },
+  {
+    "id": "progress-m",
+    "builder": "NPO Energia",
+    "builder_country": "USSR / Russia",
+    "agency": "Roscosmos",
+    "launch_vehicle": "Soyuz-U2",
+    "launch_date": "1989-08-23",
+    "flight_designation": "Progress M-1 (first Progress-M, docked 25 August 1989)",
+    "mass_kg": 7130,
+    "length_m": 7.23,
+    "year_first_of": "First Progress built with Soyuz-TM technology",
+    "status": "RETIRED",
+    "credit": "NASA — Mir Hardware Heritage (RP-1357) references",
+    "links": [
+      {
+        "l": "Wikipedia · Progress-M",
+        "u": "https://en.wikipedia.org/wiki/Progress-M",
+        "t": "intro"
+      },
+      {
+        "l": "Wikipedia · Progress M-1",
+        "u": "https://en.wikipedia.org/wiki/Progress_M-1",
+        "t": "core"
+      },
+      {
+        "l": "NASA RP-1357 · Mir Hardware Heritage",
+        "u": "https://ntrs.nasa.gov/citations/19950016829",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "soyuz-u",
+    "fleet_id": "progress-m"
+  },
+  {
+    "id": "space-shuttle",
+    "builder": "Rockwell International",
+    "builder_country": "USA",
+    "agency": "NASA",
+    "launch_vehicle": "Space Shuttle stack",
+    "launch_date": "1995-06-27",
+    "flight_designation": "STS-71 Atlantis (first Shuttle-Mir docking, 29 June 1995)",
+    "mass_kg": 68635,
+    "length_m": 37.2,
+    "year_first_of": "First Space Shuttle to dock with Mir",
+    "status": "RETIRED",
+    "credit": "NASA — Mir Mission Chronicle and STS-71 references; the mass is Atlantis empty at its 1985 rollout, 151,314 lb (Wikipedia, Space Shuttle Atlantis)",
+    "links": [
+      {
+        "l": "Wikipedia · STS-71",
+        "u": "https://en.wikipedia.org/wiki/STS-71",
+        "t": "intro"
+      },
+      {
+        "l": "NASA · STS-71, the first Shuttle-Mir docking",
+        "u": "https://www.nasa.gov/history/SP-4225/sts71/sts-71.htm",
+        "t": "core"
+      },
+      {
+        "l": "NASA · Mir Mission Chronicle, Mir 18",
+        "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir18.pdf",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "space-shuttle-stack",
+    "fleet_id": "space-shuttle-orbiter"
+  }
+]

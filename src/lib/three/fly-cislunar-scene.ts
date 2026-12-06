@@ -1,5 +1,7 @@
 import * as THREE from 'three';
+import { buildAtmosphereGlow } from '$lib/three/atmosphere-glow';
 import { BoldArrow } from './bold-arrow';
+import { portraitFov } from './phone-framing';
 import { R_EARTH_KM, R_MOON_KM } from '$lib/orbital/cislunar/cislunar-geometry';
 
 /**
@@ -47,9 +49,8 @@ export interface CislunarSceneHandles {
    *  builders for trajectory lines / spacecraft sprites) can scale
    *  ECI-km positions into the same scene without re-deriving it. */
   scaleCislunar: number;
-  /** Directional light proxying the Sun for shading. Component does
-   *  NOT need to repoint it; included so a future addition (sun-tracking
-   *  per simDay) can. */
+  /** Directional light proxying the Sun for shading; the frame loop sets it to the flight's
+   *  date (cislunar-sun.ts). */
   sun: THREE.DirectionalLight;
   /** Earth mesh at origin. Component uses for raycasting / hover. */
   earth: THREE.Mesh;
@@ -100,19 +101,37 @@ export interface CislunarOverlays {
 
 const SCALE_CISLUNAR = 1 / 10000;
 
+/** The diagram's fill light. The crew's own views (Earthrise, the Blue Marble) drop it to
+ *  `CISLUNAR_AMBIENT_CREW`: no fill in space, so Earth's night side is night, as on the film. */
+export const CISLUNAR_AMBIENT = 0.22 * Math.PI;
+export const CISLUNAR_AMBIENT_CREW = 0.02 * Math.PI;
+
 /** Earth SoI radius (km). Pulled out so callers / tests can refer to
  *  the same value if they need to compute related geometry. */
 export const EARTH_SOI_KM = 924_000;
 /** Moon SoI radius (km). */
 export const MOON_SOI_KM = 66_100;
 
+/** The cislunar camera's landscape field of view (deg); a phone widens it (phone-framing.ts). */
+export const CISLUNAR_FOV = 55;
+
 export function buildCislunarScene(opts: CislunarSceneOptions): CislunarSceneHandles {
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(55, opts.aspect, 0.01, 4000);
+  const camera = new THREE.PerspectiveCamera(
+    portraitFov(CISLUNAR_FOV, opts.aspect),
+    opts.aspect,
+    0.01,
+    4000,
+  );
 
   // × Math.PI restores the r128 look under three r155+ physical lights (#203).
-  scene.add(new THREE.AmbientLight(0xeeeeff, 0.7 * Math.PI));
-  const sun = new THREE.DirectionalLight(0xfff4d0, 1.6 * Math.PI);
+  // The ambient fill is low enough that night sides read as night (Earth's crescent from the
+  // Moon, the Moon's dark limb); the frame loop sets the Sun to the flight's date (cislunar-sun.ts).
+  const ambient = new THREE.AmbientLight(0xeeeeff, CISLUNAR_AMBIENT);
+  ambient.name = 'cislunar-ambient';
+  scene.add(ambient);
+  const sun = new THREE.DirectionalLight(0xfff4d0, 1.8 * Math.PI);
+  sun.name = 'cislunar-sun';
   sun.position.set(1000, 200, 1000);
   scene.add(sun);
 
@@ -140,10 +159,18 @@ export function buildCislunarScene(opts: CislunarSceneOptions): CislunarSceneHan
     roughness: 0.6,
   });
   const earth = new THREE.Mesh(
-    new THREE.SphereGeometry(R_EARTH_KM * SCALE_CISLUNAR, 32, 32),
+    new THREE.SphereGeometry(R_EARTH_KM * SCALE_CISLUNAR, 96, 64),
     earthMaterial,
   );
+  earth.name = 'cislunar-earth';
   scene.add(earth);
+  scene.add(
+    buildAtmosphereGlow({
+      radius: R_EARTH_KM * SCALE_CISLUNAR,
+      thickness: 150 * SCALE_CISLUNAR,
+      sunDir: sun.position,
+    }),
+  );
 
   // Moon — position updated each frame from moonEciPos(simDay).
   const moonTex2k = texLoader.load(opts.moonTextureUrl);
@@ -157,7 +184,8 @@ export function buildCislunarScene(opts: CislunarSceneOptions): CislunarSceneHan
     roughness: 0.95,
   });
   const moon = new THREE.Mesh(
-    new THREE.SphereGeometry(R_MOON_KM * SCALE_CISLUNAR, 24, 24),
+    // Fine enough for a limb seen from a low lunar orbit through a long lens (Earthrise).
+    new THREE.SphereGeometry(R_MOON_KM * SCALE_CISLUNAR, 192, 128),
     moonMaterial,
   );
   scene.add(moon);

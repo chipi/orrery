@@ -4,8 +4,8 @@ import { waitForHydration } from './_helpers/hydration';
 /**
  * UXD-021, slice C3 (HUD fixes). One scale-bar rule: a bar of constant pixel width (120 px, 64 px
  * under 600 px wide) with the value beside it following the zoom, on Explore and on both Worlds
- * views; the strip box does not resize. The scale picker's ladder opens leftward at the right
- * edge and stays in the viewport, and the row clears a docked side panel. Reset is always in its
+ * views; the strip box does not resize. The scale picker's ladder stays in the viewport, and the
+ * row clears a docked side panel (top-left at every scale since F1, 2026-11-25). Reset is always in its
  * slot at all eight scales. The direction pills show only for their owner. The REFERENCES overlay
  * lists the eight planets in an aligned grid in the reader's language.
  *
@@ -58,9 +58,16 @@ async function openExplore(page: Page, query = '', path = '/explore') {
 
 const panels = (page: Page) => page.locator('aside.panel');
 
-/** A point a click can use: on the 3D canvas itself, not under the HUD, a panel or the edge. */
-async function clickablePoint(page: Page, key: string): Promise<{ x: number; y: number }> {
+/** A point a click can use: on the 3D canvas itself, not under the HUD, a panel or the edge.
+ *  `zoomOut`: each miss zooms out one step over the canvas centre (a phone's narrow view can
+ *  leave the body beyond the edge). */
+async function clickablePoint(
+  page: Page,
+  key: string,
+  { zoomOut = false } = {},
+): Promise<{ x: number; y: number }> {
   let found: { x: number; y: number } | null = null;
+  const vp = page.viewportSize()!;
   await expect
     .poll(
       async () => {
@@ -71,6 +78,11 @@ async function clickablePoint(page: Page, key: string): Promise<{ x: number; y: 
           p,
         );
         if (onCanvas) found = p;
+        else if (zoomOut) {
+          await page.mouse.move(vp.width / 2, vp.height / 2);
+          await page.mouse.wheel(0, 480);
+          await page.waitForTimeout(400);
+        }
         return onCanvas;
       },
       { timeout: 30_000, message: `${key} has a point on the canvas to click` },
@@ -381,7 +393,9 @@ test.describe('/explore scale picker: the ladder stays on screen', () => {
     );
   });
 
-  test('opening a panel moves the row only for a docked drawer, never for a bottom sheet', async ({
+  // Since F1 (2026-11-25) the navigator row is top-left at every scale: a drawer docks on the
+  // right, so opening a panel never moves the row, and a docked drawer stops short of it.
+  test('opening a panel never moves the row, and a docked drawer stays clear of it', async ({
     page,
   }) => {
     test.slow();
@@ -397,11 +411,11 @@ test.describe('/explore scale picker: the ladder stays on screen', () => {
     await page.waitForTimeout(600);
     const after = (await row.boundingBox())!;
     const cover = await dockedCover(page);
-    if (cover === 0) {
-      expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(1);
-    } else {
-      expect(after.x, 'beside a docked drawer the row moves left, by its width').toBeLessThan(
-        before.x - cover + 20,
+    expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(1);
+    if (cover > 0) {
+      const vw = page.viewportSize()!.width;
+      expect(after.x + after.width, 'the docked drawer stops short of the row').toBeLessThanOrEqual(
+        vw - cover,
       );
     }
     expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(1);
@@ -439,8 +453,34 @@ for (const locale of ['ru', 'fr', 'ar']) {
   });
 }
 
+// docker-e2e (0.9.12, ar Milky Way at 393 px): the ladder's right edge at 412. It was clamped once,
+// on open; the row then reflowed as the scene finished loading and carried the navigator, and the
+// open ladder with it, past the edge. A navigator that moves after the ladder opens must re-clamp it.
+test('the open ladder stays inside [8, viewport - 8] when the navigator moves after it opened', async ({
+  page,
+}) => {
+  test.slow();
+  await page.setViewportSize({ width: 393, height: 780 });
+  await openExplore(page, '?context=milky-way', '/ar/explore');
+  const toggle = page.getByTestId('explore-scale-toggle');
+  await expect(toggle).toBeVisible({ timeout: 45_000 });
+  await toggle.click();
+  const rail = page.locator('[data-testid="explore-scale-picker"] .rail');
+  await expect(rail).toBeVisible();
+  await page.addStyleTag({
+    content: '[data-testid="explore-scale-picker"] { position: relative; left: 120px; }',
+  });
+  await expect
+    .poll(async () => {
+      const b = (await rail.boundingBox())!;
+      return Math.round(b.x + b.width);
+    })
+    .toBeLessThanOrEqual(393 - 8 + 1);
+  expect((await rail.boundingBox())!.x).toBeGreaterThanOrEqual(8 - 1);
+});
+
 for (const locale of ['fr', 'de', 'ru']) {
-  test(`at 360 px (${locale}) the top-left chips stop before the navigator (a long Reset wraps)`, async ({
+  test(`at 360 px (${locale}) the top-left chips never meet the navigator (a long Reset wraps)`, async ({
     page,
   }) => {
     test.slow();
@@ -615,7 +655,18 @@ test.describe('/explore direction pills: only for their owner', () => {
       .toBe(true);
     expect((await labels(page)).oumuamua.drawn, 'hidden at load').toBe(false);
 
-    const at = await clickablePoint(page, 'small:oumuamua');
+    // Turn the view first. The scene runs at today's date, and from the default camera
+    // ʻOumuamua can sit straight behind the Sun (it did from 2026-11-29 on), so the click selects
+    // the Sun, rightly. Orbiting the camera takes that coincidence out of the test.
+    const canvas = (await page.locator('canvas').first().boundingBox())!;
+    const cx = canvas.x + canvas.width * 0.3;
+    const cy = canvas.y + canvas.height * 0.8;
+    await page.mouse.move(cx, cy);
+    await page.mouse.down();
+    await page.mouse.move(cx + 160, cy, { steps: 8 });
+    await page.mouse.up();
+
+    const at = await clickablePoint(page, 'small:oumuamua', { zoomOut: true });
     await page.mouse.move(at.x, at.y);
     await expect
       .poll(async () => (await labels(page)).oumuamua.drawn, { timeout: 10_000 })
@@ -665,13 +716,19 @@ test.describe('/explore direction pills: only for their owner', () => {
     }
     // Whichever craft's marker lies on open canvas. A phone's default zoom (about 70 AU across)
     // leaves all four beyond the edge, so each miss zooms out one step over the Sun.
+    // The last milestone, far out: the first is a Jupiter or Saturn flyby, and at that zoom on a
+    // landscape phone it lies within a few px of Juno's today marker, which wins the click by
+    // design (0.9.12, the JPL Horizons positions).
     const found: Array<{ id: string; x: number; y: number }> = [];
     const vp = page.viewportSize()!;
     await expect
       .poll(
         async () => {
           for (const id of craft) {
-            const p = await page.evaluate((k) => window.__exploreBodyScreen!(k), `marker:${id}`);
+            const p = await page.evaluate(
+              (k) => window.__exploreBodyScreen!(k),
+              `marker:${id}:last`,
+            );
             if (!p) continue;
             const onCanvas = await page.evaluate(
               ({ x, y }) => document.elementFromPoint(x, y)?.tagName === 'CANVAS',

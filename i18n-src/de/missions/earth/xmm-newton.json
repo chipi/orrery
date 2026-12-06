@@ -1,0 +1,42 @@
+{
+  "name": "XMM-Newton",
+  "vehicle": "Ariane 5G (V504)",
+  "payload": "XMM-Newton, 3,8 t: drei Röntgenteleskope mit je 58 ineinandergeschachtelten Spiegelschalen, daneben ein optischer Monitor",
+  "delta_v": "~12 km/s (bis zu seiner hohen Ellipse; Schätzung)",
+  "type": "RÖNTGENOBSERVATORIUM",
+  "first": "In den Worten der ESA der größte je in Europa gebaute wissenschaftliche Satellit",
+  "description": "XMM, das Röntgenobservatorium der ESA, verließ Kourou am 10. Dezember 1999 um 14:32 UTC auf Flug 504 der Ariane 5. 29 Minuten später setzte die Rakete es in 826 km Höhe auf einer Ellipse aus, die fast 114.000 km weit reichte. Seine eigenen Triebwerke hoben dann den tiefsten Punkt der Umlaufbahn an, und bis zum 16. Dezember befand es sich auf seiner Arbeitsbahn: 7.000 mal 114.000 km, um 40 Grad geneigt, ein Umlauf alle 48 Stunden. Seine Instrumente wurden ab dem 4. Januar 2000 nacheinander eingeschaltet, und vom 19. bis 24. Januar machten seine drei EPIC-Kameras ihre ersten Aufnahmen des Himmels. Im Februar zeigte die ESA die ersten Bilder und benannte es in XMM-Newton um, nach Isaac Newton, der laut ESA die Spektroskopie erfunden hat. Sein Betrieb ist bis Ende 2026 genehmigt, mit einer vorläufigen Verlängerung bis 2029.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Flug 504 der Ariane 5 von Kourou, 10. Dezember 1999, 14:32 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0201,
+      "label": "XMM TRENNT SICH",
+      "note": "29 Minuten nach dem Start, in 826 km Höhe.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.9,
+      "label": "ANHEBUNG DES PERIGÄUMS",
+      "note": "Zündungen auf dem ersten Umlauf von 53 und 98 min heben das Perigäum auf 4.900 km an.",
+      "type": "nominal"
+    },
+    {
+      "met": 6,
+      "label": "ARBEITSBAHN",
+      "note": "16. Dezember: 7.000 mal 114.000 km, 48 h.",
+      "type": "nominal"
+    },
+    {
+      "met": 40,
+      "label": "ERSTE EPIC-BLICKE",
+      "note": "19. Januar 2000: Die EPIC-Kameras beginnen ihre ersten Beobachtungen.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Oberstufe der Ariane 5 (EPS)"
+}

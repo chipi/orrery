@@ -37,6 +37,16 @@ const MANIFEST = join(OUT, '.vite/manifest.json');
 const BUDGETS = JSON.parse(readFileSync('scripts/route-budget.json', 'utf8'));
 const report = process.argv.includes('--report');
 
+// The budgets are what a browser downloads per route. The app build ships its JS on the device,
+// with every locale's UI messages inline (ADR-098 is off under MOBILE); check-mobile-size-budget
+// gates it.
+if (process.env.MOBILE === '1' && !report) {
+  console.log(
+    'check-route-budget: skipped for MOBILE=1 (on-device JS; see check-mobile-size-budget)',
+  );
+  process.exit(0);
+}
+
 if (!existsSync(MANIFEST)) {
   console.error(`check-route-budget: ${MANIFEST} not found — run after \`vite build\`.`);
   process.exit(2);
@@ -70,8 +80,12 @@ const cssKb = (files) => [...files].reduce((s, f) => s + brBytes(f), 0) / 1024;
 // A dynamic import of `<dir>/<locale>.ts` (e.g. the Lab's per-locale message tables) is one
 // of a set of alternatives: a visit loads the reader's locale only. Such a set counts once,
 // at its largest member, instead of the sum of all 14.
+// So is a showcase model family (src/lib/three/showcase/<family>.ts): a scene loads the
+// families of the craft it shows, not all twenty (operator, 2026-11-27: "count them once").
 const LOCALES = JSON.parse(readFileSync('project.inlang/settings.json', 'utf8')).locales;
 const LOCALE_MODULE = new RegExp(`^(.*/)(${LOCALES.join('|')})\\.[jt]s$`);
+const SHOWCASE_FAMILY = /^(src\/lib\/three\/showcase\/)[\w-]+\.ts$/;
+const alternativeSet = (src) => LOCALE_MODULE.exec(src)?.[1] ?? SHOWCASE_FAMILY.exec(src)?.[1];
 
 /** Everything the closure's dynamic imports load that `have` doesn't: JS + its CSS. */
 function lazyKb(keys, have, haveCss) {
@@ -84,7 +98,7 @@ function lazyKb(keys, have, haveCss) {
   const localeSets = new Map();
   for (const k of keys)
     for (const d of manifest[k].dynamicImports ?? []) {
-      const dir = LOCALE_MODULE.exec(manifest[d]?.src ?? d)?.[1];
+      const dir = alternativeSet(manifest[d]?.src ?? d);
       if (dir) localeSets.set(dir, [...(localeSets.get(dir) ?? []), d]);
       else closure(d, lazy);
     }
@@ -110,8 +124,27 @@ function nodeLabel(n) {
   return `${kind === 'layout' ? 'layout ' : ''}${dir || '/'}`;
 }
 
+// The UI messages (ADR-098): per locale, one module every page loads and one per route, listed in
+// _app/immutable/i18n/<locale>/routes.<version>.json. They load before the page renders, so they
+// count as JS: the shared one in the shell, a route's own in the route, at the largest locale.
+const I18N = join(OUT, '_app/immutable/i18n');
+const i18nMaps = existsSync(I18N)
+  ? LOCALES.map((l) => {
+      const f = readdirSync(join(I18N, l)).find((x) => /^routes\.[^.]+\.json$/.test(x));
+      return f ? { l, map: JSON.parse(readFileSync(join(I18N, l, f), 'utf8')) } : null;
+    }).filter(Boolean)
+  : [];
+const i18nKb = (pick) =>
+  Math.max(
+    0,
+    ...i18nMaps.map(({ l, map }) => {
+      const id = pick(map);
+      return id ? brBytes(`_app/immutable/i18n/${l}/${id}.js`) / 1024 : 0;
+    }),
+  );
+
 const rows = [];
-const shellKb = kb(shell);
+const shellKb = kb(shell) + i18nKb((map) => map.root);
 const shellCss = cssFiles(shell);
 rows.push({
   route: 'shell',
@@ -131,7 +164,7 @@ for (const n of readdirSync(NODES).filter((f) => f.endsWith('.js') && f !== '0.j
   const have = new Set([...shell, ...all]);
   rows.push({
     route,
-    kb: kb(own),
+    kb: kb(own) + i18nKb((map) => map.routes[route]),
     budget: BUDGETS.routes[route] ?? BUDGETS.defaultRoute,
     css: cssKb(ownCss),
     cssBudget: budgetOf(BUDGETS.css, route),

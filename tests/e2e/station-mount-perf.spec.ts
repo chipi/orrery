@@ -21,6 +21,7 @@ import { test, expect } from '@playwright/test';
 const SCENES = [
   { route: '/iss', hook: '__issPickAt' },
   { route: '/tiangong', hook: '__tiangongPickAt' },
+  { route: '/mir', hook: '__mirPickAt' },
 ] as const;
 
 for (const { route, hook } of SCENES) {

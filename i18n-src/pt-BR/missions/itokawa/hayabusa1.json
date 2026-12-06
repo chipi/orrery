@@ -39,6 +39,12 @@
       "type": "warning"
     },
     {
+      "met": 1447,
+      "label": "COMEÇA O CRUZEIRO DE VOLTA",
+      "note": "2007-04-25. A Hayabusa inicia o cruzeiro de volta pleno com motores iônicos, orientada pela última roda de reação, jatos de gás frio de xenônio e a pressão da luz solar; a chegada à Terra passa de 2007 para 2010.",
+      "type": "nominal"
+    },
+    {
       "met": 1900,
       "label": "MOTOR IÔNICO FRANKENSTEIN",
       "note": "Um motor funcionando montado a partir das metades sobreviventes de dois motores danificados.",

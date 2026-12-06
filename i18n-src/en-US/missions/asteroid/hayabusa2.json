@@ -26,6 +26,12 @@
       "type": "nominal"
     },
     {
+      "met": 1806,
+      "label": "RYUGU DEPARTURE",
+      "note": "2019-11-13. Chemical thrusters move Hayabusa2 away after 504 days at Ryugu; the ion-engine cruise home begins in December.",
+      "type": "nominal"
+    },
+    {
       "met": 2194,
       "label": "EARTH RETURN",
       "note": "Sample capsule lands in Woomera, Australia with 5.4 g of Ryugu material.",

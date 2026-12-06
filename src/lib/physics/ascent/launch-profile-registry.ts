@@ -104,6 +104,9 @@ export const FLAGSHIP_IDS = new Set<string>([
   'h3',
   'm-v',
   'ariane-1',
+  // Vega and Vega C from their launch kits and the Vega C user's manual (2026-12-03).
+  'vega',
+  'vega-c',
   'delta-ii',
   'atlas-centaur',
   'atlas-agena',
@@ -119,6 +122,12 @@ export const FLAGSHIP_IDS = new Set<string>([
   'soyuz-fg-fregat',
   'proton-m-briz-m',
   'ariane-5g',
+  // Buran 1K1 (W12, 2026-11-29).
+  'energia',
+  // Skylab 1's two-stage Saturn V (operator 2026-12-01).
+  'saturn-v-skylab',
+  // Spectrum: published thrust and flight 2's event times, estimated masses (operator 2026-12-03).
+  'spectrum',
 ]);
 
 interface FleetRef {
@@ -178,6 +187,7 @@ const FLAGSHIP_ALIASES: [needles: string[], id: string][] = [
   [['m-v', 'mu-5', 'mu-v'], 'm-v'],
   [['h3-', 'h-3', 'h3 '], 'h3'],
   [['ariane 1', 'ariane-1'], 'ariane-1'],
+  [['energia', 'energiya'], 'energia'],
 ];
 
 /**
@@ -190,6 +200,8 @@ const VEHICLE_VARIANTS: [needles: string[], id: string][] = [
   [['8k71ps'], 'sputnik-8k71ps'],
   [['briz-m', 'briz m'], 'proton-m-briz-m'],
   [['ariane 5g', 'ariane-5g'], 'ariane-5g'],
+  // Skylab 1 flew the Saturn V without its third stage: the fleet ref stays saturn-v
+  [['sa-513'], 'saturn-v-skylab'],
 ];
 
 /** Match a free-text vehicle string ("Atlas V 411") to a flagship id, if any. */
@@ -230,6 +242,9 @@ function slug(s: string): string {
 export const LAUNCHER_ID_CANON: Record<string, string> = {
   'pslv-xl': 'pslv',
   'soyuz-fg': 'soyuz',
+  // The Soyuz-U (11A511U) is the same R-7 four-strap-on stack: Soyuz 19 and Soyuz T-15 flew the
+  // generic stand-in without it.
+  'soyuz-u': 'soyuz',
   'r-7-vostok': 'vostok-k',
   'proton-m': 'proton-k',
   'atlas-slv-3d': 'atlas-centaur',

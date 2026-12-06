@@ -1,7 +1,7 @@
 {
   "name": "Gemini 12 / GT-12",
   "vehicle": "Titan II GLV (GT-12)",
-  "payload": "Gemini 12; Jim Lovell & Buzz Aldrin",
+  "payload": "Gemini 12",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "Solved EVA — Aldrin's spacewalks; final Gemini",

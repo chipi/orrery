@@ -45,6 +45,9 @@ describe('pad family per launch-site fleet record (G4)', () => {
     for (const s of ['baikonur-1-5', 'baikonur-31-6', 'plesetsk-43', 'vostochny-1s', 'kourou-els'])
       expect(resolvePadSpec(s, 2000)?.family).toBe('soviet');
     expect(resolvePadSpec('baikonur-81', 2000)?.variant).toBe('proton');
+    expect(resolvePadSpec('kourou-els', 2019)?.variant).toBe('soyuz-els');
+    expect(resolvePadSpec('baikonur-110', 1988)?.variant).toBe('energia');
+    expect(resolvePadSpec('baikonur-110', 1969)).toBeNull();
   });
 
   it('keeps the generic tower for a generic site, an unknown id and no id', () => {

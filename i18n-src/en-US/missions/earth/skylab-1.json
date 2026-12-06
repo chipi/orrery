@@ -1,0 +1,48 @@
+{
+  "name": "Skylab 1",
+  "vehicle": "Saturn V (SA-513, two stages)",
+  "payload": "Skylab Orbital Workshop with airlock, docking adapter and Apollo Telescope Mount (NSSDCA: 90,607 kg)",
+  "delta_v": "~9.4 km/s (LEO)",
+  "type": "SPACE STATION LAUNCH · FLOWN",
+  "first": "America's first space station, carried up by the last Saturn V to fly",
+  "dispatch": "Skylab 1 is how America's first space station came to be, and how it nearly died on the way. The last Saturn V to fly lifted it from Pad 39A without a third stage or a crew: the workshop itself, built from an S-IVB, rode where the third stage would have been. About a minute into the climb the shield that was to guard it from meteoroids and the Sun tore away, taking one solar wing with it and jamming the other. The station reached orbit hot and short of power, and the first crew's flight was held back ten days while NASA worked out how to save it. Skylab 2's crew then flew up to repair the station they had been meant simply to live in.",
+  "description": "Launched 1973-05-14 at 17:30 GMT from LC-39A on Saturn V SA-513: the S-IC and S-II stages only, with the Orbital Workshop (a converted S-IVB stage), its instrument unit, and, under a 6.6 m payload shroud, the airlock, the multiple docking adapter and the Apollo Telescope Mount. At about 63 seconds the meteoroid shield around the workshop broke up under aerodynamic loads it had not been designed for (NASA Investigation Board); its loss tore away one of the workshop's two solar wings and left the other jammed barely open. The S-II separated at 591 s and the station reached its 435 km orbit at 599 s; the payload shroud was jettisoned at 920 s and the telescope mount swung out. Without the shield the workshop overheated, and with one wing gone and the other jammed it was short of power: the launch of the first crew, Skylab 2, was delayed ten days while a sunshade was built and the station was turned to keep it cooler. Three crews lived aboard between May 1973 and February 1974. The station re-entered on 1979-07-11.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Saturn V SA-513, two stages, lifts off from LC-39A 1973-05-14 17:30:00 GMT.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00073,
+      "label": "SHIELD LOST",
+      "note": "At about 63 s the meteoroid shield breaks up and tears away, damaging both solar wings.",
+      "type": "warning"
+    },
+    {
+      "met": 0.00693,
+      "label": "ORBIT INSERT",
+      "note": "S-II separation at 591 s; orbit insertion at 599 s, 435 km, 50° inclination.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.01065,
+      "label": "SHROUD JETTISON",
+      "note": "The payload shroud comes away at 920 s; the telescope mount swings out.",
+      "type": "nominal"
+    },
+    {
+      "met": 11,
+      "label": "FIRST CREW ARRIVES",
+      "note": "Skylab 2, launched ten days late, reaches the damaged station on 25 May 1973.",
+      "type": "nominal"
+    },
+    {
+      "met": 2249,
+      "label": "RE-ENTRY",
+      "note": "Skylab re-enters on 1979-07-11.",
+      "type": "info"
+    }
+  ]
+}

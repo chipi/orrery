@@ -1,0 +1,10 @@
+{
+  "id": "sentinel-1c",
+  "agency": "ESA",
+  "dest": "EARTH",
+  "status": "ACTIVE",
+  "year": 2024,
+  "sector": "gov",
+  "color": "#003247",
+  "crewed": false
+}

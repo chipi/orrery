@@ -1,4 +1,7 @@
 {
+  "crew": [
+    { "name": "Yuri Gagarin", "surname": "Gagarin" }
+  ],
   "name": "Vostok 1",
   "vehicle": "Vostok-K (8K72K)",
   "payload": "4725 kg de masa de lanzamiento; módulo de descenso esférico + módulo de servicio",
@@ -11,7 +14,7 @@
     {
       "met": 0,
       "label": "LANZAMIENTO",
-      "note": "Vostok-K desde Baikonur, sitio 1 (Plataforma Gagarin), 1961-04-12 06:07 UTC.",
+      "note": "Vostok-K desde Baikonur, sitio 1 (Plataforma Gagarin), 1961-04-12 06:07 UTC. Gagarin: «¡Poyejali!» (¡Vamos!)",
       "type": "nominal"
     },
     {

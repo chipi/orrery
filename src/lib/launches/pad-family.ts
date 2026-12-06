@@ -3,7 +3,7 @@
  * family, the launch date picks the era variant (a Saturn V stands at 39A with a Launch
  * Umbilical Tower, a Shuttle with the Fixed and Rotating Service Structures, a Falcon 9 with
  * a transporter-erector). A site with no entry, or a date before the pad existed in a form we
- * model, resolves to null: the scene keeps its generic lattice tower.
+ * model, resolves to null: the scene stands the rocket on {@link genericPadSpec}'s plain pad.
  *
  * Every launch-site fleet record has a row in {@link PAD_SITE_FAMILY} (a test lists the
  * directory), `null` where the pad is deliberately generic.
@@ -16,7 +16,9 @@ export type PadVariant =
   | 'shuttle'
   | 'sls'
   | 'soyuz'
+  | 'soyuz-els'
   | 'proton'
+  | 'energia'
   | 'f9-39a'
   | 'f9-cat'
   | 'f9-te'
@@ -25,9 +27,11 @@ export type PadVariant =
   | 'cape-classic'
   | 'kourou-a5'
   | 'kourou-a6'
+  | 'kourou-vega'
   | 'chinese-fst'
   | 'tanegashima'
-  | 'sriharikota';
+  | 'sriharikota'
+  | 'generic';
 
 export interface PadSpec {
   family: PadFamily;
@@ -40,7 +44,9 @@ export const VARIANT_FAMILY: Record<PadVariant, PadFamily> = {
   shuttle: 'apollo-shuttle',
   sls: 'apollo-shuttle',
   soyuz: 'soviet',
+  'soyuz-els': 'soviet',
   proton: 'soviet',
+  energia: 'soviet',
   'f9-39a': 'spacex',
   'f9-cat': 'spacex',
   'f9-te': 'spacex',
@@ -49,9 +55,11 @@ export const VARIANT_FAMILY: Record<PadVariant, PadFamily> = {
   'cape-classic': 'service-tower',
   'kourou-a5': 'service-tower',
   'kourou-a6': 'service-tower',
+  'kourou-vega': 'service-tower',
   'chinese-fst': 'service-tower',
   tanegashima: 'service-tower',
   sriharikota: 'service-tower',
+  generic: 'service-tower',
 };
 
 type EraRule = (year: number) => PadVariant | null;
@@ -73,7 +81,9 @@ export const PAD_SITE_FAMILY: Record<string, EraRule | null> = {
   'plesetsk-41-1': always('soyuz'),
   'plesetsk-43': always('soyuz'),
   'vostochny-1s': always('soyuz'),
-  'kourou-els': always('soyuz'),
+  'kourou-els': always('soyuz-els'),
+  // Site 110 as rebuilt for Energia-Buran (1987-88); the N1 pads before it are not modelled.
+  'baikonur-110': (y) => (y < 1987 ? null : 'energia'),
   // SpaceX
   'cape-canaveral-slc-40': (y) => (y < 2010 ? 'cape-classic' : y < 2023 ? 'f9-te' : 'f9-cat'),
   'vandenberg-slc-4e': (y) => (y < 2013 ? 'cape-classic' : 'f9-te'),
@@ -90,6 +100,7 @@ export const PAD_SITE_FAMILY: Record<string, EraRule | null> = {
   'kourou-ela-2': always('kourou-a5'),
   'kourou-ela-3': always('kourou-a5'),
   'kourou-ela-4': always('kourou-a6'),
+  'kourou-zlv': always('kourou-vega'),
   // Chinese pads, Tanegashima, Sriharikota
   'jiuquan-slc-43': always('chinese-fst'),
   'xichang-lc-2': always('chinese-fst'),
@@ -101,8 +112,8 @@ export const PAD_SITE_FAMILY: Record<string, EraRule | null> = {
   'sriharikota-slp': always('sriharikota'),
   // Deliberately generic: no pad reference worth a family
   alcantara: null,
+  andoya: null,
   hammaguir: null,
-  'kourou-zlv': null,
   'naro-space-center': null,
   palmachim: null,
   'rocket-lab-lc-1': null,
@@ -114,7 +125,7 @@ export const PAD_SITE_FAMILY: Record<string, EraRule | null> = {
   woomera: null,
 };
 
-/** The pad model of a fleet launch-site record at a launch year (null = keep the generic tower). */
+/** The pad model of a fleet launch-site record at a launch year (null = the generic pad). */
 export function resolvePadSpec(
   siteId: string | null | undefined,
   year: number | null | undefined,
@@ -162,4 +173,11 @@ export function padSiteFromProfileName(name: string | null | undefined): string 
   if (!name) return null;
   for (const [re, id] of PROFILE_SITE_HINTS) if (re.test(name)) return id;
   return null;
+}
+
+/** The pad a launch stands on when its site has no model: a hardstand over a covered trench and
+ *  a plain lattice tower. The ascent scene's own stand-in, a dark puck under a strongback, read
+ *  as a fat black slab at the rocket's base. */
+export function genericPadSpec(siteId: string | null | undefined): PadSpec {
+  return { family: 'service-tower', variant: 'generic', siteId: siteId ?? 'generic' };
 }

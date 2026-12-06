@@ -12,7 +12,10 @@
   "transit_days": 1,
   "round_trip": true,
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "4731 kg launch mass; single cosmonaut",
+  "crew": [
+    { "name": "Gherman Titov", "surname": "Titov", "role": "pilot" }
+  ],
+  "payload": "4731 kg launch mass",
   "delta_v": "~9.4 km/s (LEO)",
   "data_quality": "good",
   "credit": "© Roscosmos mission report. Public domain / archive.",

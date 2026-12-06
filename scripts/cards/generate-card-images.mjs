@@ -38,7 +38,7 @@ const BASE_URL = process.env.BASE_URL ?? `http://127.0.0.1:${PORT}`;
 // JPEGs (74MB of binary churn) per slice. Instead each kind carries an
 // explicit version below — bump it when that kind's resolver or stage
 // logic changes its OUTPUT.
-const SHARED_SOURCES = ['src/lib/cards/CollectibleCard.svelte'];
+const SHARED_SOURCES = ['src/lib/cards/CollectibleCard.svelte', 'src/lib/cards/card-title.ts'];
 
 const KIND_VERSION = {
   // v3/v2: footer slug orrery.day -> www.orrerylearn.com (2026-09-12 —
@@ -180,7 +180,9 @@ async function main() {
     await new Promise((r) => setTimeout(r, 1200));
     browser = await chromium.launch();
     const ctx = await browser.newContext({
-      viewport: { width: 480, height: 720 },
+      // Tall enough for the tallest card (~700 CSS px): a card that overflows the viewport is
+      // scrolled into view for the element screenshot, and the site header then paints over its top.
+      viewport: { width: 480, height: 1100 },
       deviceScaleFactor: 3,
     });
     const pg = await ctx.newPage();
@@ -229,7 +231,7 @@ async function main() {
         const credit = await card
           .$eval('.foot-credit', (el) => el.textContent ?? '')
           .catch(() => '');
-        if (/PHOTO:/.test(credit)) photoCredits += 1;
+        if (/(PHOTO|IMAGE):/.test(credit)) photoCredits += 1;
         manifest.entries[key] = inputHash(t.dataPaths, templateHash(t.kind), t.kind, t.id);
         ok += 1;
         process.stdout.write(`  ${key}`);

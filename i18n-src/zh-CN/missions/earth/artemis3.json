@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "兰迪·布雷斯尼克", "surname": "布雷斯尼克" },
+    { "name": "卢卡·帕尔米塔诺", "surname": "帕尔米塔诺" },
+    { "name": "弗兰克·鲁比奥", "surname": "鲁比奥" },
+    { "name": "安德烈·道格拉斯", "surname": "道格拉斯" }
+  ],
   "name": "Artemis III",
   "vehicle": "SLS Block 1（以无推进功能的间隔段取代上面级）",
-  "payload": "Orion + 4 人乘组；在近地轨道与先导型 Starship 和 Blue Moon 着陆器交会对接",
+  "payload": "Orion；在近地轨道与先导型 Starship 和 Blue Moon 着陆器交会对接",
   "delta_v": "~9.4 km/s（至近地轨道）",
   "type": "载人试飞 · 计划中",
   "first": "商业登月着陆器的首次载人测试——Orion计划在近地轨道与其中一个或两个对接",

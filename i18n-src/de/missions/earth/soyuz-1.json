@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Wladimir Komarow", "surname": "Komarow" }
+  ],
   "name": "Soyuz 1",
   "vehicle": "Soyuz (11A511)",
-  "payload": "Soyuz 7K-OK Nr. 4; Wladimir Komarow",
+  "payload": "Soyuz 7K-OK Nr. 4",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "BEMANNT ERDORBIT · VERLOREN",
   "first": "Erster bemannter Soyuz-Flug — Fallschirmversagen tötete Wladimir Komarow (erster Todesfall während eines Raumflugs)",

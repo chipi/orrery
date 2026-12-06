@@ -1,0 +1,98 @@
+{
+  "missions/spherex/01": {
+    "source": "nasa",
+    "id": "AFRC2025-0036-22",
+    "focal": [0.53, 0.45],
+    "category": "launch",
+    "subject": "Falcon 9 lifting off from Space Launch Complex 4 East at Vandenberg with SPHEREx and the four PUNCH satellites, 11 March 2025 (NASA/Jim Ross).",
+    "alt": {
+      "en-US": "A Falcon 9 rocket rising at night from its pad at Vandenberg, a bright white flame below the slender black-and-white body and the launch tower to its right, low banks of orange-lit exhaust cloud spreading across the ground on both sides against a black sky",
+      "ar": "صاروخ Falcon 9 يرتفع ليلًا من منصة إطلاقه في Vandenberg، ولهب أبيض ساطع تحت جسمه النحيل الأبيض والأسود وبرج الإطلاق إلى يمينه، وكتل منخفضة من سحب العادم المضاءة بلون برتقالي تنتشر على الأرض من الجانبين على خلفية سماء سوداء",
+      "de": "Eine Falcon 9 steigt nachts von ihrer Startrampe in Vandenberg auf, mit einer hellen weißen Flamme unter dem schlanken schwarz-weißen Rumpf und dem Startturm rechts daneben; niedrige, orange beleuchtete Abgaswolken breiten sich zu beiden Seiten über den Boden aus, vor einem schwarzen Himmel",
+      "es": "Un cohete Falcon 9 se eleva de noche desde su plataforma de lanzamiento en Vandenberg, con una llama blanca brillante bajo el esbelto cuerpo en blanco y negro y la torre de lanzamiento a su derecha; bajos bancos de nube de escape iluminados de naranja se extienden por el suelo a ambos lados contra un cielo negro",
+      "fr": "Une fusée Falcon 9 s'élève de nuit depuis son pas de tir à Vandenberg, une flamme blanche éclatante sous son corps svelte noir et blanc et la tour de lancement à sa droite, de bas nuages de gaz d'échappement éclairés d'orange s'étalant sur le sol de part et d'autre, sur un ciel noir",
+      "hi": "रात में Vandenberg के अपने लॉन्च पैड से ऊपर उठता Falcon 9 रॉकेट, पतले काले-सफ़ेद ढाँचे के नीचे तेज़ सफ़ेद लपट और उसके दाईं ओर लॉन्च टावर, काले आसमान के सामने दोनों ओर ज़मीन पर फैले नारंगी रोशनी से दमकते निकास गैस के बादलों की नीची परतें",
+      "it": "Un razzo Falcon 9 si alza di notte dalla sua rampa di lancio a Vandenberg, con una brillante fiamma bianca sotto il corpo slanciato bianco e nero e la torre di lancio alla sua destra; bassi banchi di nubi di scarico illuminate di arancione si allargano al suolo su entrambi i lati contro un cielo nero",
+      "ja": "夜、Vandenbergの発射台から上昇するFalcon 9ロケット。細長い白黒の機体の下に明るい白い炎が見え、右側に発射タワーが立つ。オレンジ色に照らされた排気の雲が低く地面の両側に広がり、背後は黒い空である",
+      "ko": "밤에 Vandenberg의 발사대에서 솟아오르는 Falcon 9 로켓. 날씬한 흑백 동체 아래로 밝은 흰색 불꽃이 보이고 오른쪽에는 발사 타워가 서 있으며, 주황빛으로 물든 낮은 배기 구름이 검은 하늘을 배경으로 양쪽 지면 위에 퍼져 있다",
+      "nl": "Een Falcon 9-raket stijgt 's nachts op van zijn lanceerplatform in Vandenberg, met een felwitte vlam onder het slanke zwart-witte lichaam en de lanceertoren rechts ervan; lage, oranje verlichte uitlaatwolken verspreiden zich aan beide kanten over de grond tegen een zwarte hemel",
+      "pt-BR": "Um foguete Falcon 9 sobe à noite de sua plataforma de lançamento em Vandenberg, com uma chama branca brilhante sob o corpo esguio em preto e branco e a torre de lançamento à sua direita; baixos bancos de nuvem de exaustão iluminados de laranja se espalham pelo chão dos dois lados contra um céu negro",
+      "ru": "Ракета Falcon 9 поднимается ночью со своей стартовой площадки в Vandenberg: яркое белое пламя под стройным чёрно-белым корпусом, справа от него стартовая башня, по обе стороны над землёй стелются низкие подсвеченные оранжевым облака выхлопа на фоне чёрного неба",
+      "sr-Cyrl": "Ракета Falcon 9 се ноћу уздиже са своје лансирне рампе у Vandenberg, са јаким белим пламеном испод витког црно-белог тела и лансирном кулом десно од њега; ниски, наранџасто осветљени облаци издувних гасова шире се по тлу са обе стране на фону црног неба",
+      "zh-CN": "夜晚，一枚Falcon 9火箭从Vandenberg的发射台升空，修长的黑白箭体下方是明亮的白色火焰，右侧是发射塔；橙色灯光映照的低矮尾气云团在地面两侧铺开，背景是漆黑的天空"
+    },
+    "agency": "NASA"
+  },
+  "missions/spherex/02": {
+    "source": "nasa",
+    "id": "AFRC2025-0036-26",
+    "focal": [0.5, 0.5],
+    "category": "launch",
+    "subject": "Long exposure of the Falcon 9 first stage coming back to Landing Zone 4 at Vandenberg after the SPHEREx/PUNCH launch, 11 March 2025 (NASA/Jim Ross).",
+    "alt": {
+      "en-US": "A long-exposure night photograph: a single bright streak of light runs straight down from high in the sky to the ground, crossing moonlit clouds, as the rocket's first stage returns to its landing zone; a few lights of the base glow along the dark horizon",
+      "ar": "صورة ليلية بتعريض طويل: خط ضوئي ساطع واحد يمتد مستقيمًا من أعالي السماء إلى الأرض، عابرًا غيومًا يضيئها القمر، بينما تعود المرحلة الأولى للصاروخ إلى منطقة هبوطها؛ وبضعة أضواء من القاعدة تتوهج على طول الأفق المظلم",
+      "de": "Eine nächtliche Langzeitbelichtung: Eine einzelne helle Lichtspur zieht sich von hoch am Himmel gerade zum Boden hinab und kreuzt mondbeschienene Wolken, während die erste Stufe der Rakete zu ihrer Landezone zurückkehrt; einige Lichter der Basis leuchten am dunklen Horizont",
+      "es": "Una fotografía nocturna de larga exposición: una única estela de luz brillante desciende en línea recta desde lo alto del cielo hasta el suelo, cruzando nubes iluminadas por la luna, mientras la primera etapa del cohete regresa a su zona de aterrizaje; unas pocas luces de la base brillan a lo largo del horizonte oscuro",
+      "fr": "Une photographie nocturne en pose longue : une seule traînée de lumière vive descend tout droit du haut du ciel jusqu'au sol, traversant des nuages éclairés par la lune, tandis que le premier étage de la fusée revient vers sa zone d'atterrissage ; quelques lumières de la base brillent le long de l'horizon sombre",
+      "hi": "लंबे एक्सपोज़र वाली रात की तस्वीर: प्रकाश की एक अकेली चमकीली लकीर आसमान की ऊँचाई से सीधे ज़मीन तक उतरती है और चाँदनी से रोशन बादलों को पार करती है, क्योंकि रॉकेट का पहला चरण अपने लैंडिंग क्षेत्र में लौट रहा है; अँधेरे क्षितिज के साथ बेस की कुछ बत्तियाँ चमक रही हैं",
+      "it": "Una fotografia notturna a lunga esposizione: una singola brillante scia di luce scende dritta dall'alto del cielo fino al suolo, attraversando nuvole illuminate dalla luna, mentre il primo stadio del razzo torna alla sua zona di atterraggio; alcune luci della base brillano lungo l'orizzonte buio",
+      "ja": "長時間露光の夜景写真。ロケットの第1段が着陸ゾーンに戻るにつれ、明るい光の筋が空の高みからまっすぐ地面へ伸び、月明かりに照らされた雲を横切っている。暗い地平線沿いには基地の明かりがいくつか光っている",
+      "ko": "장노출로 찍은 밤 사진. 로켓 1단이 착륙 구역으로 돌아오면서, 밝은 빛줄기 하나가 하늘 높은 곳에서 지면까지 곧게 내려와 달빛에 비친 구름을 가로지른다. 어두운 지평선을 따라 기지의 불빛 몇 개가 빛난다",
+      "nl": "Een nachtfoto met lange sluitertijd: een enkele felle lichtstreep loopt recht naar beneden van hoog in de lucht tot de grond, dwars door door de maan verlichte wolken, terwijl de eerste trap van de raket terugkeert naar zijn landingszone; een paar lichten van de basis gloeien langs de donkere horizon",
+      "pt-BR": "Uma fotografia noturna de longa exposição: um único rastro brilhante de luz desce em linha reta do alto do céu até o chão, cruzando nuvens iluminadas pela lua, enquanto o primeiro estágio do foguete retorna à sua zona de pouso; algumas luzes da base brilham ao longo do horizonte escuro",
+      "ru": "Ночной снимок с длинной выдержкой: одна яркая полоса света идёт прямо вниз с высоты неба к земле, пересекая освещённые луной облака, — первая ступень ракеты возвращается на посадочную площадку; вдоль тёмного горизонта светятся несколько огней базы",
+      "sr-Cyrl": "Ноћна фотографија са дугом експозицијом: једна светла пруга светлости спушта се право са високог неба до тла, пресецајући облаке осветљене месечином, док се први степен ракете враћа на своју зону слетања; неколико светала базе сија дуж тамног хоризонта",
+      "zh-CN": "一张夜间长曝光照片：一道明亮的光迹从高空笔直落向地面，穿过被月光照亮的云层，那是火箭第一级正返回着陆区；几点基地的灯光在昏暗的地平线上闪烁"
+    },
+    "agency": "NASA"
+  },
+  "missions/spherex/03": {
+    "source": "nasa",
+    "id": "AFRC2025-0036-18",
+    "focal": [0.47, 0.55],
+    "category": "launch",
+    "subject": "The Falcon 9 carrying SPHEREx and PUNCH standing at Space Launch Complex 4 East on the California coast, three days before launch, 8 March 2025 (NASA/Jim Ross).",
+    "alt": {
+      "en-US": "A wide daytime view over green coastal scrub to a launch pad on the shore: a small white rocket stands upright beside its tower among low buildings, with the blue Pacific Ocean and a line of white surf stretching behind it under a clear sky",
+      "ar": "منظر نهاري واسع فوق شجيرات ساحلية خضراء يمتد إلى منصة إطلاق على الشاطئ: صاروخ أبيض صغير يقف منتصبًا بجوار برجه بين مبانٍ منخفضة، ومن خلفه المحيط الهادئ الأزرق وخط من الزبد الأبيض يمتد تحت سماء صافية",
+      "de": "Eine weite Tagesansicht über grünes Küstengestrüpp auf eine Startrampe am Ufer: Eine kleine weiße Rakete steht aufrecht neben ihrem Turm zwischen niedrigen Gebäuden, dahinter erstrecken sich der blaue Pazifik und eine Linie weißer Brandung unter klarem Himmel",
+      "es": "Una vista diurna amplia sobre el matorral costero verde hasta una plataforma de lanzamiento junto a la orilla: un pequeño cohete blanco se alza vertical junto a su torre entre edificios bajos, con el océano Pacífico azul y una línea de oleaje blanco extendiéndose tras él bajo un cielo despejado",
+      "fr": "Une vue large de jour, par-dessus la garrigue côtière verte, jusqu'à un pas de tir au bord de la mer : une petite fusée blanche se dresse à la verticale près de sa tour parmi des bâtiments bas, avec l'océan Pacifique bleu et une ligne d'écume blanche qui s'étendent derrière elle sous un ciel dégagé",
+      "hi": "हरी तटीय झाड़ियों के ऊपर से किनारे पर बने लॉन्च पैड का दिन का चौड़ा दृश्य: निचली इमारतों के बीच अपने टावर के पास एक छोटा सफ़ेद रॉकेट सीधा खड़ा है, और साफ़ आसमान के नीचे उसके पीछे नीला प्रशांत महासागर तथा सफ़ेद लहरों की एक रेखा फैली है",
+      "it": "Una ampia veduta diurna sulla macchia costiera verde fino a una rampa di lancio sulla riva: un piccolo razzo bianco si erge verticale accanto alla sua torre tra edifici bassi, con l'azzurro Oceano Pacifico e una linea di bianca risacca che si estendono alle sue spalle sotto un cielo sereno",
+      "ja": "緑の海岸の低木地帯越しに、海岸沿いの発射台を見渡す昼間の広角の眺め。低い建物の間で、小さな白いロケットがタワーのそばに直立している。その背後には青い太平洋と白い波の線が、晴れた空の下に広がっている",
+      "ko": "초록빛 해안 관목지 너머로 해안가의 발사대를 바라본 낮의 넓은 전경. 낮은 건물들 사이에서 작은 흰색 로켓이 타워 옆에 똑바로 서 있고, 그 뒤로 푸른 태평양과 흰 파도의 선이 맑은 하늘 아래 펼쳐져 있다",
+      "nl": "Een breed uitzicht overdag over groen kustgebied met struikgewas naar een lanceerplatform aan de kust: een kleine witte raket staat rechtop naast zijn toren tussen lage gebouwen, met de blauwe Grote Oceaan en een lijn witte branding die zich erachter uitstrekken onder een heldere hemel",
+      "pt-BR": "Uma vista ampla diurna sobre o mato costeiro verde até uma plataforma de lançamento à beira-mar: um pequeno foguete branco está de pé ao lado de sua torre entre prédios baixos, com o Oceano Pacífico azul e uma linha de ondas brancas se estendendo atrás dele sob um céu limpo",
+      "ru": "Широкий дневной вид поверх зелёного прибрежного кустарника на стартовую площадку на берегу: небольшая белая ракета стоит вертикально рядом со своей башней среди низких построек, а позади неё под ясным небом тянутся синий Тихий океан и полоса белого прибоя",
+      "sr-Cyrl": "Широк дневни поглед преко зеленог приобалног шибља на лансирну рампу на обали: мала бела ракета стоји усправно поред своје куле међу ниским зградама, а иза ње се под ведрим небом простиру плави Тихи океан и линија белог прибоја",
+      "zh-CN": "白天的广角视野，越过绿色的海岸灌木丛望向海滨的发射台：低矮建筑之间，一枚小巧的白色火箭直立在发射塔旁，身后是蓝色的太平洋和一线白色浪花，上方是晴朗的天空"
+    },
+    "agency": "NASA"
+  },
+  "missions/spherex/04": {
+    "source": "nasa",
+    "id": "PIA26280",
+    "focal": [0.5, 0.5],
+    "category": "other",
+    "subject": "Some of SPHEREx's first images, taken 27 March 2025: the six detector images of one exposure, infrared wavelengths shown in assigned visible colours (NASA/JPL-Caltech).",
+    "alt": {
+      "en-US": "Six square panels in two rows on a black background, each filled with hundreds of small white points of light, stars and galaxies, tinted from purple and blue at the upper left through green and yellow to red at the lower right; a pale curved band crosses the top and bottom of the first two panels",
+      "ar": "ست لوحات مربعة في صفين على خلفية سوداء، تمتلئ كل منها بمئات النقاط الضوئية البيضاء الصغيرة، نجومًا ومجرات، ملونة من الأرجواني والأزرق في أعلى اليسار مرورًا بالأخضر والأصفر وصولًا إلى الأحمر في أسفل اليمين؛ ويعبر شريط شاحب منحنٍ أعلى اللوحتين الأوليين وأسفلهما",
+      "de": "Sechs quadratische Felder in zwei Reihen auf schwarzem Grund, jedes gefüllt mit Hunderten kleiner weißer Lichtpunkte, Sterne und Galaxien, getönt von Violett und Blau oben links über Grün und Gelb bis Rot unten rechts; ein blasses gebogenes Band quert oben und unten die ersten beiden Felder",
+      "es": "Seis paneles cuadrados en dos filas sobre un fondo negro, cada uno lleno de cientos de pequeños puntos de luz blancos, estrellas y galaxias, teñidos de púrpura y azul arriba a la izquierda, pasando por verde y amarillo, hasta rojo abajo a la derecha; una pálida banda curva cruza la parte superior e inferior de los dos primeros paneles",
+      "fr": "Six panneaux carrés sur deux rangées, sur fond noir, chacun rempli de centaines de petits points de lumière blancs, étoiles et galaxies, teintés de violet et de bleu en haut à gauche, puis de vert et de jaune, jusqu'au rouge en bas à droite ; une bande pâle et courbe traverse le haut et le bas des deux premiers panneaux",
+      "hi": "काली पृष्ठभूमि पर दो पंक्तियों में छह वर्गाकार पैनल, हर एक में सैकड़ों छोटे सफ़ेद प्रकाश-बिंदु, यानी तारे और आकाशगंगाएँ, जिन पर ऊपरी बाएँ में बैंगनी और नीले से लेकर हरे और पीले होते हुए निचले दाएँ में लाल तक रंगत है; एक हल्की मुड़ी हुई पट्टी पहले दो पैनलों के ऊपर और नीचे से गुज़रती है",
+      "it": "Sei riquadri quadrati su due file su sfondo nero, ciascuno riempito da centinaia di piccoli punti di luce bianchi, stelle e galassie, con tinte dal viola e blu in alto a sinistra, passando per verde e giallo, fino al rosso in basso a destra; una pallida banda curva attraversa la parte superiore e inferiore dei primi due riquadri",
+      "ja": "黒い背景に、2列に並んだ6枚の正方形のパネル。それぞれに星や銀河である何百もの小さな白い光の点が散らばり、左上の紫と青から、緑と黄色を経て、右下の赤へと色づいている。最初の2枚のパネルの上端と下端には、淡い曲線状の帯が横切っている",
+      "ko": "검은 배경 위에 두 줄로 놓인 정사각형 패널 여섯 개. 각 패널은 별과 은하인 수백 개의 작은 흰색 빛점으로 가득하며, 왼쪽 위의 보라색과 파란색에서 초록색과 노란색을 거쳐 오른쪽 아래의 빨간색까지 색조가 변한다. 연하고 굽은 띠 하나가 처음 두 패널의 위쪽과 아래쪽을 가로지른다",
+      "nl": "Zes vierkante panelen in twee rijen op een zwarte achtergrond, elk gevuld met honderden kleine witte lichtpuntjes, sterren en sterrenstelsels, gekleurd van paars en blauw linksboven via groen en geel tot rood rechtsonder; een bleke gebogen band kruist de boven- en onderkant van de eerste twee panelen",
+      "pt-BR": "Seis painéis quadrados em duas fileiras sobre um fundo preto, cada um cheio de centenas de pequenos pontos de luz brancos, estrelas e galáxias, com tons que vão do roxo e azul no canto superior esquerdo, passando pelo verde e amarelo, até o vermelho no canto inferior direito; uma pálida faixa curva cruza a parte superior e inferior dos dois primeiros painéis",
+      "ru": "Шесть квадратных панелей в два ряда на чёрном фоне, каждая заполнена сотнями мелких белых точек света, звёзд и галактик, окрашенных от фиолетового и синего вверху слева через зелёный и жёлтый к красному внизу справа; бледная изогнутая полоса пересекает верх и низ первых двух панелей",
+      "sr-Cyrl": "Шест квадратних панела у два реда на црној позадини, сваки испуњен стотинама малих белих светлосних тачака, звезда и галаксија, обојених од љубичасте и плаве горе лево, преко зелене и жуте, до црвене доле десно; бледа закривљена трака прелази преко горњег и доњег дела прва два панела",
+      "zh-CN": "黑色背景上，六块方形画面分成两排，每块都布满数百个白色小光点，即恒星与星系，色调从左上角的紫色和蓝色，经绿色和黄色，过渡到右下角的红色；一条淡淡的弧形光带横穿前两块画面的上部和下部"
+    },
+    "agency": "NASA/JPL-Caltech"
+  }
+}

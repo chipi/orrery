@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "जिम लवेल", "surname": "लवेल" },
+    { "name": "बज़ एल्ड्रिन", "surname": "एल्ड्रिन" }
+  ],
   "name": "Gemini 12 / GT-12",
   "vehicle": "Titan II GLV (GT-12)",
-  "payload": "Gemini 12; जिम लवेल और बज़ एल्ड्रिन",
+  "payload": "Gemini 12",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "मानवयुक्त पृथ्वी-कक्षा · उड़ान पूर्ण",
   "first": "EVA की समस्या सुलझी — एल्ड्रिन की अंतरिक्ष सैरें; अंतिम Gemini",

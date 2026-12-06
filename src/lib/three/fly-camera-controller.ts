@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { beatInView, lensFovDeg } from '$lib/fly/flight-beats';
+import { SCENE_NORTH } from '$lib/orbital/cislunar/cislunar-sun';
 import type { HelioSceneHandles } from '$lib/three/fly-helio-scene';
 import type { FlyUpdaters } from '$lib/three/fly-updaters';
 import type { HelioReactiveOverlays } from '$lib/three/fly-helio-reactive';
@@ -23,7 +25,6 @@ import {
   isPeakHolding,
   isAfterglowing,
   isCruiseHolding,
-  isFinaleLocked,
 } from '$lib/fly-cinematic-beats';
 import { computeIconicFrame } from '$lib/orbital/iconic-frame';
 import { computeHelioNonFlybyFrame } from '$lib/orbital/helio-non-flyby-frame';
@@ -44,12 +45,34 @@ import {
 } from '$lib/orbital/cislunar/cislunar-hero-shot';
 import {
   findFlybyPlanetFromLabel,
-  findClosestPlanetToShip,
   PLANET_SIZES,
+  resolveFlybyBody,
 } from '$lib/orbital/find-flyby-planet';
+import { encounterScenePos, findEncounterBody, moonScenePos } from '$lib/orbital/encounter-bodies';
+import {
+  arcMissesBody,
+  isPostArrivalEvent,
+  parkedAfterArrival,
+  postArrivalPass,
+} from '$lib/orbital/post-arrival-pass';
 import { buildFlyDebugSnapshot } from '$lib/orbital/fly-debug-snapshot';
 import { predictShipPosAtMet } from '$lib/physics/transfer/predict-ship-pos';
 import { sampleCislunarSpacecraftPos } from '$lib/orbital/sample-cislunar-spacecraft';
+import { craftLedCoastShot, inCraftShot, type CraftShot } from '$lib/orbital/cislunar-craft-shot';
+import {
+  earthriseFrame,
+  findEarthriseMet,
+  inEarthrise,
+} from '$lib/orbital/cislunar/earthrise-shot';
+import { missionSignature, missionSignatureMet } from '$lib/fly/mission-direction';
+import {
+  cruiseCraftShot,
+  LOOK_BACK_OFFSET,
+  smallBodyPassShot,
+  type CruiseShot,
+} from '$lib/orbital/helio-cruise-shot';
+import { portraitFov } from './phone-framing';
+import { CISLUNAR_FOV } from './fly-cislunar-scene';
 
 /**
  * `/fly` camera + cinematic-camera controller (RFC-036 WS-B — scene-host teardown).
@@ -164,18 +187,13 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
   // the flyby branch of updateHelioAutoZoomTargets; cleared to null
   // when we leave flyby cinema. See computeFlybyDesiredCamT below.
   let helioFlybyDesiredCamT: number | null = null;
+  // The azimuth a sub-phase's frame swings to on entry (the arrival's Sun-side view), held only
+  // while the auto-zoom converges, so a drag afterwards keeps the reader's view.
+  let subEntryCamT: number | null = null;
   // Flyby montage (#371) — the active shot frame for this render, set in
   // updateHelioAutoZoomTargets' flyby branch and APPLIED after updateCam()
   // (Marko's "override final transform" integration). null = not in a
-  // montage window → the normal cruise/lerp camera drives. `montageEnabled`
-  // is the master toggle: off via `?montage=0` (reload A/B), or live via
-  // `window.__flyMontage(false)` in DEV.
-  let montageEnabled = new URLSearchParams(window.location.search).get('montage') !== '0';
-  if (import.meta.env.DEV) {
-    window.__flyMontage = (on) => {
-      montageEnabled = on;
-    };
-  }
+  // montage window → the normal cruise/lerp camera drives.
   // Read-only camera probe for the touch-gesture e2e: position xyz + orbit target xyz.
   window.__orbitCamera = () => [
     camera.position.x,
@@ -186,7 +204,21 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     camTarget.z,
   ];
   let montageShotFrame: ShotFrame | null = null;
+  /** The craft-led cruise shot for this frame, or null (helio-cruise-shot.ts). */
+  let cruiseShot: CruiseShot | null = null;
+  /** The cruise shot is the look-back at the Sun past the last encounter. */
+  let lookBack = false;
+  /** Days after the last flyby the look-back shot takes over: the flyby window has closed. */
+  const FLYBY_LOOK_BACK_AFTER_D = 20;
   let montageShotKind: ShotKind | null = null;
+  // The ship's scene position on a pass beside the body (post-arrival-pass.ts), which the frame
+  // runner uses instead of the arc: a flyby after the arrival event, or one the stored arc misses.
+  // Null outside those windows. postArrivalActive: the window is after the arrival, so the
+  // epilogue waits.
+  let passShip: { x: number; y: number; z: number } | null = null;
+  // The flown-by body's scene position during a flyby window, else null (the hero keeps it in frame).
+  let flybyBody: THREE.Vector3 | null = null;
+  let postArrivalActive = false;
   // Previous frame's shot kind — a change is a CUT (snap); same kind
   // smooths within the shot so the chase/depart don't jitter.
   /** Reusable flyby choreography: a slow panoramic sweep timed so the
@@ -299,6 +331,11 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     // the current MET falls inside a montage window. (#371)
     montageShotFrame = null;
     montageShotKind = null;
+    cruiseShot = null;
+    passShip = null;
+    flybyBody = null;
+    postArrivalActive = false;
+    helioHandles.setEncounterBody(null);
     const sc = spacecraftPos(
       deps.getSimDay(),
       deps.getArcTimeline(),
@@ -306,7 +343,11 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       deps.getRetPts(),
     );
     const ePos = earthPos(deps.getSimDay());
-    const earthScene = new THREE.Vector3(ePos.x * SCALE_3D, 0, ePos.z * SCALE_3D);
+    const earthScene = new THREE.Vector3(
+      ePos.x * SCALE_3D,
+      (ePos.y ?? 0) * SCALE_3D,
+      ePos.z * SCALE_3D,
+    );
     // Track the destinationMesh's CURRENT id rather than the deps.getMission()'s
     // primary, so a transient swap to a secondary flyby body (NH at
     // Arrokoth past Pluto) renders the destinationMesh at the right
@@ -316,9 +357,17 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     const dPosLive = sunTarget
       ? { x: 0, z: 0 }
       : destinationPos(deps.getSimDay(), deps.getCurrentDestMeshId());
-    const destScene = new THREE.Vector3(dPosLive.x * SCALE_3D, 0, dPosLive.z * SCALE_3D);
+    const destScene = new THREE.Vector3(
+      dPosLive.x * SCALE_3D,
+      (dPosLive.y ?? 0) * SCALE_3D,
+      dPosLive.z * SCALE_3D,
+    );
     // Live spacecraft scene position (AU × SCALE_3D).
-    const scScene = new THREE.Vector3(sc.pos.x * SCALE_3D, 0, sc.pos.z * SCALE_3D);
+    const scScene = new THREE.Vector3(
+      sc.pos.x * SCALE_3D,
+      (sc.pos.y ?? 0) * SCALE_3D,
+      sc.pos.z * SCALE_3D,
+    );
     // Cruise centre = midpoint of (spacecraft, Sun). Equivalent to
     // weighting the camera target — the cruise sub-phase now picks
     // its own ship-biased centre (see cruise-out / cruise-back blocks
@@ -328,10 +377,8 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     // Detect an active flyby window. deps.getMission().flight.events is the
     // canonical roster; type='flyby' fires the cinema sub-phase.
     // met_days are deps.getMission()-relative; convert to deps.getSimDay() by adding
-    // deps.getArcTimeline().dep_day. First matching window wins (events are
-    // monotonic so overlap is rare). The window opens 90 days
-    // BEFORE the flyby (so the user sees the slow approach) and
-    // closes 40 days AFTER.
+    // deps.getArcTimeline().dep_day. Windows and the hand-over between
+    // close events are findActiveFlybyMet's (find-active-flyby.ts).
     const flybyEvents = deps.getMission().flight?.events ?? [];
     // Flyby cinema fires whenever the active-flyby window contains
     // the current deps.getSimDay(). Earlier this was gated on `!deps.getEpilogueActive()`
@@ -366,9 +413,53 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       // unlabeled missions: closest planet to spacecraft.
       const activeEvt = flybyEvents.find((e) => e.met_days === activeFlybyMet);
       // A Sun mission's perihelion has no body: the nearest planet would steal the shot.
+      const arc = deps.getArcTimeline();
+      const totalOutboundDays = arc.arr_day - arc.dep_day;
+      const sampleShipScene = (met: number) => {
+        const p = predictShipPosAtMet(deps.getOutPts(), met, totalOutboundDays);
+        if (!p) return null;
+        return { x: p.x * SCALE_3D, y: p.y * SCALE_3D, z: p.z * SCALE_3D };
+      };
+      // A body the mission only passes (Galileo at Gaspra) has no ephemeris: it is placed just
+      // off the ship's track at the peak and composed with a small-body stand-in preset.
+      const label = activeEvt?.label_en ?? activeEvt?.label;
+      const encounter = findFlybyPlanetFromLabel(label) ? null : findEncounterBody(label);
+      const encounterPeak = encounter ? sampleShipScene(activeFlybyMet) : null;
+      const moonOf = encounter?.moonOf;
+      const moonParent = moonOf
+        ? destinationPos(arc.dep_day + activeFlybyMet, moonOf.parent)
+        : null;
+      const encounterPos =
+        moonOf && moonParent && encounterPeak
+          ? {
+              ...moonScenePos(
+                { x: moonParent.x * SCALE_3D, z: moonParent.z * SCALE_3D },
+                sampleShipScene(activeFlybyMet - 2) ?? encounterPeak,
+                moonOf.orbitUnits,
+              ),
+              y: 0,
+            }
+          : encounter && encounterPeak
+            ? {
+                ...encounterScenePos(
+                  encounterPeak,
+                  sampleShipScene(activeFlybyMet + 1),
+                  encounter.size,
+                ),
+                y: encounterPeak.y,
+              }
+            : null;
       const flyby =
-        findFlybyPlanetFromLabel(activeEvt?.label_en ?? activeEvt?.label) ??
-        (sunTarget ? null : findClosestPlanetToShip(sc.pos, deps.getSimDay()));
+        encounter && encounterPos
+          ? { id: encounter.standIn, size: encounter.size }
+          : resolveFlybyBody(activeEvt, {
+              depDay: arc.dep_day,
+              simDay: deps.getSimDay(),
+              destination: deps.getActiveDestination(),
+              sunTarget,
+              livePos: sc.pos,
+              shipAtMet: (met) => predictShipPosAtMet(deps.getOutPts(), met, totalOutboundDays),
+            });
       // Debug exposure. Builder lives in $lib/orbital/fly-debug-snapshot
       // so the DEV-vs-prod payload shape is unit-tested. flybyId +
       // flybySize ship in BOTH modes (the foreground ship-offset
@@ -388,13 +479,52 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
         camTarget: { x: camTarget.x, y: camTarget.y, z: camTarget.z },
       });
       if (flyby) {
-        const bodyPos =
-          flyby.id === 'earth'
-            ? earthPos(deps.getSimDay())
-            : destinationPos(deps.getSimDay(), flyby.id);
-        const bodyScene = new THREE.Vector3(bodyPos.x * SCALE_3D, 0, bodyPos.z * SCALE_3D);
-        void bodyScene;
-        sub = `flyby-${activeFlybyMet}-${flyby.id}`;
+        const postArrival = isPostArrivalEvent(
+          activeFlybyMet,
+          totalOutboundDays,
+          deps.getRetPts().length < 2,
+        );
+        const bodyAt = (met: number): { x: number; z: number } => {
+          if (encounter && encounterPos) return encounterPos;
+          const d = arc.dep_day + met;
+          const b = flyby.id === 'earth' ? earthPos(d) : destinationPos(d, flyby.id);
+          return { x: b.x * SCALE_3D, z: b.z * SCALE_3D };
+        };
+        const nowMet = deps.getSimDay() - arc.dep_day;
+        const onPass =
+          postArrival ||
+          (!!moonOf && !!encounterPos) ||
+          (!encounterPos &&
+            arcMissesBody(sampleShipScene(activeFlybyMet), bodyAt(activeFlybyMet), flyby.size));
+        const parked =
+          !onPass && (activeEvt?.type === 'edl_or_oi' || activeEvt?.type === 'arrival')
+            ? parkedAfterArrival(bodyAt, flyby.size, activeFlybyMet, nowMet)
+            : null;
+        const shipScene = onPass
+          ? (met: number) => postArrivalPass(bodyAt, flyby.size, activeFlybyMet, met, nowMet)
+          : parked
+            ? (met: number) => (met >= nowMet - 1e-6 ? parked : sampleShipScene(met))
+            : sampleShipScene;
+        if (onPass) passShip = postArrivalPass(bodyAt, flyby.size, activeFlybyMet, nowMet);
+        else if (parked) passShip = parked;
+        postArrivalActive = postArrival;
+        let bodyScene: THREE.Vector3;
+        if (encounter && encounterPos) {
+          bodyScene = new THREE.Vector3(encounterPos.x, encounterPos.y, encounterPos.z);
+          helioHandles.setEncounterBody({ ...encounter, ...encounterPos, round: !!moonOf });
+        } else {
+          const bodyPos =
+            flyby.id === 'earth'
+              ? earthPos(deps.getSimDay())
+              : destinationPos(deps.getSimDay(), flyby.id);
+          bodyScene = new THREE.Vector3(
+            bodyPos.x * SCALE_3D,
+            (bodyPos.y ?? 0) * SCALE_3D,
+            bodyPos.z * SCALE_3D,
+          );
+        }
+        flybyBody = bodyScene;
+        sub = `flyby-${activeFlybyMet}-${encounter && encounterPos ? encounter.id : flyby.id}`;
         // Secondary-flyby destinationMesh swap. The 8 main planets
         // (mercury..neptune) plus Earth render via context meshes
         // that are always in the scene — for those bodies no swap is
@@ -428,6 +558,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
           'eros',
         ]);
         if (
+          !encounterPos &&
           flyby.id !== 'earth' &&
           NON_CONTEXT_BODIES.has(flyby.id as DestinationId) &&
           flyby.id !== deps.getCurrentDestMeshId()
@@ -488,12 +619,6 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
         // moment's MET and returns the (centerXYZ, targetR, targetP,
         // helioFlybyDesiredCamT) tuple. See its module docstring for
         // the planet-centric composition rationale.
-        const totalOutboundDays = deps.getArcTimeline().arr_day - deps.getArcTimeline().dep_day;
-        const sampleShipScene = (met: number) => {
-          const p = predictShipPosAtMet(deps.getOutPts(), met, totalOutboundDays);
-          if (!p) return null;
-          return { x: p.x * SCALE_3D, y: p.y * SCALE_3D, z: p.z * SCALE_3D };
-        };
         // Orbit-insertion / arrival events (Mars Express MOI, Curiosity
         // EDL, Cassini SOI, Dawn at Vesta…) use the arrival composition:
         // at insertion the ship matches the planet's heliocentric
@@ -511,7 +636,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
           flybyPlanetRadius: flyby.size,
           planetScenePos: { x: bodyScene.x, z: bodyScene.z },
           peakMet: activeFlybyMet,
-          sampleShipScene,
+          sampleShipScene: shipScene,
           fallbackShipPos: { x: scScene.x, z: scScene.z },
           fallbackPitchRad: HELIO_APPROACH_P,
           composition: arrivalComp?.composition,
@@ -529,22 +654,43 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
         // composition; establish/approach/depart are distinct rigs. The
         // iconicFrame above still feeds the lerp targets so leaving the
         // montage window hands back to cruise framing smoothly.
-        if (montageEnabled) {
-          const metOffset = deps.getSimDay() - (deps.getArcTimeline().dep_day + activeFlybyMet);
-          const shotKind = selectShot(metOffset);
-          if (shotKind) {
-            montageShotFrame = composeShot(shotKind, {
-              planetId: flyby.id as FlybyPlanetId,
-              planetPos: { x: bodyScene.x, z: bodyScene.z },
-              planetRadius: flyby.size,
-              shipPosAtMet: sampleShipScene,
-              peakMet: activeFlybyMet,
-              met: deps.getSimDay() - deps.getArcTimeline().dep_day,
-              heroComposition: arrivalComp?.composition,
-              heroSeparationRadii: arrivalComp?.iconicSeparationRadii,
-            });
-            montageShotKind = shotKind;
-          }
+        const metOffset = deps.getSimDay() - (deps.getArcTimeline().dep_day + activeFlybyMet);
+        const shotKind = selectShot(metOffset);
+        const passShot = shotKind
+          ? smallBodyPassShot(
+              shotKind,
+              scScene,
+              bodyScene,
+              flyby.size,
+              isArrivalEvent || postArrival,
+              camera.aspect,
+            )
+          : null;
+        if (passShot) {
+          cruiseShot = passShot;
+          montageShotKind = shotKind;
+        } else if (shotKind) {
+          montageShotFrame = composeShot(shotKind, {
+            planetId: flyby.id as FlybyPlanetId,
+            planetPos: { x: bodyScene.x, z: bodyScene.z },
+            planetRadius: flyby.size,
+            shipPosAtMet: shipScene,
+            peakMet: activeFlybyMet,
+            met: deps.getSimDay() - deps.getArcTimeline().dep_day,
+            heroComposition: arrivalComp?.composition,
+            heroSeparationRadii: arrivalComp?.iconicSeparationRadii,
+            // Earlier gravity-assist passes of this body: a repeat holds another hero angle.
+            repeatIndex: isArrivalEvent
+              ? 0
+              : flybyEvents.filter(
+                  (e) =>
+                    e.met_days < activeFlybyMet &&
+                    e.type !== 'edl_or_oi' &&
+                    e.type !== 'arrival' &&
+                    findFlybyPlanetFromLabel(e.label_en ?? e.label)?.id === flyby.id,
+                ).length,
+          });
+          montageShotKind = shotKind;
         }
       } else {
         sub = `flyby-${activeFlybyMet}`;
@@ -576,7 +722,11 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
         // last asked for.
         if (subPhaseTransition.enteredFlybyCinema) {
           helioReactive.cinemaForceMoons = true;
-          helioHandles.setMoonsVisible(true);
+          // The flown-by body's own moons; Earth's Moon must not crowd an asteroid passed near Earth.
+          helioHandles.setMoonsVisible(
+            true,
+            helioReactive.lastLayerMoonsOn ? undefined : (flyby?.id ?? undefined),
+          );
         } else if (subPhaseTransition.exitedFlybyCinema) {
           helioReactive.cinemaForceMoons = false;
           helioHandles.setMoonsVisible(helioReactive.lastLayerMoonsOn);
@@ -607,9 +757,12 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       deps.getOpeningActive() &&
       deps.getOpeningStartedAt() > 0 &&
       performance.now() - deps.getOpeningStartedAt() < deps.getOpeningDurationMs() - 1000;
+    const outboundDays = deps.getArcTimeline().arr_day - deps.getArcTimeline().dep_day;
+    const transitDays = deps.getMission().transit_days ?? outboundDays;
     const frame = computeHelioNonFlybyFrame({
       phase: sc.phase,
       progress: sc.progress,
+      departEnd: 0.05 * Math.min(1, transitDays / outboundDays),
       scScene,
       destScene,
       earthScene,
@@ -621,6 +774,47 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       scale3d: SCALE_3D,
     });
     sub = frame.sub;
+    // The cruise's middle stretch is craft-led; the Sun as the target would fill that lens.
+    // Past the last encounter there is no body ahead (Voyager 1 after Saturn): the shot looks back
+    // past the craft at the Sun, the way the Pale Blue Dot was taken.
+    const lastFlybyMet = Math.max(
+      -Infinity,
+      ...flybyEvents.filter((e) => e.type === 'flyby').map((e) => e.met_days),
+    );
+    const pastLastEncounter =
+      sc.phase === 'outbound' &&
+      deps.getSimDay() - deps.getArcTimeline().dep_day > lastFlybyMet + FLYBY_LOOK_BACK_AFTER_D &&
+      lastFlybyMet >= (deps.getMission().transit_days ?? Infinity);
+    lookBack = pastLastEncounter;
+    if (pastLastEncounter)
+      cruiseShot = cruiseCraftShot(
+        scScene,
+        new THREE.Vector3(0, 0, 0),
+        undefined,
+        camera.aspect,
+        LOOK_BACK_OFFSET,
+      );
+    else if (!sunTarget && (frame.sub === 'cruise-out' || frame.sub === 'approach')) {
+      // Ahead is the next planet flown past, not the destination: through Voyager 1's first
+      // cruise the shot looked at Saturn and Jupiter was out of the frame (storyboard 11).
+      const met = deps.getSimDay() - deps.getArcTimeline().dep_day;
+      const next = flybyEvents
+        .filter((e) => e.type === 'flyby' && e.met_days > met)
+        .sort((x, y) => x.met_days - y.met_days)
+        .map((e) => findFlybyPlanetFromLabel(e.label_en ?? e.label)?.id)
+        .find((id) => id != null);
+      const ahead =
+        next && next !== deps.getCurrentDestMeshId()
+          ? next === 'earth'
+            ? earthScene
+            : (() => {
+                const p = destinationPos(deps.getSimDay(), next as DestinationId);
+                return new THREE.Vector3(p.x * SCALE_3D, (p.y ?? 0) * SCALE_3D, p.z * SCALE_3D);
+              })()
+          : destScene;
+      cruiseShot = cruiseCraftShot(scScene, ahead, undefined, camera.aspect);
+    } else if (frame.sub === 'cruise-back')
+      cruiseShot = cruiseCraftShot(scScene, earthScene, undefined, camera.aspect);
     centerX = frame.centerX;
     centerZ = frame.centerZ;
     targetR = frame.targetR;
@@ -629,6 +823,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       const wasInFlybyCinema = lastHelioSubPhase?.startsWith('flyby-') ?? false;
       lastHelioSubPhase = sub;
       helioAutoZoomActive = true;
+      subEntryCamT = frame.camT ?? null;
       // #2 — exit flyby cinema → restore moons to layer state
       if (wasInFlybyCinema) {
         helioReactive.cinemaForceMoons = false;
@@ -683,10 +878,10 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       // at the converged values so the motion is a pure dolly,
       // not a track.
       const _nowForCine = performance.now();
-      // W3.4 finale lock + W3.7 cruise hold — no camera update,
+      // W3.7 cruise hold — no camera update,
       // pure locked frame. W3.2 afterglow — eased dolly recede
       // computed by $lib/fly-cinematic-beats.computeAfterglowCameraFrame.
-      if (isFinaleLocked(cine, _nowForCine) || isCruiseHolding(cine, _nowForCine)) {
+      if (isCruiseHolding(cine, _nowForCine)) {
         // No camera update — pure locked frame.
       } else if (!isPeakHolding(cine, _nowForCine) && isAfterglowing(cine, _nowForCine)) {
         if (cine.afterglowStartCamR === 0) {
@@ -763,7 +958,14 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
         camTarget.y += (helioAutoZoomTargetCenter.y - camTarget.y) * LERP;
         camTarget.z += (helioAutoZoomTargetCenter.z - camTarget.z) * LERP;
         camP += (helioAutoZoomTargetP - camP) * LERP;
-        if (Math.abs(camR - helioAutoZoomTargetR) < 0.5) helioAutoZoomActive = false;
+        if (subEntryCamT !== null && lastHelioSubPhase?.startsWith('flyby-')) subEntryCamT = null;
+        if (subEntryCamT !== null) {
+          const dT = Math.atan2(Math.sin(subEntryCamT - camT), Math.cos(subEntryCamT - camT));
+          camT += dT * LERP;
+          if (Math.abs(dT) < 0.02) subEntryCamT = null;
+        }
+        if (Math.abs(camR - helioAutoZoomTargetR) < 0.5 && subEntryCamT === null)
+          helioAutoZoomActive = false;
       } else {
         // Even after convergence we keep a stronger track during
         // flyby cinema because the framing target (planet pos + ship
@@ -821,6 +1023,9 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
   const autoZoomTargetCenter = new THREE.Vector3(0, 0, 0);
   let lastAutoZoomPhase: string | null = null;
   let autoZoomActive = false;
+  /** Last frame's target centre, for the same shot: the camera rides along with it. */
+  const prevTargetCenter = new THREE.Vector3();
+  let prevTargetPhase: string | null = null;
   // Follow-up 4 — full over-the-shoulder hero composition for
   // cislunar LOI / TEI / descent_start / ascent events. Only set
   // while a hero event is active; cleared otherwise so the camera
@@ -828,7 +1033,60 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
   let autoZoomTargetCamP: number | null = null;
   let autoZoomTargetCamT: number | null = null;
 
+  /** The craft-led coast shot for this frame, or null (cislunar-craft-shot.ts). */
+  let craftShot: CraftShot | null = null;
+  const WORLD_UP = { x: 0, y: 1, z: 0 };
+  /** The mission time Earth clears the limb for an Earthrise signature (earthrise-shot.ts), found
+   *  once per mission and trajectory. */
+  let earthrise: { key: unknown; met: number | null; radiusKm: number } | null = null;
+  /** Phases that hold a craft circling the Moon (Apollo 8's ten orbits are a lunar_flyby phase). */
+  const LUNAR_ORBITING = new Set(['lunar_orbit', 'lunar_flyby']);
+  /** The craft on its orbit's circle: the phase's points are sparse (about ten an orbit), and the
+   *  chord between two sags toward the surface, which a camera at the craft would show. */
+  const onOrbit = (
+    craft: { x: number; y: number; z: number },
+    moon: { x: number; y: number; z: number },
+    r: number,
+  ) => {
+    const dx = craft.x - moon.x;
+    const dy = craft.y - moon.y;
+    const dz = craft.z - moon.z;
+    const k = r / (Math.hypot(dx, dy, dz) || 1);
+    return { x: moon.x + dx * k, y: moon.y + dy * k, z: moon.z + dz * k };
+  };
+  function earthriseMetFor(traj: NonNullable<ReturnType<typeof deps.getCislunarTrajectory>>) {
+    const id = deps.getMission().id ?? '';
+    const at = missionSignature(id) === 'earthrise' ? missionSignatureMet(id) : null;
+    if (at == null) return null;
+    if (earthrise?.key !== traj) {
+      const depDay = deps.getArcTimeline().dep_day;
+      const moonRef = moonEciPos(deps.getArcTimeline().flyby_day);
+      const orbitPhase = traj.phases.find((p) => LUNAR_ORBITING.has(p.type));
+      // The median, so a stay's first elliptical orbits (Apollo 8's LOI-1) do not lift it.
+      const radii = (orbitPhase?.points ?? [])
+        .map((p) => Math.hypot(p.x - moonRef.x, p.y - moonRef.y, p.z - moonRef.z))
+        .sort((x, y) => x - y);
+      const radiusKm = radii.length ? radii[radii.length >> 1] : 0;
+      const craftAt = (met: number) => {
+        const hit = findActiveCislunarPhase(traj.phases, met);
+        if (!hit || !LUNAR_ORBITING.has(hit.activePhase.type)) return null;
+        const moon = moonEciPos(depDay + met);
+        const c = sampleCislunarSpacecraftPos(hit.activePhase, hit.phaseProgress, {
+          moonPos: moon,
+          moonRefPos: moonRef,
+        });
+        return c ? onOrbit(c, moon, radiusKm) : null;
+      };
+      earthrise = {
+        key: traj,
+        met: radiusKm > 0 ? findEarthriseMet(craftAt, (met) => moonEciPos(depDay + met), at) : null,
+        radiusKm,
+      };
+    }
+    return earthrise.met;
+  }
   function updateAutoZoomTargets(): void {
+    craftShot = null;
     const cislunarTrajectory = deps.getCislunarTrajectory();
     if (!cislunarTrajectory || cislunarTrajectory.phases.length === 0) {
       if (lastAutoZoomPhase !== null) {
@@ -861,6 +1119,46 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     });
     if (!sample) return;
     const { x: scX, y: scY, z: scZ } = sample;
+    // A whole-Earth beat (Apollo 17's Blue Marble): the crew's view back at Earth through their
+    // lens, the craft and the diagram hidden. The outbound leg is reconstructed, so its direction
+    // from Earth is not the flown one; where the source says the Sun stood behind the crew (a full
+    // Earth), the view stands at the craft's range on the Sun's line.
+    const wholeEarth = beatInView(deps.getMission().id ?? '', 'whole_earth', metDays * 86400);
+    if (wholeEarth) {
+      const s = SCALE_CISLUNAR;
+      const at = wholeEarth.fullEarth
+        ? cislunarHandles.sun.position
+            .clone()
+            .normalize()
+            .multiplyScalar(Math.hypot(scX, scY, scZ))
+        : new THREE.Vector3(scX, scY, scZ);
+      craftShot = {
+        pos: { x: at.x * s, y: at.y * s, z: at.z * s },
+        look: { x: 0, y: 0, z: 0 },
+        // North up, the way the photograph is known (the frame itself was shot south up).
+        up: SCENE_NORTH,
+        fovDeg: lensFovDeg(wholeEarth.lensMm ?? 80),
+        crew: true,
+      };
+      return;
+    }
+    // Earthrise (ADR-101 signature): the crew's view of Earth clearing the lunar horizon. It owns
+    // the frame over the lunar-orbit hero that would otherwise hold it.
+    const riseMet = LUNAR_ORBITING.has(activePhase.type)
+      ? earthriseMetFor(cislunarTrajectory)
+      : null;
+    if (riseMet != null && earthrise && inEarthrise(metDays, riseMet)) {
+      const fr = earthriseFrame(onOrbit(sample, moonPos, earthrise.radiusKm), moonPos);
+      const s = SCALE_CISLUNAR;
+      craftShot = {
+        pos: { x: fr.pos.x * s, y: fr.pos.y * s, z: fr.pos.z * s },
+        look: { x: fr.look.x * s, y: fr.look.y * s, z: fr.look.z * s },
+        up: fr.up,
+        fovDeg: fr.fovDeg,
+        crew: true,
+      };
+      return;
+    }
     const distToMoonKm = Math.hypot(scX - moonPos.x, scY - moonPos.y, scZ - moonPos.z);
     // Earth SoI is ~924 000 km; Moon SoI ~66 100 km. Trigger lunar
     // closeup well outside Moon SoI so the zoom is underway by the
@@ -964,6 +1262,24 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     // default coords govern again.
     autoZoomTargetCamP = null;
     autoZoomTargetCamT = null;
+    const coast = activePhase.type === 'tli_coast' || activePhase.type === 'tei_coast';
+    if (coast && !isNearMoon && inCraftShot(phaseProgress)) {
+      const toMoon = activePhase.type === 'tli_coast';
+      const moonScene = {
+        x: moonPos.x * SCALE_CISLUNAR,
+        y: moonPos.y * SCALE_CISLUNAR,
+        z: moonPos.z * SCALE_CISLUNAR,
+      };
+      const earthScene = { x: 0, y: 0, z: 0 };
+      const rMoon = R_MOON_KM * SCALE_CISLUNAR;
+      const rEarth = R_EARTH_KM * SCALE_CISLUNAR;
+      craftShot = craftLedCoastShot(
+        { x: scX * SCALE_CISLUNAR, y: scY * SCALE_CISLUNAR, z: scZ * SCALE_CISLUNAR },
+        toMoon ? moonScene : earthScene,
+        toMoon ? rMoon : rEarth,
+        toMoon ? { at: earthScene, r: rEarth } : { at: moonScene, r: rMoon },
+      );
+    }
 
     // Camera target dispatch lives in $lib/orbital/cislunar-camera-target.
     // Sub-phase string carries the '_near_moon' suffix so the phase-
@@ -987,6 +1303,15 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
 
   const updateCislunarCam = () => {
     updateAutoZoomTargets();
+    // The camera rides along with a moving target (the Moon in its orbit) while the shot is the
+    // same, so the lerps below only close the offset: on their own they trailed the Moon by more
+    // than the frame at cruise speed, and Apollo 17's LOI hero framed empty space (storyboard 4).
+    if (lastAutoZoomPhase !== null && lastAutoZoomPhase === prevTargetPhase) {
+      cislunarCamTarget.x += autoZoomTargetCenter.x - prevTargetCenter.x;
+      cislunarCamTarget.z += autoZoomTargetCenter.z - prevTargetCenter.z;
+    }
+    prevTargetPhase = lastAutoZoomPhase;
+    prevTargetCenter.copy(autoZoomTargetCenter);
     // Lerp toward target distance + centre only while autoZoomActive
     // (set on phase transitions, cleared by mouse-wheel). Slowed to
     // 0.022 ≈ 2.3 s @60 fps for a steady-cam feel — the previous
@@ -1022,6 +1347,19 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       cislunarCamTarget.z + cislunarCamR * Math.sin(cislunarCamP) * Math.cos(cislunarCamT),
     );
     cislunarCamera.lookAt(cislunarCamTarget);
+    // The craft-led coast shot replaces the frame without touching the orbit state above, so the
+    // diagram frame is back the moment it ends.
+    const fov = portraitFov(craftShot ? craftShot.fovDeg : CISLUNAR_FOV, cislunarCamera.aspect);
+    if (craftShot) {
+      cislunarCamera.position.set(craftShot.pos.x, craftShot.pos.y, craftShot.pos.z);
+      const u = craftShot.up ?? WORLD_UP;
+      cislunarCamera.up.set(u.x, u.y, u.z);
+      cislunarCamera.lookAt(craftShot.look.x, craftShot.look.y, craftShot.look.z);
+    } else cislunarCamera.up.set(0, 1, 0);
+    if (Math.abs(cislunarCamera.fov - fov) > 0.01) {
+      cislunarCamera.fov = fov;
+      cislunarCamera.updateProjectionMatrix();
+    }
     // ADR-073 Layer B — distance to each body in km, fed to the
     // cislunar scene's lazy 4K swap. Earth sits at scene origin;
     // Moon position is in scene units, scale back to km via the
@@ -1069,7 +1407,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     lastHelioSubPhase = null;
     if (!deps.getIsMoonMission()) {
       const ePos = earthPos(deps.getSimDay());
-      camTarget.set(ePos.x * SCALE_3D, 0, ePos.z * SCALE_3D);
+      camTarget.set(ePos.x * SCALE_3D, (ePos.y ?? 0) * SCALE_3D, ePos.z * SCALE_3D);
       camR = HELIO_EARTH_CLOSEUP_R;
       helioAutoZoomActive = true;
     }
@@ -1156,14 +1494,41 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     get montageShotFrame() {
       return montageShotFrame;
     },
+    /** The craft-led cruise shot (helio-cruise-shot.ts), or null. */
+    get cruiseShot() {
+      return cruiseShot;
+    },
+    /** The cruise shot looks back at the Sun (Voyager 1 past Saturn). */
+    get lookBackActive() {
+      return lookBack && cruiseShot !== null;
+    },
     get montageShotKind() {
       return montageShotKind;
     },
+    get flybyBody() {
+      return flybyBody;
+    },
+    get passShip() {
+      return passShip;
+    },
+    get postArrivalActive() {
+      return postArrivalActive;
+    },
+    /** The craft-led coast shot is on (cislunar-craft-shot.ts). */
+    get craftShotActive() {
+      return craftShot !== null;
+    },
+    /** The crew's own view is on (Earthrise): draw neither the craft nor the diagram. */
+    get crewViewActive() {
+      return craftShot?.crew === true;
+    },
+    /** The mission time of the Earthrise signature's rise, when the mission has one. */
+    get earthriseMet() {
+      const traj = deps.getCislunarTrajectory();
+      return traj && traj.phases.length ? earthriseMetFor(traj) : null;
+    },
     get cislunarCamTarget() {
       return cislunarCamTarget;
-    },
-    get montageEnabled() {
-      return montageEnabled;
     },
     get helioAutoZoomActive() {
       return helioAutoZoomActive;

@@ -4,7 +4,8 @@ import { SCALE_3D } from '$lib/fly-scene-constants';
 import type { Vec2 } from '$lib/physics/transfer/mission-arc';
 import { buildInterplanetarySpacecraft } from '$lib/three/interplanetary-spacecraft-models';
 import { buildLanderCruiseCraft } from '$lib/three/lander-cruise-models';
-import { fitCraft, flyCraft, flyCraftSource, preloadFlyCraft } from '$lib/three/fly-craft';
+import { fitCraft, flyCruiseCraft, flyCraftSource, preloadFlyCraft } from '$lib/three/fly-craft';
+import { addSilhouetteOutline } from '$lib/three/silhouette-outline';
 import type { OrbitInsertionEngineKind } from '$lib/physics/transfer/orbit-insertion-burns';
 import {
   buildTubeGeometry,
@@ -97,7 +98,7 @@ export function buildHelioMissionOverlays(deps: HelioMissionDeps): HelioMissionO
       scModel = null;
     }
     // The mission's central model (fly-craft.ts) when it has one, else the older builders.
-    const craft = flyCraft(missionId);
+    const craft = flyCruiseCraft(missionId);
     scModel =
       (craft ? fitCraft(craft, 2) : null) ??
       buildInterplanetarySpacecraft(missionId) ??
@@ -111,18 +112,53 @@ export function buildHelioMissionOverlays(deps: HelioMissionDeps): HelioMissionO
     if (scModel) {
       scModel.scale.setScalar(1.5);
       scModel.renderOrder = 999;
+      scModel.userData.showcase = !!craft;
+      // Sized by the body: a long boom (userData.boom, Voyager's 13 m magnetometer) is left out.
+      const booms: [THREE.Object3D, THREE.Object3D][] = [];
+      scModel.traverse((o) => {
+        if (o.userData.boom && o.parent) booms.push([o, o.parent]);
+      });
+      for (const [b, parent] of booms) parent.remove(b);
+      const bodyBox = new THREE.Box3().setFromObject(scModel);
+      const dim = bodyBox.getSize(new THREE.Vector3());
+      for (const [b, parent] of booms) parent.add(b);
+      // Matte in flight: looking back at the Sun, the gold boom's glint read as a second Sun.
+      for (const [b] of booms)
+        b.traverse((o) => {
+          const mesh = o as THREE.Mesh;
+          const mtl = mesh.material as THREE.MeshStandardMaterial | undefined;
+          if (!mesh.isMesh || !mtl?.isMeshStandardMaterial) return;
+          mesh.material = Object.assign(mtl.clone(), { metalness: 0.1, roughness: 0.85 });
+        });
+      // Centred on the body too: centred on the boom, the craft's marker glow sat mid-boom.
+      if (booms.length) {
+        const c = bodyBox
+          .getCenter(new THREE.Vector3())
+          .sub(scModel.position)
+          .divideScalar(scModel.scale.x);
+        for (const child of scModel.children) child.position.sub(c);
+      }
+      scModel.userData.unitSize = Math.max(dim.x, dim.y, dim.z) / 1.5;
       // Rim-light injection (#84 / T6) — Fresnel emissive via onBeforeCompile so the
       // model reads as a glowing silhouette; per-part emissive bump preserves colour
-      // through ACES + bloom.
+      // through ACES + bloom. A showcase craft (the /fleet model) keeps its own colours: the
+      // warm rim and doubled emissive turned every one the same beige at flyby size (Giotto's
+      // dark solar drum, gold bands and white dish all read tan). A neutral rim did the same in
+      // grey: on the flat-shaded facets it lit the whole craft, so Cassini's gold foil read as
+      // grey plastic. Its rim takes each part's own colour: gold edges glow gold, dark stays dark.
+      const ownColour = !!(craft || scModel.userData.detailed);
+      const rim = ownColour
+        ? { color: 0xffffff, strength: 0.22, power: 5.0, emissiveGain: 1 }
+        : { color: 0xffd9a3, strength: 0.5, power: 3.0, emissiveGain: 2 };
       scModel.traverse((obj) => {
         const mesh = obj as THREE.Mesh;
         if (!mesh.isMesh) return;
         const mat = mesh.material as THREE.MeshPhongMaterial;
         if (!mat || mat.userData?.rimPatched) return;
         mat.onBeforeCompile = (shader) => {
-          shader.uniforms.rimColor = { value: new THREE.Color(0xffd9a3) };
-          shader.uniforms.rimStrength = { value: 0.5 };
-          shader.uniforms.rimPower = { value: 3.0 };
+          shader.uniforms.rimColor = { value: new THREE.Color(rim.color) };
+          shader.uniforms.rimStrength = { value: rim.strength };
+          shader.uniforms.rimPower = { value: rim.power };
           shader.fragmentShader = shader.fragmentShader.replace(
             '#include <common>',
             `#include <common>
@@ -138,14 +174,22 @@ export function buildHelioMissionOverlays(deps: HelioMissionDeps): HelioMissionO
                 vec3 nrm = normalize(normal);
                 float rim = 1.0 - max(dot(viewDir, nrm), 0.0);
                 rim = pow(rim, rimPower) * rimStrength;
-                totalEmissiveRadiance += rimColor * rim;
+                totalEmissiveRadiance += rimColor * rim${ownColour ? ' * diffuseColor.rgb' : ''};
               }`,
           );
         };
-        mat.emissiveIntensity = Math.min(1.0, (mat.emissiveIntensity ?? 0.4) * 2.0);
+        mat.customProgramCacheKey = () => (ownColour ? 'rim-own' : 'rim-warm');
+        mat.emissiveIntensity = Math.min(1.0, (mat.emissiveIntensity ?? 0.4) * rim.emissiveGain);
         mat.userData = { ...(mat.userData ?? {}), rimPatched: true };
         mat.needsUpdate = true;
       });
+      // The rim separates the craft from black space; over a lit planet the dark edge does.
+      const disposeOutline = addSilhouetteOutline(scModel);
+      const disposeModel = scModel.userData.dispose as (() => void) | undefined;
+      scModel.userData.dispose = () => {
+        disposeOutline();
+        disposeModel?.();
+      };
       scene.add(scModel);
     }
   }

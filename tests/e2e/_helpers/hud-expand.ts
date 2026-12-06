@@ -121,11 +121,25 @@ export async function dismissFlyOpening(page: Page): Promise<void> {
   // no-op, leaving the overlay to appear and swallow the MISSION tap. Wait a
   // bounded grace for the SKIP affordance; absent after it → no overlay.
   await skip.waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
-  if ((await skip.count()) && (await skip.isVisible().catch(() => false))) {
+  // Until the ?mission= JSON lands the page shows the default scenario, and that scenario has an
+  // opening of its own. A SKIP on it is undone when the mission applies and arms a fresh opening
+  // (0.9.12: SKIP at 0.6 s, the JSON at 0.57 s; the real opening then held the MISSION tab for
+  // its full 22 s on landscape). So skip again when an opening that went away is back within the
+  // second. One that never went away (an Earth-orbit SKIP goes straight into the launch) is left.
+  for (let i = 0; i < 3; i++) {
+    if (!(await skip.count()) || !(await skip.isVisible().catch(() => false))) return;
     await skip.click({ timeout: 5_000 }).catch(() => {});
-    // Wait for the overlay to actually tear down before returning so the
-    // MISSION tab underneath is tappable.
-    await skip.waitFor({ state: 'detached', timeout: 3_000 }).catch(() => {});
+    // Wait for the overlay to actually tear down so the MISSION tab underneath is tappable.
+    const gone = await skip
+      .waitFor({ state: 'detached', timeout: 3_000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!gone) return;
+    const back = await skip
+      .waitFor({ state: 'visible', timeout: 1_000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!back) return;
   }
 }
 
@@ -157,15 +171,30 @@ export async function expandFlyHud(page: Page): Promise<void> {
     .locator('.fly-mtab')
     .filter({ hasText: /mission/i })
     .first();
-  if ((await missionTab.count()) && (await missionTab.isVisible().catch(() => false))) {
+  // An Earth-orbit SKIP goes straight into the launch, a full-screen act (z 200) with its own HUD
+  // over the tab bar: the MISSION tab is not reachable there by design, and six taps at 5 s each
+  // ran a test past its limit (sputnik1, docker-e2e 0.9.12).
+  const inLaunch = await page
+    .locator('[data-testid="launch-scene"]')
+    .isVisible()
+    .catch(() => false);
+  if (
+    !inLaunch &&
+    (await missionTab.count()) &&
+    (await missionTab.isVisible().catch(() => false))
+  ) {
     const name = page.locator('[data-testid="mission-name"]');
     // A single tap can be swallowed while the 3D scene paints; retry until the
     // identity HUD lays out (non-zero box) or the budget runs. Mirrors the
     // resilient tap loop in openDrawerTab.
+    // The tab toggles: tap again only while it still reads unpressed. Re-tapping on "name not
+    // visible yet" closed a HUD that a slow page (41 ms frames late in a long run) had opened
+    // but not yet laid out (apollo17 parity, docker-e2e 0.9.12: 4 of 4 failed).
     for (let i = 0; i < 6; i++) {
       if (await name.isVisible().catch(() => false)) break;
-      await missionTab.click({ timeout: 5_000 }).catch(() => {});
-      await page.waitForTimeout(250);
+      if ((await missionTab.getAttribute('aria-pressed')) !== 'true')
+        await missionTab.click({ timeout: 5_000 }).catch(() => {});
+      await name.waitFor({ state: 'visible', timeout: 2_000 }).catch(() => {});
     }
   }
   await openControlsDrawer(page);

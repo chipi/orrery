@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir — die Station in 3D",
     "/earth": "Erde — Umlaufbahnen, Rendezvous & Startplätze",
     "/fleet?id=mir": "Flotte — Raumstation Mir"
   },
@@ -111,6 +112,9 @@
     "The 1997 crises": {
       "note": "ein Brand an Bord und dann die Kollision eines Progress-Frachters, die das Modul Spektr durchschlug und einen Teil der Station dekomprimierte — die schwerste Kollision, die eine Besatzung im Orbit überlebt hat",
       "name": "Die Krisen von 1997"
+    },
+    "mission:sts-71": {
+      "note": "das erste Andocken eines Space Shuttle an die Mir — die Atlantis koppelte am 29. Juni 1995 am Modul Kristall an, und die Besatzung von Mir-19 löste Mir-18 ab, deren Norman Thagard, Wladimir Deschurow und Gennadi Strekalow mit dem Shuttle heimflogen"
     }
   }
 }

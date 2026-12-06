@@ -35,6 +35,7 @@ const ROUTES: Route[] = [
   { path: '/programs' },
   { path: '/iss' },
   { path: '/tiangong' },
+  { path: '/mir' },
   { path: '/colophon' },
   { path: '/fly' },
   { path: '/plan' },
@@ -209,12 +210,17 @@ test.describe('FILTERS strip (MI1, FL1)', () => {
     });
   }
 
-  test('launches shows the same FILTERS word as missions and fleet (one key)', async ({ page }) => {
-    await settle(page, { path: '/missions' });
-    const missions = (await page.locator('.filters-strip').first().innerText()).split(/\s/)[0];
-    await settle(page, { path: '/missions/launches' });
-    const launches = (await page.locator('.filters-strip').first().innerText()).split(/\s/)[0];
-    expect(launches).toBe(missions);
+  // Launches keeps FILTERS (it has no free-text search panel); the three catalogues share SEARCH / FILTER.
+  test('missions, fleet and programs show the same SEARCH / FILTER label (one key)', async ({
+    page,
+  }) => {
+    const word = async (path: string) => {
+      await settle(page, { path });
+      return (await page.locator('.filters-strip').first().innerText()).split(/\s/)[0];
+    };
+    const missions = await word('/missions');
+    expect(await word('/fleet')).toBe(missions);
+    expect(await word('/programs')).toBe(missions);
   });
 });
 
@@ -261,8 +267,8 @@ test.describe('Reset view (E8) and Watch live (ISS1)', () => {
     }
   });
 
-  test('Reset view on /iss and /tiangong is a chip', async ({ page }) => {
-    for (const id of ['iss', 'tiangong']) {
+  test('Reset view on /iss, /tiangong and /mir is a chip', async ({ page }) => {
+    for (const id of ['iss', 'tiangong', 'mir']) {
       await settle(page, { path: `/${id}` });
       const fine = await isFinePointer(page);
       const reset = page.getByTestId(fine ? `${id}-reset-camera` : `${id}-reset-camera-mobile`);

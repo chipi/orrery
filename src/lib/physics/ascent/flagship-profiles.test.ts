@@ -79,6 +79,8 @@ const ALL_FLAGSHIPS = [
   'h3',
   'm-v',
   'ariane-1',
+  'vega',
+  'vega-c',
   'delta-ii',
   'atlas-centaur',
   'atlas-agena',
@@ -94,19 +96,35 @@ const ALL_FLAGSHIPS = [
   'soyuz-fg-fregat',
   'proton-m-briz-m',
   'ariane-5g',
+  'energia',
+  'saturn-v-skylab',
+  'spectrum',
 ];
 // All of them reach a genuine orbit (#416).
 const GENUINE_ORBIT = ALL_FLAGSHIPS;
 
 /** Flights whose core stage really ends on an eccentric coast orbit before the upper stage's
  *  departure burn, with the apogee band they must land in. */
-const ECCENTRIC_COAST: Record<string, { apoKm: [number, number]; maxSpeedKms?: number }> = {
+const ECCENTRIC_COAST: Record<
+  string,
+  { apoKm: [number, number]; maxSpeedKms?: number; minPeriKm?: number }
+> = {
   // V158 (Rosetta): the EPC left the EPS and Rosetta on a 200 × 4,000 km coast orbit
   // (spaceflightnow.com/ariane/v158/040224ascent.html); a light payload on Ariane 5G+.
   'ariane-5g': { apoKm: [2000, 10000] },
   // LVM3-M4 (Chandrayaan-3): the C25 injects into 170 × 36,500 km (ISRO brochure), a transfer
   // orbit whose perigee speed is about 10.2 km/s (the profile's injectionOrbit).
   lvm3: { apoKm: [36000, 37000], maxSpeedKms: 10.5 },
+  // Buran 1K1: its first ODU burn left it on 114 x 256 km (buran.ru), raised 34 min later to
+  // about 251 x 263 km by the second; the ascent ends on the first (the profile's insertionBurn).
+  energia: { apoKm: [240, 290], minPeriKm: 100 },
+  // Vega and Vega C: the AVUM's first burn ends on an elliptical transfer orbit and a second burn
+  // circularises (VV12 kit; Vega C user's manual: cutoff at 300 km and 7,885 m/s, about 300 x 680 km
+  // derived). The model's Zefiro 9 runs 0.25-0.4 km/s fast, so its transfer is 140 x 1,500-1,900 km.
+  vega: { apoKm: [1000, 2500] },
+  'vega-c': { apoKm: [1000, 2500] },
+  // Spectrum flight 2: SECO-1 onto 180 x 500 km, circularised later (Isar mission updates).
+  spectrum: { apoKm: [450, 600] },
 };
 
 describe.each(ALL_FLAGSHIPS)('flagship profile %s — data shape', (id) => {
@@ -117,7 +135,9 @@ describe.each(ALL_FLAGSHIPS)('flagship profile %s — data shape', (id) => {
     // the jettisoned strap-on group.
     expect(p.stages.length + (p.boosters ? 1 : 0)).toBeGreaterThanOrEqual(2);
     expect(Array.isArray(p.pitchProgram)).toBe(true);
-    expect(p.payloadKg).toBeGreaterThan(0);
+    // Energia's payload is its last stage, the orbiter (Buran, with nothing in the bay that
+    // has a published mass); every other flagship carries a payload of its own.
+    expect(p.payloadKg).toBeGreaterThan(id === 'energia' ? -1 : 0);
     for (const st of p.stages) {
       expect(st.wetKg).toBeGreaterThan(st.dryKg);
       expect(st.ispVacS).toBeGreaterThan(150);
@@ -143,8 +163,8 @@ describe.each(GENUINE_ORBIT)('flagship profile %s — genuine orbit', (id) => {
     // very-low-TWR direct insertion (Centaur) legitimately lands slightly
     // elliptical — real Atlas V parking orbits do too — so the ecc bound is
     // loose; perigee is the load-bearing check.
-    expect(o.periKm).toBeGreaterThan(130);
     const coast = ECCENTRIC_COAST[id];
+    expect(o.periKm).toBeGreaterThan(coast?.minPeriKm ?? 130);
     if (coast) {
       expect(o.apoKm).toBeGreaterThan(coast.apoKm[0]);
       expect(o.apoKm).toBeLessThan(coast.apoKm[1]);

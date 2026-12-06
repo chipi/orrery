@@ -56,6 +56,13 @@ describe('distanceBetween', () => {
   it('returns Euclidean distance for orthogonal vectors', () => {
     expect(distanceBetween({ x: 0, z: 0 }, { x: 3, z: 4 })).toBe(5);
   });
+  it('counts the distance out of the ecliptic (Voyager 1 at one light-day, JPL Horizons)', () => {
+    const v1 = { x: -32.2204, y: 99.2678, z: -137.2019 };
+    const earth = { x: 0.5631, z: 0.8127 };
+    const lightDays = (distanceBetween(v1, earth) * 149_597_870.7) / 299_792.458 / 86_400;
+    expect(lightDays).toBeCloseTo(1, 2);
+    expect(distanceBetween({ x: 0, y: 3, z: 0 }, { x: 0, z: 4 })).toBe(5);
+  });
 });
 
 describe('auToKm + auToMkm', () => {

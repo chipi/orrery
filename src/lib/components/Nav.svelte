@@ -106,6 +106,9 @@
         // Human hardware — the crewed stations live with missions + fleet.
         { path: '/iss', label: m.nav_iss },
         { path: '/tiangong', label: m.nav_tiangong },
+        { path: '/mir', label: m.nav_mir },
+        { path: '/skylab', label: m.nav_skylab },
+        { path: '/salyut-7', label: m.nav_salyut7 },
         { path: '/live', label: m.nav_live },
       ],
     },

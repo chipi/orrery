@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Tom Stafford", "surname": "Stafford" },
+    { "name": "Vance Brand", "surname": "Brand" },
+    { "name": "Deke Slayton", "surname": "Slayton" }
+  ],
   "name": "Apollo-Soyuz-Test-Projekt (ASTP)",
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
   "payload": "Apollo CSM-111 (das letzte Apollo-CSM überhaupt) + Soyuz 19 (modifiziertes 7K-TM); 14,4 t Apollo + 6,8 t Soyuz",
@@ -17,7 +22,7 @@
     {
       "met": 1.85,
       "label": "KOPPLUNG",
-      "note": "Apollo + Soyuz 19 docken am 17.07.1975 16:09 UTC an. Erste US-UdSSR-Rendezvous + Docking. Luke öffnet sich um 19:17 UTC; Händedruck zwischen Stafford und Leonow etwa 3 Stunden später (≈22:19 UTC).",
+      "note": "Apollo + Soyuz 19 nehmen am 17.07.1975 16:09 UTC ersten Kontakt auf (festes Andocken ≈16:12 UTC). Erstes US-UdSSR-Rendezvous + Docking. Die Luke öffnet sich um 19:17 UTC; Stafford und Leonow schütteln sich etwa zwei Minuten später die Hände (≈19:19 UTC).",
       "type": "info"
     },
     {

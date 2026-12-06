@@ -1,0 +1,59 @@
+{
+  "missionId": "soyuz-19",
+  "siteId": "soyuz-19",
+  "body": "earth",
+  "landingSite": {
+    "lat": 50.25,
+    "lon": 67.6
+  },
+  "entryState": {
+    "altitudeM": 122000,
+    "velocityMs": 7820,
+    "flightPathAngleDeg": 1.578
+  },
+  "entryMassKg": 2900,
+  "entryCdA": 5.44,
+  "liftToDragRatio": 0.3,
+  "targetDownrangeKm": 3000,
+  "estimatedFields": [
+    "entryMassKg",
+    "targetDownrangeKm",
+    "flightPathAngleDeg",
+    "entryCdA",
+    "beats.heatshield_sep",
+    "beats.retro_ignition",
+    "beats.engine_cutoff"
+  ],
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "params": {
+    "chuteDeployAltM": 7000,
+    "terminalHandoffAltM": 3000,
+    "parachuteCdA": 193,
+    "terminalCdA": 726
+  },
+  "source_tier": "flagship",
+  "provenance": [
+    {
+      "l": "NASA, Apollo Soyuz Mission Evaluation Report (JSC-10607): Soyuz landing at 10:50:54 G.m.t. on 21 July 1975, at about 50°15′ N, 67°36′ E",
+      "u": "https://ntrs.nasa.gov/citations/19760023154"
+    },
+    {
+      "l": "Entry state, mass and parachute as Soyuz 11 (the same descent module class; the 7K-TM's own entry mass not found)",
+      "u": "https://nssdc.gsfc.nasa.gov/nmc/"
+    }
+  ],
+  "beats": [
+    {
+      "type": "heatshield_sep",
+      "altM": 2000
+    },
+    {
+      "type": "retro_ignition",
+      "altM": 1.5
+    },
+    {
+      "type": "engine_cutoff",
+      "altM": 0.2
+    }
+  ]
+}

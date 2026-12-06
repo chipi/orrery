@@ -1,0 +1,82 @@
+{
+  "missionId": "sts-71",
+  "flight": "STS-71",
+  "chaser": "space-shuttle",
+  "target": "mir",
+  "port": "kristall-apas",
+  "stationDate": "1995-06-29",
+  "mechanism": "apas",
+  "rBar": true,
+  "launchZeroUtc": "1995-06-27T19:32:18.988Z",
+  "altitudeKm": 400,
+  "holds": [
+    {
+      "id": "align",
+      "rangeM": 91,
+      "from": "axis",
+      "minBeforeCapture": 60
+    },
+    {
+      "id": "rbarHold",
+      "rangeM": 76,
+      "from": "axis",
+      "hold": true,
+      "goNoGo": true,
+      "minBeforeCapture": 56,
+      "holdUntilMinBeforeCapture": 44
+    },
+    {
+      "id": "stationkeep",
+      "rangeM": 9.1,
+      "from": "axis",
+      "hold": true,
+      "minBeforeCapture": 7,
+      "holdUntilMinBeforeCapture": 5
+    }
+  ],
+  "captureMet": "41:27:54.9",
+  "hardDockMet": "41:35:58.9",
+  "neighbours": [
+    {
+      "id": "soyuz-tm",
+      "port": "mir-aft",
+      "name": "Soyuz TM-21"
+    }
+  ],
+  "source_tier": "flagship",
+  "estimatedFields": [
+    "the METs are the report's GMT less the launch (178:19:32:18.988 GMT); the report's own MET for the capture (01:17:27:18.9) and the docking (01:18:35:22.9) do not match its GMT, which is used",
+    "when the hooks start: the report times the capture latch and the docking completed (ring drawn in, hooks closed), not the steps between",
+    "every time before the docking: the alignment at 300 ft, the 250 ft hold and the 30 ft stop are sourced as points, not as times. The approach from 250 ft to 30 ft is drawn at the sourced 0.1 ft/s (about 37 min), the stop at 30 ft as 2 min and the last 30 ft as 5 min at the same speed",
+    "the closing from 8 nmi to 300 ft, the path and every camera move",
+    "the frames' 0.3 m gap at capture (the ring's travel)",
+    "the orbiter's attitude: the bay up toward Mir on the R-bar (from the approach from directly below with the ODS in the bay); the nose drawn along the flight direction, which no source gives",
+    "the altitude: 216 nmi (400 km) at the docking, drawn as a circular orbit",
+    "Mir's arrays as built (the sources say they were turned edge-on to the Shuttle's jets; drawn sun-tracking)",
+    "Spektr's fourth array drawn open: it stayed partly furled from 5 June to 14 July 1995 (NASA Mir Mission Chronicle, Mir 18 p.17)",
+    "sun"
+  ],
+  "provenance": [
+    {
+      "l": "STS-71 Space Shuttle Mission Report (NSTS-08298, NASA JSC, August 1995): launch 178:19:32:18.988 G.m.t.; TI burn 180:09:31:01.2, orbit 218 by 208 nmi; closing rate about 0.107 ft/s at contact; capture latch about 180:13:00:13.9 G.m.t.; docking completed (ring drive and structural hooks) 180:13:08:17.9 G.m.t.; the Androgynous Peripheral Docking System",
+      "u": "https://ibiblio.org/apollo/Shuttle/Reports/Mission%20Reports/STS-71%20Space%20Shuttle%20Mission%20Report.pdf"
+    },
+    {
+      "l": "NASA, Mir Mission Chronicle (TP-1998-208920), Mir 18 chapter: launched on June 27 at 3:32 p.m. EDT; on June 29 at 13:00 UTC Gibson guided Atlantis to the docking port on the Kristall module and Harbaugh engaged the docking mechanism, 216 nmi above Lake Baikal; the R-bar approach from below; refined alignment at 300 ft; station-keeping at 250 ft for a go from both control centres; 0.1 ft/s to 30 ft; low-Z jets; Mir's arrays turned edge-on; the ODS and its APAS; Soyuz-TM 21 docked at the Kvant docking port on 16 March 1995 (p.9); the configuration on 29 June 1995, 'Atlantis - Kristall - Mir - Kvant - Soyuz-TM 21', with TM-21 drawn at Kvant's aft end (p.20); one of Spektr's arrays failed to unfurl fully on 5 June and was freed on 14 July (p.17)",
+      "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir18.pdf"
+    },
+    {
+      "l": "NASA, Shuttle-Mir history (SP-4225), STS-71: launch June 27, 1995, 3:32 p.m. EDT; the R-bar approach from directly below Mir; 216 nautical miles above Russia's Lake Baikal region; landing July 7, 1995, 10:54 a.m. EDT",
+      "u": "https://www.nasa.gov/history/SP-4225/sts71/sts-71.htm"
+    },
+    {
+      "l": "Wikipedia: STS-71, the first Space Shuttle docking to Mir, to Kristall's androgynous port",
+      "u": "https://en.wikipedia.org/wiki/STS-71"
+    }
+  ],
+  "sun": {
+    "elevDeg": 2.2,
+    "bearingDeg": 216,
+    "note": "Position sourced (NASA SP-4225: 'above Russia's Lake Baikal region'; 51.5N 104E, the south of the lake, as Mir's 51.6 deg orbit reaches no farther north); capture 13:00:14 UTC (STS-71 Mission Report). The Sun computed: 1-2 deg above the ground's horizon across the region (the ground at sunset), astern and to the left; ascending and descending passes there both give 212-220 deg."
+  }
+}

@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "जेरेड आइज़कमैन", "surname": "आइज़कमैन" },
+    { "name": "सियान प्रॉक्टर", "surname": "प्रॉक्टर" },
+    { "name": "हेली आर्सेनो", "surname": "आर्सेनो" },
+    { "name": "क्रिस सेम्ब्रोस्की", "surname": "सेम्ब्रोस्की" }
+  ],
   "name": "Inspiration4",
   "vehicle": "Falcon 9 Block 5 (B1062.3) + Crew Dragon C207 (Resilience)",
-  "payload": "~12000 kg LEO में; 4 सदस्यीय चालक दल, कोई पेशेवर अंतरिक्ष यात्री नहीं",
+  "payload": "~12000 kg LEO में; Crew Dragon Resilience",
   "delta_v": "~9.4 km/s (LEO; 585 km वृत्ताकार)",
   "type": "मानवयुक्त मुक्त-उड़ान · उड़ान पूर्ण",
   "first": "पहली पूर्णतः नागरिक कक्षीय अंतरिक्ष उड़ान; St. Jude Children's Research Hospital के लिए $243M जुटाए",

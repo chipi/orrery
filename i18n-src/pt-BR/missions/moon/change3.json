@@ -10,14 +10,14 @@
     {
       "met": 14,
       "label": "Operações de superfície do rover Yutu",
-      "description": "O Yutu (“Coelho de Jade”) desceu a rampa do módulo de pouso em 15 de dezembro de 2013 e percorreu cerca de 114 m até que uma falha mecânica o imobilizasse no 42º dia. O módulo de pouso continuou a ciência de superfície por anos; o Yutu seguiu transmitindo do ponto onde parou."
+      "description": "Yutu (\"Coelho de Jade\") desceu a rampa do módulo às 20:35 UTC de 2013-12-14, 7 h 24 min após o pouso; em 15 de dezembro, módulo e rover fotografaram um ao outro. Yutu percorreu 114,8 m até uma falha mecânica pará-lo, 42 dias após o pouso; o módulo continuou funcionando por anos."
     }
   ],
   "events": [
     { "met": 0, "label": "LANÇAMENTO", "note": "Long March 3B a partir de Xichang, 2013-12-01.", "type": "nominal" },
     { "met": 0.01, "label": "TLI", "note": "Injeção translunar direta no estágio superior do LM-3B.", "type": "nominal" },
     { "met": 5, "label": "INSERÇÃO EM ÓRBITA LUNAR", "note": "Captura em órbita lunar circular de 100 km em 2013-12-06.", "type": "nominal" },
-    { "met": 13, "label": "POUSO", "note": "Pouso suave no Mar das Chuvas em 2013-12-14. Primeiro pouso suave desde Luna 24 (1976). Rover Yutu liberado horas depois.", "type": "nominal" }
+    { "met": 13, "label": "POUSO", "note": "Pousou no Mar das Chuvas às 13:11 UTC de 2013-12-14, após 12 minutos de descida propulsada a partir de 15 km e um breve voo pairado a 100 m para escolher um local livre. O primeiro pouso suave na Lua desde Luna 24 em 1976; a China tornou-se o terceiro país a pousar lá.", "type": "nominal" }
   ],
   "vehicle_stage": "Long March 3B/E com estágio superior YZ-1"
 }

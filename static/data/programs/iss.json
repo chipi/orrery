@@ -157,7 +157,9 @@
       "year": 2020,
       "note": "SpaceX's Crew Dragon restored US crew launch after nine years, beginning the handover of low-orbit access to commercial providers",
       "milestone": true
-    }
+    },
+    { "linked_id": "soyuz-tm-31", "ref": "mission", "year": 2000 },
+    { "linked_id": "crew-dragon-demo-2", "ref": "mission", "year": 2020 }
   ],
   "related_programs": [
     "mir",
@@ -170,6 +172,11 @@
     "apollo"
   ],
   "see_also": [
+    {
+      "label": "ISS — the station in 3D",
+      "href": "/iss",
+      "kind": "body"
+    },
     {
       "label": "Earth — orbits, rendezvous & launch sites",
       "href": "/earth",

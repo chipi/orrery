@@ -1,0 +1,5 @@
+{
+  "name": "Docking Module（对接舱）",
+  "description": "由Energia制造，1995年11月在STS-74任务中装在Atlantis的有效载荷舱里送往Mir。它让Kristall留在侧部端口而无需移到前部端口，4.7米的长度也使Shuttle远离Mir的太阳能电池阵。",
+  "function_detail": "一段短管，两端各有一个异体同构的APAS端口：一端连接Kristall，另一端接纳Shuttle的对接系统。它还携带了装有Mir新太阳能电池阵的容器。"
+}

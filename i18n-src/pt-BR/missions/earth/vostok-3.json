@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Andrian Nikolayev", "surname": "Nikolayev" }
+  ],
   "name": "Vostok 3",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "4722 kg de massa de lançamento; um único cosmonauta",
+  "payload": "4722 kg de massa de lançamento",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "VOO TRIPULADO ÓRBITA TERRESTRE · REALIZADA",
   "first": "Primeiro encontro em voo duplo — voou a ~6,5 km de Vostok 4",

@@ -38,6 +38,12 @@
       "type": "warning"
     },
     {
+      "met": 1447,
+      "label": "BEGIN TERUGREIS",
+      "note": "2007-04-25. Hayabusa begint de volledige terugreis op de ionenmotoren, gestuurd met het laatste reactiewiel, koude xenongasstralen en de druk van zonlicht; de aankomst bij de aarde schuift van 2007 naar 2010.",
+      "type": "nominal"
+    },
+    {
       "met": 1900,
       "label": "IONMOTOR FRANKENSTEIN",
       "note": "Één werkende motor samengesteld uit overgebleven helften van twee beschadigde motoren.",

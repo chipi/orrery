@@ -1,0 +1,16 @@
+[
+  {
+    "term": "payload",
+    "loc": "ru",
+    "rel": "missions/earth/skylab-1.json",
+    "at": "description",
+    "why": "payload shroud = головной обтекатель, the standard Russian term; no separate payload noun needed"
+  },
+  {
+    "term": "payload",
+    "loc": "ru",
+    "rel": "missions/earth/skylab-1.json",
+    "at": "events.3.note",
+    "why": "payload shroud = головной обтекатель, the standard Russian term; no separate payload noun needed"
+  }
+]

@@ -1,7 +1,7 @@
 {
   "name": "Gemini 7 / GT-7",
   "vehicle": "Titan II GLV (GT-7)",
-  "payload": "Gemini 7; Frank Borman & Jim Lovell",
+  "payload": "Gemini 7",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "14-day endurance flight; rendezvous target for Gemini 6A",

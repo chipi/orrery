@@ -1,7 +1,16 @@
 {
+  "crew": [
+    { "name": "Francis Scobee", "surname": "Scobee" },
+    { "name": "Michael J. Smith", "surname": "Smith" },
+    { "name": "Ellison Onizuka", "surname": "Onizuka" },
+    { "name": "Judith Resnik", "surname": "Resnik" },
+    { "name": "Ronald E. McNair", "surname": "McNair" },
+    { "name": "Christa McAuliffe", "surname": "McAuliffe" },
+    { "name": "Gregory Jarvis", "surname": "Jarvis" }
+  ],
   "name": "STS-51-L",
   "vehicle": "Space Shuttle Challenger (OV-099)",
-  "payload": "TDRS-B e Spartan-Halley; sete tripulantes",
+  "payload": "TDRS-B e Spartan-Halley",
   "delta_v": "0 km/s (órbita não alcançada; veículo perdido 73 s após a decolagem)",
   "type": "VOO TRIPULADO DO ÔNIBUS ESPACIAL · PERDIDO NA SUBIDA",
   "first": "A Challenger e seus sete tripulantes foram perdidos 73 segundos após a decolagem",

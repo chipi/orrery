@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "존 영", "surname": "영" },
+    { "name": "켄 매팅리", "surname": "매팅리" },
+    { "name": "찰스 듀크", "surname": "듀크" }
+  ],
   "name": "Apollo 16",
   "vehicle": "Saturn V (AS-511)",
   "payload": "발사 질량 52759 kg (CSM Casper (CSM-113) + LM Orion (LM-11))",

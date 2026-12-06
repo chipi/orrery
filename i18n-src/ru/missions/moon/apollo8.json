@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Фрэнк Борман", "surname": "Борман" },
+    { "name": "Джим Ловелл", "surname": "Ловелл" },
+    { "name": "Билл Андерс", "surname": "Андерс" }
+  ],
   "name": "Apollo 8",
   "vehicle": "Saturn V (AS-503)",
   "payload": "Стартовая масса 28833 кг (Apollo 8 CSM (CSM-103), без LM)",

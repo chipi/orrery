@@ -1,0 +1,66 @@
+{
+  "name": "Euclid",
+  "vehicle": "Falcon 9",
+  "payload": "Euclid, 1988 kg con su propelente y el adaptador: un telescopio de 1,2 m que alimenta un generador de imágenes de luz visible y un espectrómetro y fotómetro del infrarrojo cercano",
+  "delta_v": "~12,5 km/s (hacia una transferencia al punto L2 Sol-Tierra; estimación)",
+  "type": "SONDEO DEL UNIVERSO OSCURO · ACTIVO",
+  "first": "La primera misión científica de la ESA que envía sus datos a casa por la banda K de 26 GHz desde el punto L2 Sol-Tierra",
+  "description": "Euclid, el telescopio de sondeo de la ESA para la materia oscura y la energía oscura, partió de Cabo Cañaveral en un Falcon 9 el 1 de julio de 2023 a las 15:12 UTC. La primera etapa aterrizó en el buque no tripulado A Shortfall of Gravitas unos ocho minutos después; la segunda etapa se encendió dos veces y liberó a Euclid 41 minutos después del despegue rumbo al punto L2 Sol-Tierra, a unos 1,5 millones de km más allá de la Tierra, en el lado opuesto al Sol. Al día siguiente hizo su primera corrección de rumbo, de 2,14 m/s. En julio el equipo calentó su óptica para expulsar el hielo, encendió los instrumentos y tomó las primeras imágenes de prueba; unas tres semanas después del lanzamiento siguió una segunda corrección, mucho menor. Euclid no necesitó un encendido de inserción al final: su trayectoria lo llevó a una gran órbita de halo alrededor de L2, y a finales de julio la ESA lo dio por llegado a su órbita de destino. Desde allí cartografía miles de millones de galaxias para rastrear cómo la materia oscura y la energía oscura moldearon el Universo.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DESPEGUE",
+      "note": "Falcon 9 desde SLC-40, Cabo Cañaveral, 1 de julio de 2023, 15:12 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00556,
+      "label": "ATERRIZA LA PRIMERA ETAPA",
+      "note": "En el buque no tripulado A Shortfall of Gravitas, unos 8 min después del despegue.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.02847,
+      "label": "EUCLID SE SEPARA",
+      "note": "A las 15:53 UTC, 41 min después del despegue.",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "CORRECCIÓN DE RUMBO 1",
+      "note": "2 de julio: 2,14 m/s para ajustar el lanzamiento.",
+      "type": "nominal"
+    },
+    {
+      "met": 3,
+      "label": "DESHIELO",
+      "note": "Del 4 al 8 de julio: la óptica se calentó para expulsar el hielo.",
+      "type": "nominal"
+    },
+    {
+      "met": 10,
+      "label": "SE ACTIVAN LOS INSTRUMENTOS",
+      "note": "Del 11 al 12 de julio: se encendió el generador de imágenes de luz visible.",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "PRIMERAS IMÁGENES DE PRUEBA",
+      "note": "Del 15 al 18 de julio: las primeras imágenes de ingeniería.",
+      "type": "nominal"
+    },
+    {
+      "met": 21,
+      "label": "CORRECCIÓN DE RUMBO 2",
+      "note": "Unas tres semanas después del lanzamiento: 0,19 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 26.37,
+      "label": "EN L2",
+      "note": "Finales de julio: en su órbita de halo, alcanzada sin encendido de inserción.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "segunda etapa del Falcon 9"
+}

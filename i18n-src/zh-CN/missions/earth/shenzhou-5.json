@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "杨利伟", "surname": "杨" }
+  ],
   "name": "神舟五号",
   "vehicle": "Long March 2F",
-  "payload": "一名航天员（杨利伟）",
+  "payload": "神舟",
   "delta_v": "~9.4 km/s（近地轨道）",
   "type": "载人轨道飞行 · 已飞行",
   "first": "中国首次载人航天飞行，由杨利伟执行",

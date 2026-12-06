@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 2",
+  "vehicle": "Spectrum(비행 2)",
+  "payload": "CubeSats 5기(CyBEEsat, TriSat-S, Platform 6, FramSat-1, SpaceTeamSat1)와 단에 남은 Dcubed의 실험 \"Let It Go\"; 질량은 공개되지 않음",
+  "delta_v": "공개되지 않음; 180 x 500 km 전이 궤도, 약 500 km로 원궤도화, 태양동기",
+  "type": "궤도 로켓 비행 · CubeSats 방출",
+  "first": "Isar의 첫 궤도 발사. ESA는 유럽 대륙에서의 첫 궤도 발사라고 부른다",
+  "description": "Isar Aerospace의 Spectrum은 높이 28 m에 1단에 Aquila 엔진 9기, 2단에 진공용 Aquila 1기를 갖춘 2단 로켓으로, 2026년 9월 5일 20:12 UTC(현지 시각 22:12)에 노르웨이의 안도야 우주항에서 두 번째 임무 \"Onward and Upward\"를 위해 이륙했으며, 이는 첫 야간 발사였습니다. 로켓은 탑재물을 180 x 500 km 전이 궤도에 올렸고, 이어 상단이 이를 약 500 km에서 원궤도로 만들었습니다. 이것이 태양동기 목표입니다. 위성들은 이륙 약 2시간 뒤에 방출되었습니다. ESA Boost!의 지원 아래 DLR Microlauncher Competition을 통해 선정된 CubeSats 5기를 실었는데, CyBEEsat(베를린 공대, 독일), TriSat-S(마리보르 대학교, 슬로베니아), Platform 6(EnduroSat, 불가리아), FramSat-1(NTNU, 노르웨이), SpaceTeamSat1(TU Wien Space Team, 오스트리아)입니다. 여기에 분리되지 않고 단에 남은 Dcubed의 실험 \"Let It Go\"(독일)도 실렸습니다. ESA는 이를 유럽 대륙에서의 첫 궤도 발사라고 불렀습니다. 비행 1은 2025년 3월 이륙 30초 뒤에 잃었고, 이번 발사는 2026년 초에 여러 번 연기되었습니다(유체 계통 결함, 누출, 날씨, 통제 구역 안의 선박).",
+  "events": [
+    {
+      "met": 0,
+      "label": "이륙",
+      "note": "Spectrum이 2026년 9월 5일 20:12 UTC(현지 시각 22:12)에 안도야 우주항에서 이륙한다. 첫 야간 발사.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0833,
+      "label": "위성 방출",
+      "note": "이륙 약 2시간 뒤 CubeSats 5기가 약 500 km에서 방출된다(Isar, Space.com 경유). 실험 \"Let It Go\"는 단에 남는다.",
+      "type": "nominal"
+    }
+  ]
+}

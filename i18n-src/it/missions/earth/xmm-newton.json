@@ -1,0 +1,42 @@
+{
+  "name": "XMM-Newton",
+  "vehicle": "Ariane 5G (V504)",
+  "payload": "XMM-Newton, 3,8 t: tre telescopi a raggi X, ciascuno con 58 gusci di specchi annidati, con un monitor ottico accanto",
+  "delta_v": "~12 km/s (fino alla sua ellisse alta; stima)",
+  "type": "OSSERVATORIO A RAGGI X",
+  "first": "Nelle parole dell'ESA, il più grande satellite scientifico mai costruito in Europa",
+  "description": "XMM, l'osservatorio a raggi X dell'ESA, ha lasciato Kourou sul volo 504 di Ariane 5 il 10 dicembre 1999 alle 14:32 UTC. Ventinove minuti dopo il razzo lo ha rilasciato a 826 km di quota, su un'ellisse che arrivava a quasi 114.000 km. I suoi propulsori hanno poi alzato il punto basso dell'orbita, e il 16 dicembre era sulla sua orbita di lavoro: 7.000 per 114.000 km, inclinata di 40 gradi, un giro ogni 48 ore. I suoi strumenti sono stati accesi uno dopo l'altro dal 4 gennaio 2000, e dal 19 al 24 gennaio le sue tre camere EPIC hanno ripreso le prime viste del cielo. A febbraio l'ESA ha mostrato le prime immagini e lo ha ribattezzato XMM-Newton, da Isaac Newton, che, nelle parole dell'ESA, inventò la spettroscopia. Le sue operazioni sono approvate fino alla fine del 2026, con un'estensione indicativa al 2029.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCIO",
+      "note": "Ariane 5 volo 504 da Kourou, 10 dicembre 1999, 14:32 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0201,
+      "label": "XMM SI SEPARA",
+      "note": "Ventinove minuti dopo il decollo, a 826 km di quota.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.9,
+      "label": "INNALZAMENTO DEL PERIGEO",
+      "note": "Accensioni sulla prima orbita di 53 e 98 min alzano il perigeo a 4.900 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 6,
+      "label": "ORBITA DI LAVORO",
+      "note": "16 dicembre: 7.000 per 114.000 km, 48 h.",
+      "type": "nominal"
+    },
+    {
+      "met": 40,
+      "label": "PRIME VISTE DI EPIC",
+      "note": "19 gennaio 2000: le camere EPIC iniziano le loro prime viste.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "stadio superiore dell'Ariane 5 (EPS)"
+}

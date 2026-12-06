@@ -191,7 +191,41 @@ function rippleNormalMap(): THREE.Texture | null {
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.NoColorSpace;
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  // seen at a grazing angle from high up, plain mipmaps alias the ripples into a moire
+  tex.anisotropy = 8;
   return tex;
+}
+
+/**
+ * Fade the sea's ripples out with distance from the camera (full within `nearM`, gone past
+ * `farM`) and roughen the water as they fade: far off, many ripples fall in one pixel, so real
+ * water reads as a broad sheen, while the sampled normal map aliases its glint into a moire at a
+ * grazing angle (seen from the booster chase camera high up, W8). The roughness carries the lost
+ * ripples' spread (the Toksvig idea), so the far sea does not turn into a mirror. Works on any
+ * GPU, unlike anisotropic filtering.
+ */
+export function fadeRipplesWithDistance(
+  mat: THREE.MeshStandardMaterial,
+  nearM = 120,
+  farM = 900,
+  farRoughness = 0.55,
+) {
+  const fade = `smoothstep(${nearM.toFixed(1)}, ${farM.toFixed(1)}, length(vViewPosition))`;
+  // The hook sees the shader before its #include lines expand, so the chunks are swapped whole.
+  const normals = THREE.ShaderChunk.normal_fragment_maps.replace(
+    'mapN.xy *= normalScale;',
+    `mapN.xy *= normalScale * (1.0 - ${fade});`,
+  );
+  const rough = THREE.ShaderChunk.roughnessmap_fragment.replace(
+    'float roughnessFactor = roughness;',
+    `float roughnessFactor = mix(roughness, max(roughness, ${farRoughness.toFixed(2)}), ${fade});`,
+  );
+  mat.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <normal_fragment_maps>', normals)
+      .replace('#include <roughnessmap_fragment>', rough);
+  };
+  mat.customProgramCacheKey = () => `sea-ripple-fade-${nearM}-${farM}-${farRoughness}`;
 }
 
 /** Sea surface at y = -freeboard, `sizeM` square, with a foam strip around the hull waterline. */
@@ -208,6 +242,7 @@ export function buildSeaPlane(sizeM: number): THREE.Mesh {
       normalScale: new THREE.Vector2(0.5, 0.5),
     }),
   );
+  fadeRipplesWithDistance(sea.material as THREE.MeshStandardMaterial);
   sea.rotation.x = -Math.PI / 2;
   sea.position.y = -FREEBOARD_M;
   sea.name = 'sea';

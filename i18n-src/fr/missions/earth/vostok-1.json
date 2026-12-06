@@ -1,4 +1,7 @@
 {
+  "crew": [
+    { "name": "Youri Gagarine", "surname": "Gagarine" }
+  ],
   "name": "Vostok 1",
   "vehicle": "Vostok-K (8K72K)",
   "payload": "4725 kg de masse au lancement ; module de descente sphérique + module de service",
@@ -11,7 +14,7 @@
     {
       "met": 0,
       "label": "LANCEMENT",
-      "note": "Vostok-K depuis Baïkonour, site 1 (aire de lancement Gagarine), 1961-04-12 06:07 UTC.",
+      "note": "Vostok-K depuis Baïkonour, site 1 (aire de lancement Gagarine), 1961-04-12 06:07 UTC. Gagarine : « Poïekhali ! » (C'est parti !)",
       "type": "nominal"
     },
     {

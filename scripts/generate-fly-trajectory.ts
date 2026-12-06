@@ -17,10 +17,14 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { earthPos, destinationPos } from '../src/lib/physics/transfer/mission-arc';
-import { labelToPlanetId } from '../src/lib/fly-mission-apply';
+import { flyPathDays, labelToPlanetId } from '../src/lib/fly-mission-apply';
+import type { FlightTimelineEvent } from '../src/types/mission';
 import { dateToSimDay } from '../src/lib/sim-day';
-import { lambertLeg } from './lib/conic-leg';
+import { lambertLeg3 } from '../src/lib/physics/transfer/conic-leg';
 import type { DestinationId } from '../src/lib/physics/transfer/lambert-grid.constants';
+import { loadHorizonsOrbitsFromDisk } from '../src/lib/physics/ephemeris/horizons-orbits-disk';
+
+loadHorizonsOrbitsFromDisk();
 
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT = resolve(ROOT, 'static/data/fly-trajectories');
@@ -28,8 +32,9 @@ mkdirSync(OUT, { recursive: true });
 
 interface MissionFile {
   departure_date: string;
+  id: string;
   transit_days: number;
-  flight?: { events?: { type: string; met_days: number; label?: string }[] };
+  flight?: { events?: FlightTimelineEvent[] };
 }
 const findMission = (id: string): MissionFile => {
   for (const d of readdirSync(resolve(ROOT, 'static/data/missions'), { withFileTypes: true })) {
@@ -51,6 +56,28 @@ const SUN_PERIHELION_AU: Record<string, number> = {
   'parker-solar-probe': 0.166,
   'solar-orbiter': 0.515,
 };
+
+/** Flybys of a body /fly has no ephemeris for, placed by where the craft was: heliocentric
+ *  distance (AU) and the angle ahead of Earth, prograde. Giotto at Grigg-Skjellerup,
+ *  1992-07-10: 215 million km (1.44 AU) from Earth (ESA, "Giotto's second comet encounter"),
+ *  at the comet's 1992 perihelion distance, ~0.99 AU; the law of cosines then puts it ~91°
+ *  from Earth, ahead, since Giotto's 0.73–1.04 AU orbit after the 1990 Earth flyby ran faster
+ *  than Earth's (the side is inferred from that, not read). */
+const ENCOUNTER_FIX: Record<string, { label: RegExp; r: number; aheadDeg: number }[]> = {
+  giotto: [{ label: /grigg[-\s]skjellerup/i, r: 0.99, aheadDeg: 91 }],
+};
+
+/** The real path on from the last encounter for a mission that flies on past it
+ *  (scripts/data/horizons/<id>.json, JPL Horizons, ecliptic J2000), or null. Voyager 1's film ends
+ *  at one light-day from Earth in 2026, 46 years after Saturn. */
+function horizonsTail(id: string): [string, number, number, number][] | null {
+  try {
+    return JSON.parse(readFileSync(resolve(ROOT, 'scripts/data/horizons', `${id}.json`), 'utf8'))
+      .points;
+  } catch {
+    return null;
+  }
+}
 
 /** The prograde conic from (r1, θ1) at MET t1 down to perihelion rp at MET tp: the
  *  eccentricity is the one whose inbound fall from r1 takes tp − t1 days. Returns the
@@ -88,13 +115,21 @@ function perihelionLeg(r1: number, th1: number, t1: number, rp: number, tp: numb
 
 const iso = (dep: string, met: number): string =>
   new Date(Date.parse(`${dep}T00:00:00Z`) + Math.round(met) * 86400000).toISOString().slice(0, 10);
+/** An encounter at its UTC hour when its event gives one (Voyager 1 passed Saturn at 23:46 UT,
+ *  MET 1164.99): the day alone put the flyby 23 hours early. */
+const isoAt = (dep: string, met: number): string =>
+  Number.isInteger(met)
+    ? iso(dep, met)
+    : new Date(Date.parse(`${dep}T00:00:00Z`) + Math.round(met * 1440) * 60000)
+        .toISOString()
+        .slice(0, 16) + 'Z';
 
 for (const id of process.argv.slice(2)) {
   const m = findMission(id);
   const dep = m.departure_date as string;
   const depDay = dateToSimDay(dep) as number;
-  const events: { type: string; met_days: number; label?: string }[] = m.flight?.events ?? [];
-  const arrMet = m.transit_days as number;
+  const events: FlightTimelineEvent[] = m.flight?.events ?? [];
+  const arrMet = flyPathDays(m);
   const anchors: {
     met: number;
     label: string;
@@ -102,11 +137,16 @@ for (const id of process.argv.slice(2)) {
     stays: boolean;
     x: number;
     z: number;
+    /** Height above the ecliptic, AU (the body's, from JPL). */
+    y: number;
   }[] = [];
-  const pos = (body: DestinationId, met: number) =>
-    body === ('earth' as DestinationId)
-      ? earthPos(depDay + met)
-      : destinationPos(depDay + met, body);
+  const pos = (body: DestinationId, met: number) => {
+    const p =
+      body === ('earth' as DestinationId)
+        ? earthPos(depDay + met)
+        : destinationPos(depDay + met, body);
+    return { x: p.x, z: p.z, y: p.y ?? 0 };
+  };
   anchors.push({
     met: 0,
     label: 'Launch',
@@ -118,6 +158,25 @@ for (const id of process.argv.slice(2)) {
     if (e.met_days <= 0 || e.met_days > arrMet + 1) continue;
     if (e.type !== 'flyby' && e.type !== 'edl_or_oi' && e.type !== 'arrival') continue;
     const body = labelToPlanetId(e.label ?? '');
+    const fix = ENCOUNTER_FIX[id]?.find((f) => f.label.test(e.label ?? ''));
+    if (!body && fix && e.type === 'flyby') {
+      const a = earthPos(depDay + e.met_days);
+      const b = earthPos(depDay + e.met_days + 1);
+      const th0 = Math.atan2(a.z, a.x);
+      const prograde = Math.sign(Math.sin(Math.atan2(b.z, b.x) - th0)) || 1;
+      const th = th0 + prograde * ((fix.aheadDeg * Math.PI) / 180);
+      anchors.push({
+        met: e.met_days,
+        // unlabelled: /fly snaps a labelled waypoint onto its body, and there is none here
+        label: '',
+        body: 'encounter',
+        stays: false,
+        x: fix.r * Math.cos(th),
+        z: fix.r * Math.sin(th),
+        y: 0,
+      });
+      continue;
+    }
     if (!body) continue;
     if (anchors.some((a) => Math.abs(a.met - e.met_days) < 1)) continue;
     anchors.push({
@@ -133,7 +192,8 @@ for (const id of process.argv.slice(2)) {
   // NEAR's Eros is not a /fly body). Launch + arrival alone is fine for a target the transfer
   // ellipse can't reach (Giotto's Halley, e = 0.97).
   const rp = SUN_PERIHELION_AU[id];
-  if (!rp && (anchors.length < 2 || anchors[anchors.length - 1].met < arrMet - 2)) {
+  const tail = horizonsTail(id);
+  if (!rp && !tail && (anchors.length < 2 || anchors[anchors.length - 1].met < arrMet - 2)) {
     console.log(`${id}: skipped (${anchors.length} anchors, last at MET ${anchors.at(-1)?.met})`);
     continue;
   }
@@ -147,10 +207,10 @@ for (const id of process.argv.slice(2)) {
     for (let i = 0; i < list.length; i++) {
       const a = list[i];
       out.push({
-        date: iso(dep, a.met),
+        date: a.label ? isoAt(dep, a.met) : iso(dep, a.met),
         ...(a.label ? { label: a.label } : {}),
         x: +a.x.toFixed(4),
-        y: 0,
+        y: +a.y.toFixed(4),
         z: +a.z.toFixed(4),
       });
       const b = list[i + 1];
@@ -170,8 +230,13 @@ for (const id of process.argv.slice(2)) {
         240,
         Math.max(2, Math.round(dt / 15), Math.ceil(dTheta / (Math.PI / 22.5))),
       );
-      const push = (met: number, p: { x: number; z: number }) =>
-        out.push({ date: iso(dep, met), x: +p.x.toFixed(4), y: 0, z: +p.z.toFixed(4) });
+      const push = (met: number, p: { x: number; z: number; y?: number }) =>
+        out.push({
+          date: iso(dep, met),
+          x: +p.x.toFixed(4),
+          y: +(p.y ?? 0).toFixed(4),
+          z: +p.z.toFixed(4),
+        });
       if (a.stays && a.body === b.body) {
         // Captured at a body (orbit insertion, then landing): the craft stays with it. Not
         // after a flyby — Rosetta's Earth passes were years apart.
@@ -181,12 +246,17 @@ for (const id of process.argv.slice(2)) {
         }
         continue;
       }
-      // Within one revolution, the real conic between the two encounters (Lambert). Resonant
-      // legs that loop the Sun more than once (MESSENGER's Mercury returns) keep the estimate.
-      const conic = k === 0 ? lambertLeg({ x: a.x, z: a.z }, { x: b.x, z: b.z }, dt) : null;
+      // Within one revolution, the real conic between the two encounters (Lambert, in 3D: the
+      // plane through the Sun and both bodies' true positions). Resonant legs that loop the Sun
+      // more than once keep the estimate.
+      const conic =
+        k === 0 ? lambertLeg3({ x: a.x, y: a.z, z: a.y }, { x: b.x, y: b.z, z: b.y }, dt) : null;
       if (conic) {
         solved += 1;
-        for (let j = 1; j < n; j++) push(a.met + (dt * j) / n, conic((dt * j) / n));
+        for (let j = 1; j < n; j++) {
+          const q = conic((dt * j) / n);
+          push(a.met + (dt * j) / n, { x: q.x, z: q.y, y: q.z });
+        }
         continue;
       }
       estimated += 1;
@@ -196,7 +266,11 @@ for (const id of process.argv.slice(2)) {
         const r =
           r0 + (r1 - r0) * f - 0.12 * rAvg * Math.sin(Math.PI * f) * Math.min(1, dTheta / Math.PI);
         const th = t0 + dTheta * f;
-        push(a.met + dt * f, { x: r * Math.cos(th), z: r * Math.sin(th) });
+        push(a.met + dt * f, {
+          x: r * Math.cos(th),
+          z: r * Math.sin(th),
+          y: a.y + (b.y - a.y) * f,
+        });
       }
     }
   };
@@ -219,6 +293,28 @@ for (const id of process.argv.slice(2)) {
       waypoints.push({ date: iso(dep, met), x: +p.x.toFixed(4), y: 0, z: +p.z.toFixed(4) });
     }
   }
+  if (tail) {
+    // The ephemeris joins the path at the last encounter. The scene draws the planets in the
+    // ecliptic from their own elements, so the gap between the two at the join (Saturn: 0.05 AU
+    // in the plane, Saturn's own 0.38 AU north of it) is closed over the first year. Z goes to
+    // the scene's y: north of the ecliptic is up, as the flyby offsets above assume.
+    const last = anchors[anchors.length - 1];
+    const metOf = (date: string) =>
+      (Date.parse(`${date}T00:00:00Z`) - Date.parse(`${dep}T00:00:00Z`)) / 86400000;
+    const join = tail.find((r) => Math.abs(metOf(r[0]) - last.met) < 1);
+    if (!join) throw new Error(`${id}: no Horizons point at the last encounter (MET ${last.met})`);
+    for (const [date, x, y, z] of tail) {
+      const met = metOf(date);
+      if (met <= last.met + 1) continue;
+      const w = Math.max(0, 1 - (met - last.met) / 365);
+      waypoints.push({
+        date,
+        x: +(x + w * (last.x - join[1])).toFixed(4),
+        y: +(z - w * join[3]).toFixed(4),
+        z: +(y + w * (last.z - join[2])).toFixed(4),
+      });
+    }
+  }
   const file = {
     id,
     ...(rp ? { ends_at_perihelion_au: rp } : {}),
@@ -227,6 +323,6 @@ for (const id of process.argv.slice(2)) {
   };
   writeFileSync(resolve(OUT, `${id}.json`), JSON.stringify(file, null, 1) + '\n');
   console.log(
-    `${id}: ${anchors.length} anchors (${anchors.map((a) => a.label.split(' ')[0]).join(', ')}), ${waypoints.length} waypoints, ${solved} conic legs, ${estimated} estimated`,
+    `${id}: ${anchors.length} anchors (${anchors.map((a) => a.label.split(' ')[0] || a.body).join(', ')}), ${waypoints.length} waypoints, ${solved} conic legs, ${estimated} estimated`,
   );
 }

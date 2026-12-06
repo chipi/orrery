@@ -26,5 +26,6 @@
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2019-040A",
       "t": "deep"
     }
-  ]
+  ],
+  "linked_missions": ["spektr-rg"]
 }

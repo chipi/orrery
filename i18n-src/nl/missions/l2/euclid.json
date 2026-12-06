@@ -1,0 +1,66 @@
+{
+  "name": "Euclid",
+  "vehicle": "Falcon 9",
+  "payload": "Euclid, 1.988 kg met zijn drijfstof en adapter: een telescoop van 1,2 m die een beeldvormer voor zichtbaar licht en een nabij-infraroodspectrometer en -fotometer voedt",
+  "delta_v": "~12,5 km/s (naar een transfer richting het punt L2 van zon en aarde; schatting)",
+  "type": "ONDERZOEK NAAR HET DONKERE HEELAL · ACTIEF",
+  "first": "De eerste ESA-wetenschapsmissie die haar gegevens naar huis stuurt via de 26 GHz K-band vanaf het punt L2 van zon en aarde",
+  "description": "Euclid, de surveytelescoop van ESA voor donkere materie en donkere energie, verliet Cape Canaveral op een Falcon 9 op 1 juli 2023 om 15:12 UTC. De eerste trap landde ongeveer acht minuten later op het droneschip A Shortfall of Gravitas; de tweede trap voerde twee ontstekingen uit en zette Euclid 41 minuten na de lancering uit, op weg naar het punt L2 van zon en aarde, ongeveer 1,5 miljoen km voorbij de aarde, aan de van de zon afgekeerde kant. De volgende dag voerde hij zijn eerste koerscorrectie uit, 2,14 m/s. In juli verwarmde het team zijn optiek om ijs te verdrijven, schakelde het de instrumenten in en maakte het de eerste testbeelden; ongeveer drie weken na de lancering volgde een tweede, veel kleinere correctie. Euclid had aan het eind geen insertieontsteking nodig: zijn baan voerde hem in een grote halobaan rond L2, en eind juli rekende ESA hem als aangekomen in zijn bestemmingsbaan. Van daaruit brengt hij miljarden sterrenstelsels in kaart om na te gaan hoe donkere materie en donkere energie het heelal hebben gevormd.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCERING",
+      "note": "Falcon 9 vanaf SLC-40, Cape Canaveral, 1 juli 2023, 15:12 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00556,
+      "label": "EERSTE TRAP LANDT",
+      "note": "Op het droneschip A Shortfall of Gravitas, ongeveer 8 min na de lancering.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.02847,
+      "label": "EUCLID SCHEIDT",
+      "note": "Om 15:53 UTC, 41 min na de lancering.",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "KOERSCORRECTIE 1",
+      "note": "2 juli: 2,14 m/s om de lancering bij te stellen.",
+      "type": "nominal"
+    },
+    {
+      "met": 3,
+      "label": "ONTIJZING",
+      "note": "4 tot 8 juli: de optiek verwarmd om ijs te verdrijven.",
+      "type": "nominal"
+    },
+    {
+      "met": 10,
+      "label": "INSTRUMENTEN WAKEN",
+      "note": "11 tot 12 juli: de beeldvormer voor zichtbaar licht ingeschakeld.",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "EERSTE TESTBEELDEN",
+      "note": "15 tot 18 juli: de eerste technische beelden.",
+      "type": "nominal"
+    },
+    {
+      "met": 21,
+      "label": "KOERSCORRECTIE 2",
+      "note": "Ongeveer drie weken na de lancering: 0,19 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 26.37,
+      "label": "BIJ L2",
+      "note": "Eind juli: in zijn halobaan, bereikt zonder insertieontsteking.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "tweede trap van de Falcon 9"
+}

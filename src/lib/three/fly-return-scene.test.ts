@@ -18,8 +18,10 @@ import {
   csmQuat,
   descentRel,
   getAt,
+  halfFov,
   returnCamera,
   returnPose,
+  sceneSunDir,
   tipFromAnchor,
 } from './fly-return-scene';
 
@@ -176,6 +178,56 @@ describe('the J missions (Apollo 15, 16, 17)', () => {
       const cam = returnCamera(RT.subsat + 1, 1.6, pose);
       const c = csmCentreFromAnchor(pose, DEFAULT_RIG);
       expect(cam.pos.clone().sub(c).normalize().dot(bayNormal(pose))).toBeGreaterThan(0.5);
+      // and from the sunlit side (the light of a J mission's scene), so the satellite is not a
+      // dark shape on black
+      const sun = new THREE.Vector3(80, 50, 70).normalize();
+      const side = new THREE.Vector3().crossVectors(bayNormal(pose), new THREE.Vector3(0, 1, 0));
+      expect(cam.pos.clone().sub(c).dot(side) * side.dot(sun)).toBeGreaterThan(0);
+    }
+  });
+  it('the docking close-up opens with the CSM nose and the LM roof both in frame, desktop and phone', () => {
+    for (const p of [profile, load('apollo12'), a15, a16, a17]) {
+      for (const aspect of [1.6, 390 / 844]) {
+        for (const t of [RT.closeUp + 0.05, RT.closeUp + 1]) {
+          const pose = returnPose(t, p);
+          if (pose.shot === 'dock_csm') continue; // Apollo 16: the CSM window view, the nose is behind the lens
+          const cam = returnCamera(t, aspect, pose);
+          const camera = new THREE.PerspectiveCamera(cam.fov, aspect, 0.05, 1e7);
+          camera.position.copy(cam.pos);
+          camera.lookAt(cam.look);
+          camera.updateMatrixWorld();
+          const tip = tipFromAnchor(pose, DEFAULT_RIG);
+          // 2.5 m above the probe tip is the CSM's nose cone; 2 m under the drogue the LM's roof.
+          for (const y of [tip.y + 2.5, DEFAULT_RIG.drogue.y - 2]) {
+            const ndc = new THREE.Vector3(tip.x, y, tip.z).project(camera);
+            expect(Math.abs(ndc.y), `${t} ${aspect} ${pose.shot}`).toBeLessThan(1);
+          }
+        }
+      }
+    }
+  });
+  it('the J-mission docking approaches hold the LM in frame and larger than the default two-shot', () => {
+    const lmSize = (p: ReturnProfile, t: number, aspect: number) => {
+      const pose = returnPose(t, p);
+      const cam = returnCamera(t, aspect, pose);
+      const camera = new THREE.PerspectiveCamera(cam.fov, aspect, 0.05, 1e7);
+      camera.position.copy(cam.pos);
+      camera.lookAt(cam.look);
+      camera.updateMatrixWorld();
+      const lm = DEFAULT_RIG.drogue.clone().add(new THREE.Vector3(0, -1.5, 0));
+      const ndc = lm.clone().project(camera);
+      expect(Math.abs(ndc.x), `${p.missionId} ${t} ${aspect}`).toBeLessThan(0.95);
+      expect(Math.abs(ndc.y), `${p.missionId} ${t} ${aspect}`).toBeLessThan(0.95);
+      // The LM's apparent size: its ~4.3 m width over the frame's narrower side.
+      const { h, v } = halfFov(cam.fov, aspect);
+      return 4.3 / cam.pos.distanceTo(lm) / Math.tan(Math.min(h, v));
+    };
+    for (const aspect of [1.6, 390 / 844]) {
+      for (const t of [RT.approach + 0.5, RT.approach + 3, RT.closeUp - 0.2]) {
+        const base = lmSize(profile, t, aspect);
+        expect(lmSize(a17, t, aspect)).toBeGreaterThan(base * 1.5);
+        lmSize(a15, t, aspect);
+      }
     }
   });
   it('the ascent stage tumbles after Apollo 16 jettisons it, and only then', () => {
@@ -326,6 +378,34 @@ describe('the docking geometry', () => {
   });
 });
 
+// W8-S8 (operator 2026-12-01): "we cannot have scenes in full dark". Apollo 15's TPI frame showed
+// the LM and the CSM as black silhouettes against a sun behind the CSM.
+describe('the rendezvous is lit toward the lens', () => {
+  it('every Apollo, desktop and phone: the lit side of the LM faces the camera through the rendezvous', () => {
+    for (const id of ['apollo11', 'apollo12', 'apollo14', 'apollo15', 'apollo16', 'apollo17']) {
+      const p = load(id);
+      for (const aspect of [1.6, 390 / 844]) {
+        for (const t of times) {
+          const pose = returnPose(t, p);
+          if (pose.shot !== 'rendezvous') continue;
+          const cam = returnCamera(t, aspect, pose);
+          const sun = sceneSunDir(pose.shot, cam, !!p.jMission);
+          const toCam = cam.pos.clone().normalize(); // the LM ascent stage is at the origin
+          expect(sun.dot(toCam), `${id} ${t} ${aspect}`).toBeGreaterThan(0.25);
+        }
+      }
+    }
+  });
+  it('keeps the fixed sun outside the rendezvous', () => {
+    const p = load('apollo15');
+    const pose = returnPose(RT.closeUp + 1, p);
+    const cam = returnCamera(RT.closeUp + 1, 1.6, pose);
+    expect(sceneSunDir(pose.shot, cam, true).toArray()).toEqual(
+      new THREE.Vector3(80, 50, 70).normalize().toArray(),
+    );
+  });
+});
+
 describe('returnCamera', () => {
   it('stays finite, looks at something in front of it, and never goes inside the Moon', () => {
     for (const aspect of [1.6, 0.46]) {
@@ -402,6 +482,7 @@ for (const id of ALL) {
             pose.csmVisible &&
             pose.shot !== 'dock_close' &&
             pose.shot !== 'dock_csm' &&
+            pose.shot !== 'cm_view' && // the view from the CSM: it is behind the lens
             pose.shot !== 'dock_close_low' &&
             pose.shot !== 'dock_orbit' &&
             !pullStart
@@ -414,3 +495,27 @@ for (const id of ALL) {
     }
   });
 }
+
+describe('the view from the CM (W8 shot 9)', () => {
+  it('plays on the terminal beat for Apollo 12 and 14-17, looking down on the LM in frame', () => {
+    for (const id of ['apollo12', 'apollo14', 'apollo15', 'apollo16', 'apollo17']) {
+      const p = load(id);
+      expect(shotFor('terminal', p)).toBe('cm_view');
+      for (const aspect of [1.6, 390 / 844]) {
+        const pose = returnPose(RT.terminal + 2, p);
+        expect(pose.shot).toBe('cm_view');
+        const c = returnCamera(RT.terminal + 2, aspect, pose);
+        const down = Math.asin((c.pos.y - c.look.y) / c.pos.distanceTo(c.look));
+        expect(down).toBeGreaterThan((40 * Math.PI) / 180);
+        const cam = new THREE.PerspectiveCamera(c.fov, aspect, 0.1, 1e7);
+        cam.position.copy(c.pos);
+        cam.lookAt(c.look);
+        cam.updateMatrixWorld(true);
+        const lm = new THREE.Vector3(0, 2, 0).project(cam);
+        expect(Math.abs(lm.x)).toBeLessThan(0.5);
+        expect(Math.abs(lm.y)).toBeLessThan(0.5);
+      }
+    }
+    expect(shotFor('terminal', load('apollo11'))).not.toBe('cm_view');
+  });
+});

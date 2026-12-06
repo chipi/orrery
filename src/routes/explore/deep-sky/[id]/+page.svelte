@@ -6,6 +6,7 @@
   link here too.
 -->
 <script lang="ts">
+  import CasedName from '$lib/components/CasedName.svelte';
   import '$lib/components/entity-page.css';
   import { localHref } from '$lib/locale';
   import * as m from '$lib/paraglide/messages';
@@ -58,7 +59,7 @@
 
   <header>
     <p class="meta">{data.kind}</p>
-    <h1 class="page-title">{data.title}</h1>
+    <h1 class="page-title"><CasedName text={data.title} /></h1>
     <p class="lede page-lead">{obj.fact}</p>
   </header>
 

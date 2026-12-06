@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "Gerald Carr", "surname": "Carr" },
+    { "name": "Edward Gibson", "surname": "Gibson" },
+    { "name": "William Pogue", "surname": "Pogue" }
+  ],
   "name": "Skylab 4",
   "vehicle": "Saturn IB (SA-208)",
-  "payload": "20847 kg lanceermassa; CSM-118 + bemanning van 3 personen",
+  "payload": "20847 kg lanceermassa; CSM-118",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "BEMAND STATION BEMANNING · GEVLOGEN",
   "first": "Langste Skylab-missie — 84 dagen, waarneming van komeet Kohoutek, omstreden \"Skylab-staking\" rustdag",

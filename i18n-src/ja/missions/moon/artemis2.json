@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "リード・ワイズマン", "surname": "ワイズマン" },
+    { "name": "ビクター・グローバー", "surname": "グローバー" },
+    { "name": "クリスティーナ・コック", "surname": "コック" },
+    { "name": "ジェレミー・ハンセン", "surname": "ハンセン" }
+  ],
   "name": "Artemis II",
   "vehicle": "SLS Block 1 + Orion（有人）",
-  "payload": "Orion＋乗員4名（ワイズマン / グローバー / コック / ハンセン）",
+  "payload": "Orion",
   "delta_v": "~3.1 km/s（地球周回軌道から、自由帰還軌道）",
   "type": "有人フライバイ · 飛行済み",
   "first": "Apollo 17（一九七二）以来初の低軌道を超えた有人飛行 — そしてこのプロジェクトの着想源となったミッション",

@@ -42,6 +42,7 @@
   "boosters": {
     "name": "Five-segment SRB",
     "count": 2,
+    "solid": true,
     "wetKg": 726000,
     "dryKg": 98000,
     "thrustSlKN": 13500,

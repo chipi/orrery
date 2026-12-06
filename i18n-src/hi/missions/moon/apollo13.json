@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "जिम लवेल", "surname": "लवेल" },
+    { "name": "जैक स्वाइगर्ट", "surname": "स्वाइगर्ट" },
+    { "name": "फ़्रेड हेज़", "surname": "हेज़" }
+  ],
   "name": "Apollo 13",
   "vehicle": "Saturn V (AS-508)",
   "payload": "44069 kg प्रक्षेपित (CSM Odyssey + LM Aquarius)",

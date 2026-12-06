@@ -5,7 +5,7 @@
   "delta_v": "~7.2 km/s (ion-cruise + 9 gravity assists + MOI)",
   "type": "ORBITER · ACTIVE",
   "first": "First Europe + Japan joint planetary mission; second-ever spacecraft to orbit Mercury (after Messenger)",
-  "description": "Joint ESA / JAXA mission to Mercury, launched 2018-10-20 — named after Italian mathematician Giuseppe (Bepi) Colombo, who designed Mariner 10's multi-flyby trajectory. The 8-year cruise uses 9 gravity assists (Earth 2020, Venus 2020, Venus 2021, then six Mercury flybys 2021–2025) plus continuous ion-electric thrust from the Mercury Transfer Module to bleed off the enormous solar-gravity gradient between Earth and Mercury orbits. Mercury orbit insertion 2026-11-21; science operations begin early 2027 after MTM jettison and separation of the two orbiters — ESA's MPO (planetary surface + composition) and JAXA's Mio (magnetosphere). Tests of general relativity via radio-science range tracking through Mercury's strong solar-gravity environment are also planned.",
+  "description": "Joint ESA / JAXA mission to Mercury, launched 2018-10-20 — named after Italian mathematician Giuseppe (Bepi) Colombo, who designed Mariner 10's multi-flyby trajectory. The 8-year cruise uses 9 gravity assists (Earth 2020, Venus 2020, Venus 2021, then six Mercury flybys 2021–2025) plus continuous ion-electric thrust from the Mercury Transfer Module to bleed off the enormous solar-gravity gradient between Earth and Mercury orbits. The MTM was jettisoned on 2026-09-03 and the stack entered Mercury orbit on 2026-11-21; the two orbiters, ESA's MPO (planetary surface + composition) and JAXA's Mio (magnetosphere), are planned to separate on 9–10 December 2026, with science operations from April 2027. Tests of general relativity via radio-science range tracking through Mercury's strong solar-gravity environment are also planned.",
   "events": [
     {
       "met": 0,
@@ -40,7 +40,7 @@
     {
       "met": 2954,
       "label": "MERCURY ORBIT INSERTION",
-      "note": "MTM jettison + orbiter separation; science operations begin early 2027.",
+      "note": "In orbit on 21 Nov 2026; MPO and Mio separate 9–10 Dec (planned); science from April 2027.",
       "type": "info"
     }
   ]

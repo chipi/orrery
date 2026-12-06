@@ -1,0 +1,48 @@
+{
+  "name": "SPHEREx",
+  "vehicle": "Falcon 9 Block 5",
+  "payload": "SPHEREx, Infrarot-Himmelsdurchmusterungsteleskop, 502 kg, mit den vier Heliophysik-Satelliten PUNCH der NASA auf einem Ring darunter",
+  "delta_v": "~9,8 km/s (polare niedrige Erdumlaufbahn; Schätzung)",
+  "type": "INFRAROT-HIMMELSDURCHMUSTERUNG · AKTIV",
+  "first": "Die erste NASA-Mission, die den ganzen Himmel in 102 Infrarotfarben kartiert, gestartet mit den vier PUNCH-Satelliten",
+  "description": "SPHEREx, das Infrarot-Himmelsdurchmusterungsteleskop der NASA, verließ Vandenberg am 12. März 2025 um 03:10 UTC auf einer Falcon 9 und flog über den Pazifik nach Süden. Der Booster landete etwa acht Minuten später neben der Rampe. Die zweite Stufe flog antriebslos, zündete erneut für etwa 40 Sekunden und setzte SPHEREx 42 Minuten nach dem Start in einer sonnensynchronen polaren Umlaufbahn in etwa 650 km Höhe aus, die es über der Grenze zwischen Tag und Nacht hält, mit etwa 98 Minuten pro Umlauf. Zehn Minuten später wurden die vier PUNCH-Satelliten, die auf einem Ring darunter mitgeflogen waren, paarweise ausgesetzt. SPHEREx warf seine Staubabdeckung am 18. März ab, begann im Mai mit der Kartierung und schloss im Dezember 2025 seine erste Karte des ganzen Himmels ab; drei weitere folgen in der zweijährigen Hauptmission.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Falcon 9 von SLC-4E, Vandenberg, 12. März 2025, 03:10 UTC; nach Süden über den Pazifik.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0054,
+      "label": "BOOSTER LANDET",
+      "note": "B1088, dritter Flug, an der Landing Zone 4, knapp 8 min nach dem Start.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0292,
+      "label": "SPHEREX TRENNT SICH",
+      "note": "42 min nach dem Start, nach einem 40 s langen Neustart der zweiten Stufe in die 650-km-Umlaufbahn.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0365,
+      "label": "PUNCH AUSGESETZT",
+      "note": "Die vier PUNCH-Satelliten verlassen den Ring paarweise nach etwa 52 und 53 min.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.0,
+      "label": "STAUBABDECKUNG ABGEWORFEN",
+      "note": "Am 18. März 2025 abgeworfen; das Teleskop ist offen.",
+      "type": "nominal"
+    },
+    {
+      "met": 281,
+      "label": "ERSTE HIMMELSKARTE",
+      "note": "Im Dezember 2025 fertiggestellt, nach Kartierung seit Mai; drei weitere folgen.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "zweite Stufe der Falcon 9"
+}

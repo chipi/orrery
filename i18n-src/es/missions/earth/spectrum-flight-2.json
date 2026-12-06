@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 2",
+  "vehicle": "Spectrum (vuelo 2)",
+  "payload": "Cinco CubeSats (CyBEEsat, TriSat-S, Platform 6, FramSat-1, SpaceTeamSat1) y el experimento «Let It Go» de Dcubed, que se quedó en la etapa; masas no publicadas",
+  "delta_v": "No publicado; una órbita de transferencia de 180 x 500 km, circularizada a unos 500 km, heliosíncrona",
+  "type": "VUELO DE COHETE ORBITAL · CUBESATS DESPLEGADOS",
+  "first": "El primer lanzamiento a órbita de Isar; la ESA lo llama el primer lanzamiento a órbita desde la Europa continental",
+  "description": "El Spectrum de Isar Aerospace, un cohete de dos etapas de 28 m de altura con nueve motores Aquila en la primera etapa y un Aquila de vacío en la segunda, realizó su segunda misión, «Onward and Upward», desde el Andøya Spaceport, en Noruega, el 5 de septiembre de 2026, despegando a las 20:12 UTC (22:12 hora local), su primer lanzamiento nocturno. El cohete dejó su carga útil en una órbita de transferencia de 180 x 500 km, y la etapa superior la circularizó después a unos 500 km, el objetivo heliosíncrono; los satélites se desplegaron unas dos horas después del despegue. Llevaba cinco CubeSats elegidos a través del DLR Microlauncher Competition, con apoyo de ESA Boost!: CyBEEsat (TU Berlin, Alemania), TriSat-S (Universidad de Maribor, Eslovenia), Platform 6 (EnduroSat, Bulgaria), FramSat-1 (NTNU, Noruega) y SpaceTeamSat1 (TU Wien Space Team, Austria), además del experimento «Let It Go» de Dcubed (Alemania), que no se separó y se quedó en la etapa. La ESA lo llamó el primer lanzamiento a órbita desde la Europa continental. El vuelo 1 se había perdido 30 segundos después del despegue en marzo de 2025; este lanzamiento se canceló varias veces antes en 2026 (un fallo del sistema de fluidos, una fuga, el tiempo y un barco en la zona de exclusión).",
+  "events": [
+    {
+      "met": 0,
+      "label": "DESPEGUE",
+      "note": "Spectrum despega del Andøya Spaceport el 5 de septiembre de 2026, a las 20:12 UTC (22:12 hora local), su primer lanzamiento nocturno.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0833,
+      "label": "SATÉLITES DESPLEGADOS",
+      "note": "Unas dos horas después del despegue se despliegan los cinco CubeSats a unos 500 km (Isar, vía Space.com); el experimento «Let It Go» se queda en la etapa.",
+      "type": "nominal"
+    }
+  ]
+}

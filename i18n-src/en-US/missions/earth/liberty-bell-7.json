@@ -1,7 +1,7 @@
 {
   "name": "Liberty Bell 7 / MR-4",
   "vehicle": "Mercury-Redstone 4 (MR-4)",
-  "payload": "Mercury capsule #11 (1832 kg); Gus Grissom",
+  "payload": "Mercury capsule #11 (1832 kg)",
   "delta_v": "~2.3 km/s (suborbital)",
   "type": "CREWED SUBORBITAL · FLOWN",
   "first": "Second American suborbital flight; hatch malfunction lost the capsule (recovered 1999)",

@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "ガス・グリソム", "surname": "グリソム" }
+  ],
   "name": "Liberty Bell 7 / MR-4",
   "vehicle": "Mercury-Redstone 4 (MR-4)",
-  "payload": "Mercury カプセル #11（1832 kg）；ガス・グリソム",
+  "payload": "Mercury カプセル #11（1832 kg）",
   "delta_v": "~2.3 km/s（弾道飛行）",
   "type": "有人弾道飛行 · 飛行済み",
   "first": "第2次アメリカ人弾道飛行；ハッチの不具合がカプセルを喪失（1999年に回収）",

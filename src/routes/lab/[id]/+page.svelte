@@ -4,6 +4,7 @@
   stays light and the calculator itself is one link away in /lab.
 -->
 <script lang="ts">
+  import CasedName from '$lib/components/CasedName.svelte';
   import '$lib/components/entity-page.css';
   import 'katex/dist/katex.min.css';
   import { localHref } from '$lib/locale';
@@ -50,7 +51,7 @@
     <span>{data.title}</span>
   </nav>
 
-  <h1 class="page-title">{data.title}</h1>
+  <h1 class="page-title"><CasedName text={data.title} /></h1>
 
   {#if data.equation}
     <!-- eslint-disable-next-line svelte/no-at-html-tags -- KaTeX HTML rendered at build from registry LaTeX (author-controlled) -->

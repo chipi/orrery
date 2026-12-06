@@ -1,0 +1,66 @@
+{
+  "name": "Euclid",
+  "vehicle": "Falcon 9",
+  "payload": "Euclid, 1,988 kg with its propellant and adapter: a 1.2 m telescope feeding a visible-light imager and a near-infrared spectrometer and photometer",
+  "delta_v": "~12.5 km/s (to a transfer toward Sun–Earth L2; estimate)",
+  "type": "DARK UNIVERSE SURVEY · ACTIVE",
+  "first": "The first ESA science mission to send its data home on the 26 GHz K-band from Sun–Earth L2",
+  "description": "Euclid, ESA's survey telescope for dark matter and dark energy, left Cape Canaveral on a Falcon 9 on 1 July 2023 at 15:12 UTC. The first stage landed on the drone ship A Shortfall of Gravitas about eight minutes later; the second stage burned twice and released Euclid 41 minutes after liftoff on its way to the Sun–Earth L2 point, about 1.5 million km beyond the Earth on the side away from the Sun. The next day it made its first course correction, 2.14 m/s. In July the team warmed its optics to drive off ice, switched on the instruments and took the first test images; a second, much smaller correction followed about three weeks after launch. Euclid needed no insertion burn at the end: its path led it into a large halo orbit round L2, and by late July ESA counted it as arrived at its destination orbit. From there it maps billions of galaxies to trace how dark matter and dark energy shaped the Universe.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Falcon 9 from SLC-40, Cape Canaveral, 1 July 2023, 15:12 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00556,
+      "label": "FIRST STAGE LANDS",
+      "note": "On the drone ship A Shortfall of Gravitas, about 8 min after liftoff.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.02847,
+      "label": "EUCLID SEPARATES",
+      "note": "At 15:53 UTC, 41 min after liftoff.",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "COURSE CORRECTION 1",
+      "note": "2 July: 2.14 m/s to trim the launch.",
+      "type": "nominal"
+    },
+    {
+      "met": 3,
+      "label": "DE-ICING",
+      "note": "4 to 8 July: the optics warmed to drive off ice.",
+      "type": "nominal"
+    },
+    {
+      "met": 10,
+      "label": "INSTRUMENTS WAKE",
+      "note": "11 to 12 July: the visible-light imager switched on.",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "FIRST TEST IMAGES",
+      "note": "15 to 18 July: the first engineering images.",
+      "type": "nominal"
+    },
+    {
+      "met": 21,
+      "label": "COURSE CORRECTION 2",
+      "note": "About three weeks after launch: 0.19 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 26.37,
+      "label": "AT L2",
+      "note": "Late July: in its halo orbit, reached without an insertion burn.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Falcon 9 second stage"
+}

@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Pete Conrad", "surname": "Conrad" },
+    { "name": "Dick Gordon", "surname": "Gordon" },
+    { "name": "Alan Bean", "surname": "Bean" }
+  ],
   "name": "Apollo 12",
   "vehicle": "Saturn V (AS-507)",
   "payload": "46782 kg lançados (CSM Yankee Clipper (CSM-108) + LM Intrepid (LM-6))",

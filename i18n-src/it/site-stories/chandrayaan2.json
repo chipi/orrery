@@ -1,0 +1,61 @@
+{
+  "intro": "Chandrayaan-2 è stata la seconda missione lunare dell'India: un orbiter, il lander Vikram e il rover Pragyan, lanciati insieme il 22 luglio 2019. Il complesso è entrato in orbita lunare il 20 agosto e Vikram si è separato il 2 settembre. Il 6 settembre 2019 (7 settembre in India) Vikram ha iniziato la discesa propulsa verso un sito vicino al polo sud, tra i crateri Manzinus C e Simpelius N. Nella fase di frenata ha rallentato più di quanto previsto dal progetto, il contatto è stato perso a circa 2,1 km dal suolo ed è atterrato violentemente entro circa 500 m dal bersaglio. L'orbiter non faceva parte dell'atterraggio e continua a funzionare in orbita lunare.",
+  "chapters": [
+    {
+      "id": "hardware",
+      "title": "Equipaggiamento",
+      "subtitle": "Orbiter, lander Vikram e rover Pragyan — 3,85 t al lancio",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/01.webp",
+          "caption": "L'orbiter di Chandrayaan-2 in una camera bianca a Sriharikota prima del lancio. Trasportava otto strumenti ed era stato costruito per mappare la Luna da un'orbita polare di 100 km."
+        },
+        {
+          "src": "/images/missions/chandrayaan2/02.webp",
+          "caption": "Il lander Vikram montato sopra l'orbiter. I due hanno volato come un'unica navicella finché Vikram si è separato in orbita lunare il 2 settembre 2019."
+        },
+        {
+          "src": "/images/fleet-galleries/vikram-cy2/02.webp",
+          "caption": "Vikram con la rampa abbassata. Il rover Pragyan a sei ruote viaggiava dentro il lander e avrebbe dovuto scendere lungo questa rampa dopo il contatto con il suolo."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Lancio",
+      "subtitle": "22 luglio 2019 — GSLV Mk III da Sriharikota",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/05.webp",
+          "caption": "Un GSLV Mk III decolla dalla seconda piattaforma di lancio del Centro spaziale Satish Dhawan. Chandrayaan-2 ha poi alzato la propria orbita attorno alla Terra a gradini prima di partire per la Luna il 14 agosto."
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Avvicinamento",
+      "subtitle": "Orbita lunare dal 20 agosto 2019",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/06.webp",
+          "caption": "La Luna da circa 2.650 km, ripresa il 21 agosto 2019 dalla camera LI4 di Vikram, il giorno dopo l'ingresso della navicella in orbita lunare."
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Superficie",
+      "subtitle": "Sito dell'impatto vicino a 70,9° S — 6 settembre 2019",
+      "images": [
+        {
+          "src": "/images/missions/chandrayaan2/03.webp",
+          "caption": "Il Lunar Reconnaissance Orbiter della NASA ha trovato il sito dello schianto dopo che un dilettante, Shanmuga Subramanian, ha individuato nelle sue immagini il primo frammento di detriti. La mappa indica il punto d'impatto, i detriti (in verde) e il suolo smosso (in blu)."
+        },
+        {
+          "src": "/images/missions/chandrayaan2/04.webp",
+          "caption": "Un rapporto tra immagini LRO precedenti e successive allo schianto mostra il punto d'impatto dai suoi raggi scuri e l'alone chiaro di suolo smosso da Vikram intorno ad esso."
+        }
+      ]
+    }
+  ]
+}

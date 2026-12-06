@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 2",
+  "vehicle": "Spectrum (volo 2)",
+  "payload": "Cinque CubeSats (CyBEEsat, TriSat-S, Platform 6, FramSat-1, SpaceTeamSat1) e l'esperimento «Let It Go» di Dcubed, rimasto sullo stadio; masse non pubblicate",
+  "delta_v": "Non pubblicato; un'orbita di trasferimento di 180 x 500 km, circolarizzata a circa 500 km, eliosincrona",
+  "type": "VOLO DI UN RAZZO ORBITALE · CUBESAT DISPIEGATI",
+  "first": "Il primo lancio in orbita di Isar; l'ESA lo definisce il primo lancio in orbita dall'Europa continentale",
+  "description": "Lo Spectrum di Isar Aerospace, un razzo a due stadi alto 28 m con nove motori Aquila nel primo stadio e un Aquila per il vuoto nel secondo, ha compiuto la sua seconda missione, «Onward and Upward», dallo spazioporto di Andøya, in Norvegia, il 5 settembre 2026, decollando alle 20:12 UTC (22:12 ora locale), il suo primo lancio notturno. Il razzo ha portato il carico utile su un'orbita di trasferimento di 180 x 500 km, e lo stadio superiore l'ha poi circolarizzata a circa 500 km, l'obiettivo eliosincrono; i satelliti sono stati rilasciati circa due ore dopo il decollo. Trasportava cinque CubeSats scelti tramite il DLR Microlauncher Competition, con il sostegno di ESA Boost!: CyBEEsat (TU Berlin, Germania), TriSat-S (Università di Maribor, Slovenia), Platform 6 (EnduroSat, Bulgaria), FramSat-1 (NTNU, Norvegia) e SpaceTeamSat1 (TU Wien Space Team, Austria), più l'esperimento «Let It Go» di Dcubed (Germania), che non si è separato ed è rimasto sullo stadio. L'ESA l'ha definito il primo lancio in orbita dall'Europa continentale. Il volo 1 era andato perso 30 secondi dopo il decollo nel marzo 2025; questo lancio era stato rinviato più volte nel corso del 2026 (un guasto al sistema dei fluidi, una perdita, il meteo e una barca nella zona di esclusione).",
+  "events": [
+    {
+      "met": 0,
+      "label": "DECOLLO",
+      "note": "Spectrum decolla dallo spazioporto di Andøya il 5 settembre 2026, alle 20:12 UTC (22:12 ora locale), il suo primo lancio notturno.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0833,
+      "label": "SATELLITI RILASCIATI",
+      "note": "Circa due ore dopo il decollo i cinque CubeSats vengono rilasciati a circa 500 km (Isar, tramite Space.com); l'esperimento «Let It Go» resta sullo stadio.",
+      "type": "nominal"
+    }
+  ]
+}

@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { ShowcaseModel, ShowcaseRef } from './types';
+import { buildSalyut7, SALYUT7_LEN_M } from '../salyut7-station';
 import { add, box, crinkle, foilSheet, lathe, mat, strut, type Mat } from './kit';
 
 const TAU = Math.PI * 2;
@@ -90,6 +91,28 @@ const PORT_R = 1.05;
 /** Height of the MDA axial docking port face; a CSM docks nose down onto it. */
 export const SKYLAB_AXIAL_PORT = { y: SKY_H };
 
+/** Skylab as the Skylab 2 crew found it, its axial port marked (`userData.dockingPort`): the
+ *  target of the docking scene. */
+export function buildSkylabAsFound(): THREE.Group {
+  const g = buildSkylab({ asFound: true });
+  const port = new THREE.Object3D();
+  port.name = 'docking-port';
+  port.position.y = SKYLAB_AXIAL_PORT.y;
+  g.add(port);
+  g.userData.dockingPort = port;
+  return g;
+}
+
+/** Salyut 7 as it reached orbit on 19 April 1982, forward port up, for its launch in /fly. */
+export function buildSalyut7AtLaunch(): THREE.Group {
+  const st = buildSalyut7({ date: '1982-04-19' });
+  st.rotation.z = Math.PI / 2;
+  const g = new THREE.Group();
+  g.add(st);
+  g.userData.dockingPort = st.userData.dockingPort;
+  return g;
+}
+
 interface ArrayMats {
   frame: Mat;
   cell: Mat;
@@ -137,21 +160,30 @@ function solarBlade(
  * ring, the airlock shroud with its truss, the docking adapter with the axial port, and the
  * Apollo Telescope Mount swung out to the Sun with its four-blade windmill.
  */
-function buildSkylab(): THREE.Group {
+function buildSkylab(opts: { asFound?: boolean } = {}): THREE.Group {
   const g = new THREE.Group();
   const white = mat(0xe3e3de, 0.2, 0.55);
-  const hull = mat(0xd9dad6, 0.45, 0.5);
   const band = mat(0x2a2b2f, 0.3, 0.6);
   const truss = mat(0x9a9da3, 0.7, 0.45);
   const dark = mat(0x16171b, 0.4, 0.6);
   const glass = mat(0x0a0e16, 0.9, 0.12);
   const silver = mat(0xc4c7cc, 0.75, 0.4);
   const nozMat = mat(0x3a3733, 0.6, 0.5, true);
+  // one named group per module, so the /skylab page can pick and list each one
+  const part = (id: string) => {
+    const p = add(g, new THREE.Group());
+    p.name = id;
+    return p;
+  };
+  const ows = part('orbital-workshop');
+  const iu = part('instrument-unit');
+  const am = part('airlock-module');
+  const mda = part('docking-adapter');
 
   // Orbital Workshop: S-IVB tank wall, bare after the micrometeoroid shield tore away
-  cyl(g, mat(0x26272b, 0.3, 0.6, true), SKY_R, SKY_R, 0, 1.7, 64, true);
+  cyl(ows, mat(0x26272b, 0.3, 0.6, true), SKY_R, SKY_R, 0, 1.7, 64, true);
   lathe(
-    g,
+    ows,
     mat(0x3a3b3f, 0.4, 0.55, true),
     [
       [0.0, 0.7],
@@ -163,21 +195,23 @@ function buildSkylab(): THREE.Group {
   );
   for (let i = 0; i < 24; i++) {
     const a = (i / 24) * TAU;
-    strap(g, truss, SKY_R, a, 0.1, 1.65, 0.1, 0.05);
+    strap(ows, truss, SKY_R, a, 0.1, 1.65, 0.1, 0.05);
   }
-  cyl(g, hull, SKY_R, SKY_R, 1.7, OWS_TOP, 64);
-  torus(g, truss, SKY_R + 0.01, 0.05, 1.7);
-  torus(g, truss, SKY_R + 0.01, 0.05, OWS_TOP);
-  for (const y of [5.2, 9.0, 12.4]) torus(g, truss, SKY_R + 0.008, 0.035, y);
+  // the wall the shield had covered, bare and gold-coloured as found (NASA sl2-04-248); the shield
+  // was never replaced, so it stays gold round the parasol and later the twin-pole sail
+  cyl(ows, mat(0xc9a24e, 0.6, 0.35), SKY_R, SKY_R, 1.7, OWS_TOP, 64);
+  torus(ows, truss, SKY_R + 0.01, 0.05, 1.7);
+  torus(ows, truss, SKY_R + 0.01, 0.05, OWS_TOP);
+  for (const y of [5.2, 9.0, 12.4]) torus(ows, truss, SKY_R + 0.008, 0.035, y);
   // tank-wall panel seams and the shield attachment stringers left on it
   for (let i = 0; i < 36; i++) {
     const a = (i / 36) * TAU;
-    strap(g, truss, SKY_R, a, 1.8, OWS_TOP - 0.1, 0.07, 0.04);
+    strap(ows, truss, SKY_R, a, 1.8, OWS_TOP - 0.1, 0.07, 0.04);
   }
   // aft cold-gas thruster quads
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * TAU + Math.PI / 4;
-    const q = add(g, new THREE.Group());
+    const q = add(ows, new THREE.Group());
     q.rotation.y = a;
     box(q, silver, 0.55, 0.4, 0.3, 0, 1.1, SKY_R + 0.14);
     for (const sx of [-1, 1]) {
@@ -201,42 +235,42 @@ function buildSkylab(): THREE.Group {
   }
 
   // instrument unit ring
-  cyl(g, band, SKY_R, SKY_R, OWS_TOP, IU_TOP, 64);
+  cyl(iu, band, SKY_R, SKY_R, OWS_TOP, IU_TOP, 64);
   for (let i = 0; i < 24; i++) {
     const a = (i / 24) * TAU;
-    const p = box(g, white, 0.5, IU_TOP - OWS_TOP - 0.1, 0.02, 0, (OWS_TOP + IU_TOP) / 2, 0);
+    const p = box(iu, white, 0.5, IU_TOP - OWS_TOP - 0.1, 0.02, 0, (OWS_TOP + IU_TOP) / 2, 0);
     p.position.copy(pol(SKY_R + 0.005, a, (OWS_TOP + IU_TOP) / 2));
     p.rotation.y = a;
   }
 
   // Airlock Module: fixed airlock shroud, the truss ring and the cone down to the MDA
-  cyl(g, white, SKY_R, SKY_R, IU_TOP, SHROUD_TOP, 64);
-  torus(g, truss, SKY_R + 0.01, 0.05, IU_TOP);
-  torus(g, truss, SKY_R + 0.01, 0.05, SHROUD_TOP);
+  cyl(am, white, SKY_R, SKY_R, IU_TOP, SHROUD_TOP, 64);
+  torus(am, truss, SKY_R + 0.01, 0.05, IU_TOP);
+  torus(am, truss, SKY_R + 0.01, 0.05, SHROUD_TOP);
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * TAU;
-    const p = box(g, truss, 0.14, SHROUD_TOP - IU_TOP, 0.07, 0, (IU_TOP + SHROUD_TOP) / 2, 0);
+    const p = box(am, truss, 0.14, SHROUD_TOP - IU_TOP, 0.07, 0, (IU_TOP + SHROUD_TOP) / 2, 0);
     p.position.copy(pol(SKY_R + 0.02, a, (IU_TOP + SHROUD_TOP) / 2));
     p.rotation.y = a;
   }
-  cyl(g, white, SKY_R, MDA_R, SHROUD_TOP, MDA_BOT, 64);
+  cyl(am, white, SKY_R, MDA_R, SHROUD_TOP, MDA_BOT, 64);
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * TAU;
-    rod(g, truss, pol(SKY_R + 0.02, a, SHROUD_TOP), pol(MDA_R + 0.03, a, MDA_BOT), 0.035);
+    rod(am, truss, pol(SKY_R + 0.02, a, SHROUD_TOP), pol(MDA_R + 0.03, a, MDA_BOT), 0.035);
   }
-  torus(g, truss, MDA_R + 0.02, 0.06, MDA_BOT);
+  torus(am, truss, MDA_R + 0.02, 0.06, MDA_BOT);
   // EVA hatch on the antisolar side, its handrails and a window
-  box(g, dark, 0.9, 0.9, 0.12, 0, 16.6, -SKY_R - 0.04);
-  box(g, silver, 0.7, 0.7, 0.04, 0, 16.6, -SKY_R - 0.1);
-  box(g, silver, 1.1, 0.06, 0.16, 0, 17.2, -SKY_R - 0.06);
-  box(g, silver, 1.1, 0.06, 0.16, 0, 16.0, -SKY_R - 0.06);
+  box(am, dark, 0.9, 0.9, 0.12, 0, 16.6, -SKY_R - 0.04);
+  box(am, silver, 0.7, 0.7, 0.04, 0, 16.6, -SKY_R - 0.1);
+  box(am, silver, 1.1, 0.06, 0.16, 0, 17.2, -SKY_R - 0.06);
+  box(am, silver, 1.1, 0.06, 0.16, 0, 16.0, -SKY_R - 0.06);
 
   // Multiple Docking Adapter
-  cyl(g, white, MDA_R, MDA_R, MDA_BOT, MDA_CONE, 48);
-  for (const y of [21.4, 22.9]) torus(g, truss, MDA_R + 0.01, 0.04, y);
+  cyl(mda, white, MDA_R, MDA_R, MDA_BOT, MDA_CONE, 48);
+  for (const y of [21.4, 22.9]) torus(mda, truss, MDA_R + 0.01, 0.04, y);
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * TAU;
-    const p = box(g, truss, 0.1, MDA_CONE - MDA_BOT - 0.2, 0.04, 0, (MDA_BOT + MDA_CONE) / 2, 0);
+    const p = box(mda, truss, 0.1, MDA_CONE - MDA_BOT - 0.2, 0.04, 0, (MDA_BOT + MDA_CONE) / 2, 0);
     p.position.copy(pol(MDA_R + 0.015, a, (MDA_BOT + MDA_CONE) / 2));
     p.rotation.y = a;
   }
@@ -246,24 +280,24 @@ function buildSkylab(): THREE.Group {
     [0.9, -MDA_R + 0.03],
     [-0.9, -MDA_R + 0.03],
   ]) {
-    box(g, truss, 0.82, 0.62, 0.05, x, 21.0, z - 0.01);
-    box(g, glass, 0.7, 0.5, 0.06, x, 21.0, z);
+    box(mda, truss, 0.82, 0.62, 0.05, x, 21.0, z - 0.01);
+    box(mda, glass, 0.7, 0.5, 0.06, x, 21.0, z);
   }
   // contingency radial port
-  const side = add(g, new THREE.Group());
+  const side = add(mda, new THREE.Group());
   side.position.set(-MDA_R, 22.3, 0);
   side.rotation.z = Math.PI / 2;
   cyl(side, silver, 0.55, 0.55, 0, 0.22, 32);
   cyl(side, dark, 0.4, 0.4, 0.2, 0.24, 32);
   // axial port: shoulder cone, collar and the docking face at SKY_H
-  cyl(g, white, MDA_R, PORT_R, MDA_CONE, 24.95, 48);
-  cyl(g, silver, PORT_R, PORT_R, 24.95, SKY_H, 48);
-  cyl(g, dark, PORT_R - 0.18, PORT_R - 0.18, SKY_H - 0.06, SKY_H - 0.04, 32);
-  torus(g, dark, PORT_R - 0.05, 0.03, SKY_H - 0.04);
+  cyl(mda, white, MDA_R, PORT_R, MDA_CONE, 24.95, 48);
+  cyl(mda, silver, PORT_R, PORT_R, 24.95, SKY_H, 48);
+  cyl(mda, dark, PORT_R - 0.18, PORT_R - 0.18, SKY_H - 0.06, SKY_H - 0.04, 32);
+  torus(mda, dark, PORT_R - 0.05, 0.03, SKY_H - 0.04);
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * TAU;
     box(
-      g,
+      mda,
       dark,
       0.08,
       0.05,
@@ -275,7 +309,9 @@ function buildSkylab(): THREE.Group {
   }
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * TAU;
-    box(g, silver, 0.14, 0.04, 0.3, 0, SKY_H - 0.045, 0).position.copy(pol(0.5, a, SKY_H - 0.045));
+    box(mda, silver, 0.14, 0.04, 0.3, 0, SKY_H - 0.045, 0).position.copy(
+      pol(0.5, a, SKY_H - 0.045),
+    );
   }
 
   // OWS solar wing: the one array that deployed, out on +x, face toward the Sun
@@ -287,7 +323,8 @@ function buildSkylab(): THREE.Group {
   const wingY = 6.2;
   const wingLen = 10.3;
   const wingW = 6.4;
-  const wing = add(g, new THREE.Group());
+  const wing = add(ows, new THREE.Group());
+  wing.name = 'ows-wing';
   wing.position.set(SKY_R - 0.05, wingY, 0);
   solarBlade(wing, wingMats, 0.1, wingLen, wingW, 4);
   for (const dy of [-wingW / 2 - 0.05, wingW / 2 + 0.05]) {
@@ -295,8 +332,20 @@ function buildSkylab(): THREE.Group {
   }
   for (const dy of [-wingW / 2, wingW / 2]) box(wing, silver, 0.5, 0.35, 0.3, 0.2, dy, 0);
   wing.userData.solarArray = true;
+  if (opts.asFound) {
+    // As the Skylab 2 crew found it (25 May 1973): the wing's beam still folded down the hull,
+    // held a few degrees open by a strap of the torn shield (NASA: "only partially deployed due
+    // to debris"); freed on 7 June. The beam's length and its 8 deg are ESTIMATES.
+    wing.visible = false;
+    const beam = add(ows, new THREE.Group());
+    beam.name = 'ows-wing-jammed';
+    beam.position.set(SKY_R + 0.1, 1.6, 0);
+    beam.rotation.z = -0.14;
+    box(beam, wingMats.frame, 0.45, 9.4, 1.3, 0.22, 4.7, 0);
+    box(beam, truss, 0.5, 0.12, 1.4, 0.22, 9.4, 0);
+  }
   // stump of the wing that was torn off at launch, on -x
-  const stump = add(g, new THREE.Group());
+  const stump = add(ows, new THREE.Group());
   stump.position.set(-(SKY_R - 0.05), wingY, 0);
   stump.rotation.y = Math.PI;
   for (const dy of [-wingW / 2, wingW / 2]) {
@@ -305,32 +354,44 @@ function buildSkylab(): THREE.Group {
     box(stump, dark, 0.06, 0.2, 0.2, 1.5, dy, 0);
   }
 
-  // Skylab parasol (SL-2): 6.7 x 7.3 m canopy ~0.2 m over the sun-side tank wall, crinkled
+  // Skylab parasol (SL-2): 6.7 x 7.3 m canopy ~0.2 m over the sun-side tank wall, crinkled; put out
+  // through the scientific airlock the day after the crew arrived, so not on the station they found
   const parasolY = 8.5;
+  const parasol = add(ows, new THREE.Group());
+  parasol.name = 'parasol';
+  parasol.visible = !opts.asFound;
   const canopy = mat(0xcf9a35, 0.4, 0.55, true);
   const sheet = foilSheet(canopy, 6.7, 7.3, 0.09);
   sheet.position.set(0, parasolY, SKY_R + 0.2);
-  g.add(sheet);
+  parasol.add(sheet);
   for (const sx of [-1, 1]) {
-    box(g, truss, 0.08, 7.3, 0.06, sx * 3.35, parasolY, SKY_R + 0.2);
+    box(parasol, truss, 0.08, 7.3, 0.06, sx * 3.35, parasolY, SKY_R + 0.2);
   }
-  for (const sy of [-1, 1]) box(g, truss, 6.7, 0.08, 0.06, 0, parasolY + sy * 3.65, SKY_R + 0.2);
+  for (const sy of [-1, 1])
+    box(parasol, truss, 6.7, 0.08, 0.06, 0, parasolY + sy * 3.65, SKY_R + 0.2);
   const hub = new THREE.Vector3(0, parasolY, SKY_R + 0.2);
   for (const sx of [-1, 1]) {
     for (const sy of [-1, 1]) {
-      rod(g, truss, hub, new THREE.Vector3(sx * 3.3, parasolY + sy * 3.6, SKY_R + 0.21), 0.04);
+      rod(
+        parasol,
+        truss,
+        hub,
+        new THREE.Vector3(sx * 3.3, parasolY + sy * 3.6, SKY_R + 0.21),
+        0.04,
+      );
     }
   }
   const hubMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.2, 16), silver);
   hubMesh.rotation.x = Math.PI / 2;
   hubMesh.position.copy(hub).setZ(SKY_R + 0.12);
-  g.add(hubMesh);
+  parasol.add(hubMesh);
 
   // Apollo Telescope Mount, swung out radial on the sun side of the airlock shroud
   const atmY = 16.85;
   const rackZ0 = 3.4;
   const rackZ1 = 7.0; // 3.6 m rack
   const atm = add(g, new THREE.Group());
+  atm.name = 'telescope-mount';
   atm.position.set(0, atmY, 0);
   const rackMat = mat(0x8c8f96, 0.7, 0.5);
   const foil = mat(0xb48a3c, 0.75, 0.4, true);
@@ -443,6 +504,26 @@ const WIKI = (title: string, what: string): ShowcaseRef => ({
 });
 
 export const SHOWCASE: Record<string, ShowcaseModel> = {
+  'salyut-7': {
+    // the lone station after the last array extensions (2 Aug 1985), forward port up
+    build: () => {
+      const st = buildSalyut7({ date: '1985-08-02' });
+      st.rotation.z = Math.PI / 2;
+      st.updateMatrixWorld(true);
+      st.position.y = -new THREE.Box3().setFromObject(st).min.y;
+      const g = new THREE.Group();
+      g.add(st);
+      return g;
+    },
+    heightM: SALYUT7_LEN_M,
+    diameterM: 4.15,
+    refs: [
+      {
+        l: 'NASA RP-1357 Mir Hardware Heritage §2.8 — Salyut 7 about 16 m long, 4.15 m across, three arrays 17 m across (51 m²), two ports; §2.7.2 the aft port through a small intermediate compartment; §2.2.2 Salyut 1 section sizes',
+        u: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mhh/mirhh-part2.pdf',
+      },
+    ],
+  },
   skylab: {
     build: buildSkylab,
     heightM: SKY_H,

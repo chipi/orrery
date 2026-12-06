@@ -1,0 +1,41 @@
+{
+  "name": "Buran 1K1",
+  "vehicle": "Energia / Buran",
+  "payload": "Uncrewed; in the payload bay a block of extra instruments with telemetry equipment and extra batteries",
+  "delta_v": "~9.4 km/s (LEO)",
+  "type": "UNCREWED ORBITAL TEST · FLOWN",
+  "first": "The only spaceflight of a Buran orbiter, launched, flown and landed with no one aboard",
+  "description": "Buran 1K1 was the only spaceflight of the Soviet Buran orbiter, flown with no one aboard. An Energia rocket lifted it from Site 110 at Baikonur on 15 November 1988 at 06:00 Moscow time (03:00 UTC), under a storm warning of fog and wind gusting to 20 m/s. Eight minutes later Buran left the spent core 115 km up and lit its own engine twice to reach an orbit of about 250 by 260 km, inclined 51.6 degrees. On its second revolution it fired again over the Pacific, entered the atmosphere over the Atlantic and flew back to Baikonur under its own computers. Choosing its own path, it swung round to the north of the runway, came back onto the final course and landed at Yubileyniy into a gusting crosswind at 09:24:42 Moscow time, about 205 minutes after liftoff. Its braking parachutes opened, and it stopped after a roll of about 1.6 km, a few metres from the centre line. It never flew again: the programme was cancelled in 1993, and this orbiter was destroyed in 2002 when its hangar roof collapsed.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LIFTOFF",
+      "note": "Energia lifts off from Site 110 at Baikonur, 06:00 Moscow time (03:00 UTC), 15 November 1988.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0056,
+      "label": "BURAN SEPARATES",
+      "note": "Eight minutes after liftoff, 115 km up, Buran leaves the spent core.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0325,
+      "label": "ORBIT",
+      "note": "The second firing of its own engine brings it to its working orbit, about 250 by 260 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0973,
+      "label": "DEORBIT BURN",
+      "note": "Over the Pacific, 08:20 Moscow time: a 158 s firing slows it by 162 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.1421,
+      "label": "LANDING",
+      "note": "Yubileyniy, Baikonur, 09:24:42 Moscow time, after two revolutions.",
+      "type": "nominal"
+    }
+  ]
+}

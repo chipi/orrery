@@ -9,6 +9,11 @@
 import * as THREE from 'three';
 import { createLayeredStarField } from '$lib/three/star-field.js';
 import { PLANET_ORBIT_R } from '$lib/explore-orbit-radii';
+import { heliocentric, orbitPath, type PlanetId } from '$lib/physics/ephemeris/planets';
+import { julianDay } from '$lib/physics/ephemeris/time';
+import { horizonsOrbitPath, horizonsOrbitPosition } from '$lib/explore/small-bodies';
+import { eclipticToScene } from '$lib/scale';
+export { eclipticToScene };
 
 // ─── Public data types ──────────────────────────────────────────────────────
 
@@ -38,7 +43,6 @@ export type PlanetVisual = {
   color3: number;
   css: string;
   period: number;
-  a0: number;
   inc: number;
   hasRings?: boolean;
   texture: string;
@@ -63,7 +67,6 @@ export const PLANETS: PlanetVisual[] = [
     color3: 0xb5b5b5,
     css: '#b5b5b5',
     period: 0.241,
-    a0: 0.5,
     inc: 7.0,
     axialTiltDeg: 0.034,
     rotationHours: 1407.5,
@@ -80,7 +83,6 @@ export const PLANETS: PlanetVisual[] = [
     color3: 0xe8cda0,
     css: '#e8cda0',
     period: 0.615,
-    a0: 2.1,
     inc: 3.4,
     axialTiltDeg: 177.36,
     rotationHours: -5832.5,
@@ -97,7 +99,6 @@ export const PLANETS: PlanetVisual[] = [
     color3: 0x3a8fcc,
     css: '#4b9cd3', // a3-keep: planet identity colour, palette review at the end
     period: 1.0,
-    a0: 0,
     inc: 0.0,
     axialTiltDeg: 23.4393,
     rotationHours: 23.9345,
@@ -127,7 +128,6 @@ export const PLANETS: PlanetVisual[] = [
     color3: 0xc1440e,
     css: '#c1440e',
     period: 1.881,
-    a0: 1.8,
     inc: 1.85,
     axialTiltDeg: 25.19,
     rotationHours: 24.6229,
@@ -163,7 +163,6 @@ export const PLANETS: PlanetVisual[] = [
     color3: 0xc88b3a,
     css: '#c88b3a',
     period: 11.86,
-    a0: 1.2,
     inc: 1.3,
     axialTiltDeg: 3.13,
     rotationHours: 9.925,
@@ -215,7 +214,6 @@ export const PLANETS: PlanetVisual[] = [
     color3: 0xe4d191,
     css: '#e4d191',
     period: 29.46,
-    a0: 3.5,
     inc: 2.49,
     axialTiltDeg: 26.73,
     rotationHours: 10.656,
@@ -254,7 +252,6 @@ export const PLANETS: PlanetVisual[] = [
     color3: 0x7de8e8, // a3-keep: planet identity colour, palette review at the end
     css: '#7de8e8', // a3-keep: planet identity colour, palette review at the end
     period: 84.01,
-    a0: 5.1,
     inc: 0.77,
     axialTiltDeg: 97.77,
     rotationHours: -17.24,
@@ -317,7 +314,6 @@ export const PLANETS: PlanetVisual[] = [
     color3: 0x3f54ba,
     css: '#3f54ba',
     period: 164.8,
-    a0: 2.8,
     inc: 1.77,
     axialTiltDeg: 28.32,
     rotationHours: 16.11,
@@ -345,7 +341,6 @@ export const PLANETS: PlanetVisual[] = [
     color3: 0xd0b48c,
     css: '#d0b48c',
     period: 247.94,
-    a0: 4.2,
     inc: 17.16,
     axialTiltDeg: 122.53,
     rotationHours: -153.3,
@@ -365,38 +360,40 @@ export const PLANETS: PlanetVisual[] = [
   },
 ];
 
-// ─── J2000 mean longitudes — used by setInitialSimT() ────────────────────────
-
-const MEAN_LON_J2000_DEG: Record<string, number> = {
-  mercury: 252.25,
-  venus: 181.98,
-  earth: 100.46,
-  mars: 355.43,
-  jupiter: 34.4,
-  saturn: 49.94,
-  uranus: 313.23,
-  neptune: 304.88,
-  pluto: 238.93,
-};
-
 const DAYS_PER_YEAR = 365.25;
-const J2000_MS = Date.UTC(2000, 0, 1, 12);
 
-/** A planet's real heliocentric ecliptic longitude at `epochMs`, in radians:
- *  J2000 mean longitude plus mean motion (circular two-body, a few degrees off
- *  for the eccentric ones). Undefined for bodies without a J2000 entry. Shared
- *  by /explore (explore-scene-host) and the AR sky (setInitialSimT). */
-export function realStartAngle(
-  planetId: string,
-  periodYears: number,
+const PLANET_IDS = new Set<string>([
+  'mercury',
+  'venus',
+  'earth',
+  'mars',
+  'jupiter',
+  'saturn',
+  'uranus',
+  'neptune',
+]);
+
+function planetId(id: string): PlanetId {
+  if (!PLANET_IDS.has(id)) throw new Error(`no orbital elements for ${id}`);
+  return id as PlanetId;
+}
+
+/** A /explore body's scene position at `epochMs`: the eight planets from JPL's approximate
+ *  Keplerian elements (Standish), Pluto from its JPL Horizons orbit (the snapshots the small
+ *  bodies use). The only planet model /explore and its AR view use. */
+export function planetScenePosition(id: string, epochMs: number): [number, number, number] {
+  if (id === 'pluto') return horizonsOrbitPosition(id, epochMs);
+  return eclipticToScene(heliocentric(planetId(id), julianDay(new Date(epochMs))));
+}
+
+/** The body's orbit as it stands at `epochMs`, in scene units. */
+export function planetSceneOrbit(
+  id: string,
   epochMs: number,
-  daysPerYear = DAYS_PER_YEAR,
-): number | undefined {
-  const L0 = MEAN_LON_J2000_DEG[planetId];
-  if (L0 === undefined) return undefined;
-  const yrSinceJ2000 = (epochMs - J2000_MS) / (daysPerYear * 86_400_000);
-  const deg = (((L0 + (360 * yrSinceJ2000) / periodYears) % 360) + 360) % 360;
-  return deg * (Math.PI / 180);
+  n = 256,
+): Array<[number, number, number]> {
+  if (id === 'pluto') return horizonsOrbitPath(id, epochMs, n);
+  return orbitPath(planetId(id), julianDay(new Date(epochMs)), n).map(eclipticToScene);
 }
 
 // ─── Public API types ────────────────────────────────────────────────────────
@@ -540,15 +537,11 @@ export function buildSolarSystem(opts: SolarSystemOptions): SolarSystem {
   root.add(stars);
 
   // ── Planet orbit rings ────────────────────────────────────────────────────
+  // The real orbits (JPL elements as they stand today), as on /explore; Pluto keeps a circle.
   for (const p of PLANETS) {
-    const inc = (p.inc * Math.PI) / 180;
     const pts: THREE.Vector3[] = [];
-    for (let i = 0; i <= 128; i++) {
-      const a = (i / 128) * Math.PI * 2;
-      const x = Math.cos(a) * p.orbitR * sc;
-      const zf = Math.sin(a) * p.orbitR * sc;
-      pts.push(new THREE.Vector3(x, zf * Math.sin(inc), zf * Math.cos(inc)));
-    }
+    for (const [x, y, z] of planetSceneOrbit(p.id, Date.now(), 128))
+      pts.push(new THREE.Vector3(x * sc, y * sc, z * sc));
     const mat = track(
       new THREE.LineBasicMaterial({
         color: 0xc0d0ff,
@@ -718,40 +711,24 @@ export function buildSolarSystem(opts: SolarSystemOptions): SolarSystem {
     planetStates.push({ planet: p, group, mesh, satellites, satellitesGroup, haloMesh });
   }
 
-  // Working copy of a0 — mutated by setInitialSimT() without touching PLANETS.
-  const a0: Record<string, number> = {};
-  for (const p of PLANETS) a0[p.id] = p.a0;
-
   // ── Public handle ─────────────────────────────────────────────────────────
 
   const DAYS_PER_YEAR_LOCAL = DAYS_PER_YEAR; // local alias for closure
 
-  function setInitialSimT(simT: number, epochMs = Date.now()): void {
-    // Anchor planet start-angles to the real sky at the given simT offset.
-    const at = epochMs + simT * DAYS_PER_YEAR_LOCAL * 86_400_000;
-    for (const p of PLANETS) {
-      const angle = realStartAngle(p.id, p.period, at, DAYS_PER_YEAR_LOCAL);
-      if (angle !== undefined) a0[p.id] = angle;
-    }
+  /** The date simT counts from (ms): the planets stand where JPL's elements put them then. */
+  let epoch = Date.now();
+  function setInitialSimT(_simT: number, epochMs = Date.now()): void {
+    epoch = epochMs;
   }
 
   function update(simT: number, dtSeconds: number): void {
     const dt = Math.min(dtSeconds, 0.05);
 
-    // Planet orbital positions + self-spin.
-    // Route math (lines 4500–4508 of explore/+page.svelte):
-    //   angle = a0 + 2π * simT / period
-    //   x = cos(angle) * orbitR
-    //   zf = sin(angle) * orbitR
-    //   group.position = (x, zf*sin(inc), zf*cos(inc))
-    //   mesh.rotation.y += 0.005  (every frame, not gated on simT)
+    // Planet positions (the elements on the sim date, as on /explore) + self-spin.
     for (const ps of planetStates) {
       const p = ps.planet;
-      const inc = (p.inc * Math.PI) / 180;
-      const angle = a0[p.id] + (2 * Math.PI * simT) / p.period;
-      const x = Math.cos(angle) * p.orbitR * sc;
-      const zf = Math.sin(angle) * p.orbitR * sc;
-      ps.group.position.set(x, zf * Math.sin(inc), zf * Math.cos(inc));
+      const [x, y, z] = planetScenePosition(p.id, epoch + simT * DAYS_PER_YEAR_LOCAL * 86_400_000);
+      ps.group.position.set(x * sc, y * sc, z * sc);
       // Self-spin uses dt (not simT) so bodies spin even when sim is paused.
       // Route uses a fixed 0.005 rad/frame at ~60 fps ≈ 0.3 rad/s.
       ps.mesh.rotation.y += 0.3 * dt;

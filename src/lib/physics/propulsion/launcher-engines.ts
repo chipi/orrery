@@ -98,6 +98,18 @@ export const LAUNCHER_ENGINES: Record<string, LauncherEngineSpec> = {
       S('S-IVB (Stage 3)', 'J-2', 1, 1, 'single'),
     ],
   },
+  'saturn-v-skylab': {
+    name: 'Saturn V (SA-513, Skylab)',
+    agency: 'NASA',
+    confidence: 'high',
+    sources: ['https://ibiblio.org/apollo/Documents/lvfea-SA513-Skylab1.pdf'],
+    stages: [
+      S('S-IC (Stage 1)', 'F-1', 5, 1, 'cross-5'),
+      S('S-II (Stage 2)', 'J-2', 5, 1, 'cross-5', {
+        note: 'No S-IVB: the Skylab workshop, built from one, rode in its place under the payload shroud.',
+      }),
+    ],
+  },
   'saturn-ib': {
     name: 'Saturn IB',
     agency: 'NASA',
@@ -435,6 +447,23 @@ export const LAUNCHER_ENGINES: Record<string, LauncherEngineSpec> = {
       }),
     ],
   },
+  energia: {
+    name: 'Energia',
+    agency: 'Roscosmos',
+    confidence: 'high',
+    sources: [
+      'https://en.wikipedia.org/wiki/Energia_(rocket)',
+      'https://en.wikipedia.org/wiki/RD-170',
+      'https://en.wikipedia.org/wiki/RD-0120',
+    ],
+    stages: [
+      S('Block A ×4', 'RD-170', 4, 4, 'per-booster', { boosterCount: 4 }),
+      S('Block Ts (core)', 'RD-0120', 4, 1, 'quad'),
+      S('Buran ODU', 'ODU orbital manoeuvring engine', 2, 1, 'pair', {
+        note: 'Two orbital manoeuvring engines in the orbiter tail (not ascent thrust); the first flight used one.',
+      }),
+    ],
+  },
   'sls-block-1': {
     name: 'SLS Block 1',
     agency: 'NASA',
@@ -550,6 +579,42 @@ export const LAUNCHER_ENGINES: Record<string, LauncherEngineSpec> = {
       S('Stage 1', 'Viking 5', 4, 1, 'quad'),
       S('Stage 2', 'Viking 4', 1, 1, 'single'),
       S('Stage 3', 'HM7', 1, 1, 'single'),
+    ],
+  },
+  vega: {
+    name: 'Vega',
+    agency: 'ESA / Avio',
+    confidence: 'high',
+    sources: [
+      'https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Vega_launcher',
+      'https://en.wikipedia.org/wiki/Vega_(rocket)',
+      'https://en.wikipedia.org/wiki/P80_(rocket_stage)',
+      'https://en.wikipedia.org/wiki/Zefiro_(rocket_stage)',
+    ],
+    stages: [
+      S('P80 (Stage 1)', 'P80 (solid)', 1, 1, 'single'),
+      S('Zefiro 23 (Stage 2)', 'Zefiro 23 (solid)', 1, 1, 'single'),
+      S('Zefiro 9 (Stage 3)', 'Zefiro 9 (solid)', 1, 1, 'single'),
+      S('AVUM (Stage 4)', 'RD-843', 1, 1, 'single', { note: 'UDMH / N2O4, 2.45 kN, restartable.' }),
+    ],
+  },
+  'vega-c': {
+    name: 'Vega C',
+    agency: 'ESA / Avio',
+    confidence: 'high',
+    sources: [
+      'https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Vega-C',
+      'https://en.wikipedia.org/wiki/Vega_C',
+      'https://en.wikipedia.org/wiki/P120C',
+      'https://en.wikipedia.org/wiki/Zefiro_(rocket_stage)',
+    ],
+    stages: [
+      S('P120C (Stage 1)', 'P120C (solid)', 1, 1, 'single'),
+      S('Zefiro 40 (Stage 2)', 'Zefiro 40 (solid)', 1, 1, 'single'),
+      S('Zefiro 9 (Stage 3)', 'Zefiro 9 (solid)', 1, 1, 'single'),
+      S('AVUM+ (Stage 4)', 'RD-843', 1, 1, 'single', {
+        note: 'UDMH / N2O4, 2.42 kN, restartable.',
+      }),
     ],
   },
   h3: {

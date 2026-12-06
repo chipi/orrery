@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "Randy Bresnik", "surname": "Bresnik" },
+    { "name": "Luca Parmitano", "surname": "Parmitano" },
+    { "name": "Frank Rubio", "surname": "Rubio" },
+    { "name": "Andre Douglas", "surname": "Douglas" }
+  ],
   "name": "Artemis III",
   "vehicle": "SLS Block 1 (avec un adaptateur non propulsif à la place de l'étage supérieur)",
-  "payload": "Orion + équipage de 4 personnes ; rendez-vous et amarrage avec des atterrisseurs précurseurs Starship et Blue Moon en orbite terrestre basse",
+  "payload": "Orion ; rendez-vous et amarrage avec des atterrisseurs précurseurs Starship et Blue Moon en orbite terrestre basse",
   "delta_v": "~9,4 km/s (jusqu'en LEO)",
   "type": "VOL D'ESSAI EN ÉQUIPAGE · PRÉVUE",
   "first": "Premier essai en équipage des atterrisseurs lunaires commerciaux — Orion prévoit de s'amarrer à l'un d'eux ou aux deux en orbite terrestre",

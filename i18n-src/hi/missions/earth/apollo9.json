@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "जेम्स मैकडिविट", "surname": "मैकडिविट" },
+    { "name": "डेविड स्कॉट", "surname": "स्कॉट" },
+    { "name": "रस्टी श्वाइकार्ट", "surname": "श्वाइकार्ट" }
+  ],
   "name": "Apollo 9",
   "vehicle": "Saturn V (AS-504)",
   "payload": "43196 kg प्रक्षेपित (CSM Gumdrop (CSM-104) + LM Spider (LM-3))",

@@ -17,7 +17,7 @@ import {
   readSync,
   closeSync,
 } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { isAllowedLicense } from './license-allowlist.js';
 // Plain .mjs shared enumerator (scripts/site-routes.mjs pattern; JSDoc-typed).
 import { canonicalCardTargets, aliasStubTargets } from './card-targets.mjs';
@@ -148,6 +148,15 @@ const issVisitorSchema = loadSchema('iss-visitor.schema.json');
 const tiangongModuleSchema = loadSchema('tiangong-module.schema.json');
 const tiangongModuleOverlaySchema = loadSchema('tiangong-module-overlay.schema.json');
 const tiangongVisitorSchema = loadSchema('tiangong-visitor.schema.json');
+const mirModuleSchema = loadSchema('mir-module.schema.json');
+const mirModuleOverlaySchema = loadSchema('mir-module-overlay.schema.json');
+const mirVisitorSchema = loadSchema('mir-visitor.schema.json');
+const skylabModuleSchema = loadSchema('skylab-module.schema.json');
+const skylabModuleOverlaySchema = loadSchema('skylab-module-overlay.schema.json');
+const skylabVisitorSchema = loadSchema('skylab-visitor.schema.json');
+const salyut7ModuleSchema = loadSchema('salyut-7-module.schema.json');
+const salyut7ModuleOverlaySchema = loadSchema('salyut-7-module-overlay.schema.json');
+const salyut7VisitorSchema = loadSchema('salyut-7-visitor.schema.json');
 // PRD-008 / ADR-034 — /science encyclopedia.
 const scienceSectionSchema = loadSchema('science-section.schema.json');
 const scienceSectionOverlaySchema = loadSchema('science-section-overlay.schema.json');
@@ -201,6 +210,15 @@ const validateIssVisitors = ajv.compile(issVisitorSchema);
 const validateTiangongModules = ajv.compile(tiangongModuleSchema);
 const validateTiangongModuleOverlay = ajv.compile(tiangongModuleOverlaySchema);
 const validateTiangongVisitors = ajv.compile(tiangongVisitorSchema);
+const validateMirModules = ajv.compile(mirModuleSchema);
+const validateMirModuleOverlay = ajv.compile(mirModuleOverlaySchema);
+const validateMirVisitors = ajv.compile(mirVisitorSchema);
+const validateSkylabModules = ajv.compile(skylabModuleSchema);
+const validateSkylabModuleOverlay = ajv.compile(skylabModuleOverlaySchema);
+const validateSkylabVisitors = ajv.compile(skylabVisitorSchema);
+const validateSalyut7Modules = ajv.compile(salyut7ModuleSchema);
+const validateSalyut7ModuleOverlay = ajv.compile(salyut7ModuleOverlaySchema);
+const validateSalyut7Visitors = ajv.compile(salyut7VisitorSchema);
 const validateScienceSection = ajv.compile(scienceSectionSchema);
 const validateScienceSectionOverlay = ajv.compile(scienceSectionOverlaySchema);
 const validateScienceTabIntro = ajv.compile(scienceTabIntroSchema);
@@ -738,6 +756,12 @@ validateFile(join(DATA_ROOT, 'universe', 'black-holes.json'), validateBlackHoles
 validateFile(join(DATA_ROOT, 'iss-visitors.json'), validateIssVisitors);
 validateFile(join(DATA_ROOT, 'tiangong-modules.json'), validateTiangongModules);
 validateFile(join(DATA_ROOT, 'tiangong-visitors.json'), validateTiangongVisitors);
+validateFile(join(DATA_ROOT, 'mir-modules.json'), validateMirModules);
+validateFile(join(DATA_ROOT, 'mir-visitors.json'), validateMirVisitors);
+validateFile(join(DATA_ROOT, 'skylab-modules.json'), validateSkylabModules);
+validateFile(join(DATA_ROOT, 'skylab-visitors.json'), validateSkylabVisitors);
+validateFile(join(DATA_ROOT, 'salyut-7-modules.json'), validateSalyut7Modules);
+validateFile(join(DATA_ROOT, 'salyut-7-visitors.json'), validateSalyut7Visitors);
 // ADR-046 Milestone C: image provenance + license waivers.
 validateFile(join(DATA_ROOT, 'image-provenance.json'), validateImageProvenance);
 validateFile(join(DATA_ROOT, 'license-waivers.json'), validateLicenseWaivers);
@@ -812,6 +836,9 @@ for (const f of [
   'planet-galleries',
   'small-body-galleries',
   'tiangong-galleries',
+  'mir-galleries',
+  'skylab-galleries',
+  'salyut-7-galleries',
 ]) {
   validateFile(join(DATA_ROOT, `${f}.json`), validateGalleryCounts);
 }
@@ -830,6 +857,9 @@ for (const f of [
   'stars',
   'black-holes',
   'tiangong-modules',
+  'mir-modules',
+  'skylab-modules',
+  'salyut-7-modules',
 ]) {
   validateFile(join(DATA_ROOT, `${f}-hero-overrides.json`), validateHeroOverrides);
 }
@@ -1493,6 +1523,24 @@ if (existsSync(i18nDir)) {
     for (const dest of missionDataDirs) {
       for (const file of listJson(join(i18nDir, locale, 'missions', dest))) {
         validateFile(file, validateMissionOverlay);
+        // The overlay localizes the record's crew by position and its payload only where it has
+        // one: a payload line the record dropped (people are crew) would come back translated.
+        const basePath = join(DATA_ROOT, 'missions', dest, basename(file));
+        if (!existsSync(basePath)) continue;
+        const base = readJson(basePath) as { payload?: unknown; crew?: unknown[] };
+        const ov = readJson(file) as { payload?: unknown; crew?: unknown[] };
+        const bad: string[] = [];
+        if (ov.payload !== undefined && base.payload === undefined)
+          bad.push('payload in the overlay, none in the record');
+        if (ov.crew !== undefined && ov.crew.length !== (base.crew?.length ?? 0))
+          bad.push(`crew: ${ov.crew.length} names for ${base.crew?.length ?? 0} in the record`);
+        if (base.crew && locale !== 'en-US' && ov.crew === undefined)
+          bad.push('crew in the record, no localized names');
+        if (bad.length) {
+          failed += bad.length;
+          console.error(`\n  ✗ ${file}`);
+          for (const p of bad) console.error(`      ${p}`);
+        }
       }
     }
     // Rocket overlays
@@ -1555,6 +1603,24 @@ if (existsSync(i18nDir)) {
       for (const file of listJson(tiangongVisitorOvDir)) {
         validateFile(file, validateTiangongModuleOverlay);
       }
+    }
+    // Mir module and visitor overlays (the /mir page; same shape as Tiangong's)
+    for (const sub of ['mir-modules', 'mir-visitors']) {
+      const dir = join(i18nDir, locale, sub);
+      if (existsSync(dir))
+        for (const file of listJson(dir)) validateFile(file, validateMirModuleOverlay);
+    }
+    // Skylab module and visitor overlays (the /skylab page; the same shape)
+    for (const sub of ['skylab-modules', 'skylab-visitors']) {
+      const dir = join(i18nDir, locale, sub);
+      if (existsSync(dir))
+        for (const file of listJson(dir)) validateFile(file, validateSkylabModuleOverlay);
+    }
+    // Salyut 7 module and visitor overlays (the /salyut-7 page; the same shape)
+    for (const sub of ['salyut-7-modules', 'salyut-7-visitors']) {
+      const dir = join(i18nDir, locale, sub);
+      if (existsSync(dir))
+        for (const file of listJson(dir)) validateFile(file, validateSalyut7ModuleOverlay);
     }
     // Fleet overlays per locale (PRD-012 v0.2 Phase G). Nested by
     // category subdirectory matching static/data/fleet/{category}/{id}.json.

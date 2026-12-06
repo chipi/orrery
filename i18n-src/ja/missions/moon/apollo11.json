@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "ニール・アームストロング", "surname": "アームストロング" },
+    { "name": "マイケル・コリンズ", "surname": "コリンズ" },
+    { "name": "バズ・オルドリン", "surname": "オルドリン" }
+  ],
   "name": "Apollo 11",
   "vehicle": "Saturn V (AS-506)",
   "payload": "打上げ質量 46782 kg（CSM Columbia + LM Eagle）",
@@ -29,7 +34,7 @@
     {
       "met": 4.25,
       "label": "接地",
-      "note": "月着陸船 Eagle が静かの海に着陸 1969-07-20 20:17:40 UTC。",
+      "note": "月着陸船 Eagle が静かの海に着陸 1969-07-20 20:17:40 UTC。アームストロング:「ヒューストン、こちら静かの基地。Eagle は着陸した」。",
       "type": "nominal"
     },
     {

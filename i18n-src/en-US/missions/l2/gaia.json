@@ -1,0 +1,54 @@
+{
+  "name": "Gaia",
+  "vehicle": "Soyuz-STB/Fregat-MT",
+  "payload": "Gaia, 2,034 kg at liftoff: two telescopes sharing one focal plane of 106 CCDs, behind a 10.5 m sunshield",
+  "delta_v": "~12.5 km/s (to a transfer toward Sun–Earth L2; estimate)",
+  "type": "MILKY WAY STAR MAP · FLOWN",
+  "first": "Built what ESA calls the largest and most precise 3D map of the Milky Way",
+  "description": "Gaia, ESA's star-mapping observatory, left Kourou in French Guiana on a Soyuz with a Fregat upper stage on 19 December 2013 at 09:12 UTC. The Fregat burned twice, with a coast of about nine minutes between, and released Gaia 42 minutes after liftoff on its way to the Sun–Earth L2 point, about 1.5 million km beyond the Earth on the side away from the Sun. About an hour and a half after launch Gaia had turned to the Sun and unfolded its 10.5 m sunshield in a ten-minute automatic sequence, and on 20 December a 23.5 m/s manoeuvre trimmed the launch. Unlike Webb and Euclid, Gaia had a large burn to make at the end: an almost two-hour firing on the night of 7 January 2014 and a small one on 14 January, 166.3 m/s together, put it into a Lissajous orbit round L2. From there it charted nearly two billion objects, most of them stars of our Galaxy, measuring the distances and motions of most of them, until ESA switched it off in March 2025.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Soyuz-STB/Fregat-MT (VS06) from the ELS pad, Kourou, 19 December 2013, 09:12 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.001366,
+      "label": "BOOSTERS SEPARATE",
+      "note": "The four strap-on boosters dropped away 1 min 58 s after liftoff.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.029155,
+      "label": "GAIA SEPARATES",
+      "note": "41 min 59 s after liftoff, after two Fregat burns.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0611,
+      "label": "SUNSHIELD DEPLOYED",
+      "note": "Unfolded in 10 min, done about 88 min after launch.",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "COURSE CORRECTION",
+      "note": "20 December: 23.5 m/s to trim the launch.",
+      "type": "nominal"
+    },
+    {
+      "met": 19.5,
+      "label": "L2 INSERTION BURN",
+      "note": "Night of 7 January 2014: an almost two-hour firing.",
+      "type": "nominal"
+    },
+    {
+      "met": 26.26,
+      "label": "INSERTION COMPLETE",
+      "note": "14 January, about 15:30 UTC: 166.3 m/s in all.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Fregat upper stage"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "SPHEREx",
+  "vehicle": "Falcon 9 Block 5",
+  "payload": "全天红外巡天望远镜SPHEREx，502 kg，下方的环上搭载NASA的四颗日球物理卫星PUNCH",
+  "delta_v": "~9.8 km/s（极地近地轨道；估算）",
+  "type": "全天红外巡天 · 运行中",
+  "first": "NASA首个以102种红外颜色绘制整个天空的任务，与四颗PUNCH卫星一同发射",
+  "description": "NASA的全天红外巡天望远镜SPHEREx于2025年3月12日03:10 UTC搭乘Falcon 9离开范登堡，向南飞越太平洋。约八分钟后，助推器降落在发射台旁。第二级滑行后再次点火约40秒，在发射后42分钟将SPHEREx释放到高度约650 km的太阳同步的极地轨道，使它始终位于昼夜分界线上空，每圈约98分钟。十分钟后，原本搭乘在其下方环上的四颗PUNCH卫星两两释放。SPHEREx于3月18日抛出防尘罩，5月开始测绘，2025年12月完成了第一幅全天地图；在两年的主任务期间还有三幅将陆续完成。",
+  "events": [
+    {
+      "met": 0,
+      "label": "发射",
+      "note": "Falcon 9从SLC-4E升空，范登堡，2025年3月12日03:10 UTC；向南飞越太平洋。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0054,
+      "label": "助推器着陆",
+      "note": "B1088，第三次飞行，在发射后不到8分钟降落于LZ-4。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0292,
+      "label": "SPHEREx分离",
+      "note": "发射后42分钟，第二级为进入650 km轨道再次点火40秒之后。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0365,
+      "label": "PUNCH部署",
+      "note": "四颗PUNCH卫星在约52分钟和53分钟时两两离开环。",
+      "type": "nominal"
+    },
+    {
+      "met": 6.0,
+      "label": "防尘罩抛出",
+      "note": "2025年3月18日抛出，望远镜随之打开。",
+      "type": "nominal"
+    },
+    {
+      "met": 281,
+      "label": "首幅全天地图",
+      "note": "自5月开始测绘，2025年12月完成；还有三幅。",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Falcon 9 第二级"
+}

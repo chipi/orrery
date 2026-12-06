@@ -1,0 +1,42 @@
+{
+  "name": "Biomass",
+  "vehicle": "Vega C (volo VV26)",
+  "payload": "Biomass, satellite radar in banda P per mappare la biomassa delle foreste, con un riflettore dispiegabile di 12 m; 1250 kg compreso il carburante",
+  "delta_v": "~9,8 km/s (orbita terrestre bassa polare; stima)",
+  "type": "RILEVAMENTO DELLE FORESTE CON RADAR IN BANDA P · ATTIVO",
+  "first": "Il primo radar in banda P nello spazio, costruito per misurare il carbonio immagazzinato nelle foreste del mondo",
+  "description": "Biomass, l'Earth Explorer dell'ESA per il carbonio delle foreste, ha lasciato Kourou su un Vega C (volo VV26) il 29 aprile 2025 alle 09:15 UTC. Il satellite si è separato 57 minuti dopo il decollo in un'orbita eliosincrona a circa 666 km, e l'ESA ha ricevuto il suo primo segnale alle 10:28 UTC. Il 7 maggio il suo riflettore a rete di 12 m, portato su un braccio di 7,5 m che si è aperto in tre stadi nell'arco di tre giorni, era completamente dispiegato. Biomass porta il primo radar in banda P completamente polarimetrico nello spazio; la lunga lunghezza d'onda attraversa la chioma della foresta. L'ESA ha diffuso le prime immagini il 23 giugno 2025, tra cui l'Amazzonia nel nord del Brasile e foreste in Gabon e Indonesia, mentre il satellite era ancora in messa in servizio. L'ESA indica una durata della missione di almeno 5,5 anni.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LANCIO",
+      "note": "Vega C VV26 da Kourou, 29 aprile 2025, 09:15 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0396,
+      "label": "BIOMASS SI SEPARA",
+      "note": "57 min dopo il decollo, in un'orbita eliosincrona a circa 666 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0507,
+      "label": "PRIMO SEGNALE",
+      "note": "Ricevuto alle 10:28 UTC, 73 min dopo il decollo.",
+      "type": "nominal"
+    },
+    {
+      "met": 8,
+      "label": "RIFLETTORE DISPIEGATO",
+      "note": "7 maggio 2025: il riflettore di 12 m sul suo braccio di 7,5 m completamente aperto.",
+      "type": "nominal"
+    },
+    {
+      "met": 55,
+      "label": "PRIME IMMAGINI",
+      "note": "Diffuse il 23 giugno 2025: l'Amazzonia nel nord del Brasile; ancora in messa in servizio.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "stadio superiore AVUM+ del Vega C"
+}

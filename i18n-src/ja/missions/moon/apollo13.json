@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "ジム・ラヴェル", "surname": "ラヴェル" },
+    { "name": "ジャック・スワイガート", "surname": "スワイガート" },
+    { "name": "フレッド・ヘイズ", "surname": "ヘイズ" }
+  ],
   "name": "Apollo 13",
   "vehicle": "Saturn V (AS-508)",
   "payload": "打上げ質量 44069 kg（CSM Odyssey + LM Aquarius）",

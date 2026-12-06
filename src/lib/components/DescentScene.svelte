@@ -15,6 +15,8 @@
   import * as m from '$lib/paraglide/messages';
   import Chip from '$lib/components/Chip.svelte';
   import { hudLabel } from '$lib/orbital/hud-labels';
+  import { advanceLandedHold, LANDED_HOLD_S } from '$lib/fly/landed-hold';
+  import type { Signature } from '$lib/fly/mission-direction';
   import { base } from '$app/paths';
   import {
     createDescentScene,
@@ -23,6 +25,7 @@
   } from '$lib/three/descent-scene';
   import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
   import { preloadDescentModels } from '$lib/three/descent-landers';
+  import { page } from '$app/state';
   import { resolveQualitySync } from '$lib/quality/quality-tier';
   import { createAnimateLoop, type AnimateLoop } from '$lib/three/animate-loop';
   import {
@@ -50,6 +53,9 @@
   import { onLayerChange } from '$lib/science-layers';
   import ScienceChip from '$lib/components/ScienceChip.svelte';
   import FlightPlan from '$lib/components/FlightPlan.svelte';
+  import ShotCaption from '$lib/components/ShotCaption.svelte';
+  import { DESCENT_CAPTIONS } from '$lib/fly/shot-captions';
+  import type { DescentShotKind } from '$lib/orbital/descent-director';
   import { DESCENT_FORCE_LAYER_ENTRIES } from '$lib/orbital/descent-force-layers';
 
   interface DescentDossier {
@@ -85,6 +91,15 @@
      *  (a Moon landing's "Continue: the way home" next to the surface hand-off); `onComplete`
      *  is then the page's business, not fired here. */
     landedActions?: Snippet;
+    /** Real seconds the camera stays on the landed craft before the hand-off (W8 G1); 0 for a
+     *  mission that ended in a loss. */
+    landedHoldS?: number;
+    /** The mission's ADR-101 signature moment (the shadow shot plays in the landed hold). */
+    signature?: Signature | null;
+    /** The landing's beat (flight-beats.ts), told over the landed hold. */
+    landedCaption?: { label?: string; note?: string } | null;
+    /** The rover's roll-off (Chang'e 3's Yutu): captions the egress and the hold after it. */
+    egressCaption?: { label?: string; note?: string } | null;
   }
   let {
     profile,
@@ -98,6 +113,10 @@
     externalClock = false,
     precomputedSummary,
     landedActions,
+    landedHoldS = LANDED_HOLD_S,
+    signature = null,
+    landedCaption = null,
+    egressCaption = null,
   }: Props = $props();
 
   const summary: DescentSummary = $derived(precomputedSummary ?? integrateDescent(profile));
@@ -164,6 +183,7 @@
   let loop: AnimateLoop | undefined;
 
   let liveState = $state<DescentState>(untrack(() => summary.states[0]));
+  let liveShot = $state<DescentShotKind>('wide');
   let flashing = $state(false);
   let flashProgress = $state(0);
   const FLASH_S = 1.2;
@@ -219,9 +239,36 @@
   // scaled to a fixed 840 s because the model's path ran ~100 min; the profiles now fly their
   // sourced timelines — 8 min for Freedom 7, 31 min for Apollo 8's skip — so no scaling.)
   const clockT = $derived(warpDescentTime(t));
+  // The landed captions: touchdown's from contact until the first beat done hours later (the
+  // ramps), the rover's from its egress on; either is a clean frame (flight-beats.ts).
+  const shownCaption = $derived.by(() => {
+    const at = (type: string) => summary.events.find((e) => e.type === type)?.t;
+    const egressT = at('rover_egress');
+    if (egressCaption?.note && egressT != null && (holding || clockT >= egressT))
+      return egressCaption;
+    if (!landedCaption?.note) return null;
+    if (holding) return egressT == null ? landedCaption : null;
+    const tdT = at('touchdown');
+    const laterT = summary.events.find((e) => e.realT != null)?.t;
+    return tdT != null && clockT >= tdT && laterT != null && clockT < laterT ? landedCaption : null;
+  });
+  const cleanFrame = $derived(hudHidden || shownCaption != null);
+  // A landed beat drawn seconds after touchdown but done hours later (Yutu down the ramp 7 h on)
+  // jumps the E+ readout to its real time once it is passed.
+  const metT = $derived.by(() => {
+    let jump = 0;
+    for (const e of summary.events)
+      if (e.realT != null && clockT >= e.t) jump = Math.max(jump, e.realT - e.t);
+    return clockT + jump;
+  });
 
   // Begin the touchdown flash. The real handoff (onComplete) fires when it ends.
   let landed = $state(false);
+  let holding = $state(false);
+  // Invisible until the first frame is drawn: the scene starts only once the models are loaded, and
+  // the opaque panel and HUD before that opened /fly's descent on a dark frame (Apollo 17, storyboard
+  // 4). Until then the frame behind it (the cruise) stays on screen.
+  let painted = $state(false);
   const complete = () => {
     if (done || flashing || landed) return;
     if (landedActions) {
@@ -253,6 +300,7 @@
     const w = container.clientWidth;
     const h = container.clientHeight;
 
+    const quality = resolveQualitySync(page.url);
     sceneObj = createDescentScene({
       aspect: w / h,
       body: mission.body,
@@ -263,11 +311,23 @@
       events: summary.events,
       durationS: summary.states[summary.states.length - 1]?.t,
       peakHeatFlux: summary.peakHeat.flux,
+      shadowMapSize: quality.shadowMapSize,
+      touchdownUtc: profile.touchdownUtc,
+      signature,
+      earthTextureUrl: `${base}/textures/2k_earth_daymap.jpg`,
     });
-    // Hero IBL only on capable GPUs (high+); software-GL / weak renderers skip
-    // the per-frame reflection cost. quality-tier.ts iblEnabled.
+    // Hero IBL and the sun shadow only on capable GPUs (high+); software-GL / weak renderers skip
+    // the per-frame cost. quality-tier.ts iblEnabled, shadowMapSize.
     ar = createAscentRenderer(container, sceneObj, {
-      iblEnabled: resolveQualitySync().iblEnabled,
+      iblEnabled: quality.iblEnabled,
+      shadows: quality.shadowMapSize > 0,
+      bloom: quality.bloomEnabled
+        ? {
+            strength: quality.bloomStrength,
+            radius: quality.bloomRadius,
+            threshold: quality.bloomThreshold,
+          }
+        : null,
     });
 
     // Science-Lens force vectors — the lens layers drive the scene's arrows.
@@ -275,22 +335,36 @@
       onLayerChange(layer, (on) => sceneObj?.setForceVisible(force, on)),
     );
 
+    let holdT = 0;
     const applyState = () => {
       const tt = warpDescentTime(t);
-      const s = sampleDescentAt(summary.states, tt);
+      const last = sampleDescentAt(summary.states, tt);
+      // During the landed hold the craft rests on its last state while scene time runs on, so the
+      // director's landed shots move.
+      const s = holdT > 0 ? { ...last, t: last.t + holdT } : last;
       // The state 2 s earlier: the lander's attitude comes from the trajectory, not the frame
       // before (a scrub kept the old tilt).
       sceneObj!.setState(s, tt > 2 ? sampleDescentAt(summary.states, tt - 2) : undefined);
       liveState = s;
+      liveShot = sceneObj!.shotKind;
     };
     applyState();
+    // ?debug=1 (dev): seek into the landed hold, which the page's __descentSetT cannot reach (it
+    // clamps at touchdown and pauses, so a still of the hold froze its first frame: W8-S23h).
+    if (import.meta.env.DEV && page.url.searchParams.get('debug') === '1')
+      (window as unknown as Record<string, unknown>).__descentSetHold = (v: number) => {
+        t = duration;
+        holdT = Math.max(0, Math.min(landedHoldS, v));
+        applyState();
+      };
 
     loop = createAnimateLoop({
       onFrame: ({ dt }) => {
-        if (playing) {
-          if (!externalClock) t = Math.min(duration, t + dt * speed);
-          if (t >= duration) complete();
-        }
+        if (playing && !externalClock) t = Math.min(duration, t + dt * speed);
+        const hold = advanceLandedHold(holdT, { t, duration, dt, playing, holdS: landedHoldS });
+        holdT = hold.holdT;
+        holding = holdT > 0;
+        if (playing && hold.over) complete();
         applyState();
         if (flashing) {
           flashProgress = Math.min(1, flashProgress + dt / FLASH_S);
@@ -300,6 +374,7 @@
           }
         }
         ar!.render();
+        painted = true;
       },
     });
     loop.start();
@@ -321,8 +396,9 @@
 
 <div
   class="descent"
-  class:hud-hidden={hudHidden}
+  class:hud-hidden={cleanFrame}
   class:external={externalClock}
+  class:unpainted={!painted}
   data-testid="descent-scene"
 >
   <div class="stage" bind:this={container}></div>
@@ -331,7 +407,7 @@
        bright surface on every body. -->
   <div class="hud-scrim" aria-hidden="true"></div>
 
-  {#if !flashing && !hudHidden}
+  {#if !flashing && !cleanFrame}
     <!-- 2026 HUD frame — thin blue corner brackets, no panel. -->
     <span class="frame tl"></span>
     <span class="frame tr"></span>
@@ -362,7 +438,7 @@
   </div>
 
   <div class="clock">
-    <span class="met">{formatDescentClock(clockT)}</span>
+    <span class="met">{formatDescentClock(metT)}</span>
     <span
       class="status"
       class:hot={retroOn}
@@ -370,6 +446,15 @@
       data-testid="descent-status">{hudLabel(status)}</span
     >
   </div>
+  {#if !shownCaption}
+    <div class="caption"><ShotCaption caption={DESCENT_CAPTIONS[liveShot]} /></div>
+  {/if}
+  {#if shownCaption?.note}
+    <p class="beat-caption" data-testid="descent-beat-caption">
+      {#if shownCaption.label}<b>{shownCaption.label}</b>{/if}
+      {shownCaption.note}
+    </p>
+  {/if}
 
   <!-- EDL indicators — parachute + retro lamps (planetary), or the Earth capsule
        blackout → drogue → main sequence (RFC-034 §13). -->
@@ -533,6 +618,9 @@
     font-family: var(--font-mono, 'Space Mono', monospace);
     z-index: 200;
   }
+  .descent.unpainted {
+    opacity: 0;
+  }
   /* Driven by the shared /fly master scrubber (externalClock): hide the local
      transport strip + skip + big readouts to avoid a parallel timeline. */
   .descent.external .timeline,
@@ -548,13 +636,15 @@
   .header,
   .clock,
   .lamps,
+  .caption,
   .dossier,
   .timeline,
   .readouts {
     transition: opacity 0.3s ease;
   }
   /* Same bands as LaunchScene's scrim: behind the telemetry (left), the dossier (right) and the
-     title + clock (top), clear in the middle where the craft is. */
+     title + clock (top), clear in the middle where the craft is; eased out over 640 px, since a
+     steeper shoulder read as a pale column of light on a bright sky. */
   .hud-scrim {
     position: absolute;
     inset: 0;
@@ -563,15 +653,21 @@
     background:
       linear-gradient(
         90deg,
-        rgba(3, 6, 14, 0.72) 0px,
-        rgba(3, 6, 14, 0.5) 290px,
-        transparent 440px
+        rgba(3, 6, 14, 0.7) 0px,
+        rgba(3, 6, 14, 0.52) 200px,
+        rgba(3, 6, 14, 0.3) 330px,
+        rgba(3, 6, 14, 0.13) 450px,
+        rgba(3, 6, 14, 0.04) 560px,
+        transparent 640px
       ),
       linear-gradient(
         270deg,
-        rgba(3, 6, 14, 0.72) 0px,
-        rgba(3, 6, 14, 0.5) 290px,
-        transparent 440px
+        rgba(3, 6, 14, 0.7) 0px,
+        rgba(3, 6, 14, 0.52) 200px,
+        rgba(3, 6, 14, 0.3) 330px,
+        rgba(3, 6, 14, 0.13) 450px,
+        rgba(3, 6, 14, 0.04) 560px,
+        transparent 640px
       ),
       linear-gradient(180deg, rgba(3, 6, 14, 0.55) 0px, transparent 150px),
       radial-gradient(ellipse 130% 90% at 50% 42%, transparent 46%, rgba(3, 6, 14, 0.62) 100%);
@@ -588,6 +684,30 @@
   .descent.hud-hidden .readouts {
     opacity: 0;
     pointer-events: none;
+  }
+  /* A film's subtitle: the lower third, as on the coast, kept when the HUD is hidden. */
+  .beat-caption {
+    position: absolute;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 32px));
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(3, 8, 18, 0.55);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+    color: rgba(234, 250, 255, 0.88);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .beat-caption b {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.12em;
   }
   .flash {
     position: absolute;
@@ -663,6 +783,22 @@
   }
   .status.land {
     color: #6ff0a0;
+  }
+  /* Under the lamps, which sit at a fixed height under the clock. */
+  .caption {
+    position: absolute;
+    top: 130px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 32px));
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  /* The caption says which frames are a real camera's, so it stays when the HUD is hidden (the
+     phone default), alone at the top. */
+  .descent.hud-hidden .caption {
+    top: 16px;
   }
   .lamps {
     position: absolute;

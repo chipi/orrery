@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Pavlo Popovytsj", "surname": "Popovytsj" }
+  ],
   "name": "Vostok 4",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "4728 kg lanceermassa; één kosmonaut",
+  "payload": "4728 kg lanceermassa",
   "delta_v": "~9,4 km/s (LEO)",
   "type": "BEMANDE AARDEBAAN · GEVLOGEN",
   "first": "Tweede helft van de eerste dubbelvlucht — eerste communicatie tussen twee bemande ruimtevaartuigen",

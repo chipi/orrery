@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Джон Янг", "surname": "Янг" },
+    { "name": "Кен Маттингли", "surname": "Маттингли" },
+    { "name": "Чарльз Дьюк", "surname": "Дьюк" }
+  ],
   "name": "Apollo 16",
   "vehicle": "Saturn V (AS-511)",
   "payload": "Стартовая масса 52759 кг (CSM Casper (CSM-113) + LM Orion (LM-11))",

@@ -1,0 +1,42 @@
+{
+  "name": "Aeolus",
+  "vehicle": "Vega (VV12)",
+  "payload": "Satellite lidar Doppler de profilage des vents Aeolus (ALADIN), 1360 kg dont 266 kg de carburant",
+  "delta_v": "Non publié ; lancé sur une orbite héliosynchrone à environ 320 km",
+  "type": "LIDAR DE VENT · ACCOMPLI",
+  "first": "Le premier satellite de l'ESA à établir des profils du vent terrestre à l'échelle mondiale, et la première rentrée assistée de ce type, selon l'ESA",
+  "description": "Aeolus, le satellite lidar de profilage des vents de l'ESA, a quitté Kourou sur un Vega le 22 août 2018 à 21:20 UTC et a été libéré 55 minutes plus tard sur une orbite héliosynchrone à environ 320 km d'altitude, cap au nord depuis le site de lancement. Il emportait un seul instrument, un lidar Doppler qui mesurait le vent depuis l'espace à l'échelle mondiale. Sa durée de vie prévue était de 3 ans et il a volé près de 5 ans. À partir du 19 juin 2023, l'ESA a cessé de le maintenir à 320 km et l'a laissé descendre, et le 24 juillet, à 280 km, l'ESA a commencé une série d'allumages avec le carburant restant. Le dernier, le 28 juillet, l'a fait passer de 150 km à 120 km. L'ESA parle de la première rentrée assistée de ce type, pour un satellite non conçu pour cela : il est entré au-dessus de l'Antarctique et l'ESA affirme que le risque lié aux fragments survivants a été divisé par 150 par rapport à une rentrée naturelle.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DÉCOLLAGE",
+      "note": "Vega VV12 depuis Kourou, 22 août 2018, 21:20 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0382,
+      "label": "SÉPARATION D'AEOLUS",
+      "note": "54 min 57 s après le décollage, à environ 320 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 1762,
+      "label": "DÉCROISSANCE DE L'ORBITE",
+      "note": "À partir du 19 juin 2023, l'ESA l'a laissé descendre depuis 320 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 1797,
+      "label": "DÉBUT DES ALLUMAGES DE RENTRÉE",
+      "note": "24 juillet 2023, à 280 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 1801,
+      "label": "RENTRÉE ASSISTÉE",
+      "note": "28 juillet 2023 ; dernier allumage de 150 km à 120 km ; entré au-dessus de l'Antarctique.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "quatrième étage AVUM du Vega"
+}

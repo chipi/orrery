@@ -202,9 +202,9 @@ export const EVENT_NAMES = [
   // Any other /data/ JSON that failed after get()'s retries (#554): once per URL per
   // session, `url` = the site-relative path. The section it fed stays empty.
   'data-load-failed',
-  // Attention heartbeat: `{ s }` = 30 or 120 seconds of VISIBLE tab time. Umami
-  // measures a visit from its first to its last event; without this, every visit
-  // in which nobody clicks measured ~0 s however long it was read.
+  // Attention heartbeat: `{ s }` = 30 or 120 seconds of VISIBLE tab time. Count these
+  // events to measure reading time: Umami 3.x measures a visit from its first to its
+  // last page view only, so custom events (this one included) do not lengthen it.
   'engaged',
 ] as const;
 
@@ -275,6 +275,10 @@ export function initAnalytics(): void {
   // (/explore?id=…, the Lab's ?nb= notebook state) that /privacy's
   // coarse-grained description doesn't cover; no dashboard reads them (#601).
   s.dataset.excludeSearch = 'true';
+  // Real-user Web Vitals (LCP, INP, CLS, FCP, TTFB), measured by Umami's own tracker: one
+  // `performance` row per page view (event_type 5), sent at 10 s or on hide, whichever is
+  // first. Umami's bounce and visit-time queries skip type 5, so neither moves.
+  s.dataset.performance = 'true';
   // SRI (#601): the browser refuses a tracker that isn't byte-for-byte the one we
   // pinned. Umami serves `access-control-allow-origin: *`, so CORS mode works.
   s.setAttribute('integrity', UMAMI_SCRIPT_INTEGRITY);

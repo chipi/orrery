@@ -1,0 +1,116 @@
+{
+  "id": "spherex",
+  "agency": "NASA",
+  "agency_full": "National Aeronautics and Space Administration (JPL / Caltech)",
+  "sector": "gov",
+  "dest": "EARTH",
+  "color": "#0B3D91",
+  "year": 2025,
+  "status": "ACTIVE",
+  "departure_date": "2025-03-12",
+  "arrival_date": "2025-12-18",
+  "transit_days": 281,
+  "round_trip": false,
+  "vehicle": "Falcon 9 Block 5",
+  "payload": "SPHEREx all-sky infrared survey telescope, 502 kg, with NASA's four PUNCH heliophysics satellites on a ring below it",
+  "delta_v": "~9.8 km/s (polar low Earth orbit; estimate)",
+  "data_quality": "good",
+  "credit": "Sources: JPL SPHEREx press kit (quick facts: 502 kg, SLC-4E, Falcon 9; mission overview: about 650 km, polar and Sun-synchronous over the terminator, about 98 min, the ascent timeline to separation at 42 min); Spaceflight Now (liftoff 2025-03-12 03:10 UTC, booster B1088 on its third flight back at Landing Zone 4 a little under eight minutes after liftoff, PUNCH deployed in pairs at about 52 and 53 min); NASA PUNCH blog (the four PUNCH satellites on the ESPA ring below SPHEREx); NASA SPHEREx blog (dust cover ejected 2025-03-18); JPL news 2025-12-18 (first all-sky map completed in December 2025, about 14.5 orbits a day, three more maps in the two-year prime mission). Derived, not published: the inclination (97.99 deg, the Sun-synchronous condition at 650 km), the launch azimuth (189.7 deg, from that inclination at Vandenberg's latitude, without Earth's rotation) and the 4,139 revolutions shown (281 days at the 97.7 min period, 14.73 a day; JPL rounds the rate to about 14.5). The payload mass shown, 758 kg, is SPHEREx and the four PUNCH satellites; the ESPA ring's mass is not published. The flight shown ends on 2025-12-18, the date of the first-map news: the completion day is not given. Public domain (NASA).",
+  "links": [
+    {
+      "l": "SPHEREx — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/SPHEREx",
+      "t": "intro"
+    },
+    {
+      "l": "SPHEREx press kit: mission overview — JPL",
+      "u": "https://www.jpl.nasa.gov/press-kits/spherex/mission-overview/",
+      "t": "core"
+    },
+    {
+      "l": "SPHEREx press kit: quick facts — JPL",
+      "u": "https://www.jpl.nasa.gov/press-kits/spherex/quick-facts/",
+      "t": "core"
+    },
+    {
+      "l": "NASA, SpaceX launch SPHEREx and PUNCH — Spaceflight Now",
+      "u": "https://spaceflightnow.com/2025/03/10/live-coverage-spacex-to-launch-nasas-spherex-and-punch-spacecraft-on-falcon-9-rocket-from-vandenberg/",
+      "t": "deep"
+    },
+    {
+      "l": "NASA's SPHEREx completes its first cosmic map — JPL",
+      "u": "https://jpl.nasa.gov/news/nasas-spherex-observatory-completes-first-cosmic-map-like-no-other",
+      "t": "deep"
+    },
+    {
+      "l": "NASA's recently launched SPHEREx ejects dust cover — NASA",
+      "u": "https://science.nasa.gov/blogs/spherex/2025/03/20/nasas-recently-launched-spherex-ejects-dust-cover-from-telescope/",
+      "t": "deep"
+    },
+    {
+      "l": "NASA's SPHEREx, PUNCH spacecraft encapsulated as launch nears — NASA",
+      "u": "https://science.nasa.gov/blogs/punch/2025/03/04/nasas-spherex-punch-spacecraft-encapsulated-as-launch-nears/",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "falcon-9",
+      "role": "launcher"
+    },
+    {
+      "id": "spherex",
+      "role": "spacecraft"
+    },
+    {
+      "id": "vandenberg-slc-4e",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Falcon 9 second stage",
+      "azimuth_deg": 189.7,
+      "source": "JPL SPHEREx press kit, mission overview: main engine cutoff and staging at 2:14, fairing at 3:05, second-stage cutoff at 7:09, a coast, a restart at 39 min for about 40 s, separation at 42 min; about 650 km, polar, Sun-synchronous. Launch azimuth derived (see credit)."
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch from Vandenberg",
+        "description": "12 March 2025 at 03:10 UTC (11 March, 8:10 p.m. PDT), Falcon 9 from Space Launch Complex 4E, flying south over the Pacific into a polar orbit."
+      },
+      {
+        "met_days": 0.0054,
+        "type": "launch",
+        "label": "Booster lands at LZ-4",
+        "description": "Booster B1088, on its third flight, touched down at Landing Zone 4 beside the pad a little under eight minutes after liftoff."
+      },
+      {
+        "met_days": 0.0292,
+        "type": "separation",
+        "label": "SPHEREx separates",
+        "description": "About 42 minutes after liftoff, after the second stage restarted for about 40 seconds to reach the 650 km orbit."
+      },
+      {
+        "met_days": 0.0365,
+        "type": "separation",
+        "label": "PUNCH deployed",
+        "description": "The four PUNCH satellites left the ring below SPHEREx in pairs, about 52 and 53 minutes after liftoff."
+      },
+      {
+        "met_days": 6.0,
+        "type": "phasing",
+        "label": "Dust cover ejected",
+        "description": "On 18 March 2025 the team commanded SPHEREx to eject the cover that shielded the telescope opening."
+      },
+      {
+        "met_days": 281,
+        "type": "arrival",
+        "label": "First all-sky map",
+        "description": "SPHEREx completed its first map of the whole sky in December 2025, after mapping since May; three more follow in its two-year prime mission."
+      }
+    ]
+  }
+}

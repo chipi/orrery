@@ -86,7 +86,9 @@
     }
   ],
   "link_labels": {
+    "/salyut-7": "Salyut 7 — the station in 3D",
     "/earth": "Earth — orbits, rendezvous & launch sites",
-    "/fleet?id=salyut-6": "Fleet — Salyut stations"
+    "/fleet?id=salyut-6": "Fleet — Salyut stations",
+    "/fleet?id=salyut-7": "Fleet — Salyut 7 space station"
   }
 }

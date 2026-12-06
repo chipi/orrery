@@ -45,7 +45,7 @@ describe('OuterEntityPage (ADR-096 item 18)', () => {
   it('shows the fact as the lede, the bio, the rows with their catalogue link and one h1', () => {
     const { body } = html();
     expect(body.match(/<h1/g)).toHaveLength(1);
-    expect(body).toContain('Large Magellanic Cloud</h1>');
+    expect(body.replace(/<!--[^>]*-->/g, '')).toContain('Large Magellanic Cloud</h1>');
     expect(body).toContain('The Large Magellanic Cloud, a satellite of the Milky Way.');
     expect(body).toContain('It holds the Tarantula Nebula.');
     expect(body).toContain('163,000 ly');

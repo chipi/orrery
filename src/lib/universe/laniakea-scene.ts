@@ -157,7 +157,10 @@ export function createLaniakeaScene(data: LaniakeaData): LaniakeaScene {
     const slot = newLabelSlot(label, aspect, isAnchor ? 0 : m.headliner ? 1 : 10);
     slots.push(slot);
 
-    const baseScale = Math.max(0.05, Math.min(0.22, Math.sqrt(m.diam_mly) * 0.024));
+    // Screen-constant glow, a share of the view. Capped low: the members sit a few degrees apart,
+    // and at the old cap (a fifth of the view) their glows summed into one white mass. The 0.05
+    // floor keeps every glow a 44 px tap target.
+    const baseScale = Math.max(0.05, Math.min(0.1, Math.sqrt(m.diam_mly) * 0.012));
     const pin: Pin = {
       id: m.id,
       glow,

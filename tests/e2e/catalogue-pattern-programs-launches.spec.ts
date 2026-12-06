@@ -51,6 +51,13 @@ async function openLaunches(page: Page, query = '') {
   await page.waitForSelector('div.launches[data-route-ready="true"]', { timeout: 30_000 });
 }
 
+// The search and the agency row sit inside the SEARCH / FILTER panel on /programs.
+async function expandSearch(page: Page) {
+  const toggle = page.locator('button.filters-strip');
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+}
+
 const tops = (page: Page, content: string) =>
   page.evaluate((c) => {
     const y = (s: string) => document.querySelector(s)!.getBoundingClientRect().top;
@@ -65,12 +72,23 @@ const tops = (page: Page, content: string) =>
   }, content);
 
 test.describe('/programs', () => {
-  test('the parts come in one order: search, strip, agency row, toolbar, grid', async ({
+  test('the parts come in one order: strip, SEARCH / FILTER, search, agency row, toolbar, grid', async ({
     page,
   }) => {
     await openPrograms(page);
     await expect(page.locator('.entity-card-grid .card').first()).toBeVisible();
-    const t = await tops(page, '.entity-card-grid');
+    await expandSearch(page);
+    const t = await page.evaluate(() => {
+      const y = (s: string) => document.querySelector(s)!.getBoundingClientRect().top;
+      return [
+        y('.era-tiles'),
+        y('.filters-bar'),
+        y('.search-row'),
+        y('.agency-filter'),
+        y('[data-testid="browse-toolbar"]'),
+        y('.entity-card-grid'),
+      ];
+    });
     expect([...t].sort((a, b) => a - b)).toEqual(t);
   });
 
@@ -210,7 +228,7 @@ test.describe('/programs', () => {
     const t = await page.evaluate(() => [
       document.querySelector('h1.page-title')!.getBoundingClientRect().top,
       document.querySelector('.page-lead')!.getBoundingClientRect().top,
-      document.querySelector('.search-row')!.getBoundingClientRect().top,
+      document.querySelector('.era-tiles')!.getBoundingClientRect().top,
     ]);
     expect([...t].sort((a, b) => a - b)).toEqual(t);
   });

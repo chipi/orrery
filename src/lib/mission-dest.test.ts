@@ -1,9 +1,12 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import {
   isMissionDestination,
   MISSION_CATALOG_DESTS,
   missionDestToDataFolder,
   missionDestToHeliocentricDestinationId,
+  MISSION_DEST_CHIPS,
+  missionMatchesDest,
 } from './mission-dest';
 
 describe('mission-dest (3.0a-5)', () => {
@@ -37,5 +40,28 @@ describe('mission-dest (3.0a-5)', () => {
     expect(missionDestToHeliocentricDestinationId('NEPTUNE')).toBe('neptune');
     expect(missionDestToHeliocentricDestinationId('PLUTO')).toBe('pluto');
     expect(missionDestToHeliocentricDestinationId('CERES')).toBe('ceres');
+  });
+});
+
+describe('/missions destination chips', () => {
+  const index = JSON.parse(readFileSync('static/data/missions/index.json', 'utf8')) as {
+    id: string;
+    dest: string;
+  }[];
+
+  it('every catalogue mission falls under a chip', () => {
+    const lost = index.filter(
+      (m) => !MISSION_DEST_CHIPS.some((c) => missionMatchesDest(m.dest, c)),
+    );
+    expect(lost.map((m) => `${m.id}:${m.dest}`)).toEqual([]);
+  });
+
+  it('the ASTEROID chip takes in the named asteroids; ALL takes everything', () => {
+    expect(missionMatchesDest('BENNU', 'ASTEROID')).toBe(true);
+    expect(missionMatchesDest('DIMORPHOS', 'ASTEROID')).toBe(true);
+    expect(missionMatchesDest('BENNU', 'MARS')).toBe(false);
+    expect(missionMatchesDest('COMET', 'ASTEROID')).toBe(false);
+    expect(missionMatchesDest('L2', 'L2')).toBe(true);
+    expect(missionMatchesDest('VENUS', 'ALL')).toBe(true);
   });
 });

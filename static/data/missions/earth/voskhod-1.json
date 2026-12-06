@@ -12,7 +12,12 @@
   "transit_days": 1,
   "round_trip": true,
   "vehicle": "Voskhod (11A57)",
-  "payload": "5320 kg launch mass; three cosmonauts (no spacesuits, no ejection seats)",
+  "crew": [
+    { "name": "Vladimir Komarov", "surname": "Komarov", "role": "command-pilot" },
+    { "name": "Konstantin Feoktistov", "surname": "Feoktistov", "role": "engineer" },
+    { "name": "Boris Yegorov", "surname": "Yegorov", "role": "physician" }
+  ],
+  "payload": "5320 kg launch mass; no spacesuits, no ejection seats",
   "delta_v": "~9.4 km/s (LEO)",
   "data_quality": "good",
   "credit": "© Roscosmos mission report. Public domain / archive.",

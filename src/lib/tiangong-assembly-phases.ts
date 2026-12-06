@@ -7,7 +7,7 @@
  * duplicating the data.
  *
  * Each entry's `id` matches a `userData.animModuleId` tag assigned to the
- * corresponding visiting-craft mesh in `src/lib/tiangong-proxy-model.ts`. The
+ * corresponding visiting-craft group in `src/lib/three/tiangong-station.ts`. The
  * assembly walker flies each craft in at its real launch date.
  */
 

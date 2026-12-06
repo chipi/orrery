@@ -1,0 +1,36 @@
+{
+  "id": "skylab-1",
+  "agency": "NASA",
+  "agency_full": "National Aeronautics and Space Administration",
+  "sector": "gov",
+  "dest": "EARTH",
+  "color": "#0B3D91",
+  "year": 1973,
+  "status": "FLOWN",
+  "departure_date": "1973-05-14",
+  "arrival_date": "1973-05-14",
+  "transit_days": 0,
+  "vehicle": "Saturn V (SA-513, two stages)",
+  "payload": "Skylab Orbital Workshop with airlock, docking adapter and Apollo Telescope Mount (NSSDCA: 90,607 kg)",
+  "delta_v": "~9.4 km/s (LEO)",
+  "data_quality": "good",
+  "credit": "© NASA. Public domain.",
+  "flight_data_quality": "reconstructed",
+  "links": [
+    {
+      "l": "Skylab — NASA NSSDCA (1973-027A)",
+      "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1973-027A",
+      "t": "core"
+    },
+    {
+      "l": "Investigation of the Initial Flight Anomalies of Skylab 1 (NASA)",
+      "u": "https://ntrs.nasa.gov/citations/19930015503",
+      "t": "deep"
+    }
+  ],
+  "fleet_refs": [
+    { "id": "saturn-v", "role": "launcher" },
+    { "id": "skylab", "role": "station" },
+    { "id": "lc-39a", "role": "launch-site" }
+  ]
+}

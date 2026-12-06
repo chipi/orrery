@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 2",
+  "vehicle": "Spectrum（2回目の飛行）",
+  "payload": "CubeSats 5機（CyBEEsat、TriSat-S、Platform 6、FramSat-1、SpaceTeamSat1）と、段に残ったDcubedの実験「Let It Go」；質量は非公表",
+  "delta_v": "非公表；180 x 500 kmの遷移軌道を約500 kmに円軌道化、太陽同期",
+  "type": "軌道ロケット飛行 · CubeSats放出",
+  "first": "Isarにとって初の軌道打ち上げ。ESAは欧州大陸からの初の軌道打ち上げと呼んでいる",
+  "description": "Isar AerospaceのSpectrumは、全高28 m、1段目にAquilaエンジン9基、2段目に真空用Aquila 1基を備えた2段式ロケットで、2026年9月5日の20:12 UTC（現地時間22:12）に、ノルウェーのアンドーヤ宇宙港から2回目のミッション「Onward and Upward」として離昇しました。初の夜間打ち上げです。ロケットは搭載物を180 x 500 kmの遷移軌道に投入し、上段がそれを約500 kmで円軌道化しました。これが太陽同期の目標です。衛星は離昇の約2時間後に放出されました。搭載したのは、ESA Boost!の支援を受け、DLR Microlauncher Competitionで選ばれたCubeSats 5機で、CyBEEsat（ベルリン工科大学、ドイツ）、TriSat-S（マリボル大学、スロベニア）、Platform 6（EnduroSat、ブルガリア）、FramSat-1（NTNU、ノルウェー）、SpaceTeamSat1（TU Wien Space Team、オーストリア）です。このほか、分離せずに段に残ったDcubedの実験「Let It Go」（ドイツ）も載せていました。ESAはこれを欧州大陸からの初の軌道打ち上げと呼んでいます。1回目の飛行は2025年3月に離昇の30秒後に失われました。今回の打ち上げは2026年の前半に何度も延期されています（流体系統の不具合、漏れ、天候、立入禁止区域に入った船）。",
+  "events": [
+    {
+      "met": 0,
+      "label": "離昇",
+      "note": "Spectrumが2026年9月5日の20:12 UTC（現地時間22:12）にアンドーヤ宇宙港から離昇する。初の夜間打ち上げ。",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0833,
+      "label": "衛星放出",
+      "note": "離昇の約2時間後、5機のCubeSatsが約500 kmで放出される（Isar、Space.com経由）。実験「Let It Go」は段に残る。",
+      "type": "nominal"
+    }
+  ]
+}

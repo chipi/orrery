@@ -252,6 +252,7 @@ export const ALLOWLIST: ReadonlySet<string> = new Set<string>([
   //   (now byte-equal to the hero). Editorial-share, not bug.
   '89f59113', // fleet-galleries/akatsuki/01 + 02 (promoted from slot 02)
   'd16d505a', // akatsuki/01 ACROSS missions + fleet (round-6 cross-surface mirror; bytes changed after apply re-encode)
+  '0529c442', // sl3-114-1682: skylab-modules/apollo-csm/04 (the CSM's arrival view) and the missions/skylab-3/05 hero (operator 2026-12-01)
   'f8ec568a', // missions/phoenix/01 + 03 (promoted from slot 03)
   'b6405663', // missions/dawn/01 + dawn/02 (promoted from slot 02)
   // juno round-5 promotion (slot 02) REVISED in round-6 to slot 03;
@@ -364,6 +365,10 @@ export const ALLOWLIST: ReadonlySet<string> = new Set<string>([
   // re-uses the mars-site's actual-lander deck + arm self-portraits.
   'af8050bd', // fleet-galleries/viking2-lander/01 ← mars-sites/viking2-lander/01 (lander deck, hero)
   '48b90245', // fleet-galleries/viking2-lander/02 ← mars-sites/viking2-lander/03 (lander arm)
+  // ALLOWLIST_AUTHORIZED (2026-12-03) — Spectrum flights 1 and 2 share their two gallery pictures on purpose
+  // (operator): the Orrery rendering of Spectrum (no free photograph exists) and the Commons aerial of Andøya.
+  '2d8ef8f5', // missions/spectrum-flight-1/02 + spectrum-flight-2/02 + fleet-galleries/andoya/01 (ASC panorama small.jpg)
+  'c244ff22', // missions/spectrum-flight-1/01 + spectrum-flight-2/01 + fleet-galleries/spectrum/02 (Orrery render)
 ]);
 
 /** Surface roots under static/images/. Top-level subdir of a base
@@ -392,6 +397,9 @@ const CARD_SURFACES: ReadonlySet<string> = new Set([
   'satellites',
   'iss-modules',
   'tiangong-modules',
+  'mir-modules',
+  'skylab-modules',
+  'salyut-7-modules',
   'belts',
 ]);
 

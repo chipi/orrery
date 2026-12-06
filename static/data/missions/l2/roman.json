@@ -1,0 +1,154 @@
+{
+  "id": "roman",
+  "agency": "NASA",
+  "agency_full": "National Aeronautics and Space Administration (Goddard / JPL)",
+  "sector": "gov",
+  "dest": "L2",
+  "color": "#0B3D91",
+  "year": 2026,
+  "status": "ACTIVE",
+  "departure_date": "2026-08-30",
+  "arrival_date": "2026-12-08",
+  "transit_days": 100,
+  "round_trip": false,
+  "vehicle": "Falcon Heavy",
+  "payload": "Nancy Grace Roman Space Telescope, about 8,200 kg before fuelling: a 2.4 m telescope with the Wide Field Instrument and the Coronagraph Instrument",
+  "delta_v": "~12.5 km/s (to a transfer toward Sun–Earth L2; estimate)",
+  "data_quality": "good",
+  "credit": "Sources: NASA Roman launch page (Falcon Heavy from LC-39A, 30 August 2026 at 7:26 a.m. EDT, 11:26 UTC; side boosters landed at Landing Zones 2 and 40; about 1 million miles (about 1.5 million km) to L2; communications through TDRS at 7:33; separation from the second stage at 7:57 a.m. EDT; the Solar Array Sun Shield deployed); NASA Roman blog, 30 August (SECO-2 after a burn of about two minutes, a five-minute coast, separation scheduled at T+31:31); NASASpaceFlight launch preview (centre core expended); NASA Roman blog, 30 August (side-booster engine cutoff about 2:24, landing scheduled about T+7:40; no flown touchdown time found); NASA Roman commissioning page (solar array and sun shade confirmed deployed 1 h 23 min after launch; a three-month journey; a halo orbit round L2); NASA Roman blog, 31 August and 14 September (first mid-course correction at 12:02 p.m. EDT on 31 August, about 3 minutes; the second planned later in September; orbit insertion about 100 days after launch, about early December); NASA Roman blog, 1 September (high-gain antenna deployed by 2:03 p.m. EDT on 31 August, aperture cover by 6:05 a.m. EDT on 1 September; Roman \"will downlink the highest data volume of any NASA astrophysics mission so far\"); NASA, Building Roman (the Wide Field Instrument has Hubble's angular resolution with a field of view \"at least 100 times larger\"); NASA Roman blog, 15 September (Wide Field Instrument heater off and cool-down from the morning of 11 September, its 18 detectors switched on, the focus mechanism checked on Sunday 13 September, first starlight shown on 15 September); NASA Roman blog, 30 September (Coronagraph first light 22 September); NASA Roman blog, 21 June 2026 (\"nearly 18,000-pound (8,200-kilogram)\" on arrival in Florida, before fuelling; the fuelled launch mass is not published). Planned, not yet flown on 28 November 2026: the L2 orbit insertion, shown on 8 December (100 days after launch). Estimates: the delta-v (low Earth orbit plus a lunar-distance injection), the side boosters' touchdown (the scheduled time). Schematic on /fly: the transfer path and the halo orbit (NASA publishes neither). Public domain (NASA).",
+  "links": [
+    {
+      "l": "Nancy Grace Roman Space Telescope — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope",
+      "t": "intro"
+    },
+    {
+      "l": "Roman launch — NASA",
+      "u": "https://science.nasa.gov/mission/roman-space-telescope/roman-launch/",
+      "t": "core"
+    },
+    {
+      "l": "Roman commissioning — NASA",
+      "u": "https://science.nasa.gov/missions/roman-space-telescope/roman-commissioning/",
+      "t": "core"
+    },
+    {
+      "l": "Building Roman — NASA",
+      "u": "https://science.nasa.gov/missions/roman-space-telescope/building-roman",
+      "t": "core"
+    },
+    {
+      "l": "NASA's Roman completes first mid-course correction burn — NASA",
+      "u": "https://science.nasa.gov/blogs/roman/2026/08/31/nasas-roman-completes-first-mid-course-correction-burn/",
+      "t": "deep"
+    },
+    {
+      "l": "Fuel savings double potential lifetime for NASA's Roman mission — NASA",
+      "u": "https://science.nasa.gov/blogs/roman/2026/09/14/fuel-savings-double-potential-lifetime-for-nasas-roman-mission/",
+      "t": "deep"
+    },
+    {
+      "l": "NASA Roman Space Telescope's antenna, 'visor' deployed — NASA",
+      "u": "https://science.nasa.gov/blogs/roman/2026/09/01/nasa-roman-space-telescopes-antenna-visor-deployed/",
+      "t": "deep"
+    },
+    {
+      "l": "NASA activates Roman's primary instrument, checks out coronagraph — NASA",
+      "u": "https://science.nasa.gov/blogs/roman/2026/09/15/nasa-activates-romans-primary-instrument-checks-out-coronagraph/",
+      "t": "deep"
+    },
+    {
+      "l": "NASA checks Roman guidance system, takes first coronagraph observation — NASA",
+      "u": "https://science.nasa.gov/blogs/roman/2026/09/30/nasa-checks-roman-guidance-system-takes-first-coronagraph-observation/",
+      "t": "deep"
+    },
+    {
+      "l": "NASA's Roman Space Telescope: Falcon Heavy side boosters begin return — NASA",
+      "u": "https://science.nasa.gov/blogs/roman/2026/08/30/nasas-roman-space-telescope-falcon-heavy-side-boosters-begin-return/",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "falcon-heavy",
+      "role": "launcher"
+    },
+    {
+      "id": "roman",
+      "role": "spacecraft"
+    },
+    {
+      "id": "lc-39a",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Falcon Heavy second stage",
+      "source": "NASA Roman launch page and blog, 30 August 2026: liftoff 7:26 a.m. EDT from LC-39A; side boosters back at Landing Zones 2 and 40 (scheduled about T+7:40) (centre core expended, NASASpaceFlight); the second stage burned twice, SECO-2 after about two minutes, then a five-minute coast; separation at T+31:31 (7:57 a.m. EDT)."
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch from LC-39A",
+        "description": "30 August 2026 at 11:26 UTC (7:26 a.m. EDT), Falcon Heavy from Kennedy Space Center."
+      },
+      {
+        "met_days": 0.0053,
+        "type": "launch",
+        "label": "Side boosters land",
+        "description": "The two side boosters returned to Landing Zones 2 and 40 at Cape Canaveral, scheduled for about T+7:40; the centre core was expended."
+      },
+      {
+        "met_days": 0.0219,
+        "type": "separation",
+        "label": "Roman separates",
+        "description": "At T+31:31, after the second stage's second burn put Roman on its roughly three-month transfer to Sun–Earth L2."
+      },
+      {
+        "met_days": 0.0576,
+        "type": "phasing",
+        "label": "Solar Array Sun Shield",
+        "description": "An hour and 23 minutes after launch the team confirmed Roman's solar array, which also shades the telescope, had deployed."
+      },
+      {
+        "met_days": 1.19,
+        "type": "tcm",
+        "label": "First course correction",
+        "description": "A burn of about 3 minutes from 12:02 p.m. EDT on 31 August, so accurate that it used about 40 of the 441 pounds of fuel budgeted."
+      },
+      {
+        "met_days": 1.28,
+        "type": "phasing",
+        "label": "High-gain antenna",
+        "description": "The 1.7 m antenna swung out in about 4 minutes, done at 2:03 p.m. EDT on 31 August."
+      },
+      {
+        "met_days": 1.94,
+        "type": "phasing",
+        "label": "Aperture cover",
+        "description": "The visor-like cover over the telescope's opening deployed on three booms, done at 6:05 a.m. EDT on 1 September."
+      },
+      {
+        "met_days": 14,
+        "type": "phasing",
+        "label": "Wide Field Instrument on",
+        "description": "From the morning of 11 September the team cooled the Wide Field Instrument and switched on its 18 detectors; on 13 September they checked its focus mechanism."
+      },
+      {
+        "met_days": 23,
+        "type": "phasing",
+        "label": "Coronagraph first light",
+        "description": "On 22 September the Coronagraph Instrument saw starlight for the first time: a faint star in the Large Magellanic Cloud."
+      },
+      {
+        "met_days": 100,
+        "type": "edl_or_oi",
+        "label": "L2 orbit insertion (planned)",
+        "description": "About 100 days after launch, early December 2026, Roman enters its halo orbit round L2, 1.5 million km from Earth; then station-keeping burns about every 28 days."
+      }
+    ]
+  }
+}

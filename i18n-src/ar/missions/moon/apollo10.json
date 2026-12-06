@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "توم ستافورد", "surname": "ستافورد" },
+    { "name": "جون يونغ", "surname": "يونغ" },
+    { "name": "يوجين سيرنان", "surname": "سيرنان" }
+  ],
   "name": "Apollo 10",
   "vehicle": "Saturn V (AS-505)",
   "payload": "42775 كغ عند الإطلاق (CSM Charlie Brown (CSM-106) + LM Snoopy (LM-4))",

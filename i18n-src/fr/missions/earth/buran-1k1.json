@@ -1,0 +1,41 @@
+{
+  "name": "Buran 1K1",
+  "vehicle": "Energia / Buran",
+  "payload": "Sans équipage ; la charge utile est un bloc d’instruments supplémentaires avec équipement de télémesure et batteries supplémentaires",
+  "delta_v": "~9,4 km/s (LEO)",
+  "type": "ESSAI ORBITAL SANS ÉQUIPAGE · RÉALISÉ",
+  "first": "Le seul vol spatial d’un orbiteur Buran, lancé, piloté et posé sans personne à bord",
+  "description": "Buran 1K1 fut le seul vol spatial de l’orbiteur soviétique Buran, effectué sans personne à bord. Une fusée Energia l’a lancé depuis le site 110 de Baïkonour le 1988-11-15 à 06:00 heure de Moscou (03:00 UTC), sous une alerte de tempête due au brouillard et à des rafales de vent atteignant 20 m/s. Huit minutes plus tard, Buran a quitté l’étage central épuisé à 115 km d’altitude et allumé deux fois son propre moteur pour atteindre une orbite d’environ 250 par 260 km, inclinée de 51,6 degrés. Lors de sa deuxième révolution, il a rallumé son moteur au-dessus du Pacifique, est rentré dans l’atmosphère au-dessus de l’Atlantique et est revenu vers Baïkonour sous la conduite de ses propres ordinateurs. Choisissant lui-même sa trajectoire, il a viré au nord de la piste, est revenu sur l’axe d’approche finale et s’est posé à Yubileyniy, par vent de travers rafaleux, à 09:24:42 heure de Moscou, environ 205 minutes après le décollage. Ses parachutes de freinage se sont ouverts, et il s’est arrêté après un roulage d’environ 1,6 km, à quelques mètres de l’axe central. Il n’a jamais revolé : le programme a été annulé en 1993, et cet orbiteur a été détruit en 2002 lorsque le toit de son hangar s’est effondré.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DÉCOLLAGE",
+      "note": "Energia décolle du site 110 de Baïkonour à 06:00 heure de Moscou (03:00 UTC), le 1988-11-15.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0056,
+      "label": "SÉPARATION DE BURAN",
+      "note": "Huit minutes après le décollage, à 115 km d’altitude, Buran quitte l’étage central épuisé.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0325,
+      "label": "ORBITE",
+      "note": "Le second allumage de son propre moteur le place sur son orbite de travail, d’environ 250 par 260 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0973,
+      "label": "ALLUMAGE DE DÉSORBITATION",
+      "note": "Au-dessus du Pacifique, 08:20 heure de Moscou : un allumage de 158 s le ralentit de 162 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.1421,
+      "label": "ATTERRISSAGE",
+      "note": "Yubileyniy, Baïkonour, 09:24:42 heure de Moscou, après deux révolutions.",
+      "type": "nominal"
+    }
+  ]
+}

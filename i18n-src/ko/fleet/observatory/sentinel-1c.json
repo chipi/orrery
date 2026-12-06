@@ -1,0 +1,6 @@
+{
+  "name": "Sentinel-1C",
+  "tagline": "Copernicus를 위한 유럽의 C밴드 레이더 위성, 2024년 12월 Vega C의 비행 재개 때 발사",
+  "description": "Sentinel-1C는 Copernicus의 세 번째 Sentinel-1 레이더 위성입니다. 구름과 어둠을 뚫고 보는 5.405 GHz의 C밴드 합성개구레이더를 탑재하고 있습니다. 위성은 Thales Alenia Space가, 레이더 장비는 Airbus Defence and Space가 제작했습니다. 2024년 12월 5일 쿠루에서 Vega C에 실려 발사되었으며, 이는 이 로켓의 비행 재개였고, 위성은 693 km의 태양 동기 궤도에 올랐습니다. 발사 57시간 뒤 스발바르의 첫 레이더 영상을 촬영했습니다. 2022년 8월에 임무를 마친 Sentinel-1B를 대체했으며, 2025년 11월 Sentinel-1D가 합류했습니다.",
+  "best_known_for": "Sentinel-1 한 쌍을 되살린 Copernicus C밴드 레이더 위성, Vega C의 비행 재개 때 발사"
+}

@@ -6,6 +6,7 @@
     "lat": 26.13,
     "lon": 3.63
   },
+  "touchdownUtc": "1971-07-30T22:16:29Z",
   "entryState": {
     "altitudeM": 15000,
     "velocityMs": 1695,
@@ -49,6 +50,10 @@
     {
       "l": "Apollo 15 Mission Report (NASA MSC-05161)",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C"
+    },
+    {
+      "l": "Touchdown time: NASA SP-4029, Apollo by the Numbers: LM lunar landing table (GMT of touchdown)",
+      "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-27_LM_Lunar_Landing.htm"
     }
   ]
 }

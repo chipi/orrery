@@ -1,0 +1,154 @@
+[
+  {
+    "id": "orbital-workshop",
+    "builder": "McDonnell Douglas, for NASA Marshall Space Flight Center",
+    "builder_country": "USA",
+    "agency": "NASA",
+    "launch_vehicle": "Saturn V (SA-513, two stages)",
+    "launch_date": "1973-05-14",
+    "flight_designation": "Skylab 1 (a converted S-IVB stage)",
+    "mass_kg": 35380,
+    "length_m": 14.66,
+    "year_first_of": "First U.S. space station",
+    "status": "RETIRED",
+    "credit": "NASA — Skylab: A Guidebook (EP-107) references",
+    "links": [
+      { "l": "Wikipedia · Skylab", "u": "https://en.wikipedia.org/wiki/Skylab", "t": "intro" },
+      {
+        "l": "NASA EP-107 · Skylab: A Guidebook",
+        "u": "https://ntrs.nasa.gov/citations/19730025070",
+        "t": "core"
+      },
+      {
+        "l": "NASA · The Skylab Parasol",
+        "u": "https://ntrs.nasa.gov/citations/19760012092",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "saturn-v",
+    "science": [
+      "life-in-space/crewed-station-design",
+      "space-stations/pressurized-volume",
+      "orbits/disposal-end-of-life"
+    ]
+  },
+  {
+    "id": "instrument-unit",
+    "builder": "IBM (Huntsville), designed by NASA Marshall Space Flight Center",
+    "builder_country": "USA",
+    "agency": "NASA",
+    "launch_vehicle": "Saturn V (SA-513, two stages)",
+    "launch_date": "1973-05-14",
+    "flight_designation": "S-IU-513",
+    "mass_kg": 2100,
+    "length_m": 0.91,
+    "status": "RETIRED",
+    "credit": "NASA — Skylab: A Guidebook (EP-107) references",
+    "links": [
+      {
+        "l": "Wikipedia · Saturn V instrument unit",
+        "u": "https://en.wikipedia.org/wiki/Saturn_V_instrument_unit",
+        "t": "intro"
+      },
+      {
+        "l": "NASA EP-107 · Skylab: A Guidebook",
+        "u": "https://ntrs.nasa.gov/citations/19730025070",
+        "t": "core"
+      },
+      { "l": "Wikipedia · Skylab", "u": "https://en.wikipedia.org/wiki/Skylab", "t": "deep" }
+    ],
+    "launch_vehicle_fleet_id": "saturn-v"
+  },
+  {
+    "id": "airlock-module",
+    "builder": "McDonnell Douglas (St. Louis), for NASA Marshall Space Flight Center",
+    "builder_country": "USA",
+    "agency": "NASA",
+    "launch_vehicle": "Saturn V (SA-513, two stages)",
+    "launch_date": "1973-05-14",
+    "flight_designation": "Airlock Module and Fixed Airlock Shroud",
+    "mass_kg": 22000,
+    "length_m": 5.36,
+    "status": "RETIRED",
+    "credit": "NASA — Skylab: A Guidebook (EP-107) references",
+    "links": [
+      { "l": "Wikipedia · Skylab", "u": "https://en.wikipedia.org/wiki/Skylab", "t": "intro" },
+      {
+        "l": "NASA EP-107 · Skylab: A Guidebook",
+        "u": "https://ntrs.nasa.gov/citations/19730025070",
+        "t": "core"
+      },
+      {
+        "l": "NASA SP-4208 · Living and Working in Space",
+        "u": "https://ntrs.nasa.gov/citations/19840017669",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "saturn-v",
+    "science": [
+      "life-in-space/eva-operations",
+      "life-in-space/eclss-life-support",
+      "space-stations/solar-power-budget"
+    ]
+  },
+  {
+    "id": "docking-adapter",
+    "builder": "NASA Marshall Space Flight Center; outfitted by Martin Marietta, Denver",
+    "builder_country": "USA",
+    "agency": "NASA",
+    "launch_vehicle": "Saturn V (SA-513, two stages)",
+    "launch_date": "1973-05-14",
+    "flight_designation": "Multiple Docking Adapter",
+    "mass_kg": 5400,
+    "length_m": 5.27,
+    "status": "RETIRED",
+    "credit": "NASA — Skylab: A Guidebook (EP-107) references",
+    "links": [
+      { "l": "Wikipedia · Skylab", "u": "https://en.wikipedia.org/wiki/Skylab", "t": "intro" },
+      {
+        "l": "NASA EP-107 · Skylab: A Guidebook",
+        "u": "https://ntrs.nasa.gov/citations/19730025070",
+        "t": "core"
+      },
+      {
+        "l": "NASA SP-4208 · Living and Working in Space",
+        "u": "https://ntrs.nasa.gov/citations/19840017669",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "saturn-v",
+    "science": ["space-stations/node-module", "observation/space-photography"]
+  },
+  {
+    "id": "telescope-mount",
+    "builder": "NASA Marshall Space Flight Center",
+    "builder_country": "USA",
+    "agency": "NASA",
+    "launch_vehicle": "Saturn V (SA-513, two stages)",
+    "launch_date": "1973-05-14",
+    "flight_designation": "Apollo Telescope Mount",
+    "mass_kg": 11100,
+    "length_m": 4.05,
+    "status": "RETIRED",
+    "credit": "NASA — Skylab: A Guidebook (EP-107) references",
+    "links": [
+      {
+        "l": "Wikipedia · Apollo Telescope Mount",
+        "u": "https://en.wikipedia.org/wiki/Apollo_Telescope_Mount",
+        "t": "intro"
+      },
+      {
+        "l": "NASA EP-107 · Skylab: A Guidebook",
+        "u": "https://ntrs.nasa.gov/citations/19730025070",
+        "t": "core"
+      },
+      {
+        "l": "NASA SP-4208 · Living and Working in Space",
+        "u": "https://ntrs.nasa.gov/citations/19840017669",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "saturn-v",
+    "science": ["observation/spectroscopy", "space-stations/solar-power-budget"]
+  }
+]

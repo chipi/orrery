@@ -4,8 +4,10 @@
   prerendered HTML, with a link into the app (the /fleet?id= panel).
 -->
 <script lang="ts">
+  import CasedName from '$lib/components/CasedName.svelte';
   import '$lib/components/entity-page.css';
   import { responsive } from '$lib/responsive-image.svelte';
+  import { loadHeroPositionFor } from '$lib/image-hero';
   import { IMAGE_SIZES } from '$lib/image-sizes';
   import { localHref } from '$lib/locale';
   import * as m from '$lib/paraglide/messages';
@@ -26,6 +28,15 @@
 
   let { data }: { data: PageData } = $props();
   let entry = $derived(data.entry);
+  // The reviewed crop the cards use (`*-hero-overrides.json` position), once it is loaded.
+  let heroPos = $state<string | undefined>(undefined);
+  $effect(() => {
+    const hero = data.hero;
+    heroPos = undefined;
+    void loadHeroPositionFor(hero).then((p) => {
+      if (data.hero === hero) heroPos = p;
+    });
+  });
   let section = $derived(ogTitle(m.fleet_page_title()).split(/\s[—–]\s/)[0]);
   let summary = $derived(
     metaDescription([entry.tagline, entry.description].filter(Boolean).join(' ')),
@@ -83,13 +94,18 @@
       {entry.agency} · {fleetCategoryLabel(entry.category)} ·
       <span class="status">{fleetStatusLabel(entry.status)}</span>
     </p>
-    <h1 class="page-title">{entry.name}</h1>
+    <h1 class="page-title"><CasedName text={entry.name} /></h1>
     {#if entry.tagline}<p class="lede page-lead">{entry.tagline}</p>{/if}
   </header>
 
   {#if data.hero}
     <figure class="hero">
-      <img {...responsive(data.hero, IMAGE_SIZES.full)} alt={entry.name} decoding="async" />
+      <img
+        {...responsive(data.hero, IMAGE_SIZES.full)}
+        alt={entry.name}
+        decoding="async"
+        style:object-position={heroPos}
+      />
     </figure>
   {/if}
 

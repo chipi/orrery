@@ -1,0 +1,128 @@
+API VERSION: 1.2
+API SOURCE: NASA/JPL Horizons API
+
+*******************************************************************************
+JPL/HORIZONS              11351 Leucus (1997 TS25)         2026-Dec-04 03:36:25
+Rec #:   11351 (+COV) Soln.date: 2025-Apr-11_14:15:14   # obs: 3972 (1996-2025)
+ 
+IAU76/J2000 helio. ecliptic osc. elements (au, days, deg., period=Julian yrs):
+ 
+  EPOCH=  2458700.5 ! 2019-Aug-05.00 (TDB)         Residual RMS= .012993
+   EC= .06389742479789216  QR= 4.951918511057245   TP= 2459452.2289066375
+   OM= 251.0747114724082   W=  160.4023262565797   IN= 11.55528566945522
+   A= 5.2899315120334      MA= 299.1037919114826   ADIST= 5.627944513009554
+   PER= 12.16699           N= .081008203           ANGMOM= .03948372
+   DAN= 5.60578            DDN= 4.96921            L= 51.8448156
+   B= 3.8524783            MOID= 3.96493006        TP= 2021-Aug-25.7289066375
+ 
+Asteroid physical parameters (km, seconds, rotational period in hours):
+   GM= n.a.                RAD= 17.0775            ROTPER= 445.924
+   H= 10.87                G= .150                 B-V= n.a.
+                           ALBEDO= .079            STYP= n.a.
+
+ASTEROID comments: 
+1: soln ref.= JPL#28, OCC=0
+2: source=ORB
+*******************************************************************************
+
+
+*******************************************************************************
+Ephemeris / API_USER Fri Dec  4 03:36:25 2026 Pasadena, USA      / Horizons
+*******************************************************************************
+Target body name: 11351 Leucus (1997 TS25)        {source: JPL#28}
+Center body name: Sun (10)                        {source: DE441}
+Center-site name: BODY CENTER
+*******************************************************************************
+Start time      : A.D. 2026-Dec-04 00:00:00.0000 TDB
+Stop  time      : A.D. 2026-Dec-04 00:00:00.0000 TDB
+Step-size       : DISCRETE TIME-LIST
+*******************************************************************************
+Center geodetic : 0.0, 0.0, 0.0                   {E-lon(deg),Lat(deg),Alt(km)}
+Center cylindric: 0.0, 0.0, 0.0                   {E-lon(deg),Dxy(km),Dz(km)}
+Center radii    : 695700.0, 695700.0, 695700.0 km {Equator_a, b, pole_c}
+Small perturbers: Yes                             {source: SB441-N16}
+Output units    : AU-D
+Calendar mode   : Mixed Julian/Gregorian
+Output type     : GEOMETRIC cartesian states
+Output format   : 1 (position only)
+Reference frame : Ecliptic of J2000.0
+*******************************************************************************
+Initial IAU76/J2000 heliocentric ecliptic osculating elements (au, days, deg.):
+  EPOCH=  2458700.5 ! 2019-Aug-05.00 (TDB)         Residual RMS= .012993       
+   EC= .06389742479789216  QR= 4.951918511057245   TP= 2459452.2289066375      
+   OM= 251.0747114724082   W=  160.4023262565797   IN= 11.55528566945522       
+  Equivalent ICRF heliocentric cartesian coordinates (au, au/d):
+   X= 4.843590594404864E+00  Y=-1.683600956618470E+00  Z= 3.914854970504323E-01
+  VX= 1.714488341096884E-03 VY= 6.942214523615823E-03 VZ= 2.829526018510095E-03
+Asteroid physical parameters (km, seconds, rotational period in hours):        
+   GM= n.a.                RAD= 17.0775            ROTPER= 445.924             
+   H= 10.87                G= .150                 B-V= n.a.                   
+                           ALBEDO= .079            STYP= n.a.                  
+*******************************************************************************
+            JDTDB,            Calendar Date (TDB),                      X,                      Y,                      Z,
+**************************************************************************************************************************
+$$SOE
+2461378.500000000, A.D. 2026-Dec-04 00:00:00.0000, -4.797032365798928E+00, -2.843618202392410E+00, -7.385098974881009E-01,
+$$EOE
+**************************************************************************************************************************
+ 
+TIME
+
+  Barycentric Dynamical Time ("TDB" or T_eph) output was requested. This
+continuous coordinate time is equivalent to the relativistic proper time
+of a clock at rest in a reference frame co-moving with the solar system
+barycenter but outside the system's gravity well. It is the independent
+variable in the solar system relativistic equations of motion.
+
+  TDB runs at a uniform rate of one SI second per second and is independent
+of irregularities in Earth's rotation.
+ 
+CALENDAR SYSTEM
+
+  Mixed calendar mode was active such that calendar dates after AD 1582-Oct-15
+(if any) are in the modern Gregorian system. Dates prior to 1582-Oct-5 (if any)
+are in the Julian calendar system, which is automatically extended for dates
+prior to its adoption on 45-Jan-1 BC.  The Julian calendar is useful for
+matching historical dates. The Gregorian calendar more accurately corresponds
+to the Earth's orbital motion and seasons. A "Gregorian-only" calendar mode is
+available if such physical events are the primary interest.
+
+REFERENCE FRAME AND COORDINATES
+
+  Ecliptic at the standard reference epoch
+
+    Reference epoch: J2000.0
+    X-Y plane: adopted Earth orbital plane at the reference epoch
+               Note: IAU76 obliquity of 84381.448 arcseconds wrt ICRF X-Y plane
+    X-axis   : ICRF
+    Z-axis   : perpendicular to the X-Y plane in the directional (+ or -) sense
+               of Earth's north pole at the reference epoch.
+
+  Symbol meaning [1 au= 149597870.700 km, 1 day= 86400.0 s]:
+
+    JDTDB    Julian Day Number, Barycentric Dynamical Time
+      X      X-component of position vector (au)
+      Y      Y-component of position vector (au)
+      Z      Z-component of position vector (au)
+
+ABERRATIONS AND CORRECTIONS
+
+ Geometric state vectors have NO corrections or aberrations applied.
+
+Computations by ...
+
+    Solar System Dynamics Group, Horizons On-Line Ephemeris System
+    4800 Oak Grove Drive, Jet Propulsion Laboratory
+    Pasadena, CA  91109   USA
+
+    General site: https://ssd.jpl.nasa.gov/
+    Mailing list: https://ssd.jpl.nasa.gov/email_list.html
+    System news : https://ssd.jpl.nasa.gov/horizons/news.html
+    User Guide  : https://ssd.jpl.nasa.gov/horizons/manual.html
+    Connect     : browser        https://ssd.jpl.nasa.gov/horizons/app.html#/x
+                  API            https://ssd-api.jpl.nasa.gov/doc/horizons.html
+                  command-line   telnet ssd.jpl.nasa.gov 6775
+                  e-mail/batch   https://ssd.jpl.nasa.gov/ftp/ssd/horizons_batch.txt
+                  scripts        https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS
+    Inquiries   : Jon.D.Giorgini@jpl.nasa.gov
+*******************************************************************************

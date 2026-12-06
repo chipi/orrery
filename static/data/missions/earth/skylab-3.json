@@ -12,7 +12,12 @@
   "transit_days": 59,
   "round_trip": true,
   "vehicle": "Saturn IB (SA-207)",
-  "payload": "20121 kg launch mass; CSM-117 + 3-person crew",
+  "crew": [
+    { "name": "Alan Bean", "surname": "Bean", "role": "commander" },
+    { "name": "Owen Garriott", "surname": "Garriott", "role": "science-pilot" },
+    { "name": "Jack Lousma", "surname": "Lousma", "role": "pilot" }
+  ],
+  "payload": "20121 kg launch mass; CSM-117",
   "delta_v": "~9.4 km/s (LEO)",
   "data_quality": "good",
   "credit": "© NASA mission report. Public domain / archive.",

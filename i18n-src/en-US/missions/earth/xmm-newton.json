@@ -1,0 +1,42 @@
+{
+  "name": "XMM-Newton",
+  "vehicle": "Ariane 5G (V504)",
+  "payload": "XMM-Newton, 3.8 t: three X-ray telescopes, each of 58 nested mirror shells, with an optical monitor alongside",
+  "delta_v": "~12 km/s (to its high ellipse; estimate)",
+  "type": "X-RAY OBSERVATORY",
+  "first": "In ESA's words, the biggest scientific satellite ever built in Europe",
+  "description": "XMM, ESA's X-ray observatory, left Kourou on Ariane 5 flight 504 on 10 December 1999 at 14:32 UTC. Twenty-nine minutes later the rocket released it 826 km up, on an ellipse reaching almost 114,000 km. Its own thrusters then raised the low point of the orbit, and by 16 December it was on its working orbit: 7,000 by 114,000 km, tilted 40 degrees, once round every 48 hours. Its instruments were switched on one after another from 4 January 2000, and from 19 to 24 January its three EPIC cameras took their first views of the sky. In February ESA showed the first pictures and renamed it XMM-Newton, after Isaac Newton, who, in ESA's words, invented spectroscopy. Its operations are approved to the end of 2026, with an indicative extension to 2029.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Ariane 5 flight 504 from Kourou, 10 December 1999, 14:32 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0201,
+      "label": "XMM SEPARATES",
+      "note": "Twenty-nine minutes after liftoff, 826 km up.",
+      "type": "nominal"
+    },
+    {
+      "met": 1.9,
+      "label": "RAISING THE PERIGEE",
+      "note": "First-orbit burns of 53 and 98 min lift the perigee to 4,900 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 6,
+      "label": "WORKING ORBIT",
+      "note": "16 December: 7,000 by 114,000 km, 48 h.",
+      "type": "nominal"
+    },
+    {
+      "met": 40,
+      "label": "EPIC FIRST VIEWS",
+      "note": "19 January 2000: the EPIC cameras begin their first views.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Ariane 5 upper stage (EPS)"
+}

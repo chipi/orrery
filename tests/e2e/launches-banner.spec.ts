@@ -22,13 +22,18 @@ test.describe('Launches banner on /missions', () => {
     expect(count).toBeLessThanOrEqual(4);
   });
 
-  test('each card shows a T-0 countdown + links to the calendar deep-link', async ({ page }) => {
+  test('a card ahead of launch shows a T-0 countdown; every card links to the calendar deep-link', async ({
+    page,
+  }) => {
     await page.goto('/missions');
     const firstCard = page.locator('aside.banner a.card').first();
     await expect(firstCard).toBeVisible({ timeout: 30_000 });
-    // Countdown text starts with "T-0" (or "in flight" if the launch
-    // just happened — accept both).
-    await expect(firstCard.locator('.countdown')).toContainText(/T-0|in flight/i);
+    // A launch already flown carries no countdown on the strip (no "in flight" marker there).
+    const countdowns = page.locator('aside.banner a.card .countdown');
+    for (const c of await countdowns.all()) await expect(c).toContainText(/T-0/i);
+    await expect(
+      page.locator('aside.banner a.card .countdown', { hasText: /in flight/i }),
+    ).toHaveCount(0);
     // Deep-link href matches the route + id query param shape.
     const href = await firstCard.getAttribute('href');
     expect(href).toMatch(/\/missions\/launches\?id=[0-9]{4}-[0-9]{2}-[0-9]{2}-/);

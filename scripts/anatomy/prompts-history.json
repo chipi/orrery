@@ -4805,6 +4805,1509 @@
       },
       "upscale_4k_job": "828d910a-1474-4a74-b681-810176195b2e",
       "upscale_source_media": "77a2ae0f-bb54-44d7-a883-8ed54e8ef66f"
+    },
+    "anatomy/atlas-agena-b": {
+      "generation_id": "4100fe2d-7c05-43b9-93bc-48205406c307",
+      "created_utc": "2026-12-02T15:30:38.418Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the Atlas-Agena B rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. Stage-and-a-half stainless-steel balloon-tank Atlas LV-3 booster: two outboard LR89 booster engines in a jettisonable skirt at the base, a central LR105 sustainer engine, two small vernier thrusters — a single slim cylinder with no strap-on boosters — topped by a short conical adapter and the slimmer Agena B upper stage with its single Bell 8081 engine, capped by a pointed payload shroud over a Ranger lunar probe. A few sketchy handwritten labels.",
+      "upscale_4k_job": "d6120ac9-f99c-4dd6-a39e-1f9b90c0d0ee",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/vega": {
+      "generation_id": "ac9eb04d-f866-415c-bb5a-023de2978482",
+      "created_utc": "2026-12-02T15:30:39.808Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the Vega rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. A slim four-stage rocket: the large P80 solid first stage with its single nozzle at the base, the Zefiro 23 solid second stage, the Zefiro 9 solid third stage, the small AVUM liquid upper stage with its single engine, capped by an ogive payload fairing; a single straight cylinder with no strap-on boosters. A few sketchy handwritten labels.",
+      "upscale_4k_job": "49e8a906-d800-4795-bff6-c484fb327f34",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/vega-c": {
+      "generation_id": "962db1db-172b-4d6d-87f1-5883fa5d5061",
+      "created_utc": "2026-12-02T15:30:33.651Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the Vega C rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. A slim four-stage rocket, taller and wider at the base than Vega: the large P120C solid first stage with its single nozzle at the base, the Zefiro 40 solid second stage, the Zefiro 9 solid third stage, the AVUM+ liquid upper stage with its single engine, capped by a larger ogive payload fairing; a single straight cylinder with no strap-on boosters. A few sketchy handwritten labels.",
+      "upscale_4k_job": "82943d4b-77ac-46e2-8249-0f7399aa0680",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/spectrum": {
+      "generation_id": "f694c888-a3df-40f4-b487-8d6c1f04cbb6",
+      "created_utc": "2026-12-02T15:30:37.253Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the Isar Aerospace Spectrum rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. A slim two-stage small rocket, 28 m tall and 2 m wide: the first stage with nine Aquila engines (liquid oxygen and propane) clustered at the base, the second stage with a single vacuum Aquila engine, capped by a short ogive payload fairing; no strap-on boosters, no fins. A few sketchy handwritten labels.",
+      "upscale_4k_job": "dcb0edd5-4dcd-4b38-86dd-1a7859a41fd0",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/miura-1": {
+      "generation_id": "965d46ff-fab1-4802-8c4e-0a35369e912b",
+      "created_utc": "2026-12-02T15:30:35.667Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the PLD Space Miura 1 rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. A small single-stage suborbital rocket, 12.7 m tall: one TEPREL-B engine (liquid oxygen and kerosene) at the base, the cylindrical propellant tanks above it, a parachute recovery bay and the payload section under the nose cone; no upper stage, no strap-on boosters. A few sketchy handwritten labels.",
+      "upscale_4k_job": "796076d0-80ac-48a8-aedf-e3cf1c969961",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/sr75": {
+      "generation_id": "5303135d-6c26-4713-b180-ec5c6f0e4ba6",
+      "created_utc": "2026-12-02T15:30:36.367Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the HyImpulse SR75 rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. A slender single-stage suborbital hybrid rocket, about 11 m tall and only 0.64 m wide: the hybrid motor at the base with its paraffin fuel grain inside the combustion chamber and a single nozzle, the liquid-oxygen tank above it, the payload section under a pointed nose cone; no upper stage. A few sketchy handwritten labels.",
+      "upscale_4k_job": "dd36eae3-5460-4208-8faf-54c0c1eabc1f",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/hera": {
+      "generation_id": "6342eb89-beed-4f7a-a045-037593748c4a",
+      "created_utc": "2026-12-02T15:50:28.121Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "7ca38b41-8c31-49ea-8184-f34b4ddd7fb5",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_191356_7ca38b41-8c31-49ea-8184-f34b4ddd7fb5.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of ESA's Hera asteroid probe, watercolor and ink-wash on faint graph paper, exposed internal structure — a box-shaped bus, two solar-array wings, a steerable high-gain dish antenna, the Asteroid Framing Camera, the thermal infrared imager and hyperspectral imager on one face, a laser altimeter, and the two shoebox-sized CubeSats Milani and Juventas inside their deployers. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. ESA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only ESA's Hera asteroid probe, exactly as described. The only title on the sheet reads exactly \"HERA\". Every label names one of the parts described above, each written once, in clear legible capitals.",
+      "upscale_4k_job": "0ede56ae-cb1e-4b09-9f86-309c5ed8ec91",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/tesla-roadster": {
+      "generation_id": "3b1917e0-feee-4588-9e72-55810d30eef4",
+      "created_utc": "2026-12-02T16:07:06.421Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "b53923c2-a941-434d-bbaf-08d3cccd3dea",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_215230_b53923c2-a941-434d-bbaf-08d3cccd3dea.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of Elon Musk's Tesla Roadster, the dummy payload of Falcon Heavy's first flight (2018), watercolor and ink-wash on faint graph paper, exposed internal structure — a cherry-red 2008 first-generation Tesla Roadster sports car with its soft top removed, the Starman mannequin in a white SpaceX pressure suit at the wheel, the lithium-ion battery pack behind the two seats, the electric motor at the rear axle, the car mounted tilted at a steep angle, not level, on the payload adapter bracket above the Falcon Heavy upper stage, three small cameras on booms filming the car, coasting in sunlight with a small blue Earth behind it. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette with cherry-red accents, vintage scientific sketchbook / editorial infographic aesthetic. SpaceX markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only Elon Musk's Tesla Roadster, the dummy payload of Falcon Heavy's first flight (2018), exactly as described. The only title on the sheet reads exactly \"TESLA ROADSTER\". The sheet carries exactly these 6 part labels and no others, each written once in clear legible capitals, each arrow ending on its own part: STARMAN; BATTERY PACK (BEHIND THE SEATS); ELECTRIC MOTOR (REAR AXLE); PAYLOAD ADAPTER; CAMERA BOOMS; FALCON HEAVY UPPER STAGE. There are no dimension lines, and no numbers or units appear on the drawing. The margin equations are generic orbital mechanics, never chemistry. The SpaceX marking appears once, small, in one corner; no flags and no other emblems.",
+      "upscale_4k_job": "e70748d8-cd11-41bb-a511-15bf59070b39",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/mengzhou": {
+      "generation_id": "db92dabd-6ac6-449d-b971-6744130b29a5",
+      "created_utc": "2026-12-02T16:08:57.358Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "55f3a0c5-6cd6-4130-85e9-ce0bff232e16",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_180602_55f3a0c5-6cd6-4130-85e9-ce0bff232e16.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of China's Mengzhou crew spacecraft, watercolor and ink-wash on faint graph paper, exposed internal structure — the spacecraft alone as one single vertical stack: on top, the blunt-cone crew capsule 4.5 m wide with its astronaut seats, heat shield and parachute bay; below it, the cylindrical expendable service module with its engines, propellant tanks and deployable solar arrays. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. CMSA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only China's Mengzhou crew spacecraft, exactly as described. The only title on the sheet reads exactly \"MENGZHOU\". The sheet carries exactly these 8 part labels and no others, each written once in clear legible capitals, each arrow ending on its own part: CREW CAPSULE; ASTRONAUT SEATS; PARACHUTE BAY; HEAT SHIELD; SERVICE MODULE; PROPELLANT TANKS; ENGINES; SOLAR ARRAYS. Dimension lines show only \"4.5 m\" across the capsule, and no other numbers or units appear on the drawing. The margin equations are generic orbital mechanics, never chemistry. The CMSA marking appears once, small, in one corner; no flags and no other emblems.",
+      "upscale_4k_job": "c8474dcd-4772-4ab2-bff5-bfa6ab9aa075",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/rfa-one": {
+      "generation_id": "0e87da86-8da6-42ae-b73c-3059cb385a6c",
+      "created_utc": "2026-12-02T15:48:21.732Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the RFA One rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. A slim three-stage small rocket, 30 m tall and 2 m wide, a single straight cylinder: the first stage with nine Helix staged-combustion engines (liquid oxygen and kerosene) clustered at the base, the second stage with a single vacuum Helix engine, the Redshift orbital transfer stage inside the payload fairing at the top. The whole rocket drawn assembled as it stands on the pad, one continuous column from the engines to the tip, with no gaps between the stages. A few sketchy handwritten labels. Every label written once, in clear legible block capitals.",
+      "upscale_4k_job": "02a996d5-c1a1-4243-ae45-d9a6cfdc24aa",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/latitude-zephyr": {
+      "generation_id": "6aeed3d9-a6ae-4d98-a9e7-8493c16ce5c9",
+      "created_utc": "2026-12-02T15:48:21.199Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the Latitude Zephyr rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. A slender two-stage small rocket, 19 m tall and 1.5 m wide, a single straight cylinder: the first stage with seven 3D-printed Navier engines clustered at its base, the second stage stacked directly on it with its single vacuum Navier engine hidden inside the interstage, capped by a short ogive payload fairing. The whole rocket drawn assembled as it stands on the pad, one continuous column from the engines to the tip, with no gaps between the stages. A few sketchy handwritten labels. Every label written once, in clear legible block capitals.",
+      "upscale_4k_job": "648d1db2-132a-4027-aa20-a11834c6c95b",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/long-march-10": {
+      "generation_id": "c4d931bd-ec40-4fad-9e7d-61c36bcc3c1b",
+      "created_utc": "2026-12-02T15:48:21.992Z",
+      "model": "nano_banana_flash",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "1191305d-f91f-41fc-b5ac-8b1f1966a646",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/1191305d-f91f-41fc-b5ac-8b1f1966a646.webp"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the Long March 10 rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. A heavy rocket about 90 m tall: a 5 m wide core stage with two identical 5 m side boosters strapped tight against it, the core and each booster with seven YF-100K engines at its base (twenty-one at liftoff); stacked directly on the core, the second stage with two YF-100M engines and the third stage with three YF-75E engines; on top, a fairing enclosing the blunt cone-shaped Mengzhou crew capsule, and the pointed launch-escape tower on the very top. The whole rocket drawn assembled as it stands on the pad, one continuous column from the engines to the tip, with no gaps between the stages. A few sketchy handwritten labels. Every label written once, in clear legible block capitals.",
+      "upscale_4k_job": "922ab0ab-3560-4882-bce4-35b852cae7e6",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/chandrayaan2": {
+      "generation_id": "8cf35b16-2098-4d8c-b1f2-4eca2d00e7ae",
+      "created_utc": "2026-12-02T16:13:34.298Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "aaf77f5d-7903-4cb6-b3c5-904171b89be2",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_214730_aaf77f5d-7903-4cb6-b3c5-904171b89be2.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of the Chandrayaan-2 lunar orbiter (ISRO), watercolor and ink-wash on faint graph paper, exposed internal structure — a cuboid bus wrapped in gold foil, one single solar-array wing on one side only, a steerable high-gain dish antenna, the terrain mapping camera, the high-resolution camera (OHRC), the imaging infrared spectrometer and the dual-frequency synthetic-aperture radar antenna on the lower deck, the 440 N main engine at the base. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. ISRO markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only the Chandrayaan-2 lunar orbiter (ISRO), exactly as described. The only title on the sheet reads exactly \"CHANDRAYAAN-2 ORBITER\". The sheet carries exactly these 7 part labels and no others, each written once in clear legible capitals, each arrow ending on its own part: SOLAR ARRAY; HIGH-GAIN ANTENNA; TERRAIN MAPPING CAMERA; OHRC; IMAGING INFRARED SPECTROMETER; DUAL-FREQUENCY SAR; MAIN ENGINE. There are no dimension lines, and no numbers or units appear on the drawing. The margin equations are generic orbital mechanics, never chemistry. The ISRO marking appears once, small, in one corner; no flags and no other emblems.",
+      "upscale_4k_job": "87c77e13-c54b-4c87-879d-a23e8efb6d70",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/mmx": {
+      "generation_id": "5e582d21-eddf-412b-9e6e-bc9359c3ac44",
+      "created_utc": "2026-12-02T16:13:33.553Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "185a5825-7ab8-413d-970f-747f69f92093",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_191405_185a5825-7ab8-413d-970f-747f69f92093.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of JAXA's MMX (Martian Moons eXploration) probe, watercolor and ink-wash on faint graph paper, exposed internal structure — three modules stacked: the propulsion module at the base, the exploration module with two large solar-array wings, a high-gain dish antenna, four landing legs, a robotic coring sampler arm and a pneumatic sampler mounted on its body, the IDEFIX wheeled rover clamped to one side, and the return module with the sample capsule on top. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted rusty-metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. JAXA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only JAXA's MMX (Martian Moons eXploration) probe, exactly as described. The only title on the sheet reads exactly \"MMX\". The sheet carries exactly these 9 part labels and no others, each written once in clear legible capitals, each arrow ending on its own part: PROPULSION MODULE; EXPLORATION MODULE; RETURN MODULE; SOLAR-ARRAY WINGS; HIGH-GAIN ANTENNA; LANDING LEGS; CORING SAMPLER ARM; PNEUMATIC SAMPLER; IDEFIX ROVER. There are no dimension lines, and no numbers or units appear on the drawing. The margin equations are generic orbital mechanics, never chemistry. The JAXA marking appears once, small, in one corner; no flags and no other emblems.",
+      "upscale_4k_job": "1c4c04e4-ded2-4fc3-9379-884fb93165b3",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/lanyue": {
+      "generation_id": "ce7c03b0-16e3-448e-873a-2b2e7d3a2a6b",
+      "created_utc": "2026-12-02T16:13:33.608Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "c892743f-5271-44ed-b074-24e34bc9b2b5",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_201940_c892743f-5271-44ed-b074-24e34bc9b2b5.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of China's Lanyue crewed lunar lander, watercolor and ink-wash on faint graph paper, exposed internal structure — two stacked parts: the lander and ascent module on top, with a pressurised cabin for two astronauts, a docking mechanism on its roof for Mengzhou, four landing legs with a ladder, four solar-array wings, its descent engines underneath and its propellant tanks inside, and a small four-wheeled rover stowed on its side; beneath it the propulsion module with its own engine, which is dropped before touchdown. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. CMSA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only China's Lanyue crewed lunar lander, exactly as described. The only title on the sheet reads exactly \"LANYUE\". The sheet carries exactly these 9 part labels and no others, each written once in clear legible capitals, each arrow ending on its own part: ASCENT CABIN; DOCKING MECHANISM; SOLAR-ARRAY WINGS; LANDING LEGS; LADDER; DESCENT ENGINES; PROPELLANT TANKS; ROVER; PROPULSION MODULE. There are no dimension lines, and no numbers or units appear on the drawing. The margin equations are generic orbital mechanics, never chemistry. The CMSA marking appears once, small, in one corner; no flags and no other emblems.",
+      "upscale_4k_job": "5d847986-1217-45c1-8558-bbbaebf44879",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/near-shoemaker": {
+      "generation_id": "2d49a084-fb86-4aca-92ac-ea5ee71b8750",
+      "created_utc": "2026-12-02T16:57:29.957Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "55411ff7-addb-4c3d-ac2c-1e8fdff56cd9",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_191530_55411ff7-addb-4c3d-ac2c-1e8fdff56cd9.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of NASA's NEAR Shoemaker asteroid probe, watercolor and ink-wash on faint graph paper, exposed internal structure — an octagonal prism bus, four fixed rectangular solar panels around the top in a windmill, a fixed 1.5 m high-gain dish antenna on top with the magnetometer on its feed, the multispectral imager, the near-infrared spectrometer, the X-ray and gamma-ray spectrometers and the laser rangefinder on the bottom deck, the bipropellant main engine. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. NASA / Johns Hopkins APL markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only NASA's NEAR Shoemaker asteroid probe, exactly as described. The only title on the sheet reads exactly \"NEAR SHOEMAKER\". The sheet carries exactly these 8 part labels and no others, in clear legible capitals, each arrow ending on its own part: HIGH-GAIN ANTENNA; MAGNETOMETER; SOLAR PANELS; MULTISPECTRAL IMAGER; NEAR-INFRARED SPECTROMETER; X-RAY / GAMMA-RAY SPECTROMETERS; LASER RANGEFINDER; MAIN ENGINE. Each of these 8 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the diameter of the dish; its only text is 1.5 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The NASA / Johns Hopkins APL marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "6dd7adfd-c3fe-4109-bde8-3b8b0e9b1da7",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/peregrine": {
+      "generation_id": "2e104265-28a1-4031-a9d2-bec9dc6bfd1a",
+      "created_utc": "2026-12-02T16:57:29.760Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "ae0fa616-bb96-4842-b0c4-662c93f04607",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_215038_ae0fa616-bb96-4842-b0c4-662c93f04607.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of the Astrobotic Peregrine lunar lander, watercolor and ink-wash on faint graph paper, exposed internal structure — a squat aluminium box-frame lander about 2.5 m wide and 1.9 m tall on four landing legs, four spherical propellant tanks inside the frame, five main engines underneath, twelve small attitude-control thrusters, a solar panel and an X-band antenna on top, customer payloads mounted on the top deck. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. Astrobotic markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only the Astrobotic Peregrine lunar lander, exactly as described. The only title on the sheet reads exactly \"PEREGRINE\". The sheet carries exactly these 7 part labels and no others, in clear legible capitals, each arrow ending on its own part: PAYLOAD DECK; SOLAR PANEL; X-BAND ANTENNA; PROPELLANT TANKS; MAIN ENGINES (5); ATTITUDE-CONTROL THRUSTERS; LANDING LEGS. Each of these 7 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the width of the lander; its only text is 2.5 m. One dimension line spans the height of the lander; its only text is 1.9 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The Astrobotic marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "3eba337b-c2f1-43ef-8a5d-8db38b721291",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/kaguya": {
+      "generation_id": "cdc3d14b-a565-4e17-a0d2-a78ce473fd4f",
+      "created_utc": "2026-12-02T16:57:30.748Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "55f12fdc-dd6a-43f1-98cf-dde4163cdd43",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_214719_55f12fdc-dd6a-43f1-98cf-dde4163cdd43.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of Japan's Kaguya (SELENE) lunar orbiter, watercolor and ink-wash on faint graph paper, exposed internal structure — a large box-shaped main orbiter wrapped in gold foil with a single long solar paddle, a high-gain dish antenna, a long magnetometer boom, the four long lunar-radar-sounder wire antennas, the terrain camera on the Moon-facing deck, the bipropellant main engine and its propellant tanks in the lower body, and the two small octagonal sub-satellites Okina and Ouna released from its top. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. JAXA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only Japan's Kaguya (SELENE) lunar orbiter, exactly as described. The only title on the sheet reads exactly \"KAGUYA (SELENE)\". The sheet carries exactly these 9 part labels and no others, in clear legible capitals, each arrow ending on its own part: SOLAR PADDLE; HIGH-GAIN ANTENNA; MAGNETOMETER BOOM; RADAR SOUNDER ANTENNAS; TERRAIN CAMERA; MAIN ENGINE; PROPELLANT TANKS; OKINA (one sub-satellite); OUNA (the other sub-satellite). Each of these 9 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. There are no dimension lines, and no number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The JAXA marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "b877b9ef-ebba-44a3-bd26-0ef7732dc035",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/escapade": {
+      "generation_id": "4ec66603-6d30-4a1e-8ab0-786c55e8b80b",
+      "created_utc": "2026-12-02T16:57:29.311Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "ea1c4ab4-2693-4f0b-ae69-eba7ed0c8f99",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_191348_ea1c4ab4-2693-4f0b-ae69-eba7ed0c8f99.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of one of NASA's twin ESCAPADE Mars orbiters, watercolor and ink-wash on faint graph paper, exposed internal structure — a single small spacecraft drawn alone: a compact bus with its propellant tanks inside, two deployed solar-array wings about 4.9 m tip to tip, a flat rectangular high-gain antenna panel (not a dish), a 2 m magnetometer boom, star trackers and small thrusters. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted rusty-metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. NASA / Rocket Lab markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only one of NASA's twin ESCAPADE Mars orbiters, exactly as described. The only title on the sheet reads exactly \"ESCAPADE\". The sheet carries exactly these 7 part labels and no others, in clear legible capitals, each arrow ending on its own part: COMPACT BUS; PROPELLANT TANKS; SOLAR-ARRAY WING; FLAT-PANEL HIGH-GAIN ANTENNA; MAGNETOMETER BOOM; STAR TRACKER; THRUSTERS. Each of these 7 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the full width across the two wing tips; its only text is 4.9 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The NASA / Rocket Lab marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "4dbc9113-8112-4f35-a757-e1f8bc0db68e",
+      "upscaled_utc": "2026-12-02",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "The second COMPACT BUS label and the second 4.9 m dimension (drawn along the magnetometer boom) removed.",
+        "rerender_job": "b588bcb3-618c-4681-a47d-3ae920af5b6e",
+        "boxes_xywh": [
+          [872, 297, 335, 240],
+          [303, 1125, 202, 120],
+          [506, 1207, 190, 120],
+          [695, 1283, 190, 126],
+          [885, 1365, 190, 120],
+          [1074, 1441, 190, 126],
+          [1264, 1517, 183, 120],
+          [809, 1327, 133, 88]
+        ],
+        "how": "Re-rendered with nano_banana_pro from the original generation as reference, prompt asking to reproduce it unchanged except this change; only the boxes composited back into the original, aligned by matching a ring of surrounding paper (±3 px), feathered edge; every pixel outside the boxes is the original. Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/anatomy-originals/escapade.png"
+      },
+      "upscale_source_media": "863dd8e8-5c05-4eb2-83a8-c15e093f8c1b"
+    },
+    "anatomy/new-horizons": {
+      "generation_id": "6247d01d-3e5e-4318-989b-54d985d2f852",
+      "created_utc": "2026-12-02T16:57:30.356Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "5a4bb3b3-bf82-402a-afff-f69c98766ac4",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_214716_5a4bb3b3-bf82-402a-afff-f69c98766ac4.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of NASA's New Horizons Pluto probe, watercolor and ink-wash on faint graph paper, exposed internal structure — a flat triangular body wrapped in gold foil (a triangle seen from above, not a box), a 2.1 m high-gain dish antenna on top, the single cylindrical RTG power source cantilevered from one corner, the LORRI telescope and the Ralph, Alice, SWAP and PEPSSI instruments on the body, the student dust counter panel underneath, small hydrazine thrusters. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. NASA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only NASA's New Horizons Pluto probe, exactly as described. The only title on the sheet reads exactly \"NEW HORIZONS\". The sheet carries exactly these 9 part labels and no others, in clear legible capitals, each arrow ending on its own part: HIGH-GAIN ANTENNA; RTG; LORRI; RALPH; ALICE; SWAP; PEPSSI; STUDENT DUST COUNTER; THRUSTERS. Each of these 9 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the diameter of the dish; its only text is 2.1 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The NASA marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "13e0233f-c178-450c-b8c7-c1548b50b8fb",
+      "upscaled_utc": "2026-12-02",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "Two of the three SWAP labels removed (one SWAP left), and the \"(126 mm)\" written into a margin equation removed.",
+        "rerender_job": "fa7faa54-3430-4ab6-8079-86e7586c8bf0",
+        "boxes_xywh": [
+          [312, 158, 236, 78],
+          [1960, 925, 280, 110],
+          [400, 950, 140, 85]
+        ],
+        "how": "Re-rendered with nano_banana_pro from the original generation as reference, prompt asking to reproduce it unchanged except this change; only the boxes composited back into the original, aligned by matching a ring of surrounding paper (±3 px), feathered edge; every pixel outside the boxes is the original. Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "self_patch_xywh_from": [
+          [
+            [512, 1006, 128, 110],
+            [0, -224]
+          ]
+        ],
+        "self_patch_why": "the re-render kept the left SWAP arrow without its label; that arrow painted out with the same sheet's own grid paper from 224 px above",
+        "raw_original": "masters/anatomy-originals/new-horizons.png"
+      },
+      "upscale_source_media": "bed394c6-a938-4053-92ab-a4fd7675faed"
+    },
+    "anatomy/promise": {
+      "generation_id": "d35bd732-f50f-4fb8-a876-ab682f3591a9",
+      "created_utc": "2026-12-02T16:57:29.275Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "fa9d725b-b71f-4747-9c1c-79e83e1c8cdc",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_202000_fa9d725b-b71f-4747-9c1c-79e83e1c8cdc.png"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of NASA's proposed PROMISE lunar rover, watercolor and ink-wash on faint graph paper, exposed internal structure — a car-sized six-wheeled rover built from the Curiosity test twin: the rocker-bogie suspension, the rover body with its electronics, a camera mast with stereo cameras, the MMRTG nuclear power source at the rear, the TRIDENT drill and the neutron spectrometer on the body, driving on grey lunar regolith in the low sunlight of the south pole. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. NASA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only NASA's proposed PROMISE lunar rover, exactly as described. The only title on the sheet reads exactly \"PROMISE\". The sheet carries exactly these 6 part labels and no others, in clear legible capitals, each arrow ending on its own part: CAMERA MAST; MMRTG; TRIDENT DRILL; NEUTRON SPECTROMETER; ROCKER-BOGIE SUSPENSION; ROVER BODY. Each of these 6 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. There are no dimension lines, and no number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The NASA marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "02a2f38e-f1cb-4c8a-a47b-4f8bb5939b46",
+      "upscaled_utc": "2026-12-02",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "\"never chemistry\", copied from the prompt onto the sheet, removed; the ROVER BODY label, whose arrow ended on the ground, removed.",
+        "rerender_job": "33d5d6eb-0eb7-4c34-b90e-144d7f19750f",
+        "boxes_xywh": [
+          [200, 1550, 360, 110],
+          [1530, 1350, 410, 150]
+        ],
+        "how": "Re-rendered with nano_banana_pro from the original generation as reference, prompt asking to reproduce it unchanged except this change; only the boxes composited back into the original, aligned by matching a ring of surrounding paper (±3 px), feathered edge; every pixel outside the boxes is the original. Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/anatomy-originals/promise.png"
+      },
+      "upscale_source_media": "3825d094-7000-457e-8d7a-0f6f215ce4fe"
+    },
+    "anatomy/maia": {
+      "generation_id": "fcbc282a-2a2a-4e35-83fc-6ee1edf35224",
+      "created_utc": "2026-12-02T16:57:29.719Z",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "2:3",
+      "resolution": "2k",
+      "width": 1696,
+      "height": 2528,
+      "input_images": [
+        {
+          "id": "70e0431c-8429-4369-87ad-9486ec9cbf8e",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FG13dr6iAqIwHO1kDJUULPV6h7/hf_20260622_181242_70e0431c-8429-4369-87ad-9486ec9cbf8e.png"
+        }
+      ],
+      "prompt": "Loose hand-drawn pencil sketch of the MaiaSpace Maia rocket, vertical, on white sketchbook paper. Graphite shading, expressive cross-hatching, rough artistic linework, monochrome grey, engineering concept sketch. Slender two-stage rocket, three Prometheus engines clustered at the base, four grid fins near the top of the first stage, four landing legs folded against its base, second stage and ogive payload fairing on top, one continuous cylinder from the engines to the nose. A few sketchy handwritten labels.",
+      "upscale_4k_job": "32cdefff-eafb-4d98-bb33-a156a048b1d9",
+      "upscaled_utc": "2026-12-02",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "The lower \"Grid Fins (folded)\" label, whose leader pointed at the landing legs, and the block of filler notes on the right (\"Engineering Concept - Maia\", \"MaiaSpace Concept\", \"MaiaSpace - Reusable Launcher\", \"Graphite study, configuration notes\") removed.",
+        "rerender_job": "d70b3963-8f88-4a9d-a91e-e4525f42d633",
+        "boxes_xywh": [
+          [930, 935, 766, 745],
+          [880, 1830, 450, 240]
+        ],
+        "how": "Re-rendered with nano_banana_pro from the original generation as reference, prompt asking to reproduce it unchanged except this change; only the boxes composited back into the original, aligned by matching a ring of surrounding paper (±3 px), feathered edge; every pixel outside the boxes is the original. Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "feather_px": 40,
+        "colour_match": "the re-render came back on warmer paper: each box scaled per channel to the mean of the original's surrounding ring",
+        "raw_original": "masters/anatomy-originals/maia.png"
+      },
+      "upscale_source_media": "c8fec3f1-9e1b-4eb0-8310-8230c9bd326e"
+    },
+    "anatomy-exploded/miura-1": {
+      "generation_id": "c0361ce7-d78e-40a8-8769-6aec5db87e6d",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "850195bb-4d9e-4ac0-9279-c21d9aafb806"
+        },
+        {
+          "id": "965d46ff-fab1-4802-8c4e-0a35369e912b"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Miura 1 rocket, watercolor and ink-wash on faint aged graph paper, exposed internal structure. The first reference is a wordless structural sketch: follow its layout EXACTLY, preserving the tall-and-narrow proportions of every stage (do NOT make them short or fat): at far left a small assembled scale-reference rocket in correct proportion with a tiny human figure beside it and a '12.7 m' dimension line; the stages exploded apart in two columns, each stage a TALL SLENDER cylinder cut open to reveal its tanks with the engines drawn at the base. The second reference is a cutaway of this same rocket: draw its stages, colours and markings as they look there, but not its layout or its text. Exposed internals: propellant tanks, turbopumps, engine bells. Handwritten engineering annotations, thin ruled leader lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. PLD Space markings on the rocket only. KEEP the engine counts exact (one TEPREL-B engine; a single-stage suborbital rocket) and the cut-open LOX / kerosene tanks. The sheet carries the handwritten title 'MIURA 1 — EXPLODED' and exactly these 4 part labels and no others, in English, each arrow ending on its own part: TEPREL-B ENGINE; LOX; KEROSENE; PAYLOAD BAY. Each label appears exactly one time; no other word labels a part. The only dimensions written are '12.7 m' and '1.8 m'. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/miura-1.png",
+      "upscale_4k_job": "f522793a-3251-42a2-9d9d-23dcfa7937b9",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy-exploded/vega": {
+      "generation_id": "e1333a89-b75c-482a-9917-e50c3b9c4845",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "d9f8bd44-c375-430e-b21a-19ab1f960640"
+        },
+        {
+          "id": "ac9eb04d-f866-415c-bb5a-023de2978482"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Vega rocket, watercolor and ink-wash on faint aged graph paper, exposed internal structure. The first reference is a wordless structural sketch: follow its layout EXACTLY, preserving the tall-and-narrow proportions of every stage (do NOT make them short or fat): at far left a small assembled scale-reference rocket in correct proportion with a tiny human figure beside it and a '30 m' dimension line; the stages exploded apart in two columns, each stage a TALL SLENDER cylinder cut open to reveal its tanks with the engines drawn at the base. The second reference is a cutaway of this same rocket: draw its stages, colours and markings as they look there, but not its layout or its text. Exposed internals: propellant tanks, turbopumps, engine bells. Handwritten engineering annotations, thin ruled leader lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. ESA and Avio markings on the rocket only. KEEP the engine counts exact (three solid motors (P80FW, Zefiro 23, Zefiro 9) and one small RD-843 engine on the AVUM upper stage) and the cut-open solid propellant grain in the three lower stages and UDMH / N2O4 tanks. The sheet carries the handwritten title 'VEGA — EXPLODED' and exactly these 6 part labels and no others, in English, each arrow ending on its own part: P80FW; ZEFIRO 23; ZEFIRO 9; AVUM; FAIRING; PAYLOAD. Each label appears exactly one time; no other word labels a part. The only dimensions written are '30 m' and '1.8 m'. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "The wrong \"turbopumps\" label and its leader on the pressure-fed AVUM removed.",
+        "boxes_xywh": [
+          [1845, 1150, 180, 58],
+          [1790, 1138, 60, 55]
+        ],
+        "how": "Painted out with feathered patches of the sheet's own nearby paper and grid (offset chosen by matching a ring of surrounding paper). Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/originals/anatomy-exploded/vega.png",
+        "source_offsets_xy": [
+          [260, 0],
+          [260, 0]
+        ]
+      },
+      "upscale_4k_job": "4e79166a-d1d4-40ee-b740-e96599bbe49b",
+      "upscaled_utc": "2026-12-02",
+      "upscale_source_media": "f875da9a-0040-4424-8324-ac4333cf1d0e"
+    },
+    "anatomy-exploded/vega-c": {
+      "generation_id": "ba99bf7e-e094-4c76-a44f-a54e2406e9b4",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "81994fd7-c02a-46ee-898e-75aebf3e81cb"
+        },
+        {
+          "id": "962db1db-172b-4d6d-87f1-5883fa5d5061"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Vega C rocket, watercolor and ink-wash on faint aged graph paper, exposed internal structure. The first reference is a wordless structural sketch: follow its layout, preserving the tall-and-narrow proportions of every stage (do NOT make them short or fat): at far left a small assembled scale-reference rocket in correct proportion with a tiny human figure beside it and a '35 m' dimension line; the stages exploded apart in two columns, each stage a TALL SLENDER cylinder cut open with its engines attached at the base. The second reference is a cutaway of this same rocket: draw its stages, colours and markings as they look there, but not its layout or its text. Exposed internals: each solid motor one casing filled with a single solid propellant grain around a central bore and ONE nozzle, no tanks; small UDMH and N2O4 tanks only in the AVUM+. Thin ruled leader lines, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. ESA and Avio markings on the rocket only. KEEP the engine counts exact (three solid motors (P120C, Zefiro 40, Zefiro 9) and one small RD-843 engine on the AVUM+ upper stage) and the cut-open solid propellant grain in the three lower stages and UDMH / N2O4 tanks. The sheet carries the handwritten title 'VEGA C — EXPLODED' and exactly these 6 part labels and no others, in English, each arrow ending on its own part: P120C; ZEFIRO 40; ZEFIRO 9; AVUM+; FAIRING; PAYLOAD. Each label appears exactly one time; no other word labels a part. The only dimensions written are '35 m' and '1.8 m', the 1.8 m beside the human figure. No handwritten notes, sentences or engine counts anywhere: the only words on the sheet are the title, these labels and the two dimensions. At most three short standard equations in the margins (Δv = vₑ ln(m₀/m_f), F = ma), Latin letters only. Every part is drawn exactly once; PAYLOAD points at the payload inside the fairing. No logos, stamps, seals or copyright marks on the paper or in the corners. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/vega-c.png",
+      "upscale_4k_job": "834b8015-519b-44ab-9b5b-b8c615bf3a15",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy-exploded/sr75": {
+      "generation_id": "ff48128e-5760-4257-a1a6-b734e94f6ae8",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "81a4b46c-c78a-495a-9d1d-9f333d060dea"
+        },
+        {
+          "id": "5303135d-6c26-4713-b180-ec5c6f0e4ba6"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the SR75 rocket, watercolor and ink-wash on faint aged graph paper, exposed internal structure. The first reference is a wordless structural sketch: follow its layout, preserving the tall-and-narrow proportions of every stage (do NOT make them short or fat): at far left a small assembled scale-reference rocket in correct proportion with a tiny human figure beside it and a '11 m' dimension line; to its right the SAME single-stage rocket drawn ONE more time only, cut open and pulled apart vertically into its sections (nose and payload bay, tank section, motor) with gaps between them. Never draw a second whole rocket. The second reference is a cutaway of this same rocket: draw its stages, colours and markings as they look there, but not its layout or its text. Exposed internals: the LOX tank, the paraffin fuel grain with its central bore, the nozzle. Thin ruled leader lines, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. HyImpulse markings on the rocket only. KEEP the engine counts exact (one hybrid rocket motor; a single-stage suborbital rocket) and the cut-open paraffin fuel grain and LOX tanks. The sheet carries the handwritten title 'SR75 — EXPLODED' and exactly these 4 part labels and no others, in English, each arrow ending on its own part: HYBRID MOTOR; PARAFFIN GRAIN; LOX TANK; PAYLOAD BAY. Each label appears exactly one time; no other word labels a part. The only dimensions written are '11 m' and '1.8 m', the 1.8 m beside the human figure. No handwritten notes, sentences or engine counts anywhere: the only words on the sheet are the title, these labels and the two dimensions. At most three short standard equations in the margins (Δv = vₑ ln(m₀/m_f), F = ma), Latin letters only. Every part is drawn exactly once; PAYLOAD points at the payload inside the fairing. No logos, stamps, seals or copyright marks on the paper or in the corners. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/sr75.png",
+      "upscale_4k_job": "8f679285-f614-4958-bdf3-aa0061ed6050",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy-exploded/spectrum": {
+      "generation_id": "0bc725c7-efa8-4f85-960c-105ce8b5fa68",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "581f2908-92e8-41de-bd2b-a40bfde77880"
+        },
+        {
+          "id": "f694c888-a3df-40f4-b487-8d6c1f04cbb6"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Spectrum rocket, watercolor and ink-wash on faint aged graph paper, exposed internal structure. The first reference is a wordless structural sketch: follow its layout, preserving the tall-and-narrow proportions of every stage (do NOT make them short or fat): at far left a small assembled scale-reference rocket in correct proportion with a tiny human figure beside it and a '28 m' dimension line; the stages exploded apart in two columns, each stage a TALL SLENDER cylinder cut open with its engines attached at the base. The second reference is a cutaway of this same rocket: draw its stages, colours and markings as they look there, but not its layout or its text. Exposed internals: propellant tanks, feed lines, engine bells. Thin ruled leader lines, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. Isar Aerospace markings on the rocket only. KEEP the engine counts exact (nine Aquila engines on stage 1, one Aquila vacuum engine on stage 2) and the cut-open LOX / propane tanks. The sheet carries the handwritten title 'SPECTRUM — EXPLODED' and exactly these 5 part labels and no others, in English, each arrow ending on its own part: STAGE 1; AQUILA ×9; STAGE 2; FAIRING; PAYLOAD. Each label appears exactly one time; no other word labels a part. The only dimensions written are '28 m' and '1.8 m', the 1.8 m beside the human figure. No handwritten notes, sentences or engine counts anywhere: the only words on the sheet are the title, these labels and the two dimensions. At most three short standard equations in the margins (Δv = vₑ ln(m₀/m_f), F = ma), Latin letters only. Every part is drawn exactly once; PAYLOAD points at the payload inside the fairing. No logos, stamps, seals or copyright marks on the paper or in the corners. The nine Aquila engines are mounted under stage 1 in a 3 × 3 cluster, never on loose pipes or in a row. Stage 2 is drawn once. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/spectrum.png",
+      "upscale_4k_job": "917f0247-eaac-42e0-a653-b63825859a78",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy-exploded/maia": {
+      "generation_id": "137a5147-a319-4096-bb3f-dce726224885",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "9a01ba2f-2309-4b33-885d-bb0e78e07444"
+        },
+        {
+          "id": "fcbc282a-2a2a-4e35-83fc-6ee1edf35224"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Maia rocket, watercolor and ink-wash on faint aged graph paper, exposed internal structure. The first reference is a wordless structural sketch: follow its layout, preserving the tall-and-narrow proportions of every stage (do NOT make them short or fat): at far left a small assembled scale-reference rocket in correct proportion with a tiny human figure beside it and a '50 m' dimension line; the stages exploded apart in two columns, each stage a TALL SLENDER cylinder cut open with its engines attached at the base. The second reference is a cutaway of this same rocket: draw its stages, colours and markings as they look there, but not its layout or its text. Exposed internals: propellant tanks, feed lines, engine bells. Thin ruled leader lines, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. MaiaSpace markings on the rocket only. KEEP the engine counts exact (three Prometheus engines on stage 1, one Prometheus vacuum engine on stage 2) and the cut-open LOX / methane tanks. The sheet carries the handwritten title 'MAIA — EXPLODED' and exactly these 5 part labels and no others, in English, each arrow ending on its own part: STAGE 1; STAGE 2; PROMETHEUS ×3; FAIRING; PAYLOAD. Each label appears exactly one time; no other word labels a part. The only dimensions written are '50 m' and '1.8 m', the 1.8 m beside the human figure. No handwritten notes, sentences or engine counts anywhere: the only words on the sheet are the title, these labels and the two dimensions. At most three short standard equations in the margins (Δv = vₑ ln(m₀/m_f), F = ma), Latin letters only. Every part is drawn exactly once; PAYLOAD points at the payload inside the fairing. No logos, stamps, seals or copyright marks on the paper or in the corners. Stage 1 has a flat top (the interstage) and no nose cone: the only pointed piece on the sheet is the fairing. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/maia.png",
+      "upscale_4k_job": "92652569-217b-48da-9c24-1b7035fc2ec9",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy-exploded/rfa-one": {
+      "generation_id": "84edee2e-7ba3-4518-af5f-d5eca5d1f38c",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "df45e32d-5b89-4c44-b9d6-b499599a118b"
+        },
+        {
+          "id": "0e87da86-8da6-42ae-b73c-3059cb385a6c"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the RFA One rocket, watercolor and ink-wash on faint aged graph paper, exposed internal structure. The first reference is a wordless structural sketch: follow its layout, preserving the tall-and-narrow proportions of every stage (do NOT make them short or fat): at far left a small assembled scale-reference rocket in correct proportion with a tiny human figure beside it and a '30 m' dimension line; the stages exploded apart in two columns, each stage a TALL SLENDER cylinder cut open with its engines attached at the base. The second reference is a cutaway of this same rocket: draw its stages, colours and markings as they look there, but not its layout or its text. Exposed internals: propellant tanks, feed lines, engine bells. Thin ruled leader lines, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. Rocket Factory Augsburg markings on the rocket only. KEEP the engine counts exact (nine Helix engines on stage 1, one Helix vacuum engine on stage 2, the Redshift orbital transfer vehicle on top) and the cut-open LOX / RP-1 tanks. The sheet carries the handwritten title 'RFA ONE — EXPLODED' and exactly these 6 part labels and no others, in English, each arrow ending on its own part: STAGE 1; HELIX ×9; STAGE 2; REDSHIFT OTV; FAIRING; PAYLOAD. Each label appears exactly one time; no other word labels a part. The only dimensions written are '30 m' and '1.8 m', the 1.8 m beside the human figure. No handwritten notes, sentences or engine counts anywhere: the only words on the sheet are the title, these labels and the two dimensions. At most three short standard equations in the margins (Δv = vₑ ln(m₀/m_f), F = ma), Latin letters only. Every part is drawn exactly once; PAYLOAD points at the payload inside the fairing. No logos, stamps, seals or copyright marks on the paper or in the corners. The nine Helix engines are mounted under stage 1 in a 3 × 3 cluster, never drawn loose in a row. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "An unlabelled duplicate of stage 1 at the lower right removed.",
+        "rerender_job": "f49439c4-cac9-42a5-97c7-502e6fc2e31a",
+        "boxes_xywh": [[1505, 850, 540, 740]],
+        "how": "Re-rendered with nano_banana_pro from the generation as reference, prompt asking to reproduce it unchanged except this change; only the boxes composited back, aligned by matching a ring of surrounding paper, feathered edge; every pixel outside the boxes is the original. Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/originals/anatomy-exploded/rfa-one.png"
+      },
+      "upscale_4k_job": "c3a14b98-285c-419f-823e-6984fcea4425",
+      "upscaled_utc": "2026-12-02",
+      "upscale_source_media": "137947e0-4dcb-4ed4-8e81-aba4277e07bb"
+    },
+    "anatomy-exploded/atlas-agena-b": {
+      "generation_id": "37b944a8-bf09-4d61-9666-c0791348bedc",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "b73e5e0b-8cfd-4015-aa13-cf7aefeb0a69"
+        },
+        {
+          "id": "4100fe2d-7c05-43b9-93bc-48205406c307"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Atlas-Agena B rocket, watercolor and ink-wash on faint aged graph paper, exposed internal structure. The first reference is a wordless structural sketch: follow its layout, preserving the tall-and-narrow proportions of every stage (do NOT make them short or fat): at far left a small assembled scale-reference rocket in correct proportion with a tiny human figure beside it and a '30 m' dimension line; the stages exploded apart in two columns, each stage a TALL SLENDER cylinder cut open with its engines attached at the base. The second reference is a cutaway of this same rocket: draw its stages, colours and markings as they look there, but not its layout or its text. Exposed internals: propellant tanks, feed lines, engine bells. Thin ruled leader lines, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. NASA and USAF markings on the rocket only. KEEP the engine counts exact (two LR89 booster engines on the drop-off skirt, one LR105 sustainer and two tiny vernier engines on the Atlas, one Bell 8081 engine on the Agena B) and the cut-open LOX / RP-1 in the Atlas and UDMH / IRFNA in the Agena tanks. The sheet carries the handwritten title 'ATLAS-AGENA B — EXPLODED' and exactly these 5 part labels and no others, in English, each arrow ending on its own part: ATLAS BOOSTER (LR89 ×2); ATLAS SUSTAINER (LR105); AGENA B; FAIRING; PAYLOAD. Each label appears exactly one time; no other word labels a part. The only dimensions written are '30 m' and '1.8 m', the 1.8 m beside the human figure. No handwritten notes, sentences or engine counts anywhere: the only words on the sheet are the title, these labels and the two dimensions. At most three short standard equations in the margins (Δv = vₑ ln(m₀/m_f), F = ma), Latin letters only. Every part is drawn exactly once; PAYLOAD points at the payload inside the fairing. No logos, stamps, seals or copyright marks on the paper or in the corners. Follow the sketch exactly: the Atlas is ONE long slender upright cylinder of constant 3 m diameter, never a bulb or a cone; the booster skirt with its 2 engines sits separately just below it; the narrower Agena B and the pointed fairing stand in the second column. Every piece stands upright, nothing on a diagonal. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "The duplicate \"LR105 SUSTAINER\" label and its arrow removed (the sheet already labels ATLAS SUSTAINER (LR105)); a faint ghost of the arrow painted out with nearby paper.",
+        "rerender_job": "a575d488-be0f-448d-b898-b66ba0ab7024",
+        "boxes_xywh": [[1115, 1065, 355, 140]],
+        "how": "Re-rendered with nano_banana_pro from the generation as reference, prompt asking to reproduce it unchanged except this change; only the boxes composited back, aligned by matching a ring of surrounding paper, feathered edge; every pixel outside the boxes is the original. Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/originals/anatomy-exploded/atlas-agena-b.png",
+        "self_copy": {
+          "boxes_xywh": [[1120, 1128, 115, 28]],
+          "source_offsets_xy": [[0, 88]]
+        }
+      },
+      "upscale_4k_job": "bc52d8a8-ea4e-48d0-8f3a-bcc6a3c7e1dd",
+      "upscaled_utc": "2026-12-02",
+      "upscale_source_media": "c3c1d92a-8d4a-4c7c-98d4-239805814568"
+    },
+    "anatomy-exploded/long-march-10": {
+      "generation_id": "5e4ca44f-0e04-436d-bb5b-3b396eed4b21",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "161f9e29-af66-4363-9f1b-69b74a2ce058"
+        },
+        {
+          "id": "c4d931bd-ec40-4fad-9e7d-61c36bcc3c1b"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Long March 10 rocket, watercolor and ink-wash on faint aged graph paper, exposed internal structure. The first reference is a wordless structural sketch: follow its layout, preserving the tall-and-narrow proportions of every stage (do NOT make them short or fat): at far left a small assembled scale-reference rocket in correct proportion with a tiny human figure beside it and a '90 m' dimension line; the stages exploded apart in two columns, each stage a TALL SLENDER cylinder cut open with its engines attached at the base. The second reference is a cutaway of this same rocket: draw its stages, colours and markings as they look there, but not its layout or its text. Exposed internals: propellant tanks, feed lines, engine bells. Thin ruled leader lines, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. CMSA and Chinese flag markings on the rocket only. KEEP the engine counts exact (seven YF-100K engines under each of the three 5 m cores (21 in all), two YF-100M engines on stage 2, three YF-75E engines on stage 3) and the cut-open LOX / RP-1 in the cores and stage 2 and LOX / LH2 in stage 3 tanks. The sheet carries the handwritten title 'LONG MARCH 10 — EXPLODED' and exactly these 6 part labels and no others, in English, each arrow ending on its own part: SIDE BOOSTER ×2; CORE STAGE; STAGE 2; STAGE 3; MENGZHOU; ESCAPE TOWER. Each label appears exactly one time; no other word labels a part. The only dimensions written are '90 m' and '1.8 m', the 1.8 m beside the human figure. No handwritten notes, sentences or engine counts anywhere: the only words on the sheet are the title, these labels and the two dimensions. At most three short standard equations in the margins (Δv = vₑ ln(m₀/m_f), F = ma), Latin letters only. Every part is drawn exactly once; PAYLOAD points at the payload inside the fairing. No logos, stamps, seals or copyright marks on the paper or in the corners. Follow the sketch exactly: the three cores stand side by side, each a TALL SLENDER cylinder of the same width; the two side boosters end in long pointed nose cones, never rounded domes or short chubby bodies. The second column holds, top to bottom, the escape tower, the Mengzhou capsule, the two shroud halves, stage 3 and stage 2. MENGZHOU points at the crew capsule itself, not at a shroud half; the engine counts are drawn, never written. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "Two whole-image edit passes on the generation: 77225d39 (side boosters given pointed nose cones, the core stage flat-topped, 2 and 3 upper-stage engines, the six labels once each, captions removed), then b10d0851 (a stray \"TWO\" bracket removed, the MENGZHOU arrow moved onto the capsule). The raw original is b10d0851. Its garbled Δv subscripts replaced by the same equation from 77225d39 (box), and a stray tick by F = ma painted out with nearby paper.",
+        "edit_jobs": [
+          "77225d39-6401-4e51-a54c-b0778a367407",
+          "b10d0851-da8d-4a31-9487-032e918edced"
+        ],
+        "edit_prompts": [
+          "Reproduce the first image, this watercolor exploded cutaway of the Long March 10 rocket, keeping its layout, paper, grid, palette, cut-open tanks and title, with these corrections (the second image is the structural sketch to follow for shapes): (1) The LEFT and RIGHT of the three exploded cores are the two side boosters: replace their rounded dome tops with long slender POINTED conical nose cones, sharp tips like a pencil, as in the sketch; never rounded domes. Do the same on the two side boosters of the small assembled rocket at far left. (2) The MIDDLE exploded core is the core stage: remove its big nose cone completely; its top is flat with a short interstage ring, because stage 2 sits on it. It keeps the same height of tank section. (3) Each of the three cores has exactly 7 engine bells at its base, one in the centre and six around it. (4) Stage 2 has exactly TWO engine bells; stage 3 has exactly THREE engine bells. (5) Labels: exactly these six labels and no others, each appearing once, each leader line ending on its own part: SIDE BOOSTER ×2 (pointing at the left core); CORE STAGE (pointing at the middle core); STAGE 2; STAGE 3; MENGZHOU (pointing at the crew capsule); ESCAPE TOWER (pointing at the small pointed tower at the top centre, not at a shroud half). Remove the captions 'CORE STAGE' and 'STAGE 3' written under the drawings. The small tank words LOX, RP-1, LH2 may stay. Keep '90 m', '1.8 m' and the two margin equations. No logos, stamps or other text. A warm hand-painted sketchbook cutaway, not a flat vector chart.",
+          "Reproduce this exact illustration unchanged, same layout, same drawing, same paper, grid, colours, rockets, engines and every other label, with exactly three changes: (1) remove the word 'TWO' and its curly bracket at the lower right, next to the two engines under stage 2, leaving plain graph paper there; (2) the 'MENGZHOU' label's curved arrow must end on the crew capsule (the rounded capsule with windows below the escape tower), not on the left shroud half: redraw only that arrow so it curves to the capsule; (3) remove the small stray '1a' mark just above 'F = ma' at the right edge. Everything else stays identical."
+        ],
+        "rerender_job": "77225d39-6401-4e51-a54c-b0778a367407",
+        "boxes_xywh": [[2385, 700, 80, 330]],
+        "how": "Re-rendered with nano_banana_pro from the generation as reference, prompt asking to reproduce it unchanged except this change; only the boxes composited back, aligned by matching a ring of surrounding paper, feathered edge; every pixel outside the boxes is the original. Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/originals/anatomy-exploded/long-march-10.png",
+        "self_copy": {
+          "boxes_xywh": [[2409, 1388, 17, 24]],
+          "source_offsets_xy": [[0, -88]]
+        }
+      },
+      "upscale_4k_job": "7f675cd7-9ac1-4ffa-a13f-b07279969675",
+      "upscaled_utc": "2026-12-02",
+      "upscale_source_media": "d1fd84bb-be8a-41f0-ac04-517353d9d006"
+    },
+    "anatomy-exploded/mars-polar-lander": {
+      "generation_id": "4811f256-eb04-44c8-b1d2-6db8d28ba302",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "6f28eab6-8871-438e-8f91-bd219812b108"
+        },
+        {
+          "id": "23ec7d9a-b22b-49dc-8b0f-4ddec9125f37"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of NASA's Mars Polar Lander, watercolor and ink-wash on faint aged graph paper. The first reference is an exploded sheet of a DIFFERENT lander: copy its art style and how far apart its pieces float, but none of its parts, words or markings. The second reference shows Mars Polar Lander itself: draw each part as it looks there. Layout: at far left one single small assembled drawing of the craft beside a tiny unlabelled human silhouette marked '1.8 m', with a '1.06 m' dimension line. To its right the craft taken completely apart into six separate pieces spread across the sheet, each floating on its own with wide open paper around it, joined only by thin dashed assembly lines: (1) the hexagonal honeycomb instrument deck alone, nothing attached to it; (2) the robotic arm, lifted well above the deck; (3) two flat RECTANGULAR solar array panels, one on each side, far from the deck (plain rectangles of cells, never round, never fan-shaped, never folding petals); (4) three landing legs, dropped well below the deck; (5) one small cluster of descent engine nozzles, floating under the deck between the legs; (6) the stereo camera mast, floating above the deck. Nothing on the right side of the sheet is assembled. Handwritten title at the top left: 'MARS POLAR LANDER — EXPLODED'. The sheet carries exactly these 6 part labels and no others, in English, each arrow ending on its own part: INSTRUMENT DECK; ROBOTIC ARM; SOLAR ARRAYS; LANDING LEGS (3); DESCENT ENGINES; CAMERA MAST. Each label appears exactly one time; no other word labels a part. The only dimensions written are '1.06 m' and '1.8 m'. No handwritten notes or sentences. At most two short equations in the margins, Latin letters only. No logos, stamps, seals or copyright marks on the paper or in the corners. Ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper). NASA markings on the craft only. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/mars-polar-lander.png",
+      "upscale_4k_job": "7b524f26-51e0-466b-9ae2-74230e63b7ec",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy-exploded/peregrine": {
+      "generation_id": "a02ef1e6-edec-477f-a760-c6b85238cbb7",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "6f28eab6-8871-438e-8f91-bd219812b108"
+        },
+        {
+          "id": "2e104265-28a1-4031-a9d2-bec9dc6bfd1a"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Astrobotic Peregrine lunar lander, watercolor and ink-wash on faint aged graph paper. The first reference is an exploded sheet of a DIFFERENT lander: copy its art style and how far apart its pieces float, but none of its parts, words or markings. The second reference shows Peregrine itself: draw each part as it looks there. Layout: at far left one single small assembled drawing of the craft beside a tiny unlabelled human silhouette marked '1.8 m', with a '1.9 m' dimension line. To its right the craft taken apart into six separate pieces, each floating on its own with open paper around it, joined by thin dashed assembly lines: (1) the payload deck, a flat plain metal plate with small payload boxes on it and NO solar cells on it, lifted high above; (2) the one single solar panel, a flat upright rectangle of blue cells, drawn apart to one side (the only solar cells on the whole sheet); (3) the small X-band antenna, apart; (4) exactly FOUR spherical propellant tanks, in a group of four, no more; (5) the five main engine nozzles, dropped below; (6) the four landing legs, pulled outward. Handwritten title at the top left: 'PEREGRINE — EXPLODED'. The sheet carries exactly these 6 part labels and no others, in English, each arrow ending on its own part: PAYLOAD DECK; SOLAR PANEL; X-BAND ANTENNA; PROPELLANT TANKS (4); MAIN ENGINES (5); LANDING LEGS (4). Each label appears exactly one time; no other word labels a part. The only dimensions written are '1.9 m' and '1.8 m'. No handwritten notes or sentences. At most two short equations in the margins, Latin letters only. No logos, stamps, seals or copyright marks on the paper or in the corners. Ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper). Small Astrobotic markings on the craft only; no NASA emblem anywhere. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "A leaked prompt phrase written as a label (\"NO SOLAR CELLS\") and the large Astrobotic logo removed.",
+        "rerender_job": "8b2e5df9-08bb-4c90-9c92-3b114a95d5ef",
+        "boxes_xywh": [
+          [1530, 165, 600, 130],
+          [2220, 1585, 275, 70]
+        ],
+        "how": "Re-rendered with nano_banana_pro from the generation as reference, prompt asking to reproduce it unchanged except this change; only the boxes composited back, aligned by matching a ring of surrounding paper, feathered edge; every pixel outside the boxes is the original. Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/originals/anatomy-exploded/peregrine.png"
+      },
+      "upscale_4k_job": "df1de2ba-c9b8-4490-b9fd-5a8de12cc761",
+      "upscaled_utc": "2026-12-02",
+      "upscale_source_media": "d005b489-caf4-4a6f-9609-27f75c268cb0"
+    },
+    "anatomy-exploded/hakuto-r": {
+      "generation_id": "6f28eab6-8871-438e-8f91-bd219812b108",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "d2ff3ba7-5b70-4319-96ea-bfa28b3f236d"
+        },
+        {
+          "id": "ae0fa616-bb96-4842-b0c4-662c93f04607"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the ispace HAKUTO-R Mission 1 lunar lander, watercolor and ink-wash on faint aged graph paper, exposed internal structure. At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m', with a '2.3 m' dimension line. The parts pulled apart diagonally with thin ruled leader lines: the top deck with the Rashid rover and the SORA-Q ball robot; the solar panel; the main engine; the propellant tanks; the four landing legs. Handwritten title at the top left: 'HAKUTO-R M1 — EXPLODED'. Short handwritten labels in English on the parts: every label written exactly once, never two labels with the same words, one drawing of each part. The only dimensions written are '2.3 m' and '1.8 m'. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. ispace markings on the craft only. The first reference shows only the style: do not copy its rocket, its words, its stamp or its markings. The second reference shows this craft: draw its parts as they look there. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/hakuto-r.png",
+      "upscale_4k_job": "7752bdab-21d5-4cbc-805b-100486c45011",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy-exploded/lanyue": {
+      "generation_id": "09bc8db2-dd6d-4e4d-a663-d19a509a86ef",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "d2ff3ba7-5b70-4319-96ea-bfa28b3f236d"
+        },
+        {
+          "id": "ce7c03b0-16e3-448e-873a-2b2e7d3a2a6b"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of China's Lanyue crewed lunar lander, watercolor and ink-wash on faint aged graph paper, exposed internal structure. At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m'. The parts pulled apart diagonally with thin ruled leader lines: the propulsion module dropped before touchdown; the landing stage with its four main engines; the pressurised crew cabin with its docking mechanism and hatch; the four landing legs with a ladder; the stowed rover and the two solar arrays. Handwritten title at the top left: 'LANYUE — EXPLODED'. Short handwritten labels in English on the parts: every label written exactly once, never two labels with the same words, one drawing of each part. The only dimension written is '1.8 m'; no other number or unit on the sheet. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. CMSA markings on the craft only. No Chinese characters anywhere. The first reference shows only the style: do not copy its rocket, its words, its stamp or its markings. The second reference shows this craft: draw its parts as they look there. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/lanyue.png",
+      "upscale_4k_job": "a0b13ade-bd29-4bdd-b619-dab9f70ff89c",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy-exploded/venera-7": {
+      "generation_id": "f3cf041e-7622-4246-a9c6-3d3835e25c6e",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "d2ff3ba7-5b70-4319-96ea-bfa28b3f236d"
+        },
+        {
+          "id": "1959b56b-cfea-4545-8169-3e6a0c62c5de"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Soviet Venera 7 lander, watercolor and ink-wash on faint aged graph paper, exposed internal structure. At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m'. The parts pulled apart diagonally with thin ruled leader lines: the ablative heat shield; the insulation layers; the titanium pressure sphere with its instruments; the parachute; the antenna. Handwritten title at the top left: 'VENERA 7 — EXPLODED'. Short handwritten labels in English on the parts: every label written exactly once, never two labels with the same words, one drawing of each part. The only dimension written is '1.8 m'; no other number or unit on the sheet. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. USSR markings on the craft only. The first reference shows only the style: do not copy its rocket, its words, its stamp or its markings. The second reference shows this craft: draw its parts as they look there. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "A NASA emblem in the corner (a Soviet lander) removed.",
+        "how": "Painted out with feathered patches of the sheet's own nearby paper and grid (offset chosen by matching a ring of surrounding paper). Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/originals/anatomy-exploded/venera-7.png",
+        "boxes_xywh": [[2345, 1508, 165, 150]],
+        "source_offsets_xy": [[0, -170]]
+      },
+      "upscale_4k_job": "82a5fb9a-ab42-4723-ad0c-59c15b3004bb",
+      "upscaled_utc": "2026-12-02",
+      "upscale_source_media": "4abef14a-8037-4d56-acfb-39ab28691c08"
+    },
+    "anatomy-exploded/vikram-cy2": {
+      "generation_id": "6a160241-d6bd-4ac1-8275-6b3dad320bc7",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "d2ff3ba7-5b70-4319-96ea-bfa28b3f236d"
+        },
+        {
+          "id": "62a0c002-5ef3-492b-bda7-8d34e0888d8e"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of ISRO's Vikram lunar lander (Chandrayaan-2), watercolor and ink-wash on faint aged graph paper, exposed internal structure. At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m'. The parts pulled apart diagonally with thin ruled leader lines: the Pragyan rover with its ramp; the top deck with its instruments; the solar panels; the propellant tanks and the throttleable engines; the four landing legs. Handwritten title at the top left: 'VIKRAM — EXPLODED'. Short handwritten labels in English on the parts: every label written exactly once, never two labels with the same words, one drawing of each part. The only dimension written is '1.8 m'; no other number or unit on the sheet. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. ISRO markings on the craft only. The first reference shows only the style: do not copy its rocket, its words, its stamp or its markings. The second reference shows this craft: draw its parts as they look there. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "A cut-off second \"LANDING\" label and the unlisted \"800N\" removed.",
+        "how": "Painted out with feathered patches of the sheet's own nearby paper and grid (offset chosen by matching a ring of surrounding paper). Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/originals/anatomy-exploded/vikram-cy2.png",
+        "boxes_xywh": [
+          [1660, 1458, 182, 56],
+          [1592, 1388, 104, 74],
+          [1822, 1378, 64, 84]
+        ],
+        "source_offsets_xy": [
+          [0, 60],
+          [60, 120],
+          [0, 130]
+        ]
+      },
+      "upscale_4k_job": "cc73c944-851c-4358-baff-5d33ab4a06d4",
+      "upscaled_utc": "2026-12-02",
+      "upscale_source_media": "4112d632-b6f2-4026-89fd-04210bb1a93b"
+    },
+    "anatomy-exploded/blue-moon-mk1": {
+      "generation_id": "6d2b0ad0-e1b3-478a-ac77-a465a1d56fdd",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "d2ff3ba7-5b70-4319-96ea-bfa28b3f236d"
+        },
+        {
+          "id": "1796e70a-9d8f-4aa6-88c8-551b9eae199d"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Blue Origin Blue Moon MK1 cargo lander, watercolor and ink-wash on faint aged graph paper, exposed internal structure. At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m', with a '8.05 m' dimension line. The parts pulled apart diagonally with thin ruled leader lines: the cargo deck at the top; the cylindrical liquid-hydrogen and liquid-oxygen tank section; the BE-7 engine at the base; the landing legs; the solar array and antenna. Handwritten title at the top left: 'BLUE MOON MK1 — EXPLODED'. The parts are pulled clearly apart, each drawn on its own with open paper between it and the next, not one assembled craft. The sheet carries exactly these 7 part labels and no others, in English, each arrow ending on its own part: CARGO DECK; LIQUID-HYDROGEN TANK; LIQUID-OXYGEN TANK; BE-7 ENGINE; LANDING LEGS; SOLAR ARRAY; ANTENNA. Each label appears exactly one time; no other word labels a part. The only dimensions written are '8.05 m' and '1.8 m'. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. Blue Origin markings on the craft only; no NASA emblem anywhere. The first reference shows only the style: do not copy its rocket, its words, its stamp or its markings. The second reference shows this craft: draw its parts as they look there. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/blue-moon-mk1.png",
+      "upscale_4k_job": "9570a46b-8d81-405d-9d9d-482368d8c926",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy-exploded/surveyor-3": {
+      "generation_id": "6cf55575-a32b-46ad-8f23-f5c886ccb829",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "d2ff3ba7-5b70-4319-96ea-bfa28b3f236d"
+        },
+        {
+          "id": "7236b8c0-e147-4f33-833d-83cc7753a57a"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of NASA's Surveyor 3 lunar lander, watercolor and ink-wash on faint aged graph paper, exposed internal structure. At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m'. The parts pulled apart diagonally with thin ruled leader lines: the mast with the planar antenna and solar panel; the triangular aluminium frame; the TV camera and the surface sampler arm; the three legs with footpads; the vernier engines. Handwritten title at the top left: 'SURVEYOR 3 — EXPLODED'. The parts are pulled clearly apart, each drawn on its own with open paper between it and the next, not one assembled craft. The sheet carries exactly these 8 part labels and no others, in English, each arrow ending on its own part: PLANAR ANTENNA; SOLAR PANEL; MAST; TRIANGULAR FRAME; TV CAMERA; SURFACE SAMPLER; VERNIER ENGINES (3); LANDING LEGS (3). Each label appears exactly one time; no other word labels a part. The only dimension written is '1.8 m'; no other number or unit on the sheet. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. NASA markings on the craft only. The first reference shows only the style: do not copy its rocket, its words, its stamp or its markings. The second reference shows this craft: draw its parts as they look there. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/surveyor-3.png",
+      "upscale_4k_job": "1f97048d-8f6c-46d9-aaf3-413439e29798",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy-exploded/im-1-odysseus": {
+      "generation_id": "493c44ed-4f2b-431b-8252-8779b7fa9bea",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "d2ff3ba7-5b70-4319-96ea-bfa28b3f236d"
+        },
+        {
+          "id": "fe85c14a-168f-47da-887e-9626da5704d1"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Intuitive Machines IM-1 Odysseus lunar lander, watercolor and ink-wash on faint aged graph paper, exposed internal structure. At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m', with a '4.3 m' dimension line. The parts pulled apart diagonally with thin ruled leader lines: the hexagonal body with its payload bays; the methane and liquid-oxygen tanks; the gimballed VR900 engine; the six landing legs; the solar panels. Handwritten title at the top left: 'IM-1 ODYSSEUS — EXPLODED'. The parts are pulled clearly apart, each drawn on its own with open paper between it and the next, not one assembled craft. The sheet carries exactly these 7 part labels and no others, in English, each arrow ending on its own part: HEXAGONAL BODY; PAYLOAD BAYS; METHANE TANK; LIQUID-OXYGEN TANK; VR900 ENGINE; LANDING LEGS (6); SOLAR PANELS. Each label appears exactly one time; no other word labels a part. The only dimensions written are '4.3 m' and '1.8 m'. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. Intuitive Machines markings on the craft only; no NASA emblem anywhere. The first reference shows only the style: do not copy its rocket, its words, its stamp or its markings. The second reference shows this craft: draw its parts as they look there. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "The second \"SOLAR PANELS\" label and the NASA logo removed.",
+        "how": "Painted out with feathered patches of the sheet's own nearby paper and grid (offset chosen by matching a ring of surrounding paper). Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/originals/anatomy-exploded/im-1-odysseus.png",
+        "boxes_xywh": [
+          [1258, 1420, 492, 64],
+          [1162, 1348, 42, 44],
+          [1193, 1378, 44, 44],
+          [1226, 1410, 44, 44],
+          [2345, 1515, 160, 135]
+        ],
+        "source_offsets_xy": [
+          [0, 68],
+          [0, 120],
+          [0, 120],
+          [0, 100],
+          [0, -164]
+        ]
+      },
+      "upscale_4k_job": "c2428619-fdb5-4ea1-b716-2e90f0bcef37",
+      "upscaled_utc": "2026-12-02",
+      "upscale_source_media": "fc3cd753-7c47-4eea-940c-0031cc22c6c4"
+    },
+    "landing-sequences/chandrayaan2": {
+      "generation_id": "a5d692a4-8c77-4cea-8eea-8c951f820389",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "e85b0819-443c-49cf-ad50-01b7154b4fca"
+        },
+        {
+          "id": "62a0c002-5ef3-492b-bda7-8d34e0888d8e"
+        }
+      ],
+      "prompt": "Technical landing-sequence illustration of ISRO's Vikram lander of Chandrayaan-2 arriving near the lunar south pole, four stages left to right joined by one dotted descent trajectory, watercolor and ink-wash on faint graph paper — first the Vikram lander separating from the Chandrayaan-2 orbiter in lunar orbit; then the rough-braking phase, its throttleable engines firing against its speed; next about 2 km above the surface the lander drifting off its planned path, tilting; finally a scatter of debris on the grey highland surface where it struck. Four handwritten titles in one row along the top edge, one above each stage, each written once: separation, rough braking, off course, impact. Few annotations, each written only once: 'orbiter', 'debris'. Write only these words, each exactly once; no other words, no date, no coordinates, no logos, no title box, no second row of titles, no title repeated inside the scene. Each stage shows the craft once: never two copies of the same craft side by side in one stage. Equations in Latin letters and numbers only, no other scripts. A few faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. ISRO markings painted on the craft itself only. no sky crane lowering anything on cables. The Moon has no air: no parachute, no entry glow, no clouds in the sky. One continuous scene on a single sheet, no separate boxed panels: a band of black sky only above the grey lunar horizon, the faint graph paper showing above it. no large mountain on the horizon. The first reference is a wordless guide to the layout and the style; the second shows the craft — draw this craft as it looks there, but do not copy that drawing's layout or text.",
+      "raw_original": "masters/originals/landing-sequences/chandrayaan2.png",
+      "upscale_4k_job": "a0d135a8-9635-4d06-8dc3-a85af5d23c56",
+      "upscaled_utc": "2026-12-02"
+    },
+    "landing-sequences/hakuto-r-m1": {
+      "generation_id": "8e07b89c-fa50-4257-9c3c-f48d7dd1051b",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "e85b0819-443c-49cf-ad50-01b7154b4fca"
+        },
+        {
+          "id": "ae0fa616-bb96-4842-b0c4-662c93f04607"
+        }
+      ],
+      "prompt": "Technical landing-sequence illustration of the ispace HAKUTO-R Mission 1 lander arriving near Atlas crater, four stages left to right joined by one dotted descent trajectory, watercolor and ink-wash on faint graph paper — first the lander in lunar orbit above grey maria; then the powered descent on its main engine; next passing over a crater rim, the lander believing it is already down while still about 5 km up, hovering on its engine; finally its propellant gone, the lander falling to the surface. Four handwritten titles in one row along the top edge, one above each stage, each written once: lunar orbit, descent, hovering, impact. Few annotations, each written only once: '5 km', 'crater rim'. Write only these words, each exactly once; no other words, no date, no coordinates, no logos, no title box, no second row of titles, no title repeated inside the scene. Each stage shows the craft once: never two copies of the same craft side by side in one stage. Equations in Latin letters and numbers only, no other scripts. A few faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. ispace markings painted on the craft itself only. no sky crane lowering anything on cables. The Moon has no air: no parachute, no entry glow, no clouds in the sky. One continuous scene on a single sheet, no separate boxed panels: a band of black sky only above the grey lunar horizon, the faint graph paper showing above it. no large mountain on the horizon. The first reference is a wordless guide to the layout and the style; the second shows the craft — draw this craft as it looks there, but do not copy that drawing's layout or text.",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "The second \"impact\" caption removed.",
+        "how": "Painted out with feathered patches of the sheet's own nearby paper and grid (offset chosen by matching a ring of surrounding paper). Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/originals/landing-sequences/hakuto-r-m1.png",
+        "boxes_xywh": [
+          [2034, 1556, 58, 78],
+          [2076, 1556, 58, 78],
+          [2118, 1556, 58, 78],
+          [2160, 1556, 62, 78]
+        ],
+        "source_offsets_xy": [
+          [404, 0],
+          [362, 0],
+          [320, 0],
+          [276, 0]
+        ]
+      },
+      "upscale_4k_job": "58afb75e-400b-4397-8395-ede9ef5eb599",
+      "upscaled_utc": "2026-12-02",
+      "upscale_source_media": "07cf714f-d54a-4b1e-9cde-5f2d186f8b28"
+    },
+    "landing-sequences/ispace-m2": {
+      "generation_id": "688fc700-8819-4f03-92b2-2a15f9d90621",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "e85b0819-443c-49cf-ad50-01b7154b4fca"
+        },
+        {
+          "id": "ae0fa616-bb96-4842-b0c4-662c93f04607"
+        }
+      ],
+      "prompt": "Technical landing-sequence illustration of the ispace Mission 2 lander RESILIENCE carrying a small rover arriving in Mare Frigoris, four stages left to right joined by one dotted descent trajectory, watercolor and ink-wash on faint graph paper — first the lander small and high in lunar orbit, the black sky only behind it and the grey maria far below; then the powered descent on its main engine; next its laser rangefinder, a thin dotted beam of light to the ground, slow to measure the height, the lander still falling too fast; finally the hard impact on the dark plain. Four handwritten titles in one row along the top edge, one above each stage, each written once: lunar orbit, descent, rangefinder, impact. Few annotations, each written only once: 'laser'. Write only these words, each exactly once; no other words, no date, no coordinates, no logos, no title box, no second row of titles, no title repeated inside the scene. Each stage shows the craft once: never two copies of the same craft side by side in one stage. Equations in Latin letters and numbers only, no other scripts. A few faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. ispace markings painted on the craft itself only. no sky crane lowering anything on cables. The Moon has no air: no parachute, no entry glow, no clouds in the sky. One continuous scene on a single sheet, no separate boxed panels: a band of black sky only above the grey lunar horizon, the faint graph paper showing above it. no large mountain on the horizon. The first reference is a wordless guide to the layout and the style; the second shows the craft — draw this craft as it looks there, but do not copy that drawing's layout or text.",
+      "edit": {
+        "date": "2026-12-02",
+        "change": "A second \"impact\" written on the regolith removed. The garbled ispace logo text on the tank remains.",
+        "boxes_xywh": [[2298, 1212, 175, 64]],
+        "how": "Painted out with feathered patches of the sheet's own nearby paper and grid (offset chosen by matching a ring of surrounding paper). Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/originals/landing-sequences/ispace-m2.png",
+        "source_offsets_xy": [[0, -104]]
+      },
+      "upscale_4k_job": "dc341f96-d5c5-4bed-9309-02dc7bcf7daf",
+      "upscaled_utc": "2026-12-02",
+      "upscale_source_media": "3e9d273b-539e-4fea-a167-ca5a16fc5121"
+    },
+    "landing-sequences/im-1": {
+      "generation_id": "b3af78bc-1a02-44e7-84d0-9259ea8ca800",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "e85b0819-443c-49cf-ad50-01b7154b4fca"
+        },
+        {
+          "id": "fe85c14a-168f-47da-887e-9626da5704d1"
+        }
+      ],
+      "prompt": "Technical landing-sequence illustration of the Intuitive Machines IM-1 Odysseus lander arriving near Malapert A, close to the south pole, four stages left to right joined by one dotted descent trajectory, watercolor and ink-wash on faint graph paper — first the tall six-legged lander in lunar orbit; then the powered descent on its single main engine, low sunlight across the craters; next touchdown still moving sideways, one leg catching the ground and the lander tipping over; finally the lander resting on its side, still sending data back to Earth for about seven days. Four handwritten titles in one row along the top edge, one above each stage, each written once: lunar orbit, descent, touchdown, on its side. Few annotations, each written only once: 'seven days'. Write only these words, each exactly once; no other words, no date, no coordinates, no logos, no title box, no second row of titles, no title repeated inside the scene. Each stage shows the craft once: never two copies of the same craft side by side in one stage. Equations in Latin letters and numbers only, no other scripts. A few faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. Intuitive Machines markings painted on the craft itself only. no sky crane lowering anything on cables. The Moon has no air: no parachute, no entry glow, no clouds in the sky. One continuous scene on a single sheet, no separate boxed panels: a band of black sky only above the grey lunar horizon, the faint graph paper showing above it. no large mountain on the horizon. The first reference is a wordless guide to the layout and the style; the second shows the craft — draw this craft as it looks there, but do not copy that drawing's layout or text.",
+      "raw_original": "masters/originals/landing-sequences/im-1.png",
+      "upscale_4k_job": "b8262618-3aa0-48af-976b-7d9820c1677e",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy-exploded/latitude-zephyr": {
+      "generation_id": "1551b088-4b28-4f99-8fab-ef671c506069",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "65c18aab-df0a-4bb1-b6a9-28e030605d05"
+        },
+        {
+          "id": "6aeed3d9-a6ae-4d98-a9e7-8493c16ce5c9"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Zephyr rocket, watercolor and ink-wash on faint aged graph paper, exposed internal structure. The first reference is a wordless structural sketch: follow its layout, preserving the tall-and-narrow proportions of every stage (do NOT make them short or fat): at far left a small assembled scale-reference rocket in correct proportion with a tiny human figure beside it and a '19 m' dimension line; the stages exploded apart in two columns, each stage a TALL SLENDER cylinder cut open with its engines attached at the base. The second reference is a cutaway of this same rocket: draw its stages, colours and markings as they look there, but not its layout or its text. Exposed internals: propellant tanks, feed lines, engine bells. Thin ruled leader lines, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. Latitude logo and French flag markings on the rocket only. KEEP the engine counts exact (seven Navier engines on stage 1, one in the centre and six around it; one Navier vacuum engine on stage 2) and the cut-open LOX / methane tanks. The sheet carries the handwritten title 'ZEPHYR — EXPLODED' and exactly these 4 part labels and no others, in English, each arrow ending on its own part: STAGE 1 (NAVIER ×7); STAGE 2; FAIRING; PAYLOAD. Each label appears exactly one time; no other word labels a part. The only dimensions written are '19 m' and '1.8 m', the 1.8 m beside the human figure. No handwritten notes, sentences or engine counts anywhere: the only words on the sheet are the title, these labels and the two dimensions. At most three short standard equations in the margins (Δv = vₑ ln(m₀/m_f), F = ma), Latin letters only. Every part is drawn exactly once; PAYLOAD points at the payload inside the fairing. No logos, stamps, seals or copyright marks on the paper or in the corners. Stage 1 has exactly 7 engine bells mounted under it in a tight cluster, one in the centre and six around it, no more, never loose in a row. No other flag. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/latitude-zephyr.png",
+      "upscale_4k_job": "5c1715b4-70a3-4518-8db4-9e1a3c01dce1",
+      "upscaled_utc": "2026-12-02"
+    },
+    "anatomy/roman": {
+      "generation_id": "3b9b8d94-1809-413b-b266-ab8c36eea719",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_2",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "761da16b-90ed-4486-87df-5ba6549beb64"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of NASA's Nancy Grace Roman Space Telescope, watercolor and ink-wash on faint graph paper, exposed internal structure — a 2.4 m primary mirror inside an open-ended tubular telescope barrel with a hinged deployable aperture cover at the top, the Wide Field Instrument and the Coronagraph Instrument in the instrument carrier behind the mirror, one single flat solar-array panel that doubles as a sunshade running straight along one side of the barrel, the hexagonal spacecraft bus at the base with a high-gain dish antenna on a short boom at its side, 12.7 m long. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. NASA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only NASA's Nancy Grace Roman Space Telescope, exactly as described. The only title on the sheet reads exactly \"NANCY GRACE ROMAN SPACE TELESCOPE\". Every label names one of the parts described above, each written once, in clear legible capitals.",
+      "edit": {
+        "date": "2026-12-03",
+        "change": "Two NASA emblems in the lower corners removed.",
+        "rerender_job": "3f387773-9efb-4858-94a7-a75256733dc3",
+        "boxes_xywh": [
+          [80, 1380, 290, 270],
+          [2160, 1380, 310, 270]
+        ],
+        "how": "Re-rendered with nano_banana_pro from the generation as reference, prompt asking to reproduce it unchanged except this change; only the boxes composited back, aligned by matching a ring of surrounding paper, feathered edge; every pixel outside the boxes is the original. Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/anatomy-originals/roman.png"
+      },
+      "upscale_4k_job": "cd04f608-b5d9-48a3-9454-889e0cc17ff7",
+      "upscaled_utc": "2026-12-03",
+      "upscale_source_media": "f27fecc5-1bd4-446b-a23f-1b4813e1384a"
+    },
+    "anatomy/spherex": {
+      "generation_id": "65d277d1-ffbf-4d59-8f63-4346bbd1d929",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "686816fe-6a2f-49a5-8302-3c712a08d737"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of NASA's SPHEREx all-sky survey observatory, watercolor and ink-wash on faint graph paper, exposed internal structure — three nested cone-shaped photon shields opening upward like a megaphone around a small 20 cm telescope that cools itself passively, the telescope and its linear-variable-filter infrared detectors at the bottom of the cones, the hexagonal spacecraft bus underneath with a single fixed solar panel and a small antenna. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. NASA / JPL markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only NASA's SPHEREx all-sky survey observatory, exactly as described. The only title on the sheet reads exactly \"SPHEREX\". The sheet carries exactly these 6 part labels and no others, in clear legible capitals, each arrow ending on its own part: PHOTON SHIELDS; TELESCOPE; INFRARED DETECTORS; SPACECRAFT BUS; SOLAR PANEL; ANTENNA. Each of these 6 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. There are no dimension lines, and no number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The NASA / JPL marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "raw_original": "masters/anatomy-originals/spherex.png",
+      "upscale_4k_job": "680ef783-c2f2-4780-9201-c627de172452",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/mariner-2": {
+      "generation_id": "874f4d27-3436-4b72-b706-65d4d6c2107f",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "fe20fe73-cec9-41c5-8c1c-98ba651308a1"
+        }
+      ],
+      "prompt": "Reproduce the reference image's art style, paper, palette, title, labels and layout, with these corrections to the craft, NASA's Mariner 2 Venus probe: it has only TWO rectangular solar panels, one sticking out on the left side of the hexagonal bus and one on the right side, the right one a little longer than the left; there are no other solar panels. There is no long lattice boom: the magnetometer is a small cylinder mounted on the tall tower just below the omnidirectional antenna, and its label arrow ends on it. The text 'HGA GAIN : 23.5 dB at S-band' is removed, plain graph paper there. The dish high-gain antenna stays below the bus, the tower, both radiometers and the mid-course engine stay as drawn. The sheet carries exactly these 8 part labels and no others, each once: HEXAGONAL BUS; SOLAR PANELS; HIGH-GAIN ANTENNA; OMNIDIRECTIONAL ANTENNA; MICROWAVE RADIOMETER; INFRARED RADIOMETER; MAGNETOMETER; MID-COURSE ENGINE. The words on the boxes inside the bus (GUIDANCE, TELEMETRY, POWER) stay. No number or unit is written anywhere except inside the margin equations. The small NASA box in the bottom-right corner stays; no other emblems.",
+      "raw_original": "masters/anatomy-originals/mariner-2.png",
+      "upscale_4k_job": "688dcd46-0f3c-474d-b11e-634ab42e3a2e",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/im-2-athena": {
+      "generation_id": "8c7da4e4-e4d0-4678-b79f-49cac4f89bb0",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "fe85c14a-168f-47da-887e-9626da5704d1"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of the Intuitive Machines IM-2 Athena lunar lander, watercolor and ink-wash on faint graph paper, exposed internal structure — a tall hexagonal lander body 4.3 m high on six landing legs, the liquid-oxygen and methane tanks inside, the single VR900 main engine underneath, the PRIME-1 ice drill and mass spectrometer, the Micro-Nova hopper Grace and the small MAPP rover carried on the side, solar panels on the body faces. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. Intuitive Machines markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style and overall layout exactly (paper, ink-wash, palette, annotation hand) — it shows a sister craft of the same family; change only the details described above and the name, so the drawing is the Intuitive Machines IM-2 Athena lunar lander. The only title on the sheet reads exactly \"IM-2 ATHENA\". The sheet carries exactly these 9 part labels and no others, in clear legible capitals, each arrow ending on its own part: VR900 MAIN ENGINE; LIQUID-OXYGEN TANK; METHANE TANK; SOLAR PANELS; PRIME-1 ICE DRILL; MASS SPECTROMETER; MICRO-NOVA HOPPER GRACE; MAPP ROVER; LANDING LEGS (6). Each of these 9 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the height of the lander; its only text is 4.3 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The Intuitive Machines marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "raw_original": "masters/anatomy-originals/im-2-athena.png",
+      "upscale_4k_job": "3d0ff27d-1d63-4372-8888-641d82c6e479",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/blue-ghost": {
+      "generation_id": "7d75d5cd-5af3-434f-8fbc-20677e649f4f",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "0491312c-1db7-4ffc-83d7-173b8140a288"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of the Firefly Blue Ghost lunar lander, watercolor and ink-wash on faint graph paper, exposed internal structure — a low, wide octagonal lander about 2 m tall and 3.5 m across on four splayed carbon-composite landing legs with crushable footpads, a single LEROS main engine underneath, small reaction-control thrusters at the corners, propellant tanks inside the body, solar panels on the sides, science payloads bolted around the top deck, an X-band antenna. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. Firefly Aerospace markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only the Firefly Blue Ghost lunar lander, exactly as described. The only title on the sheet reads exactly \"BLUE GHOST\". Every label names one of the parts described above, each written once, in clear legible capitals.",
+      "edit": {
+        "date": "2026-12-03",
+        "change": "The PROPELLANT TANKS arrow, which ended on the body wall, moved onto the tanks. The re-render garbled the Firefly lettering, so only the arrow boxes were taken from it.",
+        "rerender_job": "393b5f51-eb68-49bf-858a-fc8cbde415cf",
+        "boxes_xywh": [
+          [542, 353, 164, 353],
+          [554, 706, 202, 50],
+          [605, 756, 340, 113]
+        ],
+        "how": "Re-rendered with nano_banana_pro from the generation as reference, prompt asking to reproduce it unchanged except this change; only the boxes composited back, aligned by matching a ring of surrounding paper, feathered edge; every pixel outside the boxes is the original. Upscaled to 4K with Higgsfield bytedance_image_upscale from the patched image (uploaded).",
+        "raw_original": "masters/anatomy-originals/blue-ghost.png"
+      },
+      "upscale_4k_job": "25377e59-0b6b-4d02-9926-e5d2353679fd",
+      "upscaled_utc": "2026-12-03",
+      "upscale_source_media": "27dcd8c9-03ce-4e28-b26a-f36d095e825d"
+    },
+    "anatomy-exploded/im-2-athena": {
+      "generation_id": "a9600192-4592-42c4-8b31-e316c6a88c85",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "6f28eab6-8871-438e-8f91-bd219812b108"
+        },
+        {
+          "id": "8c7da4e4-e4d0-4678-b79f-49cac4f89bb0"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Intuitive Machines IM-2 Athena lunar lander, watercolor and ink-wash on faint aged graph paper, exposed internal structure. At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m', with a '4.3 m' dimension line. The parts pulled apart diagonally with thin ruled leader lines: the hexagonal body with the Grace (Micro-Nova) hopper; the MAPP rover in its side deployer; the methane and liquid-oxygen tanks; the VR900 engine; the six landing legs. Handwritten title at the top left: 'IM-2 ATHENA — EXPLODED'. The parts are pulled clearly apart, each drawn on its own with open paper between it and the next, not one assembled craft. The sheet carries exactly these 7 part labels and no others, in English, each arrow ending on its own part: HEXAGONAL BODY; MICRO-NOVA HOPPER GRACE; MAPP ROVER; METHANE TANK; LIQUID-OXYGEN TANK; VR900 ENGINE; LANDING LEGS (6). Each label appears exactly one time; no other word labels a part. The only dimensions written are '4.3 m' and '1.8 m'. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. Intuitive Machines markings on the craft only; no NASA emblem anywhere. The first reference shows only the style: do not copy its lander, its words, its stamp or its markings. The second reference shows this craft: draw its parts as they look there. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "raw_original": "masters/originals/anatomy-exploded/im-2-athena.png",
+      "upscale_4k_job": "44cef5d7-bdcf-4c35-85d7-ed6223cc0f07",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy-exploded/blue-ghost": {
+      "generation_id": "41c227ce-f7d7-486d-8a0d-4c2b94f85353",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "6f28eab6-8871-438e-8f91-bd219812b108"
+        },
+        {
+          "id": "7d75d5cd-5af3-434f-8fbc-20677e649f4f"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of the Firefly Blue Ghost lunar lander, watercolor and ink-wash on faint aged graph paper, exposed internal structure. At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m', with a '2.0 m' dimension line. The parts pulled apart diagonally with thin ruled leader lines: the composite top deck with its payloads; the solar panels; the LEROS main engine; the propellant tanks inside the body; the four landing legs with footpads. Handwritten title at the top left: 'BLUE GHOST M1 — EXPLODED'. The parts are pulled clearly apart, each drawn on its own with open paper between it and the next, not one assembled craft. The sheet carries exactly these 5 part labels and no others, in English, each arrow ending on its own part: TOP DECK WITH PAYLOADS; SOLAR PANELS; LEROS MAIN ENGINE; PROPELLANT TANKS; LANDING LEGS (4). Each label appears exactly one time; no other word labels a part. The only dimensions written are '2.0 m' and '1.8 m'. Equations in Latin letters and numbers only, no other scripts. No logos, stamps, seals or copyright marks on the paper or in the corners. Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. Firefly markings on the craft only; no NASA emblem anywhere. The first reference shows only the style: do not copy its lander, its words, its stamp or its markings. The second reference shows this craft: draw its parts as they look there. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic.",
+      "edit": {
+        "date": "2026-12-03",
+        "change": "One whole-image edit pass on the generation: the PROPELLANT TANKS arrow, which stopped at the body edge by the leg hinge, now ends on a tank. The raw original is that edit.",
+        "edit_jobs": ["6bd68b4b-eff6-4eb3-bc24-7924cecfecad"],
+        "edit_prompts": [
+          "Reproduce the reference image exactly, unchanged in every line, word, colour and position, except one thing: the thin arrow from the label 'PROPELLANT TANKS' no longer stops at the edge of the body near the leg hinge; it runs on and ends on the left one of the two large golden cylindrical tanks visible inside the open body. The label 'PROPELLANT TANKS' stays where it is. Nothing else changes."
+        ],
+        "raw_original": "masters/originals/anatomy-exploded/blue-ghost.png"
+      },
+      "upscale_4k_job": "2a6919b1-bc2e-4f0a-8ccf-c3943ec7d564",
+      "upscaled_utc": "2026-12-03"
+    },
+    "landing-sequences/blue-ghost-m1": {
+      "generation_id": "fb6599fb-6a1c-414a-b2ca-bcfab3a65e5f",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "e85b0819-443c-49cf-ad50-01b7154b4fca"
+        },
+        {
+          "id": "7d75d5cd-5af3-434f-8fbc-20677e649f4f"
+        }
+      ],
+      "prompt": "Technical landing-sequence illustration of the Firefly Blue Ghost lander, low and wide on four legs arriving in Mare Crisium near Mons Latreille, four stages left to right joined by one dotted descent trajectory, watercolor and ink-wash on faint graph paper — first the lander small and high in lunar orbit above the grey maria; then the long braking burn on its single main engine; next the slow final descent on its small thrusters, touching down upright on the flat mare plain; finally the lander standing upright at sunset, the Sun low on the horizon and long shadows across the plain. Four handwritten titles in one row along the top edge, one above each stage, each written once: lunar orbit, braking burn, touchdown, sunset. Few annotations, each written only once: 'upright', '14 days'. Write only these words, each exactly once; no other words, no date, no coordinates, no logos, no title box, no second row of titles, no title repeated inside the scene. Each stage shows the craft once: never two copies of the same craft side by side in one stage. Equations in Latin letters and numbers only, no other scripts. A few faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. Firefly markings painted on the craft itself only. no sky crane lowering anything on cables. The Moon has no air: no parachute, no entry glow, no clouds in the sky. One continuous scene on a single sheet, no separate boxed panels: a band of black sky only above the grey lunar horizon, the faint graph paper showing above it. no large mountain on the horizon. The first reference is a wordless guide to the layout and the style; the second shows the craft — draw this craft as it looks there, but do not copy that drawing's layout or text.",
+      "raw_original": "masters/originals/landing-sequences/blue-ghost-m1.png",
+      "upscale_4k_job": "abd6df20-9314-4bce-ae65-07b7198e5ee8",
+      "upscaled_utc": "2026-12-03"
+    },
+    "landing-sequences/im-2": {
+      "generation_id": "4db37a27-49a6-494f-b8da-6f658a248c48",
+      "created_utc": "2026-12-02",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "e85b0819-443c-49cf-ad50-01b7154b4fca"
+        },
+        {
+          "id": "8c7da4e4-e4d0-4678-b79f-49cac4f89bb0"
+        }
+      ],
+      "prompt": "Technical landing-sequence illustration of the Intuitive Machines IM-2 Athena lander, a tall hexagonal body with its solar cells flat on the body faces and no solar wings, on six legs arriving on Mons Mouton near the south pole, four stages left to right joined by one dotted descent trajectory, watercolor and ink-wash on faint graph paper — first the tall six-legged lander in lunar orbit, low sunlight across the polar craters; then the powered descent on its single main engine, a thin dotted laser beam to the ground; next striking the ground too fast at the edge of a small crater and tipping over; finally the lander lying on its side in the small crater, its solar panels turned away from the low Sun, the handwritten note '13 hours' just beside it. Four handwritten titles in one row along the top edge, one above each stage, each written once: lunar orbit, descent, touchdown, on its side. Few annotations, each written only once: 'laser altimeter'. Write only these words, each exactly once; no other words, no date, no coordinates, no logos, no title box, no second row of titles, no title repeated inside the scene. Each stage shows the craft once: never two copies of the same craft side by side in one stage. Equations in Latin letters and numbers only, no other scripts. A few faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic grey and silver palette, vintage scientific sketchbook / editorial infographic aesthetic. Intuitive Machines markings painted on the craft itself only. no sky crane lowering anything on cables. The Moon has no air: no parachute, no entry glow, no clouds in the sky. One continuous scene on a single sheet, no separate boxed panels: one unbroken band of black sky across the whole width, only above the grey lunar horizon, the faint graph paper showing above it. no large mountain on the horizon. The first reference is a wordless guide to the layout and the style; the second shows the craft — draw this craft as it looks there, but do not copy that drawing's layout or text.",
+      "raw_original": "masters/originals/landing-sequences/im-2.png",
+      "upscale_4k_job": "4415fab4-6ed2-4e81-a219-928f7b458e2d",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/lisa-pathfinder": {
+      "generation_id": "882731b7-17bd-40ee-84a5-8535828bc823",
+      "created_utc": "2026-12-03",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "c8c1fb79-a13a-45a4-b472-40d974968c98"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of ESA's LISA Pathfinder gravitational-wave technology probe, watercolor and ink-wash on faint graph paper, exposed internal structure — a squat octagonal science spacecraft about 2.1 m across with the flat solar array covering its sun-facing top deck; cut open in the middle, the LISA Technology Package: two small gold-platinum cubes, each floating free inside its own electrode housing in a vacuum enclosure, with the laser-interferometer optical bench between them; small cold-gas micro-thrusters and colloid thrusters on the side panels; below it, the separable cylindrical propulsion module with its main engine, which was dropped before arrival. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. ESA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only ESA's LISA Pathfinder gravitational-wave technology probe, exactly as described. The only title on the sheet reads exactly \"LISA PATHFINDER\". The sheet carries exactly these 6 part labels and no others, in clear legible capitals, each arrow ending on its own part: SOLAR ARRAY; TEST MASSES; OPTICAL BENCH; COLD-GAS MICRO-THRUSTERS; COLLOID THRUSTERS; PROPULSION MODULE. Each of these 6 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the width of the octagonal spacecraft; its only text is 2.1 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The ESA marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "d49f40e8-3c96-42b8-a7f3-db2617294fe9",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/ixv": {
+      "generation_id": "d8f2c9c9-5bff-49d1-b2d1-844255ecb0b5",
+      "created_utc": "2026-12-03",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "86f07b43-78da-4026-9675-e10be010f66b"
+        },
+        {
+          "id": "93c82365-8590-41fe-a779-cbabb357eebe",
+          "note": "ESA's own IXV image, shape reference"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of ESA's IXV (Intermediate eXperimental Vehicle) uncrewed re-entry demonstrator, watercolor and ink-wash on faint graph paper, exposed internal structure, three-quarter view. The second reference image is ESA's own picture of IXV: draw exactly that body shape, seen from a similar angle. It is a long smooth lifting body 5 m long, like a loaf or an upturned bathtub: a broad FLAT underside running the whole length, a smoothly rounded top, rounded side edges, a blunt rounded nose, and a rounded rear end. The only things sticking out are two flat body flaps, side by side, at the bottom of the rear end, lying in the plane of the flat underside like two short flat tongues. There are NO wings, NO vertical fins, NO tail fin, NO rocket engines and nothing standing up on top. The dark ceramic nose cap and the dark ceramic panels cover the whole flat underside and the flaps; light ablative heat-shield panels cover the rounded top and sides; a few small attitude thruster nozzles on the rear end; the parachute bay and the flotation balloons packed inside the rear body, seen through the cut-away top; avionics racks inside. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. The first reference shows only the art style (paper, ink-wash, palette, annotation hand): do NOT copy its craft, words or markings. The only title on the sheet reads exactly \"IXV\". The sheet carries exactly these 7 part labels and no others, in clear legible capitals, each arrow ending on its own part: CERAMIC NOSE CAP; CERAMIC UNDERSIDE PANELS; ABLATIVE UPPER PANELS; BODY FLAPS; ATTITUDE THRUSTERS; PARACHUTE BAY; FLOTATION BALLOONS. Each label appears exactly one time on the whole sheet. One dimension line spans the length of the vehicle; its only text is 5 m. No other number or unit is written anywhere. The margin equations are generic orbital mechanics, never chemistry. One single small ESA wordmark in one corner of the paper and nowhere else, not on the craft; no IXV logo box, no flags, no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "256dfcb3-dcf0-42c2-91d9-22c266d7b22e",
+      "upscaled_utc": "2026-12-03",
+      "note": "Redrawn 2026-12-03: the first master (5a2e5217-7a69-477b-9b56-802fba9e12d2, upscale 7c8d689a-9bca-441a-889e-a51c5177c41a) drew a cigar-shaped body and the ESA mark twice. Drafts with the X-37B style reference drifted to fins and wings and were rejected. Two label clean-ups followed on d8f2c9c9: c259df4a-2c22-4c15-9c41-a1312a649a55 removed a duplicate \"ATTITUDE THRUSTERS\" label, 4242d4f1-b65a-49cd-af13-bcde569726ee removed the arrow it left; 4242d4f1 is the raw original.",
+      "raw_original": "masters/anatomy-originals/ixv.png",
+      "raw_generation_id": "4242d4f1-b65a-49cd-af13-bcde569726ee"
+    },
+    "anatomy/aeolus": {
+      "generation_id": "eaed6ef1-1dff-46eb-b665-097732443a73",
+      "created_utc": "2026-12-03",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "9011398f-404e-44ba-90f3-69f337481a1d"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of ESA's Aeolus wind-measuring satellite, watercolor and ink-wash on faint graph paper, exposed internal structure — a box-shaped spacecraft bus with the ALADIN Doppler wind lidar: a large 1.5 m telescope in a short open barrel pointing down and slanted off to one side, the ultraviolet laser transmitter and the receiver inside the bus behind it, two solar-array wings, one on each side, a small antenna. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. ESA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only ESA's Aeolus wind-measuring satellite, exactly as described. The only title on the sheet reads exactly \"AEOLUS\". The sheet carries exactly these 5 part labels and no others, in clear legible capitals, each arrow ending on its own part: ALADIN TELESCOPE; LASER TRANSMITTER; RECEIVER; SOLAR-ARRAY WINGS; SPACECRAFT BUS. Each of these 5 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the diameter of the telescope; its only text is 1.5 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The ESA marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "47199a1a-d8ab-4c32-978a-838b1be1812b",
+      "upscaled_utc": "2026-12-03"
+    },
+    "anatomy/sentinel-1c": {
+      "generation_id": "ba0063ac-5ee1-41af-b964-72621b682cb7",
+      "created_utc": "2026-12-03",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "86f07b43-78da-4026-9675-e10be010f66b"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of ESA's Sentinel-1C radar satellite (Copernicus), watercolor and ink-wash on faint graph paper, exposed internal structure — a box-shaped spacecraft bus; the long, thin, flat rectangular C-band radar antenna, 12.3 m long and much longer than the bus, mounted flush against one long side face of the bus with no boom; two solar-array wings on the opposite sides; a small rod-shaped AIS ship-tracking antenna standing on the Earth-facing deck, an X-band data antenna dish and star trackers on the bus. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. ESA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only ESA's Sentinel-1C radar satellite (Copernicus), exactly as described. The only title on the sheet reads exactly \"SENTINEL-1C\". The sheet carries exactly these 5 part labels and no others, in clear legible capitals, each arrow ending on its own part: C-BAND RADAR ANTENNA; SOLAR-ARRAY WINGS; SPACECRAFT BUS; AIS ANTENNA; X-BAND DATA ANTENNA. Each of these 5 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the length of the radar antenna; its only text is 12.3 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The ESA marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "note": "Second generation; the first (b4fdb811-2f72-4925-a2b7-e625cba14160) hung the radar antenna on a boom like a third wing and was rejected.",
+      "upscale_4k_job": "960383b1-6634-4f31-83f2-cb68683e8623",
+      "upscaled_utc": "2026-12-03",
+      "edit": {
+        "date": "2026-12-03",
+        "change": "Removed the second \"SOLAR-ARRAY WINGS\" label (lower left, below the lower wing) and a three-line handwritten margin note in the top-right corner.",
+        "rerender_job": "4ae919cb-d8e0-407a-9f9e-1984c280e850",
+        "rerender_upscale_4k_job": "e039682a-7d14-4b9e-8ef0-6efe95588c86",
+        "boxes_xyxy_2528": [
+          [870, 1370, 1330, 1560],
+          [2170, 60, 2500, 245]
+        ],
+        "how": "Re-rendered from the original (nano_banana_2, same reference, prompt asking for this one change), upscaled to 4K, then only the box(es) composited back into the 4K master, aligned by matching the surrounding paper/grid with a 14 px feathered edge; every pixel outside the boxes is the original."
+      }
+    },
+    "anatomy/biomass": {
+      "generation_id": "f8e48148-cd59-462c-9a05-789ce537e53c",
+      "created_utc": "2026-12-03",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "86f07b43-78da-4026-9675-e10be010f66b"
+        }
+      ],
+      "prompt": "Technical cutaway illustration of ESA's Biomass forest-radar satellite, watercolor and ink-wash on faint graph paper, exposed internal structure — a box-shaped spacecraft bus with the P-band radar feed array on its top deck, a large 12 m round gold mesh reflector held out at the end of a long folding lattice boom so the feed illuminates it from an offset angle, one solar-array wing, the radar electronics inside the bus. Handwritten engineering annotations, dimension lines, faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette, vintage scientific sketchbook / editorial infographic aesthetic. ESA markings. No logos, stamps or seals on the paper other than the markings named. Match the reference image's art style exactly (paper, ink-wash, palette, annotation hand), but the reference shows a different craft: do NOT copy its shape, parts, text or markings — draw only ESA's Biomass forest-radar satellite, exactly as described. The only title on the sheet reads exactly \"BIOMASS\". The sheet carries exactly these 5 part labels and no others, in clear legible capitals, each arrow ending on its own part: MESH REFLECTOR; REFLECTOR BOOM; P-BAND RADAR FEED; SOLAR-ARRAY WING; SPACECRAFT BUS. Each of these 5 labels appears exactly one time on the whole sheet; no label is repeated and no other word labels a part. One dimension line spans the diameter of the reflector; its only text is 12 m. No other number or unit is written anywhere on the sheet. The margin equations are generic orbital mechanics, never chemistry. The ESA marking appears once, small, in one corner; no flags and no other emblems. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "upscale_4k_job": "9407875e-e6bc-46a8-b905-7753a961bfc7",
+      "upscaled_utc": "2026-12-03",
+      "edit": {
+        "date": "2026-12-03",
+        "change": "Removed a stray blue solar panel drawn behind the reflector boom (Biomass has one wing) and a feed horn with struts drawn at the centre of the mesh reflector (the feed is on the bus).",
+        "rerender_job": "9ec8e112-9775-4969-bd9b-deda55511dd4",
+        "rerender_upscale_4k_job": "127d2501-06aa-4319-94c9-74501432948d",
+        "boxes_xyxy_2528": [
+          [556, 543, 910, 975],
+          [942, 632, 1213, 986]
+        ],
+        "how": "Re-rendered from the original (nano_banana_2, same reference, prompt asking for this one change), upscaled to 4K, then only the box(es) composited back into the 4K master, aligned by matching the surrounding paper/grid with a 14 px feathered edge; every pixel outside the boxes is the original."
+      }
+    },
+    "anatomy-exploded/ixv": {
+      "generation_id": "12e02e5e-414b-46fc-8d23-9c1d944926af",
+      "created_utc": "2026-12-03",
+      "model": "nano_banana_2",
+      "requested_model": "nano_banana_pro",
+      "aspect_ratio": "3:2",
+      "resolution": "2k",
+      "width": 2528,
+      "height": 1696,
+      "input_images": [
+        {
+          "id": "d2ff3ba7-5b70-4319-96ea-bfa28b3f236d"
+        },
+        {
+          "id": "4242d4f1-b65a-49cd-af13-bcde569726ee"
+        }
+      ],
+      "prompt": "Exploded technical cutaway illustration of ESA's IXV uncrewed re-entry demonstrator, watercolor and ink-wash on faint aged graph paper. IXV is a wingless lifting body shaped like a long loaf: a broad FLAT underside, a smoothly rounded top, a blunt rounded nose; the only things sticking out are two flat body flaps side by side at the bottom of the rear end, lying in the plane of the flat underside. It has NO vertical fins, NO tail fins, NO wings, NO rocket engines; nothing stands up anywhere. The second reference shows this craft: draw its body and parts as they look there. At far left one single small assembled drawing of the craft to scale beside a tiny unlabelled human silhouette marked '1.8 m', with a '5 m' dimension line. The parts pulled apart diagonally with thin ruled leader lines: the dark ceramic nose cap; the dark flat ceramic underside panel; the light rounded ablative upper shell panels; the avionics and instrument racks; the parachute and flotation-balloon bay; the two flat body flaps with their actuators, lying flat; the small attitude thruster nozzles. Handwritten title at the top left: 'IXV — EXPLODED'. The parts are pulled clearly apart, each drawn on its own with open paper between it and the next, not one assembled craft. The sheet carries exactly these 7 part labels and no others, in English, each arrow ending on its own part: CERAMIC NOSE CAP; CERAMIC UNDERSIDE PANELS; ABLATIVE UPPER PANELS; AVIONICS RACKS; PARACHUTE AND BALLOON BAY; BODY FLAPS (2); ATTITUDE THRUSTERS. Each label appears exactly one time; no other word labels a part. The only dimensions written are '5 m' and '1.8 m'. Equations in Latin letters and numbers only. No logos, emblems, wordmarks, stamps, seals or copyright marks anywhere on the paper or on any part, except one single small ESA wordmark in the bottom-right corner of the paper. Faint physics equations in the margins, ink-splatter wash clouds, warm muted metallic palette (brass, steel, copper on cream paper), vintage scientific sketchbook / editorial infographic aesthetic. The first reference shows only the style: do not copy its rocket, its words, its stamp or its markings. A warm hand-painted sketchbook cutaway — not a flat vector chart, not photorealistic. This text is a brief for the artist: none of its sentences are copied onto the sheet.",
+      "raw_original": "masters/originals/anatomy-exploded/ixv.png",
+      "upscale_4k_job": "ef092c3d-a794-4d0c-af5f-b47330cff4ef",
+      "upscaled_utc": "2026-12-03",
+      "note": "Redrawn 2026-12-03: the first exploded view (d85f7edf-b861-455c-b21d-aba095f2cee2, upscale 4fccd702-ad9e-4e7d-8b09-c9ecb43c7f54) drew tail fins and the ESA mark twice. Label clean-up 1775a8cd-a105-4ebe-a9cb-ab772486a6a7 removed a garbled \"CERAMICIE UPPER PANEL\" label and a duplicate \"BODY FLAPS\"; 1775a8cd is the raw original.",
+      "raw_generation_id": "1775a8cd-a105-4ebe-a9cb-ab772486a6a7"
     }
   }
 }

@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "짐 러벨", "surname": "러벨" },
+    { "name": "버즈 올드린", "surname": "올드린" }
+  ],
   "name": "Gemini 12 / GT-12",
   "vehicle": "Titan II GLV (GT-12)",
-  "payload": "Gemini 12; 짐 러벨 & 버즈 올드린",
+  "payload": "Gemini 12",
   "delta_v": "~7.8 km/s (저궤도)",
   "type": "유인 지구궤도 · 비행 완료",
   "first": "EVA 문제 해결 — 올드린의 우주유영; 마지막 Gemini",

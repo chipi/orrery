@@ -1,0 +1,23 @@
+{
+  "name": "Spectrum Flight 2",
+  "vehicle": "Spectrum (flight 2)",
+  "payload": "Five CubeSats (CyBEEsat, TriSat-S, Platform 6, FramSat-1, SpaceTeamSat1) and Dcubed's \"Let It Go\" experiment, which stayed on the stage; masses not published",
+  "delta_v": "Not published; a 180 x 500 km transfer orbit, circularised to about 500 km, sun-synchronous",
+  "type": "ORBITAL ROCKET FLIGHT · CUBESATS DEPLOYED",
+  "first": "Isar's first launch to orbit; ESA calls it the first launch to orbit from continental Europe",
+  "description": "Isar Aerospace's Spectrum, a two-stage rocket 28 m tall with nine Aquila engines on its first stage and one vacuum Aquila on its second, flew its second mission, \"Onward and Upward\", from Andøya Spaceport in Norway on 5 September 2026, lifting off at 20:12 UTC (22:12 local time), its first night launch. The rocket put its payload on a 180 x 500 km transfer orbit, and the upper stage then circularised it at about 500 km, the sun-synchronous target; the satellites were deployed about two hours after liftoff. It carried five CubeSats picked through the DLR Microlauncher Competition, with ESA Boost! support: CyBEEsat (TU Berlin, Germany), TriSat-S (University of Maribor, Slovenia), Platform 6 (EnduroSat, Bulgaria), FramSat-1 (NTNU, Norway) and SpaceTeamSat1 (TU Wien Space Team, Austria), plus Dcubed's \"Let It Go\" experiment (Germany), which did not separate and stayed on the stage. ESA called it the first launch to orbit from continental Europe. Flight 1 had been lost 30 seconds after liftoff in March 2025; this launch was scrubbed several times earlier in 2026 (a fluid-system fault, a leak, weather, and a boat in the exclusion zone).",
+  "events": [
+    {
+      "met": 0,
+      "label": "LIFTOFF",
+      "note": "Spectrum lifts off from Andøya Spaceport, 5 September 2026, 20:12 UTC (22:12 local time), its first night launch.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0833,
+      "label": "SATELLITES DEPLOYED",
+      "note": "About two hours after liftoff the five CubeSats are deployed at about 500 km (Isar, via Space.com); the \"Let It Go\" experiment stays on the stage.",
+      "type": "nominal"
+    }
+  ]
+}

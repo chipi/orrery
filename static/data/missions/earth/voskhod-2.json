@@ -12,6 +12,10 @@
   "transit_days": 1,
   "round_trip": true,
   "vehicle": "Voskhod (11A57)",
+  "crew": [
+    { "name": "Pavel Belyayev", "surname": "Belyayev", "role": "commander" },
+    { "name": "Alexei Leonov", "surname": "Leonov", "role": "pilot" }
+  ],
   "payload": "5682 kg launch mass; Voskhod capsule + inflatable Volga airlock",
   "delta_v": "~9.4 km/s (LEO)",
   "data_quality": "good",

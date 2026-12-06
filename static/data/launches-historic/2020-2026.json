@@ -8381,7 +8381,7 @@
       "pad_location": "CSG",
       "image_credit": "-",
       "orrery_launcher_ref": null,
-      "orrery_mission_ref": null,
+      "orrery_mission_ref": "jwst",
       "orrery_launch_site_ref": "kourou-ela-3",
       "tier": "T3",
       "tier_reason": "standard",

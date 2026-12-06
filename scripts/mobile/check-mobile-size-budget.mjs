@@ -52,12 +52,18 @@
  * build to 77.6 MB (data 35.1 · textures 13.6 · _app 10.4 · science 7.1 ·
  * diagrams 4.9); no locale tree or texture bucket leaked. The same rule as the
  * route budgets that day (operator 2026-11-16: raise to measured).
+ *
+ * 2026-12-05 re-baseline 80 → 86 MB (a data floor, not a leak; operator go): the 0.9.12 arc
+ * (JPL Horizons /fly paths, 22 missions, the station pages) took the pruned build to 83.7 MB
+ * (data 39.7 · textures 13.6 · _app 11.6 · science 7.3 · diagrams 4.9): fly-trajectories/ is new
+ * (2.85 MB), en-US alt text +1.3 and image provenance +0.3; no locale tree or texture bucket
+ * leaked. ~2.3 MB headroom; still far under the iOS 200 MB cellular-OTA cap.
  */
 import { statSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 const BUILD = path.resolve(process.cwd(), 'build');
-const BUDGET_MB = 80;
+const BUDGET_MB = 86;
 
 if (process.env.MOBILE !== '1') {
   console.log('[size-budget] MOBILE != 1 — skipping (browser build is not budgeted).');

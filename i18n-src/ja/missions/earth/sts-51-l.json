@@ -1,7 +1,16 @@
 {
+  "crew": [
+    { "name": "ディック・スコビー", "surname": "スコビー" },
+    { "name": "マイケル・J・スミス", "surname": "スミス" },
+    { "name": "エリソン・オニヅカ", "surname": "オニヅカ" },
+    { "name": "ジュディス・レズニック", "surname": "レズニック" },
+    { "name": "ロナルド・マクネイア", "surname": "マクネイア" },
+    { "name": "クリスタ・マコーリフ", "surname": "マコーリフ" },
+    { "name": "グレゴリー・ジャービス", "surname": "ジャービス" }
+  ],
   "name": "STS-51-L",
   "vehicle": "Space Shuttle Challenger (OV-099)",
-  "payload": "TDRS-BおよびSpartan-Halley；乗員7名",
+  "payload": "TDRS-BおよびSpartan-Halley",
   "delta_v": "0 km/s（軌道に到達せず；打上げ73秒後に機体喪失）",
   "type": "有人シャトル飛行 · 上昇中に喪失",
   "first": "チャレンジャーと7名の乗員は、打上げの73秒後に失われた",

@@ -1,0 +1,48 @@
+{
+  "name": "SPHEREx",
+  "vehicle": "Falcon 9 Block 5",
+  "payload": "SPHEREx all-sky infrared survey telescope, 502 kg, with NASA's four PUNCH heliophysics satellites on a ring below it",
+  "delta_v": "~9.8 km/s (polar low Earth orbit; estimate)",
+  "type": "ALL-SKY INFRARED SURVEY · ACTIVE",
+  "first": "NASA's first mission to map the whole sky in 102 infrared colours, launched with the four PUNCH satellites",
+  "description": "SPHEREx, NASA's all-sky infrared survey telescope, left Vandenberg on a Falcon 9 on 12 March 2025 at 03:10 UTC, flying south over the Pacific. The booster landed beside the pad about eight minutes later. The second stage coasted, restarted for about 40 seconds, and released SPHEREx 42 minutes after liftoff into a polar, Sun-synchronous orbit about 650 km up that keeps it over the line between day and night, about 98 minutes a lap. Ten minutes later the four PUNCH satellites, which had ridden on a ring below it, were released in pairs. SPHEREx ejected its dust cover on 18 March, began mapping in May and finished its first map of the whole sky in December 2025; three more follow in its two-year prime mission.",
+  "events": [
+    {
+      "met": 0,
+      "label": "LAUNCH",
+      "note": "Falcon 9 from SLC-4E, Vandenberg, 12 March 2025, 03:10 UTC; south over the Pacific.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0054,
+      "label": "BOOSTER LANDS",
+      "note": "B1088, third flight, at Landing Zone 4 a little under 8 min after liftoff.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0292,
+      "label": "SPHEREX SEPARATES",
+      "note": "42 min after liftoff, after a 40 s second-stage restart to the 650 km orbit.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0365,
+      "label": "PUNCH DEPLOYED",
+      "note": "The four PUNCH satellites leave the ring in pairs at about 52 and 53 min.",
+      "type": "nominal"
+    },
+    {
+      "met": 6.0,
+      "label": "DUST COVER OFF",
+      "note": "Ejected on 18 March 2025, opening the telescope.",
+      "type": "nominal"
+    },
+    {
+      "met": 281,
+      "label": "FIRST ALL-SKY MAP",
+      "note": "Completed in December 2025, after mapping since May; three more to come.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Falcon 9 second stage"
+}

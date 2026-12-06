@@ -234,3 +234,20 @@ export function moonObserverView(date: Date, latDeg: number, lonDeg: number): Mo
     limbToZenithDeg: wrap((brightLimb - q) * RAD),
   };
 }
+
+/**
+ * The selenographic point (same frame as `moonLibration`) that faces direction `v`, given in the
+ * geocentric ecliptic frame the Moon ephemeris uses. `moonLibration` is the case v = Moon→Earth;
+ * this places any other direction, e.g. Earth's spin axis in the lunar sky.
+ */
+export function selenographicDirection(
+  date: Date,
+  v: { x: number; y: number; z: number },
+): MoonLibration {
+  const r = Math.hypot(v.x, v.y, v.z);
+  // opticalLibration takes the Moon's direction from Earth and returns the point facing back.
+  const lambda = norm360(Math.atan2(-v.y, -v.x) * RAD);
+  const beta = Math.asin(Math.min(1, Math.max(-1, -v.z / r))) * RAD;
+  const { omega, argLat } = nodeAndArgLat(centuriesSinceJ2000(julianDay(date)));
+  return opticalLibration(lambda, beta, omega, argLat);
+}

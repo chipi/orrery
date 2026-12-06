@@ -44,9 +44,17 @@ async function loadApollo11(page: Page): Promise<void> {
   // Phase-marker overlay only renders once the cislunar trajectory has
   // built AND the animate loop has written its first frame of screen
   // positions. Wait on the overlay before any marker query.
-  await expect(page.locator('[data-testid="phase-markers-overlay"]')).toBeVisible({
-    timeout: 10_000,
-  });
+  const overlay = page.locator('[data-testid="phase-markers-overlay"]');
+  // On touch, expandFlyHud skips the opening, and the departure shot that follows leaves no
+  // marker on screen for ~10 s locally, longer on the CI runner (docker-e2e 0.9.12: flaky at 10 s).
+  await expect(overlay).toBeVisible({ timeout: 30_000 });
+  // The overlay mounts with the markers, a frame before the camera has framed them: wait for
+  // the first frame that projects one on screen.
+  await expect
+    .poll(async () => Number(await overlay.getAttribute('data-on-screen-count')), {
+      timeout: 30_000,
+    })
+    .toBeGreaterThan(0);
 }
 
 // Skip on mobile-chromium — same reason as fly-render-validation: the
@@ -60,6 +68,8 @@ test.beforeEach(({ page: _page }, testInfo) => {
 });
 
 test.describe('/fly Apollo 11 — phase markers (GH #107 reference)', () => {
+  // Room for the load helper's departure-shot wait (up to 30 s) on top of the test itself.
+  test.describe.configure({ timeout: 60_000 });
   test('all 8 flight-event markers exist in the overlay (logical count)', async ({ page }) => {
     await loadApollo11(page);
     // Authoritative count = the COMPUTED markers (phaseMarkerScreens
@@ -175,17 +185,23 @@ test.describe('/fly Apollo 11 — phase markers (GH #107 reference)', () => {
     expect(errors, errors.join('\n')).toEqual([]);
   });
 
-  test('reduced-motion: no animation classes, instant label visibility', async ({ page }) => {
+  test('reduced-motion: no dot transition; the launch marker stands aside from the craft', async ({
+    page,
+  }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await loadApollo11(page);
-    // Sim is paused at dep_day under reduced-motion; launch event sits
-    // exactly at MET 0 so markerStateFor returns fresh+labelVisible
-    // (reducedMotion snaps intensity to 1, labelVisible true).
-    const launchLabel = page.locator(
-      '[data-testid="phase-marker"][data-phase-state="fresh"] [data-testid="phase-marker-label"]',
+    // Sim is paused at dep_day under reduced-motion. The craft sits on the launch point, and a
+    // marker never sits over the craft (clearOfCraft), so the launch marker is not drawn; the
+    // instant fresh label is markerStateFor's reducedMotion snap (cislunar-marker-reveal.test.ts).
+    const dots = page.locator('[data-testid="phase-marker"] .dot');
+    expect(await dots.count()).toBeGreaterThan(0);
+    const titles = await dots.evaluateAll((els) => els.map((e) => e.getAttribute('title') ?? ''));
+    expect(titles.map((t) => t.toLowerCase())).not.toContain('launch');
+    const durations = await dots.evaluateAll((els) =>
+      els.map((e) => getComputedStyle(e).transitionDuration),
     );
-    // At least one fresh marker with a label is mounted at sim start.
-    await expect(launchLabel.first()).toBeVisible({ timeout: 10_000 });
+    // The global reduced-motion rule sets 0.01ms (reads back as 1e-05s): no visible transition.
+    for (const d of durations) expect(parseFloat(d)).toBeLessThan(0.001);
   });
 
   test('phase-marker overlay renders on Mars missions too (#107 Step 6e)', async ({ page }) => {

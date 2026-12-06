@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "닐 암스트롱", "surname": "암스트롱" },
+    { "name": "마이클 콜린스", "surname": "콜린스" },
+    { "name": "버즈 올드린", "surname": "올드린" }
+  ],
   "name": "Apollo 11",
   "vehicle": "Saturn V (AS-506)",
   "payload": "발사 질량 46782 kg (CSM Columbia + LM Eagle)",
@@ -29,7 +34,7 @@
     {
       "met": 4.25,
       "label": "착지",
-      "note": "달 착륙선 Eagle이 고요의 바다에 착륙 1969-07-20 20:17:40 UTC.",
+      "note": "달 착륙선 Eagle이 고요의 바다에 착륙 1969-07-20 20:17:40 UTC. 암스트롱: \"휴스턴, 여기는 고요의 기지. Eagle이 착륙했다.\"",
       "type": "nominal"
     },
     {

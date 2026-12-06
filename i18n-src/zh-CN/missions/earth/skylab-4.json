@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "杰拉德·卡尔", "surname": "卡尔" },
+    { "name": "爱德华·吉布森", "surname": "吉布森" },
+    { "name": "威廉·波格", "surname": "波格" }
+  ],
   "name": "Skylab 4",
   "vehicle": "Saturn IB (SA-208)",
-  "payload": "发射质量 20847 kg；CSM-118 + 3 人乘组",
+  "payload": "发射质量 20847 kg；CSM-118",
   "delta_v": "~9.4 km/s（近地轨道）",
   "type": "载人空间站乘组 · 已飞行",
   "first": "最长Skylab驻留——84天，观测柯侯德彗星，有争议的“Skylab罢工”休息日",

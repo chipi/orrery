@@ -222,21 +222,30 @@ jobs:
           # footer-dock.spec, 1043 s of tests over 51 viewports) while 1/3/4-of-4
           # ran 2600-2900 s. 8 desktop + 6 mobile + 5 landscape = 19 jobs, under
           # the 20 concurrent.
+          # 5 → 6 shards (2026-12-06, 0.9.12): 2-of-5 hit the 60-min cap on four runs in a row
+          # (47448133462, 47460005719, 47635031654: cancelled at test 383 of 433) while the
+          # other landscape shards ran 34-38 min. Its /explore specs ran ~1.5x longer per test than
+          # on main's 47529156017 (cause not yet known), and /fly's phase-marker specs now really
+          # skip the opening and wait out the departure shot. 8 desktop
+          # + 6 mobile + 6 landscape = 20 jobs, at the 20 concurrent; the only required check is ci.
           - project: mobile-landscape-chromium
-            shard: '1/5'
-            shard_id: '1-of-5'
+            shard: '1/6'
+            shard_id: '1-of-6'
           - project: mobile-landscape-chromium
-            shard: '2/5'
-            shard_id: '2-of-5'
+            shard: '2/6'
+            shard_id: '2-of-6'
           - project: mobile-landscape-chromium
-            shard: '3/5'
-            shard_id: '3-of-5'
+            shard: '3/6'
+            shard_id: '3-of-6'
           - project: mobile-landscape-chromium
-            shard: '4/5'
-            shard_id: '4-of-5'
+            shard: '4/6'
+            shard_id: '4-of-6'
           - project: mobile-landscape-chromium
-            shard: '5/5'
-            shard_id: '5-of-5'
+            shard: '5/6'
+            shard_id: '5-of-6'
+          - project: mobile-landscape-chromium
+            shard: '6/6'
+            shard_id: '6-of-6'
     name: docker-e2e (${{ matrix.project }} ${{ matrix.shard_id }})
     runs-on: ubuntu-latest
     # workflow_run fires on EVERY completion of the upstream workflow

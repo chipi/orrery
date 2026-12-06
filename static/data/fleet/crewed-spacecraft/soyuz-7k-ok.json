@@ -61,7 +61,8 @@
   "linked_missions": [
     "soyuz-1",
     "soyuz-11",
-    "apollo-soyuz"
+    "apollo-soyuz",
+    "soyuz-19"
   ],
   "specs": {
     "length_m": 7.95,

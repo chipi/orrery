@@ -51,7 +51,8 @@ function cyl(
   return add(g, c);
 }
 
-/** Stand the model at its height, base on y = 0. */
+/** Stand the model at its height, base on y = 0. Engine exits the build left in
+ *  `g.userData.thrusterSites` (g's frame) are carried over in metres, for the descent's plumes. */
 function finish(g: THREE.Group, height: number): THREE.Group {
   const b = new THREE.Box3().setFromObject(g);
   const s = height / (b.max.y - b.min.y);
@@ -59,6 +60,9 @@ function finish(g: THREE.Group, height: number): THREE.Group {
   g.position.y = -b.min.y * s;
   const out = new THREE.Group();
   out.add(g);
+  const sites = g.userData.thrusterSites as THREE.Vector3[] | undefined;
+  if (sites)
+    out.userData.thrusterSites = sites.map((p) => V(p.x * s, (p.y - b.min.y) * s, p.z * s));
   return out;
 }
 
@@ -920,7 +924,9 @@ export function buildSchiaparelli(): THREE.Group {
   );
   strut(plat, M.gold, V(-0.3, 0.6, -0.28), V(-0.3, 0.84, -0.28), 0.01, 6);
   box(plat, M.deck, 0.06, 0.05, 0.06, 0.0, 0.69, 0.0);
-  // Three thruster groups on the rim, three nozzles each, pointing out and down.
+  // Three thruster groups on the rim, three nozzles each, pointing out and down: the nine
+  // braking engines, each lit at its exit.
+  const exits: THREE.Vector3[] = [];
   for (let k = 0; k < 3; k++) {
     const a = (k / 3) * TAU + 0.9;
     const c = az(a, 0.74, 0.42);
@@ -947,9 +953,11 @@ export function buildSchiaparelli(): THREE.Group {
           .normalize(),
       );
       add(g, nz);
+      exits.push(nz.position.clone().add(V(0, -0.07, 0)));
       cyl(g, M.alu, 0.03, 0.03, 0.1, c.x + side.x, c.y + 0.05, c.z + side.z, 8);
     }
   }
+  g.userData.thrusterSites = exits;
   return finish(g, SCHIA_H);
 }
 

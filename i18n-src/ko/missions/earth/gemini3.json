@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "거스 그리섬", "surname": "그리섬" },
+    { "name": "존 영", "surname": "영" }
+  ],
   "name": "Gemini 3 / GT-3",
   "vehicle": "Titan II GLV (GT-3)",
-  "payload": "Gemini 3 'Molly Brown'; 거스 그리섬 & 존 영",
+  "payload": "Gemini 3 'Molly Brown'",
   "delta_v": "~7.8 km/s (저궤도)",
   "type": "유인 지구궤도 · 비행 완료",
   "first": "최초의 유인 Gemini; 승무원에 의한 최초의 궤도 기동",

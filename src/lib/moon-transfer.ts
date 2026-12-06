@@ -42,13 +42,10 @@ const AU_PER_YR_TO_KMS = 4.7404;
 
 /** Heliocentric elements of the host planet (same shape the porkchop grid uses). */
 export interface HostElements {
+  /** The host planet's id (its JPL position). */
+  id: string;
   a: number;
-  a0: number;
   meanMotionRadPerDay: number;
-  e?: number;
-  /** Longitude of perihelion ϖ (rad); phases the eccentric conic (S2). Inert
-   *  for the circular host model (e=0) the giant-planet hosts currently use. */
-  varpi?: number;
 }
 
 export interface MoonMissionDv {

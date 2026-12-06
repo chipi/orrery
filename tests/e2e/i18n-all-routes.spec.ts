@@ -24,6 +24,7 @@ const ROUTES = [
   '/mars',
   '/iss',
   '/tiangong',
+  '/mir',
   '/science',
   '/credits',
   '/library',

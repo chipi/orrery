@@ -95,6 +95,9 @@ test.describe(`mobile invariants — ${VIEWPORT_HINT}`, () => {
   for (const path of ['/missions', '/fleet'] as const) {
     test(`${path} search-input is ≥ 44 px tall on mobile`, async ({ page }) => {
       await page.goto(path, { waitUntil: 'networkidle' });
+      // The input sits inside the SEARCH panel.
+      const toggle = page.locator('button.filters-strip');
+      if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
       const input = page.locator('.search-input');
       await expect(input).toBeVisible({ timeout: 10_000 });
       const box = await input.boundingBox();
@@ -133,7 +136,7 @@ test.describe(`mobile invariants — ${VIEWPORT_HINT}`, () => {
   }
 
   // ─── Phase 28 — Panel close + iss/tiangong index-close are 44×44 ─
-  for (const path of ['/iss', '/tiangong'] as const) {
+  for (const path of ['/iss', '/tiangong', '/mir'] as const) {
     test(`${path} index-close button is ≥ 44×44 px`, async ({ page }) => {
       await page.goto(path, { waitUntil: 'networkidle' });
       // Open the module index so .index-close mounts. On mobile the LIST tab

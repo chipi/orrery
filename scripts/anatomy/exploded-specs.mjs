@@ -226,6 +226,113 @@ export const EXPLODED_SPECS = {
       S('Blok I', 'RD-0110', 1, 'quad'),
     ],
   },
+  // V5 (2026-12-02). Spectrum's nine-engine pattern is drawn as an octaweb; no source
+  // shows the layout. Zephyr's seven Navier engines (one centre, six around) are drawn as
+  // ring-6; it is a plain tandem stack, so it takes the generator sketch (two prose tries
+  // came back diagonal with the wrong engine count).
+  'atlas-agena-b': {
+    name: 'Atlas-Agena B',
+    agency: 'NASA / USAF',
+    propellant: 'LOX / RP-1 Atlas, IRFNA / UDMH Agena',
+    manual:
+      'stage-and-a-half Atlas: a jettisonable booster skirt with 2 LR89 booster engines around 1 central LR105 sustainer plus 2 small vernier engines, all sharing one balloon tank; the Agena B upper stage, a slender cylinder with 1 Bell 8081 engine; payload under a slim fairing',
+    sources: ['https://en.wikipedia.org/wiki/Atlas-Agena'],
+    stages: [
+      S('Atlas booster section', 'LR89', 2, 'pair'),
+      S('Atlas sustainer', 'LR105', 1, 'single', { vernierNozzles: 2 }),
+      S('Agena B', 'Bell 8081', 1, 'single', { prop: 'IRFNA / UDMH' }),
+    ],
+  },
+  'latitude-zephyr': {
+    name: 'Zephyr',
+    agency: 'Latitude',
+    propellant: 'LOX / methane',
+    sources: ['https://www.latitude.eu/launcher/'],
+    stages: [S('Stage 1', 'Navier', 7, 'ring-6'), S('Stage 2', 'Navier Vacuum', 1, 'single')],
+  },
+  'long-march-10': {
+    name: 'Long March 10',
+    agency: 'CMSA / CALT',
+    propellant: 'LOX / RP-1 first and second stages, LOX / LH2 third stage',
+    manual:
+      'three identical 5 m cores side by side (a centre core flanked by two side boosters with nose cones), each core with 7 YF-100K engines (21 in total); a second stage with 2 YF-100M engines; a third stage with 3 YF-75E engines; the Mengzhou crew spacecraft under its shroud with the launch escape tower on top',
+    sources: ['https://en.wikipedia.org/wiki/Long_March_10'],
+    stages: [
+      S('Side boosters ×2', 'YF-100K', 14, 'per-booster', { boosterCount: 2 }),
+      S('Core stage', 'YF-100K', 7, 'ring-6'),
+      S('Stage 2', 'YF-100M', 2, 'pair'),
+      S('Stage 3', 'YF-75E', 3, 'triple', { prop: 'LOX / LH2' }),
+    ],
+  },
+  maia: {
+    name: 'Maia',
+    agency: 'MaiaSpace',
+    propellant: 'LOX / methane',
+    sources: ['https://en.wikipedia.org/wiki/Maia_(rocket)'],
+    stages: [
+      S('Stage 1', 'Prometheus', 3, 'triple', { prop: 'LOX / methane' }),
+      S('Stage 2', 'Prometheus Vacuum', 1, 'single', { prop: 'LOX / methane' }),
+    ],
+  },
+  'miura-1': {
+    name: 'Miura 1',
+    agency: 'PLD Space',
+    propellant: 'LOX / kerosene',
+    sources: ['https://en.wikipedia.org/wiki/Miura_1'],
+    stages: [S('Single stage', 'TEPREL-B', 1, 'single', { prop: 'LOX / kerosene' })],
+  },
+  'rfa-one': {
+    name: 'RFA One',
+    agency: 'Rocket Factory Augsburg',
+    propellant: 'LOX / RP-1',
+    sources: ['https://en.wikipedia.org/wiki/RFA_One', 'https://www.rfa.space/rfa-one/'],
+    stages: [
+      S('Stage 1', 'Helix', 9, 'octaweb-9', { prop: 'LOX / RP-1' }),
+      S('Stage 2', 'Helix Vacuum', 1, 'single', { prop: 'LOX / RP-1' }),
+      S('Redshift OTV', 'Redshift thrusters', 1, 'single'),
+    ],
+  },
+  spectrum: {
+    name: 'Spectrum',
+    agency: 'Isar Aerospace',
+    propellant: 'LOX / propane',
+    sources: ['https://en.wikipedia.org/wiki/Isar_Aerospace_Spectrum'],
+    stages: [
+      S('Stage 1', 'Aquila', 9, 'octaweb-9', { prop: 'LOX / propane' }),
+      S('Stage 2', 'Aquila Vacuum', 1, 'single', { prop: 'LOX / propane' }),
+    ],
+  },
+  sr75: {
+    name: 'SR75',
+    agency: 'HyImpulse',
+    propellant: 'paraffin / LOX hybrid',
+    sources: ['https://en.wikipedia.org/wiki/HyImpulse'],
+    stages: [S('Single stage', 'HyImpulse hybrid motor', 1, 'single')],
+  },
+  vega: {
+    name: 'Vega',
+    agency: 'ESA / Avio',
+    propellant: 'solid first three stages, UDMH / N2O4 AVUM',
+    sources: ['https://en.wikipedia.org/wiki/Vega_(rocket)'],
+    stages: [
+      S('P80FW', 'P80 solid motor', 1, 'single'),
+      S('Zefiro 23', 'Zefiro 23 solid motor', 1, 'single'),
+      S('Zefiro 9', 'Zefiro 9 solid motor', 1, 'single'),
+      S('AVUM', 'RD-843', 1, 'single', { prop: 'UDMH / N2O4' }),
+    ],
+  },
+  'vega-c': {
+    name: 'Vega C',
+    agency: 'ESA / Avio',
+    propellant: 'solid first three stages, UDMH / N2O4 AVUM+',
+    sources: ['https://en.wikipedia.org/wiki/Vega_C'],
+    stages: [
+      S('P120C', 'P120C solid motor', 1, 'single'),
+      S('Zefiro 40', 'Zefiro 40 solid motor', 1, 'single'),
+      S('Zefiro 9', 'Zefiro 9 solid motor', 1, 'single'),
+      S('AVUM+', 'RD-843', 1, 'single', { prop: 'UDMH / N2O4' }),
+    ],
+  },
   vulcan: {
     name: 'Vulcan Centaur (VC2S)',
     agency: 'United Launch Alliance',

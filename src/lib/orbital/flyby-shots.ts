@@ -21,6 +21,7 @@
  * contract as flyby-camera-plan.ts, which produces the HERO shot.
  */
 
+import { sunSideCamT } from './helio-non-flyby-frame';
 import {
   planFlybyShot,
   classifyShot,
@@ -65,6 +66,45 @@ export interface FlybyShotContext {
   heroComposition?: PlanetComposition;
   /** Optional spatial lead forwarded to the hero shot. */
   heroSeparationRadii?: number;
+  /** How many earlier gravity-assist passes of the same body this flight made (0 = the first).
+   *  A repeat pass holds a different hero angle (`heroVariant`), so a run of passes of one body
+   *  (BepiColombo's six at Mercury) never shows the same frame twice in a row. */
+  repeatIndex?: number;
+}
+
+/** The hero angle a pass holds (runbook rule 3: repetition varies its shot). Each repeat changes
+ *  how the Sun lights the planet or how much of the frame it fills, not only where the camera
+ *  stands: a camera merely moved round a half-lit disc gave BepiColombo six Mercury passes that
+ *  read as one (storyboard 10). The order follows BepiColombo's real passes: the fourth at 165 km
+ *  (the closest, a horizon skim), the fifth at 37,626 km (Mercury small in the black), the sixth
+ *  over the night side (a crescent). */
+export type HeroVariant = 'composed' | 'fullDisc' | 'lowSun' | 'horizon' | 'distant' | 'crescent';
+const HERO_VARIANTS: readonly HeroVariant[] = [
+  'composed',
+  'fullDisc',
+  'lowSun',
+  'horizon',
+  'distant',
+  'crescent',
+];
+/** Sun-relative heroes: phase angle at the planet (0 = Sun behind the camera), camera distance
+ *  in planet radii, elevation off the orbital plane. */
+const SUN_FRAMED: Record<
+  'fullDisc' | 'lowSun' | 'distant' | 'crescent',
+  { phaseDeg: number; distR: number; elDeg: number }
+> = {
+  fullDisc: { phaseDeg: 22, distR: 7, elDeg: 12 },
+  lowSun: { phaseDeg: 112, distR: 2.6, elDeg: 8 },
+  distant: { phaseDeg: 60, distR: 18, elDeg: 15 },
+  crescent: { phaseDeg: 152, distR: 7, elDeg: 10 },
+};
+// Horizon: a long lens three planet radii back along the local horizontal, so the limb crosses
+// the frame as a horizon with the ship just over it. Closer, the helio camera's 0.5-unit near plane
+// clipped the ground and the ship filled the frame.
+const HORIZON_BACK_R = 3;
+const HORIZON_FOV = 22;
+export function heroVariant(repeatIndex = 0): HeroVariant {
+  return HERO_VARIANTS[Math.max(0, Math.floor(repeatIndex)) % HERO_VARIANTS.length];
 }
 
 // Per-shot camera distance (× planet radius) + pitch above the orbital
@@ -93,7 +133,6 @@ const DEPART_PITCH = 0.5;
 const DEPART_FOV = 55;
 const DEPART_FRAME_MARGIN = 1.4;
 const DEFAULT_FOV = 50;
-
 interface Kinematics {
   pos: Vec3;
   /** Unit heliocentric approach direction in xz (ship's motion). */
@@ -133,6 +172,14 @@ function shipKinematics(ctx: FlybyShotContext, atMet: number): Kinematics | null
 /** HERO — the composed planet-dominant frame (flyby-camera-plan), held at
  *  the iconic moment. Returns null when the trajectory can't compose it. */
 export function heroShot(ctx: FlybyShotContext): ShotFrame | null {
+  const variant = heroVariant(ctx.repeatIndex);
+  if (variant === 'horizon') {
+    const h = horizonShot(ctx);
+    if (h) return h;
+  } else if (variant !== 'composed') {
+    const f = sunFramedShot(ctx, SUN_FRAMED[variant]);
+    if (f) return f;
+  }
   const plan = planFlybyShot({
     planetId: ctx.planetId,
     planetPos: ctx.planetPos,
@@ -195,6 +242,133 @@ export function approachShot(ctx: FlybyShotContext): ShotFrame | null {
   };
 }
 
+function visible(
+  ctx: FlybyShotContext,
+  ship: Vec3,
+  position: Vec3,
+  lookAt: Vec3,
+  needPlanetInFrame: boolean,
+  occlusionMargin = 1.02,
+): boolean {
+  const q = classifyShot(
+    { shipPos: ship, cameraPos: position, cameraTarget: lookAt } as Parameters<
+      typeof classifyShot
+    >[0],
+    { x: ctx.planetPos.x, y: 0, z: ctx.planetPos.z },
+    ctx.planetRadius,
+    HERO_SHIP_VIS_RADIUS,
+    DEFAULT_FOV,
+  );
+  return (
+    !shipOccluded(ctx, ship, position, occlusionMargin) &&
+    !q.shipOutOfFrame &&
+    !(needPlanetInFrame && q.planetOutOfFrame)
+  );
+}
+
+/** The planet stands on the line from the camera to the ship (classifyShot's test measures from
+ *  the view axis, which only holds when the camera looks at the ship). */
+function shipOccluded(ctx: FlybyShotContext, ship: Vec3, cam: Vec3, margin: number): boolean {
+  const dx = ship.x - cam.x;
+  const dy = ship.y - cam.y;
+  const dz = ship.z - cam.z;
+  const len2 = dx * dx + dy * dy + dz * dz;
+  if (len2 < 1e-12) return false;
+  const px = ctx.planetPos.x - cam.x;
+  const py = -cam.y;
+  const pz = ctx.planetPos.z - cam.z;
+  const t = (px * dx + py * dy + pz * dz) / len2;
+  if (t <= 0 || t >= 1) return false;
+  const ox = px - t * dx;
+  const oy = py - t * dy;
+  const oz = pz - t * dz;
+  return Math.hypot(ox, oy, oz) < ctx.planetRadius * margin;
+}
+
+/** A hero placed by the Sun: the camera stands at `phaseDeg` from the planet's sunward
+ *  direction, on the side and at the lowest elevation that keep the ship clear of the planet, and
+ *  looks between the two.
+ *  Null when no side shows the ship (the caller falls back to the composed hero). */
+export function sunFramedShot(
+  ctx: FlybyShotContext,
+  o: { phaseDeg: number; distR: number; elDeg: number },
+): ShotFrame | null {
+  const ship = ctx.shipPosAtMet(ctx.peakMet);
+  if (!ship) return null;
+  const pd = Math.hypot(ctx.planetPos.x, ctx.planetPos.z);
+  if (pd < 1e-6) return null;
+  // Sun at the scene origin: u points from the planet to the Sun, s across it in the plane.
+  const ux = -ctx.planetPos.x / pd;
+  const uz = -ctx.planetPos.z / pd;
+  const lookAt = {
+    x: (ship.x + ctx.planetPos.x) / 2,
+    y: ship.y / 2,
+    z: (ship.z + ctx.planetPos.z) / 2,
+  };
+  const ph = (o.phaseDeg * Math.PI) / 180;
+  const shipSide =
+    Math.sign((ship.x - ctx.planetPos.x) * -uz + (ship.z - ctx.planetPos.z) * ux) || 1;
+  // A ship on the day side sits behind the planet from a backlit camera at the plane: climb
+  // until it clears the limb.
+  for (const elDeg of [o.elDeg, 25, 40, 50, 60])
+    for (const side of [shipSide, -shipSide])
+      for (const up of [1, -1]) {
+        const el = (up * elDeg * Math.PI) / 180;
+        const h = Math.cos(el) * o.distR * ctx.planetRadius;
+        const position = {
+          x: ctx.planetPos.x + h * (Math.cos(ph) * ux + side * Math.sin(ph) * -uz),
+          y: Math.sin(el) * o.distR * ctx.planetRadius,
+          z: ctx.planetPos.z + h * (Math.cos(ph) * uz + side * Math.sin(ph) * ux),
+        };
+        if (visible(ctx, ship, position, lookAt, true))
+          return { position, lookAt, fovDeg: DEFAULT_FOV, rollRad: 0 };
+      }
+  return null;
+}
+
+/** HORIZON — a long lens off the ship along the local horizontal, looking at it: the planet is a
+ *  curved horizon across the frame, the ship just above it. Tried first from the sunward
+ *  side, so the ground in view is lit. */
+export function horizonShot(ctx: FlybyShotContext): ShotFrame | null {
+  const ship = ctx.shipPosAtMet(ctx.peakMet);
+  if (!ship) return null;
+  const nx = ship.x - ctx.planetPos.x;
+  const ny = ship.y;
+  const nz = ship.z - ctx.planetPos.z;
+  const nl = Math.hypot(nx, ny, nz);
+  const pd = Math.hypot(ctx.planetPos.x, ctx.planetPos.z);
+  if (nl < 1e-6 || pd < 1e-6) return null;
+  const n = { x: nx / nl, y: ny / nl, z: nz / nl };
+  // Sunward tangent at the point under the ship, and the one across it.
+  const sx = -ctx.planetPos.x / pd;
+  const sz = -ctx.planetPos.z / pd;
+  const k = sx * n.x + sz * n.z;
+  let t = { x: sx - k * n.x, y: -k * n.y, z: sz - k * n.z };
+  let tl = Math.hypot(t.x, t.y, t.z);
+  if (tl < 1e-6) {
+    t = { x: -n.z, y: 0, z: n.x };
+    tl = Math.hypot(t.x, t.z) || 1;
+  }
+  t = { x: t.x / tl, y: t.y / tl, z: t.z / tl };
+  const c = { x: n.y * t.z - n.z * t.y, y: n.z * t.x - n.x * t.z, z: n.x * t.y - n.y * t.x };
+  const back = ctx.planetRadius * HORIZON_BACK_R;
+  for (const [a, sign] of [
+    [t, 1],
+    [c, 1],
+    [c, -1],
+    [t, -1],
+  ] as const) {
+    const position = {
+      x: ship.x + sign * back * a.x,
+      y: ship.y + sign * back * a.y,
+      z: ship.z + sign * back * a.z,
+    };
+    if (visible(ctx, ship, position, ship, false, 1))
+      return { position, lookAt: { ...ship }, fovDeg: HORIZON_FOV, rollRad: 0 };
+  }
+  return null;
+}
+
 /** ESTABLISH — wide overhead that frames BOTH the planet and the incoming
  *  ship together (distance scales with their separation, like depart),
  *  viewed from behind the ship's heading + elevated so the trajectory arc
@@ -236,10 +410,12 @@ export function establishShot(ctx: FlybyShotContext): ShotFrame | null {
  *  midpoint — fine here because the camera is WIDE, so the midpoint's
  *  drift is gentle in-frame (the close midpoint-look was what jerked). */
 export function departShot(ctx: FlybyShotContext): ShotFrame | null {
-  const k = shipKinematics(ctx, ctx.met);
-  if (!k) return null;
-  const sx = k.pos.x - ctx.planetPos.x;
-  const sz = k.pos.z - ctx.planetPos.z;
+  // After a one-way mission's arrival the trajectory ends at the body: hold the ship where it was
+  // at the peak, so the beat still frames the body.
+  const pos = shipKinematics(ctx, ctx.met)?.pos ?? ctx.shipPosAtMet(ctx.peakMet);
+  if (!pos) return null;
+  const sx = pos.x - ctx.planetPos.x;
+  const sz = pos.z - ctx.planetPos.z;
   const sep = Math.hypot(sx, sz);
   // Frame both: the pair's half-extent (half their separation + the planet
   // disc) must fit the vertical FOV, with margin. Distance grows with the
@@ -249,12 +425,21 @@ export function departShot(ctx: FlybyShotContext): ShotFrame | null {
   const camDist = Math.max(ctx.planetRadius * DEPART_MIN_DIST_MULT, fitDist);
   // View axis perpendicular to the planet→ship line (so the curve is seen
   // broadside, not edge-on) + elevation for the catapult read.
-  const u = sep > 1e-6 ? { x: -sz / sep, z: sx / sep } : { x: 1, z: 0 };
+  const cx = (pos.x + ctx.planetPos.x) / 2;
+  const cy = pos.y / 2;
+  const cz = (pos.z + ctx.planetPos.z) / 2;
+  // Of the two broadside views, the one from the Sun's side (the Sun is the scene origin): the
+  // planet shows its day side and the Sun stays behind the camera, out of frame.
+  // A ship at the body (a depart beat after the mission's arrival) has no line to view across:
+  // look from the Sun's side, as the arrival does.
+  const apart = sep > ctx.planetRadius * 0.05;
+  const flip = apart && -sz * -cx + sx * -cz < 0 ? -1 : 1;
+  const t = sunSideCamT(cx, cz);
+  const u = apart
+    ? { x: (flip * -sz) / sep, z: (flip * sx) / sep }
+    : { x: Math.sin(t), z: Math.cos(t) };
   const cp = Math.cos(DEPART_PITCH);
   const sp = Math.sin(DEPART_PITCH);
-  const cx = (k.pos.x + ctx.planetPos.x) / 2;
-  const cy = k.pos.y / 2;
-  const cz = (k.pos.z + ctx.planetPos.z) / 2;
   return {
     position: {
       x: cx + u.x * camDist * cp,

@@ -303,6 +303,18 @@
     "why": "variant: premier étage (first-stage booster)",
     "tr": "3c12afd40a"
   },
+  "booster|fr|missions/moon/blue-ghost-m1.json :: vehicle": {
+    "why": "read 2026-11-26: \"booster B1085/B1073\" is the recovered Falcon 9 first stage (stage number), rendered as the first stage or the propulsive stage, not as a strap-on booster",
+    "tr": "76d67d1b4a"
+  },
+  "booster|fr|missions/moon/hakuto-r-m1.json :: vehicle": {
+    "why": "read 2026-11-26: \"booster B1085/B1073\" is the recovered Falcon 9 first stage (stage number), rendered as the first stage or the propulsive stage, not as a strap-on booster",
+    "tr": "fb25e9a3a3"
+  },
+  "booster|fr|missions/moon/ispace-m2.json :: vehicle": {
+    "why": "read 2026-11-26: \"booster B1085/B1073\" is the recovered Falcon 9 first stage (stage number), rendered as the first stage or the propulsive stage, not as a strap-on booster",
+    "tr": "f806c8e054"
+  },
   "booster|fr|missions/moon/luna16.json :: description": {
     "why": "variant: lanceur (whole Proton-K launcher); re-read 2026-11-06 after the fact-check fixes",
     "tr": "d13b841cb3"
@@ -515,6 +527,18 @@
     "why": "proper name: the vehicle Booster 12 keeps its English form in every locale (origin-language rule); the locale booster word does not belong in the name",
     "tr": "c0de9ff732"
   },
+  "booster|ru|missions/moon/blue-ghost-m1.json :: vehicle": {
+    "why": "read 2026-11-26: \"booster B1085/B1073\" is the recovered Falcon 9 first stage (stage number), rendered as the first stage or the propulsive stage, not as a strap-on booster",
+    "tr": "70ccf051a2"
+  },
+  "booster|ru|missions/moon/hakuto-r-m1.json :: vehicle": {
+    "why": "read 2026-11-26: \"booster B1085/B1073\" is the recovered Falcon 9 first stage (stage number), rendered as the first stage or the propulsive stage, not as a strap-on booster",
+    "tr": "9f00d1115a"
+  },
+  "booster|ru|missions/moon/ispace-m2.json :: vehicle": {
+    "why": "read 2026-11-26: \"booster B1085/B1073\" is the recovered Falcon 9 first stage (stage number), rendered as the first stage or the propulsive stage, not as a strap-on booster",
+    "tr": "8b1795ab51"
+  },
   "booster|ru|missions/moon/luna16.json :: description": {
     "why": "variant: launcher (Proton-K booster = ракета-носитель); re-read 2026-11-06 after the fact-check fixes",
     "tr": "b1fe3b5422"
@@ -602,6 +626,18 @@
   "booster|sr-Cyrl|missions/earth/starship-flight-5.json :: vehicle": {
     "why": "proper name: the vehicle Booster 12 keeps its English form in every locale (origin-language rule); the locale booster word does not belong in the name",
     "tr": "c0de9ff732"
+  },
+  "booster|sr-Cyrl|missions/moon/blue-ghost-m1.json :: vehicle": {
+    "why": "read 2026-11-26: \"booster B1085/B1073\" is the recovered Falcon 9 first stage (stage number), rendered as the first stage or the propulsive stage, not as a strap-on booster",
+    "tr": "b54720896a"
+  },
+  "booster|sr-Cyrl|missions/moon/hakuto-r-m1.json :: vehicle": {
+    "why": "read 2026-11-26: \"booster B1085/B1073\" is the recovered Falcon 9 first stage (stage number), rendered as the first stage or the propulsive stage, not as a strap-on booster",
+    "tr": "2efb44a4be"
+  },
+  "booster|sr-Cyrl|missions/moon/ispace-m2.json :: vehicle": {
+    "why": "read 2026-11-26: \"booster B1085/B1073\" is the recovered Falcon 9 first stage (stage number), rendered as the first stage or the propulsive stage, not as a strap-on booster",
+    "tr": "6ce4fef078"
   },
   "booster|sr-Cyrl|missions/moon/luna16.json :: description": {
     "why": "variant: ракета (whole launcher Proton-K); re-read 2026-11-06 after the fact-check fixes",
@@ -743,6 +779,10 @@
     "why": "burning excess oxidiser = combustion (احتراق)",
     "tr": "a63d3a287a"
   },
+  "burn|ar|fleet/lander/blue-ghost.json :: description": {
+    "why": "read 2026-11-26: \"burns MMH and MON-3\" is an engine consuming propellant, not a burn (an engine firing); the translation uses the verb for burning fuel",
+    "tr": "1d100528a8"
+  },
   "burn|ar|fleet/launcher/new-glenn.json :: description": {
     "why": "hydrogen-burning engines = combustion (يعملان بالهيدروجين)",
     "tr": "2cf5deac46"
@@ -750,6 +790,14 @@
   "burn|ar|fleet/launcher/saturn-v.json :: dispatch": {
     "why": "burning propellant = combustion (تحرق)",
     "tr": "2112fc5608"
+  },
+  "burn|ar|fleet/launcher/spectrum.json :: description": {
+    "why": "read 2026-11-28 (F11 Spectrum): combustion sense, the engines burn propane with liquid oxygen; not a propulsive burn",
+    "tr": "9cedded8f1"
+  },
+  "burn|ar|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "59c19a07d7"
   },
   "burn|ar|fleet/launcher/starship.json :: description": {
     "why": "methane-burning = combustion",
@@ -907,9 +955,17 @@
     "why": "burning LOX/LH2 = combustion",
     "tr": "2dc5f84e7e"
   },
+  "burn|de|fleet/lander/blue-ghost.json :: description": {
+    "why": "read 2026-11-26: \"burns MMH and MON-3\" is an engine consuming propellant, not a burn (an engine firing); the translation uses the verb for burning fuel",
+    "tr": "2b85a121c0"
+  },
   "burn|de|fleet/launcher/new-glenn.json :: description": {
     "why": "hydrogen-burning = fuel type, combustion",
     "tr": "d8d8b7cf91"
+  },
+  "burn|de|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "ceb01a3447"
   },
   "burn|de|fleet/launcher/starship.json :: description": {
     "why": "methane-burning = fuel type, combustion",
@@ -1103,6 +1159,10 @@
     "why": "combustion: burning LOX and LH2",
     "tr": "f836f11ec5"
   },
+  "burn|fr|fleet/lander/blue-ghost.json :: description": {
+    "why": "read 2026-11-26: \"burns MMH and MON-3\" is an engine consuming propellant, not a burn (an engine firing); the translation uses the verb for burning fuel",
+    "tr": "8cb36a36a3"
+  },
   "burn|fr|fleet/launcher/new-glenn.json :: description": {
     "why": "combustion: hydrogen-burning engines",
     "tr": "c8cd617d91"
@@ -1231,6 +1291,10 @@
     "why": "burning LOX/LH2 = combustion",
     "tr": "764766cb05"
   },
+  "burn|hi|fleet/lander/blue-ghost.json :: description": {
+    "why": "read 2026-11-26: \"burns MMH and MON-3\" is an engine consuming propellant, not a burn (an engine firing); the translation uses the verb for burning fuel",
+    "tr": "00dfcfd8d5"
+  },
   "burn|hi|fleet/launcher/new-glenn.json :: description": {
     "why": "methane/hydrogen-burning = combustion",
     "tr": "fb3563c596"
@@ -1238,6 +1302,14 @@
   "burn|hi|fleet/launcher/saturn-v.json :: dispatch": {
     "why": "burning propellant = combustion",
     "tr": "5092ccf3b7"
+  },
+  "burn|hi|fleet/launcher/spectrum.json :: description": {
+    "why": "read 2026-11-28 (F11 Spectrum): combustion sense, the engines burn propane with liquid oxygen; not a propulsive burn",
+    "tr": "fcdeb3b271"
+  },
+  "burn|hi|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "ea6b90fde9"
   },
   "burn|hi|fleet/launcher/starship.json :: description": {
     "why": "combustion sense (burning propellant / X-burning engine), not an engine firing",
@@ -1371,9 +1443,17 @@
     "why": "combustion: brucia LOX e LH2",
     "tr": "92792d010d"
   },
+  "burn|it|fleet/lander/blue-ghost.json :: description": {
+    "why": "read 2026-11-26: \"burns MMH and MON-3\" is an engine consuming propellant, not a burn (an engine firing); the translation uses the verb for burning fuel",
+    "tr": "e36d082c8b"
+  },
   "burn|it|fleet/launcher/new-glenn.json :: description": {
     "why": "combustion: hydrogen-burning engines, rendered a idrogeno; not an engine firing",
     "tr": "5cbc090323"
+  },
+  "burn|it|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "d4961bede3"
   },
   "burn|it|fleet/launcher/starship.json :: description": {
     "why": "combustion: methane-burning Raptor, rendered alimentato a metano; not an engine firing",
@@ -1495,6 +1575,18 @@
     "why": "combustion: 燃やす",
     "tr": "fa151b9666"
   },
+  "burn|ja|fleet/lander/blue-ghost.json :: description": {
+    "why": "read 2026-11-26: \"burns MMH and MON-3\" is an engine consuming propellant, not a burn (an engine firing); the translation uses the verb for burning fuel",
+    "tr": "9c290a0432"
+  },
+  "burn|ja|fleet/launcher/spectrum.json :: description": {
+    "why": "read 2026-11-28 (F11 Spectrum): combustion sense, the engines burn propane with liquid oxygen; not a propulsive burn",
+    "tr": "0fc0daf4db"
+  },
+  "burn|ja|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "ee261926c1"
+  },
   "burn|ja|fleet/launcher/starship.json :: description": {
     "why": "methane-burning = fuel: 燃料とする",
     "tr": "f08c5dcb12"
@@ -1562,6 +1654,10 @@
   "burn|ko|essays/reusable-launchers.json :: body.8.md": {
     "why": "burn here = combustion / consumption of propellant (or burned manuscript), not an engine firing",
     "tr": "060d222e7f"
+  },
+  "burn|ko|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "35b01fd350"
   },
   "burn|ko|fleet/launcher/titan-ii-glv.json :: dispatch": {
     "why": "combustion: 태워",
@@ -1811,6 +1907,10 @@
     "why": "engine burning LOX/LH2 = combustion",
     "tr": "f7cc9c312b"
   },
+  "burn|ru|fleet/lander/blue-ghost.json :: description": {
+    "why": "read 2026-11-26: \"burns MMH and MON-3\" is an engine consuming propellant, not a burn (an engine firing); the translation uses the verb for burning fuel",
+    "tr": "71fab87ada"
+  },
   "burn|ru|fleet/launcher/new-glenn.json :: description": {
     "why": "hydrogen-burning engines = combustion",
     "tr": "8fba44e78a"
@@ -1818,6 +1918,10 @@
   "burn|ru|fleet/launcher/saturn-v.json :: dispatch": {
     "why": "burning propellant per second = combustion",
     "tr": "c69a276fda"
+  },
+  "burn|ru|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "5abacbe5b1"
   },
   "burn|ru|fleet/launcher/starship.json :: description": {
     "why": "methane-burning engine = combustion",
@@ -1975,6 +2079,10 @@
     "why": "engine burning LOX/LH2 = combustion",
     "tr": "2806614b21"
   },
+  "burn|sr-Cyrl|fleet/lander/blue-ghost.json :: description": {
+    "why": "read 2026-11-26: \"burns MMH and MON-3\" is an engine consuming propellant, not a burn (an engine firing); the translation uses the verb for burning fuel",
+    "tr": "b07cf1a087"
+  },
   "burn|sr-Cyrl|fleet/launcher/new-glenn.json :: description": {
     "why": "hydrogen-burning engines = combustion",
     "tr": "1f74b79065"
@@ -1982,6 +2090,14 @@
   "burn|sr-Cyrl|fleet/launcher/saturn-v.json :: dispatch": {
     "why": "сагоревали тона погонског горива = combustion",
     "tr": "b987ab13ab"
+  },
+  "burn|sr-Cyrl|fleet/launcher/spectrum.json :: description": {
+    "why": "read 2026-11-28 (F11 Spectrum): combustion sense, the engines burn propane with liquid oxygen; not a propulsive burn",
+    "tr": "a1769d2892"
+  },
+  "burn|sr-Cyrl|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "2029388565"
   },
   "burn|sr-Cyrl|fleet/launcher/starship.json :: description": {
     "why": "methane-burning engine = combustion",
@@ -2135,9 +2251,21 @@
     "why": "combustion: 燃烧",
     "tr": "316548cd61"
   },
+  "burn|zh-CN|fleet/lander/blue-ghost.json :: description": {
+    "why": "read 2026-11-26: \"burns MMH and MON-3\" is an engine consuming propellant, not a burn (an engine firing); the translation uses the verb for burning fuel",
+    "tr": "63fcafdb29"
+  },
   "burn|zh-CN|fleet/launcher/new-glenn.json :: description": {
     "why": "hydrogen-burning = combustion: 烧氢",
     "tr": "7f8da2299e"
+  },
+  "burn|zh-CN|fleet/launcher/spectrum.json :: description": {
+    "why": "read 2026-11-28 (F11 Spectrum): combustion sense, the engines burn propane with liquid oxygen; not a propulsive burn",
+    "tr": "f3e52f0d3d"
+  },
+  "burn|zh-CN|fleet/launcher/sr75.json :: description": {
+    "why": "read 2026-11-27 (F11 SR75): combustion sense, the hybrid motor burns paraffin with liquid oxygen; not a propulsive burn",
+    "tr": "5ef94ac5e8"
   },
   "burn|zh-CN|fleet/launcher/titan-ii-glv.json :: dispatch": {
     "why": "burned storable liquids = combustion: 燃烧",
@@ -2681,7 +2809,7 @@
   },
   "exoplanet|nl|science/observation/coronagraphs.json :: body_paragraphs.2": {
     "why": "read 2026-11-04 (chunk 5): 'gas giants around nearby stars' — the word left out, the meaning kept",
-    "tr": "f1e9c7a970"
+    "tr": "1fd1236f1e"
   },
   "flyby|ar|programs/pioneer.json :: outcome.1.md": {
     "why": "variant: مرور قريب",
@@ -4579,9 +4707,33 @@
     "why": "read 2026-11-04 (chunk 1): a part of the craft (orbital section, landing capsule, deck), written as such",
     "tr": "2d9ccacecd"
   },
+  "payload|ar|missions/moon/blue-ghost-m1.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "f4e33bda87"
+  },
+  "payload|ar|missions/moon/im-2.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "21197663fc"
+  },
+  "payload|de|missions/moon/blue-ghost-m1.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "b13b438f41"
+  },
+  "payload|de|missions/moon/im-2.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "41258f9fab"
+  },
   "payload|de|science/orbits/space-debris.json :: body_paragraphs.4": {
     "why": "part of proper name Vega Secondary Payload Adapter",
     "tr": "5d89faaf14"
+  },
+  "payload|es|missions/moon/blue-ghost-m1.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "1b99b79d12"
+  },
+  "payload|es|missions/moon/im-2.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "b0c1a49a4c"
   },
   "payload|es|missions/venus/magellan.json :: description": {
     "why": "variant: bodega de carga (standard Shuttle payload bay)",
@@ -4599,6 +4751,14 @@
     "why": "variant: capacité d'emport",
     "tr": "9f63e040e3"
   },
+  "payload|fr|missions/moon/blue-ghost-m1.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "fe9c3443ac"
+  },
+  "payload|fr|missions/moon/im-2.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "3c9fd5a06a"
+  },
   "payload|fr|missions/venus/magellan.json :: description": {
     "why": "variant: soute (payload bay)",
     "tr": "3d33d9f223"
@@ -4610,6 +4770,14 @@
   "payload|fr|science/orbits/space-debris.json :: body_paragraphs.4": {
     "why": "\"Vega Secondary Payload Adapter\" is a proper name left in English",
     "tr": "ff8d16d8e2"
+  },
+  "payload|hi|missions/moon/blue-ghost-m1.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "241418c19e"
+  },
+  "payload|hi|missions/moon/im-2.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "6100218614"
   },
   "payload|hi|science/orbits/space-debris.json :: body_paragraphs.4": {
     "why": "part of the product name Vega Secondary Payload Adapter",
@@ -4623,6 +4791,14 @@
     "why": "variant: capacità di carico",
     "tr": "494b4a422e"
   },
+  "payload|it|missions/moon/blue-ghost-m1.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "fdb54f10cf"
+  },
+  "payload|it|missions/moon/im-2.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "3310bc841c"
+  },
   "payload|it|missions/venus/magellan.json :: description": {
     "why": "variant: stiva (payload bay)",
     "tr": "9361283cac"
@@ -4635,9 +4811,17 @@
     "why": "variant: 打ち上げ能力 (capacity to LEO)",
     "tr": "c5c2c6ee50"
   },
+  "payload|ja|missions/moon/blue-ghost-m1.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "ed58a4cd90"
+  },
   "payload|ja|missions/moon/change1.json :: payload": {
     "why": "variant: 科学観測機器 (science instruments = science payload)",
     "tr": "b0b133b2ce"
+  },
+  "payload|ja|missions/moon/im-2.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "352d3fca1e"
   },
   "payload|ja|missions/moon/smart-1.json :: vehicle": {
     "why": "shared ride 相乗り; payload omitted naturally",
@@ -4675,6 +4859,14 @@
     "why": "payload of the mission paraphrased as 임무",
     "tr": "34ce240061"
   },
+  "payload|ko|missions/moon/blue-ghost-m1.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "ddc6b3e6c3"
+  },
+  "payload|ko|missions/moon/im-2.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "6207caf528"
+  },
   "payload|ko|missions/moon/luna16.json :: description": {
     "why": "variant: 탑재량 (payload mass); re-read 2026-11-06 after the fact-check fixes",
     "tr": "e9c5e4c48e"
@@ -4703,9 +4895,21 @@
     "why": "variant: laadvermogen (payload capacity)",
     "tr": "37b188a275"
   },
+  "payload|nl|missions/earth/salyut-7.json :: description": {
+    "why": "payload shroud = neuskegel, the fairing named on its own as elsewhere on the site; no separate payload noun needed",
+    "tr": "1369d0993c"
+  },
   "payload|nl|missions/venus/magellan.json :: description": {
     "why": "variant: laadruim (payload bay, standard word); re-read 2026-11-06 after the fact-check fixes",
     "tr": "193a66a1ab"
+  },
+  "payload|pt-BR|missions/moon/blue-ghost-m1.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "d1cdbfb9fa"
+  },
+  "payload|pt-BR|missions/moon/im-2.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "1a158bc894"
   },
   "payload|pt-BR|missions/venus/magellan.json :: description": {
     "why": "variant: baía de carga (payload bay); re-read 2026-11-06 after the fact-check fixes",
@@ -4751,6 +4955,26 @@
     "why": "'7 приборов LRO' instrument suite; omitted naturally",
     "tr": "166997390e"
   },
+  "payload|ru|missions/earth/salyut-7.json :: description": {
+    "why": "payload shroud = головной обтекатель, the standard Russian term; no separate payload noun needed",
+    "tr": "4f1ee4de62"
+  },
+  "payload|ru|missions/earth/skylab-1.json :: description": {
+    "why": "payload shroud = головной обтекатель, the standard Russian term; no separate payload noun needed",
+    "tr": "198e7c88a5"
+  },
+  "payload|ru|missions/earth/skylab-1.json :: events.3.note": {
+    "why": "payload shroud = головной обтекатель, the standard Russian term; no separate payload noun needed",
+    "tr": "3122abef1e"
+  },
+  "payload|ru|missions/moon/blue-ghost-m1.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "b92fd3883a"
+  },
+  "payload|ru|missions/moon/im-2.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "48668baab0"
+  },
   "payload|ru|missions/venus/magellan.json :: description": {
     "why": "variant: грузовой отсек (Shuttle payload bay, standard compound)",
     "tr": "83f569f5fa"
@@ -4779,6 +5003,18 @@
     "why": "variant: сателита (the payloads are satellites)",
     "tr": "c62951c682"
   },
+  "payload|sr-Cyrl|missions/earth/salyut-7.json :: description": {
+    "why": "payload shroud = аеродинамички омотач, the fairing named on its own; no separate payload noun needed",
+    "tr": "5689b0ca26"
+  },
+  "payload|sr-Cyrl|missions/moon/blue-ghost-m1.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "3f07828121"
+  },
+  "payload|sr-Cyrl|missions/moon/im-2.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "2ad8ace129"
+  },
   "payload|sr-Cyrl|science/history/apollo-11-1969.json :: body_paragraphs.0": {
     "why": "носивост = payload capacity",
     "tr": "bd003d29c2"
@@ -4799,9 +5035,21 @@
     "why": "recast: 搭乘 (rideshare); re-read 2026-11-06 after the fact-check fixes",
     "tr": "80c9456143"
   },
+  "payload|zh-CN|missions/earth/salyut-7.json :: description": {
+    "why": "payload shroud = 整流罩, the standard Chinese term; no separate payload noun needed",
+    "tr": "859ee921a3"
+  },
   "payload|zh-CN|missions/moon/apollo8.json :: description": {
     "why": "payload (which craft flies) rendered by 任务; natural omission",
     "tr": "e3929f6a87"
+  },
+  "payload|zh-CN|missions/moon/blue-ghost-m1.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "1056d01402"
+  },
+  "payload|zh-CN|missions/moon/im-2.json :: description": {
+    "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",
+    "tr": "96bfd90557"
   },
   "payload|zh-CN|missions/venus/magellan.json :: description": {
     "why": "variant: 货舱 (shuttle payload bay); re-read 2026-11-06 after the fact-check fixes",
@@ -4943,6 +5191,42 @@
     "why": "elliptical coordination: 'orange and red giants' shares one head noun, so the colour adjective stands beside 'et/y/e' without its own noun",
     "tr": "cdba0d8717"
   },
+  "redshift|ar|fleet/launcher/rfa-one.json :: description": {
+    "why": "Redshift OTV is the name of RFA One's third stage, kept as written; not the cosmological redshift",
+    "tr": "2428162dfb"
+  },
+  "redshift|de|fleet/launcher/rfa-one.json :: description": {
+    "why": "Redshift OTV is the name of RFA One's third stage, kept as written; not the cosmological redshift",
+    "tr": "565fff7d7e"
+  },
+  "redshift|hi|fleet/launcher/rfa-one.json :: description": {
+    "why": "Redshift OTV is the name of RFA One's third stage, kept as written; not the cosmological redshift",
+    "tr": "56e298ce5e"
+  },
+  "redshift|ja|fleet/launcher/rfa-one.json :: description": {
+    "why": "Redshift OTV is the name of RFA One's third stage, kept as written; not the cosmological redshift",
+    "tr": "1741f0d3f7"
+  },
+  "redshift|ko|fleet/launcher/rfa-one.json :: description": {
+    "why": "Redshift OTV is the name of RFA One's third stage, kept as written; not the cosmological redshift",
+    "tr": "2edc4c2cbd"
+  },
+  "redshift|nl|fleet/launcher/rfa-one.json :: description": {
+    "why": "Redshift OTV is the name of RFA One's third stage, kept as written; not the cosmological redshift",
+    "tr": "f09be5a9e7"
+  },
+  "redshift|ru|fleet/launcher/rfa-one.json :: description": {
+    "why": "Redshift OTV is the name of RFA One's third stage, kept as written; not the cosmological redshift",
+    "tr": "a36e5f39df"
+  },
+  "redshift|sr-Cyrl|fleet/launcher/rfa-one.json :: description": {
+    "why": "Redshift OTV is the name of RFA One's third stage, kept as written; not the cosmological redshift",
+    "tr": "51640771e1"
+  },
+  "redshift|zh-CN|fleet/launcher/rfa-one.json :: description": {
+    "why": "Redshift OTV is the name of RFA One's third stage, kept as written; not the cosmological redshift",
+    "tr": "cf7f0cf0f7"
+  },
   "regolith|ja|missions/itokawa/hayabusa1.json :: description": {
     "why": "read 2026-11-04 (chunk 2): a plain word for the surface material (soil, surface material, gravel) or left out; re-read 2026-11-06 after the fact-check fixes",
     "tr": "540fbf7484"
@@ -4954,6 +5238,10 @@
   "regolith|zh-CN|science/life-in-space/lunar-suits.json :: intro_sentence": {
     "why": "read 2026-11-04 (chunk 2): a plain word for the surface material (soil, surface material, gravel) or left out",
     "tr": "7992545533"
+  },
+  "rendezvous|ar|fleet/orbiter/near-shoemaker.json :: description": {
+    "why": "proper name (mission name in English)",
+    "tr": "09cabea57b"
   },
   "rendezvous|ar|programs/gemini.json :: goals.1.md": {
     "why": "variant: اللقاء المداري",
@@ -4983,6 +5271,22 @@
     "why": "generic meeting point (Treffpunkt), not a spacecraft rendezvous",
     "tr": "647987ca07"
   },
+  "rendezvous|fr|fleet/orbiter/near-shoemaker.json :: description": {
+    "why": "proper name (mission name in English)",
+    "tr": "4995630fe0"
+  },
+  "rendezvous|hi|fleet/orbiter/near-shoemaker.json :: description": {
+    "why": "proper name (mission name in English)",
+    "tr": "8e70b9cf90"
+  },
+  "rendezvous|ja|fleet/orbiter/near-shoemaker.json :: description": {
+    "why": "proper name (mission name in English)",
+    "tr": "c0511d347c"
+  },
+  "rendezvous|ko|fleet/orbiter/near-shoemaker.json :: description": {
+    "why": "proper name (mission name in English)",
+    "tr": "e33e1b1c48"
+  },
   "rendezvous|ru|essays/going-to-mars.json :: body.12.md": {
     "why": "variant: встретиться (verb, with \"на орбите\")",
     "tr": "d31913e23b"
@@ -4991,13 +5295,25 @@
     "why": "variant: точке встречи",
     "tr": "d79e42fde6"
   },
+  "rendezvous|ru|fleet/orbiter/near-shoemaker.json :: description": {
+    "why": "proper name (mission name in English)",
+    "tr": "bddd9371d6"
+  },
   "rendezvous|ru|programs/starship.json :: goals.3.md": {
     "why": "variant: встречающихся ... на орбите (accepted встреча на орбите)",
     "tr": "eb27d62f6b"
   },
+  "rendezvous|sr-Cyrl|fleet/orbiter/near-shoemaker.json :: description": {
+    "why": "proper name (mission name in English)",
+    "tr": "3c1c88e8a1"
+  },
   "rendezvous|sr-Cyrl|programs/soyuz.json :: the_land.0.md": {
     "why": "variant: састане у орбити (accepted сусрет у орбити)",
     "tr": "e1790d38fe"
+  },
+  "rendezvous|zh-CN|fleet/orbiter/near-shoemaker.json :: description": {
+    "why": "proper name (mission name in English)",
+    "tr": "34f13b2075"
   },
   "rover|ar|fleet/rover/curiosity.json :: best_known_for": {
     "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
@@ -5311,7 +5627,7 @@
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean; re-read 2026-11-06 after the fact-check fixes",
     "tr": "5f601acb7a"
   },
-  "splashdown|hi|missions/earth/freedom-7.json :: events.2.note": {
+  "splashdown|hi|missions/earth/freedom-7.json :: events.3.note": {
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "5a3d8a65ca"
   },
@@ -5387,6 +5703,14 @@
     "why": "variant: monostage",
     "tr": "556b45b069"
   },
+  "stage|fr|fleet/observatory/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "c39a27761c"
+  },
+  "stage|fr|missions/earth/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "78b0fafc16"
+  },
   "stage|fr|missions/venus/magellan.json :: vehicle": {
     "why": "proper name 'Inertial Upper Stage' left in English as a vehicle name",
     "tr": "7eaa95e254"
@@ -5402,6 +5726,14 @@
   "stage|fr|science/propulsion/fuels-and-oxidizers.json :: body_paragraphs.2": {
     "why": "single-stage-to-orbit kept as English acronym phrase; no rocket stage meant separately",
     "tr": "16403179d7"
+  },
+  "stage|hi|fleet/observatory/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "62da0cc23f"
+  },
+  "stage|hi|missions/earth/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "3d498e934f"
   },
   "stage|hi|missions/venus/magellan.json :: vehicle": {
     "why": "vehicle name: Inertial Upper Stage",
@@ -5423,6 +5755,10 @@
     "why": "variant: コアステージ",
     "tr": "18f99867c7"
   },
+  "stage|ja|missions/earth/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "48444dd1ff"
+  },
   "stage|ja|missions/moon/lunar-prospector.json :: vehicle_stage": {
     "why": "variant: キックステージ (standard name for a kick stage)",
     "tr": "67f5ab2ff5"
@@ -5438,6 +5774,14 @@
   "stage|ko|fleet/engine/yf-77.json :: description": {
     "why": "variant: 코어 스테이지",
     "tr": "f5e97b37dc"
+  },
+  "stage|ko|fleet/observatory/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "f68ebf8fdd"
+  },
+  "stage|ko|missions/earth/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "78517a0e1d"
   },
   "stage|ko|missions/moon/lunar-prospector.json :: vehicle_stage": {
     "why": "variant: 킥 스테이지 (standard name for a kick stage)",
@@ -5474,6 +5818,14 @@
   "stage|pt-BR|science/propulsion/fuels-and-oxidizers.json :: body_paragraphs.2": {
     "why": "single-stage-to-orbit kept as English phrase",
     "tr": "c70bb875fc"
+  },
+  "stage|ru|fleet/observatory/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "4db6cfd798"
+  },
+  "stage|ru|missions/earth/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "99187fede1"
   },
   "stage|ru|missions/mars/mars3.json :: events.0.note": {
     "why": "variant: разгонный блок (upper stage)",
@@ -5523,6 +5875,14 @@
     "why": "'staging orbit', not a rocket stage",
     "tr": "21867bc815"
   },
+  "stage|sr-Cyrl|fleet/observatory/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "f1add4a95f"
+  },
+  "stage|sr-Cyrl|missions/earth/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "9740652679"
+  },
   "stage|sr-Cyrl|missions/venus/magellan.json :: vehicle": {
     "why": "Inertial Upper Stage is a proper name left in English",
     "tr": "7eaa95e254"
@@ -5530,6 +5890,14 @@
   "stage|sr-Cyrl|programs/mars-rovers.json :: outcome.1.md": {
     "why": "other sense: first phase of a campaign (етапа)",
     "tr": "fe5c3b2427"
+  },
+  "stage|zh-CN|fleet/observatory/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "58c8748dcc"
+  },
+  "stage|zh-CN|missions/earth/biomass.json :: description": {
+    "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
+    "tr": "ed659f2505"
   },
   "stage|zh-CN|missions/venus/magellan.json :: vehicle": {
     "why": "vehicle line left in English as a name (Inertial Upper Stage)",
@@ -5637,7 +6005,7 @@
   },
   "thrust|zh-CN|missions/mercury/bepicolombo.json :: description": {
     "why": "variant: 电推进 (electric propulsion compound)",
-    "tr": "722c2c8367"
+    "tr": "20c6b52d11"
   },
   "thrust|zh-CN|science/mission-phases/ascent-guidance.json :: body_paragraphs.2": {
     "why": "推重比 is the standard term for thrust-to-weight ratio",

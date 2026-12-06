@@ -21,7 +21,12 @@ export type DescentShotKind =
   | 'flipOrbit' // a close orbit through Starship's landing flip
   | 'legs' // from below and the side, up into an open backshell where the legs swing out
   | 'close' // tight on the hardware
-  | 'ground'; // a tracking telephoto from the surface (the last seconds, touchdown)
+  | 'ground' // a tracking telephoto from the surface (the last seconds, touchdown)
+  | 'shadow' // W8 shot 4: from the deck down the landed craft's long shadow, tilting up to Earth
+  | 'crane' // W8 shot 12: from under the sky crane, straight down the bridles at the rover
+  | 'leg' // W8 shot 5: a camera on the craft looking down a landing leg at the ground coming up
+  | 'still' // W8 shot 15: the Apollo surface photo, from eye height on the ground
+  | 'selfie'; // W8 shot 11: the rover from its own arm camera, the plain behind it
 
 export interface DescentShot {
   kind: DescentShotKind;
@@ -44,6 +49,14 @@ export interface DescentSubject {
   openingS?: number;
   /** An Earth capsule's chute still opening: side-on, the whole chute and capsule in frame. */
   opening?: boolean;
+  /** A sky crane over its rover: the stage's and the rover's heights (scene units, the craft's
+   *  frame), for the crane shot. */
+  crane?: { stageY: number; roverY: number };
+  /** The leg the craft's camera looked down: where it leaves the body and its footpad (scene
+   *  units, the craft's frame, attitude included), for the leg shot. */
+  leg?: { hip: [number, number, number]; foot: [number, number, number]; side?: 1 | -1 };
+  /** Scene units per metre, for shots framed in the crew's own measures (the surface still). */
+  metre?: number;
 }
 
 export interface DescentPose {
@@ -65,6 +78,8 @@ const BEAT_SHOT: Record<string, DescentShotKind> = {
   bridle_cut: 'pullOut',
   leg_deploy: 'legs',
   constant_descent: 'close',
+  // Chang'e 3 and Tianwen-1 hold at 100 m to pick a clear spot: held close, the craft filling the frame.
+  hover: 'close',
   landing_flip: 'orbit',
   // Apollo's gates: the pitchover read from the side, the final descent pushed in on.
   high_gate: 'orbit',
@@ -77,8 +92,49 @@ const BEAT_SHOT: Record<string, DescentShotKind> = {
 const FILL: DescentShotKind[] = ['wide', 'orbit', 'under', 'over', 'pushIn', 'pullOut', 'close'];
 /** The lit side: azimuths near this keep the sun behind the camera. */
 const LIT_AZ = 0.6;
+/** The shadow shot's length (s) in the landed hold, before the landed orbit. */
+export const SHADOW_SHOT_S = 8;
+
+/** Landed shots a mission's facts allow (ADR-101): `shadow` carries the sun's azimuth in the
+ *  scene (rad, the shots' azimuth convention). */
+export interface LandedShots {
+  shadow?: { sunAz: number };
+  /** The sky crane's own down-look camera filmed the lowering to touchdown (Perseverance). */
+  crane?: boolean;
+  /** A camera on the craft looked down a landing leg in the last metres (IM-1). */
+  leg?: boolean;
+  /** The crew's surface photo of the LM, flag and rover (Apollo 15): the sun's azimuth, as for
+   *  the shadow shot. */
+  still?: { sunAz: number };
+  /** The rover's arm camera took its own portrait on the surface (Curiosity's MAHLI selfies). */
+  selfie?: boolean;
+}
+
+/** The rover selfie's length (s) in the landed hold. */
+export const SELFIE_SHOT_S = 10;
+
+/** The surface still's length (s) in the landed hold. */
+export const STILL_SHOT_S = 10;
+/** How far the surface still may swing round from the front of the LM (rad) to stand with the
+ *  sun behind: the flag stands to the left of the ladder and the rover to the right, so a frame
+ *  from far round the side would line them up behind each other. */
+const STILL_SWING = 0.7;
+
+/** The leg camera's share of the end: from this long before touchdown to just after it. */
+export const LEG_SHOT_S = 7;
+export const LEG_AFTER_S = 1.5;
+/** The leg camera's fisheye, corner to corner (deg). ESTIMATE: the released frames are
+ *  "ultra-wide-angle"; no source gives the lens, and 180° keeps the leg and the hull edge in frame. */
+export const LEG_FISHEYE_DEG = 180;
+
+/** The crane shot runs on past touchdown this long (s), to the bridles going slack. */
+export const CRANE_AFTER_S = 1.5;
+
 /** The last seconds before touchdown are filmed from the ground. */
 export const GROUND_SHOT_S = 18;
+/** A lander that hovered to pick its spot is held close from the hover down; the ground shot takes
+ *  only the last seconds, the craft near its own dust, not high in a black sky (board 12). */
+export const GROUND_SHOT_AFTER_HOVER_S = 8;
 
 /**
  * The shot list for a descent `duration` s long with its beats at `events` (trajectory time).
@@ -88,10 +144,16 @@ export function buildDescentShots(
   duration: number,
   events: { type: string; t: number }[],
   seedKey: string,
+  landed: LandedShots = {},
 ): DescentShot[] {
   const r = mulberry32(fnv1a32(`descent:${seedKey}`));
   const touchdown = events.find((e) => e.type === 'touchdown')?.t ?? duration;
-  const groundT = Math.max(0, touchdown - GROUND_SHOT_S);
+  const lowerT = events.find((e) => e.type === 'skycrane_lower')?.t;
+  const crane = landed.crane && lowerT != null && lowerT < touchdown;
+  // A sky crane with its own camera is filmed from it from the lowering on, not from the ground.
+  const hovered = events.some((e) => e.type === 'hover' && e.t < touchdown);
+  const groundS = hovered ? GROUND_SHOT_AFTER_HOVER_S : GROUND_SHOT_S;
+  const groundT = crane ? lowerT! : Math.max(0, touchdown - groundS);
   const anchors = events
     .filter((e) => BEAT_SHOT[e.type] && e.t > 0 && e.t < groundT - 4)
     .sort((a, b) => a.t - b.t);
@@ -124,7 +186,16 @@ export function buildDescentShots(
   // An airbag ball keeps the ground shot through its bounces and roll, to rest; then a close
   // shot while its petals open.
   const rest = events.find((e) => e.type === 'at_rest')?.t ?? touchdown;
-  push('ground', groundT, rest);
+  if (crane) {
+    shots.push({ kind: 'crane', t0: groundT, t1: touchdown + CRANE_AFTER_S, az: 0, dir: 1 });
+    if (rest > touchdown + CRANE_AFTER_S) push('ground', touchdown + CRANE_AFTER_S, rest);
+  } else if (landed.leg) {
+    // The ground shot sees the dust start; the last seconds are seen down the leg, to contact.
+    const legT = Math.max(groundT, touchdown - LEG_SHOT_S);
+    if (legT > groundT) push('ground', groundT, legT);
+    shots.push({ kind: 'leg', t0: legT, t1: touchdown + LEG_AFTER_S, az: 0, dir: 1 });
+    if (rest > touchdown + LEG_AFTER_S) push('ground', touchdown + LEG_AFTER_S, rest);
+  } else push('ground', groundT, rest);
   const petals = events.find((e) => e.type === 'petals_open' || e.type === 'arrays_open')?.t;
   let settled = rest;
   if (petals != null && petals >= rest) {
@@ -136,6 +207,28 @@ export function buildDescentShots(
   if (egress != null && egress >= settled) {
     push('close', settled, egress + 24);
     settled = egress + 24;
+  }
+  if (landed.shadow) {
+    shots.push({
+      kind: 'shadow',
+      t0: settled,
+      t1: settled + SHADOW_SHOT_S,
+      az: landed.shadow.sunAz,
+      dir: 1,
+    });
+    settled += SHADOW_SHOT_S;
+  }
+  if (landed.still) {
+    const az = Math.max(
+      -STILL_SWING,
+      Math.min(STILL_SWING, Math.atan2(Math.sin(landed.still.sunAz), Math.cos(landed.still.sunAz))),
+    );
+    shots.push({ kind: 'still', t0: settled, t1: settled + STILL_SHOT_S, az, dir: 1 });
+    settled += STILL_SHOT_S;
+  }
+  if (landed.selfie) {
+    shots.push({ kind: 'selfie', t0: settled, t1: settled + SELFIE_SHOT_S, az: 0, dir: 1 });
+    settled += SELFIE_SHOT_S;
   }
   // After touchdown: a slow orbit of the landed craft.
   push('orbit', settled, Infinity);
@@ -235,8 +328,38 @@ function shotPoseAt(
   const distFor = (r: number, fill: number, fov: number): number => r / (fill * halfTan(fov));
   const floor = -altKm + subject.core.r * 0.15; // never below the ground
 
+  if (sh.kind === 'ground' && !subject.capsule) {
+    // W8 shot 3, landing in its own dust: low on the surface, a lens taking in the craft and the
+    // ground under it, so the sheets the engine blows off race out across the lower frame toward
+    // the lens (flat on the Moon, billowing on Mars: descent-dust.ts). The aim sits between the
+    // craft and the ground beneath it; the camera stands off in proportion to the craft's height,
+    // so it never looks steeply up at a craft against the black sky, and closes in to under four
+    // radii as it lands. From 9 radii off aimed at the craft, the ground was a strip at the
+    // frame's foot and the dust a line on the horizon.
+    const { cy, r } = subject.core;
+    const ground = -altKm;
+    const d = Math.max(r * 3.6, (cy - ground) * 2.2);
+    const x = Math.sin(sh.az) * d;
+    const z = Math.cos(sh.az) * d;
+    const pos: [number, number, number] = [x, floor + r * 0.25, z];
+    const target: [number, number, number] = [0, lerp(cy, ground + r * 0.3, 0.55), 0];
+    // Tall enough for the craft's top and the ground under it; wide enough for the craft across
+    // (a phone's narrow frame cut InSight's arrays), each with a margin.
+    const halfV = Math.atan((Math.max(cy + r - target[1], target[1] - ground) * 1.25) / d);
+    // the craft about three fifths of the width at most: legs and plumes reach past its radius
+    const halfFromW = Math.atan((r * 1.6) / d / Math.min(1, aspect));
+    const fov = Math.min(80, Math.max(24, (2 * Math.max(halfV, halfFromW)) / DEG));
+    // A frame taller than the craft needs (a phone's) puts the ground under the craft about half
+    // way down the lower frame, the dust sheet across it, the craft's top still inside.
+    if (halfFromW > halfV) {
+      const tanHalf = Math.tan((fov * DEG) / 2) * d;
+      target[1] = Math.max(ground + 0.45 * tanHalf, cy + r * 1.1 - 0.9 * tanHalf);
+    }
+    return { pos, target, fov };
+  }
+
   if (sh.kind === 'ground') {
-    // Fixed on the surface, a few craft-lengths off, tracking the craft with a long lens.
+    // A capsule: fixed on the surface, a few craft-lengths off, tracking it with a long lens.
     const d = subject.core.r * 9;
     const x = Math.sin(sh.az) * d;
     const z = Math.cos(sh.az) * d;
@@ -246,10 +369,120 @@ function shotPoseAt(
       ? Math.max(floor + subject.core.r * 0.25, subject.core.cy - subject.core.r * 0.5)
       : floor + subject.core.r * 0.25;
     const pos: [number, number, number] = [x, camY, z];
-    const target: [number, number, number] = [0, subject.core.cy, 0];
+    // A capsule sits in the lower third with its risers and the canopy's skirt above it, as the
+    // recovery-ship footage shows a splashdown; a lander fills the frame.
+    const lift = subject.capsule ? subject.core.r * 1.6 : 0;
+    const target: [number, number, number] = [0, subject.core.cy + lift, 0];
     const range = Math.hypot(x, target[1] - pos[1], z);
-    const fov = Math.min(55, Math.max(6, (2 * Math.atan(subject.core.r / (0.4 * range))) / DEG));
+    const fill = subject.capsule ? 0.2 : 0.4;
+    const fov = Math.min(55, Math.max(6, (2 * Math.atan(subject.core.r / (fill * range))) / DEG));
     return { pos, target, fov: fov / Math.min(1, Math.max(0.5, aspect)) ** 0.5 };
+  }
+
+  if (sh.kind === 'shadow') {
+    // On the deck, a little to the sun's side, looking straight down-sun along the shadow; the
+    // tilt runs from the shadow on the ground up to the horizon, where Earth stood (Blue Ghost's
+    // deck-camera photo). A wide lens keeps the shadow's root and the sky in one frame.
+    const back = subject.core.r * 0.3;
+    const pos: [number, number, number] = [
+      Math.sin(sh.az) * back,
+      subject.core.cy + subject.core.r * 0.75,
+      Math.cos(sh.az) * back,
+    ];
+    const pitch = lerp(-12, 3, p) * DEG;
+    const look = sh.az + Math.PI;
+    const far = subject.core.r * 40;
+    return {
+      pos,
+      target: [
+        pos[0] + Math.sin(look) * Math.cos(pitch) * far,
+        pos[1] + Math.sin(pitch) * far,
+        pos[2] + Math.cos(look) * Math.cos(pitch) * far,
+      ],
+      fov: 64,
+    };
+  }
+
+  if (sh.kind === 'selfie' && subject.metre) {
+    // MAHLI on the end of the arm, held out in front of the rover (+z, the arm's side) and to its
+    // right a little over 2 m up, looking back down over the deck at the wheels, the mast standing
+    // up into the plain behind (NASA's selfies are mosaics with the arm left out; this is one wide
+    // frame from the same place).
+    const m = subject.metre;
+    const ground = -altKm;
+    const pos: [number, number, number] = [0.9 * m, ground + 2.1 * m, 2.7 * m];
+    const target: [number, number, number] = [-0.25 * m, ground + 0.75 * m, -0.4 * m];
+    // wide enough for the whole rover across (about 3 m) at this range on a phone too
+    const range = Math.hypot(pos[0] - target[0], pos[1] - target[1], pos[2] - target[2]);
+    const halfW = Math.atan((2.2 * m) / range);
+    return {
+      pos,
+      target,
+      fov: Math.min(
+        100,
+        Math.max(84, (2 * Math.atan(Math.tan(halfW) / Math.min(1, aspect))) / DEG),
+      ),
+    };
+  }
+
+  if (sh.kind === 'still' && subject.metre) {
+    // AS15-88-11866: from the ground at a crewman's chest height (the Hasselblad rode on the
+    // suit's front), some 17 m out (farther on a phone, to keep the flag and the rover in): the LM square in the frame, the flag left of the
+    // ladder, the rover parked to its right, the horizon a third of the way up. The 60 mm lens on
+    // 55 mm square film sees about 49° across; a phone's narrow frame opens up to keep the flag
+    // and the rover (some 14 m apart) in.
+    const m = subject.metre;
+    const ground = -altKm;
+    const d = (17 * m) / Math.min(1, 1.6 * aspect);
+    // the flag stands 6 m nearer the lens than the LM: it needs the wider angle
+    const halfW = Math.atan((9.5 * m) / d);
+    return {
+      pos: [Math.sin(sh.az) * d, ground + 1.4 * m, Math.cos(sh.az) * d],
+      target: [1.5 * m, ground + 2.2 * m, 0],
+      fov: Math.min(84, Math.max(49, (2 * Math.atan(Math.tan(halfW) / Math.min(1, aspect))) / DEG)),
+    };
+  }
+
+  if (sh.kind === 'leg' && subject.leg) {
+    // High on the body's side and off to one side of the leg, a wide lens looking down past it
+    // (IM-1's released frames): the whole leg crosses the frame side-on, its pad low in it, the
+    // ground rising toward it. Mounted on the strut's own line the camera sat inside the strut.
+    const [hx, hy, hz] = subject.leg.hip;
+    const [fx, fy, fz] = subject.leg.foot;
+    const dx = fx - hx;
+    const dy = fy - hy;
+    const dz = fz - hz;
+    const len = Math.hypot(dx, dy, dz);
+    const h = Math.hypot(dx, dz) || 1;
+    const ox = dx / h;
+    const oz = dz / h;
+    // across the leg, horizontal, to the side the scene asks (the lit one)
+    const k = subject.leg.side ?? 1;
+    const sx = -oz * k;
+    const sz = ox * k;
+    const u = 0.6 + 0.35 * (1 - Math.min(1, aspect));
+    return {
+      pos: [
+        hx + ox * len * 0.35 + sx * len * 0.35,
+        hy - len * 0.1,
+        hz + oz * len * 0.35 + sz * len * 0.35,
+      ],
+      // a phone's narrow frame aims further down the leg, or the footpad fell off its side
+      target: [hx + dx * u, hy + dy * u, hz + dz * u],
+      fov: 80,
+    };
+  }
+
+  if (sh.kind === 'crane' && subject.crane) {
+    // Just under the stage, a little off its axis as the camera was, looking down the bridles past
+    // the rover to the ground it is lowered onto.
+    const { stageY, roverY } = subject.crane;
+    const gap = Math.max(subject.core.r * 0.5, stageY - roverY);
+    return {
+      pos: [gap * 0.06, stageY - gap * 0.04, gap * 0.04],
+      target: [gap * 0.25, roverY - gap * 2.5, 0],
+      fov: 58,
+    };
   }
 
   type Frame = { fill: number; el: number; az: number; fov: number; who: 'core' | 'whole' };
@@ -305,13 +538,23 @@ function shotPoseAt(
       f = { fill: 0.85, el: lerp(2, 9, p), az: a0 + sw * 0.5 * p, fov: 32, who: 'core' };
   }
   const subj = subject[f.who];
-  const d = distFor(subj.r, f.fill, f.fov);
+  let d = distFor(subj.r, f.fill, f.fov);
   // From below the craft looks up the lines toward the canopy: aim a little above the craft.
-  const ty =
-    sh.kind === 'under' && !subject.capsule && !subject.opening
-      ? lerp(subject.core.cy, subject.whole.cy, 0.5)
-      : subj.cy;
+  const lookUp = sh.kind === 'under' && !subject.capsule && !subject.opening;
+  const ty = lookUp ? lerp(subject.core.cy, subject.whole.cy, 0.5) : subj.cy;
   const el = f.el * DEG;
+  if (lookUp) {
+    // Sized to the craft but aimed above it: on a wide frame (the height limits, not the width)
+    // the craft fell out of the bottom. Back off until its bottom is inside the vertical view.
+    const drop = ty - (subject.core.cy - subject.core.r);
+    const limit = (f.fov / 2) * 0.85 * DEG;
+    const off = (dd: number) => {
+      const h = Math.cos(el) * dd;
+      const v = Math.sin(el) * dd;
+      return Math.abs(Math.atan2(-v, h) - Math.atan2(-v - drop, h));
+    };
+    for (let i = 0; i < 24 && off(d) > limit; i++) d *= 1.25;
+  }
   let y = ty + Math.sin(el) * d;
   // Near the ground a shot from below becomes one from just above the surface.
   y = Math.max(y, floor);

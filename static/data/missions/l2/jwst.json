@@ -1,0 +1,178 @@
+{
+  "id": "jwst",
+  "agency": "NASA",
+  "agency_full": "National Aeronautics and Space Administration, with the European Space Agency and the Canadian Space Agency",
+  "sector": "gov",
+  "dest": "L2",
+  "color": "#0B3D91",
+  "year": 2021,
+  "status": "ACTIVE",
+  "departure_date": "2021-12-25",
+  "arrival_date": "2022-01-24",
+  "transit_days": 30,
+  "round_trip": false,
+  "vehicle": "Ariane 5 ECA",
+  "payload": "James Webb Space Telescope, about 6,200 kg: a 6.5 m gold-coated mirror of 18 segments behind a five-layer sunshield about the size of a tennis court",
+  "delta_v": "~12.5 km/s (to a transfer toward Sun–Earth L2; estimate)",
+  "data_quality": "good",
+  "credit": "Sources: NASA, Webb launch page and release of 25 December 2021 (Ariane 5 from ELA-3, Kourou, 12:20 UTC; the solar array unfolding about 30 minutes after launch; \"the world's largest and most complex space science observatory\"); NASA Webb blog, 27 December 2021, written with ESA (about 6,200 kg; boosters off 2 min 14 s and fairing 3 min 19 s after liftoff; separation about 27 minutes); NASA Webb blog, 27 December 2021, More than you wanted to know about Webb's mid-course corrections (the thrusters \"can only push Webb away from the Sun, not back toward the Sun\", so the launch aims short); Petersen et al., NASA mid-course correction paper, NTRS 20220010207 (the launch slightly under-energetic by design; MCC-1a from 00:50 UTC on 26 December, planned 3,895 s, about 20 m/s; MCC-1b from 00:20 UTC on 28 December, 567 s; MCC-2 from 19:00 UTC on 24 January 2022, 297 s, the L2 insertion, no separate burn); NASA Webb blog, 28 December 2021 to 8 January 2022 (the aft sunshield pallet lowered by about 7:27 p.m. EST on 28 December, after the forward one; the tower extended 48 inches, finished about 4:24 p.m. EST on 29 December; the second sunshield mid-boom out about 10:13 p.m. EST on 31 December; sunshield fifth layer tensioned about 11:59 a.m. EST on 4 January; secondary mirror latched about 11:51 a.m. EST on 5 January, the lock confirmed about 12:23 p.m.; the second primary-mirror wing latched 1:17 p.m. EST on 8 January, all major deployments complete); STScI JWST User Documentation, JWST orbit (a halo orbit 250,000 to 832,000 km from L2, up to 520,000 km out of the ecliptic, period about six months); NASA, Webb's mirror (6.5 m, 18 segments) and sunshield (about the size of a tennis court). Estimate: the delta-v (low Earth orbit plus a lunar-distance injection). Schematic on /fly: the transfer path and the halo orbit's shape (its size follows STScI). Public domain (NASA).",
+  "links": [
+    {
+      "l": "James Webb Space Telescope — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+      "t": "intro"
+    },
+    {
+      "l": "Webb launch — NASA",
+      "u": "https://science.nasa.gov/mission/webb/launch/",
+      "t": "core"
+    },
+    {
+      "l": "Webb orbit — NASA",
+      "u": "https://science.nasa.gov/mission/webb/orbit/",
+      "t": "core"
+    },
+    {
+      "l": "JWST orbit — STScI",
+      "u": "https://jwst-docs.stsci.edu/jwst-observatory-characteristics/jwst-orbit",
+      "t": "core"
+    },
+    {
+      "l": "NASA's Webb telescope launches to see first galaxies, distant worlds — NASA",
+      "u": "https://science.nasa.gov/missions/webb/nasas-webb-telescope-launches-to-see-first-galaxies-distant-worlds/",
+      "t": "deep"
+    },
+    {
+      "l": "More details on Webb's launch — NASA",
+      "u": "https://science.nasa.gov/blogs/webb/2021/12/27/more-details-on-webbs-launch",
+      "t": "deep"
+    },
+    {
+      "l": "More than you wanted to know about Webb's mid-course corrections — NASA",
+      "u": "https://science.nasa.gov/blogs/webb/2021/12/27/more-than-you-wanted-to-know-about-webbs-mid-course-corrections/",
+      "t": "deep"
+    },
+    {
+      "l": "JWST mid-course correction performance — NASA NTRS",
+      "u": "https://ntrs.nasa.gov/api/citations/20220010207/downloads/MCC%20Paper.pdf",
+      "t": "deep"
+    },
+    {
+      "l": "Webb team tensions fifth layer, sunshield fully deployed — NASA",
+      "u": "https://science.nasa.gov/blogs/webb/2022/01/04/webb-team-tensions-fifth-layer-sunshield-fully-deployed/",
+      "t": "deep"
+    },
+    {
+      "l": "Primary mirror wings deployed, all major deployments complete — NASA",
+      "u": "https://science.nasa.gov/blogs/webb/2022/01/08/primary-mirror-wings-deployed-all-major-deployments-complete/",
+      "t": "deep"
+    },
+    {
+      "l": "Orbital insertion burn a success, Webb arrives at L2 — NASA",
+      "u": "https://science.nasa.gov/blogs/webb/2022/01/24/orbital-insertion-burn-a-success-webb-arrives-at-l2/",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "ariane-5",
+      "role": "launcher"
+    },
+    {
+      "id": "jwst",
+      "role": "spacecraft"
+    },
+    {
+      "id": "kourou-ela-3",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Ariane 5 upper stage",
+      "source": "NASA Webb blog, 27 December 2021: liftoff 12:20 UTC from ELA-3; boosters off 2 min 14 s and fairing 3 min 19 s after liftoff; separation about 27 minutes after liftoff. One upper-stage burn of about 16 minutes straight to the transfer (ArianeGroup VA256 kit).",
+      "departure": "direct"
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch from ELA-3",
+        "description": "25 December 2021 at 12:20 UTC, Ariane 5 ECA (flight VA256) from Kourou."
+      },
+      {
+        "met_days": 0.00155,
+        "type": "launch",
+        "label": "Boosters separate",
+        "description": "The two solid boosters dropped away 2 min 14 s after liftoff."
+      },
+      {
+        "met_days": 0.01875,
+        "type": "separation",
+        "label": "Webb separates",
+        "description": "Released about 27 minutes after liftoff."
+      },
+      {
+        "met_days": 0.0208,
+        "type": "phasing",
+        "label": "Solar array",
+        "description": "The solar array began unfolding about 30 minutes after launch."
+      },
+      {
+        "met_days": 0.5208,
+        "type": "tcm",
+        "label": "Course correction 1a",
+        "description": "A burn of about 65 minutes from 00:50 UTC on 26 December, about 20 m/s: most of the correcting."
+      },
+      {
+        "met_days": 2.5,
+        "type": "tcm",
+        "label": "Course correction 1b",
+        "description": "A burn of 9 min 27 s from 00:20 UTC on 28 December."
+      },
+      {
+        "met_days": 3.5049,
+        "type": "phasing",
+        "label": "Sunshield pallets lowered",
+        "description": "The forward sunshield pallet came down on 28 December and the aft one at about 00:27 UTC on 29 December."
+      },
+      {
+        "met_days": 4.3778,
+        "type": "phasing",
+        "label": "Tower extended",
+        "description": "The deployable tower lifted the telescope about 1.2 m clear of the spacecraft, done at about 21:24 UTC on 29 December."
+      },
+      {
+        "met_days": 6.6201,
+        "type": "phasing",
+        "label": "Mid-booms extended",
+        "description": "The second of the two booms was out at about 03:13 UTC on 1 January, pulling the sunshield to its full width."
+      },
+      {
+        "met_days": 10.1938,
+        "type": "phasing",
+        "label": "Sunshield deployed",
+        "description": "The fifth and last layer of the sunshield was tensioned at about 16:59 UTC on 4 January."
+      },
+      {
+        "met_days": 11.2104,
+        "type": "phasing",
+        "label": "Secondary mirror",
+        "description": "The secondary mirror latched at about 16:51 UTC on 5 January; engineers confirmed the lock at about 17:23."
+      },
+      {
+        "met_days": 14.2479,
+        "type": "phasing",
+        "label": "Primary mirror unfolded",
+        "description": "The second wing of the primary mirror latched at about 18:17 UTC on 8 January: every major deployment done."
+      },
+      {
+        "met_days": 30.2778,
+        "type": "edl_or_oi",
+        "label": "L2 orbit insertion",
+        "description": "MCC-2, a burn of 297 seconds from 19:00 UTC on 24 January 2022, into the halo orbit round L2."
+      }
+    ]
+  }
+}

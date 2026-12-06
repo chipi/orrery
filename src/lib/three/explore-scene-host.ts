@@ -43,9 +43,8 @@ import {
   spriteRectPx,
   type PlaceSlot,
 } from '$lib/universe/scene-pins';
-import { deepSkyRung, type DeepSkyRung } from '$lib/universe/deep-sky-lod';
 import { gravityAccel, logScaleLength, BODY_MASS_KG } from '$lib/orbit-overlays';
-import { PLANETS, realStartAngle } from '$lib/explore-scene';
+import { PLANETS, planetSceneOrbit, planetScenePosition } from '$lib/explore-scene';
 import { auToPx } from '$lib/scale';
 import { regimeShape, type RegimeShape } from '$lib/orbit-regime-geometry';
 import { buildRegimeHighlight } from '$lib/three/regime-highlight';
@@ -56,7 +55,6 @@ import { getLocale } from '$lib/paraglide/runtime';
 import { planetName as planetName2d } from '$lib/explore/format';
 import * as m from '$lib/paraglide/messages';
 import { localeFromPage, localHref } from '$lib/locale';
-import { assetOrigin } from '$lib/asset-url';
 import { coalesceLatest } from '$lib/async-coalesce';
 import { trackItemClick } from '$lib/analytics';
 import { exhibit } from '$lib/exhibit.svelte';
@@ -210,10 +208,8 @@ export interface ExploreSceneHostBridge {
   deepSkyCultureDoors: LocalizedCultureDoor[];
   deepSkyGallery: DeepSkyImage[];
   deepSkyOverlay: DeepSkyTextOverlay | null;
-  deepSkyImmersed: boolean;
   deepSkyObjects: DeepSkyObject[];
   deepSkyPanelOpen: boolean;
-  deepSkyPhotoUrl: string;
   exoCultureDoors: LocalizedCultureDoor[];
   exoplanetHostIds: Set<string>;
   exoplanetSystemsById: Map<string, ExoplanetSystem>;
@@ -230,11 +226,14 @@ export interface ExploreSceneHostBridge {
   lastSystem: string | null;
   readonly layers: {
     planets: boolean;
+    orbits: boolean;
     dwarfs: boolean;
     comets: boolean;
     interstellar: boolean;
     paths: boolean;
   };
+  /** The iconic legend's ALL PATHS: every path drawn, not only the hovered / selected one. */
+  readonly iconicShowAll: boolean;
   lgPanelOpen: boolean;
   localizedStar: LocalizedNamedStar | null;
   lsMembers: LocalSheetMember[];
@@ -344,7 +343,7 @@ export interface ExploreSceneHostDeps extends Pick<
   SMALL_BODIES: ExploreSmallBody[];
   sampleOrbitPoints: (b: ExploreSmallBody, steps: number) => { x: number; y: number; z: number }[];
   smallBodyById: Map<string, ExploreSmallBody>;
-  smallBodyPosition: (b: ExploreSmallBody, simT: number) => { x: number; y: number; z: number };
+  smallBodyPosition: (b: ExploreSmallBody, epochMs: number) => { x: number; y: number; z: number };
   DAYS_PER_YEAR: number;
   /** A distance in the locale's unit form (format.ts distanceWithUnit). */
   distanceWithUnit: (value: string, unit: string) => string;
@@ -469,7 +468,9 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   let indexSelectStarFn: ((id: string) => void) | null = null;
   let tourCameraTeardown: (() => void) | null = null;
   let camR = 680;
-  let camP = 1.05;
+  // About 17 degrees above the ecliptic (polar 1.27 rad): low enough that the orbits read as
+  // arcs toward a horizon rather than a ring of ellipses seen from above (shot language T3).
+  let camP = 1.27;
   let camT = 0.6;
   // Focus origin — the point the camera orbits + looks at. Heliocentric
   // by default (Sun at origin); when the user picks a planet, this
@@ -497,7 +498,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   // Default heliocentric pose — captured once so the Reset View
   // button can fly back to a stable known framing.
   const HELIO_DEFAULT_CAMR = 680;
-  const HELIO_DEFAULT_CAMP = 1.05;
+  const HELIO_DEFAULT_CAMP = 1.27;
   const HELIO_DEFAULT_CAMT = 0.6;
 
   const updateCam = () => {
@@ -572,8 +573,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   const inNeighborhood = () => contextGraph.active.id === 'neighborhood';
   const inMilkyWay = () => contextGraph.active.id === 'milky-way';
 
-  // Slice 6 — the geodesic black-hole render is a full-screen takeover (like the
-  // deep-sky immersion), rendered with its own scene + ortho camera on top of
+  // Slice 6 — the geodesic black-hole render is a full-screen takeover, rendered with its own scene + ortho camera on top of
   // whatever context you came from. Entered by pin / Sag A* / ?bh=; exit restores.
   let bhScene: import('$lib/universe/black-hole-scene').BlackHoleScene | null = null;
   let bhLoading = false;
@@ -608,6 +608,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
           .catch(dataLoadFailed);
       }
       closeStarPanel();
+      exitDeepSky();
       bridge.anonStar = null;
       cue('select');
       trackItemClick('marker', id, '/explore');
@@ -652,6 +653,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         .catch(dataLoadFailed);
     }
     closeStarPanel();
+    exitDeepSky();
     bridge.anonStar = null;
     cue('select');
     trackItemClick('marker', id, '/explore');
@@ -756,6 +758,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         strength: Math.min(0.9, Math.max(0.8, quality.bloomStrength)),
         radius: 0.6,
         threshold: 0.5,
+        msaaSamples: quality.msaaSamples,
       });
       const w = bridge.container?.clientWidth ?? 1;
       const h = bridge.container?.clientHeight ?? 1;
@@ -809,6 +812,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         strength: Math.min(0.9, Math.max(0.8, quality.bloomStrength)),
         radius: 0.8,
         threshold: 0.5,
+        msaaSamples: quality.msaaSamples,
       });
       lgScene.setSize(bridge.container?.clientWidth ?? 1, bridge.container?.clientHeight ?? 1);
       return lgScene;
@@ -1054,13 +1058,6 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     }
   }
 
-  // Deep-sky approach tween (Slice 4) — render-loop-driven ramp 0→1 that blooms
-  // the focused glint + fades in the full-frame immersive photo.
-  let dsApproachActive = false;
-  let dsApproachStart = 0;
-  const DS_APPROACH_MS = 1400;
-  let dsRung: DeepSkyRung = 'none';
-
   // Crossing polish: a brief eased pull-back (so the reveal plays as a
   // continuous zoom, not a jump) + a warp flash to mask the scene cut. Both
   // are skipped under prefers-reduced-motion (ADR-025).
@@ -1121,6 +1118,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     updateCam();
     // Leaving the neighborhood clears any star selection.
     closeStarPanel();
+    exitDeepSky();
     bridge.anonStar = null;
   }
   exitNeighborhoodFn = crossInToSolarSystem;
@@ -1157,6 +1155,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     camT = NB_DEFAULT_CAM_T;
     camR = Math.max(camRMin, Math.min(camRMax, NB_FRAMED_CAM_R));
     closeStarPanel();
+    exitDeepSky();
     bridge.anonStar = null;
     updateCam();
   }
@@ -1294,6 +1293,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         label: m.explore_deep_sgra(),
         afterPitch: () => {
           closeStarPanel();
+          exitDeepSky();
           bridge.anonStar = null;
         },
       },
@@ -1518,6 +1518,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     camera.near = 0.05;
     camera.updateProjectionMatrix();
     closeStarPanel();
+    exitDeepSky();
     bridge.anonStar = null;
     cue('select');
     if (deps.getReducedMotion()) {
@@ -1612,6 +1613,8 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   // ── Named-star selection (Slice 1) ──────────────────────────────────────
   async function selectStar(id: string): Promise<void> {
     closeBlackHolePanel();
+    // One selection at a time: a star replaces a selected deep-sky object (F3 2026-11-25).
+    exitDeepSky();
     const base = bridge.namedStarById.get(id);
     if (!base) return;
     cue('select');
@@ -1641,22 +1644,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     bridge.localizedStar = null;
     nbScene?.highlightStar(null);
   }
-  // ── Deep-sky approach + immersion (Slice 4, Parts 3–4) ──────────────────
-  // Selecting a photo-backed object warps you in: the glint blooms in 3D
-  // (approach ramp) while a full-frame photo fades in (thumb → full-res via
-  // the LOD hysteresis), landing on an immersive destination with a panel and,
-  // for star-forming regions, a "forming-system" gateway into a BodyScene.
-  const deepSkyPhoto = (obj: DeepSkyObject, rung: DeepSkyRung): string =>
-    `${assetOrigin}/images/deep-sky/${obj.photoKey}${rung === 'full' ? '.jpg' : '.thumb.jpg'}`;
-  function loadDeepSkyFull(obj: DeepSkyObject): void {
-    if (!obj.photoKey) return;
-    const full = deepSkyPhoto(obj, 'full');
-    const img = new Image();
-    img.onload = () => {
-      if (bridge.activeDeepSky?.id === obj.id) bridge.deepSkyPhotoUrl = full;
-    };
-    img.src = full;
-  }
+  // ── Deep-sky selection ──────────────────────────────────────────────────
   function orientToDeepSky(obj: DeepSkyObject): void {
     // Point the view down the object's sky direction (unit vector), like frameStar.
     camP = Math.acos(Math.max(-1, Math.min(1, obj.y)));
@@ -1684,49 +1672,20 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
       })
       .catch(dataLoadFailed);
     // Select = focus (UXD-019): every object opens its panel, takes the ring and turns the
-    // camera to it. A photo-less one (every one has a text overlay) does not immerse: a flat
-    // panel, no hero, no approach warp.
-    if (!obj.photoKey) {
-      cue('select');
-      trackItemClick('deep-sky', id, '/explore');
-      bridge.activeDeepSky = obj;
-      nbScene?.focusDeepSky(id);
-      closeStarPanel();
-      bridge.anonStar = null;
-      orientToDeepSky(obj);
-      bridge.deepSkyPanelOpen = true;
-      return;
-    }
+    // camera to it. The photo stays in the panel, whose hero opens it full screen; it never
+    // covers the scene (operator 2026-11-25, F3: the full-frame photo and its approach warp
+    // are gone).
     cue('select');
     trackItemClick('deep-sky', id, '/explore');
     bridge.activeDeepSky = obj;
-    nbScene?.focusDeepSky(id);
     closeStarPanel();
     bridge.anonStar = null;
-    dsRung = 'thumb';
-    bridge.deepSkyPhotoUrl = deepSkyPhoto(obj, 'thumb');
     orientToDeepSky(obj);
-    if (deps.getReducedMotion()) {
-      nbScene?.setDeepSkyApproach(1);
-      bridge.deepSkyImmersed = true;
-      bridge.deepSkyPanelOpen = true;
-      loadDeepSkyFull(obj);
-    } else {
-      bridge.crossingFlashId++;
-      if (obj.dist_label) showWarpCaption(`${obj.dist_label} · ${obj.name}`);
-      dsApproachActive = true;
-      dsApproachStart = performance.now();
-    }
+    bridge.deepSkyPanelOpen = true;
   }
   function exitDeepSky(): void {
     if (!bridge.activeDeepSky) return;
-    if (!deps.getReducedMotion()) bridge.crossingFlashId++;
-    dsApproachActive = false;
-    dsRung = 'none';
-    nbScene?.setDeepSkyApproach(0);
-    nbScene?.focusDeepSky(null);
     nbScene?.highlightDeepSky(null);
-    bridge.deepSkyImmersed = false;
     bridge.deepSkyPanelOpen = false;
     bridge.activeDeepSky = null;
     bridge.selectedDeepSkyId = null;
@@ -1736,28 +1695,9 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     exitDeepSky();
     void enterBodyScene(hostId);
   }
-  // Per-frame ramp of the approach (0 → 1): blooms the focused glint in 3D,
-  // upgrades the photo rung (thumb → full via LOD hysteresis), and fades the
-  // full-frame immersion in over the final stretch.
-  function stepDeepSkyApproach(): void {
-    if (!dsApproachActive) return;
-    const t = Math.min(1, (performance.now() - dsApproachStart) / DS_APPROACH_MS);
-    const eased = t * t * (3 - 2 * t);
-    nbScene?.setDeepSkyApproach(eased);
-    const rung = deepSkyRung(eased, dsRung);
-    if (rung !== dsRung) {
-      dsRung = rung;
-      if (rung === 'full' && bridge.activeDeepSky) loadDeepSkyFull(bridge.activeDeepSky);
-    }
-    if (!bridge.deepSkyImmersed && eased >= 0.4) bridge.deepSkyImmersed = true;
-    if (t >= 1) {
-      dsApproachActive = false;
-      bridge.deepSkyImmersed = true;
-      bridge.deepSkyPanelOpen = true;
-    }
-  }
+
   // ?deepsky=<designation> deep-link: cross into the neighborhood if needed,
-  // load it, then immerse. Bound to a top-level fn for the URL resolver effect.
+  // load it, then select the object. Bound to a top-level fn for the URL resolver effect.
   async function resolveDeepSkyDeepLink(designation: string): Promise<void> {
     if (!inNeighborhood()) await crossOutToNeighborhood();
     await ensureNeighborhood();
@@ -1809,7 +1749,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
       bridge.lastSystem = sys0;
       void enterBodyScene(sys0, params0.get('planet') ?? undefined);
     }
-    // Cold-load ?deepsky=<designation> → cross into the neighborhood + immerse.
+    // Cold-load ?deepsky=<designation> → cross into the neighborhood + select it.
     const ds0 = params0.get('deepsky');
     if (ds0) {
       bridge.lastDeepSky = ds0;
@@ -1917,8 +1857,11 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   // null to fly back to the heliocentric default. Ease-out cubic
   // over 600 ms; cancelled by any subsequent fly-to call. Read by
   // the animate loop below (`if (flyActive) ...`).
-  const FLY_DURATION_MS = 600;
+  const FLY_DURATION_MS = 900;
   let flyActive = false;
+  const IDLE_DRIFT_DELAY_MS = 8000;
+  const IDLE_DRIFT_RAD_PER_S = 0.006;
+  let lastInputAt = performance.now();
   let flyStart = 0;
   const flyFromOrigin = new THREE.Vector3();
   const flyToOrigin = new THREE.Vector3();
@@ -2211,10 +2154,16 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     onCover: (cover) => {
       bridge.panelCoverPx = cover;
     },
+    // The wide solar-system view sits the ecliptic a little below centre, sky above it (rule of
+    // thirds, shot language T2). Vertical only: the side panels own the horizontal shift.
+    getYShift: () =>
+      contextGraph.active.id === 'solar-system' && !focusFollow && !bridge.activeBlackHole
+        ? -0.07 * (bridge.container?.clientHeight ?? window.innerHeight)
+        : 0,
   });
   watchPanels(framer, lifecycle);
   function applyPanelFraming(dt: number): void {
-    framer.apply(dt, bridge.view === '3d' && !bridge.activeBlackHole && !bridge.deepSkyImmersed);
+    framer.apply(dt, bridge.view === '3d' && !bridge.activeBlackHole);
   }
 
   // A selected belt has no ring to draw (it is a cloud, not a dot): its particles brighten
@@ -2392,6 +2341,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         width: bridge.container?.clientWidth ?? window.innerWidth,
         height: bridge.container?.clientHeight ?? window.innerHeight,
         visible: bridge.layers.paths,
+        showAll: bridge.iconicShowAll,
       });
       scene.add(handle.group);
       iconicTrajectoryHandles.push(handle);
@@ -2508,13 +2458,9 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   };
 
   // ── 3D hover tooltip — mean orbital velocity (vis-viva at r=a) ──
-  // The /explore visualisation uses circular orbits at compressed
-  // radii (orbitR), not Keplerian r(t), so the live r is constant
-  // per planet. Vis-viva at r=a simplifies to sqrt(μ/a). When we
-  // ship a true Kepler simulation (slice 4+ for /fly), we'll plumb
-  // the current r through to this tooltip so it varies in real time
-  // along the orbit. Until then the value matches the panel's
-  // MEAN VELOCITY cell — which is intentional, not a bug.
+  // The planets stand at their real positions (JPL elements), so their distance from the Sun
+  // varies along the orbit; the tooltip still gives the MEAN speed, vis-viva at r = a =
+  // sqrt(μ/a), so it matches the panel's MEAN VELOCITY cell. Intentional, not a bug.
   const ray3dHover = new THREE.Raycaster();
   // Hover targets mirror click pickables minus the Sun (Sun has its
   // own hover handling via SunPanel) so dwarfs / comets / interstellar
@@ -2823,9 +2769,6 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   // nearest background star (a lightweight anonymous readout).
   function pickNeighborhood(e: { clientX: number; clientY: number }): void {
     if (!nbScene) return;
-    // While immersed in a deep-sky destination, the photo fills the view — a
-    // canvas click shouldn't pick a star behind it. Exit is via panel / crumb.
-    if (bridge.activeDeepSky) return;
     const rect = el3d.getBoundingClientRect();
     const ndcX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ndcY = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -2837,6 +2780,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         // Our Solar System — open the Sun panel but STAY in the neighborhood
         // (unlike selectSun(), which crosses back out).
         cue('select');
+        exitDeepSky();
         bridge.panelState.sun = true;
         bridge.panelState.star = false;
         bridge.panelState.planet = false;
@@ -2853,8 +2797,8 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         return;
       }
     }
-    // Deep-sky glints (only when the layer is on). Selecting one warps in +
-    // opens the DeepSkyPanel (Part 4); Part 2 highlights + records selection.
+    // Deep-sky glints (only when the layer is on). Selecting one turns the camera to it and
+    // opens the DeepSkyPanel.
     if (bridge.showDeepSky && nbScene.deepSkyPickables.length) {
       const dsHits = ray3d.intersectObjects(nbScene.deepSkyPickables, false);
       if (dsHits.length) {
@@ -3585,6 +3529,15 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   lifecycle.on(el3d, 'touchmove', on3dTouchMove, { passive: true });
   lifecycle.on(el3d, 'touchend', on3dTouchEnd);
   lifecycle.on(el3d, 'mousemove', onHover);
+  // Any input holds the idle drift off for IDLE_DRIFT_DELAY_MS, a moving pointer included: a body
+  // under a hovering cursor must not slide away from it before the click lands.
+  const markInput = () => {
+    lastInputAt = performance.now();
+  };
+  for (const type of ['pointerdown', 'wheel', 'touchstart'] as const)
+    lifecycle.on(el3d, type, markInput, { passive: true });
+  lifecycle.on(window, 'pointermove', markInput, { passive: true });
+  lifecycle.on(window, 'keydown', markInput);
   lifecycle.on(el3d, 'mouseleave', onHoverLeave);
 
   // ──────────────────────────────────────────────────────────────
@@ -3609,9 +3562,8 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   const planet2dPos = new Map<string, { x: number; y: number }>();
   const smallBody2dPos = new Map<string, { x: number; y: number }>();
 
-  // Test-only hook (#351 Layer 2-A): bodies no longer start at a fixed
-  // angle — `a0` is overwritten with each planet's real J2000 mean
-  // longitude — so e2e can't assume Earth sits at (W/2 + orbitR, H/2).
+  // Test-only hook (#351 Layer 2-A): bodies stand where they really are on the sim date (JPL
+  // elements), so e2e can't assume Earth sits at (W/2 + orbitR, H/2).
   // Expose the live 2D offset (canvas-centre-relative, CSS px) so a click
   // test can resolve a body's actual on-screen position deterministically:
   // screen = (canvas.width/2 + off.x, canvas.height/2 + off.y).
@@ -3920,8 +3872,9 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     // on most monitors due to subpixel anti-aliasing.
     PLANETS.forEach((p) => {
       const isSel = bridge.selectedId === p.id;
+      if (!isSel && !bridge.layers.orbits) return;
       ctx2.beginPath();
-      ctx2.arc(0, 0, p.orbitR, 0, Math.PI * 2);
+      orbit2d.get(p.id)!.forEach(([x, , z], i) => (i ? ctx2.lineTo(x, z) : ctx2.moveTo(x, z)));
       ctx2.strokeStyle = isSel ? 'rgba(80,112,255,0.55)' : 'rgba(255,255,255,0.18)';
       ctx2.lineWidth = isSel ? 1.5 : 1;
       ctx2.stroke();
@@ -4094,10 +4047,8 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     if (!bridge.layers.planets) planet2dPos.clear();
     if (bridge.layers.planets)
       PLANETS.forEach((p) => {
-        const ang = p.a0 + simT * ((2 * Math.PI) / p.period);
         const pr = Math.max(3, p.size2);
-        const px = Math.cos(ang) * p.orbitR;
-        const py = Math.sin(ang) * p.orbitR;
+        const [px, , py] = planetScenePosition(p.id, simMs());
         planet2dPos.set(p.id, { x: px, y: py });
 
         const isSel = bridge.selectedId === p.id;
@@ -4231,7 +4182,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
       // #287 Slice E — Pluto rendered as a planet, skip the 2D
       // small-body draw to avoid duplicate dot + orbit ring.
       if (b.id === 'pluto') return;
-      const { x: px, z: py } = smallBodyPosition(b, simT);
+      const { x: px, z: py } = smallBodyPosition(b, simMs());
       smallBody2dPos.set(b.id, { x: px, y: py });
 
       // Glow
@@ -4387,17 +4338,10 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
   // chip reads a real calendar date. The date label is reformatted only
   // when the integer day (or locale) actually changes, to avoid churn.
   const simEpochMs = Date.now();
-  // #351 Layer 2-A — anchor the planet start-angles to the REAL sky.
-  // Overwrite the artistic a0 with each planet's real heliocentric
-  // ecliptic longitude for the page-load day: J2000 mean longitude +
-  // mean motion (circular 2-body — approximate, a few degrees off for
-  // the eccentric ones, consistent with the stylized orrery). simT=0
-  // stays "today"; small bodies / starfield are untouched. Reverting
-  // this whole block falls back to Layer 2-B's decorative angles.
-  for (const p of PLANETS) {
-    const angle = realStartAngle(p.id, p.period, simEpochMs, DAYS_PER_YEAR);
-    if (angle !== undefined) p.a0 = angle;
-  }
+  /** The 2D view's orbit rings: the 3D rings seen from above. */
+  const orbit2d = new Map(PLANETS.map((p) => [p.id, planetSceneOrbit(p.id, simEpochMs, 128)]));
+  /** The sim date, in ms: page-load day plus simT years. */
+  const simMs = () => simEpochMs + simT * DAYS_PER_YEAR * 86_400_000;
   let lastSimDayIndex = Number.NaN;
   let lastDateLocale = '';
   resetSimToToday = () => {
@@ -4471,7 +4415,9 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
       if (flyActive) {
         if (focusFollow) focusFollow(flyToOrigin);
         const t = Math.min(1, (now - flyStart) / FLY_DURATION_MS);
-        const e = 1 - Math.pow(1 - t, 3); // ease-out cubic
+        // Ease in and out: a move that starts at full speed reads as a cut, one that gathers
+        // speed reads as a camera with weight (shot language P6).
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         focusOrigin.lerpVectors(flyFromOrigin, flyToOrigin, e);
         camR = flyFromR + (flyToR - flyFromR) * e;
         camP = flyFromP + (flyToP - flyFromP) * e;
@@ -4506,6 +4452,22 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
       if (exhibit.active && !flyActive && !isDrag3d && !touchActive3d) {
         camT += dt * 0.05;
         updateCam();
+      } else if (
+        !flyActive &&
+        !isDrag3d &&
+        !touchActive3d &&
+        bridge.view === '3d' &&
+        !bridge.activeBlackHole &&
+        !deps.getReducedMotion()
+      ) {
+        // Idle drift (shot language P6): after a quiet spell the camera orbits slowly, so near and
+        // far bodies slide against each other and a still frame breathes. It eases in over 3 s and
+        // stops at the first input; off under reduced motion.
+        const idle = now - lastInputAt - IDLE_DRIFT_DELAY_MS;
+        if (idle > 0) {
+          camT += dt * IDLE_DRIFT_RAD_PER_S * Math.min(1, idle / 3000);
+          updateCam();
+        }
       }
 
       // #287 per-planet 4K LOD swap. Cheap per-frame — a single
@@ -4533,22 +4495,28 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         // .visible flag on the existing scene refs each frame so
         // toggling the LAYERS panel takes effect on the very next
         // tick without rebuilding any geometry.
-        for (const line of planetOrbitLines) line.visible = bridge.layers.planets;
+        // ORBITS off: only the selected body's orbit is drawn.
+        planetOrbitLines.forEach((line, i) => {
+          line.visible =
+            bridge.layers.planets && (bridge.layers.orbits || bridge.selectedId === PLANETS[i]?.id);
+        });
         for (const o of planetObjs) o.group.visible = bridge.layers.planets;
         for (const o of smallBodyObjs) {
           const on = bridge.layers[chipForSmallBodyType(o.body.type)];
           o.mesh.visible = on;
           o.pickAid.visible = on;
-          o.orbit.visible = on;
+          o.orbit.visible =
+            on &&
+            (o.body.type === 'interstellar' ||
+              bridge.layers.orbits ||
+              bridge.selectedId === o.body.id);
           if (o.tail) o.tail.visible = on;
         }
 
         planetObjs.forEach(({ group, mesh, planet }, idx: number) => {
-          const angle = planet.a0 + (2 * Math.PI * simT) / planet.period;
-          const inc = (planet.inc * Math.PI) / 180;
-          const x = Math.cos(angle) * planet.orbitR;
-          const zf = Math.sin(angle) * planet.orbitR;
-          group.position.set(x, zf * Math.sin(inc), zf * Math.cos(inc));
+          // Where the planet really is on the sim date (the elements, the paths' projection).
+          const [x, y, z] = planetScenePosition(planet.id, simMs());
+          group.position.set(x, y, z);
           // ADR-025: gate the per-frame axial spin under reduced-motion
           // alongside the orbit advance. The audit caught this bypass
           // in v1.0 — planets kept spinning even with simT frozen.
@@ -4737,7 +4705,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         // pinned-to-perihelion for interstellar visitors (Oumuamua).
         // Comet tails recompute per-frame pointing anti-solar.
         smallBodyObjs.forEach(({ mesh, pickAid, tail, body }) => {
-          const { x: px, y: py, z: pz } = smallBodyPosition(body, simT);
+          const { x: px, y: py, z: pz } = smallBodyPosition(body, simMs());
           mesh.position.set(px, py, pz);
           pickAid.position.set(px, py, pz);
 
@@ -4853,14 +4821,14 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
           b.material.size = b.size * (on ? 1.3 : 1);
         }
 
-        // Iconic-trajectory encounter labels — per-frame screen-space
-        // declutter so clustered waypoints (Rosetta has 3 Earth + Mars
-        // + 2 asteroid flybys in the inner solar system) don't stack
-        // into one unreadable blob on hover. Each handle early-returns
-        // when its labelGroup is hidden, so cost is ~10 cheap ifs.
+        // Iconic trajectories: each sizes its Today dot and name in CSS px and lays out its
+        // milestone boxes when in focus (Rosetta's six inner flybys would stack otherwise); then
+        // every path's name is placed in one pass, so two craft ending close together never
+        // print over each other.
         if (iconicTrajectoryHandles.length > 0) {
           const ch = bridge.container?.clientHeight ?? 1;
           for (const h of iconicTrajectoryHandles) h.relayoutLabels(camera, ch);
+          placeLabels(iconicTrajectoryHandles.map((h) => h.nameSlot));
         }
 
         // v2 scale ruler — keep the HUD's distance/unit readout live across
@@ -4897,7 +4865,6 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
         }
         if (inNeighborhood() && nbScene) {
           stepCrossDolly();
-          stepDeepSkyApproach();
           nbScene.update(camR, camera, bridge.container?.clientHeight ?? 1);
           renderer.render(nbScene.scene, camera);
           // Sun-compass: project the Sun (origin) to screen ~10×/s and steer the

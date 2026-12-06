@@ -82,6 +82,9 @@ const SURFACE_ROOTS: Record<string, string> = {
   'earth-objects': 'static/images/earth-objects',
   'iss-modules': 'static/images/iss-modules',
   'tiangong-modules': 'static/images/tiangong-modules',
+  'mir-modules': 'static/images/mir-modules',
+  'skylab-modules': 'static/images/skylab-modules',
+  'salyut-7-modules': 'static/images/salyut-7-modules',
 };
 
 const dryRun = process.argv.includes('--dry');

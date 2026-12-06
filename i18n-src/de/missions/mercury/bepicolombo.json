@@ -5,7 +5,7 @@
   "delta_v": "~7,2 km/s (Ionen-Cruise + 9 Swing-bys + MOI)",
   "type": "ORBITER · AKTIV",
   "first": "Erste gemeinsame Planetenmission von Europa und Japan; zweites Raumschiff, das jemals den Merkur umkreist (nach Messenger)",
-  "description": "Gemeinsame Mission der ESA und JAXA zum Merkur, gestartet am 2018-10-20 — benannt nach dem italienischen Mathematiker Giuseppe (Bepi) Colombo, der die Mehrfach-Vorbeiflug-Flugbahn von Mariner 10 entwarf. Die 8-jährige Anflugphase nutzt 9 Gravitationsunterstützungen (Erde 2020, Venus 2020, Venus 2021, dann sechs Merkur-Vorbeiflüge 2021–2025) sowie kontinuierlichen ionenelektrischen Schub vom Mercury Transfer Module, um das enorme Gefälle des Sonnengravitationsfelds zwischen Erd- und Merkurorbit abzubauen. Einschwenken in die Merkurumlaufbahn am 2026-11-21; wissenschaftliche Operationen beginnen Anfang 2027 nach Trennung des MTM und der beiden Orbiter — ESAs MPO (Planetenoberfläche + Zusammensetzung) und JAXAs Mio (Magnetosphäre). Tests der Allgemeinen Relativitätstheorie durch Funksignallaufzeit-Tracking in Merkurs starkem Sonnengravitationsfeld sind ebenfalls geplant.",
+  "description": "Gemeinsame Mission der ESA und JAXA zum Merkur, gestartet am 2018-10-20 — benannt nach dem italienischen Mathematiker Giuseppe (Bepi) Colombo, der die Mehrfach-Vorbeiflug-Flugbahn von Mariner 10 entwarf. Die 8-jährige Anflugphase nutzt 9 Gravitationsunterstützungen (Erde 2020, Venus 2020, Venus 2021, dann sechs Merkur-Vorbeiflüge 2021–2025) sowie kontinuierlichen ionenelektrischen Schub vom Mercury Transfer Module, um das enorme Gefälle des Sonnengravitationsfelds zwischen Erd- und Merkurorbit abzubauen. Das MTM wurde am 2026-09-03 abgeworfen, und der Stapel schwenkte am 2026-11-21 in die Merkurumlaufbahn ein; die beiden Orbiter — ESAs MPO (Planetenoberfläche + Zusammensetzung) und JAXAs Mio (Magnetosphäre) — sollen sich am 9.–10. Dezember 2026 trennen, die wissenschaftlichen Operationen beginnen im April 2027. Tests der Allgemeinen Relativitätstheorie durch Funksignallaufzeit-Tracking in Merkurs starkem Sonnengravitationsfeld sind ebenfalls geplant.",
   "events": [
     {
       "met": 0,
@@ -40,7 +40,7 @@
     {
       "met": 2954,
       "label": "EINSCHWENKEN IN DIE MERKURUMLAUFBAHN",
-      "note": "MTM-Trennung + Orbiter-Separation; wissenschaftliche Operationen beginnen Anfang 2027.",
+      "note": "Am 21. Nov. 2026 im Orbit; MPO und Mio trennen sich am 9.–10. Dez. (geplant); Wissenschaft ab April 2027.",
       "type": "info"
     }
   ],
@@ -48,7 +48,7 @@
     {
       "met": 1342,
       "label": "Merkur Nr. 2 — Swing-by",
-      "description": "Größte Annäherung 200 km am 2022-06-23. Die aus Swing-bys gewonnene ∆v übersteigt bei diesem Vorbeiflug 6 km/s — eine Leistung, die chemisches Triebwerk und elektrische Triebwerke allein mit dem Treibstoffvorrat nicht hätten erbringen können."
+      "description": "Größte Annäherung 200 km am 2022-06-23."
     },
     {
       "met": 1703,
@@ -63,12 +63,12 @@
     {
       "met": 2234,
       "label": "Merkur Nr. 5 — Swing-by",
-      "description": "Größte Annäherung geplant für 2024-12-01. Vorletzter Merkur-Vorbeiflug — die letzten beiden Swing-bys verkleinern die Bahn auf die für den Einfang nötige Geometrie."
+      "description": "Größte Annäherung 37 626 km am 2024-12-01. Vorletzter Merkur-Vorbeiflug — die letzten beiden Swing-bys verkleinern die Bahn auf die für den Einfang nötige Geometrie."
     },
     {
       "met": 2272,
       "label": "Merkur Nr. 6 — Swing-by",
-      "description": "Letzter Vorbeiflug geplant für 2025-01-08 — die Umlaufzeit der Sonde passt dann gut genug zu der des Merkur, dass der Einfang beim nächsten Fenster der Sonnenkonjunktion möglich ist."
+      "description": "Letzter Vorbeiflug am 2025-01-08. Ein am 26. April 2024 entdeckter Fehler in der Stromversorgung der Triebwerke verzögerte die Ankunft um rund 11 Monate und verschob das Einschwenken in die Umlaufbahn von Dezember 2025 auf November 2026."
     }
   ]
 }

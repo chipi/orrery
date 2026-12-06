@@ -1,7 +1,16 @@
 {
+  "crew": [
+    { "name": "リック・ハズバンド", "surname": "ハズバンド" },
+    { "name": "ウィリアム・マッコール", "surname": "マッコール" },
+    { "name": "デイビッド・ブラウン", "surname": "ブラウン" },
+    { "name": "カルパナ・チャウラ", "surname": "チャウラ" },
+    { "name": "マイケル・アンダーソン", "surname": "アンダーソン" },
+    { "name": "ローレル・クラーク", "surname": "クラーク" },
+    { "name": "イラン・ラモーン", "surname": "ラモーン" }
+  ],
   "name": "STS-107",
   "vehicle": "Space Shuttle Columbia (OV-102)",
-  "payload": "SPACEHAB研究用ダブルモジュール（実験80件超）；乗員7名",
+  "payload": "SPACEHAB研究用ダブルモジュール（実験80件超）",
   "delta_v": "~9.4 km/s（低軌道）",
   "type": "有人研究飛行 · 再突入時に喪失",
   "first": "16日間の科学飛行は、Columbiaが再突入時に失われて終わった",

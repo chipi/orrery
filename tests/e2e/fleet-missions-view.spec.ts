@@ -74,7 +74,17 @@ test.describe('/fleet view toggle', () => {
 });
 
 test.describe('the Missions list of a fleet entry', () => {
-  test('Crew Dragon: 5 rows, 2 links, crew as names, no portrait or placeholder', async ({
+  // F4 (operator 2026-11-25): the tab already says MISSIONS; a count line repeated it.
+  test('Saturn V: every mission has a page, so no summary line above the list', async ({
+    page,
+  }) => {
+    const panel = await openPanel(page, 'saturn-v');
+    await panel.getByTestId('fleet-mission-cta-multi').click();
+    await expect(panel.locator('.missions-list > li').first()).toBeVisible();
+    await expect(panel.getByTestId('fleet-missions-summary')).toHaveCount(0);
+  });
+
+  test('Crew Dragon: 5 rows, 3 links, crew as names, no portrait or placeholder', async ({
     page,
   }) => {
     const panel = await openPanel(page, 'crew-dragon');
@@ -87,27 +97,26 @@ test.describe('the Missions list of a fleet entry', () => {
     await expect(panel.getByRole('tab', { name: /MISSIONS/i })).toBeVisible();
     await expect(panel.getByRole('tab', { name: /CREW/i })).toHaveCount(0);
     await expect(panel.getByTestId('fleet-missions-summary')).toHaveText(
-      /5 missions · 2 in the catalogue/,
+      /5 missions · 3 in the catalogue/,
     );
     const links = panel.locator('.missions-list a.mission-link');
-    await expect(links).toHaveCount(2);
-    await expect(links.nth(0)).toHaveAttribute('href', /\/missions\?id=inspiration4$/);
-    await expect(links.nth(1)).toHaveAttribute('href', /\/missions\?id=polaris-dawn$/);
-    await expect(
-      panel.locator('a[href*="demo-2"], a[href*="crew-1"], a[href*="crew-9"]'),
-    ).toHaveCount(0);
+    await expect(links).toHaveCount(3);
+    await expect(links.nth(0)).toHaveAttribute('href', /\/missions\?id=crew-dragon-demo-2$/);
+    await expect(links.nth(1)).toHaveAttribute('href', /\/missions\?id=inspiration4$/);
+    await expect(links.nth(2)).toHaveAttribute('href', /\/missions\?id=polaris-dawn$/);
+    await expect(panel.locator('a[href*="crew-1"], a[href*="crew-9"]')).toHaveCount(0);
     await expect(panel.locator('.crew-portrait-empty, .crew-grid, img.patch')).toHaveCount(0);
     await expect(panel.locator('.mission-crew img')).toHaveCount(0);
     await expect(panel.locator('.mission-crew').first()).toContainText('Hurley');
   });
 
-  test('Gemini: 10 rows, 6 of them links; Soyuz 7K-OK: 7 rows, 3 links', async ({ page }) => {
+  test('Gemini: 10 rows, 6 of them links; Soyuz 7K-OK: 8 rows, 4 links', async ({ page }) => {
     let panel = await openMissionsTab(page, 'gemini');
     await expect(panel.locator('.missions-list > li')).toHaveCount(10);
     await expect(panel.locator('.missions-list a.mission-link')).toHaveCount(6);
     panel = await openMissionsTab(page, 'soyuz-7k-ok');
-    await expect(panel.locator('.missions-list > li')).toHaveCount(7);
-    await expect(panel.locator('.missions-list a.mission-link')).toHaveCount(3);
+    await expect(panel.locator('.missions-list > li')).toHaveCount(8);
+    await expect(panel.locator('.missions-list a.mission-link')).toHaveCount(4);
   });
 
   test('every link in the tab opens a mission that exists', async ({ page }) => {
@@ -143,7 +152,7 @@ test.describe('the Missions list of a fleet entry', () => {
     const section = page.locator('section.missions');
     await expect(section.getByRole('heading', { name: /MISSIONS/i })).toBeVisible();
     await expect(section.locator('li')).toHaveCount(5);
-    await expect(section.locator('a')).toHaveCount(2);
+    await expect(section.locator('a')).toHaveCount(3);
     await expect(page.locator('section.crew')).toHaveCount(0);
     await expect(section).toContainText('Hurley');
     const overflow = await page.evaluate(

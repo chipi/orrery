@@ -165,12 +165,25 @@ test.describe('one page shell (UXD-012)', () => {
     });
   }
 
-  // Operator A2 answer 4: the browse tools stay tools, with no visible page title.
-  for (const path of ['/missions', '/missions/launches', '/fleet']) {
-    test(`${path} keeps no visible page title`, async ({ page }) => {
+  // Operator A2 answer 4: the browse tools stay tools, with no visible page title. /missions and
+  // /fleet gained a visible one on 2026-12-02; /missions/launches still has none.
+  test('/missions/launches keeps no visible page title', async ({ page }) => {
+    await page.goto('/missions/launches');
+    await page.locator('main').waitFor();
+    expect(await page.locator('h1.page-title:visible').count()).toBe(0);
+  });
+
+  for (const [path, title] of [
+    ['/missions', 'MISSIONS'],
+    ['/fleet', 'FLEET'],
+  ]) {
+    test(`${path} has one visible page title`, async ({ page }) => {
       await page.goto(path);
       await page.locator('main').waitFor();
-      expect(await page.locator('h1.page-title:visible').count()).toBe(0);
+      const h1 = page.locator('h1');
+      await expect(h1).toHaveCount(1);
+      await expect(h1).toHaveClass(/page-title/);
+      await expect(h1).toHaveText(new RegExp(`^${title}$`, 'i'));
     });
   }
 

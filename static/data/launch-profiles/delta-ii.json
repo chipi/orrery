@@ -14,6 +14,7 @@
   "boosters": {
     "name": "GEM-40",
     "count": 9,
+    "solid": true,
     "airLitCount": 3,
     "wetKg": 13080,
     "dryKg": 1315,

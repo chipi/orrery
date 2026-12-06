@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/skylab": "Skylab — станица у 3D",
     "/earth": "Земља — орбите и места лансирања",
     "/fleet?id=skylab": "Флота — орбитална радионица Skylab"
   }

@@ -1,7 +1,16 @@
 {
+  "crew": [
+    { "name": "迪克·斯科比", "surname": "斯科比" },
+    { "name": "迈克尔·约翰·史密斯", "surname": "史密斯" },
+    { "name": "鬼冢承次", "surname": "鬼冢" },
+    { "name": "朱迪斯·蕾斯尼克", "surname": "蕾斯尼克" },
+    { "name": "罗纳德·麦克内尔", "surname": "麦克内尔" },
+    { "name": "克里斯塔·麦考利芙", "surname": "麦考利芙" },
+    { "name": "格里高利·贾维斯", "surname": "贾维斯" }
+  ],
   "name": "STS-51-L",
   "vehicle": "Space Shuttle Challenger (OV-099)",
-  "payload": "TDRS-B 和 Spartan-Halley；七名机组成员",
+  "payload": "TDRS-B 和 Spartan-Halley",
   "delta_v": "0 km/s（未入轨；发射后 73 s 飞行器损失）",
   "type": "载人 Space Shuttle 飞行 · 上升段损失",
   "first": "Challenger 与七名机组成员在发射后 73 秒失去",

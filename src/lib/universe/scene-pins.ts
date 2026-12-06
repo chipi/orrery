@@ -365,3 +365,51 @@ export function snapshotPins(
   }
   return out;
 }
+
+const RGBA_STOP = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/;
+const srgbToLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+
+/**
+ * The pixels of a radial glow, as linear RGBA floats (straight alpha), row by row. `stops` are
+ * canvas-style `[offset, 'rgba(r, g, b, a)']` pairs from the centre (0) to the rim (1); outside
+ * the rim is clear. Colours interpolate premultiplied, as a canvas gradient does.
+ *
+ * Floats, not an 8-bit canvas: the faint basin auras (alpha 0.02–0.05) stretched across the
+ * screen rounded differently texel by texel, and every texel showed as a faint square cell, a
+ * grid behind the outer scales.
+ */
+export function radialGlowPixels(stops: Array<[number, string]>, size: number): Float32Array {
+  const parsed = stops.map(([o, col]) => {
+    const m = RGBA_STOP.exec(col.trim());
+    if (!m) throw new Error(`radialGlowPixels: not an rgba() stop: ${col}`);
+    const a = m[4] === undefined ? 1 : Number(m[4]);
+    return {
+      o,
+      a,
+      r: (Number(m[1]) / 255) * a,
+      g: (Number(m[2]) / 255) * a,
+      b: (Number(m[3]) / 255) * a,
+    };
+  });
+  const out = new Float32Array(size * size * 4);
+  const c = size / 2;
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const d = Math.hypot(x + 0.5 - c, y + 0.5 - c) / c;
+      if (d > 1) continue;
+      const k = parsed.findIndex((s) => s.o >= d);
+      const s1 = parsed[k < 0 ? parsed.length - 1 : k];
+      const s0 = k > 0 ? parsed[k - 1] : s1;
+      const t = s1.o > s0.o ? (d - s0.o) / (s1.o - s0.o) : 0;
+      const a = s0.a + (s1.a - s0.a) * t;
+      const i = (y * size + x) * 4;
+      if (a > 0) {
+        out[i] = srgbToLinear((s0.r + (s1.r - s0.r) * t) / a);
+        out[i + 1] = srgbToLinear((s0.g + (s1.g - s0.g) * t) / a);
+        out[i + 2] = srgbToLinear((s0.b + (s1.b - s0.b) * t) / a);
+      }
+      out[i + 3] = a;
+    }
+  }
+  return out;
+}

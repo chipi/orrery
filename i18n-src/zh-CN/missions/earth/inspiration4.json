@@ -1,7 +1,13 @@
 {
+  "crew": [
+    { "name": "贾里德·伊萨克曼", "surname": "伊萨克曼" },
+    { "name": "肖恩·普罗克特", "surname": "普罗克特" },
+    { "name": "海莉·阿尔塞诺", "surname": "阿尔塞诺" },
+    { "name": "克里斯·森布罗斯基", "surname": "森布罗斯基" }
+  ],
   "name": "Inspiration4",
   "vehicle": "Falcon 9 Block 5 (B1062.3) + Crew Dragon C207 (Resilience)",
-  "payload": "近地轨道质量~12000 kg；4 名乘组，无职业航天员",
+  "payload": "近地轨道质量~12000 kg；Crew Dragon Resilience",
   "delta_v": "~9.4 km/s（近地轨道；585 km 圆轨道）",
   "type": "载人自由飞行 · 已飞行",
   "first": "首次全平民乘组的轨道飞行；为圣裘德儿童研究医院筹集2.43亿美元",

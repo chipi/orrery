@@ -26,5 +26,6 @@
       "u": "https://www.jaxa.jp/projects/sas/astro_h/",
       "t": "deep"
     }
-  ]
+  ],
+  "linked_missions": ["hitomi"]
 }

@@ -157,3 +157,18 @@ describe('AGENCIES registry integrity', () => {
     }
   });
 });
+
+describe('every agency in the mission and fleet data is registered', () => {
+  it('each component of each agency string resolves, so its chip and tooltip get its name', async () => {
+    const { readFileSync, readdirSync } = await import('node:fs');
+    const seen = new Set<string>();
+    for (const root of ['static/data/missions', 'static/data/fleet'])
+      for (const d of readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory()))
+        for (const f of readdirSync(`${root}/${d.name}`).filter((n) => n.endsWith('.json'))) {
+          const j = JSON.parse(readFileSync(`${root}/${d.name}/${f}`, 'utf8'));
+          for (const s of [j.agency, ...(Array.isArray(j.agencies) ? j.agencies : [])])
+            if (typeof s === 'string') for (const a of splitAgencies(s)) seen.add(a);
+        }
+    expect([...seen].filter((a) => !resolveAgency(a)).sort()).toEqual([]);
+  });
+});

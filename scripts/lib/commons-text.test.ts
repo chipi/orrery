@@ -20,6 +20,15 @@ describe('plainText (Commons extmetadata → credit text)', () => {
     ).not.toMatch(/[<>]/);
   });
 
+  it('decodes character references, since the credit is rendered as text, not HTML', () => {
+    expect(plainText('Charles &amp; Maggie Boyer')).toBe('Charles & Maggie Boyer');
+    expect(plainText('Texas A&amp;M &#8211; &quot;x&quot; &#x27;y&#39;&nbsp;z')).toBe(
+      'Texas A&M – "x" \'y\' z',
+    );
+    expect(plainText('&amp;lt;b&amp;gt;')).toBe('&lt;b&gt;');
+    expect(plainText('&lt;script&gt;x') ?? '').not.toMatch(/[<>]/);
+  });
+
   it('returns null for empty input', () => {
     expect(plainText('')).toBeNull();
     expect(plainText('<span style="display:none">x</span>')).toBeNull();

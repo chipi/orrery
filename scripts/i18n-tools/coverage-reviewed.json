@@ -179,11 +179,6 @@
     "en": "5bfcb70a75",
     "tr": "5bfcb70a75"
   },
-  "ar|original-work.json|anatomy_art./images/anatomy/atlantis_webp.title": {
-    "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
-    "en": "bef8c2975d",
-    "tr": "bef8c2975d"
-  },
   "ar|original-work.json|anatomy_art./images/anatomy/atlas-slv-3d_webp.title": {
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "60f7587bfa",
@@ -889,6 +884,16 @@
     "en": "9764eaf305",
     "tr": "9764eaf305"
   },
+  "de|missions/saturn/voyager-1.json|events.5.label": {
+    "why": "the photograph's name: German Wikipedia and press call it Pale Blue Dot",
+    "en": "d9619958a8",
+    "tr": "d9619958a8"
+  },
+  "de|missions/saturn/voyager-1.json|events.6.label": {
+    "why": "Heliopause is the German term, spelled as in English",
+    "en": "e1ca9431ae",
+    "tr": "e1ca9431ae"
+  },
   "de|museums/nasm-washington.json|name": {
     "why": "museum name kept in English (German/French/Italian use the English name)",
     "en": "6e5a024082",
@@ -913,11 +918,6 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "5bfcb70a75",
     "tr": "5bfcb70a75"
-  },
-  "de|original-work.json|anatomy_art./images/anatomy/atlantis_webp.title": {
-    "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
-    "en": "bef8c2975d",
-    "tr": "bef8c2975d"
   },
   "de|original-work.json|anatomy_art./images/anatomy/atlas-slv-3d_webp.title": {
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
@@ -1489,7 +1489,7 @@
     "en": "7106897246",
     "tr": "7106897246"
   },
-  "de|trajectories/rosetta.json|waypoints.5.label": {
+  "de|trajectories/rosetta.json|waypoints.112.label": {
     "why": "German Asteroid is the same word; Šteins is the name",
     "en": "7c69d1b319",
     "tr": "7c69d1b319"
@@ -1698,11 +1698,6 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "5bfcb70a75",
     "tr": "5bfcb70a75"
-  },
-  "es|original-work.json|anatomy_art./images/anatomy/atlantis_webp.title": {
-    "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
-    "en": "bef8c2975d",
-    "tr": "bef8c2975d"
   },
   "es|original-work.json|anatomy_art./images/anatomy/atlas-slv-3d_webp.title": {
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
@@ -2434,11 +2429,6 @@
     "en": "5bfcb70a75",
     "tr": "5bfcb70a75"
   },
-  "fr|original-work.json|anatomy_art./images/anatomy/atlantis_webp.title": {
-    "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
-    "en": "bef8c2975d",
-    "tr": "bef8c2975d"
-  },
   "fr|original-work.json|anatomy_art./images/anatomy/atlas-slv-3d_webp.title": {
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "60f7587bfa",
@@ -3153,11 +3143,6 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "5bfcb70a75",
     "tr": "5bfcb70a75"
-  },
-  "hi|original-work.json|anatomy_art./images/anatomy/atlantis_webp.title": {
-    "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
-    "en": "bef8c2975d",
-    "tr": "bef8c2975d"
   },
   "hi|original-work.json|anatomy_art./images/anatomy/atlas-slv-3d_webp.title": {
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
@@ -3899,11 +3884,6 @@
     "en": "5bfcb70a75",
     "tr": "5bfcb70a75"
   },
-  "it|original-work.json|anatomy_art./images/anatomy/atlantis_webp.title": {
-    "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
-    "en": "bef8c2975d",
-    "tr": "bef8c2975d"
-  },
   "it|original-work.json|anatomy_art./images/anatomy/atlas-slv-3d_webp.title": {
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "60f7587bfa",
@@ -4614,11 +4594,6 @@
     "en": "5bfcb70a75",
     "tr": "5bfcb70a75"
   },
-  "ja|original-work.json|anatomy_art./images/anatomy/atlantis_webp.title": {
-    "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
-    "en": "bef8c2975d",
-    "tr": "bef8c2975d"
-  },
   "ja|original-work.json|anatomy_art./images/anatomy/atlas-slv-3d_webp.title": {
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "60f7587bfa",
@@ -5283,11 +5258,6 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "5bfcb70a75",
     "tr": "5bfcb70a75"
-  },
-  "ko|original-work.json|anatomy_art./images/anatomy/atlantis_webp.title": {
-    "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
-    "en": "bef8c2975d",
-    "tr": "bef8c2975d"
   },
   "ko|original-work.json|anatomy_art./images/anatomy/atlas-slv-3d_webp.title": {
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
@@ -5989,6 +5959,11 @@
     "en": "97a7160283",
     "tr": "97a7160283"
   },
+  "nl|missions/saturn/voyager-1.json|events.5.label": {
+    "why": "the photograph's name: Dutch Wikipedia and press call it Pale Blue Dot",
+    "en": "d9619958a8",
+    "tr": "d9619958a8"
+  },
   "nl|observatories/alma.json|name": {
     "why": "instrument/vehicle name with its acronym kept in English in this Latin-script locale (NAME_POLICY)",
     "en": "33030577a3",
@@ -6008,11 +5983,6 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "5bfcb70a75",
     "tr": "5bfcb70a75"
-  },
-  "nl|original-work.json|anatomy_art./images/anatomy/atlantis_webp.title": {
-    "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
-    "en": "bef8c2975d",
-    "tr": "bef8c2975d"
   },
   "nl|original-work.json|anatomy_art./images/anatomy/atlas-slv-3d_webp.title": {
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
@@ -6604,6 +6574,16 @@
     "en": "b76ab65957",
     "tr": "b76ab65957"
   },
+  "nl|site-stories/blue-ghost-m1.json|chapters.hardware.title": {
+    "why": "nl writes the chapter title Hardware as the English word, as in the reviewed beresheet and slim stories",
+    "en": "b76ab65957",
+    "tr": "b76ab65957"
+  },
+  "nl|site-stories/chandrayaan2.json|chapters.hardware.title": {
+    "why": "nl writes the chapter title Hardware as the English word, as in the reviewed beresheet and slim stories",
+    "en": "b76ab65957",
+    "tr": "b76ab65957"
+  },
   "nl|site-stories/chandrayaan3.json|chapters.hardware.title": {
     "why": "Hardware is the Dutch word too",
     "en": "b76ab65957",
@@ -6644,8 +6624,28 @@
     "en": "2be3622fdc",
     "tr": "2be3622fdc"
   },
+  "nl|site-stories/hakuto-r-m1.json|chapters.hardware.title": {
+    "why": "nl writes the chapter title Hardware as the English word, as in the reviewed beresheet and slim stories",
+    "en": "b76ab65957",
+    "tr": "b76ab65957"
+  },
+  "nl|site-stories/im-1.json|chapters.hardware.title": {
+    "why": "nl writes the chapter title Hardware as the English word, as in the reviewed beresheet and slim stories",
+    "en": "b76ab65957",
+    "tr": "b76ab65957"
+  },
+  "nl|site-stories/im-2.json|chapters.hardware.title": {
+    "why": "nl writes the chapter title Hardware as the English word, as in the reviewed beresheet and slim stories",
+    "en": "b76ab65957",
+    "tr": "b76ab65957"
+  },
   "nl|site-stories/insight.json|chapters.hardware.title": {
     "why": "Hardware is the Dutch word too",
+    "en": "b76ab65957",
+    "tr": "b76ab65957"
+  },
+  "nl|site-stories/ispace-m2.json|chapters.hardware.title": {
+    "why": "nl writes the chapter title Hardware as the English word, as in the reviewed beresheet and slim stories",
     "en": "b76ab65957",
     "tr": "b76ab65957"
   },
@@ -6963,11 +6963,6 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "5bfcb70a75",
     "tr": "5bfcb70a75"
-  },
-  "pt-BR|original-work.json|anatomy_art./images/anatomy/atlantis_webp.title": {
-    "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
-    "en": "bef8c2975d",
-    "tr": "bef8c2975d"
   },
   "pt-BR|original-work.json|anatomy_art./images/anatomy/atlas-slv-3d_webp.title": {
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
@@ -7679,11 +7674,6 @@
     "en": "5bfcb70a75",
     "tr": "5bfcb70a75"
   },
-  "ru|original-work.json|anatomy_art./images/anatomy/atlantis_webp.title": {
-    "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
-    "en": "bef8c2975d",
-    "tr": "bef8c2975d"
-  },
   "ru|original-work.json|anatomy_art./images/anatomy/atlas-slv-3d_webp.title": {
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "60f7587bfa",
@@ -8293,11 +8283,6 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "5bfcb70a75",
     "tr": "5bfcb70a75"
-  },
-  "sr-Cyrl|original-work.json|anatomy_art./images/anatomy/atlantis_webp.title": {
-    "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
-    "en": "bef8c2975d",
-    "tr": "bef8c2975d"
   },
   "sr-Cyrl|original-work.json|anatomy_art./images/anatomy/atlas-slv-3d_webp.title": {
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
@@ -8993,11 +8978,6 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "5bfcb70a75",
     "tr": "5bfcb70a75"
-  },
-  "zh-CN|original-work.json|anatomy_art./images/anatomy/atlantis_webp.title": {
-    "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
-    "en": "bef8c2975d",
-    "tr": "bef8c2975d"
   },
   "zh-CN|original-work.json|anatomy_art./images/anatomy/atlas-slv-3d_webp.title": {
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",

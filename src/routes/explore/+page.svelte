@@ -3,6 +3,7 @@
   let { data } = $props();
   import { metaDescription } from '$lib/seo';
   import { dataLoadFailed } from '$lib/data/core';
+  import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
   import { onMount, onDestroy, untrack } from 'svelte';
   import { exploreContext } from '$lib/explore-context';
   import { page } from '$app/state';
@@ -96,7 +97,13 @@
   import { cue } from '$lib/sensory/feedback';
   import { sensory } from '$lib/sensory/state.svelte';
   import { keplerChord } from '$lib/sensory/sonify/kepler-chord';
-  import { earthPos, outboundArc, type Vec2 } from '$lib/physics/transfer/mission-arc';
+  import {
+    destinationPos,
+    earthPos,
+    lambertArc,
+    outboundArc,
+    type Vec2,
+  } from '$lib/physics/transfer/mission-arc';
   import { PLANET_STATS, auLightTime } from '$lib/physics/util/planet-stats';
   import TacticalScan from '$lib/components/TacticalScan.svelte';
   import { missionDestToHeliocentricDestinationId } from '$lib/mission-dest';
@@ -118,7 +125,6 @@
   import HoverTooltip from './HoverTooltip.svelte';
   import BlackHoleNotes from './BlackHoleNotes.svelte';
   import AnonStarTag from './AnonStarTag.svelte';
-  import DeepSkyImmersion from './DeepSkyImmersion.svelte';
   import WarpOverlays from './WarpOverlays.svelte';
   import ScaleNav from './ScaleNav.svelte';
   import LevelContextCard from '$lib/components/LevelContextCard.svelte';
@@ -414,6 +420,9 @@
   // Runtime-only state per CLAUDE.md (no localStorage).
   let layers = $state({
     planets: true,
+    // The orbit lines of planets, dwarfs and comets (2026-12-04): off at first, so the scene opens
+    // as the hero shots do (bodies, no rings); a selected body still shows its own orbit.
+    orbits: false,
     dwarfs: true,
     comets: true,
     interstellar: true,
@@ -537,7 +546,8 @@
   // which is the canonical $effect use case per the Svelte 5 docs.
   $effect(() => {
     const id = iconic.state.hoveredId ?? iconic.state.selectedId;
-    for (const h of iconicTrajectoryHandles) h.setHighlight(h.missionId === id);
+    const all = iconic.state.showAll;
+    for (const h of iconicTrajectoryHandles) h.setHighlight(h.missionId === id, id != null, all);
   });
 
   // ─── Mission overlay (Theme A.A1 — v0.1.10 / issue #16) ──────────
@@ -579,7 +589,13 @@
       const arcBodyId: DestinationId = helioId ?? 'mars';
       const destA = DESTINATIONS[arcBodyId].a;
       const vInf = mission.flight?.arrival?.v_infinity_km_s;
-      const arc: Vec2[] = outboundArc(earthDep, 120, destA, vInf);
+      // The real transfer between Earth and the target on the mission's dates (Lambert, JPL
+      // positions); the Hohmann-shaped arc only when no single-revolution conic fits.
+      const arrDay = depDay + (mission.transit_days ?? 0);
+      const arc: Vec2[] =
+        (mission.transit_days
+          ? lambertArc(earthDep, destinationPos(arrDay, arcBodyId), depDay, arrDay, 120)
+          : null) ?? outboundArc(earthDep, 120, destA, vInf);
       overlayMission = mission;
       overlayArcPx = arc.map((p) => ({ x: auToPx(p.x), z: auToPx(p.z) }));
       const arr = arc[arc.length - 1];
@@ -608,7 +624,6 @@
   // The level card hangs under that row at the same right edge and can be wider than the picker
   // (de at 390 px: the HUD row's second line ran under it), so the HUD row clears the wider.
   let scaleNavWidth = $state(0);
-  let levelCardWidth = $state(0);
   const levelCard = createLevelCardState();
   let hudMobileRowsHeight = $state(0);
   let contextId = $state<ExploreContextId>('solar-system');
@@ -677,16 +692,12 @@
   >([]);
   let deepSkyObjects = $state<DeepSkyObject[]>([]);
   let selectedDeepSkyId = $state<string | null>(null);
-  // Deep-sky immersion (Part 4): the full-frame photo destination. `activeDeepSky`
-  // is the immersed object; `deepSkyImmersed` fades the fullscreen photo in;
-  // `deepSkyPhotoUrl` swaps thumb → full-res as the LOD blooms.
+  // The selected deep-sky object, whose panel is open.
   let deepSkyGallery = $state<DeepSkyImage[]>([]);
   let activeDeepSky = $state<DeepSkyObject | null>(null);
   // #410 — culture door(s) for the selected deep-sky object (M13 ← Arecibo).
   let deepSkyCultureDoors = $state<LocalizedCultureDoor[]>([]);
   let deepSkyOverlay = $state<DeepSkyTextOverlay | null>(null);
-  let deepSkyImmersed = $state(false);
-  let deepSkyPhotoUrl = $state('');
   let deepSkyPanelOpen = $state(false);
   let exitDeepSkyFn: (() => void) | null = null;
   let deepSkyGatewayFn: ((hostId: string) => void) | null = null;
@@ -873,31 +884,25 @@
   // Slice 6 — the black hole currently rendered full-screen (geodesic lensing).
   let activeBlackHole = $state<BlackHole | null>(null);
   // The level picker and the card under it show in a scale level; not in a takeover (black hole,
-  // deep-sky, body scene), where the lens panel keeps the story.
-  let showLevelPicker = $derived(!activeBlackHole && !activeDeepSky && contextId !== 'body-scene');
-  let hudClearRightPx = $derived(
-    view === '3d' && scaleNavWidth > 0 ? panelCoverPx + 8 + scaleNavWidth + 12 : panelCoverPx + 16,
+  // body scene), where the lens panel keeps the story. A selected deep-sky object is a selection
+  // like a star, not a takeover (F3 2026-11-25).
+  let showLevelPicker = $derived(!activeBlackHole && contextId !== 'body-scene');
+  // The HUD row stops before a docked panel; in 3D it starts right of the scale navigator, which is
+  // top-left at every scale (operator 2026-11-25, F1).
+  let hudClearRightPx = $derived(panelCoverPx + 16);
+  let hudClearLeftPx = $derived(view === '3d' && scaleNavWidth > 0 ? scaleNavWidth + 12 : 0);
+  // The open level card hangs under the navigator at x 38–318 (LevelContextCard); the paths legend
+  // under the HUD row starts past it, at 326.
+  let legendClearLeftPx = $derived(
+    view === '3d' && showLevelPicker && levelCard.expanded && !indexOpen ? 326 : 0,
   );
-  // The phone's top rows wrap to a second and third line under the card, so they clear the card
-  // too while it is open at the right edge (the solar system); folded, or hung on the left at the
-  // outer scales, it takes no room there. The desktop row keeps the navigator's width only.
-  let cardRightPx = $derived(
-    showLevelPicker && levelCard.expanded && contextId === 'solar-system' && !activeBlackHole
-      ? levelCardWidth
-      : 0,
-  );
-  let hudMobileClearRightPx = $derived(
-    view === '3d' && scaleNavWidth > 0
-      ? panelCoverPx + 8 + Math.max(scaleNavWidth, cardRightPx) + 12
-      : panelCoverPx + 16,
-  );
-  // Applied a frame later: the widths come from resize observers, and re-wrapping the observed HUD
+  // Applied a frame later: the width comes from a resize observer, and re-wrapping the observed HUD
   // rows inside the same callback raised "ResizeObserver loop completed with undelivered
   // notifications" on phones (an error event every /explore load).
-  let hudMobileClearAppliedPx = $state(16);
+  let hudClearLeftAppliedPx = $state(0);
   $effect(() => {
-    const px = hudMobileClearRightPx;
-    const id = requestAnimationFrame(() => (hudMobileClearAppliedPx = px));
+    const px = hudClearLeftPx;
+    const id = requestAnimationFrame(() => (hudClearLeftAppliedPx = px));
     return () => cancelAnimationFrame(id);
   });
   // The welcome hint is shown once per visit: closed, timed out or acted on, it stays gone through
@@ -982,7 +987,7 @@
   let indexSelectStarFn: ((id: string) => void) | null = null;
 
   // #45 — the top scale-navigator's back affordance. Walks OUT one shell level,
-  // or exits the current full-screen takeover (black-hole / body-scene / deep-sky).
+  // or exits the current full-screen takeover (black-hole / body-scene).
   // Returns null at the solar system (innermost shell — nowhere further in). The
   // returned closure reads the exit-fn pointer at click-time, so the plain `let`
   // pointers above don't need to be reactive; only contextId + the takeover flags
@@ -990,7 +995,6 @@
   const SCALE_EXITS: Record<ScaleNavExit, () => (() => void) | null> = {
     'black-hole': () => exitBlackHoleFn,
     'body-scene': () => exitBodySceneFn,
-    'deep-sky': () => exitDeepSkyFn,
     neighborhood: () => exitNeighborhoodFn,
     'milky-way': () => exitMilkyWayFn,
     'local-group': () => exitLocalGroupFn,
@@ -1000,7 +1004,7 @@
     'cosmic-web': () => exitCosmicWebFn,
   };
   let scaleNavBack: { run: () => void; label: string } | null = $derived.by(() => {
-    const target = scaleNavBackTarget(contextId, !!activeBlackHole, !!activeDeepSky);
+    const target = scaleNavBackTarget(contextId, !!activeBlackHole);
     return target && { run: () => SCALE_EXITS[target.exit]()?.(), label: target.label };
   });
 
@@ -1184,11 +1188,10 @@
     trackItemClick('belt', id, '/explore');
   }
 
-  // The INDEX rail: shown at every scale but while a takeover owns the screen (black hole, deep-sky
-  // immersion, an exoplanet's BodyScene), and, outside the solar system, only in the 3D view.
+  // The INDEX rail: shown at every scale but while a takeover owns the screen (black hole, an
+  // exoplanet's BodyScene), and, outside the solar system, only in the 3D view.
   const indexAvailable = $derived(
     !activeBlackHole &&
-      !activeDeepSky &&
       contextId !== 'body-scene' &&
       (view === '3d' || !INDEX_NEEDS_3D[contextId as ShellId]),
   );
@@ -1355,7 +1358,7 @@
     }
   }
 
-  onMount(() => {
+  function startScene(): void {
     if (!container || !canvas2d) return;
 
     // Single registry for every listener + disposable this scene
@@ -1446,10 +1449,15 @@
     liveBloomPass = bloomPass;
     activeQualityTier = quality.tier;
     // Drive the DebugPanel Rendering tab's frame-monitor readout uniformly
-    // with the other 3D routes (#89). Observability only — onStruggle no-op.
-    const frameMonitor = attachFrameMonitor({ onStruggle: () => {} });
+    // with the other 3D routes (#89). Sustained slow frames give back the small-screen
+    // resolution boost (budgetPixelRatio) and fall to the tier's plain cap.
+    const frameMonitor = attachFrameMonitor({ onStruggle: () => stack.dropBudgetBoost() });
     liveFrameMonitor = frameMonitor;
     lifecycle.add(() => frameMonitor.stop());
+    // A rotated phone or a resized window changes the pixel budget's fit (budgetPixelRatio).
+    const onResizeRatio = () => void stack.refreshPixelRatio();
+    window.addEventListener('resize', onResizeRatio);
+    lifecycle.add(() => window.removeEventListener('resize', onResizeRatio));
 
     // Solar-system scene layer (RFC-036 WS-C/C2a) — belts, planets + satellites +
     // orbiters + science overlays, small bodies, the selection ring, the science-layer
@@ -1708,18 +1716,6 @@
       set activeDeepSky(v) {
         activeDeepSky = v;
       },
-      get deepSkyImmersed() {
-        return deepSkyImmersed;
-      },
-      set deepSkyImmersed(v) {
-        deepSkyImmersed = v;
-      },
-      get deepSkyPhotoUrl() {
-        return deepSkyPhotoUrl;
-      },
-      set deepSkyPhotoUrl(v) {
-        deepSkyPhotoUrl = v;
-      },
       get deepSkyPanelOpen() {
         return deepSkyPanelOpen;
       },
@@ -1957,6 +1953,9 @@
       get layers() {
         return layers;
       },
+      get iconicShowAll() {
+        return iconic.state.showAll;
+      },
       get simSpeed() {
         return simSpeed;
       },
@@ -2096,6 +2095,19 @@
     tourCameraTeardown = exploreHost.tourCameraTeardown;
     iconicTrajectoryHandles = exploreHost.iconicTrajectoryHandles;
     cleanup = () => lifecycle.cleanup();
+  }
+
+  // Pluto and the small bodies sit on JPL Horizons orbits, fetched before the scene is built.
+  let unmounted = false;
+  onMount(() => {
+    ensureHorizonsOrbits()
+      .then(() => {
+        if (!unmounted) startScene();
+      })
+      .catch(dataLoadFailed);
+    return () => {
+      unmounted = true;
+    };
   });
 
   onDestroy(() => {
@@ -2136,6 +2148,9 @@
     role="region"
     aria-label={m.explore_canvas_aria_3d()}
   ></div>
+  <!-- A lens vignette over every scale (shot language T7). CSS, not a composer pass: five of the
+       eight scales draw without a composer, and an overlay costs no GPU time. -->
+  <div class="vignette" class:hidden={view !== '3d'} aria-hidden="true"></div>
   <canvas
     class="layer"
     bind:this={canvas2d}
@@ -2158,7 +2173,6 @@
       pickerDisabled={!contextDeepLinkFn}
       onJump={(shell) => void contextDeepLinkFn?.(shell)}
       resetEnabled={scaleResetEnabled}
-      {panelCoverPx}
       bind:width={scaleNavWidth}
       onReset={resetCurrentScale}
       levelCard={showLevelPicker ? levelCard : undefined}
@@ -2167,10 +2181,8 @@
       <LevelContextCard
         shell={contextId as ShellId}
         card={levelCard}
-        align={contextId === 'solar-system' && !activeBlackHole ? 'right' : 'left'}
-        covered={indexOpen && !(contextId === 'solar-system' && !activeBlackHole)}
-        {panelCoverPx}
-        bind:width={levelCardWidth}
+        covered={indexOpen}
+        aboveRuler={exploreRegimes.length > 0 && contextId === 'solar-system' && !activeBlackHole}
       />
     {/if}
     {#if !hintDone && panelCoverPx === 0}
@@ -2237,18 +2249,6 @@
        honest facts from the catalogue — no Panel, no invented name. -->
   {#if view === '3d' && contextId === 'neighborhood' && anonStar}
     <AnonStarTag star={anonStar} onDismiss={() => (anonStar = null)} />
-  {/if}
-
-  <!-- v2 Slice 4: full-frame deep-sky immersion. The curated photo fills the
-       viewport (thumb → full-res) with a soft vignette — the destination you fly
-       into from a glint. Sits above the canvas; the warp flash + panel render on
-       top. -->
-  {#if view === '3d' && activeDeepSky && deepSkyPhotoUrl}
-    <DeepSkyImmersion
-      url={deepSkyPhotoUrl}
-      alt={activeDeepSkyImage?.caption ?? activeDeepSky.name}
-      visible={deepSkyImmersed}
-    />
   {/if}
 
   <!-- Slice 7: the HR-diagram (property-space) lens overlay — the real star field
@@ -2327,7 +2327,8 @@
     hasSelection={solarHasSelection}
     onResetView={resetSolarView}
     clearRightPx={hudClearRightPx}
-    mobileClearRightPx={hudMobileClearAppliedPx}
+    clearLeftPx={hudClearLeftAppliedPx}
+    {legendClearLeftPx}
     bind:mobileRowsHeight={hudMobileRowsHeight}
     {layers}
     onToggleLayer={(key) => {
@@ -2626,6 +2627,20 @@
     touch-action: none;
   }
   .layer.hidden {
+    display: none;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 75% 70% at 50% 50%,
+      transparent 55%,
+      rgb(0 0 0 / 0.28) 85%,
+      rgb(0 0 0 / 0.5) 100%
+    );
+  }
+  .vignette.hidden {
     display: none;
   }
 

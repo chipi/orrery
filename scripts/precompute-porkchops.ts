@@ -30,6 +30,9 @@ import type { MissionType } from '../src/types/porkchop-grid';
 import { geoTransferDv } from '../src/lib/physics/transfer/lambert-geocentric';
 import { interplanetaryMoonDv } from '../src/lib/moon-transfer';
 import { MOONS } from '../src/lib/moon-transfer.constants';
+import { loadHorizonsOrbitsFromDisk } from '../src/lib/physics/ephemeris/horizons-orbits-disk';
+
+loadHorizonsOrbitsFromDisk();
 
 interface DestinationSpec {
   id: DestinationId;

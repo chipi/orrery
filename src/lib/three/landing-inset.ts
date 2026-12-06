@@ -9,7 +9,9 @@ import * as THREE from 'three';
 import { LANDING_HOLD_S, type PartRecovery } from '$lib/physics/ascent/ascent-physics';
 import type { LightId } from '$lib/orbital/ascent-director';
 import { buildLauncherModel } from './launcher-models';
-import { plumeCone } from './engine-plume';
+import { PLUME_LOOK, plumeCone } from './engine-plume';
+import { getLauncherEngines } from '$lib/physics/propulsion/launcher-engines';
+import { propellantClassOf, type PropellantClass } from '$lib/physics/propulsion/propellant';
 import { buildStarbaseTowerM } from './launch-pads';
 
 export type Landing = PartRecovery & { touchdownS: number; landingBurnS: number };
@@ -26,7 +28,7 @@ const H_BURN = 2.5;
 /** A deployed leg swings this far from stowed (folded up the body) to down and out. */
 const LEG_SWING_RAD = (150 * Math.PI) / 180;
 /** Open arms stand this far off the closed line. */
-const ARM_OPEN_RAD = (55 * Math.PI) / 180;
+export const ARM_OPEN_RAD = (55 * Math.PI) / 180;
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
@@ -112,15 +114,41 @@ function hingeLegs(part: THREE.Object3D): { pivot: THREE.Group; axis: THREE.Vect
   });
 }
 
-/** A landing-burn flame for a body of radius `r` and length `len` (model units). */
-export function landingPlume(r: number, len: number): THREE.Group {
+/** What a returning booster of `launcherId` burns: its first stage row's engine (a Falcon
+ *  Heavy side booster's row is Merlins too), kerosene when the launcher has no engine table. */
+export function boosterPropellant(launcherId: string): PropellantClass {
+  const engine = getLauncherEngines(launcherId)?.stages[0]?.engine;
+  return (engine && propellantClassOf(engine)) || 'kerosene';
+}
+
+/** A landing-burn flame for a body of radius `r` and length `len` (model units), coloured as
+ *  `cls` burns (engine-plume.ts `PLUME_LOOK`). */
+export function landingPlume(r: number, len: number, cls: PropellantClass): THREE.Group {
   const g = new THREE.Group();
-  const outer = plumeCone(r * 2.6, len * 0.5, 0xff8a3d, 0.5);
-  const inner = plumeCone(r * 1.3, len * 0.3, 0xffd27a, 0.8);
+  const look = PLUME_LOOK[cls];
+  const outer = plumeCone(r * 2.6, len * 0.5, look.outer, 0.5);
+  const inner = plumeCone(r * 1.3, len * 0.3, look.inner, 0.8);
   outer.position.y = len * 0.25;
   inner.position.y = len * 0.15;
   g.add(outer, inner);
   g.rotation.z = Math.PI; // fire −Y, under the engines
+  return g;
+}
+
+/** A burn high in thin air (a booster's entry burn, 40-70 km): nothing holds the jets in, so each
+ *  opens from the nozzle into a broad fan that merges with its neighbours and fades. Coloured as
+ *  `cls` burns; the opacities stay this burn's own. */
+export function thinAirPlume(r: number, len: number, cls: PropellantClass): THREE.Group {
+  const g = new THREE.Group();
+  const look = PLUME_LOOK[cls];
+  // a fan of about 18 degrees half-angle round a hot core (ESTIMATE, to footage of entry burns);
+  // faint, because the three lit engines overlap and add
+  const outer = plumeCone(len * 0.32, len, look.outer, 0.1, THREE.AdditiveBlending, true);
+  const inner = plumeCone(len * 0.06, len * 0.45, look.inner, 0.18, THREE.AdditiveBlending, true);
+  // point at the nozzle (y = 0), opening out along -y
+  outer.position.y = -len / 2;
+  inner.position.y = (-len * 0.45) / 2;
+  g.add(outer, inner);
   return g;
 }
 
@@ -165,18 +193,20 @@ function landingZone(): THREE.Group {
   return g;
 }
 
+/** Super Heavy's length (m): the catch inset is drawn in booster lengths. */
+export const SUPER_HEAVY_M = 71;
+/** The caught booster's base sits just above the ~20 m orbital launch mount (m). */
+export const CATCH_BASE_M = 22;
 /** Height of the catch line (booster base when caught) above the ground, in booster lengths. */
-/** Super Heavy's length (m): the catch scene is drawn in booster lengths. */
-const SUPER_HEAVY_M = 71;
-/** The caught booster's base sits just above the ~20 m orbital launch mount. */
-const CATCH_BASE_Y = 22 / SUPER_HEAVY_M;
+const CATCH_BASE_Y = CATCH_BASE_M / SUPER_HEAVY_M;
 
-/** One chopstick: a 36 m horizontal truss (two chords, diagonals), spanning +x from its hinge. */
-function chopstick(m: THREE.Material): THREE.Group {
+/** One chopstick: a 36 m horizontal truss (two chords, diagonals), spanning +x from its hinge;
+ *  `u` scene units per metre. */
+function chopstick(m: THREE.Material, u: number): THREE.Group {
   const g = new THREE.Group();
-  const L = 36 / SUPER_HEAVY_M;
-  const H = 3 / SUPER_HEAVY_M;
-  const t = 0.5 / SUPER_HEAVY_M;
+  const L = 36 * u;
+  const H = 3 * u;
+  const t = 0.5 * u;
   for (const y of [-H / 2, H / 2]) {
     const chord = new THREE.Mesh(new THREE.BoxGeometry(L, t * 1.6, t * 2.4), m);
     chord.position.set(L / 2, y, 0);
@@ -194,22 +224,30 @@ function chopstick(m: THREE.Material): THREE.Group {
 }
 
 /** The Starbase tower and launch mount (the pad model's own geometry, launch-pads.ts) and two
- *  catch arms hinged on the tower face at the booster's catch points. */
-function catchTower(): { group: THREE.Group; arms: THREE.Group[] } {
+ *  catch arms hinged on the tower face at the booster's catch points; `u` scene units per metre
+ *  (booster lengths in the inset, metres in the full-frame catch), with or without its own ground. */
+export function catchTower(
+  u = 1 / SUPER_HEAVY_M,
+  withGround = true,
+): { group: THREE.Group; arms: THREE.Group[] } {
   const g = new THREE.Group();
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), mat(0x4a463d, 0.95));
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -0.002;
+  if (withGround) {
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), mat(0x4a463d, 0.95));
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.002;
+    g.add(ground);
+  }
   const tower = buildStarbaseTowerM();
-  tower.scale.setScalar(1 / SUPER_HEAVY_M);
-  g.add(ground, tower);
+  tower.scale.setScalar(u);
+  g.add(tower);
   const armMat = mat(0xb7bbc1, 0.55);
-  const faceX = -19 / SUPER_HEAVY_M; // the tower's face towards the mount
-  const armY = CATCH_BASE_Y + 0.83; // the catch points sit just under the grid fins
+  const faceX = -19 * u; // the tower's face towards the mount
+  // the catch points sit just under the grid fins
+  const armY = (CATCH_BASE_M + 0.83 * SUPER_HEAVY_M) * u;
   const arms = [-1, 1].map((side) => {
     const hinge = new THREE.Group();
-    hinge.position.set(faceX, armY, side * (6.5 / SUPER_HEAVY_M));
-    hinge.add(chopstick(armMat));
+    hinge.position.set(faceX, armY, side * 6.5 * u);
+    hinge.add(chopstick(armMat, u));
     hinge.userData.side = side;
     g.add(hinge);
     return hinge;
@@ -218,7 +256,7 @@ function catchTower(): { group: THREE.Group; arms: THREE.Group[] } {
 }
 
 /** Booster part of `launcherId`'s model, base at the origin, scaled to 1 booster length. */
-function boosterPart(launcherId: string, boosterCount: number, part: Landing['part']) {
+export function boosterPart(launcherId: string, boosterCount: number, part: Landing['part']) {
   const model = buildLauncherModel(launcherId, 1, boosterCount);
   const src = part === 'strapOns' ? model.strapOns : model.booster;
   const keep = src ?? model.booster;
@@ -283,7 +321,7 @@ export function createLandingInset(
     const foot = keep.worldToLocal(
       new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.min.y, (bb.min.z + bb.max.z) / 2),
     );
-    const p = landingPlume(rBody, len);
+    const p = landingPlume(rBody, len, boosterPropellant(launcherId));
     p.position.copy(foot);
     keep.add(p);
     return p;

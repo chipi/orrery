@@ -32,5 +32,6 @@
       "type": "earth-object",
       "site_id": "xmm"
     }
-  ]
+  ],
+  "linked_missions": ["xmm-newton"]
 }

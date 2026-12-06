@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "월리 시라", "surname": "시라" },
+    { "name": "톰 스태퍼드", "surname": "스태퍼드" }
+  ],
   "name": "Gemini 6A / GT-6A",
   "vehicle": "Titan II GLV (GT-6A)",
-  "payload": "Gemini 6A; 월리 시라 & 톰 스태퍼드",
+  "payload": "Gemini 6A",
   "delta_v": "~7.8 km/s (저궤도)",
   "type": "유인 지구궤도 · 비행 완료",
   "first": "최초의 유인 우주 랑데부",

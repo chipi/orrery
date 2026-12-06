@@ -7,7 +7,7 @@
  *   npx tsx scripts/anatomy/blueprint-polar-view.ts <mission> <out.png>
  *
  * Geometry, all from sourced facts: the Earth → Jupiter leg is the prograde Lambert conic between
- * the two real positions (site ephemeris, scripts/lib/conic-leg.ts). The flyby happened at the
+ * the two real positions (site ephemeris, src/lib/physics/transfer/conic-leg.ts). The flyby happened at the
  * post-Jupiter orbit's aphelion (Jupiter was 5.4 AU out; the published aphelion is 5.40 AU), so
  * that orbit's major axis is the Sun–Jupiter line, it lies tilted `inclDeg` about that line, has
  * the published perihelion, and heads south first (the first polar pass was over the south pole).
@@ -16,7 +16,7 @@
  */
 import sharp from 'sharp';
 import { heliocentric, julianDay } from '../../src/lib/physics/ephemeris';
-import { lambertLeg } from '../lib/conic-leg';
+import { lambertLeg } from '../../src/lib/physics/transfer/conic-leg';
 
 const MISSIONS: Record<
   string,

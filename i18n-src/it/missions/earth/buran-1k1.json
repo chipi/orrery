@@ -1,0 +1,41 @@
+{
+  "name": "Buran 1K1",
+  "vehicle": "Energia / Buran",
+  "payload": "Senza equipaggio; il carico utile è un blocco di strumenti aggiuntivi con apparecchiature di telemetria e batterie aggiuntive",
+  "delta_v": "~9,4 km/s (LEO)",
+  "type": "TEST ORBITALE SENZA EQUIPAGGIO · COMPLETATO",
+  "first": "L’unico volo spaziale di un orbiter Buran, lanciato, pilotato e atterrato senza nessuno a bordo",
+  "description": "Buran 1K1 fu l’unico volo spaziale dell’orbiter sovietico Buran, effettuato senza nessuno a bordo. Un razzo Energia lo lanciò dal sito 110 di Baikonur il 1988-11-15 alle 06:00 ora di Mosca (03:00 UTC), con un’allerta tempesta per nebbia e raffiche di vento fino a 20 m/s. Otto minuti dopo il Buran lasciò lo stadio centrale esaurito a 115 km di quota e accese due volte il proprio motore per raggiungere un’orbita di circa 250 per 260 km, inclinata di 51,6 gradi. Alla seconda rivoluzione lo riaccese sopra il Pacifico, rientrò nell’atmosfera sopra l’Atlantico e tornò a Baikonur sotto la guida dei propri computer. Scegliendo da sé il percorso, virò a nord della pista, rientrò sull’asse di avvicinamento finale e atterrò a Yubileyniy con un forte vento al traverso a raffiche alle 09:24:42 ora di Mosca, circa 205 minuti dopo il decollo. I paracadute di frenata si aprirono e si fermò dopo una corsa di circa 1,6 km, a pochi metri dalla linea centrale. Non volò mai più: il programma fu cancellato nel 1993 e questo orbiter fu distrutto nel 2002 quando crollò il tetto del suo hangar.",
+  "events": [
+    {
+      "met": 0,
+      "label": "DECOLLO",
+      "note": "L’Energia decolla dal sito 110 di Baikonur alle 06:00 ora di Mosca (03:00 UTC) del 1988-11-15.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0056,
+      "label": "SEPARAZIONE DEL BURAN",
+      "note": "Otto minuti dopo il decollo, a 115 km di quota, il Buran lascia lo stadio centrale esaurito.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0325,
+      "label": "ORBITA",
+      "note": "La seconda accensione del proprio motore lo porta sulla sua orbita di lavoro, di circa 250 per 260 km.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0973,
+      "label": "ACCENSIONE DI DEORBITAZIONE",
+      "note": "Sopra il Pacifico, 08:20 ora di Mosca: un’accensione di 158 s lo rallenta di 162 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.1421,
+      "label": "ATTERRAGGIO",
+      "note": "Yubileyniy, Baikonur, 09:24:42 ora di Mosca, dopo due rivoluzioni.",
+      "type": "nominal"
+    }
+  ]
+}

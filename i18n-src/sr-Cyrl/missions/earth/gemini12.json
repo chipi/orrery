@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Џим Лавел", "surname": "Лавел" },
+    { "name": "Баз Олдрин", "surname": "Олдрин" }
+  ],
   "name": "Gemini 12 / GT-12",
   "vehicle": "Titan II GLV (GT-12)",
-  "payload": "Gemini 12; Џим Лавел и Баз Олдрин",
+  "payload": "Gemini 12",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "ОРБИТА ЗЕМЉЕ СА ПОСАДОМ · ОБАВЉЕНА",
   "first": "Решен проблем излазака у свемир — Олдринове шетње; последњи Gemini",

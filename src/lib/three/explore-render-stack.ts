@@ -1,15 +1,19 @@
 import * as THREE from 'three';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import type { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import {
+  budgetPixelRatio,
   kickOffBackgroundDetect,
+  resolveQualitySource,
   resolveQualitySync,
   type QualityConfig,
 } from '$lib/quality/quality-tier';
+import { createAaComposer } from '$lib/three/aa-composer';
+import { radialTexture } from '$lib/universe/scene-pin-sprites';
 import { createSceneRenderer, WebGLUnavailableError } from '$lib/three/scene-renderer';
-import { createLayeredStarField } from '$lib/three/star-field';
+import { createLayeredStarField, createStarField } from '$lib/three/star-field';
 
 export interface ExploreRenderStack {
   scene: THREE.Scene;
@@ -29,6 +33,12 @@ export interface ExploreRenderStack {
   updateSunLod: (distanceToSun: number) => void;
   composer: EffectComposer;
   bloomPass: UnrealBloomPass | null;
+  /** Re-fit the pixel ratio to the viewport and tier (on resize and when the GPU detect lands);
+   *  true when it changed. */
+  refreshPixelRatio: () => boolean;
+  /** Give up the small-screen budget boost and render at the tier's plain cap (sustained slow
+   *  frames). */
+  dropBudgetBoost: () => void;
 }
 
 /**
@@ -57,7 +67,19 @@ export function createExploreRenderStack(
   // threaded in at construction (single set, no post-hoc override).
   const url = new URL(window.location.href);
   const quality = resolveQualitySync(url);
-  void kickOffBackgroundDetect();
+  // The resolution in use: the tier's cap as a pixel budget (budgetPixelRatio). A first visit runs
+  // on the medium fallback until the background detect lands; its cap then replaces this one.
+  let ratioCap = quality.pixelRatioCap;
+  let boost = true;
+  const ratioFor = () =>
+    boost
+      ? budgetPixelRatio(
+          ratioCap,
+          container.clientWidth,
+          container.clientHeight,
+          window.devicePixelRatio,
+        )
+      : Math.min(window.devicePixelRatio, ratioCap);
   // Gate the per-planet 4K texture LOD on tier — on minimal/low (mobile,
   // weak GPU) the 4K fetch + GPU upload cost outweighs the visual win, so
   // those tiers stay at 2K throughout. Mirrors SurfaceScene's tex4kAllowed.
@@ -67,9 +89,7 @@ export function createExploreRenderStack(
   let renderer: THREE.WebGLRenderer;
   try {
     renderer = createSceneRenderer(container, {
-      pixelRatioCap: quality.pixelRatioCap,
-      // Pure black surrounding space (matches /earth /moon /mars) rather than the
-      // default dark-indigo clear (0x04040c).
+      pixelRatioCap: ratioFor(),
       clearColor: 0x000000,
     });
   } catch (e) {
@@ -78,6 +98,13 @@ export function createExploreRenderStack(
     if (e instanceof WebGLUnavailableError) return null;
     throw e;
   }
+  // Space is dark, not black (shot language P1): a near-black with a faint blue cast, measured
+  // rgb(2, 4, 14) on screen. Set in linear light: the clear passes through ACES and the sRGB
+  // encode, so a hex like 0x020309 came out navy (6, 12, 35).
+  renderer.setClearColor(
+    new THREE.Color().setRGB(0.0003, 0.00045, 0.0011, THREE.LinearSRGBColorSpace),
+    1,
+  );
 
   // Per-frame scratch vectors for the velocity-arrow overlay — reused
   // each frame instead of allocating `new THREE.Vector3()` per visible
@@ -182,6 +209,7 @@ export function createExploreRenderStack(
     );
   }
   function updateSunLod(distanceToSun: number): void {
+    sunStreak.scale.set(distanceToSun * 0.62, distanceToSun * 0.011, 1);
     const ratio = distanceToSun / SUN_RADIUS;
     if (ratio <= PLANET_LOD_IN_RATIO) {
       ensureSun4kLoaded();
@@ -196,27 +224,26 @@ export function createExploreRenderStack(
       sunLodLevel = '2k';
     }
   }
-  const glowConfigs: Array<{ r: number; color: number; opacity: number }> = [
-    { r: 22, color: 0xffdd66, opacity: 0.18 },
-    { r: 40, color: 0xff9922, opacity: 0.08 },
-    { r: 58, color: 0xff6600, opacity: 0.04 },
-    { r: 76, color: 0xff4400, opacity: 0.02 },
-  ];
-  for (const g of glowConfigs) {
-    scene.add(
-      new THREE.Mesh(
-        new THREE.SphereGeometry(g.r, 16, 16),
-        new THREE.MeshBasicMaterial({
-          color: g.color,
-          transparent: true,
-          opacity: g.opacity,
-          side: THREE.BackSide,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        }),
-      ),
-    );
-  }
+  // The corona glow: one camera-facing sprite with a smooth radial falloff. Four nested additive
+  // shells drew it before, and their edges read as hard orange rings around the Sun.
+  scene.add(createSunGlow(SUN_RADIUS * 4.4));
+  // One faint horizontal streak through the Sun, the anamorphic lens cue (shot language T10: a
+  // single subtle streak, never a flare show). A stretched radial glow; sized per frame to a
+  // constant share of the view, so it neither vanishes far out nor floods the screen up close.
+  const sunStreak = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: radialTexture([
+        [0, 'rgba(255, 226, 180, 0.34)'],
+        [0.25, 'rgba(255, 206, 150, 0.12)'],
+        [0.6, 'rgba(255, 190, 130, 0.03)'],
+        [1, 'rgba(255, 180, 120, 0)'],
+      ]),
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  scene.add(sunStreak);
 
   // Layered cinematic star field — dim background + bright sparkle +
   // Milky Way band, counts gated by quality tier so low-end devices
@@ -232,6 +259,17 @@ export function createExploreRenderStack(
       shellRadius: 3000,
     }),
   );
+  // A faint, dense dust of stars under the layered field: at 2x and above the shared field alone
+  // reads as a sparse, even sprinkle. /explore only, so /fly and the stations keep their look.
+  scene.add(
+    createStarField({
+      count: quality.starsDim * 3,
+      radius: 3000,
+      jitter: 1000,
+      size: 0.6,
+      opacity: 0.4,
+    }),
+  );
 
   // Post-processing — EffectComposer + RenderPass + (optional)
   // UnrealBloomPass. Bloom is tier-gated (medium+) so minimal/low
@@ -240,9 +278,7 @@ export function createExploreRenderStack(
   // without changing the underlying material). Selection halo +
   // material-based outline still work because the composer just
   // wraps the same scene.render call.
-  const composer = new EffectComposer(renderer);
-  composer.setSize(container.clientWidth, container.clientHeight);
-  composer.setPixelRatio(Math.min(window.devicePixelRatio, quality.pixelRatioCap));
+  const composer = createAaComposer(renderer, quality.msaaSamples);
   composer.addPass(new RenderPass(scene, camera));
   let bloomPass: UnrealBloomPass | null = null;
   if (quality.bloomEnabled) {
@@ -255,6 +291,23 @@ export function createExploreRenderStack(
     composer.addPass(bloomPass);
   }
   composer.addPass(new OutputPass());
+
+  const refreshPixelRatio = (): boolean => {
+    const next = ratioFor();
+    if (Math.abs(next - renderer.getPixelRatio()) < 1e-3) return false;
+    renderer.setPixelRatio(next);
+    composer.setPixelRatio(next);
+    return true;
+  };
+  // A first visit (no cached detect) starts on the fallback tier: take the detected tier's
+  // resolution the moment it is known instead of on the next visit. The resize event lets every
+  // scale's own composer and the line materials follow.
+  const fromFallback = resolveQualitySource(url) === 'fallback';
+  void kickOffBackgroundDetect().then(() => {
+    if (!fromFallback) return;
+    ratioCap = resolveQualitySync(url).pixelRatioCap;
+    if (refreshPixelRatio()) window.dispatchEvent(new Event('resize'));
+  });
 
   return {
     scene,
@@ -274,5 +327,40 @@ export function createExploreRenderStack(
     updateSunLod,
     composer,
     bloomPass,
+    refreshPixelRatio,
+    dropBudgetBoost: () => {
+      if (!boost) return;
+      boost = false;
+      if (refreshPixelRatio()) window.dispatchEvent(new Event('resize'));
+    },
   };
+}
+
+function createSunGlow(radius: number): THREE.Sprite {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    g.addColorStop(0, 'rgba(255, 228, 150, 0.55)');
+    g.addColorStop(0.22, 'rgba(255, 196, 96, 0.3)');
+    g.addColorStop(0.45, 'rgba(255, 140, 50, 0.1)');
+    g.addColorStop(0.7, 'rgba(255, 100, 30, 0.03)');
+    g.addColorStop(1, 'rgba(255, 80, 20, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  sprite.scale.setScalar(radius * 2);
+  return sprite;
 }

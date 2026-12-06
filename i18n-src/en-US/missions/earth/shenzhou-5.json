@@ -1,7 +1,7 @@
 {
   "name": "Shenzhou 5",
   "vehicle": "Long March 2F",
-  "payload": "One astronaut (Yang Liwei)",
+  "payload": "Shenzhou",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "CREWED ORBITAL FLIGHT · FLOWN",
   "first": "China's first crewed spaceflight, flown by Yang Liwei",

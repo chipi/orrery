@@ -23,9 +23,18 @@
   } from '$lib/three/fly-leo-coast-scene';
   import { onLayerChange } from '$lib/science-layers';
   import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
-  import { buildCapsuleById } from '$lib/three/capsule-models';
-  import { fitCraft, flyCraftInOrbit } from '$lib/three/fly-craft';
+  import { buildOrbitCraft } from '$lib/three/orbit-craft';
+  import { fitCraft, flyCraftInOrbit, reflectCraft } from '$lib/three/fly-craft';
+  import { heroEnvironment } from '$lib/three/hero-materials';
   import { coastAltitudeKm, type EarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
+  import { lastBurnIndex } from '$lib/orbital/l2-transfer';
+  import {
+    beatCoastFractions,
+    beatEventFor,
+    closeCraftDays,
+    flightBeats,
+  } from '$lib/fly/flight-beats';
+  import type { L2TransferScene, L2CamDebug } from '$lib/three/fly-l2-transfer-scene';
 
   interface Props {
     coast: EarthOrbitCoast;
@@ -39,6 +48,10 @@
      *  scene self-advances it and writes it back. */
     t?: number;
     externalClock?: boolean;
+    /** The mission's events (localised), for the signature beats' captions. */
+    events?: ReadonlyArray<{ met: number; label?: string; note?: string }>;
+    /** Seconds from liftoff to orbit insertion: the coast starts there, the HUD's MET at liftoff. */
+    insertMetS?: number;
   }
   let {
     coast,
@@ -49,13 +62,15 @@
     onToggleHud,
     t = $bindable(0),
     externalClock = false,
+    events = [],
+    insertMetS = 0,
   }: Props = $props();
 
   /** Wall-clock seconds to play the whole compressed coast. */
   const PLAY_S = 22;
 
   let container: HTMLDivElement;
-  let sceneObj: LeoCoastScene | null = null;
+  let sceneObj: LeoCoastScene | L2TransferScene | null = null;
   let ar: AscentRenderer | null = null;
   let animLoop: AnimateLoop | null = null;
   let done = false;
@@ -75,7 +90,7 @@
   const debugOn =
     typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('debug') === '1';
-  let camDbg = $state<CoastCamDebug | null>(null);
+  let camDbg = $state<CoastCamDebug | L2CamDebug | null>(null);
   const fmt3 = (v: [number, number, number]): string => v.map((n) => n.toFixed(0)).join(', ');
   // When /fly's master clock drives us, mirror `t` into the render fraction.
   $effect(() => {
@@ -89,6 +104,29 @@
     Math.min(coast.revolutions, Math.floor(coastFraction * coast.revolutions) + 1),
   );
   let deorbitInS = $derived((1 - coastFraction) * coast.coastDurationS);
+  // The signature beat playing now (flight-beats.ts): its caption is the mission's own event.
+  const beats = flightBeats(coast.missionId).map((b) => ({
+    b,
+    f: beatCoastFractions(b, coast.coastDurationS),
+  }));
+  let beatEvent = $derived.by(() => {
+    const live = beats.find(({ f }) => coastFraction >= f.fromF && coastFraction <= f.toF);
+    return live ? beatEventFor(live.b, events) : null;
+  });
+  // The L2 cruise (Roman): days flown, days to the insertion, the last correction burn made.
+  let metDays = $derived(metS / 86400);
+  let insertionInDays = $derived(Math.max(0, coast.coastDurationS / 86400 - metDays));
+  let burnIdx = $derived(coast.l2 ? lastBurnIndex(coast.l2.burnsDays, metDays) : -1);
+  let isL1 = $derived(coast.l2?.point === 'L1');
+  // Burns up to the departure raised the apogee (LISA Pathfinder); the rest are course corrections,
+  // each kind counted on its own.
+  let raises = $derived(
+    coast.l2?.departDays != null
+      ? coast.l2.burnsDays.filter((d) => d <= coast.l2!.departDays!).length
+      : 0,
+  );
+  let burnIsRaise = $derived(burnIdx >= 0 && burnIdx < raises);
+  let burnNo = $derived(burnIsRaise ? burnIdx + 1 : burnIdx + 1 - raises);
 
   function onScrub(e: Event) {
     playing = false;
@@ -102,6 +140,12 @@
     return `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
   }
 
+  /** Days and hours, for a cruise of weeks: "12 d 04 h". */
+  function fmtDays(d: number): string {
+    const h = Math.floor((d % 1) * 24);
+    return `${m.plan_sandbox_days({ value: Math.floor(d) })} ${m.moon_hours({ value: String(h).padStart(2, '0') })}`;
+  }
+
   function finish() {
     if (done) return;
     done = true;
@@ -109,31 +153,83 @@
   }
 
   onMount(() => {
-    sceneObj = createLeoCoastScene({
-      container,
-      aspect: container.clientWidth / container.clientHeight,
-      altitudeKm: altKm,
-      apogeeKm: coast.apogeeKm,
-      perigeeKm: coast.perigeeKm,
-      inclinationDeg: coast.inclinationDeg,
-      totalRevs: coast.revolutions,
-      suborbital: coast.suborbital,
-      arcDeg: coast.arcDeg,
-      buildCapsule: () => {
-        // The full showcase craft (CSM, Soyuz, Dragon) when /fly preloaded one; else the capsule.
-        const craft = flyCraftInOrbit(coast.missionId);
-        return craft
-          ? fitCraft(craft, craft.children.length > 1 ? 3 : 1.6)
-          : buildCapsuleById(coast.capsuleId);
-      },
-      earthTextureUrl: `${base}/textures/2k_earth_daymap.jpg`,
-    });
-    ar = createAscentRenderer(container, sceneObj);
-
-    if (debugOn && typeof window !== 'undefined') {
-      window.__flyCoastCamDebug = () => sceneObj?.getCameraDebug() ?? null;
+    let cancelled = false;
+    // A craft filmed close (Webb unfolding) reflects a studio environment on its metal, so the
+    // gold reads as gold; the rest of the scene keeps its plain sunlight.
+    let closeCraft: ReturnType<typeof fitCraft> | null = null;
+    const start = (obj: LeoCoastScene | L2TransferScene) => {
+      sceneObj = obj;
+      ar = createAscentRenderer(container, obj);
+      if (closeCraft) reflectCraft(closeCraft, heroEnvironment(ar.renderer));
+      if (debugOn && typeof window !== 'undefined') {
+        window.__flyCoastCamDebug = () => sceneObj?.getCameraDebug() ?? null;
+      }
+      runLoop();
+    };
+    if (coast.l2) {
+      // The L2 transfer view loads only for the flight that needs it (/fly's route budget).
+      const l2 = coast.l2;
+      void import('$lib/three/fly-l2-transfer-scene').then(({ createL2TransferScene }) => {
+        if (cancelled) return;
+        start(
+          createL2TransferScene({
+            container,
+            aspect: container.clientWidth / container.clientHeight,
+            distanceKm: l2.distanceKm,
+            totalDays: coast.coastDurationS / 86400,
+            launchUtcMs: Date.parse(l2.launchUtc),
+            labels: {
+              earth: m.l2_label_earth(),
+              moonOrbit: m.l2_label_moon_orbit(),
+              sun: l2.point === 'L1' ? m.l2_label_sun_l1() : m.l2_label_sun(),
+              l2: l2.point === 'L1' ? m.l2_label_l1() : m.l2_label_l2(),
+              halo: l2.orbit === 'lissajous' ? m.l2_label_lissajous() : m.l2_label_halo(),
+            },
+            orbitKind: l2.orbit,
+            orbitKm: l2.orbitKm,
+            burnsDays: l2.burnsDays,
+            point: l2.point,
+            departDays: l2.departDays,
+            closeDays: closeCraftDays(coast.missionId) ?? undefined,
+            buildCraft: () => {
+              const craft = flyCraftInOrbit(coast.missionId);
+              const fitted = craft ? fitCraft(craft, 1) : null;
+              if (closeCraftDays(coast.missionId)) closeCraft = fitted;
+              return fitted;
+            },
+            earthTextureUrl: `${base}/textures/2k_earth_daymap.jpg`,
+            moonTextureUrl: `${base}/textures/2k_moon.jpg`,
+          }),
+        );
+      });
+    } else {
+      start(
+        createLeoCoastScene({
+          container,
+          aspect: container.clientWidth / container.clientHeight,
+          altitudeKm: altKm,
+          apogeeKm: coast.apogeeKm,
+          perigeeKm: coast.perigeeKm,
+          inclinationDeg: coast.inclinationDeg,
+          totalRevs: coast.revolutions,
+          suborbital: coast.suborbital,
+          arcDeg: coast.arcDeg,
+          buildCapsule: () => buildOrbitCraft(coast),
+          earthTextureUrl: `${base}/textures/2k_earth_daymap.jpg`,
+          beats: beats.map(({ b, f }) => ({ ...f, view: b.view, sight: b.sight })),
+        }),
+      );
     }
 
+    const onResize = () => ar?.resize();
+    window.addEventListener('resize', onResize);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('resize', onResize);
+    };
+  });
+
+  function runLoop() {
     // Science-Lens force vectors — the orbit trio. Free-fall coast has no thrust
     // or drag, so only gravity (weight, inward), velocity (tangent), and the
     // centripetal acceleration gravity supplies are meaningful here.
@@ -160,11 +256,7 @@
       reducedMotion: () => false,
     });
     animLoop.start();
-
-    const onResize = () => ar?.resize();
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  });
+  }
 
   onDestroy(() => {
     animLoop?.cleanup();
@@ -176,6 +268,12 @@
 
 <div class="coast" class:hud-hidden={hudHidden} data-testid="coast-scene">
   <div class="canvas" bind:this={container}></div>
+  {#if beatEvent?.note}
+    <p class="beat-caption" data-testid="coast-beat-caption">
+      {#if beatEvent.label}<b>{beatEvent.label}</b>{/if}
+      {beatEvent.note}
+    </p>
+  {/if}
 
   {#if debugOn && camDbg}
     <div class="cam-debug">
@@ -204,9 +302,13 @@
       <span class="frame br"></span>
       <div class="title">
         <span class="phase"
-          ><span class="live-dot"></span>{coast.suborbital
-            ? m.hud_suborbital()
-            : m.hud_on_orbit()}</span
+          ><span class="live-dot"></span>{coast.l2
+            ? isL1
+              ? m.hud_l1_cruise()
+              : m.hud_l2_cruise()
+            : coast.suborbital
+              ? m.hud_suborbital()
+              : m.hud_on_orbit()}</span
         >
         <span class="name">{missionName}</span>
         {#if agency}<span class="agency">{agency}</span>{/if}
@@ -216,9 +318,56 @@
         <div class="ro">
           <span class="k"
             >MET<ScienceChip tab="mission-phases" section="met" label={m.chip_label_met()} /></span
-          ><span class="v">T+{fmtClock(metS)}</span>
+          ><span class="v">T+{coast.l2 ? fmtDays(metDays) : fmtClock(metS + insertMetS)}</span>
         </div>
-        {#if !coast.suborbital}
+        {#if coast.l2}
+          <div class="ro">
+            <span class="k"
+              >{isL1 ? m.hud_l1_distance() : m.hud_l2_distance()}<ScienceChip
+                tab="orbits"
+                section="lagrange-points"
+                label={m.science_layer_lagrange_points_label()}
+              /></span
+            ><span class="v"
+              >{m.mp_flight_unit_km({ value: coast.l2.distanceKm.toLocaleString() })}</span
+            >
+          </div>
+          <div class="ro">
+            <span class="k">{isL1 ? m.hud_l1_arrival_in() : m.hud_l2_arrival_in()}</span><span
+              class="v"
+              >{m.plan_sandbox_days({ value: Math.ceil(insertionInDays) })}{coast.l2
+                .insertionPlanned
+                ? ` · ${m.hud_l2_planned()}`
+                : ''}</span
+            >
+          </div>
+          {#if burnIdx >= 0}
+            <div class="ro">
+              <span class="k"
+                >{#if burnIsRaise}{m.hud_apogee_raise()}<ScienceChip
+                    tab="orbits"
+                    section="apsides"
+                    label={m.chip_label_apsides()}
+                  />{:else}{m.hud_l2_mcc()}<ScienceChip
+                    tab="mission-phases"
+                    section="tcm"
+                    label={m.chip_label_tcm()}
+                  />{/if}</span
+              ><span class="v"
+                >{burnNo} · {coast.l2.burnsApprox
+                  ? `~T+${m.plan_sandbox_days({ value: Math.round(coast.l2.burnsDays[burnIdx]!) })}`
+                  : `T+${fmtDays(coast.l2.burnsDays[burnIdx]!)}`}</span
+              >
+            </div>
+          {/if}
+          <div class="ro note">
+            {coast.l2.orbit === 'lissajous'
+              ? isL1
+                ? m.hud_l1_schematic_lissajous()
+                : m.hud_l2_schematic_lissajous()
+              : m.hud_l2_schematic()}
+          </div>
+        {:else if !coast.suborbital}
           <div class="ro rev">
             <span class="k"
               >{m.hud_rev()}<ScienceChip
@@ -239,15 +388,25 @@
               >{m.mp_flight_unit_km({ value: `${coast.perigeeKm}×${coast.apogeeKm}` })} · {coast.inclinationDeg}°</span
             >
           </div>
-          <div class="ro">
-            <span class="k"
-              >{m.hud_deorbit_in()}<ScienceChip
-                tab="mission-phases"
-                section="deorbit-corridor"
-                label={m.chip_label_deorbit()}
-              /></span
-            ><span class="v">{fmtClock(deorbitInS)}</span>
-          </div>
+          <!-- A satellite left in orbit (SPHEREx) never deorbits: no countdown; one that broke up
+               (Hitomi) counts down to the breakup. -->
+          {#if coast.breakup}
+            <div class="ro">
+              <span class="k">{m.hud_breakup_in()}</span><span class="v"
+                >{fmtDays(deorbitInS / 86400)}</span
+              >
+            </div>
+          {:else if !coast.satellite}
+            <div class="ro">
+              <span class="k"
+                >{m.hud_deorbit_in()}<ScienceChip
+                  tab="mission-phases"
+                  section="deorbit-corridor"
+                  label={m.chip_label_deorbit()}
+                /></span
+              ><span class="v">{fmtClock(deorbitInS)}</span>
+            </div>
+          {/if}
         {:else}
           <div class="ro">
             <span class="k"
@@ -319,7 +478,7 @@
     width: 100%;
     height: 100%;
   }
-  /* Coast camera-debug overlay (?debug=1) — the coast analogue of AscentCameraDebug. */
+  /* Coast camera-debug overlay (?debug=1). */
   .cam-debug {
     position: absolute;
     top: 4.5rem;
@@ -428,6 +587,12 @@
     text-align: right;
     padding-right: 0.7rem;
     border-right: 1px solid color-mix(in srgb, var(--color-state) 35%, transparent);
+  }
+  .ro.note {
+    max-width: 16rem;
+    font-size: 0.62rem;
+    opacity: 0.7;
+    text-align: right;
   }
   .ro {
     display: flex;
@@ -564,6 +729,42 @@
     .controls {
       bottom: 0.7rem;
       right: 0.8rem;
+    }
+  }
+  /* A film's subtitle: the lower third, clear of the scrubber, and kept when the HUD is hidden. */
+  .beat-caption {
+    position: absolute;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 32px));
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(3, 8, 18, 0.55);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+    color: rgba(234, 250, 255, 0.88);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+    animation: beat-in 1.2s ease both;
+  }
+  .beat-caption b {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #d8f59a;
+  }
+  @keyframes beat-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .beat-caption {
+      animation: none;
     }
   }
 </style>

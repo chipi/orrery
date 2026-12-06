@@ -6,11 +6,19 @@ import {
   computePlanApplyMoon,
   FLYBY_OFFSET_FRACTION,
   flyDestinationOf,
+  flyHudTargetAt,
   landingDay,
   type MissionApplyDefaults,
   type TrajectoryOverride,
 } from './fly-mission-apply';
 import { ARC_STEPS } from './fly-moon-arc';
+import {
+  destinationPos,
+  earthPos,
+  marsPos,
+  spacecraftPos,
+} from '$lib/physics/transfer/mission-arc';
+import { fdPhaseId } from '$lib/fly/fly-frame-selectors';
 import { resolveLauncher } from '$lib/physics/ascent/launch-profile-registry';
 import type { Mission } from '$types/mission';
 import type { LocalizedScenario } from '$types/scenario';
@@ -724,5 +732,137 @@ describe('landingDay', () => {
     } as Partial<Mission>);
     const t = computeMissionApply(late, DEFAULTS).timeline;
     expect(landingDay(late, t, 'moon')).toBe(t.arr_day);
+  });
+});
+
+// Decision 8 (operator 2026-12-01): "add stay at location". MMX read RETURN from its Mars orbit
+// insertion, OSIRIS-REx for its 889 days at Bennu: the return leg began at the arrival.
+describe('a sample return stays at its target until it leaves', () => {
+  const load = async (path: string) => {
+    const { readFileSync } = await import('node:fs');
+    return JSON.parse(readFileSync(`static/data/missions/${path}.json`, 'utf8')) as Mission;
+  };
+  const at = (r: ReturnType<typeof computeMissionApply>, met: number) =>
+    spacecraftPos(r.timeline.dep_day + met, r.timeline, r.outPts, r.retPts);
+
+  it('OSIRIS-REx rides Bennu from day 816 to its departure on day 1705, then flies home', async () => {
+    const r = computeMissionApply(await load('bennu/osiris-rex'), DEFAULTS);
+    expect(r.timeline.ret_day! - r.timeline.dep_day).toBe(1705);
+    for (const met of [817, 1200, 1704]) {
+      const sc = at(r, met);
+      expect(sc.phase).toBe('arrived');
+      expect(fdPhaseId(sc.phase, sc.progress, true, true)).toBe('arrival');
+      const bennu = destinationPos(r.timeline.dep_day + met, 'bennu');
+      expect(Math.hypot(sc.pos.x - bennu.x, sc.pos.z - bennu.z)).toBeLessThan(0.01);
+    }
+    expect(at(r, 2000).phase).toBe('return');
+    // the return leg starts where Bennu is at the departure, not where it was at the arrival
+    const dep = destinationPos(r.timeline.ret_day!, 'bennu');
+    expect(Math.hypot(r.retPts[0].x - dep.x, r.retPts[0].z - dep.z)).toBeLessThan(1e-6);
+    expect(at(r, 2572).phase).not.toBe('outbound');
+  });
+
+  it('MMX, its return not yet flown, stays at Mars to the end and never reads RETURN', async () => {
+    const r = computeMissionApply(await load('mars/mmx'), DEFAULTS);
+    expect(r.retPts).toHaveLength(0);
+    const span = r.timeline.arr_day - r.timeline.dep_day;
+    for (const met of [287, span / 2 + 200, span - 1, span + 10]) {
+      const sc = at(r, met);
+      expect(sc.phase).toBe('arrived');
+      const mars = marsPos(Math.min(r.timeline.dep_day + met, r.timeline.arr_day));
+      expect(Math.hypot(sc.pos.x - mars.x, sc.pos.z - mars.z)).toBeLessThan(0.01);
+    }
+  });
+
+  it('Hayabusa and Hayabusa2 leave their asteroids on the recorded departure, Hayabusa2 off its spline', async () => {
+    const { readFileSync } = await import('node:fs');
+    // the files /fly loads (flyTrajectoryPath), not /explore's
+    const fly = (id: string) => ({
+      waypoints: JSON.parse(readFileSync(`static/data/fly-trajectories/${id}.json`, 'utf8'))
+        .waypoints,
+    });
+    for (const [path, met, target, id] of [
+      ['itokawa/hayabusa1', 1447, 'itokawa', 'hayabusa1'],
+      ['asteroid/hayabusa2', 1806, 'ryugu', 'hayabusa2'],
+    ] as const) {
+      const r = computeMissionApply(await load(path), DEFAULTS, fly(id));
+      expect(r.timeline.ret_day! - r.timeline.dep_day).toBe(met);
+      expect(at(r, met - 10).phase).toBe('arrived');
+      expect(at(r, met + 10).phase).toBe('return');
+      const end = r.outPts[r.outPts.length - 1];
+      const stay0 = at(r, r.timeline.flyby_day - r.timeline.dep_day + 0.5).pos;
+      // no jump where the outbound hands over to the stay
+      expect(Math.hypot(end.x - stay0.x, end.z - stay0.z)).toBeLessThan(0.02);
+      const asteroid = destinationPos(r.timeline.ret_day!, target);
+      expect(Math.hypot(r.retPts[0].x - asteroid.x, r.retPts[0].z - asteroid.z)).toBeLessThan(1e-6);
+    }
+  });
+
+  it('Giotto flies on past Halley to Earth and Grigg-Skjellerup, and reads ARRIVED only after', async () => {
+    const { readFileSync } = await import('node:fs');
+    const m = await load('comet/giotto');
+    const waypoints = JSON.parse(
+      readFileSync('static/data/fly-trajectories/giotto.json', 'utf8'),
+    ).waypoints;
+    const r = computeMissionApply(m, DEFAULTS, { waypoints });
+    expect(r.timeline.arr_day - r.timeline.dep_day).toBe(2565);
+    const d0 = r.timeline.dep_day;
+    const halley = destinationPos(d0 + 255, 'halley');
+    const atHalley = at(r, 255).pos;
+    // within the comet's drawn radius (0.35 / 80 AU)
+    expect(Math.hypot(atHalley.x - halley.x, atHalley.z - halley.z)).toBeLessThan(0.35 / 80);
+    const earth = earthPos(d0 + 1826);
+    const atEarth = at(r, 1826).pos;
+    expect(Math.hypot(atEarth.x - earth.x, atEarth.z - earth.z)).toBeLessThan(0.01);
+    // ESA: the Grigg-Skjellerup pass was ~215 million km (1.44 AU) from Earth
+    const gs = at(r, 2565).pos;
+    const e2 = earthPos(d0 + 2565);
+    expect(Math.hypot(gs.x - e2.x, gs.z - e2.z)).toBeCloseTo(1.44, 1);
+    for (const met of [300, 1000, 2000, 2564]) expect(at(r, met).phase).toBe('outbound');
+    expect(at(r, 2600).phase).toBe('arrived');
+  });
+
+  it('New Horizons flies on past Pluto to Arrokoth, Vega 1 and 2 past Venus to Halley', async () => {
+    const { readFileSync } = await import('node:fs');
+    for (const [path, id, first, firstMet, last, lastMet, tol] of [
+      ['pluto/new-horizons', 'new-horizons', 'pluto', 3463, 'arrokoth', 4730, 0.05],
+      ['venus/vega-1', 'vega-1', 'venus', 178, 'halley', 446, 0.35 / 80],
+      ['venus/vega-2', 'vega-2', 'venus', 176, 'halley', 443, 0.35 / 80],
+    ] as const) {
+      const waypoints = JSON.parse(
+        readFileSync(`static/data/fly-trajectories/${id}.json`, 'utf8'),
+      ).waypoints;
+      const r = computeMissionApply(await load(path), DEFAULTS, { waypoints });
+      expect(r.timeline.arr_day - r.timeline.dep_day).toBe(lastMet);
+      const d0 = r.timeline.dep_day;
+      for (const [body, met] of [
+        [first, firstMet],
+        [last, lastMet],
+      ] as const) {
+        const b = destinationPos(d0 + met, body);
+        const p = at(r, met).pos;
+        expect(Math.hypot(p.x - b.x, p.z - b.z), `${id} at ${body}`).toBeLessThan(tol);
+      }
+      expect(at(r, firstMet + 5).phase).toBe('outbound');
+      expect(at(r, lastMet - 1).phase).toBe('outbound');
+      expect(at(r, lastMet + 30).phase).toBe('arrived');
+    }
+  });
+
+  it('FROM TARGET measures to the last body once the path runs on past the target', async () => {
+    const vega = await load('venus/vega-1');
+    expect(flyHudTargetAt(vega, 100)).toBe('venus');
+    expect(flyHudTargetAt(vega, 300)).toBe('halley');
+    expect(flyHudTargetAt(await load('pluto/new-horizons'), 4000)).toBe('arrokoth');
+    // no ephemeris for Grigg-Skjellerup: Giotto keeps Halley
+    expect(flyHudTargetAt(await load('comet/giotto'), 2000)).toBe('halley');
+    // a mission whose path ends at its target is unchanged
+    expect(flyHudTargetAt(await load('saturn/cassini'), 3000)).toBe('saturn');
+  });
+
+  it('a round trip whose record names no departure keeps its return from the arrival', () => {
+    const r = computeMissionApply(makeMission({ round_trip: true, transit_days: 100 }), DEFAULTS);
+    expect(r.timeline.ret_day).toBeUndefined();
+    expect(at(r, 150).phase).toBe('return');
   });
 });

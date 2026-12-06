@@ -52,6 +52,23 @@ export function captureHomes(objects: THREE.Object3D[]): WeakMap<THREE.Object3D,
   return m;
 }
 
+const DEFAULT_DROP = new THREE.Vector3(0, 3, 0);
+const _m3 = new THREE.Matrix3();
+
+/**
+ * The fly-in's drop in the frame of `obj`'s parent. A model drawn inside a scaled or turned
+ * wrapper (Tiangong's metre model on the page) gives it as `userData.assemblyDrop` on an ancestor,
+ * in that ancestor's frame; otherwise it is 3 units up the parent's y.
+ */
+function dropOf(obj: THREE.Object3D): THREE.Vector3 {
+  let a = obj.parent;
+  while (a && !a.userData.assemblyDrop) a = a.parent;
+  if (!a || !obj.parent) return DEFAULT_DROP;
+  const v = (a.userData.assemblyDrop as THREE.Vector3).clone();
+  v.applyMatrix3(_m3.setFromMatrix4(a.matrixWorld));
+  return v.applyMatrix3(_m3.setFromMatrix4(obj.parent.matrixWorld).invert());
+}
+
 function easeOutCubic(t: number): number {
   const c = 1 - t;
   return 1 - c * c * c;
@@ -62,6 +79,43 @@ export type ApplyKind =
   | 'appendage' // small fixture (dish, whip, boom) — pop in at home
   | 'deploy'; // solar panel — telescopes outward from a per-mesh
 //                                deployAnchor along a chosen deployAxis.
+
+/**
+ * A part's stay in the replay beyond its own event, from its userData; each value an event id (dock
+ * event, truss phase, module) or an ISO date:
+ * - `replacedBy` / `until`: gone from then (the craft that took its port; a ship that left);
+ * - `notBefore`: not in before then (a ship drawn on a port whose module came later);
+ * - `away: [from, to]`: not in between (its port lent to another ship).
+ */
+export interface AssemblyStay {
+  depart?: number;
+  from?: number;
+  away?: [number, number];
+}
+
+export function assemblyStay(
+  ud: Record<string, unknown>,
+  epochOf: (id: string) => number | undefined,
+): AssemblyStay {
+  const at = (x: unknown): number | undefined => {
+    if (typeof x !== 'string') return undefined;
+    const e = epochOf(x);
+    if (e !== undefined && !Number.isNaN(e)) return e;
+    const d = Date.parse(x);
+    return Number.isNaN(d) ? undefined : d;
+  };
+  const stay: AssemblyStay = {};
+  const depart = at(ud.replacedBy) ?? at(ud.until);
+  if (depart !== undefined) stay.depart = depart;
+  const from = at(ud.notBefore);
+  if (from !== undefined) stay.from = from;
+  if (Array.isArray(ud.away)) {
+    const a = at(ud.away[0]);
+    const b = at(ud.away[1]);
+    if (a !== undefined && b !== undefined) stay.away = [a, b];
+  }
+  return stay;
+}
 
 /**
  * Apply assembly state to a scene object (Mesh OR Group).
@@ -80,20 +134,30 @@ export function applyAssembly(
   state: AssemblyState,
   launchEpoch: number,
   kind: ApplyKind = 'body',
+  /** Its stay (`assemblyStay`), or when the craft that takes this one's port arrives: gone from
+   *  then. A departed craft is hidden at home (the station's last state) and shown while the
+   *  replay passes its time. */
+  stay?: number | AssemblyStay,
 ): void {
+  const s: AssemblyStay = typeof stay === 'number' ? { depart: stay } : (stay ?? {});
   if (!state.active) {
     obj.position.copy(home.pos);
     obj.scale.copy(home.scale);
     obj.visible = home.visible;
     return;
   }
-  const t = (state.nowEpoch - launchEpoch) / ANIM_WINDOW_MS;
-  if (t < 0) {
+  const now = state.nowEpoch;
+  const t = (now - Math.max(launchEpoch, s.from ?? -Infinity)) / ANIM_WINDOW_MS;
+  const gone =
+    (s.depart !== undefined && now >= s.depart) ||
+    (s.away !== undefined && now >= s.away[0] && now < s.away[1]);
+  if (t < 0 || gone) {
     obj.visible = false;
     return;
   }
+  const shown = s.depart !== undefined || home.visible;
   if (t >= 1) {
-    obj.visible = home.visible;
+    obj.visible = shown;
     obj.position.copy(home.pos);
     obj.scale.copy(home.scale);
     return;
@@ -104,7 +168,7 @@ export function applyAssembly(
       obj.visible = false;
       return;
     }
-    obj.visible = home.visible;
+    obj.visible = shown;
     const localT = (t - startFrac) / (1 - startFrac);
     const e = easeOutCubic(localT);
     const axis = (obj.userData.deployAxis as 'x' | 'y' | 'z' | undefined) ?? 'y';
@@ -123,18 +187,18 @@ export function applyAssembly(
       obj.visible = false;
       return;
     }
-    obj.visible = home.visible;
+    obj.visible = shown;
     const localT = (t - startFrac) / (1 - startFrac);
     const e = easeOutCubic(localT);
     obj.scale.set(home.scale.x * e, home.scale.y * e, home.scale.z * e);
     obj.position.copy(home.pos);
     return;
   }
-  obj.visible = home.visible;
+  obj.visible = shown;
   const e = easeOutCubic(t);
   obj.scale.set(home.scale.x * e, home.scale.y * e, home.scale.z * e);
-  // Fly in from above (positive Y) — drops onto the resting position.
-  obj.position.set(home.pos.x, home.pos.y + (1 - e) * 3, home.pos.z);
+  // Fly in from above — drops onto the resting position.
+  obj.position.copy(home.pos).addScaledVector(dropOf(obj), 1 - e);
 }
 
 /**

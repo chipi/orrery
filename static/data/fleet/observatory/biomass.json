@@ -1,0 +1,42 @@
+{
+  "id": "biomass",
+  "name": "Biomass",
+  "category": "observatory",
+  "agency": "ESA",
+  "country": "Multi (Europe)",
+  "manufacturer": "Airbus Defence and Space (UK)",
+  "first_flight": "2025-04-29",
+  "status": "ACTIVE",
+  "era": "2011-now",
+  "epoch": "commercial-era",
+  "best_known_for": "The first P-band radar in space, mapping the carbon stored in the world's forests",
+  "credit": "Biomass: launched 2025-04-29 at 09:15 UTC on Vega C flight VV26 from Kourou. Sources: the mission record (static/data/missions/earth/biomass.json) and the ESA and CNES pages it cites; the ESA Biomass facts and figures page, read again 2026-12-03 (mass 1,250 kg including fuel; 12 m diameter passive reflector; 1.5 kW solar array; dawn-dusk Sun-synchronous orbit at 666 km, 98 degrees; prime contractor Airbus (UK)); Wikipedia for the first-P-band-radar claim and the Astrobus platform. Source conflicts: 1,170 kg on Wikipedia and ESA Earth Online and 1,240 kg on the CNES VV26 page against ESA's 1,250 kg (used); the design life is 5 years on Wikipedia and a minimum of 5.5 years on the ESA facts page, so no life is stated; the ESA page gives the platform as 5.8 m high, 2 m wide and 2 m long, not shown because the 3D model's bus is a different, estimated size. Status ACTIVE rests on Wikipedia's January 2026 start of operations; no end-of-mission notice was found. Checked 2026-12-03.",
+  "specs": {
+    "mass_kg": 1250
+  },
+  "links": [
+    {
+      "l": "Biomass (satellite) — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Biomass_(satellite)",
+      "t": "intro"
+    },
+    {
+      "l": "Biomass launched to count forest carbon — ESA",
+      "u": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Biomass/Biomass_launched_to_count_forest_carbon",
+      "t": "core"
+    },
+    {
+      "l": "Biomass facts and figures — ESA",
+      "u": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Biomass/Facts_and_figures",
+      "t": "core"
+    },
+    {
+      "l": "Forest satellite's big antenna opens up — ESA",
+      "u": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Biomass/Forest_satellite_s_big_antenna_opens_up",
+      "t": "deep"
+    }
+  ],
+  "linked_missions": [
+    "biomass"
+  ]
+}

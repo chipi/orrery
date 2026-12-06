@@ -9,7 +9,7 @@
  * Plan view: planet orbits as circles at their mean distance; Earth at launch and each planet at
  * its encounter placed at its J2000 heliocentric ecliptic longitude from the site's JPL
  * Keplerian-elements ephemeris; each cruise leg the prograde Lambert conic between those
- * positions over the real time of flight (scripts/lib/conic-leg.ts). Distance from the Sun is
+ * positions over the real time of flight (src/lib/physics/transfer/conic-leg.ts). Distance from the Sun is
  * drawn ∝ √r so the inner legs stay readable; every angle is true. A mission whose inner loops
  * the √r map crams (Cassini's Venus–Venus–Earth) gets a true-scale detail panel bottom left of
  * centre, and its inner events are labelled only there. The image model then redraws the sheet
@@ -22,7 +22,7 @@ import {
   orbitalPlanePosition,
   type PlanetId,
 } from '../../src/lib/physics/ephemeris';
-import { lambertLeg } from '../lib/conic-leg';
+import { lambertLeg } from '../../src/lib/physics/transfer/conic-leg';
 
 /** Osculating heliocentric ecliptic J2000 elements (JPL SBDB): a AU, angles degrees, epoch JD. */
 interface Elements {

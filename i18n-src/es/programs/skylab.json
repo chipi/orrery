@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/skylab": "Skylab: la estación en 3D",
     "/earth": "Tierra: órbitas y bases de lanzamiento",
     "/fleet?id=skylab": "Flota — el taller orbital Skylab"
   }

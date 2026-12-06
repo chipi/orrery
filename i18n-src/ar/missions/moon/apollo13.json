@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "جيم لوفل", "surname": "لوفل" },
+    { "name": "جاك سويغيرت", "surname": "سويغيرت" },
+    { "name": "فريد هايس", "surname": "هايس" }
+  ],
   "name": "Apollo 13",
   "vehicle": "Saturn V (AS-508)",
   "payload": "44069 كغ عند الإطلاق (CSM Odyssey + LM Aquarius)",

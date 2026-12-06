@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "गस ग्रिसम", "surname": "ग्रिसम" },
+    { "name": "जॉन यंग", "surname": "यंग" }
+  ],
   "name": "Gemini 3 / GT-3",
   "vehicle": "Titan II GLV (GT-3)",
-  "payload": "Gemini 3 'Molly Brown'; गस ग्रिसम और जॉन यंग",
+  "payload": "Gemini 3 'Molly Brown'",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "मानवयुक्त पृथ्वी-कक्षा · उड़ान पूर्ण",
   "first": "पहला मानवयुक्त Gemini; चालक दल द्वारा पहली कक्षीय पैंतरेबाज़ी",

@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { heroGold, heroWhite, heroDark, heroMetal } from './hero-materials';
+import type { OrbiterLook } from './showcase/orbiter-stance';
 import { getLauncherEngines } from '$lib/physics/propulsion/launcher-engines';
+import { SHED_EVENTS } from '$lib/orbital/launch-shed-events';
 import {
   agencyPalette,
   ringFrames,
@@ -56,6 +58,12 @@ export interface LauncherModel {
    *  Atlas V's variable AJ-60A count. Undefined when the vehicle has none or
    *  models them as part of the core `booster` group (Soyuz / Ariane / H-IIA). */
   strapOns?: THREE.Group;
+  /** Each strap-on falls away on its own, tumbling outward from the core (Energia's Block A pairs,
+   *  which parted on each flank), not the whole set as one body. */
+  strapOnsFallApart?: boolean;
+  /** Where the core and the upper stage part (vehicle frame), when that is not on the axis at the
+   *  upper stage's base: the struts between Energia's core and the orbiter on its side. */
+  stageSepAt?: [number, number, number];
   /** Intermediate serial stage that jettisons at the SECOND core staging — the
    *  stage BETWEEN `booster` (first stage) and `upperStage` (final stage), e.g.
    *  Saturn V's S-II sitting between the S-IC and the S-IVB. Undefined for
@@ -68,6 +76,9 @@ export interface LauncherModel {
   lastCoreStage?: THREE.Group;
   /** The fourth stage's own mesh (Briz-M): its orbit-completing and departure burns fire here. */
   injectionPlumeAnchor?: THREE.Object3D;
+  /** Parts lost in flight (launch-shed-events.ts): hidden from `atS`, with what shows under
+   *  them and the pieces that fly off. */
+  shed?: { part: THREE.Object3D; atS: number; debris?: THREE.Group }[];
 }
 
 interface Palette {
@@ -405,6 +416,111 @@ function buildSaturnV(vehLen: number): LauncherModel {
 }
 
 /**
+ * Saturn V SA-513, Skylab 1 (14 May 1973): the S-IC and S-II of a Saturn V with no third stage and
+ * no Apollo; in their place the Orbital Workshop (built from an S-IVB, 6.6 m across, 14.7 m long)
+ * and the instrument unit, under a payload shroud 6.6 m across and 17.1 m long over the airlock,
+ * docking adapter and telescope mount (NASA EP-107; MSFC SA-513 flight evaluation report: the
+ * shroud "nominally 25,640 lbm", jettisoned at 920 s). The shroud's nose shape is an ESTIMATE.
+ */
+function buildSaturnVSkylab(vehLen: number): LauncherModel {
+  const v = buildSaturnV(vehLen);
+  const r = vehLen * 0.05;
+  const pal = agencyPalette('NASA');
+  // the S-II is the last stage: its group moves from midStage to upperStage
+  v.root.remove(v.upperStage, v.fairingGroup);
+  const upperStage = v.midStage!;
+  const ows0 = vehLen * 0.71;
+  const owsH = (14.7 / 110.6) * vehLen;
+  const ows = new THREE.Mesh(
+    new THREE.CylinderGeometry(r * 0.6, r * 0.99, vehLen * 0.012, 64),
+    pal.body,
+  );
+  ows.position.y = ows0 + vehLen * 0.006;
+  // the white micrometeoroid shield round the workshop, torn off at 63 s; under it the bare tank
+  // wall, gold-coloured in the Skylab 2 crew's fly-around photos (NASA sl2-04-248)
+  const shieldR = r * 0.615;
+  const owsBody = new THREE.Mesh(
+    new THREE.CylinderGeometry(shieldR, shieldR, owsH, 64),
+    heroWhite(0xe4e6e8),
+  );
+  owsBody.name = 'ows-shield';
+  owsBody.position.y = ows0 + vehLen * 0.012 + owsH / 2;
+  const owsBare = new THREE.Mesh(
+    new THREE.CylinderGeometry(r * 0.6, r * 0.6, owsH, 64),
+    new THREE.MeshStandardMaterial({ color: 0xc9a24e, roughness: 0.35, metalness: 0.6 }),
+  );
+  owsBare.position.y = owsBody.position.y;
+  // the shield's pieces (ESTIMATE: four panels; the board found it broke up, not how)
+  const debris = new THREE.Group();
+  const panelMat = new THREE.MeshStandardMaterial({
+    color: 0xe4e6e8,
+    roughness: 0.6,
+    side: THREE.DoubleSide,
+  });
+  for (let i = 0; i < 4; i++) {
+    const a0 = (i / 4) * Math.PI * 2 + 0.2;
+    const geo = new THREE.CylinderGeometry(shieldR, shieldR, owsH * 0.45, 12, 1, true, a0, 1.2);
+    const mid = a0 + 0.6;
+    const cx = Math.sin(mid) * shieldR;
+    const cz = Math.cos(mid) * shieldR;
+    geo.translate(-cx, 0, -cz);
+    const p = new THREE.Mesh(geo, panelMat);
+    p.position.set(cx, owsBody.position.y + (i % 2 ? 0.22 : -0.2) * owsH, cz);
+    p.userData.base = p.position.clone();
+    debris.add(p);
+  }
+  debris.visible = false;
+  const iuY = ows0 + vehLen * 0.012 + owsH;
+  const iu = new THREE.Mesh(
+    new THREE.CylinderGeometry(r * 0.6, r * 0.6, (0.9 / 110.6) * vehLen, 64),
+    pal.dark,
+  );
+  iu.position.y = iuY + (0.45 / 110.6) * vehLen;
+
+  // the payload shroud: a cylinder, then its nose (ESTIMATE: 8 m straight, 9.1 m taper)
+  const fairingBaseY = iuY + (0.9 / 110.6) * vehLen;
+  const cylH = (8 / 110.6) * vehLen;
+  const noseH = (9.1 / 110.6) * vehLen;
+  const half = (theta: number): THREE.Group => {
+    const g = new THREE.Group();
+    const c = new THREE.Mesh(
+      new THREE.CylinderGeometry(r * 0.6, r * 0.6, cylH, 32, 1, true, theta, Math.PI),
+      heroWhite(0xe8eaec),
+    );
+    c.position.y = cylH / 2;
+    const n = new THREE.Mesh(
+      new THREE.CylinderGeometry(r * 0.08, r * 0.6, noseH, 32, 1, true, theta, Math.PI),
+      heroWhite(0xe8eaec),
+    );
+    n.position.y = cylH + noseH / 2;
+    g.add(c, n);
+    // the scene moves each half from the shroud's base (ascent-scene.ts)
+    g.position.y = fairingBaseY;
+    return g;
+  };
+  const fairingL = half(Math.PI / 2);
+  const fairingR = half(-Math.PI / 2);
+  // the workshop is the payload: it leaves the S-II with the shroud still round its forward end
+  const fairingGroup = new THREE.Group();
+  fairingGroup.add(ows, owsBare, owsBody, debris, iu, fairingL, fairingR);
+  v.root.add(fairingGroup);
+  return {
+    root: v.root,
+    booster: v.booster,
+    boosterPlumeAnchor: v.boosterPlumeAnchor,
+    upperStage,
+    upperPlumeAnchor: v.upperPlumeAnchor,
+    fairingL: fairingL as unknown as THREE.Mesh,
+    fairingR: fairingR as unknown as THREE.Mesh,
+    fairingGroup,
+    upperStageBaseY: v.upperStageBaseY,
+    fairingBaseY,
+    payloadMountY: fairingBaseY,
+    shed: [{ part: owsBody, atS: SHED_EVENTS['saturn-v-skylab'][0].t, debris }],
+  };
+}
+
+/**
  * Saturn IB — the Apollo LEO workhorse (Apollo 7, Skylab ferries, ASTP). A
  * two-stage stack: the clustered S-IB first stage (eight H-1 engines in an
  * octagon, its tanks built from Redstone/Jupiter bodies giving a banded look)
@@ -588,20 +704,22 @@ function strapOns(
  */
 function buildSoyuz(
   vehLen: number,
-  variant: 'soyuz' | 'molniya' | 'fregat' | 'sputnik' | 'soyuz2' = 'soyuz',
+  variant: 'soyuz' | 'vostok' | 'molniya' | 'fregat' | 'sputnik' | 'soyuz2' = 'soyuz',
 ): LauncherModel {
-  const molniya = variant !== 'soyuz';
+  const molniya = variant !== 'soyuz' && variant !== 'vostok';
   const heightM =
     variant === 'soyuz2' ? 46.3 : variant === 'fregat' ? 46 : variant === 'sputnik' ? 29.2 : 43.4;
-  // Roscosmos grey-white R-7 livery + Russian flag. Shared by soyuz / vostok-k /
-  // voskhod-11a57 — the visible R-7 first stage is identical across them.
+  // Roscosmos grey-white R-7 livery + Russian flag. Vostok-K and Voskhod (1961-66) flew bare
+  // light grey, with no flag: the Russian tricolour on them was 30 years early.
+  const vostok = variant === 'vostok';
+  const base = vostok ? 0xb9bec0 : 0xdfe4ea;
   const body = new THREE.MeshStandardMaterial({
-    map: livery({ base: '#dfe4ea', flag: 'rus' }),
+    map: livery(vostok ? { base: '#b9bec0' } : { base: '#dfe4ea', flag: 'rus' }),
     roughness: 0.52,
     metalness: 0.14,
     roughnessMap: stringerRoughness(50),
   });
-  const plain = heroWhite(0xdfe4ea);
+  const plain = heroWhite(base);
   const frame = heroMetal(0xaab0b8, 0.3);
   const eng = heroMetal(0x3a3f47, 0.5);
   const r = molniya ? vehLen * (1.475 / heightM) : vehLen * 0.05;
@@ -1106,398 +1224,46 @@ function buildSLS(vehLen: number): LauncherModel {
   };
 }
 
+/** The HAER orbiter builder the Shuttle stack mounts (showcase/winged.ts buildOrbiterFlying). */
+export type StackOrbiter = (variant: 'shuttle' | 'columbia', silts?: boolean) => THREE.Group;
+let stackOrbiter: StackOrbiter | null = null;
+let stackLook: ((orbiter?: string, date?: string) => OrbiterLook) | null = null;
+let stackBuilder: typeof import('./launcher-shuttle-stack').buildShuttleStack | null = null;
+/** Buran as it flew (showcase/winged.ts buildBuranFlying), once preloadLauncherModel has loaded it. */
+let energiaOrbiter: (() => THREE.Group) | null = null;
+
 /**
- * Space Shuttle (space-shuttle-stack) — the unmistakable side-mount stack:
- * a rust-orange External Tank spine, two white Solid Rocket Boosters flanking
- * it, and the white delta-wing Orbiter riding its side with three SSME bells.
- * The ET + SRBs are the `booster` (drop at staging = ET jettison); the Orbiter
- * is the `upperStage` (flies on to deploy the payload).
+ * Load what a launcher's model needs beyond this module (the Shuttle's stack and orbiter, lazy
+ * chunks), so buildLauncherModel can stay synchronous. Resolves at once for every other launcher.
  */
-function buildSpaceShuttle(vehLen: number): LauncherModel {
-  const white = heroWhite(0xeef0f3);
-  const tank = new THREE.MeshStandardMaterial({
-    color: 0xbf6a2c,
-    roughness: 0.95,
-    metalness: 0.02,
-    roughnessMap: stringerRoughness(60), // sprayed-on foam texture
-  });
-  const tile = heroDark(0x17191e); // TPS black
-  const metal = heroMetal(0xc4c9cf, 0.32);
-  const eng = heroMetal(0x33373e, 0.5);
-  const glass = new THREE.MeshStandardMaterial({
-    color: 0x0a0e16,
-    metalness: 0.9,
-    roughness: 0.12,
-  });
-  const r = vehLen * 0.05;
-  const root = new THREE.Group();
-
-  // ── External Tank — ribbed foam spine, ogive nose + tip, intertank band, and
-  //    the LO2 feedline + cable tray running down the +X face. (in `booster`.)
-  const booster = new THREE.Group();
-  const rET = r * 1.15;
-  const etLen = vehLen * 0.82;
-  const etY = vehLen * 0.05;
-  const et = new THREE.Mesh(new THREE.CylinderGeometry(rET * 0.97, rET, etLen, 40), tank);
-  et.position.y = etY + etLen / 2;
-  // Ogive LOX-tank nose (tapered) + a metal tip.
-  const etNose = new THREE.Mesh(
-    new THREE.SphereGeometry(rET, 28, 18, 0, Math.PI * 2, 0, Math.PI / 2),
-    tank,
-  );
-  etNose.scale.y = 1.7;
-  etNose.position.y = etY + etLen;
-  const etTip = new THREE.Mesh(new THREE.ConeGeometry(rET * 0.12, vehLen * 0.04, 12), metal);
-  etTip.position.y = etY + etLen + rET * 1.7;
-  // Intertank band (ribbed metal ring between LOX + LH2 tanks).
-  const intertank = new THREE.Mesh(
-    new THREE.CylinderGeometry(rET * 1.01, rET * 1.01, vehLen * 0.06, 40),
-    tank,
-  );
-  intertank.position.y = etY + etLen * 0.62;
-  booster.add(et, etNose, etTip, intertank);
-  booster.add(ringFrames(rET, etY + etLen * 0.58, etY + etLen * 0.66, 4, heroDark(0x8a5a30)));
-  // LO2 feedline + cable tray down the tank face toward the orbiter (+Z).
-  const feed = new THREE.Mesh(new THREE.CapsuleGeometry(rET * 0.1, etLen * 0.8, 6, 12), metal);
-  feed.position.set(rET * 0.5, etY + etLen * 0.5, rET * 0.78);
-  const tray = new THREE.Mesh(
-    new THREE.BoxGeometry(rET * 0.14, etLen * 0.82, rET * 0.08),
-    heroDark(0x7a4d28),
-  );
-  tray.position.set(-rET * 0.55, etY + etLen * 0.5, rET * 0.74);
-  booster.add(feed, tray);
-  root.add(booster);
-
-  // ── Two SRBs flanking the tank (±X): segmented case, flared aft skirt, forward
-  //    nose cap + frustum + separation-motor cluster, canted gimbal nozzle. They
-  //    jettison at ~124 s (before ET MECO) — own group for booster-sep.
-  const strapOnGroup = new THREE.Group();
-  const rSRB = r * 0.6;
-  const srbLen = vehLen * 0.64;
-  for (const sx of [-1, 1]) {
-    const srb = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(rSRB, rSRB, srbLen, 32), white);
-    body.position.y = etY + srbLen / 2;
-    // Forward frustum + ogive nose cap (holds the separation motors + chute).
-    const frustum = new THREE.Mesh(
-      new THREE.CylinderGeometry(rSRB * 0.62, rSRB, vehLen * 0.05, 32),
-      white,
-    );
-    frustum.position.y = etY + srbLen + vehLen * 0.025;
-    const noseCap = new THREE.Mesh(new THREE.ConeGeometry(rSRB * 0.62, vehLen * 0.09, 32), white);
-    noseCap.position.y = etY + srbLen + vehLen * 0.095;
-    // Segment field-joint rings (the SRB's signature banding).
-    srb.add(body, frustum, noseCap);
-    for (const f of [0.22, 0.42, 0.62, 0.82]) {
-      const joint = new THREE.Mesh(new THREE.TorusGeometry(rSRB * 1.01, rSRB * 0.03, 8, 32), metal);
-      joint.rotation.x = Math.PI / 2;
-      joint.position.y = etY + srbLen * f;
-      srb.add(joint);
-    }
-    // Flared aft skirt + a canted gimbal nozzle.
-    const skirt = new THREE.Mesh(
-      new THREE.CylinderGeometry(rSRB, rSRB * 1.24, vehLen * 0.08, 32),
-      white,
-    );
-    skirt.position.y = etY + vehLen * 0.02;
-    srb.add(skirt);
-    const noz = detailBell(rSRB * 0.66, vehLen * 0.06, metal, eng);
-    noz.position.y = etY - vehLen * 0.02;
-    srb.add(noz);
-    srb.position.set(sx * (rET + rSRB * 0.98), 0, -rET * 0.12);
-    strapOnGroup.add(srb);
+export async function preloadLauncherModel(launcherId: string | undefined): Promise<void> {
+  if (launcherId === 'energia' && !energiaOrbiter) {
+    energiaOrbiter = (await import('./showcase/winged')).buildBuranFlying;
+    return;
   }
-  root.add(strapOnGroup);
+  if (launcherId !== 'space-shuttle-stack' || stackBuilder) return;
+  const [stack, winged, stance] = await Promise.all([
+    import('./launcher-shuttle-stack'),
+    import('./showcase/winged'),
+    import('./showcase/orbiter-stance'),
+  ]);
+  stackOrbiter = winged.buildOrbiterFlying;
+  stackLook = stance.orbiterLook;
+  stackBuilder = stack.buildShuttleStack;
+}
 
-  // ── Orbiter — the delta-wing spaceplane, mounted nose-up on the tank's +Z
-  //    face (belly to the tank, so the black underside is hidden against it).
-  //    Proportioned to the Enterprise free-flight profile: a long slender body,
-  //    a pointed black nose, a big low double-delta over the aft half, a tall
-  //    swept tail. NOT a fat blob and NOT a pencil.
-  const orbiter = new THREE.Group();
-  const rFus = r * 0.86; // chunky, wide body
-  const oz = rET + rFus * 0.66; // belly nestles against the tank
-  const yA = vehLen * 0.055; // aft (engine plane)
-  const bodyLen = vehLen * 0.5; // fuselage: aft → nose base
-  const yNoseBase = yA + bodyLen;
+/** The flight a launcher model is drawn for: the Shuttle's orbiter (fleet id) and launch date
+ *  (ISO) set its look (orbiterLook: SILTS, a white tank), loaded with preloadLauncherModel. */
+export interface LauncherLook {
+  orbiterId?: string;
+  date?: string;
+}
 
-  // Fuselage — a short, wide, flattened white body (much wider than deep).
-  const fus = new THREE.Mesh(new THREE.CylinderGeometry(rFus * 0.82, rFus, bodyLen, 24), white);
-  fus.scale.set(1.45, 1, 0.78);
-  fus.position.set(0, yA + bodyLen / 2, oz);
-  // Forward fuselage — a BLUNT, rounded ogive (the orbiter nose is rounded, not a
-  // sharp cone), lathe-turned so it curves to a small rounded tip. White body
-  // with the black RCC cap only at the very tip + chin.
-  const noseLen = vehLen * 0.15;
-  const nprof: THREE.Vector2[] = [
-    new THREE.Vector2(rFus * 0.82, 0),
-    new THREE.Vector2(rFus * 0.8, noseLen * 0.22),
-    new THREE.Vector2(rFus * 0.72, noseLen * 0.44),
-    new THREE.Vector2(rFus * 0.58, noseLen * 0.64),
-    new THREE.Vector2(rFus * 0.4, noseLen * 0.82),
-    new THREE.Vector2(rFus * 0.22, noseLen * 0.94),
-    new THREE.Vector2(rFus * 0.09, noseLen), // blunt rounded tip, not a point
-  ];
-  const nose = new THREE.Mesh(new THREE.LatheGeometry(nprof, 28), white);
-  nose.scale.set(1.45, 1, 0.78);
-  nose.position.set(0, yNoseBase, oz);
-  // Black RCC nose cap over the rounded tip.
-  const noseCap = new THREE.Mesh(
-    new THREE.SphereGeometry(rFus * 0.24, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.62),
-    tile,
-  );
-  noseCap.scale.set(1.45, 1.1, 0.78);
-  noseCap.position.set(0, yNoseBase + noseLen * 0.82, oz);
-  // Cockpit windshield — a flat panel across the front of the crew module, TILTED
-  //    to face FORWARD-UP (the flight/nose direction, +Y), not sideways out. Black
-  //    frame + glass + mullions so it reads as the wrap-around windshield.
-  const windows = new THREE.Group();
-  windows.position.set(0, yNoseBase + noseLen * 0.32, oz + rFus * 0.5);
-  windows.rotation.x = -0.8; // normal tilts from +Z toward +Y (faces up-forward)
-  const wframe = new THREE.Mesh(
-    new THREE.BoxGeometry(rFus * 1.35, vehLen * 0.06, rFus * 0.05),
-    tile,
-  );
-  const wglass = new THREE.Mesh(
-    new THREE.BoxGeometry(rFus * 1.15, vehLen * 0.042, rFus * 0.07),
-    glass,
-  );
-  wglass.position.z = rFus * 0.015;
-  windows.add(wframe, wglass);
-  // 3 mullions splitting the windshield into forward panes.
-  for (let i = 1; i < 4; i++) {
-    const mull = new THREE.Mesh(
-      new THREE.BoxGeometry(rFus * 0.03, vehLen * 0.05, rFus * 0.09),
-      tile,
-    );
-    mull.position.set(rFus * 1.15 * (i / 4 - 0.5), 0, rFus * 0.02);
-    windows.add(mull);
-  }
-
-  // Big low double-delta wing — a shape in the body plane (span X, chord Y),
-  // extruded thin in Z; it rides ALONG the aft half of the body and sweeps
-  // back. White on top, a black delta tucked just beneath for the tiled
-  // underside. A glove kink gives the double-delta leading edge.
-  const span = r * 3.7;
-  const yGlove = yA + bodyLen * 0.98; // glove LE meets the body high & forward
-  const yWingTE = yA + vehLen * 0.001; // straight trailing edge across the aft
-  const h = yGlove - yWingTE;
-  const wingShape = new THREE.Shape();
-  wingShape.moveTo(rFus * 0.5, yGlove); // glove root, forward
-  wingShape.lineTo(rFus * 0.5, yWingTE); // root trailing
-  wingShape.lineTo(span, yWingTE); // wingtip trailing (aft-outboard)
-  wingShape.lineTo(span, yWingTE + h * 0.16); // squared wingtip
-  wingShape.lineTo(span * 0.52, yWingTE + h * 0.34); // main-panel leading edge
-  wingShape.lineTo(rFus * 1.5, yWingTE + h * 0.74); // glove kink (double-delta)
-  wingShape.closePath();
-  const thick = r * 0.12;
-  const wingGeo = new THREE.ExtrudeGeometry(wingShape, { depth: thick, bevelEnabled: false });
-  wingGeo.translate(0, 0, -thick / 2);
-  const mkWing = (sx: number, mat: THREE.Material, dz = 0): THREE.Mesh => {
-    const w = new THREE.Mesh(wingGeo, mat);
-    w.scale.x = sx;
-    w.position.set(0, 0, oz + dz);
-    return w;
-  };
-
-  // Tall swept vertical stabiliser at the aft, standing off the spine (+Z).
-  const tailShape = new THREE.Shape();
-  tailShape.moveTo(0, yA + vehLen * 0.02);
-  tailShape.lineTo(vehLen * 0.13, yA + vehLen * 0.02);
-  tailShape.lineTo(vehLen * 0.045, yA + vehLen * 0.24);
-  tailShape.lineTo(0, yA + vehLen * 0.24);
-  tailShape.closePath();
-  const tailGeo = new THREE.ExtrudeGeometry(tailShape, { depth: r * 0.05, bevelEnabled: false });
-  tailGeo.rotateY(-Math.PI / 2); // fin in the Y-Z plane, thin in X
-  const tail = new THREE.Mesh(tailGeo, white);
-  tail.position.set(0, 0, oz + rFus * 0.42);
-
-  // OMS/RCS pods — two bumps flanking the tail base, each with a small black
-  //    OMS nozzle poking aft.
-  const oms = new THREE.Group();
-  for (const sx of [-1, 1]) {
-    const pod = new THREE.Mesh(new THREE.CapsuleGeometry(rFus * 0.24, vehLen * 0.05, 6, 10), white);
-    pod.rotation.x = Math.PI / 2;
-    pod.position.set(sx * rFus * 0.6, yA + vehLen * 0.05, oz + rFus * 0.28);
-    const omsNoz = new THREE.Mesh(
-      new THREE.CylinderGeometry(rFus * 0.09, rFus * 0.12, vehLen * 0.03, 12),
-      tile,
-    );
-    omsNoz.rotation.x = Math.PI;
-    omsNoz.position.set(sx * rFus * 0.6, yA + vehLen * 0.02, oz + rFus * 0.02);
-    oms.add(pod, omsNoz);
-  }
-
-  // Three SSME bells in the aft triangle (1 upper + 2 lower) — detailed nozzles.
-  const ssme = engineCluster('triple', 3, rFus * 0.62, vehLen * 0.05, 0, metal, eng);
-  ssme.position.set(0, yA - vehLen * 0.004, oz);
-
-  // Body flap below the SSMEs + black wing leading edges (RCC).
-  const bodyFlap = new THREE.Mesh(
-    new THREE.BoxGeometry(rFus * 1.4, vehLen * 0.03, rFus * 0.12),
-    tile,
-  );
-  bodyFlap.position.set(0, yA - vehLen * 0.02, oz - rFus * 0.2);
-
-  // ── Payload bay doors — CLOSED for launch (they only open on orbit), but their
-  //    outlines are drawn as thin seam lines on the white dorsal (+Z) surface so
-  //    it's clear these are the twin doors that hinge open: a centreline seam
-  //    (where the two doors meet), two longeron hinge lines at the shoulders, and
-  //    forward/aft bulkhead lines. Doors are the same white as the hull.
-  const bay = new THREE.Group();
-  const bayY0 = yA + bodyLen * 0.3;
-  const bayY1 = yA + bodyLen * 0.92;
-  const bayLen = bayY1 - bayY0;
-  const bayMid = (bayY0 + bayY1) / 2;
-  const seamMat = heroDark(0x82878f); // grey panel-line seam
-  const seamW = rFus * 0.025;
-  // TWO door panels — proud white part-cylinder shells, one each side of the +Z
-  // apex (symmetric), so both doors are visibly present. Same white as the hull.
-  const apex = Math.PI / 2; // +Z (top) in cylinder θ
-  const arc = Math.PI * 0.3; // each door spans 0.3π from the centreline outward
-  for (const side of [1, -1] as const) {
-    const tStart = side === 1 ? apex - arc : apex; // right door below apex, left above
-    const door = new THREE.Mesh(
-      new THREE.CylinderGeometry(rFus * 1.006, rFus * 1.006, bayLen, 28, 1, true, tStart, arc),
-      white,
-    );
-    door.scale.set(1.45, 1, 0.78);
-    door.position.set(0, bayMid, oz);
-    bay.add(door);
-  }
-  // Seam lines: centreline (where the doors meet) + two outboard longeron hinges.
-  for (const off of [0, arc, -arc]) {
-    const t = apex + off;
-    const line = new THREE.Mesh(new THREE.BoxGeometry(seamW, bayLen, seamW), seamMat);
-    line.position.set(
-      Math.cos(t) * rFus * 1.02 * 1.45,
-      bayMid,
-      oz + Math.sin(t) * rFus * 1.02 * 0.78,
-    );
-    bay.add(line);
-  }
-  // Forward + aft bulkhead seams across the doors (thin dark boxes spanning X).
-  for (const by of [bayY0, bayY1]) {
-    const bulk = new THREE.Mesh(
-      new THREE.BoxGeometry(rFus * 1.45 * 1.3, seamW, rFus * 0.06),
-      seamMat,
-    );
-    bulk.position.set(0, by, oz + rFus * 0.7);
-    bay.add(bulk);
-  }
-
-  // ── Agency markings — US flag on the port wing, "USA" on the starboard wing,
-  //    "UNITED STATES" along the aft fuselage side. Thin decal planes tangent to
-  //    each surface, facing outward (+Z), with a transparent-background texture.
-  const decalMat = (
-    draw: (x: CanvasRenderingContext2D, w: number, h: number) => void,
-  ): THREE.MeshBasicMaterial => {
-    const w = 512,
-      hh = 256;
-    const c = document.createElement('canvas');
-    c.width = w;
-    c.height = hh;
-    const x = c.getContext('2d')!;
-    draw(x, w, hh);
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 8;
-    return new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false });
-  };
-  const flagTex = decalMat((x, w, hh) => {
-    for (let s = 0; s < 7; s++) {
-      x.fillStyle = s % 2 ? '#eef1f5' : '#b22234';
-      x.fillRect(0, (s * hh) / 7, w, hh / 7);
-    }
-    x.fillStyle = '#3c3b6e';
-    x.fillRect(0, 0, w * 0.42, (hh * 4) / 7);
-    x.fillStyle = '#fff';
-    for (let r2 = 0; r2 < 5; r2++)
-      for (let cc = 0; cc < 6; cc++)
-        x.fillRect(w * 0.03 + cc * w * 0.066, hh * 0.03 + r2 * hh * 0.11, w * 0.02, hh * 0.03);
-  });
-  const usaTex = decalMat((x, w, hh) => {
-    x.fillStyle = '#14161b';
-    x.font = `900 ${Math.round(hh * 0.8)}px Helvetica, Arial, sans-serif`;
-    x.textAlign = 'center';
-    x.textBaseline = 'middle';
-    x.fillText('USA', w / 2, hh / 2);
-  });
-  const unitedTex = decalMat((x, w, hh) => {
-    x.save();
-    x.translate(w / 2, hh / 2);
-    x.fillStyle = '#14161b';
-    x.font = `bold ${Math.round(hh * 0.5)}px Helvetica, Arial, sans-serif`;
-    x.textAlign = 'center';
-    x.textBaseline = 'middle';
-    x.fillText('UNITED STATES', 0, 0);
-    x.restore();
-  });
-  // Sit the wing decals JUST above the white wing top (oz + thick/2), low on the
-  // wing near the trailing edge + inboard so they're centred on the panel, not
-  // floating past the swept leading edge.
-  const wingTopZ = oz + thick * 0.55;
-  const flagDecal = new THREE.Mesh(new THREE.PlaneGeometry(span * 0.4, h * 0.14), flagTex);
-  flagDecal.position.set(-span * 0.5, yWingTE + h * 0.11, wingTopZ);
-  const usaDecal = new THREE.Mesh(new THREE.PlaneGeometry(span * 0.3, h * 0.15), usaTex);
-  usaDecal.position.set(span * 0.5, yWingTE + h * 0.11, wingTopZ);
-  // "UNITED STATES" runs along the aft fuselage side (+X face), reading up the stack.
-  const unitedDecal = new THREE.Mesh(
-    new THREE.PlaneGeometry(vehLen * 0.028, bodyLen * 0.45),
-    unitedTex,
-  );
-  unitedDecal.geometry.rotateZ(-Math.PI / 2);
-  unitedDecal.position.set(rFus * 1.45 * 0.82, yA + bodyLen * 0.42, oz);
-  unitedDecal.rotation.y = -Math.PI / 2;
-
-  orbiter.add(
-    bay,
-    flagDecal,
-    usaDecal,
-    unitedDecal,
-    fus,
-    nose,
-    noseCap,
-    windows,
-    mkWing(1, tile, -thick * 0.85), // black underside, tucked toward the belly
-    mkWing(-1, tile, -thick * 0.85),
-    mkWing(1, white),
-    mkWing(-1, white),
-    tail,
-    oms,
-    ssme,
-    bodyFlap,
-  );
-  root.add(orbiter);
-
-  // No fairing — the payload rides in the Orbiter bay. Tiny hidden shells keep
-  // the clamshell choreography a no-op.
-  const hidden = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 });
-  const fairingL = new THREE.Mesh(new THREE.ConeGeometry(r * 0.02, r * 0.02, 4), hidden);
-  const fairingR = new THREE.Mesh(new THREE.ConeGeometry(r * 0.02, r * 0.02, 4), hidden);
-  const fairingGroup = new THREE.Group();
-  fairingGroup.visible = false;
-  fairingGroup.add(fairingL, fairingR);
-  root.add(fairingGroup);
-
-  return {
-    root,
-    booster,
-    // The SRBs carry their own flames (strap-ons); the core plume is the three SSMEs on the
-    // orbiter tail, not the tank.
-    boosterPlumeAnchor: ssme,
-    upperStage: orbiter,
-    upperPlumeAnchor: fus,
-    fairingL,
-    fairingR,
-    fairingGroup,
-    upperStageBaseY: yA + bodyLen / 2,
-    fairingBaseY: vehLen * 0.9,
-    payloadMountY: vehLen * 0.5,
-    // Mid-bay on the orbiter; the doors open on the side away from the tank (+z).
-    payloadBay: { center: [0, (bayY0 + bayY1) / 2, oz], deployDir: [0, 0.3, 1] },
-    strapOns: strapOnGroup,
-  };
+/** The Space Shuttle stack (launcher-shuttle-stack.ts) once preloaded, else the generic body. */
+function buildSpaceShuttle(vehLen: number, boosters = 0, look?: LauncherLook): LauncherModel {
+  return stackBuilder
+    ? stackBuilder(vehLen, look, stackOrbiter, stackLook)
+    : buildGeneric(vehLen, boosters);
 }
 
 /**
@@ -3064,6 +2830,7 @@ function buildStarship(vehLen: number): LauncherModel {
     dark,
   );
   hotStage.position.y = vehLen * 0.585;
+  hotStage.name = 'hot-stage-ring';
   booster.add(hotStage);
   root.add(booster);
 
@@ -4381,6 +4148,216 @@ function buildAntares(vehLen: number): LauncherModel {
 }
 
 /**
+ * Isar Aerospace Spectrum — 28 m, 2 m, two stages: nine Aquila engines on the first, one on the
+ * second (Wikipedia, ESA). The carbon-composite stages are black, the interstage band, skirt and
+ * ogive fairing white (ESA photo of the vehicle on the pad at Andøya, 2025). The stage, interstage
+ * and fairing lengths are judged from that photo, not published. No marks.
+ */
+function buildSpectrum(vehLen: number): LauncherModel {
+  const H = 28;
+  const m = (x: number): number => vehLen * (x / H);
+  const carbon = new THREE.MeshStandardMaterial({
+    color: 0x1b1c20,
+    roughness: 0.42,
+    metalness: 0.22,
+    roughnessMap: stringerRoughness(40),
+  });
+  const white = heroWhite(0xeef0f2);
+  const dark = heroDark(0x111215);
+  const frame = heroMetal(0xb9bec6, 0.3);
+  const eng = heroMetal(0x3c4048, 0.5);
+  const r = m(1.0);
+  const root = new THREE.Group();
+
+  const booster = new THREE.Group();
+  const stage1 = new THREE.Mesh(new THREE.CylinderGeometry(r, r, m(16.9), 48), carbon);
+  stage1.position.y = m(0.9 + 8.45);
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.01, r * 1.01, m(1.2), 48), white);
+  skirt.position.y = m(0.9 + 0.6);
+  booster.add(
+    stage1,
+    skirt,
+    ringFrames(r, m(2.4), m(17.3), 5, frame),
+    raceway(r, m(2.2), m(17.6), dark),
+  );
+  booster.add(engineCluster('octaweb-9', 9, r, m(0.9), m(0.9), frame, eng)); // nine Aquila
+  const inter = new THREE.Mesh(new THREE.CylinderGeometry(r, r, m(2.4), 48), white);
+  inter.position.y = m(17.8 + 1.2);
+  booster.add(inter);
+  root.add(booster);
+
+  const upperStage = new THREE.Group();
+  const stage2 = new THREE.Mesh(new THREE.CylinderGeometry(r, r, m(2.8), 48), carbon);
+  stage2.position.y = m(20.2 + 1.4);
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.01, r * 1.01, m(0.5), 48), dark);
+  ring.position.y = m(23.0 + 0.25);
+  const vacBell = detailBell(m(0.45), m(1.3), frame, eng); // the vacuum Aquila, in the interstage
+  vacBell.position.y = m(20.2);
+  upperStage.add(stage2, ring, vacBell);
+  root.add(upperStage);
+
+  const fairingBaseY = m(23.5);
+  const fair = ogiveFairing(root, white, fairingBaseY, m(4.5), r, 0.42);
+  return {
+    root,
+    booster,
+    boosterPlumeAnchor: stage1,
+    upperStage,
+    upperPlumeAnchor: stage2,
+    ...fair,
+    upperStageBaseY: stage2.position.y,
+    fairingBaseY,
+    payloadMountY: m(23.7),
+  };
+}
+
+/**
+ * Vega and Vega C — Avio's four-stage solid stack with the liquid AVUM on top, under a
+ * two-shell fairing. Vega: 30 m, 3 m, P80 (3 m, ~11.7 m), Zefiro 23 (1.9 m, ~7.5 m), Zefiro 9
+ * (1.9 m, ~3.85 m), AVUM (1.9 m, ~1.7 m) and a 2.6 m x 7.9 m fairing (ESA Vega page, Wikipedia
+ * Vega / P80 / Zefiro, Arianespace VV04 launch kit). Vega C: 35 m, P120C (3.4 m, ~13.5 m), Zefiro
+ * 40 (2.3 m, ~7.6 m), the same Zefiro 9, AVUM+ and a 3.3 m fairing over 9 m tall (ESA Vega-C
+ * page, Wikipedia Vega C / P120 / Zefiro, Vega C User's Manual Issue 0 Rev 0). The stage lengths
+ * are the "~" figures; their positions are estimated from the published height and photographs,
+ * the Zefiro 9 base nested ~0.9 m into the interstage below it. The Vega C fairing height
+ * (9.9 m) is from memory, not checked. Livery (white solids, dark interstages) from photographs.
+ */
+function buildVegaFamily(vehLen: number, id: 'vega' | 'vega-c'): LauncherModel {
+  const c = id === 'vega-c';
+  const spec = getLauncherEngines(id)!;
+  const H = c ? 35 : 30;
+  const m = (x: number): number => vehLen * (x / H);
+  const r1 = m(c ? 1.7 : 1.5); // P80 / P120C
+  const r2 = m(c ? 1.15 : 0.95); // Zefiro 23 / Zefiro 40
+  const r3 = m(0.95); // Zefiro 9 and the AVUM
+  const fR = m(c ? 1.65 : 1.3);
+  const l1 = c ? 13.5 : 11.7;
+  const l2 = c ? 7.6 : 7.5;
+  const nest = c ? 0 : 0.9;
+  const z2 = l1; // Zefiro 23 / 40 base
+  const z3 = z2 + l2 - nest; // Zefiro 9 base
+  const av = z3 + 3.85; // AVUM base
+  const fairH = c ? 9.9 : 7.9;
+  const solid = new THREE.MeshStandardMaterial({
+    map: livery({
+      base: '#d9dbdc',
+      wordmark: { text: c ? 'V E G A  C' : 'V E G A', color: '#14161b', size: 0.05, y: 0.55 },
+      flag: 'esa',
+    }),
+    roughness: 0.5,
+    metalness: 0.14,
+    roughnessMap: stringerRoughness(50),
+  });
+  const grey = heroWhite(0xd2d4d6);
+  const white = heroWhite(0xeceef0);
+  const dark = heroDark(0x1d2024);
+  const frame = heroMetal(0xb9bec6, 0.3);
+  const eng = heroMetal(0x3c4048, 0.5);
+  const root = new THREE.Group();
+
+  // P80 / P120C: one nozzle, dark forward skirt.
+  const booster = new THREE.Group();
+  const s1 = new THREE.Mesh(new THREE.CylinderGeometry(r1, r1, m(l1), 48), solid);
+  s1.position.y = m(l1 / 2);
+  const skirt = new THREE.Mesh(
+    new THREE.CylinderGeometry(r1 * 1.005, r1 * 1.005, m(0.7), 48),
+    dark,
+  );
+  skirt.position.y = m(l1 - 0.35);
+  booster.add(s1, skirt, ringFrames(r1, m(2), m(l1 - 1.2), 4, frame));
+  booster.add(
+    engineCluster(
+      spec.stages[0].arrangement,
+      spec.stages[0].mainNozzles,
+      r1,
+      m(2.2),
+      m(0.6),
+      frame,
+      eng,
+    ),
+  );
+  root.add(booster);
+
+  // Zefiro 23 / 40: drops at the second staging.
+  const midStage = new THREE.Group();
+  const s2 = new THREE.Mesh(new THREE.CylinderGeometry(r2, r2, m(l2), 48), grey);
+  s2.position.y = m(z2 + l2 / 2);
+  const s2band = new THREE.Mesh(new THREE.CylinderGeometry(r2 * 1.01, r2 * 1.01, m(0.5), 48), dark);
+  s2band.position.y = m(z2 + 0.25);
+  midStage.add(
+    s2,
+    s2band,
+    engineCluster(
+      spec.stages[1].arrangement,
+      spec.stages[1].mainNozzles,
+      r2,
+      m(1.2),
+      m(z2),
+      frame,
+      eng,
+    ),
+  );
+  root.add(midStage);
+
+  // Zefiro 9: drops at the third staging, under the AVUM.
+  const lastCoreStage = new THREE.Group();
+  const s3 = new THREE.Mesh(new THREE.CylinderGeometry(r3, r3, m(3.85), 48), grey);
+  s3.position.y = m(z3 + 3.85 / 2);
+  const s3band = new THREE.Mesh(new THREE.CylinderGeometry(r3 * 1.01, r3 * 1.01, m(0.4), 48), dark);
+  s3band.position.y = m(z3 + 0.2);
+  lastCoreStage.add(
+    s3,
+    s3band,
+    engineCluster(
+      spec.stages[2].arrangement,
+      spec.stages[2].mainNozzles,
+      r3,
+      m(0.8),
+      m(z3),
+      frame,
+      eng,
+    ),
+  );
+  root.add(lastCoreStage);
+
+  // AVUM / AVUM+: short liquid stage with the RD-843, inside the fairing.
+  const upperStage = new THREE.Group();
+  const avum = new THREE.Mesh(new THREE.CylinderGeometry(r3, r3, m(1.7), 48), white);
+  avum.position.y = m(av + 0.85);
+  upperStage.add(
+    avum,
+    engineCluster(
+      spec.stages[3].arrangement,
+      spec.stages[3].mainNozzles,
+      r3,
+      m(0.5),
+      m(av),
+      frame,
+      eng,
+    ),
+  );
+  root.add(upperStage);
+
+  const fairingBaseY = m(H - fairH);
+  const fair = ogiveFairing(root, white, fairingBaseY, m(fairH), fR, 0.5);
+  return {
+    root,
+    booster,
+    boosterPlumeAnchor: s1,
+    upperStage,
+    upperPlumeAnchor: s2,
+    finalPlumeAnchor: s3,
+    injectionPlumeAnchor: avum,
+    midStage,
+    lastCoreStage,
+    ...fair,
+    upperStageBaseY: avum.position.y,
+    fairingBaseY,
+    payloadMountY: m(av + 1.9),
+  };
+}
+
+/**
  * Ariane 6 — the 5.4 m Vulcain 2.1 core (LLPM), the Vinci upper stage (ULPM) and the 20 m
  * fairing, with two (A62) or four (A64) 3.4 m × 13.5 m P120C boosters. 63 m, 5.4 m, P120C and
  * fairing sizes from Wikipedia; the core / upper-stage split is estimated, not published.
@@ -4656,17 +4633,17 @@ function buranOrbiter(): { group: THREE.Group; fuselage: THREE.Mesh } {
 /**
  * Energia–Buran — the 7.75 m LH2/LOX core (four RD-0120) with four 3.92 m Zenit-derived
  * RD-170 strap-ons, Buran riding on the core's flank rather than on top. 58.765 m, 7.75 m core and
- * 39.46 m strap-ons from Wikipedia; the Buran dimensions (36.4 m, 24 m span) and its mounting
- * height are from memory, and the core's buff and the strap-ons' white are not photo-verified.
+ * 39.46 m strap-ons from Wikipedia; Buran is the /fleet orbiter (36.37 m, 23.92 m span) once
+ * preloaded; its mounting height is an estimate. The white core with its dark band and the white
+ * strap-ons are from photos of the flight hardware (2026-11-29).
  */
 function buildEnergia(vehLen: number): LauncherModel {
   const H = 58.765;
   const m = (x: number): number => vehLen * (x / H);
-  const coreMat = new THREE.MeshStandardMaterial({
-    color: 0xc98a4a,
-    roughness: 0.62,
-    metalness: 0.06,
-  });
+  // The core is white like the strap-ons, with a dark band over the intertank (Commons: the 1988
+  // rollout, Energia-rocket-transporter-1.jpg; the Energia in the MIK hangar; the 1:160 pad model).
+  const coreMat = heroWhite(0xe6e8e6);
+  const band = heroDark(0x3a3c3e);
   const white = heroWhite(0xeceff1);
   const frame = heroMetal(0xbfc4ca, 0.3);
   const dark = heroDark(0x1c1f24);
@@ -4692,35 +4669,86 @@ function buildEnergia(vehLen: number): LauncherModel {
     coreMat,
   );
   nose.position.y = m(51);
-  booster.add(stage, nose, ringFrames(r, m(6), m(49), 8, frame));
+  // The band from about 29 to 37 m (read off the hangar photo against the core's length; ESTIMATE).
+  const intertank = new THREE.Mesh(
+    new THREE.CylinderGeometry(r * 1.004, r * 1.004, m(8), 56),
+    band,
+  );
+  intertank.position.y = m(33);
+  booster.add(stage, nose, intertank, ringFrames(r, m(6), m(49), 8, frame));
   booster.add(engineCluster('quad', 4, r, m(4), m(4), frame, eng)); // four RD-0120
   root.add(booster);
 
+  // The strap-ons stand in two pairs, one on each flank of the core square to Buran (+z), not in
+  // an X. Measured off the orthographic bottom view of Wikipedia's Energia render (File:Energia
+  // Render 3 corrected.png, core 357 px = 7.75 m): every axis 5.9–6.0 m from the core's, one of
+  // each pair 12° off the flank line toward Buran, the other 31° away from it (4.4 m apart, a gap
+  // between them). Pointed noses; dark grey fairings on the outboard side over the top third and
+  // the base (the render's front and side views: 25.6–35.9 m and 0.6–14.9 m).
+  const toBuran = (12 * Math.PI) / 180;
+  const fromBuran = (31 * Math.PI) / 180;
+  const fairingMat = heroWhite(0xa3a8ad);
   const strapOnGroup = new THREE.Group();
-  for (const a of strapAngles(4)) {
-    const g = barrelStrapOn(
-      m(1.96),
-      m(3),
-      m(35.5),
-      m(39.46),
-      white,
-      engineCluster('quad', 4, m(1.96), m(3), 0, frame, eng), // four RD-170 chambers
-    );
+  for (const a of [toBuran, -fromBuran, Math.PI - toBuran, Math.PI + fromBuran]) {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(m(1.96), m(1.96), m(33.6), 32), white);
+    body.position.y = m(3 + 16.8);
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(m(1.96), m(3.66), 32), white);
+    nose.position.y = m(36.6 + 1.83);
+    const bells = engineCluster('quad', 4, m(1.96), m(3), 0, frame, eng); // four RD-170 chambers
+    bells.position.y = m(3);
+    g.add(body, nose, bells);
+    // outboard fairings, on the side away from the core (local +x after the group's turn)
+    for (const [y0, y1] of [
+      [25.6, 35.9],
+      [0.6, 14.9],
+    ]) {
+      const f = new THREE.Mesh(new THREE.BoxGeometry(m(1.4), m(y1 - y0), m(2.8)), fairingMat);
+      f.position.set(m(1.96 + 0.3), m((y0 + y1) / 2), 0);
+      g.add(f);
+    }
+    g.rotation.y = -a;
     const band = new THREE.Mesh(new THREE.CylinderGeometry(m(1.97), m(1.97), m(0.5), 40), dark);
     band.position.y = m(35.2);
     g.add(band);
     g.add(ringFrames(m(1.96), m(5), m(34), 4, frame));
-    g.position.set(Math.cos(a) * m(5.9), 0, Math.sin(a) * m(5.9));
+    g.position.set(Math.cos(a) * m(5.95), 0, Math.sin(a) * m(5.95));
     strapOnGroup.add(g);
   }
   root.add(strapOnGroup);
 
-  // Buran on the +z flank between the two front strap-ons, belly to the core.
+  // Buran on the +z flank between the two strap-on pairs, belly to the core. Preloaded, it is
+  // the /fleet orbiter (winged.ts frame: the fin tip's trailing corner at y 0, nose +y, belly +z),
+  // turned to face the core with its belly; its reference line sits 3.48 m off the core's skin,
+  // as the Shuttle's does off its tank (launcher-shuttle-stack.ts). The tail's height on the
+  // core is an ESTIMATE (the 1:160 pad model).
   const upperStage = new THREE.Group();
-  const { group: buran, fuselage } = buranOrbiter();
-  buran.scale.setScalar(vehLen / H);
-  buran.position.set(0, m(8), m(3.875 + 2.8 + 0.4));
-  upperStage.add(buran);
+  let fuselage: THREE.Object3D;
+  if (energiaOrbiter) {
+    const k = vehLen / H;
+    const mount = new THREE.Group();
+    mount.scale.setScalar(k);
+    const og = energiaOrbiter();
+    og.rotation.y = Math.PI;
+    og.position.set(0, 8, 3.875 + 3.48);
+    mount.add(og);
+    upperStage.add(mount);
+    // The plume anchor: a hidden box over the two orbital-engine bells in the tail.
+    const odu = new THREE.Mesh(
+      new THREE.BoxGeometry(3.6 * k, 1.4 * k, 1.4 * k),
+      new THREE.MeshBasicMaterial(),
+    );
+    odu.visible = false;
+    odu.position.set(0, (8 + 0.9) * k, (3.875 + 3.48 + 0.9) * k);
+    upperStage.add(odu);
+    fuselage = odu;
+  } else {
+    const coarse = buranOrbiter();
+    coarse.group.scale.setScalar(vehLen / H);
+    coarse.group.position.set(0, m(8), m(3.875 + 2.8 + 0.4));
+    upperStage.add(coarse.group);
+    fuselage = coarse.fuselage;
+  }
   for (const yy of [14, 34]) {
     const strut = new THREE.Mesh(new THREE.CylinderGeometry(m(0.3), m(0.3), m(0.7), 10), frame);
     strut.rotation.x = Math.PI / 2;
@@ -4751,6 +4779,8 @@ function buildEnergia(vehLen: number): LauncherModel {
     fairingBaseY: vehLen * 0.9,
     payloadMountY: m(26),
     strapOns: strapOnGroup,
+    strapOnsFallApart: true,
+    stageSepAt: [0, m(24), m(3.875 + 0.35)],
   };
 }
 
@@ -4879,13 +4909,17 @@ function buildN1(vehLen: number): LauncherModel {
   };
 }
 
-const BUILDERS: Record<string, (vehLen: number, boosterCount?: number) => LauncherModel> = {
+const BUILDERS: Record<
+  string,
+  (vehLen: number, boosterCount?: number, look?: LauncherLook) => LauncherModel
+> = {
   'falcon-9': buildFalcon9,
   starship: buildStarship,
   'saturn-v': buildSaturnV,
+  'saturn-v-skylab': buildSaturnVSkylab,
   'saturn-ib': buildSaturnIB,
-  'vostok-k': (v) => buildSoyuz(v),
-  'voskhod-11a57': (v) => buildSoyuz(v),
+  'vostok-k': (v) => buildSoyuz(v, 'vostok'),
+  'voskhod-11a57': (v) => buildSoyuz(v, 'vostok'),
   soyuz: (v) => buildSoyuz(v),
   'molniya-m': (v) => buildSoyuz(v, 'molniya'),
   'soyuz-fg-fregat': (v) => buildSoyuz(v, 'fregat'),
@@ -4943,6 +4977,9 @@ const BUILDERS: Record<string, (vehLen: number, boosterCount?: number) => Launch
   'new-glenn': buildNewGlenn,
   'proton-m-briz-m': buildProtonMBriz,
   antares: buildAntares,
+  spectrum: buildSpectrum,
+  vega: (v) => buildVegaFamily(v, 'vega'),
+  'vega-c': (v) => buildVegaFamily(v, 'vega-c'),
   'ariane-6': buildAriane6,
   vulcan: buildVulcan,
   'long-march-7': buildLongMarch7,
@@ -5142,6 +5179,7 @@ export function buildLauncherModel(
   launcherId: string | undefined,
   vehLen: number,
   boosterCount = 0,
+  look?: LauncherLook,
 ): LauncherModel {
   const build = launcherId ? BUILDERS[launcherId] : undefined;
   // Both the dedicated silhouettes and the generic body receive the profile's real
@@ -5149,7 +5187,7 @@ export function buildLauncherModel(
   // separable group and the scene jettisons them at strap-on burnout (Atlas V's
   // variable 1–5 AJ-60As; 0 = a boosterless variant). Builders that ignore the arg
   // model a fixed cluster (e.g. Soyuz's 4).
-  const model = build ? build(vehLen, boosterCount) : buildGeneric(vehLen, boosterCount);
+  const model = build ? build(vehLen, boosterCount, look) : buildGeneric(vehLen, boosterCount);
   closeAxisGaps(model, vehLen, launcherId);
   return model;
 }

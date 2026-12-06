@@ -8764,7 +8764,7 @@
       "pad_location": "NIIP-5",
       "image_credit": "-",
       "orrery_launcher_ref": null,
-      "orrery_mission_ref": null,
+      "orrery_mission_ref": "salyut-7",
       "orrery_launch_site_ref": "baikonur-200",
       "tier": "T3",
       "tier_reason": "standard",
@@ -21807,7 +21807,7 @@
       "pad_location": "NIIP-5",
       "image_credit": "-",
       "orrery_launcher_ref": null,
-      "orrery_mission_ref": null,
+      "orrery_mission_ref": "soyuz-t-13",
       "orrery_launch_site_ref": "baikonur-1-5",
       "tier": "T3",
       "tier_reason": "standard",
@@ -29626,7 +29626,7 @@
       "pad_name": "LC250",
       "pad_location": "NIIP-5",
       "image_credit": "Bad Polyus orientation at burn",
-      "orrery_launcher_ref": null,
+      "orrery_launcher_ref": "energia",
       "orrery_mission_ref": null,
       "tier": "T3",
       "tier_reason": "standard",
@@ -35309,8 +35309,8 @@
       "pad_name": "LC110L",
       "pad_location": "NIIP-5",
       "image_credit": "-",
-      "orrery_launcher_ref": null,
-      "orrery_mission_ref": null,
+      "orrery_launcher_ref": "energia",
+      "orrery_mission_ref": "buran-1k1",
       "tier": "T3",
       "tier_reason": "standard",
       "editorial_note": null,
@@ -35321,7 +35321,8 @@
           "role": "primary"
         }
       ],
-      "fetched_at": "2026-07-22T18:40:40.944Z"
+      "fetched_at": "2026-07-22T18:40:40.944Z",
+      "orrery_launch_site_ref": "baikonur-110"
     },
     "1988-11-18-tsiklon-2-us-pm-no-8l": {
       "id": "1988-11-18-tsiklon-2-us-pm-no-8l",

@@ -1,0 +1,54 @@
+{
+  "name": "Gaia",
+  "vehicle": "Soyuz-STB/Fregat-MT",
+  "payload": "Gaia, 2.034 kg beim Start: zwei Teleskope, die sich eine Fokalebene aus 106 CCDs teilen, hinter einem 10,5 m großen Sonnenschild",
+  "delta_v": "~12,5 km/s (zu einem Transfer in Richtung Sonne–Erde-L2; Schätzung)",
+  "type": "STERNKARTE DER MILCHSTRASSE · GEFLOGEN",
+  "first": "Schuf die laut ESA größte und genaueste 3D-Karte der Milchstraße",
+  "description": "Gaia, das Sternkartierungs-Observatorium der ESA, verließ Kourou in Französisch-Guayana am 19. Dezember 2013 um 09:12 UTC auf einer Soyuz mit einer Fregat-Oberstufe. Die Fregat zündete zweimal, mit einer Schubpause von etwa neun Minuten dazwischen, und setzte Gaia 42 Minuten nach dem Start auf dem Weg zum Punkt L2 des Systems Sonne–Erde aus, etwa 1,5 Millionen km hinter der Erde auf der sonnenabgewandten Seite. Etwa anderthalb Stunden nach dem Start hatte sich Gaia der Sonne zugewandt und in einer zehnminütigen automatischen Sequenz seinen 10,5 m großen Sonnenschild entfaltet, und am 20. Dezember glich ein Manöver von 23,5 m/s den Start aus. Anders als Webb und Euclid hatte Gaia am Ende eine große Zündung zu absolvieren: eine fast zweistündige Zündung in der Nacht des 7. Januar 2014 und eine kleine am 14. Januar, zusammen 166,3 m/s, brachten es in einen Lissajous-Orbit um L2. Von dort kartierte es fast zwei Milliarden Objekte, die meisten davon Sterne unserer Galaxis, und vermaß die Entfernungen und Bewegungen der meisten von ihnen, bis die ESA es im März 2025 abschaltete.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Soyuz-STB/Fregat-MT (VS06) von der ELS-Rampe, Kourou, 19. Dezember 2013, 09:12 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.001366,
+      "label": "BOOSTER TRENNEN SICH",
+      "note": "Die vier Zusatzbooster fielen 1 min 58 s nach dem Start ab.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.029155,
+      "label": "GAIA TRENNT SICH",
+      "note": "41 min 59 s nach dem Start, nach zwei Zündungen der Fregat.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0611,
+      "label": "SONNENSCHILD ENTFALTET",
+      "note": "In 10 min entfaltet, fertig etwa 88 min nach dem Start.",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "KURSKORREKTUR",
+      "note": "20. Dezember: 23,5 m/s, um den Start auszugleichen.",
+      "type": "nominal"
+    },
+    {
+      "met": 19.5,
+      "label": "L2-EINSCHWENKZÜNDUNG",
+      "note": "Nacht des 7. Januar 2014: eine fast zweistündige Zündung.",
+      "type": "nominal"
+    },
+    {
+      "met": 26.26,
+      "label": "EINSCHWENKEN ABGESCHLOSSEN",
+      "note": "14. Januar, gegen 15:30 UTC: insgesamt 166,3 m/s.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Fregat-Oberstufe"
+}

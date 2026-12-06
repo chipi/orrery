@@ -1,7 +1,7 @@
 {
   "name": "Vostok 5",
   "vehicle": "Vostok-K (8K72K)",
-  "payload": "4720 kg launch mass; single cosmonaut",
+  "payload": "4720 kg launch mass",
   "delta_v": "~9.4 km/s (LEO)",
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "Longest solo Earth-orbital flight — 4 days 23 hours, 81 orbits",

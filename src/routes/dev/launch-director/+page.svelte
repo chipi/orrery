@@ -7,7 +7,7 @@
   Query: launcher= (profile id, default falcon-9)  name= (flown variant, e.g. "Atlas V 541")
   mission= (seed + payload model id: artemis2, galileo, curiosity)  seed= (overrides the
   vehicle+mission seed)  mode=director|today  speed=1|5|20  light=midday|golden|dusk|night
-  cover=clear|scattered|deck|heavy  opening=tower_clear|pad_wide|overhead_drop|pad_dusk
+  cover=clear|scattered|deck|heavy  opening=tower_clear|pad_wide|overhead_drop|pad_dusk|straight_down
   utc=<ISO instant> (the real launch time: the light comes from the Sun at the pad then; else the
   mission's minute-precision net in launches-historic; real=0 forces the seeded light)
   reduced=1  cond=0 (no sky/cloud rig)  ui=0 (no overlay)  paused=1  t0=<flight s>  pr=<pixel ratio>.
@@ -18,6 +18,7 @@
   import { base } from '$app/paths';
   import { streamedUrl } from '$lib/asset-url';
   import { createAscentScene, VEHICLE_LENGTH_KM, type AscentScene } from '$lib/three/ascent-scene';
+  import { preloadLauncherModel } from '$lib/three/launcher-models';
   import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
   import { resolveLaunchGround } from '$lib/three/launch-ground';
   import {
@@ -123,6 +124,7 @@
         duration,
         endT: duration,
       });
+      await preloadLauncherModel(profile.id);
       const w = container.clientWidth;
       const h = container.clientHeight;
       const launchSite = profile.launchSite;

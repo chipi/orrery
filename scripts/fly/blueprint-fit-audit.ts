@@ -15,6 +15,9 @@ import { destinationPos, earthPos } from '../../src/lib/physics/transfer/mission
 import { labelToPlanetId } from '../../src/lib/fly-mission-apply';
 import { dateToSimDay } from '../../src/lib/sim-day';
 import type { DestinationId } from '../../src/lib/physics/transfer/lambert-grid.constants';
+import { loadHorizonsOrbitsFromDisk } from '../../src/lib/physics/ephemeris/horizons-orbits-disk';
+
+loadHorizonsOrbitsFromDisk();
 
 const DEFAULT = [
   'voyager-2',

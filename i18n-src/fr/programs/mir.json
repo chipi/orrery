@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir — la station en 3D",
     "/earth": "Terre — orbites, rendez-vous et sites de lancement",
     "/fleet?id=mir": "Flotte — la station spatiale Mir"
   },
@@ -111,6 +112,9 @@
     "The 1997 crises": {
       "note": "un incendie à bord puis la collision d'un cargo Progress qui a percé le module Spektr et dépressurisé une partie de la station — la pire collision qu'un équipage ait survécu en orbite",
       "name": "Les crises de 1997"
+    },
+    "mission:sts-71": {
+      "note": "le premier amarrage d'une navette spatiale à Mir — Atlantis a rejoint le module Kristall le 29 juin 1995, et l'équipage de Mir-19 a relevé Mir-18, dont Norman Thagard, Vladimir Dejourov et Guennadi Strekalov sont rentrés sur la navette"
     }
   }
 }

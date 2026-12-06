@@ -5,7 +5,7 @@
   "delta_v": "~7,2 km/s (crucero iónico + 9 asistencias gravitatorias + MOI)",
   "type": "ORBITADOR · ACTIVA",
   "first": "Primera misión conjunta Europa + Japón a un planeta; segunda nave espacial en orbitar Mercurio (después de Messenger)",
-  "description": "Misión conjunta ESA / JAXA a Mercurio, lanzada el 2018-10-20 — nombrada en honor del matemático italiano Giuseppe (Bepi) Colombo, quien diseñó la trayectoria de múltiples sobrevuelos de Mariner 10. El crucero de 8 años utiliza 9 asistencias gravitatorias (Tierra 2020, Venus 2020, Venus 2021, seguidas de seis sobrevuelos de Mercurio 2021–2025) más un empuje iónico-eléctrico continuo del Módulo de Transferencia a Mercurio para reducir el enorme gradiente gravitatorio solar entre las órbitas de la Tierra y Mercurio. Inserción en órbita de Mercurio 2026-11-21; las operaciones científicas comienzan a principios de 2027 tras la eyección del MTM y la separación de los dos orbitadores — el MPO de la ESA (superficie y composición planetaria) y el Mio de la JAXA (magnetosfera). También se planean pruebas de relatividad general mediante seguimiento de rango de radiociencia a través del intenso entorno de gravedad solar de Mercurio.",
+  "description": "Misión conjunta ESA / JAXA a Mercurio, lanzada el 2018-10-20 — nombrada en honor del matemático italiano Giuseppe (Bepi) Colombo, quien diseñó la trayectoria de múltiples sobrevuelos de Mariner 10. El crucero de 8 años utiliza 9 asistencias gravitatorias (Tierra 2020, Venus 2020, Venus 2021, seguidas de seis sobrevuelos de Mercurio 2021–2025) más un empuje iónico-eléctrico continuo del Módulo de Transferencia a Mercurio para reducir el enorme gradiente gravitatorio solar entre las órbitas de la Tierra y Mercurio. El MTM fue eyectado el 2026-09-03 y la pila entró en órbita de Mercurio el 2026-11-21; está previsto que los dos orbitadores — el MPO de la ESA (superficie y composición planetaria) y el Mio de la JAXA (magnetosfera) — se separen el 9 y 10 de diciembre de 2026, con operaciones científicas a partir de abril de 2027. También se planean pruebas de relatividad general mediante seguimiento de rango de radiociencia a través del intenso entorno de gravedad solar de Mercurio.",
   "events": [
     {
       "met": 0,
@@ -40,7 +40,7 @@
     {
       "met": 2954,
       "label": "INSERCIÓN EN ÓRBITA DE MERCURIO",
-      "note": "Eyección del MTM + separación del orbitador; las operaciones científicas comienzan a principios de 2027.",
+      "note": "En órbita el 21 de nov. de 2026; el MPO y el Mio se separan el 9–10 de dic. (previsto); ciencia desde abril de 2027.",
       "type": "info"
     }
   ],
@@ -48,7 +48,7 @@
     {
       "met": 1342,
       "label": "Mercurio n.º 2 — asistencia gravitatoria",
-      "description": "Máximo acercamiento de 200 km el 2022-06-23. El ∆v acumulado de las asistencias gravitatorias supera los 6 km/s en este paso: un trabajo que el motor químico y los propulsores eléctricos no habrían podido hacer solos con el presupuesto de propelente."
+      "description": "Máximo acercamiento de 200 km el 2022-06-23."
     },
     {
       "met": 1703,
@@ -63,12 +63,12 @@
     {
       "met": 2234,
       "label": "Mercurio n.º 5 — asistencia gravitatoria",
-      "description": "Máximo acercamiento previsto para el 2024-12-01. Penúltimo sobrevuelo de Mercurio: las dos últimas asistencias reducen la órbita a la geometría necesaria para la captura."
+      "description": "Máximo acercamiento de 37 626 km el 2024-12-01. Penúltimo sobrevuelo de Mercurio: las dos últimas asistencias reducen la órbita a la geometría necesaria para la captura."
     },
     {
       "met": 2272,
       "label": "Mercurio n.º 6 — asistencia gravitatoria",
-      "description": "Último sobrevuelo previsto para el 2025-01-08: el periodo orbital de la nave se parece lo bastante al de Mercurio para que la captura sea posible en la siguiente ventana de conjunción solar."
+      "description": "Último sobrevuelo el 2025-01-08. Un fallo de potencia de los propulsores detectado el 26 de abril de 2024 retrasó la llegada unos 11 meses y trasladó la inserción en órbita de diciembre de 2025 a noviembre de 2026."
     }
   ]
 }

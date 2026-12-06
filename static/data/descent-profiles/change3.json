@@ -6,6 +6,7 @@
     "lat": 44.12,
     "lon": -19.51
   },
+  "touchdownUtc": "2013-12-14T13:11:18Z",
   "entryState": {
     "altitudeM": 15000,
     "velocityMs": 1692,
@@ -41,7 +42,8 @@
     "brakingMaxThrustN",
     "approachFpaDeg",
     "params.hovers durations",
-    "beats.engine_cutoff"
+    "beats.engine_cutoff",
+    "afterTouchdown.beats.ramp_deploy"
   ],
   "provenance": [
     {
@@ -51,6 +53,18 @@
     {
       "l": "Chang'e-3 Mission — CNSA / NSSDC record",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2013-070A"
+    },
+    {
+      "l": "Touchdown time: Chang'e 3 landing, 21:11 Beijing time = 13:11 UTC (press reports of the CNSA announcement)",
+      "u": "https://en.wikipedia.org/wiki/Chang%27e_3"
+    },
+    {
+      "l": "Yutu on the lunar surface at 20:35 UTC on 14 December 2013, 7 h 24 min after the 13:11:18 UTC touchdown (Wikipedia; no primary source found); drawn as the ramp_deploy and rover_egress beats, the ramp-deploy moment an estimate",
+      "u": "https://en.wikipedia.org/wiki/Yutu_(rover)"
+    },
+    {
+      "l": "Touchdown 13:11:18 GMT (Spaceflight Now)",
+      "u": "https://spaceflightnow.com/china/change3/131216rover"
     }
   ],
   "beats": [
@@ -58,5 +72,20 @@
       "type": "engine_cutoff",
       "altM": 4
     }
-  ]
+  ],
+  "afterTouchdown": {
+    "holdS": 28,
+    "beats": [
+      {
+        "type": "ramp_deploy",
+        "afterS": 12,
+        "realAfterS": 25200
+      },
+      {
+        "type": "rover_egress",
+        "afterS": 20,
+        "realAfterS": 26622
+      }
+    ]
+  }
 }

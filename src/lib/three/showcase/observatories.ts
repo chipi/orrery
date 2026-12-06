@@ -180,6 +180,47 @@ function finish(g: THREE.Group, heightM: number): THREE.Group {
   return out;
 }
 
+/**
+ * The as-launched options of the Shuttle-deployed observatories (the /fly deploy scene): the
+ * appendages stowed, `userData` hooks to deploy them on the arm, and the RMS grapple fixture.
+ */
+export interface DeployableOpts {
+  asLaunched?: boolean;
+}
+
+/** An RMS grapple fixture on a face whose outward normal is +z: the plate, the grapple shaft and
+ *  the target. Returns the point the end effector closes on. */
+function grappleFixture(
+  g: THREE.Object3D,
+  M: Record<string, Mat>,
+  x: number,
+  y: number,
+  z: number,
+) {
+  const f = new THREE.Group();
+  f.position.set(x, y, z);
+  g.add(f);
+  box(f, M.aluDk, 0.5, 0.5, 0.04, 0, 0, 0.02);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.28, 8), M.alu);
+  shaft.rotation.x = Math.PI / 2;
+  shaft.position.z = 0.18;
+  f.add(shaft);
+  const cam = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.03, 12), M.black);
+  cam.rotation.x = Math.PI / 2;
+  cam.position.set(0.16, 0.16, 0.05);
+  f.add(cam);
+  const grip = new THREE.Object3D();
+  grip.name = 'grapple';
+  grip.position.z = 0.32;
+  f.add(grip);
+  return grip;
+}
+
+/** Slerp a pivot from its stowed quaternion to identity (deployed) by k. */
+function swing(pivot: THREE.Object3D, stowed: THREE.Quaternion, k: number): void {
+  pivot.quaternion.copy(stowed).slerp(new THREE.Quaternion(), Math.min(1, Math.max(0, k)));
+}
+
 function solarWing(g: THREE.Object3D): THREE.Group {
   const w = new THREE.Group();
   w.userData.solarArray = true;
@@ -198,8 +239,9 @@ export const HUBBLE_H = 13.2;
  * its doors; the crinkled silver light shield with the white aperture door hinged open; the two
  * rigid wings (SM3B) on their masts; the two high-gain antenna booms; the white aft nub.
  */
-export function buildHubble(): THREE.Group {
+export function buildHubble(opts: DeployableOpts = {}): THREE.Group {
   const M = mats();
+  const launched = !!opts.asLaunched;
   const g = new THREE.Group();
   // Aft shroud: 4.2 m across, polished, ribbed with panel lines.
   cyl(g, M.dark, 2.0, 2.0, 0, 0.18, 0, 0, 40);
@@ -270,8 +312,21 @@ export function buildHubble(): THREE.Group {
   hinge.add(door);
   box(hinge, M.alu, 2.8, 0.03, 0.05, 0, 0.04, 0.05);
   for (const x of [-1.1, 0, 1.1]) box(hinge, M.back, 0.04, 0.02, 2.8, x, 0.045, 1.55);
-  hinge.rotation.x = -1.3;
+  // As launched the door stayed shut until two days after the release (STS-31 report).
+  hinge.rotation.x = launched ? 0 : -1.3;
   add(g, hinge);
+
+  if (launched) {
+    buildHubble1990Appendages(g, M);
+    // Drawn at its own scale: the tube is 13.3 m from the aft bulkhead to the shut door (the
+    // STS-31 press kit's 43.5 ft).
+    const b = new THREE.Box3().setFromObject(g);
+    g.position.y = -b.min.y;
+    const out = new THREE.Group();
+    out.add(g);
+    out.userData = g.userData;
+    return out;
+  }
 
   // Rigid solar wings on masts at the junction of the shell and the equipment section.
   for (const s of [-1, 1]) {
@@ -306,6 +361,97 @@ export function buildHubble(): THREE.Group {
     box(g, M.gold, 0.14, 0.4, 0.14, s * 1.75, 9.8, 0);
   }
   return finish(g, HUBBLE_H);
+}
+
+/**
+ * Hubble as it went up on STS-31 (the STS-31 press kit): the first ESA roll-out solar arrays, each
+ * wing 2.4 x 12.1 m on a mast, 12.0 m across with both deployed; stowed they fold flat along the
+ * light shield, inside the 4.3 m stowed diameter. The two high-gain antenna booms stowed along the
+ * tube. The mast length (1.45 m) follows from those three figures; the drum, the bistem booms,
+ * the stowed positions and the fixture's place on the aft shroud are SCHEMATIC.
+ *
+ * userData: setArrays(k1, k2) (each wing 0 stowed .. 1 deployed: the mast swings out over the
+ * first quarter, the blankets roll out over the rest; k2 is solar array panel 2, the one that
+ * stuck), setAntennas(k), grapple (Object3D).
+ */
+function buildHubble1990Appendages(g: THREE.Group, M: Record<string, Mat>): void {
+  const MAST = 1.45;
+  const DRUM = 2.4;
+  const HALF = 12.1 / 2;
+  const wings: { pivot: THREE.Group; stowed: THREE.Quaternion; blankets: THREE.Object3D[] }[] = [];
+  for (const s of [-1, 1]) {
+    const pivot = solarWing(g);
+    pivot.position.set(s * 1.95, 6.35, 0);
+    box(pivot, M.alu, 0.4, 0.4, 0.4, 0, 0, 0);
+    strut(pivot, M.alu, V(0, 0, 0), V(s * MAST, 0, 0), 0.06, 8);
+    // the drum the two blankets roll off, along the mast's line
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, DRUM, 14), M.foilDk);
+    drum.rotation.z = Math.PI / 2;
+    drum.position.x = s * (MAST + DRUM / 2);
+    pivot.add(drum);
+    const blankets: THREE.Object3D[] = [];
+    for (const dir of [-1, 1]) {
+      const roll = new THREE.Group();
+      roll.position.set(s * (MAST + DRUM / 2), 0, 0);
+      pivot.add(roll);
+      const sheet = cellPanel(M, DRUM - 0.1, HALF, 6, 24);
+      sheet.position.y = (dir * HALF) / 2;
+      roll.add(sheet);
+      for (const ex of [-1, 1])
+        strut(
+          roll,
+          M.gold,
+          V(ex * (DRUM / 2 - 0.04), 0, 0.05),
+          V(ex * (DRUM / 2 - 0.04), dir * HALF, 0.05),
+          0.02,
+          5,
+        );
+      box(roll, M.alu, DRUM, 0.08, 0.1, 0, dir * HALF, 0);
+      blankets.push(roll);
+    }
+    // stowed: the wing turned flat along the tube (pointing forward, +y), beside the light shield
+    const stowed = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), s * (Math.PI / 2));
+    wings.push({ pivot, stowed, blankets });
+  }
+  const setArrays = (k1: number, k2 = k1): void => {
+    wings.forEach((w, i) => {
+      const k = i === 0 ? k1 : k2;
+      swing(w.pivot, w.stowed, k / 0.25);
+      const roll = Math.max(0.01, Math.min(1, (k - 0.25) / 0.75));
+      for (const b of w.blankets) b.scale.y = roll;
+    });
+  };
+  setArrays(0);
+
+  const antennas: { pivot: THREE.Group; stowed: THREE.Quaternion }[] = [];
+  for (const s of [-1, 1]) {
+    box(g, M.alu, 0.4, 0.4, 0.4, 0, 6.6, s * 2.12);
+    const pivot = new THREE.Group();
+    pivot.position.set(0, 6.6, s * 2.1);
+    g.add(pivot);
+    // the tip leans forward (+y) so the stowed dish tucks in against the tube
+    strut(pivot, M.alu, V(0, 0, 0), V(0, 0.5, s * 4.1), 0.045, 8);
+    const d = dish(M.shine, M.dark, 0.9);
+    d.position.set(0, 0.5, s * 4.1);
+    d.rotation.x = s * (Math.PI / 2 - 0.25);
+    pivot.add(d);
+    // stowed along the tube, the boom pointing forward
+    antennas.push({
+      pivot,
+      stowed: new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), -s * (Math.PI / 2)),
+    });
+  }
+  const setAntennas = (k: number): void => {
+    for (const a of antennas) swing(a.pivot, a.stowed, k);
+  };
+  setAntennas(0);
+  for (const s of [-1, 1]) {
+    cyl(g, M.alu, 0.07, 0.07, 6.9, 10.2, s * 1.75, 0, 8);
+    box(g, M.gold, 0.14, 0.4, 0.14, s * 1.75, 9.8, 0);
+  }
+  g.userData.setArrays = setArrays;
+  g.userData.setAntennas = setAntennas;
+  g.userData.grapple = grappleFixture(g, M, 0.9, 2.6, 2.1);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -376,6 +522,90 @@ function sunshieldLayer(
 }
 
 /**
+ * Webb's deployments after launch, [start, end] in days after the 12:20 UTC liftoff on
+ * 2021-12-25 (NASA Webb blog posts of each day; ESA for the solar array; sources and the UTC
+ * times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md). Where a post gives only the end,
+ * the start is estimated from the motion's usual length (the pallets take 18 to 20 min): both
+ * pallets, the momentum flap, layers 1 and 2 (layer 2's end too), layer 4 (no time published, placed on 4 Jan before layer 5), and the
+ * starboard wing (NASA's coverage from 14:00 UTC). The solar array's end is an estimate too.
+ */
+export const JWST_DEPLOY = {
+  solarArray: [0.0196, 0.0217],
+  palletFwd: [3.2368, 3.2507],
+  palletAft: [3.491, 3.5049],
+  tower: [4.1007, 4.3778],
+  flap: [5.055, 5.0694],
+  boomPort: [6.2569, 6.3951],
+  boomStbd: [6.466, 6.6201],
+  layers: [
+    [9.1111, 9.3528],
+    [9.3674, 9.4188],
+    [9.4361, 9.4854],
+    [9.95, 10.06],
+    [10.0903, 10.1938],
+  ],
+  secondary: [11.1056, 11.188],
+  wingPort: [13.0528, 13.2854],
+  wingStbd: [14.0694, 14.2479],
+} as const;
+
+/** How far a deployment has gone at `days`: 0 before its start, 1 after its end, eased between. */
+function deployK([a, b]: readonly [number, number], days: number): number {
+  const t = Math.min(1, Math.max(0, (days - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+}
+
+/** The model's moving parts, found by name after the /fly merge (named parts are kept). */
+interface JwstParts {
+  array: THREE.Object3D;
+  palletFwd: THREE.Object3D;
+  palletAft: THREE.Object3D;
+  sunshield: THREE.Object3D;
+  layers: THREE.Object3D[];
+  flap: THREE.Object3D;
+  ote: THREE.Object3D;
+  tower: THREE.Object3D;
+  secondary: THREE.Object3D;
+  lowerLeg: THREE.Object3D;
+  wingPort: THREE.Object3D;
+  wingStbd: THREE.Object3D;
+}
+
+/** Folded at launch to deployed by `days` after liftoff (JWST_DEPLOY). */
+function setJwstDeploy(p: JwstParts, days: number): void {
+  const k = (w: readonly [number, number]) => deployK(w, days);
+  p.array.rotation.x = (Math.PI / 2) * (1 - k(JWST_DEPLOY.solarArray));
+  p.palletFwd.rotation.z = (Math.PI / 2) * (1 - k(JWST_DEPLOY.palletFwd));
+  p.palletAft.rotation.z = (-Math.PI / 2) * (1 - k(JWST_DEPLOY.palletAft));
+  // The membranes ride folded in the pallets; each pallet lays its half out along the length,
+  // each mid-boom draws one side out across the width.
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const kf = k(JWST_DEPLOY.palletFwd);
+  p.sunshield.visible = days >= JWST_DEPLOY.palletFwd[0];
+  const xMax = lerp(1.3, 10.6, kf);
+  const xMin = -lerp(1.3, 10.6, k(JWST_DEPLOY.palletAft));
+  const zMin = -lerp(0.6, 7.1, k(JWST_DEPLOY.boomPort));
+  const zMax = lerp(0.6, 7.1, k(JWST_DEPLOY.boomStbd));
+  p.sunshield.scale.set((xMax - xMin) / 21.2, 1, (zMax - zMin) / 14.2);
+  p.sunshield.position.set((xMax + xMin) / 2, 0, (zMax + zMin) / 2);
+  // Slack, the layers lie together on the first; tensioned, each stands at its own height.
+  p.layers.forEach((m, i) => {
+    const kl = k(JWST_DEPLOY.layers[i]);
+    m.position.y = ((m.userData.slackDy as number) ?? 0) * (1 - kl);
+  });
+  p.flap.scale.y = lerp(0.05, 1, k(JWST_DEPLOY.flap));
+  const kt = k(JWST_DEPLOY.tower);
+  p.ote.position.y = -1.22 * (1 - kt);
+  p.tower.scale.y = lerp(0.16, 1, kt);
+  // The secondary mirror rides folded up above the primary and swings down onto its tripod.
+  const ks = k(JWST_DEPLOY.secondary);
+  p.secondary.rotation.x = -1.75 * (1 - ks);
+  p.lowerLeg.visible = ks > 0.97;
+  p.wingPort.rotation.y = (-Math.PI / 2) * (1 - k(JWST_DEPLOY.wingPort));
+  p.wingStbd.rotation.y = (Math.PI / 2) * (1 - k(JWST_DEPLOY.wingStbd));
+}
+
+/**
  * JWST: the five sunshield membranes (kite 21.2 × 14.2 m, purple-pink bound edges) over the
  * amber-wrapped bus; above them the 18 gold hexagons of the 6.5 m mirror (a centre of twelve and a
  * folded-out wing of three each side) on the black backplane, and the secondary mirror on its
@@ -400,12 +630,15 @@ export function buildJwst(): THREE.Group {
   }
   box(bus, M.black, 2.6, 0.1, 2.2, 0, 0.02, 0);
   // Fixed flat solar panel and the sun-side flap on the +z edge; both face the sun (down).
+  // Hinged at the bus's edge: it rode folded down against the bus until after separation.
   const pan = solarWing(bus);
+  pan.name = 'jwst-solar-array';
+  pan.position.set(0, 0.62, 1.3);
   const sp = cellPanel(M, 2.5, 3.4, 10, 14);
   sp.rotation.x = Math.PI / 2;
-  sp.position.set(0, 0.62, 2.9);
+  sp.position.set(0, 0, 1.6);
   pan.add(sp);
-  box(pan, M.alu, 0.1, 0.1, 1.4, 0, 0.6, 1.9);
+  box(pan, M.alu, 0.1, 0.1, 1.4, 0, -0.02, 0.6);
   // Small high-gain antenna and star trackers.
   const hga = dish(M.white, M.dark, 0.42);
   hga.position.set(-1.1, 1.62, -0.5);
@@ -415,30 +648,46 @@ export function buildJwst(): THREE.Group {
   for (const x of [0.5, 1.0]) box(bus, M.black, 0.3, 0.25, 0.3, x, 1.7, -0.7);
   add(g, bus);
 
-  // The unitised pallets and the tower through the sunshield.
+  // The unitised pallets, hinged at the bus (they rode folded up against the telescope), and the
+  // tower through the sunshield, which pushed the telescope 1.22 m up.
+  const pallets: THREE.Group[] = [];
   for (const s of [-1, 1]) {
-    box(g, M.gold, 1.2, 1.1, 2.2, s * 2.3, 1.55, 0);
-    box(g, M.black, 0.1, 0.8, 1.8, s * 2.95, 1.55, 0);
+    const pal = new THREE.Group();
+    pal.name = s > 0 ? 'jwst-pallet-fwd' : 'jwst-pallet-aft';
+    pal.position.set(s * 1.7, 1.55, 0);
+    box(pal, M.gold, 1.2, 1.1, 2.2, s * 0.6, 0, 0);
+    box(pal, M.black, 0.1, 0.8, 1.8, s * 1.25, 0, 0);
+    add(g, pal);
+    pallets.push(pal);
   }
-  cyl(g, M.dark, 0.55, 0.55, 1.55, 3.0, 0, 0, 12);
+  const tower = new THREE.Group();
+  tower.name = 'jwst-tower';
+  tower.position.y = 1.55;
+  cyl(tower, M.dark, 0.55, 0.55, 0, 1.45, 0, 0, 12);
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * Math.PI * 2 + 0.78;
     strut(
-      g,
+      tower,
       M.black,
-      V(Math.sin(a) * 0.9, 1.55, Math.cos(a) * 0.9),
-      V(Math.sin(a) * 0.45, 3.0, Math.cos(a) * 0.45),
+      V(Math.sin(a) * 0.9, 0, Math.cos(a) * 0.9),
+      V(Math.sin(a) * 0.45, 1.45, Math.cos(a) * 0.45),
       0.035,
       6,
     );
   }
+  add(g, tower);
 
   // Sunshield: five membranes stacked with the hot one nearest the bus, booms under them.
   const sun = new THREE.Group();
   sun.name = 'sunshield';
   const ys = [1.75, 1.98, 2.22, 2.46, 2.7];
-  ys.forEach((y, i) => {
-    sun.add(sunshieldLayer(M, y, 0.1 + i * 0.02, i + 3, i === 0 ? M.kapton : M.shield));
+  const layers = ys.map((y, i) => {
+    const layer = sunshieldLayer(M, y, 0.1 + i * 0.02, i + 3, i === 0 ? M.kapton : M.shield);
+    layer.name = `jwst-sunshield-layer-${i + 1}`;
+    // Slack before tensioning: lying a hand's width over the first layer.
+    layer.userData.slackDy = ys[0] + 0.03 * i - y;
+    sun.add(layer);
+    return layer;
   });
   strut(sun, M.black, V(0, 1.66, -7.1), V(0, 1.66, 7.1), 0.04, 6);
   strut(sun, M.black, V(-10.6, 1.66, 0), V(10.6, 1.66, 0), 0.04, 6);
@@ -446,10 +695,18 @@ export function buildJwst(): THREE.Group {
     box(sun, M.gold, 0.22, 0.12, 4.2, s * 10.7, 1.7, 0);
     box(sun, M.white, 0.5, 0.5, 0.5, s * 10.5, 1.75, 0);
   }
-  // Momentum-trim flap on the rear edge.
-  box(sun, M.foil, 3.4, 1.6, 0.04, 0, 2.5, -7.3);
-  strut(sun, M.black, V(0, 1.7, -7.1), V(0, 3.2, -7.3), 0.03, 6);
+  // Momentum-trim flap on the rear edge, folded flat until it swung up.
+  const flap = new THREE.Group();
+  flap.name = 'jwst-flap';
+  flap.position.set(0, 1.7, -7.3);
+  box(flap, M.foil, 3.4, 1.6, 0.04, 0, 0.8, 0);
+  strut(flap, M.black, V(0, 0, 0.2), V(0, 1.5, 0), 0.03, 6);
+  sun.add(flap);
   add(g, sun);
+  // The telescope rides the tower: it stood 1.22 m lower until the tower extended.
+  const ote = new THREE.Group();
+  ote.name = 'jwst-ote';
+  add(g, ote);
 
   // Telescope on the tower: the primary mirror group.
   const mir = new THREE.Group();
@@ -469,10 +726,14 @@ export function buildJwst(): THREE.Group {
   const backGeo = new THREE.CylinderGeometry(R, R, 0.18, 6);
   backGeo.rotateY(Math.PI / 6);
   backGeo.rotateX(Math.PI / 2);
+  // The wings fold about a hinge between the centre block and the outer column.
+  const HINGE_X = 1.735;
   const wingL = new THREE.Group();
   wingL.name = 'mirror-wing-left';
+  wingL.position.x = -HINGE_X;
   const wingR = new THREE.Group();
   wingR.name = 'mirror-wing-right';
+  wingR.position.x = HINGE_X;
   for (const [q, r] of cells) {
     const x = 1.5 * R * q * 1.012;
     const y = Math.sqrt(3) * R * (r + q / 2) * 1.012;
@@ -489,10 +750,11 @@ export function buildJwst(): THREE.Group {
     const back = new THREE.Mesh(backGeo, M.beryl);
     back.position.z = -0.1;
     s.add(back);
-    s.position.set(x, y, 0);
+    const wing = Math.abs(q) === 2 ? (q > 0 ? wingR : wingL) : null;
+    s.position.set(wing ? x - wing.position.x : x, y, 0);
     seg.push(s);
     // Outer columns (|x| beyond the centre block) are the wings.
-    (Math.abs(q) === 2 ? (q > 0 ? wingR : wingL) : mir).add(s);
+    (wing ?? mir).add(s);
   }
   // Wings: a hinge pivot at the centre block's edge (here already unfolded flat).
   mir.add(wingL, wingR);
@@ -507,30 +769,49 @@ export function buildJwst(): THREE.Group {
   box(mir, M.beryl, 3.0, 0.25, 0.3, 0, -3.6, -0.6);
   mir.position.set(0, CY, 0);
   mir.rotation.x = -0.1;
-  add(g, mir);
-  // Secondary mirror on the three-legged tripod.
+  add(ote, mir);
+  // Secondary mirror on the three-legged tripod, hinged at the two upper legs' feet.
   const tipZ = 7.2;
-  const tip = V(0, CY + 0.2, tipZ);
-  for (const [x, y] of [
-    [-2.55, 2.0],
-    [2.55, 2.0],
-    [0, -2.9],
-  ])
-    strut(g, M.black, V(x, CY + y, 0.1), tip, 0.055, 8);
+  const hinge = V(0, CY + 2.0, 0.1);
+  const smss = new THREE.Group();
+  smss.name = 'jwst-secondary';
+  smss.position.copy(hinge);
+  add(ote, smss);
+  const tip = V(0, CY + 0.2, tipZ).sub(hinge);
+  for (const x of [-2.55, 2.55]) strut(smss, M.black, V(x, 0, 0), tip, 0.055, 8);
+  const lowerLeg = new THREE.Group();
+  lowerLeg.name = 'jwst-secondary-lower-leg';
+  strut(lowerLeg, M.black, V(0, CY - 2.9, 0.1), V(0, CY + 0.2, tipZ), 0.055, 8);
+  add(ote, lowerLeg);
   const sec = new THREE.Group();
   cyl(sec, M.black, 0.5, 0.4, 0, 0.5, 0, 0, 16);
-  const sm = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.05, 20), M.mirror);
-  sm.rotation.x = Math.PI / 2;
-  sm.position.z = -0.0;
   sec.rotation.x = Math.PI / 2;
   sec.position.copy(tip);
   sec.position.z += 0.2;
-  add(g, sec);
-  sm.position.set(0, CY + 0.2, tipZ - 0.1);
+  add(smss, sec);
+  const sm = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.05, 20), M.mirror);
+  sm.position.copy(tip);
+  sm.position.z -= 0.1;
   sm.rotation.x = Math.PI / 2;
-  sm.material = M.mirror;
-  add(g, sm);
-  return finish(g, JWST_H);
+  add(smss, sm);
+  const out = finish(g, JWST_H);
+  const parts: JwstParts = {
+    array: pan,
+    palletFwd: pallets[1],
+    palletAft: pallets[0],
+    sunshield: sun,
+    layers,
+    flap,
+    ote,
+    tower,
+    secondary: smss,
+    lowerLeg,
+    wingPort: wingL,
+    wingStbd: wingR,
+  };
+  // /fly folds the observatory at launch and opens it on the real days (`deployCraftAt`).
+  out.userData.deployAt = (days: number) => setJwstDeploy(parts, days);
+  return out;
 }
 
 /** An n-sided wrap of crinkled foil sheets round the y axis, alternating two blankets. */
@@ -1194,8 +1475,9 @@ export const COMPTON_H = 5.0;
  * OSSE box, the domed COMPTEL and EGRET cylinders) and the BATSE detector modules on the
  * corners; the two long four-panel wings on truss booms; the dish on its boom.
  */
-export function buildCompton(): THREE.Group {
+export function buildCompton(opts: DeployableOpts = {}): THREE.Group {
   const M = mats();
+  const launched = !!opts.asLaunched;
   const g = new THREE.Group();
   const lt = mat(0xcfd3d9, 0.5, 0.4, true);
   // Bus deck.
@@ -1249,6 +1531,16 @@ export function buildCompton(): THREE.Group {
         const b = box(g, M.alu, 0.75, 0.12, 0.75, sx * 2.25, y, sz * 1.85);
         b.rotation.set(sz * 0.4, 0, -sx * 0.4);
       }
+  if (launched) {
+    buildCompton1991Appendages(g, M);
+    const b = new THREE.Box3().setFromObject(g);
+    g.scale.setScalar(COMPTON_H / (b.max.y - b.min.y));
+    g.position.y = -b.min.y * g.scale.y;
+    const out = new THREE.Group();
+    out.add(g);
+    out.userData = g.userData;
+    return out;
+  }
   // Solar wings: a truss boom and four flat panels each, facing up.
   for (const s of [-1, 1]) {
     const wing = solarWing(g);
@@ -1278,6 +1570,71 @@ export function buildCompton(): THREE.Group {
   d.rotation.set(0.3, 0, 0.4);
   add(g, d);
   return finish(g, COMPTON_H);
+}
+
+/**
+ * Compton as it went up on STS-37: each wing folded at mid-span and stood up against the deck
+ * (inner half up, outer half folded back down beside it), the high-gain dish boom folded up
+ * against the -x side. The folds, their angles and the fixture's place are SCHEMATIC (the STS-37
+ * report: two solar array deployments, then the high-gain antenna that would not deploy).
+ *
+ * userData: setArrays(k), setAntenna(k) (0 stowed .. 1 deployed), grapple (Object3D).
+ */
+function buildCompton1991Appendages(g: THREE.Group, M: Record<string, Mat>): void {
+  const HALF = 3.9;
+  const wings: { root: THREE.Group; fold: THREE.Group; s: number }[] = [];
+  for (const s of [-1, 1]) {
+    const root = solarWing(g);
+    root.position.set(s * 2.3, 1.3, 0);
+    strut(root, M.white, V(0, 0, 0), V(s * HALF, 0, 0), 0.05, 6);
+    strut(root, M.white, V(s * 0.2, 0, 1.0), V(s * HALF, 0, 1.0), 0.03, 5);
+    const fold = new THREE.Group();
+    fold.position.x = s * HALF;
+    root.add(fold);
+    strut(fold, M.white, V(0, 0, 0), V(s * HALF, 0, 0), 0.05, 6);
+    strut(fold, M.white, V(0, 0, 1.0), V(s * (HALF - 0.3), 0, 1.0), 0.03, 5);
+    for (let i = 0; i < 4; i++) {
+      const p = cellPanel(M, 1.8, 2.7, 8, 12);
+      p.rotation.x = -Math.PI / 2;
+      const x = 1.2 + i * 1.9;
+      if (i < 2) {
+        p.position.set(s * x, 0.06, 0);
+        root.add(p);
+      } else {
+        p.position.set(s * (x - HALF), 0.06, 0);
+        fold.add(p);
+      }
+    }
+    wings.push({ root, fold, s });
+  }
+  const setArrays = (k: number): void => {
+    const c = Math.min(1, Math.max(0, k));
+    const up = Math.min(1, c / 0.5);
+    const out = Math.min(1, Math.max(0, (c - 0.5) / 0.5));
+    for (const w of wings) {
+      w.root.rotation.z = w.s * (Math.PI / 2) * (1 - up);
+      w.fold.rotation.z = -w.s * Math.PI * 0.97 * (1 - out);
+    }
+  };
+  setArrays(0);
+  const pivot = new THREE.Group();
+  pivot.position.set(-1.9, 0.6, 1.5);
+  g.add(pivot);
+  strut(pivot, M.white, V(0, 0, 0), V(-1.7, -0.2, 1.9), 0.05, 6);
+  const d = dish(M.white, M.dark, 0.55);
+  d.position.set(-1.7, -0.2, 1.9);
+  d.rotation.set(0.3, 0, 0.4);
+  pivot.add(d);
+  // stowed: the boom turned up along the -x, +z corner of the deck
+  const stowed = new THREE.Quaternion().setFromUnitVectors(
+    V(-1.7, -0.2, 1.9).normalize(),
+    V(-0.15, 1, 0.05).normalize(),
+  );
+  const setAntenna = (k: number): void => swing(pivot, stowed, k);
+  setAntenna(0);
+  g.userData.setArrays = setArrays;
+  g.userData.setAntenna = setAntenna;
+  g.userData.grapple = grappleFixture(g, M, 0.9, 0.9, 1.78);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1439,6 +1796,307 @@ export function buildSpektrRg(): THREE.Group {
     strut(right, M.aluDk, V(dx, -1.15, -0.05), V(dx, 1.15, -0.05), 0.025, 5);
   beam(right, M.aluDk, V(-1.5, -1.15, -0.05), V(1.5, 1.15, -0.05), 0.04, 0.04);
   return finish(g, SRG_H);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Nancy Grace Roman Space Telescope
+// ---------------------------------------------------------------------------------------------
+
+/** 12.7 m: NASA's FAQ. Another NASA page gives 12.8 m with the cover up; the two conflict. */
+export const ROMAN_H = 12.7;
+
+/**
+ * Roman as deployed. From the sourced note (docs/wip/2026-11-26-roman-spherex-sourced.md):
+ * about 12.7 m tall, over 4.4 m wide across the solar panels, a barrel-shaped optical tube around
+ * the 2.4 m primary mirror, the Wide Field Instrument and the Coronagraph behind it, a bus 2.5 m
+ * wide and 2 m tall, a Solar Array Sun Shield that doubles as thermal shield, a lower instrument
+ * sun shade, a deployable aperture cover and a high-gain antenna.
+ * SCHEMATIC, not sourced: the barrel's diameter and ring spacing, the cover's size and hinge
+ * angle, the panel layout and tilt, the antenna boom and dish size, every strut, thruster and box
+ * on the bus and the instrument carrier, and all colours.
+ */
+export function buildRoman(): THREE.Group {
+  const M = mats();
+  const g = new THREE.Group();
+  const baff = mat(0xe4e3de, 0.25, 0.5);
+  baff.side = THREE.DoubleSide;
+  const skirt = mat(0xb9bdc4, 0.55, 0.32, true);
+
+  // Launch-adapter ring and the bus: 2.5 m wide, 2 m tall, wrapped in silver and amber blankets.
+  cyl(g, M.alu, 1.0, 1.0, 0, 0.15, 0, 0, 32);
+  box(g, M.dark, 2.5, 2.0, 2.5, 0, 1.15, 0);
+  for (const s of [-1, 1]) {
+    const f = foilSheet(s > 0 ? M.foilDk : M.kapton, 2.5, 1.9, 0.04);
+    f.position.set(0, 1.15, s * 1.27);
+    f.rotation.y = s > 0 ? 0 : Math.PI;
+    add(g, f);
+    const f2 = foilSheet(s > 0 ? M.kapton : M.foilDk, 2.5, 1.9, 0.04);
+    f2.position.set(s * 1.27, 1.15, 0);
+    f2.rotation.y = s * (Math.PI / 2);
+    add(g, f2);
+  }
+  box(g, M.alu, 2.6, 0.08, 2.6, 0, 2.18, 0);
+  box(g, M.alu, 2.6, 0.08, 2.6, 0, 0.14, 0);
+  // Radiator plates and avionics boxes on the shaded (-x) side, thrusters on the corners.
+  box(g, M.white, 0.04, 1.5, 1.8, -1.3, 1.2, 0);
+  for (let i = 0; i < 5; i++) box(g, M.cream, 0.02, 1.5, 0.03, -1.33, 1.2, -0.72 + i * 0.36);
+  box(g, M.black, 0.3, 0.22, 0.22, 1.1, 2.3, 1.2);
+  box(g, M.black, 0.3, 0.22, 0.22, -1.1, 2.3, 1.2);
+  for (const [x, z] of [
+    [1.2, 1.2],
+    [-1.2, 1.2],
+    [1.2, -1.2],
+    [-1.2, -1.2],
+  ] as [number, number][]) {
+    const th = cyl(g, M.black, 0.05, 0.12, 0.15, 0.4, x * 1.04, z * 1.04, 10);
+    th.rotation.z = x > 0 ? -0.5 : 0.5;
+  }
+
+  // Instrument carrier: the Wide Field Instrument and the Coronagraph behind the primary mirror.
+  box(g, M.aluDk, 2.4, 0.3, 2.4, 0, 2.4, 0);
+  box(g, M.dark, 1.5, 0.95, 1.5, -0.3, 2.95, 0.1);
+  box(g, M.black, 0.8, 0.7, 0.8, 0.75, 2.85, -0.5);
+  box(g, M.white, 0.9, 0.04, 1.2, -0.3, 3.45, 0.1);
+  for (const [x, z] of [
+    [1.15, 1.15],
+    [-1.15, 1.15],
+    [1.15, -1.15],
+    [-1.15, -1.15],
+  ] as [number, number][])
+    strut(g, M.alu, V(x, 2.5, z), V(x * 1.25, 3.7, z * 1.25), 0.05, 6);
+
+  // Lower instrument sun shade: a flared foil skirt around the base of the barrel.
+  foilTube(g, skirt, 1.75, 2.05, 3.0, 4.9, 0.05, 0, 0, 36);
+  band(g, M.alu, 1.75, 3.0, 0.06);
+  band(g, M.alu, 2.05, 4.9, 0.06);
+
+  // Outer barrel assembly: the long optical tube around the 2.4 m primary mirror.
+  const y0 = 3.7;
+  const y1 = 10.7;
+  cyl(g, baff, 1.55, 1.55, y0, y1, 0, 0, 48, true);
+  const bore = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.5, 1.5, y1 - y0, 48, 1, true),
+    Object.assign(mat(0x08090b, 0.3, 0.8), { side: THREE.BackSide }),
+  );
+  bore.position.y = (y0 + y1) / 2;
+  add(g, bore);
+  for (let i = 0; i <= 7; i++) band(g, M.alu, 1.57, y0 + i * 1.0, 0.07);
+  seams(g, M.white, 1.55, y0, y1, 14);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.06, 8, 48), M.white);
+  rim.rotation.x = Math.PI / 2;
+  rim.position.y = y1;
+  add(g, rim);
+  // Inside: the 2.4 m primary mirror (gold) low in the tube, the secondary on three struts.
+  cyl(g, M.mirror, 1.2, 1.2, 4.5, 4.6, 0, 0, 48);
+  cyl(g, M.dark, 0.25, 0.25, 4.5, 4.62, 0, 0, 16);
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    const seg = box(g, M.gold, 0.03, 0.02, 0.6, 0, 4.61, 0);
+    seg.position.set(Math.sin(a) * 0.75, 4.61, Math.cos(a) * 0.75);
+    seg.rotation.y = a;
+  }
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2 + Math.PI / 6;
+    strut(g, M.black, V(Math.sin(a) * 1.5, 9.9, Math.cos(a) * 1.5), V(0, 9.9, 0), 0.04, 6);
+  }
+  cyl(g, M.mirror, 0.3, 0.3, 9.75, 9.8, 0, 0, 24);
+  cyl(g, M.dark, 0.1, 0.1, 9.8, 10.1, 0, 0, 12);
+  // Tube-to-carrier struts.
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+    strut(
+      g,
+      M.aluDk,
+      V(Math.sin(a) * 1.55, y0 - 0.05, Math.cos(a) * 1.55),
+      V(Math.sin(a) * 1.7, 3.0, Math.cos(a) * 1.7),
+      0.04,
+      6,
+    );
+  }
+
+  // Deployable aperture cover, raised on a hinge on the back rim, tipped up and away.
+  const hinge = new THREE.Group();
+  hinge.position.set(0, y1, -1.5);
+  hinge.rotation.x = -(35 * Math.PI) / 180;
+  add(g, hinge);
+  box(hinge, baff, 3.0, 2.4, 0.07, 0, 1.2, 0);
+  const outer = foilSheet(M.foil, 2.9, 2.3, 0.03);
+  outer.position.set(0, 1.2, -0.05);
+  outer.rotation.y = Math.PI;
+  add(hinge, outer);
+  for (const x of [-1.0, 0, 1.0]) box(hinge, M.alu, 0.06, 2.3, 0.07, x, 1.2, 0.05);
+  for (const x of [-1.2, 0, 1.2])
+    cyl(hinge, M.aluDk, 0.06, 0.06, -0.05, 0.1, x, 0, 8).rotation.z = Math.PI / 2;
+  for (const s of [-1, 1])
+    strut(g, M.aluDk, V(s * 1.45, y1 - 0.2, -0.5), V(s * 1.2, y1 + 1.0, -2.2), 0.035, 6);
+
+  // Solar Array Sun Shield on the sun side (+z): a centre panel and two angled wings, leaning
+  // back toward the barrel, doubling as the thermal shield.
+  const arr = solarWing(g);
+  const sun = new THREE.Group();
+  sun.position.set(0, 5.3, 2.05);
+  sun.rotation.x = -0.1;
+  arr.add(sun);
+  const mid = cellPanel(M, 2.8, 5.8, 14, 29);
+  sun.add(mid);
+  for (const s of [-1, 1]) {
+    const hg = new THREE.Group();
+    hg.position.set(s * 1.4, 0, 0);
+    hg.rotation.y = -s * 0.5;
+    sun.add(hg);
+    const wing = cellPanel(M, 0.9, 5.8, 4, 29);
+    wing.position.x = s * 0.45;
+    hg.add(wing);
+    box(hg, M.aluDk, 0.06, 5.8, 0.09, 0, 0, 0);
+  }
+  box(sun, M.aluDk, 3.0, 0.1, 0.12, 0, 2.95, 0);
+  box(sun, M.aluDk, 3.0, 0.1, 0.12, 0, -2.95, 0);
+  for (const x of [-1.0, 1.0]) {
+    strut(arr, M.alu, V(x, 2.2, 1.2), V(x * 0.95, 3.3, 1.99), 0.04, 6);
+    strut(arr, M.alu, V(x, 4.4, 1.5), V(x * 0.95, 5.3, 2.03), 0.04, 6);
+  }
+
+  // High-gain antenna on a boom off the shaded side of the bus.
+  strut(g, M.aluDk, V(-1.25, 1.7, -0.8), V(-1.7, 2.9, -1.4), 0.045, 8);
+  const ant = dish(M.white, M.dark, 0.45);
+  ant.position.set(-1.7, 2.95, -1.4);
+  ant.rotation.z = Math.PI / 2 - 0.35;
+  add(g, ant);
+
+  return finish(g, ROMAN_H);
+}
+
+// ---------------------------------------------------------------------------------------------
+// SPHEREx
+// ---------------------------------------------------------------------------------------------
+
+export const SPHEREX_H = 2.6;
+
+/**
+ * SPHEREx. From the sourced note: 2.6 m tall, 3.2 m wide; three concentric conical photon shields
+ * (reflective aluminium sheets round honeycomb aluminium, about 19 mm thick) forming a stack 1.7 m
+ * tall and 3.2 m across; a 20 cm telescope tilted inside; the BAE Systems bus below; a solar array
+ * of 2.67 x 1.02 m.
+ * SCHEMATIC, not sourced: each cone's own radii and height inside the stack, the spokes and
+ * support struts, the bus's shape and fittings, where and at what angle the solar panel is
+ * mounted, the telescope's tilt and tube, and all colours.
+ */
+export function buildSpherex(): THREE.Group {
+  const M = mats();
+  const g = new THREE.Group();
+  const sheet = mat(0xdcdfe4, 0.65, 0.22);
+  sheet.side = THREE.DoubleSide;
+  const sheetIn = mat(0xeef0f3, 0.7, 0.16);
+  sheetIn.side = THREE.DoubleSide;
+
+  // Bus (0 to 0.9 m): the BAE Systems box in amber and silver blankets on a launch ring.
+  cyl(g, M.alu, 0.9, 0.9, 0, 0.06, 0, 0, 32);
+  prism(g, M.dark, 8, 0.78, 0.78, 0.06, 0.88);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const f = foilSheet(i % 2 ? M.foilDk : M.kapton, 0.58, 0.76, 0.02);
+    f.position.set(Math.sin(a) * 0.72, 0.47, Math.cos(a) * 0.72);
+    f.rotation.y = a;
+    add(g, f);
+  }
+  band(g, M.alu, 0.8, 0.88, 0.05);
+  band(g, M.alu, 0.8, 0.06, 0.05);
+  box(g, M.white, 0.5, 0.35, 0.03, 0, 0.45, -0.77);
+  box(g, M.black, 0.16, 0.12, 0.12, 0.45, 0.8, 0.5);
+  box(g, M.black, 0.16, 0.12, 0.12, -0.45, 0.8, 0.5);
+  const sd = dish(M.white, M.dark, 0.14);
+  sd.position.set(-0.55, 0.9, -0.5);
+  sd.rotation.z = 0.5;
+  add(g, sd);
+  for (const [x, z] of [
+    [0.7, 0.3],
+    [-0.7, 0.3],
+  ] as [number, number][])
+    cyl(g, M.black, 0.03, 0.06, 0.02, 0.18, x, z, 8);
+
+  // Solar panel 2.67 x 1.02 m, fixed to the bus and sloping outward on the sun side.
+  const arr = solarWing(g);
+  const pan = cellPanel(M, 2.67, 1.02, 12, 5);
+  pan.position.set(0, 0.5, 1.2);
+  pan.rotation.x = -Math.PI / 4;
+  arr.add(pan);
+  for (const x of [-0.8, 0.8]) strut(arr, M.alu, V(x, 0.84, 0.74), V(x, 0.7, 0.95), 0.025, 6);
+
+  // The photon shields: three concentric cones, widest at the top, stack 0.9 to 2.6 m (1.7 m).
+  const cones: [number, number, number, number, number][] = [
+    // rBase, rTop, yBase, yTop, which
+    [0.82, 1.6, 0.9, 2.2, 0],
+    [0.72, 1.4, 0.95, 2.4, 1],
+    [0.62, 1.18, 1.0, 2.6, 2],
+  ];
+  for (const [r0, r1, ya, yb, k] of cones) {
+    cyl(g, k === 2 ? sheetIn : sheet, r0, r1, ya, yb, 0, 0, 64, true);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(r1, 0.02, 8, 64), M.aluDk);
+    lip.rotation.x = Math.PI / 2;
+    lip.position.y = yb;
+    add(g, lip);
+    const foot = new THREE.Mesh(new THREE.TorusGeometry(r0, 0.02, 8, 48), M.aluDk);
+    foot.rotation.x = Math.PI / 2;
+    foot.position.y = ya;
+    add(g, foot);
+    // Honeycomb ribs between the sheets, seen as a few spaced radial seams along the cone.
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      beam(
+        g,
+        M.alu,
+        V(Math.sin(a) * r0, ya, Math.cos(a) * r0),
+        V(Math.sin(a) * r1, yb, Math.cos(a) * r1),
+        0.02,
+        0.014,
+      );
+    }
+  }
+  // Spokes tie the cones together just below the outer rim.
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + Math.PI / 12;
+    const sx = Math.sin(a);
+    const sz = Math.cos(a);
+    beam(g, M.aluDk, V(sx * 1.04, 2.2, sz * 1.04), V(sx * 1.31, 2.2, sz * 1.31), 0.03, 0.02);
+    beam(g, M.aluDk, V(sx * 1.31, 2.2, sz * 1.31), V(sx * 1.6, 2.2, sz * 1.6), 0.03, 0.02);
+  }
+  // Struts from the bus rim up to the outermost cone's base.
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    strut(
+      g,
+      M.alu,
+      V(Math.sin(a) * 0.6, 0.86, Math.cos(a) * 0.6),
+      V(Math.sin(a) * 0.8, 0.95, Math.cos(a) * 0.8),
+      0.025,
+      6,
+    );
+  }
+
+  // The 20 cm telescope, tilted, inside the innermost cone: tube, aperture ring, baffle cone.
+  const tel = new THREE.Group();
+  tel.position.set(0, 1.0, 0);
+  tel.rotation.set(0.14, 0, -0.1);
+  add(g, tel);
+  cyl(tel, M.dark, 0.14, 0.14, 0, 0.9, 0, 0, 20);
+  cyl(tel, M.black, 0.1, 0.12, 0.88, 0.91, 0, 0, 20);
+  cyl(tel, M.aluDk, 0.18, 0.2, 0.62, 0.9, 0, 0, 20, true);
+  band(tel, M.alu, 0.2, 0.9, 0.03);
+  box(tel, M.cell, 0.12, 0.1, 0.12, 0.17, 0.2, 0);
+  box(tel, M.white, 0.2, 0.02, 0.2, 0, 0.0, 0);
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2;
+    strut(
+      g,
+      M.aluDk,
+      V(Math.sin(a) * 0.56, 1.0, Math.cos(a) * 0.56),
+      V(Math.sin(a) * 0.12, 1.1, Math.cos(a) * 0.12),
+      0.02,
+      6,
+    );
+  }
+
+  return finish(g, SPHEREX_H);
 }
 
 const WIKI = (page: string, what: string): ShowcaseRef => ({
@@ -1610,6 +2268,53 @@ export const SHOWCASE: Record<string, ShowcaseModel> = {
     refs: [
       WIKI('Spektr-RG', 'Spektr-RG: eROSITA, ART-XC, Navigator bus'),
       COMMONS('Spektr-RG_payloads.png', 'Spektr-RG payloads render'),
+    ],
+  },
+  roman: {
+    build: buildRoman,
+    heightM: ROMAN_H,
+    diameterM: 3.2,
+    refs: [
+      {
+        l: 'NASA Roman FAQ — 12.7 m long, more than 4.4 m wide with the solar panels deployed',
+        u: 'https://science.nasa.gov/mission/roman-space-telescope/frequently-asked-questions',
+      },
+      {
+        l: 'NASA SVS 14997 — Roman deployed (drone footage): over 42 ft, 12.8 m with the cover up; panels 4.3 m',
+        u: 'https://svs.gsfc.nasa.gov/14997',
+      },
+      {
+        l: 'NASA — Roman observatory: 2.4 m primary mirror, barrel-shaped optical tube',
+        u: 'https://science.nasa.gov/mission/roman-space-telescope/roman-observatory',
+      },
+      {
+        l: 'NASA — Roman launch: Solar Array Sun Shield doubles as thermal shield',
+        u: 'https://science.nasa.gov/mission/roman-space-telescope/roman-launch/',
+      },
+      COMMONS(
+        'NASA%27s_Nancy_Grace_Roman_Space_Telescope-_Systems,_Assemble!_(SVS14693).jpg',
+        'Roman visualization (the silhouette)',
+      ),
+    ],
+  },
+  spherex: {
+    build: buildSpherex,
+    heightM: SPHEREX_H,
+    diameterM: 3.2,
+    refs: [
+      {
+        l: 'NASA/JPL SPHEREx quick facts — 2.6 m tall, 3.2 m wide and deep, 502 kg',
+        u: 'https://www.jpl.nasa.gov/press-kits/spherex/quick-facts/',
+      },
+      {
+        l: 'NASA/JPL SPHEREx spacecraft — three concentric photon shields (stack 1.7 m x 3.2 m), 20 cm telescope, solar array 2.67 x 1.02 m',
+        u: 'https://www.jpl.nasa.gov/press-kits/spherex/mission-overview/spacecraft/',
+      },
+      COMMONS(
+        'SPHEREx%E2%80%99s_Concentric_Cones.jpg',
+        'SPHEREx concentric cones (NASA/JPL-Caltech/BAE Systems)',
+      ),
+      COMMONS('SPHEREx_telescope_and_detectors.jpg', 'SPHEREx telescope and detectors'),
     ],
   },
 };

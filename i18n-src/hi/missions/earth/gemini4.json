@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "जेम्स मैकडिविट", "surname": "मैकडिविट" },
+    { "name": "एड व्हाइट", "surname": "व्हाइट" }
+  ],
   "name": "Gemini 4 / GT-4",
   "vehicle": "Titan II GLV (GT-4)",
-  "payload": "Gemini 4; जेम्स मैकडिविट और एडवर्ड व्हाइट",
+  "payload": "Gemini 4",
   "delta_v": "~7.8 km/s (LEO)",
   "type": "मानवयुक्त पृथ्वी-कक्षा · उड़ान पूर्ण",
   "first": "पहली अमेरिकी अंतरिक्ष सैर (एड व्हाइट)",

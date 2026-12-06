@@ -1,7 +1,10 @@
 {
+  "crew": [
+    { "name": "Gus Grissom", "surname": "Grissom" }
+  ],
   "name": "Liberty Bell 7 / MR-4",
   "vehicle": "Mercury-Redstone 4 (MR-4)",
-  "payload": "Cápsula Mercury n.º 11 (1832 kg); Gus Grissom",
+  "payload": "Cápsula Mercury n.º 11 (1832 kg)",
   "delta_v": "~2,3 km/s (suborbital)",
   "type": "VUELO SUBORBITAL TRIPULADO · REALIZADA",
   "first": "Segundo vuelo suborbital estadounidense; un fallo en la escotilla perdió la cápsula (recuperada en 1999)",

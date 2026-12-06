@@ -1,7 +1,12 @@
 {
+  "crew": [
+    { "name": "ジェラルド・カー", "surname": "カー" },
+    { "name": "エドワード・ギブソン", "surname": "ギブソン" },
+    { "name": "ウイリアム・ポーグ", "surname": "ポーグ" }
+  ],
   "name": "Skylab 4",
   "vehicle": "Saturn IB (SA-208)",
-  "payload": "打上げ質量20847 kg；CSM-118＋乗員3名",
+  "payload": "打上げ質量20847 kg；CSM-118",
   "delta_v": "~9.4 km/s（低軌道）",
   "type": "有人宇宙ステーション乗員 · 飛行済み",
   "first": "最長のSkylab滞在——84日間、コホーテク彗星を観測、議論となった「Skylabストライキ」の休息日",

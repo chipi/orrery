@@ -25,6 +25,66 @@
       "justification": "Artist concept of Mariner 2 in space, the same picture as the mission hero. No photograph of the flown spacecraft in flight exists; the gallery's photographs show a ground engineering model. The operator approved the staged hero candidates on 2026-11-15.",
       "reviewer": "chipi",
       "decided_at": "2026-11-15"
+    },
+    {
+      "scope": "/images/missions/soyuz-t-15/01",
+      "justification": "A NASA line drawing (Portree, Mir Hardware Heritage) of Salyut 7 with Cosmos 1686 and a Soyuz T-15 ship, dated 31 May 1986. No free photograph of Soyuz T-15 or of its dockings was found on Wikimedia Commons or in the NASA archives searched; every gallery picture is a drawing. The operator approved the waiver on 2026-12-02.",
+      "reviewer": "chipi",
+      "decided_at": "2026-12-02"
+    },
+    {
+      "scope": "/images/fleet-galleries/sr75/01",
+      "justification": "Artist's impression of HyImpulse's planned SL1 orbital rocket (Commons, CC BY-SA 4.0). No freely licensed photograph of SR75, the flown suborbital rocket, was found (the flight photos are HyImpulse's, under ESA's standard licence); the card says the picture is SL1. The operator approved the artist-impression waiver for SR75 on 2026-11-27 (decision 16).",
+      "reviewer": "chipi",
+      "decided_at": "2026-11-27"
+    },
+    {
+      "scope": "/images/fleet-galleries/iceye/01",
+      "justification": "Rendering of an ICEYE SAR satellite by Defensie Nederland (Commons, CC BY-SA 4.0). No freely licensed photograph of a flown ICEYE satellite was found. The operator approved the artist-impression waiver for ICEYE on 2026-11-27 (decision 16).",
+      "reviewer": "chipi",
+      "decided_at": "2026-11-27"
+    },
+    {
+      "scope": "/images/fleet-galleries/iceye/02",
+      "justification": "Second rendering of an ICEYE SAR satellite by Defensie Nederland (Commons, CC BY-SA 4.0), in the same gallery; the same waiver as slot 01 (operator, 2026-11-27, decision 16).",
+      "reviewer": "chipi",
+      "decided_at": "2026-11-27"
+    },
+    {
+      "scope": "/images/fleet-galleries/spectrum/01",
+      "justification": "Orrery's own rendering of its Spectrum launcher model (scripts/render-launcher-hero.mjs, MIT). No freely licensed photograph or artist impression of Spectrum was found (Isar's and ESA's photographs are not free); the operator chose an Orrery render as its hero on 2026-11-27, and the caption says it is one.",
+      "reviewer": "chipi",
+      "decided_at": "2026-11-27"
+    },
+    {
+      "scope": "/images/missions/spectrum-flight-1/01",
+      "justification": "Orrery's own rendering of its Spectrum launcher model (the fleet entry's slot 02 picture), as the mission hero: no free photograph of Spectrum exists. The operator chose it over the Andøya aerial on 2026-12-03; the caption says it is a rendering.",
+      "reviewer": "chipi",
+      "decided_at": "2026-12-03"
+    },
+    {
+      "scope": "/images/missions/spectrum-flight-2/01",
+      "justification": "Orrery's own rendering of its Spectrum launcher model, the same picture as flight 1's hero, as the mission hero: no free photograph of Spectrum exists. The caption says it is a rendering.",
+      "reviewer": "chipi",
+      "decided_at": "2026-12-03"
+    },
+    {
+      "scope": "/images/fleet-galleries/spectrum/02",
+      "justification": "Second Orrery rendering of the same Spectrum model, the whole vehicle; the same waiver as slot 01 (operator, 2026-11-27).",
+      "reviewer": "chipi",
+      "decided_at": "2026-11-27"
+    },
+    {
+      "scope": "/images/salyut-7-modules/salyut-7/01",
+      "justification": "Line drawing of Salyut 7 (cropped from NASA RP-1357's Salyut 7 and Cosmos 1686 drawing). Wikimedia Commons has no freely licensed photograph of Salyut 7 in orbit (searched 2026-12-01: drawings, stamps, models and debris only). The operator approved the drawing as hero on 2026-12-01.",
+      "reviewer": "chipi",
+      "decided_at": "2026-12-01"
+    },
+    {
+      "scope": "/images/salyut-7-modules/kosmos-1686/01",
+      "justification": "NASA RP-1357 line drawing of Kosmos 1686. Wikimedia Commons has no freely licensed photograph of Kosmos 1686 (searched 2026-12-01: NASA drawings only). The operator approved the drawing as hero on 2026-12-01.",
+      "reviewer": "chipi",
+      "decided_at": "2026-12-01"
     }
   ],
   "not_concept": [
@@ -45,6 +105,18 @@
       "justification": "Photograph of a museum model of the Soyuz launch vehicle; 'painted' in the alt text describes the model's paint.",
       "reviewer": "chipi",
       "decided_at": "2026-11-13"
+    },
+    {
+      "scope": "/images/missions/salyut-7/01",
+      "justification": "Photograph of the full-size Salyut 7 model outdoors at VDNKh; 'painted' in the alt text describes the lettering and flag on its hull.",
+      "reviewer": "chipi",
+      "decided_at": "2026-12-01"
+    },
+    {
+      "scope": "/images/missions/salyut-7/06",
+      "justification": "Photograph of a 1984 Indian postage stamp; 'painted' in the alt text describes the stamp's artwork.",
+      "reviewer": "chipi",
+      "decided_at": "2026-12-01"
     },
     {
       "scope": "/images/fleet-galleries/vega-1/03",

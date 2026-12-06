@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Tom Stafford", "surname": "Stafford" },
+    { "name": "Vance Brand", "surname": "Brand" },
+    { "name": "Deke Slayton", "surname": "Slayton" }
+  ],
   "name": "Projet test Apollo-Soyuz (ASTP)",
   "vehicle": "Saturn IB (AS-210) + Soyuz-U",
   "payload": "Apollo CSM-111 (tout dernier CSM Apollo) + Soyuz 19 (7K-TM modifié) ; 14,4 t Apollo + 6,8 t Soyuz",
@@ -17,7 +22,7 @@
     {
       "met": 1.85,
       "label": "ARRIMAGE",
-      "note": "Apollo et Soyuz 19 s'arriment le 1975-07-17 à 16:09 UTC. Premier rendez-vous et arrimage US-URSS. Ouverture du sas à 19:17 UTC ; poignée de main Stafford–Leonov environ 3 heures plus tard (vers 22:19 UTC).",
+      "note": "Apollo et Soyuz 19 établissent le premier contact le 1975-07-17 à 16:09 UTC (arrimage rigide vers 16:12 UTC). Premier rendez-vous et arrimage US-URSS. Ouverture du sas à 19:17 UTC ; Stafford et Leonov se serrent la main environ deux minutes plus tard (vers 19:19 UTC).",
       "type": "info"
     },
     {

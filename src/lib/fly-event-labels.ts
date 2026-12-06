@@ -48,6 +48,8 @@ export function defaultEventLabel(type: PhaseMarker['event']['type']): string {
       return m.fly_event_edl_or_oi();
     case 'phasing':
       return m.fly_event_phasing();
+    case 'milestone':
+      return m.fly_event_milestone();
     case 'separation':
       return m.fly_event_separation();
     default:

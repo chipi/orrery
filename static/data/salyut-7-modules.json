@@ -1,0 +1,73 @@
+[
+  {
+    "id": "salyut-7",
+    "builder": "NPO Energia / KB Salyut (Khrunichev)",
+    "builder_country": "USSR",
+    "agency": "Soviet space programme",
+    "launch_vehicle": "Proton-K",
+    "launch_date": "1982-04-19",
+    "flight_designation": "DOS-6, the backup to Salyut 6",
+    "mass_kg": 19824,
+    "length_m": 16,
+    "year_first_of": "Last Salyut station",
+    "status": "RETIRED",
+    "credit": "NASA — Mir Hardware Heritage (RP-1357) references",
+    "links": [
+      {
+        "l": "Wikipedia · Salyut 7",
+        "u": "https://en.wikipedia.org/wiki/Salyut_7",
+        "t": "intro"
+      },
+      {
+        "l": "NASA NSSDCA · Salyut 7",
+        "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1982-033A",
+        "t": "core"
+      },
+      {
+        "l": "NASA RP-1357 · Mir Hardware Heritage",
+        "u": "https://ntrs.nasa.gov/citations/19950016829",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "proton-k",
+    "science": [
+      "life-in-space/crewed-station-design",
+      "space-stations/solar-power-budget",
+      "orbits/disposal-end-of-life"
+    ]
+  },
+  {
+    "id": "kosmos-1686",
+    "builder": "KB Salyut (Khrunichev), for OKB-52 (Chelomei)",
+    "builder_country": "USSR",
+    "agency": "Soviet space programme",
+    "launch_vehicle": "Proton-K",
+    "launch_date": "1985-09-27",
+    "flight_designation": "TKS-4, docked at the forward port on 2 October 1985",
+    "mass_kg": 20000,
+    "length_m": 15,
+    "status": "RETIRED",
+    "credit": "NASA — Mir Hardware Heritage (RP-1357) references",
+    "links": [
+      {
+        "l": "Wikipedia · Kosmos 1686",
+        "u": "https://en.wikipedia.org/wiki/Kosmos_1686",
+        "t": "intro"
+      },
+      {
+        "l": "Wikipedia · TKS spacecraft",
+        "u": "https://en.wikipedia.org/wiki/TKS_spacecraft",
+        "t": "core"
+      },
+      {
+        "l": "NASA RP-1357 · Mir Hardware Heritage",
+        "u": "https://ntrs.nasa.gov/citations/19950016829",
+        "t": "deep"
+      }
+    ],
+    "launch_vehicle_fleet_id": "proton-k",
+    "science": [
+      "space-stations/pressurized-volume"
+    ]
+  }
+]

@@ -34,7 +34,7 @@
       "csi": "rendezvous_over",
       "cdh": "rendezvous_over",
       "tpi": "rendezvous_side",
-      "terminal": "rendezvous_side",
+      "terminal": "cm_view",
       "tei_coast": "tei_front",
       "tei_burn": "tei_front",
       "fade": "tei_front"

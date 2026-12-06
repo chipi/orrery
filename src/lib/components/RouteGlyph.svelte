@@ -18,6 +18,9 @@
     'fly',
     'iss',
     'tiangong',
+    'mir',
+    'skylab',
+    'salyut-7',
     'science',
     'programs',
     'live',
@@ -355,6 +358,185 @@
   <!-- Center docking port glow -->
   <circle cx="24" cy="24" r="2.5" fill="url(#ic-glow-accent)" />
   <circle cx="24" cy="24" r="1.2" style:fill="var(--color-accent)" />
+{:else if glyph === 'mir'}
+  <!-- Mir: the core and Kvant-1 across, the node's modules up, down and out, the arrays -->
+  <ellipse cx="24" cy="46" rx="24" ry="6" fill="rgba(193,68,14,0.18)" />
+  <rect
+    x="4"
+    y="21"
+    width="30"
+    height="6"
+    fill="rgba(255,200,120,0.18)"
+    stroke="rgba(255,216,160,0.85)"
+    stroke-width="0.9"
+  />
+  <line x1="14" y1="21" x2="14" y2="27" stroke="rgba(255,216,160,0.5)" stroke-width="0.4" />
+  <circle
+    cx="36"
+    cy="24"
+    r="3"
+    style:fill="color-mix(in srgb, var(--color-accent) 30%, transparent)"
+    style:stroke="var(--color-accent)"
+    stroke-width="0.9"
+  />
+  <rect
+    x="33.5"
+    y="4"
+    width="5"
+    height="17"
+    style:fill="color-mix(in srgb, var(--color-accent) 18%, transparent)"
+    style:stroke="var(--color-accent)"
+    stroke-width="0.9"
+  />
+  <rect
+    x="33.5"
+    y="27"
+    width="5"
+    height="15"
+    style:fill="color-mix(in srgb, var(--color-accent) 18%, transparent)"
+    style:stroke="var(--color-accent)"
+    stroke-width="0.9"
+  />
+  <rect
+    x="39"
+    y="21.5"
+    width="8"
+    height="5"
+    style:fill="color-mix(in srgb, var(--color-accent) 18%, transparent)"
+    style:stroke="var(--color-accent)"
+    stroke-width="0.9"
+  />
+  <rect
+    x="17"
+    y="10"
+    width="3"
+    height="10"
+    fill="rgba(90,130,220,0.35)"
+    stroke="rgba(150,180,255,0.85)"
+    stroke-width="0.6"
+  />
+  <rect
+    x="17"
+    y="28"
+    width="3"
+    height="10"
+    fill="rgba(90,130,220,0.35)"
+    stroke="rgba(150,180,255,0.85)"
+    stroke-width="0.6"
+  />
+  <rect
+    x="26"
+    y="8"
+    width="7"
+    height="3"
+    fill="rgba(90,130,220,0.35)"
+    stroke="rgba(150,180,255,0.85)"
+    stroke-width="0.6"
+  />
+  <rect
+    x="39"
+    y="8"
+    width="7"
+    height="3"
+    fill="rgba(90,130,220,0.35)"
+    stroke="rgba(150,180,255,0.85)"
+    stroke-width="0.6"
+  />
+  <line
+    x1="8"
+    y1="21"
+    x2="8"
+    y2="6"
+    stroke="rgba(255,255,255,0.55)"
+    stroke-width="0.7"
+    stroke-dasharray="1 1"
+  />
+{:else if glyph === 'skylab'}
+  <!-- Skylab: the gold-walled workshop across, the docking adapter and CSM forward, the telescope
+       mount's four-blade windmill above, the one workshop wing below -->
+  <ellipse cx="24" cy="46" rx="24" ry="6" fill="rgba(201,162,78,0.16)" />
+  <rect
+    x="3"
+    y="20"
+    width="20"
+    height="9"
+    fill="rgba(201,162,78,0.35)"
+    stroke="rgba(232,200,120,0.9)"
+    stroke-width="0.9"
+  />
+  <rect
+    x="23"
+    y="20"
+    width="7"
+    height="9"
+    style:fill="color-mix(in srgb, var(--color-accent) 18%, transparent)"
+    style:stroke="var(--color-accent)"
+    stroke-width="0.9"
+  />
+  <rect
+    x="30"
+    y="22"
+    width="6"
+    height="5"
+    style:fill="color-mix(in srgb, var(--color-accent) 18%, transparent)"
+    style:stroke="var(--color-accent)"
+    stroke-width="0.9"
+  />
+  <path
+    d="M36 22 L43 22.5 L46 24.5 L43 26.5 L36 27 Z"
+    fill="rgba(220,220,225,0.2)"
+    stroke="rgba(235,235,240,0.85)"
+    stroke-width="0.7"
+  />
+  <line x1="26.5" y1="20" x2="26.5" y2="13" stroke="rgba(235,235,240,0.6)" stroke-width="0.6" />
+  <circle
+    cx="26.5"
+    cy="11"
+    r="2.2"
+    style:fill="color-mix(in srgb, var(--color-accent) 30%, transparent)"
+    style:stroke="var(--color-accent)"
+    stroke-width="0.8"
+  />
+  <g stroke="rgba(150,180,255,0.85)" stroke-width="0.6" fill="rgba(90,130,220,0.35)">
+    <rect x="17" y="2" width="7" height="3" transform="rotate(45 26.5 11)" />
+    <rect x="29" y="2" width="7" height="3" transform="rotate(-45 26.5 11)" />
+    <rect x="17" y="17" width="7" height="3" transform="rotate(-45 26.5 11)" />
+    <rect x="29" y="17" width="7" height="3" transform="rotate(45 26.5 11)" />
+  </g>
+  <rect
+    x="9"
+    y="30"
+    width="6"
+    height="11"
+    fill="rgba(90,130,220,0.35)"
+    stroke="rgba(150,180,255,0.85)"
+    stroke-width="0.6"
+  />
+{:else if glyph === 'salyut-7'}
+  <!-- Salyut 7: the stepped hull across, the narrow transfer compartment forward, the engines aft,
+       the top array above and a side array below -->
+  <ellipse cx="24" cy="46" rx="24" ry="6" fill="rgba(150,160,130,0.16)" />
+  <path
+    d="M5 21 L7 21 L7 18.5 L21 18.5 L25 21 L32 21 L33 22 L39 22 L39 26 L33 26 L32 27 L25 27 L21 29.5 L7 29.5 L7 27 L5 27 Z"
+    fill="rgba(155,161,139,0.35)"
+    stroke="rgba(200,206,180,0.9)"
+    stroke-width="0.9"
+  />
+  <rect
+    x="39"
+    y="22.5"
+    width="2.5"
+    height="3"
+    style:fill="color-mix(in srgb, var(--color-accent) 18%, transparent)"
+    style:stroke="var(--color-accent)"
+    stroke-width="0.8"
+  />
+  <g stroke="rgba(150,180,255,0.85)" stroke-width="0.6" fill="rgba(90,130,220,0.35)">
+    <rect x="10" y="3" width="8" height="13" />
+    <rect x="10" y="32" width="8" height="12" />
+  </g>
+  <line x1="14" y1="16" x2="14" y2="18.5" stroke="rgba(235,235,240,0.6)" stroke-width="0.6" />
+  <line x1="14" y1="29.5" x2="14" y2="32" stroke="rgba(235,235,240,0.6)" stroke-width="0.6" />
 {:else if glyph === 'science'}
   <!-- Atomic / orbital science glyph: nucleus + 3 multi-colored electron orbits + ∆v formula -->
   <ellipse

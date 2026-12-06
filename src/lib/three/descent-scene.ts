@@ -16,12 +16,27 @@
 
 import {
   applyGroundDetail,
+  applyLunarLambert,
   hasGroundDetail,
   makeGroundRocks,
   makeGroundTexture,
 } from './descent-ground';
 import * as THREE from 'three';
-import { buildDescentShots, descentPoseAt } from '../orbital/descent-director';
+import { buildAtmosphereGlow } from './atmosphere-glow';
+import { plumeCone } from './engine-plume';
+import { createRocketFlame, type RocketFlame } from './rocket-flame';
+import { landerPropellantClassOf } from '$lib/physics/propulsion/lander-propellant';
+import {
+  buildDescentShots,
+  descentPoseAt,
+  LEG_FISHEYE_DEG,
+  shotAt,
+  type DescentShotKind,
+} from '../orbital/descent-director';
+import { lunarSkyAt, surfaceVector, type LunarSky } from '../orbital/lunar-sky';
+import { createDustStream } from './descent-dust';
+import { createFarRidge, placeFarRidge } from './far-ridge';
+import { SHADOW_SUN_MAX_DEG, type Signature } from '$lib/fly/mission-direction';
 import { BoldArrow } from './bold-arrow';
 import { SeparationBurst } from './separation-burst';
 import {
@@ -42,6 +57,10 @@ const SMALL_BODIES = new Set<DescentBody>(['comet_67p', 'itokawa', 'ryugu', 'ben
 
 /** Drawn craft size on a small body (m): the real spacecraft, not the exaggerated planetary stack. */
 const SMALL_CRAFT_M = 6;
+/** Land landings on snow: Voskhod 2 came down on 19 March 1965 in "the frozen taiga" 180 km north
+ *  of Perm, the rescuers reaching the crew through chest-deep snow (Russian Space Web, "Voskhod-2
+ *  lands in the wild", russianspaceweb.com/voskhod2-landing.html). */
+const SNOW_SITES = new Set(['voskhod-2']);
 const PHILAE_M = 1;
 
 const R_BODY_KM: Record<DescentBody, number> = {
@@ -183,6 +202,16 @@ export interface DescentSceneOptions {
   /** Peak aero-heating proxy from the summary — normalises the entry fireball
    *  glow so it peaks at peak heating regardless of body. */
   peakHeatFlux?: number;
+  /** Sun shadow map size (px), from the quality tier; 0 or absent = no shadows (W8 G2). The
+   *  renderer must have its shadow map on. */
+  shadowMapSize?: number;
+  /** Touchdown instant (ISO UTC): on the Moon, light the site with that minute's Sun and put Earth
+   *  in its sky (W8 G3). */
+  touchdownUtc?: string;
+  /** Earth's day map, for Earth in the lunar sky. */
+  earthTextureUrl?: string;
+  /** The mission's ADR-101 signature: `shadow` asks for the shadow shot in the landed hold. */
+  signature?: Signature | null;
 }
 
 export interface DescentScene extends FlightPhaseScene<DescentState> {
@@ -191,6 +220,87 @@ export interface DescentScene extends FlightPhaseScene<DescentState> {
   /** `prior`: the state a moment earlier on the trajectory, from which an airless lander's
    *  braking attitude is read (scrub-exact). */
   setState(s: DescentState, prior?: DescentState): void;
+  /** The director's shot at the last setState(), for the camera caption. */
+  readonly shotKind: DescentShotKind;
+}
+
+/** The key light's colour on a landing in the lunar night. */
+const EARTHSHINE = 0x9fb4d8;
+const DEG_RAD = Math.PI / 180;
+
+/** Earth is drawn this far off (km): its true 384 000 km is past the far plane; scaled to keep
+ *  its true angular size. */
+const SKY_EARTH_KM = 60_000;
+const R_EARTH_KM = 6371;
+
+/**
+ * Earth in the lunar sky (W8 G3): at its true angular size, lit by the Sun from the true direction
+ * (so its phase is right, the night side dark, no ambient), and turned on its axis so the side
+ * facing the Moon is the side that faced it.
+ */
+function makeSkyEarth(
+  url: string,
+  sky: LunarSky,
+  dir: THREE.Vector3,
+  pole: THREE.Vector3,
+  sunDir: THREE.Vector3,
+): THREE.Mesh {
+  const r = (R_EARTH_KM * SKY_EARTH_KM) / sky.earthDistanceKm;
+  const tex = new THREE.TextureLoader().load(url);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mesh = new THREE.Mesh(
+    new THREE.SphereGeometry(r, 64, 32),
+    new THREE.ShaderMaterial({
+      uniforms: { map: { value: tex }, sunDir: { value: sunDir.clone() } },
+      vertexShader: `varying vec2 vUv; varying vec3 vN;
+void main() { vUv = uv; vN = normalize(mat3(modelMatrix) * normal);
+gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      // 60 000 km out is at the far plane's edge of the depth range (0.01 km near): drawn first
+      // without a depth test, so the ground drawn after it still hides it below the horizon.
+      depthTest: false,
+      depthWrite: false,
+      fragmentShader: `uniform sampler2D map; uniform vec3 sunDir; varying vec2 vUv; varying vec3 vN;
+void main() { float l = max(0.0, dot(normalize(vN), sunDir));
+gl_FragColor = vec4(texture2D(map, vUv).rgb * (0.06 + 1.1 * l), 1.0);
+#include <colorspace_fragment>
+}`,
+    }),
+  );
+  // Earth's own frame: north +Y, the meridian of longitude 0 at +X, east toward -Z (SphereGeometry
+  // with an equirectangular map). Map its axis and its sub-Moon point onto the scene's.
+  const subMoonLocal = new THREE.Vector3(...surfaceVector(sky.subMoon.latDeg, sky.subMoon.lonDeg));
+  const basis = (up: THREE.Vector3, toward: THREE.Vector3) => {
+    const a = toward.clone().addScaledVector(up, -toward.dot(up)).normalize();
+    return new THREE.Matrix4().makeBasis(a, up, new THREE.Vector3().crossVectors(a, up));
+  };
+  const local = basis(new THREE.Vector3(0, 1, 0), subMoonLocal);
+  const world = basis(pole.clone().normalize(), dir.clone().negate().normalize());
+  mesh.quaternion.setFromRotationMatrix(world.multiply(local.transpose()));
+  mesh.position.copy(dir).normalize().multiplyScalar(SKY_EARTH_KM);
+  mesh.renderOrder = -1;
+  return mesh;
+}
+
+/**
+ * Where the sun's shadow camera looks for a craft at `craft` (scene km, ground at y = 0) under a
+ * sun along unit `sunDir`: at the point on the ground where the craft's shadow falls, from far
+ * enough up the sun's ray to take in the craft, so one small square of shadow map covers the craft
+ * and its shadow at any height. Pure.
+ */
+export function sunShadowFrame(
+  craft: { x: number; y: number; z: number },
+  sunDir: { x: number; y: number; z: number },
+  extentKm: number,
+): { target: [number, number, number]; light: [number, number, number]; far: number } {
+  const up = Math.max(0, craft.y) / Math.max(0.05, sunDir.y);
+  const target: [number, number, number] = [craft.x - sunDir.x * up, 0, craft.z - sunDir.z * up];
+  const back = up + extentKm * 2;
+  return {
+    target,
+    light: [target[0] + sunDir.x * back, sunDir.y * back, target[2] + sunDir.z * back],
+    // A low sun throws the shadow 1/tan(elevation) craft heights down-sun, deeper from the light.
+    far: back + extentKm * (2 + 2 / Math.max(0.05, sunDir.y)),
+  };
 }
 
 /**
@@ -265,7 +375,15 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   );
   sun.position.copy(sunDir).multiplyScalar(1000);
   scene.add(sun);
-  scene.add(new THREE.AmbientLight(0xeeeeff, (SMALL_BODIES.has(opts.body) ? 0.12 : 0.3) * Math.PI));
+  // Under the real lunar sun the fill drops to about what earthshine gives: shadows on the airless
+  // Moon are near black, and the shadow shot (W8 shot 4) is the shadow.
+  const realLunarSky = opts.body === 'moon' && !!opts.touchdownUtc;
+  scene.add(
+    new THREE.AmbientLight(
+      0xeeeeff,
+      (SMALL_BODIES.has(opts.body) ? 0.12 : realLunarSky ? 0.1 : 0.3) * Math.PI,
+    ),
+  );
 
   // ── Destination body: a big textured sphere a full radius below the landing
   //    site (surface at y=0), oriented so the site's geography sits under the
@@ -290,8 +408,9 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     shape?.mesh ?? new THREE.Mesh(new THREE.SphereGeometry(rBody, 128, 128), bodyMat);
   if (!shape && hasGroundDetail(body)) {
     const gt = makeGroundTexture(body);
-    if (gt) applyGroundDetail(bodyMat, body, gt);
+    if (gt) applyGroundDetail(bodyMat, body, gt, 1, SNOW_SITES.has(opts.siteId));
   }
+  if (body === 'moon') applyLunarLambert(bodyMat);
   bodyMesh.position.set(0, -rBody, 0);
   const siteC = opts.landingSite ?? { lat: 0, lon: 0 };
   const latR = (siteC.lat * Math.PI) / 180;
@@ -302,6 +421,35 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     -Math.cos(latR) * Math.sin(lonR),
   );
   bodyMesh.quaternion.setFromUnitVectors(shape?.up ?? siteNormal, new THREE.Vector3(0, 1, 0));
+  let earthInSky: THREE.Mesh | null = null;
+  if (realLunarSky) {
+    const lunar = lunarSkyAt(new Date(opts.touchdownUtc!));
+    // The site's north is free in the scene: turn the Moon about the vertical so the real sun
+    // stands at the azimuth the director lights from, keeping its real height and Earth with it.
+    const v = (a: [number, number, number]) =>
+      new THREE.Vector3(...a).applyQuaternion(bodyMesh.quaternion);
+    // A landing in the lunar night (Luna 16 and 24 at their sourced times) is lit by Earth alone:
+    // the key light becomes earthshine, dim and blue-grey, from Earth's direction.
+    const night = v(lunar.sun).y < 0;
+    const key = night ? v(lunar.earth) : v(lunar.sun);
+    const yaw = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(0, 1, 0),
+      Math.atan2(sunDir.x, sunDir.z) - Math.atan2(key.x, key.z),
+    );
+    bodyMesh.quaternion.premultiply(yaw);
+    const trueSun = v(lunar.sun).normalize();
+    const earthDir = v(lunar.earth);
+    sunDir.copy(night ? earthDir : trueSun).normalize();
+    sun.position.copy(sunDir).multiplyScalar(1000);
+    if (night) {
+      sun.color.set(EARTHSHINE);
+      sun.intensity = earthDir.y > 0 ? 0.3 * Math.PI : 0;
+    }
+    if (earthDir.y > -0.05 && opts.earthTextureUrl) {
+      earthInSky = makeSkyEarth(opts.earthTextureUrl, lunar, earthDir, v(lunar.earthPole), trueSun);
+      scene.add(earthInSky);
+    }
+  }
   if (shape) {
     // Pivot the shape so its touchdown point (not its centre) sits at the origin.
     bodyMesh.position
@@ -310,8 +458,24 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       .applyQuaternion(bodyMesh.quaternion);
   }
   scene.add(bodyMesh);
+  // The body is a 128-segment sphere: under the landing site its flat facet sits up to ~2 km
+  // below y = 0, so a capsule "on" the sea floated above the water. A flat local sea at y = 0
+  // takes the hull and an inverted apex under (Apollo splashdowns, B1 a). Shown only near the
+  // water: from altitude its flat colour reads as a dark disc on the textured ocean.
+  let localSea: THREE.Mesh | null = null;
+  if (body === 'earth' && /^(apollo|skylab)/.test(opts.siteId)) {
+    const sea = new THREE.Mesh(
+      new THREE.CircleGeometry(rBody * 0.02, 96),
+      new THREE.MeshStandardMaterial({ color: 0x0f1f45, roughness: 0.55, metalness: 0.05 }),
+    );
+    sea.rotation.x = -Math.PI / 2;
+    scene.add(sea);
+    localSea = sea;
+  }
   const groundRocks = hasGroundDetail(body) ? makeGroundRocks(body) : null;
   if (groundRocks) scene.add(groundRocks);
+  if (groundRocks && body === 'moon')
+    applyLunarLambert(groundRocks.material as THREE.MeshStandardMaterial);
 
   // A soft contact shadow on the ground under a small-body lander: it fades as the craft lifts, so
   // a bounce (Philae) reads. A spherical cap hugging the local surface.
@@ -343,20 +507,21 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     scene.add(contactShadow);
   }
 
-  // Thin atmospheric limb (Mars/Venus only) — one back-side rim glow.
-  let rimMesh: THREE.Mesh | null = null;
+  // The atmosphere seen from above: a glow brightest at the limb, fading out 2 % of the radius up,
+  // on the day side only, in the body's own tint (a flat shell drew a hard ring round the body).
+  let rimMesh: THREE.Object3D | null = null;
   if (sky.rim) {
-    const rim = new THREE.Mesh(
-      new THREE.SphereGeometry(rBody + rBody * 0.012, 96, 96),
-      new THREE.MeshBasicMaterial({
-        color: sky.rim.color,
-        transparent: true,
-        opacity: sky.rim.opacity,
-        side: THREE.BackSide,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      }),
-    );
+    const c = new THREE.Color(sky.rim.color);
+    const hi = c.clone().lerp(new THREE.Color(0xffffff), 0.45);
+    const rim = buildAtmosphereGlow({
+      radius: rBody,
+      thickness: rBody * 0.02,
+      sunDir,
+      low: [c.r, c.g, c.b],
+      high: [hi.r, hi.g, hi.b],
+      strength: Math.min(1, sky.rim.opacity * 2),
+      haze: sky.rim.opacity,
+    });
     rim.position.copy(bodyMesh.position);
     rimMesh = rim;
     scene.add(rim);
@@ -410,7 +575,8 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   const smallLift = small
     ? (-new THREE.Box3().setFromObject(model.lander).min.y + 0.1) * craftK
     : 0;
-  // Seen from far the craft is a speck: a screen-sized marker keeps it findable.
+  // Seen from far the craft is a speck (a small body's wide shots, a big body's opening): a
+  // screen-sized marker keeps it findable.
   const marker = new THREE.Points(
     new THREE.BufferGeometry().setAttribute(
       'position',
@@ -426,7 +592,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   );
   marker.visible = false;
   marker.renderOrder = 10;
-  if (small) vehicle.add(marker);
+  vehicle.add(marker);
   // Rest bounds of each flying part (in its parent's frame), for the director to frame what is
   // actually there: the aeroshell, the craft, a sky crane climbing off the rover on its bridles.
   const restBox = (o: THREE.Object3D): THREE.Box3 | null => {
@@ -447,6 +613,9 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   };
   // An airbag lander rides in its ball's pivot: framed as a sphere of the ball's live size.
   const ball = model.airbagBall;
+  // What the camera must keep in frame (the framing audit test reads it).
+  model.lander.userData.frameSubject = true;
+  if (ball) ball.pivot.userData.frameSubject = true;
   let ballR = ball?.restY ?? 0;
   const parts: { o: THREE.Object3D; box: THREE.Box3 }[] = [];
   for (const o of [model.lander, model.descentStage, model.backshell, model.heatshield]) {
@@ -454,6 +623,8 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     const box = restBox(o);
     if (box) parts.push({ o, box });
   }
+  const roverRestCy =
+    parts.find((p) => p.o === model.lander)?.box.getCenter(new THREE.Vector3()).y ?? 0;
   const liveCore = (t: number): { cy: number; r: number } => {
     // A legged lander on the ground: frame it whole, legs and arrays out.
     if (model.landedFrame && touchdownT != null && t >= touchdownT) return model.landedFrame;
@@ -470,7 +641,11 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       // The jettisoned heat shield falls away: not part of the subject once it goes.
       if (p.o === model.heatshield && p.o.position.y < model.heatshieldBaseY - vehLen * 0.2)
         continue;
-      b.union(p.box.clone().translate(p.o.position));
+      const box = p.box.clone();
+      // Gemini's capsule lies across the frame on its two-point bridle: size the shot to the tilt.
+      if (isGemini && p.o === model.lander)
+        box.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(p.o.quaternion));
+      b.union(box.translate(p.o.position));
     }
     if (b.isEmpty()) return { cy: vehLen * 0.3, r: vehLen * 0.62 };
     const c = b.getCenter(new THREE.Vector3());
@@ -490,9 +665,15 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     : 0;
   const surfaceOnly: THREE.Object3D[] = [];
   const flightOnly: THREE.Object3D[] = []; // the reverse: Apollo's contact probes
+  // Shown only in the surface still, a photo from days later, and hidden in it (the J-missions'
+  // rover parked beside the LM, and folded in its bay).
+  const stillOnly: THREE.Object3D[] = [];
+  const stillHidden: THREE.Object3D[] = [];
   model.lander.traverse((o) => {
     if (o.userData?.surfaceOnly) surfaceOnly.push(o);
     if (o.userData?.flightOnly) flightOnly.push(o);
+    if (o.userData?.stillOnly) stillOnly.push(o);
+    if (o.userData?.stillHidden) stillHidden.push(o);
   });
 
   // Separation-event bursts (flash + debris) at the heat-shield jettison and the
@@ -508,45 +689,61 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
 
   scene.add(vehicle);
 
-  // Retro plume — a layered downward exhaust, lit only while braking.
-  const plumeCone = (r: number, len: number, color: number, opacity: number): THREE.Mesh =>
-    new THREE.Mesh(
-      new THREE.ConeGeometry(r, len, 24, 1, true),
-      new THREE.MeshBasicMaterial({
-        color,
-        transparent: true,
-        opacity,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      }),
-    );
-  const plume = new THREE.Group();
-  plume.add(
-    plumeCone(rBodyRef * 0.7, vehLen * 0.3, 0xff8a3c, 0.16),
-    plumeCone(rBodyRef * 0.45, vehLen * 0.22, 0xffcf80, 0.4),
+  // Retro plume, lit only while braking: the same glowing-gas jet as every booster landing
+  // (rocket-flame.ts), from the exit downstream, coloured as the landing engine burns
+  // (lander-propellant.ts; a lander no source names keeps the default) and shaped to the air it
+  // fires into: in vacuum the exhaust opens from the bell into a wide fan, in Mars's thin air less,
+  // in Earth's air (and under a Starship) it holds a column. Layered cones, widest at the nozzle
+  // and coming to a point, read as solid geometry (operator 2026-11-30: "perfect cones").
+  const landingFlip = opts.events?.some((e) => e.type === 'landing_flip') ?? false;
+  const burns = landerPropellantClassOf(opts.siteId) ?? 'kerosene';
+  const spread = body === 'earth' || landingFlip ? 3.4 : body === 'mars' ? 5 : 7;
+  // Decomposed hydrazine is all but clear (Viking's and the sky crane's plumes are invisible in
+  // every frame of film), a hypergolic plume in vacuum nearly so (the LM ascent on TV, Blue Ghost's
+  // SCALPSS footage): what shows is a faint glow at the bell and the dust the jet raises
+  // (operator 2026-12-01, W8-S6: true to life over readable).
+  const faintJet = burns === 'hydrazine' || burns === 'hypergolic';
+  const jetLen = faintJet ? 0.36 : 1;
+  const landingJet = createRocketFlame(
+    [[0, 0]],
+    rBodyRef * 0.22,
+    vehLen * 0.32 * jetLen,
+    burns,
+    spread,
   );
-  // Raptors burn white-hot at the core: orange alone vanishes against Mars's orange ground.
-  if (opts.events?.some((e) => e.type === 'landing_flip'))
-    plume.add(plumeCone(rBodyRef * 0.3, vehLen * 0.28, 0xffffff, 0.75));
+  landingJet.group.rotation.z = Math.PI; // the plume group below is turned to fire down
+  const jets: RocketFlame[] = [landingJet];
+  const jetGain = burns === 'hydrazine' ? 0.14 : burns === 'hypergolic' ? 0.18 : 1;
+  const plume = new THREE.Group();
+  plume.add(landingJet.group);
+  // The sky crane's eight engines: the model's cones become jets from each bell (Mars, hydrazine).
+  for (const cone of (model.descentStage?.userData.plumes as THREE.Mesh[] | undefined) ?? []) {
+    const g = cone.geometry as THREE.ConeGeometry;
+    // two cones per engine, outer first: one jet each
+    if (g.parameters.radius < 0.3) {
+      (cone.material as THREE.Material).visible = false;
+      continue;
+    }
+    (cone.material as THREE.Material).visible = false;
+    const j = createRocketFlame([[0, 0]], 0.15, g.parameters.height * 1.2 * jetLen, burns, spread);
+    j.group.position.y = g.parameters.height / 2; // the cone's apex, at the bell's exit
+    j.group.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) o.name = 'mlePlume'; // not part of the stage's framed bounds
+    });
+    cone.add(j.group);
+    jets.push(j);
+  }
+  plume.name = 'retro-plume';
   plume.rotation.z = Math.PI; // fire down (−Y)
   plume.visible = false;
   model.retroPlumeAnchor.add(plume);
   // A lander with its engine exits known burns a plume at each (Viking's three pods, the deck
   // landers' three), and cuts them at contact; others burn the one central plume.
   const sitePlumes = (model.plumeSites ?? []).map((at) => {
+    // A clone shares the jet's materials, so the one update drives every exit. (Cloning the
+    // materials dropped their shading hook: Viking's three burned as flat white cones.)
     const c = plume.clone();
-    // Each exit burns from its nozzle, base on the exit and tip downstream (the cones are drawn
-    // centred, which buried half of every small plume in the hull), and brighter than the one
-    // central retro so a ring of small thrusters reads against a lit surface.
-    for (const m of c.children as THREE.Mesh[]) {
-      const g = m.geometry as THREE.ConeGeometry;
-      m.position.y = g.parameters.height / 2;
-      m.material = (m.material as THREE.MeshBasicMaterial).clone();
-      (m.material as THREE.MeshBasicMaterial).opacity = Math.min(
-        0.9,
-        (m.material as THREE.MeshBasicMaterial).opacity * 2.5,
-      );
-    }
+    c.name = 'site-plume';
     c.position.copy(at);
     c.visible = false;
     model.root.add(c);
@@ -556,11 +753,32 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   // The Luna E-8 stage: the main engine cuts at main_cutoff and two small verniers burn on until
   // engine_cutoff (drawn: their size and spacing).
   const mainCutT = (opts.events ?? []).find((e) => e.type === 'main_cutoff')?.t;
-  const vernierPlumes =
+  // A lander whose own thrusters bring it down after the main engine cuts (Blue Ghost) burns
+  // those instead: each a small vacuum fan from its exit, the way it fires.
+  const rcsK = (model.lander.userData.metresToScene as number | undefined) ?? vehLen * 0.5;
+  const rcsPlumes =
     mainCutT == null
+      ? []
+      : (model.rcsSites ?? []).map(({ at, dir }) => {
+          const g = new THREE.Group();
+          g.name = 'rcs-plume';
+          // about 200 N each on hypergolics in vacuum: a glow at the exit, no more (W8-S6; sized by eye)
+          const len = 0.25 * rcsK;
+          const cone = plumeCone(0.08 * rcsK, len, 0xffe2b0, 0.07, THREE.AdditiveBlending, true);
+          cone.position.y = -len / 2;
+          g.add(cone);
+          g.position.copy(at);
+          g.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir);
+          g.visible = false;
+          model.root.add(g);
+          return g;
+        });
+  const vernierPlumes =
+    mainCutT == null || rcsPlumes.length > 0
       ? []
       : [-1, 1].map((sx) => {
           const v = plume.clone();
+          v.name = 'vernier-plume';
           v.position.set(sx * rBodyRef * 2.2, 0, 0);
           v.visible = false;
           model.retroPlumeAnchor.add(v);
@@ -680,6 +898,27 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   dust.visible = false;
   const dustMat = dust.material as THREE.MeshBasicMaterial;
   scene.add(dust);
+  // The streaming grains over the disc (W8 G4): flat sheets on an airless body, a billow with air.
+  // The sea landing keeps its spray disc alone.
+  const dustStream = overSea
+    ? null
+    : createDustStream(
+        dustColor,
+        vehLen,
+        body === 'moon' || body === 'mercury',
+        opts.signature === 'leg_cam' ? 0.2 : undefined,
+      );
+  // The mountain behind a surface still (W8-S23e/f): Mount Sharp in Curiosity's selfie, hazed into
+  // the dust-laden sky; Hadley Delta behind the LM, grey and sunlit with no air to soften it.
+  const farRidge =
+    opts.signature === 'rover_selfie'
+      ? createFarRidge({ heightDeg: 7, widthDeg: 70, color: 0xb98a63, seed: 3 })
+      : opts.signature === 'rover_still'
+        ? createFarRidge({ heightDeg: 11, widthDeg: 80, color: 0x75716c, seed: 7 })
+        : null;
+  if (farRidge) scene.add(farRidge);
+  if (dustStream) scene.add(dustStream.points);
+  if (dustStream?.sheet) scene.add(dustStream.sheet);
 
   // Crash debris: a few dark pieces thrown out of the impact, shown from touchdown.
   const debris = new THREE.Group();
@@ -781,12 +1020,60 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   const REPO_S = 8;
   const REPO_RAD = Math.PI / 2 - (35 * Math.PI) / 180; // from vertical to 35 deg off horizontal
   const landerHome = model.lander.position.clone();
+  // A body hanging at rest has its centre of mass under the riser, so the capsule tilts about its
+  // own centre (drawn: the box centre, not the sourced CG), and two bridle legs run up from the
+  // nose and the aft attach point to the riser end.
+  const geminiBox = isGemini ? parts.find((p) => p.o === model.lander)?.box : undefined;
+  const geminiC = geminiBox ? landerHome.y + geminiBox.getCenter(new THREE.Vector3()).y : 0;
+  const geminiBridle = geminiBox
+    ? new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([0, 1, 2].map(() => new THREE.Vector3())),
+        new THREE.LineBasicMaterial({ color: 0xd9dde2 }),
+      )
+    : undefined;
+  if (geminiBridle) {
+    geminiBridle.visible = false;
+    geminiBridle.frustumCulled = false;
+    model.root.add(geminiBridle);
+  }
   // Apollo command module (apollo7 .. skylab-4): lifting entry at an offset trim, rolled to steer;
   // the apex cover goes before the drogues.
   const isApollo = model.lander.userData.capsuleId === 'apollo-cm';
   const APOLLO_TRIM_RAD = 0.42; // drawn: the trim angle is not in the profile (L/D 0.3 is)
   const APOLLO_ROLL_RAD = 1.1; // drawn: the bank is flown to the guidance, not sourced
   const APOLLO_ROLL_PERIOD_S = 22;
+  // Apollo at splashdown (B1 a). The mains are cut loose and sag onto the sea; the capsule
+  // plunges, bobs and settles about a third under (drawn, not a sourced draft). Five of the
+  // flights turned over apex-down (stable II) and were righted by three bags inflated at the apex
+  // (NASA SP-4029; Apollo 12 MR 11.3.1): capsule_inverted and capsule_upright in the profile.
+  const invertT = metOf('capsule_inverted');
+  const uprightT = metOf('capsule_upright');
+  // Apollo 12 landed "extremely hard", about 15 g (MR12 9.15): a deeper plunge and a jolt.
+  const HARD_SPLASH = new Set(['apollo12-splashdown']);
+  // Apollo 14: one main stayed fouled on the command module until swimmers cut it loose (A14-MR
+  // 9.15, Apollo Flight Journal).
+  const FOULED_MAIN = new Set(['apollo14-splashdown']);
+  const SPLASH_DRAFT = 0.3;
+  const apolloBox = isApollo ? new THREE.Box3().setFromObject(model.lander) : undefined;
+  const apolloCentreY = apolloBox
+    ? apolloBox.getCenter(new THREE.Vector3()).y - model.root.position.y
+    : 0;
+  let uprightBags: THREE.Group | undefined;
+  if (apolloBox && invertT != null) {
+    // Three bags on the apex (drawn: about a fifth of the capsule's height across).
+    const sz = apolloBox.getSize(new THREE.Vector3());
+    const top = apolloBox.max.y - model.root.position.y - model.lander.position.y;
+    uprightBags = new THREE.Group();
+    const bagMat = new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: 0.7 });
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2;
+      const bag = new THREE.Mesh(new THREE.SphereGeometry(sz.y * 0.11, 16, 12), bagMat);
+      bag.position.set(Math.cos(a) * sz.x * 0.09, top + sz.y * 0.06, Math.sin(a) * sz.x * 0.09);
+      uprightBags.add(bag);
+    }
+    uprightBags.visible = false;
+    model.lander.add(uprightBags);
+  }
   const apexT = metOf('apex_cover_jettison');
   const apexHomeY = model.root.getObjectByName('apex-cover')?.position.y ?? 0;
   // Vostok: the entry hatch blows off and the cosmonaut leaves in the seat; later the seat drops
@@ -853,8 +1140,10 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   });
   const LEG_S = 4;
   const ARRAY_S = 8;
-  /** Landers that ended tipped over, by site (rad about the base): SLIM ended nose-down (JAXA). */
-  const END_TIP_RAD: Record<string, number> = { slim: -1.4 };
+  /** Landers that ended tipped over, by site (rad about the base): SLIM ended nose-down (JAXA);
+   *  Odysseus came to rest about 30 degrees above horizontal (Intuitive Machines); Athena on its
+   *  side in a crater (no angle published: drawn at 85 degrees). */
+  const END_TIP_RAD: Record<string, number> = { slim: -1.4, 'im-1': 1.05, 'im-2': 1.48 };
   const SWINGS_UNDER_CHUTE = new Set(['beagle2']);
   /** How long the whole chute stays framed after each stage opens: long enough to read drogues, then mains. */
   const CHUTE_OPENING_SHOT_S = 8;
@@ -894,18 +1183,50 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   const UNDOCK_S = 16;
 
   // The camera director: cuts and moves keyed to trajectory time (descent-director.ts).
+  // The shadow shot only where it is true (ADR-101): the mission's signature, the real sun low
+  // over the site, and a tier that draws shadows.
+  const sunEl = Math.asin(sunDir.y) / DEG_RAD;
+  const shadowShot =
+    opts.signature === 'shadow' &&
+    realLunarSky &&
+    !!opts.shadowMapSize &&
+    sun.color.getHex() !== EARTHSHINE &&
+    sunEl > 0 &&
+    sunEl < SHADOW_SUN_MAX_DEG;
   const shots = buildDescentShots(
     opts.durationS ?? opts.events?.find((e) => e.type === 'touchdown')?.t ?? 600,
     opts.events ?? [],
     opts.siteId,
+    {
+      ...(shadowShot ? { shadow: { sunAz: Math.atan2(sunDir.x, sunDir.z) } } : {}),
+      // Only Perseverance's descent stage carried a down-look camera (ADR-101 eyes).
+      ...(opts.signature === 'skycrane_over' ? { crane: true } : {}),
+      // Curiosity's arm-camera portrait on the surface (ADR-101 eyes: arm_cam).
+      ...(opts.signature === 'rover_selfie' ? { selfie: true } : {}),
+      // Apollo 15's surface photo of the LM, flag and rover, where the rover is parked.
+      ...(opts.signature === 'rover_still' && model.lander.getObjectByName('lrv-parked')
+        ? { still: { sunAz: Math.atan2(sunDir.x, sunDir.z) } }
+        : {}),
+      // IM-1's camera looking down a landing leg (ADR-101 eyes), where the model marks that leg.
+      ...(opts.signature === 'leg_cam' && model.lander.getObjectByName('legCamHip')
+        ? { leg: true }
+        : {}),
+    },
   );
   // Big airless/atmosphere bodies open on an establishing wide of the landing region (small bodies
-  // already open wide on the whole body; Earth capsules keep their own framing).
+  // already open wide on the whole body; Earth capsules keep their own framing). The Moon's is
+  // short: from 15 km a 7 m LM is a speck, and a minute of screen on it read as no lander at all
+  // (Apollo 17's powered descent, storyboard 4).
   const openAfterS =
     small || body === 'earth' || body === 'jupiter'
       ? 0
-      : 0.3 * (opts.durationS ?? opts.events?.find((e) => e.type === 'touchdown')?.t ?? 600);
+      : (body === 'moon' ? 0.12 : 0.3) *
+        (opts.durationS ?? opts.events?.find((e) => e.type === 'touchdown')?.t ?? 600);
   let frame = 0;
+  // IM-1's landing frames are ultra-wide, the legs bent round the bottom and the hull squeezed at
+  // the edge (Intuitive Machines, 28 Feb 2024): the leg shot is a full-frame fisheye.
+  let fisheye: number | null = null;
+  let shotKind: DescentShotKind = 'wide';
   let activePhaseKind = 'ballistic_entry';
 
   // Powered-descent attitude on an airless body: the lander points its engine along its
@@ -933,6 +1254,39 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     );
     return Math.atan2(aH, aV);
   };
+  // W8 G2: the sun casts the craft's shadow on the ground (the shadow shot, the landed hold). One
+  // small shadow camera follows the shadow (sunShadowFrame) rather than one map over the whole
+  // landing region, whose texels would be larger than the craft. Plumes, glows and the dust are
+  // transparent and cast nothing.
+  const shadowExtent =
+    new THREE.Box3().setFromObject(model.root).getSize(new THREE.Vector3()).length() * craftK;
+  if (opts.shadowMapSize) {
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(opts.shadowMapSize, opts.shadowMapSize);
+    const sc = sun.shadow.camera;
+    sc.left = sc.bottom = -shadowExtent * 1.2;
+    sc.right = sc.top = shadowExtent * 1.2;
+    sc.near = 0;
+    sun.shadow.bias = -0.0005;
+    sun.shadow.normalBias = shadowExtent * 0.002;
+    scene.add(sun.target);
+    vehicle.traverse((o) => {
+      const mat = (o as THREE.Mesh).material as THREE.Material | undefined;
+      if ((o as THREE.Mesh).isMesh && mat && !mat.transparent) o.castShadow = true;
+    });
+    bodyMesh.receiveShadow = true;
+    if (groundRocks) groundRocks.castShadow = groundRocks.receiveShadow = true;
+  }
+  const followSun = (): void => {
+    const f = sunShadowFrame(vehicle.position, sunDir, shadowExtent);
+    sun.target.position.set(...f.target);
+    sun.position.set(...f.light);
+    if (sun.shadow.camera.far !== f.far) {
+      sun.shadow.camera.far = f.far;
+      sun.shadow.camera.updateProjectionMatrix();
+    }
+  };
+
   const setState = (s: DescentState, prior?: DescentState): void => {
     frame++;
     activePhaseKind = s.phaseKind;
@@ -950,6 +1304,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
           ? s.altM * ball.k
           : BALL_SCALE_ALT_M * ball.k + (s.altM - BALL_SCALE_ALT_M) / 1000;
     vehicle.position.set(0, craftY + smallLift, 0);
+    if (opts.shadowMapSize) followSun();
     if (contactShadow) {
       contactMat.opacity = 0.6 * Math.exp((-Math.max(0, s.altM) / craftM) * 0.7);
       contactShadow.visible = contactMat.opacity > 0.01;
@@ -1134,6 +1489,21 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     model.parachute.position.set(bp * vehLen * 0.5, model.parachuteBaseY + hang + rise, 0);
     model.backshell.position.y = model.backshellBaseY + hang + rise;
     model.backshell.rotation.z = bp * 1.6;
+    if (isApollo && touchdownT != null && s.t >= touchdownT && model.parachute.visible) {
+      // Cut loose just after contact, the canopies sag down onto the sea and are gone.
+      const rel = smooth01((s.t - touchdownT - 0.5) / 4);
+      const fouled = FOULED_MAIN.has(opts.siteId) && deflating;
+      model.parachute.scale.y *= 1 - (fouled ? 0.99 : 0.95) * rel;
+      if (fouled) {
+        // The fouled main stays, flat on the water beside the capsule; the others go.
+        for (const c of deflating.parent!.children) c.visible = c === deflating;
+        for (const c of model.parachute.children) if (c.type === 'Line') c.visible = false; // the riser
+        // Spilled of air it spreads less; flattened, it lies on the water beside the capsule.
+        deflating.scale.set(1 - 0.45 * rel, 1, 1 - 0.45 * rel);
+      } else {
+        model.parachute.visible = rel < 1;
+      }
+    }
 
     // Separation bursts — the pyro event at heat-shield jettison + chute-cut.
     heatshieldBurst.update(sepProgress(s.t, hsT, DESCENT_BURST_S));
@@ -1165,6 +1535,11 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     for (const o of surfaceOnly) o.visible = landed;
     const touched = s.altM <= 0 || (touchdownT != null && s.t >= touchdownT);
     for (const o of flightOnly) o.visible = !touched;
+    if (stillOnly.length || stillHidden.length) {
+      const inStill = landed && shotAt(shots, s.t).kind === 'still';
+      for (const o of stillOnly) o.visible = inStill;
+      for (const o of stillHidden) o.visible = !inStill;
+    }
 
     // Skycrane rigging: shown only during the skycrane phase.
     model.skycraneRigging.visible = s.phaseKind === 'skycrane';
@@ -1242,15 +1617,21 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     const mainOn = mainCutT == null || s.t < mainCutT;
     plume.visible = engineOn && sitePlumes.length === 0 && mainOn;
     for (const v of vernierPlumes) v.visible = engineOn && !mainOn;
+    const touchedDown = touchdownT != null && s.t >= touchdownT;
+    for (const r of rcsPlumes) {
+      r.visible = engineOn && !mainOn && !touchedDown;
+      r.scale.setScalar(1 + 0.12 * Math.sin(frame * 0.9 + r.position.x * 7));
+    }
     for (const c of sitePlumes) c.visible = engineOn && !cutoff;
     if (engineOn) {
       const flick = 1 + 0.1 * Math.sin(frame * 0.7) + 0.05 * Math.sin(frame * 1.9);
       plume.scale.set(plumeK, flick * plumeK * (small ? 0.4 : 1), plumeK);
       for (const v of vernierPlumes) v.scale.set(0.3 * plumeK, 0.3 * flick * plumeK, 0.3 * plumeK);
-      const lowK = isViking && s.altKm * 1000 < 40 ? 1.6 : 1;
+      const lowK = isViking ? 0.7 : 1;
       for (const c of sitePlumes)
         c.scale.set(plumeK * 0.8 * lowK, flick * plumeK * 0.8 * lowK, plumeK * 0.8 * lowK);
     }
+    for (const j of jets) j.update(s.t, jetGain);
 
     // Entry attitude flip (Earth crewed re-entry, RFC-034 §13): the capsule comes
     // off the deorbit burn falling TIP-FIRST (nose down), then rotates to HEAT-
@@ -1299,8 +1680,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
         s.phaseKind === 'ballistic_entry' ? 1 : 1 - smooth01((s.t - (chuteT ?? 0)) / 3);
       vehicle.rotation.z = GEMINI_TRIM_RAD * entryFlip * entering;
       plasma.rotation.z = -vehicle.rotation.z; // the flow stays world-aligned
-      // The reposition: the capsule swings about the riser point from a vertical hang to 35 deg
-      // above horizontal.
+      // The reposition: from a vertical hang off the nose to 35 deg above horizontal.
       const pivotY = model.lander.userData.hangPivotY as number | undefined;
       const rp = chuteJetT == null ? 0 : smooth01((s.t - chuteJetT - REPO_DELAY_S) / REPO_S);
       const ang = -REPO_RAD * rp;
@@ -1310,17 +1690,54 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
         .setFromAxisAngle(new THREE.Vector3(0, 1, 0), psi)
         .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), ang));
       model.lander.quaternion.copy(q);
-      if (pivotY != null) {
-        const off = new THREE.Vector3(0, landerHome.y - pivotY, 0).applyQuaternion(q);
-        model.lander.position.set(off.x, pivotY + off.y, off.z);
+      if (pivotY != null && geminiBox && geminiBridle) {
+        // It hangs off the nose until the two-point bridle takes the load, then tilts about its
+        // centre, which stays under the riser: the pivot moves from one to the other.
+        const pivot = pivotY + (geminiC - pivotY) * rp;
+        const off = new THREE.Vector3(0, landerHome.y - pivot, 0).applyQuaternion(q);
+        model.lander.position.set(off.x, pivot + off.y, off.z);
+        geminiBridle.visible = rp > 0;
+        if (rp > 0) {
+          const b = geminiBox;
+          const toScene = (x: number, y: number) =>
+            new THREE.Vector3(x, y, 0).applyQuaternion(q).add(model.lander.position);
+          // Nose: the top of the capsule. Aft: on the side facing up once tilted (local -x),
+          // a fifth of the way up from the base (drawn, not sourced).
+          const nose = toScene(0, b.max.y);
+          const aft = toScene(b.min.x * 0.85, b.min.y + (b.max.y - b.min.y) * 0.2);
+          geminiBridle.geometry.setFromPoints([nose, new THREE.Vector3(0, pivotY, 0), aft]);
+        }
         // The heat shield stays on the capsule's base: no separation beat for Gemini.
         if (hp === 0) {
-          const hOff = new THREE.Vector3(0, model.heatshieldBaseY - pivotY, 0).applyQuaternion(q);
-          model.heatshield.position.set(hOff.x, pivotY + hOff.y, hOff.z);
+          const hOff = new THREE.Vector3(0, model.heatshieldBaseY - pivot, 0).applyQuaternion(q);
+          model.heatshield.position.set(hOff.x, pivot + hOff.y, hOff.z);
           model.heatshield.quaternion.copy(
             q.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI, 0, 0))),
           );
         }
+      }
+    }
+    if (localSea) localSea.visible = s.altM < 150;
+    if (isApollo && touchdownT != null && s.t >= touchdownT) {
+      const e = s.t - touchdownT;
+      const hard = HARD_SPLASH.has(opts.siteId) ? 1 : 0;
+      const bob = Math.exp(-e / 1.6) * Math.sin(e * 3.2) * (0.1 + 0.15 * hard);
+      const sink = (smooth01(e / 1.5) * SPLASH_DRAFT + bob) * landerH;
+      const over = invertT == null ? 0 : smooth01((s.t - invertT) / 3);
+      const back = uprightT == null ? 0 : smooth01((s.t - uprightT) / 6);
+      const ang = Math.PI * over * (1 - back);
+      // It rolls across the camera's view, so the turn reads from every shot.
+      const psi = Math.atan2(-camera.position.x, -camera.position.z);
+      const q = new THREE.Quaternion()
+        .setFromAxisAngle(new THREE.Vector3(0, 1, 0), psi)
+        .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), ang));
+      model.lander.quaternion.copy(q);
+      const off = new THREE.Vector3(0, landerHome.y - apolloCentreY, 0).applyQuaternion(q);
+      model.lander.position.set(off.x, apolloCentreY + off.y - sink, off.z);
+      if (uprightBags && invertT != null && uprightT != null) {
+        const fill = smooth01((s.t - invertT - 3) / Math.max(1, uprightT - invertT - 3));
+        uprightBags.visible = fill > 0;
+        uprightBags.scale.setScalar(0.15 + 0.85 * fill);
       }
     }
     if (retroPack && packHome && packQ) {
@@ -1409,7 +1826,10 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
 
     // Exhaust dust: only while an engine fires within a few craft-lengths of the ground; none for
     // chute/airbag landings without a retro burn, none on small bodies.
-    const kicking = body !== 'jupiter' && !small && engineOn && s.altKm < vehLen * 4;
+    // Measured on the drawn height: a lander drawn at its own scale near the ground (lowK) raises
+    // dust from its last ~15 m, not from 4 km up where its exaggerated length would put it.
+    const dustAltKm = lowK ? craftY : s.altKm;
+    const kicking = body !== 'jupiter' && !small && engineOn && dustAltKm < vehLen * 4;
     debris.visible = crashed && touchdownT != null && s.t >= touchdownT;
     const burst = crashed && touchdownT != null && s.t >= touchdownT;
     dust.visible = kicking || burst;
@@ -1420,10 +1840,17 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       dust.position.y = vehLen * (0.02 + 0.4 * Math.sqrt(e));
     } else if (kicking) {
       dust.position.y = vehLen * 0.02;
-      const prox = 1 - Math.min(1, s.altKm / (vehLen * 4)); // 0 far → 1 at ground
+      const prox = 1 - Math.min(1, dustAltKm / (vehLen * 4)); // 0 far → 1 at ground
       dustMat.opacity = (overSea ? 0.07 : 0.12) * prox;
       dust.scale.setScalar((0.4 + 0.6 * prox) * plumeK * (overSea ? 0.6 : 1));
     }
+    // Lit as the ground is: a low sun or earthshine gives dim dust.
+    const groundLight = Math.min(1, Math.max(0, sunDir.y) * 2.5) * (sun.intensity / Math.PI);
+    dustStream?.update(
+      s.t,
+      kicking ? (1 - Math.min(1, dustAltKm / (vehLen * 4))) ** 1.5 : 0,
+      groundLight,
+    );
 
     // The directed camera: the subject is the craft, plus the chute or the departing CSM when
     // they are out.
@@ -1452,7 +1879,14 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     const earthChute =
       body === 'earth' && !model.mainChute && !model.deploy && chuteT != null && s.t >= chuteT;
     const chuteOpenAt = chuteJetT != null && s.t >= chuteJetT ? chuteJetT : (chuteT ?? 0);
-    let opening = earthChute && model.parachute.visible && s.t < chuteOpenAt + CHUTE_OPENING_SHOT_S;
+    // Apollo 15's main deflating (1,830 to 1,530 m, drawn above) is framed like an opening, side-on
+    // with the whole cluster, from a little before it starts until the capsule is past it (B1 b).
+    const collapsing =
+      opts.siteId === 'apollo15-splashdown' && s.altKm * 1000 < 1950 && s.altKm * 1000 > 1380;
+    let opening =
+      earthChute &&
+      model.parachute.visible &&
+      (s.t < chuteOpenAt + CHUTE_OPENING_SHOT_S || collapsing);
     const capsule = earthChute && !opening;
     opening = opening && !!model.parachute.visible;
     if (capsule) whole = core;
@@ -1470,23 +1904,230 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       marker.visible = camera.position.distanceTo(vehicle.position) > 30 * (SMALL_CRAFT_M / 1000);
     }
     const floorAlt = body === 'jupiter' ? Math.max(0, camY) : camY;
+    const craneDs = model.descentStage.userData as { restY?: number };
+    const crane =
+      craneDs.restY != null && model.descentStage.visible
+        ? {
+            stageY: model.descentStage.position.y * craftK,
+            roverY: (model.lander.position.y + roverRestCy) * craftK,
+          }
+        : undefined;
+    // The camera rides the marked leg most nearly across the sun, on its sunward side, so it sees
+    // the leg's lit face: under a low sun the leg pointing down-sun lies in the hull's shadow and
+    // the one pointing up-sun is a silhouette against the light (IM-1 landed with the sun 10° up).
+    let leg:
+      { hip: [number, number, number]; foot: [number, number, number]; side: 1 | -1 } | undefined;
+    if (shotAt(shots, s.t).kind === 'leg') {
+      scene.updateMatrixWorld(true);
+      const at = (o: THREE.Object3D): [number, number, number] => {
+        const w = o.getWorldPosition(new THREE.Vector3());
+        return [w.x, w.y - camY, w.z];
+      };
+      const marks: Record<number, { hip?: THREE.Object3D; foot?: THREE.Object3D }> = {};
+      model.lander.traverse((o) => {
+        if (o.name !== 'legCamHip' && o.name !== 'legCamFoot') return;
+        const m = (marks[o.userData.leg as number] ??= {});
+        if (o.name === 'legCamHip') m.hip = o;
+        else m.foot = o;
+      });
+      let best = -Infinity;
+      for (const m of Object.values(marks)) {
+        if (!m.hip || !m.foot) continue;
+        const hip = at(m.hip);
+        const foot = at(m.foot);
+        const dx = foot[0] - hip[0];
+        const dz = foot[2] - hip[2];
+        const across = -Math.abs(dx * sunDir.x + dz * sunDir.z) / Math.hypot(dx, dz);
+        if (across > best) {
+          best = across;
+          // the director's side vector is (-dz, dx): keep it on the sun's side
+          leg = { hip, foot, side: -dz * sunDir.x + dx * sunDir.z >= 0 ? 1 : -1 };
+        }
+      }
+    }
     const pose = descentPoseAt(
       shots,
       s.t,
-      { core, whole, capsule, opening, openingS: openAfterS },
+      {
+        core,
+        whole,
+        capsule,
+        opening,
+        openingS: openAfterS,
+        crane,
+        leg,
+        metre: model.lander.userData.metresToScene as number | undefined,
+      },
       floorAlt,
       camera.aspect,
     );
-    // Small body: a craft hanging above the surface is filmed from above it, with the ground behind
-    // it, never from below against the black sky (Philae's drift-down and bounces).
-    if (small && s.altM > 3 && pose.pos[1] < 0) pose.pos[1] = -pose.pos[1];
+    // An airless body: a craft hanging above the surface is filmed from above it, with the ground
+    // behind it, never from below against the black sky (Philae's drift-down and bounces, a lunar
+    // lander's pitch-over); the ground shot of the last seconds stays on the surface.
+    const noSky = small || body === 'moon' || body === 'mercury';
+    const fixedKind = shotAt(shots, s.t).kind;
+    shotKind = fixedKind;
+    if (noSky && s.altM > 3 && pose.pos[1] < 0 && fixedKind !== 'ground' && fixedKind !== 'leg')
+      pose.pos[1] = -pose.pos[1];
     camera.position.set(pose.pos[0], camY + pose.pos[1], pose.pos[2]);
     camera.lookAt(pose.target[0], camY + pose.target[1], pose.target[2]);
     camera.fov = pose.fov;
     camera.updateProjectionMatrix();
+    fisheye = fixedKind === 'leg' && leg ? LEG_FISHEYE_DEG : null;
+    if (farRidge) {
+      farRidge.visible = fixedKind === 'selfie' || fixedKind === 'still';
+      if (farRidge.visible)
+        placeFarRidge(
+          farRidge,
+          camera.position,
+          vehicle.position,
+          camY - floorAlt,
+          400 * (model.lander.userData.metresToScene as number),
+        );
+    }
+    if (!small) {
+      // A big body's opening wide shot holds the craft at a few pixels: the marker finds it.
+      const range = camera.position.distanceTo(vehicle.position);
+      marker.visible = core.r / (range * Math.tan((camera.fov * Math.PI) / 360)) < 0.02;
+    }
+    // The shadow shot leaves the craft out of frame on purpose: its shadow is the subject.
+    if (
+      shotAt(shots, s.t).kind !== 'shadow' &&
+      shotAt(shots, s.t).kind !== 'crane' &&
+      shotAt(shots, s.t).kind !== 'leg' &&
+      shotAt(shots, s.t).kind !== 'still' &&
+      shotAt(shots, s.t).kind !== 'selfie'
+    )
+      keepCraftInFrame(
+        s.t,
+        camY,
+        new THREE.Vector3(pose.target[0], camY + pose.target[1], pose.target[2]),
+        small || body === 'jupiter' ? -Infinity : 0,
+      );
+    if (isApollo && HARD_SPLASH.has(opts.siteId) && touchdownT != null && s.t >= touchdownT) {
+      // The hard splashdown jolts the shot (a pure function of the time since contact).
+      const e = s.t - touchdownT;
+      const amp = Math.exp(-e / 0.4) * 0.015 * camera.position.distanceTo(vehicle.position);
+      camera.position.y += amp * Math.sin(e * 47);
+      camera.position.x += amp * 0.6 * Math.sin(e * 31 + 1);
+    }
 
     lastState = s;
     if (showForces) updateForces(s);
+  };
+
+  // The director sizes a shot to a rough radius of the craft: the tilt, the perspective of a close
+  // shot and the play bar are not in it. A phone's narrow frame backs every shot off and hid the
+  // error; a wide frame cut landers at the bottom and sides (operator 2026-11-25). So after the
+  // director places the camera, the craft's live bounds are projected and the camera pulls back
+  // along its line of sight until they sit inside the usable frame. It never pushes in: a wide
+  // shot stays wide. A function of the pose, so a scrub is exact.
+  const FRAME_X = 0.94;
+  const FRAME_X_PAIR = 0.6;
+  const FRAME_TOP = 0.86;
+  const FRAME_BOTTOM = -0.74; // above the play bar
+  const corner = new THREE.Vector3();
+  const craftCorners: THREE.Vector3[] = [];
+  const meshBox = new THREE.Box3();
+  const drawnBox = (root: THREE.Object3D): THREE.Box3 | null => {
+    const box = new THREE.Box3();
+    const visit = (o: THREE.Object3D) => {
+      if (!o.visible) return;
+      const m = o as THREE.Mesh;
+      if (m.isMesh) {
+        if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+        box.union(meshBox.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld));
+      }
+      for (const c of o.children) visit(c);
+    };
+    visit(root);
+    return box.isEmpty() ? null : box;
+  };
+  const keepCraftInFrame = (t: number, camY: number, aim: THREE.Vector3, groundY: number): void => {
+    craftCorners.length = 0;
+    model.root.updateMatrixWorld(true);
+    const add = (box: THREE.Box3, o: THREE.Object3D, rotate: boolean) => {
+      const m = o.parent!.matrixWorld;
+      for (const x of [box.min.x, box.max.x])
+        for (const y of [box.min.y, box.max.y])
+          for (const z of [box.min.z, box.max.z]) {
+            corner.set(x, y, z);
+            if (rotate) corner.applyQuaternion(o.quaternion);
+            craftCorners.push(corner.add(o.position).applyMatrix4(m).clone());
+          }
+    };
+    // An airbag lander: what is drawn in its ball (bags, lander, opened petals). A sphere of the
+    // ball's size missed Luna 9's bag halves falling away and the petals opening, both cut at the
+    // sides on a phone (F7).
+    const ballDrawn = ball && model.lander.visible ? drawnBox(ball.pivot) : null;
+    // Landed and opened out (legs and arrays): the span liveCore frames, about the craft.
+    const opened =
+      !ballDrawn && model.landedFrame && touchdownT != null && t >= touchdownT
+        ? model.landedFrame
+        : undefined;
+    const addDrawn = (box: THREE.Box3) => {
+      for (const x of [box.min.x, box.max.x])
+        for (const y of [box.min.y, box.max.y])
+          for (const z of [box.min.z, box.max.z]) craftCorners.push(new THREE.Vector3(x, y, z));
+    };
+    if (ballDrawn) {
+      addDrawn(ballDrawn);
+    } else if (opened) {
+      const h = new THREE.Vector3().setScalar(opened.r);
+      const c = new THREE.Vector3(0, camY + opened.cy, 0);
+      for (const sx of [-1, 1])
+        for (const sy of [-1, 1])
+          for (const sz of [-1, 1])
+            craftCorners.push(c.clone().add(new THREE.Vector3(sx * h.x, sy * h.y, sz * h.z)));
+    }
+    // The craft only: a jettisoned backshell or heat shield, or a sky crane flying off after the
+    // cut, leaves the frame as it should; fitting them pulled the camera far back.
+    for (const p of parts) {
+      if (opened || ballDrawn || !p.o.visible || !p.o.parent) continue;
+      if (
+        p.o !== model.lander &&
+        !(p.o === model.descentStage && (touchdownT == null || t < touchdownT))
+      )
+        continue;
+      add(p.box, p.o, true);
+    }
+    // Vostok after the ejection: the cosmonaut on the seat, then under the personal chute, is the
+    // story; nothing else frames them (F7 audit: out of frame in ~85% of the samples).
+    const seatDrawn = ejectT != null && t >= ejectT && ejSeatG ? drawnBox(ejSeatG) : null;
+    if (!craftCorners.length) return;
+    if (seatDrawn) {
+      addDrawn(seatDrawn);
+      // Aimed at the capsule, the cosmonaut sat at the frame's edge, under the desktop dossier.
+      new THREE.Box3().setFromPoints(craftCorners).getCenter(aim);
+      camera.lookAt(aim);
+    }
+    // The pair spreads sideways: on a wide screen the cosmonaut ended under the dossier panel.
+    const frameX = seatDrawn && camera.aspect > 1 ? FRAME_X_PAIR : FRAME_X;
+    const fits = (): boolean => {
+      camera.updateMatrixWorld(true);
+      for (const w of craftCorners) {
+        corner.copy(w).applyMatrix4(camera.matrixWorldInverse);
+        if (corner.z > -camera.near) return false;
+        corner.copy(w).project(camera);
+        if (Math.abs(corner.x) > frameX || corner.y > FRAME_TOP || corner.y < FRAME_BOTTOM)
+          return false;
+      }
+      return true;
+    };
+    if (fits()) return;
+    // Pull back about the centre of the craft, keeping the director's angle and lens.
+    const centre = new THREE.Box3().setFromPoints(craftCorners).getCenter(new THREE.Vector3());
+    const away = camera.position.clone().sub(centre);
+    let d = away.length();
+    away.normalize();
+    for (let i = 0; i < 16; i++) {
+      d *= 1.15;
+      camera.position.copy(centre).addScaledVector(away, d);
+      // Never below the ground (a shot from below near touchdown).
+      camera.position.y = Math.max(camera.position.y, groundY + camera.near);
+      camera.lookAt(aim);
+      if (fits()) return;
+    }
   };
 
   const setForcesVisible = (on: boolean): void => {
@@ -1539,6 +2180,10 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   };
   const dispose = (): void => {
     bodyTex?.dispose();
+    (
+      (earthInSky?.material as THREE.ShaderMaterial | undefined)?.uniforms.map.value as
+        THREE.Texture | undefined
+    )?.dispose();
     scene.traverse((o) => {
       const mm = o as THREE.Mesh;
       if (mm.geometry) mm.geometry.dispose();
@@ -1556,11 +2201,15 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     get activePhaseKind() {
       return activePhaseKind;
     },
+    get shotKind() {
+      return shotKind;
+    },
     setForcesVisible,
     setForceVisible,
     // The directed camera has no easing to snap: every pose is a function of time.
     snapCamera: () => {},
     reset,
     dispose,
+    fisheyeDeg: () => fisheye,
   };
 }

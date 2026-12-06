@@ -2156,22 +2156,6 @@
       "scored_at": "2026-05-22T08:51:07.391Z",
       "scoring_cost_usd": 0.007488
     },
-    "/images/fleet-galleries/hakuto-r/05.jpg": {
-      "score": 5,
-      "subject": "Overhead black-and-white orbital view of a cratered lunar surface showing numerous small impact craters and regolith texture.",
-      "category": "surface",
-      "focal_point": {
-        "x": 0.5,
-        "y": 0.5
-      },
-      "variants": {
-        "1x1": "/images/fleet-galleries/hakuto-r/05.1x1.jpg"
-      },
-      "rejected_by": null,
-      "fallback": false,
-      "scored_at": "2026-05-22T08:51:10.960Z",
-      "scoring_cost_usd": 0.0063809999999999995
-    },
     "/images/fleet-galleries/hayabusa-2/01.jpg": {
       "score": 8,
       "subject": "Close-up black-and-white view of the rocky, boulder-strewn surface of asteroid Ryugu as imaged by the Hayabusa2 mission's MASCOT lander or onboard camera.",
@@ -6298,22 +6282,6 @@
       "scored_at": "2026-11-08T08:29:54.267Z",
       "scoring_cost_usd": 0,
       "subject_match": true
-    },
-    "/images/fleet-galleries/vikram-cy2/05.jpg": {
-      "score": 6,
-      "subject": "A lunar lander spacecraft photographed on the surface of the Moon in black and white, casting a shadow across the regolith.",
-      "category": "surface",
-      "focal_point": {
-        "x": 0.38,
-        "y": 0.52
-      },
-      "variants": {
-        "1x1": "/images/fleet-galleries/vikram-cy2/05.1x1.jpg"
-      },
-      "rejected_by": null,
-      "fallback": false,
-      "scored_at": "2026-05-24T00:32:26.747Z",
-      "scoring_cost_usd": 0.003813
     },
     "/images/fleet-galleries/voskhod/01.jpg": {
       "score": 6,
@@ -11339,22 +11307,6 @@
       "fallback": false,
       "scored_at": "2026-05-24T01:01:54.844Z",
       "scoring_cost_usd": 0.007131
-    },
-    "/images/fleet-galleries/hakuto-r/04.jpg": {
-      "score": 5,
-      "subject": "Lunar Reconnaissance Orbiter Camera before-image of the ispace RESILIENCE lander landing zone, showing cratered lunar surface with 50-metre scale bar dated 2024-12-16.",
-      "category": "surface",
-      "focal_point": {
-        "x": 0.5,
-        "y": 0.5
-      },
-      "variants": {
-        "1x1": "/images/fleet-galleries/hakuto-r/04.1x1.jpg"
-      },
-      "rejected_by": null,
-      "fallback": false,
-      "scored_at": "2026-05-24T01:01:58.193Z",
-      "scoring_cost_usd": 0.006515999999999999
     },
     "/images/fleet-galleries/hayabusa-2/04.jpg": {
       "score": 8,
@@ -30956,6 +30908,2268 @@
       "subject_match": true,
       "rejected_by": null,
       "scored_at": "2026-11-24T10:33:18.649Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hakuto-r-m1/01.jpg": {
+      "score": 8,
+      "subject": "LRO image of the HAKUTO-R Mission 1 impact site, a white square marking the area, with a 100 m scale bar.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T00:29:52.000Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/ispace-m2/01.jpg": {
+      "score": 8,
+      "subject": "LRO image of the RESILIENCE impact site in Mare Frigoris, a white arrow pointing to the dark smudge.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T00:29:52.005Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/blue-ghost-m1/01.jpg": {
+      "score": 8,
+      "subject": "Oblique LRO image of the Blue Ghost landing site in Mare Crisium, a white square around the lander.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.54,
+        "y": 0.44
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T00:29:52.010Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/im-2/01.jpg": {
+      "score": 8,
+      "subject": "Oblique LRO image of the IM-2 Athena landing site near Mons Mouton, a white arrow pointing to the lander.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.48
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T00:29:52.016Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/peregrine-m1/01.jpg": {
+      "score": 8,
+      "subject": "Vulcan Centaur lifting off at night with Astrobotic Peregrine, 8 January 2024.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T00:29:52.020Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/blue-ghost/01.jpg": {
+      "score": 8,
+      "subject": "LRO view from above of the Blue Ghost landing site in Mare Crisium; the lander is a speck near the centre.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T00:29:52.145Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/im-2-athena/01.jpg": {
+      "score": 8,
+      "subject": "Close LRO view of the cratered terrain at the IM-2 Athena landing site near Mons Mouton.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T00:29:52.149Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/peregrine/01.jpg": {
+      "score": 8,
+      "subject": "Vulcan Centaur on its pad at Cape Canaveral before the Peregrine launch.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.25,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T00:29:52.153Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/vega/01.jpg": {
+      "score": 8,
+      "subject": "Full-size model of the Vega launcher outside a museum in Milan.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:30:09.529Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/vega-c/01.jpg": {
+      "score": 8,
+      "subject": "The AVUM+ upper stage of Vega-C on a vibration table at ESTEC, Noordwijk.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:30:09.546Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/vega-c/02.jpg": {
+      "score": 8,
+      "subject": "Tall model of the Vega C launcher at the 2015 Le Bourget air show.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.2
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:30:09.571Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/miura-1/01.jpg": {
+      "score": 8,
+      "subject": "Miura 1 lifting off at night from El Arenosillo on 2023-10-07.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.78,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:30:09.602Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/miura-1/02.jpg": {
+      "score": 8,
+      "subject": "The base and engine flame of Miura 1 during its night launch.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:30:09.619Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/miura-1/03.jpg": {
+      "score": 8,
+      "subject": "A Miura 1 rocket on display in Madrid, November 2021.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:30:09.640Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/rfa-one/01.jpg": {
+      "score": 8,
+      "subject": "The second stage of RFA One in a workshop.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:30:09.673Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/rfa-one/02.jpg": {
+      "score": 8,
+      "subject": "A rocket engine of RFA One in a workshop.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:30:09.688Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/maia/01.jpg": {
+      "score": 8,
+      "subject": "Artist's concept of the Maia rocket in launch and landing configuration.",
+      "category": "render",
+      "focal_point": {
+        "x": 0.3,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:30:09.697Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/latitude-zephyr/01.jpg": {
+      "score": 8,
+      "subject": "Latitude's Navier engine firing at night at SaxaVord Spaceport.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.7,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:30:09.700Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/latitude-zephyr/02.jpg": {
+      "score": 8,
+      "subject": "Latitude's Navier engine test stand at night at SaxaVord Spaceport.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:30:09.704Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/roman/01.jpg": {
+      "score": 8,
+      "subject": "Falcon Heavy engines at liftoff with the Roman Space Telescope, 30 August 2026.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.65,
+        "y": 0.3
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:50:36.451Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/roman/02.jpg": {
+      "score": 8,
+      "subject": "The Roman spacecraft bus in a clean room, a frame from NASA's Building Roman video with title text.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:50:36.565Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/spherex/01.jpg": {
+      "score": 8,
+      "subject": "SPHEREx on its side in a BAE Systems clean room, April 2024, with its three photon shield cones.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.65,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:50:36.573Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/spherex/02.jpg": {
+      "score": 8,
+      "subject": "The SPHEREx telescope assembly tilted on its mounting legs in a clean room.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T01:50:36.595Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/new-horizons/01.jpg": {
+      "score": 8,
+      "subject": "The New Horizons spacecraft in a clean room at Kennedy Space Center before launch, wrapped in gold foil.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T17:44:08.232Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/new-horizons/02.jpg": {
+      "score": 8,
+      "subject": "Artist's illustration of the New Horizons spacecraft in deep space, with the distant Sun and the Milky Way.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.22,
+        "y": 0.58
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T17:44:08.218Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/near-shoemaker/01.jpg": {
+      "score": 8,
+      "subject": "The NEAR spacecraft in a processing facility at Kennedy Space Center before launch, seen from above, with its white dish antenna on gold struts over a gold-foil body.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T18:16:51.254Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/near-shoemaker/02.jpg": {
+      "score": 8,
+      "subject": "Artist's illustration of the NEAR spacecraft at the asteroid Eros, with a gold-foil body, blue solar panels and a white dish antenna.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.4,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T18:16:51.259Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/escapade/01.jpg": {
+      "score": 8,
+      "subject": "One of the twin ESCAPADE spacecraft on a work stand at the Astrotech facility near Kennedy Space Center, 22 August 2024, with the second spacecraft behind it.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.4,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T18:22:09.302Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/escapade/02.jpg": {
+      "score": 8,
+      "subject": "Illustration from a NASA poster of an ESCAPADE spacecraft over Mars, with a green glow around the planet and translucent blue bands across it.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.65,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T18:22:09.497Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/hera/01.jpg": {
+      "score": 8,
+      "subject": "Monochrome image of the asteroid Didymos taken by Hera's Asteroid Framing Camera from 28.5 km away.",
+      "category": "orbital",
+      "focal_point": {
+        "x": 0.49,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T18:29:10.511Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/hera/02.jpg": {
+      "score": 8,
+      "subject": "Illustration of ESA's Hera spacecraft with two CubeSats and the Didymos asteroids, as imagined during the mission's study phase.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.72,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T18:29:10.514Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/mmx/01.jpg": {
+      "score": 8,
+      "subject": "Photograph of a scale model of JAXA's MMX spacecraft (not flight hardware) at the JA2024 aerospace exhibition, Tokyo Big Sight, 2024-10-19, rear view.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T20:13:13.819Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/mmx/02.jpg": {
+      "score": 8,
+      "subject": "Photograph of the Idefix rover (CNES/DLR) folded and ready for flight in a clean room, 2023-09-07, before shipment to Japan.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T20:13:13.888Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/falcon-heavy-demo/01.jpg": {
+      "score": 8,
+      "subject": "Falcon Heavy lifting off from Launch Complex 39A at Kennedy Space Center on its first flight, 6 February 2018.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.4,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T21:05:03.758Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/tesla-roadster/01.jpg": {
+      "score": 8,
+      "subject": "Elon Musk's Tesla Roadster in space, seen from the front, with the Starman mannequin at the wheel and Earth in the background; a frame from the car's camera feed.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.65
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T21:05:03.776Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/tesla-roadster/02.jpg": {
+      "score": 8,
+      "subject": "Elon Musk's Tesla Roadster in space, seen from its left side, with the Starman mannequin at the wheel and Earth in the background; a frame from the car's camera feed.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.62,
+        "y": 0.7
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T21:05:03.791Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hubble/01.jpg": {
+      "score": 8,
+      "subject": "The Hubble Space Telescope held on Discovery's robotic arm above Earth during STS-31, with one gold solar array panel extended, 25 April 1990.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T22:30:24.340Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/compton-gro/01.jpg": {
+      "score": 8,
+      "subject": "The Gamma Ray Observatory held by Atlantis's robotic arm above the payload bay during STS-37, 7 April 1991.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T22:30:24.363Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/chandra/01.jpg": {
+      "score": 8,
+      "subject": "The Chandra X-ray Observatory and its Inertial Upper Stage in Columbia's payload bay on the pad at Launch Complex 39B, July 1999.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T22:30:24.402Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/chandra/02.jpg": {
+      "score": 8,
+      "subject": "The Chandra X-ray Observatory, still attached to its Inertial Upper Stage, shortly after release from Columbia on STS-93, July 1999.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.52
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T22:30:24.413Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/crew-dragon-demo-2/01.jpg": {
+      "score": 8,
+      "subject": "A SpaceX Falcon 9 rocket and Crew Dragon spacecraft lifting off from Launch Complex 39A at Kennedy Space Center on the Demo-2 mission, 30 May 2020.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.35
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T23:33:42.744Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/crew-dragon-demo-2/02.jpg": {
+      "score": 8,
+      "subject": "Crew Dragon Endeavour approaching the International Space Station over Turkey, photographed from the station on 31 May 2020.",
+      "category": "orbital",
+      "focal_point": {
+        "x": 0.25,
+        "y": 0.43
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T23:33:42.810Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/crew-dragon-demo-2/03.jpg": {
+      "score": 8,
+      "subject": "Crew Dragon Endeavour floating in the Gulf of Mexico off Pensacola, Florida, after splashdown on 2 August 2020, with recovery boats around it.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-26T23:33:42.851Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/shenzhou-12/01.jpg": {
+      "score": 8,
+      "subject": "A Long March 2F carrying Shenzhou 12 lifting off from its launch tower at Jiuquan, 17 June 2021 (video still).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T07:49:47.197Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/shenzhou-12/02.jpg": {
+      "score": 8,
+      "subject": "The Long March 2F with Shenzhou 12 standing on its transporter platform on the way to the launch pad at Jiuquan, 9 June 2021 (video still).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T07:49:47.205Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/shenzhou-12/03.jpg": {
+      "score": 8,
+      "subject": "The Shenzhou 12 crew, Tang Hongbo, Nie Haisheng and Liu Boming, at the press conference of 16 June 2021 (video still).",
+      "category": "people",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T07:49:47.208Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/soyuz-tm-31/01.jpg": {
+      "score": 8,
+      "subject": "A Soyuz rocket carrying Soyuz TM-31 and the Expedition 1 crew lifting off from Baikonur on 31 October 2000.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.47,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T08:26:25.354Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/soyuz-tm-31/02.jpg": {
+      "score": 8,
+      "subject": "The Soyuz TM-31 launch vehicle standing vertical on its pad at Baikonur in fog, 29 October 2000, two days before its launch.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.52,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T08:26:25.369Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/soyuz-tm-31/03.jpg": {
+      "score": 8,
+      "subject": "The Expedition 1 crew, Yuri Gidzenko, William Shepherd and Sergei Krikalev, in the Zvezda module of the International Space Station, 4 December 2000.",
+      "category": "people",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T08:26:25.388Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/soyuz-t-15/01.jpg": {
+      "score": 8,
+      "subject": "A line drawing of Salyut 7 with Cosmos 1686 and a Soyuz T-15 ship at its far end, the Mayak truss extended, dated 31 May 1986.",
+      "category": "diagram",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T08:56:57.979Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/soyuz-t-15/02.jpg": {
+      "score": 8,
+      "subject": "A NASA line drawing of Salyut 7 joined to Cosmos 1686, from Mir Hardware Heritage (NASA RP-1357).",
+      "category": "diagram",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T08:56:57.982Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/soyuz-t-15/03.jpg": {
+      "score": 8,
+      "subject": "A NASA line drawing of a Soyuz T spacecraft, from Mir Hardware Heritage (NASA RP-1357).",
+      "category": "diagram",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T08:56:57.986Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/mir-core/01.jpg": {
+      "score": 8,
+      "subject": "Mir core module with solar arrays seen from Atlantis during STS-71",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.35
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.548Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/mir-core/02.jpg": {
+      "score": 8,
+      "subject": "Cosmonaut floating inside the Mir base block among cables and equipment",
+      "category": "people",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.559Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/mir-core/03.jpg": {
+      "score": 8,
+      "subject": "Interior of the Mir docking node with hatches to the modules",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.577Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/mir-core/04.jpg": {
+      "score": 8,
+      "subject": "Close-up of a solar array on the Mir base block",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.606Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kvant-1/01.jpg": {
+      "score": 8,
+      "subject": "Kvant-1 module of Mir seen from Discovery during STS-63",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.632Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kvant-1/02.jpg": {
+      "score": 8,
+      "subject": "Mir base block, Kvant and Kvant-2 modules and solar arrays from Atlantis",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.4,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.637Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kvant-1/03.jpg": {
+      "score": 8,
+      "subject": "Mir Spektr, base block, Kvant-1 and a docked Soyuz from Atlantis",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.710Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kvant-2/01.jpg": {
+      "score": 8,
+      "subject": "Kvant-2 module of Mir with radiator panels and solar arrays",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.759Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kvant-2/02.jpg": {
+      "score": 8,
+      "subject": "Kvant-2 module of Mir joined to Kristall, with solar arrays",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.785Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kvant-2/03.jpg": {
+      "score": 8,
+      "subject": "Kvant-2 module of Mir from Endeavour during STS-89",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.812Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kristall/01.jpg": {
+      "score": 8,
+      "subject": "Kristall module of Mir seen from Atlantis after undocking at the end of STS-81",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.823Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kristall/02.jpg": {
+      "score": 8,
+      "subject": "Atlantis approaching the docking node on Mir Kristall module",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.830Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kristall/03.jpg": {
+      "score": 8,
+      "subject": "Mir docked with Atlantis on 29 June 1995 seen from the aft flight deck",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.853Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/kristall/04.jpg": {
+      "score": 8,
+      "subject": "Damaged docking target on the Kristall module hatch",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.918Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/spektr/01.jpg": {
+      "score": 8,
+      "subject": "Spektr module with its solar arrays before the Progress M-34 collision",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.939Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/spektr/02.jpg": {
+      "score": 8,
+      "subject": "Spektr module with damaged radiator and solar array after the collision",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.950Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/spektr/03.jpg": {
+      "score": 8,
+      "subject": "Torn Spektr solar array after the Progress M-34 collision",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.973Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/docking-module/01.jpg": {
+      "score": 8,
+      "subject": "Mir Docking Module in the payload bay of Atlantis on STS-74",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:04.999Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/docking-module/02.jpg": {
+      "score": 8,
+      "subject": "Mir Docking Module in the Atlantis payload bay on STS-74",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.4,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.004Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/docking-module/03.jpg": {
+      "score": 8,
+      "subject": "Crew members giving thumbs up at the Mir docking module hatch before Atlantis separated on STS-76",
+      "category": "people",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.010Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/docking-module/04.jpg": {
+      "score": 8,
+      "subject": "Atlantis docking system linked to the Mir Docking Module during STS-76",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.026Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/docking-module/05.jpg": {
+      "score": 8,
+      "subject": "Docking target at the end of the Mir Docking Module",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.041Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/priroda/01.jpg": {
+      "score": 8,
+      "subject": "Priroda module of Mir seen from Endeavour during STS-89",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.047Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/priroda/02.jpg": {
+      "score": 8,
+      "subject": "Priroda module with scan platforms and radar antenna seen from Discovery during STS-91",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.054Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/priroda/03.jpg": {
+      "score": 8,
+      "subject": "Travers radar antenna on the Priroda module",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.059Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/priroda/04.jpg": {
+      "score": 8,
+      "subject": "Astronaut entering the Priroda module with stowage items",
+      "category": "people",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.063Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/soyuz-tm/01.jpg": {
+      "score": 8,
+      "subject": "A Soyuz spacecraft docked to Mir seen from the window of Atlantis",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.083Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/soyuz-tm/02.jpg": {
+      "score": 8,
+      "subject": "Cosmonauts inside the docked Soyuz checking communications",
+      "category": "people",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.099Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/soyuz-tm/03.jpg": {
+      "score": 8,
+      "subject": "Astronaut entering the Soyuz docked at Mir",
+      "category": "people",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.182Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/soyuz-tm/04.jpg": {
+      "score": 8,
+      "subject": "Mir with a Soyuz at one end and a Progress at the other, from Discovery",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.197Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/progress-m/01.jpg": {
+      "score": 8,
+      "subject": "Mir complex with the docked Progress at the top, photographed during STS-81",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.220Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/progress-m/02.jpg": {
+      "score": 8,
+      "subject": "Mir complex with a Progress at the top and a Soyuz at the bottom, photographed during STS-74",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.254Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/progress-m/03.jpg": {
+      "score": 8,
+      "subject": "Mir complex with a Progress at the top edge and a Soyuz at the bottom",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.290Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/progress-m/04.jpg": {
+      "score": 8,
+      "subject": "Progress M cargo spacecraft undocking from the ISS Zvezda module",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.315Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/space-shuttle/01.jpg": {
+      "score": 8,
+      "subject": "Atlantis still docked to Mir, photographed from a Soyuz on 4 July 1995",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.65,
+        "y": 0.6
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.325Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/space-shuttle/02.jpg": {
+      "score": 8,
+      "subject": "Fisheye view of Atlantis docked to Mir through a Kvant-2 window",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.363Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/space-shuttle/03.jpg": {
+      "score": 8,
+      "subject": "Forward part of Atlantis seen from Mir with a Mir solar array in the foreground",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.434Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/mir-modules/space-shuttle/04.jpg": {
+      "score": 8,
+      "subject": "Atlantis separating from Mir at the end of STS-76",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:30:05.469Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/sts-71/01.jpg": {
+      "score": 8,
+      "subject": "Space Shuttle Atlantis docked to the Mir station, photographed from Soyuz TM-21 on 4 July 1995, shortly before undocking.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:33:44.547Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/sts-71/02.jpg": {
+      "score": 8,
+      "subject": "Atlantis docked to Mir, seen through a Kvant-2 window against the Black Sea and the Crimean peninsula.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:33:44.583Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/sts-71/03.jpg": {
+      "score": 8,
+      "subject": "The ten STS-71, Mir-18 and Mir-19 crew members pose in the Spacelab module.",
+      "category": "people",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T10:33:44.652Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/sr75/01.jpg": {
+      "score": 8,
+      "subject": "Artist's impression of HyImpulse's planned SL1 orbital rocket (no free photograph of SR75 exists; operator waiver 2026-11-27).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.07
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T22:52:21.872Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/iceye/01.jpg": {
+      "score": 8,
+      "subject": "Rendering of an ICEYE SAR satellite over the Earth (no free photograph of a flown ICEYE satellite exists; operator waiver 2026-11-27).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.35
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T22:48:16.472Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/iceye/02.jpg": {
+      "score": 8,
+      "subject": "Rendering of an ICEYE SAR satellite against the darkened Earth.",
+      "category": "render",
+      "focal_point": {
+        "x": 0.35,
+        "y": 0.65
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T22:48:16.475Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/spectrum/01.jpg": {
+      "score": 8,
+      "subject": "Orrery rendering of its Spectrum launcher model (no free photograph or artist impression exists; operator 2026-11-27).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T23:10:03.803Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/spectrum/02.jpg": {
+      "score": 8,
+      "subject": "Orrery rendering of its Spectrum launcher model, the whole vehicle.",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-27T23:10:03.808Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spherex/01.jpg": {
+      "score": 8,
+      "subject": "Falcon 9 lifting off from Space Launch Complex 4 East at Vandenberg with SPHEREx and the four PUNCH satellites, 11 March 2025 (NASA/Jim Ross).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.53,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T01:20:08.188Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spherex/02.jpg": {
+      "score": 8,
+      "subject": "Long exposure of the Falcon 9 first stage coming back to Landing Zone 4 at Vandenberg after the SPHEREx/PUNCH launch, 11 March 2025 (NASA/Jim Ross).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T01:20:08.244Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spherex/03.jpg": {
+      "score": 8,
+      "subject": "The Falcon 9 carrying SPHEREx and PUNCH standing at Space Launch Complex 4 East on the California coast, three days before launch, 8 March 2025 (NASA/Jim Ross).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.47,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T01:20:08.266Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spherex/04.jpg": {
+      "score": 8,
+      "subject": "Some of SPHEREx's first images, taken 27 March 2025: the six detector images of one exposure, infrared wavelengths shown in assigned visible colours (NASA/JPL-Caltech).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T01:20:08.419Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/roman/01.jpg": {
+      "score": 8,
+      "subject": "Falcon Heavy lifting off from Launch Complex 39A with the Nancy Grace Roman Space Telescope, 30 August 2026 (NASA/Joel Kowsky).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.62,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T08:00:52.510Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/roman/02.jpg": {
+      "score": 8,
+      "subject": "Falcon Heavy with Roman seen crossing the face of the Sun during its climb from Launch Complex 39A, 30 August 2026 (NASA/John Kraus).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T08:00:52.542Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/roman/03.jpg": {
+      "score": 8,
+      "subject": "Falcon Heavy with Roman climbing away above its exhaust cloud, 30 August 2026 (NASA/Joel Kowsky).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T08:00:52.567Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/jwst/01.jpg": {
+      "score": 8,
+      "subject": "Ariane 5 (VA256) lifting off from ELA-3, Kourou, with the James Webb Space Telescope, 25 December 2021 (NASA/Chris Gunn).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.35
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:47.726Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/jwst/02.jpg": {
+      "score": 8,
+      "subject": "Ariane 5 climbing away from Kourou with the James Webb Space Telescope, 25 December 2021 (NASA/Chris Gunn).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.3
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:47.855Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/jwst/03.jpg": {
+      "score": 8,
+      "subject": "Ariane 5 with the James Webb Space Telescope seen from a distance as it climbs from Kourou, 25 December 2021 (NASA/Bill Ingalls).",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.35
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:47.871Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/euclid/01.jpg": {
+      "score": 8,
+      "subject": "Euclid early release observation of the star-forming region Messier 78, released 23 May 2024 (ESA/Euclid/Euclid Consortium/NASA).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:47.903Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/euclid/02.jpg": {
+      "score": 8,
+      "subject": "Euclid's first test images from its two instruments, July 2023 (ESA/Euclid/Euclid Consortium/NASA).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:48.851Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/euclid/03.jpg": {
+      "score": 8,
+      "subject": "Euclid image of the Einstein ring around the galaxy NGC 6505 (ESA/Euclid/Euclid Consortium/NASA).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:48.860Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/gaia/01.jpg": {
+      "score": 8,
+      "subject": "Gaia's first all-sky map, from its first 14 months of observations, July 2014 to September 2015 (ESA/Gaia/DPAC).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:49.027Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/gaia/02.jpg": {
+      "score": 8,
+      "subject": "ESO's VLT Survey Telescope images of Gaia in its orbit round L2, about 1.5 million km away, 23 January 2014 (ESO).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:49.040Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/gaia/03.jpg": {
+      "score": 8,
+      "subject": "Gaia's sky mapper image of the James Webb Space Telescope at L2, 18 February 2022 (ESA/Gaia/DPAC).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T09:53:49.050Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spektr-rg/01.jpg": {
+      "score": 8,
+      "subject": "A Roscosmos model of Spektr-RG at the 2011 Paris Air Show (photo: Pline).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T15:46:05.794Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spektr-rg/02.jpg": {
+      "score": 8,
+      "subject": "The whole sky in hard X-rays from ART-XC's first survey, December 2019 to December 2020, with Sco X-1, Cyg X-1, the Crab and the Galactic centre marked (IKI RAN).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T15:46:05.808Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spektr-rg/03.jpg": {
+      "score": 8,
+      "subject": "Artist's render of Spektr-RG with its two X-ray telescopes, eROSITA's seven mirror modules in front and ART-XC behind (DLR).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T15:46:05.817Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hitomi/01.jpg": {
+      "score": 8,
+      "subject": "Hitomi (ASTRO-H) unveiled to the press at the Tsukuba Space Center before launch, its X-ray mirrors at the top (JAXA/ISAS).",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T15:50:50.766Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hitomi/02.jpg": {
+      "score": 8,
+      "subject": "Illustration of Hitomi in orbit: the X-ray mirrors at the front, the extended optical bench reaching back, solar arrays on both sides (NASA).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T15:50:50.770Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hitomi/03.jpg": {
+      "score": 8,
+      "subject": "Hitomi's spectrometer measured the motion of the hot gas at the heart of the Perseus galaxy cluster, shown in colour over Chandra's X-ray image (NASA Goddard; NASA/CXC/SAO/E. Bulbul et al.).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T15:50:50.778Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/xmm-newton/01.jpg": {
+      "score": 8,
+      "subject": "A full-size mock-up of XMM-Newton at ESA's operations centre, ESOC, in Darmstadt (photo: Kucharek).",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T20:03:08.111Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/xmm-newton/02.jpg": {
+      "score": 8,
+      "subject": "Artist's rendering of XMM-Newton above the Earth: the three X-ray mirror modules at the front, the long tube behind, the solar arrays spread wide (ESA).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T20:03:08.127Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/xmm-newton/03.jpg": {
+      "score": 8,
+      "subject": "Every X-ray source XMM-Newton detected by chance from 2000 to 2017 (the 3XMM-DR8 catalogue), plotted on the whole sky in galactic coordinates (ESA/XMM-Newton/N. Webb, XMM-Newton Survey Science Centre).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-28T20:03:08.140Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/buran-1k1/01.jpg": {
+      "score": 8,
+      "subject": "The USSR Post souvenir sheet of 15 November 1988 for the first flight of Buran: the orbiter in orbit on the 50-kopek stamp, Energia lifting it off beside it (artist R. Strelnikov).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-29T08:11:46.895Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/buran-1k1/02.jpg": {
+      "score": 8,
+      "subject": "The tail of the Buran that flew 1K1, at the Paris Air Show at Le Bourget in June 1989: the two ODU orbital engines that put it in orbit and brought it home, under the black tiles of the base heat shield (USAF photo).",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-29T08:11:46.921Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/baikonur-110/01.jpg": {
+      "score": 8,
+      "subject": "Both pads of Site 110 in September 2017, abandoned, their service, fuelling and lightning towers standing in the steppe, with the rail tracks of the complex in front.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.6
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-29T10:07:14.356Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/baikonur-110/02.jpg": {
+      "score": 8,
+      "subject": "One of Site 110's pads in September 2023 seen from beside it: its rusting towers, with a fence in front.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-29T10:07:14.393Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/baikonur-110/03.jpg": {
+      "score": 8,
+      "subject": "Site 110 under construction for the N1, photographed by the American KH-7 reconnaissance satellite on 18 May 1966 (mission 4028): the two pads with their three-way flame trenches, top left and bottom centre, joined by roads and rail lines.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-11-29T10:07:14.558Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/chandrayaan2/05.jpg": {
+      "score": 8,
+      "subject": "A GSLV Mk III rocket lifting off with Chandrayaan-2 from Sriharikota on 22 July 2019.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.595Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/chandrayaan2/06.jpg": {
+      "score": 8,
+      "subject": "The Moon seen by the Vikram lander's LI4 camera from about 2,650 km on 21 August 2019.",
+      "category": "orbital",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.608Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hakuto-r-m1/02.jpg": {
+      "score": 8,
+      "subject": "A long exposure of the Falcon 9 launch with HAKUTO-R Mission 1 on 11 December 2022.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.47,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.611Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hakuto-r-m1/03.jpg": {
+      "score": 8,
+      "subject": "Long-exposure streaks of the HAKUTO-R Mission 1 Falcon 9 at stage separation.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.630Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hakuto-r-m1/04.jpg": {
+      "score": 8,
+      "subject": "An LRO after/before ratio image of the HAKUTO-R Mission 1 impact site.",
+      "category": "orbital",
+      "focal_point": {
+        "x": 0.48,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.642Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/ispace-m2/02.jpg": {
+      "score": 8,
+      "subject": "The Falcon 9 carrying RESILIENCE and Blue Ghost climbing after liftoff on 15 January 2025.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.7,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.649Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/ispace-m2/03.jpg": {
+      "score": 8,
+      "subject": "A full-size replica of ispace's RESILIENCE lander at Haneda Airport, May 2025.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.687Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/ispace-m2/04.jpg": {
+      "score": 8,
+      "subject": "A full-size model of ispace's TENACIOUS micro-rover, June 2025.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.6
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T20:35:31.699Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/blue-ghost-m1/02.jpg": {
+      "score": 8,
+      "subject": "Firefly's Blue Ghost lander encapsulated in the Falcon 9 fairing, January 2025.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.35
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.649Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/blue-ghost-m1/03.jpg": {
+      "score": 8,
+      "subject": "Long exposure of the Falcon 9 launch with Blue Ghost Mission 1, 15 January 2025.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.38,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.666Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/blue-ghost-m1/04.jpg": {
+      "score": 8,
+      "subject": "NASA's SCALPSS 1.1 stereo camera payload for Blue Ghost Mission 1 on a test plate.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.744Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/blue-ghost-m1/05.jpg": {
+      "score": 8,
+      "subject": "The lunar surface beside Blue Ghost at sunset in March 2025, seen by a SCALPSS camera on the lander.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.6
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.749Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/im-2/02.jpg": {
+      "score": 8,
+      "subject": "The Falcon 9 with IM-2 on Launch Complex 39A about three hours before liftoff, 26 February 2025.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.752Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/im-2/03.jpg": {
+      "score": 8,
+      "subject": "The Falcon 9 with IM-2 lifting off from Launch Complex 39A on 26 February 2025.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.772Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/im-2/04.jpg": {
+      "score": 8,
+      "subject": "An engineer preparing NASA's MSolo mass spectrometer for PRIME-1 at Kennedy Space Center, October 2022.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:32.914Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/im-2/05.jpg": {
+      "score": 8,
+      "subject": "PRIME-1 engineers in simulation training at Kennedy Space Center, November 2023.",
+      "category": "people",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-02T22:00:33.055Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/lisa-pathfinder/01.jpg": {
+      "score": 8,
+      "subject": "A model of ESA's LISA Pathfinder spacecraft on show at a DLR stand, 21 May 2014.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T00:00:11.248Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/lisa-pathfinder/02.jpg": {
+      "score": 8,
+      "subject": "ESA exploded-view render of LISA Pathfinder, April 2015: solar array, science module, gold-foil body and propulsion module drawn apart on black.",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T00:00:11.291Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/lisa-pathfinder/03.jpg": {
+      "score": 8,
+      "subject": "Launch-day media briefing at ESOC in Darmstadt, 3 December 2015, in front of a LISA Pathfinder backdrop.",
+      "category": "people",
+      "focal_point": {
+        "x": 0.62,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T00:00:11.300Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/ixv/01.jpg": {
+      "score": 8,
+      "subject": "The flown IXV lifting-body vehicle on display at the Paris Air Show, 20 June 2015, four months after its flight of 11 February 2015.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T00:00:11.344Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/ixv/02.jpg": {
+      "score": 8,
+      "subject": "The flown IXV seen end-on at the Paris Air Show, 20 June 2015.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.62,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T00:00:11.406Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/aeolus/01.jpg": {
+      "score": 8,
+      "subject": "ESA-made 1:10 scale model of the Aeolus satellite, photographed 7 October 2015 and cut out on white.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T00:00:11.470Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/aeolus/02.jpg": {
+      "score": 8,
+      "subject": "Scale model of ADM-Aeolus hung at the Paris Air Show, 20 June 2015.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.4,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T00:00:11.504Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/sentinel-1c/01.jpg": {
+      "score": 8,
+      "subject": "Sentinel-1D, the identical sibling of Sentinel-1C, hoisted over its Ariane 6 adaptor at Kourou in autumn 2025; no Sentinel-1C hardware photo with a usable licence exists on Commons.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.53,
+        "y": 0.42
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T00:00:11.568Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/sentinel-1c/02.jpg": {
+      "score": 8,
+      "subject": "The Vega launch tower at Europe's Spaceport, Kourou, seen from the Tangara viewing post, 6 September 2022; Vega C flies from the same pad.",
+      "category": "launch",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T00:00:11.762Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/sentinel-1c/03.jpg": {
+      "score": 8,
+      "subject": "A model of the Sentinel-1 satellite design (same family as Sentinel-1C) hung at a DLR stand, 23 July 2012.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T00:00:11.811Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/biomass/01.jpg": {
+      "score": 8,
+      "subject": "Biomass rolled out of its shipping container at Kourou, March 2025, after its sea voyage from France.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.58,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T00:00:11.822Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/biomass/02.jpg": {
+      "score": 8,
+      "subject": "ESA artist's view of Biomass in orbit, its large mesh reflector open, with the P-band radar swath cutting through a block of forest, February 2025.",
+      "category": "render",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T00:00:11.921Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spectrum-flight-1/01.jpg": {
+      "score": 8,
+      "subject": "Orrery rendering of its Spectrum launcher model, the whole vehicle: the mission hero, since no free photograph of Spectrum exists (operator 2026-12-03).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T06:52:36.162Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spectrum-flight-1/02.jpg": {
+      "score": 8,
+      "subject": "Andoya Space Center at Oksebasen, Norway, seen from a multirotor, 24 August 2016 (the site, not the rocket; no Spectrum picture with a usable licence exists on Commons).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.65,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T06:52:36.168Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spectrum-flight-2/01.jpg": {
+      "score": 8,
+      "subject": "Orrery rendering of its Spectrum launcher model, the whole vehicle: the hero of flight 2 as of flight 1, since no free photograph of Spectrum exists (operator 2026-12-03).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T07:39:13.544Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/spectrum-flight-2/02.jpg": {
+      "score": 8,
+      "subject": "Andoya Space Center at Oksebasen, Norway, seen from a multirotor, 24 August 2016 (the site, not the rocket and not the orbital pad; no Spectrum picture with a usable licence exists on Commons).",
+      "category": "other",
+      "focal_point": {
+        "x": 0.65,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T07:39:13.550Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/andoya/01.jpg": {
+      "score": 8,
+      "subject": "Andoya Space Center at Oksebasen, Norway, seen from a multirotor, 24 August 2016: the old rocket range, not the orbital pad at Nordmela.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.65,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T07:39:13.574Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/andoya/02.jpg": {
+      "score": 8,
+      "subject": "Andoya Rocket Range in summer from the mountain above: the administration buildings, road and beach near Andenes (not the orbital pad). Public domain; 640 px wide.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T07:39:13.598Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/andoya/03.jpg": {
+      "score": 8,
+      "subject": "Andoya rocket range buildings and radome from a steep gully above, summer 2010 (not the orbital pad). Flickr upload, CC BY-SA 2.0.",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.4
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T07:39:13.602Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/andoya/04.jpg": {
+      "score": 8,
+      "subject": "ALOMAR (Arctic Lidar Observatory for Middle Atmosphere Research) outside Andenes in winter, 7 March 2008: a research building and two radomes on the old range (not the orbital pad).",
+      "category": "surface",
+      "focal_point": {
+        "x": 0.6,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T07:39:13.609Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/lisa-pathfinder/01.jpg": {
+      "score": 8,
+      "subject": "A model of ESA's LISA Pathfinder spacecraft on show at a DLR stand, 21 May 2014.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:00.994Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/lisa-pathfinder/02.jpg": {
+      "score": 8,
+      "subject": "ESA exploded-view render of LISA Pathfinder, April 2015: solar array, science module, gold-foil body and propulsion module drawn apart on black.",
+      "category": "render",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.035Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/ixv/01.jpg": {
+      "score": 8,
+      "subject": "The flown IXV lifting-body vehicle on display at the Paris Air Show, 20 June 2015, four months after its flight of 11 February 2015.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.55
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.059Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/ixv/02.jpg": {
+      "score": 8,
+      "subject": "The flown IXV seen end-on at the Paris Air Show, 20 June 2015.",
+      "category": "hardware",
+      "focal_point": {
+        "x": 0.62,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.119Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/aeolus/01.jpg": {
+      "score": 8,
+      "subject": "ESA-made 1:10 scale model of the Aeolus satellite, photographed 7 October 2015 and cut out on white.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.184Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/aeolus/02.jpg": {
+      "score": 8,
+      "subject": "Scale model of ADM-Aeolus hung at the Paris Air Show, 20 June 2015.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.4,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.218Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/sentinel-1c/01.jpg": {
+      "score": 8,
+      "subject": "Sentinel-1D, the identical sibling of Sentinel-1C, hoisted over its Ariane 6 adaptor at Kourou in autumn 2025; no Sentinel-1C hardware photo with a usable licence exists on Commons.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.53,
+        "y": 0.42
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.280Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/sentinel-1c/02.jpg": {
+      "score": 8,
+      "subject": "A model of the Sentinel-1 satellite design (same family as Sentinel-1C) hung at a DLR stand, 23 July 2012.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.484Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/biomass/01.jpg": {
+      "score": 8,
+      "subject": "Biomass rolled out of its shipping container at Kourou, March 2025, after its sea voyage from France.",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.58,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.496Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/biomass/02.jpg": {
+      "score": 8,
+      "subject": "ESA artist's view of Biomass in orbit, its large mesh reflector open, with the P-band radar swath cutting through a block of forest, February 2025.",
+      "category": "render",
+      "focal_point": {
+        "x": 0.45,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-03T08:12:01.599Z",
       "scoring_cost_usd": 0
     }
   }

@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "James McDivitt", "surname": "McDivitt" },
+    { "name": "David Scott", "surname": "Scott" },
+    { "name": "Rusty Schweickart", "surname": "Schweickart" }
+  ],
   "name": "Apollo 9",
   "vehicle": "Saturn V (AS-504)",
   "payload": "43196 kg gelanceerd (CSM Gumdrop (CSM-104) + LM Spider (LM-3))",

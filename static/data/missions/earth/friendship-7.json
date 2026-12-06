@@ -12,7 +12,10 @@
   "transit_days": 0,
   "round_trip": true,
   "vehicle": "Atlas LV-3B (MA-6)",
-  "payload": "Mercury capsule #13 (1955 kg); John Glenn",
+  "crew": [
+    { "name": "John Glenn", "surname": "Glenn", "role": "pilot" }
+  ],
+  "payload": "Mercury capsule #13 (1955 kg)",
   "delta_v": "~9.4 km/s (LEO)",
   "data_quality": "good",
   "credit": "© NASA — Mercury mission reports. Public domain.",

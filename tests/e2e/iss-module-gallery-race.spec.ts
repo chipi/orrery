@@ -18,7 +18,7 @@ import { test, expect } from '@playwright/test';
  * (module B). Buggy code overwrites B's hero when A finally resolves; the
  * fix's effect-cleanup drops the stale resolve and B's image stands.
  *
- * /iss and /tiangong render the same StationModulePanel, so both are covered.
+ * /iss, /tiangong and /mir render the same StationModulePanel, so all are covered.
  */
 const ROUTES = [
   {
@@ -32,6 +32,12 @@ const ROUTES = [
     listTestId: 'tiangong-list-view',
     manifest: 'tiangong-galleries.json',
     imgDir: 'tiangong-modules',
+  },
+  {
+    route: '/mir',
+    listTestId: 'mir-list-view',
+    manifest: 'mir-galleries.json',
+    imgDir: 'mir-modules',
   },
 ] as const;
 

@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "格斯·格里森", "surname": "格里森" },
+    { "name": "约翰·扬", "surname": "扬" }
+  ],
   "name": "Gemini 3 / GT-3",
   "vehicle": "Titan II GLV (GT-3)",
-  "payload": "Gemini 3 'Molly Brown'；格斯·格里森和约翰·扬",
+  "payload": "Gemini 3 'Molly Brown'",
   "delta_v": "~7.8 km/s（近地轨道）",
   "type": "载人地球轨道 · 已飞行",
   "first": "首次载人Gemini飞行；首次由乘组执行的轨道机动",

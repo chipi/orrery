@@ -111,6 +111,7 @@ const PAD_STRATEGY: Record<string, DetailStrategy> = {
   'xichang-lc-3': 'eox',
   'sriharikota-slp': 'eox',
   'baikonur-81': 'eox',
+  'baikonur-110': 'eox',
   'vostochny-1s': 'eox',
   'wenchang-lc-201': 'eox',
   // Pads beyond the big programmes — Sentinel-2 only.

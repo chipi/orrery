@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "John Young", "surname": "Young" },
+    { "name": "Ken Mattingly", "surname": "Mattingly" },
+    { "name": "Charles Duke", "surname": "Duke" }
+  ],
   "name": "Apollo 16",
   "vehicle": "Saturn V (AS-511)",
   "payload": "52759 kg gelanceerd (CSM Casper (CSM-113) + LM Orion (LM-11))",

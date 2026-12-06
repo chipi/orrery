@@ -1,9 +1,11 @@
 import {
   destinationPos,
   earthPos,
+  marsPos,
   returnArc,
   type MissionTimeline,
   type Vec2,
+  lambertArc,
 } from '$lib/physics/transfer/mission-arc';
 import {
   type DestinationId,
@@ -168,12 +170,12 @@ function computeTimeline(
   m: Mission,
   depFallback: number,
 ): { timeline: MissionTimeline; isReturnTrip: boolean } {
-  const totalT = m.transit_days || 250;
+  const totalT = flyPathDays(m) || 250;
   const depDay = dateToSimDay(m.departure_date) ?? depFallback;
   const isReturnTrip = m.round_trip === true;
   const flybyOffset = totalT;
   const recorded =
-    m.dest === 'EARTH'
+    m.dest === 'EARTH' || m.dest === 'L2' || m.dest === 'L1'
       ? undefined
       : m.flight?.events?.find((e) => e.type === 'earth_return')?.met_days;
   const earthReturn = recorded != null && recorded > flybyOffset ? recorded : undefined;
@@ -238,7 +240,10 @@ function buildHelioArcs(
   const arcs = buildArcs(timeline, false, destination, arrivalVInfKms);
   if (!isReturnTrip) return { outPts: arcs.out, retPts: arcs.ret };
   const earthRet = earthPos(timeline.arr_day);
-  const retPts = returnArc(arcs.out[arcs.out.length - 1], earthRet, ARC_STEPS);
+  const from = arcs.out[arcs.out.length - 1];
+  const retPts =
+    lambertArc(from, earthRet, timeline.flyby_day, timeline.arr_day, ARC_STEPS) ??
+    returnArc(from, earthRet, ARC_STEPS);
   return { outPts: arcs.out, retPts };
 }
 
@@ -276,6 +281,45 @@ function buildMissionMeta(
   };
 }
 
+/** A sample return's stay at its target (decision 8, operator 2026-12-01). From the arrival to
+ *  its recorded departure (a `tli_or_tmi` after the arrival: OSIRIS-REx leaving Bennu on day
+ *  1705) the craft rides the target, and the return leg runs from there to the Earth return;
+ *  before, the return started at the arrival and the badge read RETURN for the whole stay. A
+ *  return not yet flown or recorded (MMX: an arrival, no departure, no Earth return) stays to the
+ *  end with no return leg drawn. Null when the record names neither. */
+export function stayAtTarget(
+  m: Pick<Mission, 'flight'>,
+  timeline: MissionTimeline,
+  dest: DestinationId,
+): { ret_day: number; stay: Vec2[]; retPts: Vec2[] } | null {
+  const events = m.flight?.events ?? [];
+  const transit = timeline.flyby_day - timeline.dep_day;
+  const leaves = events.find((e) => e.type === 'tli_or_tmi' && e.met_days > transit)?.met_days;
+  let retDay: number;
+  let drawReturn: boolean;
+  if (leaves != null && timeline.dep_day + leaves < timeline.arr_day) {
+    retDay = timeline.dep_day + leaves;
+    drawReturn = true;
+  } else if (
+    !events.some((e) => e.type === 'earth_return') &&
+    events.some((e) => e.type === 'arrival' || e.type === 'edl_or_oi')
+  ) {
+    retDay = timeline.arr_day;
+    drawReturn = false;
+  } else return null;
+  const at = (d: number) => (dest === 'mars' ? marsPos(d) : destinationPos(d, dest));
+  const n = Math.max(2, Math.min(400, Math.ceil(retDay - timeline.flyby_day) + 1));
+  const stay = Array.from({ length: n }, (_, i) =>
+    at(timeline.flyby_day + ((retDay - timeline.flyby_day) * i) / (n - 1)),
+  );
+  const home = earthPos(timeline.arr_day);
+  const retPts = drawReturn
+    ? (lambertArc(stay[n - 1], home, retDay, timeline.arr_day, ARC_STEPS) ??
+      returnArc(stay[n - 1], home, ARC_STEPS))
+    : [];
+  return { ret_day: retDay, stay, retPts };
+}
+
 /** The body /fly ends at for missions whose dest has none: the comets and asteroids (without
  *  it the generic COMET / ASTEROID dest fell back to Mars, and Giotto, Rosetta, Hayabusa2 and
  *  NEAR flew to Mars) and Ulysses, whose /fly window ends at its Jupiter flyby before the
@@ -288,11 +332,50 @@ const FLY_TARGET: Record<string, DestinationId> = {
   ulysses: 'jupiter',
 };
 
+/** Flyby missions whose /fly path runs on past the target to the record's last flyby: Giotto
+ *  was a flyby probe, and Halley (1986) was the first of its three encounters, then Earth (1990)
+ *  and Grigg-Skjellerup (1992), operator 2026-12-01. Ending the path at Halley left the craft
+ *  parked there, reading ARRIVED, with two encounters still ahead. The same holds for New
+ *  Horizons (Pluto 2015, then Arrokoth 2019) and Vega 1 and 2 (Venus 1985, then Halley 1986),
+ *  operator 2026-12-02. Voyager 1 runs on past Saturn to its last milestone, one light-day from
+ *  Earth in 2026 (operator 2026-12-03). */
+/** Farthest a labelled waypoint is snapped onto its body: past the planets' element error
+ *  (~0.03 AU at Saturn) a measured pass is kept where it was flown. */
+const SNAP_MAX_AU = 0.03;
+
+const FLY_PATH_TO_LAST_FLYBY = new Set(['giotto', 'new-horizons', 'vega-1', 'vega-2', 'voyager-1']);
+
+/** The MET /fly's outbound path ends at: transit_days, or the last flyby or milestone for the
+ *  missions above. */
+export function flyPathDays(m: Pick<Mission, 'id' | 'transit_days' | 'flight'>): number {
+  const transit = m.transit_days ?? 0;
+  if (!FLY_PATH_TO_LAST_FLYBY.has(m.id)) return transit;
+  const flybys = (m.flight?.events ?? [])
+    .filter((e) => (e.type === 'flyby' || e.type === 'milestone') && e.met_days != null)
+    .map((e) => e.met_days!);
+  return Math.max(transit, ...flybys);
+}
+
 /** The heliocentric body /fly flies a mission to, or null when /fly has no body for it
  *  (Parker and Solar Orbiter end at a perihelion): the scene then keeps Mars as
  *  a stand-in, and the HUD must not report a distance to it. */
 export function flyDestinationOf(m: Pick<Mission, 'id' | 'dest'>): DestinationId | null {
   return missionDestToHeliocentricDestinationId(m.dest) ?? FLY_TARGET[m.id] ?? null;
+}
+
+/** The body the HUD's FROM TARGET measures to at `met`. Past the target on a path that runs on
+ *  (flyPathDays) it is the last flyby's body, so Vega at Halley does not read 206 million km
+ *  from Venus; Giotto keeps Halley, as /fly has no ephemeris for Grigg-Skjellerup. */
+export function flyHudTargetAt(
+  m: Pick<Mission, 'id' | 'dest'> & Partial<Pick<Mission, 'transit_days' | 'flight'>>,
+  met: number,
+): DestinationId | null {
+  const dest = flyDestinationOf(m);
+  if (!FLY_PATH_TO_LAST_FLYBY.has(m.id) || met <= (m.transit_days ?? 0)) return dest;
+  const last = (m.flight?.events ?? [])
+    .filter((e) => e.type === 'flyby' && e.met_days != null)
+    .sort((a, b) => b.met_days! - a.met_days!)[0];
+  return (last?.label ? labelToPlanetId(last.label) : null) ?? dest;
 }
 
 /**
@@ -315,12 +398,15 @@ export function computeMissionApply(
   defaults: MissionApplyDefaults,
   trajectoryOverride?: TrajectoryOverride,
 ): MissionApplyResult {
-  const { timeline, isReturnTrip } = computeTimeline(m, defaults.depFallback);
+  const computed = computeTimeline(m, defaults.depFallback);
+  let timeline = computed.timeline;
+  const isReturnTrip = computed.isReturnTrip;
   // EARTH (Earth-orbit missions: Apollo 7/9, Mercury/Gemini/Skylab, Shuttle
   // LEO sorties, ISS expeditions) reuses the cislunar / Earth-centric view
   // since there is no heliocentric trajectory to draw — Apollo 7 + 9 ride
   // this branch with /fly's cislunar parametric fallback.
-  const isMoonMission = m.dest === 'MOON' || m.dest === 'EARTH';
+  const isMoonMission =
+    m.dest === 'MOON' || m.dest === 'EARTH' || m.dest === 'L2' || m.dest === 'L1';
   const activeDestination = flyDestinationOf(m) ?? ('mars' as DestinationId);
 
   let cislunarTrajectory: CislunarTrajectory | null = null;
@@ -427,16 +513,57 @@ export function computeMissionApply(
         // the planet's pole (130 % of radius), so the ship reads as
         // foreground silhouette against the planet's lit disc at
         // peak, never inside or behind it.
+        // A measured pass farther out than the planets' element error (Cassini at Jupiter,
+        // 0.065 AU) is drawn where it was flown, not pulled onto the body.
+        const missAu = Math.hypot(
+          wp.x - realPos.x,
+          (wp.y ?? 0) - (realPos.y ?? 0),
+          (wp.z ?? 0) - realPos.z,
+        );
+        if (missAu > SNAP_MAX_AU) return wp;
         const offsetY = isIntermediateFlyby ? 1.3 * (FLYBY_RADIUS_AU[planet] ?? 0.03) : 0;
         return {
           date: wp.date,
           label: wp.label,
           x: realPos.x,
-          y: offsetY,
+          y: (realPos.y ?? 0) + offsetY,
           z: realPos.z,
         };
       };
-      const remapped = trajectoryOverride.waypoints.map((wp) => remap(wp));
+      const snapped = trajectoryOverride.waypoints.map((wp) => remap(wp));
+      // A measured path (JPL Horizons) has a point every day near each event, and the body sits
+      // up to ~0.03 AU from the craft's measured flyby point (the planets' approximate elements;
+      // a real pass at a few million km). Moving the event point alone would kink the path:
+      // its offset fades out over the neighbouring SNAP_BLEND_DAYS instead.
+      const SNAP_BLEND_DAYS = 15;
+      const shifts = trajectoryOverride.waypoints.flatMap((wp, i) => {
+        const to = snapped[i]!;
+        if (to === wp) return [];
+        const met = parseWaypointDateToMet(wp.date, m.departure_date!);
+        return isNaN(met)
+          ? []
+          : [
+              {
+                met,
+                dx: to.x - wp.x,
+                dy: (to.y ?? 0) - (wp.y ?? 0),
+                dz: (to.z ?? 0) - (wp.z ?? 0),
+              },
+            ];
+      });
+      const remapped = snapped.map((wp, i) => {
+        if (wp !== trajectoryOverride.waypoints[i] || !shifts.length) return wp;
+        const met = parseWaypointDateToMet(wp.date, m.departure_date!);
+        let { x, y = 0, z = 0 } = wp;
+        for (const s of shifts) {
+          const w = 1 - Math.abs(met - s.met) / SNAP_BLEND_DAYS;
+          if (!(w > 0)) continue;
+          x += s.dx * w;
+          y += s.dy * w;
+          z += s.dz * w;
+        }
+        return { ...wp, x, y, z };
+      });
       // Drop any post-arrival waypoints (Cassini's Grand Finale at MET
       // 7269 is in the trajectory file but the mission arc proper ends
       // at SOI MET 2451). Without this clamp, the spline spans MET 0
@@ -444,8 +571,8 @@ export function computeMissionApply(
       // 0..2451 (arr_day - dep_day), so outPts[39] (where the ship
       // looks up its position at t≈0.08) is at spline-MET ~568 not
       // MET 193 — every planet anchor drifts further outboard than
-      // it should. transit_days is the canonical arrival MET.
-      const arrMet = m.transit_days ?? 0;
+      // it should. flyPathDays (transit_days, or the last flyby) is where the path ends.
+      const arrMet = flyPathDays(m);
       const inMission = remapped.filter((wp) => {
         const met = parseWaypointDateToMet(wp.date, m.departure_date!);
         return !isNaN(met) && met <= arrMet + 1;
@@ -459,12 +586,20 @@ export function computeMissionApply(
       // = 4.9 days/sample, so the lerp lands within a few fractions
       // of an AU of every waypoint. A dense path gets 2 samples per waypoint (up to 2400):
       // BepiColombo's and MESSENGER's 88-day Mercury loops at 500 samples were ~25°-a-step
-      // polygons.
+      // polygons. A path that runs on past its target (Giotto) gets a sample a day where the
+      // cap allows: the target is then mid-path, not the exact end point, and at 3.9 days a
+      // sample the lerp put the ship 0.004 AU (640,000 km) off Halley, passed at 596 km and
+      // moving 0.024 AU a day at perihelion.
       const pathPts = inMission.length >= 2 ? inMission : remapped;
+      const metOf = (wp: TrajectoryWaypoint) => parseWaypointDateToMet(wp.date, m.departure_date!);
+      const spanDays =
+        arrMet > (m.transit_days ?? 0)
+          ? Math.ceil(metOf(pathPts[pathPts.length - 1]) - metOf(pathPts[0])) || 0
+          : 0;
       const samples = buildSplineFromTrajectoryWaypoints(
         pathPts,
         m.departure_date,
-        Math.min(2400, Math.max(500, 2 * pathPts.length)),
+        Math.min(2400, Math.max(500, 2 * pathPts.length, spanDays + 1)),
       );
       if (samples && samples.length >= 2) {
         splineOut = samples.map((p) => ({ x: p.x, y: p.y, z: p.z }));
@@ -476,6 +611,11 @@ export function computeMissionApply(
       retPts = []; // spline missions end at their target; no return flights (scope rule 2026-11-02)
     } else {
       ({ outPts, retPts } = buildHelioArcs(timeline, activeDestination, isReturnTrip, vInfKms));
+    }
+    const stayed = isReturnTrip ? stayAtTarget(m, timeline, activeDestination) : null;
+    if (stayed) {
+      timeline = { ...timeline, ret_day: stayed.ret_day, stay: stayed.stay };
+      retPts = stayed.retPts;
     }
   }
 

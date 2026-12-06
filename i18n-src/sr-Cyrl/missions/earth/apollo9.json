@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "Џејмс Мекдивит", "surname": "Мекдивит" },
+    { "name": "Дејвид Скот", "surname": "Скот" },
+    { "name": "Расел Швајкарт", "surname": "Швајкарт" }
+  ],
   "name": "Apollo 9",
   "vehicle": "Saturn V (AS-504)",
   "payload": "Лансирана маса 43196 kg (CSM Gumdrop (CSM-104) + LM Spider (LM-3))",

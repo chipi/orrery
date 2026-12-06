@@ -1,0 +1,66 @@
+{
+  "name": "Euclid",
+  "vehicle": "Falcon 9",
+  "payload": "Euclid, 1.988 kg mit Treibstoff und Adapter: ein 1,2-m-Teleskop, das einen Bildgeber für sichtbares Licht und ein Nahinfrarot-Spektrometer und -Photometer speist",
+  "delta_v": "~12,5 km/s (zu einem Transfer in Richtung Sonne–Erde-L2; Schätzung)",
+  "type": "DURCHMUSTERUNG DES DUNKLEN UNIVERSUMS · AKTIV",
+  "first": "Die erste ESA-Wissenschaftsmission, die ihre Daten im 26-GHz-K-Band vom Punkt L2 des Systems Sonne–Erde zur Erde sendet",
+  "description": "Euclid, das Durchmusterungsteleskop der ESA für Dunkle Materie und Dunkle Energie, verließ Cape Canaveral am 1. Juli 2023 um 15:12 UTC auf einer Falcon 9. Die erste Stufe landete etwa acht Minuten später auf dem Drohnenschiff A Shortfall of Gravitas; die zweite Stufe zündete zweimal und setzte Euclid 41 Minuten nach dem Start auf dem Weg zum Punkt L2 des Systems Sonne–Erde aus, etwa 1,5 Millionen km hinter der Erde auf der sonnenabgewandten Seite. Am nächsten Tag führte es seine erste Kurskorrektur aus, 2,14 m/s. Im Juli erwärmte das Team die Optik, um Eis zu vertreiben, schaltete die Instrumente ein und nahm die ersten Testbilder auf; eine zweite, viel kleinere Korrektur folgte etwa drei Wochen nach dem Start. Euclid brauchte am Ende keine Einschwenkzündung: Sein Weg führte es in einen großen Halo-Orbit um L2, und Ende Juli verbuchte die ESA es als am Zielorbit angekommen. Von dort kartiert es Milliarden von Galaxien, um nachzuzeichnen, wie Dunkle Materie und Dunkle Energie das Universum geformt haben.",
+  "events": [
+    {
+      "met": 0,
+      "label": "START",
+      "note": "Falcon 9 von SLC-40, Cape Canaveral, 1. Juli 2023, 15:12 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.00556,
+      "label": "ERSTE STUFE LANDET",
+      "note": "Auf dem Drohnenschiff A Shortfall of Gravitas, etwa 8 min nach dem Start.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.02847,
+      "label": "EUCLID TRENNT SICH",
+      "note": "Um 15:53 UTC, 41 min nach dem Start.",
+      "type": "nominal"
+    },
+    {
+      "met": 1,
+      "label": "KURSKORREKTUR 1",
+      "note": "2. Juli: 2,14 m/s, um den Start auszugleichen.",
+      "type": "nominal"
+    },
+    {
+      "met": 3,
+      "label": "ENTEISUNG",
+      "note": "4. bis 8. Juli: Die Optik wurde erwärmt, um Eis zu vertreiben.",
+      "type": "nominal"
+    },
+    {
+      "met": 10,
+      "label": "INSTRUMENTE ERWACHEN",
+      "note": "11. bis 12. Juli: Der Bildgeber für sichtbares Licht wurde eingeschaltet.",
+      "type": "nominal"
+    },
+    {
+      "met": 14,
+      "label": "ERSTE TESTBILDER",
+      "note": "15. bis 18. Juli: die ersten technischen Bilder.",
+      "type": "nominal"
+    },
+    {
+      "met": 21,
+      "label": "KURSKORREKTUR 2",
+      "note": "Etwa drei Wochen nach dem Start: 0,19 m/s.",
+      "type": "nominal"
+    },
+    {
+      "met": 26.37,
+      "label": "AM L2",
+      "note": "Ende Juli: im Halo-Orbit, ohne Einschwenkzündung erreicht.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "zweite Stufe der Falcon 9"
+}

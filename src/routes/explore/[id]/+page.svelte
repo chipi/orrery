@@ -4,6 +4,7 @@
   prerendered HTML, with a link into the 3D explorer (?id=).
 -->
 <script lang="ts">
+  import CasedName from '$lib/components/CasedName.svelte';
   import '$lib/components/entity-page.css';
   import { localHref } from '$lib/locale';
   import { worldLinkLabel, worldPathFor } from '$lib/explore/world-links';
@@ -52,7 +53,7 @@
 
   <header>
     {#if body.type}<p class="meta">{body.type}</p>{/if}
-    <h1 class="page-title">{body.name}</h1>
+    <h1 class="page-title"><CasedName text={body.name} /></h1>
     {#if body.fact}<p class="lede page-lead">{body.fact}</p>{/if}
   </header>
 

@@ -1,0 +1,30 @@
+{
+  "name": "Sentinel-1C",
+  "vehicle": "Vega C(VV25 비행)",
+  "payload": "C밴드 합성개구레이더 지구 관측 위성 Sentinel-1C",
+  "delta_v": "~9.8 km/s (극궤도 저궤도; 추정)",
+  "type": "C밴드 레이더 지구 관측 · 운용 중",
+  "first": "Sentinel-1 한 쌍을 되살린 유럽의 Copernicus 레이더 위성으로, Vega C의 비행 재개 때 발사",
+  "description": "Copernicus의 세 번째 Sentinel-1 레이더 위성인 Sentinel-1C는 2024년 12월 5일 21:20 UTC에 Vega C(VV25 비행)에 실려 쿠루를 떠났습니다. 이는 이 로켓의 비행 재개였습니다. 직전의 Vega C 비행(2022년 12월)은 Zefiro-40 모터의 노즐 문제로 실패했고, 2024년 5월과 10월의 연소 시험으로 수정이 검증되었습니다. 발사 약 104분 뒤 위성은 693 km의 태양 동기 궤도에 분리되었고, ESA는 8분 뒤 교신을 확보했습니다. C밴드 레이더는 구름과 어둠을 뚫고 봅니다. 발사 57시간 뒤 스발바르의 첫 영상을 촬영했으며 시운전에 들어갔습니다. 발사와 함께 Sentinel-1A에 합류했고, 2022년 8월에 임무를 마친 Sentinel-1B를 대체했습니다.",
+  "events": [
+    {
+      "met": 0,
+      "label": "발사",
+      "note": "Vega C VV25, 쿠루, 2024년 12월 5일 21:20 UTC; Vega C의 비행 재개.",
+      "type": "nominal"
+    },
+    {
+      "met": 0.0722,
+      "label": "Sentinel-1C 분리",
+      "note": "발사 약 104분 뒤, 693 km의 태양 동기 궤도; 8분 뒤 첫 교신.",
+      "type": "nominal"
+    },
+    {
+      "met": 2.375,
+      "label": "첫 레이더 영상",
+      "note": "발사 57시간 뒤, 스발바르; 이후 시운전.",
+      "type": "nominal"
+    }
+  ],
+  "vehicle_stage": "Vega C AVUM+ 상단"
+}

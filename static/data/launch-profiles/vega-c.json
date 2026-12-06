@@ -1,0 +1,131 @@
+{
+  "id": "vega-c",
+  "name": "Vega C",
+  "source_tier": "flagship",
+  "payloadKg": 2286,
+  "fairingKg": 800,
+  "fairingJettisonS": 304,
+  "refAreaM2": 9.1,
+  "cd": 0.3,
+  "launchSite": {
+    "lat": 5.2364,
+    "lon": -52.775,
+    "name": "ZLV · Kourou"
+  },
+  "launchAzimuthDeg": 351.8,
+  "loftBoost": true,
+  "pitchTableStages": 3,
+  "pitchProgram": [
+    [
+      0,
+      90
+    ],
+    [
+      8,
+      88
+    ],
+    [
+      30,
+      74
+    ],
+    [
+      80,
+      48
+    ],
+    [
+      142,
+      22
+    ],
+    [
+      200,
+      8
+    ],
+    [
+      272,
+      2
+    ],
+    [
+      350,
+      12
+    ],
+    [
+      428,
+      8
+    ]
+  ],
+  "stages": [
+    {
+      "name": "P120C",
+      "wetKg": 152600,
+      "dryKg": 11200,
+      "thrustVacKN": 2845,
+      "ispVacS": 279,
+      "engines": 1,
+      "chamberTempK": 3300,
+      "separationDelayS": 6
+    },
+    {
+      "name": "Zefiro 40",
+      "wetKg": 40477,
+      "dryKg": 4238,
+      "thrustVacKN": 1123,
+      "ispVacS": 293.5,
+      "engines": 1,
+      "chamberTempK": 3300,
+      "separationDelayS": 37
+    },
+    {
+      "name": "Zefiro 9",
+      "wetKg": 11882,
+      "dryKg": 1315,
+      "thrustVacKN": 256,
+      "ispVacS": 295.9,
+      "engines": 1,
+      "chamberTempK": 3300,
+      "ignitionS": 276,
+      "separationDelayS": 32
+    },
+    {
+      "name": "AVUM+",
+      "wetKg": 1435,
+      "dryKg": 695,
+      "thrustVacKN": 2.42,
+      "ispVacS": 315.8,
+      "engines": 1,
+      "chamberTempK": 3000,
+      "ignitionS": 480
+    }
+  ],
+  "byMission": {
+    "biomass": {
+      "payloadKg": 1250,
+      "launchAzimuthDeg": 352
+    }
+  },
+  "provenance": [
+    {
+      "l": "Arianespace VV25 (Sentinel-1C) launch kit: P120C separation +2:22, Zefiro 40 separation +4:32, fairing +5:04, Zefiro 9 separation +7:08, AVUM+ first ignition about +8 min; Sentinel-1C 2,186 kg, 2,286 kg with its adapter (the vehicle payload); sun-synchronous orbit at 98.19 degrees. The vehicle default is this flight",
+      "u": "https://sky-brokers.com/wp-content/uploads/2025/07/Arianespace-Launchkit-VV25-ESA-Copernicus-Sentinel-1c.pdf"
+    },
+    {
+      "l": "Vega C User's Manual, Issue 0 Revision 0, table 2.3.1.a (typical two-burn SSO flight): P120C separation 142 s at 60 km, Zefiro 40 separation 245 s at 121 km, Zefiro 9 ignition 249 s (4 s after the Zefiro 40 leaves; used for VV25's 276 s), fairing 254 s, Zefiro 9 separation 417 s at 190 km and 7,564 m/s, AVUM+ first cutoff 1,090 s at 300 km",
+      "u": "https://ariane.group/app/uploads/sites/4/2024/10/Vega-C-users-manual-Issue-0-Revision-0.pdf"
+    },
+    {
+      "l": "P120 (rocket stage) Wikipedia: 141,400 kg propellant, 11,200 kg dry, Isp 280 s (the Vega C article: 279 s, 135.7 s burn); ESA gives 143,600 kg propellant and 4,500 kN; 2,845 kN is the burn average that burns 141,400 kg in 136 s",
+      "u": "https://en.wikipedia.org/wiki/P120_(rocket_stage)"
+    },
+    {
+      "l": "Zefiro (rocket stage) Wikipedia: Zefiro 40 40,477 kg, 36,239 kg propellant (dry 4,238 kg by difference; the Vega C article gives 3,230 kg), Isp 293.5 s, 92.9 s; Zefiro 9 as on Vega. 1,123 kN is the burn average",
+      "u": "https://en.wikipedia.org/wiki/Zefiro_(rocket_stage)"
+    },
+    {
+      "l": "Vega C, Wikipedia and ESA: liftoff 210 t; AVUM+ 740 kg propellant, 695 kg empty, 2.42 kN, Isp 315.8 s. Biomass: 1,250 kg (ESA Facts and figures; CNES gives 1,240 kg, adapter mass not found, so the satellite alone is flown: about 100 kg light if its adapter is like Sentinel-1C's) to a 666 km sun-synchronous orbit. Zefiro 9 dry: 1,315 kg on the Zefiro page, 929 kg empty on the Vega C page; 1,315 kg is used.",
+      "u": "https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Vega-C"
+    },
+    {
+      "l": "Estimated or fitted, not published: the fairing mass (800 kg), the pitch table (fitted to the User's Manual staging altitudes), the VV25 coasts between solid-stage burnout and separation, and the launch azimuths derived from the inclinations at Kourou, 5.24 N (Sentinel-1C 351.8, Biomass 352.0). The model reaches Zefiro 9 separation about 0.25 km/s faster than the manual's typical flight",
+      "u": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Biomass/Facts_and_figures"
+    }
+  ]
+}

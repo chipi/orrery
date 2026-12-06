@@ -238,6 +238,21 @@ const TIMELINES: Record<string, Row[]> = {
     // ILS guide Table 2.3.1-1: maximum dynamic pressure T+65.5 s.
     { event: 'max-Q', type: 'max_q', real: 65.5, tol: 5 },
   ],
+  energia: [
+    // Buran 1K1, buran.ru's flight timeline, from liftoff at 06:00:01.25 Moscow time: Block A
+    // separation 06:02:25.85, core cutoff 06:07:47.80, Buran separation 06:08:02.80, the first ODU
+    // burn 06:11:28 for 67 s (the profile's insertionBurn, ending on its 66.7 m/s). The pitch table
+    // was fitted with scripts/launch-fits/energia.json on Encyclopedia Astronautica's 905 t core,
+    // which then cut off 14 s late; the core's mass was then calibrated to the cutoff (870 t).
+    { event: 'Block A sep', type: 'staging', nth: 0, real: 144.6, tol: 10 },
+    { event: 'core cutoff', type: 'meco', real: 466.55, tol: 10 },
+    { event: 'Buran sep', type: 'staging', nth: 1, real: 481.55, tol: 10 },
+    { event: 'first ODU burn', type: 'insertion_burn', real: 686.75, tol: 10 },
+    { event: 'first ODU burn ends', type: 'seco', real: 753.75, tol: 30 },
+    // The max-q region from the 38th second, where the RD-170s throttle down until 73.75 s (the
+    // narrative and the timeline); the peak itself is not given.
+    { event: 'max-Q (in the throttle-down window)', type: 'max_q', real: 56, tol: 18 },
+  ],
   'long-march-2f': [
     // Strap-ons jettisoned at T+126 s, first stage burn 166 s (secondary: spaceflight101).
     { event: 'booster jettison', type: 'staging', nth: 0, real: 126, tol: 10 },
@@ -329,6 +344,26 @@ const TIMELINES: Record<string, Row[]> = {
     { event: '2/3 separation (fitted)', type: 'staging', nth: 1, real: 200, tol: 10 },
     { event: '3/4 separation (fitted)', type: 'staging', nth: 2, real: 370, tol: 10 },
   ],
+  vega: [
+    // Arianespace VV12 (Aeolus) launch kit: P80 separation +1:54, Zefiro 23 separation +3:37,
+    // fairing +3:56, Zefiro 9 separation +6:30, AVUM first cutoff +16:37 (the AVUM dry mass is
+    // fitted to it; the coasts are the stages' separationDelayS).
+    { event: 'P80 sep', type: 'staging', nth: 0, real: 114, tol: 10 },
+    { event: 'Zefiro 23 sep', type: 'staging', nth: 1, real: 217, tol: 10 },
+    { event: 'fairing (scheduled input)', type: 'fairing_jettison', real: 236, tol: 10 },
+    { event: 'Zefiro 9 sep', type: 'staging', nth: 2, real: 390, tol: 10 },
+    { event: 'AVUM first cutoff (fitted)', type: 'seco', real: 997, tol: 30 },
+  ],
+  'vega-c': [
+    // Arianespace VV25 (Sentinel-1C) launch kit: P120C separation +2:22, Zefiro 40 separation
+    // +4:32, fairing +5:04, Zefiro 9 separation +7:08. VV25's AVUM+ cutoff is not printed; the
+    // user's manual's typical SSO flight cuts off at 1,090 s.
+    { event: 'P120C sep', type: 'staging', nth: 0, real: 142, tol: 10 },
+    { event: 'Zefiro 40 sep', type: 'staging', nth: 1, real: 272, tol: 10 },
+    { event: 'fairing (scheduled input)', type: 'fairing_jettison', real: 304, tol: 10 },
+    { event: 'Zefiro 9 sep', type: 'staging', nth: 2, real: 428, tol: 10 },
+    { event: 'AVUM+ first cutoff (user manual, typical)', type: 'seco', real: 1090, tol: 30 },
+  ],
   h3: [
     // JAXA H3 / MMX launch plan (H3-24L), Table 2: SRB-3 separation 116 / 118, fairing 197,
     // MECO 292, stage separation 299, SECO1 640 (boosters fitted; stage 1 flies the plan's
@@ -407,6 +442,37 @@ describe('launcher staging timelines vs the real nominal flight', () => {
     });
     it('the vehicle profile itself still flies to orbit', () => {
       expect(first(integrateAscent(load('starship')).events, 'orbit')).toBeDefined();
+    });
+  });
+
+  // Falcon Heavy flights that land their side boosters (W14, 2026-11-29): the boosters cut off
+  // early with a return reserve. NASA Psyche milestones: Max Q 1:09, side boosters separate 2:28,
+  // MECO 3:55 (the core throttle's fit), stage separation 3:59, SECO-1 8:26 (not fitted). NASA
+  // Roman blog: side-booster cutoff about 2:24, MECO planned 3:51.
+  describe('falcon-heavy, side boosters landed (Psyche, Roman)', () => {
+    const fh = load('falcon-heavy');
+    const psyche = integrateAscent(profileForMission(fh, 'psyche-mission'));
+    const roman = integrateAscent(profileForMission(fh, 'roman'));
+    it('Psyche: max-Q ~69 s, booster sep ~148 s, MECO ~235 s, stage sep ~239 s, SECO-1 ~506 s', () => {
+      expect(Math.abs(psyche.maxQ.t - 69)).toBeLessThanOrEqual(5);
+      expect(Math.abs(first(psyche.events, 'staging')! - 148)).toBeLessThanOrEqual(3);
+      expect(Math.abs(first(psyche.events, 'meco')! - 235)).toBeLessThanOrEqual(5);
+      expect(Math.abs(first(psyche.events, 'staging', 1)! - 239)).toBeLessThanOrEqual(5);
+      expect(Math.abs(first(psyche.events, 'seco')! - 506)).toBeLessThanOrEqual(10);
+    });
+    it('Roman: side boosters away ~3 s after their ~144 s cutoff, MECO ~231 s', () => {
+      expect(Math.abs(first(roman.events, 'staging')! - 147)).toBeLessThanOrEqual(3);
+      expect(Math.abs(first(roman.events, 'meco')! - 231)).toBeLessThanOrEqual(10);
+    });
+    it('the boosters leave with their return reserve aboard', () => {
+      const before = roman.states.filter((s) => s.t < 146).at(-1)!;
+      expect(before.boosterPropRemainingKg).toBeLessThan(2 * 5000);
+      const p = profileForMission(fh, 'roman');
+      expect(p.boosters!.returnReserveKg).toBe(84000);
+      expect(p.boosters!.wetKg).toBe(fh.boosters!.wetKg);
+    });
+    it('Europa Clipper (the vehicle profile, all cores expended) keeps its 183 s burn', () => {
+      expect(Math.abs(first(integrateAscent(fh).events, 'staging')! - 187)).toBeLessThanOrEqual(1);
     });
   });
 

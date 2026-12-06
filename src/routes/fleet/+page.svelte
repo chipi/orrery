@@ -25,7 +25,6 @@
   import BrowseToolbar from '$lib/components/BrowseToolbar.svelte';
   import { epochLabel } from '$lib/epoch-label';
   import FleetEntryPanel from '$lib/components/FleetEntryPanel.svelte';
-  import VisuallyHiddenH1 from '$lib/components/VisuallyHiddenH1.svelte';
   import { LINEUP_LIVE, lineupKindFor, type LineupKind } from '$lib/three/lineup/lineup-kind';
   import { handleGridKeydown } from '$lib/grid-keyboard-nav';
   import { agencyDataColor, splitAgencies } from '$lib/agencies';
@@ -278,6 +277,9 @@
           ? fromCategory
           : 'launchers';
     query = url.searchParams.get('q') ?? '';
+    // A link that arrives filtered opens the SEARCH / FILTER panel, so the active filter is in view.
+    if (['category', 'agency', 'status', 'q'].some((k) => url.searchParams.has(k)))
+      filtersExpanded = true;
   }
 
   function epochValid(v: string): boolean {
@@ -495,30 +497,25 @@
   <title>{m.fleet_page_title()} · Orrery</title>
   <meta name="description" content={metaDescription(m.fleet_meta_description())} />
 </svelte:head>
-<VisuallyHiddenH1 title={m.fleet_page_title()} />
-
 <div class="fleet entity-browse-page browse-main">
+  <h1 class="page-title">{m.nav_fleet()}</h1>
   {#if !isSuccess(entriesRequest) && !isError(entriesRequest)}
     <p class="status">{m.fleet_loading()}</p>
   {:else if isError(entriesRequest)}
     <p class="status error">{m.fleet_load_failed()}</p>
   {:else}
-    <!-- RFC-027 — free-text search across name + agency + category +
-         tagline + country. Sits above the FILTERS toggle so it's visible
-         without expanding. Placeholder + aria reuse the same i18n key. -->
-    <div class="search-row">
-      <input
-        type="search"
-        class="search-input"
-        placeholder={m.fleet_search_placeholder()}
-        aria-label={m.fleet_search_placeholder()}
-        data-testid="fleet-search"
-        value={query}
-        oninput={(e) => setQuery((e.currentTarget as HTMLInputElement).value)}
-      />
-    </div>
-    <!-- Filters collapsed by default. The count sits right after the FILTERS
-         label (fraction when active, total-only otherwise) — matches /missions. -->
+    <!-- Epochs first, then everything that narrows the list behind one SEARCH / FILTER toggle
+         (operator 2026-12-02), the same order as /missions and /programs. -->
+    {#if !lineupView}
+      <div data-audio-stage="fleet-epoch-timeline">
+        <EpochTimelineStrip
+          {countByEpoch}
+          {colorsByEpoch}
+          selected={epochFilter}
+          onSelect={(v) => setEpoch(v)}
+        />
+      </div>
+    {/if}
     <div class="filters-bar">
       <Chip
         kind="action"
@@ -529,7 +526,7 @@
         disabled={lineupView}
         onclick={() => (filtersExpanded = !filtersExpanded)}
       >
-        {m.filters_eyebrow()}
+        {m.browse_search_filter()}
         {#if filtered.length !== entries.length}
           <span class="filters-count count-fraction count" aria-hidden="true"
             >{filtered.length} / {entries.length}</span
@@ -547,7 +544,7 @@
           {m.missions_clear_filters()}
         </Chip>
       {/if}
-      <!-- The view toggle is in the toolbar (BrowseToolbar), the same on /missions. FILTERS is
+      <!-- The view toggle is in the toolbar (BrowseToolbar), the same on /missions. SEARCH / FILTER is
            disabled, not removed, while the line-up is on: it is a fixed true-scale comparison. -->
       {#if lineupView}
         <ChipGroup role="radiogroup" class="view-group" label={m.fleet_lineup_toggle_aria()}>
@@ -567,17 +564,20 @@
       {/if}
     </div>
 
-    {#if !lineupView}
-      <div data-audio-stage="fleet-epoch-timeline">
-        <EpochTimelineStrip
-          {countByEpoch}
-          {colorsByEpoch}
-          selected={epochFilter}
-          onSelect={(v) => setEpoch(v)}
+    {#if filtersExpanded && !lineupView}
+      <div class="search-row">
+        <input
+          type="search"
+          class="search-input"
+          placeholder={m.fleet_search_placeholder()}
+          aria-label={m.fleet_search_placeholder()}
+          data-testid="fleet-search"
+          value={query}
+          oninput={(e) => setQuery((e.currentTarget as HTMLInputElement).value)}
         />
       </div>
-      <div class="filters agency-row" data-audio-stage="fleet-agency-filter">
-        {#if agencies.length > 0}
+      {#if agencies.length > 0}
+        <div class="filters agency-row" data-audio-stage="fleet-agency-filter">
           <AgencyFilterRow
             agencies={agencies.map((name) => ({ name, count: agencyCount.get(name) ?? 0 }))}
             value={agencyFilter}
@@ -585,10 +585,8 @@
             label={m.fleet_filter_agency()}
             allLabel={m.lib_filter_status_all()}
           />
-        {/if}
-      </div>
-    {/if}
-    {#if filtersExpanded && !lineupView}
+        </div>
+      {/if}
       <nav
         id="fleet-filters"
         class="filters"

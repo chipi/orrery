@@ -167,7 +167,10 @@ export function knownDigitNames() {
               // "Earth-Moon L2" → "L2" (ordinary words get translated), but only if
               // a letter-bearing designation remains: "Mars 3" is a mission name.
               const stripped = base
-                .replace(/^((Earth|Moon|Sun|Mars|Lunar|Earth-Moon|Sun-Earth|Earth–Moon)\s+)+/, '')
+                .replace(
+                  /^((Earth|Moon|Sun|Mars|Lunar|Earth-Moon|Sun-Earth|Sun–Earth|Earth–Moon)\s+)+/,
+                  '',
+                )
                 .trim();
               if (stripped !== base && /[A-Za-z]/.test(stripped)) base = stripped;
               if (/\d/.test(base) && /[A-Za-z]/.test(base)) KNOWN.add(base);
@@ -262,6 +265,11 @@ const GAZETTEER_SKIP = new Set([
   'Cygnus Standard',
   'Cygnus Enhanced',
   'Hope',
+  // the mission's "Roman Space Telescope" leaves the adjective ("Greek and Roman mythology");
+  // "Nancy Grace Roman" from the fleet entry still guards the telescope's name
+  'Roman',
+  // "Docking Module" (Mir): once its generic tail is stripped, "Docking" is the ordinary word
+  'Docking',
   // launch sites named for their place: the place is geography (Алкантара), the rest
   // a description (Raumfahrtzentrum Alcântara, Centre spatial d'Alcântara)
   'Alcântara Space Center',
@@ -269,6 +277,13 @@ const GAZETTEER_SKIP = new Set([
   'Uchinoura Space Center',
   'Semnan Space Center',
   'Sohae Satellite Launching', // "Station" is stripped as a generic tail
+  // Skylab's parts (/skylab): descriptions every locale translates (Orbitalwerkstatt, 轨道工作舱);
+  // "Apollo Telescope Mount" stays a name, kept in Latin as the existing overlays do
+  'Orbital Workshop',
+  'Instrument Unit',
+  'Multiple Docking Adapter',
+  'Airlock', // "Airlock Module" once its generic tail is stripped
+  'Apollo CSM',
 ]);
 let GAZETTEER = null;
 /** Every entity name the data knows: en-US `name` fields of missions, spacecraft,
@@ -461,7 +476,17 @@ export function untranslatedEnglish(src, out) {
       ...(src.match(/\b[A-Z][a-z]+(?:-[A-Z][a-z]+)+\b/g) || []),
     ].flatMap((n) => n.split(/[\s-]+/)),
   );
-  const upperNames = new Set([...gazetteer()].map((n) => n.toUpperCase()));
+  // A nav label writes a numbered name in capitals ("SALYUT 7"): the word of a known numbered
+  // name ("Salyut 7") is a name there too, as "SKYLAB" is through the gazetteer.
+  const upperNames = new Set([
+    ...[...gazetteer()].map((n) => n.toUpperCase()),
+    ...[...knownDigitNames()].flatMap((n) =>
+      n
+        .split(/[\s-]+/)
+        .filter((w) => /^[A-Za-z]+$/.test(w))
+        .map((w) => w.toUpperCase()),
+    ),
+  ]);
   const srcWords = new Set(src.match(/[A-Za-z][A-Za-z'’]*/g) || []);
   const ordinary = ordinaryEnglish();
   return [...new Set(out.match(/[A-Za-z][A-Za-z'’]*(?![A-Za-z'’]*\d)/g) || [])].filter(

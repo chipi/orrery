@@ -171,7 +171,22 @@ describe('getMissionIndex', () => {
     // 2026-11-15 — slice H adds kaguya + chandrayaan2 (126 → 128); content4 adds sts-1, sts-51-l,
     // sts-107 and artemis1 (128 → 132). 2026-11-15 — content7: viking2, mars2, mro (Mars), mariner2 (Venus),
     // change2, im-1 (Moon), shenzhou-5 (Earth) (132 → 139).
-    expect(missions).toHaveLength(141); // 0.9.11 F3: starship-flight-5 (Earth); escapade (Mars)
+    // 2026-11-26 — the private Moon missions hakuto-r-m1, ispace-m2, blue-ghost-m1, im-2, peregrine-m1 (141 → 146).
+    // 2026-11-26 — falcon-heavy-demo (Sun) (146 → 147).
+    // 2026-11-26 — hubble, compton-gro, chandra (Earth, Shuttle-launched observatories) (147 → 150).
+    // 2026-11-27 — crew-dragon-demo-2 (Earth, the first crewed Crew Dragon flight) (150 → 151).
+    // 2026-11-27 — shenzhou-12 (Earth, the first crew to Tiangong) (151 → 152).
+    // 2026-11-27 — soyuz-tm-31 (Earth, Expedition 1 to the ISS) (152 → 153).
+    // 2026-11-27 — soyuz-t-15 (Earth, the first crew to Mir, then Salyut 7 and back) (153 → 154).
+    // 2026-11-27 — sts-71 (Earth, the first Shuttle docking with Mir) (154 → 155).
+    // 2026-11-28 — spherex (Earth, W14: the all-sky survey, launched with PUNCH) (155 → 156).
+    // 2026-11-28 — roman (L2, W14: the first mission to the new L2 destination) (156 → 157).
+    // 2026-11-28 — jwst, euclid, gaia (L2, W14: the transfer view brought to them) (157 → 160).
+    // 2026-11-28 — spektr-rg (L2, W14: closing the observatory gap) (160 → 161).
+    // 2026-11-28 — hitomi (Earth, W14: closing the observatory gap) (161 → 162).
+    // 2026-11-28 — xmm-newton (Earth, W14: closing the observatory gap) (162 → 163).
+    // 2026-11-29 — buran-1k1 (Earth, W12: the Buran landing) (163 → 164). 2026-12-01 — skylab-1 (Earth) (164 → 165); soyuz-19 (Earth) (165 → 166); salyut-7, soyuz-t-13 (Earth) (166 → 168). 2026-12-03 — the Vega payloads lisa-pathfinder, ixv, aeolus, sentinel-1c, biomass and spectrum-flight-1 (Earth) (168 → 174). 2026-12-03 — spectrum-flight-2 (Earth) (174 → 175).
+    expect(missions).toHaveLength(175); // 0.9.11 F3: starship-flight-5 (Earth); escapade (Mars); falcon-heavy-demo (Sun)
   });
 
   it('every entry has the required language-neutral fields', async () => {
@@ -181,6 +196,8 @@ describe('getMissionIndex', () => {
       expect(m.agency).toBeTruthy();
       expect([
         'EARTH',
+        'L2',
+        'L1',
         'MARS',
         'MOON',
         'MERCURY',
@@ -226,9 +243,9 @@ describe('filterMissions', () => {
     for (const m of mars) expect(m.dest).toBe('MARS');
   });
 
-  it('MOON filter returns 37', async () => {
+  it('MOON filter returns 42', async () => {
     const moon = await filterMissions({ dest: 'MOON' });
-    expect(moon).toHaveLength(37);
+    expect(moon).toHaveLength(42);
     for (const m of moon) expect(m.dest).toBe('MOON');
   });
 
@@ -361,16 +378,17 @@ describe('reference data', () => {
     expect(lunar).toHaveLength(8); // LRO + the 7 backfilled v0.4 orbiters
   });
 
-  it('moonSites() returns 30 sites (21 surface + 9 orbiters)', async () => {
+  it('moonSites() returns 35 sites (26 surface + 9 orbiters)', async () => {
     // v0.7 added luna16, luna21, beresheet (V3a + V3c hotspot coverage
     // per PRD-014 / RFC-017 §S7). Bumps surface count 16 → 19; Chang'e 7 → 20.
     // Slice H adds the Kaguya orbiter marker (28 → 29, orbiters 8 → 9) and the Vikram crash
-    // site of Chandrayaan-2 (29 → 30, surface 20 → 21).
+    // site of Chandrayaan-2 (29 → 30, surface 20 → 21). F10 adds the five private landers' sites
+    // (Hakuto-R M1, ispace M2, Blue Ghost M1, IM-1, IM-2: 30 → 35, surface 21 → 26).
     const data = await moonSites();
-    expect(data).toHaveLength(30);
+    expect(data).toHaveLength(35);
     const surface = data.filter((s) => !s.kind || s.kind === 'surface');
     const orbiters = data.filter((s) => s.kind === 'orbiter');
-    expect(surface).toHaveLength(21);
+    expect(surface).toHaveLength(26);
     expect(orbiters).toHaveLength(9);
   });
 });
@@ -450,12 +468,14 @@ describe('getSun', () => {
 describe('getMissionsForLibrary', () => {
   it('returns all 115 missions merged with their en-US overlays', async () => {
     const list = await getMissionsForLibrary();
-    expect(list).toHaveLength(141);
+    expect(list).toHaveLength(175);
     // Every mission should have its base fields…
     for (const m of list) {
       expect(m.id).toBeTruthy();
       expect([
         'EARTH',
+        'L2',
+        'L1',
         'MARS',
         'MOON',
         'MERCURY',
@@ -496,7 +516,7 @@ describe('getMissionsForLibrary', () => {
 
   it('falls back to en-US for missing locale', async () => {
     const list = await getMissionsForLibrary('xx-TEST');
-    expect(list).toHaveLength(141);
+    expect(list).toHaveLength(175);
   });
 
   it('count matches what filterMissions reports', async () => {
@@ -513,9 +533,13 @@ describe('getMissionsForLibrary', () => {
       'apollo13',
       'beresheet',
       'chandrayaan2',
+      'hakuto-r-m1',
+      'ispace-m2',
       'mars2',
+      'peregrine-m1',
       'schiaparelli',
       'soyuz-1',
+      'spectrum-flight-1',
       'sts-107',
       'sts-51-l',
     ]);
@@ -552,11 +576,11 @@ describe('getEarthObjects', () => {
 });
 
 describe('getMoonSites', () => {
-  it('returns 30 sites merged with their en-US overlay', async () => {
+  it('returns 35 sites merged with their en-US overlay', async () => {
     // v0.7 adds luna16 / luna21 / beresheet base entries for hotspot
     // coverage; bumps count 24 → 27; Chang'e 7 → 28; Kaguya 28 → 29; Vikram 29 → 30.
     const list = await getMoonSites();
-    expect(list).toHaveLength(30);
+    expect(list).toHaveLength(35);
     const apollo11 = list.find((s) => s.id === 'apollo11');
     expect(apollo11).toBeDefined();
     expect(apollo11!.year).toBe(1969);
@@ -591,7 +615,7 @@ describe('getMoonSites', () => {
 
   it('falls back to en-US when locale overlay missing', async () => {
     const list = await getMoonSites('xx-TEST');
-    expect(list).toHaveLength(30);
+    expect(list).toHaveLength(35);
   });
 });
 

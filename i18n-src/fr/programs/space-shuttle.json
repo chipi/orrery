@@ -92,6 +92,7 @@
     }
   ],
   "link_labels": {
+    "/mir": "Mir en 3D — Atlantis amarré à la station",
     "/earth": "Terre — orbites et sites de lancement",
     "/fleet?id=discovery": "Flotte — les orbiteurs du Space Shuttle"
   },
@@ -113,6 +114,9 @@
     },
     "mission:sts-107": {
       "note": "perdue pendant la rentrée atmosphérique, des débris de mousse ayant percé l'aile au lancement ; sept membres d'équipage sont morts, et la même défaillance organisationnelle s'est avérée s'être répétée"
+    },
+    "mission:sts-71": {
+      "note": "le premier amarrage d'une navette à Mir — Atlantis a rejoint le port de Kristall le 29 juin 1995, et l'équipage de Mir-18 est rentré tandis que celui de Mir-19 restait, le premier relais d'équipage d'une station par une navette"
     }
   }
 }

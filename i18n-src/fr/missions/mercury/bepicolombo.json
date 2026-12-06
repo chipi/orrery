@@ -5,7 +5,7 @@
   "delta_v": "~7,2 km/s (croisière ionique + 9 assistances gravitationnelles + MOI)",
   "type": "ORBITEUR · ACTIVE",
   "first": "Première mission planétaire conjointe Europe + Japon ; deuxième vaisseau spatial de l'histoire à se placer en orbite autour de Mercure (après Messenger)",
-  "description": "Mission conjointe ESA / JAXA vers Mercure, lancée 2018-10-20 — nommée d'après le mathématicien italien Giuseppe (Bepi) Colombo, qui a conçu la trajectoire multi-survols de Mariner 10. La croisière de 8 ans utilise 9 assistances gravitationnelles (Terre 2020, Vénus 2020, Vénus 2021, puis six survols Mercure 2021–2025) plus une poussée ionique-électrique continue du Module de Transfert vers Mercure pour réduire l'énorme gradient de gravité solaire entre les orbites terrestre et mercurienne. Insertion en orbite de Mercure 2026-11-21 ; les opérations scientifiques commencent début 2027 après l'éjection du MTM et la séparation des deux orbiteurs — l'OMM d'ESA (surface et composition planétaires) et Mio de JAXA (magnétosphère). Des tests de relativité générale par suivi radio-scientifique du télémètre à travers l'environnement fort de gravité solaire de Mercure sont également prévus.",
+  "description": "Mission conjointe ESA / JAXA vers Mercure, lancée 2018-10-20 — nommée d'après le mathématicien italien Giuseppe (Bepi) Colombo, qui a conçu la trajectoire multi-survols de Mariner 10. La croisière de 8 ans utilise 9 assistances gravitationnelles (Terre 2020, Vénus 2020, Vénus 2021, puis six survols Mercure 2021–2025) plus une poussée ionique-électrique continue du Module de Transfert vers Mercure pour réduire l'énorme gradient de gravité solaire entre les orbites terrestre et mercurienne. Le MTM a été éjecté le 2026-09-03 et l'ensemble est entré en orbite de Mercure le 2026-11-21 ; les deux orbiteurs — l'OMM d'ESA (surface et composition planétaires) et Mio de JAXA (magnétosphère) — doivent se séparer les 9 et 10 décembre 2026, les opérations scientifiques commençant en avril 2027. Des tests de relativité générale par suivi radio-scientifique du télémètre à travers l'environnement fort de gravité solaire de Mercure sont également prévus.",
   "events": [
     {
       "met": 0,
@@ -40,7 +40,7 @@
     {
       "met": 2954,
       "label": "INSERTION EN ORBITE MERCURE",
-      "note": "Éjection du MTM + séparation des orbiteurs ; les opérations scientifiques commencent début 2027.",
+      "note": "En orbite le 21 nov. 2026 ; MPO et Mio se séparent les 9–10 déc. (prévu) ; science à partir d'avril 2027.",
       "type": "info"
     }
   ],
@@ -48,7 +48,7 @@
     {
       "met": 1342,
       "label": "Mercure n° 2 — assistance gravitationnelle",
-      "description": "Approche minimale de 200 km le 2022-06-23. Le ∆v cumulé des assistances gravitationnelles dépasse 6 km/s à ce passage — un travail que le moteur chimique et les propulseurs électriques n'auraient pu fournir seuls avec le budget d'ergols."
+      "description": "Approche minimale de 200 km le 2022-06-23."
     },
     {
       "met": 1703,
@@ -63,12 +63,12 @@
     {
       "met": 2234,
       "label": "Mercure n° 5 — assistance gravitationnelle",
-      "description": "Approche minimale prévue le 2024-12-01. Avant-dernier survol de Mercure — les deux dernières assistances réduisent l'orbite à la géométrie requise pour la capture."
+      "description": "Approche minimale de 37 626 km le 2024-12-01. Avant-dernier survol de Mercure — les deux dernières assistances réduisent l'orbite à la géométrie requise pour la capture."
     },
     {
       "met": 2272,
       "label": "Mercure n° 6 — assistance gravitationnelle",
-      "description": "Dernier survol prévu le 2025-01-08 — la période orbitale de la sonde est alors assez proche de celle de Mercure pour que la capture en orbite soit possible à la prochaine fenêtre de conjonction solaire."
+      "description": "Dernier survol le 2025-01-08. Une panne d'alimentation des propulseurs découverte le 26 avril 2024 a retardé l'arrivée d'environ 11 mois, repoussant l'insertion en orbite de décembre 2025 à novembre 2026."
     }
   ]
 }

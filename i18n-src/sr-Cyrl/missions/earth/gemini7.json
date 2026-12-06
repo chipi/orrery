@@ -1,7 +1,11 @@
 {
+  "crew": [
+    { "name": "Френк Борман", "surname": "Борман" },
+    { "name": "Џим Лавел", "surname": "Лавел" }
+  ],
   "name": "Gemini 7 / GT-7",
   "vehicle": "Titan II GLV (GT-7)",
-  "payload": "Gemini 7; Френк Борман и Џим Лавел",
+  "payload": "Gemini 7",
   "delta_v": "~7,8 km/s (LEO)",
   "type": "ОРБИТА ЗЕМЉЕ СА ПОСАДОМ · ОБАВЉЕНА",
   "first": "Четрнаестодневни лет издржљивости; циљ за сусрет у орбити за Gemini 6A",

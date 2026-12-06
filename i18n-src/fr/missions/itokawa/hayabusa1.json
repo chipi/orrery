@@ -38,6 +38,12 @@
       "type": "warning"
     },
     {
+      "met": 1447,
+      "label": "DÉBUT DE LA CROISIÈRE RETOUR",
+      "note": "2007-04-25. Hayabusa entame sa pleine croisière de retour aux moteurs ioniques, orientée par sa dernière roue de réaction, des jets de xénon froid et la pression de la lumière solaire ; l'arrivée à la Terre glisse de 2007 à 2010.",
+      "type": "nominal"
+    },
+    {
       "met": 1900,
       "label": "MOTEUR IONIQUE FRANKENSTEIN",
       "note": "Un seul moteur fonctionnant assemblé à partir des moitiés survivantes de deux moteurs endommagés.",

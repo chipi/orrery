@@ -3,6 +3,10 @@
   "name": "Ariane 5G+",
   "source_tier": "flagship",
   "payloadKg": 3000,
+  "byMission": {
+    "xmm-newton": { "payloadKg": 3800 }
+  },
+  "payloadSeparationDelayByMissionS": { "xmm-newton": 1154 },
   "fairingKg": 2025,
   "fairingJettisonAltM": 106000,
   "refAreaM2": 22,
@@ -45,6 +49,7 @@
   "boosters": {
     "name": "EAP (P238)",
     "count": 2,
+    "solid": true,
     "wetKg": 270000,
     "dryKg": 32000,
     "thrustSlKN": 4490,
@@ -76,6 +81,10 @@
     }
   ],
   "provenance": [
+    {
+      "l": "ESA — XMM-Newton launch (Ariane 504, 10 Dec 1999, 14:32 UTC): released twenty-nine minutes after liftoff into 825.6 x 113,946 km; launch mass 3,800 kg (ESA fact sheet). The 1,154 s delay is 1,740 s less this profile's 586.1 s SECO. Flight 504 was an Ariane 5G, flown here on the G+ profile (vehicle approximate); its flight sequence is not on a page read",
+      "u": "https://sci.esa.int/web/xmm-newton/-/38447-10-december-launch"
+    },
     {
       "l": "Ariane 5 — Wikipedia (G/G+: P238 boosters 270 t, 130 s; EPC H158 170.5 t; EPS 11.2 t on G+, Aestus 27 kN)",
       "u": "https://en.wikipedia.org/wiki/Ariane_5"

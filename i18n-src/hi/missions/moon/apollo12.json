@@ -1,4 +1,9 @@
 {
+  "crew": [
+    { "name": "पीट कॉनराड", "surname": "कॉनराड" },
+    { "name": "रिचर्ड गॉर्डन", "surname": "गॉर्डन" },
+    { "name": "एलन बीन", "surname": "बीन" }
+  ],
   "name": "Apollo 12",
   "vehicle": "Saturn V (AS-507)",
   "payload": "46782 kg प्रक्षेपित (CSM Yankee Clipper (CSM-108) + LM Intrepid (LM-6))",

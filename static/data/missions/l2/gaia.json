@@ -1,0 +1,126 @@
+{
+  "id": "gaia",
+  "agency": "ESA",
+  "agency_full": "European Space Agency",
+  "sector": "gov",
+  "dest": "L2",
+  "color": "#003247",
+  "year": 2013,
+  "status": "FLOWN",
+  "departure_date": "2013-12-19",
+  "arrival_date": "2014-01-14",
+  "transit_days": 26,
+  "round_trip": false,
+  "vehicle": "Soyuz-STB/Fregat-MT",
+  "payload": "Gaia, 2,034 kg at liftoff: two telescopes sharing one focal plane of 106 CCDs, behind a 10.5 m sunshield",
+  "delta_v": "~12.5 km/s (to a transfer toward Sun–Earth L2; estimate)",
+  "data_quality": "good",
+  "credit": "Sources: Arianespace VS06 launch kit (Soyuz-STB/Fregat-MT from the ELS pad, Kourou, 19 December 2013 at 09:12:19 UTC; 2,034 kg at liftoff; boosters off +1:58, fairing +3:40; Fregat burns of 2 min 16 s and 15 min 34 s with a coast of just under nine minutes; separation +41:59); ESA, Liftoff for ESA's billion-star surveyor (the sunshield deployed in a 10-minute automatic sequence, done about 88 minutes after launch); Gaia Collaboration 2016, A&A 595 A1, arXiv 1609.04153 (23.5 m/s on 20 December; the insertion in two parts, 7 and 14 January 2014, 166.3 m/s; a Lissajous orbit with amplitudes of about 340,000 km in the ecliptic and 180,000 km out of it; 106 CCDs); ESA, The experts behind Gaia's arrival at nothingness (\"an almost two-hour\" firing in the week before; the short burn \"just after 15:30 GMT\" on 14 January); ESA, Gaia enters its operational orbit; ESA Gaia fact sheet (\"the largest and most precise 3D map of the Milky Way\"; \"nearly two billion objects\"; the 10.5 m sunshield; two telescopes); ESA, Gaia's retirement (switched off on 27 March 2025). Not published: the times of the 20 December and 7 January burns, drawn at whole days. Drawn with Orrery's Soyuz-FG/Fregat launcher, so the core and third stage are approximate (Gaia flew the Soyuz-2.1b, Soyuz-STB). Estimate: the delta-v. Schematic on /fly: the transfer path and the Lissajous orbit's shape (its size follows the Gaia Collaboration).",
+  "links": [
+    {
+      "l": "Gaia (spacecraft) — Wikipedia",
+      "u": "https://en.wikipedia.org/wiki/Gaia_(spacecraft)",
+      "t": "intro"
+    },
+    {
+      "l": "Gaia factsheet — ESA",
+      "u": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet",
+      "t": "core"
+    },
+    {
+      "l": "Liftoff for ESA's billion-star surveyor — ESA",
+      "u": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Liftoff_for_ESA_s_billion-star_surveyor",
+      "t": "core"
+    },
+    {
+      "l": "Gaia enters its operational orbit — ESA",
+      "u": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_enters_its_operational_orbit",
+      "t": "core"
+    },
+    {
+      "l": "The experts behind Gaia's arrival at nothingness — ESA",
+      "u": "https://www.esa.int/Enabling_Support/Operations/The_experts_behind_Gaia_s_arrival_at_nothingness",
+      "t": "deep"
+    },
+    {
+      "l": "The Gaia mission — arXiv",
+      "u": "https://arxiv.org/abs/1609.04153",
+      "t": "deep"
+    },
+    {
+      "l": "Gaia's journey to orbit — ESA",
+      "u": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Journey_to_orbit",
+      "t": "deep"
+    },
+    {
+      "l": "Gaia launch kit, flight VS06 — Arianespace (mirror)",
+      "u": "https://sky-brokers.com/wp-content/uploads/2025/07/ArianespaceStarsem-Launchkit-VS06-ESA-Gaia.pdf",
+      "t": "deep"
+    }
+  ],
+  "flight_data_quality": "sparse",
+  "fleet_refs": [
+    {
+      "id": "soyuz-2",
+      "role": "launcher"
+    },
+    {
+      "id": "gaia",
+      "role": "spacecraft"
+    },
+    {
+      "id": "kourou-els",
+      "role": "launch-site"
+    }
+  ],
+  "flight": {
+    "launch": {
+      "vehicle_stage": "Fregat upper stage",
+      "source": "Arianespace VS06 launch kit: liftoff 09:12:19 UTC from the ELS pad at Kourou; boosters off +1:58, fairing +3:40; Fregat burns of 2 min 16 s and 15 min 34 s with a coast of about nine minutes; separation +41:59."
+    },
+    "events": [
+      {
+        "met_days": 0,
+        "type": "launch",
+        "label": "Launch from the ELS pad",
+        "description": "19 December 2013 at 09:12 UTC, Soyuz-STB/Fregat-MT (flight VS06) from Kourou."
+      },
+      {
+        "met_days": 0.001366,
+        "type": "launch",
+        "label": "Boosters separate",
+        "description": "The four strap-on boosters dropped away 1 min 58 s after liftoff."
+      },
+      {
+        "met_days": 0.029155,
+        "type": "separation",
+        "label": "Gaia separates",
+        "description": "Released 41 min 59 s after liftoff, after two Fregat burns."
+      },
+      {
+        "met_days": 0.0611,
+        "type": "phasing",
+        "label": "Sunshield deployed",
+        "description": "The 10.5 m sunshield unfolded in a ten-minute automatic sequence, done about 88 minutes after launch."
+      },
+      {
+        "met_days": 1,
+        "type": "tcm",
+        "label": "Course correction",
+        "description": "On 20 December, 23.5 m/s to trim the launch (time not published)."
+      },
+      {
+        "met_days": 19.5,
+        "type": "edl_or_oi",
+        "label": "L2 insertion burn",
+        "description": "On the night of 7 January 2014, an almost two-hour firing toward the Lissajous orbit."
+      },
+      {
+        "met_days": 26.26,
+        "type": "edl_or_oi",
+        "label": "L2 insertion complete",
+        "description": "On 14 January at about 15:30 UTC a small burn finished the insertion: 166.3 m/s in all."
+      }
+    ]
+  }
+}

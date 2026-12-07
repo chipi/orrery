@@ -17,10 +17,17 @@
   import type { PageData } from './$types';
   import { licenseLabel } from '$lib/license-label';
   import EntityCard from '$lib/components/EntityCard.svelte';
+  import PanelLightbox from '$lib/components/PanelLightbox.svelte';
 
   let { data }: { data: PageData } = $props();
 
   type Badge = PageData['programs'][number];
+
+  // A patch opens in the gallery viewer, as the other images do; the viewer steps through every
+  // patch on the page in order.
+  const imgOf = (p: Badge) => `${assetOrigin}${p.img}`;
+  let lightboxSrc = $state<string | null>(null);
+  const lightboxImages = $derived([...data.programs, ...data.missions, ...data.fleet].map(imgOf));
 </script>
 
 <svelte:head>
@@ -32,7 +39,7 @@
   <ul class="entity-card-grid">
     {#each items as p (p.key)}
       <EntityCard
-        photo="{assetOrigin}{p.img}"
+        photo={imgOf(p)}
         ladder={false}
         alt={m.patches_alt({ name: p.name })}
         name={p.name}
@@ -40,6 +47,7 @@
         level={3}
         fit="contain"
         body="compact"
+        onphoto={() => (lightboxSrc = imgOf(p))}
       >
         {#snippet extra()}
           {#if p.credit}
@@ -96,6 +104,8 @@
     </p>
   </footer>
 </article>
+
+<PanelLightbox src={lightboxSrc} images={lightboxImages} onClose={() => (lightboxSrc = null)} />
 
 <style>
   .crumb a {

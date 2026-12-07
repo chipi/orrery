@@ -155,6 +155,21 @@
 .entity-card-grid .card:hover .card-photo img {
   transform: scale(1.04);
 }
+/* A plain-box card whose photo opens a viewer (/patches): the photo is the button. */
+.entity-card-grid .card-photo-btn {
+  all: unset;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+.entity-card-grid .card-photo-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.entity-card-grid div.card .card-photo-btn:hover img {
+  transform: scale(1.04);
+}
 
 .entity-card-grid .card-status {
   font-family: var(--font-mono, 'Space Mono', monospace);

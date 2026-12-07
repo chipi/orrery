@@ -213,6 +213,17 @@ test('/essays and /missions cards have the catalogue footprint (a photo and a 14
   expect(essay.margin, 'no stray margin (a global .editorial rule once added 14 px)').toBe('0px');
 });
 
+// A patch opens in the gallery viewer as other images do (operator, 2026-12-07); its credit stays a link.
+test('/patches: a patch opens in the gallery viewer', async ({ page }) => {
+  await page.goto('/patches');
+  await waitForHydration(page);
+  const first = page.locator('ul.entity-card-grid .card-photo-btn').first();
+  await first.click();
+  await expect(page.getByTestId('lightbox-img')).toBeVisible();
+  const src = await page.getByTestId('lightbox-img').getAttribute('src');
+  expect(src).toBeTruthy();
+});
+
 test('/posters keeps each poster a download link and /patches keeps each credit a link', async ({
   page,
 }) => {

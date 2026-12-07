@@ -47,6 +47,9 @@
     /** The root: a button with `onclick`, a link with `href`, or a plain box with neither. */
     onclick?: () => void;
     onkeydown?: (e: KeyboardEvent) => void;
+    /** On a plain-box card only: the photo becomes a button (open it in a viewer), and the body's
+     *  links stay links (/patches: each credit links to its source). */
+    onphoto?: () => void;
     href?: string;
     download?: string;
     /** Photo shape: `wide` is 16:9 (the catalogue), `portrait` is 2:3 (a print). */
@@ -86,6 +89,7 @@
     extra,
     onclick,
     onkeydown,
+    onphoto,
     href,
     download,
     aspect = 'wide',
@@ -112,6 +116,21 @@
   const imgAttrs = $derived(ladder ? responsive(photo, imageSizes) : { src: photo });
 </script>
 
+{#snippet cover(src: string)}
+  <img
+    class="card-cover"
+    {...imgAttrs}
+    style:object-position={fit === 'cover' ? heroPositionFor(src) : undefined}
+    {alt}
+    width={imgWidth}
+    height={imgHeight}
+    loading="lazy"
+    decoding="async"
+    onerror={(e) =>
+      (e.currentTarget as HTMLImageElement).closest('figure')?.classList.add('cover-missing')}
+  />
+{/snippet}
+
 <li class="card-li">
   <svelte:element
     this={tag}
@@ -125,18 +144,13 @@
     <div class="card-accent" aria-hidden="true"></div>
     <figure class="card-photo">
       {#if photo}
-        <img
-          class="card-cover"
-          {...imgAttrs}
-          style:object-position={fit === 'cover' ? heroPositionFor(photo) : undefined}
-          {alt}
-          width={imgWidth}
-          height={imgHeight}
-          loading="lazy"
-          decoding="async"
-          onerror={(e) =>
-            (e.currentTarget as HTMLImageElement).closest('figure')?.classList.add('cover-missing')}
-        />
+        {#if onphoto && tag === 'div'}
+          <button type="button" class="card-photo-btn" onclick={onphoto}
+            >{@render cover(photo)}</button
+          >
+        {:else}
+          {@render cover(photo)}
+        {/if}
       {/if}
     </figure>
     {#if body !== 'none'}

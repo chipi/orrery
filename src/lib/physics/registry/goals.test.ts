@@ -995,46 +995,59 @@ describe('G7 observe-the-sky · elongation + the inner/outer split', () => {
 describe('Family C plan-a-mission · assist-chain physics + capstone wiring', () => {
   const compute = (id: string, i: Record<string, number | string>) => REGISTRY.get(id)!.compute(i);
 
-  it('assist-chain sums the per-flyby ceiling: 4 flybys @ 10 km/s → 80 km/s upper bound', () => {
-    const r = compute('assist-chain', { flybys: 4, vInfKms: 10 });
+  const tour = (i: Partial<{ flybys: number; departVInfKms: number; periapsisRadii: number }>) =>
+    compute('assist-chain', { flybys: 4, departVInfKms: 8.8, periapsisRadii: 2, ...i });
+
+  it('assist-chain never reports more speed than a tour can have: the old 4 × 2 v∞ = 80 km/s is gone', () => {
+    const r = tour({});
     expect(r.status.ok).toBe(true);
-    expect(r.values.maxBoost.value).toBeCloseTo(80, 5); // 4 · 2 · 10
+    // Leaving Earth at 38.6 km/s around the Sun, four outer-planet flybys end well under the
+    // Sun's 42.1 km/s escape speed at 1 AU, never near 80.
+    expect(r.values.finalKms.value).toBeGreaterThan(15);
+    expect(r.values.finalKms.value).toBeLessThan(30);
+    expect(r.values.gainKms.value).toBeLessThan(30);
   });
 
-  it('assist-chain is monotonic in both flybys and approach speed, and honest about being a ceiling', () => {
-    const base = compute('assist-chain', { flybys: 2, vInfKms: 8 }).values.maxBoost.value;
-    expect(
-      compute('assist-chain', { flybys: 3, vInfKms: 8 }).values.maxBoost.value,
-    ).toBeGreaterThan(base);
-    expect(
-      compute('assist-chain', { flybys: 2, vInfKms: 12 }).values.maxBoost.value,
-    ).toBeGreaterThan(base);
-    // the "this is only a ceiling" caveat must be a declared assumption, not buried in prose.
-    expect(compute('assist-chain', { flybys: 4, vInfKms: 10 }).assumptions).toContain(
-      'lab.assume.upper-bound-sum',
-    );
+  it('assist-chain gains shrink along the tour, and a wider pass turns less', () => {
+    const fig = tour({}).figure as { flybys: { gainKms: number; turnDeg: number }[] };
+    const g = fig.flybys.map((f) => f.gainKms);
+    expect(g).toHaveLength(4);
+    for (let i = 1; i < g.length; i += 1) expect(g[i]).toBeLessThan(g[i - 1]);
+    const wide = tour({ periapsisRadii: 20 }).figure as { flybys: { turnDeg: number }[] };
+    expect(wide.flybys[0].turnDeg).toBeLessThan(fig.flybys[0].turnDeg);
   });
 
-  it('assist-chain fails honest on a nonsense chain (negative speed, zero flybys)', () => {
-    expect(compute('assist-chain', { flybys: 4, vInfKms: -1 }).status.ok).toBe(false);
-    expect(compute('assist-chain', { flybys: 0, vInfKms: 10 }).status.ok).toBe(false);
+  it("assist-chain's Jupiter approach speed comes from the leg, not an input: it matches the transfer card", () => {
+    const leg = compute('interplanetary-transfer', { depart: 'earth', arrive: 'jupiter' });
+    const fig = tour({ departVInfKms: leg.values.dv1.value }).figure as {
+      flybys: { vInKms: number; vOutKms: number; gainKms: number }[];
+    };
+    // heliocentric arrival speed at Jupiter on the Hohmann ellipse ≈ Jupiter's 13.1 km/s − v∞
+    expect(13.06 - fig.flybys[0].vInKms).toBeCloseTo(leg.values.dv2.value, 0);
   });
 
-  it('assist-chain draws the cumulative staircase as a computed figure', () => {
-    const fig = compute('assist-chain', { flybys: 4, vInfKms: 10 }).figure as {
+  it('assist-chain fails honest: no flybys, a pass inside the planet, or an orbit that never reaches Jupiter', () => {
+    expect(tour({ flybys: 0 }).status.ok).toBe(false);
+    expect(tour({ periapsisRadii: 0.9 }).status.ok).toBe(false);
+    expect(tour({ departVInfKms: -1 }).status.ok).toBe(false);
+    const short = tour({ departVInfKms: 6 });
+    expect(short.status.ok).toBe(false);
+    expect(short.status.ok ? '' : short.status.reasonKey).toBe('lab.f.assistchain.err-short');
+  });
+
+  it('assist-chain draws speed against distance with the solar escape line, as a computed figure', () => {
+    const fig = tour({}).figure as {
       kind: string;
       provenance: { fidelity: string };
-      steps: { n: number; cumKms: number }[];
-      perFlybyKms: number;
-      totalKms: number;
+      trace: [number, number][];
+      escapeAt1AuKms: number;
+      escapes: boolean;
     };
     expect(fig.kind).toBe('assist-staircase');
     expect(fig.provenance.fidelity).toBe('computed');
-    // one step per flyby, climbing 20 km/s each to an 80 km/s upper bound.
-    expect(fig.perFlybyKms).toBe(20);
-    expect(fig.totalKms).toBe(80);
-    expect(fig.steps[0]).toEqual({ n: 1, cumKms: 20 });
-    expect(fig.steps.at(-1)).toEqual({ n: 4, cumKms: 80 });
+    expect(fig.escapeAt1AuKms).toBeCloseTo(42.1, 1);
+    expect(fig.trace[0][0]).toBeCloseTo(1, 6);
+    expect(fig.escapes).toBe(true);
   });
 
   it('the capstone is cross-cutting and gated on BOTH families (spaceflight ∧ observe)', () => {
@@ -1048,27 +1061,36 @@ describe('Family C plan-a-mission · assist-chain physics + capstone wiring', ()
     expect(GOALS.get('observe-the-sky')!.family).toBe('observe');
   });
 
-  it('porkchop surfaces the kernel Lambert grid: a real Δv landscape with a feasible best window', () => {
+  it('porkchop contours launch energy C3 (km²/s²) from the kernel Lambert grid, with a feasible best window', () => {
     const r = compute('porkchop', { destination: 'mars' });
     expect(r.status.ok).toBe(true);
-    // the cheapest heliocentric transfer to Mars is ~5.6 km/s — agrees with the transfer rung.
-    expect(r.values.minDvKms.value).toBeGreaterThan(4);
-    expect(r.values.minDvKms.value).toBeLessThan(9);
+    // C3 = v∞² at departure. The circular-orbit Hohmann needs v∞ 2.95 km/s (C3 8.7 km²/s²);
+    // on the real elliptical orbits the 2026 window's minimum sits close to that.
+    const hohmann = compute('interplanetary-transfer', { depart: 'earth', arrive: 'mars' });
+    const hohmannC3 = hohmann.values.dv1.value ** 2;
+    expect(r.values.minC3.units).toBe('km2/s2');
+    expect(r.values.minC3.value).toBeGreaterThan(hohmannC3 * 0.75);
+    expect(r.values.minC3.value).toBeLessThan(hohmannC3 * 1.5);
+    expect(r.values.arrVInfKms.value).toBeGreaterThan(1);
+    expect(r.values.arrVInfKms.value).toBeLessThan(6);
     expect(r.values.bestDepartureDay.value).toBeGreaterThanOrEqual(0);
     expect(r.values.bestTofDay.value).toBeGreaterThan(100); // a real Mars cruise
     const fig = r.figure as {
       kind: string;
       grid: number[][];
+      vInfArrGrid: number[][];
       depDays: number[];
       tofDays: number[];
+      units: string;
     };
     expect(fig.kind).toBe('porkchop');
+    expect(fig.units).toBe('km2/s2');
     expect(fig.grid.length).toBe(fig.tofDays.length); // rows = TOF
     expect(fig.grid[0].length).toBe(fig.depDays.length); // cols = departure
-    // the grid holds real, varying Δv (not all the DV_FAILED=28 sentinel).
-    const feasible = fig.grid.flat().filter((d) => d < 27.9);
+    expect(fig.vInfArrGrid.length).toBe(fig.tofDays.length);
+    const feasible = fig.grid.flat().filter(Number.isFinite);
     expect(feasible.length).toBeGreaterThan(100);
-    expect(Math.min(...feasible)).toBeCloseTo(r.values.minDvKms.value, 5);
+    expect(Math.min(...feasible)).toBeCloseTo(r.values.minC3.value, 9);
     // get-to-mars now teaches the porkchop between the window and the verdict.
     expect(GOALS.get('get-to-mars')!.path.map((s) => s.formulaId)).toEqual([
       'interplanetary-transfer',
@@ -1121,10 +1143,12 @@ describe('Family C plan-a-mission · assist-chain physics + capstone wiring', ()
     expect(inject.wiresFrom).toEqual([{ fromStep: 1, output: 'dv1', toInput: 'vInfKms' }]);
     const assist = g.path.find((s) => s.formulaId === 'gravity-assist')!;
     expect(assist.wiresFrom).toEqual([{ fromStep: 1, output: 'dv2', toInput: 'vInfKms' }]);
+    const chain = g.path.find((s) => s.formulaId === 'assist-chain')!;
+    expect(chain.wiresFrom).toEqual([{ fromStep: 1, output: 'dv1', toInput: 'departVInfKms' }]);
     const verdict = g.path.find((s) => s.formulaId === 'escape-verdict')!;
     // the chain Δv is the assist; required is SOLAR ESCAPE from LEO (~8.7), preset — NOT the
     // cheaper Jupiter-leg cost (chemical clears that, which would falsify the verdict narrative).
-    expect(verdict.wiresFrom).toEqual([{ fromStep: 4, output: 'maxBoost', toInput: 'assistKms' }]);
+    expect(verdict.wiresFrom).toEqual([{ fromStep: 4, output: 'gainKms', toInput: 'assistKms' }]);
     expect(verdict.presetInputs?.requiredKms).toBe(8.7);
     // sanity: with 8.5 chemical capacity, chemical ALONE (no assist) falls short of the 8.7 tour bar.
     expect(

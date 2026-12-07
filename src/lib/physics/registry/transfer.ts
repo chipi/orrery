@@ -2,7 +2,7 @@
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
 import { hohmannTransfer } from '../mechanics/orbits';
 import { helioModel, synodicPeriodS } from '../util/heliocentric';
-import { computePorkchopGrid, DV_FAILED } from '../transfer/lambert-grid';
+import { computePorkchopFields } from '../transfer/lambert-grid';
 import type { DestinationId } from '../transfer/lambert-grid.constants';
 import { geoTransferDv } from '../transfer/lambert-geocentric';
 import { EPOCH_JD, moonEclipticXYKm, R_LEO } from '../transfer/lambert-geocentric-grid.constants';
@@ -246,11 +246,11 @@ const PORKCHOP_DEST_IDS = ['venus', 'mars', 'jupiter'] as const;
 
 /**
  * Porkchop plot (mission-design launch-window optimizer) — the chart every interplanetary
- * mission is planned from. It runs the kernel's REAL Lambert solver (`computePorkchopGrid`,
+ * mission is planned from. It runs the kernel's REAL Lambert solver (`computePorkchopFields`,
  * the same one that drives /explore) over a grid of departure dates × times-of-flight, solving
- * the two-body boundary-value problem for each cell and shading it by the total Δv (departure
- * C3 + arrival v∞). The valleys are the launch windows; the single lowest cell is the cheapest
- * date-and-duration to leave. This is why launches have a window: miss the valley and the Δv —
+ * the two-body boundary-value problem for each cell and shading it by the launch energy C3 =
+ * v∞,dep² (arrival v∞ rides along). The valleys are the launch windows; the single lowest cell
+ * is the lowest-energy date-and-duration to leave. This is why launches have a window: miss the valley and the Δv —
  * the fuel — climbs a wall. Surfaces a kernel capability the Lab had modelled only as a single
  * Hohmann transfer before.
  */
@@ -264,8 +264,7 @@ export const porkchop: FormulaDef<{ destination: string }> = {
   domain: 'transfer',
   tier: 8,
   prereqs: ['interplanetary-transfer', 'launch-window'],
-  latex:
-    '\\Delta v(t_{\\text{dep}}, t_{\\text{of}}) = \\lVert \\vec v_1 - \\vec v_\\oplus \\rVert + v_\\infty^{\\text{arr}}',
+  latex: 'C_3(t_{\\text{dep}}, t_{\\text{of}}) = \\lVert \\vec v_1 - \\vec v_\\oplus \\rVert^2',
   inputs: [
     {
       key: 'destination',
@@ -277,39 +276,29 @@ export const porkchop: FormulaDef<{ destination: string }> = {
     },
   ],
   outputs: [
-    { key: 'minDvKms', labelKey: 'lab.f.porkchop.mindv', units: 'km/s' },
+    { key: 'minC3', labelKey: 'lab.f.porkchop.minc3', units: 'km2/s2' },
     { key: 'bestDepartureDay', labelKey: 'lab.f.porkchop.bestdep', units: 'day' },
     { key: 'bestTofDay', labelKey: 'lab.f.porkchop.besttof', units: 'day' },
+    { key: 'arrVInfKms', labelKey: 'lab.f.porkchop.arrvinf', units: 'km/s' },
   ],
+  // Shades launch energy C3 = v∞,dep² (km²/s²), the quantity a mission-design porkchop contours
+  // and a launch vehicle is rated in; until 2026-12-07 it shaded v∞,dep + v∞,arr in km/s.
   compute: ({ destination }) => {
     const win = PORKCHOP_WINDOWS[destination] ?? PORKCHOP_WINDOWS.mars;
-    const res = computePorkchopGrid(
-      {
-        id: 0,
-        depRange: [0, win.depSpanDays],
-        arrRange: [win.tofMinDays, win.tofMaxDays],
-        steps: [48, 40],
-        destinationId: destination as DestinationId,
-      },
-      () => {},
-      () => false,
-    );
-    if (!res) {
-      const values: Record<string, Quantity> = {};
-      return {
-        values,
-        status: { ok: false, reasonKey: 'lab.f.interplanetary.err-planet' },
-        assumptions: ['lab.assume.lambert-two-body'],
-      } satisfies FormulaResult;
-    }
-    // Find the cheapest (feasible) cell — the best date + duration to leave.
+    const res = computePorkchopFields({
+      depRange: [0, win.depSpanDays],
+      arrRange: [win.tofMinDays, win.tofMaxDays],
+      steps: [48, 40],
+      destinationId: destination as DestinationId,
+    });
+    // The lowest-energy feasible cell: the best date and duration to leave.
     let min = Infinity;
     let mi = 0;
     let mj = 0;
-    res.grid.forEach((row, j) =>
-      row.forEach((dv, i) => {
-        if (dv < min && dv < DV_FAILED - 0.01) {
-          min = dv;
+    res.c3.forEach((row, j) =>
+      row.forEach((c3, i) => {
+        if (c3 < min) {
+          min = c3;
           mi = i;
           mj = j;
         }
@@ -325,9 +314,10 @@ export const porkchop: FormulaDef<{ destination: string }> = {
     }
     return {
       values: {
-        minDvKms: { value: min, units: 'km/s' },
+        minC3: { value: min, units: 'km2/s2' },
         bestDepartureDay: { value: res.depDays[mi], units: 'day' },
-        bestTofDay: { value: res.arrDays[mj], units: 'day' },
+        bestTofDay: { value: res.tofDays[mj], units: 'day' },
+        arrVInfKms: { value: res.vInfArr[mj][mi], units: 'km/s' },
       },
       status: { ok: true },
       assumptions: [
@@ -340,9 +330,10 @@ export const porkchop: FormulaDef<{ destination: string }> = {
         provenance: { fidelity: 'computed', module: 'transfer/lambert-grid' },
         assumptions: ['lab.assume.lambert-two-body', 'lab.assume.coplanar'],
         depDays: res.depDays,
-        tofDays: res.arrDays,
-        grid: res.grid,
-        units: 'km/s',
+        tofDays: res.tofDays,
+        grid: res.c3,
+        vInfArrGrid: res.vInfArr,
+        units: 'km2/s2',
       },
     } satisfies FormulaResult;
   },

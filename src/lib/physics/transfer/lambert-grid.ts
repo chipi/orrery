@@ -95,12 +95,11 @@ export function computePorkchopGrid(
 
     grid[j] = new Array(w);
     const tofDay = arrDays[j];
-    const tofYr = tofDay / 365.25;
 
     for (let i = 0; i < w; i++) {
       const depDay = depDays[i];
       const arrDay = depDay + tofDay;
-      grid[j][i] = computeDv(depDay, arrDay, tofYr, destination);
+      grid[j][i] = computeDv(depDay, arrDay, destination);
     }
 
     if (j % 10 === 0 || j === h - 1) {
@@ -112,27 +111,80 @@ export function computePorkchopGrid(
   return { grid, depDays, arrDays };
 }
 
-/** Heliocentric ∆v (km/s) for an Earth → destination transfer: |v∞| at departure plus |v∞|
- * at arrival, each the VECTOR difference between the transfer's velocity (Lagrange f/g from
- * the Lambert conic) and the body's own velocity on its eccentric orbit. Scalar or
- * "the planet moves tangentially" forms under-price fast transfers (S1) and, with eccentric
- * planets, miss up to ~2 km/s of Mars' radial motion. Returns DV_FAILED when Lambert can't
- * find a feasible transfer. */
-function computeDv(depDay: number, arrDay: number, tofYr: number, destination: HelioBody): number {
+/** |v∞| at departure and at arrival (km/s) for an Earth → destination transfer, each the VECTOR
+ * difference between the transfer's velocity (Lagrange f/g from the Lambert conic) and the body's
+ * own velocity on its eccentric orbit. Scalar or "the planet moves tangentially" forms under-price
+ * fast transfers (S1) and, with eccentric planets, miss up to ~2 km/s of Mars' radial motion.
+ * Null when Lambert finds no feasible transfer. */
+export function vInfPair(
+  depDay: number,
+  arrDay: number,
+  destination: HelioBody,
+): { dep: number; arr: number } | null {
   // Grid days count from 2026-01-01; the elements are at J2000.
   const t1 = depDay + HELIO_GRID_EPOCH_SIM_DAY;
   const t2 = arrDay + HELIO_GRID_EPOCH_SIM_DAY;
   const r1 = bodyHelioXY(t1, EARTH_ORBIT);
   const r2 = bodyHelioXY(t2, destination);
 
-  const result = solveLambertPrograde(r1, r2, tofYr, MU_SUN);
-  if (!result) return DV_FAILED;
+  const result = solveLambertPrograde(r1, r2, (arrDay - depDay) / 365.25, MU_SUN);
+  if (!result) return null;
   const ends = lambertEndVelocities(r1, r2, result.p, MU_SUN);
-  if (!ends) return DV_FAILED;
+  if (!ends) return null;
   const vE = bodyHelioVelXY(t1, EARTH_ORBIT);
   const vD = bodyHelioVelXY(t2, destination);
-  const vInfDeparture = Math.hypot(ends.v1[0] - vE[0], ends.v1[1] - vE[1]);
-  const vInfArrival = Math.hypot(ends.v2[0] - vD[0], ends.v2[1] - vD[1]);
-  const dvKmS = (vInfDeparture + vInfArrival) * AU_PER_YR_TO_KMS;
-  return Math.max(3.2, Math.min(dvKmS, DV_FAILED));
+  return {
+    dep: Math.hypot(ends.v1[0] - vE[0], ends.v1[1] - vE[1]) * AU_PER_YR_TO_KMS,
+    arr: Math.hypot(ends.v2[0] - vD[0], ends.v2[1] - vD[1]) * AU_PER_YR_TO_KMS,
+  };
+}
+
+/** Sum of the two |v∞| (km/s), clamped to the colour scale; DV_FAILED when there is no solution.
+ * The /explore porkchop shades this. */
+function computeDv(depDay: number, arrDay: number, destination: HelioBody): number {
+  const v = vInfPair(depDay, arrDay, destination);
+  if (!v) return DV_FAILED;
+  return Math.max(3.2, Math.min(v.dep + v.arr, DV_FAILED));
+}
+
+export interface PorkchopFields {
+  depDays: number[];
+  tofDays: number[];
+  /** Launch energy C3 = v∞,dep² (km²/s²), [tof row][departure col]; NaN where no transfer exists. */
+  c3: number[][];
+  /** Arrival |v∞| (km/s), same layout; NaN where no transfer exists. */
+  vInfArr: number[][];
+}
+
+/** The departure C3 and arrival v∞ fields a mission-design porkchop contours (the Lab card). */
+export function computePorkchopFields(
+  req: Omit<LambertRequest, 'id'>,
+  destinationId: DestinationId = 'mars',
+): PorkchopFields {
+  const [w, h] = req.steps;
+  const [depStart, depEnd] = req.depRange;
+  const [tofStart, tofEnd] = req.arrRange;
+  const destination = DESTINATIONS[req.destinationId ?? destinationId];
+  const depDays = Array.from(
+    { length: w },
+    (_, i) => depStart + (i / (w - 1)) * (depEnd - depStart),
+  );
+  const tofDays = Array.from(
+    { length: h },
+    (_, j) => tofStart + (j / (h - 1)) * (tofEnd - tofStart),
+  );
+  const c3: number[][] = [];
+  const vInfArr: number[][] = [];
+  for (const tof of tofDays) {
+    const c3Row: number[] = [];
+    const arrRow: number[] = [];
+    for (const dep of depDays) {
+      const v = vInfPair(dep, dep + tof, destination);
+      c3Row.push(v ? v.dep * v.dep : NaN);
+      arrRow.push(v ? v.arr : NaN);
+    }
+    c3.push(c3Row);
+    vInfArr.push(arrRow);
+  }
+  return { depDays, tofDays, c3, vInfArr };
 }

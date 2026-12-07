@@ -21,6 +21,31 @@ the full gates. A step does not start until the one before it is green.
 | 7 | The lit sphere | moon-phase, sky-chart | M–L | Sphere renderer and `selenography.ts` (about 12 maria and 6 craters, each read from the IAU gazetteer and cited); the Venus elongation figure reuses the sphere. |
 | 8 | Entry, descent, assists, ground track | entry-corridor, entry-steering, entry-range, descent-guidance, assist-turn, ground-track, FlightMap | L | Per proposals-v2 2.5, 2.10, 2.13, 2.17–2.20; `assist-turn` before the staircase rework is extended; ground track last (our own continent outlines, about 60–100 points each, labelled schematic). |
 
+## Step 1: done 2026-12-07
+
+- **Assist staircase.** The "periapsis-limited turn" fix alone would not have removed the error:
+  a Jupiter pass at 1.1 radii still turns v∞ almost 180 degrees, so four flybys still summed to
+  about 75 km/s. The real error was a fixed v∞ summed over flybys. The card is now a patched-conic
+  tour (`src/lib/physics/mechanics/assist-tour.ts`): leave Earth on the Jupiter leg's v∞ (wired),
+  then at Jupiter, Saturn, Uranus and Neptune the approach v∞ comes from the orbit the last flyby
+  left, turned by the periapsis-limited angle toward the planet's motion. Defaults (8.8 km/s,
+  2 planet radii): gains +10.7, +5.3, +3.3, +2.3 km/s, 20.5 km/s after Neptune; 18.1 km/s after
+  Jupiter is just under the 18.5 km/s escape speed there, so the orbit turns unbound at Saturn.
+  With Voyager 2's Jupiter closest approach (about 9 radii, R19) the tour ends near
+  15 km/s. The figure is converted (FigureFrame, 11 px, log AU axis, solar escape line).
+- **Porkchop.** The kernel now emits departure C3 (km²/s²) and arrival v∞ fields
+  (`computePorkchopFields`); the card reports the lowest C3 (9.10 km²/s², leave day 299, 314-day
+  cruise on the 48 x 40 grid) and the arrival v∞ there. /explore's grid is unchanged. The canvas
+  still uses the old 480 x 320 layout until step 4.
+- **Launch window vs porkchop.** Not made to "agree": they are different models and both are
+  right for theirs. The window card's 259 days is now labelled "Hohmann" (circular orbits), and
+  the porkchop narrative says why the real-orbit best differs.
+- **Card units.** `km2/s2` joined the unit union; cards print `m/s²` and `km²/s²` instead of the
+  raw ASCII.
+- **Open from this step:** `escape-verdict` adds the tour's heliocentric speed gain to a from-LEO
+  Δv budget (`capacity + assist − required`). Those are different frames; the verdict needs its
+  own redesign (it was 80 km/s of the same mix before).
+
 Also scheduled, from section 4 decision 4 of the review page: an audit of how the 25 goal header
 illustrations (`static/images/illustrations`, `illustration.ts`) were made, against the "all our own
 work" rule. Findings go to the operator before anything is changed.

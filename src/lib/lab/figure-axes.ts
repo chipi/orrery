@@ -23,6 +23,8 @@ export interface AxisOpts {
   gridSpan?: number;
   /** Right edge (CSS px) the end label must not cross. */
   clipRight?: number;
+  /** Explicit tick values (a log axis of 1, 2, 5, 10 ...); default `niceTicks`. */
+  ticks?: number[];
   /** A unit suffix appended to the LAST tick label only ("km/s"). */
   unit?: string;
 }
@@ -46,7 +48,7 @@ export function drawXAxis(
   o: AxisOpts,
 ): number {
   const log = o.scale === 'log';
-  const ticks = niceTicks(o.min, o.max, o.scale, Math.max(2, Math.floor(length / 70)));
+  const ticks = o.ticks ?? niceTicks(o.min, o.max, o.scale, Math.max(2, Math.floor(length / 70)));
   ctx.save();
   ctx.strokeStyle = o.roles.axis;
   ctx.fillStyle = o.roles.textDim;
@@ -80,4 +82,45 @@ export function drawXAxis(
   });
   ctx.restore();
   return y + AXIS_X_H;
+}
+
+/** A left axis from (x, y0) down to (x, y0 + length), values rising upward. Ticks label to its left. */
+export function drawYAxis(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y0: number,
+  length: number,
+  o: AxisOpts & { gridSpanX?: number },
+): void {
+  const log = o.scale === 'log';
+  const ticks = o.ticks ?? niceTicks(o.min, o.max, o.scale, Math.max(2, Math.floor(length / 40)));
+  ctx.save();
+  ctx.strokeStyle = o.roles.axis;
+  ctx.fillStyle = o.roles.textDim;
+  ctx.lineWidth = 1;
+  ctx.font = sceneFont(11);
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.beginPath();
+  ctx.moveTo(x - 0.5, y0);
+  ctx.lineTo(x - 0.5, y0 + length);
+  ctx.stroke();
+  for (const v of ticks) {
+    if (v < o.min || v > o.max) continue;
+    const y = y0 + length - axisPos(v, o.min, o.max, length, log);
+    if (o.gridSpanX) {
+      ctx.strokeStyle = o.roles.grid;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + o.gridSpanX, y);
+      ctx.stroke();
+      ctx.strokeStyle = o.roles.axis;
+    }
+    ctx.beginPath();
+    ctx.moveTo(x - 5, y);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    ctx.fillText(fmtNumber(v, o.locale), x - 7, Math.max(6, y));
+  }
+  ctx.restore();
 }

@@ -1146,8 +1146,10 @@ export const planAMission: Goal = {
     {
       formulaId: 'assist-chain',
       narrativeKey: 'lab.goal.fc.chain',
-      // Voyager 2's four flybys, a representative ~10 km/s approach each — the staircase upper bound.
-      presetInputs: { flybys: 4, vInfKms: 10 },
+      // Voyager 2's four planets; the tour leaves Earth on the Jupiter leg's departure v∞, so the
+      // Jupiter approach speed matches the leg's arrival speed.
+      presetInputs: { flybys: 4, periapsisRadii: 2 },
+      wiresFrom: [{ fromStep: 1, output: 'dv1', toInput: 'departVInfKms' }],
     },
     {
       formulaId: 'escape-verdict',
@@ -1157,7 +1159,7 @@ export const planAMission: Goal = {
       // reach; a Grand Tour — escaping the system with touring speed — is not: ~8.5 from a strong
       // stage falls just short of 8.7. The chain (assist) supplies the margin and the touring speed.
       presetInputs: { requiredKms: 8.7 },
-      wiresFrom: [{ fromStep: 4, output: 'maxBoost', toInput: 'assistKms' }],
+      wiresFrom: [{ fromStep: 4, output: 'gainKms', toInput: 'assistKms' }],
     },
   ],
   connection: {

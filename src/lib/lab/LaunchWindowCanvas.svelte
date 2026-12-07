@@ -140,7 +140,9 @@
     ctx.fillStyle = 'rgba(200,222,235,0.8)'; // a3-keep: Lab figure art, palette review at the end
     ctx.fillText(`phase angle  ${figure.requiredPhaseDeg.toFixed(0)}°`, rx, 112);
     ctx.fillText(`synodic  ${figure.synodicDays.toFixed(0)} d`, rx, 128);
-    ctx.fillText(`transfer  ${figure.transferDays.toFixed(0)} d`, rx, 144);
+    // The circular-orbit Hohmann time: the porkchop, on the real elliptical orbits, finds a
+    // different best cruise, and its narrative says why.
+    ctx.fillText(`Hohmann  ${figure.transferDays.toFixed(0)} d`, rx, 144);
     ctx.fillStyle = `rgba(${GOLD},0.85)`;
     ctx.font = "8px 'Space Mono', monospace";
     ctx.fillText('a window opens', rx, 168);

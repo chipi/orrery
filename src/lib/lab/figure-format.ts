@@ -36,7 +36,7 @@ export function fmtQuantity(
   locale: string,
   opts: { prefix?: boolean } = {},
 ): string {
-  const pretty = unit.replace('m/s2', 'm/s²');
+  const pretty = prettyUnit(unit);
   if (!opts.prefix || !Number.isFinite(v) || v === 0) {
     return `${fmtNumber(v, locale)} ${pretty}`.trim();
   }
@@ -51,3 +51,7 @@ export function fmtQuantity(
  * already and alt text stays plain.
  */
 export const ltr = (s: string): string => `⁦${s}⁩`;
+
+/** The kernel's ASCII unit as a reader sees it: m/s2 -> m/s², km2/s2 -> km²/s². */
+export const prettyUnit = (unit: string): string =>
+  unit.replace('km2/s2', 'km²/s²').replace('m/s2', 'm/s²');

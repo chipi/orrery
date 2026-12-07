@@ -1,29 +1,33 @@
 <!--
-  AssistStaircaseCanvas — the hero for the gravity-assist-chain figure. The cumulative-Δv
-  staircase: one step per flyby (each ≤ 2·v∞), climbing to the upper-bound total a tour like
-  Voyager 2 can bank. Honest framing: this is a ceiling, not a scalar sum you actually get.
+  AssistStaircaseCanvas: a gravity-assist tour as speed around the Sun against distance from the
+  Sun (log AU). The spacecraft's speed falls along each coast (vis-viva) and steps up at each
+  flyby; the dashed line is the Sun's escape speed √(2µ☉/r). Above it the orbit is unbound.
+  Replaced the "N flybys × 2 v∞" staircase (2026-12-07), whose 80 km/s headline was about twice
+  the escape speed at 1 AU. The kernel (mechanics/assist-tour) computes every point; this draws.
 -->
 <script lang="ts">
+  import { untrack } from 'svelte';
   import type { FigureSpec } from '$lib/physics/spec';
-  import { fidelityLabel } from './figure-style';
-  import {
-    HERO_W as W,
-    HERO_H as H,
-    HERO_DPR as DPR,
-    heroBackground,
-    heroVignette,
-    heroGlow,
-    drawHonestyLine,
-    heroDrawIn,
-  } from './hero-canvas';
+  import { getLocale } from '$lib/paraglide/runtime';
+  import { fidelityLabel, figureRoles, rgbOf } from './figure-style';
+  import { mountScene, sceneFont, type Scene, type SceneSize } from './hero-canvas';
+  import { AXIS_X_H, AXIS_Y_W, axisPos, drawXAxis, drawYAxis } from './figure-axes';
+  import { fmtQuantity, ltr } from './figure-format';
+  import FigureFrame from './FigureFrame.svelte';
 
   type AS = Extract<FigureSpec, { kind: 'assist-staircase' }>;
   type Props = {
     figure: AS;
     t: (key: string, params?: Record<string, string | number>) => string;
     ariaLabelKey?: string;
+    hideAssumptions?: boolean;
   };
-  let { figure, t, ariaLabelKey }: Props = $props();
+  let { figure, t, ariaLabelKey, hideAssumptions = false }: Props = $props();
+
+  const locale = getLocale();
+  const R_MIN = 1;
+  const R_MAX = 40;
+  const AU_TICKS = [1, 2, 5, 10, 20, 40];
 
   const provenanceText = $derived(
     `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
@@ -31,119 +35,207 @@
   const assumptionsText = $derived(
     figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
   );
-  const ariaLabel = $derived(ariaLabelKey ? t(ariaLabelKey) : `Assist chain · ${provenanceText}`);
-
-  const TEAL = '136,159,231'; // a3-keep: Lab figure art, palette review at the end
-  const GOLD = '255,200,80';
-  const PAD = { left: 46, right: 96, top: 44, bottom: 40 };
-  const px0 = PAD.left;
-  const px1 = W - PAD.right;
-  const py0 = PAD.top;
-  const py1 = H - PAD.bottom;
+  const kms = (v: number): string => fmtQuantity(v, 'km/s', locale);
+  const gained = $derived(figure.flybys.reduce((a, f) => a + f.gainKms, 0));
+  const finalKms = $derived(figure.flybys.at(-1)?.vOutKms ?? figure.departKms);
+  const outcome = $derived(
+    figure.stoppedAtLabelKey
+      ? t('lab.fig.tour-stopped', { planet: t(figure.stoppedAtLabelKey) })
+      : figure.escapes
+        ? t('lab.fig.tour-escapes')
+        : t('lab.fig.tour-bound'),
+  );
+  const readouts = $derived([
+    { label: t('lab.fig.tour-depart'), value: ltr(kms(figure.departKms)) },
+    { label: t('lab.f.assistchain.total'), value: ltr(kms(gained)) },
+    { label: t('lab.f.assistchain.final'), value: ltr(kms(finalKms)) },
+  ]);
+  const alt = $derived(
+    ariaLabelKey
+      ? t(ariaLabelKey)
+      : [
+          t('lab.fig.title-tour'),
+          `${t('lab.fig.tour-depart')} ${kms(figure.departKms)}`,
+          ...figure.flybys.map(
+            (f) => `${t(f.planetLabelKey)}: ${kms(f.vInKms)} → ${kms(f.vOutKms)}`,
+          ),
+          outcome,
+        ].join('. '),
+  );
 
   let canvas = $state<HTMLCanvasElement | null>(null);
+  let scene: Scene | null = null;
   let hasAnimated = false;
+  // A phone-width plot gets more height: the four outer planets crowd the log axis.
+  let narrow = $state(false);
 
-  function draw(ctx: CanvasRenderingContext2D, progress: number): void {
-    heroBackground(ctx, W / 2, H / 2);
+  function draw(ctx: CanvasRenderingContext2D, sz: SceneSize, progress: number): void {
+    const { w, h } = sz;
+    const r = figureRoles();
+    const yMax = Math.max(45, Math.ceil((Math.max(...figure.trace.map((p) => p[1])) + 3) / 5) * 5);
+    const left = AXIS_Y_W + 8;
+    const top = 22;
+    const right = w - 12;
+    const plotW = Math.max(40, right - left);
+    const axisY = h - AXIS_X_H - 16;
+    const plotH = Math.max(40, axisY - top);
+    const X = (au: number): number => left + axisPos(au, R_MIN, R_MAX, plotW, true);
+    const Y = (v: number): number => axisY - axisPos(v, 0, yMax, plotH);
 
-    const n = figure.steps.length;
-    const yMax = figure.totalKms * 1.1 || 1;
-    const xOf = (i: number): number => px0 + (i / n) * (px1 - px0);
-    const yOf = (v: number): number => py1 - (v / yMax) * (py1 - py0);
+    drawYAxis(ctx, left, top, plotH, {
+      min: 0,
+      max: yMax,
+      locale,
+      roles: r,
+      gridSpanX: plotW,
+    });
+    drawXAxis(ctx, left, axisY, plotW, {
+      min: R_MIN,
+      max: R_MAX,
+      scale: 'log',
+      ticks: AU_TICKS,
+      locale,
+      roles: r,
+      gridSpan: plotH,
+      clipRight: w - 4,
+    });
+    ctx.font = sceneFont(11);
+    ctx.fillStyle = r.textDim;
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.fillText(t('lab.fig.axis-speed-sun'), 4, 12);
+    ctx.textAlign = 'right';
+    ctx.fillText(t('lab.fig.axis-au'), right, h - 4);
 
-    // axes
-    ctx.strokeStyle = `rgba(${TEAL},0.35)`; // a3-keep: Lab figure art, palette review at the end
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(px0, py0);
-    ctx.lineTo(px0, py1);
-    ctx.lineTo(px1, py1);
-    ctx.stroke();
-    ctx.fillStyle = `rgba(${TEAL},0.5)`; // a3-keep: Lab figure art, palette review at the end
-    ctx.font = "7px 'Space Mono', monospace";
-    ctx.textAlign = 'center';
-    ctx.fillText('flyby', (px0 + px1) / 2, H - 16);
+    // The Sun's escape speed, dashed: above it the orbit is unbound.
     ctx.save();
-    ctx.translate(13, (py0 + py1) / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.fillText('cumulative Δv (km/s)', 0, 0);
+    ctx.strokeStyle = r.warm;
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let i = 0; i <= 60; i += 1) {
+      const au = R_MIN * (R_MAX / R_MIN) ** (i / 60);
+      const v = figure.escapeAt1AuKms / Math.sqrt(au);
+      if (i === 0) ctx.moveTo(X(au), Y(v));
+      else ctx.lineTo(X(au), Y(v));
+    }
+    ctx.stroke();
     ctx.restore();
+    // Its label wraps rather than running off the plot (German: "Fluchtgeschwindigkeit aus dem
+    // Sonnensystem").
+    ctx.fillStyle = r.warm;
+    ctx.textAlign = 'left';
+    ctx.font = sceneFont(11);
+    const ex = X(1.12);
+    const lines: string[] = [];
+    for (const word of t('lab.fig.escape-speed').split(' ')) {
+      const last = lines.at(-1);
+      if (last !== undefined && ctx.measureText(`${last} ${word}`).width <= right - ex - 4)
+        lines[lines.length - 1] = `${last} ${word}`;
+      else lines.push(word);
+    }
+    const ey = Y(figure.escapeAt1AuKms / Math.sqrt(1.12)) - 6;
+    lines.forEach((line, i) => ctx.fillText(line, ex, Math.max(top + 10, ey) + i * 13));
 
-    // staircase (drawn-in)
-    const shown = Math.max(1, Math.floor(n * progress + 0.001));
-    ctx.strokeStyle = `rgba(${TEAL},0.95)`; // a3-keep: Lab figure art, palette review at the end
+    // The spacecraft: coasts fall, flybys step up. Drawn in along its length.
+    const pts = figure.trace.filter(([au]) => au <= R_MAX);
+    const shown = Math.max(2, Math.ceil(pts.length * progress));
+    ctx.strokeStyle = r.ink;
     ctx.lineWidth = 2;
     ctx.lineJoin = 'round';
     ctx.beginPath();
-    ctx.moveTo(xOf(0), yOf(0));
-    for (let i = 0; i < shown; i += 1) {
-      const s = figure.steps[i];
-      ctx.lineTo(xOf(s.n - 1), yOf(s.cumKms)); // rise
-      ctx.lineTo(xOf(s.n), yOf(s.cumKms)); // run
-    }
+    pts.slice(0, shown).forEach(([au, v], i) => {
+      if (i === 0) ctx.moveTo(X(au), Y(v));
+      else ctx.lineTo(X(au), Y(v));
+    });
     ctx.stroke();
 
-    // step dots + x labels
+    // Each flyby: a dot at the top of its step, the planet's name above it and the gain below the
+    // step. The outer planets sit close on a phone, so a label that would overlap one already
+    // placed moves a line further out (names up, gains down) until it is clear.
+    const rgbOk = rgbOf(r.ok);
+    ctx.font = sceneFont(11);
     ctx.textAlign = 'center';
-    for (let i = 0; i < shown; i += 1) {
-      const s = figure.steps[i];
-      const x = xOf(s.n);
-      const y = yOf(s.cumKms);
-      heroGlow(ctx, x, y, 8, GOLD, 0.7);
-      ctx.fillStyle = `rgb(${GOLD})`;
+    const LINE = 13;
+    const placed: { x0: number; x1: number; y0: number; y1: number }[] = [];
+    const place = (text: string, x: number, baseY: number, dir: 1 | -1): [number, number] => {
+      const w2 = ctx.measureText(text).width / 2;
+      const cx = Math.min(Math.max(x, left + w2), right - w2);
+      let y = baseY;
+      for (let k = 0; k < 8; k += 1) {
+        const box = { x0: cx - w2 - 2, x1: cx + w2 + 2, y0: y - 11, y1: y + 2 };
+        if (!placed.some((b) => b.x0 < box.x1 && box.x0 < b.x1 && b.y0 < box.y1 && box.y0 < b.y1)) {
+          placed.push(box);
+          return [cx, y];
+        }
+        y += dir * LINE;
+      }
+      return [cx, y];
+    };
+    figure.flybys.forEach((f, i) => {
+      if (progress < (i + 1) / (figure.flybys.length + 1)) return;
+      const x = X(f.rAu);
+      ctx.fillStyle = `rgba(${rgbOk},0.95)`;
       ctx.beginPath();
-      ctx.arc(x, y, 3, 0, Math.PI * 2);
+      ctx.arc(x, Y(f.vOutKms), 3.5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = `rgba(${TEAL},0.5)`; // a3-keep: Lab figure art, palette review at the end
-      ctx.font = "7px 'Space Mono', monospace";
-      ctx.fillText(String(s.n), x, py1 + 12);
-    }
-
-    // readouts
-    ctx.textAlign = 'left';
-    const rx = px1 + 10;
-    ctx.fillStyle = `rgba(${TEAL},0.85)`; // a3-keep: Lab figure art, palette review at the end
-    ctx.font = "700 9px 'Space Mono', monospace";
-    ctx.fillText('ASSIST CHAIN', rx, 60);
-    ctx.font = "8px 'Space Mono', monospace";
-    ctx.fillStyle = 'rgba(200,222,235,0.8)'; // a3-keep: Lab figure art, palette review at the end
-    ctx.fillText(`${n} flybys`, rx, 78);
-    ctx.fillText(`${figure.perFlybyKms.toFixed(0)} km/s`, rx, 90);
-    ctx.fillText('each (max)', rx, 100);
-    ctx.fillStyle = `rgba(${GOLD},0.9)`;
-    ctx.font = "700 10px 'Space Mono', monospace";
-    ctx.fillText(`≤ ${figure.totalKms.toFixed(0)}`, rx, 122);
-    ctx.font = "8px 'Space Mono', monospace";
-    ctx.fillStyle = 'rgba(200,222,235,0.6)'; // a3-keep: Lab figure art, palette review at the end
-    ctx.fillText('km/s total', rx, 134);
-    ctx.fillText('upper bound', rx, 150);
-
-    heroVignette(ctx, W / 2, H / 2);
-    drawHonestyLine(ctx, provenanceText, assumptionsText);
+      const name = t(f.planetLabelKey);
+      const [nx, ny] = place(name, x, Y(f.vOutKms) - 10, -1);
+      ctx.fillStyle = r.text;
+      ctx.fillText(name, nx, ny);
+    });
+    figure.flybys.forEach((f, i) => {
+      if (progress < (i + 1) / (figure.flybys.length + 1)) return;
+      const gain = `+${fmtQuantity(f.gainKms, 'km/s', locale)}`;
+      const [gx, gy] = place(gain, X(f.rAu), Y(f.vInKms) + 16, 1);
+      ctx.fillStyle = r.textDim;
+      ctx.fillText(gain, gx, Math.min(axisY - 4, gy));
+    });
   }
 
   $effect(() => {
     const el = canvas;
     if (!el) return;
-    const ctx = el.getContext('2d');
-    if (!ctx) return;
+    return untrack(() => {
+      const sc = mountScene(el, {
+        draw,
+        drawIn: !hasAnimated,
+        duration: 1.2,
+        onSize: (s) => (narrow = s.w < 480),
+      });
+      hasAnimated = true;
+      scene = sc;
+      return () => {
+        sc?.destroy();
+        if (scene === sc) scene = null;
+      };
+    });
+  });
+
+  $effect(() => {
     void figure;
-    const cleanup = heroDrawIn(ctx, (p) => draw(ctx, p), { animate: !hasAnimated, duration: 1.3 });
-    hasAnimated = true;
-    return cleanup;
+    scene?.redraw();
   });
 </script>
 
-<div role="img" aria-label={ariaLabel}>
-  <canvas bind:this={canvas} width={W * DPR} height={H * DPR} class="as-canvas"></canvas>
-</div>
+<FigureFrame
+  title={t('lab.fig.title-tour')}
+  ariaLabel={alt}
+  provenance={provenanceText}
+  assumptions={hideAssumptions ? '' : assumptionsText}
+  {readouts}
+  aspect={narrow ? 1.05 : 1.5}
+  hint={outcome}
+>
+  {#snippet plot()}
+    <canvas bind:this={canvas} class="as-canvas"></canvas>
+  {/snippet}
+</FigureFrame>
 
 <style>
   .as-canvas {
     display: block;
     width: 100%;
-    height: auto;
-    background: #04040c;
+    height: 100%;
   }
 </style>

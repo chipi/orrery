@@ -190,7 +190,16 @@ export type FigureSpec = FigureBase &
         marks: Annotation[];
       }
     // `tofDays` = Time-of-Flight (the kernel grid rows are TOF, not arrival dates).
-    | { kind: 'porkchop'; depDays: number[]; tofDays: number[]; grid: number[][]; units: Unit }
+    // Porkchop: `grid` is the shaded field ([tof row][departure col], NaN where Lambert has no
+    // transfer), C3 in km²/s² for the Lab card; `vInfArrGrid` the arrival v∞ (km/s), same layout.
+    | {
+        kind: 'porkchop';
+        depDays: number[];
+        tofDays: number[];
+        grid: number[][];
+        vInfArrGrid?: number[][];
+        units: Unit;
+      }
     // Moon-phase disc (Family B / G8) — the lit fraction + waxing/waning + the phase name.
     | { kind: 'moon-phase'; illuminatedFraction: number; waxing: boolean; phaseLabelKey: string }
     // Orbit-shell diagram (Family B / G10 "choose an orbit") — the body drawn to scale with the
@@ -351,10 +360,23 @@ export type FigureSpec = FigureBase &
     // Gravity-assist chain — the cumulative-Δv staircase, one step per flyby (each ≤ 2·v∞), the
     // upper-bound sum a tour like Voyager 2 can bank.
     | {
+        // A gravity-assist tour as speed around the Sun against distance (mechanics/assist-tour):
+        // `trace` is (AU, km/s) along the coasts with a vertical step at each flyby; the solar
+        // escape speed at d AU is escapeAt1AuKms / √d.
         kind: 'assist-staircase';
-        steps: { n: number; cumKms: number }[];
-        perFlybyKms: number;
-        totalKms: number;
+        departKms: number;
+        trace: [number, number][];
+        escapeAt1AuKms: number;
+        flybys: {
+          planetLabelKey: string;
+          rAu: number;
+          vInKms: number;
+          vOutKms: number;
+          gainKms: number;
+          turnDeg: number;
+        }[];
+        stoppedAtLabelKey?: string;
+        escapes: boolean;
       }
   );
 

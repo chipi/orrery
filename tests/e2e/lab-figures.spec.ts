@@ -356,3 +356,30 @@ test.describe('/lab cards — Arabic (RTL) equations and readouts', () => {
     expect(u).toBeGreaterThan(v);
   });
 });
+
+test.describe('/lab step 1 fixes (2026-12-07)', () => {
+  test('the gravity-assist tour names its four flybys and reports speeds a tour can have', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=plan-a-mission');
+    const card = page.locator('.card:has(.as-canvas)').first();
+    await card.scrollIntoViewIfNeeded();
+    const alt = (await card.locator('figure.ff [role="img"]').getAttribute('aria-label')) ?? '';
+    for (const planet of ['Jupiter', 'Saturn', 'Uranus', 'Neptune']) expect(alt).toContain(planet);
+    const final = await card
+      .locator('.card__readout-row', { hasText: 'after the last flyby' })
+      .locator('.card__readout-value')
+      .innerText();
+    const kms = parseFloat(final);
+    // the old "4 × 2 v∞" staircase reported 80 km/s; a real tour ends near 20
+    expect(kms).toBeGreaterThan(12);
+    expect(kms).toBeLessThan(30);
+  });
+
+  test('the porkchop reports launch energy C3 in km²/s²', async ({ page }) => {
+    await openLab(page, '/lab?goal=get-to-mars');
+    const row = page.locator('.card__readout-row', { hasText: 'C3' }).first();
+    await row.scrollIntoViewIfNeeded();
+    await expect(row.locator('.card__readout-unit')).toHaveText('km²/s²');
+  });
+});

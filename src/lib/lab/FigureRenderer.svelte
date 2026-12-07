@@ -196,7 +196,7 @@
 {:else if figure.kind === 'assist-turn'}
   <AssistTurnCanvas {figure} {t} {ariaLabelKey} />
 {:else if figure.kind === 'assist-staircase'}
-  <AssistStaircaseCanvas {figure} {t} {ariaLabelKey} />
+  <AssistStaircaseCanvas {figure} {t} {ariaLabelKey} {hideAssumptions} />
 {:else}
   <svg
     role="img"

@@ -4,6 +4,7 @@ import { circularVelocityKms, escapeVelocityKms } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
 import { MU_SUN_KM3_S2, AU_TO_KM } from '../util/constants';
 import { ORBIT_BODY_IDS } from './shared';
+import { assistTour, tourTrace, SOLAR_ESCAPE_1AU_KMS } from '../mechanics/assist-tour';
 
 // ─── M6 "leave the solar system" — escape velocity + gravity assist ──────────
 
@@ -383,17 +384,19 @@ export const escapeVerdict: FormulaDef<{
 };
 
 /**
- * Gravity-assist CHAIN (Family C synthesis) — the capstone move that makes a Grand Tour
- * possible. A single flyby can change heliocentric velocity by at most 2·v∞ (the M6
- * `gravity-assist` ceiling); a CHAIN of them stacks that gain flyby after flyby. This
- * emits an honest UPPER BOUND: cumulative Δv ≤ Σ 2·v∞, drawn as the staircase a mission
- * planner sketches. It is deliberately NOT a trajectory integration — real flybys vary in
- * v∞, never hit the 180° ideal, and the vectors do not add as scalars. Those four caveats
- * are the loud assumptions. The teaching payload: even this optimistic ceiling reveals a
- * chain delivers tens of km/s no chemical stage could — which is exactly why Voyager 2's
- * J→S→U→N tour, or Cassini's Venus-Venus-Earth-Jupiter run to Saturn, was flyable at all.
+ * Gravity-assist TOUR (Family C synthesis): leave Earth, then fly past Jupiter, Saturn, Uranus and
+ * Neptune in turn (`assistTour`, patched conics on circular coplanar orbits). Each planet's
+ * approach speed comes from the orbit the previous flyby left, and each turn is limited by the
+ * closest approach, so the gains are unequal and shrink along the tour. It replaced the
+ * "N × 2 v∞" ceiling (2026-12-07), which reached 80 km/s for four flybys, about twice the Sun's
+ * escape speed at 1 AU. The figure plots speed around the Sun against distance, with the solar
+ * escape speed √(2µ☉/r) as the line to beat.
  */
-export const assistChain: FormulaDef<{ flybys: number; vInfKms: number }> = {
+export const assistChain: FormulaDef<{
+  flybys: number;
+  departVInfKms: number;
+  periapsisRadii: number;
+}> = {
   id: 'assist-chain',
   titleKey: 'lab.f.assistchain.title',
   inWordsKey: 'lab.f.assistchain.in-words',
@@ -402,59 +405,98 @@ export const assistChain: FormulaDef<{ flybys: number; vInfKms: number }> = {
   domain: 'transfer',
   tier: 8,
   prereqs: ['gravity-assist'],
-  latex: '\\Delta v_{\\max} \\le \\sum_{i=1}^{N} 2\\,v_{\\infty,i}',
+  latex: '\\sin\\tfrac{\\delta}{2} = \\dfrac{1}{1 + r_p v_\\infty^2/\\mu}',
   inputs: [
     {
       key: 'flybys',
       labelKey: 'lab.f.assistchain.flybys',
       units: '',
       kind: 'number',
-      default: 4, // Voyager 2: Jupiter, Saturn, Uranus, Neptune
+      default: 4, // Voyager 2's tour: Jupiter, Saturn, Uranus, Neptune
       min: 1,
-      max: 8,
+      max: 4,
       step: 1,
     },
     {
-      key: 'vInfKms',
+      key: 'departVInfKms',
       labelKey: 'lab.f.assistchain.vinf',
       units: 'km/s',
       kind: 'number',
-      default: 10, // a representative outer-planet approach speed
+      default: 8.8, // the Earth → Jupiter Hohmann departure v∞ (interplanetary-transfer card)
       min: 0,
-      max: 30,
+      max: 20,
+    },
+    {
+      key: 'periapsisRadii',
+      labelKey: 'lab.f.assistchain.periapsis',
+      units: '',
+      kind: 'number',
+      default: 2,
+      min: 1.05,
+      max: 50,
+      step: 0.05,
     },
   ],
-  outputs: [{ key: 'maxBoost', labelKey: 'lab.f.assistchain.total', units: 'km/s' }],
-  compute: ({ flybys, vInfKms }) => {
-    const n = Math.round(flybys);
-    if (!Number.isFinite(vInfKms) || vInfKms < 0 || !Number.isFinite(flybys) || n < 1) {
+  outputs: [
+    { key: 'gainKms', labelKey: 'lab.f.assistchain.total', units: 'km/s' },
+    { key: 'finalKms', labelKey: 'lab.f.assistchain.final', units: 'km/s' },
+  ],
+  compute: ({ flybys, departVInfKms, periapsisRadii }) => {
+    const assumptions = [
+      'lab.assume.patched-conic',
+      'lab.assume.circular-orbits',
+      'lab.assume.coplanar',
+      'lab.assume.planets-aligned',
+      'lab.assume.best-turn',
+    ];
+    if (
+      ![flybys, departVInfKms, periapsisRadii].every(Number.isFinite) ||
+      Math.round(flybys) < 1 ||
+      departVInfKms < 0 ||
+      periapsisRadii <= 1
+    ) {
       const values: Record<string, Quantity> = {};
       return {
         values,
         status: { ok: false, reasonKey: 'lab.f.escape.err-input' },
-        assumptions: ['lab.assume.patched-conic'],
+        assumptions,
       } satisfies FormulaResult;
     }
-    const perFlyby = 2 * vInfKms; // the ideal 180°-turn ceiling for one flyby
-    const maxBoost = n * perFlyby; // cumulative UPPER BOUND — flybys do not add as scalars in reality
-    const steps: { n: number; cumKms: number }[] = [];
-    for (let i = 1; i <= n; i += 1) steps.push({ n: i, cumKms: i * perFlyby });
+    const tour = assistTour(departVInfKms, flybys, periapsisRadii);
+    if (tour.flybys.length === 0) {
+      const values: Record<string, Quantity> = {};
+      return {
+        values,
+        status: { ok: false, reasonKey: 'lab.f.assistchain.err-short' },
+        assumptions,
+      } satisfies FormulaResult;
+    }
+    const last = tour.flybys[tour.flybys.length - 1];
+    const gainKms = tour.flybys.reduce((a, f) => a + f.gainKms, 0);
     return {
-      values: { maxBoost: { value: maxBoost, units: 'km/s' } },
+      values: {
+        gainKms: { value: gainKms, units: 'km/s' },
+        finalKms: { value: last.vOutKms, units: 'km/s' },
+      },
       status: { ok: true },
-      assumptions: [
-        'lab.assume.patched-conic',
-        'lab.assume.ideal-deflection',
-        'lab.assume.equal-vinf-chain',
-        'lab.assume.upper-bound-sum',
-      ],
+      assumptions,
       figure: {
         kind: 'assist-staircase',
-        provenance: { fidelity: 'computed', module: 'mechanics/orbits' },
-        assumptions: ['lab.assume.upper-bound-sum'],
-        steps,
-        perFlybyKms: perFlyby,
-        totalKms: maxBoost,
+        provenance: { fidelity: 'computed', module: 'mechanics/assist-tour' },
+        assumptions: ['lab.assume.planets-aligned', 'lab.assume.best-turn'],
+        departKms: tour.departKms,
+        trace: tourTrace(tour),
+        escapeAt1AuKms: SOLAR_ESCAPE_1AU_KMS,
+        flybys: tour.flybys.map((f) => ({
+          planetLabelKey: `lab.body.${f.planet}`,
+          rAu: f.rAu,
+          vInKms: f.vInKms,
+          vOutKms: f.vOutKms,
+          gainKms: f.gainKms,
+          turnDeg: f.turnDeg,
+        })),
+        stoppedAtLabelKey: tour.stoppedAt ? `lab.body.${tour.stoppedAt}` : undefined,
+        escapes: tour.escapes,
       },
     } satisfies FormulaResult;
   },

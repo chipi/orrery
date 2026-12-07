@@ -28,6 +28,7 @@
   import type { FormulaDef, FieldSpec, FormulaResult } from '$lib/physics/spec';
   import { bodyGravityMs2 } from '$lib/physics/mechanics/bodies';
   import FigureRenderer from './FigureRenderer.svelte';
+  import { prettyUnit } from './figure-format';
 
   type Props = {
     formula: FormulaDef;
@@ -141,7 +142,7 @@
       ? formula.outputs
           .map((o) => {
             const q = result.values[o.key];
-            return q ? `${t(o.labelKey)} ${fmt(q.value)} ${q.units}` : '';
+            return q ? `${t(o.labelKey)} ${fmt(q.value)} ${prettyUnit(q.units)}` : '';
           })
           .filter(Boolean)
           .join(', ')
@@ -194,7 +195,7 @@
           {#if field.gravityInLabel}
             {t('lab.ui.gravity')} [{gravityFor(inputs[field.key])} m/s²]
           {:else}
-            {t(field.labelKey)}{field.units ? ` [${field.units}]` : ''}
+            {t(field.labelKey)}{field.units ? ` [${prettyUnit(field.units)}]` : ''}
           {/if}
           {#if wired.has(field.key)}
             <span class="card__wired-chip" title={t('lab.ui.wired-title')}
@@ -211,7 +212,7 @@
             {:else}
               <span class="card__qty"
                 >{fmt(numVal(inputs[field.key]))}<span class="card__derived-unit"
-                  >{field.units}</span
+                  >{prettyUnit(field.units)}</span
                 ></span
               >
             {/if}
@@ -290,7 +291,7 @@
           <div class="card__readout-row">
             <span class="card__readout-label">{t(out.labelKey)}</span>
             <span class="card__readout-value">
-              {fmt(qty.value)}<span class="card__readout-unit">{qty.units}</span>
+              {fmt(qty.value)}<span class="card__readout-unit">{prettyUnit(qty.units)}</span>
             </span>
           </div>
         {/if}

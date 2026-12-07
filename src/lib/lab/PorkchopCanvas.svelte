@@ -1,13 +1,14 @@
 <!--
   PorkchopCanvas — the canvas "hero" for the porkchop figure (v0.9 phase 2). The mission-design
-  launch-window chart: departure date (x) × time-of-flight (y), each cell shaded by the total Δv
-  the kernel's Lambert solver found for that transfer. The cool valleys are the launch windows;
-  the marked cell is the single cheapest date-and-duration. Reveals the grid column-by-column
-  as it "computes". Infeasible cells (no feasible transfer) render dark.
+  launch-window chart: departure date (x) × time-of-flight (y), each cell shaded by the launch
+  energy C3 = v∞² (km²/s², since 2026-12-07; the summed v∞ in km/s before) the kernel's Lambert
+  solver found for that transfer. The cool valleys are the launch windows; the marked cell is the
+  lowest. Reveals the grid column-by-column. Cells with no feasible transfer render dark.
 -->
 <script lang="ts">
   import type { FigureSpec } from '$lib/physics/spec';
   import { fidelityLabel } from './figure-style';
+  import { prettyUnit } from './figure-format';
   import {
     HERO_W as W,
     HERO_H as H,
@@ -26,7 +27,13 @@
   };
   let { figure, t, ariaLabelKey }: Props = $props();
 
-  const INFEASIBLE = 27.9; // ≥ this is the DV_FAILED sentinel
+  // No Lambert solution: NaN from the C3 field, or the km/s sum's DV_FAILED = 28 sentinel.
+  const infeasible = (v: number): boolean =>
+    !Number.isFinite(v) || (figure.units === 'km/s' && v >= 27.9);
+  // How far above the minimum the colour ramp runs: 40 km²/s² of C3 (the handbook-style contour
+  // levels run 10 to 50), or 7 km/s of summed v∞.
+  const span = $derived(figure.units === 'km2/s2' ? 40 : 7);
+  const unitText = $derived(prettyUnit(figure.units));
   const PAD = { left: 34, right: 66, top: 14, bottom: 28 };
   const px0 = PAD.left;
   const px1 = W - PAD.right;
@@ -48,7 +55,7 @@
     let mj = 0;
     figure.grid.forEach((row, j) =>
       row.forEach((dv, i) => {
-        if (dv < INFEASIBLE && dv < min) {
+        if (!infeasible(dv) && dv < min) {
           min = dv;
           mi = i;
           mj = j;
@@ -58,10 +65,10 @@
     return { min: Number.isFinite(min) ? min : 0, mi, mj };
   });
 
-  // Δv → colour: teal (cheap) → gold → red (dear); span ~7 km/s above the minimum. // a3-keep: Lab figure art, palette review at the end
+  // Value → colour: teal (low) → gold → red (high), over `span` above the minimum. // a3-keep: Lab figure art, palette review at the end
   function ramp(dv: number, min: number): string {
-    if (dv >= INFEASIBLE) return 'rgb(14,18,28)';
-    const s = Math.max(0, Math.min(1, (dv - min) / 7));
+    if (infeasible(dv)) return 'rgb(14,18,28)';
+    const s = Math.max(0, Math.min(1, (dv - min) / span));
     const lerp = (a: number, b: number, x: number): number => Math.round(a + (b - a) * x);
     if (s < 0.5) {
       const x = s / 0.5;
@@ -138,7 +145,7 @@
     const cbw = 10;
     for (let k = 0; k <= 40; k += 1) {
       const f = k / 40;
-      ctx.fillStyle = ramp(min + f * 7, min);
+      ctx.fillStyle = ramp(min + f * span, min);
       ctx.fillRect(cbx, py1 - f * (py1 - py0), cbw, (py1 - py0) / 40 + 1);
     }
     ctx.strokeStyle = 'rgba(136,159,231,0.3)'; // a3-keep: Lab figure art, palette review at the end
@@ -147,15 +154,15 @@
     ctx.textAlign = 'left';
     ctx.font = "7px 'Space Mono', monospace";
     ctx.fillText(`${min.toFixed(1)}`, cbx + cbw + 2, py1);
-    ctx.fillText(`${(min + 7).toFixed(0)}+`, cbx + cbw + 2, py0 + 6);
-    ctx.fillText('km/s', cbx + cbw + 2, (py0 + py1) / 2);
+    ctx.fillText(`${(min + span).toFixed(0)}+`, cbx + cbw + 2, py0 + 6);
+    ctx.fillText(unitText, cbx + cbw + 2, (py0 + py1) / 2);
 
     // Readout: the best window.
     ctx.textAlign = 'center';
     ctx.font = "8px 'Space Mono', monospace";
     ctx.fillStyle = '#eafffb';
     ctx.fillText(
-      `best: ${min.toFixed(2)} km/s · leave day ${figure.depDays[mi].toFixed(0)} · ${figure.tofDays[mj].toFixed(0)}-day cruise`,
+      `best: ${figure.units === 'km2/s2' ? 'C3 ' : ''}${min.toFixed(2)} ${unitText} · leave day ${figure.depDays[mi].toFixed(0)} · ${figure.tofDays[mj].toFixed(0)}-day cruise`,
       W / 2,
       H - 30,
     );

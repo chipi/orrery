@@ -207,9 +207,9 @@ test('/essays and /missions cards have the catalogue footprint (a photo and a 14
     };
   });
   expect(essay.body).toBe(142);
-  expect(essay.font).toContain('Crimson Pro');
+  expect(essay.font).toContain('Inter');
   expect(essay.clamp).toBe('3');
-  expect(essay.size).toBe('15.5px');
+  expect(essay.size).toBe('14px');
   expect(essay.margin, 'no stray margin (a global .editorial rule once added 14 px)').toBe('0px');
 });
 

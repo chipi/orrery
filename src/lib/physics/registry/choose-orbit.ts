@@ -329,6 +329,7 @@ export const frozenOrbit: FormulaDef<{ inclinationDeg: number }> = {
   titleKey: 'lab.f.frozen.title',
   inWordsKey: 'lab.f.frozen.in-words',
   citationKey: 'orbits/inclination',
+  alsoScience: ['orbits/special-orbits'],
   learnMore: { url: 'https://en.wikipedia.org/wiki/Frozen_orbit', source: 'wikipedia' },
   domain: 'satellite',
   tier: 5,
@@ -495,6 +496,7 @@ export const launchAzimuth: FormulaDef<{
   titleKey: 'lab.f.azimuth.title',
   inWordsKey: 'lab.f.azimuth.in-words',
   citationKey: 'orbits/inclination',
+  alsoScience: ['mission-phases/launch'],
   learnMore: {
     url: 'https://en.wikipedia.org/wiki/Launch_window',
     source: 'wikipedia',

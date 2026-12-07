@@ -16,7 +16,7 @@
  *   .count-fraction, .count-total-only, .filters-chevron
  *   .filters (the expanded panel below the strip)
  *   .filter-group, .filter-label
- *   .agency-chip, .agency-pill-logo (the chips themselves are chip.css)
+ *   .agency-chip (the chips themselves are chip.css)
  *
  * Scope: rules are wrapped in `.entity-browse-page` so the unprefixed
  * `.filters-bar`, `.filter-group`, etc. don't collide with other
@@ -124,23 +124,10 @@
   margin-right: 4px;
 }
 
-/* Logo-mode agency chip: the logo is the label, so the padding is tighter. */
+/* Agency chip: tighter padding than the default chip. */
 .entity-browse-page .agency-chip {
   padding-inline: 8px;
   min-width: 56px;
-}
-.entity-browse-page .agency-pill-logo {
-  height: 22px;
-  width: auto;
-  max-width: 60px;
-  object-fit: contain;
-  display: block;
-  opacity: 0.6;
-  transition: opacity 0.15s;
-}
-.entity-browse-page .agency-chip:hover .agency-pill-logo,
-.entity-browse-page .agency-chip[aria-checked='true'] .agency-pill-logo {
-  opacity: 1;
 }
 
 /* CLEAR inside the open panel (/missions/launches) sits at the row's end. */

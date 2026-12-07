@@ -49,7 +49,7 @@
   /* Typography */
   --font-display: 'Bebas Neue', sans-serif;
   --font-mono: 'Space Mono', monospace;
-  --font-editorial: 'Crimson Pro', serif;
+  --font-reading: 'Inter', system-ui, sans-serif;
 
   /* Sizes */
   --size-nav-title: 30px;
@@ -57,7 +57,7 @@
 
   /* Type scale (UX A1 / Q2). The floor is 11px everywhere; labels are 11px at
      60% white, body 14px, panel overview/lead text 16px (15px on phones), all upright in the
-     body font (Space Mono). Italic Crimson Pro is only for real quotes and
+     body font (Space Mono). Italic Inter is only for real quotes and
      photo captions, at --size-caption. Canvas/WebGL label textures are out
      of scope. */
   --size-label: 11px;

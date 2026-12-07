@@ -253,3 +253,19 @@ export async function getScienceTab(
   );
   return sections.filter((s): s is ScienceSection => s !== null).sort((a, b) => a.order - b.order);
 }
+
+/** Section count per /science tab (the `_index.json` id lists), for the topic rail and sheet. A tab whose
+ * index is missing or empty counts 0, so the glossary and the two companion lists show no number. */
+export async function getScienceTabCounts(
+  fetchFn: FetchLike = fetch,
+): Promise<Record<ScienceTabId, number>> {
+  const entries = await Promise.all(
+    SCIENCE_TABS.map(async (tab) => {
+      const index = await get<{ ids: string[] }>(`science/${tab}/_index.json`, fetchFn).catch(
+        () => ({ ids: [] as string[] }),
+      );
+      return [tab, index.ids.length] as const;
+    }),
+  );
+  return Object.fromEntries(entries) as Record<ScienceTabId, number>;
+}

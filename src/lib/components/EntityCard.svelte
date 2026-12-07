@@ -62,7 +62,7 @@
     nameLines?: 1 | 2;
     /** The name's heading level: 2 under the page title, 3 under a section heading. */
     level?: 2 | 3;
-    /** An essay: the summary is set in the editorial serif, three lines, and there is no pills row. */
+    /** An essay: the summary is set in the reading face, three lines, and there is no pills row. */
     editorial?: boolean;
     /** A photo from the image ladder (the default) or a plain file. */
     ladder?: boolean;
@@ -173,7 +173,7 @@
             <p class="card-agencies" title={agencyTitle}>
               {#each agencies as a, ki (ki + ':' + a.name)}
                 <span class="card-agency" style:--agency={a.color ?? accent}
-                  ><i aria-hidden="true"></i>{a.name}</span
+                  ><i aria-hidden="true"></i><span class="card-agency-name">{a.name}</span></span
                 >
               {/each}
             </p>

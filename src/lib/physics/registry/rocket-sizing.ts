@@ -295,6 +295,7 @@ export const staging: FormulaDef<{ deltaVKms: number; ispS: number; structuralFr
     titleKey: 'lab.f.staging.title',
     inWordsKey: 'lab.f.staging.in-words',
     citationKey: 'propulsion/rocket-stages',
+    alsoScience: ['propulsion/specific-impulse', 'propulsion/tsiolkovsky'],
     learnMore: {
       url: 'https://www.grc.nasa.gov/www/k-12/rocket/rktstage.html',
       source: 'nasa-glenn',
@@ -576,6 +577,8 @@ export const clusterThrust: FormulaDef<{
           { labelKey: 'lab.vec.thrust', dir: { x: 0, y: 1 }, magN: total },
           { labelKey: 'lab.vec.weight', dir: { x: 0, y: -1 }, magN: weight },
         ],
+        massKg: grossMassKg,
+        accelMs2: Math.max(0, (total - weight) / grossMassKg),
       },
     };
     if (twr <= 1) {

@@ -14,7 +14,8 @@
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { localHref } from '$lib/locale';
+  import { localHref, localeFromPage } from '$lib/locale';
+  import { loadScienceTitles } from '$lib/explore/science-titles';
   import { browser } from '$app/environment';
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
@@ -51,6 +52,19 @@
   };
 
   let { goal, equationHtml, t, labState }: Props = $props();
+
+  // Titles of the goal's own /science articles, in the reader's language (science index).
+  let goalScienceTitles = $state(new Map<string, string>());
+  $effect(() => {
+    if (!goal.alsoScience?.length) return;
+    let live = true;
+    void loadScienceTitles(localeFromPage(page)).then((titles) => {
+      if (live) goalScienceTitles = titles;
+    });
+    return () => {
+      live = false;
+    };
+  });
 
   const LS_KEY = 'orrlab:last';
 
@@ -400,7 +414,7 @@
     <p class="nb__unknown" role="alert">{t('lab.ui.unknown-formula', { id: cell.formulaId })}</p>
   {:else}
     {@const v = view(state, cell)}
-    <div class="nb__card">
+    <div class="nb__card" class:nb__card--removable={cell.removable}>
       <div class="nb__card-actions">
         <button
           type="button"
@@ -461,6 +475,17 @@
             <p class="nb__goal-prereq">
               <span class="nb__goal-prereq-label">{t('lab.ui.builds-on')}</span>
               {goal.prereqs.map((id) => t(GOALS.get(id)?.titleKey ?? id)).join(' · ')}
+            </p>
+          {/if}
+          {#if goal.alsoScience?.length}
+            <!-- The goal's own /science articles (Goal.alsoScience); their sections list this
+                 goal back under "Try it in the Lab". -->
+            <p class="nb__goal-prereq nb__goal-science">
+              <span class="nb__goal-prereq-label">{t('lab.ui.learn-more-science')}</span>
+              {#each goal.alsoScience as key, i (key)}{#if i > 0}
+                  ·
+                {/if}<a href={localHref(`/science/${key}`)}>{goalScienceTitles.get(key) ?? key}</a
+                >{/each}
             </p>
           {/if}
         {/if}
@@ -1010,13 +1035,25 @@
 
   .nb__card {
     position: relative;
+    /* Width of the absolute action rail plus its 0.5rem inset: the card title keeps clear of it
+       (a long title ran under the focus button at 393 px). */
+    --nb-actions-w: 2.4rem;
+  }
+  .nb__card--removable {
+    --nb-actions-w: calc(2 * 1.7rem + 0.35rem + 0.7rem);
+  }
+  :global(html[data-touch]) .nb__card--removable {
+    --nb-actions-w: calc(1.7rem + 44px + 0.7rem);
+  }
+  .nb__card :global(.card__title) {
+    padding-inline-end: var(--nb-actions-w);
   }
 
   /* Action rail — focus + remove, top-right of the card */
   .nb__card-actions {
     position: absolute;
     top: 0.5rem;
-    right: 0.5rem;
+    inset-inline-end: 0.5rem;
     z-index: 2;
     display: flex;
     gap: 0.35rem;
@@ -1036,6 +1073,21 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  /* Touch: the 27 px square keeps its look; a 44 px tap area comes from a ::before strip, and the
+     gap puts the two buttons 44 px apart so the strips do not overlap. */
+  :global(html[data-touch]) .nb__act {
+    position: relative;
+  }
+  :global(html[data-touch]) .nb__act::before {
+    content: '';
+    position: absolute;
+    /* from the padding box: 1 px border each side */
+    inset: calc((1.7rem - 44px) / 2 - 1px);
+  }
+  :global(html[data-touch]) .nb__card-actions {
+    gap: calc(44px - 1.7rem);
   }
 
   .nb__act:hover,
@@ -1166,8 +1218,34 @@
       align-items: stretch;
       gap: 0.6rem;
     }
+    /* The five tools fill whole rows edge to edge (one row where they fit, two where a long label
+       such as the German "Laborbericht" does not), never a short second row hanging left. */
     .nb__tools {
-      justify-content: flex-start;
+      justify-content: stretch;
+      align-self: stretch;
+    }
+    .nb__tool {
+      flex: 1 1 auto;
+    }
+    /* "Add cell" is the button's own label too: the select and the button take a row each, the
+       label stays for screen readers. */
+    .nb__add {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .nb__add-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .nb__add-select {
+      flex: none;
+      min-width: 0;
+      inline-size: 100%;
+      max-inline-size: 100%;
     }
   }
 

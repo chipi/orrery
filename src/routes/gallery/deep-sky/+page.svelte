@@ -5,12 +5,12 @@
   import { base } from '$app/paths';
   import { metaDescription } from '$lib/seo';
   import { localHref } from '$lib/locale';
+  import AgencyBadge from '$lib/components/AgencyBadge.svelte';
   import Chip from '$lib/components/Chip.svelte';
   import ChipGroup from '$lib/components/ChipGroup.svelte';
   import { localizeHref } from '$lib/paraglide/runtime';
   import { assetOrigin } from '$lib/asset-url';
   import * as m from '$lib/paraglide/messages';
-  import { agencyToLogoEntries } from '$lib/agency-logo';
   import type { DeepSkyImage } from '$lib/deep-sky';
   import type { PageData } from './$types';
 
@@ -193,9 +193,7 @@
             <span class="t-title">{img.title}</span>
             <span class="t-scope">
               {img.telescope}
-              {#each agencyToLogoEntries(img.agency) as lg (lg.path)}
-                <img class="t-logo" src={lg.path} alt={lg.short} title={lg.full} />
-              {/each}
+              {#if img.agency}<AgencyBadge agency={img.agency} size="sm" />{/if}
             </span>
             {#if img.designation}<span class="t-desig">{img.designation}</span>{/if}
           </span>
@@ -232,9 +230,7 @@
       <figcaption>
         <div class="lb-scope">
           <span class="lb-obs">{current.fullscope}</span>
-          {#each agencyToLogoEntries(current.agency) as lg (lg.path)}
-            <img class="lb-logo" src={lg.path} alt={lg.short} title={lg.full} />
-          {/each}
+          {#if current.agency}<AgencyBadge agency={current.agency} />{/if}
         </div>
         <h2>{current.title}</h2>
         {#if current.designation}
@@ -414,13 +410,6 @@
     letter-spacing: 0;
     color: var(--color-text-label);
   }
-  /* Specificity must beat `.tile img` (which forces width:100%/height:auto). */
-  .t-scope .t-logo {
-    align-self: center;
-    height: 10px;
-    width: auto;
-    opacity: 0.9;
-  }
   .t-desig {
     font-family: var(--font-mono, 'Space Mono', monospace);
     font-size: var(--size-label);
@@ -516,13 +505,8 @@
     margin: 0 8px;
     color: var(--color-text-label);
   }
-  .lb-logo {
-    height: 20px;
-    width: auto;
-    opacity: 0.92;
-  }
   .lb-caption {
-    font-family: var(--font-editorial), 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-style: italic; /* a1-keep: caption */
     font-size: var(--size-caption);
     line-height: 1.5;

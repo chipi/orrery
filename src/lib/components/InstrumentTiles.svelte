@@ -57,6 +57,9 @@
             ? `${s.atmoBar.toFixed(1)} bar`
             : `${s.atmoBar.toFixed(0)} bar`;
 
+    // Set once the still frame exists (reduced motion): a resize clears the canvas, and with no loop
+    // running nothing else would paint it again (the SCAN drawer sizes it on open: an empty box).
+    let still: (() => void) | null = null;
     const sizeToParent = () => {
       const dpr = window.devicePixelRatio || 1;
       const w = el.clientWidth || 300;
@@ -64,6 +67,7 @@
       el.width = Math.round(w * dpr);
       el.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      still?.();
     };
     sizeToParent();
     const ro = new ResizeObserver(sizeToParent);
@@ -200,7 +204,8 @@
     };
 
     if (reduce) {
-      draw(0.55);
+      still = () => draw(0.55);
+      still();
     } else {
       const start = performance.now();
       const loop = createAnimateLoop({

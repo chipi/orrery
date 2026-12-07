@@ -78,6 +78,7 @@ export interface FormulaDef<I = Record<string, number | string>> {
   selectionOutputs?: OutputSpec[]; // interactive-figure picks (porkchop cell, sky-chart body …)
   staleAfterDays?: number; // data-staleness bound for `epochAgeDays`
   citationKey?: string; // internal /science deep-link — `section/slug` (e.g. 'orbits/escape-velocity')
+  alsoScience?: string[]; // more /science sections this card belongs to (`tab/section`); feeds static/data/science/_lab-links.json
   learnMore?: LearnMore; // external first-principles resource — the card's "Learn more" row
   latex?: string; // LaTeX source for the equation card (server-rendered at build, ADR-034)
   // "How to read this equation": names each symbol, ties it to the physical law, and links
@@ -165,6 +166,18 @@ export type FigureSpec = FigureBase &
         kind: 'force-diagram';
         bodyLabelKey: string;
         vectors: { labelKey: string; dir: Vec2; magN: number }[];
+        // Additive, all optional (v0.9.13): an older document / MCP client that omits them still renders.
+        massKg?: number; // the body's mass: sizes the body glyph and rides the readout strip
+        accelMs2?: number; // kernel-computed net acceleration magnitude (0 = forces balance), along the net force
+        // The input the reader can set by dragging one vector's arrow: its value is magN / perUnit
+        // (1 for a force input, g for a mass input behind a weight arrow). Absent = read-only.
+        drag?: {
+          vectorIndex: number;
+          inputKey: string;
+          perUnit: number;
+          min?: number;
+          max?: number;
+        };
       }
     | { kind: 'dv-waterfall'; segments: { labelKey: string; dv: number; kind: 'gain' | 'cost' }[] }
     | {
@@ -360,6 +373,10 @@ export interface Goal {
   prereqs: string[]; // Goal ids
   path: GoalStep[];
   connection?: Connection; // v0.9 reality-punch — the "so what" panel (additive, optional)
+  /** `tab/section` /science articles about the goal as a whole that none of its cards cites
+   *  (a card's own citationKey / alsoScience already links its goals). Rendered under the goal
+   *  and indexed both ways by scripts/build-lab-science-links.ts (additive, optional). */
+  alsoScience?: string[];
 }
 
 /**

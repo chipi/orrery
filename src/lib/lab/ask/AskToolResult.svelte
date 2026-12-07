@@ -55,7 +55,11 @@
       <p class="ask-tool__status">{call.result.localized.status}</p>
     {/if}
     {#if call.result.figure}
-      <FigureRenderer figure={call.result.figure as FigureSpec} {t} />
+      <FigureRenderer
+        figure={call.result.figure as FigureSpec}
+        {t}
+        hideAssumptions={!!call.result.localized?.assumptions?.length}
+      />
     {/if}
     {#if call.result.localized?.assumptions?.length}
       <p class="ask-tool__assumptions">{call.result.localized.assumptions.join(' · ')}</p>

@@ -18,6 +18,7 @@ export const tsiolkovsky: FormulaDef<{ ispS: number; m0Kg: number; mfKg: number 
   tier: 4,
   prereqs: [],
   citationKey: 'propulsion/tsiolkovsky', // gitleaks:allow (citation id, not a secret)
+  alsoScience: ['propulsion/specific-impulse', 'history/tsiolkovsky-equation-1903'],
   learnMore: { url: 'https://www.grc.nasa.gov/www/k-12/rocket/rktpow.html', source: 'nasa-glenn' },
   latex: '\\Delta v = I_{sp}\\,g_0\\ln\\dfrac{m_0}{m_f}',
   inputs: [
@@ -87,6 +88,7 @@ export const tsiolkovsky: FormulaDef<{ ispS: number; m0Kg: number; mfKg: number 
 /** F = ma: net force on a point mass → acceleration. Mechanics rung 1. */
 export const newtonSecondLaw: FormulaDef<{ forceN: number; massKg: number }> = {
   id: 'newton-second-law',
+  alsoScience: ['history/newton-principia-1687'],
   titleKey: 'lab.f.newton-second-law.title',
   inWordsKey: 'lab.f.newton-second-law.in-words',
   learnMore: {
@@ -130,6 +132,9 @@ export const newtonSecondLaw: FormulaDef<{ forceN: number; massKg: number }> = {
         assumptions: ['lab.assume.point-mass', 'lab.assume.no-friction'],
         bodyLabelKey: 'lab.body.payload',
         vectors: [{ labelKey: 'lab.vec.applied-force', dir: { x: 1, y: 0 }, magN: forceN }],
+        massKg,
+        accelMs2: accel,
+        drag: { vectorIndex: 0, inputKey: 'forceN', perUnit: 1, min: 0, max: 1e9 },
       },
     } satisfies FormulaResult;
   },
@@ -184,6 +189,9 @@ export const weight: FormulaDef<{ massKg: number; body: string }> = {
         assumptions: ['lab.assume.point-mass', 'lab.assume.uniform-g'],
         bodyLabelKey: 'lab.body.payload',
         vectors: [{ labelKey: 'lab.vec.weight', dir: { x: 0, y: -1 }, magN: w }],
+        massKg,
+        accelMs2: gMs2, // weight alone is a free fall: a = W/m = g
+        drag: { vectorIndex: 0, inputKey: 'massKg', perUnit: gMs2, min: 0.001, max: 1e9 },
       },
     } satisfies FormulaResult;
   },
@@ -192,6 +200,7 @@ export const weight: FormulaDef<{ massKg: number; body: string }> = {
 /** Linear momentum p = m·v. Mechanics rung 2. */
 export const momentumFormula: FormulaDef<{ massKg: number; velMs: number }> = {
   id: 'momentum',
+  alsoScience: ['history/newton-principia-1687'],
   titleKey: 'lab.f.momentum.title',
   inWordsKey: 'lab.f.momentum.in-words',
   learnMore: { url: 'http://hyperphysics.phy-astr.gsu.edu/hbase/mom.html', source: 'hyperphysics' },
@@ -340,6 +349,10 @@ export const twrFormula: FormulaDef<{ thrustN: number; massKg: number; body: str
           { labelKey: 'lab.vec.thrust', dir: { x: 0, y: 1 }, magN: thrustN },
           { labelKey: 'lab.vec.weight', dir: { x: 0, y: -1 }, magN: w },
         ],
+        massKg,
+        // On the pad a thrust below the weight does not accelerate the rocket downward: the pad pushes back.
+        accelMs2: Math.max(0, (thrustN - w) / massKg),
+        drag: { vectorIndex: 0, inputKey: 'thrustN', perUnit: 1, min: 0, max: 1e10 },
       },
     } satisfies FormulaResult;
   },

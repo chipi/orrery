@@ -116,12 +116,12 @@ test.describe('/credits — image provenance disclosure', () => {
     await page.goto('/credits', { waitUntil: 'networkidle' });
     await expect(page.locator('section.credits[data-route-ready="true"]')).toBeVisible();
     await expect(page.locator('article.source-block').first()).toBeVisible({ timeout: 10_000 });
-    // Match a .ph-row.stems whose 2nd <code class="path"> child is
-    // present — i.e. a multi-stem bundle. `:nth-of-type(2)` selects
-    // the second <code> sibling regardless of intervening <span> sep.
+    // Match a .ph-row.stems whose 2nd stem is present — i.e. a multi-stem
+    // bundle. Each <code class="path"> sits in a span.stem together with its
+    // trailing comma (so a wrapped line never starts with a comma).
     const multiStemRow = page
       .locator('.photo .ph-row.stems')
-      .filter({ has: page.locator('code.path:nth-of-type(2)') })
+      .filter({ has: page.locator('.stem:nth-of-type(2) code.path') })
       .first();
     await expect(multiStemRow).toBeVisible({ timeout: 10_000 });
     const codeCount = await multiStemRow.locator('code.path').count();

@@ -56,8 +56,8 @@ export default defineConfig({
   // light.
   appearance: 'force-dark',
 
-  // Preconnect to Google Fonts so the Bebas Neue / Space Mono / Crimson
-  // Pro families load before first paint. The docs site is a separate
+  // Preconnect to Google Fonts so the Bebas Neue / Space Mono / Inter
+  // families load before first paint. The docs site is a separate
   // surface from the app bundle (which self-hosts via static/fonts/ per
   // ADR-016); using a CDN here avoids duplicating the font pipeline.
   head: [
@@ -72,7 +72,6 @@ export default defineConfig({
       },
     ],
     ['meta', { name: 'theme-color', content: '#04040c' }],
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logos/nasa.svg' }],
   ],
 
   themeConfig: {

@@ -1,35 +1,34 @@
 <!--
-  MoonPhaseCanvas — the canvas "hero" for the moon-phase disc (v0.9 phase 2, G8). The SVG
-  version drew a flat two-tone disc; this one glows: a soft halo, limb-darkened sunlit lune,
-  faint earthshine on the dark side, and a crisp terminator. The lune geometry reuses the
-  exact verified `moonPath` (SVG path data → Path2D), so the phase is pixel-faithful.
+  MoonPhaseCanvas — the moon-phase disc (G8). v0.9.13 Phase 1: a resolution-independent canvas in
+  a FigureFrame; the phase name and lit percentage are DOM readouts. The sunlit lune is the exact
+  verified `moonPath` geometry (two arcs → Path2D), now clipping the shared Moon glyph so the lit
+  part shows the maria, over a dark disc with faint earthshine.
 -->
 <script lang="ts">
+  import { untrack } from 'svelte';
   import type { FigureSpec } from '$lib/physics/spec';
+  import { getLocale } from '$lib/paraglide/runtime';
   import { fidelityLabel } from './figure-style';
-  import {
-    HERO_W as W,
-    HERO_H as H,
-    HERO_DPR as DPR,
-    heroBackground,
-    heroVignette,
-    heroGlow,
-    drawHonestyLine,
-    heroDrawIn,
-  } from './hero-canvas';
+  import { mountScene, heroGlow, type Scene, type SceneSize } from './hero-canvas';
+  import { drawMoon } from './figure-glyphs';
+  import { ltr } from './figure-format';
+  import FigureFrame from './FigureFrame.svelte';
 
   type MoonPhase = Extract<FigureSpec, { kind: 'moon-phase' }>;
   type Props = {
     figure: MoonPhase;
     t: (key: string, params?: Record<string, string | number>) => string;
     ariaLabelKey?: string;
+    /** The host already shows the assumptions (the Card row), so the frame footer omits them. */
+    hideAssumptions?: boolean;
   };
-  let { figure, t, ariaLabelKey }: Props = $props();
+  let { figure, t, ariaLabelKey, hideAssumptions = false }: Props = $props();
 
-  const cx = W / 2;
-  const cy = (H - 40) / 2 + 4;
-  const R = Math.min(W, H - 80) / 2 - 8;
+  const locale = getLocale();
   const k = $derived(Math.max(0, Math.min(1, figure.illuminatedFraction)));
+  const pct = $derived(
+    new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 }).format(k),
+  );
 
   const provenanceText = $derived(
     `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
@@ -37,10 +36,16 @@
   const assumptionsText = $derived(
     figure.assumptions.length > 0 ? figure.assumptions.map((key) => t(key)).join(' · ') : '',
   );
-  const ariaLabel = $derived(ariaLabelKey ? t(ariaLabelKey) : `Moon phase · ${provenanceText}`);
+  const title = $derived(`${t('lab.fig.title-moon')}: ${t(figure.phaseLabelKey)}`);
+  const readouts = $derived([{ label: t('lab.fig.lit'), value: ltr(pct) }]);
+  const alt = $derived(
+    ariaLabelKey
+      ? t(ariaLabelKey)
+      : `${t('lab.fig.title-moon')}: ${t(figure.phaseLabelKey)}, ${t('lab.fig.lit')} ${pct}.`,
+  );
 
   // Same terminator geometry as the verified SVG renderer (two arcs → SVG path data).
-  function moonPath(k2: number, litRight: boolean): string {
+  function moonPath(cx: number, cy: number, R: number, k2: number, litRight: boolean): string {
     const rx = Math.abs(R * (1 - 2 * k2));
     const limbSweep = litRight ? 1 : 0;
     const termSweep = litRight ? (k2 < 0.5 ? 0 : 1) : k2 < 0.5 ? 1 : 0;
@@ -48,20 +53,21 @@
   }
 
   let canvas = $state<HTMLCanvasElement | null>(null);
+  let scene: Scene | null = null;
   let hasAnimated = false;
 
-  function draw(ctx: CanvasRenderingContext2D, progress: number): void {
-    heroBackground(ctx, cx, cy);
-
-    // Soft halo around the disc.
+  function draw(ctx: CanvasRenderingContext2D, sz: SceneSize, progress: number): void {
+    const { w, h } = sz;
+    const cx = w / 2;
+    const cy = h / 2;
+    const R = Math.min(w, h) * 0.38;
     heroGlow(ctx, cx, cy, R * 1.9, '210,225,255', 0.16);
 
-    // Dark disc + faint limb.
+    // Dark disc + earthshine on the unlit side.
     ctx.fillStyle = '#0b0f1c';
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.fill();
-    // Earthshine — the dark side is dimly lit by Earth's glow.
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     const earth = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
@@ -73,68 +79,65 @@
     ctx.fill();
     ctx.restore();
 
-    // The sunlit lune, grown to `progress` of its final illuminated fraction (the disc
-    // "fills with light" on draw-in). Limb-darkened: brighter toward the sunlit limb.
+    // The sunlit lune grows to its illuminated fraction on draw-in; the Moon glyph shows through it.
     const kk = k * progress;
     if (kk > 0.001) {
-      const litRight = figure.waxing;
-      const sunX = litRight ? cx + R * 0.5 : cx - R * 0.5;
-      const grad = ctx.createRadialGradient(sunX, cy - R * 0.25, R * 0.2, cx, cy, R * 1.15);
-      grad.addColorStop(0, '#fdfdf6');
-      grad.addColorStop(0.7, '#e8e8e0');
-      grad.addColorStop(1, '#b8bcc8');
       ctx.save();
-      ctx.fillStyle = grad;
       if (kk > 0.995) {
-        // Full moon — the two-arc lune degenerates (terminator coincides with the limb),
-        // so fill the whole disc directly rather than a self-coincident path.
         ctx.beginPath();
         ctx.arc(cx, cy, R, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.clip();
       } else {
-        ctx.fill(new Path2D(moonPath(kk, litRight)));
+        ctx.clip(new Path2D(moonPath(cx, cy, R, kk, figure.waxing)));
       }
+      drawMoon(ctx, cx, cy, R);
       ctx.restore();
     }
 
-    // Crisp limb ring.
     ctx.strokeStyle = 'rgba(255,255,255,0.22)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.stroke();
-
-    // Phase name + percent.
-    ctx.textAlign = 'center';
-    ctx.font = "10px 'Space Mono', monospace";
-    ctx.fillStyle = 'rgba(232,232,232,0.9)';
-    ctx.fillText(`${t(figure.phaseLabelKey)} · ${Math.round(k * 100)}%`, cx, cy + R + 22);
-
-    heroVignette(ctx, cx, cy);
-    drawHonestyLine(ctx, provenanceText, assumptionsText);
   }
 
   $effect(() => {
     const el = canvas;
     if (!el) return;
-    const ctx = el.getContext('2d');
-    if (!ctx) return;
+    return untrack(() => {
+      const sc = mountScene(el, { draw, drawIn: !hasAnimated, duration: 1 });
+      hasAnimated = true;
+      scene = sc;
+      return () => {
+        sc?.destroy();
+        if (scene === sc) scene = null;
+      };
+    });
+  });
+
+  $effect(() => {
     void figure;
-    const cleanup = heroDrawIn(ctx, (p) => draw(ctx, p), { animate: !hasAnimated, duration: 1 });
-    hasAnimated = true;
-    return cleanup;
+    scene?.redraw();
   });
 </script>
 
-<div role="img" aria-label={ariaLabel}>
-  <canvas bind:this={canvas} width={W * DPR} height={H * DPR} class="mp-canvas"></canvas>
-</div>
+<FigureFrame
+  {title}
+  ariaLabel={alt}
+  provenance={provenanceText}
+  assumptions={hideAssumptions ? '' : assumptionsText}
+  {readouts}
+  aspect={1.5}
+>
+  {#snippet plot()}
+    <canvas bind:this={canvas} class="mp-canvas"></canvas>
+  {/snippet}
+</FigureFrame>
 
 <style>
   .mp-canvas {
     display: block;
     width: 100%;
-    height: auto;
-    background: #04040c;
+    height: 100%;
   }
 </style>

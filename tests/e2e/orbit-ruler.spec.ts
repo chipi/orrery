@@ -227,7 +227,6 @@ test.describe('the bottom-left column (pointer devices)', () => {
         ['locate', page.locator('.locate-slot')],
         ['ruler', page.locator('.ruler')],
         ['legend', page.locator('.legend-3d')],
-        ['footer', page.locator('.footer-menu')],
       ];
       const boxes: Array<[string, Box]> = [];
       for (const [n, l] of parts)

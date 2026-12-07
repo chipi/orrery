@@ -47,8 +47,10 @@ Evidence: the brief's §0 to §3.
    in the strip the label sits under the bar (`ScaleBar` `stacked`): the box width stays fixed, the strip is one
    line taller, and the Worlds bars keep the label beside the bar. `niceScaleBar` and the two Worlds rounding
    blocks are deleted.
-2. **The schematic scales draw no bar.** Milky Way to Cosmic web are not to scale; they keep the schematic note
-   and the Learn-more link. UXS-016's "kpc scale bar" line is corrected.
+2. **The schematic scales draw no bar.** Milky Way to Cosmic web are not to scale. Since 0.9.13 they share the
+   strip's box and rows (unit ladder, the level's real size across, light row, level name, data credit), and the
+   "not to scale" note and the Learn-more link are the last row, in a smaller font (`SCHEMATIC_EXTENT`,
+   `src/lib/explore/scale-extent.ts`). UXS-016's "kpc scale bar" line is corrected.
 3. **The level picker's ladder stays on screen.** `ExploreScalePicker` takes `align`; the scale navigator passes
    `right` at the solar system, where it is flush right, so the ladder opens leftward from the chip's right edge;
    `max-inline-size: calc(100vw - 16px)` caps its width and, when it opens, its position is clamped to

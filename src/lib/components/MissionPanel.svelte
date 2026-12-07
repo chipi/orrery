@@ -981,7 +981,7 @@
   }
   .blueprint figcaption {
     margin: 8px 0 0;
-    font-family: 'Crimson Pro', Georgia, serif;
+    font-family: var(--font-reading);
     font-style: italic; /* a1-keep: caption */
     font-size: var(--size-caption);
     color: rgba(255, 255, 255, 0.55);
@@ -1307,6 +1307,16 @@
     letter-spacing: 2.5px;
     font-weight: 700;
     text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* A phone's half-width CTA (102 px of text at 360): the longer labels (de TRÄGERRAKETE) fit whole
+     with the tracking tightened. */
+  @media (max-width: 480px) {
+    .spec-cta .spec-label {
+      letter-spacing: 1.2px;
+    }
   }
   /* Allow the value to wrap to a SECOND line when the text is too
      long for the narrow CTA width (user note 2026-06-15: "maybe we

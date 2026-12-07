@@ -1,7 +1,7 @@
 // Adapter-static + GitHub Pages — every /science route is statically
 // prerendered at build time so KaTeX runs once in Node and the client
 // receives plain HTML (ADR-034).
-import { SCIENCE_TABS, getScienceTab } from '$lib/data';
+import { SCIENCE_TABS, getScienceTab, getScienceTabCounts } from '$lib/data';
 import { getLocale } from '$lib/paraglide/runtime';
 import type { ScienceSection, ScienceTabId } from '$types/science';
 import type { LayoutLoad } from './$types';
@@ -26,5 +26,6 @@ export const load: LayoutLoad = async ({ url, fetch }) => {
   const railSections: ScienceSection[] | null = railTab
     ? await getScienceTab(railTab, getLocale(), fetch).catch(() => [])
     : null;
-  return { railTab, railSection, railSections };
+  const tabCounts = await getScienceTabCounts(fetch);
+  return { railTab, railSection, railSections, tabCounts };
 };

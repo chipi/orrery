@@ -277,15 +277,20 @@ test.describe('Reset view (E8) and Watch live (ISS1)', () => {
     }
   });
 
-  test('the Explore level reset is a text chip — RESET VIEW, no icon — on every viewport', async ({
+  // The words with a mouse; on touch a ↺ in the same chip, so the phone's scene row is one line
+  // (operator 2026-12-07; 0.9.9's E8 had made it a text chip on every viewport). Its name is the
+  // label either way.
+  test('the Explore level reset is the Reset chip: words with a mouse, ↺ on touch', async ({
     page,
   }) => {
     await settle(page, { path: '/explore?goto=antares' });
     const reset = page.getByTestId('explore-scale-reset');
     await expect(reset).toBeVisible({ timeout: 20_000 });
     await expect(reset).toHaveClass(/ui-chip/);
-    await expect(reset).toHaveText(/\S{3,}/);
-    await expect(reset.locator('.ui-chip__icon')).toHaveCount(0);
+    await expect(reset).toHaveAccessibleName(/\S{3,}/);
+    const fine = await isFinePointer(page);
+    await expect(reset.locator('.reset-word')).toBeVisible({ visible: fine });
+    await expect(reset.locator('.reset-icon')).toBeVisible({ visible: !fine });
   });
 });
 
@@ -338,7 +343,6 @@ const SWEEP_ALLOW_SELF = [
   '.drawer-link',
   '.drawer-search',
   '.drawer-backdrop',
-  '.footer-more-btn',
   // Panel and pull-tab furniture: backdrops, drawer handles (the panel's close, back and Share are chips)
   '.panel-backdrop',
   '.mdg-dim',

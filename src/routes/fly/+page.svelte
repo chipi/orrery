@@ -5,7 +5,6 @@
   import { goto } from '$app/navigation';
   import { metaDescription } from '$lib/seo';
   import { viewport } from '$lib/viewport.svelte';
-  import { agencyToLogoEntries } from '$lib/agency-logo';
   import type { FleetIndexEntry } from '$types/fleet';
   import * as THREE from 'three';
   import { disposeScene } from '$lib/three/dispose-object3d';
@@ -103,6 +102,7 @@
     type InterplanetaryPhaseMarker,
   } from '$lib/interplanetary-events';
   import PhaseMarkerLabel from '$lib/components/PhaseMarkerLabel.svelte';
+  import AgencyBadge from '$lib/components/AgencyBadge.svelte';
   import FdPhaseMarkerLabel from '$lib/components/FdPhaseMarkerLabel.svelte';
   import FlybyDebugViewer from '$lib/components/FlybyDebugViewer.svelte';
   import LaunchDirectorDebugViewer from '$lib/components/LaunchDirectorDebugViewer.svelte';
@@ -4539,7 +4539,6 @@
     {@const arrYear = mission.arr_label?.match(/\d{4}/)?.[0] ?? ''}
     {@const story = mission.description ?? ''}
     {@const agencyFull = mission.agency_full ?? ''}
-    {@const agencyLogos = agencyToLogoEntries(mission.agency ?? agencyFull)}
     {@const transitDays = mission.transit_days
       ? m.mp_transit_days({ count: mission.transit_days.toString() })
       : null}
@@ -4577,19 +4576,12 @@
                the media query below so the title still reads on
                mobile. -->
           <div class="opening-title-text">
-            <div class="opening-agency-row">
-              {#each agencyLogos as logo (logo.path)}
-                <img
-                  class="opening-agency-logo"
-                  src={logo.path}
-                  alt={logo.short}
-                  title="{logo.short} — {logo.full}"
-                />
-              {/each}
-              <div class="opening-agency">
-                {mission.agency ?? agencyFull}
+            <!-- The agency badge, as on every panel: no organisation logos ship (2026-12-07). -->
+            {#if mission.agency || agencyFull}
+              <div class="opening-agency-row">
+                <AgencyBadge agency={mission.agency ?? agencyFull} />
               </div>
-            </div>
+            {/if}
             {#if missionLink}
               <a
                 class="opening-name opening-name-link"
@@ -5858,6 +5850,13 @@
       max-width: 220px;
     }
   }
+  /* Touch: a 44 px tap strip around the 15 px line, no layout move (the MISSION / EVENTS strip is
+     a clear 38 px below it). */
+  :global(html[data-touch]) .fly-source::before {
+    content: '';
+    position: absolute;
+    inset: -15px -8px;
+  }
   .fly-source:hover,
   .fly-source:focus-visible {
     color: var(--color-state);
@@ -6018,6 +6017,13 @@
     pointer-events: auto;
     overflow-y: auto;
   }
+  /* A tall briefing on a phone stops under the top bar (it used to cover the bar's lower half) and
+     leaves the same margin below, so it stays centred and scrolls inside. */
+  @media (max-width: 600px) {
+    .opening-stack {
+      max-height: calc(100dvh - 2 * (var(--nav-height) + 8px));
+    }
+  }
   /* Title — hero image LEFT, text cluster RIGHT (2026-06-15 user
      direction). Stacks back to column on viewports too narrow to
      comfortably fit both side-by-side.
@@ -6057,19 +6063,6 @@
     gap: 10px;
     flex-wrap: wrap;
     justify-content: flex-start;
-  }
-  .opening-agency-logo {
-    height: 20px;
-    width: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
-  }
-  .opening-agency {
-    font-family: var(--font-mono, 'Space Mono', monospace);
-    font-size: 11px;
-    letter-spacing: 5px;
-    color: color-mix(in srgb, var(--color-state) 85%, transparent);
-    text-transform: uppercase;
   }
   .opening-name {
     font-family: var(--font-display);
@@ -6289,6 +6282,35 @@
     flex-wrap: wrap;
     justify-content: center;
     margin-top: 4px;
+  }
+  /* On a phone the opening actions are one column of equal-width, 44 px buttons, not two or three
+     different widths wrapping. The column sticks to the bottom of the (scrolling) briefing card, so
+     the launch and skip buttons are reachable without scrolling past the whole mission story; the
+     DOM and tab order are unchanged (the actions stay last). The negative margins pull the bar over
+     the card's own padding so it sits flush with the card's bottom edge. */
+  @media (max-width: 600px) {
+    .opening-actions {
+      position: sticky;
+      bottom: -20px;
+      z-index: 1;
+      align-self: stretch;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 -28px -20px;
+      padding: 14px 28px 20px;
+      background: rgb(7, 10, 19);
+      box-shadow: 0 -14px 14px rgba(7, 10, 19, 0.85);
+      border-radius: 0 0 14px 14px;
+    }
+    .opening-launch,
+    .opening-descent,
+    .opening-skip {
+      inline-size: min(100%, 320px);
+      justify-content: center;
+      min-block-size: 44px;
+      box-sizing: border-box;
+      margin-top: 0;
+    }
   }
   /* Earth re-entry recovery card (RFC-034 §13) — the Tier-1 splashdown terminus. */
   /* 2026 clean recovery terminus — a subtle scrim (the flight has ended) + a
@@ -6832,6 +6854,19 @@
   :global(html[data-touch]) .scrubber .scrub-track-wrap {
     height: 30px;
     margin-inline: 6px;
+  }
+  /* The 30 px track keeps its look; the input (the drag and tap target) and the stage / milestone /
+     journey ticks are 44 px tall, centred on the track. The ticks keep their width: they sit as close
+     as 10 px apart, so a 44 px square each would swallow the track between them. */
+  :global(html[data-touch]) .scrubber .scrub {
+    inset: -7px 0 auto;
+    height: 44px;
+  }
+  :global(html[data-touch]) .scrubber .milestone-tick-button,
+  :global(html[data-touch]) .scrubber .fd-stage-tick-button,
+  :global(html[data-touch]) .scrubber .journey-tick-button {
+    top: -22px;
+    height: 44px;
   }
 
   /* The HUD-collapse toggle itself — mobile-only floating button at

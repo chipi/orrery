@@ -32,6 +32,17 @@
 .page-crumb a {
   color: rgba(255, 255, 255, 0.7);
 }
+/* On touch the 16 px link line is tapped through a 44 px strip around it (no layout change). */
+@media (hover: none), (pointer: coarse) {
+  .page-crumb a {
+    position: relative;
+  }
+  .page-crumb a::after {
+    content: '';
+    position: absolute;
+    inset: -14px -6px;
+  }
+}
 
 .page-title {
   font-family: var(--font-display);

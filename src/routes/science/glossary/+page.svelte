@@ -105,6 +105,14 @@
     text-decoration: none;
     color: var(--color-accent);
   }
+  /* Touch: 44 px letters (the strip scrolls sideways), a tighter bar around them. */
+  :global(html[data-touch]) .az {
+    padding-block: 4px;
+  }
+  :global(html[data-touch]) .az a {
+    min-width: 44px;
+    min-height: 44px;
+  }
   .az a:hover,
   .az a:focus-visible {
     border-color: #ffc850;

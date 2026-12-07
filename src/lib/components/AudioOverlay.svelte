@@ -416,7 +416,14 @@
       void goto(localHref(stage.target), { replaceState, keepFocus: true });
       return;
     }
-    const el = document.querySelector(stage.target) as HTMLElement | null;
+    let el = document.querySelector(stage.target) as HTMLElement | null;
+    // An anchor with no box on this layout (a rail item that is a sheet on a phone) names the
+    // visible element that stands for it in `data-audio-fallback` (flash and scroll only: a click still
+    // goes to the real link, which works unseen).
+    const clicks = stage.action === 'click' || stage.action === 'open-tab';
+    if (el && !clicks && el.getClientRects().length === 0 && el.dataset.audioFallback) {
+      el = (document.querySelector(el.dataset.audioFallback) as HTMLElement | null) ?? el;
+    }
     if (!el) {
       // 2026-06-19 — user reported a lot of tour actions silently
       // skipped on /explore and /earth episodes. The unit-test corpus

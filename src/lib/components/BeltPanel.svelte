@@ -402,7 +402,7 @@
      here too but kept in CSS for any text that needs the italic
      serif treatment elsewhere. */
   .caption {
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-style: italic; /* a1-keep: caption */
     font-size: var(--size-caption);
     line-height: 1.5;

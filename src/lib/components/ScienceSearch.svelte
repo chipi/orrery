@@ -240,7 +240,7 @@
     border: 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     color: var(--color-text);
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-size: 16px;
     outline: none;
   }

@@ -362,7 +362,7 @@
     text-transform: uppercase;
   }
   .anatomy-caption {
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-style: italic; /* a1-keep: caption */
     font-size: var(--size-caption);
     color: rgba(255, 255, 255, 0.55);

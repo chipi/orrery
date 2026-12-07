@@ -1,36 +1,35 @@
 <!--
-  "What you are looking at" on /explore (E9, UXD-027): one card per scale level, hung under the
-  level picker's row; the picker chip names the level and the fold chip beside it opens the card
-  (plan D15: one control, not a second header). What the level is (the home-grid text), the story the Science Lens used to carry, and up to five /science sections
-  to read next (`SCALE_SHELLS[level].science`, titles from the science index). The TierContextCard
-  pattern: open on a pointer device, folded on a touch one, the choice remembered. The Science Lens
-  panel keeps its layer toggles; its story lives here.
+  "What you are looking at" on /explore (E9, UXD-027): one card per scale level. What the level is
+  (the home-grid text), the story the Science Lens used to carry, and up to five /science sections
+  to read next (`SCALE_SHELLS[level].science`, titles from the science index).
+  Two parts (operator 2026-12-07; its ⓘ chip beside the picker split the phone's top row in two,
+  and the whole card in the picker's ladder pushed the levels down):
+  - `summary`: the level's line, three lines at most, at the foot of the picker's ladder, with
+    Read more;
+  - `panel`: the whole card in a side panel that opens from Read more and closes on its ×, as the
+    INDEX does.
 -->
 <script lang="ts">
   import { page } from '$app/state';
+  import * as m from '$lib/paraglide/messages';
   import { loadScienceTitles } from '$lib/explore/science-titles';
   import { SCALE_SHELLS } from '$lib/explore/scale-shells';
   import type { ShellId } from '$lib/explore/scale-shell-controller';
   import { pickScienceLinks, refsFromSlugs } from '$lib/science-links';
   import { localeFromPage, localHref } from '$lib/locale';
-  import { levelCardBodyId } from '$lib/explore/level-card-state.svelte';
-  import type { LevelCardState } from '$lib/explore/level-card-state.svelte';
 
   let {
     shell,
-    card,
-    covered = false,
-    aboveRuler = false,
+    variant,
+    onMore,
+    onClose,
   }: {
     shell: ShellId;
-    /** Open or folded; the fold chip is the navigator row's, beside the level picker (plan D15). */
-    card: LevelCardState;
-    /** An open INDEX panel lies over the card's place: the card steps aside until it closes,
-     *  its fold state kept. */
-    covered?: boolean;
-    /** The solar-system orbit ruler stands in the same left column (since F1): the card ends
-     *  above it. */
-    aboveRuler?: boolean;
+    variant: 'summary' | 'panel';
+    /** summary: open the panel. */
+    onMore?: () => void;
+    /** panel: close it. */
+    onClose?: () => void;
   } = $props();
 
   const s = $derived(SCALE_SHELLS[shell]);
@@ -42,6 +41,7 @@
   let titles = $state(new Map<string, string>());
   let titlesLoaded = $state(false);
   $effect(() => {
+    if (variant !== 'panel') return;
     let live = true;
     titlesLoaded = false;
     void loadScienceTitles(locale).then((t) => {
@@ -57,66 +57,158 @@
     titles.get(`${tab}/${section}`) ?? section.replace(/-/g, ' ');
 </script>
 
-<section
-  id={levelCardBodyId}
-  class="level-card"
-  class:above-ruler={aboveRuler}
-  hidden={!card.expanded || covered}
-  aria-label={s.name()}
-  data-testid="explore-level-card"
->
-  <div class="body">
-    <p class="lead" data-testid="explore-level-card-lead">{s.desc()}</p>
-    <p class="story">{s.storyBody()}</p>
-    {#if links.length && titlesLoaded}
-      <ul class="links" data-testid="explore-level-card-links">
-        {#each links as r (r.tab + '/' + r.section)}
-          <li>
-            <a href={localHref(`/science/${r.tab}/${r.section}`)}>{titleOf(r.tab, r.section)}</a>
-          </li>
-        {/each}
-      </ul>
-    {/if}
+<svelte:window
+  onkeydown={(e) => {
+    if (variant === 'panel' && e.key === 'Escape') onClose?.();
+  }}
+/>
+
+{#if variant === 'summary'}
+  <div class="level-summary" data-testid="explore-level-summary">
+    <p class="summary-lead">{s.desc()}</p>
+    <button
+      type="button"
+      class="more"
+      aria-label={m.explore_level_card_expand_aria()}
+      data-testid="explore-level-more"
+      onclick={() => onMore?.()}>{m.glossary_read_more()} ›</button
+    >
   </div>
-</section>
+{:else}
+  <section class="level-card" aria-label={s.name()} data-testid="explore-level-card">
+    <header class="head">
+      <h2 class="name">{s.name()}</h2>
+      <button
+        type="button"
+        class="close"
+        aria-label={m.panel_close()}
+        title={m.panel_close()}
+        data-testid="explore-level-card-close"
+        onclick={() => onClose?.()}>×</button
+      >
+    </header>
+    <div class="body">
+      <p class="lead" data-testid="explore-level-card-lead">{s.desc()}</p>
+      <p class="story">{s.storyBody()}</p>
+      {#if links.length && titlesLoaded}
+        <ul class="links" data-testid="explore-level-card-links">
+          {#each links as r (r.tab + '/' + r.section)}
+            <li>
+              <a href={localHref(`/science/${r.tab}/${r.section}`)}>{titleOf(r.tab, r.section)}</a>
+            </li>
+          {/each}
+        </ul>
+      {/if}
+    </div>
+  </section>
+{/if}
 
 <style>
-  /* Under the picker row (top 8 + its chip height + 6), at the left edge with the row (every
-     scale, operator 2026-11-25 F1). Under the row's open ladder (z 46) and under the panels (z 30). */
-  .level-card {
-    position: absolute;
-    top: 44px;
-    z-index: 7;
-    box-sizing: border-box;
-    inline-size: 280px;
-    max-inline-size: calc(100vw - 16px);
-    /* Ends above the scale strip in the same column (46 px up, up to ~200 px tall); scrolls inside. */
-    max-block-size: max(120px, calc(100% - 250px));
-    overflow-y: auto;
-    padding: 8px 12px;
-    background: rgba(8, 10, 22, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 6px;
+  .level-summary {
+    padding: 2px 4px;
     font-family: var(--font-mono, 'Space Mono', monospace);
     font-size: 11px;
     line-height: 1.5;
+  }
+  .summary-lead {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+  /* 24 px target with a mouse, 44 px on touch: the small-control rule of AGENTS.md. */
+  .more {
+    all: unset;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 24px;
+    margin-block-start: 2px;
+    color: var(--color-state);
+    cursor: pointer;
+  }
+  @media (pointer: coarse) {
+    .more {
+      min-block-size: 44px;
+    }
+  }
+  .more:hover {
+    text-decoration: underline;
+  }
+  .more:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* The INDEX's panel (index-panel.css): the left side right of the tab column, under the navigator
+     row, over the scene. */
+  .level-card {
+    position: fixed;
+    left: 40px;
+    top: calc(var(--nav-height, 56px) + 60px);
+    z-index: 45;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    inline-size: min(320px, calc(100vw - 52px));
+    max-block-size: calc(100dvh - var(--nav-height, 56px) - 72px);
+    padding: 12px;
+    background: var(--color-panel-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 12px;
+    line-height: 1.5;
     color: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(6px);
   }
-  /* With a mouse at the solar system the orbit ruler (OrbitRuler: 80 px up, ~266 px tall with its
-     eight zones) shares the left column: the card stops 14 px above it and scrolls inside. */
-  @media (hover: hover) and (pointer: fine) {
-    .level-card.above-ruler {
-      max-block-size: max(120px, calc(100% - 404px));
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block-end: 8px;
+  }
+  .name {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+  .close {
+    all: unset;
+    display: grid;
+    place-items: center;
+    inline-size: 32px;
+    block-size: 32px;
+    font-size: 20px;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  @media (pointer: coarse) {
+    .close {
+      inline-size: 44px;
+      block-size: 44px;
     }
   }
-  /* Touch: the strip sits 112 px up in portrait and is ~110 px tall, so the card stops 300 px from
-     the bottom (58 top + 232) and its links never run under the KM / AU / LY / PC readout (D16). */
-  @media (hover: none), (pointer: coarse) {
-    .level-card {
-      top: 58px;
-      max-block-size: max(120px, calc(100% - 300px));
-    }
+  .close:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .close:focus-visible {
+    outline: 2px solid var(--color-focus);
+  }
+  .body {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .lead {
     margin: 0;
@@ -144,26 +236,21 @@
     color: var(--color-state);
     text-decoration: none;
   }
+  /* Touch: the 44 px target makes each link a row, so the rows are drawn as rows (hairlines)
+     instead of links floating 44 px apart. */
   @media (pointer: coarse) {
+    .links {
+      gap: 0;
+    }
     .links a {
       min-block-size: 44px;
+    }
+    .links li + li {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
   }
   .links a:hover,
   .links a:focus-visible {
     text-decoration: underline;
-  }
-  .level-card[hidden] {
-    display: none;
-  }
-  /* 8 px past the INDEX tab at the left edge (30 px wide with a mouse, 44 px on touch) so the tab
-     stays reachable while the card is open. */
-  .level-card {
-    left: 38px;
-  }
-  @media (hover: none), (pointer: coarse) {
-    .level-card {
-      left: 52px;
-    }
   }
 </style>

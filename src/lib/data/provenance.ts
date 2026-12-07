@@ -162,7 +162,6 @@ export interface SourceLogo {
     | 'encyclopedic'
     | 'publisher';
   url: string;
-  logo_path?: string;
   license_summary: string;
 }
 

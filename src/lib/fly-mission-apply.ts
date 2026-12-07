@@ -89,9 +89,8 @@ export interface LoadedMission {
   /** Editorial blurb (per ADR-017). Used by #86 cinematic opening as
    *  the mission's story-paragraph context. */
   description?: string;
-  /** Short agency string (e.g. "NASA / ESA / ASI"). Suitable input for
-   *  $lib/agency-logo helpers — resolves compound agencies to individual
-   *  logo entries. */
+  /** Short agency string (e.g. "NASA / ESA / ASI"). Compound
+   *  agencies are split by `resolveAgencyCompound`. */
   agency?: string;
   /** Full agency name (e.g. "NASA/ESA/ASI" for Cassini). Used by #86
    *  opening as the title-card subtitle. */

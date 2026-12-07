@@ -176,6 +176,56 @@ describe('createAnimateLoop — document.hidden pause (TA.md contract)', () => {
     loop.cleanup();
   });
 
+  it('resumes on its own when the tab is shown again, with no start() from the caller', () => {
+    const onFrame = vi.fn();
+    const loop = createAnimateLoop({ onFrame });
+    loop.start();
+    pumpRaf(0);
+    pumpRaf(16);
+    onFrame.mockClear();
+
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+    document.dispatchEvent(new Event('visibilitychange'));
+
+    expect(loop.running).toBe(true);
+    pumpRaf(5_000);
+    pumpRaf(5_016);
+    expect(onFrame).toHaveBeenCalledTimes(1);
+    expect(onFrame.mock.calls[0][0].dt).toBeCloseTo(0.016, 3);
+    loop.cleanup();
+  });
+
+  it('a loop started while the tab is hidden runs once the tab is shown', () => {
+    const onFrame = vi.fn();
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    const loop = createAnimateLoop({ onFrame });
+    loop.start();
+    pumpRaf(0);
+    expect(rafQueue.length).toBe(0);
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+    document.dispatchEvent(new Event('visibilitychange'));
+    pumpRaf(100);
+    pumpRaf(116);
+    expect(onFrame).toHaveBeenCalledTimes(1);
+    loop.cleanup();
+  });
+
+  it('a loop the caller stopped stays stopped when the tab is shown again', () => {
+    const onFrame = vi.fn();
+    const loop = createAnimateLoop({ onFrame });
+    loop.start();
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    loop.stop();
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(loop.running).toBe(false);
+    expect(rafQueue.length).toBe(0);
+    loop.cleanup();
+  });
+
   it('ignoreVisibilityPause=true keeps raf running while hidden (diagnostic opt-out)', () => {
     const onFrame = vi.fn();
     const loop = createAnimateLoop({ onFrame, ignoreVisibilityPause: true });

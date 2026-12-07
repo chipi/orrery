@@ -1,0 +1,358 @@
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+/**
+ * /lab converted figures (v0.9.13 Phase 1: force-diagram, dv-waterfall, moon-phase on the
+ * resolution-independent canvas path). What the screenshots cannot prove: the accessible
+ * names and the slider's value attributes, the keyboard handle, one assumptions line per
+ * figure (the Card row, or the footer where no Card hosts it), reduced motion (the final
+ * frame, no pump), the Ask transcript being read-only, and Arabic mirroring.
+ */
+
+// A built site talks to the prod lab-api; the dev server to localhost:8093 (src/lib/lab/ask/config.ts).
+const API = process.env.LAB_API_URL ?? 'https://lab-api.orrerylearn.com';
+
+test.describe.configure({ timeout: 90_000 }); // dev-server hydration can take tens of seconds
+
+const forceCard = (page: Page, n = 0): Locator => page.locator('.card:has(.fd-canvas)').nth(n);
+
+async function openLab(page: Page, path = '/lab'): Promise<void> {
+  await page.goto(path, { waitUntil: 'load' });
+  await expect(page.locator('.card').first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('figure.ff canvas').first()).toBeVisible({ timeout: 20_000 });
+  // The page is prerendered: the canvas exists before hydration. Wait until a scene has sized it.
+  await page.waitForFunction(
+    () => {
+      const c = document.querySelector<HTMLCanvasElement>('figure.ff canvas');
+      return !!c && (c.width !== 300 || c.height !== 150);
+    },
+    undefined,
+    { timeout: 60_000 },
+  );
+}
+
+test.describe('/lab figures — screen reader', () => {
+  test('the force diagram is an image with its values and a slider with value, range and name', async ({
+    page,
+  }) => {
+    await openLab(page);
+    const card = forceCard(page);
+    await card.scrollIntoViewIfNeeded();
+    const img = card.locator('figure.ff [role="img"]');
+    // The text alternative states the numbers, not just "a figure".
+    await expect(img).toHaveAttribute('aria-label', /Applied force 100 N/);
+    await expect(img).toHaveAttribute('aria-label', /Mass 100 kg/);
+    await expect(img).toHaveAttribute('aria-label', /Acceleration 1 m\/s²/);
+
+    const slider = card.getByRole('slider');
+    await expect(slider).toHaveCount(1);
+    await expect(slider).toHaveAccessibleName(/Adjust Applied force/);
+    await expect(slider).toHaveAttribute('aria-valuenow', '100');
+    await expect(slider).toHaveAttribute('aria-valuemin', '0');
+    await expect(slider).toHaveAttribute('aria-valuetext', '100 N');
+    expect(Number(await slider.getAttribute('aria-valuemax'))).toBeGreaterThanOrEqual(100);
+    await expect(slider).toHaveAttribute('aria-orientation', 'horizontal');
+  });
+
+  test('the slider is keyboard operable and writes the Card input', async ({ page }) => {
+    await openLab(page);
+    const card = forceCard(page);
+    await card.scrollIntoViewIfNeeded();
+    const slider = card.getByRole('slider');
+    const input = card.locator('.card__number').first();
+    await expect(input).toHaveValue('100');
+    await slider.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(input).toHaveValue('105');
+    await expect(slider).toHaveAttribute('aria-valuenow', '105');
+    await page.keyboard.press('Shift+ArrowLeft');
+    expect(Number(await slider.getAttribute('aria-valuenow'))).toBeLessThan(105);
+  });
+
+  test('dv-waterfall and moon-phase are images with their values in the name', async ({ page }) => {
+    await openLab(page);
+    const dv = page.locator('.card:has(.wf-canvas)').last(); // the reach-orbit verdict
+    await dv.scrollIntoViewIfNeeded();
+    const dvImg = dv.locator('figure.ff [role="img"]');
+    await expect(dvImg).toHaveAttribute('aria-label', /Delta-v capacity \d/);
+    await expect(dvImg).toHaveAttribute('aria-label', /Net -?\d/);
+    await expect(dv.getByRole('slider')).toHaveCount(0);
+
+    await openLab(page, '/lab?goal=moon-phases');
+    const moon = page.locator('.card:has(.mp-canvas)').first();
+    await moon.scrollIntoViewIfNeeded();
+    await expect(moon.locator('figure.ff [role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Illuminated \d+%/,
+    );
+    await expect(moon.getByRole('slider')).toHaveCount(0);
+  });
+
+  test('the figure carries no live region (the Card announces results once)', async ({ page }) => {
+    await openLab(page);
+    await expect(page.locator('figure.ff [aria-live]')).toHaveCount(0);
+  });
+});
+
+test.describe('/lab figures — one assumptions line', () => {
+  test('inside a Card the footer drops the assumptions the Card row already shows', async ({
+    page,
+  }) => {
+    await openLab(page);
+    const card = forceCard(page);
+    await expect(card.locator('.card__assumptions')).toHaveCount(1);
+    await expect(card.locator('.ff__assume')).toHaveCount(0);
+    // the footer still names the register and module
+    await expect(card.locator('.ff__prov')).toContainText('mechanics/dynamics');
+  });
+});
+
+test.describe('/lab figures — reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('draws the final frame with no figure loop, and a drag still writes the input', async ({
+    page,
+  }) => {
+    // Each animate loop re-arms the same `tick` closure, so distinct callbacks = distinct loops.
+    await page.addInitScript(() => {
+      const w = window as unknown as { __loops: Map<unknown, number> };
+      w.__loops = new Map();
+      const raf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (cb) => {
+        w.__loops.set(cb, (w.__loops.get(cb) ?? 0) + 1);
+        return raf(cb);
+      };
+    });
+    await openLab(page);
+    const card = forceCard(page);
+    await card.scrollIntoViewIfNeeded();
+    const canvas = card.locator('canvas.fd-canvas');
+    await canvas.scrollIntoViewIfNeeded(); // an off-screen canvas is only repainted once it is seen
+
+    const inkAt = (): Promise<number> =>
+      canvas.evaluate((c: HTMLCanvasElement) => {
+        const px = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
+        let n = 0;
+        for (let i = 0; i < px.length; i += 4) if (px[i + 2] > 150) n += 1; // blue-ish arrow ink
+        return n;
+      });
+    // the final frame is on screen, and it is stable: wait out any size settling, then compare
+    const settledInk = async (): Promise<number> => {
+      let prev = -1;
+      for (let i = 0; i < 12; i += 1) {
+        const now = await inkAt();
+        if (now === prev) return now;
+        prev = now;
+        await page.waitForTimeout(400);
+      }
+      return prev;
+    };
+    await expect.poll(inkAt, { timeout: 20_000 }).toBeGreaterThan(50);
+    expect(await settledInk()).toBeGreaterThan(50);
+
+    const snapshot = (): Promise<[unknown, number][]> =>
+      page.evaluate(() => [
+        ...(window as unknown as { __loops: Map<unknown, number> }).__loops.entries(),
+      ]);
+    // ids are per page-callback, so compare by position in insertion order
+    const known = (await snapshot()).length;
+    const slider = card.getByRole('slider');
+    await slider.scrollIntoViewIfNeeded(); // a short landscape viewport may hold only part of the card
+    const box = (await slider.boundingBox())!;
+    const input = card.locator('.card__number').first();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x - 80, box.y + box.height / 2, { steps: 6 });
+    await page.mouse.up();
+    await expect(input).not.toHaveValue('100');
+    // The drag's one-shot frame callback may exist; nothing NEW keeps asking for frames after it.
+    const settled = (await snapshot()).slice(known).map(([, n]) => n);
+    await page.waitForTimeout(700);
+    const later = (await snapshot()).slice(known).map(([, n]) => n);
+    expect(later).toEqual(settled);
+  });
+});
+
+test.describe('/lab figures — Ask transcript is read-only', () => {
+  test.beforeEach(() => test.slow());
+  const stubAuth = async (page: Page): Promise<void> => {
+    await page.route(`${API}/authorize**`, (route) => {
+      const url = new URL(route.request().url());
+      const back = new URL(url.searchParams.get('redirect_uri')!);
+      back.searchParams.set('code', 'e2e-code');
+      back.searchParams.set('state', url.searchParams.get('state') ?? '');
+      back.searchParams.set('iss', API);
+      void route.fulfill({ status: 302, headers: { location: back.toString() } });
+    });
+    await page.route(`${API}/token`, (route) => {
+      void route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          access_token: 'stub-access',
+          token_type: 'Bearer',
+          expires_in: 3600,
+          refresh_token: 'stub-refresh',
+          scope: 'physics:ask',
+        }),
+      });
+    });
+  };
+
+  const SCENARIO_ASK = JSON.stringify({
+    answer: 'A 250 N push on 100 kg gives 2.5 m/s².',
+    model: 'orrery-ask',
+    requestId: 'e2e-fig',
+    toolCalls: [{ tool: 'compose_scenario', args: {}, result: {} }],
+    scenario: {
+      v: 1,
+      cells: [
+        { formulaId: 'newton-second-law', inputs: { massKg: 100, forceN: 250 } },
+        { formulaId: 'moon-phase', inputs: { dateIso: '2026-08-30' } },
+      ],
+    },
+  });
+
+  // A bare tool call (no scenario): the figure is the only place its assumptions can show.
+  const TOOL_ASK = JSON.stringify({
+    answer: 'Weight is mass times g.',
+    model: 'orrery-ask',
+    requestId: 'e2e-fig-2',
+    toolCalls: [
+      {
+        tool: 'weight',
+        args: {},
+        result: {
+          values: { weightN: { value: 981, units: 'N' } },
+          status: { ok: true },
+          assumptions: ['lab.assume.point-mass'],
+          figure: {
+            kind: 'force-diagram',
+            bodyLabelKey: 'lab.body.payload',
+            vectors: [{ labelKey: 'lab.vec.weight', dir: { x: 0, y: -1 }, magN: 981 }],
+            massKg: 100,
+            accelMs2: 9.81,
+            drag: { vectorIndex: 0, inputKey: 'massKg', perUnit: 9.80665 },
+            provenance: { fidelity: 'computed', module: 'mechanics/dynamics' },
+            assumptions: ['lab.assume.point-mass'],
+          },
+        },
+      },
+    ],
+  });
+
+  async function askWith(page: Page, body: string): Promise<void> {
+    await page.addInitScript(() => localStorage.setItem('orrery.ask', '1'));
+    await stubAuth(page);
+    await page.route(`${API}/ask`, (route) => {
+      void route.fulfill({ status: 200, contentType: 'application/json', body });
+    });
+    await page.goto('/lab', { waitUntil: 'networkidle' });
+    await page.getByRole('tab', { name: /ask/i }).click();
+    await page.locator('.ask__gate .ask__primary').click();
+    await page.waitForURL('**/lab', { timeout: 45_000 });
+    await page.getByRole('tab', { name: /ask/i }).click();
+    await page.locator('.ask__input').fill('figure check');
+    await page.locator('.ask__form .ask__primary').click();
+    await expect(page.locator('.ask__answer-text')).toBeVisible();
+  }
+
+  test('a scenario ladder shows figures with no handle, no slider and one assumptions line', async ({
+    page,
+  }) => {
+    await askWith(page, SCENARIO_ASK);
+    const figs = page.locator('.ask-scenario figure.ff');
+    await expect(figs).toHaveCount(2);
+    await expect(figs.first().locator('canvas')).toBeVisible();
+    await expect(page.locator('.ask-scenario [role="slider"]')).toHaveCount(0);
+    await expect(page.locator('.ask-scenario .fd-handle')).toHaveCount(0);
+    await expect(figs.first()).not.toContainText(/drag the ring/i);
+    // the ladder's own row carries the assumptions; the footers do not repeat them
+    await expect(page.locator('.ask-scenario .ff__assume')).toHaveCount(0);
+    await expect(page.locator('.ask-scenario__assume').first()).toBeVisible();
+    await expect(figs.first().locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Applied force 250 N/,
+    );
+  });
+
+  test('a bare tool result with no assumptions row keeps them in the figure footer', async ({
+    page,
+  }) => {
+    await askWith(page, TOOL_ASK);
+    const fig = page.locator('.ask-tool figure.ff');
+    await expect(fig).toBeVisible();
+    await expect(page.locator('.ask-tool [role="slider"]')).toHaveCount(0);
+    await expect(fig.locator('.ff__assume')).toHaveCount(1);
+  });
+});
+
+test.describe('/lab figures — Arabic (RTL)', () => {
+  test('title, readouts and footer mirror; numbers and the plot stay LTR; nothing clips', async ({
+    page,
+  }) => {
+    await openLab(page, '/ar/lab');
+    const card = forceCard(page);
+    await card.scrollIntoViewIfNeeded();
+    const fig = card.locator('figure.ff');
+    const dirs = await fig.evaluate((el) => ({
+      title: getComputedStyle(el.querySelector('.ff__title')!).direction,
+      titleAlign: getComputedStyle(el.querySelector('.ff__title')!).textAlign,
+      plot: getComputedStyle(el.querySelector('.ff__plot')!).direction,
+      foot: getComputedStyle(el.querySelector('.ff__foot')!).direction,
+    }));
+    expect(dirs.title).toBe('rtl');
+    expect(dirs.foot).toBe('rtl');
+    expect(dirs.plot).toBe('ltr');
+    // numbers are isolated LTR runs so "100 kg" never reads "kg 100"
+    const values = await fig.locator('.ff__readout dd').allTextContents();
+    expect(values.length).toBeGreaterThan(0);
+    for (const v of values) expect(v).toMatch(/⁦[^⁩]+⁩/);
+    // the title sits at the inline start (right edge) of the figure, the focus button at the left
+    const f = (await fig.boundingBox())!;
+    const t = (await fig.locator('.ff__title').boundingBox())!;
+    expect(t.x + t.width).toBeGreaterThan(f.x + f.width - 24);
+    const btn = (await card
+      .locator('xpath=ancestor::*[contains(@class,"nb__card")]//button')
+      .first()
+      .boundingBox())!;
+    const c = (await card.boundingBox())!;
+    expect(btn.x - c.x).toBeLessThan(c.width / 2);
+    // nothing in the figure pokes outside it
+    const stray = await fig.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return [...el.querySelectorAll('*')]
+        .filter((e) => {
+          const b = e.getBoundingClientRect();
+          return b.width > 0 && (b.right > r.right + 1 || b.left < r.left - 1);
+        })
+        .map((e) => e.className);
+    });
+    expect(stray).toEqual([]);
+  });
+});
+
+test.describe('/lab cards — Arabic (RTL) equations and readouts', () => {
+  test('the equation reads F = ma, not mirrored, and a readout is number then unit', async ({
+    page,
+  }) => {
+    await openLab(page, '/ar/lab');
+    const card = forceCard(page);
+    await card.scrollIntoViewIfNeeded();
+    const order = await card.locator('.card__equation .katex-html').evaluate((el) => {
+      const parts = [...el.querySelectorAll('.mord, .mrel')].filter((e) => e.textContent?.trim());
+      return parts
+        .map((e) => ({ t: e.textContent!.trim(), x: e.getBoundingClientRect().left }))
+        .sort((a, b) => a.x - b.x)
+        .map((p) => p.t)
+        .join('');
+    });
+    expect(order.startsWith('F=')).toBe(true);
+    const value = card.locator('.card__readout-value').first();
+    const [v, u] = await value.evaluate((el) => {
+      const unit = el.querySelector('.card__readout-unit')!.getBoundingClientRect();
+      const box = el.getBoundingClientRect();
+      return [box.left, unit.left];
+    });
+    expect(u).toBeGreaterThan(v);
+  });
+});

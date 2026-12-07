@@ -7,8 +7,7 @@
    * panels read identically. Badge text is the agency only — callers drop
    * any nation/extra prefix before passing it in.
    */
-  import { agencyColor } from '$lib/agencies';
-  import { readableTextOn, DARK_TEXT } from '$lib/readable-text';
+  import AgencyBadge from './AgencyBadge.svelte';
   import type { Snippet } from 'svelte';
 
   interface Props {
@@ -20,18 +19,10 @@
   }
 
   let { agency, color = null, children }: Props = $props();
-  const bg = $derived(color ?? agencyColor(agency) ?? 'rgba(80, 112, 255, 0.16)');
 </script>
 
 <div class="agency-row">
-  {#if agency}
-    <span
-      class="agency-badge"
-      style:background-color={bg}
-      style:color={readableTextOn(bg)}
-      style:text-shadow={readableTextOn(bg) === DARK_TEXT ? 'none' : null}>{agency}</span
-    >
-  {/if}
+  {#if agency}<AgencyBadge {agency} {color} />{/if}
   {@render children?.()}
 </div>
 
@@ -43,8 +34,7 @@
     align-items: center;
     margin-bottom: 8px;
   }
-  /* Badge + any slotted chip share the same Space Mono pill treatment. */
-  .agency-badge,
+  /* The slotted chips take the badge's Space Mono pill treatment (AgencyBadge `md`). */
   .agency-row :global(.status),
   .agency-row :global(.quality) {
     font-family: var(--font-mono, 'Space Mono', monospace);
@@ -53,13 +43,6 @@
     font-weight: 700;
     padding: 3px 8px;
     border-radius: 3px;
-  }
-  .agency-badge {
-    /* The status chip beside it has a 1 px border: the same border here gives both the same
-       outer size (operator 2026-11-12). */
-    border: 1px solid transparent;
-    color: #fff;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   }
   /* width + style only — leave border-color to each panel's .status-* /
      inline tone so their overrides (lower specificity) still win. */

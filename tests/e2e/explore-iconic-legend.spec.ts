@@ -42,11 +42,32 @@ async function hoverUntilBoxes(page: Page, id: string, min = 2) {
 }
 
 test.describe('/explore — iconic legend (C7)', () => {
-  test('ICONIC MISSIONS is the first chip of the layer row', async ({ page }) => {
+  // Operator 2026-12-07: the iconic missions are a pull tab under INDEX, not a layer chip; the
+  // tab's panel, the INDEX and the level panel share the left side and close one another.
+  test('ICONIC MISSIONS is a pull tab under INDEX, not a layer chip; it and INDEX close each other', async ({
+    page,
+  }) => {
     desktopOnly();
-    await openPaths(page);
-    const first = page.locator('.hud-controls .ctrl-row.chips [data-testid^="layer-"]').first();
-    await expect(first).toHaveAttribute('data-testid', 'layer-paths');
+    await page.goto('/explore');
+    await waitForHydration(page);
+    await expect(page.locator('.hud-controls [data-testid="layer-paths"]')).toHaveCount(0);
+    const tab = page.getByTestId('explore-missions-tab');
+    const index = page.getByTestId('scale-index-toggle');
+    await expect(tab).toBeVisible();
+    const [t, i] = [await tab.boundingBox(), await index.boundingBox()];
+    expect(t!.y).toBeGreaterThan(i!.y + i!.height - 1);
+    expect(Math.abs(t!.x - i!.x)).toBeLessThan(2);
+
+    await tab.click();
+    await expect(page.locator('.hud-controls .paths-legend')).toBeVisible();
+    await index.click();
+    await expect(page.locator('.hud-controls .paths-legend')).toHaveCount(0);
+    await expect(tab).toHaveAttribute('aria-pressed', 'false');
+    await tab.click();
+    await expect(page.locator('.hud-controls .paths-legend')).toBeVisible();
+    await expect(index).toHaveAttribute('aria-pressed', 'false');
+    await page.getByTestId('paths-legend-close').click();
+    await expect(page.locator('.hud-controls .paths-legend')).toHaveCount(0);
   });
 
   test('1440x900: 18 rows and the title fit without a scrollbar, rows are 28 px', async ({
@@ -415,7 +436,7 @@ test.describe('/explore — the orbit ruler folds under the open legend (UXD-026
       await waitForHydration(page);
       const open = saved === '0';
       await expect(toggle(page)).toHaveAttribute('aria-expanded', String(open));
-      const chip = page.getByTestId('layer-paths');
+      const chip = page.getByTestId('explore-missions-tab');
       await chip.click();
       await expect(page.locator('.paths-legend')).toBeVisible();
       await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');

@@ -122,6 +122,8 @@
   import PanelActions from '$lib/components/PanelActions.svelte';
   import ResetViewButton from '$lib/components/ResetViewButton.svelte';
   import DrawerToggleRows from '$lib/components/DrawerToggleRows.svelte';
+  import NationFlag, { FLAG_NATIONS } from '$lib/components/NationFlag.svelte';
+  import ScaleGlyphIcon from '$lib/components/ScaleGlyphIcon.svelte';
   import { anchorTurn, radPerPx } from './touch-camera';
   import LayerChipRow from '$lib/components/LayerChipRow.svelte';
   import { canonicalId } from '$lib/data/retired-ids';
@@ -1376,43 +1378,6 @@
       cancelAnimationFrame(raf);
       ro.disconnect();
       mo.disconnect();
-    };
-  });
-  // The route's bottom-left HUD column (locate chip, readout, orbit ruler: HudStackBL) clears
-  // the centred footer on narrow windows, where its width runs under it. Published on <html>
-  // for the column's `bottom`.
-  $effect(() => {
-    const root = sceneRoot;
-    if (!root) return;
-    const html = document.documentElement;
-    let raf = 0;
-    const visible = (el: Element | null) => {
-      const r = el?.getBoundingClientRect();
-      return r && r.width && r.height ? r : null;
-    };
-    const check = () => {
-      const stack = visible(document.querySelector('.hud-stack-bl'));
-      const foot = visible(document.querySelector('.site-footer'));
-      if (stack && foot && stack.left < foot.right && stack.right > foot.left) {
-        html.style.setProperty('--ruler-clear', `${Math.round(innerHeight - foot.top + 8)}px`);
-      } else {
-        html.style.removeProperty('--ruler-clear');
-      }
-    };
-    const schedule = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(check);
-    };
-    schedule();
-    const ro = new ResizeObserver(schedule);
-    ro.observe(root);
-    const mo = new MutationObserver(schedule);
-    mo.observe(document.body, { childList: true, subtree: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      mo.disconnect();
-      html.style.removeProperty('--ruler-clear');
     };
   });
   // .by(): a closure, so TS sees `selected` as SurfaceSite | null, not the
@@ -5919,14 +5884,22 @@
   {/snippet}
 
   <!-- The way back to the same body on /explore (UXD-028): the first control of the view row. -->
-  <!-- On touch only the ‹ shows, as on /explore's own back chip: the full label pushed SKY onto
-       a second row on a phone. -->
-  <!-- Words on every device, a phone too: no arrow glyph, nothing to mirror in RTL (UXD-028).
-       The touch cluster wraps where the width runs out. -->
+  <!-- Words with a mouse. On touch, Explore's own glyph (the solar-system level, as in the nav),
+       the words its name: the label pushed SKY onto a second row on a phone, and the row is one
+       line on every screen (operator 2026-12-07, after UXD-028 let it wrap). No arrow: nothing to
+       mirror in RTL. -->
   {#snippet backToExplore(testid: string)}
     {#if explorePath}
-      <Chip kind="link" href={localHref(explorePath)} data-testid={testid}
-        >{m.world_back_to_explore()}</Chip
+      <Chip
+        kind="link"
+        href={localHref(explorePath)}
+        data-testid={testid}
+        class="back-to-explore"
+        aria-label={m.world_back_to_explore()}
+        title={m.world_back_to_explore()}
+        ><span class="back-glyph"><ScaleGlyphIcon glyph="solar-system" size={22} /></span><span
+          class="back-word">{m.world_back_to_explore()}</span
+        ></Chip
       >
     {/if}
   {/snippet}
@@ -6011,6 +5984,7 @@
         testid: `legend-nation-${nation}`,
         label: countryLabel(nation),
         color,
+        flag: nation,
         active: () => nationEnabled(nation),
         toggle: () => {
           toggleNation(nation);
@@ -6517,14 +6491,20 @@ sample      ${debugInfo.projectedPxSample}`}
       aria-label={m.moon_legend_nation_aria()}
     >
       {#each Object.entries(legendPalette) as [nation, color] (nation)}
+        <!-- The nation's round flag where the colour dot was (operator 2026-12-07). -->
         <Chip
           kind="toggle"
-          dot
+          dot={!FLAG_NATIONS.has(nation)}
           tone={color}
           active={nationEnabled(nation)}
           data-testid="legend-nation-{nation}"
           onclick={() => toggleNation(nation)}
         >
+          {#snippet icon()}{#if FLAG_NATIONS.has(nation)}<NationFlag
+                {nation}
+                size={14}
+                dim={!nationEnabled(nation)}
+              />{/if}{/snippet}
           {countryLabel(nation)}
         </Chip>
       {/each}
@@ -7253,6 +7233,18 @@ sample      ${debugInfo.projectedPxSample}`}
 />
 
 <style>
+  /* BACK TO EXPLORE: the words with a mouse, Explore's glyph on touch (see backToExplore). */
+  .back-glyph {
+    display: none;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .back-glyph {
+      display: block;
+    }
+    .back-word {
+      display: none;
+    }
+  }
   .surface-scene {
     position: absolute;
     inset: var(--nav-height) 0 0 0;
@@ -7285,7 +7277,8 @@ sample      ${debugInfo.projectedPxSample}`}
   .altitude-indicator {
     position: absolute;
     right: 12px;
-    bottom: 56px;
+    /* The lower-left column's 14 px (HudStackBL) since scenes have no footer (UXD-057). */
+    bottom: 14px;
     z-index: 55;
     pointer-events: none;
     padding: 4px 10px;

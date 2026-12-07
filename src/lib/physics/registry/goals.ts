@@ -279,6 +279,8 @@ export const reachTheMoon: Goal = {
   id: 'reach-the-moon',
   titleKey: 'lab.goal.reach-moon.title',
   descriptionKey: 'lab.goal.reach-moon.desc',
+  // Its connection panel tells Apollo 13's free-return story.
+  alsoScience: ['transfers/free-return'],
   family: 'spaceflight',
   tier: 2,
   prereqs: ['launch-a-rocket'],
@@ -685,6 +687,8 @@ export const enginesOfTheWorld: Goal = {
   id: 'engines-of-the-world',
   titleKey: 'lab.goal.engines.title',
   descriptionKey: 'lab.goal.engines.desc',
+  // The engines' propellants are the article's subject; no single card cites it.
+  alsoScience: ['propulsion/fuels-and-oxidizers'],
   // FB6 (operator): engines is a propulsion CATALOG, not a guidance controller — it belongs
   // in the spaceflight ladder, and early (right after the basic rocket lessons) so the learner
   // meets engines before launch-a-rocket's thrust rung leans on them. Was systems/tier-4.
@@ -1285,6 +1289,8 @@ export const apolloRoundTrip: Goal = {
   id: 'apollo-round-trip',
   titleKey: 'lab.goal.apollo-roundtrip.title',
   descriptionKey: 'lab.goal.apollo-roundtrip.desc',
+  // The whole goal retraces Apollo 11's journey end to end.
+  alsoScience: ['history/apollo-11-1969'],
   family: 'spaceflight',
   tier: 8,
   prereqs: ['land-on-the-moon', 'flying-computer', 'landing-computer', 'entry-computer'],

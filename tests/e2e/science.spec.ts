@@ -19,10 +19,16 @@ test.describe('/science', () => {
     // Chapter headlines from the landing-page Space-101 story.
     await expect(page.getByText('So you want to fly a rocket to Mars.')).toBeVisible();
     await expect(page.getByText('Now go play.')).toBeVisible();
-    // Left rail with all six tabs.
-    const rail = page.locator('aside[aria-label="Encyclopedia tabs"]');
-    await expect(rail.getByRole('link', { name: 'ORBITS' })).toBeVisible();
-    await expect(rail.getByRole('link', { name: 'PORKCHOP' })).toBeVisible();
+    // The topic rail on desktop; on a phone the topics are in the sheet the banner opens (UXD-058).
+    await page.waitForSelector('html[data-hydrated]', { state: 'attached' });
+    const banner = page.getByTestId('topic-banner');
+    let scope = page.locator('aside[aria-label="Encyclopedia tabs"]');
+    if (await banner.isVisible()) {
+      await page.getByTestId('topics-chip').click();
+      scope = page.getByTestId('topic-sheet');
+    }
+    await expect(scope.getByRole('link', { name: 'ORBITS' })).toBeVisible();
+    await expect(scope.getByRole('link', { name: 'PORKCHOP' })).toBeVisible();
   });
 
   test('tab page shows breadcrumb, cover image, 101 intro, and right-rail sections', async ({

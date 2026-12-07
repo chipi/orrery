@@ -112,14 +112,22 @@ export function createAnimateLoop(opts: AnimateLoopOptions): AnimateLoop {
   let cleanedUp = false;
   let lastTime: number | null = null;
   let elapsed = 0;
+  // Set when the hidden-tab pause (not the caller) stopped the pump, so showing the tab again
+  // restarts it; a caller's own stop() clears it and the loop stays stopped.
+  let pausedForHidden = false;
 
   // The visibility listener pauses the raf pump while the tab is
   // hidden. We hold the bound handler so cleanup can remove it.
   const visibilityHandler = (): void => {
     if (cleanedUp) return;
     if (document.hidden) {
-      stop();
-    } else if (running) {
+      if (running) {
+        halt();
+        pausedForHidden = true;
+      }
+    } else if (pausedForHidden) {
+      pausedForHidden = false;
+      running = true;
       // Wake-up: clear lastTime so the first post-resume frame doesn't
       // hand `onFrame` an inflated dt covering the whole hidden span.
       lastTime = null;
@@ -135,7 +143,11 @@ export function createAnimateLoop(opts: AnimateLoopOptions): AnimateLoop {
   const tick = (now: number): void => {
     rafHandle = null;
     if (cleanedUp || !running) return;
-    if (!ignoreVisibilityPause && browser && document.hidden) return;
+    if (!ignoreVisibilityPause && browser && document.hidden) {
+      running = false;
+      pausedForHidden = true;
+      return;
+    }
     if (coverHolds > 0) {
       // Keep a bare raf ticking so the scene resumes on release; drop lastTime
       // so the first frame after it is not handed the covered span as dt.
@@ -168,12 +180,17 @@ export function createAnimateLoop(opts: AnimateLoopOptions): AnimateLoop {
     armRaf();
   };
 
-  const stop = (): void => {
+  const halt = (): void => {
     running = false;
     if (rafHandle !== null) {
       cancelAnimationFrame(rafHandle);
       rafHandle = null;
     }
+  };
+
+  const stop = (): void => {
+    pausedForHidden = false;
+    halt();
   };
 
   const cleanup = (): void => {

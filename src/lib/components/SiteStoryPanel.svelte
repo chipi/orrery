@@ -179,8 +179,9 @@
     color: var(--body-tint, rgba(255, 255, 255, 0.6));
   }
   .essay-title {
-    font-family: 'Crimson Pro', Georgia, serif;
-    font-size: 19px;
+    font-family: var(--font-reading);
+    font-size: 17px;
+    font-weight: 600;
     line-height: 1.2;
   }
   .essay-dek {
@@ -201,7 +202,7 @@
     padding: 0 4px 8px;
   }
   .intro {
-    /* Crimson Pro to match the OVERVIEW tab's narrative type. The
+    /* The lead reads at the OVERVIEW tab's lead size. The
      * page body font is Space Mono (var(--font-mono)) — without an
      * explicit override the story text inherits the monospace, which
      * Marko flagged as visually inconsistent with other tabs. */
@@ -279,7 +280,7 @@
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
   }
   .caption {
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-size: 13px;
     line-height: 1.45;
     color: rgba(255, 255, 255, 0.78);

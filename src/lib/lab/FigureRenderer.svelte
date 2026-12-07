@@ -53,8 +53,14 @@
     figure: FigureSpec;
     t: (key: string, params?: Record<string, string | number>) => string;
     ariaLabelKey?: string;
+    /** Writes a Card input (the force-diagram's drag handle); absent = read-only, e.g. the Ask transcript. */
+    onInput?: (key: string, value: number | string) => void;
+    /** Inputs fed by a wire, which a figure handle must not override. */
+    lockedKeys?: string[];
+    /** The host shows the assumptions itself (Card row, Ask rows); converted figures then drop the footer copy. */
+    hideAssumptions?: boolean;
   };
-  let { figure, t, ariaLabelKey }: Props = $props();
+  let { figure, t, ariaLabelKey, onInput, lockedKeys, hideAssumptions = false }: Props = $props();
 
   // ─── Layout constants ───────────────────────────────────────────────────────
   const W = 480;
@@ -158,11 +164,11 @@
   <!-- Canvas "heroes" (v0.9 phase 2) — richer than SVG can be; curve + stubs stay SVG. -->
   <TransferEllipseCanvas {figure} {t} {ariaLabelKey} />
 {:else if figure.kind === 'moon-phase'}
-  <MoonPhaseCanvas {figure} {t} {ariaLabelKey} />
+  <MoonPhaseCanvas {figure} {t} {ariaLabelKey} {hideAssumptions} />
 {:else if figure.kind === 'dv-waterfall'}
-  <DvWaterfallCanvas {figure} {t} {ariaLabelKey} />
+  <DvWaterfallCanvas {figure} {t} {ariaLabelKey} {hideAssumptions} />
 {:else if figure.kind === 'force-diagram'}
-  <ForceDiagramCanvas {figure} {t} {ariaLabelKey} />
+  <ForceDiagramCanvas {figure} {t} {ariaLabelKey} {onInput} {lockedKeys} {hideAssumptions} />
 {:else if figure.kind === 'orbit'}
   <OrbitDiagramCanvas {figure} {t} {ariaLabelKey} />
 {:else if figure.kind === 'ground-track'}

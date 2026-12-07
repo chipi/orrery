@@ -2,10 +2,13 @@
   One /explore scale-level glyph as a stand-alone icon (UXD-027): the same drawing the home grid and
   the hub show for the level (`ScaleGlyph`), with its own gradient defs under ids unique to this
   instance, so it works on any page and several can sit side by side (the nav rows, the picker's
-  chip and ladder, the level card). Decorative: the name next to it is the accessible text.
+  chip and ladder, the level card). The nav's other rows (the worlds, stations, Fly, Plan, the
+  catalogue, Learn) draw their route's RouteGlyph, the section hubs' drawing, whose gradients the
+  root layout mounts once (RouteGlyphDefs). Decorative: the name next to it is the accessible text.
 -->
 <script lang="ts">
   import ScaleGlyph from './ScaleGlyph.svelte';
+  import RouteGlyph, { ROUTE_GLYPHS } from './RouteGlyph.svelte';
 
   let { glyph, size = 20 }: { glyph: string; size?: number } = $props();
 
@@ -44,7 +47,10 @@
       <stop offset="100%" style:stop-color="var(--color-accent)" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <ScaleGlyph {glyph} idSuffix={sfx} />
+  {#if ROUTE_GLYPHS.has(glyph)}<RouteGlyph {glyph} variant="hub" />{:else}<ScaleGlyph
+      {glyph}
+      idSuffix={sfx}
+    />{/if}
 </svg>
 
 <style>

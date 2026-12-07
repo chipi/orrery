@@ -35,7 +35,6 @@ import {
   galacticToScene,
 } from '$lib/universe/milky-way-visual';
 import { describeDistanceAu, AU_PER_PC } from '$lib/universe/scale-readout';
-import { fixedScaleBar, formatBarValue, scaleBarWidth } from '$lib/universe/scale-bar';
 import { createLensRatioGuard } from '$lib/universe/black-hole-visual';
 import {
   placeLabels,
@@ -257,8 +256,6 @@ export interface ExploreSceneHostBridge {
     exoplanet: boolean;
   };
   readonly planetById: Map<string, LocalizedPlanet>;
-  scaleBarLabel: string;
-  scaleBarPx: number;
   /** Pixels of the right edge a docked side panel covers (0: none, or a bottom sheet); the HUD clears it. */
   panelCoverPx: number;
   scaleReadout: ScaleReadout | null;
@@ -345,8 +342,6 @@ export interface ExploreSceneHostDeps extends Pick<
   smallBodyById: Map<string, ExploreSmallBody>;
   smallBodyPosition: (b: ExploreSmallBody, epochMs: number) => { x: number; y: number; z: number };
   DAYS_PER_YEAR: number;
-  /** A distance in the locale's unit form (format.ts distanceWithUnit). */
-  distanceWithUnit: (value: string, unit: string) => string;
   iconic: {
     readonly state: { hoveredId: string | null; panelOpen: boolean };
     openMission: (missionId: string, locale: string) => Promise<void>;
@@ -386,7 +381,6 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
     smallBodyById,
     smallBodyPosition,
     DAYS_PER_YEAR,
-    distanceWithUnit,
     iconic,
     sizePathsLegend,
     selectSun,
@@ -1837,18 +1831,6 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
                   : inNeighborhood()
                     ? 'neighborhood'
                     : 'solar-system';
-    const vh = bridge.container?.clientHeight ?? 1;
-    const worldPerPx = (2 * Math.tan((camera.fov * Math.PI) / 180 / 2) * camR) / vh;
-    const unitToAu = inNeighborhood() ? AU_PER_PC : 1;
-    const bar = fixedScaleBar(
-      worldPerPx * unitToAu,
-      scaleBarWidth(bridge.container?.clientWidth ?? 0),
-    );
-    if (bar) {
-      bridge.scaleBarPx = bar.widthPx;
-      const desc = describeDistanceAu(bar.units).primary;
-      bridge.scaleBarLabel = distanceWithUnit(formatBarValue(desc.value, getLocale()), desc.unit);
-    }
   };
 
   // ── Fly-to-body tween (#287 polish) ───────────────────────────────

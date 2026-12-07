@@ -98,7 +98,11 @@
           {/if}
           {#if c.result.figure}
             <div class="ask-scenario__figure">
-              <FigureRenderer figure={c.result.figure as FigureSpec} {t} />
+              <FigureRenderer
+                figure={c.result.figure as FigureSpec}
+                {t}
+                hideAssumptions={c.result.assumptions.length > 0}
+              />
             </div>
           {/if}
           <!-- ONE assumptions row: kernel assumptions + the preset disclosure together. -->

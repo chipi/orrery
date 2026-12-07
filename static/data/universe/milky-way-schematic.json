@@ -6,7 +6,7 @@
   "bar": {
     "half_length_kpc": 4.4,
     "position_angle_deg": 27,
-    "_fact": "The Milky Way is a barred spiral. Bar half-length estimates are method-dependent — ~3.5–5.0 kpc — at an angle of ~25–30° to the Sun–Galactic-Centre line (Wegg et al. 2015; APOGEE+Gaia 2021). Drawn schematically at a representative ~4.4 kpc / 27°."
+    "_fact": "The Milky Way is a barred spiral. Bar half-length estimates are method-dependent — ~3.5–5.0 kpc (Lucey et al. 2023: ~3.5 kpc from APOGEE DR17 + Gaia eDR3 orbits, with an overdensity to 4.8 kpc; Wegg et al. 2015: 5.0 ± 0.2 kpc from red clump giants) — at an angle of ~27–33° to the Sun–Galactic-Centre line (Wegg & Gerhard 2013: 27 ± 2° for the bulge; Wegg et al. 2015: 28–33° for the long bar). Drawn schematically at a representative ~4.4 kpc / 27°."
   },
   "objects": [
     {

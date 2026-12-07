@@ -6,7 +6,6 @@
   Data sources:
     static/data/audio/audio-provenance.json   — per-episode metadata
     static/data/audio/episode-sources.json    — editorial citations sidecar
-    static/data/source-logos.json             — publisher logos + license
 
   Sort:
     Tour episodes in CURATOR_FULL_TOUR documentary order, then non-tour
@@ -20,34 +19,25 @@
   import {
     getAudioProvenanceManifest,
     getEpisodeSourcesManifest,
-    getSourceLogos,
     type AudioProvenanceEntry,
     type AudioProvenanceManifest,
     type EpisodeSourcesManifest,
     type EpisodeSource,
-    type SourceLogosManifest,
   } from '$lib/data';
   import { CURATOR_FULL_TOUR } from '$lib/audio-tour';
   import { fmtTime } from '$lib/audio-format';
   import * as m from '$lib/paraglide/messages';
-  import { getLocale } from '$lib/paraglide/runtime';
   import { dataLoadFailed } from '$lib/data/core';
 
   let provenance = $state<AudioProvenanceManifest | null>(null);
   let sources = $state<EpisodeSourcesManifest | null>(null);
-  let logos = $state<SourceLogosManifest | null>(null);
   let loaded = $state(false);
 
   $effect(() => {
-    void Promise.all([
-      getAudioProvenanceManifest(),
-      getEpisodeSourcesManifest(),
-      getSourceLogos(getLocale()),
-    ])
-      .then(([p, s, l]) => {
+    void Promise.all([getAudioProvenanceManifest(), getEpisodeSourcesManifest()])
+      .then(([p, s]) => {
         provenance = p;
         sources = s;
-        logos = l;
         loaded = true;
       })
       .catch(dataLoadFailed);
@@ -60,14 +50,6 @@
     for (const e of sources.episodes) out[e.episode_id] = e.sources;
     return out;
   });
-
-  // Logo path + display name by source_id.
-  function logoFor(sourceId: string): { src: string; alt: string } | null {
-    if (!logos) return null;
-    const s = logos.sources.find((x) => x.id === sourceId);
-    if (!s || !s.logo_path) return null;
-    return { src: `${base}${s.logo_path}`, alt: s.name };
-  }
 
   // Total duration over all episodes for the page header.
   const totalDurationSec = $derived(
@@ -185,12 +167,6 @@
               <ul class="ep-sources-list">
                 {#each epSources as src, ki (ki + ':' + src.label)}
                   <li class="ep-source">
-                    {#if logoFor(src.source_id)}
-                      {@const logo = logoFor(src.source_id)}
-                      {#if logo}
-                        <img class="ep-source-logo" src={logo.src} alt={logo.alt} loading="lazy" />
-                      {/if}
-                    {/if}
                     {#if src.url}
                       <a href={src.url} target="_blank" rel="noopener noreferrer external">
                         {src.label}
@@ -337,6 +313,24 @@
     font-size: 13px;
     text-decoration: none;
   }
+  /* On touch: the transcript button is 44 px tall, and the small route link above it is tapped
+     through a 44 px strip. */
+  @media (hover: none), (pointer: coarse) {
+    .ep-read {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      box-sizing: border-box;
+    }
+    .ep-route {
+      position: relative;
+    }
+    .ep-route::after {
+      content: '';
+      position: absolute;
+      inset: -14px -6px;
+    }
+  }
   .ep-read:hover,
   .ep-read:focus-visible {
     background: rgba(201, 170, 111, 0.14);
@@ -370,13 +364,6 @@
     display: flex;
     align-items: center;
     gap: 10px;
-  }
-  .ep-source-logo {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-    flex-shrink: 0;
-    opacity: 0.85;
   }
   .ep-source a {
     color: rgba(255, 255, 255, 0.85);
@@ -418,5 +405,22 @@
   .ep-foot-sep {
     color: rgba(255, 255, 255, 0.25);
     margin: 0 8px;
+  }
+  /* On a phone the two links are two left-aligned 44 px lines, not one line that wraps inside the
+     second link. */
+  @media (max-width: 600px) {
+    .ep-index-foot {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .ep-index-foot a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+    }
+    .ep-foot-sep {
+      display: none;
+    }
   }
 </style>

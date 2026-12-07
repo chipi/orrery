@@ -638,6 +638,12 @@
     background: rgba(255, 255, 255, 0.04);
     outline: none;
   }
+  @media (hover: none), (pointer: coarse) {
+    .back-link {
+      min-height: 44px;
+      margin-bottom: 0;
+    }
+  }
   .back-arrow {
     font-size: 14px;
     line-height: 1;

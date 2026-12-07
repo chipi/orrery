@@ -197,7 +197,7 @@
 
 <style>
   /* Standalone (/explore): pinned LOWER-LEFT. The three Worlds put the ruler inside HudStackBL,
-     which makes it static (see that component). `bottom` leaves room above the global footer bar
+     which makes it static (see that component). `bottom` leaves room above /explore's time dock
      (--ruler-clear) and any route card (--ruler-bottom).
      z-index 1 (very low) — the ruler is a passive reference, NEVER
      competes with overlay UI for the same screen real estate. Any

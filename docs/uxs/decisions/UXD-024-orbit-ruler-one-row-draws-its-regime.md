@@ -39,7 +39,7 @@ the opposite. Evidence: the brief's §1 to §6.
 4. **One bottom-left column (W2, W4, decision 7).** `HudStackBL` is a flex column anchored at the lower left of
    `/earth`, `/moon` and `/mars`: the "AS SEEN FROM YOU" readout (Moon, once resolved), the locate chip, the ruler,
    top to bottom, 8 px apart. Nothing is measured and nudged any more: the `--ruler-left` script is gone; the
-   footer lift (`--ruler-clear`, measured on the column) stays. On a phone only the readout stands above the scene's
+   footer lift (`--ruler-clear`) is gone with the footer (UXD-041). On a phone only the readout stands above the scene's
    bottom bar; the chip is the bar's first icon and the ruler the drawer's Ruler tab. One DOM instance of the chip
    (`hudTouch` picks the host; its test id is unique). The imagery card (`TierContextCard`) stays outside, as scene
    attribution, and clears the column by `--hud-stack-top`, the column's measured top edge, published on `<html>`.

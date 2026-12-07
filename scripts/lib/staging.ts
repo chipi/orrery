@@ -37,7 +37,7 @@ const SLOT_RE = /(^|\/)images\/([^/]+)\/[^/]+\/\d+(?:\.(?:1x1|4x3|16x9))?\.(?:jp
 /**
  * Redirect a shipped-tree gallery-slot destination into the staging
  * ground. Returns the path unchanged for anything that isn't a staged
- * category's gallery slot (textures/logos/thumbnails/legacy covers/etc).
+ * category's gallery slot (textures/thumbnails/legacy covers/etc).
  */
 export function toStagingDest(dest: string): string {
   const m = dest.match(SLOT_RE);

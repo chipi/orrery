@@ -132,12 +132,16 @@
       const h = el.clientHeight || 74;
       return { w, h, mid: h / 2, maxA: (h / 2) * 0.9 };
     };
+    // Set once the still frame exists (reduced motion): a resize clears the canvas, and while no
+    // audio plays no loop paints it again (the SCAN drawer sizes it on open: an empty box).
+    let still: (() => void) | null = null;
     const sizeToParent = () => {
       const dpr = window.devicePixelRatio || 1;
       const { w, h } = dims();
       el.width = Math.round(w * dpr);
       el.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      still?.();
     };
     sizeToParent();
     const ro = new ResizeObserver(sizeToParent);
@@ -218,7 +222,10 @@
 
     let animLoop;
     if (reduce && !playing) {
-      render(0.9);
+      still = () => {
+        if (!playing) render(0.9);
+      };
+      still();
       // Still animate while playing even under reduced-motion? No — respect
       // the pref; a paused static frame is the idle. Re-render on play via
       // a lightweight loop only while playing.

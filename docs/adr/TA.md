@@ -27,9 +27,9 @@ The subsystems of the production application, grouped by concern.
 
 **Router** — SvelteKit's built-in router using the History API. File-based routing in `src/routes/`. Clean URLs: `/explore`, `/fly?mission=curiosity`, `/missions?dest=MARS`. GitHub Pages deploy uses a `404.html` SPA-redirect workaround per ADR-014. See ADR-012, ADR-013.
 
-**Nav bar** (`src/lib/components/Nav.svelte`) — shared across every route, one 52 px bar (`--nav-bar-height`). The hamburger replaces the link row at ≤ 1023 px or on any touch device (the TV layout keeps the links). Right-hand cluster: audio tour, locale switcher (ADR-057), science lens, settings, and a More menu (High contrast, Share, Debug; drawer rows at ≤ 600 px) — 32 px on a fine pointer, 44 px on touch, one `.nav-btn` base ([UXD-016](../uxs/decisions/UXD-016-compact-nav-and-more-menu.md)).
+**Nav bar** (`src/lib/components/Nav.svelte`) — shared across every route, one 52 px bar (`--nav-bar-height`). The hamburger replaces the link row at ≤ 1159 px (≤ 1023 px before the STATIONS group, 2026-12-07) or on any touch device (the TV layout keeps the links). Right-hand cluster: audio tour, locale switcher (ADR-057), science lens, settings, and a More menu (High contrast, Share, Debug; drawer rows at ≤ 600 px) — 32 px on a fine pointer, 44 px on touch, one `.nav-btn` base ([UXD-016](../uxs/decisions/UXD-016-compact-nav-and-more-menu.md)).
 
-**Footer** (`src/routes/+layout.svelte`) — version chip linking to GitHub README, `/credits` link, `/library` link (ADR-051). Stays clear of bottom-of-page CTAs on mobile.
+**Footer** (`src/routes/+layout.svelte`) — one rule ([UXD-057](../uxs/decisions/UXD-057-one-footer-rule-scenes-have-none-their-links-sit-in-the-more-menu.md)): a text page ends with the link strip in the flow (version chip linking to GitHub, Credits, Library, Gallery, About, ADR-051); the full-screen scenes (`SCENE_FOOTER_ROUTES`) and the `/science` panes have no footer, their links are in the top bar's More menu (`Nav.svelte`) and the phone drawer. Touch has no strip; the drawer carries the links.
 
 **Right panel** (`src/lib/components/Panel.svelte`) — shared detail panel used by /explore, /missions, /moon, /mars, /earth, /iss, /tiangong, /fleet. Bottom sheet on mobile (per ADR-018), right drawer on desktop. Renders header, tab strip (OVERVIEW / TECHNICAL / GALLERY / LEARN / ANATOMY / FLIGHTS / SCIENCE — per-panel subset; the fleet panel's are OVERVIEW / MISSIONS / GALLERY / DETAIL, UXD-035), scrollable content, optional action footer.
 
@@ -63,7 +63,7 @@ The production app ships a set of user-facing routes (the core experience below;
 
 | Corpus | Count |
 | --- | --- |
-| User-facing routes (top-level) | **30** |
+| User-facing routes (top-level) | **31** |
 | Missions | **175** |
 | Fleet entries | **326** |
 | Science sections | **178** |
@@ -73,7 +73,7 @@ The production app ships a set of user-facing routes (the core experience below;
 | AJV schemas | **96** |
 | Essays | **13** |
 
-_Top-level routes: catalog · colophon · credits · earth · essays · explore · fleet · fly · gallery · iss · lab · learn · library · live · mars · mir · missions · moon · patches · plan · posters · privacy · programs · salyut-7 · science · skylab · sourcing · tiangong · venus · worlds_
+_Top-level routes: catalog · colophon · credits · earth · essays · explore · fleet · fly · gallery · iss · lab · learn · library · live · mars · mir · missions · moon · patches · plan · posters · privacy · programs · salyut-7 · science · skylab · sourcing · stations · tiangong · venus · worlds_
 
 <!-- GENERATED:corpus-counts:end -->
 
@@ -93,7 +93,7 @@ _Top-level routes: catalog · colophon · credits · earth · essays · explore 
 | `/mir` | Mir Explorer · the complete 1996 station, seven modules, Soyuz TM, Progress M and Space Shuttle Atlantis docked | ADR-048 / ADR-049 / ADR-050 / ADR-099 |
 | `/skylab` | Skylab Explorer · the station after its 1973 repair, five modules, an Apollo CSM docked | ADR-048 / ADR-049 / ADR-050 / ADR-102 |
 | `/salyut-7` | Salyut 7 Explorer · the complex of October 1985, Salyut 7 and Kosmos 1686, Soyuz T-14 docked | ADR-048 / ADR-049 / ADR-050 / ADR-103 |
-| `/science` | Science Encyclopedia · sections × 15 tabs (cosmology tab added RFC-039/WS-5b) · KaTeX · SVG diagrams · ?-chip deep-links · Cmd-K search (counts: generated block above) | PRD-008 / RFC-011 / ADR-034 / ADR-035 / ADR-036 |
+| `/science` | Science Encyclopedia · sections × 15 tabs (cosmology tab added RFC-039/WS-5b) · KaTeX · SVG diagrams · ?-chip deep-links · Cmd-K search (counts: generated block above) · nav: topic banner + topic sheet + tab strip on a phone, 64 px icon rail + "On this topic" card on a desktop, one `ScienceTopicGlyph` per topic (UXD-058) | PRD-008 / RFC-011 / ADR-034 / ADR-035 / ADR-036 |
 | `/fleet` | Spaceflight Fleet · entries × categories with bidirectional cross-refs (counts: generated block above); a GRID / LINE-UP view radiogroup on the FILTERS row (`?view=lineup&kind=launchers\|spacecraft`, the true-scale `FleetLineup`, FILTERS disabled while it is on; old `category=launcher&view=lineup` links still open it); the panel's one MISSIONS tab and the OVERVIEW count read `fleetMissionRows` (`src/lib/fleet-missions.ts`: flights ∪ linked missions, a link only where the mission exists, crew as names; no portraits or patches, ADR-053 amendment), the same list on `/fleet/<id>` (UXD-035) | PRD-012 / RFC-016 / ADR-052 / ADR-053 / ADR-054 |
 | `/lab` | Physics Lab · prerendered SPA over the pure kernel: goal picker (25 goals) + three views over ONE shared card-state owner — **Notebook** (default), **Canvas** (free-form wiring), **Ask** (LLM ask-box, allowlist-gated sign-in). `/lab/callback` is the OAuth redirect target. See §components "Physics Lab (v0.9)" | PRD-033 / RFC-037 / UXS-015 / ADR-087 / ADR-090 |
 | `/live` | Live feeds · pinned NASA ISS stream (click-to-load facade) + launch broadcasts time-gated off `$lib/launches` (link-out). Under the Catalog nav group. | PRD-031 / RFC-033 |
@@ -226,7 +226,7 @@ The fail-closed asset + outbound-link discipline that distinguishes Orrery from 
 
 **License waivers** (`static/data/license-waivers.json`) — per-image carve-outs for restricted-license partners (e.g., airandspacehistory.com per ADR-053 OQ-18).
 
-**Source logos** (`static/data/source-logos.json`) — 28 publisher logos with their license summary; rendered on `/credits` + `/library`.
+**Source logos** (`static/data/source-logos.json`) — publisher / agency sources with their license summary; rendered on `/credits` + `/library`. No organisation logos ship (operator 2026-12-07: logos are proprietary).
 
 `npm run fetch` chains `fetch-assets && build-image-provenance && build-link-provenance && check-learn-links && validate-data` so a refetch re-derives every manifest atomically. `npm run build` keeps only `validate-data` as the pre-hook.
 
@@ -346,9 +346,9 @@ The fail-closed asset + outbound-link discipline that distinguishes Orrery from 
 
 **Accent colour** — `src/lib/styles/tokens.css` (UX A3, UXD-001): one UI accent `--color-accent #5070ff` (+ `-hover`, `-soft`, `-edge`, `-strong`), `--color-state #889fe7` for rings, hover, status and small text on cards, `--color-focus`, `--color-ok` (green); `--color-accent-text` is an alias until after 0.9.9. No teal or cyan in the UI; Lab art, science diagrams and data colours keep theirs (`a3-keep` markers).
 
-**Type scale** — `src/lib/styles/tokens.css` (UX A1 / Q2): floor 11 px for all DOM and SVG UI text and the 2D UI canvases (`plan`, `SurfaceFlatPatch`, `surface-2d-map.ts`, `ConstellationFinder`, `InstrumentTiles`). `--size-label` 11 px at 60 % white, `--size-meta` 12, `--size-body` 14, `--size-lead` 16 (15 under 600 px width; upright Space Mono in panel overviews via the shared `.editorial` in `panel-tabs.css`), `--size-caption` 14. Crimson Pro italic is only for real quotes and photo captions. The /explore pin scenes' 3D sprite labels (`universe/*-scene.ts`) are one 12 px since slice C2 ([UXD-020](../uxs/decisions/UXD-020-explore-readability-pins-rings-labels.md)) and the 2D view's text is 11 px; the `/fly` 2D canvas labels are 11 px too since slice G2 (UXD-043; `FLY_2D_STYLE.label`, not measured by the spec); canvas / WebGL text outside the floor and not measured: the solar scene's own sprite labels (`explore-scene-host.ts`), `three-label.ts`; science charts (CausalityMap, HrDiagram, MassPeriodChart), Lab canvases and figures, the station blueprint texture, `static/` diagrams and dev tools keep their own sizes. Decision record: `docs/uxs/decisions/UXD-002-type-scale-and-the-11px-floor.md`. Guarded by `tests/e2e/type-floor.spec.ts`. **Page shell** (UX A2, [UXD-012](../uxs/decisions/UXD-012-one-page-shell.md)): every text page takes its container, title, lead and section label from `src/lib/styles/page-shell.css`; no page redefines them or adds `--nav-height` padding; guarded by `tests/e2e/page-shell.spec.ts`. **Chip** (UX A4, [UXD-014](../uxs/decisions/UXD-014-one-chip-and-filter.md)): every toggle, filter, choice and HUD action is a `<Chip>` drawn by `src/lib/styles/chip.css` (30 px fine / 44 px coarse, 4 px corners, one active look, `--chip-tint` on the Worlds); no page defines its own chip rules; guarded by `tests/e2e/chip.spec.ts`.
+**Type scale** — `src/lib/styles/tokens.css` (UX A1 / Q2): floor 11 px for all DOM and SVG UI text and the 2D UI canvases (`plan`, `SurfaceFlatPatch`, `surface-2d-map.ts`, `ConstellationFinder`, `InstrumentTiles`). `--size-label` 11 px at 60 % white, `--size-meta` 12, `--size-body` 14, `--size-lead` 16 (15 under 600 px width; upright Space Mono in panel overviews via the shared `.editorial` in `panel-tabs.css`), `--size-caption` 14. Long reading text (essays, science prose) is Inter, `--font-reading` ([UXD-056](../uxs/decisions/UXD-056-reading-font-inter.md)); italic Inter is only for real quotes and photo captions. The /explore pin scenes' 3D sprite labels (`universe/*-scene.ts`) are one 12 px since slice C2 ([UXD-020](../uxs/decisions/UXD-020-explore-readability-pins-rings-labels.md)) and the 2D view's text is 11 px; the `/fly` 2D canvas labels are 11 px too since slice G2 (UXD-043; `FLY_2D_STYLE.label`, not measured by the spec); canvas / WebGL text outside the floor and not measured: the solar scene's own sprite labels (`explore-scene-host.ts`), `three-label.ts`; science charts (CausalityMap, HrDiagram, MassPeriodChart), Lab canvases and figures, the station blueprint texture, `static/` diagrams and dev tools keep their own sizes. Decision record: `docs/uxs/decisions/UXD-002-type-scale-and-the-11px-floor.md`. Guarded by `tests/e2e/type-floor.spec.ts`. **Page shell** (UX A2, [UXD-012](../uxs/decisions/UXD-012-one-page-shell.md)): every text page takes its container, title, lead and section label from `src/lib/styles/page-shell.css`; no page redefines them or adds `--nav-height` padding; guarded by `tests/e2e/page-shell.spec.ts`. **Chip** (UX A4, [UXD-014](../uxs/decisions/UXD-014-one-chip-and-filter.md)): every toggle, filter, choice and HUD action is a `<Chip>` drawn by `src/lib/styles/chip.css` (30 px fine / 44 px coarse, 4 px corners, one active look, `--chip-tint` on the Worlds); no page defines its own chip rules; guarded by `tests/e2e/chip.spec.ts`.
 
-**Font + script strategy** — Wave 1 (Latin + Cyrillic) uses bundled Inter + Crimson Pro per ADR-032. Wave 2 CJK uses Noto Sans CJK + Noto Serif CJK per ADR-044. Arabic uses Noto Sans Arabic + RTL `dir="rtl"` per ADR-045. Serbian Cyrillic gates the font load per ADR-043.
+**Font + script strategy** — Wave 1 (Latin + Cyrillic) uses bundled Inter (the reading face, [UXD-056](../uxs/decisions/UXD-056-reading-font-inter.md), which supersedes ADR-032's Crimson Pro) with Bebas Neue and Space Mono. Wave 2 CJK uses the system sans (Noto Sans CJK) per ADR-044; no serif is bundled or mapped. Arabic uses Noto Sans Arabic + RTL `dir="rtl"` per ADR-045. Serbian Cyrillic gates the font load per ADR-043.
 
 ### Test infrastructure
 
@@ -728,11 +728,11 @@ Additive — a non-matching locale never *hides* a link, only re-orders. Native-
 
 ### Pipeline 6 — Source logos (`static/data/source-logos.json`)
 
-**Goal:** display a recognisable publisher logo + license summary next to every external source on `/credits` and `/library`.
+**Goal:** display the source name + license summary next to every external source on `/credits` and `/library`. No organisation logos ship (operator 2026-12-07: logos are proprietary).
 
 28 entries at v0.6: nasa, esa, roscosmos, cnsa, jaxa, isro, kari, mbrsc, csa, asi, spx, blueorigin, wikipedia, wikimedia, commons, britannica, planetary-society, airandspacehistory, history-nasa, etc.
 
-Each entry: logo path (`/images/source-logos/<id>.svg`), display name, license summary, base URL pattern. Used by `LinkCredit.svelte` + `/credits` route.
+Each entry: id, display name, kind, url, license summary, base URL pattern. Used by `LinkCredit.svelte` + `/credits` route.
 
 ### Pipeline 7 — Diagram authoring (`scripts/validate-diagrams.ts`)
 
@@ -1023,7 +1023,7 @@ Non-negotiables. Cannot be changed without a new ADR that explicitly supersedes 
 
 - **No hidden business logic in the data client.** Parsed JSON is returned as fetched, except for **documented** shallow merges (locale overlays per ADR-017 / ADR-054). Filtering, sorting, physics live at call sites. The client is not an ORM.
 
-- **No runtime third-party URLs.** All external assets (fonts, textures, logos, mission imagery, fleet imagery, crew portraits) are resolved at build time. The production bundle fetches nothing from external URLs at runtime. See ADR-016, ADR-046.
+- **No runtime third-party URLs.** All external assets (fonts, textures, mission imagery, fleet imagery, crew portraits) are resolved at build time. The production bundle fetches nothing from external URLs at runtime. See ADR-016, ADR-046.
 
 - **Mobile-first.** All UI components designed at mobile size first. Base CSS targets viewports below 768px. Desktop is a progressive enhancement. See ADR-018.
 

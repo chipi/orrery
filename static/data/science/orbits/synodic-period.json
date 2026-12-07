@@ -6,10 +6,6 @@
   "diagram_quality": "polished",
   "see_in_app": [
     {
-      "route": "/lab",
-      "context_key": "The Physics Lab's launch-window lesson computes the synodic period from the two orbital periods and the required lead angle"
-    },
-    {
       "route": "/plan",
       "context_key": "Plan an interplanetary trip and see the window the synodic clock opens"
     }

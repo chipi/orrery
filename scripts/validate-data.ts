@@ -50,6 +50,14 @@ import {
   serialize,
   MANIFEST_PATH as ENTITY_THUMBS_PATH,
 } from './build-entity-thumbs.ts';
+import {
+  buildLabLinks,
+  buildLabTitles,
+  serializeLabLinks,
+  LAB_LINKS_PATH,
+  LAB_TITLE_LOCALES,
+  labTitlesPath,
+} from './build-lab-science-links.ts';
 
 const DATA_ROOT = 'static/data';
 
@@ -2052,7 +2060,6 @@ if (!existsSync(VIDEO_PROVENANCE_PATH)) {
 //   1. Every text-sources license_short must be in the allowlist or
 //      have a matching license-waivers row (or be Orrery-Original).
 //   2. Every source-logos `id` must be unique.
-//   3. Every source-logos `logo_path` (when set) must exist under static/.
 // ──────────────────────────────────────────────────────────────────────
 
 let credBomFailed = 0;
@@ -2089,11 +2096,10 @@ if (existsSync(TEXT_SOURCES_PATH)) {
 const SOURCE_LOGOS_PATH = join(DATA_ROOT, 'source-logos.json');
 if (existsSync(SOURCE_LOGOS_PATH)) {
   console.log('\nValidating source-logos integrity (ADR-046 Milestone D)...');
-  type LogoRow = { id: string; logo_path?: string };
+  type LogoRow = { id: string };
   const data = JSON.parse(readFileSync(SOURCE_LOGOS_PATH, 'utf8')) as { sources: LogoRow[] };
   const seen = new Set<string>();
   let dupes = 0;
-  let missing = 0;
   for (const s of data.sources) {
     if (seen.has(s.id)) {
       dupes++;
@@ -2101,17 +2107,10 @@ if (existsSync(SOURCE_LOGOS_PATH)) {
     } else {
       seen.add(s.id);
     }
-    if (s.logo_path) {
-      const onDisk = join('static', s.logo_path.replace(/^\//, ''));
-      if (!existsSync(onDisk)) {
-        missing++;
-        console.error(`  ✗ ${s.id}: logo_path '${s.logo_path}' not found at ${onDisk}`);
-      }
-    }
   }
-  credBomFailed += dupes + missing;
-  if (dupes + missing === 0) {
-    console.log(`  ✓ ${data.sources.length} source-logo entries — ids unique, logo files on disk`);
+  credBomFailed += dupes;
+  if (dupes === 0) {
+    console.log(`  ✓ ${data.sources.length} source-logo entries — ids unique`);
   }
 }
 
@@ -2547,7 +2546,7 @@ console.log('\nValidating image-pipeline v2 manifests (image-vision + image-cura
       let bad = 0;
       for (const [p, e] of Object.entries(m.entries)) {
         if (typeof e.score !== 'number' || e.score < 0 || e.score > 10) bad++;
-        // Any leading `/` path is fine — corpus includes /images/, /textures/, /logos/
+        // Any leading `/` path is fine — corpus includes /images/, /textures/
         if (!p.startsWith('/')) bad++;
       }
       if (bad > 0) problems.push(`image-vision.json: ${bad} malformed entries`);
@@ -2707,6 +2706,38 @@ let entityThumbsFailed = 0;
   } else {
     for (const p of problems) console.log(`  ✗ ${p}`);
     entityThumbsFailed = problems.length;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// Science <-> Lab links. static/data/science/_lab-links.json (read by /science/[tab]/[section]) is
+// generated from the Lab registry's citationKey / alsoScience by scripts/build-lab-science-links.ts;
+// a stale file would show the wrong cards on a section page.
+console.log('\nValidating the science <-> Lab link index (_lab-links.json)...');
+let labLinksFailed = 0;
+{
+  try {
+    const links = buildLabLinks();
+    if (
+      !existsSync(LAB_LINKS_PATH) ||
+      readFileSync(LAB_LINKS_PATH, 'utf-8') !== serializeLabLinks(links)
+    ) {
+      console.log(`  ✗ ${LAB_LINKS_PATH} is stale — re-run: npm run build-lab-science-links`);
+      labLinksFailed = 1;
+    } else {
+      console.log(`  ✓ _lab-links.json is current (${Object.keys(links).length} sections)`);
+    }
+    for (const locale of LAB_TITLE_LOCALES) {
+      const path = labTitlesPath(locale);
+      const want = JSON.stringify(buildLabTitles(links, locale), null, 2) + '\n';
+      if (!existsSync(path) || readFileSync(path, 'utf-8') !== want) {
+        console.log(`  ✗ ${path} is stale — re-run: npm run build-lab-science-links`);
+        labLinksFailed = 1;
+      }
+    }
+  } catch (err) {
+    console.log(`  ✗ lab-links check error: ${(err as Error).message}`);
+    labLinksFailed = 1;
   }
 }
 
@@ -3111,6 +3142,7 @@ if (
     imagePipelineFailed +
     surfaceHotspotVariantFailed +
     entityThumbsFailed +
+    labLinksFailed +
     overlayFailed +
     audioFailed +
     episodeSourcesFailed +

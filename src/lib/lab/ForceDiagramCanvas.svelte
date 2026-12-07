@@ -1,57 +1,73 @@
 <!--
-  ForceDiagramCanvas — the canvas "hero" for the force-diagram figure (v0.9 phase 2). Lifts the
-  free-body diagram behind launch-a-rocket (thrust vs weight) and the lander goals. The body
-  glows at the centre; each force vector grows out on draw-in with an additive glow + arrowhead.
+  ForceDiagramCanvas — the force-diagram figure (v0.9.13 Phase 1 proof of the new figure kit).
+  A body drawn from its mass (a block that grows with kg, or the rocket glyph), force arrows on a
+  STATED scale (not normalised to the biggest force), and, when the kernel supplies it, the net
+  acceleration as its own arrow. When the spec names a `drag` input the arrow tip is a handle: drag
+  it (pointer) or focus it (arrow keys) and the same cell the Card's <input> edits changes, so the
+  Card inputs stay the accessible path. Resolution-independent canvas inside a FigureFrame; the
+  footer, title and readouts are DOM text. Read-only when no `onInput` is passed (Ask transcript).
 -->
 <script lang="ts">
-  import type { FigureSpec } from '$lib/physics/spec';
-  import { fidelityLabel } from './figure-style';
+  import { untrack } from 'svelte';
+  import { getLocale } from '$lib/paraglide/runtime';
+  import { fidelityLabel, figureRoles, rgbOf, type FigureRoles } from './figure-style';
   import {
-    HERO_W as W,
-    HERO_H as H,
-    HERO_DPR as DPR,
-    heroBackground,
-    heroVignette,
-    heroGlow,
-    drawHonestyLine,
-    heroDrawIn,
+    mountScene,
+    prefersReducedMotion,
+    sceneFont,
+    type Scene,
+    type SceneSize,
   } from './hero-canvas';
+  import { drawRocket } from './figure-glyphs';
+  import { fmtQuantity, ltr } from './figure-format';
+  import {
+    arrowFraction,
+    arrowTip,
+    dragToInput,
+    forceLayout,
+    nudgeInput,
+    type ForceDiagram,
+    type ForceLayout,
+  } from './force-scene';
+  import FigureFrame from './FigureFrame.svelte';
 
-  type ForceDiagram = Extract<FigureSpec, { kind: 'force-diagram' }>;
   type Props = {
     figure: ForceDiagram;
     t: (key: string, params?: Record<string, string | number>) => string;
     ariaLabelKey?: string;
+    /** Writes a Card input; absent = the figure is read-only. */
+    onInput?: (key: string, value: number | string) => void;
+    /** Inputs fed by a wire: the handle must not fight the wire. */
+    lockedKeys?: string[];
+    /** The host already shows the assumptions (the Card row), so the frame footer omits them. */
+    hideAssumptions?: boolean;
   };
-  let { figure, t, ariaLabelKey }: Props = $props();
+  let {
+    figure,
+    t,
+    ariaLabelKey,
+    onInput,
+    lockedKeys = [],
+    hideAssumptions = false,
+  }: Props = $props();
 
-  const cx = W / 2;
-  const cy = H / 2 - 8;
-  const BODY_R = 18;
-  const ARROW = 78; // px for the largest force
-  const LANE = 26; // side-by-side separation for collinear forces (FB1a legibility)
-  // Distinct hue per force so vectors read apart from each other AND from the body
-  // (operator FB1a: "forces different colours than bodies, do not overlap"). Direction
-  // is still geometry; colour now distinguishes WHICH force, not fidelity. Colour is
-  // keyed by the force's IDENTITY (labelKey), never its array position — weight is the
-  // same hue on every figure; an unknown force hashes into the palette.
-  const FORCE_PALETTE = ['#4ecdc4', '#ffc850', '#ff7a6b', '#8ab4ff', '#9be07a', '#c88bff']; // a3-keep: Lab figure art, palette review at the end
-  const FORCE_COLORS: Record<string, string> = {
-    'lab.vec.thrust': '#4ecdc4', // a3-keep: Lab figure art, palette review at the end
-    'lab.vec.weight': '#ffc850',
-    'lab.vec.applied-force': '#8ab4ff',
-  };
-  function forceColor(labelKey: string): string {
-    const fixed = FORCE_COLORS[labelKey];
-    if (fixed) return fixed;
-    let h = 0;
-    for (let i = 0; i < labelKey.length; i += 1) h = (h * 31 + labelKey.charCodeAt(i)) >>> 0;
-    return FORCE_PALETTE[h % FORCE_PALETTE.length];
-  }
-  function hexRgb(hex: string): string {
-    const n = parseInt(hex.slice(1), 16);
-    return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
-  }
+  const locale = getLocale();
+
+  let canvas = $state<HTMLCanvasElement | null>(null);
+  let size = $state<{ w: number; h: number }>({ w: 0, h: 0 });
+  let frozenScale = $state<number | undefined>(undefined);
+  let scene: Scene | null = null;
+  let hasAnimated = false;
+
+  const layout = $derived<ForceLayout | null>(
+    size.w > 0 ? forceLayout(figure, size.w, size.h, frozenScale) : null,
+  );
+  const drag = $derived(figure.drag);
+  const editable = $derived(!!drag && !!onInput && !lockedKeys.includes(drag.inputKey));
+  const handleVec = $derived(drag && layout ? layout.vectors[drag.vectorIndex] : undefined);
+
+  const horizontal = $derived(figure.vectors.every((v) => Math.abs(v.dir.y) < 0.5));
+  const aspect = $derived(horizontal ? 4 / 3 : 1.1);
 
   const provenanceText = $derived(
     `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
@@ -59,133 +75,450 @@
   const assumptionsText = $derived(
     figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
   );
-  const ariaLabel = $derived(ariaLabelKey ? t(ariaLabelKey) : `Force diagram · ${provenanceText}`);
 
-  let canvas = $state<HTMLCanvasElement | null>(null);
-  let hasAnimated = false;
+  const fmtN = (n: number): string => fmtQuantity(n, 'N', locale, { prefix: true });
+  const fmtMass = (m: number): string => fmtQuantity(m, 'kg', locale);
+  const fmtAccel = (a: number): string => fmtQuantity(a, 'm/s2', locale);
 
-  function draw(ctx: CanvasRenderingContext2D, progress: number): void {
-    heroBackground(ctx, cx, cy);
+  const title = $derived(t('lab.fig.title-forces', { body: t(figure.bodyLabelKey) }));
+  const accelText = $derived(
+    figure.accelMs2 === undefined
+      ? ''
+      : figure.accelMs2 > 0
+        ? fmtAccel(figure.accelMs2)
+        : t('lab.fig.no-accel'),
+  );
+  const alt = $derived(
+    ariaLabelKey
+      ? t(ariaLabelKey)
+      : [
+          title,
+          ...figure.vectors.map((v) => `${t(v.labelKey)} ${fmtN(v.magN)}`),
+          ...(figure.massKg !== undefined
+            ? [`${t('lab.fig.mass')} ${fmtMass(figure.massKg)}`]
+            : []),
+          ...(accelText ? [`${t('lab.fig.accel')} ${accelText}`] : []),
+        ].join('. '),
+  );
+  const readouts = $derived([
+    ...(figure.massKg !== undefined
+      ? [{ label: t('lab.fig.mass'), value: ltr(fmtMass(figure.massKg)) }]
+      : []),
+    ...(accelText
+      ? [{ label: t('lab.fig.accel'), value: figure.accelMs2 ? ltr(accelText) : accelText }]
+      : []),
+    ...(layout
+      ? [
+          {
+            label: t('lab.fig.scale'),
+            value: t('lab.fig.scale-value', { value: ltr(fmtN(layout.scaleN)) }),
+          },
+        ]
+      : []),
+  ]);
 
-    const maxMag = Math.max(...figure.vectors.map((v) => v.magN), 1);
-
-    // Body FIRST (behind the vectors), in a NEUTRAL colour so the coloured forces read
-    // against it (FB1a). It's the thing the forces act on, not another vector.
-    heroGlow(ctx, cx, cy, BODY_R * 1.8, '210,225,255', 0.22);
-    ctx.fillStyle = '#0b0f1c';
-    ctx.strokeStyle = '#c8d2e6';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(cx, cy, BODY_R, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.textAlign = 'center';
-    ctx.font = "8px 'Space Mono', monospace";
-    ctx.fillStyle = 'rgba(200,210,230,0.9)';
-    ctx.fillText(t(figure.bodyLabelKey), cx, cy + 3);
-
-    // Fan ONLY forces that share a direction (two upward forces sit side-by-side); a
-    // unique-direction force stays centred on the body (FB1a — the common thrust/weight
-    // pair reads as a clean vertical axis, not shifted off-centre).
-    const dirKey = (vv: (typeof figure.vectors)[number]) =>
-      `${Math.round(vv.dir.x * 100)},${Math.round(vv.dir.y * 100)}`;
-    const groups = new Map<string, number[]>();
-    figure.vectors.forEach((vv, idx) => {
-      const k = dirKey(vv);
-      (groups.get(k) ?? groups.set(k, []).get(k)!).push(idx);
-    });
-
-    ctx.lineCap = 'round';
-    figure.vectors.forEach((v, i) => {
-      const color = forceColor(v.labelKey);
-      const rgb = hexRgb(color);
-      const len = (v.magN / maxMag) * ARROW * progress;
-      // canvas dir (y flips): data y is up, canvas y is down.
-      const dcx = v.dir.x;
-      const dcy = -v.dir.y;
-      // Start OUTSIDE the body along the force direction (never pierce it), and fan
-      // same-direction forces apart along the perpendicular so they sit next to each other.
-      const perpX = -dcy;
-      const perpY = dcx;
-      const grp = groups.get(dirKey(v))!;
-      const lane = (grp.indexOf(i) - (grp.length - 1) / 2) * LANE;
-      const ox = cx + dcx * (BODY_R + 4) + perpX * lane;
-      const oy = cy + dcy * (BODY_R + 4) + perpY * lane;
-      const x2 = ox + dcx * len;
-      const y2 = oy + dcy * len;
-
-      // glow underlay (this force's own hue)
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.strokeStyle = `rgba(${rgb},0.28)`;
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(ox, oy);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-      ctx.restore();
-
-      // shaft
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(ox, oy);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-
-      // arrowhead
-      if (len > 6) {
-        const ang = Math.atan2(y2 - oy, x2 - ox);
-        const hl = 10;
-        const ha = 0.42;
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.moveTo(x2, y2);
-        ctx.lineTo(x2 - hl * Math.cos(ang - ha), y2 - hl * Math.sin(ang - ha));
-        ctx.lineTo(x2 - hl * Math.cos(ang + ha), y2 - hl * Math.sin(ang + ha));
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      // label beyond the tip along the vector, with a dark halo so it never gets lost
-      // against a vector or the body (FB1a: labels not overlapped, bigger margin).
-      const off = 20;
-      const lx = x2 + dcx * off;
-      const ly = y2 + dcy * off + 3;
-      ctx.globalAlpha = Math.max(0, Math.min(1, (progress - 0.5) / 0.5));
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = 'rgba(4,4,12,0.9)';
-      ctx.strokeText(t(v.labelKey), lx, ly);
-      ctx.fillStyle = color;
-      ctx.fillText(t(v.labelKey), lx, ly);
-      ctx.globalAlpha = 1;
-    });
-
-    heroVignette(ctx, cx, cy);
-    drawHonestyLine(ctx, provenanceText, assumptionsText);
+  // ─── colour by force IDENTITY (labelKey), never array position ─────────────────────────────
+  function forceColor(key: string, r: FigureRoles): string {
+    if (key === 'lab.vec.thrust') return r.ok;
+    if (key === 'lab.vec.weight') return r.warm;
+    if (key === 'lab.vec.applied-force') return r.input;
+    const palette = [r.input, r.ok, r.warm, r.cool, r.danger, r.ink];
+    let h = 0;
+    for (let i = 0; i < key.length; i += 1) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+    return palette[h % palette.length];
   }
 
+  // ─── tweened arrow fractions (a value change slides the arrow; drag and reduced motion snap) ─
+  let shown: { vec: number[]; acc: number } | null = null;
+  let goal = { vec: [] as number[], acc: 0 };
+  let tweening = false;
+  let dragging = false;
+
+  function targets(l: ForceLayout): { vec: number[]; acc: number } {
+    return {
+      vec: l.vectors.map((v) => arrowFraction(v.mag, l.scaleN)),
+      acc: l.accel ? arrowFraction(l.accel.value, l.accel.scale) : 0,
+    };
+  }
+
+  function chase(): void {
+    if (!scene || tweening || !shown) return;
+    tweening = true;
+    const sc = scene;
+    sc.animate((dt) => {
+      const k = 1 - Math.exp(-dt / 0.07);
+      let moving = false;
+      const s = shown!;
+      for (let i = 0; i < goal.vec.length; i += 1) {
+        s.vec[i] += (goal.vec[i] - s.vec[i]) * k;
+        if (Math.abs(goal.vec[i] - s.vec[i]) > 0.002) moving = true;
+        else s.vec[i] = goal.vec[i];
+      }
+      s.acc += (goal.acc - s.acc) * k;
+      if (Math.abs(goal.acc - s.acc) > 0.002) moving = true;
+      else s.acc = goal.acc;
+      sc.redraw();
+      if (!moving) tweening = false;
+      return moving;
+    });
+  }
+
+  // ─── drawing ───────────────────────────────────────────────────────────────────────────────
+  function arrow(
+    ctx: CanvasRenderingContext2D,
+    ox: number,
+    oy: number,
+    x2: number,
+    y2: number,
+    color: string,
+    width: number,
+  ): void {
+    const rgb = rgbOf(color);
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = `rgba(${rgb},0.26)`;
+    ctx.lineWidth = width + 4;
+    ctx.beginPath();
+    ctx.moveTo(ox, oy);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.restore();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(ox, oy);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    if (Math.hypot(x2 - ox, y2 - oy) > 8) {
+      const ang = Math.atan2(y2 - oy, x2 - ox);
+      const hl = 10;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+      ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  /** Two lines (name, value) with a dark halo, anchored by `align` at (x, y of the first baseline). */
+  function label(
+    ctx: CanvasRenderingContext2D,
+    name: string,
+    value: string,
+    x: number,
+    y: number,
+    align: 'left' | 'right' | 'center',
+    color: string,
+    w: number,
+    alpha: number,
+  ): void {
+    ctx.font = sceneFont(11);
+    const width = Math.max(ctx.measureText(name).width, ctx.measureText(value).width);
+    let ax = x;
+    let al = align;
+    // keep the block inside the canvas: flip or clamp
+    if (al === 'left' && ax + width > w - 4) ax = Math.max(4, w - 4 - width);
+    if (al === 'right' && ax - width < 4) {
+      al = 'left';
+      ax = 4;
+    }
+    if (al === 'center') ax = Math.min(Math.max(ax, width / 2 + 4), w - 4 - width / 2);
+    ctx.textAlign = al;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(4,4,12,0.9)';
+    ctx.lineJoin = 'round';
+    ctx.strokeText(name, ax, y);
+    ctx.strokeText(value, ax, y + 14);
+    ctx.fillStyle = color;
+    ctx.fillText(name, ax, y);
+    ctx.fillStyle = 'rgba(232,236,248,0.95)';
+    ctx.fillText(value, ax, y + 14);
+    ctx.globalAlpha = 1;
+  }
+
+  function draw(ctx: CanvasRenderingContext2D, sz: SceneSize, progress: number): void {
+    const l = layout;
+    if (!l) return;
+    const r = figureRoles();
+    const { w } = sz;
+    if (l.kind === 'ground') {
+      ctx.strokeStyle = r.axis;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(0, l.groundY + 0.5);
+      ctx.lineTo(w, l.groundY + 0.5);
+      ctx.stroke();
+      ctx.strokeStyle = r.grid;
+      ctx.beginPath();
+      for (let x = 6; x < w; x += 14) {
+        ctx.moveTo(x, l.groundY + 1);
+        ctx.lineTo(x - 7, l.groundY + 9);
+      }
+      ctx.stroke();
+    }
+
+    // body — drawn FIRST so the coloured forces read against it
+    if (l.rocket) {
+      drawRocket(ctx, l.bodyCx, l.bodyCy, l.bodyHalfH * 2, { ink: r.text, warm: r.warm });
+    } else {
+      ctx.fillStyle = '#0b0f1c';
+      ctx.strokeStyle = 'rgba(200,210,230,0.85)';
+      ctx.lineWidth = 1.5;
+      const bx = l.bodyCx - l.bodyHalfW;
+      const by = l.bodyCy - l.bodyHalfH;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, l.bodyHalfW * 2, l.bodyHalfH * 2, 4);
+      ctx.fill();
+      ctx.stroke();
+      if (figure.massKg !== undefined) {
+        const text = fmtMass(figure.massKg);
+        ctx.font = sceneFont(11);
+        if (ctx.measureText(text).width <= l.bodyHalfW * 2 - 6) {
+          ctx.textAlign = 'center';
+          ctx.fillStyle = 'rgba(232,236,248,0.92)';
+          ctx.fillText(text, l.bodyCx, l.bodyCy + 4);
+        }
+      }
+    }
+
+    const s = shown ?? goal;
+    ctx.lineCap = 'round';
+
+    // acceleration: its own arrow on its own stated scale, tied to the body by a dotted guide
+    if (l.accel) {
+      const a = l.accel;
+      const tip = arrowTip(a, s.acc * progress);
+      ctx.save();
+      ctx.setLineDash([2, 4]);
+      ctx.strokeStyle = r.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(l.bodyCx, l.bodyCy);
+      ctx.lineTo(a.ox, a.oy);
+      ctx.stroke();
+      ctx.restore();
+      arrow(ctx, a.ox, a.oy, tip.x, tip.y, r.cool, 2.5);
+      const horiz = Math.abs(a.dx) >= Math.abs(a.dy);
+      const name = t('lab.fig.accel');
+      const value = fmtAccel(a.value);
+      if (horiz) {
+        label(ctx, name, value, a.ox, a.oy - 24, 'left', r.cool, w, Math.min(1, progress * 2));
+      } else {
+        label(
+          ctx,
+          name,
+          value,
+          a.ox + 12,
+          (a.oy + tip.y) / 2 - 2,
+          'left',
+          r.cool,
+          w,
+          Math.min(1, progress * 2),
+        );
+      }
+    }
+
+    l.vectors.forEach((v, i) => {
+      const color = forceColor(v.labelKey, r);
+      const tip = arrowTip(v, (s.vec[i] ?? 0) * progress);
+      arrow(ctx, v.ox, v.oy, tip.x, tip.y, color, 3);
+      const horiz = Math.abs(v.dx) >= Math.abs(v.dy);
+      const name = t(v.labelKey);
+      const value = fmtN(v.mag);
+      const al = Math.min(1, progress * 2);
+      if (horiz) {
+        label(ctx, name, value, v.ox, v.oy - 30, v.dx >= 0 ? 'left' : 'right', color, w, al);
+      } else {
+        const my = (v.oy + tip.y) / 2 - 6;
+        label(ctx, name, value, v.ox + 12, my, 'left', color, w, al);
+      }
+    });
+
+    // the handle on the draggable arrow's tip
+    if (editable && handleVec && drag) {
+      const tip = arrowTip(handleVec, (s.vec[drag.vectorIndex] ?? 0) * progress);
+      ctx.fillStyle = 'rgba(4,4,12,0.92)';
+      ctx.strokeStyle = r.input;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(tip.x, tip.y, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(tip.x, tip.y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = r.input;
+      ctx.fill();
+    }
+  }
+
+  // Mount once per canvas; draw reads layout/figure but must not subscribe this effect to them.
   $effect(() => {
     const el = canvas;
     if (!el) return;
-    const ctx = el.getContext('2d');
-    if (!ctx) return;
-    void figure;
-    const cleanup = heroDrawIn(ctx, (p) => draw(ctx, p), { animate: !hasAnimated, duration: 0.9 });
-    hasAnimated = true;
-    return cleanup;
+    return untrack(() => {
+      const sc = mountScene(el, {
+        draw,
+        drawIn: !hasAnimated,
+        duration: 0.9,
+        onSize: (s) => {
+          size = { w: s.w, h: s.h };
+        },
+      });
+      hasAnimated = true;
+      scene = sc;
+      return () => {
+        sc?.destroy();
+        if (scene === sc) scene = null;
+      };
+    });
   });
+
+  // Follow the data: retarget the arrows (tween, or snap), then repaint.
+  $effect(() => {
+    const l = layout;
+    void figure;
+    if (!l || !scene) return;
+    goal = targets(l);
+    if (
+      !shown ||
+      shown.vec.length !== goal.vec.length ||
+      dragging ||
+      untrack(() => prefersReducedMotion())
+    ) {
+      shown = { vec: [...goal.vec], acc: goal.acc };
+    } else {
+      chase();
+    }
+    scene.redraw();
+  });
+
+  // ─── the handle: pointer drag + keyboard slider ────────────────────────────────────────────
+  let grab = 0; // px along the arrow between the pointer and the tip at pointerdown
+
+  function pointerAlong(e: PointerEvent): { x: number; y: number } | null {
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+
+  function onDown(e: PointerEvent): void {
+    if (!layout || !handleVec || !drag) return;
+    const p = pointerAlong(e);
+    if (!p) return;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    frozenScale = layout.scaleN;
+    dragging = true;
+    const tipNow = arrowTip(handleVec, arrowFraction(handleVec.mag, layout.scaleN));
+    grab = (p.x - tipNow.x) * handleVec.dx + (p.y - tipNow.y) * handleVec.dy;
+    e.preventDefault();
+  }
+
+  // pointermove can arrive faster than frames (120 Hz screens, a throttled phone): keep only the
+  // latest point and apply it once per frame, so a drag costs one recompute + redraw per frame.
+  let pending: { x: number; y: number } | null = null;
+  let moveRaf = 0;
+
+  function applyMove(): void {
+    moveRaf = 0;
+    const p = pending;
+    pending = null;
+    if (!p || !dragging || !layout || !handleVec || !drag || !onInput) return;
+    const q = { x: p.x - handleVec.dx * grab, y: p.y - handleVec.dy * grab };
+    onInput(drag.inputKey, dragToInput(handleVec, q, layout.scaleN, drag));
+  }
+
+  function onMove(e: PointerEvent): void {
+    if (!dragging) return;
+    pending = pointerAlong(e);
+    if (pending && !moveRaf) moveRaf = requestAnimationFrame(applyMove);
+  }
+
+  function onUp(): void {
+    if (moveRaf) cancelAnimationFrame(moveRaf);
+    applyMove(); // the last point still lands
+    dragging = false;
+    frozenScale = undefined;
+  }
+  $effect(() => () => {
+    if (moveRaf) cancelAnimationFrame(moveRaf);
+  });
+
+  function onKey(e: KeyboardEvent): void {
+    if (!layout || !handleVec || !drag || !onInput) return;
+    const next = nudgeInput(e.key, e.shiftKey, handleVec.mag / drag.perUnit, layout.scaleN, drag);
+    if (next === null) return;
+    e.preventDefault();
+    onInput(drag.inputKey, next);
+  }
+
+  const handlePos = $derived(
+    layout && handleVec ? arrowTip(handleVec, arrowFraction(handleVec.mag, layout.scaleN)) : null,
+  );
 </script>
 
-<div role="img" aria-label={ariaLabel}>
-  <canvas bind:this={canvas} width={W * DPR} height={H * DPR} class="fd-canvas"></canvas>
-</div>
+<FigureFrame
+  {title}
+  ariaLabel={alt}
+  provenance={provenanceText}
+  assumptions={hideAssumptions ? '' : assumptionsText}
+  {readouts}
+  hint={editable ? t('lab.fig.drag-hint') : ''}
+  {aspect}
+>
+  {#snippet plot()}
+    <canvas bind:this={canvas} class="fd-canvas"></canvas>
+  {/snippet}
+  {#snippet overlay()}
+    {#if editable && handlePos && handleVec && drag && layout}
+      <!-- a 44 px target over the canvas handle; the Card's input stays the primary way to set the value -->
+      <div
+        class="fd-handle"
+        role="slider"
+        tabindex="0"
+        aria-label={t('lab.fig.handle-aria', { name: t(handleVec.labelKey) })}
+        aria-orientation={Math.abs(handleVec.dx) >= Math.abs(handleVec.dy)
+          ? 'horizontal'
+          : 'vertical'}
+        aria-valuemin={(drag.min ?? 0) * drag.perUnit}
+        aria-valuemax={layout.scaleN}
+        aria-valuenow={handleVec.mag}
+        aria-valuetext={fmtN(handleVec.mag)}
+        style:left="{Math.min(Math.max(handlePos.x, 22), size.w - 22)}px"
+        style:top="{Math.min(Math.max(handlePos.y, 22), size.h - 22)}px"
+        onpointerdown={onDown}
+        onpointermove={onMove}
+        onpointerup={onUp}
+        onpointercancel={onUp}
+        onkeydown={onKey}
+      ></div>
+    {/if}
+  {/snippet}
+</FigureFrame>
 
 <style>
   .fd-canvas {
     display: block;
     width: 100%;
-    height: auto;
-    background: #04040c;
+    height: 100%;
+  }
+  .fd-handle {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    touch-action: none;
+    cursor: grab;
+  }
+  .fd-handle:active {
+    cursor: grabbing;
+  }
+  .fd-handle:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
   }
 </style>

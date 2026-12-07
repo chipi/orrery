@@ -43,7 +43,7 @@ export interface PhotoBundle {
   stems: string[];
   /** Aspect-ratio chips present anywhere in this bundle, in canonical
    *  order: `16:9, 4:3, 1:1, original`. Single-element `['original']`
-   *  for paths that have no crop siblings (logos, textures, sun, …). */
+   *  for paths that have no crop siblings (textures, sun, …). */
   variants: string[];
   /** All emitted paths that collapsed into this bundle, sorted. */
   paths: string[];
@@ -67,8 +67,7 @@ function variantSuffix(path: string): '16x9' | '1x1' | '4x3' | null {
 
 /** Strip the aspect-ratio crop suffix + extension to get a stable
  *  per-source-image stem. `/images/missions/lro/02.16x9.jpg` and
- *  `/images/missions/lro/02.webp` both stem to `…/lro/02`;
- *  `/logos/nasa.svg` stems to `/logos/nasa`. */
+ *  `/images/missions/lro/02.webp` both stem to `…/lro/02`. */
 function pathStem(path: string): string {
   return path.replace(ASPECT_OR_EXT_RE, '');
 }
@@ -209,8 +208,8 @@ function agencyToSourceId(agency: string): string | null {
   if (a.includes('roscosmos') || a === 'soviet') return 'roscosmos';
   if (a.includes('cnsa')) return 'cnsa';
   // CMSA (China Manned Space Agency — Tiangong / Shenzhou) operates under
-  // China's national program; fold into the CNSA section (which has a logo
-  // + is the canonical China bucket) rather than miscrediting 135 images to
+  // China's national program; fold into the CNSA section (the
+  // canonical China bucket) rather than miscrediting 135 images to
   // Wikimedia-Commons. #v0.7 sweep.
   if (a.includes('cmsa')) return 'cnsa';
   // CASC (China Aerospace Science and Technology Corp — builds Long March,
@@ -247,7 +246,7 @@ function agencyToSourceId(agency: string): string | null {
     // USAF imagery (legacy military space, pre-USSF) → the US military space
     // section; closest existing bucket, far better than Commons miscredit.
     return 'us-space-force';
-  // CSA (Canadian Space Agency) — logo exists. Matched only when CSA is the
+  // CSA (Canadian Space Agency). Matched only when CSA is the
   // primary token (e.g. "CSA / NASA"); NASA-first joint missions still bucket
   // to NASA. 'csa' is not a substring of 'cnsa'/'cmsa' (non-contiguous).
   if (a === 'csa' || a.startsWith('csa ') || a.startsWith('csa/') || a.includes(' csa'))
@@ -352,7 +351,6 @@ export function creditDisplayPath(path: string): string {
  *   /images/sun/<nn>.jpg                     → /explore sun panel
  *   /images/small-bodies/<id>/<nn>.jpg       → /explore small-body
  *   /images/rockets/<id>.jpg                 → /missions rocket reference
- *   /logos/<id>.<ext>                        → site-wide agency badges
  *   /textures/<file>                          → 3D scenes
  */
 export function pathToRouteKey(p: string): string {
@@ -367,7 +365,6 @@ export function pathToRouteKey(p: string): string {
   if (p.startsWith('/images/sun/')) return 'explore';
   if (p.startsWith('/images/small-bodies/')) return 'explore';
   if (p.startsWith('/images/rockets/')) return 'rockets';
-  if (p.startsWith('/logos/')) return 'logos';
   if (p.startsWith('/textures/')) return 'textures';
   return 'explore';
 }

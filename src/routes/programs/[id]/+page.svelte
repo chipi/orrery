@@ -177,9 +177,7 @@
     <div class="hero-text">
       <p class="meta">
         <AgencyBadge agency={p.agencies?.join(' / ') ?? p.agency} />
-        <span
-          >{p.agency} · {countryLabel(p.country)} · {p.start_year}–{p.end_year ??
-            m.programs_meta_now()}</span
+        <span>{countryLabel(p.country)} · {p.start_year}–{p.end_year ?? m.programs_meta_now()}</span
         >
       </p>
       <div class="title-row">
@@ -538,7 +536,7 @@
     color: rgba(255, 255, 255, 0.55);
     margin-top: 8px;
     font-style: italic; /* a1-keep: caption */
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
   }
   .timeline {
     list-style: none;

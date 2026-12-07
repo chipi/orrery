@@ -6,8 +6,8 @@ import { waitForHydration } from './_helpers/hydration';
  * Nav bar controls (UXD-016, slice A6): the right-hand cluster is 32 px on a fine pointer and
  * 44 px on touch in both axes, the bar is one height from one token, and High contrast, Share
  * and Debug sit behind one More menu (a WAI-ARIA menu button) on the bar and as drawer rows on
- * phones. The hamburger break is 1023 px (plan D2); the per-locale measurement at the end
- * holds every locale's full bar under 1000 px, so the bar fits from 1024 px.
+ * phones. The hamburger break is 1159 px (plan D2; 1023 px before STATIONS); the per-locale measurement at the end
+ * holds every locale's full bar under 1136 px, so the bar fits from 1160 px.
  *
  * Written without a browser run: tolerances are 1 px on sizes and gaps.
  */
@@ -29,7 +29,12 @@ async function open(page: Page, path = '/') {
 
 const box = async (l: Locator) => (await l.boundingBox())!;
 const activeMore = (page: Page) =>
-  page.evaluate(() => document.activeElement?.getAttribute('data-more') ?? null);
+  page.evaluate(
+    () =>
+      document.activeElement?.getAttribute('data-more') ??
+      document.activeElement?.getAttribute('data-more-link') ??
+      null,
+  );
 
 /** The visible bar controls, left to right: each button plus the locale picker's chip. */
 async function visibleBarControls(page: Page): Promise<Locator[]> {
@@ -60,7 +65,7 @@ test.describe('nav controls — fine pointer (desktop)', () => {
     expect(Math.abs(bar.height - DECIDED_BAR_HEIGHT)).toBeLessThanOrEqual(1);
 
     const controls = await visibleBarControls(page);
-    // audio, locale, lens, settings, More (the hamburger is hidden above 1023 px)
+    // audio, locale, lens, settings, More (the hamburger is hidden above 1159 px)
     expect(controls).toHaveLength(5);
     const boxes = [];
     for (const c of controls) boxes.push(await box(c));
@@ -210,7 +215,8 @@ test.describe('nav More menu — keyboard and pointer (desktop)', () => {
     await expect(moreMenu(page)).toBeVisible();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(moreMenu(page).getByRole('menuitemcheckbox')).toHaveCount(2);
-    await expect(moreMenu(page).getByRole('menuitem')).toHaveCount(1);
+    // Share, then the nine footer links (UXD-041): Gallery .. Glossary, Privacy, License, README, version.
+    await expect(moreMenu(page).getByRole('menuitem')).toHaveCount(10);
     expect(await activeMore(page)).toBe('contrast');
 
     await page.keyboard.press('ArrowDown');
@@ -218,13 +224,15 @@ test.describe('nav More menu — keyboard and pointer (desktop)', () => {
     await page.keyboard.press('ArrowDown');
     expect(await activeMore(page)).toBe('debug');
     await page.keyboard.press('ArrowDown');
-    expect(await activeMore(page)).toBe('contrast'); // wraps
-    await page.keyboard.press('ArrowUp');
-    expect(await activeMore(page)).toBe('debug'); // wraps back
+    expect(await activeMore(page)).toBe('gallery'); // the links follow the actions
     await page.keyboard.press('Home');
     expect(await activeMore(page)).toBe('contrast');
+    await page.keyboard.press('ArrowUp');
+    expect(await activeMore(page)).toBe('version'); // wraps back
     await page.keyboard.press('End');
-    expect(await activeMore(page)).toBe('debug');
+    expect(await activeMore(page)).toBe('version');
+    await page.keyboard.press('ArrowDown');
+    expect(await activeMore(page)).toBe('contrast'); // wraps
     await page.keyboard.press('Home');
 
     // Space on a switch row flips it and the menu stays open so the change is visible.
@@ -251,7 +259,8 @@ test.describe('nav More menu — keyboard and pointer (desktop)', () => {
     await trigger.focus();
     await page.keyboard.press('ArrowUp');
     await expect(moreMenu(page)).toBeVisible();
-    expect(await activeMore(page)).toBe('debug');
+    // The last row is the version since the footer links joined the menu (UXD-057).
+    expect(await activeMore(page)).toBe('version');
 
     await page.keyboard.press('Tab');
     await expect(moreMenu(page)).toHaveCount(0);
@@ -389,8 +398,8 @@ test.describe('nav controls — phone drawer', () => {
 });
 
 // The width the full link row + the compact cluster need in each of the 14 locales: the
-// hamburger break is 1023 px (plan D2, measured 2026-11-18: ru 984, fr / es 939), so every
-// locale must fit in 1000 px (24 px of slack at 1024) with no overlap and no page scroll. The
+// hamburger break is 1159 px (plan D2, measured 2026-12-07 with STATIONS: ru 1135, es 1114), so every
+// locale must fit in 1136 px (24 px of slack at 1160) with no overlap and no page scroll. The
 // link row is forced visible to measure it at the narrower widths too.
 const LOCALES = [
   '',
@@ -415,7 +424,7 @@ test.describe('nav bar width per locale', () => {
     test.skip(project() !== 'desktop-chromium', 'measurement runs once, on desktop');
   });
 
-  test('14 locales x 1024 / 1100 / 1219 px: the full bar fits from 1024 px', async ({
+  test('14 locales x 1160 / 1219 / 1280 px: the full bar fits from 1160 px', async ({
     page,
   }, testInfo) => {
     test.setTimeout(240_000);
@@ -426,7 +435,7 @@ test.describe('nav bar width per locale', () => {
       await page.addStyleTag({
         content: `${NAV} .center { display: flex !important; } ${NAV} .menu-toggle { display: none !important; }`,
       });
-      for (const width of [1024, 1100, 1219]) {
+      for (const width of [1160, 1219, 1280]) {
         await page.setViewportSize({ width, height: 800 });
         const m = await page.evaluate((sel) => {
           const n = document.querySelector(sel)!;
@@ -444,7 +453,7 @@ test.describe('nav bar width per locale', () => {
         }, NAV);
         expect(m.needed).toBeGreaterThan(0);
         const where = `${code || 'en-US'} at ${width}`;
-        expect(m.needed, where).toBeLessThanOrEqual(1000);
+        expect(m.needed, where).toBeLessThanOrEqual(1136);
         expect(m.overlap, where).toBe(false);
         expect(m.pageScroll, where).toBeLessThanOrEqual(0);
         rows.push(

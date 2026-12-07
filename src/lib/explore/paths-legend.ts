@@ -11,8 +11,7 @@ export const INTERSTELLAR_CRAFT = new Set([
 ]);
 
 // Sorted oldest → newest by launch date. Entries are paired with the
-// mission's primary agency so the legend renders the same logo
-// affordance as /missions cards (via agencyToLogoPaths). Voyager 2
+// mission's primary agency. Voyager 2
 // (Aug 1977) shipped ~2 weeks before Voyager 1 (Sep 1977) — same
 // year, ordered by actual launch date so the chronology reads
 // cleanly top-to-bottom.

@@ -17,7 +17,6 @@
   import { exploreContext, type ExploreContextId } from '$lib/explore-context';
   import LocalePicker from '$lib/components/LocalePicker.svelte';
   import ScaleGlyphIcon from '$lib/components/ScaleGlyphIcon.svelte';
-  import type { ShellId } from '$lib/explore/scale-shell-controller';
   import { SCALE_SHELL_NAV_LIST } from '$lib/explore/scale-shell-nav';
   import { audio } from '$lib/audio-state.svelte';
   import { sensory } from '$lib/sensory/state.svelte';
@@ -33,7 +32,7 @@
   import { formatDisplayVersion } from '$lib/version';
 
   // Footer version chip (mirrors +layout.svelte via the shared helper). The
-  // floating .site-footer is hidden on touch, so the version is restored at the
+  // footer is hidden on touch, so the version is restored at the
   // bottom of the mobile drawer. Keeps the -wip suffix, collapses a .0 patch.
   const displayVersion = formatDisplayVersion(__APP_VERSION__);
 
@@ -47,18 +46,18 @@
   // page (`hub`) — focus the label, press OK, land on the hub, arrow through
   // the tiles. Desktop + mobile are UNCHANGED (isTv is false for them, so
   // they take the exact same dropdown / inline-drawer branches as before).
-  type NavLink = { kind: 'link'; path: string; label: () => string };
+  type NavLink = { kind: 'link'; path: string; label: () => string; glyph?: string };
   type NavGroup = {
     kind: 'group';
     key: string;
     label: () => string;
     hub: string;
-    children: { path: string; label: () => string; query?: string; glyph?: ShellId }[];
+    children: { path: string; label: () => string; query?: string; glyph?: string }[];
   };
   type NavItem = NavLink | NavGroup;
 
   const navItems: NavItem[] = [
-    { kind: 'link', path: '/', label: m.nav_home },
+    { kind: 'link', path: '/', label: m.nav_home, glyph: 'home' },
     {
       kind: 'group',
       key: 'explore',
@@ -86,30 +85,40 @@
       label: m.nav_group_worlds,
       hub: '/worlds',
       children: [
-        { path: '/earth', label: m.nav_earth },
-        { path: '/moon', label: m.nav_moon },
-        { path: '/mars', label: m.nav_mars },
-        { path: '/venus', label: m.nav_venus },
+        { path: '/earth', label: m.nav_earth, glyph: 'earth' },
+        { path: '/moon', label: m.nav_moon, glyph: 'moon' },
+        { path: '/mars', label: m.nav_mars, glyph: 'mars' },
+        { path: '/venus', label: m.nav_venus, glyph: 'venus' },
       ],
     },
-    { kind: 'link', path: '/fly', label: m.nav_fly },
-    { kind: 'link', path: '/plan', label: m.nav_plan },
+    // STATIONS (2026-12-07): the stations people have lived on, a group of their own beside WORLDS
+    // (both are places you walk around in 3D) — under CATALOG they made it a nine-row list. Newest
+    // first, then LIVE (the ISS stream). TV: the group collapses to its hub (/stations).
+    {
+      kind: 'group',
+      key: 'stations',
+      label: m.nav_group_stations,
+      hub: '/stations',
+      children: [
+        { path: '/iss', label: m.nav_iss, glyph: 'iss' },
+        { path: '/tiangong', label: m.nav_tiangong, glyph: 'tiangong' },
+        { path: '/mir', label: m.nav_mir, glyph: 'mir' },
+        { path: '/salyut-7', label: m.nav_salyut7, glyph: 'salyut-7' },
+        { path: '/skylab', label: m.nav_skylab, glyph: 'skylab' },
+        { path: '/live', label: m.nav_live, glyph: 'live' },
+      ],
+    },
+    { kind: 'link', path: '/fly', label: m.nav_fly, glyph: 'fly' },
+    { kind: 'link', path: '/plan', label: m.nav_plan, glyph: 'plan' },
     {
       kind: 'group',
       key: 'catalog',
       label: m.nav_catalog,
       hub: '/catalog',
       children: [
-        { path: '/programs', label: m.nav_programs },
-        { path: '/missions', label: m.nav_missions },
-        { path: '/fleet', label: m.nav_fleet },
-        // Human hardware — the crewed stations live with missions + fleet.
-        { path: '/iss', label: m.nav_iss },
-        { path: '/tiangong', label: m.nav_tiangong },
-        { path: '/mir', label: m.nav_mir },
-        { path: '/skylab', label: m.nav_skylab },
-        { path: '/salyut-7', label: m.nav_salyut7 },
-        { path: '/live', label: m.nav_live },
+        { path: '/programs', label: m.nav_programs, glyph: 'programs' },
+        { path: '/missions', label: m.nav_missions, glyph: 'missions' },
+        { path: '/fleet', label: m.nav_fleet, glyph: 'fleet' },
       ],
     },
     {
@@ -118,9 +127,9 @@
       label: m.nav_learn,
       hub: '/learn',
       children: [
-        { path: '/essays', label: m.nav_essays },
-        { path: '/science', label: m.nav_science },
-        { path: '/lab', label: m.nav_lab },
+        { path: '/essays', label: m.nav_essays, glyph: 'essays' },
+        { path: '/science', label: m.nav_science, glyph: 'science' },
+        { path: '/lab', label: m.nav_lab, glyph: 'lab' },
       ],
     },
   ];
@@ -263,6 +272,38 @@
       run: toggleDebugMode,
     },
   ];
+  // The footer links, which the full-screen scenes have no footer to carry (UXD-041): the More
+  // menu lists them below its actions. The text pages' real footer (+layout.svelte) and the phone
+  // drawer's footer section carry the same set.
+  type MoreLink = { id: string; label: () => string; href: () => string; external?: boolean };
+  const GH = 'https://github.com/chipi/orrery';
+  const moreLinks: MoreLink[] = [
+    {
+      id: 'gallery',
+      label: m.layout_footer_gallery,
+      href: () => `${base}${localizeHref('/gallery')}`,
+    },
+    { id: 'credits', label: m.layout_footer_credits, href: () => localHref('/credits') },
+    { id: 'colophon', label: m.layout_footer_colophon, href: () => localHref('/colophon') },
+    { id: 'library', label: m.layout_footer_library, href: () => localHref('/library') },
+    { id: 'glossary', label: m.layout_footer_glossary, href: () => localHref('/science/glossary') },
+  ];
+  const moreAboutLinks: MoreLink[] = [
+    { id: 'privacy', label: m.layout_footer_privacy, href: () => localHref('/privacy') },
+    {
+      id: 'license',
+      label: m.layout_footer_license,
+      href: () => `${GH}/blob/main/LICENSE`,
+      external: true,
+    },
+    { id: 'readme', label: m.layout_footer_readme, href: () => `${GH}#readme`, external: true },
+    {
+      id: 'version',
+      label: () => `v${displayVersion}`,
+      href: () => `${GH}/blob/main/CHANGELOG.md`,
+      external: true,
+    },
+  ];
   let moreOpen = $state(false);
   let moreTrigger = $state<HTMLButtonElement>();
   let moreMenu = $state<HTMLElement>();
@@ -324,7 +365,7 @@
   }
 
   // ─── Mobile nav drawer ─────────────────────────────────────────
-  // On viewports ≤1023px (see the media rule) the inline .center row can't fit
+  // On viewports ≤1159px (see the media rule) the inline .center row can't fit
   // all 12 nav links and the locale-picker + 2 toggles next to it,
   // so a hamburger toggle exposes the full list as a vertical drawer.
   let mobileMenuOpen = $state(false);
@@ -613,6 +654,23 @@
   </button>
 {/snippet}
 
+{#snippet moreLink(link: MoreLink)}
+  <a
+    class="nav-more-item nav-more-link"
+    data-more-link={link.id}
+    role="menuitem"
+    tabindex="-1"
+    href={link.href()}
+    target={link.external ? '_blank' : undefined}
+    rel={link.external ? 'noopener noreferrer external' : undefined}
+    hreflang={link.external ? 'en' : undefined}
+    title={link.id === 'version' ? `${m.version_info_title()} · ${__BUILD_DATE__}` : undefined}
+    onclick={() => closeMore()}
+  >
+    <span class="more-label">{link.label()}</span>
+  </a>
+{/snippet}
+
 {#if moreOpen}
   <!-- Outside click closes the menu; the bar stays clickable above it, so the trigger can
        toggle it. Not a Tab stop: Tab leaves the menu through its focusout. -->
@@ -638,6 +696,17 @@
     {#each moreItems as item (item.id)}
       {@render moreRow(item, false)}
     {/each}
+    <div class="nav-more-sep" role="separator"></div>
+    {#each moreLinks as link (link.id)}
+      {@render moreLink(link)}
+    {/each}
+    <div class="nav-more-sep" role="separator"></div>
+    <div role="group" aria-label={m.footer_about_aria()}>
+      <span class="nav-more-label">{m.layout_footer_about()}</span>
+      {#each moreAboutLinks as link (link.id)}
+        {@render moreLink(link)}
+      {/each}
+    </div>
   </div>
 {/if}
 
@@ -664,8 +733,10 @@
         <a
           href={`${base}${localizeHref(item.path)}`}
           class="drawer-link"
+          class:has-glyph={item.glyph}
           class:active={isActive(`${base}${item.path}`, page.url.pathname)}
-          onclick={closeMobileMenu}>{item.label()}</a
+          onclick={closeMobileMenu}
+          >{#if item.glyph}<ScaleGlyphIcon glyph={item.glyph} size={20} />{/if}{item.label()}</a
         >
       {:else if isTv}
         <!-- TV: the group is a single link to its big-box hub — no inline
@@ -722,11 +793,9 @@
         {@render moreRow(item, true)}
       {/each}
     </div>
-    <!-- Footer links live here on touch — the floating .site-footer is hidden
-         on touch (see +layout.svelte), so its bill-of-materials links move into
-         the nav drawer as a bottom section. Desktop keeps the bottom-right
-         strip unchanged (2026-07 user direction: "in mobile view move footer
-         to main nav as section at bottom; desktop stays as is"). -->
+    <!-- Footer links live here on touch: the text-page footer is hidden on touch
+         (see +layout.svelte) and the scenes have none, so the links sit in the nav
+         drawer as a bottom section. Desktop: the More menu carries them (UXD-041). -->
     <div class="drawer-footer" aria-label={m.footer_links_aria()}>
       <a
         class="drawer-link drawer-link-sm"
@@ -753,7 +822,7 @@
       <div class="drawer-about" role="group" aria-label={m.footer_about_aria()}>
         <span class="drawer-about-label">{m.layout_footer_about()}</span>
         <!-- Privacy carries the analytics opt-out toggle (ADR-092), so it has
-             to be reachable on touch too — the desktop .site-footer is hidden
+             to be reachable on touch too — the text-page footer is hidden
              on mobile, which would otherwise leave the opt-out URL-only. -->
         <a
           class="drawer-link drawer-link-sm drawer-about-item"
@@ -776,8 +845,8 @@
         >
       </div>
     </div>
-    <!-- Version chip — restored at the drawer bottom on touch (the floating
-         .site-footer version link is hidden on touch). External CHANGELOG
+    <!-- Version chip — restored at the drawer bottom on touch (the footer
+         version link is hidden on touch). External CHANGELOG
          link, so no closeMobileMenu (matches the License/README links). -->
     <a
       class="drawer-version"
@@ -981,9 +1050,10 @@
     white-space: nowrap;
     transition: all 0.12s;
   }
-  /* The Explore rows lead with the level's glyph, the same one the picker and the home grid draw. */
+  /* A row leads with its glyph: the Explore level's (the picker and the home grid draw the same),
+     or the RouteGlyph of its page, the drawing the home grid and the section hubs show. */
   .group-menu-link.has-glyph,
-  .drawer-group-item.has-glyph {
+  .drawer-link.has-glyph {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -1153,6 +1223,8 @@
     z-index: 92;
     box-sizing: border-box;
     min-inline-size: 220px;
+    max-block-size: calc(100dvh - var(--nav-height) - 16px);
+    overflow-y: auto;
     max-inline-size: min(320px, calc(100vw - 16px));
     display: flex;
     flex-direction: column;
@@ -1203,6 +1275,24 @@
   .nav-more-item:focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: -2px;
+  }
+  .nav-more-link {
+    text-decoration: none;
+    font-weight: 400;
+    color: var(--color-text-label);
+  }
+  .nav-more-sep {
+    block-size: 1px;
+    margin: 4px 2px;
+    background: var(--color-border);
+  }
+  .nav-more-label {
+    display: block;
+    padding: 4px 10px 2px;
+    font-family: var(--font-mono);
+    font-size: var(--size-label);
+    letter-spacing: 1px;
+    color: var(--color-text-label);
   }
   .more-icon {
     flex: none;
@@ -1379,11 +1469,11 @@
      wants the touch menu, and its inline strip was a cramped horizontal
      scroller). Keyed on capability, not width, so the footer-in-drawer section
      reaches every touch size (0.7.2 model).
-     Width: with the compact cluster the full bar needs 984 px in the widest locale
-     (ru; fr / es 939, en-US 811; measured 2026-11-18 in all 14 locales by
-     tests/e2e/nav-controls.spec.ts, which now fails if a locale passes 1000 px), so
-     the bar stays inline from 1024 px (UXD-016, plan D2). */
-  @media (max-width: 1023px), (pointer: coarse) {
+     Width: with the compact cluster the full bar needs 1135 px in the widest locale (ru; es
+     1114, fr 1097, en-US 970; measured 2026-12-07 in all 14 locales after the STATIONS group
+     joined, by tests/e2e/nav-controls.spec.ts, which fails if a locale passes 1136 px), so the
+     bar stays inline from 1160 px (was 1024 px before STATIONS; UXD-016, plan D2). */
+  @media (max-width: 1159px), (pointer: coarse) {
     .center {
       display: none;
     }
@@ -1406,8 +1496,8 @@
     }
   }
 
-  /* Footer links relocated into the drawer bottom on touch (the floating
-     .site-footer is display:none on touch). Set off from the route links
+  /* Footer links relocated into the drawer bottom on touch (the text-page footer
+     is display:none on touch). Set off from the route links
      with a divider + a lighter, mono treatment matching the desktop strip. */
   .drawer-footer {
     margin-top: 6px;

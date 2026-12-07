@@ -151,6 +151,7 @@ export const oberthDepartureDv: FormulaDef<{ vInfKms: number; body: string; alti
     titleKey: 'lab.f.oberth.title',
     inWordsKey: 'lab.f.oberth.in-words',
     citationKey: 'propulsion/oberth-effect',
+    alsoScience: ['propulsion/v-infinity', 'mission-phases/trans-x-injection'],
     learnMore: { url: 'https://en.wikipedia.org/wiki/Oberth_effect', source: 'wikipedia' },
     domain: 'transfer',
     tier: 7,

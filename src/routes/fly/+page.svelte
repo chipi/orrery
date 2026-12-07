@@ -393,7 +393,12 @@
   const showCoast = $derived(flyAct === 'coast');
   const showDescent = $derived(flyAct === 'descent');
   const showRecovery = $derived(flyAct === 'recovery');
+  // A load in flight (a ?mission= link before its JSON lands) re-arms the opening when it applies,
+  // so the opening on screen until then belongs to the default scenario: a SKIP there was undone
+  // and the mission's own opening played in full. No overlay until the load settles.
+  let missionLoading = $state(true);
   const openingActive = $derived(flyAct === 'opening');
+  const openingShown = $derived(openingActive && !missionLoading);
   /** Apply a phase event through the reducer, reading the live mission inputs at
    *  call time (a function, so it captures later-declared vars without TDZ). */
   function dispatchPhase(event: FlightPhaseEvent): void {
@@ -819,7 +824,15 @@
     dispatchPhase({ type: 'launchComplete' });
     // After a docking the coast carries on from the docking's end, not from orbit insertion.
     if (earthCoast) coastMetDays = (endMetS ?? 0) / 86400;
+    else cruiseFromLaunchEnd();
     isPlaying = true;
+  }
+  // The cruise carries on from the MET the launch ended at; left at liftoff it replayed the ascent.
+  // It opens as a loaded mission does, framed close on Earth, then pulls out: the camera still held
+  // the opening's wide frame, so Apollo 17's parking orbit played as the HUD over empty space.
+  function cruiseFromLaunchEnd() {
+    simDay = Math.max(simDay, arcTimeline.dep_day + launchDurationS / 86400);
+    flyUpdaters?.helio.resetCamera();
   }
   // A second docking in the middle of the coast (Soyuz T-15 from Mir to Salyut 7): the playing
   // coast stops on its day, the docking plays in its own scene, and the coast carries on.
@@ -2575,7 +2588,7 @@
    *  opening overlays, ends the dwell, and lets the prelaunch
    *  composition take over for a brief settle before launch fires. */
   function skipOpening() {
-    if (!openingActive) return;
+    if (!openingShown) return;
     // The reducer forks skipOpening on earthCoast: earth-orbit → ascent (the
     // LaunchScene stays gated on launchProfile until the async load below lands,
     // so no blank flash), everything else → the cruise transfer scene.
@@ -2822,6 +2835,18 @@
   }
 
   async function loadMissionFromUrl(url: URL): Promise<void> {
+    missionLoading = true;
+    const load = applyMissionFromUrl(url);
+    // applyMissionFromUrl claims its load id before its first await.
+    const myLoadId = currentLoadId;
+    try {
+      await load;
+    } finally {
+      if (myLoadId === currentLoadId) missionLoading = false;
+    }
+  }
+
+  async function applyMissionFromUrl(url: URL): Promise<void> {
     loadFailed = false;
     const id = url.searchParams.get('mission');
     const destParam = (url.searchParams.get('dest') ?? '').toLowerCase();
@@ -3833,6 +3858,7 @@
       if (startDeploy()) return;
       dispatchPhase({ type: 'launchComplete' });
       if (earthCoast) coastMetDays = 0;
+      else cruiseFromLaunchEnd();
       isPlaying = true;
     }}
   />
@@ -4507,8 +4533,8 @@
        image) + story + fleet asset cards (hero / name / tagline / bio).
        Wide top-down system view is the backdrop (set in
        updateHelioAutoZoomTargets 'opening' branch). Skip button is
-       always present while openingActive so users can fast-forward. -->
-  {#if openingActive}
+       always present while openingShown so users can fast-forward. -->
+  {#if openingShown}
     {@const depYear = mission.dep_label?.match(/\d{4}/)?.[0] ?? ''}
     {@const arrYear = mission.arr_label?.match(/\d{4}/)?.[0] ?? ''}
     {@const story = mission.description ?? ''}

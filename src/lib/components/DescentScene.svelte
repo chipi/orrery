@@ -359,9 +359,15 @@
       };
 
     loop = createAnimateLoop({
-      onFrame: ({ dt }) => {
+      onFrame: ({ dt, wallDt }) => {
         if (playing && !externalClock) t = Math.min(duration, t + dt * speed);
-        const hold = advanceLandedHold(holdT, { t, duration, dt, playing, holdS: landedHoldS });
+        const hold = advanceLandedHold(holdT, {
+          t,
+          duration,
+          dt: wallDt,
+          playing,
+          holdS: landedHoldS,
+        });
         holdT = hold.holdT;
         holding = holdT > 0;
         if (playing && hold.over) complete();

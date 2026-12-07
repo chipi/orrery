@@ -36,9 +36,10 @@ export interface AnimateLoopOptions {
   /**
    * Per-frame callback. Receives the clamped delta-time so callers
    * can advance their own integrators / animations without each one
-   * re-implementing the dt-clamp themselves.
+   * re-implementing the dt-clamp themselves, and `wallDt`, the same
+   * frame's unclamped time, for timers that count real seconds.
    */
-  onFrame: (frame: { dt: number; elapsed: number }) => void;
+  onFrame: (frame: { dt: number; elapsed: number; wallDt: number }) => void;
   /**
    * Predicate that returns true when reduced-motion is active. When
    * true, `onFrame` is invoked with `dt = 0` so passive animations
@@ -151,9 +152,12 @@ export function createAnimateLoop(opts: AnimateLoopOptions): AnimateLoop {
     }
     const rawDt = nowSec - lastTime;
     lastTime = nowSec;
-    const dt = reducedMotion() ? 0 : Math.min(rawDt, maxDtSec);
+    const still = reducedMotion();
+    const dt = still ? 0 : Math.min(rawDt, maxDtSec);
     elapsed += dt;
-    opts.onFrame({ dt, elapsed });
+    // Unclamped: a real-seconds timer (the landed hold) must not stretch when frames run slower
+    // than the clamp. Hidden and covered spans never reach it (lastTime resets on both).
+    opts.onFrame({ dt, elapsed, wallDt: still ? 0 : rawDt });
     if (running) armRaf();
   };
 

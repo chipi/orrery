@@ -51,7 +51,7 @@ describe('createAnimateLoop — frame scheduling', () => {
     expect(onFrame).not.toHaveBeenCalled();
     pumpRaf(16);
     expect(onFrame).toHaveBeenCalledTimes(1);
-    expect(onFrame).toHaveBeenCalledWith({ dt: 0.016, elapsed: 0.016 });
+    expect(onFrame).toHaveBeenCalledWith({ dt: 0.016, elapsed: 0.016, wallDt: 0.016 });
     loop.cleanup();
   });
 
@@ -74,7 +74,20 @@ describe('createAnimateLoop — frame scheduling', () => {
     // 2-second gap simulates a tab returning to the foreground after
     // being throttled — raw dt would be 2.0s, clamp keeps it at 0.05s.
     pumpRaf(2000);
-    expect(onFrame).toHaveBeenCalledWith({ dt: 0.05, elapsed: 0.05 });
+    expect(onFrame).toHaveBeenCalledWith({ dt: 0.05, elapsed: 0.05, wallDt: 2 });
+    loop.cleanup();
+  });
+
+  it('wallDt carries the unclamped frame time, so a wall-clock timer runs true on a slow device', () => {
+    const onFrame = vi.fn();
+    const loop = createAnimateLoop({ onFrame, maxDtSec: 0.05 });
+    loop.start();
+    pumpRaf(0);
+    // 15 fps: the clamp cut each frame to 0.05 s, so a 12 s hold counted on dt lasted 16 s.
+    for (let i = 1; i <= 180; i++) pumpRaf((i * 1000) / 15);
+    const frames = onFrame.mock.calls.map((c) => c[0]);
+    expect(frames.reduce((s, f) => s + f.wallDt, 0)).toBeCloseTo(12, 1);
+    expect(frames.reduce((s, f) => s + f.dt, 0)).toBeCloseTo(9, 1);
     loop.cleanup();
   });
 

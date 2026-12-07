@@ -348,6 +348,11 @@ export const twrFormula: FormulaDef<{ thrustN: number; massKg: number; body: str
         vectors: [
           { labelKey: 'lab.vec.thrust', dir: { x: 0, y: 1 }, magN: thrustN },
           { labelKey: 'lab.vec.weight', dir: { x: 0, y: -1 }, magN: w },
+          // On the pad, while thrust is below the weight, the pad pushes up with the difference:
+          // the forces balance and nothing moves (it falls to zero exactly at TWR = 1).
+          ...(thrustN < w
+            ? [{ labelKey: 'lab.vec.ground-reaction', dir: { x: 0, y: 1 }, magN: w - thrustN }]
+            : []),
         ],
         massKg,
         // On the pad a thrust below the weight does not accelerate the rocket downward: the pad pushes back.

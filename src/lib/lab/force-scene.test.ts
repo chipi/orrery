@@ -5,6 +5,7 @@ import {
   dragToInput,
   forceLayout,
   massScale,
+  motionStrip,
   netDirection,
   niceScale,
   nudgeInput,
@@ -220,5 +221,21 @@ describe('type floor + formatting helpers', () => {
     expect(fmtQuantity(9.81, 'm/s2', 'en-US')).toBe('9.81 m/s²');
     expect(fmtQuantity(1_000_000, 'kg', 'en-US')).toBe('1,000,000 kg');
     expect(sig3(123.4567)).toBe(123);
+  });
+});
+
+describe('motionStrip', () => {
+  it('places ghosts at ½ a t² and reports distance and speed after 10 s', () => {
+    const m = motionStrip(5);
+    expect(m.ghosts.map((g) => g.t)).toEqual([0, 2, 4, 6, 8, 10]);
+    expect(m.ghosts[1].d).toBeCloseTo(10, 12); // ½ · 5 · 2²
+    expect(m.distanceM).toBeCloseTo(250, 12);
+    expect(m.speedMs).toBeCloseTo(50, 12);
+  });
+
+  it('a balanced body stays at the start', () => {
+    const m = motionStrip(0);
+    expect(m.ghosts.every((g) => g.d === 0)).toBe(true);
+    expect(m.speedMs).toBe(0);
   });
 });

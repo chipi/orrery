@@ -26,6 +26,7 @@
   import { localHref, localeFromPage } from '$lib/locale';
   import { loadScienceTitles } from '$lib/explore/science-titles';
   import type { FormulaDef, FieldSpec, FormulaResult } from '$lib/physics/spec';
+  import type { RefCaseId } from '$lib/physics/reference-cases';
   import { bodyGravityMs2 } from '$lib/physics/mechanics/bodies';
   import FigureRenderer from './FigureRenderer.svelte';
   import { prettyUnit } from './figure-format';
@@ -40,6 +41,8 @@
     wiredKeys?: string[];
     blocked?: boolean;
     blockedMessage?: string;
+    /** A flown mission the figure draws beside the result (from the goal step). */
+    referenceCase?: RefCaseId;
   };
 
   let {
@@ -52,6 +55,7 @@
     wiredKeys = [],
     blocked = false,
     blockedMessage = '',
+    referenceCase,
   }: Props = $props();
 
   const wired = $derived(new Set(wiredKeys));
@@ -330,6 +334,7 @@
         {onInput}
         lockedKeys={wiredKeys}
         hideAssumptions={!!result.assumptions?.length}
+        {referenceCase}
       />
     </div>
   {/if}

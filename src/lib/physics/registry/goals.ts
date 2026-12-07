@@ -295,6 +295,7 @@ export const reachTheMoon: Goal = {
     {
       formulaId: 'delta-v-margin',
       narrativeKey: 'lab.goal.rtm.verdict',
+      referenceCase: 'apollo11',
       wiresFrom: [{ fromStep: 2, output: 'total', toInput: 'requiredKms' }],
     },
   ],

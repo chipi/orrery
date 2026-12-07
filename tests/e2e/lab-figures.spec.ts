@@ -383,3 +383,65 @@ test.describe('/lab step 1 fixes (2026-12-07)', () => {
     await expect(row.locator('.card__readout-unit')).toHaveText('km²/s²');
   });
 });
+
+test.describe('/lab step 4 porkchop (2026-12-07)', () => {
+  test('the 2020 Mars window marks the flown Mars 2020 launch on the date axes', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=get-to-mars');
+    await page.locator('#field-porkchop-window').selectOption('2020');
+    const fig = page.locator('figure.ff:has(.pc-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Mars 2020: 2020-07-30 → 2021-02-18, C3 14\.5/,
+    );
+    await expect(fig.locator('.ff__foot')).toContainText('Atlas V Mars 2020');
+  });
+
+  test('the 2026 window names its best departure and arrival dates and marks no mission', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=get-to-mars');
+    const fig = page.locator('figure.ff:has(.pc-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    const alt = (await fig.locator('[role="img"]').getAttribute('aria-label')) ?? '';
+    expect(alt).toMatch(/Leave 2026-\d\d-\d\d\. Arrive 2027-\d\d-\d\d/);
+    expect(alt).not.toContain('Mars 2020');
+  });
+});
+
+test.describe('/lab step 3 figures (2026-12-07)', () => {
+  test("reach-the-moon's budget draws Apollo 11's burns on the same axis", async ({ page }) => {
+    await openLab(page, '/lab?goal=reach-the-moon');
+    const fig = page.locator('figure.ff:has(.wf-canvas)').last();
+    await fig.scrollIntoViewIfNeeded();
+    const alt = (await fig.locator('[role="img"]').getAttribute('aria-label')) ?? '';
+    expect(alt).toContain('Apollo 11');
+    expect(alt).toContain('Trans-lunar injection 3.18 km/s');
+    expect(alt).toMatch(/Margin|Short by/);
+    await expect(fig.locator('.ff__foot')).toContainText('Apollo 11 Adventure');
+  });
+
+  test('a landing check reads in m/s, not km/s', async ({ page }) => {
+    await openLab(page, '/lab?goal=land-on-mars');
+    const fig = page.locator('figure.ff:has(.wf-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    const alt = (await fig.locator('[role="img"]').getAttribute('aria-label')) ?? '';
+    expect(alt).toMatch(/\d m\/s/);
+    expect(alt).not.toContain('km/s');
+  });
+
+  test('on the pad, a thrust below the weight is met by a ground reaction', async ({ page }) => {
+    await openLab(page, '/lab?goal=launch-a-rocket');
+    const input = page.locator('#field-twr-thrustN');
+    await input.scrollIntoViewIfNeeded();
+    await input.fill('5000000');
+    await input.blur();
+    const card = page.locator('.card:has(#field-twr-thrustN)');
+    await expect(card.locator('figure.ff [role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Ground reaction 4\.81 MN/,
+    );
+  });
+});

@@ -179,7 +179,13 @@ export type FigureSpec = FigureBase &
           max?: number;
         };
       }
-    | { kind: 'dv-waterfall'; segments: { labelKey: string; dv: number; kind: 'gain' | 'cost' }[] }
+    // Delta-v budget: gains stack to what is available, costs to what is needed. `units` is km/s
+    // unless a landing check compares speeds in m/s (soft landing, airbags, retro descent).
+    | {
+        kind: 'dv-waterfall';
+        segments: { labelKey: string; dv: number; kind: 'gain' | 'cost' }[];
+        units?: 'km/s' | 'm/s';
+      }
     | {
         // `frame` gained 'geocentric' at M2 (LEO→Moon Hohmann) — the heliocentric-only
         // typing was an M1-era gap; additive union extension, no shape break.
@@ -198,6 +204,12 @@ export type FigureSpec = FigureBase &
         tofDays: number[];
         grid: number[][];
         vInfArrGrid?: number[][];
+        // Transfer angle (deg) per cell; its 180 contour splits Type I from Type II.
+        angleGrid?: number[][];
+        // Calendar date of grid day 0 (departure day d is epochIso + d days).
+        epochIso?: string;
+        // A flown mission on the same axes (Mars 2020), when the model agrees with its C3.
+        refPoint?: { depDay: number; tofDay: number; c3: number; labelKey: string };
         units: Unit;
       }
     // Moon-phase disc (Family B / G8) — the lit fraction + waxing/waning + the phase name.
@@ -451,6 +463,12 @@ export interface GoalStep {
    * codec-clamped like any input. Keys not in the formula's inputs are ignored.
    */
   presetInputs?: Record<string, number | string>;
+  /**
+   * A flown mission the figure draws beside the learner's numbers (house rule 3), when the
+   * formula is generic and only the goal knows the case: `reach-the-moon`'s verdict carries
+   * Apollo 11's TLI and LOI-1. An id in `reference-cases.ts`.
+   */
+  referenceCase?: 'apollo11';
 }
 
 /**

@@ -240,3 +240,22 @@ export function nudgeInput(
   }
   return clampInput(sig3(next), d);
 }
+
+/** Height (CSS px) of the motion strip under the diagram, when the figure carries an acceleration. */
+export const MOTION_STRIP_H = 86;
+
+export interface MotionStrip {
+  /** Seconds and distance (m) of each ghost: t = 0, 2, … 10 s at ½ a t². */
+  ghosts: { t: number; d: number }[];
+  /** Distance and speed after the last second. */
+  distanceM: number;
+  speedMs: number;
+}
+
+/** Where a body starting from rest under a constant `accelMs2` is at 0, 2, … `seconds`. */
+export function motionStrip(accelMs2: number, seconds = 10, step = 2): MotionStrip {
+  const a = Math.max(0, accelMs2);
+  const ghosts: { t: number; d: number }[] = [];
+  for (let t = 0; t <= seconds + 1e-9; t += step) ghosts.push({ t, d: 0.5 * a * t * t });
+  return { ghosts, distanceM: 0.5 * a * seconds * seconds, speedMs: a * seconds };
+}

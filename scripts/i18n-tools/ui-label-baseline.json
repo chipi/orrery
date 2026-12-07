@@ -6,6 +6,8 @@
     "fly_event_loi": "pinned to English in every locale by src/lib/fly-event-catalog.test.ts",
     "fly_event_tei": "pinned to English in every locale by src/lib/fly-event-catalog.test.ts",
     "fleet_lineup_landmark_columbus": "Christopher Columbus's monument (Colón, Kolumbus …), not the ISS module; same reviewed exception as ALLOW in name-drift-scan.mjs",
+    "lab_ref_mars2020": "the mission's name, Mars 2020: a built thing kept in Latin script in every locale (NAMES rule); the audit reads its 'Mars' as the planet",
+    "lab_f_porkchop_window_2020": "names the Mars 2020 mission (Latin script in every locale, NAMES rule); the audit reads its 'Mars' as the planet",
     "l2_label_sun_l1": "a spatial arrow in the /fly L1 scene: the Sun is on the right of the mirrored view, so the arrow points right in every locale, Arabic included (the L2 label points left the same way)"
   },
   "locales": {

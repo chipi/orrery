@@ -1,17 +1,22 @@
 <!--
-  DvWaterfallCanvas — the Δv ledger figure the escape / oberth / M-return / reach-orbit verdicts
-  share. v0.9.13 Phase 1: a resolution-independent canvas in a FigureFrame (title, totals and the
-  honesty footer are DOM), 11 px labels, and a real km/s axis from the shared axis kit so the bar
-  lengths are readable, not just comparable. Gain bars are cool, cost bars warm.
+  DvWaterfallCanvas: the delta-v budget the escape / oberth / return / reach-orbit / landing
+  verdicts share, drawn as a floating waterfall (lab-visuals proposals v2 §2.3), laid on its side so
+  translated names fit on one line in a label column. Each bar starts where the running total of
+  its own kind ended: the "needed" bars reach the requirement, the "available" bars the capacity;
+  the margin row between the two is a bracket or, hatched, the shortfall. When the goal names a
+  flown mission (reach-the-moon: Apollo 11) its burns float below on the same axis.
+  Geometry: dv-waterfall-scene.ts.
 -->
 <script lang="ts">
   import { untrack } from 'svelte';
   import type { FigureSpec } from '$lib/physics/spec';
+  import { REFERENCE_CASES, REF_SOURCES, type RefCaseId } from '$lib/physics/reference-cases';
   import { getLocale } from '$lib/paraglide/runtime';
-  import { fidelityLabel, figureRoles, niceTicks, rgbOf } from './figure-style';
+  import { fidelityLabel, figureRoles, rgbOf } from './figure-style';
   import { fitLabel, mountScene, sceneFont, type Scene, type SceneSize } from './hero-canvas';
   import { AXIS_X_H, axisPos, drawXAxis } from './figure-axes';
   import { fmtNumber, fmtQuantity, ltr } from './figure-format';
+  import { waterfallScene } from './dv-waterfall-scene';
   import FigureFrame from './FigureFrame.svelte';
 
   type DvWaterfall = Extract<FigureSpec, { kind: 'dv-waterfall' }>;
@@ -21,119 +26,233 @@
     ariaLabelKey?: string;
     /** The host already shows the assumptions (the Card row), so the frame footer omits them. */
     hideAssumptions?: boolean;
+    referenceCase?: RefCaseId;
   };
-  let { figure, t, ariaLabelKey, hideAssumptions = false }: Props = $props();
+  let { figure, t, ariaLabelKey, hideAssumptions = false, referenceCase }: Props = $props();
 
   const locale = getLocale();
-  const ROW = 30;
-  const TOP = 10;
+  const unit = $derived(figure.units ?? 'km/s');
+  const qty = (v: number): string => fmtQuantity(v, unit, locale);
+
+  // Apollo 11's TLI and LOI-1 (MSC note 70-FM-20): the burns a reach-the-Moon budget buys.
+  const ledger = $derived.by(() => {
+    if (referenceCase !== 'apollo11' || unit !== 'km/s') return null;
+    const a = REFERENCE_CASES.apollo11;
+    return {
+      title: `${t(a.labelKey)} · ${a.date}`,
+      source: REF_SOURCES[a.values.tliDv.source].title,
+      burns: [
+        { labelKey: 'lab.ref.tli', dv: a.values.tliDv.value },
+        { labelKey: 'lab.ref.loi', dv: a.values.loi1Dv.value },
+      ],
+    };
+  });
+  const scene = $derived(waterfallScene(figure.segments, ledger?.burns ?? []));
 
   const provenanceText = $derived(
-    `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
+    `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}` +
+      (ledger ? ` · ${t('lab.fig.reference', { source: ledger.source })}` : ''),
   );
   const assumptionsText = $derived(
     figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
   );
-
-  const gained = $derived(
-    figure.segments.filter((s) => s.kind === 'gain').reduce((a, s) => a + s.dv, 0),
-  );
-  const spent = $derived(
-    figure.segments.filter((s) => s.kind === 'cost').reduce((a, s) => a + s.dv, 0),
-  );
-  const kms = (v: number): string => fmtQuantity(v, 'km/s', locale);
   const readouts = $derived([
-    { label: t('lab.fig.dv-gain'), value: ltr(kms(gained)) },
-    { label: t('lab.fig.dv-cost'), value: ltr(kms(spent)) },
-    { label: t('lab.fig.dv-net'), value: ltr(kms(gained - spent)) },
+    { label: t('lab.fig.dv-gain'), value: ltr(qty(scene.available)) },
+    { label: t('lab.fig.dv-cost'), value: ltr(qty(scene.needed)) },
+    { label: t('lab.fig.dv-net'), value: ltr(qty(scene.margin)) },
   ]);
   const alt = $derived(
     ariaLabelKey
       ? t(ariaLabelKey)
       : [
           t('lab.fig.title-dv'),
-          ...figure.segments.map((s) => `${t(s.labelKey)} ${kms(s.dv)}`),
-          ...[
-            [t('lab.fig.dv-gain'), gained],
-            [t('lab.fig.dv-cost'), spent],
-            [t('lab.fig.dv-net'), gained - spent],
-          ].map(([l, v]) => `${l} ${kms(v as number)}`),
+          ...figure.segments.map((s) => `${t(s.labelKey)} ${qty(s.dv)}`),
+          `${t('lab.fig.dv-gain')} ${qty(scene.available)}`,
+          `${t('lab.fig.dv-cost')} ${qty(scene.needed)}`,
+          `${t('lab.fig.dv-net')} ${qty(scene.margin)}`,
+          scene.margin < 0
+            ? t('lab.fig.short-by', { value: qty(-scene.margin) })
+            : t('lab.fig.margin-of', { value: qty(scene.margin) }),
+          ...(ledger
+            ? [
+                `${ledger.title}: ${ledger.burns.map((b) => `${t(b.labelKey)} ${qty(b.dv)}`).join(', ')}`,
+              ]
+            : []),
         ].join('. '),
-  );
-  const aspect = $derived(
-    Math.min(2.4, Math.max(1, 320 / (figure.segments.length * ROW + AXIS_X_H + TOP + 8))),
   );
 
   let canvas = $state<HTMLCanvasElement | null>(null);
-  let scene: Scene | null = null;
+  let sceneHandle: Scene | null = null;
   let hasAnimated = false;
+
+  function hatch(
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    color: string,
+  ): void {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    for (let d = -h; d < w; d += 6) {
+      ctx.beginPath();
+      ctx.moveTo(x + d, y + h);
+      ctx.lineTo(x + d + h, y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Rows, top to bottom: the learner's segments, the margin row, then (with a flown mission) a
+  // heading row and its burns. Bars run left to right along one km/s (or m/s) axis.
+  // Tall enough for a name wrapped onto two 11 px lines (German, Russian names run long).
+  const ROW = 32;
+  const rowCount = $derived(figure.segments.length + 1 + (ledger ? 1 + ledger.burns.length : 0));
 
   function draw(ctx: CanvasRenderingContext2D, sz: SceneSize, progress: number): void {
     const { w, h } = sz;
     const r = figureRoles();
-
-    const segs = figure.segments;
+    const s = scene;
+    const top = 6;
     ctx.font = sceneFont(11);
-    // label column: as wide as the longest label, but never more than 40 % of the figure
-    const names = segs.map((s) => t(s.labelKey));
+
+    // Label column: as wide as the longest label, at most 42 % of the figure.
+    const names = [...s.bars.map((b) => t(b.labelKey)), ...s.refBars.map((b) => t(b.labelKey))];
     const labelW = Math.min(
-      w * 0.4,
-      Math.max(40, ...names.map((n) => ctx.measureText(n).width)) + 4,
+      w * 0.42,
+      Math.max(48, ...names.map((n) => ctx.measureText(n).width)) + 4,
     );
     const left = 8 + labelW + 8;
-    const valueGutter = 40;
-    const right = w - 10 - valueGutter;
-    const avail = Math.max(20, right - left);
-    const maxDv = Math.max(...segs.map((s) => s.dv), 0.001);
-    const ticks = niceTicks(0, maxDv, 'linear', Math.max(2, Math.floor(avail / 70)));
-    const step = ticks.length > 1 ? ticks[1] - ticks[0] : maxDv;
-    const axisMax = Math.max(step, Math.ceil(maxDv / step - 1e-9) * step);
+    const right = w - 12;
+    const plotW = Math.max(30, right - left);
+    const axisY = h - AXIS_X_H - 2;
+    const rowH = Math.min(ROW + 4, (axisY - top) / rowCount);
+    const barH = Math.max(10, Math.min(18, rowH * 0.5));
+    const X = (v: number): number => left + axisPos(v, 0, s.axisMax, plotW);
+    const rowMid = (i: number): number => top + (i + 0.5) * rowH;
+    const grow = (b: { from: number; to: number }): number => b.from + (b.to - b.from) * progress;
 
-    const axisY = Math.max(TOP + segs.length * ROW + 6, h - AXIS_X_H - 4);
-    const rowH = Math.min(ROW + 8, (axisY - TOP - 4) / Math.max(1, segs.length));
-    const barH = Math.max(10, rowH * 0.58);
-
-    // the km/s ruler, with faint gridlines running up through the bars
-    drawXAxis(ctx, left, axisY, avail, {
+    const nMine = s.bars.length;
+    const learnerBottom = top + (nMine + 1) * rowH;
+    drawXAxis(ctx, left, axisY, plotW, {
       min: 0,
-      max: axisMax,
+      max: s.axisMax,
       locale,
       roles: r,
-      gridSpan: axisY - TOP,
-      unit: 'km/s',
+      gridSpan: axisY - top,
+      unit,
       clipRight: w - 4,
     });
 
-    segs.forEach((seg, i) => {
-      const y = TOP + i * rowH + (rowH - barH) / 2;
-      const full = Math.max(2, axisPos(seg.dv, 0, axisMax, avail));
-      const barW = full * progress;
-      const color = seg.kind === 'gain' ? r.cool : r.warm;
-      const rgb = rgbOf(color);
-
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.fillStyle = `rgba(${rgb},0.22)`;
-      ctx.fillRect(left - 1, y - 3, barW + 2, barH + 6);
-      ctx.restore();
-      const grad = ctx.createLinearGradient(left, 0, left + full, 0);
-      grad.addColorStop(0, `rgba(${rgb},0.95)`);
-      grad.addColorStop(1, `rgba(${rgb},0.6)`);
-      ctx.fillStyle = grad;
-      ctx.fillRect(left, y, barW, barH);
-
-      ctx.font = sceneFont(11);
-      ctx.textBaseline = 'middle';
-      ctx.textAlign = 'right';
-      ctx.fillStyle = r.text;
-      ctx.fillText(fitLabel(ctx, names[i], labelW), 8 + labelW, y + barH / 2);
-
-      ctx.textAlign = 'left';
+    const label = (text: string, y: number, color: string): void => {
       ctx.fillStyle = color;
-      ctx.globalAlpha = Math.max(0, Math.min(1, (progress - 0.6) / 0.4));
-      ctx.fillText(fmtNumber(seg.dv, locale), left + barW + 6, y + barH / 2);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      // one line when it fits, else two (the second cut with an ellipsis if it must be)
+      const words = text.split(' ');
+      let first = words[0] ?? '';
+      let k = 1;
+      while (k < words.length && ctx.measureText(`${first} ${words[k]}`).width <= labelW) {
+        first = `${first} ${words[k]}`;
+        k += 1;
+      }
+      const rest = words.slice(k).join(' ');
+      if (!rest) ctx.fillText(fitLabel(ctx, first, labelW), 8 + labelW, y);
+      else {
+        ctx.fillText(fitLabel(ctx, first, labelW), 8 + labelW, y - 6.5);
+        ctx.fillText(fitLabel(ctx, rest, labelW), 8 + labelW, y + 6.5);
+      }
+    };
+    const value = (v: number, x: number, y: number): void => {
+      ctx.fillStyle = r.text;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.globalAlpha = Math.max(0, (progress - 0.6) / 0.4);
+      const text = fmtNumber(v, locale);
+      // inside the plot: after the bar, or before it when the bar reaches the right edge
+      const tw = ctx.measureText(text).width;
+      ctx.fillText(text, x + 5 + tw > right ? x - 5 - tw : x + 5, y);
       ctx.globalAlpha = 1;
+    };
+
+    // The learner's bars: gains cool, costs warm, each floating on its own running total.
+    s.bars.forEach((b, i) => {
+      const y = rowMid(i);
+      const color = b.kind === 'gain' ? r.cool : r.warm;
+      ctx.fillStyle = `rgba(${rgbOf(color)},0.85)`;
+      ctx.fillRect(X(b.from), y - barH / 2, X(grow(b)) - X(b.from), barH);
+      label(t(b.labelKey), y, r.text);
+      value(b.to - b.from, X(grow(b)), y);
     });
+
+    // Available (cool, solid) and needed (warm, dashed): vertical rules through the learner's
+    // rows; the margin row between them is a bracket, or hatched and named when short.
+    if (progress >= 1) {
+      const xA = X(s.available);
+      const xN = X(s.needed);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = r.cool;
+      ctx.beginPath();
+      ctx.moveTo(xA + 0.5, top);
+      ctx.lineTo(xA + 0.5, learnerBottom);
+      ctx.stroke();
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = r.warm;
+      ctx.beginPath();
+      ctx.moveTo(xN + 0.5, top);
+      ctx.lineTo(xN + 0.5, learnerBottom);
+      ctx.stroke();
+      ctx.restore();
+
+      const y = rowMid(nMine);
+      const x0 = Math.min(xA, xN);
+      const x1 = Math.max(xA, xN);
+      const short = s.margin < 0;
+      const words = short
+        ? t('lab.fig.short-by', { value: qty(-s.margin) })
+        : t('lab.fig.margin-of', { value: qty(s.margin) });
+      if (short) {
+        hatch(ctx, x0, y - barH / 2, Math.max(2, x1 - x0), barH, `rgba(${rgbOf(r.danger)},0.9)`);
+      } else {
+        ctx.strokeStyle = r.ok;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x0, y - 5);
+        ctx.lineTo(x0, y);
+        ctx.lineTo(x1, y);
+        ctx.lineTo(x1, y - 5);
+        ctx.stroke();
+      }
+      label(words, y, short ? r.danger : r.ok);
+    }
+
+    // The flown mission: a heading row, then its burns, hollow, on the same axis.
+    if (ledger && s.refBars.length > 0) {
+      const yHead = rowMid(nMine + 1);
+      ctx.strokeStyle = r.grid;
+      ctx.beginPath();
+      ctx.moveTo(8, yHead - rowH / 2 + 0.5);
+      ctx.lineTo(right, yHead - rowH / 2 + 0.5);
+      ctx.stroke();
+      ctx.fillStyle = r.textDim;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(fitLabel(ctx, ledger.title, right - 8), 8, yHead);
+      ctx.strokeStyle = r.text;
+      ctx.lineWidth = 1.25;
+      s.refBars.forEach((b, i) => {
+        const y = rowMid(nMine + 2 + i);
+        ctx.strokeRect(X(b.from) + 0.5, y - barH / 2 + 0.5, X(grow(b)) - X(b.from) - 1, barH - 1);
+        label(t(b.labelKey), y, r.text);
+        value(b.to - b.from, X(grow(b)), y);
+      });
+    }
   }
 
   $effect(() => {
@@ -142,10 +261,10 @@
     return untrack(() => {
       const sc = mountScene(el, { draw, drawIn: !hasAnimated, duration: 0.9 });
       hasAnimated = true;
-      scene = sc;
+      sceneHandle = sc;
       return () => {
         sc?.destroy();
-        if (scene === sc) scene = null;
+        if (sceneHandle === sc) sceneHandle = null;
       };
     });
   });
@@ -153,7 +272,8 @@
   // a new figure repaints in place (no replayed draw-in)
   $effect(() => {
     void figure;
-    scene?.redraw();
+    void referenceCase;
+    sceneHandle?.redraw();
   });
 </script>
 
@@ -163,7 +283,7 @@
   provenance={provenanceText}
   assumptions={hideAssumptions ? '' : assumptionsText}
   {readouts}
-  {aspect}
+  aspect={Math.min(2.4, Math.max(1, 340 / (rowCount * ROW + AXIS_X_H + 12)))}
 >
   {#snippet plot()}
     <canvas bind:this={canvas} class="wf-canvas"></canvas>

@@ -14,6 +14,7 @@
 -->
 <script lang="ts">
   import type { FigureSpec, Vec2 } from '$lib/physics/spec';
+  import type { RefCaseId } from '$lib/physics/reference-cases';
   import TransferEllipseCanvas from './TransferEllipseCanvas.svelte';
   import MoonPhaseCanvas from './MoonPhaseCanvas.svelte';
   import DvWaterfallCanvas from './DvWaterfallCanvas.svelte';
@@ -59,8 +60,18 @@
     lockedKeys?: string[];
     /** The host shows the assumptions itself (Card row, Ask rows); converted figures then drop the footer copy. */
     hideAssumptions?: boolean;
+    /** A flown mission drawn beside the result (dv-waterfall: its burn ledger). */
+    referenceCase?: RefCaseId;
   };
-  let { figure, t, ariaLabelKey, onInput, lockedKeys, hideAssumptions = false }: Props = $props();
+  let {
+    figure,
+    t,
+    ariaLabelKey,
+    onInput,
+    lockedKeys,
+    hideAssumptions = false,
+    referenceCase,
+  }: Props = $props();
 
   // ─── Layout constants ───────────────────────────────────────────────────────
   const W = 480;
@@ -166,7 +177,7 @@
 {:else if figure.kind === 'moon-phase'}
   <MoonPhaseCanvas {figure} {t} {ariaLabelKey} {hideAssumptions} />
 {:else if figure.kind === 'dv-waterfall'}
-  <DvWaterfallCanvas {figure} {t} {ariaLabelKey} {hideAssumptions} />
+  <DvWaterfallCanvas {figure} {t} {ariaLabelKey} {hideAssumptions} {referenceCase} />
 {:else if figure.kind === 'force-diagram'}
   <ForceDiagramCanvas {figure} {t} {ariaLabelKey} {onInput} {lockedKeys} {hideAssumptions} />
 {:else if figure.kind === 'orbit'}
@@ -178,7 +189,7 @@
 {:else if figure.kind === 'entry-corridor'}
   <EntryCorridorCanvas {figure} {t} {ariaLabelKey} />
 {:else if figure.kind === 'porkchop'}
-  <PorkchopCanvas {figure} {t} {ariaLabelKey} />
+  <PorkchopCanvas {figure} {t} {ariaLabelKey} {hideAssumptions} />
 {:else if figure.kind === 'cislunar-eci'}
   <CislunarEciCanvas {figure} {t} {ariaLabelKey} />
 {:else if figure.kind === 'ascent-trajectory'}

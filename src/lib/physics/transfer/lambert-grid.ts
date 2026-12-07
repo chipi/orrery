@@ -147,6 +147,15 @@ function computeDv(depDay: number, arrDay: number, destination: HelioBody): numb
   return Math.max(3.2, Math.min(v.dep + v.arr, DV_FAILED));
 }
 
+/** Prograde angle (deg, 0–360) the transfer sweeps around the Sun from Earth at departure to the
+ * destination at arrival. Under 180 is a Type I transfer, over 180 a Type II. */
+export function transferAngleDeg(depDay: number, arrDay: number, destination: HelioBody): number {
+  const r1 = bodyHelioXY(depDay + HELIO_GRID_EPOCH_SIM_DAY, EARTH_ORBIT);
+  const r2 = bodyHelioXY(arrDay + HELIO_GRID_EPOCH_SIM_DAY, destination);
+  const a = (Math.atan2(r2[1], r2[0]) - Math.atan2(r1[1], r1[0])) * (180 / Math.PI);
+  return ((a % 360) + 360) % 360;
+}
+
 export interface PorkchopFields {
   depDays: number[];
   tofDays: number[];
@@ -154,6 +163,8 @@ export interface PorkchopFields {
   c3: number[][];
   /** Arrival |v∞| (km/s), same layout; NaN where no transfer exists. */
   vInfArr: number[][];
+  /** Transfer angle (deg), same layout: the Type I / Type II boundary is its 180 contour. */
+  angleDeg: number[][];
 }
 
 /** The departure C3 and arrival v∞ fields a mission-design porkchop contours (the Lab card). */
@@ -175,16 +186,20 @@ export function computePorkchopFields(
   );
   const c3: number[][] = [];
   const vInfArr: number[][] = [];
+  const angleDeg: number[][] = [];
   for (const tof of tofDays) {
     const c3Row: number[] = [];
     const arrRow: number[] = [];
+    const angRow: number[] = [];
     for (const dep of depDays) {
       const v = vInfPair(dep, dep + tof, destination);
       c3Row.push(v ? v.dep * v.dep : NaN);
       arrRow.push(v ? v.arr : NaN);
+      angRow.push(transferAngleDeg(dep, dep + tof, destination));
     }
     c3.push(c3Row);
     vInfArr.push(arrRow);
+    angleDeg.push(angRow);
   }
-  return { depDays, tofDays, c3, vInfArr };
+  return { depDays, tofDays, c3, vInfArr, angleDeg };
 }

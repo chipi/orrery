@@ -2,7 +2,9 @@
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
 import { hohmannTransfer } from '../mechanics/orbits';
 import { helioModel, synodicPeriodS } from '../util/heliocentric';
-import { computePorkchopFields } from '../transfer/lambert-grid';
+import { computePorkchopFields, vInfPair } from '../transfer/lambert-grid';
+import { DESTINATIONS } from '../transfer/lambert-grid.constants';
+import { REFERENCE_CASES } from '../reference-cases';
 import type { DestinationId } from '../transfer/lambert-grid.constants';
 import { geoTransferDv } from '../transfer/lambert-geocentric';
 import { EPOCH_JD, moonEclipticXYKm, R_LEO } from '../transfer/lambert-geocentric-grid.constants';
@@ -231,15 +233,27 @@ export const launchWindow: FormulaDef<{ depart: string; arrive: string }> = {
   },
 };
 
-/** Per-destination porkchop windows: a departure span (~1.5 synodic periods) and the
- *  time-of-flight band that brackets the real transfer, so the grid frames a full window. */
+/** Days from the grid epoch (2026-01-01) to an ISO date. */
+const gridDay = (iso: string): number => (Date.parse(iso) - Date.parse('2026-01-01')) / 86_400_000;
+
+/** Per-destination porkchop windows (grid days from 2026-01-01): the departure span and the
+ *  time-of-flight band that frame one window. Mars is framed tight on each opportunity, as the
+ *  mission-design handbooks plot it; Venus and Jupiter keep about one synodic period. The 2020
+ *  set is the opportunity Mars 2020 flew (launched 2020-07-30, landed 2021-02-18). */
 const PORKCHOP_WINDOWS: Record<
-  string,
-  { depSpanDays: number; tofMinDays: number; tofMaxDays: number }
+  '2026' | '2020',
+  Record<string, { dep: [number, number]; tof: [number, number] }>
 > = {
-  venus: { depSpanDays: 584, tofMinDays: 80, tofMaxDays: 300 },
-  mars: { depSpanDays: 780, tofMinDays: 120, tofMaxDays: 400 },
-  jupiter: { depSpanDays: 400, tofMinDays: 700, tofMaxDays: 1400 },
+  '2026': {
+    venus: { dep: [0, 584], tof: [80, 300] },
+    mars: { dep: [gridDay('2026-08-01'), gridDay('2027-02-01')], tof: [120, 400] },
+    jupiter: { dep: [0, 400], tof: [700, 1400] },
+  },
+  '2020': {
+    venus: { dep: [gridDay('2020-01-01'), gridDay('2021-08-07')], tof: [80, 300] },
+    mars: { dep: [gridDay('2020-05-01'), gridDay('2020-11-01')], tof: [120, 400] },
+    jupiter: { dep: [gridDay('2020-01-01'), gridDay('2021-02-04')], tof: [700, 1400] },
+  },
 };
 
 const PORKCHOP_DEST_IDS = ['venus', 'mars', 'jupiter'] as const;
@@ -248,13 +262,13 @@ const PORKCHOP_DEST_IDS = ['venus', 'mars', 'jupiter'] as const;
  * Porkchop plot (mission-design launch-window optimizer) — the chart every interplanetary
  * mission is planned from. It runs the kernel's REAL Lambert solver (`computePorkchopFields`,
  * the same one that drives /explore) over a grid of departure dates × times-of-flight, solving
- * the two-body boundary-value problem for each cell and shading it by the launch energy C3 =
- * v∞,dep² (arrival v∞ rides along). The valleys are the launch windows; the single lowest cell
- * is the lowest-energy date-and-duration to leave. This is why launches have a window: miss the valley and the Δv —
- * the fuel — climbs a wall. Surfaces a kernel capability the Lab had modelled only as a single
- * Hohmann transfer before.
+ * the two-body boundary-value problem for each cell, and contours the launch energy C3 =
+ * v∞,dep² with the arrival v∞ and the transfer angle (Type I / II) alongside. The valleys are the
+ * launch windows; the lowest cell is the lowest-energy date and duration to leave. In the 2020
+ * Mars window the figure marks the flown Mars 2020 launch (C3 14.49 km²/s², ULA booklet) when the
+ * model's C3 there is within 2 km²/s² of it: the model's check against a real mission.
  */
-export const porkchop: FormulaDef<{ destination: string }> = {
+export const porkchop: FormulaDef<{ destination: string; window: string }> = {
   id: 'porkchop',
   titleKey: 'lab.f.porkchop.title',
   inWordsKey: 'lab.f.porkchop.in-words',
@@ -274,6 +288,17 @@ export const porkchop: FormulaDef<{ destination: string }> = {
       default: 'mars',
       enumValues: PORKCHOP_DEST_IDS.map((d) => ({ value: d, labelKey: `lab.body.${d}` })),
     },
+    {
+      key: 'window',
+      labelKey: 'lab.f.porkchop.window',
+      units: '',
+      kind: 'enum',
+      default: '2026',
+      enumValues: [
+        { value: '2026', labelKey: 'lab.f.porkchop.window-2026' },
+        { value: '2020', labelKey: 'lab.f.porkchop.window-2020' },
+      ],
+    },
   ],
   outputs: [
     { key: 'minC3', labelKey: 'lab.f.porkchop.minc3', units: 'km2/s2' },
@@ -281,13 +306,12 @@ export const porkchop: FormulaDef<{ destination: string }> = {
     { key: 'bestTofDay', labelKey: 'lab.f.porkchop.besttof', units: 'day' },
     { key: 'arrVInfKms', labelKey: 'lab.f.porkchop.arrvinf', units: 'km/s' },
   ],
-  // Shades launch energy C3 = v∞,dep² (km²/s²), the quantity a mission-design porkchop contours
-  // and a launch vehicle is rated in; until 2026-12-07 it shaded v∞,dep + v∞,arr in km/s.
-  compute: ({ destination }) => {
-    const win = PORKCHOP_WINDOWS[destination] ?? PORKCHOP_WINDOWS.mars;
+  compute: ({ destination, window }) => {
+    const set = PORKCHOP_WINDOWS[window === '2020' ? '2020' : '2026'];
+    const win = set[destination] ?? set.mars;
     const res = computePorkchopFields({
-      depRange: [0, win.depSpanDays],
-      arrRange: [win.tofMinDays, win.tofMaxDays],
+      depRange: win.dep,
+      arrRange: win.tof,
       steps: [48, 40],
       destinationId: destination as DestinationId,
     });
@@ -312,6 +336,16 @@ export const porkchop: FormulaDef<{ destination: string }> = {
         assumptions: ['lab.assume.lambert-two-body'],
       } satisfies FormulaResult;
     }
+    // Mars 2020 (R8, R10): drawn only where the model agrees with the flown C3.
+    let refPoint: { depDay: number; tofDay: number; c3: number; labelKey: string } | undefined;
+    if (destination === 'mars' && window === '2020') {
+      const m = REFERENCE_CASES.mars2020;
+      const depDay = gridDay(m.date);
+      const tofDay = m.values.cruiseDays.value;
+      const v = vInfPair(depDay, depDay + tofDay, DESTINATIONS.mars);
+      if (v && Math.abs(v.dep * v.dep - m.values.launchC3.value) <= 2)
+        refPoint = { depDay, tofDay, c3: m.values.launchC3.value, labelKey: m.labelKey };
+    }
     return {
       values: {
         minC3: { value: min, units: 'km2/s2' },
@@ -333,6 +367,9 @@ export const porkchop: FormulaDef<{ destination: string }> = {
         tofDays: res.tofDays,
         grid: res.c3,
         vInfArrGrid: res.vInfArr,
+        angleGrid: res.angleDeg,
+        epochIso: '2026-01-01',
+        refPoint,
         units: 'km2/s2',
       },
     } satisfies FormulaResult;

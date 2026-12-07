@@ -650,6 +650,7 @@ export const softLandingCheck: FormulaDef<{ terminalMs: number; safeMs: number }
       assumptions: ['lab.assume.ideal-no-losses'],
       figure: {
         kind: 'dv-waterfall' as const,
+        units: 'm/s' as const,
         provenance: { fidelity: 'computed' as const, module: 'mechanics/atmosphere' },
         assumptions: ['lab.assume.ideal-no-losses'],
         segments: [
@@ -726,6 +727,7 @@ export const airbagsCheck: FormulaDef<{ impactMs: number; airbagLimitMs: number 
       assumptions: ['lab.assume.ideal-no-losses'],
       figure: {
         kind: 'dv-waterfall' as const,
+        units: 'm/s' as const,
         provenance: { fidelity: 'computed' as const, module: 'mechanics/atmosphere' },
         assumptions: ['lab.assume.ideal-no-losses'],
         segments: [
@@ -1072,6 +1074,7 @@ export const retroDescent: FormulaDef<{ terminalMs: number; safeMs: number }> = 
       assumptions: ['lab.assume.ideal-no-losses', 'lab.assume.uniform-g'],
       figure: {
         kind: 'dv-waterfall',
+        units: 'm/s',
         provenance: { fidelity: 'computed', module: 'mechanics/atmosphere' },
         assumptions: ['lab.assume.ideal-no-losses'],
         segments: [

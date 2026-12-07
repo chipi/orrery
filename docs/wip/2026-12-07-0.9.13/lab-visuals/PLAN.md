@@ -46,6 +46,46 @@ the full gates. A step does not start until the one before it is green.
   Δv budget (`capacity + assist − required`). Those are different frames; the verdict needs its
   own redesign (it was 80 km/s of the same mix before).
 
+## Steps 2 and 3: done 2026-12-07
+
+- **Reference cases** (`src/lib/physics/reference-cases.ts` + test): Apollo 11 (TLI, LOI-1, TEI,
+  TLI C3, parking period, entry speed and angle, landing miss), Mars 2020 (C3, v∞, declination,
+  RD-180 and SRB thrust, 203-day cruise), Artemis I entry, ISS, geostationary, Voyager 2 at
+  Jupiter, Mare Tranquillitatis. Every value names a ledger source (R3–R19); converted values keep
+  the printed number and unit; a test checks each conversion and that no source is unused.
+- **Axis kit**: `drawYAxis`, explicit tick lists, log axes (used by the tour). The date axis waits
+  for the porkchop (step 4), its first user.
+- **Delta-v waterfall**: floating bars on their own running totals, laid on their side so
+  translated names fit (wrapped to two lines), the margin drawn as a bracket or the shortfall
+  hatched and named. Reach-the-moon's budget carries Apollo 11's TLI and LOI-1 on the same axis
+  (`GoalStep.referenceCase`, passed Card → FigureRenderer). Landing checks (soft landing, airbags,
+  retro descent) now say m/s: they had printed m/s values labelled km/s.
+- **Force diagram**: the TWR card adds the pad's ground reaction (weight − thrust) while thrust is
+  below the weight; a motion strip shows the body at 0, 2 … 10 s from rest at ½at² with the
+  distance and speed after 10 s; rocket cards show Atlas V 541's liftoff thrust (10.03 MN, ULA
+  booklet). No Atlas V weight arrow: its liftoff mass is in no opened source (U7).
+
+## Step 4 (porkchop half): done 2026-12-08
+
+- **Axes and fields.** Departure date across, arrival date up (`porkchop-scene.ts` resamples the
+  kernel's departure × flight-time grid onto that lattice); C3 contours at 10, 15, 20, 30, 50
+  km²/s², arrival v∞ dashed at 3–6 km/s, flight-time diagonals every 50 days, and the 180°
+  transfer-angle line between Type I and Type II (`transferAngleDeg`, new kernel field). Pointing
+  at the plot reads out any transfer. Mars windows are framed on one opportunity (6 months of
+  departures) instead of 780 days.
+- **Window input.** 2026–27 (default) or 2020. In 2020 the model gives C3 13.19 km²/s² on Mars
+  2020's flown dates (launch 2020-07-30, landing 2021-02-18) against the flown 14.49 (R8): the
+  point is drawn because it is within 2 km²/s². The reason for that tolerance, in the test: the
+  model is coplanar and two-body, so it ignores the 2020 departure's declination and plane
+  change, which add launch energy; the model should read low, and does. The 2020 window's lowest
+  C3 is 11.8 km²/s² (leave 2020-07-18, 228 days).
+- **The dark cells along the Type I/II line are real**: C3 runs away near a 180° transfer, where
+  the transfer plane is undefined. Kept, as the handbooks show the ridge.
+- **Route budget:** /lab JS 110 → 118 KB for steps 1–4's figures and reference table. Before step
+  5 adds the orbit scene, figure canvases move behind a dynamic import (FigureRenderer), which
+  changes the prerendered /lab HTML and needs its own pass.
+- **Still to do in step 4:** the curve (44 cards).
+
 Also scheduled, from section 4 decision 4 of the review page: an audit of how the 25 goal header
 illustrations (`static/images/illustrations`, `illustration.ts`) were made, against the "all our own
 work" rule. Findings go to the operator before anything is changed.

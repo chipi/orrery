@@ -296,3 +296,49 @@ describe('M2 orbital formulas — happy-path numbers + fail branches', () => {
     }
   });
 });
+
+describe('twr force diagram: the pad pushes back while thrust is below the weight', () => {
+  const vecs = (thrustN: number) => {
+    const fig = REGISTRY.get('twr')!.compute({ thrustN, massKg: 1e6, body: 'earth' }).figure as {
+      vectors: { labelKey: string; dir: { y: number }; magN: number }[];
+    };
+    return fig.vectors;
+  };
+
+  it('below TWR 1 a ground reaction balances the forces exactly', () => {
+    const v = vecs(5e6);
+    expect(v.map((x) => x.labelKey)).toContain('lab.vec.ground-reaction');
+    expect(v.reduce((a, x) => a + x.dir.y * x.magN, 0)).toBeCloseTo(0, 6);
+  });
+
+  it('at or above TWR 1 there is no ground reaction', () => {
+    expect(vecs(1.5e7).map((x) => x.labelKey)).not.toContain('lab.vec.ground-reaction');
+  });
+});
+
+describe('porkchop windows and the Mars 2020 check', () => {
+  const pc = (window: string) =>
+    REGISTRY.get('porkchop')!.compute({ destination: 'mars', window }) as {
+      values: Record<string, { value: number }>;
+      figure: { refPoint?: { depDay: number; tofDay: number; c3: number }; angleGrid: number[][] };
+    };
+
+  it('in the 2020 window the flown Mars 2020 launch is marked, because the model is within 2 km²/s² of its C3', () => {
+    // Tolerance 2 km²/s²: the model is coplanar two-body, so it leaves out the 2020 departure's
+    // declination and plane change, which add launch energy. It reads 13.19 on the flown dates
+    // against the flown 14.49 (R8); a model drift of more than the tolerance hides the point.
+    const r = pc('2020');
+    expect(r.figure.refPoint).toMatchObject({ tofDay: 203, c3: 14.49 });
+    // its departure day is 2020-07-30 counted from 2026-01-01
+    expect(r.figure.refPoint!.depDay).toBe(-1981);
+    expect(r.values.minC3.value).toBeLessThan(14.49);
+  });
+
+  it('the 2026 window has no flown mission to mark, and carries a transfer-angle field for Type I / II', () => {
+    const r = pc('2026');
+    expect(r.figure.refPoint).toBeUndefined();
+    const angles = r.figure.angleGrid.flat();
+    expect(angles.some((a) => a < 180)).toBe(true);
+    expect(angles.some((a) => a > 180)).toBe(true);
+  });
+});

@@ -1,0 +1,209 @@
+/**
+ * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
+ * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
+ * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
+ * from such a value, and says which. Ids R1–R24 are the proposal's reference ledger
+ * (docs/wip/2026-12-07-0.9.13/lab-visuals/proposals-v2.md §6). Numbers only: no imagery from any
+ * source is used (operator rule, 2026-12-07).
+ */
+
+export interface RefSource {
+  title: string;
+  url: string;
+  /** NASA / JPL / ESA / launch-provider record, or a secondary summary (Wikipedia, press). */
+  primary: boolean;
+}
+
+export const REF_SOURCES = {
+  R3: {
+    title: 'NASA MSC Internal Note 70-FM-20, "The Apollo 11 Adventure" (1970)',
+    url: 'https://www.ibiblio.org/apollo/NARA-SW/TheApollo11Adventure.pdf',
+    primary: true,
+  },
+  R6: {
+    title: 'NASA SP-4029, Apollo by the Numbers: Apollo 11 summary',
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm',
+    primary: true,
+  },
+  R7: {
+    title: 'NASA SP-4029, Apollo by the Numbers: translunar injection table',
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-24_Translunar_Injection.htm',
+    primary: true,
+  },
+  R8: {
+    title: 'ULA, Atlas V Mars 2020 mission booklet',
+    url: 'https://www.ulalaunch.com/docs/default-source/launch-booklets/mars2020_mobrochure_200717.pdf',
+    primary: true,
+  },
+  R10: {
+    title: 'JPL, Mars 2020 press kit: mission',
+    url: 'http://www.jpl.nasa.gov/news/press_kits/mars_2020/launch/mission/',
+    primary: true,
+  },
+  R11: {
+    title: 'Orion Artemis I Entry Performance, AAS 24-174 (NASA NTRS)',
+    url: 'https://ntrs.nasa.gov/api/citations/20240000024/downloads/AAS_24_174_Orion_Artemis_I_Entry_Performance.pdf',
+    primary: true,
+  },
+  R12: {
+    title: 'NASA Earth Observatory, Catalog of Earth Satellite Orbits',
+    url: 'https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits',
+    primary: true,
+  },
+  R14: {
+    title: 'USGS / IAU Gazetteer of Planetary Nomenclature: Mare Tranquillitatis',
+    url: 'https://planetarynames.wr.usgs.gov/Feature/Mare%20Tranquillitatis',
+    primary: true,
+  },
+  R16: {
+    title: 'JPL Solar System Dynamics, Planetary Physical Parameters',
+    url: 'https://ssd.jpl.nasa.gov/planets/phys_par.html',
+    primary: true,
+  },
+  R17: {
+    title: 'NASA, International Space Station facts and figures',
+    url: 'https://www.nasa.gov/international-space-station/space-station-facts-and-figures/',
+    primary: true,
+  },
+  R19: {
+    title: 'Wikipedia, Voyager 2',
+    url: 'https://en.wikipedia.org/wiki/Voyager_2',
+    primary: false,
+  },
+} as const satisfies Record<string, RefSource>;
+
+export type RefSourceId = keyof typeof REF_SOURCES;
+
+export interface RefValue {
+  value: number;
+  /** Display unit of `value` (km/s, km2/s2, deg, km, min, day, nmi, MN). */
+  unit: string;
+  source: RefSourceId;
+  /** The number as the source prints it, when `value` is a unit conversion of it. */
+  original?: { value: number; unit: string };
+  /** Computed here from the source's numbers (a difference of dates, a square), not printed. */
+  computed?: boolean;
+}
+
+export interface RefCase {
+  id: string;
+  /** i18n key of the mission or object name. */
+  labelKey: string;
+  /** ISO date of the event the values describe, when there is one. */
+  date?: string;
+  values: Record<string, RefValue>;
+}
+
+const FT_PER_S_TO_KM_PER_S = 0.0003048;
+const FT2_PER_S2_TO_KM2_PER_S2 = 0.0003048 ** 2;
+const ft = (v: number): number => v * FT_PER_S_TO_KM_PER_S;
+
+export const REFERENCE_CASES = {
+  apollo11: {
+    id: 'apollo11',
+    labelKey: 'lab.ref.apollo11',
+    date: '1969-07-16',
+    values: {
+      tliDv: {
+        value: ft(10441),
+        unit: 'km/s',
+        source: 'R3',
+        original: { value: 10441, unit: 'ft/s' },
+      },
+      loi1Dv: {
+        value: ft(2918),
+        unit: 'km/s',
+        source: 'R3',
+        original: { value: 2918, unit: 'ft/s' },
+      },
+      teiDv: {
+        value: ft(3279),
+        unit: 'km/s',
+        source: 'R3',
+        original: { value: 3279, unit: 'ft/s' },
+      },
+      tliC3: {
+        value: -14979133 * FT2_PER_S2_TO_KM2_PER_S2,
+        unit: 'km2/s2',
+        source: 'R7',
+        original: { value: -14979133, unit: 'ft2/s2' },
+      },
+      parkingPeriod: { value: 88.18, unit: 'min', source: 'R6' },
+      entrySpeed: {
+        value: ft(36194),
+        unit: 'km/s',
+        source: 'R3',
+        original: { value: 36194, unit: 'ft/s' },
+      },
+      entryAngle: { value: -6.48, unit: 'deg', source: 'R3' },
+      landingMiss: { value: 1.69, unit: 'nmi', source: 'R3' },
+    },
+  },
+  mars2020: {
+    id: 'mars2020',
+    labelKey: 'lab.ref.mars2020',
+    date: '2020-07-30',
+    values: {
+      launchC3: { value: 14.49, unit: 'km2/s2', source: 'R8' },
+      launchVInf: { value: Math.sqrt(14.49), unit: 'km/s', source: 'R8', computed: true },
+      launchDeclination: { value: 35.32, unit: 'deg', source: 'R8' },
+      rd180Thrust: { value: 3.83, unit: 'MN', source: 'R8' },
+      srbThrustEach: { value: 1.55, unit: 'MN', source: 'R8' },
+      // launched 2020-07-30 (R8), landed 2021-02-18 (R10): 203 days
+      cruiseDays: { value: 203, unit: 'day', source: 'R10', computed: true },
+    },
+  },
+  artemis1: {
+    id: 'artemis1',
+    labelKey: 'lab.ref.artemis1',
+    date: '2022-12-11',
+    values: {
+      entrySpeed: {
+        value: ft(36062.66),
+        unit: 'km/s',
+        source: 'R11',
+        original: { value: 36062.66, unit: 'ft/s' },
+      },
+      entryAngle: { value: -5.664, unit: 'deg', source: 'R11' },
+      entryRange: { value: 3176.65, unit: 'nmi', source: 'R11' },
+      landingMiss: { value: 2, unit: 'nmi', source: 'R11' },
+    },
+  },
+  iss: {
+    id: 'iss',
+    labelKey: 'lab.ref.iss',
+    values: {
+      inclination: { value: 51.6397, unit: 'deg', source: 'R12' },
+      period: { value: 90, unit: 'min', source: 'R17' },
+    },
+  },
+  geostationary: {
+    id: 'geostationary',
+    labelKey: 'lab.ref.geostationary',
+    values: {
+      radius: { value: 42164, unit: 'km', source: 'R12' },
+      // 23 h 56 min 4 s
+      period: { value: 23 * 60 + 56 + 4 / 60, unit: 'min', source: 'R12', computed: true },
+    },
+  },
+  voyager2Jupiter: {
+    id: 'voyager2Jupiter',
+    labelKey: 'lab.ref.voyager2',
+    date: '1979-07-09',
+    values: {
+      closestApproachAltitude: { value: 570000, unit: 'km', source: 'R19' },
+      jupiterMeanRadius: { value: 69911, unit: 'km', source: 'R16' },
+    },
+  },
+  mareTranquillitatis: {
+    id: 'mareTranquillitatis',
+    labelKey: 'lab.ref.mare-tranquillitatis',
+    values: {
+      latitude: { value: 8.35, unit: 'deg', source: 'R14' },
+      longitude: { value: 30.83, unit: 'deg', source: 'R14' },
+      diameter: { value: 875.75, unit: 'km', source: 'R14' },
+    },
+  },
+} as const satisfies Record<string, RefCase>;
+
+export type RefCaseId = keyof typeof REFERENCE_CASES;

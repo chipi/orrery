@@ -3,7 +3,7 @@
   "shell": 220,
   "defaultRoute": 30,
   "routes": {
-    "/lab": 110,
+    "/lab": 118,
     "/lab/callback": 10,
     "/explore": 325,
     "/moon": 305,

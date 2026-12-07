@@ -10,7 +10,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { getLocale } from '$lib/paraglide/runtime';
-  import { fidelityLabel, figureRoles, rgbOf, type FigureRoles } from './figure-style';
+  import { fidelityLabel, figureRoles, niceTicks, rgbOf, type FigureRoles } from './figure-style';
   import {
     mountScene,
     prefersReducedMotion,
@@ -19,12 +19,16 @@
     type SceneSize,
   } from './hero-canvas';
   import { drawRocket } from './figure-glyphs';
-  import { fmtQuantity, ltr } from './figure-format';
+  import { drawXAxis } from './figure-axes';
+  import { REFERENCE_CASES, REF_SOURCES } from '$lib/physics/reference-cases';
+  import { fmtNumber, fmtQuantity, ltr } from './figure-format';
   import {
     arrowFraction,
     arrowTip,
     dragToInput,
     forceLayout,
+    motionStrip,
+    MOTION_STRIP_H,
     nudgeInput,
     type ForceDiagram,
     type ForceLayout,
@@ -59,18 +63,45 @@
   let scene: Scene | null = null;
   let hasAnimated = false;
 
+  // The motion strip under the diagram (height 0 when the figure has no acceleration).
+  const strip = $derived(figure.accelMs2 !== undefined ? MOTION_STRIP_H : 0);
   const layout = $derived<ForceLayout | null>(
-    size.w > 0 ? forceLayout(figure, size.w, size.h, frozenScale) : null,
+    size.w > 0 ? forceLayout(figure, size.w, size.h - strip, frozenScale) : null,
   );
   const drag = $derived(figure.drag);
   const editable = $derived(!!drag && !!onInput && !lockedKeys.includes(drag.inputKey));
   const handleVec = $derived(drag && layout ? layout.vectors[drag.vectorIndex] : undefined);
 
   const horizontal = $derived(figure.vectors.every((v) => Math.abs(v.dir.y) < 0.5));
-  const aspect = $derived(horizontal ? 4 / 3 : 1.1);
+  // The motion strip sits under the diagram; the plot grows by its height, the diagram keeps its own.
+  const baseAspect = $derived(horizontal ? 4 / 3 : 1.1);
+  const aspect = $derived(size.w > 0 ? size.w / (size.w / baseAspect + strip) : baseAspect);
+  const motion = $derived(figure.accelMs2 !== undefined ? motionStrip(figure.accelMs2) : null);
+  const fmtDist = (m: number): string => fmtQuantity(m, 'm', locale, { prefix: true });
+  const fmtSpeed = (v: number): string => fmtQuantity(v, 'm/s', locale);
+  const motionText = $derived(
+    motion && figure.accelMs2
+      ? t('lab.fig.motion', {
+          distance: fmtDist(motion.distanceM),
+          speed: fmtSpeed(motion.speedMs),
+        })
+      : '',
+  );
+  // A rocket's thrust beside a flown one: Atlas V 541 at liftoff (Mars 2020), RD-180 plus four
+  // solid boosters, from the ULA mission booklet. Its liftoff mass is in no opened source, so it
+  // gets no weight arrow.
+  const atlas = $derived.by(() => {
+    if (figure.bodyLabelKey !== 'lab.body.rocket') return null;
+    const v = REFERENCE_CASES.mars2020.values;
+    return {
+      thrustN: (v.rd180Thrust.value + 4 * v.srbThrustEach.value) * 1e6,
+      source: REF_SOURCES[v.rd180Thrust.source].title,
+    };
+  });
 
   const provenanceText = $derived(
-    `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
+    `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}` +
+      (atlas ? ` · ${t('lab.fig.reference', { source: atlas.source })}` : ''),
   );
   const assumptionsText = $derived(
     figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
@@ -98,6 +129,8 @@
             ? [`${t('lab.fig.mass')} ${fmtMass(figure.massKg)}`]
             : []),
           ...(accelText ? [`${t('lab.fig.accel')} ${accelText}`] : []),
+          ...(motionText ? [motionText] : []),
+          ...(atlas ? [`${t('lab.ref.atlas-liftoff')} ${fmtN(atlas.thrustN)}`] : []),
         ].join('. '),
   );
   const readouts = $derived([
@@ -115,6 +148,7 @@
           },
         ]
       : []),
+    ...(atlas ? [{ label: t('lab.ref.atlas-liftoff'), value: ltr(fmtN(atlas.thrustN)) }] : []),
   ]);
 
   // ─── colour by force IDENTITY (labelKey), never array position ─────────────────────────────
@@ -122,6 +156,7 @@
     if (key === 'lab.vec.thrust') return r.ok;
     if (key === 'lab.vec.weight') return r.warm;
     if (key === 'lab.vec.applied-force') return r.input;
+    if (key === 'lab.vec.ground-reaction') return r.ink;
     const palette = [r.input, r.ok, r.warm, r.cool, r.danger, r.ink];
     let h = 0;
     for (let i = 0; i < key.length; i += 1) h = (h * 31 + key.charCodeAt(i)) >>> 0;
@@ -353,6 +388,68 @@
       ctx.fillStyle = r.input;
       ctx.fill();
     }
+
+    if (motion && strip > 0) drawMotion(ctx, sz, r, progress);
+  }
+
+  // What the acceleration does: the body from rest at 0, 2, … 10 s, at ½ a t² on a metre axis.
+  function drawMotion(
+    ctx: CanvasRenderingContext2D,
+    sz: SceneSize,
+    r: FigureRoles,
+    progress: number,
+  ): void {
+    if (!motion) return;
+    const { w, h } = sz;
+    const y0 = h - strip;
+    const x0 = 14;
+    const x1 = w - 14;
+    const axisY = h - 26;
+    ctx.strokeStyle = r.grid;
+    ctx.beginPath();
+    ctx.moveTo(0, y0 + 0.5);
+    ctx.lineTo(w, y0 + 0.5);
+    ctx.stroke();
+    ctx.font = sceneFont(11);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = figure.accelMs2 ? r.text : r.textDim;
+    // the sentence wraps onto a second line rather than running off a phone-width plot
+    const words = (motionText || t('lab.fig.no-accel')).split(' ');
+    const lines = [''];
+    for (const word of words) {
+      const cur = lines[lines.length - 1];
+      const next = cur ? `${cur} ${word}` : word;
+      if (cur && ctx.measureText(next).width > x1 - x0) lines.push(word);
+      else lines[lines.length - 1] = next;
+    }
+    lines.slice(0, 2).forEach((line, i) => ctx.fillText(line, x0, y0 + 16 + i * 13));
+    const dMax = Math.max(motion.distanceM, 1);
+    const ticks = niceTicks(0, dMax, 'linear', Math.max(2, Math.floor((x1 - x0) / 80)));
+    const top = ticks.at(-1)! >= dMax ? ticks.at(-1)! : dMax;
+    drawXAxis(ctx, x0, axisY, x1 - x0, {
+      min: 0,
+      max: top,
+      locale,
+      roles: r,
+      unit: 'm',
+      clipRight: w - 2,
+    });
+    const rgb = rgbOf(r.cool);
+    motion.ghosts.forEach((g, i) => {
+      if (progress < i / motion.ghosts.length) return;
+      const x = x0 + (g.d / top) * (x1 - x0);
+      ctx.fillStyle = `rgba(${rgb},${0.3 + (0.7 * i) / (motion.ghosts.length - 1)})`;
+      ctx.beginPath();
+      ctx.arc(x, axisY - 9, 4, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    // the last ghost names its time, the first marks the start
+    const last = motion.ghosts.at(-1)!;
+    const lx = x0 + (last.d / top) * (x1 - x0);
+    ctx.fillStyle = r.textDim;
+    ctx.textAlign = lx > x1 - 30 ? 'right' : 'center';
+    ctx.fillText(t('lab.fig.after-s', { s: fmtNumber(last.t, locale) }), lx, axisY - 17);
   }
 
   // Mount once per canvas; draw reads layout/figure but must not subscribe this effect to them.

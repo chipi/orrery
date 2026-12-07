@@ -443,6 +443,7 @@
         blocked={v.blocked}
         blockedMessage={v.message}
         onInput={(key, value) => setInput(i, key, value)}
+        referenceCase={cell.referenceCase}
       />
     </div>
   {/if}

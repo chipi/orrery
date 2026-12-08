@@ -10,6 +10,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import type { FigureSpec } from '$lib/physics/spec';
+  import { REFERENCE_CASES } from '$lib/physics/reference-cases';
   import { getLocale } from '$lib/paraglide/runtime';
   import { fidelityLabel, figureRoles, rgbOf } from './figure-style';
   import { mountScene, sceneFont, type Scene, type SceneSize } from './hero-canvas';
@@ -58,7 +59,13 @@
   const provenanceText = $derived(
     [
       t('lab.fig.scale-steer'),
-      ...(figure.referencePeaksG ? [t('lab.fig.apollo-sensed')] : []),
+      ...(figure.referencePeaksG
+        ? [
+            t('lab.fig.apollo-sensed', {
+              g: fmtNumber(REFERENCE_CASES.apollo11.values.maxEntryG.value, locale),
+            }),
+          ]
+        : []),
       `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
     ].join(' · '),
   );

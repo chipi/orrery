@@ -411,6 +411,14 @@ export const entryCorridor: FormulaDef<{
     // stays above it skips back out through the entry interface.
     const pathAt = (deg: number): [number, number][] => {
       const g = (Math.max(0, deg) * Math.PI) / 180;
+      // Straight down: the conic degenerates (no angular momentum, 0/0 at the centre), and one
+      // NaN point blanked the whole figure on Venus, where the g limit sits at 90°.
+      if (Math.cos(g) < 1e-9) {
+        return [
+          [0, ENTRY_ALT_KM],
+          [0, CAPTURE_ALT_KM],
+        ];
+      }
       const h = rEI * v * Math.cos(g);
       const p = (h * h) / mu;
       const e = Math.sqrt(Math.max(0, 1 + (2 * eps * h * h) / (mu * mu)));

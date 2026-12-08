@@ -4260,7 +4260,8 @@
   "lab_fig_voyager2_at": "Voyager 2 em {planet}",
   "lab_ref_atlas_weight": "Peso do Atlas V 541 na decolagem (Mars 2020)",
   "lab_fig_voyager2_soi": "As velocidades da Voyager 2 são lidas logo fora da esfera de influência de cada planeta, então ainda carregam parte da atração do Sol",
-  "lab_fig_apollo_sensed": "Os picos da Apollo 11 como o sistema de monitoramento de entrada os mediu (NASA MSC Internal Note 70-FM-20)",
-  "lab_fig_window_offset": "A janela do modelo circular, {window}, cai {days} dias antes do período de lançamento da {mission}: ela supõe órbitas circulares e um voo de {model} dias; a {mission} voou {flown} dias.",
-  "lab_fig_entry_interface_model": "Interface de entrada (ajuste do modelo)"
+  "lab_fig_apollo_sensed": "Os picos da Apollo 11 como o sistema de monitoramento de entrada os mediu (NASA MSC Internal Note 70-FM-20); a NASA SP-4029 lista {g} g como o máximo da missão",
+  "lab_fig_window_offset": "A janela do modelo circular, {window}, cai {days} dias antes do período de lançamento da {mission}, principalmente por dois motivos: a {mission} voou um caminho mais curto ({flown} dias contra os {model} do modelo), e Marte, perto do seu ponto mais próximo do Sol, se movia mais rápido do que uma órbita circular permite.",
+  "lab_fig_entry_interface_model": "Interface de entrada (ajuste do modelo)",
+  "lab_fig_perigee_below": "abaixo da superfície"
 }

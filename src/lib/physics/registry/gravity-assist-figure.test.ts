@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { gravityAssist } from './escape';
 import { locationModel } from '../util/location';
+import { EQUATORIAL_RADIUS_KM } from '../reference-cases';
 
 type Fig = {
   turnDeg: number;
@@ -21,12 +22,12 @@ describe('the flyby figure (Jupiter, JPL GM)', () => {
     expect(fig(6, 2).muKm3s2).toBe(126712764.1);
   });
 
-  it('turns by sin(δ/2) = 1/(1 + r_p v∞²/µ): 148° at 6 km/s and 2 radii', () => {
+  it('turns by sin(δ/2) = 1/(1 + r_p v∞²/µ): 148° at 6 km/s and 2 (equatorial) radii', () => {
     const f = fig(6, 2);
-    const e = 1 + (2 * locationModel('jupiter')!.rKm * 36) / 126712764.1;
+    const e = 1 + (2 * EQUATORIAL_RADIUS_KM.jupiter * 36) / 126712764.1;
     expect(f.eccentricity).toBeCloseTo(e, 12);
     expect(f.turnDeg).toBeCloseTo((2 * Math.asin(1 / e) * 180) / Math.PI, 9);
-    expect(f.turnDeg).toBeCloseTo(148.2, 1);
+    expect(f.turnDeg).toBeCloseTo(147.9, 1);
   });
 
   it('passing farther turns less and gains less; the gain never reaches the 2·v∞ ceiling', () => {

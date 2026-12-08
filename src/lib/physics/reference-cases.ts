@@ -2,7 +2,7 @@
  * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
  * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
  * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
- * from such a value, and says which. Ids R1–R27 (R19, a secondary source, retired) are the proposal's reference ledger
+ * from such a value, and says which. Ids R1–R28 (R19, a secondary source, retired) are the proposal's reference ledger
  * (docs/wip/2026-12-07-0.9.13/lab-visuals/proposals-v2.md §6). Numbers only: no imagery from any
  * source is used (operator rule, 2026-12-07).
  */
@@ -91,6 +91,11 @@ export const REF_SOURCES = {
   R27: {
     title: 'JPL Horizons, Voyager 2 (spacecraft -32) trajectory',
     url: 'https://ssd.jpl.nasa.gov/horizons/',
+    primary: true,
+  },
+  R28: {
+    title: 'NASA SP-4029, Apollo by the Numbers: entry, splashdown and recovery',
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-40_Entry_Splashdown_and_Recovery.htm',
     primary: true,
   },
 } as const satisfies Record<string, RefSource>;
@@ -191,6 +196,8 @@ export const REFERENCE_CASES = {
         original: { value: 36194, unit: 'ft/s' },
       },
       entryAngle: { value: -6.48, unit: 'deg', source: 'R3' },
+      // the entry table's single "Maximum g" (R28); R3's 6.7/6.1 g are the entry monitor's trace
+      maxEntryG: { value: 6.56, unit: 'g', source: 'R28' },
       landingMiss: { value: 1.69, unit: 'nmi', source: 'R3' },
       // the load the entry monitoring system sensed: two peaks (R3, re-read 2026-12-08)
       entryPeakLoadFirst: { value: 6.7, unit: 'g', source: 'R3' },

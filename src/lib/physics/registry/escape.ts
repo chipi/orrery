@@ -3,6 +3,7 @@ import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
 import { logSpace } from '../util/log-space';
 import { circularVelocityKms, escapeVelocityKms } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
+import { EQUATORIAL_RADIUS_KM } from '../reference-cases';
 import { MU_SUN_KM3_S2, AU_TO_KM } from '../util/constants';
 import { ORBIT_BODY_IDS } from './shared';
 import { assistTour, tourTrace, SOLAR_ESCAPE_1AU_KMS } from '../mechanics/assist-tour';
@@ -297,7 +298,9 @@ export const gravityAssist: FormulaDef<{ vInfKms: number; periapsisRadii: number
     // against its motion. A turn either way then raises the speed by the same amount.
     const jup = locationModel('jupiter')!;
     const rpRadii = Number.isFinite(periapsisRadii) ? Math.max(1, periapsisRadii) : 2;
-    const rpKm = rpRadii * jup.rKm;
+    // closest approach in Jupiter's equatorial radii (R16), as NASA gives flyby distances
+    const rJupKm = EQUATORIAL_RADIUS_KM.jupiter;
+    const rpKm = rpRadii * rJupKm;
     const ecc = vInfKms > 0 ? 1 + (rpKm * vInfKms * vInfKms) / jup.muKm3s2 : Infinity;
     const turnRad = vInfKms > 0 ? 2 * Math.asin(1 / ecc) : Math.PI;
     const planetKms = Math.sqrt(MU_SUN_KM3_S2 / (HELIO_ORBIT_AU.jupiter * AU_TO_KM));
@@ -319,7 +322,7 @@ export const gravityAssist: FormulaDef<{ vInfKms: number; periapsisRadii: number
         turnDeg: (turnRad * 180) / Math.PI,
         boostKms: boost,
         planetLabelKey: 'lab.body.jupiter',
-        planetRadiusKm: jup.rKm,
+        planetRadiusKm: rJupKm,
         muKm3s2: jup.muKm3s2,
         periapsisRadii: rpRadii,
         eccentricity: ecc,

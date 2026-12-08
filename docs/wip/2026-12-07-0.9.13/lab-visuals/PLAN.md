@@ -403,9 +403,38 @@ Not changed, with reason:
 - Apollo map entry interface `burn: true` and the grand tour's `burn: true` on flybys: the
   map's gold mark is its Δv-event glyph (advisor), kept.
 
-Follow-ups (not done): "circular @ 110 km" on reach-the-moon (Apollo 11 flew about 101 × 122 km;
-source to be opened), Voyager 2's closest approach from Horizons in place of Wikipedia (R19),
-v∞ in/out for Voyager 2, the ISS period credit check (R17 vs computed).
+Follow-ups: the lunar orbit, Voyager 2's closest approach and the ISS credit check are done
+(next section). Still open: v∞ in/out for Voyager 2.
+
+## Problem fixes, 2026-12-08 evening (operator: fix the problems first, then segment by segment)
+
+Seven fixes, then a science review (FIX-THEN-SHIP, 0 critical) and the advisor on Fable 5.1
+(ship after gates, no scope creep), then fixes A–H (operator approved). Line numbers and values
+in the step logs above are superseded where they disagree with this section.
+
+1. Lambert solved no time of flight in the gap at the minimum-energy ellipse (a = s/2), so the
+   Hohmann case failed; fixed (`6f20d6609db`). The Earth-Moon coast now converges (the 4 km miss
+   is gone); 196 porkchop cells that read "no solution" now have values.
+2. The launch-window footer gives the 2020 model window's 46-day offset and its two causes.
+3. Reach-the-Moon map: "orbit 101 × 122 km altitude" (SP-4029), not "circular @ 110 km".
+4. Voyager 2's Jupiter closest approach from JPL Horizons (721,375 km from the centre; R27); R19
+   (Wikipedia, 570,000 km) retired. Flybys are now in equatorial radii (R16), so the tick reads
+   10.1 RJ as NASA's periapse table does; the turn at 6 km/s and 2 radii is 147.9°.
+5. Moon phases: the Sun is precessed to date before it meets the of-date Moon; all 25 of 2027's
+   full and new Moons within 10 min of USNO (were 32–53 min early). Also moves the /moon globe's
+   terminator, AR Moon shading and the /fly cislunar Sun direction (advisor).
+6. Entry interface: Earth uses R3's 400,000 ft; other bodies say "(a model setting)".
+7. Entry steering flies Apollo 11's 36,194 ft/s (R3); entry range flies the circular speed at the
+   interface; the footers name the model settings (6 g hold, the landing computer's start, slope
+   and soft line).
+- A–H: the window note names both causes; "altitude" on the lunar orbit; lunar-sky comments say
+  "of date"; the steering footer adds SP-4029's 6.56 g maximum (R28) beside the entry monitor's
+  6.7/6.1 g (R3); Venus's corridor drew nothing (a 90° path was 0/0, NaN) and printed a perigee of
+  -4,787 km: the 90° path is now a straight drop and the readout says "below the surface".
+
+Deferred (operator, 2026-12-08): entry heights scaled to each planet's atmosphere, or real probe
+entry altitudes with a source, for Venus and Jupiter (the 122 km start and 60 km floor are
+labelled model settings there).
 
 ## Not done: the running list (for the end)
 
@@ -419,22 +448,16 @@ figure: a missing piece is absent, never faked.
 - transfer-ellipse (§2.6): Mars 2020's flown transfer as a dashed ellipse (needs real-date
   positions); dragging the arrival point.
 - cislunar-eci (§2.7): the lunar sphere of influence (unsourced); the burn arc and escape-speed
-  margin; the free-return shape. The craft misses the Moon by about 4 km at arrival (the kernel's
-  coast time comes from the second-to-last loop iteration); left as is.
-- launch-window (§2.8): play/pause; window width from the porkchop's Δv tolerance. The 2020 window
-  falls seven weeks before the real launch period because the needed angle assumes a circular
-  259-day flight; a card sentence should say so.
+  margin; the free-return shape.
+- launch-window (§2.8): play/pause; window width from the porkchop's Δv tolerance.
 - ascent / guidance (§2.4, §2.16): the true-geometry inset; the Kármán line; the rocket glyph
   rotated to pitch; the "open loop only" switch; Atlas V 541 events (R8).
-- moon-phase (§2.11): earthshine; the axis position angle (north is lunar north, up). The next
-  full and new Moon dates are from the Moon model, shown to the day, not checked against an
-  almanac. Mare Frigoris left out (gazetteer outline is a placeholder box).
+- moon-phase (§2.11): earthshine; the axis position angle (north is lunar north, up). The next full and new Moon dates are checked against USNO (2027, within 10 min). Mare Frigoris left out (gazetteer outline is a placeholder box).
 - sky-chart (§2.14): the horizon view at dusk (needs the observer's latitude and time).
 - assist-turn (§2.10): the trailing/leading switch. With a Hohmann arrival (v∞ straight back),
   passing on either side gains the same speed, so the switch would teach nothing on these cards;
   it needs an arrival direction the cards do not model. The atmosphere's no-go band (no source
-  opened for a Jupiter atmosphere depth); only the inside of the planet is hatched. Voyager 2's
-  closest approach is from a secondary source (R19); a primary would be better.
+  opened for a Jupiter atmosphere depth); only the inside of the planet is hatched.
 - entry-corridor (§2.5): the capsule glyph and heat-shield side; dragging the entry line on the
   left panel (the slider does it). Kernel constants with no source: the capture floor
   `CAPTURE_ALT_KM = 60` (sets the skip limit; labelled "a model setting" on the figure) and the
@@ -453,9 +476,8 @@ figure: a missing piece is absent, never faked.
   event-to-lesson-step links (tap a number, the step highlights) and the tab-ordered event list.
   Blocked on a decision: the maps' text is English by the Lab hero convention (canvas), and a DOM
   list would put ~100 English strings (event names, physics lines) into 14 locales; translate
-  them, or keep the list English? Also open: "circular @ 110 km" (reach-the-moon) stands for
-  Apollo 11's 54 × 66 nmi (100 × 122 km) orbit, unsourced as a single number; the plan-a-mission
-  map shows "step N" in place of times (no source needed).
+  them, or keep the list English? The plan-a-mission map shows "step N" in place of times (no source
+  needed). Five map proposals await the operator (artifact NNF2KwN3qSBwJjNRk5tke7).
 - ground-track (§2.13): no day/night terminator (the card has no date, so no Sun position);
   no observer pin (the visibility card's location is not wired to this card); no space-fixed
   inset and its "Earth fixed / space fixed" toggle; no UTC readout; no PageUp/Down one-orbit

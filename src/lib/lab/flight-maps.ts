@@ -664,7 +664,7 @@ const reachTheMoon: FlightMap = {
       met: 'T+80:12',
       step: 1,
       // R6: "circularized the orbit at 66.1 by 54.5 n mi" (080:11:36.75), 122.4 × 100.9 km
-      physics: 'orbit 101 × 122 km',
+      physics: 'orbit 101 × 122 km altitude',
     },
   ],
   film: [

@@ -67,3 +67,28 @@ describe('the entry interface', () => {
     expect(venus.entryAltSource).toBeUndefined();
   });
 });
+
+describe('a steep entry (Venus preset, the g limit never reached)', () => {
+  const venus = fig(65, {
+    entryVelocityKms: 11.2,
+    gLimit: 160,
+    scaleHeightKm: 15.9,
+    bodyRadiusKm: 6052,
+    surfaceGravityMs2: 8.87,
+  });
+
+  it('every path point is finite, so the figure can scale and draw them', () => {
+    for (const p of Object.values(venus.paths))
+      for (const [x, a] of p) {
+        expect(Number.isFinite(x)).toBe(true);
+        expect(Number.isFinite(a)).toBe(true);
+      }
+  });
+
+  it('a 90° path drops straight down from the interface to the capture floor', () => {
+    const straight = fig(90, { gLimit: 300 }).paths.chosen;
+    expect(straight[0]).toEqual([0, straight[0][1]]);
+    expect(straight.at(-1)![0]).toBeCloseTo(0, 6);
+    expect(straight.at(-1)![1]).toBeCloseTo(60, 6);
+  });
+});

@@ -88,8 +88,12 @@
       value: ltr(`${fmtNumber(figure.peakGeeAtEntry, locale)} g`),
     },
     {
+      // a perigee inside the planet is the vacuum conic run through it: say so, not "-4,787 km"
       label: t('lab.f.corridor.perigee'),
-      value: ltr(`${fmtNumber(figure.perigeeAltKm, locale)} km`),
+      value:
+        figure.perigeeAltKm < 0
+          ? t('lab.fig.perigee-below')
+          : ltr(`${fmtNumber(figure.perigeeAltKm, locale)} km`),
     },
     open
       ? {

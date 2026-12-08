@@ -51,7 +51,7 @@ describe('the reach-the-moon map', () => {
     const m = getFlightMap('reach-the-moon')!;
     const orbit = m.events.find((e) => e.name === 'Lunar orbit')!;
     expect(orbit.physics).toBe(
-      `orbit ${Math.round(54.5 * 1.852)} × ${Math.round(66.1 * 1.852)} km`,
+      `orbit ${Math.round(54.5 * 1.852)} × ${Math.round(66.1 * 1.852)} km altitude`,
     );
     expect(m.honesty).toContain('SP-4029');
   });

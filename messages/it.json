@@ -4260,7 +4260,8 @@
   "lab_fig_voyager2_at": "Voyager 2 a {planet}",
   "lab_ref_atlas_weight": "Peso dell'Atlas V 541 al decollo (Mars 2020)",
   "lab_fig_voyager2_soi": "Le velocità di Voyager 2 sono lette appena fuori dalla sfera d'influenza di ogni pianeta, quindi portano ancora un po' dell'attrazione del Sole",
-  "lab_fig_apollo_sensed": "I picchi di Apollo 11 come li ha rilevati il suo sistema di monitoraggio del rientro (NASA MSC Internal Note 70-FM-20)",
-  "lab_fig_window_offset": "La finestra del modello circolare, {window}, cade {days} giorni prima del periodo di lancio di {mission}: presume orbite circolari e un volo di {model} giorni; {mission} ha volato {flown} giorni.",
-  "lab_fig_entry_interface_model": "Interfaccia di rientro (impostazione del modello)"
+  "lab_fig_apollo_sensed": "I picchi di Apollo 11 come li ha rilevati il suo sistema di monitoraggio del rientro (NASA MSC Internal Note 70-FM-20); NASA SP-4029 indica {g} g come massimo della missione",
+  "lab_fig_window_offset": "La finestra del modello circolare, {window}, cade {days} giorni prima del periodo di lancio di {mission}, soprattutto per due motivi: {mission} ha percorso una traiettoria più corta ({flown} giorni contro i {model} del modello), e Marte, vicino al suo punto più vicino al Sole, si muoveva più veloce di quanto consenta un'orbita circolare.",
+  "lab_fig_entry_interface_model": "Interfaccia di rientro (impostazione del modello)",
+  "lab_fig_perigee_below": "sotto la superficie"
 }

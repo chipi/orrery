@@ -86,7 +86,9 @@
     ref && refWindow !== null && ref.flownDays !== undefined && ref.fromDay - refWindow > 7
       ? t('lab.fig.window-offset', {
           window: date(refWindow),
-          days: fmtNumber(Math.round(ref.fromDay - refWindow), locale),
+          // whole days from the date shown (the window instant is mid-day), so a reader counting
+          // from the printed date gets the same number
+          days: fmtNumber(ref.fromDay - Math.floor(refWindow), locale),
           mission: t(ref.labelKey),
           model: fmtNumber(Math.round(figure.transferDays), locale),
           flown: fmtNumber(ref.flownDays, locale),

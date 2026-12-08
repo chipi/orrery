@@ -16,6 +16,7 @@
 import { AU_TO_KM, MU_SUN_KM3_S2 } from '../util/constants';
 import { HELIO_ORBIT_AU } from '../util/heliocentric';
 import { locationModel } from '../util/location';
+import { EQUATORIAL_RADIUS_KM } from '../reference-cases';
 
 export const TOUR_PLANETS = ['jupiter', 'saturn', 'uranus', 'neptune'] as const;
 export type TourPlanet = (typeof TOUR_PLANETS)[number];
@@ -96,7 +97,8 @@ export function assistTour(
     const infR = vr;
     const infT = vt - vp;
     const vInf = Math.hypot(infR, infT);
-    const rp = periapsisRadii * loc.rKm;
+    // in equatorial radii (R16), the convention of NASA's flyby distances ("10.11 RJ")
+    const rp = periapsisRadii * (EQUATORIAL_RADIUS_KM[planet] ?? loc.rKm);
     const maxTurn = 2 * Math.asin(1 / (1 + (rp * vInf * vInf) / loc.muKm3s2));
     // Rotate v∞ toward +tangential (the planet's motion) by up to maxTurn.
     const angIn = Math.atan2(infT, infR);

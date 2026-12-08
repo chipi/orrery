@@ -247,38 +247,38 @@ describe('M6 leave-the-solar-system · escape physics', () => {
     expect(compute('gravity-assist', { vInfKms: 6 }).values.boost.value).toBe(12);
   });
 
-  it('the verdict is honest: a top launch clears escape alone, a weaker one needs the assist', () => {
-    // New Horizons class (~9 ≥ 8.7) escapes on its own thrust — no "only the slingshot can".
-    expect(
-      compute('escape-verdict', { capacityKms: 9, assistKms: 0, requiredKms: 8.7 }).status.ok,
-    ).toBe(true);
-    // a weaker stage falls a hair short alone…
-    expect(
-      compute('escape-verdict', { capacityKms: 8, assistKms: 0, requiredKms: 8.7 }).status.ok,
-    ).toBe(false);
-    // …and the flyby boost tips it over (and buys the tour speed).
-    const withAssist = compute('escape-verdict', {
-      capacityKms: 8,
-      assistKms: 12,
-      requiredKms: 8.7,
-    });
-    expect(withAssist.status.ok).toBe(true);
-    expect(withAssist.values.margin.value).toBeCloseTo(11.3, 1);
+  it("the verdict is in the Sun's frame: 9 km/s from LEO clears escape alone, 8.5 needs a flyby", () => {
+    const alone = (c: number) =>
+      compute('escape-verdict', { capacityKms: c, flybys: 0, periapsisRadii: 2 });
+    expect(alone(9).status.ok).toBe(true);
+    expect(alone(8.5).status.ok).toBe(false);
+    // 8.5 km/s from a 200 km orbit: v∞ 12.0, 41.8 km/s around the Sun against 42.1 at 1 AU
+    expect(alone(8.5).values.departVInfKms.value).toBeCloseTo(12.0, 1);
+    expect(alone(8.5).values.finalKms.value).toBeCloseTo(41.8, 1);
+    expect(alone(8.5).values.margin.value).toBeCloseTo(-0.34, 1);
+    // one Jupiter flyby: arrive 17.7, leave 29.5 against 18.5 there
+    const one = compute('escape-verdict', { capacityKms: 8.5, flybys: 1, periapsisRadii: 2 });
+    expect(one.status.ok).toBe(true);
+    expect(one.values.finalKms.value).toBeCloseTo(29.5, 1);
+    expect(one.values.margin.value).toBeCloseTo(11.1, 1);
   });
 
-  it('the M6 ladder wires v∞ into Oberth, and the flyby boost + from-LEO Δv into the verdict', () => {
+  it('the verdict fails honestly: too little to leave Earth, or to reach Jupiter', () => {
+    const v = (c: number) =>
+      compute('escape-verdict', { capacityKms: c, flybys: 1, periapsisRadii: 2 }).status;
+    expect(v(3)).toEqual({ ok: false, reasonKey: 'lab.f.escverd.err-earth' });
+    expect(v(6)).toEqual({ ok: false, reasonKey: 'lab.f.escverd.err-short' });
+  });
+
+  it("the M6 ladder wires v∞ into Oberth; the verdict takes one flyby, in the Sun's frame", () => {
     const g = GOALS.get('leave-the-solar-system')!;
     const oberth = g.path.find((s) => s.formulaId === 'oberth-departure-dv')!;
     expect(oberth.wiresFrom).toEqual(
       expect.arrayContaining([expect.objectContaining({ output: 'dvKms', toInput: 'vInfKms' })]),
     );
     const verdict = g.path.find((s) => s.formulaId === 'escape-verdict')!;
-    expect(verdict.wiresFrom).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ output: 'boost', toInput: 'assistKms' }),
-        expect.objectContaining({ output: 'dvFromLeo', toInput: 'requiredKms' }),
-      ]),
-    );
+    expect(verdict.wiresFrom).toBeUndefined();
+    expect(verdict.presetInputs?.flybys).toBe(1);
   });
 });
 
@@ -1167,14 +1167,14 @@ describe('Family C plan-a-mission · assist-chain physics + capstone wiring', ()
     const chain = g.path.find((s) => s.formulaId === 'assist-chain')!;
     expect(chain.wiresFrom).toEqual([{ fromStep: 1, output: 'dv1', toInput: 'departVInfKms' }]);
     const verdict = g.path.find((s) => s.formulaId === 'escape-verdict')!;
-    // the chain Δv is the assist; required is SOLAR ESCAPE from LEO (~8.7), preset — NOT the
-    // cheaper Jupiter-leg cost (chemical clears that, which would falsify the verdict narrative).
-    expect(verdict.wiresFrom).toEqual([{ fromStep: 4, output: 'gainKms', toInput: 'assistKms' }]);
-    expect(verdict.presetInputs?.requiredKms).toBe(8.7);
-    // sanity: with 8.5 chemical capacity, chemical ALONE (no assist) falls short of the 8.7 tour bar.
+    // Voyager 2's four flybys, in the Sun's frame; chemistry alone (no flyby) falls short.
+    expect(verdict.presetInputs).toEqual({ flybys: 4, periapsisRadii: 2 });
     expect(
-      compute('escape-verdict', { capacityKms: 8.5, assistKms: 0, requiredKms: 8.7 }).status.ok,
+      compute('escape-verdict', { capacityKms: 8.5, flybys: 0, periapsisRadii: 2 }).status.ok,
     ).toBe(false);
+    expect(
+      compute('escape-verdict', { capacityKms: 8.5, flybys: 4, periapsisRadii: 2 }).status.ok,
+    ).toBe(true);
   });
 });
 

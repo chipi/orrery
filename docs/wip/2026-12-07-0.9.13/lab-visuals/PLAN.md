@@ -322,6 +322,36 @@ other maria and crater coordinates. A figure shows no number that is not yet sou
   lunar orbit 80:12 (R3); Mars's deep-space maneuver at 0.8 × the flight time (a chosen fraction)
   now reads "en route". Test: `flight-maps.test.ts`.
 
+## Item 10: the escape verdict, done 2026-12-08
+
+Operator chose "Sun-frame speed at the flyby". `escape-verdict` now takes the rocket's Δv from a
+200 km parking orbit, the number of flybys (0–4) and the closest approach. The Oberth relation
+gives the departure v∞, and `assistTour` runs the coast and the flybys. The margin is the speed
+around the Sun after the last flyby minus the Sun's escape speed there, √(2µ/r). The figure is
+the tour staircase in place of the Δv waterfall. With 8.5 km/s and no flyby: v∞ 12.0, 41.8 km/s
+against 42.1 (margin −0.34); with 9 km/s it clears alone; with one Jupiter flyby the craft
+arrives at 17.7 and leaves at 29.5 (margin +11.1). It fails honestly when it cannot leave Earth
+(err-earth) or falls short of the next planet (err-short). leave-the-solar-system presets one
+flyby; plan-a-mission presets four. Both no longer wire `boost` / `gainKms` / `requiredKms`.
+Strings: 3 new, 5 rewritten (capacity label, in-words, err-insufficient, both verdict
+narratives), translator-written.
+
+## Item 11: illustration provenance audit (findings for the operator, nothing changed)
+
+All 25 Lab goal header illustrations (`static/images/lab/goals/`, 3 WebP sizes each) are
+AI-generated: Higgsfield `nano_banana_2`, 2026-09-09, operator-approved the same day
+(`static/data/lab-illustration-provenance.json`, commit `60e228144dc`). No third-party source is
+named anywhere. Open for the operator:
+
+1. Does "all visuals are our own work" cover AI art generated to our brief? The repo already calls
+   it "ORRERY-original art, AI-generated to a house brief" (`colophon_lab_note`,
+   `original-work.json`).
+2. The Notebook header shows no AI disclosure by the image (removed on purpose in `26d9b4b6f6f`,
+   2026-09-11); disclosure is on /colophon and the report card's badge only.
+3. No prompts, reference sketches (12 were used) or job ids for this batch are kept in the repo.
+4. Two stale comments: `src/lib/lab/illustration.ts:11` ("empty until the operator approves") and
+   `src/routes/colophon/+page.svelte:475` ("empty at v0.9 ship").
+
 ## Not done: the running list (for the end)
 
 Kept up to date as steps land; each line says why it is not done. Nothing here is hidden in a
@@ -380,14 +410,13 @@ figure: a missing piece is absent, never faked.
   horizontal from 15 km; this model is vertical from 2.5 km). Kernel constants with no source:
   start height 2.5 km, schedule gain 0.09 /s, terminal 1 m/s, soft line 3 m/s. The repo's
   descent-profile JSON is not used. The phone's side view is a narrow column (works, not pretty).
-- leave-the-solar-system: the escape verdict adds the 2·v∞ ceiling, not the flyby's computed gain
-  (item 10, the escape-verdict redesign, should take `gainKms`).
+- escape verdict (item 10): the tour model's best-turn, aligned-planets assumption makes the
+  four-flyby speeds high (32 km/s leaving Neptune against Voyager 2's real ~16, which item 12's
+  Horizons values would show).
 
 **Open items from the approved schedule**
 
-- Item 10: the escape-verdict redesign.
-- Item 11: the illustration provenance audit (25 goal header illustrations); findings to the
-  operator before any change.
+- Item 11: audit done (section above); the four questions wait for the operator.
 - Item 12: unsourced numbers: Voyager 2 flyby speeds (Horizons), Atlas V 541 liftoff mass.
 - Item 13: native review of the translations. Specific questions so far: ko "저녁별" vs the
   repo's "개밥바라기"; ja "秤動" and nl "libratie" (no earlier term); ja/ko/ru

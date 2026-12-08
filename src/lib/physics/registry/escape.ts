@@ -326,17 +326,23 @@ export const gravityAssist: FormulaDef<{ vInfKms: number; periapsisRadii: number
 };
 
 /**
- * Escape verdict (M6 payoff) — margin = capacity + assist − required, all in the honest
- * from-LEO Δv frame (required wires from the Oberth rung, ~8.7 km/s). A strong chemical
- * upper stage (~8.5) lands right on the line: the very biggest launches (New Horizons)
- * just clear it alone, most fall a hair short. A gravity assist supplies the margin — and,
- * more to the point, the extra speed to actually TOUR the outer planets (Voyager) rather
- * than merely limp past escape. Fail-honest when neither rocket nor assist is enough.
+ * Escape verdict (M6 payoff), in one frame: the Sun's (lab-visuals item 10, operator 2026-12-08).
+ * The rocket's Δv is burned at perigee of a 200 km parking orbit; the Oberth relation turns it
+ * into the v∞ it leaves Earth with, v∞ = √((v_circ + Δv)² − v_esc²), added along Earth's motion.
+ * The craft then coasts out and flies past up to four outer planets (`assistTour`, the tour card's
+ * model). The verdict compares its speed around the Sun after the last flyby with the Sun's escape
+ * speed at that distance, √(2µ/r): the margin. It replaced "capacity + assist − required", which
+ * added a speed gain in the Sun's frame to a Δv budget from low orbit.
+ *
+ * A strong chemical stage (8.5 km/s) leaves Earth at 41.8 km/s around the Sun, a hair under the
+ * 42.1 needed at 1 AU; a New Horizons-class 9 km/s clears it alone. Fail-honest when the craft
+ * cannot leave Earth, falls short of the next planet, or stays bound after the last flyby.
  */
+const PARKING_ALT_KM = 200;
 export const escapeVerdict: FormulaDef<{
   capacityKms: number;
-  assistKms: number;
-  requiredKms: number;
+  flybys: number;
+  periapsisRadii: number;
 }> = {
   id: 'escape-verdict',
   titleKey: 'lab.f.escverd.title',
@@ -349,7 +355,7 @@ export const escapeVerdict: FormulaDef<{
   domain: 'transfer',
   tier: 8,
   prereqs: ['heliocentric-escape-dv', 'gravity-assist'],
-  latex: '\\text{margin} = v_{\\text{cap}} + v_{\\text{assist}} - v_{\\text{req}}',
+  latex: '\\text{margin} = v_{\\odot,\\text{after}} - \\sqrt{2\\mu_\\odot / r}',
   inputs: [
     {
       key: 'capacityKms',
@@ -358,67 +364,104 @@ export const escapeVerdict: FormulaDef<{
       kind: 'number',
       default: 8.5, // a strong chemical upper stage's Δv from LEO
       min: 0,
+      max: 20,
+    },
+    {
+      key: 'flybys',
+      labelKey: 'lab.f.assistchain.flybys',
+      units: '',
+      kind: 'number',
+      default: 1,
+      min: 0,
+      max: 4,
+      step: 1,
+    },
+    {
+      key: 'periapsisRadii',
+      labelKey: 'lab.f.assistchain.periapsis',
+      units: '',
+      kind: 'number',
+      default: 2,
+      min: 1.05,
       max: 50,
-    },
-    {
-      key: 'assistKms',
-      labelKey: 'lab.f.escverd.assist',
-      units: 'km/s',
-      kind: 'number',
-      default: 0,
-      min: 0,
-      max: 60,
-    },
-    {
-      key: 'requiredKms',
-      labelKey: 'lab.f.escverd.required',
-      units: 'km/s',
-      kind: 'number',
-      default: 8.7, // the Oberth-discounted Δv from LEO to solar escape
-      min: 0,
-      max: 100,
+      step: 0.05,
     },
   ],
-  outputs: [{ key: 'margin', labelKey: 'lab.f.escverd.margin', units: 'km/s' }],
-  compute: ({ capacityKms, assistKms, requiredKms }) => {
+  outputs: [
+    { key: 'margin', labelKey: 'lab.f.escverd.margin', units: 'km/s' },
+    { key: 'departVInfKms', labelKey: 'lab.f.assistchain.vinf', units: 'km/s' },
+    { key: 'finalKms', labelKey: 'lab.f.assistchain.final', units: 'km/s' },
+  ],
+  compute: ({ capacityKms, flybys, periapsisRadii }) => {
+    const assumptions = [
+      'lab.assume.burn-from-leo',
+      'lab.assume.impulsive-burn',
+      'lab.assume.patched-conic',
+      'lab.assume.circular-orbits',
+      'lab.assume.coplanar',
+      'lab.assume.planets-aligned',
+      'lab.assume.best-turn',
+    ];
+    const fail = (reasonKey: string): FormulaResult => ({
+      values: {},
+      status: { ok: false, reasonKey },
+      assumptions,
+    });
     if (
-      !Number.isFinite(capacityKms) ||
-      !Number.isFinite(assistKms) ||
-      !Number.isFinite(requiredKms)
-    ) {
-      const values: Record<string, Quantity> = {};
-      return {
-        values,
-        status: { ok: false, reasonKey: 'lab.f.escape.err-input' },
-        assumptions: ['lab.assume.ideal-no-losses'],
-      } satisfies FormulaResult;
-    }
-    const margin = capacityKms + assistKms - requiredKms;
-    const base = {
-      assumptions: ['lab.assume.ideal-no-losses', 'lab.assume.patched-conic'],
-      figure: {
-        kind: 'dv-waterfall' as const,
-        provenance: { fidelity: 'computed' as const, module: 'mechanics/orbits' },
-        assumptions: ['lab.assume.ideal-no-losses'],
-        segments: [
-          { labelKey: 'lab.f.escverd.capacity', dv: capacityKms, kind: 'gain' as const },
-          { labelKey: 'lab.f.escverd.assist', dv: assistKms, kind: 'gain' as const },
-          { labelKey: 'lab.f.escverd.required', dv: requiredKms, kind: 'cost' as const },
-        ],
-      },
+      ![capacityKms, flybys, periapsisRadii].every(Number.isFinite) ||
+      capacityKms < 0 ||
+      flybys < 0 ||
+      periapsisRadii <= 1
+    )
+      return fail('lab.f.escape.err-input');
+    const earth = locationModel('earth')!;
+    const r = earth.rKm + PARKING_ALT_KM;
+    const vPeri = circularVelocityKms(r, earth.muKm3s2) + capacityKms;
+    const vEsc = escapeVelocityKms(r, earth.muKm3s2);
+    if (vPeri < vEsc) return fail('lab.f.escverd.err-earth');
+    const departVInfKms = Math.sqrt(vPeri * vPeri - vEsc * vEsc);
+    const tour = assistTour(departVInfKms, Math.round(flybys), periapsisRadii);
+    const last = tour.flybys.at(-1);
+    const rAu = last?.rAu ?? HELIO_ORBIT_AU.earth;
+    const finalKms = last?.vOutKms ?? tour.departKms;
+    const margin = finalKms - Math.sqrt((2 * MU_SUN_KM3_S2) / (rAu * AU_TO_KM));
+    const figure = {
+      kind: 'assist-staircase' as const,
+      provenance: { fidelity: 'computed' as const, module: 'mechanics/assist-tour' },
+      assumptions: ['lab.assume.planets-aligned', 'lab.assume.best-turn'],
+      departKms: tour.departKms,
+      trace: tourTrace(tour),
+      escapeAt1AuKms: SOLAR_ESCAPE_1AU_KMS,
+      flybys: tour.flybys.map((f) => ({
+        planetLabelKey: `lab.body.${f.planet}`,
+        rAu: f.rAu,
+        vInKms: f.vInKms,
+        vOutKms: f.vOutKms,
+        gainKms: f.gainKms,
+        turnDeg: f.turnDeg,
+      })),
+      stoppedAtLabelKey: tour.stoppedAt ? `lab.body.${tour.stoppedAt}` : undefined,
+      escapes: tour.escapes,
     };
-    if (margin < 0) {
-      const values: Record<string, Quantity> = {};
+    const values: Record<string, Quantity> = {
+      margin: { value: margin, units: 'km/s' },
+      departVInfKms: { value: departVInfKms, units: 'km/s' },
+      finalKms: { value: finalKms, units: 'km/s' },
+    };
+    if (tour.stoppedAt)
       return {
         values,
-        status: { ok: false, reasonKey: 'lab.f.escverd.err-insufficient' },
-        ...base,
+        status: { ok: false, reasonKey: 'lab.f.escverd.err-short' },
+        assumptions,
+        figure,
       } satisfies FormulaResult;
-    }
     return {
-      values: { margin: { value: margin, units: 'km/s' } },
-      status: { ok: true },
-      ...base,
+      values,
+      status: tour.escapes
+        ? { ok: true }
+        : { ok: false, reasonKey: 'lab.f.escverd.err-insufficient' },
+      assumptions,
+      figure,
     } satisfies FormulaResult;
   },
 };

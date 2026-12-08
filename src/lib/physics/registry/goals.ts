@@ -914,12 +914,10 @@ export const leaveTheSolarSystem: Goal = {
       formulaId: 'escape-verdict',
       narrativeKey: 'lab.goal.lss.verdict',
       challengeKey: 'lab.goal.lss.challenge',
-      // Required is the Oberth-discounted from-LEO Δv (~8.7); a strong stage (~8.5) lands
-      // on the line, and the flyby boost supplies margin + the speed to tour. Honest frame.
-      wiresFrom: [
-        { fromStep: 3, output: 'boost', toInput: 'assistKms' },
-        { fromStep: 2, output: 'dvFromLeo', toInput: 'requiredKms' },
-      ],
+      // One frame, the Sun's (item 10): a strong stage's 8.5 km/s from LEO leaves Earth at
+      // 41.8 km/s around the Sun, a hair under the 42.1 escape speed at 1 AU; one Jupiter flyby
+      // lifts it well above the escape speed there.
+      presetInputs: { flybys: 1 },
     },
   ],
   connection: {
@@ -1158,12 +1156,10 @@ export const planAMission: Goal = {
     {
       formulaId: 'escape-verdict',
       narrativeKey: 'lab.goal.fc.verdict',
-      // Honest frame: required is SOLAR ESCAPE from LEO (~8.7, Oberth-discounted — the formula's
-      // documented default), NOT the Jupiter-leg cost. Reaching Jupiter (~6 km/s) is within chemical
-      // reach; a Grand Tour — escaping the system with touring speed — is not: ~8.5 from a strong
-      // stage falls just short of 8.7. The chain (assist) supplies the margin and the touring speed.
-      presetInputs: { requiredKms: 8.7 },
-      wiresFrom: [{ fromStep: 4, output: 'gainKms', toInput: 'assistKms' }],
+      // One frame, the Sun's (item 10): reaching Jupiter (~6.3 km/s from LEO) is within chemical
+      // reach; escaping on fuel alone needs a little more than a strong stage's 8.5. The same
+      // stage with Voyager 2's four flybys leaves Neptune far above the escape speed there.
+      presetInputs: { flybys: 4, periapsisRadii: 2 },
     },
   ],
   connection: {

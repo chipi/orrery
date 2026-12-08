@@ -700,6 +700,24 @@ test.describe('/lab step 8 ground track (2026-12-08)', () => {
   });
 });
 
+test.describe("/lab escape verdict in the Sun's frame (2026-12-08)", () => {
+  test('8.5 km/s from low orbit and one Jupiter flyby: the margin over the escape speed there', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=leave-the-solar-system');
+    const card = page.locator('.nb__step').last();
+    await card.scrollIntoViewIfNeeded();
+    const margin = card
+      .locator('.card__readout-row', { hasText: 'Margin' })
+      .locator('.card__readout-value');
+    expect(parseFloat(await margin.innerText())).toBeCloseTo(11.07, 1);
+    await expect(card.locator('figure.ff:has(.as-canvas) [role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Jupiter/,
+    );
+  });
+});
+
 test.describe('/lab step 4 curves (2026-12-08)', () => {
   test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
     page,

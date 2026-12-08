@@ -140,9 +140,18 @@
         ctx.stroke();
       }
       ctx.restore();
-      // in the bottom-right corner, which is always inside the region (low and fast)
+      // at the right edge, just above the hatching there (where √(2·a·h) meets the axis end),
+      // clear of the soft-touchdown label on the floor
+      const hEdge = Math.min(hMax, (vMax * vMax) / (2 * a));
       const tw = ctx.measureText(t('lab.fig.too-fast')).width + 6;
-      tag(ctx, t('lab.fig.too-fast'), p.x + p.w - tw, Y(0) - 12, r.danger, p);
+      tag(
+        ctx,
+        t('lab.fig.too-fast'),
+        p.x + p.w - tw,
+        Math.max(p.y + 10, Math.min(Y(hEdge) - 10, Y(0) - 44)),
+        r.danger,
+        p,
+      );
     }
     // axes
     ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.45)`;

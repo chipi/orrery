@@ -4108,5 +4108,14 @@
   "lab_ref_artemis1": "Artemis I",
   "lab_ref_iss": "ISS",
   "lab_series_dv_needed": "必要なΔv",
-  "lab_region_bounce_escapes": "跳ね返りが脱出：頂点なし"
+  "lab_region_bounce_escapes": "跳ね返りが脱出：頂点なし",
+  "lab_ref_geostationary": "静止軌道",
+  "lab_ref_gps": "GPS",
+  "lab_ref_a11_parking": "Apollo 11 の駐機軌道",
+  "lab_fig_orbit_title": "{body}とあなたの軌道（縮尺どおり）",
+  "lab_fig_orbit_drag_hint": "軌道を内側や外側へドラッグするか、上の欄を使ってください。",
+  "lab_fig_orbit_handle_aria": "軌道高度",
+  "lab_fig_orbits_per_day": "1日あたりの周回数",
+  "lab_fig_to_scale": "軌道と惑星は縮尺どおり",
+  "lab_fig_inset": "拡大図 ×{k}"
 }

@@ -4108,5 +4108,14 @@
   "lab_ref_artemis1": "Artemis I",
   "lab_ref_iss": "SSI",
   "lab_series_dv_needed": "Δv richiesto",
-  "lab_region_bounce_escapes": "Il rimbalzo sfugge: nessun apice"
+  "lab_region_bounce_escapes": "Il rimbalzo sfugge: nessun apice",
+  "lab_ref_geostationary": "Geostazionaria",
+  "lab_ref_gps": "GPS",
+  "lab_ref_a11_parking": "Orbita di parcheggio di Apollo 11",
+  "lab_fig_orbit_title": "{body} e la tua orbita, in scala",
+  "lab_fig_orbit_drag_hint": "Trascina la tua orbita verso l'interno o l'esterno, oppure usa il campo qui sopra.",
+  "lab_fig_orbit_handle_aria": "Altitudine orbitale",
+  "lab_fig_orbits_per_day": "Orbite al giorno",
+  "lab_fig_to_scale": "Orbite e pianeta in scala",
+  "lab_fig_inset": "riquadro ×{k}"
 }

@@ -141,8 +141,16 @@ the full gates. A step does not start until the one before it is green.
   unchanged; so is the replayed-data register's dotted stroke (figure-style `MARS`).
 - **Budgets approved** by the operator (2026-12-08): /lab lazy 85 and the five surface pages' lazy
   budgets above.
-- **Next:** `orbit-scene.ts` and the four figures (transfer-ellipse, launch-window,
-  cislunar-eci, orbit).
+- **`orbit` (done).** `orbit-scene.ts` (to-scale fit, a rotated lens and its inverse, a lens
+  factor a reader can say, 5% log steps, period in min or h) and a new OrbitDiagramCanvas: Earth
+  and every ring to scale, Apollo 11's parking orbit (183–186 km, R6) and the ISS (370–460 km,
+  R25, new: NASA's ISS reference page) as bands, GPS (20,200 km, R12) and geostationary (35,786
+  km: R12's radius above R16's equator) as rings; the low orbits in a ×N lens drawn with "up" away
+  from Earth, so they read as level arcs over the limb; the learner's ring drags (a slider, 5%
+  steps). Other worlds keep their computed stationary ring. Not done from proposals v2 §2.12: the
+  play control with satellites moving at their relative rates, the Kármán line (no source opened
+  yet), and speed arrows.
+- **Next:** transfer-ellipse, launch-window, cislunar-eci on the same scene.
 
 Also scheduled, from section 4 decision 4 of the review page: an audit of how the 25 goal header
 illustrations (`static/images/illustrations`, `illustration.ts`) were made, against the "all our own

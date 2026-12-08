@@ -4108,5 +4108,14 @@
   "lab_ref_artemis1": "Artemis I",
   "lab_ref_iss": "ISS",
   "lab_series_dv_needed": "Δv needed",
-  "lab_region_bounce_escapes": "Rebound escapes: no apex"
+  "lab_region_bounce_escapes": "Rebound escapes: no apex",
+  "lab_ref_geostationary": "Geostationary",
+  "lab_ref_gps": "GPS",
+  "lab_ref_a11_parking": "Apollo 11 parking orbit",
+  "lab_fig_orbit_title": "{body} and your orbit, to scale",
+  "lab_fig_orbit_drag_hint": "Drag your orbit in or out, or use the field above.",
+  "lab_fig_orbit_handle_aria": "Orbit altitude",
+  "lab_fig_orbits_per_day": "Orbits per day",
+  "lab_fig_to_scale": "Orbits and planet to scale",
+  "lab_fig_inset": "inset ×{k}"
 }

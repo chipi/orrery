@@ -800,19 +800,33 @@ describe('G9 catch-the-iss · ground track + visibility', () => {
     expect(q.units).toBe(''); // NOT 's' — matches the output spec + the ground-track wire
   });
 
-  it('orbit-regime draws the to-scale orbit-shell hero with a geostationary reference ring', () => {
+  it('orbit-regime draws the to-scale orbit with the flown and named Earth orbits beside it', () => {
     const fig = compute('orbit-regime', { body: 'earth', altitudeKm: 550 }).figure as {
       kind: string;
       bodyRadiusKm: number;
       altitudeKm: number;
       refAltitudeKm?: number;
+      rings?: { labelKey: string; altitudeKm: number; toAltitudeKm?: number }[];
+      drag?: { inputKey: string };
     };
     expect(fig.kind).toBe('orbit');
     expect(fig.bodyRadiusKm).toBeCloseTo(6371, -2); // Earth mean radius
     expect(fig.altitudeKm).toBe(550);
-    // the reference ring is Earth's geostationary altitude (~35,786 km above the mean radius).
-    expect(fig.refAltitudeKm).toBeGreaterThan(35000);
-    expect(fig.refAltitudeKm).toBeLessThan(36500);
+    expect(fig.drag?.inputKey).toBe('altitudeKm');
+    // Earth's stationary ring is the sourced one (R12 radius above R16's equator), not computed
+    expect(fig.refAltitudeKm).toBeUndefined();
+    const ring = (k: string) => fig.rings?.find((r) => r.labelKey === k);
+    expect(ring('lab.ref.geostationary')?.altitudeKm).toBeCloseTo(35786, 0);
+    expect(ring('lab.ref.iss')).toMatchObject({ altitudeKm: 370, toAltitudeKm: 460 });
+    expect(ring('lab.ref.gps')?.altitudeKm).toBe(20200);
+    expect(ring('lab.ref.a11-parking')?.altitudeKm).toBeCloseTo(183.2, 1);
+    // another world keeps its computed stationary ring and no Earth rings
+    const mars = compute('orbit-regime', { body: 'mars', altitudeKm: 400 }).figure as {
+      refAltitudeKm?: number;
+      rings?: unknown[];
+    };
+    expect(mars.refAltitudeKm).toBeGreaterThan(16000);
+    expect(mars.rings).toBeUndefined();
   });
 
   it('the ground track now draws the westward march — 3 successive offset orbits', () => {

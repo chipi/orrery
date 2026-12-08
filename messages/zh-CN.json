@@ -4108,5 +4108,14 @@
   "lab_ref_artemis1": "Artemis I",
   "lab_ref_iss": "国际空间站",
   "lab_series_dv_needed": "所需 Δv",
-  "lab_region_bounce_escapes": "反弹逃逸：无最高点"
+  "lab_region_bounce_escapes": "反弹逃逸：无最高点",
+  "lab_ref_geostationary": "地球静止轨道",
+  "lab_ref_gps": "GPS",
+  "lab_ref_a11_parking": "Apollo 11 停泊轨道",
+  "lab_fig_orbit_title": "{body}与你的轨道（按比例）",
+  "lab_fig_orbit_drag_hint": "向内或向外拖动你的轨道，或使用上方的输入框。",
+  "lab_fig_orbit_handle_aria": "轨道高度",
+  "lab_fig_orbits_per_day": "每天绕行圈数",
+  "lab_fig_to_scale": "轨道与行星按比例绘制",
+  "lab_fig_inset": "放大图 ×{k}"
 }

@@ -65,6 +65,11 @@ export const REF_SOURCES = {
     url: 'https://www.nasa.gov/international-space-station/space-station-facts-and-figures/',
     primary: true,
   },
+  R25: {
+    title: 'NASA, International Space Station (reference page)',
+    url: 'https://www.nasa.gov/reference/international-space-station/',
+    primary: true,
+  },
   R19: {
     title: 'Wikipedia, Voyager 2',
     url: 'https://en.wikipedia.org/wiki/Voyager_2',
@@ -97,6 +102,8 @@ export interface RefCase {
 const FT_PER_S_TO_KM_PER_S = 0.0003048;
 const FT2_PER_S2_TO_KM2_PER_S2 = 0.0003048 ** 2;
 const ft = (v: number): number => v * FT_PER_S_TO_KM_PER_S;
+/** The international nautical mile, exactly 1,852 m. */
+const NMI_TO_KM = 1.852;
 
 export const REFERENCE_CASES = {
   apollo11: {
@@ -129,6 +136,21 @@ export const REFERENCE_CASES = {
         original: { value: -14979133, unit: 'ft2/s2' },
       },
       parkingPeriod: { value: 88.18, unit: 'min', source: 'R6' },
+      // "100.4 by 98.9 n mi" above a spherical Earth of 3,443.934 n mi (R6)
+      parkingApogee: {
+        value: 100.4 * NMI_TO_KM,
+        unit: 'km',
+        source: 'R6',
+        computed: true,
+        original: { value: 100.4, unit: 'nmi' },
+      },
+      parkingPerigee: {
+        value: 98.9 * NMI_TO_KM,
+        unit: 'km',
+        source: 'R6',
+        computed: true,
+        original: { value: 98.9, unit: 'nmi' },
+      },
       entrySpeed: {
         value: ft(36194),
         unit: 'km/s',
@@ -175,6 +197,18 @@ export const REFERENCE_CASES = {
     values: {
       inclination: { value: 51.6397, unit: 'deg', source: 'R12' },
       period: { value: 90, unit: 'min', source: 'R17' },
+      // "ISS orbits at an altitude of between 370–460 km (200–250 nmi)"
+      altitudeLow: { value: 370, unit: 'km', source: 'R25' },
+      altitudeHigh: { value: 460, unit: 'km', source: 'R25' },
+    },
+  },
+  gps: {
+    id: 'gps',
+    labelKey: 'lab.ref.gps',
+    values: {
+      // "26,560 kilometers from the center of the Earth (about 20,200 kilometers above the surface)"
+      altitude: { value: 20200, unit: 'km', source: 'R12' },
+      period: { value: 12 * 60, unit: 'min', source: 'R12', computed: true },
     },
   },
   geostationary: {

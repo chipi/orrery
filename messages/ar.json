@@ -4108,5 +4108,14 @@
   "lab_ref_artemis1": "Artemis I",
   "lab_ref_iss": "محطة الفضاء الدولية",
   "lab_series_dv_needed": "Δv المطلوبة",
-  "lab_region_bounce_escapes": "الارتداد يفلت: لا ذروة"
+  "lab_region_bounce_escapes": "الارتداد يفلت: لا ذروة",
+  "lab_ref_geostationary": "المدار الثابت بالنسبة للأرض",
+  "lab_ref_gps": "GPS",
+  "lab_ref_a11_parking": "مدار انتظار Apollo 11",
+  "lab_fig_orbit_title": "{body} ومدارك، بمقياس رسم",
+  "lab_fig_orbit_drag_hint": "اسحب مدارك للداخل أو للخارج، أو استخدم الحقل أعلاه.",
+  "lab_fig_orbit_handle_aria": "ارتفاع المدار",
+  "lab_fig_orbits_per_day": "عدد المدارات في اليوم",
+  "lab_fig_to_scale": "المدارات والكوكب بمقياس رسم",
+  "lab_fig_inset": "إطار مكبّر ×{k}"
 }

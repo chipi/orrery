@@ -236,6 +236,18 @@ export type FigureSpec = FigureBase &
         periodMin: number;
         speedKms: number;
         bodyLabelKey: string;
+        // Additive, all optional (2026-12-08, Lab plan step 5). Flown orbits on the same to-scale
+        // drawing, each from reference-cases: a ring, or a band from altitudeKm to toAltitudeKm
+        // where the source gives a range (the ISS's 370–460 km, Apollo 11's perigee to apogee).
+        rings?: {
+          labelKey: string;
+          altitudeKm: number;
+          toAltitudeKm?: number;
+          periodMin?: number;
+          source: RefSourceId;
+        }[];
+        // The learner's ring drags in and out and writes this input (the Card's bounds apply).
+        drag?: { inputKey: string };
       }
     // Ground-track map (Family B / G9 "catch the ISS") — successive orbits as sine tracks on an
     // equirectangular graticule, each marching west by `shiftDeg`. `tracks` are (lonDeg, latDeg)

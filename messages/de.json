@@ -4108,5 +4108,14 @@
   "lab_ref_artemis1": "Artemis I",
   "lab_ref_iss": "ISS",
   "lab_series_dv_needed": "Benötigtes Δv",
-  "lab_region_bounce_escapes": "Rückprall entkommt: kein Scheitelpunkt"
+  "lab_region_bounce_escapes": "Rückprall entkommt: kein Scheitelpunkt",
+  "lab_ref_geostationary": "Geostationär",
+  "lab_ref_gps": "GPS",
+  "lab_ref_a11_parking": "Parkbahn von Apollo 11",
+  "lab_fig_orbit_title": "{body} und deine Umlaufbahn, maßstabsgetreu",
+  "lab_fig_orbit_drag_hint": "Ziehe deine Umlaufbahn nach innen oder außen oder nutze das Feld darüber.",
+  "lab_fig_orbit_handle_aria": "Bahnhöhe",
+  "lab_fig_orbits_per_day": "Umläufe pro Tag",
+  "lab_fig_to_scale": "Bahnen und Planet maßstabsgetreu",
+  "lab_fig_inset": "Ausschnitt ×{k}"
 }

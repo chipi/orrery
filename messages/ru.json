@@ -4108,5 +4108,14 @@
   "lab_ref_artemis1": "Artemis I",
   "lab_ref_iss": "МКС",
   "lab_series_dv_needed": "Нужное Δv",
-  "lab_region_bounce_escapes": "Отскок уходит: вершины нет"
+  "lab_region_bounce_escapes": "Отскок уходит: вершины нет",
+  "lab_ref_geostationary": "Геостационарная",
+  "lab_ref_gps": "GPS",
+  "lab_ref_a11_parking": "Опорная орбита Apollo 11",
+  "lab_fig_orbit_title": "{body} и ваша орбита в масштабе",
+  "lab_fig_orbit_drag_hint": "Перетащите орбиту ближе или дальше либо воспользуйтесь полем выше.",
+  "lab_fig_orbit_handle_aria": "Высота орбиты",
+  "lab_fig_orbits_per_day": "Витков в сутки",
+  "lab_fig_to_scale": "Орбиты и планета в масштабе",
+  "lab_fig_inset": "врезка ×{k}"
 }

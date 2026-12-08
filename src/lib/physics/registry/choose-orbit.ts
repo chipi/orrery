@@ -1,12 +1,11 @@
 /** "Choose an orbit" formulas: regimes, geostationary altitude, signal latency, sun-synchronous, frozen orbit, coverage, launch azimuth. */
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
-import { EQUATORIAL_RADIUS_KM } from '../reference-cases';
+import { EQUATORIAL_RADIUS_KM, REFERENCE_CASES } from '../reference-cases';
 import { logSpace } from '../util/log-space';
 import { circularVelocityKms, orbitalPeriodS } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
 import { MU_EARTH_KM3_S2, R_EARTH_KM } from '../util/constants';
 import { ORBIT_BODY_IDS, SIDEREAL_DAY_MIN } from './shared';
-import { REFERENCE_CASES } from '../reference-cases';
 
 /** Earth's second zonal harmonic (oblateness) and its reference equatorial radius (km). */
 const J2_EARTH = 0.00108263;
@@ -103,14 +102,51 @@ export const orbitRegime: FormulaDef<{ body: string; altitudeKm: number }> = {
         assumptions: ['lab.assume.circular-orbits'],
         bodyRadiusKm: loc.rKm,
         altitudeKm,
-        refAltitudeKm: refAlt > 0 ? refAlt : undefined,
+        // Earth's stationary ring is a sourced ring below; other worlds keep the computed one
+        refAltitudeKm: body !== 'earth' && refAlt > 0 ? refAlt : undefined,
         periodMin,
         speedKms: v,
         bodyLabelKey: `lab.body.${body}`,
+        drag: { inputKey: 'altitudeKm' },
+        rings: body === 'earth' ? EARTH_RINGS : undefined,
       },
     } satisfies FormulaResult;
   },
 };
+
+// Flown and named Earth orbits, drawn to scale beside the learner's (proposals v2 §2.12).
+const A11 = REFERENCE_CASES.apollo11.values;
+const ISS = REFERENCE_CASES.iss.values;
+const GPS = REFERENCE_CASES.gps.values;
+const GEO = REFERENCE_CASES.geostationary.values;
+const EARTH_RINGS = [
+  {
+    labelKey: 'lab.ref.a11-parking',
+    altitudeKm: A11.parkingPerigee.value,
+    toAltitudeKm: A11.parkingApogee.value,
+    periodMin: A11.parkingPeriod.value,
+    source: A11.parkingPerigee.source,
+  },
+  {
+    labelKey: 'lab.ref.iss',
+    altitudeKm: ISS.altitudeLow.value,
+    toAltitudeKm: ISS.altitudeHigh.value,
+    source: ISS.altitudeLow.source,
+  },
+  {
+    labelKey: 'lab.ref.gps',
+    altitudeKm: GPS.altitude.value,
+    periodMin: GPS.period.value,
+    source: GPS.altitude.source,
+  },
+  {
+    // R12 gives the radius (42,164 km); the height is above the equator (R16's radius)
+    labelKey: 'lab.ref.geostationary',
+    altitudeKm: GEO.radius.value - EQUATORIAL_RADIUS_KM.earth,
+    periodMin: GEO.period.value,
+    source: GEO.radius.source,
+  },
+];
 
 /**
  * Geostationary altitude (G10 rung 2) — the one altitude where the period equals the planet's

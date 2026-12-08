@@ -4108,5 +4108,14 @@
   "lab_ref_artemis1": "Artemis I",
   "lab_ref_iss": "ISS",
   "lab_series_dv_needed": "필요한 Δv",
-  "lab_region_bounce_escapes": "반동이 탈출함: 정점 없음"
+  "lab_region_bounce_escapes": "반동이 탈출함: 정점 없음",
+  "lab_ref_geostationary": "정지 궤도",
+  "lab_ref_gps": "GPS",
+  "lab_ref_a11_parking": "Apollo 11 주차 궤도",
+  "lab_fig_orbit_title": "{body}와 내 궤도, 축척대로",
+  "lab_fig_orbit_drag_hint": "궤도를 안쪽이나 바깥쪽으로 끌거나 위의 입력란을 사용하십시오.",
+  "lab_fig_orbit_handle_aria": "궤도 고도",
+  "lab_fig_orbits_per_day": "하루 공전 횟수",
+  "lab_fig_to_scale": "궤도와 행성은 축척대로",
+  "lab_fig_inset": "확대 삽입도 ×{k}"
 }

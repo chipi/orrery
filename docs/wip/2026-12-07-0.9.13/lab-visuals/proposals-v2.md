@@ -378,6 +378,7 @@ R = opened and read this session. U = not opened or number not found. "secondary
 | R22 | NASA SVS CGI Moon Kit (LROC WAC colour, LOLA elevation; "optimized for aesthetics, not science") | https://svs.gsfc.nasa.gov/4720 | OPENED; NOT USED as an asset (operator rule) |
 | R23 | Natural Earth terms of use (public domain) | https://www.naturalearthdata.com/about/terms-of-use/ | OPENED; NOT USED (operator rule; section 4) |
 | R24 | NASA Earth Observatory Blue Marble collection | https://science.nasa.gov/earth/earth-observatory/collections/blue-marble | OPENED; NOT USED (operator rule); page states no usage terms |
+| R25 | NASA, International Space Station reference page ("ISS orbits at an altitude of between 370–460 km (200–250 nmi)") | https://www.nasa.gov/reference/international-space-station/ | OPENED 2026-12-08 (text checked on the fetched page) |
 | U1 | Voyager 2 heliocentric speed before and after Jupiter (and each planet) | none found | UNVERIFIED |
 | U2 | NASA Mission Control ISS ground-track display styling (Spot the Station tracking-map URL returned 404) | https://spotthestation.nasa.gov/tracking_map.cfm | UNVERIFIED |
 | U3 | Apollo Flight Plan, Shuttle or Saturn V ascent-profile charts as images | not searched | UNVERIFIED |

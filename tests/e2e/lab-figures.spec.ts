@@ -411,6 +411,37 @@ test.describe('/lab step 4 porkchop (2026-12-07)', () => {
   });
 });
 
+test.describe('/lab step 5 orbit (2026-12-08)', () => {
+  test('the orbit is drawn to scale beside the ISS, Apollo 11, GPS and geostationary, each sourced', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=choose-an-orbit');
+    const fig = page.locator('figure.ff:has(.od-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /ISS 370–460 km\. GPS 20,200 km\. Geostationary 35,786 km/,
+    );
+    await expect(fig.locator('.ff__foot')).toContainText('International Space Station');
+    await expect(fig.locator('.ff__foot')).toContainText(/inset ×\d+/);
+  });
+
+  test('the orbit ring is a slider: an arrow key raises the altitude 5% and writes the field', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=choose-an-orbit');
+    const card = page.locator('.card:has(#field-orbit-regime-altitudeKm)').first();
+    const input = card.locator('#field-orbit-regime-altitudeKm');
+    await input.scrollIntoViewIfNeeded();
+    const before = Number(await input.inputValue());
+    const handle = card.locator('.od-handle');
+    await handle.focus();
+    await page.keyboard.press('ArrowUp');
+    await expect(input).toHaveValue(String(Math.round(before * 1.05)));
+    await expect(handle).toHaveAttribute('aria-valuenow', await input.inputValue());
+  });
+});
+
 test.describe('/lab step 4 curves (2026-12-08)', () => {
   test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
     page,

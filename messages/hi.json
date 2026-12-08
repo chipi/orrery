@@ -4108,5 +4108,14 @@
   "lab_ref_artemis1": "Artemis I",
   "lab_ref_iss": "आईएसएस",
   "lab_series_dv_needed": "आवश्यक Δv",
-  "lab_region_bounce_escapes": "उछाल बच निकलता है: कोई शिखर नहीं"
+  "lab_region_bounce_escapes": "उछाल बच निकलता है: कोई शिखर नहीं",
+  "lab_ref_geostationary": "भूस्थिर",
+  "lab_ref_gps": "GPS",
+  "lab_ref_a11_parking": "Apollo 11 की पार्किंग कक्षा",
+  "lab_fig_orbit_title": "{body} और आपकी कक्षा, पैमाने के अनुसार",
+  "lab_fig_orbit_drag_hint": "अपनी कक्षा को अंदर या बाहर खींचें, या ऊपर के क्षेत्र का उपयोग करें।",
+  "lab_fig_orbit_handle_aria": "कक्षा ऊँचाई",
+  "lab_fig_orbits_per_day": "प्रति दिन परिक्रमाएँ",
+  "lab_fig_to_scale": "कक्षाएँ और ग्रह पैमाने के अनुसार",
+  "lab_fig_inset": "इनसेट ×{k}"
 }

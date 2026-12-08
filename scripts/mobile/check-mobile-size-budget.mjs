@@ -58,12 +58,17 @@
  * (data 39.7 · textures 13.6 · _app 11.6 · science 7.3 · diagrams 4.9): fly-trajectories/ is new
  * (2.85 MB), en-US alt text +1.3 and image provenance +0.3; no locale tree or texture bucket
  * leaked. ~2.3 MB headroom; still far under the iOS 200 MB cellular-OTA cap.
+ *
+ * 2026-12-08 re-baseline 86 → 88 MB (operator go): the 0.9.13 /science nav took the pruned build to
+ * 89.8 MB (science 7.3 → 12.4, _app 11.6 → 12.2): its topic rail inlined ~20 KB of glyph SVG on
+ * each of the ~194 prerendered pages. The glyphs now draw after hydration (science/+layout.svelte),
+ * ~14.6 KB a page less, ~2.8 MB; the rest is the nav's markup and the Lab's 14-locale text.
  */
 import { statSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 const BUILD = path.resolve(process.cwd(), 'build');
-const BUDGET_MB = 86;
+const BUDGET_MB = 88;
 
 if (process.env.MOBILE !== '1') {
   console.log('[size-budget] MOBILE != 1 — skipping (browser build is not budgeted).');

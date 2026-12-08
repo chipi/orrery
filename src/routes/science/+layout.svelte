@@ -35,6 +35,11 @@
 
   let searchEl = $state<ScienceSearch | undefined>(undefined);
 
+  // The topic glyphs draw after hydration: inlined, the rail's 17 glyphs cost ~20 KB on each of
+  // the ~194 prerendered pages, ~3.8 MB of the offline mobile bundle (2026-12-08). The empty
+  // 48x48 boxes keep the layout; the glyphs are aria-hidden, so the HTML loses no meaning.
+  let glyphsDrawn = $state(false);
+
   // /science scrolls inside .science-root, and SvelteKit resets only the window on a navigation:
   // a section or topic opened from far down a page opened as far down. Every navigation shows the
   // page from its start (operator 2026-12-07); a link to an anchor scrolls to the anchor itself.
@@ -63,6 +68,7 @@
     if (e.matches) sheetOpen = false;
   }
   onMount(() => {
+    glyphsDrawn = true;
     document.addEventListener('orrery-cmd-k-open', onCmdKOpen);
     desktopMq = window.matchMedia(DESKTOP_QUERY);
     desktopMq.addEventListener('change', onDesktopChange);
@@ -269,7 +275,7 @@
 
 {#snippet glyph(id: string)}
   <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-    <ScienceTopicGlyph glyph={id} />
+    {#if glyphsDrawn}<ScienceTopicGlyph glyph={id} />{/if}
   </svg>
 {/snippet}
 

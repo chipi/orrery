@@ -166,7 +166,14 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
   {/await}
+{:else if figure.kind === 'assist-turn' && figure.helioIn}
+  {#await import('./FlybyCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} />
+  {/await}
 {:else if figure.kind === 'assist-turn'}
+  <!-- an older document without the computed flyby: the vector sketch -->
   {#await import('./AssistTurnCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}

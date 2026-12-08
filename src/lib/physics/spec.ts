@@ -474,8 +474,23 @@ export type FigureSpec = FigureBase &
     | {
         kind: 'assist-turn';
         vInfKms: number;
-        turnDeg: number; // representative deflection drawn
+        turnDeg: number; // the turn the closest approach allows (older documents: a sketch's 110°)
         boostKms: number; // the ceiling 2·v∞
+        // Optional (lab-visuals v2 §2.10): the flyby at Jupiter. Planet radius and µ (JPL GM),
+        // the closest approach in radii and the hyperbola's eccentricity; in the Sun's frame
+        // (x along the planet's motion, km/s) the planet's circular speed and the craft's
+        // velocity before and after for a Hohmann arrival, and the speed it gains.
+        planetLabelKey?: string;
+        planetRadiusKm?: number;
+        muKm3s2?: number;
+        periapsisRadii?: number;
+        eccentricity?: number;
+        planetKms?: number;
+        helioIn?: [number, number];
+        helioOut?: [number, number];
+        gainKms?: number;
+        // the input a periapsis slider on the figure writes (log scale between min and max)
+        drag?: { inputKey: string; min: number; max: number };
       }
     // Gravity-assist chain — the cumulative-Δv staircase, one step per flyby (each ≤ 2·v∞), the
     // upper-bound sum a tour like Voyager 2 can bank.

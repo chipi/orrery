@@ -4182,5 +4182,17 @@
   "lab_fig_angle_from_sun": "Angle au Soleil",
   "lab_fig_next_greatest": "Prochaine élongation maximale",
   "lab_fig_scale_sky": "Orbites à l'échelle, planètes à leur vraie position (éléments JPL) ; tailles du Soleil et des planètes non",
-  "lab_fig_sky_hint": "Faites défiler les mois : la planète s'écarte jusqu'à son angle maximal puis revient."
+  "lab_fig_sky_hint": "Faites défiler les mois : la planète s'écarte jusqu'à son angle maximal puis revient.",
+  "lab_fig_flyby_title": "Survol de {planet}",
+  "lab_fig_planet_frame": "Référentiel {planet} : vitesse conservée, direction déviée",
+  "lab_fig_sun_frame": "Référentiel Soleil : plus rapide",
+  "lab_fig_turn": "Déviation",
+  "lab_fig_speed_gain": "Vitesse gagnée autour du Soleil",
+  "lab_fig_ceiling": "Plafond (déviation de 180°)",
+  "lab_fig_before": "Avant le survol",
+  "lab_fig_after": "Après le survol",
+  "lab_fig_inside_planet": "Dans la planète",
+  "lab_ref_voyager2": "Voyager 2",
+  "lab_fig_scale_flyby": "Référentiel planète à l'échelle ; référentiel Soleil : arrivée sur un arc de Hohmann, plus lent que la planète ; µ est le GM de JPL",
+  "lab_fig_flyby_hint": "Faites glisser l'approche minimale : passer plus près courbe davantage la trajectoire et gagne plus de vitesse."
 }

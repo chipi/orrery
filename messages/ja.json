@@ -4182,5 +4182,17 @@
   "lab_fig_angle_from_sun": "太陽からの角度",
   "lab_fig_next_greatest": "次の最大離角",
   "lab_fig_scale_sky": "軌道は縮尺どおり、惑星は実際の位置（JPL軌道要素）。太陽と惑星の大きさは縮尺外",
-  "lab_fig_sky_hint": "月の経過に沿ってスライドしてください。惑星は最大の角まで振れて戻ります。"
+  "lab_fig_sky_hint": "月の経過に沿ってスライドしてください。惑星は最大の角まで振れて戻ります。",
+  "lab_fig_flyby_title": "{planet}のフライバイ",
+  "lab_fig_planet_frame": "{planet}の系：速さは同じ、向きが変わる",
+  "lab_fig_sun_frame": "太陽の系：速くなる",
+  "lab_fig_turn": "偏向角",
+  "lab_fig_speed_gain": "太陽周回で得た速度",
+  "lab_fig_ceiling": "上限（180°偏向）",
+  "lab_fig_before": "フライバイ前",
+  "lab_fig_after": "フライバイ後",
+  "lab_fig_inside_planet": "惑星の内部",
+  "lab_ref_voyager2": "Voyager 2",
+  "lab_fig_scale_flyby": "惑星の系は縮尺どおり。太陽の系：Hohmann 区間で到着し、惑星より遅い。µ は JPL の GM",
+  "lab_fig_flyby_hint": "最接近点をドラッグしてください。近くを通るほど軌道は大きく曲がり、速度も多く得られます。"
 }

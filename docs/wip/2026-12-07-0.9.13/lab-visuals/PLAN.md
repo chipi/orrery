@@ -227,7 +227,7 @@ other maria and crater coordinates. A figure shows no number that is not yet sou
   decides; options: merge the canvases' shared drawing code, or count a goal's figures instead of
   every figure).
 
-## Step 7: started 2026-12-08
+## Step 7: done 2026-12-08
 
 - **`moon-phase` (done).** A lit sphere (`lit-sphere.ts`, tested): orthographic, north up, east
   right, shaded per pixel by the Lambert term from the sub-solar point and turned to the sub-Earth
@@ -256,3 +256,70 @@ other maria and crater coordinates. A figure shows no number that is not yet sou
 - Translations awaiting native review (item 13): ko "저녁별" (the repo's other ko text has
   "개밥바라기"); ja, nl "libration" (no earlier term); ja/ko/ru `lab_fig_sky_title` recast by me so
   `{planet}` appears once and is not declined.
+
+## Step 8: started 2026-12-08
+
+- **JPL GM for every planet (operator rule).** `locationModel` took µ = g·R² from the rounded
+  surface gravity (Jupiter 1.213e8 km³/s², 4% light). It now takes JPL's GM (SSD Astrodynamic
+  Parameters, DE440, read 2026-12-08) for Mercury to Neptune; Earth and Moon keep their canonical
+  values. The giants' values are planet systems (the moons add at most 0.02%). All 11,025 tests
+  passed unchanged.
+- **`assist-turn` (done).** `FlybyCanvas`. Left, Jupiter's frame to scale: the planet at its
+  radius (inside hatched), the hyperbola from r_p, v∞ and µ, and a compass with v∞ before and
+  after (equal length) and the turn. Right, the Sun's frame: Jupiter's velocity (circular at its
+  JPL semi-major axis, 13.06 km/s), v∞ before and after tip to tail, the craft's velocity before
+  and after, and the circle of every possible v∞ with the 2·v∞ ceiling at its far side. The
+  kernel computes the turn (it drew a fixed 110°) from a new closest-approach input (default 2
+  radii, as the chain card) and the Sun-frame vectors for a Hohmann arrival (v∞ straight back).
+  At 6 km/s and 2 radii: turn 148.2°, gain 11.4 km/s under the 12 km/s ceiling. A log slider
+  (1.05–100 radii) with Voyager 2's closest approach ticked (570,000 km, R19). The card's
+  `boost` output is still the 2·v∞ ceiling (the escape verdict uses it; item 10).
+
+## Not done: the running list (for the end)
+
+Kept up to date as steps land; each line says why it is not done. Nothing here is hidden in a
+figure: a missing piece is absent, never faked.
+
+**Figure pieces the proposals asked for and the steps did not build**
+
+- orbit (§2.12): play control with satellites at their relative rates; the Kármán line (no
+  source opened); speed arrows.
+- transfer-ellipse (§2.6): Mars 2020's flown transfer as a dashed ellipse (needs real-date
+  positions); dragging the arrival point.
+- cislunar-eci (§2.7): the lunar sphere of influence (unsourced); the burn arc and escape-speed
+  margin; the free-return shape. The craft misses the Moon by about 4 km at arrival (the kernel's
+  coast time comes from the second-to-last loop iteration); left as is.
+- launch-window (§2.8): play/pause; window width from the porkchop's Δv tolerance. The 2020 window
+  falls seven weeks before the real launch period because the needed angle assumes a circular
+  259-day flight; a card sentence should say so.
+- ascent / guidance (§2.4, §2.16): the true-geometry inset; the Kármán line; the rocket glyph
+  rotated to pitch; the "open loop only" switch; Atlas V 541 events (R8).
+- moon-phase (§2.11): earthshine; the axis position angle (north is lunar north, up). The next
+  full and new Moon dates are from the Moon model, shown to the day, not checked against an
+  almanac. Mare Frigoris left out (gazetteer outline is a placeholder box).
+- sky-chart (§2.14): the horizon view at dusk (needs the observer's latitude and time).
+- assist-turn (§2.10): the trailing/leading switch. With a Hohmann arrival (v∞ straight back),
+  passing on either side gains the same speed, so the switch would teach nothing on these cards;
+  it needs an arrival direction the cards do not model. The atmosphere's no-go band (no source
+  opened for a Jupiter atmosphere depth); only the inside of the planet is hatched. Voyager 2's
+  closest approach is from a secondary source (R19); a primary would be better.
+- leave-the-solar-system: the escape verdict adds the 2·v∞ ceiling, not the flyby's computed gain
+  (item 10, the escape-verdict redesign, should take `gainKms`).
+
+**Open items from the approved schedule**
+
+- Item 10: the escape-verdict redesign.
+- Item 11: the illustration provenance audit (25 goal header illustrations); findings to the
+  operator before any change.
+- Item 12: unsourced numbers: Voyager 2 flyby speeds (Horizons), Atlas V 541 liftoff mass.
+- Item 13: native review of the translations. Specific questions so far: ko "저녁별" vs the
+  repo's "개밥바라기"; ja "秤動" and nl "libratie" (no earlier term); ja/ko/ru
+  `lab_fig_sky_title` recast by me; ru/fr use МАС/UAI for the IAU; "gazetteer" rendered as a
+  loan word in seven locales.
+- Items 4–7: push; Linux visual baselines (dev engine); `preflight:coverage` and a cold-cache
+  lint; the full e2e on desktop, mobile and landscape.
+
+**Watch**
+
+- /lab initial bundle 117 of 118 after step 7; how much step 7 added was not measured.
+- /lab lazy 73 of 75 under the per-goal rule.

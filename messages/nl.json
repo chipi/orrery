@@ -4182,5 +4182,17 @@
   "lab_fig_angle_from_sun": "Hoek met de Zon",
   "lab_fig_next_greatest": "Volgende grootste elongatie",
   "lab_fig_scale_sky": "Banen op schaal, planeten op hun echte plek (JPL-elementen); grootte van Zon en planeten niet",
-  "lab_fig_sky_hint": "Schuif door de maanden: de planeet zwaait uit tot zijn grootste hoek en terug."
+  "lab_fig_sky_hint": "Schuif door de maanden: de planeet zwaait uit tot zijn grootste hoek en terug.",
+  "lab_fig_flyby_title": "Scheervlucht langs {planet}",
+  "lab_fig_planet_frame": "Stelsel van {planet}: snelheid blijft, richting draait",
+  "lab_fig_sun_frame": "Stelsel van de Zon: sneller",
+  "lab_fig_turn": "Afbuiging",
+  "lab_fig_speed_gain": "Snelheid gewonnen rond de Zon",
+  "lab_fig_ceiling": "Plafond (afbuiging van 180°)",
+  "lab_fig_before": "Voor de scheervlucht",
+  "lab_fig_after": "Na de scheervlucht",
+  "lab_fig_inside_planet": "In de planeet",
+  "lab_ref_voyager2": "Voyager 2",
+  "lab_fig_scale_flyby": "Stelsel van de planeet op schaal; stelsel van de Zon: aankomst op een Hohmann-boog, trager dan de planeet; µ is de GM van JPL",
+  "lab_fig_flyby_hint": "Sleep de dichtste nadering: dichterbij passeren buigt het pad meer en levert meer snelheid op."
 }

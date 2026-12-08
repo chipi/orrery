@@ -579,6 +579,28 @@ test.describe('/lab step 7 elongation (2026-12-08)', () => {
   });
 });
 
+test.describe('/lab step 8 flyby (2026-12-08)', () => {
+  test('the gravity assist: the turn from the closest approach, the gain under the 2·v∞ ceiling, a log slider', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=leave-the-solar-system');
+    const fig = page.locator('figure.ff:has(.fb-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Turn 148°\. Speed gained around the Sun 11\.4 km\/s\. Ceiling \(a 180° turn\) 12 km\/s\. Closest approach \(planet radii\) 2/,
+    );
+    await expect(fig.locator('.ff__foot')).toContainText("JPL's GM");
+    // the far end of the scale: 100 radii, a gentle turn
+    await fig.locator('.fb-scrub').fill('1000');
+    await expect(fig.locator('.ff__readouts')).toContainText('100');
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Turn (\d|[1-3]\d)(\.\d)?°/,
+    );
+  });
+});
+
 test.describe('/lab step 4 curves (2026-12-08)', () => {
   test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
     page,

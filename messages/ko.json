@@ -4182,5 +4182,17 @@
   "lab_fig_angle_from_sun": "태양으로부터의 각도",
   "lab_fig_next_greatest": "다음 최대 이각",
   "lab_fig_scale_sky": "궤도는 축척대로, 행성은 실제 위치(JPL 요소). 태양과 행성 크기는 축척 아님",
-  "lab_fig_sky_hint": "몇 달을 따라 밀어 보십시오. 행성이 가장 큰 각도까지 벌어졌다가 돌아옵니다."
+  "lab_fig_sky_hint": "몇 달을 따라 밀어 보십시오. 행성이 가장 큰 각도까지 벌어졌다가 돌아옵니다.",
+  "lab_fig_flyby_title": "{planet} 플라이바이",
+  "lab_fig_planet_frame": "{planet} 기준계: 속력 유지, 방향 변화",
+  "lab_fig_sun_frame": "태양 기준계: 더 빠름",
+  "lab_fig_turn": "꺾임각",
+  "lab_fig_speed_gain": "태양 주위에서 얻은 속도",
+  "lab_fig_ceiling": "상한 (180° 꺾임)",
+  "lab_fig_before": "플라이바이 전",
+  "lab_fig_after": "플라이바이 후",
+  "lab_fig_inside_planet": "행성 내부",
+  "lab_ref_voyager2": "Voyager 2",
+  "lab_fig_scale_flyby": "행성 기준계는 축척대로. 태양 기준계: Hohmann 구간으로 도착해 행성보다 느림. µ는 JPL의 GM",
+  "lab_fig_flyby_hint": "최근접 지점을 끌어 보십시오. 가까이 지날수록 경로가 더 휘고 속도를 더 얻습니다."
 }

@@ -4182,5 +4182,17 @@
   "lab_fig_angle_from_sun": "Winkel zur Sonne",
   "lab_fig_next_greatest": "Nächste größte Elongation",
   "lab_fig_scale_sky": "Bahnen maßstabsgetreu, Planeten an echten Positionen (JPL-Elemente); Größen von Sonne und Planeten nicht",
-  "lab_fig_sky_hint": "Schiebe durch die Monate: Der Planet schwingt zu seinem größten Winkel und zurück."
+  "lab_fig_sky_hint": "Schiebe durch die Monate: Der Planet schwingt zu seinem größten Winkel und zurück.",
+  "lab_fig_flyby_title": "Vorbeiflug an {planet}",
+  "lab_fig_planet_frame": "Bezugssystem {planet}: Tempo bleibt, Richtung dreht",
+  "lab_fig_sun_frame": "Bezugssystem Sonne: schneller",
+  "lab_fig_turn": "Ablenkung",
+  "lab_fig_speed_gain": "Geschwindigkeitsgewinn um die Sonne",
+  "lab_fig_ceiling": "Obergrenze (180°-Ablenkung)",
+  "lab_fig_before": "Vor dem Vorbeiflug",
+  "lab_fig_after": "Nach dem Vorbeiflug",
+  "lab_fig_inside_planet": "Im Planeten",
+  "lab_ref_voyager2": "Voyager 2",
+  "lab_fig_scale_flyby": "Planetensystem maßstabsgetreu; Sonnensystem: Ankunft auf einem Hohmann-Bogen, langsamer als der Planet; µ ist das GM von JPL",
+  "lab_fig_flyby_hint": "Ziehe die größte Annäherung: Je näher der Vorbeiflug, desto stärker die Ablenkung und der Gewinn."
 }

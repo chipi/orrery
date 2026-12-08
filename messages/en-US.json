@@ -4182,5 +4182,17 @@
   "lab_fig_angle_from_sun": "Angle from the Sun",
   "lab_fig_next_greatest": "Next greatest elongation",
   "lab_fig_scale_sky": "Orbits to scale, planets where they really are (JPL elements); Sun and planet sizes not to scale",
-  "lab_fig_sky_hint": "Slide through the months: the planet swings out to its widest angle and back."
+  "lab_fig_sky_hint": "Slide through the months: the planet swings out to its widest angle and back.",
+  "lab_fig_flyby_title": "A flyby of {planet}",
+  "lab_fig_planet_frame": "In {planet}'s frame: speed kept, direction turned",
+  "lab_fig_sun_frame": "In the Sun's frame: faster",
+  "lab_fig_turn": "Turn",
+  "lab_fig_speed_gain": "Speed gained around the Sun",
+  "lab_fig_ceiling": "Ceiling (a 180° turn)",
+  "lab_fig_before": "Before the flyby",
+  "lab_fig_after": "After the flyby",
+  "lab_fig_inside_planet": "Inside the planet",
+  "lab_ref_voyager2": "Voyager 2",
+  "lab_fig_scale_flyby": "Planet frame to scale; Sun frame: arriving on a Hohmann leg, slower than the planet; µ is JPL's GM",
+  "lab_fig_flyby_hint": "Drag the closest approach: passing closer bends the path more and gains more speed."
 }

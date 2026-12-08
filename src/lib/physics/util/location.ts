@@ -31,10 +31,23 @@ export interface LocationModel {
   equatorialRotationKms: number;
 }
 
-/** Measured µ overrides — Earth/Moon keep their canonical values (D10 home). */
+/**
+ * Measured µ overrides. Earth/Moon keep their canonical values (D10 home); the planets take JPL's
+ * GM (SSD Astrodynamic Parameters, DE440, read 2026-12-08: https://ssd.jpl.nasa.gov/astro_par.html)
+ * in place of g·R² from the rounded surface gravity, which put Jupiter 4% light (operator rule,
+ * 2026-12-08: the JPL models). Mars and the giants are listed as systems (planet plus moons): the
+ * moons add at most 0.02% (Jupiter's Galilean moons), below anything a card shows.
+ */
 const MU_OVERRIDE_KM3S2: Record<string, number> = {
   earth: MU_EARTH_KM3_S2,
   moon: MU_MOON_KM3_S2,
+  mercury: 22031.868551,
+  venus: 324858.592,
+  mars: 42828.375816,
+  jupiter: 126712764.1,
+  saturn: 37940584.8418,
+  uranus: 5794556.4,
+  neptune: 6836527.10058,
 };
 
 const ROTATION_HOURS = SURFACE_BODY_KINEMATICS as Record<string, { rotationHours: number }>;

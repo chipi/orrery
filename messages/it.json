@@ -4182,5 +4182,17 @@
   "lab_fig_angle_from_sun": "Angolo dal Sole",
   "lab_fig_next_greatest": "Prossima massima elongazione",
   "lab_fig_scale_sky": "Orbite in scala, pianeti dove sono davvero (elementi JPL); dimensioni di Sole e pianeti non in scala",
-  "lab_fig_sky_hint": "Scorri tra i mesi: il pianeta si allarga fino all'angolo massimo e torna indietro."
+  "lab_fig_sky_hint": "Scorri tra i mesi: il pianeta si allarga fino all'angolo massimo e torna indietro.",
+  "lab_fig_flyby_title": "Sorvolo di {planet}",
+  "lab_fig_planet_frame": "Sistema di {planet}: velocità uguale, direzione deviata",
+  "lab_fig_sun_frame": "Sistema del Sole: più veloce",
+  "lab_fig_turn": "Deviazione",
+  "lab_fig_speed_gain": "Velocità guadagnata attorno al Sole",
+  "lab_fig_ceiling": "Tetto (deviazione di 180°)",
+  "lab_fig_before": "Prima del sorvolo",
+  "lab_fig_after": "Dopo il sorvolo",
+  "lab_fig_inside_planet": "Dentro il pianeta",
+  "lab_ref_voyager2": "Voyager 2",
+  "lab_fig_scale_flyby": "Sistema del pianeta in scala; sistema del Sole: arrivo su un arco di Hohmann, più lento del pianeta; µ è il GM di JPL",
+  "lab_fig_flyby_hint": "Trascina il massimo avvicinamento: passare più vicino piega di più la traiettoria e guadagna più velocità."
 }

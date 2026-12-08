@@ -6,6 +6,7 @@ import { locationModel } from '../util/location';
 import { MU_SUN_KM3_S2, AU_TO_KM } from '../util/constants';
 import { ORBIT_BODY_IDS } from './shared';
 import { assistTour, tourTrace, SOLAR_ESCAPE_1AU_KMS } from '../mechanics/assist-tour';
+import { HELIO_ORBIT_AU } from '../util/heliocentric';
 
 // ─── M6 "leave the solar system" — escape velocity + gravity assist ──────────
 
@@ -239,7 +240,7 @@ export const oberthDepartureDv: FormulaDef<{ vInfKms: number; body: string; alti
  * The magnitude here is the honest UPPER bound; real flybys turn less than 180°. A massive,
  * fast planet like Jupiter bends hardest, which is why the outer-system probes flew past it.
  */
-export const gravityAssist: FormulaDef<{ vInfKms: number }> = {
+export const gravityAssist: FormulaDef<{ vInfKms: number; periapsisRadii: number }> = {
   id: 'gravity-assist',
   titleKey: 'lab.f.grav.title',
   inWordsKey: 'lab.f.grav.in-words',
@@ -259,9 +260,20 @@ export const gravityAssist: FormulaDef<{ vInfKms: number }> = {
       min: 0,
       max: 30,
     },
+    {
+      // the closest approach, in Jupiter radii: it bounds the turn (the same input as the chain)
+      key: 'periapsisRadii',
+      labelKey: 'lab.f.assistchain.periapsis',
+      units: '',
+      kind: 'number',
+      default: 2,
+      min: 1.05,
+      max: 100,
+      step: 0.05,
+    },
   ],
   outputs: [{ key: 'boost', labelKey: 'lab.f.grav.boost', units: 'km/s' }],
-  compute: ({ vInfKms }) => {
+  compute: ({ vInfKms, periapsisRadii = 2 }) => {
     if (!Number.isFinite(vInfKms) || vInfKms < 0) {
       const values: Record<string, Quantity> = {};
       return {
@@ -271,6 +283,22 @@ export const gravityAssist: FormulaDef<{ vInfKms: number }> = {
       } satisfies FormulaResult;
     }
     const boost = 2 * vInfKms; // ideal 180° turn — the ceiling, rarely reached
+    // The figure's flyby, at Jupiter (both goals fly there): the turn the closest approach
+    // allows, sin(δ/2) = 1/e with e = 1 + r_p v∞²/µ (µ: JPL's GM), and in the Sun's frame the
+    // arrival of a Hohmann leg, at its aphelion, slower than Jupiter, v∞ pointing straight back
+    // against its motion. A turn either way then raises the speed by the same amount.
+    const jup = locationModel('jupiter')!;
+    const rpRadii = Number.isFinite(periapsisRadii) ? Math.max(1, periapsisRadii) : 2;
+    const rpKm = rpRadii * jup.rKm;
+    const ecc = vInfKms > 0 ? 1 + (rpKm * vInfKms * vInfKms) / jup.muKm3s2 : Infinity;
+    const turnRad = vInfKms > 0 ? 2 * Math.asin(1 / ecc) : Math.PI;
+    const planetKms = Math.sqrt(MU_SUN_KM3_S2 / (HELIO_ORBIT_AU.jupiter * AU_TO_KM));
+    const inVec: [number, number] = [planetKms - vInfKms, 0];
+    const outVec: [number, number] = [
+      planetKms - vInfKms * Math.cos(turnRad),
+      vInfKms * Math.sin(turnRad),
+    ];
+    const gainKms = Math.hypot(outVec[0], outVec[1]) - Math.abs(inVec[0]);
     return {
       values: { boost: { value: boost, units: 'km/s' } },
       status: { ok: true },
@@ -280,8 +308,18 @@ export const gravityAssist: FormulaDef<{ vInfKms: number }> = {
         provenance: { fidelity: 'computed', module: 'mechanics/orbits' },
         assumptions: ['lab.assume.ideal-deflection'],
         vInfKms,
-        turnDeg: 110, // a representative strong deflection (not the 180° ideal)
+        turnDeg: (turnRad * 180) / Math.PI,
         boostKms: boost,
+        planetLabelKey: 'lab.body.jupiter',
+        planetRadiusKm: jup.rKm,
+        muKm3s2: jup.muKm3s2,
+        periapsisRadii: rpRadii,
+        eccentricity: ecc,
+        planetKms,
+        helioIn: inVec,
+        helioOut: outVec,
+        gainKms,
+        drag: { inputKey: 'periapsisRadii', min: 1.05, max: 100 },
       },
     } satisfies FormulaResult;
   },

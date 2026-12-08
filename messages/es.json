@@ -4182,5 +4182,17 @@
   "lab_fig_angle_from_sun": "Ángulo respecto al Sol",
   "lab_fig_next_greatest": "Próxima mayor elongación",
   "lab_fig_scale_sky": "Órbitas a escala, planetas en su posición real (elementos JPL); tamaños del Sol y planetas sin escala",
-  "lab_fig_sky_hint": "Desliza por los meses: el planeta se abre hasta su ángulo máximo y vuelve."
+  "lab_fig_sky_hint": "Desliza por los meses: el planeta se abre hasta su ángulo máximo y vuelve.",
+  "lab_fig_flyby_title": "Sobrevuelo de {planet}",
+  "lab_fig_planet_frame": "Sistema de {planet}: velocidad igual, dirección girada",
+  "lab_fig_sun_frame": "Sistema del Sol: más rápido",
+  "lab_fig_turn": "Giro",
+  "lab_fig_speed_gain": "Velocidad ganada alrededor del Sol",
+  "lab_fig_ceiling": "Techo (giro de 180°)",
+  "lab_fig_before": "Antes del sobrevuelo",
+  "lab_fig_after": "Después del sobrevuelo",
+  "lab_fig_inside_planet": "Dentro del planeta",
+  "lab_ref_voyager2": "Voyager 2",
+  "lab_fig_scale_flyby": "Sistema del planeta a escala; sistema del Sol: llegada en un tramo Hohmann, más lento que el planeta; µ es el GM de JPL",
+  "lab_fig_flyby_hint": "Arrastra el máximo acercamiento: pasar más cerca curva más la trayectoria y gana más velocidad."
 }

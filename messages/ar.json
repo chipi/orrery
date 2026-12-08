@@ -4182,5 +4182,17 @@
   "lab_fig_angle_from_sun": "الزاوية عن الشمس",
   "lab_fig_next_greatest": "أقصى استطالة تالية",
   "lab_fig_scale_sky": "المدارات بمقياس رسم، والكواكب في مواضعها الحقيقية (عناصر JPL)؛ أحجام الشمس والكواكب ليست بمقياس",
-  "lab_fig_sky_hint": "حرّك عبر الأشهر: يبتعد الكوكب إلى أوسع زاوية ثم يعود."
+  "lab_fig_sky_hint": "حرّك عبر الأشهر: يبتعد الكوكب إلى أوسع زاوية ثم يعود.",
+  "lab_fig_flyby_title": "تحليق قرب {planet}",
+  "lab_fig_planet_frame": "في إطار {planet}: السرعة ثابتة والاتجاه منعطف",
+  "lab_fig_sun_frame": "في إطار الشمس: أسرع",
+  "lab_fig_turn": "الانعطاف",
+  "lab_fig_speed_gain": "السرعة المكتسبة حول الشمس",
+  "lab_fig_ceiling": "الحد الأعلى (انعطاف 180°)",
+  "lab_fig_before": "قبل التحليق",
+  "lab_fig_after": "بعد التحليق",
+  "lab_fig_inside_planet": "داخل الكوكب",
+  "lab_ref_voyager2": "Voyager 2",
+  "lab_fig_scale_flyby": "إطار الكوكب بمقياس رسم؛ إطار الشمس: الوصول على مسار Hohmann، أبطأ من الكوكب؛ µ هو GM من JPL",
+  "lab_fig_flyby_hint": "اسحب أقرب اقتراب: كلما اقتربت زاد انحناء المسار وزادت السرعة المكتسبة."
 }

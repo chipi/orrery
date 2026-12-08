@@ -4182,5 +4182,17 @@
   "lab_fig_angle_from_sun": "与太阳的夹角",
   "lab_fig_next_greatest": "下次最大距角",
   "lab_fig_scale_sky": "轨道按比例，行星位于真实位置（JPL 轨道根数）；太阳和行星大小未按比例",
-  "lab_fig_sky_hint": "在数月间滑动：行星摆到最大夹角后再摆回。"
+  "lab_fig_sky_hint": "在数月间滑动：行星摆到最大夹角后再摆回。",
+  "lab_fig_flyby_title": "飞掠{planet}",
+  "lab_fig_planet_frame": "{planet}参考系：速率不变，方向偏转",
+  "lab_fig_sun_frame": "太阳参考系：更快",
+  "lab_fig_turn": "偏转角",
+  "lab_fig_speed_gain": "绕太阳获得的速度",
+  "lab_fig_ceiling": "上限（偏转 180°）",
+  "lab_fig_before": "飞掠前",
+  "lab_fig_after": "飞掠后",
+  "lab_fig_inside_planet": "行星内部",
+  "lab_ref_voyager2": "Voyager 2",
+  "lab_fig_scale_flyby": "行星参考系按比例；太阳参考系：沿 Hohmann 段到达，比行星慢；µ 为 JPL 的 GM",
+  "lab_fig_flyby_hint": "拖动最近距离：掠过得越近，路径弯得越多，获得的速度也越大。"
 }

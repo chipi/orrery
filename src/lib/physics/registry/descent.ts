@@ -13,6 +13,7 @@ import {
   solveEntryBankForRange,
 } from '../systems/entry-steering';
 import { ENGINE_REGISTRY, getEngineMeta } from '../propulsion/engine-registry';
+import { REFERENCE_CASES } from '../reference-cases';
 import { G0 } from '../util/constants';
 
 /**
@@ -477,6 +478,17 @@ export const entryRangeControl: FormulaDef<{
         bankDeg,
         reachable: solve.reachable,
         liftToDrag,
+        entrySpeedKms: V0 / 1000,
+        // Apollo 11's planned and flown entry ranges (R3): a return from the Moon, not this model
+        reference: [
+          {
+            labelKey: REFERENCE_CASES.apollo11.labelKey,
+            plannedKm: REFERENCE_CASES.apollo11.values.entryRangePlanned.value,
+            flownKm: REFERENCE_CASES.apollo11.values.entryRangeFlown.value,
+            source: REFERENCE_CASES.apollo11.values.entryRangeFlown.source,
+          },
+        ],
+        drag: { inputKey: 'targetRangeKm', min: 2000, max: 4500, step: 100 },
       },
     } satisfies FormulaResult;
   },

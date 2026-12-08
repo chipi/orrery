@@ -4206,5 +4206,18 @@
   "lab_fig_angle_axis": "Angle de trajectoire à l'entrée (° sous l'horizontale)",
   "lab_fig_height_x": "Hauteur ×{n}",
   "lab_fig_scale_corridor": "Balistique, sans portance : chaque trajectoire est l'orbite dans le vide depuis l'interface d'entrée ; hauteur exagérée",
-  "lab_fig_corridor_hint": "Faites glisser l'angle d'entrée : trop rasant, on rebondit ; trop raide, on dépasse la limite de g."
+  "lab_fig_corridor_hint": "Faites glisser l'angle d'entrée : trop rasant, on rebondit ; trop raide, on dépasse la limite de g.",
+  "lab_fig_range_title": "Où il se pose : portée pilotée par l'angle de gîte",
+  "lab_fig_reachable": "Atteignable",
+  "lab_fig_target": "Cible",
+  "lab_fig_lands": "Se pose",
+  "lab_fig_unreachable": "Inatteignable",
+  "lab_fig_range_axis": "Portée depuis l'interface d'entrée (km)",
+  "lab_fig_peak_g_axis": "Décélération maximale (g)",
+  "lab_fig_lift_up": "Portance vers le haut",
+  "lab_fig_lift_down": "Portance vers le bas",
+  "lab_fig_planned": "portée prévue",
+  "lab_fig_flown": "portée effective",
+  "lab_fig_scale_range": "Retour d'orbite basse à 7,8 km/s, un seul angle de gîte jusqu'en bas ; Apollo 11 revenait de la Lune à 11 km/s, ses portées sont des repères, pas des points de ce modèle",
+  "lab_fig_range_hint": "Faites glisser la cible : l'ordinateur trouve l'angle de gîte qui y pose la capsule, et le g maximal change avec lui."
 }

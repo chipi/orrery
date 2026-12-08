@@ -281,6 +281,13 @@ other maria and crater coordinates. A figure shows no number that is not yet sou
   each, the corridor between or "no ballistic corridor: the limits cross"; on Earth, Apollo 11
   (6.48°, R3) and Artemis I (5.664°, R11) as "flown, with lift". Slider on the angle. Earth at
   11 km/s: skip limit 5.57°, g limit 2.12°, no corridor; Jupiter preset: 8.12° wide.
+- **`entry-range` (done).** `RangeCanvas`: a range axis from the entry interface (km, n mi
+  ticks), the reachable band (lift down to lift up), the target pin and the landing mark; below,
+  on the same scale, peak g of every constant bank and the solved point; a bank dial (0 = lift
+  up). Apollo 11's entry ranges, planned 1285 n mi and flown 1500 n mi (R3, re-read 2026-12-08,
+  new in the reference cases), marked on the axis for scale with the footer saying it came back
+  from the Moon and the model from low orbit. Default: 3,000 km at bank 55.9°, 3.24 g; band
+  1,982–3,823 km.
 
 ## Not done: the running list (for the end)
 
@@ -315,6 +322,9 @@ figure: a missing piece is absent, never faked.
   `CAPTURE_ALT_KM = 60` (sets the skip limit; labelled "a model setting" on the figure) and the
   entry interface 122 km (R3's 400,000 ft is 121.92 km). µ there is g·R² from the card's inputs,
   not JPL's GM (0.1% on Earth; the presets set g and R for Venus and Jupiter).
+- entry-range (§2.19): the target pin is not dragged on the axis (the slider moves it); the
+  model's 7.82 km/s return and ballistic coefficient 400 kg/m² are kernel constants with no source
+  opened; the "unreachable" state has no screenshot yet.
 - leave-the-solar-system: the escape verdict adds the 2·v∞ ceiling, not the flyby's computed gain
   (item 10, the escape-verdict redesign, should take `gainKms`).
 

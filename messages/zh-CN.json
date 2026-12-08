@@ -4206,5 +4206,18 @@
   "lab_fig_angle_axis": "进入时航迹角（水平线以下 °）",
   "lab_fig_height_x": "高度 ×{n}",
   "lab_fig_scale_corridor": "弹道式，无升力：每条路径是自进入界面起的真空轨道；高度已夸大",
-  "lab_fig_corridor_hint": "滑动进入角：太浅会弹出，太陡会超过过载极限。"
+  "lab_fig_corridor_hint": "滑动进入角：太浅会弹出，太陡会超过过载极限。",
+  "lab_fig_range_title": "落点：由倾侧角控制的航程",
+  "lab_fig_reachable": "可达",
+  "lab_fig_target": "目标",
+  "lab_fig_lands": "落点",
+  "lab_fig_unreachable": "不可达",
+  "lab_fig_range_axis": "自再入界面起的航程（公里）",
+  "lab_fig_peak_g_axis": "峰值减速度（g）",
+  "lab_fig_lift_up": "升力向上",
+  "lab_fig_lift_down": "升力向下",
+  "lab_fig_planned": "计划航程",
+  "lab_fig_flown": "实飞航程",
+  "lab_fig_scale_range": "从低轨道以 7.8 公里/秒返回，全程保持同一倾侧角；Apollo 11 从月球以 11 公里/秒返回，因此其航程仅为比例参照标记，并非本模型中的点",
+  "lab_fig_range_hint": "滑动目标：计算机找出能落在该处的倾侧角，峰值 g 也随之变化。"
 }

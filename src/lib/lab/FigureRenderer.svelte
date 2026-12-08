@@ -161,7 +161,14 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} />
   {/await}
+{:else if figure.kind === 'entry-range' && figure.reference}
+  {#await import('./RangeCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} />
+  {/await}
 {:else if figure.kind === 'entry-range'}
+  <!-- an older document: the earlier sketch -->
   {#await import('./EntryRangeCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}

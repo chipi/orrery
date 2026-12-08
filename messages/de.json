@@ -4206,5 +4206,18 @@
   "lab_fig_angle_axis": "Flugbahnwinkel beim Eintritt (° unter der Horizontalen)",
   "lab_fig_height_x": "Höhe ×{n}",
   "lab_fig_scale_corridor": "Ballistisch, ohne Auftrieb: jede Bahn ist die Vakuumbahn ab der Eintrittsschnittstelle; Höhe überhöht",
-  "lab_fig_corridor_hint": "Schiebe den Eintrittswinkel: zu flach prallt ab, zu steil übersteigt die g-Grenze."
+  "lab_fig_corridor_hint": "Schiebe den Eintrittswinkel: zu flach prallt ab, zu steil übersteigt die g-Grenze.",
+  "lab_fig_range_title": "Wo es landet: Reichweite per Rollwinkel gesteuert",
+  "lab_fig_reachable": "Erreichbar",
+  "lab_fig_target": "Ziel",
+  "lab_fig_lands": "Landet",
+  "lab_fig_unreachable": "Unerreichbar",
+  "lab_fig_range_axis": "Reichweite ab Eintritt in die Atmosphäre (km)",
+  "lab_fig_peak_g_axis": "Maximale Verzögerung (g)",
+  "lab_fig_lift_up": "Auftrieb oben",
+  "lab_fig_lift_down": "Auftrieb unten",
+  "lab_fig_planned": "geplante Reichweite",
+  "lab_fig_flown": "geflogene Reichweite",
+  "lab_fig_scale_range": "Rückkehr aus niedriger Umlaufbahn mit 7,8 km/s, ein Rollwinkel bis unten; Apollo 11 kam mit 11 km/s vom Mond, ihre Reichweiten sind Marken zum Vergleich, keine Punkte dieses Modells",
+  "lab_fig_range_hint": "Schiebe das Ziel: Der Computer findet den Rollwinkel, der dort landet, und das maximale g ändert sich mit."
 }

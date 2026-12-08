@@ -4206,5 +4206,18 @@
   "lab_fig_angle_axis": "突入時の飛行経路角（水平から下向き°）",
   "lab_fig_height_x": "高さ ×{n}",
   "lab_fig_scale_corridor": "弾道、揚力なし：各経路は突入インターフェースからの真空中の軌道。高さは誇張",
-  "lab_fig_corridor_hint": "突入角をスライドしてください。浅すぎると弾き出され、急すぎるとg限界を超えます。"
+  "lab_fig_corridor_hint": "突入角をスライドしてください。浅すぎると弾き出され、急すぎるとg限界を超えます。",
+  "lab_fig_range_title": "着地点：バンク角で操る到達距離",
+  "lab_fig_reachable": "到達可能",
+  "lab_fig_target": "目標",
+  "lab_fig_lands": "着地",
+  "lab_fig_unreachable": "到達不能",
+  "lab_fig_range_axis": "大気圏突入からのダウンレンジ (km)",
+  "lab_fig_peak_g_axis": "最大減速度（g）",
+  "lab_fig_lift_up": "揚力上向き",
+  "lab_fig_lift_down": "揚力下向き",
+  "lab_fig_planned": "計画到達距離",
+  "lab_fig_flown": "実飛行距離",
+  "lab_fig_scale_range": "低軌道から7.8 km/sで帰還、バンク角は降下中一定。Apollo 11 は月から11 km/sで帰還したため、その到達距離は比較用の目印で、このモデルの点ではありません",
+  "lab_fig_range_hint": "目標をスライドしてください。コンピュータがそこに着地するバンク角を見つけ、最大gもそれに応じて変わります。"
 }

@@ -4206,5 +4206,18 @@
   "lab_fig_angle_axis": "Ángulo de trayectoria en la entrada (° bajo la horizontal)",
   "lab_fig_height_x": "Altura ×{n}",
   "lab_fig_scale_corridor": "Balístico, sin sustentación: cada trayectoria es la órbita en vacío desde la interfaz de entrada; altura exagerada",
-  "lab_fig_corridor_hint": "Desliza el ángulo de entrada: muy plano rebota, muy empinado supera el límite de g."
+  "lab_fig_corridor_hint": "Desliza el ángulo de entrada: muy plano rebota, muy empinado supera el límite de g.",
+  "lab_fig_range_title": "Dónde aterriza: alcance guiado por el alabeo",
+  "lab_fig_reachable": "Alcanzable",
+  "lab_fig_target": "Objetivo",
+  "lab_fig_lands": "Aterriza",
+  "lab_fig_unreachable": "Inalcanzable",
+  "lab_fig_range_axis": "Alcance desde la interfaz de entrada (km)",
+  "lab_fig_peak_g_axis": "Desaceleración máxima (g)",
+  "lab_fig_lift_up": "Sustentación arriba",
+  "lab_fig_lift_down": "Sustentación abajo",
+  "lab_fig_planned": "alcance previsto",
+  "lab_fig_flown": "alcance volado",
+  "lab_fig_scale_range": "Regreso desde órbita baja a 7,8 km/s, un solo alabeo hasta abajo; el Apollo 11 volvió de la Luna a 11 km/s, así que sus alcances son marcas de referencia, no puntos de este modelo",
+  "lab_fig_range_hint": "Desliza el objetivo: el computador halla el alabeo que aterriza allí y el g máximo cambia con él."
 }

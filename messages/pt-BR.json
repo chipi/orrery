@@ -4206,5 +4206,18 @@
   "lab_fig_angle_axis": "Ângulo de trajetória na entrada (° abaixo da horizontal)",
   "lab_fig_height_x": "Altura ×{n}",
   "lab_fig_scale_corridor": "Balístico, sem sustentação: cada trajetória é a órbita no vácuo desde a interface de entrada; altura exagerada",
-  "lab_fig_corridor_hint": "Deslize o ângulo de entrada: raso demais ricocheteia, íngreme demais passa do limite de g."
+  "lab_fig_corridor_hint": "Deslize o ângulo de entrada: raso demais ricocheteia, íngreme demais passa do limite de g.",
+  "lab_fig_range_title": "Onde pousa: alcance guiado pelo ângulo de rolagem",
+  "lab_fig_reachable": "Alcançável",
+  "lab_fig_target": "Alvo",
+  "lab_fig_lands": "Pousa",
+  "lab_fig_unreachable": "Inalcançável",
+  "lab_fig_range_axis": "Alcance desde a interface de entrada (km)",
+  "lab_fig_peak_g_axis": "Desaceleração máxima (g)",
+  "lab_fig_lift_up": "Sustentação para cima",
+  "lab_fig_lift_down": "Sustentação para baixo",
+  "lab_fig_planned": "alcance planejado",
+  "lab_fig_flown": "alcance voado",
+  "lab_fig_scale_range": "Retorno de órbita baixa a 7,8 km/s, um só ângulo de rolagem até embaixo; a Apollo 11 voltou da Lua a 11 km/s, então seus alcances são marcas de referência, não pontos deste modelo",
+  "lab_fig_range_hint": "Deslize o alvo: o computador acha a rolagem que pousa ali, e o g máximo muda junto."
 }

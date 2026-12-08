@@ -632,6 +632,22 @@ test.describe('/lab step 8 entry corridor (2026-12-08)', () => {
   });
 });
 
+test.describe('/lab step 8 entry range (2026-12-08)', () => {
+  test('the target, the solved bank and its g; past the band, unreachable', async ({ page }) => {
+    await openLab(page, '/lab?goal=entry-computer');
+    const fig = page.locator('figure.ff:has(.er-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    const img = fig.locator('[role="img"]');
+    await expect(img).toHaveAttribute(
+      'aria-label',
+      /Commanded bank 55\.9°\. Peak deceleration 3\.24 g/,
+    );
+    await expect(img).toHaveAttribute('aria-label', /Reachable 1,982 km–3,823 km/);
+    await fig.locator('.er-scrub').fill('4500');
+    await expect(img).toHaveAttribute('aria-label', /Unreachable/);
+  });
+});
+
 test.describe('/lab step 4 curves (2026-12-08)', () => {
   test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
     page,

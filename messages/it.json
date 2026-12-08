@@ -4206,5 +4206,18 @@
   "lab_fig_angle_axis": "Angolo di traiettoria all'ingresso (° sotto l'orizzontale)",
   "lab_fig_height_x": "Altezza ×{n}",
   "lab_fig_scale_corridor": "Balistico, senza portanza: ogni traiettoria è l'orbita nel vuoto dall'interfaccia di rientro; altezza esagerata",
-  "lab_fig_corridor_hint": "Scorri l'angolo d'ingresso: troppo radente rimbalza, troppo ripido supera il limite di g."
+  "lab_fig_corridor_hint": "Scorri l'angolo d'ingresso: troppo radente rimbalza, troppo ripido supera il limite di g.",
+  "lab_fig_range_title": "Dove atterra: distanza guidata dall'angolo di rollio",
+  "lab_fig_reachable": "Raggiungibile",
+  "lab_fig_target": "Obiettivo",
+  "lab_fig_lands": "Atterra",
+  "lab_fig_unreachable": "Irraggiungibile",
+  "lab_fig_range_axis": "Distanza dall'interfaccia di rientro (km)",
+  "lab_fig_peak_g_axis": "Decelerazione massima (g)",
+  "lab_fig_lift_up": "Portanza in alto",
+  "lab_fig_lift_down": "Portanza in basso",
+  "lab_fig_planned": "distanza prevista",
+  "lab_fig_flown": "distanza percorsa",
+  "lab_fig_scale_range": "Rientro da orbita bassa a 7,8 km/s, un solo angolo di rollio fino in fondo; Apollo 11 tornò dalla Luna a 11 km/s, quindi le sue distanze sono riferimenti, non punti di questo modello",
+  "lab_fig_range_hint": "Scorri l'obiettivo: il computer trova il rollio che atterra lì e il g massimo cambia di conseguenza."
 }

@@ -177,6 +177,22 @@ export const REFERENCE_CASES = {
       },
       entryAngle: { value: -6.48, unit: 'deg', source: 'R3' },
       landingMiss: { value: 1.69, unit: 'nmi', source: 'R3' },
+      // entry interface to splashdown: planned 1285 n mi, steered to 1500 n mi to overfly bad
+      // weather (R3, re-read 2026-12-08)
+      entryRangePlanned: {
+        value: 1285 * NMI_TO_KM,
+        unit: 'km',
+        source: 'R3',
+        computed: true,
+        original: { value: 1285, unit: 'nmi' },
+      },
+      entryRangeFlown: {
+        value: 1500 * NMI_TO_KM,
+        unit: 'km',
+        source: 'R3',
+        computed: true,
+        original: { value: 1500, unit: 'nmi' },
+      },
     },
   },
   mars2020: {

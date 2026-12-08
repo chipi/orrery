@@ -4206,5 +4206,18 @@
   "lab_fig_angle_axis": "Flight-path angle at entry (° below horizontal)",
   "lab_fig_height_x": "Height ×{n}",
   "lab_fig_scale_corridor": "Ballistic, no lift: each path is the vacuum orbit from the entry interface; height exaggerated",
-  "lab_fig_corridor_hint": "Slide the entry angle: too shallow skips out, too steep exceeds the g limit."
+  "lab_fig_corridor_hint": "Slide the entry angle: too shallow skips out, too steep exceeds the g limit.",
+  "lab_fig_range_title": "Where it lands: range steered by the bank angle",
+  "lab_fig_reachable": "Reachable",
+  "lab_fig_target": "Target",
+  "lab_fig_lands": "Lands",
+  "lab_fig_unreachable": "Unreachable",
+  "lab_fig_range_axis": "Downrange from the entry interface (km)",
+  "lab_fig_peak_g_axis": "Peak deceleration (g)",
+  "lab_fig_lift_up": "Lift up",
+  "lab_fig_lift_down": "Lift down",
+  "lab_fig_planned": "planned range",
+  "lab_fig_flown": "flown range",
+  "lab_fig_scale_range": "A return from low orbit at 7.8 km/s, one bank angle all the way down; Apollo 11 came back from the Moon at 11 km/s, so its ranges are marks for scale, not points of this model",
+  "lab_fig_range_hint": "Slide the target: the computer finds the bank that lands there, and the peak g changes with it."
 }

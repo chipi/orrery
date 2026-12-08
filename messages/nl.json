@@ -4206,5 +4206,18 @@
   "lab_fig_angle_axis": "Vluchtbaanhoek bij binnenkomst (° onder horizontaal)",
   "lab_fig_height_x": "Hoogte ×{n}",
   "lab_fig_scale_corridor": "Ballistisch, zonder lift: elk pad is de baan in vacuüm vanaf de entry interface; hoogte overdreven",
-  "lab_fig_corridor_hint": "Schuif de intredehoek: te vlak kaatst weg, te steil overschrijdt de g-grens."
+  "lab_fig_corridor_hint": "Schuif de intredehoek: te vlak kaatst weg, te steil overschrijdt de g-grens.",
+  "lab_fig_range_title": "Waar hij landt: afstand gestuurd door de rolhoek",
+  "lab_fig_reachable": "Haalbaar",
+  "lab_fig_target": "Doel",
+  "lab_fig_lands": "Landt",
+  "lab_fig_unreachable": "Onhaalbaar",
+  "lab_fig_range_axis": "Afstand sinds intrede in de dampkring (km)",
+  "lab_fig_peak_g_axis": "Maximale vertraging (g)",
+  "lab_fig_lift_up": "Lift omhoog",
+  "lab_fig_lift_down": "Lift omlaag",
+  "lab_fig_planned": "geplande afstand",
+  "lab_fig_flown": "gevlogen afstand",
+  "lab_fig_scale_range": "Terugkeer uit lage baan met 7,8 km/s, één rolhoek tot beneden; Apollo 11 kwam met 11 km/s van de Maan, dus haar afstanden zijn referentiemarkeringen, geen punten van dit model",
+  "lab_fig_range_hint": "Schuif het doel: de computer vindt de rolhoek die daar landt, en de maximale g verandert mee."
 }

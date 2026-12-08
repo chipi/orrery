@@ -462,6 +462,11 @@ export type FigureSpec = FigureBase &
         bankDeg: number;
         reachable: boolean;
         liftToDrag: number;
+        // Optional (lab-visuals v2 §2.19): the model's entry speed, Apollo 11's planned and flown
+        // ranges for scale (R3; a lunar return, not this model) and the target slider.
+        entrySpeedKms?: number;
+        reference?: { labelKey: string; plannedKm: number; flownKm: number; source: string }[];
+        drag?: { inputKey: string; min: number; max: number; step: number };
       }
     // Launch-window geometry (synodic) — the two coplanar circular orbits, the departure planet,
     // the target at the REQUIRED lead angle for a Hohmann arrival, and the transfer half-ellipse.

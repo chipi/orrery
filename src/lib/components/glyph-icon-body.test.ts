@@ -9,5 +9,7 @@ describe('glyph-icon-body', () => {
     const body = await first;
     expect(typeof body).toBe('function');
     expect(glyphIconBody()).toBe(body);
-  });
+    // The import compiles every route and scale glyph cold: under 0.2 s alone, past 5 s in the
+    // full parallel coverage run (2026-12-08), like deep-sky-entity's build test.
+  }, 30_000);
 });

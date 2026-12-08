@@ -4194,5 +4194,17 @@
   "lab_fig_inside_planet": "Dans la planète",
   "lab_ref_voyager2": "Voyager 2",
   "lab_fig_scale_flyby": "Référentiel planète à l'échelle ; référentiel Soleil : arrivée sur un arc de Hohmann, plus lent que la planète ; µ est le GM de JPL",
-  "lab_fig_flyby_hint": "Faites glisser l'approche minimale : passer plus près courbe davantage la trajectoire et gagne plus de vitesse."
+  "lab_fig_flyby_hint": "Faites glisser l'approche minimale : passer plus près courbe davantage la trajectoire et gagne plus de vitesse.",
+  "lab_fig_corridor_title": "L'entrée : entre le rebond et trop de g",
+  "lab_fig_skips_out": "Rebondit",
+  "lab_fig_over_g": "Au-delà de la limite de g",
+  "lab_fig_corridor_band": "Corridor",
+  "lab_fig_no_corridor": "Pas de corridor balistique : les limites se croisent",
+  "lab_fig_entry_interface": "Interface d’entrée",
+  "lab_fig_capture_floor": "Seuil de capture (réglage du modèle)",
+  "lab_fig_flown_with_lift": "Volé, avec portance",
+  "lab_fig_angle_axis": "Angle de trajectoire à l'entrée (° sous l'horizontale)",
+  "lab_fig_height_x": "Hauteur ×{n}",
+  "lab_fig_scale_corridor": "Balistique, sans portance : chaque trajectoire est l'orbite dans le vide depuis l'interface d'entrée ; hauteur exagérée",
+  "lab_fig_corridor_hint": "Faites glisser l'angle d'entrée : trop rasant, on rebondit ; trop raide, on dépasse la limite de g."
 }

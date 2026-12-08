@@ -4194,5 +4194,17 @@
   "lab_fig_inside_planet": "In de planeet",
   "lab_ref_voyager2": "Voyager 2",
   "lab_fig_scale_flyby": "Stelsel van de planeet op schaal; stelsel van de Zon: aankomst op een Hohmann-boog, trager dan de planeet; µ is de GM van JPL",
-  "lab_fig_flyby_hint": "Sleep de dichtste nadering: dichterbij passeren buigt het pad meer en levert meer snelheid op."
+  "lab_fig_flyby_hint": "Sleep de dichtste nadering: dichterbij passeren buigt het pad meer en levert meer snelheid op.",
+  "lab_fig_corridor_title": "De weg naar binnen: tussen wegkaatsen en te veel g",
+  "lab_fig_skips_out": "Kaatst weg",
+  "lab_fig_over_g": "Boven de g-grens",
+  "lab_fig_corridor_band": "Corridor",
+  "lab_fig_no_corridor": "Geen ballistische corridor: de grenzen kruisen",
+  "lab_fig_entry_interface": "Intrede in de dampkring",
+  "lab_fig_capture_floor": "Vangdrempel (modelinstelling)",
+  "lab_fig_flown_with_lift": "Gevlogen, met lift",
+  "lab_fig_angle_axis": "Vluchtbaanhoek bij binnenkomst (° onder horizontaal)",
+  "lab_fig_height_x": "Hoogte ×{n}",
+  "lab_fig_scale_corridor": "Ballistisch, zonder lift: elk pad is de baan in vacuüm vanaf de entry interface; hoogte overdreven",
+  "lab_fig_corridor_hint": "Schuif de intredehoek: te vlak kaatst weg, te steil overschrijdt de g-grens."
 }

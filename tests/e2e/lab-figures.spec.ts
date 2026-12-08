@@ -601,6 +601,37 @@ test.describe('/lab step 8 flyby (2026-12-08)', () => {
   });
 });
 
+test.describe('/lab step 8 entry corridor (2026-12-08)', () => {
+  test('a lunar return has no ballistic corridor; Apollo 11 and Artemis I flew with lift; the slider sets the angle', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=land-on-earth');
+    const fig = page.locator('figure.ff:has(.ec-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    const img = fig.locator('[role="img"]');
+    await expect(img).toHaveAttribute(
+      'aria-label',
+      /Corridor width No ballistic corridor: the limits cross/,
+    );
+    await expect(img).toHaveAttribute(
+      'aria-label',
+      /Skips out < 5\.57°\. Over the g limit > 2\.12°/,
+    );
+    await fig.locator('.ec-scrub').fill('3');
+    await expect(fig.locator('.ff__readouts')).toContainText('3°');
+  });
+
+  test('Jupiter: a corridor 8.12° wide', async ({ page }) => {
+    await openLab(page, '/lab?goal=probe-jupiter');
+    const fig = page.locator('figure.ff:has(.ec-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Corridor width 8\.12°/,
+    );
+  });
+});
+
 test.describe('/lab step 4 curves (2026-12-08)', () => {
   test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
     page,

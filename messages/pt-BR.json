@@ -4194,5 +4194,17 @@
   "lab_fig_inside_planet": "Dentro do planeta",
   "lab_ref_voyager2": "Voyager 2",
   "lab_fig_scale_flyby": "Referencial do planeta em escala; referencial do Sol: chegada em um trecho de Hohmann, mais lento que o planeta; µ é o GM do JPL",
-  "lab_fig_flyby_hint": "Arraste a maior aproximação: passar mais perto curva mais a trajetória e ganha mais velocidade."
+  "lab_fig_flyby_hint": "Arraste a maior aproximação: passar mais perto curva mais a trajetória e ganha mais velocidade.",
+  "lab_fig_corridor_title": "A entrada: entre ricochetear e g demais",
+  "lab_fig_skips_out": "Ricocheteia",
+  "lab_fig_over_g": "Acima do limite de g",
+  "lab_fig_corridor_band": "Corredor",
+  "lab_fig_no_corridor": "Sem corredor balístico: os limites se cruzam",
+  "lab_fig_entry_interface": "Interface de entrada",
+  "lab_fig_capture_floor": "Piso de captura (ajuste do modelo)",
+  "lab_fig_flown_with_lift": "Voado, com sustentação",
+  "lab_fig_angle_axis": "Ângulo de trajetória na entrada (° abaixo da horizontal)",
+  "lab_fig_height_x": "Altura ×{n}",
+  "lab_fig_scale_corridor": "Balístico, sem sustentação: cada trajetória é a órbita no vácuo desde a interface de entrada; altura exagerada",
+  "lab_fig_corridor_hint": "Deslize o ângulo de entrada: raso demais ricocheteia, íngreme demais passa do limite de g."
 }

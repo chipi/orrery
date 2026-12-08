@@ -4194,5 +4194,17 @@
   "lab_fig_inside_planet": "行星内部",
   "lab_ref_voyager2": "Voyager 2",
   "lab_fig_scale_flyby": "行星参考系按比例；太阳参考系：沿 Hohmann 段到达，比行星慢；µ 为 JPL 的 GM",
-  "lab_fig_flyby_hint": "拖动最近距离：掠过得越近，路径弯得越多，获得的速度也越大。"
+  "lab_fig_flyby_hint": "拖动最近距离：掠过得越近，路径弯得越多，获得的速度也越大。",
+  "lab_fig_corridor_title": "进入之路：在弹出与过载之间",
+  "lab_fig_skips_out": "弹出",
+  "lab_fig_over_g": "超过过载极限",
+  "lab_fig_corridor_band": "走廊",
+  "lab_fig_no_corridor": "无弹道走廊：两个极限交叉",
+  "lab_fig_entry_interface": "再入界面",
+  "lab_fig_capture_floor": "捕获下限（模型设定）",
+  "lab_fig_flown_with_lift": "实飞，带升力",
+  "lab_fig_angle_axis": "进入时航迹角（水平线以下 °）",
+  "lab_fig_height_x": "高度 ×{n}",
+  "lab_fig_scale_corridor": "弹道式，无升力：每条路径是自进入界面起的真空轨道；高度已夸大",
+  "lab_fig_corridor_hint": "滑动进入角：太浅会弹出，太陡会超过过载极限。"
 }

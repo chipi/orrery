@@ -4194,5 +4194,17 @@
   "lab_fig_inside_planet": "Im Planeten",
   "lab_ref_voyager2": "Voyager 2",
   "lab_fig_scale_flyby": "Planetensystem maßstabsgetreu; Sonnensystem: Ankunft auf einem Hohmann-Bogen, langsamer als der Planet; µ ist das GM von JPL",
-  "lab_fig_flyby_hint": "Ziehe die größte Annäherung: Je näher der Vorbeiflug, desto stärker die Ablenkung und der Gewinn."
+  "lab_fig_flyby_hint": "Ziehe die größte Annäherung: Je näher der Vorbeiflug, desto stärker die Ablenkung und der Gewinn.",
+  "lab_fig_corridor_title": "Der Weg hinein: zwischen Abprallen und zu viel g",
+  "lab_fig_skips_out": "Prallt ab",
+  "lab_fig_over_g": "Über der g-Grenze",
+  "lab_fig_corridor_band": "Korridor",
+  "lab_fig_no_corridor": "Kein ballistischer Korridor: die Grenzen kreuzen sich",
+  "lab_fig_entry_interface": "Eintritt in die Atmosphäre",
+  "lab_fig_capture_floor": "Einfanggrenze (Modelleinstellung)",
+  "lab_fig_flown_with_lift": "Geflogen, mit Auftrieb",
+  "lab_fig_angle_axis": "Flugbahnwinkel beim Eintritt (° unter der Horizontalen)",
+  "lab_fig_height_x": "Höhe ×{n}",
+  "lab_fig_scale_corridor": "Ballistisch, ohne Auftrieb: jede Bahn ist die Vakuumbahn ab der Eintrittsschnittstelle; Höhe überhöht",
+  "lab_fig_corridor_hint": "Schiebe den Eintrittswinkel: zu flach prallt ab, zu steil übersteigt die g-Grenze."
 }

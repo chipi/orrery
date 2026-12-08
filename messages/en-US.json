@@ -4194,5 +4194,17 @@
   "lab_fig_inside_planet": "Inside the planet",
   "lab_ref_voyager2": "Voyager 2",
   "lab_fig_scale_flyby": "Planet frame to scale; Sun frame: arriving on a Hohmann leg, slower than the planet; µ is JPL's GM",
-  "lab_fig_flyby_hint": "Drag the closest approach: passing closer bends the path more and gains more speed."
+  "lab_fig_flyby_hint": "Drag the closest approach: passing closer bends the path more and gains more speed.",
+  "lab_fig_corridor_title": "The way in: between skipping out and too many g",
+  "lab_fig_skips_out": "Skips out",
+  "lab_fig_over_g": "Over the g limit",
+  "lab_fig_corridor_band": "Corridor",
+  "lab_fig_no_corridor": "No ballistic corridor: the limits cross",
+  "lab_fig_entry_interface": "Entry interface",
+  "lab_fig_capture_floor": "Capture floor (a model setting)",
+  "lab_fig_flown_with_lift": "Flown, with lift",
+  "lab_fig_angle_axis": "Flight-path angle at entry (° below horizontal)",
+  "lab_fig_height_x": "Height ×{n}",
+  "lab_fig_scale_corridor": "Ballistic, no lift: each path is the vacuum orbit from the entry interface; height exaggerated",
+  "lab_fig_corridor_hint": "Slide the entry angle: too shallow skips out, too steep exceeds the g limit."
 }

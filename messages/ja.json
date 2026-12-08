@@ -4194,5 +4194,17 @@
   "lab_fig_inside_planet": "惑星の内部",
   "lab_ref_voyager2": "Voyager 2",
   "lab_fig_scale_flyby": "惑星の系は縮尺どおり。太陽の系：Hohmann 区間で到着し、惑星より遅い。µ は JPL の GM",
-  "lab_fig_flyby_hint": "最接近点をドラッグしてください。近くを通るほど軌道は大きく曲がり、速度も多く得られます。"
+  "lab_fig_flyby_hint": "最接近点をドラッグしてください。近くを通るほど軌道は大きく曲がり、速度も多く得られます。",
+  "lab_fig_corridor_title": "突入の道：弾き出されることと過大なgの間",
+  "lab_fig_skips_out": "弾き出される",
+  "lab_fig_over_g": "g限界超過",
+  "lab_fig_corridor_band": "回廊",
+  "lab_fig_no_corridor": "弾道回廊なし：限界が交差している",
+  "lab_fig_entry_interface": "大気圏突入",
+  "lab_fig_capture_floor": "捕捉の下限（モデル設定）",
+  "lab_fig_flown_with_lift": "実飛行（揚力あり）",
+  "lab_fig_angle_axis": "突入時の飛行経路角（水平から下向き°）",
+  "lab_fig_height_x": "高さ ×{n}",
+  "lab_fig_scale_corridor": "弾道、揚力なし：各経路は突入インターフェースからの真空中の軌道。高さは誇張",
+  "lab_fig_corridor_hint": "突入角をスライドしてください。浅すぎると弾き出され、急すぎるとg限界を超えます。"
 }

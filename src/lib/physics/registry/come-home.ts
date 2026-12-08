@@ -402,6 +402,36 @@ export const entryCorridor: FormulaDef<{
 
     const corridorWidthDeg = Math.max(0, gLimitBoundaryDeg - skipBoundaryDeg);
 
+    // The figure's paths: the vacuum conic from the entry interface at an angle, as (downrange
+    // km along the surface, altitude km). The kernel's own model: a path whose perigee is below
+    // the capture floor is captured, so it ends where it crosses the floor; one whose perigee
+    // stays above it skips back out through the entry interface.
+    const pathAt = (deg: number): [number, number][] => {
+      const g = (Math.max(0, deg) * Math.PI) / 180;
+      const h = rEI * v * Math.cos(g);
+      const p = (h * h) / mu;
+      const e = Math.sqrt(Math.max(0, 1 + (2 * eps * h * h) / (mu * mu)));
+      if (e < 1e-9) return [[0, ENTRY_ALT_KM]];
+      const nu0 = -Math.acos(Math.max(-1, Math.min(1, (p / rEI - 1) / e)));
+      const captured = p / (1 + e) < rc - 1e-6;
+      const out: [number, number][] = [];
+      for (let i = 0; i <= 240; i += 1) {
+        const nu = nu0 + (-2 * nu0 * i) / 240;
+        const alt = p / (1 + e * Math.cos(nu)) - bodyRadiusKm;
+        const x = (nu - nu0) * bodyRadiusKm;
+        if (captured && alt <= CAPTURE_ALT_KM) {
+          // the crossing, by linear interpolation from the previous sample
+          const [px, pa] = out[out.length - 1] ?? [x, alt];
+          const k = pa === alt ? 0 : (pa - CAPTURE_ALT_KM) / (pa - alt);
+          out.push([px + (x - px) * k, CAPTURE_ALT_KM]);
+          break;
+        }
+        out.push([x, alt]);
+      }
+      return out;
+    };
+    const isEarth = Math.abs(bodyRadiusKm - 6371) < 10;
+
     return {
       values: {
         perigeeAltKm: { value: perigeeAltKm, units: 'km' },
@@ -424,6 +454,31 @@ export const entryCorridor: FormulaDef<{
         entryDeg: flightPathAngleDeg,
         peakGeeAtEntry: peakG,
         perigeeAltKm,
+        entryAltKm: ENTRY_ALT_KM,
+        captureAltKm: CAPTURE_ALT_KM,
+        paths: {
+          chosen: pathAt(flightPathAngleDeg),
+          skip: pathAt(skipBoundaryDeg),
+          gLimit: pathAt(gLimitBoundaryDeg),
+        },
+        // Earth: two flown lunar returns, both lifting (so not points of this ballistic model)
+        reference: isEarth
+          ? [
+              {
+                labelKey: REFERENCE_CASES.apollo11.labelKey,
+                angleDeg: -REFERENCE_CASES.apollo11.values.entryAngle.value,
+                speedKms: REFERENCE_CASES.apollo11.values.entrySpeed.value,
+                source: REFERENCE_CASES.apollo11.values.entryAngle.source,
+              },
+              {
+                labelKey: REFERENCE_CASES.artemis1.labelKey,
+                angleDeg: -REFERENCE_CASES.artemis1.values.entryAngle.value,
+                speedKms: REFERENCE_CASES.artemis1.values.entrySpeed.value,
+                source: REFERENCE_CASES.artemis1.values.entryAngle.source,
+              },
+            ]
+          : undefined,
+        drag: { inputKey: 'flightPathAngleDeg' },
       },
     } satisfies FormulaResult;
   },

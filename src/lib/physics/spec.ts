@@ -324,6 +324,19 @@ export type FigureSpec = FigureBase &
         entryDeg: number; // the chosen entry flight-path angle
         peakGeeAtEntry: number; // ballistic peak g-load at the chosen angle (readout)
         perigeeAltKm: number; // Keplerian perigee altitude at the chosen angle (readout)
+        // Optional (lab-visuals v2 §2.5): the model's two altitudes and, for the chosen angle and
+        // both limits, the vacuum conic from the entry interface as (downrange km, altitude km);
+        // on Earth, flown lifting entries (Apollo 11, Artemis I) for comparison; the input a
+        // slider on the figure writes.
+        entryAltKm?: number;
+        captureAltKm?: number;
+        paths?: {
+          chosen: [number, number][];
+          skip: [number, number][];
+          gLimit: [number, number][];
+        };
+        reference?: { labelKey: string; angleDeg: number; speedKms: number; source: string }[];
+        drag?: { inputKey: string };
       }
     // Cislunar transfer (Earth→Moon, ECI frame) — the trans-lunar coast ellipse from a LEO
     // parking orbit to the Moon, drawn in the Earth-centred-inertial frame with the Moon's orbit

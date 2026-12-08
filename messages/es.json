@@ -4194,5 +4194,17 @@
   "lab_fig_inside_planet": "Dentro del planeta",
   "lab_ref_voyager2": "Voyager 2",
   "lab_fig_scale_flyby": "Sistema del planeta a escala; sistema del Sol: llegada en un tramo Hohmann, más lento que el planeta; µ es el GM de JPL",
-  "lab_fig_flyby_hint": "Arrastra el máximo acercamiento: pasar más cerca curva más la trayectoria y gana más velocidad."
+  "lab_fig_flyby_hint": "Arrastra el máximo acercamiento: pasar más cerca curva más la trayectoria y gana más velocidad.",
+  "lab_fig_corridor_title": "La entrada: entre rebotar al espacio y demasiados g",
+  "lab_fig_skips_out": "Rebota al espacio",
+  "lab_fig_over_g": "Sobre el límite de g",
+  "lab_fig_corridor_band": "Corredor",
+  "lab_fig_no_corridor": "Sin corredor balístico: los límites se cruzan",
+  "lab_fig_entry_interface": "Interfaz de entrada",
+  "lab_fig_capture_floor": "Límite de captura (ajuste del modelo)",
+  "lab_fig_flown_with_lift": "Volado, con sustentación",
+  "lab_fig_angle_axis": "Ángulo de trayectoria en la entrada (° bajo la horizontal)",
+  "lab_fig_height_x": "Altura ×{n}",
+  "lab_fig_scale_corridor": "Balístico, sin sustentación: cada trayectoria es la órbita en vacío desde la interfaz de entrada; altura exagerada",
+  "lab_fig_corridor_hint": "Desliza el ángulo de entrada: muy plano rebota, muy empinado supera el límite de g."
 }

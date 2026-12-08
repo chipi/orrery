@@ -4194,5 +4194,17 @@
   "lab_fig_inside_planet": "Dentro il pianeta",
   "lab_ref_voyager2": "Voyager 2",
   "lab_fig_scale_flyby": "Sistema del pianeta in scala; sistema del Sole: arrivo su un arco di Hohmann, più lento del pianeta; µ è il GM di JPL",
-  "lab_fig_flyby_hint": "Trascina il massimo avvicinamento: passare più vicino piega di più la traiettoria e guadagna più velocità."
+  "lab_fig_flyby_hint": "Trascina il massimo avvicinamento: passare più vicino piega di più la traiettoria e guadagna più velocità.",
+  "lab_fig_corridor_title": "L'ingresso: tra il rimbalzo nello spazio e troppi g",
+  "lab_fig_skips_out": "Rimbalza fuori",
+  "lab_fig_over_g": "Oltre il limite di g",
+  "lab_fig_corridor_band": "Corridoio",
+  "lab_fig_no_corridor": "Nessun corridoio balistico: i limiti si incrociano",
+  "lab_fig_entry_interface": "Interfaccia di rientro",
+  "lab_fig_capture_floor": "Soglia di cattura (impostazione del modello)",
+  "lab_fig_flown_with_lift": "Volato, con portanza",
+  "lab_fig_angle_axis": "Angolo di traiettoria all'ingresso (° sotto l'orizzontale)",
+  "lab_fig_height_x": "Altezza ×{n}",
+  "lab_fig_scale_corridor": "Balistico, senza portanza: ogni traiettoria è l'orbita nel vuoto dall'interfaccia di rientro; altezza esagerata",
+  "lab_fig_corridor_hint": "Scorri l'angolo d'ingresso: troppo radente rimbalza, troppo ripido supera il limite di g."
 }

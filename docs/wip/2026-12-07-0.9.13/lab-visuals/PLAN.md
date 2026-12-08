@@ -274,6 +274,13 @@ other maria and crater coordinates. A figure shows no number that is not yet sou
   At 6 km/s and 2 radii: turn 148.2°, gain 11.4 km/s under the 12 km/s ceiling. A log slider
   (1.05–100 radii) with Voyager 2's closest approach ticked (570,000 km, R19). The card's
   `boost` output is still the 2·v∞ ceiling (the escape verdict uses it; item 10).
+- **`entry-corridor` (done).** `CorridorCanvas`. Left: the ground, the entry interface and
+  the model's capture floor, and the kernel's own vacuum conics from one entry point (chosen,
+  skip limit, g limit), height exaggerated by a stated factor; a captured path ends on the floor,
+  a skipping one leaves through the interface. Right: the limits on an angle axis, hatched beyond
+  each, the corridor between or "no ballistic corridor: the limits cross"; on Earth, Apollo 11
+  (6.48°, R3) and Artemis I (5.664°, R11) as "flown, with lift". Slider on the angle. Earth at
+  11 km/s: skip limit 5.57°, g limit 2.12°, no corridor; Jupiter preset: 8.12° wide.
 
 ## Not done: the running list (for the end)
 
@@ -303,6 +310,11 @@ figure: a missing piece is absent, never faked.
   it needs an arrival direction the cards do not model. The atmosphere's no-go band (no source
   opened for a Jupiter atmosphere depth); only the inside of the planet is hatched. Voyager 2's
   closest approach is from a secondary source (R19); a primary would be better.
+- entry-corridor (§2.5): the capsule glyph and heat-shield side; dragging the entry line on the
+  left panel (the slider does it). Kernel constants with no source: the capture floor
+  `CAPTURE_ALT_KM = 60` (sets the skip limit; labelled "a model setting" on the figure) and the
+  entry interface 122 km (R3's 400,000 ft is 121.92 km). µ there is g·R² from the card's inputs,
+  not JPL's GM (0.1% on Earth; the presets set g and R for Venus and Jupiter).
 - leave-the-solar-system: the escape verdict adds the 2·v∞ ceiling, not the flyby's computed gain
   (item 10, the escape-verdict redesign, should take `gainKms`).
 

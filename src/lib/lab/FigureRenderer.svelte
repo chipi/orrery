@@ -111,7 +111,14 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} />
   {/await}
+{:else if figure.kind === 'entry-corridor' && figure.paths}
+  {#await import('./CorridorCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} />
+  {/await}
 {:else if figure.kind === 'entry-corridor'}
+  <!-- an older document without the paths: the earlier sketch -->
   {#await import('./EntryCorridorCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}

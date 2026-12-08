@@ -11,6 +11,15 @@
  */
 import { MU_EARTH_KM3_S2, MU_SUN_KM3_S2 } from '$lib/physics/util/constants';
 import { circularVelocityKms, visVivaKms, escapeVelocityKms } from '$lib/physics/mechanics/orbits';
+import { APOLLO11_ASCENT } from '$lib/physics/reference-cases';
+
+/** "T+mm:ss" for an Apollo 11 ascent event (R4, NASA SP-4029), rounded to the second. */
+const ascentMet = (labelKey: string): string => {
+  const ev = APOLLO11_ASCENT.find((e) => e.labelKey === labelKey);
+  if (!ev) throw new Error(`no Apollo 11 ascent event ${labelKey}`);
+  const s = Math.round(ev.tS);
+  return `T+${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+};
 
 /** A body drawn on the map (Earth, Moon, …). Position is canvas-space; r is draw radius. */
 export type FlightBody = { x: number; y: number; r: number; label: string; ring?: boolean };
@@ -147,7 +156,7 @@ const apolloRoundTrip: FlightMap = {
       dot: [458, 141],
       at: [396, 104],
       name: 'Midcourse correction',
-      met: 'T+27:00',
+      met: 'T+26:45',
       physics: 'few m/s trim',
     },
     {
@@ -165,7 +174,7 @@ const apolloRoundTrip: FlightMap = {
       dot: [797, 148],
       at: [812, 150],
       name: 'Powered descent',
-      met: 'T+101:36',
+      met: 'T+102:33',
       step: 3,
       physics: 'throttle nulls v',
       burn: true,
@@ -232,7 +241,7 @@ const apolloRoundTrip: FlightMap = {
     { n: 11, icon: 'capsule-chutes', caption: 'splashdown' },
   ],
   honesty:
-    'Schematic conic — distances compressed for legibility. Speeds computed from the mission kernel (vis-viva); MET + burn Δv from the Apollo 11 flight record.',
+    'Schematic conic — distances compressed for legibility. Speeds computed from the mission kernel (vis-viva); times and burn Δv: Apollo 11, from the mission records (NASA MSC Internal Note 70-FM-20).',
 };
 
 // ─── Get to Mars — heliocentric Hohmann transfer (Earth → Mars) ──────────────────
@@ -301,7 +310,7 @@ const getToMars: FlightMap = {
       dot: [470, 120],
       at: [500, 96],
       name: 'Deep-space maneuver',
-      met: 'L+' + (M.tofDays * 0.8).toFixed(0) + ' d',
+      met: 'en route',
       physics: 'few m/s trim',
     },
     {
@@ -332,13 +341,18 @@ const getToMars: FlightMap = {
     { n: 6, icon: 'probe-burn', caption: 'capture' },
   ],
   honesty:
-    'Schematic Hohmann geometry — not to scale. Δv, v∞ and duration computed from the mission kernel (vis-viva, heliocentric).',
+    'Schematic Hohmann geometry — not to scale. Δv, v∞ and duration computed from the mission kernel (vis-viva, heliocentric); the cruise mark is half the flight time.',
 };
 
 // ─── Leave the solar system — the Voyager grand tour (gravity-assist chain) ───────
 const AU_KM = 149_597_870.7;
 const solarEscape1Au = escapeVelocityKms(AU_KM, MU_SUN_KM3_S2); // ~42.1 km/s
 const sun = { x: 110, y: 330 };
+// Voyager 2's dates as NASA's mission page gives them (science.nasa.gov/mission/voyager/voyager-2,
+// read 2026-12-08); the interstellar date is NASA's announcement, Dec. 10, 2018.
+const V2_LAUNCH = Date.UTC(1977, 7, 20);
+const v2Years = (y: number, m: number, d: number): string =>
+  'L+' + ((Date.UTC(y, m - 1, d) - V2_LAUNCH) / (365.25 * 86400000)).toFixed(1) + ' yr';
 const leaveSolarSystem: FlightMap = {
   title: 'LEAVE THE SOLAR SYSTEM',
   subtitle: 'the Voyager 2 grand tour · four gravity assists · escape',
@@ -378,7 +392,7 @@ const leaveSolarSystem: FlightMap = {
       dot: [300, 250],
       at: [244, 288],
       name: 'Jupiter flyby',
-      met: 'L+2 yr',
+      met: v2Years(1979, 7, 9),
       step: 4,
       physics: 'assist ≤ 2·v∞ · bends path out',
       burn: true,
@@ -388,7 +402,7 @@ const leaveSolarSystem: FlightMap = {
       dot: [460, 205],
       at: [420, 246],
       name: 'Saturn flyby',
-      met: 'L+4 yr',
+      met: v2Years(1981, 8, 26),
       step: 4,
       physics: 'free Δv, no fuel',
       burn: true,
@@ -398,7 +412,7 @@ const leaveSolarSystem: FlightMap = {
       dot: [610, 176],
       at: [566, 214],
       name: 'Uranus flyby',
-      met: 'L+9 yr',
+      met: v2Years(1986, 1, 24),
       step: 4,
       physics: 'staircase up in speed',
       burn: true,
@@ -408,7 +422,7 @@ const leaveSolarSystem: FlightMap = {
       dot: [760, 150],
       at: [700, 196],
       name: 'Neptune flyby',
-      met: 'L+12 yr',
+      met: v2Years(1989, 8, 25),
       step: 4,
       physics: 'final kick outward',
       burn: true,
@@ -418,7 +432,7 @@ const leaveSolarSystem: FlightMap = {
       dot: [900, 106],
       at: [788, 78],
       name: 'Interstellar',
-      met: 'L+35 yr',
+      met: v2Years(2018, 12, 10),
       step: 5,
       physics: 'v > solar escape · past heliopause',
     },
@@ -432,7 +446,7 @@ const leaveSolarSystem: FlightMap = {
     { n: 6, icon: 'probe', caption: 'Neptune · out' },
   ],
   honesty:
-    'Schematic grand-tour geometry — not to scale, times approximate (Voyager 2 record). Solar-escape speed computed from the mission kernel (√2·v_circular).',
+    'Schematic grand-tour geometry — not to scale. Times: Voyager 2, from NASA’s mission dates. Solar-escape speed computed from the mission kernel (√2·v_circular).',
 };
 
 // ─── Plan a deep-space mission (Family C capstone) — Earth → Jupiter → escape ─────
@@ -534,7 +548,7 @@ const reachOrbit: FlightMap = {
       dot: [262, 186],
       at: [212, 150],
       name: 'Max-Q',
-      met: 'T+01:10',
+      met: ascentMet('lab.ev.max-q'),
       physics: 'peak dynamic pressure',
       burn: true,
     },
@@ -543,18 +557,18 @@ const reachOrbit: FlightMap = {
       dot: [430, 154],
       at: [392, 122],
       name: 'Stage separation',
-      met: 'T+02:40',
+      met: ascentMet('lab.ev.s-ic-cutoff'),
       physics: 'first stage spent',
       burn: true,
     },
     {
       n: 4,
       dot: [660, 116],
-      at: [612, 92],
-      name: 'Upper-stage burn',
-      met: 'T+03:00',
+      at: [548, 84],
+      name: 'Second-stage cutoff',
+      met: ascentMet('lab.ev.s-ii-cutoff'),
       step: 2,
-      physics: 'vacuum thrust · PEG',
+      physics: 'vacuum thrust',
       burn: true,
     },
     {
@@ -562,7 +576,7 @@ const reachOrbit: FlightMap = {
       dot: [900, 98],
       at: [740, 72],
       name: 'Orbit insertion',
-      met: 'T+08:30',
+      met: ascentMet('lab.ev.insertion'),
       step: 1,
       physics: f2(A.leoKms) + ' km/s · LEO',
     },
@@ -575,7 +589,7 @@ const reachOrbit: FlightMap = {
     { n: 5, icon: 'probe', caption: 'in orbit' },
   ],
   honesty:
-    'Schematic gravity-turn profile — altitude exaggerated over downrange for legibility. Orbital speed computed from the mission kernel (√(µ/r)).',
+    'Schematic gravity-turn profile — altitude exaggerated over downrange for legibility. Times: Apollo 11, from NASA SP-4029 (Apollo by the Numbers). Orbital speed computed from the mission kernel (√(µ/r)).',
 };
 
 // ─── Reach the Moon — one-way Earth → lunar orbit (translunar transfer) ───────────
@@ -620,7 +634,7 @@ const reachTheMoon: FlightMap = {
       dot: [520, 132],
       at: [452, 100],
       name: 'Cislunar coast',
-      met: 'T+2.5 d',
+      met: 'T+02:50–75:50',
       step: 2,
       physics: 'vis-viva to lunar distance',
     },
@@ -629,7 +643,7 @@ const reachTheMoon: FlightMap = {
       dot: [724, 150],
       at: [618, 210],
       name: 'Lunar orbit insertion',
-      met: 'T+3 d',
+      met: 'T+75:50',
       step: 4,
       physics: '−0.9 km/s → 1.6 km/s',
       burn: true,
@@ -637,9 +651,9 @@ const reachTheMoon: FlightMap = {
     {
       n: 6,
       dot: [772, 168],
-      at: [800, 176],
+      at: [736, 64],
       name: 'Lunar orbit',
-      met: 'T+3 d',
+      met: 'T+80:12',
       step: 1,
       physics: 'circular @ 110 km',
     },
@@ -653,7 +667,7 @@ const reachTheMoon: FlightMap = {
     { n: 6, icon: 'probe', caption: 'lunar orbit' },
   ],
   honesty:
-    'Schematic conic — distances compressed for legibility. LEO speed + TLI Δv computed from the mission kernel (vis-viva).',
+    'Schematic conic — distances compressed for legibility. LEO speed + TLI Δv computed from the mission kernel (vis-viva); times: Apollo 11, from the mission records (NASA MSC Internal Note 70-FM-20).',
 };
 
 export const FLIGHT_MAPS: Record<string, FlightMap> = {

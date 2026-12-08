@@ -311,6 +311,16 @@ other maria and crater coordinates. A figure shows no number that is not yet sou
   dotted and listed with their longitudes, the ±inclination limits, the horizon footprint
   (acos(R/a), 20.3° for the ISS) around the station on a minute scrub. Budget: /lab lazy 75 → 80
   (operator go, measured 78).
+- **FlightMap (§2.20), the times only (done).** Every time on the six maps now has a source,
+  named in its footer, or none is shown. Wrong values fixed: Apollo powered descent T+101:36 →
+  T+102:33 (101:36:14 was descent orbit insertion, R3 line 1484), midcourse T+27:00 → T+26:45
+  (R3, 26:44:58); Voyager 2 Uranus L+9 → L+8.4 yr and interstellar L+35 yr (Voyager 1's) → L+41.3
+  yr, computed from NASA's mission dates. Invented values replaced: reach-orbit's max-Q T+01:10,
+  staging T+02:40, upper burn T+03:00 and insertion T+08:30 now come from Apollo 11's ascent
+  (`APOLLO11_ASCENT`, R4: 01:23, 02:42, S-II cutoff 09:08, 11:49; "PEG" dropped, Apollo flew
+  IGM); reach-the-moon's coast "T+2.5 d" and LOI "T+3 d" are Apollo 11's 02:50–75:50 and 75:50,
+  lunar orbit 80:12 (R3); Mars's deep-space maneuver at 0.8 × the flight time (a chosen fraction)
+  now reads "en route". Test: `flight-maps.test.ts`.
 
 ## Not done: the running list (for the end)
 
@@ -354,6 +364,13 @@ figure: a missing piece is absent, never faked.
   puts Apollo 11's flown 6.48° outside it; the footer says the model is simpler. Kernel constants
   with no source: ballistic coefficient 400 kg/m², the 6 g hold target, 400 m/s hand-off. Peak g
   counts drag only (sensed load is about 4% higher at L/D 0.3; noted in the simulator).
+- FlightMap (§2.20): not done: the phone's DOM list of the events under the map, the
+  event-to-lesson-step links (tap a number, the step highlights) and the tab-ordered event list.
+  Blocked on a decision: the maps' text is English by the Lab hero convention (canvas), and a DOM
+  list would put ~100 English strings (event names, physics lines) into 14 locales; translate
+  them, or keep the list English? Also open: "circular @ 110 km" (reach-the-moon) stands for
+  Apollo 11's 54 × 66 nmi (100 × 122 km) orbit, unsourced as a single number; the plan-a-mission
+  map shows "step N" in place of times (no source needed).
 - ground-track (§2.13): no day/night terminator (the card has no date, so no Sun position);
   no observer pin (the visibility card's location is not wired to this card); no space-fixed
   inset and its "Earth fixed / space fixed" toggle; no UTC readout; no PageUp/Down one-orbit

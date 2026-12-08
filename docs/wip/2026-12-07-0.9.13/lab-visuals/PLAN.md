@@ -471,12 +471,10 @@ figure: a missing piece is absent, never faked.
 
 **Open items from the approved schedule**
 
-- Item 11: audit done (section above); the four questions wait for the operator.
+- Item 11: closed. Operator 2026-12-08: the AI illustrations count as our own work, as is; the
+  two stale comments are fixed.
 - Item 12: done (Voyager 2 from Horizons, Atlas V 541 mass from JPL).
-- Item 13: native review of the translations. Specific questions so far: ko "저녁별" vs the
-  repo's "개밥바라기"; ja "秤動" and nl "libratie" (no earlier term); ja/ko/ru
-  `lab_fig_sky_title` recast by me; ru/fr use МАС/UAI for the IAU; "gazetteer" rendered as a
-  loan word in seven locales.
+- Item 13: dropped (operator 2026-12-08: native review is not part of how we work).
 - At the end (operator, 2026-12-08), before items 4–7: two separate reviews, in this order:
   first the `science-reviewer` agent over everything this schedule changed (sourced numbers,
   physics, narratives), then the `advisor` agent on Fable 5.1 over the same work and the

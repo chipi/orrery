@@ -66,6 +66,33 @@
     onInput!(figure.drag.inputKey, Number((e.currentTarget as HTMLInputElement).value));
   }
 
+  // The angle pointer drags along the bar: it follows the pointer and the angle is set on release
+  // (one solve, as with the slider, which stays the keyboard path).
+  let bar = $state({ x: 0, w: 0, y: 0, h: 0 });
+  let dragDeg = $state<number | null>(null);
+  const shownDeg = $derived(dragDeg ?? figure.entryDeg);
+  function degAt(e: PointerEvent): number {
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const v = ((e.clientX - rect.left) / rect.width) * axisMax;
+    return Math.min(axisMax, Math.max(0.5, Math.round(v * 10) / 10));
+  }
+  function barDown(e: PointerEvent): void {
+    if (!canDrag) return;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    dragDeg = degAt(e);
+    e.preventDefault();
+  }
+  function barMove(e: PointerEvent): void {
+    if (dragDeg === null) return;
+    dragDeg = degAt(e);
+  }
+  function barUp(): void {
+    if (dragDeg === null || !figure.drag) return;
+    const v = dragDeg;
+    dragDeg = null;
+    if (v !== figure.entryDeg) onInput!(figure.drag.inputKey, v);
+  }
+
   const title = $derived(t('lab.fig.corridor-title'));
   const provenanceText = $derived(
     [
@@ -331,7 +358,10 @@
     }
     const barH = 24;
     const barY = rowY + 12 + barH / 2;
-    const px = X(figure.entryDeg);
+    const px = X(shownDeg);
+    const top = barY - barH / 2 - 10;
+    if (untrack(() => bar.x !== inner.x || bar.w !== inner.w || bar.y !== top))
+      untrack(() => (bar = { x: inner.x, w: inner.w, y: top, h: barH + 10 }));
     ctx.fillStyle = r.input;
     ctx.beginPath();
     ctx.moveTo(px, barY - barH / 2 - 1);
@@ -455,6 +485,7 @@
   $effect(() => {
     void figure;
     void canDrag;
+    void shownDeg;
     untrack(() => scene?.redraw());
   });
 </script>
@@ -472,6 +503,20 @@
     <canvas bind:this={canvas} class="ec-canvas"></canvas>
   {/snippet}
   {#snippet overlay()}
+    {#if canDrag && bar.w > 0}
+      <div
+        class="ec-bar"
+        aria-hidden="true"
+        style:left="{bar.x}px"
+        style:top="{bar.y}px"
+        style:width="{bar.w}px"
+        style:height="{bar.h}px"
+        onpointerdown={barDown}
+        onpointermove={barMove}
+        onpointerup={barUp}
+        onpointercancel={barUp}
+      ></div>
+    {/if}
     {#if canDrag}
       <input
         class="ec-scrub"
@@ -493,6 +538,13 @@
     display: block;
     width: 100%;
     height: 100%;
+  }
+  /* the bar and the pointer above it are the grab area for the angle */
+  .ec-bar {
+    position: absolute;
+    min-height: 44px;
+    cursor: ew-resize;
+    touch-action: none;
   }
   .ec-scrub {
     position: absolute;

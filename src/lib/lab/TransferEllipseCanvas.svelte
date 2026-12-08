@@ -58,6 +58,49 @@
   });
 
   let frac = $state(0.5); // the scrub, 0 (departure) to 1 (arrival)
+
+  // The craft drags along the flight: the pointer's angle about the primary is the true anomaly,
+  // and Kepler's equation turns it back into the fraction of the flight (the slider stays the
+  // keyboard path).
+  let craft = $state<{
+    cx: number;
+    cy: number;
+    e: number;
+    inward: boolean;
+    x: number;
+    y: number;
+  } | null>(null);
+  let grabbing = false;
+  function fracAt(e: PointerEvent): number {
+    if (!craft) return frac;
+    const rect = (e.currentTarget as HTMLElement).parentElement!.getBoundingClientRect();
+    const dx = e.clientX - rect.left - craft.cx;
+    const dy = -(e.clientY - rect.top - craft.cy);
+    let nu = Math.atan2(dy, dx);
+    if (nu < 0) nu += 2 * Math.PI;
+    // the flight covers 0..π outward, π..2π inward; past either end the nearer end holds
+    const lo = craft.inward ? Math.PI : 0;
+    // angle past the start, 0..2π: over π is off the flight, and the half nearer 2π is before it
+    const past = (nu - lo + 2 * Math.PI) % (2 * Math.PI);
+    if (past > Math.PI) nu = past > 1.5 * Math.PI ? lo : lo + Math.PI;
+    const ecc = craft.e;
+    let E =
+      2 * Math.atan2(Math.sqrt(1 - ecc) * Math.sin(nu / 2), Math.sqrt(1 + ecc) * Math.cos(nu / 2));
+    if (E < 0) E += 2 * Math.PI;
+    const M = E - ecc * Math.sin(E);
+    return Math.min(1, Math.max(0, (M - lo) / Math.PI));
+  }
+  function craftDown(e: PointerEvent): void {
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    grabbing = true;
+    e.preventDefault();
+  }
+  function craftMove(e: PointerEvent): void {
+    if (grabbing) frac = fracAt(e);
+  }
+  function craftUp(): void {
+    grabbing = false;
+  }
   const at = $derived(real ? transferAt(frac * real.tofS, real.r1, real.r2, real.mu) : null);
 
   const dist = (km: number): string =>
@@ -345,6 +388,9 @@
     // the craft at the scrubbed time
     if (at) {
       const p = P(at.rKm, at.nu);
+      const next = { cx: c.x, cy: c.y, e, inward: !outward, x: p.x, y: p.y };
+      if (untrack(() => !craft || craft.x !== p.x || craft.y !== p.y || craft.cx !== c.x))
+        untrack(() => (craft = next));
       ctx.fillStyle = `rgba(${rgbOf(r.input)},0.25)`;
       ctx.beginPath();
       ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
@@ -389,6 +435,18 @@
     <canvas bind:this={canvas} class="te-canvas"></canvas>
   {/snippet}
   {#snippet overlay()}
+    {#if real && craft}
+      <div
+        class="te-craft"
+        aria-hidden="true"
+        style:left="{craft.x}px"
+        style:top="{craft.y}px"
+        onpointerdown={craftDown}
+        onpointermove={craftMove}
+        onpointerup={craftUp}
+        onpointercancel={craftUp}
+      ></div>
+    {/if}
     {#if real && ticks}
       <input
         class="te-scrub"
@@ -411,6 +469,16 @@
     display: block;
     width: 100%;
     height: 100%;
+  }
+  /* the craft's grab area, 44 px around the dot */
+  .te-craft {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: none;
   }
   .te-scrub {
     position: absolute;

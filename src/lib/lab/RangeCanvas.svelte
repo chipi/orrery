@@ -44,6 +44,35 @@
     onInput!(drag.inputKey, Number((e.currentTarget as HTMLInputElement).value));
   }
 
+  // The pin drags along the axis: it follows the pointer and the target is set on release (the
+  // solve runs once, as with the slider, which stays the keyboard path).
+  let axis = $state({ L: 0, R: 0, xMax: 1, y: 0 });
+  let pinKm = $state<number | null>(null);
+  const shownKm = $derived(pinKm ?? figure.targetKm);
+  function kmAt(e: PointerEvent): number {
+    if (!drag) return figure.targetKm;
+    const rect = (e.currentTarget as HTMLElement).parentElement!.getBoundingClientRect();
+    const v = ((e.clientX - rect.left - axis.L) / (axis.R - axis.L)) * axis.xMax;
+    const snapped = Math.round(v / drag.step) * drag.step;
+    return Math.min(drag.max, Math.max(drag.min, snapped));
+  }
+  function pinDown(e: PointerEvent): void {
+    if (!canDrag) return;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    pinKm = figure.targetKm;
+    e.preventDefault();
+  }
+  function pinMove(e: PointerEvent): void {
+    if (pinKm === null) return;
+    pinKm = kmAt(e);
+  }
+  function pinUp(): void {
+    if (pinKm === null || !drag) return;
+    const v = pinKm;
+    pinKm = null;
+    if (v !== figure.targetKm) onInput!(drag.inputKey, v);
+  }
+
   const title = $derived(t('lab.fig.range-title'));
   const provenanceText = $derived(
     [
@@ -133,6 +162,8 @@
     const topHi = dial.x - dial.r - 12 - ctx.measureText(bankText).width;
     // the range strip
     const axY = 124;
+    if (untrack(() => axis.L !== L || axis.R !== R || axis.xMax !== xMax || axis.y !== axY))
+      untrack(() => (axis = { L, R, xMax, y: axY }));
     const bandY = axY - 30;
     ctx.fillStyle = `rgba(${rgbOf(r.cool)},0.35)`;
     ctx.fillRect(X(figure.footLoKm), bandY - 9, X(figure.footHiKm) - X(figure.footLoKm), 18);
@@ -185,8 +216,8 @@
     ctx.textBaseline = eiFits ? 'middle' : 'bottom';
     ctx.fillText(eiText, X(0), eiFits ? bandY : bandY - 14);
 
-    // the target pin and where it lands
-    const tx = X(figure.targetKm);
+    // the target pin (where the pointer holds it while dragged) and where it lands
+    const tx = X(shownKm);
     ctx.fillStyle = r.input;
     ctx.beginPath();
     ctx.moveTo(tx, axY - 1);
@@ -337,6 +368,7 @@
   $effect(() => {
     void figure;
     void canDrag;
+    void shownKm;
     untrack(() => scene?.redraw());
   });
 </script>
@@ -354,6 +386,18 @@
     <canvas bind:this={canvas} class="er-canvas"></canvas>
   {/snippet}
   {#snippet overlay()}
+    {#if canDrag && drag && axis.R > axis.L}
+      <div
+        class="er-pin"
+        aria-hidden="true"
+        style:left="{axis.L + (shownKm / axis.xMax) * (axis.R - axis.L)}px"
+        style:top="{axis.y}px"
+        onpointerdown={pinDown}
+        onpointermove={pinMove}
+        onpointerup={pinUp}
+        onpointercancel={pinUp}
+      ></div>
+    {/if}
     {#if canDrag && drag}
       <input
         class="er-scrub"
@@ -385,5 +429,14 @@
     min-height: 44px;
     accent-color: var(--color-accent-hover);
     background: transparent;
+  }
+  /* the pin's grab area: 44 px square over the triangle, which sits just above the axis */
+  .er-pin {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -80%);
+    cursor: ew-resize;
+    touch-action: none;
   }
 </style>

@@ -21,9 +21,10 @@
   /* a3-keep: success "ok" state, a green (hue 163), not an accent */
   --color-ok: #4ade80; /* a clear green (hue 142), never mistaken for teal (A3) */
   --color-mars: #c1440e;
-  /* a3-keep: Lab figures' ruled-out / failure role (hatched bands, failed verdicts). Light orange, not
-     Mars red: the dark red read poorly on the figure ground at 11 px (operator, 2026-12-08). */
-  --color-figure-danger: #ff9a62;
+  /* a3-keep: the Lab's ruled-out / failure role: figure bands, a failed card's text and border, a
+     blocked wire, delete actions. Light orange, not Mars red: the dark red read poorly on the
+     Lab's dark ground at 11 px (operator, 2026-12-08, option B for figures and cards). */
+  --color-lab-danger: #ff9a62;
   --color-earth: #4b9cd3; /* a3-keep: body / agency identity colour token, palette review at the end */
   --color-gold: #ffc850;
 

@@ -396,7 +396,7 @@
   }
 
   .card--fail {
-    border-color: rgba(193, 68, 14, 0.35);
+    border-color: color-mix(in srgb, var(--color-lab-danger) 35%, transparent);
   }
 
   /* Data-staleness disclosure (H5) — subtle when fresh, mars-red when stale. */
@@ -407,7 +407,7 @@
     color: rgba(232, 232, 232, 0.5);
   }
   .card__staleness--stale {
-    color: #c1440e;
+    color: var(--color-lab-danger);
   }
   .card__staleness-flag {
     text-transform: uppercase;
@@ -608,7 +608,7 @@
   }
 
   .card__derived-void {
-    color: #c1440e;
+    color: var(--color-lab-danger);
     font-weight: normal;
     font-size: 0.8rem;
   }
@@ -698,7 +698,7 @@
   }
 
   .card__readout--fail {
-    border-top-color: rgba(193, 68, 14, 0.3);
+    border-top-color: color-mix(in srgb, var(--color-lab-danger) 30%, transparent);
   }
 
   .card__readout-row {
@@ -738,7 +738,7 @@
   .card__readout-fail {
     font-family: 'Space Mono', monospace;
     font-size: 0.8rem;
-    color: #e0622a;
+    color: var(--color-lab-danger);
     display: flex;
     align-items: center;
     gap: 0.4rem;

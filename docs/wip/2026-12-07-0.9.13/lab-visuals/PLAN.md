@@ -133,11 +133,14 @@ the full gates. A step does not start until the one before it is green.
   on first open (PanelLightboxLazy): shell 219, /explore 324. Five surface pages' lazy budgets
   moved up by those same bytes (route-budget.json says which). The lightbox's keys run on the
   capture phase, so one Escape closes it and not the panel under it.
-- **Danger colour (operator, 2026-12-08: the dark red read poorly).** The figures' ruled-out and
-  failure role is light orange `#ff9a62` (`--color-figure-danger`), not Mars red; the site's
-  Mars identity colour is unchanged. House standard rule 4 of proposals-v2 reads "danger" with this
-  token now. Not changed: the Notebook's fail text and borders outside the figures (`Card`,
-  `Notebook`, `Canvas` still use `#c1440e`), and the replayed-data register's dotted stroke.
+- **Danger colour (operator, 2026-12-08: the dark red read poorly; option B chosen from four on
+  a comparison page, for figures and cards).** The Lab's ruled-out and failure role is light orange
+  `#ff9a62` (`--color-lab-danger`): figure bands and labels, a failed card's text, border and
+  divider, a blocked wire's "no value", the Notebook's delete actions and load errors, the Canvas's
+  cycle and error, the Ask transcript's failed cells. The site's Mars identity colour is
+  unchanged; so is the replayed-data register's dotted stroke (figure-style `MARS`).
+- **Budgets approved** by the operator (2026-12-08): /lab lazy 85 and the five surface pages' lazy
+  budgets above.
 - **Next:** `orbit-scene.ts` and the four figures (transfer-ellipse, launch-window,
   cislunar-eci, orbit).
 

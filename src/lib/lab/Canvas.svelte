@@ -769,14 +769,14 @@
   .canvas__remove {
     background: none;
     border: none;
-    color: rgba(193, 68, 14, 0.9);
+    color: color-mix(in srgb, var(--color-lab-danger) 90%, transparent);
     cursor: pointer;
     font-size: 13px;
   }
   .canvas__cycle {
     padding: 12px;
-    color: #c1440e;
-    border: 1px solid rgba(193, 68, 14, 0.7);
+    color: var(--color-lab-danger);
+    border: 1px solid color-mix(in srgb, var(--color-lab-danger) 70%, transparent);
     border-radius: 0 0 6px 6px;
     background: rgba(8, 10, 22, 0.95);
     font-size: 11px;
@@ -811,7 +811,7 @@
     cursor: default;
   }
   .canvas__error {
-    color: #c1440e;
+    color: var(--color-lab-danger);
     font-size: 11px;
     max-width: 380px;
   }

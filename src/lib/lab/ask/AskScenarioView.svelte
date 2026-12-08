@@ -148,8 +148,8 @@
     background: color-mix(in srgb, var(--color-accent) 3%, transparent);
   }
   .ask-scenario__cell--fail {
-    border-left-color: rgba(193, 68, 14, 0.6);
-    background: rgba(193, 68, 14, 0.04);
+    border-left-color: color-mix(in srgb, var(--color-lab-danger) 60%, transparent);
+    background: color-mix(in srgb, var(--color-lab-danger) 4%, transparent);
   }
   .ask-scenario__step {
     font-family: 'Space Mono', monospace;
@@ -205,13 +205,13 @@
   .ask-scenario__fail-reason {
     font-family: 'Space Mono', monospace;
     font-size: 0.72rem;
-    color: #c1440e;
+    color: var(--color-lab-danger);
     margin: 0.2rem 0;
   }
   .ask-scenario__blocked {
     font-family: 'Space Mono', monospace;
     font-size: 0.72rem;
-    color: rgba(193, 68, 14, 0.85);
+    color: color-mix(in srgb, var(--color-lab-danger) 85%, transparent);
     margin: 0;
   }
   .ask-scenario__figure {

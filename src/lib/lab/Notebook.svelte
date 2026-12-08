@@ -861,7 +861,7 @@
   .nb__load-error {
     font-family: 'Space Mono', monospace;
     font-size: 0.72rem;
-    color: #c1440e;
+    color: var(--color-lab-danger);
     margin: -0.5rem 0 0;
   }
 
@@ -1100,14 +1100,14 @@
   }
 
   .nb__act--danger {
-    color: rgba(193, 68, 14, 0.85);
-    border-color: rgba(193, 68, 14, 0.3);
+    color: color-mix(in srgb, var(--color-lab-danger) 85%, transparent);
+    border-color: color-mix(in srgb, var(--color-lab-danger) 30%, transparent);
   }
 
   .nb__act--danger:hover,
   .nb__act--danger:focus-visible {
-    background: rgba(193, 68, 14, 0.15);
-    outline-color: #c1440e;
+    background: color-mix(in srgb, var(--color-lab-danger) 15%, transparent);
+    outline-color: var(--color-lab-danger);
   }
 
   /* ─── Focus mode ──────────────────────────────────────────────────────── */
@@ -1150,7 +1150,7 @@
   .nb__unknown {
     font-family: 'Space Mono', monospace;
     font-size: 0.8rem;
-    color: #c1440e;
+    color: var(--color-lab-danger);
     margin: 0;
   }
 

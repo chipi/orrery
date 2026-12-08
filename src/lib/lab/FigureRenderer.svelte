@@ -155,7 +155,14 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} />
   {/await}
+{:else if figure.kind === 'entry-steering' && figure.trajectory[0]?.tS !== undefined}
+  {#await import('./SteerCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
+  {/await}
 {:else if figure.kind === 'entry-steering'}
+  <!-- an older document: the earlier sketch -->
   {#await import('./EntrySteeringCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}

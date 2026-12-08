@@ -4219,5 +4219,15 @@
   "lab_fig_planned": "distanza prevista",
   "lab_fig_flown": "distanza percorsa",
   "lab_fig_scale_range": "Rientro da orbita bassa a 7,8 km/s, un solo angolo di rollio fino in fondo; Apollo 11 tornò dalla Luna a 11 km/s, quindi le sue distanze sono riferimenti, non punti di questo modello",
-  "lab_fig_range_hint": "Scorri l'obiettivo: il computer trova il rollio che atterra lì e il g massimo cambia di conseguenza."
+  "lab_fig_range_hint": "Scorri l'obiettivo: il computer trova il rollio che atterra lì e il g massimo cambia di conseguenza.",
+  "lab_fig_steer_title": "Guida in portanza: un ingresso più largo",
+  "lab_fig_ballistic_row": "Balistico",
+  "lab_fig_lifting_row": "Con portanza, L/D {ld}",
+  "lab_fig_downrange_km": "Distanza (km)",
+  "lab_fig_g_limit": "Limite di g",
+  "lab_fig_apollo_peaks": "I due picchi di Apollo 11",
+  "lab_fig_time_since_entry": "Tempo dall'interfaccia di rientro (s)",
+  "lab_fig_scale_steer": "Un rientro piano in portanza a 11 km/s che si inclina per tenere 6 g; un modello più semplice della guida di Apollo, quindi il corridoio è più stretto e i 6,48° di Apollo 11 restano fuori",
+  "lab_fig_steer_hint": "Scorri lungo il rientro: il rollio ruota la portanza su e giù per tenere il carico vicino a 6 g.",
+  "lab_fig_decel_g": "Decelerazione (g)"
 }

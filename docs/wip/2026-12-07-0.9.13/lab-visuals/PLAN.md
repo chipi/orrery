@@ -288,6 +288,14 @@ other maria and crater coordinates. A figure shows no number that is not yet sou
   new in the reference cases), marked on the axis for scale with the footer saying it came back
   from the Moon and the model from low orbit. Default: 3,000 km at bank 55.9°, 3.24 g; band
   1,982–3,823 km.
+- **`entry-steering` (done).** `SteerCanvas`, three panels on one time scrub: the ballistic and
+  lifting corridors on an entry-angle axis with the angle flown and the flown lunar returns'
+  angles (Apollo 11 6.48°, R3; Artemis I 5.664°, R11); the path (altitude against downrange,
+  height exaggerated, stated) with the capsule and a bank dial; deceleration against time with the
+  g limit and Apollo 11's two sensed peaks (6.7 g and 6.1 g, R3, re-read 2026-12-08, new in the
+  reference cases). Kernel fix: the simulator's samples stopped at 300 × 0.2 s = 60 s, so the old
+  figure drew only the first minute of a 255 s entry; it now samples once a second over the
+  whole entry (thinned to at most 300) with time, downrange, g and the bank command.
 
 ## Not done: the running list (for the end)
 
@@ -325,6 +333,12 @@ figure: a missing piece is absent, never faked.
 - entry-range (§2.19): the target pin is not dragged on the axis (the slider moves it); the
   model's 7.82 km/s return and ballistic coefficient 400 kg/m² are kernel constants with no source
   opened; the "unreachable" state has no screenshot yet.
+- entry-steering (§2.18): dragging L/D and the entry angle on the figure (card inputs do it);
+  dragging the bank; Artemis I's skip apogee (87.6 km, R11) is not drawn (its downrange is not
+  in the source, so it cannot be placed on the path). The model's corridor (4.5–6.0° at L/D 0.3)
+  puts Apollo 11's flown 6.48° outside it; the footer says the model is simpler. Kernel constants
+  with no source: ballistic coefficient 400 kg/m², the 6 g hold target, 400 m/s hand-off. Peak g
+  counts drag only (sensed load is about 4% higher at L/D 0.3; noted in the simulator).
 - leave-the-solar-system: the escape verdict adds the 2·v∞ ceiling, not the flyby's computed gain
   (item 10, the escape-verdict redesign, should take `gainKms`).
 

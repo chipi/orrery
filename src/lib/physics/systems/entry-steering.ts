@@ -62,12 +62,26 @@ export interface EntryStep {
   downrangeM: number; // ground distance flown since the entry interface
 }
 
+export interface EntrySample {
+  altKm: number;
+  speedKms: number;
+  tS: number;
+  downrangeKm: number;
+  g: number;
+  cosBank: number;
+}
+
 export interface LiftingEntryResult {
   outcome: EntryOutcome;
   peakG: number;
   /** Ground distance flown from the entry interface to capture/ground (m). */
   downrangeM: number;
-  trajectory: { altKm: number; speedKms: number }[];
+  /**
+   * About one sample a second over the whole entry, at most 300 (evenly thinned at the end), the
+   * last at the end state. tS, downrangeKm, g (drag deceleration in g) and cosBank (the bank
+   * command's lift fraction, 1 = lift up) are for the figure's strips.
+   */
+  trajectory: EntrySample[];
 }
 
 const ENTRY_ALT_M = 122_000; // entry interface
@@ -101,9 +115,19 @@ export function simulateLiftingEntry(opts: {
   let gamma = (-Math.abs(entryAngleDeg) * Math.PI) / 180;
   let downrange = 0;
   let peakG = 0;
-  const trajectory: { altKm: number; speedKms: number }[] = [
-    { altKm: h / 1000, speedKms: v / 1000 },
-  ];
+  const sample = (tS: number, g: number, cosBank: number): EntrySample => ({
+    altKm: Math.max(0, h) / 1000,
+    speedKms: v / 1000,
+    tS,
+    downrangeKm: downrange / 1000,
+    g,
+    cosBank,
+  });
+  let trajectory: EntrySample[] = [sample(0, 0, 1)];
+  let lastT = 0;
+  let lastG = 0;
+  let lastBank = 1;
+  let step = 0;
   let outcome: EntryOutcome = 'timeout';
   for (let t = 0; t < ENTRY_SIM_MAX_T_S; t += dt) {
     const rho = SEA_LEVEL_DENSITY_KGM3 * Math.exp(-Math.max(0, h) / ATM_SCALE_HEIGHT_M);
@@ -123,9 +147,11 @@ export function simulateLiftingEntry(opts: {
     // and `peakG` counts drag only — sensed load is aD·√(1+(L/D)²), ~4% higher at L/D 0.3.
     downrange += v * Math.cos(gamma) * dt;
     peakG = Math.max(peakG, aD / G0);
-    if (trajectory.length < 300 && (t * 20) % 4 < 1) {
-      trajectory.push({ altKm: Math.max(0, h) / 1000, speedKms: v / 1000 });
-    }
+    step += 1;
+    lastT = t + dt;
+    lastG = aD / G0;
+    lastBank = cosBank;
+    if (step % 20 === 0) trajectory.push(sample(lastT, lastG, lastBank));
     if (v < CAPTURE_SPEED_MS) {
       outcome = 'captured';
       break;
@@ -139,7 +165,11 @@ export function simulateLiftingEntry(opts: {
       break;
     }
   }
-  trajectory.push({ altKm: Math.max(0, h) / 1000, speedKms: v / 1000 });
+  trajectory.push(sample(lastT, lastG, lastBank));
+  if (trajectory.length > 300) {
+    const n = trajectory.length;
+    trajectory = Array.from({ length: 300 }, (_, i) => trajectory[Math.round((i * (n - 1)) / 299)]);
+  }
   return { outcome, peakG, downrangeM: downrange, trajectory };
 }
 

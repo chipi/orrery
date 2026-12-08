@@ -352,6 +352,19 @@ export const entrySteering: FormulaDef<{
       gLimitG,
       liftToDrag,
       captured,
+      entrySpeedKms: V0 / 1000,
+      targetG: TARGET_G,
+      // flown lunar returns for comparison (both lifting): their entry angles, and the two load
+      // peaks Apollo 11's entry monitor sensed
+      reference: [REFERENCE_CASES.apollo11, REFERENCE_CASES.artemis1].map((c) => ({
+        labelKey: c.labelKey,
+        angleDeg: -c.values.entryAngle.value,
+        source: c.values.entryAngle.source,
+      })),
+      referencePeaksG: [
+        REFERENCE_CASES.apollo11.values.entryPeakLoadFirst.value,
+        REFERENCE_CASES.apollo11.values.entryPeakLoadFinal.value,
+      ],
     };
     // Fail-honest when this particular entry doesn't survive (skip or over-g) — figure still drawn.
     return {

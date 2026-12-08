@@ -4219,5 +4219,15 @@
   "lab_fig_planned": "alcance planejado",
   "lab_fig_flown": "alcance voado",
   "lab_fig_scale_range": "Retorno de órbita baixa a 7,8 km/s, um só ângulo de rolagem até embaixo; a Apollo 11 voltou da Lua a 11 km/s, então seus alcances são marcas de referência, não pontos deste modelo",
-  "lab_fig_range_hint": "Deslize o alvo: o computador acha a rolagem que pousa ali, e o g máximo muda junto."
+  "lab_fig_range_hint": "Deslize o alvo: o computador acha a rolagem que pousa ali, e o g máximo muda junto.",
+  "lab_fig_steer_title": "Direção por sustentação: uma entrada mais larga",
+  "lab_fig_ballistic_row": "Balístico",
+  "lab_fig_lifting_row": "Com sustentação, L/D {ld}",
+  "lab_fig_downrange_km": "Alcance (km)",
+  "lab_fig_g_limit": "Limite de g",
+  "lab_fig_apollo_peaks": "Os dois picos da Apollo 11",
+  "lab_fig_time_since_entry": "Tempo desde a interface de entrada (s)",
+  "lab_fig_scale_steer": "Uma entrada plana com sustentação a 11 km/s que rola para manter 6 g; modelo mais simples que a guiagem da Apollo, então o corredor é mais estreito e os 6,48° da Apollo 11 ficam fora",
+  "lab_fig_steer_hint": "Deslize pela entrada: a rolagem gira a sustentação para cima e para baixo para manter a carga perto de 6 g.",
+  "lab_fig_decel_g": "Desaceleração (g)"
 }

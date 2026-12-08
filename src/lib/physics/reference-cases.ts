@@ -177,6 +177,9 @@ export const REFERENCE_CASES = {
       },
       entryAngle: { value: -6.48, unit: 'deg', source: 'R3' },
       landingMiss: { value: 1.69, unit: 'nmi', source: 'R3' },
+      // the load the entry monitoring system sensed: two peaks (R3, re-read 2026-12-08)
+      entryPeakLoadFirst: { value: 6.7, unit: 'g', source: 'R3' },
+      entryPeakLoadFinal: { value: 6.1, unit: 'g', source: 'R3' },
       // entry interface to splashdown: planned 1285 n mi, steered to 1500 n mi to overfly bad
       // weather (R3, re-read 2026-12-08)
       entryRangePlanned: {

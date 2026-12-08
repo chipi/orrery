@@ -4219,5 +4219,15 @@
   "lab_fig_planned": "計画到達距離",
   "lab_fig_flown": "実飛行距離",
   "lab_fig_scale_range": "低軌道から7.8 km/sで帰還、バンク角は降下中一定。Apollo 11 は月から11 km/sで帰還したため、その到達距離は比較用の目印で、このモデルの点ではありません",
-  "lab_fig_range_hint": "目標をスライドしてください。コンピュータがそこに着地するバンク角を見つけ、最大gもそれに応じて変わります。"
+  "lab_fig_range_hint": "目標をスライドしてください。コンピュータがそこに着地するバンク角を見つけ、最大gもそれに応じて変わります。",
+  "lab_fig_steer_title": "揚力で操縦：より広い突入の道",
+  "lab_fig_ballistic_row": "弾道突入",
+  "lab_fig_lifting_row": "揚力あり、L/D {ld}",
+  "lab_fig_downrange_km": "ダウンレンジ (km)",
+  "lab_fig_g_limit": "g限界",
+  "lab_fig_apollo_peaks": "Apollo 11 の2つのピーク",
+  "lab_fig_time_since_entry": "大気圏突入からの時間 (秒)",
+  "lab_fig_scale_steer": "11 km/sの平面揚力突入で、6 gを保つようバンクします。Apollo の誘導より単純なモデルなので回廊は狭く、Apollo 11 の6.48°は範囲外です",
+  "lab_fig_steer_hint": "突入に沿ってスライドしてください。バンクが揚力を上下に回し、荷重を6 g付近に保ちます。",
+  "lab_fig_decel_g": "減速度（g）"
 }

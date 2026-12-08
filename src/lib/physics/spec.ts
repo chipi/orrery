@@ -435,7 +435,15 @@ export type FigureSpec = FigureBase &
     // × speed) plus the corridor-width comparison (ballistic band vs lifting band).
     | {
         kind: 'entry-steering';
-        trajectory: { altKm: number; speedKms: number }[];
+        trajectory: {
+          altKm: number;
+          speedKms: number;
+          // optional (lab-visuals v2 §2.18): time, downrange, drag g and the bank lift fraction
+          tS?: number;
+          downrangeKm?: number;
+          g?: number;
+          cosBank?: number;
+        }[];
         liftShallowDeg: number;
         liftSteepDeg: number;
         liftWidthDeg: number;
@@ -447,6 +455,12 @@ export type FigureSpec = FigureBase &
         gLimitG: number;
         liftToDrag: number;
         captured: boolean;
+        // Optional (lab-visuals v2 §2.18): the model's entry speed and held load, flown lunar
+        // returns' entry angles (R3, R11) and Apollo 11's two sensed load peaks (R3).
+        entrySpeedKms?: number;
+        targetG?: number;
+        reference?: { labelKey: string; angleDeg: number; source: string }[];
+        referencePeaksG?: number[];
       }
     | {
         // Range-control footprint (ADR-088): the reachable landing-range band + the g each range

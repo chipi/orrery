@@ -4219,5 +4219,15 @@
   "lab_fig_planned": "alcance previsto",
   "lab_fig_flown": "alcance volado",
   "lab_fig_scale_range": "Regreso desde órbita baja a 7,8 km/s, un solo alabeo hasta abajo; el Apollo 11 volvió de la Luna a 11 km/s, así que sus alcances son marcas de referencia, no puntos de este modelo",
-  "lab_fig_range_hint": "Desliza el objetivo: el computador halla el alabeo que aterriza allí y el g máximo cambia con él."
+  "lab_fig_range_hint": "Desliza el objetivo: el computador halla el alabeo que aterriza allí y el g máximo cambia con él.",
+  "lab_fig_steer_title": "Guiado con sustentación: una entrada más ancha",
+  "lab_fig_ballistic_row": "Balístico",
+  "lab_fig_lifting_row": "Con sustentación, L/D {ld}",
+  "lab_fig_downrange_km": "Alcance (km)",
+  "lab_fig_g_limit": "Límite de g",
+  "lab_fig_apollo_peaks": "Los dos picos del Apollo 11",
+  "lab_fig_time_since_entry": "Tiempo desde la interfaz de entrada (s)",
+  "lab_fig_scale_steer": "Una entrada plana con sustentación a 11 km/s que se inclina para mantener 6 g; un modelo más simple que el guiado del Apollo, así que su corredor es más estrecho y los 6,48° del Apollo 11 quedan fuera",
+  "lab_fig_steer_hint": "Desliza por la entrada: el alabeo gira la sustentación arriba y abajo para mantener la carga cerca de 6 g.",
+  "lab_fig_decel_g": "Desaceleración (g)"
 }

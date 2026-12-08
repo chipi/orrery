@@ -648,6 +648,23 @@ test.describe('/lab step 8 entry range (2026-12-08)', () => {
   });
 });
 
+test.describe('/lab step 8 entry steering (2026-12-08)', () => {
+  test('the corridors with and without lift, and a time scrub through the whole entry', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=entry-computer');
+    const fig = page.locator('figure.ff:has(.st-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Lifting corridor width 1\.5°\. Ballistic corridor width 0\.75°\. Peak deceleration 10\.6 g/,
+    );
+    await expect(fig.locator('.ff__readouts')).toContainText('255 s');
+    await fig.locator('.st-scrub').fill('80');
+    await expect(fig.locator('.ff__readouts')).toContainText('80 s');
+  });
+});
+
 test.describe('/lab step 4 curves (2026-12-08)', () => {
   test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
     page,

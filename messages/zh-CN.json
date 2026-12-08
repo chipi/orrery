@@ -4219,5 +4219,15 @@
   "lab_fig_planned": "计划航程",
   "lab_fig_flown": "实飞航程",
   "lab_fig_scale_range": "从低轨道以 7.8 公里/秒返回，全程保持同一倾侧角；Apollo 11 从月球以 11 公里/秒返回，因此其航程仅为比例参照标记，并非本模型中的点",
-  "lab_fig_range_hint": "滑动目标：计算机找出能落在该处的倾侧角，峰值 g 也随之变化。"
+  "lab_fig_range_hint": "滑动目标：计算机找出能落在该处的倾侧角，峰值 g 也随之变化。",
+  "lab_fig_steer_title": "用升力操控：更宽的进入之路",
+  "lab_fig_ballistic_row": "弹道式",
+  "lab_fig_lifting_row": "带升力，L/D {ld}",
+  "lab_fig_downrange_km": "航程（公里）",
+  "lab_fig_g_limit": "过载极限",
+  "lab_fig_apollo_peaks": "Apollo 11 的两个峰值",
+  "lab_fig_time_since_entry": "自再入界面起的时间（秒）",
+  "lab_fig_scale_steer": "11 公里/秒的平面升力再入，通过倾侧保持 6 g；模型比 Apollo 的制导更简单，因此走廊更窄，Apollo 11 的 6.48° 落在其外",
+  "lab_fig_steer_hint": "在再入过程中滑动：倾侧使升力上下翻转，把载荷保持在 6 g 附近。",
+  "lab_fig_decel_g": "减速度（g）"
 }

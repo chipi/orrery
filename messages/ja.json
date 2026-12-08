@@ -4428,5 +4428,14 @@
   "lab_fig_moon_soi": "月の影響圏",
   "lab_cv_north_short": "北",
   "lab_fig_earthshine_note": "夜の側は地球照で照らされる（明るさは模式）",
-  "lab_fig_orbit_keys": "PageUp / PageDown：1周回。"
+  "lab_fig_orbit_keys": "PageUp / PageDown：1周回。",
+  "lab_fig_flown_solve": "{mission}：打ち上げ日と着陸日の地球と火星の間の二体問題の軌道（JPLの惑星位置）を、地球から始まるよう回転したもの。実際の飛行では軌道修正を行った",
+  "lab_fig_c3_window": "{mission} の C3 以内の日",
+  "lab_fig_c3_window_note": "括弧：ある飛行時間で {mission} 以下の打ち上げエネルギー（C3）で足りる出発日。打ち上げエネルギーだけから求めたもので、実際の打ち上げ期間は射場、ロケット、到着にも左右される",
+  "lab_fig_burn_s": "燃焼 {s} 秒",
+  "lab_ref_atlas_v_541": "Atlas V 541, Mars 2020 （時刻は概算）",
+  "lab_ev_srb_jettison": "固体ブースター分離",
+  "lab_ev_beco": "ブースター燃焼停止",
+  "lab_ev_mes1": "Centaur 点火 (MES1)",
+  "lab_ev_meco1": "Centaur 燃焼停止 (MECO1)"
 }

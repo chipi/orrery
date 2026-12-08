@@ -20,6 +20,7 @@
   import { placeLabel, type Box } from './curve-scene';
   import { scaleToFit, timeTicks, transferAt, type Pt } from './orbit-scene';
   import FigureFrame from './FigureFrame.svelte';
+  import { REF_SOURCES } from '$lib/physics/reference-cases';
 
   type Transfer = Extract<FigureSpec, { kind: 'transfer-ellipse' }>;
   type Props = {
@@ -76,6 +77,14 @@
     [
       helio ? t('lab.fig.scale-helio') : t('lab.fig.to-scale'),
       `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
+      ...(figure.flown
+        ? [
+            t('lab.fig.flown-solve', { mission: t(figure.flown.labelKey) }),
+            ...figure.flown.sources.map((id) =>
+              t('lab.fig.reference', { source: REF_SOURCES[id].title }),
+            ),
+          ]
+        : []),
     ].join(' · '),
   );
   const assumptionsText = $derived(
@@ -89,6 +98,14 @@
           { label: t('lab.fig.speed'), value: ltr(kms(at.speedKms)) },
           ...(leadDeg !== null
             ? [{ label: t('lab.fig.lead'), value: ltr(`${fmtNumber(leadDeg, locale)}°`) }]
+            : []),
+          ...(figure.flown
+            ? [
+                {
+                  label: t(figure.flown.labelKey),
+                  value: ltr(`${fmtNumber(figure.flown.days, locale)} d`),
+                },
+              ]
             : []),
         ]
       : [],
@@ -151,7 +168,9 @@
     const ra = Math.max(real.r1, real.r2);
     const a = (rp + ra) / 2;
     const e = (ra - rp) / (ra + rp);
-    const s = scaleToFit(ra, Math.min(w, h) / 2 - 22);
+    // the flown cruise can reach past the circular target orbit (real orbits are ellipses)
+    const flownMax = Math.max(0, ...(figure.flown?.points.map((p) => Math.hypot(p.x, p.y)) ?? []));
+    const s = scaleToFit(Math.max(ra, flownMax), Math.min(w, h) / 2 - 22);
     // periapsis on +x; the flight runs counter-clockwise (prograde)
     const P = (rad: number, nu: number): Pt => ({
       x: c.x + rad * s * Math.cos(nu),
@@ -205,6 +224,30 @@
     }
     ctx.stroke();
     if (progress < 1) return;
+
+    // a flown cruise beside it: the two-body path between its launch and landing days, dashed,
+    // named at its end with its length in days
+    if (figure.flown && figure.flown.points.length > 1) {
+      const F = (p: Pt): Pt => ({ x: c.x + p.x * s, y: c.y - p.y * s });
+      ctx.strokeStyle = r.cool;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      figure.flown.points.forEach((p, i) => {
+        const q = F(p);
+        if (i === 0) ctx.moveTo(q.x, q.y);
+        else ctx.lineTo(q.x, q.y);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const end = F(figure.flown.points[figure.flown.points.length - 1]);
+      ctx.fillStyle = r.cool;
+      ctx.beginPath();
+      ctx.arc(end.x, end.y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      taken.push({ x: end.x - 6, y: end.y - 6, w: 12, h: 12 });
+      label(`${t(figure.flown.labelKey)} · ${fmtNumber(figure.flown.days, locale)} d`, end, r.cool);
+    }
 
     // equal-time ticks along the flight, every other one named
     if (ticks) {

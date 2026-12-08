@@ -174,6 +174,14 @@ export const REFERENCE_CASES = {
         source: 'R3',
         original: { value: 2918, unit: 'ft/s' },
       },
+      // "S-IVB 2nd burn ignition (STDV open). 002:44:16.2" to "S-IVB 2nd burn cutoff.
+      // 002:50:03.03" (R5): the TLI burn
+      tliBurn: {
+        value: 2 * 3600 + 50 * 60 + 3.03 - (2 * 3600 + 44 * 60 + 16.2),
+        unit: 's',
+        source: 'R5',
+        computed: true,
+      },
       // S-IVB 2nd burn cutoff GET 002:50:03.03 to LOI ignition GET 075:49:50.37 (R5)
       translunarCoast: {
         value: (75 * 3600 + 49 * 60 + 50.37 - (2 * 3600 + 50 * 60 + 3.03)) / 86400,
@@ -295,6 +303,8 @@ export const REFERENCE_CASES = {
       launchPeriodClose: { value: 7528, unit: 'date', source: 'R10' },
       // launched 2020-07-30 (R8), landed 2021-02-18 (R10): 203 days
       cruiseDays: { value: 203, unit: 'day', source: 'R10', computed: true },
+      launchDay: { value: 7516, unit: 'date', source: 'R8' },
+      landingDay: { value: 7719, unit: 'date', source: 'R10' },
     },
   },
   artemis1: {
@@ -366,6 +376,22 @@ export const REFERENCE_CASES = {
     labelKey: 'lab.ref.galileo-probe',
     date: '1995-12-07',
     values: { entryInterfaceAlt: { value: 450, unit: 'km', source: 'R32' } },
+  },
+  // The Atlas V 541 that launched Mars 2020: its "Flight Profile" table, T+ (hr:min:sec), up to
+  // the first Centaur cutoff (R8, p.2; "All Values Approximate")
+  atlasV541: {
+    id: 'atlasV541',
+    labelKey: 'lab.ref.atlas-v-541',
+    date: '2020-07-30',
+    values: {
+      liftoff: { value: 1.1, unit: 's', source: 'R8' },
+      srbJettison: { value: 60 + 49.3, unit: 's', source: 'R8' },
+      fairingJettison: { value: 3 * 60 + 27.6, unit: 's', source: 'R8' },
+      beco: { value: 4 * 60 + 22.1, unit: 's', source: 'R8' },
+      centaurSeparation: { value: 4 * 60 + 28.1, unit: 's', source: 'R8' },
+      mes1: { value: 4 * 60 + 38.1, unit: 's', source: 'R8' },
+      meco1: { value: 11 * 60 + 27.9, unit: 's', source: 'R8' },
+    },
   },
   // "the Von Karman Line – is only 62 miles (100 kilometers) above sea level" (R33, read
   // 2026-12-08)

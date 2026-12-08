@@ -69,7 +69,18 @@
   const earth = $derived(t('lab.body.earth'));
   const moon = $derived(t('lab.body.moon'));
   const ref = $derived(figure.reference);
-  const refValue = $derived(ref ? `${days(ref.coastDays * 86400)} · Δv ${kms(ref.tliKms)}` : '');
+  // the flown coast and TLI; the burn's length too (too short an arc to draw at either scale)
+  const refValue = $derived(
+    ref
+      ? [
+          days(ref.coastDays * 86400),
+          `Δv ${kms(ref.tliKms)}`,
+          ...(ref.tliBurnS !== undefined
+            ? [t('lab.fig.burn-s', { s: fmtNumber(ref.tliBurnS, locale) })]
+            : []),
+        ].join(' · ')
+      : '',
+  );
 
   let lensK = $state<number | null>(null);
   const title = $derived(t('lab.fig.cislunar-title'));

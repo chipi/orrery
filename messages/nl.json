@@ -4428,5 +4428,14 @@
   "lab_fig_moon_soi": "invloedssfeer van de Maan",
   "lab_cv_north_short": "N",
   "lab_fig_earthshine_note": "nachtzijde verlicht door aardschijn (helderheid schematisch)",
-  "lab_fig_orbit_keys": "PageUp / PageDown: één baan."
+  "lab_fig_orbit_keys": "PageUp / PageDown: één baan.",
+  "lab_fig_flown_solve": "{mission}: de tweelichamenbaan tussen Aarde en Mars op de lanceer- en landingsdag (JPL-planeetposities), gedraaid om bij de Aarde te beginnen; de vlucht zelf voerde koerscorrecties uit",
+  "lab_fig_c3_window": "Dagen binnen de C3 van {mission}",
+  "lab_fig_c3_window_note": "de accolade: vertrekdagen waarop een vliegtijd niet meer lanceerenergie (C3) nodig heeft dan {mission}; alleen op basis van lanceerenergie, terwijl een echte lanceerperiode ook afhangt van lanceerplaats, raket en aankomst",
+  "lab_fig_burn_s": "brand {s} s",
+  "lab_ref_atlas_v_541": "Atlas V 541, Mars 2020 (tijden bij benadering)",
+  "lab_ev_srb_jettison": "SRB eraf",
+  "lab_ev_beco": "BECO",
+  "lab_ev_mes1": "Centaur-ontsteking (MES1)",
+  "lab_ev_meco1": "Centaur-uitschakeling (MECO1)"
 }

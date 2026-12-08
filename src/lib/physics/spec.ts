@@ -218,6 +218,10 @@ export type FigureSpec = FigureBase &
         primaryLabelKey?: string;
         departLabelKey?: string; // the planets, in the heliocentric frame
         arriveLabelKey?: string;
+        // A flown cruise beside the Hohmann ellipse: the two-body (Lambert) path between the planets'
+        // JPL positions on its launch and landing days, km in the ecliptic, turned so it leaves from
+        // the figure's departure point (+x). Not the flown path itself (no course corrections).
+        flown?: { labelKey: string; days: number; points: Vec2[]; sources: RefSourceId[] };
       }
     // `tofDays` = Time-of-Flight (the kernel grid rows are TOF, not arrival dates).
     // Porkchop: `grid` is the shaded field ([tof row][departure col], NaN where Lambert has no
@@ -234,6 +238,17 @@ export type FigureSpec = FigureBase &
         epochIso?: string;
         // A flown mission on the same axes (Mars 2020), when the model agrees with its C3.
         refPoint?: { depDay: number; tofDay: number; c3: number; labelKey: string };
+        // How wide the window is for a launcher with a flown mission's launch energy: the
+        // departure days (grid days, interpolated) on which some flight time needs no more C3
+        // than `c3`. `clipped` when the span runs off the grid (the width is then a floor).
+        window?: {
+          c3: number;
+          labelKey: string;
+          source: RefSourceId;
+          fromDay: number;
+          toDay: number;
+          clipped: boolean;
+        };
         units: Unit;
       }
     // Moon-phase disc (Family B / G8) — the lit fraction + waxing/waning + the phase name.
@@ -382,7 +397,13 @@ export type FigureSpec = FigureBase &
         // Laplace sphere of influence a·(µ_Moon/µ_Earth)^(2/5), from JPL's GM values
         moonSoiKm?: number;
         // a flown trip beside the minimum-energy one, every number sourced
-        reference?: { labelKey: string; coastDays: number; tliKms: number; sources: RefSourceId[] };
+        reference?: {
+          labelKey: string;
+          coastDays: number;
+          tliKms: number;
+          sources: RefSourceId[];
+          tliBurnS?: number; // the TLI burn, ignition to cutoff
+        };
       }
     // Ascent trajectory (reach-orbit) — the real gravity-turn from the kernel's ascent
     // integrator: the flight path (downrange × altitude) coloured by active stage, the
@@ -418,6 +439,13 @@ export type FigureSpec = FigureBase &
         };
         // where space is said to begin, drawn on the altitude lane with its source
         karman?: { labelKey: string; altitudeKm: number; source: RefSourceId };
+        // a flown rocket's event times on the same T+ axis (no heights or speeds: the source
+        // gives times only)
+        flownEvents?: {
+          labelKey: string;
+          events: { labelKey: string; tS: number }[];
+          source: RefSourceId;
+        };
       }
     // Guidance timeline (systems — ascent guidance / PEG) — the flight computer's commanded
     // pitch γ over the burn, split into the OPEN-loop pre-planned pitch table (in the atmosphere)
@@ -439,6 +467,13 @@ export type FigureSpec = FigureBase &
         burnTimeS: number;
         reachedOrbit: boolean;
         karman?: { labelKey: string; altitudeKm: number; source: RefSourceId };
+        // a flown rocket's event times on the same T+ axis (no heights or speeds: the source
+        // gives times only)
+        flownEvents?: {
+          labelKey: string;
+          events: { labelKey: string; tS: number }[];
+          source: RefSourceId;
+        };
       }
     // Descent guidance (systems — powered descent) — the landing computer's phase portrait:
     // altitude vs speed, with the descent-rate SCHEDULE line (v = gain·h) the controller tracks

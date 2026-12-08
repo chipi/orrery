@@ -4428,5 +4428,14 @@
   "lab_fig_moon_soi": "चंद्रमा का प्रभाव-क्षेत्र",
   "lab_cv_north_short": "उत्तर",
   "lab_fig_earthshine_note": "रात का भाग पृथ्वी-प्रकाश से रोशन (चमक योजनाबद्ध)",
-  "lab_fig_orbit_keys": "PageUp / PageDown: एक कक्षा।"
+  "lab_fig_orbit_keys": "PageUp / PageDown: एक कक्षा।",
+  "lab_fig_flown_solve": "{mission}: प्रक्षेपण और अवतरण के दिनों में पृथ्वी और मंगल के बीच द्वि-पिंड पथ (JPL ग्रह-स्थितियाँ), पृथ्वी से शुरू होने के लिए घुमाया गया; वास्तविक उड़ान में मार्ग-सुधार किए गए",
+  "lab_fig_c3_window": "{mission} के C3 के भीतर के दिन",
+  "lab_fig_c3_window_note": "कोष्ठक: वे प्रस्थान-दिन जिनमें कोई उड़ान-समय {mission} से अधिक प्रक्षेपण ऊर्जा (C3) नहीं माँगता; केवल प्रक्षेपण ऊर्जा से, जबकि वास्तविक प्रक्षेपण अवधि प्रक्षेपण स्थल, रॉकेट और आगमन पर भी निर्भर करती है",
+  "lab_fig_burn_s": "बर्न {s} s",
+  "lab_ref_atlas_v_541": "Atlas V 541, Mars 2020 (समय अनुमानित)",
+  "lab_ev_srb_jettison": "SRB पृथक",
+  "lab_ev_beco": "BECO",
+  "lab_ev_mes1": "Centaur प्रज्वलन (MES1)",
+  "lab_ev_meco1": "Centaur कट-ऑफ (MECO1)"
 }

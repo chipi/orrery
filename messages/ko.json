@@ -4428,5 +4428,14 @@
   "lab_fig_moon_soi": "달의 영향권",
   "lab_cv_north_short": "북",
   "lab_fig_earthshine_note": "밤 쪽은 지구광으로 밝아짐 (밝기는 도식)",
-  "lab_fig_orbit_keys": "PageUp / PageDown: 한 궤도."
+  "lab_fig_orbit_keys": "PageUp / PageDown: 한 궤도.",
+  "lab_fig_flown_solve": "{mission}: 발사일과 착륙일의 지구와 화성 사이 2체 경로(JPL 행성 위치)를 지구에서 시작하도록 회전한 것이며, 실제 비행은 궤도 수정을 했습니다",
+  "lab_fig_c3_window": "{mission}의 C3 이내인 날",
+  "lab_fig_c3_window_note": "괄호: 어떤 비행 시간이 {mission}보다 큰 발사 에너지(C3)를 필요로 하지 않는 출발일. 발사 에너지만으로 정한 것이며, 실제 발사 기간은 발사장, 로켓, 도착에도 달려 있다",
+  "lab_fig_burn_s": "연소 {s}초",
+  "lab_ref_atlas_v_541": "Atlas V 541, Mars 2020 (시각은 근사값)",
+  "lab_ev_srb_jettison": "SRB 분리",
+  "lab_ev_beco": "BECO",
+  "lab_ev_mes1": "Centaur 점화 (MES1)",
+  "lab_ev_meco1": "Centaur 정지 (MECO1)"
 }

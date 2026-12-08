@@ -4428,5 +4428,14 @@
   "lab_fig_moon_soi": "sfera d'influenza della Luna",
   "lab_cv_north_short": "N",
   "lab_fig_earthshine_note": "lato notturno illuminato dalla luce cinerea (luminosità schematica)",
-  "lab_fig_orbit_keys": "PageUp / PageDown: un'orbita."
+  "lab_fig_orbit_keys": "PageUp / PageDown: un'orbita.",
+  "lab_fig_flown_solve": "{mission}: la traiettoria a due corpi tra Terra e Marte nei giorni di lancio e atterraggio (posizioni planetarie JPL), ruotata per partire dalla Terra; il volo reale ha fatto correzioni di traiettoria",
+  "lab_fig_c3_window": "Giorni entro il C3 di {mission}",
+  "lab_fig_c3_window_note": "la parentesi: giorni di partenza in cui un tempo di volo non richiede più energia di lancio (C3) di {mission}; solo dall'energia di lancio, mentre un vero periodo di lancio dipende anche da sito di lancio, razzo e arrivo",
+  "lab_fig_burn_s": "accensione {s} s",
+  "lab_ref_atlas_v_541": "Atlas V 541, Mars 2020 (tempi approssimativi)",
+  "lab_ev_srb_jettison": "Sgancio SRB",
+  "lab_ev_beco": "BECO",
+  "lab_ev_mes1": "Accensione Centaur (MES1)",
+  "lab_ev_meco1": "Spegnimento Centaur (MECO1)"
 }

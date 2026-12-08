@@ -17,6 +17,7 @@
   import { mountScene, sceneFont, type Scene, type SceneSize } from './hero-canvas';
   import { fmtNumber, ltr } from './figure-format';
   import FigureFrame from './FigureFrame.svelte';
+  import { drawCapsule } from './figure-glyphs';
 
   type EC = Extract<FigureSpec, { kind: 'entry-corridor' }>;
   type Props = {
@@ -246,9 +247,25 @@
     line(P.gLimit, r.warm, 1.5, [6, 4]);
     line(P.chosen, r.input, 2.5, []);
     ctx.restore();
-    // the chosen angle, just under the entry interface where the paths start (the interface's
+    // the capsule just past the entry interface, heat shield first along the chosen path (as
+    // drawn, so as steep as the height exaggeration makes it)
+    if (P.chosen.length > 1) {
+      const [x0, a0] = P.chosen[0];
+      const [x1, a1] = P.chosen[1];
+      const dx = X(x1) - X(x0);
+      const dy = Y(a1) - Y(a0);
+      const len = Math.hypot(dx, dy) || 1;
+      const cx = X(x0) + (dx / len) * 14;
+      const cy = Y(a0) + (dy / len) * 14;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(Math.atan2(dy, dx) - Math.PI / 2);
+      drawCapsule(ctx, 0, 0, 15, { ink: r.text, warm: r.warm }, 0.6);
+      ctx.restore();
+    }
+    // the chosen angle, under the capsule where the paths start (the interface's
     // own label sits at the right end of its line)
-    tag(ctx, deg(figure.entryDeg), inner.x + 2, Y(ei) + 14, r.input);
+    tag(ctx, deg(figure.entryDeg), inner.x + 2, Y(ei) + 34, r.input);
     ctx.fillStyle = r.textDim;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'bottom';

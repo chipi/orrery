@@ -73,9 +73,21 @@
   const days = (d: number): string =>
     t('lab.fig.tof-days', { d: fmtNumber(Math.round(d), locale) });
 
+  const windowLabel = $derived(
+    figure.window ? t('lab.fig.c3-window', { mission: t(figure.window.labelKey) }) : '',
+  );
+  const windowDays = $derived(
+    figure.window
+      ? `${figure.window.clipped ? '≥ ' : ''}${days(figure.window.toDay - figure.window.fromDay)}`
+      : '',
+  );
+
   const provenanceText = $derived(
     `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}` +
-      (figure.refPoint
+      (figure.window
+        ? ` · ${t('lab.fig.c3-window-note', { mission: t(figure.window.labelKey) })}`
+        : '') +
+      (figure.refPoint || figure.window
         ? ` · ${t('lab.fig.reference', { source: REF_SOURCES[REFERENCE_CASES.mars2020.values.launchC3.source].title })}`
         : ''),
   );
@@ -89,6 +101,16 @@
           { label: t('lab.fig.leave'), value: ltr(isoDay(best.dep)) },
           { label: t('lab.fig.arrive'), value: ltr(isoDay(best.arr)) },
           { label: t('lab.fig.cruise'), value: ltr(days(best.tof)) },
+          ...(figure.window
+            ? [
+                {
+                  label: windowLabel,
+                  value: ltr(
+                    `${isoDay(figure.window.fromDay)} → ${isoDay(figure.window.toDay)} · ${windowDays}`,
+                  ),
+                },
+              ]
+            : []),
           ...(best.vinf !== undefined && Number.isFinite(best.vinf)
             ? [
                 {
@@ -140,7 +162,8 @@
     ctx.font = sceneFont(11);
     const left = 58;
     const right = w - 10;
-    const top = 22;
+    // room above the plot for the launch-energy window's bracket
+    const top = figure.window ? 36 : 22;
     const bottom = h - 30;
     plot = { left, right, top, bottom };
     const l = field;
@@ -335,6 +358,29 @@
       ctx.fillStyle = r.text;
       ctx.textAlign = 'left';
       ctx.fillText(name, nx, ny);
+    }
+
+    // The window for a flown mission's launch energy: a bracket over the departure days, named
+    // with its width (≥ when the span runs off the grid)
+    if (figure.window) {
+      const wx0 = Math.max(left, X(figure.window.fromDay));
+      const wx1 = Math.min(right, X(figure.window.toDay));
+      const by = top - 8;
+      ctx.strokeStyle = r.warm;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(wx0, top - 2);
+      ctx.lineTo(wx0, by);
+      ctx.lineTo(wx1, by);
+      ctx.lineTo(wx1, top - 2);
+      ctx.stroke();
+      const text = `${windowLabel} · ${windowDays}`;
+      const tw = ctx.measureText(text).width;
+      const tx = Math.max(left, Math.min(right - tw, (wx0 + wx1) / 2 - tw / 2));
+      ctx.fillStyle = r.warm;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(text, tx, by - 2);
     }
   }
 

@@ -14,6 +14,22 @@ const KARMAN = {
   source: REFERENCE_CASES.karmanLine.values.altitude.source,
 };
 
+// Atlas V 541's events on Mars 2020 (R8), beside the generic rocket's on the same T+ axis.
+const ATLAS = REFERENCE_CASES.atlasV541.values;
+const ATLAS_EVENTS = {
+  labelKey: REFERENCE_CASES.atlasV541.labelKey,
+  events: [
+    { labelKey: 'lab.ev.liftoff', tS: ATLAS.liftoff.value },
+    { labelKey: 'lab.ev.srb-jettison', tS: ATLAS.srbJettison.value },
+    { labelKey: 'lab.ev.fairing-jettison', tS: ATLAS.fairingJettison.value },
+    { labelKey: 'lab.ev.beco', tS: ATLAS.beco.value },
+    { labelKey: 'lab.ev.staging', tS: ATLAS.centaurSeparation.value },
+    { labelKey: 'lab.ev.mes1', tS: ATLAS.mes1.value },
+    { labelKey: 'lab.ev.meco1', tS: ATLAS.meco1.value },
+  ],
+  source: ATLAS.liftoff.source,
+};
+
 const DEG_PER_RAD = 180 / Math.PI;
 
 /**
@@ -123,6 +139,7 @@ export const ascentToOrbit: FormulaDef<{ payloadKg: number; targetOrbitAltKm: nu
       kind: 'ascent-trajectory' as const,
       provenance: { fidelity: 'computed' as const, module: 'ascent/ascent-physics' },
       karman: KARMAN,
+      flownEvents: ATLAS_EVENTS,
       assumptions: ['lab.assume.planar-ascent', 'lab.assume.exponential-atmosphere'],
       points,
       events,
@@ -282,6 +299,7 @@ export const ascentGuidance: FormulaDef<{ upperThrustKN: number; targetOrbitAltK
         burnTimeS: s.totalDurationS,
         reachedOrbit: s.reachedOrbit,
         karman: KARMAN,
+        flownEvents: ATLAS_EVENTS,
       },
     } satisfies FormulaResult;
   },

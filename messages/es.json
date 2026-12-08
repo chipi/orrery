@@ -4428,5 +4428,14 @@
   "lab_fig_moon_soi": "esfera de influencia de la Luna",
   "lab_cv_north_short": "N",
   "lab_fig_earthshine_note": "cara nocturna iluminada por la luz cenicienta (brillo esquemático)",
-  "lab_fig_orbit_keys": "PageUp / PageDown: una órbita."
+  "lab_fig_orbit_keys": "PageUp / PageDown: una órbita.",
+  "lab_fig_flown_solve": "{mission}: la trayectoria de dos cuerpos entre la Tierra y Marte en los días de lanzamiento y aterrizaje (posiciones planetarias de JPL), girada para empezar en la Tierra; el vuelo real hizo correcciones de trayectoria",
+  "lab_fig_c3_window": "Días dentro del C3 de {mission}",
+  "lab_fig_c3_window_note": "el corchete: días de salida en los que algún tiempo de vuelo no necesita más energía de lanzamiento (C3) que {mission}; solo por la energía de lanzamiento, mientras que un periodo de lanzamiento real depende también del sitio de lanzamiento, el cohete y la llegada",
+  "lab_fig_burn_s": "encendido {s} s",
+  "lab_ref_atlas_v_541": "Atlas V 541, Mars 2020 (tiempos aproximados)",
+  "lab_ev_srb_jettison": "Expulsión de SRB",
+  "lab_ev_beco": "BECO",
+  "lab_ev_mes1": "Encendido de Centaur (MES1)",
+  "lab_ev_meco1": "Corte de Centaur (MECO1)"
 }

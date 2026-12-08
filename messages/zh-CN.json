@@ -4428,5 +4428,14 @@
   "lab_fig_moon_soi": "月球影响球",
   "lab_cv_north_short": "北",
   "lab_fig_earthshine_note": "夜侧被地球反照照亮（亮度为示意）",
-  "lab_fig_orbit_keys": "PageUp / PageDown：一圈轨道。"
+  "lab_fig_orbit_keys": "PageUp / PageDown：一圈轨道。",
+  "lab_fig_flown_solve": "{mission}：发射日与着陆日地球和火星之间的二体轨道（JPL 行星位置），旋转后从地球起始；实际飞行进行了轨道修正",
+  "lab_fig_c3_window": "{mission} C3 范围内的天数",
+  "lab_fig_c3_window_note": "括号：某个飞行时间所需发射能量（C3）不超过 {mission} 的出发日；仅按发射能量得出，而实际发射期还取决于发射场、火箭和到达",
+  "lab_fig_burn_s": "点火 {s} 秒",
+  "lab_ref_atlas_v_541": "Atlas V 541, Mars 2020 （时间为近似值）",
+  "lab_ev_srb_jettison": "固体助推器分离",
+  "lab_ev_beco": "助推器关机",
+  "lab_ev_mes1": "Centaur 点火 (MES1)",
+  "lab_ev_meco1": "Centaur 关机 (MECO1)"
 }

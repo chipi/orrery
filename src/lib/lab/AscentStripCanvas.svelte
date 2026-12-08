@@ -95,13 +95,24 @@
       t('lab.fig.generic-rocket'),
       `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
       ...[
-        ...new Set([...(ref?.sources ?? []), ...(figure.karman ? [figure.karman.source] : [])]),
+        ...new Set([
+          ...(ref?.sources ?? []),
+          ...(figure.karman ? [figure.karman.source] : []),
+          ...(figure.flownEvents ? [figure.flownEvents.source] : []),
+        ]),
       ].map((s) => t('lab.fig.reference', { source: REF_SOURCES[s].title })),
     ].join(' · '),
   );
   const assumptionsText = $derived(
     figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
   );
+  // the flown rocket's events on this axis, numbered; the readout names the last one passed
+  const flownShown = $derived(
+    (figure.flownEvents?.events ?? [])
+      .filter((e) => e.tS <= endS)
+      .map((e, i) => ({ ...e, n: i + 1 })),
+  );
+  const flownNow = $derived(flownShown.filter((e) => e.tS <= tS).at(-1) ?? flownShown[0]);
   const readouts = $derived(
     cur
       ? [
@@ -116,6 +127,14 @@
           { label: t('lab.fig.pitch'), value: ltr(deg(cur.pitchDeg)) },
           ...(cur.qKpa !== undefined
             ? [{ label: t('lab.fig.q'), value: ltr(`${fmtNumber(cur.qKpa, locale)} kPa`) }]
+            : []),
+          ...(flownNow
+            ? [
+                {
+                  label: t(figure.flownEvents!.labelKey),
+                  value: `${flownNow.n} ${t(flownNow.labelKey)} · T+${tplus(flownNow.tS)}`,
+                },
+              ]
             : []),
           ...(guidance && cur.closedLoop !== undefined
             ? [
@@ -253,7 +272,9 @@
     const rowOf = allocateRows(labels, 2);
     const lanesTop = y + rowH * 2 + 4;
     const axisH = 18;
-    const lanesBot = h - 52 - axisH;
+    // a row under the lanes for a flown rocket's numbered events
+    const flownH = flownShown.length ? 18 : 0;
+    const lanesBot = h - 52 - axisH - flownH;
     const gap = 12;
     const laneH = (lanesBot - lanesTop - gap * (lanes.length - 1)) / lanes.length;
 
@@ -465,8 +486,34 @@
     ctx.textBaseline = 'top';
     ctx.save();
     ctx.direction = 'ltr';
-    for (let s = 0; s <= endS + 0.5; s += step) ctx.fillText(tplus(s), X(s), lanesBot + 3);
+    for (let s = 0; s <= endS + 0.5; s += step) ctx.fillText(tplus(s), X(s), lanesBot + flownH + 3);
     ctx.restore();
+
+    // the flown rocket's events: ticks under the lanes, numbered; a number that would touch the
+    // one before steps right of it (BECO, separation and ignition are seconds apart)
+    if (flownShown.length) {
+      const ry = lanesBot + 2;
+      ctx.fillStyle = r.warm;
+      ctx.strokeStyle = r.warm;
+      ctx.lineWidth = 1;
+      ctx.font = sceneFont(10);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      let freeX = -Infinity;
+      for (const e of flownShown) {
+        const x = X(e.tS);
+        ctx.beginPath();
+        ctx.moveTo(x, ry);
+        ctx.lineTo(x, ry + 4);
+        ctx.stroke();
+        const label = String(e.n);
+        const lw = ctx.measureText(label).width;
+        const lx = Math.max(x - lw / 2, freeX);
+        ctx.fillText(label, lx, ry + 5);
+        freeX = lx + lw + 4;
+      }
+      ctx.font = sceneFont(11);
+    }
 
     // the cursor through every lane
     if (progress >= 1) {

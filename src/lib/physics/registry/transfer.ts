@@ -8,8 +8,11 @@ import { REFERENCE_CASES } from '../reference-cases';
 import type { DestinationId } from '../transfer/lambert-grid.constants';
 import { geoTransferDv } from '../transfer/lambert-geocentric';
 import { phaseTimeline } from '../transfer/phase-timeline';
+import { lambertLeg3 } from '../transfer/conic-leg';
+import { bodyPosition } from '../ephemeris/bodies';
 import { EPOCH_JD, moonEclipticXYKm, R_LEO } from '../transfer/lambert-geocentric-grid.constants';
 import {
+  AU_TO_KM,
   MOON_ORBIT_RADIUS_KM,
   MU_SUN_KM3_S2,
   MU_EARTH_KM3_S2,
@@ -37,6 +40,31 @@ const HELIO_PLANET_IDS = [
  * independence is the point). Δv is HELIOCENTRIC — from the departure planet's solar
  * orbit, NOT from its surface (that's the launch + escape, earlier rungs).
  */
+// Mars 2020 between its launch and landing days: Earth and Mars from JPL's elements, Lambert for
+// the 203-day path between them, in km, turned so Earth sits on +x as in the figure.
+function mars2020Cruise() {
+  const M = REFERENCE_CASES.mars2020.values;
+  const t0 = M.launchDay.value;
+  const days = M.landingDay.value - t0;
+  const r1 = bodyPosition('earth', t0);
+  const leg = lambertLeg3(r1, bodyPosition('mars', t0 + days), days);
+  if (!leg) return undefined;
+  const turn = -Math.atan2(r1.y, r1.x);
+  const c = Math.cos(turn);
+  const sn = Math.sin(turn);
+  const points: Vec2[] = [];
+  for (let i = 0; i <= 64; i += 1) {
+    const p = leg((days * i) / 64);
+    points.push({ x: (p.x * c - p.y * sn) * AU_TO_KM, y: (p.x * sn + p.y * c) * AU_TO_KM });
+  }
+  return {
+    labelKey: REFERENCE_CASES.mars2020.labelKey,
+    days,
+    points,
+    sources: [M.launchDay.source, M.landingDay.source],
+  };
+}
+
 export const interplanetaryTransfer: FormulaDef<{ depart: string; arrive: string }> = {
   id: 'interplanetary-transfer',
   titleKey: 'lab.f.interplanetary.title',
@@ -139,6 +167,7 @@ export const interplanetaryTransfer: FormulaDef<{ depart: string; arrive: string
         primaryLabelKey: 'lab.body.sun',
         departLabelKey: `lab.body.${depart}`,
         arriveLabelKey: `lab.body.${arrive}`,
+        flown: depart === 'earth' && arrive === 'mars' ? mars2020Cruise() : undefined,
         // Role-based burn labels (departure = the planet you leave, arrival = the target),
         // correct for an inward transfer (e.g. Earth→Venus) too (review M2 MINOR-2).
         marks: [
@@ -302,6 +331,36 @@ const PORKCHOP_DEST_IDS = ['venus', 'mars', 'jupiter'] as const;
  * Mars window the figure marks the flown Mars 2020 launch (C3 14.49 km²/s², ULA booklet) when the
  * model's C3 there is within 2 km²/s² of it: the model's check against a real mission.
  */
+// The departure days on which a launcher giving Mars 2020's launch energy (C3 14.49 km²/s², R8)
+// reaches Mars on some flight time: each column's lowest C3 over the flight times, the run of
+// columns under the limit around the window's best column, its edges interpolated between columns.
+function c3Window(depDays: number[], c3: number[][], best: number) {
+  const m = REFERENCE_CASES.mars2020;
+  const limit = m.values.launchC3.value;
+  const col = depDays.map((_, i) =>
+    c3.reduce((lo, row) => (Number.isFinite(row[i]) && row[i] < lo ? row[i] : lo), Infinity),
+  );
+  if (!(col[best] <= limit)) return undefined;
+  let i0 = best;
+  while (i0 > 0 && col[i0 - 1] <= limit) i0 -= 1;
+  let i1 = best;
+  while (i1 < col.length - 1 && col[i1 + 1] <= limit) i1 += 1;
+  const edge = (inside: number, outside: number): number => {
+    const a = col[inside];
+    const b = col[outside];
+    const f = Number.isFinite(b) && b !== a ? (limit - a) / (b - a) : 0;
+    return depDays[inside] + f * (depDays[outside] - depDays[inside]);
+  };
+  return {
+    c3: limit,
+    labelKey: m.labelKey,
+    source: m.values.launchC3.source,
+    fromDay: i0 > 0 ? edge(i0, i0 - 1) : depDays[0],
+    toDay: i1 < col.length - 1 ? edge(i1, i1 + 1) : depDays[col.length - 1],
+    clipped: i0 === 0 || i1 === col.length - 1,
+  };
+}
+
 export const porkchop: FormulaDef<{ destination: string; window: string }> = {
   id: 'porkchop',
   titleKey: 'lab.f.porkchop.title',
@@ -404,6 +463,7 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
         angleGrid: res.angleDeg,
         epochIso: '2026-01-01',
         refPoint,
+        window: destination === 'mars' ? c3Window(res.depDays, res.c3, mi) : undefined,
         units: 'km2/s2',
       },
     } satisfies FormulaResult;
@@ -525,6 +585,7 @@ export const cislunarTransfer: FormulaDef<Record<string, never>> = {
           labelKey: REFERENCE_CASES.apollo11.labelKey,
           coastDays: REFERENCE_CASES.apollo11.values.translunarCoast.value,
           tliKms: REFERENCE_CASES.apollo11.values.tliDv.value,
+          tliBurnS: REFERENCE_CASES.apollo11.values.tliBurn.value,
           sources: ['R5', 'R3'],
         },
       },

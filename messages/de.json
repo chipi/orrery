@@ -4428,5 +4428,14 @@
   "lab_fig_moon_soi": "Einflusssphäre des Mondes",
   "lab_cv_north_short": "N",
   "lab_fig_earthshine_note": "Nachtseite vom Erdlicht beleuchtet (Helligkeit schematisch)",
-  "lab_fig_orbit_keys": "PageUp / PageDown: eine Umlaufbahn."
+  "lab_fig_orbit_keys": "PageUp / PageDown: eine Umlaufbahn.",
+  "lab_fig_flown_solve": "{mission}: die Zweikörperbahn zwischen Erde und Mars am Start- und Landetag (JPL-Planetenpositionen), so gedreht, dass sie an der Erde beginnt; der Flug selbst führte Bahnkorrekturen aus",
+  "lab_fig_c3_window": "Tage innerhalb des C3 von {mission}",
+  "lab_fig_c3_window_note": "die Klammer: Abflugtage, an denen eine Flugzeit nicht mehr Startenergie (C3) braucht als {mission}; allein aus der Startenergie, während ein echtes Startfenster auch von Startplatz, Rakete und Ankunft abhängt",
+  "lab_fig_burn_s": "Brenndauer {s} s",
+  "lab_ref_atlas_v_541": "Atlas V 541, Mars 2020 (Zeiten ungefähr)",
+  "lab_ev_srb_jettison": "SRB-Abwurf",
+  "lab_ev_beco": "BECO",
+  "lab_ev_mes1": "Centaur-Zündung (MES1)",
+  "lab_ev_meco1": "Centaur-Abschaltung (MECO1)"
 }

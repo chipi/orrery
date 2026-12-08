@@ -4428,5 +4428,14 @@
   "lab_fig_moon_soi": "сфера утицаја Месеца",
   "lab_cv_north_short": "С",
   "lab_fig_earthshine_note": "ноћна страна осветљена пепељастом светлошћу (сјај је шематски)",
-  "lab_fig_orbit_keys": "PageUp / PageDown: један круг."
+  "lab_fig_orbit_keys": "PageUp / PageDown: један круг.",
+  "lab_fig_flown_solve": "{mission}: путања два тела између Земље и Марса у дане лансирања и слетања (положаји планета JPL), заокренута да почне код Земље; сам лет је правио корекције путање",
+  "lab_fig_c3_window": "Дани у оквиру C3 мисије {mission}",
+  "lab_fig_c3_window_note": "заграда: дани полетања када неко време лета не захтева више енергије лансирања (C3) него {mission}; само према енергији лансирања, док прави период лансирања зависи и од места лансирања, ракете и доласка",
+  "lab_fig_burn_s": "паљење {s} s",
+  "lab_ref_atlas_v_541": "Atlas V 541, Mars 2020 (времена приближна)",
+  "lab_ev_srb_jettison": "SRB одбачени",
+  "lab_ev_beco": "BECO",
+  "lab_ev_mes1": "Паљење Centaur (MES1)",
+  "lab_ev_meco1": "Гашење Centaur (MECO1)"
 }

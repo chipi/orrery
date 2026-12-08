@@ -4428,5 +4428,14 @@
   "lab_fig_moon_soi": "مجال تأثير القمر",
   "lab_cv_north_short": "ش",
   "lab_fig_earthshine_note": "الجانب الليلي مضاء بضوء الأرض (السطوع تخطيطي)",
-  "lab_fig_orbit_keys": "PageUp / PageDown: مدار واحد."
+  "lab_fig_orbit_keys": "PageUp / PageDown: مدار واحد.",
+  "lab_fig_flown_solve": "{mission}: مسار الجسمين بين الأرض والمريخ في يومي الإطلاق والهبوط (مواقع الكواكب من JPL)، مُدار ليبدأ من الأرض؛ أما الرحلة نفسها فأجرت تصحيحات مسار",
+  "lab_fig_c3_window": "أيام ضمن C3 لـ {mission}",
+  "lab_fig_c3_window_note": "القوس: أيام المغادرة التي يحتاج فيها بعض زمن الرحلة إلى طاقة إطلاق (C3) لا تزيد على ما كان لـ {mission}؛ من طاقة الإطلاق وحدها، بينما تعتمد فترة الإطلاق الفعلية أيضًا على موقع الإطلاق والصاروخ والوصول",
+  "lab_fig_burn_s": "حرق {s} ث",
+  "lab_ref_atlas_v_541": "Atlas V 541, Mars 2020 (الأزمنة تقريبية)",
+  "lab_ev_srb_jettison": "فصل الداعمات الصلبة",
+  "lab_ev_beco": "انطفاء محركات الداعمات",
+  "lab_ev_mes1": "إشعال Centaur (MES1)",
+  "lab_ev_meco1": "انطفاء Centaur (MECO1)"
 }

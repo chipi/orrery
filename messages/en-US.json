@@ -4428,5 +4428,14 @@
   "lab_fig_moon_soi": "Moon's sphere of influence",
   "lab_cv_north_short": "N",
   "lab_fig_earthshine_note": "night side lit by earthshine (brightness schematic)",
-  "lab_fig_orbit_keys": "PageUp / PageDown: one orbit."
+  "lab_fig_orbit_keys": "PageUp / PageDown: one orbit.",
+  "lab_fig_flown_solve": "{mission}: the two-body path between Earth and Mars on its launch and landing days (JPL planet positions), turned to start at Earth; the flight itself made course corrections",
+  "lab_fig_c3_window": "Days within {mission}'s C3",
+  "lab_fig_c3_window_note": "the bracket: departure days on which some flight time needs no more launch energy (C3) than {mission} had; from launch energy alone, while a real launch period also depends on the launch site, the rocket and the arrival",
+  "lab_fig_burn_s": "burn {s} s",
+  "lab_ref_atlas_v_541": "Atlas V 541, Mars 2020 (times approximate)",
+  "lab_ev_srb_jettison": "SRB jettison",
+  "lab_ev_beco": "BECO",
+  "lab_ev_mes1": "Centaur ignition (MES1)",
+  "lab_ev_meco1": "Centaur cutoff (MECO1)"
 }

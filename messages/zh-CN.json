@@ -4169,5 +4169,11 @@
   "lab_fig_dv_bill": "所需 Δv",
   "lab_fig_ascent_hint": "沿飞行过程滑动；空心点为 Apollo 11。",
   "lab_fig_guidance_hint": "沿飞行过程滑动；计算机在虚线处接管。",
-  "lab_fig_tplus_aria": "起飞后时间"
+  "lab_fig_tplus_aria": "起飞后时间",
+  "lab_fig_phase_angle": "日–月–地夹角",
+  "lab_fig_next_full": "下次满月",
+  "lab_fig_next_new": "下次新月",
+  "lab_fig_not_to_scale": "未按比例",
+  "lab_fig_moon_scale": "按太阳真实方向照亮，并按天平动旋转；月海和环形山取自 IAU 地名录；上为北",
+  "lab_fig_moon_hint": "在整月中滑动：阴影线移动，月面略有倾斜（天平动）。"
 }

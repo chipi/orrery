@@ -84,7 +84,9 @@ test.describe('/lab figures — screen reader', () => {
       'aria-label',
       /Illuminated \d+%/,
     );
-    await expect(moon.getByRole('slider')).toHaveCount(0);
+    // its one control is the date slider (step 7: the month under the reader's hand)
+    await expect(moon.getByRole('slider')).toHaveCount(1);
+    await expect(moon.getByRole('slider', { name: 'Date' })).toHaveCount(1);
   });
 
   test('the figure carries no live region (the Card announces results once)', async ({ page }) => {
@@ -536,6 +538,25 @@ test.describe('/lab step 6 ascent strip chart (2026-12-08)', () => {
     await expect(fig.locator('.ff__readouts')).toContainText('Pitch table (open loop)');
     await fig.locator('.as-scrub').fill('400');
     await expect(fig.locator('.ff__readouts')).toContainText('Guidance computer (closed loop)');
+  });
+});
+
+test.describe('/lab step 7 lit sphere (2026-12-08)', () => {
+  test('the Moon on its date: the phase angle, the next full and new Moon, and a date slider that writes the card', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=moon-phases');
+    const fig = page.locator('figure.ff:has(.mp-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Illuminated 96%\. Sun–Moon–Earth angle 22\.3°\. Next full Moon Sep 26, 2026\. Next new Moon Sep 11, 2026/,
+    );
+    await expect(fig.locator('.ff__foot')).toContainText('IAU gazetteer');
+    // 13 days back: a waxing crescent
+    await fig.locator('.mp-scrub').fill('-13');
+    await expect(page.locator('#field-moon-phase-dateIso')).toHaveValue('2026-08-17');
+    await expect(fig.locator('.ff__readouts')).toContainText('4.48 d');
   });
 });
 

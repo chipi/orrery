@@ -4169,5 +4169,11 @@
   "lab_fig_dv_bill": "Δv necesaria",
   "lab_fig_ascent_hint": "Desliza por el vuelo; los puntos huecos son el Apollo 11.",
   "lab_fig_guidance_hint": "Desliza por el vuelo; el computador toma el mando en la línea discontinua.",
-  "lab_fig_tplus_aria": "Tiempo desde el despegue"
+  "lab_fig_tplus_aria": "Tiempo desde el despegue",
+  "lab_fig_phase_angle": "Ángulo Sol–Luna–Tierra",
+  "lab_fig_next_full": "Próxima luna llena",
+  "lab_fig_next_new": "Próxima luna nueva",
+  "lab_fig_not_to_scale": "Sin escala",
+  "lab_fig_moon_scale": "Iluminada desde la dirección real del Sol y girada por la libración; mares y cráteres del gazetteer de la IAU; norte arriba",
+  "lab_fig_moon_hint": "Desliza por el mes: la línea de sombra se mueve y la cara se inclina un poco (libración)."
 }

@@ -4169,5 +4169,11 @@
   "lab_fig_dv_bill": "Δv needed",
   "lab_fig_ascent_hint": "Slide through the flight; the hollow dots are Apollo 11.",
   "lab_fig_guidance_hint": "Slide through the flight; the computer takes over at the dashed line.",
-  "lab_fig_tplus_aria": "Time from liftoff"
+  "lab_fig_tplus_aria": "Time from liftoff",
+  "lab_fig_phase_angle": "Sun–Moon–Earth angle",
+  "lab_fig_next_full": "Next full Moon",
+  "lab_fig_next_new": "Next new Moon",
+  "lab_fig_not_to_scale": "Not to scale",
+  "lab_fig_moon_scale": "Lit from the Sun's real direction, turned by the libration; maria and craters from the IAU gazetteer; north up",
+  "lab_fig_moon_hint": "Slide through the month: the shadow line moves, and the face tilts a little (libration)."
 }

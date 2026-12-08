@@ -4169,5 +4169,11 @@
   "lab_fig_dv_bill": "Benodigde Δv",
   "lab_fig_ascent_hint": "Schuif door de vlucht; de holle stippen zijn Apollo 11.",
   "lab_fig_guidance_hint": "Schuif door de vlucht; de computer neemt het over bij de stippellijn.",
-  "lab_fig_tplus_aria": "Tijd sinds lift-off"
+  "lab_fig_tplus_aria": "Tijd sinds lift-off",
+  "lab_fig_phase_angle": "Hoek Zon–Maan–Aarde",
+  "lab_fig_next_full": "Volgende volle maan",
+  "lab_fig_next_new": "Volgende nieuwe maan",
+  "lab_fig_not_to_scale": "Niet op schaal",
+  "lab_fig_moon_scale": "Verlicht vanuit de echte richting van de Zon, gedraaid door de libratie; maria en kraters uit de IAU-gazetteer; noord boven",
+  "lab_fig_moon_hint": "Schuif door de maand: de schaduwlijn beweegt en het gezicht kantelt een beetje (libratie)."
 }

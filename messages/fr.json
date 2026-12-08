@@ -4169,5 +4169,11 @@
   "lab_fig_dv_bill": "Δv requis",
   "lab_fig_ascent_hint": "Faites défiler le vol ; les points creux sont Apollo 11.",
   "lab_fig_guidance_hint": "Faites défiler le vol ; l'ordinateur prend le relais à la ligne pointillée.",
-  "lab_fig_tplus_aria": "Temps depuis le décollage"
+  "lab_fig_tplus_aria": "Temps depuis le décollage",
+  "lab_fig_phase_angle": "Angle Soleil–Lune–Terre",
+  "lab_fig_next_full": "Prochaine pleine lune",
+  "lab_fig_next_new": "Prochaine nouvelle lune",
+  "lab_fig_not_to_scale": "Pas à l'échelle",
+  "lab_fig_moon_scale": "Éclairée depuis la vraie direction du Soleil, tournée par la libration ; mers et cratères du gazetteer de l'UAI ; nord en haut",
+  "lab_fig_moon_hint": "Faites défiler le mois : la ligne d'ombre bouge et la face s'incline un peu (libration)."
 }

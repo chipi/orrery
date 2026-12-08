@@ -4169,5 +4169,11 @@
   "lab_fig_dv_bill": "필요한 Δv",
   "lab_fig_ascent_hint": "비행을 따라 밀어 보십시오. 속이 빈 점은 Apollo 11입니다.",
   "lab_fig_guidance_hint": "비행을 따라 밀어 보십시오. 점선에서 컴퓨터가 넘겨받습니다.",
-  "lab_fig_tplus_aria": "이륙 후 시간"
+  "lab_fig_tplus_aria": "이륙 후 시간",
+  "lab_fig_phase_angle": "태양–달–지구 각도",
+  "lab_fig_next_full": "다음 보름달",
+  "lab_fig_next_new": "다음 삭",
+  "lab_fig_not_to_scale": "축척 아님",
+  "lab_fig_moon_scale": "태양의 실제 방향에서 비추고 칭동만큼 회전. 바다와 크레이터는 IAU 지명집 기준. 북쪽이 위",
+  "lab_fig_moon_hint": "한 달을 따라 밀어 보십시오. 그림자 선이 움직이고 달 표면이 조금 기웁니다(칭동)."
 }

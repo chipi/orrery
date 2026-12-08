@@ -4169,5 +4169,11 @@
   "lab_fig_dv_bill": "必要なΔv",
   "lab_fig_ascent_hint": "飛行に沿ってスライドしてください。白抜きの点は Apollo 11 です。",
   "lab_fig_guidance_hint": "飛行に沿ってスライドしてください。破線でコンピュータが引き継ぎます。",
-  "lab_fig_tplus_aria": "リフトオフからの時間"
+  "lab_fig_tplus_aria": "リフトオフからの時間",
+  "lab_fig_phase_angle": "太陽–月–地球の角",
+  "lab_fig_next_full": "次の満月",
+  "lab_fig_next_new": "次の新月",
+  "lab_fig_not_to_scale": "縮尺は実際と異なります",
+  "lab_fig_moon_scale": "太陽の実際の方向から照らし、秤動で回転。海とクレーターはIAUの地名集より。北が上",
+  "lab_fig_moon_hint": "月の経過に沿ってスライドしてください。影の線が動き、月面が少し傾きます（秤動）。"
 }

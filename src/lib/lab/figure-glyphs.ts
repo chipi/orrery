@@ -1,5 +1,5 @@
 /**
- * Glyph library v1 for the Lab figures: vector rocket, capsule, Earth, Moon and Sun, drawn with
+ * Glyph library v1 for the Lab figures: vector rocket, capsule, Earth and Sun (the Moon is lit-sphere.ts), drawn with
  * plain canvas paths in CSS px (no raster, no dependency). The rocket and capsule are the
  * FlightMap spacecraft icons ('stack-full', 'burn-stage', 'capsule-entry', flight-maps.ts
  * IconKind) re-proportioned into one unit shape each and scaled by `size`, so a figure and the
@@ -177,62 +177,6 @@ export function drawEarth(ctx: CanvasRenderingContext2D, cx: number, cy: number,
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.stroke();
-}
-
-/**
- * Moon: a grey sphere with baked maria and craters. `litFrom` is the sun direction in radians
- * (0 = lit from the right); omit for a fully lit disc. The terminator here is a soft shade, not
- * the exact lune (MoonPhaseCanvas draws the exact lune over a Moon glyph).
- */
-export function drawMoon(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
-  r: number,
-  litFrom?: number,
-): void {
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.clip();
-  const base = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r * 1.1);
-  base.addColorStop(0, '#e6e6e0');
-  base.addColorStop(0.7, '#b4b6bd');
-  base.addColorStop(1, '#6f7380');
-  ctx.fillStyle = base;
-  ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-  ctx.fillStyle = 'rgba(88,92,108,0.55)';
-  const sea = (dx: number, dy: number, rx: number, ry: number, rot: number): void => {
-    ctx.beginPath();
-    ctx.ellipse(cx + dx * r, cy + dy * r, rx * r, ry * r, rot, 0, Math.PI * 2);
-    ctx.fill();
-  };
-  sea(-0.28, -0.25, 0.26, 0.2, 0.4); // Imbrium
-  sea(0.14, -0.3, 0.18, 0.15, 0); // Serenitatis
-  sea(0.38, -0.02, 0.15, 0.13, 0.3); // Tranquillitatis
-  sea(-0.45, 0.12, 0.3, 0.24, 0.1); // Oceanus Procellarum
-  sea(0.0, 0.48, 0.2, 0.1, 0); // Nubium
-  ctx.strokeStyle = 'rgba(70,74,90,0.5)';
-  ctx.lineWidth = Math.max(0.75, r * 0.018);
-  for (const [dx, dy, cr] of [
-    [0.1, 0.62, 0.09],
-    [-0.55, -0.35, 0.07],
-    [0.58, 0.3, 0.08],
-  ] as const) {
-    ctx.beginPath();
-    ctx.arc(cx + dx * r, cy + dy * r, cr * r, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-  if (litFrom !== undefined) {
-    const lx = Math.cos(litFrom);
-    const ly = -Math.sin(litFrom);
-    const g = ctx.createLinearGradient(cx + lx * r, cy + ly * r, cx - lx * r, cy - ly * r);
-    g.addColorStop(0.35, 'rgba(4,4,12,0)');
-    g.addColorStop(0.85, 'rgba(4,4,12,0.85)');
-    ctx.fillStyle = g;
-    ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-  }
-  ctx.restore();
 }
 
 /** Sun: a layered glow around a white-hot disc. */

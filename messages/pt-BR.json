@@ -4169,5 +4169,11 @@
   "lab_fig_dv_bill": "Δv necessário",
   "lab_fig_ascent_hint": "Deslize pelo voo; os pontos vazados são a Apollo 11.",
   "lab_fig_guidance_hint": "Deslize pelo voo; o computador assume na linha tracejada.",
-  "lab_fig_tplus_aria": "Tempo desde a decolagem"
+  "lab_fig_tplus_aria": "Tempo desde a decolagem",
+  "lab_fig_phase_angle": "Ângulo Sol–Lua–Terra",
+  "lab_fig_next_full": "Próxima lua cheia",
+  "lab_fig_next_new": "Próxima lua nova",
+  "lab_fig_not_to_scale": "Fora de escala",
+  "lab_fig_moon_scale": "Iluminada pela direção real do Sol e girada pela libração; mares e crateras do gazetteer da IAU; norte para cima",
+  "lab_fig_moon_hint": "Deslize pelo mês: a linha de sombra se move e a face se inclina um pouco (libração)."
 }

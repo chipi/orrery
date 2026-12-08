@@ -237,7 +237,26 @@ export type FigureSpec = FigureBase &
         units: Unit;
       }
     // Moon-phase disc (Family B / G8) — the lit fraction + waxing/waning + the phase name.
-    | { kind: 'moon-phase'; illuminatedFraction: number; waxing: boolean; phaseLabelKey: string }
+    | {
+        kind: 'moon-phase';
+        illuminatedFraction: number;
+        waxing: boolean;
+        phaseLabelKey: string;
+        // Optional (lab-visuals v2 §2.11), all from the Moon model (ephemeris/moon-observer.ts):
+        // the lit sphere is shaded from the sub-solar point and turned to the sub-Earth point
+        // (optical libration); the next full and new Moon (UTC, to the minute). Older documents
+        // draw the plain phase disc.
+        dateIso?: string;
+        phaseAngleDeg?: number;
+        ageDeg?: number;
+        ageDays?: number;
+        libration?: { lonDeg: number; latDeg: number };
+        subSolar?: { lonDeg: number; latDeg: number };
+        nextFullIso?: string;
+        nextNewIso?: string;
+        // the date input a slider on the figure writes
+        drag?: { inputKey: string };
+      }
     // Orbit-shell diagram (Family B / G10 "choose an orbit") — the body drawn to scale with the
     // satellite's orbit ring at `altitudeKm` and an optional reference ring (e.g. geostationary).
     // Values (period/speed) ride the figure as readouts, so it needs no extra i18n text.

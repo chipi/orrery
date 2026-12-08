@@ -169,7 +169,19 @@ the full gates. A step does not start until the one before it is green.
   2026-12-08) at Δv 3.18 km/s (R3). The Moon is drawn larger than scale (footer says so). Not
   done from §2.7: the lunar sphere of influence (unsourced), the burn arc and the escape-speed
   margin, the free-return shape.
-- **Next:** launch-window on the same scene.
+- **`launch-window` (done).** Two views on one date. Above: the Sun and both orbits to scale as
+  the real ellipses, the planets where they are on the date (JPL elements, `bodyHelioXY`, as the
+  porkchop uses), the needed lead (circular Hohmann, warm wedge) and the lead now (cool wedge).
+  Below: the lead angle 2020–2030 as a sawtooth, the needed angle as a rule, a dot at each crossing
+  (a window), Mars 2020's launch period shaded (2020-07-20 to 08-11, R10 re-read 2026-12-08) and
+  today. The date slider drives both (default today); readouts: date, lead now, needed lead, next
+  window, synodic period, the launch period. Earth→Mars windows: 2020-06-04, 2022-08-27,
+  2024-10-24, 2026-12-04, 2029-01-06. The 2020 window falls seven weeks before the real launch
+  period because the circular model assumes a 259-day flight; Mars 2020 flew 203 days (said in
+  the footer as "the needed angle assumes circular orbits"; a sentence in the card would say it
+  better). Kernel: `transfer/phase-timeline.ts` (tested). Not done from §2.8: play/pause, the
+  window's width from the porkchop's Δv tolerance (the dots are instants, not widths).
+- **Next:** steps 6–8.
 
 Also scheduled, from section 4 decision 4 of the review page: an audit of how the 25 goal header
 illustrations (`static/images/illustrations`, `illustration.ts`) were made, against the "all our own

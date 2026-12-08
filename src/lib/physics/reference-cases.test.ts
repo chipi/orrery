@@ -45,5 +45,9 @@ describe('reference cases', () => {
       if ('date' in c) expect(c.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     const days = (Date.parse('2021-02-18') - Date.parse('2020-07-30')) / 86_400_000;
     expect(REFERENCE_CASES.mars2020.values.cruiseDays.value).toBe(days);
+    const from2000 = (iso: string): number =>
+      (Date.parse(iso) - Date.parse('2000-01-01')) / 86_400_000;
+    expect(REFERENCE_CASES.mars2020.values.launchPeriodOpen.value).toBe(from2000('2020-07-20'));
+    expect(REFERENCE_CASES.mars2020.values.launchPeriodClose.value).toBe(from2000('2020-08-11'));
   });
 });

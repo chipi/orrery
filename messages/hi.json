@@ -4130,5 +4130,15 @@
   "lab_fig_at_departure": "प्रस्थान पर {body}",
   "lab_fig_cislunar_title": "चंद्रमा तक इंजन-बंद उड़ान, पैमाने के अनुसार",
   "lab_fig_scale_cislunar": "कक्षाएँ और पृथ्वी पैमाने के अनुसार; चंद्रमा बड़ा दिखाया गया",
-  "lab_fig_moon_moves": "इंजन-बंद उड़ान में चंद्रमा खिसकता है"
+  "lab_fig_moon_moves": "इंजन-बंद उड़ान में चंद्रमा खिसकता है",
+  "lab_fig_window_title": "वास्तविक तिथियों पर प्रक्षेपण अवसर",
+  "lab_fig_scale_window": "ग्रह अपनी वास्तविक स्थिति में; आवश्यक कोण वृत्ताकार कक्षाएँ मानता है",
+  "lab_fig_lead_now": "अभी लक्ष्य आगे",
+  "lab_fig_next_window": "अगला अवसर",
+  "lab_fig_date": "तिथि",
+  "lab_fig_today": "आज",
+  "lab_fig_launch_period": "{mission} प्रक्षेपण अवधि",
+  "lab_fig_windows": "अवसर",
+  "lab_fig_window_hint": "तिथियों में स्लाइड करें; जहाँ दोनों कोण मिलते हैं वहाँ अवसर खुलता है।",
+  "lab_fig_date_aria": "तिथि"
 }

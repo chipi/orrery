@@ -4130,5 +4130,15 @@
   "lab_fig_at_departure": "{body} en la salida",
   "lab_fig_cislunar_title": "El crucero a la Luna, a escala",
   "lab_fig_scale_cislunar": "Órbitas y Tierra a escala; la Luna más grande",
-  "lab_fig_moon_moves": "La Luna se mueve en el crucero"
+  "lab_fig_moon_moves": "La Luna se mueve en el crucero",
+  "lab_fig_window_title": "Ventanas de lanzamiento en fechas reales",
+  "lab_fig_scale_window": "Planetas en sus posiciones reales; el ángulo necesario supone órbitas circulares",
+  "lab_fig_lead_now": "Objetivo adelantado ahora",
+  "lab_fig_next_window": "Próxima ventana",
+  "lab_fig_date": "Fecha",
+  "lab_fig_today": "Hoy",
+  "lab_fig_launch_period": "Periodo de lanzamiento de {mission}",
+  "lab_fig_windows": "Ventanas",
+  "lab_fig_window_hint": "Desliza por las fechas; una ventana se abre donde los dos ángulos coinciden.",
+  "lab_fig_date_aria": "Fecha"
 }

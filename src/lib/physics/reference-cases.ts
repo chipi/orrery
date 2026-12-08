@@ -86,7 +86,8 @@ export type RefSourceId = keyof typeof REF_SOURCES;
 
 export interface RefValue {
   value: number;
-  /** Display unit of `value` (km/s, km2/s2, deg, km, min, day, nmi, MN). */
+  /** Display unit of `value` (km/s, km2/s2, deg, km, min, day, nmi, MN; 'date': days from
+   *  2000-01-01). */
   unit: string;
   source: RefSourceId;
   /** The number as the source prints it, when `value` is a unit conversion of it. */
@@ -183,6 +184,9 @@ export const REFERENCE_CASES = {
       launchDeclination: { value: 35.32, unit: 'deg', source: 'R8' },
       rd180Thrust: { value: 3.83, unit: 'MN', source: 'R8' },
       srbThrustEach: { value: 1.55, unit: 'MN', source: 'R8' },
+      // "targeted to begin July 20 and extend to Aug. 11, 2020" (R10), as days from 2000-01-01
+      launchPeriodOpen: { value: 7506, unit: 'date', source: 'R10' },
+      launchPeriodClose: { value: 7528, unit: 'date', source: 'R10' },
       // launched 2020-07-30 (R8), landed 2021-02-18 (R10): 203 days
       cruiseDays: { value: 203, unit: 'day', source: 'R10', computed: true },
     },

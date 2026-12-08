@@ -4130,5 +4130,15 @@
   "lab_fig_at_departure": "{body} na partida",
   "lab_fig_cislunar_title": "O voo balístico até a Lua, em escala",
   "lab_fig_scale_cislunar": "Órbitas e Terra em escala; Lua desenhada maior",
-  "lab_fig_moon_moves": "A Lua se move durante o voo"
+  "lab_fig_moon_moves": "A Lua se move durante o voo",
+  "lab_fig_window_title": "Janelas de lançamento em datas reais",
+  "lab_fig_scale_window": "Planetas nas posições reais; o ângulo necessário supõe órbitas circulares",
+  "lab_fig_lead_now": "Alvo à frente agora",
+  "lab_fig_next_window": "Próxima janela",
+  "lab_fig_date": "Data",
+  "lab_fig_today": "Hoje",
+  "lab_fig_launch_period": "Período de lançamento da {mission}",
+  "lab_fig_windows": "Janelas",
+  "lab_fig_window_hint": "Deslize pelas datas; uma janela se abre onde os dois ângulos se encontram.",
+  "lab_fig_date_aria": "Data"
 }

@@ -15,6 +15,7 @@
  */
 import type { Unit, Quantity } from './util/units';
 import type { RefSourceId } from './reference-cases';
+import type { PhaseTimeline } from './transfer/phase-timeline';
 
 export type { Unit, Quantity } from './util/units';
 
@@ -401,6 +402,11 @@ export type FigureSpec = FigureBase &
         transferDays: number;
         departLabelKey: string; // i18n key (lab.body.*) — the kernel contract carries keys, not raw copy
         arriveLabelKey: string;
+        // Optional (lab-visuals v2 §2.8): the planets where they really are on a date axis, and
+        // the days the required angle comes due. Older documents draw the circular sketch.
+        timeline?: PhaseTimeline;
+        // a flown launch period on the same axis (days from 2000-01-01), every number sourced
+        reference?: { labelKey: string; fromDay: number; toDay: number; sources: RefSourceId[] };
       }
     // Gravity-assist deflection — the incoming v∞, the planet, the bent outgoing v∞ (same speed
     // in the planet frame), the turn angle, and the heliocentric Δv the flyby banks (≤ 2·v∞).

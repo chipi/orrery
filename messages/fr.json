@@ -4130,5 +4130,15 @@
   "lab_fig_at_departure": "{body} au départ",
   "lab_fig_cislunar_title": "Le vol balistique vers la Lune, à l'échelle",
   "lab_fig_scale_cislunar": "Orbites et Terre à l'échelle ; Lune agrandie",
-  "lab_fig_moon_moves": "La Lune bouge pendant le vol"
+  "lab_fig_moon_moves": "La Lune bouge pendant le vol",
+  "lab_fig_window_title": "Fenêtres de lancement aux vraies dates",
+  "lab_fig_scale_window": "Planètes à leurs vraies positions ; l'angle requis suppose des orbites circulaires",
+  "lab_fig_lead_now": "Cible en avance maintenant",
+  "lab_fig_next_window": "Prochaine fenêtre",
+  "lab_fig_date": "Date",
+  "lab_fig_today": "Aujourd'hui",
+  "lab_fig_launch_period": "Période de lancement de {mission}",
+  "lab_fig_windows": "Fenêtres",
+  "lab_fig_window_hint": "Faites défiler les dates ; une fenêtre s'ouvre où les deux angles se rejoignent.",
+  "lab_fig_date_aria": "Date"
 }

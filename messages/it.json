@@ -4130,5 +4130,15 @@
   "lab_fig_at_departure": "{body} alla partenza",
   "lab_fig_cislunar_title": "Il volo inerziale verso la Luna, in scala",
   "lab_fig_scale_cislunar": "Orbite e Terra in scala; la Luna più grande",
-  "lab_fig_moon_moves": "La Luna si muove durante il volo"
+  "lab_fig_moon_moves": "La Luna si muove durante il volo",
+  "lab_fig_window_title": "Finestre di lancio in date reali",
+  "lab_fig_scale_window": "Pianeti nelle posizioni reali; l'angolo necessario presume orbite circolari",
+  "lab_fig_lead_now": "Bersaglio avanti ora",
+  "lab_fig_next_window": "Prossima finestra",
+  "lab_fig_date": "Data",
+  "lab_fig_today": "Oggi",
+  "lab_fig_launch_period": "Periodo di lancio di {mission}",
+  "lab_fig_windows": "Finestre",
+  "lab_fig_window_hint": "Scorri tra le date; una finestra si apre dove i due angoli coincidono.",
+  "lab_fig_date_aria": "Data"
 }

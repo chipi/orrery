@@ -4130,5 +4130,15 @@
   "lab_fig_at_departure": "{body} at departure",
   "lab_fig_cislunar_title": "The coast to the Moon, to scale",
   "lab_fig_scale_cislunar": "Orbits and Earth to scale; the Moon drawn larger",
-  "lab_fig_moon_moves": "The Moon moves during the coast"
+  "lab_fig_moon_moves": "The Moon moves during the coast",
+  "lab_fig_window_title": "Launch windows on real dates",
+  "lab_fig_scale_window": "Planets at their real positions; the needed angle assumes circular orbits",
+  "lab_fig_lead_now": "Target ahead now",
+  "lab_fig_next_window": "Next window",
+  "lab_fig_date": "Date",
+  "lab_fig_today": "Today",
+  "lab_fig_launch_period": "{mission} launch period",
+  "lab_fig_windows": "Windows",
+  "lab_fig_window_hint": "Slide through the dates; a window opens where the two angles meet.",
+  "lab_fig_date_aria": "Date"
 }

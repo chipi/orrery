@@ -4130,5 +4130,15 @@
   "lab_fig_at_departure": "出発時の{body}",
   "lab_fig_cislunar_title": "月への航行、縮尺どおり",
   "lab_fig_scale_cislunar": "軌道と地球は縮尺どおり。月は大きく描画",
-  "lab_fig_moon_moves": "航行中に月が動く"
+  "lab_fig_moon_moves": "航行中に月が動く",
+  "lab_fig_window_title": "実際の日付での打ち上げウィンドウ",
+  "lab_fig_scale_window": "惑星は実際の位置。必要な角は円軌道を仮定",
+  "lab_fig_lead_now": "現在の目標の先行角",
+  "lab_fig_next_window": "次のウィンドウ",
+  "lab_fig_date": "日付",
+  "lab_fig_today": "今日",
+  "lab_fig_launch_period": "{mission}の打ち上げ期間",
+  "lab_fig_windows": "ウィンドウ",
+  "lab_fig_window_hint": "日付をスライドしてください。2つの角が一致する所でウィンドウが開きます。",
+  "lab_fig_date_aria": "日付"
 }

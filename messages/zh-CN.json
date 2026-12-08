@@ -4130,5 +4130,15 @@
   "lab_fig_at_departure": "出发时的{body}",
   "lab_fig_cislunar_title": "飞向月球的滑行，按比例",
   "lab_fig_scale_cislunar": "轨道和地球按比例，月球画得更大",
-  "lab_fig_moon_moves": "滑行期间月球在移动"
+  "lab_fig_moon_moves": "滑行期间月球在移动",
+  "lab_fig_window_title": "真实日期上的发射窗口",
+  "lab_fig_scale_window": "行星位于真实位置，所需角度假设圆轨道",
+  "lab_fig_lead_now": "当前目标领先角",
+  "lab_fig_next_window": "下一个窗口",
+  "lab_fig_date": "日期",
+  "lab_fig_today": "今天",
+  "lab_fig_launch_period": "{mission}发射时段",
+  "lab_fig_windows": "窗口",
+  "lab_fig_window_hint": "在日期间滑动；两个角度相遇处即为一个窗口。",
+  "lab_fig_date_aria": "日期"
 }

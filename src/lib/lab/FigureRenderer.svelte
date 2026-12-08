@@ -156,7 +156,7 @@
   {#await import('./LaunchWindowCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}
-    <Fig {figure} {t} {ariaLabelKey} />
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
   {/await}
 {:else if figure.kind === 'assist-turn'}
   {#await import('./AssistTurnCanvas.svelte')}

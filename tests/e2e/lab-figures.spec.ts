@@ -485,6 +485,25 @@ test.describe('/lab step 5 cislunar (2026-12-08)', () => {
   });
 });
 
+test.describe('/lab step 5 launch window (2026-12-08)', () => {
+  test("Earth to Mars: the windows on real dates, Mars 2020's launch period, and the date slider", async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=get-to-mars');
+    const fig = page.locator('figure.ff:has(.lw-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Windows Jun 4, 2020, Aug 27, 2022, Oct 24, 2024, Dec 4, 2026, Jan 6, 2029\. Mars 2020 launch period Jul 20, 2020 – Aug 11, 2020/,
+    );
+    await expect(fig.locator('.ff__foot')).toContainText('Mars 2020 press kit');
+    // 2020-07-20 is day 201 of the axis (from 2020-01-01)
+    await fig.locator('.lw-scrub').fill('201');
+    await expect(fig.locator('.ff__readouts')).toContainText('Jul 20, 2020');
+    await expect(fig.locator('.ff__readouts')).toContainText('Aug 27, 2022');
+  });
+});
+
 test.describe('/lab step 4 curves (2026-12-08)', () => {
   test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
     page,

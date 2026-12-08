@@ -4130,5 +4130,15 @@
   "lab_fig_at_departure": "{body} при отлёте",
   "lab_fig_cislunar_title": "Пассивный полёт к Луне в масштабе",
   "lab_fig_scale_cislunar": "Орбиты и Земля в масштабе; Луна крупнее",
-  "lab_fig_moon_moves": "Луна смещается за время полёта"
+  "lab_fig_moon_moves": "Луна смещается за время полёта",
+  "lab_fig_window_title": "Стартовые окна на реальные даты",
+  "lab_fig_scale_window": "Планеты в реальных положениях; нужный угол считан для круговых орбит",
+  "lab_fig_lead_now": "Опережение цели сейчас",
+  "lab_fig_next_window": "Следующее окно",
+  "lab_fig_date": "Дата",
+  "lab_fig_today": "Сегодня",
+  "lab_fig_launch_period": "Период запуска {mission}",
+  "lab_fig_windows": "Окна",
+  "lab_fig_window_hint": "Листайте даты; окно открывается там, где два угла совпадают.",
+  "lab_fig_date_aria": "Дата"
 }

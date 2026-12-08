@@ -7,6 +7,7 @@ import { DESTINATIONS } from '../transfer/lambert-grid.constants';
 import { REFERENCE_CASES } from '../reference-cases';
 import type { DestinationId } from '../transfer/lambert-grid.constants';
 import { geoTransferDv } from '../transfer/lambert-geocentric';
+import { phaseTimeline } from '../transfer/phase-timeline';
 import { EPOCH_JD, moonEclipticXYKm, R_LEO } from '../transfer/lambert-geocentric-grid.constants';
 import {
   MOON_ORBIT_RADIUS_KM,
@@ -160,6 +161,9 @@ export const interplanetaryTransfer: FormulaDef<{ depart: string; arrive: string
  * Launch window — the synodic period, how often two planets realign for a transfer.
  * 1/S = |1/T₁ − 1/T₂|. Earth↔Mars ≈ 780 days (~26 months) — the ~2-year wait.
  */
+/** 2020-01-01 in days from 2000-01-01: the launch-window timeline's first day. */
+const TIMELINE_START_DAY = 7305;
+
 export const launchWindow: FormulaDef<{ depart: string; arrive: string }> = {
   id: 'launch-window',
   titleKey: 'lab.f.synodic.title',
@@ -238,6 +242,24 @@ export const launchWindow: FormulaDef<{ depart: string; arrive: string }> = {
         transferDays,
         departLabelKey: `lab.body.${depart}`,
         arriveLabelKey: `lab.body.${arrive}`,
+        // 2020-01-01 to 2030 at least: Mars 2020, today and the next window; two of any pair's
+        timeline: phaseTimeline(
+          depart,
+          arrive,
+          requiredPhaseDeg,
+          TIMELINE_START_DAY,
+          Math.max(3653, 2.5 * synodicDays),
+          [T1 / 86400, T2 / 86400],
+        ),
+        reference:
+          depart === 'earth' && arrive === 'mars'
+            ? {
+                labelKey: REFERENCE_CASES.mars2020.labelKey,
+                fromDay: REFERENCE_CASES.mars2020.values.launchPeriodOpen.value,
+                toDay: REFERENCE_CASES.mars2020.values.launchPeriodClose.value,
+                sources: ['R10'],
+              }
+            : undefined,
       },
     } satisfies FormulaResult;
   },

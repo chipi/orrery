@@ -4130,5 +4130,15 @@
   "lab_fig_at_departure": "{body} при поласку",
   "lab_fig_cislunar_title": "Лет по инерцији до Месеца, у размери",
   "lab_fig_scale_cislunar": "Орбите и Земља у размери; Месец већи",
-  "lab_fig_moon_moves": "Месец се помера током лета"
+  "lab_fig_moon_moves": "Месец се помера током лета",
+  "lab_fig_window_title": "Лансирни прозори на стварне датуме",
+  "lab_fig_scale_window": "Планете на стварним положајима; потребан угао претпоставља кружне орбите",
+  "lab_fig_lead_now": "Циљ испред сада",
+  "lab_fig_next_window": "Следећи прозор",
+  "lab_fig_date": "Датум",
+  "lab_fig_today": "Данас",
+  "lab_fig_launch_period": "Период лансирања {mission}",
+  "lab_fig_windows": "Прозори",
+  "lab_fig_window_hint": "Клизи кроз датуме; прозор се отвара где се два угла поклопе.",
+  "lab_fig_date_aria": "Датум"
 }

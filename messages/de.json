@@ -4130,5 +4130,15 @@
   "lab_fig_at_departure": "{body} beim Abflug",
   "lab_fig_cislunar_title": "Der Freiflug zum Mond, maßstabsgetreu",
   "lab_fig_scale_cislunar": "Bahnen und Erde maßstabsgetreu; Mond größer",
-  "lab_fig_moon_moves": "Der Mond wandert im Freiflug"
+  "lab_fig_moon_moves": "Der Mond wandert im Freiflug",
+  "lab_fig_window_title": "Startfenster an echten Daten",
+  "lab_fig_scale_window": "Planeten an echten Positionen; der nötige Winkel setzt Kreisbahnen voraus",
+  "lab_fig_lead_now": "Ziel voraus jetzt",
+  "lab_fig_next_window": "Nächstes Fenster",
+  "lab_fig_date": "Datum",
+  "lab_fig_today": "Heute",
+  "lab_fig_launch_period": "Startzeitraum {mission}",
+  "lab_fig_windows": "Fenster",
+  "lab_fig_window_hint": "Schiebe durch die Daten; ein Fenster öffnet sich, wo die Winkel sich treffen.",
+  "lab_fig_date_aria": "Datum"
 }

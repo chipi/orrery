@@ -4130,5 +4130,15 @@
   "lab_fig_at_departure": "{body} bij vertrek",
   "lab_fig_cislunar_title": "De ballistische vlucht naar de Maan, op schaal",
   "lab_fig_scale_cislunar": "Banen en Aarde op schaal; Maan groter getekend",
-  "lab_fig_moon_moves": "De Maan beweegt tijdens de vlucht"
+  "lab_fig_moon_moves": "De Maan beweegt tijdens de vlucht",
+  "lab_fig_window_title": "Lanceervensters op echte data",
+  "lab_fig_scale_window": "Planeten op hun echte posities; de benodigde hoek veronderstelt cirkelbanen",
+  "lab_fig_lead_now": "Doel voorop nu",
+  "lab_fig_next_window": "Volgend venster",
+  "lab_fig_date": "Datum",
+  "lab_fig_today": "Vandaag",
+  "lab_fig_launch_period": "Lanceerperiode {mission}",
+  "lab_fig_windows": "Vensters",
+  "lab_fig_window_hint": "Schuif door de data; een venster opent waar de twee hoeken samenkomen.",
+  "lab_fig_date_aria": "Datum"
 }

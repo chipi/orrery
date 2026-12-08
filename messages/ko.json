@@ -4130,5 +4130,15 @@
   "lab_fig_at_departure": "출발 시 {body}",
   "lab_fig_cislunar_title": "달까지의 관성 비행, 축척대로",
   "lab_fig_scale_cislunar": "궤도와 지구는 축척대로, 달은 크게 그림",
-  "lab_fig_moon_moves": "관성 비행 중 달이 움직임"
+  "lab_fig_moon_moves": "관성 비행 중 달이 움직임",
+  "lab_fig_window_title": "실제 날짜의 발사 창",
+  "lab_fig_scale_window": "행성은 실제 위치, 필요한 각도는 원 궤도 가정",
+  "lab_fig_lead_now": "현재 목표의 앞선 각도",
+  "lab_fig_next_window": "다음 창",
+  "lab_fig_date": "날짜",
+  "lab_fig_today": "오늘",
+  "lab_fig_launch_period": "{mission} 발사 기간",
+  "lab_fig_windows": "창",
+  "lab_fig_window_hint": "날짜를 따라 밀어 보십시오. 두 각도가 만나는 곳에서 창이 열립니다.",
+  "lab_fig_date_aria": "날짜"
 }

@@ -36,7 +36,7 @@ export interface LocationModel {
  * GM (SSD Astrodynamic Parameters, DE440, read 2026-12-08: https://ssd.jpl.nasa.gov/astro_par.html)
  * in place of g·R² from the rounded surface gravity, which put Jupiter 4% light (operator rule,
  * 2026-12-08: the JPL models). Mars and the giants are listed as systems (planet plus moons): the
- * moons add at most 0.02% (Jupiter's Galilean moons), below anything a card shows.
+ * moons add about 0.02% at most (Jupiter's Galilean moons), below anything a card shows.
  */
 const MU_OVERRIDE_KM3S2: Record<string, number> = {
   earth: MU_EARTH_KM3_S2,

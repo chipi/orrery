@@ -58,6 +58,7 @@
   const provenanceText = $derived(
     [
       t('lab.fig.scale-steer'),
+      ...(figure.referencePeaksG ? [t('lab.fig.apollo-sensed')] : []),
       `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
     ].join(' · '),
   );

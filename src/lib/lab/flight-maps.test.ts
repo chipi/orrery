@@ -19,7 +19,19 @@ describe('flight-map times carry their source', () => {
 
   it("leave-the-solar-system: Voyager 2's years from NASA's dates", () => {
     expect(met('leave-the-solar-system', 'Uranus flyby')).toBe('L+8.4 yr');
-    expect(met('leave-the-solar-system', 'Interstellar')).toBe('L+41.3 yr');
+    expect(met('leave-the-solar-system', 'Interstellar')).toBe('L+41.2 yr');
+  });
+
+  it("the grand tour's flyby speeds are Voyager 2's from JPL Horizons; Neptune slowed it", () => {
+    const phys = (name: string): string =>
+      getFlightMap('leave-the-solar-system')!.events.find((e) => e.name === name)!.physics;
+    expect(phys('Jupiter flyby')).toMatch(/^10\.4 → 19\.4 km\/s/);
+    expect(phys('Neptune flyby')).toMatch(/^18\.9 → 16\.7 km\/s · slowed$/);
+  });
+
+  it('the plan-a-mission verdict states the Sun-frame margin, not the old Δv sum', () => {
+    const verdict = getFlightMap('plan-a-mission')!.events.at(-1)!;
+    expect(verdict.physics).toContain('√(2µ/r)');
   });
 
   it('every map names where its times come from, or has none', () => {

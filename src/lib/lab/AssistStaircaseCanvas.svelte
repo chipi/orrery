@@ -31,7 +31,7 @@
 
   const provenanceText = $derived(
     [
-      ...(figure.voyager2 ? [t('lab.fig.voyager2-flown')] : []),
+      ...(figure.voyager2 ? [t('lab.fig.voyager2-flown'), t('lab.fig.voyager2-soi')] : []),
       `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
     ].join(' · '),
   );

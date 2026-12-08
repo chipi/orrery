@@ -106,6 +106,11 @@ export function recomputeNotebook(
       // keeps its own value, unwired) — this also stops a garbage decoded index
       // from dereferencing `out[NaN]`.
       if (!Number.isInteger(w.fromIndex) || w.fromIndex < 0 || w.fromIndex >= i) continue;
+      // A wire into an input the (known) formula no longer declares is dropped, as the codec
+      // drops unknown input keys: an old link (e.g. the escape verdict before lab-visuals item
+      // 10) opens on the current card's own inputs instead of honouring a dead key.
+      const dstDef = registry.get(cell.formulaId);
+      if (dstDef?.inputs && !dstDef.inputs.some((f) => f.key === w.toInput)) continue;
       wiredKeys.push(w.toInput);
 
       const src = out[w.fromIndex];

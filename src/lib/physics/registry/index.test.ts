@@ -325,8 +325,10 @@ describe('porkchop windows and the Mars 2020 check', () => {
     };
 
   it('in the 2020 window the flown Mars 2020 launch is marked, because the model is within 2 km²/s² of its C3', () => {
-    // Tolerance 2 km²/s²: the model is coplanar two-body, so it leaves out the 2020 departure's
-    // declination and plane change, which add launch energy. It reads 13.19 on the flown dates
+    // Tolerance 2 km²/s²: the model is coplanar two-body on mean orbits, so it leaves out the
+    // transfer's out-of-plane component (Mars's inclination) and the flown trajectory's own
+    // choices, which add departure energy; the launch declination does not change C3. It reads
+    // 13.19 on the flown dates
     // against the flown 14.49 (R8); a model drift of more than the tolerance hides the point.
     const r = pc('2020');
     expect(r.figure.refPoint).toMatchObject({ tofDay: 203, c3: 14.49 });

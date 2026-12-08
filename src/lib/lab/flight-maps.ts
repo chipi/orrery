@@ -12,6 +12,7 @@
 import { MU_EARTH_KM3_S2, MU_SUN_KM3_S2 } from '$lib/physics/util/constants';
 import { circularVelocityKms, visVivaKms, escapeVelocityKms } from '$lib/physics/mechanics/orbits';
 import { APOLLO11_ASCENT } from '$lib/physics/reference-cases';
+import { VOYAGER2_FLYBYS } from '$lib/physics/voyager2-flybys.data';
 
 /** "T+mm:ss" for an Apollo 11 ascent event (R4, NASA SP-4029), rounded to the second. */
 const ascentMet = (labelKey: string): string => {
@@ -349,10 +350,17 @@ const AU_KM = 149_597_870.7;
 const solarEscape1Au = escapeVelocityKms(AU_KM, MU_SUN_KM3_S2); // ~42.1 km/s
 const sun = { x: 110, y: 330 };
 // Voyager 2's dates as NASA's mission page gives them (science.nasa.gov/mission/voyager/voyager-2,
-// read 2026-12-08); the interstellar date is NASA's announcement, Dec. 10, 2018.
+// read 2026-12-08); the heliopause crossing, Nov. 5, 2018, from JPL's release of Dec. 10, 2018
+// (jpl.nasa.gov/news/nasas-voyager-2-probe-enters-interstellar-space).
 const V2_LAUNCH = Date.UTC(1977, 7, 20);
 const v2Years = (y: number, m: number, d: number): string =>
   'L+' + ((Date.UTC(y, m - 1, d) - V2_LAUNCH) / (365.25 * 86400000)).toFixed(1) + ' yr';
+/** Voyager 2's speed around the Sun before → after a flyby (JPL Horizons, voyager2-flybys.data). */
+const v2Speeds = (planet: string): string => {
+  const f = VOYAGER2_FLYBYS.find((x) => x.planet === planet);
+  if (!f) throw new Error(`no Voyager 2 flyby at ${planet}`);
+  return `${f.vInKms.toFixed(1)} → ${f.vOutKms.toFixed(1)} km/s`;
+};
 const leaveSolarSystem: FlightMap = {
   title: 'LEAVE THE SOLAR SYSTEM',
   subtitle: 'the Voyager 2 grand tour · four gravity assists · escape',
@@ -394,7 +402,7 @@ const leaveSolarSystem: FlightMap = {
       name: 'Jupiter flyby',
       met: v2Years(1979, 7, 9),
       step: 4,
-      physics: 'assist ≤ 2·v∞ · bends path out',
+      physics: v2Speeds('jupiter') + ' around the Sun',
       burn: true,
     },
     {
@@ -404,7 +412,7 @@ const leaveSolarSystem: FlightMap = {
       name: 'Saturn flyby',
       met: v2Years(1981, 8, 26),
       step: 4,
-      physics: 'free Δv, no fuel',
+      physics: v2Speeds('saturn') + ' · no fuel',
       burn: true,
     },
     {
@@ -414,7 +422,7 @@ const leaveSolarSystem: FlightMap = {
       name: 'Uranus flyby',
       met: v2Years(1986, 1, 24),
       step: 4,
-      physics: 'staircase up in speed',
+      physics: v2Speeds('uranus'),
       burn: true,
     },
     {
@@ -424,17 +432,17 @@ const leaveSolarSystem: FlightMap = {
       name: 'Neptune flyby',
       met: v2Years(1989, 8, 25),
       step: 4,
-      physics: 'final kick outward',
+      physics: v2Speeds('neptune') + ' · slowed',
       burn: true,
     },
     {
       n: 6,
       dot: [900, 106],
-      at: [788, 78],
+      at: [770, 78],
       name: 'Interstellar',
-      met: v2Years(2018, 12, 10),
+      met: v2Years(2018, 11, 5),
       step: 5,
-      physics: 'v > solar escape · past heliopause',
+      physics: 'past the heliopause',
     },
   ],
   film: [
@@ -446,7 +454,7 @@ const leaveSolarSystem: FlightMap = {
     { n: 6, icon: 'probe', caption: 'Neptune · out' },
   ],
   honesty:
-    'Schematic grand-tour geometry — not to scale. Times: Voyager 2, from NASA’s mission dates. Solar-escape speed computed from the mission kernel (√2·v_circular).',
+    'Schematic, not to scale. Voyager 2: dates from NASA; speeds around the Sun from JPL Horizons, outside each sphere of influence. Escape speed from the kernel (√2·v_circ).',
 };
 
 // ─── Plan a deep-space mission (Family C capstone) — Earth → Jupiter → escape ─────
@@ -506,10 +514,10 @@ const planAMission: FlightMap = {
     {
       n: 6,
       dot: [900, 106],
-      at: [788, 78],
+      at: [744, 78],
       name: 'Escape verdict',
       met: 'step 6',
-      physics: 'margin = capacity + assist − required',
+      physics: 'margin = v_after − √(2µ/r)',
     },
   ],
   film: [

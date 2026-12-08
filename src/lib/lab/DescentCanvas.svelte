@@ -141,17 +141,22 @@
       }
       ctx.restore();
       // at the right edge, just above the hatching there (where √(2·a·h) meets the axis end),
-      // clear of the soft-touchdown label on the floor
+      // clear of the soft-touchdown label on the floor; a label wider than 70% of the plot wraps
+      // at the space nearest its middle, the second line above the first
       const hEdge = Math.min(hMax, (vMax * vMax) / (2 * a));
-      const tw = ctx.measureText(t('lab.fig.too-fast')).width + 6;
-      tag(
-        ctx,
-        t('lab.fig.too-fast'),
-        p.x + p.w - tw,
-        Math.max(p.y + 10, Math.min(Y(hEdge) - 10, Y(0) - 44)),
-        r.danger,
-        p,
-      );
+      const label = t('lab.fig.too-fast');
+      let lines = [label];
+      if (ctx.measureText(label).width + 6 > p.w * 0.7) {
+        const mid = label.length / 2;
+        const spaces = [...label.matchAll(/ /g)].map((m) => m.index ?? 0);
+        const cut = spaces.sort((x, y) => Math.abs(x - mid) - Math.abs(y - mid))[0];
+        if (cut !== undefined) lines = [label.slice(0, cut), label.slice(cut + 1)];
+      }
+      const yLabel = Math.max(p.y + 26, Math.min(Y(hEdge) - 10, Y(0) - 44));
+      lines.forEach((line, i) => {
+        const tw = ctx.measureText(line).width + 6;
+        tag(ctx, line, p.x + p.w - tw, yLabel - (lines.length - 1 - i) * 16, r.danger, p);
+      });
     }
     // axes
     ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.45)`;

@@ -76,8 +76,9 @@ the full gates. A step does not start until the one before it is green.
 - **Window input.** 2026–27 (default) or 2020. In 2020 the model gives C3 13.19 km²/s² on Mars
   2020's flown dates (launch 2020-07-30, landing 2021-02-18) against the flown 14.49 (R8): the
   point is drawn because it is within 2 km²/s². The reason for that tolerance, in the test: the
-  model is coplanar and two-body, so it ignores the 2020 departure's declination and plane
-  change, which add launch energy; the model should read low, and does. The 2020 window's lowest
+  model is coplanar and two-body on mean orbits, so it ignores the transfer's out-of-plane
+  component and the flown trajectory's own choices, which add departure energy (the launch
+  declination does not change C3; science review 2026-12-08); the model should read low, and does. The 2020 window's lowest
   C3 is 11.8 km²/s² (leave 2020-07-18, 228 days).
 - **The dark cells along the Type I/II line are real**: C3 runs away near a 180° transfer, where
   the transfer plane is undefined. Kept, as the handbooks show the ridge.
@@ -369,6 +370,42 @@ MN, beside the 10 MN thrust (R8).
 
 e2e note: the Ask transcript tests stub `LAB_API_URL` (default the prod API); against `npm run
 dev` the app uses `http://localhost:8093`, so run them with `LAB_API_URL=http://localhost:8093`.
+
+## End reviews, 2026-12-08 (operator: science review, then the advisor on Fable 5.1)
+
+**Science review** (science-reviewer, sonnet): fix-then-ship, 0 critical, 4 major, 8 minor, 3 nit.
+**Advisor** (Fable 5.1): agreed with the four majors, added the red coverage gate (lines 92.95% <
+93%), the dead-key wire, and an escape-verdict sign edge.
+
+Fixed:
+- Coverage: `hero-helpers.test.ts`, `figure-roles.test.ts` (hero-canvas helpers, rgbOf,
+  fidelityLabel, figureRoles); `npm run test:coverage` EXIT=0, lines 93.07%.
+- Grand-tour map: each flyby's line is Voyager 2's Horizons speeds (Neptune "18.9 → 16.7 km/s ·
+  slowed"); interstellar at the 2018-11-05 crossing (JPL release), L+41.2 yr; footer names
+  Horizons and the sphere-of-influence reading.
+- Plan-a-mission map: the verdict line states the Sun-frame margin.
+- Apollo 11 peaks: R3 re-read (lines 3196–3214) confirms 6.7 g / 6.1 g "as sensed by the entry
+  monitoring system" and 1,285 / 1,500 n mi; the steering footer now says so
+  (`lab_fig_apollo_sensed`). SP-4029's 6.56 g is a different published value; not drawn.
+- Voyager 2 diamonds: footer says the speeds are read just outside each sphere of influence and
+  still carry some of the Sun's pull (`lab_fig_voyager2_soi`). Storing v∞ in/out: not done.
+- Verdict narratives say "in the ideal case/tour" and quote Voyager 2's flown speeds.
+- Descent label "Too fast to stop, even at the brake limit", wrapped when wide (de at 360 px).
+- `notebook.ts`: a wire into an input the formula no longer declares is dropped (old pre-item-10
+  links open on the new verdict's own inputs), with a test.
+- Ledger header R1–R26; the moons note; the Mars 2020 C3 reason (out-of-plane, not declination).
+
+Not changed, with reason:
+- Escape-verdict margin vs `assistTour` energy at the encounter point: not reproduced in 33,600
+  cases (6.2–9 km/s, 1–4 flybys, six closest approaches); left as is, no failing test.
+- `lab_f_escverd_assist` / `_required` kept: stored Ask answers can hold the old verdict's
+  waterfall figure, whose segment labels are those keys.
+- Apollo map entry interface `burn: true` and the grand tour's `burn: true` on flybys: the
+  map's gold mark is its Δv-event glyph (advisor), kept.
+
+Follow-ups (not done): "circular @ 110 km" on reach-the-moon (Apollo 11 flew about 101 × 122 km;
+source to be opened), Voyager 2's closest approach from Horizons in place of Wikipedia (R19),
+v∞ in/out for Voyager 2, the ISS period credit check (R17 vs computed).
 
 ## Not done: the running list (for the end)
 

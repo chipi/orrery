@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "Zeit entlang des Transfers",
   "lab_fig_transfer_hint": "Schiebe entlang des Flugs; Markierungen stehen für gleiche Zeitabstände.",
   "lab_fig_at_arrival": "{body} bei der Ankunft",
-  "lab_fig_at_departure": "{body} beim Abflug"
+  "lab_fig_at_departure": "{body} beim Abflug",
+  "lab_fig_cislunar_title": "Der Freiflug zum Mond, maßstabsgetreu",
+  "lab_fig_scale_cislunar": "Bahnen und Erde maßstabsgetreu; Mond größer",
+  "lab_fig_moon_moves": "Der Mond wandert im Freiflug"
 }

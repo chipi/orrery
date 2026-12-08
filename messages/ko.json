@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "전이 중 시간",
   "lab_fig_transfer_hint": "비행을 따라 밀어 보십시오. 눈금은 같은 시간 간격입니다.",
   "lab_fig_at_arrival": "도착 시 {body}",
-  "lab_fig_at_departure": "출발 시 {body}"
+  "lab_fig_at_departure": "출발 시 {body}",
+  "lab_fig_cislunar_title": "달까지의 관성 비행, 축척대로",
+  "lab_fig_scale_cislunar": "궤도와 지구는 축척대로, 달은 크게 그림",
+  "lab_fig_moon_moves": "관성 비행 중 달이 움직임"
 }

@@ -20,6 +20,11 @@ export const REF_SOURCES = {
     url: 'https://www.ibiblio.org/apollo/NARA-SW/TheApollo11Adventure.pdf',
     primary: true,
   },
+  R5: {
+    title: 'NASA SP-4029, Apollo by the Numbers: Apollo 11 timeline',
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm',
+    primary: true,
+  },
   R6: {
     title: 'NASA SP-4029, Apollo by the Numbers: Apollo 11 summary',
     url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm',
@@ -122,6 +127,13 @@ export const REFERENCE_CASES = {
         unit: 'km/s',
         source: 'R3',
         original: { value: 2918, unit: 'ft/s' },
+      },
+      // S-IVB 2nd burn cutoff GET 002:50:03.03 to LOI ignition GET 075:49:50.37 (R5)
+      translunarCoast: {
+        value: (75 * 3600 + 49 * 60 + 50.37 - (2 * 3600 + 50 * 60 + 3.03)) / 86400,
+        unit: 'day',
+        source: 'R5',
+        computed: true,
       },
       teiDv: {
         value: ft(3279),

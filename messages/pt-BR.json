@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "Tempo ao longo da transferência",
   "lab_fig_transfer_hint": "Deslize ao longo do voo; as marcas indicam tempos iguais.",
   "lab_fig_at_arrival": "{body} na chegada",
-  "lab_fig_at_departure": "{body} na partida"
+  "lab_fig_at_departure": "{body} na partida",
+  "lab_fig_cislunar_title": "O voo balístico até a Lua, em escala",
+  "lab_fig_scale_cislunar": "Órbitas e Terra em escala; Lua desenhada maior",
+  "lab_fig_moon_moves": "A Lua se move durante o voo"
 }

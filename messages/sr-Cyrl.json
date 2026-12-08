@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "Време дуж прелаза",
   "lab_fig_transfer_hint": "Клизи дуж лета; ознаке показују једнаке временске размаке.",
   "lab_fig_at_arrival": "{body} при доласку",
-  "lab_fig_at_departure": "{body} при поласку"
+  "lab_fig_at_departure": "{body} при поласку",
+  "lab_fig_cislunar_title": "Лет по инерцији до Месеца, у размери",
+  "lab_fig_scale_cislunar": "Орбите и Земља у размери; Месец већи",
+  "lab_fig_moon_moves": "Месец се помера током лета"
 }

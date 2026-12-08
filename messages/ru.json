@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "Время вдоль перелёта",
   "lab_fig_transfer_hint": "Перемещайте ползунок вдоль полёта; засечки отмечают равные промежутки времени.",
   "lab_fig_at_arrival": "{body} при прибытии",
-  "lab_fig_at_departure": "{body} при отлёте"
+  "lab_fig_at_departure": "{body} при отлёте",
+  "lab_fig_cislunar_title": "Пассивный полёт к Луне в масштабе",
+  "lab_fig_scale_cislunar": "Орбиты и Земля в масштабе; Луна крупнее",
+  "lab_fig_moon_moves": "Луна смещается за время полёта"
 }

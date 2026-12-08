@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "遷移中の時刻",
   "lab_fig_transfer_hint": "飛行に沿ってスライドしてください。目盛りは等間隔の時刻です。",
   "lab_fig_at_arrival": "到着時の{body}",
-  "lab_fig_at_departure": "出発時の{body}"
+  "lab_fig_at_departure": "出発時の{body}",
+  "lab_fig_cislunar_title": "月への航行、縮尺どおり",
+  "lab_fig_scale_cislunar": "軌道と地球は縮尺どおり。月は大きく描画",
+  "lab_fig_moon_moves": "航行中に月が動く"
 }

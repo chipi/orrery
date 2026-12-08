@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "Tijd langs de transfer",
   "lab_fig_transfer_hint": "Schuif langs de vlucht; streepjes markeren gelijke tijden.",
   "lab_fig_at_arrival": "{body} bij aankomst",
-  "lab_fig_at_departure": "{body} bij vertrek"
+  "lab_fig_at_departure": "{body} bij vertrek",
+  "lab_fig_cislunar_title": "De ballistische vlucht naar de Maan, op schaal",
+  "lab_fig_scale_cislunar": "Banen en Aarde op schaal; Maan groter getekend",
+  "lab_fig_moon_moves": "De Maan beweegt tijdens de vlucht"
 }

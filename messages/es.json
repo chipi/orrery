@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "Tiempo a lo largo de la transferencia",
   "lab_fig_transfer_hint": "Desliza a lo largo del vuelo; las marcas indican tiempos iguales.",
   "lab_fig_at_arrival": "{body} en la llegada",
-  "lab_fig_at_departure": "{body} en la salida"
+  "lab_fig_at_departure": "{body} en la salida",
+  "lab_fig_cislunar_title": "El crucero a la Luna, a escala",
+  "lab_fig_scale_cislunar": "Órbitas y Tierra a escala; la Luna más grande",
+  "lab_fig_moon_moves": "La Luna se mueve en el crucero"
 }

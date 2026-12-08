@@ -304,6 +304,12 @@ export type FigureSpec = FigureBase &
         tofDays: number;
         tliKms: number; // trans-lunar injection Δv from LEO
         loiKms: number; // lunar-orbit-insertion Δv
+        // Optional (lab-visuals v2 §2.7): the coast to scale with a time slider. Older documents
+        // without them draw the geometry only.
+        muKm3s2?: number;
+        moonRadiusKm?: number;
+        // a flown trip beside the minimum-energy one, every number sourced
+        reference?: { labelKey: string; coastDays: number; tliKms: number; sources: RefSourceId[] };
       }
     // Ascent trajectory (reach-orbit) — the real gravity-turn from the kernel's ascent
     // integrator: the flight path (downrange × altitude) coloured by active stage, the

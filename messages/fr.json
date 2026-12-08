@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "Temps le long du transfert",
   "lab_fig_transfer_hint": "Faites glisser le long du vol ; les repères marquent des durées égales.",
   "lab_fig_at_arrival": "{body} à l'arrivée",
-  "lab_fig_at_departure": "{body} au départ"
+  "lab_fig_at_departure": "{body} au départ",
+  "lab_fig_cislunar_title": "Le vol balistique vers la Lune, à l'échelle",
+  "lab_fig_scale_cislunar": "Orbites et Terre à l'échelle ; Lune agrandie",
+  "lab_fig_moon_moves": "La Lune bouge pendant le vol"
 }

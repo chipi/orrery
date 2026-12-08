@@ -120,7 +120,7 @@
   {#await import('./CislunarEciCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}
-    <Fig {figure} {t} {ariaLabelKey} />
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
   {/await}
 {:else if figure.kind === 'ascent-trajectory'}
   {#await import('./AscentTrajectoryCanvas.svelte')}

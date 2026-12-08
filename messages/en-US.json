@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "Time along the transfer",
   "lab_fig_transfer_hint": "Slide along the flight; ticks mark equal times.",
   "lab_fig_at_arrival": "{body} at arrival",
-  "lab_fig_at_departure": "{body} at departure"
+  "lab_fig_at_departure": "{body} at departure",
+  "lab_fig_cislunar_title": "The coast to the Moon, to scale",
+  "lab_fig_scale_cislunar": "Orbits and Earth to scale; the Moon drawn larger",
+  "lab_fig_moon_moves": "The Moon moves during the coast"
 }

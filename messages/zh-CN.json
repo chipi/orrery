@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "转移过程中的时间",
   "lab_fig_transfer_hint": "沿飞行轨迹滑动；刻度表示相等的时间间隔。",
   "lab_fig_at_arrival": "到达时的{body}",
-  "lab_fig_at_departure": "出发时的{body}"
+  "lab_fig_at_departure": "出发时的{body}",
+  "lab_fig_cislunar_title": "飞向月球的滑行，按比例",
+  "lab_fig_scale_cislunar": "轨道和地球按比例，月球画得更大",
+  "lab_fig_moon_moves": "滑行期间月球在移动"
 }

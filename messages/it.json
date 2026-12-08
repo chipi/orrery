@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "Tempo lungo il trasferimento",
   "lab_fig_transfer_hint": "Scorri lungo il volo; i segni indicano tempi uguali.",
   "lab_fig_at_arrival": "{body} all'arrivo",
-  "lab_fig_at_departure": "{body} alla partenza"
+  "lab_fig_at_departure": "{body} alla partenza",
+  "lab_fig_cislunar_title": "Il volo inerziale verso la Luna, in scala",
+  "lab_fig_scale_cislunar": "Orbite e Terra in scala; la Luna più grande",
+  "lab_fig_moon_moves": "La Luna si muove durante il volo"
 }

@@ -462,6 +462,29 @@ test.describe('/lab step 5 transfer (2026-12-08)', () => {
   });
 });
 
+test.describe('/lab step 5 cislunar (2026-12-08)', () => {
+  test('Earth to the Moon: the Moon moves 62.5° during the coast, Apollo 11 beside it, and the scrub meets the Moon', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=reach-the-moon');
+    const fig = page.locator('figure.ff:has(.ci-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /6,578 km → 372,126 km, 4\.75 d\. .*62\.5°\. Apollo 11 3\.04 d · Δv 3\.18 km\/s/,
+    );
+    await expect(fig.locator('.ff__foot')).toContainText('Apollo 11 timeline');
+    const scrub = fig.locator('.ci-scrub');
+    await scrub.fill('0');
+    await expect(fig.locator('.ff__readouts')).toContainText('6,578 km');
+    await scrub.fill('1');
+    await expect(fig.locator('.ff__readouts')).toContainText('4.75 d');
+    await expect(fig.locator('.ff__readouts')).toContainText('372,126 km');
+    // single-digit km: the kernel converges the Moon distance and the coast time to a few km
+    await expect(fig.locator('.ff__readouts')).toContainText(/Distance from Moon \D*\d(\.\d+)? km/);
+  });
+});
+
 test.describe('/lab step 4 curves (2026-12-08)', () => {
   test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
     page,

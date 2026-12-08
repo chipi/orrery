@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "الزمن على امتداد الانتقال",
   "lab_fig_transfer_hint": "حرّك المؤشر على امتداد الرحلة؛ تحدد العلامات فترات زمنية متساوية.",
   "lab_fig_at_arrival": "{body} عند الوصول",
-  "lab_fig_at_departure": "{body} عند المغادرة"
+  "lab_fig_at_departure": "{body} عند المغادرة",
+  "lab_fig_cislunar_title": "الانسياب نحو القمر، بمقياس رسم",
+  "lab_fig_scale_cislunar": "المدارات والأرض بمقياس رسم؛ القمر مرسوم أكبر",
+  "lab_fig_moon_moves": "القمر يتحرك أثناء الانسياب"
 }

@@ -158,7 +158,18 @@ the full gates. A step does not start until the one before it is green.
   32.7 km/s, the proposal's number). Kernel: r1/r2, μ, flight time, both Δv and the bodies' names,
   additive. Not done from §2.6: Mars 2020's flown transfer as a dashed ellipse (needs real-date
   positions, not the circular model) and dragging the arrival point.
-- **Next:** launch-window and cislunar-eci on the same scene.
+- **`cislunar-eci` (done).** Earth-centred and to scale: the Moon's orbit, the coast from the
+  200 km parking orbit to the Moon's distance with day ticks, the Moon hollow at TLI, a dot a day
+  and solid at arrival with the angle it moves (62.5°), LOI's Δv at arrival; a ×200 lens over
+  perigee shows the limb, the parking orbit (207 km), the coast leaving it and the TLI arrow. A
+  time slider moves the craft and the Moon together: elapsed, distance from Earth, speed and
+  distance from the Moon (4 km at arrival: the kernel's coast time comes from the second-to-last
+  iteration of its Moon-distance loop, so the craft misses by a few km; left as is). Apollo 11's flown coast beside it as a readout: 3.04 d
+  (R5, new in the code: TLI cutoff GET 002:50:03.03 to LOI ignition 075:49:50.37, re-read
+  2026-12-08) at Δv 3.18 km/s (R3). The Moon is drawn larger than scale (footer says so). Not
+  done from §2.7: the lunar sphere of influence (unsourced), the burn arc and the escape-speed
+  margin, the free-return shape.
+- **Next:** launch-window on the same scene.
 
 Also scheduled, from section 4 decision 4 of the review page: an audit of how the 25 goal header
 illustrations (`static/images/illustrations`, `illustration.ts`) were made, against the "all our own

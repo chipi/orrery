@@ -4127,5 +4127,8 @@
   "lab_fig_scrub_aria": "स्थानांतरण के दौरान समय",
   "lab_fig_transfer_hint": "उड़ान के साथ स्लाइड करें; निशान बराबर समय के अंतराल दिखाते हैं।",
   "lab_fig_at_arrival": "आगमन पर {body}",
-  "lab_fig_at_departure": "प्रस्थान पर {body}"
+  "lab_fig_at_departure": "प्रस्थान पर {body}",
+  "lab_fig_cislunar_title": "चंद्रमा तक इंजन-बंद उड़ान, पैमाने के अनुसार",
+  "lab_fig_scale_cislunar": "कक्षाएँ और पृथ्वी पैमाने के अनुसार; चंद्रमा बड़ा दिखाया गया",
+  "lab_fig_moon_moves": "इंजन-बंद उड़ान में चंद्रमा खिसकता है"
 }

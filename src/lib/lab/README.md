@@ -16,6 +16,6 @@ The `/lab` Physics Lab UI (`routes/lab`, `routes/lab/callback`, `routes/dev/lab-
 - `FlightMapCanvas` + `flight-maps.ts` (whole-mission schematic per goal) vs the per-formula heroes `FigureRenderer` picks from a card's own `FigureSpec`.
 - `IllustrationFigure` + `illustration.ts` (generated art in the goal header) is a separate artifact from `FigureSpec`: it takes a `LabIllustration`, imports nothing from `figure-style.ts`, and never mounts in a card's figure slot.
 - A figure handle (the force-diagram's draggable arrow) writes the Card's own input through `onInput`, is a keyboard `role="slider"`, is skipped for a wired input (`lockedKeys`) and is absent when no `onInput` is passed (the Ask transcript). The spec names the input (`FigureSpec.drag`); the figure never computes physics: `massKg`/`accelMs2` come from the kernel.
-- Engines are fail-honest: invalid-wire, upstream-failed, unit-mismatch and cycles surface as such, never as a fake green result. Renderers keep `provenance.fidelity` registers visually distinct. User-facing strings are paraglide keys; canvas hero text is English by Lab convention.
+- Engines are fail-honest: invalid-wire, upstream-failed, unit-mismatch and cycles surface as such, never as a fake green result. Renderers keep `provenance.fidelity` registers visually distinct. User-facing strings are paraglide keys; canvas hero text is English by Lab convention, except the flight maps (`renderFlightMap` resolves their message keys per locale).
 
 Pointers: TA.md §"Physics Lab (v0.9)" · PRD-033 · RFC-037 · UXS-015 · ADR-090.

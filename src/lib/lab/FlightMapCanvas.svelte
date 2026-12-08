@@ -9,20 +9,29 @@
 
   Data (bodies, trajectory, events, filmstrip) comes from `flight-maps.ts`. Geometry is a
   schematic conic (distances compressed for legibility — stated on the honesty line); the
-  annotations are honest, kernel-computed numbers. Canvas text is English (Lab hero convention).
+  annotations are honest, kernel-computed numbers. Text arrives resolved for the reader's locale
+  (`renderFlightMap`); the canvas's own few words go through `translate`.
 -->
 <script lang="ts">
   import { createAnimateLoop, type AnimateLoop } from '$lib/three/animate-loop';
   import { prefersReducedMotion } from './hero-canvas';
   import { FIGURE_BG } from './figure-style';
-  import type { FlightMap, FlightBody, IconKind } from './flight-maps';
+  import type { IconKind, ShownFlightMap, Translate } from './flight-maps';
 
-  type Props = { flight: FlightMap; width?: number; height?: number };
-  let { flight, width = 960, height = 600 }: Props = $props();
+  type Props = {
+    flight: ShownFlightMap;
+    translate: Translate;
+    /** where an event's lesson step lives (an anchor), so a tap on its number jumps there */
+    stepHref?: (step: number) => string;
+    width?: number;
+    height?: number;
+  };
+  let { flight, translate, stepHref, width = 960, height = 600 }: Props = $props();
   const W = $derived(width);
   const H = $derived(height);
   const DPR = 2;
   const MAP_H = 452; // trajectory region; filmstrip below
+  const EDGE = 10; // the margin a label block keeps from the canvas edge
 
   const TEAL_RGB = '136,159,231';
   const GOLD_RGB = '255,200,80';
@@ -84,7 +93,7 @@
     ctx.restore();
   }
 
-  function body(ctx: CanvasRenderingContext2D, b: FlightBody): void {
+  function body(ctx: CanvasRenderingContext2D, b: ShownFlightMap['bodies'][number]): void {
     if (b.ring) {
       ctx.strokeStyle = 'rgba(136,159,231,0.32)'; // a3-keep: Lab figure art, palette review at the end
       ctx.lineWidth = 1;
@@ -346,7 +355,7 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = `rgba(${TEAL_RGB},0.6)`;
     ctx.font = "8px 'Space Mono', monospace";
-    ctx.fillText('SPACECRAFT CONFIGURATION — PHASE BY PHASE', 16, y0 + 14);
+    ctx.fillText(translate('lab.map.film-heading').toUpperCase(), 16, y0 + 14);
 
     const cells = flight.film;
     const cellW = (W - 32) / cells.length;
@@ -409,7 +418,10 @@
     }
   }
 
-  function limbSurface(ctx: CanvasRenderingContext2D, l: NonNullable<FlightMap['limb']>): void {
+  function limbSurface(
+    ctx: CanvasRenderingContext2D,
+    l: NonNullable<ShownFlightMap['limb']>,
+  ): void {
     const topY = l.cy - l.r; // apex of the surface arc
     const atmoPx = l.atmoPx ?? 90;
     // atmosphere band above the surface
@@ -435,7 +447,7 @@
       ctx.fillStyle = 'rgba(136,159,231,0.5)'; // a3-keep: Lab figure art, palette review at the end
       ctx.font = "7px 'Space Mono', monospace";
       ctx.textAlign = 'right';
-      ctx.fillText(`— ${l.atmoKm} km (Kármán)`, W - 20, topY - atmoPx + 3);
+      ctx.fillText(translate('lab.map.karman', { km: l.atmoKm }), W - 20, topY - atmoPx + 3);
     }
     // solid body below the surface
     const g = ctx.createLinearGradient(0, topY, 0, topY + 120);
@@ -496,7 +508,32 @@
       if (appear <= 0) return;
       ctx.globalAlpha = appear;
       const [dx, dy] = e.dot;
-      const [lx, ly] = e.at;
+      const [ax, ly] = e.at;
+      const right = e.align === 'right';
+      // Keep the whole label block on the canvas. A longer translation first wraps (the name at its
+      // last space that fits, the physics onto a line of its own); only if that is still too wide
+      // does the block slide inward.
+      const stepText = e.step !== undefined ? translate('lab.map.lesson-step', { n: e.step }) : '';
+      const room = right ? ax - EDGE : W - EDGE - ax;
+      ctx.font = "700 10.5px 'Space Mono', monospace";
+      const name = e.name.toUpperCase();
+      let names = [name];
+      if (ctx.measureText(name).width > room) {
+        const cut = [...name.matchAll(/ /g)]
+          .map((m) => m.index)
+          .filter((i) => ctx.measureText(name.slice(0, i)).width <= room)
+          .at(-1);
+        if (cut !== undefined) names = [name.slice(0, cut), name.slice(cut + 1)];
+      }
+      const nameW = Math.max(...names.map((x) => ctx.measureText(x).width));
+      const below = ly + (names.length - 1) * 13; // the baseline of the name's last line
+      ctx.font = "9px 'Space Mono', monospace";
+      const oneLine = `${e.met} · ${e.physics}`;
+      const lines = ctx.measureText(oneLine).width <= room ? [oneLine] : [e.met, e.physics];
+      const linesW = Math.max(...lines.map((x) => ctx.measureText(x).width));
+      ctx.font = "700 8.5px 'Space Mono', monospace";
+      const blockW = Math.max(nameW, linesW, ctx.measureText(stepText).width);
+      const lx = right ? Math.max(ax, EDGE + blockW) : Math.min(ax, W - EDGE - blockW);
       const rgb = e.burn ? GOLD_RGB : TEAL_RGB;
       ctx.strokeStyle = `rgba(${rgb},0.45)`;
       ctx.lineWidth = 1;
@@ -513,20 +550,19 @@
       ctx.font = "700 8px 'Space Mono', monospace";
       ctx.textAlign = 'center';
       ctx.fillText(String(e.n), dx, dy + 2.9);
-      const right = e.align === 'right';
       ctx.textAlign = right ? 'right' : 'left';
       ctx.fillStyle = `rgb(${rgb})`;
       ctx.font = "700 10.5px 'Space Mono', monospace";
-      ctx.fillText(e.name.toUpperCase(), lx, ly);
+      names.forEach((x, i) => ctx.fillText(x, lx, ly + i * 13));
       ctx.fillStyle = 'rgba(200,222,235,0.72)'; // a3-keep: Lab figure art, palette review at the end
       ctx.font = "9px 'Space Mono', monospace";
-      ctx.fillText(`${e.met} · ${e.physics}`, lx, ly + 12);
+      lines.forEach((x, i) => ctx.fillText(x, lx, below + 12 + i * 11));
       if (e.step !== undefined) {
         // Map→lesson connective tissue (FB4): each phase names the numbered
         // lesson rung below that computes it.
         ctx.fillStyle = `rgba(${GOLD_RGB},0.85)`;
         ctx.font = "700 8.5px 'Space Mono', monospace";
-        ctx.fillText(`↓ lesson step ${e.step}`, lx, ly + 23);
+        ctx.fillText(stepText, lx, below + 12 + lines.length * 11);
       }
     });
     ctx.globalAlpha = 1;
@@ -535,7 +571,7 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = `rgba(${TEAL_RGB},0.95)`;
     ctx.font = "700 17px 'Space Mono', monospace";
-    ctx.fillText(flight.title, 22, 34);
+    ctx.fillText(flight.title.toUpperCase(), 22, 34);
     ctx.fillStyle = 'rgba(200,222,235,0.6)'; // a3-keep: Lab figure art, palette review at the end
     ctx.font = "10px 'Space Mono', monospace";
     ctx.fillText(flight.subtitle, 22, 50);
@@ -546,7 +582,17 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = 'rgba(136,159,231,0.55)'; // a3-keep: Lab figure art, palette review at the end
     ctx.font = "7px 'Space Mono', monospace";
-    ctx.fillText(flight.honesty, 22, H - 8);
+    // a longer translation wraps onto a second line above, at the last space that fits
+    const room = W - 44;
+    let foot = [flight.honesty];
+    if (ctx.measureText(flight.honesty).width > room) {
+      const cut = [...flight.honesty.matchAll(/ /g)]
+        .map((m) => m.index)
+        .filter((i) => ctx.measureText(flight.honesty.slice(0, i)).width <= room)
+        .at(-1);
+      if (cut !== undefined) foot = [flight.honesty.slice(0, cut), flight.honesty.slice(cut + 1)];
+    }
+    foot.forEach((x, i) => ctx.fillText(x, 22, H - 8 - (foot.length - 1 - i) * 9));
   }
 
   $effect(() => {
@@ -577,8 +623,27 @@
   });
 </script>
 
-<div role="img" aria-label={flight.title}>
-  <canvas bind:this={canvas} width={W * DPR} height={H * DPR} class="flightmap"></canvas>
+<div class="flightmap-wrap">
+  <div role="img" aria-label={flight.title}>
+    <canvas bind:this={canvas} width={W * DPR} height={H * DPR} class="flightmap"></canvas>
+  </div>
+  <!-- Pointer targets over the event numbers, outside the image role; the event list under the
+       map carries the same links for keyboard and screen readers, so these stay out of the tab
+       order. -->
+  {#if stepHref}
+    {#each flight.events as e (e.n)}
+      {#if e.step !== undefined}
+        <a
+          class="flightmap-hit"
+          href={stepHref(e.step)}
+          tabindex="-1"
+          aria-hidden="true"
+          style:left="{(e.dot[0] / W) * 100}%"
+          style:top="{(e.dot[1] / H) * 100}%"
+        ></a>
+      {/if}
+    {/each}
+  {/if}
 </div>
 
 <style>
@@ -589,13 +654,20 @@
     background: #04040c;
     border-radius: 8px;
   }
-  /* Mobile (UX review): shrinking the 960px chart to ~355px makes its 9px
-     annotations unreadable. Below 640px the canvas keeps a legible minimum
-     width and the wrapper (Notebook .nb__flightmap) scrolls horizontally. */
-  @media (max-width: 640px) {
-    .flightmap {
-      width: 720px;
-      max-width: none;
-    }
+  .flightmap-wrap {
+    position: relative;
   }
+  .flightmap-hit {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+  }
+  .flightmap-hit:hover {
+    box-shadow: 0 0 0 2px rgba(255, 200, 80, 0.6); /* a3-keep: Lab figure art, the map's gold */
+  }
+  /* Phones: the map is fitted to the width as an overview; its events are readable in the list
+     under it (Notebook .nb__events), so the chart no longer scrolls sideways (operator,
+     2026-12-08, flight-map proposal 2). */
 </style>

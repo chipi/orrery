@@ -40,7 +40,8 @@
   import { illustrationFor } from './illustration';
   import { composeReportCard, downloadBlob, type ReportCardLine } from './report-card';
   import { assetUrl } from '$lib/asset-url';
-  import { getFlightMap } from './flight-maps';
+  import { getFlightMap, renderFlightMap } from './flight-maps';
+  import { getLocale } from '$lib/paraglide/runtime';
   import { dataLoadFailed } from '$lib/data/core';
 
   type Props = {
@@ -127,7 +128,19 @@
   const computed = $derived(recomputeNotebook(cells, REGISTRY, injectedInputs));
 
   /** The capstone/milestone GRAND HERO — a whole-mission flight map, shown atop the notebook. */
-  const flightMap = $derived(restored ? null : getFlightMap(goal.id));
+  // phones: the map's event list opens by default (the map is an overview there)
+  let narrow = $state(false);
+  $effect(() => {
+    const mq = window.matchMedia('(max-width: 640px)');
+    narrow = mq.matches;
+    const on = (e: MediaQueryListEvent): void => {
+      narrow = e.matches;
+    };
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  });
+  const flightMapData = $derived(restored ? null : getFlightMap(goal.id));
+  const flightMap = $derived(flightMapData ? renderFlightMap(flightMapData, t, getLocale()) : null);
 
   // First client load: an incoming ?nb= share link overrides the goal seed and
   // becomes a custom notebook. Post-hydration so SSR and first render agree. We do
@@ -564,8 +577,29 @@
     {/if}
     {#if flightMap}
       <figure class="nb__flightmap">
-        <FlightMapCanvas flight={flightMap} />
+        <FlightMapCanvas flight={flightMap} translate={t} stepHref={(s) => `#nb-step-${s}`} />
       </figure>
+      <!-- The map's events as text: open on phones (the map is an overview there), folded on
+           wider screens; the keyboard and screen-reader path to the lesson-step links. -->
+      <details class="nb__events" open={narrow}>
+        <summary>{t('lab.map.events-heading', { n: flightMap.events.length })}</summary>
+        <ol>
+          {#each flightMap.events as e (e.n)}
+            <li class:nb__ev--burn={e.burn}>
+              <span class="nb__ev-n" aria-hidden="true">{e.n}</span>
+              <span class="nb__ev-text">
+                <span class="nb__ev-name">{e.name}</span>
+                <span class="nb__ev-line">{e.met} · {e.physics}</span>
+                {#if e.step !== undefined}
+                  <a class="nb__ev-step" href="#nb-step-{e.step}">
+                    {t('lab.map.lesson-step', { n: e.step })}
+                  </a>
+                {/if}
+              </span>
+            </li>
+          {/each}
+        </ol>
+      </details>
     {/if}
     {#if loadError}
       <p class="nb__load-error" role="alert">{loadError}</p>
@@ -578,7 +612,7 @@
     {/if}
     <ol class="nb__steps" bind:this={stepsEl}>
       {#each cells as cell, i (cell.id)}
-        <li class="nb__step">
+        <li class="nb__step" id="nb-step-{i + 1}">
           <div class="nb__gutter" aria-hidden="true">
             <span class="nb__index">{i + 1}</span>
             {#if i < cells.length - 1}<span class="nb__rail"></span>{/if}
@@ -872,11 +906,76 @@
     overflow: hidden;
     box-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
   }
-  /* Pan the legible-width chart on small screens instead of shrinking it. */
-  @media (max-width: 640px) {
-    .nb__flightmap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+  .nb__events {
+    margin: 0 0 1rem;
+    font-size: var(--size-body);
+  }
+  .nb__events > summary {
+    cursor: pointer;
+    color: var(--color-text-label);
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .nb__events ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .nb__events li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+  .nb__ev-n {
+    flex: none;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    font: 700 0.75rem var(--font-mono);
+    background: var(--color-state);
+    color: var(--color-bg);
+  }
+  .nb__ev--burn .nb__ev-n {
+    background: var(--color-gold);
+  }
+  .nb__ev-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .nb__ev-name {
+    font-weight: 600;
+  }
+  .nb__ev-line {
+    color: var(--color-text-label);
+    overflow-wrap: anywhere;
+  }
+  .nb__ev-step {
+    color: var(--color-gold);
+    min-height: 24px;
+  }
+  /* A step reached from the map flashes once (no motion when the reader asks for none). */
+  .nb__step:target {
+    scroll-margin-top: 5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .nb__step:target {
+      animation: nb-step-flash 1.6s ease-out;
+    }
+  }
+  @keyframes nb-step-flash {
+    from {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 70%, transparent);
+    }
+    to {
+      box-shadow: 0 0 0 3px transparent;
     }
   }
 

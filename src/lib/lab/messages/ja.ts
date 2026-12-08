@@ -1010,6 +1010,8 @@ const messages: Record<string, string> = {
   lab_fig_turn: "偏向角",
   lab_fig_type_line: "タイプI | タイプII",
   lab_fig_unreachable: "到達不能",
+  lab_fig_voyager2_at: "{planet}での Voyager 2",
+  lab_fig_voyager2_flown: "実際の Voyager 2（JPL Horizons）",
   lab_fig_window_hint: "日付をスライドしてください。2つの角が一致する所でウィンドウが開きます。",
   lab_fig_window_title: "実際の日付での打ち上げウィンドウ",
   lab_fig_windows: "ウィンドウ",

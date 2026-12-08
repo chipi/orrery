@@ -4255,5 +4255,7 @@
   "lab_fig_gtrack_hint": "Slide through three orbits: each lap crosses the equator farther west, because the Earth has turned beneath it.",
   "lab_f_escverd_err_earth": "Not enough to leave Earth from low orbit, let alone the Sun.",
   "lab_f_escverd_err_short": "The orbit falls short of the next planet on the tour, and you stay bound to the Sun.",
-  "lab_assume_burn_from_leo": "The burn is made at the lowest point of a 200 km parking orbit (the Oberth effect)"
+  "lab_assume_burn_from_leo": "The burn is made at the lowest point of a 200 km parking orbit (the Oberth effect)",
+  "lab_fig_voyager2_flown": "Voyager 2 as flown (JPL Horizons)",
+  "lab_fig_voyager2_at": "Voyager 2 at {planet}"
 }

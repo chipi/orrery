@@ -1010,6 +1010,8 @@ const messages: Record<string, string> = {
   lab_fig_turn: "Ablenkung",
   lab_fig_type_line: "Typ I | Typ II",
   lab_fig_unreachable: "Unerreichbar",
+  lab_fig_voyager2_at: "Voyager 2 bei {planet}",
+  lab_fig_voyager2_flown: "Voyager 2 wie geflogen (JPL Horizons)",
   lab_fig_window_hint: "Schiebe durch die Daten; ein Fenster öffnet sich, wo die Winkel sich treffen.",
   lab_fig_window_title: "Startfenster an echten Daten",
   lab_fig_windows: "Fenster",

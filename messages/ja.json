@@ -4255,5 +4255,7 @@
   "lab_fig_gtrack_hint": "3周に沿ってスライドしてください。地球が下で回るため、周回ごとに赤道を横切る位置が西へずれます。",
   "lab_f_escverd_err_earth": "低軌道から地球を離れるにも足りません。太陽ならなおさらです。",
   "lab_f_escverd_err_short": "この軌道は旅の次の惑星に届かず、太陽に束縛されたままです。",
-  "lab_assume_burn_from_leo": "燃焼は高度200 kmの駐機軌道の最低点で行います（オーベルト効果）"
+  "lab_assume_burn_from_leo": "燃焼は高度200 kmの駐機軌道の最低点で行います（オーベルト効果）",
+  "lab_fig_voyager2_flown": "実際の Voyager 2（JPL Horizons）",
+  "lab_fig_voyager2_at": "{planet}での Voyager 2"
 }

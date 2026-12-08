@@ -564,6 +564,9 @@ export type FigureSpec = FigureBase &
         }[];
         stoppedAtLabelKey?: string;
         escapes: boolean;
+        // Optional (item 12): Voyager 2's speed around the Sun before and after each of its four
+        // flybys, read just outside each planet's sphere of influence (JPL Horizons).
+        voyager2?: { planetLabelKey: string; rAu: number; vInKms: number; vOutKms: number }[];
       }
   );
 

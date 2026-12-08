@@ -1010,6 +1010,8 @@ const messages: Record<string, string> = {
   lab_fig_turn: "Desvio",
   lab_fig_type_line: "Tipo I | Tipo II",
   lab_fig_unreachable: "Inalcançável",
+  lab_fig_voyager2_at: "Voyager 2 em {planet}",
+  lab_fig_voyager2_flown: "Voyager 2 como voou (JPL Horizons)",
   lab_fig_window_hint: "Deslize pelas datas; uma janela se abre onde os dois ângulos se encontram.",
   lab_fig_window_title: "Janelas de lançamento em datas reais",
   lab_fig_windows: "Janelas",

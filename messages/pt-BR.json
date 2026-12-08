@@ -4255,5 +4255,7 @@
   "lab_fig_gtrack_hint": "Deslize por três órbitas: cada volta cruza o equador mais a oeste, porque a Terra girou por baixo.",
   "lab_f_escverd_err_earth": "Insuficiente para deixar a Terra a partir de órbita baixa, quanto mais o Sol.",
   "lab_f_escverd_err_short": "A órbita não alcança o próximo planeta do tour, e você continua preso ao Sol.",
-  "lab_assume_burn_from_leo": "A queima é feita no ponto mais baixo de uma órbita de estacionamento de 200 km (efeito Oberth)"
+  "lab_assume_burn_from_leo": "A queima é feita no ponto mais baixo de uma órbita de estacionamento de 200 km (efeito Oberth)",
+  "lab_fig_voyager2_flown": "Voyager 2 como voou (JPL Horizons)",
+  "lab_fig_voyager2_at": "Voyager 2 em {planet}"
 }

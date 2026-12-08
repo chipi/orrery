@@ -30,7 +30,10 @@
   const AU_TICKS = [1, 2, 5, 10, 20, 40];
 
   const provenanceText = $derived(
-    `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
+    [
+      ...(figure.voyager2 ? [t('lab.fig.voyager2-flown')] : []),
+      `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
+    ].join(' · '),
   );
   const assumptionsText = $derived(
     figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
@@ -60,6 +63,10 @@
             (f) => `${t(f.planetLabelKey)}: ${kms(f.vInKms)} → ${kms(f.vOutKms)}`,
           ),
           outcome,
+          ...(figure.voyager2 ?? []).map(
+            (f) =>
+              `${t('lab.fig.voyager2-at', { planet: t(f.planetLabelKey) })}: ${kms(f.vInKms)} → ${kms(f.vOutKms)}`,
+          ),
         ].join('. '),
   );
 
@@ -77,7 +84,9 @@
     const top = 22;
     const right = w - 12;
     const plotW = Math.max(40, right - left);
-    const axisY = h - AXIS_X_H - 16;
+    // a phone keeps a line under the axis for the Voyager 2 legend
+    const legendBelow = narrow && !!figure.voyager2;
+    const axisY = h - AXIS_X_H - 16 - (legendBelow ? 18 : 0);
     const plotH = Math.max(40, axisY - top);
     const X = (au: number): number => left + axisPos(au, R_MIN, R_MAX, plotW, true);
     const Y = (v: number): number => axisY - axisPos(v, 0, yMax, plotH);
@@ -150,6 +159,50 @@
     });
     ctx.stroke();
 
+    // Voyager 2 as flown (JPL Horizons): its speed before and after each flyby, a hollow
+    // diamond joined to a filled one, under the model's tour. Neptune slowed it (it passed over
+    // the pole to reach Triton), which a best-turn tour cannot show.
+    const v2Boxes: { x0: number; x1: number; y0: number; y1: number }[] = [];
+    if (figure.voyager2 && progress >= 1) {
+      const diamond = (x: number, y: number, fill: boolean): void => {
+        ctx.beginPath();
+        ctx.moveTo(x, y - 4.5);
+        ctx.lineTo(x + 4.5, y);
+        ctx.lineTo(x, y + 4.5);
+        ctx.lineTo(x - 4.5, y);
+        ctx.closePath();
+        if (fill) ctx.fill();
+        ctx.stroke();
+      };
+      ctx.strokeStyle = r.cool;
+      ctx.fillStyle = r.cool;
+      ctx.lineWidth = 1.4;
+      for (const f of figure.voyager2) {
+        const x = X(f.rAu) + 7;
+        ctx.setLineDash([2, 2]);
+        ctx.beginPath();
+        ctx.moveTo(x, Y(f.vInKms));
+        ctx.lineTo(x, Y(f.vOutKms));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        diamond(x, Y(f.vInKms), false);
+        diamond(x, Y(f.vOutKms), true);
+        for (const v of [f.vInKms, f.vOutKms])
+          v2Boxes.push({ x0: x - 6, x1: x + 6, y0: Y(v) - 6, y1: Y(v) + 6 });
+      }
+      // legend: bottom right on a wide plot, under the escape curve where it is empty; on a
+      // phone the gains stack down to the axis, so it takes its own line under the plot
+      ctx.font = sceneFont(11);
+      const label = t('lab.fig.voyager2-flown');
+      const lw = ctx.measureText(label).width;
+      const lx = legendBelow ? 18 : right - lw - 4;
+      const ly = legendBelow ? axisY + 34 : axisY - 8;
+      diamond(lx - 10, ly - 4, true);
+      ctx.fillStyle = r.cool;
+      ctx.textAlign = 'left';
+      ctx.fillText(label, lx, ly);
+    }
+
     // Each flyby: a dot at the top of its step, the planet's name above it and the gain below the
     // step. The outer planets sit close on a phone, so a label that would overlap one already
     // placed moves a line further out (names up, gains down) until it is clear.
@@ -157,7 +210,7 @@
     ctx.font = sceneFont(11);
     ctx.textAlign = 'center';
     const LINE = 13;
-    const placed: { x0: number; x1: number; y0: number; y1: number }[] = [];
+    const placed: { x0: number; x1: number; y0: number; y1: number }[] = [...v2Boxes];
     const place = (text: string, x: number, baseY: number, dir: 1 | -1): [number, number] => {
       const w2 = ctx.measureText(text).width / 2;
       const cx = Math.min(Math.max(x, left + w2), right - w2);
@@ -224,7 +277,7 @@
   provenance={provenanceText}
   assumptions={hideAssumptions ? '' : assumptionsText}
   {readouts}
-  aspect={narrow ? 1.05 : 1.5}
+  aspect={narrow ? (figure.voyager2 ? 0.96 : 1.05) : 1.5}
   hint={outcome}
 >
   {#snippet plot()}

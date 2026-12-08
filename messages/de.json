@@ -4255,5 +4255,7 @@
   "lab_fig_gtrack_hint": "Schiebe durch drei Umläufe: Jeder Umlauf kreuzt den Äquator weiter westlich, weil sich die Erde unter ihm gedreht hat.",
   "lab_f_escverd_err_earth": "Nicht genug, um die Erde aus niedriger Umlaufbahn zu verlassen, geschweige denn die Sonne.",
   "lab_f_escverd_err_short": "Die Bahn erreicht den nächsten Planeten der Tour nicht, und du bleibst an die Sonne gebunden.",
-  "lab_assume_burn_from_leo": "Der Brennvorgang erfolgt am tiefsten Punkt einer 200-km-Parkbahn (Oberth-Effekt)"
+  "lab_assume_burn_from_leo": "Der Brennvorgang erfolgt am tiefsten Punkt einer 200-km-Parkbahn (Oberth-Effekt)",
+  "lab_fig_voyager2_flown": "Voyager 2 wie geflogen (JPL Horizons)",
+  "lab_fig_voyager2_at": "Voyager 2 bei {planet}"
 }

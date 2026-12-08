@@ -1010,6 +1010,8 @@ const messages: Record<string, string> = {
   lab_fig_turn: "Afbuiging",
   lab_fig_type_line: "Type I | Type II",
   lab_fig_unreachable: "Onhaalbaar",
+  lab_fig_voyager2_at: "Voyager 2 bij {planet}",
+  lab_fig_voyager2_flown: "Voyager 2 zoals gevlogen (JPL Horizons)",
   lab_fig_window_hint: "Schuif door de data; een venster opent waar de twee hoeken samenkomen.",
   lab_fig_window_title: "Lanceervensters op echte data",
   lab_fig_windows: "Vensters",

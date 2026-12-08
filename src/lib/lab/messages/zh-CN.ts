@@ -1010,6 +1010,8 @@ const messages: Record<string, string> = {
   lab_fig_turn: "偏转角",
   lab_fig_type_line: "I 型 | II 型",
   lab_fig_unreachable: "不可达",
+  lab_fig_voyager2_at: "Voyager 2 在{planet}",
+  lab_fig_voyager2_flown: "Voyager 2 实际（JPL Horizons）",
   lab_fig_window_hint: "在日期间滑动；两个角度相遇处即为一个窗口。",
   lab_fig_window_title: "真实日期上的发射窗口",
   lab_fig_windows: "窗口",

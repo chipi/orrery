@@ -352,6 +352,16 @@ named anywhere. Open for the operator:
 4. Two stale comments: `src/lib/lab/illustration.ts:11` ("empty until the operator approves") and
    `src/routes/colophon/+page.svelte:475` ("empty at v0.9 ship").
 
+## Item 12: Voyager 2 from JPL Horizons, done 2026-12-08
+
+`scripts/data/fetch-voyager2-flybys.mjs` → `src/lib/physics/voyager2-flybys.data.ts`: Voyager 2
+(-32) and each planet as daily heliocentric vectors from Horizons; speed read on the last day
+outside the planet's sphere of influence (r·(GM_p/GM_sun)^(2/5), both GMs from Horizons) before
+and the first day outside after. Jupiter 10.43 → 19.43 km/s, Saturn 15.63 → 20.32, Uranus 17.90 →
+19.69, Neptune 18.87 → 16.69 (slowed: the pass over the pole to Triton). Drawn on the tour
+staircase (assist-chain and escape-verdict cards) as diamonds with a "Voyager 2 as flown (JPL
+Horizons)" legend.
+
 ## Not done: the running list (for the end)
 
 Kept up to date as steps land; each line says why it is not done. Nothing here is hidden in a

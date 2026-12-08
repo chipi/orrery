@@ -4255,5 +4255,7 @@
   "lab_fig_gtrack_hint": "세 궤도를 따라 밀어 보십시오. 지구가 아래에서 자전했기 때문에 한 바퀴마다 적도를 더 서쪽에서 지납니다.",
   "lab_f_escverd_err_earth": "저궤도에서 지구를 떠나기에도 부족합니다. 태양은 말할 것도 없습니다.",
   "lab_f_escverd_err_short": "이 궤도는 여정의 다음 행성에 닿지 못하고 태양에 속박된 채로 남습니다.",
-  "lab_assume_burn_from_leo": "연소는 고도 200 km 주차 궤도의 가장 낮은 지점에서 이루어집니다 (오베르트 효과)"
+  "lab_assume_burn_from_leo": "연소는 고도 200 km 주차 궤도의 가장 낮은 지점에서 이루어집니다 (오베르트 효과)",
+  "lab_fig_voyager2_flown": "실제 비행한 Voyager 2 (JPL Horizons)",
+  "lab_fig_voyager2_at": "{planet}에서의 Voyager 2"
 }

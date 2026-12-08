@@ -1010,6 +1010,8 @@ const messages: Record<string, string> = {
   lab_fig_turn: "मोड़",
   lab_fig_type_line: "प्रकार I | प्रकार II",
   lab_fig_unreachable: "पहुँच से बाहर",
+  lab_fig_voyager2_at: "Voyager 2, ग्रह {planet} पर",
+  lab_fig_voyager2_flown: "Voyager 2 वास्तविक उड़ान में (JPL Horizons)",
   lab_fig_window_hint: "तिथियों में स्लाइड करें; जहाँ दोनों कोण मिलते हैं वहाँ अवसर खुलता है।",
   lab_fig_window_title: "वास्तविक तिथियों पर प्रक्षेपण अवसर",
   lab_fig_windows: "अवसर",

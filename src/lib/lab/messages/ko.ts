@@ -1010,6 +1010,8 @@ const messages: Record<string, string> = {
   lab_fig_turn: "꺾임각",
   lab_fig_type_line: "유형 I | 유형 II",
   lab_fig_unreachable: "도달 불가",
+  lab_fig_voyager2_at: "{planet}에서의 Voyager 2",
+  lab_fig_voyager2_flown: "실제 비행한 Voyager 2 (JPL Horizons)",
   lab_fig_window_hint: "날짜를 따라 밀어 보십시오. 두 각도가 만나는 곳에서 창이 열립니다.",
   lab_fig_window_title: "실제 날짜의 발사 창",
   lab_fig_windows: "창",

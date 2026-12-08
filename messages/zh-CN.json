@@ -4255,5 +4255,7 @@
   "lab_fig_gtrack_hint": "在三圈轨道间滑动：每一圈穿过赤道的位置更偏西，因为地球在其下方转动了。",
   "lab_f_escverd_err_earth": "从近地轨道连离开地球都不够，更别说离开太阳。",
   "lab_f_escverd_err_short": "这条轨道到不了行程中的下一颗行星，你仍被太阳束缚。",
-  "lab_assume_burn_from_leo": "点火在 200 公里停泊轨道的最低点进行（奥伯特效应）"
+  "lab_assume_burn_from_leo": "点火在 200 公里停泊轨道的最低点进行（奥伯特效应）",
+  "lab_fig_voyager2_flown": "Voyager 2 实际（JPL Horizons）",
+  "lab_fig_voyager2_at": "Voyager 2 在{planet}"
 }

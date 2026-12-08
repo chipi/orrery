@@ -1010,6 +1010,8 @@ const messages: Record<string, string> = {
   lab_fig_turn: "Поворот",
   lab_fig_type_line: "Тип I | Тип II",
   lab_fig_unreachable: "Недостижимо",
+  lab_fig_voyager2_at: "Voyager 2 у планеты {planet}",
+  lab_fig_voyager2_flown: "Voyager 2 по факту (JPL Horizons)",
   lab_fig_window_hint: "Листайте даты; окно открывается там, где два угла совпадают.",
   lab_fig_window_title: "Стартовые окна на реальные даты",
   lab_fig_windows: "Окна",

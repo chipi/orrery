@@ -7,6 +7,14 @@ import { MU_SUN_KM3_S2, AU_TO_KM } from '../util/constants';
 import { ORBIT_BODY_IDS } from './shared';
 import { assistTour, tourTrace, SOLAR_ESCAPE_1AU_KMS } from '../mechanics/assist-tour';
 import { HELIO_ORBIT_AU } from '../util/heliocentric';
+import { VOYAGER2_FLYBYS } from '../voyager2-flybys.data';
+
+const voyager2 = VOYAGER2_FLYBYS.map((f) => ({
+  planetLabelKey: `lab.body.${f.planet}`,
+  rAu: f.rAu,
+  vInKms: f.vInKms,
+  vOutKms: f.vOutKms,
+}));
 
 // ─── M6 "leave the solar system" — escape velocity + gravity assist ──────────
 
@@ -442,6 +450,7 @@ export const escapeVerdict: FormulaDef<{
       })),
       stoppedAtLabelKey: tour.stoppedAt ? `lab.body.${tour.stoppedAt}` : undefined,
       escapes: tour.escapes,
+      voyager2,
     };
     const values: Record<string, Quantity> = {
       margin: { value: margin, units: 'km/s' },
@@ -580,6 +589,7 @@ export const assistChain: FormulaDef<{
         })),
         stoppedAtLabelKey: tour.stoppedAt ? `lab.body.${tour.stoppedAt}` : undefined,
         escapes: tour.escapes,
+        voyager2,
       },
     } satisfies FormulaResult;
   },

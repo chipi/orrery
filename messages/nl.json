@@ -4255,5 +4255,7 @@
   "lab_fig_gtrack_hint": "Schuif door drie banen: elke baan kruist de evenaar verder westelijk, omdat de Aarde eronder is doorgedraaid.",
   "lab_f_escverd_err_earth": "Onvoldoende om de Aarde vanuit een lage baan te verlaten, laat staan de Zon.",
   "lab_f_escverd_err_short": "De baan bereikt de volgende planeet van de tocht niet, en je blijft aan de Zon gebonden.",
-  "lab_assume_burn_from_leo": "De brand vindt plaats in het laagste punt van een parkeerbaan van 200 km (Oberth-effect)"
+  "lab_assume_burn_from_leo": "De brand vindt plaats in het laagste punt van een parkeerbaan van 200 km (Oberth-effect)",
+  "lab_fig_voyager2_flown": "Voyager 2 zoals gevlogen (JPL Horizons)",
+  "lab_fig_voyager2_at": "Voyager 2 bij {planet}"
 }

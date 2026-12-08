@@ -1010,6 +1010,8 @@ const messages: Record<string, string> = {
   lab_fig_turn: "الانعطاف",
   lab_fig_type_line: "النوع I | النوع II",
   lab_fig_unreachable: "لا يمكن بلوغه",
+  lab_fig_voyager2_at: "Voyager 2 عند الكوكب {planet}",
+  lab_fig_voyager2_flown: "Voyager 2 كما طارت فعليًا (JPL Horizons)",
   lab_fig_window_hint: "حرّك عبر التواريخ؛ تُفتح النافذة حيث تلتقي الزاويتان.",
   lab_fig_window_title: "نوافذ الإطلاق في تواريخ حقيقية",
   lab_fig_windows: "النوافذ",

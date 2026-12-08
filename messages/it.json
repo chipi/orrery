@@ -4255,5 +4255,7 @@
   "lab_fig_gtrack_hint": "Scorri tra tre orbite: ogni giro attraversa l'equatore più a ovest, perché la Terra è ruotata sotto di esso.",
   "lab_f_escverd_err_earth": "Non basta per lasciare la Terra dall'orbita bassa, figurarsi il Sole.",
   "lab_f_escverd_err_short": "L'orbita non raggiunge il pianeta successivo del tour, e resti legato al Sole.",
-  "lab_assume_burn_from_leo": "L'accensione avviene nel punto più basso di un'orbita di parcheggio a 200 km (effetto Oberth)"
+  "lab_assume_burn_from_leo": "L'accensione avviene nel punto più basso di un'orbita di parcheggio a 200 km (effetto Oberth)",
+  "lab_fig_voyager2_flown": "Voyager 2 come ha volato (JPL Horizons)",
+  "lab_fig_voyager2_at": "Voyager 2 a {planet}"
 }

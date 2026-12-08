@@ -1010,6 +1010,8 @@ const messages: Record<string, string> = {
   lab_fig_turn: "Скретање",
   lab_fig_type_line: "Тип I | Тип II",
   lab_fig_unreachable: "Недостижно",
+  lab_fig_voyager2_at: "Voyager 2 код планете {planet}",
+  lab_fig_voyager2_flown: "Voyager 2 како је летела (JPL Horizons)",
   lab_fig_window_hint: "Клизи кроз датуме; прозор се отвара где се два угла поклопе.",
   lab_fig_window_title: "Лансирни прозори на стварне датуме",
   lab_fig_windows: "Прозори",

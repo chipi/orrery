@@ -11,9 +11,11 @@ import {
   simulateLiftingEntry,
   liftCorridor,
   solveEntryBankForRange,
+  ENTRY_ALT_M,
 } from '../systems/entry-steering';
 import { ENGINE_REGISTRY, getEngineMeta } from '../propulsion/engine-registry';
 import { REFERENCE_CASES } from '../reference-cases';
+import { MU_EARTH_M3_S2, R_EARTH_M } from '../ascent/ascent-physics-constants';
 import { G0 } from '../util/constants';
 
 /**
@@ -333,7 +335,8 @@ export const entrySteering: FormulaDef<{
         assumptions: ['lab.assume.two-dof-entry'],
       } satisfies FormulaResult;
     }
-    const V0 = 11000; // lunar-return entry speed
+    // lunar return: Apollo 11's flown entry speed, 36,194 ft/s (R3)
+    const V0 = REFERENCE_CASES.apollo11.values.entrySpeed.value * 1000;
     const BC = 400; // ballistic coefficient (Apollo-class capsule, kg/m²)
     const TARGET_G = 6;
     const lift = liftCorridor({
@@ -480,7 +483,8 @@ export const entryRangeControl: FormulaDef<{
         assumptions: ['lab.assume.two-dof-entry'],
       } satisfies FormulaResult;
     }
-    const V0 = 7820; // LEO-return entry speed
+    // return from low orbit: the circular speed at the entry interface, from Earth's GM
+    const V0 = Math.sqrt(MU_EARTH_M3_S2 / (R_EARTH_M + ENTRY_ALT_M));
     const BC = 400; // Apollo-class capsule ballistic coefficient (kg/m²)
     const dyn = { entryVelocityMs: V0, entryAngleDeg, liftToDrag, ballisticCoeff: BC };
     const solve = solveEntryBankForRange(dyn, targetRangeKm * 1000);

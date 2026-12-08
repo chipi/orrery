@@ -84,7 +84,8 @@ export interface LiftingEntryResult {
   trajectory: EntrySample[];
 }
 
-const ENTRY_ALT_M = 122_000; // entry interface
+/** Entry interface: Apollo's 400,000 ft (NASA MSC Internal Note 70-FM-20, R3). */
+export const ENTRY_ALT_M = 400_000 * 0.3048;
 const CAPTURE_SPEED_MS = 400; // aerodynamic phase ends here (hand off to chutes)
 
 /**

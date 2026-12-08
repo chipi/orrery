@@ -4175,5 +4175,12 @@
   "lab_fig_next_new": "Próxima luna nueva",
   "lab_fig_not_to_scale": "Sin escala",
   "lab_fig_moon_scale": "Iluminada desde la dirección real del Sol y girada por la libración; mares y cráteres del gazetteer de la IAU; norte arriba",
-  "lab_fig_moon_hint": "Desliza por el mes: la línea de sombra se mueve y la cara se inclina un poco (libración)."
+  "lab_fig_moon_hint": "Desliza por el mes: la línea de sombra se mueve y la cara se inclina un poco (libración).",
+  "lab_fig_sky_title": "{planet} desde arriba y vista desde la Tierra",
+  "lab_fig_evening_star": "Lucero vespertino: al este del Sol",
+  "lab_fig_morning_star": "Lucero matutino: al oeste del Sol",
+  "lab_fig_angle_from_sun": "Ángulo respecto al Sol",
+  "lab_fig_next_greatest": "Próxima mayor elongación",
+  "lab_fig_scale_sky": "Órbitas a escala, planetas en su posición real (elementos JPL); tamaños del Sol y planetas sin escala",
+  "lab_fig_sky_hint": "Desliza por los meses: el planeta se abre hasta su ángulo máximo y vuelve."
 }

@@ -4175,5 +4175,12 @@
   "lab_fig_next_new": "Prossima luna nuova",
   "lab_fig_not_to_scale": "Non in scala",
   "lab_fig_moon_scale": "Illuminata dalla vera direzione del Sole, ruotata dalla librazione; mari e crateri dal gazetteer IAU; nord in alto",
-  "lab_fig_moon_hint": "Scorri lungo il mese: la linea d'ombra si sposta e la faccia si inclina un poco (librazione)."
+  "lab_fig_moon_hint": "Scorri lungo il mese: la linea d'ombra si sposta e la faccia si inclina un poco (librazione).",
+  "lab_fig_sky_title": "{planet} dall'alto e vista dalla Terra",
+  "lab_fig_evening_star": "Stella della sera: a est del Sole",
+  "lab_fig_morning_star": "Stella del mattino: a ovest del Sole",
+  "lab_fig_angle_from_sun": "Angolo dal Sole",
+  "lab_fig_next_greatest": "Prossima massima elongazione",
+  "lab_fig_scale_sky": "Orbite in scala, pianeti dove sono davvero (elementi JPL); dimensioni di Sole e pianeti non in scala",
+  "lab_fig_sky_hint": "Scorri tra i mesi: il pianeta si allarga fino all'angolo massimo e torna indietro."
 }

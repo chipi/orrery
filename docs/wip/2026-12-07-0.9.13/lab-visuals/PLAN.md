@@ -243,4 +243,16 @@ other maria and crater coordinates. A figure shows no number that is not yet sou
   against an almanac). A date slider (±30 days) writes the card's date. The old `drawMoon` glyph
   (invented mare ellipses) is gone.
 - Not done from §2.11: earthshine, the axis position angle (north is lunar north, up).
-- Next: `sky-chart` (Venus elongation) on the same sphere.
+- **`sky-chart` (done).** `ElongationCanvas`: Sun, Earth and the planet from above, orbits to
+  scale and both planets where they are on the date (JPL elements: `heliocentric`, `orbitPath`);
+  the Sun and planet sight lines from Earth with the angle; for an inner planet the tangent sight
+  line (the widest swing from today's distances) with its right angle; the phase on the lit sphere
+  from the Sun-planet-Earth angle, lit on the Sun's side; readouts: the angle, the lit fraction and
+  the next greatest elongation (date to the day, angle; found from the same ephemeris, tested:
+  Venus 2026-08-14, 45.9° east; then 2027-01-03, 46.9° west). Date slider ±292 days. The kernel's
+  `PLANET_ECCENTRICITY` table (Saturn 0.0565, not JPL's 0.0539) now comes from the JPL elements
+  (`eccentricity()`, operator rule). Older documents keep the dome sketch.
+- Not done from §2.14: the horizon view at dusk (altitude needs an observer's latitude and time).
+- Translations awaiting native review (item 13): ko "저녁별" (the repo's other ko text has
+  "개밥바라기"); ja, nl "libration" (no earlier term); ja/ko/ru `lab_fig_sky_title` recast by me so
+  `{planet}` appears once and is not declined.

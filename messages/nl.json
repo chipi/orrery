@@ -4175,5 +4175,12 @@
   "lab_fig_next_new": "Volgende nieuwe maan",
   "lab_fig_not_to_scale": "Niet op schaal",
   "lab_fig_moon_scale": "Verlicht vanuit de echte richting van de Zon, gedraaid door de libratie; maria en kraters uit de IAU-gazetteer; noord boven",
-  "lab_fig_moon_hint": "Schuif door de maand: de schaduwlijn beweegt en het gezicht kantelt een beetje (libratie)."
+  "lab_fig_moon_hint": "Schuif door de maand: de schaduwlijn beweegt en het gezicht kantelt een beetje (libratie).",
+  "lab_fig_sky_title": "{planet} van boven en gezien vanaf de Aarde",
+  "lab_fig_evening_star": "Avondster: oostelijk van de Zon",
+  "lab_fig_morning_star": "Morgenster: westelijk van de Zon",
+  "lab_fig_angle_from_sun": "Hoek met de Zon",
+  "lab_fig_next_greatest": "Volgende grootste elongatie",
+  "lab_fig_scale_sky": "Banen op schaal, planeten op hun echte plek (JPL-elementen); grootte van Zon en planeten niet",
+  "lab_fig_sky_hint": "Schuif door de maanden: de planeet zwaait uit tot zijn grootste hoek en terug."
 }

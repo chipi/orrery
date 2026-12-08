@@ -4175,5 +4175,12 @@
   "lab_fig_next_new": "Next new Moon",
   "lab_fig_not_to_scale": "Not to scale",
   "lab_fig_moon_scale": "Lit from the Sun's real direction, turned by the libration; maria and craters from the IAU gazetteer; north up",
-  "lab_fig_moon_hint": "Slide through the month: the shadow line moves, and the face tilts a little (libration)."
+  "lab_fig_moon_hint": "Slide through the month: the shadow line moves, and the face tilts a little (libration).",
+  "lab_fig_sky_title": "{planet} from above, and as seen from Earth",
+  "lab_fig_evening_star": "Evening star: east of the Sun",
+  "lab_fig_morning_star": "Morning star: west of the Sun",
+  "lab_fig_angle_from_sun": "Angle from the Sun",
+  "lab_fig_next_greatest": "Next greatest elongation",
+  "lab_fig_scale_sky": "Orbits to scale, planets where they really are (JPL elements); Sun and planet sizes not to scale",
+  "lab_fig_sky_hint": "Slide through the months: the planet swings out to its widest angle and back."
 }

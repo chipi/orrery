@@ -4175,5 +4175,12 @@
   "lab_fig_next_new": "다음 삭",
   "lab_fig_not_to_scale": "축척 아님",
   "lab_fig_moon_scale": "태양의 실제 방향에서 비추고 칭동만큼 회전. 바다와 크레이터는 IAU 지명집 기준. 북쪽이 위",
-  "lab_fig_moon_hint": "한 달을 따라 밀어 보십시오. 그림자 선이 움직이고 달 표면이 조금 기웁니다(칭동)."
+  "lab_fig_moon_hint": "한 달을 따라 밀어 보십시오. 그림자 선이 움직이고 달 표면이 조금 기웁니다(칭동).",
+  "lab_fig_sky_title": "{planet}: 위에서 본 모습과 지구에서 본 모습",
+  "lab_fig_evening_star": "저녁별: 태양의 동쪽",
+  "lab_fig_morning_star": "샛별: 태양의 서쪽",
+  "lab_fig_angle_from_sun": "태양으로부터의 각도",
+  "lab_fig_next_greatest": "다음 최대 이각",
+  "lab_fig_scale_sky": "궤도는 축척대로, 행성은 실제 위치(JPL 요소). 태양과 행성 크기는 축척 아님",
+  "lab_fig_sky_hint": "몇 달을 따라 밀어 보십시오. 행성이 가장 큰 각도까지 벌어졌다가 돌아옵니다."
 }

@@ -4175,5 +4175,12 @@
   "lab_fig_next_new": "次の新月",
   "lab_fig_not_to_scale": "縮尺は実際と異なります",
   "lab_fig_moon_scale": "太陽の実際の方向から照らし、秤動で回転。海とクレーターはIAUの地名集より。北が上",
-  "lab_fig_moon_hint": "月の経過に沿ってスライドしてください。影の線が動き、月面が少し傾きます（秤動）。"
+  "lab_fig_moon_hint": "月の経過に沿ってスライドしてください。影の線が動き、月面が少し傾きます（秤動）。",
+  "lab_fig_sky_title": "{planet}：上から見た姿と地球から見た姿",
+  "lab_fig_evening_star": "宵の明星：太陽の東",
+  "lab_fig_morning_star": "明けの明星：太陽の西",
+  "lab_fig_angle_from_sun": "太陽からの角度",
+  "lab_fig_next_greatest": "次の最大離角",
+  "lab_fig_scale_sky": "軌道は縮尺どおり、惑星は実際の位置（JPL軌道要素）。太陽と惑星の大きさは縮尺外",
+  "lab_fig_sky_hint": "月の経過に沿ってスライドしてください。惑星は最大の角まで振れて戻ります。"
 }

@@ -2,7 +2,14 @@
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
 import { invalidDate } from './shared';
 import { HELIO_ORBIT_AU } from '../util/heliocentric';
-import { geocentricPlanet, geocentricSun, type PlanetId } from '../ephemeris/planets';
+import {
+  geocentricPlanet,
+  geocentricSun,
+  heliocentric,
+  orbitPath,
+  type PlanetId,
+  eccentricity,
+} from '../ephemeris/planets';
 import { skyPosition } from '../ephemeris';
 import { julianDay } from '../ephemeris/time';
 
@@ -11,13 +18,10 @@ import { julianDay } from '../ephemeris/time';
 const OBSERVE_PLANETS = ['mercury', 'venus', 'mars', 'jupiter', 'saturn'] as const;
 
 /** Orbital eccentricities (J2000) — Mercury's 0.21 is why its elongations swing so widely. */
-const PLANET_ECCENTRICITY: Record<string, number> = {
-  mercury: 0.2056,
-  venus: 0.0068,
-  mars: 0.0934,
-  jupiter: 0.0489,
-  saturn: 0.0565,
-};
+/** Orbital eccentricity, JPL J2000 (the element table the positions use; operator, 2026-12-08). */
+const PLANET_ECCENTRICITY: Record<string, number> = Object.fromEntries(
+  (['mercury', 'venus', 'mars', 'jupiter', 'saturn'] as const).map((id) => [id, eccentricity(id)]),
+);
 
 /** Wrap a longitude difference to (−180, 180]. */
 const norm180 = (deg: number): number => ((((deg + 180) % 360) + 360) % 360) - 180;
@@ -73,6 +77,53 @@ export const planetElongation: FormulaDef<{ planet: string; dateIso: string }> =
     };
     const elong = elongAt(jd);
     const a = HELIO_ORBIT_AU[planet];
+    // the figure's top-down view: both planets where they are (JPL elements), their orbits, the
+    // Sun-planet-Earth angle that sets the phase, and (inner planets) the next widest swing
+    const E = heliocentric('earth', jd);
+    const P = heliocentric(id, jd);
+    const toSun = [-P.x, -P.y, -P.z];
+    const toEarth = [E.x - P.x, E.y - P.y, E.z - P.z];
+    const len = (v: number[]): number => Math.hypot(v[0], v[1], v[2]);
+    const phaseAngleDeg =
+      (Math.acos(
+        Math.max(
+          -1,
+          Math.min(
+            1,
+            (toSun[0] * toEarth[0] + toSun[1] * toEarth[1] + toSun[2] * toEarth[2]) /
+              (len(toSun) * len(toEarth)),
+          ),
+        ),
+      ) *
+        180) /
+      Math.PI;
+    let nextGreatest: { dateIso: string; deg: number; eastern: boolean } | undefined;
+    if (a < 1) {
+      // the first local maximum of |elongation| after the date, day by day, then to the hour
+      // (past a peak on the date, it first has to grow again)
+      let prev = Math.abs(elongAt(jd));
+      let rising = false;
+      for (let dd = 1; dd <= 400; dd += 1) {
+        const cur = Math.abs(elongAt(jd + dd));
+        if (cur > prev) rising = true;
+        else if (rising) {
+          let best = jd + dd - 1;
+          for (let h = -24; h <= 24; h += 1) {
+            const t = jd + dd - 1 + h / 24;
+            if (Math.abs(elongAt(t)) > Math.abs(elongAt(best))) best = t;
+          }
+          const e = elongAt(best);
+          nextGreatest = {
+            dateIso: new Date(d.getTime() + (best - jd) * 86_400_000).toISOString().slice(0, 10),
+            deg: Math.abs(e),
+            eastern: e >= 0,
+          };
+          break;
+        }
+        prev = cur;
+      }
+    }
+    const xy = (v: { x: number; y: number }): [number, number] => [v.x, v.y];
     return {
       values: { elongationDeg: { value: elong, units: 'deg' } },
       status: { ok: true },
@@ -84,6 +135,15 @@ export const planetElongation: FormulaDef<{ planet: string; dateIso: string }> =
         elongationDeg: Math.abs(elong),
         eastern: elong >= 0, // planet east of the Sun → sets after it → evening star
         planetLabelKey: `lab.body.${planet}`,
+        dateIso: d.toISOString().slice(0, 10),
+        earthXY: xy(E),
+        planetXY: xy(P),
+        earthOrbit: orbitPath('earth', jd, 120).map(xy),
+        planetOrbit: orbitPath(id, jd, 120).map(xy),
+        phaseAngleDeg,
+        litFraction: (1 + Math.cos((phaseAngleDeg * Math.PI) / 180)) / 2,
+        nextGreatest,
+        drag: { inputKey: 'dateIso' },
         // inner planets (a < 1 AU) cap their elongation; use the SAME eccentric limit the
         // max-elongation rung teaches — arcsin(a(1+e)) at aphelion (Mercury ~27.8°, not the
         // circular 22.8°) — so the drawn wall never contradicts rung 2. Outer planets: no cap.

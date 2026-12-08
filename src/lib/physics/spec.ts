@@ -296,6 +296,20 @@ export type FigureSpec = FigureBase &
         eastern: boolean; // true → evening star (east of the Sun); false → morning star
         planetLabelKey: string;
         maxElongationDeg?: number; // inner planets: the cap the elongation can never exceed
+        // Optional (lab-visuals v2 §2.14), from the JPL elements (ephemeris/planets.ts): both
+        // planets where they are on the date (AU, ecliptic), their orbits, the Sun-planet-Earth
+        // angle and lit fraction, and for an inner planet the next greatest elongation. Older
+        // documents draw the dome sketch.
+        dateIso?: string;
+        earthXY?: [number, number];
+        planetXY?: [number, number];
+        earthOrbit?: [number, number][];
+        planetOrbit?: [number, number][];
+        phaseAngleDeg?: number;
+        litFraction?: number;
+        nextGreatest?: { dateIso: string; deg: number; eastern: boolean };
+        // the date input a slider on the figure writes
+        drag?: { inputKey: string };
       }
     // Entry-corridor (Family A landings) — the re-entry knife-edge. Two rigorously-computed
     // boundaries: the SKIP boundary (shallower → the Keplerian perigee grazes above the capture

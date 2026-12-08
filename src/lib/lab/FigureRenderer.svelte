@@ -98,7 +98,14 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} />
   {/await}
+{:else if figure.kind === 'sky-chart' && figure.planetXY}
+  {#await import('./ElongationCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} />
+  {/await}
 {:else if figure.kind === 'sky-chart'}
+  <!-- an older document without the planets' positions: the dome sketch -->
   {#await import('./SkyChartCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}

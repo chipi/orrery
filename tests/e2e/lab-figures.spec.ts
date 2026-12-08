@@ -560,6 +560,25 @@ test.describe('/lab step 7 lit sphere (2026-12-08)', () => {
   });
 });
 
+test.describe('/lab step 7 elongation (2026-12-08)', () => {
+  test('Venus where it is on the date (JPL elements): the angle, the side of the Sun, the phase, the next widest swing', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=observe-the-sky');
+    const fig = page.locator('figure.ff:has(.el-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Angle from the Sun 44\.9°\. Evening star: east of the Sun\. Illuminated 40%\. Next greatest elongation Jan 3, 2027, 46\.9°/,
+    );
+    await expect(fig.locator('.ff__foot')).toContainText('JPL elements');
+    // 16 days back: the evening swing at its widest, Aug 14
+    await fig.locator('.el-scrub').fill('-16');
+    await expect(page.locator('#field-planet-elongation-dateIso')).toHaveValue('2026-08-14');
+    await expect(fig.locator('.ff__readouts')).toContainText('45.9°');
+  });
+});
+
 test.describe('/lab step 4 curves (2026-12-08)', () => {
   test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
     page,

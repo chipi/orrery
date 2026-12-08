@@ -4175,5 +4175,12 @@
   "lab_fig_next_new": "Nächster Neumond",
   "lab_fig_not_to_scale": "Nicht maßstabsgetreu",
   "lab_fig_moon_scale": "Aus der echten Sonnenrichtung beleuchtet, durch die Libration gedreht; Maria und Krater aus dem IAU-Gazetteer; Norden oben",
-  "lab_fig_moon_hint": "Schiebe durch den Monat: Die Schattenlinie wandert, und das Gesicht kippt leicht (Libration)."
+  "lab_fig_moon_hint": "Schiebe durch den Monat: Die Schattenlinie wandert, und das Gesicht kippt leicht (Libration).",
+  "lab_fig_sky_title": "{planet} von oben und von der Erde aus gesehen",
+  "lab_fig_evening_star": "Abendstern: östlich der Sonne",
+  "lab_fig_morning_star": "Morgenstern: westlich der Sonne",
+  "lab_fig_angle_from_sun": "Winkel zur Sonne",
+  "lab_fig_next_greatest": "Nächste größte Elongation",
+  "lab_fig_scale_sky": "Bahnen maßstabsgetreu, Planeten an echten Positionen (JPL-Elemente); Größen von Sonne und Planeten nicht",
+  "lab_fig_sky_hint": "Schiebe durch die Monate: Der Planet schwingt zu seinem größten Winkel und zurück."
 }

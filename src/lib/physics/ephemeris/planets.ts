@@ -101,6 +101,11 @@ function orbitAt(id: PlanetId, jd: number) {
   return { e, meanAnomaly: wrap180(l - peri) * DEG, at };
 }
 
+/** Eccentricity at J2000, from the same JPL element table the positions use. */
+export function eccentricity(id: PlanetId): number {
+  return ELEMENTS[id][2];
+}
+
 /** Semi-major axis (AU) at J2000, from the same JPL element table the positions use. */
 export function semiMajorAxisAu(id: PlanetId): number {
   return ELEMENTS[id][0];

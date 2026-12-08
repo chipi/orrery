@@ -4096,5 +4096,15 @@
   "lab_fig_arrive": "Aankomst",
   "lab_fig_cruise": "Kruisvlucht",
   "lab_fig_porkchop_at": "Vertrek {dep}, aankomst {arr} ({tof}): C3 {value}, aankomst-v∞ {vinf}",
-  "lab_fig_porkchop_hint": "Doorgetrokken lijnen: C3 in km²/s². Gestippeld: aankomst-v∞ in km/s. Wijs naar de plot om een transfer af te lezen."
+  "lab_fig_porkchop_hint": "Doorgetrokken lijnen: C3 in km²/s². Gestippeld: aankomst-v∞ in km/s. Wijs naar de plot om een transfer af te lezen.",
+  "lab_fig_curve_title": "{y} als functie van {x}",
+  "lab_fig_curve_drag_hint": "Sleep het punt langs de curve, of gebruik het veld hierboven.",
+  "lab_region_no_liftoff": "Stuwkracht onder het gewicht: geen opstijging",
+  "lab_region_below_horizon": "Onder de horizon",
+  "lab_region_no_orbit": "Geen baan reikt hier (r ≥ 2a)",
+  "lab_ref_a11_tli": "Apollo 11 TLI",
+  "lab_ref_a11_loi": "Apollo 11 LOI-1",
+  "lab_ref_a11_tei": "Apollo 11 TEI",
+  "lab_ref_artemis1": "Artemis I",
+  "lab_ref_iss": "ISS"
 }

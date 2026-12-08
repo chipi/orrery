@@ -4,6 +4,7 @@ import { circularVelocityKms, visVivaKms } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
 import { G0 } from '../util/constants';
 import { ORBIT_BODY_IDS } from './shared';
+import { REFERENCE_CASES } from '../reference-cases';
 
 // ─── "Come home" (M-return) — deorbit + re-entry heating, before the parachute ──
 
@@ -199,6 +200,12 @@ export const entryHeating: FormulaDef<{
       assumptions: ['lab.assume.ballistic-entry', 'lab.assume.exponential-atmosphere'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'flightPathAngleDeg' },
+        refs: [REFERENCE_CASES.apollo11, REFERENCE_CASES.artemis1].map((c) => ({
+          x: Math.abs(c.values.entryAngle.value),
+          labelKey: c.labelKey,
+          source: c.values.entryAngle.source,
+        })),
         provenance: { fidelity: 'computed', module: 'mechanics/atmosphere' },
         assumptions: ['lab.assume.ballistic-entry'],
         x: { labelKey: 'lab.axis.entry-angle', units: 'deg' },

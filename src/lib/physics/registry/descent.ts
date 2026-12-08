@@ -585,9 +585,10 @@ export const terminalVelocity: FormulaDef<{
       assumptions: ['lab.assume.uniform-g', 'lab.assume.constant-density'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'areaM2' },
         provenance: { fidelity: 'computed', module: 'mechanics/atmosphere' },
         assumptions: ['lab.assume.constant-density'],
-        x: { labelKey: 'lab.axis.area', units: '' },
+        x: { labelKey: 'lab.axis.area', units: '', scale: 'log' },
         y: { labelKey: 'lab.axis.speed', units: 'm/s' },
         series: [{ points }],
         marks: [{ at: { x: areaM2, y: vt }, labelKey: 'lab.mark.you-are-here', kind: 'point' }],
@@ -983,10 +984,11 @@ export const touchdownBounce: FormulaDef<{
       assumptions,
       figure: {
         kind: 'curve' as const,
+        drag: { inputKey: 'restitution' },
         provenance: { fidelity: 'computed' as const, module: 'descent/descent-physics' },
         assumptions: ['lab.assume.point-mass'],
         x: { labelKey: 'lab.axis.restitution', units: '' as const },
-        y: { labelKey: 'lab.axis.height', units: 'm' as const },
+        y: { labelKey: 'lab.axis.height', units: 'm' as const, scale: 'log' as const },
         series: [{ points }],
         marks:
           vb < vEsc

@@ -14,6 +14,7 @@
  * producers. The honesty line, made structural.
  */
 import type { Unit, Quantity } from './util/units';
+import type { RefSourceId } from './reference-cases';
 
 export type { Unit, Quantity } from './util/units';
 
@@ -161,6 +162,16 @@ export type FigureSpec = FigureBase &
         y: Axis;
         series: { labelKey?: string; points: Vec2[] }[];
         marks?: Annotation[];
+        // Additive, all optional (2026-12-08, Lab plan step 4).
+        // Flown cases on the same axes, each from reference-cases: x and y = a point; x alone =
+        // a tick on the x axis; y alone = a rule across the plot (a Δv a mission spent).
+        refs?: { x?: number; y?: number; labelKey: string; source: RefSourceId }[];
+        // Where the physics rules a value out (r ≥ 2a, thrust below weight, below the horizon):
+        // a band along one axis, hatched and named.
+        regions?: { axis: 'x' | 'y'; from: number; to: number; labelKey: string }[];
+        // The operating point ("you are here") rides the first series and writes this input as
+        // it is dragged; the Card's field bounds apply.
+        drag?: { inputKey: string };
       }
     | {
         kind: 'force-diagram';

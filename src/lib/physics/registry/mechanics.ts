@@ -5,6 +5,7 @@ import { fMaAccel, weightN, twr } from '../mechanics/dynamics';
 import { momentum } from '../mechanics/momentum';
 import { freeFall, projectile } from '../mechanics/kinematics';
 import { bodyGravityMs2 } from '../mechanics/bodies';
+import { REFERENCE_CASES } from '../reference-cases';
 
 /**
  * Tsiolkovsky ideal rocket equation: Δv = Isp·g₀·ln(m₀/m_f). Rung 4 of the
@@ -72,6 +73,11 @@ export const tsiolkovsky: FormulaDef<{ ispS: number; m0Kg: number; mfKg: number 
       assumptions: ['lab.assume.ideal-no-losses', 'lab.assume.constant-isp'],
       figure: {
         kind: 'curve',
+        refs: (['tliDv', 'loi1Dv', 'teiDv'] as const).map((k) => ({
+          y: REFERENCE_CASES.apollo11.values[k].value,
+          labelKey: `lab.ref.a11-${k.replace(/1?Dv$/, '')}`,
+          source: REFERENCE_CASES.apollo11.values[k].source,
+        })),
         provenance: { fidelity: 'computed', module: 'ascent/ascent-physics' },
         assumptions: ['lab.assume.ideal-no-losses'],
         x: { labelKey: 'lab.axis.mass-ratio', units: '' },

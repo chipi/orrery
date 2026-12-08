@@ -59,9 +59,10 @@ export const solarEscapeVelocity: FormulaDef<{ distanceAu: number }> = {
       assumptions: ['lab.assume.point-mass', 'lab.assume.sun-only'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'distanceAu' },
         provenance: { fidelity: 'computed', module: 'mechanics/orbits' },
         assumptions: ['lab.assume.sun-only'],
-        x: { labelKey: 'lab.axis.distance-au', units: 'AU' },
+        x: { labelKey: 'lab.axis.distance-au', units: 'AU', scale: 'log' },
         y: { labelKey: 'lab.axis.speed', units: 'km/s' },
         series: [{ points }],
         marks: [

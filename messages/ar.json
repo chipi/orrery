@@ -4096,5 +4096,15 @@
   "lab_fig_arrive": "الوصول",
   "lab_fig_cruise": "الإبحار",
   "lab_fig_porkchop_at": "المغادرة {dep}، الوصول {arr} ({tof}): C3 {value}، v∞ عند الوصول {vinf}",
-  "lab_fig_porkchop_hint": "الخطوط المتصلة: C3 بوحدة كم²/ث². المتقطعة: v∞ عند الوصول بوحدة كم/ث. أشر إلى المخطط لقراءة أي انتقال."
+  "lab_fig_porkchop_hint": "الخطوط المتصلة: C3 بوحدة كم²/ث². المتقطعة: v∞ عند الوصول بوحدة كم/ث. أشر إلى المخطط لقراءة أي انتقال.",
+  "lab_fig_curve_title": "{y} مقابل {x}",
+  "lab_fig_curve_drag_hint": "اسحب النقطة على طول المنحنى، أو استخدم الحقل أعلاه.",
+  "lab_region_no_liftoff": "قوة الدفع أقل من الوزن: لا إقلاع",
+  "lab_region_below_horizon": "تحت الأفق",
+  "lab_region_no_orbit": "لا مدار يبلغ هذا الموضع (r ≥ 2a)",
+  "lab_ref_a11_tli": "Apollo 11 TLI",
+  "lab_ref_a11_loi": "Apollo 11 LOI-1",
+  "lab_ref_a11_tei": "Apollo 11 TEI",
+  "lab_ref_artemis1": "Artemis I",
+  "lab_ref_iss": "محطة الفضاء الدولية"
 }

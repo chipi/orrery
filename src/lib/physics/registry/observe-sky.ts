@@ -322,6 +322,8 @@ export const planetAltitude: FormulaDef<{ planet: string; dateIso: string; latit
         assumptions: ['lab.assume.transit-altitude', 'lab.assume.point-observer'],
         figure: {
           kind: 'curve',
+          drag: { inputKey: 'latitudeDeg' },
+          regions: [{ axis: 'y', from: -90, to: 0, labelKey: 'lab.region.below-horizon' }],
           provenance: { fidelity: 'computed', module: 'ephemeris/planets' },
           assumptions: ['lab.assume.transit-altitude'],
           x: { labelKey: 'lab.axis.latitude', units: 'deg' },

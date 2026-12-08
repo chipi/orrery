@@ -120,10 +120,11 @@ export const rocketSizing: FormulaDef<{
       assumptions: ['lab.assume.single-stage', 'lab.assume.ideal-no-losses'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'deltaVKms' },
         provenance: { fidelity: 'computed', module: 'ascent/sizing' },
         assumptions: ['lab.assume.single-stage'],
         x: { labelKey: 'lab.axis.dv', units: 'km/s' },
-        y: { labelKey: 'lab.axis.mass', units: 'kg' },
+        y: { labelKey: 'lab.axis.mass', units: 'kg', scale: 'log' },
         series: [{ points }],
         marks: [{ at: { x: deltaVKms, y: m0 }, labelKey: 'lab.mark.you-are-here', kind: 'point' }],
       },
@@ -194,6 +195,8 @@ export const liftoffThrust: FormulaDef<{ grossMassKg: number; liftoffTwr: number
       assumptions: ['lab.assume.earth-launch', 'lab.assume.at-liftoff'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'liftoffTwr' },
+        regions: [{ axis: 'x', from: 0, to: 1, labelKey: 'lab.region.no-liftoff' }],
         provenance: { fidelity: 'computed', module: 'ascent/sizing' },
         assumptions: ['lab.assume.at-liftoff'],
         x: { labelKey: 'lab.axis.twr', units: '' },
@@ -268,9 +271,10 @@ export const engineCount: FormulaDef<{ thrustN: number; engineThrustN: number }>
       assumptions: ['lab.assume.equal-engines', 'lab.assume.sea-level-thrust'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'engineThrustN' },
         provenance: { fidelity: 'computed', module: 'ascent/sizing' },
         assumptions: ['lab.assume.equal-engines'],
-        x: { labelKey: 'lab.axis.per-engine', units: 'N' },
+        x: { labelKey: 'lab.axis.per-engine', units: 'N', scale: 'log' },
         y: { labelKey: 'lab.axis.engine-count', units: '' },
         series: [{ points }],
         marks: [
@@ -475,9 +479,10 @@ export const boosterCount: FormulaDef<{
       assumptions: ['lab.assume.earth-launch', 'lab.assume.at-liftoff'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'grossMassKg' },
         provenance: { fidelity: 'computed', module: 'ascent/sizing' },
         assumptions: ['lab.assume.at-liftoff'],
-        x: { labelKey: 'lab.axis.mass', units: 'kg' },
+        x: { labelKey: 'lab.axis.mass', units: 'kg', scale: 'log' },
         y: { labelKey: 'lab.axis.booster-count', units: '' },
         series: [{ points }],
         marks: [

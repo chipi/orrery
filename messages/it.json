@@ -4096,5 +4096,15 @@
   "lab_fig_arrive": "Arrivo",
   "lab_fig_cruise": "Crociera",
   "lab_fig_porkchop_at": "Partenza {dep}, arrivo {arr} ({tof}): C3 {value}, v∞ di arrivo {vinf}",
-  "lab_fig_porkchop_hint": "Linee continue: C3 in km²/s². Tratteggiate: v∞ di arrivo in km/s. Punta il grafico per leggere qualsiasi trasferimento."
+  "lab_fig_porkchop_hint": "Linee continue: C3 in km²/s². Tratteggiate: v∞ di arrivo in km/s. Punta il grafico per leggere qualsiasi trasferimento.",
+  "lab_fig_curve_title": "{y} in funzione di {x}",
+  "lab_fig_curve_drag_hint": "Trascina il punto lungo la curva, oppure usa il campo qui sopra.",
+  "lab_region_no_liftoff": "Spinta inferiore al peso: nessun decollo",
+  "lab_region_below_horizon": "Sotto l'orizzonte",
+  "lab_region_no_orbit": "Nessuna orbita arriva fin qui (r ≥ 2a)",
+  "lab_ref_a11_tli": "Apollo 11 TLI",
+  "lab_ref_a11_loi": "Apollo 11 LOI-1",
+  "lab_ref_a11_tei": "Apollo 11 TEI",
+  "lab_ref_artemis1": "Artemis I",
+  "lab_ref_iss": "SSI"
 }

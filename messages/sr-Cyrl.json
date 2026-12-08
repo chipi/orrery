@@ -4096,5 +4096,15 @@
   "lab_fig_arrive": "Долазак",
   "lab_fig_cruise": "Крстарење",
   "lab_fig_porkchop_at": "Полазак {dep}, долазак {arr} ({tof}): C3 {value}, долазно v∞ {vinf}",
-  "lab_fig_porkchop_hint": "Пуне линије: C3 у km²/s². Испрекидане: долазно v∞ у km/s. Покажи на дијаграм да прочиташ било који прелаз."
+  "lab_fig_porkchop_hint": "Пуне линије: C3 у km²/s². Испрекидане: долазно v∞ у km/s. Покажи на дијаграм да прочиташ било који прелаз.",
+  "lab_fig_curve_title": "{y} у зависности од {x}",
+  "lab_fig_curve_drag_hint": "Превуци тачку дуж криве или користи поље изнад.",
+  "lab_region_no_liftoff": "Потисак мањи од тежине: нема полетања",
+  "lab_region_below_horizon": "Испод хоризонта",
+  "lab_region_no_orbit": "Ниједна орбита не стиже овде (r ≥ 2a)",
+  "lab_ref_a11_tli": "Apollo 11 TLI",
+  "lab_ref_a11_loi": "Apollo 11 LOI-1",
+  "lab_ref_a11_tei": "Apollo 11 TEI",
+  "lab_ref_artemis1": "Artemis I",
+  "lab_ref_iss": "МСС"
 }

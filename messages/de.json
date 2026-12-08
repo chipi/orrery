@@ -4096,5 +4096,15 @@
   "lab_fig_arrive": "Ankunft",
   "lab_fig_cruise": "Reiseflug",
   "lab_fig_porkchop_at": "Abflug {dep}, Ankunft {arr} ({tof}): C3 {value}, Ankunfts-v∞ {vinf}",
-  "lab_fig_porkchop_hint": "Durchgezogene Linien: C3 in km²/s². Gestrichelt: Ankunfts-v∞ in km/s. Zeige auf das Diagramm, um jeden Transfer abzulesen."
+  "lab_fig_porkchop_hint": "Durchgezogene Linien: C3 in km²/s². Gestrichelt: Ankunfts-v∞ in km/s. Zeige auf das Diagramm, um jeden Transfer abzulesen.",
+  "lab_fig_curve_title": "{y} in Abhängigkeit von {x}",
+  "lab_fig_curve_drag_hint": "Ziehe den Punkt entlang der Kurve oder nutze das Feld darüber.",
+  "lab_region_no_liftoff": "Schub unter dem Gewicht: kein Abheben",
+  "lab_region_below_horizon": "Unter dem Horizont",
+  "lab_region_no_orbit": "Keine Umlaufbahn reicht hierher (r ≥ 2a)",
+  "lab_ref_a11_tli": "Apollo 11 TLI",
+  "lab_ref_a11_loi": "Apollo 11 LOI-1",
+  "lab_ref_a11_tei": "Apollo 11 TEI",
+  "lab_ref_artemis1": "Artemis I",
+  "lab_ref_iss": "ISS"
 }

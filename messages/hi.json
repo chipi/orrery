@@ -4096,5 +4096,15 @@
   "lab_fig_arrive": "आगमन",
   "lab_fig_cruise": "क्रूज़",
   "lab_fig_porkchop_at": "प्रस्थान {dep}, आगमन {arr} ({tof}): C3 {value}, आगमन v∞ {vinf}",
-  "lab_fig_porkchop_hint": "ठोस रेखाएँ: C3 km²/s² में। बिंदीदार: आगमन v∞ km/s में। कोई भी स्थानांतरण पढ़ने के लिए प्लॉट पर संकेत करें।"
+  "lab_fig_porkchop_hint": "ठोस रेखाएँ: C3 km²/s² में। बिंदीदार: आगमन v∞ km/s में। कोई भी स्थानांतरण पढ़ने के लिए प्लॉट पर संकेत करें।",
+  "lab_fig_curve_title": "{x} के सापेक्ष {y}",
+  "lab_fig_curve_drag_hint": "बिंदु को वक्र के साथ खींचें, या ऊपर के क्षेत्र का उपयोग करें।",
+  "lab_region_no_liftoff": "प्रणोद भार से कम: उड़ान नहीं",
+  "lab_region_below_horizon": "क्षितिज के नीचे",
+  "lab_region_no_orbit": "कोई कक्षा यहाँ नहीं पहुँचती (r ≥ 2a)",
+  "lab_ref_a11_tli": "Apollo 11 TLI",
+  "lab_ref_a11_loi": "Apollo 11 LOI-1",
+  "lab_ref_a11_tei": "Apollo 11 TEI",
+  "lab_ref_artemis1": "Artemis I",
+  "lab_ref_iss": "आईएसएस"
 }

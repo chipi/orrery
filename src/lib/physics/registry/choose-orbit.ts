@@ -4,6 +4,7 @@ import { circularVelocityKms, orbitalPeriodS } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
 import { MU_EARTH_KM3_S2, R_EARTH_KM } from '../util/constants';
 import { ORBIT_BODY_IDS, SIDEREAL_DAY_MIN } from './shared';
+import { REFERENCE_CASES } from '../reference-cases';
 
 /** Earth's second zonal harmonic (oblateness) and its reference equatorial radius (km). */
 const J2_EARTH = 0.00108263;
@@ -232,9 +233,10 @@ export const signalLatency: FormulaDef<{ altitudeKm: number }> = {
       assumptions: ['lab.assume.straight-line-path', 'lab.assume.vacuum-speed'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'altitudeKm' },
         provenance: { fidelity: 'computed', module: 'satellite/latency' },
         assumptions: ['lab.assume.straight-line-path'],
-        x: { labelKey: 'lab.axis.altitude', units: 'km' },
+        x: { labelKey: 'lab.axis.altitude', units: 'km', scale: 'log' },
         y: { labelKey: 'lab.axis.latency-ms', units: '' },
         series: [{ points }],
         marks: [
@@ -303,6 +305,7 @@ export const sunSynchronous: FormulaDef<{ altitudeKm: number }> = {
       assumptions: ['lab.assume.j2-secular', 'lab.assume.circular-orbits'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'altitudeKm' },
         provenance: { fidelity: 'computed', module: 'satellite/j2' },
         assumptions: ['lab.assume.j2-secular'],
         x: { labelKey: 'lab.axis.altitude', units: 'km' },
@@ -375,6 +378,7 @@ export const frozenOrbit: FormulaDef<{ inclinationDeg: number }> = {
       assumptions: ['lab.assume.j2-secular', 'lab.assume.molniya-reference'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'inclinationDeg' },
         provenance: { fidelity: 'computed', module: 'satellite/j2' },
         assumptions: ['lab.assume.j2-secular'],
         x: { labelKey: 'lab.axis.inclination', units: 'deg' },
@@ -467,9 +471,10 @@ export const constellationCoverage: FormulaDef<{ altitudeKm: number; minElevatio
       assumptions: ['lab.assume.spherical-earth', 'lab.assume.equatorial-ring'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'altitudeKm' },
         provenance: { fidelity: 'computed', module: 'satellite/coverage' },
         assumptions: ['lab.assume.equatorial-ring'],
-        x: { labelKey: 'lab.axis.altitude', units: 'km' },
+        x: { labelKey: 'lab.axis.altitude', units: 'km', scale: 'log' },
         y: { labelKey: 'lab.axis.ring-count', units: '' },
         series: [{ points }],
         marks: [
@@ -558,6 +563,14 @@ export const launchAzimuth: FormulaDef<{
       assumptions: ['lab.assume.non-rotating-launch', 'lab.assume.spherical-earth'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'targetInclinationDeg' },
+        refs: [
+          {
+            x: REFERENCE_CASES.iss.values.inclination.value,
+            labelKey: REFERENCE_CASES.iss.labelKey,
+            source: REFERENCE_CASES.iss.values.inclination.source,
+          },
+        ],
         provenance: { fidelity: 'computed', module: 'ascent/azimuth' },
         assumptions: ['lab.assume.non-rotating-launch'],
         x: { labelKey: 'lab.axis.inclination', units: 'deg' },

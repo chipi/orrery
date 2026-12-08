@@ -4096,5 +4096,15 @@
   "lab_fig_arrive": "Прибытие",
   "lab_fig_cruise": "Крейсерский полёт",
   "lab_fig_porkchop_at": "Отлёт {dep}, прибытие {arr} ({tof}): C3 {value}, v∞ прибытия {vinf}",
-  "lab_fig_porkchop_hint": "Сплошные линии: C3 в км²/с². Пунктир: v∞ прибытия в км/с. Наведите на график, чтобы прочитать любой перелёт."
+  "lab_fig_porkchop_hint": "Сплошные линии: C3 в км²/с². Пунктир: v∞ прибытия в км/с. Наведите на график, чтобы прочитать любой перелёт.",
+  "lab_fig_curve_title": "{y} в зависимости от {x}",
+  "lab_fig_curve_drag_hint": "Перетащите точку вдоль кривой или воспользуйтесь полем выше.",
+  "lab_region_no_liftoff": "Тяга меньше веса: взлёта нет",
+  "lab_region_below_horizon": "Ниже горизонта",
+  "lab_region_no_orbit": "Ни одна орбита сюда не доходит (r ≥ 2a)",
+  "lab_ref_a11_tli": "Apollo 11 TLI",
+  "lab_ref_a11_loi": "Apollo 11 LOI-1",
+  "lab_ref_a11_tei": "Apollo 11 TEI",
+  "lab_ref_artemis1": "Artemis I",
+  "lab_ref_iss": "МКС"
 }

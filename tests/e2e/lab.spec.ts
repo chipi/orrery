@@ -28,18 +28,15 @@ test.describe('/lab — Physics Lab', () => {
     // KaTeX equation is server-prerendered into the card (ADR-034, no runtime katex).
     await expect(page.locator('.card__equation .katex').first()).toBeVisible();
 
-    // Register golden-master: the honesty line + the computed-fidelity class are in the
-    // rendered figure DOM. The M1 figures are all `computed` → the `fidelity-computed`
-    // register class, solid accent stroke. (SVG geometry elements have no box, so assert
-    // attachment, not visibility.)
-    const computed = page.locator('.fidelity-computed');
+    // Register golden-master: the computed-fidelity class and the honesty line are in the
+    // rendered figure DOM. The M1 curves are all `computed` → the `fidelity-computed` register
+    // class on the curve canvas (CurveCanvas draws the register's stroke and dash; since
+    // 2026-12-08 no figure is SVG), and the figure footer names the fidelity.
+    const computed = page.locator('canvas.fidelity-computed');
     await expect(computed.first()).toBeAttached();
     expect(await computed.count()).toBeGreaterThan(0);
-    // computed register = solid stroke (no dasharray); the accent token (figure-style TEAL).
-    await expect(computed.first()).toHaveAttribute('stroke', '#889fe7');
-    const prov = page.locator('.honesty-prov').first();
-    await expect(prov).toBeAttached();
-    expect(await prov.textContent()).toMatch(/computed/i);
+    const prov = page.locator('figure.ff:has(canvas.fidelity-computed) .ff__foot').first();
+    await expect(prov).toContainText(/computed/i);
 
     expect(errors).toEqual([]);
   });

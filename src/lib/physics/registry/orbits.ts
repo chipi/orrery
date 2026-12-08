@@ -63,9 +63,10 @@ export const orbitalVelocity: FormulaDef<{ altitudeKm: number; body: string }> =
       assumptions: ['lab.assume.point-mass', 'lab.assume.ideal-no-losses'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'altitudeKm' },
         provenance: { fidelity: 'computed', module: 'mechanics/orbits' },
         assumptions: ['lab.assume.point-mass'],
-        x: { labelKey: 'lab.axis.altitude', units: 'km' },
+        x: { labelKey: 'lab.axis.altitude', units: 'km', scale: 'log' },
         y: { labelKey: 'lab.axis.speed', units: 'km/s' },
         series: [{ points }],
         marks: [{ at: { x: altitudeKm, y: v }, labelKey: 'lab.mark.you-are-here', kind: 'point' }],
@@ -148,6 +149,8 @@ export const visVivaFormula: FormulaDef<{ rKm: number; aKm: number; body: string
       assumptions: ['lab.assume.point-mass', 'lab.assume.ideal-no-losses'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'rKm' },
+        regions: [{ axis: 'x', from: 2 * aKm, to: 2.4 * aKm, labelKey: 'lab.region.no-orbit' }],
         provenance: { fidelity: 'computed', module: 'mechanics/orbits' },
         assumptions: ['lab.assume.point-mass'],
         x: { labelKey: 'lab.axis.radius', units: 'km' },
@@ -368,6 +371,7 @@ export const launchSite: FormulaDef<{ latitudeDeg: number; body: string }> = {
       assumptions: ['lab.assume.rigid-body', 'lab.assume.prograde-launch'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'latitudeDeg' },
         provenance: { fidelity: 'computed', module: 'util/location' },
         assumptions: ['lab.assume.rigid-body', 'lab.assume.prograde-launch'],
         x: { labelKey: 'lab.axis.latitude', units: 'deg' },

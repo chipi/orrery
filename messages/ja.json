@@ -4096,5 +4096,15 @@
   "lab_fig_arrive": "到着",
   "lab_fig_cruise": "巡航",
   "lab_fig_porkchop_at": "{dep}出発、{arr}到着（{tof}）：C3 {value}、到着 v∞ {vinf}",
-  "lab_fig_porkchop_hint": "実線：C3 (km²/s²)。破線：到着 v∞ (km/s)。プロットを指すと任意の遷移を読み取れます。"
+  "lab_fig_porkchop_hint": "実線：C3 (km²/s²)。破線：到着 v∞ (km/s)。プロットを指すと任意の遷移を読み取れます。",
+  "lab_fig_curve_title": "{x}に対する{y}",
+  "lab_fig_curve_drag_hint": "点を曲線に沿ってドラッグするか、上の欄を使ってください。",
+  "lab_region_no_liftoff": "推力が重量を下回る：離昇できない",
+  "lab_region_below_horizon": "地平線の下",
+  "lab_region_no_orbit": "この位置に届く軌道はない (r ≥ 2a)",
+  "lab_ref_a11_tli": "Apollo 11 TLI",
+  "lab_ref_a11_loi": "Apollo 11 LOI-1",
+  "lab_ref_a11_tei": "Apollo 11 TEI",
+  "lab_ref_artemis1": "Artemis I",
+  "lab_ref_iss": "ISS"
 }

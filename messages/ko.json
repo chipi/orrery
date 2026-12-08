@@ -4096,5 +4096,15 @@
   "lab_fig_arrive": "도착",
   "lab_fig_cruise": "순항",
   "lab_fig_porkchop_at": "{dep} 출발, {arr} 도착 ({tof}): C3 {value}, 도착 v∞ {vinf}",
-  "lab_fig_porkchop_hint": "실선: C3 (km²/s²). 점선: 도착 v∞ (km/s). 도표를 가리키면 모든 전이를 읽을 수 있습니다."
+  "lab_fig_porkchop_hint": "실선: C3 (km²/s²). 점선: 도착 v∞ (km/s). 도표를 가리키면 모든 전이를 읽을 수 있습니다.",
+  "lab_fig_curve_title": "{x}에 따른 {y}",
+  "lab_fig_curve_drag_hint": "점을 곡선을 따라 끌거나 위의 입력란을 사용하십시오.",
+  "lab_region_no_liftoff": "추력이 중량보다 작음: 이륙 불가",
+  "lab_region_below_horizon": "지평선 아래",
+  "lab_region_no_orbit": "이곳에 닿는 궤도는 없음 (r ≥ 2a)",
+  "lab_ref_a11_tli": "Apollo 11 TLI",
+  "lab_ref_a11_loi": "Apollo 11 LOI-1",
+  "lab_ref_a11_tei": "Apollo 11 TEI",
+  "lab_ref_artemis1": "Artemis I",
+  "lab_ref_iss": "ISS"
 }

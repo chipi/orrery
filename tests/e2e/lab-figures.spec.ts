@@ -411,6 +411,47 @@ test.describe('/lab step 4 porkchop (2026-12-07)', () => {
   });
 });
 
+test.describe('/lab step 4 curves (2026-12-08)', () => {
+  test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=launch-a-rocket');
+    const fig = page.locator('figure.ff:has(.cv-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Apollo 11 TLI 3\.18 km\/s\. Apollo 11 LOI-1 0\.889 km\/s\. Apollo 11 TEI 0\.999 km\/s/,
+    );
+    await expect(fig).toContainText('Apollo 11 TEI');
+    await expect(fig.locator('.ff__foot')).toContainText('Apollo 11 Adventure');
+  });
+
+  test('the operating point is a slider: an arrow key moves it along the curve and writes the field', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=reach-orbit');
+    const card = page.locator('.card:has(#field-orbital-velocity-altitudeKm)').first();
+    const input = card.locator('#field-orbital-velocity-altitudeKm');
+    await input.scrollIntoViewIfNeeded();
+    const before = Number(await input.inputValue());
+    const handle = card.locator('.cv-handle');
+    await handle.focus();
+    await page.keyboard.press('End');
+    await expect(input).not.toHaveValue(String(before));
+    await expect(handle).toHaveAttribute('aria-valuenow', await input.inputValue());
+  });
+
+  test('thrust below weight is a named, ruled-out band', async ({ page }) => {
+    await openLab(page, '/lab?goal=scale-a-rocket');
+    const fig = page.locator('.card:has(#field-liftoff-thrust-liftoffTwr) figure.ff');
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Thrust below weight: no liftoff/,
+    );
+  });
+});
+
 test.describe('/lab step 3 figures (2026-12-07)', () => {
   test("reach-the-moon's budget draws Apollo 11's burns on the same axis", async ({ page }) => {
     await openLab(page, '/lab?goal=reach-the-moon');

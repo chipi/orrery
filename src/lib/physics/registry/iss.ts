@@ -141,6 +141,7 @@ export const visibilityWindow: FormulaDef<{ altitudeKm: number }> = {
       ],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'altitudeKm' },
         provenance: { fidelity: 'computed', module: 'satellite/visibility' },
         assumptions: ['lab.assume.spherical-earth'],
         x: { labelKey: 'lab.axis.altitude', units: 'km' },

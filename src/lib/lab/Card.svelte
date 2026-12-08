@@ -335,6 +335,7 @@
         lockedKeys={wiredKeys}
         hideAssumptions={!!result.assumptions?.length}
         {referenceCase}
+        fields={formula.inputs}
       />
     </div>
   {/if}

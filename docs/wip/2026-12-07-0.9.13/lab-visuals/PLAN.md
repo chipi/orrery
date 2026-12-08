@@ -84,7 +84,27 @@ the full gates. A step does not start until the one before it is green.
 - **Route budget:** /lab JS 110 → 118 KB for steps 1–4's figures and reference table. Before step
   5 adds the orbit scene, figure canvases move behind a dynamic import (FigureRenderer), which
   changes the prerendered /lab HTML and needs its own pass.
-- **Still to do in step 4:** the curve (44 cards).
+- **The curve (28 formulas, 44 cards): done 2026-12-08.** `CurveCanvas.svelte` + pure
+  `curve-scene.ts` replace the SVG curve. Axes carry units (big SI values prefixed: kN, MN, t; a
+  label's own unit wins: °/day, g, hours), log where the data spans decades (orbital speed and
+  signal delay over altitude, engine thrust, booster mass, drag area, solar escape over AU, rocket
+  mass, bounce height), counts on whole-number ticks from zero. The operating point is a filled
+  marker labelled with its values, draggable along the curve on 19 formulas (`drag.inputKey`; a
+  44 px `role="slider"`, arrows step the field, Home/End its bounds; never into a ruled-out band).
+  Flown cases (`refs`, each from reference-cases): Apollo 11's TLI, LOI-1 and TEI as Δv rules on
+  the rocket equation; Apollo 11 and Artemis I entry angles on entry heating; the ISS inclination
+  on launch azimuth. They also sit in the DOM readouts, so a crowded phone plot never hides one.
+  Ruled-out bands (`regions`), hatched and named: thrust below weight, below the horizon (Moon and
+  planet altitude), r ≥ 2a (vis-viva). The old SVG curve code is gone from FigureRenderer.
+- **Not drawn, by choice:** geostationary on the altitude curves (it needs Earth's equatorial
+  radius, which no opened source in the ledger gives); the "what if" dashed previous curve of
+  proposals v2 2.2 (dragging the x input moves the point along an unchanged curve, so there is no
+  previous curve to show).
+- **Route budget after the curve:** /lab is 117.9 of 118 KB. Moving the figure canvases behind a
+  dynamic import is now the first task of step 5, not an option.
+- **Found, open:** `geostationary-altitude` subtracts Earth's MEAN radius (6,371 km) from the
+  synchronous radius, so it reads 35,793 km against the conventional 35,786 km (equatorial
+  radius). A kernel fix with its own source.
 
 Also scheduled, from section 4 decision 4 of the review page: an audit of how the 25 goal header
 illustrations (`static/images/illustrations`, `illustration.ts`) were made, against the "all our own

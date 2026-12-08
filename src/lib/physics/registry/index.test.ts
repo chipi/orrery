@@ -19,6 +19,7 @@ import {
 import { bodyGravityMs2 } from '../mechanics/bodies';
 import { helioModel } from '../util/heliocentric';
 import type { FormulaDef } from '../spec';
+import { REF_SOURCES } from '../reference-cases';
 
 /**
  * Contract-invariant tests (S2a). These run over EVERY registered formula, so the
@@ -340,5 +341,42 @@ describe('porkchop windows and the Mars 2020 check', () => {
     const angles = r.figure.angleGrid.flat();
     expect(angles.some((a) => a < 180)).toBe(true);
     expect(angles.some((a) => a > 180)).toBe(true);
+  });
+});
+
+describe('curve figures: drag, flown cases and ruled-out bands', () => {
+  const defaults = (f: { inputs: { key: string; default?: unknown }[] }) =>
+    Object.fromEntries(f.inputs.map((i) => [i.key, i.default]));
+  const curves = [...REGISTRY.values()].flatMap((f) => {
+    const fig = f.compute(defaults(f) as never).figure;
+    return fig?.kind === 'curve' ? [{ f, fig }] : [];
+  });
+
+  it('every dragged point writes a number input of its own formula', () => {
+    const dragged = curves.filter((c) => c.fig.drag);
+    expect(dragged.length).toBeGreaterThanOrEqual(18);
+    for (const { f, fig } of dragged) {
+      const field = f.inputs.find((i) => i.key === fig.drag!.inputKey);
+      expect(field?.kind, `${f.id}: ${fig.drag!.inputKey}`).toBe('number');
+    }
+  });
+
+  it('every flown case names a ledger source, and the Apollo 11 burns sit on the rocket equation', () => {
+    for (const { fig } of curves)
+      for (const r of fig.refs ?? []) expect(REF_SOURCES[r.source], r.labelKey).toBeDefined();
+    const tsiolkovsky = curves.find((c) => c.f.id === 'tsiolkovsky')!.fig;
+    expect(tsiolkovsky.refs!.map((r) => r.y!.toFixed(3))).toEqual(['3.182', '0.889', '0.999']);
+    const entry = curves.find((c) => c.f.id === 'entry-heating')!.fig;
+    expect(entry.refs!.map((r) => r.x)).toEqual([6.48, 5.664]);
+  });
+
+  it('the vis-viva curve stops at r = 2a, where the ruled-out band begins', () => {
+    const vv = curves.find((c) => c.f.id === 'vis-viva')!.fig;
+    const xs = vv.series[0].points.map((p) => p.x);
+    const band = vv.regions![0];
+    expect(Math.max(...xs)).toBeLessThan(band.from);
+    expect(band.from).toBe(
+      2 * (REGISTRY.get('vis-viva')!.inputs.find((i) => i.key === 'aKm')!.default as number),
+    );
   });
 });

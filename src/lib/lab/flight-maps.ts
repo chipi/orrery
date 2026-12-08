@@ -663,7 +663,8 @@ const reachTheMoon: FlightMap = {
       name: 'Lunar orbit',
       met: 'T+80:12',
       step: 1,
-      physics: 'circular @ 110 km',
+      // R6: "circularized the orbit at 66.1 by 54.5 n mi" (080:11:36.75), 122.4 × 100.9 km
+      physics: 'orbit 101 × 122 km',
     },
   ],
   film: [
@@ -675,7 +676,7 @@ const reachTheMoon: FlightMap = {
     { n: 6, icon: 'probe', caption: 'lunar orbit' },
   ],
   honesty:
-    'Schematic conic — distances compressed for legibility. LEO speed + TLI Δv computed from the mission kernel (vis-viva); times: Apollo 11, from the mission records (NASA MSC Internal Note 70-FM-20).',
+    'Schematic, distances compressed. LEO speed and TLI Δv from the mission kernel (vis-viva). Apollo 11: times from NASA MSC Internal Note 70-FM-20; lunar orbit from NASA SP-4029.',
 };
 
 export const FLIGHT_MAPS: Record<string, FlightMap> = {

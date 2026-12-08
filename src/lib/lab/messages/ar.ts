@@ -1015,6 +1015,7 @@ const messages: Record<string, string> = {
   lab_fig_voyager2_flown: "Voyager 2 كما طارت فعليًا (JPL Horizons)",
   lab_fig_voyager2_soi: "سرعات Voyager 2 مقروءة خارج كرة نفوذ كل كوكب مباشرة، فما زالت تحمل شيئًا من جذب الشمس",
   lab_fig_window_hint: "حرّك عبر التواريخ؛ تُفتح النافذة حيث تلتقي الزاويتان.",
+  lab_fig_window_offset: "نافذة النموذج الدائري، {window}، تسبق فترة إطلاق {mission} بـ {days} يومًا: فهو يفترض مدارات دائرية ورحلة مدتها {model} يومًا؛ أما {mission} فطارت {flown} يومًا.",
   lab_fig_window_title: "نوافذ الإطلاق في تواريخ حقيقية",
   lab_fig_windows: "النوافذ",
   lab_figure_earth_surface: "سطح الأرض",

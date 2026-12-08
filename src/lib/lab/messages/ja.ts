@@ -1015,6 +1015,7 @@ const messages: Record<string, string> = {
   lab_fig_voyager2_flown: "実際の Voyager 2（JPL Horizons）",
   lab_fig_voyager2_soi: "Voyager 2 の速度は各惑星の影響圏のすぐ外で読み取っているため、太陽の引力の影響がまだ含まれます",
   lab_fig_window_hint: "日付をスライドしてください。2つの角が一致する所でウィンドウが開きます。",
+  lab_fig_window_offset: "円軌道モデルのウィンドウ {window} は、{mission}の打ち上げ期間の{days}日前にあたります。円軌道と{model}日の飛行を仮定しており、{mission}は{flown}日飛行しました。",
   lab_fig_window_title: "実際の日付での打ち上げウィンドウ",
   lab_fig_windows: "ウィンドウ",
   lab_figure_earth_surface: "地球表面",

@@ -1015,6 +1015,7 @@ const messages: Record<string, string> = {
   lab_fig_voyager2_flown: "Voyager 2 as flown (JPL Horizons)",
   lab_fig_voyager2_soi: "Voyager 2's speeds are read just outside each planet's sphere of influence, so they still carry some of the Sun's pull",
   lab_fig_window_hint: "Slide through the dates; a window opens where the two angles meet.",
+  lab_fig_window_offset: "The circular model's window, {window}, falls {days} days before {mission}'s launch period: it assumes circular orbits and a {model}-day flight; {mission} flew {flown} days.",
   lab_fig_window_title: "Launch windows on real dates",
   lab_fig_windows: "Windows",
   lab_figure_earth_surface: "Earth surface",

@@ -519,7 +519,14 @@ export type FigureSpec = FigureBase &
         // the days the required angle comes due. Older documents draw the circular sketch.
         timeline?: PhaseTimeline;
         // a flown launch period on the same axis (days from 2000-01-01), every number sourced
-        reference?: { labelKey: string; fromDay: number; toDay: number; sources: RefSourceId[] };
+        reference?: {
+          labelKey: string;
+          fromDay: number;
+          toDay: number;
+          /** the mission's flown cruise, launch to landing (days) */
+          flownDays?: number;
+          sources: RefSourceId[];
+        };
       }
     // Gravity-assist deflection — the incoming v∞, the planet, the bent outgoing v∞ (same speed
     // in the planet frame), the turn angle, and the heliocentric Δv the flyby banks (≤ 2·v∞).

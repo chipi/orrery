@@ -4260,5 +4260,6 @@
   "lab_fig_voyager2_at": "Voyager 2 en {planet}",
   "lab_ref_atlas_weight": "Peso del Atlas V 541 al despegar (Mars 2020)",
   "lab_fig_voyager2_soi": "Las velocidades del Voyager 2 se leen justo fuera de la esfera de influencia de cada planeta, así que aún incluyen algo de la atracción del Sol",
-  "lab_fig_apollo_sensed": "Los picos del Apollo 11 tal como los midió su sistema de monitoreo de entrada (NASA MSC Internal Note 70-FM-20)"
+  "lab_fig_apollo_sensed": "Los picos del Apollo 11 tal como los midió su sistema de monitoreo de entrada (NASA MSC Internal Note 70-FM-20)",
+  "lab_fig_window_offset": "La ventana del modelo circular, {window}, cae {days} días antes del periodo de lanzamiento de {mission}: supone órbitas circulares y un vuelo de {model} días; {mission} voló {flown} días."
 }

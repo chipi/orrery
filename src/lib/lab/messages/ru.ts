@@ -1015,6 +1015,7 @@ const messages: Record<string, string> = {
   lab_fig_voyager2_flown: "Voyager 2 по факту (JPL Horizons)",
   lab_fig_voyager2_soi: "Скорости Voyager 2 сняты сразу за сферой влияния каждой планеты, поэтому в них ещё есть часть притяжения Солнца",
   lab_fig_window_hint: "Листайте даты; окно открывается там, где два угла совпадают.",
+  lab_fig_window_offset: "Окно круговой модели, {window}, приходится на {days} дн. раньше периода запуска {mission}: она предполагает круговые орбиты и перелёт в {model} дн.; {mission} летела {flown} дн.",
   lab_fig_window_title: "Стартовые окна на реальные даты",
   lab_fig_windows: "Окна",
   lab_figure_earth_surface: "Поверхность Земли",

@@ -45,3 +45,14 @@ describe('flight-map times carry their source', () => {
     }
   });
 });
+
+describe('the reach-the-moon map', () => {
+  it("states Apollo 11's flown lunar orbit (SP-4029: 66.1 × 54.5 n mi), not a rounded circle", () => {
+    const m = getFlightMap('reach-the-moon')!;
+    const orbit = m.events.find((e) => e.name === 'Lunar orbit')!;
+    expect(orbit.physics).toBe(
+      `orbit ${Math.round(54.5 * 1.852)} × ${Math.round(66.1 * 1.852)} km`,
+    );
+    expect(m.honesty).toContain('SP-4029');
+  });
+});

@@ -4260,5 +4260,6 @@
   "lab_fig_voyager2_at": "Voyager 2 код планете {planet}",
   "lab_ref_atlas_weight": "Тежина ракете Atlas V 541 при полетању (Mars 2020)",
   "lab_fig_voyager2_soi": "Брзине Voyager 2 очитане су одмах ван сфере утицаја сваке планете, па још носе део Сунчевог привлачења",
-  "lab_fig_apollo_sensed": "Врхови Apollo 11 како их је измерио њен систем надзора уласка (NASA MSC Internal Note 70-FM-20)"
+  "lab_fig_apollo_sensed": "Врхови Apollo 11 како их је измерио њен систем надзора уласка (NASA MSC Internal Note 70-FM-20)",
+  "lab_fig_window_offset": "Прозор кружног модела, {window}, пада {days} дана пре периода лансирања {mission}: он претпоставља кружне орбите и лет од {model} дана; {mission} је летела {flown} дана."
 }

@@ -1015,6 +1015,7 @@ const messages: Record<string, string> = {
   lab_fig_voyager2_flown: "Voyager 2 实际（JPL Horizons）",
   lab_fig_voyager2_soi: "Voyager 2 的速度读自各行星引力影响球之外不远处，因此仍含有一部分太阳引力的作用",
   lab_fig_window_hint: "在日期间滑动；两个角度相遇处即为一个窗口。",
+  lab_fig_window_offset: "圆轨道模型的窗口 {window} 比{mission}的发射时段早 {days} 天：它假设圆形轨道和 {model} 天的飞行；{mission}实际飞了 {flown} 天。",
   lab_fig_window_title: "真实日期上的发射窗口",
   lab_fig_windows: "窗口",
   lab_figure_earth_surface: "地球表面",

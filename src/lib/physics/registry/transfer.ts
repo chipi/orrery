@@ -257,7 +257,8 @@ export const launchWindow: FormulaDef<{ depart: string; arrive: string }> = {
                 labelKey: REFERENCE_CASES.mars2020.labelKey,
                 fromDay: REFERENCE_CASES.mars2020.values.launchPeriodOpen.value,
                 toDay: REFERENCE_CASES.mars2020.values.launchPeriodClose.value,
-                sources: ['R10'],
+                flownDays: REFERENCE_CASES.mars2020.values.cruiseDays.value,
+                sources: ['R10', 'R8'],
               }
             : undefined,
       },

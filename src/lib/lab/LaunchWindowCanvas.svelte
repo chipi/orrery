@@ -73,6 +73,26 @@
       ...(ref?.sources ?? []).map((s) => t('lab.fig.reference', { source: REF_SOURCES[s].title })),
     ].join(' · '),
   );
+  // The circular model's window nearest the flown launch period, and how far it falls from it:
+  // the needed angle assumes circular orbits and the model's own flight time, not the flown one.
+  const refWindow = $derived(
+    ref && tl && tl.alignDays.length
+      ? tl.alignDays.reduce((best, d) =>
+          Math.abs(d - ref.fromDay) < Math.abs(best - ref.fromDay) ? d : best,
+        )
+      : null,
+  );
+  const offsetNote = $derived(
+    ref && refWindow !== null && ref.flownDays !== undefined && ref.fromDay - refWindow > 7
+      ? t('lab.fig.window-offset', {
+          window: date(refWindow),
+          days: fmtNumber(Math.round(ref.fromDay - refWindow), locale),
+          mission: t(ref.labelKey),
+          model: fmtNumber(Math.round(figure.transferDays), locale),
+          flown: fmtNumber(ref.flownDays, locale),
+        })
+      : '',
+  );
   const assumptionsText = $derived(
     figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
   );
@@ -388,7 +408,7 @@
   {title}
   ariaLabel={alt}
   provenance={provenanceText}
-  assumptions={hideAssumptions ? '' : assumptionsText}
+  assumptions={[hideAssumptions ? '' : assumptionsText, offsetNote].filter(Boolean).join(' · ')}
   {readouts}
   hint={tl ? t('lab.fig.window-hint') : ''}
   aspect={tl ? 0.8 : 1.15}

@@ -1015,6 +1015,7 @@ const messages: Record<string, string> = {
   lab_fig_voyager2_flown: "Voyager 2 वास्तविक उड़ान में (JPL Horizons)",
   lab_fig_voyager2_soi: "Voyager 2 की गतियाँ हर ग्रह के प्रभाव-क्षेत्र के ठीक बाहर पढ़ी गई हैं, इसलिए उनमें अब भी सूर्य के खिंचाव का कुछ अंश है",
   lab_fig_window_hint: "तिथियों में स्लाइड करें; जहाँ दोनों कोण मिलते हैं वहाँ अवसर खुलता है।",
+  lab_fig_window_offset: "वृत्ताकार मॉडल का अवसर, {window}, {mission} की प्रक्षेपण अवधि से {days} दिन पहले पड़ता है: यह वृत्ताकार कक्षाएँ और {model} दिन की उड़ान मानता है; {mission} ने {flown} दिन उड़ान भरी।",
   lab_fig_window_title: "वास्तविक तिथियों पर प्रक्षेपण अवसर",
   lab_fig_windows: "अवसर",
   lab_figure_earth_surface: "पृथ्वी सतह",

@@ -1015,6 +1015,7 @@ const messages: Record<string, string> = {
   lab_fig_voyager2_flown: "실제 비행한 Voyager 2 (JPL Horizons)",
   lab_fig_voyager2_soi: "Voyager 2의 속도는 각 행성의 영향권 바로 바깥에서 읽은 값이므로 태양의 인력이 아직 일부 반영되어 있음",
   lab_fig_window_hint: "날짜를 따라 밀어 보십시오. 두 각도가 만나는 곳에서 창이 열립니다.",
+  lab_fig_window_offset: "원형 모델의 창 {window}은 {mission} 발사 기간보다 {days}일 앞섭니다. 원형 궤도와 {model}일 비행을 가정하며, {mission}은 {flown}일 비행했습니다.",
   lab_fig_window_title: "실제 날짜의 발사 창",
   lab_fig_windows: "창",
   lab_figure_earth_surface: "지구 표면",

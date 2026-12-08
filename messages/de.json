@@ -4260,5 +4260,6 @@
   "lab_fig_voyager2_at": "Voyager 2 bei {planet}",
   "lab_ref_atlas_weight": "Gewicht der Atlas V 541 beim Start (Mars 2020)",
   "lab_fig_voyager2_soi": "Die Geschwindigkeiten von Voyager 2 sind knapp außerhalb der Einflusssphäre jedes Planeten abgelesen, tragen also noch etwas vom Zug der Sonne",
-  "lab_fig_apollo_sensed": "Die Spitzen von Apollo 11, wie ihr Eintrittsüberwachungssystem sie erfasste (NASA MSC Internal Note 70-FM-20)"
+  "lab_fig_apollo_sensed": "Die Spitzen von Apollo 11, wie ihr Eintrittsüberwachungssystem sie erfasste (NASA MSC Internal Note 70-FM-20)",
+  "lab_fig_window_offset": "Das Fenster des Kreisbahnmodells, {window}, liegt {days} Tage vor dem Startzeitraum von {mission}: Es setzt Kreisbahnen und einen Flug von {model} Tagen voraus; {mission} flog {flown} Tage."
 }

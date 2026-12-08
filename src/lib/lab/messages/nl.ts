@@ -1015,6 +1015,7 @@ const messages: Record<string, string> = {
   lab_fig_voyager2_flown: "Voyager 2 zoals gevlogen (JPL Horizons)",
   lab_fig_voyager2_soi: "De snelheden van Voyager 2 zijn net buiten de invloedssfeer van elke planeet afgelezen, dus ze bevatten nog wat van de trekkracht van de Zon",
   lab_fig_window_hint: "Schuif door de data; een venster opent waar de twee hoeken samenkomen.",
+  lab_fig_window_offset: "Het venster van het cirkelmodel, {window}, valt {days} dagen vóór de lanceerperiode van {mission}: het veronderstelt cirkelbanen en een vlucht van {model} dagen; {mission} vloog {flown} dagen.",
   lab_fig_window_title: "Lanceervensters op echte data",
   lab_fig_windows: "Vensters",
   lab_figure_earth_surface: "Aardoppervlak",

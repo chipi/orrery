@@ -1015,6 +1015,7 @@ const messages: Record<string, string> = {
   lab_fig_voyager2_flown: "Voyager 2 tal como voló (JPL Horizons)",
   lab_fig_voyager2_soi: "Las velocidades del Voyager 2 se leen justo fuera de la esfera de influencia de cada planeta, así que aún incluyen algo de la atracción del Sol",
   lab_fig_window_hint: "Desliza por las fechas; una ventana se abre donde los dos ángulos coinciden.",
+  lab_fig_window_offset: "La ventana del modelo circular, {window}, cae {days} días antes del periodo de lanzamiento de {mission}: supone órbitas circulares y un vuelo de {model} días; {mission} voló {flown} días.",
   lab_fig_window_title: "Ventanas de lanzamiento en fechas reales",
   lab_fig_windows: "Ventanas",
   lab_figure_earth_surface: "Superficie terrestre",

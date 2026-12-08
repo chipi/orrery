@@ -1015,6 +1015,7 @@ const messages: Record<string, string> = {
   lab_fig_voyager2_flown: "Voyager 2 како је летела (JPL Horizons)",
   lab_fig_voyager2_soi: "Брзине Voyager 2 очитане су одмах ван сфере утицаја сваке планете, па још носе део Сунчевог привлачења",
   lab_fig_window_hint: "Клизи кроз датуме; прозор се отвара где се два угла поклопе.",
+  lab_fig_window_offset: "Прозор кружног модела, {window}, пада {days} дана пре периода лансирања {mission}: он претпоставља кружне орбите и лет од {model} дана; {mission} је летела {flown} дана.",
   lab_fig_window_title: "Лансирни прозори на стварне датуме",
   lab_fig_windows: "Прозори",
   lab_figure_earth_surface: "Површина Земље",

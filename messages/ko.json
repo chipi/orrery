@@ -4229,5 +4229,15 @@
   "lab_fig_time_since_entry": "대기권 진입 후 시간 (초)",
   "lab_fig_scale_steer": "11 km/s의 평면 양력 진입으로 6 g를 유지하도록 기울임. Apollo 유도보다 단순한 모델이라 회랑이 더 좁아 Apollo 11의 6.48°는 그 밖에 놓임",
   "lab_fig_steer_hint": "진입을 따라 밀어 보십시오. 뱅크가 양력을 위아래로 돌려 하중을 6 g 근처로 유지합니다.",
-  "lab_fig_decel_g": "감속도 (g)"
+  "lab_fig_decel_g": "감속도 (g)",
+  "lab_fig_descent_title": "계획대로 착륙: 속도를 고도에 맞춤",
+  "lab_fig_schedule": "계획: v = {k} × 고도",
+  "lab_fig_path_flown": "실제 경로",
+  "lab_fig_too_fast": "제때 멈추기엔 너무 빠름",
+  "lab_fig_soft_box": "연착륙: {v} m/s 미만",
+  "lab_fig_speed_axis": "하강 속도 (m/s)",
+  "lab_fig_height_m": "고도 (m)",
+  "lab_fig_thrust_axis": "추력 (최대의 %)",
+  "lab_fig_scale_descent": "2.5 km에서 일정한 중력으로 수직 하강, 매 단계 추력을 계획에 맞게 계산. 옆 방향 움직임 없음 (Apollo의 15 km 제동은 대부분 수평이었음)",
+  "lab_fig_descent_hint": "하강을 따라 밀어 보십시오. 엔진이 추력을 조절해 속도를 계획선 위에 유지합니다."
 }

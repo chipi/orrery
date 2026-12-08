@@ -4229,5 +4229,15 @@
   "lab_fig_time_since_entry": "Time since entry interface (s)",
   "lab_fig_scale_steer": "A planar lifting entry at 11 km/s that banks to hold 6 g; a simpler model than Apollo's guidance, so its corridor is narrower and Apollo 11's 6.48° falls outside it",
   "lab_fig_steer_hint": "Slide through the entry: the bank rolls the lift up and down to hold the load near 6 g.",
-  "lab_fig_decel_g": "Deceleration (g)"
+  "lab_fig_decel_g": "Deceleration (g)",
+  "lab_fig_descent_title": "Landing on a schedule: speed in step with height",
+  "lab_fig_schedule": "Schedule: v = {k} × height",
+  "lab_fig_path_flown": "Path flown",
+  "lab_fig_too_fast": "Too fast to stop in time",
+  "lab_fig_soft_box": "Soft touchdown: under {v} m/s",
+  "lab_fig_speed_axis": "Descent speed (m/s)",
+  "lab_fig_height_m": "Height (m)",
+  "lab_fig_thrust_axis": "Thrust (% of maximum)",
+  "lab_fig_scale_descent": "Straight down from 2.5 km in constant gravity, the throttle solved each step to follow the schedule; no sideways motion (Apollo's braking from 15 km was mostly horizontal)",
+  "lab_fig_descent_hint": "Slide through the descent: the engine throttles to keep the speed on the schedule."
 }

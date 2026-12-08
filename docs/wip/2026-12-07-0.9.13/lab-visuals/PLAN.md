@@ -296,6 +296,14 @@ other maria and crater coordinates. A figure shows no number that is not yet sou
   reference cases). Kernel fix: the simulator's samples stopped at 300 × 0.2 s = 60 s, so the old
   figure drew only the first minute of a 255 s entry; it now samples once a second over the
   whole entry (thinned to at most 300) with time, downrange, g and the bank command.
+- **Budget (operator go, 2026-12-08):** /lab 118 → 121 (measured 118.1 after the flyby,
+  corridor, range and steering kernels; covers the rest of step 8).
+- **`descent-guidance` (done).** `DescentCanvas`: the phase portrait (height against descent
+  speed) with the schedule wide and dashed under the path flown, the region where full braking
+  cannot stop in time (v > √(2·a·h), a the card's brake cap) hatched, the soft-touchdown box;
+  a side view with the lander (our glyph) and a plume as long as the throttle; thrust as a share
+  of the model's maximum against time; one time scrub. Kernel fix: samples stopped at 400 × 0.1 s
+  = 40 s of a 71 s descent; now every 0.5 s to the ground (thinned to 400) with time and throttle.
 
 ## Not done: the running list (for the end)
 
@@ -339,6 +347,10 @@ figure: a missing piece is absent, never faked.
   puts Apollo 11's flown 6.48° outside it; the footer says the model is simpler. Kernel constants
   with no source: ballistic coefficient 400 kg/m², the 6 g hold target, 400 m/s hand-off. Peak g
   counts drag only (sensed load is about 4% higher at L/D 0.3; noted in the simulator).
+- descent-guidance (§2.17): no Apollo anchor drawn (its 754.9 s powered descent, R5, was mostly
+  horizontal from 15 km; this model is vertical from 2.5 km). Kernel constants with no source:
+  start height 2.5 km, schedule gain 0.09 /s, terminal 1 m/s, soft line 3 m/s. The repo's
+  descent-profile JSON is not used. The phone's side view is a narrow column (works, not pretty).
 - leave-the-solar-system: the escape verdict adds the 2·v∞ ceiling, not the flyby's computed gain
   (item 10, the escape-verdict redesign, should take `gainKms`).
 

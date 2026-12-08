@@ -4229,5 +4229,15 @@
   "lab_fig_time_since_entry": "Tijd sinds intrede in de dampkring (s)",
   "lab_fig_scale_steer": "Een vlakke liftintrede met 11 km/s die rolt om 6 g vast te houden; een eenvoudiger model dan Apollo's geleiding, dus smaller, en de 6,48° van Apollo 11 valt erbuiten",
   "lab_fig_steer_hint": "Schuif door de intrede: de rolhoek draait de lift omhoog en omlaag om de belasting rond 6 g te houden.",
-  "lab_fig_decel_g": "Vertraging (g)"
+  "lab_fig_decel_g": "Vertraging (g)",
+  "lab_fig_descent_title": "Landen volgens schema: snelheid in de pas met de hoogte",
+  "lab_fig_schedule": "Schema: v = {k} × hoogte",
+  "lab_fig_path_flown": "Gevlogen pad",
+  "lab_fig_too_fast": "Te snel om op tijd te stoppen",
+  "lab_fig_soft_box": "Zachte landing: onder {v} m/s",
+  "lab_fig_speed_axis": "Daalsnelheid (m/s)",
+  "lab_fig_height_m": "Hoogte (m)",
+  "lab_fig_thrust_axis": "Stuwkracht (% van maximum)",
+  "lab_fig_scale_descent": "Recht omlaag vanaf 2,5 km bij constante zwaartekracht, de stuwkracht per stap opgelost om het schema te volgen; geen zijwaartse beweging (Apollo's remmen vanaf 15 km was grotendeels horizontaal)",
+  "lab_fig_descent_hint": "Schuif door de daling: de motor regelt de stuwkracht om de snelheid op het schema te houden."
 }

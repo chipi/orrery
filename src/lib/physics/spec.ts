@@ -420,7 +420,8 @@ export type FigureSpec = FigureBase &
     // arrival the actual path stays right of the schedule and touches down hard — a crash.
     | {
         kind: 'descent-guidance';
-        samples: { altKm: number; speedMs: number }[];
+        // tS and throttle (share of the model's maximum thrust) are optional (lab-visuals v2 §2.17)
+        samples: { altKm: number; speedMs: number; tS?: number; throttle?: number }[];
         scheduleGain: number; // the schedule slope v = gain·altitude (s⁻¹)
         terminalMs: number; // the survivable touchdown speed
         touchdownMs: number; // the actual speed at the surface
@@ -428,6 +429,12 @@ export type FigureSpec = FigureBase &
         dvUsedMs: number; // propellant Δv spent (m/s)
         landedSoft: boolean;
         bodyLabelKey: string;
+        // Optional (§2.17): the start height, the brake cap and gravity (the stopping boundary
+        // v = √(2·a·h) comes from them) and the verdict's soft-touchdown line.
+        startAltKm?: number;
+        maxBrakeMs2?: number;
+        gravityMs2?: number;
+        softMs?: number;
       }
     // Entry steering (systems — re-entry lift-vector steering) — the payoff of the ballistic
     // entry-corridor: a lifting capsule steered by BANK has a WIDER survivable entry-angle

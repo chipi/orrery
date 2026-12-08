@@ -665,6 +665,23 @@ test.describe('/lab step 8 entry steering (2026-12-08)', () => {
   });
 });
 
+test.describe('/lab step 8 descent guidance (2026-12-08)', () => {
+  test('the landing computer: a soft touchdown, the whole descent on a time scrub', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=landing-computer');
+    const fig = page.locator('figure.ff:has(.dg-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Touchdown speed 1 m\/s/,
+    );
+    await expect(fig.locator('.ff__readouts')).toContainText('71 s');
+    await fig.locator('.dg-scrub').fill('20');
+    await expect(fig.locator('.ff__readouts')).toContainText('20 s');
+  });
+});
+
 test.describe('/lab step 4 curves (2026-12-08)', () => {
   test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
     page,

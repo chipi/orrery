@@ -4229,5 +4229,15 @@
   "lab_fig_time_since_entry": "大気圏突入からの時間 (秒)",
   "lab_fig_scale_steer": "11 km/sの平面揚力突入で、6 gを保つようバンクします。Apollo の誘導より単純なモデルなので回廊は狭く、Apollo 11 の6.48°は範囲外です",
   "lab_fig_steer_hint": "突入に沿ってスライドしてください。バンクが揚力を上下に回し、荷重を6 g付近に保ちます。",
-  "lab_fig_decel_g": "減速度（g）"
+  "lab_fig_decel_g": "減速度（g）",
+  "lab_fig_descent_title": "計画どおりの着陸：速度を高度に合わせる",
+  "lab_fig_schedule": "計画：v = {k} × 高度",
+  "lab_fig_path_flown": "実際の経路",
+  "lab_fig_too_fast": "速すぎて間に合わない",
+  "lab_fig_soft_box": "ソフトランディング：{v} m/s未満",
+  "lab_fig_speed_axis": "降下速度 (m/s)",
+  "lab_fig_height_m": "高度 (m)",
+  "lab_fig_thrust_axis": "推力（最大の%）",
+  "lab_fig_scale_descent": "2.5 kmから一定の重力で真下に降下し、各ステップで推力を計画に合わせて解いています。横方向の動きはなし（Apollo の15 kmからの制動は主に水平方向）",
+  "lab_fig_descent_hint": "降下に沿ってスライドしてください。エンジンが推力を調整し、速度を計画線上に保ちます。"
 }

@@ -4229,5 +4229,15 @@
   "lab_fig_time_since_entry": "自再入界面起的时间（秒）",
   "lab_fig_scale_steer": "11 公里/秒的平面升力再入，通过倾侧保持 6 g；模型比 Apollo 的制导更简单，因此走廊更窄，Apollo 11 的 6.48° 落在其外",
   "lab_fig_steer_hint": "在再入过程中滑动：倾侧使升力上下翻转，把载荷保持在 6 g 附近。",
-  "lab_fig_decel_g": "减速度（g）"
+  "lab_fig_decel_g": "减速度（g）",
+  "lab_fig_descent_title": "按计划着陆：速度与高度同步",
+  "lab_fig_schedule": "计划：v = {k} × 高度",
+  "lab_fig_path_flown": "实际路径",
+  "lab_fig_too_fast": "太快，来不及停下",
+  "lab_fig_soft_box": "软着陆：低于 {v} 米/秒",
+  "lab_fig_speed_axis": "下降速度（米/秒）",
+  "lab_fig_height_m": "高度（米）",
+  "lab_fig_thrust_axis": "推力（占最大值的 %）",
+  "lab_fig_scale_descent": "在恒定重力下从 2.5 公里垂直下降，每一步解出推力以遵循计划；无侧向运动（Apollo 从 15 公里起的制动主要是水平方向）",
+  "lab_fig_descent_hint": "在下降过程中滑动：发动机调节推力，使速度保持在计划线上。"
 }

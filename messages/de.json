@@ -4229,5 +4229,15 @@
   "lab_fig_time_since_entry": "Zeit seit Eintritt in die Atmosphäre (s)",
   "lab_fig_scale_steer": "Ein ebener Auftriebseintritt mit 11 km/s, der rollt, um 6 g zu halten; einfacher als Apollos Lenkung, daher schmaler, und die 6,48° von Apollo 11 liegen außerhalb",
   "lab_fig_steer_hint": "Schiebe durch den Eintritt: Der Rollwinkel dreht den Auftrieb auf und ab, um die Last nahe 6 g zu halten.",
-  "lab_fig_decel_g": "Verzögerung (g)"
+  "lab_fig_decel_g": "Verzögerung (g)",
+  "lab_fig_descent_title": "Landen nach Plan: Tempo im Gleichschritt mit der Höhe",
+  "lab_fig_schedule": "Plan: v = {k} × Höhe",
+  "lab_fig_path_flown": "Geflogener Weg",
+  "lab_fig_too_fast": "Zu schnell, um rechtzeitig zu stoppen",
+  "lab_fig_soft_box": "Weiche Landung: unter {v} m/s",
+  "lab_fig_speed_axis": "Sinkgeschwindigkeit (m/s)",
+  "lab_fig_height_m": "Höhe (m)",
+  "lab_fig_thrust_axis": "Schub (% des Maximums)",
+  "lab_fig_scale_descent": "Senkrecht von 2,5 km bei konstanter Schwerkraft, der Schub je Schritt so gelöst, dass er dem Plan folgt; keine Seitwärtsbewegung (Apollos Bremsen ab 15 km war meist horizontal)",
+  "lab_fig_descent_hint": "Schiebe durch den Abstieg: Das Triebwerk drosselt, um das Tempo auf dem Plan zu halten."
 }

@@ -180,7 +180,16 @@ export const poweredDescent: FormulaDef<{
     let v = startSpeedMs;
     let dvUsed = 0;
     let peakG = 0;
-    const samples: { altKm: number; speedMs: number }[] = [{ altKm: h / 1000, speedMs: v }];
+    const SOFT_MS = 3; // the verdict's line: a touchdown under this is soft
+    const maxThrust = gMs2 + maxBrakeG * G0;
+    // Every 0.5 s over the whole descent (thinned to 400 at the end), with the time and the
+    // throttle as a share of the model's maximum thrust (gravity plus the brake cap).
+    let samples: { altKm: number; speedMs: number; tS: number; throttle: number }[] = [
+      { altKm: h / 1000, speedMs: v, tS: 0, throttle: 0 },
+    ];
+    let step = 0;
+    let lastThrottle = 0;
+    let tNow = 0;
     for (let t = 0; h > 0 && t < 600; t += dt) {
       const cmd = poweredDescentThrottle({
         altitudeM: h,
@@ -195,10 +204,24 @@ export const poweredDescent: FormulaDef<{
       h -= v * dt;
       dvUsed += cmd.thrustAccelMs2 * dt;
       peakG = Math.max(peakG, cmd.thrustAccelMs2 / G0);
-      if (samples.length < 400) samples.push({ altKm: Math.max(0, h) / 1000, speedMs: v });
+      step += 1;
+      tNow = t + dt;
+      lastThrottle = cmd.thrustAccelMs2 / maxThrust;
+      if (step % 5 === 0)
+        samples.push({
+          altKm: Math.max(0, h) / 1000,
+          speedMs: v,
+          tS: tNow,
+          throttle: lastThrottle,
+        });
+    }
+    samples.push({ altKm: Math.max(0, h) / 1000, speedMs: v, tS: tNow, throttle: lastThrottle });
+    if (samples.length > 400) {
+      const n = samples.length;
+      samples = Array.from({ length: 400 }, (_, i) => samples[Math.round((i * (n - 1)) / 399)]);
     }
     const touchdownMs = v;
-    const landedSoft = touchdownMs < 3;
+    const landedSoft = touchdownMs < SOFT_MS;
     const values: Record<string, Quantity> = {
       touchdownMs: { value: touchdownMs, units: 'm/s' },
       peakDecelG: { value: peakG, units: '' },
@@ -216,6 +239,10 @@ export const poweredDescent: FormulaDef<{
       dvUsedMs: dvUsed,
       landedSoft,
       bodyLabelKey: `lab.body.${body}`,
+      startAltKm: START_ALT_M / 1000,
+      maxBrakeMs2: maxBrakeG * G0,
+      gravityMs2: gMs2,
+      softMs: SOFT_MS,
     };
     // Fail-honest on a crash — but still draw the descent so you see what went wrong.
     return {

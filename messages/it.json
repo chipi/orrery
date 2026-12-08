@@ -4229,5 +4229,15 @@
   "lab_fig_time_since_entry": "Tempo dall'interfaccia di rientro (s)",
   "lab_fig_scale_steer": "Un rientro piano in portanza a 11 km/s che si inclina per tenere 6 g; un modello più semplice della guida di Apollo, quindi il corridoio è più stretto e i 6,48° di Apollo 11 restano fuori",
   "lab_fig_steer_hint": "Scorri lungo il rientro: il rollio ruota la portanza su e giù per tenere il carico vicino a 6 g.",
-  "lab_fig_decel_g": "Decelerazione (g)"
+  "lab_fig_decel_g": "Decelerazione (g)",
+  "lab_fig_descent_title": "Atterrare a programma: velocità in passo con l'altezza",
+  "lab_fig_schedule": "Programma: v = {k} × altezza",
+  "lab_fig_path_flown": "Percorso volato",
+  "lab_fig_too_fast": "Troppo veloce per fermarsi in tempo",
+  "lab_fig_soft_box": "Atterraggio morbido: sotto {v} m/s",
+  "lab_fig_speed_axis": "Velocità di discesa (m/s)",
+  "lab_fig_height_m": "Altezza (m)",
+  "lab_fig_thrust_axis": "Spinta (% del massimo)",
+  "lab_fig_scale_descent": "Dritto giù da 2,5 km con gravità costante, la spinta risolta a ogni passo per seguire il programma; senza moto laterale (la frenata di Apollo da 15 km era per lo più orizzontale)",
+  "lab_fig_descent_hint": "Scorri lungo la discesa: il motore regola la spinta per tenere la velocità sul programma."
 }

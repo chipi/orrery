@@ -4229,5 +4229,15 @@
   "lab_fig_time_since_entry": "Tempo desde a interface de entrada (s)",
   "lab_fig_scale_steer": "Uma entrada plana com sustentação a 11 km/s que rola para manter 6 g; modelo mais simples que a guiagem da Apollo, então o corredor é mais estreito e os 6,48° da Apollo 11 ficam fora",
   "lab_fig_steer_hint": "Deslize pela entrada: a rolagem gira a sustentação para cima e para baixo para manter a carga perto de 6 g.",
-  "lab_fig_decel_g": "Desaceleração (g)"
+  "lab_fig_decel_g": "Desaceleração (g)",
+  "lab_fig_descent_title": "Pousar por um programa: velocidade acompanha a altura",
+  "lab_fig_schedule": "Programa: v = {k} × altura",
+  "lab_fig_path_flown": "Trajetória voada",
+  "lab_fig_too_fast": "Rápido demais para parar a tempo",
+  "lab_fig_soft_box": "Pouso suave: abaixo de {v} m/s",
+  "lab_fig_speed_axis": "Velocidade de descida (m/s)",
+  "lab_fig_height_m": "Altitude (m)",
+  "lab_fig_thrust_axis": "Empuxo (% do máximo)",
+  "lab_fig_scale_descent": "Reto para baixo desde 2,5 km em gravidade constante, o empuxo resolvido a cada passo para seguir o programa; sem movimento lateral (a frenagem da Apollo desde 15 km era sobretudo horizontal)",
+  "lab_fig_descent_hint": "Deslize pela descida: o motor regula o empuxo para manter a velocidade no programa."
 }

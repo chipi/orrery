@@ -149,7 +149,14 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} />
   {/await}
+{:else if figure.kind === 'descent-guidance' && figure.samples[0]?.tS !== undefined}
+  {#await import('./DescentCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
+  {/await}
 {:else if figure.kind === 'descent-guidance'}
+  <!-- an older document: the earlier sketch -->
   {#await import('./DescentGuidanceCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}

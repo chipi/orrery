@@ -277,7 +277,12 @@ export type FigureSpec = FigureBase &
           toAltitudeKm?: number;
           periodMin?: number;
           source: RefSourceId;
+          // circular speed at altitudeKm (and at toAltitudeKm for a band), from the kernel
+          speedKms?: number;
+          toSpeedKms?: number;
         }[];
+        // Where space is said to begin (Earth only), a dashed line with its source.
+        karman?: { labelKey: string; altitudeKm: number; source: RefSourceId };
         // The learner's ring drags in and out and writes this input (the Card's bounds apply).
         drag?: { inputKey: string };
       }
@@ -373,6 +378,9 @@ export type FigureSpec = FigureBase &
         // the Moon's path from the Moon model, one lap ending where it meets the craft, turned so
         // that point is on −x; tDays from the TLI burn (negative before it)
         moonTrack?: { tDays: number; x: number; y: number }[];
+        // where the Moon's gravity takes over from Earth's in the patched-conic picture: the
+        // Laplace sphere of influence a·(µ_Moon/µ_Earth)^(2/5), from JPL's GM values
+        moonSoiKm?: number;
         // a flown trip beside the minimum-energy one, every number sourced
         reference?: { labelKey: string; coastDays: number; tliKms: number; sources: RefSourceId[] };
       }
@@ -408,6 +416,8 @@ export type FigureSpec = FigureBase &
           points: { labelKey: string; tS: number; altKm: number; speedKms: number }[];
           sources: RefSourceId[];
         };
+        // where space is said to begin, drawn on the altitude lane with its source
+        karman?: { labelKey: string; altitudeKm: number; source: RefSourceId };
       }
     // Guidance timeline (systems — ascent guidance / PEG) — the flight computer's commanded
     // pitch γ over the burn, split into the OPEN-loop pre-planned pitch table (in the atmosphere)
@@ -428,6 +438,7 @@ export type FigureSpec = FigureBase &
         minPitchDeg: number; // the deepest lofted dip (PEG below horizontal)
         burnTimeS: number;
         reachedOrbit: boolean;
+        karman?: { labelKey: string; altitudeKm: number; source: RefSourceId };
       }
     // Descent guidance (systems — powered descent) — the landing computer's phase portrait:
     // altitude vs speed, with the descent-rate SCHEDULE line (v = gain·h) the controller tracks

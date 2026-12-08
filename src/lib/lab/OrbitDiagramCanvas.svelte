@@ -63,6 +63,19 @@
       ? `${fmtNumber(r.altitudeKm, locale)}–${km(r.toAltitudeKm)}`
       : km(r.altitudeKm);
 
+  // a ring's circular speed, or the band's two edges (the lower orbit is the faster)
+  const ringSpeed = (r: Ring): string | null => {
+    if (r.speedKms === undefined) return null;
+    const lo = fmtNumber(r.speedKms, locale);
+    const hi = r.toSpeedKms === undefined ? lo : fmtNumber(r.toSpeedKms, locale);
+    // one value when the edges round alike (Apollo 11's 183-186 km is 7.8 km/s at both)
+    return lo === hi ? `${lo} km/s` : `${lo}–${hi} km/s`;
+  };
+  const ringValue = (r: Ring): string =>
+    [ringAlt(r), r.periodMin ? period(r.periodMin) : null, ringSpeed(r)]
+      .filter((x) => x !== null)
+      .join(' · ');
+
   const rings = $derived(figure.rings ?? []);
   const body = $derived(t(figure.bodyLabelKey));
   const perDay = $derived(1440 / figure.periodMin);
@@ -77,7 +90,9 @@
   );
 
   const title = $derived(t('lab.fig.orbit-title', { body }));
-  const sources = $derived([...new Set(rings.map((r) => r.source))]);
+  const sources = $derived([
+    ...new Set([...rings.map((r) => r.source), ...(figure.karman ? [figure.karman.source] : [])]),
+  ]);
   let lensK = $state<number | null>(null);
   const provenanceText = $derived(
     [
@@ -99,10 +114,10 @@
       value: ltr(`${fmtNumber(figure.speedKms, locale)} km/s`),
     },
     { label: t('lab.fig.orbits-per-day'), value: ltr(fmtNumber(perDay, locale)) },
-    ...rings.map((r) => ({
-      label: t(r.labelKey),
-      value: ltr(r.periodMin ? `${ringAlt(r)} · ${period(r.periodMin)}` : ringAlt(r)),
-    })),
+    ...rings.map((r) => ({ label: t(r.labelKey), value: ltr(ringValue(r)) })),
+    ...(figure.karman
+      ? [{ label: t(figure.karman.labelKey), value: ltr(km(figure.karman.altitudeKm)) }]
+      : []),
   ]);
   const alt = $derived(
     ariaLabelKey
@@ -110,7 +125,10 @@
       : [
           title,
           `${km(figure.altitudeKm)}, ${period(figure.periodMin)}, ${fmtNumber(figure.speedKms, locale)} km/s`,
-          ...rings.map((r) => `${t(r.labelKey)} ${ringAlt(r)}`),
+          ...rings.map((r) => `${t(r.labelKey)} ${ringValue(r)}`),
+          ...(figure.karman
+            ? [`${t(figure.karman.labelKey)} ${km(figure.karman.altitudeKm)}`]
+            : []),
         ].join('. '),
   );
 
@@ -265,8 +283,9 @@
     for (const g of rings) {
       const top = R + (g.toAltitudeKm ?? g.altitudeKm);
       if (lens && top - R < 2000) continue;
+      const v = ringSpeed(g);
       label(
-        t(g.labelKey),
+        v ? `${t(g.labelKey)} · ${v}` : t(g.labelKey),
         P({ x: -Math.cos(Math.PI / 3) * top, y: Math.sin(Math.PI / 3) * top }),
         r.text,
       );
@@ -292,6 +311,15 @@
       ctx.fill();
       ctx.clip();
       const sk = s * lens.k;
+      if (figure.karman)
+        ringIn(
+          lens.map,
+          sk,
+          { from: figure.karman.altitudeKm },
+          `rgba(${rgbOf(r.warm)},0.75)`,
+          [2, 4],
+          1,
+        );
       for (const g of rings)
         if ((g.toAltitudeKm ?? g.altitudeKm) < 2000)
           ringIn(
@@ -342,11 +370,27 @@
       const lensTaken: Box[] = [];
       const levelOf = (altKm: number): number =>
         lc.y - (R + altKm - Math.hypot(focus.x, focus.y)) * sk;
-      for (const g of rings) {
-        const top = g.toAltitudeKm ?? g.altitudeKm;
+      const lensNames = [
+        ...(figure.karman
+          ? [
+              {
+                top: figure.karman.altitudeKm,
+                name: t(figure.karman.labelKey),
+                warm: true,
+              },
+            ]
+          : []),
+        ...rings.map((g) => ({
+          top: g.toAltitudeKm ?? g.altitudeKm,
+          name: t(g.labelKey),
+          warm: false,
+        })),
+      ];
+      for (const g of lensNames) {
+        const top = g.top;
         if (top >= 2000) continue;
         // stop short of the satellite's handle, right of centre (0.4 lens radii)
-        const text = fitLabel(ctx, t(g.labelKey), lc.x + lensR * 0.4 - 16 - inner.x);
+        const text = fitLabel(ctx, g.name, lc.x + lensR * 0.4 - 16 - inner.x);
         const tw = ctx.measureText(text).width + 6;
         const y = levelOf(top) - 16;
         const box = {
@@ -359,7 +403,7 @@
         lensTaken.push(box);
         ctx.fillStyle = 'rgba(4,4,12,0.78)'; // a3-keep: Lab figure ground under a direct label
         ctx.fillRect(box.x, box.y, box.w, box.h);
-        ctx.fillStyle = r.text;
+        ctx.fillStyle = g.warm ? r.warm : r.text;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillText(text, box.x + 3, box.y + box.h / 2);

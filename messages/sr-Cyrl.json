@@ -4423,5 +4423,10 @@
   "lab_map_p_mcc": "подешавање {v} m/s",
   "lab_map_p_entry_peak": "{v} km/s · врх {g} g",
   "lab_ref_pioneer_venus": "Pioneer Venus",
-  "lab_ref_galileo_probe": "сонда Galileo"
+  "lab_ref_galileo_probe": "сонда Galileo",
+  "lab_ref_karman": "Карманова линија",
+  "lab_fig_moon_soi": "сфера утицаја Месеца",
+  "lab_cv_north_short": "С",
+  "lab_fig_earthshine_note": "ноћна страна осветљена пепељастом светлошћу (сјај је шематски)",
+  "lab_fig_orbit_keys": "PageUp / PageDown: један круг."
 }

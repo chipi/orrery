@@ -94,7 +94,9 @@
     [
       t('lab.fig.generic-rocket'),
       `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
-      ...(ref?.sources ?? []).map((s) => t('lab.fig.reference', { source: REF_SOURCES[s].title })),
+      ...[
+        ...new Set([...(ref?.sources ?? []), ...(figure.karman ? [figure.karman.source] : [])]),
+      ].map((s) => t('lab.fig.reference', { source: REF_SOURCES[s].title })),
     ].join(' · '),
   );
   const assumptionsText = $derived(
@@ -156,6 +158,34 @@
   let canvas = $state<HTMLCanvasElement | null>(null);
   let scene: Scene | null = null;
   let hasAnimated = false;
+
+  /** A small rocket centred on (x, y), nose up at `pitchDeg` above the downrange direction. */
+  function rocketAt(
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    pitchDeg: number,
+    color: string,
+  ): void {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(-(pitchDeg * Math.PI) / 180);
+    ctx.fillStyle = color;
+    ctx.strokeStyle = 'rgba(4,4,12,0.9)'; // a3-keep: Lab figure ground, an outline on the lanes
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(9, 0); // the nose, along +x (downrange) before the rotation
+    ctx.lineTo(4, -3);
+    ctx.lineTo(-7, -3);
+    ctx.lineTo(-9, -5.5);
+    ctx.lineTo(-9, 5.5);
+    ctx.lineTo(-7, 3);
+    ctx.lineTo(4, 3);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
 
   function draw(ctx: CanvasRenderingContext2D, sz: SceneSize, progress: number): void {
     const { w, h } = sz;
@@ -289,6 +319,27 @@
         ctx.fillText(t('lab.fig.below-horizon'), x0 + 4, Y(0) + 2);
       }
 
+      // where space is said to begin: a thin dashed rule, named at the right under it
+      if (id === 'alt' && figure.karman && figure.karman.altitudeKm < yMax) {
+        const ky = Y(figure.karman.altitudeKm);
+        ctx.strokeStyle = `rgba(${rgbOf(r.cool)},0.7)`;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x0, ky);
+        ctx.lineTo(x1, ky);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = r.cool;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillText(
+          `${t(figure.karman.labelKey)} · ${km(figure.karman.altitudeKm)}`,
+          x1 - 4,
+          ky + 2,
+        );
+      }
+
       // the target: the orbit's altitude, its circular speed
       const rule =
         id === 'alt' ? ascent?.orbitAltKm : id === 'speed' ? ascent?.targetSpeedKms : undefined;
@@ -357,13 +408,18 @@
         ctx.restore();
       }
 
-      // the cursor's point on this lane
+      // the cursor's point on this lane; on the altitude lane (or the pitch lane when there is
+      // none) the rocket itself, its nose at the pitch the kernel flies at this moment
       if (cur && progress >= 1) {
         const v = id === 'alt' ? cur.altKm : id === 'speed' ? cur.speedKms : cur.pitchDeg;
-        ctx.fillStyle = r.input;
-        ctx.beginPath();
-        ctx.arc(X(tS), Y(v), 4, 0, Math.PI * 2);
-        ctx.fill();
+        const glyphLane = hasAlt ? 'alt' : 'pitch';
+        if (id === glyphLane) rocketAt(ctx, X(tS), Y(v), cur.pitchDeg, r.input);
+        else {
+          ctx.fillStyle = r.input;
+          ctx.beginPath();
+          ctx.arc(X(tS), Y(v), 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     }
 

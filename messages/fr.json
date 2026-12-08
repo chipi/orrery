@@ -4423,5 +4423,10 @@
   "lab_map_p_mcc": "ajustement {v} m/s",
   "lab_map_p_entry_peak": "{v} km/s · pic {g} g",
   "lab_ref_pioneer_venus": "Pioneer Venus",
-  "lab_ref_galileo_probe": "sonde Galileo"
+  "lab_ref_galileo_probe": "sonde Galileo",
+  "lab_ref_karman": "ligne de Kármán",
+  "lab_fig_moon_soi": "sphère d'influence de la Lune",
+  "lab_cv_north_short": "N",
+  "lab_fig_earthshine_note": "face nocturne éclairée par la lumière cendrée (luminosité schématique)",
+  "lab_fig_orbit_keys": "PageUp / PageDown : une orbite."
 }

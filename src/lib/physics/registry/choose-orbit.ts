@@ -108,7 +108,25 @@ export const orbitRegime: FormulaDef<{ body: string; altitudeKm: number }> = {
         speedKms: v,
         bodyLabelKey: `lab.body.${body}`,
         drag: { inputKey: 'altitudeKm' },
-        rings: body === 'earth' ? EARTH_RINGS : undefined,
+        rings:
+          body === 'earth'
+            ? EARTH_RINGS.map((g) => ({
+                ...g,
+                speedKms: circularVelocityKms(loc.rKm + g.altitudeKm, loc.muKm3s2),
+                toSpeedKms:
+                  g.toAltitudeKm === undefined
+                    ? undefined
+                    : circularVelocityKms(loc.rKm + g.toAltitudeKm, loc.muKm3s2),
+              }))
+            : undefined,
+        karman:
+          body === 'earth'
+            ? {
+                labelKey: REFERENCE_CASES.karmanLine.labelKey,
+                altitudeKm: REFERENCE_CASES.karmanLine.values.altitude.value,
+                source: REFERENCE_CASES.karmanLine.values.altitude.source,
+              }
+            : undefined,
       },
     } satisfies FormulaResult;
   },

@@ -4423,5 +4423,10 @@
   "lab_map_p_mcc": "{v} m/s trim",
   "lab_map_p_entry_peak": "{v} km/s · peak {g} g",
   "lab_ref_pioneer_venus": "Pioneer Venus",
-  "lab_ref_galileo_probe": "Galileo probe"
+  "lab_ref_galileo_probe": "Galileo probe",
+  "lab_ref_karman": "Kármán line",
+  "lab_fig_moon_soi": "Moon's sphere of influence",
+  "lab_cv_north_short": "N",
+  "lab_fig_earthshine_note": "night side lit by earthshine (brightness schematic)",
+  "lab_fig_orbit_keys": "PageUp / PageDown: one orbit."
 }

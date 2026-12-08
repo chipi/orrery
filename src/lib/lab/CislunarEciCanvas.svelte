@@ -91,6 +91,9 @@
     { label: t('lab.fig.speed'), value: ltr(kms(at.speedKms)) },
     { label: t('lab.fig.distance', { body: moon }), value: ltr(km(toMoonKm)) },
     { label: t('lab.fig.moon-moves'), value: ltr(deg(figure.moonTravelDeg)) },
+    ...(figure.moonSoiKm
+      ? [{ label: t('lab.fig.moon-soi'), value: ltr(km(figure.moonSoiKm)) }]
+      : []),
     ...(ref ? [{ label: t(ref.labelKey), value: ltr(refValue) }] : []),
   ]);
   const alt = $derived(
@@ -222,6 +225,17 @@
     ctx.arc(m1.x, m1.y, moonPx, 0, Math.PI * 2);
     ctx.fill();
     const mNow = W(moonAt(frac));
+    // the Moon's sphere of influence, around the Moon where it is now: inside it, the Moon's pull
+    // is the one that counts (the patched-conic hand-over)
+    if (figure.moonSoiKm) {
+      ctx.strokeStyle = `rgba(${rgbOf(r.cool)},0.55)`;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.arc(mNow.x, mNow.y, figure.moonSoiKm * s, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     ctx.fillStyle = r.cool;
     ctx.beginPath();
     ctx.arc(mNow.x, mNow.y, moonPx, 0, Math.PI * 2);
@@ -235,6 +249,15 @@
     label(`Δv ${kms(figure.loiKms)}`, m1, r.warm);
     label(t('lab.fig.at-arrival', { body: moon }), m1, r.text);
     label(t('lab.fig.at-departure', { body: moon }), m0, r.textDim);
+    if (figure.moonSoiKm) {
+      const a = Math.atan2(mNow.y - c.y, mNow.x - c.x) + Math.PI / 4;
+      const rr = figure.moonSoiKm * s;
+      label(
+        t('lab.fig.moon-soi'),
+        { x: mNow.x + Math.cos(a) * rr, y: mNow.y + Math.sin(a) * rr },
+        r.cool,
+      );
+    }
 
     // day ticks along the coast
     for (let tS = ticks.stepS; tS < tofS - ticks.stepS * 0.3; tS += ticks.stepS) {

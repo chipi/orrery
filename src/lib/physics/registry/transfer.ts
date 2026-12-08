@@ -13,6 +13,7 @@ import {
   MOON_ORBIT_RADIUS_KM,
   MU_SUN_KM3_S2,
   MU_EARTH_KM3_S2,
+  MU_MOON_KM3_S2,
   R_EARTH_KM,
   R_MOON_KM,
 } from '../util/constants';
@@ -519,6 +520,7 @@ export const cislunarTransfer: FormulaDef<Record<string, never>> = {
         muKm3s2: MU_EARTH_KM3_S2,
         moonRadiusKm: R_MOON_KM,
         moonTrack,
+        moonSoiKm: moonDist * (MU_MOON_KM3_S2 / MU_EARTH_KM3_S2) ** 0.4,
         reference: {
           labelKey: REFERENCE_CASES.apollo11.labelKey,
           coastDays: REFERENCE_CASES.apollo11.values.translunarCoast.value,

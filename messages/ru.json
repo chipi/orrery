@@ -4423,5 +4423,10 @@
   "lab_map_p_mcc": "подстройка {v} m/s",
   "lab_map_p_entry_peak": "{v} km/s · пик {g} g",
   "lab_ref_pioneer_venus": "Pioneer Venus",
-  "lab_ref_galileo_probe": "зонд Galileo"
+  "lab_ref_galileo_probe": "зонд Galileo",
+  "lab_ref_karman": "линия Кармана",
+  "lab_fig_moon_soi": "сфера действия Луны",
+  "lab_cv_north_short": "С",
+  "lab_fig_earthshine_note": "ночная сторона освещена пепельным светом (яркость схематична)",
+  "lab_fig_orbit_keys": "PageUp / PageDown: один виток."
 }

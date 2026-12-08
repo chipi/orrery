@@ -4423,5 +4423,10 @@
   "lab_map_p_mcc": "تعديل {v} m/s",
   "lab_map_p_entry_peak": "{v} km/s · ذروة {g} g",
   "lab_ref_pioneer_venus": "Pioneer Venus",
-  "lab_ref_galileo_probe": "مسبار Galileo"
+  "lab_ref_galileo_probe": "مسبار Galileo",
+  "lab_ref_karman": "خط كارمان",
+  "lab_fig_moon_soi": "مجال تأثير القمر",
+  "lab_cv_north_short": "ش",
+  "lab_fig_earthshine_note": "الجانب الليلي مضاء بضوء الأرض (السطوع تخطيطي)",
+  "lab_fig_orbit_keys": "PageUp / PageDown: مدار واحد."
 }

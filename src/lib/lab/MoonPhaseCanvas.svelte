@@ -82,6 +82,7 @@
   const provenanceText = $derived(
     [
       figure.subSolar ? t('lab.fig.moon-scale') : '',
+      t('lab.fig.earthshine-note'),
       `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
     ]
       .filter(Boolean)
@@ -140,6 +141,7 @@
     Rpx: number,
     light: V3,
     r: ReturnType<typeof figureRoles>,
+    earthshine: number,
   ): HTMLCanvasElement {
     const n = Math.max(2, Math.round(Rpx * 2));
     const off = sphere ?? document.createElement('canvas');
@@ -169,9 +171,13 @@
       c.closePath();
       c.fill();
     }
-    // light: the Lambert term per pixel; the night side keeps a trace so the disc reads
+    // light: the Lambert term per pixel. The night side is lit by Earth (earthshine): Earth seen
+    // from the Moon is nearly full when the Moon is a thin crescent, so the glow follows
+    // `earthshine` (0..1, the complement of the Moon's own lit fraction). Its strength is
+    // schematic (the footer says so); a floor keeps the disc readable at full Moon.
     const img = c.getImageData(0, 0, n, n);
     const night = rgbOf(r.ground).split(',').map(Number);
+    const base = 0.06 + 0.16 * earthshine;
     for (let py = 0; py < n; py += 1)
       for (let px = 0; px < n; px += 1) {
         const x = (px + 0.5) / (n / 2) - 1;
@@ -182,9 +188,9 @@
           img.data[i + 3] = 0;
           continue;
         }
-        const f = Math.min(1, s * 1.15);
+        const f = base + (1 - base) * Math.min(1, s * 1.15);
         for (let ch = 0; ch < 3; ch += 1)
-          img.data[i + ch] = Math.round(night[ch] + 14 + (img.data[i + ch] - night[ch] - 14) * f);
+          img.data[i + ch] = Math.round(night[ch] + (img.data[i + ch] - night[ch]) * f);
       }
     c.putImageData(img, 0, 0);
     return off;
@@ -203,7 +209,7 @@
     const c = { x: R + 16, y: R + 14 };
 
     // the sphere
-    const img = renderSphere(R * dpr, view.light, r);
+    const img = renderSphere(R * dpr, view.light, r, 1 - k);
     ctx.globalAlpha = progress;
     ctx.drawImage(img, c.x - R, c.y - R, R * 2, R * 2);
     ctx.globalAlpha = 1;
@@ -213,6 +219,29 @@
     ctx.arc(c.x, c.y, R, 0, Math.PI * 2);
     ctx.stroke();
     if (progress < 1) return;
+
+    // the lunar north pole, where the view puts it (libration tips it); on the limb when it is
+    // just out of sight, with a short tick outward and the letter
+    {
+      const p = view.toScreen({ latDeg: 90, lonDeg: 0 });
+      const len = Math.hypot(p[0], p[1]) || 1;
+      const q = p[2] < 0 ? [p[0] / len, p[1] / len] : [p[0], p[1]];
+      const out = [p[0] / len, p[1] / len];
+      const px = c.x + q[0] * R;
+      const py = c.y - q[1] * R;
+      const tx = c.x + out[0] * (R + 7);
+      const ty = c.y - out[1] * (R + 7);
+      ctx.strokeStyle = r.text;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+      ctx.fillStyle = r.text;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(t('lab.cv.north-short'), tx + 4, Math.max(8, ty));
+    }
 
     // craters: a ring each, named near the terminator (and on the near side)
     const taken: { x: number; y: number; w: number; h: number }[] = [];

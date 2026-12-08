@@ -806,7 +806,14 @@ describe('G9 catch-the-iss · ground track + visibility', () => {
       bodyRadiusKm: number;
       altitudeKm: number;
       refAltitudeKm?: number;
-      rings?: { labelKey: string; altitudeKm: number; toAltitudeKm?: number }[];
+      rings?: {
+        labelKey: string;
+        altitudeKm: number;
+        toAltitudeKm?: number;
+        speedKms?: number;
+        toSpeedKms?: number;
+      }[];
+      karman?: { altitudeKm: number; source: string };
       drag?: { inputKey: string };
     };
     expect(fig.kind).toBe('orbit');
@@ -820,13 +827,22 @@ describe('G9 catch-the-iss · ground track + visibility', () => {
     expect(ring('lab.ref.iss')).toMatchObject({ altitudeKm: 370, toAltitudeKm: 460 });
     expect(ring('lab.ref.gps')?.altitudeKm).toBe(20200);
     expect(ring('lab.ref.a11-parking')?.altitudeKm).toBeCloseTo(183.2, 1);
+    // each ring's circular speed: GEO 3.07 km/s, GPS 3.87, the ISS band 7.69 at 370 km and
+    // 7.64 at 460 (the higher edge is the slower)
+    expect(ring('lab.ref.geostationary')?.speedKms).toBeCloseTo(3.07, 2);
+    expect(ring('lab.ref.gps')?.speedKms).toBeCloseTo(3.87, 2);
+    expect(ring('lab.ref.iss')?.speedKms).toBeCloseTo(7.69, 2);
+    expect(ring('lab.ref.iss')?.toSpeedKms).toBeCloseTo(7.64, 2);
+    expect(fig.karman).toEqual({ labelKey: 'lab.ref.karman', altitudeKm: 100, source: 'R33' });
     // another world keeps its computed stationary ring and no Earth rings
     const mars = compute('orbit-regime', { body: 'mars', altitudeKm: 400 }).figure as {
       refAltitudeKm?: number;
       rings?: unknown[];
+      karman?: unknown;
     };
     expect(mars.refAltitudeKm).toBeGreaterThan(16000);
     expect(mars.rings).toBeUndefined();
+    expect(mars.karman).toBeUndefined();
   });
 
   it('the ground track now draws the westward march — 3 successive offset orbits', () => {
@@ -1196,9 +1212,15 @@ describe('reach-orbit · the real ascent (integrateAscent) + the Δv tax', () =>
     expect(r.values.steeringLossKms.value).toBeGreaterThan(0);
     // final speed ~ orbital speed at 200 km (~7.78 km/s).
     expect(r.values.finalSpeedKms.value).toBeGreaterThan(7.5);
-    const fig = r.figure as { kind: string; reachedOrbit: boolean; targetSpeedKms: number };
+    const fig = r.figure as {
+      kind: string;
+      reachedOrbit: boolean;
+      targetSpeedKms: number;
+      karman?: { altitudeKm: number; source: string };
+    };
     expect(fig.kind).toBe('ascent-trajectory');
     expect(fig.reachedOrbit).toBe(true);
+    expect(fig.karman).toMatchObject({ altitudeKm: 100, source: 'R33' });
     // the tax is real: orbital speed + losses is comfortably above the 7.78 orbital speed.
     const tax =
       r.values.gravityLossKms.value + r.values.dragLossKms.value + r.values.steeringLossKms.value;
@@ -1242,8 +1264,10 @@ describe('systems · ascent guidance (PEG lofts the arc, via the real integrator
       kind: string;
       reachedOrbit: boolean;
       samples: { closedLoop: boolean }[];
+      karman?: { altitudeKm: number; source: string };
     };
     expect(fig.kind).toBe('guidance-timeline');
+    expect(fig.karman).toMatchObject({ altitudeKm: 100, source: 'R33' });
     expect(fig.reachedOrbit).toBe(true);
     // the timeline has both regimes.
     expect(fig.samples.some((s) => !s.closedLoop)).toBe(true); // open-loop table phase

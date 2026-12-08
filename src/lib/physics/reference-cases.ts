@@ -2,7 +2,7 @@
  * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
  * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
  * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
- * from such a value, and says which. Ids R1–R32 (R19, a secondary source, retired) are the proposal's reference ledger
+ * from such a value, and says which. Ids R1–R33 (R19, a secondary source, retired) are the proposal's reference ledger
  * (docs/wip/2026-12-07-0.9.13/lab-visuals/proposals-v2.md §6). Numbers only: no imagery from any
  * source is used (operator rule, 2026-12-07).
  */
@@ -118,6 +118,11 @@ export const REF_SOURCES = {
   R32: {
     title: 'Tauber et al., A Fast Code for Jupiter Atmospheric Entry Analysis, NASA/TM-1999-208796',
     url: 'https://ntrs.nasa.gov/api/citations/20040081035/downloads/20040081035.pdf',
+    primary: true,
+  },
+  R33: {
+    title: 'NASA JPL Education, How Far Away Is Space?',
+    url: 'https://www.jpl.nasa.gov/edu/resources/teachable-moment/how-far-away-is-space/',
     primary: true,
   },
 } as const satisfies Record<string, RefSource>;
@@ -361,6 +366,13 @@ export const REFERENCE_CASES = {
     labelKey: 'lab.ref.galileo-probe',
     date: '1995-12-07',
     values: { entryInterfaceAlt: { value: 450, unit: 'km', source: 'R32' } },
+  },
+  // "the Von Karman Line – is only 62 miles (100 kilometers) above sea level" (R33, read
+  // 2026-12-08)
+  karmanLine: {
+    id: 'karmanLine',
+    labelKey: 'lab.ref.karman',
+    values: { altitude: { value: 100, unit: 'km', source: 'R33' } },
   },
   mareTranquillitatis: {
     id: 'mareTranquillitatis',

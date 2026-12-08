@@ -7,6 +7,13 @@ import { buildGenericProfile } from '../ascent/launch-profile-registry';
 import { ORBIT_BODY_IDS } from './shared';
 import { APOLLO11_ASCENT, REFERENCE_CASES, ascentPointSi } from '../reference-cases';
 
+// Both ascents fly from Earth: the Kármán line on their altitude lanes, from the ledger (R33).
+const KARMAN = {
+  labelKey: REFERENCE_CASES.karmanLine.labelKey,
+  altitudeKm: REFERENCE_CASES.karmanLine.values.altitude.value,
+  source: REFERENCE_CASES.karmanLine.values.altitude.source,
+};
+
 const DEG_PER_RAD = 180 / Math.PI;
 
 /**
@@ -115,6 +122,7 @@ export const ascentToOrbit: FormulaDef<{ payloadKg: number; targetOrbitAltKm: nu
     const figure = {
       kind: 'ascent-trajectory' as const,
       provenance: { fidelity: 'computed' as const, module: 'ascent/ascent-physics' },
+      karman: KARMAN,
       assumptions: ['lab.assume.planar-ascent', 'lab.assume.exponential-atmosphere'],
       points,
       events,
@@ -273,6 +281,7 @@ export const ascentGuidance: FormulaDef<{ upperThrustKN: number; targetOrbitAltK
         minPitchDeg,
         burnTimeS: s.totalDurationS,
         reachedOrbit: s.reachedOrbit,
+        karman: KARMAN,
       },
     } satisfies FormulaResult;
   },

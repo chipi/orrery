@@ -307,7 +307,7 @@
   provenance={provenanceText}
   assumptions={hideAssumptions ? '' : assumptionsText}
   {readouts}
-  hint={t('lab.fig.gtrack-hint')}
+  hint={`${t('lab.fig.gtrack-hint')} ${t('lab.fig.orbit-keys')}`}
   {aspect}
 >
   {#snippet plot()}
@@ -323,6 +323,13 @@
         step="1"
         value={tShow}
         oninput={(e) => (tNow = Number((e.currentTarget as HTMLInputElement).value))}
+        onkeydown={(e) => {
+          // PageUp / PageDown: one whole orbit, so the next lap's track is one key away
+          if ((e.key !== 'PageUp' && e.key !== 'PageDown') || period <= 0) return;
+          e.preventDefault();
+          const step = e.key === 'PageUp' ? period : -period;
+          tNow = Math.max(0, Math.min(tEnd, tShow + step));
+        }}
         aria-label={t('lab.fig.minutes-in')}
         aria-valuetext="{fmtNumber(Math.round(tShow), locale)}, {latText(at.latDeg)}, {lonText(
           at.lonDeg,

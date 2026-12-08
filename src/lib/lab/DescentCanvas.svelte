@@ -322,7 +322,8 @@
     ctx.fillStyle = r.ground;
     ctx.fillRect(0, 0, w, h);
     ctx.font = sceneFont(11);
-    const want = w < 520 ? 0.72 : 1.6;
+    // phones: taller, so the lander's column below the portrait has room to show the descent
+    const want = w < 520 ? 0.64 : 1.6;
     if (want !== aspect) aspect = want;
     if (S.length < 2 || S[0].tS === undefined) return;
     if (progress < 1) ctx.globalAlpha = progress;
@@ -330,10 +331,10 @@
     const wide = w >= 520;
     const left: Box = wide
       ? { x: 0, y: 0, w: w * 0.56, h: plotH }
-      : { x: 0, y: 0, w, h: plotH * 0.58 };
+      : { x: 0, y: 0, w, h: plotH * 0.52 };
     const right: Box = wide
       ? { x: w * 0.56, y: 0, w: w * 0.44, h: plotH }
-      : { x: 0, y: plotH * 0.58, w, h: plotH * 0.42 };
+      : { x: 0, y: plotH * 0.52, w, h: plotH * 0.48 };
     portrait(ctx, left, r);
     sideAndThrust(ctx, right, r, !wide);
     ctx.globalAlpha = 1;

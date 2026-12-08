@@ -4423,5 +4423,10 @@
   "lab_map_p_mcc": "{v} m/s 微调",
   "lab_map_p_entry_peak": "{v} km/s · 峰值 {g} g",
   "lab_ref_pioneer_venus": "Pioneer Venus",
-  "lab_ref_galileo_probe": "Galileo 探测器"
+  "lab_ref_galileo_probe": "Galileo 探测器",
+  "lab_ref_karman": "卡门线",
+  "lab_fig_moon_soi": "月球影响球",
+  "lab_cv_north_short": "北",
+  "lab_fig_earthshine_note": "夜侧被地球反照照亮（亮度为示意）",
+  "lab_fig_orbit_keys": "PageUp / PageDown：一圈轨道。"
 }

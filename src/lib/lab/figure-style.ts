@@ -78,7 +78,7 @@ const ROLE_FALLBACK: FigureRoles = {
   ink: '#889fe7',
   input: '#8aa0ff',
   warm: '#ffc850',
-  danger: '#c1440e',
+  danger: '#ff9a62', // a3-keep: Lab figure art, see --color-figure-danger
   cool: '#4b9cd3',
   ok: '#4ade80',
   text: 'rgba(232,236,248,0.92)',
@@ -101,7 +101,7 @@ export function figureRoles(): FigureRoles {
     ink: v('--color-state', ROLE_FALLBACK.ink),
     input: v('--color-accent-hover', ROLE_FALLBACK.input),
     warm: v('--color-gold', ROLE_FALLBACK.warm),
-    danger: v('--color-mars', ROLE_FALLBACK.danger),
+    danger: v('--color-figure-danger', ROLE_FALLBACK.danger),
     cool: v('--color-earth', ROLE_FALLBACK.cool),
     ok: v('--color-ok', ROLE_FALLBACK.ok),
   };

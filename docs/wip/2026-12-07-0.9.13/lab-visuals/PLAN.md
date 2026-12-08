@@ -122,6 +122,25 @@ the full gates. A step does not start until the one before it is green.
   - Geostationary altitude subtracts the equatorial radius from R16 (`EQUATORIAL_RADIUS_KM`, Earth
     6,378.1366 km): 35,786 km, was 35,793.
 
+## Step 5: started 2026-12-08
+
+- **Figure canvases on demand (done).** FigureRenderer loads every canvas except the first goal's
+  (curve, force diagram, Δv budget) when a card first shows it: /lab JS 115 of 118 KB, lazy 78 of
+  85 (raised from 60, the canvases' own bytes; route-budget.json).
+- **Shell and /explore back under budget.** The branch already measured shell 223/220 and /explore
+  327/325 before this session (the mobile round's RouteGlyph in the nav, the panel lightbox).
+  The nav icon drawings now load on demand (ScaleGlyphIconBody) and every panel loads its lightbox
+  on first open (PanelLightboxLazy): shell 219, /explore 324. Five surface pages' lazy budgets
+  moved up by those same bytes (route-budget.json says which). The lightbox's keys run on the
+  capture phase, so one Escape closes it and not the panel under it.
+- **Danger colour (operator, 2026-12-08: the dark red read poorly).** The figures' ruled-out and
+  failure role is light orange `#ff9a62` (`--color-figure-danger`), not Mars red; the site's
+  Mars identity colour is unchanged. House standard rule 4 of proposals-v2 reads "danger" with this
+  token now. Not changed: the Notebook's fail text and borders outside the figures (`Card`,
+  `Notebook`, `Canvas` still use `#c1440e`), and the replayed-data register's dotted stroke.
+- **Next:** `orbit-scene.ts` and the four figures (transfer-ellipse, launch-window,
+  cislunar-eci, orbit).
+
 Also scheduled, from section 4 decision 4 of the review page: an audit of how the 25 goal header
 illustrations (`static/images/illustrations`, `illustration.ts`) were made, against the "all our own
 work" rule. Findings go to the operator before anything is changed.

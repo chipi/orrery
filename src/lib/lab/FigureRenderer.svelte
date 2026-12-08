@@ -1,8 +1,8 @@
 <!--
   FigureRenderer — renderer for FigureSpec (S2a #509).
-  Routes every figure kind to its canvas (the curve too, since 2026-12-08: CurveCanvas).
-  Renders `curve` + the unknown-kind fallback here in SVG; delegates the four canvas
-  "heroes" (transfer-ellipse · moon-phase · dv-waterfall · force-diagram, v0.9 phase 2).
+  Routes every figure kind to its canvas (the curve too, since 2026-12-08: CurveCanvas); only the
+  unknown-kind fallback is drawn here, in SVG. Curve, force diagram and Δv budget load with the
+  page; the other canvases load on first use (Lab plan step 5).
   The honesty line (fidelity · module + assumptions) is always visible in every path.
 
   Props:
@@ -16,25 +16,11 @@
 <script lang="ts">
   import type { FieldSpec, FigureSpec } from '$lib/physics/spec';
   import type { RefCaseId } from '$lib/physics/reference-cases';
-  import TransferEllipseCanvas from './TransferEllipseCanvas.svelte';
-  import MoonPhaseCanvas from './MoonPhaseCanvas.svelte';
   import DvWaterfallCanvas from './DvWaterfallCanvas.svelte';
   import ForceDiagramCanvas from './ForceDiagramCanvas.svelte';
-  import OrbitDiagramCanvas from './OrbitDiagramCanvas.svelte';
-  import GroundTrackCanvas from './GroundTrackCanvas.svelte';
-  import SkyChartCanvas from './SkyChartCanvas.svelte';
-  import EntryCorridorCanvas from './EntryCorridorCanvas.svelte';
-  import PorkchopCanvas from './PorkchopCanvas.svelte';
-  import CislunarEciCanvas from './CislunarEciCanvas.svelte';
-  import AscentTrajectoryCanvas from './AscentTrajectoryCanvas.svelte';
-  import GuidanceTimelineCanvas from './GuidanceTimelineCanvas.svelte';
-  import DescentGuidanceCanvas from './DescentGuidanceCanvas.svelte';
-  import EntrySteeringCanvas from './EntrySteeringCanvas.svelte';
-  import EntryRangeCanvas from './EntryRangeCanvas.svelte';
-  import LaunchWindowCanvas from './LaunchWindowCanvas.svelte';
-  import AssistTurnCanvas from './AssistTurnCanvas.svelte';
-  import AssistStaircaseCanvas from './AssistStaircaseCanvas.svelte';
   import CurveCanvas from './CurveCanvas.svelte';
+  // The first goal's figures (curve, force diagram, Δv budget) ship with the page; every other
+  // canvas loads when a card first shows it, which keeps /lab's own JS inside its budget.
   import { fidelityLabel, GOLD, GRID, GRID_STEP } from './figure-style';
   // Every figure kind has its own canvas; this file routes to it and keeps the honest SVG
   // fallback for a kind it does not know (an older or newer document).
@@ -85,40 +71,99 @@
 </script>
 
 {#if figure.kind === 'transfer-ellipse'}
-  <!-- Canvas "heroes" (v0.9 phase 2) — richer than SVG can be; curve + stubs stay SVG. -->
-  <TransferEllipseCanvas {figure} {t} {ariaLabelKey} />
+  {#await import('./TransferEllipseCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} />
+  {/await}
 {:else if figure.kind === 'moon-phase'}
-  <MoonPhaseCanvas {figure} {t} {ariaLabelKey} {hideAssumptions} />
+  {#await import('./MoonPhaseCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
+  {/await}
 {:else if figure.kind === 'dv-waterfall'}
   <DvWaterfallCanvas {figure} {t} {ariaLabelKey} {hideAssumptions} {referenceCase} />
 {:else if figure.kind === 'force-diagram'}
   <ForceDiagramCanvas {figure} {t} {ariaLabelKey} {onInput} {lockedKeys} {hideAssumptions} />
 {:else if figure.kind === 'orbit'}
-  <OrbitDiagramCanvas {figure} {t} {ariaLabelKey} />
+  {#await import('./OrbitDiagramCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} />
+  {/await}
 {:else if figure.kind === 'ground-track'}
-  <GroundTrackCanvas {figure} {t} {ariaLabelKey} />
+  {#await import('./GroundTrackCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} />
+  {/await}
 {:else if figure.kind === 'sky-chart'}
-  <SkyChartCanvas {figure} {t} {ariaLabelKey} />
+  {#await import('./SkyChartCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} />
+  {/await}
 {:else if figure.kind === 'entry-corridor'}
-  <EntryCorridorCanvas {figure} {t} {ariaLabelKey} />
+  {#await import('./EntryCorridorCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} />
+  {/await}
 {:else if figure.kind === 'porkchop'}
-  <PorkchopCanvas {figure} {t} {ariaLabelKey} {hideAssumptions} />
+  {#await import('./PorkchopCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
+  {/await}
 {:else if figure.kind === 'cislunar-eci'}
-  <CislunarEciCanvas {figure} {t} {ariaLabelKey} />
+  {#await import('./CislunarEciCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} />
+  {/await}
 {:else if figure.kind === 'ascent-trajectory'}
-  <AscentTrajectoryCanvas {figure} {t} {ariaLabelKey} />
+  {#await import('./AscentTrajectoryCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} />
+  {/await}
 {:else if figure.kind === 'guidance-timeline'}
-  <GuidanceTimelineCanvas {figure} {t} {ariaLabelKey} />
+  {#await import('./GuidanceTimelineCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} />
+  {/await}
 {:else if figure.kind === 'descent-guidance'}
-  <DescentGuidanceCanvas {figure} {t} {ariaLabelKey} />
+  {#await import('./DescentGuidanceCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} />
+  {/await}
 {:else if figure.kind === 'entry-steering'}
-  <EntrySteeringCanvas {figure} {t} {ariaLabelKey} />
+  {#await import('./EntrySteeringCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} />
+  {/await}
 {:else if figure.kind === 'entry-range'}
-  <EntryRangeCanvas {figure} {t} {ariaLabelKey} />
+  {#await import('./EntryRangeCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} />
+  {/await}
 {:else if figure.kind === 'launch-window'}
-  <LaunchWindowCanvas {figure} {t} {ariaLabelKey} />
+  {#await import('./LaunchWindowCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} />
+  {/await}
 {:else if figure.kind === 'assist-turn'}
-  <AssistTurnCanvas {figure} {t} {ariaLabelKey} />
+  {#await import('./AssistTurnCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} />
+  {/await}
 {:else if figure.kind === 'curve'}
   <CurveCanvas
     figure={flownCases === false ? { ...figure, refs: undefined } : figure}
@@ -130,7 +175,11 @@
     {fields}
   />
 {:else if figure.kind === 'assist-staircase'}
-  <AssistStaircaseCanvas {figure} {t} {ariaLabelKey} {hideAssumptions} />
+  {#await import('./AssistStaircaseCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
+  {/await}
 {:else}
   <svg
     role="img"
@@ -226,6 +275,11 @@
 {/if}
 
 <style>
+  /* the space a lazily loaded figure takes while its canvas arrives, so the card does not jump */
+  .figure-loading {
+    min-height: 280px;
+    background: #04040c; /* a3-keep: Lab figure ground */
+  }
   .figure-root {
     display: block;
     background: #04040c;

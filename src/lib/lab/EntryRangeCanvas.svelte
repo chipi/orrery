@@ -96,7 +96,7 @@
     ctx.lineTo(xOf(fp[Math.min(upto, fp.length) - 1].rangeKm), py1);
     ctx.closePath();
     const grad = ctx.createLinearGradient(px0, 0, px1, 0);
-    grad.addColorStop(0, 'rgba(210,70,50,0.28)'); // short range = high g (red)
+    grad.addColorStop(0, 'rgba(255,154,98,0.28)'); // short range = high g (the danger role) // a3-keep: Lab figure art, palette review at the end
     grad.addColorStop(1, 'rgba(136,159,231,0.20)'); // long range = low g (cyan) // a3-keep: Lab figure art, palette review at the end
     ctx.fillStyle = grad;
     ctx.fill();

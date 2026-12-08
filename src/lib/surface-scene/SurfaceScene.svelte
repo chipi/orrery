@@ -127,7 +127,7 @@
   import { anchorTurn, radPerPx } from './touch-camera';
   import LayerChipRow from '$lib/components/LayerChipRow.svelte';
   import { canonicalId } from '$lib/data/retired-ids';
-  import PanelLightbox from '$lib/components/PanelLightbox.svelte';
+  import PanelLightbox from '$lib/components/PanelLightboxLazy.svelte';
   import MediaPlayer from '$lib/components/MediaPlayer.svelte';
   import VideoThumb from '$lib/components/VideoThumb.svelte';
   import { getVideosForEntity, type VideoProvenanceEntry } from '$lib/video-provenance';

@@ -17,7 +17,7 @@
   import PanelGalleryGrid from './PanelGalleryGrid.svelte';
   import PanelTabRow from './PanelTabRow.svelte';
   import PanelHeroImage from './PanelHeroImage.svelte';
-  import PanelLightbox from './PanelLightbox.svelte';
+  import PanelLightbox from './PanelLightboxLazy.svelte';
   import Panel from './Panel.svelte';
   import EntityThumb from './EntityThumb.svelte';
   import { beltMemberThumb, missionTargetThumb } from '$lib/entity-thumb';

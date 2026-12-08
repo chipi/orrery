@@ -198,7 +198,7 @@
     // Verdict.
     ctx.textAlign = 'center';
     ctx.font = "9px 'Space Mono', monospace";
-    ctx.fillStyle = figure.reachedOrbit ? 'rgb(136,159,231)' : 'rgb(210,70,50)'; // a3-keep: Lab figure art, palette review at the end
+    ctx.fillStyle = figure.reachedOrbit ? 'rgb(136,159,231)' : 'rgb(255,154,98)'; // a3-keep: Lab figure art, palette review at the end
     ctx.fillText(
       figure.reachedOrbit
         ? `IN ORBIT — ${figure.finalSpeedKms.toFixed(2)} km/s at ${figure.orbitAltKm.toFixed(0)} km`

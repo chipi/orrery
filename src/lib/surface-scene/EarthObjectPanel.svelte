@@ -18,7 +18,7 @@
   import PanelGalleryGrid from '$lib/components/PanelGalleryGrid.svelte';
   import PanelLinkTiers from '$lib/components/PanelLinkTiers.svelte';
   import PanelHeroImage from '$lib/components/PanelHeroImage.svelte';
-  import PanelLightbox from '$lib/components/PanelLightbox.svelte';
+  import PanelLightbox from '$lib/components/PanelLightboxLazy.svelte';
   import Panel from '$lib/components/Panel.svelte';
   import PanelTabRow from '$lib/components/PanelTabRow.svelte';
   import WhyPopover from '$lib/components/WhyPopover.svelte';

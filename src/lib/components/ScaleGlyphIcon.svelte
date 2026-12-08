@@ -5,15 +5,20 @@
   chip and ladder, the level card). The nav's other rows (the worlds, stations, Fly, Plan, the
   catalogue, Learn) draw their route's RouteGlyph, the section hubs' drawing, whose gradients the
   root layout mounts once (RouteGlyphDefs). Decorative: the name next to it is the accessible text.
+  The drawings load on demand (ScaleGlyphIconBody, glyph-icon-body.ts): they are not in the shell.
 -->
 <script lang="ts">
-  import ScaleGlyph from './ScaleGlyph.svelte';
-  import RouteGlyph, { ROUTE_GLYPHS } from './RouteGlyph.svelte';
+  import { glyphIconBody, loadGlyphIconBody } from './glyph-icon-body';
 
   let { glyph, size = 20 }: { glyph: string; size?: number } = $props();
 
   const uid = $props.id();
   const sfx = `-${uid}`;
+  // the drawings load on demand (glyph-icon-body.ts); until then the icon keeps its size, empty
+  let Body = $state(glyphIconBody());
+  $effect(() => {
+    if (!Body) void loadGlyphIconBody().then((b) => (Body = b));
+  });
 </script>
 
 <svg
@@ -47,10 +52,7 @@
       <stop offset="100%" style:stop-color="var(--color-accent)" stop-opacity="0" />
     </radialGradient>
   </defs>
-  {#if ROUTE_GLYPHS.has(glyph)}<RouteGlyph {glyph} variant="hub" />{:else}<ScaleGlyph
-      {glyph}
-      idSuffix={sfx}
-    />{/if}
+  {#if Body}<Body {glyph} idSuffix={sfx} />{/if}
 </svg>
 
 <style>

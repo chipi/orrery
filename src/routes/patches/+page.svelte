@@ -17,7 +17,7 @@
   import type { PageData } from './$types';
   import { licenseLabel } from '$lib/license-label';
   import EntityCard from '$lib/components/EntityCard.svelte';
-  import PanelLightbox from '$lib/components/PanelLightbox.svelte';
+  import PanelLightbox from '$lib/components/PanelLightboxLazy.svelte';
 
   let { data }: { data: PageData } = $props();
 

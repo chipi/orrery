@@ -128,17 +128,6 @@
   const computed = $derived(recomputeNotebook(cells, REGISTRY, injectedInputs));
 
   /** The capstone/milestone GRAND HERO — a whole-mission flight map, shown atop the notebook. */
-  // phones: the map's event list opens by default (the map is an overview there)
-  let narrow = $state(false);
-  $effect(() => {
-    const mq = window.matchMedia('(max-width: 640px)');
-    narrow = mq.matches;
-    const on = (e: MediaQueryListEvent): void => {
-      narrow = e.matches;
-    };
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  });
   const flightMapData = $derived(restored ? null : getFlightMap(goal.id));
   const flightMap = $derived(flightMapData ? renderFlightMap(flightMapData, t, getLocale()) : null);
 
@@ -579,9 +568,10 @@
       <figure class="nb__flightmap">
         <FlightMapCanvas flight={flightMap} translate={t} stepHref={(s) => `#nb-step-${s}`} />
       </figure>
-      <!-- The map's events as text: open on phones (the map is an overview there), folded on
-           wider screens; the keyboard and screen-reader path to the lesson-step links. -->
-      <details class="nb__events" open={narrow}>
+      <!-- The map's events as readable text, open at every width (the map's annotations are
+           small even at full size); the keyboard and screen-reader path to the lesson-step
+           links. -->
+      <details class="nb__events" open>
         <summary>{t('lab.map.events-heading', { n: flightMap.events.length })}</summary>
         <ol>
           {#each flightMap.events as e (e.n)}
@@ -905,6 +895,15 @@
     border-radius: 10px;
     overflow: hidden;
     box-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  }
+  /* Wide screens: the map breaks out of the 660 px column to its drawn 960 px, so its
+     annotations show at their drawn size instead of 0.65x (operator, 2026-12-08). */
+  @media (min-width: 700px) {
+    .nb__flightmap {
+      --fm-w: min(960px, 100vw - 48px);
+      width: var(--fm-w);
+      margin-inline: calc((100% - var(--fm-w)) / 2);
+    }
   }
   .nb__events {
     margin: 0 0 1rem;

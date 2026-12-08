@@ -4,6 +4,8 @@
   heliocentric Δv the flyby banks drawn as the closing vector. The ceiling is 2·v∞ (a 180° turn).
 -->
 <script lang="ts">
+  import { fmtFixed } from './figure-format';
+  import { getLocale } from '$lib/paraglide/runtime';
   import type { FigureSpec } from '$lib/physics/spec';
   import { fidelityLabel } from './figure-style';
   import {
@@ -24,6 +26,7 @@
     ariaLabelKey?: string;
   };
   let { figure, t, ariaLabelKey }: Props = $props();
+  const locale = getLocale();
 
   const provenanceText = $derived(
     `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
@@ -100,8 +103,8 @@
     ctx.font = "8px 'Space Mono', monospace";
     ctx.textAlign = 'left';
     ctx.fillStyle = `rgba(${TEAL},0.9)`; // a3-keep: Lab figure art, palette review at the end
-    ctx.fillText('v∞ in', inTip[0] + 4, inTip[1] + 4);
-    ctx.fillText('v∞ out', outTip[0] + 4, outTip[1]);
+    ctx.fillText(t('lab.cv.vinf-in'), inTip[0] + 4, inTip[1] + 4);
+    ctx.fillText(t('lab.cv.vinf-out'), outTip[0] + 4, outTip[1]);
     ctx.fillStyle = `rgba(${GOLD},0.95)`;
     const mx = (inTip[0] + outTip[0]) / 2;
     const my = (inTip[1] + outTip[1]) / 2;
@@ -111,17 +114,17 @@
     const rx = 320;
     ctx.fillStyle = `rgba(${TEAL},0.85)`; // a3-keep: Lab figure art, palette review at the end
     ctx.font = "700 10px 'Space Mono', monospace";
-    ctx.fillText('GRAVITY ASSIST', rx, 54);
+    ctx.fillText(t('lab.cv.gravity-assist').toUpperCase(), rx, 54);
     ctx.font = "9px 'Space Mono', monospace";
     ctx.fillStyle = 'rgba(200,222,235,0.8)'; // a3-keep: Lab figure art, palette review at the end
-    ctx.fillText(`v∞     ${figure.vInfKms.toFixed(1)} km/s`, rx, 76);
-    ctx.fillText(`turn   ${figure.turnDeg.toFixed(0)}°`, rx, 92);
+    ctx.fillText(`v∞ ${fmtFixed(figure.vInfKms, 1, locale)} km/s`, rx, 76);
+    ctx.fillText(t('lab.cv.turn-deg', { d: fmtFixed(figure.turnDeg, 0, locale) }), rx, 92);
     ctx.fillStyle = `rgba(${GOLD},0.9)`;
-    ctx.fillText(`max Δv  ${figure.boostKms.toFixed(1)} km/s`, rx, 108);
+    ctx.fillText(t('lab.cv.max-dv', { v: fmtFixed(figure.boostKms, 1, locale) }), rx, 108);
     ctx.fillStyle = 'rgba(200,222,235,0.6)'; // a3-keep: Lab figure art, palette review at the end
     ctx.font = "8px 'Space Mono', monospace";
-    ctx.fillText('= 2·v∞ at a 180° turn', rx, 122);
-    ctx.fillText('free — no propellant', rx, 136);
+    ctx.fillText(t('lab.cv.assist-ceiling'), rx, 122, W - rx - 4);
+    ctx.fillText(t('lab.cv.assist-free'), rx, 136, W - rx - 4);
 
     heroVignette(ctx, W / 2, H / 2);
     drawHonestyLine(ctx, provenanceText, assumptionsText);

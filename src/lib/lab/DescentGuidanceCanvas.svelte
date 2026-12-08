@@ -6,6 +6,8 @@
   ground near zero speed (teal); a fast arrival stays right of the schedule and hits hard (red).
 -->
 <script lang="ts">
+  import { fmtFixed } from './figure-format';
+  import { getLocale } from '$lib/paraglide/runtime';
   import type { FigureSpec } from '$lib/physics/spec';
   import { fidelityLabel } from './figure-style';
   import {
@@ -26,6 +28,7 @@
     ariaLabelKey?: string;
   };
   let { figure, t, ariaLabelKey }: Props = $props();
+  const locale = getLocale();
 
   const PAD = { left: 40, right: 16, top: 18, bottom: 28 };
   const px0 = PAD.left;
@@ -70,7 +73,7 @@
     ctx.fillStyle = 'rgba(136,159,231,0.5)'; // a3-keep: Lab figure art, palette review at the end
     ctx.font = "7px 'Space Mono', monospace";
     ctx.textAlign = 'left';
-    ctx.fillText('surface', px0 + 2, py1 - 3);
+    ctx.fillText(t('lab.cv.surface'), px0 + 2, py1 - 3);
 
     // The schedule line the controller tracks: v = gain·altitude (dashed gold).
     ctx.strokeStyle = 'rgba(255,200,80,0.55)';
@@ -83,7 +86,7 @@
     ctx.setLineDash([]);
     ctx.fillStyle = 'rgba(255,200,80,0.75)';
     ctx.textAlign = 'right';
-    ctx.fillText('target schedule (v = gain·h)', px1 - 2, yToPx(maxAlt) + 10);
+    ctx.fillText(t('lab.cv.target-schedule'), px1 - 2, yToPx(maxAlt) + 10);
 
     // Actual descent, revealed top→ground.
     const upto = Math.max(2, Math.floor(smp.length * progress));
@@ -129,11 +132,15 @@
     ctx.fillStyle = 'rgba(136,159,231,0.55)'; // a3-keep: Lab figure art, palette review at the end
     ctx.font = "7px 'Space Mono', monospace";
     ctx.textAlign = 'center';
-    ctx.fillText(`speed → ${maxSpd.toFixed(0)} m/s`, (px0 + px1) / 2, py1 + 14);
+    ctx.fillText(
+      t('lab.cv.speed-to-ms', { v: fmtFixed(maxSpd, 0, locale) }),
+      (px0 + px1) / 2,
+      py1 + 14,
+    );
     ctx.save();
     ctx.translate(11, (py0 + py1) / 2);
     ctx.rotate(-Math.PI / 2);
-    ctx.fillText(`altitude (km) → ${maxAlt.toFixed(1)}`, 0, 0);
+    ctx.fillText(`${t('lab.axis.altitude')} (km) → ${fmtFixed(maxAlt, 1, locale)}`, 0, 0);
     ctx.restore();
 
     // Readouts.
@@ -141,8 +148,12 @@
     ctx.font = "8px 'Space Mono', monospace";
     ctx.fillStyle = 'rgba(136,159,231,0.85)'; // a3-keep: Lab figure art, palette review at the end
     ctx.fillText(`${t(figure.bodyLabelKey)}`, px0 + 4, py0 + 2);
-    ctx.fillText(`peak ${figure.peakDecelG.toFixed(1)} g`, px0 + 4, py0 + 13);
-    ctx.fillText(`Δv ${figure.dvUsedMs.toFixed(0)} m/s`, px0 + 4, py0 + 24);
+    ctx.fillText(
+      t('lab.cv.peak-g', { g: fmtFixed(figure.peakDecelG, 1, locale) }),
+      px0 + 4,
+      py0 + 13,
+    );
+    ctx.fillText(`Δv ${fmtFixed(figure.dvUsedMs, 0, locale)} m/s`, px0 + 4, py0 + 24);
 
     // Verdict.
     ctx.textAlign = 'center';

@@ -24,6 +24,15 @@ export function fmtNumber(v: number, locale: string): string {
   return nf(locale, frac).format(v);
 }
 
+/** Exactly `digits` decimals (a figure's fixed-precision readout): 1.5 -> "1.50" at 2. */
+export function fmtFixed(v: number, digits: number, locale: string): string {
+  if (!Number.isFinite(v)) return '—';
+  return new Intl.NumberFormat(locale, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(v);
+}
+
 const SI = ['', 'k', 'M', 'G', 'T'];
 
 /**

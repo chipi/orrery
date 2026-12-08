@@ -328,7 +328,7 @@
       ctx.textBaseline = 'bottom';
       const kw = ctx.measureText(`×${lens.k}`).width;
       const kr = Math.min(w - 4, kx + 2 + kw);
-      ctx.fillText(`×${lens.k}`, kr, ky - 2);
+      ctx.fillText(`×${fmtNumber(lens.k, locale)}`, kr, ky - 2);
       ctx.restore();
       taken.push({ x: kr - kw - 2, y: ky - 16, w: kw + 4, h: 16 });
 

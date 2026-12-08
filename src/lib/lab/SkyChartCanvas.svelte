@@ -7,6 +7,8 @@
   dashed cap arc at their maximum elongation.
 -->
 <script lang="ts">
+  import { fmtFixed } from './figure-format';
+  import { getLocale } from '$lib/paraglide/runtime';
   import type { FigureSpec } from '$lib/physics/spec';
   import { fidelityLabel } from './figure-style';
   import { BODY_PALETTE } from '$lib/body-palette';
@@ -28,6 +30,7 @@
     ariaLabelKey?: string;
   };
   let { figure, t, ariaLabelKey }: Props = $props();
+  const locale = getLocale();
 
   const horizonY = H * 0.72;
   const cx = W / 2;
@@ -92,8 +95,8 @@
     ctx.fillStyle = 'rgba(136,159,231,0.55)'; // a3-keep: Lab figure art, palette review at the end
     ctx.font = "8px 'Space Mono', monospace";
     ctx.textAlign = 'center';
-    ctx.fillText('W', cx - R + 8, horizonY - 5);
-    ctx.fillText('E', cx + R - 8, horizonY - 5);
+    ctx.fillText(t('lab.cv.west-short'), cx - R + 8, horizonY - 5);
+    ctx.fillText(t('lab.cv.east-short'), cx + R - 8, horizonY - 5);
 
     const eps = figure.elongationDeg;
     const eastern = figure.eastern;
@@ -114,7 +117,11 @@
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = 'rgba(255,200,80,0.7)';
-      ctx.fillText(`max ${figure.maxElongationDeg.toFixed(0)}°`, cap.x, cap.y - 6);
+      ctx.fillText(
+        t('lab.cv.max-deg', { d: fmtFixed(figure.maxElongationDeg, 0, locale) }),
+        cap.x,
+        cap.y - 6,
+      );
     }
 
     // Elongation arc traced along the dome from Sun to planet — the "this far apart in the sky"
@@ -148,7 +155,7 @@
     if (progress > 0.6) {
       ctx.fillStyle = 'rgba(136,159,231,0.9)'; // a3-keep: Lab figure art, palette review at the end
       ctx.textAlign = eastern ? 'left' : 'right';
-      ctx.fillText(`${eps.toFixed(0)}°`, pl.x + (eastern ? 8 : -8), pl.y);
+      ctx.fillText(`${fmtFixed(eps, 0, locale)}°`, pl.x + (eastern ? 8 : -8), pl.y);
     }
 
     // Caption.
@@ -156,12 +163,16 @@
     ctx.font = "9px 'Space Mono', monospace";
     ctx.fillStyle = 'rgba(232,235,255,0.9)';
     const star = eastern ? 'evening star (E of Sun)' : 'morning star (W of Sun)';
-    ctx.fillText(`${t(figure.planetLabelKey)} · ${eps.toFixed(1)}° · ${star}`, cx, horizonY + 20);
+    ctx.fillText(
+      `${t(figure.planetLabelKey)} · ${fmtFixed(eps, 1, locale)}° · ${star}`,
+      cx,
+      horizonY + 20,
+    );
     // The dome height is the Sun-SEPARATION, not the true altitude (ecliptic tilt makes real
     // altitude ≤ ε) — say it on the figure, not just the honesty line.
     ctx.font = "7px 'Space Mono', monospace";
     ctx.fillStyle = 'rgba(180,190,215,0.6)';
-    ctx.fillText('dome height = angle from Sun, not true altitude', cx, horizonY + 32);
+    ctx.fillText(t('lab.cv.dome-note'), cx, horizonY + 32);
 
     heroVignette(ctx, cx, horizonY);
     drawHonestyLine(ctx, provenanceText, assumptionsText);

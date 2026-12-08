@@ -304,6 +304,9 @@ export function gazetteer() {
     'ULA',
     'ISS',
     'JPL',
+    // a mission of the Pioneer program, named only inside programs/pioneer.json (not a top-level
+    // name the walk below reads); every locale's program page keeps it in Latin
+    'Pioneer Venus',
   ]);
   const root = path.resolve(import.meta.dirname, '../../i18n-src/en-US');
   const skipDirs = new Set([

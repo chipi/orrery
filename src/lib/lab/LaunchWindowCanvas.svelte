@@ -318,10 +318,10 @@
     ctx.direction = 'ltr';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.fillText('360°', x0 + 3, yTop + 2);
+    ctx.fillText(`${fmtNumber(360, locale)}°`, x0 + 3, yTop + 2);
     ctx.textAlign = 'right';
     ctx.textBaseline = 'bottom';
-    ctx.fillText('0°', x1 - 3, yBot - 2);
+    ctx.fillText(`${fmtNumber(0, locale)}°`, x1 - 3, yBot - 2);
     ctx.restore();
     taken.push({ x: x0, y: yTop, w: 34, h: 16 }, { x: x1 - 20, y: yBot - 16, w: 20, h: 16 });
     label(deg(figure.requiredPhaseDeg), { x: x1 - 4, y: Y(need) }, r.warm, lowBounds, 'up');

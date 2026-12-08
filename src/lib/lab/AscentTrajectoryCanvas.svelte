@@ -7,6 +7,8 @@
   when the stack falls short of orbit.
 -->
 <script lang="ts">
+  import { fmtFixed } from './figure-format';
+  import { getLocale } from '$lib/paraglide/runtime';
   import type { FigureSpec } from '$lib/physics/spec';
   import { fidelityLabel } from './figure-style';
   import {
@@ -26,6 +28,7 @@
     ariaLabelKey?: string;
   };
   let { figure, t, ariaLabelKey }: Props = $props();
+  const locale = getLocale();
 
   const PAD = { left: 34, right: 14, top: 40, bottom: 26 };
   const px0 = PAD.left;
@@ -155,11 +158,15 @@
     ctx.fillStyle = 'rgba(136,159,231,0.55)'; // a3-keep: Lab figure art, palette review at the end
     ctx.font = "7px 'Space Mono', monospace";
     ctx.textAlign = 'center';
-    ctx.fillText(`downrange → ${maxX.toFixed(0)} km`, (px0 + px1) / 2, py1 + 14);
+    ctx.fillText(
+      t('lab.cv.downrange-to', { km: fmtFixed(maxX, 0, locale) }),
+      (px0 + px1) / 2,
+      py1 + 14,
+    );
     ctx.save();
     ctx.translate(10, (py0 + py1) / 2);
     ctx.rotate(-Math.PI / 2);
-    ctx.fillText('altitude (km)', 0, 0);
+    ctx.fillText(`${t('lab.axis.altitude')} (km)`, 0, 0);
     ctx.restore();
 
     // ── Loss ledger (top) — orbital speed + the three taxes = ideal Δv ──

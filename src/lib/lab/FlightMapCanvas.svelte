@@ -469,6 +469,82 @@
     ctx.fillText(l.label.toUpperCase(), 22, topY + 26);
   }
 
+  type PlacedLabel = {
+    lx: number;
+    ly: number;
+    names: string[];
+    lines: string[];
+    stepText: string;
+    right: boolean;
+  };
+
+  /**
+   * Where each event's label block goes, for the reader's language. A block too wide for its side
+   * first wraps (the name at its last space that fits, the physics onto a line of its own), and
+   * only if still too wide slides inward. Then, top to bottom, a block that would overlap one
+   * already placed moves down until it clears: a longer translation adds lines, so the data's
+   * spacing alone cannot keep every language apart.
+   */
+  function labelLayout(ctx: CanvasRenderingContext2D): PlacedLabel[] {
+    const out: (PlacedLabel & { x0: number; x1: number; h: number })[] = flight.events.map((e) => {
+      const [ax, ly] = e.at;
+      const right = e.align === 'right';
+      const stepText = e.step !== undefined ? translate('lab.map.lesson-step', { n: e.step }) : '';
+      const room = right ? ax - EDGE : W - EDGE - ax;
+      ctx.font = "700 10.5px 'Space Mono', monospace";
+      const name = e.name.toUpperCase();
+      let names = [name];
+      if (ctx.measureText(name).width > room) {
+        const cut = [...name.matchAll(/ /g)]
+          .map((m) => m.index)
+          .filter((i) => ctx.measureText(name.slice(0, i)).width <= room)
+          .at(-1);
+        if (cut !== undefined) names = [name.slice(0, cut), name.slice(cut + 1)];
+      }
+      const nameW = Math.max(...names.map((x) => ctx.measureText(x).width));
+      ctx.font = "9px 'Space Mono', monospace";
+      const oneLine = `${e.met} · ${e.physics}`;
+      const lines = ctx.measureText(oneLine).width <= room ? [oneLine] : [e.met, e.physics];
+      const linesW = Math.max(...lines.map((x) => ctx.measureText(x).width));
+      ctx.font = "700 8.5px 'Space Mono', monospace";
+      const blockW = Math.max(nameW, linesW, ctx.measureText(stepText).width);
+      const lx = right ? Math.max(ax, EDGE + blockW) : Math.min(ax, W - EDGE - blockW);
+      // from the name's cap height to below the last line's descenders
+      const h = 10 + (names.length - 1) * 13 + lines.length * 11 + (stepText ? 11 : 0) + 3;
+      return {
+        lx,
+        ly,
+        names,
+        lines,
+        stepText,
+        right,
+        x0: right ? lx - blockW : lx,
+        x1: right ? lx : lx + blockW,
+        h,
+      };
+    });
+    const order = out.map((_, i) => i).sort((a, b) => out[a].ly - out[b].ly);
+    const done: number[] = [];
+    for (const i of order) {
+      const b = out[i];
+      for (let guard = 0; guard < out.length; guard += 1) {
+        const hit = done
+          .map((j) => out[j])
+          .find(
+            (o) =>
+              b.x0 < o.x1 &&
+              o.x0 < b.x1 &&
+              b.ly - 10 < o.ly - 10 + o.h &&
+              o.ly - 10 < b.ly - 10 + b.h,
+          );
+        if (!hit) break;
+        b.ly = hit.ly + hit.h + 2;
+      }
+      done.push(i);
+    }
+    return out;
+  }
+
   function draw(ctx: CanvasRenderingContext2D, progress: number): void {
     background(ctx);
     if (flight.limb) limbSurface(ctx, flight.limb);
@@ -503,37 +579,14 @@
 
     // Event stations + annotations.
     ctx.textBaseline = 'alphabetic';
+    const placed = labelLayout(ctx);
     flight.events.forEach((e, idx) => {
       const appear = Math.min(1, Math.max(0, (progress - idx / (flight.events.length + 2)) * 5));
       if (appear <= 0) return;
       ctx.globalAlpha = appear;
       const [dx, dy] = e.dot;
-      const [ax, ly] = e.at;
-      const right = e.align === 'right';
-      // Keep the whole label block on the canvas. A longer translation first wraps (the name at its
-      // last space that fits, the physics onto a line of its own); only if that is still too wide
-      // does the block slide inward.
-      const stepText = e.step !== undefined ? translate('lab.map.lesson-step', { n: e.step }) : '';
-      const room = right ? ax - EDGE : W - EDGE - ax;
-      ctx.font = "700 10.5px 'Space Mono', monospace";
-      const name = e.name.toUpperCase();
-      let names = [name];
-      if (ctx.measureText(name).width > room) {
-        const cut = [...name.matchAll(/ /g)]
-          .map((m) => m.index)
-          .filter((i) => ctx.measureText(name.slice(0, i)).width <= room)
-          .at(-1);
-        if (cut !== undefined) names = [name.slice(0, cut), name.slice(cut + 1)];
-      }
-      const nameW = Math.max(...names.map((x) => ctx.measureText(x).width));
+      const { lx, ly, names, lines, stepText, right } = placed[idx];
       const below = ly + (names.length - 1) * 13; // the baseline of the name's last line
-      ctx.font = "9px 'Space Mono', monospace";
-      const oneLine = `${e.met} · ${e.physics}`;
-      const lines = ctx.measureText(oneLine).width <= room ? [oneLine] : [e.met, e.physics];
-      const linesW = Math.max(...lines.map((x) => ctx.measureText(x).width));
-      ctx.font = "700 8.5px 'Space Mono', monospace";
-      const blockW = Math.max(nameW, linesW, ctx.measureText(stepText).width);
-      const lx = right ? Math.max(ax, EDGE + blockW) : Math.min(ax, W - EDGE - blockW);
       const rgb = e.burn ? GOLD_RGB : TEAL_RGB;
       ctx.strokeStyle = `rgba(${rgb},0.45)`;
       ctx.lineWidth = 1;
@@ -557,7 +610,7 @@
       ctx.fillStyle = 'rgba(200,222,235,0.72)'; // a3-keep: Lab figure art, palette review at the end
       ctx.font = "9px 'Space Mono', monospace";
       lines.forEach((x, i) => ctx.fillText(x, lx, below + 12 + i * 11));
-      if (e.step !== undefined) {
+      if (stepText) {
         // Map→lesson connective tissue (FB4): each phase names the numbered
         // lesson rung below that computes it.
         ctx.fillStyle = `rgba(${GOLD_RGB},0.85)`;

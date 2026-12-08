@@ -362,7 +362,11 @@
       ctx.textAlign = 'right';
       ctx.textBaseline = 'bottom';
       const kw = ctx.measureText(`×${k}`).width;
-      ctx.fillText(`×${k}`, Math.min(w - 4, lc.x + lensR * 0.72 + 2 + kw), lc.y - lensR * 0.72 - 2);
+      ctx.fillText(
+        `×${fmtNumber(k, locale)}`,
+        Math.min(w - 4, lc.x + lensR * 0.72 + 2 + kw),
+        lc.y - lensR * 0.72 - 2,
+      );
       ctx.restore();
     }
 

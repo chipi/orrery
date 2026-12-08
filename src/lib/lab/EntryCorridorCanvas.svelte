@@ -6,6 +6,8 @@
   green band — the honest "you need a lifting entry" verdict.
 -->
 <script lang="ts">
+  import { fmtFixed, fmtNumber } from './figure-format';
+  import { getLocale } from '$lib/paraglide/runtime';
   import type { FigureSpec } from '$lib/physics/spec';
   import { fidelityLabel } from './figure-style';
   import {
@@ -26,6 +28,7 @@
     ariaLabelKey?: string;
   };
   let { figure, t, ariaLabelKey }: Props = $props();
+  const locale = getLocale();
 
   const provenanceText = $derived(
     `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
@@ -77,8 +80,8 @@
     ctx.fillStyle = 'rgba(136,159,231,0.5)'; // a3-keep: Lab figure art, palette review at the end
     ctx.font = "7px 'Space Mono', monospace";
     ctx.textAlign = 'left';
-    ctx.fillText('atmosphere', 24, atmY - 4);
-    ctx.fillText('surface', 24, surfY + 10);
+    ctx.fillText(t('lab.cv.atmosphere'), 24, atmY - 4);
+    ctx.fillText(t('lab.cv.surface'), 24, surfY + 10);
 
     // Entry ray hits the atmosphere top at the chosen angle below horizontal.
     const g = (figure.entryDeg * Math.PI) / 180;
@@ -175,7 +178,7 @@
       ctx.fillStyle = `rgb(${rgb})`;
       ctx.font = "700 8px 'Space Mono', monospace";
       ctx.textAlign = 'left';
-      ctx.fillText(`γ = ${figure.entryDeg.toFixed(1)}°`, rx0 + 6, ry0 + 12);
+      ctx.fillText(`γ = ${fmtFixed(figure.entryDeg, 1, locale)}°`, rx0 + 6, ry0 + 12);
     }
 
     if (progress > 0.55) {
@@ -255,16 +258,24 @@
     ctx.font = "7px 'Space Mono', monospace";
     ctx.textAlign = 'center';
     for (let a = 0; a <= maxA; a += Math.ceil(maxA / 6))
-      ctx.fillText(`${a}°`, aToX(a), bandY + bandH + 16);
+      ctx.fillText(`${fmtNumber(a, locale)}°`, aToX(a), bandY + bandH + 16);
     ctx.textAlign = 'left';
-    ctx.fillText('flight-path angle', bx0, bandY - 12);
+    ctx.fillText(t('lab.cv.flight-path-angle'), bx0, bandY - 12);
 
     // ── Readouts + verdict ───────────────────────────────────────────────────
     ctx.font = "8px 'Space Mono', monospace";
     ctx.fillStyle = 'rgba(136,159,231,0.85)'; // a3-keep: Lab figure art, palette review at the end
     ctx.textAlign = 'right';
-    ctx.fillText(`perigee ${figure.perigeeAltKm.toFixed(0)} km`, W - 24, bandY - 24);
-    ctx.fillText(`peak ${figure.peakGeeAtEntry.toFixed(1)} g`, W - 24, bandY - 12);
+    ctx.fillText(
+      t('lab.cv.perigee-km', { km: fmtFixed(figure.perigeeAltKm, 0, locale) }),
+      W - 24,
+      bandY - 24,
+    );
+    ctx.fillText(
+      t('lab.cv.peak-g', { g: fmtFixed(figure.peakGeeAtEntry, 1, locale) }),
+      W - 24,
+      bandY - 12,
+    );
 
     ctx.textAlign = 'center';
     ctx.font = "9px 'Space Mono', monospace";

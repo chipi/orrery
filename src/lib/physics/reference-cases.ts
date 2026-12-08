@@ -2,7 +2,7 @@
  * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
  * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
  * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
- * from such a value, and says which. Ids R1–R28 (R19, a secondary source, retired) are the proposal's reference ledger
+ * from such a value, and says which. Ids R1–R32 (R19, a secondary source, retired) are the proposal's reference ledger
  * (docs/wip/2026-12-07-0.9.13/lab-visuals/proposals-v2.md §6). Numbers only: no imagery from any
  * source is used (operator rule, 2026-12-07).
  */
@@ -98,13 +98,35 @@ export const REF_SOURCES = {
     url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-40_Entry_Splashdown_and_Recovery.htm',
     primary: true,
   },
+  R29: {
+    title:
+      'NASA SP-4029, Apollo by the Numbers (PDF): Apollo 11 translunar, lunar orbit and ascent tables',
+    url: 'https://www.nasa.gov/wp-content/uploads/2023/04/sp-4029.pdf',
+    primary: true,
+  },
+  R30: {
+    title: 'NASA MSC-00171, Apollo 11 Mission Report (1969), NTRS 19700008096',
+    url: 'https://ntrs.nasa.gov/api/citations/19700008096/downloads/19700008096.pdf',
+    primary: true,
+  },
+  R31: {
+    title:
+      'Wakefield & Pitts (NASA Ames), Analysis of the Heat-Shield Experiment on the Pioneer-Venus Entry Probes, AIAA 80-1494',
+    url: 'https://discovery.larc.nasa.gov/pdf_files/36_PV_heatshield.pdf',
+    primary: true,
+  },
+  R32: {
+    title: 'Tauber et al., A Fast Code for Jupiter Atmospheric Entry Analysis, NASA/TM-1999-208796',
+    url: 'https://ntrs.nasa.gov/api/citations/20040081035/downloads/20040081035.pdf',
+    primary: true,
+  },
 } as const satisfies Record<string, RefSource>;
 
 export type RefSourceId = keyof typeof REF_SOURCES;
 
 export interface RefValue {
   value: number;
-  /** Display unit of `value` (km/s, km2/s2, deg, km, min, day, nmi, MN; 'date': days from
+  /** Display unit of `value` (km/s, m/s, km2/s2, deg, km, min, day, nmi, MN; 'date': days from
    *  2000-01-01). */
   unit: string;
   source: RefSourceId;
@@ -153,6 +175,36 @@ export const REFERENCE_CASES = {
         unit: 'day',
         source: 'R5',
         computed: true,
+      },
+      // the only translunar midcourse correction (MCC-2), GET 026:44:58.64, SPS (R29, PDF p.113)
+      mcc2Dv: {
+        value: 20.9 * 0.3048,
+        unit: 'm/s',
+        source: 'R29',
+        original: { value: 20.9, unit: 'ft/s' },
+      },
+      // space-fixed speed at LOI-1 cutoff, GET 075:55:47.90: periapsis of the 169.7 × 60 n mi
+      // orbit (R29, PDF p.113)
+      loi1CutoffSpeed: {
+        value: ft(5479.0),
+        unit: 'km/s',
+        source: 'R29',
+        original: { value: 5479.0, unit: 'ft/s' },
+      },
+      // "1.7 ft/sec vertically", with 2.1 ft/s to the crew's left and negligible forward (R30,
+      // "Landing Dynamics", PDF p.55)
+      touchdownVertical: {
+        value: 1.7 * 0.3048,
+        unit: 'm/s',
+        source: 'R30',
+        original: { value: 1.7, unit: 'ft/s' },
+      },
+      // LM ascent burn, lunar liftoff to orbit insertion, 434.88 s (R29, PDF p.114)
+      lmAscentDv: {
+        value: ft(6070.1),
+        unit: 'km/s',
+        source: 'R29',
+        original: { value: 6070.1, unit: 'ft/s' },
       },
       teiDv: {
         value: ft(3279),
@@ -294,6 +346,21 @@ export const REFERENCE_CASES = {
       // "altitude" it replaced (Wikipedia) put the tick a radius too close
       closestApproachRange: { value: V2_JUPITER.closestKm, unit: 'km', source: 'R27' },
     },
+  },
+  // "The four probes all had 11.54-km/sec velocity at 200-km altitude" (R31)
+  pioneerVenus: {
+    id: 'pioneerVenus',
+    labelKey: 'lab.ref.pioneer-venus',
+    date: '1978-12-09',
+    values: { entryInterfaceAlt: { value: 200, unit: 'km', source: 'R31' } },
+  },
+  // "The trajectory calculation was begun at an altitude of 450 km, where the datum is the
+  // altitude at which the pressure is one bar" (R32)
+  galileoProbe: {
+    id: 'galileoProbe',
+    labelKey: 'lab.ref.galileo-probe',
+    date: '1995-12-07',
+    values: { entryInterfaceAlt: { value: 450, unit: 'km', source: 'R32' } },
   },
   mareTranquillitatis: {
     id: 'mareTranquillitatis',

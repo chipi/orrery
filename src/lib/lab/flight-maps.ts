@@ -15,7 +15,7 @@
  */
 import { MU_EARTH_KM3_S2, MU_SUN_KM3_S2 } from '$lib/physics/util/constants';
 import { circularVelocityKms, visVivaKms, escapeVelocityKms } from '$lib/physics/mechanics/orbits';
-import { APOLLO11_ASCENT } from '$lib/physics/reference-cases';
+import { APOLLO11_ASCENT, REFERENCE_CASES } from '$lib/physics/reference-cases';
 import { VOYAGER2_FLYBYS } from '$lib/physics/voyager2-flybys.data';
 
 /** "T+mm:ss" for an Apollo 11 ascent event (R4, NASA SP-4029), rounded to the second. */
@@ -121,6 +121,8 @@ function deriveApollo(): {
   return { leoKms: leo, tliDvKms: tliDv, entryKms: 11.0 };
 }
 const A = deriveApollo();
+/** Apollo 11's flown values (the reference ledger: NASA 70-FM-20, SP-4029, the Mission Report). */
+const A11 = REFERENCE_CASES.apollo11.values;
 
 const apolloRoundTrip: FlightMap = {
   title: tx('lab.map.apollo.title'),
@@ -168,7 +170,7 @@ const apolloRoundTrip: FlightMap = {
       at: [396, 104],
       name: tx('lab.map.midcourse-correction'),
       met: raw('T+26:45'),
-      physics: tx('lab.map.few-m-s-trim'),
+      physics: tx('lab.map.p-mcc', { v: num(A11.mcc2Dv.value, 1) }),
     },
     {
       n: 5,
@@ -177,7 +179,10 @@ const apolloRoundTrip: FlightMap = {
       name: tx('lab.map.lunar-orbit-insertion'),
       met: raw('T+75:50'),
       step: 2,
-      physics: tx('lab.map.p-loi', { a: num(0.9, 1), b: num(1.6, 1) }),
+      physics: tx('lab.map.p-loi', {
+        a: num(A11.loi1Dv.value, 1),
+        b: num(A11.loi1CutoffSpeed.value, 1),
+      }),
       burn: true,
     },
     {
@@ -197,7 +202,7 @@ const apolloRoundTrip: FlightMap = {
       name: tx('lab.map.touchdown'),
       met: raw('T+102:45'),
       step: 3,
-      physics: tx('lab.map.p-touchdown'),
+      physics: tx('lab.map.p-touchdown-down', { v: num(A11.touchdownVertical.value, 1) }),
     },
     {
       n: 8,
@@ -206,7 +211,7 @@ const apolloRoundTrip: FlightMap = {
       name: tx('lab.map.lunar-ascent'),
       met: raw('T+124:22'),
       step: 4,
-      physics: tx('lab.map.p-plus-kms', { v: num(1.8, 1) }),
+      physics: tx('lab.map.p-plus-kms', { v: num(A11.lmAscentDv.value, 2) }),
       burn: true,
     },
     {
@@ -216,7 +221,7 @@ const apolloRoundTrip: FlightMap = {
       name: tx('lab.map.trans-earth-injection'),
       met: raw('T+135:24'),
       step: 5,
-      physics: tx('lab.map.p-plus-kms-home', { v: num(1.0, 1) }),
+      physics: tx('lab.map.p-plus-kms-home', { v: num(A11.teiDv.value, 1) }),
       burn: true,
     },
     {
@@ -226,7 +231,10 @@ const apolloRoundTrip: FlightMap = {
       name: tx('lab.map.entry-interface'),
       met: raw('T+195:03'),
       step: 6,
-      physics: tx('lab.map.p-entry-corridor', { v: num(A.entryKms, 1) }),
+      physics: tx('lab.map.p-entry-peak', {
+        v: num(A.entryKms, 1),
+        g: num(A11.maxEntryG.value, 2),
+      }),
       burn: true,
     },
     {
@@ -661,7 +669,10 @@ const reachTheMoon: FlightMap = {
       name: tx('lab.map.lunar-orbit-insertion'),
       met: raw('T+75:50'),
       step: 4,
-      physics: tx('lab.map.p-loi', { a: num(0.9, 1), b: num(1.6, 1) }),
+      physics: tx('lab.map.p-loi', {
+        a: num(A11.loi1Dv.value, 1),
+        b: num(A11.loi1CutoffSpeed.value, 1),
+      }),
       burn: true,
     },
     {

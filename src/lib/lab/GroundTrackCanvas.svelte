@@ -6,6 +6,8 @@
   reach lines — not a geographic position. Longitude wraps to [-180,180] at the map seam.
 -->
 <script lang="ts">
+  import { fmtFixed, fmtNumber } from './figure-format';
+  import { getLocale } from '$lib/paraglide/runtime';
   import type { FigureSpec, Vec2 } from '$lib/physics/spec';
   import { fidelityLabel, GOLD } from './figure-style';
   import {
@@ -26,6 +28,7 @@
     ariaLabelKey?: string;
   };
   let { figure, t, ariaLabelKey }: Props = $props();
+  const locale = getLocale();
 
   const PAD = { left: 30, right: 12, top: 12, bottom: 30 };
   const x0 = PAD.left;
@@ -89,7 +92,7 @@
       ctx.moveTo(px, y0);
       ctx.lineTo(px, y1);
       ctx.stroke();
-      ctx.fillText(`${lon}°`, px, y1 + 10);
+      ctx.fillText(`${fmtNumber(lon, locale)}°`, px, y1 + 10);
     }
     ctx.textAlign = 'right';
     for (let lat = -90; lat <= 90; lat += 30) {
@@ -98,7 +101,7 @@
       ctx.moveTo(x0, py);
       ctx.lineTo(x1, py);
       ctx.stroke();
-      ctx.fillText(`${lat}°`, x0 - 4, py + 3);
+      ctx.fillText(`${fmtNumber(lat, locale)}°`, x0 - 4, py + 3);
     }
 
     // Equator emphasized.
@@ -158,16 +161,24 @@
     ctx.textAlign = 'left';
     ctx.font = "8px 'Space Mono', monospace";
     ctx.fillStyle = GOLD;
-    ctx.fillText(`incl ${figure.inclinationDeg.toFixed(1)}°`, x0 + 4, y0 + 12);
+    ctx.fillText(
+      t('lab.cv.incl-deg', { d: fmtFixed(figure.inclinationDeg, 1, locale) }),
+      x0 + 4,
+      y0 + 12,
+    );
     ctx.fillStyle = 'rgba(136,159,231,0.9)'; // a3-keep: Lab figure art, palette review at the end
-    ctx.fillText(`west drift ${figure.shiftDeg.toFixed(1)}°/orbit`, x0 + 4, y0 + 23);
+    ctx.fillText(
+      t('lab.cv.west-drift', { d: fmtFixed(figure.shiftDeg, 1, locale) }),
+      x0 + 4,
+      y0 + 23,
+    );
 
     // The longitude axis is RELATIVE, not geographic (the zero is arbitrary) — say so, so the
     // −180…180 ticks aren't read as Greenwich-referenced coordinates.
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(136,159,231,0.5)'; // a3-keep: Lab figure art, palette review at the end
     ctx.font = "7px 'Space Mono', monospace";
-    ctx.fillText('relative longitude (arbitrary zero) · latitude', (x0 + x1) / 2, y1 + 22);
+    ctx.fillText(t('lab.cv.rel-lon-lat'), (x0 + x1) / 2, y1 + 22);
 
     heroVignette(ctx, W / 2, H / 2);
     drawHonestyLine(ctx, provenanceText, assumptionsText);

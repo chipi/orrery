@@ -99,3 +99,26 @@ describe("the maps in the reader's language", () => {
     overwriteGetLocale(() => 'en-US');
   });
 });
+
+describe("the Apollo map's numbers come from the reference ledger", () => {
+  const phys = (goal: string, n: number): string =>
+    shown(goal).events.find((e) => e.n === n)!.physics;
+
+  it('LOI-1: Δv 2918 ft/s (70-FM-20) and 5479 ft/s at cutoff (SP-4029), on both Moon maps', () => {
+    expect(phys('apollo-round-trip', 5)).toBe('−0.9 km/s → 1.7 km/s');
+    expect(phys('reach-the-moon', 5)).toBe('−0.9 km/s → 1.7 km/s');
+  });
+
+  it('MCC-2 20.9 ft/s, ascent 6070.1 ft/s, TEI 3279 ft/s, touchdown 1.7 ft/s down, peak 6.56 g', () => {
+    expect(phys('apollo-round-trip', 4)).toBe('6.4 m/s trim');
+    expect(phys('apollo-round-trip', 7)).toBe('0.5 m/s down');
+    expect(phys('apollo-round-trip', 8)).toBe('+1.85 km/s');
+    expect(phys('apollo-round-trip', 9)).toBe('+1.0 km/s home');
+    expect(phys('apollo-round-trip', 10)).toMatch(/· peak 6\.56 g$/);
+  });
+
+  it('the footer names every source those numbers come from', () => {
+    const h = shown('apollo-round-trip').honesty;
+    for (const s of ['70-FM-20', 'SP-4029', 'MSC-00171']) expect(h).toContain(s);
+  });
+});

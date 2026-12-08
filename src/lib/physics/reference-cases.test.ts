@@ -35,7 +35,9 @@ describe('reference cases', () => {
       if (!v.original) continue;
       const factor =
         v.original.unit === 'ft/s'
-          ? 0.0003048
+          ? v.unit === 'm/s'
+            ? 0.3048
+            : 0.0003048
           : v.original.unit === 'ft2/s2'
             ? 0.0003048 ** 2
             : v.original.unit === 'nmi'

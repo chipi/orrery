@@ -358,10 +358,16 @@ export const entryCorridor: FormulaDef<{
         assumptions: ['lab.assume.ballistic-entry'],
       } satisfies FormulaResult;
     }
-    // Earth: Apollo's entry interface, 400,000 ft (R3). Elsewhere the same height is a model
-    // setting (Venus and Jupiter probes used their own), and the figure says so.
+    // The entry interface where a mission defined one: Earth, Apollo's 400,000 ft (R3); Venus,
+    // the Pioneer Venus probes' 200 km (R31); Jupiter, the Galileo probe's 450 km above the 1-bar
+    // level (R32). Any other body keeps Earth's height as a model setting, and the figure says so.
     const isEarth = Math.abs(bodyRadiusKm - 6371) < 10;
-    const ENTRY_ALT_KM = isEarth ? REFERENCE_CASES.apollo11.values.entryInterfaceAlt.value : 122;
+    const flownEntry = [
+      { rKm: 6371, v: REFERENCE_CASES.apollo11.values.entryInterfaceAlt },
+      { rKm: 6051.8, v: REFERENCE_CASES.pioneerVenus.values.entryInterfaceAlt },
+      { rKm: 71492, v: REFERENCE_CASES.galileoProbe.values.entryInterfaceAlt },
+    ].find((b) => Math.abs(bodyRadiusKm - b.rKm) < 10)?.v;
+    const ENTRY_ALT_KM = flownEntry ? flownEntry.value : 122;
     const CAPTURE_ALT_KM = 60; // below this the atmosphere is dense enough to capture
     // µ from the body's own surface gravity: µ = g·R² (g[m/s²]·R[km]² / 1000 → km³/s²).
     const mu = (surfaceGravityMs2 * bodyRadiusKm * bodyRadiusKm) / 1000;
@@ -465,9 +471,7 @@ export const entryCorridor: FormulaDef<{
         peakGeeAtEntry: peakG,
         perigeeAltKm,
         entryAltKm: ENTRY_ALT_KM,
-        entryAltSource: isEarth
-          ? REFERENCE_CASES.apollo11.values.entryInterfaceAlt.source
-          : undefined,
+        entryAltSource: flownEntry?.source,
         captureAltKm: CAPTURE_ALT_KM,
         paths: {
           chosen: pathAt(flightPathAngleDeg),

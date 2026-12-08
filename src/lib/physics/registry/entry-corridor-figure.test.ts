@@ -57,14 +57,26 @@ describe('the corridor figure: the kernel model drawn', () => {
 });
 
 describe('the entry interface', () => {
-  it("is Apollo's 400,000 ft (R3) on Earth, and an unsourced model setting elsewhere", () => {
-    const earth = fig(6) as Fig & { entryAltSource?: string };
+  type Sourced = Fig & { entryAltSource?: string };
+  it("is a flown mission's where one defined it: Apollo (R3), Pioneer Venus (R31), Galileo (R32)", () => {
+    const earth = fig(6) as Sourced;
     expect(earth.entryAltKm).toBeCloseTo(121.92, 6);
     expect(earth.entryAltSource).toBe('R3');
-    const venus = fig(6, { bodyRadiusKm: 6051.8, surfaceGravityMs2: 8.87 }) as Fig & {
-      entryAltSource?: string;
-    };
-    expect(venus.entryAltSource).toBeUndefined();
+    const venus = fig(6, { bodyRadiusKm: 6052, surfaceGravityMs2: 8.87 }) as Sourced;
+    expect([venus.entryAltKm, venus.entryAltSource]).toEqual([200, 'R31']);
+    const jupiter = fig(6, {
+      entryVelocityKms: 47.4,
+      bodyRadiusKm: 71492,
+      surfaceGravityMs2: 24.79,
+      scaleHeightKm: 27,
+    }) as Sourced;
+    expect([jupiter.entryAltKm, jupiter.entryAltSource]).toEqual([450, 'R32']);
+  });
+
+  it('is an unsourced model setting on any other body', () => {
+    const mars = fig(6, { bodyRadiusKm: 3389.5, surfaceGravityMs2: 3.71 }) as Sourced;
+    expect(mars.entryAltKm).toBe(122);
+    expect(mars.entryAltSource).toBeUndefined();
   });
 });
 

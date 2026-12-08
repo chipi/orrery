@@ -5,6 +5,8 @@
   bank the computer solved to hit it. Verdict-coloured amber when the target is out of the footprint.
 -->
 <script lang="ts">
+  import { fmtFixed, fmtNumber } from './figure-format';
+  import { getLocale } from '$lib/paraglide/runtime';
   import type { FigureSpec } from '$lib/physics/spec';
   import { fidelityLabel } from './figure-style';
   import {
@@ -25,6 +27,7 @@
     ariaLabelKey?: string;
   };
   let { figure, t, ariaLabelKey }: Props = $props();
+  const locale = getLocale();
 
   const PAD = { left: 44, right: 16, top: 40, bottom: 40 };
   const px0 = PAD.left;
@@ -77,14 +80,14 @@
     ctx.textAlign = 'center';
     const tickStep = 500;
     for (let r = Math.ceil(rLo / tickStep) * tickStep; r <= rHi; r += tickStep) {
-      ctx.fillText(`${r}`, xOf(r), py1 + 12);
+      ctx.fillText(fmtNumber(r, locale), xOf(r), py1 + 12);
     }
-    ctx.fillText('downrange (km)', (px0 + px1) / 2, H - 16);
+    ctx.fillText(t('lab.cv.downrange-km'), (px0 + px1) / 2, H - 16);
     // g axis label.
     ctx.save();
     ctx.translate(13, (py0 + py1) / 2);
     ctx.rotate(-Math.PI / 2);
-    ctx.fillText('peak-g', 0, 0);
+    ctx.fillText(t('lab.cv.peak-g-axis'), 0, 0);
     ctx.restore();
 
     // The footprint trade curve: peak-g vs range, drawn-in over `progress`, filled beneath.
@@ -125,7 +128,7 @@
     ctx.setLineDash([]);
     ctx.fillStyle = 'rgba(255,255,255,0.65)';
     ctx.textAlign = 'center';
-    ctx.fillText('target', tx, py0 - 4);
+    ctx.fillText(t('lab.cv.target'), tx, py0 - 4);
 
     // The solved landing point (where the computer put it) — glowing.
     const sx = xOf(figure.solvedRangeKm);
@@ -140,8 +143,12 @@
     ctx.textAlign = 'left';
     ctx.font = "8px 'Space Mono', monospace";
     ctx.fillStyle = 'rgba(136,159,231,0.85)'; // a3-keep: Lab figure art, palette review at the end
-    ctx.fillText(`L/D ${figure.liftToDrag.toFixed(2)}`, px0 + 4, py0 + 4);
-    ctx.fillText(`bank ${figure.bankDeg.toFixed(0)}°`, px0 + 4, py0 + 15);
+    ctx.fillText(`L/D ${fmtFixed(figure.liftToDrag, 2, locale)}`, px0 + 4, py0 + 4);
+    ctx.fillText(
+      t('lab.cv.bank-deg', { d: fmtFixed(figure.bankDeg, 0, locale) }),
+      px0 + 4,
+      py0 + 15,
+    );
 
     // Verdict headline.
     ctx.textAlign = 'center';

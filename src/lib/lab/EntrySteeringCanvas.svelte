@@ -6,6 +6,8 @@
   the bank controller flies to capture. Verdict-coloured when the chosen entry is lost.
 -->
 <script lang="ts">
+  import { fmtFixed, fmtNumber } from './figure-format';
+  import { getLocale } from '$lib/paraglide/runtime';
   import type { FigureSpec } from '$lib/physics/spec';
   import { fidelityLabel } from './figure-style';
   import {
@@ -26,6 +28,7 @@
     ariaLabelKey?: string;
   };
   let { figure, t, ariaLabelKey }: Props = $props();
+  const locale = getLocale();
 
   // Corridor bar occupies the top strip; the trajectory plot the rest.
   const barY = 48;
@@ -59,12 +62,12 @@
     ctx.font = "7px 'Space Mono', monospace";
     ctx.fillStyle = 'rgba(136,159,231,0.6)'; // a3-keep: Lab figure art, palette review at the end
     ctx.textAlign = 'left';
-    ctx.fillText('survivable entry angle', px0, barY - 14);
+    ctx.fillText(t('lab.cv.survivable-angle'), px0, barY - 14);
     // axis ticks
     ctx.fillStyle = 'rgba(136,159,231,0.4)'; // a3-keep: Lab figure art, palette review at the end
     ctx.textAlign = 'center';
     for (let a = A_LO; a <= A_HI; a += 1) {
-      ctx.fillText(`${a}°`, aToX(a), barY + barH + 26);
+      ctx.fillText(`${fmtNumber(a, locale)}°`, aToX(a), barY + barH + 26);
       ctx.strokeStyle = 'rgba(136,159,231,0.12)'; // a3-keep: Lab figure art, palette review at the end
       ctx.beginPath();
       ctx.moveTo(aToX(a), barY);
@@ -109,7 +112,7 @@
       ctx.stroke();
       ctx.fillStyle = 'rgba(136,159,231,0.5)'; // a3-keep: Lab figure art, palette review at the end
       ctx.textAlign = 'left';
-      ctx.fillText('surface', px0 + 2, py1 - 3);
+      ctx.fillText(t('lab.cv.surface'), px0 + 2, py1 - 3);
 
       const upto = Math.max(2, Math.floor(traj.length * progress));
       ctx.save();
@@ -139,11 +142,15 @@
 
       ctx.fillStyle = 'rgba(136,159,231,0.55)'; // a3-keep: Lab figure art, palette review at the end
       ctx.textAlign = 'center';
-      ctx.fillText(`speed → ${maxSpd.toFixed(0)} km/s`, (px0 + px1) / 2, py1 + 14);
+      ctx.fillText(
+        t('lab.cv.speed-to-kms', { v: fmtFixed(maxSpd, 0, locale) }),
+        (px0 + px1) / 2,
+        py1 + 14,
+      );
       ctx.save();
       ctx.translate(11, (py0 + py1) / 2);
       ctx.rotate(-Math.PI / 2);
-      ctx.fillText('altitude (km)', 0, 0);
+      ctx.fillText(`${t('lab.axis.altitude')} (km)`, 0, 0);
       ctx.restore();
     }
 
@@ -151,8 +158,12 @@
     ctx.textAlign = 'left';
     ctx.font = "8px 'Space Mono', monospace";
     ctx.fillStyle = 'rgba(136,159,231,0.85)'; // a3-keep: Lab figure art, palette review at the end
-    ctx.fillText(`L/D ${figure.liftToDrag.toFixed(2)}`, px0 + 4, py0 + 4);
-    ctx.fillText(`peak ${figure.peakGeeAtEntry.toFixed(1)} g`, px0 + 4, py0 + 15);
+    ctx.fillText(`L/D ${fmtFixed(figure.liftToDrag, 2, locale)}`, px0 + 4, py0 + 4);
+    ctx.fillText(
+      t('lab.cv.peak-g', { g: fmtFixed(figure.peakGeeAtEntry, 1, locale) }),
+      px0 + 4,
+      py0 + 15,
+    );
 
     // Verdict — the corridor-widening headline.
     ctx.textAlign = 'center';

@@ -309,6 +309,9 @@ export type FigureSpec = FigureBase &
         // without them draw the geometry only.
         muKm3s2?: number;
         moonRadiusKm?: number;
+        // the Moon's path from the Moon model, one lap ending where it meets the craft, turned so
+        // that point is on −x; tDays from the TLI burn (negative before it)
+        moonTrack?: { tDays: number; x: number; y: number }[];
         // a flown trip beside the minimum-energy one, every number sourced
         reference?: { labelKey: string; coastDays: number; tliKms: number; sources: RefSourceId[] };
       }

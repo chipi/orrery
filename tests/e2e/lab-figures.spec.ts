@@ -451,7 +451,7 @@ test.describe('/lab step 5 transfer (2026-12-08)', () => {
     await fig.scrollIntoViewIfNeeded();
     await expect(fig.locator('[role="img"]')).toHaveAttribute(
       'aria-label',
-      /1 AU → 1\.52 AU, 259 d\. .*Target ahead at departure 44\.4°/,
+      /1 AU → 1\.52 AU, 259 d\. .*Target ahead at departure 44\.3°/,
     );
     const scrub = fig.locator('.te-scrub');
     await scrub.fill('0');
@@ -463,7 +463,7 @@ test.describe('/lab step 5 transfer (2026-12-08)', () => {
 });
 
 test.describe('/lab step 5 cislunar (2026-12-08)', () => {
-  test('Earth to the Moon: the Moon moves 62.5° during the coast, Apollo 11 beside it, and the scrub meets the Moon', async ({
+  test('Earth to the Moon: the Moon moves 70° during the coast (Moon model), Apollo 11 beside it, and the scrub meets the Moon', async ({
     page,
   }) => {
     await openLab(page, '/lab?goal=reach-the-moon');
@@ -471,7 +471,7 @@ test.describe('/lab step 5 cislunar (2026-12-08)', () => {
     await fig.scrollIntoViewIfNeeded();
     await expect(fig.locator('[role="img"]')).toHaveAttribute(
       'aria-label',
-      /6,578 km → 372,126 km, 4\.75 d\. .*62\.5°\. Apollo 11 3\.04 d · Δv 3\.18 km\/s/,
+      /6,578 km → 372,126 km, 4\.75 d\. .*70°\. Apollo 11 3\.04 d · Δv 3\.18 km\/s/,
     );
     await expect(fig.locator('.ff__foot')).toContainText('Apollo 11 timeline');
     const scrub = fig.locator('.ci-scrub');

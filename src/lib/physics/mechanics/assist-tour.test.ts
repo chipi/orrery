@@ -42,7 +42,7 @@ describe('assistTour', () => {
   it('the trace starts at Earth on the departure speed and steps up at every flyby', () => {
     const t = assistTour(8.8, 4, 2);
     const tr = tourTrace(t);
-    expect(tr[0][0]).toBeCloseTo(1, 9);
+    expect(tr[0][0]).toBeCloseTo(1.00000261, 9); // JPL J2000 a of the Earth-Moon barycentre
     expect(tr[0][1]).toBeCloseTo(t.departKms, 9);
     for (const f of t.flybys)
       expect(tr.some(([r, v]) => r === f.rAu && v === f.vOutKms)).toBe(true);

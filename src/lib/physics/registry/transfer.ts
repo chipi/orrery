@@ -464,8 +464,28 @@ export const cislunarTransfer: FormulaDef<Record<string, never>> = {
         assumptions: ['lab.assume.patched-conic'],
       } satisfies FormulaResult;
     }
-    const SIDEREAL_MONTH_DAYS = 27.32166;
-    const moonTravelDeg = (tofDays / SIDEREAL_MONTH_DAYS) * 360;
+    // The Moon from the app's Moon model (`ephemeris/moon.ts`), not a uniform circle: one lap
+    // back from the meeting point, turned so the meeting point lies on −x (the transfer's apogee).
+    const angleAt = (d: number): number => {
+      const [x, y] = moonEclipticXYKm(EPOCH_JD + d);
+      return Math.atan2(y, x);
+    };
+    const arrAng = angleAt(tofDays);
+    const turn = Math.PI - arrAng;
+    const moonTrack: { tDays: number; x: number; y: number }[] = [];
+    let swept = 0;
+    let prevAng = arrAng;
+    for (let d = tofDays; swept < 2 * Math.PI; d -= 0.25) {
+      const [x, y] = moonEclipticXYKm(EPOCH_JD + d);
+      const a = Math.atan2(y, x);
+      swept += (((prevAng - a) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      prevAng = a;
+      const c = Math.cos(turn);
+      const s = Math.sin(turn);
+      moonTrack.unshift({ tDays: d, x: x * c - y * s, y: x * s + y * c });
+    }
+    const moonTravelDeg =
+      ((((arrAng - angleAt(0)) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) * (180 / Math.PI);
     return {
       values: {
         tliKms: { value: gt.tli, units: 'km/s' },
@@ -491,6 +511,7 @@ export const cislunarTransfer: FormulaDef<Record<string, never>> = {
         loiKms: gt.loi,
         muKm3s2: MU_EARTH_KM3_S2,
         moonRadiusKm: R_MOON_KM,
+        moonTrack,
         reference: {
           labelKey: REFERENCE_CASES.apollo11.labelKey,
           coastDays: REFERENCE_CASES.apollo11.values.translunarCoast.value,

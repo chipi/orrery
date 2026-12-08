@@ -190,3 +190,19 @@ work" rule. Findings go to the operator before anything is changed.
 Still unverified in proposals-v2 (section 6, U1–U12) and to be checked before the number is shown:
 Voyager 2 speeds before and after each flyby (from Horizons), the Atlas V 541 liftoff mass, the
 other maria and crater coordinates. A figure shows no number that is not yet sourced.
+
+### Operator rule (2026-12-08): the JPL planetary models, nothing invented
+
+"We use JPL planetary models. Use those where required and don't invent something else."
+
+- `HELIO_ORBIT_AU` (every circular-orbit formula: transfer, launch window, synodic period, assist
+  tour, the sky formulas) now reads the J2000 semi-major axes of JPL's element table
+  (`ephemeris/planets.ts`, Standish) instead of a hand-rounded copy. Earth to Mars: Mars ahead
+  44.3° (was 44.4°), departure Δv 2.94 km/s (was 2.95). The assist tour's trace had 1 AU hard-coded
+  beside the table's radius; both now use the table.
+- The Earth-Moon figure takes the Moon from the app's Moon model (`ephemeris/moon.ts`, Schlyter
+  after Brown and Meeus): its last lap and its position during the coast, not a circle at a
+  sidereal-month rate. It moves 70° during the 4.75-day coast from 2026-01-01 (near perigee, so
+  faster than average; 62.5° before); the reach-the-moon card text said "about 62°" and now says
+  70° in all 14 locales.
+- Steps 6–8 follow the same rule: planet and Moon positions from these models, never a new table.

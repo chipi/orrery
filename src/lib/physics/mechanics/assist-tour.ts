@@ -129,7 +129,8 @@ export function assistTour(
  */
 export function tourTrace(tour: TourResult, toAu = 40, samples = 24): [number, number][] {
   const pts: [number, number][] = [];
-  let energy = (tour.departKms * tour.departKms) / 2 - MU_SUN_KM3_S2 / AU_TO_KM;
+  let energy =
+    (tour.departKms * tour.departKms) / 2 - MU_SUN_KM3_S2 / (HELIO_ORBIT_AU.earth * AU_TO_KM);
   let from = HELIO_ORBIT_AU.earth;
   const coast = (a: number, b: number): void => {
     for (let i = 0; i <= samples; i += 1) {

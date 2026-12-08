@@ -40,14 +40,26 @@
 
   let frac = $state(0.5); // the scrub, 0 (TLI) to 1 (arrival)
   const at = $derived(transferAt(frac * tofS, r1, r2, mu));
-  // the Moon runs prograde (counter-clockwise) and meets the craft at apogee (angle π)
-  const moonAngle = (f: number): number => Math.PI - travel + travel * f;
+  // Where the Moon is (km, Earth-centred, the meeting point on −x) `f` of the way through the
+  // coast: on the Moon model's track when the kernel sent one, else on a circle at a steady rate
+  // (an older document).
+  const moonAt = (f: number): Pt => {
+    const track = figure.moonTrack;
+    if (!track || track.length < 2) {
+      const a = Math.PI - travel + travel * f;
+      return { x: r2 * Math.cos(a), y: r2 * Math.sin(a) };
+    }
+    const d = f * figure.tofDays;
+    let i = track.findIndex((p) => p.tDays >= d);
+    if (i <= 0) i = i === 0 ? 1 : track.length - 1;
+    const p = track[i - 1];
+    const q = track[i];
+    const u = q.tDays === p.tDays ? 0 : (d - p.tDays) / (q.tDays - p.tDays);
+    return { x: p.x + (q.x - p.x) * u, y: p.y + (q.y - p.y) * u };
+  };
   const toMoonKm = $derived.by(() => {
-    const m = moonAngle(frac);
-    return Math.hypot(
-      at.rKm * Math.cos(at.nu) - r2 * Math.cos(m),
-      at.rKm * Math.sin(at.nu) - r2 * Math.sin(m),
-    );
+    const m = moonAt(frac);
+    return Math.hypot(at.rKm * Math.cos(at.nu) - m.x, at.rKm * Math.sin(at.nu) - m.y);
   });
 
   const km = (v: number): string => `${fmtNumber(v, locale)} km`;
@@ -139,12 +151,17 @@
     if (k)
       taken.push({ x: lc.x - lensR - 4, y: lc.y - lensR - 4, w: lensR * 2 + 8, h: lensR * 2 + 8 });
 
-    // the Moon's orbit
+    // the Moon's orbit: its last lap on the Moon model's track (a circle for an older document)
+    const W = (p: Pt): Pt => ({ x: c.x + p.x * s, y: c.y - p.y * s });
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
     ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.5)`;
     ctx.beginPath();
-    ctx.arc(c.x, c.y, r2 * s, 0, Math.PI * 2);
+    if (figure.moonTrack && figure.moonTrack.length > 1)
+      figure.moonTrack.forEach((p, i) =>
+        i === 0 ? ctx.moveTo(W(p).x, W(p).y) : ctx.lineTo(W(p).x, W(p).y),
+      );
+    else ctx.arc(c.x, c.y, r2 * s, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
 
@@ -181,20 +198,20 @@
     ctx.lineWidth = 2;
     ctx.beginPath();
     for (let i = 0; i <= 60; i += 1) {
-      const q = P(r2, moonAngle(i / 60));
+      const q = W(moonAt(i / 60));
       if (i === 0) ctx.moveTo(q.x, q.y);
       else ctx.lineTo(q.x, q.y);
     }
     ctx.stroke();
     ctx.fillStyle = r.cool;
     for (let d = 1; d * 86400 < tofS; d += 1) {
-      const q = P(r2, moonAngle((d * 86400) / tofS));
+      const q = W(moonAt((d * 86400) / tofS));
       ctx.beginPath();
       ctx.arc(q.x, q.y, 1.8, 0, Math.PI * 2);
       ctx.fill();
     }
-    const m0 = P(r2, moonAngle(0));
-    const m1 = P(r2, Math.PI);
+    const m0 = W(moonAt(0));
+    const m1 = W(moonAt(1));
     ctx.lineWidth = 1.5;
     ctx.strokeStyle = r.cool;
     ctx.beginPath();
@@ -204,15 +221,15 @@
     ctx.beginPath();
     ctx.arc(m1.x, m1.y, moonPx, 0, Math.PI * 2);
     ctx.fill();
-    const mNow = P(r2, moonAngle(frac));
+    const mNow = W(moonAt(frac));
     ctx.fillStyle = r.cool;
     ctx.beginPath();
     ctx.arc(mNow.x, mNow.y, moonPx, 0, Math.PI * 2);
     ctx.fill();
     for (const q of [m0, m1, mNow]) taken.push({ x: q.x - 7, y: q.y - 7, w: 14, h: 14 });
     // the swept angle, named at the middle of the arc, outside the orbit
-    const mid = moonAngle(0.5);
-    label(deg(figure.moonTravelDeg), P(r2 * 1.06, mid), r.cool);
+    const mid = moonAt(0.5);
+    label(deg(figure.moonTravelDeg), W({ x: mid.x * 1.06, y: mid.y * 1.06 }), r.cool);
 
     // the burn and the Moon are named before the ticks, so they keep the places next to them
     label(`Δv ${kms(figure.loiKms)}`, m1, r.warm);

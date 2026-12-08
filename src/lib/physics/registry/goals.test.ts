@@ -1059,7 +1059,7 @@ describe('Family C plan-a-mission · assist-chain physics + capstone wiring', ()
     expect(fig.kind).toBe('assist-staircase');
     expect(fig.provenance.fidelity).toBe('computed');
     expect(fig.escapeAt1AuKms).toBeCloseTo(42.1, 1);
-    expect(fig.trace[0][0]).toBeCloseTo(1, 6);
+    expect(fig.trace[0][0]).toBeCloseTo(1.00000261, 6); // JPL J2000 a
     expect(fig.escapes).toBe(true);
   });
 
@@ -1128,6 +1128,14 @@ describe('Family C plan-a-mission · assist-chain physics + capstone wiring', ()
     // the Moon travels ~59-66° during the coast (why you aim ahead of it).
     expect(fig.moonTravelDeg).toBeGreaterThan(55);
     expect(fig.moonTravelDeg).toBeLessThan(72);
+    // the Moon's path comes from the Moon model: one lap ending where it meets the craft, at the
+    // transfer's apogee on −x
+    const track = (r.figure as { moonTrack: { tDays: number; x: number; y: number }[] }).moonTrack;
+    const last = track[track.length - 1];
+    expect(last.tDays).toBeCloseTo(r.values.tofDays.value, 9);
+    expect(last.x).toBeCloseTo(-fig.moonDistanceKm, 0);
+    expect(Math.abs(last.y)).toBeLessThan(1);
+    expect(track[0].tDays).toBeLessThan(r.values.tofDays.value - 26);
     // reach-the-moon now shows the ECI transfer before the verdict.
     expect(GOALS.get('reach-the-moon')!.path.map((s) => s.formulaId)).toEqual([
       'orbital-velocity',

@@ -4437,5 +4437,11 @@
   "lab_ev_srb_jettison": "فصل الداعمات الصلبة",
   "lab_ev_beco": "انطفاء محركات الداعمات",
   "lab_ev_mes1": "إشعال Centaur (MES1)",
-  "lab_ev_meco1": "انطفاء Centaur (MECO1)"
+  "lab_ev_meco1": "انطفاء Centaur (MECO1)",
+  "lab_fig_true_scale": "مقياس حقيقي",
+  "lab_fig_polar_title": "من فوق القطب الشمالي",
+  "lab_fig_polar_node": "المتقطع: حيث يعبر المدار شمالًا",
+  "lab_fig_play": "تشغيل",
+  "lab_fig_pause": "إيقاف مؤقت",
+  "lab_fig_sim_time": "الزمن المحاكى"
 }

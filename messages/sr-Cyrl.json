@@ -4437,5 +4437,11 @@
   "lab_ev_srb_jettison": "SRB одбачени",
   "lab_ev_beco": "BECO",
   "lab_ev_mes1": "Паљење Centaur (MES1)",
-  "lab_ev_meco1": "Гашење Centaur (MECO1)"
+  "lab_ev_meco1": "Гашење Centaur (MECO1)",
+  "lab_fig_true_scale": "Прави размер",
+  "lab_fig_polar_title": "Изнад Северног пола",
+  "lab_fig_polar_node": "испрекидано: где орбита прелази на север",
+  "lab_fig_play": "Покрени",
+  "lab_fig_pause": "Пауза",
+  "lab_fig_sim_time": "Симулирано време"
 }

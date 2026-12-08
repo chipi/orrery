@@ -4437,5 +4437,11 @@
   "lab_ev_srb_jettison": "SRB 분리",
   "lab_ev_beco": "BECO",
   "lab_ev_mes1": "Centaur 점화 (MES1)",
-  "lab_ev_meco1": "Centaur 정지 (MECO1)"
+  "lab_ev_meco1": "Centaur 정지 (MECO1)",
+  "lab_fig_true_scale": "실제 축척",
+  "lab_fig_polar_title": "북극 위에서",
+  "lab_fig_polar_node": "점선: 궤도가 북쪽으로 가로지르는 곳",
+  "lab_fig_play": "재생",
+  "lab_fig_pause": "일시정지",
+  "lab_fig_sim_time": "시뮬레이션 시간"
 }

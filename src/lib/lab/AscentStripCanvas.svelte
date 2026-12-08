@@ -17,6 +17,7 @@
   import { fmtNumber, ltr } from './figure-format';
   import { allocateRows, niceMax, sampleAt, stripStep, tplus } from './strip-scene';
   import FigureFrame from './FigureFrame.svelte';
+  import { R_EARTH_KM } from '$lib/physics/util/constants';
 
   type Ascent = Extract<FigureSpec, { kind: 'ascent-trajectory' }>;
   type Guidance = Extract<FigureSpec, { kind: 'guidance-timeline' }>;
@@ -38,6 +39,7 @@
     closedLoop?: boolean;
   };
   type LaneId = 'alt' | 'speed' | 'pitch';
+  type Pt2 = { x: number; y: number };
 
   const locale = getLocale();
   const ascent = $derived(figure.kind === 'ascent-trajectory' ? figure : null);
@@ -206,6 +208,79 @@
     ctx.restore();
   }
 
+  function trueScale(
+    ctx: CanvasRenderingContext2D,
+    right: number,
+    bottom: number,
+    laneW: number,
+    laneH: number,
+    r: ReturnType<typeof figureRoles>,
+  ): void {
+    const pts = rows.filter((row) => row.downrangeKm !== undefined);
+    if (pts.length < 2) return;
+    const R = R_EARTH_KM;
+    const thMax = Math.max(1e-3, (pts.at(-1)!.downrangeKm ?? 0) / R);
+    const w = Math.min(260, laneW * 0.34);
+    // under the Kármán rule (40% up the lane at its 250 km top); a lane too short skips it
+    const h = Math.min(96, laneH * 0.34);
+    if (w < 120 || h < 50) return;
+    const bx = right - w - 6;
+    const by = bottom - h - 6;
+    // launch site at the top of the planet; x along the surface, y up, one km scale for both
+    const k = (w - 20) / (R * Math.sin(thMax));
+    const ox = bx + 10;
+    const oy = by + 26;
+    const at = (th: number, alt: number): Pt2 => ({
+      x: ox + (R + alt) * Math.sin(th) * k,
+      y: oy - ((R + alt) * Math.cos(th) - R) * k,
+    });
+    ctx.save();
+    ctx.fillStyle = r.ground;
+    ctx.fillRect(bx, by, w, h);
+    ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.35)`;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx, by, w, h);
+    ctx.beginPath();
+    ctx.rect(bx, by, w, h);
+    ctx.clip();
+    // the surface, falling away below the launch site's horizon
+    ctx.fillStyle = `rgba(${rgbOf(r.cool)},0.3)`;
+    ctx.beginPath();
+    for (let i = 0; i <= 40; i += 1) {
+      const p = at((thMax * 1.1 * i) / 40, 0);
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.lineTo(bx + w, by + h);
+    ctx.lineTo(ox, by + h);
+    ctx.closePath();
+    ctx.fill();
+    // the flight so far
+    ctx.strokeStyle = r.input;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    let last: Pt2 | null = null;
+    for (const row of pts) {
+      if (row.t > tS) break;
+      const p = at((row.downrangeKm ?? 0) / R, row.altKm);
+      if (!last) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+      last = p;
+    }
+    ctx.stroke();
+    if (last) {
+      ctx.fillStyle = r.input;
+      ctx.beginPath();
+      ctx.arc(last.x, last.y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+    ctx.fillStyle = r.textDim;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText(t('lab.fig.true-scale'), bx + 4, by + 3);
+  }
+
   function draw(ctx: CanvasRenderingContext2D, sz: SceneSize, progress: number): void {
     const { w, h } = sz;
     const r = figureRoles();
@@ -340,7 +415,8 @@
         ctx.fillText(t('lab.fig.below-horizon'), x0 + 4, Y(0) + 2);
       }
 
-      // where space is said to begin: a thin dashed rule, named at the right under it
+      // where space is said to begin: a thin dashed rule, named at the right above it (the true-scale
+      // inset sits under it)
       if (id === 'alt' && figure.karman && figure.karman.altitudeKm < yMax) {
         const ky = Y(figure.karman.altitudeKm);
         ctx.strokeStyle = `rgba(${rgbOf(r.cool)},0.7)`;
@@ -353,11 +429,11 @@
         ctx.setLineDash([]);
         ctx.fillStyle = r.cool;
         ctx.textAlign = 'right';
-        ctx.textBaseline = 'top';
+        ctx.textBaseline = 'bottom';
         ctx.fillText(
           `${t(figure.karman.labelKey)} · ${km(figure.karman.altitudeKm)}`,
           x1 - 4,
-          ky + 2,
+          ky - 2,
         );
       }
 
@@ -428,6 +504,10 @@
         );
         ctx.restore();
       }
+
+      // the climb at true scale, in the altitude lane's empty lower right: the path over Earth's
+      // curved surface, equal axes, up to the cursor (only the ascent carries downrange)
+      if (id === 'alt' && ascent && progress >= 1) trueScale(ctx, x1, bot, x1 - x0, bot - top, r);
 
       // the cursor's point on this lane; on the altitude lane (or the pitch lane when there is
       // none) the rocket itself, its nose at the pitch the kernel flies at this moment

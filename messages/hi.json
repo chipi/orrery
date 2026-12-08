@@ -4437,5 +4437,11 @@
   "lab_ev_srb_jettison": "SRB पृथक",
   "lab_ev_beco": "BECO",
   "lab_ev_mes1": "Centaur प्रज्वलन (MES1)",
-  "lab_ev_meco1": "Centaur कट-ऑफ (MECO1)"
+  "lab_ev_meco1": "Centaur कट-ऑफ (MECO1)",
+  "lab_fig_true_scale": "वास्तविक पैमाना",
+  "lab_fig_polar_title": "उत्तरी ध्रुव के ऊपर से",
+  "lab_fig_polar_node": "बिंदीदार: जहाँ कक्षा उत्तर की ओर पार करती है",
+  "lab_fig_play": "चलाएँ",
+  "lab_fig_pause": "विराम दें",
+  "lab_fig_sim_time": "अनुकरित समय"
 }

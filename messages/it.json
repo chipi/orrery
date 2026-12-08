@@ -4437,5 +4437,11 @@
   "lab_ev_srb_jettison": "Sgancio SRB",
   "lab_ev_beco": "BECO",
   "lab_ev_mes1": "Accensione Centaur (MES1)",
-  "lab_ev_meco1": "Spegnimento Centaur (MECO1)"
+  "lab_ev_meco1": "Spegnimento Centaur (MECO1)",
+  "lab_fig_true_scale": "In scala reale",
+  "lab_fig_polar_title": "Da sopra il Polo Nord",
+  "lab_fig_polar_node": "tratteggio: dove l'orbita attraversa verso nord",
+  "lab_fig_play": "Riproduci",
+  "lab_fig_pause": "Pausa",
+  "lab_fig_sim_time": "Tempo simulato"
 }

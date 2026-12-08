@@ -4437,5 +4437,11 @@
   "lab_ev_srb_jettison": "Ejeção dos SRB",
   "lab_ev_beco": "BECO",
   "lab_ev_mes1": "Ignição do Centaur (MES1)",
-  "lab_ev_meco1": "Corte do Centaur (MECO1)"
+  "lab_ev_meco1": "Corte do Centaur (MECO1)",
+  "lab_fig_true_scale": "Em escala real",
+  "lab_fig_polar_title": "De cima do Polo Norte",
+  "lab_fig_polar_node": "tracejado: onde a órbita cruza rumo ao norte",
+  "lab_fig_play": "Reproduzir",
+  "lab_fig_pause": "Pausar",
+  "lab_fig_sim_time": "Tempo simulado"
 }

@@ -58,6 +58,35 @@
         : Math.max(0, (tl.alignDays[0] ?? tl.startDay) - tl.startDay);
   });
   const idx = $derived(tl ? Math.min(tl.depart.length - 1, Math.round(off / tl.stepDays)) : 0);
+
+  // Play: the date runs forward 60 days a second, the planets with it, and stops at the axis's
+  // end (from the end, it starts over)
+  let playing = $state(false);
+  let playRaf = 0;
+  function stop(): void {
+    playing = false;
+    if (playRaf) cancelAnimationFrame(playRaf);
+    playRaf = 0;
+  }
+  function step(prev: number): void {
+    playRaf = requestAnimationFrame((now) => {
+      const next = off + ((now - prev) / 1000) * 60;
+      if (next >= span) {
+        off = Math.floor(span);
+        stop();
+        return;
+      }
+      off = next;
+      step(now);
+    });
+  }
+  function togglePlay(): void {
+    if (playing) return stop();
+    if (off >= Math.floor(span)) off = 0;
+    playing = true;
+    step(performance.now());
+  }
+  $effect(() => () => stop());
   const nowDay = $derived(tl ? tl.startDay + off : 0);
   const leadNow = $derived(tl ? phaseDeg(tl.depart[idx], tl.arrive[idx]) : null);
   const nextWindow = $derived(tl ? (tl.alignDays.find((d) => d >= nowDay - 0.5) ?? null) : null);
@@ -420,8 +449,14 @@
   {/snippet}
   {#snippet overlay()}
     {#if tl}
+      <button type="button" class="lw-play" aria-pressed={playing} onclick={togglePlay}>
+        {playing ? t('lab.fig.pause') : t('lab.fig.play')}
+      </button>
+    {/if}
+    {#if tl}
       <input
         class="lw-scrub"
+        oninput={stop}
         type="range"
         min="0"
         max={Math.floor(span)}
@@ -441,6 +476,25 @@
     display: block;
     width: 100%;
     height: 100%;
+  }
+  .lw-play {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--color-chip-text);
+    background: var(--color-chip-glass);
+    border: 1px solid var(--color-chip-edge);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .lw-play:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
   .lw-scrub {
     position: absolute;

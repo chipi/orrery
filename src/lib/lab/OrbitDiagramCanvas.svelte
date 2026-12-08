@@ -106,7 +106,32 @@
   const assumptionsText = $derived(
     figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
   );
+  // Play: a dot on every orbit, all from the same line, each at its true rate; one simulated hour
+  // a second, so the ISS laps in ~1.5 s and a geostationary satellite in 24 s.
+  let playing = $state(false);
+  let simMin = $state(0);
+  let playRaf = 0;
+  function tick(prev: number): void {
+    playRaf = requestAnimationFrame((now) => {
+      simMin += ((now - prev) / 1000) * 60;
+      tick(now);
+    });
+  }
+  function togglePlay(): void {
+    playing = !playing;
+    if (playing) tick(performance.now());
+    else if (playRaf) cancelAnimationFrame(playRaf);
+  }
+  $effect(() => () => {
+    if (playRaf) cancelAnimationFrame(playRaf);
+  });
+  const hm = (min: number): string => {
+    const hh = Math.floor(min / 60);
+    return `${fmtNumber(hh, locale)} h ${fmtNumber(Math.floor(min - hh * 60), locale)} min`;
+  };
+
   const readouts = $derived([
+    ...(simMin > 0 ? [{ label: t('lab.fig.sim-time'), value: ltr(hm(simMin)) }] : []),
     { label: plain('lab.f.regime.altitude'), value: ltr(km(figure.altitudeKm)) },
     { label: plain('lab.f.regime.period'), value: ltr(period(figure.periodMin)) },
     {
@@ -278,6 +303,25 @@
     ringIn(P, s, { from: figure.altitudeKm }, r.input, [], 2);
     bodyAt(c, R * s);
     const ownAt = P({ x: DIR.x * own, y: DIR.y * own });
+
+    // the moving dots, from the +x line, counter-clockwise; a band's dot rides its middle
+    if (simMin > 0) {
+      const dot = (rad: number, periodMin: number, color: string): void => {
+        const a = (2 * Math.PI * simMin) / periodMin;
+        const q = P({ x: Math.cos(a) * rad, y: Math.sin(a) * rad });
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      for (const g of rings) {
+        if (g.speedKms === undefined) continue;
+        const alt = (g.altitudeKm + (g.toAltitudeKm ?? g.altitudeKm)) / 2;
+        const v = (g.speedKms + (g.toSpeedKms ?? g.speedKms)) / 2;
+        dot(R + alt, (2 * Math.PI * (R + alt)) / v / 60, r.text);
+      }
+      dot(own, figure.periodMin, r.input);
+    }
 
     // names: the high rings in the main view, the low ones in the lens
     for (const g of rings) {
@@ -455,6 +499,7 @@
   });
   $effect(() => {
     void figure;
+    void simMin;
     untrack(() => scene?.redraw());
   });
 
@@ -535,7 +580,12 @@
     <canvas bind:this={canvas} class="od-canvas"></canvas>
   {/snippet}
   {#snippet overlay()}
-    {#if editable && handle && dragField && size.w > 0}
+    {#if figure.rings?.some((g) => g.speedKms !== undefined)}
+      <button type="button" class="od-play" aria-pressed={playing} onclick={togglePlay}>
+        {playing ? t('lab.fig.pause') : t('lab.fig.play')}
+      </button>
+    {/if}
+    {#if editable && handle && dragField && size.w > 0 && !playing}
       <div
         class="od-handle"
         role="slider"
@@ -564,6 +614,25 @@
     width: 100%;
     height: 100%;
     touch-action: pan-y;
+  }
+  .od-play {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--color-chip-text);
+    background: var(--color-chip-glass);
+    border: 1px solid var(--color-chip-edge);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .od-play:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
   .od-handle {
     position: absolute;

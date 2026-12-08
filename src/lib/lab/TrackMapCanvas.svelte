@@ -101,6 +101,80 @@
     ctx.stroke();
   }
 
+  /**
+   * Earth from above the North Pole (east is counter-clockwise): the orbit's northward crossing is
+   * fixed in space (dashed, to the right); the 0° meridian turns east under it, one lap's turn
+   * (the westward shift) per orbit, so each lap crosses further west. A tick for each lap's start.
+   */
+  function polar(
+    ctx: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    pr: number,
+    r: ReturnType<typeof figureRoles>,
+  ): void {
+    const turn = (tMin: number): number =>
+      period > 0 ? (figure.shiftDeg * tMin * Math.PI) / (180 * period) : 0;
+    const ray = (a: number, r0: number, r1: number): void => {
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * r0, cy - Math.sin(a) * r0);
+      ctx.lineTo(cx + Math.cos(a) * r1, cy - Math.sin(a) * r1);
+      ctx.stroke();
+    };
+    ctx.fillStyle = `rgba(${rgbOf(r.cool)},0.18)`;
+    ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.5)`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(cx, cy, pr, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // the orbit's northward crossing: a direction in space, so drawn outside the disc
+    ctx.strokeStyle = r.ink;
+    ctx.setLineDash([4, 3]);
+    ray(0, pr + 3, pr + 22);
+    ctx.setLineDash([]);
+    // each lap's start: where the 0° meridian was when that lap crossed
+    (figure.nodesDeg ?? []).forEach((_, k) => {
+      ctx.strokeStyle = [r.input, r.cool, r.ink][k] ?? r.ink;
+      ctx.lineWidth = 2;
+      ray(turn(k * period), pr - 6, pr + 4);
+    });
+    // the 0° meridian now, and Earth's turn (an arc arrow, east)
+    const now = turn(tShow);
+    ctx.strokeStyle = r.text;
+    ctx.lineWidth = 1.5;
+    ray(now, 0, pr);
+    ctx.fillStyle = r.text;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    // its name inside the disc, just above the line's outer end
+    ctx.fillText('0°', cx + Math.cos(now) * pr * 0.78, cy - Math.sin(now) * pr * 0.78 - 9);
+    ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.6)`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(cx, cy, pr * 0.45, -0.3, -1.4, true);
+    ctx.stroke();
+    const ah = { x: cx + Math.cos(1.4) * pr * 0.45, y: cy - Math.sin(1.4) * pr * 0.45 };
+    ctx.beginPath();
+    ctx.moveTo(ah.x, ah.y);
+    ctx.lineTo(ah.x + 5, ah.y - 3);
+    ctx.lineTo(ah.x + 4, ah.y + 4);
+    ctx.closePath();
+    ctx.fill();
+    // the title above and the caption below, centred on the disc but kept inside the canvas
+    const inside = (text: string, y: number): void => {
+      const tw = ctx.measureText(text).width;
+      const W = ctx.canvas.width / (ctx.getTransform().a || 1);
+      ctx.fillText(text, Math.max(4 + tw / 2, Math.min(W - 4 - tw / 2, cx)), y);
+    };
+    ctx.fillStyle = r.textDim;
+    ctx.textBaseline = 'bottom';
+    inside(t('lab.fig.polar-title'), cy - pr - 8);
+    ctx.fillStyle = r.ink;
+    ctx.textBaseline = 'top';
+    inside(t('lab.fig.polar-node'), cy + pr + 6);
+  }
+
   function draw(ctx: CanvasRenderingContext2D, sz: SceneSize, progress: number): void {
     const { w, h } = sz;
     const r = figureRoles();
@@ -229,9 +303,13 @@
     ctx.arc(X(lo0), Y(at.latDeg), 5, 0, Math.PI * 2);
     ctx.fill();
 
+    // the view from above the North Pole: beside the legend when wide, under it when narrow
+    const pr = narrow ? Math.min(64, (w - 40) / 4) : Math.min(62, mapH * 0.3);
+    const polarW = narrow ? 0 : pr * 2 + 40;
+
     // under the map: the limits, the crossings, the footprint; a line too long wraps at a space
     const say = (text: string, x: number, y0: number): number => {
-      const maxW = w - x - 6;
+      const maxW = w - x - 6 - polarW;
       let line = '';
       let yy = y0;
       for (const word of text.split(' ')) {
@@ -275,6 +353,12 @@
       locale,
     )} km)`;
     y = say(`${fp} ${fpNums}`, m.x + 14, y);
+    const legendEnd = y;
+    const pc = narrow
+      ? { x: w / 2, y: legendEnd + 26 + pr }
+      : { x: w - 10 - pr - 14, y: m.y + mapH + 42 + pr };
+    polar(ctx, pc.x, pc.y, pr, r);
+    y = Math.max(legendEnd, pc.y + pr + 26);
     ctx.globalAlpha = 1;
     // the canvas grows to the legend's wrapped height, plus the scrub's 48 px under it
     const fit = w / (y + 48);

@@ -4437,5 +4437,11 @@
   "lab_ev_srb_jettison": "Сброс SRB",
   "lab_ev_beco": "BECO",
   "lab_ev_mes1": "Запуск Centaur (MES1)",
-  "lab_ev_meco1": "Отсечка Centaur (MECO1)"
+  "lab_ev_meco1": "Отсечка Centaur (MECO1)",
+  "lab_fig_true_scale": "Реальный масштаб",
+  "lab_fig_polar_title": "Над Северным полюсом",
+  "lab_fig_polar_node": "пунктир: где орбита пересекает экватор к северу",
+  "lab_fig_play": "Воспроизвести",
+  "lab_fig_pause": "Пауза",
+  "lab_fig_sim_time": "Модельное время"
 }

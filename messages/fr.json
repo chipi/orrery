@@ -4437,5 +4437,11 @@
   "lab_ev_srb_jettison": "SRB éjectés",
   "lab_ev_beco": "BECO",
   "lab_ev_mes1": "Allumage de Centaur (MES1)",
-  "lab_ev_meco1": "Arrêt de Centaur (MECO1)"
+  "lab_ev_meco1": "Arrêt de Centaur (MECO1)",
+  "lab_fig_true_scale": "À l'échelle réelle",
+  "lab_fig_polar_title": "Vu au-dessus du pôle Nord",
+  "lab_fig_polar_node": "tirets : où l'orbite croise vers le nord",
+  "lab_fig_play": "Lecture",
+  "lab_fig_pause": "Pause",
+  "lab_fig_sim_time": "Temps simulé"
 }

@@ -4437,5 +4437,11 @@
   "lab_ev_srb_jettison": "SRB jettison",
   "lab_ev_beco": "BECO",
   "lab_ev_mes1": "Centaur ignition (MES1)",
-  "lab_ev_meco1": "Centaur cutoff (MECO1)"
+  "lab_ev_meco1": "Centaur cutoff (MECO1)",
+  "lab_fig_true_scale": "True scale",
+  "lab_fig_polar_title": "From above the North Pole",
+  "lab_fig_polar_node": "dashed: where the orbit crosses north",
+  "lab_fig_play": "Play",
+  "lab_fig_pause": "Pause",
+  "lab_fig_sim_time": "Simulated time"
 }

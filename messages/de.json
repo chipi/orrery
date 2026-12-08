@@ -4437,5 +4437,11 @@
   "lab_ev_srb_jettison": "SRB-Abwurf",
   "lab_ev_beco": "BECO",
   "lab_ev_mes1": "Centaur-Zündung (MES1)",
-  "lab_ev_meco1": "Centaur-Abschaltung (MECO1)"
+  "lab_ev_meco1": "Centaur-Abschaltung (MECO1)",
+  "lab_fig_true_scale": "Maßstabsgetreu",
+  "lab_fig_polar_title": "Von über dem Nordpol",
+  "lab_fig_polar_node": "gestrichelt: wo die Bahn nach Norden quert",
+  "lab_fig_play": "Abspielen",
+  "lab_fig_pause": "Pausieren",
+  "lab_fig_sim_time": "Simulierte Zeit"
 }

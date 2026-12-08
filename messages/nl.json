@@ -4437,5 +4437,11 @@
   "lab_ev_srb_jettison": "SRB eraf",
   "lab_ev_beco": "BECO",
   "lab_ev_mes1": "Centaur-ontsteking (MES1)",
-  "lab_ev_meco1": "Centaur-uitschakeling (MECO1)"
+  "lab_ev_meco1": "Centaur-uitschakeling (MECO1)",
+  "lab_fig_true_scale": "Ware schaal",
+  "lab_fig_polar_title": "Van boven de Noordpool",
+  "lab_fig_polar_node": "gestreept: waar de baan naar het noorden kruist",
+  "lab_fig_play": "Afspelen",
+  "lab_fig_pause": "Pauze",
+  "lab_fig_sim_time": "Gesimuleerde tijd"
 }

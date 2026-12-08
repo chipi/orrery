@@ -4437,5 +4437,11 @@
   "lab_ev_srb_jettison": "固体ブースター分離",
   "lab_ev_beco": "ブースター燃焼停止",
   "lab_ev_mes1": "Centaur 点火 (MES1)",
-  "lab_ev_meco1": "Centaur 燃焼停止 (MECO1)"
+  "lab_ev_meco1": "Centaur 燃焼停止 (MECO1)",
+  "lab_fig_true_scale": "実寸尺",
+  "lab_fig_polar_title": "北極の上から",
+  "lab_fig_polar_node": "破線：軌道が北向きに横切る位置",
+  "lab_fig_play": "再生",
+  "lab_fig_pause": "一時停止",
+  "lab_fig_sim_time": "シミュレーション時間"
 }

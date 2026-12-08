@@ -4437,5 +4437,11 @@
   "lab_ev_srb_jettison": "固体助推器分离",
   "lab_ev_beco": "助推器关机",
   "lab_ev_mes1": "Centaur 点火 (MES1)",
-  "lab_ev_meco1": "Centaur 关机 (MECO1)"
+  "lab_ev_meco1": "Centaur 关机 (MECO1)",
+  "lab_fig_true_scale": "真实比例",
+  "lab_fig_polar_title": "自北极上空看",
+  "lab_fig_polar_node": "虚线：轨道向北穿过的位置",
+  "lab_fig_play": "播放",
+  "lab_fig_pause": "暂停",
+  "lab_fig_sim_time": "模拟时间"
 }

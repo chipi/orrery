@@ -4239,5 +4239,18 @@
   "lab_fig_height_m": "고도 (m)",
   "lab_fig_thrust_axis": "추력 (최대의 %)",
   "lab_fig_scale_descent": "2.5 km에서 일정한 중력으로 수직 하강, 매 단계 추력을 계획에 맞게 계산. 옆 방향 움직임 없음 (Apollo의 15 km 제동은 대부분 수평이었음)",
-  "lab_fig_descent_hint": "하강을 따라 밀어 보십시오. 엔진이 추력을 조절해 속도를 계획선 위에 유지합니다."
+  "lab_fig_descent_hint": "하강을 따라 밀어 보십시오. 엔진이 추력을 조절해 속도를 계획선 위에 유지합니다.",
+  "lab_fig_gtrack_title": "어디 위를 지나는가: 자전하는 지구 위 세 바퀴",
+  "lab_fig_lap": "{n}번째 궤도",
+  "lab_fig_crosses_north": "{lon}에서 북쪽으로 통과",
+  "lab_fig_deg_east": "동경 {d}°",
+  "lab_fig_deg_west": "서경 {d}°",
+  "lab_fig_deg_north": "북위 {d}°",
+  "lab_fig_deg_south": "남위 {d}°",
+  "lab_fig_footprint": "여기서 지평선 위에 보임",
+  "lab_fig_lat_limit": "적도에서 {i}°를 넘지 않음",
+  "lab_axis_longitude": "경도",
+  "lab_fig_minutes_in": "시작 후 경과 시간(분)",
+  "lab_fig_scale_gtrack": "항성일에 한 번 자전하는 구형 지구 위의 원궤도. 1번째 궤도는 0°에서 북쪽으로 통과하며 시작(임의의 시작점, 카드에 날짜 없음). 교점 이동 없음. 육지는 Natural Earth(퍼블릭 도메인)",
+  "lab_fig_gtrack_hint": "세 궤도를 따라 밀어 보십시오. 지구가 아래에서 자전했기 때문에 한 바퀴마다 적도를 더 서쪽에서 지납니다."
 }

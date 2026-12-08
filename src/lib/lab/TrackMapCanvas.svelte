@@ -1,0 +1,351 @@
+<!--
+  TrackMapCanvas: the ground track on a map (lab-visuals proposals v2 §2.13). An equirectangular
+  world, 360° × 180°, the land from Natural Earth (public domain, land.data.ts), a graticule, the
+  ±inclination limits, and three laps of the true spherical track from the kernel, each in its
+  own colour, split where it wraps past ±180°. The laps' northward equator crossings are dotted on
+  the map and listed under it with their longitudes, each the last one shifted west. A minute
+  scrub moves the station and the circle of ground it is above the horizon from.
+-->
+<script lang="ts">
+  import { untrack } from 'svelte';
+  import type { FigureSpec } from '$lib/physics/spec';
+  import { getLocale } from '$lib/paraglide/runtime';
+  import { fidelityLabel, figureRoles, rgbOf } from './figure-style';
+  import { mountScene, sceneFont, type Scene, type SceneSize } from './hero-canvas';
+  import { fmtNumber, ltr } from './figure-format';
+  import { LAND } from './land.data';
+  import FigureFrame from './FigureFrame.svelte';
+
+  type GT = Extract<FigureSpec, { kind: 'ground-track' }>;
+  type Props = {
+    figure: GT;
+    t: (key: string, params?: Record<string, string | number>) => string;
+    ariaLabelKey?: string;
+    hideAssumptions?: boolean;
+  };
+  let { figure, t, ariaLabelKey, hideAssumptions = false }: Props = $props();
+
+  const locale = getLocale();
+  const R = Math.PI / 180;
+  const lonText = (lon: number): string => {
+    const d = fmtNumber(Math.abs(Math.round(lon * 10) / 10), locale);
+    if (Math.abs(lon) < 0.05) return `${fmtNumber(0, locale)}°`;
+    return t(lon > 0 ? 'lab.fig.deg-east' : 'lab.fig.deg-west', { d });
+  };
+  const latText = (lat: number): string => {
+    const d = fmtNumber(Math.abs(Math.round(lat * 10) / 10), locale);
+    if (Math.abs(lat) < 0.05) return `${fmtNumber(0, locale)}°`;
+    return t(lat > 0 ? 'lab.fig.deg-north' : 'lab.fig.deg-south', { d });
+  };
+
+  const track = $derived(figure.track ?? []);
+  const period = $derived(figure.periodMin ?? 0);
+  const tEnd = $derived(track[track.length - 1]?.tMin ?? 0);
+  let tNow = $state<number | null>(null);
+  const tShow = $derived(tNow === null ? 0 : Math.min(tNow, tEnd));
+  const at = $derived.by(() => {
+    const i = Math.min(track.length - 1, Math.max(0, Math.round(tShow)));
+    return track[i] ?? { tMin: 0, latDeg: 0, lonDeg: 0 };
+  });
+  const lap = $derived(period > 0 ? Math.min(3, Math.floor(tShow / period) + 1) : 1);
+
+  const title = $derived(t('lab.fig.gtrack-title'));
+  const provenanceText = $derived(
+    [
+      t('lab.fig.scale-gtrack'),
+      `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
+    ].join(' · '),
+  );
+  const assumptionsText = $derived(
+    figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
+  );
+  const readouts = $derived([
+    { label: t('lab.f.gtrack.shift'), value: ltr(`${fmtNumber(figure.shiftDeg, locale)}°`) },
+    { label: t('lab.fig.minutes-in'), value: ltr(fmtNumber(Math.round(tShow), locale)) },
+    { label: t('lab.axis.latitude'), value: ltr(latText(at.latDeg)) },
+    { label: t('lab.axis.longitude'), value: ltr(lonText(at.lonDeg)) },
+  ]);
+  const alt = $derived(
+    ariaLabelKey
+      ? t(ariaLabelKey)
+      : [
+          `${t('lab.f.gtrack.shift')} ${fmtNumber(figure.shiftDeg, locale)}°`,
+          ...(figure.nodesDeg ?? []).map(
+            (lon, k) =>
+              `${t('lab.fig.lap', { n: k + 1 })} ${t('lab.fig.crosses-north', { lon: lonText(lon) })}`,
+          ),
+          t('lab.fig.lat-limit', { i: fmtNumber(figure.inclinationDeg, locale) }),
+        ]
+          .map((x) => x.replace(/\.$/, ''))
+          .join('. '),
+  );
+
+  // ─── drawing ──────────────────────────────────────────────────────────────────────────────
+  let canvas = $state<HTMLCanvasElement | null>(null);
+  let scene: Scene | null = null;
+  let hasAnimated = false;
+  let aspect = $state(1.5);
+
+  /** A polyline in lon/lat, lifted where it jumps across ±180°. */
+  function lonLatLine(
+    ctx: CanvasRenderingContext2D,
+    pts: [number, number][],
+    X: (lon: number) => number,
+    Y: (lat: number) => number,
+  ): void {
+    ctx.beginPath();
+    pts.forEach(([lon, lat], i) => {
+      if (i === 0 || Math.abs(lon - pts[i - 1][0]) > 180) ctx.moveTo(X(lon), Y(lat));
+      else ctx.lineTo(X(lon), Y(lat));
+    });
+    ctx.stroke();
+  }
+
+  function draw(ctx: CanvasRenderingContext2D, sz: SceneSize, progress: number): void {
+    const { w, h } = sz;
+    const r = figureRoles();
+    ctx.fillStyle = r.ground;
+    ctx.fillRect(0, 0, w, h);
+    ctx.font = sceneFont(11);
+    const narrow = w < 520;
+    if (track.length < 2) return;
+    if (progress < 1) ctx.globalAlpha = progress;
+
+    // wide: latitude labels in the left margin, sized to this locale; narrow: inside the map
+    const latW = Math.max(...[-60, 60].map((l) => ctx.measureText(latText(l)).width));
+    const m = { x: narrow ? 8 : Math.ceil(latW) + 8, y: 10 };
+    const mapW = w - m.x - 10;
+    const mapH = mapW / 2;
+    const X = (lon: number): number => m.x + ((lon + 180) / 360) * mapW;
+    const Y = (lat: number): number => m.y + ((90 - lat) / 180) * mapH;
+
+    // the sea, the land
+    ctx.fillStyle = `rgba(${rgbOf(r.cool)},0.08)`;
+    ctx.fillRect(m.x, m.y, mapW, mapH);
+    ctx.fillStyle = `rgba(${rgbOf(r.text)},0.16)`;
+    ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.35)`;
+    ctx.lineWidth = 0.8;
+    for (const ring of LAND) {
+      ctx.beginPath();
+      ring.forEach(([lon, lat], i) =>
+        i === 0 ? ctx.moveTo(X(lon), Y(lat)) : ctx.lineTo(X(lon), Y(lat)),
+      );
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+    // the graticule, labelled on the left and the bottom
+    const labelStep = narrow ? 90 : 60;
+    ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.12)`;
+    ctx.lineWidth = 1;
+    ctx.fillStyle = r.textDim;
+    for (let lon = -150; lon < 180; lon += 30) {
+      ctx.beginPath();
+      ctx.moveTo(X(lon), m.y);
+      ctx.lineTo(X(lon), m.y + mapH);
+      ctx.stroke();
+      if (lon % labelStep !== 0) continue;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(lonText(lon), X(lon), m.y + mapH + 3);
+    }
+    for (let lat = -60; lat <= 60; lat += 30) {
+      ctx.beginPath();
+      ctx.moveTo(m.x, Y(lat));
+      ctx.lineTo(m.x + mapW, Y(lat));
+      ctx.stroke();
+      ctx.textBaseline = 'middle';
+      if (narrow) {
+        ctx.fillStyle = 'rgba(4,4,12,0.7)'; // a3-keep: Lab figure ground under a map label
+        ctx.fillRect(m.x + 1, Y(lat) - 7, ctx.measureText(latText(lat)).width + 6, 14);
+        ctx.fillStyle = r.textDim;
+        ctx.textAlign = 'left';
+        ctx.fillText(latText(lat), m.x + 4, Y(lat));
+      } else {
+        ctx.textAlign = 'right';
+        ctx.fillText(latText(lat), m.x - 3, Y(lat));
+      }
+    }
+    ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.4)`;
+    ctx.strokeRect(m.x, m.y, mapW, mapH);
+
+    // the inclination limits
+    ctx.strokeStyle = `rgba(${rgbOf(r.warm)},0.7)`;
+    ctx.setLineDash([5, 4]);
+    for (const s of [1, -1]) {
+      ctx.beginPath();
+      ctx.moveTo(m.x, Y(s * figure.inclinationDeg));
+      ctx.lineTo(m.x + mapW, Y(s * figure.inclinationDeg));
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // three laps
+    const colors = [r.input, r.cool, r.ink];
+    for (let k = 0; k < 3; k += 1) {
+      const pts = track
+        .filter((p) => p.tMin >= k * period - 1e-9 && p.tMin <= (k + 1) * period + 1e-9)
+        .map((p) => [p.lonDeg, p.latDeg] as [number, number]);
+      ctx.strokeStyle = colors[k];
+      ctx.lineWidth = k === lap - 1 ? 2.4 : 1.4;
+      lonLatLine(ctx, pts, X, Y);
+    }
+    // the northward equator crossings
+    (figure.nodesDeg ?? []).forEach((lon, k) => {
+      ctx.fillStyle = colors[k];
+      ctx.beginPath();
+      ctx.arc(X(lon), Y(0), 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = r.text;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(fmtNumber(k + 1, locale), X(lon), Y(0) + 6);
+    });
+
+    // the station and its horizon footprint (a small circle of radius ρ on the sphere)
+    const rho = (figure.footprintDeg ?? 0) * R;
+    const la0 = at.latDeg * R;
+    const lo0 = at.lonDeg;
+    const ring: [number, number][] = [];
+    for (let az = 0; az <= 360; az += 6) {
+      const A = az * R;
+      const lat = Math.asin(
+        Math.sin(la0) * Math.cos(rho) + Math.cos(la0) * Math.sin(rho) * Math.cos(A),
+      );
+      const dLon = Math.atan2(
+        Math.sin(A) * Math.sin(rho) * Math.cos(la0),
+        Math.cos(rho) - Math.sin(la0) * Math.sin(lat),
+      );
+      const lon = ((((lo0 + dLon / R + 180) % 360) + 360) % 360) - 180;
+      ring.push([lon, lat / R]);
+    }
+    ctx.strokeStyle = r.ink;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([3, 3]);
+    lonLatLine(ctx, ring, X, Y);
+    ctx.setLineDash([]);
+    ctx.fillStyle = r.ink;
+    ctx.beginPath();
+    ctx.arc(X(lo0), Y(at.latDeg), 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // under the map: the limits, the crossings, the footprint; a line too long wraps at a space
+    const say = (text: string, x: number, y0: number): number => {
+      const maxW = w - x - 6;
+      let line = '';
+      let yy = y0;
+      for (const word of text.split(' ')) {
+        const next = line ? `${line} ${word}` : word;
+        if (line && ctx.measureText(next).width > maxW) {
+          ctx.fillText(line, x, yy);
+          line = word;
+          yy += 15;
+        } else line = next;
+      }
+      ctx.fillText(line, x, yy);
+      return yy + 16;
+    };
+    let y = m.y + mapH + 22;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = r.warm;
+    y = say(t('lab.fig.lat-limit', { i: fmtNumber(figure.inclinationDeg, locale) }), m.x, y);
+    (figure.nodesDeg ?? []).forEach((lon, k) => {
+      ctx.fillStyle = colors[k];
+      ctx.beginPath();
+      ctx.arc(m.x + 4, y, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = r.text;
+      y = say(
+        `${t('lab.fig.lap', { n: k + 1 })} ${t('lab.fig.crosses-north', { lon: lonText(lon) })}`,
+        m.x + 14,
+        y,
+      );
+    });
+    ctx.strokeStyle = r.ink;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.arc(m.x + 4, y, 5, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = r.text;
+    const fp = t('lab.fig.footprint');
+    const fpNums = `(${fmtNumber(figure.footprintDeg ?? 0, locale)}°, ${fmtNumber(
+      Math.round(figure.altitudeKm ?? 0),
+      locale,
+    )} km)`;
+    y = say(`${fp} ${fpNums}`, m.x + 14, y);
+    ctx.globalAlpha = 1;
+    // the canvas grows to the legend's wrapped height, plus the scrub's 48 px under it
+    const fit = w / (y + 48);
+    if (Math.abs(fit - aspect) > 0.01) aspect = fit;
+  }
+
+  $effect(() => {
+    const el = canvas;
+    if (!el) return;
+    return untrack(() => {
+      const sc = mountScene(el, { draw, drawIn: !hasAnimated, duration: 0.6 });
+      hasAnimated = true;
+      scene = sc;
+      return () => {
+        sc?.destroy();
+        if (scene === sc) scene = null;
+      };
+    });
+  });
+  $effect(() => {
+    void figure;
+    void tShow;
+    untrack(() => scene?.redraw());
+  });
+</script>
+
+<FigureFrame
+  {title}
+  ariaLabel={alt}
+  provenance={provenanceText}
+  assumptions={hideAssumptions ? '' : assumptionsText}
+  {readouts}
+  hint={t('lab.fig.gtrack-hint')}
+  {aspect}
+>
+  {#snippet plot()}
+    <canvas bind:this={canvas} class="gt-canvas"></canvas>
+  {/snippet}
+  {#snippet overlay()}
+    {#if tEnd > 0}
+      <input
+        class="gt-scrub"
+        type="range"
+        min="0"
+        max={tEnd}
+        step="1"
+        value={tShow}
+        oninput={(e) => (tNow = Number((e.currentTarget as HTMLInputElement).value))}
+        aria-label={t('lab.fig.minutes-in')}
+        aria-valuetext="{fmtNumber(Math.round(tShow), locale)}, {latText(at.latDeg)}, {lonText(
+          at.lonDeg,
+        )}"
+      />
+    {/if}
+  {/snippet}
+</FigureFrame>
+
+<style>
+  .gt-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .gt-scrub {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 4px;
+    width: calc(100% - 16px);
+    min-height: 44px;
+    accent-color: var(--color-accent-hover);
+    background: transparent;
+  }
+</style>

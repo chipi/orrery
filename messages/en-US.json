@@ -4239,5 +4239,18 @@
   "lab_fig_height_m": "Height (m)",
   "lab_fig_thrust_axis": "Thrust (% of maximum)",
   "lab_fig_scale_descent": "Straight down from 2.5 km in constant gravity, the throttle solved each step to follow the schedule; no sideways motion (Apollo's braking from 15 km was mostly horizontal)",
-  "lab_fig_descent_hint": "Slide through the descent: the engine throttles to keep the speed on the schedule."
+  "lab_fig_descent_hint": "Slide through the descent: the engine throttles to keep the speed on the schedule.",
+  "lab_fig_gtrack_title": "Where it flies over: three laps on a turning Earth",
+  "lab_fig_lap": "Lap {n}",
+  "lab_fig_crosses_north": "crosses north at {lon}",
+  "lab_fig_deg_east": "{d}° E",
+  "lab_fig_deg_west": "{d}° W",
+  "lab_fig_deg_north": "{d}° N",
+  "lab_fig_deg_south": "{d}° S",
+  "lab_fig_footprint": "Above the horizon from here",
+  "lab_fig_lat_limit": "Never past {i}° from the equator",
+  "lab_axis_longitude": "Longitude",
+  "lab_fig_minutes_in": "Minutes into the flight",
+  "lab_fig_scale_gtrack": "A circular orbit over a spherical Earth that turns once a sidereal day; lap 1 starts crossing north at 0°, a chosen start (the card has no date); no nodal drift; land from Natural Earth (public domain)",
+  "lab_fig_gtrack_hint": "Slide through three orbits: each lap crosses the equator farther west, because the Earth has turned beneath it."
 }

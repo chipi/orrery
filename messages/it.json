@@ -4239,5 +4239,18 @@
   "lab_fig_height_m": "Altezza (m)",
   "lab_fig_thrust_axis": "Spinta (% del massimo)",
   "lab_fig_scale_descent": "Dritto giù da 2,5 km con gravità costante, la spinta risolta a ogni passo per seguire il programma; senza moto laterale (la frenata di Apollo da 15 km era per lo più orizzontale)",
-  "lab_fig_descent_hint": "Scorri lungo la discesa: il motore regola la spinta per tenere la velocità sul programma."
+  "lab_fig_descent_hint": "Scorri lungo la discesa: il motore regola la spinta per tenere la velocità sul programma.",
+  "lab_fig_gtrack_title": "Cosa sorvola: tre giri su una Terra che ruota",
+  "lab_fig_lap": "Giro {n}",
+  "lab_fig_crosses_north": "attraversa verso nord a {lon}",
+  "lab_fig_deg_east": "{d}° E",
+  "lab_fig_deg_west": "{d}° O",
+  "lab_fig_deg_north": "{d}° N",
+  "lab_fig_deg_south": "{d}° S",
+  "lab_fig_footprint": "Sopra l'orizzonte da qui",
+  "lab_fig_lat_limit": "Mai oltre {i}° dall'equatore",
+  "lab_axis_longitude": "Longitudine",
+  "lab_fig_minutes_in": "Minuti dall'inizio",
+  "lab_fig_scale_gtrack": "Un'orbita circolare su una Terra sferica che ruota una volta al giorno siderale; il giro 1 attraversa verso nord a 0°, una partenza scelta (la carta non ha data); senza deriva nodale; terre da Natural Earth (pubblico dominio)",
+  "lab_fig_gtrack_hint": "Scorri tra tre orbite: ogni giro attraversa l'equatore più a ovest, perché la Terra è ruotata sotto di esso."
 }

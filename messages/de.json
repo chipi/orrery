@@ -4239,5 +4239,18 @@
   "lab_fig_height_m": "Höhe (m)",
   "lab_fig_thrust_axis": "Schub (% des Maximums)",
   "lab_fig_scale_descent": "Senkrecht von 2,5 km bei konstanter Schwerkraft, der Schub je Schritt so gelöst, dass er dem Plan folgt; keine Seitwärtsbewegung (Apollos Bremsen ab 15 km war meist horizontal)",
-  "lab_fig_descent_hint": "Schiebe durch den Abstieg: Das Triebwerk drosselt, um das Tempo auf dem Plan zu halten."
+  "lab_fig_descent_hint": "Schiebe durch den Abstieg: Das Triebwerk drosselt, um das Tempo auf dem Plan zu halten.",
+  "lab_fig_gtrack_title": "Worüber sie fliegt: drei Umläufe über einer rotierenden Erde",
+  "lab_fig_lap": "Umlauf {n}",
+  "lab_fig_crosses_north": "kreuzt nordwärts bei {lon}",
+  "lab_fig_deg_east": "{d}° O",
+  "lab_fig_deg_west": "{d}° W",
+  "lab_fig_deg_north": "{d}° N",
+  "lab_fig_deg_south": "{d}° S",
+  "lab_fig_footprint": "Von hier über dem Horizont",
+  "lab_fig_lat_limit": "Nie über {i}° vom Äquator",
+  "lab_axis_longitude": "Länge",
+  "lab_fig_minutes_in": "Minuten seit Flugbeginn",
+  "lab_fig_scale_gtrack": "Eine Kreisbahn über einer kugelförmigen Erde, die sich einmal pro Sterntag dreht; Umlauf 1 kreuzt nordwärts bei 0°, ein gewählter Start (die Karte hat kein Datum); keine Knotendrift; Land von Natural Earth (gemeinfrei)",
+  "lab_fig_gtrack_hint": "Schiebe durch drei Umläufe: Jeder Umlauf kreuzt den Äquator weiter westlich, weil sich die Erde unter ihm gedreht hat."
 }

@@ -4239,5 +4239,18 @@
   "lab_fig_height_m": "Hoogte (m)",
   "lab_fig_thrust_axis": "Stuwkracht (% van maximum)",
   "lab_fig_scale_descent": "Recht omlaag vanaf 2,5 km bij constante zwaartekracht, de stuwkracht per stap opgelost om het schema te volgen; geen zijwaartse beweging (Apollo's remmen vanaf 15 km was grotendeels horizontaal)",
-  "lab_fig_descent_hint": "Schuif door de daling: de motor regelt de stuwkracht om de snelheid op het schema te houden."
+  "lab_fig_descent_hint": "Schuif door de daling: de motor regelt de stuwkracht om de snelheid op het schema te houden.",
+  "lab_fig_gtrack_title": "Waar hij overheen vliegt: drie banen boven een draaiende Aarde",
+  "lab_fig_lap": "Baan {n}",
+  "lab_fig_crosses_north": "kruist noordwaarts bij {lon}",
+  "lab_fig_deg_east": "{d}° O",
+  "lab_fig_deg_west": "{d}° W",
+  "lab_fig_deg_north": "{d}° N",
+  "lab_fig_deg_south": "{d}° Z",
+  "lab_fig_footprint": "Vanaf hier boven de horizon",
+  "lab_fig_lat_limit": "Nooit voorbij {i}° van de evenaar",
+  "lab_axis_longitude": "Lengtegraad",
+  "lab_fig_minutes_in": "Minuten sinds de start",
+  "lab_fig_scale_gtrack": "Een cirkelbaan boven een bolvormige Aarde die één keer per siderische dag draait; baan 1 kruist noordwaarts bij 0°, een gekozen start (de kaart heeft geen datum); geen knoopdrift; land van Natural Earth (publiek domein)",
+  "lab_fig_gtrack_hint": "Schuif door drie banen: elke baan kruist de evenaar verder westelijk, omdat de Aarde eronder is doorgedraaid."
 }

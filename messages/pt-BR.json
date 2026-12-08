@@ -4239,5 +4239,18 @@
   "lab_fig_height_m": "Altitude (m)",
   "lab_fig_thrust_axis": "Empuxo (% do máximo)",
   "lab_fig_scale_descent": "Reto para baixo desde 2,5 km em gravidade constante, o empuxo resolvido a cada passo para seguir o programa; sem movimento lateral (a frenagem da Apollo desde 15 km era sobretudo horizontal)",
-  "lab_fig_descent_hint": "Deslize pela descida: o motor regula o empuxo para manter a velocidade no programa."
+  "lab_fig_descent_hint": "Deslize pela descida: o motor regula o empuxo para manter a velocidade no programa.",
+  "lab_fig_gtrack_title": "Sobre o que sobrevoa: três voltas numa Terra que gira",
+  "lab_fig_lap": "Volta {n}",
+  "lab_fig_crosses_north": "cruza para o norte em {lon}",
+  "lab_fig_deg_east": "{d}° L",
+  "lab_fig_deg_west": "{d}° O",
+  "lab_fig_deg_north": "{d}° N",
+  "lab_fig_deg_south": "{d}° S",
+  "lab_fig_footprint": "Acima do horizonte daqui",
+  "lab_fig_lat_limit": "Nunca além de {i}° do equador",
+  "lab_axis_longitude": "Longitude",
+  "lab_fig_minutes_in": "Minutos desde o início",
+  "lab_fig_scale_gtrack": "Uma órbita circular sobre uma Terra esférica que gira uma vez por dia sideral; a volta 1 cruza para o norte em 0°, um início escolhido (o cartão não tem data); sem deriva nodal; terra do Natural Earth (domínio público)",
+  "lab_fig_gtrack_hint": "Deslize por três órbitas: cada volta cruza o equador mais a oeste, porque a Terra girou por baixo."
 }

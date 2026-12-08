@@ -92,7 +92,14 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} {fields} />
   {/await}
+{:else if figure.kind === 'ground-track' && figure.track}
+  {#await import('./TrackMapCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
+  {/await}
 {:else if figure.kind === 'ground-track'}
+  <!-- an older document: the earlier sketch -->
   {#await import('./GroundTrackCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}

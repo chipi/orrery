@@ -4239,5 +4239,18 @@
   "lab_fig_height_m": "高度（米）",
   "lab_fig_thrust_axis": "推力（占最大值的 %）",
   "lab_fig_scale_descent": "在恒定重力下从 2.5 公里垂直下降，每一步解出推力以遵循计划；无侧向运动（Apollo 从 15 公里起的制动主要是水平方向）",
-  "lab_fig_descent_hint": "在下降过程中滑动：发动机调节推力，使速度保持在计划线上。"
+  "lab_fig_descent_hint": "在下降过程中滑动：发动机调节推力，使速度保持在计划线上。",
+  "lab_fig_gtrack_title": "飞越何处：旋转地球上的三圈",
+  "lab_fig_lap": "第 {n} 圈",
+  "lab_fig_crosses_north": "在 {lon} 向北穿过",
+  "lab_fig_deg_east": "东经 {d}°",
+  "lab_fig_deg_west": "西经 {d}°",
+  "lab_fig_deg_north": "北纬 {d}°",
+  "lab_fig_deg_south": "南纬 {d}°",
+  "lab_fig_footprint": "从此处可见（在地平线上）",
+  "lab_fig_lat_limit": "离赤道不超过 {i}°",
+  "lab_axis_longitude": "经度",
+  "lab_fig_minutes_in": "起始后分钟数",
+  "lab_fig_scale_gtrack": "球形地球上的圆轨道，地球每恒星日自转一周；第 1 圈从 0° 向北穿过，起点为选定值（卡片没有日期）；不计节点漂移；陆地来自 Natural Earth（公共领域）",
+  "lab_fig_gtrack_hint": "在三圈轨道间滑动：每一圈穿过赤道的位置更偏西，因为地球在其下方转动了。"
 }

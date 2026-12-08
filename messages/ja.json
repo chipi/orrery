@@ -4239,5 +4239,18 @@
   "lab_fig_height_m": "高度 (m)",
   "lab_fig_thrust_axis": "推力（最大の%）",
   "lab_fig_scale_descent": "2.5 kmから一定の重力で真下に降下し、各ステップで推力を計画に合わせて解いています。横方向の動きはなし（Apollo の15 kmからの制動は主に水平方向）",
-  "lab_fig_descent_hint": "降下に沿ってスライドしてください。エンジンが推力を調整し、速度を計画線上に保ちます。"
+  "lab_fig_descent_hint": "降下に沿ってスライドしてください。エンジンが推力を調整し、速度を計画線上に保ちます。",
+  "lab_fig_gtrack_title": "どこの上を飛ぶか：回る地球上の3周",
+  "lab_fig_lap": "{n}周目",
+  "lab_fig_crosses_north": "{lon}で北向きに横断",
+  "lab_fig_deg_east": "東経{d}°",
+  "lab_fig_deg_west": "西経{d}°",
+  "lab_fig_deg_north": "北緯{d}°",
+  "lab_fig_deg_south": "南緯{d}°",
+  "lab_fig_footprint": "ここから地平線上に見える範囲",
+  "lab_fig_lat_limit": "赤道から{i}°を超えない",
+  "lab_axis_longitude": "経度",
+  "lab_fig_minutes_in": "開始からの分",
+  "lab_fig_scale_gtrack": "1恒星日で1回転する球形の地球上の円軌道。1周目は0°で北向きに横断し始めます（任意の開始点、カードに日付はなし）。昇交点の移動なし。陸地は Natural Earth（パブリックドメイン）",
+  "lab_fig_gtrack_hint": "3周に沿ってスライドしてください。地球が下で回るため、周回ごとに赤道を横切る位置が西へずれます。"
 }

@@ -3,7 +3,7 @@ import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
 import { julianDay } from '../ephemeris/time';
 import { parseTleBlock } from '../satellite/tle';
 import { nextPassForTle } from '../satellite';
-import { R_EARTH_KM } from '../util/constants';
+import { MU_EARTH_KM3_S2, R_EARTH_KM } from '../util/constants';
 import { SIDEREAL_DAY_MIN } from './shared';
 
 // ─── Family B / G9 "Catch the ISS" — track a satellite ───────────────────────
@@ -72,6 +72,25 @@ export const groundTrackShift: FormulaDef<{ periodMin: number; inclinationDeg: n
       }
       return { points };
     };
+    // The figure's track on a turning sphere: a circular orbit at argument of latitude u has
+    // sin(lat) = sin(i)·sin(u) and an inertial longitude atan2(cos i·sin u, cos u); the Earth
+    // turns 360° per sidereal day beneath it. Lap 1 crosses the equator northward at 0° (a chosen
+    // start: the card has no epoch). Sampled each minute over three laps.
+    const aKm = Math.cbrt((MU_EARTH_KM3_S2 * (periodMin * 60) ** 2) / (4 * Math.PI * Math.PI));
+    const altitudeKm = aKm - R_EARTH_KM;
+    const footprintDeg = (Math.acos(Math.min(1, R_EARTH_KM / aKm)) * 180) / Math.PI;
+    const iRad = (incl * Math.PI) / 180;
+    const wrap = (lon: number): number => ((((lon + 180) % 360) + 360) % 360) - 180;
+    const track: { tMin: number; latDeg: number; lonDeg: number }[] = [];
+    const laps = 3;
+    for (let tMin = 0; tMin <= laps * periodMin + 1e-9; tMin += 1) {
+      const u = (2 * Math.PI * tMin) / periodMin;
+      const lat = Math.asin(Math.sin(iRad) * Math.sin(u));
+      const lonInertial = Math.atan2(Math.cos(iRad) * Math.sin(u), Math.cos(u));
+      const lon = (lonInertial * 180) / Math.PI - (360 * tMin) / SIDEREAL_DAY_MIN;
+      track.push({ tMin, latDeg: (lat * 180) / Math.PI, lonDeg: wrap(lon) });
+    }
+    const nodesDeg = [0, 1, 2].map((k) => wrap(-k * shift));
     return {
       values: { shiftDeg: { value: shift, units: 'deg' } },
       status: { ok: true },
@@ -83,6 +102,11 @@ export const groundTrackShift: FormulaDef<{ periodMin: number; inclinationDeg: n
         tracks: [orbit(0).points, orbit(1).points, orbit(2).points],
         inclinationDeg: incl,
         shiftDeg: shift,
+        periodMin,
+        altitudeKm,
+        footprintDeg,
+        track,
+        nodesDeg,
       },
     } satisfies FormulaResult;
   },

@@ -4239,5 +4239,18 @@
   "lab_fig_height_m": "Hauteur (m)",
   "lab_fig_thrust_axis": "Poussée (% du maximum)",
   "lab_fig_scale_descent": "Verticale depuis 2,5 km sous gravité constante, la poussée calculée à chaque pas pour suivre le programme ; sans mouvement latéral (le freinage d'Apollo depuis 15 km était surtout horizontal)",
-  "lab_fig_descent_hint": "Faites défiler la descente : le moteur module sa poussée pour garder la vitesse sur le programme."
+  "lab_fig_descent_hint": "Faites défiler la descente : le moteur module sa poussée pour garder la vitesse sur le programme.",
+  "lab_fig_gtrack_title": "Ce qu'elle survole : trois tours au-dessus d'une Terre qui tourne",
+  "lab_fig_lap": "Tour {n}",
+  "lab_fig_crosses_north": "passe vers le nord à {lon}",
+  "lab_fig_deg_east": "{d}° E",
+  "lab_fig_deg_west": "{d}° O",
+  "lab_fig_deg_north": "{d}° N",
+  "lab_fig_deg_south": "{d}° S",
+  "lab_fig_footprint": "Au-dessus de l'horizon d'ici",
+  "lab_fig_lat_limit": "Jamais au-delà de {i}° de l'équateur",
+  "lab_axis_longitude": "Longitude",
+  "lab_fig_minutes_in": "Minutes depuis le début",
+  "lab_fig_scale_gtrack": "Une orbite circulaire autour d'une Terre sphérique qui tourne une fois par jour sidéral ; le tour 1 passe vers le nord à 0°, un départ choisi (la carte n'a pas de date) ; sans dérive nodale ; terres de Natural Earth (domaine public)",
+  "lab_fig_gtrack_hint": "Faites défiler trois orbites : chaque tour croise l'équateur plus à l'ouest, car la Terre a tourné dessous."
 }

@@ -304,6 +304,13 @@ other maria and crater coordinates. A figure shows no number that is not yet sou
   a side view with the lander (our glyph) and a plume as long as the throttle; thrust as a share
   of the model's maximum against time; one time scrub. Kernel fix: samples stopped at 400 × 0.1 s
   = 40 s of a 71 s descent; now every 0.5 s to the ground (thinned to 400) with time and throttle.
+- **`ground-track` (done).** `TrackMapCanvas`: an equirectangular world with the land from
+  Natural Earth 1:110m (public domain; operator 2026-12-08 chose "Natural Earth numbers" over a
+  hand-drawn schematic; `scripts/data/fetch-land.mjs` → `land.data.ts`, 50 landmasses, 1019
+  points), three laps of the true spherical track each minute, the northward equator crossings
+  dotted and listed with their longitudes, the ±inclination limits, the horizon footprint
+  (acos(R/a), 20.3° for the ISS) around the station on a minute scrub. Budget: /lab lazy 75 → 80
+  (operator go, measured 78).
 
 ## Not done: the running list (for the end)
 
@@ -347,6 +354,11 @@ figure: a missing piece is absent, never faked.
   puts Apollo 11's flown 6.48° outside it; the footer says the model is simpler. Kernel constants
   with no source: ballistic coefficient 400 kg/m², the 6 g hold target, 400 m/s hand-off. Peak g
   counts drag only (sensed load is about 4% higher at L/D 0.3; noted in the simulator).
+- ground-track (§2.13): no day/night terminator (the card has no date, so no Sun position);
+  no observer pin (the visibility card's location is not wired to this card); no space-fixed
+  inset and its "Earth fixed / space fixed" toggle; no UTC readout; no PageUp/Down one-orbit
+  keys. The start (lap 1 crossing north at 0°) is a chosen origin, said in the footer. No J2
+  nodal drift (said in the footer).
 - descent-guidance (§2.17): no Apollo anchor drawn (its 754.9 s powered descent, R5, was mostly
   horizontal from 15 km; this model is vertical from 2.5 km). Kernel constants with no source:
   start height 2.5 km, schedule gain 0.09 /s, terminal 1 m/s, soft line 3 m/s. The repo's

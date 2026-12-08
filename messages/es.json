@@ -4239,5 +4239,18 @@
   "lab_fig_height_m": "Altura (m)",
   "lab_fig_thrust_axis": "Empuje (% del máximo)",
   "lab_fig_scale_descent": "Vertical desde 2,5 km con gravedad constante, el empuje resuelto en cada paso para seguir el programa; sin movimiento lateral (el frenado del Apollo desde 15 km era sobre todo horizontal)",
-  "lab_fig_descent_hint": "Desliza por el descenso: el motor regula el empuje para mantener la velocidad en el programa."
+  "lab_fig_descent_hint": "Desliza por el descenso: el motor regula el empuje para mantener la velocidad en el programa.",
+  "lab_fig_gtrack_title": "Sobre qué vuela: tres órbitas sobre una Tierra que gira",
+  "lab_fig_lap": "Órbita {n}",
+  "lab_fig_crosses_north": "cruza hacia el norte en {lon}",
+  "lab_fig_deg_east": "{d}° E",
+  "lab_fig_deg_west": "{d}° O",
+  "lab_fig_deg_north": "{d}° N",
+  "lab_fig_deg_south": "{d}° S",
+  "lab_fig_footprint": "Sobre el horizonte desde aquí",
+  "lab_fig_lat_limit": "Nunca más allá de {i}° del ecuador",
+  "lab_axis_longitude": "Longitud",
+  "lab_fig_minutes_in": "Minutos desde el inicio",
+  "lab_fig_scale_gtrack": "Una órbita circular sobre una Tierra esférica que gira una vez por día sidéreo; la órbita 1 cruza al norte en 0°, un inicio elegido (la tarjeta no tiene fecha); sin deriva nodal; tierra de Natural Earth (dominio público)",
+  "lab_fig_gtrack_hint": "Desliza por tres órbitas: cada vuelta cruza el ecuador más al oeste, porque la Tierra ha girado debajo."
 }

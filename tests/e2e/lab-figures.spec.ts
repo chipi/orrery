@@ -682,6 +682,24 @@ test.describe('/lab step 8 descent guidance (2026-12-08)', () => {
   });
 });
 
+test.describe('/lab step 8 ground track (2026-12-08)', () => {
+  test('three laps on a map, each crossing north farther west; the scrub moves the station', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=catch-the-iss');
+    const fig = page.locator('figure.ff:has(.gt-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Lap 2 crosses north at 2\d\.\d° W/,
+    );
+    await fig.locator('.gt-scrub').fill('23');
+    await expect(fig.locator('.ff__readouts')).toContainText('° N');
+    await fig.locator('.gt-scrub').fill('70');
+    await expect(fig.locator('.ff__readouts')).toContainText('° S');
+  });
+});
+
 test.describe('/lab step 4 curves (2026-12-08)', () => {
   test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
     page,

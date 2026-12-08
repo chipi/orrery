@@ -285,7 +285,20 @@ export type FigureSpec = FigureBase &
     // equirectangular graticule, each marching west by `shiftDeg`. `tracks` are (lonDeg, latDeg)
     // polylines; the renderer wraps longitude to [-180,180]. No continents — the longitudes are
     // relative (the shape + inclination cap + westward march are the honest content).
-    | { kind: 'ground-track'; tracks: Vec2[][]; inclinationDeg: number; shiftDeg: number }
+    | {
+        kind: 'ground-track';
+        tracks: Vec2[][];
+        inclinationDeg: number;
+        shiftDeg: number;
+        // Optional (lab-visuals v2 §2.13): the true spherical track each minute over three laps
+        // (longitude wrapped to ±180°; lap 1 crosses north at 0°, a chosen start), the laps'
+        // northward equator crossings, the altitude from the period and the horizon footprint.
+        periodMin?: number;
+        altitudeKm?: number;
+        footprintDeg?: number;
+        track?: { tMin: number; latDeg: number; lonDeg: number }[];
+        nodesDeg?: number[];
+      }
     // Sky-chart (Family B / G7 "observe the sky") — an honest Sun-centred elongation schematic:
     // the planet's angular separation from the Sun and whether it trails (eastern → evening star)
     // or leads (western → morning star). NOT a literal horizon placement (that would overclaim

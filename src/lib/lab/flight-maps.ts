@@ -593,11 +593,13 @@ const reachOrbit: FlightMap = {
     { n: 1, icon: 'stack-full', caption: 'liftoff' },
     { n: 2, icon: 'stack-full', caption: 'max-Q' },
     { n: 3, icon: 'stack-upper', caption: 'stage sep' },
-    { n: 4, icon: 'burn-stage', caption: 'upper burn' },
+    { n: 4, icon: 'burn-stage', caption: 'second stage' },
     { n: 5, icon: 'probe', caption: 'in orbit' },
   ],
   honesty:
-    'Schematic gravity-turn profile — altitude exaggerated over downrange for legibility. Times: Apollo 11, from NASA SP-4029 (Apollo by the Numbers). Orbital speed computed from the mission kernel (√(µ/r)).',
+    // Kármán line: JPL Education, "How Far Away Is Space?" ("the Von Karman Line – is only 62
+    // miles (100 kilometers) above sea level"), read 2026-12-08
+    'Schematic gravity turn, altitude exaggerated. Times: Apollo 11, from NASA SP-4029. Orbital speed from the mission kernel (√(µ/r)). Kármán line at 100 km: JPL.',
 };
 
 // ─── Reach the Moon — one-way Earth → lunar orbit (translunar transfer) ───────────

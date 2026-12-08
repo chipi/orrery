@@ -4261,5 +4261,6 @@
   "lab_ref_atlas_weight": "Atlas V 541 起飞重力 (Mars 2020)",
   "lab_fig_voyager2_soi": "Voyager 2 的速度读自各行星引力影响球之外不远处，因此仍含有一部分太阳引力的作用",
   "lab_fig_apollo_sensed": "Apollo 11 的峰值取自其再入监测系统的测量（NASA MSC Internal Note 70-FM-20）",
-  "lab_fig_window_offset": "圆轨道模型的窗口 {window} 比{mission}的发射时段早 {days} 天：它假设圆形轨道和 {model} 天的飞行；{mission}实际飞了 {flown} 天。"
+  "lab_fig_window_offset": "圆轨道模型的窗口 {window} 比{mission}的发射时段早 {days} 天：它假设圆形轨道和 {model} 天的飞行；{mission}实际飞了 {flown} 天。",
+  "lab_fig_entry_interface_model": "再入界面（模型设定）"
 }

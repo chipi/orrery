@@ -897,6 +897,7 @@ const messages: Record<string, string> = {
   lab_fig_dv_net: "净值",
   lab_fig_elapsed: "出发后时间",
   lab_fig_entry_interface: "再入界面",
+  lab_fig_entry_interface_model: "再入界面（模型设定）",
   lab_fig_escape_speed: "太阳逃逸速度",
   lab_fig_evening_star: "昏星：在太阳以东",
   lab_fig_flown: "实飞航程",

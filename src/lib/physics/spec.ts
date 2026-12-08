@@ -342,6 +342,8 @@ export type FigureSpec = FigureBase &
         // on Earth, flown lifting entries (Apollo 11, Artemis I) for comparison; the input a
         // slider on the figure writes.
         entryAltKm?: number;
+        /** where the entry interface comes from; absent, it is a model setting */
+        entryAltSource?: RefSourceId;
         captureAltKm?: number;
         paths?: {
           chosen: [number, number][];

@@ -897,6 +897,7 @@ const messages: Record<string, string> = {
   lab_fig_dv_net: "الصافي",
   lab_fig_elapsed: "الزمن منذ المغادرة",
   lab_fig_entry_interface: "بداية الدخول الجوي",
+  lab_fig_entry_interface_model: "بداية الدخول الجوي (إعداد في النموذج)",
   lab_fig_escape_speed: "سرعة الإفلات الشمسي",
   lab_fig_evening_star: "نجمة المساء: شرق الشمس",
   lab_fig_flown: "المدى الفعلي",

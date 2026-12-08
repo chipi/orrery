@@ -4261,5 +4261,6 @@
   "lab_ref_atlas_weight": "Gewicht van de Atlas V 541 bij de lancering (Mars 2020)",
   "lab_fig_voyager2_soi": "De snelheden van Voyager 2 zijn net buiten de invloedssfeer van elke planeet afgelezen, dus ze bevatten nog wat van de trekkracht van de Zon",
   "lab_fig_apollo_sensed": "De pieken van Apollo 11 zoals haar intredebewakingssysteem ze waarnam (NASA MSC Internal Note 70-FM-20)",
-  "lab_fig_window_offset": "Het venster van het cirkelmodel, {window}, valt {days} dagen vóór de lanceerperiode van {mission}: het veronderstelt cirkelbanen en een vlucht van {model} dagen; {mission} vloog {flown} dagen."
+  "lab_fig_window_offset": "Het venster van het cirkelmodel, {window}, valt {days} dagen vóór de lanceerperiode van {mission}: het veronderstelt cirkelbanen en een vlucht van {model} dagen; {mission} vloog {flown} dagen.",
+  "lab_fig_entry_interface_model": "Intrede in de dampkring (modelinstelling)"
 }

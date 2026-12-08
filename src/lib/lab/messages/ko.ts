@@ -897,6 +897,7 @@ const messages: Record<string, string> = {
   lab_fig_dv_net: "순변화",
   lab_fig_elapsed: "출발 후 시간",
   lab_fig_entry_interface: "대기권 진입",
+  lab_fig_entry_interface_model: "대기권 진입 (모델 설정)",
   lab_fig_escape_speed: "태양 탈출 속도",
   lab_fig_evening_star: "저녁별: 태양의 동쪽",
   lab_fig_flown: "실제 거리",

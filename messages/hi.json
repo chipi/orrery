@@ -4261,5 +4261,6 @@
   "lab_ref_atlas_weight": "उड़ान भरते समय Atlas V 541 का भार (Mars 2020)",
   "lab_fig_voyager2_soi": "Voyager 2 की गतियाँ हर ग्रह के प्रभाव-क्षेत्र के ठीक बाहर पढ़ी गई हैं, इसलिए उनमें अब भी सूर्य के खिंचाव का कुछ अंश है",
   "lab_fig_apollo_sensed": "Apollo 11 के शिखर, जैसा उसकी प्रवेश-निगरानी प्रणाली ने महसूस किया (NASA MSC Internal Note 70-FM-20)",
-  "lab_fig_window_offset": "वृत्ताकार मॉडल का अवसर, {window}, {mission} की प्रक्षेपण अवधि से {days} दिन पहले पड़ता है: यह वृत्ताकार कक्षाएँ और {model} दिन की उड़ान मानता है; {mission} ने {flown} दिन उड़ान भरी।"
+  "lab_fig_window_offset": "वृत्ताकार मॉडल का अवसर, {window}, {mission} की प्रक्षेपण अवधि से {days} दिन पहले पड़ता है: यह वृत्ताकार कक्षाएँ और {model} दिन की उड़ान मानता है; {mission} ने {flown} दिन उड़ान भरी।",
+  "lab_fig_entry_interface_model": "वायुमंडल में प्रवेश (मॉडल की सेटिंग)"
 }

@@ -4261,5 +4261,6 @@
   "lab_ref_atlas_weight": "Atlas V 541 の離昇時重量 (Mars 2020)",
   "lab_fig_voyager2_soi": "Voyager 2 の速度は各惑星の影響圏のすぐ外で読み取っているため、太陽の引力の影響がまだ含まれます",
   "lab_fig_apollo_sensed": "Apollo 11 のピークは、突入監視システムが検知した値（NASA MSC Internal Note 70-FM-20）",
-  "lab_fig_window_offset": "円軌道モデルのウィンドウ {window} は、{mission}の打ち上げ期間の{days}日前にあたります。円軌道と{model}日の飛行を仮定しており、{mission}は{flown}日飛行しました。"
+  "lab_fig_window_offset": "円軌道モデルのウィンドウ {window} は、{mission}の打ち上げ期間の{days}日前にあたります。円軌道と{model}日の飛行を仮定しており、{mission}は{flown}日飛行しました。",
+  "lab_fig_entry_interface_model": "大気圏突入（モデル設定）"
 }

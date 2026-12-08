@@ -897,6 +897,7 @@ const messages: Record<string, string> = {
   lab_fig_dv_net: "Net",
   lab_fig_elapsed: "Temps depuis le départ",
   lab_fig_entry_interface: "Interface d’entrée",
+  lab_fig_entry_interface_model: "Interface d’entrée (réglage du modèle)",
   lab_fig_escape_speed: "Vitesse de libération du Soleil",
   lab_fig_evening_star: "Étoile du soir : à l'est du Soleil",
   lab_fig_flown: "portée effective",

@@ -155,6 +155,13 @@ export const REFERENCE_CASES = {
         source: 'R3',
         original: { value: 3279, unit: 'ft/s' },
       },
+      // "entry interface (400 000 ft) occurred at 195:03:06 g.e.t." (R3)
+      entryInterfaceAlt: {
+        value: 400000 * 0.0003048,
+        unit: 'km',
+        source: 'R3',
+        original: { value: 400000, unit: 'ft' },
+      },
       tliC3: {
         value: -14979133 * FT2_PER_S2_TO_KM2_PER_S2,
         unit: 'km2/s2',

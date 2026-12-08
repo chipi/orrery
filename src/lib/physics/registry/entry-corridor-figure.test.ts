@@ -24,7 +24,10 @@ const end = (p: [number, number][]): [number, number] => p[p.length - 1];
 describe('the corridor figure: the kernel model drawn', () => {
   it('every path starts at the entry interface', () => {
     const f = fig(6);
-    for (const p of Object.values(f.paths)) expect(p[0]).toEqual([0, f.entryAltKm]);
+    for (const p of Object.values(f.paths)) {
+      expect(p[0][0]).toBe(0);
+      expect(p[0][1]).toBeCloseTo(f.entryAltKm, 9);
+    }
   });
 
   it('steeper than the skip limit: captured, ending on the capture floor', () => {
@@ -50,5 +53,17 @@ describe('the corridor figure: the kernel model drawn', () => {
       [5.664, 'R11'],
     ]);
     expect(fig(6, { bodyRadiusKm: 69911, surfaceGravityMs2: 24.79 }).reference).toBeUndefined();
+  });
+});
+
+describe('the entry interface', () => {
+  it("is Apollo's 400,000 ft (R3) on Earth, and an unsourced model setting elsewhere", () => {
+    const earth = fig(6) as Fig & { entryAltSource?: string };
+    expect(earth.entryAltKm).toBeCloseTo(121.92, 6);
+    expect(earth.entryAltSource).toBe('R3');
+    const venus = fig(6, { bodyRadiusKm: 6051.8, surfaceGravityMs2: 8.87 }) as Fig & {
+      entryAltSource?: string;
+    };
+    expect(venus.entryAltSource).toBeUndefined();
   });
 });

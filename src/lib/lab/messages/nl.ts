@@ -897,6 +897,7 @@ const messages: Record<string, string> = {
   lab_fig_dv_net: "Netto",
   lab_fig_elapsed: "Tijd sinds vertrek",
   lab_fig_entry_interface: "Intrede in de dampkring",
+  lab_fig_entry_interface_model: "Intrede in de dampkring (modelinstelling)",
   lab_fig_escape_speed: "Ontsnappingssnelheid van de Zon",
   lab_fig_evening_star: "Avondster: oostelijk van de Zon",
   lab_fig_flown: "gevlogen afstand",

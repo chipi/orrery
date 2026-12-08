@@ -897,6 +897,7 @@ const messages: Record<string, string> = {
   lab_fig_dv_net: "Netto",
   lab_fig_elapsed: "Zeit seit dem Abflug",
   lab_fig_entry_interface: "Eintritt in die Atmosphäre",
+  lab_fig_entry_interface_model: "Eintritt in die Atmosphäre (Modelleinstellung)",
   lab_fig_escape_speed: "Fluchtgeschwindigkeit aus dem Sonnensystem",
   lab_fig_evening_star: "Abendstern: östlich der Sonne",
   lab_fig_flown: "geflogene Reichweite",

@@ -897,6 +897,7 @@ const messages: Record<string, string> = {
   lab_fig_dv_net: "Итого",
   lab_fig_elapsed: "Время с момента отлёта",
   lab_fig_entry_interface: "Вход в атмосферу",
+  lab_fig_entry_interface_model: "Вход в атмосферу (параметр модели)",
   lab_fig_escape_speed: "Скорость убегания от Солнца",
   lab_fig_evening_star: "Вечерняя звезда: к востоку от Солнца",
   lab_fig_flown: "фактическая дальность",

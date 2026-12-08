@@ -40,7 +40,9 @@ describe('reference cases', () => {
             ? 0.0003048 ** 2
             : v.original.unit === 'nmi'
               ? 1.852
-              : NaN;
+              : v.original.unit === 'ft'
+                ? 0.0003048
+                : NaN;
       expect(v.value, `${id}.${key}`).toBeCloseTo(v.original.value * factor, 9);
     }
   });

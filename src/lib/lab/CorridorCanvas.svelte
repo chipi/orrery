@@ -11,6 +11,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import type { FigureSpec } from '$lib/physics/spec';
+  import { REF_SOURCES } from '$lib/physics/reference-cases';
   import { getLocale } from '$lib/paraglide/runtime';
   import { fidelityLabel, figureRoles, rgbOf } from './figure-style';
   import { mountScene, sceneFont, type Scene, type SceneSize } from './hero-canvas';
@@ -69,6 +70,12 @@
     [
       t('lab.fig.scale-corridor'),
       `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
+      ...[
+        ...new Set([
+          ...(figure.reference ?? []).map((c) => c.source),
+          ...(figure.entryAltSource ? [figure.entryAltSource] : []),
+        ]),
+      ].map((src) => t('lab.fig.reference', { source: REF_SOURCES[src].title })),
     ].join(' · '),
   );
   const assumptionsText = $derived(
@@ -189,22 +196,27 @@
     }
     ctx.setLineDash([]);
     ctx.font = sceneFont(11);
-    tag(
-      ctx,
-      `${t('lab.fig.entry-interface')} ${fmtNumber(ei, locale)} km`,
-      inner.x + inner.w,
+    // A level's label, right-aligned; wider than the plot, its "(a model setting)" part takes a
+    // second line, stacked away from the line it labels (up above it, down below it).
+    const levelTag = (text: string, y: number, away: -1 | 1): void => {
+      const cut = Math.max(text.lastIndexOf(' ('), text.lastIndexOf('（'));
+      const lines =
+        ctx.measureText(text).width + 6 > inner.w && cut > 0
+          ? [text.slice(0, cut), text.slice(cut).trim()]
+          : [text];
+      const ordered = away < 0 ? [...lines].reverse() : lines;
+      ordered.forEach((line, i) =>
+        tag(ctx, line, inner.x + inner.w, y + away * i * 16, r.textDim, 'right'),
+      );
+    };
+    levelTag(
+      figure.entryAltSource
+        ? `${t('lab.fig.entry-interface')} ${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(ei)} km`
+        : `${t('lab.fig.entry-interface-model')} ${fmtNumber(ei, locale)} km`,
       Y(ei) - 10,
-      r.textDim,
-      'right',
+      -1,
     );
-    tag(
-      ctx,
-      `${t('lab.fig.capture-floor')} ${fmtNumber(floor, locale)} km`,
-      inner.x + inner.w,
-      Y(floor) + 11,
-      r.textDim,
-      'right',
-    );
+    levelTag(`${t('lab.fig.capture-floor')} ${fmtNumber(floor, locale)} km`, Y(floor) + 11, 1);
 
     ctx.save();
     ctx.beginPath();

@@ -897,6 +897,7 @@ const messages: Record<string, string> = {
   lab_fig_dv_net: "差し引き",
   lab_fig_elapsed: "出発からの時間",
   lab_fig_entry_interface: "大気圏突入",
+  lab_fig_entry_interface_model: "大気圏突入（モデル設定）",
   lab_fig_escape_speed: "太陽脱出速度",
   lab_fig_evening_star: "宵の明星：太陽の東",
   lab_fig_flown: "実飛行距離",

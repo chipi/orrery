@@ -897,6 +897,7 @@ const messages: Record<string, string> = {
   lab_fig_dv_net: "शुद्ध",
   lab_fig_elapsed: "प्रस्थान के बाद का समय",
   lab_fig_entry_interface: "वायुमंडल में प्रवेश",
+  lab_fig_entry_interface_model: "वायुमंडल में प्रवेश (मॉडल की सेटिंग)",
   lab_fig_escape_speed: "सौर पलायन गति",
   lab_fig_evening_star: "संध्या तारा: सूर्य के पूर्व में",
   lab_fig_flown: "वास्तविक रेंज",

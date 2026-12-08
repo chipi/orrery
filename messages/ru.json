@@ -4261,5 +4261,6 @@
   "lab_ref_atlas_weight": "Вес Atlas V 541 при старте (Mars 2020)",
   "lab_fig_voyager2_soi": "Скорости Voyager 2 сняты сразу за сферой влияния каждой планеты, поэтому в них ещё есть часть притяжения Солнца",
   "lab_fig_apollo_sensed": "Пики Apollo 11 по данным её системы контроля входа (NASA MSC Internal Note 70-FM-20)",
-  "lab_fig_window_offset": "Окно круговой модели, {window}, приходится на {days} дн. раньше периода запуска {mission}: она предполагает круговые орбиты и перелёт в {model} дн.; {mission} летела {flown} дн."
+  "lab_fig_window_offset": "Окно круговой модели, {window}, приходится на {days} дн. раньше периода запуска {mission}: она предполагает круговые орбиты и перелёт в {model} дн.; {mission} летела {flown} дн.",
+  "lab_fig_entry_interface_model": "Вход в атмосферу (параметр модели)"
 }

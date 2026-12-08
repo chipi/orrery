@@ -4261,5 +4261,6 @@
   "lab_ref_atlas_weight": "Atlas V 541 이륙 시 중량 (Mars 2020)",
   "lab_fig_voyager2_soi": "Voyager 2의 속도는 각 행성의 영향권 바로 바깥에서 읽은 값이므로 태양의 인력이 아직 일부 반영되어 있음",
   "lab_fig_apollo_sensed": "Apollo 11의 정점은 진입 감시 시스템이 감지한 값 (NASA MSC Internal Note 70-FM-20)",
-  "lab_fig_window_offset": "원형 모델의 창 {window}은 {mission} 발사 기간보다 {days}일 앞섭니다. 원형 궤도와 {model}일 비행을 가정하며, {mission}은 {flown}일 비행했습니다."
+  "lab_fig_window_offset": "원형 모델의 창 {window}은 {mission} 발사 기간보다 {days}일 앞섭니다. 원형 궤도와 {model}일 비행을 가정하며, {mission}은 {flown}일 비행했습니다.",
+  "lab_fig_entry_interface_model": "대기권 진입 (모델 설정)"
 }

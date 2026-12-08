@@ -358,7 +358,10 @@ export const entryCorridor: FormulaDef<{
         assumptions: ['lab.assume.ballistic-entry'],
       } satisfies FormulaResult;
     }
-    const ENTRY_ALT_KM = 122; // the conventional entry-interface altitude
+    // Earth: Apollo's entry interface, 400,000 ft (R3). Elsewhere the same height is a model
+    // setting (Venus and Jupiter probes used their own), and the figure says so.
+    const isEarth = Math.abs(bodyRadiusKm - 6371) < 10;
+    const ENTRY_ALT_KM = isEarth ? REFERENCE_CASES.apollo11.values.entryInterfaceAlt.value : 122;
     const CAPTURE_ALT_KM = 60; // below this the atmosphere is dense enough to capture
     // µ from the body's own surface gravity: µ = g·R² (g[m/s²]·R[km]² / 1000 → km³/s²).
     const mu = (surfaceGravityMs2 * bodyRadiusKm * bodyRadiusKm) / 1000;
@@ -430,7 +433,6 @@ export const entryCorridor: FormulaDef<{
       }
       return out;
     };
-    const isEarth = Math.abs(bodyRadiusKm - 6371) < 10;
 
     return {
       values: {
@@ -455,6 +457,9 @@ export const entryCorridor: FormulaDef<{
         peakGeeAtEntry: peakG,
         perigeeAltKm,
         entryAltKm: ENTRY_ALT_KM,
+        entryAltSource: isEarth
+          ? REFERENCE_CASES.apollo11.values.entryInterfaceAlt.source
+          : undefined,
         captureAltKm: CAPTURE_ALT_KM,
         paths: {
           chosen: pathAt(flightPathAngleDeg),

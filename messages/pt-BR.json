@@ -4257,5 +4257,6 @@
   "lab_f_escverd_err_short": "A órbita não alcança o próximo planeta do tour, e você continua preso ao Sol.",
   "lab_assume_burn_from_leo": "A queima é feita no ponto mais baixo de uma órbita de estacionamento de 200 km (efeito Oberth)",
   "lab_fig_voyager2_flown": "Voyager 2 como voou (JPL Horizons)",
-  "lab_fig_voyager2_at": "Voyager 2 em {planet}"
+  "lab_fig_voyager2_at": "Voyager 2 em {planet}",
+  "lab_ref_atlas_weight": "Peso do Atlas V 541 na decolagem (Mars 2020)"
 }

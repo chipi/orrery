@@ -4257,5 +4257,6 @@
   "lab_f_escverd_err_short": "यह कक्षा यात्रा के अगले ग्रह तक नहीं पहुँचती, और आप सूर्य से बंधे रहते हैं।",
   "lab_assume_burn_from_leo": "बर्न 200 km की पार्किंग कक्षा के सबसे निचले बिंदु पर किया जाता है (ओबेर्थ प्रभाव)",
   "lab_fig_voyager2_flown": "Voyager 2 वास्तविक उड़ान में (JPL Horizons)",
-  "lab_fig_voyager2_at": "Voyager 2, ग्रह {planet} पर"
+  "lab_fig_voyager2_at": "Voyager 2, ग्रह {planet} पर",
+  "lab_ref_atlas_weight": "उड़ान भरते समय Atlas V 541 का भार (Mars 2020)"
 }

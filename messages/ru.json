@@ -4257,5 +4257,6 @@
   "lab_f_escverd_err_short": "Орбита не достигает следующей планеты тура, и вы остаётесь связанными с Солнцем.",
   "lab_assume_burn_from_leo": "Импульс даётся в нижней точке опорной орбиты 200 км (эффект Оберта)",
   "lab_fig_voyager2_flown": "Voyager 2 по факту (JPL Horizons)",
-  "lab_fig_voyager2_at": "Voyager 2 у планеты {planet}"
+  "lab_fig_voyager2_at": "Voyager 2 у планеты {planet}",
+  "lab_ref_atlas_weight": "Вес Atlas V 541 при старте (Mars 2020)"
 }

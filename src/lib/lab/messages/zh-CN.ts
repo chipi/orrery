@@ -1237,6 +1237,7 @@ const messages: Record<string, string> = {
   lab_ref_apollo11: "Apollo 11",
   lab_ref_artemis1: "Artemis I",
   lab_ref_atlas_liftoff: "Atlas V 541 起飞推力 (Mars 2020)",
+  lab_ref_atlas_weight: "Atlas V 541 起飞重力 (Mars 2020)",
   lab_ref_geostationary: "地球静止轨道",
   lab_ref_gps: "GPS",
   lab_ref_iss: "国际空间站",

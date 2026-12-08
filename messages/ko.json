@@ -4257,5 +4257,6 @@
   "lab_f_escverd_err_short": "이 궤도는 여정의 다음 행성에 닿지 못하고 태양에 속박된 채로 남습니다.",
   "lab_assume_burn_from_leo": "연소는 고도 200 km 주차 궤도의 가장 낮은 지점에서 이루어집니다 (오베르트 효과)",
   "lab_fig_voyager2_flown": "실제 비행한 Voyager 2 (JPL Horizons)",
-  "lab_fig_voyager2_at": "{planet}에서의 Voyager 2"
+  "lab_fig_voyager2_at": "{planet}에서의 Voyager 2",
+  "lab_ref_atlas_weight": "Atlas V 541 이륙 시 중량 (Mars 2020)"
 }

@@ -21,6 +21,7 @@
   import { drawRocket } from './figure-glyphs';
   import { drawXAxis } from './figure-axes';
   import { REFERENCE_CASES, REF_SOURCES } from '$lib/physics/reference-cases';
+  import { G0 } from '$lib/physics/util/constants';
   import { fmtNumber, fmtQuantity, ltr } from './figure-format';
   import {
     arrowFraction,
@@ -87,15 +88,18 @@
         })
       : '',
   );
-  // A rocket's thrust beside a flown one: Atlas V 541 at liftoff (Mars 2020), RD-180 plus four
-  // solid boosters, from the ULA mission booklet. Its liftoff mass is in no opened source, so it
-  // gets no weight arrow.
+  // A rocket's thrust and weight beside a flown one: Atlas V 541 at liftoff (Mars 2020), RD-180
+  // plus four solid boosters (the ULA mission booklet), and the weight of the whole stack, m·g0,
+  // from JPL's press kit mass (531,000 kg, rocket and payload).
   const atlas = $derived.by(() => {
     if (figure.bodyLabelKey !== 'lab.body.rocket') return null;
     const v = REFERENCE_CASES.mars2020.values;
     return {
       thrustN: (v.rd180Thrust.value + 4 * v.srbThrustEach.value) * 1e6,
-      source: REF_SOURCES[v.rd180Thrust.source].title,
+      weightN: v.liftoffMass.value * G0,
+      source: [v.rd180Thrust.source, v.liftoffMass.source]
+        .map((id) => REF_SOURCES[id].title)
+        .join('; '),
     };
   });
 
@@ -130,7 +134,12 @@
             : []),
           ...(accelText ? [`${t('lab.fig.accel')} ${accelText}`] : []),
           ...(motionText ? [motionText] : []),
-          ...(atlas ? [`${t('lab.ref.atlas-liftoff')} ${fmtN(atlas.thrustN)}`] : []),
+          ...(atlas
+            ? [
+                `${t('lab.ref.atlas-liftoff')} ${fmtN(atlas.thrustN)}`,
+                `${t('lab.ref.atlas-weight')} ${fmtN(atlas.weightN)}`,
+              ]
+            : []),
         ].join('. '),
   );
   const readouts = $derived([
@@ -148,7 +157,12 @@
           },
         ]
       : []),
-    ...(atlas ? [{ label: t('lab.ref.atlas-liftoff'), value: ltr(fmtN(atlas.thrustN)) }] : []),
+    ...(atlas
+      ? [
+          { label: t('lab.ref.atlas-liftoff'), value: ltr(fmtN(atlas.thrustN)) },
+          { label: t('lab.ref.atlas-weight'), value: ltr(fmtN(atlas.weightN)) },
+        ]
+      : []),
   ]);
 
   // ─── colour by force IDENTITY (labelKey), never array position ─────────────────────────────

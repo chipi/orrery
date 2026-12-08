@@ -80,6 +80,11 @@ export const REF_SOURCES = {
     url: 'https://www.nasa.gov/reference/international-space-station/',
     primary: true,
   },
+  R26: {
+    title: 'JPL, Mars 2020 press kit: quick facts',
+    url: 'https://www.jpl.nasa.gov/news/press_kits/mars_2020/launch/quick_facts/',
+    primary: true,
+  },
   R19: {
     title: 'Wikipedia, Voyager 2',
     url: 'https://en.wikipedia.org/wiki/Voyager_2',
@@ -208,6 +213,9 @@ export const REFERENCE_CASES = {
       launchDeclination: { value: 35.32, unit: 'deg', source: 'R8' },
       rd180Thrust: { value: 3.83, unit: 'MN', source: 'R8' },
       srbThrustEach: { value: 1.55, unit: 'MN', source: 'R8' },
+      // "Total mass at launch (including rocket; Mars 2020 Perseverance mission components; and
+      // Ingenuity Mars Helicopter): About 1.17 million pounds (531,000 kilograms)" (R26)
+      liftoffMass: { value: 531000, unit: 'kg', source: 'R26' },
       // "targeted to begin July 20 and extend to Aug. 11, 2020" (R10), as days from 2000-01-01
       launchPeriodOpen: { value: 7506, unit: 'date', source: 'R10' },
       launchPeriodClose: { value: 7528, unit: 'date', source: 'R10' },

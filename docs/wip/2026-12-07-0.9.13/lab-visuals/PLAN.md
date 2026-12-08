@@ -362,6 +362,14 @@ and the first day outside after. Jupiter 10.43 → 19.43 km/s, Saturn 15.63 → 
 staircase (assist-chain and escape-verdict cards) as diamonds with a "Voyager 2 as flown (JPL
 Horizons)" legend.
 
+Atlas V 541: JPL's Mars 2020 press kit, quick facts (R26): "Total mass at launch (including
+rocket; Mars 2020 Perseverance mission components; and Ingenuity Mars Helicopter): About 1.17
+million pounds (531,000 kilograms)". The rocket force diagram now shows its weight, m·g0 = 5.21
+MN, beside the 10 MN thrust (R8).
+
+e2e note: the Ask transcript tests stub `LAB_API_URL` (default the prod API); against `npm run
+dev` the app uses `http://localhost:8093`, so run them with `LAB_API_URL=http://localhost:8093`.
+
 ## Not done: the running list (for the end)
 
 Kept up to date as steps land; each line says why it is not done. Nothing here is hidden in a
@@ -427,11 +435,15 @@ figure: a missing piece is absent, never faked.
 **Open items from the approved schedule**
 
 - Item 11: audit done (section above); the four questions wait for the operator.
-- Item 12: unsourced numbers: Voyager 2 flyby speeds (Horizons), Atlas V 541 liftoff mass.
+- Item 12: done (Voyager 2 from Horizons, Atlas V 541 mass from JPL).
 - Item 13: native review of the translations. Specific questions so far: ko "저녁별" vs the
   repo's "개밥바라기"; ja "秤動" and nl "libratie" (no earlier term); ja/ko/ru
   `lab_fig_sky_title` recast by me; ru/fr use МАС/UAI for the IAU; "gazetteer" rendered as a
   loan word in seven locales.
+- At the end (operator, 2026-12-08), before items 4–7: two separate reviews, in this order:
+  first the `science-reviewer` agent over everything this schedule changed (sourced numbers,
+  physics, narratives), then the `advisor` agent on Fable 5.1 over the same work and the
+  science review's findings.
 - Items 4–7: push; Linux visual baselines (dev engine); `preflight:coverage` and a cold-cache
   lint; the full e2e on desktop, mobile and landscape.
 

@@ -4257,5 +4257,6 @@
   "lab_f_escverd_err_short": "L'orbite n'atteint pas la planète suivante du tour, et vous restez lié au Soleil.",
   "lab_assume_burn_from_leo": "La poussée a lieu au point le plus bas d'une orbite d'attente à 200 km (effet Oberth)",
   "lab_fig_voyager2_flown": "Voyager 2 telle que volée (JPL Horizons)",
-  "lab_fig_voyager2_at": "Voyager 2 à {planet}"
+  "lab_fig_voyager2_at": "Voyager 2 à {planet}",
+  "lab_ref_atlas_weight": "Poids d'Atlas V 541 au décollage (Mars 2020)"
 }

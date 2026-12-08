@@ -4257,5 +4257,6 @@
   "lab_f_escverd_err_short": "المدار لا يبلغ الكوكب التالي في الجولة، فتبقى مقيدًا بالشمس.",
   "lab_assume_burn_from_leo": "يُنفَّذ الحرق عند أدنى نقطة في مدار انتظار على ارتفاع 200 كم (تأثير أوبرث)",
   "lab_fig_voyager2_flown": "Voyager 2 كما طارت فعليًا (JPL Horizons)",
-  "lab_fig_voyager2_at": "Voyager 2 عند الكوكب {planet}"
+  "lab_fig_voyager2_at": "Voyager 2 عند الكوكب {planet}",
+  "lab_ref_atlas_weight": "وزن Atlas V 541 عند الإقلاع (Mars 2020)"
 }

@@ -4257,5 +4257,6 @@
   "lab_f_escverd_err_short": "L'orbita non raggiunge il pianeta successivo del tour, e resti legato al Sole.",
   "lab_assume_burn_from_leo": "L'accensione avviene nel punto più basso di un'orbita di parcheggio a 200 km (effetto Oberth)",
   "lab_fig_voyager2_flown": "Voyager 2 come ha volato (JPL Horizons)",
-  "lab_fig_voyager2_at": "Voyager 2 a {planet}"
+  "lab_fig_voyager2_at": "Voyager 2 a {planet}",
+  "lab_ref_atlas_weight": "Peso dell'Atlas V 541 al decollo (Mars 2020)"
 }

@@ -4257,5 +4257,6 @@
   "lab_f_escverd_err_short": "Орбита не стиже до следеће планете на туру, па остајете везани за Сунце.",
   "lab_assume_burn_from_leo": "Паљење се врши у најнижој тачки паркинг орбите од 200 km (Оберт-ефекат)",
   "lab_fig_voyager2_flown": "Voyager 2 како је летела (JPL Horizons)",
-  "lab_fig_voyager2_at": "Voyager 2 код планете {planet}"
+  "lab_fig_voyager2_at": "Voyager 2 код планете {planet}",
+  "lab_ref_atlas_weight": "Тежина ракете Atlas V 541 при полетању (Mars 2020)"
 }

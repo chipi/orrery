@@ -18,6 +18,7 @@
 import { julianDay, centuriesSinceJ2000, gmstRad, DEG } from './time';
 import { geocentricMoon } from './moon';
 import { geocentricSun } from './planets';
+import { precessEclipticJ2000ToDate } from './horizontal';
 import { skyPosition } from './index';
 
 const RAD = 180 / Math.PI;
@@ -58,10 +59,19 @@ export interface MoonLibration {
 }
 
 /** Illumination + phase of the Moon at `date`. */
+/**
+ * The Sun in the Moon model's frame. The Moon (Schlyter) is ecliptic of date and the Sun comes
+ * from J2000 elements: mixed, the Moon led by the precession since 2000 (0.38° in 2027), and
+ * every full and new Moon came out about 43 minutes early against the USNO almanac.
+ */
+function sunOfDate(jd: number) {
+  return precessEclipticJ2000ToDate(geocentricSun(jd), jd);
+}
+
 export function moonPhase(date: Date): MoonPhase {
   const jd = julianDay(date);
   const m = geocentricMoon(jd);
-  const s = geocentricSun(jd);
+  const s = sunOfDate(jd);
   const dMoon = m.distanceAu;
   const rSun = Math.hypot(s.x, s.y, s.z);
 
@@ -158,7 +168,7 @@ export function moonLibration(date: Date): MoonLibration {
 export function subSolarPoint(date: Date): MoonLibration {
   const jd = julianDay(date);
   const m = geocentricMoon(jd);
-  const s = geocentricSun(jd);
+  const s = sunOfDate(jd);
   // Sun→Moon direction (ecliptic): the point facing it is lit.
   const vx = m.pos.x - s.x;
   const vy = m.pos.y - s.y;

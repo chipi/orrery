@@ -2,7 +2,8 @@
  * Geocentric Moon position for the sky-pointing AR mode (#393).
  *
  * Compact analytic model (Schlyter, after Brown/Meeus): mean elements + the
- * dozen largest periodic perturbations → geocentric J2000 ecliptic position,
+ * dozen largest periodic perturbations → geocentric ecliptic position OF DATE (Schlyter's mean
+ * elements run on the equinox of date; precess a J2000 body to date before comparing),
  * good to ~1–2 arc-minutes. The Moon has no ephemeris elsewhere in the app, so
  * this is new. Distance is returned so the alt/az step can apply the Moon's
  * ~0.95° horizontal parallax (topocentric correction).
@@ -24,7 +25,7 @@ function rev(deg: number): number {
 }
 
 export interface MoonPos {
-  /** Geocentric J2000 ecliptic rectangular position, AU. */
+  /** Geocentric ecliptic (of date) rectangular position, AU. */
   pos: Vec3;
   /** Earth-centre → Moon distance, AU (for parallax). */
   distanceAu: number;

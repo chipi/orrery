@@ -122,14 +122,15 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
   {/await}
-{:else if figure.kind === 'ascent-trajectory'}
-  {#await import('./AscentTrajectoryCanvas.svelte')}
+{:else if (figure.kind === 'ascent-trajectory' && figure.states) || figure.kind === 'guidance-timeline'}
+  {#await import('./AscentStripCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}
-    <Fig {figure} {t} {ariaLabelKey} />
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
   {/await}
-{:else if figure.kind === 'guidance-timeline'}
-  {#await import('./GuidanceTimelineCanvas.svelte')}
+{:else if figure.kind === 'ascent-trajectory'}
+  <!-- an older document without the flight against time: the downrange × altitude sketch -->
+  {#await import('./AscentTrajectoryCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} />

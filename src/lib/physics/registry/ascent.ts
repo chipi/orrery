@@ -5,6 +5,9 @@ import { locationModel } from '../util/location';
 import { integrateAscent, circularSpeed } from '../ascent/ascent-physics';
 import { buildGenericProfile } from '../ascent/launch-profile-registry';
 import { ORBIT_BODY_IDS } from './shared';
+import { APOLLO11_ASCENT, REFERENCE_CASES, ascentPointSi } from '../reference-cases';
+
+const DEG_PER_RAD = 180 / Math.PI;
 
 /**
  * Ascent to orbit (reach-orbit) — the missing step between "launch a rocket" and going
@@ -90,6 +93,18 @@ export const ascentToOrbit: FormulaDef<{ payloadKg: number; targetOrbitAltKm: nu
       return { x: best.downrangeKm, y: best.altKm };
     };
     const events = s.events.map((e) => ({ type: e.type, ...evAt(e.t) }));
+    // the same flight against time, for the strip chart (~180 samples)
+    const stepT = Math.max(1, Math.round(s.states.length / 180));
+    const states = s.states
+      .filter((_, i) => i % stepT === 0 || i === s.states.length - 1)
+      .map((st) => ({
+        t: st.t,
+        altKm: st.altKm,
+        speedKms: st.speedKms,
+        downrangeKm: st.downrangeKm,
+        pitchDeg: st.pitchRad * DEG_PER_RAD,
+        qKpa: st.qPa / 1000,
+      }));
 
     const values: Record<string, Quantity> = {
       gravityLossKms: { value: s.losses.gravityKms, units: 'km/s' },
@@ -113,6 +128,13 @@ export const ascentToOrbit: FormulaDef<{ payloadKg: number; targetOrbitAltKm: nu
       reachedOrbit: s.reachedOrbit,
       finalSpeedKms: s.finalSpeedKms,
       targetSpeedKms,
+      states,
+      eventTimes: s.events.map((e) => ({ type: e.type, t: e.t })),
+      reference: {
+        labelKey: REFERENCE_CASES.apollo11.labelKey,
+        points: APOLLO11_ASCENT.map((p) => ({ labelKey: p.labelKey, ...ascentPointSi(p) })),
+        sources: ['R4' as const],
+      },
     };
     // Fail-honest when the stack can't make orbit — but still draw how far it got.
     if (!s.reachedOrbit) {
@@ -216,6 +238,8 @@ export const ascentGuidance: FormulaDef<{ upperThrustKN: number; targetOrbitAltK
         t: st.t,
         pitchDeg: deg(st.pitchRad),
         closedLoop: st.altKm > HANDOFF_ALT_KM,
+        altKm: st.altKm,
+        speedKms: st.speedKms,
       }));
     const closed = s.states.filter((st) => st.altKm > HANDOFF_ALT_KM);
     const minPitchDeg = closed.length ? Math.min(...closed.map((st) => deg(st.pitchRad))) : 90;

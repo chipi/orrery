@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { REFERENCE_CASES, REF_SOURCES, type RefValue } from './reference-cases';
+import {
+  APOLLO11_ASCENT,
+  REFERENCE_CASES,
+  REF_SOURCES,
+  ascentPointSi,
+  type RefValue,
+} from './reference-cases';
 
 const all = (): [string, string, RefValue][] =>
   Object.values(REFERENCE_CASES).flatMap((c) =>
@@ -15,7 +21,10 @@ describe('reference cases', () => {
   });
 
   it('every ledger source is used by some value (no dead citations)', () => {
-    const used = new Set(all().map(([, , v]) => v.source));
+    const used = new Set([
+      ...all().map(([, , v]) => v.source),
+      ...APOLLO11_ASCENT.map((p) => p.source),
+    ]);
     for (const id of Object.keys(REF_SOURCES)) expect(used.has(id as never), id).toBe(true);
   });
 
@@ -49,5 +58,14 @@ describe('reference cases', () => {
       (Date.parse(iso) - Date.parse('2000-01-01')) / 86_400_000;
     expect(REFERENCE_CASES.mars2020.values.launchPeriodOpen.value).toBe(from2000('2020-07-20'));
     expect(REFERENCE_CASES.mars2020.values.launchPeriodClose.value).toBe(from2000('2020-08-11'));
+  });
+
+  it("Apollo 11's ascent: eight R4 rows in time order, insertion at 191 km and 7.793 km/s", () => {
+    for (let i = 1; i < APOLLO11_ASCENT.length; i += 1)
+      expect(APOLLO11_ASCENT[i].tS).toBeGreaterThan(APOLLO11_ASCENT[i - 1].tS);
+    const ins = ascentPointSi(APOLLO11_ASCENT[APOLLO11_ASCENT.length - 1]);
+    expect(ins.altKm).toBeCloseTo(191.08, 2);
+    expect(ins.speedKms).toBeCloseTo(7.793, 3);
+    for (const p of APOLLO11_ASCENT) expect(REF_SOURCES[p.source]).toBeDefined();
   });
 });

@@ -181,7 +181,7 @@ the full gates. A step does not start until the one before it is green.
   the footer as "the needed angle assumes circular orbits"; a sentence in the card would say it
   better). Kernel: `transfer/phase-timeline.ts` (tested). Not done from §2.8: play/pause, the
   window's width from the porkchop's Δv tolerance (the dots are instants, not widths).
-- **Next:** steps 6–8.
+- **Next:** steps 6–8 (step 6 below).
 
 Also scheduled, from section 4 decision 4 of the review page: an audit of how the 25 goal header
 illustrations (`static/images/illustrations`, `illustration.ts`) were made, against the "all our own
@@ -206,3 +206,23 @@ other maria and crater coordinates. A figure shows no number that is not yet sou
   faster than average; 62.5° before); the reach-the-moon card text said "about 62°" and now says
   70° in all 14 locales.
 - Steps 6–8 follow the same rule: planet and Moon positions from these models, never a new table.
+
+## Step 6: done 2026-12-08
+
+- **`ascent-trajectory` and `guidance-timeline` on one strip chart** (`AscentStripCanvas`, geometry
+  in `strip-scene.ts`, tested): lanes on a shared T+ axis, event rules with their names in two
+  rows (an allocator drops a name with no room; the readouts still give it), a T+ slider driving
+  a cursor through every lane. The ascent: altitude and inertial speed lanes, the target orbit's
+  altitude and circular speed as rules, the Δv bill as one stacked bar (circular speed, gravity,
+  drag, steering), Apollo 11's eight events from R4 (re-read 2026-12-08: space-fixed velocity,
+  the integrator's frame) as hollow points; readouts T+, altitude, speed, downrange, pitch,
+  dynamic pressure. The guidance: the commanded pitch (the table in warm, the computer in ink),
+  the band below the horizon hatched, the lowest pitch named, the handoff as a dashed rule, and
+  altitude below; readouts add which of the two steers. Both kernels send the integrator's states
+  (additive); `GuidanceTimelineCanvas` is gone, an ascent document without states keeps the old
+  sketch. The event "Staging" reads "Stage separation" (the audit kept one translation per label).
+- Not done from §2.4/§2.16: the true-geometry inset, the Kármán line (no source opened), the
+  rocket glyph rotated to pitch, the "open loop only" switch, the Atlas V 541 events (R8).
+- Budget: /lab lazy measures 90 of 90. Steps 7 and 8 will need a raise or a cut (the operator
+  decides; options: merge the canvases' shared drawing code, or count a goal's figures instead of
+  every figure).

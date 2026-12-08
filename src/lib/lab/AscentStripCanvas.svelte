@@ -1,0 +1,492 @@
+<!--
+  AscentStripCanvas: the climb to orbit against time (lab-visuals proposals v2 §2.4 and §2.16).
+  Lanes share one T+ axis: for the ascent, altitude and inertial speed, with the target orbit's
+  altitude and circular speed as rules, Apollo 11's eight sourced points (R4) beside the Lab's
+  generic two-stage rocket, and the Δv bill as one stacked bar above; for the guidance figure,
+  commanded pitch (the open-loop table, then the closed-loop computer, the dip below the
+  horizon hatched) over altitude. Events are rules with their names in two rows above the lanes.
+  A T+ slider moves a cursor through every lane and the readouts follow it.
+-->
+<script lang="ts">
+  import { untrack } from 'svelte';
+  import type { FigureSpec } from '$lib/physics/spec';
+  import { REF_SOURCES } from '$lib/physics/reference-cases';
+  import { getLocale } from '$lib/paraglide/runtime';
+  import { fidelityLabel, figureRoles, rgbOf } from './figure-style';
+  import { mountScene, sceneFont, type Scene, type SceneSize } from './hero-canvas';
+  import { fmtNumber, ltr } from './figure-format';
+  import { allocateRows, niceMax, sampleAt, stripStep, tplus } from './strip-scene';
+  import FigureFrame from './FigureFrame.svelte';
+
+  type Ascent = Extract<FigureSpec, { kind: 'ascent-trajectory' }>;
+  type Guidance = Extract<FigureSpec, { kind: 'guidance-timeline' }>;
+  type Props = {
+    figure: Ascent | Guidance;
+    t: (key: string, params?: Record<string, string | number>) => string;
+    ariaLabelKey?: string;
+    hideAssumptions?: boolean;
+  };
+  let { figure, t, ariaLabelKey, hideAssumptions = false }: Props = $props();
+
+  type Row = {
+    t: number;
+    altKm: number;
+    speedKms: number;
+    pitchDeg: number;
+    downrangeKm?: number;
+    qKpa?: number;
+    closedLoop?: boolean;
+  };
+  type LaneId = 'alt' | 'speed' | 'pitch';
+
+  const locale = getLocale();
+  const ascent = $derived(figure.kind === 'ascent-trajectory' ? figure : null);
+  const guidance = $derived(figure.kind === 'guidance-timeline' ? figure : null);
+  const rows = $derived<Row[]>(
+    ascent
+      ? (ascent.states ?? [])
+      : (guidance?.samples ?? []).map((s) => ({
+          t: s.t,
+          altKm: s.altKm ?? 0,
+          speedKms: s.speedKms ?? 0,
+          pitchDeg: s.pitchDeg,
+          closedLoop: s.closedLoop,
+        })),
+  );
+  const hasAlt = $derived(rows.some((r) => r.altKm > 0));
+  const lanes = $derived<LaneId[]>(
+    ascent ? ['alt', 'speed'] : hasAlt ? ['pitch', 'alt'] : ['pitch'],
+  );
+  const events = $derived(
+    ascent
+      ? (ascent.eventTimes ?? [])
+      : (guidance?.events ?? []).map((e) => ({ type: e.type, t: e.t })),
+  );
+  const ref = $derived(ascent?.reference);
+  const endS = $derived(Math.max(rows.at(-1)?.t ?? 1, ...(ref ? ref.points.map((p) => p.tS) : [])));
+
+  let tS = $state(-1); // the cursor; placed at the end of the flight once the data is there
+  $effect(() => {
+    if (tS < 0 && rows.length) tS = Math.round(rows.at(-1)!.t);
+  });
+  const cur = $derived.by(() => {
+    if (!rows.length) return null;
+    const { a, b, u } = sampleAt(rows, Math.max(0, tS));
+    const mix = (x: number | undefined, y: number | undefined): number | undefined =>
+      x === undefined || y === undefined ? undefined : x + (y - x) * u;
+    return {
+      altKm: mix(a.altKm, b.altKm)!,
+      speedKms: mix(a.speedKms, b.speedKms)!,
+      pitchDeg: mix(a.pitchDeg, b.pitchDeg)!,
+      downrangeKm: mix(a.downrangeKm, b.downrangeKm),
+      qKpa: mix(a.qKpa, b.qKpa),
+      closedLoop: u < 0.5 ? a.closedLoop : b.closedLoop,
+    };
+  });
+
+  const evName = (type: string): string => t(`lab.ev.${type.replace(/_/g, '-')}`);
+  const km = (v: number): string => `${fmtNumber(v, locale)} km`;
+  const kms = (v: number): string => `${fmtNumber(v, locale)} km/s`;
+  const deg = (v: number): string => `${fmtNumber(v, locale)}°`;
+
+  const title = $derived(t(ascent ? 'lab.fig.ascent-title' : 'lab.fig.guidance-title'));
+  const provenanceText = $derived(
+    [
+      t('lab.fig.generic-rocket'),
+      `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
+      ...(ref?.sources ?? []).map((s) => t('lab.fig.reference', { source: REF_SOURCES[s].title })),
+    ].join(' · '),
+  );
+  const assumptionsText = $derived(
+    figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
+  );
+  const readouts = $derived(
+    cur
+      ? [
+          { label: 'T+', value: ltr(tplus(tS)) },
+          ...(hasAlt ? [{ label: t('lab.axis.altitude'), value: ltr(km(cur.altKm)) }] : []),
+          ...(hasAlt && cur.speedKms > 0
+            ? [{ label: t('lab.fig.speed'), value: ltr(kms(cur.speedKms)) }]
+            : []),
+          ...(cur.downrangeKm !== undefined
+            ? [{ label: t('lab.fig.downrange'), value: ltr(km(cur.downrangeKm)) }]
+            : []),
+          { label: t('lab.fig.pitch'), value: ltr(deg(cur.pitchDeg)) },
+          ...(cur.qKpa !== undefined
+            ? [{ label: t('lab.fig.q'), value: ltr(`${fmtNumber(cur.qKpa, locale)} kPa`) }]
+            : []),
+          ...(guidance && cur.closedLoop !== undefined
+            ? [
+                {
+                  label: t('lab.fig.steering'),
+                  value: t(cur.closedLoop ? 'lab.fig.closed-loop' : 'lab.fig.open-loop'),
+                },
+              ]
+            : []),
+        ]
+      : [],
+  );
+  const alt = $derived.by(() => {
+    if (ariaLabelKey) return t(ariaLabelKey);
+    const parts = [title];
+    if (ascent) {
+      parts.push(
+        `${t('lab.fig.target-orbit')} ${km(ascent.orbitAltKm)}, ${kms(ascent.targetSpeedKms)}`,
+        `${t('lab.f.ascent.finalspeed')} ${kms(ascent.finalSpeedKms)}`,
+        `${t('lab.f.ascent.gravity')} ${kms(ascent.losses.gravityKms)}`,
+        `${t('lab.f.ascent.drag')} ${kms(ascent.losses.dragKms)}`,
+        `${t('lab.f.ascent.steering')} ${kms(ascent.losses.steeringKms)}`,
+      );
+      const last = ref?.points.at(-1);
+      if (ref && last)
+        parts.push(
+          `${t(ref.labelKey)}: ${evName(last.labelKey.replace(/^lab\.ev\./, ''))} T+${tplus(last.tS)}, ${km(last.altKm)}, ${kms(last.speedKms)}`,
+        );
+    } else if (guidance) {
+      parts.push(
+        `${t('lab.f.guidance.handoff')} T+${tplus(guidance.handoffTimeS)}`,
+        `${t('lab.f.guidance.minpitch')} ${deg(guidance.minPitchDeg)}`,
+      );
+    }
+    parts.push(events.map((e) => `${evName(e.type)} T+${tplus(e.t)}`).join(', '));
+    return parts.filter(Boolean).join('. ');
+  });
+
+  // ─── drawing ──────────────────────────────────────────────────────────────────────────────
+  let canvas = $state<HTMLCanvasElement | null>(null);
+  let scene: Scene | null = null;
+  let hasAnimated = false;
+
+  function draw(ctx: CanvasRenderingContext2D, sz: SceneSize, progress: number): void {
+    const { w, h } = sz;
+    const r = figureRoles();
+    ctx.fillStyle = r.ground;
+    ctx.fillRect(0, 0, w, h);
+    ctx.font = sceneFont(11);
+    if (!rows.length) return;
+
+    const x0 = 16;
+    const x1 = w - 16;
+    const X = (sec: number): number => x0 + (sec / endS) * (x1 - x0);
+    let y = 6;
+
+    // the Δv bill: circular speed, then each loss, as one bar
+    if (ascent) {
+      const parts = [
+        { v: ascent.targetSpeedKms, c: r.ink, key: 'lab.f.orbvel.vcirc' },
+        { v: ascent.losses.gravityKms, c: r.warm, key: 'lab.f.ascent.gravity' },
+        { v: ascent.losses.dragKms, c: r.cool, key: 'lab.f.ascent.drag' },
+        { v: ascent.losses.steeringKms, c: r.textDim, key: 'lab.f.ascent.steering' },
+      ];
+      const total = parts.reduce((s, p) => s + p.v, 0);
+      let bx = x0;
+      ctx.textBaseline = 'middle';
+      for (const p of parts) {
+        const bw = (p.v / total) * (x1 - x0);
+        ctx.fillStyle = `rgba(${rgbOf(p.c)},0.75)`;
+        ctx.fillRect(bx, y, Math.max(0, bw - 1), 16);
+        const named = `${t(p.key)} ${fmtNumber(p.v, locale)}`;
+        const bare = fmtNumber(p.v, locale);
+        const text =
+          ctx.measureText(named).width + 8 < bw
+            ? named
+            : ctx.measureText(bare).width + 6 < bw
+              ? bare
+              : '';
+        if (text) {
+          ctx.fillStyle = r.ground;
+          ctx.textAlign = 'left';
+          ctx.fillText(text, bx + 4, y + 8.5);
+        }
+        bx += bw;
+      }
+      ctx.fillStyle = r.text;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.save();
+      ctx.direction = 'ltr';
+      ctx.fillText(`= ${kms(total)}`, x1, y + 19);
+      ctx.restore();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = r.textDim;
+      ctx.fillText(t('lab.fig.dv-bill'), x0, y + 19);
+      y += 38;
+    }
+
+    // event names: two rows above the lanes, each over its rule
+    const rowH = 15;
+    // each label where it will be drawn: over its rule, kept inside the plot
+    const labels = events.map((e) => {
+      const lw = ctx.measureText(evName(e.type)).width + 6;
+      return { x: Math.min(x1 - lw / 2, Math.max(x0 + lw / 2, X(e.t))), w: lw };
+    });
+    const rowOf = allocateRows(labels, 2);
+    const lanesTop = y + rowH * 2 + 4;
+    const axisH = 18;
+    const lanesBot = h - 52 - axisH;
+    const gap = 12;
+    const laneH = (lanesBot - lanesTop - gap * (lanes.length - 1)) / lanes.length;
+
+    // the lanes
+    const value = (row: Row, id: LaneId): number =>
+      id === 'alt' ? row.altKm : id === 'speed' ? row.speedKms : row.pitchDeg;
+    for (let li = 0; li < lanes.length; li += 1) {
+      const id = lanes[li];
+      const top = lanesTop + li * (laneH + gap);
+      const bot = top + laneH;
+      const refMax =
+        id === 'alt'
+          ? Math.max(ascent?.orbitAltKm ?? 0, ...(ref?.points.map((p) => p.altKm) ?? []))
+          : id === 'speed'
+            ? Math.max(ascent?.targetSpeedKms ?? 0, ...(ref?.points.map((p) => p.speedKms) ?? []))
+            : 0;
+      const dataMax = Math.max(refMax, ...rows.map((row) => value(row, id)));
+      const yMin = id === 'pitch' ? Math.min(0, Math.floor(guidance?.minPitchDeg ?? 0) - 5) : 0;
+      const yMax = id === 'pitch' ? 90 : niceMax(dataMax * 1.05);
+      const Y = (v: number): number => bot - ((v - yMin) / (yMax - yMin)) * (bot - top);
+
+      ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.35)`;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x0, top, x1 - x0, bot - top);
+      // the lane's name and its top value, inside at the top, in the corner the flight leaves free
+      const startsHigh = (value(rows[0], id) - yMin) / (yMax - yMin) > 0.7;
+      ctx.fillStyle = r.textDim;
+      ctx.textAlign = startsHigh ? 'right' : 'left';
+      ctx.textBaseline = 'top';
+      const unit = id === 'alt' ? 'km' : id === 'speed' ? 'km/s' : '°';
+      const name = t(
+        id === 'alt' ? 'lab.axis.altitude' : id === 'speed' ? 'lab.fig.speed' : 'lab.fig.pitch',
+      );
+      ctx.fillText(
+        `${name} (${unit}) · ${fmtNumber(yMax, locale)}`,
+        startsHigh ? x1 - 4 : x0 + 4,
+        top + 3,
+      );
+
+      // below the horizon, hatched and named
+      if (id === 'pitch' && yMin < 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x0, Y(0), x1 - x0, bot - Y(0));
+        ctx.clip();
+        ctx.strokeStyle = `rgba(${rgbOf(r.danger)},0.35)`;
+        for (let hx = x0 - (bot - top); hx < x1; hx += 7) {
+          ctx.beginPath();
+          ctx.moveTo(hx, bot);
+          ctx.lineTo(hx + (bot - Y(0)), Y(0));
+          ctx.stroke();
+        }
+        ctx.restore();
+        ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.6)`;
+        ctx.beginPath();
+        ctx.moveTo(x0, Y(0));
+        ctx.lineTo(x1, Y(0));
+        ctx.stroke();
+        // named at the left: the table flies high there, and the lowest pitch is named on the right
+        ctx.fillStyle = r.danger;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(t('lab.fig.below-horizon'), x0 + 4, Y(0) + 2);
+      }
+
+      // the target: the orbit's altitude, its circular speed
+      const rule =
+        id === 'alt' ? ascent?.orbitAltKm : id === 'speed' ? ascent?.targetSpeedKms : undefined;
+      if (rule !== undefined) {
+        ctx.strokeStyle = r.warm;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x0, Y(rule));
+        ctx.lineTo(x1, Y(rule));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = r.warm;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.save();
+        ctx.direction = 'ltr';
+        ctx.fillText(id === 'alt' ? km(rule) : kms(rule), x1 - 4, Y(rule) - 2);
+        ctx.restore();
+      }
+
+      // the flight, drawn in; pitch in two colours (the table, then the computer)
+      const n = Math.max(2, Math.ceil(rows.length * progress));
+      ctx.lineWidth = 2;
+      for (let i = 1; i < n; i += 1) {
+        const a = rows[i - 1];
+        const b = rows[i];
+        ctx.strokeStyle = id === 'pitch' && !b.closedLoop ? r.warm : r.ink;
+        ctx.beginPath();
+        ctx.moveTo(X(a.t), Y(value(a, id)));
+        ctx.lineTo(X(b.t), Y(value(b, id)));
+        ctx.stroke();
+      }
+
+      // Apollo 11: hollow points, the same axes
+      if (ref && id !== 'pitch') {
+        ctx.strokeStyle = r.cool;
+        ctx.lineWidth = 1.5;
+        for (const p of ref.points) {
+          ctx.beginPath();
+          ctx.arc(X(p.tS), Y(id === 'alt' ? p.altKm : p.speedKms), 3.5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        if (li === lanes.length - 1) {
+          const last = ref.points.at(-1)!;
+          ctx.fillStyle = r.cool;
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'top';
+          ctx.fillText(t(ref.labelKey), X(last.tS) - 6, Y(last.speedKms) + 4);
+        }
+      }
+
+      // the guidance figure's lowest pitch, named
+      if (id === 'pitch' && guidance && guidance.minPitchDeg < 0) {
+        const low = rows.reduce((m, row) => (row.pitchDeg < m.pitchDeg ? row : m), rows[0]);
+        ctx.fillStyle = r.text;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.save();
+        ctx.direction = 'ltr';
+        const mw = ctx.measureText(deg(guidance.minPitchDeg)).width;
+        ctx.fillText(
+          deg(guidance.minPitchDeg),
+          Math.min(x1 - mw / 2 - 3, X(low.t)),
+          Y(low.pitchDeg) + 4,
+        );
+        ctx.restore();
+      }
+
+      // the cursor's point on this lane
+      if (cur && progress >= 1) {
+        const v = id === 'alt' ? cur.altKm : id === 'speed' ? cur.speedKms : cur.pitchDeg;
+        ctx.fillStyle = r.input;
+        ctx.beginPath();
+        ctx.arc(X(tS), Y(v), 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // event rules through every lane, names in their rows
+    events.forEach((e, i) => {
+      const x = X(e.t);
+      ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.3)`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, lanesTop - (rowOf[i] === 0 ? rowH * 2 : rowH) + rowH - 2);
+      ctx.lineTo(x, lanesBot);
+      ctx.stroke();
+      if (rowOf[i] < 0) return;
+      const ly = y + (1 - rowOf[i]) * rowH + rowH / 2;
+      const lx = labels[i].x;
+      ctx.fillStyle = 'rgba(4,4,12,0.78)'; // a3-keep: Lab figure ground under a direct label
+      ctx.fillRect(lx - labels[i].w / 2, ly - 7.5, labels[i].w, 15);
+      ctx.fillStyle = r.text;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(evName(e.type), lx, ly);
+    });
+    if (guidance) {
+      const x = X(guidance.handoffTimeS);
+      ctx.strokeStyle = r.ink;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(x, lanesTop);
+      ctx.lineTo(x, lanesBot);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // its name, under the lane's title row, right of the line (the table is on its left)
+      ctx.fillStyle = r.ink;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(t('lab.f.guidance.handoff'), x + 4, lanesTop + 20);
+    }
+
+    // the T+ axis
+    const step = stripStep(endS, Math.max(4, Math.floor((x1 - x0) / 56)));
+    ctx.fillStyle = r.textDim;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.save();
+    ctx.direction = 'ltr';
+    for (let s = 0; s <= endS + 0.5; s += step) ctx.fillText(tplus(s), X(s), lanesBot + 3);
+    ctx.restore();
+
+    // the cursor through every lane
+    if (progress >= 1) {
+      ctx.strokeStyle = r.input;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(X(tS), lanesTop);
+      ctx.lineTo(X(tS), lanesBot);
+      ctx.stroke();
+    }
+  }
+
+  $effect(() => {
+    const el = canvas;
+    if (!el) return;
+    return untrack(() => {
+      const sc = mountScene(el, { draw, drawIn: !hasAnimated, duration: 0.8 });
+      hasAnimated = true;
+      scene = sc;
+      return () => {
+        sc?.destroy();
+        if (scene === sc) scene = null;
+      };
+    });
+  });
+  $effect(() => {
+    void figure;
+    void tS;
+    untrack(() => scene?.redraw());
+  });
+</script>
+
+<FigureFrame
+  {title}
+  ariaLabel={alt}
+  provenance={provenanceText}
+  assumptions={hideAssumptions ? '' : assumptionsText}
+  {readouts}
+  hint={t(ascent ? 'lab.fig.ascent-hint' : 'lab.fig.guidance-hint')}
+  aspect={ascent ? 0.95 : 1.1}
+>
+  {#snippet plot()}
+    <canvas bind:this={canvas} class="as-canvas"></canvas>
+  {/snippet}
+  {#snippet overlay()}
+    {#if rows.length}
+      <input
+        class="as-scrub"
+        type="range"
+        min="0"
+        max={Math.ceil(endS)}
+        step="1"
+        bind:value={tS}
+        aria-label={t('lab.fig.tplus-aria')}
+        aria-valuetext="T+{tplus(tS)}{cur && hasAlt ? `, ${km(cur.altKm)}` : ''}{cur
+          ? `, ${deg(cur.pitchDeg)}`
+          : ''}"
+      />
+    {/if}
+  {/snippet}
+</FigureFrame>
+
+<style>
+  .as-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .as-scrub {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 4px;
+    width: calc(100% - 16px);
+    min-height: 44px;
+    accent-color: var(--color-accent-hover);
+    background: transparent;
+  }
+</style>

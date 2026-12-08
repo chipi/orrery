@@ -20,6 +20,11 @@ export const REF_SOURCES = {
     url: 'https://www.ibiblio.org/apollo/NARA-SW/TheApollo11Adventure.pdf',
     primary: true,
   },
+  R4: {
+    title: 'NASA SP-4029, Apollo by the Numbers: Apollo 11 ascent phase',
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11d_Ascent_Phase.htm',
+    primary: true,
+  },
   R5: {
     title: 'NASA SP-4029, Apollo by the Numbers: Apollo 11 timeline',
     url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm',
@@ -257,6 +262,37 @@ export const REFERENCE_CASES = {
 } as const satisfies Record<string, RefCase>;
 
 export type RefCaseId = keyof typeof REFERENCE_CASES;
+
+/**
+ * Apollo 11's ascent as R4 prints it (re-read 2026-12-08): ground elapsed time, altitude (n mi)
+ * and space-fixed velocity (ft/s) at eight events, liftoff to orbit insertion. Space-fixed is
+ * inertial, the speed the Lab's ascent integrator reports, so the two compare directly.
+ */
+export const APOLLO11_ASCENT: readonly {
+  labelKey: string;
+  tS: number;
+  altNmi: number;
+  speedFtS: number;
+  source: RefSourceId;
+}[] = [
+  { labelKey: 'lab.ev.liftoff', tS: 0.63, altNmi: 0.032, speedFtS: 1340.7, source: 'R4' },
+  { labelKey: 'lab.ev.mach-1', tS: 66.3, altNmi: 4.236, speedFtS: 2023.9, source: 'R4' },
+  { labelKey: 'lab.ev.max-q', tS: 83.0, altNmi: 7.326, speedFtS: 2671.9, source: 'R4' },
+  { labelKey: 'lab.ev.s-ic-center', tS: 135.2, altNmi: 23.761, speedFtS: 6492.8, source: 'R4' },
+  { labelKey: 'lab.ev.s-ic-cutoff', tS: 161.63, altNmi: 35.701, speedFtS: 9068.6, source: 'R4' },
+  { labelKey: 'lab.ev.s-ii-cutoff', tS: 548.22, altNmi: 101.142, speedFtS: 22690.8, source: 'R4' },
+  { labelKey: 'lab.ev.s-ivb-cutoff', tS: 699.33, altNmi: 103.202, speedFtS: 25561.6, source: 'R4' },
+  { labelKey: 'lab.ev.insertion', tS: 709.33, altNmi: 103.176, speedFtS: 25567.9, source: 'R4' },
+];
+
+/** An APOLLO11_ASCENT row in SI: seconds, km, km/s. */
+export const ascentPointSi = (
+  p: (typeof APOLLO11_ASCENT)[number],
+): { tS: number; altKm: number; speedKms: number } => ({
+  tS: p.tS,
+  altKm: p.altNmi * NMI_TO_KM,
+  speedKms: ft(p.speedFtS),
+});
 
 /**
  * Equatorial radii (km) as printed in R16 (JPL SSD, Planetary Physical Parameters). A stationary

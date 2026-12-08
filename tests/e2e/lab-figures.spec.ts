@@ -504,6 +504,41 @@ test.describe('/lab step 5 launch window (2026-12-08)', () => {
   });
 });
 
+test.describe('/lab step 6 ascent strip chart (2026-12-08)', () => {
+  test("the climb against time: target orbit, the Δv bill, Apollo 11's insertion, and the T+ slider", async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=reach-orbit');
+    const fig = page.locator('figure.ff:has(.as-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Target orbit 200 km, 7\.79 km\/s\. .*Apollo 11: Orbit insertion T\+11:49, 191 km, 7\.79 km\/s/,
+    );
+    await expect(fig.locator('.ff__foot')).toContainText('Apollo 11 ascent phase');
+    await fig.locator('.as-scrub').fill('0');
+    await expect(fig.locator('.ff__readouts')).toContainText('0:00');
+    await fig.locator('.as-scrub').fill('83');
+    await expect(fig.locator('.ff__readouts')).toContainText('1:23');
+  });
+
+  test('the guidance figure: the handoff time, the dip below the horizon, and which steers when', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=flying-computer');
+    const fig = page.locator('figure.ff:has(.as-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /Open→closed handoff T\+2:22\. Deepest lofted pitch -12\.4°/,
+    );
+    await fig.locator('.as-scrub').fill('60');
+    await expect(fig.locator('.ff__readouts')).toContainText('Pitch table (open loop)');
+    await fig.locator('.as-scrub').fill('400');
+    await expect(fig.locator('.ff__readouts')).toContainText('Guidance computer (closed loop)');
+  });
+});
+
 test.describe('/lab step 4 curves (2026-12-08)', () => {
   test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
     page,

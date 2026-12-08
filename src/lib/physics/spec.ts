@@ -329,6 +329,24 @@ export type FigureSpec = FigureBase &
         reachedOrbit: boolean;
         finalSpeedKms: number;
         targetSpeedKms: number;
+        // Optional (lab-visuals v2 §2.4): the flight against time for the strip chart (T+ s,
+        // km, inertial km/s, km, degrees above the local horizontal, kPa) and the events' times.
+        // Older documents draw the downrange × altitude sketch.
+        states?: {
+          t: number;
+          altKm: number;
+          speedKms: number;
+          downrangeKm: number;
+          pitchDeg: number;
+          qKpa: number;
+        }[];
+        eventTimes?: { type: string; t: number }[];
+        // a flown ascent beside it, every point sourced (Apollo 11: R4)
+        reference?: {
+          labelKey: string;
+          points: { labelKey: string; tS: number; altKm: number; speedKms: number }[];
+          sources: RefSourceId[];
+        };
       }
     // Guidance timeline (systems — ascent guidance / PEG) — the flight computer's commanded
     // pitch γ over the burn, split into the OPEN-loop pre-planned pitch table (in the atmosphere)
@@ -336,7 +354,14 @@ export type FigureSpec = FigureBase &
     // by pitching BELOW horizontal to trade altitude for speed — a command no human flies by hand).
     | {
         kind: 'guidance-timeline';
-        samples: { t: number; pitchDeg: number; closedLoop: boolean }[];
+        // altKm and speedKms (inertial) are optional: the strip chart's altitude lane
+        samples: {
+          t: number;
+          pitchDeg: number;
+          closedLoop: boolean;
+          altKm?: number;
+          speedKms?: number;
+        }[];
         events: { type: string; t: number; pitchDeg: number }[];
         handoffTimeS: number; // when the open→closed handoff completes
         minPitchDeg: number; // the deepest lofted dip (PEG below horizontal)

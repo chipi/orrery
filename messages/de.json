@@ -4117,5 +4117,15 @@
   "lab_fig_orbit_handle_aria": "Bahnhöhe",
   "lab_fig_orbits_per_day": "Umläufe pro Tag",
   "lab_fig_to_scale": "Bahnen und Planet maßstabsgetreu",
-  "lab_fig_inset": "Ausschnitt ×{k}"
+  "lab_fig_inset": "Ausschnitt ×{k}",
+  "lab_fig_transfer_title": "Der Transfer: eine halbe Ellipse zwischen zwei Bahnen",
+  "lab_fig_scale_helio": "Bahnen maßstabsgetreu; Sonne und Planeten nicht",
+  "lab_fig_elapsed": "Zeit seit dem Abflug",
+  "lab_fig_distance": "Entfernung von {body}",
+  "lab_fig_speed": "Geschwindigkeit",
+  "lab_fig_lead": "Ziel voraus beim Abflug",
+  "lab_fig_scrub_aria": "Zeit entlang des Transfers",
+  "lab_fig_transfer_hint": "Schiebe entlang des Flugs; Markierungen stehen für gleiche Zeitabstände.",
+  "lab_fig_at_arrival": "{body} bei der Ankunft",
+  "lab_fig_at_departure": "{body} beim Abflug"
 }

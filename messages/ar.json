@@ -4117,5 +4117,15 @@
   "lab_fig_orbit_handle_aria": "ارتفاع المدار",
   "lab_fig_orbits_per_day": "عدد المدارات في اليوم",
   "lab_fig_to_scale": "المدارات والكوكب بمقياس رسم",
-  "lab_fig_inset": "إطار مكبّر ×{k}"
+  "lab_fig_inset": "إطار مكبّر ×{k}",
+  "lab_fig_transfer_title": "الانتقال: نصف قطع ناقص بين مدارين",
+  "lab_fig_scale_helio": "المدارات بمقياس رسم؛ الشمس والكواكب ليست كذلك",
+  "lab_fig_elapsed": "الزمن منذ المغادرة",
+  "lab_fig_distance": "المسافة من {body}",
+  "lab_fig_speed": "السرعة",
+  "lab_fig_lead": "الهدف متقدّم عند المغادرة",
+  "lab_fig_scrub_aria": "الزمن على امتداد الانتقال",
+  "lab_fig_transfer_hint": "حرّك المؤشر على امتداد الرحلة؛ تحدد العلامات فترات زمنية متساوية.",
+  "lab_fig_at_arrival": "{body} عند الوصول",
+  "lab_fig_at_departure": "{body} عند المغادرة"
 }

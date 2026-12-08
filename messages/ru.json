@@ -4117,5 +4117,15 @@
   "lab_fig_orbit_handle_aria": "Высота орбиты",
   "lab_fig_orbits_per_day": "Витков в сутки",
   "lab_fig_to_scale": "Орбиты и планета в масштабе",
-  "lab_fig_inset": "врезка ×{k}"
+  "lab_fig_inset": "врезка ×{k}",
+  "lab_fig_transfer_title": "Перелёт: половина эллипса между двумя орбитами",
+  "lab_fig_scale_helio": "Орбиты в масштабе; Солнце и планеты нет",
+  "lab_fig_elapsed": "Время с момента отлёта",
+  "lab_fig_distance": "Расстояние от {body}",
+  "lab_fig_speed": "Скорость",
+  "lab_fig_lead": "Опережение цели при отлёте",
+  "lab_fig_scrub_aria": "Время вдоль перелёта",
+  "lab_fig_transfer_hint": "Перемещайте ползунок вдоль полёта; засечки отмечают равные промежутки времени.",
+  "lab_fig_at_arrival": "{body} при прибытии",
+  "lab_fig_at_departure": "{body} при отлёте"
 }

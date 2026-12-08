@@ -4117,5 +4117,15 @@
   "lab_fig_orbit_handle_aria": "轨道高度",
   "lab_fig_orbits_per_day": "每天绕行圈数",
   "lab_fig_to_scale": "轨道与行星按比例绘制",
-  "lab_fig_inset": "放大图 ×{k}"
+  "lab_fig_inset": "放大图 ×{k}",
+  "lab_fig_transfer_title": "转移：两条轨道之间的半个椭圆",
+  "lab_fig_scale_helio": "轨道按比例，太阳和行星不按比例",
+  "lab_fig_elapsed": "出发后时间",
+  "lab_fig_distance": "距{body}距离",
+  "lab_fig_speed": "速度",
+  "lab_fig_lead": "出发时目标领先角",
+  "lab_fig_scrub_aria": "转移过程中的时间",
+  "lab_fig_transfer_hint": "沿飞行轨迹滑动；刻度表示相等的时间间隔。",
+  "lab_fig_at_arrival": "到达时的{body}",
+  "lab_fig_at_departure": "出发时的{body}"
 }

@@ -4117,5 +4117,15 @@
   "lab_fig_orbit_handle_aria": "Orbit altitude",
   "lab_fig_orbits_per_day": "Orbits per day",
   "lab_fig_to_scale": "Orbits and planet to scale",
-  "lab_fig_inset": "inset ×{k}"
+  "lab_fig_inset": "inset ×{k}",
+  "lab_fig_transfer_title": "The transfer: half an ellipse between two orbits",
+  "lab_fig_scale_helio": "Orbits to scale; Sun and planets not",
+  "lab_fig_elapsed": "Time since departure",
+  "lab_fig_distance": "Distance from {body}",
+  "lab_fig_speed": "Speed",
+  "lab_fig_lead": "Target ahead at departure",
+  "lab_fig_scrub_aria": "Time along the transfer",
+  "lab_fig_transfer_hint": "Slide along the flight; ticks mark equal times.",
+  "lab_fig_at_arrival": "{body} at arrival",
+  "lab_fig_at_departure": "{body} at departure"
 }

@@ -4117,5 +4117,15 @@
   "lab_fig_orbit_handle_aria": "Altitudine orbitale",
   "lab_fig_orbits_per_day": "Orbite al giorno",
   "lab_fig_to_scale": "Orbite e pianeta in scala",
-  "lab_fig_inset": "riquadro ×{k}"
+  "lab_fig_inset": "riquadro ×{k}",
+  "lab_fig_transfer_title": "Il trasferimento: mezza ellisse tra due orbite",
+  "lab_fig_scale_helio": "Orbite in scala; Sole e pianeti no",
+  "lab_fig_elapsed": "Tempo dalla partenza",
+  "lab_fig_distance": "Distanza da {body}",
+  "lab_fig_speed": "Velocità",
+  "lab_fig_lead": "Bersaglio avanti alla partenza",
+  "lab_fig_scrub_aria": "Tempo lungo il trasferimento",
+  "lab_fig_transfer_hint": "Scorri lungo il volo; i segni indicano tempi uguali.",
+  "lab_fig_at_arrival": "{body} all'arrivo",
+  "lab_fig_at_departure": "{body} alla partenza"
 }

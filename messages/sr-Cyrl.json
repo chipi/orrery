@@ -4117,5 +4117,15 @@
   "lab_fig_orbit_handle_aria": "Висина орбите",
   "lab_fig_orbits_per_day": "Обилазака дневно",
   "lab_fig_to_scale": "Орбите и планета у размери",
-  "lab_fig_inset": "увећани исечак ×{k}"
+  "lab_fig_inset": "увећани исечак ×{k}",
+  "lab_fig_transfer_title": "Прелаз: пола елипсе између две орбите",
+  "lab_fig_scale_helio": "Орбите у размери; Сунце и планете нису",
+  "lab_fig_elapsed": "Време од поласка",
+  "lab_fig_distance": "Растојање од {body}",
+  "lab_fig_speed": "Брзина",
+  "lab_fig_lead": "Циљ испред при поласку",
+  "lab_fig_scrub_aria": "Време дуж прелаза",
+  "lab_fig_transfer_hint": "Клизи дуж лета; ознаке показују једнаке временске размаке.",
+  "lab_fig_at_arrival": "{body} при доласку",
+  "lab_fig_at_departure": "{body} при поласку"
 }

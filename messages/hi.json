@@ -4117,5 +4117,15 @@
   "lab_fig_orbit_handle_aria": "कक्षा ऊँचाई",
   "lab_fig_orbits_per_day": "प्रति दिन परिक्रमाएँ",
   "lab_fig_to_scale": "कक्षाएँ और ग्रह पैमाने के अनुसार",
-  "lab_fig_inset": "इनसेट ×{k}"
+  "lab_fig_inset": "इनसेट ×{k}",
+  "lab_fig_transfer_title": "स्थानांतरण: दो कक्षाओं के बीच आधा दीर्घवृत्त",
+  "lab_fig_scale_helio": "कक्षाएँ पैमाने के अनुसार; सूर्य और ग्रह नहीं",
+  "lab_fig_elapsed": "प्रस्थान के बाद का समय",
+  "lab_fig_distance": "{body} से दूरी",
+  "lab_fig_speed": "गति",
+  "lab_fig_lead": "प्रस्थान पर लक्ष्य आगे",
+  "lab_fig_scrub_aria": "स्थानांतरण के दौरान समय",
+  "lab_fig_transfer_hint": "उड़ान के साथ स्लाइड करें; निशान बराबर समय के अंतराल दिखाते हैं।",
+  "lab_fig_at_arrival": "आगमन पर {body}",
+  "lab_fig_at_departure": "प्रस्थान पर {body}"
 }

@@ -150,7 +150,15 @@ the full gates. A step does not start until the one before it is green.
   steps). Other worlds keep their computed stationary ring. Not done from proposals v2 §2.12: the
   play control with satellites moving at their relative rates, the Kármán line (no source opened
   yet), and speed arrows.
-- **Next:** transfer-ellipse, launch-window, cislunar-eci on the same scene.
+- **`transfer-ellipse` (done).** Both orbits and the half-ellipse to scale (Sun drawn as a glyph,
+  declared "orbits to scale; Sun and planets not"; Earth to scale in the geocentric frame), ticks
+  at equal times along the flight (hours or days), the target planet hollow at departure and solid
+  at arrival with its motion between (Earth→Mars: 44.4° ahead), the burns as tangent arrows named
+  with their Δv, and a time slider reading elapsed time, distance and speed (Earth→Mars leaves at
+  32.7 km/s, the proposal's number). Kernel: r1/r2, μ, flight time, both Δv and the bodies' names,
+  additive. Not done from §2.6: Mars 2020's flown transfer as a dashed ellipse (needs real-date
+  positions, not the circular model) and dragging the arrival point.
+- **Next:** launch-window and cislunar-eci on the same scene.
 
 Also scheduled, from section 4 decision 4 of the review page: an audit of how the 25 goal header
 illustrations (`static/images/illustrations`, `illustration.ts`) were made, against the "all our own

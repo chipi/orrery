@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   altitudeAt,
+  keplerE,
   lensFactor,
   lensMap,
   lensUnmap,
   logStep,
   periodParts,
   scaleToFit,
+  timeTicks,
+  transferAt,
 } from './orbit-scene';
 
 describe('orbit-scene', () => {
@@ -54,5 +57,41 @@ describe('orbit-scene', () => {
   it('periods read in minutes under three hours, in hours above', () => {
     expect(periodParts(95.6)).toEqual({ value: 95.6, unit: 'min' });
     expect(periodParts(720)).toEqual({ value: 12, unit: 'h' });
+  });
+});
+
+describe('transfer geometry', () => {
+  const MU_SUN = 1.32712440018e11;
+  const AU = 149597870.7;
+  it("Kepler's equation round-trips", () => {
+    for (const e of [0, 0.2, 0.7, 0.95])
+      for (const M of [0.1, 1, 2.5, 3.1]) {
+        const E = keplerE(M, e);
+        expect(E - e * Math.sin(E)).toBeCloseTo(M, 10);
+      }
+  });
+
+  it('a Hohmann flight starts at the departure orbit and ends at the target half a period on', () => {
+    const r1 = AU;
+    const r2 = 1.524 * AU;
+    const a = (r1 + r2) / 2;
+    const half = Math.PI * Math.sqrt(a ** 3 / MU_SUN);
+    expect(transferAt(0, r1, r2, MU_SUN).rKm).toBeCloseTo(r1, -1);
+    const end = transferAt(half, r1, r2, MU_SUN);
+    expect(end.rKm).toBeCloseTo(r2, -1);
+    expect(Math.abs(end.nu)).toBeCloseTo(Math.PI, 6);
+    // Earth to Mars leaves at about 32.7 km/s heliocentric (proposals v2 §2.6)
+    expect(transferAt(0, r1, r2, MU_SUN).speedKms).toBeCloseTo(32.7, 1);
+  });
+
+  it('an inward flight starts at apoapsis', () => {
+    const start = transferAt(0, 1.524 * AU, AU, MU_SUN);
+    expect(start.rKm).toBeCloseTo(1.524 * AU, -1);
+  });
+
+  it('ticks: hours for a 5-hour climb, 30 days for a 259-day cruise', () => {
+    expect(timeTicks(5.3 * 3600)).toMatchObject({ unit: 'h', stepS: 3600 });
+    expect(timeTicks(259 * 86400)).toMatchObject({ unit: 'd', stepS: 30 * 86400 });
+    expect(timeTicks(5 * 86400)).toMatchObject({ unit: 'd', stepS: 86400 });
   });
 });

@@ -104,3 +104,53 @@ export function altitudeAt(distPx: number, pxPerKm: number, bodyKm: number): num
 export function periodParts(periodMin: number): { value: number; unit: 'min' | 'h' } {
   return periodMin < 180 ? { value: periodMin, unit: 'min' } : { value: periodMin / 60, unit: 'h' };
 }
+
+/** Eccentric anomaly E for mean anomaly M on an ellipse of eccentricity e < 1 (Newton). */
+export function keplerE(M: number, e: number): number {
+  let E = e < 0.8 ? M : Math.PI;
+  for (let i = 0; i < 30; i += 1) {
+    const d = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+    E -= d;
+    if (Math.abs(d) < 1e-12) break;
+  }
+  return E;
+}
+
+/**
+ * Where a Hohmann transfer is `tS` seconds after its departure burn: the true anomaly (from
+ * periapsis), the distance from the primary and the speed (vis-viva). A transfer that leaves the
+ * outer orbit starts at apoapsis, so its clock starts half a period on.
+ */
+export function transferAt(
+  tS: number,
+  r1Km: number,
+  r2Km: number,
+  muKm3s2: number,
+): { nu: number; rKm: number; speedKms: number } {
+  const rp = Math.min(r1Km, r2Km);
+  const ra = Math.max(r1Km, r2Km);
+  const a = (rp + ra) / 2;
+  const e = (ra - rp) / (ra + rp);
+  const n = Math.sqrt(muKm3s2 / a ** 3);
+  const M = n * tS + (r1Km > r2Km ? Math.PI : 0);
+  const E = keplerE(M, e);
+  const nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2));
+  const rKm = a * (1 - e * Math.cos(E));
+  return { nu, rKm, speedKms: Math.sqrt(muKm3s2 * (2 / rKm - 1 / a)) };
+}
+
+/**
+ * Tick spacing along a flight of `tofS` seconds: 4 to 10 ticks at a step a reader can count in
+ * (hours under two days, else 1, 2, 5, 10, 20, 30, 50 or 100 days).
+ */
+export function timeTicks(tofS: number): { stepS: number; unit: 'h' | 'd'; per: number } {
+  const day = 86400;
+  if (tofS < 2 * day) {
+    const hours = [1, 2, 3, 6, 12];
+    const h = hours.find((x) => tofS / (x * 3600) <= 10) ?? 12;
+    return { stepS: h * 3600, unit: 'h', per: 3600 };
+  }
+  const days = [1, 2, 5, 10, 20, 30, 50, 100, 200, 500, 1000];
+  const d = days.find((x) => tofS / (x * day) <= 10) ?? 1000;
+  return { stepS: d * day, unit: 'd', per: day };
+}

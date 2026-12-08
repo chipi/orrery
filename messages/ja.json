@@ -4117,5 +4117,15 @@
   "lab_fig_orbit_handle_aria": "軌道高度",
   "lab_fig_orbits_per_day": "1日あたりの周回数",
   "lab_fig_to_scale": "軌道と惑星は縮尺どおり",
-  "lab_fig_inset": "拡大図 ×{k}"
+  "lab_fig_inset": "拡大図 ×{k}",
+  "lab_fig_transfer_title": "遷移：2つの軌道をつなぐ半楕円",
+  "lab_fig_scale_helio": "軌道は縮尺どおり。太陽と惑星は違います",
+  "lab_fig_elapsed": "出発からの時間",
+  "lab_fig_distance": "{body}からの距離",
+  "lab_fig_speed": "速度",
+  "lab_fig_lead": "出発時の目標の先行角",
+  "lab_fig_scrub_aria": "遷移中の時刻",
+  "lab_fig_transfer_hint": "飛行に沿ってスライドしてください。目盛りは等間隔の時刻です。",
+  "lab_fig_at_arrival": "到着時の{body}",
+  "lab_fig_at_departure": "出発時の{body}"
 }

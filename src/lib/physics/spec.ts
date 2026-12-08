@@ -205,6 +205,18 @@ export type FigureSpec = FigureBase &
         bodies: { labelKey: string; at: Vec2 }[];
         arc: Vec2[];
         marks: Annotation[];
+        // Additive, all optional (2026-12-08, Lab plan step 5): the transfer in real units, so the
+        // figure draws it to scale, ticks equal times along it and scrubs through the flight.
+        r1Km?: number; // departure orbit radius
+        r2Km?: number; // target orbit radius
+        muKm3s2?: number; // the primary's GM
+        tofDays?: number;
+        dv1Kms?: number;
+        dv2Kms?: number;
+        primaryRadiusKm?: number; // the primary, drawn to scale in the geocentric frame
+        primaryLabelKey?: string;
+        departLabelKey?: string; // the planets, in the heliocentric frame
+        arriveLabelKey?: string;
       }
     // `tofDays` = Time-of-Flight (the kernel grid rows are TOF, not arrival dates).
     // Porkchop: `grid` is the shaded field ([tof row][departure col], NaN where Lambert has no

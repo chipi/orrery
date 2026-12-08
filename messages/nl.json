@@ -4117,5 +4117,15 @@
   "lab_fig_orbit_handle_aria": "Baanhoogte",
   "lab_fig_orbits_per_day": "Banen per dag",
   "lab_fig_to_scale": "Banen en planeet op schaal",
-  "lab_fig_inset": "inzet ×{k}"
+  "lab_fig_inset": "inzet ×{k}",
+  "lab_fig_transfer_title": "De transfer: een halve ellips tussen twee banen",
+  "lab_fig_scale_helio": "Banen op schaal; Zon en planeten niet",
+  "lab_fig_elapsed": "Tijd sinds vertrek",
+  "lab_fig_distance": "Afstand tot {body}",
+  "lab_fig_speed": "Snelheid",
+  "lab_fig_lead": "Doel voorop bij vertrek",
+  "lab_fig_scrub_aria": "Tijd langs de transfer",
+  "lab_fig_transfer_hint": "Schuif langs de vlucht; streepjes markeren gelijke tijden.",
+  "lab_fig_at_arrival": "{body} bij aankomst",
+  "lab_fig_at_departure": "{body} bij vertrek"
 }

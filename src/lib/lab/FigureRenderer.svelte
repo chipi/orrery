@@ -74,7 +74,7 @@
   {#await import('./TransferEllipseCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}
-    <Fig {figure} {t} {ariaLabelKey} />
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
   {/await}
 {:else if figure.kind === 'moon-phase'}
   {#await import('./MoonPhaseCanvas.svelte')}

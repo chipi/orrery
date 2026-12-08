@@ -442,6 +442,26 @@ test.describe('/lab step 5 orbit (2026-12-08)', () => {
   });
 });
 
+test.describe('/lab step 5 transfer (2026-12-08)', () => {
+  test('Earth to Mars: to scale, Mars 44° ahead at departure, and the scrub moves the craft', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=get-to-mars');
+    const fig = page.locator('figure.ff:has(.te-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute(
+      'aria-label',
+      /1 AU → 1\.52 AU, 259 d\. .*Target ahead at departure 44\.4°/,
+    );
+    const scrub = fig.locator('.te-scrub');
+    await scrub.fill('0');
+    await expect(fig.locator('.ff__readouts')).toContainText('0 d');
+    await scrub.fill('1');
+    await expect(fig.locator('.ff__readouts')).toContainText('259 d');
+    await expect(fig.locator('.ff__readouts')).toContainText('1.52 AU');
+  });
+});
+
 test.describe('/lab step 4 curves (2026-12-08)', () => {
   test("the rocket equation carries Apollo 11's three burns, on the plot and in the readouts", async ({
     page,

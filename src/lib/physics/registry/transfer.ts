@@ -127,6 +127,15 @@ export const interplanetaryTransfer: FormulaDef<{ depart: string; arrive: string
         assumptions: ['lab.assume.coplanar', 'lab.assume.circular-orbits'],
         bodies: [{ labelKey: 'lab.body.sun', at: { x: 0, y: 0 } }],
         arc,
+        r1Km: d.orbitRadiusKm,
+        r2Km: a.orbitRadiusKm,
+        muKm3s2: MU_SUN_KM3_S2,
+        tofDays: h.tofS / 86400,
+        dv1Kms: h.dv1Kms,
+        dv2Kms: h.dv2Kms,
+        primaryLabelKey: 'lab.body.sun',
+        departLabelKey: `lab.body.${depart}`,
+        arriveLabelKey: `lab.body.${arrive}`,
         // Role-based burn labels (departure = the planet you leave, arrival = the target),
         // correct for an inward transfer (e.g. Earth→Venus) too (review M2 MINOR-2).
         marks: [

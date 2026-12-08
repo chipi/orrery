@@ -262,6 +262,14 @@ export const hohmannFormula: FormulaDef<{ r1Km: number; r2Km: number; body: stri
         assumptions: ['lab.assume.coplanar', 'lab.assume.ideal-no-losses'],
         bodies: [{ labelKey: 'lab.body.primary', at: { x: 0, y: 0 } }],
         arc,
+        r1Km,
+        r2Km,
+        muKm3s2: b.muKm3s2,
+        tofDays: h.tofS / 86400,
+        dv1Kms: h.dv1Kms,
+        dv2Kms: h.dv2Kms,
+        primaryRadiusKm: b.rKm,
+        primaryLabelKey: `lab.body.${body}`,
         // Label by ROLE (departure at r1, arrival at r2), not by position — so a lowering
         // transfer (r1 > r2) still names the burns correctly (review M2 MINOR-2). Perigee is
         // at +x (rp), apogee at −x (ra); the departure orbit sits at whichever r1 is.

@@ -4117,5 +4117,15 @@
   "lab_fig_orbit_handle_aria": "궤도 고도",
   "lab_fig_orbits_per_day": "하루 공전 횟수",
   "lab_fig_to_scale": "궤도와 행성은 축척대로",
-  "lab_fig_inset": "확대 삽입도 ×{k}"
+  "lab_fig_inset": "확대 삽입도 ×{k}",
+  "lab_fig_transfer_title": "전이: 두 궤도 사이의 반 타원",
+  "lab_fig_scale_helio": "궤도는 축척대로, 태양과 행성은 아님",
+  "lab_fig_elapsed": "출발 후 시간",
+  "lab_fig_distance": "{body}로부터의 거리",
+  "lab_fig_speed": "속도",
+  "lab_fig_lead": "출발 시 목표의 앞선 각도",
+  "lab_fig_scrub_aria": "전이 중 시간",
+  "lab_fig_transfer_hint": "비행을 따라 밀어 보십시오. 눈금은 같은 시간 간격입니다.",
+  "lab_fig_at_arrival": "도착 시 {body}",
+  "lab_fig_at_departure": "출발 시 {body}"
 }

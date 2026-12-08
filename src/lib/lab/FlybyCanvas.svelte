@@ -6,13 +6,13 @@
   the planet's velocity, then v∞ before and after added tip to tail, so the craft's velocity
   before and after and the speed gained read off directly; the circle of every v∞ the flyby could
   leave with shows the 2·v∞ ceiling at its far side. A log slider sets the closest approach;
-  Voyager 2's (R19) is ticked on its scale.
+  Voyager 2's (R27, JPL Horizons) is ticked on its scale.
 -->
 <script lang="ts">
   import { untrack } from 'svelte';
   import type { FigureSpec } from '$lib/physics/spec';
   import { getLocale } from '$lib/paraglide/runtime';
-  import { REFERENCE_CASES } from '$lib/physics/reference-cases';
+  import { REF_SOURCES, REFERENCE_CASES } from '$lib/physics/reference-cases';
   import { fidelityLabel, figureRoles, rgbOf } from './figure-style';
   import { mountScene, sceneFont, type Scene, type SceneSize } from './hero-canvas';
   import { fmtNumber, ltr } from './figure-format';
@@ -40,8 +40,10 @@
   const kms = (v: number): string => `${fmtNumber(v, locale)} km/s`;
   const planet = $derived(t(figure.planetLabelKey ?? 'lab.body.jupiter'));
   const V2 = REFERENCE_CASES.voyager2Jupiter.values;
-  const voyagerRadii =
-    (V2.closestApproachAltitude.value + V2.jupiterMeanRadius.value) / V2.jupiterMeanRadius.value;
+  // in the slider's own radii (the figure's planet radius), so the tick and the slider agree
+  const voyagerRadii = $derived(
+    figure.planetRadiusKm ? V2.closestApproachRange.value / figure.planetRadiusKm : null,
+  );
 
   // the closest-approach slider: log scale, 1000 steps
   const drag = $derived(figure.drag);
@@ -60,6 +62,9 @@
     [
       t('lab.fig.scale-flyby'),
       `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
+      ...(canDrag && drag && voyagerRadii !== null
+        ? [t('lab.fig.reference', { source: REF_SOURCES.R27.title })]
+        : []),
     ].join(' · '),
   );
   const assumptionsText = $derived(
@@ -367,15 +372,17 @@
         ctx.stroke();
         ctx.fillText(fmtNumber(v === 1.05 ? 1 : v, locale), X(v), y - 2);
       }
-      const vx = X(voyagerRadii);
-      ctx.strokeStyle = r.cool;
-      ctx.beginPath();
-      ctx.moveTo(vx, y - 26);
-      ctx.lineTo(vx, y + 5);
-      ctx.stroke();
-      ctx.fillStyle = r.cool;
-      ctx.textAlign = 'left';
-      ctx.fillText(t('lab.ref.voyager2'), vx + 4, y - 16);
+      if (voyagerRadii !== null) {
+        const vx = X(voyagerRadii);
+        ctx.strokeStyle = r.cool;
+        ctx.beginPath();
+        ctx.moveTo(vx, y - 26);
+        ctx.lineTo(vx, y + 5);
+        ctx.stroke();
+        ctx.fillStyle = r.cool;
+        ctx.textAlign = 'left';
+        ctx.fillText(t('lab.ref.voyager2'), vx + 4, y - 16);
+      }
     }
   }
 

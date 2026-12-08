@@ -33,3 +33,24 @@ describe("Voyager 2's flybys from JPL Horizons", () => {
     }
   });
 });
+
+describe("Voyager 2's closest approaches (Horizons, planet-centred)", () => {
+  it('each lies outside the planet and on the encounter day', () => {
+    const R: Record<string, number> = {
+      jupiter: 71492,
+      saturn: 60268,
+      uranus: 25559,
+      neptune: 24764,
+    };
+    for (const f of VOYAGER2_FLYBYS) {
+      expect(f.closestKm).toBeGreaterThan(R[f.planet]);
+      expect(f.closestUtc.slice(0, 10)).toBe(f.encounter);
+    }
+  });
+
+  it('Jupiter: about 721,000 km from the centre, about 650,000 km above the cloud tops', () => {
+    const j = VOYAGER2_FLYBYS.find((f) => f.planet === 'jupiter')!;
+    expect(j.closestKm).toBeGreaterThan(715_000);
+    expect(j.closestKm).toBeLessThan(728_000);
+  });
+});

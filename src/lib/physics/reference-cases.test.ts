@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   APOLLO11_ASCENT,
+  EQUATORIAL_RADIUS_SOURCE,
   REFERENCE_CASES,
   REF_SOURCES,
   ascentPointSi,
@@ -24,6 +25,7 @@ describe('reference cases', () => {
     const used = new Set([
       ...all().map(([, , v]) => v.source),
       ...APOLLO11_ASCENT.map((p) => p.source),
+      EQUATORIAL_RADIUS_SOURCE,
     ]);
     for (const id of Object.keys(REF_SOURCES)) expect(used.has(id as never), id).toBe(true);
   });

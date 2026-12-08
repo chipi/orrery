@@ -2,10 +2,13 @@
  * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
  * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
  * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
- * from such a value, and says which. Ids R1–R26 are the proposal's reference ledger
+ * from such a value, and says which. Ids R1–R27 (R19, a secondary source, retired) are the proposal's reference ledger
  * (docs/wip/2026-12-07-0.9.13/lab-visuals/proposals-v2.md §6). Numbers only: no imagery from any
  * source is used (operator rule, 2026-12-07).
  */
+import { VOYAGER2_FLYBYS } from './voyager2-flybys.data';
+
+const V2_JUPITER = VOYAGER2_FLYBYS.find((f) => f.planet === 'jupiter')!;
 
 export interface RefSource {
   title: string;
@@ -85,10 +88,10 @@ export const REF_SOURCES = {
     url: 'https://www.jpl.nasa.gov/news/press_kits/mars_2020/launch/quick_facts/',
     primary: true,
   },
-  R19: {
-    title: 'Wikipedia, Voyager 2',
-    url: 'https://en.wikipedia.org/wiki/Voyager_2',
-    primary: false,
+  R27: {
+    title: 'JPL Horizons, Voyager 2 (spacecraft -32) trajectory',
+    url: 'https://ssd.jpl.nasa.gov/horizons/',
+    primary: true,
   },
 } as const satisfies Record<string, RefSource>;
 
@@ -273,8 +276,9 @@ export const REFERENCE_CASES = {
     labelKey: 'lab.ref.voyager2',
     date: '1979-07-09',
     values: {
-      closestApproachAltitude: { value: 570000, unit: 'km', source: 'R19' },
-      jupiterMeanRadius: { value: 69911, unit: 'km', source: 'R16' },
+      // from Jupiter's centre at 1979-07-09T22:30Z (Horizons, one-minute step); the 570,000 km
+      // "altitude" it replaced (Wikipedia) put the tick a radius too close
+      closestApproachRange: { value: V2_JUPITER.closestKm, unit: 'km', source: 'R27' },
     },
   },
   mareTranquillitatis: {
@@ -327,6 +331,7 @@ export const ascentPointSi = (
  * the body tables carry (Earth: 6,378.1366 against 6,371.0084 km; the 7 km difference is why
  * geostationary read 35,793 km instead of 35,786).
  */
+export const EQUATORIAL_RADIUS_SOURCE = 'R16' satisfies RefSourceId;
 export const EQUATORIAL_RADIUS_KM: Readonly<Record<string, number>> = {
   mercury: 2440.53,
   venus: 6051.8,

@@ -182,3 +182,17 @@ describe('solveLambert — semi-latus rectum p (vector-v∞ decomposition suppor
     }
   });
 });
+
+describe('solveLambert at the minimum-energy time', () => {
+  it('solves the exact Hohmann half-period of a 180° transfer (the min-energy ellipse)', () => {
+    const mu = 398600.4418;
+    const r1: [number, number] = [-6578, 0];
+    const r2: [number, number] = [372124.75, 0];
+    const a = (6578 + 372124.75) / 2;
+    const tof = Math.PI * Math.sqrt(a ** 3 / mu);
+    const res =
+      solveLambert(r1, r2, tof, mu, 2e6) ?? solveLambert(r1, r2, tof, mu, 2e6, { highPath: true });
+    expect(res).not.toBeNull();
+    expect(res!.v1).toBeCloseTo(Math.sqrt(mu * (2 / 6578 - 1 / a)), 6);
+  });
+});

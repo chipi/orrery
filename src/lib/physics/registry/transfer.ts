@@ -446,15 +446,21 @@ export const cislunarTransfer: FormulaDef<Record<string, never>> = {
     // Self-consistent Hohmann TOF + Moon distance: the arrival distance depends on the flight
     // time (elliptical lunar orbit), and the flight time depends on the distance. Iterate to
     // convergence against the SAME ephemeris geoTransferDv solves against, so the drawn ellipse's
-    // apogee, the TOF, and the reported Δv are one transfer (review A1).
+    // apogee, the TOF, and the reported Δv are one transfer (review A1). Iterate until they agree:
+    // a fixed four passes left the time from the previous distance, a ~20 s (~4 km) miss.
+    const halfPeriodDays = (rMoon: number): number => {
+      const a = (rLeo + rMoon) / 2;
+      return (Math.PI * Math.sqrt((a * a * a) / MU_EARTH_KM3_S2)) / 86400;
+    };
     let moonDist = MOON_ORBIT_RADIUS_KM;
-    let tofDays = 0;
-    for (let i = 0; i < 4; i += 1) {
-      const a = (rLeo + moonDist) / 2;
-      tofDays = (Math.PI * Math.sqrt((a * a * a) / MU_EARTH_KM3_S2)) / 86400;
-      const r2 = moonEclipticXYKm(EPOCH_JD + tofDays);
-      moonDist = Math.hypot(r2[0], r2[1]);
+    for (let i = 0; i < 50; i += 1) {
+      const r2 = moonEclipticXYKm(EPOCH_JD + halfPeriodDays(moonDist));
+      const next = Math.hypot(r2[0], r2[1]);
+      const done = Math.abs(next - moonDist) < 1e-3;
+      moonDist = next;
+      if (done) break;
     }
+    const tofDays = halfPeriodDays(moonDist);
     const gt = geoTransferDv(0, tofDays);
     if (!gt.feasible) {
       const values: Record<string, Quantity> = {};

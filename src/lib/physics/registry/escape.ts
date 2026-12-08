@@ -1,5 +1,6 @@
 /** "Leave the solar system" formulas: solar escape velocity, heliocentric escape Δv, Oberth departure, gravity assists. */
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
+import { logSpace } from '../util/log-space';
 import { circularVelocityKms, escapeVelocityKms } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
 import { MU_SUN_KM3_S2, AU_TO_KM } from '../util/constants';
@@ -50,7 +51,7 @@ export const solarEscapeVelocity: FormulaDef<{ distanceAu: number }> = {
     }
     const vEsc = escapeVelocityKms(distanceAu * AU_TO_KM, MU_SUN_KM3_S2);
     const points: Vec2[] = [];
-    for (let au = 0.2; au <= 30.001; au += 0.5) {
+    for (const au of logSpace(0.2, 30, 80)) {
       points.push({ x: au, y: escapeVelocityKms(au * AU_TO_KM, MU_SUN_KM3_S2) });
     }
     return {

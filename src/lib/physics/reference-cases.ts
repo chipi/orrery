@@ -207,3 +207,21 @@ export const REFERENCE_CASES = {
 } as const satisfies Record<string, RefCase>;
 
 export type RefCaseId = keyof typeof REFERENCE_CASES;
+
+/**
+ * Equatorial radii (km) as printed in R16 (JPL SSD, Planetary Physical Parameters). A stationary
+ * orbit's height is measured above the equator, so it subtracts this radius, not the mean radius
+ * the body tables carry (Earth: 6,378.1366 against 6,371.0084 km; the 7 km difference is why
+ * geostationary read 35,793 km instead of 35,786).
+ */
+export const EQUATORIAL_RADIUS_KM: Readonly<Record<string, number>> = {
+  mercury: 2440.53,
+  venus: 6051.8,
+  earth: 6378.1366,
+  mars: 3396.19,
+  jupiter: 71492,
+  saturn: 60268,
+  uranus: 25559,
+  neptune: 24764,
+  pluto: 1188.3,
+};

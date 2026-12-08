@@ -21,6 +21,7 @@
     axisTicks,
     overlaps,
     placeLabel,
+    placeOnRule,
     snapInput,
     valueAt,
     type Box,
@@ -54,7 +55,12 @@
 
   // Big SI values read in a prefixed unit (1,470,000 N -> 1.47 MN; 17,200 kg -> 17.2 t), so tick
   // labels stay short and the axis title carries the unit.
-  function axisUnit(unit: string, e: Extent, labelKey: string): { div: number; unit: string } {
+  type AxisUnit = { div: number; unit: string; mixed?: boolean };
+  function axisUnit(unit: string, e: Extent, labelKey: string, scale?: 'linear' | 'log'): AxisUnit {
+    // a log length axis across the metre/kilometre line names each tick in its own unit
+    // (10 m, 1 km, 100 km), not 0.001 km at the bottom
+    if (unit === 'm' && scale === 'log' && e.min < 1000 && e.max >= 1e4)
+      return { div: 1, unit: '', mixed: true };
     // the localized axis label names the unit more exactly than the kernel's (°/day, not deg; g;
     // hours) and in the reader's language; only a prefixed big unit (kN, t, above) overrides it
     const named = /\(([^)]*)\)\s*$/.exec(t(labelKey))?.[1];
@@ -69,7 +75,7 @@
     return { div: 1, unit: prettyUnit(unit) };
   }
   // An axis label that already names its unit ("Δv (km/s)") keeps it; otherwise the unit is added.
-  function axisTitle(labelKey: string, unit: { div: number; unit: string }): string {
+  function axisTitle(labelKey: string, unit: AxisUnit): string {
     const label = t(labelKey);
     if (!unit.unit) return label;
     if (/\(.*\)/.test(label))
@@ -111,12 +117,20 @@
     if (yCount) return { min: 0, max: Math.max(2, Math.ceil(e.max) + 1) };
     // a linear axis whose data starts near zero starts at zero, so heights compare honestly
     if (yScale !== 'log' && e.min > 0 && e.min < (e.max - e.min) * 0.5) e.min = 0;
+    // a ruled-out band just under the data (below the horizon under an altitude that touches
+    // zero) gets room to be seen and named: at least 14% of the axis
+    if (yScale !== 'log')
+      for (const reg of figure.regions ?? []) {
+        const band = (e.max - e.min) * 0.14;
+        if (reg.axis === 'y' && reg.from < e.min && reg.to >= e.min - 1e-9 && reg.to < e.min + band)
+          e.min = Math.max(reg.from, reg.to - band);
+      }
     // headroom over the highest point, for its marker and label
     if (yScale !== 'log') e.max += (e.max - e.min) * 0.08;
     return e;
   });
-  const xUnit = $derived(axisUnit(figure.x.units, xExt, figure.x.labelKey));
-  const yUnit = $derived(axisUnit(figure.y.units, yExt, figure.y.labelKey));
+  const xUnit = $derived(axisUnit(figure.x.units, xExt, figure.x.labelKey, xScale));
+  const yUnit = $derived(axisUnit(figure.y.units, yExt, figure.y.labelKey, yScale));
 
   const opMark = $derived((figure.marks ?? []).find((m) => OPERATING.has(m.labelKey)));
   const otherMarks = $derived((figure.marks ?? []).filter((m) => !OPERATING.has(m.labelKey)));
@@ -132,8 +146,17 @@
 
   // a degree sign hugs its number (51.6°); every other unit is spaced (7.79 km/s)
   const sep = (u: string): string => (!u ? '' : u === '°' ? u : ` ${u}`);
-  const xText = (v: number): string => `${fmtNumber(v / xUnit.div, locale)}${sep(xUnit.unit)}`;
-  const yText = (v: number): string => `${fmtNumber(v / yUnit.div, locale)}${sep(yUnit.unit)}`;
+  // a tick's number (a mixed metre/kilometre axis names its unit on every tick)
+  const tickText = (v: number, u: AxisUnit): string =>
+    u.mixed
+      ? Math.abs(v) >= 1000
+        ? `${fmtNumber(v / 1000, locale)} km`
+        : `${fmtNumber(v, locale)} m`
+      : fmtNumber(v / u.div, locale);
+  const xText = (v: number): string =>
+    xUnit.mixed ? tickText(v, xUnit) : `${tickText(v, xUnit)}${sep(xUnit.unit)}`;
+  const yText = (v: number): string =>
+    yUnit.mixed ? tickText(v, yUnit) : `${tickText(v, yUnit)}${sep(yUnit.unit)}`;
 
   const title = $derived(
     t('lab.fig.curve-title', {
@@ -209,10 +232,7 @@
     ctx.font = sceneFont(11);
     const xTicks = axisTicks(xExt, xScale, w, 70);
     const yTicks = axisTicks(yExt, yScale, h, 34).filter((v) => !yCount || Number.isInteger(v));
-    const yLabelW = Math.max(
-      ...yTicks.map((v) => ctx.measureText(fmtNumber(v / yUnit.div, locale)).width),
-      10,
-    );
+    const yLabelW = Math.max(...yTicks.map((v) => ctx.measureText(tickText(v, yUnit)).width), 10);
     const left = Math.ceil(yLabelW) + 12;
     const right = w - 12;
     const top = 22; // the y-axis title sits above the plot
@@ -271,7 +291,7 @@
         : onRight
           ? Math.max(left + 2, box.x + box.w - 4 - tw)
           : Math.min(box.x + 4, right - tw - 2);
-      const ly = reg.axis === 'x' ? top + 4 : box.y + 4;
+      const ly = reg.axis === 'x' ? top + 4 : box.h >= 18 ? box.y + 4 : Math.max(top, box.y - 16);
       ctx.fillStyle = 'rgba(4,4,12,0.75)'; // a3-keep: Lab figure ground under a region name
       ctx.fillRect(lx - 2, ly - 1, tw + 4, 14);
       ctx.fillStyle = r.danger;
@@ -305,12 +325,12 @@
     ctx.font = sceneFont(11);
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    for (const v of yTicks) ctx.fillText(fmtNumber(v / yUnit.div, locale), left - 6, Y(v));
+    for (const v of yTicks) ctx.fillText(tickText(v, yUnit), left - 6, Y(v));
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     let lastRight = -Infinity;
     for (const v of xTicks) {
-      const text = fmtNumber(v / xUnit.div, locale);
+      const text = tickText(v, xUnit);
       const tw = ctx.measureText(text).width;
       const cx = Math.max(left + tw / 2, Math.min(right - tw / 2, X(v)));
       if (cx - tw / 2 < lastRight + 6) continue; // never two tick labels on top of each other
@@ -428,8 +448,13 @@
     });
 
     // Flown cases: every rule, guide and diamond first, then the names, so no line crosses a name.
-    const refLabels: { text: string; at: { x: number; y: number }; color: string; up: boolean }[] =
-      [];
+    const refLabels: {
+      text: string;
+      at: { x: number; y: number };
+      color: string;
+      up: boolean;
+      rule?: boolean;
+    }[] = [];
     ctx.lineWidth = 1.5;
     for (const ref of figure.refs ?? []) {
       ctx.strokeStyle = r.text;
@@ -446,7 +471,13 @@
         ctx.restore();
         diamond(right - 6, y);
         taken.push({ x: right - 12, y: y - 6, w: 12, h: 12 });
-        refLabels.push({ text: refText(ref), at: { x: right - 6, y }, color: r.cool, up: false });
+        refLabels.push({
+          text: refText(ref),
+          at: { x: right - 6, y },
+          color: r.cool,
+          up: false,
+          rule: true,
+        });
       } else if (ref.x !== undefined && ref.y === undefined) {
         // a tick on the x axis with a dotted guide up the plot; names stack upward from it
         const x = X(ref.x);
@@ -470,7 +501,12 @@
         refLabels.push({ text: refText(ref), at: { x, y }, color: r.text, up: false });
       }
     }
-    for (const l of refLabels) {
+    // rules from the lowest up, so stacked names read in the rules' order
+    const ordered = [
+      ...refLabels.filter((l) => !l.rule),
+      ...refLabels.filter((l) => l.rule).sort((p, q) => q.at.y - p.at.y),
+    ];
+    for (const l of ordered) {
       if (l.up) {
         // an x tick's name runs up its own guide, on its right: no width to find, no neighbour to mistake
         const tw = ctx.measureText(l.text).width;
@@ -496,10 +532,18 @@
         ctx.fillText(text, 0, 1);
         ctx.restore();
         taken.push(boxAt(base));
-      } else if (!label(l.text, l.at, l.color)) {
-        // a rule crowded at its right end takes its name at the left end
-        label(l.text, { x: left + 4, y: l.at.y }, l.color);
-      }
+      } else if (l.rule) {
+        // along its own rule, above or below it, sliding left past a crowded right end
+        const b = placeOnRule(
+          l.at.y,
+          ctx.measureText(l.text).width + 6,
+          15,
+          bounds,
+          taken,
+          ordered.filter((o) => o.rule && o !== l).map((o) => o.at.y),
+        );
+        if (b) paint(b, l.text, l.color);
+      } else label(l.text, l.at, l.color);
     }
 
     // Other named points: hollow rings.

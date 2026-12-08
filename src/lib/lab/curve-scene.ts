@@ -152,3 +152,38 @@ export function placeLabel(
   }
   return null;
 }
+
+/**
+ * A name for a horizontal rule at height `y`: hugging the rule, just above it or just below,
+ * from its right end leftward, then stacked a row or two up, so close rules (Apollo 11's LOI-1 and
+ * TEI, 0.11 km/s apart) each keep their name instead of the second one being crowded out.
+ */
+export function placeOnRule(
+  y: number,
+  w: number,
+  h: number,
+  bounds: Box,
+  taken: Box[],
+  // the other rules' heights: a name never lies across a rule more than a row from its own, where
+  // it would read as that rule's
+  rules: number[] = [],
+  step = 16,
+): Box | null {
+  // hugging the rule first (above, then below); then a row or two higher, so two rules a few
+  // pixels apart stack their names in the order of the rules (callers place the lower one first)
+  for (const k of [0, 1, 2])
+    for (let x = bounds.x + bounds.w - w - 14; x >= bounds.x; x -= step)
+      for (const by of k === 0 ? [y - h - 1, y + 1] : [y - h - 1 - k * (h + 1)]) {
+        const b = { x, y: by, w, h };
+        if (
+          b.y >= bounds.y &&
+          b.y + b.h <= bounds.y + bounds.h &&
+          !taken.some((t) => overlaps(t, b)) &&
+          !rules.some((r) => Math.abs(r - y) > h && r > b.y && r < b.y + b.h)
+        ) {
+          taken.push(b);
+          return b;
+        }
+      }
+  return null;
+}

@@ -4106,5 +4106,7 @@
   "lab_ref_a11_loi": "Apollo 11 LOI-1",
   "lab_ref_a11_tei": "Apollo 11 TEI",
   "lab_ref_artemis1": "Artemis I",
-  "lab_ref_iss": "国际空间站"
+  "lab_ref_iss": "国际空间站",
+  "lab_series_dv_needed": "所需 Δv",
+  "lab_region_bounce_escapes": "反弹逃逸：无最高点"
 }

@@ -444,6 +444,7 @@
         blockedMessage={v.message}
         onInput={(key, value) => setInput(i, key, value)}
         referenceCase={cell.referenceCase}
+        flownCases={cell.flownCases}
       />
     </div>
   {/if}

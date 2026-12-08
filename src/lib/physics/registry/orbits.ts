@@ -1,5 +1,6 @@
 /** Orbit and launch-site formulas: circular/vis-viva velocity, Hohmann transfer, launch-site rotation bonus, the reach-orbit verdict. */
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
+import { logSpace } from '../util/log-space';
 import { circularVelocityKms, visVivaKms, hohmannTransfer } from '../mechanics/orbits';
 import { locationModel, rotationVelocityKms } from '../util/location';
 import { MOON_ORBIT_RADIUS_KM } from '../util/constants';
@@ -54,7 +55,7 @@ export const orbitalVelocity: FormulaDef<{ altitudeKm: number; body: string }> =
     }
     const v = circularVelocityKms(b.rKm + altitudeKm, b.muKm3s2);
     const points: Vec2[] = [];
-    for (let alt = 100; alt <= 40000.001; alt += 800) {
+    for (const alt of logSpace(100, 40000, 80)) {
       points.push({ x: alt, y: circularVelocityKms(b.rKm + alt, b.muKm3s2) });
     }
     return {

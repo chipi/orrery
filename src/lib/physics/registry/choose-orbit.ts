@@ -1,5 +1,7 @@
 /** "Choose an orbit" formulas: regimes, geostationary altitude, signal latency, sun-synchronous, frozen orbit, coverage, launch azimuth. */
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
+import { EQUATORIAL_RADIUS_KM } from '../reference-cases';
+import { logSpace } from '../util/log-space';
 import { circularVelocityKms, orbitalPeriodS } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
 import { MU_EARTH_KM3_S2, R_EARTH_KM } from '../util/constants';
@@ -152,14 +154,16 @@ export const geostationaryAltitude: FormulaDef<{ body: string }> = {
     // the two formulas agree to the km (review G10 MINOR-2).
     const T = body === 'earth' ? SIDEREAL_DAY_MIN * 60 : Math.abs(loc.rotationHours) * 3600;
     const a = Math.cbrt((loc.muKm3s2 * T * T) / (4 * Math.PI * Math.PI));
-    const altitudeKm = a - loc.rKm;
+    // above the equator: the equatorial radius (R16), where the table has one
+    const rEqKm = EQUATORIAL_RADIUS_KM[body] ?? loc.rKm;
+    const altitudeKm = a - rEqKm;
     // curve: stationary altitude vs day length (faster spin → lower ring).
     const points: Vec2[] = [];
     for (let h = 6; h <= 48.001; h += 1) {
       const Th = h * 3600;
       points.push({
         x: h,
-        y: Math.cbrt((loc.muKm3s2 * Th * Th) / (4 * Math.PI * Math.PI)) - loc.rKm,
+        y: Math.cbrt((loc.muKm3s2 * Th * Th) / (4 * Math.PI * Math.PI)) - rEqKm,
       });
     }
     return {
@@ -224,7 +228,7 @@ export const signalLatency: FormulaDef<{ altitudeKm: number }> = {
     }
     const rtMs = ((2 * altitudeKm) / SPEED_OF_LIGHT_KMS) * 1000;
     const points: Vec2[] = [];
-    for (let alt = 200; alt <= 40000.001; alt += 1000) {
+    for (const alt of logSpace(200, 40000, 80)) {
       points.push({ x: alt, y: ((2 * alt) / SPEED_OF_LIGHT_KMS) * 1000 });
     }
     return {
@@ -459,7 +463,7 @@ export const constellationCoverage: FormulaDef<{ altitudeKm: number; minElevatio
     const lambda = lambdaAt(altitudeKm);
     const ring = Math.max(1, Math.ceil(180 / lambda));
     const points: Vec2[] = [];
-    for (let h = 300; h <= 40000.001; h += 500) {
+    for (const h of logSpace(300, 40000, 160)) {
       points.push({ x: h, y: Math.max(1, Math.ceil(180 / lambdaAt(h))) });
     }
     return {

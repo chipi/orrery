@@ -752,12 +752,11 @@ describe('G10 choose-an-orbit · regimes, geostationary, latency', () => {
     ).toBe(false);
   });
 
-  it('geostationary now uses the canonical 23.9345 h sidereal day (MINOR-2 fix): ~35,790 km above mean radius', () => {
-    // Sidereal day → semimajor 42,164 km; altitude subtracts Earth's mean radius (6,371),
-    // so ~35,793 km (the textbook 35,786 uses the equatorial radius — a separate choice).
-    expect(
-      compute('geostationary-altitude', { body: 'earth' }).values.altitudeKm.value,
-    ).toBeCloseTo(35793, -1);
+  it('geostationary: the canonical 23.9345 h sidereal day, measured above the equator (35,786 km)', () => {
+    // Sidereal day → semimajor 42,164 km; the height subtracts Earth's equatorial radius
+    // (6,378.1366 km, R16), giving the textbook 35,786 km. It read 35,793 above the mean radius.
+    const alt = compute('geostationary-altitude', { body: 'earth' }).values.altitudeKm.value;
+    expect(Math.abs(alt - 35786)).toBeLessThan(1);
   });
 });
 

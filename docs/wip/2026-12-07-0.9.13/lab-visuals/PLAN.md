@@ -102,9 +102,25 @@ the full gates. A step does not start until the one before it is green.
   previous curve to show).
 - **Route budget after the curve:** /lab is 117.9 of 118 KB. Moving the figure canvases behind a
   dynamic import is now the first task of step 5, not an option.
-- **Found, open:** `geostationary-altitude` subtracts Earth's MEAN radius (6,371 km) from the
-  synchronous radius, so it reads 35,793 km against the conventional 35,786 km (equatorial
-  radius). A kernel fix with its own source.
+- **Contact-sheet review (2026-12-08, operator: "fix first all of those things").** All 45 cards
+  shot at 393 px and reviewed; ten findings, all fixed:
+  - Staging: the point now sits on the capacity line at the stage count needed, with the Δv asked
+    for as a dashed "Δv needed" level (it plotted the asked Δv off the curve).
+  - Engine count and booster count: the curve's range follows the rocket (a dozen engines down to
+    one; a third of the core's limit up to ten boosters), not fixed 100 kN–8 MN and 50–3,000 t, so a
+    1.84 t rocket no longer sits alone on a flat line.
+  - Entry heating: the angle field runs to 90° (Huygens entered Titan near 65°) and the curve past
+    the goal's angle; the Earth entries (Apollo 11, Artemis I) are left off the Venus, Titan and
+    Jupiter cards (`GoalStep.flownCases: false`).
+  - Log axes sample log-spaced (`util/log-space.ts`): orbital and terminal velocity, solar escape,
+    signal latency, constellation coverage lose their corners.
+  - Below-the-horizon band: at least 14% of the axis when the data touches zero, named inside it.
+  - Close Δv rules (Apollo 11 LOI-1 and TEI) each keep a name: stacked in the rules' order, never
+    across a far rule (`placeOnRule`).
+  - Touchdown bounce: the escape cliff is a hatched "Rebound escapes: no apex" band, so a card set
+    past it shows why it has no point; a log length axis across 1 km names each tick (10 m, 1 km).
+  - Geostationary altitude subtracts the equatorial radius from R16 (`EQUATORIAL_RADIUS_KM`, Earth
+    6,378.1366 km): 35,786 km, was 35,793.
 
 Also scheduled, from section 4 decision 4 of the review page: an audit of how the 25 goal header
 illustrations (`static/images/illustrations`, `illustration.ts`) were made, against the "all our own

@@ -1,5 +1,6 @@
 /** Descent and landing formulas: descent burn, powered descent, entry steering, terminal velocity, soft-landing / airbag checks, touchdown. */
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
+import { logSpace } from '../util/log-space';
 import { poweredDescentDvKms } from '../mechanics/descent';
 import { MU_BODY_M3_S2, R_BODY_M } from '../descent/descent-physics-constants';
 import { terminalVelocityMs, SURFACE_DENSITY_KGM3 } from '../mechanics/atmosphere';
@@ -576,7 +577,7 @@ export const terminalVelocity: FormulaDef<{
     }
     const vt = terminalVelocityMs(massKg, loc.gMs2, rho, areaM2, cd);
     const points: Vec2[] = [];
-    for (let A = 1; A <= 400.001; A += 8) {
+    for (const A of logSpace(1, 400, 80)) {
       points.push({ x: A, y: terminalVelocityMs(massKg, loc.gMs2, rho, A, cd) });
     }
     return {
@@ -990,6 +991,19 @@ export const touchdownBounce: FormulaDef<{
         x: { labelKey: 'lab.axis.restitution', units: '' as const },
         y: { labelKey: 'lab.axis.height', units: 'm' as const, scale: 'log' as const },
         series: [{ points }],
+        // past e = v_esc / v_td the rebound leaves for good: hatched, so the cliff is drawn,
+        // and a point set in it is seen to be there
+        regions:
+          vEsc / touchdownMs < 1
+            ? [
+                {
+                  axis: 'x' as const,
+                  from: vEsc / touchdownMs,
+                  to: Math.max(0.95, restitution),
+                  labelKey: 'lab.region.bounce-escapes',
+                },
+              ]
+            : [],
         marks:
           vb < vEsc
             ? [

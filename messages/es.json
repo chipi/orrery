@@ -4106,5 +4106,7 @@
   "lab_ref_a11_loi": "Apollo 11 LOI-1",
   "lab_ref_a11_tei": "Apollo 11 TEI",
   "lab_ref_artemis1": "Artemis I",
-  "lab_ref_iss": "EEI"
+  "lab_ref_iss": "EEI",
+  "lab_series_dv_needed": "Δv necesaria",
+  "lab_region_bounce_escapes": "El rebote escapa: sin punto más alto"
 }

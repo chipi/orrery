@@ -146,7 +146,8 @@ export const entryHeating: FormulaDef<{
       kind: 'number',
       default: 3,
       min: 0.5,
-      max: 10,
+      // probes dive steeply (Huygens at Titan about 65°); a crewed Earth entry stays under 10°
+      max: 90,
       step: 0.5,
     },
     {
@@ -185,7 +186,9 @@ export const entryHeating: FormulaDef<{
     const energyMjkg = (0.5 * v * v) / 1e6;
     const peakG = (v * v * Math.sin(gamma)) / (2 * Math.E * H) / G0;
     const points: Vec2[] = [];
-    for (let deg = 0.5; deg <= 10.001; deg += 0.5) {
+    // to 10° (crewed entries), or past a steep probe's angle when the goal sets one
+    const maxDeg = Math.min(90, Math.max(10, flightPathAngleDeg * 1.25));
+    for (let deg = 0.5; deg <= maxDeg + 1e-9; deg += maxDeg / 40) {
       points.push({
         x: deg,
         y: (v * v * Math.sin((deg * Math.PI) / 180)) / (2 * Math.E * H) / G0,

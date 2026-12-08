@@ -480,6 +480,11 @@ export interface GoalStep {
    * Apollo 11's TLI and LOI-1. An id in `reference-cases.ts`.
    */
   referenceCase?: 'apollo11';
+  /**
+   * false: the figure leaves out the formula's own flown cases, when they belong to another world
+   * (Apollo 11 and Artemis I entered Earth's air; a Venus or Titan entry is not compared with them).
+   */
+  flownCases?: false;
 }
 
 /**

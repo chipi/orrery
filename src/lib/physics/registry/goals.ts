@@ -505,6 +505,7 @@ export const landOnVenus: Goal = {
     {
       formulaId: 'entry-heating',
       narrativeKey: 'lab.goal.lov.entry',
+      flownCases: false,
       presetInputs: { entryVelocityKms: 11.2, flightPathAngleDeg: 65, scaleHeightKm: 15.9 },
     },
     {
@@ -572,6 +573,7 @@ export const landOnTitan: Goal = {
     {
       formulaId: 'entry-heating',
       narrativeKey: 'lab.goal.lot.entry',
+      flownCases: false,
       presetInputs: { entryVelocityKms: 6.0, flightPathAngleDeg: 65, scaleHeightKm: 40 },
     },
     {
@@ -642,6 +644,7 @@ export const probeJupiter: Goal = {
     {
       formulaId: 'entry-heating',
       narrativeKey: 'lab.goal.pj.entry',
+      flownCases: false,
       presetInputs: { entryVelocityKms: 47.4, flightPathAngleDeg: 8.6, scaleHeightKm: 27 },
     },
     {

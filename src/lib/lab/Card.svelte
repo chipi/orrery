@@ -43,6 +43,8 @@
     blockedMessage?: string;
     /** A flown mission the figure draws beside the result (from the goal step). */
     referenceCase?: RefCaseId;
+    /** false: leave out the figure's own flown cases (they belong to another world). */
+    flownCases?: false;
   };
 
   let {
@@ -56,6 +58,7 @@
     blocked = false,
     blockedMessage = '',
     referenceCase,
+    flownCases,
   }: Props = $props();
 
   const wired = $derived(new Set(wiredKeys));
@@ -335,6 +338,7 @@
         lockedKeys={wiredKeys}
         hideAssumptions={!!result.assumptions?.length}
         {referenceCase}
+        {flownCases}
         fields={formula.inputs}
       />
     </div>

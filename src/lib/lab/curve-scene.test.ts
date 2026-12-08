@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { axisExtent, axisTicks, placeLabel, snapInput, valueAt } from './curve-scene';
+import {
+  axisExtent,
+  axisTicks,
+  placeLabel,
+  placeOnRule,
+  snapInput,
+  valueAt,
+  type Box,
+} from './curve-scene';
 
 describe('axisExtent', () => {
   it('a log axis drops zero and negatives; a flat range opens', () => {
@@ -48,5 +56,37 @@ describe('placeLabel', () => {
     const b = placeLabel({ x: 50, y: 50 }, 40, 12, bounds, taken)!;
     expect(b.x + b.w).toBeLessThanOrEqual(43);
     expect(placeLabel({ x: 5, y: 5 }, 300, 12, bounds, [])).toBeNull();
+  });
+});
+
+describe('placeOnRule', () => {
+  const bounds = { x: 0, y: 0, w: 300, h: 200 };
+  it('names a rule at its right end, just above it', () => {
+    const b = placeOnRule(100, 80, 14, bounds, [])!;
+    expect(b.y + b.h).toBeLessThanOrEqual(100);
+    expect(b.x + b.w).toBeGreaterThan(250);
+  });
+  it('a second rule 8 px away still gets a name that touches neither', () => {
+    const taken: Box[] = [];
+    const a = placeOnRule(100, 120, 14, bounds, taken)!;
+    const b = placeOnRule(108, 120, 14, bounds, taken)!;
+    expect(a).not.toBeNull();
+    expect(b).not.toBeNull();
+    expect(b.y >= a.y + a.h || b.y + b.h <= a.y || b.x + b.w <= a.x || b.x >= a.x + a.w).toBe(true);
+  });
+  it('two rules 3 px apart: the upper name stacks above the lower one', () => {
+    const taken = [{ x: 0, y: 0, w: 300, h: 60 }];
+    const lower = placeOnRule(190, 250, 14, bounds, taken)!;
+    const upper = placeOnRule(187, 250, 14, bounds, taken)!;
+    expect(upper.y + upper.h).toBeLessThanOrEqual(lower.y);
+  });
+  it("never lays a name across a far rule, where it would read as that rule's", () => {
+    const taken = [{ x: 0, y: 0, w: 300, h: 60 }];
+    placeOnRule(190, 250, 14, bounds, taken, [187, 160]);
+    const upper = placeOnRule(187, 250, 14, bounds, taken, [190, 160]);
+    if (upper) expect(160 > upper.y && 160 < upper.y + upper.h).toBe(false);
+  });
+  it('gives up when the plot has no room', () => {
+    expect(placeOnRule(5, 80, 14, { x: 0, y: 0, w: 300, h: 10 }, [])).toBeNull();
   });
 });

@@ -51,6 +51,8 @@
     hideAssumptions?: boolean;
     /** A flown mission drawn beside the result (dv-waterfall: its burn ledger). */
     referenceCase?: RefCaseId;
+    /** false: leave out a curve's own flown cases (they belong to another world). */
+    flownCases?: false;
     /** The Card's input fields (a curve's dragged point reads its bounds and step). */
     fields?: FieldSpec[];
   };
@@ -62,6 +64,7 @@
     lockedKeys,
     hideAssumptions = false,
     referenceCase,
+    flownCases,
     fields,
   }: Props = $props();
 
@@ -117,7 +120,15 @@
 {:else if figure.kind === 'assist-turn'}
   <AssistTurnCanvas {figure} {t} {ariaLabelKey} />
 {:else if figure.kind === 'curve'}
-  <CurveCanvas {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} {fields} />
+  <CurveCanvas
+    figure={flownCases === false ? { ...figure, refs: undefined } : figure}
+    {t}
+    {ariaLabelKey}
+    {hideAssumptions}
+    {onInput}
+    {lockedKeys}
+    {fields}
+  />
 {:else if figure.kind === 'assist-staircase'}
   <AssistStaircaseCanvas {figure} {t} {ariaLabelKey} {hideAssumptions} />
 {:else}

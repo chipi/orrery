@@ -2,17 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { solveFreeReturn } from './free-return';
 import { REFERENCE_CASES } from '../reference-cases';
 import { cislunarTransfer } from '../registry/transfer';
+import { EPOCH_JD } from './lambert-geocentric-grid.constants';
 
 const apollo = REFERENCE_CASES.apollo11.values;
 const TARGETS = {
   parkingRadiusKm: 6578,
-  moonDistanceKm: 384_400,
+  injectionJd: EPOCH_JD,
   periluneAltKm: 250,
   entryInterfaceAltKm: apollo.entryInterfaceAlt.value,
   entryAngleDeg: apollo.entryAngle.value,
 };
 
-describe('the circumlunar free return (three-body, flown)', () => {
+describe('the circumlunar free return, flown in 3D against the Moon model', () => {
   const s = solveFreeReturn(TARGETS);
 
   it('meets both targets: the perilune height and the entry angle at the entry interface', () => {
@@ -21,16 +22,24 @@ describe('the circumlunar free return (three-body, flown)', () => {
     expect(Math.abs(s.entryAngleDeg - apollo.entryAngle.value)).toBeLessThan(0.02);
   });
 
-  it('the integration keeps the Jacobi constant (drift under 1e-6 km²/s²)', () => {
-    expect(s.jacobiDrift).toBeLessThan(1e-6);
+  it('the integration converges: re-flown at half the step, both targets move almost nothing', () => {
+    expect(s.halfStepPeriluneKm).toBeLessThan(0.5);
+    expect(s.halfStepEntryDeg).toBeLessThan(0.01);
   });
 
-  it('a fast coast: measured 2.90 days out, 5.79 to the entry interface, Δv 3.157 km/s', () => {
+  it('on 2026-01-01 the Moon is near perigee: measured 2.63 d out, 5.37 d home, Δv 3.155 km/s', () => {
     // the same order as Apollo 11's flown coast (3.04 d, R5) and TLI (3.18 km/s, R3), which
     // started from a lower parking orbit and was not a pure free return
-    expect(s.periluneDays).toBeCloseTo(2.9, 1);
-    expect(s.entryDays).toBeCloseTo(5.79, 1);
-    expect(s.injectionDvKms).toBeCloseTo(3.157, 2);
+    expect(s.moonDistanceKm).toBeGreaterThan(356_000);
+    expect(s.moonDistanceKm).toBeLessThan(370_000);
+    expect(s.periluneDays).toBeCloseTo(2.63, 1);
+    expect(s.entryDays).toBeCloseTo(5.37, 1);
+    expect(s.injectionDvKms).toBeCloseTo(3.155, 2);
+  });
+
+  it('the inclined Moon takes the flight out of its parking plane, by a few hundred km', () => {
+    expect(s.maxOutOfPlaneKm).toBeGreaterThan(10);
+    expect(s.maxOutOfPlaneKm).toBeLessThan(2000);
   });
 
   it('turning with the Moon, the path crosses the Earth–Moon line: the figure of eight', () => {
@@ -39,12 +48,12 @@ describe('the circumlunar free return (three-body, flown)', () => {
       if (Math.sign(s.rotating[i][1]) !== Math.sign(s.rotating[i - 1][1])) crossings += 1;
     expect(crossings).toBeGreaterThanOrEqual(2);
     // and it goes round the far side: past the Moon's distance
-    expect(Math.max(...s.rotating.map((p) => p[0]))).toBeGreaterThan(TARGETS.moonDistanceKm);
+    expect(Math.max(...s.rotating.map((p) => p[0]))).toBeGreaterThan(s.moonDistanceKm);
   });
 
-  it('solves across the Moon distance range (perigee to apogee)', () => {
-    for (const d of [363_000, 405_000]) {
-      const r = solveFreeReturn({ ...TARGETS, moonDistanceKm: d });
+  it('solves through the month: a week, two and three weeks on', () => {
+    for (const d of [7, 14, 21]) {
+      const r = solveFreeReturn({ ...TARGETS, injectionJd: EPOCH_JD + d });
       expect(r.ok).toBe(true);
       expect(Math.abs(r.periluneAltKm - 250)).toBeLessThan(1);
     }
@@ -62,13 +71,17 @@ describe('the reach-the-Moon card, trajectory = free-return', () => {
     expect(r.status.ok).toBe(true);
     const f = r.figure as Extract<NonNullable<typeof r.figure>, { kind: 'free-return' }>;
     expect(f.kind).toBe('free-return');
+    expect(f.injectionIso).toBe('2026-01-01T00:00:00.000Z');
     expect(r.values.tliKms.value).toBeCloseTo(f.injectionDvKms, 9);
     expect(r.values.tofDays.value).toBeCloseTo(f.periluneDays, 9);
-    // the perilune sample sits by the Moon at (−d, 0)
+    // the Moon's path ends at perilune on −x, and the craft's perilune sample sits by it
+    const [mx, my] = f.moonPath[f.moonPath.length - 1];
+    expect(mx).toBeLessThan(0);
+    expect(Math.abs(my)).toBeLessThan(1);
     const i = Math.round(f.periluneDays * 48);
     const [x, y] = f.inertial[i];
-    expect(Math.hypot(x + f.moonDistanceKm, y)).toBeLessThan(40_000);
-    // the path ends at the entry interface (its last sample is the step past it, ~6 km deeper)
+    expect(Math.hypot(x - mx, y - my)).toBeLessThan(40_000);
+    // the path ends at the entry interface (its last sample is the step past it, a few km deeper)
     const [ex, ey] = f.inertial[f.inertial.length - 1];
     expect(Math.abs(Math.hypot(ex, ey) - f.earthRadiusKm - f.entryInterfaceAltKm)).toBeLessThan(10);
   });

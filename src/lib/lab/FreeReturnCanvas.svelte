@@ -1,8 +1,8 @@
 <!--
   FreeReturnCanvas: the circumlunar free return the kernel flew (transfer/free-return), in two
-  views, both to scale. Above, seen from the stars: Earth-centred, the Moon's circle, where the Moon
-  was at injection and where the craft meets it, the path out in front of the Moon, round its far
-  side and home. Below, turning with the Moon: Earth and Moon held still, so the same flight draws
+  views, both to scale, in the parking orbit's plane. Above, seen from the stars: Earth-centred,
+  the Moon's last month on the Moon model, where it was at injection and where the craft meets it,
+  the path out in front of the Moon, round its far side and home. Below, turning with the Moon: Earth and Moon held still, so the same flight draws
   the figure of eight. A dot a day on both; injection, perilune and entry named.
 -->
 <script lang="ts">
@@ -48,6 +48,7 @@
     figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
   );
   const readouts = $derived([
+    { label: t('lab.fig.injection'), value: ltr(`${figure.injectionIso.slice(0, 10)} UTC`) },
     { label: 'Δv', value: ltr(kms(figure.injectionDvKms)) },
     { label: t('lab.fig.to-perilune'), value: ltr(days(figure.periluneDays)) },
     { label: t('lab.fig.to-entry'), value: ltr(days(figure.entryDays)) },
@@ -134,11 +135,12 @@
     };
     const periIdx = Math.round(figure.periluneDays * perDay);
 
-    // ─ view 1: from the stars, Earth-centred, the Moon's circle
+    // ─ view 1: from the stars, Earth-centred, the Moon's last month on the Moon model
     const top1 = 8;
     const h1 = Math.min(w * 0.9, 420);
     const head1 = heading(t('lab.fig.view-inertial'), top1);
-    const s1 = (h1 - head1 - 24) / (2 * aM);
+    const reach = Math.max(aM, ...figure.moonPath.map((p) => Math.hypot(p[0], p[1])));
+    const s1 = (h1 - head1 - 24) / (2 * reach);
     const c1 = { x: w / 2, y: top1 + head1 + (h1 - head1) / 2 };
     let bounds = { x: 2, y: top1 + head1, w: w - 4, h: h1 - head1 };
     const P1 = (p: [number, number]): { x: number; y: number } => ({
@@ -149,7 +151,11 @@
     ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.45)`;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.arc(c1.x, c1.y, aM * s1, 0, Math.PI * 2);
+    figure.moonPath.forEach((p, i) => {
+      const q = P1(p);
+      if (i === 0) ctx.moveTo(q.x, q.y);
+      else ctx.lineTo(q.x, q.y);
+    });
     ctx.stroke();
     ctx.setLineDash([]);
     drawEarth(ctx, c1.x, c1.y, Math.max(3, figure.earthRadiusKm * s1));

@@ -483,7 +483,8 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
  */
 /** The free return's perilune height (km): a model setting, not a flown value. */
 const FREE_RETURN_PERILUNE_KM = 250;
-const freeReturnMemo = new Map<number, FreeReturnSolve>();
+/** The card has one injection date, so one solve (about 0.25 s) serves every visit. */
+let freeReturnMemo: FreeReturnSolve | null = null;
 
 export const cislunarTransfer: FormulaDef<{ trajectory: string }> = {
   id: 'cislunar-transfer',
@@ -542,30 +543,24 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string }> = {
     const tofDays = halfPeriodDays(moonDist);
     const apollo = REFERENCE_CASES.apollo11.values;
     if (trajectory === 'free-return') {
-      // Round the far side and home with no burn: flown in the three-body model, the Moon on a
-      // circle at the distance the minimum-energy coast meets it, the return aimed at Apollo 11's
-      // entry interface and entry angle (R3)
-      let fr = freeReturnMemo.get(moonDist);
-      if (!fr) {
-        fr = solveFreeReturn({
-          parkingRadiusKm: rLeo,
-          moonDistanceKm: moonDist,
-          periluneAltKm: FREE_RETURN_PERILUNE_KM,
-          entryInterfaceAltKm: apollo.entryInterfaceAlt.value,
-          entryAngleDeg: apollo.entryAngle.value,
-        });
-        freeReturnMemo.set(moonDist, fr);
-      }
+      // Round the far side and home with no burn: flown in 3D against the Moon model from the
+      // coast's own departure date, the return aimed at Apollo 11's entry interface and entry
+      // angle (R3)
+      const fr = (freeReturnMemo ??= solveFreeReturn({
+        parkingRadiusKm: rLeo,
+        injectionJd: EPOCH_JD,
+        periluneAltKm: FREE_RETURN_PERILUNE_KM,
+        entryInterfaceAltKm: apollo.entryInterfaceAlt.value,
+        entryAngleDeg: apollo.entryAngle.value,
+      }));
       if (!fr.ok) {
         const values: Record<string, Quantity> = {};
         return {
           values,
           status: { ok: false, reasonKey: 'lab.f.cislunar.err-free-return' },
-          assumptions: ['lab.assume.cr3bp'],
+          assumptions: ['lab.assume.moon-model-flight'],
         } satisfies FormulaResult;
       }
-      // the canvas's frame: Earth-centred, the Moon at perilune on −x like the coast's meeting point
-      const flip = (p: [number, number]): [number, number] => [-p[0], -p[1]];
       // no insertion burn: a free return never stops at the Moon
       const values: Record<string, Quantity> = {
         tliKms: { value: fr.injectionDvKms, units: 'km/s' },
@@ -574,14 +569,15 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string }> = {
       return {
         values,
         status: { ok: true },
-        assumptions: ['lab.assume.cr3bp', 'lab.assume.coplanar'],
+        assumptions: ['lab.assume.moon-model-flight'],
         figure: {
           kind: 'free-return',
           provenance: { fidelity: 'computed', module: 'transfer/free-return' },
-          assumptions: ['lab.assume.cr3bp'],
+          assumptions: ['lab.assume.moon-model-flight'],
+          injectionIso: new Date((EPOCH_JD - 2_440_587.5) * 86_400_000).toISOString(),
           earthRadiusKm: R_EARTH_KM,
           moonRadiusKm: R_MOON_KM,
-          moonDistanceKm: moonDist,
+          moonDistanceKm: fr.moonDistanceKm,
           parkingRadiusKm: rLeo,
           periluneAltKm: fr.periluneAltKm,
           entryInterfaceAltKm: apollo.entryInterfaceAlt.value,
@@ -589,10 +585,11 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string }> = {
           injectionDvKms: fr.injectionDvKms,
           periluneDays: fr.periluneDays,
           entryDays: fr.entryDays,
-          inertial: fr.inertial.map(flip),
+          inertial: fr.inertial,
           rotating: fr.rotating,
-          moonAtStart: flip(fr.moonAtStart),
-          jacobiDrift: fr.jacobiDrift,
+          moonPath: fr.moonPath,
+          moonAtStart: fr.moonAtStart,
+          maxOutOfPlaneKm: fr.maxOutOfPlaneKm,
           reference: {
             labelKey: REFERENCE_CASES.apollo11.labelKey,
             coastDays: apollo.translunarCoast.value,

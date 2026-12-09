@@ -2,7 +2,8 @@
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
 import { julianDay } from '../ephemeris/time';
 import { parseTleBlock } from '../satellite/tle';
-import { nextPassForTle } from '../satellite';
+import { lookAngleForTle, nextPassForTle, type Tle } from '../satellite';
+import { propagate, semiMajorAxisKm } from '../satellite/propagate';
 import { MU_EARTH_KM3_S2, R_EARTH_KM } from '../util/constants';
 import { SIDEREAL_DAY_MIN } from './shared';
 import { skyPosition } from '../ephemeris';
@@ -30,6 +31,8 @@ function subsolar(date: Date): { latDeg: number; lonDeg: number } {
 }
 
 export const groundTrackShift: FormulaDef<{
+  orbit: string;
+  tle: string;
   periodMin: number;
   inclinationDeg: number;
   startIso: string;
@@ -46,7 +49,30 @@ export const groundTrackShift: FormulaDef<{
   tier: 4,
   prereqs: ['orbit-regime'],
   latex: '\\Delta\\lambda = 360°\\,T / T_\\oplus',
+  // the real-ISS track propagates an element set; past this its age is disclosed (as iss-pass)
+  staleAfterDays: 14,
   inputs: [
+    {
+      // a model orbit (period and inclination below, no epoch), or the ISS from its element set
+      key: 'orbit',
+      labelKey: 'lab.f.gtrack.orbit',
+      units: '',
+      kind: 'enum',
+      default: 'model',
+      enumValues: [
+        { value: 'model', labelKey: 'lab.f.gtrack.orbit-model' },
+        { value: 'iss', labelKey: 'lab.f.gtrack.orbit-iss' },
+      ],
+    },
+    {
+      // Adapter-owned element set, as on iss-pass: never a user or share-link input (R1 · #464)
+      key: 'tle',
+      labelKey: 'lab.f.isspass.tle',
+      units: '',
+      kind: 'number',
+      default: '',
+      injected: true,
+    },
     {
       key: 'periodMin',
       labelKey: 'lab.f.gtrack.period',
@@ -104,20 +130,40 @@ export const groundTrackShift: FormulaDef<{
     },
   ],
   outputs: [{ key: 'shiftDeg', labelKey: 'lab.f.gtrack.shift', units: 'deg' }],
-  compute: ({ periodMin, inclinationDeg, startIso, startUtcH, latitudeDeg, longitudeDeg }) => {
+  compute: (inputs) => {
+    const { startIso, startUtcH, latitudeDeg, longitudeDeg } = inputs;
+    const fail = (reasonKey: string): FormulaResult => ({
+      values: {},
+      status: { ok: false, reasonKey },
+      assumptions: ['lab.assume.spherical-earth'],
+    });
+    // The clock: lap 1 starts at the card's UTC time.
+    const d0 = new Date(String(startIso ?? '2026-12-21'));
+    const hasClock = !Number.isNaN(d0.getTime()) && Number.isFinite(startUtcH ?? 12);
+    const startMs = hasClock
+      ? Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), d0.getUTCDate()) +
+        (startUtcH ?? 12) * 3_600_000
+      : null;
+    // The real ISS: the same injected element set as iss-pass, propagated (Kepler + secular J2)
+    let tle: Tle | null = null;
+    if (inputs.orbit === 'iss') {
+      try {
+        const block = String(inputs.tle ?? '').trim();
+        if (!block || startMs === null) throw new Error('no element set or no clock');
+        tle = parseTleBlock(block);
+      } catch {
+        return fail('lab.f.isspass.err-input');
+      }
+    }
+    const periodMin = tle ? (2 * Math.PI) / tle.meanMotionRadPerMin : inputs.periodMin;
+    const inclinationDeg = tle ? (tle.inclRad * 180) / Math.PI : inputs.inclinationDeg;
     if (
       !Number.isFinite(periodMin) ||
       !Number.isFinite(inclinationDeg) ||
       periodMin <= 0 ||
       inclinationDeg < 0
-    ) {
-      const values: Record<string, Quantity> = {};
-      return {
-        values,
-        status: { ok: false, reasonKey: 'lab.f.descent.err-input' },
-        assumptions: ['lab.assume.spherical-earth'],
-      } satisfies FormulaResult;
-    }
+    )
+      return fail('lab.f.descent.err-input');
     const shift = (360 * periodMin) / SIDEREAL_DAY_MIN;
     const incl = Math.min(90, inclinationDeg);
     // Three successive orbits, each a sine capped at ±inclination and shifted WEST by the drift —
@@ -130,34 +176,53 @@ export const groundTrackShift: FormulaDef<{
       }
       return { points };
     };
-    // The figure's track on a turning sphere: a circular orbit at argument of latitude u has
-    // sin(lat) = sin(i)·sin(u) and an inertial longitude atan2(cos i·sin u, cos u); the Earth
-    // turns 360° per sidereal day beneath it. Lap 1 crosses the equator northward at 0° (a chosen
-    // start: the card has no epoch). Sampled each minute over three laps.
-    const aKm = Math.cbrt((MU_EARTH_KM3_S2 * (periodMin * 60) ** 2) / (4 * Math.PI * Math.PI));
+    const aKm = tle
+      ? semiMajorAxisKm(tle)
+      : Math.cbrt((MU_EARTH_KM3_S2 * (periodMin * 60) ** 2) / (4 * Math.PI * Math.PI));
     const altitudeKm = aKm - R_EARTH_KM;
     const footprintDeg = (Math.acos(Math.min(1, R_EARTH_KM / aKm)) * 180) / Math.PI;
     const iRad = (incl * Math.PI) / 180;
     const wrap = wrapLon;
     const track: { tMin: number; latDeg: number; lonDeg: number }[] = [];
     const laps = 3;
-    for (let tMin = 0; tMin <= laps * periodMin + 1e-9; tMin += 1) {
-      const u = (2 * Math.PI * tMin) / periodMin;
-      const lat = Math.asin(Math.sin(iRad) * Math.sin(u));
-      const lonInertial = Math.atan2(Math.cos(iRad) * Math.sin(u), Math.cos(u));
-      const lon = (lonInertial * 180) / Math.PI - (360 * tMin) / SIDEREAL_DAY_MIN;
-      track.push({ tMin, latDeg: (lat * 180) / Math.PI, lonDeg: wrap(lon) });
+    let nodesDeg: number[];
+    if (tle && startMs !== null) {
+      // The ISS itself: its position from the element set each minute, under the turning Earth
+      const jd0 = julianDay(new Date(startMs));
+      for (let tMin = 0; tMin <= laps * periodMin + 1e-9; tMin += 1) {
+        const p = propagate(tle, jd0 + tMin / 1440);
+        const gmst = gmstRadians(new Date(startMs + tMin * 60_000));
+        const lat = Math.atan2(p.z, Math.hypot(p.x, p.y));
+        const lon = Math.atan2(p.y, p.x) - gmst;
+        track.push({ tMin, latDeg: (lat * 180) / Math.PI, lonDeg: wrap((lon * 180) / Math.PI) });
+      }
+      // its northward equator crossings, between the minute samples
+      nodesDeg = [];
+      for (let i = 1; i < track.length && nodesDeg.length < 3; i += 1) {
+        const a = track[i - 1];
+        const b = track[i];
+        if (a.latDeg < 0 && b.latDeg >= 0) {
+          const u = -a.latDeg / (b.latDeg - a.latDeg);
+          const dLon = ((b.lonDeg - a.lonDeg + 540) % 360) - 180;
+          nodesDeg.push(wrap(a.lonDeg + dLon * u));
+        }
+      }
+    } else {
+      // A model orbit on a turning sphere: a circular orbit at argument of latitude u has
+      // sin(lat) = sin(i)·sin(u) and an inertial longitude atan2(cos i·sin u, cos u); the Earth
+      // turns 360° per sidereal day beneath it. Lap 1 crosses the equator northward at 0° (a
+      // chosen start: this orbit has no epoch). Sampled each minute over three laps.
+      for (let tMin = 0; tMin <= laps * periodMin + 1e-9; tMin += 1) {
+        const u = (2 * Math.PI * tMin) / periodMin;
+        const lat = Math.asin(Math.sin(iRad) * Math.sin(u));
+        const lonInertial = Math.atan2(Math.cos(iRad) * Math.sin(u), Math.cos(u));
+        const lon = (lonInertial * 180) / Math.PI - (360 * tMin) / SIDEREAL_DAY_MIN;
+        track.push({ tMin, latDeg: (lat * 180) / Math.PI, lonDeg: wrap(lon) });
+      }
+      nodesDeg = [0, 1, 2].map((k) => wrap(-k * shift));
     }
-    const nodesDeg = [0, 1, 2].map((k) => wrap(-k * shift));
 
-    // The clock: lap 1 starts at the card's UTC time (the crossing's longitude stays the chosen
-    // 0°: this orbit has no epoch, so it is not the real ISS). The Sun's sub-point every 10 min.
-    const d0 = new Date(String(startIso ?? '2026-12-21'));
-    const hasClock = !Number.isNaN(d0.getTime()) && Number.isFinite(startUtcH ?? 12);
-    const startMs = hasClock
-      ? Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), d0.getUTCDate()) +
-        (startUtcH ?? 12) * 3_600_000
-      : null;
+    // The Sun's sub-point every 10 min.
     const sun =
       startMs === null
         ? undefined
@@ -171,7 +236,11 @@ export const groundTrackShift: FormulaDef<{
       { latDeg: number; lonDeg: number; passTMin?: number; maxElevDeg?: number } | undefined;
     if (Number.isFinite(lat0) && Number.isFinite(lon0)) {
       const p1 = (lat0 * Math.PI) / 180;
-      const elev = (p: { latDeg: number; lonDeg: number }): number => {
+      // the real ISS: its look angle from you, as iss-pass computes it; a model orbit: the
+      // elevation over a spherical Earth from the sub-satellite point
+      const elev = (p: { tMin: number; latDeg: number; lonDeg: number }): number => {
+        if (tle && startMs !== null)
+          return lookAngleForTle(tle, new Date(startMs + p.tMin * 60_000), lat0, lon0).altitudeDeg;
         const p2 = (p.latDeg * Math.PI) / 180;
         const dl = ((p.lonDeg - lon0) * Math.PI) / 180;
         const c = Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(dl);
@@ -189,14 +258,27 @@ export const groundTrackShift: FormulaDef<{
         observer.maxElevDeg = Math.max(observer.maxElevDeg ?? -90, e);
       }
     }
+    const epochAgeDays =
+      tle && startMs !== null ? Math.abs(julianDay(new Date(startMs)) - tle.epochJd) : undefined;
     return {
       values: { shiftDeg: { value: shift, units: 'deg' } },
       status: { ok: true },
-      assumptions: ['lab.assume.spherical-earth', 'lab.assume.circular-orbits'],
+      assumptions: tle
+        ? ['lab.assume.snapshot-tle', 'lab.assume.kepler-j2']
+        : ['lab.assume.spherical-earth', 'lab.assume.circular-orbits'],
+      ...(epochAgeDays !== undefined ? { epochAgeDays } : {}),
       figure: {
         kind: 'ground-track',
         provenance: { fidelity: 'computed', module: 'satellite/ground-track' },
-        assumptions: ['lab.assume.spherical-earth'],
+        assumptions: tle ? ['lab.assume.kepler-j2'] : ['lab.assume.spherical-earth'],
+        ...(tle
+          ? {
+              elementSet: {
+                epochIso: new Date((tle.epochJd - 2_440_587.5) * 86_400_000).toISOString(),
+                ageDays: epochAgeDays ?? 0,
+              },
+            }
+          : {}),
         tracks: [orbit(0).points, orbit(1).points, orbit(2).points],
         inclinationDeg: incl,
         shiftDeg: shift,

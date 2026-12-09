@@ -75,18 +75,28 @@
   const passText = $derived.by(() => {
     const o = figure.observer;
     if (!o) return '';
+    const who = figure.elementSet ? 'iss' : 'model';
     return o.passTMin !== undefined
-      ? t('lab.fig.model-pass', {
+      ? t(`lab.fig.${who}-pass`, {
           min: fmtNumber(o.passTMin, locale),
           elev: fmtNumber(Math.round(o.maxElevDeg ?? 0), locale),
         })
-      : t('lab.fig.model-no-pass', { elev: fmtNumber(figure.passMinElevDeg ?? 10, locale) });
+      : t(`lab.fig.${who}-no-pass`, { elev: fmtNumber(figure.passMinElevDeg ?? 10, locale) });
   });
+  // what the track is: the ISS from its element set (dated), or a model orbit
+  const whatText = $derived(
+    figure.elementSet
+      ? t('lab.fig.iss-elements', {
+          date: figure.elementSet.epochIso.slice(0, 10),
+          days: fmtNumber(Math.round(figure.elementSet.ageDays), locale),
+        })
+      : t('lab.fig.model-not-iss'),
+  );
 
   const title = $derived(t('lab.fig.gtrack-title'));
   const provenanceText = $derived(
     [
-      t('lab.fig.scale-gtrack'),
+      t(figure.elementSet ? 'lab.fig.scale-gtrack-iss' : 'lab.fig.scale-gtrack'),
       `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
     ].join(' · '),
   );
@@ -471,7 +481,7 @@
       ctx.lineTo(m.x, y + 4);
       ctx.stroke();
       ctx.fillStyle = r.text;
-      y = say(`${passText} ${t('lab.fig.model-not-iss')}`, m.x + 14, y);
+      y = say(`${passText} ${whatText}`, m.x + 14, y);
     }
     const legendEnd = y;
     const pc = narrow ? { x: w / 2, y: legendEnd + 26 + pr } : { x: w - 10 - pr - 14, y: polarY };

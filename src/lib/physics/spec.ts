@@ -323,6 +323,9 @@ export type FigureSpec = FigureBase &
         sun?: { tMin: number; latDeg: number; lonDeg: number }[];
         // you, and this model orbit's first pass at least `passMinElevDeg` up (minutes in, peak)
         observer?: { latDeg: number; lonDeg: number; passTMin?: number; maxElevDeg?: number };
+        // set when the track is the real ISS: its element set's epoch, and how far the start is
+        // from it (days); absent for a model orbit
+        elementSet?: { epochIso: string; ageDays: number };
         passMinElevDeg?: number;
       }
     // Horizon view (G7 rung 5): a computed placement for a stated latitude, date and twilight (the
@@ -423,15 +426,16 @@ export type FigureSpec = FigureBase &
           tliBurnS?: number; // the TLI burn, ignition to cutoff
         };
       }
-    // A circumlunar free return (reach-the-Moon, trajectory = free-return): flown in the
-    // three-body model (Earth and Moon point masses, the Moon on a circle), round the far side and
-    // back to the entry interface with no burn. Paths in km: `inertial` Earth-centred, the Moon at
-    // perilune on −x; `rotating` turning with the Moon (Moon fixed on +x), the figure of eight.
-    // Both sampled every 30 min of flight.
+    // A circumlunar free return (reach-the-Moon, trajectory = free-return): flown in 3D, Earth and
+    // Moon point masses, the Moon on the app's Moon model from `injectionIso`, round the far side
+    // and back to the entry interface with no burn. Paths in km, in the parking orbit's plane:
+    // `inertial` Earth-centred, the Moon at perilune on −x (`moonPath`: its last month to there);
+    // `rotating` turning with the Moon (Moon on +x), the figure of eight. Every 30 min of flight.
     | {
         kind: 'free-return';
         provenance: Provenance;
         assumptions: string[];
+        injectionIso: string;
         earthRadiusKm: number;
         moonRadiusKm: number;
         moonDistanceKm: number;
@@ -444,8 +448,10 @@ export type FigureSpec = FigureBase &
         entryDays: number;
         inertial: [number, number][];
         rotating: [number, number][];
+        moonPath: [number, number][];
         moonAtStart: [number, number];
-        jacobiDrift: number;
+        // the flight's largest distance out of that plane (the Moon's orbit is inclined)
+        maxOutOfPlaneKm: number;
         reference?: {
           labelKey: string;
           coastDays: number;

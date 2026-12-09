@@ -1,21 +1,30 @@
 /**
  * A circumlunar free return, flown: out from a low Earth orbit, round the far side of the Moon and
- * back into the atmosphere with no burn after injection. Earth and Moon are point masses, the Moon
- * on a circular orbit at the given distance (the circular restricted three-body problem, written
- * in Earth-centred coordinates with the indirect term), the flight planar. The JPL GM values
- * (`util/constants`) set both pulls.
+ * back into the atmosphere with no burn after injection. Earth and Moon are point masses (the JPL
+ * GM values, `util/constants`); the Moon moves on the app's Moon model (`ephemeris/moon.ts`,
+ * eccentric and inclined, after Meeus) from the stated injection date, so the flight is 3D. The
+ * equations are Earth-centred with the indirect term (the Moon also pulls the Earth). The Sun's
+ * pull is left out.
  *
- * Two unknowns are shot for, the injection speed and the Moon's lead angle at injection, against
- * two targets: the closest approach to the Moon (perilune altitude) and the flight-path angle on
- * reaching the entry interface. The caller states all three target numbers.
+ * The parking orbit lies in the plane of the Moon's coming arc (its positions at injection and
+ * three days on). Two unknowns are shot for, the injection speed and how far behind the Moon the
+ * injection point lies, against two targets: the closest approach to the Moon (perilune altitude)
+ * and the flight-path angle on reaching the entry interface. The caller states all target numbers.
  */
-import { MU_EARTH_KM3_S2, MU_MOON_KM3_S2, R_EARTH_KM, R_MOON_KM } from '../util/constants';
+import {
+  MU_EARTH_KM3_S2,
+  MU_MOON_KM3_S2,
+  R_EARTH_KM,
+  R_MOON_KM,
+  AU_TO_KM,
+} from '../util/constants';
+import { geocentricMoon } from '../ephemeris/moon';
 
 export interface FreeReturnTargets {
-  /** Circular parking-orbit radius (km). Injection is tangential, prograde, at +x. */
+  /** Circular parking-orbit radius (km). */
   parkingRadiusKm: number;
-  /** Earth–Moon distance (km): the radius of the Moon's circle. */
-  moonDistanceKm: number;
+  /** Injection date (Julian Day, UT). */
+  injectionJd: number;
   periluneAltKm: number;
   entryInterfaceAltKm: number;
   /** Flight-path angle at the entry interface (deg, negative = descending). */
@@ -27,22 +36,98 @@ export interface FreeReturnSolve {
   /** Injection speed at the parking radius (km/s), and the Δv from circular orbit speed. */
   injectionKms: number;
   injectionDvKms: number;
-  /** The Moon's angle ahead of the injection point at injection (deg). */
+  /** How far behind the Moon (in its plane) the injection point lies at injection (deg). */
   leadDeg: number;
   periluneAltKm: number;
   entryAngleDeg: number;
   /** Days from injection to perilune and to the entry interface. */
   periluneDays: number;
   entryDays: number;
-  /** The flight in Earth-centred inertial axes turned so the Moon sits on +x at perilune (km). */
+  /** The Moon's distance at perilune (km). */
+  moonDistanceKm: number;
+  /** The flight in the parking orbit's plane, Earth-centred, turned so the Moon sits on −x at
+   *  perilune (km); every 30 min. */
   inertial: [number, number][];
-  /** The same flight in axes that turn with the Moon (Moon fixed on +x): the figure of eight. */
+  /** The same flight in axes that turn with the Moon (Moon on +x): the figure of eight. */
   rotating: [number, number][];
-  /** The Moon's place at injection, in the inertial axes above (km). */
+  /** The Moon's path over one month ending at perilune, and its place at injection (same axes). */
+  moonPath: [number, number][];
   moonAtStart: [number, number];
-  /** Jacobi constant (km²/s²) and its largest drift over the flight: the integration check. */
-  jacobi: number;
-  jacobiDrift: number;
+  /** The flight's largest distance out of the parking orbit's plane (km). */
+  maxOutOfPlaneKm: number;
+  /** The check: the solved flight re-flown at half the step; the change in each target. */
+  halfStepPeriluneKm: number;
+  halfStepEntryDeg: number;
+}
+
+type V3 = [number, number, number];
+
+const MAX_DAYS = 12;
+const SAMPLE_S = 1800;
+/** The Moon model sampled every 0.05 d (72 min) for the integrator, interpolated in between. */
+const MOON_STEP_D = 0.05;
+/** The first guess's two-body apogee, in Moon distances: past the Moon, for a ~3-day coast. */
+const GUESS_APOGEE_RATIO = 1.35;
+/** Weighs the entry-angle miss against the perilune miss in the solve (km per degree). */
+const KM_PER_DEG = 30;
+
+const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a: V3, b: V3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a: V3, b: V3): V3 => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
+const norm = (a: V3): number => Math.hypot(a[0], a[1], a[2]);
+const unit = (a: V3): V3 => {
+  const n = norm(a);
+  return [a[0] / n, a[1] / n, a[2] / n];
+};
+
+function moonKm(jd: number): V3 {
+  const { pos } = geocentricMoon(jd);
+  return [pos.x * AU_TO_KM, pos.y * AU_TO_KM, pos.z * AU_TO_KM];
+}
+
+/** The Moon model on a grid from the injection date, with a cubic Hermite in between (km, s). */
+function moonTable(jd0: number): (t: number) => V3 {
+  const h = MOON_STEP_D * 86400;
+  const n = Math.ceil(MAX_DAYS / MOON_STEP_D) + 2;
+  const P: V3[] = [];
+  const V: V3[] = [];
+  const dd = 0.01;
+  for (let i = 0; i < n; i += 1) {
+    const jd = jd0 + i * MOON_STEP_D;
+    P.push(moonKm(jd));
+    const a = moonKm(jd + dd);
+    const b = moonKm(jd - dd);
+    V.push(sub(a, b).map((q) => q / (2 * dd * 86400)) as V3);
+  }
+  return (t: number): V3 => {
+    const i = Math.max(0, Math.min(n - 2, Math.floor(t / h)));
+    const u = t / h - i;
+    const u2 = u * u;
+    const u3 = u2 * u;
+    const h00 = 2 * u3 - 3 * u2 + 1;
+    const h10 = (u3 - 2 * u2 + u) * h;
+    const h01 = -2 * u3 + 3 * u2;
+    const h11 = (u3 - u2) * h;
+    const a = P[i];
+    const b = P[i + 1];
+    const va = V[i];
+    const vb = V[i + 1];
+    return [
+      h00 * a[0] + h10 * va[0] + h01 * b[0] + h11 * vb[0],
+      h00 * a[1] + h10 * va[1] + h01 * b[1] + h11 * vb[1],
+      h00 * a[2] + h10 * va[2] + h01 * b[2] + h11 * vb[2],
+    ];
+  };
+}
+
+interface Frame {
+  e1: V3;
+  e2: V3;
+  n: V3;
 }
 
 interface Run {
@@ -53,64 +138,42 @@ interface Run {
   entryT: number;
   /** The closest return to Earth when the entry interface is missed (km). */
   missR: number;
-  pts: { t: number; x: number; y: number }[];
-  jacobi: number;
-  drift: number;
+  pts: { t: number; p: V3 }[];
 }
 
-const MAX_DAYS = 12;
-/** The first guess's two-body apogee, in Moon distances: past the Moon, for a ~3-day coast. */
-const GUESS_APOGEE_RATIO = 1.35;
-/** Weighs the entry-angle miss against the perilune miss in the solve (km per degree). */
-const KM_PER_DEG = 30;
-
-/** Integrate one flight (RK4, the step shrinking near either body). */
-function fly(T: FreeReturnTargets, v0: number, lead: number, keep: boolean): Run {
+/** Integrate one flight (RK4, the step shrinking near either body; `fine` halves it). */
+function fly(
+  T: FreeReturnTargets,
+  moon: (t: number) => V3,
+  F: Frame,
+  v0: number,
+  lead: number,
+  keep: boolean,
+  fine = 1,
+): Run {
   const muE = MU_EARTH_KM3_S2;
   const muM = MU_MOON_KM3_S2;
-  const aMoon = T.moonDistanceKm;
   const rEi = R_EARTH_KM + T.entryInterfaceAltKm;
-  const n = Math.sqrt((muE + muM) / aMoon ** 3);
-  const am3 = aMoon ** 3;
-  const moonX = (t: number): number => aMoon * Math.cos(lead + n * t);
-  const moonY = (t: number): number => aMoon * Math.sin(lead + n * t);
-  const acc = (t: number, x: number, y: number): [number, number] => {
-    const mx = moonX(t);
-    const my = moonY(t);
-    const re3 = Math.hypot(x, y) ** 3;
-    const dx = x - mx;
-    const dy = y - my;
-    const rm3 = Math.hypot(dx, dy) ** 3;
-    // the last term is the indirect one: the Moon pulls the Earth too
+  const aMoon0 = norm(moon(0));
+  const acc = (t: number, p: V3): V3 => {
+    const m = moon(t);
+    const re3 = norm(p) ** 3;
+    const dx = p[0] - m[0];
+    const dy = p[1] - m[1];
+    const dz = p[2] - m[2];
+    const rm3 = Math.hypot(dx, dy, dz) ** 3;
+    const am3 = norm(m) ** 3;
     return [
-      (-muE * x) / re3 - (muM * dx) / rm3 - (muM * mx) / am3,
-      (-muE * y) / re3 - (muM * dy) / rm3 - (muM * my) / am3,
+      (-muE * p[0]) / re3 - (muM * dx) / rm3 - (muM * m[0]) / am3,
+      (-muE * p[1]) / re3 - (muM * dy) / rm3 - (muM * m[1]) / am3,
+      (-muE * p[2]) / re3 - (muM * dz) / rm3 - (muM * m[2]) / am3,
     ];
   };
-  // the Jacobi constant, in barycentric axes turning with the Moon (conserved by the exact flow)
-  const bary = (muM / (muE + muM)) * aMoon;
-  const jac = (t: number, x: number, y: number, vx: number, vy: number): number => {
-    const th = lead + n * t;
-    const c = Math.cos(th);
-    const s = Math.sin(th);
-    const X = x * c + y * s - bary;
-    const Y = -x * s + y * c;
-    // velocity relative to the barycentre (the Earth circles it at n·bary), then turned
-    const vbx = vx + n * bary * s;
-    const vby = vy - n * bary * c;
-    const VX = vbx * c + vby * s + n * Y;
-    const VY = -vbx * s + vby * c - n * X;
-    const r1 = Math.hypot(X + bary, Y);
-    const r2 = Math.hypot(X - (aMoon - bary), Y);
-    return n * n * (X * X + Y * Y) + (2 * muE) / r1 + (2 * muM) / r2 - (VX * VX + VY * VY);
-  };
+  const c = Math.cos(-lead);
+  const s = Math.sin(-lead);
+  let p: V3 = [0, 1, 2].map((k) => T.parkingRadiusKm * (c * F.e1[k] + s * F.e2[k])) as V3;
+  let v: V3 = [0, 1, 2].map((k) => v0 * (-s * F.e1[k] + c * F.e2[k])) as V3;
   let t = 0;
-  let x = T.parkingRadiusKm;
-  let y = 0;
-  let vx = 0;
-  let vy = v0;
-  const j0 = jac(0, x, y, vx, vy);
-  let drift = 0;
   let periR = Infinity;
   let periT = 0;
   let pastMoon = false;
@@ -118,40 +181,48 @@ function fly(T: FreeReturnTargets, v0: number, lead: number, keep: boolean): Run
   let entryT = 0;
   let missR = Infinity;
   let prevRdot = 1;
-  let prevR = x;
+  let prevR = norm(p);
   let prevGamma = 0;
-  const pts: { t: number; x: number; y: number }[] = keep ? [{ t, x, y }] : [];
+  const pts: { t: number; p: V3 }[] = keep ? [{ t, p }] : [];
   let lastKeep = 0;
+  const add = (a: V3, b: V3, k: number): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
   while (t < MAX_DAYS * 86400) {
-    const rE = Math.hypot(x, y);
-    const rM = Math.hypot(x - moonX(t), y - moonY(t));
-    const sp = Math.hypot(vx, vy);
-    const dt = Math.max(1, Math.min(600, (0.01 * Math.min(rE, rM)) / Math.max(sp, 0.1)));
-    const k1 = acc(t, x, y);
-    const v1x = vx + (k1[0] * dt) / 2;
-    const v1y = vy + (k1[1] * dt) / 2;
-    const k2 = acc(t + dt / 2, x + (vx * dt) / 2, y + (vy * dt) / 2);
-    const v2x = vx + (k2[0] * dt) / 2;
-    const v2y = vy + (k2[1] * dt) / 2;
-    const k3 = acc(t + dt / 2, x + (v1x * dt) / 2, y + (v1y * dt) / 2);
-    const v3x = vx + k3[0] * dt;
-    const v3y = vy + k3[1] * dt;
-    const k4 = acc(t + dt, x + v2x * dt, y + v2y * dt);
-    x += (dt / 6) * (vx + 2 * v1x + 2 * v2x + v3x);
-    y += (dt / 6) * (vy + 2 * v1y + 2 * v2y + v3y);
-    vx += (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
-    vy += (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+    const rE = norm(p);
+    const rM = norm(sub(p, moon(t)));
+    const dt = Math.max(
+      0.5,
+      Math.min(600, (0.01 * Math.min(rE, rM)) / Math.max(norm(v), 0.1)) / fine,
+    );
+    const k1v = acc(t, p);
+    const k1p = v;
+    const k2v = acc(t + dt / 2, add(p, k1p, dt / 2));
+    const k2p = add(v, k1v, dt / 2);
+    const k3v = acc(t + dt / 2, add(p, k2p, dt / 2));
+    const k3p = add(v, k2v, dt / 2);
+    const k4v = acc(t + dt, add(p, k3p, dt));
+    const k4p = add(v, k3v, dt);
+    const w = dt / 6;
+    p = [
+      p[0] + w * (k1p[0] + 2 * k2p[0] + 2 * k3p[0] + k4p[0]),
+      p[1] + w * (k1p[1] + 2 * k2p[1] + 2 * k3p[1] + k4p[1]),
+      p[2] + w * (k1p[2] + 2 * k2p[2] + 2 * k3p[2] + k4p[2]),
+    ];
+    v = [
+      v[0] + w * (k1v[0] + 2 * k2v[0] + 2 * k3v[0] + k4v[0]),
+      v[1] + w * (k1v[1] + 2 * k2v[1] + 2 * k3v[1] + k4v[1]),
+      v[2] + w * (k1v[2] + 2 * k2v[2] + 2 * k3v[2] + k4v[2]),
+    ];
     t += dt;
-    const rM2 = Math.hypot(x - moonX(t), y - moonY(t));
+    const rM2 = norm(sub(p, moon(t)));
     if (rM2 < periR) {
       periR = rM2;
       periT = t;
-    } else if (periR < aMoon * 0.2) pastMoon = true;
-    const r = Math.hypot(x, y);
-    const rdot = (x * vx + y * vy) / r;
-    const gamma = (Math.asin(Math.max(-1, Math.min(1, rdot / Math.hypot(vx, vy)))) * 180) / Math.PI;
-    if (keep && t - lastKeep >= 1800) {
-      pts.push({ t, x, y });
+    } else if (periR < aMoon0 * 0.2) pastMoon = true;
+    const r = norm(p);
+    const rdot = dot(p, v) / r;
+    const gamma = (Math.asin(Math.max(-1, Math.min(1, rdot / norm(v)))) * 180) / Math.PI;
+    if (keep && t - lastKeep >= SAMPLE_S) {
+      pts.push({ t, p });
       lastKeep = t;
     }
     if (pastMoon && prevR >= rEi && r < rEi) {
@@ -166,13 +237,12 @@ function fly(T: FreeReturnTargets, v0: number, lead: number, keep: boolean): Run
       entryT = t;
       break;
     }
-    drift = Math.max(drift, Math.abs(jac(t, x, y, vx, vy) - j0));
     prevR = r;
     prevRdot = rdot;
     prevGamma = gamma;
   }
-  if (keep) pts.push({ t, x, y });
-  return { periR, periT, gammaDeg, entryT, missR, pts, jacobi: j0, drift };
+  if (keep) pts.push({ t, p });
+  return { periR, periT, gammaDeg, entryT, missR, pts };
 }
 
 /**
@@ -187,16 +257,22 @@ function returnMiss(r: Run, T: FreeReturnTargets): number {
 
 /** Shoot for a free return that meets the stated targets. */
 export function solveFreeReturn(T: FreeReturnTargets): FreeReturnSolve {
+  const moon = moonTable(T.injectionJd);
+  // the plane of the Moon's coming arc, x toward the Moon at injection
+  const m0 = moon(0);
+  const nrm = unit(cross(m0, moon(3 * 86400)));
+  const e1 = unit(m0);
+  const F: Frame = { e1, e2: cross(nrm, e1), n: nrm };
   const r0 = T.parkingRadiusKm;
   const periT = R_MOON_KM + T.periluneAltKm;
-  const ra = T.moonDistanceKm * GUESS_APOGEE_RATIO;
+  const ra = norm(m0) * GUESS_APOGEE_RATIO;
   let v = Math.sqrt((2 * MU_EARTH_KM3_S2 * ra) / (r0 * (r0 + ra)));
-  // the lead angle that brings the closest pass that still comes home
+  // the lead that brings the closest pass that still comes home
   let lead = Math.PI / 2;
   let best = Infinity;
   for (let deg = 100; deg <= 170; deg += 1) {
     const L = (deg * Math.PI) / 180;
-    const r = fly(T, v, L, false);
+    const r = fly(T, moon, F, v, L, false);
     if (!Number.isFinite(returnMiss(r, T))) continue;
     const miss = Math.abs(r.periR - periT);
     if (miss < best) {
@@ -207,13 +283,13 @@ export function solveFreeReturn(T: FreeReturnTargets): FreeReturnSolve {
   // Newton on (v, lead): a central-difference Jacobian, the step capped and halved until the miss
   // shrinks (the return moves ~10 km per mm/s of injection speed)
   const f = (vv: number, ll: number): [number, number] => {
-    const r = fly(T, vv, ll, false);
+    const r = fly(T, moon, F, vv, ll, false);
     return [r.periR - periT, returnMiss(r, T)];
   };
   const size = (a: number, b: number): number =>
     Number.isFinite(a) && Number.isFinite(b) ? Math.hypot(a, b) : Infinity;
-  let [e1, e2] = f(v, lead);
-  for (let it = 0; it < 40 && size(e1, e2) > 0.2; it += 1) {
+  let [e1m, e2m] = f(v, lead);
+  for (let it = 0; it < 40 && size(e1m, e2m) > 0.2; it += 1) {
     const hv = 2e-6;
     const hl = 2e-7;
     const [a1, a2] = f(v + hv, lead);
@@ -226,13 +302,13 @@ export function solveFreeReturn(T: FreeReturnTargets): FreeReturnSolve {
     const J11 = (b2 - d2) / (2 * hl);
     const det = J00 * J11 - J01 * J10;
     if (!Number.isFinite(det) || Math.abs(det) < 1e-12) break;
-    let dv = (J11 * e1 - J01 * e2) / det;
-    let dl = (-J10 * e1 + J00 * e2) / det;
+    let dv = (J11 * e1m - J01 * e2m) / det;
+    let dl = (-J10 * e1m + J00 * e2m) / det;
     // no more than 5 m/s or 0.5° a step
     const s = Math.min(1, 0.005 / Math.abs(dv || 1e-12), 0.0087 / Math.abs(dl || 1e-12));
     dv *= s;
     dl *= s;
-    const was = size(e1, e2);
+    const was = size(e1m, e2m);
     let k = 1;
     let next = f(v - dv, lead - dl);
     while (size(next[0], next[1]) >= was && k > 1 / 64) {
@@ -241,17 +317,30 @@ export function solveFreeReturn(T: FreeReturnTargets): FreeReturnSolve {
     }
     v -= dv * k;
     lead -= dl * k;
-    [e1, e2] = next;
+    [e1m, e2m] = next;
   }
-  const run = fly(T, v, lead, true);
-  const ok = Number.isFinite(run.gammaDeg) && Math.abs(e1) <= 1 && Math.abs(e2) <= 0.3;
-  const n = Math.sqrt((MU_EARTH_KM3_S2 + MU_MOON_KM3_S2) / T.moonDistanceKm ** 3);
-  const th = (t: number): number => lead + n * t;
-  const turn = (x: number, y: number, a: number): [number, number] => [
+  const run = fly(T, moon, F, v, lead, true);
+  const half = fly(T, moon, F, v, lead, false, 2);
+  const ok = Number.isFinite(run.gammaDeg) && Math.abs(e1m) <= 1 && Math.abs(e2m) <= 0.3;
+
+  // drawing axes: the parking plane, turned so the Moon at perilune sits on −x
+  const inPlane = (q: V3): [number, number] => [dot(q, F.e1), dot(q, F.e2)];
+  const [mpx, mpy] = inPlane(moon(run.periT));
+  const rot = Math.PI - Math.atan2(mpy, mpx);
+  const turn = ([x, y]: [number, number], a: number): [number, number] => [
     x * Math.cos(a) - y * Math.sin(a),
     x * Math.sin(a) + y * Math.cos(a),
   ];
-  const rot = -th(run.periT);
+  const moonAngle = (t: number): number => {
+    const [x, y] = inPlane(moon(t));
+    return Math.atan2(y, x);
+  };
+  const moonPath: [number, number][] = [];
+  // a sidereal month of the Moon, every ~6 h, ending exactly at perilune
+  for (let k = 0; k <= 110; k += 1)
+    moonPath.push(
+      turn(inPlane(moonKm(T.injectionJd + run.periT / 86400 - 27.32 * (1 - k / 110))), rot),
+    );
   return {
     ok,
     injectionKms: v,
@@ -261,10 +350,13 @@ export function solveFreeReturn(T: FreeReturnTargets): FreeReturnSolve {
     entryAngleDeg: run.gammaDeg,
     periluneDays: run.periT / 86400,
     entryDays: run.entryT / 86400,
-    inertial: run.pts.map((p) => turn(p.x, p.y, rot)),
-    rotating: run.pts.map((p) => turn(p.x, p.y, -th(p.t))),
-    moonAtStart: turn(T.moonDistanceKm * Math.cos(lead), T.moonDistanceKm * Math.sin(lead), rot),
-    jacobi: run.jacobi,
-    jacobiDrift: run.drift,
+    moonDistanceKm: norm(moon(run.periT)),
+    inertial: run.pts.map((q) => turn(inPlane(q.p), rot)),
+    rotating: run.pts.map((q) => turn(inPlane(q.p), -moonAngle(q.t))),
+    moonPath,
+    moonAtStart: turn(inPlane(m0), rot),
+    maxOutOfPlaneKm: Math.max(...run.pts.map((q) => Math.abs(dot(q.p, F.n)))),
+    halfStepPeriluneKm: Math.abs(half.periR - run.periR),
+    halfStepEntryDeg: Math.abs(half.gammaDeg - run.gammaDeg),
   };
 }

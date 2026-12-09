@@ -4443,5 +4443,11 @@
   "lab_fig_polar_node": "gestreept: waar de baan naar het noorden kruist",
   "lab_fig_play": "Afspelen",
   "lab_fig_pause": "Pauze",
-  "lab_fig_sim_time": "Gesimuleerde tijd"
+  "lab_fig_sim_time": "Gesimuleerde tijd",
+  "lab_f_ascent_guidance": "Geleidingscomputer",
+  "lab_f_ascent_guidance_on": "Aan",
+  "lab_f_ascent_guidance_off": "Uit (alleen pitchtabel)",
+  "lab_f_ascent_err_open_loop": "Met de geleiding uit bereikte de pitchtabel alleen de baan niet: niets corrigeert de klim of zet de motor bij het doel uit. Zet de geleiding aan, of maak de nuttige lading lichter.",
+  "lab_fig_end_orbit": "Baan aan het einde (perigeum × apogeum)",
+  "lab_fig_ascent_open_hint": "Geleiding uit: de raket vliegt zijn vooraf geplande pitchtabel en brandt tot de drijfstof op is, dus mist hij de doelbaan. Schuif door de vlucht."
 }

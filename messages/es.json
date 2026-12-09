@@ -4443,5 +4443,11 @@
   "lab_fig_polar_node": "discontinua: donde la órbita cruza hacia el norte",
   "lab_fig_play": "Reproducir",
   "lab_fig_pause": "Pausa",
-  "lab_fig_sim_time": "Tiempo simulado"
+  "lab_fig_sim_time": "Tiempo simulado",
+  "lab_f_ascent_guidance": "Computador de guiado",
+  "lab_f_ascent_guidance_on": "Activado",
+  "lab_f_ascent_guidance_off": "Apagado (solo tabla de cabeceo)",
+  "lab_f_ascent_err_open_loop": "Con el guiado apagado, la tabla de cabeceo sola no llegó a órbita: nada corrige el ascenso ni corta el motor en el objetivo. Activa el guiado o aligera la carga útil.",
+  "lab_fig_end_orbit": "Órbita al final (perigeo × apogeo)",
+  "lab_fig_ascent_open_hint": "Guiado apagado: el cohete sigue su tabla de cabeceo preplanificada y quema hasta agotar el propelente, así que no llega a la órbita objetivo. Desliza por el vuelo."
 }

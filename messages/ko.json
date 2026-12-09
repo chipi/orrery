@@ -4443,5 +4443,11 @@
   "lab_fig_polar_node": "점선: 궤도가 북쪽으로 가로지르는 곳",
   "lab_fig_play": "재생",
   "lab_fig_pause": "일시정지",
-  "lab_fig_sim_time": "시뮬레이션 시간"
+  "lab_fig_sim_time": "시뮬레이션 시간",
+  "lab_f_ascent_guidance": "유도 컴퓨터",
+  "lab_f_ascent_guidance_on": "켬",
+  "lab_f_ascent_guidance_off": "끔 (피치 표만)",
+  "lab_f_ascent_err_open_loop": "유도를 끄면 피치 표만으로는 궤도에 도달하지 못했습니다. 상승을 바로잡거나 목표에서 엔진을 끄는 장치가 없습니다. 유도를 켜거나 탑재체를 줄이세요.",
+  "lab_fig_end_orbit": "끝의 궤도 (근지점 × 원지점)",
+  "lab_fig_ascent_open_hint": "유도가 꺼져 있습니다. 로켓은 미리 짠 피치 표대로 날며 추진제가 떨어질 때까지 연소하므로 목표 궤도를 벗어납니다. 슬라이더로 비행을 따라가 보세요."
 }

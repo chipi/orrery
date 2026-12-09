@@ -419,6 +419,10 @@ export type FigureSpec = FigureBase &
         reachedOrbit: boolean;
         finalSpeedKms: number;
         targetSpeedKms: number;
+        // guidance switched off on the card: the pitch table flew the whole climb
+        openLoop?: boolean;
+        // the two-body orbit of the last state (km above the surface); absent on an escape
+        endOrbit?: { perigeeKm: number; apogeeKm: number };
         // Optional (lab-visuals v2 §2.4): the flight against time for the strip chart (T+ s,
         // km, inertial km/s, km, degrees above the local horizontal, kPa) and the events' times.
         // Older documents draw the downrange × altitude sketch.

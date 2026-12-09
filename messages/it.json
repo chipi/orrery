@@ -4443,5 +4443,11 @@
   "lab_fig_polar_node": "tratteggio: dove l'orbita attraversa verso nord",
   "lab_fig_play": "Riproduci",
   "lab_fig_pause": "Pausa",
-  "lab_fig_sim_time": "Tempo simulato"
+  "lab_fig_sim_time": "Tempo simulato",
+  "lab_f_ascent_guidance": "Computer di guida",
+  "lab_f_ascent_guidance_on": "Attivo",
+  "lab_f_ascent_guidance_off": "Spento (solo tabella di beccheggio)",
+  "lab_f_ascent_err_open_loop": "Con la guida spenta, la sola tabella di beccheggio non ha raggiunto l'orbita: nulla corregge la salita né spegne il motore all'obiettivo. Attiva la guida o alleggerisci il carico utile.",
+  "lab_fig_end_orbit": "Orbita alla fine (perigeo × apogeo)",
+  "lab_fig_ascent_open_hint": "Guida spenta: il razzo segue la tabella di beccheggio pianificata e brucia finché finisce il propellente, quindi manca l'orbita obiettivo. Scorri lungo il volo."
 }

@@ -4443,5 +4443,11 @@
   "lab_fig_polar_node": "tracejado: onde a órbita cruza rumo ao norte",
   "lab_fig_play": "Reproduzir",
   "lab_fig_pause": "Pausar",
-  "lab_fig_sim_time": "Tempo simulado"
+  "lab_fig_sim_time": "Tempo simulado",
+  "lab_f_ascent_guidance": "Computador de guiagem",
+  "lab_f_ascent_guidance_on": "Ligado",
+  "lab_f_ascent_guidance_off": "Desligado (só tabela de arfagem)",
+  "lab_f_ascent_err_open_loop": "Com a guiagem desligada, só a tabela de arfagem não chegou à órbita: nada corrige a subida nem corta o motor no alvo. Ligue a guiagem ou alivie a carga útil.",
+  "lab_fig_end_orbit": "Órbita no fim (perigeu × apogeu)",
+  "lab_fig_ascent_open_hint": "Guiagem desligada: o foguete segue sua tabela de arfagem pré-planejada e queima até acabar o propelente, então erra a órbita-alvo. Deslize pelo voo."
 }

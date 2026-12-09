@@ -4443,5 +4443,11 @@
   "lab_fig_polar_node": "tirets : où l'orbite croise vers le nord",
   "lab_fig_play": "Lecture",
   "lab_fig_pause": "Pause",
-  "lab_fig_sim_time": "Temps simulé"
+  "lab_fig_sim_time": "Temps simulé",
+  "lab_f_ascent_guidance": "Calculateur de guidage",
+  "lab_f_ascent_guidance_on": "Activé",
+  "lab_f_ascent_guidance_off": "Désactivé (table d'assiette seule)",
+  "lab_f_ascent_err_open_loop": "Sans guidage, la table d'assiette seule n'a pas atteint l'orbite : rien ne corrige la montée ni ne coupe le moteur à la cible. Active le guidage ou allège la charge utile.",
+  "lab_fig_end_orbit": "Orbite à la fin (périgée × apogée)",
+  "lab_fig_ascent_open_hint": "Guidage désactivé : la fusée suit sa table d'assiette préétablie et brûle jusqu'à épuisement des ergols, donc elle manque l'orbite visée. Fais glisser le curseur le long du vol."
 }

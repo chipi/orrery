@@ -5,6 +5,7 @@ import { locationModel } from '../util/location';
 import { integrateAscent, circularSpeed } from '../ascent/ascent-physics';
 import { buildGenericProfile } from '../ascent/launch-profile-registry';
 import { ORBIT_BODY_IDS } from './shared';
+import { MU_EARTH_KM3_S2, R_EARTH_KM } from '../util/constants';
 import { APOLLO11_ASCENT, REFERENCE_CASES, ascentPointSi } from '../reference-cases';
 
 // Both ascents fly from Earth: the Kármán line on their altitude lanes, from the ledger (R33).
@@ -43,7 +44,11 @@ const DEG_PER_RAD = 180 / Math.PI;
  * stack) is fixed; the user manipulates the PAYLOAD and the TARGET ALTITUDE, and a heavy
  * enough payload FAILS to reach orbit — fail-honest, with the partial trajectory still drawn.
  */
-export const ascentToOrbit: FormulaDef<{ payloadKg: number; targetOrbitAltKm: number }> = {
+export const ascentToOrbit: FormulaDef<{
+  payloadKg: number;
+  targetOrbitAltKm: number;
+  guidance: string;
+}> = {
   id: 'ascent-to-orbit',
   titleKey: 'lab.f.ascent.title',
   inWordsKey: 'lab.f.ascent.in-words',
@@ -78,6 +83,18 @@ export const ascentToOrbit: FormulaDef<{ payloadKg: number; targetOrbitAltKm: nu
       max: 500,
       step: 10,
     },
+    {
+      // Off: the pitch table flies the whole climb, a pre-planned program with no feedback.
+      key: 'guidance',
+      labelKey: 'lab.f.ascent.guidance',
+      units: '',
+      kind: 'enum',
+      default: 'closed',
+      enumValues: [
+        { value: 'closed', labelKey: 'lab.f.ascent.guidance-on' },
+        { value: 'open', labelKey: 'lab.f.ascent.guidance-off' },
+      ],
+    },
   ],
   outputs: [
     { key: 'gravityLossKms', labelKey: 'lab.f.ascent.gravity', units: 'km/s' },
@@ -85,7 +102,7 @@ export const ascentToOrbit: FormulaDef<{ payloadKg: number; targetOrbitAltKm: nu
     { key: 'steeringLossKms', labelKey: 'lab.f.ascent.steering', units: 'km/s' },
     { key: 'finalSpeedKms', labelKey: 'lab.f.ascent.finalspeed', units: 'km/s' },
   ],
-  compute: ({ payloadKg, targetOrbitAltKm }) => {
+  compute: ({ payloadKg, targetOrbitAltKm, guidance }) => {
     if (
       !Number.isFinite(payloadKg) ||
       !Number.isFinite(targetOrbitAltKm) ||
@@ -101,7 +118,21 @@ export const ascentToOrbit: FormulaDef<{ payloadKg: number; targetOrbitAltKm: nu
     }
     const targetOrbitAltM = targetOrbitAltKm * 1000;
     const profile = { ...buildGenericProfile('ascent-demo'), payloadKg, targetOrbitAltM };
-    const s = integrateAscent(profile);
+    const openLoop = guidance === 'open';
+    const s = integrateAscent(profile, { openLoop });
+    // the orbit the last state is on (two-body), so an unguided climb can be set against the target
+    const end = s.states[s.states.length - 1];
+    const rEnd = R_EARTH_KM + end.altKm;
+    const vhEnd = Math.sqrt(Math.max(0, end.speedKms ** 2 - end.velUpKms ** 2));
+    const energy = end.speedKms ** 2 / 2 - MU_EARTH_KM3_S2 / rEnd;
+    const ecc = Math.sqrt(
+      Math.max(0, 1 + (2 * energy * (rEnd * vhEnd) ** 2) / MU_EARTH_KM3_S2 ** 2),
+    );
+    const sma = -MU_EARTH_KM3_S2 / (2 * energy);
+    const endOrbit =
+      energy < 0
+        ? { perigeeKm: sma * (1 - ecc) - R_EARTH_KM, apogeeKm: sma * (1 + ecc) - R_EARTH_KM }
+        : undefined;
     const targetSpeedKms = circularSpeed(targetOrbitAltM) / 1000; // circularSpeed is m/s
 
     // Down-sample the trajectory (~535 states → ~110 points) for the figure.
@@ -153,6 +184,8 @@ export const ascentToOrbit: FormulaDef<{ payloadKg: number; targetOrbitAltKm: nu
       reachedOrbit: s.reachedOrbit,
       finalSpeedKms: s.finalSpeedKms,
       targetSpeedKms,
+      openLoop,
+      endOrbit,
       states,
       eventTimes: s.events.map((e) => ({ type: e.type, t: e.t })),
       reference: {
@@ -165,7 +198,10 @@ export const ascentToOrbit: FormulaDef<{ payloadKg: number; targetOrbitAltKm: nu
     if (!s.reachedOrbit) {
       return {
         values,
-        status: { ok: false, reasonKey: 'lab.f.ascent.err-no-orbit' },
+        status: {
+          ok: false,
+          reasonKey: openLoop ? 'lab.f.ascent.err-open-loop' : 'lab.f.ascent.err-no-orbit',
+        },
         assumptions: ['lab.assume.planar-ascent', 'lab.assume.exponential-atmosphere'],
         figure,
       } satisfies FormulaResult;

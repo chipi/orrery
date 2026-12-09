@@ -4443,5 +4443,11 @@
   "lab_fig_polar_node": "破線：軌道が北向きに横切る位置",
   "lab_fig_play": "再生",
   "lab_fig_pause": "一時停止",
-  "lab_fig_sim_time": "シミュレーション時間"
+  "lab_fig_sim_time": "シミュレーション時間",
+  "lab_f_ascent_guidance": "誘導コンピュータ",
+  "lab_f_ascent_guidance_on": "オン",
+  "lab_f_ascent_guidance_off": "オフ（ピッチ表のみ）",
+  "lab_f_ascent_err_open_loop": "誘導をオフにすると、ピッチ表だけでは軌道に届きませんでした。上昇を補正するものも、目標でエンジンを止めるものもありません。誘導をオンにするか、ペイロードを軽くしてください。",
+  "lab_fig_end_orbit": "終了時の軌道（近地点 × 遠地点）",
+  "lab_fig_ascent_open_hint": "誘導はオフです。ロケットは事前計画のピッチ表どおりに飛び、推進剤が尽きるまで燃焼するため、目標軌道を外れます。スライダーで飛行をたどってください。"
 }

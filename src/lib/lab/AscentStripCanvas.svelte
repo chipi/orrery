@@ -114,6 +114,12 @@
       .filter((e) => e.tS <= endS)
       .map((e, i) => ({ ...e, n: i + 1 })),
   );
+  // an unguided climb: the orbit its last state is on, perigee × apogee (below 0 km: it comes down)
+  const endOrbitText = $derived(
+    ascent?.endOrbit
+      ? `${fmtNumber(Math.round(ascent.endOrbit.perigeeKm), locale)} × ${km(Math.round(ascent.endOrbit.apogeeKm))}`
+      : '',
+  );
   const flownNow = $derived(flownShown.filter((e) => e.tS <= tS).at(-1) ?? flownShown[0]);
   const readouts = $derived(
     cur
@@ -138,6 +144,14 @@
                 },
               ]
             : []),
+          ...(ascent?.openLoop
+            ? [
+                { label: t('lab.fig.steering'), value: t('lab.fig.open-loop') },
+                ...(ascent.endOrbit
+                  ? [{ label: t('lab.fig.end-orbit'), value: ltr(endOrbitText) }]
+                  : []),
+              ]
+            : []),
           ...(guidance && cur.closedLoop !== undefined
             ? [
                 {
@@ -160,6 +174,10 @@
         `${t('lab.f.ascent.drag')} ${kms(ascent.losses.dragKms)}`,
         `${t('lab.f.ascent.steering')} ${kms(ascent.losses.steeringKms)}`,
       );
+      if (ascent.openLoop)
+        parts.push(
+          `${t('lab.fig.open-loop')}${ascent.endOrbit ? `, ${t('lab.fig.end-orbit')} ${endOrbitText}` : ''}`,
+        );
       const last = ref?.points.at(-1);
       if (ref && last)
         parts.push(
@@ -632,7 +650,13 @@
   provenance={provenanceText}
   assumptions={hideAssumptions ? '' : assumptionsText}
   {readouts}
-  hint={t(ascent ? 'lab.fig.ascent-hint' : 'lab.fig.guidance-hint')}
+  hint={t(
+    ascent
+      ? ascent.openLoop
+        ? 'lab.fig.ascent-open-hint'
+        : 'lab.fig.ascent-hint'
+      : 'lab.fig.guidance-hint',
+  )}
   aspect={ascent ? 0.95 : 1.1}
 >
   {#snippet plot()}

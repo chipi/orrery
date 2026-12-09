@@ -1235,6 +1235,40 @@ describe('reach-orbit · the real ascent (integrateAscent) + the Δv tax', () =>
     expect(fig.reachedOrbit).toBe(false);
   });
 
+  it('with guidance off the same rocket flies its pitch table and misses the target orbit', () => {
+    type Fig = { openLoop?: boolean; endOrbit?: { perigeeKm: number; apogeeKm: number } };
+    const on = compute('ascent-to-orbit', { payloadKg: 100, targetOrbitAltKm: 200 });
+    const off = compute('ascent-to-orbit', {
+      payloadKg: 100,
+      targetOrbitAltKm: 200,
+      guidance: 'open',
+    });
+    const fOn = on.figure as Fig;
+    const fOff = off.figure as Fig;
+    expect(fOn.openLoop).toBe(false);
+    expect(fOff.openLoop).toBe(true);
+    // guided: inserted near the 200 km target (measured 148 × 204 km at the last state)
+    expect(fOn.endOrbit!.apogeeKm).toBeGreaterThan(190);
+    expect(fOn.endOrbit!.apogeeKm).toBeLessThan(215);
+    // unguided: nothing cuts the engine, it burns to depletion (measured 141 × 31,004 km)
+    expect(fOff.endOrbit!.apogeeKm).toBeGreaterThan(20_000);
+    // the target no longer changes the flight: the table alone decides it
+    const off500 = compute('ascent-to-orbit', {
+      payloadKg: 100,
+      targetOrbitAltKm: 500,
+      guidance: 'open',
+    }).figure as Fig;
+    expect(off500.endOrbit!.apogeeKm).toBeCloseTo(fOff.endOrbit!.apogeeKm, 3);
+    // heavy enough that the table alone does not make orbit: the guidance-off reason
+    const heavy = compute('ascent-to-orbit', {
+      payloadKg: 20000,
+      targetOrbitAltKm: 200,
+      guidance: 'open',
+    });
+    expect(heavy.status.ok).toBe(false);
+    expect(heavy.status.ok === false && heavy.status.reasonKey).toBe('lab.f.ascent.err-open-loop');
+  });
+
   it('reach-orbit slots into the arc between launch-a-rocket and the Moon', () => {
     const g = GOALS.get('reach-orbit')!;
     expect(g.family).toBe('spaceflight');

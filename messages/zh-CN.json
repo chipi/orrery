@@ -4443,5 +4443,11 @@
   "lab_fig_polar_node": "虚线：轨道向北穿过的位置",
   "lab_fig_play": "播放",
   "lab_fig_pause": "暂停",
-  "lab_fig_sim_time": "模拟时间"
+  "lab_fig_sim_time": "模拟时间",
+  "lab_f_ascent_guidance": "制导计算机",
+  "lab_f_ascent_guidance_on": "开启",
+  "lab_f_ascent_guidance_off": "关闭（仅俯仰程序表）",
+  "lab_f_ascent_err_open_loop": "关闭制导后，仅靠俯仰程序表未能入轨：没有任何东西修正爬升，也不会在目标处关闭发动机。请开启制导，或减轻有效载荷。",
+  "lab_fig_end_orbit": "末了轨道（近地点 × 远地点）",
+  "lab_fig_ascent_open_hint": "制导已关闭：火箭按预先规划的俯仰程序表飞行，推进剂耗尽才停止燃烧，因此错过目标轨道。拖动滑块查看全程。"
 }

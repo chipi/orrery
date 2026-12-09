@@ -4443,5 +4443,11 @@
   "lab_fig_polar_node": "dashed: where the orbit crosses north",
   "lab_fig_play": "Play",
   "lab_fig_pause": "Pause",
-  "lab_fig_sim_time": "Simulated time"
+  "lab_fig_sim_time": "Simulated time",
+  "lab_f_ascent_guidance": "Guidance computer",
+  "lab_f_ascent_guidance_on": "On",
+  "lab_f_ascent_guidance_off": "Off (pitch table only)",
+  "lab_f_ascent_err_open_loop": "With guidance off, the pitch table alone did not reach orbit: nothing corrects the climb or cuts the engine at the target. Turn guidance on, or lighten the payload.",
+  "lab_fig_end_orbit": "Orbit at the end (perigee × apogee)",
+  "lab_fig_ascent_open_hint": "Guidance is off: the rocket flies its pre-planned pitch table and burns until its propellant runs out, so it misses the target orbit. Slide through the flight."
 }

@@ -4443,5 +4443,11 @@
   "lab_fig_polar_node": "gestrichelt: wo die Bahn nach Norden quert",
   "lab_fig_play": "Abspielen",
   "lab_fig_pause": "Pausieren",
-  "lab_fig_sim_time": "Simulierte Zeit"
+  "lab_fig_sim_time": "Simulierte Zeit",
+  "lab_f_ascent_guidance": "Lenkcomputer",
+  "lab_f_ascent_guidance_on": "An",
+  "lab_f_ascent_guidance_off": "Aus (nur Nicktabelle)",
+  "lab_f_ascent_err_open_loop": "Ohne Lenkung erreichte die Nicktabelle allein keine Umlaufbahn: nichts korrigiert den Aufstieg oder schaltet das Triebwerk am Ziel ab. Schalte die Lenkung ein oder verringere die Nutzlast.",
+  "lab_fig_end_orbit": "Bahn am Ende (Perigäum × Apogäum)",
+  "lab_fig_ascent_open_hint": "Lenkung aus: Die Rakete fliegt ihre vorgeplante Nicktabelle und brennt, bis der Treibstoff aufgebraucht ist, und verfehlt so die Zielbahn. Schiebe durch den Flug."
 }

@@ -790,6 +790,8 @@ export interface AscentOptions {
   sampleDtS?: number;
   /** Hard stop (s) so a sub-orbital / underpowered stack can't loop forever. Default 2000. */
   maxTS?: number;
+  /** Fly the pitch table the whole way, with no closed-loop insertion or PEG. Default false. */
+  openLoop?: boolean;
 }
 
 /**
@@ -1178,7 +1180,11 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
       }
     }
 
-    if (raisingApogee && isFinalStage && coreThrustLit > 0) {
+    if (opts.openLoop) {
+      // Guidance off: the pitch table all the way, every stage; nothing reads the state.
+      pitch = pitchAngleRad(profile, t);
+      engineOn = coreThrustLit > 0;
+    } else if (raisingApogee && isFinalStage && coreThrustLit > 0) {
       // Apogee raise: burn prograde (along the velocity) until the apogee reaches the target.
       pitch = Math.atan2(velUp, Math.abs(horizSpeed));
       engineOn = true;

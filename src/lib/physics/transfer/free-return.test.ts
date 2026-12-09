@@ -37,9 +37,9 @@ describe('the circumlunar free return, flown in 3D against the Moon model', () =
     expect(s.injectionDvKms).toBeCloseTo(3.155, 2);
   });
 
-  it('the inclined Moon takes the flight out of its parking plane, by a few hundred km', () => {
+  it('the inclined Moon and the Sun take the flight out of its parking plane (measured 2,135 km)', () => {
     expect(s.maxOutOfPlaneKm).toBeGreaterThan(10);
-    expect(s.maxOutOfPlaneKm).toBeLessThan(2000);
+    expect(s.maxOutOfPlaneKm).toBeLessThan(3000);
   });
 
   it('turning with the Moon, the path crosses the Earth–Moon line: the figure of eight', () => {
@@ -58,16 +58,52 @@ describe('the circumlunar free return, flown in 3D against the Moon model', () =
       expect(Math.abs(r.periluneAltKm - 250)).toBeLessThan(1);
     }
   });
+
+  it("the Sun's pull moves the injection by under a metre a second (measured 0.48 m/s)", () => {
+    const o = solveFreeReturn({ ...TARGETS, sun: false });
+    const d = Math.abs(s.injectionDvKms - o.injectionDvKms) * 1000;
+    expect(d).toBeGreaterThan(0.05);
+    expect(d).toBeLessThan(1);
+  });
+});
+
+describe('from a parking orbit inclined as Apollo 11 flew from Kennedy (32.521°, R34)', () => {
+  const K = { ...TARGETS, parkingInclinationDeg: apollo.parkingInclination.value };
+
+  it('solves on the days an arc-aimed plane missed, the plane at the asked inclination', () => {
+    for (const d of [0, 4, 23, 27]) {
+      const r = solveFreeReturn({ ...K, injectionJd: EPOCH_JD + d });
+      expect(r.ok, `2026-01-01 + ${d} d`).toBe(true);
+      expect(Math.abs(r.periluneAltKm - 250)).toBeLessThan(1);
+      expect(r.parkingToEquatorDeg).toBeCloseTo(32.521, 6);
+    }
+  });
+
+  it("Apollo 11's own flight: its date, parking orbit and desired pericynthion", () => {
+    const r = cislunarTransfer.compute({
+      trajectory: 'free-return-apollo11',
+      departIso: '2026-01-01',
+    });
+    expect(r.status.ok).toBe(true);
+    const f = r.figure as Extract<NonNullable<typeof r.figure>, { kind: 'free-return' }>;
+    expect(f.apollo11Flight).toBe(true);
+    expect(f.injectionIso.slice(0, 16)).toBe('1969-07-16T16:22');
+    expect(Math.abs(f.periluneAltKm - 60 * 1.852)).toBeLessThan(1);
+    expect(f.parkingInclinationDeg).toBe(32.521);
+    // measured 2.95 d to perilune; Apollo 11 flew 3.04 d from TLI cutoff to LOI ignition (R5)
+    expect(f.periluneDays).toBeGreaterThan(2.85);
+    expect(f.periluneDays).toBeLessThan(3.1);
+  });
 });
 
 describe('the reach-the-Moon card, trajectory = free-return', () => {
   it('the default stays the minimum-energy coast', () => {
-    const r = cislunarTransfer.compute({ trajectory: 'min-energy' });
+    const r = cislunarTransfer.compute({ trajectory: 'min-energy', departIso: '2026-01-01' });
     expect(r.figure?.kind).toBe('cislunar-eci');
   });
 
   it('draws the free return, the Moon at perilune on −x, and reports its Δv and days', () => {
-    const r = cislunarTransfer.compute({ trajectory: 'free-return' });
+    const r = cislunarTransfer.compute({ trajectory: 'free-return', departIso: '2026-01-01' });
     expect(r.status.ok).toBe(true);
     const f = r.figure as Extract<NonNullable<typeof r.figure>, { kind: 'free-return' }>;
     expect(f.kind).toBe('free-return');

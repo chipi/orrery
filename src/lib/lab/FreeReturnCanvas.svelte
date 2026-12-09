@@ -39,7 +39,9 @@
   const title = $derived(t('lab.fig.free-return-title'));
   const provenanceText = $derived(
     [
-      t('lab.fig.scale-free-return', { h: fmtNumber(figure.periluneAltKm, locale) }),
+      figure.apollo11Flight
+        ? t('lab.fig.scale-free-return-a11', { h: fmtNumber(figure.periluneAltKm, locale) })
+        : t('lab.fig.scale-free-return', { h: fmtNumber(figure.periluneAltKm, locale) }),
       `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
       ...(ref?.sources ?? []).map((s) => t('lab.fig.reference', { source: REF_SOURCES[s].title })),
     ].join(' · '),
@@ -49,6 +51,13 @@
   );
   const readouts = $derived([
     { label: t('lab.fig.injection'), value: ltr(`${figure.injectionIso.slice(0, 10)} UTC`) },
+    {
+      label: t('lab.fig.parking-orbit'),
+      value:
+        figure.parkingInclinationDeg === undefined
+          ? t('lab.fig.parking-moon-plane')
+          : t('lab.fig.parking-inclined', { deg: ltr(deg(figure.parkingInclinationDeg)) }),
+    },
     { label: 'Δv', value: ltr(kms(figure.injectionDvKms)) },
     { label: t('lab.fig.to-perilune'), value: ltr(days(figure.periluneDays)) },
     { label: t('lab.fig.to-entry'), value: ltr(days(figure.entryDays)) },

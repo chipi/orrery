@@ -436,6 +436,10 @@ export type FigureSpec = FigureBase &
         provenance: Provenance;
         assumptions: string[];
         injectionIso: string;
+        /** Apollo 11's own flight: its date, parking orbit and desired pericynthion. */
+        apollo11Flight: boolean;
+        /** The parking orbit's inclination to the equator (deg); unset = the Moon's arc plane. */
+        parkingInclinationDeg?: number;
         earthRadiusKm: number;
         moonRadiusKm: number;
         moonDistanceKm: number;

@@ -12,8 +12,6 @@ import { writeFileSync } from 'node:fs';
 // Gazetteer Feature IDs on the Moon (a bare name resolves to the first body that has it:
 // "Copernicus" and "Kepler" are also craters on Mars). Read from the Moon's search listing,
 // /SearchResults?Target=16_Moon, 2026-12-08; every page is checked to say Target Moon.
-// Mare Frigoris (3674) is left out: its gazetteer outline is a 2.4°-tall placeholder box at
-// 50-53° N across the 0° seam, which disagrees with its own published centre (56° N).
 const MARIA = [
   ['Oceanus Procellarum', 4395],
   ['Mare Imbrium', 3678],
@@ -26,6 +24,7 @@ const MARIA = [
   ['Mare Humorum', 3677],
   ['Mare Vaporum', 3694],
   ['Mare Cognitum', 3670],
+  ['Mare Frigoris', 3674],
 ];
 const CRATERS = [
   ['Tycho', 6163],
@@ -104,8 +103,15 @@ async function feature([name, id], withOutline) {
     .replace(/\s+/g, ' ');
   if (!/Target Moon\b/.test(text)) throw new Error(`${name} (${id}): not a Moon feature`);
   if (!text.includes(`Clean Name ${name} `)) throw new Error(`${name} (${id}): another name`);
-  // the first coordinate block on the page is the current, approved one
-  const at = text.indexOf('Diameter');
+  // the first coordinate block with a real extent: Mare Frigoris lists a legacy block first, a
+  // 2.4°-tall placeholder with no east-west extent, then its current outline (2026-12-09)
+  const blocks = [...text.matchAll(/Northmost Latitude/g)].map((m) => m.index);
+  const start =
+    blocks.find((i) => {
+      const b = text.slice(i, i + 300);
+      return num(b, 'Eastmost Longitude') !== num(b, 'Westmost Longitude');
+    }) ?? blocks[0];
+  const at = text.indexOf('Diameter', start);
   const block = text.slice(at, at + 400);
   const out = {
     name,

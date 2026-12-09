@@ -483,10 +483,16 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
  */
 /** The free return's perilune height (km): a model setting, not a flown value. */
 const FREE_RETURN_PERILUNE_KM = 250;
-/** The card has one injection date, so one solve (about 0.25 s) serves every visit. */
-let freeReturnMemo: FreeReturnSolve | null = null;
+/** Apollo 11's injection: launch 13:32:00 G.m.t. on 1969-07-16 (R30), S-IVB 2nd burn cutoff GET
+ *  002:50:03.03 (R5). */
+const APOLLO11_TLI_JD =
+  Date.UTC(1969, 6, 16, 13, 32, 0) / 86_400_000 + 2_440_587.5 + 10_203.03 / 86_400;
+/** A solve takes 0.4-2.6 s (measured; an inclined plane can need four tries), so each flight is
+ *  solved once per page session. */
+const freeReturnMemo = new Map<string, FreeReturnSolve>();
+const FREE_RETURNS = ['free-return', 'free-return-kennedy', 'free-return-apollo11'];
 
-export const cislunarTransfer: FormulaDef<{ trajectory: string }> = {
+export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: string }> = {
   id: 'cislunar-transfer',
   titleKey: 'lab.f.cislunar.title',
   inWordsKey: 'lab.f.cislunar.in-words',
@@ -513,7 +519,16 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string }> = {
       enumValues: [
         { value: 'min-energy', labelKey: 'lab.f.cislunar.min-energy' },
         { value: 'free-return', labelKey: 'lab.f.cislunar.free-return' },
+        { value: 'free-return-kennedy', labelKey: 'lab.f.cislunar.free-return-kennedy' },
+        { value: 'free-return-apollo11', labelKey: 'lab.f.cislunar.free-return-apollo11' },
       ],
+    },
+    {
+      key: 'departIso',
+      labelKey: 'lab.f.cislunar.depart-date',
+      units: '',
+      kind: 'date',
+      default: '2026-01-01',
     },
   ],
   outputs: [
@@ -521,7 +536,7 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string }> = {
     { key: 'loiKms', labelKey: 'lab.f.cislunar.loi', units: 'km/s' },
     { key: 'tofDays', labelKey: 'lab.f.cislunar.tof', units: 'day' },
   ],
-  compute: ({ trajectory }) => {
+  compute: ({ trajectory, departIso }) => {
     const rLeo = R_LEO; // the geo-Lambert module's LEO parking radius (6578 km) — same one geoTransferDv uses
     // Self-consistent Hohmann TOF + Moon distance: the arrival distance depends on the flight
     // time (elliptical lunar orbit), and the flight time depends on the distance. Iterate to
@@ -542,18 +557,38 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string }> = {
     }
     const tofDays = halfPeriodDays(moonDist);
     const apollo = REFERENCE_CASES.apollo11.values;
-    if (trajectory === 'free-return') {
-      // Round the far side and home with no burn: flown in 3D against the Moon model from the
-      // coast's own departure date, the return aimed at Apollo 11's entry interface and entry
-      // angle (R3)
-      const fr = (freeReturnMemo ??= solveFreeReturn({
-        parkingRadiusKm: rLeo,
-        injectionJd: EPOCH_JD,
-        periluneAltKm: FREE_RETURN_PERILUNE_KM,
-        entryInterfaceAltKm: apollo.entryInterfaceAlt.value,
-        entryAngleDeg: apollo.entryAngle.value,
-      }));
-      if (!fr.ok) {
+    if (FREE_RETURNS.includes(trajectory)) {
+      // Round the far side and home with no burn: flown in 3D against the Moon model and the Sun
+      // from the departure date, the return aimed at Apollo 11's entry interface and entry angle
+      // (R3). Apollo 11's own flight leaves from its parking orbit (R6, R34) on its date (R30,
+      // R5) and aims at its desired pericynthion (R30); "from Kennedy" uses the same inclination.
+      const a11 = trajectory === 'free-return-apollo11';
+      const departMs = Date.parse(`${departIso}T00:00:00Z`);
+      const injectionJd = a11 ? APOLLO11_TLI_JD : departMs / 86_400_000 + 2_440_587.5;
+      const parkingRadiusKm = a11
+        ? R_EARTH_KM + (apollo.parkingApogee.value + apollo.parkingPerigee.value) / 2
+        : rLeo;
+      const periluneAltKm = a11 ? apollo.desiredPericynthion.value : FREE_RETURN_PERILUNE_KM;
+      const parkingInclinationDeg =
+        trajectory === 'free-return' ? undefined : apollo.parkingInclination.value;
+      const memoKey = `${trajectory}|${a11 ? '' : departIso}`;
+      const fr = Number.isFinite(injectionJd)
+        ? (freeReturnMemo.get(memoKey) ??
+          freeReturnMemo
+            .set(
+              memoKey,
+              solveFreeReturn({
+                parkingRadiusKm,
+                injectionJd,
+                periluneAltKm,
+                entryInterfaceAltKm: apollo.entryInterfaceAlt.value,
+                entryAngleDeg: apollo.entryAngle.value,
+                parkingInclinationDeg,
+              }),
+            )
+            .get(memoKey)!)
+        : null;
+      if (!fr?.ok) {
         const values: Record<string, Quantity> = {};
         return {
           values,
@@ -574,11 +609,13 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string }> = {
           kind: 'free-return',
           provenance: { fidelity: 'computed', module: 'transfer/free-return' },
           assumptions: ['lab.assume.moon-model-flight'],
-          injectionIso: new Date((EPOCH_JD - 2_440_587.5) * 86_400_000).toISOString(),
+          injectionIso: new Date((injectionJd - 2_440_587.5) * 86_400_000).toISOString(),
+          apollo11Flight: a11,
+          parkingInclinationDeg,
           earthRadiusKm: R_EARTH_KM,
           moonRadiusKm: R_MOON_KM,
           moonDistanceKm: fr.moonDistanceKm,
-          parkingRadiusKm: rLeo,
+          parkingRadiusKm,
           periluneAltKm: fr.periluneAltKm,
           entryInterfaceAltKm: apollo.entryInterfaceAlt.value,
           entryAngleDeg: fr.entryAngleDeg,
@@ -594,7 +631,11 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string }> = {
             labelKey: REFERENCE_CASES.apollo11.labelKey,
             coastDays: apollo.translunarCoast.value,
             tliKms: apollo.tliDv.value,
-            sources: ['R5', 'R3'],
+            sources: a11
+              ? ['R5', 'R3', 'R30', 'R34', 'R6']
+              : parkingInclinationDeg === undefined
+                ? ['R5', 'R3']
+                : ['R5', 'R3', 'R34'],
           },
         },
       } satisfies FormulaResult;

@@ -23,7 +23,7 @@ S1 move, **error from S1.5**): no `three`, no `svelte`, no `$app/*`, no app-inte
 | dir | domain |
 |---|---|
 | `ephemeris/` | JD/GMST/obliquity, JPL-Standish planet positions, Moon, alt-az, precession |
-| `transfer/` | Lambert, porkchop grid, vis-viva, Kepler, mission-arc, injection, patched-conic; `free-return.ts`: the circumlunar free return flown in 3D (Earth and Moon point masses, the Moon on the `ephemeris/moon.ts` model from the injection date), shot for a perilune height and the entry angle at the entry interface |
+| `transfer/` | Lambert, porkchop grid, vis-viva, Kepler, mission-arc, injection, patched-conic; `free-return.ts`: the circumlunar free return flown in 3D (Earth, Moon and Sun point masses, the Moon on the `ephemeris/moon.ts` model and the Sun on the JPL elements from the injection date; the parking orbit in the Moon's plane or inclined as from Kennedy), shot for a perilune height and the entry angle at the entry interface |
 | `ascent/` | powered-ascent integrator, Tsiolkovsky, staging, profiles |
 | `descent/` | per-body EDL integrator, drag, dynamic pressure, atmospheres; `capsule-entry.ts`, the Lab entry cards on that integrator |
 | `cislunar/` | *(real cislunar compute is `transfer/lambert-geocentric`; Tier-1 scene shapes stay app-side)* |

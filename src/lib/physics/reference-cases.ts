@@ -125,6 +125,11 @@ export const REF_SOURCES = {
     url: 'https://www.jpl.nasa.gov/edu/resources/teachable-moment/how-far-away-is-space/',
     primary: true,
   },
+  R34: {
+    title: 'NASA SP-4029, Apollo by the Numbers: Apollo 11 Earth orbit phase',
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11e_Earth_Orbit_Phase.htm',
+    primary: true,
+  },
 } as const satisfies Record<string, RefSource>;
 
 export type RefSourceId = keyof typeof REF_SOURCES;
@@ -239,6 +244,17 @@ export const REFERENCE_CASES = {
         original: { value: -14979133, unit: 'ft2/s2' },
       },
       parkingPeriod: { value: 88.18, unit: 'min', source: 'R6' },
+      // Earth orbit insertion 000:11:49.33: "100.4 98.9 88.18 32.521" (apogee, perigee, period,
+      // inclination in deg) (R34)
+      parkingInclination: { value: 32.521, unit: 'deg', source: 'R34' },
+      // the midcourse correction gave "a pericynthion altitude of 61.5 miles, as compared with the
+      // desired value of 60.0"; the report's distances are nautical miles (R30, section 7.4.3)
+      desiredPericynthion: {
+        value: 60 * NMI_TO_KM,
+        unit: 'km',
+        source: 'R30',
+        original: { value: 60, unit: 'nmi' },
+      },
       // "100.4 by 98.9 n mi" above a spherical Earth of 3,443.934 n mi (R6)
       parkingApogee: {
         value: 100.4 * NMI_TO_KM,

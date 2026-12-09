@@ -3,8 +3,9 @@
  * back into the atmosphere with no burn after injection. Earth and Moon are point masses (the JPL
  * GM values, `util/constants`); the Moon moves on the app's Moon model (`ephemeris/moon.ts`,
  * eccentric and inclined, after Meeus) from the stated injection date, so the flight is 3D. The
- * equations are Earth-centred with the indirect term (the Moon also pulls the Earth). The Sun's
- * pull is left out.
+ * equations are Earth-centred with the indirect terms (the Moon and the Sun also pull the Earth):
+ * the Sun is a point mass on the app's JPL planetary elements (`ephemeris/planets.ts`), turned to
+ * the ecliptic of date like the Moon model. `sun: false` leaves it out, to measure what it moves.
  *
  * The parking orbit lies in the plane of the Moon's coming arc (its positions at injection and
  * three days on). Two unknowns are shot for, the injection speed and how far behind the Moon the
@@ -17,8 +18,10 @@ import {
   R_EARTH_KM,
   R_MOON_KM,
   AU_TO_KM,
+  MU_SUN_KM3_S2,
 } from '../util/constants';
 import { geocentricMoon } from '../ephemeris/moon';
+import { geocentricSun } from '../ephemeris/planets';
 
 export interface FreeReturnTargets {
   /** Circular parking-orbit radius (km). */
@@ -29,6 +32,12 @@ export interface FreeReturnTargets {
   entryInterfaceAltKm: number;
   /** Flight-path angle at the entry interface (deg, negative = descending). */
   entryAngleDeg: number;
+  /** The Sun's pull (default on). */
+  sun?: boolean;
+  /** The parking orbit's inclination to Earth's equator (deg), as a launch site sets it; the node
+   *  is whichever of the two puts the Moon at arrival in the plane. Unset: the plane of the
+   *  Moon's coming arc. */
+  parkingInclinationDeg?: number;
 }
 
 export interface FreeReturnSolve {
@@ -55,6 +64,8 @@ export interface FreeReturnSolve {
   moonAtStart: [number, number];
   /** The flight's largest distance out of the parking orbit's plane (km). */
   maxOutOfPlaneKm: number;
+  /** The parking plane's inclination to Earth's equator (deg). */
+  parkingToEquatorDeg: number;
   /** The check: the solved flight re-flown at half the step; the change in each target. */
   halfStepPeriluneKm: number;
   halfStepEntryDeg: number;
@@ -89,8 +100,18 @@ function moonKm(jd: number): V3 {
   return [pos.x * AU_TO_KM, pos.y * AU_TO_KM, pos.z * AU_TO_KM];
 }
 
-/** The Moon model on a grid from the injection date, with a cubic Hermite in between (km, s). */
-function moonTable(jd0: number): (t: number) => V3 {
+/** The Sun in the Moon model's axes (km): J2000 ecliptic turned by the precession in longitude
+ *  (1.397° a century, IAU 1976 general precession) to the ecliptic of date. */
+function sunKm(jd: number): V3 {
+  const s = geocentricSun(jd);
+  const a = (((jd - 2_451_545) / 36_525) * 1.397 * Math.PI) / 180;
+  const c = Math.cos(a);
+  const n = Math.sin(a);
+  return [(c * s.x - n * s.y) * AU_TO_KM, (n * s.x + c * s.y) * AU_TO_KM, s.z * AU_TO_KM];
+}
+
+/** A body on a grid from the injection date, with a cubic Hermite in between (km, s). */
+function table(at: (jd: number) => V3, jd0: number): (t: number) => V3 {
   const h = MOON_STEP_D * 86400;
   const n = Math.ceil(MAX_DAYS / MOON_STEP_D) + 2;
   const P: V3[] = [];
@@ -98,9 +119,9 @@ function moonTable(jd0: number): (t: number) => V3 {
   const dd = 0.01;
   for (let i = 0; i < n; i += 1) {
     const jd = jd0 + i * MOON_STEP_D;
-    P.push(moonKm(jd));
-    const a = moonKm(jd + dd);
-    const b = moonKm(jd - dd);
+    P.push(at(jd));
+    const a = at(jd + dd);
+    const b = at(jd - dd);
     V.push(sub(a, b).map((q) => q / (2 * dd * 86400)) as V3);
   }
   return (t: number): V3 => {
@@ -130,6 +151,46 @@ interface Frame {
   n: V3;
 }
 
+/** Days out at which a plane is aimed at the Moon: the arc plane at 3 d; an inclined plane at
+ *  2.7 d, then 3 d (measured: aiming at 3 d first left 12 of 30 days in January 2026 unsolved,
+ *  2.7 d none). */
+const ARRIVAL_GUESS_D = 3;
+const INCLINED_AIM_D = [2.7, 3];
+
+/** The obliquity of date: IAU 1976, 23.4393° − 0.0130°·T (T in Julian centuries from J2000). */
+function obliquityRad(jd: number): number {
+  return ((23.4393 - (0.013 * (jd - 2_451_545)) / 36_525) * Math.PI) / 180;
+}
+
+/** The angle between a plane (normal `n`, ecliptic of date) and the equator of date (deg). */
+function toEquatorDeg(n: V3, jd: number): number {
+  const eps = obliquityRad(jd);
+  const z = n[1] * Math.sin(eps) + n[2] * Math.cos(eps);
+  return (Math.acos(Math.min(1, Math.abs(z))) * 180) / Math.PI;
+}
+
+/**
+ * A parking plane at `incDeg` to the equator containing the ecliptic direction `d`, x toward `m0`
+ * as seen in the plane; `branch` picks one of the two nodes. Null if `d` lies farther from the
+ * equator than the inclination reaches.
+ */
+function inclinedFrame(d: V3, m0: V3, incDeg: number, jd: number, branch: 0 | 1): Frame | null {
+  const eps = obliquityRad(jd);
+  const ce = Math.cos(eps);
+  const se = Math.sin(eps);
+  const [dx, dy, dz] = [d[0], d[1] * ce - d[2] * se, d[1] * se + d[2] * ce];
+  const i = (incDeg * Math.PI) / 180;
+  const R = Math.hypot(dx, dy);
+  const q = (-dz * Math.cos(i)) / Math.sin(i) / R;
+  if (Math.abs(q) > 1) return null;
+  const phi = Math.atan2(dy, dx);
+  const node = branch === 0 ? phi + Math.asin(q) : phi + Math.PI - Math.asin(q);
+  const nq: V3 = [Math.sin(node) * Math.sin(i), -Math.cos(node) * Math.sin(i), Math.cos(i)];
+  const n = unit([nq[0], nq[1] * ce + nq[2] * se, -nq[1] * se + nq[2] * ce]);
+  const e1 = unit(sub(m0, n.map((c) => c * dot(m0, n)) as V3));
+  return { e1, e2: cross(n, e1), n };
+}
+
 interface Run {
   periR: number;
   periT: number;
@@ -145,6 +206,7 @@ interface Run {
 function fly(
   T: FreeReturnTargets,
   moon: (t: number) => V3,
+  sun: ((t: number) => V3) | null,
   F: Frame,
   v0: number,
   lead: number,
@@ -153,6 +215,7 @@ function fly(
 ): Run {
   const muE = MU_EARTH_KM3_S2;
   const muM = MU_MOON_KM3_S2;
+  const muS = MU_SUN_KM3_S2;
   const rEi = R_EARTH_KM + T.entryInterfaceAltKm;
   const aMoon0 = norm(moon(0));
   const acc = (t: number, p: V3): V3 => {
@@ -163,11 +226,22 @@ function fly(
     const dz = p[2] - m[2];
     const rm3 = Math.hypot(dx, dy, dz) ** 3;
     const am3 = norm(m) ** 3;
-    return [
+    const a: V3 = [
       (-muE * p[0]) / re3 - (muM * dx) / rm3 - (muM * m[0]) / am3,
       (-muE * p[1]) / re3 - (muM * dy) / rm3 - (muM * m[1]) / am3,
       (-muE * p[2]) / re3 - (muM * dz) / rm3 - (muM * m[2]) / am3,
     ];
+    if (!sun) return a;
+    const s = sun(t);
+    const sx = p[0] - s[0];
+    const sy = p[1] - s[1];
+    const sz = p[2] - s[2];
+    const rs3 = Math.hypot(sx, sy, sz) ** 3;
+    const as3 = norm(s) ** 3;
+    a[0] += (-muS * sx) / rs3 - (muS * s[0]) / as3;
+    a[1] += (-muS * sy) / rs3 - (muS * s[1]) / as3;
+    a[2] += (-muS * sz) / rs3 - (muS * s[2]) / as3;
+    return a;
   };
   const c = Math.cos(-lead);
   const s = Math.sin(-lead);
@@ -257,12 +331,40 @@ function returnMiss(r: Run, T: FreeReturnTargets): number {
 
 /** Shoot for a free return that meets the stated targets. */
 export function solveFreeReturn(T: FreeReturnTargets): FreeReturnSolve {
-  const moon = moonTable(T.injectionJd);
-  // the plane of the Moon's coming arc, x toward the Moon at injection
+  const moon = table(moonKm, T.injectionJd);
+  const sun = T.sun === false ? null : table(sunKm, T.injectionJd);
   const m0 = moon(0);
-  const nrm = unit(cross(m0, moon(3 * 86400)));
-  const e1 = unit(m0);
-  const F: Frame = { e1, e2: cross(nrm, e1), n: nrm };
+  // the plane of the Moon's coming arc, x toward the Moon at injection
+  const nrm = unit(cross(m0, moon(ARRIVAL_GUESS_D * 86400)));
+  const moonPlane: Frame = { e1: unit(m0), e2: cross(nrm, unit(m0)), n: nrm };
+  if (T.parkingInclinationDeg === undefined) return solveIn(T, moon, sun, moonPlane);
+  let first: FreeReturnSolve | null = null;
+  for (const aim of INCLINED_AIM_D)
+    for (const branch of [0, 1] as const) {
+      const F = inclinedFrame(
+        moon(aim * 86400),
+        m0,
+        T.parkingInclinationDeg,
+        T.injectionJd,
+        branch,
+      );
+      if (!F) continue;
+      const s = solveIn(T, moon, sun, F);
+      if (s.ok) return s;
+      first ??= s;
+    }
+  // the Moon sits farther from the equator than the plane reaches: no such flight
+  return first ?? { ...solveIn(T, moon, sun, moonPlane), ok: false };
+}
+
+/** Shoot for the targets with the parking orbit in plane `F`. */
+function solveIn(
+  T: FreeReturnTargets,
+  moon: (t: number) => V3,
+  sun: ((t: number) => V3) | null,
+  F: Frame,
+): FreeReturnSolve {
+  const m0 = moon(0);
   const r0 = T.parkingRadiusKm;
   const periT = R_MOON_KM + T.periluneAltKm;
   const ra = norm(m0) * GUESS_APOGEE_RATIO;
@@ -272,7 +374,7 @@ export function solveFreeReturn(T: FreeReturnTargets): FreeReturnSolve {
   let best = Infinity;
   for (let deg = 100; deg <= 170; deg += 1) {
     const L = (deg * Math.PI) / 180;
-    const r = fly(T, moon, F, v, L, false);
+    const r = fly(T, moon, sun, F, v, L, false);
     if (!Number.isFinite(returnMiss(r, T))) continue;
     const miss = Math.abs(r.periR - periT);
     if (miss < best) {
@@ -283,7 +385,7 @@ export function solveFreeReturn(T: FreeReturnTargets): FreeReturnSolve {
   // Newton on (v, lead): a central-difference Jacobian, the step capped and halved until the miss
   // shrinks (the return moves ~10 km per mm/s of injection speed)
   const f = (vv: number, ll: number): [number, number] => {
-    const r = fly(T, moon, F, vv, ll, false);
+    const r = fly(T, moon, sun, F, vv, ll, false);
     return [r.periR - periT, returnMiss(r, T)];
   };
   const size = (a: number, b: number): number =>
@@ -319,8 +421,8 @@ export function solveFreeReturn(T: FreeReturnTargets): FreeReturnSolve {
     lead -= dl * k;
     [e1m, e2m] = next;
   }
-  const run = fly(T, moon, F, v, lead, true);
-  const half = fly(T, moon, F, v, lead, false, 2);
+  const run = fly(T, moon, sun, F, v, lead, true);
+  const half = fly(T, moon, sun, F, v, lead, false, 2);
   const ok = Number.isFinite(run.gammaDeg) && Math.abs(e1m) <= 1 && Math.abs(e2m) <= 0.3;
 
   // drawing axes: the parking plane, turned so the Moon at perilune sits on −x
@@ -356,6 +458,7 @@ export function solveFreeReturn(T: FreeReturnTargets): FreeReturnSolve {
     moonPath,
     moonAtStart: turn(inPlane(m0), rot),
     maxOutOfPlaneKm: Math.max(...run.pts.map((q) => Math.abs(dot(q.p, F.n)))),
+    parkingToEquatorDeg: toEquatorDeg(F.n, T.injectionJd),
     halfStepPeriluneKm: Math.abs(half.periR - run.periR),
     halfStepEntryDeg: Math.abs(half.gammaDeg - run.gammaDeg),
   };

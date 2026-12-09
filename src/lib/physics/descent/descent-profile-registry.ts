@@ -708,6 +708,8 @@ export const DESCENT_MISSION_IDS = new Set<string>([
   'vostok-1', // Gagarin — first human, 1 orbit, Saratov steppe landing
   'apollo7', // first crewed Apollo — Apollo CM, 163 orbits, Atlantic splashdown
   'apollo8', // first crewed lunar-return entry — 10.8 km/s guided double-pulse entry
+  'apollo10', // the dress rehearsal's lunar-return entry (2026-12-09)
+  'apollo13', // home after the aborted landing (2026-12-09)
   // The rest of the Tier-1 set (Mercury/Gemini/Vostok/Voskhod/Apollo CM/Soyuz/
   // Dragon/Shenzhou + 2 Mercury-Redstone suborbital hops).
   'aurora-7',
@@ -744,6 +746,8 @@ export const DESCENT_MISSION_IDS = new Set<string>([
   'shenzhou-12', // after the first crew's 92 days on Tiangong (W9)
   'soyuz-tm-31', // Expedition 1's Soyuz, home with the TM-32 visitors (W9)
   'soyuz-t-15', // home from Mir after the flight to Salyut 7 and back (W9)
+  'shenzhou-5', // Yang Liwei, China's first crewed flight (2026-12-09)
+  'soyuz-t-13', // home from the Salyut 7 rescue (2026-12-09)
 ]);
 
 /** True when a mission plays a descent act (has a hand-authored profile). */

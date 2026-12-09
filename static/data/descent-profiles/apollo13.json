@@ -1,0 +1,56 @@
+{
+  "missionId": "apollo13",
+  "siteId": "apollo13",
+  "body": "earth",
+  "landingSite": {
+    "lat": -21.64,
+    "lon": -165.36
+  },
+  "entryState": {
+    "altitudeM": 122000,
+    "velocityMs": 11037,
+    "flightPathAngleDeg": 6.27
+  },
+  "entryMassKg": 5607,
+  "entryCdA": 17.7,
+  "liftToDragRatio": 0.291,
+  "targetDownrangeKm": 2315,
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "params": {
+    "chuteDeployAltM": 7300,
+    "terminalHandoffAltM": 3000,
+    "parachuteCdA": 24.2,
+    "terminalCdA": 1154
+  },
+  "source_tier": "flagship",
+  "provenance": [
+    {
+      "l": "Apollo 13 Mission Report MSC-02680, Table 4-III(b) (PDF p.20), fourth midcourse correction row: entry interface flight-path angle \"-6.26\" deg, velocity \"36 210.9\" ft/sec (the best-estimate value, 36,210.6 ft/s and -6.269 deg, is the SP-4029 one below and is used); section 4 (PDF p.21): \"Landing occurred at 142:54:41 in the Pacific Ocean at 21 degrees 38.4 minutes south latitude and 165 degrees 21.7 minutes west longitude, which was about 1 mile from the target point\"; Table A-I (PDF p.143): \"Entry 12 361.4\" lb (5,607 kg); section 8.10 (PDF p.72): \"The guided entry was normal in all respects ... The first acceleration peak reached approximately 5g\"; \"the spacecraft remained in the stable I flotation attitude\". The report text (PDF p.19) says the third midcourse raised the angle \"to minus 6.52 degrees\", which disagrees with its own table (-6.24 / -6.26); the table and SP-4029 are used",
+      "u": "https://ntrs.nasa.gov/api/citations/19710003598/downloads/19710003598.pdf"
+    },
+    {
+      "l": "NASA SP-4029 \"Entry, Splashdown, and Recovery\" compilation, Apollo 13 column: \"Velocity (ft/sec) 36,210.6\", \"Flight Path Angle -6.269\", \"Lift To Drag Ratio 0.291\", \"Range (n mi) 1,250\" (1,250 n.mi = 2,315 km, the target range flown), \"Maximum g 5.56\", \"Duration (sec) 835.3\", \"Flotation Attitude Upright\". No Apollo 13 entry postflight analysis was opened, so L/D and range are the compilation values (secondary). Model limit (US Standard Atmosphere 1976, 2026-12-09 probe): with these inputs the guided entry reaches 2,315 km at bank cos -0.31; first pulse 5.91 g (5.56 g flown, about 5 g in the Mission Report), second pulse 4.0 g, dip to 1.0 g; drogues 422 s, splashdown 780 s (835.3 s flown, 7% short, the fixed-bank planar guidance limit)",
+      "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-40_Entry_Splashdown_and_Recovery.htm"
+    },
+    {
+      "l": "Apollo CM entry aero (BC 313.5), drogue and main areas: the Apollo 8 profile (MSC-PA-R-69-1), same Block II command module; chute altitudes, drogue/main areas and the apex-cover altitude are the Apollo 12-17 profiles' values, not this flight's own",
+      "u": "https://ntrs.nasa.gov/api/citations/19700033031/downloads/19700033031.pdf"
+    }
+  ],
+  "estimatedFields": [
+    "entryCdA",
+    "params.chuteDeployAltM",
+    "params.parachuteCdA",
+    "params.terminalCdA",
+    "beats.apex_cover_jettison"
+  ],
+  "beats": [
+    {
+      "type": "apex_cover_jettison",
+      "altM": 7500
+    }
+  ],
+  "afterTouchdown": {
+    "holdS": 12
+  }
+}

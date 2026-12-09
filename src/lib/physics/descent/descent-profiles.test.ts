@@ -246,6 +246,10 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
     ['apollo15-splashdown', 6.23, 810],
     ['apollo16-splashdown', 7.19, 814],
     ['apollo17-splashdown', 6.49, 801],
+    // Apollo 10 and 13 (2026-12-09): Mission Report inputs, SP-4029 L/D and range; flown 6.78 / 5.56 g,
+    // splashdown 868.5 / 835.3 s after entry (SP-4029).
+    ['apollo10', 6.78, 868.5],
+    ['apollo13', 5.56, 835.3],
   ] as const) {
     it(`${id} lands on target inside the corridor and near its flown time`, () => {
       const { s } = flight(id);
@@ -313,8 +317,9 @@ describe('model-authored entry fields are declared as estimates, sourced ones ar
     'skylab-3',
     'skylab-4',
   ]);
-  // Range flown, from NASA SP-4029's entry table (Apollo 7: 1,594; Apollo 8: 1,292; Apollo 9: 1,835 n mi).
-  const SOURCED_RANGE = new Set(['apollo7', 'apollo8', 'apollo9']);
+  // Range flown, from NASA SP-4029's entry table (Apollo 7: 1,594; Apollo 8: 1,292; Apollo 9: 1,835;
+  // Apollo 10: 1,295; Apollo 13: 1,250 n mi).
+  const SOURCED_RANGE = new Set(['apollo7', 'apollo8', 'apollo9', 'apollo10', 'apollo13']);
   const profiles = [...DESCENT_MISSION_IDS].filter((id) => {
     if (!existsSync(profilePath(id))) return false;
     const raw = loadRaw(id);

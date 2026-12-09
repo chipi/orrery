@@ -1,0 +1,71 @@
+{
+  "missionId": "artemis2",
+  "siteId": "artemis2",
+  "body": "earth",
+  "landingSite": {
+    "lat": 27.35,
+    "lon": -118.1
+  },
+  "entryState": {
+    "altitudeM": 122000,
+    "velocityMs": 10668,
+    "flightPathAngleDeg": 5.64
+  },
+  "entryMassKg": 9299,
+  "entryCdA": 28.9,
+  "liftToDragRatio": 0.3,
+  "targetDownrangeKm": 3148,
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "params": {
+    "chuteDeployAltM": 7132,
+    "terminalHandoffAltM": 1646,
+    "parachuteCdA": 47,
+    "terminalCdA": 2228
+  },
+  "source_tier": "flagship",
+  "provenance": [
+    {
+      "l": "NASA, Artemis II re-entry live updates, 10 April 2026: \"At 7:53 p.m. EDT, The Orion spacecraft reached Earth's atmosphere 400,000 feet above the planet's surface, traveling 35 times the speed of sound and about 1,956 statute miles from the splashdown site\" (1,956 mi = 3,148 km, the target range); \"At 23,400 feet, the drogue parachutes on Orion deployed ... 479 feet per second\" (7,132 m); \"At 5,400 feet, Orion's drogue parachutes were cut and the three main parachutes deployed\" (1,646 m); splashdown 8:07 p.m. EDT",
+      "u": "https://www.nasa.gov/blogs/missions/2026/04/10/artemis-ii-flight-day-10-re-entry-live-updates/"
+    },
+    {
+      "l": "NASA, Artemis II Flight Day 9 blog: \"Orion will reach its maximum velocity — approximately 23,864 mph — just before entry interface\" (10,668 m/s). A pre-flight plan figure, not a flown entry-interface value (NASA: \"entry interface velocity was within one mile-per-hour of predictions\"); NASA gives no entry-interface speed in m/s",
+      "u": "https://www.nasa.gov/blogs/missions/2026/04/09/artemis-ii-flight-day-9-crew-prepares-to-come-home/"
+    },
+    {
+      "l": "NASA, Artemis II Flight Day 10 blog: \"The crew is expected to experience up to 3.9 Gs in the planned entry profile\" (a planned value; the flown peak was not found). NASA, \"Rigorous Analysis Confirms NASA's Artemis II Heat Shield Performance\": the entry trajectory was modified \"by shortening the maximum downrange distance the spacecraft could fly\"; splashed down \"only 0.59 miles from the predicted landing site\" (the 2.9-mile figure in \"NASA on Track for Future Missions with Initial Artemis II Assessments\" is from the first assessment)",
+      "u": "https://www.nasa.gov/missions/artemis/artemis-2/rigorous-analysis-confirms-nasas-artemis-ii-heat-shield-performance/"
+    },
+    {
+      "l": "NASA, Orion by the Numbers (2026): crew module \"DIAMETER 16.5 ft / 5 m\", \"MASS AT LIFTOFF 22,900 lbs / 10,387 kg\", \"NOMINAL LANDED MASS 20,500 lbs / 9,299 kg\" (the landed mass is drawn as the entry mass; no entry mass is published). NASA, Artemis II press kit: forward bay cover \"less than 36,000 feet\", drogues at 25,000 feet, pilot chutes at 9,500 feet",
+      "u": "https://www.nasa.gov/wp-content/uploads/2026/01/orion-by-the-numbers-2026b.pdf"
+    },
+    {
+      "l": "NASA Orion Flight Performance Design Trades (NTRS 20100026472), PDF p.8: \"The mean lift-to-drag ratio minus three times the standard deviation of the lift-to-drag ratio shall be greater than or equal to 0.23\" (lunar entry requirement). No nominal Orion L/D was found in a document opened; 0.3 is the Apollo class value, drawn as an estimate",
+      "u": "https://ntrs.nasa.gov/api/citations/20100026472/downloads/20100026472.pdf"
+    },
+    {
+      "l": "AAS 24-174, Orion Artemis I Entry Performance (NTRS 20240000024), PDF p.11, Table 4: Artemis I splashdown 27.34852 N, -118.10181 (Artemis I, not Artemis II). Artemis II landing coordinates were not found in any NASA page opened (\"off the coast of San Diego\"); this Artemis I point is a PLACEHOLDER and landingSite is declared estimated. Entry angle fitted: with these inputs the model reads 3.92 g at 5.64 degrees (US Standard Atmosphere 1976, 2026-12-09 probe), the planned 3.9 g; guided entry reaches 3,148 km at bank cos -0.66; drogues 541 s, splashdown 801 s (NASA: entry 7:53 p.m., splashdown 8:07 p.m. EDT, about 840 s)",
+      "u": "https://ntrs.nasa.gov/api/citations/20240000024/downloads/AAS_24_174_Orion_Artemis_I_Entry_Performance.pdf"
+    }
+  ],
+  "estimatedFields": [
+    "landingSite",
+    "entryMassKg",
+    "entryCdA",
+    "liftToDragRatio",
+    "flightPathAngleDeg",
+    "params.parachuteCdA",
+    "params.terminalCdA",
+    "beats.apex_cover_jettison"
+  ],
+  "beats": [
+    {
+      "type": "apex_cover_jettison",
+      "altM": 10973
+    }
+  ],
+  "afterTouchdown": {
+    "holdS": 12
+  }
+}

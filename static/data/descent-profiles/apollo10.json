@@ -1,0 +1,60 @@
+{
+  "missionId": "apollo10",
+  "siteId": "apollo10",
+  "body": "earth",
+  "landingSite": {
+    "lat": -15.03,
+    "lon": -164.65
+  },
+  "entryState": {
+    "altitudeM": 122000,
+    "velocityMs": 11069,
+    "flightPathAngleDeg": 6.54
+  },
+  "entryMassKg": 5505,
+  "entryCdA": 17.7,
+  "liftToDragRatio": 0.305,
+  "targetDownrangeKm": 2398,
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "params": {
+    "chuteDeployAltM": 7300,
+    "terminalHandoffAltM": 3000,
+    "parachuteCdA": 24.2,
+    "terminalCdA": 1154
+  },
+  "source_tier": "flagship",
+  "provenance": [
+    {
+      "l": "Apollo 10 Mission Report MSC-00126 (Aug 1969), PDF p.54, Table 7.6-VII entry trajectory parameters: \"Entry interface (400 000 feet altitude) ... Space-fixed velocity, ft/sec 36 314 ... Space-fixed flight-path angle, deg -6.54 ... Maximum conditions: Acceleration, g 6.78\"; PDF p.306, Table A-I mass properties: \"Entry interface 12 137\" lb (5,505 kg); section 7.6 (PDF p.82): \"The recovery forces estimated the landing point to be 164 degrees 39 minutes west longitude and 15 degrees 2 minutes south latitude, or 2.5 miles from the target\" (Table 7.6-VII, recovery ship report 15.03 S, 164.65 W, drawn here); \"The command module remained in the stable I (apex up) flotation attitude after landing\"",
+      "u": "https://apollojournals.org/alsj/a410/A10_MissionReport.pdf"
+    },
+    {
+      "l": "Apollo 10 Entry Postflight Analysis (Supplement 10 to MSC-00126), PDF p.11: \"At a geodetic altitude of 400,000 feet, the CMC indicated an inertial velocity of 36314.3 ft/sec and an inertial flight path angle of -6.56 degrees ... relative range of 1292.9 nautical miles\"; PDF p.12: \"The maximum load factor, 6.762g's, occurred 81 seconds after entry\"; PDF p.15: \"the actual splashdown coordinates were 15.07 south and 164.65 west\"; the analysis (PDF p.17) flew a pre-entry CM weight of 12121.5 lb (the Mission Report table's 12,137 lb is used here)",
+      "u": "https://apollojournals.org/afj/ap10fj/pdf/19730064165_a10mr-supp10-entry-postflight-analysis.pdf"
+    },
+    {
+      "l": "NASA SP-4029 \"Entry, Splashdown, and Recovery\" compilation, Apollo 10 column: \"Lift To Drag Ratio 0.305\", \"Range (n mi) 1,295\" (1,295 n.mi = 2,398 km, the target range flown), \"Maximum g 6.78\", \"Duration (sec) 868.5\", \"Velocity (ft/sec) 36,314\", \"Flight Path Angle -6.54\", \"Flotation Attitude Upright\". Compilation values (secondary to the Mission Report; the Postflight Analysis gives a relative range of 1,292.9 n.mi = 2,394 km). Model limit (US Standard Atmosphere 1976, 2026-12-09 probe): with these inputs the guided entry reaches the 2,398 km target at bank cos -0.07; first pulse 6.63 g (6.78 g flown, 6.762 g CMC), second pulse 6.6 g, it dips to 1.5 g between; drogues 453 s, splashdown 814 s (868.5 s flown, 6% short, the same fixed-bank planar guidance limit as Apollo 11)",
+      "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-40_Entry_Splashdown_and_Recovery.htm"
+    },
+    {
+      "l": "Apollo CM entry aero (BC 313.5), drogue and main areas: the Apollo 8 profile (MSC-PA-R-69-1), same Block II command module; chute altitudes, drogue/main areas and the apex-cover altitude are the Apollo 12-17 profiles' values, not this flight's own",
+      "u": "https://ntrs.nasa.gov/api/citations/19700033031/downloads/19700033031.pdf"
+    }
+  ],
+  "estimatedFields": [
+    "entryCdA",
+    "params.chuteDeployAltM",
+    "params.parachuteCdA",
+    "params.terminalCdA",
+    "beats.apex_cover_jettison"
+  ],
+  "beats": [
+    {
+      "type": "apex_cover_jettison",
+      "altM": 7500
+    }
+  ],
+  "afterTouchdown": {
+    "holdS": 12
+  }
+}

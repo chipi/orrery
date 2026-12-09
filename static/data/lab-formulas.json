@@ -32,6 +32,7 @@
     "powered-descent",
     "entry-steering",
     "entry-range-control",
+    "entry-closed-loop",
     "terminal-velocity",
     "soft-landing-check",
     "airbags-check",

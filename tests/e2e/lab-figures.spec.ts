@@ -795,3 +795,20 @@ test.describe('/lab step 3 figures (2026-12-07)', () => {
     );
   });
 });
+
+test.describe('/lab step 8 fixed bank against closed loop (ADR-104)', () => {
+  test('a shallow entry: the fixed bank lands long, the Apollo computer on target', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=entry-computer');
+    const fig = page.locator('figure.ff:has(.el-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    const img = fig.locator('[role="img"]');
+    // the default error, a quarter degree shallow: 3,400 km long against 1.6 km
+    await expect(img).toHaveAttribute('aria-label', /Fixed bank: miss \+3,400 km/);
+    await expect(img).toHaveAttribute('aria-label', /Apollo computer: miss \+1\.6 km/);
+    // half a degree shallow: the fixed bank skips out
+    await fig.locator('.el-scrub').fill('-0.5');
+    await expect(img).toHaveAttribute('aria-label', /Fixed bank: miss Skips out/);
+  });
+});

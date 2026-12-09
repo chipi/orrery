@@ -177,7 +177,12 @@
     ]
   },
   "mission-phases/flight-computers": {
-    "cards": [],
+    "cards": [
+      {
+        "id": "entry-closed-loop",
+        "titleKey": "lab.f.entryloop.title"
+      }
+    ],
     "goals": [
       {
         "id": "flying-computer",
@@ -262,6 +267,10 @@
       {
         "id": "entry-steering",
         "titleKey": "lab.f.esteer.title"
+      },
+      {
+        "id": "entry-closed-loop",
+        "titleKey": "lab.f.entryloop.title"
       }
     ],
     "goals": [

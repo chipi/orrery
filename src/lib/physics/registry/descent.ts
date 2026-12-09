@@ -11,6 +11,7 @@ import {
   flyEntry,
   entryCorridor,
   solveEntryBankForRange,
+  compareEntryComputers,
   ENTRY_ALT_M,
 } from '../descent/capsule-entry';
 import { ENGINE_REGISTRY, getEngineMeta } from '../propulsion/engine-registry';
@@ -546,6 +547,121 @@ export const entryRangeControl: FormulaDef<{
           },
         ],
         drag: { inputKey: 'targetRangeKm', min: 2000, max: 4500, step: 100 },
+      },
+    } satisfies FormulaResult;
+  },
+};
+
+/**
+ * The command module's ballistic coefficient as /fly's Apollo 11 entry flies it: the entry mass
+ * from the mission report (5,486 kg), over a drag area the profile estimates (17.7 m²).
+ */
+const APOLLO_CM_BALLISTIC_COEFF = 5486 / 17.7;
+
+/**
+ * Fixed bank against closed loop (ADR-104). Apollo 11's flown entry (R3, R35), planned once for
+ * the nominal angle and L/D, then flown into an entry that came in off by the learner's error:
+ * once holding the planned bank, once by the Apollo CMC steering from what it senses every 2 s.
+ * The lesson: a pre-planned bank misses by hundreds or thousands of km (a shallow error skips
+ * out), the closed loop lands within a few km; neither lowers a steep entry's first pulse.
+ */
+export const entryClosedLoop: FormulaDef<{ entryAngleErrDeg: number; liftToDragErrPct: number }> = {
+  id: 'entry-closed-loop',
+  titleKey: 'lab.f.entryloop.title',
+  inWordsKey: 'lab.f.entryloop.in-words',
+  citationKey: 'mission-phases/lifting-entry',
+  alsoScience: ['mission-phases/flight-computers'],
+  learnMore: { url: 'https://en.wikipedia.org/wiki/Apollo_PGNCS', source: 'wikipedia' },
+  domain: 'descent',
+  tier: 5,
+  prereqs: ['entry-range-control'],
+  latex:
+    '\\tfrac{L}{D}_{\\text{cmd}} = -\\tfrac{L}{D}_{\\text{eq}} + K_D\\,(D - D_0) - K_{\\dot r}\\,(\\dot r + 2H\\,D_0/V)',
+  inputs: [
+    {
+      key: 'entryAngleErrDeg',
+      labelKey: 'lab.f.entryloop.angle-err',
+      units: 'deg',
+      kind: 'number',
+      default: -0.25,
+      min: -0.5,
+      max: 0.5,
+      step: 0.05,
+    },
+    {
+      key: 'liftToDragErrPct',
+      labelKey: 'lab.f.entryloop.ld-err',
+      units: '',
+      kind: 'number',
+      default: 0,
+      min: -15,
+      max: 15,
+      step: 5,
+    },
+  ],
+  outputs: [
+    { key: 'fixedMissKm', labelKey: 'lab.f.entryloop.fixed-miss', units: 'km' },
+    { key: 'closedLoopMissKm', labelKey: 'lab.f.entryloop.cmc-miss', units: 'km' },
+    { key: 'fixedPeakG', labelKey: 'lab.f.entryloop.fixed-peakg', units: '' },
+    { key: 'closedLoopPeakG', labelKey: 'lab.f.entryloop.cmc-peakg', units: '' },
+  ],
+  compute: ({ entryAngleErrDeg, liftToDragErrPct }): FormulaResult => {
+    const assumptions = ['lab.assume.entry-loop', 'lab.assume.us-std-atmosphere'];
+    if (
+      !Number.isFinite(entryAngleErrDeg) ||
+      !Number.isFinite(liftToDragErrPct) ||
+      Math.abs(entryAngleErrDeg) > 0.5 ||
+      Math.abs(liftToDragErrPct) > 15
+    ) {
+      return {
+        values: {},
+        status: { ok: false, reasonKey: 'lab.f.escape.err-input' },
+        assumptions,
+      } satisfies FormulaResult;
+    }
+    const a11 = REFERENCE_CASES.apollo11.values;
+    const nominal = {
+      entryVelocityMs: a11.entrySpeed.value * 1000,
+      entryAngleDeg: -a11.entryAngle.value,
+      liftToDrag: a11.entryLiftToDrag.value,
+      ballisticCoeff: APOLLO_CM_BALLISTIC_COEFF,
+    };
+    const targetKm = a11.entryRangeToTarget.value;
+    const r = compareEntryComputers(nominal, targetKm * 1000, {
+      angleDeg: entryAngleErrDeg,
+      liftToDragPct: liftToDragErrPct,
+    });
+    const run = (x: typeof r.fixed) => ({
+      outcome: x.outcome,
+      missKm: x.missKm,
+      peakG: x.peakG,
+      trajectory: x.trajectory,
+    });
+    return {
+      values: {
+        fixedMissKm: { value: r.fixed.missKm, units: 'km' },
+        closedLoopMissKm: { value: r.closedLoop.missKm, units: 'km' },
+        fixedPeakG: { value: r.fixed.peakG, units: '' },
+        closedLoopPeakG: { value: r.closedLoop.peakG, units: '' },
+      },
+      status: { ok: true },
+      assumptions,
+      figure: {
+        kind: 'entry-loop',
+        provenance: { fidelity: 'computed', module: 'systems/apollo-entry-guidance' },
+        assumptions,
+        targetKm,
+        bankDeg: r.bankDeg,
+        angleErrDeg: entryAngleErrDeg,
+        liftToDragErrPct,
+        fixed: run(r.fixed),
+        closedLoop: run(r.closedLoop),
+        reference: {
+          labelKey: REFERENCE_CASES.apollo11.labelKey,
+          missKm: a11.landingMiss.value * 1.852,
+          source: a11.landingMiss.source,
+        },
+        drag: { inputKey: 'entryAngleErrDeg', min: -0.5, max: 0.5, step: 0.05 },
       },
     } satisfies FormulaResult;
   },

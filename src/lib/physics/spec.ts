@@ -105,6 +105,14 @@ export interface LearnMore {
 
 export type Registry = ReadonlyMap<string, FormulaDef>;
 
+/** One run on the `entry-loop` figure. A skip-out lands far long; `missKm` is then a floor. */
+export interface EntryLoopRun {
+  outcome: 'captured' | 'skip';
+  missKm: number;
+  peakG: number;
+  trajectory: { tS: number; altKm: number; downrangeKm: number; g: number; cosBank: number }[];
+}
+
 export interface FormulaResult {
   /** keys ⊆ FormulaDef.outputs[].key always; ≡ when status.ok is true. */
   values: Record<string, Quantity>;
@@ -620,6 +628,22 @@ export type FigureSpec = FigureBase &
         // ranges for scale (R3; a lunar return, not this model) and the target slider.
         entrySpeedKms?: number;
         reference?: { labelKey: string; plannedKm: number; flownKm: number; source: string }[];
+        drag?: { inputKey: string; min: number; max: number; step: number };
+      }
+    | {
+        // Fixed bank against closed loop (ADR-104): one off-nominal lunar return flown twice, once
+        // on the bank planned for the nominal entry and once by the Apollo CMC, each with its
+        // path, its g and where it lands against the target.
+        kind: 'entry-loop';
+        targetKm: number;
+        /** The bank planned for the nominal entry (deg, 0 = full lift up). */
+        bankDeg: number;
+        angleErrDeg: number;
+        liftToDragErrPct: number;
+        fixed: EntryLoopRun;
+        closedLoop: EntryLoopRun;
+        /** How far the flown entry landed from its target, for scale. */
+        reference: { labelKey: string; missKm: number; source: string };
         drag?: { inputKey: string; min: number; max: number; step: number };
       }
     // Launch-window geometry (synodic) — the two coplanar circular orbits, the departure planet,

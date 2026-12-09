@@ -16,6 +16,7 @@
   "lab.f.engine-perf.title": "Перформансе мотора",
   "lab.f.engines.title": "Број мотора",
   "lab.f.entry.title": "Загревање при уласку",
+  "lab.f.entryloop.title": "Фиксни нагиб или затворена петља",
   "lab.f.escverd.title": "Оцена бежања",
   "lab.f.esteer.title": "Управљање узгоном при уласку (контрола нагиба)",
   "lab.f.frozen.title": "Замрзнута орбита (критични нагиб)",

@@ -16,6 +16,7 @@
   "lab.f.engine-perf.title": "엔진 성능",
   "lab.f.engines.title": "엔진 수",
   "lab.f.entry.title": "진입 가열",
+  "lab.f.entryloop.title": "고정 뱅크각인가 폐루프인가",
   "lab.f.escverd.title": "탈출 판정",
   "lab.f.esteer.title": "재진입 양력 조종 (뱅크 제어)",
   "lab.f.frozen.title": "동결 궤도 (임계 경사각)",

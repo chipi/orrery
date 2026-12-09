@@ -1432,11 +1432,16 @@ describe('systems · re-entry lift steering (lift widens the corridor)', () => {
     expect(hi.liftWidthDeg).toBeGreaterThan(fig.liftWidthDeg);
   });
 
-  it('entry-computer is the third systems-family goal (corridor + range control)', () => {
+  it('entry-computer is the third systems-family goal (corridor, range control, closed loop)', () => {
     const g = GOALS.get('entry-computer')!;
     expect(g.family).toBe('systems');
-    // Two rungs: entry-steering (lift widens the corridor) → entry-range-control (steer to a target).
-    expect(g.path.map((s) => s.formulaId)).toEqual(['entry-steering', 'entry-range-control']);
+    // entry-steering (lift widens the corridor) → entry-range-control (steer to a target) →
+    // entry-closed-loop (a planned bank against the Apollo computer, ADR-104).
+    expect(g.path.map((s) => s.formulaId)).toEqual([
+      'entry-steering',
+      'entry-range-control',
+      'entry-closed-loop',
+    ]);
   });
 });
 

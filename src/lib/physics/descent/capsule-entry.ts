@@ -11,7 +11,7 @@
  */
 import { integrateDescent, type DescentProfile, type DescentSummary } from './descent-physics';
 import { expandDescentProfile } from './descent-profile-registry';
-import { RANGE_CONTROL } from '../systems/entry-guidance';
+import { holdsLiftUpThroughPulse, RANGE_CONTROL } from '../systems/entry-guidance';
 
 /** Entry interface: Apollo's 400,000 ft (NASA MSC Internal Note 70-FM-20, R3). */
 export const ENTRY_ALT_M = 400_000 * 0.3048;
@@ -58,7 +58,11 @@ export interface EntryRun {
   trajectory: EntrySample[];
 }
 
-function profileOf(e: CapsuleEntry, targetDownrangeKm?: number): DescentProfile {
+function profileOf(
+  e: CapsuleEntry,
+  targetDownrangeKm?: number,
+  entryGuidance?: 'apollo-cmc',
+): DescentProfile {
   return expandDescentProfile({
     missionId: 'lab',
     siteId: 'lab',
@@ -73,6 +77,7 @@ function profileOf(e: CapsuleEntry, targetDownrangeKm?: number): DescentProfile 
     entryCdA: MASS_KG / e.ballisticCoeff,
     liftToDragRatio: e.liftToDrag,
     targetDownrangeKm,
+    entryGuidance,
     // the flight-path angle evolves for a lift-free capsule too, so a shallow one can skip
     dynamicGamma: true,
     archetype: 'EARTH_CAPSULE_REENTRY',
@@ -176,5 +181,58 @@ export function solveEntryBankForRange(
     landedRangeM: s.landingDownrangeKm * 1000,
     peakG: s.peakDecel.g,
     reachable: s.guidance?.targetReachable ?? false,
+  };
+}
+
+export interface ComputerRun extends EntryRun {
+  /** Landed range minus the target range (km); meaningless after a skip-out. */
+  missKm: number;
+}
+
+/**
+ * Fixed bank against closed loop (ADR-104): the bank planned for the nominal entry, flown as is
+ * into an entry that came in off-nominal, beside the Apollo CMC flying the same off-nominal entry
+ * and steering as it goes. Both runs fly the kernel to chute deploy; the fixed bank keeps the
+ * kernel's lift-up hold through the first pulse, as /fly's range control does.
+ *
+ * Unlike the other cards these runs fly to the ground: a lunar return lofts between its two pulses,
+ * and the Lab's stop at the first skip-out would cut most of the nominal bank solve's runs short.
+ */
+export function compareEntryComputers(
+  nominal: CapsuleEntry,
+  targetRangeM: number,
+  error: { angleDeg: number; liftToDragPct: number },
+): { bankDeg: number; fixed: ComputerRun; closedLoop: ComputerRun } {
+  const flown: CapsuleEntry = {
+    ...nominal,
+    entryAngleDeg: nominal.entryAngleDeg + error.angleDeg,
+    liftToDrag: nominal.liftToDrag * (1 + error.liftToDragPct / 100),
+  };
+  const targetKm = targetRangeM / 1000;
+  const opts = { dtS: ENTRY_SIM_DT_S, maxTS: ENTRY_SIM_MAX_T_S, liftFreeLoft: true, sampleDtS: 1 };
+  const planned = integrateDescent(profileOf(nominal, targetKm), { ...opts, sampleDtS: 1e6 });
+  const plan = { bankCos: planned.guidance?.entryBankCos ?? 1 };
+  const hold = holdsLiftUpThroughPulse(nominal.entryVelocityMs);
+  const withMiss = (r: EntryRun): ComputerRun => ({ ...r, missKm: r.downrangeM / 1000 - targetKm });
+  const fixed = toRun(
+    integrateDescent(profileOf(flown), {
+      ...opts,
+      entryBankCos: plan.bankCos,
+      holdLiftUpThroughPulse: hold,
+    }),
+    plan.bankCos,
+  );
+  const cmc = integrateDescent(profileOf(flown, targetKm, 'apollo-cmc'), opts);
+  const closedLoop = toRun(cmc, 1);
+  // the closed loop's bank changes as it flies: carry the roll it commanded at each sample
+  const rolls = cmc.states.filter((st) => st.entryRollDeg !== undefined);
+  for (const p of closedLoop.trajectory) {
+    const st = rolls.findLast((x) => x.t <= p.tS);
+    if (st?.entryRollDeg !== undefined) p.cosBank = Math.cos((st.entryRollDeg * Math.PI) / 180);
+  }
+  return {
+    bankDeg: (Math.acos(Math.max(-1, Math.min(1, plan.bankCos))) * 180) / Math.PI,
+    fixed: withMiss(fixed),
+    closedLoop: withMiss(closedLoop),
   };
 }

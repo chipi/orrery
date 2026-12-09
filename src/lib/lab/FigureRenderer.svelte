@@ -158,6 +158,12 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} />
   {/await}
+{:else if figure.kind === 'entry-loop'}
+  {#await import('./LoopCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} />
+  {/await}
 {:else if figure.kind === 'launch-window'}
   {#await import('./LaunchWindowCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>

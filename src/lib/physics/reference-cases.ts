@@ -130,6 +130,12 @@ export const REF_SOURCES = {
     url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11e_Earth_Orbit_Phase.htm',
     primary: true,
   },
+  R35: {
+    title:
+      'NASA MSC Mission Planning and Analysis Division, Apollo 11 Entry Postflight Analysis (MSC Internal Note 70-FM-30, Feb 1970)',
+    url: 'https://apollojournals.org/afj/ap11fj/pdf/19740072963_as11-entry-analysis-19700220.pdf',
+    primary: true,
+  },
 } as const satisfies Record<string, RefSource>;
 
 export type RefSourceId = keyof typeof REF_SOURCES;
@@ -314,6 +320,17 @@ export const REFERENCE_CASES = {
         source: 'R3',
         computed: true,
         original: { value: 1500, unit: 'nmi' },
+      },
+      // the command module's hypersonic L/D, fitted after the flight to the tracking and the entry
+      // monitor's trace, and the relative (Earth-fixed) range from entry to the target the
+      // computer steered for (R35 §4.1, §5.1.1)
+      entryLiftToDrag: { value: 0.282, unit: '', source: 'R35' },
+      entryRangeToTarget: {
+        value: 1497 * NMI_TO_KM,
+        unit: 'km',
+        source: 'R35',
+        computed: true,
+        original: { value: 1497, unit: 'nmi' },
       },
     },
   },

@@ -16,6 +16,7 @@
   "lab.f.engine-perf.title": "أداء المحرك",
   "lab.f.engines.title": "عدد المحركات",
   "lab.f.entry.title": "تسخين الدخول",
+  "lab.f.entryloop.title": "ميلان ثابت أم حلقة مغلقة",
   "lab.f.escverd.title": "حكم الإفلات",
   "lab.f.esteer.title": "توجيه الرفع عند العودة (التحكم بالانحراف الجانبي)",
   "lab.f.frozen.title": "مدار مجمّد (الميل الحرج)",

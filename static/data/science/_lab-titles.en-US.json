@@ -16,6 +16,7 @@
   "lab.f.engine-perf.title": "Engine performance",
   "lab.f.engines.title": "Engine count",
   "lab.f.entry.title": "Entry heating",
+  "lab.f.entryloop.title": "Fixed bank or closed loop",
   "lab.f.escverd.title": "Escape verdict",
   "lab.f.esteer.title": "Re-entry lift steering (bank control)",
   "lab.f.frozen.title": "Frozen orbit (critical inclination)",

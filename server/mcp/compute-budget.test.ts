@@ -78,4 +78,23 @@ describe('MCP compute budget — the ungated call path is bounded (H · #464)', 
     // suite on machine load (timed out at 5.7 s under v8 coverage on
     // 2026-09-10 while every individual call stayed well inside 2 s).
   }, 30_000);
+
+  it('entry-closed-loop computes under budget at every FieldSpec corner', () => {
+    // entryAngleErrDeg −0.5–0.5, liftToDragErrPct −15–15: a nominal bisection solve plus two
+    // full flights to splashdown per call (CPU time, as above).
+    for (const entryAngleErrDeg of [-0.5, 0.5]) {
+      for (const liftToDragErrPct of [-15, 15]) {
+        const start = process.cpuUsage();
+        const { result } = callTool(
+          REGISTRY,
+          'entry-closed-loop',
+          { entryAngleErrDeg, liftToDragErrPct },
+          t,
+        );
+        const d = process.cpuUsage(start);
+        expect(result.values).toBeDefined();
+        expect((d.user + d.system) / 1000).toBeLessThan(2000);
+      }
+    }
+  }, 30_000);
 });

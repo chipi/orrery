@@ -16,6 +16,7 @@
   "lab.f.engine-perf.title": "エンジン性能",
   "lab.f.engines.title": "エンジン数",
   "lab.f.entry.title": "大気圏突入時の加熱",
+  "lab.f.entryloop.title": "固定バンク角か閉ループか",
   "lab.f.escverd.title": "脱出判定",
   "lab.f.esteer.title": "再突入の揚力操縦（バンク制御）",
   "lab.f.frozen.title": "凍結軌道（臨界傾斜角）",

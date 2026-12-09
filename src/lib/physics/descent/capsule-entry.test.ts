@@ -4,7 +4,14 @@
  * opt-in lift-free skip that /fly does not use.
  */
 import { describe, it, expect } from 'vitest';
-import { flyEntry, entryCorridor, solveEntryBankForRange, ENTRY_ALT_M } from './capsule-entry';
+import {
+  flyEntry,
+  entryCorridor,
+  solveEntryBankForRange,
+  compareEntryComputers,
+  ENTRY_ALT_M,
+} from './capsule-entry';
+import { REFERENCE_CASES } from '../reference-cases';
 import { integrateDescent } from './descent-physics';
 import { expandDescentProfile } from './descent-profile-registry';
 import { MU_EARTH_M3_S2, R_EARTH_M } from '../util/constants';
@@ -78,5 +85,53 @@ describe('solveEntryBankForRange (the kernel guided entry)', () => {
   it('clamps an out-of-footprint target and says so', () => {
     const s = solveEntryBankForRange(LEO, 9000 * 1000);
     expect(s.reachable).toBe(false);
+  });
+});
+
+describe('compareEntryComputers (fixed bank against the Apollo CMC, ADR-104)', () => {
+  const a11 = REFERENCE_CASES.apollo11.values;
+  const nominal = {
+    entryVelocityMs: a11.entrySpeed.value * 1000,
+    entryAngleDeg: -a11.entryAngle.value,
+    liftToDrag: a11.entryLiftToDrag.value,
+    ballisticCoeff: 5486 / 17.7,
+  };
+  const target = a11.entryRangeToTarget.value * 1000;
+  const fly = (angleDeg: number, liftToDragPct = 0) =>
+    compareEntryComputers(nominal, target, { angleDeg, liftToDragPct });
+
+  it('on the planned entry both land on the target', () => {
+    const r = fly(0);
+    expect(Math.abs(r.fixed.missKm)).toBeLessThan(10);
+    expect(Math.abs(r.closedLoop.missKm)).toBeLessThan(10);
+  });
+
+  it('a quarter degree shallow: the fixed bank lands over 1,000 km long, the CMC on target', () => {
+    const r = fly(-0.25);
+    expect(r.fixed.missKm).toBeGreaterThan(1000);
+    expect(Math.abs(r.closedLoop.missKm)).toBeLessThan(10);
+  });
+
+  it('half a degree shallow: the fixed bank skips out, the CMC is captured', () => {
+    const r = fly(-0.5);
+    expect(r.fixed.outcome).toBe('skip');
+    expect(r.closedLoop.outcome).toBe('captured');
+    expect(Math.abs(r.closedLoop.missKm)).toBeLessThan(10);
+  });
+
+  it('half a degree steep: the fixed bank lands short; neither softens the first pulse', () => {
+    const r = fly(0.5);
+    expect(r.fixed.missKm).toBeLessThan(-300);
+    expect(Math.abs(r.closedLoop.missKm)).toBeLessThan(10);
+    // both fly lift up through the first pulse, so its peak is the same
+    expect(r.closedLoop.peakG).toBeCloseTo(r.fixed.peakG, 1);
+  });
+
+  it('an L/D 15 % off: the fixed bank misses by hundreds of km, the CMC on target', () => {
+    for (const pct of [-15, 15]) {
+      const r = fly(0, pct);
+      expect(Math.abs(r.fixed.missKm)).toBeGreaterThan(300);
+      expect(Math.abs(r.closedLoop.missKm)).toBeLessThan(10);
+    }
   });
 });

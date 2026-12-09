@@ -757,11 +757,8 @@ SVG UI text and for the 2D UI canvases —
       fly-frame-runner.ts, three-label.ts, iconic-trajectory.ts labels (C7), the Milky Way
       lens overlay labels;
     keep their own sizes — science charts (CausalityMap, HrDiagram,
-      MassPeriodChart), the Lab's older-document sketches (AscentTrajectory, AssistTurn,
-      DescentGuidance, EntryCorridor, EntryRange, EntrySteering, GroundTrack and SkyChart
-      Canvas.svelte: drawn only for a figure stored before its converted successor, e.g. an
-      old Ask answer), FlightMapCanvas, the legacy fixed-bitmap exports of hero-canvas.ts,
-      FigureRenderer SVG), station-blueprint.ts texture, static/ diagrams, and
+      MassPeriodChart), FlightMapCanvas, the legacy fixed-bitmap exports of hero-canvas.ts,
+      FigureRenderer SVG, station-blueprint.ts texture, static/ diagrams, and
       dev tools (DebugPanel, AscentCameraDebug, FlybyDebugViewer, src/routes/dev/).
   Canvases that ARE UI and meet the floor: plan/+page.svelte, SurfaceFlatPatch,
     surface-2d-map.ts, ConstellationFinder, InstrumentTiles (SizesCanvas draws bodies only

@@ -98,13 +98,6 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
   {/await}
-{:else if figure.kind === 'ground-track'}
-  <!-- an older document: the earlier sketch -->
-  {#await import('./GroundTrackCanvas.svelte')}
-    <div class="figure-loading" aria-hidden="true"></div>
-  {:then { default: Fig }}
-    <Fig {figure} {t} {ariaLabelKey} />
-  {/await}
 {:else if figure.kind === 'free-return'}
   {#await import('./FreeReturnCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
@@ -123,25 +116,11 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} />
   {/await}
-{:else if figure.kind === 'sky-chart'}
-  <!-- an older document without the planets' positions: the dome sketch -->
-  {#await import('./SkyChartCanvas.svelte')}
-    <div class="figure-loading" aria-hidden="true"></div>
-  {:then { default: Fig }}
-    <Fig {figure} {t} {ariaLabelKey} />
-  {/await}
 {:else if figure.kind === 'entry-corridor' && figure.paths}
   {#await import('./CorridorCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} />
-  {/await}
-{:else if figure.kind === 'entry-corridor'}
-  <!-- an older document without the paths: the earlier sketch -->
-  {#await import('./EntryCorridorCanvas.svelte')}
-    <div class="figure-loading" aria-hidden="true"></div>
-  {:then { default: Fig }}
-    <Fig {figure} {t} {ariaLabelKey} />
   {/await}
 {:else if figure.kind === 'porkchop'}
   {#await import('./PorkchopCanvas.svelte')}
@@ -161,25 +140,11 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
   {/await}
-{:else if figure.kind === 'ascent-trajectory'}
-  <!-- an older document without the flight against time: the downrange × altitude sketch -->
-  {#await import('./AscentTrajectoryCanvas.svelte')}
-    <div class="figure-loading" aria-hidden="true"></div>
-  {:then { default: Fig }}
-    <Fig {figure} {t} {ariaLabelKey} />
-  {/await}
 {:else if figure.kind === 'descent-guidance' && figure.samples[0]?.tS !== undefined}
   {#await import('./DescentCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
-  {/await}
-{:else if figure.kind === 'descent-guidance'}
-  <!-- an older document: the earlier sketch -->
-  {#await import('./DescentGuidanceCanvas.svelte')}
-    <div class="figure-loading" aria-hidden="true"></div>
-  {:then { default: Fig }}
-    <Fig {figure} {t} {ariaLabelKey} />
   {/await}
 {:else if figure.kind === 'entry-steering' && figure.trajectory[0]?.tS !== undefined}
   {#await import('./SteerCanvas.svelte')}
@@ -187,25 +152,11 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} />
   {/await}
-{:else if figure.kind === 'entry-steering'}
-  <!-- an older document: the earlier sketch -->
-  {#await import('./EntrySteeringCanvas.svelte')}
-    <div class="figure-loading" aria-hidden="true"></div>
-  {:then { default: Fig }}
-    <Fig {figure} {t} {ariaLabelKey} />
-  {/await}
 {:else if figure.kind === 'entry-range' && figure.reference}
   {#await import('./RangeCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} />
-  {/await}
-{:else if figure.kind === 'entry-range'}
-  <!-- an older document: the earlier sketch -->
-  {#await import('./EntryRangeCanvas.svelte')}
-    <div class="figure-loading" aria-hidden="true"></div>
-  {:then { default: Fig }}
-    <Fig {figure} {t} {ariaLabelKey} />
   {/await}
 {:else if figure.kind === 'launch-window'}
   {#await import('./LaunchWindowCanvas.svelte')}
@@ -218,13 +169,6 @@
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} />
-  {/await}
-{:else if figure.kind === 'assist-turn'}
-  <!-- an older document without the computed flyby: the vector sketch -->
-  {#await import('./AssistTurnCanvas.svelte')}
-    <div class="figure-loading" aria-hidden="true"></div>
-  {:then { default: Fig }}
-    <Fig {figure} {t} {ariaLabelKey} />
   {/await}
 {:else if figure.kind === 'curve'}
   <CurveCanvas

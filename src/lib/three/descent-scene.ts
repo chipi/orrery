@@ -789,15 +789,6 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   //    behind the descending vehicle, glowing with the (normalised) aero-heating
   //    proxy so it peaks at peak heating then fades. The iconic hypersonic bow.
   const heatRef = Math.max(1, opts.peakHeatFlux ?? 1);
-  const additive = (color: number, opacity: number): THREE.MeshBasicMaterial =>
-    new THREE.MeshBasicMaterial({
-      color,
-      transparent: true,
-      opacity,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-    });
   const plasma = new THREE.Group();
   // Soft radial falloff, no edge: a camera-facing sprite hugging the shield, not a lit sphere.
   const glowTex = (() => {
@@ -828,20 +819,44 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   );
   plasmaCap.scale.set(vehLen * 1.5, vehLen * 1.5, 1);
   plasmaCap.position.y = -vehLen * 0.3; // just below the heat-shield
-  // The wake fades to nothing at both ends (vertex colours) so no rim reads as a shape.
-  const trailGeo = new THREE.ConeGeometry(vehLen * 0.4, vehLen * 2.6, 20, 6, true);
-  {
-    const pos = trailGeo.attributes.position;
-    const col = new Float32Array(pos.count * 3);
-    for (let i = 0; i < pos.count; i++) {
-      const t = pos.getY(i) / (vehLen * 2.6) + 0.5; // 0 at the vehicle, 1 at the apex
-      const k = Math.pow(1 - t, 1.5) * Math.min(1, t * 6);
-      col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = k;
+  // The wake: a camera-facing soft streak, faded across its width as well as along its length,
+  // so it has no edge from any view. A cone mesh here read as a hard triangle when the camera
+  // looked down the capsule's axis.
+  const wakeTex = (() => {
+    const c = document.createElement('canvas');
+    c.width = 64;
+    c.height = 256;
+    const g = c.getContext('2d');
+    if (g) {
+      const img = g.createImageData(64, 256);
+      for (let y = 0; y < 256; y++) {
+        const t = 1 - y / 255; // 0 at the vehicle (bottom), 1 at the far end (top)
+        const along = Math.pow(1 - t, 1.5) * Math.min(1, t * 6);
+        for (let x = 0; x < 64; x++) {
+          const u = (x - 31.5) / 32;
+          const a = along * Math.exp(-(u * u) / (2 * 0.16)) * (1 - u * u);
+          const i = (y * 64 + x) * 4;
+          img.data[i] = img.data[i + 1] = img.data[i + 2] = 255;
+          img.data[i + 3] = Math.round(255 * Math.max(0, a));
+        }
+      }
+      g.putImageData(img, 0, 0);
     }
-    trailGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  }
-  const plasmaTrail = new THREE.Mesh(trailGeo, additive(0xff7a2c, 0));
-  (plasmaTrail.material as THREE.MeshBasicMaterial).vertexColors = true;
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  })();
+  const plasmaTrail = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: wakeTex,
+      color: 0xff7a2c,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  plasmaTrail.scale.set(vehLen * 0.9, vehLen * 2.6, 1);
   plasmaTrail.position.y = vehLen * 1.25; // streams UP behind the descent
   // Starship (Flight 5) re-enters belly-first: the shock glow sits under the belly (the plasma
   // group is held level), and there is no capsule wake column.
@@ -855,7 +870,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   plasma.visible = false;
   vehicle.add(plasma);
   const plasmaCapMat = plasmaCap.material as THREE.SpriteMaterial;
-  const plasmaTrailMat = plasmaTrail.material as THREE.MeshBasicMaterial;
+  const plasmaTrailMat = plasmaTrail.material as THREE.SpriteMaterial;
 
   // ── Touchdown dust — a disc kicked up on the surface as the vehicle nears the
   //    ground under retro / airbags, flaring at touchdown. Body-tinted.

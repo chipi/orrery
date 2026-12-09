@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { GOALS } from '$lib/physics/registry/goals';
-import { FLIGHT_COMPUTERS, ascentComputer, descentComputer } from './flight-computers';
+import {
+  FLIGHT_COMPUTERS,
+  ascentComputer,
+  descentComputer,
+  descentComputerFor,
+} from './flight-computers';
 
 describe('flight computers: the table /fly reads', () => {
   it('each computer links a real /science section, a real Lab goal and a real kernel module', () => {
@@ -26,5 +31,16 @@ describe('flight computers: the table /fly reads', () => {
     expect(ascentComputer({ guidanceMode: 'peg', stageIndex: -1 })).toBeNull();
     expect(descentComputer({})).toBeNull();
     expect(descentComputer({ guidanceMode: 'range' })?.id).toBe('entry-range');
+  });
+});
+
+describe('the ballistic returns name the computer that is not there', () => {
+  it('a sample capsule with no lift reads "nothing"; a guided or arrival descent does not', () => {
+    expect(descentComputerFor({}, { siteId: 'osiris-rex-return' })?.id).toBe('ballistic');
+    expect(descentComputerFor({}, { siteId: 'vostok-1' })).toBeNull();
+    expect(descentComputerFor({}, { siteId: 'x-return', liftToDragRatio: 0.3 })).toBeNull();
+    expect(descentComputerFor({ guidanceMode: 'range' }, { siteId: 'apollo8' })?.id).toBe(
+      'entry-range',
+    );
   });
 });

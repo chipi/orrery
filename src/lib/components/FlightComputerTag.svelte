@@ -23,6 +23,7 @@
     'entry-lift-up': m.fly_computer_name_entry_lift_up,
     'entry-range': m.fly_computer_name_entry_range,
     'landing-throttle': m.fly_computer_name_landing_throttle,
+    ballistic: m.fly_computer_name_ballistic,
   };
   const LINE: Record<FlightComputerId, () => string> = {
     'pitch-table': m.fly_computer_line_pitch_table,
@@ -31,6 +32,7 @@
     'entry-lift-up': m.fly_computer_line_entry_lift_up,
     'entry-range': m.fly_computer_line_entry_range,
     'landing-throttle': m.fly_computer_line_landing_throttle,
+    ballistic: m.fly_computer_line_ballistic,
   };
   const HANDOVER_MS = 2000;
 

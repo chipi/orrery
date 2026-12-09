@@ -4522,5 +4522,8 @@
   "fly_computer_line_peg": "Questo stadio superiore è troppo debole per mantenere la quota, quindi il computer risolve il resto dell'accensione ogni secondo e governa l'angolo che raggiunge l'orbita obiettivo mentre il carburante finisce.",
   "fly_computer_line_entry_lift_up": "Al ritorno dalla Luna, la capsula tiene prima la portanza puntata dritta verso l'alto, per non tuffarsi troppo in profondità e troppo in fretta.",
   "fly_computer_line_entry_range": "Il computer fa rollare la capsula fino all'angolo di rollio che ha calcolato, allungando o accorciando il volo perché scenda sul suo bersaglio.",
-  "fly_computer_line_landing_throttle": "Il computer regola il motore in ogni istante perché la velocità di discesa cali con la quota, e il lander arrivi piano invece di schiantarsi o restare senza carburante."
+  "fly_computer_line_landing_throttle": "Il computer regola il motore in ogni istante perché la velocità di discesa cali con la quota, e il lander arrivi piano invece di schiantarsi o restare senza carburante.",
+  "fly_computer_name_ballistic": "niente, una caduta balistica",
+  "fly_computer_line_ballistic": "Questa capsula non ha portanza da far rollare e nulla a bordo che la guidi: una volta entrata, è la sola aria a stabilire la sua traiettoria e quanto forte frena.",
+  "fly_return_leg_home": "Riporta la capsula a casa"
 }

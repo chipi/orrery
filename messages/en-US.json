@@ -4522,5 +4522,8 @@
   "fly_computer_line_peg": "This upper stage is too weak to hold its height, so the computer solves the rest of the burn every second and steers the angle that reaches the target orbit as the fuel runs out.",
   "fly_computer_line_entry_lift_up": "Coming back from the Moon, the capsule first keeps its lift pointed straight up, so it does not dive too deep too fast.",
   "fly_computer_line_entry_range": "The computer rolls the capsule to the bank angle it solved, stretching or shortening the flight so it comes down on its target.",
-  "fly_computer_line_landing_throttle": "The computer sets the engine every moment so the descent speed falls with the height, and the lander arrives slowly instead of crashing or running out of fuel."
+  "fly_computer_line_landing_throttle": "The computer sets the engine every moment so the descent speed falls with the height, and the lander arrives slowly instead of crashing or running out of fuel.",
+  "fly_computer_name_ballistic": "nothing, a ballistic fall",
+  "fly_computer_line_ballistic": "This capsule has no lift to roll and nothing on board to steer it: once it enters, the air alone sets its path and how hard it brakes.",
+  "fly_return_leg_home": "Bring the capsule home"
 }

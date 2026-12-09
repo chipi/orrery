@@ -54,3 +54,14 @@ test('the ascent names its guidance', async ({ page }) => {
     /\/lab\?goal=flying-computer$/,
   );
 });
+
+test('a sample capsule falls home with no computer to name', async ({ page }) => {
+  await page.goto('/fly?mission=osiris-rex&descent=1&leg=return');
+  await expect(page.locator('[data-testid="descent-scene"]')).toBeVisible({ timeout: 20_000 });
+  await expect(tag(page)).toHaveAttribute('data-computer', 'ballistic', { timeout: 20_000 });
+  await openTag(page);
+  const pop = page.getByTestId('why-popover');
+  await expect(
+    pop.locator('a[href$="/science/mission-phases/ballistic-coefficient"]'),
+  ).toBeVisible();
+});

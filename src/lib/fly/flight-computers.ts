@@ -10,7 +10,14 @@ import type { DescentGuidanceMode } from '$lib/physics/descent/descent-physics';
 import type { ScienceTabId } from '$types/science';
 
 export type FlightComputerId =
-  'pitch-table' | 'closed-loop' | 'peg' | 'entry-lift-up' | 'entry-range' | 'landing-throttle';
+  | 'pitch-table'
+  | 'closed-loop'
+  | 'peg'
+  | 'entry-lift-up'
+  | 'entry-range'
+  | 'landing-throttle'
+  // the contrast: a sample capsule falling home with nothing on board to steer it
+  | 'ballistic';
 
 export interface FlightComputer {
   id: FlightComputerId;
@@ -58,6 +65,13 @@ export const FLIGHT_COMPUTERS: Record<FlightComputerId, FlightComputer> = {
     labGoal: 'landing-computer',
     module: 'systems/powered-descent',
   },
+  ballistic: {
+    id: 'ballistic',
+    science: { tab: 'mission-phases', section: 'ballistic-coefficient' },
+    // the entry corridor: ballistic is the knife-edge that lift widens
+    labGoal: 'entry-computer',
+    module: 'descent/descent-physics',
+  },
 };
 
 const ASCENT: Record<AscentGuidanceMode, FlightComputerId> = {
@@ -94,4 +108,20 @@ export function ascentComputer(s: {
 /** The computer flying a descent sample: none on an unguided entry, under a parachute or coasting. */
 export function descentComputer(s: { guidanceMode?: DescentGuidanceMode }): FlightComputer | null {
   return s.guidanceMode === undefined ? null : FLIGHT_COMPUTERS[DESCENT[s.guidanceMode]];
+}
+
+/**
+ * The uncrewed sample returns' Earth entries (their `<missionId>-return` profiles) name the
+ * computer that is not there: a passive capsule with no lift flies none.
+ */
+export function ballisticReturn(profile: { siteId: string; liftToDragRatio?: number }): boolean {
+  return profile.siteId.endsWith('-return') && !profile.liftToDragRatio;
+}
+
+/** The computer to name for a descent sample: the one flying it, or "none" on a ballistic return. */
+export function descentComputerFor(
+  s: { guidanceMode?: DescentGuidanceMode },
+  profile: { siteId: string; liftToDragRatio?: number },
+): FlightComputer | null {
+  return descentComputer(s) ?? (ballisticReturn(profile) ? FLIGHT_COMPUTERS.ballistic : null);
 }

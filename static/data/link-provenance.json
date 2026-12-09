@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T18:54:32.456Z",
+  "generated_at": "2026-12-09T19:46:42.029Z",
   "script_version": "build-link-provenance@1.0.0",
-  "commit_sha": "ac3e9400e161bc8fd4663516bbeee291074a0f88",
+  "commit_sha": "1584f08c1af7053137cc59a3d68fa706c445bea4",
   "entries": [
     {
       "id": "30-doradus__4f141b763a84",

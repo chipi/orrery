@@ -204,6 +204,7 @@
     loadReturnProfile,
     type ReturnProfile,
   } from '$lib/fly/return-profile';
+  import { hasReturnLeg, returnLegFile } from '$lib/fly/return-leg';
   import type { AnyDeployProfile } from '$lib/fly/deploy-profile';
   import type { DockingProfile } from '$lib/fly/docking-profile';
   import type { WingedProfile } from '$lib/fly/winged-profile';
@@ -684,11 +685,35 @@
       .then((p) => {
         if (mission.id === id) {
           missionDescentProfile = p;
-          descentProfile = p;
+          // A return leg already flying (?leg=return) keeps the descent act on the capsule.
+          if (!untrack(() => splashdownActive)) descentProfile = p;
         }
       })
       .catch(dataLoadFailed);
   });
+  // A sample return's capsule fall home (return-leg.ts): its own Earth-entry profile, flown after
+  // the arrival or straight away with ?leg=return. It reuses the splashdown flag: the descent act
+  // flies an Earth return in place of the mission's own landing.
+  let returnLegProfile = $state<DescentProfile | null>(null);
+  $effect(() => {
+    const id = mission.id;
+    returnLegProfile = null;
+    if (!id || !hasReturnLeg(id)) return;
+    void loadDescentProfileFile(returnLegFile(id), fetch, base)
+      .then((p) => {
+        if (mission.id === id) returnLegProfile = p;
+      })
+      .catch(dataLoadFailed);
+  });
+  async function startReturnLeg() {
+    if (!returnLegProfile) return;
+    // Clear first so the mounted descent scene is rebuilt for the capsule.
+    descentProfile = null;
+    await tick();
+    descentProfile = returnLegProfile;
+    splashdownActive = true;
+    descentT = 0;
+  }
   // The way home (Apollo 11 first): a Moon landing's second half. A mission with a return profile
   // offers "Continue: the way home" at touchdown; the scene plays inside the descent act (no new
   // act: every full-frame gate on showDescent already applies), then the cruise resumes at TEI.
@@ -926,7 +951,13 @@
   };
   let recoveryOutcome = $derived.by(() => {
     const ok = descentSummaryFly?.touchdownSuccess ?? true;
-    const splash = earthCoast ? SPLASHDOWN_CAPSULES.has(earthCoast.capsuleId) : true;
+    // The sample capsules all came down on land (Kazakhstan, Siberia, Woomera, Utah).
+    const splash =
+      splashdownActive && hasReturnLeg(mission.id)
+        ? false
+        : earthCoast
+          ? SPLASHDOWN_CAPSULES.has(earthCoast.capsuleId)
+          : true;
     if (!ok) return { eyebrow: m.hud_impact(), fail: true };
     return { eyebrow: splash ? m.hud_recovery_splash() : m.hud_recovery_land(), fail: false };
   });
@@ -958,12 +989,21 @@
       wayHome = true;
     }
   });
+  // ?descent=1&leg=return: a sample return's capsule fall home, not its arrival.
+  const wantReturnLegDeep = launchDeepParams?.get('leg') === 'return';
+  $effect(() => {
+    if (wantReturnLegDeep && returnLegProfile != null && !splashdownActive && !descentAutoStarted) {
+      descentProfile = returnLegProfile;
+      splashdownActive = true;
+    }
+  });
   let descentAutoStarted = false;
   $effect(() => {
     if (
       wantDescentDeep &&
       !descentAutoStarted &&
       (descentProfile != null || wingedProfile != null) &&
+      (!wantReturnLegDeep || splashdownActive) &&
       (deepMissionId == null || mission.id === deepMissionId)
     ) {
       descentAutoStarted = true;
@@ -3936,6 +3976,12 @@
   >
 {/snippet}
 
+{#snippet returnLegActions()}
+  <button class="landed-btn primary" data-testid="return-leg-home" onclick={startReturnLeg}
+    >{m.fly_return_leg_home()} →</button
+  >
+{/snippet}
+
 {#if showDescent && wayHome && returnProfile}
   <!-- Only the Apollo landings play the way home: its scene loads on demand (route budget). -->
   {#await import('$lib/components/ReturnScene.svelte') then { default: ReturnScene }}
@@ -3961,7 +4007,13 @@
 {:else if showDescent && descentProfile && descentDossier}
   {#await loadDescentScene() then { default: DescentScene }}
     <DescentScene
-      landedActions={returnProfile && !splashdownActive ? landedActions : undefined}
+      landedActions={splashdownActive
+        ? undefined
+        : returnProfile
+          ? landedActions
+          : returnLegProfile
+            ? returnLegActions
+            : undefined}
       profile={descentProfile}
       mission={descentDossier}
       precomputedSummary={descentSummaryFly ?? undefined}

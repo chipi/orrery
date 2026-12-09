@@ -4522,5 +4522,8 @@
   "fly_computer_line_peg": "Cet étage supérieur est trop faible pour tenir son altitude : le calculateur résout donc le reste de l'allumage chaque seconde et oriente l'angle qui atteint l'orbite visée à mesure que le carburant s'épuise.",
   "fly_computer_line_entry_lift_up": "Au retour de la Lune, la capsule garde d'abord sa portance dirigée droit vers le haut, afin de ne pas plonger trop profond ni trop vite.",
   "fly_computer_line_entry_range": "Le calculateur fait rouler la capsule jusqu'à l'angle de gîte qu'il a calculé, allongeant ou raccourcissant le vol pour qu'elle retombe sur sa cible.",
-  "fly_computer_line_landing_throttle": "Le calculateur règle le moteur à chaque instant pour que la vitesse de descente diminue avec l'altitude, et l'atterrisseur arrive doucement au lieu de s'écraser ou de manquer de carburant."
+  "fly_computer_line_landing_throttle": "Le calculateur règle le moteur à chaque instant pour que la vitesse de descente diminue avec l'altitude, et l'atterrisseur arrive doucement au lieu de s'écraser ou de manquer de carburant.",
+  "fly_computer_name_ballistic": "rien, une chute balistique",
+  "fly_computer_line_ballistic": "Cette capsule n'a pas de portance à faire rouler ni rien à bord pour la piloter : une fois entrée, l'air seul décide de sa trajectoire et de la force de son freinage.",
+  "fly_return_leg_home": "Ramener la capsule sur Terre"
 }

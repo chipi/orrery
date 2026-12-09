@@ -4522,5 +4522,8 @@
   "fly_computer_line_peg": "Diese Oberstufe ist zu schwach, um ihre Höhe zu halten, deshalb löst der Computer den Rest der Zündung jede Sekunde neu und steuert den Winkel, der die Zielumlaufbahn erreicht, während der Treibstoff zur Neige geht.",
   "fly_computer_line_entry_lift_up": "Bei der Rückkehr vom Mond hält die Kapsel ihren Auftrieb zuerst senkrecht nach oben gerichtet, damit sie nicht zu tief und zu schnell eintaucht.",
   "fly_computer_line_entry_range": "Der Computer rollt die Kapsel in den Rollwinkel, den er berechnet hat, und dehnt oder verkürzt den Flug, sodass sie auf ihrem Ziel niedergeht.",
-  "fly_computer_line_landing_throttle": "Der Computer stellt das Triebwerk in jedem Moment so ein, dass die Sinkgeschwindigkeit mit der Höhe abnimmt und der Lander langsam ankommt, statt abzustürzen oder ohne Treibstoff dazustehen."
+  "fly_computer_line_landing_throttle": "Der Computer stellt das Triebwerk in jedem Moment so ein, dass die Sinkgeschwindigkeit mit der Höhe abnimmt und der Lander langsam ankommt, statt abzustürzen oder ohne Treibstoff dazustehen.",
+  "fly_computer_name_ballistic": "nichts, ein ballistischer Fall",
+  "fly_computer_line_ballistic": "Diese Kapsel hat keinen Auftrieb zum Rollen und nichts an Bord, das sie steuert: Sobald sie eintritt, bestimmt allein die Luft ihre Bahn und wie stark sie bremst.",
+  "fly_return_leg_home": "Die Kapsel nach Hause bringen"
 }

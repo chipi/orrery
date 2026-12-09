@@ -500,6 +500,14 @@ const LUNAR_RETURN_CAPSULE: Record<string, string> = {
   'apollo16-splashdown': 'apollo-cm',
   'apollo17-splashdown': 'apollo-cm',
 };
+/** The uncrewed sample returns' capsules, by their -return profile's siteId. */
+const SAMPLE_RETURN_CAPSULE: Record<string, string> = {
+  'osiris-rex-return': 'sample-cone-60',
+  'hayabusa1-return': 'sample-cone-45',
+  'hayabusa2-return': 'sample-cone-45',
+  'luna16-return': 'luna-sphere',
+  'luna24-return': 'luna-sphere',
+};
 
 /** Resolve the terminal landed craft for a mission (the reused surface model). */
 function resolveLander(siteId: string, body: DescentBody): THREE.Group {
@@ -534,7 +542,10 @@ function resolveLander(siteId: string, body: DescentBody): THREE.Group {
   // capsule family from the coast registry (falls back to Mercury).
   if (body === 'earth') {
     const capsuleId =
-      getEarthOrbitCoast(siteId)?.capsuleId ?? LUNAR_RETURN_CAPSULE[siteId] ?? 'mercury';
+      getEarthOrbitCoast(siteId)?.capsuleId ??
+      LUNAR_RETURN_CAPSULE[siteId] ??
+      SAMPLE_RETURN_CAPSULE[siteId] ??
+      'mercury';
     const cap = buildCapsuleById(capsuleId);
     cap.userData.capsuleId = capsuleId; // read by buildEarthCapsuleStack for chute count
     return detailedReturnCapsule(capsuleId, cap) ?? cap;

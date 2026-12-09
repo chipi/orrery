@@ -4522,5 +4522,8 @@
   "fly_computer_line_peg": "이 상단은 고도를 유지하기에는 너무 약해서, 컴퓨터가 매초 남은 연소를 다시 풀고 연료가 떨어지는 동안 목표 궤도에 닿는 각도를 조종합니다.",
   "fly_computer_line_entry_lift_up": "달에서 돌아올 때 캡슐은 먼저 양력을 곧게 위로 향하게 유지해, 너무 깊고 너무 빠르게 파고들지 않게 합니다.",
   "fly_computer_line_entry_range": "컴퓨터는 자신이 풀어낸 뱅크각으로 캡슐을 굴려, 비행을 늘리거나 줄여 목표 지점에 내려앉게 합니다.",
-  "fly_computer_line_landing_throttle": "컴퓨터는 매 순간 엔진을 조절해 하강 속도가 고도에 따라 줄어들게 하고, 착륙선이 추락하거나 연료가 바닥나는 대신 천천히 도착하게 합니다."
+  "fly_computer_line_landing_throttle": "컴퓨터는 매 순간 엔진을 조절해 하강 속도가 고도에 따라 줄어들게 하고, 착륙선이 추락하거나 연료가 바닥나는 대신 천천히 도착하게 합니다.",
+  "fly_computer_name_ballistic": "없음, 탄도 낙하",
+  "fly_computer_line_ballistic": "이 캡슐에는 굴릴 양력도, 조종할 장치도 실려 있지 않습니다. 진입하고 나면 공기만이 경로와 감속의 세기를 정합니다.",
+  "fly_return_leg_home": "캡슐을 지구로 귀환시키기"
 }

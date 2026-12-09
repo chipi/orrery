@@ -4522,5 +4522,8 @@
   "fly_computer_line_peg": "Deze bovenste trap is te zwak om zijn hoogte te houden, dus de computer lost elke seconde de rest van de ontsteking op en stuurt de hoek die de doelbaan bereikt terwijl de brandstof opraakt.",
   "fly_computer_line_entry_lift_up": "Bij de terugkeer van de Maan houdt de capsule haar lift eerst recht omhoog gericht, zodat ze niet te diep en te snel duikt.",
   "fly_computer_line_entry_range": "De computer rolt de capsule naar de rolhoek die hij heeft berekend en rekt of verkort de vlucht zodat ze op haar doel neerkomt.",
-  "fly_computer_line_landing_throttle": "De computer stelt de motor op elk moment zo af dat de daalsnelheid met de hoogte afneemt en de lander langzaam aankomt in plaats van te crashen of zonder brandstof te vallen."
+  "fly_computer_line_landing_throttle": "De computer stelt de motor op elk moment zo af dat de daalsnelheid met de hoogte afneemt en de lander langzaam aankomt in plaats van te crashen of zonder brandstof te vallen.",
+  "fly_computer_name_ballistic": "niets, een ballistische val",
+  "fly_computer_line_ballistic": "Deze capsule heeft geen lift om te rollen en niets aan boord om haar te sturen: zodra ze binnenkomt, bepaalt alleen de lucht haar pad en hoe hard ze remt.",
+  "fly_return_leg_home": "Breng de capsule naar huis"
 }

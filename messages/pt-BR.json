@@ -4522,5 +4522,8 @@
   "fly_computer_line_peg": "Este estágio superior é fraco demais para manter a altura, então o computador resolve o restante da queima a cada segundo e comanda o ângulo que alcança a órbita-alvo à medida que o combustível acaba.",
   "fly_computer_line_entry_lift_up": "Na volta da Lua, a cápsula mantém primeiro a sustentação apontada diretamente para cima, para não mergulhar fundo demais nem rápido demais.",
   "fly_computer_line_entry_range": "O computador gira a cápsula até o ângulo de rolagem que calculou, esticando ou encurtando o voo para que ela desça sobre o alvo.",
-  "fly_computer_line_landing_throttle": "O computador ajusta o motor a cada instante para que a velocidade de descida diminua com a altura, e o módulo de pouso chegue devagar em vez de colidir ou ficar sem combustível."
+  "fly_computer_line_landing_throttle": "O computador ajusta o motor a cada instante para que a velocidade de descida diminua com a altura, e o módulo de pouso chegue devagar em vez de colidir ou ficar sem combustível.",
+  "fly_computer_name_ballistic": "nada, uma queda balística",
+  "fly_computer_line_ballistic": "Esta cápsula não tem sustentação para rolar nem nada a bordo para conduzi-la: depois que entra, só o ar define sua trajetória e o quanto ela freia.",
+  "fly_return_leg_home": "Trazer a cápsula para casa"
 }

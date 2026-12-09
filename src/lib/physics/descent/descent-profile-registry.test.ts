@@ -98,6 +98,26 @@ describe('loadDescentProfileFile: a second descent that is not a mission landing
     expect(hasDescentProfile(id)).toBe(false);
     expect(integrateDescent(p!).touchdownSuccess).toBe(true);
   });
+  // The sample-return capsules come home on ballistic entries: nothing steers them, so no sample
+  // names a flight computer. Peak g against the sources: OSIRIS-REx "approximately 40 g's"
+  // predicted (NASA EDL paper); Hayabusa about 48-50 g (secondary); Luna 16 and 24 "350 g's"
+  // (NASA TM-77654), the speed and angle fitted to it.
+  it.each([
+    ['osiris-rex-return', 40],
+    ['hayabusa1-return', 48],
+    ['hayabusa2-return', 50],
+    ['luna16-return', 350],
+    ['luna24-return', 350],
+  ] as const)('%s lands ballistic, no computer, near %d g', async (id, g) => {
+    const p = await loadDescentProfileFile(id, serve(id));
+    expect(p?.body).toBe('earth');
+    expect(hasDescentProfile(id)).toBe(false);
+    const s = integrateDescent(p!);
+    expect(s.touchdownSuccess).toBe(true);
+    expect(s.states.every((x) => x.guidanceMode === undefined)).toBe(true);
+    expect(s.peakDecel.g).toBeGreaterThan(g * 0.8);
+    expect(s.peakDecel.g).toBeLessThan(g * 1.1);
+  });
   it('fails closed on a bad id, a missing file', async () => {
     expect(await loadDescentProfileFile('../secret', serve('x'))).toBeNull();
     expect(await loadDescentProfileFile(null)).toBeNull();

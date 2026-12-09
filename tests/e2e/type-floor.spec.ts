@@ -333,12 +333,39 @@ test.describe('bigger labels do not push card grids off screen (UX A1 layout)', 
 // The Lab figures converted to the resolution-independent path (v0.9.13 Phase 1) are off the
 // allow-list: their title, readouts, hint and footer are DOM text (the walker above covers them
 // on every /lab screen), and their canvas text is floored at 11 CSS px by `fs()`. The first test
-// reads the DOM; the second records every fillText/strokeText the three canvases issue.
-const LAB_FIGURE_CANVASES = ['.fd-canvas', '.wf-canvas', '.mp-canvas'];
+// reads the DOM; the second records every fillText/strokeText any canvas inside a figure frame
+// issues (every converted figure renders in FigureFrame), on the opening screen of every goal.
+const LAB_FIGURE_CANVASES = ['figure.ff canvas'];
+const LAB_GOALS = [
+  'launch-a-rocket',
+  'scale-a-rocket',
+  'reach-orbit',
+  'land-on-earth',
+  'motion-first-principles',
+  'reach-the-moon',
+  'land-on-the-moon',
+  'get-to-mars',
+  'land-on-mars',
+  'land-on-venus',
+  'land-on-titan',
+  'probe-jupiter',
+  'engines-of-the-world',
+  'land-on-mercury',
+  'touch-small-world',
+  'leave-the-solar-system',
+  'moon-phases',
+  'choose-an-orbit',
+  'catch-the-iss',
+  'observe-the-sky',
+  'plan-a-mission',
+  'flying-computer',
+  'landing-computer',
+  'entry-computer',
+  'apollo-round-trip',
+];
 
 test.describe('converted Lab figures keep the floor (v0.9.13 Phase 1)', () => {
-  const GOALS = ['launch-a-rocket', 'moon-phases'];
-  for (const goal of GOALS) {
+  for (const goal of LAB_GOALS) {
     test(`${goal}: figure DOM text is at least 11 px`, async ({ page }) => {
       await page.goto(`${LOC}/lab?goal=${goal}`, { waitUntil: 'networkidle' });
       const figs = page.locator('figure.ff');
@@ -363,6 +390,7 @@ test.describe('converted Lab figures keep the floor (v0.9.13 Phase 1)', () => {
   }
 
   test('figure canvases never draw text under 11 px', async ({ page }) => {
+    test.setTimeout(25 * 20_000);
     await page.addInitScript((sels) => {
       const sizes: { sel: string; px: number; text: string }[] = [];
       (window as unknown as { __labText: typeof sizes }).__labText = sizes;
@@ -385,7 +413,7 @@ test.describe('converted Lab figures keep the floor (v0.9.13 Phase 1)', () => {
       }
     }, LAB_FIGURE_CANVASES);
     const seen = new Set<string>();
-    for (const goal of ['launch-a-rocket', 'moon-phases']) {
+    for (const goal of LAB_GOALS) {
       await page.goto(`${LOC}/lab?goal=${goal}`, { waitUntil: 'networkidle' });
       await expect(page.locator('figure.ff').first()).toBeVisible({ timeout: 15_000 });
       await page.waitForTimeout(1500);
@@ -398,8 +426,7 @@ test.describe('converted Lab figures keep the floor (v0.9.13 Phase 1)', () => {
       const small = drawn.filter((d) => d.px < FLOOR - 0.01);
       expect(small, `canvas text under ${FLOOR}px on ${goal}`).toEqual([]);
     }
-    // force-diagram and dv-waterfall draw text; the moon draws none, so it is not required here
-    expect([...seen].sort()).toEqual(['.fd-canvas', '.wf-canvas']);
+    expect([...seen]).toEqual(LAB_FIGURE_CANVASES);
   });
 });
 

@@ -4503,5 +4503,7 @@
   "lab_fig_parking_orbit": "Órbita de estacionamento",
   "lab_fig_parking_moon_plane": "No plano da Lua",
   "lab_fig_parking_inclined": "{deg} em relação ao equador, como voou a Apollo 11",
-  "lab_fig_scale_free_return_a11": "Ambas as vistas em escala no plano da órbita de estacionamento, com a Lua desenhada maior; data, órbita de estacionamento e altura de perilúnio desejada da Apollo 11 ({h} km); o retorno mira sua interface de entrada e seu ângulo de entrada"
+  "lab_fig_scale_free_return_a11": "Ambas as vistas em escala no plano da órbita de estacionamento, com a Lua desenhada maior; data, órbita de estacionamento e altura de perilúnio desejada da Apollo 11 ({h} km); o retorno mira sua interface de entrada e seu ângulo de entrada",
+  "lab_fig_descent_reference": "de {h} de altura, {s} até o toque, {v} para baixo",
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
 }

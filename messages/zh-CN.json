@@ -4503,5 +4503,7 @@
   "lab_fig_parking_orbit": "停泊轨道",
   "lab_fig_parking_moon_plane": "在月球轨道面内",
   "lab_fig_parking_inclined": "与赤道成 {deg}，如 Apollo 11 所飞",
-  "lab_fig_scale_free_return_a11": "两幅图均在停泊轨道平面内按比例绘制，月球画得更大；Apollo 11 的日期、停泊轨道和期望的近月点高度（{h} km）；返回对准其再入界面和再入角"
+  "lab_fig_scale_free_return_a11": "两幅图均在停泊轨道平面内按比例绘制，月球画得更大；Apollo 11 的日期、停泊轨道和期望的近月点高度（{h} km）；返回对准其再入界面和再入角",
+  "lab_fig_descent_reference": "自 {h} 高度起，{s} 到着陆，向下 {v}",
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
 }

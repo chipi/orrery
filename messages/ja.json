@@ -4503,5 +4503,7 @@
   "lab_fig_parking_orbit": "待機軌道",
   "lab_fig_parking_moon_plane": "月の軌道面内",
   "lab_fig_parking_inclined": "赤道に対して {deg}、Apollo 11 と同じ",
-  "lab_fig_scale_free_return_a11": "両方の図は待機軌道の面で縮尺どおりに描き、月は大きめに描いています。Apollo 11 の日付、待機軌道、希望する近月点の高さ（{h} km）。帰還はその大気圏突入と突入角を狙っています"
+  "lab_fig_scale_free_return_a11": "両方の図は待機軌道の面で縮尺どおりに描き、月は大きめに描いています。Apollo 11 の日付、待機軌道、希望する近月点の高さ（{h} km）。帰還はその大気圏突入と突入角を狙っています",
+  "lab_fig_descent_reference": "高度 {h} から、接地まで {s}、下向き {v}",
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
 }

@@ -757,16 +757,18 @@ SVG UI text and for the 2D UI canvases —
       fly-frame-runner.ts, three-label.ts, iconic-trajectory.ts labels (C7), the Milky Way
       lens overlay labels;
     keep their own sizes — science charts (CausalityMap, HrDiagram,
-      MassPeriodChart), the Lab canvases not yet converted (the other
-      src/lib/lab/*Canvas.svelte, the legacy fixed-bitmap exports of hero-canvas.ts,
+      MassPeriodChart), the Lab's older-document sketches (AscentTrajectory, AssistTurn,
+      DescentGuidance, EntryCorridor, EntryRange, EntrySteering, GroundTrack and SkyChart
+      Canvas.svelte: drawn only for a figure stored before its converted successor, e.g. an
+      old Ask answer), FlightMapCanvas, the legacy fixed-bitmap exports of hero-canvas.ts,
       FigureRenderer SVG), station-blueprint.ts texture, static/ diagrams, and
       dev tools (DebugPanel, AscentCameraDebug, FlybyDebugViewer, src/routes/dev/).
   Canvases that ARE UI and meet the floor: plan/+page.svelte, SurfaceFlatPatch,
     surface-2d-map.ts, ConstellationFinder, InstrumentTiles (SizesCanvas draws bodies only
-    since UXD-021; its names are DOM), and the converted Lab figures (FigureFrame,
-    ForceDiagramCanvas, DvWaterfallCanvas, MoonPhaseCanvas, mountScene in hero-canvas.ts:
-    DOM text at --size-label, canvas text floored by `fs()`; guarded by the "converted Lab
-    figures" tests in tests/e2e/type-floor.spec.ts).
+    since UXD-021; its names are DOM), and the converted Lab figures (every canvas
+    inside FigureFrame, mountScene in hero-canvas.ts: DOM text at --size-label, canvas text
+    floored by `fs()`; guarded on every goal's opening screen by the "converted Lab figures"
+    tests in tests/e2e/type-floor.spec.ts).
 
 Scale bar and HUD (src/lib/universe/scale-bar.ts, src/lib/components/ScaleBar.svelte, UX C3,
 docs/uxs/decisions/UXD-021-explore-hud-scale-bar-picker-pills-references.md):

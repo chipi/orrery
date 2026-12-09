@@ -4503,5 +4503,7 @@
   "lab_fig_parking_orbit": "Parkbahn",
   "lab_fig_parking_moon_plane": "In der Mondbahnebene",
   "lab_fig_parking_inclined": "{deg} zum Äquator, wie Apollo 11 flog",
-  "lab_fig_scale_free_return_a11": "Beide Ansichten maßstabsgetreu in der Ebene der Parkbahn, der Mond größer gezeichnet; Datum, Parkbahn und gewünschte Perilunium-Höhe von Apollo 11 ({h} km); die Rückkehr zielt auf ihren Atmosphäreneintritt und Eintrittswinkel"
+  "lab_fig_scale_free_return_a11": "Beide Ansichten maßstabsgetreu in der Ebene der Parkbahn, der Mond größer gezeichnet; Datum, Parkbahn und gewünschte Perilunium-Höhe von Apollo 11 ({h} km); die Rückkehr zielt auf ihren Atmosphäreneintritt und Eintrittswinkel",
+  "lab_fig_descent_reference": "aus {h} Höhe, {s} bis zur Landung, {v} abwärts",
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
 }

@@ -4503,5 +4503,7 @@
   "lab_fig_parking_orbit": "Órbita de espera",
   "lab_fig_parking_moon_plane": "En el plano de la Luna",
   "lab_fig_parking_inclined": "{deg} respecto al ecuador, como voló el Apollo 11",
-  "lab_fig_scale_free_return_a11": "Ambas vistas a escala en el plano de la órbita de espera, con la Luna dibujada más grande; fecha, órbita de espera y altura de perilunio deseada del Apollo 11 ({h} km); el regreso apunta a su interfaz de entrada y su ángulo de entrada"
+  "lab_fig_scale_free_return_a11": "Ambas vistas a escala en el plano de la órbita de espera, con la Luna dibujada más grande; fecha, órbita de espera y altura de perilunio deseada del Apollo 11 ({h} km); el regreso apunta a su interfaz de entrada y su ángulo de entrada",
+  "lab_fig_descent_reference": "desde {h} de altura, {s} hasta el contacto, {v} hacia abajo",
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
 }

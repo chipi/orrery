@@ -558,6 +558,14 @@ export type FigureSpec = FigureBase &
         maxBrakeMs2?: number;
         gravityMs2?: number;
         softMs?: number;
+        /** Apollo 11's descent beside it, on the Moon: from the descent orbit's perilune to touchdown. */
+        reference?: {
+          labelKey: string;
+          startAltKm: number;
+          durationS: number;
+          touchdownMs: number;
+          sources: string[];
+        };
       }
     // Entry steering (systems — re-entry lift-vector steering) — the payoff of the ballistic
     // entry-corridor: a lifting capsule steered by BANK has a WIDER survivable entry-angle
@@ -662,6 +670,8 @@ export type FigureSpec = FigureBase &
         gainKms?: number;
         // the input a periapsis slider on the figure writes (log scale between min and max)
         drag?: { inputKey: string; min: number; max: number };
+        /** Voyager 2 at Jupiter: v∞ in and out (JPL Horizons). */
+        voyager2?: { vInfInKms: number; vInfOutKms: number };
       }
     // Gravity-assist chain — the cumulative-Δv staircase, one step per flyby (each ≤ 2·v∞), the
     // upper-bound sum a tour like Voyager 2 can bank.

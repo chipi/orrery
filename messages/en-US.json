@@ -4503,5 +4503,7 @@
   "lab_fig_parking_orbit": "Parking orbit",
   "lab_fig_parking_moon_plane": "In the Moon's plane",
   "lab_fig_parking_inclined": "{deg} to the equator, as Apollo 11 flew",
-  "lab_fig_scale_free_return_a11": "Both views to scale in the parking orbit's plane, the Moon drawn larger; Apollo 11's date, parking orbit and desired perilune height ({h} km); the return aimed at its entry interface and entry angle"
+  "lab_fig_scale_free_return_a11": "Both views to scale in the parking orbit's plane, the Moon drawn larger; Apollo 11's date, parking orbit and desired perilune height ({h} km); the return aimed at its entry interface and entry angle",
+  "lab_fig_descent_reference": "from {h} up, {s} to touchdown, {v} down",
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
 }

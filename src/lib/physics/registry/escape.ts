@@ -301,6 +301,7 @@ export const gravityAssist: FormulaDef<{ vInfKms: number; periapsisRadii: number
     // closest approach in Jupiter's equatorial radii (R16), as NASA gives flyby distances
     const rJupKm = EQUATORIAL_RADIUS_KM.jupiter;
     const rpKm = rpRadii * rJupKm;
+    const v2j = VOYAGER2_FLYBYS.find((f) => f.planet === 'jupiter')!;
     const ecc = vInfKms > 0 ? 1 + (rpKm * vInfKms * vInfKms) / jup.muKm3s2 : Infinity;
     const turnRad = vInfKms > 0 ? 2 * Math.asin(1 / ecc) : Math.PI;
     const planetKms = Math.sqrt(MU_SUN_KM3_S2 / (HELIO_ORBIT_AU.jupiter * AU_TO_KM));
@@ -331,6 +332,11 @@ export const gravityAssist: FormulaDef<{ vInfKms: number; periapsisRadii: number
         helioOut: outVec,
         gainKms,
         drag: { inputKey: 'periapsisRadii', min: 1.05, max: 100 },
+        // Voyager 2's own Jupiter flyby, for scale: its v∞ in and out from JPL Horizons
+        voyager2: {
+          vInfInKms: v2j.vInfInKms,
+          vInfOutKms: v2j.vInfOutKms,
+        },
       },
     } satisfies FormulaResult;
   },

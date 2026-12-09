@@ -388,7 +388,7 @@ Fixed:
   monitoring system" and 1,285 / 1,500 n mi; the steering footer now says so
   (`lab_fig_apollo_sensed`). SP-4029's 6.56 g is a different published value; not drawn.
 - Voyager 2 diamonds: footer says the speeds are read just outside each sphere of influence and
-  still carry some of the Sun's pull (`lab_fig_voyager2_soi`). Storing v∞ in/out: not done.
+  still carry some of the Sun's pull (`lab_fig_voyager2_soi`). v∞ in/out stored 2026-12-09 (Horizons, energy-corrected at the sphere's edge; Jupiter 7.67 → 7.59 km/s on the flyby figure).
 - Verdict narratives say "in the ideal case/tour" and quote Voyager 2's flown speeds.
 - Descent label "Too fast to stop, even at the brake limit", wrapped when wide (de at 360 px).
 - `notebook.ts`: a wire into an input the formula no longer declares is dropped (old pre-item-10
@@ -404,7 +404,7 @@ Not changed, with reason:
   map's gold mark is its Δv-event glyph (advisor), kept.
 
 Follow-ups: the lunar orbit, Voyager 2's closest approach and the ISS credit check are done
-(next section). Still open: v∞ in/out for Voyager 2.
+(next section). v∞ in/out for Voyager 2: done 2026-12-09.
 
 ## Problem fixes, 2026-12-08 evening (operator: fix the problems first, then segment by segment)
 

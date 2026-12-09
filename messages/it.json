@@ -4503,5 +4503,7 @@
   "lab_fig_parking_orbit": "Orbita di parcheggio",
   "lab_fig_parking_moon_plane": "Nel piano della Luna",
   "lab_fig_parking_inclined": "{deg} rispetto all'equatore, come volò Apollo 11",
-  "lab_fig_scale_free_return_a11": "Entrambe le viste in scala nel piano dell'orbita di parcheggio, con la Luna disegnata più grande; data, orbita di parcheggio e altezza di perilunio desiderata di Apollo 11 ({h} km); il ritorno punta alla sua interfaccia di rientro e al suo angolo di rientro"
+  "lab_fig_scale_free_return_a11": "Entrambe le viste in scala nel piano dell'orbita di parcheggio, con la Luna disegnata più grande; data, orbita di parcheggio e altezza di perilunio desiderata di Apollo 11 ({h} km); il ritorno punta alla sua interfaccia di rientro e al suo angolo di rientro",
+  "lab_fig_descent_reference": "da {h} di quota, {s} fino al contatto, {v} verso il basso",
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
 }

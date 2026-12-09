@@ -62,7 +62,7 @@
     [
       t('lab.fig.scale-flyby'),
       `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
-      ...(canDrag && drag && voyagerRadii !== null
+      ...((canDrag && drag && voyagerRadii !== null) || figure.voyager2
         ? [t('lab.fig.reference', { source: REF_SOURCES.R27.title })]
         : []),
     ].join(' · '),
@@ -81,6 +81,19 @@
           {
             label: t('lab.f.assistchain.periapsis'),
             value: ltr(fmtNumber(figure.periapsisRadii, locale)),
+          },
+        ]
+      : []),
+    ...(figure.voyager2
+      ? [
+          {
+            label: t('lab.fig.voyager2-at', {
+              planet: t(figure.planetLabelKey ?? 'lab.body.jupiter'),
+            }),
+            value: t('lab.fig.voyager2-flyby', {
+              a: ltr(kms(figure.voyager2.vInfInKms)),
+              b: ltr(kms(figure.voyager2.vInfOutKms)),
+            }),
           },
         ]
       : []),

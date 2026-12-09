@@ -4503,5 +4503,7 @@
   "lab_fig_parking_orbit": "Orbite d'attente",
   "lab_fig_parking_moon_plane": "Dans le plan de la Lune",
   "lab_fig_parking_inclined": "{deg} par rapport à l'équateur, comme Apollo 11",
-  "lab_fig_scale_free_return_a11": "Les deux vues à l'échelle dans le plan de l'orbite d'attente, la Lune dessinée plus grande ; date, orbite d'attente et altitude de périlune visée d'Apollo 11 ({h} km) ; le retour vise son interface d'entrée et son angle d'entrée"
+  "lab_fig_scale_free_return_a11": "Les deux vues à l'échelle dans le plan de l'orbite d'attente, la Lune dessinée plus grande ; date, orbite d'attente et altitude de périlune visée d'Apollo 11 ({h} km) ; le retour vise son interface d'entrée et son angle d'entrée",
+  "lab_fig_descent_reference": "depuis {h} d'altitude, {s} jusqu'au contact, {v} vers le bas",
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
 }

@@ -15,6 +15,8 @@ import {
 } from '../descent/capsule-entry';
 import { ENGINE_REGISTRY, getEngineMeta } from '../propulsion/engine-registry';
 import { REFERENCE_CASES } from '../reference-cases';
+
+const A11 = REFERENCE_CASES.apollo11.values;
 import { MU_EARTH_M3_S2, R_EARTH_M } from '../ascent/ascent-physics-constants';
 import { G0 } from '../util/constants';
 
@@ -245,6 +247,18 @@ export const poweredDescent: FormulaDef<{
       maxBrakeMs2: maxBrakeG * G0,
       gravityMs2: gMs2,
       softMs: SOFT_MS,
+      // Apollo 11's own descent, for scale: it began at ~15 km and mostly flew sideways (R30, R5)
+      ...(body === 'moon'
+        ? {
+            reference: {
+              labelKey: REFERENCE_CASES.apollo11.labelKey,
+              startAltKm: A11.descentOrbitPericynthion.value,
+              durationS: A11.poweredDescentToLanding.value,
+              touchdownMs: A11.touchdownVertical.value,
+              sources: ['R30', 'R5'],
+            },
+          }
+        : {}),
     };
     // Fail-honest on a crash — but still draw the descent so you see what went wrong.
     return {

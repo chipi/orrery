@@ -15,6 +15,7 @@
   import { mountScene, sceneFont, type Scene, type SceneSize } from './hero-canvas';
   import { fmtNumber, ltr } from './figure-format';
   import FigureFrame from './FigureFrame.svelte';
+  import { REF_SOURCES } from '$lib/physics/reference-cases';
 
   type DG = Extract<FigureSpec, { kind: 'descent-guidance' }>;
   type Props = {
@@ -50,6 +51,9 @@
     [
       t('lab.fig.scale-descent'),
       `${t('lab.fidelity.' + fidelityLabel(figure.provenance.fidelity))} · ${figure.provenance.module}`,
+      ...(figure.reference?.sources ?? []).map((s) =>
+        t('lab.fig.reference', { source: REF_SOURCES[s as keyof typeof REF_SOURCES].title }),
+      ),
     ].join(' · '),
   );
   const assumptionsText = $derived(
@@ -63,6 +67,18 @@
     },
     { label: t('lab.f.pdescent.dv'), value: ltr(ms(figure.dvUsedMs)) },
     { label: 'T+', value: ltr(`${fmtNumber(Math.round(tShow), locale)} s`) },
+    ...(figure.reference
+      ? [
+          {
+            label: t(figure.reference.labelKey),
+            value: t('lab.fig.descent-reference', {
+              h: ltr(`${fmtNumber(Math.round(figure.reference.startAltKm * 10) / 10, locale)} km`),
+              s: ltr(`${fmtNumber(Math.round(figure.reference.durationS), locale)} s`),
+              v: ltr(ms(Math.round(figure.reference.touchdownMs * 100) / 100)),
+            }),
+          },
+        ]
+      : []),
   ]);
   const alt = $derived(
     ariaLabelKey

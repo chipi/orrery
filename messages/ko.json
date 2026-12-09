@@ -4503,5 +4503,7 @@
   "lab_fig_parking_orbit": "주차 궤도",
   "lab_fig_parking_moon_plane": "달의 궤도면에서",
   "lab_fig_parking_inclined": "적도에 대해 {deg}, Apollo 11이 비행한 대로",
-  "lab_fig_scale_free_return_a11": "두 그림 모두 주차 궤도 평면에서 축척대로이며 달은 더 크게 그렸습니다. Apollo 11의 날짜, 주차 궤도, 목표 근월점 높이({h} km). 귀환은 그 대기권 진입과 진입각을 겨냥합니다"
+  "lab_fig_scale_free_return_a11": "두 그림 모두 주차 궤도 평면에서 축척대로이며 달은 더 크게 그렸습니다. Apollo 11의 날짜, 주차 궤도, 목표 근월점 높이({h} km). 귀환은 그 대기권 진입과 진입각을 겨냥합니다",
+  "lab_fig_descent_reference": "{h} 높이에서, 착지까지 {s}, 하향 {v}",
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
 }

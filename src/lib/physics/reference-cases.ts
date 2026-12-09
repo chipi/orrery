@@ -211,6 +211,22 @@ export const REFERENCE_CASES = {
       },
       // "1.7 ft/sec vertically", with 2.1 ft/s to the crew's left and negligible forward (R30,
       // "Landing Dynamics", PDF p.55)
+      // powered descent: ignition GET 102:33:05.01 (R5) to "Landing on the surface occurred at
+      // 102:45:39.9" (R30, "Landing Dynamics")
+      poweredDescentToLanding: {
+        value: 102 * 3600 + 45 * 60 + 39.9 - (102 * 3600 + 33 * 60 + 5.01),
+        unit: 's',
+        source: 'R30',
+        computed: true,
+      },
+      // "the pericynthion point would be at approximately 50 000 feet altitude": where powered
+      // descent began (R30, section 5.2)
+      descentOrbitPericynthion: {
+        value: 50000 * 0.0003048,
+        unit: 'km',
+        source: 'R30',
+        original: { value: 50000, unit: 'ft' },
+      },
       touchdownVertical: {
         value: 1.7 * 0.3048,
         unit: 'm/s',

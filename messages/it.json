@@ -4505,5 +4505,22 @@
   "lab_fig_parking_inclined": "{deg} rispetto all'equatore, come volò Apollo 11",
   "lab_fig_scale_free_return_a11": "Entrambe le viste in scala nel piano dell'orbita di parcheggio, con la Luna disegnata più grande; data, orbita di parcheggio e altezza di perilunio desiderata di Apollo 11 ({h} km); il ritorno punta alla sua interfaccia di rientro e al suo angolo di rientro",
   "lab_fig_descent_reference": "da {h} di quota, {s} fino al contatto, {v} verso il basso",
-  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}",
+  "fly_computer_flying": "In volo: {name}",
+  "fly_computer_handover": "{from} → {to}",
+  "fly_computer_eyebrow": "Computer di volo",
+  "fly_computer_aria_open": "Che cosa fa il computer di volo: {name}",
+  "fly_computer_try_lab": "Pilotalo nel Laboratorio",
+  "fly_computer_name_pitch_table": "Programma di beccheggio",
+  "fly_computer_name_closed_loop": "Guida ad anello chiuso",
+  "fly_computer_name_peg": "Powered Explicit Guidance",
+  "fly_computer_name_entry_lift_up": "Rientro: portanza in alto",
+  "fly_computer_name_entry_range": "Rientro: controllo della distanza",
+  "fly_computer_name_landing_throttle": "Spinta di atterraggio",
+  "fly_computer_line_pitch_table": "Nell'aria densa in basso il razzo segue una tabella di beccheggio fissata prima del lancio: un'inclinazione fissa in funzione del tempo che mantiene dolce la virata.",
+  "fly_computer_line_closed_loop": "Sopra l'aria densa il computer governa a partire dallo stato del razzo stesso: accende lungo la velocità per alzare il punto più alto dell'orbita, poi mantiene la quota per arrotondarla.",
+  "fly_computer_line_peg": "Questo stadio superiore è troppo debole per mantenere la quota, quindi il computer risolve il resto dell'accensione ogni secondo e governa l'angolo che raggiunge l'orbita obiettivo mentre il carburante finisce.",
+  "fly_computer_line_entry_lift_up": "Al ritorno dalla Luna, la capsula tiene la portanza puntata dritta verso l'alto durante la decelerazione più forte, per non tuffarsi troppo in profondità e troppo in fretta.",
+  "fly_computer_line_entry_range": "Il computer fa rollare la capsula fino all'angolo di rollio che ha calcolato, allungando o accorciando il volo perché scenda sul suo bersaglio.",
+  "fly_computer_line_landing_throttle": "Il computer regola il motore in ogni istante perché la velocità di discesa cali con la quota, e il lander arrivi piano invece di schiantarsi o restare senza carburante."
 }

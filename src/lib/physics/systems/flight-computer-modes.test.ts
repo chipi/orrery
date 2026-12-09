@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { integrateAscent, type LaunchProfile } from '../ascent/ascent-physics';
-import { integrateDescent } from '../descent/descent-physics';
+import { integrateAscent, sampleAscentAt, type LaunchProfile } from '../ascent/ascent-physics';
+import { integrateDescent, sampleDescentAt } from '../descent/descent-physics';
 import { expandDescentProfile, type RawDescentProfile } from '../descent/descent-profile-registry';
 import { GUIDANCE } from './ascent-guidance';
 
@@ -56,5 +56,14 @@ describe('each trajectory sample says which flight computer flew it', () => {
     expect(s.states.some((x) => x.guidanceMode === 'lift-up' || x.guidanceMode === 'range')).toBe(
       false,
     );
+  });
+});
+
+describe('the HUD reads the mode between samples too', () => {
+  it('sampleAscentAt and sampleDescentAt carry guidanceMode', () => {
+    const a = integrateAscent(launch('saturn-v'));
+    expect(sampleAscentAt(a.states, 10.3).guidanceMode).toBe('table');
+    const d = descent('apollo11-splashdown');
+    expect(sampleDescentAt(d.states, 40.25).guidanceMode).toBe('lift-up');
   });
 });

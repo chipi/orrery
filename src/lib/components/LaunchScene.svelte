@@ -15,6 +15,8 @@
   import { base } from '$app/paths';
   import { streamedUrl } from '$lib/asset-url';
   import ScienceChip from '$lib/components/ScienceChip.svelte';
+  import FlightComputerTag from '$lib/components/FlightComputerTag.svelte';
+  import { ascentComputer } from '$lib/fly/flight-computers';
   import { createAscentScene, VEHICLE_LENGTH_KM, type AscentScene } from '$lib/three/ascent-scene';
   import {
     createAscentRenderer,
@@ -924,6 +926,7 @@
   <div class="clock">
     <span class="met">{hud.met}</span>
     <span class="status" class:hot={t >= IGNITION_T_S && t < 6}>{hudLabel(status)}</span>
+    <FlightComputerTag computer={t >= 0 ? ascentComputer(liveState) : null} />
     <span class="plan-next"
       ><FlightPlan beats={planBeats} {t} clock={formatAscentClock} compact /></span
     >

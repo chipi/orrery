@@ -55,6 +55,8 @@
   import FlightPlan from '$lib/components/FlightPlan.svelte';
   import ShotCaption from '$lib/components/ShotCaption.svelte';
   import { DESCENT_CAPTIONS } from '$lib/fly/shot-captions';
+  import FlightComputerTag from '$lib/components/FlightComputerTag.svelte';
+  import { descentComputer } from '$lib/fly/flight-computers';
   import type { DescentShotKind } from '$lib/orbital/descent-director';
   import { DESCENT_FORCE_LAYER_ENTRIES } from '$lib/orbital/descent-force-layers';
 
@@ -445,12 +447,15 @@
 
   <div class="clock">
     <span class="met">{formatDescentClock(metT)}</span>
-    <span
-      class="status"
-      class:hot={retroOn}
-      class:land={liveState.altM <= 0}
-      data-testid="descent-status">{hudLabel(status)}</span
-    >
+    <div class="status-row">
+      <span
+        class="status"
+        class:hot={retroOn}
+        class:land={liveState.altM <= 0}
+        data-testid="descent-status">{hudLabel(status)}</span
+      >
+      {#if !cleanFrame}<FlightComputerTag computer={descentComputer(liveState)} />{/if}
+    </div>
   </div>
   {#if !shownCaption}
     <div class="caption"><ShotCaption caption={DESCENT_CAPTIONS[liveShot]} /></div>
@@ -612,6 +617,9 @@
       >{alt.value}<i>{alt.unit === 'KM' ? m.hud_unit_km() : m.hud_unit_m()}</i></span
     >
     <span class="ms-val">{liveState.velocityMs.toFixed(0)}<i>{m.hud_unit_ms()}</i></span>
+    {#if cleanFrame}<span class="ms-fc"
+        ><FlightComputerTag computer={descentComputer(liveState)} /></span
+      >{/if}
   </div>
 </div>
 
@@ -778,6 +786,14 @@
     letter-spacing: 4px;
     color: #eafaff;
   }
+  /* the flight-computer tag rides beside the phase word: the lamps sit at a fixed height below */
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 14px;
+  }
   /* 2026 clean phase chip — no panel, just the accent word. */
   .status {
     font-size: 11px;
@@ -814,7 +830,10 @@
     display: flex;
     gap: 10px;
   }
+  /* centred: a lamp with an ⓘ is taller, and the row stretches the others to its height */
   .lamp {
+    display: inline-flex;
+    align-items: center;
     font-size: var(--size-label);
     letter-spacing: 2px;
     color: #55606e;
@@ -1069,12 +1088,23 @@
       transform: translateX(-50%);
       display: flex;
       align-items: baseline;
-      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 14px;
+      width: max-content;
+      max-width: calc(100vw - 16px);
       padding: 4px 0;
       z-index: 10;
       pointer-events: none;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
+  }
+  /* the flight-computer tag takes its own line above the readouts, so it never squeezes them */
+  .descent-mstrip .ms-fc {
+    order: -1;
+    flex-basis: 100%;
+    display: flex;
+    justify-content: center;
   }
   .descent-mstrip .ms-phase {
     font-size: 11px;

@@ -4505,5 +4505,22 @@
   "lab_fig_parking_inclined": "{deg} t.o.v. de evenaar, zoals Apollo 11 vloog",
   "lab_fig_scale_free_return_a11": "Beide weergaven op schaal in het vlak van de parkeerbaan, de Maan groter getekend; datum, parkeerbaan en gewenste perilunium-hoogte van Apollo 11 ({h} km); de terugkeer mikt op de intrede in de dampkring en de intredehoek",
   "lab_fig_descent_reference": "vanaf {h} hoogte, {s} tot de landing, {v} omlaag",
-  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}",
+  "fly_computer_flying": "Vliegt: {name}",
+  "fly_computer_handover": "{from} → {to}",
+  "fly_computer_eyebrow": "Vluchtcomputer",
+  "fly_computer_aria_open": "Wat de vluchtcomputer doet: {name}",
+  "fly_computer_try_lab": "Vlieg het in het Lab",
+  "fly_computer_name_pitch_table": "Pitchprogramma",
+  "fly_computer_name_closed_loop": "Geleiding met gesloten lus",
+  "fly_computer_name_peg": "Powered Explicit Guidance",
+  "fly_computer_name_entry_lift_up": "Intrede: lift omhoog",
+  "fly_computer_name_entry_range": "Intrede: bereikregeling",
+  "fly_computer_name_landing_throttle": "Landingsstuwkracht",
+  "fly_computer_line_pitch_table": "In de dichte onderste lucht volgt de raket een vóór de lancering vastgelegde pitchtabel: een vaste kanteling tegen de tijd die de draai zacht houdt.",
+  "fly_computer_line_closed_loop": "Boven de dichte lucht stuurt de computer vanuit de eigen toestand van de raket: hij ontsteekt langs de snelheid om het hoogste punt van de baan te verhogen en houdt daarna de hoogte vast om hem rond te maken.",
+  "fly_computer_line_peg": "Deze bovenste trap is te zwak om zijn hoogte te houden, dus de computer lost elke seconde de rest van de ontsteking op en stuurt de hoek die de doelbaan bereikt terwijl de brandstof opraakt.",
+  "fly_computer_line_entry_lift_up": "Bij de terugkeer van de Maan houdt de capsule haar lift tijdens de zwaarste vertraging recht omhoog gericht, zodat ze niet te diep en te snel duikt.",
+  "fly_computer_line_entry_range": "De computer rolt de capsule naar de rolhoek die hij heeft berekend en rekt of verkort de vlucht zodat ze op haar doel neerkomt.",
+  "fly_computer_line_landing_throttle": "De computer stelt de motor op elk moment zo af dat de daalsnelheid met de hoogte afneemt en de lander langzaam aankomt in plaats van te crashen of zonder brandstof te vallen."
 }

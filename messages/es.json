@@ -4505,5 +4505,22 @@
   "lab_fig_parking_inclined": "{deg} respecto al ecuador, como voló el Apollo 11",
   "lab_fig_scale_free_return_a11": "Ambas vistas a escala en el plano de la órbita de espera, con la Luna dibujada más grande; fecha, órbita de espera y altura de perilunio deseada del Apollo 11 ({h} km); el regreso apunta a su interfaz de entrada y su ángulo de entrada",
   "lab_fig_descent_reference": "desde {h} de altura, {s} hasta el contacto, {v} hacia abajo",
-  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}",
+  "fly_computer_flying": "Volando: {name}",
+  "fly_computer_handover": "{from} → {to}",
+  "fly_computer_eyebrow": "Computador de vuelo",
+  "fly_computer_aria_open": "Qué hace el computador de vuelo: {name}",
+  "fly_computer_try_lab": "Pilótalo en el Laboratorio",
+  "fly_computer_name_pitch_table": "Programa de cabeceo",
+  "fly_computer_name_closed_loop": "Guiado en lazo cerrado",
+  "fly_computer_name_peg": "Powered Explicit Guidance",
+  "fly_computer_name_entry_lift_up": "Entrada: sustentación arriba",
+  "fly_computer_name_entry_range": "Entrada: control de alcance",
+  "fly_computer_name_landing_throttle": "Empuje de aterrizaje",
+  "fly_computer_line_pitch_table": "En el aire denso de abajo el cohete sigue una tabla de cabeceo fijada antes del lanzamiento: una inclinación fija en función del tiempo que mantiene el giro suave.",
+  "fly_computer_line_closed_loop": "Por encima del aire denso el computador gobierna desde el propio estado del cohete: enciende a lo largo de la velocidad para elevar el punto más alto de la órbita y luego mantiene la altura para redondearla.",
+  "fly_computer_line_peg": "Esta etapa superior es demasiado débil para mantener su altura, así que el computador resuelve el resto del encendido cada segundo y gobierna el ángulo que alcanza la órbita objetivo a medida que se agota el combustible.",
+  "fly_computer_line_entry_lift_up": "Al volver de la Luna, la cápsula mantiene su sustentación apuntando directamente hacia arriba durante la deceleración más fuerte, para no sumergirse demasiado hondo ni demasiado rápido.",
+  "fly_computer_line_entry_range": "El computador hace girar la cápsula al ángulo de alabeo que calculó, alargando o acortando el vuelo para que descienda sobre su objetivo.",
+  "fly_computer_line_landing_throttle": "El computador ajusta el motor en cada instante para que la velocidad de descenso baje con la altura, y el módulo de aterrizaje llegue despacio en lugar de estrellarse o quedarse sin combustible."
 }

@@ -1,0 +1,97 @@
+/**
+ * The flight computers /fly can name: which one is flying a sample, where its theory is in
+ * /science, which Lab goal flies it on its own, and which kernel module it is. One table, read by
+ * the "who's flying" tag (`FlightComputerTag.svelte`), so the tag, the links and the kernel cannot
+ * drift apart. The kernel says which law flew each sample (`guidanceMode`, systems/); this maps
+ * those laws onto the computers a reader meets.
+ */
+import type { AscentGuidanceMode } from '$lib/physics/systems/ascent-guidance';
+import type { DescentGuidanceMode } from '$lib/physics/descent/descent-physics';
+import type { ScienceTabId } from '$types/science';
+
+export type FlightComputerId =
+  'pitch-table' | 'closed-loop' | 'peg' | 'entry-lift-up' | 'entry-range' | 'landing-throttle';
+
+export interface FlightComputer {
+  id: FlightComputerId;
+  science: { tab: ScienceTabId; section: string };
+  /** The Lab goal that flies this computer on its own (`/lab?goal=`). */
+  labGoal: string;
+  /** The kernel module that is this computer. */
+  module: string;
+}
+
+export const FLIGHT_COMPUTERS: Record<FlightComputerId, FlightComputer> = {
+  'pitch-table': {
+    id: 'pitch-table',
+    science: { tab: 'mission-phases', section: 'gravity-turn' },
+    labGoal: 'flying-computer',
+    module: 'systems/ascent-guidance',
+  },
+  'closed-loop': {
+    id: 'closed-loop',
+    science: { tab: 'mission-phases', section: 'ascent-guidance' },
+    labGoal: 'flying-computer',
+    module: 'systems/ascent-guidance',
+  },
+  peg: {
+    id: 'peg',
+    science: { tab: 'mission-phases', section: 'ascent-guidance' },
+    labGoal: 'flying-computer',
+    module: 'systems/peg',
+  },
+  'entry-lift-up': {
+    id: 'entry-lift-up',
+    science: { tab: 'mission-phases', section: 'lifting-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/entry-guidance',
+  },
+  'entry-range': {
+    id: 'entry-range',
+    science: { tab: 'mission-phases', section: 'entry-footprint' },
+    labGoal: 'entry-computer',
+    module: 'systems/entry-guidance',
+  },
+  'landing-throttle': {
+    id: 'landing-throttle',
+    science: { tab: 'mission-phases', section: 'propulsive-landing' },
+    labGoal: 'landing-computer',
+    module: 'systems/powered-descent',
+  },
+};
+
+const ASCENT: Record<AscentGuidanceMode, FlightComputerId> = {
+  table: 'pitch-table',
+  'closed-loop': 'closed-loop',
+  // steering the lower stage's burnout geometry, the apogee raise and the circularising burn are
+  // the same closed-loop insertion computer
+  'lofted-boost': 'closed-loop',
+  'apogee-raise': 'closed-loop',
+  'insertion-burn': 'closed-loop',
+  'meco-target': 'peg',
+  peg: 'peg',
+  'peg-coast': 'peg',
+};
+
+const DESCENT: Record<DescentGuidanceMode, FlightComputerId> = {
+  'lift-up': 'entry-lift-up',
+  range: 'entry-range',
+  throttle: 'landing-throttle',
+};
+
+/**
+ * The computer flying an ascent sample: none on the pad or once the vehicle's stages are spent
+ * (`stageIndex` −1, past SECO).
+ */
+export function ascentComputer(s: {
+  guidanceMode?: AscentGuidanceMode;
+  stageIndex: number;
+}): FlightComputer | null {
+  if (s.guidanceMode === undefined || s.stageIndex < 0) return null;
+  return FLIGHT_COMPUTERS[ASCENT[s.guidanceMode]];
+}
+
+/** The computer flying a descent sample: none on an unguided entry, under a parachute or coasting. */
+export function descentComputer(s: { guidanceMode?: DescentGuidanceMode }): FlightComputer | null {
+  return s.guidanceMode === undefined ? null : FLIGHT_COMPUTERS[DESCENT[s.guidanceMode]];
+}

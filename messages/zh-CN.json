@@ -4505,5 +4505,22 @@
   "lab_fig_parking_inclined": "与赤道成 {deg}，如 Apollo 11 所飞",
   "lab_fig_scale_free_return_a11": "两幅图均在停泊轨道平面内按比例绘制，月球画得更大；Apollo 11 的日期、停泊轨道和期望的近月点高度（{h} km）；返回对准其再入界面和再入角",
   "lab_fig_descent_reference": "自 {h} 高度起，{s} 到着陆，向下 {v}",
-  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}",
+  "fly_computer_flying": "飞行中：{name}",
+  "fly_computer_handover": "{from} → {to}",
+  "fly_computer_eyebrow": "飞行计算机",
+  "fly_computer_aria_open": "飞行计算机正在做什么：{name}",
+  "fly_computer_try_lab": "在实验室里飞一飞",
+  "fly_computer_name_pitch_table": "俯仰程序",
+  "fly_computer_name_closed_loop": "闭环制导",
+  "fly_computer_name_peg": "动力显式制导",
+  "fly_computer_name_entry_lift_up": "再入：升力向上",
+  "fly_computer_name_entry_range": "再入：航程控制",
+  "fly_computer_name_landing_throttle": "着陆推力",
+  "fly_computer_line_pitch_table": "在稠密的低层大气中，火箭遵循发射前设定的俯仰程序表：随时间固定的倾角，让转弯保持平缓。",
+  "fly_computer_line_closed_loop": "在稠密大气之上，计算机依据火箭自身的状态操控：沿速度方向点火，抬高轨道的最高点，然后保持高度，把轨道修圆。",
+  "fly_computer_line_peg": "这级上面级太弱，无法保持高度，所以计算机每秒钟重新求解剩余的点火过程，并在燃料耗尽的过程中操控能到达目标轨道的角度。",
+  "fly_computer_line_entry_lift_up": "从月球返回时，返回舱在最强的减速期间让升力一直指向正上方，以免下潜得过深过快。",
+  "fly_computer_line_entry_range": "计算机把返回舱滚转到它解出的倾侧角，拉长或缩短飞行，让它落在目标上。",
+  "fly_computer_line_landing_throttle": "计算机时刻调整发动机，使下降速度随高度降低，让着陆器缓缓抵达，而不是坠毁或耗尽燃料。"
 }

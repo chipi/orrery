@@ -4505,5 +4505,22 @@
   "lab_fig_parking_inclined": "{deg} par rapport à l'équateur, comme Apollo 11",
   "lab_fig_scale_free_return_a11": "Les deux vues à l'échelle dans le plan de l'orbite d'attente, la Lune dessinée plus grande ; date, orbite d'attente et altitude de périlune visée d'Apollo 11 ({h} km) ; le retour vise son interface d'entrée et son angle d'entrée",
   "lab_fig_descent_reference": "depuis {h} d'altitude, {s} jusqu'au contact, {v} vers le bas",
-  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}",
+  "fly_computer_flying": "En vol : {name}",
+  "fly_computer_handover": "{from} → {to}",
+  "fly_computer_eyebrow": "Calculateur de vol",
+  "fly_computer_aria_open": "Ce que fait le calculateur de vol : {name}",
+  "fly_computer_try_lab": "Le piloter au Labo",
+  "fly_computer_name_pitch_table": "Programme d'assiette",
+  "fly_computer_name_closed_loop": "Guidage en boucle fermée",
+  "fly_computer_name_peg": "Powered Explicit Guidance",
+  "fly_computer_name_entry_lift_up": "Rentrée : portance vers le haut",
+  "fly_computer_name_entry_range": "Rentrée : contrôle de portée",
+  "fly_computer_name_landing_throttle": "Poussée d'atterrissage",
+  "fly_computer_line_pitch_table": "Dans l'air dense des basses couches, la fusée suit une table d'assiette fixée avant le lancement : une inclinaison fixe en fonction du temps qui garde le virage doux.",
+  "fly_computer_line_closed_loop": "Au-dessus de l'air dense, le calculateur pilote d'après l'état propre de la fusée : il allume le moteur dans le sens de la vitesse pour relever le point haut de l'orbite, puis tient l'altitude pour l'arrondir.",
+  "fly_computer_line_peg": "Cet étage supérieur est trop faible pour tenir son altitude : le calculateur résout donc le reste de l'allumage chaque seconde et oriente l'angle qui atteint l'orbite visée à mesure que le carburant s'épuise.",
+  "fly_computer_line_entry_lift_up": "Au retour de la Lune, la capsule garde sa portance dirigée droit vers le haut pendant la décélération la plus forte, afin de ne pas plonger trop profond ni trop vite.",
+  "fly_computer_line_entry_range": "Le calculateur fait rouler la capsule jusqu'à l'angle de gîte qu'il a calculé, allongeant ou raccourcissant le vol pour qu'elle retombe sur sa cible.",
+  "fly_computer_line_landing_throttle": "Le calculateur règle le moteur à chaque instant pour que la vitesse de descente diminue avec l'altitude, et l'atterrisseur arrive doucement au lieu de s'écraser ou de manquer de carburant."
 }

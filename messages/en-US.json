@@ -4505,5 +4505,22 @@
   "lab_fig_parking_inclined": "{deg} to the equator, as Apollo 11 flew",
   "lab_fig_scale_free_return_a11": "Both views to scale in the parking orbit's plane, the Moon drawn larger; Apollo 11's date, parking orbit and desired perilune height ({h} km); the return aimed at its entry interface and entry angle",
   "lab_fig_descent_reference": "from {h} up, {s} to touchdown, {v} down",
-  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}",
+  "fly_computer_flying": "Flying: {name}",
+  "fly_computer_handover": "{from} → {to}",
+  "fly_computer_eyebrow": "Flight computer",
+  "fly_computer_aria_open": "What the flight computer is doing: {name}",
+  "fly_computer_try_lab": "Fly it in the Lab",
+  "fly_computer_name_pitch_table": "Pitch program",
+  "fly_computer_name_closed_loop": "Closed-loop guidance",
+  "fly_computer_name_peg": "Powered Explicit Guidance",
+  "fly_computer_name_entry_lift_up": "Entry: lift up",
+  "fly_computer_name_entry_range": "Entry: range control",
+  "fly_computer_name_landing_throttle": "Landing throttle",
+  "fly_computer_line_pitch_table": "In the thick lower air the rocket follows a pitch table set before launch: a fixed tilt against time that keeps the turn gentle.",
+  "fly_computer_line_closed_loop": "Above the thick air the computer steers from the rocket's own state: it burns along the velocity to raise the high point of the orbit, then holds the height to round it out.",
+  "fly_computer_line_peg": "This upper stage is too weak to hold its height, so the computer solves the rest of the burn every second and steers the angle that reaches the target orbit as the fuel runs out.",
+  "fly_computer_line_entry_lift_up": "Coming back from the Moon, the capsule keeps its lift pointed straight up through the hardest deceleration, so it does not dive too deep too fast.",
+  "fly_computer_line_entry_range": "The computer rolls the capsule to the bank angle it solved, stretching or shortening the flight so it comes down on its target.",
+  "fly_computer_line_landing_throttle": "The computer sets the engine every moment so the descent speed falls with the height, and the lander arrives slowly instead of crashing or running out of fuel."
 }

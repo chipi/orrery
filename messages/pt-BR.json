@@ -4505,5 +4505,22 @@
   "lab_fig_parking_inclined": "{deg} em relação ao equador, como voou a Apollo 11",
   "lab_fig_scale_free_return_a11": "Ambas as vistas em escala no plano da órbita de estacionamento, com a Lua desenhada maior; data, órbita de estacionamento e altura de perilúnio desejada da Apollo 11 ({h} km); o retorno mira sua interface de entrada e seu ângulo de entrada",
   "lab_fig_descent_reference": "de {h} de altura, {s} até o toque, {v} para baixo",
-  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}",
+  "fly_computer_flying": "Voando: {name}",
+  "fly_computer_handover": "{from} → {to}",
+  "fly_computer_eyebrow": "Computador de voo",
+  "fly_computer_aria_open": "O que o computador de voo está fazendo: {name}",
+  "fly_computer_try_lab": "Pilote no Laboratório",
+  "fly_computer_name_pitch_table": "Programa de arfagem",
+  "fly_computer_name_closed_loop": "Guiagem em malha fechada",
+  "fly_computer_name_peg": "Powered Explicit Guidance",
+  "fly_computer_name_entry_lift_up": "Entrada: sustentação para cima",
+  "fly_computer_name_entry_range": "Entrada: controle de alcance",
+  "fly_computer_name_landing_throttle": "Empuxo de pouso",
+  "fly_computer_line_pitch_table": "No ar denso lá embaixo o foguete segue uma tabela de arfagem definida antes do lançamento: uma inclinação fixa em função do tempo que mantém a curva suave.",
+  "fly_computer_line_closed_loop": "Acima do ar denso o computador comanda a partir do próprio estado do foguete: queima ao longo da velocidade para elevar o ponto mais alto da órbita e depois mantém a altura para arredondá-la.",
+  "fly_computer_line_peg": "Este estágio superior é fraco demais para manter a altura, então o computador resolve o restante da queima a cada segundo e comanda o ângulo que alcança a órbita-alvo à medida que o combustível acaba.",
+  "fly_computer_line_entry_lift_up": "Na volta da Lua, a cápsula mantém a sustentação apontada diretamente para cima durante a desaceleração mais intensa, para não mergulhar fundo demais nem rápido demais.",
+  "fly_computer_line_entry_range": "O computador gira a cápsula até o ângulo de rolagem que calculou, esticando ou encurtando o voo para que ela desça sobre o alvo.",
+  "fly_computer_line_landing_throttle": "O computador ajusta o motor a cada instante para que a velocidade de descida diminua com a altura, e o módulo de pouso chegue devagar em vez de colidir ou ficar sem combustível."
 }

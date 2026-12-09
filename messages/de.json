@@ -4505,5 +4505,22 @@
   "lab_fig_parking_inclined": "{deg} zum Äquator, wie Apollo 11 flog",
   "lab_fig_scale_free_return_a11": "Beide Ansichten maßstabsgetreu in der Ebene der Parkbahn, der Mond größer gezeichnet; Datum, Parkbahn und gewünschte Perilunium-Höhe von Apollo 11 ({h} km); die Rückkehr zielt auf ihren Atmosphäreneintritt und Eintrittswinkel",
   "lab_fig_descent_reference": "aus {h} Höhe, {s} bis zur Landung, {v} abwärts",
-  "lab_fig_voyager2_flyby": "v∞ {a} → {b}"
+  "lab_fig_voyager2_flyby": "v∞ {a} → {b}",
+  "fly_computer_flying": "Flug: {name}",
+  "fly_computer_handover": "{from} → {to}",
+  "fly_computer_eyebrow": "Flugcomputer",
+  "fly_computer_aria_open": "Was der Flugcomputer gerade tut: {name}",
+  "fly_computer_try_lab": "Im Labor fliegen",
+  "fly_computer_name_pitch_table": "Nickprogramm",
+  "fly_computer_name_closed_loop": "Lenkung mit geschlossener Schleife",
+  "fly_computer_name_peg": "Powered Explicit Guidance",
+  "fly_computer_name_entry_lift_up": "Eintritt: Auftrieb oben",
+  "fly_computer_name_entry_range": "Eintritt: Reichweitensteuerung",
+  "fly_computer_name_landing_throttle": "Landeschub",
+  "fly_computer_line_pitch_table": "In der dichten unteren Luft folgt die Rakete einer vor dem Start festgelegten Nicktabelle: eine feste Neigung über der Zeit, die die Kurve sanft hält.",
+  "fly_computer_line_closed_loop": "Über der dichten Luft steuert der Computer aus dem eigenen Zustand der Rakete: Er zündet entlang der Geschwindigkeit, um den höchsten Punkt der Umlaufbahn anzuheben, und hält dann die Höhe, um sie rund zu machen.",
+  "fly_computer_line_peg": "Diese Oberstufe ist zu schwach, um ihre Höhe zu halten, deshalb löst der Computer den Rest der Zündung jede Sekunde neu und steuert den Winkel, der die Zielumlaufbahn erreicht, während der Treibstoff zur Neige geht.",
+  "fly_computer_line_entry_lift_up": "Bei der Rückkehr vom Mond hält die Kapsel ihren Auftrieb während der stärksten Verzögerung senkrecht nach oben gerichtet, damit sie nicht zu tief und zu schnell eintaucht.",
+  "fly_computer_line_entry_range": "Der Computer rollt die Kapsel in den Rollwinkel, den er berechnet hat, und dehnt oder verkürzt den Flug, sodass sie auf ihrem Ziel niedergeht.",
+  "fly_computer_line_landing_throttle": "Der Computer stellt das Triebwerk in jedem Moment so ein, dass die Sinkgeschwindigkeit mit der Höhe abnimmt und der Lander langsam ankommt, statt abzustürzen oder ohne Treibstoff dazustehen."
 }

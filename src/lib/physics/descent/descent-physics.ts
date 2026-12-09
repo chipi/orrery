@@ -1080,5 +1080,6 @@ export function sampleDescentAt(states: DescentState[], t: number): DescentState
     propRemainingKg: lerp(a.propRemainingKg, b.propRemainingKg),
     flightPathAngleDeg: lerp(a.flightPathAngleDeg, b.flightPathAngleDeg),
     downrangeKm: lerp(a.downrangeKm, b.downrangeKm),
+    guidanceMode: f < 0.5 ? a.guidanceMode : b.guidanceMode,
   };
 }

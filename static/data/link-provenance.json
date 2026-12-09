@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T18:39:55.627Z",
+  "generated_at": "2026-12-09T18:54:32.456Z",
   "script_version": "build-link-provenance@1.0.0",
-  "commit_sha": "35ff346f3ba74357fdd2cd671445e9609d28ae7c",
+  "commit_sha": "ac3e9400e161bc8fd4663516bbeee291074a0f88",
   "entries": [
     {
       "id": "30-doradus__4f141b763a84",
@@ -28367,6 +28367,20 @@
       "kind": "agency-official",
       "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
       "last_verified": "2026-11-14"
+    },
+    {
+      "id": "propulsion/throttling-and-gimbaling__d900b26d2692",
+      "entity_id": "propulsion/throttling-and-gimbaling",
+      "category": "science",
+      "route": "/science/propulsion/throttling-and-gimbaling",
+      "url": "https://ntrs.nasa.gov/api/citations/19730011150/downloads/19730011150.pdf",
+      "label": "NASA TN D-7143 · Apollo experience report: descent propulsion system (1973)",
+      "tier": "deep",
+      "source_id": "nasa",
+      "language": "en",
+      "kind": "agency-official",
+      "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
+      "last_verified": "2026-12-09"
     },
     {
       "id": "propulsion/thrust-and-twr__b22d4f0de945",

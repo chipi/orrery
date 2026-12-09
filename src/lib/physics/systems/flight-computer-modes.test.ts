@@ -39,15 +39,20 @@ describe('each trajectory sample says which flight computer flew it', () => {
     expect(new Set(s.states.map((x) => x.guidanceMode))).toEqual(new Set(['table']));
   });
 
-  it("Apollo 11's return at 11 km/s: lift held up through the first pulse, then range control", () => {
+  it("Apollo 11's return at 11 km/s: the CMC's programs in their flown order", () => {
     const s = descent('apollo11-splashdown');
     const seq = sequence(s.states.map((x) => x.guidanceMode).filter(Boolean));
-    // The hold is not latched: a second pulse within 10 % of the peak (6.03 g at 335 s against
-    // 6.64 g at 80 s) holds lift up again for 16 s. Measured, as the kernel flies it today; whether
-    // the hold should latch off after the first pulse is an open physics question.
-    expect(seq).toEqual(['lift-up', 'range', 'lift-up', 'range']);
-    const handover = s.states.find((x) => x.guidanceMode === 'range')!;
-    expect(handover.t).toBeGreaterThan(s.peakDecel.t);
+    // P64's initial roll (lift up), constant drag once the drag passes KA, P65 UPCONTROL for the
+    // skip Apollo 11 flew, then P67 to the target (ADR-104). Each program runs once: no going back.
+    expect(seq).toEqual(['lift-up', 'constant-drag', 'upcontrol', 'final']);
+    const cd = s.states.find((x) => x.guidanceMode === 'constant-drag')!;
+    expect(cd.t).toBeLessThan(s.peakDecel.t);
+  });
+
+  it('Apollo 7 at orbital speed: the fixed-bank range control, not the CMC closed loop', () => {
+    const s = descent('apollo7');
+    expect(s.states.some((x) => x.guidanceMode === 'range')).toBe(true);
+    expect(s.states.some((x) => x.guidanceMode === 'final')).toBe(false);
   });
 
   it("Apollo 11's landing: the throttle flies the powered descent", () => {

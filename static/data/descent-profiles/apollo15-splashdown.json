@@ -49,5 +49,6 @@
       "altM": 7500
     }
   ],
-  "targetDownrangeKm": 2193
+  "targetDownrangeKm": 2193,
+  "entryGuidance": "apollo-cmc"
 }

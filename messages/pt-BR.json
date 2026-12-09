@@ -4525,5 +4525,13 @@
   "fly_computer_line_landing_throttle": "O computador ajusta o motor a cada instante para que a velocidade de descida diminua com a altura, e o módulo de pouso chegue devagar em vez de colidir ou ficar sem combustível.",
   "fly_computer_name_ballistic": "nada, uma queda balística",
   "fly_computer_line_ballistic": "Esta cápsula não tem sustentação para rolar nem nada a bordo para conduzi-la: depois que entra, só o ar define sua trajetória e o quanto ela freia.",
-  "fly_return_leg_home": "Trazer a cápsula para casa"
+  "fly_return_leg_home": "Trazer a cápsula para casa",
+  "fly_computer_name_cmc_constant_drag": "Entrada: arrasto constante",
+  "fly_computer_line_cmc_constant_drag": "O computador da Apollo gira a cápsula para manter a frenagem perto de 4 g constantes, até que um salto ou uma descida direta possa levá-la ao alvo.",
+  "fly_computer_name_cmc_upcontrol": "Entrada: salto",
+  "fly_computer_line_cmc_upcontrol": "A cápsula sobe sobre sua sustentação para voar mais longe; o computador conduz a subida para que ela volte a descer sobre o alvo.",
+  "fly_computer_name_cmc_kepler": "Entrada: inercial",
+  "fly_computer_line_cmc_kepler": "No alto, no ar rarefeito, o computador mantém sua última rolagem e espera o arrasto voltar a crescer.",
+  "fly_computer_name_cmc_final": "Entrada: fase final",
+  "fly_computer_line_cmc_final": "A cada dois segundos o computador compara seu voo com uma referência guardada e rola a sustentação para cima ou para baixo para descer sobre o alvo."
 }

@@ -4525,5 +4525,13 @@
   "fly_computer_line_landing_throttle": "De computer stelt de motor op elk moment zo af dat de daalsnelheid met de hoogte afneemt en de lander langzaam aankomt in plaats van te crashen of zonder brandstof te vallen.",
   "fly_computer_name_ballistic": "niets, een ballistische val",
   "fly_computer_line_ballistic": "Deze capsule heeft geen lift om te rollen en niets aan boord om haar te sturen: zodra ze binnenkomt, bepaalt alleen de lucht haar pad en hoe hard ze remt.",
-  "fly_return_leg_home": "Breng de capsule naar huis"
+  "fly_return_leg_home": "Breng de capsule naar huis",
+  "fly_computer_name_cmc_constant_drag": "Intrede: vaste weerstand",
+  "fly_computer_line_cmc_constant_drag": "De Apollo-computer rolt de capsule om de afremming rond een gelijkmatige 4 g te houden, tot een sprong of een directe afdaling haar naar het doel kan brengen.",
+  "fly_computer_name_cmc_upcontrol": "Intrede: sprongregeling",
+  "fly_computer_line_cmc_upcontrol": "De capsule stijgt op haar lift om verder te vliegen; de computer stuurt de stijging zodat ze weer op het doel neerkomt.",
+  "fly_computer_name_cmc_kepler": "Intrede: vrije vlucht",
+  "fly_computer_line_cmc_kepler": "Hoog in de ijle lucht houdt de computer zijn laatste rolhoek vast en wacht tot de weerstand weer oploopt.",
+  "fly_computer_name_cmc_final": "Intrede: eindfase",
+  "fly_computer_line_cmc_final": "Elke twee seconden vergelijkt de computer zijn vlucht met een opgeslagen referentie en rolt de lift omhoog of omlaag om op het doel neer te komen."
 }

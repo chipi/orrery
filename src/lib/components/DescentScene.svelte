@@ -193,7 +193,8 @@
   const status = $derived(descentStatus(liveState, summary));
   const alt = $derived(formatDescentAltitude(liveState.altKm));
   // Range-control entry (#29 · ADR-088): the bank the entry computer solved to steer this capsule
-  // to its target downrange. Null for an unguided (ballistic / full-lift-up) descent.
+  // to its target downrange; on a lunar return the HUD reads the CMC's live roll instead (ADR-104).
+  // Null for an unguided (ballistic / full-lift-up) descent.
   const guidance = $derived(descentGuidanceReadout(summary));
   const progressPct = $derived(Math.max(0, Math.min(1, duration > 0 ? t / duration : 0)) * 100);
   const chuteOut = $derived(
@@ -591,9 +592,11 @@
         ><span class="ru">{m.hud_unit_km()}</span>
       </div>
       <div class="ro" data-testid="descent-guidance" class:guidance-miss={!guidance.reachable}>
-        <span class="rl">{m.hud_guided_bank()}</span><span class="rv">{guidance.bankDeg}</span><span
-          class="ru">°</span
-        >
+        <span class="rl">{m.hud_guided_bank()}</span><span class="rv"
+          >{liveState.entryRollDeg !== undefined
+            ? Math.round(Math.abs(liveState.entryRollDeg))
+            : guidance.bankDeg}</span
+        ><span class="ru">°</span>
       </div>
     {/if}
   </div>

@@ -593,6 +593,9 @@ export interface RawDescentProfile {
    *  L/D, the entry computer solves the bank that lands here. MODEL ESTIMATE — declare in
    *  `estimatedFields`. Absent = full lift-up (open loop). */
   targetDownrangeKm?: number;
+  /** Fly the entry on the Apollo CMC's closed-loop guidance (ADR-104) instead of the constant-bank
+   *  solve. Needs `targetDownrangeKm` and a positive L/D. */
+  entryGuidance?: 'apollo-cmc';
   /** Names of fields whose values are MODEL-AUTHORED ESTIMATES, not taken from the `provenance`
    *  sources (ADR-088 Phase 0b). The provenance block backs sourced fields (mass, Cd·A); it does
    *  NOT back these. A test enforces that any Earth profile setting liftToDragRatio/targetDownrangeKm
@@ -630,6 +633,7 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
     entryCdA: raw.entryCdA,
     liftToDragRatio: raw.liftToDragRatio,
     targetDownrangeKm: raw.targetDownrangeKm,
+    ...(raw.entryGuidance ? { entryGuidance: raw.entryGuidance } : {}),
     dynamicGamma: raw.dynamicGamma,
     retroPropellantKg: raw.retroPropellantKg,
     phases: build(raw.params ?? {}),

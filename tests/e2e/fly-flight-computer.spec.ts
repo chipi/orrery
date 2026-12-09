@@ -41,6 +41,16 @@ test('a lunar-return entry opens on the lift-up hold', async ({ page }) => {
   );
 });
 
+test("a lunar-return entry hands over to the CMC's constant drag (ADR-104)", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto('/fly?mission=apollo8&descent=1');
+  await expect(page.locator('[data-testid="descent-scene"]')).toBeVisible({ timeout: 20_000 });
+  // The drag passes KA about 51 s after entry: about 17 s at the default 3× playback.
+  await expect(tag(page)).toHaveAttribute('data-computer', 'cmc-constant-drag', {
+    timeout: 60_000,
+  });
+});
+
 test('the ascent names its guidance', async ({ page }) => {
   await page.goto('/fly?mission=apollo11&launch=1');
   await expect(page.locator('[data-testid="launch-scene"]')).toBeVisible({ timeout: 20_000 });

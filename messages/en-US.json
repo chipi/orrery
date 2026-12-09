@@ -4525,5 +4525,13 @@
   "fly_computer_line_landing_throttle": "The computer sets the engine every moment so the descent speed falls with the height, and the lander arrives slowly instead of crashing or running out of fuel.",
   "fly_computer_name_ballistic": "nothing, a ballistic fall",
   "fly_computer_line_ballistic": "This capsule has no lift to roll and nothing on board to steer it: once it enters, the air alone sets its path and how hard it brakes.",
-  "fly_return_leg_home": "Bring the capsule home"
+  "fly_return_leg_home": "Bring the capsule home",
+  "fly_computer_name_cmc_constant_drag": "Entry: constant drag",
+  "fly_computer_line_cmc_constant_drag": "The Apollo computer rolls the capsule to hold its braking near a steady 4 g, until a skip or a direct descent can carry it to the target.",
+  "fly_computer_name_cmc_upcontrol": "Entry: skip control",
+  "fly_computer_line_cmc_upcontrol": "The capsule climbs on its lift to fly farther; the computer steers the climb so it comes back down on the target.",
+  "fly_computer_name_cmc_kepler": "Entry: coasting",
+  "fly_computer_line_cmc_kepler": "High in thin air, the computer holds its last roll and waits for the drag to build again.",
+  "fly_computer_name_cmc_final": "Entry: final phase",
+  "fly_computer_line_cmc_final": "Every two seconds the computer compares its flight with a stored reference and rolls the lift up or down to come down on the target."
 }

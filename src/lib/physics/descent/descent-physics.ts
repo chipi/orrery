@@ -42,9 +42,17 @@ import { poweredDescentThrottle } from '../systems/powered-descent';
 import {
   entryLiftHeld,
   holdsLiftUpThroughPulse,
+  RANGE_CONTROL,
   solveRangeControlBank,
   type EntryGuidanceMode,
 } from '../systems/entry-guidance';
+// The Apollo CMC's closed-loop entry (ADR-104).
+import {
+  CMC_ENTRY,
+  CMC_UNITS,
+  createApolloEntryComputer,
+  type CmcEntryPhase,
+} from '../systems/apollo-entry-guidance';
 
 const DEG2RAD = Math.PI / 180;
 
@@ -262,6 +270,9 @@ export interface DescentProfile {
    * lift-up.
    */
   targetDownrangeKm?: number;
+  /** Fly the entry on the Apollo CMC's closed-loop guidance (ADR-104): the computer steers to
+   *  `targetDownrangeKm` every 2 s from what it senses, instead of flying one pre-solved bank. */
+  entryGuidance?: 'apollo-cmc';
   /**
    * Integrate the flight-path angle (2-DOF) for a non-lifting super-circular entry too. A real
    * ballistic Mars entry at its true 12–16° flattens as it sheds speed (the curvature term
@@ -325,10 +336,32 @@ export interface DescentState {
   downrangeKm: number;
   /** Which flight computer flew this instant (systems/): absent when none does. */
   guidanceMode?: DescentGuidanceMode;
+  /** The Apollo CMC's commanded roll (deg from lift-up, positive lifts right): closed-loop entries. */
+  entryRollDeg?: number;
 }
 
 /** The landing throttle (`powered-descent`), or the entry computer's hold or bank. */
-export type DescentGuidanceMode = EntryGuidanceMode | 'throttle';
+export type DescentGuidanceMode = EntryGuidanceMode | CmcGuidanceMode | 'throttle';
+
+/** The Apollo CMC's programs past the initial roll (which reads as the lift-up hold). */
+export type CmcGuidanceMode = 'constant-drag' | 'upcontrol' | 'kepler' | 'final';
+
+/**
+ * The CM's roll angular acceleration (deg/s²): "approximately 5.0 degrees per second squared, as
+ * expected from preflight data" (Apollo 10 entry postflight analysis, MSC-00126 Supp. 10 §3.1.2).
+ * No roll-rate limit is sourced, so none is modelled.
+ */
+const CM_ROLL_ACCEL_DPS2 = 5;
+
+const CMC_MODE: Record<CmcEntryPhase, EntryGuidanceMode | CmcGuidanceMode> = {
+  'pre-entry': 'lift-up',
+  'initial-roll': 'lift-up',
+  'constant-drag': 'constant-drag',
+  upcontrol: 'upcontrol',
+  kepler: 'kepler',
+  final: 'final',
+  'steering-off': 'final',
+};
 
 /** A discrete descent beat. */
 export interface DescentEvent {
@@ -433,6 +466,8 @@ export interface DescentOptions {
    *  commanded bank (Apollo's lunar-return entry guidance). Set by the range-control solve for a
    *  lunar-return entry; an orbital-speed entry banks from the entry interface on. */
   holdLiftUpThroughPulse?: boolean;
+  /** Guided entry only: fly the Apollo CMC's closed loop (ADR-104). Set for `entryGuidance`. */
+  closedLoopEntry?: boolean;
   /** Let a lift-free capsule climb back out on its 2-DOF arc (a super-circular ballistic entry that
    *  is too shallow skips out, with no lift involved), with the same skip bookkeeping as a lifting
    *  one. Opt-in, for the Lab's entry corridor; no flight sets it, so /fly keeps the γ floor. */
@@ -587,6 +622,22 @@ export function integrateDescent(
   // computer's lift-up hold or range-control bank (a guided entry only).
   let curMode: DescentGuidanceMode | undefined;
   const guidedEntry = opts.entryBankCos !== undefined;
+  // The Apollo CMC (ADR-104): it senses every 2 s and commands a roll; between cycles the roll is
+  // held. Its lateral channel needs a crossrange, so a closed-loop entry also carries a heading and
+  // a lateral offset (small-angle, flat: the target is taken to lie in the entry plane).
+  const cmc =
+    opts.closedLoopEntry === true && profile.targetDownrangeKm != null && liftBonus > 0
+      ? createApolloEntryComputer(liftBonus)
+      : null;
+  let nextCmcT = 0;
+  let cmcRollDeg = 0;
+  // The capsule's actual roll chases the command at the roll jets' angular acceleration.
+  let rollDeg = 0;
+  let rollRateDps = 0;
+  let cmcMode: DescentGuidanceMode = 'lift-up';
+  let headingRad = 0;
+  let lateralM = 0;
+  let latAccel = 0;
 
   const states: DescentState[] = [];
   const events: DescentEvent[] = [];
@@ -616,6 +667,7 @@ export function integrateDescent(
       flightPathAngleDeg: gammaRad / DEG2RAD,
       downrangeKm: downrange / 1000,
       guidanceMode: curMode,
+      ...(cmc ? { entryRollDeg: cmcRollDeg } : {}),
     };
   };
 
@@ -752,8 +804,39 @@ export function integrateDescent(
           phase.kind === 'ballistic_entry' || phase.kind === 'aeroshell_descent';
         // The entry computer: lift held up through a lunar return's first pulse, then the bank.
         const held = entryLiftHeld(holdLiftUp, peakDecel.g, curDecelG);
-        const bankCos = held ? 1 : entryBankCos;
-        if (guidedEntry && isLiftingBody) curMode = held ? 'lift-up' : 'range';
+        let bankCos = held ? 1 : entryBankCos;
+        if (guidedEntry && isLiftingBody && !cmc) curMode = held ? 'lift-up' : 'range';
+        latAccel = 0;
+        if (cmc && isLiftingBody) {
+          if (t >= nextCmcT) {
+            nextCmcT += CMC_ENTRY.cycleS;
+            const ftS = 1 / 0.3048;
+            const xToGoM = (profile.targetDownrangeKm ?? 0) * 1000 - downrange;
+            // The target's offset right of the trajectory plane (m), then as the CMC's LATANG.
+            const rightM = -lateralM * Math.cos(headingRad) - xToGoM * Math.sin(headingRad);
+            const cmd = cmc.step({
+              vFps: v * ftS,
+              rdotFps: -v * sinG * ftS,
+              // The PIPAs sense the whole aerodynamic acceleration, lift with drag.
+              dFps2: (effDrag / Math.max(1, mass)) * Math.hypot(1, liftBonus) * ftS,
+              rangeToGoNmi: (xToGoM / bodyRadiusM) * CMC_UNITS.NMI_PER_RAD,
+              latAngRad: -rightM / bodyRadiusM,
+            });
+            cmcRollDeg = cmd.rollDeg;
+            cmcMode = CMC_MODE[cmd.phase];
+          }
+          curMode = cmcMode;
+          const errDeg = ((((cmcRollDeg - rollDeg) % 360) + 540) % 360) - 180;
+          const wantDps = Math.sign(errDeg) * Math.sqrt(2 * CM_ROLL_ACCEL_DPS2 * Math.abs(errDeg));
+          const accel = Math.max(
+            -CM_ROLL_ACCEL_DPS2,
+            Math.min(CM_ROLL_ACCEL_DPS2, (wantDps - rollRateDps) / dt),
+          );
+          rollRateDps += accel * dt;
+          rollDeg = ((((rollDeg + rollRateDps * dt) % 360) + 540) % 360) - 180;
+          bankCos = Math.cos(rollDeg * DEG2RAD);
+          latAccel = (liftBonus * drag * Math.sin(rollDeg * DEG2RAD)) / Math.max(1, mass);
+        }
         const lift = isLiftingBody ? liftBonus * drag * bankCos : 0; // L = (L/D)·D, bank-scaled
         const dGammaDt =
           (g * cosG - lift / Math.max(1, mass) - (v * v * cosG) / (bodyRadiusM + h)) /
@@ -772,6 +855,10 @@ export function integrateDescent(
 
     h += -v * sinG * dt;
     downrange += v * cosG * dt; // ground track advances with the horizontal velocity component
+    if (cmc) {
+      headingRad += (latAccel / Math.max(v * cosG, 1)) * dt;
+      lateralM += v * cosG * Math.sin(headingRad) * dt;
+    }
     t += dt;
 
     if (pending.length) firePlacedBeats();
@@ -898,6 +985,19 @@ export function integrateDescent(
  * (`descent/capsule-entry`, ADR-088 Phase 0d).
  */
 function integrateGuidedDescent(profile: DescentProfile, opts: DescentOptions): DescentSummary {
+  if (profile.entryGuidance === 'apollo-cmc') {
+    // Closed loop (ADR-104): one flight, steered as it goes; no bank is solved beforehand.
+    const r = integrateDescent(profile, { ...opts, entryBankCos: 1, closedLoopEntry: true });
+    const last = r.states.findLast((x) => x.entryRollDeg !== undefined);
+    const missKm = Math.abs(r.landingDownrangeKm - (profile.targetDownrangeKm ?? 0));
+    return {
+      ...r,
+      guidance: {
+        entryBankCos: Math.cos(((last?.entryRollDeg ?? 0) * Math.PI) / 180),
+        targetReachable: missKm <= RANGE_CONTROL.convergedKm,
+      },
+    };
+  }
   const holdLiftUpThroughPulse = holdsLiftUpThroughPulse(profile.entryState.velocityMs);
   const run = (u: number): DescentSummary =>
     integrateDescent(profile, { ...opts, entryBankCos: u, holdLiftUpThroughPulse });
@@ -1081,5 +1181,9 @@ export function sampleDescentAt(states: DescentState[], t: number): DescentState
     flightPathAngleDeg: lerp(a.flightPathAngleDeg, b.flightPathAngleDeg),
     downrangeKm: lerp(a.downrangeKm, b.downrangeKm),
     guidanceMode: f < 0.5 ? a.guidanceMode : b.guidanceMode,
+    // the nearer sample's roll: interpolating across ±180° would sweep through lift up
+    ...(a.entryRollDeg !== undefined
+      ? { entryRollDeg: f < 0.5 ? a.entryRollDeg : (b.entryRollDeg ?? a.entryRollDeg) }
+      : {}),
   };
 }

@@ -4525,5 +4525,13 @@
   "fly_computer_line_landing_throttle": "计算机时刻调整发动机，使下降速度随高度降低，让着陆器缓缓抵达，而不是坠毁或耗尽燃料。",
   "fly_computer_name_ballistic": "无，弹道坠落",
   "fly_computer_line_ballistic": "这艘返回舱没有可滚转的升力，舱上也没有任何东西来操纵它：一旦进入，路径和减速的强度完全由空气决定。",
-  "fly_return_leg_home": "把返回舱带回家"
+  "fly_return_leg_home": "把返回舱带回家",
+  "fly_computer_name_cmc_constant_drag": "再入：恒定阻力",
+  "fly_computer_line_cmc_constant_drag": "Apollo 计算机滚转返回舱，把制动保持在稳定的 4 g 左右，直到跳跃或直接下降能把它送到目标。",
+  "fly_computer_name_cmc_upcontrol": "再入：跳跃控制",
+  "fly_computer_line_cmc_upcontrol": "返回舱靠升力爬升以飞得更远；计算机操纵爬升，让它重新落回目标上。",
+  "fly_computer_name_cmc_kepler": "再入：惯性滑行",
+  "fly_computer_line_cmc_kepler": "在稀薄空气的高处，计算机保持上一次的滚转，等待阻力重新增大。",
+  "fly_computer_name_cmc_final": "再入：最终阶段",
+  "fly_computer_line_cmc_final": "计算机每两秒把飞行与存储的参考比较，把升力向上或向下滚转以落到目标上。"
 }

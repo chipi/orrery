@@ -15,6 +15,11 @@ export type FlightComputerId =
   | 'peg'
   | 'entry-lift-up'
   | 'entry-range'
+  // the Apollo CMC's programs past the initial roll (ADR-104)
+  | 'cmc-constant-drag'
+  | 'cmc-upcontrol'
+  | 'cmc-kepler'
+  | 'cmc-final'
   | 'landing-throttle'
   // the contrast: a sample capsule falling home with nothing on board to steer it
   | 'ballistic';
@@ -51,13 +56,38 @@ export const FLIGHT_COMPUTERS: Record<FlightComputerId, FlightComputer> = {
     id: 'entry-lift-up',
     science: { tab: 'mission-phases', section: 'lifting-entry' },
     labGoal: 'entry-computer',
-    module: 'systems/entry-guidance',
+    // the lunar returns' initial roll: since ADR-104 the CMC's INITROLL flies it
+    module: 'systems/apollo-entry-guidance',
   },
   'entry-range': {
     id: 'entry-range',
     science: { tab: 'mission-phases', section: 'entry-footprint' },
     labGoal: 'entry-computer',
     module: 'systems/entry-guidance',
+  },
+  'cmc-constant-drag': {
+    id: 'cmc-constant-drag',
+    science: { tab: 'mission-phases', section: 'lifting-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/apollo-entry-guidance',
+  },
+  'cmc-upcontrol': {
+    id: 'cmc-upcontrol',
+    science: { tab: 'mission-phases', section: 'lifting-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/apollo-entry-guidance',
+  },
+  'cmc-kepler': {
+    id: 'cmc-kepler',
+    science: { tab: 'mission-phases', section: 'lifting-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/apollo-entry-guidance',
+  },
+  'cmc-final': {
+    id: 'cmc-final',
+    science: { tab: 'mission-phases', section: 'lifting-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/apollo-entry-guidance',
   },
   'landing-throttle': {
     id: 'landing-throttle',
@@ -90,6 +120,10 @@ const ASCENT: Record<AscentGuidanceMode, FlightComputerId> = {
 const DESCENT: Record<DescentGuidanceMode, FlightComputerId> = {
   'lift-up': 'entry-lift-up',
   range: 'entry-range',
+  'constant-drag': 'cmc-constant-drag',
+  upcontrol: 'cmc-upcontrol',
+  kepler: 'cmc-kepler',
+  final: 'cmc-final',
   throttle: 'landing-throttle',
 };
 

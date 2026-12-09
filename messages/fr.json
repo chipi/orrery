@@ -4525,5 +4525,13 @@
   "fly_computer_line_landing_throttle": "Le calculateur règle le moteur à chaque instant pour que la vitesse de descente diminue avec l'altitude, et l'atterrisseur arrive doucement au lieu de s'écraser ou de manquer de carburant.",
   "fly_computer_name_ballistic": "rien, une chute balistique",
   "fly_computer_line_ballistic": "Cette capsule n'a pas de portance à faire rouler ni rien à bord pour la piloter : une fois entrée, l'air seul décide de sa trajectoire et de la force de son freinage.",
-  "fly_return_leg_home": "Ramener la capsule sur Terre"
+  "fly_return_leg_home": "Ramener la capsule sur Terre",
+  "fly_computer_name_cmc_constant_drag": "Rentrée : traînée constante",
+  "fly_computer_line_cmc_constant_drag": "Le calculateur d'Apollo fait rouler la capsule pour tenir son freinage près de 4 g constants, jusqu'à ce qu'un rebond ou une descente directe puisse la porter jusqu'à la cible.",
+  "fly_computer_name_cmc_upcontrol": "Rentrée : rebond",
+  "fly_computer_line_cmc_upcontrol": "La capsule remonte sur sa portance pour aller plus loin ; le calculateur pilote la remontée pour qu'elle retombe sur la cible.",
+  "fly_computer_name_cmc_kepler": "Rentrée : inertie",
+  "fly_computer_line_cmc_kepler": "Haut dans l'air ténu, le calculateur garde son dernier roulis et attend que la traînée remonte.",
+  "fly_computer_name_cmc_final": "Rentrée : phase finale",
+  "fly_computer_line_cmc_final": "Toutes les deux secondes, le calculateur compare son vol à une référence enregistrée et fait rouler la portance vers le haut ou le bas pour retomber sur la cible."
 }

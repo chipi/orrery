@@ -4525,5 +4525,13 @@
   "fly_computer_line_landing_throttle": "Il computer regola il motore in ogni istante perché la velocità di discesa cali con la quota, e il lander arrivi piano invece di schiantarsi o restare senza carburante.",
   "fly_computer_name_ballistic": "niente, una caduta balistica",
   "fly_computer_line_ballistic": "Questa capsula non ha portanza da far rollare e nulla a bordo che la guidi: una volta entrata, è la sola aria a stabilire la sua traiettoria e quanto forte frena.",
-  "fly_return_leg_home": "Riporta la capsula a casa"
+  "fly_return_leg_home": "Riporta la capsula a casa",
+  "fly_computer_name_cmc_constant_drag": "Rientro: resistenza costante",
+  "fly_computer_line_cmc_constant_drag": "Il computer dell'Apollo fa rollare la capsula per tenere la frenata vicino a 4 g costanti, finché un rimbalzo o una discesa diretta possa portarla al bersaglio.",
+  "fly_computer_name_cmc_upcontrol": "Rientro: rimbalzo",
+  "fly_computer_line_cmc_upcontrol": "La capsula risale sulla sua portanza per volare più lontano; il computer guida la risalita perché ridiscenda sul bersaglio.",
+  "fly_computer_name_cmc_kepler": "Rientro: inerziale",
+  "fly_computer_line_cmc_kepler": "In alto nell'aria rarefatta, il computer mantiene l'ultimo rollio e aspetta che la resistenza torni a crescere.",
+  "fly_computer_name_cmc_final": "Rientro: fase finale",
+  "fly_computer_line_cmc_final": "Ogni due secondi il computer confronta il suo volo con un riferimento memorizzato e fa rollare la portanza in alto o in basso per scendere sul bersaglio."
 }

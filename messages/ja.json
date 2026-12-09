@@ -4525,5 +4525,13 @@
   "fly_computer_line_landing_throttle": "コンピュータは刻々とエンジンを調整し、降下速度が高度とともに下がるようにして、着陸機が墜落や燃料切れではなくゆっくりと着地できるようにします。",
   "fly_computer_name_ballistic": "なし、弾道落下",
   "fly_computer_line_ballistic": "このカプセルにはロールさせる揚力も、操る装置も積まれていません。突入したあとは、空気だけが経路と減速の強さを決めます。",
-  "fly_return_leg_home": "カプセルを帰還させる"
+  "fly_return_leg_home": "カプセルを帰還させる",
+  "fly_computer_name_cmc_constant_drag": "突入：一定の抗力",
+  "fly_computer_line_cmc_constant_drag": "Apollo のコンピュータはカプセルをロールさせて制動を 4 g 前後に保ち、スキップか直接降下で目標に届くようになるまで続けます。",
+  "fly_computer_name_cmc_upcontrol": "突入：スキップ制御",
+  "fly_computer_line_cmc_upcontrol": "カプセルは揚力で上昇してより遠くへ飛びます。コンピュータは、目標に降りるように上昇を操ります。",
+  "fly_computer_name_cmc_kepler": "突入：慣性飛行",
+  "fly_computer_line_cmc_kepler": "希薄な空気の高いところで、コンピュータは最後のロールを保ち、抗力が再び強まるのを待ちます。",
+  "fly_computer_name_cmc_final": "突入：最終段階",
+  "fly_computer_line_cmc_final": "2秒ごとにコンピュータは飛行を保存された基準と比べ、揚力を上下にロールさせて目標に降ります。"
 }

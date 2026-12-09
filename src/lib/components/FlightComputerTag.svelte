@@ -22,6 +22,10 @@
     peg: m.fly_computer_name_peg,
     'entry-lift-up': m.fly_computer_name_entry_lift_up,
     'entry-range': m.fly_computer_name_entry_range,
+    'cmc-constant-drag': m.fly_computer_name_cmc_constant_drag,
+    'cmc-upcontrol': m.fly_computer_name_cmc_upcontrol,
+    'cmc-kepler': m.fly_computer_name_cmc_kepler,
+    'cmc-final': m.fly_computer_name_cmc_final,
     'landing-throttle': m.fly_computer_name_landing_throttle,
     ballistic: m.fly_computer_name_ballistic,
   };
@@ -31,6 +35,10 @@
     peg: m.fly_computer_line_peg,
     'entry-lift-up': m.fly_computer_line_entry_lift_up,
     'entry-range': m.fly_computer_line_entry_range,
+    'cmc-constant-drag': m.fly_computer_line_cmc_constant_drag,
+    'cmc-upcontrol': m.fly_computer_line_cmc_upcontrol,
+    'cmc-kepler': m.fly_computer_line_cmc_kepler,
+    'cmc-final': m.fly_computer_line_cmc_final,
     'landing-throttle': m.fly_computer_line_landing_throttle,
     ballistic: m.fly_computer_line_ballistic,
   };

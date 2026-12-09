@@ -15,6 +15,7 @@
   "entryCdA": 17.7,
   "liftToDragRatio": 0.291,
   "targetDownrangeKm": 2315,
+  "entryGuidance": "apollo-cmc",
   "archetype": "EARTH_CAPSULE_REENTRY",
   "params": {
     "chuteDeployAltM": 7300,

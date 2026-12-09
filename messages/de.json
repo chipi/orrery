@@ -4525,5 +4525,13 @@
   "fly_computer_line_landing_throttle": "Der Computer stellt das Triebwerk in jedem Moment so ein, dass die Sinkgeschwindigkeit mit der Höhe abnimmt und der Lander langsam ankommt, statt abzustürzen oder ohne Treibstoff dazustehen.",
   "fly_computer_name_ballistic": "nichts, ein ballistischer Fall",
   "fly_computer_line_ballistic": "Diese Kapsel hat keinen Auftrieb zum Rollen und nichts an Bord, das sie steuert: Sobald sie eintritt, bestimmt allein die Luft ihre Bahn und wie stark sie bremst.",
-  "fly_return_leg_home": "Die Kapsel nach Hause bringen"
+  "fly_return_leg_home": "Die Kapsel nach Hause bringen",
+  "fly_computer_name_cmc_constant_drag": "Eintritt: konstanter Widerstand",
+  "fly_computer_line_cmc_constant_drag": "Der Apollo-Computer rollt die Kapsel so, dass die Bremsung bei etwa 4 g bleibt, bis ein Sprung oder ein direkter Abstieg sie ans Ziel tragen kann.",
+  "fly_computer_name_cmc_upcontrol": "Eintritt: Sprung",
+  "fly_computer_line_cmc_upcontrol": "Die Kapsel steigt auf ihrem Auftrieb, um weiter zu fliegen; der Computer steuert den Aufstieg so, dass sie wieder auf dem Ziel niedergeht.",
+  "fly_computer_name_cmc_kepler": "Eintritt: Freiflug",
+  "fly_computer_line_cmc_kepler": "Hoch in der dünnen Luft hält der Computer seinen letzten Rollwinkel und wartet, bis der Widerstand wieder zunimmt.",
+  "fly_computer_name_cmc_final": "Eintritt: Endphase",
+  "fly_computer_line_cmc_final": "Alle zwei Sekunden vergleicht der Computer seinen Flug mit einer gespeicherten Referenz und rollt den Auftrieb nach oben oder unten, um auf dem Ziel niederzugehen."
 }

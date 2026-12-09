@@ -8,9 +8,10 @@
  *   the capsule at its target downrange (`solveRangeControlBank`);
  * - during the entry, a lunar return holds lift up until its first deceleration pulse is past,
  *   then flies that bank (`entryBankCos`); an orbital-speed entry banks from the start.
- *   A simplification of Apollo's entry guidance, which held lift up only until the sink rate fell
- *   below 700 ft/s and then steered a constant-drag phase through the peak (NASA TN D-5399,
- *   Apollo 4); flying that rule is the closed-loop entry of the next phase.
+ *   The lunar returns no longer fly this: since ADR-104 they fly the Apollo CMC's own closed loop
+ *   (`apollo-entry-guidance.ts`). The constant-bank solve stays for the orbital-speed guided
+ *   entries and the Lab's range-control card; the hold remains for a lunar-speed profile without
+ *   the `entryGuidance` flag.
  * Pure + black-box: the bank solve takes the descent integrator as a callback (`run`), so this
  * module never imports the engine, and the engine still decides where the capsule lands.
  * Extracted from `descent/descent-physics.ts` unchanged (byte-identical trajectories).

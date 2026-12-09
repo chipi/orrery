@@ -4525,5 +4525,13 @@
   "fly_computer_line_landing_throttle": "컴퓨터는 매 순간 엔진을 조절해 하강 속도가 고도에 따라 줄어들게 하고, 착륙선이 추락하거나 연료가 바닥나는 대신 천천히 도착하게 합니다.",
   "fly_computer_name_ballistic": "없음, 탄도 낙하",
   "fly_computer_line_ballistic": "이 캡슐에는 굴릴 양력도, 조종할 장치도 실려 있지 않습니다. 진입하고 나면 공기만이 경로와 감속의 세기를 정합니다.",
-  "fly_return_leg_home": "캡슐을 지구로 귀환시키기"
+  "fly_return_leg_home": "캡슐을 지구로 귀환시키기",
+  "fly_computer_name_cmc_constant_drag": "진입: 일정한 항력",
+  "fly_computer_line_cmc_constant_drag": "Apollo 컴퓨터는 캡슐을 굴려 제동을 약 4 g로 일정하게 유지하며, 스킵이나 직접 하강으로 목표에 닿을 수 있을 때까지 이어 갑니다.",
+  "fly_computer_name_cmc_upcontrol": "진입: 스킵 제어",
+  "fly_computer_line_cmc_upcontrol": "캡슐은 양력으로 상승해 더 멀리 날며, 컴퓨터는 목표에 다시 내려오도록 상승을 조종합니다.",
+  "fly_computer_name_cmc_kepler": "진입: 관성 비행",
+  "fly_computer_line_cmc_kepler": "옅은 공기 높은 곳에서 컴퓨터는 마지막 롤을 유지하고 항력이 다시 커지길 기다립니다.",
+  "fly_computer_name_cmc_final": "진입: 마지막 단계",
+  "fly_computer_line_cmc_final": "2초마다 컴퓨터는 비행을 저장된 기준과 비교해 양력을 위나 아래로 굴려 목표에 내려앉습니다."
 }

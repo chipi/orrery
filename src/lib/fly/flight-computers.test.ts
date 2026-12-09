@@ -32,6 +32,15 @@ describe('flight computers: the table /fly reads', () => {
     expect(descentComputer({})).toBeNull();
     expect(descentComputer({ guidanceMode: 'range' })?.id).toBe('entry-range');
   });
+
+  it("names each of the Apollo CMC's entry programs (ADR-104)", () => {
+    expect(descentComputer({ guidanceMode: 'constant-drag' })?.id).toBe('cmc-constant-drag');
+    expect(descentComputer({ guidanceMode: 'upcontrol' })?.id).toBe('cmc-upcontrol');
+    expect(descentComputer({ guidanceMode: 'kepler' })?.id).toBe('cmc-kepler');
+    expect(descentComputer({ guidanceMode: 'final' })?.module).toBe(
+      'systems/apollo-entry-guidance',
+    );
+  });
 });
 
 describe('the ballistic returns name the computer that is not there', () => {

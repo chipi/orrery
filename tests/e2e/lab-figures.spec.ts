@@ -621,13 +621,15 @@ test.describe('/lab step 8 entry corridor (2026-12-08)', () => {
     await expect(fig.locator('.ff__readouts')).toContainText('3°');
   });
 
-  test('Jupiter: a corridor 8.12° wide', async ({ page }) => {
+  test('Jupiter: a corridor 6.43° wide', async ({ page }) => {
     await openLab(page, '/lab?goal=probe-jupiter');
     const fig = page.locator('figure.ff:has(.ec-canvas)').first();
     await fig.scrollIntoViewIfNeeded();
+    // 8.12° with the old unsourced 122 km entry height; cbd071508ca moved Jupiter's interface to
+    // the Galileo probe's 450 km above 1 bar (R32), which narrows the corridor
     await expect(fig.locator('[role="img"]')).toHaveAttribute(
       'aria-label',
-      /Corridor width 8\.12°/,
+      /Corridor width 6\.43°/,
     );
   });
 });

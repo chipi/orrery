@@ -370,7 +370,7 @@ const messages: Record<string, string> = {
   lab_conn_sysentry_hook: "Apollo's computer flew re-entry as a bank program: it commanded roll reversals — flip the lift left, then right — to steer downrange while holding the deceleration, threading a corridor about two degrees wide at 40,000 km/h. Bank wrong and you skip off into a lonely orbit or burn.",
   lab_conn_sysentry_next: "That is all three flight computers — the ascent guidance, the landing throttle, and the re-entry bank. Together they fly a whole mission no human hand could.",
   lab_conn_sysentry_orion: "Orion — the lifting capsule for Artemis returns",
-  lab_conn_sysentry_osiris: "OSIRIS-REx — a lifting sample-return entry",
+  lab_conn_sysentry_soyuz: "Soyuz T-13 — steering home from orbit, without the lunar lift-up hold",
   lab_conn_sysentry_why: "Every crew that has come back from the Moon — Apollo, and soon Artemis — rode a LIFTING capsule that banked to steer through a re-entry corridor a ballistic craft could never thread. The Apollo command module rolled left and right under computer control the whole way down, its offset centre of mass giving just enough lift to hold the g-load and reach the recovery zone.",
   lab_conn_sysland_apollo: "Apollo 11 — the LM landing computer",
   lab_conn_sysland_falcon9: "Falcon 9 — the autonomous landing burn",

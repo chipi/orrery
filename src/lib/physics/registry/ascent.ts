@@ -234,6 +234,7 @@ export const ascentGuidance: FormulaDef<{ upperThrustKN: number; targetOrbitAltK
   titleKey: 'lab.f.guidance.title',
   inWordsKey: 'lab.f.guidance.in-words',
   citationKey: 'mission-phases/ascent-guidance',
+  alsoScience: ['mission-phases/gravity-turn'],
   learnMore: {
     url: 'https://en.wikipedia.org/wiki/Guidance,_navigation,_and_control',
     source: 'wikipedia',

@@ -2861,7 +2861,7 @@
   "lab_conn_sysentry_next": "That is all three flight computers — the ascent guidance, the landing throttle, and the re-entry bank. Together they fly a whole mission no human hand could.",
   "lab_conn_sysentry_apollo": "Apollo 11 — the lifting command-module re-entry",
   "lab_conn_sysentry_orion": "Orion — the lifting capsule for Artemis returns",
-  "lab_conn_sysentry_osiris": "OSIRIS-REx — a lifting sample-return entry",
+  "lab_conn_sysentry_soyuz": "Soyuz T-13 — steering home from orbit, without the lunar lift-up hold",
   "lab_goal_apollo_roundtrip_title": "Apollo: there and back",
   "lab_goal_apollo_roundtrip_desc": "The whole journey in one notebook — launch, translunar coast, landing, and the ride home. Retrace Apollo end to end and watch every phase connect.",
   "lab_goal_art_ascent": "Every Moon shot starts the same way: reach orbit. The Saturn V upper stage cannot be flown by hand — a guidance computer (PEG) solves its own steering in real time, pitching the stack to arrive at the exact speed and height for low Earth orbit. This is the first of the three computers that fly this mission.",

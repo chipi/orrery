@@ -370,7 +370,7 @@ const messages: Record<string, string> = {
   lab_conn_sysentry_hook: "Il computer dell'Apollo pilotava il rientro come un programma di rollio: comandava inversioni di rollio — ribalta la portanza a sinistra, poi a destra — per manovrare in gittata mantenendo la decelerazione, infilando un corridoio largo circa due gradi a 40.000 km/h. Rolla male e rimbalzi in un'orbita solitaria o bruci.",
   lab_conn_sysentry_next: "Ecco tutti e tre i computer di volo — la guida di ascesa, la spinta di atterraggio e il rollio di rientro. Insieme pilotano un'intera missione che nessuna mano umana potrebbe.",
   lab_conn_sysentry_orion: "Orion — la capsula in portanza per i ritorni Artemis",
-  lab_conn_sysentry_osiris: "OSIRIS-REx — un rientro in portanza con ritorno di campioni",
+  lab_conn_sysentry_soyuz: "Soyuz T-13 — la guida del rientro dall'orbita, senza il mantenimento della portanza in alto dei ritorni lunari",
   lab_conn_sysentry_why: "Ogni equipaggio tornato dalla Luna — Apollo, e presto Artemis — ha cavalcato una capsula in PORTANZA che rollava per manovrare attraverso un corridoio di rientro che un veicolo balistico non avrebbe mai potuto infilare. Il modulo di comando Apollo rollava a sinistra e a destra sotto controllo del computer per tutta la discesa, con il suo centro di massa decentrato che forniva giusto la portanza sufficiente a mantenere il carico g e raggiungere la zona di recupero.",
   lab_conn_sysland_apollo: "Apollo 11 — il computer di atterraggio del LM",
   lab_conn_sysland_falcon9: "Falcon 9 — l'accensione di atterraggio autonoma",

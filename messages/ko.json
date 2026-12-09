@@ -2688,7 +2688,7 @@
   "lab_conn_sysentry_next": "이것이 세 가지 비행 컴퓨터입니다 — 상승 유도, 착륙 추력, 그리고 재진입 뱅크. 이들이 함께 사람 손으로는 불가능한 임무 전체를 비행합니다.",
   "lab_conn_sysentry_apollo": "Apollo 11 — 양력 사령선 재진입",
   "lab_conn_sysentry_orion": "Orion — Artemis 귀환용 양력 캡슐",
-  "lab_conn_sysentry_osiris": "OSIRIS-REx — 양력 시료 귀환 진입",
+  "lab_conn_sysentry_soyuz": "Soyuz T-13 — 궤도에서 귀환을 조종, 달 귀환의 양력 위 유지 없이",
   "lab_goal_apollo_roundtrip_title": "Apollo: 왕복 여정",
   "lab_goal_art_ascent": "모든 달 탐사는 같은 방식으로 시작합니다: 궤도에 오르는 것입니다. Saturn V 상단은 사람이 직접 조종할 수 없습니다 — 유도 컴퓨터(PEG)가 실시간으로 자체 조향을 계산해, 기체를 기울여 지구 저궤도에 필요한 정확한 속도와 고도에 도달시킵니다. 이번 임무를 이끄는 세 컴퓨터 중 첫 번째입니다.",
   "lab_goal_art_tli": "궤도에서는 달을 겨냥하지 않습니다. 달이 있을 위치를 겨냥합니다. 한 번의 연소(달 천이 궤도 진입, TLI)로 궤도가 달 거리까지 닿는 타원으로 늘어납니다. 관성 비행은 약 3일 걸립니다(여기 최소 에너지 천이는 조금 더 오래 걸립니다 — Apollo는 더 빨리 날기 위해 연료를 소모했습니다). 그런 다음 두 번째 연소(달 궤도 진입, LOI)로 감속하여 달 주위 궤도에 진입합니다.",

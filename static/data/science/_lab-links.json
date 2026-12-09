@@ -181,12 +181,24 @@
       {
         "id": "ascent-to-orbit",
         "titleKey": "lab.f.ascent.title"
+      },
+      {
+        "id": "ascent-guidance",
+        "titleKey": "lab.f.guidance.title"
       }
     ],
     "goals": [
       {
         "id": "reach-orbit",
         "titleKey": "lab.goal.reach-orbit.title"
+      },
+      {
+        "id": "flying-computer",
+        "titleKey": "lab.goal.flying-computer.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
       }
     ]
   },

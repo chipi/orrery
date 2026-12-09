@@ -1236,10 +1236,14 @@ export const landingComputer: Goal = {
     whyKey: 'lab.conn.sysland.why',
     hookKey: 'lab.conn.sysland.hook',
     links: [
-      { labelKey: 'lab.conn.sysland.apollo', href: '/fly?mission=apollo11', agency: 'NASA' },
+      {
+        labelKey: 'lab.conn.sysland.apollo',
+        href: '/fly?mission=apollo11&descent=1',
+        agency: 'NASA',
+      },
       {
         labelKey: 'lab.conn.sysland.perseverance',
-        href: '/fly?mission=perseverance',
+        href: '/fly?mission=perseverance&descent=1',
         agency: 'NASA',
       },
       { labelKey: 'lab.conn.sysland.falcon9', href: '/fleet?id=falcon-9', agency: 'SpaceX' },
@@ -1271,9 +1275,17 @@ export const entryComputer: Goal = {
     whyKey: 'lab.conn.sysentry.why',
     hookKey: 'lab.conn.sysentry.hook',
     links: [
-      { labelKey: 'lab.conn.sysentry.apollo', href: '/fly?mission=apollo11', agency: 'NASA' },
+      {
+        labelKey: 'lab.conn.sysentry.apollo',
+        href: '/fly?mission=apollo11&descent=1&wayhome=1',
+        agency: 'NASA',
+      },
       { labelKey: 'lab.conn.sysentry.orion', href: '/fleet?id=orion', agency: 'NASA' },
-      { labelKey: 'lab.conn.sysentry.osiris', href: '/fly?mission=osiris-rex', agency: 'NASA' },
+      {
+        labelKey: 'lab.conn.sysentry.soyuz',
+        href: '/fly?mission=soyuz-t-13&descent=1',
+        agency: 'Roscosmos',
+      },
     ],
     nextKey: 'lab.conn.sysentry.next',
   },

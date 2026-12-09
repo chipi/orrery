@@ -370,7 +370,7 @@ const messages: Record<string, string> = {
   lab_conn_sysentry_hook: "Apollos Rechner flog den Wiedereintritt als Rollprogramm: er befahl Rollumkehrungen — kippe den Auftrieb nach links, dann nach rechts —, um bei gehaltener Verzögerung in Flugrichtung zu steuern und einen etwa zwei Grad breiten Korridor bei 40.000 km/h zu treffen. Rolle falsch und du prallst ab in eine einsame Umlaufbahn oder verglühst.",
   lab_conn_sysentry_next: "Das sind alle drei Flugrechner — die Aufstiegssteuerung, die Landungsdrosselung und der Wiedereintrittsrollregler. Zusammen fliegen sie eine ganze Mission, die keine menschliche Hand fliegen könnte.",
   lab_conn_sysentry_orion: "Orion — die Auftriebskapsel für Artemis-Rückkehren",
-  lab_conn_sysentry_osiris: "OSIRIS-REx — ein Auftriebseintritt zur Probenrückführung",
+  lab_conn_sysentry_soyuz: "Soyuz T-13 — Steuerung nach Hause aus der Umlaufbahn, ohne das Auftrieb-oben-Halten der Mondrückkehr",
   lab_conn_sysentry_why: "Jede Besatzung, die vom Mond zurückgekehrt ist — Apollo und bald Artemis — flog eine AUFTRIEBS-Kapsel, die durch Rollen durch einen Wiedereintrittskorridor steuerte, den ein ballistisches Raumschiff niemals treffen könnte. Das Apollo-Kommandomodul rollte auf dem gesamten Weg nach unten unter Rechnersteuerung nach links und rechts, wobei sein versetzter Schwerpunkt gerade genug Auftrieb lieferte, um die g-Belastung zu halten und die Bergungszone zu erreichen.",
   lab_conn_sysland_apollo: "Apollo 11 — der LM-Landecomputer",
   lab_conn_sysland_falcon9: "Falcon 9 — das autonome Landebrennmanöver",

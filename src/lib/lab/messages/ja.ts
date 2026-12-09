@@ -370,7 +370,7 @@ const messages: Record<string, string> = {
   lab_conn_sysentry_hook: "Apollo のコンピュータは再突入をバンクプログラムとして飛ばしました：ロール反転を指令し — 揚力を左に、次に右に反転させて — 減速度を保ちながらダウンレンジを操縦し、時速40,000 kmで約2度幅の回廊を通り抜けました。バンクを誤れば孤独な軌道へ跳ね返るか焼失します。",
   lab_conn_sysentry_next: "これで3つの飛行コンピュータがすべてそろいました — 上昇誘導、着陸スロットル、そして再突入バンクです。これらは共に、人間の手では飛ばせないミッション全体を飛ばします。",
   lab_conn_sysentry_orion: "Orion — Artemis帰還のための揚力カプセル",
-  lab_conn_sysentry_osiris: "OSIRIS-REx — 揚力サンプルリターン進入",
+  lab_conn_sysentry_soyuz: "Soyuz T-13 — 軌道からの帰還操舵、月帰還のような揚力上向き保持なし",
   lab_conn_sysentry_why: "月から帰還したすべての乗員 — Apollo、そしてまもなくArtemis — は、弾道機では決して通り抜けられない再突入回廊をバンクして操縦する揚力カプセルに乗っていました。Apolloの司令船は降下中ずっとコンピュータ制御で左右にロールし、オフセットされた重心がg荷重を保ち回収区域に到達するのにちょうど十分な揚力を与えました。",
   lab_conn_sysland_apollo: "Apollo 11 — LM着陸コンピュータ",
   lab_conn_sysland_falcon9: "Falcon 9 — 自律着陸噴射",

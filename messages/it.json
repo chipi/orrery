@@ -2688,7 +2688,7 @@
   "lab_conn_sysentry_next": "Ecco tutti e tre i computer di volo — la guida di ascesa, la spinta di atterraggio e il rollio di rientro. Insieme pilotano un'intera missione che nessuna mano umana potrebbe.",
   "lab_conn_sysentry_apollo": "Apollo 11 — il rientro in portanza del modulo di comando",
   "lab_conn_sysentry_orion": "Orion — la capsula in portanza per i ritorni Artemis",
-  "lab_conn_sysentry_osiris": "OSIRIS-REx — un rientro in portanza con ritorno di campioni",
+  "lab_conn_sysentry_soyuz": "Soyuz T-13 — la guida del rientro dall'orbita, senza il mantenimento della portanza in alto dei ritorni lunari",
   "lab_goal_apollo_roundtrip_title": "Apollo: andata e ritorno",
   "lab_goal_art_ascent": "Ogni missione lunare inizia allo stesso modo: raggiungere l'orbita. Lo stadio superiore del Saturn V non può essere pilotato a mano — un computer di guida (PEG) risolve da solo la propria traiettoria in tempo reale, orientando il razzo per arrivare alla velocità e alla quota esatte dell'orbita terrestre bassa. Questo è il primo dei tre computer che pilotano questa missione.",
   "lab_goal_art_tli": "In orbita non miri alla Luna — miri a dove sarà. Un'accensione (iniezione translunare, TLI) allunga la tua orbita in un'ellisse che raggiunge la distanza lunare; la crociera dura circa tre giorni (il trasferimento a minima energia qui è un po' più lungo — Apollo spese carburante per volarlo più veloce), poi una seconda accensione (inserimento in orbita lunare, LOI) ti frena in orbita attorno alla Luna.",

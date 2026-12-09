@@ -370,7 +370,7 @@ const messages: Record<string, string> = {
   lab_conn_sysentry_hook: "De computer van Apollo vloog de terugkeer met een rolprogramma: hij gaf opdracht tot rolomkeringen — de liftvector naar links kantelen, dan naar rechts — om de afgelegde afstand te sturen terwijl de vertraging gelijk bleef, en zo een corridor van ongeveer twee graden breed te raken bij 40.000 km/u. Rol verkeerd en je ketst af in een eenzame baan of je verbrandt.",
   lab_conn_sysentry_next: "Dat zijn alle drie de vluchtcomputers — de opstijggeleiding, de landingsgasregeling en de terugkeerbank. Samen vliegen ze een hele missie die geen mensenhand zou kunnen.",
   lab_conn_sysentry_orion: "Orion — de liftende capsule voor Artemis-terugkeren",
-  lab_conn_sysentry_osiris: "OSIRIS-REx — een liftende monsterretour-intrede",
+  lab_conn_sysentry_soyuz: "Soyuz T-13 — de terugkeer uit een baan sturen, zonder de lift-omhoog-houding van maanterugkeren",
   lab_conn_sysentry_why: "Elke bemanning die van de Maan is teruggekomen — Apollo, en binnenkort Artemis — reed in een LIFTENDE capsule die bankte om door een terugkeercorridor te sturen die een ballistisch vaartuig nooit zou kunnen raken. De Apollo-commandomodule rolde de hele weg naar beneden onder computerbesturing links en rechts, waarbij zijn verschoven massamiddelpunt net genoeg lift gaf om de g-belasting vast te houden en het bergingsgebied te bereiken.",
   lab_conn_sysland_apollo: "Apollo 11 — de LM-landingscomputer",
   lab_conn_sysland_falcon9: "Falcon 9 — de autonome landingsburn",

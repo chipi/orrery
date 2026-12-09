@@ -370,7 +370,7 @@ const messages: Record<string, string> = {
   lab_conn_sysentry_hook: "Le calculateur d'Apollo pilotait la rentrée comme un programme de roulis : il commandait des inversions de roulis — basculer la portance à gauche, puis à droite — pour piloter la portée tout en maintenant la décélération, franchissant un corridor large d'environ deux degrés à 40 000 km/h. Un roulis mal exécuté et vous rebondissez vers une orbite solitaire ou vous brûlez.",
   lab_conn_sysentry_next: "Voilà les trois calculateurs de vol — le guidage à l'ascension, la modulation de poussée à l'atterrissage, et le roulis à la rentrée. Ensemble, ils pilotent une mission entière qu'aucune main humaine ne pourrait mener.",
   lab_conn_sysentry_orion: "Orion — la capsule portée pour les retours d'Artemis",
-  lab_conn_sysentry_osiris: "OSIRIS-REx — une rentrée portée de retour d'échantillons",
+  lab_conn_sysentry_soyuz: "Soyuz T-13 — le retour dirigé depuis l'orbite, sans le maintien de la portance vers le haut des retours lunaires",
   lab_conn_sysentry_why: "Chaque équipage revenu de la Lune — Apollo, et bientôt Artemis — a chevauché une capsule PORTÉE qui s'inclinait pour se piloter à travers un corridor de rentrée qu'un engin balistique n'aurait jamais pu franchir. Le module de commande Apollo roulait à gauche et à droite sous contrôle informatique tout du long, son centre de masse décalé fournissant juste assez de portance pour maintenir la charge en g et atteindre la zone de récupération.",
   lab_conn_sysland_apollo: "Apollo 11 — l'ordinateur d'atterrissage du LM",
   lab_conn_sysland_falcon9: "Falcon 9 — la combustion d'atterrissage autonome",

@@ -2688,7 +2688,7 @@
   "lab_conn_sysentry_next": "Voilà les trois calculateurs de vol — le guidage à l'ascension, la modulation de poussée à l'atterrissage, et le roulis à la rentrée. Ensemble, ils pilotent une mission entière qu'aucune main humaine ne pourrait mener.",
   "lab_conn_sysentry_apollo": "Apollo 11 — la rentrée portée du module de commande",
   "lab_conn_sysentry_orion": "Orion — la capsule portée pour les retours d'Artemis",
-  "lab_conn_sysentry_osiris": "OSIRIS-REx — une rentrée portée de retour d'échantillons",
+  "lab_conn_sysentry_soyuz": "Soyuz T-13 — le retour dirigé depuis l'orbite, sans le maintien de la portance vers le haut des retours lunaires",
   "lab_goal_apollo_roundtrip_title": "Apollo : aller-retour",
   "lab_goal_art_ascent": "Chaque tir vers la Lune commence de la même façon : atteindre l'orbite. L'étage supérieur de la Saturn V ne peut pas être piloté à la main — un ordinateur de guidage (PEG) résout son propre pilotage en temps réel, inclinant l'empilage pour arriver à la vitesse et à l'altitude exactes de l'orbite terrestre basse. C'est le premier des trois ordinateurs qui pilotent cette mission.",
   "lab_goal_art_tli": "En orbite, vous ne visez pas la Lune — vous visez où elle sera. Une poussée (injection translunaire, TLI) étire votre orbite en une ellipse qui atteint la distance lunaire ; le vol balistique dure environ trois jours (le transfert à énergie minimale ici est un peu plus long — Apollo a dépensé du carburant pour aller plus vite), puis une seconde poussée (insertion en orbite lunaire, LOI) vous freine en orbite autour de la Lune.",

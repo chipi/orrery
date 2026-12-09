@@ -2688,7 +2688,7 @@
   "lab_conn_sysentry_next": "Esos son los tres ordenadores de vuelo: la guía de ascenso, el control del empuje de aterrizaje y el alabeo de reentrada. Juntos vuelan una misión completa que ninguna mano humana podría.",
   "lab_conn_sysentry_apollo": "Apollo 11: la reentrada del módulo de mando con sustentación",
   "lab_conn_sysentry_orion": "Orion: la cápsula con sustentación para los regresos de Artemis",
-  "lab_conn_sysentry_osiris": "OSIRIS-REx: una entrada de retorno de muestras con sustentación",
+  "lab_conn_sysentry_soyuz": "Soyuz T-13: de vuelta a casa desde la órbita, sin mantener la sustentación hacia arriba del regreso lunar",
   "lab_goal_apollo_roundtrip_title": "Apollo: ida y vuelta",
   "lab_goal_art_ascent": "Todo viaje a la Luna empieza igual: alcanzar la órbita. La etapa superior del Saturn V no puede pilotarse a mano: un ordenador de guiado (PEG) resuelve su propia dirección en tiempo real, cabeceando el conjunto para llegar a la velocidad y altura exactas de una órbita terrestre baja. Este es el primero de los tres ordenadores que gobiernan esta misión.",
   "lab_goal_art_tli": "En órbita no apuntas a la Luna — apuntas a donde estará. Un encendido (inyección translunar, TLI) estira tu órbita en una elipse que alcanza la distancia lunar; el trayecto inercial dura unos tres días (la transferencia de energía mínima aquí dura un poco más — Apollo gastó combustible para volarla más rápido), luego un segundo encendido (inserción en órbita lunar, LOI) te frena hasta órbita alrededor de la Luna.",

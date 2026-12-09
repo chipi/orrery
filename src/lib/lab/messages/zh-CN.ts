@@ -370,7 +370,7 @@ const messages: Record<string, string> = {
   lab_conn_sysentry_hook: "Apollo的计算机将再入作为一套滚转程序来飞行：它指令滚转反转——先把升力翻向左，再翻向右——以在保持减速度的同时操控航程，在40,000 km/h时穿过一条约两度宽的走廊。滚转出错，你就会弹入孤独的轨道或被烧毁。",
   lab_conn_sysentry_next: "这就是全部三台飞行计算机——上升制导、着陆推力、再入滚转。它们合力完成一整趟任何人手都无法飞行的任务。",
   lab_conn_sysentry_orion: "Orion——用于Artemis返回的升力返回舱",
-  lab_conn_sysentry_osiris: "OSIRIS-REx——一次升力样本返回再入",
+  lab_conn_sysentry_soyuz: "Soyuz T-13——从轨道驾驭回家，不做月球返回那样的升力向上保持",
   lab_conn_sysentry_why: "每一批从月球返回的乘员——Apollo，以及即将到来的Artemis——乘坐的都是升力返回舱，通过滚转穿越一条弹道飞行器绝无法穿过的再入走廊。Apollo指令舱在整个下降过程中都在计算机控制下左右滚转，其偏置质心提供了恰好够用的升力，以保持g载荷并抵达回收区。",
   lab_conn_sysland_apollo: "Apollo 11 — LM着陆计算机",
   lab_conn_sysland_falcon9: "Falcon 9——自主着陆点火",

@@ -2688,7 +2688,7 @@
   "lab_conn_sysentry_next": "Das sind alle drei Flugrechner — die Aufstiegssteuerung, die Landungsdrosselung und der Wiedereintrittsrollregler. Zusammen fliegen sie eine ganze Mission, die keine menschliche Hand fliegen könnte.",
   "lab_conn_sysentry_apollo": "Apollo 11 — der Auftriebs-Wiedereintritt des Kommandomoduls",
   "lab_conn_sysentry_orion": "Orion — die Auftriebskapsel für Artemis-Rückkehren",
-  "lab_conn_sysentry_osiris": "OSIRIS-REx — ein Auftriebseintritt zur Probenrückführung",
+  "lab_conn_sysentry_soyuz": "Soyuz T-13 — Steuerung nach Hause aus der Umlaufbahn, ohne das Auftrieb-oben-Halten der Mondrückkehr",
   "lab_goal_apollo_roundtrip_title": "Apollo: hin und zurück",
   "lab_goal_art_ascent": "Jeder Mondflug beginnt gleich: den Orbit erreichen. Die Oberstufe der Saturn V lässt sich nicht von Hand steuern — ein Lenkrechner (PEG) löst seine eigene Steuerung in Echtzeit und neigt den Verbund so, dass er exakt die richtige Geschwindigkeit und Höhe für den niedrigen Erdorbit erreicht. Dies ist der erste der drei Computer, die diese Mission fliegen.",
   "lab_goal_art_tli": "Im Orbit zielst du nicht auf den Mond — du zielst dorthin, wo er sein wird. Ein Brennmanöver (Trans-Lunar Injection, TLI) dehnt deinen Orbit zu einer Ellipse, die bis zur Mondentfernung reicht; der Flug dauert etwa drei Tage (der energieärmste Transfer hier läuft etwas länger — Apollo verbrauchte Treibstoff, um ihn schneller zu fliegen), dann bremst dich ein zweites Brennmanöver (Lunar Orbit Insertion, LOI) in den Mondorbit.",

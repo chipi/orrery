@@ -14,6 +14,11 @@
     {
       "route": "/missions",
       "context_key": "Apollo LM descent engine \u2014 throttled deep (10-65%) for the powered descent; landings on Moon and Mars rely on deep throttle to hover-then-touch"
+    },
+    {
+      "route": "/fly",
+      "query": "?mission=apollo11&descent=1",
+      "context_key": "Watch the landing computer throttle the Apollo 11 LM's descent engine down to the surface"
     }
   ],
   "links": [

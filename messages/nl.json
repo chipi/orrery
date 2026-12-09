@@ -2688,7 +2688,7 @@
   "lab_conn_sysentry_next": "Dat zijn alle drie de vluchtcomputers — de opstijggeleiding, de landingsgasregeling en de terugkeerbank. Samen vliegen ze een hele missie die geen mensenhand zou kunnen.",
   "lab_conn_sysentry_apollo": "Apollo 11 — de liftende terugkeer van de commandomodule",
   "lab_conn_sysentry_orion": "Orion — de liftende capsule voor Artemis-terugkeren",
-  "lab_conn_sysentry_osiris": "OSIRIS-REx — een liftende monsterretour-intrede",
+  "lab_conn_sysentry_soyuz": "Soyuz T-13 — de terugkeer uit een baan sturen, zonder de lift-omhoog-houding van maanterugkeren",
   "lab_goal_apollo_roundtrip_title": "Apollo: heen en terug",
   "lab_goal_art_ascent": "Elke maanvlucht begint op dezelfde manier: bereik een baan. De bovenste trap van de Saturn V kan niet met de hand worden gevlogen — een besturingscomputer (PEG) lost zijn eigen sturing in realtime op en kantelt de stapel om precies op de juiste snelheid en hoogte voor een lage aardbaan te komen. Dit is de eerste van de drie computers die deze missie vliegen.",
   "lab_goal_art_tli": "In een baan mik je niet op de Maan — je mikt op waar zij zal zijn. Eén verbranding (trans-lunaire injectie, TLI) rekt je baan uit tot een ellips die de maanafstand bereikt; de coast duurt ongeveer drie dagen (de minimale-energieoverdracht hier duurt iets langer — Apollo verbruikte brandstof om sneller te vliegen), daarna remt een tweede verbranding (lunar orbit insertion, LOI) je af in een baan rond de Maan.",

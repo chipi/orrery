@@ -370,7 +370,7 @@ const messages: Record<string, string> = {
   lab_conn_sysentry_hook: "Apollo의 컴퓨터는 재진입을 뱅크 프로그램으로 비행했습니다: 롤 반전을 명령해 — 양력을 왼쪽으로, 그다음 오른쪽으로 뒤집으며 — 감속도를 유지한 채 다운레인지를 조종하여, 40,000 km/h에서 폭 약 2도의 회랑을 통과했습니다. 뱅크를 잘못하면 외로운 궤도로 튕겨 나가거나 불타 버립니다.",
   lab_conn_sysentry_next: "이것이 세 가지 비행 컴퓨터입니다 — 상승 유도, 착륙 추력, 그리고 재진입 뱅크. 이들이 함께 사람 손으로는 불가능한 임무 전체를 비행합니다.",
   lab_conn_sysentry_orion: "Orion — Artemis 귀환용 양력 캡슐",
-  lab_conn_sysentry_osiris: "OSIRIS-REx — 양력 시료 귀환 진입",
+  lab_conn_sysentry_soyuz: "Soyuz T-13 — 궤도에서 귀환을 조종, 달 귀환의 양력 위 유지 없이",
   lab_conn_sysentry_why: "달에서 돌아온 모든 승무원 — Apollo, 그리고 곧 Artemis — 은 탄도 우주선이 결코 통과할 수 없는 재진입 회랑을 뱅크로 조종해 통과한 양력 캡슐을 탔습니다. Apollo 사령선은 하강 내내 컴퓨터 제어 하에 좌우로 롤했고, 편심된 무게중심이 g 하중을 유지하고 회수 구역에 도달하기에 딱 충분한 양력을 제공했습니다.",
   lab_conn_sysland_apollo: "Apollo 11 — LM 착륙 컴퓨터",
   lab_conn_sysland_falcon9: "Falcon 9 — 자율 착륙 분사",

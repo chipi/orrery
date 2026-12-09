@@ -2692,7 +2692,7 @@
   "lab_conn_sysentry_next": "Esses são os três computadores de voo — a orientação de ascensão, o acelerador de pouso e a rolagem de reentrada. Juntos, eles voam uma missão inteira que nenhuma mão humana poderia.",
   "lab_conn_sysentry_apollo": "Apollo 11 — a reentrada do módulo de comando com sustentação",
   "lab_conn_sysentry_orion": "Orion — a cápsula com sustentação para os retornos da Artemis",
-  "lab_conn_sysentry_osiris": "OSIRIS-REx — uma entrada de retorno de amostra com sustentação",
+  "lab_conn_sysentry_soyuz": "Soyuz T-13 — guiando a volta da órbita, sem manter a sustentação para cima do retorno lunar",
   "lab_goal_apollo_roundtrip_title": "Apollo: ida e volta",
   "lab_goal_art_ascent": "Toda missão à Lua começa da mesma forma: alcançar a órbita. O estágio superior do Saturn V não pode ser pilotado manualmente — um computador de guiagem (PEG) resolve seu próprio direcionamento em tempo real, inclinando o conjunto para chegar à velocidade e altitude exatas da órbita terrestre baixa. Este é o primeiro dos três computadores que conduzem esta missão.",
   "lab_goal_art_tli": "Em órbita, você não mira na Lua — você mira em onde ela estará. Uma queima (injeção translunar, TLI) alonga sua órbita em uma elipse que alcança a distância lunar; a fase de cruzeiro leva cerca de três dias (a transferência de energia mínima aqui dura um pouco mais — a Apollo gastou combustível para fazê-la mais rápido), e então uma segunda queima (inserção em órbita lunar, LOI) freia você para a órbita ao redor da Lua.",

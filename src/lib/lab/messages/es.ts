@@ -370,7 +370,7 @@ const messages: Record<string, string> = {
   lab_conn_sysentry_hook: "El ordenador del Apollo volaba la reentrada como un programa de alabeo: comandaba inversiones de alabeo —girar la sustentación a la izquierda, luego a la derecha— para dirigirse en alcance mientras mantenía la deceleración, enhebrando un corredor de unos dos grados de ancho a 40 000 km/h. Alabea mal y rebotas hacia una órbita solitaria o te quemas.",
   lab_conn_sysentry_next: "Esos son los tres ordenadores de vuelo: la guía de ascenso, el control del empuje de aterrizaje y el alabeo de reentrada. Juntos vuelan una misión completa que ninguna mano humana podría.",
   lab_conn_sysentry_orion: "Orion: la cápsula con sustentación para los regresos de Artemis",
-  lab_conn_sysentry_osiris: "OSIRIS-REx: una entrada de retorno de muestras con sustentación",
+  lab_conn_sysentry_soyuz: "Soyuz T-13: de vuelta a casa desde la órbita, sin mantener la sustentación hacia arriba del regreso lunar",
   lab_conn_sysentry_why: "Cada tripulación que ha vuelto de la Luna —Apollo, y pronto Artemis— viajó en una cápsula con SUSTENTACIÓN que alabeaba para dirigirse por un corredor de reentrada que una nave balística nunca podría enhebrar. El módulo de mando del Apollo rodaba a izquierda y derecha bajo control del ordenador durante todo el descenso, con su centro de masas desplazado dando la sustentación justa para mantener la carga de g y alcanzar la zona de recuperación.",
   lab_conn_sysland_apollo: "Apollo 11 — el ordenador de aterrizaje del LM",
   lab_conn_sysland_falcon9: "Falcon 9 — el encendido de aterrizaje autónomo",

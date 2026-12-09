@@ -370,7 +370,7 @@ const messages: Record<string, string> = {
   lab_conn_sysentry_hook: "O computador da Apollo voava a reentrada como um programa de rolagem: comandava inversões de rolagem — virar a sustentação para a esquerda, depois para a direita — para dirigir no alcance enquanto mantinha a desaceleração, atravessando um corredor de cerca de dois graus de largura a 40.000 km/h. Role errado e você ricocheteia para uma órbita solitária ou queima.",
   lab_conn_sysentry_next: "Esses são os três computadores de voo — a orientação de ascensão, o acelerador de pouso e a rolagem de reentrada. Juntos, eles voam uma missão inteira que nenhuma mão humana poderia.",
   lab_conn_sysentry_orion: "Orion — a cápsula com sustentação para os retornos da Artemis",
-  lab_conn_sysentry_osiris: "OSIRIS-REx — uma entrada de retorno de amostra com sustentação",
+  lab_conn_sysentry_soyuz: "Soyuz T-13 — guiando a volta da órbita, sem manter a sustentação para cima do retorno lunar",
   lab_conn_sysentry_why: "Toda tripulação que voltou da Lua — Apollo, e em breve Artemis — pilotou uma cápsula com SUSTENTAÇÃO que inclinava para dirigir por um corredor de reentrada que uma nave balística jamais atravessaria. O módulo de comando da Apollo rolava para a esquerda e para a direita sob controle do computador durante toda a descida, com seu centro de massa deslocado dando sustentação suficiente para manter a carga g e alcançar a zona de recuperação.",
   lab_conn_sysland_apollo: "Apollo 11 — o computador de pouso do LM",
   lab_conn_sysland_falcon9: "Falcon 9 — a queima de pouso autônoma",

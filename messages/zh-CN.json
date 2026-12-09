@@ -2688,7 +2688,7 @@
   "lab_conn_sysentry_next": "这就是全部三台飞行计算机——上升制导、着陆推力、再入滚转。它们合力完成一整趟任何人手都无法飞行的任务。",
   "lab_conn_sysentry_apollo": "Apollo 11——升力指令舱再入",
   "lab_conn_sysentry_orion": "Orion——用于Artemis返回的升力返回舱",
-  "lab_conn_sysentry_osiris": "OSIRIS-REx——一次升力样本返回再入",
+  "lab_conn_sysentry_soyuz": "Soyuz T-13——从轨道驾驭回家，不做月球返回那样的升力向上保持",
   "lab_goal_apollo_roundtrip_title": "Apollo：往返之旅",
   "lab_goal_art_ascent": "每一次登月都以同样的方式开始：进入轨道。Saturn V 上面级无法手动飞行——制导计算机（PEG）实时解算自身的转向，调整整个箭体的俯仰角，以精确的速度和高度抵达近地轨道。这是执行本次任务的三台计算机中的第一台。",
   "lab_goal_art_tli": "在轨道上你并不瞄准月球——你瞄准它将要到达的位置。一次点火（月球转移入轨，TLI）把你的轨道拉伸成一个抵达月球距离的椭圆；滑行约需三天（这里的最小能量转移会稍长一些——Apollo 消耗燃料以更快飞行），随后第二次点火（月球轨道入轨，LOI）将你制动进入环月轨道。",

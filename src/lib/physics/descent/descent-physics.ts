@@ -253,8 +253,8 @@ export interface DescentProfile {
    * Guided-entry target downrange (km) from the entry interface to touchdown. When set (with a
    * positive L/D), `integrateGuidedDescent` SOLVES the constant bank angle that lands the capsule
    * here — the real Apollo/Orion/Soyuz range-control job, the same range-target → commanded-bank
-   * PRINCIPLE the Lab entry-steering lesson teaches (the Lab uses its own `solveEntryBankForRange`;
-   * this app path is a separate solver — reconcile per ADR-088 Phase 0d). Absent = full lift-up.
+   * PRINCIPLE the Lab entry lessons teach, with the same solver (ADR-088 Phase 0d). Absent = full
+   * lift-up.
    */
   targetDownrangeKm?: number;
   /**
@@ -423,6 +423,13 @@ export interface DescentOptions {
    *  commanded bank (Apollo's lunar-return entry guidance). Set by the range-control solve for a
    *  lunar-return entry; an orbital-speed entry banks from the entry interface on. */
   holdLiftUpThroughPulse?: boolean;
+  /** Let a lift-free capsule climb back out on its 2-DOF arc (a super-circular ballistic entry that
+   *  is too shallow skips out, with no lift involved), with the same skip bookkeeping as a lifting
+   *  one. Opt-in, for the Lab's entry corridor; no flight sets it, so /fly keeps the γ floor. */
+  liftFreeLoft?: boolean;
+  /** End the run with the entry: when the first phase ends (chute deploy) or at the first skip-out.
+   *  For the Lab's entry sweeps, which read only the entry. */
+  stopAtEntryEnd?: boolean;
 }
 
 /** Default flight-path angle (deg below horizontal) for a phase. */
@@ -527,6 +534,8 @@ export function integrateDescent(
   let gammaRad = gammaDegFor(profile.phases[0], profile) * DEG2RAD;
   const liftBonus = profile.liftToDragRatio ?? 0;
   const hasLift = liftBonus > 0;
+  // may the capsule climb (γ < 0) and skip: a lifting one always; a lift-free one only on request
+  const canLoft = hasLift || opts.liftFreeLoft === true;
   const bodyRadiusM = R_BODY_M[body];
   const muBody = MU_BODY_M3_S2[body];
   // 2-DOF γ integration (#419) is enabled for SUB-CIRCULAR (orbital-decay) reentry — the
@@ -546,6 +555,7 @@ export function integrateDescent(
   let skipArmed = false; // true once the capsule has descended into the atmosphere (below SKIP_ALT_M)
   let lofted = false;
   let coastEnergy: number | null = null; // specific orbital energy held during the vacuum coast
+  let stoppedEarly = false; // opts.stopAtEntryEnd ended the run before the ground
   // Drag-area a phase inflates FROM (the previous phase's Cd·A). A chute/aeroshell
   // deploy is not instantaneous — it inflates over ~INFLATION_S, so the effective
   // Cd·A ramps up smoothly instead of applying full area at deploy velocity (which
@@ -734,7 +744,7 @@ export function integrateDescent(
         gammaRad += dGammaDt * dt;
         // A LIFTING entry may loft (γ<0 = climbing back up) — that IS the super-circular skip
         // (ADR-089), so don't floor it. A non-lifting capsule can't fly upward: floor γ at ~0.1°.
-        if (!hasLift && gammaRad < 0.0017) gammaRad = 0.0017;
+        if (!canLoft && gammaRad < 0.0017) gammaRad = 0.0017;
         else if (gammaRad > Math.PI / 2) gammaRad = Math.PI / 2; // cap at vertical
       }
     }
@@ -756,13 +766,17 @@ export function integrateDescent(
     // skip_out and HOLD the conserved specific orbital energy (E = v²/2 − μ/r; gravity is
     // conservative) so explicit Euler doesn't drift the vacuum coast; on the downward crossing back
     // into the air we emit second_entry and re-arm for a possible further skip.
-    if (hasLift) {
+    if (canLoft) {
       const aboveSkip = h > SKIP_ALT_M;
       if (!aboveSkip) skipArmed = true; // has now touched the atmosphere → crossings are real
       if (skipArmed && aboveSkip) {
         if (!lofted) {
           lofted = true;
           pushEvent('skip_out');
+          if (opts.stopAtEntryEnd) {
+            stoppedEarly = true;
+            break;
+          }
           coastEnergy = (v * v) / 2 - muBody / (bodyRadiusM + h); // enter the vacuum coast
         } else if (coastEnergy !== null) {
           // Conserve energy: v = √(2·(E + μ/r)). Gravity is conservative, so the coast keeps E.
@@ -805,6 +819,10 @@ export function integrateDescent(
       phase.endTrigger.type !== 'ground' &&
       triggerMet(phase.endTrigger, h, v, t - phaseStartT, bodyAmbientPressurePa(h, body))
     ) {
+      if (opts.stopAtEntryEnd && phaseIndex === 0) {
+        stoppedEarly = true;
+        break;
+      }
       if (phaseIndex < profile.phases.length - 1) {
         // Remember the drag area we're leaving so the next phase inflates FROM it.
         deployFromCdA = phase.cdA ?? profile.entryCdA;
@@ -822,6 +840,7 @@ export function integrateDescent(
   const final = makeState();
   states.push(final);
   if (
+    !stoppedEarly &&
     !events.some(
       (e) => e.type === 'touchdown' || e.type === 'probe_signal_lost' || e.type === 'record_ends',
     )
@@ -860,9 +879,7 @@ export function integrateDescent(
  * bank angle that lands a lifting capsule at its `targetDownrangeKm`, then fly that trajectory.
  * Downrange is monotone in the vertical lift fraction cos(bank) — full lift-up flies the farthest
  * (long shallow skim), lift-down digs in short — so a bisection converges without per-case tuning.
- * Same range-target → commanded-bank PRINCIPLE as the Lab's `solveEntryBankForRange`, but a
- * SEPARATE solver (this integrates the full EDL profile incl. chutes; the Lab one is standalone) —
- * the two are to be reconciled per ADR-088 Phase 0d.
+ * The Lab's range-control card runs this same solve (`descent/capsule-entry`, ADR-088 Phase 0d).
  * If the target sits outside the reachable footprint it clamps to the nearest edge and flags it.
  */
 function integrateGuidedDescent(profile: DescentProfile, opts: DescentOptions): DescentSummary {

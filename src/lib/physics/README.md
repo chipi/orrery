@@ -25,7 +25,7 @@ S1 move, **error from S1.5**): no `three`, no `svelte`, no `$app/*`, no app-inte
 | `ephemeris/` | JD/GMST/obliquity, JPL-Standish planet positions, Moon, alt-az, precession |
 | `transfer/` | Lambert, porkchop grid, vis-viva, Kepler, mission-arc, injection, patched-conic |
 | `ascent/` | powered-ascent integrator, Tsiolkovsky, staging, profiles |
-| `descent/` | per-body EDL integrator, drag, dynamic pressure, atmospheres |
+| `descent/` | per-body EDL integrator, drag, dynamic pressure, atmospheres; `capsule-entry.ts`, the Lab entry cards on that integrator |
 | `cislunar/` | *(real cislunar compute is `transfer/lambert-geocentric`; Tier-1 scene shapes stay app-side)* |
 | `satellite/` | TLE parse, Kepler + J2 propagator, look-angles, next-pass |
 | `propulsion/` | engine registry, launcher↔engine cross-refs |

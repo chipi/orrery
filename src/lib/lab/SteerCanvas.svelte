@@ -23,11 +23,80 @@
     t: (key: string, params?: Record<string, string | number>) => string;
     ariaLabelKey?: string;
     hideAssumptions?: boolean;
+    onInput?: (key: string, value: number | string) => void;
+    lockedKeys?: string[];
   };
-  let { figure, t, ariaLabelKey, hideAssumptions = false }: Props = $props();
+  let {
+    figure,
+    t,
+    ariaLabelKey,
+    hideAssumptions = false,
+    onInput,
+    lockedKeys = [],
+  }: Props = $props();
 
   const locale = getLocale();
   const deg = (v: number): string => `${fmtNumber(v, locale)}°`;
+
+  // Two handles, each previewed while dragged and committed on release (one kernel run, as with
+  // the card's sliders, which stay the keyboard path): the entry-angle line on the corridor bars,
+  // and the bank dial, whose needle is the lift vector seen nose-on: its angle the bank, its
+  // length the lift-to-drag.
+  const LD_MAX = 0.6;
+  const canDrag = (key: string): boolean => !!onInput && !lockedKeys.includes(key);
+  const canBank = $derived(figure.bankDeg !== undefined && canDrag('bankDeg'));
+  let geo = $state({ a0: 0, a1: 1, bx0: 0, R: 1, row1: 0, row2: 0, dx: 0, dy: 0, dr: 1 });
+  let angleNow = $state<number | null>(null);
+  let dialNow = $state<{ bankDeg: number; ld: number } | null>(null);
+  const shownAngle = $derived(angleNow ?? figure.entryAngleDeg);
+  function localXY(e: PointerEvent): { x: number; y: number } {
+    const rect = (e.currentTarget as HTMLElement).parentElement!.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+  function angleDown(e: PointerEvent): void {
+    if (!canDrag('entryAngleDeg')) return;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    angleNow = figure.entryAngleDeg;
+    e.preventDefault();
+  }
+  function angleMove(e: PointerEvent): void {
+    if (angleNow === null) return;
+    const { x } = localXY(e);
+    const a = geo.a0 + ((x - geo.bx0) / (geo.R - geo.bx0)) * (geo.a1 - geo.a0);
+    angleNow = Math.min(9, Math.max(3, Math.round(a / 0.02) * 0.02));
+  }
+  function angleUp(): void {
+    if (angleNow === null) return;
+    const v = Number(angleNow.toFixed(2));
+    angleNow = null;
+    if (v !== figure.entryAngleDeg) onInput!('entryAngleDeg', v);
+  }
+  function dialAt(e: PointerEvent): { bankDeg: number; ld: number } {
+    const { x, y } = localXY(e);
+    const dx = x - geo.dx;
+    const dy = y - geo.dy;
+    const bank = Math.round((Math.abs(Math.atan2(dx, -dy)) * 180) / Math.PI / 5) * 5;
+    const ld = Math.round((Math.min(1, Math.hypot(dx, dy) / geo.dr) * LD_MAX) / 0.05) * 0.05;
+    return { bankDeg: bank, ld: canDrag('liftToDrag') ? ld : figure.liftToDrag };
+  }
+  function dialDown(e: PointerEvent): void {
+    if (!canBank) return;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    dialNow = dialAt(e);
+    e.preventDefault();
+  }
+  function dialMove(e: PointerEvent): void {
+    if (dialNow === null) return;
+    dialNow = dialAt(e);
+  }
+  function dialUp(): void {
+    if (dialNow === null) return;
+    const { bankDeg, ld } = dialNow;
+    dialNow = null;
+    if (bankDeg !== figure.bankDeg) onInput!('bankDeg', bankDeg);
+    if (Math.abs(ld - figure.liftToDrag) > 1e-9) onInput!('liftToDrag', Number(ld.toFixed(2)));
+  }
+
   const traj = $derived(figure.trajectory);
   const tEnd = $derived(traj[traj.length - 1]?.tS ?? 0);
   let tNow = $state<number | null>(null);
@@ -188,15 +257,31 @@
     const bar = (y: number, s: number, e: number, color: string, label: string): void => {
       ctx.fillStyle = r.textDim;
       ctx.textAlign = 'left';
-      ctx.textBaseline = narrow ? 'bottom' : 'middle';
-      ctx.fillText(label, L, narrow ? y - 10 : y);
+      ctx.textBaseline = 'middle';
+      if (!narrow) ctx.fillText(label, L, y); // narrow: drawn above the bar, over the angle line
       if (e > s) {
         ctx.fillStyle = `rgba(${rgbOf(color)},0.45)`;
         ctx.fillRect(XA(s), y - 8, XA(e) - XA(s), 16);
         ctx.fillStyle = r.text;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        if (XA(e) - XA(s) > 36) ctx.fillText(deg(e - s), (XA(s) + XA(e)) / 2, y);
+        // the width in the bar, clear of the angle line and the flown angles' diamonds (on the
+        // bar when narrow): the middle, else the middle of a side; none fits, the readout has it
+        const text = deg(e - s);
+        const half = ctx.measureText(text).width / 2 + 5;
+        const lineX = XA(shownAngle);
+        const marks = [lineX, ...(narrow && y === row2 ? refs.map((q) => XA(q.angleDeg)) : [])];
+        const xs = [
+          XA(s),
+          ...marks.filter((m) => m > XA(s) && m < XA(e)).sort((p, q) => p - q),
+          XA(e),
+        ];
+        const spots = [(XA(s) + XA(e)) / 2, ...xs.slice(1).map((x1, k) => (xs[k] + x1) / 2)];
+        const cx = spots.find(
+          (c) =>
+            c - half >= XA(s) && c + half <= XA(e) && marks.every((m) => Math.abs(c - m) >= half),
+        );
+        if (cx !== undefined) ctx.fillText(text, cx, y);
       }
     };
     bar(row1, figure.ballShallowDeg, figure.ballSteepDeg, r.textDim, t('lab.fig.ballistic-row'));
@@ -209,17 +294,19 @@
     );
     ctx.strokeStyle = r.cool;
     ctx.lineWidth = 1.5;
+    // the flown angles' diamonds: above the lifting bar, or on it when its name sits above it
+    const dy = narrow ? row2 : row2 - 8;
     for (const q of refs) {
       const x = XA(q.angleDeg);
       ctx.beginPath();
-      ctx.moveTo(x, row2 - 13);
-      ctx.lineTo(x + 5, row2 - 8);
-      ctx.lineTo(x, row2 - 3);
-      ctx.lineTo(x - 5, row2 - 8);
+      ctx.moveTo(x, dy - 5);
+      ctx.lineTo(x + 5, dy);
+      ctx.lineTo(x, dy + 5);
+      ctx.lineTo(x - 5, dy);
       ctx.closePath();
       ctx.stroke();
     }
-    const ex = XA(figure.entryAngleDeg);
+    const ex = XA(shownAngle);
     ctx.strokeStyle = r.input;
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -248,7 +335,18 @@
     ctx.fillStyle = r.cool;
     ctx.textAlign = 'left';
     ctx.fillText(refLine, L, axA + 20);
-    tag(ctx, deg(figure.entryAngleDeg), ex, row1 - 16, r.input, lo, hi);
+    tag(ctx, deg(shownAngle), ex, row1 - 16, r.input, lo, hi);
+    // on a narrow figure the rows' names sit above the bars, where the angle line crosses them:
+    // redraw them over it on the ground
+    if (narrow) {
+      const names = [
+        t('lab.fig.ballistic-row'),
+        t('lab.fig.lifting-row', { ld: fmtNumber(figure.liftToDrag, locale) }),
+      ];
+      [row1, row2].forEach((y, i) =>
+        tag(ctx, names[i], L + ctx.measureText(names[i]).width / 2 + 3, y - 16, r.textDim, lo, hi),
+      );
+    }
 
     // ── B: the path, altitude against downrange ──
     const bTop = axA + 56;
@@ -296,37 +394,59 @@
     ctx.fillText(t('lab.fig.downrange-km'), L, bBot + 18);
     const n = (bBot - bTop - 14) / aMax / ((R - L) / xMax);
     ctx.textAlign = 'right';
+    // left of the right-hand column, where Apollo 11's peak label can climb this high
     ctx.fillText(
       t('lab.fig.height-x', {
         n: fmtNumber(n >= 10 ? Math.round(n / 10) * 10 : Math.round(n), locale),
       }),
-      R,
+      R - 70,
       bBot + 18,
     );
-    // the bank dial, top right of the path panel
-    const dial = { x: R - 26, y: bTop + 20, r: 18 };
+    // the bank dial, top right of the path panel: the lift vector nose-on, its length the L/D
+    const dial = canBank ? { x: R - 30, y: bTop + 26, r: 24 } : { x: R - 26, y: bTop + 20, r: 18 };
+    const nextGeo = { a0, a1, bx0, R, row1, row2, dx: dial.x, dy: dial.y, dr: dial.r };
+    if (untrack(() => JSON.stringify(geo) !== JSON.stringify(nextGeo)))
+      untrack(() => (geo = nextGeo));
     ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.4)`;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.arc(dial.x, dial.y, dial.r, 0, Math.PI * 2);
     ctx.stroke();
-    const b = (at.bankDeg * Math.PI) / 180;
+    const b = ((dialNow?.bankDeg ?? at.bankDeg) * Math.PI) / 180;
+    const len = canBank
+      ? (Math.min(LD_MAX, dialNow?.ld ?? figure.liftToDrag) / LD_MAX) * dial.r
+      : dial.r;
     ctx.strokeStyle = r.input;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.moveTo(dial.x, dial.y);
-    ctx.lineTo(dial.x + Math.sin(b) * dial.r, dial.y - Math.cos(b) * dial.r);
+    ctx.lineTo(dial.x + Math.sin(b) * len, dial.y - Math.cos(b) * len);
     ctx.stroke();
+    if (canBank) {
+      ctx.fillStyle = r.input;
+      ctx.beginPath();
+      ctx.arc(dial.x + Math.sin(b) * len, dial.y - Math.cos(b) * len, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.fillStyle = r.textDim;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
-    ctx.fillText(t('lab.fig.lift-up'), dial.x, dial.y - dial.r - 2);
+    // centred on the dial, but kept inside the canvas when the word is wider than the margin
+    const inside = (s: string): number => Math.min(dial.x, w - 2 - ctx.measureText(s).width / 2);
+    ctx.fillText(t('lab.fig.lift-up'), inside(t('lab.fig.lift-up')), dial.y - dial.r - 2);
     ctx.textBaseline = 'top';
-    ctx.fillText(t('lab.fig.lift-down'), dial.x, dial.y + dial.r + 2);
+    ctx.fillText(t('lab.fig.lift-down'), inside(t('lab.fig.lift-down')), dial.y + dial.r + 2);
     ctx.fillStyle = r.input;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    ctx.fillText(deg(Math.round(at.bankDeg)), dial.x - dial.r - 6, dial.y);
+    ctx.fillText(deg(Math.round(dialNow?.bankDeg ?? at.bankDeg)), dial.x - dial.r - 6, dial.y);
+    if (canBank) {
+      ctx.fillText(
+        `L/D ${fmtNumber(dialNow?.ld ?? figure.liftToDrag, locale)}`,
+        dial.x - dial.r - 6,
+        dial.y + 14,
+      );
+    }
 
     // ── C: g against time ──
     const cTop = bBot + 56;
@@ -439,6 +559,8 @@
   $effect(() => {
     void figure;
     void tShow;
+    void angleNow;
+    void dialNow;
     untrack(() => scene?.redraw());
   });
 </script>
@@ -456,6 +578,33 @@
     <canvas bind:this={canvas} class="st-canvas"></canvas>
   {/snippet}
   {#snippet overlay()}
+    {#if canDrag('entryAngleDeg')}
+      <div
+        class="st-angle"
+        aria-hidden="true"
+        style:left="{geo.bx0 + ((shownAngle - geo.a0) / (geo.a1 - geo.a0)) * (geo.R - geo.bx0)}px"
+        style:top="{geo.row1 - 14}px"
+        style:height="{geo.row2 - geo.row1 + 28}px"
+        onpointerdown={angleDown}
+        onpointermove={angleMove}
+        onpointerup={angleUp}
+        onpointercancel={angleUp}
+      ></div>
+    {/if}
+    {#if canBank}
+      <div
+        class="st-dial"
+        aria-hidden="true"
+        style:left="{geo.dx}px"
+        style:top="{geo.dy}px"
+        style:width="{geo.dr * 2 + 20}px"
+        style:height="{geo.dr * 2 + 20}px"
+        onpointerdown={dialDown}
+        onpointermove={dialMove}
+        onpointerup={dialUp}
+        onpointercancel={dialUp}
+      ></div>
+    {/if}
     {#if tEnd > 0}
       <input
         class="st-scrub"
@@ -479,6 +628,20 @@
     display: block;
     width: 100%;
     height: 100%;
+  }
+  .st-angle {
+    position: absolute;
+    width: 44px;
+    transform: translateX(-50%);
+    cursor: ew-resize;
+    touch-action: none;
+  }
+  .st-dial {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: none;
   }
   .st-scrub {
     position: absolute;

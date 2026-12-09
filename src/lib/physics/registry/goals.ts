@@ -1246,9 +1246,9 @@ export const landingComputer: Goal = {
 /**
  * "The re-entry computer" — the third SYSTEMS goal, and the payoff of the entry-corridor lesson.
  * A capsule back from the Moon at 11 km/s has ONE control: bank, to point its lift up or down.
- * The lesson flies the kernel bank controller (systems/entry-steering) through a real 2-DOF
- * lifting entry and measures the survivable corridor — ballistic is a knife-edge, lift roughly
- * DOUBLES it. Raise the lift-to-drag and watch the corridor widen; that is why lunar returns fly
+ * The lesson flies the descent kernel (`descent/capsule-entry`, the integrator /fly's capsules fly)
+ * through a real 2-DOF lifting entry and measures the survivable corridor — ballistic is a
+ * knife-edge, lift widens it several times. Raise the lift-to-drag and watch the corridor widen; that is why lunar returns fly
  * lifting entries.
  */
 export const entryComputer: Goal = {
@@ -1312,14 +1312,15 @@ export const apolloRoundTrip: Goal = {
     { formulaId: 'cislunar-transfer', narrativeKey: 'lab.goal.art.tei' },
     {
       // entry-steering runs a real 2-DOF lifting entry at the 11 km/s lunar-return speed and MEASURES
-      // the survivable-corridor WIDTH ballistic vs lifting — the honest climax (lift ≈ doubles the
-      // knife-edge corridor). NOT entry-corridor (ballistic-only: at 11 km/s it reads a 0°-wide
+      // the survivable-corridor WIDTH ballistic vs lifting — the honest climax (lift widens the
+      // knife-edge corridor several times). NOT entry-corridor (ballistic-only: at 11 km/s it reads a 0°-wide
       // corridor / ~35 g, which would say the crew died — true for ballistic, wrong as the story).
       formulaId: 'entry-steering',
       narrativeKey: 'lab.goal.art.entry',
-      // Apollo CM L/D 0.3, a 5.75° interface inside the survivable band, 12 g crew limit → the
-      // corridor is 0.75° ballistic vs 1.5° lifting (lift ≈ doubles it). At 6.5° the entry is 'lost'.
-      presetInputs: { liftToDrag: 0.3, entryAngleDeg: 5.75, gLimitG: 12 },
+      // Apollo CM L/D 0.3 at Apollo 11's flown 6.48° (R3), a 60° held bank (a model setting), 12 g
+      // crew limit → on the descent kernel the corridor is 0.77° ballistic vs 2.67° lifting, with
+      // 6.48° inside it (8.1 g). Held full lift up, the same entry lofts back out.
+      presetInputs: { liftToDrag: 0.3, entryAngleDeg: 6.48, gLimitG: 12, bankDeg: 60 },
     },
   ],
   connection: {

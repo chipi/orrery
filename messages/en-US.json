@@ -2855,7 +2855,7 @@
   "lab_assume_two_dof_entry": "2-D lifting entry (altitude, speed, flight-path angle), exponential atmosphere, constant-g bank law",
   "lab_goal_entry_computer_title": "The re-entry computer",
   "lab_goal_entry_computer_desc": "Coming home from the Moon at 11 km/s, a capsule cannot throttle and cannot open a parachute — its only control is to ROLL, aiming its lift up or down. Fly that control and see what it buys you: a corridor.",
-  "lab_goal_sysentry_steer": "Recall the ballistic corridor: too steep and you are crushed, too shallow and you skip back into space — and for a lunar return a plummeting capsule has almost no gap between the two. Lift is the way out. A capsule with a little lift can BANK to steer: roll so the lift points up and it pulls out of a steep dive (capping the g); roll so it points down and it digs into a shallow one (stopping the skip). This lesson flies a real lifting entry with a bank controller holding the deceleration, then sweeps every entry angle to measure the survivable corridor. A ballistic capsule's is a knife-edge; even Apollo's modest lift-to-drag of 0.3 roughly DOUBLES it. Turn up the lift-to-drag and watch the corridor widen — the margin that made crewed Moon returns survivable.",
+  "lab_goal_sysentry_steer": "Recall the ballistic corridor: too steep and you are crushed, too shallow and you skip back into space — and for a lunar return a plummeting capsule has almost no gap between the two. Lift is the way out. A capsule with a little lift can BANK to steer: roll so the lift points up and it pulls out of a steep dive (capping the g); roll so it points down and it digs into a shallow one (stopping the skip). This lesson flies a real lifting entry at the bank you choose, then sweeps every entry angle to measure the survivable corridor: its shallow edge flown lift down, its steep edge lift up. A ballistic capsule's is a knife-edge; even Apollo's modest lift-to-drag of 0.3 widens it several times. Turn up the lift-to-drag and watch the corridor widen — the margin that made crewed Moon returns survivable.",
   "lab_conn_sysentry_why": "Every crew that has come back from the Moon — Apollo, and soon Artemis — rode a LIFTING capsule that banked to steer through a re-entry corridor a ballistic craft could never thread. The Apollo command module rolled left and right under computer control the whole way down, its offset centre of mass giving just enough lift to hold the g-load and reach the recovery zone.",
   "lab_conn_sysentry_hook": "Apollo's computer flew re-entry as a bank program: it commanded roll reversals — flip the lift left, then right — to steer downrange while holding the deceleration, threading a corridor about two degrees wide at 40,000 km/h. Bank wrong and you skip off into a lonely orbit or burn.",
   "lab_conn_sysentry_next": "That is all three flight computers — the ascent guidance, the landing throttle, and the re-entry bank. Together they fly a whole mission no human hand could.",
@@ -2869,7 +2869,7 @@
   "lab_goal_art_descent": "The landing computer takes over. After a burn cancels most of your orbital speed, it flies a descent-rate schedule for the final approach — throttling the engine every moment so you ease to a crawl exactly as the ground rises to meet you. No air, no parachute: thrust is the only brake. (This rung models that final powered descent, not the full orbit-cancel burn.)",
   "lab_goal_art_liftoff": "Now leave. The ascent stage fires and climbs back to lunar orbit. With no atmosphere there is no drag and no steering loss — the whole Δv goes into speed, which is why a small ascent stage is enough to leave the Moon.",
   "lab_goal_art_tei": "One more burn throws you home: trans-Earth injection (TEI). By symmetry it is the SAME cislunar ellipse run in reverse — so the transfer numbers match the outbound leg — a burn out of lunar orbit onto a coast that falls back to Earth.",
-  "lab_goal_art_entry": "The climax. You hit the atmosphere at nearly 11 km/s — coming from the Moon, not just from orbit. Flown ballistic, the survivable corridor almost vanishes: too shallow and you skip back into space, too steep and the g-load is fatal. That is why the capsule flies LIFTING — the entry computer banks its offset lift vector up and down, and that lift roughly DOUBLES the survivable corridor. The bars here compare the two: lift is the difference between a splashdown and a burn-up.",
+  "lab_goal_art_entry": "The climax. You hit the atmosphere at nearly 11 km/s — coming from the Moon, not just from orbit. Flown ballistic, the survivable corridor almost vanishes: too shallow and you skip back into space, too steep and the g-load is fatal. That is why the capsule flies LIFTING — the entry computer banks its offset lift vector up and down, and that lift widens the survivable corridor several times. The bars here compare the two: lift is the difference between a splashdown and a burn-up.",
   "lab_conn_art_why": "A Moon mission is not one problem — it is a chain of them, each a different regime with a different machine to fly it. This capstone walks the whole Apollo 8 round trip end to end, so every rung you learned separately clicks into one flight.",
   "lab_conn_art_hook": "Apollo 8 flew this round trip in December 1968 — the first crew to orbit the Moon and ride an 11 km/s lifting entry home. (Its return is at /fly?mission=apollo8; note our fixed-lift model flies a fuller exo-atmospheric skip than the flown in-atmosphere loft.)",
   "lab_conn_art_apollo8": "Apollo 8 — the first crewed lunar round trip and 11 km/s lifting entry",
@@ -4227,8 +4227,8 @@
   "lab_fig_g_limit": "g limit",
   "lab_fig_apollo_peaks": "Apollo 11's two peaks",
   "lab_fig_time_since_entry": "Time since entry interface (s)",
-  "lab_fig_scale_steer": "A planar lifting entry at Apollo 11's 11 km/s that banks to hold 6 g (a model setting); a simpler model than Apollo's guidance, so its corridor is narrower and Apollo 11's 6.48° falls outside it",
-  "lab_fig_steer_hint": "Slide through the entry: the bank rolls the lift up and down to hold the load near 6 g.",
+  "lab_fig_scale_steer": "A planar entry at Apollo 11's 11 km/s with one bank angle held all the way down (60° is a model setting); the corridor's shallow edge is flown lift down, its steep edge lift up. Apollo's computer varied its bank, so its peaks differ",
+  "lab_fig_steer_hint": "Drag the angle line, or the bank dial, whose needle is the lift seen nose-on (its angle the bank, its length the L/D); or slide through the entry.",
   "lab_fig_decel_g": "Deceleration (g)",
   "lab_fig_descent_title": "Landing on a schedule: speed in step with height",
   "lab_fig_schedule": "Schedule: v = {k} × height",
@@ -4449,5 +4449,8 @@
   "lab_f_ascent_guidance_off": "Off (pitch table only)",
   "lab_f_ascent_err_open_loop": "With guidance off, the pitch table alone did not reach orbit: nothing corrects the climb or cuts the engine at the target. Turn guidance on, or lighten the payload.",
   "lab_fig_end_orbit": "Orbit at the end (perigee × apogee)",
-  "lab_fig_ascent_open_hint": "Guidance is off: the rocket flies its pre-planned pitch table and burns until its propellant runs out, so it misses the target orbit. Slide through the flight."
+  "lab_fig_ascent_open_hint": "Guidance is off: the rocket flies its pre-planned pitch table and burns until its propellant runs out, so it misses the target orbit. Slide through the flight.",
+  "lab_f_esteer_bank": "Bank angle (held)",
+  "lab_assume_entry_held_bank": "2-D entry (altitude, speed, flight-path angle) on the descent model the /fly capsules fly, one bank angle held all the way down",
+  "lab_assume_us_std_atmosphere": "US Standard Atmosphere 1976"
 }

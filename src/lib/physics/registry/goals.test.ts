@@ -1350,23 +1350,43 @@ describe('systems · powered-descent guidance (the landing computer)', () => {
 });
 
 /**
- * Systems — re-entry lift-vector steering. Flies the systems/entry-steering bank controller
- * through a 2-DOF lifting entry and measures the survivable corridor: a ballistic capsule's is a
- * knife-edge, and lift roughly DOUBLES it (Apollo L/D≈0.3) — the honest payoff of entry-corridor.
+ * Systems — re-entry lift-vector steering. Flies the descent kernel (the integrator /fly's capsules
+ * fly) through a 2-DOF entry and measures the survivable corridor: a ballistic capsule's is a
+ * knife-edge, and lift several times WIDENS it (Apollo L/D≈0.3) — the payoff of entry-corridor.
  */
 describe('systems · re-entry lift steering (lift widens the corridor)', () => {
   const compute = (id: string, i: Record<string, number | string>) => REGISTRY.get(id)!.compute(i);
 
-  it('lift roughly doubles the survivable entry corridor vs ballistic', () => {
-    const r = compute('entry-steering', { liftToDrag: 0.3, entryAngleDeg: 5.75, gLimitG: 12 });
-    const fig = r.figure as { kind: string; liftWidthDeg: number; ballWidthDeg: number };
+  it('lift widens the survivable entry corridor several times over ballistic', () => {
+    const r = compute('entry-steering', {
+      liftToDrag: 0.3,
+      entryAngleDeg: 6.48,
+      gLimitG: 12,
+      bankDeg: 60,
+    });
+    const fig = r.figure as {
+      kind: string;
+      liftShallowDeg: number;
+      liftSteepDeg: number;
+      liftWidthDeg: number;
+      ballWidthDeg: number;
+    };
     expect(fig.kind).toBe('entry-steering');
-    // ballistic corridor is a narrow knife-edge; the lifting one is meaningfully wider.
-    expect(fig.ballWidthDeg).toBeGreaterThan(0);
-    expect(fig.liftWidthDeg).toBeGreaterThan(fig.ballWidthDeg * 1.5);
+    // measured on the kernel: ballistic 5.48°–6.25° (0.77°), lifting 5.03°–7.70° (2.67°)
+    expect(fig.ballWidthDeg).toBeGreaterThan(0.5);
+    expect(fig.ballWidthDeg).toBeLessThan(1);
+    expect(fig.liftWidthDeg).toBeGreaterThan(fig.ballWidthDeg * 3);
+    // Apollo 11's flown 6.48° sits inside the lifting corridor
+    expect(fig.liftShallowDeg).toBeLessThan(6.48);
+    expect(fig.liftSteepDeg).toBeGreaterThan(6.48);
+    expect(r.status.ok).toBe(true);
     // more lift → wider corridor still.
-    const hi = compute('entry-steering', { liftToDrag: 0.5, entryAngleDeg: 5.75, gLimitG: 12 })
-      .figure as { liftWidthDeg: number };
+    const hi = compute('entry-steering', {
+      liftToDrag: 0.5,
+      entryAngleDeg: 6.48,
+      gLimitG: 12,
+      bankDeg: 60,
+    }).figure as { liftWidthDeg: number };
     expect(hi.liftWidthDeg).toBeGreaterThan(fig.liftWidthDeg);
   });
 

@@ -22,7 +22,7 @@ import {
   ENTRY_SIM_MAX_T_S,
   ENTRY_SIM_MAX_STEPS,
   ENTRY_BISECTION_ITERS,
-} from '$lib/physics/systems/entry-steering';
+} from '$lib/physics/descent/capsule-entry';
 
 const t = makeT('en-US');
 
@@ -31,7 +31,7 @@ describe('MCP compute budget — the ungated call path is bounded (H · #464)', 
     expect(ENTRY_SIM_DT_S).toBe(0.05);
     expect(ENTRY_SIM_MAX_T_S).toBe(1400);
     // The per-sim step ceiling = max integration time / step. Every
-    // `simulateLiftingEntry` call runs at most this many integration steps.
+    // kernel entry run the Lab makes runs at most this many integration steps.
     expect(ENTRY_SIM_MAX_STEPS).toBe(28_000);
     expect(ENTRY_BISECTION_ITERS).toBe(28);
   });

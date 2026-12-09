@@ -640,9 +640,9 @@ test.describe('/lab step 8 entry range (2026-12-08)', () => {
     const img = fig.locator('[role="img"]');
     await expect(img).toHaveAttribute(
       'aria-label',
-      /Commanded bank 55\.9°\. Peak deceleration 3\.24 g/,
+      /Commanded bank 81\.3°\. Peak deceleration 6\.55 g/,
     );
-    await expect(img).toHaveAttribute('aria-label', /Reachable 1,982 km–3,823 km/);
+    await expect(img).toHaveAttribute('aria-label', /Reachable 2,487 km–4,370 km/);
     await fig.locator('.er-scrub').fill('4500');
     await expect(img).toHaveAttribute('aria-label', /Unreachable/);
   });
@@ -657,9 +657,9 @@ test.describe('/lab step 8 entry steering (2026-12-08)', () => {
     await fig.scrollIntoViewIfNeeded();
     await expect(fig.locator('[role="img"]')).toHaveAttribute(
       'aria-label',
-      /Lifting corridor width 1\.5°\. Ballistic corridor width 0\.75°\. Peak deceleration 10\.6 g/,
+      /Lifting corridor width 2\.67°\. Ballistic corridor width 0\.766°\. Peak deceleration 8\.1 g/,
     );
-    await expect(fig.locator('.ff__readouts')).toContainText('255 s');
+    await expect(fig.locator('.ff__readouts')).toContainText('515 s');
     await fig.locator('.st-scrub').fill('80');
     await expect(fig.locator('.ff__readouts')).toContainText('80 s');
   });

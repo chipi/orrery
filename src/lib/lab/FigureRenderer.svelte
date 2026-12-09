@@ -173,7 +173,7 @@
   {#await import('./SteerCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>
   {:then { default: Fig }}
-    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} {onInput} {lockedKeys} />
   {/await}
 {:else if figure.kind === 'entry-steering'}
   <!-- an older document: the earlier sketch -->

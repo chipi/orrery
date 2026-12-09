@@ -1,0 +1,179 @@
+/**
+ * A capsule's entry flown by the descent kernel (`integrateDescent`), the same integrator and the
+ * same range-control computer /fly flies its Earth capsules with (ADR-088 Phase 0d: the Lab's own
+ * entry simulator and decel-hold controller are retired). The Lab's entry cards read three things
+ * from it: one entry at a held bank, the survivable entry-angle corridor, and the bank that lands
+ * on a target range.
+ *
+ * Every run stops with the entry (chute deploy at the archetype's altitude, or the first
+ * skip-out), so only the ballistic coefficient m/(Cd·A) matters, not the mass. Peak g is the drag
+ * deceleration over the entry, the parachutes' opening load not included.
+ */
+import { integrateDescent, type DescentProfile, type DescentSummary } from './descent-physics';
+import { expandDescentProfile } from './descent-profile-registry';
+
+/** Entry interface: Apollo's 400,000 ft (NASA MSC Internal Note 70-FM-20, R3). */
+export const ENTRY_ALT_M = 400_000 * 0.3048;
+
+/**
+ * COMPUTE BUDGET (H · #464): these caps bound the MCP worst case. `entry-range-control` runs the
+ * kernel's guided solve (2 + its 28 bisection runs) plus a 26-point footprint sweep, each run at
+ * most ENTRY_SIM_MAX_STEPS steps. A change here is a deliberate edit pinned by
+ * `server/mcp/compute-budget.test.ts`.
+ */
+export const ENTRY_SIM_DT_S = 0.05;
+export const ENTRY_SIM_MAX_T_S = 1400;
+export const ENTRY_SIM_MAX_STEPS = ENTRY_SIM_MAX_T_S / ENTRY_SIM_DT_S; // 28_000
+/** The kernel's range-control bisection count (`integrateGuidedDescent`), for the budget pin. */
+export const ENTRY_BISECTION_ITERS = 28;
+
+// Only the ballistic coefficient reaches the entry; the mass is a placeholder the ratio fixes.
+const MASS_KG = 1000;
+
+export interface CapsuleEntry {
+  entryVelocityMs: number;
+  /** Below the local horizontal at the interface (deg, positive). */
+  entryAngleDeg: number;
+  liftToDrag: number;
+  /** m/(Cd·A), kg·m⁻². */
+  ballisticCoeff: number;
+}
+
+export interface EntrySample {
+  altKm: number;
+  speedKms: number;
+  tS: number;
+  downrangeKm: number;
+  g: number;
+  cosBank: number;
+}
+
+export interface EntryRun {
+  outcome: 'captured' | 'skip';
+  peakG: number;
+  /** Ground distance from the entry interface to the end of the entry (m). */
+  downrangeM: number;
+  /** About one sample a second, at most 300, the last at the end state. */
+  trajectory: EntrySample[];
+}
+
+function profileOf(e: CapsuleEntry, targetDownrangeKm?: number): DescentProfile {
+  return expandDescentProfile({
+    missionId: 'lab',
+    siteId: 'lab',
+    body: 'earth',
+    landingSite: { lat: 0, lon: 0 },
+    entryState: {
+      altitudeM: ENTRY_ALT_M,
+      velocityMs: e.entryVelocityMs,
+      flightPathAngleDeg: e.entryAngleDeg,
+    },
+    entryMassKg: MASS_KG,
+    entryCdA: MASS_KG / e.ballisticCoeff,
+    liftToDragRatio: e.liftToDrag,
+    targetDownrangeKm,
+    // the flight-path angle evolves for a lift-free capsule too, so a shallow one can skip
+    dynamicGamma: true,
+    archetype: 'EARTH_CAPSULE_REENTRY',
+    source_tier: 'generic',
+  });
+}
+
+const RUN_OPTS = {
+  dtS: ENTRY_SIM_DT_S,
+  maxTS: ENTRY_SIM_MAX_T_S,
+  liftFreeLoft: true,
+  stopAtEntryEnd: true,
+} as const;
+
+// The entry ends at chute deploy (the archetype's 8 km); a run still above this at its end never
+// came down: it skimmed off without dipping below the skip-detection height, a skip all the same.
+const CAPTURED_BELOW_KM = 10;
+
+function toRun(s: DescentSummary, cosBank: number): EntryRun {
+  const end = s.states[s.states.length - 1];
+  const skipped = s.events.some((ev) => ev.type === 'skip_out') || end.altKm > CAPTURED_BELOW_KM;
+  let trajectory = s.states.map((st) => ({
+    altKm: Math.max(0, st.altKm),
+    speedKms: st.velocityMs / 1000,
+    tS: st.t,
+    downrangeKm: st.downrangeKm,
+    g: st.decelG,
+    cosBank,
+  }));
+  if (trajectory.length > 300) {
+    const n = trajectory.length;
+    trajectory = Array.from({ length: 300 }, (_, i) => trajectory[Math.round((i * (n - 1)) / 299)]);
+  }
+  return {
+    outcome: skipped ? 'skip' : 'captured',
+    peakG: s.peakDecel.g,
+    downrangeM: s.landingDownrangeKm * 1000,
+    trajectory,
+  };
+}
+
+/** One entry at a held bank: cos(bank) = +1 full lift up, −1 full lift down. */
+export function flyEntry(e: CapsuleEntry, bankCos = 1, sampleDtS = 1): EntryRun {
+  return toRun(
+    integrateDescent(profileOf(e), { ...RUN_OPTS, sampleDtS, entryBankCos: bankCos }),
+    bankCos,
+  );
+}
+
+/**
+ * The survivable entry-angle corridor: from the shallowest angle that does not skip out, flown
+ * lift-down (the capsule holds itself in), to the steepest whose peak g stays within the limit,
+ * flown lift-up (it pulls out of the dive). A lift-free capsule has one attitude for both edges.
+ * Both edges are bisected on the angle to 0.01° over 1°–15°; null when no angle survives.
+ */
+export function entryCorridor(opts: {
+  entryVelocityMs: number;
+  liftToDrag: number;
+  ballisticCoeff: number;
+  gLimitG: number;
+}): { shallowDeg: number | null; steepDeg: number | null; widthDeg: number } {
+  const run = (a: number, u: number): EntryRun =>
+    toRun(
+      integrateDescent(profileOf({ ...opts, entryAngleDeg: a }), {
+        ...RUN_OPTS,
+        sampleDtS: 1e6,
+        entryBankCos: u,
+      }),
+      u,
+    );
+  const bisect = (ok: (a: number) => boolean, okHigh: boolean): number | null => {
+    let lo = 1;
+    let hi = 15;
+    if (ok(lo) === ok(hi)) return ok(lo) ? (okHigh ? lo : hi) : null;
+    for (let i = 0; i < 11; i += 1) {
+      const mid = (lo + hi) / 2;
+      if (ok(mid) === okHigh) hi = mid;
+      else lo = mid;
+    }
+    return okHigh ? hi : lo;
+  };
+  // steeper than the shallow edge captures; shallower than the steep edge stays within the g limit
+  const shallow = bisect((a) => run(a, -1).outcome === 'captured', true);
+  const steep = bisect((a) => run(a, 1).peakG <= opts.gLimitG, false);
+  const widthDeg = shallow !== null && steep !== null ? Math.max(0, steep - shallow) : 0;
+  return { shallowDeg: shallow, steepDeg: steep, widthDeg };
+}
+
+/**
+ * Range control: the bank that lands on the target range, solved by the kernel's guided entry
+ * (`integrateGuidedDescent`, the computer /fly's capsules fly), clamped to the footprint if the
+ * target is out of reach.
+ */
+export function solveEntryBankForRange(
+  e: CapsuleEntry,
+  targetRangeM: number,
+): { bankCos: number; landedRangeM: number; peakG: number; reachable: boolean } {
+  const s = integrateDescent(profileOf(e, targetRangeM / 1000), { ...RUN_OPTS, sampleDtS: 1e6 });
+  return {
+    bankCos: s.guidance?.entryBankCos ?? 1,
+    landedRangeM: s.landingDownrangeKm * 1000,
+    peakG: s.peakDecel.g,
+    reachable: s.guidance?.targetReachable ?? false,
+  };
+}

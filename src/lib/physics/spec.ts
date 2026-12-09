@@ -531,6 +531,8 @@ export type FigureSpec = FigureBase &
         // returns' entry angles (R3, R11) and Apollo 11's two sensed load peaks (R3).
         entrySpeedKms?: number;
         targetG?: number;
+        // the bank held through the entry (deg, 0 = full lift up)
+        bankDeg?: number;
         reference?: { labelKey: string; angleDeg: number; source: string }[];
         referencePeaksG?: number[];
       }

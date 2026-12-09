@@ -51,12 +51,11 @@ describe('the circumlunar free return, flown in 3D against the Moon model', () =
     expect(Math.max(...s.rotating.map((p) => p[0]))).toBeGreaterThan(s.moonDistanceKm);
   });
 
-  it('solves through the month: a week, two and three weeks on', () => {
-    for (const d of [7, 14, 21]) {
-      const r = solveFreeReturn({ ...TARGETS, injectionJd: EPOCH_JD + d });
-      expect(r.ok).toBe(true);
-      expect(Math.abs(r.periluneAltKm - 250)).toBeLessThan(1);
-    }
+  // one solve a test: three in one test ran 1.3 s alone and passed 5 s under the full parallel run
+  it.each([7, 14, 21])('solves through the month: %i days on', (d) => {
+    const r = solveFreeReturn({ ...TARGETS, injectionJd: EPOCH_JD + d });
+    expect(r.ok).toBe(true);
+    expect(Math.abs(r.periluneAltKm - 250)).toBeLessThan(1);
   });
 
   it("the Sun's pull moves the injection by under a metre a second (measured 0.48 m/s)", () => {

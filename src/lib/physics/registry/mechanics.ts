@@ -94,7 +94,7 @@ export const tsiolkovsky: FormulaDef<{ ispS: number; m0Kg: number; mfKg: number 
 /** F = ma: net force on a point mass → acceleration. Mechanics rung 1. */
 export const newtonSecondLaw: FormulaDef<{ forceN: number; massKg: number }> = {
   id: 'newton-second-law',
-  alsoScience: ['history/newton-principia-1687'],
+  alsoScience: ['history/newton-principia-1687', 'propulsion/newtons-laws'],
   titleKey: 'lab.f.newton-second-law.title',
   inWordsKey: 'lab.f.newton-second-law.in-words',
   learnMore: {

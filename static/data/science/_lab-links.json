@@ -775,6 +775,24 @@
       }
     ]
   },
+  "propulsion/newtons-laws": {
+    "cards": [
+      {
+        "id": "newton-second-law",
+        "titleKey": "lab.f.newton-second-law.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "launch-a-rocket",
+        "titleKey": "lab.goal.launch-a-rocket.title"
+      },
+      {
+        "id": "motion-first-principles",
+        "titleKey": "lab.goal.motion.title"
+      }
+    ]
+  },
   "propulsion/oberth-effect": {
     "cards": [
       {
@@ -948,6 +966,15 @@
       {
         "id": "choose-an-orbit",
         "titleKey": "lab.goal.choose-orbit.title"
+      }
+    ]
+  },
+  "scales-time/moon-phases": {
+    "cards": [],
+    "goals": [
+      {
+        "id": "moon-phases",
+        "titleKey": "lab.goal.moon-phases.title"
       }
     ]
   },

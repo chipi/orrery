@@ -251,6 +251,8 @@ export const motionFirstPrinciples: Goal = {
   id: 'motion-first-principles',
   titleKey: 'lab.goal.motion.title',
   descriptionKey: 'lab.goal.motion.desc',
+  // The three laws the goal's two steps rest on.
+  alsoScience: ['propulsion/newtons-laws'],
   family: 'cross-cutting',
   tier: 1,
   prereqs: [],
@@ -953,6 +955,8 @@ export const moonPhases: Goal = {
   id: 'moon-phases',
   titleKey: 'lab.goal.moon-phases.title',
   descriptionKey: 'lab.goal.moon-phases.desc',
+  // The article on why the Moon shows phases and the two months.
+  alsoScience: ['scales-time/moon-phases'],
   family: 'observe',
   tier: 2,
   prereqs: [],

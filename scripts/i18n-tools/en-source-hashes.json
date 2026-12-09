@@ -21211,6 +21211,21 @@
     "intro_sentence": "ae48c65722",
     "title": "baf410998d"
   },
+  "science/propulsion/newtons-laws.json": {
+    "body_paragraphs.0": "80cf7849f1",
+    "body_paragraphs.1": "f6e550fc83",
+    "body_paragraphs.2": "54b2afde85",
+    "body_paragraphs.3": "c6116da8da",
+    "formula_caption": "5cd4ae0e17",
+    "intro_sentence": "84861e6600",
+    "narrative_101.0": "847e48382b",
+    "narrative_101.1": "ba7a2e4bd6",
+    "narrative_101.2": "16e00bde23",
+    "narrative_101.3": "503bf5f5c7",
+    "seo_description": "fe79bd194f",
+    "seo_title": "eda192ecff",
+    "title": "dd9ce2b8f9"
+  },
   "science/propulsion/nuclear-thermal.json": {
     "body_paragraphs.0": "f7eaf7551a",
     "body_paragraphs.1": "e45d89c213",
@@ -21384,6 +21399,22 @@
     "narrative_101.1": "6c1241da14",
     "narrative_101.2": "4ecd44b26b",
     "title": "9acf069ed8"
+  },
+  "science/scales-time/moon-phases.json": {
+    "body_paragraphs.0": "5f19f17e50",
+    "body_paragraphs.1": "3f7f55e3ec",
+    "body_paragraphs.2": "536925fde5",
+    "body_paragraphs.3": "8d1a5e0925",
+    "body_paragraphs.4": "817d3f3d7e",
+    "formula_caption": "b4f94a573e",
+    "intro_sentence": "a3032c5eb1",
+    "narrative_101.0": "a1698cbb25",
+    "narrative_101.1": "fd4406cbb7",
+    "narrative_101.2": "c4f2509987",
+    "narrative_101.3": "03123dfeb8",
+    "seo_description": "ffb54567ed",
+    "seo_title": "473a6de261",
+    "title": "6e11e1a5e7"
   },
   "science/scales-time/sidereal-synodic.json": {
     "body_paragraphs.0": "74e572b0db",

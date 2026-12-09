@@ -4520,7 +4520,7 @@
   "fly_computer_line_pitch_table": "En el aire denso de abajo el cohete sigue una tabla de cabeceo fijada antes del lanzamiento: una inclinación fija en función del tiempo que mantiene el giro suave.",
   "fly_computer_line_closed_loop": "Por encima del aire denso el computador gobierna desde el propio estado del cohete: enciende a lo largo de la velocidad para elevar el punto más alto de la órbita y luego mantiene la altura para redondearla.",
   "fly_computer_line_peg": "Esta etapa superior es demasiado débil para mantener su altura, así que el computador resuelve el resto del encendido cada segundo y gobierna el ángulo que alcanza la órbita objetivo a medida que se agota el combustible.",
-  "fly_computer_line_entry_lift_up": "Al volver de la Luna, la cápsula mantiene su sustentación apuntando directamente hacia arriba durante la deceleración más fuerte, para no sumergirse demasiado hondo ni demasiado rápido.",
+  "fly_computer_line_entry_lift_up": "Al volver de la Luna, la cápsula mantiene primero su sustentación apuntando directamente hacia arriba, para no sumergirse demasiado hondo ni demasiado rápido.",
   "fly_computer_line_entry_range": "El computador hace girar la cápsula al ángulo de alabeo que calculó, alargando o acortando el vuelo para que descienda sobre su objetivo.",
   "fly_computer_line_landing_throttle": "El computador ajusta el motor en cada instante para que la velocidad de descenso baje con la altura, y el módulo de aterrizaje llegue despacio en lugar de estrellarse o quedarse sin combustible."
 }

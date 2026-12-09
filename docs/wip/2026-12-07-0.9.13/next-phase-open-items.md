@@ -15,7 +15,14 @@ flies it, with a lunar-return lift-up hold. Real entry guidance re-commanded the
   trajectory with feedback gains. The guided solve already costs ~100 ms; re-solving in flight
   needs care on phones.
 - **Source first:** the Apollo entry guidance documents (NASA) for the phases and the g handling,
-  before any rule is written.
+  before any rule is written. Found 2026-12-09, NASA TN D-5399 (Hillje 1969, Apollo 4 at lunar
+  return conditions, https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf):
+  the CM "entered the atmosphere in the planned full-positive lift attitude and maintained this
+  condition until the altitude rate was reduced to less than -700 ft/sec"; above 0.2 g "steering
+  was performed by a constant-drag routine" (HUNTEST), then UPCONTROL, KEPLER and FINAL ENTRY;
+  Apollo 4 flew "lift vector down for approximately 22 seconds" just after peak g. Today's hold
+  (lift up until the first pulse is past) is a simplification of this; the /fly tag, the hub
+  article and the kernel comments were corrected to say so.
 - Needs an ADR, tests, and the before/after table for every lunar return.
 
 ### The lift-up hold question (decided: leave it for B)

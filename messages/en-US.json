@@ -4520,7 +4520,7 @@
   "fly_computer_line_pitch_table": "In the thick lower air the rocket follows a pitch table set before launch: a fixed tilt against time that keeps the turn gentle.",
   "fly_computer_line_closed_loop": "Above the thick air the computer steers from the rocket's own state: it burns along the velocity to raise the high point of the orbit, then holds the height to round it out.",
   "fly_computer_line_peg": "This upper stage is too weak to hold its height, so the computer solves the rest of the burn every second and steers the angle that reaches the target orbit as the fuel runs out.",
-  "fly_computer_line_entry_lift_up": "Coming back from the Moon, the capsule keeps its lift pointed straight up through the hardest deceleration, so it does not dive too deep too fast.",
+  "fly_computer_line_entry_lift_up": "Coming back from the Moon, the capsule first keeps its lift pointed straight up, so it does not dive too deep too fast.",
   "fly_computer_line_entry_range": "The computer rolls the capsule to the bank angle it solved, stretching or shortening the flight so it comes down on its target.",
   "fly_computer_line_landing_throttle": "The computer sets the engine every moment so the descent speed falls with the height, and the lander arrives slowly instead of crashing or running out of fuel."
 }

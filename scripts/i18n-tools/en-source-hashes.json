@@ -5742,7 +5742,7 @@
     "fly_computer_flying": "0d24c8ef51",
     "fly_computer_handover": "398690556b",
     "fly_computer_line_closed_loop": "8442d99777",
-    "fly_computer_line_entry_lift_up": "8b0cd1d080",
+    "fly_computer_line_entry_lift_up": "666f4ab084",
     "fly_computer_line_entry_range": "fd3d5f692b",
     "fly_computer_line_landing_throttle": "9317450b1c",
     "fly_computer_line_peg": "58e164cd2f",
@@ -20290,6 +20290,16 @@
     "narrative_101.1": "9870b1bba1",
     "narrative_101.2": "9c75a8ef9c",
     "title": "b15b263d64"
+  },
+  "science/mission-phases/flight-computers.json": {
+    "body_paragraphs.0": "81c0ad4bf7",
+    "body_paragraphs.1": "d4c1308c74",
+    "body_paragraphs.2": "198bb8c334",
+    "intro_sentence": "023243c6e4",
+    "narrative_101.0": "51393bc8ac",
+    "narrative_101.1": "532480ccc3",
+    "narrative_101.2": "eb60f9804c",
+    "title": "b193b318b4"
   },
   "science/mission-phases/gravity-turn.json": {
     "body_paragraphs.0": "2f6f82b135",

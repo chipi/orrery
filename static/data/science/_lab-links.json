@@ -176,6 +176,23 @@
       }
     ]
   },
+  "mission-phases/flight-computers": {
+    "cards": [],
+    "goals": [
+      {
+        "id": "flying-computer",
+        "titleKey": "lab.goal.flying-computer.title"
+      },
+      {
+        "id": "landing-computer",
+        "titleKey": "lab.goal.landing-computer.title"
+      },
+      {
+        "id": "entry-computer",
+        "titleKey": "lab.goal.entry-computer.title"
+      }
+    ]
+  },
   "mission-phases/gravity-turn": {
     "cards": [
       {

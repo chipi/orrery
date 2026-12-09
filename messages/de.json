@@ -4520,7 +4520,7 @@
   "fly_computer_line_pitch_table": "In der dichten unteren Luft folgt die Rakete einer vor dem Start festgelegten Nicktabelle: eine feste Neigung über der Zeit, die die Kurve sanft hält.",
   "fly_computer_line_closed_loop": "Über der dichten Luft steuert der Computer aus dem eigenen Zustand der Rakete: Er zündet entlang der Geschwindigkeit, um den höchsten Punkt der Umlaufbahn anzuheben, und hält dann die Höhe, um sie rund zu machen.",
   "fly_computer_line_peg": "Diese Oberstufe ist zu schwach, um ihre Höhe zu halten, deshalb löst der Computer den Rest der Zündung jede Sekunde neu und steuert den Winkel, der die Zielumlaufbahn erreicht, während der Treibstoff zur Neige geht.",
-  "fly_computer_line_entry_lift_up": "Bei der Rückkehr vom Mond hält die Kapsel ihren Auftrieb während der stärksten Verzögerung senkrecht nach oben gerichtet, damit sie nicht zu tief und zu schnell eintaucht.",
+  "fly_computer_line_entry_lift_up": "Bei der Rückkehr vom Mond hält die Kapsel ihren Auftrieb zuerst senkrecht nach oben gerichtet, damit sie nicht zu tief und zu schnell eintaucht.",
   "fly_computer_line_entry_range": "Der Computer rollt die Kapsel in den Rollwinkel, den er berechnet hat, und dehnt oder verkürzt den Flug, sodass sie auf ihrem Ziel niedergeht.",
   "fly_computer_line_landing_throttle": "Der Computer stellt das Triebwerk in jedem Moment so ein, dass die Sinkgeschwindigkeit mit der Höhe abnimmt und der Lander langsam ankommt, statt abzustürzen oder ohne Treibstoff dazustehen."
 }

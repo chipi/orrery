@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T14:47:37.635Z",
+  "generated_at": "2026-12-09T18:39:55.627Z",
   "script_version": "build-link-provenance@1.0.0",
-  "commit_sha": "815455294a13f025173e237421999d39586fe3d4",
+  "commit_sha": "35ff346f3ba74357fdd2cd671445e9609d28ae7c",
   "entries": [
     {
       "id": "30-doradus__4f141b763a84",
@@ -20919,6 +20919,76 @@
       "kind": "agency-official",
       "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
       "last_verified": "2026-11-14"
+    },
+    {
+      "id": "mission-phases/flight-computers__8574b0da6a0b",
+      "entity_id": "mission-phases/flight-computers",
+      "category": "science",
+      "route": "/science/mission-phases/flight-computers",
+      "url": "https://en.wikipedia.org/wiki/Guidance,_navigation,_and_control",
+      "label": "Wikipedia · Guidance, navigation, and control",
+      "tier": "intro",
+      "source_id": "wikipedia",
+      "language": "en",
+      "kind": "encyclopedic",
+      "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
+      "last_verified": "2026-12-09"
+    },
+    {
+      "id": "mission-phases/flight-computers__bf4d43766205",
+      "entity_id": "mission-phases/flight-computers",
+      "category": "science",
+      "route": "/science/mission-phases/flight-computers",
+      "url": "https://ibiblio.org/apollo/Documents/UAH-19651027-TheIterativeGuidanceLawForSaturn-Horn.pdf",
+      "label": "Horn · The Iterative Guidance Law for Saturn (1965)",
+      "tier": "core",
+      "source_id": "ibiblio",
+      "language": "en",
+      "kind": "educational",
+      "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
+      "last_verified": "2026-12-09"
+    },
+    {
+      "id": "mission-phases/flight-computers__bca1eafd8352",
+      "entity_id": "mission-phases/flight-computers",
+      "category": "science",
+      "route": "/science/mission-phases/flight-computers",
+      "url": "https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf",
+      "label": "NASA TN D-5399 · Entry aerodynamics at lunar return conditions, Apollo 4 (1969)",
+      "tier": "core",
+      "source_id": "nasa",
+      "language": "en",
+      "kind": "agency-official",
+      "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
+      "last_verified": "2026-12-09"
+    },
+    {
+      "id": "mission-phases/flight-computers__95fbdbf57dca",
+      "entity_id": "mission-phases/flight-computers",
+      "category": "science",
+      "route": "/science/mission-phases/flight-computers",
+      "url": "https://ntrs.nasa.gov/api/citations/19700008096/downloads/19700008096.pdf",
+      "label": "NASA · Apollo 11 Mission Report (MSC-00171)",
+      "tier": "core",
+      "source_id": "nasa",
+      "language": "en",
+      "kind": "agency-official",
+      "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
+      "last_verified": "2026-12-09"
+    },
+    {
+      "id": "mission-phases/flight-computers__57bf3b36f4b8",
+      "entity_id": "mission-phases/flight-computers",
+      "category": "science",
+      "route": "/science/mission-phases/flight-computers",
+      "url": "https://ntrs.nasa.gov/api/citations/20180002035/downloads/20180002035.pdf",
+      "label": "NASA · Powered Explicit Guidance modifications for SLS (2018), from the Shuttle's PEG",
+      "tier": "core",
+      "source_id": "nasa",
+      "language": "en",
+      "kind": "agency-official",
+      "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
+      "last_verified": "2026-12-09"
     },
     {
       "id": "mission-phases/gravity-turn__c8b8cce6e70f",

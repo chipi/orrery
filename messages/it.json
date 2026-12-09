@@ -4520,7 +4520,7 @@
   "fly_computer_line_pitch_table": "Nell'aria densa in basso il razzo segue una tabella di beccheggio fissata prima del lancio: un'inclinazione fissa in funzione del tempo che mantiene dolce la virata.",
   "fly_computer_line_closed_loop": "Sopra l'aria densa il computer governa a partire dallo stato del razzo stesso: accende lungo la velocità per alzare il punto più alto dell'orbita, poi mantiene la quota per arrotondarla.",
   "fly_computer_line_peg": "Questo stadio superiore è troppo debole per mantenere la quota, quindi il computer risolve il resto dell'accensione ogni secondo e governa l'angolo che raggiunge l'orbita obiettivo mentre il carburante finisce.",
-  "fly_computer_line_entry_lift_up": "Al ritorno dalla Luna, la capsula tiene la portanza puntata dritta verso l'alto durante la decelerazione più forte, per non tuffarsi troppo in profondità e troppo in fretta.",
+  "fly_computer_line_entry_lift_up": "Al ritorno dalla Luna, la capsula tiene prima la portanza puntata dritta verso l'alto, per non tuffarsi troppo in profondità e troppo in fretta.",
   "fly_computer_line_entry_range": "Il computer fa rollare la capsula fino all'angolo di rollio che ha calcolato, allungando o accorciando il volo perché scenda sul suo bersaglio.",
   "fly_computer_line_landing_throttle": "Il computer regola il motore in ogni istante perché la velocità di discesa cali con la quota, e il lander arrivi piano invece di schiantarsi o restare senza carburante."
 }

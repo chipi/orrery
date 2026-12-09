@@ -4520,7 +4520,7 @@
   "fly_computer_line_pitch_table": "In de dichte onderste lucht volgt de raket een vóór de lancering vastgelegde pitchtabel: een vaste kanteling tegen de tijd die de draai zacht houdt.",
   "fly_computer_line_closed_loop": "Boven de dichte lucht stuurt de computer vanuit de eigen toestand van de raket: hij ontsteekt langs de snelheid om het hoogste punt van de baan te verhogen en houdt daarna de hoogte vast om hem rond te maken.",
   "fly_computer_line_peg": "Deze bovenste trap is te zwak om zijn hoogte te houden, dus de computer lost elke seconde de rest van de ontsteking op en stuurt de hoek die de doelbaan bereikt terwijl de brandstof opraakt.",
-  "fly_computer_line_entry_lift_up": "Bij de terugkeer van de Maan houdt de capsule haar lift tijdens de zwaarste vertraging recht omhoog gericht, zodat ze niet te diep en te snel duikt.",
+  "fly_computer_line_entry_lift_up": "Bij de terugkeer van de Maan houdt de capsule haar lift eerst recht omhoog gericht, zodat ze niet te diep en te snel duikt.",
   "fly_computer_line_entry_range": "De computer rolt de capsule naar de rolhoek die hij heeft berekend en rekt of verkort de vlucht zodat ze op haar doel neerkomt.",
   "fly_computer_line_landing_throttle": "De computer stelt de motor op elk moment zo af dat de daalsnelheid met de hoogte afneemt en de lander langzaam aankomt in plaats van te crashen of zonder brandstof te vallen."
 }

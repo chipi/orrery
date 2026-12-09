@@ -7,8 +7,10 @@
  * - before the entry, it solves the constant bank whose vertical lift fraction cos(bank) lands
  *   the capsule at its target downrange (`solveRangeControlBank`);
  * - during the entry, a lunar return holds lift up until its first deceleration pulse is past,
- *   then flies that bank (`entryBankCos`), Apollo's entry guidance; an orbital-speed entry
- *   banks from the start.
+ *   then flies that bank (`entryBankCos`); an orbital-speed entry banks from the start.
+ *   A simplification of Apollo's entry guidance, which held lift up only until the sink rate fell
+ *   below 700 ft/s and then steered a constant-drag phase through the peak (NASA TN D-5399,
+ *   Apollo 4); flying that rule is the closed-loop entry of the next phase.
  * Pure + black-box: the bank solve takes the descent integrator as a callback (`run`), so this
  * module never imports the engine, and the engine still decides where the capsule lands.
  * Extracted from `descent/descent-physics.ts` unchanged (byte-identical trajectories).
@@ -42,8 +44,8 @@ export function entryLiftHeld(holdLiftUp: boolean, peakDecelG: number, curDecelG
 
 /**
  * The vertical lift fraction flown this step. A lunar-return entry holds lift up until its first
- * deceleration pulse is past, then flies the commanded bank (Apollo's entry guidance); an
- * orbital-speed entry banks from the start.
+ * deceleration pulse is past, then flies the commanded bank (simplified from Apollo's, see the
+ * header); an orbital-speed entry banks from the start.
  */
 export function entryBankCos(
   holdLiftUp: boolean,

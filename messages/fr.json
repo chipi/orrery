@@ -4520,7 +4520,7 @@
   "fly_computer_line_pitch_table": "Dans l'air dense des basses couches, la fusée suit une table d'assiette fixée avant le lancement : une inclinaison fixe en fonction du temps qui garde le virage doux.",
   "fly_computer_line_closed_loop": "Au-dessus de l'air dense, le calculateur pilote d'après l'état propre de la fusée : il allume le moteur dans le sens de la vitesse pour relever le point haut de l'orbite, puis tient l'altitude pour l'arrondir.",
   "fly_computer_line_peg": "Cet étage supérieur est trop faible pour tenir son altitude : le calculateur résout donc le reste de l'allumage chaque seconde et oriente l'angle qui atteint l'orbite visée à mesure que le carburant s'épuise.",
-  "fly_computer_line_entry_lift_up": "Au retour de la Lune, la capsule garde sa portance dirigée droit vers le haut pendant la décélération la plus forte, afin de ne pas plonger trop profond ni trop vite.",
+  "fly_computer_line_entry_lift_up": "Au retour de la Lune, la capsule garde d'abord sa portance dirigée droit vers le haut, afin de ne pas plonger trop profond ni trop vite.",
   "fly_computer_line_entry_range": "Le calculateur fait rouler la capsule jusqu'à l'angle de gîte qu'il a calculé, allongeant ou raccourcissant le vol pour qu'elle retombe sur sa cible.",
   "fly_computer_line_landing_throttle": "Le calculateur règle le moteur à chaque instant pour que la vitesse de descente diminue avec l'altitude, et l'atterrisseur arrive doucement au lieu de s'écraser ou de manquer de carburant."
 }

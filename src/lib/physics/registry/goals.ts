@@ -1200,6 +1200,8 @@ export const planAMission: Goal = {
 export const flyingComputer: Goal = {
   id: 'flying-computer',
   titleKey: 'lab.goal.flying-computer.title',
+  // the hub over the three computers, with where each flies in /fly
+  alsoScience: ['mission-phases/flight-computers'],
   descriptionKey: 'lab.goal.flying-computer.desc',
   family: 'systems',
   tier: 3,
@@ -1227,6 +1229,8 @@ export const flyingComputer: Goal = {
 export const landingComputer: Goal = {
   id: 'landing-computer',
   titleKey: 'lab.goal.landing-computer.title',
+  // the hub over the three computers, with where each flies in /fly
+  alsoScience: ['mission-phases/flight-computers'],
   descriptionKey: 'lab.goal.landing-computer.desc',
   family: 'systems',
   tier: 4,
@@ -1263,6 +1267,8 @@ export const landingComputer: Goal = {
 export const entryComputer: Goal = {
   id: 'entry-computer',
   titleKey: 'lab.goal.entry-computer.title',
+  // the hub over the three computers, with where each flies in /fly
+  alsoScience: ['mission-phases/flight-computers'],
   descriptionKey: 'lab.goal.entry-computer.desc',
   family: 'systems',
   tier: 5,

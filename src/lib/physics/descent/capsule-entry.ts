@@ -11,6 +11,7 @@
  */
 import { integrateDescent, type DescentProfile, type DescentSummary } from './descent-physics';
 import { expandDescentProfile } from './descent-profile-registry';
+import { RANGE_CONTROL } from '../systems/entry-guidance';
 
 /** Entry interface: Apollo's 400,000 ft (NASA MSC Internal Note 70-FM-20, R3). */
 export const ENTRY_ALT_M = 400_000 * 0.3048;
@@ -25,7 +26,7 @@ export const ENTRY_SIM_DT_S = 0.05;
 export const ENTRY_SIM_MAX_T_S = 1400;
 export const ENTRY_SIM_MAX_STEPS = ENTRY_SIM_MAX_T_S / ENTRY_SIM_DT_S; // 28_000
 /** The kernel's range-control bisection count (`integrateGuidedDescent`), for the budget pin. */
-export const ENTRY_BISECTION_ITERS = 28;
+export const ENTRY_BISECTION_ITERS = RANGE_CONTROL.bisectionIters;
 
 // Only the ballistic coefficient reaches the entry; the mass is a placeholder the ratio fixes.
 const MASS_KG = 1000;

@@ -4,6 +4,7 @@ import { circularVelocityKms } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
 import { integrateAscent, circularSpeed } from '../ascent/ascent-physics';
 import { buildGenericProfile } from '../ascent/launch-profile-registry';
+import { GUIDANCE } from '../systems/ascent-guidance';
 import { ORBIT_BODY_IDS } from './shared';
 import { MU_EARTH_KM3_S2, R_EARTH_KM } from '../util/constants';
 import { APOLLO11_ASCENT, REFERENCE_CASES, ascentPointSi } from '../reference-cases';
@@ -290,7 +291,7 @@ export const ascentGuidance: FormulaDef<{ upperThrustKN: number; targetOrbitAltK
       stages: [base.stages[0], { ...base.stages[1], thrustVacKN: upperThrustKN }],
     };
     const s = integrateAscent(profile);
-    const HANDOFF_ALT_KM = 55; // GUIDANCE.handoverAltM — the open→closed regime boundary
+    const HANDOFF_ALT_KM = GUIDANCE.handoverAltM / 1000; // the open→closed regime boundary
     const deg = (rad: number): number => (rad * 180) / Math.PI;
     const stepN = Math.max(1, Math.round(s.states.length / 140));
     const samples = s.states

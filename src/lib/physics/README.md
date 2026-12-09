@@ -30,6 +30,7 @@ S1 move, **error from S1.5**): no `three`, no `svelte`, no `$app/*`, no app-inte
 | `satellite/` | TLE parse, Kepler + J2 propagator, look-angles, next-pass |
 | `propulsion/` | engine registry, launcher↔engine cross-refs |
 | `util/` | Δv parse, per-body gravity/escape tables, light-time, regime bounds, constants |
+| `systems/` | the flight computers that steer the engines (ADR-087): `ascent-guidance.ts` (the pitch table, the closed-loop insertion law, lofted boost, direct insertion and the latch onto PEG; one `steerAscent` step returns pitch, engine and the mode that flew), `peg.ts` (Powered Explicit Guidance), `entry-guidance.ts` (range control: the bank solve over the descent integrator and the lift-up hold through a lunar return's first pulse), `powered-descent.ts` (the landing throttle). Pure; each runs on its own in its test |
 
 `mechanics/` (classical-mechanics foundation — F=ma, weight, momentum, energy, gravitation)
 is **greenfield, added at S2b**, demand-driven per goal — not part of the S1 move.

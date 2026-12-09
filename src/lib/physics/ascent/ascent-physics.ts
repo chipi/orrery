@@ -30,6 +30,13 @@ import {
 } from './ascent-physics-constants';
 // PEG guidance controller now lives in the kernel SYSTEMS layer (ADR-0037).
 import { PEG, pegSolve, pegPitchRad, timeToApoapsisS, type PegState } from '../systems/peg';
+import {
+  GUIDANCE,
+  closedLoopPitchRad,
+  newAscentGuidanceState,
+  pitchAngleRad,
+  steerAscent,
+} from '../systems/ascent-guidance';
 
 // ─── Types ──────────────────────────────────────────────────────────
 
@@ -680,62 +687,14 @@ export function boosterThrustMultiplier(
   return 1;
 }
 
-// ─── Pitch program ──────────────────────────────────────────────────
+// ─── Ascent guidance ────────────────────────────────────────────────
+// The pitch table, the closed-loop insertion law and the guidance step moved to the kernel
+// SYSTEMS layer (ADR-087, amended 2026-12-09); re-exported here so existing importers resolve.
+export { GUIDANCE, pitchAngleRad };
 
 /**
- * Commanded flight-path angle (radians from local horizontal) at time
- * `t`, linearly interpolated over the profile's pitch-program knots and
- * clamped to the endpoints outside the knot range.
- */
-export function pitchAngleRad(profile: LaunchProfile, t: number): number {
-  const knots = profile.pitchProgram;
-  if (knots.length === 0) return Math.PI / 2; // straight up by default
-  if (t <= knots[0][0]) return (knots[0][1] * Math.PI) / 180;
-  const last = knots[knots.length - 1];
-  if (t >= last[0]) return (last[1] * Math.PI) / 180;
-  for (let i = 1; i < knots.length; i++) {
-    const [t1, a1] = knots[i];
-    if (t <= t1) {
-      const [t0, a0] = knots[i - 1];
-      const f = (t - t0) / (t1 - t0);
-      return ((a0 + (a1 - a0) * f) * Math.PI) / 180;
-    }
-  }
-  return (last[1] * Math.PI) / 180;
-}
-
-// ─── Closed-loop insertion guidance (RFC-034 §6 · #415 Track 1) ──────
-
-/**
- * Closed-loop insertion guidance tuning. One shared set of gains flies every
- * adequately-powered serial vehicle to orbit — NOT tuned per vehicle.
- */
-export const GUIDANCE = {
-  /** Altitude (m) above which the pitch table hands over to guidance. */
-  handoverAltM: 55_000,
-  /** Blend band (m) over which table → guidance, so the command doesn't step. */
-  blendM: 25_000,
-  /** Default target circular-orbit altitude (m) for insertion. */
-  targetAltM: 180_000,
-  /** Altitude-error → vertical-accel gain (s⁻²). */
-  kAlt: 5e-4,
-  /** Vertical-speed → vertical-accel damping (s⁻¹). */
-  kVy: 0.05,
-  /** How far above / below local horizontal the guidance may point (rad). */
-  maxClimbRad: 0.6,
-  maxDiveRad: 0.25,
-};
-
-/**
- * Commanded thrust flight-path angle (rad from local horizontal).
- *
- * Below `handoverAltM` the aero-safe pitch table drives the gravity turn.
- * Above it, closed-loop insertion in the 2-body dynamics: while the osculating
- * APOAPSIS is below target, burn PROGRADE to raise it; once apoapsis reaches
- * target, altitude-hold to circularise — command the vertical accel toward the
- * target altitude at zero vertical speed and solve for the pitch that delivers
- * it after the effective radial gravity (g − velHoriz²/r). Blends over
- * `blendM`; falls back to the table while coasting.
+ * Commanded thrust flight-path angle (rad from local horizontal): the pitch table below
+ * `GUIDANCE.handoverAltM`, the closed-loop insertion law above it (`closedLoopPitchRad`).
  */
 export function commandedPitchRad(
   profile: LaunchProfile,
@@ -745,34 +704,15 @@ export function commandedPitchRad(
   velHorizMs: number,
   thrustAccelMs2: number,
 ): number {
-  const table = pitchAngleRad(profile, t);
-  if (altM <= GUIDANCE.handoverAltM || thrustAccelMs2 <= 1e-6) return table;
-  const targetAlt = profile.targetOrbitAltM ?? GUIDANCE.targetAltM;
-
-  const r = R_EARTH_M + altM;
-  const energy = (velUpMs * velUpMs + velHorizMs * velHorizMs) / 2 - MU_EARTH_M3_S2 / r;
-  let apoapsisAltM = Infinity;
-  if (energy < 0) {
-    const h = r * velHorizMs;
-    const a = -MU_EARTH_M3_S2 / (2 * energy);
-    const e = Math.sqrt(Math.max(0, 1 + (2 * energy * h * h) / (MU_EARTH_M3_S2 * MU_EARTH_M3_S2)));
-    apoapsisAltM = a * (1 + e) - R_EARTH_M;
-  }
-
-  let guided: number;
-  if (apoapsisAltM < targetAlt) {
-    guided = Math.atan2(velUpMs, velHorizMs); // prograde — raise apoapsis
-  } else {
-    const aDes = GUIDANCE.kAlt * (targetAlt - altM) - GUIDANCE.kVy * velUpMs;
-    const gDeficit = gravity(altM) - (velHorizMs * velHorizMs) / (R_EARTH_M + altM);
-    const sinGamma = (aDes + gDeficit) / thrustAccelMs2;
-    guided = Math.max(
-      -GUIDANCE.maxDiveRad,
-      Math.min(GUIDANCE.maxClimbRad, Math.asin(Math.max(-1, Math.min(1, sinGamma)))),
-    );
-  }
-  const blend = Math.max(0, Math.min(1, (altM - GUIDANCE.handoverAltM) / GUIDANCE.blendM));
-  return table * (1 - blend) + guided * blend;
+  return closedLoopPitchRad(
+    pitchAngleRad(profile, t),
+    altM,
+    velUpMs,
+    velHorizMs,
+    thrustAccelMs2,
+    gravity(altM),
+    profile.targetOrbitAltM ?? GUIDANCE.targetAltM,
+  );
 }
 
 // ─── Powered Explicit Guidance — low-TWR upper stages (RFC-034 §5.1 · #416) ──
@@ -978,14 +918,9 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
   // the HUD reports engine-dark coasts honestly instead of full stage thrust (S3).
   let lastThrust = 0;
 
-  // PEG state for the final stage (#416): solved coefficients + when they were
-  // solved (major cycle), and a coast-to-apoapsis flag for a stage that can't
-  // circularise in one continuous burn.
-  let peg: PegState | null = null;
-  let pegSolveT = -Infinity;
-  let coasting = false;
-  // Latched once the heuristic altitude-hold saturates (a too-weak final stage).
-  let pegLatched = false;
+  // The guidance computer's memory (systems/ascent-guidance): PEG's coefficients and their
+  // solve time, the coast-to-apoapsis flag, and the latch onto PEG for a too-weak final stage.
+  const guidance = newAscentGuidanceState();
   // injectionOrbit: past the orbit gate, the final stage burns on to the apogee target
   let raisingApogee = false;
 
@@ -1153,171 +1088,41 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
       profile.injectionOrbit?.perigeeAltM ??
       profile.targetOrbitAltM ??
       GUIDANCE.targetAltM;
-    let pitch: number;
-    let engineOn: boolean; // set by every guidance branch below
-
-    // The heuristic altitude-hold flies every ADEQUATELY-powered final stage to
-    // orbit. It only fails for a very-low-TWR upper stage (Centaur ~0.3 TWR),
-    // where holding altitude at apoapsis demands `sinγ > 1` — the stage saturates
-    // and sinks. So: run the heuristic by default; the instant its circularise
-    // command provably saturates, LATCH onto PEG for the rest of the stage (no
-    // vehicle list, no chatter). PEG then flies the lofted low-TWR insertion.
-    if (
-      circulariseAtM == null &&
-      !pegLatched &&
-      isFinalStage &&
-      coreThrustLit > 0 &&
-      alt > GUIDANCE.handoverAltM
-    ) {
-      if (profile.loftBoost) {
-        // Lofted low-TWR upper stage: we know it's PEG's job — latch on ignition.
-        pegLatched = true;
-      } else if (energy < 0 && apoapsisAltM >= targetAltM) {
-        // Otherwise latch only when the heuristic altitude-hold provably saturates.
-        const aDes = GUIDANCE.kAlt * (targetAltM - alt) - GUIDANCE.kVy * velUp;
-        const gDeficit = g - (horizSpeed * horizSpeed) / r;
-        if ((aDes + gDeficit) / (coreThrustLit / m) > 0.98) pegLatched = true;
-      }
+    const cmd = steerAscent(guidance, {
+      profile,
+      openLoop: opts.openLoop === true,
+      t,
+      altM: alt,
+      r,
+      velUpMs: velUp,
+      horizSpeedMs: horizSpeed,
+      gravityMs2: g,
+      massKg: m,
+      energy,
+      apoapsisAltM,
+      stageIndex,
+      isFinalStage,
+      coreThrustLitN: coreThrustLit,
+      boostThrustN: boostThrust,
+      remainingPropKg: remainingProp,
+      exhaustVelocityMs: () => stageIspS(profile.stages[stageIndex], alt) * G0,
+      targetAltM,
+      raisingApogee,
+      mecoAltM: mecoTarget?.altM ?? null,
+      mecoState,
+      circulariseAtM,
+      flownBurnT: flownBurn?.t,
+      insertionBurnLit,
+      lastPitchRad: lastPitch,
+    });
+    if (cmd.lightsInsertionBurn) {
+      insertionBurnLit = true;
+      // the apogee it lights at (drag trims it on the coast); an unbound orbit keeps the target
+      if (!flownBurn && Number.isFinite(apoapsisAltM)) circulariseAtM = apoapsisAltM;
+      pushEvent('insertion_burn', profile.stages[stageIndex].name);
     }
-
-    if (opts.openLoop) {
-      // Guidance off: the pitch table all the way, every stage; nothing reads the state.
-      pitch = pitchAngleRad(profile, t);
-      engineOn = coreThrustLit > 0;
-    } else if (raisingApogee && isFinalStage && coreThrustLit > 0) {
-      // Apogee raise: burn prograde (along the velocity) until the apogee reaches the target.
-      pitch = Math.atan2(velUp, Math.abs(horizSpeed));
-      engineOn = true;
-    } else if (mecoState && !isFinalStage && coreThrustLit > 0 && alt > GUIDANCE.handoverAltM) {
-      // Direct insertion: the core steers (PEG, linear tangent) to the MECO state. Blended in
-      // from the pitch table like the heuristic so the command does not step.
-      const ve = stageIspS(profile.stages[stageIndex], alt) * G0;
-      const a = (coreThrustLit + boostThrust) / m;
-      const mdot = coreThrustLit / ve;
-      const maxBurnS = mdot > 0 ? remainingProp / mdot : 0;
-      const frozen = peg?.ok === true && peg.tgo < PEG.freezeTgoS;
-      if (!frozen && (t - pegSolveT >= PEG.majorCycleS || !peg?.ok)) {
-        peg = pegSolve(
-          r,
-          velUp,
-          Math.abs(horizSpeed),
-          a,
-          ve,
-          g,
-          R_EARTH_M + mecoTarget!.altM,
-          mecoState.vh,
-          maxBurnS,
-          peg,
-          mecoState.vr,
-        );
-        pegSolveT = t;
-      }
-      const guided = peg?.ok
-        ? pegPitchRad(peg, t - pegSolveT)
-        : Math.atan2(velUp, Math.abs(horizSpeed));
-      const table = pitchAngleRad(profile, t);
-      const blend = Math.max(0, Math.min(1, (alt - GUIDANCE.handoverAltM) / GUIDANCE.blendM));
-      pitch = table * (1 - blend) + guided * blend;
-      engineOn = true;
-    } else if (circulariseAtM != null && isFinalStage && coreThrustLit > 0) {
-      // Direct insertion, OMS-2: coast to apoapsis, light half the burn before it (the burn is
-      // the circularising Δv there over the stage's acceleration), burn prograde to circular.
-      const vhAbs = Math.abs(horizSpeed);
-      const rA = R_EARTH_M + circulariseAtM;
-      const dvCirc = Math.max(0, Math.sqrt(MU_EARTH_M3_S2 / rA) - (r * vhAbs) / rA);
-      const burnS = (dvCirc * m) / coreThrustLit;
-      const lightNow = flownBurn
-        ? t >= flownBurn.t
-        : timeToApoapsisS(r, velUp, vhAbs) <= burnS / 2 || velUp <= 0;
-      if (!insertionBurnLit && lightNow) {
-        insertionBurnLit = true;
-        // the apogee it lights at (drag trims it on the coast); an unbound orbit keeps the target
-        if (!flownBurn && Number.isFinite(apoapsisAltM)) circulariseAtM = apoapsisAltM;
-        pushEvent('insertion_burn', profile.stages[stageIndex].name);
-      }
-      pitch = Math.atan2(velUp, vhAbs);
-      engineOn = insertionBurnLit;
-    } else if (pegLatched && isFinalStage && coreThrustLit > 0) {
-      const ve = stageIspS(profile.stages[stageIndex], alt) * G0;
-      const a = coreThrustLit / m;
-      const mdot = coreThrustLit / ve;
-      const maxBurnS = mdot > 0 ? remainingProp / mdot : 0;
-      // A lofted stage circularises at the altitude it lofted to (its apoapsis),
-      // not the nominal low target it has already climbed past.
-      const circAltM = profile.loftBoost ? Math.max(targetAltM, apoapsisAltM - 10_000) : targetAltM;
-      const rT = R_EARTH_M + circAltM;
-      const vhT = Math.sqrt(MU_EARTH_M3_S2 / rT);
-      const vhAbs = Math.abs(horizSpeed);
-
-      // Coast-to-apoapsis + relight: if apoapsis is at/above target but we're
-      // still more than half the remaining burn away from it, coast so the burn
-      // centres on apoapsis; relight when time-to-apoapsis drops to tgo/2.
-      // A lofted-boost vehicle ignites its upper stage still climbing (apoapsis
-      // ahead) and burns continuously — no coast (coasting toward apoapsis would
-      // re-create the dead at-apoapsis state the loft exists to avoid).
-      const tApo = timeToApoapsisS(r, velUp, vhAbs);
-      const tgo = peg?.ok ? peg.tgo : maxBurnS;
-      if (
-        !profile.loftBoost &&
-        !coasting &&
-        apoapsisAltM >= targetAltM &&
-        tApo > tgo / 2 + PEG.coastGuardS
-      ) {
-        coasting = true;
-      } else if (coasting && tApo <= tgo / 2) {
-        coasting = false;
-      }
-
-      if (coasting) {
-        engineOn = false;
-        pitch = lastPitch; // hold attitude, engine dark
-      } else {
-        // Major cycle: re-solve unless inside the near-burnout freeze band (the
-        // 2×2 goes singular as tgo → 0 — hold the last coefficients).
-        const frozen = peg?.ok === true && peg.tgo < PEG.freezeTgoS;
-        if (!frozen && (t - pegSolveT >= PEG.majorCycleS || !peg?.ok)) {
-          peg = pegSolve(r, velUp, vhAbs, a, ve, g, rT, vhT, maxBurnS, peg);
-          pegSolveT = t;
-        }
-        pitch = peg?.ok ? pegPitchRad(peg, t - pegSolveT) : Math.atan2(velUp, vhAbs);
-        engineOn = true;
-      }
-    } else if (stageIndex >= 0 && stageIndex < (profile.pitchTableStages ?? 0)) {
-      // A lower stage that flies its pitch table all the way (the published trajectory), not the
-      // closed-loop raise / altitude-hold.
-      pitch = pitchAngleRad(profile, t);
-      engineOn = coreThrustLit > 0;
-    } else if (profile.loftBoost && !isFinalStage && alt > GUIDANCE.handoverAltM) {
-      // Lofted boost (#416): fly near-prograde but steer the burnout GEOMETRY —
-      // keep the time-to-apoapsis near a reference so the low-TWR upper stage
-      // stages while still CLIMBING with apoapsis a useful runway ahead (not at
-      // apoapsis, and not over-lofted so the core arcs over and descends). A
-      // small feedback around prograde (±12°) keeps steering loss cosine-small.
-      const tApo = timeToApoapsisS(r, velUp, Math.max(1, Math.abs(horizSpeed)));
-      const prograde = Math.atan2(velUp, Math.max(1, Math.abs(horizSpeed)));
-      const guided = Math.max(
-        prograde - 0.21,
-        Math.min(
-          prograde + 0.21,
-          prograde + PEG.loftTApoGainRadPerS * ((profile.loftTApoRefS ?? PEG.loftTApoRefS) - tApo),
-        ),
-      );
-      const table = pitchAngleRad(profile, t);
-      const blend = Math.max(0, Math.min(1, (alt - GUIDANCE.handoverAltM) / GUIDANCE.blendM));
-      pitch = table * (1 - blend) + guided * blend;
-      engineOn = coreThrustLit > 0;
-    } else {
-      // Table (low) / heuristic (raise + adequately-powered circularise).
-      pitch = commandedPitchRad(
-        profile,
-        t,
-        alt,
-        velUp,
-        Math.abs(horizSpeed),
-        (coreThrustLit + boostThrust) / m,
-      );
-      engineOn = coreThrustLit > 0;
-    }
+    const pitch = cmd.pitchRad;
+    const engineOn = cmd.engineOn;
 
     const coreThrust = engineOn ? coreThrustLit : 0;
     const thrust = coreThrust + boostThrust;
@@ -1433,8 +1238,8 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
             circulariseAtM = Number.isFinite(apoapsisAltM) ? apoapsisAltM : null;
           }
           if (directInsertion) {
-            peg = null; // the core's MECO solution is not the orbiter's
-            pegSolveT = -Infinity;
+            guidance.peg = null; // the core's MECO solution is not the orbiter's
+            guidance.pegSolveT = -Infinity;
           }
         }
       }

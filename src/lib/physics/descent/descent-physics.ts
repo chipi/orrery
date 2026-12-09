@@ -38,10 +38,14 @@ import {
 import { ATM_PROFILE, interpAtm } from './descent-atmosphere-tables';
 // Powered-descent throttle law now lives in the kernel SYSTEMS layer (ADR-087).
 import { poweredDescentThrottle } from '../systems/powered-descent';
+// Entry range control (the bank solve and the lift-up hold) lives there too (ADR-087, 2026-12-09).
+import {
+  entryBankCos as entryBankCosAt,
+  holdsLiftUpThroughPulse,
+  solveRangeControlBank,
+} from '../systems/entry-guidance';
 
 const DEG2RAD = Math.PI / 180;
-/** Above this entry speed (m/s) an Earth entry is a lunar return (~11 km/s), not a LEO one (~7.8). */
-const LUNAR_RETURN_ENTRY_MS = 9_000;
 
 // ─── Types ──────────────────────────────────────────────────────────
 
@@ -733,10 +737,8 @@ export function integrateDescent(
         // the chute γ still integrates as a ballistic falling body, just with no lift term.
         const isLiftingBody =
           phase.kind === 'ballistic_entry' || phase.kind === 'aeroshell_descent';
-        // A lunar-return entry holds lift up until its first deceleration pulse is past, then flies
-        // the commanded bank (Apollo's entry guidance); an orbital-speed entry banks from the start.
-        const pulsePast = peakDecel.g > 2 && curDecelG < peakDecel.g * 0.9;
-        const bankCos = holdLiftUp && !pulsePast ? 1 : entryBankCos;
+        // The entry computer: lift held up through a lunar return's first pulse, then the bank.
+        const bankCos = entryBankCosAt(holdLiftUp, peakDecel.g, curDecelG, entryBankCos);
         const lift = isLiftingBody ? liftBonus * drag * bankCos : 0; // L = (L/D)·D, bank-scaled
         const dGammaDt =
           (g * cosG - lift / Math.max(1, mass) - (v * v * cosG) / (bodyRadiusM + h)) /
@@ -875,49 +877,20 @@ export function integrateDescent(
 }
 
 /**
- * Guided range-control entry (#29 · ADR-088). The entry computer's real job: solve the constant
- * bank angle that lands a lifting capsule at its `targetDownrangeKm`, then fly that trajectory.
- * Downrange is monotone in the vertical lift fraction cos(bank) — full lift-up flies the farthest
- * (long shallow skim), lift-down digs in short — so a bisection converges without per-case tuning.
- * The Lab's range-control card runs this same solve (`descent/capsule-entry`, ADR-088 Phase 0d).
- * If the target sits outside the reachable footprint it clamps to the nearest edge and flags it.
+ * Guided range-control entry (#29 · ADR-088): the entry computer (systems/entry-guidance) solves
+ * the constant bank that lands the capsule at its `targetDownrangeKm` by flying this integrator,
+ * then this flies that trajectory. The Lab's range-control card runs the same solve
+ * (`descent/capsule-entry`, ADR-088 Phase 0d).
  */
 function integrateGuidedDescent(profile: DescentProfile, opts: DescentOptions): DescentSummary {
-  const target = profile.targetDownrangeKm ?? 0;
-  const holdLiftUpThroughPulse = profile.entryState.velocityMs > LUNAR_RETURN_ENTRY_MS;
+  const holdLiftUpThroughPulse = holdsLiftUpThroughPulse(profile.entryState.velocityMs);
   const run = (u: number): DescentSummary =>
     integrateDescent(profile, { ...opts, entryBankCos: u, holdLiftUpThroughPulse });
-  const rMinus = run(-1).landingDownrangeKm;
-  const rPlus = run(1).landingDownrangeKm;
-  const footLo = Math.min(rMinus, rPlus);
-  const footHi = Math.max(rMinus, rPlus);
-  // M4 guard — no steering authority. A profile that carries a `targetDownrangeKm` but has no
-  // effective lift (liftToDragRatio absent/0, or a SUPER-CIRCULAR arrival where the γ/lift
-  // integration is disabled — the Mars/lunar case, #29) has a ~zero-width footprint: bank does
-  // nothing. Don't pretend to guide it — fly the nominal descent and flag targetReachable=false.
-  const STEERABLE_KM = 20;
-  if (footHi - footLo < STEERABLE_KM) {
-    return { ...run(1), guidance: { entryBankCos: 1, targetReachable: false } };
-  }
-  const increasing = rPlus >= rMinus;
-  const reachable = target >= footLo && target <= footHi;
-  const clamped = Math.max(footLo, Math.min(footHi, target));
-  let lo = -1;
-  let hi = 1;
-  let mid = 0;
-  let res = run(0);
-  for (let i = 0; i < 28; i += 1) {
-    mid = (lo + hi) / 2;
-    res = run(mid);
-    if (res.landingDownrangeKm < clamped === increasing) lo = mid;
-    else hi = mid;
-  }
-  // M3 guard — residual check. The bisection ASSUMES range is monotone in cos(bank); if a future
-  // profile breaks that mid-curve the solve returns a wrong bank with no other symptom. Only claim
-  // the target was reached if we actually landed near it (a converged solve misses by ~0 km; a
-  // monotonicity break misses by hundreds). 50 km is well above convergence + the ±30 km test band.
-  const converged = Math.abs(res.landingDownrangeKm - clamped) <= 50;
-  return { ...res, guidance: { entryBankCos: mid, targetReachable: reachable && converged } };
+  const s = solveRangeControlBank(profile.targetDownrangeKm ?? 0, run);
+  return {
+    ...s.result,
+    guidance: { entryBankCos: s.entryBankCos, targetReachable: s.targetReachable },
+  };
 }
 
 /** The last hop of a bounce series (m): below this the ball reads as rolling. */

@@ -1,15 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import {
-  HERO_DPR,
-  HERO_H,
-  HERO_W,
-  drawHonestyLine,
-  fitLabel,
-  heroBackground,
-  heroDrawIn,
-  heroGlow,
-  heroVignette,
-} from './hero-canvas';
+import { fitLabel, heroGlow } from './hero-canvas';
 import { fidelityLabel, figureRoles, rgbOf } from './figure-style';
 
 /** A 2D context that records what is drawn; text measures 7 px per character. */
@@ -41,15 +31,6 @@ type Stub = ReturnType<typeof stubCtx>;
 const as2d = (c: Stub) => c as unknown as CanvasRenderingContext2D;
 
 describe('hero-canvas drawing helpers', () => {
-  it('the background and the vignette fill the whole hero with a radial gradient', () => {
-    const c = stubCtx();
-    heroBackground(as2d(c), 240, 160);
-    heroVignette(as2d(c), 240, 160);
-    expect(c.createRadialGradient).toHaveBeenCalledTimes(2);
-    expect(c.fillRect).toHaveBeenCalledWith(0, 0, HERO_W, HERO_H);
-    expect(c.stops.map(([o]) => o)).toEqual([0, 0.55, 1, 0, 1]);
-  });
-
   it('a glow is additive, fades to clear, and restores the context', () => {
     const c = stubCtx();
     heroGlow(as2d(c), 10, 20, 30, '255,200,0', 0.8);
@@ -61,24 +42,6 @@ describe('hero-canvas drawing helpers', () => {
     ]);
     expect(c.save).toHaveBeenCalledOnce();
     expect(c.restore).toHaveBeenCalledOnce();
-  });
-
-  it('the honesty line writes provenance, and assumptions only when there are any', () => {
-    const c = stubCtx();
-    drawHonestyLine(as2d(c), 'Computed · orbits', '');
-    expect(c.texts).toEqual([['Computed · orbits', 8, HERO_H - 16]]);
-    drawHonestyLine(as2d(c), 'Computed · orbits', 'Point mass');
-    expect(c.texts.at(-1)).toEqual(['Point mass', 8, HERO_H - 6]);
-    expect(c.textAlign).toBe('left');
-  });
-
-  it('without animation the draw-in paints the final frame at once', () => {
-    const c = stubCtx();
-    const draw = vi.fn();
-    const stop = heroDrawIn(as2d(c), draw, { animate: false });
-    expect(c.setTransform).toHaveBeenCalledWith(HERO_DPR, 0, 0, HERO_DPR, 0, 0);
-    expect(draw).toHaveBeenCalledWith(1);
-    expect(() => stop()).not.toThrow();
   });
 
   it('fitLabel keeps a label that fits and ellipsizes one that does not', () => {

@@ -61,6 +61,17 @@ export function fmtQuantity(
  */
 export const ltr = (s: string): string => `⁦${s}⁩`;
 
+/**
+ * Isolate every number with its unit inside a finished sentence, for canvas text that a figure
+ * draws in the page's direction: in Arabic, "Venus 10°" and "Entry, 5.55 d" otherwise reorder to
+ * "°10" and "d 5.55" (the unit often comes from the message template, not the parameter).
+ */
+const NUMBER_WITH_UNIT = new RegExp(
+  '[-\\u2212]?\\d(?:[\\d.,\\u00a0\\u202f]*\\d)?(?:[ \\u00a0]?(?:°|km/s|km|min|d|g)(?!\\p{L}))?',
+  'gu',
+);
+export const ltrNumbers = (s: string): string => s.replace(NUMBER_WITH_UNIT, ltr);
+
 /** The kernel's ASCII unit as a reader sees it: m/s2 -> m/s², km2/s2 -> km²/s². */
 export const prettyUnit = (unit: string): string =>
   unit.replace('km2/s2', 'km²/s²').replace('m/s2', 'm/s²');

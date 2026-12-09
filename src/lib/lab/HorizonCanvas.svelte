@@ -13,7 +13,7 @@
   import { fidelityLabel, figureRoles, rgbOf } from './figure-style';
   import { mountScene, sceneFont, type Scene, type SceneSize } from './hero-canvas';
   import { drawSun } from './figure-glyphs';
-  import { fmtNumber, ltr } from './figure-format';
+  import { fmtNumber, ltr, ltrNumbers } from './figure-format';
   import { placeLabel, type Box } from './curve-scene';
   import FigureFrame from './FigureFrame.svelte';
 
@@ -121,7 +121,7 @@
       ctx.moveTo(L, Y(a));
       ctx.lineTo(R, Y(a));
       ctx.stroke();
-      ctx.fillText(deg(a), L + 2, Y(a) - 1);
+      ctx.fillText(ltrNumbers(deg(a)), L + 2, Y(a) - 1);
     }
     // azimuth ticks every 10°, numbered every 30°, the cardinal points named
     const cardinal: Record<number, string> = {
@@ -146,7 +146,7 @@
         ctx.fillText(cardinal[n], x, bottom + 6);
       } else if (n % 30 === 0 && !narrow) {
         ctx.fillStyle = r.textDim;
-        ctx.fillText(deg(n), x, bottom + 6);
+        ctx.fillText(ltrNumbers(deg(n)), x, bottom + 6);
       }
     }
     // the bodies in the window: the Sun, the Moon, the planets; the chosen one last, named
@@ -172,8 +172,9 @@
         ctx.arc(x, y, b.id === figure.target ? 5 : b.id === 'moon' ? 6 : 3.5, 0, Math.PI * 2);
         ctx.fill();
       }
-      const name =
-        b.id === figure.target ? `${planetName} ${deg(b.altDeg)}` : t(`lab.body.${b.id}`);
+      const name = ltrNumbers(
+        b.id === figure.target ? `${planetName} ${deg(b.altDeg)}` : t(`lab.body.${b.id}`),
+      );
       const tw = ctx.measureText(name).width + 4;
       const box = placeLabel({ x, y }, tw, 14, bounds, taken);
       if (box) {

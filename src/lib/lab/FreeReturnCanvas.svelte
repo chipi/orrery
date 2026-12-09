@@ -13,7 +13,7 @@
   import { fidelityLabel, figureRoles, rgbOf } from './figure-style';
   import { mountScene, sceneFont, type Scene, type SceneSize } from './hero-canvas';
   import { drawEarth } from './figure-glyphs';
-  import { fmtNumber, ltr } from './figure-format';
+  import { fmtNumber, ltr, ltrNumbers } from './figure-format';
   import { placeLabel, type Box } from './curve-scene';
   import FigureFrame from './FigureFrame.svelte';
 
@@ -79,7 +79,8 @@
     ctx.fillRect(0, 0, w, sz.h);
     ctx.font = sceneFont(11);
     const taken: Box[] = [];
-    const label = (text: string, p: { x: number; y: number }, color: string): void => {
+    const label = (raw: string, p: { x: number; y: number }, color: string): void => {
+      const text = ltrNumbers(raw);
       const b = placeLabel(p, ctx.measureText(text).width + 6, 15, bounds, taken);
       if (!b) return;
       ctx.fillStyle = 'rgba(4,4,12,0.78)'; // a3-keep: Lab figure ground under a direct label

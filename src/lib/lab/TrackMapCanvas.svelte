@@ -12,7 +12,7 @@
   import { getLocale } from '$lib/paraglide/runtime';
   import { fidelityLabel, figureRoles, rgbOf } from './figure-style';
   import { mountScene, sceneFont, type Scene, type SceneSize } from './hero-canvas';
-  import { fmtNumber, ltr } from './figure-format';
+  import { fmtNumber, ltr, ltrNumbers } from './figure-format';
   import { LAND } from './land.data';
   import { drawSun } from './figure-glyphs';
   import FigureFrame from './FigureFrame.svelte';
@@ -151,7 +151,8 @@
     cy: number,
     pr: number,
     r: ReturnType<typeof figureRoles>,
-  ): void {
+    colW: number,
+  ): number {
     const turn = (tMin: number): number =>
       period > 0 ? (figure.shiftDeg * tMin * Math.PI) / (180 * period) : 0;
     const ray = (a: number, r0: number, r1: number): void => {
@@ -201,17 +202,35 @@
     ctx.closePath();
     ctx.fill();
     // the title above and the caption below, centred on the disc but kept inside the canvas
+    const W = ctx.canvas.width / (ctx.getTransform().a || 1);
     const inside = (text: string, y: number): void => {
       const tw = ctx.measureText(text).width;
-      const W = ctx.canvas.width / (ctx.getTransform().a || 1);
       ctx.fillText(text, Math.max(4 + tw / 2, Math.min(W - 4 - tw / 2, cx)), y);
     };
     ctx.fillStyle = r.textDim;
     ctx.textBaseline = 'bottom';
     inside(t('lab.fig.polar-title'), cy - pr - 8);
+    // the caption wraps to the disc's column, so the legend beside it keeps its width
     ctx.fillStyle = r.ink;
     ctx.textBaseline = 'top';
-    inside(t('lab.fig.polar-node'), cy + pr + 6);
+    const lines = wrapWords(ctx, t('lab.fig.polar-node'), colW);
+    lines.forEach((line, i) => inside(line, cy + pr + 6 + i * 15));
+    return lines.length * 15;
+  }
+
+  /** Words into lines no wider than maxW (a single long word keeps its own line). */
+  function wrapWords(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
+    const lines: string[] = [];
+    let line = '';
+    for (const word of text.split(' ')) {
+      const next = line ? `${line} ${word}` : word;
+      if (line && ctx.measureText(next).width > maxW) {
+        lines.push(line);
+        line = word;
+      } else line = next;
+    }
+    lines.push(line);
+    return lines;
   }
 
   function draw(ctx: CanvasRenderingContext2D, sz: SceneSize, progress: number): void {
@@ -281,7 +300,7 @@
       if (lon % labelStep !== 0) continue;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      ctx.fillText(lonText(lon), X(lon), m.y + mapH + 3);
+      ctx.fillText(ltrNumbers(lonText(lon)), X(lon), m.y + mapH + 3);
     }
     for (let lat = -60; lat <= 60; lat += 30) {
       ctx.beginPath();
@@ -294,10 +313,10 @@
         ctx.fillRect(m.x + 1, Y(lat) - 7, ctx.measureText(latText(lat)).width + 6, 14);
         ctx.fillStyle = r.textDim;
         ctx.textAlign = 'left';
-        ctx.fillText(latText(lat), m.x + 4, Y(lat));
+        ctx.fillText(ltrNumbers(latText(lat)), m.x + 4, Y(lat));
       } else {
         ctx.textAlign = 'right';
-        ctx.fillText(latText(lat), m.x - 3, Y(lat));
+        ctx.fillText(ltrNumbers(latText(lat)), m.x - 3, Y(lat));
       }
     }
     ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.4)`;
@@ -380,21 +399,20 @@
 
     // the view from above the North Pole: beside the legend when wide, under it when narrow
     const pr = narrow ? Math.min(64, (w - 40) / 4) : Math.min(62, mapH * 0.3);
-    // the polar view's column: the disc, or its title or caption when one is wider
-    const capW = Math.max(
-      ...['lab.fig.polar-title', 'lab.fig.polar-node'].map((k) => ctx.measureText(t(k)).width),
-    );
+    // the polar view's column: the disc's width; its caption wraps inside it, its title may be wider
+    const colW = narrow ? w - 16 : pr * 2 + 24;
+    const titleW = ctx.measureText(t('lab.fig.polar-title')).width;
+    const capH = wrapWords(ctx, t('lab.fig.polar-node'), colW).length * 15;
     const polarY = m.y + mapH + 42 + pr; // its centre when wide
-    // the room the polar view takes beside a legend line at height yy: its title and caption
-    // are wider than the disc, the disc only where it is
+    // the room the polar view takes beside a legend line at height yy
     const polarW = (yy: number): number => {
-      if (narrow || yy > polarY + pr + 24) return 0;
-      const inText = yy < polarY - pr - 2 || yy > polarY + pr - 2;
-      return inText ? Math.max(pr * 2 + 40, capW + 16) : pr * 2 + 40;
+      if (narrow || yy > polarY + pr + 10 + capH) return 0;
+      return yy < polarY - pr - 2 ? Math.max(pr * 2 + 40, titleW + 16) : pr * 2 + 40;
     };
 
     // under the map: the limits, the crossings, the footprint; a line too long wraps at a space
-    const say = (text: string, x: number, y0: number): number => {
+    const say = (raw: string, x: number, y0: number): number => {
+      const text = ltrNumbers(raw);
       let line = '';
       let yy = y0;
       for (const word of text.split(' ')) {
@@ -457,8 +475,8 @@
     }
     const legendEnd = y;
     const pc = narrow ? { x: w / 2, y: legendEnd + 26 + pr } : { x: w - 10 - pr - 14, y: polarY };
-    polar(ctx, pc.x, pc.y, pr, r);
-    y = Math.max(legendEnd, pc.y + pr + 26);
+    const polarCapH = polar(ctx, pc.x, pc.y, pr, r, colW);
+    y = Math.max(legendEnd, pc.y + pr + 12 + polarCapH);
     ctx.globalAlpha = 1;
     // the canvas grows to the legend's wrapped height, plus the scrub's 48 px under it
     const fit = w / (y + 48);

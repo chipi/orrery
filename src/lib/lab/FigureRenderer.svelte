@@ -105,6 +105,18 @@
   {:then { default: Fig }}
     <Fig {figure} {t} {ariaLabelKey} />
   {/await}
+{:else if figure.kind === 'free-return'}
+  {#await import('./FreeReturnCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
+  {/await}
+{:else if figure.kind === 'horizon-view'}
+  {#await import('./HorizonCanvas.svelte')}
+    <div class="figure-loading" aria-hidden="true"></div>
+  {:then { default: Fig }}
+    <Fig {figure} {t} {ariaLabelKey} {hideAssumptions} />
+  {/await}
 {:else if figure.kind === 'sky-chart' && figure.planetXY}
   {#await import('./ElongationCanvas.svelte')}
     <div class="figure-loading" aria-hidden="true"></div>

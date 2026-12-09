@@ -1004,14 +1004,56 @@ describe('G7 observe-the-sky · elongation + the inner/outer split', () => {
     void dec;
   });
 
-  it('the G7 ladder is 4 rungs: elongation → its eccentric limit → retrograde → altitude', () => {
+  it('the G7 ladder is 5 rungs: elongation → its eccentric limit → retrograde → altitude → dusk', () => {
     const g = GOALS.get('observe-the-sky')!;
     expect(g.path.map((s) => s.formulaId)).toEqual([
       'planet-elongation',
       'max-elongation',
       'retrograde-motion',
       'planet-altitude',
+      'planet-at-dusk',
     ]);
+  });
+
+  it('the planet at dusk is the ephemeris placement at civil dusk, and says when it is down', () => {
+    const r = REGISTRY.get('planet-at-dusk')!.compute({
+      planet: 'venus',
+      dateIso: '2026-08-30',
+      latitudeDeg: 40,
+    });
+    const f = r.figure as {
+      side: string;
+      timeIso: string;
+      sunAltDeg: number;
+      bodies: { id: string; altDeg: number; azDeg: number }[];
+    };
+    // Venus an evening star (greatest eastern elongation 2026-08-15): low in the west-southwest
+    // from 40° N (measured 10.3° at azimuth 245°, 19:04 UTC at longitude 0°)
+    expect(r.status.ok).toBe(true);
+    expect(f.side).toBe('evening');
+    const venus = f.bodies.find((b) => b.id === 'venus')!;
+    expect(venus.altDeg).toBeGreaterThan(5);
+    expect(venus.altDeg).toBeLessThan(15);
+    expect(venus.azDeg).toBeGreaterThan(225);
+    expect(venus.azDeg).toBeLessThan(270);
+    // the Sun at civil dusk, within the 2-minute search step
+    const sun = f.bodies.find((b) => b.id === 'sun')!;
+    expect(Math.abs(sun.altDeg - f.sunAltDeg)).toBeLessThan(0.5);
+    // the same apparition rides much higher from the southern hemisphere (measured 38.2°)
+    const south = REGISTRY.get('planet-at-dusk')!.compute({
+      planet: 'venus',
+      dateIso: '2026-08-30',
+      latitudeDeg: -33,
+    }).values.altitudeDeg.value;
+    expect(south).toBeGreaterThan(30);
+    // Mercury that evening is under the horizon: fail-honest, the figure still drawn
+    const merc = REGISTRY.get('planet-at-dusk')!.compute({
+      planet: 'mercury',
+      dateIso: '2026-08-30',
+      latitudeDeg: 40,
+    });
+    expect(merc.status.ok).toBe(false);
+    expect(merc.figure).toBeDefined();
   });
 });
 

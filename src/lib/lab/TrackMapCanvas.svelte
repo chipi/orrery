@@ -14,6 +14,7 @@
   import { mountScene, sceneFont, type Scene, type SceneSize } from './hero-canvas';
   import { fmtNumber, ltr } from './figure-format';
   import { LAND } from './land.data';
+  import { drawSun } from './figure-glyphs';
   import FigureFrame from './FigureFrame.svelte';
 
   type GT = Extract<FigureSpec, { kind: 'ground-track' }>;
@@ -48,6 +49,39 @@
     return track[i] ?? { tMin: 0, latDeg: 0, lonDeg: 0 };
   });
   const lap = $derived(period > 0 ? Math.min(3, Math.floor(tShow / period) + 1) : 1);
+  // the Sun's sub-point at the slider's time, between its 10-minute samples
+  const sunAt = $derived.by(() => {
+    const s = figure.sun ?? [];
+    if (s.length === 0) return null;
+    const j = Math.max(
+      1,
+      s.findIndex((p) => p.tMin >= tShow),
+    );
+    const a = s[Math.min(j, s.length - 1) - 1];
+    const b = s[Math.min(j, s.length - 1)];
+    const u =
+      b.tMin === a.tMin ? 0 : Math.max(0, Math.min(1, (tShow - a.tMin) / (b.tMin - a.tMin)));
+    const dLon = ((b.lonDeg - a.lonDeg + 540) % 360) - 180;
+    return {
+      latDeg: a.latDeg + (b.latDeg - a.latDeg) * u,
+      lonDeg: ((((a.lonDeg + dLon * u + 180) % 360) + 360) % 360) - 180,
+    };
+  });
+  const clock = $derived(
+    figure.startIso
+      ? new Date(Date.parse(figure.startIso) + Math.round(tShow) * 60_000).toISOString()
+      : null,
+  );
+  const passText = $derived.by(() => {
+    const o = figure.observer;
+    if (!o) return '';
+    return o.passTMin !== undefined
+      ? t('lab.fig.model-pass', {
+          min: fmtNumber(o.passTMin, locale),
+          elev: fmtNumber(Math.round(o.maxElevDeg ?? 0), locale),
+        })
+      : t('lab.fig.model-no-pass', { elev: fmtNumber(figure.passMinElevDeg ?? 10, locale) });
+  });
 
   const title = $derived(t('lab.fig.gtrack-title'));
   const provenanceText = $derived(
@@ -62,6 +96,9 @@
   const readouts = $derived([
     { label: t('lab.f.gtrack.shift'), value: ltr(`${fmtNumber(figure.shiftDeg, locale)}°`) },
     { label: t('lab.fig.minutes-in'), value: ltr(fmtNumber(Math.round(tShow), locale)) },
+    ...(clock
+      ? [{ label: 'UTC', value: ltr(`${clock.slice(0, 10)} ${clock.slice(11, 16)}`) }]
+      : []),
     { label: t('lab.axis.latitude'), value: ltr(latText(at.latDeg)) },
     { label: t('lab.axis.longitude'), value: ltr(lonText(at.lonDeg)) },
   ]);
@@ -75,7 +112,9 @@
               `${t('lab.fig.lap', { n: k + 1 })} ${t('lab.fig.crosses-north', { lon: lonText(lon) })}`,
           ),
           t('lab.fig.lat-limit', { i: fmtNumber(figure.inclinationDeg, locale) }),
+          passText,
         ]
+          .filter(Boolean)
           .map((x) => x.replace(/\.$/, ''))
           .join('. '),
   );
@@ -208,6 +247,27 @@
       ctx.fill();
       ctx.stroke();
     }
+    // night at the slider's time: the terminator is where the Sun is on the horizon, tan(lat) =
+    // −cos(lon − λ☉)/tan(δ☉); the dark side runs to the pole the Sun is away from
+    if (sunAt) {
+      const dec = Math.sign(sunAt.latDeg || 1) * Math.max(0.1, Math.abs(sunAt.latDeg)) * R;
+      const pole = sunAt.latDeg < 0 ? 90 : -90;
+      ctx.fillStyle = 'rgba(0,0,8,0.42)'; // a3-keep: the night side over a map (theme-independent shade)
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(m.x, m.y, mapW, mapH);
+      ctx.clip();
+      ctx.beginPath();
+      ctx.moveTo(X(-180), Y(pole));
+      for (let lon = -180; lon <= 180; lon += 2) {
+        const lat = Math.atan(-Math.cos((lon - sunAt.lonDeg) * R) / Math.tan(dec)) / R;
+        ctx.lineTo(X(lon), Y(lat));
+      }
+      ctx.lineTo(X(180), Y(pole));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
     // the graticule, labelled on the left and the bottom
     const labelStep = narrow ? 90 : 60;
     ctx.strokeStyle = `rgba(${rgbOf(r.text)},0.12)`;
@@ -302,19 +362,44 @@
     ctx.beginPath();
     ctx.arc(X(lo0), Y(at.latDeg), 5, 0, Math.PI * 2);
     ctx.fill();
+    // the point under the Sun, and you
+    if (sunAt) drawSun(ctx, X(sunAt.lonDeg), Y(sunAt.latDeg), 5);
+    const you = figure.observer;
+    if (you) {
+      const ox = X(you.lonDeg);
+      const oy = Y(you.latDeg);
+      ctx.strokeStyle = r.warm;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(ox - 5, oy - 5);
+      ctx.lineTo(ox + 5, oy + 5);
+      ctx.moveTo(ox + 5, oy - 5);
+      ctx.lineTo(ox - 5, oy + 5);
+      ctx.stroke();
+    }
 
     // the view from above the North Pole: beside the legend when wide, under it when narrow
     const pr = narrow ? Math.min(64, (w - 40) / 4) : Math.min(62, mapH * 0.3);
-    const polarW = narrow ? 0 : pr * 2 + 40;
+    // the polar view's column: the disc, or its title or caption when one is wider
+    const capW = Math.max(
+      ...['lab.fig.polar-title', 'lab.fig.polar-node'].map((k) => ctx.measureText(t(k)).width),
+    );
+    const polarY = m.y + mapH + 42 + pr; // its centre when wide
+    // the room the polar view takes beside a legend line at height yy: its title and caption
+    // are wider than the disc, the disc only where it is
+    const polarW = (yy: number): number => {
+      if (narrow || yy > polarY + pr + 24) return 0;
+      const inText = yy < polarY - pr - 2 || yy > polarY + pr - 2;
+      return inText ? Math.max(pr * 2 + 40, capW + 16) : pr * 2 + 40;
+    };
 
     // under the map: the limits, the crossings, the footprint; a line too long wraps at a space
     const say = (text: string, x: number, y0: number): number => {
-      const maxW = w - x - 6 - polarW;
       let line = '';
       let yy = y0;
       for (const word of text.split(' ')) {
         const next = line ? `${line} ${word}` : word;
-        if (line && ctx.measureText(next).width > maxW) {
+        if (line && ctx.measureText(next).width > w - x - 6 - polarW(yy)) {
           ctx.fillText(line, x, yy);
           line = word;
           yy += 15;
@@ -353,10 +438,25 @@
       locale,
     )} km)`;
     y = say(`${fp} ${fpNums}`, m.x + 14, y);
+    if (sunAt) {
+      drawSun(ctx, m.x + 4, y, 4);
+      ctx.fillStyle = r.text;
+      y = say(t('lab.fig.night-legend'), m.x + 14, y);
+    }
+    if (you) {
+      ctx.strokeStyle = r.warm;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(m.x, y - 4);
+      ctx.lineTo(m.x + 8, y + 4);
+      ctx.moveTo(m.x + 8, y - 4);
+      ctx.lineTo(m.x, y + 4);
+      ctx.stroke();
+      ctx.fillStyle = r.text;
+      y = say(`${passText} ${t('lab.fig.model-not-iss')}`, m.x + 14, y);
+    }
     const legendEnd = y;
-    const pc = narrow
-      ? { x: w / 2, y: legendEnd + 26 + pr }
-      : { x: w - 10 - pr - 14, y: m.y + mapH + 42 + pr };
+    const pc = narrow ? { x: w / 2, y: legendEnd + 26 + pr } : { x: w - 10 - pr - 14, y: polarY };
     polar(ctx, pc.x, pc.y, pr, r);
     y = Math.max(legendEnd, pc.y + pr + 26);
     ctx.globalAlpha = 1;

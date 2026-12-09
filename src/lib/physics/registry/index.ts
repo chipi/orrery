@@ -72,7 +72,13 @@ import {
   launchAzimuth,
 } from './choose-orbit';
 import { groundTrackShift, visibilityWindow, issPass } from './iss';
-import { planetElongation, maxElongation, retrogradeMotion, planetAltitude } from './observe-sky';
+import {
+  planetElongation,
+  maxElongation,
+  retrogradeMotion,
+  planetAltitude,
+  planetAtDusk,
+} from './observe-sky';
 
 export {
   tsiolkovsky,
@@ -135,7 +141,13 @@ export {
   launchAzimuth,
 } from './choose-orbit';
 export { groundTrackShift, visibilityWindow, issPass } from './iss';
-export { planetElongation, maxElongation, retrogradeMotion, planetAltitude } from './observe-sky';
+export {
+  planetElongation,
+  maxElongation,
+  retrogradeMotion,
+  planetAltitude,
+  planetAtDusk,
+} from './observe-sky';
 
 /** All registered formulas, keyed by id. Add a formula in exactly one place. */
 export const REGISTRY: Registry = new Map<string, FormulaDef>([
@@ -204,6 +216,7 @@ export const REGISTRY: Registry = new Map<string, FormulaDef>([
   [maxElongation.id, maxElongation],
   [retrogradeMotion.id, retrogradeMotion],
   [planetAltitude.id, planetAltitude],
+  [planetAtDusk.id, planetAtDusk],
 ]);
 
 /** Default input record for a formula (drives a first compute / the invariant tests). */

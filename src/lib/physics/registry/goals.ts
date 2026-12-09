@@ -1075,6 +1075,7 @@ export const observeTheSky: Goal = {
     { formulaId: 'max-elongation', narrativeKey: 'lab.goal.g7.max' },
     { formulaId: 'retrograde-motion', narrativeKey: 'lab.goal.g7.retro' },
     { formulaId: 'planet-altitude', narrativeKey: 'lab.goal.g7.alt' },
+    { formulaId: 'planet-at-dusk', narrativeKey: 'lab.goal.g7.dusk' },
   ],
   connection: {
     whyKey: 'lab.conn.g7.why',

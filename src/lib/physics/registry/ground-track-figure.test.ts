@@ -8,9 +8,13 @@ type Fig = {
   footprintDeg: number;
   nodesDeg: number[];
   track: { tMin: number; latDeg: number; lonDeg: number }[];
+  startIso: string;
+  sun: { tMin: number; latDeg: number; lonDeg: number }[];
+  observer: { latDeg: number; lonDeg: number; passTMin?: number; maxElevDeg?: number };
 };
+const CLOCK = { startIso: '2026-12-21', startUtcH: 12, latitudeDeg: 40, longitudeDeg: -74 };
 // ISS: inclination 51.6397° (R12), period 92.9 min (R18)
-const iss = groundTrackShift.compute({ periodMin: 92.9, inclinationDeg: 51.6397 })
+const iss = groundTrackShift.compute({ periodMin: 92.9, inclinationDeg: 51.6397, ...CLOCK })
   .figure as unknown as Fig;
 
 describe('the ground-track figure', () => {
@@ -36,6 +40,41 @@ describe('the ground-track figure', () => {
     expect(iss.altitudeKm).toBeGreaterThan(415);
     expect(iss.altitudeKm).toBeLessThan(430);
     expect(iss.footprintDeg).toBeCloseTo(20.3, 1);
+  });
+
+  it('the Sun at the December solstice noon UTC stands over the Tropic of Capricorn near 0°', () => {
+    expect(iss.startIso).toBe('2026-12-21T12:00:00.000Z');
+    const s0 = iss.sun[0];
+    expect(s0.tMin).toBe(0);
+    expect(s0.latDeg).toBeCloseTo(-23.44, 1);
+    // the equation of time near the solstice is about +2 min: the sub-point sits ~0.5° west of 0°
+    expect(Math.abs(s0.lonDeg)).toBeLessThan(1.5);
+    // an hour later it has moved 15° west
+    const s60 = iss.sun.find((s) => s.tMin === 60)!;
+    expect(s60.lonDeg - s0.lonDeg).toBeCloseTo(-15, 0);
+  });
+
+  it('your location: a pass when the track comes 10° up, none from beyond its reach', () => {
+    // the first lap's northward arc runs up through the Atlantic toward 40° N; a point on it passes
+    const on = iss.track.find((p) => p.tMin === 20)!;
+    const near = groundTrackShift.compute({
+      periodMin: 92.9,
+      inclinationDeg: 51.6397,
+      ...CLOCK,
+      latitudeDeg: on.latDeg,
+      longitudeDeg: on.lonDeg,
+    }).figure as unknown as Fig;
+    expect(near.observer.passTMin).toBeLessThanOrEqual(20);
+    expect(near.observer.maxElevDeg).toBeGreaterThan(80);
+    // the North Pole is out of a 51.6° orbit's view: no pass
+    const pole = groundTrackShift.compute({
+      periodMin: 92.9,
+      inclinationDeg: 51.6397,
+      ...CLOCK,
+      latitudeDeg: 89,
+      longitudeDeg: 0,
+    }).figure as unknown as Fig;
+    expect(pole.observer.passTMin).toBeUndefined();
   });
 
   it('longitudes stay in [-180, 180]', () => {

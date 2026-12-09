@@ -5,6 +5,8 @@ import { parseTleBlock } from '../satellite/tle';
 import { nextPassForTle } from '../satellite';
 import { MU_EARTH_KM3_S2, R_EARTH_KM } from '../util/constants';
 import { SIDEREAL_DAY_MIN } from './shared';
+import { skyPosition } from '../ephemeris';
+import { gmstRadians } from '../ephemeris/earth-sidereal';
 
 // ─── Family B / G9 "Catch the ISS" — track a satellite ───────────────────────
 
@@ -15,7 +17,26 @@ import { SIDEREAL_DAY_MIN } from './shared';
  * track itself is a sine: latitude swings between ±the inclination (±51.6° for the ISS), which is
  * why it reaches the latitudes it does and no further.
  */
-export const groundTrackShift: FormulaDef<{ periodMin: number; inclinationDeg: number }> = {
+/** A pass counts when the satellite climbs this high (deg) — the same bar the iss-pass card uses. */
+const PASS_MIN_ELEV_DEG = 10;
+
+const wrapLon = (lon: number): number => ((((lon + 180) % 360) + 360) % 360) - 180;
+
+/** The point under the Sun (deg): its declination, and its right ascension less sidereal time. */
+function subsolar(date: Date): { latDeg: number; lonDeg: number } {
+  const s = skyPosition('sun', date, 0, 0);
+  const lon = s.raHours * 15 - (gmstRadians(date) * 180) / Math.PI;
+  return { latDeg: s.decDeg, lonDeg: wrapLon(lon) };
+}
+
+export const groundTrackShift: FormulaDef<{
+  periodMin: number;
+  inclinationDeg: number;
+  startIso: string;
+  startUtcH: number;
+  latitudeDeg: number;
+  longitudeDeg: number;
+}> = {
   id: 'ground-track-shift',
   titleKey: 'lab.f.gtrack.title',
   inWordsKey: 'lab.f.gtrack.in-words',
@@ -44,9 +65,46 @@ export const groundTrackShift: FormulaDef<{ periodMin: number; inclinationDeg: n
       min: 0,
       max: 90,
     },
+    // when the first lap starts (UTC), for the Sun: day and night under the track
+    {
+      key: 'startIso',
+      labelKey: 'lab.f.gtrack.start-date',
+      units: '',
+      kind: 'date',
+      default: '2026-12-21',
+    },
+    {
+      key: 'startUtcH',
+      labelKey: 'lab.f.gtrack.start-utc',
+      units: '',
+      kind: 'number',
+      default: 12,
+      min: 0,
+      max: 23.5,
+      step: 0.5,
+    },
+    // where you are: does this model orbit come within view of you in its three laps?
+    {
+      key: 'latitudeDeg',
+      labelKey: 'lab.f.isspass.latitude',
+      units: 'deg',
+      kind: 'number',
+      default: 40,
+      min: -90,
+      max: 90,
+    },
+    {
+      key: 'longitudeDeg',
+      labelKey: 'lab.f.isspass.longitude',
+      units: 'deg',
+      kind: 'number',
+      default: -74,
+      min: -180,
+      max: 180,
+    },
   ],
   outputs: [{ key: 'shiftDeg', labelKey: 'lab.f.gtrack.shift', units: 'deg' }],
-  compute: ({ periodMin, inclinationDeg }) => {
+  compute: ({ periodMin, inclinationDeg, startIso, startUtcH, latitudeDeg, longitudeDeg }) => {
     if (
       !Number.isFinite(periodMin) ||
       !Number.isFinite(inclinationDeg) ||
@@ -80,7 +138,7 @@ export const groundTrackShift: FormulaDef<{ periodMin: number; inclinationDeg: n
     const altitudeKm = aKm - R_EARTH_KM;
     const footprintDeg = (Math.acos(Math.min(1, R_EARTH_KM / aKm)) * 180) / Math.PI;
     const iRad = (incl * Math.PI) / 180;
-    const wrap = (lon: number): number => ((((lon + 180) % 360) + 360) % 360) - 180;
+    const wrap = wrapLon;
     const track: { tMin: number; latDeg: number; lonDeg: number }[] = [];
     const laps = 3;
     for (let tMin = 0; tMin <= laps * periodMin + 1e-9; tMin += 1) {
@@ -91,6 +149,46 @@ export const groundTrackShift: FormulaDef<{ periodMin: number; inclinationDeg: n
       track.push({ tMin, latDeg: (lat * 180) / Math.PI, lonDeg: wrap(lon) });
     }
     const nodesDeg = [0, 1, 2].map((k) => wrap(-k * shift));
+
+    // The clock: lap 1 starts at the card's UTC time (the crossing's longitude stays the chosen
+    // 0°: this orbit has no epoch, so it is not the real ISS). The Sun's sub-point every 10 min.
+    const d0 = new Date(String(startIso ?? '2026-12-21'));
+    const hasClock = !Number.isNaN(d0.getTime()) && Number.isFinite(startUtcH ?? 12);
+    const startMs = hasClock
+      ? Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), d0.getUTCDate()) +
+        (startUtcH ?? 12) * 3_600_000
+      : null;
+    const sun =
+      startMs === null
+        ? undefined
+        : track
+            .filter((p) => p.tMin % 10 === 0 || p === track[track.length - 1])
+            .map((p) => ({ tMin: p.tMin, ...subsolar(new Date(startMs + p.tMin * 60_000)) }));
+    // You: the first lap that brings it PASS_MIN_ELEV_DEG up, and its highest elevation then.
+    const lat0 = latitudeDeg ?? 40;
+    const lon0 = longitudeDeg ?? -74;
+    let observer:
+      { latDeg: number; lonDeg: number; passTMin?: number; maxElevDeg?: number } | undefined;
+    if (Number.isFinite(lat0) && Number.isFinite(lon0)) {
+      const p1 = (lat0 * Math.PI) / 180;
+      const elev = (p: { latDeg: number; lonDeg: number }): number => {
+        const p2 = (p.latDeg * Math.PI) / 180;
+        const dl = ((p.lonDeg - lon0) * Math.PI) / 180;
+        const c = Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(dl);
+        const th = Math.acos(Math.max(-1, Math.min(1, c)));
+        return (Math.atan2(Math.cos(th) - R_EARTH_KM / aKm, Math.sin(th)) * 180) / Math.PI;
+      };
+      observer = { latDeg: lat0, lonDeg: wrap(lon0) };
+      for (let i = 0; i < track.length; i += 1) {
+        const e = elev(track[i]);
+        if (e < PASS_MIN_ELEV_DEG) {
+          if (observer.passTMin !== undefined) break; // the first pass is over
+          continue;
+        }
+        if (observer.passTMin === undefined) observer.passTMin = track[i].tMin;
+        observer.maxElevDeg = Math.max(observer.maxElevDeg ?? -90, e);
+      }
+    }
     return {
       values: { shiftDeg: { value: shift, units: 'deg' } },
       status: { ok: true },
@@ -107,6 +205,8 @@ export const groundTrackShift: FormulaDef<{ periodMin: number; inclinationDeg: n
         footprintDeg,
         track,
         nodesDeg,
+        ...(startMs !== null ? { startIso: new Date(startMs).toISOString(), sun } : {}),
+        ...(observer ? { observer, passMinElevDeg: PASS_MIN_ELEV_DEG } : {}),
       },
     } satisfies FormulaResult;
   },
@@ -287,7 +387,7 @@ export const issPass: FormulaDef<{
     const epochAgeDays = Math.abs(julianDay(from) - parsedTle.epochJd);
     const pass = nextPassForTle(parsedTle, from, latitudeDeg, longitudeDeg, {
       hoursAhead: 48,
-      minMaxAltDeg: 10,
+      minMaxAltDeg: PASS_MIN_ELEV_DEG,
     });
     if (!pass) {
       const values: Record<string, Quantity> = {};

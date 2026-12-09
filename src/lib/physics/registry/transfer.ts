@@ -9,6 +9,7 @@ import type { DestinationId } from '../transfer/lambert-grid.constants';
 import { geoTransferDv } from '../transfer/lambert-geocentric';
 import { phaseTimeline } from '../transfer/phase-timeline';
 import { lambertLeg3 } from '../transfer/conic-leg';
+import { solveFreeReturn, type FreeReturnSolve } from '../transfer/free-return';
 import { bodyPosition } from '../ephemeris/bodies';
 import { EPOCH_JD, moonEclipticXYKm, R_LEO } from '../transfer/lambert-geocentric-grid.constants';
 import {
@@ -480,7 +481,11 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
  * where it WILL be — the lead the figure shows. Surfaces the geocentric-Lambert kernel the Lab
  * had never exposed.
  */
-export const cislunarTransfer: FormulaDef<Record<string, never>> = {
+/** The free return's perilune height (km): a model setting, not a flown value. */
+const FREE_RETURN_PERILUNE_KM = 250;
+const freeReturnMemo = new Map<number, FreeReturnSolve>();
+
+export const cislunarTransfer: FormulaDef<{ trajectory: string }> = {
   id: 'cislunar-transfer',
   titleKey: 'lab.f.cislunar.title',
   inWordsKey: 'lab.f.cislunar.in-words',
@@ -497,13 +502,25 @@ export const cislunarTransfer: FormulaDef<Record<string, never>> = {
   tier: 5,
   prereqs: ['hohmann-transfer'],
   latex: 'a = \\tfrac12(r_{LEO}+r_{Moon}),\\quad t_{of} = \\pi\\sqrt{a^3/\\mu_\\oplus}',
-  inputs: [],
+  inputs: [
+    {
+      key: 'trajectory',
+      labelKey: 'lab.f.cislunar.trajectory',
+      units: '',
+      kind: 'enum',
+      default: 'min-energy',
+      enumValues: [
+        { value: 'min-energy', labelKey: 'lab.f.cislunar.min-energy' },
+        { value: 'free-return', labelKey: 'lab.f.cislunar.free-return' },
+      ],
+    },
+  ],
   outputs: [
     { key: 'tliKms', labelKey: 'lab.f.cislunar.tli', units: 'km/s' },
     { key: 'loiKms', labelKey: 'lab.f.cislunar.loi', units: 'km/s' },
     { key: 'tofDays', labelKey: 'lab.f.cislunar.tof', units: 'day' },
   ],
-  compute: () => {
+  compute: ({ trajectory }) => {
     const rLeo = R_LEO; // the geo-Lambert module's LEO parking radius (6578 km) — same one geoTransferDv uses
     // Self-consistent Hohmann TOF + Moon distance: the arrival distance depends on the flight
     // time (elliptical lunar orbit), and the flight time depends on the distance. Iterate to
@@ -523,6 +540,68 @@ export const cislunarTransfer: FormulaDef<Record<string, never>> = {
       if (done) break;
     }
     const tofDays = halfPeriodDays(moonDist);
+    const apollo = REFERENCE_CASES.apollo11.values;
+    if (trajectory === 'free-return') {
+      // Round the far side and home with no burn: flown in the three-body model, the Moon on a
+      // circle at the distance the minimum-energy coast meets it, the return aimed at Apollo 11's
+      // entry interface and entry angle (R3)
+      let fr = freeReturnMemo.get(moonDist);
+      if (!fr) {
+        fr = solveFreeReturn({
+          parkingRadiusKm: rLeo,
+          moonDistanceKm: moonDist,
+          periluneAltKm: FREE_RETURN_PERILUNE_KM,
+          entryInterfaceAltKm: apollo.entryInterfaceAlt.value,
+          entryAngleDeg: apollo.entryAngle.value,
+        });
+        freeReturnMemo.set(moonDist, fr);
+      }
+      if (!fr.ok) {
+        const values: Record<string, Quantity> = {};
+        return {
+          values,
+          status: { ok: false, reasonKey: 'lab.f.cislunar.err-free-return' },
+          assumptions: ['lab.assume.cr3bp'],
+        } satisfies FormulaResult;
+      }
+      // the canvas's frame: Earth-centred, the Moon at perilune on −x like the coast's meeting point
+      const flip = (p: [number, number]): [number, number] => [-p[0], -p[1]];
+      // no insertion burn: a free return never stops at the Moon
+      const values: Record<string, Quantity> = {
+        tliKms: { value: fr.injectionDvKms, units: 'km/s' },
+        tofDays: { value: fr.periluneDays, units: 'day' },
+      };
+      return {
+        values,
+        status: { ok: true },
+        assumptions: ['lab.assume.cr3bp', 'lab.assume.coplanar'],
+        figure: {
+          kind: 'free-return',
+          provenance: { fidelity: 'computed', module: 'transfer/free-return' },
+          assumptions: ['lab.assume.cr3bp'],
+          earthRadiusKm: R_EARTH_KM,
+          moonRadiusKm: R_MOON_KM,
+          moonDistanceKm: moonDist,
+          parkingRadiusKm: rLeo,
+          periluneAltKm: fr.periluneAltKm,
+          entryInterfaceAltKm: apollo.entryInterfaceAlt.value,
+          entryAngleDeg: fr.entryAngleDeg,
+          injectionDvKms: fr.injectionDvKms,
+          periluneDays: fr.periluneDays,
+          entryDays: fr.entryDays,
+          inertial: fr.inertial.map(flip),
+          rotating: fr.rotating,
+          moonAtStart: flip(fr.moonAtStart),
+          jacobiDrift: fr.jacobiDrift,
+          reference: {
+            labelKey: REFERENCE_CASES.apollo11.labelKey,
+            coastDays: apollo.translunarCoast.value,
+            tliKms: apollo.tliDv.value,
+            sources: ['R5', 'R3'],
+          },
+        },
+      } satisfies FormulaResult;
+    }
     const gt = geoTransferDv(0, tofDays);
     if (!gt.feasible) {
       const values: Record<string, Quantity> = {};

@@ -65,6 +65,7 @@
     "planet-elongation",
     "max-elongation",
     "retrograde-motion",
-    "planet-altitude"
+    "planet-altitude",
+    "planet-at-dusk"
   ]
 }

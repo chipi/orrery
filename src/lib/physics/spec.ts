@@ -318,6 +318,24 @@ export type FigureSpec = FigureBase &
         footprintDeg?: number;
         track?: { tMin: number; latDeg: number; lonDeg: number }[];
         nodesDeg?: number[];
+        // the clock (lap 1's UTC start) and the Sun's sub-point every 10 min, for day and night
+        startIso?: string;
+        sun?: { tMin: number; latDeg: number; lonDeg: number }[];
+        // you, and this model orbit's first pass at least `passMinElevDeg` up (minutes in, peak)
+        observer?: { latDeg: number; lonDeg: number; passTMin?: number; maxElevDeg?: number };
+        passMinElevDeg?: number;
+      }
+    // Horizon view (G7 rung 5): a computed placement for a stated latitude, date and twilight (the
+    // Sun 6° down, a model setting; longitude 0°): every body's altitude and azimuth (deg, azimuth
+    // from north, clockwise) from the JPL-element ephemeris, the chosen planet named by `target`.
+    | {
+        kind: 'horizon-view';
+        side: 'evening' | 'morning';
+        timeIso: string;
+        latitudeDeg: number;
+        sunAltDeg: number;
+        target: string;
+        bodies: { id: string; altDeg: number; azDeg: number }[];
       }
     // Sky-chart (Family B / G7 "observe the sky") — an honest Sun-centred elongation schematic:
     // the planet's angular separation from the Sun and whether it trails (eastern → evening star)
@@ -403,6 +421,36 @@ export type FigureSpec = FigureBase &
           tliKms: number;
           sources: RefSourceId[];
           tliBurnS?: number; // the TLI burn, ignition to cutoff
+        };
+      }
+    // A circumlunar free return (reach-the-Moon, trajectory = free-return): flown in the
+    // three-body model (Earth and Moon point masses, the Moon on a circle), round the far side and
+    // back to the entry interface with no burn. Paths in km: `inertial` Earth-centred, the Moon at
+    // perilune on −x; `rotating` turning with the Moon (Moon fixed on +x), the figure of eight.
+    // Both sampled every 30 min of flight.
+    | {
+        kind: 'free-return';
+        provenance: Provenance;
+        assumptions: string[];
+        earthRadiusKm: number;
+        moonRadiusKm: number;
+        moonDistanceKm: number;
+        parkingRadiusKm: number;
+        periluneAltKm: number;
+        entryInterfaceAltKm: number;
+        entryAngleDeg: number;
+        injectionDvKms: number;
+        periluneDays: number;
+        entryDays: number;
+        inertial: [number, number][];
+        rotating: [number, number][];
+        moonAtStart: [number, number];
+        jacobiDrift: number;
+        reference?: {
+          labelKey: string;
+          coastDays: number;
+          tliKms: number;
+          sources: RefSourceId[];
         };
       }
     // Ascent trajectory (reach-orbit) — the real gravity-turn from the kernel's ascent

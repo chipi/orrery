@@ -584,6 +584,8 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: strin
                 entryInterfaceAltKm: apollo.entryInterfaceAlt.value,
                 entryAngleDeg: apollo.entryAngle.value,
                 parkingInclinationDeg,
+                // the flown TLI cutoff to LOI ignition (R5)
+                planeAimDays: a11 ? apollo.translunarCoast.value : undefined,
               }),
             )
             .get(memoKey)!)

@@ -38,6 +38,9 @@ export interface FreeReturnTargets {
    *  is whichever of the two puts the Moon at arrival in the plane. Unset: the plane of the
    *  Moon's coming arc. */
   parkingInclinationDeg?: number;
+  /** When the flight is known to reach the Moon (days after injection): the plane is aimed at the
+   *  Moon then first, before the generic guesses. */
+  planeAimDays?: number;
 }
 
 export interface FreeReturnSolve {
@@ -339,7 +342,8 @@ export function solveFreeReturn(T: FreeReturnTargets): FreeReturnSolve {
   const moonPlane: Frame = { e1: unit(m0), e2: cross(nrm, unit(m0)), n: nrm };
   if (T.parkingInclinationDeg === undefined) return solveIn(T, moon, sun, moonPlane);
   let first: FreeReturnSolve | null = null;
-  for (const aim of INCLINED_AIM_D)
+  const aims = T.planeAimDays === undefined ? INCLINED_AIM_D : [T.planeAimDays, ...INCLINED_AIM_D];
+  for (const aim of aims)
     for (const branch of [0, 1] as const) {
       const F = inclinedFrame(
         moon(aim * 86400),
@@ -417,6 +421,8 @@ function solveIn(
       k /= 2;
       next = f(v - dv * k, lead - dl * k);
     }
+    // stalled: no step shrinks the miss, so this plane has no free return to find
+    if (size(next[0], next[1]) >= was) break;
     v -= dv * k;
     lead -= dl * k;
     [e1m, e2m] = next;

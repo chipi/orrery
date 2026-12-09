@@ -31,6 +31,15 @@ export function holdsLiftUpThroughPulse(entrySpeedMs: number): boolean {
   return entrySpeedMs > RANGE_CONTROL.lunarReturnEntryMs;
 }
 
+/** Which part of the entry computer is flying: the lift-up hold or the range-control bank. */
+export type EntryGuidanceMode = 'lift-up' | 'range';
+
+/** The lift-up hold is on: a lunar return whose first deceleration pulse is not yet past. */
+export function entryLiftHeld(holdLiftUp: boolean, peakDecelG: number, curDecelG: number): boolean {
+  const pulsePast = peakDecelG > 2 && curDecelG < peakDecelG * 0.9;
+  return holdLiftUp && !pulsePast;
+}
+
 /**
  * The vertical lift fraction flown this step. A lunar-return entry holds lift up until its first
  * deceleration pulse is past, then flies the commanded bank (Apollo's entry guidance); an
@@ -42,8 +51,7 @@ export function entryBankCos(
   curDecelG: number,
   commandedBankCos: number,
 ): number {
-  const pulsePast = peakDecelG > 2 && curDecelG < peakDecelG * 0.9;
-  return holdLiftUp && !pulsePast ? 1 : commandedBankCos;
+  return entryLiftHeld(holdLiftUp, peakDecelG, curDecelG) ? 1 : commandedBankCos;
 }
 
 export interface RangeControlSolution<R> {

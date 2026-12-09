@@ -40,9 +40,10 @@ import { ATM_PROFILE, interpAtm } from './descent-atmosphere-tables';
 import { poweredDescentThrottle } from '../systems/powered-descent';
 // Entry range control (the bank solve and the lift-up hold) lives there too (ADR-087, 2026-12-09).
 import {
-  entryBankCos as entryBankCosAt,
+  entryLiftHeld,
   holdsLiftUpThroughPulse,
   solveRangeControlBank,
+  type EntryGuidanceMode,
 } from '../systems/entry-guidance';
 
 const DEG2RAD = Math.PI / 180;
@@ -322,7 +323,12 @@ export interface DescentState {
   flightPathAngleDeg: number;
   /** Ground distance flown from the entry interface (km) — the entry ground track. */
   downrangeKm: number;
+  /** Which flight computer flew this instant (systems/): absent when none does. */
+  guidanceMode?: DescentGuidanceMode;
 }
+
+/** The landing throttle (`powered-descent`), or the entry computer's hold or bank. */
+export type DescentGuidanceMode = EntryGuidanceMode | 'throttle';
 
 /** A discrete descent beat. */
 export interface DescentEvent {
@@ -577,6 +583,10 @@ export function integrateDescent(
   let curThrustN = 0;
   let curDragN = 0;
   let curDecelG = 0;
+  // Which flight computer flies this step (systems/): none, the landing throttle, or the entry
+  // computer's lift-up hold or range-control bank (a guided entry only).
+  let curMode: DescentGuidanceMode | undefined;
+  const guidedEntry = opts.entryBankCos !== undefined;
 
   const states: DescentState[] = [];
   const events: DescentEvent[] = [];
@@ -605,6 +615,7 @@ export function integrateDescent(
       propRemainingKg: Number.isFinite(propTotal) ? Math.max(0, propTotal - propUsed) : Infinity,
       flightPathAngleDeg: gammaRad / DEG2RAD,
       downrangeKm: downrange / 1000,
+      guidanceMode: curMode,
     };
   };
 
@@ -657,7 +668,9 @@ export function integrateDescent(
     }
     const drag = 0.5 * rho * v * v * cdA;
 
+    curMode = undefined;
     if (isGuidedPhase(phase.kind)) {
+      curMode = 'throttle';
       // Throttle-guided controlled descent — the kernel SYSTEMS powered-descent controller
       // (ADR-087) runs the descent-rate schedule + rate limit; the integrator just applies its
       // command. Same controller the /fly descent sim and the Lab powered-descent lesson use.
@@ -738,7 +751,9 @@ export function integrateDescent(
         const isLiftingBody =
           phase.kind === 'ballistic_entry' || phase.kind === 'aeroshell_descent';
         // The entry computer: lift held up through a lunar return's first pulse, then the bank.
-        const bankCos = entryBankCosAt(holdLiftUp, peakDecel.g, curDecelG, entryBankCos);
+        const held = entryLiftHeld(holdLiftUp, peakDecel.g, curDecelG);
+        const bankCos = held ? 1 : entryBankCos;
+        if (guidedEntry && isLiftingBody) curMode = held ? 'lift-up' : 'range';
         const lift = isLiftingBody ? liftBonus * drag * bankCos : 0; // L = (L/D)·D, bank-scaled
         const dGammaDt =
           (g * cosG - lift / Math.max(1, mass) - (v * v * cosG) / (bodyRadiusM + h)) /

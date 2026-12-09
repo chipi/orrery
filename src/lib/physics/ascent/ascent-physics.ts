@@ -36,6 +36,7 @@ import {
   newAscentGuidanceState,
   pitchAngleRad,
   steerAscent,
+  type AscentGuidanceMode,
 } from '../systems/ascent-guidance';
 
 // ─── Types ──────────────────────────────────────────────────────────
@@ -426,6 +427,8 @@ export interface AscentState {
   /** Running Δv steering (cosine) loss to this instant (km·s⁻¹). Monotonic
    *  non-decreasing (a cosine loss is always ≥ 0). */
   lossSteeringKms: number;
+  /** Which law of the guidance computer flew this instant (systems/ascent-guidance). */
+  guidanceMode?: AscentGuidanceMode;
 }
 
 /** A discrete ascent beat (liftoff, staging, Max-Q, MECO, SECO, …). */
@@ -914,6 +917,7 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
   // Cache the last-commanded pitch so the snapshot's HUD value matches the
   // dynamics exactly (the guidance is stateful across the trajectory).
   let lastPitch = Math.PI / 2;
+  let lastMode: AscentGuidanceMode = 'table';
   // Actual delivered thrust from the last integrator step (0 during a coast) so
   // the HUD reports engine-dark coasts honestly instead of full stage thrust (S3).
   let lastThrust = 0;
@@ -970,6 +974,7 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
       airLitBurning: stageIndex === 0 && groups.some((g) => g.air && groupLit(g)),
       groundLitBurning: stageIndex === 0 && groups.some((g) => !g.air && groupLit(g)),
       coreLit: lastCoreLit,
+      guidanceMode: lastMode,
       chamberTempK:
         stageIndex >= 0 && lastThrust > 0 ? (profile.stages[stageIndex].chamberTempK ?? 3500) : 0,
       // Sutton-Graves form (proportional): stagnation heating rises with v³
@@ -1127,6 +1132,7 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
     const coreThrust = engineOn ? coreThrustLit : 0;
     const thrust = coreThrust + boostThrust;
     lastPitch = pitch;
+    lastMode = cmd.mode;
     lastThrust = thrust; // HUD reads the real delivered thrust (0 on coast, B2/S3)
     lastCoreLit = coreThrust > 0;
     if (insertionBurnLit && coreThrust > 0) insertionDvMs += (coreThrust / m) * dt;
@@ -1490,6 +1496,7 @@ export function sampleAscentAt(states: AscentState[], t: number): AscentState {
     boostersActive: f < 0.5 ? a.boostersActive : b.boostersActive,
     boostersLit: f < 0.5 ? a.boostersLit : b.boostersLit,
     coreLit: f < 0.5 ? a.coreLit : b.coreLit,
+    guidanceMode: f < 0.5 ? a.guidanceMode : b.guidanceMode,
     airLitBurning: f < 0.5 ? a.airLitBurning : b.airLitBurning,
     chamberTempK: f < 0.5 ? a.chamberTempK : b.chamberTempK,
     aeroHeatFlux: lerp(a.aeroHeatFlux, b.aeroHeatFlux),

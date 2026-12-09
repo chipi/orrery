@@ -192,12 +192,17 @@
     const nStep = niceStep(xMax / NMI_KM, R - L);
     ctx.textAlign = 'center';
     let lastN = 0;
+    // a number under the pin or the landing mark gives way: the tick stays, the label would be hidden
+    const marks = [X(shownKm), X(figure.solvedRangeKm)];
     for (let v = nStep; v * NMI_KM <= xMax; v += nStep) {
+      const x = X(v * NMI_KM);
       ctx.beginPath();
-      ctx.moveTo(X(v * NMI_KM), axY);
-      ctx.lineTo(X(v * NMI_KM), axY - 3);
+      ctx.moveTo(x, axY);
+      ctx.lineTo(x, axY - 3);
       ctx.stroke();
-      ctx.fillText(fmtNumber(v, locale), X(v * NMI_KM), axY - 4);
+      const label = fmtNumber(v, locale);
+      const half = ctx.measureText(label).width / 2 + 7;
+      if (marks.every((m) => Math.abs(m - x) > half)) ctx.fillText(label, x, axY - 4);
       lastN = v;
     }
     // the unit at the left end, clear of the numbers

@@ -122,3 +122,29 @@ describe("the Apollo map's numbers come from the reference ledger", () => {
     for (const s of ['70-FM-20', 'SP-4029', 'MSC-00171']) expect(h).toContain(s);
   });
 });
+
+describe("/fly's Apollo 11 events read the Lab map's times", () => {
+  it('each event in static/data/missions/moon/apollo11.json is within 3 min of the map', async () => {
+    const { readFileSync } = await import('node:fs');
+    const mission = JSON.parse(readFileSync('static/data/missions/moon/apollo11.json', 'utf8')) as {
+      flight: { events: { type: string; met_days: number }[] };
+    };
+    const onFly = (type: string): number =>
+      mission.flight.events.find((e) => e.type === type)!.met_days * 24 * 60;
+    const onMap = (name: string): number => {
+      const [h, m] = met('apollo-round-trip', name).slice(2).split(':').map(Number);
+      return h * 60 + m;
+    };
+    const pairs: [string, string][] = [
+      ['tli_or_tmi', 'Trans-lunar injection'],
+      ['tcm', 'Midcourse correction'],
+      ['loi', 'Lunar orbit insertion'],
+      ['descent_start', 'Powered descent'],
+      ['ascent', 'Lunar ascent'],
+      ['tei', 'Trans-earth injection'],
+      ['earth_return', 'Splashdown'],
+    ];
+    for (const [type, name] of pairs)
+      expect(Math.abs(onFly(type) - onMap(name)), `${type} vs ${name}`).toBeLessThan(3);
+  });
+});

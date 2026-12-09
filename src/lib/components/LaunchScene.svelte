@@ -16,6 +16,7 @@
   import { streamedUrl } from '$lib/asset-url';
   import ScienceChip from '$lib/components/ScienceChip.svelte';
   import FlightComputerTag from '$lib/components/FlightComputerTag.svelte';
+  import FlightComputerPanel from '$lib/components/FlightComputerPanel.svelte';
   import { ascentComputer } from '$lib/fly/flight-computers';
   import { createAscentScene, VEHICLE_LENGTH_KM, type AscentScene } from '$lib/three/ascent-scene';
   import {
@@ -926,7 +927,9 @@
   <div class="clock">
     <span class="met">{hud.met}</span>
     <span class="status" class:hot={t >= IGNITION_T_S && t < 6}>{hudLabel(status)}</span>
-    <FlightComputerTag computer={t >= 0 ? ascentComputer(liveState) : null} />
+    <span class="fc-phone"
+      ><FlightComputerTag computer={t >= 0 ? ascentComputer(liveState) : null} /></span
+    >
     <span class="plan-next"
       ><FlightPlan beats={planBeats} {t} clock={formatAscentClock} compact /></span
     >
@@ -1009,6 +1012,11 @@
     <div class="plan">
       <FlightPlan beats={planBeats} {t} clock={formatAscentClock} />
     </div>
+    <!-- The flight computer, as a HUD panel under the flight plan (desktop); phones show its name
+         by the clock instead. -->
+    <div class="fc-hud">
+      <FlightComputerPanel computer={t >= 0 ? ascentComputer(liveState) : null} />
+    </div>
   </div>
 
   <div class="timeline">
@@ -1064,6 +1072,17 @@
   .stage {
     position: absolute;
     inset: 0;
+  }
+  .fc-phone {
+    display: none;
+  }
+  @media (hover: none), (pointer: coarse), (max-width: 640px) {
+    .fc-phone {
+      display: inline;
+    }
+    .fc-hud {
+      display: none;
+    }
   }
   .plan-next {
     display: none;
@@ -1465,6 +1484,18 @@
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
   }
 
+  /* Desktop: the right-hand column runs down to the timeline and pins the flight-computer panel to
+     its bottom, the HUD's lower-right corner; a long flight plan pushes it down, never under it. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
+    .dossier {
+      bottom: 120px;
+      display: flex;
+      flex-direction: column;
+    }
+    .fc-hud {
+      margin-top: auto;
+    }
+  }
   .dossier {
     position: absolute;
     top: 90px;

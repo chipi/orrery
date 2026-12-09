@@ -55,6 +55,8 @@
   import FlightPlan from '$lib/components/FlightPlan.svelte';
   import ShotCaption from '$lib/components/ShotCaption.svelte';
   import { DESCENT_CAPTIONS } from '$lib/fly/shot-captions';
+  import ComputerTrace from '$lib/components/ComputerTrace.svelte';
+  import FlightComputerPanel from '$lib/components/FlightComputerPanel.svelte';
   import FlightComputerTag from '$lib/components/FlightComputerTag.svelte';
   import { descentComputerFor } from '$lib/fly/flight-computers';
   import type { DescentShotKind } from '$lib/orbital/descent-director';
@@ -455,7 +457,6 @@
         class:land={liveState.altM <= 0}
         data-testid="descent-status">{hudLabel(status)}</span
       >
-      {#if !cleanFrame}<FlightComputerTag computer={descentComputerFor(liveState, profile)} />{/if}
     </div>
   </div>
   {#if !shownCaption}
@@ -504,6 +505,8 @@
     {/if}
   </div>
 
+  <div class="fc-phone-trace"><ComputerTrace states={summary.states} t={liveState.t} /></div>
+
   <div class="dossier">
     <div class="dossier-title">
       <span
@@ -533,6 +536,13 @@
     </dl>
     <div class="plan">
       <FlightPlan {beats} t={clockT} clock={formatDescentClock} />
+    </div>
+    <!-- The flight computer: a HUD panel under the flight plan on desktop, its trace under its line (ADR-104);
+         a phone shows the name in the bottom strip and the trace as a small strip at the side. -->
+    <div class="fc-hud">
+      <FlightComputerPanel computer={descentComputerFor(liveState, profile)}>
+        <ComputerTrace states={summary.states} t={liveState.t} inline />
+      </FlightComputerPanel>
     </div>
   </div>
 
@@ -701,6 +711,26 @@
   .descent.hud-hidden .readouts {
     opacity: 0;
     pointer-events: none;
+  }
+  /* The flight-computer panel goes with the HUD; on a phone it gives way to the strip's tag and
+     the small side trace. */
+  .descent.hud-hidden .fc-hud {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .fc-hud {
+    transition: opacity 0.3s ease;
+  }
+  .fc-phone-trace {
+    display: none;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .fc-hud {
+      display: none;
+    }
+    .fc-phone-trace {
+      display: block;
+    }
   }
   /* A film's subtitle: the lower third, as on the coast, kept when the HUD is hidden. */
   .beat-caption {
@@ -903,6 +933,18 @@
     padding: 2px 14px 2px 0;
     border-right: 1px solid color-mix(in srgb, var(--color-state) 35%, transparent);
     text-align: right;
+  }
+  /* Desktop: the right-hand column runs down to the timeline and pins the flight-computer panel to
+     its bottom, the HUD's lower-right corner; a long flight plan pushes it down, never under it. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
+    .dossier {
+      bottom: 120px;
+      display: flex;
+      flex-direction: column;
+    }
+    .fc-hud {
+      margin-top: auto;
+    }
   }
   .dossier-title {
     font-size: var(--size-label);

@@ -9,7 +9,7 @@
  *   1. STRUCTURAL: pin the loop caps that set the per-sim / per-solve ceiling,
  *      so a change to dt, the max integration time, or the bisection count is a
  *      deliberate, reviewed edit rather than a silent compute-budget blowout.
- *   2. WALL-CLOCK: call `entry-range-control` through the real MCP `callTool`
+ *   2. CPU TIME: call `entry-range-control` through the real MCP `callTool`
  *      path at every corner of its FieldSpec input box and assert each finishes
  *      well under a generous bound (~250 ms actual; 2 s here for CI headroom).
  */
@@ -44,18 +44,25 @@ describe('MCP compute budget — the ungated call path is bounded (H · #464)', 
       targetRangeKm: [2000, 4500],
       entryAngleDeg: [1, 3],
     };
+    // The budget is compute, so it is measured as this worker's CPU time, not wall-clock: on the
+    // shared CI runner a wall-clock read also counts the time this worker waits while ~680 other
+    // test files run (2026-12-09: one corner read 2.17 s wall on CI, ~140 ms here unloaded).
+    const cpuMs = (since: NodeJS.CpuUsage): number => {
+      const d = process.cpuUsage(since);
+      return (d.user + d.system) / 1000;
+    };
     let worstMs = 0;
     for (const liftToDrag of corners.liftToDrag) {
       for (const targetRangeKm of corners.targetRangeKm) {
         for (const entryAngleDeg of corners.entryAngleDeg) {
-          const start = performance.now();
+          const start = process.cpuUsage();
           const { result } = callTool(
             REGISTRY,
             'entry-range-control',
             { liftToDrag, targetRangeKm, entryAngleDeg },
             t,
           );
-          const ms = performance.now() - start;
+          const ms = cpuMs(start);
           worstMs = Math.max(worstMs, ms);
           // It computes (fail-honest is fine — an out-of-footprint target
           // clamps with status.ok=false); what matters is it returns bounded.

@@ -1,0 +1,8 @@
+[
+  {
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "narrative_101.2",
+    "old": "Das zweite Gesetz verbindet Kraft, Masse und Beschleunigung: F = ma. Bei gleicher Kraft beschleunigt ein schwererer Körper weniger als ein leichterer. Eine Rakete ist der knifflige Fall. Ihre Masse sinkt, während sie Treibstoff verbrennt, sodass bei gleichem Schub ihre Beschleunigung (Schub geteilt durch ihre aktuelle Masse) im Verlauf des Brennvorgangs steigt. Auch Schwerkraft und Luftwiderstand wirken auf sie.",
+    "new": "Das zweite Gesetz verbindet Kraft, Masse und Beschleunigung: F = ma. Bei gleicher Kraft beschleunigt ein schwererer Körper weniger als ein leichterer. Eine Rakete ist der knifflige Fall. Ihre Masse sinkt, während sie Treibstoff verbrennt, sodass bei gleichem Schub ihre Beschleunigung (Schub geteilt durch ihre aktuelle Masse) im Verlauf der Zündung steigt. Auch Schwerkraft und Luftwiderstand wirken auf sie."
+  }
+]

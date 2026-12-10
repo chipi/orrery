@@ -403,7 +403,13 @@
     sceneObj?.dispose();
     ar?.dispose();
   });
+  // Below this window height the right column holds the dossier, the flight plan and the flight
+  // computer's panel and trace only with the plan cut to three rows (1280×800 overflowed with seven).
+  const SHORT_VIEW_PX = 900;
+  let viewH = $state(1080);
 </script>
+
+<svelte:window bind:innerHeight={viewH} />
 
 <div
   class="descent"
@@ -419,11 +425,7 @@
   <div class="hud-scrim" aria-hidden="true"></div>
 
   {#if !flashing && !cleanFrame}
-    <!-- 2026 HUD frame — thin blue corner brackets, no panel. -->
-    <span class="frame tl"></span>
-    <span class="frame tr"></span>
-    <span class="frame bl"></span>
-    <span class="frame br"></span>
+
   {/if}
 
   {#if flashing}
@@ -505,23 +507,21 @@
     {/if}
   </div>
 
-  <div class="fc-phone-trace"><ComputerTrace states={summary.states} t={liveState.t} /></div>
+  <div class="fc-phone-trace">
+    <ComputerTrace states={summary.states} t={liveState.t} names={profile.entryComputerNames} />
+  </div>
 
   <div class="dossier">
     <div class="dossier-title">
       <span
-        >{m.fly_descent_dossier_title()}<ScienceChip
-          tab="mission-phases"
-          section="edl"
-          label={m.chip_label_edl()}
-        />{#if isEarthReentry}<ScienceChip
-            tab="mission-phases"
-            section="deorbit-corridor"
-            label={m.chip_label_deorbit()}
-          />{/if}{#if mission.edlSystem === 'Sky-crane'}<ScienceChip
+        >{m.fly_descent_dossier_title()}{#if mission.edlSystem === 'Sky-crane'}<ScienceChip
             tab="mission-phases"
             section="skycrane"
             label={m.chip_label_skycrane()}
+          />{:else}<ScienceChip
+            tab="mission-phases"
+            section="edl"
+            label={m.chip_label_edl()}
           />{/if}</span
       >
       {#if profile.source_tier === 'generic'}<span class="rep"
@@ -535,13 +535,18 @@
       {/each}
     </dl>
     <div class="plan">
-      <FlightPlan {beats} t={clockT} clock={formatDescentClock} />
+      <FlightPlan {beats} t={clockT} clock={formatDescentClock} short={viewH < SHORT_VIEW_PX} />
     </div>
     <!-- The flight computer: a HUD panel under the flight plan on desktop, its trace under its line (ADR-104);
          a phone shows the name in the bottom strip and the trace as a small strip at the side. -->
     <div class="fc-hud">
       <FlightComputerPanel computer={descentComputerFor(liveState, profile)}>
-        <ComputerTrace states={summary.states} t={liveState.t} inline />
+        <ComputerTrace
+          states={summary.states}
+          t={liveState.t}
+          names={profile.entryComputerNames}
+          inline
+        />
       </FlightComputerPanel>
     </div>
   </div>
@@ -730,6 +735,9 @@
     }
     .fc-phone-trace {
       display: block;
+      position: absolute;
+      top: 92px;
+      left: 12px;
     }
   }
   /* A film's subtitle: the lower third, as on the coast, kept when the HUD is hidden. */
@@ -891,59 +899,27 @@
       opacity: 0.55;
     }
   }
-  /* 2026 corner-bracket frame — thin blue L's, no fill. */
-  .frame {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    border: 1px solid color-mix(in srgb, var(--color-state) 40%, transparent);
-    pointer-events: none;
-    z-index: 5;
-  }
-  .frame.tl {
-    top: 12px;
-    left: 12px;
-    border-right: none;
-    border-bottom: none;
-  }
-  .frame.tr {
-    top: 12px;
-    right: 12px;
-    border-left: none;
-    border-bottom: none;
-  }
-  .frame.bl {
-    bottom: 12px;
-    left: 12px;
-    border-right: none;
-    border-top: none;
-  }
-  .frame.br {
-    bottom: 12px;
-    right: 12px;
-    border-left: none;
-    border-top: none;
-  }
-  /* 2026 clean dossier — no panel; hangs off a single hairline accent rail. */
+  /* 2026 clean dossier — no panel, no rail: the text alone, haloed. */
   .dossier {
     position: absolute;
     top: 90px;
     right: 22px;
     width: 250px;
     padding: 2px 14px 2px 0;
-    border-right: 1px solid color-mix(in srgb, var(--color-state) 35%, transparent);
     text-align: right;
+    /* A soft dark halo on the letters, no panel: the HUD reads over bright terrain, cloud or sea
+       as over space (operator 2026-12-10: readable always, no boxes). */
+    text-shadow:
+      0 0 3px rgba(0, 0, 0, 0.9),
+      0 0 10px rgba(0, 0, 0, 0.6);
   }
-  /* Desktop: the right-hand column runs down to the timeline and pins the flight-computer panel to
-     its bottom, the HUD's lower-right corner; a long flight plan pushes it down, never under it. */
+  /* Desktop: the flight-computer panel follows the flight plan directly (operator 2026-12-10: no
+     gap under the plan); the column stops above the timeline and never runs under it. */
   @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
     .dossier {
-      bottom: 120px;
+      max-height: calc(100% - 210px);
       display: flex;
       flex-direction: column;
-    }
-    .fc-hud {
-      margin-top: auto;
     }
   }
   .dossier-title {
@@ -976,7 +952,7 @@
   .dossier dt {
     font-size: var(--size-label);
     letter-spacing: 1px;
-    color: #7d99b5;
+    color: #a6bad0;
   }
   .dossier dd {
     margin: 0;

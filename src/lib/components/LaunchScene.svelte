@@ -17,6 +17,7 @@
   import ScienceChip from '$lib/components/ScienceChip.svelte';
   import FlightComputerTag from '$lib/components/FlightComputerTag.svelte';
   import FlightComputerPanel from '$lib/components/FlightComputerPanel.svelte';
+  import ComputerTrace from '$lib/components/ComputerTrace.svelte';
   import { ascentComputer } from '$lib/fly/flight-computers';
   import { createAscentScene, VEHICLE_LENGTH_KM, type AscentScene } from '$lib/three/ascent-scene';
   import {
@@ -490,7 +491,9 @@
     const inner = telInner;
     if (!box || !inner) return;
     const fit = () => {
-      const room = window.innerHeight - 210;
+      const pad = getComputedStyle(box);
+      const room =
+        window.innerHeight - 210 - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
       const need = inner.scrollHeight;
       telScale = need > 0 ? Math.max(TEL_MIN_SCALE, Math.min(1, room / need)) : 1;
     };
@@ -530,10 +533,6 @@
   const countdown = $derived(countdownSeconds(t));
   const speedKmh = $derived(Math.round(hud.velKms * 3600));
   const dossierOpen = $derived(!warping); // keep the mission panel up through the whole launch
-  /** On desktop the telemetry and the dossier recede once the vehicle is clear of the pad, so it
-   *  has the frame (operator, W6 2026-11-25); hovering a panel brings it back. */
-  const HUD_RECEDE_AFTER_S = 20;
-  const hudRecede = $derived(t > HUD_RECEDE_AFTER_S);
   /** The separation beat playing: a clean frame (flight-beats.ts). */
   const sepBeatLive = $derived(
     !!separationCaption &&
@@ -842,7 +841,13 @@
     returnScene?.dispose();
     ar?.dispose();
   });
+  // Below this window height the right column holds the dossier, the flight plan and the flight
+  // computer's panel and trace only with the plan cut to three rows (1280×800 overflowed with seven).
+  const SHORT_VIEW_PX = 900;
+  let viewH = $state(1080);
 </script>
+
+<svelte:window bind:innerHeight={viewH} />
 
 <div
   class="launch"
@@ -850,7 +855,6 @@
   class:external={externalClock}
   data-testid="launch-scene"
   data-director-shot={directorShot}
-  class:recede={hudRecede && !hudHidden && !sepBeatLive}
 >
   <div class="stage" bind:this={container}></div>
 
@@ -1010,12 +1014,14 @@
       {/each}
     </dl>
     <div class="plan">
-      <FlightPlan beats={planBeats} {t} clock={formatAscentClock} />
+      <FlightPlan beats={planBeats} {t} clock={formatAscentClock} short={viewH < SHORT_VIEW_PX} />
     </div>
     <!-- The flight computer, as a HUD panel under the flight plan (desktop); phones show its name
          by the clock instead. -->
     <div class="fc-hud">
-      <FlightComputerPanel computer={t >= 0 ? ascentComputer(liveState) : null} />
+      <FlightComputerPanel computer={t >= 0 ? ascentComputer(liveState) : null}>
+        <ComputerTrace kind="ascent" states={summary.states} {t} inline />
+      </FlightComputerPanel>
     </div>
   </div>
 
@@ -1146,20 +1152,6 @@
   .launch.hud-hidden .telemetry {
     opacity: 0;
     pointer-events: none;
-  }
-  /* The director still frames around the receded panels (its safe area counts them), so the
-     camera does not move when they fade. */
-  @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
-    .launch.recede .telemetry,
-    .launch.recede .dossier.open {
-      opacity: 0.32;
-      transition: opacity 1.2s ease;
-    }
-    .launch.recede .telemetry:hover,
-    .launch.recede .dossier.open:hover {
-      opacity: 1;
-      transition: opacity 0.2s ease;
-    }
   }
   .losses {
     position: absolute;
@@ -1484,16 +1476,13 @@
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
   }
 
-  /* Desktop: the right-hand column runs down to the timeline and pins the flight-computer panel to
-     its bottom, the HUD's lower-right corner; a long flight plan pushes it down, never under it. */
+  /* Desktop: the flight-computer panel follows the flight plan directly (operator 2026-12-10: no
+     gap under the plan); the column stops above the timeline and never runs under it. */
   @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
     .dossier {
-      bottom: 120px;
+      max-height: calc(100% - 210px);
       display: flex;
       flex-direction: column;
-    }
-    .fc-hud {
-      margin-top: auto;
     }
   }
   .dossier {
@@ -1502,9 +1491,12 @@
     right: 22px;
     width: 250px;
     padding: 2px 14px 2px 0;
-    border-right: 1px solid color-mix(in srgb, var(--color-state) 35%, transparent);
     text-align: right;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+    /* A soft dark halo on the letters, no panel: the HUD reads over bright terrain, cloud or sea
+       as over space (operator 2026-12-10: readable always, no boxes). */
+    text-shadow:
+      0 0 3px rgba(0, 0, 0, 0.9),
+      0 0 10px rgba(0, 0, 0, 0.6);
     opacity: 0;
     transform: translateX(20px);
     transition:
@@ -1545,7 +1537,7 @@
   .dossier dt {
     font-size: var(--size-label);
     letter-spacing: 1px;
-    color: #7d99b5;
+    color: #a6bad0;
   }
   .dossier dd {
     margin: 0;

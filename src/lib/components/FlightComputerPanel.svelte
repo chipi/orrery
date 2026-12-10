@@ -3,15 +3,15 @@
 
   Part of the HUD like the dossier and the readouts: it is there whenever a computer flies and
   gone when none does, with nothing to open. It names the computer, gives its one line of theory,
-  flashes the new name gold for two seconds at a handover, and links the /science article and
-  the Lab goal in plain text. An optional child (the entry computer's trace) sits under the line.
+  flashes the new name gold for two seconds at a handover, and links its /science article through
+  the ⓘ beside the name, as the dossier does. An optional child (the entry computer's trace) sits under the line.
   Phones keep the compact tag (FlightComputerTag) in the bottom strip instead.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { untrack } from 'svelte';
   import * as m from '$lib/paraglide/messages.js';
-  import { localHref } from '$lib/locale';
+  import ScienceChip from '$lib/components/ScienceChip.svelte';
   import type { FlightComputer, FlightComputerId } from '$lib/fly/flight-computers';
   import { FLIGHT_COMPUTER_LINE, FLIGHT_COMPUTER_NAME } from '$lib/fly/flight-computer-text';
 
@@ -43,26 +43,23 @@
     data-computer={computer.id}
   >
     <div class="eyebrow">{m.fly_computer_eyebrow()}</div>
-    <div class="name">{FLIGHT_COMPUTER_NAME[computer.id]()}</div>
+    <div class="name">
+      {FLIGHT_COMPUTER_NAME[computer.id]()}<ScienceChip
+        tab={computer.science.tab}
+        section={computer.science.section}
+        label={FLIGHT_COMPUTER_NAME[computer.id]()}
+      />
+    </div>
     <p class="line">{FLIGHT_COMPUTER_LINE[computer.id]()}</p>
     {#if children}{@render children()}{/if}
-    <div class="links">
-      <a
-        href={localHref(`/science/${computer.science.tab}/${computer.science.section}`)}
-        data-testid="flight-computer-science">{m.why_popover_read_full()}</a
-      >
-      <a href={localHref(`/lab?goal=${computer.labGoal}`)} data-testid="flight-computer-lab"
-        >{m.fly_computer_try_lab()}</a
-      >
-    </div>
   </section>
 {/if}
 
 <style>
   .fc-panel {
-    margin-top: 18px;
+    margin-top: 12px;
     display: grid;
-    gap: 6px;
+    gap: 5px;
     pointer-events: auto;
     text-align: left;
     transition: opacity 0.3s ease;
@@ -71,7 +68,7 @@
     font-size: 11px;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #7d99b5;
+    color: #a9bdd3;
   }
   .name {
     font-family: 'Bebas Neue', sans-serif;
@@ -88,22 +85,7 @@
     margin: 0;
     font-size: 12px;
     line-height: 1.45;
-    color: #b8c6d8;
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    font-size: 11px;
-    letter-spacing: 1px;
-  }
-  .links a {
-    color: #ffcf8a;
-    text-decoration: none;
-  }
-  .links a:hover,
-  .links a:focus-visible {
-    text-decoration: underline;
+    color: #d3deeb;
   }
   @media (prefers-reduced-motion: reduce) {
     .name {

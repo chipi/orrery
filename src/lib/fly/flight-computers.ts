@@ -6,7 +6,7 @@
  * those laws onto the computers a reader meets.
  */
 import type { AscentGuidanceMode } from '$lib/physics/systems/ascent-guidance';
-import type { DescentGuidanceMode } from '$lib/physics/descent/descent-physics';
+import type { DescentGuidanceMode, EDLPhaseKind } from '$lib/physics/descent/descent-physics';
 import type { ScienceTabId } from '$types/science';
 
 export type FlightComputerId =
@@ -32,7 +32,9 @@ export type FlightComputerId =
   | 'change-second-entry'
   | 'landing-throttle'
   // the contrast: a sample capsule falling home with nothing on board to steer it
-  | 'ballistic';
+  | 'ballistic'
+  // under a canopy nothing steers: named so the HUD does not go quiet (D, 2026-12-10)
+  | 'parachutes';
 
 export interface FlightComputer {
   id: FlightComputerId;
@@ -153,6 +155,12 @@ export const FLIGHT_COMPUTERS: Record<FlightComputerId, FlightComputer> = {
     labGoal: 'landing-computer',
     module: 'systems/powered-descent',
   },
+  parachutes: {
+    id: 'parachutes',
+    science: { tab: 'mission-phases', section: 'terminal-velocity' },
+    labGoal: 'entry-computer',
+    module: 'descent/descent-physics',
+  },
   ballistic: {
     id: 'ballistic',
     science: { tab: 'mission-phases', section: 'ballistic-coefficient' },
@@ -239,11 +247,12 @@ export function ballisticReturn(profile: { siteId: string; liftToDragRatio?: num
 
 /** The computer to name for a descent sample: the one flying it, or "none" on a ballistic return. */
 export function descentComputerFor(
-  s: { guidanceMode?: DescentGuidanceMode },
+  s: { guidanceMode?: DescentGuidanceMode; phaseKind?: EDLPhaseKind },
   profile: { siteId: string; liftToDragRatio?: number; entryComputerNames?: 'orion' | 'change' },
 ): FlightComputer | null {
   return (
     descentComputer(s, profile.entryComputerNames) ??
+    (s.phaseKind === 'parachute' ? FLIGHT_COMPUTERS.parachutes : null) ??
     (ballisticReturn(profile) ? FLIGHT_COMPUTERS.ballistic : null)
   );
 }

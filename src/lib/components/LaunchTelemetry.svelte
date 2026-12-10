@@ -1,11 +1,10 @@
 <!--
-  LaunchTelemetry — the broadcast "LAUNCH TELEMETRY" console (the left HUD panel).
+  LaunchTelemetry — the "TELEMETRY" console (the left HUD panel of the /fly launch, LaunchScene).
 
-  The left HUD panel of the /fly launch pre-roll (LaunchScene): propellant
-  reservoirs, live strip charts (altitude / velocity / dynamic pressure / aero
-  heating), T/W + chamber gauges, engine cluster, GO/NO-GO lights. Every series
-  is grounded in the /science articles (Tsiolkovsky, Max-Q, dv-budget, engine
-  clustering).
+  One GO line, then three groups, each with one ⓘ into /science (operator 2026-12-10: "less
+  confusing"): PROPULSION (the stage tanks, the engines as nozzle tiles, T/W and chamber heat),
+  TRAJECTORY (altitude, velocity) and LOADS (dynamic pressure, aero heating). Strip charts carry
+  their live value in white beside the label.
 
   Pure presentational: give it the integrated summary + the live state at time t.
 -->
@@ -19,27 +18,6 @@
   import { IGNITION_T_S, ORBIT_TARGET_KMS } from '$lib/orbital/ascent-hud';
   import ScienceChip from '$lib/components/ScienceChip.svelte';
   import * as m from '$lib/paraglide/messages';
-  import type { ScienceTabId } from '$types/science';
-
-  // Chart/section shorthand → the /science article it cross-links (RFC-034 §11.2).
-  // Only the beats that have a real article are linked; the rest stay plain text.
-  const SCI_LINK: Record<string, { tab: ScienceTabId; section: string; label: () => string }> = {
-    tsiolkovsky: { tab: 'propulsion', section: 'tsiolkovsky', label: m.chip_label_tsiolkovsky },
-    'dv-budget': { tab: 'propulsion', section: 'dv-budget', label: m.chip_label_dv_budget },
-    'max-q': { tab: 'mission-phases', section: 'max-q', label: m.chip_label_max_q },
-    launch: { tab: 'mission-phases', section: 'launch', label: m.chip_label_launch },
-    twr: { tab: 'propulsion', section: 'thrust-and-twr', label: m.chip_label_twr },
-    'engine-types': {
-      tab: 'propulsion',
-      section: 'engine-types',
-      label: m.chip_label_engine_types,
-    },
-    'engine-clustering': {
-      tab: 'propulsion',
-      section: 'engine-clustering',
-      label: m.chip_label_engine_clustering,
-    },
-  };
 
   interface Props {
     /** The launch vehicle — stages / boosters / payload / name all read from here. */
@@ -55,8 +33,6 @@
 
   const stages = $derived(profile.stages);
   const boosters = $derived(profile.boosters);
-  const payloadKg = $derived(profile.payloadKg);
-  const vehicleName = $derived(profile.name);
 
   // Strap-on booster reservoir: the combined propellant drains through the
   // parallel-boost phase, then reads SEP once the boosters jettison.
@@ -75,24 +51,7 @@
 
   const duration = $derived(summary.totalDurationS);
 
-  // Propellant story (Tsiolkovsky): ~90% of the liftoff mass is propellant, and the share
-  // falls as it burns while the payload's share climbs. Live, so it agrees with the tank
-  // bars (it read a fixed 92% at SECO with every tank empty), boosters included.
-  const liftoffMass = $derived(summary.states[0].massKg);
   const stageProps = $derived(stages.map((s) => Math.max(1, s.wetKg - s.dryKg)));
-  const propOnBoardKg = $derived.by(() => {
-    if (t < 0) return stageProps.reduce((a, b) => a + b, 0) + boosterTotalProp;
-    let kg = Math.max(0, state.boosterPropRemainingKg);
-    if (state.stageIndex < 0) return kg; // after SECO: the tanks are spent
-    stageProps.forEach((p, i) => {
-      if (i > state.stageIndex) kg += p;
-      else if (i === state.stageIndex) kg += Math.max(0, state.propRemainingKg);
-    });
-    return kg;
-  });
-  const massNow = $derived(t < 0 ? liftoffMass : state.massKg);
-  const propPct = $derived(Math.round((propOnBoardKg / massNow) * 100));
-  const payloadPct = $derived(((payloadKg / massNow) * 100).toFixed(1));
   const maxQpeak = $derived(summary.maxQ.qPa / 1000);
 
   const stageFuelPct = (i: number): number => {
@@ -106,6 +65,8 @@
   const activeEngines = $derived(
     state.stageIndex >= 0 && state.coreLit !== false ? (stages[state.stageIndex].engines ?? 1) : 0,
   );
+  // The stage's nozzles, lit or dark: a coast or an unlit core shows its engines dark, not gone.
+  const stageEngines = $derived(stages[Math.max(0, state.stageIndex)]?.engines ?? 1);
   const twrPct = $derived(Math.min(1, state.twr / 2.5) * 100);
 
   // ── Live strip charts — full flight profile drawn as a ghost, traversed
@@ -148,21 +109,29 @@
 </script>
 
 <div class="console">
-  <div class="console-title">{m.hud_launch_telemetry()}<em>{vehicleName}</em></div>
+  <div class="console-title">{m.hud_telemetry()}</div>
+  <!-- One GO line in flight; the five lights only while one of them is not green (the countdown). -->
+  {#if t < IGNITION_T_S}
+    <section class="status-lights">
+      {#each ['GUIDANCE', 'GIMBAL', 'SENSORS', 'PRESS', 'RANGE'] as lg (lg)}
+        <span class="light" class:armed={lg === 'PRESS' || lg === 'RANGE'}><i></i>{lg}</span>
+      {/each}
+    </section>
+  {:else}
+    <section class="status-lights">
+      <span class="light"><i></i>{m.hud_systems_go()}</span>
+    </section>
+  {/if}
 
-  <!-- PROPELLANT — the tyranny of the rocket equation made kinetic -->
-  <section>
-    <header>
-      {m.hud_propellant()}<ScienceChip
+  <!-- PROPULSION — the tanks, the engines that drain them, and what they give: T/W and heat. -->
+  <section class="group">
+    <header class="ghead">
+      {m.hud_group_propulsion()}<ScienceChip
         tab="propulsion"
         section="tsiolkovsky"
         label={m.chip_label_tsiolkovsky()}
       />
     </header>
-    <div class="fuel-headline">
-      <b>{propPct}%</b>
-      {m.hud_fuel_rest({ payload: payloadPct })}
-    </div>
     {#if boosters}
       <div class="reservoir">
         <span class="rlabel blabel">{boosters.count}×{boosters.name}</span>
@@ -179,132 +148,105 @@
         <span class="rpct">{stageFuelPct(i)}%</span>
       </div>
     {/each}
+    <div class="engines-row">
+      <div class="engines">
+        {#each Array(stageEngines) as _, i (i)}
+          <i class="eng" class:lit={i < activeEngines}></i>
+        {/each}
+      </div>
+      <span class="sub"
+        >{m.hud_engines_online({ count: activeEngines })}{#if state.boostersActive && boosters}
+          + {boosters.count} {boosters.solid ? 'SRB' : 'LRB'}{/if}</span
+      >
+    </div>
+    <div class="dual">
+      <div>
+        <span class="sub">T/W</span>
+        <div class="gauge">
+          <div class="gfill" class:go={state.twr >= 1} style="width:{twrPct}%"></div>
+          <div class="gmark" style="left:40%"></div>
+          <span class="gval">{state.twr.toFixed(2)}</span>
+        </div>
+      </div>
+      <div>
+        <span class="sub">{m.hud_chamber()}</span>
+        <div class="gauge">
+          <div class="gfill temp" style="width:{chamberK > 0 ? 100 : 0}%"></div>
+          <span class="gval">{chamberK > 0 ? `${chamberK} K` : m.hud_cold()}</span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  {#snippet chartRow(label: string, sci: string, pts: Pt[], color: string, val: string)}
-    <section class="chart-row">
-      <header>
-        {label}{#if SCI_LINK[sci]}<ScienceChip
-            tab={SCI_LINK[sci].tab}
-            section={SCI_LINK[sci].section}
-            label={SCI_LINK[sci].label()}
-          />{/if}
-      </header>
-      <div class="chart-wrap">
-        <svg class="chart" viewBox="0 0 {CHART_W} {CHART_H}" preserveAspectRatio="none">
-          <line class="grid" x1="0" y1={CHART_H * 0.5} x2={CHART_W} y2={CHART_H * 0.5} />
-          <polyline class="ghost" points={poly(pts)} />
-          <path class="carea" d={area(pts, nowIdx)} style="fill:{color}" />
-          <polyline class="cline" points={trace(pts, nowIdx)} style="stroke:{color}" />
-          <circle
-            class="cdot"
-            cx={pts[nowIdx][0]}
-            cy={pts[nowIdx][1]}
-            r="1.8"
-            style="fill:{color}"
-          />
-        </svg>
-        <span class="chart-val" style="color:{color}">{val}</span>
-      </div>
-    </section>
+  {#snippet chartRow(label: string, pts: Pt[], color: string, val: string)}
+    <div class="chart-row">
+      <div class="crow-head"><span class="sub">{label}</span><b class="cval">{val}</b></div>
+      <svg class="chart" viewBox="0 0 {CHART_W} {CHART_H}" preserveAspectRatio="none">
+        <line class="grid" x1="0" y1={CHART_H * 0.5} x2={CHART_W} y2={CHART_H * 0.5} />
+        <polyline class="ghost" points={poly(pts)} />
+        <path class="carea" d={area(pts, nowIdx)} style="fill:{color}" />
+        <polyline class="cline" points={trace(pts, nowIdx)} style="stroke:{color}" />
+        <circle class="cdot" cx={pts[nowIdx][0]} cy={pts[nowIdx][1]} r="1.8" style="fill:{color}" />
+      </svg>
+    </div>
   {/snippet}
 
-  {@render chartRow(
-    m.earth_panel_alt(),
-    'launch',
-    altPts,
-    'var(--color-accent)',
-    m.mp_flight_unit_km({ value: state.altKm.toFixed(0) }),
-  )}
-  {@render chartRow(
-    m.hud_velocity(),
-    'dv-budget',
-    velPts,
-    'var(--color-accent-hover)',
-    m.mp_flight_unit_kms({ value: state.speedKms.toFixed(2) }),
-  )}
-  {@render chartRow(
-    m.hud_dynamic_pressure(),
-    'max-q',
-    qPts,
-    '#9a8bff',
-    `${(state.qPa / 1000).toFixed(1)} kPa`,
-  )}
-  {@render chartRow(m.hud_aero_heating(), 'launch', heatPts, '#ff8a4a', `${heatPct}%`)}
-
-  <section class="dual">
-    <div>
-      <header>
-        T/W<ScienceChip
-          tab={SCI_LINK.twr.tab}
-          section={SCI_LINK.twr.section}
-          label={SCI_LINK.twr.label()}
-        />
-      </header>
-      <div class="gauge">
-        <div class="gfill" class:go={state.twr >= 1} style="width:{twrPct}%"></div>
-        <div class="gmark" style="left:40%"></div>
-        <span class="gval">{state.twr.toFixed(2)}</span>
-      </div>
-    </div>
-    <div>
-      <header>
-        {m.hud_chamber()}<ScienceChip
-          tab={SCI_LINK['engine-types'].tab}
-          section={SCI_LINK['engine-types'].section}
-          label={SCI_LINK['engine-types'].label()}
-        />
-      </header>
-      <div class="gauge">
-        <div class="gfill temp" style="width:{chamberK > 0 ? 100 : 0}%"></div>
-        <span class="gval">{chamberK > 0 ? `${chamberK} K` : m.hud_cold()}</span>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <header>
-      {m.hud_engines_online({ count: activeEngines })}{#if state.boostersActive && boosters}
-        + {boosters.count} {boosters.solid ? 'SRB' : 'LRB'}{/if}<ScienceChip
-        tab={SCI_LINK['engine-clustering'].tab}
-        section={SCI_LINK['engine-clustering'].section}
-        label={SCI_LINK['engine-clustering'].label()}
+  <section class="group">
+    <header class="ghead">
+      {m.fly_hud_trajectory()}<ScienceChip
+        tab="mission-phases"
+        section="launch"
+        label={m.chip_label_launch()}
       />
     </header>
-    <div class="engines">
-      {#each Array(activeEngines) as _, i (i)}
-        <i class="eng"></i>
-      {/each}
-    </div>
+    {@render chartRow(
+      m.earth_panel_alt(),
+      altPts,
+      'var(--color-accent)',
+      m.mp_flight_unit_km({ value: state.altKm.toFixed(0) }),
+    )}
+    {@render chartRow(
+      m.hud_velocity(),
+      velPts,
+      'var(--color-accent-hover)',
+      m.mp_flight_unit_kms({ value: state.speedKms.toFixed(2) }),
+    )}
   </section>
 
-  <section class="status-lights">
-    {#each ['GUIDANCE', 'GIMBAL', 'SENSORS', 'PRESS', 'RANGE'] as lg (lg)}
-      <span class="light" class:armed={t < IGNITION_T_S && (lg === 'PRESS' || lg === 'RANGE')}>
-        <i></i>{lg}
-      </span>
-    {/each}
+  <section class="group">
+    <header class="ghead">
+      {m.hud_group_loads()}<ScienceChip
+        tab="mission-phases"
+        section="max-q"
+        label={m.chip_label_max_q()}
+      />
+    </header>
+    {@render chartRow(
+      m.hud_dynamic_pressure(),
+      qPts,
+      '#9a8bff',
+      `${(state.qPa / 1000).toFixed(1)} kPa`,
+    )}
+    {@render chartRow(m.hud_aero_heating(), heatPts, '#ff8a4a', `${heatPct}%`)}
   </section>
 </div>
 
 <style>
-  /* 2026 clean telemetry — no panel; the readout column hangs off a single
-     hairline blue accent rail, matching the coast/descent/recovery language. */
+  /* 2026 clean telemetry — no panel and no rail (operator 2026-12-10); the letters carry a soft
+     dark halo so they read over daylight terrain as over space, as the dossiers do. */
   .console {
     display: flex;
     flex-direction: column;
     gap: 11px;
     width: 250px;
     padding: 2px 0 2px 14px;
-    border-left: 1px solid color-mix(in srgb, var(--color-state) 35%, transparent);
     font-family: var(--font-mono, 'Space Mono', monospace);
     color: #eaf3ff;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+    text-shadow:
+      0 0 3px rgba(0, 0, 0, 0.9),
+      0 0 10px rgba(0, 0, 0, 0.6);
   }
   .console-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
     font-family: 'Bebas Neue', sans-serif;
     font-size: 15px;
     letter-spacing: 2px;
@@ -312,18 +254,39 @@
     padding-bottom: 8px;
     border-bottom: 1px solid color-mix(in srgb, var(--color-state) 20%, transparent);
   }
-  .console-title em {
-    font-family: var(--font-mono, 'Space Mono', monospace);
-    font-style: normal;
+  .group {
+    gap: 7px;
+  }
+  .ghead {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #cfe0f2;
+  }
+  .sub {
     font-size: var(--size-label);
     letter-spacing: 1px;
-    color: var(--color-accent-hover);
+    color: #a6bad0;
   }
-  .chart-row header {
-    margin-bottom: 3px;
+  .chart-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
   }
-  .chart-wrap {
-    position: relative;
+  .crow-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .cval {
+    font-weight: 400;
+    font-size: 12px;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .engines-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   .chart {
     width: 100%;
@@ -352,22 +315,18 @@
     stroke-width: 1.4;
     filter: drop-shadow(0 0 2px currentColor);
   }
-  .chart-val {
-    position: absolute;
-    top: 1px;
-    right: 4px;
-    font-size: var(--size-label);
-    text-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
-  }
   .dual {
     flex-direction: row;
     gap: 12px;
+  }
+  .dual {
+    display: flex;
   }
   .dual > div {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
   }
   .gfill.temp {
     background: linear-gradient(90deg, #ff5a2a, #ffd36a);
@@ -385,15 +344,6 @@
     letter-spacing: 1.5px;
     color: var(--color-accent-hover);
   }
-  .fuel-headline {
-    font-size: var(--size-label);
-    color: #cfe3f5;
-    line-height: 1.3;
-  }
-  .fuel-headline b {
-    color: #ffcf6a;
-    font-size: 15px;
-  }
   .reservoir {
     display: flex;
     align-items: center;
@@ -406,7 +356,7 @@
     flex: 0 0 58px;
     width: 58px;
     font-size: var(--size-label);
-    color: #7d99b5;
+    color: #a6bad0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -479,12 +429,19 @@
     flex-wrap: wrap;
     gap: 4px;
   }
+  /* Engines are nozzles, not status lights (operator 2026-12-10): square tiles, flame-coloured
+     as the chamber gauge when lit, a dark outline when not; the GO line keeps a round green LED. */
   .eng {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #9ff5c2, #2ea86a);
-    box-shadow: 0 0 5px rgba(84, 224, 138, 0.6);
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    border: 1px solid rgba(255, 140, 80, 0.55);
+    background: transparent;
+  }
+  .eng.lit {
+    border-color: #ffb27a;
+    background: radial-gradient(circle at 50% 50%, #fff1d6, #ff8a3d 55%, #e0461b);
+    box-shadow: 0 0 6px rgba(255, 106, 43, 0.75);
   }
   .status-lights {
     flex-direction: row;

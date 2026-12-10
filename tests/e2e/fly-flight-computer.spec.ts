@@ -2,8 +2,8 @@ import { test, expect, type Page } from '@playwright/test';
 
 /**
  * "Who's flying": /fly names the computer flying each moment. On desktop it is a HUD panel under
- * the flight plan with its line of theory and plain links to /science and the Lab; on a phone, a
- * line of text in the bottom strip (no links). Nothing opens on a click. Which mode flies when is
+ * the flight plan with its line of theory and an ⓘ beside the name into /science (the dossier's
+ * chip; the Lab link left the HUD 2026-12-10); on a phone, a line of text in the bottom strip. Nothing opens on a click. Which mode flies when is
  * unit-tested in the kernel (systems/flight-computer-modes.test.ts); this spec covers the wired UI.
  */
 
@@ -14,38 +14,28 @@ const tag = (page: Page) =>
     )
     .first();
 
-/** The panel's links, where the panel is shown (desktop). */
-async function expectLinks(page: Page, science: RegExp, lab: RegExp): Promise<void> {
+/** The panel's one ⓘ into /science, where the panel is shown (desktop). */
+async function expectLink(page: Page, science: RegExp): Promise<void> {
   const panel = page.getByTestId('flight-computer-panel');
   if (!(await panel.isVisible())) return;
-  await expect(panel.getByTestId('flight-computer-science')).toHaveAttribute('href', science);
-  await expect(panel.getByTestId('flight-computer-lab')).toHaveAttribute('href', lab);
+  await expect(panel.locator('[data-science-chip]')).toHaveCount(1);
+  await expect(panel.locator('[data-science-chip]')).toHaveAttribute('href', science);
 }
 
-test('the landing names its throttle computer and links the theory and the Lab', async ({
-  page,
-}) => {
+test('the landing names its throttle computer and links the theory', async ({ page }) => {
   await page.goto('/fly?mission=apollo11&descent=1');
   await expect(page.locator('[data-testid="descent-scene"]')).toBeVisible({ timeout: 20_000 });
   await expect(tag(page)).toHaveAttribute('data-computer', 'landing-throttle', {
     timeout: 20_000,
   });
-  await expectLinks(
-    page,
-    /\/science\/mission-phases\/propulsive-landing$/,
-    /\/lab\?goal=landing-computer$/,
-  );
+  await expectLink(page, /\/science\/mission-phases\/propulsive-landing$/);
 });
 
 test('a lunar-return entry opens on the lift-up hold', async ({ page }) => {
   await page.goto('/fly?mission=apollo8&descent=1');
   await expect(page.locator('[data-testid="descent-scene"]')).toBeVisible({ timeout: 20_000 });
   await expect(tag(page)).toHaveAttribute('data-computer', 'entry-lift-up', { timeout: 20_000 });
-  await expectLinks(
-    page,
-    /\/science\/mission-phases\/lifting-entry$/,
-    /\/lab\?goal=entry-computer$/,
-  );
+  await expectLink(page, /\/science\/mission-phases\/lifting-entry$/);
 });
 
 test("a lunar-return entry hands over to the CMC's constant drag (ADR-104)", async ({ page }) => {
@@ -65,18 +55,14 @@ test('the ascent names its guidance', async ({ page }) => {
   await expect(tag(page)).toHaveAttribute('data-computer', /pitch-table|closed-loop/, {
     timeout: 60_000,
   });
-  await expectLinks(page, /\/science\/mission-phases\//, /\/lab\?goal=flying-computer$/);
+  await expectLink(page, /\/science\/mission-phases\//);
 });
 
 test('a sample capsule falls home with no computer to name', async ({ page }) => {
   await page.goto('/fly?mission=osiris-rex&descent=1&leg=return');
   await expect(page.locator('[data-testid="descent-scene"]')).toBeVisible({ timeout: 20_000 });
   await expect(tag(page)).toHaveAttribute('data-computer', 'ballistic', { timeout: 20_000 });
-  await expectLinks(
-    page,
-    /\/science\/mission-phases\/ballistic-coefficient$/,
-    /\/lab\?goal=entry-computer$/,
-  );
+  await expectLink(page, /\/science\/mission-phases\/ballistic-coefficient$/);
 });
 
 // The skip entries (ADR-105): the Apollo CMC port flies them, named as Orion's PredGuid phases and
@@ -87,7 +73,7 @@ test("Artemis I's Orion names its PredGuid phases on the way home", async ({ pag
   await page.getByTestId('fly-opening-return-leg').click({ timeout: 30_000 });
   await expect(page.locator('[data-testid="descent-scene"]')).toBeVisible({ timeout: 20_000 });
   await expect(tag(page)).toHaveAttribute('data-computer', /^orion-/, { timeout: 20_000 });
-  await expectLinks(page, /\/science\/mission-phases\/skip-entry$/, /\/lab\?goal=entry-computer$/);
+  await expectLink(page, /\/science\/mission-phases\/skip-entry$/);
 });
 
 test("Chang'e 5's returner names its skip phases", async ({ page }) => {

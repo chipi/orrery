@@ -295,11 +295,6 @@
 
   {#if !hudHidden}
     <div class="hud">
-      <!-- 2026 HUD frame — thin corner brackets, no panel. -->
-      <span class="frame tl"></span>
-      <span class="frame tr"></span>
-      <span class="frame bl"></span>
-      <span class="frame br"></span>
       <div class="title">
         <span class="phase"
           ><span class="live-dot"></span>{coast.l2
@@ -577,7 +572,7 @@
     font-size: 0.72rem;
     letter-spacing: 0.08em;
   }
-  /* Readout stack — hairline accent rail on the right, no panel. */
+  /* Readout stack — no panel, no rail. */
   .readouts {
     position: absolute;
     top: 1.1rem;
@@ -585,8 +580,6 @@
     display: grid;
     gap: 0.4rem;
     text-align: right;
-    padding-right: 0.7rem;
-    border-right: 1px solid color-mix(in srgb, var(--color-state) 35%, transparent);
   }
   .ro.note {
     max-width: 16rem;
@@ -613,38 +606,6 @@
   .ro.rev .v {
     color: var(--color-state);
     font-weight: 600;
-  }
-  /* 2026 corner-bracket frame — thin blue L's, no fill. */
-  .frame {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    border: 1px solid color-mix(in srgb, var(--color-state) 40%, transparent);
-    pointer-events: none;
-  }
-  .frame.tl {
-    top: 0.7rem;
-    left: 0.7rem;
-    border-right: none;
-    border-bottom: none;
-  }
-  .frame.tr {
-    top: 0.7rem;
-    right: 0.7rem;
-    border-left: none;
-    border-bottom: none;
-  }
-  .frame.bl {
-    bottom: 0.7rem;
-    left: 0.7rem;
-    border-right: none;
-    border-top: none;
-  }
-  .frame.br {
-    bottom: 0.7rem;
-    right: 0.7rem;
-    border-left: none;
-    border-top: none;
   }
   .scrub {
     position: absolute;

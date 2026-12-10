@@ -120,13 +120,29 @@ const TIMELINE_BEATS: DescentEventType[] = [
 
 /** Build the descent timeline strip (major beats only). */
 export function buildDescentBeats(summary: DescentSummary): DescentBeat[] {
-  return summary.events
+  const beats: DescentBeat[] = summary.events
     .filter((e) => TIMELINE_BEATS.includes(e.type))
     .map((e) => ({
       label: EDL_BEAT_LABEL[e.type],
       t: e.t,
       ...(e.realT != null ? { realT: e.realT } : {}),
     }));
+  return [...beats, ...skipBeats(summary)].sort((a, b) => a.t - b.t);
+}
+
+/**
+ * A skip entry's two beats, from the entry computer itself: the skip out where it starts its coast
+ * (the CMC's KEPLER), the second entry where it starts the final phase after it. The kernel's
+ * own skip_out beat needs the capsule back above the entry interface; Artemis I topped out at
+ * 87.6 km and never was (ADR-105), yet its computer coasted.
+ */
+function skipBeats(summary: DescentSummary): DescentBeat[] {
+  const coast = summary.states.find((s) => s.guidanceMode === 'kepler');
+  if (!coast) return [];
+  const out: DescentBeat[] = [{ label: EDL_BEAT_LABEL.skip_out, t: coast.t }];
+  const second = summary.states.find((s) => s.t > coast.t && s.guidanceMode === 'final');
+  if (second) out.push({ label: EDL_BEAT_LABEL.second_entry, t: second.t });
+  return out;
 }
 
 /** The status line for the current descent instant. */

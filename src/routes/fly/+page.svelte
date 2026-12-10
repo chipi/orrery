@@ -211,7 +211,7 @@
   import { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
   import { preloadFlyCraft } from '$lib/three/fly-craft';
   import { preloadLauncherModel } from '$lib/three/launcher-models';
-  import { LOOP_CAP as LEO_LOOP_CAP } from '$lib/three/fly-leo-coast-scene';
+  import { LOOP_CAP as LEO_LOOP_CAP } from '$lib/orbital/coast-craft';
   import {
     loadLaunchProfile,
     resolveLauncher,

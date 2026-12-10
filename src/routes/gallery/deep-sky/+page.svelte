@@ -429,16 +429,19 @@
     line-height: 1.1;
   }
   /* Matches /fly's .opening-agency: Space Mono, uppercase, wide tracking. */
+  /* The telescope and its agency badge wrap inside a narrow tile: on one nowrap line "HUBBLE ·
+     NASA / ESA" ran past a phone tile's edge (2026-12-10). */
   .t-scope {
     display: inline-flex;
+    flex-wrap: wrap;
+    max-inline-size: 100%;
     align-items: center;
-    gap: 6px;
+    gap: 4px 6px;
     font-family: var(--font-mono, 'Space Mono', monospace);
     font-size: var(--size-label);
     letter-spacing: 2.5px;
     text-transform: uppercase;
     color: #9fc4ea;
-    white-space: nowrap;
   }
   .t-scope::before {
     content: '·';

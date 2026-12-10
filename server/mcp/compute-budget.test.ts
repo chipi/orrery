@@ -51,6 +51,16 @@ describe('MCP compute budget — the ungated call path is bounded (H · #464)', 
       const d = process.cpuUsage(since);
       return (d.user + d.system) / 1000;
     };
+    // One unmeasured call first: the first call also pays V8's compile of the entry kernel, a
+    // one-off a running MCP server has already paid (2026-12-10: the first corner read 438 ms here
+    // against 109 ms for its twin, and 2.35 s CPU on a CI run where this file took 11.5 s, against
+    // 6.1 s on the previous green run).
+    callTool(
+      REGISTRY,
+      'entry-range-control',
+      { liftToDrag: 0.3, targetRangeKm: 3000, entryAngleDeg: 2 },
+      t,
+    );
     let worstMs = 0;
     for (const liftToDrag of corners.liftToDrag) {
       for (const targetRangeKm of corners.targetRangeKm) {

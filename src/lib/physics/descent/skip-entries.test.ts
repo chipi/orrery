@@ -8,10 +8,15 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { expandDescentProfile, type RawDescentProfile } from './descent-profile-registry';
 import { integrateDescent, type DescentSummary } from './descent-physics';
 import { expectInRange } from '../../test-helpers/expect-close';
+
+// Each flight is integrated once, in the first test that asks for it; Artemis II's is a full
+// constant-bank solve (a bisection of whole entries): 810 ms here, and the CI coverage run timed the
+// test out at 5 s (2026-12-10, the file 6.3 s). The work is the test, as in descent-profiles.test.ts.
+vi.setConfig({ testTimeout: 30_000 });
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../');
 const loadRaw = (id: string): RawDescentProfile =>

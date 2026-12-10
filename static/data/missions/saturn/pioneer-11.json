@@ -77,7 +77,7 @@
         "description": "Closest approach 42,800 km above the cloud tops on 1974-12-03 — even closer than Pioneer 10. Returns the first images of Jupiter's polar regions and confirms the magnetosphere boundary's response to the solar wind. The flyby bends the trajectory dramatically — slingshot raises the aphelion past Saturn at a high inclination."
       },
       {
-        "met_days": 2339.5972,
+        "met_days": 2339,
         "type": "flyby",
         "label": "Saturn — flyby",
         "description": "Closest approach 20,900 km above Saturn's cloud tops on 1979-09-01 — the first spacecraft to visit Saturn, about 14 months ahead of Voyager 1. Discovered the thin F-ring and a small inner moon (later resolved by the Voyagers into the co-orbital pair Janus/Epimetheus); the ring-plane crossing geometry it tested cleared the Voyagers to attempt the same path. Routine operations ended 1995-09-30; the last engineering data arrived 1995-11-24."

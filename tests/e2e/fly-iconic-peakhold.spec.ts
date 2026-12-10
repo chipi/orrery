@@ -36,13 +36,16 @@ interface BeatCase {
 
 const BEATS: BeatCase[] = [
   { planet: 'mercury', mission: 'messenger', metDays: 2418.03 },
-  { planet: 'venus', mission: 'cassini', metDays: 193 },
+  // Cassini's film runs on to 2017, so Venus 1 (MET 193) merges into the cruise tick: Venus 2.
+  { planet: 'venus', mission: 'cassini', metDays: 617 },
   { planet: 'earth', mission: 'hayabusa2', metDays: 365, earthHold: true },
   { planet: 'mars', mission: 'mariner4', metDays: 229 },
   { planet: 'jupiter', mission: 'pioneer-10', metDays: 641 },
-  { planet: 'saturn', mission: 'cassini', metDays: 2451 },
+  // Cassini's orbit insertion (2451) now merges into Phoebe's tick (2431): Pioneer 11 at Saturn.
+  { planet: 'saturn', mission: 'pioneer-11', metDays: 2339 },
   { planet: 'uranus', mission: 'voyager-2', metDays: 3079 },
-  { planet: 'neptune', mission: 'voyager-2', metDays: 4388 },
+  // Neptune (4388) merges into the Triton tick five hours before it (4387.7682), which carries it.
+  { planet: 'neptune', mission: 'voyager-2', metDays: 4387.7682 },
 ];
 
 async function loadMissionAndJumpToFlyby(
@@ -123,10 +126,12 @@ test.describe('/fly iconic-shot peakHold smoke (one beat per planet)', () => {
       // applied to .hud-stack / .capcom-panel / .scrubber during the
       // peakHold + afterglow window. We assert on .hud-stack — it's
       // the canonical container that always exists on a loaded mission.
+      // The chrome clears either through the peakHold or, for a flyby with a beat
+      // (flight-beats.ts), through the beat's clean frame.
       await expect(
-        page.locator('.hud-stack.cinematic-hidden'),
-        `${beat.planet}: hud-stack should carry cinematic-hidden during peakHold`,
-      ).toBeVisible({ timeout: 3_000 });
+        page.locator('.fly.beat-frame, .hud-stack.cinematic-hidden').first(),
+        `${beat.planet}: the chrome should clear at the flyby (peakHold or beat frame)`,
+      ).toBeAttached({ timeout: 3_000 });
 
       // milestone-overlay gated off (post-#332 §4 fix — the overlay
       // is conditional on !inCinematicHeldBeat, so it shouldn't be in

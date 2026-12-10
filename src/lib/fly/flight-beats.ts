@@ -209,6 +209,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       spanS: 0,
       wallS: 0,
       event: 2,
+      eventMetDays: 2339,
       source:
         'NASA (https://science.nasa.gov/mission/pioneer-11/): Saturn closest approach 1979-09-01 16:31 UT, the first flyby of Saturn',
     },
@@ -230,7 +231,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       spanS: 0,
       wallS: 0,
       event: 4,
-      eventMetDays: 4387.5599,
+      eventMetDays: 4388,
       source:
         'NASA (https://science.nasa.gov/mission/voyager/voyager-2/): Neptune closest approach 1989-08-25 03:56 UT, about 2,980 miles over the cloud tops',
     },

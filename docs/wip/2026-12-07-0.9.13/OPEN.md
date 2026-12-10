@@ -32,10 +32,9 @@ not repeated here. New missions are out of scope (`candidate-missions.md`).
 
 - The e2e specs the phone changes touch (explore-scale-panel, explore-hud, explore-hint,
   explore-milky-way, catalogue-pattern-programs-launches) on desktop and mobile: not run yet.
-- /gallery/deep-sky on a phone: an image's credit badge (NASA / ESA) runs past its tile's edge.
 - Review the topic icons of the new /science navigation again (the phone's topic banner and
   sheet, the desktop icon rail).
-- Two local commits not pushed (operator decides when).
+- Local commits not pushed (operator decides when).
 
 ## Release (when 0.9.13 is cut)
 

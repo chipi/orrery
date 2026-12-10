@@ -46,6 +46,23 @@
   const toScale = $derived(contextId === 'solar-system' || contextId === 'neighborhood');
   const credit = $derived(contextId === 'neighborhood' ? NEIGHBORHOOD_CREDIT : extent?.credit);
   const loc = $derived(activeLocale());
+
+  // How long light took, one line per level where the figure has a published source (operator
+  // 2026-12-10). Sources: the galactic centre at 8.178 kpc (GRAVITY 2019, A&A 625, L10) and the
+  // disc's 100,000 ly (NASA Imagine); Andromeda at 783 kpc (McConnachie 2012) and Homo sapiens at
+  // about 300,000 years (Hublin et al. 2017, Nature 546, 289); the Local Sheet's 10.4 Mpc (McCall
+  // 2014) and the Oligocene's start at 33.9 Ma (ICS chart); the Virgo Cluster at 16.5 ± 1.1 Mpc
+  // (Mei et al. 2007) and the Eocene's start at 56 Ma (ICS chart); Laniakea's 160 Mpc (Tully et
+  // al. 2014), the Cambrian at 538.8 to 485.4 Ma (ICS chart) and the first trilobites near 521 Ma.
+  // The Cosmic Web has none: its lookback time would be our own integration, not a published one.
+  const LIGHT_LINE: Partial<Record<ExploreContextId, () => string>> = {
+    'milky-way': m.explore_scale_light_line_milky_way,
+    'local-group': m.explore_scale_light_line_local_group,
+    'local-sheet': m.explore_scale_light_line_local_sheet,
+    virgo: m.explore_scale_light_line_virgo,
+    laniakea: m.explore_scale_light_line_laniakea,
+  };
+  const lightLine = $derived(extent ? LIGHT_LINE[contextId] : undefined);
 </script>
 
 {#if (toScale && readout) || extent}
@@ -83,6 +100,9 @@
         {m.explore_scale_light_prefix()}: {fmtExtent(extent.ly, loc)}
         {lightUnitLabel('light-years')}
       </div>
+      {#if lightLine}
+        <p class="scale-light-line" data-testid="scale-light-line">{lightLine()}</p>
+      {/if}
     {:else if readout}
       <div class="scale-readout" aria-hidden="true">
         <span class="primary"
@@ -159,6 +179,13 @@
     line-height: 1.4;
     letter-spacing: 0;
     text-transform: none;
+    color: var(--color-text-label);
+  }
+  .scale-light-line {
+    margin: 5px 0 0;
+    font-family: var(--font-reading);
+    font-size: var(--size-label);
+    line-height: 1.4;
     color: var(--color-text-label);
   }
   .scale-ladder {

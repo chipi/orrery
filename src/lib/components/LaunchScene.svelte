@@ -1273,6 +1273,20 @@
     .launch.hud-hidden .rv {
       font-size: 26px;
     }
+    /* The booster's return on a phone: as on desktop, only the clock and the caption. The minimal
+       set's speed, altitude, next beat and flight computer are the upper stage's, not the booster's (HUD review
+       2026-12-10); the caption takes the readouts' place above the bar. */
+    .launch.hud-hidden.return-clean .header,
+    .launch.hud-hidden.return-clean .readouts {
+      opacity: 0;
+    }
+    .launch.hud-hidden.return-clean .plan-next,
+    .launch.hud-hidden.return-clean .fc-phone {
+      display: none;
+    }
+    .launch.external.hud-hidden.return-clean .return-cap {
+      bottom: calc(8px + var(--fly-bar-clear, calc(46px + env(safe-area-inset-bottom, 0px))));
+    }
   }
   /* Post-SECO injection-burn callout — centered under the clock, amber theme
      matching the /fly TLI/TMI event markers; pulses while the stage fires. */

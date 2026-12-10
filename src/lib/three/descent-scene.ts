@@ -1216,6 +1216,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       ...(shadowShot ? { shadow: { sunAz: Math.atan2(sunDir.x, sunDir.z) } } : {}),
       // Only Perseverance's descent stage carried a down-look camera (ADR-101 eyes).
       ...(opts.signature === 'skycrane_over' ? { crane: true } : {}),
+      ...(crashed ? { impact: true } : {}),
       // Curiosity's arm-camera portrait on the surface (ADR-101 eyes: arm_cam).
       ...(opts.signature === 'rover_selfie' ? { selfie: true } : {}),
       // Apollo 15's surface photo of the LM, flag and rover, where the rover is parked.

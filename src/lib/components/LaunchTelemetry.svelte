@@ -290,17 +290,16 @@
     letter-spacing: 1.5px;
     color: var(--color-accent-hover);
   }
+  /* The stage's name on its own line above its bar (HUD review 2026-12-10: "Core stag…", "ICPS
+     (RL1…" in a 76 px column), so every bar starts at the same x and reads the same width. */
   .reservoir {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 8px;
+    gap: 2px 8px;
   }
-  /* Fixed-width label column so every reservoir bar starts at the same x and
-     the bars read equal-width; nowrap + ellipsis so "Centaur" / "5×AJ-60A"
-     never clip. */
   .rlabel {
-    flex: 0 0 76px;
-    width: 76px;
+    grid-column: 1 / -1;
     font-size: var(--size-label);
     color: #a6bad0;
     white-space: nowrap;

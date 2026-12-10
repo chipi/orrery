@@ -83,8 +83,11 @@
           <dd>
             {row.value}
             {#if row.src}
-              <a class="src" href={row.src.url} target="_blank" rel="noopener noreferrer external"
-                >{row.src.label}</a
+              <a
+                class="src ui-hit"
+                href={row.src.url}
+                target="_blank"
+                rel="noopener noreferrer external">{row.src.label}</a
               >
             {/if}
           </dd>

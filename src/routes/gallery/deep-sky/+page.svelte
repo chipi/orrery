@@ -45,6 +45,13 @@
   });
 
   let filter = $state('All');
+  // The chips are keys; two of them are words, not observatory names, and are translated.
+  const chipLabel = (chip: string): string =>
+    chip === 'All'
+      ? m.deepsky_filter_all()
+      : chip === 'Spacecraft'
+        ? m.deepsky_filter_spacecraft()
+        : chip;
 
   // Spread similar images out: distribute each telescope's frames evenly across
   // the stream (by fractional position within its group) so we don't get a
@@ -167,7 +174,7 @@
             count={counts[chip]}
             onclick={() => (filter = chip)}
           >
-            {chip}
+            {chipLabel(chip)}
           </Chip>
         {/if}
       {/each}

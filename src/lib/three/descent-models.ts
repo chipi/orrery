@@ -508,6 +508,7 @@ const SAMPLE_RETURN_CAPSULE: Record<string, string> = {
   'luna16-return': 'luna-sphere',
   'luna24-return': 'luna-sphere',
   'artemis1-return': 'orion',
+  'artemis2-return': 'orion',
   'change5-return': 'change-returner',
   'change6-return': 'change-returner',
 };

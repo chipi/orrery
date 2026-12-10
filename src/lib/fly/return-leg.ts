@@ -4,7 +4,7 @@
  * "Bring the capsule home" button) or straight away with `?descent=1&leg=return`. Unlike the Apollo
  * way home (`return-profile.ts`) there is no ascent or cruise to replay: the capsule is released
  * near Earth and falls in on its own. Artemis I's Orion and the Chang'e 5 and 6 capsules skip in
- * on their lift (ADR-105).
+ * on their lift; Artemis II's Orion flies a direct entry (ADR-105).
  */
 const RETURN_LEG_IDS = new Set([
   'luna16',
@@ -13,11 +13,12 @@ const RETURN_LEG_IDS = new Set([
   'hayabusa2',
   'osiris-rex',
   'artemis1',
+  'artemis2',
   'change5',
   'change6',
 ]);
 // The return legs that end in the sea; the sample capsules and Chang'e land on land.
-const SPLASHDOWN_RETURN_IDS = new Set(['artemis1']);
+const SPLASHDOWN_RETURN_IDS = new Set(['artemis1', 'artemis2']);
 
 export function hasReturnLeg(missionId: string | undefined): boolean {
   return missionId != null && RETURN_LEG_IDS.has(missionId);

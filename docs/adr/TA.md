@@ -68,7 +68,7 @@ The production app ships a set of user-facing routes (the core experience below;
 | Fleet entries | **326** |
 | Science sections | **181** |
 | Programs | **42** |
-| Descent profiles | **107** |
+| Descent profiles | **108** |
 | Launch profiles | **45** |
 | AJV schemas | **96** |
 | Essays | **13** |
@@ -1245,7 +1245,7 @@ Listed here in numeric order; full title and date in [`index.md`](index.md).
 | ADR-097 | Accepted (supersedes the staging parts of ADR-014 / ADR-070) | **No staging tier**: merge → deploy to prod → validate-prod; GitHub Pages serves only the docs |
 | ADR-098 | Accepted | **Per-locale UI messages**: the client build turns each Paraglide message into a stub and ships the reader's locale only, one shared module plus one per route (`scripts/i18n-split-plugin.mjs`), awaited by the root `+layout.ts` load; dev, SSR and tests keep Paraglide's modules |
 | ADR-104 | Accepted (amends ADR-088 for the lunar returns) | **The Apollo CMC's closed-loop entry** — `systems/apollo-entry-guidance.ts` ports the Colossus 249 entry steering (INITROLL, constant drag, HUNTEST, UPCONTROL, KEPLER, the final phase, the g-limiter, roll reversals; 2 s cycle, roll at the sourced 5 deg/s²); the nine lunar returns fly it, the other guided entries keep the constant-bank solve. Apollo 10's dip and P67 start are measured, not gated. The Lab's `entry-closed-loop` card flies a planned bank against the CMC on Apollo 11's entry with the learner's error. |
-| ADR-105 | Accepted | **Skip entries** — Artemis I, Chang'e 5 and Chang'e 6 come home on return legs (`<id>-return.json`) flown by the CMC port; `entryComputerNames` names its programs as Orion's PredGuid or Chang'e's skip phases. Gates from AAS 24-174 and CAST's flight results in `skip-entries.test.ts`; Orion's L/D, CD and mass and Chang'e's L/D and drag area are declared settings inside sourced bounds. |
+| ADR-105 | Accepted | **Skip entries** — Artemis I, Chang'e 5 and Chang'e 6 come home on return legs (`<id>-return.json`) flown by the CMC port; `entryComputerNames` names its programs as Orion's PredGuid or Chang'e's skip phases. Gates from AAS 24-174 and CAST's flight results in `skip-entries.test.ts`; Orion's L/D, CD and mass and Chang'e's L/D and drag area are declared settings inside sourced bounds. Amendment: Artemis II's direct entry flies the constant-bank solve (the CMC port lofts it into a 6–7 g pulse). |
 | ADR-067, ADR-068, ADR-081, ADR-082 | Accepted | **Observability / telemetry.** Sentry SDK → self-hosted **GlitchTip** errors (ADR-067), docker log shipping (ADR-068), self-hosted **Umami** analytics (ADR-081), and the **dev → prod env ladder** (staging retired 2026-11) — isolated GlitchTip project + Umami site per rung, dev via the tailnet `homelab` host, fork-silent by construction (ADR-082) |
 
 ---

@@ -324,3 +324,18 @@ Second-pass keys (PDFs downloaded and read as text this pass; quotes are from th
 3. [AAS24-174] NTRS 20240000024: flight about 5% below predicted L/D; no numbers.
 4. [RefGuide] Artemis I Quick Facts: CM landing 18,200 lb (8,250 kg), liftoff 20,600 lb (9,350 kg).
 5. [EFT1Kit]: EFT-1 CM landing 19,000 lb (8,600 kg).
+
+## 7. Artemis II (item 5), 2026-12-10
+
+- [JSR-855] Jonathan's Space Report No. 855, 13 May 2026, https://planet4589.org/space/jsr/back/news.855.txt:
+  "entered the atmosphere at 10.657 km/s (Earth-relative), passing the 122 km entry interface at
+  2353:30 UTC"; "the CM forward bay cover was jettisoned at 0003 UTC Apr 11 and the drogue chutes
+  were deployed, followed by the three main large chutes at 0004 UTC"; "At 0007:27 UTC Apr 11
+  Integrity splashed down at 117.8W 32.3N off the coast of San Diego." Entry to splashdown: 837 s.
+  (Wikipedia's infobox gives the same point, citing JSR.)
+- No skip: "a modified trajectory without the skip entry" (NTRS 20260006849); the entry range was
+  shortened ("shortening the maximum downrange distance", NASA heat-shield page). Entry range
+  1,956 statute mi = 3,148 km (NASA FD10 live updates). Drogues 23,400 ft, mains 5,400 ft (same).
+  Planned peak "up to 3.9 Gs" (NASA FD10); the flown peak was not found.
+- The draft profile with full quotes: `artemis2-entry-draft.json` (this folder) and
+  `entry-profile-sources.md` §artemis2.

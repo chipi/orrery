@@ -131,6 +131,12 @@ describe('loadDescentProfileFile: a second descent that is not a mission landing
     expect(p?.entryGuidance).toBe('apollo-cmc');
     expect(p?.entryComputerNames).toBe(names);
   });
+  it('loads artemis2-return, a direct entry on the constant-bank solve', async () => {
+    const p = await loadDescentProfileFile('artemis2-return', serve('artemis2-return'));
+    expect(p?.body).toBe('earth');
+    expect(p?.entryGuidance).toBeUndefined();
+    expect(p?.targetDownrangeKm).toBe(3148);
+  });
   it('fails closed on a bad id, a missing file', async () => {
     expect(await loadDescentProfileFile('../secret', serve('x'))).toBeNull();
     expect(await loadDescentProfileFile(null)).toBeNull();

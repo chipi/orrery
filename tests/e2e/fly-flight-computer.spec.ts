@@ -95,3 +95,12 @@ test("Chang'e 5's returner names its skip phases", async ({ page }) => {
   await expect(page.locator('[data-testid="descent-scene"]')).toBeVisible({ timeout: 20_000 });
   await expect(tag(page)).toHaveAttribute('data-computer', /^change-/, { timeout: 20_000 });
 });
+
+test("Artemis II's Orion comes home on the range computer, no skip", async ({ page }) => {
+  await page.goto('/fly?mission=artemis2');
+  await page.getByTestId('fly-opening-return-leg').click({ timeout: 30_000 });
+  await expect(page.locator('[data-testid="descent-scene"]')).toBeVisible({ timeout: 20_000 });
+  await expect(tag(page)).toHaveAttribute('data-computer', /^entry-(lift-up|range)$/, {
+    timeout: 20_000,
+  });
+});

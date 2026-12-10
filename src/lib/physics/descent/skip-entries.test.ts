@@ -127,3 +127,32 @@ describe('all three skip entries', () => {
     },
   );
 });
+
+// Artemis II flew no skip: a direct entry over a shortened range (NTRS 20260006849). It flies the
+// constant-bank range solve, not the CMC port, which lofts this entry and digs a 6-7 g second
+// pulse (ADR-105, Artemis II amendment). Gates from NASA's live updates and Jonathan's Space Report.
+describe('Artemis II: Orion flies a direct entry, no skip', () => {
+  it('lands within 10 km of its 3,148 km range (flown 0.59 mi from the predicted point)', () => {
+    const { raw, s } = flight('artemis2-return');
+    expect(s.touchdownSuccess).toBe(true);
+    expect(Math.abs(s.landingDownrangeKm - raw.targetDownrangeKm!)).toBeLessThan(10);
+  });
+  it('peaks near the planned 3.9 g (within 15%) and never coasts', () => {
+    const { s } = flight('artemis2-return');
+    within(s.peakDecel.g, 3.9, 0.15, 'peak (g)');
+    expect(modeStart(s, 'kepler')).toBeUndefined();
+    expect(s.events.some((e) => e.type === 'skip_out')).toBe(false);
+  });
+  it('splashes down about 837 s after entry interface (within 60 s)', () => {
+    expectInRange(
+      flight('artemis2-return').s.states.at(-1)!.t,
+      837 - 60,
+      837 + 60,
+      'EI to splash (s)',
+    );
+  });
+  it('opens its drogues at the flown 23,400 ft', () => {
+    const chute = flight('artemis2-return').s.events.find((e) => e.type === 'parachute_deploy')!;
+    expectInRange(chute.altKm, 7.0, 7.2, 'drogue altitude (km)');
+  });
+});

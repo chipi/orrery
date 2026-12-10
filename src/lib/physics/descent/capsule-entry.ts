@@ -202,6 +202,8 @@ export function compareEntryComputers(
   nominal: CapsuleEntry,
   targetRangeM: number,
   error: { angleDeg: number; liftToDragPct: number },
+  /** The nominal entry's planned bank, when the caller already has it (the solve is 28 flights). */
+  plannedBankCos?: number,
 ): { bankDeg: number; fixed: ComputerRun; closedLoop: ComputerRun } {
   const flown: CapsuleEntry = {
     ...nominal,
@@ -210,8 +212,13 @@ export function compareEntryComputers(
   };
   const targetKm = targetRangeM / 1000;
   const opts = { dtS: ENTRY_SIM_DT_S, maxTS: ENTRY_SIM_MAX_T_S, liftFreeLoft: true, sampleDtS: 1 };
-  const planned = integrateDescent(profileOf(nominal, targetKm), { ...opts, sampleDtS: 1e6 });
-  const plan = { bankCos: planned.guidance?.entryBankCos ?? 1 };
+  const plan = {
+    bankCos:
+      plannedBankCos ??
+      integrateDescent(profileOf(nominal, targetKm), { ...opts, sampleDtS: 1e6 }).guidance
+        ?.entryBankCos ??
+      1,
+  };
   const hold = holdsLiftUpThroughPulse(nominal.entryVelocityMs);
   const withMiss = (r: EntryRun): ComputerRun => ({ ...r, missKm: r.downrangeM / 1000 - targetKm });
   const fixed = toRun(

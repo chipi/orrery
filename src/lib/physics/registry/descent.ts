@@ -559,6 +559,13 @@ export const entryRangeControl: FormulaDef<{
 const APOLLO_CM_BALLISTIC_COEFF = 5486 / 17.7;
 
 /**
+ * The bank the kernel's range control solves for Apollo 11's planned entry (85.36°), held here so
+ * a call flies two entries, not 30: with the solve inside, CI's runner took 2.1 s of CPU a call
+ * against the 2 s compute budget. capsule-entry.test.ts pins it to the live solve.
+ */
+export const APOLLO11_PLANNED_BANK_COS = 0.080838613212108557;
+
+/**
  * Fixed bank against closed loop (ADR-104). Apollo 11's flown entry (R3, R35), planned once for
  * the nominal angle and L/D, then flown into an entry that came in off by the learner's error:
  * once holding the planned bank, once by the Apollo CMC steering from what it senses every 2 s.
@@ -627,10 +634,12 @@ export const entryClosedLoop: FormulaDef<{ entryAngleErrDeg: number; liftToDragE
       ballisticCoeff: APOLLO_CM_BALLISTIC_COEFF,
     };
     const targetKm = a11.entryRangeToTarget.value;
-    const r = compareEntryComputers(nominal, targetKm * 1000, {
-      angleDeg: entryAngleErrDeg,
-      liftToDragPct: liftToDragErrPct,
-    });
+    const r = compareEntryComputers(
+      nominal,
+      targetKm * 1000,
+      { angleDeg: entryAngleErrDeg, liftToDragPct: liftToDragErrPct },
+      APOLLO11_PLANNED_BANK_COS,
+    );
     const run = (x: typeof r.fixed) => ({
       outcome: x.outcome,
       missKm: x.missKm,

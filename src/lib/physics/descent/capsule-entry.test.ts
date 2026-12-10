@@ -12,6 +12,7 @@ import {
   ENTRY_ALT_M,
 } from './capsule-entry';
 import { REFERENCE_CASES } from '../reference-cases';
+import { APOLLO11_PLANNED_BANK_COS } from '../registry/descent';
 import { integrateDescent } from './descent-physics';
 import { expandDescentProfile } from './descent-profile-registry';
 import { MU_EARTH_M3_S2, R_EARTH_M } from '../util/constants';
@@ -98,7 +99,13 @@ describe('compareEntryComputers (fixed bank against the Apollo CMC, ADR-104)', (
   };
   const target = a11.entryRangeToTarget.value * 1000;
   const fly = (angleDeg: number, liftToDragPct = 0) =>
-    compareEntryComputers(nominal, target, { angleDeg, liftToDragPct });
+    compareEntryComputers(nominal, target, { angleDeg, liftToDragPct }, APOLLO11_PLANNED_BANK_COS);
+
+  it("the Lab card's held planned bank is the live solve's", () => {
+    const solved = compareEntryComputers(nominal, target, { angleDeg: 0, liftToDragPct: 0 });
+    const held = (Math.acos(APOLLO11_PLANNED_BANK_COS) * 180) / Math.PI;
+    expect(solved.bankDeg).toBeCloseTo(held, 6);
+  });
 
   it('on the planned entry both land on the target', () => {
     const r = fly(0);

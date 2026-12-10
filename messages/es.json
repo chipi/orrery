@@ -4578,7 +4578,7 @@
   "fly_computer_short_entry_range": "Alcance",
   "fly_computer_short_cmc_constant_drag": "Resistencia fija",
   "fly_computer_short_cmc_upcontrol": "Rebote",
-  "fly_computer_short_cmc_kepler": "Inercial",
+  "fly_computer_short_cmc_kepler": "Vuelo inercial",
   "fly_computer_short_cmc_final": "Fase final",
   "fly_computer_short_orion_initial_roll": "Alabeo inicial",
   "fly_computer_short_orion_energy_management": "Gestión de energía",

@@ -33,7 +33,8 @@
         "body": "different senses: lab_f_*_body and hud_body name a physical body (the object an experiment or descent acts on); program_link_kind_body tags a link to a planet or moon page — a celestial body",
         "failed": "agreement with the noun (fallida for missions, like realizada/cancelada); FALLIDO for a vehicle",
         "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)",
-        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)"
+        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)",
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)"
       }
     },
     "fr": {
@@ -61,7 +62,8 @@
         "crewed": "agreement with the noun: lib_filter_crew_crewed qualifies a mission (habitée, f.); fleet_cat_crewed a vehicle (habité, m.)",
         "body": "different senses: lab_f_*_body and hud_body name a physical body (the object an experiment or descent acts on); program_link_kind_body tags a link to a planet or moon page — a celestial body",
         "failed": "agreement with the noun (échouées for missions, like réalisées/annulées); ÉCHEC as the state of a vehicle",
-        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)"
+        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)",
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)"
       }
     },
     "de": {
@@ -84,7 +86,8 @@
         "constellation": "Sternbild is a star pattern; Satellitenkonstellation is a satellite fleet",
         "historic": "historisch is an observatory status; Vergangene is the tab of past launches",
         "program": "grammatical case: programs_index_intro_program is a word inside the /programs intro sentence (inflected there); program_link_kind_program is the standalone tag on a see-also link",
-        "orbit": "card_stat_orbit names the kind of orbit (the path); surface_index_orbit_short is the index tab for spacecraft in orbit around the body"
+        "orbit": "card_stat_orbit names the kind of orbit (the path); surface_index_orbit_short is the index tab for spacecraft in orbit around the body",
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)"
       }
     },
     "pt-BR": {
@@ -109,7 +112,8 @@
         "body": "different senses: lab_f_*_body and hud_body name a physical body (the object an experiment or descent acts on); program_link_kind_body tags a link to a planet or moon page — a celestial body",
         "failed": "agreement with the noun (fracassada for missions, like realizada/cancelada); FALHOU for a vehicle",
         "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)",
-        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)"
+        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)",
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)"
       }
     },
     "it": {
@@ -137,7 +141,8 @@
         "outcome": "different senses: launches_filter_outcome filters launches by result (success / failure); program_section_outcome heads what a program achieved",
         "body": "different senses: lab_f_*_body and hud_body name a physical body (the object an experiment or descent acts on); program_link_kind_body tags a link to a planet or moon page — a celestial body",
         "failed": "agreement with the noun (fallite for missions, like completate/annullate); FALLITO for a vehicle",
-        "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)"
+        "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)",
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)"
       }
     },
     "nl": {
@@ -154,7 +159,8 @@
         "constellation": "Sterrenbeeld is a star pattern; Satellietconstellatie is a satellite fleet (Starlink etc.)",
         "now": "nu is the present moment (AR pass); heden ends a date range on program cards (\"1998–heden\")",
         "outcome": "different senses: launches_filter_outcome filters launches by result (success / failure); program_section_outcome heads what a program achieved",
-        "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)"
+        "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)",
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)"
       }
     },
     "sr-Cyrl": {
@@ -183,7 +189,8 @@
         "program": "grammatical case: programs_index_intro_program is a word inside the /programs intro sentence (inflected there); program_link_kind_program is the standalone tag on a see-also link",
         "failed": "Serbian agreement: the adjective agrees with the noun it qualifies (неуспело for the missions filter, like изведено/отказано); НЕУСПЕХ as the state of a vehicle",
         "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)",
-        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)"
+        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)",
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)"
       }
     },
     "zh-CN": {
@@ -206,7 +213,8 @@
         "descent": "different events: fly_event_descent_start marks the moment powered descent begins (开始下降); hud_descent is the ongoing descent status in the EDL HUD (下降)",
         "scale": "different senses: surface_flat_scale_label labels the map scale bar of the flat patch; explore_scale_short is the button that compares planet sizes with Earth",
         "outcome": "different senses: launches_filter_outcome filters launches by result (success / failure); program_section_outcome heads what a program achieved",
-        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)"
+        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)",
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)"
       },
       "notes": {
         "plan_destination_psyche": "the asteroid destination takes the native name (灵神星); problems() reads Psyche as the spacecraft name"
@@ -234,7 +242,8 @@
         "descent": "different events: fly_event_descent_start marks the moment powered descent begins (降下開始); hud_descent is the ongoing descent status in the EDL HUD (降下)",
         "height": "different senses: lab_axis_height is the altitude axis of a trajectory chart; fleet_spec_height is how tall a vehicle is",
         "scale": "different senses: surface_flat_scale_label labels the map scale bar of the flat patch; explore_scale_short is the button that compares planet sizes with Earth",
-        "outcome": "different senses: launches_filter_outcome filters launches by result (success / failure); program_section_outcome heads what a program achieved"
+        "outcome": "different senses: launches_filter_outcome filters launches by result (success / failure); program_section_outcome heads what a program achieved",
+        "ballistic": "edl_ballistic names the kind of entry (a ballistic entry); fly_computer_short_orion_ballistic names Orion's ballistic phase inside a guided entry, as its fly_computer_name_* does (2026-12-10)"
       },
       "notes": {
         "plan_destination_psyche": "the asteroid destination takes the native name (プシケ); problems() reads Psyche as the spacecraft name"
@@ -258,7 +267,9 @@
         "ask": "the Ask tab (질문) vs the submit button (질문하기)",
         "contact": "different senses: privacy_contact_heading is the \"Contact\" heading of the privacy page (how to reach us); hud_contact is the descent HUD beat when a lander first touches the surface",
         "height": "different senses: lab_axis_height is the altitude axis of a trajectory chart; fleet_spec_height is how tall a vehicle is",
-        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)"
+        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)",
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)",
+        "ballistic": "edl_ballistic names the kind of entry (a ballistic entry); fly_computer_short_orion_ballistic names Orion's ballistic phase inside a guided entry, as its fly_computer_name_* does (2026-12-10)"
       },
       "notes": {
         "plan_destination_psyche": "the asteroid destination takes the native name (프시케); problems() reads Psyche as the spacecraft name"
@@ -275,7 +286,9 @@
         "reach orbit": "a calculator title (noun) vs a goal title (verb phrase)",
         "temp": "ताप is the short form for the narrow tactical-scan readout",
         "body": "different senses: lab_f_*_body and hud_body name a physical body (the object an experiment or descent acts on); program_link_kind_body tags a link to a planet or moon page — a celestial body",
-        "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)"
+        "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)",
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)",
+        "ballistic": "edl_ballistic names the kind of entry (a ballistic entry); fly_computer_short_orion_ballistic names Orion's ballistic phase inside a guided entry, as its fly_computer_name_* does (2026-12-10)"
       },
       "notes": {
         "explore_ctx_solar_system": "open 2026-10-30: the site splits between two forms of \"Solar System\" in prose (i18n-src मंडल 120 / मण्डल 94; messages 9 / 24); the label keeps the UI's form until a prose-wide one-name decision; glossary has सौर मण्डल (hi Wikipedia)"
@@ -309,7 +322,8 @@
         "body": "different senses: lab_f_*_body and hud_body name a physical body (the object an experiment or descent acts on); program_link_kind_body tags a link to a planet or moon page — a celestial body",
         "failed": "agreement with the noun (فاشلة for missions, like نشطة/ملغاة); فشل as the state of a vehicle",
         "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)",
-        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)"
+        "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)",
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)"
       },
       "notes": {
         "explore_ctx_solar_system": "open 2026-10-30: the site splits between two forms of \"Solar System\" in prose (i18n-src المجموعة الشمسية 124 / النظام الشمسي 71; messages 1 / 24); the label keeps the UI's form until a prose-wide one-name decision; glossary has المجموعة الشمسية (ar Wikipedia)"
@@ -352,7 +366,8 @@
         "failed": "plural adjective for the missions filter (неудачные, like выполненные/отменённые); НЕУДАЧА as the state of a vehicle",
         "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)",
         "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)",
-        "impact": "the date tile of a crashed lander says when it fell («ПАДЕНИЕ»); the /fly HUD marks the instant of contact («УДАР»)"
+        "impact": "the date tile of a crashed lander says when it fell («ПАДЕНИЕ»); the /fly HUD marks the instant of contact («УДАР»)",
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)"
       },
       "notes": {
         "plan_destination_psyche": "left \"Psyche\": problems() refuses the native Психея because it reads Psyche as the spacecraft; ja/ko/zh-CN have the native asteroid name"

@@ -1348,7 +1348,7 @@ const messages: Record<string, string> = {
   lab_map_capture_areo_orbit: "कैप्चर → मंगल-कक्षा",
   lab_map_cislunar_coast: "सिस्लूनर इंजन-बंद उड़ान",
   lab_map_cm_entry: "CM प्रवेश",
-  lab_map_coast: "तटीय उड़ान",
+  lab_map_coast: "जड़त्वीय उड़ान",
   lab_map_cruise: "क्रूज़",
   lab_map_csm_lm: "CSM + LM",
   lab_map_deep_space_maneuver: "गहन-अंतरिक्ष युक्ति",

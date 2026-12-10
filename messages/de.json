@@ -4567,7 +4567,7 @@
   "fly_computer_name_change_second_entry": "Chang'e: zweiter Eintritt",
   "fly_computer_line_change_second_entry": "Nun langsamer tritt die Kapsel ein zweites Mal ein, und der Computer steuert ihren Auftrieb zur Landezone in der Inneren Mongolei.",
   "fly_trace_decel": "VERZ. · G",
-  "fly_trace_pitch": "NICK",
+  "fly_trace_pitch": "NICKWINKEL",
   "fly_trace_accel": "BESCHL. · G",
   "fly_computer_name_parachutes": "Unter Fallschirmen",
   "fly_computer_line_parachutes": "Unter den Fallschirmen steuert nichts: Sie bremsen nur den Fall, und der Wind trägt das Fahrzeug, wohin er will.",

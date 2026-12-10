@@ -2,8 +2,7 @@
 
 - **Status**: accepted
 - **Date**: 2026-11-12 (proposed and decided)
-- **Decider**: the operator, 2026-11-12 — every open question of `docs/wip/2026-11-12-slice-C1-brief.md`
-  §11 approved as recommended
+- **Decider**: the operator, 2026-11-12 — every open question of the slice C1 brief approved as recommended
 - **Answers**: E3, E5, SS4, I4, EP1, IM5, IM6 of the UX feedback plan; slice C1; deferred item L35
 - **Supersedes**: the "no camera move" line of [UXD-017](UXD-017-one-index-on-every-scale.md) (Decision,
   Rows) and its "a camera move on select" deferral
@@ -82,7 +81,7 @@ residents of the ruler were buttons that did nothing. Evidence: the brief's §2 
    is the central galaxy of the Virgo Cluster, so selecting M87\* selects the Virgo Cluster pin (camera,
    highlight, panel) and then opens the lensing view. Cygnus X-1 does the same with its Milky Way pin
    (so does Sagittarius A\*). Gargantua has no pin: its panel opens alone. Until
-   [B3](../../wip/2026-11-12-slice-B3-brief.md) makes the lensing view a button on the hole's panel, that
+   B3 makes the lensing view a button on the hole's panel, that
    chain is how a hole row gets there.
 10. **Panel-aware framing.** With a side drawer open the look-at point sits in the middle of the space it
     leaves (the projection shifts by half the drawer's width); a bottom sheet moves nothing. One helper
@@ -119,4 +118,4 @@ selection (B3), Worlds' camera (D1).
 `tests/e2e/select-focus.spec.ts`, `scale-index.spec.ts` (a row also takes the camera),
 `explore-message-panel.spec.ts`, the unit tests `body-ref.test.ts`, `panel-framing.test.ts`,
 `missions-linkify.sort.test.ts`, `iconic-trajectory.test.ts`, `milky-way-visual.test.ts`, and the slice's
-check script (`docs/wip/2026-11-12-slice-C1-brief.md` §6).
+check script.

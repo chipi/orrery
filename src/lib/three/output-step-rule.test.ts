@@ -1,4 +1,4 @@
-// Source-level guard for the colour pipeline rule (docs/wip/2026-11-11-slice-output-step-brief.md):
+// Source-level guard for the colour pipeline rule :
 // composers render into linear targets, so every composer ends in one OutputPass, and every
 // texture says which colour space it is in (colour maps sRGB, data maps NoColorSpace).
 import { readdirSync, readFileSync } from 'node:fs';

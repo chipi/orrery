@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; the e2e run and the shots are the lead's to run, see Verification)
 - **Date**: 2026-11-12 (proposed and decided)
-- **Decider**: the operator, 2026-11-12 — every open question of `docs/wip/2026-11-12-slice-C3-brief.md` §11
+- **Decider**: the operator, 2026-11-12 — every open question of the slice C3 brief
   approved as recommended
 - **Answers**: E4, SS1, SS2, SS3 of the UX feedback plan; slice C3
 - **Builds on**: [UXD-019](UXD-019-select-equals-focus.md) (C1: the four outer Resets, `selectedSmallBodyId`;
@@ -139,4 +139,4 @@ open and a rung changes scale; the ladder inside [8, viewport - 8] for `ru`, `fr
 strip label inside the box in `en`, `de`, `hi`, `ar` at 1280, 700 and 390 px and the strip left of a docked panel;
 the HUD row and the navigator never intersect with a panel open at 1100 and 1280 px; exactly one Reset on screen
 per scale, in its slot at all eight scales; the pills; the overlay grid, `de`, `ru`, `ar`,
-`ja`). The slice's check script (`docs/wip/2026-11-12-slice-C3-brief.md` §6) prints `C3-CHECK violations: 0`.
+`ja`). The slice's check script prints `C3-CHECK violations: 0`.

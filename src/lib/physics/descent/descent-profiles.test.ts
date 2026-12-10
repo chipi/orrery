@@ -431,7 +431,7 @@ describe('Chandrayaan-2 Vikram: the published rough braking, contact lost at 2.1
 
 // Starship Flight 5 (0.9.11 F3), SpaceX's timeline after re-entry (T+48:03): transonic 1:02:34,
 // landing flip 1:05:15, landing burn 1:05:20, splashdown 1:05:40. Lift-to-drag, Cd·A, the entry
-// angle and the flip altitude are fitted to these (docs/wip/2026-11-22-starship-flight-5-sourced.md).
+// angle and the flip altitude are fitted to these (docs/research/sources/2026-11-22-starship-flight-5-sourced.md).
 describe('starship-flight-5: belly-first return, landing flip and burn', () => {
   const { s } = flight('starship-flight-5');
   const at = (type: string) => s.events.find((e) => e.type === type)?.t;

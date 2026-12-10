@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; unit tests and dev-server screenshots, see Verification; production build, docker-e2e and a real GPU not run, see Not done)
 - **Date**: 2026-11-24 (proposed) · 2026-11-24 (decided)
-- **Decider**: the operator, 2026-11-24. The pass-2 redo list (`docs/wip/2026-11-24-pass2-redo-list.md`, "Pass 2: descents below the standard, redone at the end") asks for booster landing scenes for Falcon 9 and New Glenn, "with the side thrusters, grid fins and legs modelled and working on the descent", the Falcon 9 sea landing "on a 3D model of the drone ship, never on open water"; the operator's order was "finish every batch first, then redo these". The operator also asked for ESCAPADE and the `~` mark; a lead agent worked out the camera and the gate below.
+- **Decider**: the operator, 2026-11-24. The pass-2 redo list (the pass2 redo list, "Pass 2: descents below the standard, redone at the end") asks for booster landing scenes for Falcon 9 and New Glenn, "with the side thrusters, grid fins and legs modelled and working on the descent", the Falcon 9 sea landing "on a 3D model of the drone ship, never on open water"; the operator's order was "finish every batch first, then redo these". The operator also asked for ESCAPADE and the `~` mark; a lead agent worked out the camera and the gate below.
 - **Answers**: 0.9.11 plan row F2 ("Booster landings, more") as reopened on 2026-11-24, and the pass-2 redo list entry "booster landings"
 - **Builds on**: [UXD-050](UXD-050-booster-landing-inset-on-fly.md) (the inset, which this record narrows), [UXD-046](UXD-046-the-launch-runs-a-seeded-camera-director.md) (the launch light the scene takes)
 - **Changes**: [UXD-050](UXD-050-booster-landing-inset-on-fly.md) (marked partly superseded), [UXS-003](../UXS-003.md) (Booster return, full frame), `05_Design_System.md` §5.12 (the launch scene), TA.md (Launch / powered ascent), [IA](../IA.md) §surfaces (`/fly`), `src/lib/three/README.md`, `src/lib/three/booster-return-scene.ts`, `src/lib/three/showcase/` (`falcon9-booster.ts`, `new-glenn-booster.ts`, `drone-ship.ts`, `jacklyn.ts`, `landing-zone-1.ts`), `src/lib/components/LaunchScene.svelte`, `FlightPlan.svelte`, `src/lib/orbital/flight-plan-beats.ts`, `src/lib/physics/ascent/ascent-physics.ts`, `static/data/launch-profiles/falcon-9.json`, `new-glenn.json`
@@ -15,8 +15,8 @@ grid fins, cold-gas thrusters and legs working, and a Falcon 9 sea landing onto 
 ship rather than open water. A full-size view needs an entry-burn start time as well as a landing
 time, and the sources give that for only some flights.
 
-The sourced figures are in `docs/wip/2026-11-24-booster-landings-sourced.md` and
-`2026-11-24-escapade-sourced.md`; IM-1's in `docs/wip/2026-11-24-im1-rtls-sourced.md`. Inspiration4's entry burn at
+The sourced figures are in `docs/research/sources/2026-11-24-booster-landings-sourced.md` and
+`2026-11-24-escapade-sourced.md`; IM-1's in `docs/research/sources/2026-11-24-im1-rtls-sourced.md`. Inspiration4's entry burn at
 T+450 s, landing burn at T+544 s and touchdown at T+571 s are sourced. IM-1's whole timeline (entry
 burn T+6:11 to 6:22, landing burn T+7:17, touchdown
 T+7:34) comes from an aggregator that cites The Space Devs. ESCAPADE's New Glenn: entry burn on

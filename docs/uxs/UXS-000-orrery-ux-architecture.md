@@ -30,7 +30,7 @@ is the operator.
 | **Backfill ledger**       | [`decisions/BACKFILL.md`](decisions/BACKFILL.md)                                                  | Older UX decisions found in the specs, IA, AGENTS.md, ADRs and the operator's notes, one row each. History, not re-decided                                                                                                | B-NNN                                  |
 | **UX records**            | [`records/`](records/README.md)                                                                   | Dated records of what happened: an operator feedback list, a review, a plan. Written once; a later event gets a new record                                                                                                | UXR-NNN                                |
 | **Change inventory**      | [`CHANGE-INVENTORY.md`](CHANGE-INVENTORY.md)                                                      | Every UX slice in flight, the decisions behind it, its status, and which spec or ADR it will touch                                                                                                                        | slice ids (A1, B2 …)                   |
-| **Working plans**         | `docs/wip/2026-11-11-ux-feedback-plan.md`, `…-0.9.9-plan.md`, `…-slice-*-brief.md`                 | The operator's numbered feedback, the slice plan, the open questions, and one brief per slice. Not published (the docs build excludes `wip/`)                                                                             | point ids (X1, P3 …), Q-ids, D-ids     |
+| **Working plans**         | the UX feedback plan, the 0.9.9 plan, one brief per slice                                    | The operator's numbered feedback, the slice plan, the open questions, and one brief per slice. Not published                                                                                                                | point ids (X1, P3 …), Q-ids, D-ids     |
 | **Guards**                | see [Guards](#guards)                                                                             | Tests and builds that keep a decided rule true                                                                                                                                                                            | —                                      |
 
 The PRDs say what and why; ADRs and RFCs own architecture and behaviour; the UXS documents, IA and
@@ -78,7 +78,7 @@ the operator approving per screen, then the change, then e2e.
 ## Definition of done — every slice
 
 Operator, 2026-11-11 ("no partial updates, quality over speed"; plan lines 467–481 in
-`docs/wip/2026-11-11-ux-feedback-plan.md`). A slice is reported done only when the lead has checked
+the UX feedback plan). A slice is reported done only when the lead has checked
 all of these, with the command and its output:
 
 1. **Whole project.** The decision is applied in every route and component, proven by a repo-wide
@@ -120,7 +120,7 @@ opening heading (UXD-007, e2e in slice D2), the deep-sky viewer fit (UXD-009), t
 
 Nothing below is a UXD. Each moves to one when the operator answers.
 
-**Operator decisions (asked once, before the phase that needs them)** — plan lines 24–32 (D1 to D3 are answered: [UXD-039](decisions/UXD-039-home-two-column-hero-one-glyph-component-and-type-scale.md); D4 is answered: keep the Explore dropdown, [UXD-027](decisions/UXD-027-explore-levels-one-table-glyphs-card-and-hint.md); D5 is answered: an explicit link both ways, no switch on zoom, [UXD-028](decisions/UXD-028-explore-and-worlds-link-both-ways.md); D6 is answered: on 2026-11-14 the operator shared nine example shots, the launch camera is slice G3, [G3 brief](../wip/2026-11-14-slice-G3-brief.md) §2.7, no UXD yet):
+**Operator decisions (asked once, before the phase that needs them)** — plan lines 24–32 (D1 to D3 are answered: [UXD-039](decisions/UXD-039-home-two-column-hero-one-glyph-component-and-type-scale.md); D4 is answered: keep the Explore dropdown, [UXD-027](decisions/UXD-027-explore-levels-one-table-glyphs-card-and-hint.md); D5 is answered: an explicit link both ways, no switch on zoom, [UXD-028](decisions/UXD-028-explore-and-worlds-link-both-ways.md); D6 is answered: on 2026-11-14 the operator shared nine example shots, the launch camera is slice G3, G3 brief §2.7, no UXD yet):
 
 | Id | Question                                                                                                       |
 | -- | -------------------------------------------------------------------------------------------------------------- |

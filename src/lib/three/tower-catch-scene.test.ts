@@ -11,7 +11,7 @@ import {
 } from './tower-catch-scene';
 import { CATCH_BASE_M, SUPER_HEAVY_M } from './landing-inset';
 
-// Flight 5 (docs/wip/2026-11-30-starship-flight-5-return-sourced.md).
+// Flight 5 (docs/research/sources/2026-11-30-starship-flight-5-return-sourced.md).
 const l: TowerCatchLanding = {
   part: 'booster',
   outcome: 'caught',

@@ -61,7 +61,7 @@ describe('booster recovery per flight (0.9.11 F2)', () => {
     }
   });
 
-  it('the sourced flights (docs/wip/2026-11-22-booster-recovery-sourced.md)', () => {
+  it('the sourced flights (docs/research/sources/2026-11-22-booster-recovery-sourced.md)', () => {
     const f9 = load('falcon-9');
     const fh = load('falcon-heavy');
     expect(landingsFor(f9, 'hera')).toEqual([]); // B1061 expended

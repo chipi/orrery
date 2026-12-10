@@ -6,7 +6,7 @@
  * Run: node scripts/essays/build-surface-imagery-science-sketches.mjs
  * Outputs:
  *   static/diagrams/science/<slug>.svg + .webp  (source + the schematic until the art lands)
- *   docs/wip/essay-diagram-sources/_surface-imagery-science/<slug>.png  (Higgsfield reference)
+ *   docs/diagram-sources/_surface-imagery-science/<slug>.png  (Higgsfield reference)
  * `--from-art`: once the Higgsfield art is in masters/diagrams/science/<slug>.png,
  * write the served 1600 px .webp from it instead (then
  * `node scripts/vision/add-card-rungs.mjs --extend=diagrams` for the 320/640 rungs).
@@ -19,7 +19,7 @@ import sharp from 'sharp';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const OUT = path.join(ROOT, 'static', 'diagrams', 'science');
-const REF = path.join(ROOT, 'docs', 'wip', 'essay-diagram-sources', '_surface-imagery-science');
+const REF = path.join(ROOT, 'docs', 'diagram-sources', '_surface-imagery-science');
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(REF, { recursive: true });
 

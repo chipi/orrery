@@ -1,5 +1,5 @@
 // Reviewed distances that replace the McConnachie 2012 value in the Local Group files.
-// Source: docs/wip/deep-text/batch-05-review.md. refresh-local-group-catalogue.mjs applies this
+// Source: docs/research/deep-text/batch-05-review.md. refresh-local-group-catalogue.mjs applies this
 // after applyToSchematic / applyToSprites, so a refresh does not undo a reviewed value.
 // Keyed by member / sprite id (the same ids in static/data/universe/local-group.json and
 // static/data/local-group-galaxies.json). A bibcode that could not be confirmed is null.

@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; checked by unit tests, e2e on three projects and screenshots, not yet by the operator)
 - **Date**: 2026-11-14 (proposed and decided)
-- **Decider**: the operator, 2026-11-14 — the recommendations of `docs/wip/2026-11-14-slice-F3-brief.md` §12 approved as written ("I'm okay with all the recommendations. Go for them.": decisions 33a, 34a, 35a, 36a, 37a, 38a, 39a, 40a, 41a); "don't touch heroes ... what we have now is good" (2026-11-14)
+- **Decider**: the operator, 2026-11-14 — the recommendations of the slice F3 brief approved as written ("I'm okay with all the recommendations. Go for them.": decisions 33a, 34a, 35a, 36a, 37a, 38a, 39a, 40a, 41a); "don't touch heroes ... what we have now is good" (2026-11-14)
 - **Answers**: H1, H2, H3, H4, H5, H6, H7, H8 of the UX feedback plan; D1, D2, D3; L3 (kept); slice F3
 - **Builds on**: [UXD-003](UXD-003-home-route-card-titles-upright.md) (card titles stay upright Space Mono), [UXD-012](UXD-012-one-page-shell.md) (the home page stays off the shell), [UXD-027](UXD-027-explore-levels-one-table-glyphs-card-and-hint.md) (the eight level glyphs are `ScaleGlyph`'s)
 - **Changes**: `src/routes/+page.svelte`, `src/lib/components/RouteGlyph.svelte`, `RouteGlyphDefs.svelte`, `RouteGlyph.test.ts` (new), `src/lib/components/RouteCardGrid.svelte`, `landing_section_cards_heading` in the 14 locale files, `scripts/i18n-tools/en-source-hashes.json`, `tests/e2e/landing-first-screen.spec.ts` and `landing-tv.spec.ts` (new), `tests/e2e/landing.spec.ts`. No file under `static/images/` or `static/data/` changed.

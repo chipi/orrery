@@ -2,7 +2,7 @@
 
 Operator 2026-11-12: every catalogue-derived value on a panel or entity page comes from an
 authoritative catalogue, names it, links to the object's record, and /credits carries each
-catalogue's acknowledgement. Plan: `docs/wip/2026-11-11-ux-feedback-plan.md` ("Authoritative
+catalogue's acknowledgement. Plan: the UX feedback plan ("Authoritative
 catalogues" and its "Timing" sub-bullet). Run by hand, committed output, never at runtime.
 
 ## Services — what answers from this machine (probed 2026-11-12, curl from script files)

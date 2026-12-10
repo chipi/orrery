@@ -1,6 +1,6 @@
 # Deep text, batch 5b (drafts): 47 Tucanae and NGC 6752
 
-Drafts only. Nothing here is in `i18n-src/`, `static/` or `scripts/` yet. 2026-11-13, branch `tech-debt/0.9.9`. Plan row L40; decision 3 of `docs/wip/2026-11-12-galaxy-pages-brief.md`. Not yet science-reviewed: the "Claims to verify" table is the input for the science-reviewer.
+Drafts only. Nothing here is in `i18n-src/`, `static/` or `scripts/` yet. 2026-11-13, branch `tech-debt/0.9.9`. Plan row L40; decision 3 of the galaxy pages brief. Not yet science-reviewed: the "Claims to verify" table is the input for the science-reviewer.
 
 ## Shape
 

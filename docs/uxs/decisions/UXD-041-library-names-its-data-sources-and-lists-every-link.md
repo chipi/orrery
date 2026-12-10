@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; unit tests green, browser checks listed under Verification)
 - **Date**: 2026-11-14
-- **Decider**: the operator, 2026-11-14 — "I'm okay with all the recommendations. Go for them." (the recommendations of `docs/wip/2026-11-14-slice-F2-brief.md` §12: decisions 29a, 30a, 31a, 32a; 25a, the length rule, is [UXD-038](UXD-038-one-length-rule-for-the-long-text-pages.md))
+- **Decider**: the operator, 2026-11-14 — "I'm okay with all the recommendations. Go for them." (the recommendations of the slice F2 brief: decisions 29a, 30a, 31a, 32a; 25a, the length rule, is [UXD-038](UXD-038-one-length-rule-for-the-long-text-pages.md))
 - **Answers**: LI2, LI3 of the UX feedback plan (LI1 was closed by A2); Q10; slice F2
 - **Builds on**: [UXD-012](UXD-012-one-page-shell.md) (the page shell), [UXD-014](UXD-014-one-chip-and-filter.md) ("Show all" is the one action chip), [UXD-038](UXD-038-one-length-rule-for-the-long-text-pages.md) (`previewList`, `ShowAll`), ADR-051 (outbound-link stewardship), ADR-095 (the JPL planetary positions)
 - **Changes**: `src/routes/library/+page.svelte`, `+page.server.ts`, `source-ids.ts` (+ test), `scripts/build-link-provenance.ts`, `static/data/link-provenance.json` (regenerated), `static/data/source-logos.json` (30 sources), `static/data/data-sources.json` (6 entries), `static/data/schemas/data-sources.schema.json` (`planetary-model`), `static/data/schemas/link-provenance.schema.json` (`science`, `essay`), `i18n-src/*/data-sources.json` (6 descriptions in 14 files), `messages/*.json` (`library_planetary_models`, `library_surface_data` added, `library_astro_planets` removed), `src/lib/link-provenance-coverage.test.ts` (new), `tests/e2e/library.spec.ts`. No image, no hero and no dependency changed.

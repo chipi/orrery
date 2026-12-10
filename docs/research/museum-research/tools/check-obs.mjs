@@ -1,7 +1,7 @@
 // Checks translated observatory overlays and the detecting-extraterrestrial-life article against en-US
 // (PRD-028): same keys, same number of highlights / paragraphs, film line where en-US has
 // one, nothing empty, and the house translation checker (scripts/lib/translate-quality.mjs).
-//   node docs/wip/2026-10-22-museum-research/tools/check-obs.mjs [de,fr,...]
+//   node docs/research/museum-research/tools/check-obs.mjs [de,fr,...]
 import fs from 'node:fs';
 import path from 'node:path';
 import { problems } from '../../../../scripts/lib/translate-quality.mjs';

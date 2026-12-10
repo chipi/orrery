@@ -67,7 +67,7 @@ describe('small bodies', () => {
 });
 
 // JPL Horizons, heliocentric ecliptic J2000 (AU), 2026-12-04 00:00 TDB; raw replies in
-// docs/wip/2026-12-04-explore-paths/horizons/small-bodies/<id>-today.txt.
+// scripts/data/horizons/raw/small-bodies/<id>-today.txt.
 const HORIZONS_TODAY: Record<string, [number, number, number]> = {
   ceres: [-0.3932, 2.5926, 0.1545],
   '67p': [0.2972, -4.223, -0.2419],

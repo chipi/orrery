@@ -4,10 +4,10 @@
  * water, in the real light of the catch. Real metres; the pose and the camera are pure functions
  * of mission time, so a scrub is exact.
  *
- * Sourced (Flight 5, docs/wip/2026-11-30-starship-flight-5-return-sourced.md): the boostback
+ * Sourced (Flight 5, docs/research/sources/2026-11-30-starship-flight-5-return-sourced.md): the boostback
  * (T+163-219 s), no entry burn, the landing burn start (T+388 s) and the catch (T+412 s); the
  * catch about 3 minutes after sunrise (the sun comes from the launch instant, launch-sun.ts).
- * The landing burn, docs/wip/2026-11-30-starship-flight-5-return-sourced.md: the 13 engines lit
+ * The landing burn, docs/research/sources/2026-11-30-starship-flight-5-return-sourced.md: the 13 engines lit
  * "at ~1 km altitude" (a search snippet of NSF / SpaceX text) at about 1200 km/h (a blog); the 10
  * outer ones cut "soon after", leaving the centre 3; it came in "descending at an angle and then
  * straightening up" (Spaceflight Now), then a "near hover and ... horizontal slide" into the arms

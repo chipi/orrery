@@ -7,7 +7,7 @@
  *
  *   npx tsx scripts/explore/small-body-orbits-horizons.ts
  *
- * Raw Horizons replies: docs/wip/2026-12-04-explore-paths/horizons/small-bodies/.
+ * Raw Horizons replies: scripts/data/horizons/raw/small-bodies/.
  * Dimorphos and Menoetius are moons: they use their primary's orbit (Didymos, Patroclus).
  * Pluto is drawn as a planet but placed from these snapshots too.
  * ʻOumuamua was observed only in 2017-18: its snapshots before October 2017 are Horizons'
@@ -16,7 +16,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const OUT = 'static/data/small-body-orbits.json';
-const RAW = 'docs/wip/2026-12-04-explore-paths/horizons/small-bodies';
+const RAW = 'scripts/data/horizons/raw/small-bodies';
 const START = '1970-01-01';
 const STOP = '2040-01-01';
 const STEP_DAYS = 730;

@@ -122,7 +122,7 @@ describe('nearestNamedStar', () => {
 });
 
 // The Sun table (JPL Horizons) and the reference rows (Horizons observer tables and USNO, rebuilt
-// by scripts/check-sky-rows-ephemeris.ts; docs/wip/2026-11-15-sky-rows-ephemeris-check.md).
+// by scripts/check-sky-rows-ephemeris.ts; docs/research/sources/2026-11-15-sky-rows-ephemeris-check.md).
 const sun: SunEphemeris = read('sun-ephemeris.json');
 const reference = JSON.parse(
   readFileSync('scripts/data-snapshots/sky-rows-reference.json', 'utf8'),

@@ -19,7 +19,7 @@
  * `records` (SIMBAD / NED object pages). Single-band V magnitudes (Harris V_t for globular
  * clusters, SIMBAD V, then OpenNGC V-Mag; never B), distances from Baumgardt & Vasiliev 2021,
  * Hunt & Reffert 2023, Cosmicflows-4 or SIMBAD. Which catalogue answers what, and why:
- * scripts/lib/deep-sky-catalogues.mjs and docs/wip/2026-11-12-catalogue-layer-brief.md.
+ * scripts/lib/deep-sky-catalogues.mjs and docs/research/sources/2026-11-12-catalogue-layer-brief.md.
  * Downloaded tables are cached under `~/.cache/orrery`; CATALOGUE_REFRESH=1 refetches them.
  *
  * Output: scripts/data-snapshots/messier-catalog.json

@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; unit tests and a new e2e spec on three projects, screenshots read; not yet seen by the operator)
 - **Date**: 2026-11-14 (proposed and decided)
-- **Decider**: the operator, 2026-11-14 — the recommendations of `docs/wip/2026-11-14-slice-G2-brief.md` §12 approved as written ("Yes on G1/2": decisions 10a, 11a, 12a, 13a, 14a)
+- **Decider**: the operator, 2026-11-14 — the recommendations of the slice G2 brief approved as written ("Yes on G1/2": decisions 10a, 11a, 12a, 13a, 14a)
 - **Answers**: FY1, FY4 of the UX feedback plan; slice G2
 - **Builds on**: [UXD-001](UXD-001-ui-accent-blue-replaces-teal.md) (no teal; `#889fe7` is the state colour of the highlighted moon), [UXD-002](UXD-002-type-scale-and-the-11px-floor.md) (the 2D labels move from 9 px to the 11 px floor)
 - **Pairs with**: UXD-042 (slice G1: the Plan wiring that sends a moon flight to `/fly` with `mission.targetMoon`)

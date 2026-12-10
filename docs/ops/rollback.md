@@ -5,7 +5,7 @@ the previous working release**, then **fix forward on `main`**. No revert-and-wa
 cycle during an incident.
 
 **Status:** this runbook describes `Deploy to prod VPS (orrery)` with the
-`release_tag` input from `docs/wip/2026-11-09-deploy-release-tag.patch`. Until
+`release_tag` input from `docs/ops/deploy-release-tag.patch`. Until
 that patch is applied to `.github/workflows/deploy-prod.yml`, the input does not
 exist and the older procedure in [deploy-prod-vps.md](deploy-prod-vps.md)
 ("Rollback") is the only one.

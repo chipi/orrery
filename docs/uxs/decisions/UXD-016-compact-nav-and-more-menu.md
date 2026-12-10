@@ -4,7 +4,7 @@
 - **Date**: 2026-11-12 (proposed and decided)
 - **Decider**: the operator, 2026-11-12 — "A6 — compact bar + More menu (High contrast, Share, Debug); nav
   height 52 px in one token; 32 px toggles on fine pointers, 44 on touch" ("A3–A6 answers",
-  `docs/wip/2026-11-11-ux-feedback-plan.md`); the hamburger break stays at 1219 px in A6 ("A4–A6 open
+  the UX feedback plan); the hamburger break stays at 1219 px in A6 ("A4–A6 open
   items", answer 5a, same file), lowered later after a 14-locale measurement (deferred list L2)
 - **Answers**: N1; slice A6; closes UXS-000 SC-1 (nav height) and the nav z-index mismatch
 - **Changes**: `src/lib/components/Nav.svelte`, `src/lib/components/LocalePicker.svelte` (trigger sizing and
@@ -66,7 +66,7 @@ against 90), closes when the window crosses 600 px, and hides in exhibit mode.
 
 ## Verification
 
-`A6-CHECK violations: 0` (the brief's check, `docs/wip/2026-11-12-slice-A6-brief.md` §11);
+`A6-CHECK violations: 0` (the brief's check, the slice A6 brief);
 `tests/e2e/nav-controls.spec.ts` (fine and coarse sizes and gaps, the one bar height, the menu keyboard
 flow, the unchanged roving toolbar, axe on the open menu, the phone drawer, the per-locale width report);
 the A4 sweep in `tests/e2e/chip.spec.ts` allow-lists the new classes. Not checked yet: the screenshots

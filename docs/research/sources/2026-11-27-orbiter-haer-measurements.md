@@ -6,7 +6,7 @@ delineated by John Wachtel and Joseph Klimek, Library of Congress (public domain
 Commons). Scale 3/16" = 1'-0". Read at 3840 px per sheet width: 65.63 px/m from the 23.80 m span
 dimension (the metre scale bar gives 65.4).
 
-Measured by gridding each sheet in metres (`docs/wip/2026-11-23-pass2-tools/.grid.tmp.mjs`, temporary);
+Measured by gridding each sheet in metres (a temporary grid script);
 readings are good to about ±0.05 m on clean lines and ±0.15 m where tile hatching blurs an edge.
 x is metres aft of the nose tip; y is metres above the main wheels' ground line, with the
 fuselage reference level (the drawing's attitude); h is metres out from the centreline.

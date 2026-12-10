@@ -3,7 +3,7 @@
  * close-up of the landing: seven BE-4 under a dark aft module, a white 7 m body, two strakes and
  * four movable fins near the top, six landing legs that stow along the lower body and swing out.
  *
- * Sourced (docs/wip/2026-11-24-booster-landings-sourced.md): 57.5 m tall, 7 m diameter, 7 BE-4
+ * Sourced (docs/research/sources/2026-11-24-booster-landings-sourced.md): 57.5 m tall, 7 m diameter, 7 BE-4
  * (one centre, six ring), 6 legs extending just before touchdown, 4 movable fins at the top with
  * 2 strakes below them. Everything else here is an estimate: colours, the aft-module fairing, leg
  * length and angle, fin and strake size, and the RCS pods (placement not sourced).

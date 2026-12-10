@@ -8,7 +8,7 @@ import type { OrbiterLook } from './showcase/orbiter-stance';
  * Space Shuttle (space-shuttle-stack), from the HAER measured drawings: TX-116 sheet 3 (the full
  * stack, dimensioned: 56.40 m, the tank 46.69 m, SRB centres 6.36 m off the tank's axis) and
  * TX-116-K sheet 3 (the SRB: 45.72 m, 12'-2" case, 17'-4" aft skirt, 12'-5" nozzle exit). Read
- * at 32.74 px/m (docs/wip/2026-11-27-haer-drawing-sources.md). Authored in metres, y up from the
+ * at 32.74 px/m (docs/research/sources/2026-11-27-haer-drawing-sources.md). Authored in metres, y up from the
  * SRB nozzle exits, then scaled to `vehLen`. The ET is the `booster` (dropped at MECO), the SRBs
  * the strap-ons (jettisoned at ~124 s), the orbiter the `upperStage`: the HAER orbiter
  * (showcase/winged.ts) once preloadLauncherModel has loaded it, else a coarse stand-in. Its own

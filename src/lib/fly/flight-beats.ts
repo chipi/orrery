@@ -313,7 +313,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       wallS: 6,
       event: -1,
       source:
-        'Sunshield pallets, forward 28 Dec 14:21 to 18:21 UTC, aft by 00:27 UTC 29 Dec: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+        'Sunshield pallets, forward 28 Dec 14:21 to 18:21 UTC, aft by 00:27 UTC 29 Dec: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
     {
       metS: 303623,
@@ -324,7 +324,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       event: 0,
       eventMetDays: 3.5049,
       source:
-        'Pallets down: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+        'Pallets down: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
     {
       metS: 361665,
@@ -334,7 +334,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       wallS: 6,
       event: -1,
       source:
-        'Tower extended 29 Dec 14:45 to 21:24 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+        'Tower extended 29 Dec 14:45 to 21:24 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
     {
       metS: 379042,
@@ -345,7 +345,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       event: 0,
       eventMetDays: 4.3778,
       source:
-        'Tower extended: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+        'Tower extended: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
     {
       metS: 550083,
@@ -355,7 +355,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       wallS: 6,
       event: -1,
       source:
-        'Mid-booms, port 31 Dec 18:30 to 21:49, starboard 23:31 to 03:13 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+        'Mid-booms, port 31 Dec 18:30 to 21:49, starboard 23:31 to 03:13 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
     {
       metS: 572777,
@@ -366,7 +366,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       event: 0,
       eventMetDays: 6.6201,
       source:
-        'Mid-booms out: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+        'Mid-booms out: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
     {
       metS: 817165,
@@ -376,7 +376,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       wallS: 8,
       event: -1,
       source:
-        'Five layers tensioned 3 Jan 15:00 to 4 Jan 16:59 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+        'Five layers tensioned 3 Jan 15:00 to 4 Jan 16:59 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
     {
       metS: 881544,
@@ -387,7 +387,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       event: 0,
       eventMetDays: 10.1938,
       source:
-        'Sunshield tensioned: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+        'Sunshield tensioned: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
     {
       metS: 960998,
@@ -397,7 +397,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       wallS: 5,
       event: -1,
       source:
-        'Secondary mirror 5 Jan 14:52 to 16:51 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+        'Secondary mirror 5 Jan 14:52 to 16:51 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
     {
       metS: 967443,
@@ -408,7 +408,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       event: 0,
       eventMetDays: 11.2104,
       source:
-        'Secondary mirror latched: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+        'Secondary mirror latched: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
     {
       metS: 1133724,
@@ -418,7 +418,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       wallS: 5,
       event: -1,
       source:
-        'Port mirror wing 7 Jan 13:36 to 19:11 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+        'Port mirror wing 7 Jan 13:36 to 19:11 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
     {
       metS: 1219620,
@@ -428,7 +428,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       wallS: 6,
       event: -1,
       source:
-        'Starboard mirror wing latched 8 Jan 18:17 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+        'Starboard mirror wing latched 8 Jan 18:17 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
     {
       metS: 1231819,
@@ -439,7 +439,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       event: 0,
       eventMetDays: 14.2479,
       source:
-        'All major deployments done: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md',
+        'All major deployments done: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
   ],
   apollo17: [

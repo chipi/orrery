@@ -3,7 +3,7 @@
  * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
  * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
  * from such a value, and says which. Ids R1–R33 (R19, a secondary source, retired) are the proposal's reference ledger
- * (docs/wip/2026-12-07-0.9.13/lab-visuals/proposals-v2.md §6). Numbers only: no imagery from any
+ * . Numbers only: no imagery from any
  * source is used (operator rule, 2026-12-07).
  */
 import { VOYAGER2_FLYBYS } from './voyager2-flybys.data';

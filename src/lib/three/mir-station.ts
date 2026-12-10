@@ -1,11 +1,11 @@
 /**
  * Mir, the one model of the station: the /mir page, its AR replay and the /fly dockings (Soyuz
  * T-15 to the lone core, STS-71 to Kristall) all draw this (operator decision 19; the station
- * level-of-detail standard, docs/wip/2026-11-27-station-lod-standard.md). Built in metres and drawn
+ * level-of-detail standard, docs/research/sources/2026-11-27-station-lod-standard.md). Built in metres and drawn
  * as of a date: the core from 1986, Kvant-1 on the aft port, the modules on the node's ports as
  * they were moved, the arrays as they were added and moved, Sofora, the Docking Module.
  *
- * Sourced (docs/wip/2026-11-27-mir-model-sourced.md, -w9-soyuz-t15-sourced.md; NASA RP-1357 Mir
+ * Sourced (docs/research/sources/2026-11-27-mir-model-sourced.md, -w9-soyuz-t15-sourced.md; NASA RP-1357 Mir
  * Hardware Heritage and NASA's Shuttle-Mir chronicle): the core 13.13 m and 4.15 m, its wings
  * spanning 20.73 m, a third array on top from 1987; Kvant-1 5.8 m by 4.15 m on the aft port
  * (April 1987); Kvant-2 4.35 m across, its wings spanning 24 m, on the forward port 6 Dec 1989 and

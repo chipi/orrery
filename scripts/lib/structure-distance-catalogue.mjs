@@ -1,5 +1,5 @@
 // Sources of the structure distances in the four outer-scale files (GitHub #658, galaxy-pages
-// brief decision 6). Source: docs/wip/deep-text/batch-06.md and batch-06-review.md. Keyed by
+// brief decision 6). Source: docs/research/deep-text/batch-06.md and batch-06-review.md. Keyed by
 // structure id; the same id in two files (local-group, virgo-supercluster, laniakea) is an anchor
 // at distance 0 and has no entry.
 //

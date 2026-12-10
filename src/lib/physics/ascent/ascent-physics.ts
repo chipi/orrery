@@ -220,7 +220,7 @@ export interface LaunchProfile {
   /**
    * Seconds from SECO to spacecraft separation on a flight with no injection beat, from the
    * vehicle's published sequence (backlog F1, sources in
-   * docs/wip/2026-11-17-launcher-timelines-sourced.md): Atlas V 169 s after the last Centaur
+   * docs/research/sources/2026-11-17-launcher-timelines-sourced.md): Atlas V 169 s after the last Centaur
    * cutoff (ULA user's guide, every column), PSLV-XL 47 s after PS4 cutoff (C46, C61), LVM3 15 s
    * after C25 shut-off (M4), H-IIA 50 s after SECO (F15). The injection beat is cinematic time and ignores it. Unset:
    * separation at SECO.
@@ -264,7 +264,7 @@ export interface LaunchProfile {
     }
   >;
   /** How the vehicle's reusable parts come home on its usual flight (0.9.11 F2); a part not
-   *  listed is expended. Sources per flight: docs/wip/2026-11-22-booster-recovery-sourced.md. */
+   *  listed is expended. Sources per flight: docs/research/sources/2026-11-22-booster-recovery-sourced.md. */
   recovery?: PartRecovery[];
   /** Per-mission recovery, keyed by mission id; replaces `recovery` for that flight (Hera's
    *  booster and all three Europa Clipper cores were expended). */

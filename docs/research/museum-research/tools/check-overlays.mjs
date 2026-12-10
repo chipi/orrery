@@ -1,6 +1,6 @@
 // Checks translated museum overlays against en-US (PRD-027): same keys and item refs,
 // nothing empty, and the house translation checker (scripts/lib/translate-quality.mjs).
-//   node docs/wip/2026-10-22-museum-research/tools/check-overlays.mjs [de,fr,...]
+//   node docs/research/museum-research/tools/check-overlays.mjs [de,fr,...]
 import fs from 'node:fs';
 import path from 'node:path';
 import { problems } from '../../../../scripts/lib/translate-quality.mjs';

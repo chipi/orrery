@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; the e2e counts are in Verification, a real device is open)
 - **Date**: 2026-11-14 (proposed and decided)
-- **Decider**: the operator, 2026-11-14 — the 12 D-series recommendations of the plan (`docs/wip/2026-11-11-ux-feedback-plan.md` "## D. Worlds") approved as written; this record covers decisions 1 to 3 of `docs/wip/2026-11-13-slice-D1-brief.md` §12 (1a, 2a, 3a).
+- **Decider**: the operator, 2026-11-14 — the 12 D-series recommendations of the plan (the UX feedback plan "## D. Worlds") approved as written; this record covers decisions 1 to 3 of the slice D1 brief (1a, 2a, 3a).
 - **Answers**: W3 of the UX feedback plan; slice D1
 - **Builds on**: [UXD-019](UXD-019-select-equals-focus.md) (select = focus and the panel-aware shift, which item 11 promised the Worlds), [UXD-024](UXD-024-orbit-ruler-one-row-draws-its-regime.md) (the ruler and its regime highlight, gated by the same orbit rule)
 - **Changes**: `src/lib/surface-scene/surface-view-state.ts` (`orbitsInViewNext`, `ORBIT_RULER_HIDE_RADII`) and its test, `src/lib/three/panel-framing-host.ts` (new, with its test: the framing moved out of `explore-scene-host.ts`), `src/lib/three/explore-scene-host.ts`, `src/lib/surface-scene/SurfaceScene.svelte`, `src/app.d.ts` (`__surfaceSceneObjectState`), `tests/e2e/surface-orbiter-select.spec.ts` (new), `tests/e2e/footer-dock.spec.ts`, `tests/e2e/a11y.spec.ts`; [UXS-005](../UXS-005.md), [UXS-006](../UXS-006.md), [IA](../IA.md), `docs/concept/05_Design_System.md`, `docs/adr/TA.md`, [ADR-072](../../adr/ADR-072.md), the module READMEs

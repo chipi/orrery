@@ -2,7 +2,7 @@
 
 - **Date**: 2026-11-11
 - **Who**: the operator
-- **Full list**: `docs/wip/2026-11-11-ux-feedback-plan.md` lines 1–307, "the operator's words (typos
+- **Full list**: the UX feedback plan, "the operator's words (typos
   fixed)", one row per point with an id. This record summarises it by area and does not duplicate it.
 - **Related**: the slice plan in the same file (lines 311–400), the decisions it produced
   ([UXD-001](../decisions/UXD-001-ui-accent-blue-replaces-teal.md) to

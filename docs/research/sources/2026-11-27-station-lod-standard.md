@@ -14,7 +14,6 @@ Tools, both in `2026-11-27-station-lod/`:
 
 - `census.ts`: builds each model headless and counts meshes (one draw call each, before any
   merging), triangles, distinct materials and geometries.
-  Run it with `npx tsx docs/wip/2026-11-27-station-lod/census.ts`.
 - `runtime.mjs`: counts every WebGL draw call and triangle per frame on the live route, plus frame
   times over 5 s.
   - Profile: the Pixel 5 viewport (393 x 851, DPR 2.75) and a CPU throttle.

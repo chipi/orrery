@@ -963,7 +963,7 @@ function buildLunaCapsuleStack(lander: THREE.Group, vehLen: number): DescentMode
   return m;
 }
 
-/** Beagle 2's figures (the pass-2 record, docs/wip/2026-11-23-mars-landings-record.md): a 0.93 m
+/** Beagle 2's figures (the pass-2 record, docs/research/sources/2026-11-23-mars-landings-record.md): a 0.93 m
  *  aeroshell; a 1.9 m pilot chute, then a 10 m main; three gas bags, each segment 1.93 × 0.965 m. */
 const BEAGLE_AEROSHELL_M = 0.93;
 const BEAGLE_PILOT_M = 1.9;

@@ -8,4 +8,4 @@ Read TRANSLATE.md first (house rules, including the **script rule** at its end).
    - **highlights / description / film:** exact meaning, plain; numbers, dates and units exact; people's names in that language's usual form (glossary `person` first); film titles as released in that country if well established, else the original title.
 2. `i18n-src/en-US/science/exoplanets/detecting-extraterrestrial-life.json` (new article) → same path in your locale: `title`, `intro_sentence` (≤ 240 characters), `narrative_101` (3 items), `body_paragraphs` (5 items). Science terms as that language's universities write them (SETI, technosignature, biosignature, narrowband, hydrogen line); the Wow! signal keeps "Wow!" in quotes as the transcribed word; Contact as the title released in that country.
 
-Run `node docs/wip/2026-10-22-museum-research/tools/check-obs.mjs <your locales>` until CHECK PASS. Do not edit other files.
+Run `node docs/research/museum-research/tools/check-obs.mjs <your locales>` until CHECK PASS. Do not edit other files.

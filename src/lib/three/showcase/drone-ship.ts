@@ -2,7 +2,7 @@
  * SpaceX autonomous spaceport drone ship "Just Read the Instructions" (JRTI), real metres,
  * deck top at y = 0, long axis along x, blast wall and containers at the stern (-x).
  *
- * Sourced (Wikipedia "Autonomous spaceport drone ship"; docs/wip/2026-11-24-booster-landings-sourced.md):
+ * Sourced (Wikipedia "Autonomous spaceport drone ship"; docs/research/sources/2026-11-24-booster-landings-sourced.md):
  * landing deck 91 x 52 m including the wing extensions; Marmac 300-series deck barge hull
  * (JRTI = Marmac 303); four azimuth thrusters; landing pad = a circle
  * enclosing the stylised SpaceX "X"; the "Octagrabber" low tracked robot parks at the deck side.

@@ -11,7 +11,7 @@
  *
  *   npx tsx scripts/fly/horizons-fly-paths.ts [id…]
  *
- * Raw replies: docs/wip/2026-12-04-explore-paths/horizons/fly/<id>.txt.
+ * Raw replies: scripts/data/horizons/raw/fly/<id>.txt.
  * Craft Horizons does not carry (Mariner 10, Giotto, Vega 1 and 2, Hayabusa's outbound leg)
  * stay computed: scripts/generate-fly-trajectory.ts.
  */
@@ -51,7 +51,7 @@ export const FLY_HORIZONS_IDS: Record<string, string> = {
 };
 
 const OUT = 'static/data/fly-trajectories';
-const RAW = 'docs/wip/2026-12-04-explore-paths/horizons/fly';
+const RAW = 'scripts/data/horizons/raw/fly';
 const TARGET_POINTS = 1500;
 const EVENT_WINDOW_DAYS = 15;
 

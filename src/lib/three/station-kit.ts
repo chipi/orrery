@@ -3,7 +3,7 @@
  * module tagging for the page's picking and assembly walker, hull cylinders and rings, flexible
  * wing pairs with the sun-tracking and deploy contract, ports, the probe-and-drogue docking unit,
  * placing a ship on a port, and freezing a showcase ship as a docked visitor.
- * The station level-of-detail standard: docs/wip/2026-11-27-station-lod-standard.md.
+ * The station level-of-detail standard: docs/research/sources/2026-11-27-station-lod-standard.md.
  */
 import * as THREE from 'three';
 import { mergeStatic } from './merge-static';

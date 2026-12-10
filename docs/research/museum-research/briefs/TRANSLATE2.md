@@ -9,4 +9,4 @@ Same rules as TRANSLATE.md (read it first). This round only ADDS:
 
 **sr-Cyrl only (operator decision 2026-10-22):** Serbian transliterates foreign museum names into Cyrillic, in EVERY sr-Cyrl museum file (all 38), e.g. "Technik Museum Speyer" → "Технички музеј Шпајер" where a Serbian form exists, otherwise phonetic Serbian transliteration ("Кејп Канаверал", "Спејс експо", "Космосфера", "Фернбенк сајенс центар"). City names likewise in Cyrillic. Item lines keep vehicle designations as the checker requires.
 
-Finish by running `node docs/wip/2026-10-22-museum-research/tools/check-overlays.mjs <your locales>` until CHECK PASS.
+Finish by running `node docs/research/museum-research/tools/check-overlays.mjs <your locales>` until CHECK PASS.

@@ -160,7 +160,7 @@ export function request(id) {
       ? { generation: first, why: `style reference: shipped ${MANUAL_REF[id]} (manual exception)` }
       : {
           media: first,
-          sketch: `docs/wip/essay-diagram-sources/launcher-cutaways/${id}.png`,
+          sketch: `docs/diagram-sources/launcher-cutaways/${id}.png`,
           why: 'structural layout sketch',
         },
     craft_reference: { generation: job(`anatomy/${id}`), why: `shipped anatomy/${id}` },

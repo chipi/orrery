@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; checked by unit tests, e2e on three projects and screenshots, not yet by the operator)
 - **Date**: 2026-11-14 (proposed 2026-11-13, decided and built)
-- **Decider**: the operator, 2026-11-14 — the recommendations of `docs/wip/2026-11-13-slice-D2-brief.md` §12 approved as written ("Ok with all 12": D-decisions 4a, 5a, 6a, 7a); "don't touch heroes ... what we have now is good" (2026-11-14)
+- **Decider**: the operator, 2026-11-14 — the recommendations of the slice D2 brief approved as written ("Ok with all 12": D-decisions 4a, 5a, 6a, 7a); "don't touch heroes ... what we have now is good" (2026-11-14)
 - **Answers**: WM1 and W6 of the UX feedback plan; slice D2 (W6 is the point [UXD-007](UXD-007-panorama-opens-facing-the-photo.md) decided; this record is its build and audit)
 - **Builds on**: [UXD-007](UXD-007-panorama-opens-facing-the-photo.md), [UXD-018](UXD-018-panel-shell-and-actions.md) (the panel order, the hero below the action row), [UXD-030](UXD-030-worlds-selected-orbiter-stays-visible-and-framed.md) (a selected orbiter stays visible beside its panel)
 - **Changes**: `src/lib/surface-map/build-panel-tabs.ts` and `panel-tabs.ts` (`kind`, `details`), `src/lib/surface-scene/site-anatomy.ts` (orbiter rule), `SiteLandingPanel.svelte` (`heading`), `SurfaceScene.svelte` (DETAIL body; `enterPanorama` ends a running fly-in), `EarthObjectPanel.svelte` (DETAIL tab), `src/types/earth-object.ts` (`fleet_refs`), `src/types/surface-site.ts` (`photo_span_deg`), `PanoramaCompassRose.svelte` (`data-yaw`), `static/data/surface-hotspots.json`, `messages/*.json` (one key), tests listed in Verification

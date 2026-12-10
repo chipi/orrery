@@ -8,7 +8,15 @@ const sidebarOptions = {
   capitalizeFirst: true,
   useTitleFromFileHeading: true,
   useTitleFromFrontmatter: true,
-  excludeFolders: ['.vitepress', 'prototypes', 'wip'],
+  excludeFolders: [
+    '.vitepress',
+    'prototypes',
+    'wip',
+    'sources',
+    'factcheck',
+    'deep-text',
+    'museum-research',
+  ],
   hyphenToSpace: true,
   underscoreToSpace: true,
 };
@@ -21,14 +29,22 @@ export default defineConfig({
   cleanUrls: true,
   lang: 'en-US',
 
-  // docs/wip/ is internal scratch — WIP notes, plans, fact-check logs
-  // (AGENTS.md §"WIP notes … go in docs/wip/"). They're tracked/findable in
+  // The wip folder is internal scratch — WIP notes, plans, fact-check logs
+  // (AGENTS.md §"WIP notes"). They're tracked/findable in
   // the repo but must NOT be compiled into the published docs site: their
   // freeform prose (science notation like `<0.7%`, comparison operators)
   // trips VitePress's Vue markdown compiler ("Invalid end tag") and breaks
   // the whole Deploy-docs build. Exclude the folder from the build here and
-  // from the generated sidebar above.
-  srcExclude: ['wip/**'],
+  // from the generated sidebar above. The research source records (sourced
+  // numbers, fact-check logs, deep-text drafts, museum research) are the same
+  // kind of prose, kept in the repo for good.
+  srcExclude: [
+    'wip/**',
+    'research/sources/**',
+    'research/factcheck/**',
+    'research/deep-text/**',
+    'research/museum-research/**',
+  ],
 
   // ADR/guide docs occasionally link to source files via relative paths
   // like `../../src/lib/foo.ts` — those resolve correctly on GitHub but
@@ -39,10 +55,10 @@ export default defineConfig({
     // Repo-root files (AGENTS.md, CLAUDE.md, README, CHANGELOG) referenced
     // from docs via `../../../NAME` — valid on GitHub, not vitepress routes.
     /(?:^|\/)(?:\.\.\/)+(?:AGENTS|CLAUDE|README|CHANGELOG)\b/,
-    // Authoring guides (essay-voice, diagram-art-style) reference the now
-    // build-excluded docs/wip/ scratch tree — findable in the repo, not a
-    // published route.
-    /(?:^|\/)\.\.\/wip\//,
+    // The build-excluded research records and the diagram sources — findable
+    // in the repo, not published routes.
+    /(?:^|\/)research\/(?:sources|factcheck|deep-text|museum-research)\//,
+    /(?:^|\/)diagram-sources\//,
     // The essay-voice guide quotes live-APP deep-links as illustrative
     // examples (`[dead reckoning](/science/…)`, `/missions`). These target
     // the running Orrery app (www.orrerylearn.com/…), not the docs site,

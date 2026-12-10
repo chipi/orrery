@@ -35,7 +35,7 @@ script headers cite the ADR/PRD/RFC that governs them — keep that up.
 ## Catalogue values — which tool, when
 
 Every catalogue-derived number on a panel or entity page carries `{ value, source, bibcode, record_url }`
-(GitHub #658; method and service notes: `docs/wip/2026-11-12-catalogue-layer-brief.md`). All of these
+(GitHub #658; method and service notes: `docs/research/sources/2026-11-12-catalogue-layer-brief.md`). All of these
 fetch over the network, are run by hand and commit their output; CDS Strasbourg answers 404 from the dev
 box, so SIMBAD and VizieR are read from the CfA mirrors (`lib/catalogue-sources.mjs`). Downloaded tables are
 cached under `~/.cache/orrery` (`CATALOGUE_REFRESH=1` refetches).
@@ -46,7 +46,7 @@ cached under `~/.cache/orrery` (`CATALOGUE_REFRESH=1` refetches).
 | write the black holes' published mass and distance (cross-checked against SIMBAD) | `node scripts/refresh-black-hole-catalogue.mjs` |
 | refresh the Local Group distances (McConnachie 2012) in both Local Group files | `node scripts/refresh-local-group-catalogue.mjs` |
 | refresh the JPL Horizons Sun table (apparent RA / Dec per day of 2026) behind the deep-sky IN THE SKY best months | `node scripts/refresh-sun-ephemeris.mjs` |
-| compare those months and altitudes with Horizons observer tables and USNO (writes `data-snapshots/sky-rows-reference.json` and `docs/wip/2026-11-15-sky-rows-ephemeris-check.md`; raw replies cached under `~/.cache/orrery/horizons-sky`) | `npx tsx scripts/check-sky-rows-ephemeris.ts` |
+| compare those months and altitudes with Horizons observer tables and USNO (writes `data-snapshots/sky-rows-reference.json` and `docs/research/sources/2026-11-15-sky-rows-ephemeris-check.md`; raw replies cached under `~/.cache/orrery/horizons-sky`) | `npx tsx scripts/check-sky-rows-ephemeris.ts` |
 | list what the BEST MONTHS row and the highest altitude say for chosen objects at chosen reader latitudes (a review aid for the rule) | `npx tsx scripts/sky-rows-review.ts --lat=52,60 --ids=m13,m57` |
 | add the SIMBAD / Exoplanet Archive record links to the named stars (HYG values unchanged) / the exoplanet systems | `npx tsx scripts/build-named-stars.ts` / `npx tsx scripts/build-exoplanet-systems.ts` (the snapshot's `disc_year` of Proxima Cen d is 2025, the committed file's hand correction 2022: merge the record links, do not overwrite) |
 | which catalogue answers which value; the pure transforms | `lib/deep-sky-catalogues.mjs`, `lib/black-hole-catalogue.mjs`, `lib/local-group-catalogue.mjs`, `lib/structure-distance-catalogue.mjs`, `lib/catalogue-sources.mjs` (each with a `.test.ts`) |
@@ -180,7 +180,7 @@ Runbook: the `orrery-link-health` skill. The two outbound checkers share
 | --- | --- | --- |
 | does every indexable page have one title (not the bare brand, ≤90 chars), one description (≤160), a self-referencing canonical, the full hreflang set with built targets, og:title / og:url / og:image and a Twitter card, JSON-LD that parses and one H1, with no noindex leak, and (entity pages) at least the locale's character floor (`THIN_MIN_CHARS`, ADR-096 decision 12; the `/explore/stars/<id>` and `/explore/black-holes/<id>` pages included) of text in `<main>` — and do the sitemaps list exactly those pages | `check-seo.mjs` | every `npm run build` |
 | what date did each sitemap URL's content last change (the `<lastmod>`): per route and locale, the newest git commit date among the files the page is built from; writes `src/lib/generated/route-lastmod.json`; refuses a shallow clone | `build-route-lastmod.mjs` (`npm run route-lastmod`) | by hand in the release PR, last, on a full-history checkout; `src/lib/route-lastmod.test.ts` gates coverage in CI |
-| every control look on the site (button, tab, toggle, select, link-button) at desktop 1440x900 and phone 390x844, on every top-level page, two of each list and nine selected-panel states, plus what each disclosure (FILTERS, drawers, nav dropdowns, hamburger, popovers, index panels) shows when opened; grouped into looks with labels, routes and states (the A4 inventory, plan D4) | `ui-inventory-crawl.mjs --base=<preview url> [--out=docs/wip/<date>-ui-inventory.json] [--only=/a,/b]` | by hand before a UX review (D9) or a control redesign |
+| every control look on the site (button, tab, toggle, select, link-button) at desktop 1440x900 and phone 390x844, on every top-level page, two of each list and nine selected-panel states, plus what each disclosure (FILTERS, drawers, nav dropdowns, hamburger, popovers, index panels) shows when opened; grouped into looks with labels, routes and states (the A4 inventory, plan D4) | `ui-inventory-crawl.mjs --base=<preview url> [--out=<file>] [--only=/a,/b]` | by hand before a UX review (D9) or a control redesign |
 | tell Bing, Yandex and the other IndexNow engines which URLs exist: reads the live `/sitemap.xml` index and every locale sitemap, dedupes, and POSTs in batches of ≤ 10,000 after checking `static/<key>.txt` is live (`--dry-run` sends nothing; `--since YYYY-MM-DD`; `--base`; `--key`) | `indexnow-submit.mjs` (`npm run indexnow`; runbook `docs/ops/indexnow.md`) | by hand, once after each verified prod deploy; the real submission needs the operator's go |
 
 The SEO code it checks: `src/lib/seo.ts` (canonical, hreflang, `metaDescription`,

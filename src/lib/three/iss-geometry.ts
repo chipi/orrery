@@ -2,7 +2,7 @@
  * The ISS model's measurements, dates, ports and page blueprint (ADR-100): everything about the
  * station but its geometry, so /iss can draw its blueprint and the /fly dockings can place their
  * ports without loading the model (`iss-station.ts`, which builds from these). Sources and
- * estimates: the model's header and docs/wip/2026-11-27-iss-model-sourced.md.
+ * estimates: the model's header and docs/research/sources/2026-11-27-iss-model-sourced.md.
  */
 import * as THREE from 'three';
 import type { Visit } from './station-kit';

@@ -1049,7 +1049,7 @@ Scratch downloads are in the session scratchpad (pdf/txt copies named in each se
 
 ### 1. proton-k (Zvezda 2000 = secondary; ILS guide = Proton-M, primary for the sibling)
 
-#### 1a. Proton-K, Zvezda launch (secondary, already in docs/wip/2026-11-17 section 7)
+#### 1a. Proton-K, Zvezda launch (secondary, already in section 7 of this file)
 russianspaceweb, *Zvezda launch*, https://russianspaceweb.com/iss-sm-launch.html (Proton-K/Block DM-2, 12 Jul 2000).
 
 | event | T+ s | flight | source | primary/secondary | quote |
@@ -1132,7 +1132,7 @@ A search summary attributed T+4:47.30 core separation, III cutoff T+8:44.96, sep
 
 #### 4c. Soyuz-Fregat from Baikonur (Mars Express 2003), secondary
 Spaceflight Now Mars Express status page (https://www.spaceflightnow.com/mars/marsexpress/status2.html and the live-log text returned by search): "T+1:58 strap-on separation, T+4:14 fairing separation, T+4:47 Blok A separation, T+4:57 KhO separation" (search-result summary; the WebFetch of the page returned only "three stages of the Soyuz rocket will fire during the first 8 minutes, 49 seconds", so the T+ list is NOT verified in the page; treat as unverified). Mars Express separated "92 minutes into the flight" (spaceflightnow 030602launch.html, verified by fetch). ESA sci.esa.int launch-phase pages give no event times. Core (Blok A) separation 287 s would be consistent with 4b (T+4:47 = 287 s) but is unverified.
-Primary for Soyuz CSG ST-B: see docs/wip/2026-11-17 section 6 (II-III separation 287.6, III cutoff 558.6, separation 561.9, which is a different third stage/profile).
+Primary for Soyuz CSG ST-B: see section 6 of this file (II-III separation 287.6, III cutoff 558.6, separation 561.9, which is a different third stage/profile).
 
 ### 5. sputnik-8k71ps (Sputnik 1), secondary with cited references
 
@@ -1214,7 +1214,7 @@ Note: the manual's "Boosters 127.2 s burn" also appears in the spaceflight101 su
 | Fairing separation | 210 | Shenzhou 9 | same | secondary | "T+03:30 Fairing Separation" |
 | Shenzhou separation | 585 | Shenzhou 9 | same | secondary | "T+09:45 Shenzhou 9 Deployment" |
 
-Disagreements: (a) the two Spaceflight Now pages disagree with each other on tower jettison (155 vs 120) and on separation (525 vs 585); (b) CMSE-announced separation times are 573 (Shenzhou-12) and 582 (Shenzhou-13) (docs/wip/2026-11-17 section 15), so the 525 s Shenzhou-11 figure does not match CMSE announcements for later flights (the timeline appears to be a pre-flight, rounded template, not measured; I cannot verify Shenzhou-11's real figure). No second-stage cutoff time on either page. Chinese per-event search: 4 searches in total (long-march-2f queries x3, plus fetches of xinhuanet 2016-09-15, news.cn 2025-04-25 and 2025-11-27, bjnews, huanqiu, chinadaily, yzwb, ncsti): only escape-mode prose ("when altitude reaches 39 km the escape tower is jettisoned") and total times. No primary per-event table. Primary: NOT FOUND.
+Disagreements: (a) the two Spaceflight Now pages disagree with each other on tower jettison (155 vs 120) and on separation (525 vs 585); (b) CMSE-announced separation times are 573 (Shenzhou-12) and 582 (Shenzhou-13) (section 15 of this file), so the 525 s Shenzhou-11 figure does not match CMSE announcements for later flights (the timeline appears to be a pre-flight, rounded template, not measured; I cannot verify Shenzhou-11's real figure). No second-stage cutoff time on either page. Chinese per-event search: 4 searches in total (long-march-2f queries x3, plus fetches of xinhuanet 2016-09-15, news.cn 2025-04-25 and 2025-11-27, bjnews, huanqiu, chinadaily, yzwb, ncsti): only escape-mode prose ("when altitude reaches 39 km the escape tower is jettisoned") and total times. No primary per-event table. Primary: NOT FOUND.
 L63 for Shenzhou: ship separation after stage-2 cutoff: not sourced (no cutoff time).
 
 ### 9. long-march-5: no primary per-event table; secondary from live-broadcast timing (Y1, 2016)

@@ -14,7 +14,7 @@
  * - `foot-<i>`, the footpad centre of each leg.
  * Drive the deployment with `setFalcon9BoosterPose`.
  *
- * `{ sideBooster: true }` builds a Falcon Heavy side booster: sourced (docs/wip/
+ * `{ sideBooster: true }` builds a Falcon Heavy side booster: sourced (docs/research/sources/
  * 2026-11-26-falcon-heavy-demo-sourced.md, second pass) only that a nose cone replaces the black
  * interstage; its length and shape are ESTIMATES (a white cylinder to the fins, then a 5 m ogive),
  * and the grid fins are drawn as on a Falcon 9 (sources disagree whether they were larger).

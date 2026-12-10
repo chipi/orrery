@@ -106,7 +106,7 @@ const JUPITER: readonly AtmRow[] = [
  *  by Public Domain Aeronautical Software, https://www.pdas.com/bigtables.html (Table 1, geometric
  *  altitude). The single 8.5 km exponential it replaces was ~3.5× too dense at 60 km and ~16× at
  *  100 km, so every entry decelerated too high and the lunar-return first pulse read 1–1.7 g over
- *  the flown peak (docs/wip/2026-11-25-earth-atmosphere-finding.md). */
+ *  the flown peak (docs/research/sources/2026-11-25-earth-atmosphere-finding.md). */
 const EARTH: readonly AtmRow[] = [
   [0, 1.225, 1.0132e5],
   [5_000, 7.3643e-1, 5.4048e4],

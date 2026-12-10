@@ -6,7 +6,7 @@ when_to_use: Use when asked about "terminology", "space terms", "the glossary", 
 
 # term-consistency
 
-Built in the 2026-10-31 pilot (`git show 5cf9491e398:docs/wip/2026-10-31-space-terms-glossary-pilot.md`):
+Built in the 2026-10-31 pilot:
 20 terms × 13 locales, science first. Science went from 1,317 misses to 1 open
 question in two rounds. Every rule below comes from a mistake made in those rounds.
 
@@ -176,7 +176,7 @@ one nl field fails the test with "unreviewed misses: 1".
   minority (nl zwaartekrachtassist 42× vs slinger 8×): no third spelling.
 
 - Reviewers report garble outside the term (non-words, wrong gender, cut sentences). Collect
-  it in a wip findings file, not in the term edits: `docs/wip/2026-11-04-open-items.md` (translations).
+  it as a local task (TaskCreate), not in the term edits.
 - A stem must not swallow an unrelated word: ar `لتق` also matched «التقاط» (capture), so
   rendezvous lists the verb forms one by one.
 

@@ -2,8 +2,7 @@
 
 English text for deep-level entity pages that are under the thin-page floor (operator 2026-11-12:
 "where we miss text, we should research and get some and translate it"). Plan and scope:
-`docs/wip/2026-11-11-ux-feedback-plan.md` ("Entity pages for the deep levels"), measurements in
-`docs/wip/2026-11-12-deep-entity-pages-brief.md`.
+the UX feedback plan ("Entity pages for the deep levels") and the deep entity pages brief.
 
 ## Steps per batch
 

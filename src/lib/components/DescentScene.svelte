@@ -56,6 +56,7 @@
   import ShotCaption from '$lib/components/ShotCaption.svelte';
   import { DESCENT_CAPTIONS } from '$lib/fly/shot-captions';
   import ComputerTrace from '$lib/components/ComputerTrace.svelte';
+  import DescentTelemetry from '$lib/components/DescentTelemetry.svelte';
   import FlightComputerPanel from '$lib/components/FlightComputerPanel.svelte';
   import FlightComputerTag from '$lib/components/FlightComputerTag.svelte';
   import { descentComputerFor } from '$lib/fly/flight-computers';
@@ -159,7 +160,7 @@
     [m.hud_body(), BODY_NAME[mission.body]?.() ?? BODY_LABEL[mission.body] ?? mission.body],
     [m.card_fact_site(), mission.siteName],
     [m.hud_edl_system(), mission.edlSystem],
-    ...(mission.entryVelocityKms != null
+    ...(mission.entryVelocityKms != null && mission.entryVelocityKms >= 0.05
       ? ([
           [
             m.mp_flight_label_entry_velocity(),
@@ -414,6 +415,7 @@
 <div
   class="descent"
   class:hud-hidden={cleanFrame}
+  class:beat-clean={shownCaption != null}
   class:external={externalClock}
   class:unpainted={!painted}
   data-testid="descent-scene"
@@ -423,10 +425,6 @@
        Mars sky and the sunlit ground (operator 2026-11-23). Here always on — a descent ends on a
        bright surface on every body. -->
   <div class="hud-scrim" aria-hidden="true"></div>
-
-  {#if !flashing && !cleanFrame}
-
-  {/if}
 
   {#if flashing}
     <div class="flash" style="opacity:{Math.min(1, flashProgress / 0.7)}"></div>
@@ -506,6 +504,14 @@
       {/if}
     {/if}
   </div>
+
+  <!-- /fly's landing reads like its launch: the telemetry console on the left (desktop). The
+       standalone player keeps its own readouts at the bottom instead. -->
+  {#if externalClock}
+    <div class="telemetry">
+      <DescentTelemetry {profile} {summary} state={liveState} {hasRetro} />
+    </div>
+  {/if}
 
   <div class="fc-phone-trace">
     <ComputerTrace states={summary.states} t={liveState.t} names={profile.entryComputerNames} />
@@ -685,23 +691,23 @@
     background:
       linear-gradient(
         90deg,
-        rgba(3, 6, 14, 0.7) 0px,
-        rgba(3, 6, 14, 0.52) 200px,
-        rgba(3, 6, 14, 0.3) 330px,
-        rgba(3, 6, 14, 0.13) 450px,
-        rgba(3, 6, 14, 0.04) 560px,
+        rgba(3, 6, 14, 0.82) 0px,
+        rgba(3, 6, 14, 0.7) 200px,
+        rgba(3, 6, 14, 0.44) 330px,
+        rgba(3, 6, 14, 0.18) 450px,
+        rgba(3, 6, 14, 0.05) 560px,
         transparent 640px
       ),
       linear-gradient(
         270deg,
-        rgba(3, 6, 14, 0.7) 0px,
-        rgba(3, 6, 14, 0.52) 200px,
-        rgba(3, 6, 14, 0.3) 330px,
-        rgba(3, 6, 14, 0.13) 450px,
-        rgba(3, 6, 14, 0.04) 560px,
+        rgba(3, 6, 14, 0.82) 0px,
+        rgba(3, 6, 14, 0.7) 200px,
+        rgba(3, 6, 14, 0.44) 330px,
+        rgba(3, 6, 14, 0.18) 450px,
+        rgba(3, 6, 14, 0.05) 560px,
         transparent 640px
       ),
-      linear-gradient(180deg, rgba(3, 6, 14, 0.55) 0px, transparent 150px),
+      linear-gradient(180deg, rgba(3, 6, 14, 0.66) 0px, transparent 170px),
       radial-gradient(ellipse 130% 90% at 50% 42%, transparent 46%, rgba(3, 6, 14, 0.62) 100%);
     transition: opacity 0.4s linear;
   }
@@ -719,6 +725,7 @@
   }
   /* The flight-computer panel goes with the HUD; on a phone it gives way to the strip's tag and
      the small side trace. */
+  .descent.beat-clean .fc-phone-trace,
   .descent.hud-hidden .fc-hud {
     opacity: 0;
     pointer-events: none;
@@ -726,8 +733,25 @@
   .fc-hud {
     transition: opacity 0.3s ease;
   }
+  .telemetry {
+    position: absolute;
+    top: 116px;
+    left: 22px;
+    max-height: calc(100% - 210px);
+    overflow: hidden;
+    transition: opacity 0.3s ease;
+  }
+  .descent.hud-hidden .telemetry {
+    opacity: 0;
+    pointer-events: none;
+  }
   .fc-phone-trace {
     display: none;
+  }
+  @media (hover: none), (pointer: coarse), (max-width: 640px) {
+    .telemetry {
+      display: none;
+    }
   }
   @media (hover: none), (pointer: coarse) {
     .fc-hud {
@@ -736,7 +760,7 @@
     .fc-phone-trace {
       display: block;
       position: absolute;
-      top: 92px;
+      top: 104px;
       left: 12px;
     }
   }
@@ -781,6 +805,10 @@
     position: absolute;
     top: 20px;
     left: 22px;
+    text-shadow:
+      0 0 2px rgba(0, 0, 0, 0.95),
+      0 0 8px rgba(0, 0, 0, 0.75),
+      0 0 18px rgba(0, 0, 0, 0.45);
   }
   .mission {
     font-family: 'Bebas Neue', sans-serif;
@@ -815,6 +843,10 @@
     position: absolute;
     top: 16px;
     left: 50%;
+    text-shadow:
+      0 0 2px rgba(0, 0, 0, 0.95),
+      0 0 8px rgba(0, 0, 0, 0.75),
+      0 0 18px rgba(0, 0, 0, 0.45);
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
@@ -866,6 +898,10 @@
   .lamps {
     position: absolute;
     top: 92px;
+    text-shadow:
+      0 0 2px rgba(0, 0, 0, 0.95),
+      0 0 8px rgba(0, 0, 0, 0.75),
+      0 0 18px rgba(0, 0, 0, 0.45);
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -910,8 +946,9 @@
     /* A soft dark halo on the letters, no panel: the HUD reads over bright terrain, cloud or sea
        as over space (operator 2026-12-10: readable always, no boxes). */
     text-shadow:
-      0 0 3px rgba(0, 0, 0, 0.9),
-      0 0 10px rgba(0, 0, 0, 0.6);
+      0 0 2px rgba(0, 0, 0, 0.95),
+      0 0 8px rgba(0, 0, 0, 0.75),
+      0 0 18px rgba(0, 0, 0, 0.45);
   }
   /* Desktop: the flight-computer panel follows the flight plan directly (operator 2026-12-10: no
      gap under the plan); the column stops above the timeline and never runs under it. */
@@ -1095,6 +1132,44 @@
     background: rgba(216, 168, 130, 0.25);
     color: #fff;
   }
+  /* Phones start with the HUD collapsed, as on the launch: keep its minimal set — mission, clock +
+     phase — top left and top right on the launch's own dark backing (LaunchScene). */
+  @media (hover: none), (pointer: coarse), (max-width: 640px) {
+    .descent.hud-hidden .header,
+    .descent.hud-hidden .clock {
+      opacity: 1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(3, 8, 18, 0.62);
+    }
+    .descent.hud-hidden .header {
+      top: 12px;
+      left: 12px;
+      max-width: calc(100% - 172px);
+    }
+    .descent.hud-hidden .mission {
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+    .descent.hud-hidden .sub {
+      display: none;
+    }
+    .descent.hud-hidden .clock {
+      top: 12px;
+      left: auto;
+      right: 12px;
+      transform: none;
+      align-items: flex-end;
+      max-width: 148px;
+    }
+    .descent.hud-hidden .met {
+      font-size: 22px;
+      letter-spacing: 2px;
+    }
+    .descent.hud-hidden .caption {
+      top: 64px;
+    }
+  }
   /* Mobile-only compact telemetry strip — shown on touch viewports (where the
      full HUD is decluttered), always visible during descent so mobile keeps the
      key EDL readouts. Not gated by hud-hidden. */
@@ -1114,7 +1189,9 @@
       gap: 4px 14px;
       width: max-content;
       max-width: calc(100vw - 16px);
-      padding: 4px 0;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(3, 8, 18, 0.62);
       z-index: 10;
       pointer-events: none;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
@@ -1140,7 +1217,7 @@
   .descent-mstrip .ms-val i {
     font-size: var(--size-label);
     font-style: normal;
-    color: #7d99b5;
+    color: #a6bad0;
     margin-left: 2px;
   }
 </style>

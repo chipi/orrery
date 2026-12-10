@@ -430,7 +430,6 @@ const COMET_HARPOON: ArchetypeBuilder = (p) => [
   {
     kind: 'airbag_bounce',
     endTrigger: { type: 'ground', value: 0 },
-    events: ['first_contact', 'bounce', 'touchdown'],
   },
 ];
 

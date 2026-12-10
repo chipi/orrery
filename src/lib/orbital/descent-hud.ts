@@ -123,7 +123,10 @@ export function buildDescentBeats(summary: DescentSummary): DescentBeat[] {
   const beats: DescentBeat[] = summary.events
     .filter((e) => TIMELINE_BEATS.includes(e.type))
     .map((e) => ({
-      label: EDL_BEAT_LABEL[e.type],
+      // a crash reconstruction (Hakuto-R, Beresheet) hits the ground: the status line says IMPACT
+      // there, and so does its beat
+      label:
+        e.type === 'touchdown' && !summary.touchdownSuccess ? 'IMPACT' : EDL_BEAT_LABEL[e.type],
       t: e.t,
       ...(e.realT != null ? { realT: e.realT } : {}),
     }));
@@ -172,6 +175,12 @@ export function descentStatus(s: DescentState, summary: DescentSummary): string 
     if (body === 'itokawa' || body === 'ryugu' || body === 'bennu') return 'SAMPLE COLLECTED';
     if (body === 'comet_67p') return summary.touchdownSuccess ? 'SETTLED' : 'IMPACT';
     return summary.touchdownSuccess ? 'TOUCHDOWN' : 'IMPACT';
+  }
+  // A crash reconstruction falling after its engine stopped (Hakuto-R out of propellant): no
+  // longer a powered descent.
+  if (s.phaseKind === 'powered_retro' && s.thrustN <= 0 && !summary.touchdownSuccess) {
+    const cutoff = summary.events.find((e) => e.type === 'engine_cutoff');
+    if (cutoff && s.t >= cutoff.t) return EDL_PHASE_LABEL.direct_impact;
   }
   return EDL_PHASE_LABEL[s.phaseKind] ?? 'DESCENT';
 }

@@ -29,6 +29,16 @@ describe('flight computers: the table /fly reads', () => {
   it('names no computer on the pad, past SECO or on an unguided descent', () => {
     expect(ascentComputer({ stageIndex: 0 })).toBeNull();
     expect(ascentComputer({ guidanceMode: 'peg', stageIndex: -1 })).toBeNull();
+    // a coast between burns names nothing (the Shuttle at MECO, its coast to OMS-2); PEG's own
+    // coast is PEG timing the relight
+    expect(ascentComputer({ guidanceMode: 'closed-loop', stageIndex: 1, thrustN: 0 })).toBeNull();
+    expect(ascentComputer({ guidanceMode: 'table', stageIndex: 0, thrustN: 0 })).toBeNull();
+    expect(ascentComputer({ guidanceMode: 'closed-loop', stageIndex: 1, thrustN: 1e6 })?.id).toBe(
+      'closed-loop',
+    );
+    expect(ascentComputer({ guidanceMode: 'peg-coast', stageIndex: 1, thrustN: 0 })?.id).toBe(
+      'peg',
+    );
     expect(descentComputer({})).toBeNull();
     expect(descentComputer({ guidanceMode: 'range' })?.id).toBe('entry-range');
   });
@@ -81,5 +91,15 @@ describe('the ballistic returns name the computer that is not there', () => {
     expect(descentComputerFor({ guidanceMode: 'range' }, { siteId: 'apollo8' })?.id).toBe(
       'entry-range',
     );
+  });
+});
+
+describe('the landing throttle is named only while the engine burns', () => {
+  it('Hakuto-R falling dry after its propellant ran out names no computer', () => {
+    expect(descentComputer({ guidanceMode: 'throttle', thrustN: 2000 })?.id).toBe(
+      'landing-throttle',
+    );
+    expect(descentComputer({ guidanceMode: 'throttle', thrustN: 0 })).toBeNull();
+    expect(descentComputer({ guidanceMode: 'kepler', thrustN: 0 })?.id).toBe('cmc-kepler');
   });
 });

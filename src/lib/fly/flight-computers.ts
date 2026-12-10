@@ -200,8 +200,12 @@ const DESCENT: Record<DescentGuidanceMode, FlightComputerId> = {
 export function ascentComputer(s: {
   guidanceMode?: AscentGuidanceMode;
   stageIndex: number;
+  thrustN?: number;
 }): FlightComputer | null {
   if (s.guidanceMode === undefined || s.stageIndex < 0) return null;
+  // a coast between burns: nothing steers, whatever mode the kernel last held — except PEG's own
+  // coast, where it holds attitude and times the relight (ascent-guidance.ts)
+  if (s.thrustN !== undefined && s.thrustN <= 0 && s.guidanceMode !== 'peg-coast') return null;
   return FLIGHT_COMPUTERS[ASCENT[s.guidanceMode]];
 }
 
@@ -229,10 +233,12 @@ const SKIP_NAMES: Record<
 
 /** The computer flying a descent sample: none on an unguided entry, under a parachute or coasting. */
 export function descentComputer(
-  s: { guidanceMode?: DescentGuidanceMode },
+  s: { guidanceMode?: DescentGuidanceMode; thrustN?: number },
   names?: 'orion' | 'change',
 ): FlightComputer | null {
   if (s.guidanceMode === undefined) return null;
+  // the engine off (Hakuto-R out of propellant, falling): no throttle is being set
+  if (s.guidanceMode === 'throttle' && s.thrustN !== undefined && s.thrustN <= 0) return null;
   return FLIGHT_COMPUTERS[(names && SKIP_NAMES[names][s.guidanceMode]) ?? DESCENT[s.guidanceMode]];
 }
 
@@ -247,7 +253,7 @@ export function ballisticReturn(profile: { siteId: string; liftToDragRatio?: num
 
 /** The computer to name for a descent sample: the one flying it, or "none" on a ballistic return. */
 export function descentComputerFor(
-  s: { guidanceMode?: DescentGuidanceMode; phaseKind?: EDLPhaseKind },
+  s: { guidanceMode?: DescentGuidanceMode; phaseKind?: EDLPhaseKind; thrustN?: number },
   profile: { siteId: string; liftToDragRatio?: number; entryComputerNames?: 'orion' | 'change' },
 ): FlightComputer | null {
   return (

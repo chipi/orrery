@@ -183,6 +183,7 @@
   } from '$lib/fly/fly-frame-projections';
   import { fdStagesFor, flyPhaseKey } from '$lib/fly/fly-frame-selectors';
   import { AU_TO_KM, MOON_VISUAL_DISTANCE } from '$lib/fly-physics-constants';
+  import { cislunarRange } from '$lib/orbital/sample-cislunar-spacecraft';
   import { onReducedMotionChange, prefersReducedMotion } from '$lib/reduced-motion';
   import type { Mission, MissionEvent } from '$types/mission';
   import type { LocalizedScenario } from '$types/scenario';
@@ -1820,11 +1821,26 @@
     arcSpeedKms ?? flyHeliocentricSpeed(scR, isMoonMission ? R_EARTH_AU : transferA),
   );
 
+  // A Moon flight's range and speed from Earth, on the time-correct path the camera follows. The
+  // scaled scene position read 0.31 million km for Apollo 17 at 5 h (flight journal: 29,400 km).
+  let cisRange = $derived(
+    isMoonMission && cislunarTrajectory
+      ? cislunarRange(
+          cislunarTrajectory,
+          simDay - arcTimeline.dep_day,
+          arcTimeline.dep_day,
+          arcTimeline.flyby_day,
+        )
+      : null,
+  );
+
   let earthNow = $derived(earthPos(simDay));
   let marsNow = $derived(marsPos(simDay));
   let distFromEarthAu = $derived(
     isMoonMission
-      ? Math.hypot(scState.pos.x, scState.pos.z) * MOON_FAKE_TO_REAL_AU
+      ? cisRange
+        ? cisRange.distKm / AU_TO_KM
+        : Math.hypot(scState.pos.x, scState.pos.z) * MOON_FAKE_TO_REAL_AU
       : distanceBetween(scState.pos, earthNow),
   );
   // distFromMarsAu is meaningless for Moon-mode (the cislunar arc
@@ -4359,7 +4375,7 @@
       </span>
       <span class="mh-row">
         <span>{m.fly_hud_met_value({ day: Math.round(met).toString() })}</span>
-        <span>{m.fly_hud_kms({ value: heliocentricKms.toFixed(2) })}</span>
+        <span>{m.fly_hud_kms({ value: (cisRange?.speedKms ?? heliocentricKms).toFixed(2) })}</span>
         <span
           >{m.fly_hud_mkm({
             value: distFromEarthMkm < 1 ? distFromEarthMkm.toFixed(2) : distFromEarthMkm.toFixed(0),

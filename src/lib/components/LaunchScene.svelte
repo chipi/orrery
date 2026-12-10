@@ -518,9 +518,6 @@
   let loop: AnimateLoop | undefined;
 
   let hud = $state({ altKm: 0, velKms: 0, stage: 'S1', met: 'T-00:12' });
-  // HUD-scrim strength: full on the pad (bright blue sky), gone by ~55 km where
-  // the sky has already faded to space-black and the panel-free HUD reads fine.
-  let scrimOpacity = $derived(Math.max(0, Math.min(1, 1 - hud.altKm / 55)));
   // Seeded once from the initial state, then reassigned every frame by applyState().
   let liveState = $state<AscentState>(untrack(() => summary.states[0]));
   // Re-basing warp: on completion the camera pulls back hard (Earth → a dot) +
@@ -539,6 +536,9 @@
       t >= separationCaption.atS &&
       t <= separationCaption.atS + separationCaption.spanS,
   );
+  /** The liftoff beat playing: a clean frame too, as every beat is (flight-beats.ts); it showed
+   *  its caption over the full HUD (Vostok 1, found in the 2026-12-10 HUD review). */
+  const liftoffBeatLive = $derived(!!liftoffCaption?.note && t >= 0 && t <= liftoffCaption.spanS);
   const progressPct = $derived(
     Math.max(0, Math.min(1, toSceneT(coastWarp, t) / sceneDuration)) * 100,
   );
@@ -851,7 +851,8 @@
 
 <div
   class="launch"
-  class:hud-hidden={hudHidden || sepBeatLive}
+  class:hud-hidden={hudHidden || sepBeatLive || liftoffBeatLive}
+  class:return-clean={returnOn}
   class:external={externalClock}
   data-testid="launch-scene"
   data-director-shot={directorShot}
@@ -862,7 +863,7 @@
        against dark space but washes the dim mono labels out against the bright
        daytime launch sky. A soft edge-vignette darkens the frame corners where
        the HUD sits and fades to nothing as the vehicle climbs into space. -->
-  <div class="hud-scrim" style="opacity:{scrimOpacity}" aria-hidden="true"></div>
+  <div class="hud-scrim" aria-hidden="true"></div>
 
   <!-- Booster-landing inset (0.9.11 F2): the WebGL renderer draws the landing into this box at
        the flight's real landing time; the box is the frame and the caption. Scene content, so it
@@ -950,7 +951,7 @@
       {separationCaption.note}
     </p>
   {/if}
-  {#if liftoffCaption?.note && t >= 0 && t <= liftoffCaption.spanS}
+  {#if liftoffBeatLive && liftoffCaption}
     <p class="beat-caption" data-testid="launch-beat-caption">
       {#if liftoffCaption.label}<b>{liftoffCaption.label}</b>{/if}
       {liftoffCaption.note}
@@ -1109,25 +1110,35 @@
     background:
       linear-gradient(
         90deg,
-        rgba(3, 6, 14, 0.7) 0px,
-        rgba(3, 6, 14, 0.52) 200px,
-        rgba(3, 6, 14, 0.3) 330px,
-        rgba(3, 6, 14, 0.13) 450px,
-        rgba(3, 6, 14, 0.04) 560px,
+        rgba(3, 6, 14, 0.82) 0px,
+        rgba(3, 6, 14, 0.7) 200px,
+        rgba(3, 6, 14, 0.44) 330px,
+        rgba(3, 6, 14, 0.18) 450px,
+        rgba(3, 6, 14, 0.05) 560px,
         transparent 640px
       ),
       linear-gradient(
         270deg,
-        rgba(3, 6, 14, 0.7) 0px,
-        rgba(3, 6, 14, 0.52) 200px,
-        rgba(3, 6, 14, 0.3) 330px,
-        rgba(3, 6, 14, 0.13) 450px,
-        rgba(3, 6, 14, 0.04) 560px,
+        rgba(3, 6, 14, 0.82) 0px,
+        rgba(3, 6, 14, 0.7) 200px,
+        rgba(3, 6, 14, 0.44) 330px,
+        rgba(3, 6, 14, 0.18) 450px,
+        rgba(3, 6, 14, 0.05) 560px,
         transparent 640px
       ),
-      linear-gradient(180deg, rgba(3, 6, 14, 0.55) 0px, transparent 150px),
+      linear-gradient(180deg, rgba(3, 6, 14, 0.66) 0px, transparent 170px),
       radial-gradient(ellipse 130% 90% at 50% 42%, transparent 46%, rgba(3, 6, 14, 0.62) 100%);
     transition: opacity 0.4s linear;
+  }
+  /* A booster's return plays full frame as a beat: the clock and its caption stay, the upper
+     stage's title, dossier and readouts step aside (operator 2026-12-10). */
+  .launch.return-clean .header,
+  .launch.return-clean .dossier,
+  .launch.return-clean .readouts,
+  .launch.return-clean .injection,
+  .launch.return-clean .hud-scrim {
+    opacity: 0;
+    pointer-events: none;
   }
   .launch.hud-hidden .hud-scrim {
     opacity: 0 !important;
@@ -1495,8 +1506,9 @@
     /* A soft dark halo on the letters, no panel: the HUD reads over bright terrain, cloud or sea
        as over space (operator 2026-12-10: readable always, no boxes). */
     text-shadow:
-      0 0 3px rgba(0, 0, 0, 0.9),
-      0 0 10px rgba(0, 0, 0, 0.6);
+      0 0 2px rgba(0, 0, 0, 0.95),
+      0 0 8px rgba(0, 0, 0, 0.75),
+      0 0 18px rgba(0, 0, 0, 0.45);
     opacity: 0;
     transform: translateX(20px);
     transition:

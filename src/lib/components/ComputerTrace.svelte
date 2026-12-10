@@ -172,8 +172,9 @@
     text-align: left;
     /* no panel: a soft dark halo on the letters and lines, as on the rest of the HUD */
     text-shadow:
-      0 0 3px rgba(0, 0, 0, 0.9),
-      0 0 10px rgba(0, 0, 0, 0.6);
+      0 0 2px rgba(0, 0, 0, 0.95),
+      0 0 8px rgba(0, 0, 0, 0.75),
+      0 0 18px rgba(0, 0, 0, 0.45);
   }
   svg {
     filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.85));

@@ -2,6 +2,7 @@
  * Descent HUD vocabulary (RFC-034 §9) — guards label maps, buildDescentBeats,
  * descentStatus, and formatDescentAltitude across all branch thresholds.
  */
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import {
   EDL_PHASE_LABEL,
@@ -17,6 +18,10 @@ import {
   type DescentState,
   type DescentSummary,
 } from '$lib/physics/descent/descent-physics';
+import {
+  expandDescentProfile,
+  type RawDescentProfile,
+} from '$lib/physics/descent/descent-profile-registry';
 
 // ─── Minimal Mars skycrane profile (same archetype as descent-physics.test.ts)
 
@@ -415,5 +420,48 @@ describe('descentStatus — a lander whose published record stops in the air (re
   });
   it('a lander flown to the ground still closes on TOUCHDOWN', () => {
     expect(descentStatus(MOON_SUMMARY.states.at(-1)!, MOON_SUMMARY)).toBe('TOUCHDOWN');
+  });
+});
+
+// The shipped profiles, flown by the kernel: what the strip says at the ground.
+const fly = (id: string) =>
+  integrateDescent(
+    expandDescentProfile(
+      JSON.parse(
+        readFileSync(`static/data/descent-profiles/${id}.json`, 'utf8'),
+      ) as RawDescentProfile,
+    ),
+  );
+
+describe('the timeline names what happened at the ground (HUD review 2026-12-10)', () => {
+  const labels = (id: string): string[] => buildDescentBeats(fly(id)).map((b) => b.label);
+  it('Philae touches down once, then bounces to rest (no contact beats at 20 m up)', () => {
+    const l = labels('rosetta');
+    expect(l.filter((x) => x === 'TOUCHDOWN')).toHaveLength(1);
+    expect(l.at(-1)).toBe('AT REST');
+  });
+  it.each(['hakuto-r-m1', 'beresheet', 'schiaparelli'])(
+    '%s ends on IMPACT, not TOUCHDOWN',
+    (id) => {
+      const l = labels(id);
+      expect(l).not.toContain('TOUCHDOWN');
+      expect(l).toContain('IMPACT');
+    },
+  );
+  it('a soft lander still ends on TOUCHDOWN', () => {
+    expect(labels('apollo11')).toContain('TOUCHDOWN');
+  });
+});
+
+describe('a powered lander falling with its engine off says so', () => {
+  it('Hakuto-R after its propellant ran out reads HARD DESCENT, not POWERED DESCENT', () => {
+    const s = fly('hakuto-r-m1');
+    const falling = s.states.find((x) => x.altM > 50 && x.altM < 100 && x.thrustN <= 0)!;
+    expect(descentStatus(falling, s)).toBe('HARD DESCENT');
+  });
+  it('Apollo 11 under power still reads POWERED DESCENT', () => {
+    const s = fly('apollo11');
+    const burning = s.states.find((x) => x.altM > 500 && x.thrustN > 0)!;
+    expect(descentStatus(burning, s)).toBe('POWERED DESCENT');
   });
 });

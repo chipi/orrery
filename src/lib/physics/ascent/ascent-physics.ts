@@ -1351,13 +1351,9 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
       secoT < 0 &&
       stageIndex === profile.stages.length - 1
     ) {
-      // The Shuttle reaches orbit on its main engines: its orbiter's held engines are no SECO
-      // beat either (silent, as at the end of its powered flight).
-      pushEvent(
-        'seco',
-        `${profile.stages[stageIndex].name} — held for injection`,
-        profile.payloadInBay === true,
-      );
+      // A stage that never lit has no cutoff to announce (SLS's ICPS, the Shuttle orbiter's held
+      // engines): the event still ends the powered flight, silent on the plan and the status line.
+      pushEvent('seco', `${profile.stages[stageIndex].name} — held for injection`, true);
       stageIndex = -1;
       secoT = t;
     }

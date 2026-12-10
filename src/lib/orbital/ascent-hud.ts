@@ -192,7 +192,11 @@ export function ascentStatus(t: number, beats: AscentBeat[], ignitionT = IGNITIO
   if (!last) return 'ASCENT';
   // An event (Max-Q, a separation, the fairing) is a moment: show it for its beat, then the
   // powered flight is ASCENT again. A state (MECO, SECO, ORBIT) stays true, so it holds.
-  return STATE_LABELS.has(last.label) || t - last.t <= EVENT_LABEL_HOLD_S ? last.label : 'ASCENT';
+  if (STATE_LABELS.has(last.label) || t - last.t <= EVENT_LABEL_HOLD_S) return last.label;
+  // Once in orbit nothing is ascending: a separation after it (SLS's core stage) hands back to
+  // ORBIT or SECO, not ASCENT.
+  const held = passed.findLast((b) => b.label === 'ORBIT' || b.label === 'SECO');
+  return held?.label ?? 'ASCENT';
 }
 
 /** The status line on a direct insertion's coast to apogee: COAST from when the tank

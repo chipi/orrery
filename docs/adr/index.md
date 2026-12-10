@@ -105,3 +105,4 @@
 | ADR-102 | Skylab: the showcase model, tagged and merged by module, as the /skylab station page; its timeline is the launch and the three crews | Accepted | Dec 2026 |
 | ADR-103 | Salyut 7: one dated model in metres, two parts (the station and Kosmos 1686) and Soyuz T-14, as the /salyut-7 station page; its timeline is the launch, ten crews and Kosmos 1686 | Accepted | Dec 2026 |
 | ADR-104 | The Apollo CMC's closed-loop entry guidance (a port of the Colossus entry steering) flies the nine lunar returns; the constant-bank solve stays for the other guided entries | Accepted | Dec 2026 |
+| ADR-105 | Skip entries: Artemis I and Chang'e 5 and 6 come home on the CMC port, named as Orion's PredGuid and Chang'e's skip phases, on declared aerodynamics inside sourced bounds | Accepted | Dec 2026 |

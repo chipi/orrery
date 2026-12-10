@@ -4551,5 +4551,21 @@
   "lab_fig_loop_lands_at": "{km}에 착륙",
   "lab_fig_loop_ref": "{mission}은 목표에서 {km} 떨어진 곳에 착륙했습니다",
   "lab_fig_loop_scale": "NASA 기록의 Apollo 11 진입 속도, 각도, 목표까지의 거리와 비행 후 재구성으로 얻은 L/D에 여러분이 준 오차를 더해, 하강 모델로 착수까지 날린 결과입니다. 항력 면적은 모델 설정입니다. 높이는 과장되어 있습니다",
-  "lab_fig_loop_hint": "진입각 오차를 밀어 보세요. 두 컴퓨터가 새 진입을 다시 비행합니다."
+  "lab_fig_loop_hint": "진입각 오차를 밀어 보세요. 두 컴퓨터가 새 진입을 다시 비행합니다.",
+  "fly_computer_name_orion_initial_roll": "Orion: 초기 롤",
+  "fly_computer_line_orion_initial_roll": "캡슐이 공기를 파고들 때 Orion의 컴퓨터는 Apollo처럼 양력을 거의 곧장 위로 유지합니다.",
+  "fly_computer_name_orion_energy_management": "Orion: 에너지 관리",
+  "fly_computer_line_orion_energy_management": "컴퓨터는 첫 번째 강하를 거치며 조종하고, 캡슐이 다시 올라가기 전에 얼마나 속도를 줄일지 관리합니다.",
+  "fly_computer_name_orion_up_control": "Orion: 상승 제어",
+  "fly_computer_line_orion_up_control": "캡슐은 양력으로 다시 올라가고, 컴퓨터는 스킵이 목표에 내려놓도록 상승을 조종합니다.",
+  "fly_computer_name_orion_ballistic": "Orion: 탄도",
+  "fly_computer_line_orion_ballistic": "스킵의 꼭대기에서는 공기가 너무 옅어 조종할 수 없습니다. 캡슐은 다시 떨어질 때까지 관성으로 납니다.",
+  "fly_computer_name_orion_final": "Orion: 마지막 단계",
+  "fly_computer_line_orion_final": "다시 공기 속으로 들어오면 컴퓨터는 Apollo의 마지막 단계 조종으로 착수 지점까지 비행합니다.",
+  "fly_computer_name_change_first_entry": "Chang'e: 첫 진입",
+  "fly_computer_line_change_first_entry": "캡슐은 거의 탈출 속도로 공기 속에 뛰어들어 세게 제동하고, 예측-보정 컴퓨터가 양력을 굴려 다시 올라갑니다.",
+  "fly_computer_name_change_coast": "Chang'e: 스킵",
+  "fly_computer_line_change_coast": "물수제비 돌처럼 캡슐은 짙은 공기에서 솟아올라 관성으로 날다가 다시 떨어집니다.",
+  "fly_computer_name_change_second_entry": "Chang'e: 두 번째 진입",
+  "fly_computer_line_change_second_entry": "이제 느려진 캡슐이 두 번째로 진입하고, 컴퓨터는 양력을 조종해 내몽골의 착륙 구역으로 향합니다."
 }

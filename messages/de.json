@@ -4551,5 +4551,21 @@
   "lab_fig_loop_lands_at": "landet bei {km}",
   "lab_fig_loop_ref": "{mission} landete {km} von seinem Ziel entfernt",
   "lab_fig_loop_scale": "Eintrittsgeschwindigkeit, Winkel und Reichweite zum Ziel von Apollo 11 aus den Unterlagen der NASA und sein L/D aus der Rekonstruktion nach dem Flug, mit Ihrem Fehler darauf, vom Abstiegsmodell bis zur Wasserung geflogen; die Widerstandsfläche ist eine Modelleinstellung. Die Höhe ist überhöht dargestellt",
-  "lab_fig_loop_hint": "Verschieben Sie den Eintrittswinkelfehler: Beide Computer fliegen den neuen Eintritt erneut."
+  "lab_fig_loop_hint": "Verschieben Sie den Eintrittswinkelfehler: Beide Computer fliegen den neuen Eintritt erneut.",
+  "fly_computer_name_orion_initial_roll": "Orion: Anfangsrollen",
+  "fly_computer_line_orion_initial_roll": "Wenn die Kapsel in die Luft eintaucht, hält der Computer von Orion den Auftrieb fast senkrecht nach oben, wie es bei Apollo der Fall war.",
+  "fly_computer_name_orion_energy_management": "Orion: Energiemanagement",
+  "fly_computer_line_orion_energy_management": "Der Computer steuert durch das erste Eintauchen und regelt, wie viel Geschwindigkeit die Kapsel abbaut, bevor sie wieder hinaussteigt.",
+  "fly_computer_name_orion_up_control": "Orion: Aufwärtssteuerung",
+  "fly_computer_line_orion_up_control": "Die Kapsel steigt auf ihrem Auftrieb wieder hinaus; der Computer steuert den Aufstieg so, dass der Sprung sie auf dem Ziel niedergehen lässt.",
+  "fly_computer_name_orion_ballistic": "Orion: ballistisch",
+  "fly_computer_line_orion_ballistic": "Am Scheitel des Sprungs ist die Luft zu dünn zum Steuern: Die Kapsel gleitet, bis sie wieder eintaucht.",
+  "fly_computer_name_orion_final": "Orion: Endphase",
+  "fly_computer_line_orion_final": "Zurück in der Luft fliegt der Computer die Endphasen-Lenkung von Apollo bis zum Wasserungspunkt.",
+  "fly_computer_name_change_first_entry": "Chang'e: erster Eintritt",
+  "fly_computer_line_change_first_entry": "Die Kapsel taucht fast mit Fluchtgeschwindigkeit in die Luft und bremst hart; ihr Prädiktor-Korrektor-Computer rollt den Auftrieb, um wieder hinauszusteigen.",
+  "fly_computer_name_change_coast": "Chang'e: Sprung",
+  "fly_computer_line_change_coast": "Wie ein über Wasser geworfener Stein steigt die Kapsel aus der dichten Luft und gleitet, bevor sie wieder eintaucht.",
+  "fly_computer_name_change_second_entry": "Chang'e: zweiter Eintritt",
+  "fly_computer_line_change_second_entry": "Nun langsamer tritt die Kapsel ein zweites Mal ein, und der Computer steuert ihren Auftrieb zur Landezone in der Inneren Mongolei."
 }

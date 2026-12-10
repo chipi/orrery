@@ -4551,5 +4551,21 @@
   "lab_fig_loop_lands_at": "落在 {km}",
   "lab_fig_loop_ref": "{mission} 落在距目标 {km} 处",
   "lab_fig_loop_scale": "Apollo 11 的再入速度、角度和距目标的航程取自 NASA 记录，L/D 取自飞行后的重建，加上你给出的误差，由下降模型一直飞到溅落；阻力面积是模型设置。高度已夸大",
-  "lab_fig_loop_hint": "拖动再入角误差：两台计算机都会重新飞这次新的再入。"
+  "lab_fig_loop_hint": "拖动再入角误差：两台计算机都会重新飞这次新的再入。",
+  "fly_computer_name_orion_initial_roll": "Orion：初始滚转",
+  "fly_computer_line_orion_initial_roll": "返回舱咬入空气时，Orion 的计算机让升力接近正上方，就像 Apollo 那样。",
+  "fly_computer_name_orion_energy_management": "Orion：能量管理",
+  "fly_computer_line_orion_energy_management": "计算机操纵返回舱度过第一次下潜，调节它在重新爬升前损失多少速度。",
+  "fly_computer_name_orion_up_control": "Orion：上升控制",
+  "fly_computer_line_orion_up_control": "返回舱靠升力重新爬出；计算机操纵爬升，让这次跳跃把它送到目标上。",
+  "fly_computer_name_orion_ballistic": "Orion：弹道",
+  "fly_computer_line_orion_ballistic": "跳跃顶点的空气太稀薄，无法操纵：返回舱惯性滑行，直到重新落入大气。",
+  "fly_computer_name_orion_final": "Orion：最终阶段",
+  "fly_computer_line_orion_final": "重回大气后，计算机用 Apollo 的最终阶段操纵飞向溅落点。",
+  "fly_computer_name_change_first_entry": "嫦娥：首次再入",
+  "fly_computer_line_change_first_entry": "返回舱以近乎逃逸速度扎入大气并猛烈制动；它的预测校正计算机滚转升力，使它再爬出去。",
+  "fly_computer_name_change_coast": "嫦娥：跳跃",
+  "fly_computer_line_change_coast": "像水面上打的水漂，返回舱从稠密大气中升起，惯性滑行后再落回。",
+  "fly_computer_name_change_second_entry": "嫦娥：二次再入",
+  "fly_computer_line_change_second_entry": "现在速度更慢，返回舱第二次进入，计算机操纵升力飞向内蒙古的着陆区。"
 }

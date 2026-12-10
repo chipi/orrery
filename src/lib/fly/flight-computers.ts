@@ -20,6 +20,16 @@ export type FlightComputerId =
   | 'cmc-upcontrol'
   | 'cmc-kepler'
   | 'cmc-final'
+  // the same programs on a modern skip entry, under the names Orion's PredGuid and Chang'e give
+  // their phases (ADR-105): the guidance flown is the CMC port's
+  | 'orion-initial-roll'
+  | 'orion-energy-management'
+  | 'orion-up-control'
+  | 'orion-ballistic'
+  | 'orion-final'
+  | 'change-first-entry'
+  | 'change-coast'
+  | 'change-second-entry'
   | 'landing-throttle'
   // the contrast: a sample capsule falling home with nothing on board to steer it
   | 'ballistic';
@@ -89,6 +99,54 @@ export const FLIGHT_COMPUTERS: Record<FlightComputerId, FlightComputer> = {
     labGoal: 'entry-computer',
     module: 'systems/apollo-entry-guidance',
   },
+  'orion-initial-roll': {
+    id: 'orion-initial-roll',
+    science: { tab: 'mission-phases', section: 'skip-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/apollo-entry-guidance',
+  },
+  'orion-energy-management': {
+    id: 'orion-energy-management',
+    science: { tab: 'mission-phases', section: 'skip-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/apollo-entry-guidance',
+  },
+  'orion-up-control': {
+    id: 'orion-up-control',
+    science: { tab: 'mission-phases', section: 'skip-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/apollo-entry-guidance',
+  },
+  'orion-ballistic': {
+    id: 'orion-ballistic',
+    science: { tab: 'mission-phases', section: 'skip-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/apollo-entry-guidance',
+  },
+  'orion-final': {
+    id: 'orion-final',
+    science: { tab: 'mission-phases', section: 'skip-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/apollo-entry-guidance',
+  },
+  'change-first-entry': {
+    id: 'change-first-entry',
+    science: { tab: 'mission-phases', section: 'skip-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/apollo-entry-guidance',
+  },
+  'change-coast': {
+    id: 'change-coast',
+    science: { tab: 'mission-phases', section: 'skip-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/apollo-entry-guidance',
+  },
+  'change-second-entry': {
+    id: 'change-second-entry',
+    science: { tab: 'mission-phases', section: 'skip-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/apollo-entry-guidance',
+  },
   'landing-throttle': {
     id: 'landing-throttle',
     science: { tab: 'mission-phases', section: 'propulsive-landing' },
@@ -139,14 +197,41 @@ export function ascentComputer(s: {
   return FLIGHT_COMPUTERS[ASCENT[s.guidanceMode]];
 }
 
+// Orion's PredGuid phases (AAS 24-174) and Chang'e's skip phases, for the CMC programs that fly
+// them in the model (ADR-105). A mode with no entry here keeps its Apollo name.
+const SKIP_NAMES: Record<
+  'orion' | 'change',
+  Partial<Record<DescentGuidanceMode, FlightComputerId>>
+> = {
+  orion: {
+    'lift-up': 'orion-initial-roll',
+    'constant-drag': 'orion-energy-management',
+    upcontrol: 'orion-up-control',
+    kepler: 'orion-ballistic',
+    final: 'orion-final',
+  },
+  change: {
+    'lift-up': 'change-first-entry',
+    'constant-drag': 'change-first-entry',
+    upcontrol: 'change-first-entry',
+    kepler: 'change-coast',
+    final: 'change-second-entry',
+  },
+};
+
 /** The computer flying a descent sample: none on an unguided entry, under a parachute or coasting. */
-export function descentComputer(s: { guidanceMode?: DescentGuidanceMode }): FlightComputer | null {
-  return s.guidanceMode === undefined ? null : FLIGHT_COMPUTERS[DESCENT[s.guidanceMode]];
+export function descentComputer(
+  s: { guidanceMode?: DescentGuidanceMode },
+  names?: 'orion' | 'change',
+): FlightComputer | null {
+  if (s.guidanceMode === undefined) return null;
+  return FLIGHT_COMPUTERS[(names && SKIP_NAMES[names][s.guidanceMode]) ?? DESCENT[s.guidanceMode]];
 }
 
 /**
  * The uncrewed sample returns' Earth entries (their `<missionId>-return` profiles) name the
- * computer that is not there: a passive capsule with no lift flies none.
+ * computer that is not there: a passive capsule with no lift flies none. A lifting return (Artemis
+ * I, Chang'e 5 and 6) is guided and names its computer.
  */
 export function ballisticReturn(profile: { siteId: string; liftToDragRatio?: number }): boolean {
   return profile.siteId.endsWith('-return') && !profile.liftToDragRatio;
@@ -155,7 +240,10 @@ export function ballisticReturn(profile: { siteId: string; liftToDragRatio?: num
 /** The computer to name for a descent sample: the one flying it, or "none" on a ballistic return. */
 export function descentComputerFor(
   s: { guidanceMode?: DescentGuidanceMode },
-  profile: { siteId: string; liftToDragRatio?: number },
+  profile: { siteId: string; liftToDragRatio?: number; entryComputerNames?: 'orion' | 'change' },
 ): FlightComputer | null {
-  return descentComputer(s) ?? (ballisticReturn(profile) ? FLIGHT_COMPUTERS.ballistic : null);
+  return (
+    descentComputer(s, profile.entryComputerNames) ??
+    (ballisticReturn(profile) ? FLIGHT_COMPUTERS.ballistic : null)
+  );
 }

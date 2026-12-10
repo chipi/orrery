@@ -4551,5 +4551,21 @@
   "lab_fig_loop_lands_at": "cae a {km}",
   "lab_fig_loop_ref": "El {mission} aterrizó a {km} de su objetivo",
   "lab_fig_loop_scale": "Velocidad de entrada, ángulo y alcance hasta el objetivo del Apollo 11 según los registros de la NASA y su L/D según la reconstrucción posterior al vuelo, con tu error añadido, volados hasta el amerizaje con el modelo de descenso; el área de resistencia es un ajuste del modelo. La altura está exagerada",
-  "lab_fig_loop_hint": "Desliza el error del ángulo de entrada: ambos ordenadores vuelan de nuevo la nueva entrada."
+  "lab_fig_loop_hint": "Desliza el error del ángulo de entrada: ambos ordenadores vuelan de nuevo la nueva entrada.",
+  "fly_computer_name_orion_initial_roll": "Orion: alabeo inicial",
+  "fly_computer_line_orion_initial_roll": "Cuando la cápsula muerde el aire, el ordenador de Orion mantiene su sustentación casi recta hacia arriba, como hacía el del Apollo.",
+  "fly_computer_name_orion_energy_management": "Orion: gestión de energía",
+  "fly_computer_line_orion_energy_management": "El ordenador gobierna durante la primera inmersión, regulando cuánta velocidad pierde la cápsula antes de volver a subir.",
+  "fly_computer_name_orion_up_control": "Orion: control ascendente",
+  "fly_computer_line_orion_up_control": "La cápsula vuelve a subir sobre su sustentación; el ordenador gobierna el ascenso para que el rebote la deje sobre el objetivo.",
+  "fly_computer_name_orion_ballistic": "Orion: balístico",
+  "fly_computer_line_orion_ballistic": "En lo alto del rebote el aire es demasiado tenue para gobernar: la cápsula avanza por inercia hasta que vuelve a caer.",
+  "fly_computer_name_orion_final": "Orion: fase final",
+  "fly_computer_line_orion_final": "De nuevo en el aire, el ordenador vuela la guía de fase final del Apollo hasta el punto de amerizaje.",
+  "fly_computer_name_change_first_entry": "Chang'e: primera entrada",
+  "fly_computer_line_change_first_entry": "La cápsula se sumerge en el aire casi a velocidad de escape y frena con fuerza; su ordenador predictor-corrector hace rodar la sustentación para volver a subir.",
+  "fly_computer_name_change_coast": "Chang'e: rebote",
+  "fly_computer_line_change_coast": "Como una piedra que rebota en el agua, la cápsula sale del aire denso y avanza por inercia antes de volver a caer.",
+  "fly_computer_name_change_second_entry": "Chang'e: segunda entrada",
+  "fly_computer_line_change_second_entry": "Ya más lenta, la cápsula entra por segunda vez, y el ordenador gobierna su sustentación hacia la zona de aterrizaje en Mongolia Interior."
 }

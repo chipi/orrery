@@ -4551,5 +4551,21 @@
   "lab_fig_loop_lands_at": "слеће на {km}",
   "lab_fig_loop_ref": "{mission} је слетео на {km} од циља",
   "lab_fig_loop_scale": "Брзина уласка, угао и домет до циља мисије Apollo 11 из NASA евиденције, а L/D из реконструкције после лета, са додатом вашом грешком, одлетели до спуштања на воду моделом спуштања; површина отпора је подешавање модела. Висина је преувеличана",
-  "lab_fig_loop_hint": "Помери грешку угла уласка: оба рачунара поново лете нови улазак."
+  "lab_fig_loop_hint": "Помери грешку угла уласка: оба рачунара поново лете нови улазак.",
+  "fly_computer_name_orion_initial_roll": "Orion: почетни нагиб",
+  "fly_computer_line_orion_initial_roll": "Кад капсула загризе ваздух, рачунар капсуле Orion држи узгон скоро право нагоре, као што је радио рачунар лета Apollo.",
+  "fly_computer_name_orion_energy_management": "Orion: управљање енергијом",
+  "fly_computer_line_orion_energy_management": "Рачунар управља кроз прво зарањање и регулише колико брзине капсула одбаци пре него што се поново попне.",
+  "fly_computer_name_orion_up_control": "Orion: контрола успона",
+  "fly_computer_line_orion_up_control": "Капсула се на свом узгону поново пење; рачунар води успон тако да је одскок спусти на циљ.",
+  "fly_computer_name_orion_ballistic": "Orion: балистички",
+  "fly_computer_line_orion_ballistic": "На врху одскока ваздух је претанак за управљање: капсула лети по инерцији док се поново не врати.",
+  "fly_computer_name_orion_final": "Orion: завршна фаза",
+  "fly_computer_line_orion_final": "Поново у ваздуху, рачунар води управљање завршне фазе из мисије Apollo до тачке спуштања на воду.",
+  "fly_computer_name_change_first_entry": "Chang'e: први улазак",
+  "fly_computer_line_change_first_entry": "Капсула зарони у ваздух скоро брзином бекства и снажно кочи; њен рачунар предиктор-корректор котрља узгон да би поново изашла.",
+  "fly_computer_name_change_coast": "Chang'e: одскок",
+  "fly_computer_line_change_coast": "Као камен који поскакује по води, капсула излази из густог ваздуха и лети по инерцији пре него што се поново врати.",
+  "fly_computer_name_change_second_entry": "Chang'e: други улазак",
+  "fly_computer_line_change_second_entry": "Сада спорија, капсула улази други пут, а рачунар води њен узгон ка зони слетања у Унутрашњој Монголији."
 }

@@ -1,0 +1,55 @@
+{
+  "missionId": "change6",
+  "siteId": "change6-return",
+  "body": "earth",
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "source_tier": "flagship",
+  "landingSite": {
+    "lat": 41.52,
+    "lon": 111.68
+  },
+  "entryState": {
+    "altitudeM": 120000,
+    "velocityMs": 10654,
+    "flightPathAngleDeg": 5.718
+  },
+  "entryMassKg": 300,
+  "entryCdA": 2.5,
+  "liftToDragRatio": 0.35,
+  "targetDownrangeKm": 6520,
+  "entryGuidance": "apollo-cmc",
+  "entryComputerNames": "change",
+  "survivableTouchdownMs": 13,
+  "params": {
+    "chuteDeployAltM": 10000,
+    "terminalHandoffAltM": 8000,
+    "parachuteCdA": 1.2,
+    "terminalCdA": 28.5
+  },
+  "estimatedFields": [
+    "landingSite",
+    "entryState.velocityMs",
+    "entryState.flightPathAngleDeg",
+    "entryMassKg",
+    "entryCdA",
+    "liftToDragRatio",
+    "targetDownrangeKm",
+    "params.terminalHandoffAltM",
+    "params.parachuteCdA",
+    "params.terminalCdA"
+  ],
+  "provenance": [
+    {
+      "l": "People's Daily, 26 Jun 2024: separation at about 5,000 km over the South Atlantic; 'about 13:41' BJT (05:41 UTC) entry at about 120 km near the second cosmic speed; the capsule skips back out over the Indian Ocean and enters again; the parachute opens at about 10 km; a 2 m2 drogue, then a main of about 50 m2 that slows it to no more than 50 km/h; the guidance is the same all-coefficient adaptive predictor-corrector Chang'e 5 flew",
+      "u": "http://paper.people.com.cn/rmrb/html/2024-06/26/nw.D110000renmrb_20240626_1-08.htm"
+    },
+    {
+      "l": "gov.cn, 26 Jun 2024: separation 13:22 BJT; second blackout about 13:49; main chute 13:57; landing 14:07 BJT (06:07 UTC) at Siziwang Banner",
+      "u": "https://www.gov.cn/yaowen/liebiao/202406/content_6959361.htm"
+    },
+    {
+      "l": "No Chang'e 6 engineering values are published: the entry speed, angle, range, mass, L/D and drag area are Chang'e 5's (same capsule and guidance, see change5-return) and the landing point is the banner's seat; the touchdown limit is Chang'e 5's 13 m/s design landing speed; the clock times above are the checks",
+      "u": "https://jdse.bit.edu.cn/fileSKTCXB/journal/article/sktcxb/2021/3/PDF/sktcxb-8-3-chenchunliang.pdf"
+    }
+  ]
+}

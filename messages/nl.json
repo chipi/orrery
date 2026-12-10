@@ -4551,5 +4551,21 @@
   "lab_fig_loop_lands_at": "landt op {km}",
   "lab_fig_loop_ref": "{mission} landde {km} van zijn doel",
   "lab_fig_loop_scale": "Intredesnelheid, hoek en range tot het doel van Apollo 11 uit de gegevens van NASA en de L/D uit de reconstructie na de vlucht, met jouw fout erbij, door het afdalingsmodel tot de landing in zee gevlogen; het weerstandsoppervlak is een modelinstelling. De hoogte is overdreven",
-  "lab_fig_loop_hint": "Schuif de fout in de intredehoek: beide computers vliegen de nieuwe intrede opnieuw."
+  "lab_fig_loop_hint": "Schuif de fout in de intredehoek: beide computers vliegen de nieuwe intrede opnieuw.",
+  "fly_computer_name_orion_initial_roll": "Orion: beginrol",
+  "fly_computer_line_orion_initial_roll": "Als de capsule in de lucht bijt, houdt de computer van Orion de lift bijna recht omhoog, zoals die van Apollo deed.",
+  "fly_computer_name_orion_energy_management": "Orion: energiebeheer",
+  "fly_computer_line_orion_energy_management": "De computer stuurt door de eerste duik en regelt hoeveel snelheid de capsule afremt voordat ze weer omhoog stijgt.",
+  "fly_computer_name_orion_up_control": "Orion: opwaartse sturing",
+  "fly_computer_line_orion_up_control": "De capsule stijgt op haar lift weer uit de lucht; de computer stuurt de stijging zodat de sprong haar op het doel laat landen.",
+  "fly_computer_name_orion_ballistic": "Orion: ballistisch",
+  "fly_computer_line_orion_ballistic": "Bovenaan de skip is de lucht te ijl om mee te sturen: de capsule kust tot ze weer naar binnen valt.",
+  "fly_computer_name_orion_final": "Orion: eindfase",
+  "fly_computer_line_orion_final": "Terug in de lucht vliegt de computer de eindfasesturing van Apollo tot het landingspunt in zee.",
+  "fly_computer_name_change_first_entry": "Chang'e: eerste intrede",
+  "fly_computer_line_change_first_entry": "De capsule duikt bijna met ontsnappingssnelheid de lucht in en remt hard; haar voorspeller-corrector-computer rolt de lift om weer uit te stijgen.",
+  "fly_computer_name_change_coast": "Chang'e: sprong",
+  "fly_computer_line_change_coast": "Als een steen die over water kaatst stijgt de capsule uit de dichte lucht en kust ze voordat ze weer naar binnen valt.",
+  "fly_computer_name_change_second_entry": "Chang'e: tweede intrede",
+  "fly_computer_line_change_second_entry": "Nu langzamer komt de capsule een tweede keer binnen, en de computer stuurt haar lift naar de landingszone in Binnen-Mongolië."
 }

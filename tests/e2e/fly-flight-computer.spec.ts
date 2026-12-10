@@ -78,3 +78,20 @@ test('a sample capsule falls home with no computer to name', async ({ page }) =>
     /\/lab\?goal=entry-computer$/,
   );
 });
+
+// The skip entries (ADR-105): the Apollo CMC port flies them, named as Orion's PredGuid phases and
+// Chang'e's skip phases.
+test("Artemis I's Orion names its PredGuid phases on the way home", async ({ page }) => {
+  // Artemis I has no landing: the opening offers its return leg.
+  await page.goto('/fly?mission=artemis1');
+  await page.getByTestId('fly-opening-return-leg').click({ timeout: 30_000 });
+  await expect(page.locator('[data-testid="descent-scene"]')).toBeVisible({ timeout: 20_000 });
+  await expect(tag(page)).toHaveAttribute('data-computer', /^orion-/, { timeout: 20_000 });
+  await expectLinks(page, /\/science\/mission-phases\/skip-entry$/, /\/lab\?goal=entry-computer$/);
+});
+
+test("Chang'e 5's returner names its skip phases", async ({ page }) => {
+  await page.goto('/fly?mission=change5&descent=1&leg=return');
+  await expect(page.locator('[data-testid="descent-scene"]')).toBeVisible({ timeout: 20_000 });
+  await expect(tag(page)).toHaveAttribute('data-computer', /^change-/, { timeout: 20_000 });
+});

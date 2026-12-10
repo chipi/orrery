@@ -4551,5 +4551,21 @@
   "lab_fig_loop_lands_at": "atterra a {km}",
   "lab_fig_loop_ref": "{mission} è atterrato a {km} dal bersaglio",
   "lab_fig_loop_scale": "Velocità di rientro, angolo e gittata fino al bersaglio dell'Apollo 11 dai registri della NASA e il suo L/D dalla ricostruzione fatta dopo il volo, con il tuo errore aggiunto, volati fino all'ammaraggio dal modello di discesa; l'area di resistenza è un'impostazione del modello. L'altezza è esagerata",
-  "lab_fig_loop_hint": "Fai scorrere l'errore dell'angolo di rientro: entrambi i computer rivolano il nuovo rientro."
+  "lab_fig_loop_hint": "Fai scorrere l'errore dell'angolo di rientro: entrambi i computer rivolano il nuovo rientro.",
+  "fly_computer_name_orion_initial_roll": "Orion: rollio iniziale",
+  "fly_computer_line_orion_initial_roll": "Quando la capsula morde l'aria, il computer di Orion tiene la portanza quasi dritta verso l'alto, come faceva quello dell'Apollo.",
+  "fly_computer_name_orion_energy_management": "Orion: gestione dell'energia",
+  "fly_computer_line_orion_energy_management": "Il computer guida durante la prima immersione, regolando quanta velocità la capsula perde prima di risalire.",
+  "fly_computer_name_orion_up_control": "Orion: controllo in salita",
+  "fly_computer_line_orion_up_control": "La capsula risale sulla sua portanza; il computer guida la risalita perché il rimbalzo la porti sul bersaglio.",
+  "fly_computer_name_orion_ballistic": "Orion: balistico",
+  "fly_computer_line_orion_ballistic": "In cima al rimbalzo l'aria è troppo rarefatta per guidare: la capsula procede per inerzia finché ricade.",
+  "fly_computer_name_orion_final": "Orion: fase finale",
+  "fly_computer_line_orion_final": "Di nuovo nell'aria, il computer esegue la guida di fase finale dell'Apollo fino al punto di ammaraggio.",
+  "fly_computer_name_change_first_entry": "Chang'e: primo rientro",
+  "fly_computer_line_change_first_entry": "La capsula si tuffa nell'aria quasi a velocità di fuga e frena forte; il suo computer predittore-correttore fa rollare la portanza per risalire.",
+  "fly_computer_name_change_coast": "Chang'e: rimbalzo",
+  "fly_computer_line_change_coast": "Come un sasso che rimbalza sull'acqua, la capsula esce dall'aria densa e procede per inerzia prima di ricadere.",
+  "fly_computer_name_change_second_entry": "Chang'e: secondo rientro",
+  "fly_computer_line_change_second_entry": "Ora più lenta, la capsula rientra una seconda volta, e il computer guida la portanza verso la zona di atterraggio nella Mongolia Interna."
 }

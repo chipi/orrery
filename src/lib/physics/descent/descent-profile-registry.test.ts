@@ -118,6 +118,19 @@ describe('loadDescentProfileFile: a second descent that is not a mission landing
     expect(s.peakDecel.g).toBeGreaterThan(g * 0.8);
     expect(s.peakDecel.g).toBeLessThan(g * 1.1);
   });
+  // The skip entries come home guided (ADR-105): the Apollo CMC port flies them under Orion's and
+  // Chang'e's phase names; their gates are in skip-entries.test.ts.
+  it.each([
+    ['artemis1-return', 'orion'],
+    ['change5-return', 'change'],
+    ['change6-return', 'change'],
+  ] as const)('loads %s, a guided skip entry named as %s', async (id, names) => {
+    const p = await loadDescentProfileFile(id, serve(id));
+    expect(p?.body).toBe('earth');
+    expect(hasDescentProfile(id)).toBe(false);
+    expect(p?.entryGuidance).toBe('apollo-cmc');
+    expect(p?.entryComputerNames).toBe(names);
+  });
   it('fails closed on a bad id, a missing file', async () => {
     expect(await loadDescentProfileFile('../secret', serve('x'))).toBeNull();
     expect(await loadDescentProfileFile(null)).toBeNull();

@@ -4551,5 +4551,21 @@
   "lab_fig_loop_lands_at": "se pose à {km}",
   "lab_fig_loop_ref": "{mission} s'est posé à {km} de sa cible",
   "lab_fig_loop_scale": "Vitesse de rentrée, angle et portée jusqu'à la cible d'Apollo 11 d'après les archives de la NASA, et son L/D d'après la reconstitution faite après le vol, avec votre erreur ajoutée, volés jusqu'à l'amerrissage par le modèle de descente ; la surface de traînée est un réglage du modèle. La hauteur est exagérée",
-  "lab_fig_loop_hint": "Faites glisser l'erreur d'angle d'entrée : les deux calculateurs revolent la nouvelle rentrée."
+  "lab_fig_loop_hint": "Faites glisser l'erreur d'angle d'entrée : les deux calculateurs revolent la nouvelle rentrée.",
+  "fly_computer_name_orion_initial_roll": "Orion : roulis initial",
+  "fly_computer_line_orion_initial_roll": "Quand la capsule mord dans l'air, le calculateur d'Orion garde sa portance presque droit vers le haut, comme celui d'Apollo.",
+  "fly_computer_name_orion_energy_management": "Orion : gestion de l'énergie",
+  "fly_computer_line_orion_energy_management": "Le calculateur pilote pendant la première plongée, réglant la vitesse que la capsule perd avant de ressortir.",
+  "fly_computer_name_orion_up_control": "Orion : contrôle ascendant",
+  "fly_computer_line_orion_up_control": "La capsule ressort sur sa portance ; le calculateur pilote la remontée pour que le rebond la pose sur la cible.",
+  "fly_computer_name_orion_ballistic": "Orion : balistique",
+  "fly_computer_line_orion_ballistic": "Au sommet du rebond, l'air est trop ténu pour piloter : la capsule file par inertie jusqu'à ce qu'elle retombe.",
+  "fly_computer_name_orion_final": "Orion : phase finale",
+  "fly_computer_line_orion_final": "De retour dans l'air, le calculateur exécute le pilotage de phase finale d'Apollo jusqu'au point d'amerrissage.",
+  "fly_computer_name_change_first_entry": "Chang'e : première entrée",
+  "fly_computer_line_change_first_entry": "La capsule plonge dans l'air presque à la vitesse de libération et freine fort ; son calculateur prédicteur-correcteur fait rouler la portance pour ressortir.",
+  "fly_computer_name_change_coast": "Chang'e : rebond",
+  "fly_computer_line_change_coast": "Comme un caillou qui ricoche sur l'eau, la capsule sort de l'air dense et file par inertie avant de retomber.",
+  "fly_computer_name_change_second_entry": "Chang'e : seconde entrée",
+  "fly_computer_line_change_second_entry": "Désormais plus lente, la capsule entre une seconde fois, et le calculateur pilote sa portance vers la zone d'atterrissage en Mongolie-Intérieure."
 }

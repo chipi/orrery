@@ -273,6 +273,9 @@ export interface DescentProfile {
   /** Fly the entry on the Apollo CMC's closed-loop guidance (ADR-104): the computer steers to
    *  `targetDownrangeKm` every 2 s from what it senses, instead of flying one pre-solved bank. */
   entryGuidance?: 'apollo-cmc';
+  /** Whose names the HUD gives the CMC's programs on a skip entry (ADR-105): Orion's PredGuid
+   *  phases or Chang'e's skip phases. The guidance flown is the same; only the names change. */
+  entryComputerNames?: 'orion' | 'change';
   /**
    * Integrate the flight-path angle (2-DOF) for a non-lifting super-circular entry too. A real
    * ballistic Mars entry at its true 12–16° flattens as it sheds speed (the curvature term

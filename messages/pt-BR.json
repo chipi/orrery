@@ -4551,5 +4551,21 @@
   "lab_fig_loop_lands_at": "pousa a {km}",
   "lab_fig_loop_ref": "A {mission} pousou a {km} do alvo",
   "lab_fig_loop_scale": "Velocidade de entrada, ângulo e alcance até o alvo da Apollo 11 a partir dos registros da NASA e seu L/D a partir da reconstrução feita após o voo, com o seu erro somado, voados até o pouso no mar pelo modelo de descida; a área de arrasto é um ajuste do modelo. A altura é exagerada",
-  "lab_fig_loop_hint": "Deslize o erro do ângulo de entrada: os dois computadores voam de novo a nova entrada."
+  "lab_fig_loop_hint": "Deslize o erro do ângulo de entrada: os dois computadores voam de novo a nova entrada.",
+  "fly_computer_name_orion_initial_roll": "Orion: rolagem inicial",
+  "fly_computer_line_orion_initial_roll": "Quando a cápsula morde o ar, o computador da Orion mantém a sustentação quase direto para cima, como o da Apollo.",
+  "fly_computer_name_orion_energy_management": "Orion: gestão de energia",
+  "fly_computer_line_orion_energy_management": "O computador conduz durante o primeiro mergulho, controlando quanta velocidade a cápsula perde antes de subir de novo.",
+  "fly_computer_name_orion_up_control": "Orion: controle de subida",
+  "fly_computer_line_orion_up_control": "A cápsula sobe de volta sobre sua sustentação; o computador conduz a subida para que o ricochete a deixe no alvo.",
+  "fly_computer_name_orion_ballistic": "Orion: balístico",
+  "fly_computer_line_orion_ballistic": "No topo do ricochete o ar é rarefeito demais para conduzir: a cápsula segue por inércia até cair de novo.",
+  "fly_computer_name_orion_final": "Orion: fase final",
+  "fly_computer_line_orion_final": "De volta ao ar, o computador voa a condução de fase final da Apollo até o ponto de pouso no mar.",
+  "fly_computer_name_change_first_entry": "Chang'e: primeira entrada",
+  "fly_computer_line_change_first_entry": "A cápsula mergulha no ar quase à velocidade de escape e freia forte; seu computador preditor-corretor rola a sustentação para subir de novo.",
+  "fly_computer_name_change_coast": "Chang'e: ricochete",
+  "fly_computer_line_change_coast": "Como uma pedra quicando na água, a cápsula sai do ar denso e segue por inércia antes de cair de novo.",
+  "fly_computer_name_change_second_entry": "Chang'e: segunda entrada",
+  "fly_computer_line_change_second_entry": "Agora mais lenta, a cápsula entra uma segunda vez, e o computador conduz sua sustentação até a zona de pouso na Mongólia Interior."
 }

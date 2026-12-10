@@ -4551,5 +4551,21 @@
   "lab_fig_loop_lands_at": "lands at {km}",
   "lab_fig_loop_ref": "{mission} landed {km} from its target",
   "lab_fig_loop_scale": "Apollo 11's entry speed, angle and range to the target from NASA's records and its L/D from the postflight reconstruction, with your error added, flown to splashdown by the descent model; the drag area is a model setting. Height is exaggerated",
-  "lab_fig_loop_hint": "Slide the entry-angle error: both computers fly the new entry again."
+  "lab_fig_loop_hint": "Slide the entry-angle error: both computers fly the new entry again.",
+  "fly_computer_name_orion_initial_roll": "Orion: initial roll",
+  "fly_computer_line_orion_initial_roll": "As the capsule bites into the air, Orion's computer keeps its lift close to straight up, as Apollo's did.",
+  "fly_computer_name_orion_energy_management": "Orion: energy management",
+  "fly_computer_line_orion_energy_management": "The computer steers through the first dip, managing how much speed the capsule sheds before it climbs out.",
+  "fly_computer_name_orion_up_control": "Orion: up control",
+  "fly_computer_line_orion_up_control": "The capsule climbs back out on its lift; the computer steers the climb so the skip lands it on the target.",
+  "fly_computer_name_orion_ballistic": "Orion: ballistic",
+  "fly_computer_line_orion_ballistic": "At the top of the skip the air is too thin to steer with: the capsule coasts until it falls back in.",
+  "fly_computer_name_orion_final": "Orion: final phase",
+  "fly_computer_line_orion_final": "Back in the air, the computer flies Apollo's final-phase steering down to the splashdown point.",
+  "fly_computer_name_change_first_entry": "Chang'e: first entry",
+  "fly_computer_line_change_first_entry": "The capsule dips into the air at almost escape speed and brakes hard; its predictor-corrector computer rolls the lift to climb back out.",
+  "fly_computer_name_change_coast": "Chang'e: skip",
+  "fly_computer_line_change_coast": "Like a stone skipped on water, the capsule rises out of the thick air and coasts before falling back in.",
+  "fly_computer_name_change_second_entry": "Chang'e: second entry",
+  "fly_computer_line_change_second_entry": "Slower now, the capsule enters a second time, and the computer steers its lift to the landing zone in Inner Mongolia."
 }

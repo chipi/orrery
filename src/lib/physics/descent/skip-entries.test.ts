@@ -1,0 +1,129 @@
+/**
+ * The skip entries (ADR-105): Artemis I's Orion and the Chang'e 5 and 6 returners, flown by the
+ * Apollo CMC port with their own aerodynamics. The gates were set before the flights from the
+ * sources: Artemis I from AAS 24-174 (phase times, skip apogee, peak loads, the 2.1 n mi miss),
+ * Chang'e 5 from CAST's flight results (both peaks, the 6,520 km range, the 11.29 km chute),
+ * Chang'e 6 from the gov.cn clock times at minute resolution.
+ */
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+import { describe, it, expect } from 'vitest';
+import { expandDescentProfile, type RawDescentProfile } from './descent-profile-registry';
+import { integrateDescent, type DescentSummary } from './descent-physics';
+import { expectInRange } from '../../test-helpers/expect-close';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../');
+const loadRaw = (id: string): RawDescentProfile =>
+  JSON.parse(
+    readFileSync(resolve(ROOT, `static/data/descent-profiles/${id}.json`), 'utf-8'),
+  ) as RawDescentProfile;
+
+const flights = new Map<string, { raw: RawDescentProfile; s: DescentSummary }>();
+function flight(id: string): { raw: RawDescentProfile; s: DescentSummary } {
+  let f = flights.get(id);
+  if (!f) {
+    const raw = loadRaw(id);
+    f = { raw, s: integrateDescent(expandDescentProfile(raw)) };
+    flights.set(id, f);
+  }
+  return f;
+}
+
+const modeStart = (s: DescentSummary, mode: string): number | undefined =>
+  s.states.find((x) => x.guidanceMode === mode)?.t;
+
+/** The two deceleration pulses, split where the computer starts its coast (KEPLER). */
+function pulses(s: DescentSummary): [number, number] {
+  const split = modeStart(s, 'kepler')!;
+  const first = Math.max(...s.states.filter((x) => x.t < split).map((x) => x.decelG));
+  const second = Math.max(
+    ...s.states.filter((x) => x.t > split && x.altKm > 15).map((x) => x.decelG),
+  );
+  return [first, second];
+}
+
+const within = (v: number, ref: number, frac: number, label: string) =>
+  expectInRange(v, ref * (1 - frac), ref * (1 + frac), label);
+
+describe('Artemis I: Orion skips in to its splashdown (AAS 24-174)', () => {
+  it('lands within 10 km of its 3,176.65 n mi target (flown 2.1 n mi)', () => {
+    const { raw, s } = flight('artemis1-return');
+    expect(s.touchdownSuccess).toBe(true);
+    expect(Math.abs(s.landingDownrangeKm - raw.targetDownrangeKm!)).toBeLessThan(10);
+  });
+  it('peaks at 4.05 g and 3.89 g within 15%', () => {
+    const [p1, p2] = pulses(flight('artemis1-return').s);
+    within(p1, 4.05, 0.15, 'first pulse (g)');
+    within(p2, 3.89, 0.15, 'second pulse (g)');
+  });
+  it('climbs to the 87.6 km skip apogee within 15%', () => {
+    const { s } = flight('artemis1-return');
+    const k = modeStart(s, 'kepler')!;
+    const f = modeStart(s, 'final')!;
+    const apo = Math.max(...s.states.filter((x) => x.t >= k && x.t <= f).map((x) => x.altKm));
+    within(apo, 87.6, 0.15, 'skip apogee (km)');
+  });
+  it('coasts from about EI+256 s and flies its final phase from about EI+551 s', () => {
+    const { s } = flight('artemis1-return');
+    expectInRange(modeStart(s, 'kepler')!, 256 - 40, 256 + 40, 'Ballistic start (s)');
+    expectInRange(modeStart(s, 'final')!, 551 - 60, 551 + 60, 'Final start (s)');
+  });
+  it('opens its drogues at the flown 6,789 m', () => {
+    const chute = flight('artemis1-return').s.events.find((e) => e.type === 'parachute_deploy')!;
+    expectInRange(chute.altKm, 6.6, 6.9, 'drogue altitude (km)');
+  });
+});
+
+describe("Chang'e 5: the returner skips out and enters again (CAST flight results)", () => {
+  it('lands within 10 km of its 6,520 km range', () => {
+    const { raw, s } = flight('change5-return');
+    expect(s.touchdownSuccess).toBe(true);
+    expect(Math.abs(s.landingDownrangeKm - raw.targetDownrangeKm!)).toBeLessThan(10);
+  });
+  it('peaks at 4.984 g and 3.973 g within 15%', () => {
+    const [p1, p2] = pulses(flight('change5-return').s);
+    within(p1, 4.984, 0.15, 'first pulse (g)');
+    within(p2, 3.973, 0.15, 'second pulse (g)');
+  });
+  it('leaves the air between the two entries', () => {
+    const types = flight('change5-return').s.events.map((e) => e.type);
+    expect(types).toContain('skip_out');
+    expect(types.indexOf('skip_out')).toBeLessThan(types.indexOf('second_entry'));
+  });
+  it('touches down under the design 13 m/s', () => {
+    expect(flight('change5-return').s.touchdownVelocityMs).toBeLessThan(13);
+  });
+  it('starts its parachutes at the flown 11.29 km', () => {
+    const chute = flight('change5-return').s.events.find((e) => e.type === 'parachute_deploy')!;
+    expectInRange(chute.altKm, 11.0, 11.4, 'chute altitude (km)');
+  });
+});
+
+describe("Chang'e 6 on Chang'e 5's values, against its own clock (gov.cn, minutes)", () => {
+  // Entry 13:41, second blackout 13:49, landing 14:07 BJT. The 13:57 main chute is measured, not
+  // gated: the model opens it about three minutes later on Chang'e 5's range (ADR-105).
+  it('enters a second time about 8 minutes after entry', () => {
+    const re = flight('change6-return').s.events.find((e) => e.type === 'second_entry')!;
+    expectInRange(re.t / 60, 8 - 2, 8 + 2, 'second entry (min after EI)');
+  });
+  it('lands about 26 minutes after entry', () => {
+    const { s } = flight('change6-return');
+    expect(s.touchdownSuccess).toBe(true);
+    expectInRange(s.states.at(-1)!.t / 60, 26 - 2, 26 + 2, 'landing (min after EI)');
+  });
+});
+
+describe('all three skip entries', () => {
+  it.each(['artemis1-return', 'change5-return', 'change6-return'])(
+    '%s stays under 7 g and flies the closed loop through the coast',
+    (id) => {
+      const { s } = flight(id);
+      expect(s.peakDecel.g).toBeLessThan(7);
+      expect(s.states.every((x) => Number.isFinite(x.altKm) && Number.isFinite(x.decelG))).toBe(
+        true,
+      );
+      for (const mode of ['upcontrol', 'kepler', 'final']) expect(modeStart(s, mode)).toBeDefined();
+    },
+  );
+});

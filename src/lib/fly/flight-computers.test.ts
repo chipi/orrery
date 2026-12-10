@@ -43,6 +43,36 @@ describe('flight computers: the table /fly reads', () => {
   });
 });
 
+describe("the skip entries name the CMC's programs as Orion and Chang'e do (ADR-105)", () => {
+  it("Artemis I reads PredGuid phase names, Chang'e its skip phases", () => {
+    const orion = {
+      siteId: 'artemis1-return',
+      liftToDragRatio: 0.27,
+      entryComputerNames: 'orion' as const,
+    };
+    expect(descentComputerFor({ guidanceMode: 'lift-up' }, orion)?.id).toBe('orion-initial-roll');
+    expect(descentComputerFor({ guidanceMode: 'constant-drag' }, orion)?.id).toBe(
+      'orion-energy-management',
+    );
+    expect(descentComputerFor({ guidanceMode: 'upcontrol' }, orion)?.id).toBe('orion-up-control');
+    expect(descentComputerFor({ guidanceMode: 'kepler' }, orion)?.id).toBe('orion-ballistic');
+    expect(descentComputerFor({ guidanceMode: 'final' }, orion)?.module).toBe(
+      'systems/apollo-entry-guidance',
+    );
+    const change = {
+      siteId: 'change5-return',
+      liftToDragRatio: 0.35,
+      entryComputerNames: 'change' as const,
+    };
+    expect(descentComputerFor({ guidanceMode: 'upcontrol' }, change)?.id).toBe(
+      'change-first-entry',
+    );
+    expect(descentComputerFor({ guidanceMode: 'kepler' }, change)?.id).toBe('change-coast');
+    expect(descentComputerFor({ guidanceMode: 'final' }, change)?.id).toBe('change-second-entry');
+    expect(descentComputerFor({}, change)).toBeNull();
+  });
+});
+
 describe('the ballistic returns name the computer that is not there', () => {
   it('a sample capsule with no lift reads "nothing"; a guided or arrival descent does not', () => {
     expect(descentComputerFor({}, { siteId: 'osiris-rex-return' })?.id).toBe('ballistic');

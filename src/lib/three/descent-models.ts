@@ -507,6 +507,9 @@ const SAMPLE_RETURN_CAPSULE: Record<string, string> = {
   'hayabusa2-return': 'sample-cone-45',
   'luna16-return': 'luna-sphere',
   'luna24-return': 'luna-sphere',
+  'artemis1-return': 'orion',
+  'change5-return': 'change-returner',
+  'change6-return': 'change-returner',
 };
 
 /** Resolve the terminal landed craft for a mission (the reused surface model). */
@@ -1456,7 +1459,10 @@ const BUILDERS: Record<string, StackBuilder> = {
  * Vostok: one of 574 m², 27.0 m (RussianSpaceWeb, vostok-3ka-2). Dragon: four of 116 ft
  * (NASA Commercial Crew blog, 2019-09-17). Shenzhou: one of 1,200 m², 39.1 m (Spaceflight101).
  * Voskhod: count only; its size is not sourced. Capsule scale for the older models: Dragon 4 m
- * across, Shenzhou's re-entry module 2.52 m (Wikipedia infoboxes).
+ * across, Shenzhou's re-entry module 2.52 m (Wikipedia infoboxes). Orion: three 116 ft mains
+ * (NASA, AAS 24-173); crew module 3.35 m tall (capsules-commercial). Chang'e 5 and 6: one main of
+ * about 50 m² (People's Daily, 26 Jun 2024), 8.0 m across; the returner's 1.24 m is the
+ * cruise-stack drawing's, not a published size.
  */
 const CAPSULE_MAINS: Record<
   string,
@@ -1470,14 +1476,19 @@ const CAPSULE_MAINS: Record<
   voskhod: { count: 1 },
   dragon: { count: 4, diameterM: 35.4, capsuleDiameterM: 4.0 },
   shenzhou: { count: 1, diameterM: 39.1, capsuleDiameterM: 2.52 },
+  orion: { count: 3, diameterM: 35.4, capsuleHeightM: 3.35 },
+  'change-returner': { count: 1, diameterM: 8.0, capsuleDiameterM: 1.24 },
 };
 
 /**
- * The drogues before the mains, where sourced: Soyuz two of 16 m² together (Rostec), Vostok one
+ * The drogues before the mains, where sourced (Orion and Chang'e below): Soyuz two of 16 m² together (Rostec), Vostok one
  * braking chute of 18 m² (RussianSpaceWeb). Apollo and Dragon carried two; the other sizes are
  * not sourced, and an unsourced drogue is drawn at 0.18 × its main.
  */
 const CAPSULE_DROGUES: Record<string, { count: number; diameterM?: number }> = {
+  // Orion: two 23 ft drogues (AAS 24-173); Chang'e: one of 2 m² (People's Daily, 26 Jun 2024)
+  orion: { count: 2, diameterM: 7.01 },
+  'change-returner': { count: 1, diameterM: 1.6 },
   soyuz: { count: 2, diameterM: 3.19 },
   vostok: { count: 1, diameterM: 4.79 },
   'apollo-cm': { count: 2 },

@@ -4551,5 +4551,21 @@
   "lab_fig_loop_lands_at": "{km} に着陸",
   "lab_fig_loop_ref": "{mission} は目標から {km} の地点に着陸した",
   "lab_fig_loop_scale": "NASA の記録にある Apollo 11 の突入速度、角度、目標までの距離と、飛行後の再構成による L/D に、あなたの誤差を加え、降下モデルで着水まで飛行。抗力面積はモデルの設定。高さは誇張している",
-  "lab_fig_loop_hint": "突入角の誤差を動かしてください。両方のコンピュータが新しい突入をもう一度飛びます。"
+  "lab_fig_loop_hint": "突入角の誤差を動かしてください。両方のコンピュータが新しい突入をもう一度飛びます。",
+  "fly_computer_name_orion_initial_roll": "Orion：初期ロール",
+  "fly_computer_line_orion_initial_roll": "カプセルが空気に食い込むとき、Orion のコンピュータは Apollo と同じく揚力をほぼ真上に保ちます。",
+  "fly_computer_name_orion_energy_management": "Orion：エネルギー管理",
+  "fly_computer_line_orion_energy_management": "コンピュータは最初の突入を通して操舵し、カプセルが上昇に移る前にどれだけ速度を落とすかを管理します。",
+  "fly_computer_name_orion_up_control": "Orion：上昇制御",
+  "fly_computer_line_orion_up_control": "カプセルは揚力で再び上昇します。コンピュータは、スキップが目標に降ろすように上昇を操ります。",
+  "fly_computer_name_orion_ballistic": "Orion：弾道",
+  "fly_computer_line_orion_ballistic": "スキップの頂点では空気が薄すぎて操舵できません。カプセルは再び落ちてくるまで慣性で飛びます。",
+  "fly_computer_name_orion_final": "Orion：最終段階",
+  "fly_computer_line_orion_final": "空気中に戻ると、コンピュータは Apollo の最終段階の操舵で着水点まで飛びます。",
+  "fly_computer_name_change_first_entry": "Chang'e：最初の突入",
+  "fly_computer_line_change_first_entry": "カプセルはほぼ脱出速度で空気に突っ込み、強く減速します。予測補正型のコンピュータが揚力をロールさせて再び上昇します。",
+  "fly_computer_name_change_coast": "Chang'e：スキップ",
+  "fly_computer_line_change_coast": "水面を跳ねる石のように、カプセルは濃い空気から上がり、慣性で飛んでから再び落ちてきます。",
+  "fly_computer_name_change_second_entry": "Chang'e：2回目の突入",
+  "fly_computer_line_change_second_entry": "速度が落ちたカプセルは2度目の突入に入り、コンピュータは揚力を操って内モンゴルの着陸地帯へ向かいます。"
 }

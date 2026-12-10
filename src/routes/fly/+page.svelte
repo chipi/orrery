@@ -204,7 +204,7 @@
     loadReturnProfile,
     type ReturnProfile,
   } from '$lib/fly/return-profile';
-  import { hasReturnLeg, returnLegFile } from '$lib/fly/return-leg';
+  import { hasReturnLeg, returnLegFile, returnLegSplashes } from '$lib/fly/return-leg';
   import type { AnyDeployProfile } from '$lib/fly/deploy-profile';
   import type { DockingProfile } from '$lib/fly/docking-profile';
   import type { WingedProfile } from '$lib/fly/winged-profile';
@@ -951,16 +951,25 @@
   };
   let recoveryOutcome = $derived.by(() => {
     const ok = descentSummaryFly?.touchdownSuccess ?? true;
-    // The sample capsules all came down on land (Kazakhstan, Siberia, Woomera, Utah).
+    // The sample capsules and Chang'e came down on land (Kazakhstan, Siberia, Woomera, Utah, Inner
+    // Mongolia); Orion in the Pacific.
     const splash =
       splashdownActive && hasReturnLeg(mission.id)
-        ? false
+        ? returnLegSplashes(mission.id)
         : earthCoast
           ? SPLASHDOWN_CAPSULES.has(earthCoast.capsuleId)
           : true;
     if (!ok) return { eyebrow: m.hud_impact(), fail: true };
     return { eyebrow: splash ? m.hud_recovery_splash() : m.hud_recovery_land(), fail: false };
   });
+  /** Opening CTA for a mission with a return leg and no landing: straight to the capsule's
+   *  Earth entry. */
+  function startReturnLegFromOpening() {
+    if (!returnLegProfile) return;
+    descentProfile = returnLegProfile;
+    splashdownActive = true;
+    startDescent();
+  }
   /** Opening CTA (landing missions only): jump straight to the EDL act, past the
    *  launch + cruise — the descent counterpart of startLaunch. */
   function startDescent() {
@@ -4763,6 +4772,17 @@
           >
             <span aria-hidden="true">▼</span>
             <span>{m.fly_skip_to_landing()}</span>
+          </button>
+        {:else if returnLegProfile}
+          <!-- A mission with no landing of its own (Artemis I) flies its return leg from here. -->
+          <button
+            type="button"
+            class="opening-descent"
+            data-testid="fly-opening-return-leg"
+            onclick={startReturnLegFromOpening}
+          >
+            <span aria-hidden="true">▼</span>
+            <span>{m.fly_return_leg_home()}</span>
           </button>
         {/if}
         <button

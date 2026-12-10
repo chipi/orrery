@@ -596,6 +596,9 @@ export interface RawDescentProfile {
   /** Fly the entry on the Apollo CMC's closed-loop guidance (ADR-104) instead of the constant-bank
    *  solve. Needs `targetDownrangeKm` and a positive L/D. */
   entryGuidance?: 'apollo-cmc';
+  /** Whose names the HUD gives the CMC's programs on a skip entry (ADR-105): Orion's PredGuid
+   *  phases or Chang'e's skip phases. The guidance flown is the same; only the names change. */
+  entryComputerNames?: 'orion' | 'change';
   /** Names of fields whose values are MODEL-AUTHORED ESTIMATES, not taken from the `provenance`
    *  sources (ADR-088 Phase 0b). The provenance block backs sourced fields (mass, Cd·A); it does
    *  NOT back these. A test enforces that any Earth profile setting liftToDragRatio/targetDownrangeKm
@@ -634,6 +637,7 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
     liftToDragRatio: raw.liftToDragRatio,
     targetDownrangeKm: raw.targetDownrangeKm,
     ...(raw.entryGuidance ? { entryGuidance: raw.entryGuidance } : {}),
+    ...(raw.entryComputerNames ? { entryComputerNames: raw.entryComputerNames } : {}),
     dynamicGamma: raw.dynamicGamma,
     retroPropellantKg: raw.retroPropellantKg,
     phases: build(raw.params ?? {}),

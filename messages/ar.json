@@ -4551,5 +4551,21 @@
   "lab_fig_loop_lands_at": "يهبط عند {km}",
   "lab_fig_loop_ref": "هبطت {mission} على بعد {km} من هدفها",
   "lab_fig_loop_scale": "سرعة دخول Apollo 11 وزاويته والمدى إلى الهدف من سجلات NASA، وL/D من إعادة البناء بعد الرحلة، مع إضافة خطئك، وقد طارت حتى الهبوط في البحر بنموذج الهبوط؛ ومساحة السحب إعداد في النموذج. الارتفاع مبالغ فيه",
-  "lab_fig_loop_hint": "حرّك خطأ زاوية الدخول: يطير الحاسوبان الدخول الجديد من جديد."
+  "lab_fig_loop_hint": "حرّك خطأ زاوية الدخول: يطير الحاسوبان الدخول الجديد من جديد.",
+  "fly_computer_name_orion_initial_roll": "Orion: الميلان الأولي",
+  "fly_computer_line_orion_initial_roll": "حين تعضّ الكبسولة الهواء، يُبقي حاسوب Orion رفعها قريبًا من الاتجاه المباشر إلى أعلى، كما كان يفعل حاسوب Apollo.",
+  "fly_computer_name_orion_energy_management": "Orion: إدارة الطاقة",
+  "fly_computer_line_orion_energy_management": "يقود الحاسوب خلال الغطسة الأولى، فينظّم مقدار السرعة التي تفقدها الكبسولة قبل أن تصعد خارجةً.",
+  "fly_computer_name_orion_up_control": "Orion: التحكم بالصعود",
+  "fly_computer_line_orion_up_control": "تصعد الكبسولة خارجةً على رفعها؛ ويوجّه الحاسوب الصعود ليُنزلها الارتداد على الهدف.",
+  "fly_computer_name_orion_ballistic": "Orion: باليستي",
+  "fly_computer_line_orion_ballistic": "في ذروة الارتداد يكون الهواء أرقّ من أن يُوجَّه به: تنزلق الكبسولة حتى تسقط عائدةً.",
+  "fly_computer_name_orion_final": "Orion: المرحلة الأخيرة",
+  "fly_computer_line_orion_final": "وحين تعود إلى الهواء، يطير الحاسوب بتوجيه المرحلة الأخيرة من Apollo حتى نقطة الهبوط في البحر.",
+  "fly_computer_name_change_first_entry": "Chang'e: الدخول الأول",
+  "fly_computer_line_change_first_entry": "تنغمس الكبسولة في الهواء بسرعة تقارب سرعة الإفلات وتكبح بشدة؛ ويُدير حاسوبها التنبؤي التصحيحي الرفع لتصعد خارجةً.",
+  "fly_computer_name_change_coast": "Chang'e: الارتداد",
+  "fly_computer_line_change_coast": "كحجر يقفز على الماء، تخرج الكبسولة من الهواء الكثيف وتنزلق قبل أن تسقط عائدةً.",
+  "fly_computer_name_change_second_entry": "Chang'e: الدخول الثاني",
+  "fly_computer_line_change_second_entry": "وقد صارت أبطأ، تدخل الكبسولة مرة ثانية، ويوجّه الحاسوب رفعها إلى منطقة الهبوط في منغوليا الداخلية."
 }

@@ -18,14 +18,24 @@ not repeated here. New missions are out of scope (`candidate-missions.md`).
   also names the 1 m/s target. The 6 g hold, 400 m/s hand-off and 4.5–6.0° corridor are no longer
   in the code.
 
+## Decided 2026-12-10, afternoon (operator): phone screens
+
+- /explore: on a phone the scale panel is a chip (SCALE · value), opened by a tap.
+- /missions/launches: the search and the agency row are in the SEARCH / FILTER panel, as on
+  /missions and /programs; /gallery/deep-sky has a FILTERS panel for its observatory chips.
+- Browse toolbar on a phone: the sort dropdown alone, in the GRID / LIST row, in the chips' type.
+- Filter labels above their chips on every browse page; the search field 480 px wide on desktop.
+- A sweep of 50 routes (en, de; 393 × 852) found nothing else over 6 % of the screen but the /fly
+  start card (meant to cover it) and /plan's closed sheet handle.
+
 ## Open
 
-- /explore scale panel on a phone: the comparison line makes the panel up to 279 px tall (Virgo,
-  393 px wide; 166 px without it). Keep, shorten, or hide the line on phones.
-- /gallery/deep-sky on a phone: the observatory chips wrap to 3 rows (about 140 px). Keep, or a
-  one-row scrolling chip bar (a new ChipGroup variant).
+- The e2e specs the phone changes touch (explore-scale-panel, explore-hud, explore-hint,
+  explore-milky-way, catalogue-pattern-programs-launches) on desktop and mobile: not run yet.
+- /gallery/deep-sky on a phone: an image's credit badge (NASA / ESA) runs past its tile's edge.
 - Review the topic icons of the new /science navigation again (the phone's topic banner and
   sheet, the desktop icon rail).
+- Two local commits not pushed (operator decides when).
 
 ## Release (when 0.9.13 is cut)
 

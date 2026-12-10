@@ -12,6 +12,7 @@
     fmtExtent,
     isSchematicLevel,
   } from '$lib/explore/scale-extent';
+  import Chip from '$lib/components/Chip.svelte';
   import { activeLocale, localHref } from '$lib/locale';
   import * as m from '$lib/paraglide/messages';
   import type { ExploreContextId } from '$lib/three/explore-scene-host';
@@ -63,83 +64,106 @@
     laniakea: m.explore_scale_light_line_laniakea,
   };
   const lightLine = $derived(extent ? LIGHT_LINE[contextId] : undefined);
+
+  // On a phone the panel is a chip until tapped (operator 2026-12-10: always open, it took up to
+  // 365 px of a small screen); from 600 px it is the open panel, as before.
+  let open = $state(false);
+  const chipValue = $derived(
+    extent
+      ? distanceWithUnit(fmtExtent(extent.ly, loc), 'ly')
+      : readout
+        ? distanceWithUnit(fmtScale(readout.primary.value), readout.primary.unit)
+        : '',
+  );
 </script>
 
 {#if (toScale && readout) || extent}
-  <div
-    class="scale-strip"
-    class:neighborhood={contextId === 'neighborhood'}
-    class:schematic={!!extent}
-    class:no-dock={!dockBelow}
-    style:right={rightOffset}
-  >
-    <div class="scale-ladder" aria-hidden="true">
-      {#each RUNG_LADDER as rung (rung)}
-        <span
-          class="rung"
-          class:active={extent
-            ? rung === 'ly' || rung === 'pc'
-            : readout?.rung === rung || (readout?.rung === 'ly' && rung === 'pc')}
-        >
-          {distanceUnitLabel(rung === 'au' ? 'AU' : rung)}
-        </span>
-      {/each}
-    </div>
-    <!-- One structure on every level (operator 2026-12-07), only the information differs: units,
+  <div class="scale-dock" class:no-dock={!dockBelow} style:right={rightOffset}>
+    <div
+      class="scale-strip"
+      class:collapsed={!open}
+      class:neighborhood={contextId === 'neighborhood'}
+      class:schematic={!!extent}
+      id="scale-panel"
+    >
+      <div class="scale-ladder" aria-hidden="true">
+        {#each RUNG_LADDER as rung (rung)}
+          <span
+            class="rung"
+            class:active={extent
+              ? rung === 'ly' || rung === 'pc'
+              : readout?.rung === rung || (readout?.rung === 'ly' && rung === 'pc')}
+          >
+            {distanceUnitLabel(rung === 'au' ? 'AU' : rung)}
+          </span>
+        {/each}
+      </div>
+      <!-- One structure on every level (operator 2026-12-07), only the information differs: units,
          distance ≈ companion, light time, level name, Data, then a small last row (to scale, or
          schematic and not to scale). A to-scale
          level reads the live view; a schematic level shows its real size across, fixed. -->
-    {#if extent}
-      <div class="scale-readout">
-        <span class="primary">{distanceWithUnit(fmtExtent(extent.ly, loc), 'ly')}</span>
-        <span class="companion"
-          >≈ {distanceWithUnit(fmtExtent(extent.across.value, loc), extent.across.unit)}</span
-        >
-      </div>
-      <div class="scale-light">
-        {m.explore_scale_light_prefix()}: {fmtExtent(extent.ly, loc)}
-        {lightUnitLabel('light-years')}
-      </div>
-      {#if lightLine}
-        <p class="scale-light-line" data-testid="scale-light-line">{lightLine()}</p>
-      {/if}
-    {:else if readout}
-      <div class="scale-readout" aria-hidden="true">
-        <span class="primary"
-          >{distanceWithUnit(fmtScale(readout.primary.value), readout.primary.unit)}</span
-        >
-        {#if readout.companion}
+      {#if extent}
+        <div class="scale-readout">
+          <span class="primary">{distanceWithUnit(fmtExtent(extent.ly, loc), 'ly')}</span>
           <span class="companion"
-            >≈ {distanceWithUnit(fmtScale(readout.companion.value), readout.companion.unit)}</span
+            >≈ {distanceWithUnit(fmtExtent(extent.across.value, loc), extent.across.unit)}</span
           >
+        </div>
+        <div class="scale-light">
+          {m.explore_scale_light_prefix()}: {fmtExtent(extent.ly, loc)}
+          {lightUnitLabel('light-years')}
+        </div>
+        {#if lightLine}
+          <p class="scale-light-line" data-testid="scale-light-line">{lightLine()}</p>
         {/if}
-      </div>
-      <div class="scale-light" aria-hidden="true">
-        {m.explore_scale_light_prefix()}: {fmtScale(readout.lightTravel.value)}
-        {lightUnitLabel(readout.lightTravel.unit)}
-      </div>
-    {/if}
-    <div class="scale-context" aria-hidden="true">{contextLabel(contextId, bodyHostName)}</div>
-    {#if contextId === 'solar-system'}
-      <!-- One short "Data: …" row on every level (operator 2026-12-07); the detail (planets from
+      {:else if readout}
+        <div class="scale-readout" aria-hidden="true">
+          <span class="primary"
+            >{distanceWithUnit(fmtScale(readout.primary.value), readout.primary.unit)}</span
+          >
+          {#if readout.companion}
+            <span class="companion"
+              >≈ {distanceWithUnit(fmtScale(readout.companion.value), readout.companion.unit)}</span
+            >
+          {/if}
+        </div>
+        <div class="scale-light" aria-hidden="true">
+          {m.explore_scale_light_prefix()}: {fmtScale(readout.lightTravel.value)}
+          {lightUnitLabel(readout.lightTravel.unit)}
+        </div>
+      {/if}
+      <div class="scale-context" aria-hidden="true">{contextLabel(contextId, bodyHostName)}</div>
+      {#if contextId === 'solar-system'}
+        <!-- One short "Data: …" row on every level (operator 2026-12-07); the detail (planets from
            JPL's orbital elements, mission paths from JPL Horizons) is on /credits and in the title. -->
-      <a
-        class="scale-source"
-        href={localHref('/credits#src-data-catalogues')}
-        title={m.explore_jpl_source()}>{m.jpl_source_short()}</a
-      >
-    {:else if credit}
-      <!-- The catalogue behind the level's distances, where the repo documents one; a level with
+        <a
+          class="scale-source"
+          href={localHref('/credits#src-data-catalogues')}
+          title={m.explore_jpl_source()}>{m.jpl_source_short()}</a
+        >
+      {:else if credit}
+        <!-- The catalogue behind the level's distances, where the repo documents one; a level with
            none shows no row. -->
-      <a class="scale-source" href={localHref('/credits#src-data-catalogues')}
-        >{m.explore_scale_credit_data({ source: credit.name })}</a
-      >
-    {/if}
-    <!-- Last row, small, on every level: how the picture relates to the number. One number per
+        <a class="scale-source" href={localHref('/credits#src-data-catalogues')}
+          >{m.explore_scale_credit_data({ source: credit.name })}</a
+        >
+      {/if}
+      <!-- Last row, small, on every level: how the picture relates to the number. One number per
          panel (operator 2026-12-07): the scale bar's own length was a second, different distance.
          The level's article is the scale picker's Read more. -->
-    <div class="scale-schematic-note" class:to-scale={!extent}>
-      <span>{extent ? m.explore_scale_not_to_scale() : m.explore_scale_to_scale()}</span>
+      <div class="scale-schematic-note" class:to-scale={!extent}>
+        <span>{extent ? m.explore_scale_not_to_scale() : m.explore_scale_to_scale()}</span>
+      </div>
+    </div>
+    <div class="scale-toggle">
+      <Chip
+        kind="toggle"
+        active={open}
+        aria-expanded={open}
+        aria-controls="scale-panel"
+        data-testid="scale-toggle"
+        onclick={() => (open = !open)}>{m.explore_scale_short()} · {chipValue}</Chip
+      >
     </div>
   </div>
 {/if}
@@ -149,13 +173,25 @@
   /* #45 unified scale strip — one bottom-right box on every shell. Same slot the
      old .scale-hud used (proven not to overlap the bottom control stack); the
      picker no longer shares this corner, so nothing collides here now. */
-  .scale-strip {
+  /* The dock holds the panel's place; on a phone the chip sits there and the panel opens above it. */
+  .scale-dock {
     position: absolute;
     right: 12px;
     /* The bottom-left column's 14 px on every scale (operator 2026-12-07): on a wide desktop the
        solar system's time dock sits bottom-left, clear of this box; narrower windows lift it below. */
     bottom: 14px;
     z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .scale-toggle {
+    display: none;
+    pointer-events: auto;
+  }
+  .scale-strip {
     padding: 9px 11px;
     background: rgba(6, 10, 22, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -263,7 +299,7 @@
   /* The fixed 232 px box reaches back over the time dock's right end below 900 px (the dock
      ends near x 590), so it lifts above the dock there too. */
   @media (max-width: 899px) {
-    .scale-strip {
+    .scale-dock {
       bottom: 104px;
     }
   }
@@ -279,6 +315,12 @@
     .scale-strip {
       inline-size: 190px;
     }
+    .scale-toggle {
+      display: block;
+    }
+    .scale-strip.collapsed {
+      display: none;
+    }
     /* The 170 px inside fits the ladder with no room to spare in es / it / pt-BR / hi and 10 px
        short in de (LICHTJAHRE): tighter tracking and padding give back about 20 px. */
     .scale-ladder {
@@ -291,22 +333,22 @@
   }
   /* No time dock under it (every scale but the solar system) and no footer on a scene page: the
      strip sits at the bottom-left column's 14 px (HudStackBL), and on touch at the safe-area edge. */
-  .scale-strip.no-dock {
+  .scale-dock.no-dock {
     bottom: 14px;
   }
-  :global(html[data-touch]) .scale-strip.no-dock {
+  :global(html[data-touch]) .scale-dock.no-dock {
     bottom: max(12px, env(safe-area-inset-bottom, 0px));
   }
   /* Touch portrait at the solar system: the 44 px chips put the tab row's top edge 108 px up
      (measured: dock 56 + 8 + 4 gap + 40 tabs), so the strip clears it by 4 px instead of sitting
      4 px under it (L26). */
-  :global(html[data-touch]) .scale-strip:not(.no-dock) {
+  :global(html[data-touch]) .scale-dock:not(.no-dock) {
     bottom: 112px;
   }
   /* Touch landscape at the solar system (phone and iPad, plan D14): the time dock sits bottom-left
      and the drawer's tab row (8 px up, 34 px tall) bottom-right, under the strip; the strip sits
      8 px above the tabs instead of floating at the portrait height. */
-  :global(html[data-touch][data-orientation='landscape']) .scale-strip:not(.no-dock) {
+  :global(html[data-touch][data-orientation='landscape']) .scale-dock:not(.no-dock) {
     bottom: 50px;
   }
 </style>

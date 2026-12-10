@@ -45,6 +45,9 @@
   });
 
   let filter = $state('All');
+  // The observatory chips sit in a FILTERS panel, closed by default, as on /missions and
+  // /programs: always open they took 3 rows (144 px) of a phone above the first image.
+  let filtersOpen = $state(false);
   // The chips are keys; two of them are words, not observatory names, and are translated.
   const chipLabel = (chip: string): string =>
     chip === 'All'
@@ -153,7 +156,7 @@
   <meta name="description" content={metaDescription(m.deepsky_meta_description())} />
 </svelte:head>
 
-<article class="gallery page-shell page-shell--wide" data-route-ready="true">
+<article class="gallery entity-browse-page page-shell page-shell--wide" data-route-ready="true">
   <header>
     <nav class="crumb page-crumb">
       <a href="{base}{localizeHref('/gallery')}">{m.layout_footer_gallery()}</a><span class="sep"
@@ -164,22 +167,48 @@
     <p class="lede page-lead">{m.deepsky_lede({ count: data.images.length })}</p>
   </header>
 
-  <div class="filters">
-    <ChipGroup role="radiogroup" label={m.deepsky_filter_observatory()}>
-      {#each CHIP_ORDER as chip (chip)}
-        {#if counts[chip]}
-          <Chip
-            kind="choice"
-            active={filter === chip}
-            count={counts[chip]}
-            onclick={() => (filter = chip)}
-          >
-            {chipLabel(chip)}
-          </Chip>
-        {/if}
-      {/each}
-    </ChipGroup>
+  <div class="filters-bar">
+    <Chip
+      kind="action"
+      class="filters-strip"
+      aria-expanded={filtersOpen}
+      aria-controls="deepsky-filters"
+      onclick={() => (filtersOpen = !filtersOpen)}
+    >
+      {m.filters_eyebrow()}
+      {#if filter !== 'All'}
+        <span class="filters-count count-fraction" aria-hidden="true"
+          >{shown.length} / {data.images.length}</span
+        >
+        <span class="filters-count-sr"
+          >{m.filters_count_of({ shown: shown.length, total: data.images.length })}</span
+        >
+      {:else}
+        <span class="filters-count count-total-only">{data.images.length}</span>
+      {/if}
+      <span class="filters-chevron" aria-hidden="true">{filtersOpen ? '▾' : '▸'}</span>
+    </Chip>
   </div>
+
+  {#if filtersOpen}
+    <div class="filters" id="deepsky-filters">
+      <ChipGroup role="radiogroup" class="filter-group" label={m.deepsky_filter_observatory()}>
+        <span class="filter-label">{m.fleet_cat_observatory()}</span>
+        {#each CHIP_ORDER as chip (chip)}
+          {#if counts[chip]}
+            <Chip
+              kind="choice"
+              active={filter === chip}
+              count={counts[chip]}
+              onclick={() => (filter = chip)}
+            >
+              {chipLabel(chip)}
+            </Chip>
+          {/if}
+        {/each}
+      </ChipGroup>
+    </div>
+  {/if}
 
   <div class="masonry">
     {#each shown as img, i (img.key)}

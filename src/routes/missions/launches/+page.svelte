@@ -273,7 +273,9 @@
       sp.has('decade') ||
       sp.has('tier') ||
       sp.has('outcome') ||
-      sp.has('year')
+      sp.has('year') ||
+      sp.has('agency') ||
+      sp.has('q')
     ) {
       filterState.expanded = true;
     }
@@ -358,21 +360,12 @@
     <span class="back-label">{m.launches_back_to_missions()}</span>
   </a>
 
-  <div class="search-row">
-    <input
-      type="search"
-      class="search-input"
-      placeholder={m.launches_search_placeholder()}
-      aria-label={m.launches_search_placeholder()}
-      data-testid="launches-search"
-      value={filterState.q}
-      oninput={(e) => {
-        filterState.q = (e.currentTarget as HTMLInputElement).value;
-        pushUrl();
-      }}
-    />
-  </div>
-
+  <EpochTimelineStrip
+    {countByEpoch}
+    {colorsByEpoch}
+    selected={filterState.epoch}
+    onSelect={(v) => setEpoch(v)}
+  />
   <div class="filters-bar">
     <Chip
       kind="action"
@@ -381,7 +374,7 @@
       aria-controls="launches-filters"
       onclick={() => (filterState.expanded = !filterState.expanded)}
     >
-      {m.filters_eyebrow()}
+      {m.browse_search_filter()}
       {#if filtered.length !== scoped.length}
         <span class="filters-count count-fraction" aria-hidden="true"
           >{filtered.length} / {scoped.length}</span
@@ -401,28 +394,39 @@
     {/if}
   </div>
 
-  <EpochTimelineStrip
-    {countByEpoch}
-    {colorsByEpoch}
-    selected={filterState.epoch}
-    onSelect={(v) => setEpoch(v)}
-  />
-  <div class="filters agency-row">
-    {#if agencies.length > 0}
-      <AgencyFilterRow
-        agencies={agencies.map((name) => ({ name, count: agencyCount.get(name) ?? 0 }))}
-        value={agencyWanted}
-        onSelect={(v) => {
-          filterState.agency = v;
+  <!-- The search and the agency row are in the SEARCH / FILTER panel, as on /missions and
+       /programs: open on every load they took 5–7 rows of a phone before the first launch
+       (2026-12-10). -->
+  {#if filterState.expanded}
+    <div class="search-row">
+      <input
+        type="search"
+        class="search-input"
+        placeholder={m.launches_search_placeholder()}
+        aria-label={m.launches_search_placeholder()}
+        data-testid="launches-search"
+        value={filterState.q}
+        oninput={(e) => {
+          filterState.q = (e.currentTarget as HTMLInputElement).value;
           pushUrl();
         }}
-        label={m.launches_filter_agency()}
-        allLabel={m.launches_filter_all()}
       />
-    {/if}
-  </div>
+    </div>
 
-  {#if filterState.expanded}
+    {#if agencies.length > 0}
+      <div class="filters agency-row">
+        <AgencyFilterRow
+          agencies={agencies.map((name) => ({ name, count: agencyCount.get(name) ?? 0 }))}
+          value={agencyWanted}
+          onSelect={(v) => {
+            filterState.agency = v;
+            pushUrl();
+          }}
+          label={m.launches_filter_agency()}
+          allLabel={m.launches_filter_all()}
+        />
+      </div>
+    {/if}
     <nav id="launches-filters" class="filters" aria-label={m.filters_eyebrow()}>
       <ChipGroup role="radiogroup" class="filter-group" label={m.launches_filter_view()}>
         <span class="filter-label">{m.launches_filter_view()}</span>

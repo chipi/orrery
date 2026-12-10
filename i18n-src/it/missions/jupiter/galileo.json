@@ -49,9 +49,34 @@
       "description": "Massimo avvicinamento di 2.400 km all'asteroide (243) Ida il 1993-08-28. Scoperta della minuscola luna di Ida, Dattilo (1,4 km di diametro): il primo sistema binario di asteroidi confermato. Dimostrò che gli asteroidi possono avere satelliti stabili, cambiando i modelli della loro dinamica."
     },
     {
+      "met": 1731.2958,
+      "label": "Shoemaker-Levy 9 — l'unica vista diretta",
+      "description": "16–22 luglio 1994. Frammenti della cometa Shoemaker-Levy 9 colpirono il lato nascosto di Giove. Galileo, ancora in viaggio, era l'unica piattaforma di osservazione con una vista diretta dell'area d'impatto."
+    },
+    {
       "met": 2094,
       "label": "Rilascio della sonda",
       "description": "La sonda atmosferica di Galileo si separò cinque mesi prima dell'arrivo a Giove, il 1995-07-13, su una traiettoria balistica leggermente diversa diretta nell'atmosfera del pianeta gigante. Non aveva propulsione: la sua geometria di arrivo fu fissata interamente dalla manovra di separazione."
+    },
+    {
+      "met": 2241.0361,
+      "label": "Io — fionda gravitazionale",
+      "description": "1995-12-07, 897 km. Poche ore prima dell'inserimento in orbita, la gravità di Io diede a Galileo una spinta verso la cattura in orbita attorno a Giove."
+    },
+    {
+      "met": 2443.566,
+      "label": "Ganimede — un campo magnetico proprio",
+      "description": "1996-06-27, a 835 km dalla superficie. I dati di questo primo sorvolo di Ganimede mostrarono che la luna ha una propria magnetosfera: il primo satellite noto con un campo magnetico."
+    },
+    {
+      "met": 2682.0062,
+      "label": "Europa — acqua sotto il ghiaccio",
+      "description": "1997-02-20, 587 km. Le immagini di zattere di ghiaccio spezzate di questo passaggio portarono il team di imaging a concludere che Europa aveva, e forse ha ancora, una sottile crosta di ghiaccio sopra acqua liquida o fanghiglia: parte delle prove di un oceano sotto il ghiaccio."
+    },
+    {
+      "met": 5086.0854,
+      "label": "Dentro Giove — fine della missione",
+      "description": "2003-09-21. Con il propellente quasi esaurito, Galileo fu diretta contro Giove a 48,2 km/s e bruciò nell'atmosfera, così da non poter mai contaminare Europa e il suo possibile oceano."
     }
   ]
 }

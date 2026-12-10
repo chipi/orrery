@@ -45,7 +45,25 @@ export type BeatView =
   | 'craft_close';
 
 /** Something seen outside in the beat's view. `fireflies`: Glenn's luminous particles. */
-export type BeatSight = 'fireflies';
+/** `over_pole`: a look-back from above the Sun's pole, on a lens wide enough to hold the inner
+ *  planets circling below (Ulysses' polar passes). */
+/** `balloon`: beside Vega 1's balloon in Venus' clouds, the cloud deck streaming past below,
+ *  from the night side into day (fly-balloon-view.ts). */
+/** The moons and planets an in-orbit beat shows (fly-moon-pass-view.ts). */
+export type PassMoon = 'io' | 'europa' | 'ganymede' | 'enceladus' | 'titan' | 'phoebe';
+/** A small body a craft stays beside (Rosetta at 67P, Dawn at Vesta and Ceres, Hayabusa2 at
+ *  Ryugu): drawn alone, with no planet behind it. */
+export type PassSmallBody = '67p' | 'vesta' | 'ceres' | 'ryugu';
+export type PassPlanet = 'jupiter' | 'saturn';
+
+/** `moon_pass` and `plunge`: an in-orbit beat in its own scene (fly-moon-pass-view.ts): a moon
+ *  passed close, or the planet itself (no `moon`), or the craft falling into the planet's clouds. */
+export type BeatSight =
+  'fireflies' | 'over_pole' | 'comet_tail' | 'balloon' | 'moon_pass' | 'plunge';
+
+/** The lens (degrees) of an `over_pole` look-back: from about 2.4 AU, Earth's orbit spans about 45
+ *  degrees. */
+export const OVER_POLE_FOV_DEG = 64;
 
 export interface FlightBeat {
   /** Mission elapsed seconds of the moment (from liftoff, as the source gives it). */
@@ -58,6 +76,12 @@ export interface FlightBeat {
   fullEarth?: boolean;
   view: BeatView;
   sight?: BeatSight;
+  /** A `comet_tail` beat's comet: its track in static/data/fly-trajectories/<comet>.json, its ion
+   *  tail drawn from it (comet-ion-tail.ts) and the shot taken side-on to the tail. */
+  comet?: string;
+  /** A `moon_pass` or `plunge` beat's planet, and the moon a `moon_pass` passes (none: the planet). */
+  planet?: PassPlanet;
+  moon?: PassMoon | PassSmallBody;
   /** A `milestone` that cuts, after `NARROW_ANGLE_CUT` of its span, to the craft's own camera
    *  looking back at Earth: its field of view (degrees). Voyager 1's narrow-angle camera took the
    *  Pale Blue Dot (plan of 2026-12-03: "cuts to the narrow-angle camera's view"). */
@@ -136,6 +160,877 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       event: 6,
       source:
         'NASA (https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/): one light-day from Earth 2026-11-18 10:16 UTC',
+    },
+  ],
+  // The iconic missions (plan of 2026-12-07, boards 14-17): every first a mission made is a beat;
+  // a day-only moment holds noon UTC of its day.
+  'pioneer-10': [
+    {
+      metS: 134.4243 * 86_400,
+      view: 'milestone',
+      spanS: 40 * 86_400,
+      wallS: 8,
+      event: 1,
+      source:
+        'NASA (https://science.nasa.gov/mission/pioneer-10/): "July 15, 1972: Spacecraft entered the asteroid belt"; the first spacecraft through it',
+    },
+    {
+      metS: 641.0256 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 2,
+      source:
+        'NASA (https://science.nasa.gov/mission/pioneer-10/): Jupiter closest approach 02:26 UT Dec. 4, 1973, the first flyby of Jupiter',
+    },
+    {
+      metS: 4119.4243 * 86_400,
+      view: 'milestone',
+      spanS: 40 * 86_400,
+      wallS: 8,
+      event: 3,
+      source:
+        'NASA release 83-91 (https://ntrs.nasa.gov/api/citations/19830017473/downloads/19830017473.pdf): Neptune\'s orbit crossed 1983-06-13, predicted "approximately 5:00 a.m. PDT"; science.nasa.gov: "the first human-made object to go beyond Neptune"',
+    },
+  ],
+  'pioneer-11': [
+    {
+      metS: 606.1326 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 1,
+      source:
+        "NASA (https://science.nasa.gov/mission/pioneer-11/): Jupiter closest approach 1974-12-03 05:22 UT, the first images of Jupiter's polar regions",
+    },
+    {
+      metS: 2339.5972 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 2,
+      source:
+        'NASA (https://science.nasa.gov/mission/pioneer-11/): Saturn closest approach 1979-09-01 16:31 UT, the first flyby of Saturn',
+    },
+  ],
+  // Jupiter and Saturn run fast: Voyager 1 was there first.
+  'voyager-2': [
+    {
+      metS: 3079.1453 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 3,
+      source:
+        'NASA (https://science.nasa.gov/mission/voyager/voyager-2/): Uranus 17:59 UT Jan. 24, 1986; "the only spacecraft to visit Uranus and Neptune"',
+    },
+    {
+      metS: 4387.5599 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 4,
+      eventMetDays: 4387.5599,
+      source:
+        'NASA (https://science.nasa.gov/mission/voyager/voyager-2/): Neptune closest approach 1989-08-25 03:56 UT, about 2,980 miles over the cloud tops',
+    },
+    {
+      metS: 4387.7682 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 5,
+      eventMetDays: 4387.7682,
+      source:
+        'NASA (https://www.nasa.gov/feature/30-years-ago-voyager-2-explores-neptune): Triton "about five hours later" than Neptune, about 25,000 miles away; no clock time published',
+    },
+    {
+      metS: 15051.896 * 86_400,
+      view: 'milestone',
+      spanS: 40 * 86_400,
+      wallS: 8,
+      event: 6,
+      source:
+        'NASA/JPL (https://www.caltech.edu/about/news/jpl-news-nasas-voyager-2-probe-enters-interstellar-space-84606): heliopause crossed on November 5, 2018',
+    },
+  ],
+  // The polar passes are captioned by the mission file's pass events; the beat holds the day of
+  // maximum latitude, 80.2 degrees.
+  ulysses: [
+    {
+      metS: 490.0102 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 1,
+      source:
+        'ESA (https://www.cosmos.esa.int/web/ulysses/jupiter-flyby): "Closest approach to the planet occurred at 12:02 UT on 8 February, 1992"',
+    },
+    {
+      metS: 1438.0088 * 86_400,
+      view: 'milestone',
+      sight: 'over_pole',
+      spanS: 40 * 86_400,
+      wallS: 8,
+      event: 2,
+      eventMetDays: 1359,
+      source:
+        'ESA (https://www.cosmos.esa.int/web/ulysses/south-polar-pass): "80.2 degrees south of the solar equator, on 13 September 1994"',
+    },
+    {
+      metS: 1759.0088 * 86_400,
+      view: 'milestone',
+      sight: 'over_pole',
+      spanS: 40 * 86_400,
+      wallS: 8,
+      event: 3,
+      eventMetDays: 1758,
+      source:
+        'ESA release 29-1995 (https://sci.esa.int/web/ulysses/-/36863-pr-29-1995-ulysses-s-first-north-polar-pass): "maximum latitude of 80.2 degrees north of the Sun\'s equator on 31 July 1995"',
+    },
+    {
+      metS: 2034.0088 * 86_400,
+      view: 'milestone',
+      sight: 'comet_tail',
+      comet: 'hyakutake',
+      spanS: 40 * 86_400,
+      wallS: 8,
+      event: 4,
+      source:
+        'ESA (https://www.esa.int/Newsroom/Press_Releases/Ulysses_feels_the_brush_of_a_comet_s_tail): "on 1 May 1996, Ulysses flew through the tail of comet Hyakutake", the longest comet tail ever recorded',
+    },
+  ],
+  // Batch 2 (boards 18-21, approved 2026-12-10). MET from each launch as Deep Space Chronicle gives
+  // it; the mission files log the days rounded, so each beat names its event's day.
+  'venera-13': [
+    {
+      metS: 121.912 * 86_400,
+      view: 'landed',
+      spanS: 0,
+      wallS: 0,
+      event: 1,
+      eventMetDays: 122,
+      source:
+        'NASA SP-2002-4524, Deep Space Chronicle (NASA History): launch 1981-10-30 06:04 UTC, touchdown 1982-03-01 03:57:21 UTC, 127 minutes on the surface against a planned 32, the first colour pictures of the surface; NASA NSSDCA image captions.',
+    },
+  ],
+  // The balloon from entry to its last signal, 46.5 hours over 8 screen seconds, then Halley.
+  'vega-1': [
+    {
+      // The span runs from the balloon's entry (177.6973) to its last signal (179.636), the moment a
+      // third in: beatSpan puts a third of the span before it.
+      metS: (177.6973 + (179.636 - 177.6973) / 3) * 86_400,
+      view: 'milestone',
+      sight: 'balloon',
+      spanS: (179.636 - 177.6973) * 86_400,
+      wallS: 8,
+      event: 1,
+      eventMetDays: 178,
+      source:
+        "NASA TM-88516 (the Vega team): the first balloon in another planet's atmosphere, 46.5 hours and about 11,600 km; PDS Vega 1 balloon catalogue (entry 1985-06-11 02:06:10 and last signal 06-13 00:38 Earth-received, less the 5.7-minute light time from Horizons; the terminator crossed 1985-06-12 12:20 UT); NASA SP-2002-4524, Deep Space Chronicle (NASA History).",
+    },
+    {
+      metS: 445.9192 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 2,
+      eventMetDays: 446,
+      source:
+        'NASA SP-2002-4524, Deep Space Chronicle (NASA History): Halley closest approach 1986-03-06 07:20:06 UTC at 8,889 km, more than 500 pictures; Nature 321, 259 (1986).',
+    },
+  ],
+  'vega-2': [
+    {
+      metS: 175.7409 * 86_400,
+      view: 'landed',
+      spanS: 0,
+      wallS: 0,
+      event: 1,
+      eventMetDays: 176,
+      source:
+        'NASA SP-2002-4524, Deep Space Chronicle (NASA History): launch 1984-12-21 09:13:52 UTC, touchdown in Aphrodite Terra 1985-06-15 03:00:50 UTC, 57 minutes on the surface; NASA TM-88516 (Surkov et al.): an anorthosite-troctolite rock, the first sample of the highlands.',
+    },
+  ],
+  giotto: [
+    {
+      metS: 254.5276 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 1,
+      eventMetDays: 255,
+      source:
+        'NASA NSSDCA (1985-056A); ESA: Halley closest approach 1986-03-14 00:03:02 UTC at 596 km, the first close images of a comet nucleus; a dust impact set the craft spinning seconds before.',
+    },
+    {
+      metS: 1826.0255 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 2,
+      eventMetDays: 1826,
+      source:
+        'ESA Giotto overview; NTRS 19910068135: the Earth gravity assist on 1990-07-02 (day only; the beat is set at noon), 22,730 km above the cloud tops, the first deep-space craft to return to Earth for one.',
+    },
+    {
+      metS: 2565.1713 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 3,
+      eventMetDays: 2565,
+      source:
+        'ESA (sci.esa.int): Grigg-Skjellerup 1992-07-10 15:30 UTC at 100-200 km, "the closest ever cometary flyby", the first craft at two comets; NASA SP-2002-4524, Deep Space Chronicle (NASA History).',
+    },
+  ],
+  // Batch 3 (boards 22-25, 2026-12-10). Times at the craft from the PDS and NSSDCA records, the
+  // Cassini Tour Events Summary (NASA PDS, reconstructed), ESA and NASA; where only a time as
+  // received on Earth is published, the source says so. In-orbit moments play in their own scene
+  // (fly-moon-pass-view.ts).
+  galileo: [
+    {
+      metS: 741.2382 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 3,
+      eventMetDays: 741,
+      source:
+        'NASA PDS Galileo mission catalogue: Gaspra closest approach 1991-10-29T22:36:59; Galileo End of Mission press kit (JPL, 2003): "the first spacecraft ever to encounter an asteroid", 1,601 km.',
+    },
+    {
+      metS: 1409.9868 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 5,
+      eventMetDays: 1410,
+      source:
+        'NASA PDS Galileo mission catalogue: Ida closest approach 1993-08-28T16:35:00; Galileo End of Mission press kit: Dactyl, "the first asteroid known to have a natural satellite".',
+    },
+    {
+      // 16 to 22 July 1994, the moment a third in.
+      metS: (1731.2958 + 2) * 86_400,
+      view: 'milestone',
+      spanS: 6 * 86_400,
+      wallS: 8,
+      event: 6,
+      eventMetDays: 1731.2958,
+      source:
+        'Galileo End of Mission press kit: "the only observation platform with a direct view of the comet\'s impact area on Jupiter\'s far side"; the impacts ran 16-22 July 1994.',
+    },
+    {
+      metS: 2093.5507 * 86_400,
+      view: 'milestone',
+      spanS: 86_400,
+      wallS: 6,
+      event: 7,
+      eventMetDays: 2094,
+      source:
+        'Galileo Jupiter Arrival press kit (JPL): "Probe release July 12, 1995 11:07 p.m. PDT", 06:07 UTC on 13 July as received on Earth.',
+    },
+    {
+      metS: 2241.0361 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      planet: 'jupiter',
+      moon: 'io',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 8,
+      eventMetDays: 2241.0361,
+      source:
+        'NSSDCA Galileo arrival timeline (time at the craft, EST): "12:46 p.m. Orbiter flyby of Io", 17:46 UTC; the press kit gives 897 km.',
+    },
+    {
+      // The probe's descent ends with the signal lost under its parachute (galileo.json).
+      metS: 2241.2158 * 86_400 + 3691,
+      view: 'landed',
+      spanS: 0,
+      wallS: 0,
+      event: 9,
+      eventMetDays: 2242,
+      source:
+        'NSSDCA Galileo arrival timeline: "5:04 p.m. Probe entry and data relay" (EST at the craft), 22:04 UTC; entry 22:04:43.8 UT in the descent profile (PDS).',
+    },
+    {
+      metS: 2241.3146 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 9,
+      eventMetDays: 2242,
+      source:
+        'NSSDCA Galileo arrival timeline: "7:27 p.m. Ignition of Galileo main engine (49 minute duration) to insert into Jovian orbit", 00:27 UTC on 1995-12-08; End of Mission press kit: the first spacecraft to orbit an outer planet.',
+    },
+    {
+      metS: 2443.566 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      planet: 'jupiter',
+      moon: 'ganymede',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 10,
+      eventMetDays: 2443.566,
+      source:
+        'NSSDCA Galileo G1 timeline: "06:29 Ganymede closest approach" (UTC at the craft), 835 km altitude; JPL release 1996-07-10: Ganymede "possesses its own magnetosphere".',
+    },
+    {
+      metS: 2682.0062 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      planet: 'jupiter',
+      moon: 'europa',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 11,
+      eventMetDays: 2682.0062,
+      source:
+        'NSSDCA Galileo E6 timeline: 1997-02-20 17:03 UTC, about 587 km; JPL release, April 1997: Europa "had, and may still have, a very thin ice crust covering either liquid water or slush".',
+    },
+    {
+      metS: 5086.0854 * 86_400,
+      view: 'milestone',
+      sight: 'plunge',
+      planet: 'jupiter',
+      spanS: 3 * 3600,
+      wallS: 7,
+      event: 12,
+      eventMetDays: 5086.0854,
+      source:
+        'JPL end-of-mission release (2003-09-21): "disintegrated in the planet\'s dense atmosphere at 11:57 a.m. Pacific Daylight Time" (18:57 UTC at the craft); press kit: 48.2 km/s.',
+    },
+  ],
+  cassini: [
+    {
+      metS: 2431.4514 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      planet: 'saturn',
+      moon: 'phoebe',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 5,
+      eventMetDays: 2431.4514,
+      source:
+        'Cassini Tour Events Summary, 180628RU reconstructed (NASA PDS): "PHOEBE 2004-163T19:33 ... 2068.1 km flyby".',
+    },
+    {
+      metS: 2450.6868 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 6,
+      eventMetDays: 2451,
+      source:
+        'ESA (sci.esa.int, approach and arrival): "Saturn Orbit Insertion burn start" 01:12 UTC on 2004-07-01, a 96-minute burn after the ring-plane crossing at 00:47 (the plan; time at the craft).',
+    },
+    {
+      metS: 2627.7201 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      planet: 'saturn',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 7,
+      eventMetDays: 2627.7201,
+      source:
+        'ESA (Huygens probe separation): "On 25 December 2004 at 02:00 UTC the Spin/Eject Device (SED) separated Huygens from Cassini".',
+    },
+    {
+      metS: 2648.1217 * 86_400,
+      view: 'landed',
+      spanS: 0,
+      wallS: 0,
+      event: 8,
+      eventMetDays: 2648.1217,
+      source:
+        'ESA (Titan surface landing): "the first probe to land on an object in the outer Solar System", descent 2 h 27 min 50 s; touchdown 11:38:11 UTC in the huygens.json profile.',
+    },
+    {
+      metS: 2829.4667 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      planet: 'saturn',
+      moon: 'enceladus',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 9,
+      eventMetDays: 2829.4667,
+      source:
+        'Cassini Tour Events Summary: "ENCELADUS 2005-195T19:55 ... 166.3 km flyby"; NASA: "a huge cloud of water vapor over the area -- and relatively warm fractures in the crust".',
+    },
+    {
+      metS: 3201.6542 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      planet: 'saturn',
+      moon: 'titan',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 10,
+      eventMetDays: 3201.6542,
+      source:
+        'Cassini Tour Events Summary: "T16 TITAN 2006-203T00:25 ... 949.9 km flyby"; NASA: lakes "as small as 0.6 miles (1 kilometer) wide".',
+    },
+    {
+      metS: 7133.0139 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      planet: 'saturn',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 11,
+      eventMetDays: 7133.0139,
+      source:
+        'Cassini Tour Events Summary: "Periapse 2017-116T09:03 ... R = 1.047 Rs"; NASA: 22 dives between Saturn and its rings, "a feat never before attempted by any spacecraft".',
+    },
+    {
+      metS: 7271.4312 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      planet: 'saturn',
+      moon: 'titan',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 12,
+      eventMetDays: 7271.4312,
+      source:
+        'Cassini Tour Events Summary: "TITAN 2017-254T19:04 ... 119732.7 km flyby"; End of Mission press kit: the final, distant Titan flyby, "the goodbye kiss".',
+    },
+    {
+      metS: 7275.0757 * 86_400,
+      view: 'milestone',
+      sight: 'plunge',
+      planet: 'saturn',
+      spanS: 3 * 3600,
+      wallS: 7,
+      event: 13,
+      eventMetDays: 7275.0757,
+      source:
+        'Cassini Tour Events Summary: "END OF MISSION 2017-258T10:32 ... Loss of S band carrier" (time at the craft); NASA: the signal was received at Earth at 7:55 a.m. EDT.',
+    },
+  ],
+  juno: [
+    {
+      metS: 1795.4535 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 2,
+      eventMetDays: 1796,
+      source:
+        'NASA release 16-071: the 35-minute burn "began on time at 8:18 p.m. PDT", 03:18 UTC on 2016-07-05 as received on Earth; NSSDCA: a 53.5-day polar orbit.',
+    },
+    {
+      metS: 1848.8507 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      planet: 'jupiter',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 3,
+      eventMetDays: 1848.8507,
+      source:
+        'NASA photojournal PIA21034: closest approach on 2016-08-27 at 12:50 UTC (JPL\'s 13:44 UTC is 54 minutes of light time later); JPL: the first pass with "its entire suite of science instruments activated", 4,200 km.',
+    },
+    {
+      metS: 3594.0215 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      planet: 'jupiter',
+      moon: 'ganymede',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 4,
+      eventMetDays: 3594.0215,
+      source:
+        'EGU24-10142 (Greathouse et al.): "Ganymede during PJ34 at 16:56 UTC on 7 June 2021"; NASA: 1,038 km, the closest since Galileo in May 2000.',
+    },
+    {
+      metS: 4072.716 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      planet: 'jupiter',
+      moon: 'europa',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 5,
+      eventMetDays: 4072.716,
+      source:
+        'NASA: "On Thursday, Sept. 29, at 2:36 a.m. PDT" (09:36 UTC, probably as received on Earth); JPL after the flyby: 352 km.',
+    },
+    {
+      metS: 4565.058 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      planet: 'jupiter',
+      moon: 'io',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 6,
+      eventMetDays: 4565.058,
+      source:
+        'SwRI abstract: Io "scheduled to occur at 17:48:35 UTC on 3 Feb. 2024", about 1,500 km; NASA: the closest any spacecraft had come to Io in over 20 years (with the pass of 30 December 2023, which has no published time).',
+    },
+  ],
+  juice: [
+    {
+      metS: 493.3757 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 1,
+      eventMetDays: 493,
+      source:
+        'ESA Science Programme: "The closest approach to the Moon was at 23:15 CEST on 19 August" (21:15 UTC), 750 km; the first lunar-Earth flyby.',
+    },
+    {
+      metS: 494.4042 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 1,
+      eventMetDays: 493,
+      source:
+        'ESA Science Programme: Earth "just over 24 hours later at 23:56 CEST on 20 August" (21:56 UTC), 6,840 km.',
+    },
+    {
+      metS: 869.7181 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 2,
+      eventMetDays: 870,
+      source:
+        'ESA operations: "Juice will pass its closest point to Venus at 07:28 CEST on Sunday, 31 August" (05:28 UTC); "Juice\'s Venus flyby was a success!".',
+    },
+    {
+      metS: 934.4903 * 86_400,
+      view: 'milestone',
+      sight: 'comet_tail',
+      comet: '3i-atlas',
+      spanS: 6 * 86_400,
+      wallS: 8,
+      event: 3,
+      eventMetDays: 934.4903,
+      source:
+        'ESA operations: observations from 2 to 25 November 2025; "The closest approach was on 4 November at about 0.4 AU (roughly 60 million km)" (day only).',
+    },
+  ],
+  // Batch 4 (2026-12-10). MET from launch: Rosetta 2004-03-02 07:17 UT (ESA), New Horizons
+  // 2006-01-19 19:00 UTC (NASA), Dawn 2007-09-27 11:34 UTC (JPL), Hayabusa2 2014-12-03 04:22:04
+  // UTC (JAXA). Where a source gives only a time received on Earth, the source says so.
+  rosetta: [
+    {
+      metS: 367.6196 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 1,
+      eventMetDays: 367,
+      source:
+        'ESA press release: "at 22:09:14 GMT, Rosetta passed above the Pacific Ocean just west of Mexico at an altitude of 1954.74 km" (2005-03-04).',
+    },
+    {
+      metS: 1089.7758 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 2,
+      eventMetDays: 1090,
+      source:
+        'ESA (sci.esa.int, Rosetta Mars swing-by): closest approach "at approximately 01:54 UT", 250 km; ESOC\'s timeline gives 02:57 CET at the craft, three minutes later (unresolved).',
+    },
+    {
+      metS: 1351.5697 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 3,
+      eventMetDays: 1351,
+      source:
+        'ESA Rosetta status report: "The time of closest approach was 20:57:22.964 UTC on 13 November", 5294.852 km.',
+    },
+    {
+      metS: 1648.4729 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 4,
+      eventMetDays: 1648,
+      source:
+        'ESA Rosetta status report no. 104: "flyby on the evening of 5 September 2008 at 18:38 UTC", 800.7 km.',
+    },
+    {
+      metS: 2082.0199 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 5,
+      eventMetDays: 2082,
+      source:
+        'NSSDCA (ESA release 2009-11-13): "at exactly 08:45:40 CET ... at an altitude of 2481 km".',
+    },
+    {
+      metS: 2321.3527 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 6,
+      eventMetDays: 2321,
+      source:
+        'ESA Rosetta status report no. 141: "at 15:44:57 UTC, Rosetta successfully flew past asteroid (21) Lutetia at a distance of 3160 km".',
+    },
+    {
+      metS: 2654.2889 * 86_400,
+      view: 'milestone',
+      spanS: 86_400,
+      wallS: 5,
+      event: 7,
+      eventMetDays: 2654.2889,
+      source:
+        'ESA operations: hibernation, 2011-06-08; loss of radio contact at 14:13 UT, "as expected" (ground or craft time not stated).',
+    },
+    {
+      metS: 3611.459 * 86_400,
+      view: 'milestone',
+      spanS: 86_400,
+      wallS: 5,
+      event: 8,
+      eventMetDays: 3611.459,
+      source:
+        'ESA press release: the wake-up signal was "received by both NASA\'s Goldstone and Canberra ground stations at 18:18 GMT" (time received on Earth).',
+    },
+    {
+      metS: 3809.0715 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      moon: '67p',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 9,
+      eventMetDays: 3809,
+      source:
+        'ESA operations: the last rendezvous burn started 09:00 GMT at the craft on 2014-08-06, Rosetta 100 km from the comet.',
+    },
+    {
+      metS: (3907.3451 - 192 / 86_400) * 86_400 + 2137,
+      view: 'landed',
+      spanS: 0,
+      wallS: 0,
+      event: 10,
+      eventMetDays: 3907.3451,
+      source:
+        'ESA, "Three touchdowns for Rosetta\'s lander": "touched the surface at 15:34, 17:25 and 17:32 GMT (comet time...)".',
+    },
+    {
+      metS: 4180.7819 * 86_400,
+      view: 'milestone',
+      sight: 'comet_tail',
+      comet: '67p',
+      spanS: 6 * 86_400,
+      wallS: 8,
+      event: 11,
+      eventMetDays: 4180.7819,
+      source:
+        'ESA, "Rosetta\'s big day in the Sun": "The exact moment of perihelion occurred at 02:03 GMT ... within 186 million km of the Sun".',
+    },
+    {
+      metS: 4595.1407 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      moon: '67p',
+      spanS: 3 * 3600,
+      wallS: 7,
+      event: 12,
+      eventMetDays: 4595.1407,
+      source:
+        'ESA Rosetta blog (2016-12-15): last measurement at the comet 10:39:34 UT; "11:19:37 UT in ESA\'s mission control, Rosetta\'s signal flat-lin[ed]".',
+    },
+  ],
+  'new-horizons': [
+    {
+      metS: 404.4465 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 1,
+      eventMetDays: 405,
+      source:
+        'NASA release 07-055: "New Horizons came within 1.4 million miles of Jupiter at 12:43 a.m. EST" (2007-02-28).',
+    },
+    {
+      metS: 3140.2944 * 86_400,
+      view: 'milestone',
+      spanS: 86_400,
+      wallS: 5,
+      event: 2,
+      eventMetDays: 3140.2944,
+      source:
+        "JHUAPL release 2014-08-25: New Horizons crossed Neptune's orbit at 10:04 p.m. EDT on 25 August (02:04 UTC on the 26th).",
+    },
+    {
+      metS: 3462.7014 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 3,
+      eventMetDays: 3463,
+      source:
+        'NASA APOD 2015-07-14: "the time of closest approach being at 11:50 UT (7:50 am EDT)", about 12,500 km.',
+    },
+    {
+      metS: 4729.4396 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 4,
+      eventMetDays: 4730,
+      source:
+        'NASA: closest approach to Arrokoth at 12:33 a.m. EST on 2019-01-01 (05:33 UTC), about 3,500 km.',
+    },
+  ],
+  dawn: [
+    {
+      metS: 509.5375 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 1,
+      eventMetDays: 510,
+      source:
+        'Rayman (Planetary Society, Dawn journal): "reaching that lowest altitude at 4:27:58 pm PST on February 17" (00:27:58 UTC on the 18th), 542 km.',
+    },
+    {
+      metS: 1387.7264 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 2,
+      eventMetDays: 1388,
+      source:
+        'JPL Dawn journal: "Around 10:00 pm PDT on July 15 ... the protoplanet\'s gravity could take hold of it"; JPL: "the precise time this milestone occurred is unknown".',
+    },
+    {
+      metS: 1804.7861 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      moon: 'vesta',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 3,
+      eventMetDays: 1805,
+      source:
+        'JPL release: "Dawn departed from Vesta at about 11:26 p.m. PDT on Sept. 4 (2:26 a.m. EDT on Sept. 5)".',
+    },
+    {
+      metS: 2717.0451 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      moon: 'ceres',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 5,
+      eventMetDays: 2717.53,
+      source:
+        'JPL release: captured by Ceres at 4:39 a.m. PST on 2015-03-06 (12:39 UTC), about 61,000 km; the first craft to orbit a dwarf planet.',
+    },
+  ],
+  hayabusa2: [
+    {
+      metS: 365.2403 * 86_400,
+      view: 'flyby',
+      spanS: 0,
+      wallS: 0,
+      event: 1,
+      eventMetDays: 365,
+      source:
+        'JAXA release 2015-12-03: closest to Earth "at 7:08 p.m. (JST) ... at an altitude of about 3,090 km" (10:08 UTC).',
+    },
+    {
+      metS: 1301.8423 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      moon: 'ryugu',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 2,
+      eventMetDays: 1302,
+      source:
+        'JAXA release 2018-06-27: "The confirmation of the Hayabusa2 rendezvous made at 9:35 a.m. (JST)" (00:35 UTC), 20 km from Ryugu.',
+    },
+    {
+      metS: 1387.9888 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      moon: 'ryugu',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 3,
+      eventMetDays: 1387.9888,
+      source:
+        'JAXA (hayabusa2.jaxa.jp, 2018-09-22): MINERVA-II1 released 13:06 JST (04:06 UTC) on 2018-09-21; "the world\'s first rover ... to land on the surface of an asteroid".',
+    },
+    {
+      metS: 1399.8995 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      moon: 'ryugu',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 4,
+      eventMetDays: 1399.8995,
+      source:
+        'DLR, MASCOT operational sequence: "At an altitude of 51 metres above Ryugu, a bolt released ... ejected MASCOT", 01:57:21 UTC on 2018-10-03.',
+    },
+    {
+      metS: 1541.75 * 86_400 + 1322,
+      view: 'landed',
+      spanS: 0,
+      wallS: 0,
+      event: 5,
+      eventMetDays: 1541.75,
+      source:
+        'JAXA press material 2019-03-05: touchdown "February 22, 2019, 07:29:10 ... JST onboard time" (22:29:10 UTC on the 21st).',
+    },
+    {
+      metS: 1583.8986 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      moon: 'ryugu',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 6,
+      eventMetDays: 1583.8986,
+      source:
+        'JAXA (hayabusa2.jaxa.jp): the Small Carry-on Impactor separated at 10:56 JST onboard (01:56 UTC) on 2019-04-05.',
+    },
+    {
+      metS: 1680.8638 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      moon: 'ryugu',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 7,
+      eventMetDays: 1680.8638,
+      source:
+        'JAXA release 2019-07-11: "touchdown occurred at 10:06 JST at the onboard time" (01:06 UTC), 60 cm from the target centre.',
+    },
+    {
+      metS: 1805.8631 * 86_400,
+      view: 'milestone',
+      sight: 'moon_pass',
+      moon: 'ryugu',
+      spanS: 6 * 3600,
+      wallS: 6,
+      event: 8,
+      eventMetDays: 1806,
+      source:
+        'JAXA release 2019-11-13: departure "on November 13, 2019 at 10:05 JST (onboard time)" (01:05 UTC).',
     },
   ],
   bepicolombo: [
@@ -487,12 +1382,13 @@ export function flybyBeatAt(id: string, metDays: number): FlightBeat | null {
 /** The beat /fly's own page plays at mission day `metDays` (a flyby's slow passage, a cislunar
  *  view, a cruise milestone), or null: while one plays, the page is a clean frame. */
 export function frameBeatAt(id: string, metDays: number): FlightBeat | null {
+  // A milestone holds its moment for hours or days; a flyby's slow passage spans 24 days, and
+  // would hide Galileo's Io pass, seven hours before orbit insertion.
   return (
-    flybyBeatAt(id, metDays) ??
     beatAt(
       flightBeats(id).filter((b) => b.view === 'whole_earth' || b.view === 'milestone'),
       metDays * 86_400,
-    )
+    ) ?? flybyBeatAt(id, metDays)
   );
 }
 

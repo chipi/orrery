@@ -102,6 +102,18 @@ markers (both sets) are hidden in these close frames. The milestone labels follo
 `src/lib/fly/fly-frame-projections.ts`: only the active event during a flyby or the cruise shot,
 no label at the hero beat, labels near a screen edge run inward.
 
+A beat (`src/lib/fly/flight-beats.ts` `frameBeatAt`) is a clean frame like the hero shot: no orbit
+or other diagram line (`hero-clean-frame.ts`), no launch or arrival ring, no milestone label. A
+beat's `sight` changes its shot: `over_pole` widens the look-back over the Sun's pole (Ulysses),
+`comet_tail` takes the side-on shot (`sideOnShot`) and draws the beat's comet, head and solar-wind
+ion tail (`fly-comet-tail.ts` over `src/lib/fly/comet-ion-tail.ts`), and `balloon` draws
+`fly-balloon-view.ts` in place of the cruise: Vega 1's balloon in Venus' clouds, night into day
+over the beat's span. `moon_pass` and `plunge` draw `fly-moon-pass-view.ts` in place of the cruise:
+an in-orbit moment of Galileo, Cassini or Juno (a moon passed close, the planet itself, or the
+craft falling into the clouds), as the cruise's planets are framed for the solar system. Ring
+systems are
+`fly-helio-rings.ts`: Saturn's, and Uranus' nine narrow rings on its IAU pole.
+
 ## Critical contract — `document.hidden` pause
 
 `docs/adr/TA.md` declares every 3D scene **must** pause its raf loop

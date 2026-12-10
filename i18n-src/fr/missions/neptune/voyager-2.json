@@ -15,7 +15,7 @@
       "type": "nominal"
     },
     {
-      "met": 4388,
+      "met": 4387.5599,
       "label": "APPROCHE LA PLUS PROCHE DE NEPTUNE",
       "note": "Survol de Neptune et de la grande lune Triton ; dernière rencontre planétaire du Grand Tour.",
       "type": "nominal"
@@ -37,6 +37,16 @@
       "met": 3079,
       "label": "Uranus — assistance gravitationnelle",
       "description": "Approche minimale de 81 500 km le 1986-01-24 — la seule visite d'Uranus par une sonde à ce jour. Révèle l'inclinaison axiale extrême de 98° de la planète, 10 nouvelles lunes et un champ magnétique incliné. La géométrie de Voyager 2 la fait traverser le plan des anneaux à 14,5 km/s ; l'effet de fronde doit ensuite infléchir la trajectoire d'environ 50° pour atteindre Neptune trois ans plus tard."
+    },
+    {
+      "met": 4387.7682,
+      "label": "Triton — survol",
+      "description": "1989-08-25, environ cinq heures après Neptune, à environ 40 000 km de la plus grande lune de Neptune. Triton avait la température de surface la plus basse de tous les corps naturels observés par Voyager, -235 °C, une surface jeune et des geysers actifs projetant de la matière vers le ciel."
+    },
+    {
+      "met": 15051.896,
+      "label": "Héliopause — vers l'espace interstellaire",
+      "description": "2018-11-05. Voyager 2 a franchi la limite extérieure de l'héliosphère, deuxième objet fabriqué par l'humain à atteindre l'espace entre les étoiles."
     }
   ]
 }

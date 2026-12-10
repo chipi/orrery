@@ -96,10 +96,22 @@
         "description": "Closest approach 81,500 km on 1986-01-24 — the only spacecraft visit to Uranus to date. Reveals the planet's extreme 98° axial tilt, 10 new moons, and a tilted magnetic field. Voyager 2's geometry takes it through the ring plane at 14.5 km/s; the slingshot then has to bend the trajectory ~50° to reach Neptune three years later."
       },
       {
-        "met_days": 4388,
+        "met_days": 4387.5599,
         "type": "flyby",
         "label": "Neptune — flyby + Triton probe",
         "description": "Closest approach 4,950 km above Neptune's cloud tops on 1989-08-25 — closer than any other Voyager planet pass and the only spacecraft visit to Neptune ever. Five hours later flies past Triton at 40,000 km, imaging active nitrogen geysers on the moon's nitrogen-ice surface. With no remaining planetary target, the geometry bends the trajectory ~48° below the ecliptic; Voyager 2 crossed the heliopause on 2018-11-05."
+      },
+      {
+        "met_days": 4387.7682,
+        "type": "flyby",
+        "label": "Triton — flyby",
+        "description": "1989-08-25, about five hours after Neptune, about 40,000 km from Neptune's largest moon. Triton had the lowest surface temperature of any natural body Voyager observed, -235 °C, a young surface and active geysers spewing material skyward."
+      },
+      {
+        "met_days": 15051.896,
+        "type": "milestone",
+        "label": "Heliopause — into interstellar space",
+        "description": "2018-11-05. Voyager 2 crossed the outer edge of the heliosphere, the second human-made object to reach the space between the stars."
       }
     ],
     "interplanetary_profile": {

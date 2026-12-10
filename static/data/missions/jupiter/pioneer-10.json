@@ -68,10 +68,22 @@
         "description": "Cape Canaveral, 1972-03-03. The first spacecraft launched on a trajectory to escape the solar system — Pioneer 10's primary objective was to prove a probe could survive the asteroid belt crossing and Jupiter's radiation environment. NASA Ames managed the program; engineered by TRW."
       },
       {
+        "met_days": 134.4243,
+        "type": "milestone",
+        "label": "Asteroid belt — the first crossing",
+        "description": "1972-07-15. Pioneer 10 entered the main asteroid belt, the first spacecraft to do so. No one knew whether a craft could cross it without being hit; Pioneer 10 came out unscathed on 1973-02-15."
+      },
+      {
         "met_days": 641,
         "type": "flyby",
         "label": "Jupiter — first encounter",
         "description": "Closest approach 132,252 km from Jupiter's cloud tops on 1973-12-04 at 02:26 UTC (the evening of 3 December in the US) — the first spacecraft ever to fly past the giant planet. Survived the previously-untested radiation belts, mapped the magnetosphere, returned the first close-up imagery, and gained enough energy from Jupiter's gravity to escape the solar system. Last signal received 2003-01-23 from 80 AU."
+      },
+      {
+        "met_days": 4119.4243,
+        "type": "milestone",
+        "label": "Beyond the planets — past Neptune's orbit",
+        "description": "1983-06-13. Pioneer 10 crossed the orbit of Neptune, the first human-made object to go beyond Neptune. Pluto was then inside Neptune's orbit, so no planet lay farther out."
       }
     ],
     "interplanetary_profile": {

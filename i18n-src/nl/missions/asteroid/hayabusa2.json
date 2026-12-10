@@ -49,5 +49,27 @@
       "note": "Gepland rendez-vous met een snel roterende asteroïde (1998 KY26).",
       "type": "info"
     }
+  ],
+  "flight_events": [
+    {
+      "met": 1387.9888,
+      "label": "MINERVA-II1: rovers op een planetoïde",
+      "description": "2018-09-21. Hayabusa2 zette twee kleine huppelrovers uit op Ryugu: de eerste rovers die op het oppervlak van een planetoïde landden."
+    },
+    {
+      "met": 1399.8995,
+      "label": "MASCOT landt",
+      "description": "2018-10-03. Uitgezet op 51 m boven Ryugu, kwam de Duits-Franse lander MASCOT op het oppervlak neer en werkte daar ongeveer 17 uur."
+    },
+    {
+      "met": 1583.8986,
+      "label": "Een kunstmatige krater",
+      "description": "2019-04-05. Hayabusa2 zette zijn Small Carry-on Impactor uit; 40 minuten later vuurde zijn lading een koperen projectiel op Ryugu af, dat een krater groef en materiaal van onder het oppervlak blootlegde."
+    },
+    {
+      "met": 1680.8638,
+      "label": "Tweede landing",
+      "description": "2019-07-11. Hayabusa2 raakte de grond naast zijn kunstmatige krater, 60 cm van het middelpunt van het doel, om materiaal te verzamelen dat uit de ondergrond was weggeslingerd."
+    }
   ]
 }

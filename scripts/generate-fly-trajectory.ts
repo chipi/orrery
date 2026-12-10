@@ -9,7 +9,9 @@
  * - a labelled waypoint per launch, flyby of a body /fly knows (labelToPlanetId) and arrival;
  * - unlabelled cruise points between them, going round the Sun prograde: radius interpolated,
  *   angle advanced by the whole turns a coasting craft at that radius would make in the time
- *   (so Mercury-resonant legs loop, short legs do not).
+ *   (so Mercury-resonant legs loop, short legs do not);
+ * - when the film runs on past the last flyby (flyPathDays: a beat's slow passage), the coast on
+ *   from it, to the minute the film ends.
  * Output: static/data/fly-trajectories/<id>.json — /fly only; /explore's roster is unchanged.
  *
  *   npx tsx scripts/generate-fly-trajectory.ts <id>…
@@ -193,7 +195,19 @@ for (const id of process.argv.slice(2)) {
   // ellipse can't reach (Giotto's Halley, e = 0.97).
   const rp = SUN_PERIHELION_AU[id];
   const tail = horizonsTail(id);
-  if (!rp && !tail && (anchors.length < 2 || anchors[anchors.length - 1].met < arrMet - 2)) {
+  // A path whose film runs on past its last flyby (a beat's slow passage, flight-beats.ts) coasts
+  // on from it: Giotto past Grigg-Skjellerup, Vega 1 past Halley.
+  const lastAnchor = anchors[anchors.length - 1];
+  const runOn =
+    !rp && !tail && anchors.length >= 2 && !lastAnchor.stays && arrMet - lastAnchor.met <= 30
+      ? arrMet - lastAnchor.met
+      : 0;
+  if (
+    !rp &&
+    !tail &&
+    !runOn &&
+    (anchors.length < 2 || anchors[anchors.length - 1].met < arrMet - 2)
+  ) {
     console.log(`${id}: skipped (${anchors.length} anchors, last at MET ${anchors.at(-1)?.met})`);
     continue;
   }
@@ -291,6 +305,52 @@ for (const id of process.argv.slice(2)) {
       const met = last.met + ((arrMet - last.met) * j) / n;
       const p = leg(met);
       waypoints.push({ date: iso(dep, met), x: +p.x.toFixed(4), y: 0, z: +p.z.toFixed(4) });
+    }
+  }
+  if (runOn > 1) {
+    // Coast on from the path's end on a two-body orbit about the Sun: the velocity from the last
+    // two samples, leapfrog in quarter days. A comet's pull does not bend the path.
+    const metOf = (w: Waypoint) =>
+      (Date.parse(w.date.length > 10 ? w.date : `${w.date}T00:00:00Z`) -
+        Date.parse(`${dep}T00:00:00Z`)) /
+      86400000;
+    const [a, b] = waypoints.slice(-2);
+    const h = metOf(b) - metOf(a);
+    const p = { x: b.x, y: b.z, z: b.y };
+    const v = { x: (b.x - a.x) / h, y: (b.z - a.z) / h, z: (b.y - a.y) / h };
+    const GM = 2.9591220828559115e-4; // AU^3/day^2, the Sun (IAU 2015 nominal)
+    const acc = () => {
+      const r = Math.hypot(p.x, p.y, p.z);
+      const k = -GM / r ** 3;
+      return { x: k * p.x, y: k * p.y, z: k * p.z };
+    };
+    // The path's last point is the film's end to the minute: /fly runs the samples over exactly
+    // flyPathDays, and a day-rounded end shifted every encounter.
+    const start = metOf(b);
+    let g = acc();
+    for (let met = start, next = start + 2; met < arrMet - 1e-9;) {
+      const dt = Math.min(0.25, arrMet - met);
+      v.x += (g.x * dt) / 2;
+      v.y += (g.y * dt) / 2;
+      v.z += (g.z * dt) / 2;
+      p.x += v.x * dt;
+      p.y += v.y * dt;
+      p.z += v.z * dt;
+      g = acc();
+      v.x += (g.x * dt) / 2;
+      v.y += (g.y * dt) / 2;
+      v.z += (g.z * dt) / 2;
+      met += dt;
+      const last = met >= arrMet - 1e-9;
+      if ((met >= next - 1e-9 && met <= arrMet - 1) || last) {
+        waypoints.push({
+          date: last ? isoAt(dep, arrMet) : iso(dep, Math.round(met)),
+          x: +p.x.toFixed(4),
+          y: +p.z.toFixed(4),
+          z: +p.y.toFixed(4),
+        });
+        next += 2;
+      }
     }
   }
   if (tail) {

@@ -38,5 +38,12 @@
       "type": "info"
     }
   ],
-  "vehicle_stage": "étages supérieurs IUS + PAM-S"
+  "vehicle_stage": "étages supérieurs IUS + PAM-S",
+  "flight_events": [
+    {
+      "met": 2034.0088,
+      "label": "À travers la queue de la comète Hyakutake",
+      "description": "1996-05-01. Ulysses a traversé la queue de la comète Hyakutake, par hasard : la plus longue queue de comète jamais enregistrée."
+    }
+  ]
 }

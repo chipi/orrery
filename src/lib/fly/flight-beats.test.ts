@@ -14,10 +14,12 @@ import {
   frameBeatAt,
   lensFovDeg,
   beatCaptionEvent,
+  beatEventFor,
   narrowAngleAt,
   NARROW_ANGLE_CUT,
 } from './flight-beats';
 import { readFileSync } from 'node:fs';
+import { BALLOON_TERMINATOR_F } from '$lib/three/fly-balloon-view';
 import { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
 
 describe('flight beats', () => {
@@ -74,6 +76,82 @@ describe('flight beats', () => {
     expect(frameBeatAt('voyager-1', 4545 - 14)).toBeNull();
     expect(frameBeatAt('voyager-1', 8000)).toBeNull();
     expect(frameBeatAt('voyager-1', 17971.428)?.event).toBe(6);
+  });
+
+  it('the iconic outer-planet missions caption each beat with its own event, within a day', () => {
+    const files: Record<string, string> = {
+      'pioneer-10': 'jupiter/pioneer-10',
+      'pioneer-11': 'saturn/pioneer-11',
+      'voyager-2': 'neptune/voyager-2',
+      ulysses: 'sun/ulysses',
+      'venera-13': 'venus/venera-13',
+      'vega-1': 'venus/vega-1',
+      'vega-2': 'venus/vega-2',
+      giotto: 'comet/giotto',
+      galileo: 'jupiter/galileo',
+      cassini: 'saturn/cassini',
+      juno: 'jupiter/juno',
+      juice: 'jupiter/juice',
+    };
+    for (const [id, file] of Object.entries(files)) {
+      const events = JSON.parse(readFileSync(`static/data/missions/${file}.json`, 'utf8')).flight
+        .events as { met_days: number; type: string; label: string }[];
+      const asListed = events.map((e) => ({ met: e.met_days, label: e.label }));
+      for (const b of flightBeats(id)) {
+        const e = beatEventFor(b, asListed);
+        expect(e, `${id} ${b.metS / 86_400}`).toBe(asListed[b.event]);
+        // A polar pass is captioned from the pass's start; every other beat is on its event's day.
+        if (b.eventMetDays == null || Math.abs(b.eventMetDays - b.metS / 86_400) < 1)
+          expect(Math.abs(e!.met - b.metS / 86_400), id).toBeLessThan(1);
+      }
+    }
+    expect(flightBeats('pioneer-10').map((b) => b.view)).toEqual([
+      'milestone',
+      'flyby',
+      'milestone',
+    ]);
+    expect(flightBeats('ulysses').filter((b) => b.view === 'milestone')).toHaveLength(3);
+  });
+
+  it("Galileo's Io pass, seven hours before orbit insertion, plays in its own scene", () => {
+    const io = frameBeatAt('galileo', 2241.04)!;
+    expect(io.sight).toBe('moon_pass');
+    expect(io.moon).toBe('io');
+    // Past the pass the insertion's flyby beat holds the frame.
+    expect(frameBeatAt('galileo', 2241.32)?.view).toBe('flyby');
+    // Every in-orbit beat names its planet; the plunges are the last beats.
+    for (const id of ['galileo', 'cassini', 'juno'])
+      for (const b of flightBeats(id))
+        if (b.sight === 'moon_pass' || b.sight === 'plunge') expect(b.planet, id).toBeTruthy();
+    expect(flightBeats('galileo').at(-1)?.sight).toBe('plunge');
+    expect(flightBeats('cassini').at(-1)?.sight).toBe('plunge');
+  });
+
+  it("Vega 1's balloon spans entry to last signal and crosses into day before its end", () => {
+    const b = frameBeatAt('vega-1', 178)!;
+    expect(b.sight).toBe('balloon');
+    const { from, to } = beatSpan(b);
+    expect(from / 86_400).toBeCloseTo(177.6973, 4);
+    expect(to / 86_400).toBeCloseTo(179.636, 4);
+    expect(frameBeatAt('vega-1', 177.69)).toBeNull();
+    expect(BALLOON_TERMINATOR_F).toBeGreaterThan(0.7);
+    expect(BALLOON_TERMINATOR_F).toBeLessThan(0.75);
+  });
+
+  it('Voyager 2 captions Neptune and Triton, five hours apart, each with its own event', () => {
+    const events = [
+      { met: 4387.5599, label: 'Neptune — flyby + Triton probe' },
+      { met: 4387.7682, label: 'Triton — flyby' },
+    ];
+    const neptune = frameBeatAt('voyager-2', 4387.56)!;
+    const triton = frameBeatAt('voyager-2', 4387.77)!;
+    expect(neptune.event).toBe(4);
+    expect(triton.event).toBe(5);
+    // Each names its day, so the caption is its own event.
+    expect(beatEventFor(triton, events)?.label).toBe('Triton — flyby');
+    // Neptune does too: the half-day caption window would reach Triton.
+    expect(beatEventFor(neptune, events)?.label).toMatch(/^Neptune/);
+    expect(beatCaptionEvent(events, neptune.metS / 86_400, 4387.56)?.label).toBe('Triton — flyby');
   });
 
   it('a beat on the page is a clean frame: flybys, the Blue Marble and milestones, not coast beats', () => {

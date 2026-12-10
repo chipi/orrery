@@ -49,9 +49,34 @@
       "description": "Máxima aproximação de 2.400 km do asteroide (243) Ida em 1993-08-28. Descoberta da minúscula lua de Ida, Dáctilo (1,4 km de diâmetro) — o primeiro sistema binário de asteroides confirmado. Mostrou que asteroides podem ter satélites estáveis, mudando os modelos de sua dinâmica."
     },
     {
+      "met": 1731.2958,
+      "label": "Shoemaker-Levy 9 — a única visão direta",
+      "description": "16–22 de julho de 1994. Fragmentos do cometa Shoemaker-Levy 9 atingiram o lado oculto de Júpiter. A Galileo, ainda a caminho, era a única plataforma de observação com visão direta da área do impacto."
+    },
+    {
       "met": 2094,
       "label": "Liberação da sonda",
       "description": "A sonda atmosférica da Galileo se separou cinco meses antes da chegada a Júpiter, em 1995-07-13, numa trajetória balística um pouco diferente, apontada para a atmosfera do planeta gigante. Ela não tinha propulsão — sua geometria de chegada foi definida inteiramente pela manobra de separação."
+    },
+    {
+      "met": 2241.0361,
+      "label": "Io — assistência gravitacional",
+      "description": "1995-12-07, 897 km. Horas antes da inserção orbital, a gravidade de Io deu à Galileo uma assistência rumo à sua captura em órbita ao redor de Júpiter."
+    },
+    {
+      "met": 2443.566,
+      "label": "Ganimedes — um campo magnético próprio",
+      "description": "1996-06-27, a 835 km da superfície. Os dados deste primeiro sobrevoo de Ganimedes mostraram que a lua tem sua própria magnetosfera: o primeiro satélite conhecido com campo magnético."
+    },
+    {
+      "met": 2682.0062,
+      "label": "Europa — água sob o gelo",
+      "description": "1997-02-20, 587 km. Imagens de jangadas de gelo quebradas nesta passagem levaram a equipe de imageamento a concluir que Europa tinha, e talvez ainda tenha, uma fina crosta de gelo sobre água líquida ou lama de gelo: parte das evidências de um oceano sob o gelo."
+    },
+    {
+      "met": 5086.0854,
+      "label": "Dentro de Júpiter — fim da missão",
+      "description": "2003-09-21. Com o propelente quase esgotado, a Galileo foi conduzida a Júpiter a 48,2 km/s e queimou na atmosfera, para que nunca pudesse contaminar Europa e seu possível oceano."
     }
   ]
 }

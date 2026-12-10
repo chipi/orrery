@@ -83,6 +83,12 @@
         "description": "Closest approach 2.3 million km from Jupiter on 2007-02-28. Used the encounter to test instruments and gain ~4 km/s of heliocentric velocity, cutting about three years off the cruise to Pluto. Bonus science: detailed atmospheric mapping, Io's volcanism, and the first imaging of the previously-unobserved Little Red Spot storm system."
       },
       {
+        "met_days": 3140.2944,
+        "type": "milestone",
+        "label": "Across Neptune's orbit",
+        "description": "2014-08-26, 02:04 UTC (10:04 pm EDT on 25 August). New Horizons crossed the orbit of Neptune about 25 years after Voyager 2's closest approach to the planet on 1989-08-25, the same calendar date in US Eastern time."
+      },
+      {
         "met_days": 3463,
         "type": "flyby",
         "label": "Pluto — first close encounter",

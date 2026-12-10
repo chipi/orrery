@@ -49,5 +49,27 @@
       "note": "Rendez-vous prévu avec l'astéroïde en rotation rapide (1998 KY26).",
       "type": "info"
     }
+  ],
+  "flight_events": [
+    {
+      "met": 1387.9888,
+      "label": "MINERVA-II1 : des rovers sur un astéroïde",
+      "description": "2018-09-21. Hayabusa2 a largué deux petits rovers sauteurs sur Ryugu : les premiers rovers à se poser à la surface d'un astéroïde."
+    },
+    {
+      "met": 1399.8995,
+      "label": "MASCOT se pose",
+      "description": "2018-10-03. Largué à 51 m au-dessus de Ryugu, l'atterrisseur franco-allemand MASCOT est arrivé à la surface et y a fonctionné environ 17 heures."
+    },
+    {
+      "met": 1583.8986,
+      "label": "Un cratère artificiel",
+      "description": "2019-04-05. Hayabusa2 a largué son Small Carry-on Impactor ; 40 minutes plus tard, sa charge a tiré un projectile de cuivre sur Ryugu, creusant un cratère qui a mis à nu des matériaux du sous-sol."
+    },
+    {
+      "met": 1680.8638,
+      "label": "Second contact avec le sol",
+      "description": "2019-07-11. Hayabusa2 a touché la surface à côté de son cratère artificiel, à 60 cm du centre de la cible, pour recueillir de la matière éjectée du sous-sol."
+    }
   ]
 }

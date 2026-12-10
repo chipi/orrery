@@ -38,5 +38,12 @@
       "type": "info"
     }
   ],
-  "vehicle_stage": "bovenste trappen IUS + PAM-S"
+  "vehicle_stage": "bovenste trappen IUS + PAM-S",
+  "flight_events": [
+    {
+      "met": 2034.0088,
+      "label": "Door de staart van komeet Hyakutake",
+      "description": "1996-05-01. Ulysses vloog bij toeval door de staart van komeet Hyakutake: de langste komeetstaart ooit geregistreerd."
+    }
+  ]
 }

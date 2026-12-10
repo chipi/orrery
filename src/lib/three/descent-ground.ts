@@ -48,10 +48,12 @@ const LOOK: Record<GroundBody, GroundLook> = {
     rockColor: 0x6a4130,
     waterMask: false,
   },
+  // The thick air stops the small impactors, so the plains carry no small craters: lava flows
+  // and their dark mottling instead.
   venus: {
-    craters: 60,
-    relief: 0.6,
-    patch: [-0.3, -0.3, -0.25],
+    craters: 0,
+    relief: 0.7,
+    patch: [-0.5, -0.5, -0.45],
     ripples: 0,
     rocks: 90,
     rockColor: 0x6b5a45,

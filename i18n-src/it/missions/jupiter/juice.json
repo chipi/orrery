@@ -35,6 +35,11 @@
   ],
   "flight_events": [
     {
+      "met": 934.4903,
+      "label": "3I/ATLAS — una cometa interstellare",
+      "description": "Novembre 2025. Juice osservò la cometa interstellare 3I/ATLAS dal 2 al 25 novembre; il suo massimo avvicinamento alla cometa fu il 4 novembre, a circa 0,4 UA (circa 60 milioni di km)."
+    },
+    {
       "met": 1263,
       "label": "Terra n. 2 — fionda gravitazionale",
       "description": "Settembre 2026. Fornisce energia per il terzo tratto della crociera verso Giove."

@@ -49,5 +49,27 @@
       "note": "Rendezvous pianificato con l'asteroide in rotazione veloce (1998 KY26).",
       "type": "info"
     }
+  ],
+  "flight_events": [
+    {
+      "met": 1387.9888,
+      "label": "MINERVA-II1: rover su un asteroide",
+      "description": "2018-09-21. Hayabusa2 rilasciò due piccoli rover saltellanti su Ryugu: i primi rover a posarsi sulla superficie di un asteroide."
+    },
+    {
+      "met": 1399.8995,
+      "label": "MASCOT atterra",
+      "description": "2018-10-03. Rilasciato a 51 m sopra Ryugu, il lander franco-tedesco MASCOT scese sulla superficie e vi lavorò per circa 17 ore."
+    },
+    {
+      "met": 1583.8986,
+      "label": "Un cratere artificiale",
+      "description": "2019-04-05. Hayabusa2 rilasciò il suo Small Carry-on Impactor; 40 minuti dopo la sua carica sparò un proiettile di rame contro Ryugu, scavando un cratere che portò allo scoperto materiale da sotto la superficie."
+    },
+    {
+      "met": 1680.8638,
+      "label": "Secondo contatto con il suolo",
+      "description": "2019-07-11. Hayabusa2 toccò il suolo accanto al suo cratere artificiale, a 60 cm dal centro del bersaglio, per raccogliere materiale lanciato fuori dal sottosuolo."
+    }
   ]
 }

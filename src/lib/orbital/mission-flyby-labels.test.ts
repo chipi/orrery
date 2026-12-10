@@ -106,6 +106,7 @@ const NON_PLANET_LABEL_PATTERNS = [
   /\bceres\b/i, // Dwarf-planet target (Dawn) — same rationale as Pluto.
   /\bphobos\b|\bdeimos\b/i, // Martian moons (MMX, future Mars-moon missions).
   /\btitan\b/i, // Saturn's moon (Huygens EDL) — closest-planet → Saturn at runtime.
+  /\btriton\b/i, // Neptune's moon (Voyager 2): an encounter body on Neptune's moon ring.
   /mathilde|\beros\b/i, // Named asteroids (NEAR Shoemaker: 253 Mathilde flyby, 433 Eros orbit + landing).
   // OSIRIS-REx sample-collection event "TAG — Touch-and-Go sample
   // collection" — the body is implicit (Bennu) but the label doesn't
@@ -123,6 +124,9 @@ const NON_PLANET_LABEL_PATTERNS = [
   // An L2 orbit insertion (Roman, W14): the flight ends in its own Earth-centred transfer view,
   // never the planet-composed cruise camera.
   /\bL2\b/,
+  // The in-orbit passes of Galileo, Cassini and Juno (batch 3): their beats play in the moon-pass
+  // scene (fly-moon-pass-view.ts), not the planet-composed flyby camera.
+  /^(?:Io|Europa|Ganymede|Enceladus|Phoebe|Perijove 1|Grand Finale) —/,
 ];
 
 describe('mission flyby-label corpus', () => {

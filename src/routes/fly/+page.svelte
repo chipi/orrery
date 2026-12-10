@@ -49,6 +49,8 @@
     flyDestinationOf,
     flyHudTargetAt,
     landingDay,
+    landsMidFilm,
+    orbitInsertionDay,
   } from '$lib/fly-mission-apply';
   import { resolveRocketHandoff } from '$lib/plan/rocket-handoff';
   import {
@@ -353,6 +355,13 @@
   let frameBeat = $derived.by(() =>
     flyAct === 'cruise' ? frameBeatAt(mission.id ?? '', met) : null,
   );
+  /** A beat drawn in its own scene (the balloon, a moon or small body, a plunge): the cruise's
+   *  trajectory markers have no place over it. */
+  let ownSceneBeat = $derived(
+    frameBeat?.sight === 'balloon' ||
+      frameBeat?.sight === 'moon_pass' ||
+      frameBeat?.sight === 'plunge',
+  );
   let launchSepBeat = $derived.by(
     () =>
       flyAct === 'ascent' &&
@@ -375,6 +384,9 @@
     if (rise != null) return missionEvents.find((e) => Math.abs(e.met - rise) < 0.01) ?? null;
     const b = frameBeat;
     if (!b || b.event < 0) return null;
+    // A beat that names its event's day takes that event, not a later one in reach (Triton,
+    // 5 hours after a Neptune the mission file logs on the rounded day).
+    if (b.eventMetDays != null) return beatEventFor(b, missionEvents);
     return beatCaptionEvent(missionEvents, b.metS / 86_400, met);
   });
 
@@ -931,8 +943,17 @@
   function handleTouchdown() {
     const b = descentProfile?.body;
     const sid = descentProfile?.siteId;
+    const landed = landingDay(mission, arcTimeline, b);
     if ((b === 'moon' || b === 'mars' || b === 'venus') && sid) {
       void goto(localHref(`/${b}?site=${sid}&from=descent`));
+    } else if (b !== 'earth' && landed < arcTimeline.arr_day - 1) {
+      // A probe inside a film that runs on (Galileo's into Jupiter, Huygens onto Titan): the cruise
+      // resumes past the landing, the way a lunar film resumes after its way home.
+      wayHomeDone = true;
+      simDay = landed + 0.001;
+      camSnapUntil = performance.now() + 300;
+      dispatchPhase({ type: 'returnComplete' });
+      isPlaying = true;
     } else {
       // Earth re-entry has no surface-explore route — the reducer routes touchdown
       // by descentBody: earth → the recovery card; anything else stays put (the
@@ -2149,25 +2170,24 @@
   );
   /** A few-day cislunar flight gets a one-day insertion window, not the cruise's five. */
   let oiWindowDays = $derived(isMoonMission ? OI_WINDOW_DAYS_CISLUNAR : OI_WINDOW_DAYS);
+  /** The capture burn's day: the film's end, or its own beat when the film runs on in orbit. */
+  let oiDay = $derived(orbitInsertionDay(mission, arcTimeline));
   let oiBeatActive = $derived(
     !!orbitInsertion &&
       isOrbitInsertionBeatActive({
         showLaunch,
         showDescent,
         simDay,
-        arrDay: arcTimeline.arr_day,
+        arrDay: oiDay,
         windowDays: oiWindowDays,
       }),
   );
   /** Burn firing — the last half of the window into arrival (the retro burn). */
   let oiFiring = $derived(
-    !!orbitInsertion &&
-      isOrbitInsertionFiring({ simDay, arrDay: arcTimeline.arr_day, windowDays: oiWindowDays }),
+    !!orbitInsertion && isOrbitInsertionFiring({ simDay, arrDay: oiDay, windowDays: oiWindowDays }),
   );
   /** Approach → capture burn → on orbit. */
-  let oiStage = $derived(
-    orbitInsertionStage({ simDay, arrDay: arcTimeline.arr_day, windowDays: oiWindowDays }),
-  );
+  let oiStage = $derived(orbitInsertionStage({ simDay, arrDay: oiDay, windowDays: oiWindowDays }));
   /** The engine that fired the capture burn, when sourced (null: callout only). */
   let oiBurn = $derived(orbitInsertion ? orbitInsertionBurn(mission.id) : null);
 
@@ -3082,6 +3102,13 @@
         coastMetDays = days;
         isPlaying = false;
       };
+      // Descent seek, paused (seconds from the start of the descent act): storyboards render
+      // landed frames without playing the whole descent on a CPU renderer.
+      window.__flyDescentT = (t: number) => {
+        if (!Number.isFinite(t) || t < 0) return;
+        descentT = Math.min(descentDurationS, t);
+        isPlaying = false;
+      };
       window.__flySetSimDay = (met: number) => {
         if (!Number.isFinite(met) || met < 0) return;
         simDay = mission.timeline.dep_day + met;
@@ -3519,6 +3546,7 @@
         return descentDue({
           simDay,
           landingDay: landingDay(mission, arcTimeline, missionDescentProfile?.body),
+          lateBy: landsMidFilm(mission.id) ? 2 : undefined,
           arrDay: arcTimeline.arr_day,
           wayHomeDone,
           hasSplashdown: splashdownProfile != null && !splashdownActive,
@@ -4032,7 +4060,7 @@
 {:else if showDescent && descentProfile && descentDossier}
   {#await loadDescentScene() then { default: DescentScene }}
     <DescentScene
-      landedActions={splashdownActive
+      landedActions={splashdownActive || landsMidFilm(mission.id)
         ? undefined
         : returnProfile
           ? landedActions
@@ -4433,7 +4461,7 @@
        phaseMarkerScreens). Hidden when the mission has no
        phase-marker pipeline (no Moon cislunar nor Mars heliocentric
        trajectory + events). -->
-  {#if hasPhaseMarkers && phaseMarkerScreens.length > 0 && !inCinematicHeldBeat}
+  {#if hasPhaseMarkers && phaseMarkerScreens.length > 0 && !inCinematicHeldBeat && !ownSceneBeat}
     <div
       class="phase-markers-overlay"
       data-testid="phase-markers-overlay"
@@ -4460,7 +4488,7 @@
        arrival). Lens-gated like FD itself: showFlightDirector mirrors
        the Science Lens, so the markers and the banner appear together.
        Hidden in 2D mode for now (heliocentric projection only). -->
-  {#if showFlightDirector && view === '3d' && fdPhaseMarkerScreens.length > 0 && !inCinematicHeldBeat}
+  {#if showFlightDirector && view === '3d' && fdPhaseMarkerScreens.length > 0 && !inCinematicHeldBeat && !frameBeat}
     <div
       class="fd-phase-markers-overlay"
       data-testid="fd-phase-markers-overlay"

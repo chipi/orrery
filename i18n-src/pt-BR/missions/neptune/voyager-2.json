@@ -15,7 +15,7 @@
       "type": "nominal"
     },
     {
-      "met": 4388,
+      "met": 4387.5599,
       "label": "MAIOR APROXIMAÇÃO DE NETUNO",
       "note": "Sobrevôo de Netuno e da grande lua Tritão; último encontro planetário do Grand Tour.",
       "type": "nominal"
@@ -37,6 +37,16 @@
       "met": 3079,
       "label": "Urano — assistência gravitacional",
       "description": "Máxima aproximação de 81.500 km em 1986-01-24 — a única visita de uma nave a Urano até hoje. Revela a inclinação axial extrema do planeta, de 98°, 10 novas luas e um campo magnético inclinado. A Voyager 2 cruza o plano dos anéis a 14,5 km/s; o efeito estilingue então precisa curvar a trajetória cerca de 50° para chegar a Netuno três anos depois."
+    },
+    {
+      "met": 4387.7682,
+      "label": "Tritão — sobrevoo",
+      "description": "1989-08-25, cerca de cinco horas depois de Netuno, a cerca de 40.000 km da maior lua de Netuno. Tritão tinha a menor temperatura de superfície de qualquer corpo natural observado pela Voyager, -235 °C, uma superfície jovem e gêiseres ativos lançando material para o céu."
+    },
+    {
+      "met": 15051.896,
+      "label": "Heliopausa — rumo ao espaço interestelar",
+      "description": "2018-11-05. A Voyager 2 cruzou a borda externa da heliosfera, o segundo objeto feito pelo ser humano a alcançar o espaço entre as estrelas."
     }
   ]
 }

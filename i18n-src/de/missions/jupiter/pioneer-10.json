@@ -21,5 +21,17 @@
       "type": "nominal"
     }
   ],
-  "vehicle_stage": "dritte Stufe TE-364-4 (Star-37E)"
+  "vehicle_stage": "dritte Stufe TE-364-4 (Star-37E)",
+  "flight_events": [
+    {
+      "met": 134.4243,
+      "label": "Asteroidengürtel — die erste Durchquerung",
+      "description": "1972-07-15. Pioneer 10 trat in den Hauptgürtel der Asteroiden ein, als erstes Raumfahrzeug überhaupt. Niemand wusste, ob ein Fahrzeug ihn durchqueren konnte, ohne getroffen zu werden; Pioneer 10 kam am 1973-02-15 unbeschädigt wieder heraus."
+    },
+    {
+      "met": 4119.4243,
+      "label": "Jenseits der Planeten — hinter der Neptunbahn",
+      "description": "1983-06-13. Pioneer 10 kreuzte die Bahn des Neptun, das erste menschengemachte Objekt jenseits des Neptun. Pluto lag damals innerhalb der Neptunbahn, sodass kein Planet weiter draußen lag."
+    }
+  ]
 }

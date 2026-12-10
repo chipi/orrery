@@ -5,6 +5,7 @@ import { describe, it, expect } from 'vitest';
 import {
   expandDescentProfile,
   hasDescentProfile,
+  loadDescentProfile,
   loadDescentProfileFile,
   DESCENT_MISSION_IDS,
   type RawDescentProfile,
@@ -36,6 +37,16 @@ describe('hasDescentProfile gate', () => {
     expect(hasDescentProfile('voyager1')).toBe(false);
     expect(hasDescentProfile(undefined)).toBe(false);
     expect(hasDescentProfile(null)).toBe(false);
+  });
+  it("Cassini plays Huygens' descent", async () => {
+    expect(hasDescentProfile('cassini')).toBe(true);
+    const asked: string[] = [];
+    const fetchFn = (async (url: string) => {
+      asked.push(url);
+      return new Response(null, { status: 404 });
+    }) as unknown as typeof fetch;
+    await loadDescentProfile('cassini', fetchFn);
+    expect(asked).toEqual(['/data/descent-profiles/huygens.json']);
   });
 });
 

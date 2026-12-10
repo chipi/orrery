@@ -759,8 +759,12 @@ export const DESCENT_MISSION_IDS = new Set<string>([
 
 /** True when a mission plays a descent act (has a hand-authored profile). */
 export function hasDescentProfile(missionId: string | undefined | null): boolean {
-  return missionId != null && DESCENT_MISSION_IDS.has(missionId);
+  return missionId != null && (DESCENT_MISSION_IDS.has(missionId) || missionId in DESCENT_OF);
 }
+
+/** A mission whose descent is another's profile: Cassini carried ESA's Huygens to Titan, and its
+ *  film plays Huygens' descent on the day of the landing. */
+const DESCENT_OF: Readonly<Record<string, string>> = { cassini: 'huygens' };
 
 /** Minimal fail-closed shape check for a loaded thin profile. */
 function isValidRaw(d: unknown): d is RawDescentProfile {
@@ -792,7 +796,7 @@ export async function loadDescentProfile(
   baseUrl = '',
 ): Promise<DescentProfile | null> {
   if (!hasDescentProfile(missionId)) return null;
-  return loadDescentProfileFile(missionId, fetchFn, baseUrl);
+  return loadDescentProfileFile(DESCENT_OF[missionId!] ?? missionId, fetchFn, baseUrl);
 }
 
 /**

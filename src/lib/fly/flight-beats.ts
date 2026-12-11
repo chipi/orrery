@@ -1062,15 +1062,8 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       source:
         'ESA (https://www.esa.int/Science_Exploration/Space_Science/BepiColombo): first Mercury flyby 2021-10-01, 23:34 UTC, 199 km',
     },
-    {
-      metS: 2954 * 86_400,
-      view: 'flyby',
-      spanS: 0,
-      wallS: 0,
-      event: 10,
-      source:
-        'ESA, Latest updates: BepiColombo\'s arrival at Mercury (https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury): "On 21 November, starting at 18:24 UTC, BepiColombo entered orbit around Mercury". Science review 2026-12-03',
-    },
+    // No beat at the orbit insertion: it is the film's last day, where the closing fade would
+    // black it out; the arrival's own capture-burn shot shows the craft at Mercury.
   ],
   'vostok-1': [
     {

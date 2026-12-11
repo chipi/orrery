@@ -41,11 +41,11 @@ describe('flight beats', () => {
     }
   });
 
-  it('BepiColombo captions four flybys, each on its own mission event, over the slow passage', () => {
+  it('BepiColombo captions three flybys, each on its own mission event, over the slow passage', () => {
     const events = JSON.parse(readFileSync('static/data/missions/mercury/bepicolombo.json', 'utf8'))
       .flight.events as { met_days: number; type: string }[];
     const beats = flightBeats('bepicolombo');
-    expect(beats.map((b) => b.metS / 86_400)).toEqual([538, 1025, 1077, 2954]);
+    expect(beats.map((b) => b.metS / 86_400)).toEqual([538, 1025, 1077]);
     for (const b of beats) {
       expect(b.view).toBe('flyby');
       expect(events[b.event].met_days).toBe(b.metS / 86_400);

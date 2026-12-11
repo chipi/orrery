@@ -847,7 +847,14 @@
   const loadDescentScene = () => (descentScene ??= import('$lib/components/DescentScene.svelte'));
   const loadCoastScene = () => (coastScene ??= import('$lib/components/CoastScene.svelte'));
   $effect(() => {
-    if (descentProfile) void loadDescentScene().catch(dataLoadFailed);
+    if (descentProfile) {
+      void loadDescentScene().catch(dataLoadFailed);
+      // The ground texture too: built when the descent opened, it stopped the film for about a second.
+      const body = descentProfile.body;
+      void import('$lib/three/descent-ground')
+        .then((g) => (g.hasGroundDetail(body) ? g.prepareGroundTexture(body) : undefined))
+        .catch(dataLoadFailed);
+    }
     if (earthCoast) void loadCoastScene().catch(dataLoadFailed);
   });
   function startDeploy(): boolean {

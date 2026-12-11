@@ -105,8 +105,16 @@ function rng(seed: number): () => number {
   };
 }
 
+/** Rows per step of the texture's work: about a millisecond of a phone's main thread each. */
+const ROWS_PER_STEP = 32;
+
 /** Tileable value noise, `cells` lattice cells across the N-px tile, summed over octaves. */
-function fbm(N: number, baseCells: number, octaves: number, rand: () => number): Float32Array {
+function* fbm(
+  N: number,
+  baseCells: number,
+  octaves: number,
+  rand: () => number,
+): Generator<void, Float32Array> {
   const out = new Float32Array(N * N);
   let amp = 1;
   let total = 0;
@@ -133,6 +141,7 @@ function fbm(N: number, baseCells: number, octaves: number, rand: () => number):
         const b = lat[yb + xa] + (lat[yb + xb] - lat[yb + xa]) * sx;
         out[y * N + x] += (a + (b - a) * sy) * amp;
       }
+      if (y % ROWS_PER_STEP === ROWS_PER_STEP - 1) yield;
     }
     total += amp;
     amp *= 0.5;
@@ -141,14 +150,16 @@ function fbm(N: number, baseCells: number, octaves: number, rand: () => number):
   return out;
 }
 
-/** R: relief (fbm + bowl-and-rim craters), G: patches + ejecta halos, B: ripples. Tiles in x and y. */
-export function makeGroundTexture(body: GroundBody): THREE.Texture | null {
-  if (typeof document === 'undefined') return null;
+const GROUND_TEX_PX = 1024;
+
+/** The ground texture's RGBA bytes, computed in steps (one `yield` between each).
+ *  R: relief (fbm + bowl-and-rim craters), G: patches + ejecta halos, B: ripples. Tiles in x and y. */
+export function* groundTextureSteps(body: GroundBody): Generator<void, Uint8ClampedArray> {
   const look = LOOK[body];
-  const N = 1024;
+  const N = GROUND_TEX_PX;
   const rand = rng(body.length * 7919 + body.charCodeAt(0));
-  const h = fbm(N, 4, 6, rand);
-  const g = fbm(N, 3, 3, rand);
+  const h = yield* fbm(N, 4, 6, rand);
+  const g = yield* fbm(N, 3, 3, rand);
   const stampAt = (cx: number, cy: number, r: number, depth: number) => {
     const reach = Math.ceil(r * 1.9);
     for (let dy = -reach; dy <= reach; dy++) {
@@ -173,6 +184,7 @@ export function makeGroundTexture(body: GroundBody): THREE.Texture | null {
     // power-law radii: many small, few large
     const r = 3 + 70 * Math.pow(rand(), 3.2);
     stampAt((rand() * N) | 0, (rand() * N) | 0, r, 0.18 + 0.1 * rand());
+    if (n % 25 === 24) yield;
   }
   const data = new Uint8ClampedArray(N * N * 4);
   for (let y = 0; y < N; y++) {
@@ -190,7 +202,68 @@ export function makeGroundTexture(body: GroundBody): THREE.Texture | null {
       data[i * 4 + 2] = rip * 255;
       data[i * 4 + 3] = 255;
     }
+    if (y % ROWS_PER_STEP === ROWS_PER_STEP - 1) yield;
   }
+  return data;
+}
+
+const prepared = new Map<GroundBody, Uint8ClampedArray>();
+const inFlight = new Map<GroundBody, Generator<void, Uint8ClampedArray>>();
+const pending = new Map<GroundBody, Promise<void>>();
+
+/** Runs the body's remaining steps to the end (or all of them) and keeps the bytes. */
+export function groundTextureBytes(body: GroundBody): Uint8ClampedArray {
+  let bytes = prepared.get(body);
+  if (bytes) return bytes;
+  const it = inFlight.get(body) ?? groundTextureSteps(body);
+  inFlight.delete(body);
+  for (let r = it.next(); ; r = it.next())
+    if (r.done) {
+      bytes = r.value;
+      break;
+    }
+  prepared.set(body, bytes);
+  return bytes;
+}
+
+const later = (fn: () => void): void => {
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 250 });
+  else setTimeout(fn, 0);
+};
+
+/** Computes the body's ground texture a few milliseconds at a time while the cruise plays, so the
+ *  descent does not open on a second of blocked main thread (a phone at 4x CPU throttle, 2026-12-11). */
+export function prepareGroundTexture(body: GroundBody, budgetMs = 6): Promise<void> {
+  if (prepared.has(body)) return Promise.resolve();
+  let done = pending.get(body);
+  if (done) return done;
+  const it = groundTextureSteps(body);
+  inFlight.set(body, it);
+  done = new Promise<void>((resolve) => {
+    const slice = () => {
+      // The descent opened first and finished the work itself.
+      if (inFlight.get(body) !== it) return resolve();
+      const end = performance.now() + budgetMs;
+      for (let r = it.next(); ; r = it.next()) {
+        if (r.done) {
+          inFlight.delete(body);
+          prepared.set(body, r.value);
+          return resolve();
+        }
+        if (performance.now() >= end) break;
+      }
+      later(slice);
+    };
+    later(slice);
+  }).finally(() => pending.delete(body));
+  pending.set(body, done);
+  return done;
+}
+
+export function makeGroundTexture(body: GroundBody): THREE.Texture | null {
+  if (typeof document === 'undefined') return null;
+  const N = GROUND_TEX_PX;
+  const data = groundTextureBytes(body);
   const cv = document.createElement('canvas');
   cv.width = cv.height = N;
   const ctx = cv.getContext('2d');

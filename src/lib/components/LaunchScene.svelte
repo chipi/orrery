@@ -40,7 +40,7 @@
     type TowerCatchLanding,
   } from '$lib/three/booster-return-timing';
   import { page } from '$app/state';
-  import { resolveQualitySync } from '$lib/quality/quality-tier';
+  import { earthDayMap, resolveQualitySync } from '$lib/quality/quality-tier';
   import { resolveLaunchGround } from '$lib/three/launch-ground';
   import LaunchTelemetry from '$lib/components/LaunchTelemetry.svelte';
   import FlightPlan from '$lib/components/FlightPlan.svelte';
@@ -561,6 +561,7 @@
   onMount(() => {
     const w = container.clientWidth;
     const h = container.clientHeight;
+    const quality = resolveQualitySync(page.url);
 
     // ?debug=1 pad-calibration overrides: let a developer swing the launch
     // site, texture-seam offset, downrange yaw, and launcher model from the URL
@@ -578,7 +579,7 @@
 
     sceneObj = createAscentScene({
       aspect: w / h,
-      earthDayUrl: `${base}/textures/4k_earth_daymap.jpg`,
+      earthDayUrl: `${base}/textures/${earthDayMap(quality)}_earth_daymap.jpg`,
       earthNightUrl: `${base}/textures/2k_earth_nightmap.jpg`,
       launchSite,
       lonTextureOffsetDeg: dbgNum('off'),
@@ -609,7 +610,6 @@
 
     // Hero IBL only on capable GPUs (high+); software-GL / weak renderers skip
     // the per-frame reflection cost. quality-tier.ts iblEnabled.
-    const quality = resolveQualitySync(page.url);
     ar = createAscentRenderer(container, sceneObj, {
       quality,
       iblEnabled: quality.iblEnabled,

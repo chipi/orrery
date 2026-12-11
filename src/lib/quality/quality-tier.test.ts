@@ -11,6 +11,7 @@ import {
   kickOffBackgroundDetect,
   __resetAutoTierCacheForTests,
   budgetPixelRatio,
+  earthDayMap,
 } from './quality-tier';
 
 // detect-gpu is dynamically imported inside detectAutoTier. A hoisted
@@ -257,5 +258,16 @@ describe('msaaSamples per tier', () => {
     expect(ALL_TIERS.map((t) => configFor(t).msaaSamples)).toEqual(
       ALL_TIERS.map((t) => (t === 'minimal' ? 0 : t === 'low' ? 2 : 4)),
     );
+  });
+});
+
+// The launch loaded the 4k Earth (a 1.4 MB JPEG) on every device; decoding and uploading it was
+// most of the 564-583 ms its opening frame took on a 4x-throttled phone profile (2026-12-11).
+describe('earthDayMap', () => {
+  it('takes the 4k map only on the tiers that draw at pixel ratio 2', () => {
+    expect(ALL_TIERS.filter((t) => earthDayMap(configFor(t)) === '4k')).toEqual([
+      'high',
+      'cinematic',
+    ]);
   });
 });

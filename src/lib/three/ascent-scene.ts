@@ -803,6 +803,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       stageTopRadius = Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2;
     }
   });
+  model.settle?.();
 
   // Payload — TWO forms (#2 / operator decision 2026-07-29): a compact STOWED
   // shroud while it rides the exposed stage (fairing gone → SECO), then the real

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { heroWhite, heroDark, heroMetal } from './hero-materials';
 import { stringerRoughness } from './launcher-detail';
+import { mergeStatic } from './merge-static';
 import type { LauncherLook, LauncherModel, StackOrbiter } from './launcher-models';
 import type { OrbiterLook } from './showcase/orbiter-stance';
 
@@ -201,11 +202,13 @@ export function buildShuttleStack(
 
   // ── Two SRBs (the strap-ons), centres 6.36 m off the tank's axis on ±x.
   const strapOnGroup = new THREE.Group();
+  const srbParts: THREE.Group[] = [];
   for (const sx of [-1, 1]) {
     const srb = new THREE.Group();
     srb.position.set(sx * 6.36 * s, 0, 0);
     const m = metres();
     srb.add(m);
+    srbParts.push(m);
     m.add(lathe(SRB_PROFILE, white));
     for (const y of SRB_JOINTS) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(1.885, 0.035, 6, 48), metal);
@@ -306,5 +309,9 @@ export function buildShuttleStack(
     // The tank parts from the orbiter's belly, between the tank wall and the belly (4.2 and 5.45 m
     // off the tank's axis), at mid-orbiter.
     stageSepAt: [0, (ORBITER_Y + 18) * s, 4.8 * s],
+    // Merged inside the groups no flame is added to; the orbiter's gear and doors stay pinned.
+    settle: () => {
+      for (const part of [et, ...srbParts, og]) mergeStatic(part, { intoPinned: true });
+    },
   };
 }

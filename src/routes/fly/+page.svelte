@@ -226,7 +226,7 @@
     hasDescentProfile,
   } from '$lib/physics/descent/descent-profile-registry';
   import {
-    integrateAscent,
+    ascentSummaryFor,
     payloadSeparationDelayFor,
     upperStageBurnEndFor,
     profileForMission,
@@ -442,7 +442,7 @@
       event,
     );
   }
-  let launchProfile = $state<LaunchProfile | null>(null);
+  let launchProfile = $state.raw<LaunchProfile | null>(null);
   // The launch's real instant + pad (light) and the director's debug data (?debug=1 Page tab).
   let launchInstant = $state<LaunchInstant | null>(null);
   // Seconds from SECO to spacecraft separation for the flown mission (plan L63).
@@ -2142,7 +2142,7 @@
   // from whichever phase is live, and the shared control writes back to the
   // right one. When no launch profile is loaded, the bar is the cruise-only
   // `arcProgress`, unchanged.
-  let launchSummaryFly = $derived(launchProfile ? integrateAscent(launchProfile) : null);
+  let launchSummaryFly = $derived(launchProfile ? ascentSummaryFor(launchProfile) : null);
   // Where the coast's clock starts on the mission's: a beat's sourced insertion time, else the
   // simulated ascent's SECO (the HUD ran that far behind the real MET).
   let coastInsertMetS = $derived(

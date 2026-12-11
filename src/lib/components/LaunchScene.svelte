@@ -48,7 +48,7 @@
   import { BOOSTER_LONG_LENS_CAPTION, launchCaption } from '$lib/fly/shot-captions';
   import AscentLosses from '$lib/components/AscentLosses.svelte';
   import {
-    integrateAscent,
+    ascentSummaryFor,
     landingsEndS,
     landingsFor,
     payloadSeparationDelayFor,
@@ -190,7 +190,7 @@
     typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('debug') === '1';
 
-  const summary: AscentSummary = $derived(integrateAscent(profile));
+  const summary: AscentSummary = $derived(ascentSummaryFor(profile));
   const duration = $derived(summary.totalDurationS);
   /** SECO itself; `duration` runs an engine-dark coast past it. */
   const secoT = $derived(secoTimeS(summary));

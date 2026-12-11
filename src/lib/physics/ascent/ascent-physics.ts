@@ -737,6 +737,17 @@ export interface AscentOptions {
   openLoop?: boolean;
 }
 
+const summaries = new WeakMap<LaunchProfile, AscentSummary>();
+
+/** `integrateAscent(profile)` with the default options, once per profile object: /fly's play bar
+ *  and LaunchScene read the same ascent, and integrating it twice stopped the launch's first frame.
+ *  A profile is never changed in place (a new one is a new object), so the summary stays valid. */
+export function ascentSummaryFor(profile: LaunchProfile): AscentSummary {
+  let s = summaries.get(profile);
+  if (!s) summaries.set(profile, (s = integrateAscent(profile)));
+  return s;
+}
+
 /**
  * Integrate a launch profile from the pad to orbit (or propellant
  * exhaustion / `maxTS`). Semi-implicit Euler in the launch plane; pitch

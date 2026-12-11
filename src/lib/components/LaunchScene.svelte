@@ -611,6 +611,7 @@
     // the per-frame reflection cost. quality-tier.ts iblEnabled.
     const quality = resolveQualitySync(page.url);
     ar = createAscentRenderer(container, sceneObj, {
+      quality,
       iblEnabled: quality.iblEnabled,
       bloom: quality.bloomEnabled
         ? {

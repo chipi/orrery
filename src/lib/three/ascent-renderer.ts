@@ -1,6 +1,7 @@
 /**
  * The broadcast-look post-processing renderer for Scene 0 (RFC-034 §7) — ACES
- * tone-map + film grain + vignette over any {@link FlightPhaseScene}. Owns the
+ * tone-map + film grain + vignette (on the tiers with post-processing, `actPipeline`) over any
+ * {@link FlightPhaseScene}. Owns the
  * renderer + composer + resize + dispose contract for the /fly launch pre-roll
  * (LaunchScene), keeping the pipeline (vignette values, forceContextLoss
  * teardown) in one place.
@@ -11,6 +12,7 @@
 
 import * as THREE from 'three';
 import { newWebGLRenderer } from '$lib/three/scene-renderer';
+import { resolveQualitySync, type QualityConfig } from '$lib/quality/quality-tier';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { FilmPass } from 'three/examples/jsm/postprocessing/FilmPass.js';
@@ -24,7 +26,8 @@ import { FisheyePass } from './fisheye-pass';
 
 export interface AscentRenderer {
   renderer: THREE.WebGLRenderer;
-  composer: EffectComposer;
+  /** Null on the tiers without post-processing (`actPipeline`). */
+  composer: EffectComposer | null;
   /** Re-fit renderer + composer to the container's current size + scene aspect. */
   resize: () => void;
   /** Render one composed frame, then an inset view over it when given (the booster-landing
@@ -66,10 +69,32 @@ export interface AscentRendererOptions {
   /** Bloom on the engine flames and the sun (W8 G5): the cruise's pass and tier values
    *  (quality-tier.ts). Absent = none, as on the tiers that skip post-processing. */
   bloom?: { strength: number; radius: number; threshold: number } | null;
+  /** The quality tier (pixel ratio, post stack). Default: the tier the page resolves. */
+  quality?: QualityConfig;
 }
 
 /** The lowest bloom threshold in the launch, return and descent (linear, before tone mapping). */
 const BLOOM_FLOOR = 2.5;
+
+export interface ActPipeline {
+  pixelRatio: number;
+  /** Draw through the post stack; without it the scene goes straight to the canvas, tone-mapped
+   *  by the renderer as the cruise does on the tiers without post-processing. */
+  composer: boolean;
+  film: boolean;
+  vignette: boolean;
+}
+
+/** How an act draws on a quality tier: the cruise's pixel-ratio rule and its post stack. A fisheye
+ *  shot needs the composer whatever the tier (its pass draws the shot). */
+export function actPipeline(q: QualityConfig, dpr: number, fisheye: boolean): ActPipeline {
+  return {
+    pixelRatio: Math.min(dpr, q.pixelRatioCap),
+    composer: q.postEnabled || fisheye,
+    film: q.postEnabled && q.filmGrainEnabled,
+    vignette: q.postEnabled && q.vignetteEnabled,
+  };
+}
 
 export function createAscentRenderer(
   container: HTMLElement,
@@ -79,10 +104,12 @@ export function createAscentRenderer(
   const w = container.clientWidth;
   const h = container.clientHeight;
 
+  const quality = opts.quality ?? resolveQualitySync(new URL(window.location.href));
+  const pipe = actPipeline(quality, window.devicePixelRatio, !!scene.fisheyeDeg);
   const renderer = newWebGLRenderer({ antialias: true }, container);
   // Engine flames carry a ground clipping plane (ascent-scene.ts).
   renderer.localClippingEnabled = true;
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+  renderer.setPixelRatio(pipe.pixelRatio);
   renderer.setSize(w, h);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -98,33 +125,44 @@ export function createAscentRenderer(
   }
   container.appendChild(renderer.domElement);
 
-  const composer = new EffectComposer(renderer);
-  composer.setSize(w, h);
+  const composer = pipe.composer || opts.bloom ? new EffectComposer(renderer) : null;
   const scenePass = new RenderPass(scene.scene, scene.camera);
-  composer.addPass(scenePass);
   // Only a scene with a fisheye shot pays for the pass; it draws its cube only while one runs.
   const fisheye = scene.fisheyeDeg
     ? new FisheyePass(scene.scene, scene.camera, () => scene.fisheyeDeg!())
     : null;
-  if (fisheye) composer.addPass(fisheye);
-  // Before the grain and vignette, so the glow is graded with the frame like the rest of it. The
-  // threshold sits above sunlit white paint: at the cruise's 0.92 a Falcon Heavy's hull in daylight
-  // bloomed into a white blob; only the flames and the sun should glow.
-  if (opts.bloom)
-    composer.addPass(
-      new UnrealBloomPass(
-        new THREE.Vector2(w, h),
-        opts.bloom.strength,
-        opts.bloom.radius,
-        Math.max(BLOOM_FLOOR, opts.bloom.threshold),
-      ),
-    );
-  composer.addPass(new FilmPass(0.1));
-  const vignette = new ShaderPass(VignetteShader);
-  vignette.uniforms['offset'].value = 0.95;
-  vignette.uniforms['darkness'].value = 1.0;
-  composer.addPass(vignette);
-  composer.addPass(new OutputPass());
+  if (composer) {
+    composer.setSize(w, h);
+    composer.addPass(scenePass);
+    if (fisheye) composer.addPass(fisheye);
+    // Before the grain and vignette, so the glow is graded with the frame like the rest of it. The
+    // threshold sits above sunlit white paint: at the cruise's 0.92 a Falcon Heavy's hull in
+    // daylight bloomed into a white blob; only the flames and the sun should glow.
+    if (opts.bloom)
+      composer.addPass(
+        new UnrealBloomPass(
+          new THREE.Vector2(w, h),
+          opts.bloom.strength,
+          opts.bloom.radius,
+          Math.max(BLOOM_FLOOR, opts.bloom.threshold),
+        ),
+      );
+    if (pipe.film) composer.addPass(new FilmPass(0.1));
+    if (pipe.vignette) {
+      const vignette = new ShaderPass(VignetteShader);
+      vignette.uniforms['offset'].value = 0.95;
+      vignette.uniforms['darkness'].value = 1.0;
+      composer.addPass(vignette);
+    }
+    composer.addPass(new OutputPass());
+  }
+  /** The frame of `s` through the post stack, or straight to the canvas without one. */
+  const drawFrame = (s: THREE.Scene, cam: THREE.Camera) => {
+    if (!composer) return renderer.render(s, cam);
+    scenePass.scene = s;
+    scenePass.camera = cam;
+    composer.render();
+  };
 
   return {
     renderer,
@@ -134,7 +172,7 @@ export function createAscentRenderer(
       const ch = container.clientHeight;
       scene.setAspect(cw / ch);
       renderer.setSize(cw, ch);
-      composer.setSize(cw, ch);
+      composer?.setSize(cw, ch);
     },
     render: (inset) => {
       // Stainless boosters are full metal: without an environment they render black. The inset
@@ -144,14 +182,12 @@ export function createAscentRenderer(
       if (inset?.full) {
         // A full-frame cut (the booster return) goes through the same passes as the launch, so it
         // gets the same glow, grain and vignette (W8 G5); drawn straight to the canvas it had none.
-        scenePass.scene = inset.scene;
-        scenePass.camera = inset.camera;
-        composer.render();
+        drawFrame(inset.scene, inset.camera);
         scenePass.scene = scene.scene;
         scenePass.camera = scene.camera;
         return;
       }
-      composer.render();
+      drawFrame(scene.scene, scene.camera);
       if (!inset || inset.rect.w < 2 || inset.rect.h < 2) return;
       const { x, y, w: iw, h: ih } = inset.rect;
       const bottom = container.clientHeight - (y + ih);
@@ -168,7 +204,7 @@ export function createAscentRenderer(
     },
     dispose: () => {
       fisheye?.dispose();
-      composer.dispose();
+      composer?.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
     },

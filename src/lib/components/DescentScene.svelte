@@ -325,6 +325,7 @@
     // Hero IBL and the sun shadow only on capable GPUs (high+); software-GL / weak renderers skip
     // the per-frame cost. quality-tier.ts iblEnabled, shadowMapSize.
     ar = createAscentRenderer(container, sceneObj, {
+      quality,
       iblEnabled: quality.iblEnabled,
       shadows: quality.shadowMapSize > 0,
       bloom: quality.bloomEnabled

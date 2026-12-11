@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { waitForHydration } from './_helpers/hydration';
+import { openScalePanel } from './_helpers/scale-panel';
 
 /**
  * UXD-021, slice C3 (HUD fixes). One scale-bar rule: a bar of constant pixel width (120 px, 64 px
@@ -54,6 +55,7 @@ async function openExplore(page: Page, query = '', path = '/explore') {
   await page.waitForFunction(() => typeof window.__exploreCameraState === 'function', null, {
     timeout: 45_000,
   });
+  await openScalePanel(page);
 }
 
 const panels = (page: Page) => page.locator('aside.panel');
@@ -218,6 +220,7 @@ test.describe('/explore scale strip: the label fits the box, and the strip clear
         for (const width of [1280, 700, 390]) {
           await page.setViewportSize({ width, height: 800 });
           await page.waitForTimeout(500);
+          await openScalePanel(page);
           const m = await page.evaluate(() => {
             const strip = document.querySelector('.scale-strip:not(.schematic)')!;
             const label = strip.querySelector('.scale-readout')!;
@@ -248,6 +251,8 @@ test.describe('/explore scale strip: the label fits the box, and the strip clear
       await checkInside('solar');
       await page.goto(`${prefix}/explore?goto=antares`);
       await waitForHydration(page);
+      await expect(page.locator('.scale-strip.neighborhood')).toBeAttached({ timeout: 45_000 });
+      await openScalePanel(page);
       await expect(
         page.locator('.scale-strip.neighborhood').locator('.scale-readout .primary'),
       ).toBeVisible({ timeout: 45_000 });

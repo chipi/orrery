@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { waitForHydration } from './_helpers/hydration';
+import { openScalePanel } from './_helpers/scale-panel';
 
 /**
  * The /explore scale panel (bottom right) is one layout on all eight levels: unit ladder, distance
@@ -39,6 +40,7 @@ test.describe('/explore scale panel — one layout on every level', () => {
     }) => {
       await page.goto(`/explore?context=${level.id}`);
       await waitForHydration(page);
+      await openScalePanel(page);
       const strip = page.locator('.scale-strip');
       await expect(strip).toBeVisible({ timeout: 45_000 });
       // A ?context= load passes through the levels on its way: wait for this level's strip.
@@ -76,12 +78,15 @@ test.describe('/explore scale panel — one layout on every level', () => {
       const order = await strip.evaluate((el) =>
         [...el.children].map((c) => c.className.split(' ')[0]),
       );
-      expect(order.slice(0, 4)).toEqual([
+      // A schematic level may add its comparison line right after the light time.
+      expect(order.filter((c) => c !== 'scale-light-line').slice(0, 4)).toEqual([
         'scale-ladder',
         'scale-readout',
         'scale-light',
         'scale-context',
       ]);
+      if (order.includes('scale-light-line'))
+        expect(order.indexOf('scale-light-line')).toBe(order.indexOf('scale-light') + 1);
       expect(order.at(-1)).toBe('scale-schematic-note');
       if (level.schematic) {
         await expect(strip.locator('.scale-readout .primary')).toHaveText(level.size!);
@@ -125,6 +130,7 @@ test.describe('/explore scale panel on a touch phone', () => {
     );
     await page.goto('/explore');
     await waitForHydration(page);
+    await openScalePanel(page);
     const strip = page.locator('.scale-strip');
     await expect(strip).toBeVisible({ timeout: 45_000 });
     await expect(page.locator('html')).toHaveAttribute('data-touch', /.*/);
@@ -145,6 +151,7 @@ test('at 360 px the unit ladder fits inside the panel in the longest-unit locale
   for (const locale of ['de', 'it', 'nl']) {
     await page.goto(`/${locale}/explore`);
     await waitForHydration(page);
+    await openScalePanel(page);
     const ladder = page.locator('.scale-strip .scale-ladder');
     await expect(ladder).toBeVisible({ timeout: 45_000 });
     const fit = await ladder.evaluate((el) => {

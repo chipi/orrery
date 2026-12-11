@@ -37,6 +37,7 @@ import {
 } from '$lib/fly/fly-frame-burn';
 import { ionThrusting } from '$lib/fly/ion-thrust';
 import { cruiseCovered } from '$lib/fly/cruise-cover';
+import { setLinePoints } from './line-buffer';
 import type { BurnConfig } from '$lib/fly/fly-frame-burn';
 import {
   clampToFrame,
@@ -2255,12 +2256,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           ? Math.max(0, Math.min(1, (bridge.simDay - bridge.arcTimeline.dep_day) / total))
           : 0;
       // Forward-arc sampler extracted to $lib/fly/fly-frame-coast (WS-B/B4).
-      const scenePositions = sampleForwardArc(bridge.outPts, t, SCALE_3D);
-      const geom = coastLine.geometry as THREE.BufferGeometry;
-      geom.setAttribute('position', new THREE.BufferAttribute(scenePositions, 3));
-      geom.attributes.position.needsUpdate = true;
-      geom.computeBoundingSphere();
-      coastLine.computeLineDistances();
+      setLinePoints(coastLine, sampleForwardArc(bridge.outPts, t, SCALE_3D));
     }
 
     if (gravArrowEarth.visible || gravArrowSun.visible) {
@@ -2712,10 +2708,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
             { x: vx, y: vy, z: vz },
             SCALE_CISLUNAR,
           );
-          cisCoastLine.geometry.dispose();
-          cisCoastLine.geometry = new THREE.BufferGeometry();
-          cisCoastLine.geometry.setAttribute('position', new THREE.BufferAttribute(verts, 3));
-          cisCoastLine.computeLineDistances();
+          setLinePoints(cisCoastLine, verts);
         }
 
         // Conics — classify the spacecraft's Earth-centric (r, v).

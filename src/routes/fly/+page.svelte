@@ -868,6 +868,7 @@
   // The cruise carries on from the MET the launch ended at; left at liftoff it replayed the ascent.
   // It opens as a loaded mission does, framed close on Earth, then pulls out: the camera still held
   // the opening's wide frame, so Apollo 17's parking orbit played as the HUD over empty space.
+  let launchHandoff = false;
   function cruiseFromLaunchEnd() {
     simDay = Math.max(simDay, arcTimeline.dep_day + launchDurationS / 86400);
     flyUpdaters?.helio.resetCamera();
@@ -3949,10 +3950,23 @@
       // the cruise fallback follow flyAct. Keep playing so the one continuous
       // timeline from MET 0 flows across the seam. A Shuttle deploy plays first (endDeploy).
       if (startDeploy()) return;
-      dispatchPhase({ type: 'launchComplete' });
-      if (earthCoast) coastMetDays = 0;
-      else cruiseFromLaunchEnd();
-      isPlaying = true;
+      if (earthCoast) {
+        dispatchPhase({ type: 'launchComplete' });
+        coastMetDays = 0;
+        isPlaying = true;
+        return;
+      }
+      // The cruise canvas draws behind the ascent, and this frame it drew before this callback:
+      // the ascent's last frame holds until it has drawn once framed on Earth, or the cut opened on
+      // its old wide shot with Earth a dot (Apollo 17).
+      if (launchHandoff) return;
+      launchHandoff = true;
+      cruiseFromLaunchEnd();
+      requestAnimationFrame(() => {
+        launchHandoff = false;
+        dispatchPhase({ type: 'launchComplete' });
+        isPlaying = true;
+      });
     }}
   />
 {/if}

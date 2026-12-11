@@ -3890,6 +3890,7 @@
       SCALE_CISLUNAR,
     };
     const frameRunner = createFlyFrameRunner(frameBridge, frameRefs);
+    lifecycle.add(frameRunner.dispose);
     // The runner keeps its own reduced-motion rules (bridge.reducedMotion); the loop only times.
     const loop = createAnimateLoop({ onFrame: frameRunner.frame, reducedMotion: () => false });
     lifecycle.add(loop.cleanup);

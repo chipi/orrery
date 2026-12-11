@@ -37,6 +37,7 @@ import {
 } from '$lib/fly/fly-frame-burn';
 import { ionThrusting } from '$lib/fly/ion-thrust';
 import { cruiseCovered } from '$lib/fly/cruise-cover';
+import { createStillGate, frameKey } from '$lib/fly/paused-still';
 import { setLinePoints } from './line-buffer';
 import type { BurnConfig } from '$lib/fly/fly-frame-burn';
 import {
@@ -372,6 +373,18 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   // The flyby the montage camera last framed: a new flyby, or a return to the montage, cuts.
   let montageFlybyMet: number | null = null;
   const Y_AXIS = new THREE.Vector3(0, 1, 0);
+  const still = createStillGate();
+  const stillKey: number[] = [];
+  const pokeStill = () => still.poke(performance.now());
+  const STILL_INPUTS = [
+    'pointerdown',
+    'pointermove',
+    'wheel',
+    'keydown',
+    'touchstart',
+    'touchmove',
+  ];
+  for (const t of STILL_INPUTS) window.addEventListener(t, pokeStill, { passive: true });
   const {
     scene,
     camera,
@@ -2820,6 +2833,22 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           : hideDiagramLines(scene, helioMission.scModel ?? null, [outLine, retLine]);
       if (cruiseCovered(document, bridge.cruiseHandoff || endsAct)) {
         // Under an opaque act nobody sees this canvas: skip the draw, keep the state current.
+      } else if (
+        !still.draw(
+          now,
+          bridge.isPlaying,
+          frameKey(stillKey, bridge.viewMode === 'cislunar' ? cislunarCamera : camera, [
+            renderer.domElement.width,
+            renderer.domElement.height,
+            bridge.viewMode === 'cislunar' ? 1 : 0,
+            bridge.simDay,
+            narrowFov ?? -1,
+            flyCam.craftShotActive ? 1 : 0,
+            flyCam.crewViewActive ? 1 : 0,
+          ]),
+        )
+      ) {
+        // Paused and unchanged: the canvas keeps the last frame (paused-still.ts).
       } else if (bridge.viewMode === 'cislunar') {
         // Cislunar mode bypasses the helio composer + bloom pipeline —
         // the Earth-Moon system framing is sized for diagrammatic
@@ -3021,5 +3050,10 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     } else draw2d();
   }
 
-  return { frame };
+  return {
+    frame,
+    dispose: () => {
+      for (const t of STILL_INPUTS) window.removeEventListener(t, pokeStill);
+    },
+  };
 }

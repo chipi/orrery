@@ -125,13 +125,14 @@ export function createAscentRenderer(
   }
   container.appendChild(renderer.domElement);
 
-  const composer = pipe.composer || opts.bloom ? new EffectComposer(renderer) : null;
+  let composer: EffectComposer | null = null;
   const scenePass = new RenderPass(scene.scene, scene.camera);
   // Only a scene with a fisheye shot pays for the pass; it draws its cube only while one runs.
   const fisheye = scene.fisheyeDeg
     ? new FisheyePass(scene.scene, scene.camera, () => scene.fisheyeDeg!())
     : null;
-  if (composer) {
+  if (pipe.composer || opts.bloom) {
+    composer = new EffectComposer(renderer);
     composer.setSize(w, h);
     composer.addPass(scenePass);
     if (fisheye) composer.addPass(fisheye);

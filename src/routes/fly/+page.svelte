@@ -268,6 +268,7 @@
     type FlyAct,
     type FlightPhaseEvent,
   } from '$lib/fly/flight-phase-controller';
+  import { createHandoff } from '$lib/fly/cruise-cover';
   import { isScienceLensOn, onScienceLensChange } from '$lib/science-lens';
   import { track, trackMissionComplete, trackFlyPhase } from '$lib/analytics';
 
@@ -876,6 +877,9 @@
   // It opens as a loaded mission does, framed close on Earth, then pulls out: the camera still held
   // the opening's wide frame, so Apollo 17's parking orbit played as the HUD over empty space.
   let launchHandoff = false;
+  // The cruise skips its frames under an opaque act (cruise-cover.ts); an act that ends inside its
+  // own frame hands off through this, so the cruise draws once more before the act unmounts.
+  const actExit = createHandoff();
   function cruiseFromLaunchEnd() {
     simDay = Math.max(simDay, arcTimeline.dep_day + launchDurationS / 86400);
     flyUpdaters?.helio.resetCamera();
@@ -3613,6 +3617,9 @@
       set isMoonMission(v) {
         isMoonMission = v;
       },
+      get cruiseHandoff() {
+        return launchHandoff || actExit.active;
+      },
       get isPlaying() {
         return isPlaying;
       },
@@ -3932,7 +3939,7 @@
       profile={deployProfile}
       missionName={mission.name}
       {hudHidden}
-      onComplete={endDeploy}
+      onComplete={(endMetS) => actExit.run(() => endDeploy(endMetS))}
     />
   {/await}
 {:else if showLaunch && launchProfile}
@@ -3951,30 +3958,30 @@
     externalClock={true}
     liftoffCaption={liftoffBeatEvent}
     separationCaption={separationBeatEvent}
-    onComplete={() => {
-      // ascent → coast (Tier-1 Earth-orbit: loop Earth → re-entry) or → cruise
-      // (interplanetary transfer). The reducer forks on earthCoast; showCoast /
-      // the cruise fallback follow flyAct. Keep playing so the one continuous
-      // timeline from MET 0 flows across the seam. A Shuttle deploy plays first (endDeploy).
-      if (startDeploy()) return;
-      if (earthCoast) {
-        dispatchPhase({ type: 'launchComplete' });
-        coastMetDays = 0;
-        isPlaying = true;
-        return;
-      }
-      // The cruise canvas draws behind the ascent, and this frame it drew before this callback:
-      // the ascent's last frame holds until it has drawn once framed on Earth, or the cut opened on
-      // its old wide shot with Earth a dot (Apollo 17).
-      if (launchHandoff) return;
-      launchHandoff = true;
-      cruiseFromLaunchEnd();
-      requestAnimationFrame(() => {
-        launchHandoff = false;
-        dispatchPhase({ type: 'launchComplete' });
-        isPlaying = true;
-      });
-    }}
+    onComplete={() =>
+      actExit.run(() => {
+        // ascent → coast (Tier-1 Earth-orbit: loop Earth → re-entry) or → cruise
+        // (interplanetary transfer). The reducer forks on earthCoast; showCoast /
+        // the cruise fallback follow flyAct. Keep playing so the one continuous
+        // timeline from MET 0 flows across the seam. A Shuttle deploy plays first (endDeploy).
+        if (startDeploy()) return;
+        if (earthCoast) {
+          dispatchPhase({ type: 'launchComplete' });
+          coastMetDays = 0;
+          isPlaying = true;
+          return;
+        }
+        // The ascent's last frame holds until the cruise has drawn once framed on Earth, or the
+        // cut opened on its old wide shot with Earth a dot (Apollo 17).
+        if (launchHandoff) return;
+        launchHandoff = true;
+        cruiseFromLaunchEnd();
+        requestAnimationFrame(() => {
+          launchHandoff = false;
+          dispatchPhase({ type: 'launchComplete' });
+          isPlaying = true;
+        });
+      })}
   />
 {/if}
 
@@ -3984,7 +3991,7 @@
       profile={coastDockProfile}
       missionName={mission.name}
       {hudHidden}
-      onComplete={endCoastDock}
+      onComplete={() => actExit.run(endCoastDock)}
     />
   {/await}
 {:else if showCoast && earthCoast}
@@ -4002,7 +4009,7 @@
       onComplete={() => {
         // Deorbit burn → re-entry act. startDescent() dispatches coast→descent
         // (showCoast falls to false via the reducer).
-        startDescent();
+        actExit.run(startDescent);
       }}
     />
   {/await}
@@ -4064,7 +4071,7 @@
       missionName={mission.name}
       site={missionDescentProfile?.landingSite}
       {hudHidden}
-      onComplete={endWayHome}
+      onComplete={() => actExit.run(endWayHome)}
     />
   {/await}
 {:else if wingedActive && wingedProfile}
@@ -4075,7 +4082,7 @@
       launchDate={mission.dep_label}
       missionName={mission.name}
       {hudHidden}
-      onComplete={() => dispatchPhase({ type: 'touchdown' })}
+      onComplete={() => actExit.run(() => dispatchPhase({ type: 'touchdown' }))}
     />
   {/await}
 {:else if showDescent && descentProfile && descentDossier}
@@ -4101,7 +4108,7 @@
       signature={missionSignature(mission.id ?? '')}
       landedCaption={landedBeatEvents[0] ?? null}
       egressCaption={landedBeatEvents[1] ?? null}
-      onComplete={handleTouchdown}
+      onComplete={() => actExit.run(handleTouchdown)}
     />
   {/await}
 {/if}

@@ -36,6 +36,7 @@ import {
   plumeScale,
 } from '$lib/fly/fly-frame-burn';
 import { ionThrusting } from '$lib/fly/ion-thrust';
+import { cruiseCovered } from '$lib/fly/cruise-cover';
 import type { BurnConfig } from '$lib/fly/fly-frame-burn';
 import {
   clampToFrame,
@@ -223,6 +224,8 @@ export interface FlyFrameBridge {
   readonly showLaunch: boolean;
   readonly showCoast: boolean;
   readonly showDescent: boolean;
+  /** An act is ending: draw under it this frame (cruise-cover.ts `createHandoff`). */
+  readonly cruiseHandoff: boolean;
   readonly openingActive: boolean;
   readonly hasPhaseMarkers: boolean;
   readonly cruiseHoldTriggerSimDay: number | null;
@@ -1075,6 +1078,9 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
    *  so every clock advanced in uneven steps (±20 % frame to frame) and flights stuttered. */
   function frame({ dt }: { dt: number }) {
     const now = performance.now();
+    // This frame ends the coast itself (below): its act is still in the DOM when the draw is
+    // decided and leaves before the paint, so the cruise must draw (cruise-cover.ts).
+    let endsAct = false;
     // Feed the runtime adaptive frame monitor — fires onStruggle if
     // the rolling-window average frame time stays over budget. The
     // monitor itself is non-blocking and drops backgrounded-tab dt
@@ -1188,6 +1194,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       bridge.coastMetDays = Math.min(bridge.coastDurationDays, nextDays);
       if (coastDockDue(prevDays, bridge.coastMetDays, bridge.coastDockAtDays)) {
         bridge.coastMetDays = bridge.coastDockAtDays!;
+        endsAct = true;
         startCoastDock();
       } else if (
         bridge.coastMetDays >= bridge.coastDurationDays &&
@@ -1198,6 +1205,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         // is clamped, so this branch retries each frame) rather than blanking
         // to an empty scene at the deorbit seam. startDescent() dispatches the
         // coast→descent transition (showCoast falls to false via the reducer).
+        endsAct = true;
         startDescent();
       }
     }
@@ -2817,7 +2825,9 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         bridge.viewMode === 'cislunar' || !cleanFrame
           ? null
           : hideDiagramLines(scene, helioMission.scModel ?? null, [outLine, retLine]);
-      if (bridge.viewMode === 'cislunar') {
+      if (cruiseCovered(document, bridge.cruiseHandoff || endsAct)) {
+        // Under an opaque act nobody sees this canvas: skip the draw, keep the state current.
+      } else if (bridge.viewMode === 'cislunar') {
         // Cislunar mode bypasses the helio composer + bloom pipeline —
         // the Earth-Moon system framing is sized for diagrammatic
         // clarity, not cinematic bloom, and the close-Earth-orbit

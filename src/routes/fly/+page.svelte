@@ -113,6 +113,9 @@
   import type { LaunchInstant } from '$lib/orbital/launch-sun';
   import type { DirectorDebugData } from '$lib/orbital/launch-director-debug-plot';
   import DebugPanelRegistrar from '$lib/components/DebugPanelRegistrar.svelte';
+  import ShaderLinkDebug from '$lib/components/ShaderLinkDebug.svelte';
+  import { readDebugMode } from '$lib/debug-mode.svelte';
+  import { installShaderLinkMeter, type ShaderLinkMeter } from '$lib/three/shader-link-meter';
   import RenderingDebugRegistrar from '$lib/components/RenderingDebugRegistrar.svelte';
   import QualitySettingsModal from '$lib/components/QualitySettingsModal.svelte';
   import type { QualitySource } from '$lib/components/debug-panel-context';
@@ -1468,6 +1471,8 @@
   // OS-level toggle mid-session pauses the sim live (post-v1.0
   // audit — /explore + /moon already did this; /fly was init-only).
   let isPlaying = $state(!prefersReducedMotion());
+  /** The shader-link meter, on a debug page only (RFC-042 step 0). */
+  let shaderLinks = $state<ShaderLinkMeter | null>(null);
   // /fly funnel: which loaded mission we've already counted as "arrived",
   // so mission-complete fires once per load. Abandonment = a mission-load
   // with no matching mission-complete. Reset in applyMissionAsLoaded.
@@ -3085,6 +3090,8 @@
 
   onMount(() => {
     if (!container || !canvas2d) return;
+    // Before any WebGL context links a program (RFC-042 step 0): the FLY tab lists the links.
+    if (readDebugMode()) shaderLinks = installShaderLinkMeter();
     // DEV-only test hook so chrome-devtools-mcp can drive jumpToMet on
     // missions whose flight.events lack labels (Galileo / Juno / Voyager
     // / JUICE / Orrery Demo etc. — labeled events get timeline buttons
@@ -4147,6 +4154,9 @@
 {/if}
 
 {#snippet flyDebugContent()}
+  {#if shaderLinks}
+    <ShaderLinkDebug meter={shaderLinks} />
+  {/if}
   {#if showLaunch && launchDirectorDebug}
     <!-- The launch camera director (G3): the ascent path, every planned shot's camera, the live
          camera and a readout. Plot maths: $lib/orbital/launch-director-debug-plot.ts -->

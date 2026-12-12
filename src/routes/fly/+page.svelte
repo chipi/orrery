@@ -2427,11 +2427,13 @@
     if (mk.seek.phase === 'descent' && mk.seek.actT != null && showDescent) descentT = mk.seek.actT;
   }
   /** The play bar's chip reads as a film's: over the opening card the film has not started, so it
-   *  shows play and does what PROCEED does (it read "Pause" and paused the card's timer). */
+   *  shows play (it read "Pause" and paused the card's timer). Play starts the film from its
+   *  start: the launch where the card offers one, as "Start with launch" does; else PROCEED. */
   const filmPlaying = $derived(isPlaying && !openingShown);
   function masterTogglePlay() {
     if (openingShown) {
-      skipOpening();
+      if (launchAvailable && requestedFlightLoaded) startLaunch();
+      else skipOpening();
       return;
     }
     if (showLaunch || showDescent) {

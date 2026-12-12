@@ -84,6 +84,10 @@
     if (!src) return;
     if (e.key === 'Escape') {
       e.preventDefault();
+      // one Escape closes one layer: the panel under the lightbox must not close with it. The
+      // listener is on the capture phase, so it runs before the panel's own, whatever mounted first
+      // (the lightbox now loads on first open, after its panel: PanelLightboxLazy).
+      e.stopImmediatePropagation();
       if (zoomed) zoomTo(1);
       else onClose();
     } else if (e.key === '+' || e.key === '=') {
@@ -244,7 +248,7 @@
   }
 </script>
 
-<svelte:window onkeydown={onKey} />
+<svelte:window onkeydowncapture={onKey} />
 
 {#if src && current}
   <div

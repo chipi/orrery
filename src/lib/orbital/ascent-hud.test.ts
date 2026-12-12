@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import {
   IGNITION_T_S,
@@ -13,9 +14,10 @@ import {
   countdownSeconds,
   injectionPhaseStatus,
   padState,
+  EVENT_LABEL_HOLD_S,
   type AscentBeat,
 } from './ascent-hud';
-import { integrateAscent } from '$lib/physics/ascent/ascent-physics';
+import { integrateAscent, type LaunchProfile } from '$lib/physics/ascent/ascent-physics';
 import { FALCON9_SAMPLE } from '$lib/physics/ascent/ascent-profiles';
 
 describe('injectionPhaseStatus', () => {
@@ -214,5 +216,27 @@ describe('separation after SECO on a flight with no injection beat (backlog F1)'
     expect(separationCoastStatus(700, 602, 1627, 1486)).toBe('ORBITAL INJECTION');
     expect(separationCoastStatus(1500, 602, 1627, 1486)).toBe('COAST');
     expect(separationCoastStatus(1630, 602, 1627, 1486)).toBe('SPACECRAFT SEP');
+  });
+});
+
+const flyLaunch = (id: string) =>
+  integrateAscent(
+    JSON.parse(readFileSync(`static/data/launch-profiles/${id}.json`, 'utf8')) as LaunchProfile,
+  );
+
+describe('an upper stage held dark for its later burn announces no cutoff (HUD review 2026-12-10)', () => {
+  it('SLS: the ICPS never lights on the ascent, so the plan shows no SECO', () => {
+    const s = flyLaunch('sls-block-1');
+    expect(s.events.some((e) => e.type === 'seco')).toBe(true);
+    expect(buildAscentBeats(s).map((b) => b.label)).not.toContain('SECO');
+  });
+});
+
+describe('after orbit, a later separation does not put the status back to ASCENT', () => {
+  it('SLS: the core stage separates after ORBIT; the status then holds ORBIT', () => {
+    const s = flyLaunch('sls-block-1');
+    const beats = buildAscentBeats(s);
+    const sep = beats.find((b) => b.label === 'STAGE SEP' && b.t > 400)!;
+    expect(ascentStatus(sep.t + EVENT_LABEL_HOLD_S + 5, beats)).toBe('ORBIT');
   });
 });

@@ -6,7 +6,7 @@
  * it into "world as art" while preserving the geometry + labels.
  *
  * Run: node scripts/essays/build-nav-diagram-sketches.mjs
- * Outputs: docs/wip/essay-diagram-sources/navigation/{slug}.svg (+ .png)
+ * Outputs: docs/diagram-sources/navigation/{slug}.svg (+ .png)
  * (Kept out of the shipped static/ tree — these are the Higgsfield input
  * sketches, not the final art; the restyled .webp live under static/images/.)
  */
@@ -15,7 +15,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
-const OUT = path.join(ROOT, 'docs', 'wip', 'essay-diagram-sources', 'navigation');
+const OUT = path.join(ROOT, 'docs', 'diagram-sources', 'navigation');
 fs.mkdirSync(OUT, { recursive: true });
 
 const BG = '#0a0e18';

@@ -6,7 +6,7 @@ import { waitForHydration } from './_helpers/hydration';
  * former bespoke chip rows (neighbourhood constellations/deep-sky/HR/light-cones,
  * Milky Way rotation/dark-matter/populations) are retired: every shell now surfaces
  * its teaching layers through the one ScienceLayersPanel; the lens-story moved to the
- * level card under the picker (C8, UXD-027). Each shell is
+ * level card, opened from the level picker's ladder (C8, UXD-027). Each shell is
  * reached with the build-safe ?context=<shell> deep-link; the master lens is turned
  * on by setting the same attribute the Nav toggle writes, then the panel is expanded.
  */
@@ -30,6 +30,14 @@ async function openLens(page: Page): Promise<void> {
   if ((await head.getAttribute('aria-expanded')) !== 'true') await head.click();
 }
 
+/** The level card's panel opens from Read more at the foot of the level picker's ladder. */
+async function openLevelCard(page: Page): Promise<void> {
+  const picker = page.getByTestId('explore-scale-toggle');
+  if ((await picker.getAttribute('aria-expanded')) !== 'true') await picker.click();
+  await page.getByTestId('explore-level-more').click();
+  await expect(page.getByTestId('explore-level-card')).toBeVisible();
+}
+
 test.describe('/explore — per-shell science lens (WS-3)', () => {
   test('the neighbourhood lens surfaces its teaching layers', async ({ page }) => {
     await gotoShell(page, 'neighborhood');
@@ -39,6 +47,7 @@ test.describe('/explore — per-shell science lens (WS-3)', () => {
     await expect(panel).toContainText(/Constellations/);
     await expect(panel).toContainText(/HR Diagram/);
     await expect(panel.locator('a.lens-story')).toHaveCount(0);
+    await openLevelCard(page);
     await expect(page.getByTestId('explore-level-card')).toContainText(/nearest stars/i);
   });
 
@@ -55,12 +64,10 @@ test.describe('/explore — per-shell science lens (WS-3)', () => {
   }) => {
     await gotoShell(page, 'local-group');
     await page.evaluate(() => document.documentElement.setAttribute('data-science-lens', 'on'));
-    // The story (C8, UXD-027) moved to the card that hangs under the level picker: always there,
-    // lens on or off, with its /science sections. A shell with no layers has no lens panel.
+    // The story (C8, UXD-027) is the level card, opened from the level picker's ladder: lens on
+    // or off, with its /science sections. A shell with no layers has no lens panel.
     const card = page.getByTestId('explore-level-card');
-    // A touch screen folds the card; its fold chip sits beside the picker (plan D15).
-    const fold = page.getByTestId('explore-level-card-toggle');
-    if ((await fold.getAttribute('aria-expanded')) !== 'true') await fold.click();
+    await openLevelCard(page);
     await expect(card).toContainText(/Andromeda/i);
     await expect(card.locator('a[href$="/science/observation/local-group"]')).toBeVisible();
     await expect(page.locator('[data-testid="science-lens-panel"]')).toHaveCount(0);
@@ -69,6 +76,7 @@ test.describe('/explore — per-shell science lens (WS-3)', () => {
   test('a shell with no overlays yet has a card and no lens panel', async ({ page }) => {
     await gotoShell(page, 'local-sheet');
     await page.evaluate(() => document.documentElement.setAttribute('data-science-lens', 'on'));
+    await openLevelCard(page);
     await expect(page.getByTestId('explore-level-card')).toHaveAttribute(
       'aria-label',
       /Local Sheet/i,

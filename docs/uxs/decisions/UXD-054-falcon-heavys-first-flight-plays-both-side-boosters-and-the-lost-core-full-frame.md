@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; unit tests, see Verification; the browser check, production build, docker-e2e and a real GPU not run yet, see Not done)
 - **Date**: 2026-11-26 (proposed) · 2026-11-26 (decided)
-- **Decider**: the operator, in the 0.9.12 plan row W13 (2026-11-24): "both side boosters landing side by side at LZ-1 and LZ-2 in the full-frame booster return (today Falcon Heavy side boosters keep the inset, UXD-052 — this is the flight that earns the full frame) and the centre core missing the drone ship (it hit the sea)"; operator decisions 2026-11-27 #8 and #11 (`docs/wip/2026-11-27-operator-decisions.md`)
+- **Decider**: the operator, in the 0.9.12 plan row W13 (2026-11-24): "both side boosters landing side by side at LZ-1 and LZ-2 in the full-frame booster return (today Falcon Heavy side boosters keep the inset, UXD-052 — this is the flight that earns the full frame) and the centre core missing the drone ship (it hit the sea)"; operator decisions 2026-11-27 #8 and #11
 - **Answers**: 0.9.12 plan row W13
 - **Builds on**: [UXD-052](UXD-052-booster-returns-play-full-frame-when-the-entry-burn-is-sourced.md) (the full-frame return and its gate), [UXD-050](UXD-050-booster-landing-inset-on-fly.md) (the inset)
 - **Changes**: [UXD-052](UXD-052-booster-returns-play-full-frame-when-the-entry-burn-is-sourced.md) (its "Falcon Heavy side boosters keep the inset" now has one exception), `src/lib/three/README.md`, `src/lib/three/booster-return-scene.ts`, `booster-return-timing.ts`, `showcase/falcon9-booster.ts` (a side-booster variant), `src/lib/components/LaunchScene.svelte`, `src/lib/orbital/flight-plan-beats.ts`, `hud-labels.ts`, `src/lib/physics/ascent/ascent-physics.ts` (`outcome: 'lost'`), `static/data/launch-profiles/falcon-heavy.json`, `messages/*.json` (`hud_core_lost`)
@@ -15,7 +15,7 @@ asked for the one flight where that look is the point: Falcon Heavy's first laun
 whose two side boosters came down together on the neighbouring pads LZ-1 and LZ-2 while the centre
 core missed its drone ship and hit the sea.
 
-The facts are in `docs/wip/2026-11-26-falcon-heavy-demo-sourced.md`. The press kit and Spaceflight
+The facts are in `docs/research/sources/2026-11-26-falcon-heavy-demo-sourced.md`. The press kit and Spaceflight
 Now give the planned timeline: side-core entry burn 6:41, the side cores' landing 7:58 (one time
 for both), the centre core's entry burn 6:47 and landing 8:19. No actual times were found. LZ-2
 lies 310 m north-west of LZ-1, and both are 86 m pads (Wikipedia). The centre core lit one of its

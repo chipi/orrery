@@ -112,27 +112,37 @@
     align-items: center;
     gap: 6px;
   }
+  /* The closed box reads as the GRID / LIST chips beside it: the chip's type, edge and fill
+     (chip.css tokens); the open list is the browser's own (operator 2026-12-10). */
   .sort-field select {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: rgba(255, 255, 255, 0.85);
-    padding: 4px 8px;
+    background: var(--color-chip-glass);
+    border: 1px solid var(--color-chip-edge);
+    color: var(--color-chip-text);
+    padding: 0 12px;
     min-block-size: 30px;
     border-radius: 4px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--size-label);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     cursor: pointer;
   }
+  /* A phone: the dropdown alone (its aria-label names it) shares one row with GRID / LIST
+     (operator 2026-12-10: the SORT label and its own row took a phone row for one control). */
   @media (max-width: 600px) {
     .browse-controls {
       inline-size: 100%;
       margin-inline-start: 0;
+      flex-wrap: nowrap;
     }
     .sort-field {
       display: flex;
-      flex: 1 1 100%;
-      inline-size: 100%;
+      flex: 1 1 0;
       min-inline-size: 0;
+    }
+    .sort-field .filter-label {
+      display: none;
     }
     .sort-field select {
       flex: 1 1 0;

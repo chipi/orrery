@@ -4,7 +4,8 @@ import { expect, test } from '@playwright/test';
  * Plan L26: the 44 px touch chips made /explore's phone stacks too wide or too tall at 390 px.
  * Measured before the fix (en / de / ru / fr): the time dock ran 3 / 26 / 37 / 19 px past the right
  * edge, the Ruler / Missions / Controls tab row sat 13 px under the dock, the long German RESET
- * VIEW ran under the level card, and the hint covered the third HUD row.
+ * VIEW ran under the level card (since 2026-12-07 the header of the picker's ladder), and the hint
+ * covered the third HUD row.
  * Runs in a 390 x 844 touch context whatever the project.
  */
 test.use({
@@ -23,9 +24,10 @@ for (const prefix of ['', '/de', '/ru']) {
     await page.goto(`${prefix}/explore`);
     await page.waitForSelector('.time-controls', { state: 'visible', timeout: 45_000 });
     await page.waitForSelector('[data-testid="explore-hint"]', { timeout: 20_000 });
-    await page.waitForSelector('[data-testid="explore-level-card-toggle"]', { timeout: 20_000 });
+    await page.waitForSelector('[data-testid="explore-scale-toggle"]', { timeout: 20_000 });
     // The HUD rows start right of the navigator by its measured width (top-left at every scale,
-    // F1): wait until the page has measured it (the clearance leaves its 0 default), then let the
+    // F1): wait until the page has measured it (the clearance leaves its 0 default; the solar
+    // system's touch picker is glyph-only, about 60 px, since 2026-12-07), then let the
     // rows re-wrap.
     await page.waitForFunction(
       () =>
@@ -33,7 +35,7 @@ for (const prefix of ['', '/de', '/ru']) {
           (document.querySelector('.hud-top-mobile') as HTMLElement | null)?.style.getPropertyValue(
             '--hud-clear-left',
           ) ?? '0',
-        ) > 100,
+        ) > 40,
       null,
       { timeout: 30_000 },
     );
@@ -53,7 +55,7 @@ for (const prefix of ['', '/de', '/ru']) {
         tabs: all('.mdg-tab').map(rect),
         hud: all('.hud-top-mobile .ui-chip').map(rect),
         picker: all('[data-testid="explore-scale-toggle"]').map(rect),
-        card: all('[data-testid="explore-level-card"]').map(rect),
+        navChips: all('.scale-nav .ui-chip').map(rect),
         hint: all('[data-testid="explore-hint"]').map(rect),
       };
     });
@@ -69,7 +71,12 @@ for (const prefix of ['', '/de', '/ru']) {
 
     const hit = (a: Rect, b: Rect) =>
       a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5;
-    const others = [...m.picker, ...m.card];
+    // The navigator is one line (operator 2026-12-07: the level card's ⓘ chip split it in two).
+    for (const c of m.navChips)
+      expect(Math.abs(c.t - m.picker[0]!.t), 'a navigator chip on the picker’s line').toBeLessThan(
+        1,
+      );
+    const others = [...m.picker];
     for (const h of m.hud) {
       for (const o of others)
         expect(hit(h, o), `HUD chip ${JSON.stringify(h)} runs under ${JSON.stringify(o)}`).toBe(

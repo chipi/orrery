@@ -49,9 +49,34 @@
       "description": "Approche minimale de 2 400 km de l'astéroïde (243) Ida le 1993-08-28. Découverte de la minuscule lune d'Ida, Dactyle (1,4 km de diamètre) — premier système binaire d'astéroïdes confirmé. La preuve que des astéroïdes peuvent avoir des satellites stables a remodelé les modèles de leur dynamique."
     },
     {
+      "met": 1731.2958,
+      "label": "Shoemaker-Levy 9 — la seule vue directe",
+      "description": "16–22 juillet 1994. Des fragments de la comète Shoemaker-Levy 9 ont percuté la face cachée de Jupiter. Galileo, encore en route, était la seule plateforme d'observation avec une vue directe de la zone d'impact."
+    },
+    {
       "met": 2094,
       "label": "Largage de la sonde",
       "description": "La sonde atmosphérique de Galileo s'est séparée cinq mois avant l'arrivée à Jupiter, le 1995-07-13, sur une trajectoire balistique légèrement différente visant l'atmosphère de la planète géante. Elle n'avait aucune propulsion : sa géométrie d'arrivée a été entièrement fixée par la manœuvre de séparation."
+    },
+    {
+      "met": 2241.0361,
+      "label": "Io — assistance gravitationnelle",
+      "description": "1995-12-07, 897 km. Quelques heures avant l'insertion en orbite, la gravité d'Io a donné à Galileo une assistance vers sa capture en orbite autour de Jupiter."
+    },
+    {
+      "met": 2443.566,
+      "label": "Ganymède — un champ magnétique propre",
+      "description": "1996-06-27, à 835 km de la surface. Les données de ce premier survol de Ganymède ont montré que la lune possède sa propre magnétosphère : le premier satellite connu doté d'un champ magnétique."
+    },
+    {
+      "met": 2682.0062,
+      "label": "Europe — de l'eau sous la glace",
+      "description": "1997-02-20, 587 km. Les images de radeaux de glace brisés prises lors de ce passage ont conduit l'équipe d'imagerie à conclure qu'Europe avait, et a peut-être encore, une mince croûte de glace au-dessus d'eau liquide ou de glace fondante : une partie des preuves d'un océan sous la glace."
+    },
+    {
+      "met": 5086.0854,
+      "label": "Dans Jupiter — fin de mission",
+      "description": "2003-09-21. Presque à court d'ergols, Galileo a été dirigée vers Jupiter à 48,2 km/s et s'est consumée dans l'atmosphère, afin de ne jamais pouvoir contaminer Europe et son éventuel océan."
     }
   ]
 }

@@ -15,6 +15,7 @@ export type Unit =
   | 'm/s'
   | 'AU/yr' // velocity
   | 'm/s2' // acceleration
+  | 'km2/s2' // specific energy: launch energy C3
   | 's'
   | 'day'
   | 'yr' // time

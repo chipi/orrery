@@ -21,5 +21,17 @@
       "type": "nominal"
     }
   ],
-  "vehicle_stage": "terceiro estágio TE-364-4 (Star-37E)"
+  "vehicle_stage": "terceiro estágio TE-364-4 (Star-37E)",
+  "flight_events": [
+    {
+      "met": 134.4243,
+      "label": "Cinturão de asteroides — a primeira travessia",
+      "description": "1972-07-15. A Pioneer 10 entrou no cinturão principal de asteroides, a primeira nave a fazê-lo. Ninguém sabia se uma nave poderia atravessá-lo sem ser atingida; a Pioneer 10 saiu ilesa em 1973-02-15."
+    },
+    {
+      "met": 4119.4243,
+      "label": "Além dos planetas — passada a órbita de Netuno",
+      "description": "1983-06-13. A Pioneer 10 cruzou a órbita de Netuno, o primeiro objeto feito pelo ser humano a ir além de Netuno. Plutão estava então dentro da órbita de Netuno, de modo que nenhum planeta ficava mais longe."
+    }
+  ]
 }

@@ -49,9 +49,34 @@
       "description": "Größte Annäherung 2.400 km an den Asteroiden (243) Ida am 1993-08-28. Entdeckung von Idas winzigem Mond Dactyl (1,4 km Durchmesser) — das erste bestätigte Doppelasteroidensystem. Der Nachweis, dass Asteroiden stabile Monde haben können, veränderte die Modelle der Asteroidendynamik."
     },
     {
+      "met": 1731.2958,
+      "label": "Shoemaker-Levy 9 — der einzige direkte Blick",
+      "description": "16.–22. Juli 1994. Bruchstücke des Kometen Shoemaker-Levy 9 schlugen auf der Rückseite des Jupiter ein. Galileo, noch unterwegs, war die einzige Beobachtungsplattform mit direktem Blick auf das Einschlaggebiet."
+    },
+    {
       "met": 2094,
       "label": "Abtrennung der Sonde",
       "description": "Galileos Atmosphärensonde trennte sich fünf Monate vor der Ankunft am Jupiter, am 1995-07-13, auf einer leicht abweichenden ballistischen Bahn, die auf die Atmosphäre des Gasriesen zielte. Sie hatte keinen Antrieb — ihre Ankunftsgeometrie legte allein das Trennmanöver fest."
+    },
+    {
+      "met": 2241.0361,
+      "label": "Io — Swing-by",
+      "description": "1995-12-07, 897 km. Wenige Stunden vor dem Einschwenken in die Umlaufbahn gab die Schwerkraft von Io Galileo einen Schub in Richtung seines Einfangs in eine Umlaufbahn um Jupiter."
+    },
+    {
+      "met": 2443.566,
+      "label": "Ganymed — ein eigenes Magnetfeld",
+      "description": "1996-06-27, 835 km über der Oberfläche. Die Daten dieses ersten Ganymed-Vorbeiflugs zeigten, dass der Mond eine eigene Magnetosphäre besitzt: der erste bekannte Satellit mit einem Magnetfeld."
+    },
+    {
+      "met": 2682.0062,
+      "label": "Europa — Wasser unter dem Eis",
+      "description": "1997-02-20, 587 km. Bilder zerbrochener Eisschollen von diesem Vorbeiflug führten das Bildgebungsteam zu dem Schluss, dass Europa eine dünne Eiskruste über flüssigem Wasser oder Eisbrei hatte und womöglich noch hat: ein Teil der Belege für einen Ozean unter dem Eis."
+    },
+    {
+      "met": 5086.0854,
+      "label": "In den Jupiter — Ende der Mission",
+      "description": "2003-09-21. Mit fast aufgebrauchtem Treibstoff wurde Galileo mit 48,2 km/s in den Jupiter gelenkt und verglühte in der Atmosphäre, damit er Europa und seinen möglichen Ozean nie verunreinigen konnte."
     }
   ]
 }

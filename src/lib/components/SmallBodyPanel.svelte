@@ -5,7 +5,7 @@
   import PanelGalleryGrid from './PanelGalleryGrid.svelte';
   import PanelTabRow from './PanelTabRow.svelte';
   import PanelHeroImage from './PanelHeroImage.svelte';
-  import PanelLightbox from './PanelLightbox.svelte';
+  import PanelLightbox from './PanelLightboxLazy.svelte';
   import Panel from './Panel.svelte';
   import { getSmallBodyGallery, getSmallBodyI18n, type SmallBodyI18n } from '$lib/data';
   import smallBodiesData from '$data/small-bodies.json';

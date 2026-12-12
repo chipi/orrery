@@ -53,6 +53,69 @@ export function fmtTick(v: number): string {
   return String(Number(v.toFixed(a < 1 ? 3 : 2)));
 }
 
+/**
+ * Semantic colour roles for the converted (resolution-independent) figures, resolved from
+ * tokens.css so a palette change reaches the canvases. `warm` = cost/weight/danger,
+ * `cool` = gain/reference, `input` = what the reader controls. These are SEPARATE from the
+ * fidelity registers above (stroke + dash + class): a figure's role colour never replaces
+ * a register's stroke or dash.
+ */
+export interface FigureRoles {
+  ink: string; // primary data
+  input: string; // the reader's control (handle, applied force)
+  warm: string; // cost, weight, loss
+  danger: string;
+  cool: string; // gain, reference
+  ok: string; // thrust, success
+  text: string; // 11 px+ labels, alpha >= 0.58 on the figure ground
+  textDim: string;
+  grid: string;
+  axis: string;
+  ground: string; // the figure background
+}
+
+const ROLE_FALLBACK: FigureRoles = {
+  ink: '#889fe7',
+  input: '#8aa0ff',
+  warm: '#ffc850',
+  danger: '#ff9a62', // a3-keep: Lab figure art, see --color-lab-danger
+  cool: '#4b9cd3',
+  ok: '#4ade80',
+  text: 'rgba(232,236,248,0.92)',
+  textDim: 'rgba(255,255,255,0.62)',
+  grid: 'rgba(136,159,231,0.12)',
+  axis: 'rgba(136,159,231,0.55)',
+  ground: FIGURE_BG,
+};
+
+let rolesCache: FigureRoles | null = null;
+
+/** Roles read once from the document's custom properties; the fallback stands in SSR/tests. */
+export function figureRoles(): FigureRoles {
+  if (rolesCache) return rolesCache;
+  if (typeof document === 'undefined') return ROLE_FALLBACK;
+  const cs = getComputedStyle(document.documentElement);
+  const v = (name: string, fb: string): string => cs.getPropertyValue(name).trim() || fb;
+  rolesCache = {
+    ...ROLE_FALLBACK,
+    ink: v('--color-state', ROLE_FALLBACK.ink),
+    input: v('--color-accent-hover', ROLE_FALLBACK.input),
+    warm: v('--color-gold', ROLE_FALLBACK.warm),
+    danger: v('--color-lab-danger', ROLE_FALLBACK.danger),
+    cool: v('--color-earth', ROLE_FALLBACK.cool),
+    ok: v('--color-ok', ROLE_FALLBACK.ok),
+  };
+  return rolesCache;
+}
+
+/** `#rrggbb` → "r,g,b" for rgba() building (roles may arrive as hex). */
+export function rgbOf(color: string): string {
+  const m = /^#?([0-9a-f]{6})$/i.exec(color.trim());
+  if (!m) return '136,159,231';
+  const n = parseInt(m[1], 16);
+  return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+}
+
 export interface FidelityStyle {
   stroke: string;
   dasharray: string;

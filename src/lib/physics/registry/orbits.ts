@@ -1,5 +1,6 @@
 /** Orbit and launch-site formulas: circular/vis-viva velocity, Hohmann transfer, launch-site rotation bonus, the reach-orbit verdict. */
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
+import { logSpace } from '../util/log-space';
 import { circularVelocityKms, visVivaKms, hohmannTransfer } from '../mechanics/orbits';
 import { locationModel, rotationVelocityKms } from '../util/location';
 import { MOON_ORBIT_RADIUS_KM } from '../util/constants';
@@ -54,7 +55,7 @@ export const orbitalVelocity: FormulaDef<{ altitudeKm: number; body: string }> =
     }
     const v = circularVelocityKms(b.rKm + altitudeKm, b.muKm3s2);
     const points: Vec2[] = [];
-    for (let alt = 100; alt <= 40000.001; alt += 800) {
+    for (const alt of logSpace(100, 40000, 80)) {
       points.push({ x: alt, y: circularVelocityKms(b.rKm + alt, b.muKm3s2) });
     }
     return {
@@ -63,9 +64,10 @@ export const orbitalVelocity: FormulaDef<{ altitudeKm: number; body: string }> =
       assumptions: ['lab.assume.point-mass', 'lab.assume.ideal-no-losses'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'altitudeKm' },
         provenance: { fidelity: 'computed', module: 'mechanics/orbits' },
         assumptions: ['lab.assume.point-mass'],
-        x: { labelKey: 'lab.axis.altitude', units: 'km' },
+        x: { labelKey: 'lab.axis.altitude', units: 'km', scale: 'log' },
         y: { labelKey: 'lab.axis.speed', units: 'km/s' },
         series: [{ points }],
         marks: [{ at: { x: altitudeKm, y: v }, labelKey: 'lab.mark.you-are-here', kind: 'point' }],
@@ -148,6 +150,8 @@ export const visVivaFormula: FormulaDef<{ rKm: number; aKm: number; body: string
       assumptions: ['lab.assume.point-mass', 'lab.assume.ideal-no-losses'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'rKm' },
+        regions: [{ axis: 'x', from: 2 * aKm, to: 2.4 * aKm, labelKey: 'lab.region.no-orbit' }],
         provenance: { fidelity: 'computed', module: 'mechanics/orbits' },
         assumptions: ['lab.assume.point-mass'],
         x: { labelKey: 'lab.axis.radius', units: 'km' },
@@ -169,6 +173,7 @@ export const hohmannFormula: FormulaDef<{ r1Km: number; r2Km: number; body: stri
   titleKey: 'lab.f.hohmann.title',
   inWordsKey: 'lab.f.hohmann.in-words',
   citationKey: 'transfers/hohmann-transfer',
+  alsoScience: ['orbits/vis-viva', 'transfers/transfer-ellipse'],
   learnMore: { url: 'https://en.wikipedia.org/wiki/Hohmann_transfer_orbit', source: 'wikipedia' },
   domain: 'transfer',
   tier: 7,
@@ -257,6 +262,14 @@ export const hohmannFormula: FormulaDef<{ r1Km: number; r2Km: number; body: stri
         assumptions: ['lab.assume.coplanar', 'lab.assume.ideal-no-losses'],
         bodies: [{ labelKey: 'lab.body.primary', at: { x: 0, y: 0 } }],
         arc,
+        r1Km,
+        r2Km,
+        muKm3s2: b.muKm3s2,
+        tofDays: h.tofS / 86400,
+        dv1Kms: h.dv1Kms,
+        dv2Kms: h.dv2Kms,
+        primaryRadiusKm: b.rKm,
+        primaryLabelKey: `lab.body.${body}`,
         // Label by ROLE (departure at r1, arrival at r2), not by position — so a lowering
         // transfer (r1 > r2) still names the burns correctly (review M2 MINOR-2). Perigee is
         // at +x (rp), apogee at −x (ra); the departure orbit sits at whichever r1 is.
@@ -367,6 +380,7 @@ export const launchSite: FormulaDef<{ latitudeDeg: number; body: string }> = {
       assumptions: ['lab.assume.rigid-body', 'lab.assume.prograde-launch'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'latitudeDeg' },
         provenance: { fidelity: 'computed', module: 'util/location' },
         assumptions: ['lab.assume.rigid-body', 'lab.assume.prograde-launch'],
         x: { labelKey: 'lab.axis.latitude', units: 'deg' },
@@ -392,7 +406,7 @@ export const reachOrbitVerdict: FormulaDef<{
   id: 'reach-orbit-verdict',
   titleKey: 'lab.f.reach-orbit.title',
   inWordsKey: 'lab.f.reach-orbit.in-words',
-  citationKey: 'mission-phases/orbit-insertion',
+  citationKey: 'propulsion/dv-budget',
   learnMore: { url: 'https://en.wikipedia.org/wiki/Orbital_spaceflight', source: 'wikipedia' },
   domain: 'ascent',
   tier: 5,

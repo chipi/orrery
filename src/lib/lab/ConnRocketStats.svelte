@@ -2,14 +2,13 @@
   ConnRocketStats (FB3) — real launchers, real numbers, inside a goal's practical-
   connection panel. Every number comes from `rockets.json` (the /plan configurator's
   provenanced spec table — never authored here), names come localized via getRockets,
-  and logos are the VETTED `static/logos` set through agencyToLogoEntries. Each row
-  links into /plan with the rocket preselected, closing the lesson → configurator loop.
+  Each row leads with the agency badge and links into /plan with the rocket preselected, closing the lesson → configurator loop.
 -->
 <script lang="ts">
   import { page } from '$app/state';
   import { getRockets } from '$lib/data';
   import type { Rocket } from '$types/rocket';
-  import { agencyToLogoEntries } from '$lib/agency-logo';
+  import AgencyBadge from '$lib/components/AgencyBadge.svelte';
   import { localeFromPage, localHref } from '$lib/locale';
   import { dataLoadFailed } from '$lib/data/core';
 
@@ -50,9 +49,7 @@
       {#each rows as r (r.id)}
         <li class="crs__row">
           <a class="crs__link" href={localHref(`/plan?rocket=${r.id}`)}>
-            {#each agencyToLogoEntries(r.agency) as logo (logo.path)}
-              <img class="crs__logo" src={logo.path} alt={logo.full} title={logo.full} />
-            {/each}
+            {#if r.agency}<AgencyBadge agency={r.agency} size="sm" />{/if}
             <span class="crs__name">{r.name ?? r.id}</span>
             <span class="crs__stats">
               {fmtT(r.payload_to_leo_kg)}
@@ -112,13 +109,6 @@
     font-size: 0.8rem;
     flex: 0 0 auto;
     margin-left: 0.35rem;
-  }
-  .crs__logo {
-    height: 16px;
-    width: auto;
-    max-width: 44px;
-    object-fit: contain;
-    flex: 0 0 auto;
   }
   .crs__name {
     font-family: 'Space Mono', monospace;

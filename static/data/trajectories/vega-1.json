@@ -302,5 +302,5 @@
       "z": 0
     }
   ],
-  "positions_source": "Horizons does not carry this craft. Each labelled waypoint is on the body met that day (JPL Horizons, heliocentric, ecliptic J2000, AU; raw replies in docs/wip/2026-12-04-explore-paths/horizons); the points between are interpolated prograde in radius and longitude, a schematic leg."
+  "positions_source": "Horizons does not carry this craft. Each labelled waypoint is on the body met that day (JPL Horizons, heliocentric, ecliptic J2000, AU; raw replies in scripts/data/horizons/raw); the points between are interpolated prograde in radius and longitude, a schematic leg."
 }

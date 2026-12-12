@@ -143,6 +143,25 @@ describe('recomputeNotebook · hardening (opus review B-1/B-2/M-2)', () => {
     expect(verdict.output).toBe('no-such-output');
   });
 
+  it('a wire into an input the formula no longer has is dropped, not honoured into a dead key', () => {
+    // a link saved before the escape verdict's redesign (lab-visuals item 10) wires the flyby's
+    // gain into `assistKms`, an input the new verdict does not have
+    const assist = REGISTRY.get('assist-chain')!;
+    const cells: Cell[] = [
+      { formulaId: 'assist-chain', inputs: defaultInputs(assist) },
+      {
+        formulaId: 'escape-verdict',
+        // as the codec decodes it: every declared input, defaults for the missing ones
+        inputs: { ...defaultInputs(REGISTRY.get('escape-verdict')!), assistKms: 12 },
+        wires: [{ fromIndex: 0, output: 'gainKms', toInput: 'assistKms' }],
+      },
+    ];
+    const [, verdict] = recomputeNotebook(cells, REGISTRY);
+    expect(verdict.status).toBe('ok');
+    if (verdict.status !== 'ok') throw new Error(verdict.status);
+    expect(verdict.wiredKeys).toEqual([]);
+  });
+
   it('a non-integer / negative fromIndex is un-honoured, not a deref crash', () => {
     const cells: Cell[] = [
       { formulaId: 'tsiolkovsky', inputs: defaultInputs(REGISTRY.get('tsiolkovsky')!) },

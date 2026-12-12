@@ -100,6 +100,18 @@
         "type": "flyby",
         "label": "Neptune — flyby + Triton probe",
         "description": "Closest approach 4,950 km above Neptune's cloud tops on 1989-08-25 — closer than any other Voyager planet pass and the only spacecraft visit to Neptune ever. Five hours later flies past Triton at 40,000 km, imaging active nitrogen geysers on the moon's nitrogen-ice surface. With no remaining planetary target, the geometry bends the trajectory ~48° below the ecliptic; Voyager 2 crossed the heliopause on 2018-11-05."
+      },
+      {
+        "met_days": 4387.7682,
+        "type": "flyby",
+        "label": "Triton — flyby",
+        "description": "1989-08-25, about five hours after Neptune, about 40,000 km from Neptune's largest moon. Triton had the lowest surface temperature of any natural body Voyager observed, -235 °C, a young surface and active geysers spewing material skyward."
+      },
+      {
+        "met_days": 15051.896,
+        "type": "milestone",
+        "label": "Heliopause — into interstellar space",
+        "description": "2018-11-05. Voyager 2 crossed the outer edge of the heliosphere, the second human-made object to reach the space between the stars."
       }
     ],
     "interplanetary_profile": {

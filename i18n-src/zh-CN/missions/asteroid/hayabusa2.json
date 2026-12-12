@@ -49,5 +49,27 @@
       "note": "计划与快速自旋小行星（1998 KY26）进行的交会。",
       "type": "info"
     }
+  ],
+  "flight_events": [
+    {
+      "met": 1387.9888,
+      "label": "MINERVA-II1：小行星上的巡视器",
+      "description": "2018-09-21。Hayabusa2 向 Ryugu 释放了两个小型跳跃式巡视器：首批降落在小行星表面的巡视器。"
+    },
+    {
+      "met": 1399.8995,
+      "label": "MASCOT 着陆",
+      "description": "2018-10-03。在 Ryugu 上空 51 m 处释放后，德法联合研制的着陆器 MASCOT 降落到表面，在那里工作了约 17 小时。"
+    },
+    {
+      "met": 1583.8986,
+      "label": "人造撞击坑",
+      "description": "2019-04-05。Hayabusa2 释放了 Small Carry-on Impactor；40 分钟后，其装药把一枚铜弹射向 Ryugu，炸出一个撞击坑，露出地表之下的物质。"
+    },
+    {
+      "met": 1680.8638,
+      "label": "第二次着陆",
+      "description": "2019-07-11。Hayabusa2 在其人造撞击坑旁着陆，距目标中心 60 cm，采集从地下抛出的物质。"
+    }
   ]
 }

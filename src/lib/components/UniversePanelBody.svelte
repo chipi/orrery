@@ -18,7 +18,7 @@
   import PanelTabRow from './PanelTabRow.svelte';
   import PanelHeroImage from './PanelHeroImage.svelte';
   import PanelGalleryGrid from './PanelGalleryGrid.svelte';
-  import PanelLightbox from './PanelLightbox.svelte';
+  import PanelLightbox from './PanelLightboxLazy.svelte';
   import UniverseFacts, { type Fact } from './UniverseFacts.svelte';
   import { assetUrl } from '$lib/asset-url';
   import { dataLoadFailed } from '$lib/data/core';

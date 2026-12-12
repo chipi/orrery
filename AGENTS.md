@@ -116,7 +116,7 @@ Do not propose alternatives. If a locked decision needs revisiting, write an ADR
 | Science link lists in panels | At most 5 `ScienceCard`s per panel through `pickScienceLinks` (`src/lib/science-links.ts`); no per-type default list; lists curated per body (overlay `science_sections`), per module / Earth object (`science` slugs) and ranked per mission class; the `tab`/`section` pair identical in all 14 locales; enforced by `src/lib/science-links.test.ts` and `node scripts/check-science-links.mjs` | UXD-022 |
 | Service worker / PWA | `@vite-pwa/sveltekit`; offline shell after first paint; `data-high-contrast` attribute on `<html>` is the pattern Science Lens copies | ADR-029 |
 | Translation workflow | Hand edits first (`scripts/i18n-tools/`, glossary first); paid LLM runs via `scripts/translate-*.mjs` + `scripts/retranslate-fields.mjs` only with the operator's go, model per locale from `translationModel()` (Haiku; Sonnet for problem locales, today sr-Cyrl), shared rules + output checks in `scripts/lib/translate-quality.mjs`; names by the origin rule (i18n style guide §2) | ADR-033 |
-| Fonts + script strategy | Wave 1 (Latin+Cyrillic) bundled Inter + Crimson Pro; Wave 2 CJK Noto Sans/Serif CJK; RTL Arabic via `dir="rtl"`; sr-Cyrl Cyrillic gate | ADR-032, ADR-043, ADR-044, ADR-045 |
+| Fonts + script strategy | Wave 1 (Latin+Cyrillic) bundled Inter (the reading face, UXD-056); Wave 2 CJK system sans (Noto Sans CJK); RTL Arabic via `dir="rtl"`; sr-Cyrl Cyrillic gate | ADR-032, ADR-043, ADR-044, ADR-045 |
 | `/fly` trajectory math | Pure-function isolation + per-mission validation harness; committed expected values catch regressions | ADR-030 |
 | `/fly` cislunar view | Earth-centered second camera + per-mission `flight.cislunar_profile` block on Moon missions; auto-switches when destination is MOON | ADR-058 |
 | Science Lens + multi-layer state | Attribute-on-`<html>` + MutationObserver subscription; 12 per-layer toggles gated on the master lens; CSS reacts via `:global([data-science-layer-*='on'])` with zero imports | ADR-055 |
@@ -213,7 +213,6 @@ Superseded (do not use): ADR-002 (vanilla JS), ADR-003 (Vite standalone), ADR-00
 ├── static/                 ← SvelteKit static dir (copied to build/ root)
 │   ├── fonts/              ← self-hosted (fetched at build)
 │   ├── textures/           ← planet textures (fetched at build)
-│   ├── logos/              ← agency logos (fetched at build, Wikimedia Commons)
 │   ├── images/missions/    ← build-time fetch (agency-first per ADR-046; Wikimedia + NASA fallback)
 │   ├── images/rockets/     ← Wikimedia rocket reference photos
 │   ├── diagrams/
@@ -247,7 +246,7 @@ Superseded (do not use): ADR-002 (vanilla JS), ADR-003 (Vite standalone), ADR-00
 │   │   ├── link-provenance.json      ← per-link manifest (ADR-051, auto-generated)
 │   │   ├── license-waivers.json      ← image-license waivers (ADR-047)
 │   │   ├── text-sources.json         ← per-text editorial provenance (ADR-047)
-│   │   ├── source-logos.json         ← 28 publisher logo + license entries (ADR-047)
+│   │   ├── source-logos.json         ← 28 source name + license entries (no logos ship) (ADR-047)
 │   │   ├── iss-modules.json
 │   │   ├── tiangong-modules.json
 │   │   ├── moon-sites.json           ← surface sites (`fleet_refs` per ADR-052)
@@ -740,13 +739,13 @@ Gold:          #ffc850
 
 font-display:   'Bebas Neue'    titles, names
 font-mono:      'Space Mono'    data, labels, HUD
-font-editorial: 'Crimson Pro'   real quotes + photo captions only (italic, >= 14px)
+font-reading:   'Inter'         long reading text (essays, science prose, captions; UXD-056)
 
 Type scale (src/lib/styles/tokens.css, UX A1 / Q2, docs/uxs/decisions/UXD-002-type-scale-and-the-11px-floor.md): floor 11px for all DOM and
 SVG UI text and for the 2D UI canvases —
   --size-label 11px (60% white, --color-text-label) · --size-meta 12px ·
   --size-body 14px · --size-lead 16px (15px under 600px width; panel overview,
-  upright in Space Mono) · --size-caption 14px (Crimson italic).
+  upright in Space Mono) · --size-caption 14px (Inter italic).
   No text below 11px; no italic outside real quotes and photo captions
   (mark each kept italic line `a1-keep: <why>`). Text under 12px keeps an
   effective alpha >= 0.58. Enforced by tests/e2e/type-floor.spec.ts.
@@ -758,12 +757,15 @@ SVG UI text and for the 2D UI canvases —
       fly-frame-runner.ts, three-label.ts, iconic-trajectory.ts labels (C7), the Milky Way
       lens overlay labels;
     keep their own sizes — science charts (CausalityMap, HrDiagram,
-      MassPeriodChart), Lab canvases (src/lib/lab/*Canvas.svelte, hero-canvas.ts,
-      FigureRenderer SVG), station-blueprint.ts texture, static/ diagrams, and
+      MassPeriodChart), FlightMapCanvas, the legacy fixed-bitmap exports of hero-canvas.ts,
+      FigureRenderer SVG, station-blueprint.ts texture, static/ diagrams, and
       dev tools (DebugPanel, AscentCameraDebug, FlybyDebugViewer, src/routes/dev/).
   Canvases that ARE UI and meet the floor: plan/+page.svelte, SurfaceFlatPatch,
     surface-2d-map.ts, ConstellationFinder, InstrumentTiles (SizesCanvas draws bodies only
-    since UXD-021; its names are DOM).
+    since UXD-021; its names are DOM), and the converted Lab figures (every canvas
+    inside FigureFrame, mountScene in hero-canvas.ts: DOM text at --size-label, canvas text
+    floored by `fs()`; guarded on every goal's opening screen by the "converted Lab figures"
+    tests in tests/e2e/type-floor.spec.ts).
 
 Scale bar and HUD (src/lib/universe/scale-bar.ts, src/lib/components/ScaleBar.svelte, UX C3,
 docs/uxs/decisions/UXD-021-explore-hud-scale-bar-picker-pills-references.md):
@@ -876,7 +878,7 @@ Hooks self-activate after `npm install` via the `prepare` script (`git config co
 
 > **Run `docker-e2e` on the BRANCH before merging an epic — don't let it first run post-merge on main.** For any large accumulated diff, heavy-3D, or perf-sensitive change: `gh workflow run docker-e2e.yml --ref <branch>` and get it green before the merge. `docker-e2e` is the ONLY gate that catches CI-GL/perf regressions, and it runs on **amd64 SwiftShader (software GL, GPU-less)** — a fundamentally different environment from a local Playwright run on **arm64 hardware GL**. A local e2e pass tells you nothing about the software-GL path. It also routinely gets cancelled/skipped on main (concurrency `cancel-in-progress` + the `chore(launches)` skip), so if you only rely on the post-merge run it may not even execute. **History:** the 2026-07-21 launch epic (66 commits) merged straight to main with preflight + a full local e2e (1086 passed, arm64) both green; docker-e2e then went red on main — a `scene.environment = heroEnvironment` (IBL) added per-frame GPU cost that starved the rAF smooth-zoom on software GL and tipped the surface-flat-patch / mount-perf / hotspot-chip desktop tests past their walls (consistent, not flake). It could not be reproduced locally at all (arm64 SwiftShader + 6× CPU throttle still passed). Two lessons compound: (1) 3D per-frame GPU cost must be validated on the software-GL/low-end path (this is the 3rd instance of that bug-class — see the surface-perf rules above); (2) run docker-e2e on the branch so a regression surfaces pre-merge, isolated, not buried in N commits on main.
 
-> **Recurring bug-classes — sweep for adjacent instances when you touch these (the 2026-07-21 launch-epic set; live inventory in `docs/wip/2026-07-21-latent-bug-class-sweep.md`).**
+> **Recurring bug-classes — sweep for adjacent instances when you touch these (the 2026-07-21 launch-epic set).**
 > 1. **`{#each … as x (KEY)}` keys must be unique + stable** — never key by a display string (`.title`/`.name`/`.label`); two items can share it → runtime `each_key_duplicate` pageerror (bit /colophon twice). Key by an id/path/slug or a composite `(x.a + '@' + x.b)`.
 > 2. **No hardcoded data-derived counts in e2e** — `toHaveCount(125)` etc. red every time the catalog grows. Use `toBeGreaterThanOrEqual(N)` + a loose cap, or read the count from the data in setup. (Structural counts like "3 EDL readouts" are fine.)
 > 3. **Per-frame GPU cost on an INTERACTIVE 3D scene starves rAF on software-GL CI** — `scene.environment = heroEnvironment` (IBL), extra render passes, heavy geometry. Fine on dev hardware GL, times out the GPU-less CI runner. Removed from SurfaceScene; **still live on `fly-helio-scene.ts` + `ascent-renderer.ts` (a /fly cinematic-vs-perf decision, not a blind revert)**. Validate 3D changes on the software-GL path.

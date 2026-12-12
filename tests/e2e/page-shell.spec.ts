@@ -44,6 +44,7 @@ const PAGES: Shell[] = [
   { path: '/catalog' },
   { path: '/learn' },
   { path: '/worlds' },
+  { path: '/stations' },
   { path: '/explore/hub' },
   { path: '/missions/apollo11', width: 760 },
   { path: '/fleet/saturn-v', width: 760 },

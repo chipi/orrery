@@ -19,6 +19,7 @@ import {
 import { bodyGravityMs2 } from '../mechanics/bodies';
 import { helioModel } from '../util/heliocentric';
 import type { FormulaDef } from '../spec';
+import { REF_SOURCES } from '../reference-cases';
 
 /**
  * Contract-invariant tests (S2a). These run over EVERY registered formula, so the
@@ -294,5 +295,90 @@ describe('M2 orbital formulas — happy-path numbers + fail branches', () => {
       const r = orbitalVelocity.compute({ altitudeKm: 200, body: id });
       expect(r.status.ok, `orbital-velocity should accept "${id}"`).toBe(true);
     }
+  });
+});
+
+describe('twr force diagram: the pad pushes back while thrust is below the weight', () => {
+  const vecs = (thrustN: number) => {
+    const fig = REGISTRY.get('twr')!.compute({ thrustN, massKg: 1e6, body: 'earth' }).figure as {
+      vectors: { labelKey: string; dir: { y: number }; magN: number }[];
+    };
+    return fig.vectors;
+  };
+
+  it('below TWR 1 a ground reaction balances the forces exactly', () => {
+    const v = vecs(5e6);
+    expect(v.map((x) => x.labelKey)).toContain('lab.vec.ground-reaction');
+    expect(v.reduce((a, x) => a + x.dir.y * x.magN, 0)).toBeCloseTo(0, 6);
+  });
+
+  it('at or above TWR 1 there is no ground reaction', () => {
+    expect(vecs(1.5e7).map((x) => x.labelKey)).not.toContain('lab.vec.ground-reaction');
+  });
+});
+
+describe('porkchop windows and the Mars 2020 check', () => {
+  const pc = (window: string) =>
+    REGISTRY.get('porkchop')!.compute({ destination: 'mars', window }) as {
+      values: Record<string, { value: number }>;
+      figure: { refPoint?: { depDay: number; tofDay: number; c3: number }; angleGrid: number[][] };
+    };
+
+  it('in the 2020 window the flown Mars 2020 launch is marked, because the model is within 2 km²/s² of its C3', () => {
+    // Tolerance 2 km²/s²: the model is coplanar two-body on mean orbits, so it leaves out the
+    // transfer's out-of-plane component (Mars's inclination) and the flown trajectory's own
+    // choices, which add departure energy; the launch declination does not change C3. It reads
+    // 13.19 on the flown dates
+    // against the flown 14.49 (R8); a model drift of more than the tolerance hides the point.
+    const r = pc('2020');
+    expect(r.figure.refPoint).toMatchObject({ tofDay: 203, c3: 14.49 });
+    // its departure day is 2020-07-30 counted from 2026-01-01
+    expect(r.figure.refPoint!.depDay).toBe(-1981);
+    expect(r.values.minC3.value).toBeLessThan(14.49);
+  });
+
+  it('the 2026 window has no flown mission to mark, and carries a transfer-angle field for Type I / II', () => {
+    const r = pc('2026');
+    expect(r.figure.refPoint).toBeUndefined();
+    const angles = r.figure.angleGrid.flat();
+    expect(angles.some((a) => a < 180)).toBe(true);
+    expect(angles.some((a) => a > 180)).toBe(true);
+  });
+});
+
+describe('curve figures: drag, flown cases and ruled-out bands', () => {
+  const defaults = (f: { inputs: { key: string; default?: unknown }[] }) =>
+    Object.fromEntries(f.inputs.map((i) => [i.key, i.default]));
+  const curves = [...REGISTRY.values()].flatMap((f) => {
+    const fig = f.compute(defaults(f) as never).figure;
+    return fig?.kind === 'curve' ? [{ f, fig }] : [];
+  });
+
+  it('every dragged point writes a number input of its own formula', () => {
+    const dragged = curves.filter((c) => c.fig.drag);
+    expect(dragged.length).toBeGreaterThanOrEqual(18);
+    for (const { f, fig } of dragged) {
+      const field = f.inputs.find((i) => i.key === fig.drag!.inputKey);
+      expect(field?.kind, `${f.id}: ${fig.drag!.inputKey}`).toBe('number');
+    }
+  });
+
+  it('every flown case names a ledger source, and the Apollo 11 burns sit on the rocket equation', () => {
+    for (const { fig } of curves)
+      for (const r of fig.refs ?? []) expect(REF_SOURCES[r.source], r.labelKey).toBeDefined();
+    const tsiolkovsky = curves.find((c) => c.f.id === 'tsiolkovsky')!.fig;
+    expect(tsiolkovsky.refs!.map((r) => r.y!.toFixed(3))).toEqual(['3.182', '0.889', '0.999']);
+    const entry = curves.find((c) => c.f.id === 'entry-heating')!.fig;
+    expect(entry.refs!.map((r) => r.x)).toEqual([6.48, 5.664]);
+  });
+
+  it('the vis-viva curve stops at r = 2a, where the ruled-out band begins', () => {
+    const vv = curves.find((c) => c.f.id === 'vis-viva')!.fig;
+    const xs = vv.series[0].points.map((p) => p.x);
+    const band = vv.regions![0];
+    expect(Math.max(...xs)).toBeLessThan(band.from);
+    expect(band.from).toBe(
+      2 * (REGISTRY.get('vis-viva')!.inputs.find((i) => i.key === 'aKm')!.default as number),
+    );
   });
 });

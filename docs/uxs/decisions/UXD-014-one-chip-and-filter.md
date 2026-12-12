@@ -3,7 +3,7 @@
 - **Status**: accepted
 - **Date**: 2026-11-12 (proposed and decided)
 - **Decider**: the operator, 2026-11-12 — chip option A on the prototype sheets, decisions D1 to D8, and
-  the answers O1 to O3 (`docs/wip/2026-11-11-ux-feedback-plan.md`, lines "A4 chips", "A4/A5
+  the answers O1 to O3 (the UX feedback plan, lines "A4 chips", "A4/A5
   follow-up", "A3–A6 answers", "A5 last two", "A4–A6 open items"). Inputs: C1, C3, G3, PG1, MI1, FL1,
   E8, ISS1
 - **Answers**: C1, C3, G3, PG1, MI1, FL1, E8, ISS1; slice A4
@@ -18,7 +18,7 @@ At `6c6925ccd5d` 17 recipes (and 18 HUD action looks that the 2026-11-12 runtime
 chips, pills, toggles and filter buttons: 8 heights (21–44 px), 7 radii, 8 active looks, 3 ARIA
 patterns for one job, a 44 px chip on desktop pointers, oval chips that were the only oval things in
 the UI, a FILTERS bar with the count at the far end, 4 looks of Reset view and a plain-text
-Watch-live link. Full inventory: `docs/wip/2026-11-12-slice-A4-brief.md` §1.
+Watch-live link. Full inventory: the slice A4 brief
 
 ## Options
 
@@ -63,7 +63,7 @@ overridden.
 `tests/e2e/chip.spec.ts` on three projects is the gate: size, corners, active look, FILTERS count,
 hit areas, and a sweep in which every visible button on the crawled routes is a `.ui-chip` or a
 control the sweep names by class. `src/lib/components/Chip.test.ts` covers the component. The A4
-check (the slice check kept in the brief, `docs/wip/2026-11-12-slice-A4-brief.md` §10, which
+check (the slice check kept in the brief, the slice A4 brief, which
 prints `A4-CHECK violations: 0`) is re-run by the independent checker; it is not a script in the
 repo.
 

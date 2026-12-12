@@ -25,6 +25,7 @@ export const SKIP_FILES = new Set([
   'src/lib/components/FlybyDebugViewer.svelte',
   'src/lib/components/AscentCameraDebug.svelte',
   'src/lib/components/LaunchDirectorDebugViewer.svelte',
+  'src/lib/components/ShaderLinkDebug.svelte',
 ]);
 const DEBUG_COMPONENTS = new Set(['DebugPanelRegistrar', 'RenderingDebugRegistrar']);
 const ATTRS = new Set([

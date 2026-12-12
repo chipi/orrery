@@ -32,6 +32,16 @@
 
   // Goal picker — default to the M1 launch-a-rocket ladder.
   let selectedGoalId = $state('launch-a-rocket');
+  // `?goal=<id>` (the Science "Try it in the Lab" links) opens that goal. Applied after
+  // hydration so the client's first render matches the prerendered launch-a-rocket HTML;
+  // an unknown id keeps the default.
+  let goalParamApplied = false;
+  $effect(() => {
+    if (!browser || goalParamApplied) return;
+    goalParamApplied = true;
+    const id = page.url.searchParams.get('goal');
+    if (id && GOALS.has(id)) selectedGoalId = id;
+  });
   const goal = $derived(GOALS.get(selectedGoalId) ?? [...GOALS.values()][0]);
 
   // ONE card-state owner for all lab views (S5 step 4): Notebook (and Canvas,
@@ -206,6 +216,17 @@
     background: transparent;
     color: rgba(255, 255, 255, 0.6);
     cursor: pointer;
+  }
+  /* Touch: the 26 px tab keeps its look; a ::before strip makes the tap area 44 px tall (the tabs sit
+     4 px apart side by side, so the strip is vertical only). */
+  :global(html[data-touch]) .lab__view-btn {
+    position: relative;
+  }
+  :global(html[data-touch]) .lab__view-btn::before {
+    content: '';
+    position: absolute;
+    inset-block: -10px;
+    inset-inline: 0;
   }
   .lab__view-btn--on {
     color: #fff;

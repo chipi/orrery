@@ -1,0 +1,1190 @@
+{
+  "history/apollo-11-1969": {
+    "cards": [],
+    "goals": [
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "history/newton-principia-1687": {
+    "cards": [
+      {
+        "id": "newton-second-law",
+        "titleKey": "lab.f.newton-second-law.title"
+      },
+      {
+        "id": "momentum",
+        "titleKey": "lab.f.momentum.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "launch-a-rocket",
+        "titleKey": "lab.goal.launch-a-rocket.title"
+      }
+    ]
+  },
+  "history/tsiolkovsky-equation-1903": {
+    "cards": [
+      {
+        "id": "tsiolkovsky",
+        "titleKey": "lab.f.tsiolkovsky.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "launch-a-rocket",
+        "titleKey": "lab.goal.launch-a-rocket.title"
+      },
+      {
+        "id": "engines-of-the-world",
+        "titleKey": "lab.goal.engines.title"
+      }
+    ]
+  },
+  "mission-phases/ascent-guidance": {
+    "cards": [
+      {
+        "id": "ascent-guidance",
+        "titleKey": "lab.f.guidance.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "flying-computer",
+        "titleKey": "lab.goal.flying-computer.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "mission-phases/ballistic-coefficient": {
+    "cards": [
+      {
+        "id": "terminal-velocity",
+        "titleKey": "lab.f.terminal.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "land-on-earth",
+        "titleKey": "lab.goal.land-earth.title"
+      },
+      {
+        "id": "land-on-mars",
+        "titleKey": "lab.goal.land-mars.title"
+      },
+      {
+        "id": "land-on-venus",
+        "titleKey": "lab.goal.land-venus.title"
+      },
+      {
+        "id": "land-on-titan",
+        "titleKey": "lab.goal.land-titan.title"
+      },
+      {
+        "id": "probe-jupiter",
+        "titleKey": "lab.goal.probe-jupiter.title"
+      },
+      {
+        "id": "land-on-mercury",
+        "titleKey": "lab.goal.land-mercury.title"
+      }
+    ]
+  },
+  "mission-phases/deorbit-corridor": {
+    "cards": [
+      {
+        "id": "deorbit-burn",
+        "titleKey": "lab.f.deorbit.title"
+      },
+      {
+        "id": "entry-corridor",
+        "titleKey": "lab.f.corridor.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "land-on-earth",
+        "titleKey": "lab.goal.land-earth.title"
+      },
+      {
+        "id": "land-on-venus",
+        "titleKey": "lab.goal.land-venus.title"
+      },
+      {
+        "id": "probe-jupiter",
+        "titleKey": "lab.goal.probe-jupiter.title"
+      }
+    ]
+  },
+  "mission-phases/edl": {
+    "cards": [
+      {
+        "id": "airbags-check",
+        "titleKey": "lab.f.airbags.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "land-on-mars",
+        "titleKey": "lab.goal.land-mars.title"
+      }
+    ]
+  },
+  "mission-phases/entry-footprint": {
+    "cards": [
+      {
+        "id": "entry-range-control",
+        "titleKey": "lab.f.rangectl.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "entry-computer",
+        "titleKey": "lab.goal.entry-computer.title"
+      }
+    ]
+  },
+  "mission-phases/entry-heating": {
+    "cards": [
+      {
+        "id": "entry-heating",
+        "titleKey": "lab.f.entry.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "land-on-earth",
+        "titleKey": "lab.goal.land-earth.title"
+      },
+      {
+        "id": "land-on-venus",
+        "titleKey": "lab.goal.land-venus.title"
+      },
+      {
+        "id": "land-on-titan",
+        "titleKey": "lab.goal.land-titan.title"
+      },
+      {
+        "id": "probe-jupiter",
+        "titleKey": "lab.goal.probe-jupiter.title"
+      }
+    ]
+  },
+  "mission-phases/flight-computers": {
+    "cards": [
+      {
+        "id": "entry-closed-loop",
+        "titleKey": "lab.f.entryloop.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "flying-computer",
+        "titleKey": "lab.goal.flying-computer.title"
+      },
+      {
+        "id": "landing-computer",
+        "titleKey": "lab.goal.landing-computer.title"
+      },
+      {
+        "id": "entry-computer",
+        "titleKey": "lab.goal.entry-computer.title"
+      }
+    ]
+  },
+  "mission-phases/gravity-turn": {
+    "cards": [
+      {
+        "id": "ascent-to-orbit",
+        "titleKey": "lab.f.ascent.title"
+      },
+      {
+        "id": "ascent-guidance",
+        "titleKey": "lab.f.guidance.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "reach-orbit",
+        "titleKey": "lab.goal.reach-orbit.title"
+      },
+      {
+        "id": "flying-computer",
+        "titleKey": "lab.goal.flying-computer.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "mission-phases/launch": {
+    "cards": [
+      {
+        "id": "launch-site",
+        "titleKey": "lab.f.launch-site.title"
+      },
+      {
+        "id": "dv-to-orbit",
+        "titleKey": "lab.f.dvorbit.title"
+      },
+      {
+        "id": "ascent-to-orbit",
+        "titleKey": "lab.f.ascent.title"
+      },
+      {
+        "id": "launch-azimuth",
+        "titleKey": "lab.f.azimuth.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "launch-a-rocket",
+        "titleKey": "lab.goal.launch-a-rocket.title"
+      },
+      {
+        "id": "reach-orbit",
+        "titleKey": "lab.goal.reach-orbit.title"
+      },
+      {
+        "id": "choose-an-orbit",
+        "titleKey": "lab.goal.choose-orbit.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "mission-phases/lifting-entry": {
+    "cards": [
+      {
+        "id": "entry-steering",
+        "titleKey": "lab.f.esteer.title"
+      },
+      {
+        "id": "entry-closed-loop",
+        "titleKey": "lab.f.entryloop.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "entry-computer",
+        "titleKey": "lab.goal.entry-computer.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "mission-phases/orbit-insertion": {
+    "cards": [
+      {
+        "id": "cislunar-transfer",
+        "titleKey": "lab.f.cislunar.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "reach-the-moon",
+        "titleKey": "lab.goal.reach-moon.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "mission-phases/propulsive-landing": {
+    "cards": [
+      {
+        "id": "descent-burn",
+        "titleKey": "lab.f.descent-burn.title"
+      },
+      {
+        "id": "powered-descent",
+        "titleKey": "lab.f.pdescent.title"
+      },
+      {
+        "id": "soft-landing-check",
+        "titleKey": "lab.f.soft-land.title"
+      },
+      {
+        "id": "retro-descent",
+        "titleKey": "lab.f.retro.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "land-on-earth",
+        "titleKey": "lab.goal.land-earth.title"
+      },
+      {
+        "id": "land-on-the-moon",
+        "titleKey": "lab.goal.land-moon.title"
+      },
+      {
+        "id": "land-on-mars",
+        "titleKey": "lab.goal.land-mars.title"
+      },
+      {
+        "id": "land-on-venus",
+        "titleKey": "lab.goal.land-venus.title"
+      },
+      {
+        "id": "land-on-titan",
+        "titleKey": "lab.goal.land-titan.title"
+      },
+      {
+        "id": "land-on-mercury",
+        "titleKey": "lab.goal.land-mercury.title"
+      },
+      {
+        "id": "landing-computer",
+        "titleKey": "lab.goal.landing-computer.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "mission-phases/skip-entry": {
+    "cards": [
+      {
+        "id": "entry-steering",
+        "titleKey": "lab.f.esteer.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "entry-computer",
+        "titleKey": "lab.goal.entry-computer.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "mission-phases/terminal-velocity": {
+    "cards": [
+      {
+        "id": "terminal-velocity",
+        "titleKey": "lab.f.terminal.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "land-on-earth",
+        "titleKey": "lab.goal.land-earth.title"
+      },
+      {
+        "id": "land-on-mars",
+        "titleKey": "lab.goal.land-mars.title"
+      },
+      {
+        "id": "land-on-venus",
+        "titleKey": "lab.goal.land-venus.title"
+      },
+      {
+        "id": "land-on-titan",
+        "titleKey": "lab.goal.land-titan.title"
+      },
+      {
+        "id": "probe-jupiter",
+        "titleKey": "lab.goal.probe-jupiter.title"
+      },
+      {
+        "id": "land-on-mercury",
+        "titleKey": "lab.goal.land-mercury.title"
+      }
+    ]
+  },
+  "mission-phases/trans-x-injection": {
+    "cards": [
+      {
+        "id": "cislunar-transfer",
+        "titleKey": "lab.f.cislunar.title"
+      },
+      {
+        "id": "oberth-departure-dv",
+        "titleKey": "lab.f.oberth.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "reach-the-moon",
+        "titleKey": "lab.goal.reach-moon.title"
+      },
+      {
+        "id": "leave-the-solar-system",
+        "titleKey": "lab.goal.leave-system.title"
+      },
+      {
+        "id": "plan-a-mission",
+        "titleKey": "lab.goal.plan-mission.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "orbits/cislunar-orbits": {
+    "cards": [
+      {
+        "id": "cislunar-transfer",
+        "titleKey": "lab.f.cislunar.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "reach-the-moon",
+        "titleKey": "lab.goal.reach-moon.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "orbits/escape-velocity": {
+    "cards": [
+      {
+        "id": "solar-escape-velocity",
+        "titleKey": "lab.f.solesc.title"
+      },
+      {
+        "id": "escape-verdict",
+        "titleKey": "lab.f.escverd.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "leave-the-solar-system",
+        "titleKey": "lab.goal.leave-system.title"
+      },
+      {
+        "id": "plan-a-mission",
+        "titleKey": "lab.goal.plan-mission.title"
+      }
+    ]
+  },
+  "orbits/hill-sphere": {
+    "cards": [
+      {
+        "id": "micro-g-surface",
+        "titleKey": "lab.f.microg.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "touch-small-world",
+        "titleKey": "lab.goal.touch-small-world.title"
+      }
+    ]
+  },
+  "orbits/inclination": {
+    "cards": [
+      {
+        "id": "frozen-orbit",
+        "titleKey": "lab.f.frozen.title"
+      },
+      {
+        "id": "launch-azimuth",
+        "titleKey": "lab.f.azimuth.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "choose-an-orbit",
+        "titleKey": "lab.goal.choose-orbit.title"
+      }
+    ]
+  },
+  "orbits/keplerian-orbit": {
+    "cards": [
+      {
+        "id": "orbital-velocity",
+        "titleKey": "lab.f.orbital-velocity.title"
+      },
+      {
+        "id": "iss-pass",
+        "titleKey": "lab.f.isspass.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "reach-orbit",
+        "titleKey": "lab.goal.reach-orbit.title"
+      },
+      {
+        "id": "reach-the-moon",
+        "titleKey": "lab.goal.reach-moon.title"
+      },
+      {
+        "id": "land-on-the-moon",
+        "titleKey": "lab.goal.land-moon.title"
+      },
+      {
+        "id": "land-on-mercury",
+        "titleKey": "lab.goal.land-mercury.title"
+      },
+      {
+        "id": "catch-the-iss",
+        "titleKey": "lab.goal.catch-iss.title"
+      }
+    ]
+  },
+  "orbits/orbit-regimes": {
+    "cards": [
+      {
+        "id": "orbit-regime",
+        "titleKey": "lab.f.regime.title"
+      },
+      {
+        "id": "constellation-coverage",
+        "titleKey": "lab.f.coverage.title"
+      },
+      {
+        "id": "ground-track-shift",
+        "titleKey": "lab.f.gtrack.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "choose-an-orbit",
+        "titleKey": "lab.goal.choose-orbit.title"
+      },
+      {
+        "id": "catch-the-iss",
+        "titleKey": "lab.goal.catch-iss.title"
+      }
+    ]
+  },
+  "orbits/special-orbits": {
+    "cards": [
+      {
+        "id": "geostationary-altitude",
+        "titleKey": "lab.f.geo.title"
+      },
+      {
+        "id": "frozen-orbit",
+        "titleKey": "lab.f.frozen.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "choose-an-orbit",
+        "titleKey": "lab.goal.choose-orbit.title"
+      }
+    ]
+  },
+  "orbits/sun-synchronous": {
+    "cards": [
+      {
+        "id": "sun-synchronous",
+        "titleKey": "lab.f.sso.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "choose-an-orbit",
+        "titleKey": "lab.goal.choose-orbit.title"
+      }
+    ]
+  },
+  "orbits/synodic-period": {
+    "cards": [
+      {
+        "id": "launch-window",
+        "titleKey": "lab.f.synodic.title"
+      },
+      {
+        "id": "planet-elongation",
+        "titleKey": "lab.f.elong.title"
+      },
+      {
+        "id": "max-elongation",
+        "titleKey": "lab.f.maxelong.title"
+      },
+      {
+        "id": "retrograde-motion",
+        "titleKey": "lab.f.retrograde.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "get-to-mars",
+        "titleKey": "lab.goal.get-mars.title"
+      },
+      {
+        "id": "observe-the-sky",
+        "titleKey": "lab.goal.observe-sky.title"
+      },
+      {
+        "id": "plan-a-mission",
+        "titleKey": "lab.goal.plan-mission.title"
+      }
+    ]
+  },
+  "orbits/vis-viva": {
+    "cards": [
+      {
+        "id": "vis-viva",
+        "titleKey": "lab.f.vis-viva.title"
+      },
+      {
+        "id": "hohmann-transfer",
+        "titleKey": "lab.f.hohmann.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "reach-the-moon",
+        "titleKey": "lab.goal.reach-moon.title"
+      }
+    ]
+  },
+  "porkchop/contour-reading": {
+    "cards": [
+      {
+        "id": "porkchop",
+        "titleKey": "lab.f.porkchop.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "get-to-mars",
+        "titleKey": "lab.goal.get-mars.title"
+      }
+    ]
+  },
+  "porkchop/dv-heatmap": {
+    "cards": [
+      {
+        "id": "porkchop",
+        "titleKey": "lab.f.porkchop.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "get-to-mars",
+        "titleKey": "lab.goal.get-mars.title"
+      }
+    ]
+  },
+  "porkchop/what-is-a-porkchop": {
+    "cards": [
+      {
+        "id": "launch-window",
+        "titleKey": "lab.f.synodic.title"
+      },
+      {
+        "id": "porkchop",
+        "titleKey": "lab.f.porkchop.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "get-to-mars",
+        "titleKey": "lab.goal.get-mars.title"
+      },
+      {
+        "id": "plan-a-mission",
+        "titleKey": "lab.goal.plan-mission.title"
+      }
+    ]
+  },
+  "propulsion/c3": {
+    "cards": [
+      {
+        "id": "heliocentric-escape-dv",
+        "titleKey": "lab.f.helesc.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "leave-the-solar-system",
+        "titleKey": "lab.goal.leave-system.title"
+      }
+    ]
+  },
+  "propulsion/dv-budget": {
+    "cards": [
+      {
+        "id": "delta-v-margin",
+        "titleKey": "lab.f.delta-v-margin.title"
+      },
+      {
+        "id": "dv-to-orbit",
+        "titleKey": "lab.f.dvorbit.title"
+      },
+      {
+        "id": "reach-orbit-verdict",
+        "titleKey": "lab.f.reach-orbit.title"
+      },
+      {
+        "id": "interplanetary-transfer",
+        "titleKey": "lab.f.interplanetary.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "launch-a-rocket",
+        "titleKey": "lab.goal.launch-a-rocket.title"
+      },
+      {
+        "id": "reach-the-moon",
+        "titleKey": "lab.goal.reach-moon.title"
+      },
+      {
+        "id": "land-on-the-moon",
+        "titleKey": "lab.goal.land-moon.title"
+      },
+      {
+        "id": "get-to-mars",
+        "titleKey": "lab.goal.get-mars.title"
+      },
+      {
+        "id": "land-on-mercury",
+        "titleKey": "lab.goal.land-mercury.title"
+      },
+      {
+        "id": "plan-a-mission",
+        "titleKey": "lab.goal.plan-mission.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "propulsion/engine-clustering": {
+    "cards": [
+      {
+        "id": "engine-count",
+        "titleKey": "lab.f.engines.title"
+      },
+      {
+        "id": "booster-count",
+        "titleKey": "lab.f.boosters.title"
+      },
+      {
+        "id": "cluster-thrust",
+        "titleKey": "lab.f.cluster.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "scale-a-rocket",
+        "titleKey": "lab.goal.scale-rocket.title"
+      }
+    ]
+  },
+  "propulsion/engine-types": {
+    "cards": [
+      {
+        "id": "engine-performance",
+        "titleKey": "lab.f.engine-perf.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "engines-of-the-world",
+        "titleKey": "lab.goal.engines.title"
+      }
+    ]
+  },
+  "propulsion/fuels-and-oxidizers": {
+    "cards": [],
+    "goals": [
+      {
+        "id": "engines-of-the-world",
+        "titleKey": "lab.goal.engines.title"
+      }
+    ]
+  },
+  "propulsion/newtons-laws": {
+    "cards": [
+      {
+        "id": "newton-second-law",
+        "titleKey": "lab.f.newton-second-law.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "launch-a-rocket",
+        "titleKey": "lab.goal.launch-a-rocket.title"
+      },
+      {
+        "id": "motion-first-principles",
+        "titleKey": "lab.goal.motion.title"
+      }
+    ]
+  },
+  "propulsion/oberth-effect": {
+    "cards": [
+      {
+        "id": "oberth-departure-dv",
+        "titleKey": "lab.f.oberth.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "leave-the-solar-system",
+        "titleKey": "lab.goal.leave-system.title"
+      },
+      {
+        "id": "plan-a-mission",
+        "titleKey": "lab.goal.plan-mission.title"
+      }
+    ]
+  },
+  "propulsion/rocket-stages": {
+    "cards": [
+      {
+        "id": "rocket-sizing",
+        "titleKey": "lab.f.sizing.title"
+      },
+      {
+        "id": "staging",
+        "titleKey": "lab.f.staging.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "scale-a-rocket",
+        "titleKey": "lab.goal.scale-rocket.title"
+      }
+    ]
+  },
+  "propulsion/specific-impulse": {
+    "cards": [
+      {
+        "id": "tsiolkovsky",
+        "titleKey": "lab.f.tsiolkovsky.title"
+      },
+      {
+        "id": "staging",
+        "titleKey": "lab.f.staging.title"
+      },
+      {
+        "id": "engine-performance",
+        "titleKey": "lab.f.engine-perf.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "launch-a-rocket",
+        "titleKey": "lab.goal.launch-a-rocket.title"
+      },
+      {
+        "id": "scale-a-rocket",
+        "titleKey": "lab.goal.scale-rocket.title"
+      },
+      {
+        "id": "engines-of-the-world",
+        "titleKey": "lab.goal.engines.title"
+      }
+    ]
+  },
+  "propulsion/throttling-and-gimbaling": {
+    "cards": [
+      {
+        "id": "powered-descent",
+        "titleKey": "lab.f.pdescent.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "landing-computer",
+        "titleKey": "lab.goal.landing-computer.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "propulsion/thrust-and-twr": {
+    "cards": [
+      {
+        "id": "thrust-from-flow",
+        "titleKey": "lab.f.thrust-flow.title"
+      },
+      {
+        "id": "twr",
+        "titleKey": "lab.f.twr.title"
+      },
+      {
+        "id": "liftoff-thrust",
+        "titleKey": "lab.f.liftoff.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "launch-a-rocket",
+        "titleKey": "lab.goal.launch-a-rocket.title"
+      },
+      {
+        "id": "scale-a-rocket",
+        "titleKey": "lab.goal.scale-rocket.title"
+      },
+      {
+        "id": "land-on-the-moon",
+        "titleKey": "lab.goal.land-moon.title"
+      }
+    ]
+  },
+  "propulsion/tsiolkovsky": {
+    "cards": [
+      {
+        "id": "tsiolkovsky",
+        "titleKey": "lab.f.tsiolkovsky.title"
+      },
+      {
+        "id": "staging",
+        "titleKey": "lab.f.staging.title"
+      },
+      {
+        "id": "engine-performance",
+        "titleKey": "lab.f.engine-perf.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "launch-a-rocket",
+        "titleKey": "lab.goal.launch-a-rocket.title"
+      },
+      {
+        "id": "scale-a-rocket",
+        "titleKey": "lab.goal.scale-rocket.title"
+      },
+      {
+        "id": "engines-of-the-world",
+        "titleKey": "lab.goal.engines.title"
+      }
+    ]
+  },
+  "propulsion/v-infinity": {
+    "cards": [
+      {
+        "id": "oberth-departure-dv",
+        "titleKey": "lab.f.oberth.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "leave-the-solar-system",
+        "titleKey": "lab.goal.leave-system.title"
+      },
+      {
+        "id": "plan-a-mission",
+        "titleKey": "lab.goal.plan-mission.title"
+      }
+    ]
+  },
+  "scales-time/light-minute": {
+    "cards": [
+      {
+        "id": "signal-latency",
+        "titleKey": "lab.f.latency.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "choose-an-orbit",
+        "titleKey": "lab.goal.choose-orbit.title"
+      }
+    ]
+  },
+  "scales-time/moon-phases": {
+    "cards": [],
+    "goals": [
+      {
+        "id": "moon-phases",
+        "titleKey": "lab.goal.moon-phases.title"
+      }
+    ]
+  },
+  "scales-time/sidereal-synodic": {
+    "cards": [
+      {
+        "id": "launch-window",
+        "titleKey": "lab.f.synodic.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "get-to-mars",
+        "titleKey": "lab.goal.get-mars.title"
+      },
+      {
+        "id": "plan-a-mission",
+        "titleKey": "lab.goal.plan-mission.title"
+      }
+    ]
+  },
+  "transfers/coplanar-trajectories": {
+    "cards": [
+      {
+        "id": "interplanetary-transfer",
+        "titleKey": "lab.f.interplanetary.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "get-to-mars",
+        "titleKey": "lab.goal.get-mars.title"
+      },
+      {
+        "id": "plan-a-mission",
+        "titleKey": "lab.goal.plan-mission.title"
+      }
+    ]
+  },
+  "transfers/free-return": {
+    "cards": [],
+    "goals": [
+      {
+        "id": "reach-the-moon",
+        "titleKey": "lab.goal.reach-moon.title"
+      }
+    ]
+  },
+  "transfers/gravity-assist": {
+    "cards": [
+      {
+        "id": "gravity-assist",
+        "titleKey": "lab.f.grav.title"
+      },
+      {
+        "id": "assist-chain",
+        "titleKey": "lab.f.assistchain.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "leave-the-solar-system",
+        "titleKey": "lab.goal.leave-system.title"
+      },
+      {
+        "id": "plan-a-mission",
+        "titleKey": "lab.goal.plan-mission.title"
+      }
+    ]
+  },
+  "transfers/hohmann-transfer": {
+    "cards": [
+      {
+        "id": "hohmann-transfer",
+        "titleKey": "lab.f.hohmann.title"
+      },
+      {
+        "id": "interplanetary-transfer",
+        "titleKey": "lab.f.interplanetary.title"
+      },
+      {
+        "id": "cislunar-transfer",
+        "titleKey": "lab.f.cislunar.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "reach-the-moon",
+        "titleKey": "lab.goal.reach-moon.title"
+      },
+      {
+        "id": "get-to-mars",
+        "titleKey": "lab.goal.get-mars.title"
+      },
+      {
+        "id": "plan-a-mission",
+        "titleKey": "lab.goal.plan-mission.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "transfers/lambert-problem": {
+    "cards": [
+      {
+        "id": "porkchop",
+        "titleKey": "lab.f.porkchop.title"
+      },
+      {
+        "id": "cislunar-transfer",
+        "titleKey": "lab.f.cislunar.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "reach-the-moon",
+        "titleKey": "lab.goal.reach-moon.title"
+      },
+      {
+        "id": "get-to-mars",
+        "titleKey": "lab.goal.get-mars.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "transfers/patched-conics": {
+    "cards": [
+      {
+        "id": "interplanetary-transfer",
+        "titleKey": "lab.f.interplanetary.title"
+      },
+      {
+        "id": "cislunar-transfer",
+        "titleKey": "lab.f.cislunar.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "reach-the-moon",
+        "titleKey": "lab.goal.reach-moon.title"
+      },
+      {
+        "id": "get-to-mars",
+        "titleKey": "lab.goal.get-mars.title"
+      },
+      {
+        "id": "plan-a-mission",
+        "titleKey": "lab.goal.plan-mission.title"
+      },
+      {
+        "id": "apollo-round-trip",
+        "titleKey": "lab.goal.apollo-roundtrip.title"
+      }
+    ]
+  },
+  "transfers/transfer-ellipse": {
+    "cards": [
+      {
+        "id": "hohmann-transfer",
+        "titleKey": "lab.f.hohmann.title"
+      }
+    ],
+    "goals": [
+      {
+        "id": "reach-the-moon",
+        "titleKey": "lab.goal.reach-moon.title"
+      }
+    ]
+  }
+}

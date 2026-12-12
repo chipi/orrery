@@ -6,10 +6,6 @@
   "diagram_quality": "polished",
   "see_in_app": [
     {
-      "route": "/lab",
-      "context_key": "The Physics Lab's re-entry-computer lesson flies a real 2-DOF lifting entry and measures how bank widens the survivable corridor"
-    },
-    {
       "route": "/fly",
       "query": "?descent=1",
       "context_key": "Fly an Earth-return capsule's entry end-to-end and watch it steer through peak-g to splashdown"
@@ -27,6 +23,6 @@
       "t": "core"
     }
   ],
-  "reviewed_at": "2026-09-01",
-  "review_hash": "c179e19ffb22"
+  "reviewed_at": "2026-12-09",
+  "review_hash": "e4ed1476d3c4"
 }

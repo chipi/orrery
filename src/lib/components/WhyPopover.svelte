@@ -22,10 +22,12 @@
     - title (required): popover header
     - body (required): explanation text (1-3 sentences)
     - tab + section (optional): if provided, renders a "Read full" link
+    - lab (optional): { href, label } renders a second link, into the Lab.
       into /science for users who want the full chapter.
 -->
 <script lang="ts">
   import Chip from '$lib/components/Chip.svelte';
+  import InfoChipIcon from '$lib/components/icons/InfoChipIcon.svelte';
   import { onDestroy, onMount } from 'svelte';
   import { localHref } from '$lib/locale';
   import * as m from '$lib/paraglide/messages.js';
@@ -40,12 +42,41 @@
     triggerLabel?: string;
     /** The small heading over the title. Defaults to "Why this number"; pass '' to draw none. */
     eyebrow?: string;
+    /** A second link, into the Lab (the /fly flight-computer tag). */
+    lab?: { href: string; label: string };
+    /** Open in the bottom-right corner instead of under the trigger (a HUD over a scene: the
+     *  popover must not cover the view). Phones keep the bottom sheet. */
+    corner?: boolean;
+    /** Draw the trigger as the ⓘ icon the HUD's science chips use, beside a label drawn as HUD
+     *  text by the caller, instead of the gold `Why?` chip. */
+    icon?: boolean;
   };
-  let { title, body, tab, section, triggerLabel, eyebrow }: Props = $props();
+  let {
+    title,
+    body,
+    tab,
+    section,
+    triggerLabel,
+    eyebrow,
+    lab,
+    corner = false,
+    icon = false,
+  }: Props = $props();
 
   let open = $state(false);
   let trigger: HTMLButtonElement | null = $state(null);
   let popover: HTMLDivElement | null = $state(null);
+
+  // A corner popover lives on <body>: a transformed HUD ancestor would otherwise make
+  // `position: fixed` relative to itself instead of the viewport.
+  function toBody(node: HTMLElement, on: boolean) {
+    if (on) document.body.appendChild(node);
+    return {
+      destroy() {
+        if (on) node.remove();
+      },
+    };
+  }
 
   function toggle() {
     open = !open;
@@ -83,20 +114,24 @@
     type="button"
     class="trigger ui-hit"
     class:open
+    class:icon
     bind:this={trigger}
     aria-expanded={open}
     aria-haspopup="dialog"
     aria-label={m.why_popover_aria_open({ title })}
     onclick={toggle}
   >
-    {triggerLabel ?? m.why_popover_trigger()}
+    {#if icon}<span class="dot"><InfoChipIcon size={14} /></span>{:else}{triggerLabel ??
+        m.why_popover_trigger()}{/if}
   </button>
   {#if open}
     <div
       class="popover"
+      class:corner
       role="dialog"
       aria-label={title}
       bind:this={popover}
+      use:toBody={corner}
       data-testid="why-popover"
     >
       <div class="header">
@@ -114,6 +149,11 @@
         <a class="more" href={localHref(`/science/${tab}/${section}`)} onclick={close}>
           {m.why_popover_read_full()}
         </a>
+      {/if}
+      {#if lab}
+        <a class="more" href={localHref(lab.href)} onclick={close} data-testid="why-popover-lab"
+          >{lab.label}</a
+        >
       {/if}
     </div>
   {/if}
@@ -157,6 +197,38 @@
     background: rgba(255, 200, 80, 0.08);
     outline: none;
   }
+  /* the ⓘ trigger: ScienceChip's look (24 px hit, 14 px icon in the state colour), no chip frame */
+  .trigger.icon {
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0 2px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    color: var(--color-state);
+    background: transparent;
+  }
+  .trigger.icon .dot {
+    display: inline-flex;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    transition: background 120ms;
+  }
+  .trigger.icon:hover,
+  .trigger.icon.open {
+    background: transparent;
+  }
+  .trigger.icon:hover .dot,
+  .trigger.icon:focus-visible .dot,
+  .trigger.icon.open .dot {
+    background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+  .trigger.icon:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
 
   .popover {
     position: absolute;
@@ -199,6 +271,10 @@
     color: rgba(255, 255, 255, 0.78);
     margin: 0 0 6px;
   }
+  .more + .more {
+    display: block;
+    margin-top: 4px;
+  }
   .more {
     display: inline-block;
     font-family: var(--font-mono, 'Space Mono', monospace);
@@ -213,6 +289,16 @@
     outline: none;
   }
 
+  .popover.corner {
+    position: fixed;
+    top: auto;
+    left: auto;
+    right: 16px;
+    bottom: 96px;
+    /* above the full-screen /fly scenes (z-index 200) it now sits beside on <body> */
+    z-index: 210;
+  }
+
   @media (max-width: 600px) {
     /* Bottom sheet on small screens — easier reach than an absolutely-
        positioned popover that may clip to the right edge. */
@@ -223,6 +309,11 @@
       right: 8px;
       bottom: 80px;
       width: auto;
+    }
+    .popover.corner {
+      left: 8px;
+      right: 8px;
+      bottom: 80px;
     }
   }
 </style>

@@ -1,5 +1,6 @@
 /** "Scale a rocket" formulas: payload to mass, liftoff thrust, engine count, staging, boosters, cluster thrust. */
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
+import { logSpace } from '../util/log-space';
 import { G0 } from '../util/constants';
 
 // ─── "Scale a rocket" — payload → mass → thrust → engines → stages → boosters ──
@@ -120,10 +121,11 @@ export const rocketSizing: FormulaDef<{
       assumptions: ['lab.assume.single-stage', 'lab.assume.ideal-no-losses'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'deltaVKms' },
         provenance: { fidelity: 'computed', module: 'ascent/sizing' },
         assumptions: ['lab.assume.single-stage'],
         x: { labelKey: 'lab.axis.dv', units: 'km/s' },
-        y: { labelKey: 'lab.axis.mass', units: 'kg' },
+        y: { labelKey: 'lab.axis.mass', units: 'kg', scale: 'log' },
         series: [{ points }],
         marks: [{ at: { x: deltaVKms, y: m0 }, labelKey: 'lab.mark.you-are-here', kind: 'point' }],
       },
@@ -194,6 +196,8 @@ export const liftoffThrust: FormulaDef<{ grossMassKg: number; liftoffTwr: number
       assumptions: ['lab.assume.earth-launch', 'lab.assume.at-liftoff'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'liftoffTwr' },
+        regions: [{ axis: 'x', from: 0, to: 1, labelKey: 'lab.region.no-liftoff' }],
         provenance: { fidelity: 'computed', module: 'ascent/sizing' },
         assumptions: ['lab.assume.at-liftoff'],
         x: { labelKey: 'lab.axis.twr', units: '' },
@@ -260,17 +264,24 @@ export const engineCount: FormulaDef<{ thrustN: number; engineThrustN: number }>
     }
     const n = Math.ceil(thrustN / engineThrustN);
     const points: Vec2[] = [];
-    for (let fe = 100000; fe <= 8000000.001; fe += 100000)
-      points.push({ x: fe, y: Math.ceil(thrustN / fe) });
+    // From the engine that would take a dozen to one that lifts it alone (and past your engine),
+    // so the steps show at any rocket size, not only between 100 kN and 8 MN.
+    for (const fe of logSpace(
+      Math.max(1, thrustN / 12),
+      Math.max(thrustN * 1.5, engineThrustN * 1.2),
+      120,
+    ))
+      points.push({ x: fe, y: Math.max(1, Math.ceil(thrustN / fe)) });
     return {
       values: { engineCount: { value: n, units: '' } },
       status: { ok: true },
       assumptions: ['lab.assume.equal-engines', 'lab.assume.sea-level-thrust'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'engineThrustN' },
         provenance: { fidelity: 'computed', module: 'ascent/sizing' },
         assumptions: ['lab.assume.equal-engines'],
-        x: { labelKey: 'lab.axis.per-engine', units: 'N' },
+        x: { labelKey: 'lab.axis.per-engine', units: 'N', scale: 'log' },
         y: { labelKey: 'lab.axis.engine-count', units: '' },
         series: [{ points }],
         marks: [
@@ -295,6 +306,7 @@ export const staging: FormulaDef<{ deltaVKms: number; ispS: number; structuralFr
     titleKey: 'lab.f.staging.title',
     inWordsKey: 'lab.f.staging.in-words',
     citationKey: 'propulsion/rocket-stages',
+    alsoScience: ['propulsion/specific-impulse', 'propulsion/tsiolkovsky'],
     learnMore: {
       url: 'https://www.grc.nasa.gov/www/k-12/rocket/rktstage.html',
       source: 'nasa-glenn',
@@ -358,7 +370,12 @@ export const staging: FormulaDef<{ deltaVKms: number; ispS: number; structuralFr
       const ceiling = ve * Math.log(1 / eps);
       const stages = Math.max(1, Math.ceil(deltaVKms / ceiling));
       const points: Vec2[] = [];
-      for (let n = 1; n <= 4; n++) points.push({ x: n, y: n * ceiling });
+      for (let n = 1; n <= Math.max(4, stages); n++) points.push({ x: n, y: n * ceiling });
+      // the Δv asked for, as a level the capacity line must clear
+      const need: Vec2[] = [
+        { x: 1, y: deltaVKms },
+        { x: Math.max(4, stages), y: deltaVKms },
+      ];
       return {
         values: {
           singleStageCeilingKms: { value: ceiling, units: 'km/s' },
@@ -372,9 +389,13 @@ export const staging: FormulaDef<{ deltaVKms: number; ispS: number; structuralFr
           assumptions: ['lab.assume.ideal-staging'],
           x: { labelKey: 'lab.axis.stage-count', units: '' },
           y: { labelKey: 'lab.axis.dv', units: 'km/s' },
-          series: [{ points }],
+          series: [{ points }, { labelKey: 'lab.series.dv-needed', points: need }],
           marks: [
-            { at: { x: stages, y: deltaVKms }, labelKey: 'lab.mark.you-are-here', kind: 'point' },
+            {
+              at: { x: stages, y: stages * ceiling },
+              labelKey: 'lab.mark.you-are-here',
+              kind: 'point',
+            },
           ],
         },
       } satisfies FormulaResult;
@@ -464,7 +485,15 @@ export const boosterCount: FormulaDef<{
     const shortfall = requiredN - coreThrustN;
     const boosters = shortfall <= 0 ? 0 : Math.ceil(shortfall / boosterThrustN);
     const points: Vec2[] = [];
-    for (let m = 50000; m <= 3000000.001; m += 50000) {
+    // From a third of the mass the core lifts alone to the mass that needs ten boosters, and
+    // always past your rocket: the steps start where the core runs out, whatever the scale.
+    const coreLimitKg = Math.max(coreThrustN, 1) / (liftoffTwr * G0);
+    const tenKg = (Math.max(coreThrustN, 0) + 10 * boosterThrustN) / (liftoffTwr * G0);
+    for (const m of logSpace(
+      Math.min(grossMassKg, coreLimitKg) / 3,
+      Math.max(grossMassKg * 1.5, tenKg),
+      120,
+    )) {
       const s = liftoffTwr * m * G0 - coreThrustN;
       points.push({ x: m, y: s <= 0 ? 0 : Math.ceil(s / boosterThrustN) });
     }
@@ -474,9 +503,10 @@ export const boosterCount: FormulaDef<{
       assumptions: ['lab.assume.earth-launch', 'lab.assume.at-liftoff'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'grossMassKg' },
         provenance: { fidelity: 'computed', module: 'ascent/sizing' },
         assumptions: ['lab.assume.at-liftoff'],
-        x: { labelKey: 'lab.axis.mass', units: 'kg' },
+        x: { labelKey: 'lab.axis.mass', units: 'kg', scale: 'log' },
         y: { labelKey: 'lab.axis.booster-count', units: '' },
         series: [{ points }],
         marks: [
@@ -576,6 +606,8 @@ export const clusterThrust: FormulaDef<{
           { labelKey: 'lab.vec.thrust', dir: { x: 0, y: 1 }, magN: total },
           { labelKey: 'lab.vec.weight', dir: { x: 0, y: -1 }, magN: weight },
         ],
+        massKg: grossMassKg,
+        accelMs2: Math.max(0, (total - weight) / grossMassKg),
       },
     };
     if (twr <= 1) {

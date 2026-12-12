@@ -4,7 +4,6 @@
 - **Date**: 2026-11-11 (proposed and decided)
 - **Decider**: the operator — "A1 follow-up (operator 2026-11-11): home route-card titles stay
   upright Space Mono (option a; were Crimson italic)"
-  (`docs/wip/2026-11-11-ux-feedback-plan.md` line 431)
 - **Answers**: H8 (partly), X1; slice A1 (type scale); full home styling is slice F3
 - **Changes**: IA §home-cards; UXS-013 (landing page typography). *Rules to be updated to link here
   (UXS-000 §Next).*
@@ -14,8 +13,7 @@
 During the A1 type-scale slice the home route cards were the one place where the new rule
 ([UXD-002](UXD-002-type-scale-and-the-11px-floor.md): no italic outside quotes and captions) and
 the existing look (card titles in Crimson italic) collided. The A1 brief had already ruled "Home
-`.tagline`, `.prose p`, card titles: CHANGE now (no partial updates)"
-(`docs/wip/2026-11-11-slice-A1-brief.md` line 26). The route-card icons also carried a 4.5 px
+`.tagline`, `.prose p`, card titles: CHANGE now (no partial updates)". The route-card icons also carried a 4.5 px
 "T+254 d" text, far under the 11 px floor.
 
 ## Options

@@ -4,7 +4,7 @@
 - **Date**: 2026-11-12 (proposed and decided)
 - **Decider**: the operator, 2026-11-12 — "add same index on all other scales and that is the way to close
   the gap in a systematic way"; then the plan and all 13 recommendations of the brief's §5 approved
-  (`docs/wip/2026-11-12-scale-index-brief.md`, "Decisions (operator, 2026-11-12)")
+  (the scale index brief, "Decisions (operator, 2026-11-12)")
 - **Answers**: the brief's §5 questions 1 to 13; carries C6 of the UX feedback plan (kind filters, meta
   line, planet colour dots) for the solar system
 - **Amended by**: slice C6 and C6-F, folded filters (2026-11-13), below
@@ -59,7 +59,7 @@ and a `↗` link where the object has an entity page.
 
 ## Amendment 2026-11-13 — slice C6: a meta line on every row, a chip for every row, nation colours on the Worlds
 
-The operator approved all five recommendations of `docs/wip/2026-11-13-slice-C6-brief.md` §12 (I1, I2,
+The operator approved all five recommendations of the slice C6 brief (I1, I2,
 I3, WM3). I3 (a colour per planet) was already built here; what changes:
 
 - **Meta line** on every solar-system row, built per request locale in `scale-index.ts` from data the

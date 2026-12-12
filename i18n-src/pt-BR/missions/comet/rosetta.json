@@ -54,6 +54,31 @@
       "met": 2082,
       "label": "Terra nº 3 — assistência gravitacional",
       "description": "Último sobrevoo da Terra em 2009-11-13, máxima aproximação de 2.481 km. O ganho de energia leva a Rosetta até o afélio necessário para igualar a órbita de 67P; depois disso a sonda entrou em hibernação no espaço profundo."
+    },
+    {
+      "met": 2654.2889,
+      "label": "Rumo à hibernação",
+      "description": "2011-06-08. Longe demais do Sol para que seus painéis solares alimentassem a operação normal, a Rosetta foi colocada em hibernação no espaço profundo; o contato por rádio foi perdido, como esperado."
+    },
+    {
+      "met": 3611.459,
+      "label": "Despertar",
+      "description": "2014-01-20. Após 957 dias de hibernação, a Rosetta acordou sozinha; seu primeiro sinal chegou à Terra às 18:18 GMT."
+    },
+    {
+      "met": 3907.3451,
+      "label": "Philae pousa em um cometa",
+      "description": "2014-11-12. A Philae tocou o cometa 67P às 15:34 GMT (hora do cometa), o primeiro pouso suave em um cometa. Seus arpões não dispararam, e ela quicou duas vezes antes de parar às 17:32."
+    },
+    {
+      "met": 4180.7819,
+      "label": "67P no periélio",
+      "description": "2015-08-13, 02:03 GMT. O cometa 67P passou mais perto do Sol, a 186 milhões de km, com a Rosetta escoltando-o em suas semanas mais ativas."
+    },
+    {
+      "met": 4595.1407,
+      "label": "Fim da missão: sobre o cometa",
+      "description": "2016-09-30. A Rosetta desceu sobre o cometa 67P, fazendo medições até o fim; seu sinal cessou às 11:19 GMT na Terra."
     }
   ]
 }

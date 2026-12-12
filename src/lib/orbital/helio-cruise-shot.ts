@@ -92,3 +92,61 @@ export function smallBodyPassShot(
   if (kind !== 'approach' && kind !== 'depart') return null;
   return cruiseCraftShot(craft, body, 0, aspect);
 }
+
+/** The side-on view of the line from the Sun out to the craft (Ulysses in comet Hyakutake's tail):
+ *  the camera stands off that line, level with it, far enough to hold the Sun at one side of the
+ *  frame and the craft at the other. Looking back from the craft the tail would run straight at
+ *  the lens. */
+export function sideOnShot(craft: P3, aspect = 1, fovDeg = 50, also?: P3): CruiseShot | null {
+  const L = Math.hypot(craft.x, craft.y, craft.z);
+  if (L === 0) return null;
+  // A comet the craft watches from afar (Juice and 3I/ATLAS, 0.4 AU): frame the Sun, the craft and
+  // the comet together, from the side of the plane they span.
+  if (also) return sideOnOfThree(craft, also, aspect, fovDeg);
+  const fx = craft.x / L;
+  const fz = craft.z / L;
+  // side = forward x up(0, 1, 0), level with the plane of the planets
+  let sx = -fz;
+  let sz = fx;
+  const s = Math.hypot(sx, sz) || 1;
+  sx /= s;
+  sz /= s;
+  const look = { x: craft.x * 0.55, y: craft.y * 0.55, z: craft.z * 0.55 };
+  // Half the Sun-craft line plus a margin must fit half the frame. The line can run steeply (Ulysses
+  // was 45 degrees north of the plane of the planets), so fit it to the narrower half-angle.
+  const halfH = ((fovDeg / 2) * Math.PI) / 180;
+  const halfW = Math.atan(Math.tan(halfH) * aspect);
+  const dist = (0.62 * L) / Math.tan(Math.min(halfH, halfW));
+  return {
+    pos: { x: look.x + sx * dist, y: look.y, z: look.z + sz * dist },
+    look,
+    fovDeg,
+  };
+}
+
+function sideOnOfThree(a: P3, b: P3, aspect: number, fovDeg: number): CruiseShot | null {
+  const pts = [{ x: 0, y: 0, z: 0 }, a, b];
+  const mid = (k: 'x' | 'y' | 'z') =>
+    (Math.min(...pts.map((p) => p[k])) + Math.max(...pts.map((p) => p[k]))) / 2;
+  const look = { x: mid('x'), y: mid('y'), z: mid('z') };
+  const R = Math.max(...pts.map((p) => Math.hypot(p.x - look.x, p.y - look.y, p.z - look.z)));
+  if (R === 0) return null;
+  // The normal of the Sun-craft-comet plane, turned to the north side.
+  let nx = a.y * b.z - a.z * b.y;
+  let ny = a.z * b.x - a.x * b.z;
+  let nz = a.x * b.y - a.y * b.x;
+  const n = Math.hypot(nx, ny, nz);
+  if (n === 0) return null;
+  const sign = ny < 0 ? -1 : 1;
+  nx = (nx / n) * sign;
+  ny = (ny / n) * sign;
+  nz = (nz / n) * sign;
+  const halfH = ((fovDeg / 2) * Math.PI) / 180;
+  const halfW = Math.atan(Math.tan(halfH) * aspect);
+  const dist = (1.15 * R) / Math.tan(Math.min(halfH, halfW));
+  return {
+    pos: { x: look.x + nx * dist, y: look.y + ny * dist, z: look.z + nz * dist },
+    look,
+    fovDeg,
+  };
+}

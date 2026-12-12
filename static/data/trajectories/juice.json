@@ -1860,5 +1860,5 @@
     }
   ],
   "current_date": "2026-12-04",
-  "positions_source": "Positions from JPL Horizons (target -28, heliocentric, ecliptic J2000, AU), 300 even steps from 2023-04-15 to 2031-07-21 plus each labelled waypoint on its date; raw replies in docs/wip/2026-12-04-explore-paths/horizons."
+  "positions_source": "Positions from JPL Horizons (target -28, heliocentric, ecliptic J2000, AU), 300 even steps from 2023-04-15 to 2031-07-21 plus each labelled waypoint on its date; raw replies in scripts/data/horizons/raw."
 }

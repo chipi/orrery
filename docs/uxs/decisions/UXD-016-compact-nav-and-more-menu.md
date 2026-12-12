@@ -4,7 +4,7 @@
 - **Date**: 2026-11-12 (proposed and decided)
 - **Decider**: the operator, 2026-11-12 — "A6 — compact bar + More menu (High contrast, Share, Debug); nav
   height 52 px in one token; 32 px toggles on fine pointers, 44 on touch" ("A3–A6 answers",
-  `docs/wip/2026-11-11-ux-feedback-plan.md`); the hamburger break stays at 1219 px in A6 ("A4–A6 open
+  the UX feedback plan); the hamburger break stays at 1219 px in A6 ("A4–A6 open
   items", answer 5a, same file), lowered later after a 14-locale measurement (deferred list L2)
 - **Answers**: N1; slice A6; closes UXS-000 SC-1 (nav height) and the nav z-index mismatch
 - **Changes**: `src/lib/components/Nav.svelte`, `src/lib/components/LocalePicker.svelte` (trigger sizing and
@@ -66,7 +66,7 @@ against 90), closes when the window crosses 600 px, and hides in exhibit mode.
 
 ## Verification
 
-`A6-CHECK violations: 0` (the brief's check, `docs/wip/2026-11-12-slice-A6-brief.md` §11);
+`A6-CHECK violations: 0` (the brief's check, the slice A6 brief);
 `tests/e2e/nav-controls.spec.ts` (fine and coarse sizes and gaps, the one bar height, the menu keyboard
 flow, the unchanged roving toolbar, axe on the open menu, the phone drawer, the per-locale width report);
 the A4 sweep in `tests/e2e/chip.spec.ts` allow-lists the new classes. Not checked yet: the screenshots
@@ -75,3 +75,7 @@ of the brief's section 9 and a run of the specs in a browser.
 ## Amendment 2026-11-18 (plan D2): the break moves to 1023 px
 
 The 14-locale measurement in `tests/e2e/nav-controls.spec.ts` (the full link row plus the compact cluster, link row forced visible, 1024 / 1100 / 1219 px) gives the widest bar as ru 984 px; fr and es 939, nl and pt-BR 913, sr-Cyrl 906, it 871, de 862, en-US 811, ja 762, hi 743, ar 719, zh-CN 694, ko 693; no overlap and no page scroll in any locale at any of the three widths. The hamburger now replaces the link row at ≤ 1023 px (touch devices keep it at every width). The spec is no longer report-only: it fails when a locale needs more than 1000 px, overlaps, or scrolls the page.
+
+## Amendment 2026-12-07: the break moves to 1159 px
+
+The STATIONS group (ISS, Tiangong, Mir, Salyut 7, Skylab, Live; operator 2026-12-07) adds one link to the row. Remeasured with the same spec in all 14 locales: ru 1135 px, es 1114, fr 1097, pt-BR and nl 1072, de 1063, sr-Cyrl 1057, it 1029, en-US 970, ja 933, hi 865, ar 849, ko 846, zh-CN 825. The widest no longer fits 1024 px, and the gap is too large to win back from letter-spacing, so the hamburger replaces the link row at ≤ 1159 px (24 px of slack over ru). The spec measures at 1160 / 1219 / 1280 px and fails above 1136 px.

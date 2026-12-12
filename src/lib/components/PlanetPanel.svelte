@@ -5,7 +5,7 @@
   import PanelLinkTiers from './PanelLinkTiers.svelte';
   import PanelTabRow from './PanelTabRow.svelte';
   import PanelHeroImage from './PanelHeroImage.svelte';
-  import PanelLightbox from './PanelLightbox.svelte';
+  import PanelLightbox from './PanelLightboxLazy.svelte';
   import Panel from './Panel.svelte';
   import Chip from './Chip.svelte';
   import WorldLinkChip from './WorldLinkChip.svelte';

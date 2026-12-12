@@ -1,0 +1,59 @@
+{
+  "missionId": "shenzhou-5",
+  "siteId": "shenzhou-5",
+  "body": "earth",
+  "landingSite": {
+    "lat": 42.2433,
+    "lon": 111.4933
+  },
+  "entryState": {
+    "altitudeM": 122000,
+    "velocityMs": 7820,
+    "flightPathAngleDeg": 1.594
+  },
+  "entryMassKg": 3240,
+  "entryCdA": 7.33,
+  "liftToDragRatio": 0.2,
+  "targetDownrangeKm": 3000,
+  "estimatedFields": [
+    "targetDownrangeKm",
+    "flightPathAngleDeg",
+    "entryMassKg",
+    "entryCdA",
+    "beats.heatshield_sep",
+    "beats.retro_ignition",
+    "beats.engine_cutoff"
+  ],
+  "beats": [
+    {
+      "type": "heatshield_sep",
+      "altM": 2000
+    },
+    {
+      "type": "retro_ignition",
+      "altM": 1.5
+    },
+    {
+      "type": "engine_cutoff",
+      "altM": 0.2
+    }
+  ],
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "params": {
+    "chuteDeployAltM": 7000,
+    "terminalHandoffAltM": 3000,
+    "parachuteCdA": 216,
+    "terminalCdA": 811
+  },
+  "source_tier": "flagship",
+  "provenance": [
+    {
+      "l": "Spacefacts, Shenzhou 5: \"Landing date: 15.10.2003\", \"Landing time: 22:22:48 UTC\", \"Landing site: 42°14'36\" N, 111°29'36\" E\" (42.2433, 111.4933); \"landing on the grasslands of the Gobi Desert, 157 km north of Hohhot in central Inner Mongolia\"",
+      "u": "https://spacefacts.de/mission/english/shenzhou-5.htm"
+    },
+    {
+      "l": "Entry state, mass, L/D 0.2 and parachute areas as the Shenzhou 1 profile (same descent module class); Shenzhou 5's own entry mass, entry angle and range were not found (the mission record notes that no CMSE page gives a mass)",
+      "u": "https://nssdc.gsfc.nasa.gov/nmc/"
+    }
+  ]
+}

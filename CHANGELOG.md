@@ -10,6 +10,62 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 
 ## [Unreleased]
 
+## [0.9.13] — 2026-12-12
+
+A release about the films and the figures. /fly's iconic missions stop at their great moments,
+the HUD names the flight computer flying each moment, lunar and skip returns fly their real
+entries, and the film plays on a phone without the stalls it had. The Lab's figures are drawn to
+scale from JPL and NASA sources, and /science gains the flight computers, Moon phases and
+Newton's laws.
+
+### Added
+
+- **Iconic-mission beats on /fly**: the iconic missions hold at their great moments (first
+  flybys, landings, orbit insertions), batches 1-4, with in-orbit and small-body scenes of their
+  own (Vega 1's balloon, the moon passes and plunges of Galileo, Cassini and Juno, the stays at
+  Rosetta's, Dawn's and Hayabusa2's bodies).
+- **The flight computer on /fly**: a HUD panel names the computer flying each moment, with the
+  entry computer's trace; every trajectory sample names the computer that flew it.
+- **Real returns on /fly**: the lunar returns fly the Apollo CMC's closed-loop entry; Artemis I
+  and Chang'e 5 and 6 skip home (ADR-105); Artemis II comes home on a direct entry; four more
+  guided Earth entries (Apollo 10, Apollo 13, Shenzhou 5, Soyuz T-13); five sample capsules fall
+  home with no computer.
+- **Lab figures to scale**: orbits, transfer ellipses, the coast to the Moon, launch windows on
+  real dates, the ascent strip chart, the Moon as a lit sphere with the IAU gazetteer's features,
+  Venus's elongation, the flyby in two frames, the entry corridor, range and steering, the
+  landing computer's phase portrait, the ground track on a map (optionally the real ISS), the
+  escape verdict, and the free return on the real Moon in 3D. Planets come from JPL's elements
+  and GM; Voyager 2's flyby speeds from JPL Horizons; Apollo 11's numbers from NASA sources.
+  Apollo 11's entry flown both ways, fixed bank and closed loop (ADR-104).
+- **/science**: the flight computers on one page; Moon phases; Newton's three laws of motion.
+- **Tools**: `scripts/record-flights.mjs` records /fly flights as films.
+
+### Changed
+
+- **/fly on a phone (RFC-042)**: every act and the cruise link their shaders out of sight before
+  they show, so no program links in view; on the phone profile the stalls once the launch shows
+  fell from 291-1,371 ms to 0-114 ms. The acts draw at the quality tier's pixel ratio and post
+  stack, the cruise stops drawing under an opaque act, a paused film is a still, the launch takes
+  the 2k Earth map below the high tier and decodes its maps off the main thread, and the Shuttle
+  stack draws in fewer calls.
+- **The opening card**: play over the card, and the card left alone, play the flight from its
+  launch where it has one; any press on the card plays the film, reduced motion included.
+- **The play bar**: drawn play and pause icons (iOS showed ⏸ as an emoji); paused, the chip
+  takes the accent.
+- **A readable HUD**: legible over any ground, true at every beat, with a landing console.
+- **Mobile feedback round**: the science nav, the STATIONS group, the scale panel as a chip,
+  filters behind their panel, one toolbar row, routes audited at 360 and 393 px.
+
+### Fixed
+
+- An Earth-orbit flight left on its opening card no longer sits in an empty cruise.
+- The descent no longer opens on a second of blocked main thread; the launch integrates its
+  ascent once.
+- The cut from the ascent into the cruise opens framed on Earth; Apollo 11's event times read
+  the flown timeline; the Voyager 2 Neptune and Pioneer 11 Saturn days are the catalogue's.
+- Lambert solves the minimum-energy transfer; moon phases fall within minutes of USNO.
+- The debug panel no longer covers /fly's play bar.
+
 ## [0.9.12] — 2026-12-05
 
 A release about where things are. /explore and /fly place every planet, small body and mission path

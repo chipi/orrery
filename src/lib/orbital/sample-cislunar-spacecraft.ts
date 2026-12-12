@@ -16,7 +16,12 @@
  * is unit-testable.
  */
 
-import type { CislunarPhase } from '$lib/orbital/cislunar/cislunar-geometry';
+import {
+  moonEciPos,
+  type CislunarPhase,
+  type CislunarTrajectory,
+} from '$lib/orbital/cislunar/cislunar-geometry';
+import { findActiveCislunarPhase } from '$lib/orbital/find-active-cislunar-phase';
 
 export interface CislunarSamplePos {
   x: number;
@@ -168,4 +173,42 @@ export function sampleCislunarSpacecraftPos(
     scZ += frame.moonPos.z - frame.moonRefPos.z;
   }
   return { x: scX, y: scY, z: scZ };
+}
+
+/** Half the window (days) the craft's speed is measured over: about three minutes, short against
+ *  the hours a coast takes near Earth. */
+const RANGE_RATE_HALF_DAYS = 0.001;
+
+/**
+ * The craft's distance from Earth (km) and its speed relative to Earth (km/s) at `metDays`, from
+ * the same time-correct sample the camera follows. The navigation HUD reads these on a Moon
+ * flight; the heliocentric numbers it shows elsewhere read Earth's own motion there (Apollo 17's
+ * card said 29.78 km/s and 0.31 million km at 5 h, against the 29,400 km of the flight journal).
+ */
+export function cislunarRange(
+  traj: CislunarTrajectory,
+  metDays: number,
+  depDay: number,
+  moonRefDay: number,
+): { distKm: number; speedKms: number } {
+  const at = (met: number): CislunarSamplePos | null => {
+    const hit = findActiveCislunarPhase(traj.phases, met);
+    if (!hit) return null;
+    const moon = moonEciPos(depDay + met);
+    return sampleCislunarSpacecraftPos(hit.activePhase, hit.phaseProgress, {
+      moonPos: { x: moon.x, y: moon.y, z: moon.z },
+      moonRefPos: moonEciPos(moonRefDay),
+    });
+  };
+  const p = at(metDays);
+  const a = at(Math.max(0, metDays - RANGE_RATE_HALF_DAYS));
+  const b = at(metDays + RANGE_RATE_HALF_DAYS);
+  if (!p || !a || !b) return { distKm: 0, speedKms: 0 };
+  const dtS =
+    (Math.max(0, metDays + RANGE_RATE_HALF_DAYS) - Math.max(0, metDays - RANGE_RATE_HALF_DAYS)) *
+    86_400;
+  return {
+    distKm: Math.hypot(p.x, p.y, p.z),
+    speedKms: Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) / dtS,
+  };
 }

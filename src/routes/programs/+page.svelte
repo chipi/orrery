@@ -452,12 +452,6 @@
     }
   }
 
-  /* A joint program lists several agencies on one line: they clip at the card's edge instead of
-     squeezing into each other. */
-  .programs-index :global(.entity-card-grid .card-agency) {
-    flex: none;
-  }
-
   .empty {
     padding: 40px;
     text-align: center;

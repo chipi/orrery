@@ -1852,5 +1852,5 @@
       "z": 0.0358
     }
   ],
-  "positions_source": "Positions from JPL Horizons (target -61, heliocentric, ecliptic J2000, AU), 300 even steps from 2011-08-06 to 2026-12-04 plus each labelled waypoint on its date; raw replies in docs/wip/2026-12-04-explore-paths/horizons."
+  "positions_source": "Positions from JPL Horizons (target -61, heliocentric, ecliptic J2000, AU), 300 even steps from 2011-08-06 to 2026-12-04 plus each labelled waypoint on its date; raw replies in scripts/data/horizons/raw."
 }

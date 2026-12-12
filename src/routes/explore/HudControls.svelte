@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { agencyToLogoPaths } from '$lib/agency-logo';
   import { launchArScene, launchSkyScene } from '$lib/ar/launch-ar';
+  import AgencyBadge from '$lib/components/AgencyBadge.svelte';
   import EnterArButton from '$lib/components/EnterArButton.svelte';
   import EnterSkyButton from '$lib/components/EnterSkyButton.svelte';
   import Chip from '$lib/components/Chip.svelte';
@@ -38,7 +38,6 @@
     onResetView,
     clearRightPx = 16,
     clearLeftPx = 0,
-    legendClearLeftPx = 0,
     layers,
     onToggleLayer,
     onShowPaths,
@@ -75,8 +74,6 @@
     /** Pixels the rows start right of their left edge: the scale navigator, top-left at every
      *  scale (operator 2026-11-25, F1). */
     clearLeftPx?: number;
-    /** The viewport x the paths legend must start at or past: the open level card's right edge. */
-    legendClearLeftPx?: number;
     layers: ExploreLayers;
     onToggleLayer: (key: keyof ExploreLayers) => void;
     onShowPaths: () => void;
@@ -148,6 +145,9 @@
     if (hidden) onDrawer?.(false);
     return () => onDrawer?.(false);
   });
+
+  // The desktop HUD rows' height: the ICONIC MISSIONS panel starts under them, wrapped or not.
+  let hudRowsHeight = $state(0);
 
   // The hovered craft's tagline is a card beside the legend, level with its row, so the list
   // never shifts (C7 IM1, UXD-026). Only the hovered row: a selection opens its panel.
@@ -228,7 +228,9 @@
     <EnterSkyButton onEnter={() => void launchSkyScene()} />
   </div>
   <div class="ctrl-row chips" role="group" aria-label={m.ui_visibility_layers()}>
-    <LayerChipRow chips={layerChips()} />
+    <!-- ICONIC MISSIONS is not a layer chip on a desktop: the MISSIONS pull tab under INDEX opens
+         it (operator 2026-12-07; +page.svelte). -->
+    <LayerChipRow chips={layerChips(undefined, false)} />
   </div>
   {#if layers.paths}
     <div
@@ -237,7 +239,16 @@
       role="group"
       aria-label={m.explore_trajectory_legend_aria()}
     >
-      {@render legendHead()}
+      <div class="paths-legend-top">
+        {@render legendHead()}
+        <Chip
+          kind="action"
+          class="ui-chip--close"
+          onclick={() => onToggleLayer('paths')}
+          aria-label={m.panel_close()}
+          data-testid="paths-legend-close">×</Chip
+        >
+      </div>
       <div class="paths-legend-opts">{@render showAllChip()}</div>
       <!-- Hover brightens the arc + shows the tagline in the card beside the row but does NOT
            open the panel — click commits. Intentional after the 2026-06-19 render-storm from
@@ -288,11 +299,9 @@
           >
             <EntityThumb src={thumbOf('missions', entry.mission_id)} ring={entry.color} />
             <span class="name">{entry.name}</span>
-            <span class="logos" aria-hidden="true">
-              {#each agencyToLogoPaths(entry.agency) as logoPath (logoPath)}
-                <img src={logoPath} alt="" loading="lazy" />
-              {/each}
-            </span>
+            {#if entry.agency}<span class="agency"
+                ><AgencyBadge agency={entry.agency} size="sm" /></span
+              >{/if}
             <span class="year">{entry.launch_year}</span>
           </button>
         {/each}
@@ -306,7 +315,8 @@
   class:context-hidden={hidden}
   style:--hud-clear-right="{clearRightPx}px"
   style:--hud-clear-left="{clearLeftPx}px"
-  style:--legend-clear-left="{legendClearLeftPx}px"
+  style:--hud-rows-h="{hudRowsHeight}px"
+  bind:clientHeight={hudRowsHeight}
   data-audio-stage="explore-hud"
   role="group"
   aria-label={m.ui_view_controls()}
@@ -417,11 +427,9 @@
           >
             <EntityThumb src={thumbOf('missions', entry.mission_id)} ring={entry.color} />
             <span class="name">{entry.name}</span>
-            <span class="logos" aria-hidden="true">
-              {#each agencyToLogoPaths(entry.agency) as logoPath (logoPath)}
-                <img src={logoPath} alt="" loading="lazy" />
-              {/each}
-            </span>
+            {#if entry.agency}<span class="agency"
+                ><AgencyBadge agency={entry.agency} size="sm" /></span
+              >{/if}
             <span class="year">{entry.launch_year}</span>
           </button>
         {/each}
@@ -631,6 +639,16 @@
     background: color-mix(in srgb, var(--color-accent) 50%, transparent);
     border-radius: 3px;
   }
+  /* The desktop panel's head: the title row, then its close ×. */
+  .paths-legend-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .paths-legend-top > :global(.paths-legend-head) {
+    flex: 1;
+    min-width: 0;
+  }
   /* Title row (C7 IM1): the line that says what to do, with the (i) at its inline end. */
   .paths-legend-head {
     display: flex;
@@ -668,7 +686,7 @@
     text-transform: none;
   }
   .paths-legend-why :global(.popover) {
-    font-family: var(--font-editorial);
+    font-family: var(--font-reading);
   }
   /* AGENTS.md: a touch target is 44 x 44 px; the 20 px (i) keeps its look, the hit area grows. */
   @media (hover: none), (pointer: coarse) {
@@ -706,8 +724,8 @@
     background: rgba(15, 18, 35, 0.92);
     border: 1px solid var(--color-accent-edge);
     border-radius: 4px;
-    font-family: var(--font-editorial);
-    font-size: var(--size-lead);
+    font-family: var(--font-reading);
+    font-size: var(--size-body);
     line-height: 1.4;
     color: rgba(221, 228, 255, 0.92);
     opacity: 0;
@@ -725,7 +743,13 @@
   .paths-legend-tip.is-on {
     opacity: 1;
   }
-  /* Single-line row: the round photo (ringed in the path colour), name, agency logos, launch year. */
+  /* Single-line row: the round photo (ringed in the path colour), name, agency badge, launch year. */
+  .paths-legend-row .agency {
+    display: flex;
+    flex-shrink: 0;
+    max-inline-size: 7rem;
+    min-inline-size: 0;
+  }
   .paths-legend-row {
     display: flex;
     align-items: center;
@@ -758,36 +782,11 @@
     color: #fff;
     box-shadow: inset 2px 0 0 rgba(140, 170, 255, 0.95);
   }
-  .paths-legend-row.is-selected .logos img {
-    opacity: 1;
-    filter: none;
-  }
   .paths-legend-row.is-selected .year {
     color: rgba(255, 255, 255, 0.95);
   }
   .paths-legend-row .name {
     flex: 1;
-  }
-  .paths-legend-row .logos {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-    margin-left: 6px;
-  }
-  .paths-legend-row .logos img {
-    height: 14px;
-    width: auto;
-    max-width: 24px;
-    opacity: 0.7;
-    filter: grayscale(0.4);
-    object-fit: contain;
-  }
-  .paths-legend-row:hover .logos img,
-  .paths-legend-row:focus-visible .logos img,
-  .paths-legend-row.is-hovered .logos img {
-    opacity: 1;
-    filter: none;
   }
   .paths-legend-row .year {
     color: rgba(221, 228, 255, 0.6);
@@ -818,14 +817,16 @@
          content width cannot widen the chip row (flex items take part in max-content
          sizing, so align-self + width was not enough — 2026-06-17). top:100% places it just
          below the in-flow children (view row + chip row). */
-      position: absolute;
-      top: 100%;
-      /* Past the open level card under the navigator (the row itself starts at 8 + clear-left). */
-      left: max(0px, calc(var(--legend-clear-left, 0px) - 8px - var(--hud-clear-left, 0px)));
+      /* The MISSIONS pull tab's panel (operator 2026-12-07): the left edge under the HUD rows, the
+         INDEX's and the level panel's slot (the three close one another). Fixed: .hud-controls
+         has no transform, so this is the viewport. */
+      position: fixed;
+      top: calc(var(--nav-height, 56px) + 16px + var(--hud-rows-h, 44px));
+      /* Right of the INDEX / ICONIC MISSIONS tabs, so both stay in reach while it is open. */
+      left: 40px;
       right: auto;
       bottom: auto;
-      margin-top: 8px;
-      width: 280px;
+      width: min(320px, calc(100vw - 52px));
       box-sizing: border-box;
       max-height: calc(100vh - var(--nav-height) - 220px);
       z-index: 36;
@@ -847,8 +848,22 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px 12px;
-      /* left 16 (above) to the navigator's left edge minus its gutter. */
+      /* From the left edge, the first row pushed past the picker: a row that wraps starts under
+         the picker, not under 2D (operator 2026-12-07). */
+      left: 8px;
+      max-width: calc(100vw - 8px - var(--hud-clear-right, 16px));
+    }
+    .hud-controls > .ctrl-row:first-child {
+      margin-left: var(--hud-clear-left, 0px);
+    }
+    /* RTL: the rows run right to left, so the last row (the chips) would end under the picker,
+       which stays at the left edge; the whole box starts past it instead. */
+    :global([dir='rtl']) .hud-controls {
+      left: calc(8px + var(--hud-clear-left, 0px));
       max-width: calc(100vw - 8px - var(--hud-clear-left, 0px) - var(--hud-clear-right, 16px));
+    }
+    :global([dir='rtl']) .hud-controls > .ctrl-row:first-child {
+      margin-left: 0;
     }
     .ctrl-row.chips {
       max-width: 100%;

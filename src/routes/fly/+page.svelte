@@ -5,7 +5,6 @@
   import { goto } from '$app/navigation';
   import { metaDescription } from '$lib/seo';
   import { viewport } from '$lib/viewport.svelte';
-  import { agencyToLogoEntries } from '$lib/agency-logo';
   import type { FleetIndexEntry } from '$types/fleet';
   import * as THREE from 'three';
   import { disposeScene } from '$lib/three/dispose-object3d';
@@ -50,6 +49,8 @@
     flyDestinationOf,
     flyHudTargetAt,
     landingDay,
+    landsMidFilm,
+    orbitInsertionDay,
   } from '$lib/fly-mission-apply';
   import { resolveRocketHandoff } from '$lib/plan/rocket-handoff';
   import {
@@ -103,6 +104,7 @@
     type InterplanetaryPhaseMarker,
   } from '$lib/interplanetary-events';
   import PhaseMarkerLabel from '$lib/components/PhaseMarkerLabel.svelte';
+  import AgencyBadge from '$lib/components/AgencyBadge.svelte';
   import FdPhaseMarkerLabel from '$lib/components/FdPhaseMarkerLabel.svelte';
   import FlybyDebugViewer from '$lib/components/FlybyDebugViewer.svelte';
   import LaunchDirectorDebugViewer from '$lib/components/LaunchDirectorDebugViewer.svelte';
@@ -111,6 +113,10 @@
   import type { LaunchInstant } from '$lib/orbital/launch-sun';
   import type { DirectorDebugData } from '$lib/orbital/launch-director-debug-plot';
   import DebugPanelRegistrar from '$lib/components/DebugPanelRegistrar.svelte';
+  import ShaderLinkDebug from '$lib/components/ShaderLinkDebug.svelte';
+  import { readDebugMode } from '$lib/debug-mode.svelte';
+  import { installShaderLinkMeter, type ShaderLinkMeter } from '$lib/three/shader-link-meter';
+  import { pickWarmMode, shadersLazy, warmShaders } from '$lib/three/shader-warmup';
   import RenderingDebugRegistrar from '$lib/components/RenderingDebugRegistrar.svelte';
   import QualitySettingsModal from '$lib/components/QualitySettingsModal.svelte';
   import type { QualitySource } from '$lib/components/debug-panel-context';
@@ -183,11 +189,13 @@
   } from '$lib/fly/fly-frame-projections';
   import { fdStagesFor, flyPhaseKey } from '$lib/fly/fly-frame-selectors';
   import { AU_TO_KM, MOON_VISUAL_DISTANCE } from '$lib/fly-physics-constants';
+  import { cislunarRange } from '$lib/orbital/sample-cislunar-spacecraft';
   import { onReducedMotionChange, prefersReducedMotion } from '$lib/reduced-motion';
   import type { Mission, MissionEvent } from '$types/mission';
   import type { LocalizedScenario } from '$types/scenario';
   import * as m from '$lib/paraglide/messages';
   import Chip from '$lib/components/Chip.svelte';
+  import PlayPauseIcon from '$lib/components/icons/PlayPauseIcon.svelte';
   import ChipGroup from '$lib/components/ChipGroup.svelte';
   import { closesPopover } from '$lib/components/chip-nav';
   import { hudLabel } from '$lib/orbital/hud-labels';
@@ -204,13 +212,14 @@
     loadReturnProfile,
     type ReturnProfile,
   } from '$lib/fly/return-profile';
+  import { hasReturnLeg, returnLegFile, returnLegSplashes } from '$lib/fly/return-leg';
   import type { AnyDeployProfile } from '$lib/fly/deploy-profile';
   import type { DockingProfile } from '$lib/fly/docking-profile';
   import type { WingedProfile } from '$lib/fly/winged-profile';
   import { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
   import { preloadFlyCraft } from '$lib/three/fly-craft';
   import { preloadLauncherModel } from '$lib/three/launcher-models';
-  import { LOOP_CAP as LEO_LOOP_CAP } from '$lib/three/fly-leo-coast-scene';
+  import { LOOP_CAP as LEO_LOOP_CAP } from '$lib/orbital/coast-craft';
   import {
     loadLaunchProfile,
     resolveLauncher,
@@ -222,7 +231,7 @@
     hasDescentProfile,
   } from '$lib/physics/descent/descent-profile-registry';
   import {
-    integrateAscent,
+    ascentSummaryFor,
     payloadSeparationDelayFor,
     upperStageBurnEndFor,
     profileForMission,
@@ -264,6 +273,7 @@
     type FlyAct,
     type FlightPhaseEvent,
   } from '$lib/fly/flight-phase-controller';
+  import { createHandoff } from '$lib/fly/cruise-cover';
   import { isScienceLensOn, onScienceLensChange } from '$lib/science-lens';
   import { track, trackMissionComplete, trackFlyPhase } from '$lib/analytics';
 
@@ -351,6 +361,13 @@
   let frameBeat = $derived.by(() =>
     flyAct === 'cruise' ? frameBeatAt(mission.id ?? '', met) : null,
   );
+  /** A beat drawn in its own scene (the balloon, a moon or small body, a plunge): the cruise's
+   *  trajectory markers have no place over it. */
+  let ownSceneBeat = $derived(
+    frameBeat?.sight === 'balloon' ||
+      frameBeat?.sight === 'moon_pass' ||
+      frameBeat?.sight === 'plunge',
+  );
   let launchSepBeat = $derived.by(
     () =>
       flyAct === 'ascent' &&
@@ -373,6 +390,9 @@
     if (rise != null) return missionEvents.find((e) => Math.abs(e.met - rise) < 0.01) ?? null;
     const b = frameBeat;
     if (!b || b.event < 0) return null;
+    // A beat that names its event's day takes that event, not a later one in reach (Triton,
+    // 5 hours after a Neptune the mission file logs on the rounded day).
+    if (b.eventMetDays != null) return beatEventFor(b, missionEvents);
     return beatCaptionEvent(missionEvents, b.metS / 86_400, met);
   });
 
@@ -387,13 +407,18 @@
   // are now derived from it, and every transition goes through the pure,
   // unit-tested reducer via dispatchPhase(). The show* flags depend only on
   // flyAct (declared first), so no forward-ref TDZ hazard. See the A0 contract in
-  // docs/wip/_archive/2026-08-05-fly-restructure-plan.md + flight-phase-controller.ts.
+  // flight-phase-controller.ts.
   let flyAct = $state<FlyAct>('opening');
   const showLaunch = $derived(flyAct === 'ascent');
   const showCoast = $derived(flyAct === 'coast');
   const showDescent = $derived(flyAct === 'descent');
   const showRecovery = $derived(flyAct === 'recovery');
+  // A load in flight (a ?mission= link before its JSON lands) re-arms the opening when it applies,
+  // so the opening on screen until then belongs to the default scenario: a SKIP there was undone
+  // and the mission's own opening played in full. No overlay until the load settles.
+  let missionLoading = $state(true);
   const openingActive = $derived(flyAct === 'opening');
+  const openingShown = $derived(openingActive && !missionLoading);
   /** Apply a phase event through the reducer, reading the live mission inputs at
    *  call time (a function, so it captures later-declared vars without TDZ). */
   function dispatchPhase(event: FlightPhaseEvent): void {
@@ -423,7 +448,7 @@
       event,
     );
   }
-  let launchProfile = $state<LaunchProfile | null>(null);
+  let launchProfile = $state.raw<LaunchProfile | null>(null);
   // The launch's real instant + pad (light) and the director's debug data (?debug=1 Page tab).
   let launchInstant = $state<LaunchInstant | null>(null);
   // Seconds from SECO to spacecraft separation for the flown mission (plan L63).
@@ -446,6 +471,17 @@
   // phase and binds into LaunchScene (which renders but no longer self-advances);
   // `launchSpeed` is the ascent real-time multiplier the shared speed pills set.
   let launchT = $state(-T_MINUS_S);
+  /** An act is linking its shaders while still hidden (RFC-042): the master clock holds. */
+  let actWarming = $state(false);
+  /** Links the cruise's programs, hidden objects too, while the opening card is up (RFC-042). */
+  let warmCruise: (() => void) | null = null;
+  let cruiseWarmedFor: string | null = null;
+  $effect(() => {
+    const id = mission?.id ?? null;
+    if (!openingShown || !id || id === cruiseWarmedFor || !warmCruise) return;
+    cruiseWarmedFor = id;
+    warmCruise();
+  });
   let launchSpeed = $state(5);
   let launchAvailable = $derived(
     !mission.noFlight && hasLaunchProfile(mission.fleet_refs, mission.vehicle),
@@ -679,11 +715,35 @@
       .then((p) => {
         if (mission.id === id) {
           missionDescentProfile = p;
-          descentProfile = p;
+          // A return leg already flying (?leg=return) keeps the descent act on the capsule.
+          if (!untrack(() => splashdownActive)) descentProfile = p;
         }
       })
       .catch(dataLoadFailed);
   });
+  // A sample return's capsule fall home (return-leg.ts): its own Earth-entry profile, flown after
+  // the arrival or straight away with ?leg=return. It reuses the splashdown flag: the descent act
+  // flies an Earth return in place of the mission's own landing.
+  let returnLegProfile = $state<DescentProfile | null>(null);
+  $effect(() => {
+    const id = mission.id;
+    returnLegProfile = null;
+    if (!id || !hasReturnLeg(id)) return;
+    void loadDescentProfileFile(returnLegFile(id), fetch, base)
+      .then((p) => {
+        if (mission.id === id) returnLegProfile = p;
+      })
+      .catch(dataLoadFailed);
+  });
+  async function startReturnLeg() {
+    if (!returnLegProfile) return;
+    // Clear first so the mounted descent scene is rebuilt for the capsule.
+    descentProfile = null;
+    await tick();
+    descentProfile = returnLegProfile;
+    splashdownActive = true;
+    descentT = 0;
+  }
   // The way home (Apollo 11 first): a Moon landing's second half. A mission with a return profile
   // offers "Continue: the way home" at touchdown; the scene plays inside the descent act (no new
   // act: every full-frame gate on showDescent already applies), then the cruise resumes at TEI.
@@ -804,7 +864,14 @@
   const loadDescentScene = () => (descentScene ??= import('$lib/components/DescentScene.svelte'));
   const loadCoastScene = () => (coastScene ??= import('$lib/components/CoastScene.svelte'));
   $effect(() => {
-    if (descentProfile) void loadDescentScene().catch(dataLoadFailed);
+    if (descentProfile) {
+      void loadDescentScene().catch(dataLoadFailed);
+      // The ground texture too: built when the descent opened, it stopped the film for about a second.
+      const body = descentProfile.body;
+      void import('$lib/three/descent-ground')
+        .then((g) => (g.hasGroundDetail(body) ? g.prepareGroundTexture(body) : undefined))
+        .catch(dataLoadFailed);
+    }
     if (earthCoast) void loadCoastScene().catch(dataLoadFailed);
   });
   function startDeploy(): boolean {
@@ -819,7 +886,19 @@
     dispatchPhase({ type: 'launchComplete' });
     // After a docking the coast carries on from the docking's end, not from orbit insertion.
     if (earthCoast) coastMetDays = (endMetS ?? 0) / 86400;
+    else cruiseFromLaunchEnd();
     isPlaying = true;
+  }
+  // The cruise carries on from the MET the launch ended at; left at liftoff it replayed the ascent.
+  // It opens as a loaded mission does, framed close on Earth, then pulls out: the camera still held
+  // the opening's wide frame, so Apollo 17's parking orbit played as the HUD over empty space.
+  let launchHandoff = false;
+  // The cruise skips its frames under an opaque act (cruise-cover.ts); an act that ends inside its
+  // own frame hands off through this, so the cruise draws once more before the act unmounts.
+  const actExit = createHandoff();
+  function cruiseFromLaunchEnd() {
+    simDay = Math.max(simDay, arcTimeline.dep_day + launchDurationS / 86400);
+    flyUpdaters?.helio.resetCamera();
   }
   // A second docking in the middle of the coast (Soyuz T-15 from Mir to Salyut 7): the playing
   // coast stops on its day, the docking plays in its own scene, and the coast carries on.
@@ -892,8 +971,17 @@
   function handleTouchdown() {
     const b = descentProfile?.body;
     const sid = descentProfile?.siteId;
+    const landed = landingDay(mission, arcTimeline, b);
     if ((b === 'moon' || b === 'mars' || b === 'venus') && sid) {
       void goto(localHref(`/${b}?site=${sid}&from=descent`));
+    } else if (b !== 'earth' && landed < arcTimeline.arr_day - 1) {
+      // A probe inside a film that runs on (Galileo's into Jupiter, Huygens onto Titan): the cruise
+      // resumes past the landing, the way a lunar film resumes after its way home.
+      wayHomeDone = true;
+      simDay = landed + 0.001;
+      camSnapUntil = performance.now() + 300;
+      dispatchPhase({ type: 'returnComplete' });
+      isPlaying = true;
     } else {
       // Earth re-entry has no surface-explore route — the reducer routes touchdown
       // by descentBody: earth → the recovery card; anything else stays put (the
@@ -913,10 +1001,25 @@
   };
   let recoveryOutcome = $derived.by(() => {
     const ok = descentSummaryFly?.touchdownSuccess ?? true;
-    const splash = earthCoast ? SPLASHDOWN_CAPSULES.has(earthCoast.capsuleId) : true;
+    // The sample capsules and Chang'e came down on land (Kazakhstan, Siberia, Woomera, Utah, Inner
+    // Mongolia); Orion in the Pacific.
+    const splash =
+      splashdownActive && hasReturnLeg(mission.id)
+        ? returnLegSplashes(mission.id)
+        : earthCoast
+          ? SPLASHDOWN_CAPSULES.has(earthCoast.capsuleId)
+          : true;
     if (!ok) return { eyebrow: m.hud_impact(), fail: true };
     return { eyebrow: splash ? m.hud_recovery_splash() : m.hud_recovery_land(), fail: false };
   });
+  /** Opening CTA for a mission with a return leg and no landing: straight to the capsule's
+   *  Earth entry. */
+  function startReturnLegFromOpening() {
+    if (!returnLegProfile) return;
+    descentProfile = returnLegProfile;
+    splashdownActive = true;
+    startDescent();
+  }
   /** Opening CTA (landing missions only): jump straight to the EDL act, past the
    *  launch + cruise — the descent counterpart of startLaunch. */
   function startDescent() {
@@ -945,12 +1048,21 @@
       wayHome = true;
     }
   });
+  // ?descent=1&leg=return: a sample return's capsule fall home, not its arrival.
+  const wantReturnLegDeep = launchDeepParams?.get('leg') === 'return';
+  $effect(() => {
+    if (wantReturnLegDeep && returnLegProfile != null && !splashdownActive && !descentAutoStarted) {
+      descentProfile = returnLegProfile;
+      splashdownActive = true;
+    }
+  });
   let descentAutoStarted = false;
   $effect(() => {
     if (
       wantDescentDeep &&
       !descentAutoStarted &&
       (descentProfile != null || wingedProfile != null) &&
+      (!wantReturnLegDeep || splashdownActive) &&
       (deepMissionId == null || mission.id === deepMissionId)
     ) {
       descentAutoStarted = true;
@@ -1372,6 +1484,8 @@
   // OS-level toggle mid-session pauses the sim live (post-v1.0
   // audit — /explore + /moon already did this; /fly was init-only).
   let isPlaying = $state(!prefersReducedMotion());
+  /** The shader-link meter, on a debug page only (RFC-042 step 0). */
+  let shaderLinks = $state<ShaderLinkMeter | null>(null);
   // /fly funnel: which loaded mission we've already counted as "arrived",
   // so mission-complete fires once per load. Abandonment = a mission-load
   // with no matching mission-complete. Reset in applyMissionAsLoaded.
@@ -1758,11 +1872,26 @@
     arcSpeedKms ?? flyHeliocentricSpeed(scR, isMoonMission ? R_EARTH_AU : transferA),
   );
 
+  // A Moon flight's range and speed from Earth, on the time-correct path the camera follows. The
+  // scaled scene position read 0.31 million km for Apollo 17 at 5 h (flight journal: 29,400 km).
+  let cisRange = $derived(
+    isMoonMission && cislunarTrajectory
+      ? cislunarRange(
+          cislunarTrajectory,
+          simDay - arcTimeline.dep_day,
+          arcTimeline.dep_day,
+          arcTimeline.flyby_day,
+        )
+      : null,
+  );
+
   let earthNow = $derived(earthPos(simDay));
   let marsNow = $derived(marsPos(simDay));
   let distFromEarthAu = $derived(
     isMoonMission
-      ? Math.hypot(scState.pos.x, scState.pos.z) * MOON_FAKE_TO_REAL_AU
+      ? cisRange
+        ? cisRange.distKm / AU_TO_KM
+        : Math.hypot(scState.pos.x, scState.pos.z) * MOON_FAKE_TO_REAL_AU
       : distanceBetween(scState.pos, earthNow),
   );
   // distFromMarsAu is meaningless for Moon-mode (the cislunar arc
@@ -2035,7 +2164,7 @@
   // from whichever phase is live, and the shared control writes back to the
   // right one. When no launch profile is loaded, the bar is the cruise-only
   // `arcProgress`, unchanged.
-  let launchSummaryFly = $derived(launchProfile ? integrateAscent(launchProfile) : null);
+  let launchSummaryFly = $derived(launchProfile ? ascentSummaryFor(launchProfile) : null);
   // Where the coast's clock starts on the mission's: a beat's sourced insertion time, else the
   // simulated ascent's SECO (the HUD ran that far behind the real MET).
   let coastInsertMetS = $derived(
@@ -2071,25 +2200,24 @@
   );
   /** A few-day cislunar flight gets a one-day insertion window, not the cruise's five. */
   let oiWindowDays = $derived(isMoonMission ? OI_WINDOW_DAYS_CISLUNAR : OI_WINDOW_DAYS);
+  /** The capture burn's day: the film's end, or its own beat when the film runs on in orbit. */
+  let oiDay = $derived(orbitInsertionDay(mission, arcTimeline));
   let oiBeatActive = $derived(
     !!orbitInsertion &&
       isOrbitInsertionBeatActive({
         showLaunch,
         showDescent,
         simDay,
-        arrDay: arcTimeline.arr_day,
+        arrDay: oiDay,
         windowDays: oiWindowDays,
       }),
   );
   /** Burn firing — the last half of the window into arrival (the retro burn). */
   let oiFiring = $derived(
-    !!orbitInsertion &&
-      isOrbitInsertionFiring({ simDay, arrDay: arcTimeline.arr_day, windowDays: oiWindowDays }),
+    !!orbitInsertion && isOrbitInsertionFiring({ simDay, arrDay: oiDay, windowDays: oiWindowDays }),
   );
   /** Approach → capture burn → on orbit. */
-  let oiStage = $derived(
-    orbitInsertionStage({ simDay, arrDay: arcTimeline.arr_day, windowDays: oiWindowDays }),
-  );
+  let oiStage = $derived(orbitInsertionStage({ simDay, arrDay: oiDay, windowDays: oiWindowDays }));
   /** The engine that fired the capture burn, when sourced (null: callout only). */
   let oiBurn = $derived(orbitInsertion ? orbitInsertionBurn(mission.id) : null);
 
@@ -2298,7 +2426,22 @@
     if (mk.seek.phase === 'ascent' && mk.seek.actT != null && showLaunch) launchT = mk.seek.actT;
     if (mk.seek.phase === 'descent' && mk.seek.actT != null && showDescent) descentT = mk.seek.actT;
   }
+  /** The play bar's chip reads as a film's: over the opening card the film has not started, so it
+   *  shows play (it read "Pause" and paused the card's timer). Play starts the film from its
+   *  start: the launch where the card offers one, as "Start with launch" does; else PROCEED. */
+  const filmPlaying = $derived(isPlaying && !openingShown);
+  /** A press on the opening card (or play over it) asks for the film: it plays. Reduced motion
+   *  only keeps it from starting by itself, so it waited paused and the act opened paused, a second
+   *  press needed (operator 2026-12-12, iPhone). */
+  const pressPlay = (start: () => void) => () => {
+    isPlaying = true;
+    start();
+  };
   function masterTogglePlay() {
+    if (openingShown) {
+      pressPlay(launchAvailable && requestedFlightLoaded ? startLaunch : skipOpening)();
+      return;
+    }
     if (showLaunch || showDescent) {
       isPlaying = !isPlaying;
       track('mission-play-toggle', { id: mission?.name ?? 'unknown', playing: isPlaying });
@@ -2404,6 +2547,7 @@
     // Duration scales with description length + fleet asset count so
     // longer missions get more read time. Base 9.5 s, capped at 22 s.
     openingStartedAt = performance.now();
+    openingEnded = false;
     dispatchPhase({ type: 'enterOpening' });
     openingTitleOpacity = 0;
     openingContextOpacity = 0;
@@ -2575,7 +2719,7 @@
    *  opening overlays, ends the dwell, and lets the prelaunch
    *  composition take over for a brief settle before launch fires. */
   function skipOpening() {
-    if (!openingActive) return;
+    if (!openingShown) return;
     // The reducer forks skipOpening on earthCoast: earth-orbit → ascent (the
     // LaunchScene stays gated on launchProfile until the async load below lands,
     // so no blank flash), everything else → the cruise transfer scene.
@@ -2595,6 +2739,27 @@
     // lerp from the wide top-down to the Earth-closeup before sim
     // starts advancing.
     launchDwellUntil = performance.now() + 600;
+  }
+  /** The opening card's timed end plays the film from its start, as a press of play does: the
+   *  launch for every flight that has one, else the cruise (operator, 2026-12-12). It went to the
+   *  cruise, so a visitor who only watched never saw Apollo 11 leave the pad, and an Earth-orbit
+   *  flight crept from DAY 0 with no launch, which read as a stuck film. The frame calls this every
+   *  frame past the end until the act changes, and the launch loads first: once per opening. */
+  let openingEnded = false;
+  function endOpening() {
+    if (openingEnded || !openingShown) return;
+    openingEnded = true;
+    if (!(launchAvailable && requestedFlightLoaded)) {
+      dispatchPhase({ type: 'openingComplete' });
+      return;
+    }
+    startLaunch();
+    // A launch that never loads (a missing profile, no network) must not hold the card for good.
+    const startedAt = openingStartedAt;
+    setTimeout(() => {
+      if (openingShown && openingStartedAt === startedAt)
+        dispatchPhase({ type: 'openingComplete' });
+    }, 10_000);
   }
   // Polish-wave-3 cinematic state — all 13 timestamps + phase-tracking
   // flags live in a single CinematicBeatState instance. The struct
@@ -2684,6 +2849,7 @@
     getOpeningDurationMs: () => openingDurationMs,
     restartOpening: () => {
       openingStartedAt = performance.now();
+      openingEnded = false;
       dispatchPhase({ type: 'enterOpening' });
       openingTitleOpacity = 0;
       openingContextOpacity = 0;
@@ -2822,6 +2988,18 @@
   }
 
   async function loadMissionFromUrl(url: URL): Promise<void> {
+    missionLoading = true;
+    const load = applyMissionFromUrl(url);
+    // applyMissionFromUrl claims its load id before its first await.
+    const myLoadId = currentLoadId;
+    try {
+      await load;
+    } finally {
+      if (myLoadId === currentLoadId) missionLoading = false;
+    }
+  }
+
+  async function applyMissionFromUrl(url: URL): Promise<void> {
     loadFailed = false;
     const id = url.searchParams.get('mission');
     const destParam = (url.searchParams.get('dest') ?? '').toLowerCase();
@@ -2963,6 +3141,8 @@
 
   onMount(() => {
     if (!container || !canvas2d) return;
+    // Before any WebGL context links a program (RFC-042 step 0): the FLY tab lists the links.
+    if (readDebugMode()) shaderLinks = installShaderLinkMeter();
     // DEV-only test hook so chrome-devtools-mcp can drive jumpToMet on
     // missions whose flight.events lack labels (Galileo / Juno / Voyager
     // / JUICE / Orrery Demo etc. — labeled events get timeline buttons
@@ -2990,6 +3170,13 @@
       window.__flyCoastDays = (days: number) => {
         if (!Number.isFinite(days) || days < 0) return;
         coastMetDays = days;
+        isPlaying = false;
+      };
+      // Descent seek, paused (seconds from the start of the descent act): storyboards render
+      // landed frames without playing the whole descent on a CPU renderer.
+      window.__flyDescentT = (t: number) => {
+        if (!Number.isFinite(t) || t < 0) return;
+        descentT = Math.min(descentDurationS, t);
         isPlaying = false;
       };
       window.__flySetSimDay = (met: number) => {
@@ -3217,6 +3404,21 @@
       plumeMat,
       flyCam,
     } = sceneHost;
+    warmCruise = () => {
+      const lazy = shadersLazy(new URL(window.location.href));
+      const mode = pickWarmMode(renderer, !lazy);
+      // Into the target each scene really draws into (fly-frame-runner's render chain): the helio
+      // scene through the composer on the tiers with post-processing, else straight to the canvas,
+      // as the cislunar scene always is. No hidden frame: the cruise is on screen under the card.
+      const target = quality.postEnabled ? helioHandles.composer.readBuffer : null;
+      void warmShaders(renderer, scene, camera, { target, mode })
+        .then(() =>
+          isMoonMission
+            ? warmShaders(renderer, cislunarScene, cislunarCamera, { target: null, mode })
+            : null,
+        )
+        .catch(() => undefined);
+    };
     earthriseCam = flyCam;
     // Backflow — component $state a $lib module can't write. DebugPanel "Rendering"
     // tab live* passes + the mission-swap `let`s the page's $effects bind + the
@@ -3429,6 +3631,7 @@
         return descentDue({
           simDay,
           landingDay: landingDay(mission, arcTimeline, missionDescentProfile?.body),
+          lateBy: landsMidFilm(mission.id) ? 2 : undefined,
           arrDay: arcTimeline.arr_day,
           wayHomeDone,
           hasSplashdown: splashdownProfile != null && !splashdownActive,
@@ -3487,8 +3690,14 @@
       set isMoonMission(v) {
         isMoonMission = v;
       },
+      get cruiseHandoff() {
+        return launchHandoff || actExit.active;
+      },
       get isPlaying() {
         return isPlaying;
+      },
+      get actWarming() {
+        return actWarming;
       },
       set isPlaying(v) {
         isPlaying = v;
@@ -3750,6 +3959,7 @@
       FD_STAGES,
       flyUpdaters,
       dispatchPhase,
+      endOpening,
       startDescent,
       startCoastDock,
       FLYBY_OVERRIDES,
@@ -3757,6 +3967,7 @@
       SCALE_CISLUNAR,
     };
     const frameRunner = createFlyFrameRunner(frameBridge, frameRefs);
+    lifecycle.add(frameRunner.dispose);
     // The runner keeps its own reduced-motion rules (bridge.reducedMotion); the loop only times.
     const loop = createAnimateLoop({ onFrame: frameRunner.frame, reducedMotion: () => false });
     lifecycle.add(loop.cleanup);
@@ -3806,7 +4017,7 @@
       profile={deployProfile}
       missionName={mission.name}
       {hudHidden}
-      onComplete={endDeploy}
+      onComplete={(endMetS) => actExit.run(() => endDeploy(endMetS))}
     />
   {/await}
 {:else if showLaunch && launchProfile}
@@ -3822,19 +4033,34 @@
     {launchPadSpec}
     onDirectorDebug={(d) => (launchDirectorDebug = d)}
     onCut={seamCut}
+    onWarming={(on) => (actWarming = on)}
     externalClock={true}
     liftoffCaption={liftoffBeatEvent}
     separationCaption={separationBeatEvent}
-    onComplete={() => {
-      // ascent → coast (Tier-1 Earth-orbit: loop Earth → re-entry) or → cruise
-      // (interplanetary transfer). The reducer forks on earthCoast; showCoast /
-      // the cruise fallback follow flyAct. Keep playing so the one continuous
-      // timeline from MET 0 flows across the seam. A Shuttle deploy plays first (endDeploy).
-      if (startDeploy()) return;
-      dispatchPhase({ type: 'launchComplete' });
-      if (earthCoast) coastMetDays = 0;
-      isPlaying = true;
-    }}
+    onComplete={() =>
+      actExit.run(() => {
+        // ascent → coast (Tier-1 Earth-orbit: loop Earth → re-entry) or → cruise
+        // (interplanetary transfer). The reducer forks on earthCoast; showCoast /
+        // the cruise fallback follow flyAct. Keep playing so the one continuous
+        // timeline from MET 0 flows across the seam. A Shuttle deploy plays first (endDeploy).
+        if (startDeploy()) return;
+        if (earthCoast) {
+          dispatchPhase({ type: 'launchComplete' });
+          coastMetDays = 0;
+          isPlaying = true;
+          return;
+        }
+        // The ascent's last frame holds until the cruise has drawn once framed on Earth, or the
+        // cut opened on its old wide shot with Earth a dot (Apollo 17).
+        if (launchHandoff) return;
+        launchHandoff = true;
+        cruiseFromLaunchEnd();
+        requestAnimationFrame(() => {
+          launchHandoff = false;
+          dispatchPhase({ type: 'launchComplete' });
+          isPlaying = true;
+        });
+      })}
   />
 {/if}
 
@@ -3844,7 +4070,7 @@
       profile={coastDockProfile}
       missionName={mission.name}
       {hudHidden}
-      onComplete={endCoastDock}
+      onComplete={() => actExit.run(endCoastDock)}
     />
   {/await}
 {:else if showCoast && earthCoast}
@@ -3855,6 +4081,7 @@
       agency={mission.agency ?? mission.agency_full ?? ''}
       hudHidden={hudHidden || coastBeat != null}
       onToggleHud={toggleHud}
+      onWarming={(on) => (actWarming = on)}
       externalClock={true}
       t={coastFrac}
       events={missionEvents}
@@ -3862,7 +4089,7 @@
       onComplete={() => {
         // Deorbit burn → re-entry act. startDescent() dispatches coast→descent
         // (showCoast falls to false via the reducer).
-        startDescent();
+        actExit.run(startDescent);
       }}
     />
   {/await}
@@ -3910,6 +4137,12 @@
   >
 {/snippet}
 
+{#snippet returnLegActions()}
+  <button class="landed-btn primary" data-testid="return-leg-home" onclick={startReturnLeg}
+    >{m.fly_return_leg_home()} →</button
+  >
+{/snippet}
+
 {#if showDescent && wayHome && returnProfile}
   <!-- Only the Apollo landings play the way home: its scene loads on demand (route budget). -->
   {#await import('$lib/components/ReturnScene.svelte') then { default: ReturnScene }}
@@ -3918,7 +4151,7 @@
       missionName={mission.name}
       site={missionDescentProfile?.landingSite}
       {hudHidden}
-      onComplete={endWayHome}
+      onComplete={() => actExit.run(endWayHome)}
     />
   {/await}
 {:else if wingedActive && wingedProfile}
@@ -3929,13 +4162,19 @@
       launchDate={mission.dep_label}
       missionName={mission.name}
       {hudHidden}
-      onComplete={() => dispatchPhase({ type: 'touchdown' })}
+      onComplete={() => actExit.run(() => dispatchPhase({ type: 'touchdown' }))}
     />
   {/await}
 {:else if showDescent && descentProfile && descentDossier}
   {#await loadDescentScene() then { default: DescentScene }}
     <DescentScene
-      landedActions={returnProfile && !splashdownActive ? landedActions : undefined}
+      landedActions={splashdownActive || landsMidFilm(mission.id)
+        ? undefined
+        : returnProfile
+          ? landedActions
+          : returnLegProfile
+            ? returnLegActions
+            : undefined}
       profile={descentProfile}
       mission={descentDossier}
       precomputedSummary={descentSummaryFly ?? undefined}
@@ -3944,12 +4183,13 @@
       bind:t={descentT}
       bind:playing={isPlaying}
       bind:speed={descentSpeed}
+      onWarming={(on) => (actWarming = on)}
       externalClock={true}
       landedHoldS={missionTone(mission.id ?? '') === 'loss' ? 0 : LANDED_HOLD_S}
       signature={missionSignature(mission.id ?? '')}
       landedCaption={landedBeatEvents[0] ?? null}
       egressCaption={landedBeatEvents[1] ?? null}
-      onComplete={handleTouchdown}
+      onComplete={() => actExit.run(handleTouchdown)}
     />
   {/await}
 {/if}
@@ -3987,6 +4227,9 @@
 {/if}
 
 {#snippet flyDebugContent()}
+  {#if shaderLinks}
+    <ShaderLinkDebug meter={shaderLinks} />
+  {/if}
   {#if showLaunch && launchDirectorDebug}
     <!-- The launch camera director (G3): the ascent path, every planned shot's camera, the live
          camera and a readout. Plot maths: $lib/orbital/launch-director-debug-plot.ts -->
@@ -4272,7 +4515,7 @@
       </span>
       <span class="mh-row">
         <span>{m.fly_hud_met_value({ day: Math.round(met).toString() })}</span>
-        <span>{m.fly_hud_kms({ value: heliocentricKms.toFixed(2) })}</span>
+        <span>{m.fly_hud_kms({ value: (cisRange?.speedKms ?? heliocentricKms).toFixed(2) })}</span>
         <span
           >{m.fly_hud_mkm({
             value: distFromEarthMkm < 1 ? distFromEarthMkm.toFixed(2) : distFromEarthMkm.toFixed(0),
@@ -4330,7 +4573,7 @@
        phaseMarkerScreens). Hidden when the mission has no
        phase-marker pipeline (no Moon cislunar nor Mars heliocentric
        trajectory + events). -->
-  {#if hasPhaseMarkers && phaseMarkerScreens.length > 0 && !inCinematicHeldBeat}
+  {#if hasPhaseMarkers && phaseMarkerScreens.length > 0 && !inCinematicHeldBeat && !ownSceneBeat}
     <div
       class="phase-markers-overlay"
       data-testid="phase-markers-overlay"
@@ -4357,7 +4600,7 @@
        arrival). Lens-gated like FD itself: showFlightDirector mirrors
        the Science Lens, so the markers and the banner appear together.
        Hidden in 2D mode for now (heliocentric projection only). -->
-  {#if showFlightDirector && view === '3d' && fdPhaseMarkerScreens.length > 0 && !inCinematicHeldBeat}
+  {#if showFlightDirector && view === '3d' && fdPhaseMarkerScreens.length > 0 && !inCinematicHeldBeat && !frameBeat}
     <div
       class="fd-phase-markers-overlay"
       data-testid="fd-phase-markers-overlay"
@@ -4507,13 +4750,12 @@
        image) + story + fleet asset cards (hero / name / tagline / bio).
        Wide top-down system view is the backdrop (set in
        updateHelioAutoZoomTargets 'opening' branch). Skip button is
-       always present while openingActive so users can fast-forward. -->
-  {#if openingActive}
+       always present while openingShown so users can fast-forward. -->
+  {#if openingShown}
     {@const depYear = mission.dep_label?.match(/\d{4}/)?.[0] ?? ''}
     {@const arrYear = mission.arr_label?.match(/\d{4}/)?.[0] ?? ''}
     {@const story = mission.description ?? ''}
     {@const agencyFull = mission.agency_full ?? ''}
-    {@const agencyLogos = agencyToLogoEntries(mission.agency ?? agencyFull)}
     {@const transitDays = mission.transit_days
       ? m.mp_transit_days({ count: mission.transit_days.toString() })
       : null}
@@ -4551,19 +4793,12 @@
                the media query below so the title still reads on
                mobile. -->
           <div class="opening-title-text">
-            <div class="opening-agency-row">
-              {#each agencyLogos as logo (logo.path)}
-                <img
-                  class="opening-agency-logo"
-                  src={logo.path}
-                  alt={logo.short}
-                  title="{logo.short} — {logo.full}"
-                />
-              {/each}
-              <div class="opening-agency">
-                {mission.agency ?? agencyFull}
+            <!-- The agency badge, as on every panel: no organisation logos ship (2026-12-07). -->
+            {#if mission.agency || agencyFull}
+              <div class="opening-agency-row">
+                <AgencyBadge agency={mission.agency ?? agencyFull} />
               </div>
-            </div>
+            {/if}
             {#if missionLink}
               <a
                 class="opening-name opening-name-link"
@@ -4678,7 +4913,7 @@
             type="button"
             class="opening-launch"
             data-testid="fly-opening-launch"
-            onclick={startLaunch}
+            onclick={pressPlay(startLaunch)}
           >
             <span aria-hidden="true">▲</span>
             <span>{m.fly_start_with_launch()}</span>
@@ -4689,10 +4924,21 @@
             type="button"
             class="opening-descent"
             data-testid="fly-opening-descent"
-            onclick={startDescent}
+            onclick={pressPlay(startDescent)}
           >
             <span aria-hidden="true">▼</span>
             <span>{m.fly_skip_to_landing()}</span>
+          </button>
+        {:else if returnLegProfile}
+          <!-- A mission with no landing of its own (Artemis I) flies its return leg from here. -->
+          <button
+            type="button"
+            class="opening-descent"
+            data-testid="fly-opening-return-leg"
+            onclick={pressPlay(startReturnLegFromOpening)}
+          >
+            <span aria-hidden="true">▼</span>
+            <span>{m.fly_return_leg_home()}</span>
           </button>
         {/if}
         <button
@@ -4700,7 +4946,7 @@
           class="opening-skip"
           data-testid="fly-opening-skip"
           data-audio-stage="fly-opening-skip"
-          onclick={skipOpening}
+          onclick={pressPlay(skipOpening)}
           aria-label={m.fly_proceed_aria()}
         >
           <span>{m.fly_proceed_to_simulation()}</span>
@@ -4983,14 +5229,16 @@
     class:launch-active={showLaunch || showCoast || showDescent}
     aria-label={m.fly_scrub_label()}
   >
+    <!-- Paused, the chip takes the accent: a stopped film says where to press. -->
     <Chip
       kind="action"
       class="ui-chip--sub"
+      active={!filmPlaying}
       data-audio-stage="fly-play"
       onclick={masterTogglePlay}
-      aria-label={isPlaying ? m.fly_pause() : m.fly_play()}
+      aria-label={filmPlaying ? m.fly_pause() : m.fly_play()}
     >
-      {#snippet icon()}{isPlaying ? '⏸' : '▶'}{/snippet}
+      {#snippet icon()}<PlayPauseIcon playing={filmPlaying} />{/snippet}
     </Chip>
     <div class="scrub-track-wrap" data-audio-stage="fly-timeline" bind:clientWidth={trackWidthPx}>
       <!-- Custom-styled track underneath the (transparent) native input.
@@ -5832,6 +6080,13 @@
       max-width: 220px;
     }
   }
+  /* Touch: a 44 px tap strip around the 15 px line, no layout move (the MISSION / EVENTS strip is
+     a clear 38 px below it). */
+  :global(html[data-touch]) .fly-source::before {
+    content: '';
+    position: absolute;
+    inset: -15px -8px;
+  }
   .fly-source:hover,
   .fly-source:focus-visible {
     color: var(--color-state);
@@ -5971,14 +6226,15 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    z-index: 200;
+    /* Above /fly's HUD (41-60), under the site's menus (drawer, More, settings: 88-95), so a menu
+       opened over the briefing takes the taps. At 200 the phone drawer opened under it. */
+    z-index: 70;
     /* Bumped from 820 → 1040 px so the typical launcher + spacecraft
        hero-card pair (each up to 460 px) fits without horizontal
        scroll (2026-06-22 user direction: "can we expand that intro
        surface not to have that scroll"). 94vw cap still keeps it on
        narrow laptops. */
     width: min(1040px, 94vw);
-    max-height: 92vh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -5991,6 +6247,15 @@
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
     pointer-events: auto;
     overflow-y: auto;
+  }
+  /* A tall briefing stops under the top bar and above the play bar, with the larger of the two
+     margins on both sides, so it stays centred and scrolls inside. On a landscape phone it ran over
+     the play bar, and a tap on the play chip landed on the briefing's text. */
+  .opening-stack {
+    max-height: min(
+      92vh,
+      calc(100dvh - 2 * max(var(--nav-height) + 8px, var(--fly-bar-clear, 0px) + 8px))
+    );
   }
   /* Title — hero image LEFT, text cluster RIGHT (2026-06-15 user
      direction). Stacks back to column on viewports too narrow to
@@ -6031,19 +6296,6 @@
     gap: 10px;
     flex-wrap: wrap;
     justify-content: flex-start;
-  }
-  .opening-agency-logo {
-    height: 20px;
-    width: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
-  }
-  .opening-agency {
-    font-family: var(--font-mono, 'Space Mono', monospace);
-    font-size: 11px;
-    letter-spacing: 5px;
-    color: color-mix(in srgb, var(--color-state) 85%, transparent);
-    text-transform: uppercase;
   }
   .opening-name {
     font-family: var(--font-display);
@@ -6263,6 +6515,35 @@
     flex-wrap: wrap;
     justify-content: center;
     margin-top: 4px;
+  }
+  /* On a phone the opening actions are one column of equal-width, 44 px buttons, not two or three
+     different widths wrapping. The column sticks to the bottom of the (scrolling) briefing card, so
+     the launch and skip buttons are reachable without scrolling past the whole mission story; the
+     DOM and tab order are unchanged (the actions stay last). The negative margins pull the bar over
+     the card's own padding so it sits flush with the card's bottom edge. */
+  @media (max-width: 600px) {
+    .opening-actions {
+      position: sticky;
+      bottom: -20px;
+      z-index: 1;
+      align-self: stretch;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 -28px -20px;
+      padding: 14px 28px 20px;
+      background: rgb(7, 10, 19);
+      box-shadow: 0 -14px 14px rgba(7, 10, 19, 0.85);
+      border-radius: 0 0 14px 14px;
+    }
+    .opening-launch,
+    .opening-descent,
+    .opening-skip {
+      inline-size: min(100%, 320px);
+      justify-content: center;
+      min-block-size: 44px;
+      box-sizing: border-box;
+      margin-top: 0;
+    }
   }
   /* Earth re-entry recovery card (RFC-034 §13) — the Tier-1 splashdown terminus. */
   /* 2026 clean recovery terminus — a subtle scrim (the flight has ended) + a
@@ -6806,6 +7087,19 @@
   :global(html[data-touch]) .scrubber .scrub-track-wrap {
     height: 30px;
     margin-inline: 6px;
+  }
+  /* The 30 px track keeps its look; the input (the drag and tap target) and the stage / milestone /
+     journey ticks are 44 px tall, centred on the track. The ticks keep their width: they sit as close
+     as 10 px apart, so a 44 px square each would swallow the track between them. */
+  :global(html[data-touch]) .scrubber .scrub {
+    inset: -7px 0 auto;
+    height: 44px;
+  }
+  :global(html[data-touch]) .scrubber .milestone-tick-button,
+  :global(html[data-touch]) .scrubber .fd-stage-tick-button,
+  :global(html[data-touch]) .scrubber .journey-tick-button {
+    top: -22px;
+    height: 44px;
   }
 
   /* The HUD-collapse toggle itself — mobile-only floating button at

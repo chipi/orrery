@@ -13,7 +13,7 @@
  *   Run: node scripts/refresh-sun-ephemeris.mjs
  *
  * The rule built on it is src/lib/universe/sky-finder.ts; the comparison with an independent
- * reference is scripts/check-sky-rows-ephemeris.mjs (docs/wip/2026-11-15-sky-rows-ephemeris-check.md).
+ * reference is scripts/check-sky-rows-ephemeris.mjs (docs/research/sources/2026-11-15-sky-rows-ephemeris-check.md).
  */
 import fs from 'node:fs';
 import path from 'node:path';

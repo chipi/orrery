@@ -11,7 +11,7 @@ these first before hand-rolling raf loops, listener registries, or
 |---|---|---|
 | Scheduled per-frame work (raf + dt) | `createAnimateLoop` | raf pump, dt-clamp, reduced-motion gate, **`document.hidden` pause** (TA.md contract), cleanup |
 | Cleanup hygiene for events + disposables | `createRouteLifecycle` | wraps `addEventListener` + arbitrary `dispose()` thunks; LIFO drain on cleanup |
-| One station model for its page, AR and the dockings | `tiangong-station.ts` `buildTiangong({ date, visitors })` / `buildTiangongPage` / `tiangongPageLayout` / `dockAt` | Tiangong in metres as of a date (modules, wing pairs that track the Sun and deploy, visitors on their sourced ports), the page's scaled and turned form, the blueprint from the same constants; the station level-of-detail standard (`docs/wip/2026-11-27-station-lod-standard.md`) |
+| One station model for its page, AR and the dockings | `tiangong-station.ts` `buildTiangong({ date, visitors })` / `buildTiangongPage` / `tiangongPageLayout` / `dockAt` | Tiangong in metres as of a date (modules, wing pairs that track the Sun and deploy, visitors on their sourced ports), the page's scaled and turned form, the blueprint from the same constants; the station level-of-detail standard (`docs/research/sources/2026-11-27-station-lod-standard.md`) |
 | Mir's one model, by date (ADR-099) | `mir-station.ts` `buildMir({ date, visitors })` / `buildMirPage` / `mirPageLayout`, constants `MIR_CORE_LEN_M`, `MIR_KRISTALL_APAS_X_M`, `MIR_KVANT1_LEN_M` | Mir in metres as of a date: each module on the port it had that day (dated `MOVES`), dated parts, ports as objects (`mir-forward`, `mir-aft`, `kristall-apas`, `docking-module`), visitors on their ports (the Shuttle with its docking system from `showcase/orbiter-ods.ts`); /mir, its AR replay, the T-15 and STS-71 dockings |
 | Skylab for its page (ADR-102) | `skylab-station.ts` `buildSkylabStation({ visitors })` / `buildSkylabPage` / `skylabPageLayout`, `SKYLAB_MODULE_IDS` | the /fleet showcase Skylab (`showcase/early-stations.ts`, whose `buildSkylab` names a group per module) tagged by module, each with its own materials and merged, an Apollo CSM docked on the axial port; /skylab and its AR replay |
 | Salyut 7, dated (ADR-103) | `salyut7-station.ts` `buildSalyut7({ date, visitors })` / `buildSalyut7Page` / `salyut7PageLayout`, `SALYUT7_MODULE_IDS` | the /fleet showcase Salyut 7 (`showcase/early-stations.ts`), the generic Soyuz T in `showcase/capsules-classic.ts` |
@@ -101,6 +101,18 @@ asteroid the craft passes (`smallBodyPassShot`), where the planet rigs framed em
 markers (both sets) are hidden in these close frames. The milestone labels follow `focusMilestones` in
 `src/lib/fly/fly-frame-projections.ts`: only the active event during a flyby or the cruise shot,
 no label at the hero beat, labels near a screen edge run inward.
+
+A beat (`src/lib/fly/flight-beats.ts` `frameBeatAt`) is a clean frame like the hero shot: no orbit
+or other diagram line (`hero-clean-frame.ts`), no launch or arrival ring, no milestone label. A
+beat's `sight` changes its shot: `over_pole` widens the look-back over the Sun's pole (Ulysses),
+`comet_tail` takes the side-on shot (`sideOnShot`) and draws the beat's comet, head and solar-wind
+ion tail (`fly-comet-tail.ts` over `src/lib/fly/comet-ion-tail.ts`), and `balloon` draws
+`fly-balloon-view.ts` in place of the cruise: Vega 1's balloon in Venus' clouds, night into day
+over the beat's span. `moon_pass` and `plunge` draw `fly-moon-pass-view.ts` in place of the cruise:
+an in-orbit moment of Galileo, Cassini or Juno (a moon passed close, the planet itself, or the
+craft falling into the clouds), as the cruise's planets are framed for the solar system. Ring
+systems are
+`fly-helio-rings.ts`: Saturn's, and Uranus' nine narrow rings on its IAU pole.
 
 ## Critical contract — `document.hidden` pause
 

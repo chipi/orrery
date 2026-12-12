@@ -64,6 +64,9 @@ export interface LauncherModel {
   /** Where the core and the upper stage part (vehicle frame), when that is not on the axis at the
    *  upper stage's base: the struts between Energia's core and the orbiter on its side. */
   stageSepAt?: [number, number, number];
+  /** Merge the static parts of each moving part into a few meshes, once the scene has measured
+   *  them (closeAxisGaps and the scene's stage-top read the parts one by one). */
+  settle?: () => void;
   /** Intermediate serial stage that jettisons at the SECOND core staging — the
    *  stage BETWEEN `booster` (first stage) and `upperStage` (final stage), e.g.
    *  Saturn V's S-II sitting between the S-IC and the S-IVB. Undefined for

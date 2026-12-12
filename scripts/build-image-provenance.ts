@@ -1,8 +1,7 @@
 /**
  * ADR-046 Milestone C — provenance manifest writer.
  *
- * Walks the on-disk image trees (`static/images/**`, `static/textures/`,
- * `static/logos/`) and emits `static/data/image-provenance.json` plus
+ * Walks the on-disk image trees (`static/images/**`, `static/textures/`) and emits `static/data/image-provenance.json` plus
  * `docs/provenance/last-fetch-diff.md`. Fails closed when:
  *   - any required TASL field cannot be derived,
  *   - a license is not in `scripts/license-allowlist.ts` and not waived
@@ -10,7 +9,7 @@
  *   - any local file we know about is missing on disk.
  *
  * The script reuses the curated maps that drive `scripts/fetch-assets.ts`
- * (mission queries, Wikimedia fallbacks, agency logos, etc.) so the
+ * (mission queries, Wikimedia fallbacks, etc.) so the
  * source of truth for "where did slot X come from" stays single. For
  * Wikimedia Commons entries it fetches `imageinfo`/`extmetadata` live,
  * so author + license + revision id are always upstream-truth, never
@@ -45,7 +44,6 @@ import {
   SMALL_BODY_QUERIES,
   PLANET_QUERIES,
   SUN_QUERIES,
-  AGENCY_LOGOS,
   LUNAR_DISC_PHOTOS,
   ROCKET_IMAGES,
   MISSION_NASA_CREDIT_EXTRAS,
@@ -872,7 +870,7 @@ async function buildPanelEntries(opts: {
 }
 
 // ──────────────────────────────────────────────────────────────────────
-// Curated single-file directories: rockets, logos, lunar disc, textures
+// Curated single-file directories: rockets, lunar disc, textures
 // ──────────────────────────────────────────────────────────────────────
 
 interface CuratedFile {
@@ -2445,22 +2443,6 @@ async function buildAllEntries(): Promise<ProvenanceEntry[]> {
     );
   }
 
-  console.log('Agency logos…');
-  for (const l of AGENCY_LOGOS) {
-    const localPath = `static/logos/${l.id}.${l.ext}`;
-    if (!(await pathExists(localPath))) continue;
-    const license = inferLicenseFromCuratedString(l.license);
-    out.push(
-      await buildCuratedEntry({
-        localPath,
-        filename: l.filename,
-        agency: agencyFromLogoId(l.id),
-        license,
-        modifications: ['downloaded-via-special-filepath'],
-      }),
-    );
-  }
-
   console.log('Lunar / planetary disc photos…');
   for (const p of LUNAR_DISC_PHOTOS) {
     const localPath = `static/textures/${p.id}.jpg`;
@@ -2774,29 +2756,6 @@ export function inferAgencyFromCuratedString(raw: string, fallback: string): str
   return fallback;
 }
 
-function agencyFromLogoId(id: string): string {
-  switch (id) {
-    case 'nasa':
-      return 'NASA';
-    case 'esa':
-      return 'ESA';
-    case 'roscosmos':
-      return 'Roscosmos';
-    case 'cnsa':
-      return 'CNSA';
-    case 'isro':
-      return 'ISRO';
-    case 'jaxa':
-      return 'JAXA';
-    case 'spacex':
-      return 'SpaceX';
-    case 'uaesa':
-      return 'MBRSC (UAE Space Agency)';
-    default:
-      return 'Wikimedia Commons contributors';
-  }
-}
-
 async function main() {
   console.log('Building image provenance manifest…');
   if (OFFLINE) {
@@ -2807,7 +2766,7 @@ async function main() {
 
   // Decision 4 (RFC-029 / #363) — the approved allowlist is the source of
   // truth for what ships. Drop any /images/ entry not in it (staged-out or
-  // orphan images that linger in a stale walk). logos/ + textures/ live
+  // orphan images that linger in a stale walk). textures/ lives
   // outside static/images and aren't part of the staging pipeline, so they
   // bypass the filter (always credited). Absent allowlist = no filtering.
   const approvedRaw = await readFile(APPROVED_IN, 'utf8').catch(() => null);

@@ -293,7 +293,6 @@ for (const s of SCALES) {
       const others = [
         page.getByTestId('explore-scale-toggle'),
         page.locator('.scale-strip').first(),
-        page.locator('.footer-menu').first(),
       ];
       for (const other of others) {
         if (!(await other.isVisible())) continue;

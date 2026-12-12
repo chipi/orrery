@@ -93,14 +93,15 @@ let activeComputes = 0;
 
 /**
  * TLE adapter (H · #464). Supplies the adapter-owned injected inputs a formula
- * declares. Only `iss-pass` has one today: the current ISS element set, baked
+ * declares. The only one today is `tle`, on iss-pass and on ground-track-shift's
+ * real-ISS track: the current ISS element set, baked
  * into the image from station-tles.json (refreshed daily on main by
  * refresh-station-tles.yml; a manually-deployed container can lag, which the
  * kernel discloses via `epochAgeDays`). H4c re-homes the source to the served
  * /data overlay without changing this contract.
  */
 const resolveInjected: InjectedResolver = (def) => {
-  if (def.id === 'iss-pass') return { tle: stationTleBlock('iss') };
+  if (def.inputs.some((f) => f.injected && f.key === 'tle')) return { tle: stationTleBlock('iss') };
   return null;
 };
 

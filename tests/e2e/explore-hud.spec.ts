@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { waitForHydration } from './_helpers/hydration';
+import { openScalePanel } from './_helpers/scale-panel';
 
 /**
  * UXD-021, slice C3 (HUD fixes). One scale-bar rule: a bar of constant pixel width (120 px, 64 px
@@ -54,6 +55,7 @@ async function openExplore(page: Page, query = '', path = '/explore') {
   await page.waitForFunction(() => typeof window.__exploreCameraState === 'function', null, {
     timeout: 45_000,
   });
+  await openScalePanel(page);
 }
 
 const panels = (page: Page) => page.locator('aside.panel');
@@ -93,38 +95,35 @@ async function clickablePoint(
 
 const labels = (page: Page) => page.evaluate(() => window.__exploreDirectionLabels!());
 
-test.describe('/explore scale bar: fixed width, the value follows the zoom', () => {
-  test('the strip bar keeps its width and the strip box keeps its size through four zoom steps', async ({
+test.describe('/explore scale strip: fixed box, the number follows the zoom', () => {
+  test('the strip keeps its size and its distance follows the zoom through four steps', async ({
     page,
   }) => {
     test.slow();
     await openExplore(page);
     const vw = page.viewportSize()!.width;
     const strip = page.locator('.scale-strip');
-    const bar = strip.getByTestId('scale-bar');
-    const label = strip.getByTestId('scale-bar-label');
-    await expect(bar).toBeVisible({ timeout: 20_000 });
+    // One number per panel (operator 2026-12-07): the live distance, no scale bar.
+    const value = strip.locator('.scale-readout .primary');
+    await expect(value).toBeVisible({ timeout: 20_000 });
+    await expect(strip.getByTestId('scale-bar')).toHaveCount(0);
     const canvas = page.locator('canvas').first();
     const cb = (await canvas.boundingBox())!;
     await page.mouse.move(cb.x + cb.width / 2, cb.y + cb.height / 2);
 
-    const widths: number[] = [];
     const boxes: number[] = [];
     const texts = new Set<string>();
     for (let i = 0; i < 4; i++) {
-      await expect(bar).toBeVisible();
-      widths.push((await bar.boundingBox())!.width);
+      await expect(value).toBeVisible();
       boxes.push((await strip.boundingBox())!.width);
-      texts.add((await label.textContent()) ?? '');
+      texts.add((await value.textContent()) ?? '');
       await page.mouse.wheel(0, i % 2 === 0 ? -700 : 1400);
       await page.waitForTimeout(700);
     }
-    for (const w of widths) expect(w).toBeGreaterThanOrEqual(barWidthFor(vw) - 1);
-    for (const w of widths) expect(w).toBeLessThanOrEqual(barWidthFor(vw) + 1);
     for (const w of boxes) expect(Math.abs(w - stripWidthFor(vw))).toBeLessThanOrEqual(1);
     expect(
       texts.size,
-      `the label changed with the zoom: ${[...texts].join(' | ')}`,
+      `the distance changed with the zoom: ${[...texts].join(' | ')}`,
     ).toBeGreaterThan(1);
   });
 
@@ -136,11 +135,9 @@ test.describe('/explore scale bar: fixed width, the value follows the zoom', () 
     const vw = page.viewportSize()!.width;
     const strip = page.locator('.scale-strip.neighborhood');
     await expect(strip).toBeVisible({ timeout: 45_000 });
-    await expect(strip.getByTestId('scale-bar')).toBeVisible();
+    await expect(strip.locator('.scale-readout .primary')).toBeVisible();
     const b = (await strip.boundingBox())!;
     expect(Math.abs(b.width - stripWidthFor(vw))).toBeLessThanOrEqual(1);
-    const w = (await strip.getByTestId('scale-bar').boundingBox())!.width;
-    expect(Math.abs(w - barWidthFor(vw))).toBeLessThanOrEqual(1);
   });
 
   test('the Worlds 3D bar and the flat-patch bar keep their width while the value follows the zoom', async ({
@@ -223,9 +220,10 @@ test.describe('/explore scale strip: the label fits the box, and the strip clear
         for (const width of [1280, 700, 390]) {
           await page.setViewportSize({ width, height: 800 });
           await page.waitForTimeout(500);
+          await openScalePanel(page);
           const m = await page.evaluate(() => {
             const strip = document.querySelector('.scale-strip:not(.schematic)')!;
-            const label = strip.querySelector('[data-testid="scale-bar-label"]')!;
+            const label = strip.querySelector('.scale-readout')!;
             const cs = getComputedStyle(strip);
             const s = strip.getBoundingClientRect();
             const l = label.getBoundingClientRect();
@@ -247,14 +245,16 @@ test.describe('/explore scale strip: the label fits the box, and the strip clear
         }
       };
       await openExplore(page, '', `${prefix}/explore`);
-      await expect(page.locator('.scale-strip').getByTestId('scale-bar-label')).toBeVisible({
+      await expect(page.locator('.scale-strip').locator('.scale-readout .primary')).toBeVisible({
         timeout: 20_000,
       });
       await checkInside('solar');
       await page.goto(`${prefix}/explore?goto=antares`);
       await waitForHydration(page);
+      await expect(page.locator('.scale-strip.neighborhood')).toBeAttached({ timeout: 45_000 });
+      await openScalePanel(page);
       await expect(
-        page.locator('.scale-strip.neighborhood').getByTestId('scale-bar-label'),
+        page.locator('.scale-strip.neighborhood').locator('.scale-readout .primary'),
       ).toBeVisible({ timeout: 45_000 });
       await checkInside('neighbourhood');
     });

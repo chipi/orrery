@@ -38,5 +38,12 @@
       "type": "info"
     }
   ],
-  "vehicle_stage": "IUS + PAM-S 上面级"
+  "vehicle_stage": "IUS + PAM-S 上面级",
+  "flight_events": [
+    {
+      "met": 2034.0088,
+      "label": "穿过百武彗星的彗尾",
+      "description": "1996-05-01。Ulysses 偶然飞过百武彗星的彗尾：这是有记录以来最长的彗尾。"
+    }
+  ]
 }

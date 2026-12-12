@@ -11,11 +11,11 @@
  *
  *   npx tsx scripts/fly/horizons-fly-paths.ts [id…]
  *
- * Raw replies: docs/wip/2026-12-04-explore-paths/horizons/fly/<id>.txt.
+ * Raw replies: scripts/data/horizons/raw/fly/<id>.txt.
  * Craft Horizons does not carry (Mariner 10, Giotto, Vega 1 and 2, Hayabusa's outbound leg)
  * stay computed: scripts/generate-fly-trajectory.ts.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { bodyPosition } from '../../src/lib/physics/ephemeris/bodies';
 import { labelToPlanetId } from '../../src/lib/fly-mission-apply';
 import { dateToSimDay } from '../../src/lib/sim-day';
@@ -50,8 +50,29 @@ export const FLY_HORIZONS_IDS: Record<string, string> = {
   'solar-orbiter': '-144',
 };
 
+/** Paths that run on past the catalogue arrival to a later hero beat (flight-beats.ts): Pioneer 11
+ *  past Saturn's closest approach (16:31 UT on its arrival day), Voyager 1 past its last beat
+ *  (one light-day, 2026-11-18), Voyager 2
+ *  to the heliopause (2018-11-05), Ulysses over the Sun's poles to comet Hyakutake's tail
+ *  (1996-05-01). Galileo, Cassini and Juno run on in orbit to their last beat: Galileo's plunge
+ *  (2003-09-21), Cassini's (2017-09-15), Juno's Io pass (2024-02-03); Rosetta at 67P to its
+ *  descent onto the comet (2016-09-30), Dawn through Ceres' capture (2015-03-06), New Horizons past
+ *  Arrokoth (2019-01-01). */
+const RUN_ON_TO: Record<string, string> = {
+  cassini: '2017-09-17',
+  dawn: '2015-03-12',
+  galileo: '2003-09-23',
+  juno: '2024-02-06',
+  'new-horizons': '2019-01-25',
+  rosetta: '2016-10-02',
+  'pioneer-11': '1979-10-01',
+  'voyager-1': '2026-12-20',
+  'voyager-2': '2018-12-05',
+  ulysses: '1996-06-01',
+};
+
 const OUT = 'static/data/fly-trajectories';
-const RAW = 'docs/wip/2026-12-04-explore-paths/horizons/fly';
+const RAW = 'scripts/data/horizons/raw/fly';
 const TARGET_POINTS = 1500;
 const EVENT_WINDOW_DAYS = 15;
 
@@ -144,9 +165,14 @@ function bodyWaypoint(id: string, date: string, label: string): Waypoint {
 async function build(id: string, cmd: string): Promise<void> {
   const flyPath = `${OUT}/${id}.json`;
   const explorePath = `static/data/trajectories/${id}.json`;
-  const src: PathFile = JSON.parse(
-    readFileSync(existsSync(flyPath) ? flyPath : explorePath, 'utf8'),
-  );
+  // Read, not exists-then-read: the file can change between the check and the read.
+  let text: string;
+  try {
+    text = readFileSync(flyPath, 'utf8');
+  } catch {
+    text = readFileSync(explorePath, 'utf8');
+  }
+  const src: PathFile = JSON.parse(text);
   const events = src.waypoints
     // Encounters only: /explore's milestone labels ("Past Pluto orbit") name a body it never met.
     .filter(
@@ -159,8 +185,10 @@ async function build(id: string, cmd: string): Promise<void> {
   if (events.length < 1) throw new Error(`${id}: no labelled events`);
   const start = dayOf(src.waypoints[0]!.date);
   // A Sun mission searches a few days on for its first perihelion.
-  const end =
-    dayOf(src.waypoints[src.waypoints.length - 1]!.date) + (src.ends_at_perihelion_au ? 5 : 0);
+  const end = Math.max(
+    dayOf(src.waypoints[src.waypoints.length - 1]!.date) + (src.ends_at_perihelion_au ? 5 : 0),
+    RUN_ON_TO[id] ? dayOf(RUN_ON_TO[id]) : 0,
+  );
   const step = Math.min(10, Math.max(1, Math.round((end - start) / TARGET_POINTS)));
   const days = new Set<number>();
   for (let jd = start; jd <= end; jd += step) days.add(jd);

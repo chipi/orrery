@@ -11,6 +11,13 @@ export const debugMode = $state({ enabled: false });
  *  once from the root layout's onMount (SSR-safe — no-ops on the server). */
 export function initDebugMode(): void {
   if (typeof window === 'undefined') return;
+  debugMode.enabled = readDebugMode();
+}
+
+/** Whether debug mode is asked for (localStorage or `?debug=1`), for a page whose own mount runs
+ *  before the root layout's `initDebugMode` (a child mounts first). Client-only. */
+export function readDebugMode(): boolean {
+  if (typeof window === 'undefined') return false;
   let on = false;
   try {
     on = localStorage.getItem(STORAGE_KEY) === '1';
@@ -22,7 +29,7 @@ export function initDebugMode(): void {
   } catch {
     /* no URL */
   }
-  debugMode.enabled = on;
+  return on;
 }
 
 /** Set + persist the flag. */

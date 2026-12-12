@@ -80,10 +80,34 @@
         "description": "Arrived at asteroid Ryugu on 2018-06-27. Held station at 20 km for 18 months of mapping. Deployed three rovers (MASCOT and two MINERVA-II hoppers) that landed on the surface and operated in Ryugu's gravity of about 1/80,000 g — the first rovers to hop across an asteroid. Two touchdown sampling operations followed, including one inside an artificial crater made by a copper impactor."
       },
       {
+        "met_days": 1387.9888,
+        "type": "milestone",
+        "label": "MINERVA-II1: rovers on an asteroid",
+        "description": "2018-09-21. Hayabusa2 released two small hopping rovers onto Ryugu: the first rovers to land on the surface of an asteroid."
+      },
+      {
+        "met_days": 1399.8995,
+        "type": "milestone",
+        "label": "MASCOT lands",
+        "description": "2018-10-03. Released 51 m above Ryugu, the German-French MASCOT lander came down on the surface and worked there for about 17 hours."
+      },
+      {
         "met_days": 1541.75,
         "type": "descent_start",
         "label": "Ryugu first touchdown",
         "description": "2019-02-21 22:29 UTC. After descent from 20 km, the final sequence from the 45 m checkpoint took 22 minutes; the tantalum projectile fired and the sampler touched Ryugu about 1 m from the centre of the 6 m target site."
+      },
+      {
+        "met_days": 1583.8986,
+        "type": "milestone",
+        "label": "An artificial crater",
+        "description": "2019-04-05. Hayabusa2 released its Small Carry-on Impactor; 40 minutes later its charge fired a copper projectile into Ryugu, digging a crater to expose material from below the surface."
+      },
+      {
+        "met_days": 1680.8638,
+        "type": "milestone",
+        "label": "Second touchdown",
+        "description": "2019-07-11. Hayabusa2 touched down beside its artificial crater, 60 cm from the target's centre, to collect material thrown out from below the surface."
       },
       {
         "met_days": 1806,

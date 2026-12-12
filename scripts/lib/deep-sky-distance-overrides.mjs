@@ -1,5 +1,5 @@
 // Reviewed distances that replace what the automatic catalogue choice (chooseDistance) picks.
-// Source: docs/wip/deep-text/batch-04-review.md "Data corrections". refresh-messier-catalog.mjs
+// Source: docs/research/deep-text/batch-04-review.md "Data corrections". refresh-messier-catalog.mjs
 // applies this table after enrichObject, so a refresh does not undo a reviewed value. `pc`/`kpc`/
 // `mpc` is the published distance; the stored value is light-years (1 pc = 3.26156 ly).
 // A bibcode that could not be confirmed against ADS is null, never guessed.

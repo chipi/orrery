@@ -6,8 +6,14 @@
     fmtScale,
     lightUnitLabel,
   } from '$lib/explore/format';
-  import ScaleBar from '$lib/components/ScaleBar.svelte';
-  import { localHref } from '$lib/locale';
+  import {
+    NEIGHBORHOOD_CREDIT,
+    SCHEMATIC_EXTENT,
+    fmtExtent,
+    isSchematicLevel,
+  } from '$lib/explore/scale-extent';
+  import Chip from '$lib/components/Chip.svelte';
+  import { activeLocale, localHref } from '$lib/locale';
   import * as m from '$lib/paraglide/messages';
   import type { ExploreContextId } from '$lib/three/explore-scene-host';
   import { RUNG_LADDER, type ScaleReadout } from '$lib/universe/scale-readout';
@@ -16,8 +22,6 @@
     readout,
     contextId,
     blackHole,
-    barPx,
-    barLabel,
     bodyHostName,
     panelCoverPx = 0,
     dockBelow = true,
@@ -25,8 +29,6 @@
     readout: ScaleReadout | null;
     contextId: ExploreContextId;
     blackHole: boolean;
-    barPx: number;
-    barLabel: string;
     bodyHostName: string;
     /** Width a docked side panel covers at the right edge; the strip sits left of it. */
     panelCoverPx?: number;
@@ -36,96 +38,133 @@
   } = $props();
 
   const rightOffset = $derived(panelCoverPx > 0 ? `${12 + panelCoverPx}px` : undefined);
+
+  // The six schematic levels have no live readout (their positions are drawn, not measured): the
+  // level's real size across stands in its place, from one table (scale-extent.ts).
+  const extent = $derived(
+    !blackHole && isSchematicLevel(contextId) ? SCHEMATIC_EXTENT[contextId] : null,
+  );
+  const toScale = $derived(contextId === 'solar-system' || contextId === 'neighborhood');
+  const credit = $derived(contextId === 'neighborhood' ? NEIGHBORHOOD_CREDIT : extent?.credit);
+  const loc = $derived(activeLocale());
+
+  // How long light took, one line per level where the figure has a published source (operator
+  // 2026-12-10). Sources: the galactic centre at 8.178 kpc (GRAVITY 2019, A&A 625, L10) and the
+  // disc's 100,000 ly (NASA Imagine); Andromeda at 783 kpc (McConnachie 2012) and Homo sapiens at
+  // about 300,000 years (Hublin et al. 2017, Nature 546, 289); the Local Sheet's 10.4 Mpc (McCall
+  // 2014) and the Oligocene's start at 33.9 Ma (ICS chart); the Virgo Cluster at 16.5 ± 1.1 Mpc
+  // (Mei et al. 2007) and the Eocene's start at 56 Ma (ICS chart); Laniakea's 160 Mpc (Tully et
+  // al. 2014), the Cambrian at 538.8 to 485.4 Ma (ICS chart) and the first trilobites near 521 Ma.
+  // The Cosmic Web has none: its lookback time would be our own integration, not a published one.
+  const LIGHT_LINE: Partial<Record<ExploreContextId, () => string>> = {
+    'milky-way': m.explore_scale_light_line_milky_way,
+    'local-group': m.explore_scale_light_line_local_group,
+    'local-sheet': m.explore_scale_light_line_local_sheet,
+    virgo: m.explore_scale_light_line_virgo,
+    laniakea: m.explore_scale_light_line_laniakea,
+  };
+  const lightLine = $derived(extent ? LIGHT_LINE[contextId] : undefined);
+
+  // On a phone the panel is a chip until tapped (operator 2026-12-10: always open, it took up to
+  // 365 px of a small screen); from 600 px it is the open panel, as before.
+  let open = $state(false);
+  const chipValue = $derived(
+    extent
+      ? distanceWithUnit(fmtExtent(extent.ly, loc), 'ly')
+      : readout
+        ? distanceWithUnit(fmtScale(readout.primary.value), readout.primary.unit)
+        : '',
+  );
 </script>
 
-{#if readout && (contextId === 'solar-system' || contextId === 'neighborhood')}
-  <div
-    class="scale-strip"
-    class:neighborhood={contextId === 'neighborhood'}
-    class:no-dock={!dockBelow}
-    style:right={rightOffset}
-  >
-    <div class="scale-ladder" aria-hidden="true">
-      {#each RUNG_LADDER as rung (rung)}
-        <span
-          class="rung"
-          class:active={readout.rung === rung || (readout.rung === 'ly' && rung === 'pc')}
-        >
-          {distanceUnitLabel(rung === 'au' ? 'AU' : rung)}
-        </span>
-      {/each}
-    </div>
-    <!-- Numeric distance + light-time only where the Orbit Ruler (solar
-         system) isn't already showing them — keeps the two rulers complementary,
-         not redundant. -->
-    {#if contextId === 'neighborhood'}
-      <div class="scale-readout" aria-hidden="true">
-        <span class="primary"
-          >{distanceWithUnit(fmtScale(readout.primary.value), readout.primary.unit)}</span
-        >
-        {#if readout.companion}
-          <span class="companion"
-            >≈ {distanceWithUnit(fmtScale(readout.companion.value), readout.companion.unit)}</span
+{#if (toScale && readout) || extent}
+  <div class="scale-dock" class:no-dock={!dockBelow} style:right={rightOffset}>
+    <div
+      class="scale-strip"
+      class:collapsed={!open}
+      class:neighborhood={contextId === 'neighborhood'}
+      class:schematic={!!extent}
+      id="scale-panel"
+    >
+      <div class="scale-ladder" aria-hidden="true">
+        {#each RUNG_LADDER as rung (rung)}
+          <span
+            class="rung"
+            class:active={extent
+              ? rung === 'ly' || rung === 'pc'
+              : readout?.rung === rung || (readout?.rung === 'ly' && rung === 'pc')}
           >
+            {distanceUnitLabel(rung === 'au' ? 'AU' : rung)}
+          </span>
+        {/each}
+      </div>
+      <!-- One structure on every level (operator 2026-12-07), only the information differs: units,
+         distance ≈ companion, light time, level name, Data, then a small last row (to scale, or
+         schematic and not to scale). A to-scale
+         level reads the live view; a schematic level shows its real size across, fixed. -->
+      {#if extent}
+        <div class="scale-readout">
+          <span class="primary">{distanceWithUnit(fmtExtent(extent.ly, loc), 'ly')}</span>
+          <span class="companion"
+            >≈ {distanceWithUnit(fmtExtent(extent.across.value, loc), extent.across.unit)}</span
+          >
+        </div>
+        <div class="scale-light">
+          {m.explore_scale_light_prefix()}: {fmtExtent(extent.ly, loc)}
+          {lightUnitLabel('light-years')}
+        </div>
+        {#if lightLine}
+          <p class="scale-light-line" data-testid="scale-light-line">{lightLine()}</p>
         {/if}
+      {:else if readout}
+        <div class="scale-readout" aria-hidden="true">
+          <span class="primary"
+            >{distanceWithUnit(fmtScale(readout.primary.value), readout.primary.unit)}</span
+          >
+          {#if readout.companion}
+            <span class="companion"
+              >≈ {distanceWithUnit(fmtScale(readout.companion.value), readout.companion.unit)}</span
+            >
+          {/if}
+        </div>
+        <div class="scale-light" aria-hidden="true">
+          {m.explore_scale_light_prefix()}: {fmtScale(readout.lightTravel.value)}
+          {lightUnitLabel(readout.lightTravel.unit)}
+        </div>
+      {/if}
+      <div class="scale-context" aria-hidden="true">{contextLabel(contextId, bodyHostName)}</div>
+      {#if contextId === 'solar-system'}
+        <!-- One short "Data: …" row on every level (operator 2026-12-07); the detail (planets from
+           JPL's orbital elements, mission paths from JPL Horizons) is on /credits and in the title. -->
+        <a
+          class="scale-source"
+          href={localHref('/credits#src-data-catalogues')}
+          title={m.explore_jpl_source()}>{m.jpl_source_short()}</a
+        >
+      {:else if credit}
+        <!-- The catalogue behind the level's distances, where the repo documents one; a level with
+           none shows no row. -->
+        <a class="scale-source" href={localHref('/credits#src-data-catalogues')}
+          >{m.explore_scale_credit_data({ source: credit.name })}</a
+        >
+      {/if}
+      <!-- Last row, small, on every level: how the picture relates to the number. One number per
+         panel (operator 2026-12-07): the scale bar's own length was a second, different distance.
+         The level's article is the scale picker's Read more. -->
+      <div class="scale-schematic-note" class:to-scale={!extent}>
+        <span>{extent ? m.explore_scale_not_to_scale() : m.explore_scale_to_scale()}</span>
       </div>
-      <div class="scale-light" aria-hidden="true">
-        {m.explore_scale_light_prefix()}: {fmtScale(readout.lightTravel.value)}
-        {lightUnitLabel(readout.lightTravel.unit)}
-      </div>
-    {/if}
-    {#if barPx > 0}
-      <div class="scale-bar-wrap" aria-hidden="true">
-        <ScaleBar widthPx={barPx} label={barLabel} stacked />
-      </div>
-    {/if}
-    <div class="scale-context" aria-hidden="true">{contextLabel(contextId, bodyHostName)}</div>
-    {#if contextId === 'solar-system'}
-      <!-- Where the positions come from: the planets from JPL's orbital elements, the mission
-           paths from JPL Horizons (credits, data and catalogues). -->
-      <a
-        class="scale-source"
-        href={localHref('/credits#src-data-catalogues')}
-        aria-label={m.explore_jpl_source()}
-        ><span class="src-long">{m.explore_jpl_source()}</span><span class="src-short"
-          >{m.jpl_source_short()}</span
-        ></a
+    </div>
+    <div class="scale-toggle">
+      <Chip
+        kind="toggle"
+        active={open}
+        aria-expanded={open}
+        aria-controls="scale-panel"
+        data-testid="scale-toggle"
+        onclick={() => (open = !open)}>{m.explore_scale_short()} · {chipValue}</Chip
       >
-    {/if}
-  </div>
-{:else if !blackHole && (contextId === 'milky-way' || contextId === 'local-group' || contextId === 'local-sheet' || contextId === 'virgo' || contextId === 'laniakea' || contextId === 'cosmic-web')}
-  <div
-    class="scale-strip schematic"
-    class:no-dock={!dockBelow}
-    role="note"
-    style:right={rightOffset}
-  >
-    {#if contextId === 'milky-way'}
-      <div class="scale-schematic-size">{m.explore_mw_scale_note()}</div>
-      <div class="scale-schematic-note">
-        <span>{m.explore_mw_schematic_badge()}</span>
-        <a class="mw-badge-link" href={localHref(`/science/observation/our-galaxy`)}
-          >{m.science_learn_more()} →</a
-        >
-      </div>
-    {:else if contextId === 'local-group'}
-      <div class="scale-schematic-note">
-        <span>{m.explore_lg_schematic_badge()}</span>
-        <a class="mw-badge-link" href={localHref(`/science/observation/local-group`)}
-          >{m.science_learn_more()} →</a
-        >
-      </div>
-    {:else if contextId === 'local-sheet'}
-      <div class="scale-schematic-note"><span>{m.explore_ls_schematic_badge()}</span></div>
-    {:else if contextId === 'virgo'}
-      <div class="scale-schematic-note"><span>{m.explore_virgo_schematic_badge()}</span></div>
-    {:else if contextId === 'laniakea'}
-      <div class="scale-schematic-note"><span>{m.explore_laniakea_schematic_badge()}</span></div>
-    {:else if contextId === 'cosmic-web'}
-      <div class="scale-schematic-note">
-        <span>{m.explore_cosmic_web_schematic_badge()}</span>
-      </div>
-    {/if}
+    </div>
   </div>
 {/if}
 
@@ -134,11 +173,25 @@
   /* #45 unified scale strip — one bottom-right box on every shell. Same slot the
      old .scale-hud used (proven not to overlap the bottom control stack); the
      picker no longer shares this corner, so nothing collides here now. */
-  .scale-strip {
+  /* The dock holds the panel's place; on a phone the chip sits there and the panel opens above it. */
+  .scale-dock {
     position: absolute;
     right: 12px;
-    bottom: 46px;
+    /* The bottom-left column's 14 px on every scale (operator 2026-12-07): on a wide desktop the
+       solar system's time dock sits bottom-left, clear of this box; narrower windows lift it below. */
+    bottom: 14px;
     z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .scale-toggle {
+    display: none;
+    pointer-events: auto;
+  }
+  .scale-strip {
     padding: 9px 11px;
     background: rgba(6, 10, 22, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -149,39 +202,27 @@
     pointer-events: none;
     box-sizing: border-box;
   }
-  /* Fixed box: the strip never resizes with its text (UXD-021). 232 px holds the 120 px bar and
-     the longest label under it; under 600 px (the bar's own breakpoint) 190 px holds the 64 px
-     bar. The schematic note keeps its content width. */
-  .scale-strip:not(.schematic) {
+  /* Fixed box, the same on all eight levels: the strip never resizes with its text (UXD-021).
+     232 px holds the longest size row and level name; under 600 px, 190 px (the rows wrap). */
+  .scale-strip {
     inline-size: 232px;
   }
-  .scale-strip.schematic {
-    max-inline-size: 260px;
-  }
-  .scale-strip.neighborhood {
-    border-color: var(--color-accent-edge);
-  }
-  /* Schematic shells (Milky Way … Cosmic Web): the honesty note + optional
-     Learn-more link, in the same box. Slate-accented to read as "not to scale". */
-  .scale-strip.schematic {
-    border-color: rgba(255, 255, 255, 0.18);
-    color: #cdd4e6;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-size: 11px;
-    line-height: 1.5;
-    pointer-events: auto; /* the Learn-more link is focusable */
-  }
-  .scale-schematic-size {
-    color: #9fb2cf;
-    font-size: var(--size-label);
-    margin-bottom: 4px;
-  }
+  /* The last row on every level (to scale / not to scale) reads quieter than the rows above it by
+     case and spacing, not size: the type floor is 11 px (AGENTS.md). */
   .scale-schematic-note {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px;
+    margin-top: 7px;
+    font-size: var(--size-label);
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-text-label);
+  }
+  .scale-light-line {
+    margin: 5px 0 0;
+    font-family: var(--font-reading);
+    font-size: var(--size-label);
+    line-height: 1.4;
+    color: var(--color-text-label);
   }
   .scale-ladder {
     display: flex;
@@ -221,9 +262,6 @@
     color: var(--color-text-label);
     margin-top: 2px;
   }
-  .scale-bar-wrap {
-    margin-top: 7px;
-  }
   .scale-context {
     font-size: var(--size-label);
     letter-spacing: 1.5px;
@@ -247,21 +285,12 @@
     color: var(--color-state);
     text-decoration: underline;
   }
-
-  /* Milky Way schematic → the /science overview article (S5 · our-galaxy). */
-  .mw-badge-link {
-    margin-left: 10px;
-    padding-left: 10px;
-    border-left: 1px solid rgba(255, 255, 255, 0.22);
-    color: var(--color-state);
-    text-decoration: none;
-    pointer-events: auto;
-    white-space: nowrap;
-  }
-
-  .mw-badge-link:hover,
-  .mw-badge-link:focus-visible {
-    text-decoration: underline;
+  /* Touch: the row itself is 44 px (in flow, so it overlaps none of the rows around it). */
+  :global(html[data-touch]) .scale-source {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    margin-top: 0;
   }
 
   /* Compact the scale strip on phones and lift it ABOVE the two stacked bottom
@@ -270,7 +299,7 @@
   /* The fixed 232 px box reaches back over the time dock's right end below 900 px (the dock
      ends near x 590), so it lifts above the dock there too. */
   @media (max-width: 899px) {
-    .scale-strip {
+    .scale-dock {
       bottom: 104px;
     }
   }
@@ -278,47 +307,48 @@
     .scale-strip {
       padding: 7px 9px;
     }
-    .scale-strip.schematic {
-      max-inline-size: 190px;
-    }
     .scale-readout .primary {
       font-size: 13px;
     }
   }
   @media (max-width: 599px) {
-    .scale-strip:not(.schematic) {
+    .scale-strip {
       inline-size: 190px;
     }
+    .scale-toggle {
+      display: block;
+    }
+    .scale-strip.collapsed {
+      display: none;
+    }
+    /* The 170 px inside fits the ladder with no room to spare in es / it / pt-BR / hi and 10 px
+       short in de (LICHTJAHRE): tighter tracking and padding give back about 20 px. */
+    .scale-ladder {
+      gap: 3px;
+    }
+    .scale-ladder .rung {
+      padding: 1px 4px;
+      letter-spacing: 0.5px;
+    }
   }
-  /* No time dock under it (every scale but the solar system): the lifts above are for the dock,
-     so the strip keeps only the footer's 46 px, and on touch (no footer) sits at the bottom. */
-  .scale-strip.no-dock {
-    bottom: 46px;
+  /* No time dock under it (every scale but the solar system) and no footer on a scene page: the
+     strip sits at the bottom-left column's 14 px (HudStackBL), and on touch at the safe-area edge. */
+  .scale-dock.no-dock {
+    bottom: 14px;
   }
-  :global(html[data-touch]) .scale-strip.no-dock {
+  :global(html[data-touch]) .scale-dock.no-dock {
     bottom: max(12px, env(safe-area-inset-bottom, 0px));
   }
   /* Touch portrait at the solar system: the 44 px chips put the tab row's top edge 108 px up
      (measured: dock 56 + 8 + 4 gap + 40 tabs), so the strip clears it by 4 px instead of sitting
      4 px under it (L26). */
-  :global(html[data-touch]) .scale-strip:not(.no-dock) {
+  :global(html[data-touch]) .scale-dock:not(.no-dock) {
     bottom: 112px;
   }
   /* Touch landscape at the solar system (phone and iPad, plan D14): the time dock sits bottom-left
      and the drawer's tab row (8 px up, 34 px tall) bottom-right, under the strip; the strip sits
      8 px above the tabs instead of floating at the portrait height. */
-  :global(html[data-touch][data-orientation='landscape']) .scale-strip:not(.no-dock) {
+  :global(html[data-touch][data-orientation='landscape']) .scale-dock:not(.no-dock) {
     bottom: 50px;
-  }
-  .scale-source .src-long {
-    display: none;
-  }
-  @media (min-width: 901px) {
-    .scale-source .src-long {
-      display: inline;
-    }
-    .scale-source .src-short {
-      display: none;
-    }
   }
 </style>

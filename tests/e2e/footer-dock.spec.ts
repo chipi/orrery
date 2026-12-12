@@ -1,10 +1,10 @@
 import { expect, test, type Locator } from '@playwright/test';
 
 /**
- * The floating site footer must never share pixels with /explore's bottom
- * time dock or its scale panel on a non-touch window, however narrow or short.
- * Below 1000 px (1450 px on /explore) it collapses to one short line with a More button that opens
- * the full link list. Touch hides the footer, so these run with touch off.
+ * Scene pages (the full-screen 3D routes and the pane pages) have no footer at all (UXD-041), so
+ * the HUD tests below no longer reserve a corner for it; a text page keeps its in-flow strip.
+ * The footer rule itself is asserted in footer-rule.spec.ts. Touch has no footer either, so these
+ * run with touch off.
  */
 // /explore renders the 3D solar system: on the GPU-less CI runner (SwiftShader) a frame costs more the
 // more pixels the window has, so the page needs 13 s at 375x812 and over 30 s at 1440x900 (CI run
@@ -22,33 +22,11 @@ const intersects = (a: Box, b: Box) =>
 const box = async (l: Locator) => (await l.boundingBox())!;
 
 for (const size of SIZES) {
-  test.describe(`footer vs dock — ${size.name} non-touch`, () => {
+  test.describe(`text-page footer — ${size.name} non-touch`, () => {
     test.use({
       viewport: { width: size.width, height: size.height },
       hasTouch: false,
       isMobile: false,
-    });
-
-    test('/explore: footer box clears the time dock and the scale panel', async ({ page }) => {
-      test.slow();
-      await page.goto('/explore', { waitUntil: 'networkidle' });
-      const dock = page.locator('.time-controls');
-      const scale = page.locator('.scale-strip');
-      await expect(dock).toBeVisible();
-      await expect(scale).toBeVisible();
-      const footer = page.locator('.footer-menu');
-      await expect(footer).toBeVisible();
-      const f = await box(footer);
-      for (const [name, other] of [
-        ['dock', dock],
-        ['scale panel', scale],
-      ] as const) {
-        const o = await box(other);
-        expect(
-          intersects(f, o),
-          `footer ${JSON.stringify(f)} vs ${name} ${JSON.stringify(o)}`,
-        ).toBe(false);
-      }
     });
 
     test('/: footer is visible inside the viewport', async ({ page }) => {
@@ -64,72 +42,9 @@ for (const size of SIZES) {
   });
 }
 
-test.describe('footer More disclosure — 800x375 non-touch', () => {
-  test.use({ viewport: { width: 800, height: 375 }, hasTouch: false, isMobile: false });
-
-  // The More popover is the floating strip's: since F2 (2026-11-25) content pages such as /
-  // end with the full strip in the flow, so the disclosure is checked on a scene route.
-  test('More opens every footer link, has a 44 px target, and Escape closes it', async ({
-    page,
-  }) => {
-    test.slow();
-    await page.goto('/explore', { waitUntil: 'networkidle' });
-    const more = page.locator('.footer-more-btn');
-    await expect(more).toBeVisible();
-    await expect(more).toHaveAttribute('aria-expanded', 'false');
-    const links = page.locator('.site-footer .footer-link');
-    const total = await links.count();
-    await more.click();
-    await expect(more).toHaveAttribute('aria-expanded', 'true');
-    for (let i = 0; i < total; i++) await expect(links.nth(i)).toBeVisible();
-    // hit area: the button's ::after stretches it to 44 px
-    const hit = await more.evaluate((el) => {
-      const s = getComputedStyle(el, '::after');
-      return { h: parseFloat(s.height), w: parseFloat(s.width) };
-    });
-    expect(hit.h).toBeGreaterThanOrEqual(44);
-    expect(hit.w).toBeGreaterThanOrEqual(44);
-    await page.keyboard.press('Escape');
-    await expect(more).toHaveAttribute('aria-expanded', 'false');
-  });
-});
-
-for (const size of SIZES) {
-  test.describe(`footer More popover — ${size.name} non-touch /explore`, () => {
-    test.use({
-      viewport: { width: size.width, height: size.height },
-      hasTouch: false,
-      isMobile: false,
-    });
-
-    test('every link is visible and not covered by the dock or any panel', async ({ page }) => {
-      test.slow();
-      await page.goto('/explore', { waitUntil: 'networkidle' });
-      const more = page.locator('.footer-more-btn');
-      if (!(await more.isVisible())) return;
-      await more.click();
-      const links = page.locator('.site-footer .footer-link');
-      const n = await links.count();
-      expect(n).toBeGreaterThanOrEqual(13);
-      const covered: string[] = [];
-      for (let i = 0; i < n; i++) {
-        const l = links.nth(i);
-        await expect(l).toBeVisible();
-        const ok = await l.evaluate((el) => {
-          const r = el.getBoundingClientRect();
-          const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-          return !!top && (top === el || el.contains(top));
-        });
-        if (!ok) covered.push((await l.textContent())?.trim() ?? String(i));
-      }
-      expect(covered, `covered footer links: ${covered.join(', ')}`).toEqual([]);
-    });
-  });
-}
-
 /**
  * /explore HUD: the flat chip row, the orbit ruler, the bottom-left card, the
- * time dock, the INDEX tab, the footer and the scale panel own separate
+ * time dock, the INDEX tab and the scale panel own separate
  * pixels on a non-touch window.
  */
 const HUD_SIZES = [
@@ -148,9 +63,7 @@ const HUD_PARTS: Array<[string, string]> = [
   ['earth-compare', '.scales-dock'],
   ['dock', '.time-controls'],
   ['index tab', '.scale-index-handle'],
-  ['footer', '.footer-menu'],
   ['scale panel', '.scale-strip'],
-  ['level card', '[data-testid="explore-level-card"]'],
   ['welcome hint', '[data-testid="explore-hint"]'],
 ];
 
@@ -174,7 +87,7 @@ for (const size of HUD_SIZES) {
         if (!b) continue;
         boxes.push([name, b]);
       }
-      expect(boxes.length).toBeGreaterThanOrEqual(6);
+      expect(boxes.length).toBeGreaterThanOrEqual(5);
       const clashes: string[] = [];
       for (let i = 0; i < boxes.length; i++)
         for (let j = i + 1; j < boxes.length; j++) {
@@ -268,7 +181,7 @@ for (const route of ['/earth', '/moon', '/mars']) {
 /**
  * The worlds' HUD (/earth /moon /mars /venus): the view-control row, the one flat chip
  * row, the INDEX pull tab (and its panel, opened), the orbit ruler, the distance scale,
- * the nation legend, the locate chip and the footer own separate pixels on a non-touch
+ * the nation legend and the locate chip own separate pixels on a non-touch
  * window. The A–Z tab is gone: the INDEX panel carries the entity-page links (ADR-096 #11).
  */
 const WORLD_ROUTES = ['/earth', '/moon', '/mars', '/venus'];
@@ -291,7 +204,6 @@ const WORLD_HUD_PARTS: Array<[string, string]> = [
   // The column's readout (/moon, once a location is resolved): own pixels above the chip. The
   // column itself (.hud-stack-bl) holds the others, so it is not a part.
   ['readout', '.moon-observer'],
-  ['footer', '.footer-menu'],
 ];
 
 for (const route of WORLD_ROUTES) {
@@ -361,8 +273,8 @@ for (const [route, label] of [
         await page.waitForTimeout(1500);
         const boxes: Array<[string, Box]> = [];
         for (const [name, sel] of [
-          // The welcome hint and the footer sit under a panel by design; the rest must not.
-          ...WORLD_HUD_PARTS.filter(([n]) => n !== 'welcome hint' && n !== 'footer'),
+          // The welcome hint sits under a panel by design; the rest must not.
+          ...WORLD_HUD_PARTS.filter(([n]) => n !== 'welcome hint'),
           ['panel', 'aside.panel'] as [string, string],
         ]) {
           const l = page.locator(sel).first();
@@ -385,17 +297,15 @@ for (const [route, label] of [
 }
 
 // /science and /plan scroll inside their own full-height pane: the window itself must never
-// scroll (an in-flow strip below that pane made a second, 72 px scroll and hid the links below
-// the fold). They keep the floating strip, inside the viewport.
-test.describe('inner-scroll pages keep the floating strip — 1280x720 non-touch', () => {
+// scroll, and (UXD-041) they carry no footer, like every scene.
+test.describe('inner-scroll pages have no footer — 1280x720 non-touch', () => {
   test.use({ viewport: { width: 1280, height: 720 }, hasTouch: false, isMobile: false });
   for (const path of ['/science', '/science/orbits', '/plan']) {
-    test(`${path}: one scroll, and the strip sits inside the viewport`, async ({ page }) => {
+    test(`${path}: one scroll, and no footer`, async ({ page }) => {
       await page.goto(path, { waitUntil: 'networkidle' });
       const doc = await page.evaluate(() => document.documentElement.scrollHeight);
       expect(doc).toBeLessThanOrEqual(720);
-      const f = await box(page.locator('.footer-menu'));
-      expect(f.y + f.height).toBeLessThanOrEqual(720);
+      await expect(page.locator('.site-footer')).toHaveCount(0);
     });
   }
 });

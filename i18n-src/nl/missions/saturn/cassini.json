@@ -43,6 +43,46 @@
       "met": 1172,
       "label": "Jupiter — zwaartekrachtassist",
       "description": "9,85 miljoen km van Jupiter op 2000-12-30, met een gelijktijdige gezamenlijke waarneming met Galileo (in een baan om Jupiter). De zwaartekracht van Jupiter levert de laatste 2,5 km/s voor een Hohmann-achtige overdracht naar Saturnus, dat 3,6 jaar later wordt bereikt."
+    },
+    {
+      "met": 2431.4514,
+      "label": "Phoebe — flyby",
+      "description": "2004-06-11, 2.068 km van de kleine buitenmaan van Saturnus, 19 dagen vóór de baaninsertie."
+    },
+    {
+      "met": 2627.7201,
+      "label": "Huygens losgelaten",
+      "description": "2004-12-25, 02:00 UTC. Cassini liet de Huygens-sonde van de ESA los voor zijn 20 dagen durende vrije vlucht naar Titan."
+    },
+    {
+      "met": 2648.1217,
+      "label": "Huygens landt op Titan",
+      "description": "2005-01-14. Na 2 h 27 min onder zijn parachutes raakte Huygens de grond van Titan: de eerste landing in het buitenste zonnestelsel. Hij bleef nog ongeveer 70 minuten vanaf het oppervlak zenden."
+    },
+    {
+      "met": 2829.4667,
+      "label": "Enceladus — de pluim",
+      "description": "2005-07-14, 166 km. Cassini vond een wolk waterdamp boven de zuidpool van Enceladus, gevoed door relatief warme breuken in de korst."
+    },
+    {
+      "met": 3201.6542,
+      "label": "Titan — meren",
+      "description": "2006-07-22, 950 km. De radar van Cassini vond meren op Titan, sommige slechts ongeveer 1 km breed."
+    },
+    {
+      "met": 7133.0139,
+      "label": "Grand Finale — de eerste duik binnen de ringen",
+      "description": "2017-04-26. De eerste van 22 duiken door de kloof tussen Saturnus en zijn binnenste ring, een prestatie die nog nooit eerder door een ruimtesonde was geprobeerd."
+    },
+    {
+      "met": 7271.4312,
+      "label": "Titan — de laatste flyby",
+      "description": "2017-09-11, ongeveer 120.000 km. De 'afscheidskus': de zwaartekracht van Titan boog het pad van Cassini af naar Saturnus."
+    },
+    {
+      "met": 7275.0757,
+      "label": "In Saturnus — einde van de missie",
+      "description": "2017-09-15. Cassini dook in de atmosfeer van Saturnus en zond gegevens tot het signaal verloren ging, zodat hij Titan of Enceladus nooit kon besmetten."
     }
   ]
 }

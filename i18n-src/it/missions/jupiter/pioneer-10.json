@@ -21,5 +21,17 @@
       "type": "nominal"
     }
   ],
-  "vehicle_stage": "terzo stadio TE-364-4 (Star-37E)"
+  "vehicle_stage": "terzo stadio TE-364-4 (Star-37E)",
+  "flight_events": [
+    {
+      "met": 134.4243,
+      "label": "Fascia degli asteroidi — la prima traversata",
+      "description": "1972-07-15. Pioneer 10 entrò nella fascia principale degli asteroidi, il primo veicolo a farlo. Nessuno sapeva se un veicolo potesse attraversarla senza essere colpito; Pioneer 10 ne uscì indenne il 1973-02-15."
+    },
+    {
+      "met": 4119.4243,
+      "label": "Oltre i pianeti — oltre l'orbita di Nettuno",
+      "description": "1983-06-13. Pioneer 10 attraversò l'orbita di Nettuno, il primo oggetto costruito dall'uomo a spingersi oltre Nettuno. Plutone si trovava allora all'interno dell'orbita di Nettuno, quindi nessun pianeta si trovava più lontano."
+    }
+  ]
 }

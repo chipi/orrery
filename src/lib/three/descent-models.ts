@@ -491,12 +491,26 @@ const STARSHIP_SHIP_SITES = new Set(['starship-demo', 'starship-mars-crew']);
 // Earth re-entries with no LEO coast entry (lunar returns) name their capsule here.
 const LUNAR_RETURN_CAPSULE: Record<string, string> = {
   apollo8: 'apollo-cm',
+  apollo10: 'apollo-cm',
+  apollo13: 'apollo-cm',
   'apollo11-splashdown': 'apollo-cm', // Apollo 11's Earth return (its lunar landing is siteId apollo11)
   'apollo12-splashdown': 'apollo-cm',
   'apollo14-splashdown': 'apollo-cm',
   'apollo15-splashdown': 'apollo-cm',
   'apollo16-splashdown': 'apollo-cm',
   'apollo17-splashdown': 'apollo-cm',
+};
+/** The uncrewed sample returns' capsules, by their -return profile's siteId. */
+const SAMPLE_RETURN_CAPSULE: Record<string, string> = {
+  'osiris-rex-return': 'sample-cone-60',
+  'hayabusa1-return': 'sample-cone-45',
+  'hayabusa2-return': 'sample-cone-45',
+  'luna16-return': 'luna-sphere',
+  'luna24-return': 'luna-sphere',
+  'artemis1-return': 'orion',
+  'artemis2-return': 'orion',
+  'change5-return': 'change-returner',
+  'change6-return': 'change-returner',
 };
 
 /** Resolve the terminal landed craft for a mission (the reused surface model). */
@@ -532,7 +546,10 @@ function resolveLander(siteId: string, body: DescentBody): THREE.Group {
   // capsule family from the coast registry (falls back to Mercury).
   if (body === 'earth') {
     const capsuleId =
-      getEarthOrbitCoast(siteId)?.capsuleId ?? LUNAR_RETURN_CAPSULE[siteId] ?? 'mercury';
+      getEarthOrbitCoast(siteId)?.capsuleId ??
+      LUNAR_RETURN_CAPSULE[siteId] ??
+      SAMPLE_RETURN_CAPSULE[siteId] ??
+      'mercury';
     const cap = buildCapsuleById(capsuleId);
     cap.userData.capsuleId = capsuleId; // read by buildEarthCapsuleStack for chute count
     return detailedReturnCapsule(capsuleId, cap) ?? cap;
@@ -946,7 +963,7 @@ function buildLunaCapsuleStack(lander: THREE.Group, vehLen: number): DescentMode
   return m;
 }
 
-/** Beagle 2's figures (the pass-2 record, docs/wip/2026-11-23-mars-landings-record.md): a 0.93 m
+/** Beagle 2's figures (the pass-2 record, docs/research/sources/2026-11-23-mars-landings-record.md): a 0.93 m
  *  aeroshell; a 1.9 m pilot chute, then a 10 m main; three gas bags, each segment 1.93 × 0.965 m. */
 const BEAGLE_AEROSHELL_M = 0.93;
 const BEAGLE_PILOT_M = 1.9;
@@ -1443,7 +1460,10 @@ const BUILDERS: Record<string, StackBuilder> = {
  * Vostok: one of 574 m², 27.0 m (RussianSpaceWeb, vostok-3ka-2). Dragon: four of 116 ft
  * (NASA Commercial Crew blog, 2019-09-17). Shenzhou: one of 1,200 m², 39.1 m (Spaceflight101).
  * Voskhod: count only; its size is not sourced. Capsule scale for the older models: Dragon 4 m
- * across, Shenzhou's re-entry module 2.52 m (Wikipedia infoboxes).
+ * across, Shenzhou's re-entry module 2.52 m (Wikipedia infoboxes). Orion: three 116 ft mains
+ * (NASA, AAS 24-173); crew module 3.35 m tall (capsules-commercial). Chang'e 5 and 6: one main of
+ * about 50 m² (People's Daily, 26 Jun 2024), 8.0 m across; the returner's 1.24 m is the
+ * cruise-stack drawing's, not a published size.
  */
 const CAPSULE_MAINS: Record<
   string,
@@ -1457,14 +1477,19 @@ const CAPSULE_MAINS: Record<
   voskhod: { count: 1 },
   dragon: { count: 4, diameterM: 35.4, capsuleDiameterM: 4.0 },
   shenzhou: { count: 1, diameterM: 39.1, capsuleDiameterM: 2.52 },
+  orion: { count: 3, diameterM: 35.4, capsuleHeightM: 3.35 },
+  'change-returner': { count: 1, diameterM: 8.0, capsuleDiameterM: 1.24 },
 };
 
 /**
- * The drogues before the mains, where sourced: Soyuz two of 16 m² together (Rostec), Vostok one
+ * The drogues before the mains, where sourced (Orion and Chang'e below): Soyuz two of 16 m² together (Rostec), Vostok one
  * braking chute of 18 m² (RussianSpaceWeb). Apollo and Dragon carried two; the other sizes are
  * not sourced, and an unsourced drogue is drawn at 0.18 × its main.
  */
 const CAPSULE_DROGUES: Record<string, { count: number; diameterM?: number }> = {
+  // Orion: two 23 ft drogues (AAS 24-173); Chang'e: one of 2 m² (People's Daily, 26 Jun 2024)
+  orion: { count: 2, diameterM: 7.01 },
+  'change-returner': { count: 1, diameterM: 1.6 },
   soyuz: { count: 2, diameterM: 3.19 },
   vostok: { count: 1, diameterM: 4.79 },
   'apollo-cm': { count: 2 },

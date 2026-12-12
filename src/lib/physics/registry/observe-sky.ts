@@ -2,7 +2,14 @@
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
 import { invalidDate } from './shared';
 import { HELIO_ORBIT_AU } from '../util/heliocentric';
-import { geocentricPlanet, geocentricSun, type PlanetId } from '../ephemeris/planets';
+import {
+  geocentricPlanet,
+  geocentricSun,
+  heliocentric,
+  orbitPath,
+  type PlanetId,
+  eccentricity,
+} from '../ephemeris/planets';
 import { skyPosition } from '../ephemeris';
 import { julianDay } from '../ephemeris/time';
 
@@ -11,13 +18,10 @@ import { julianDay } from '../ephemeris/time';
 const OBSERVE_PLANETS = ['mercury', 'venus', 'mars', 'jupiter', 'saturn'] as const;
 
 /** Orbital eccentricities (J2000) — Mercury's 0.21 is why its elongations swing so widely. */
-const PLANET_ECCENTRICITY: Record<string, number> = {
-  mercury: 0.2056,
-  venus: 0.0068,
-  mars: 0.0934,
-  jupiter: 0.0489,
-  saturn: 0.0565,
-};
+/** Orbital eccentricity, JPL J2000 (the element table the positions use; operator, 2026-12-08). */
+const PLANET_ECCENTRICITY: Record<string, number> = Object.fromEntries(
+  (['mercury', 'venus', 'mars', 'jupiter', 'saturn'] as const).map((id) => [id, eccentricity(id)]),
+);
 
 /** Wrap a longitude difference to (−180, 180]. */
 const norm180 = (deg: number): number => ((((deg + 180) % 360) + 360) % 360) - 180;
@@ -73,6 +77,53 @@ export const planetElongation: FormulaDef<{ planet: string; dateIso: string }> =
     };
     const elong = elongAt(jd);
     const a = HELIO_ORBIT_AU[planet];
+    // the figure's top-down view: both planets where they are (JPL elements), their orbits, the
+    // Sun-planet-Earth angle that sets the phase, and (inner planets) the next widest swing
+    const E = heliocentric('earth', jd);
+    const P = heliocentric(id, jd);
+    const toSun = [-P.x, -P.y, -P.z];
+    const toEarth = [E.x - P.x, E.y - P.y, E.z - P.z];
+    const len = (v: number[]): number => Math.hypot(v[0], v[1], v[2]);
+    const phaseAngleDeg =
+      (Math.acos(
+        Math.max(
+          -1,
+          Math.min(
+            1,
+            (toSun[0] * toEarth[0] + toSun[1] * toEarth[1] + toSun[2] * toEarth[2]) /
+              (len(toSun) * len(toEarth)),
+          ),
+        ),
+      ) *
+        180) /
+      Math.PI;
+    let nextGreatest: { dateIso: string; deg: number; eastern: boolean } | undefined;
+    if (a < 1) {
+      // the first local maximum of |elongation| after the date, day by day, then to the hour
+      // (past a peak on the date, it first has to grow again)
+      let prev = Math.abs(elongAt(jd));
+      let rising = false;
+      for (let dd = 1; dd <= 400; dd += 1) {
+        const cur = Math.abs(elongAt(jd + dd));
+        if (cur > prev) rising = true;
+        else if (rising) {
+          let best = jd + dd - 1;
+          for (let h = -24; h <= 24; h += 1) {
+            const t = jd + dd - 1 + h / 24;
+            if (Math.abs(elongAt(t)) > Math.abs(elongAt(best))) best = t;
+          }
+          const e = elongAt(best);
+          nextGreatest = {
+            dateIso: new Date(d.getTime() + (best - jd) * 86_400_000).toISOString().slice(0, 10),
+            deg: Math.abs(e),
+            eastern: e >= 0,
+          };
+          break;
+        }
+        prev = cur;
+      }
+    }
+    const xy = (v: { x: number; y: number }): [number, number] => [v.x, v.y];
     return {
       values: { elongationDeg: { value: elong, units: 'deg' } },
       status: { ok: true },
@@ -84,6 +135,15 @@ export const planetElongation: FormulaDef<{ planet: string; dateIso: string }> =
         elongationDeg: Math.abs(elong),
         eastern: elong >= 0, // planet east of the Sun → sets after it → evening star
         planetLabelKey: `lab.body.${planet}`,
+        dateIso: d.toISOString().slice(0, 10),
+        earthXY: xy(E),
+        planetXY: xy(P),
+        earthOrbit: orbitPath('earth', jd, 120).map(xy),
+        planetOrbit: orbitPath(id, jd, 120).map(xy),
+        phaseAngleDeg,
+        litFraction: (1 + Math.cos((phaseAngleDeg * Math.PI) / 180)) / 2,
+        nextGreatest,
+        drag: { inputKey: 'dateIso' },
         // inner planets (a < 1 AU) cap their elongation; use the SAME eccentric limit the
         // max-elongation rung teaches — arcsin(a(1+e)) at aphelion (Mercury ~27.8°, not the
         // circular 22.8°) — so the drawn wall never contradicts rung 2. Outer planets: no cap.
@@ -258,6 +318,117 @@ export const retrogradeMotion: FormulaDef<{ planet: string; dateIso: string }> =
   },
 };
 
+/** Civil dusk / dawn: the Sun 6° below the horizon. A model setting (the usual convention). */
+const TWILIGHT_SUN_ALT_DEG = -6;
+const DUSK_STEP_MIN = 2;
+
+/**
+ * The planet at dusk (G7 rung 5): the sky as you would see it. On the date, from your latitude
+ * (at longitude 0°, a model setting: local time follows the Sun, so longitude barely moves the
+ * picture), find civil dusk and dawn, place the Sun, the Moon and the five bright planets in
+ * altitude and azimuth from the JPL-element ephemeris, and keep whichever twilight shows the chosen
+ * planet higher. The elongation schematic (`sky-chart`) stays a schematic; this is a computed
+ * placement for a stated place and time.
+ */
+export const planetAtDusk: FormulaDef<{ planet: string; dateIso: string; latitudeDeg: number }> = {
+  id: 'planet-at-dusk',
+  titleKey: 'lab.f.dusk.title',
+  inWordsKey: 'lab.f.dusk.in-words',
+  learnMore: {
+    url: 'https://en.wikipedia.org/wiki/Horizontal_coordinate_system',
+    source: 'wikipedia',
+  },
+  domain: 'ephemeris',
+  tier: 3,
+  prereqs: ['planet-altitude'],
+  latex: '(h, A) = f(\\alpha, \\delta, \\varphi, \\text{LST}),\\quad h_\\odot = -6°',
+  inputs: [
+    {
+      key: 'planet',
+      labelKey: 'lab.f.skyalt.planet',
+      units: '',
+      kind: 'enum',
+      default: 'venus',
+      enumValues: OBSERVE_PLANETS.map((pl) => ({ value: pl, labelKey: `lab.body.${pl}` })),
+    },
+    {
+      key: 'dateIso',
+      labelKey: 'lab.f.skyalt.date',
+      units: '',
+      kind: 'date',
+      default: '2026-08-30',
+    },
+    {
+      key: 'latitudeDeg',
+      labelKey: 'lab.f.skyalt.latitude',
+      units: 'deg',
+      kind: 'number',
+      default: 40,
+      min: -66,
+      max: 66,
+    },
+  ],
+  outputs: [
+    { key: 'altitudeDeg', labelKey: 'lab.f.dusk.altitude', units: 'deg' },
+    { key: 'azimuthDeg', labelKey: 'lab.f.dusk.azimuth', units: 'deg' },
+  ],
+  compute: ({ planet, dateIso, latitudeDeg }) => {
+    const d0 = new Date(String(dateIso));
+    if (!HELIO_ORBIT_AU[planet] || Number.isNaN(d0.getTime()) || !Number.isFinite(latitudeDeg)) {
+      return invalidDate('lab.assume.twilight');
+    }
+    const day0 = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), d0.getUTCDate());
+    const sunAlt = (ms: number): number =>
+      skyPosition('sun', new Date(ms), latitudeDeg, 0).altitudeDeg;
+    // the Sun crossing -6°, going down (dusk) and coming up (dawn), within the UTC day
+    let dusk: number | null = null;
+    let dawn: number | null = null;
+    let prev = sunAlt(day0);
+    for (let m = DUSK_STEP_MIN; m <= 1440; m += DUSK_STEP_MIN) {
+      const ms = day0 + m * 60_000;
+      const a = sunAlt(ms);
+      if (prev >= TWILIGHT_SUN_ALT_DEG && a < TWILIGHT_SUN_ALT_DEG && dusk === null) dusk = ms;
+      if (prev < TWILIGHT_SUN_ALT_DEG && a >= TWILIGHT_SUN_ALT_DEG && dawn === null) dawn = ms;
+      prev = a;
+    }
+    if (dusk === null || dawn === null) {
+      return {
+        values: {},
+        status: { ok: false, reasonKey: 'lab.f.dusk.err-no-twilight' },
+        assumptions: ['lab.assume.twilight', 'lab.assume.point-observer'],
+      } satisfies FormulaResult;
+    }
+    const target = planet as (typeof OBSERVE_PLANETS)[number];
+    const at = (ms: number) => skyPosition(target, new Date(ms), latitudeDeg, 0);
+    const evening = at(dusk).altitudeDeg >= at(dawn).altitudeDeg;
+    const when = evening ? dusk : dawn;
+    const place = (b: (typeof OBSERVE_PLANETS)[number] | 'sun' | 'moon') => {
+      const p = skyPosition(b, new Date(when), latitudeDeg, 0);
+      return { id: b, altDeg: p.altitudeDeg, azDeg: p.azimuthDeg };
+    };
+    const tp = place(target);
+    return {
+      values: {
+        altitudeDeg: { value: tp.altDeg, units: 'deg' },
+        azimuthDeg: { value: tp.azDeg, units: 'deg' },
+      },
+      status: tp.altDeg > 0 ? { ok: true } : { ok: false, reasonKey: 'lab.f.dusk.err-below' },
+      assumptions: ['lab.assume.twilight', 'lab.assume.point-observer'],
+      figure: {
+        kind: 'horizon-view',
+        provenance: { fidelity: 'computed', module: 'ephemeris/planets' },
+        assumptions: ['lab.assume.twilight'],
+        side: evening ? 'evening' : 'morning',
+        timeIso: new Date(when).toISOString(),
+        latitudeDeg,
+        sunAltDeg: TWILIGHT_SUN_ALT_DEG,
+        target,
+        bodies: [place('sun'), place('moon'), ...OBSERVE_PLANETS.map(place)],
+      },
+    } satisfies FormulaResult;
+  },
+};
+
 /**
  * Sky altitude (G7 rung 4) — the practical payoff: from YOUR latitude, how high does a planet
  * climb? At its best (crossing the meridian) a body reaches altitude 90° − |latitude − dec|,
@@ -322,6 +493,8 @@ export const planetAltitude: FormulaDef<{ planet: string; dateIso: string; latit
         assumptions: ['lab.assume.transit-altitude', 'lab.assume.point-observer'],
         figure: {
           kind: 'curve',
+          drag: { inputKey: 'latitudeDeg' },
+          regions: [{ axis: 'y', from: -90, to: 0, labelKey: 'lab.region.below-horizon' }],
           provenance: { fidelity: 'computed', module: 'ephemeris/planets' },
           assumptions: ['lab.assume.transit-altitude'],
           x: { labelKey: 'lab.axis.latitude', units: 'deg' },

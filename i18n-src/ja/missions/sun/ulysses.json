@@ -38,5 +38,12 @@
       "type": "info"
     }
   ],
-  "vehicle_stage": "IUS + PAM-S 上段"
+  "vehicle_stage": "IUS + PAM-S 上段",
+  "flight_events": [
+    {
+      "met": 2034.0088,
+      "label": "百武彗星の尾の中を通過",
+      "description": "1996-05-01。Ulysses は偶然、百武彗星の尾の中を飛んだ。記録された中で最も長い彗星の尾である。"
+    }
+  ]
 }

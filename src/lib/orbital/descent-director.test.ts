@@ -6,6 +6,7 @@ import {
   descentPoseAt,
   GROUND_SHOT_AFTER_HOVER_S,
   GROUND_SHOT_S,
+  IMPACT_CLOSE_S,
   LEG_AFTER_S,
   LEG_SHOT_S,
   SELFIE_SHOT_S,
@@ -138,6 +139,30 @@ describe('descent director: an airbag landing', () => {
     expect(c.t0).toBe(382);
     expect(c.t1).toBe(398);
     expect(shotAt(ball, 400).kind).toBe('orbit');
+  });
+});
+
+describe('an impact (Hakuto-R)', () => {
+  const CRASH = [
+    { type: 'engine_cutoff', t: 140 },
+    { type: 'touchdown', t: 201 },
+  ];
+  const list = buildDescentShots(201, CRASH, 'hakuto-r-m1', { impact: true });
+
+  it('follows the falling craft close to contact, not from the ground kilometres below', () => {
+    const last = shotAt(list, 200.9);
+    expect(last.kind).toBe('close');
+    expect(last.t0).toBeCloseTo(201 - IMPACT_CLOSE_S, 6);
+    expect(shotAt(list, 201 - GROUND_SHOT_S + 1).kind).not.toBe('ground');
+  });
+
+  it('circles the wreck from the contact on, as any landing does', () => {
+    expect(shotAt(list, 205).kind).toBe('orbit');
+  });
+
+  it('leaves a landing without an impact on the ground shot for its last seconds', () => {
+    const soft = buildDescentShots(201, CRASH, 'hakuto-r-m1');
+    expect(shotAt(soft, 201 - GROUND_SHOT_S + 1).kind).toBe('ground');
   });
 });
 

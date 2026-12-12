@@ -2,9 +2,7 @@
 
 - **Status**: accepted
 - **Date**: 2026-11-12 (proposed in the B3 brief and decided)
-- **Decider**: the operator, 2026-11-12 — "all open questions of §10 (Q1–Q8) approved as recommended"
-  (`docs/wip/2026-11-12-slice-B3-brief.md`, line 26). SN2, MW3 and MW5 are the operator's points
-  (`docs/wip/2026-11-11-ux-feedback-plan.md` lines 206, 214, 215); UXD-008 recorded the star half.
+- **Decider**: the operator, 2026-11-12 — "all open questions of §10 (Q1–Q8) approved as recommended". SN2, MW3 and MW5 are the operator's points; UXD-008 recorded the star half.
   The layout and the shared component are the lead's resolution.
 - **Answers**: SN2, MW3, MW5; slice B3; Q1 to Q8 of the brief
 - **Changes**: `UniversePanelBody.svelte` and `UniverseFacts.svelte` (new), the nine panels on them

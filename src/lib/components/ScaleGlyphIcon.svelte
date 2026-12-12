@@ -2,15 +2,23 @@
   One /explore scale-level glyph as a stand-alone icon (UXD-027): the same drawing the home grid and
   the hub show for the level (`ScaleGlyph`), with its own gradient defs under ids unique to this
   instance, so it works on any page and several can sit side by side (the nav rows, the picker's
-  chip and ladder, the level card). Decorative: the name next to it is the accessible text.
+  chip and ladder, the level card). The nav's other rows (the worlds, stations, Fly, Plan, the
+  catalogue, Learn) draw their route's RouteGlyph, the section hubs' drawing, whose gradients the
+  root layout mounts once (RouteGlyphDefs). Decorative: the name next to it is the accessible text.
+  The drawings load on demand (ScaleGlyphIconBody, glyph-icon-body.ts): they are not in the shell.
 -->
 <script lang="ts">
-  import ScaleGlyph from './ScaleGlyph.svelte';
+  import { glyphIconBody, loadGlyphIconBody } from './glyph-icon-body';
 
   let { glyph, size = 20 }: { glyph: string; size?: number } = $props();
 
   const uid = $props.id();
   const sfx = `-${uid}`;
+  // the drawings load on demand (glyph-icon-body.ts); until then the icon keeps its size, empty
+  let Body = $state(glyphIconBody());
+  $effect(() => {
+    if (!Body) void loadGlyphIconBody().then((b) => (Body = b));
+  });
 </script>
 
 <svg
@@ -44,7 +52,7 @@
       <stop offset="100%" style:stop-color="var(--color-accent)" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <ScaleGlyph {glyph} idSuffix={sfx} />
+  {#if Body}<Body {glyph} idSuffix={sfx} />{/if}
 </svg>
 
 <style>

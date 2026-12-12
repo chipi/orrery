@@ -21,5 +21,17 @@
       "type": "nominal"
     }
   ],
-  "vehicle_stage": "troisième étage TE-364-4 (Star-37E)"
+  "vehicle_stage": "troisième étage TE-364-4 (Star-37E)",
+  "flight_events": [
+    {
+      "met": 134.4243,
+      "label": "Ceinture d'astéroïdes — la première traversée",
+      "description": "1972-07-15. Pioneer 10 est entrée dans la ceinture principale d'astéroïdes, premier engin à le faire. Personne ne savait si un engin pouvait la traverser sans être touché ; Pioneer 10 en est sortie indemne le 1973-02-15."
+    },
+    {
+      "met": 4119.4243,
+      "label": "Au-delà des planètes — passé l'orbite de Neptune",
+      "description": "1983-06-13. Pioneer 10 a franchi l'orbite de Neptune, premier objet fabriqué par l'humain à aller au-delà de Neptune. Pluton se trouvait alors à l'intérieur de l'orbite de Neptune, de sorte qu'aucune planète ne se trouvait plus loin."
+    }
+  ]
 }

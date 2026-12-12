@@ -36,9 +36,10 @@ export interface AnimateLoopOptions {
   /**
    * Per-frame callback. Receives the clamped delta-time so callers
    * can advance their own integrators / animations without each one
-   * re-implementing the dt-clamp themselves.
+   * re-implementing the dt-clamp themselves, and `wallDt`, the same
+   * frame's unclamped time, for timers that count real seconds.
    */
-  onFrame: (frame: { dt: number; elapsed: number }) => void;
+  onFrame: (frame: { dt: number; elapsed: number; wallDt: number }) => void;
   /**
    * Predicate that returns true when reduced-motion is active. When
    * true, `onFrame` is invoked with `dt = 0` so passive animations
@@ -111,14 +112,22 @@ export function createAnimateLoop(opts: AnimateLoopOptions): AnimateLoop {
   let cleanedUp = false;
   let lastTime: number | null = null;
   let elapsed = 0;
+  // Set when the hidden-tab pause (not the caller) stopped the pump, so showing the tab again
+  // restarts it; a caller's own stop() clears it and the loop stays stopped.
+  let pausedForHidden = false;
 
   // The visibility listener pauses the raf pump while the tab is
   // hidden. We hold the bound handler so cleanup can remove it.
   const visibilityHandler = (): void => {
     if (cleanedUp) return;
     if (document.hidden) {
-      stop();
-    } else if (running) {
+      if (running) {
+        halt();
+        pausedForHidden = true;
+      }
+    } else if (pausedForHidden) {
+      pausedForHidden = false;
+      running = true;
       // Wake-up: clear lastTime so the first post-resume frame doesn't
       // hand `onFrame` an inflated dt covering the whole hidden span.
       lastTime = null;
@@ -134,7 +143,11 @@ export function createAnimateLoop(opts: AnimateLoopOptions): AnimateLoop {
   const tick = (now: number): void => {
     rafHandle = null;
     if (cleanedUp || !running) return;
-    if (!ignoreVisibilityPause && browser && document.hidden) return;
+    if (!ignoreVisibilityPause && browser && document.hidden) {
+      running = false;
+      pausedForHidden = true;
+      return;
+    }
     if (coverHolds > 0) {
       // Keep a bare raf ticking so the scene resumes on release; drop lastTime
       // so the first frame after it is not handed the covered span as dt.
@@ -151,9 +164,12 @@ export function createAnimateLoop(opts: AnimateLoopOptions): AnimateLoop {
     }
     const rawDt = nowSec - lastTime;
     lastTime = nowSec;
-    const dt = reducedMotion() ? 0 : Math.min(rawDt, maxDtSec);
+    const still = reducedMotion();
+    const dt = still ? 0 : Math.min(rawDt, maxDtSec);
     elapsed += dt;
-    opts.onFrame({ dt, elapsed });
+    // Unclamped: a real-seconds timer (the landed hold) must not stretch when frames run slower
+    // than the clamp. Hidden and covered spans never reach it (lastTime resets on both).
+    opts.onFrame({ dt, elapsed, wallDt: still ? 0 : rawDt });
     if (running) armRaf();
   };
 
@@ -164,12 +180,17 @@ export function createAnimateLoop(opts: AnimateLoopOptions): AnimateLoop {
     armRaf();
   };
 
-  const stop = (): void => {
+  const halt = (): void => {
     running = false;
     if (rafHandle !== null) {
       cancelAnimationFrame(rafHandle);
       rafHandle = null;
     }
+  };
+
+  const stop = (): void => {
+    pausedForHidden = false;
+    halt();
   };
 
   const cleanup = (): void => {

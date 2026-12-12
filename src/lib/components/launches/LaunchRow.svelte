@@ -109,8 +109,10 @@
 <style>
   .launch-row {
     display: grid;
-    grid-template-columns: 100px 1fr auto;
-    gap: 12px;
+    /* A phone row: the date and state on a line of their own, then the name beside the badges (three
+       columns left the name 110 px, and a long German badge pushed the row past the screen). */
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
     padding: 12px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     align-items: start;
@@ -124,17 +126,33 @@
     contain-intrinsic-size: auto 72px;
   }
 
-  @media (min-width: 768px) {
+  .time-col {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+  }
+
+  @media (min-width: 600px) {
     .launch-row {
-      grid-template-columns: 160px 1fr auto;
-      padding: 14px 18px;
+      grid-template-columns: 100px minmax(0, 1fr) auto;
+      gap: 12px;
+    }
+    .time-col {
+      grid-column: auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
     }
   }
 
-  .time-col {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  @media (min-width: 768px) {
+    .launch-row {
+      grid-template-columns: 160px minmax(0, 1fr) auto;
+      padding: 14px 18px;
+    }
   }
 
   .net {

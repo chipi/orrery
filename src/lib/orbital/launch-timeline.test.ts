@@ -12,7 +12,7 @@ import { buildAscentBeats } from './ascent-hud';
 
 /**
  * Staging timeline of every launcher against its real nominal flight (2026-11-15 audit,
- * docs/wip/2026-11-15-launcher-timeline-audit.md). Each row is one event: the model time
+ * docs/research/sources/2026-11-15-launcher-timeline-audit.md). Each row is one event: the model time
  * must land within `tol` seconds of `real`. Tolerances: booster / stage separation and
  * MECO ±10 s, fairing ±10 s, SECO / orbit ±30 s. The source of each `real` is in the
  * comment on its row; "secondary" = Wikipedia or spaceflight101, not an agency document.
@@ -396,7 +396,7 @@ describe('launcher staging timelines vs the real nominal flight', () => {
     });
   }
 
-  // Known gap (docs/wip/2026-11-21-0.9.11-plan.md F1): sourced, and the model cannot hold it with
+  // Known gap (0.9.11 plan F1): sourced, and the model cannot hold it with
   // the published hardware.
   it.todo(
     "long-march-5: Chang'e-5 (Y5) stage-2 first shutdown 752 s (everydayastronaut) and Y1's fairing above 147 km at T+285 (Spaceflight Now). Kept as the model limit (operator 2026-11-22, option A): with the published 176.7 kN the model cuts off at ~681 s on a 141 x 339 km orbit and drops the fairing near 285 km; a pitch-table fit to both stretched the parking orbit to e = 0.15. The real Y5 parking orbit would settle it (not found)",

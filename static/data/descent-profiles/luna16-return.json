@@ -1,0 +1,45 @@
+{
+  "missionId": "luna16",
+  "siteId": "luna16-return",
+  "body": "earth",
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "dynamicGamma": true,
+  "source_tier": "flagship",
+  "landingSite": {
+    "lat": 47.3,
+    "lon": 68.5
+  },
+  "entryState": {
+    "altitudeM": 122000,
+    "velocityMs": 11200,
+    "flightPathAngleDeg": 80
+  },
+  "entryMassKg": 39,
+  "entryCdA": 0.18,
+  "params": {
+    "chuteDeployAltM": 14500,
+    "terminalHandoffAltM": 11000,
+    "parachuteCdA": 1,
+    "terminalCdA": 10
+  },
+  "estimatedFields": [
+    "landingSite",
+    "entryState.altitudeM",
+    "entryState.velocityMs",
+    "entryState.flightPathAngleDeg",
+    "entryMassKg",
+    "entryCdA",
+    "params.parachuteCdA",
+    "params.terminalCdA"
+  ],
+  "provenance": [
+    {
+      "l": "NASA TM-77654 (Popov, Descent Vehicles, 1985, translated), for Luna 16, 20 and 24: \"0.5-m diameter spheres\"; \"Descent in the atmosphere took place along a ballistic trajectory\"; \"Entry into the terrestrial atmosphere was completed at more than 11 km/sec\"; \"the descent vehicle experienced g-forces of 350 g's\"; \"When an altitude of 14.5 km was reached ... the deceleration parachute was released ... At an altitude of 11 km ... the main parachute was released\". A ballistic capsule's peak deceleration depends on its entry speed and angle, hardly on its mass or size: the model reaches the stated 350 g only within about 10 degrees of vertical, so the entry is drawn at 11.2 km/s and 80 degrees, both fitted to that figure (2026-12-09 probe: 351 g)",
+      "u": "https://ntrs.nasa.gov/api/citations/19850019621/downloads/19850019621.pdf"
+    },
+    {
+      "l": "NSSDCA (secondary): \"The sample return cabin was 50 cm in diameter and had a mass of 39 kg\"; \"landed approximately 80 km SE of the city of Dzhezkazgan\" (the point drawn is an estimate from that); entryCdA 0.18 m² = an estimated sphere Cd 0.92 on 0.5 m",
+      "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-072A"
+    }
+  ]
+}

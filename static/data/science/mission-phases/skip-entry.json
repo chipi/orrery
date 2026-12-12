@@ -6,10 +6,6 @@
   "diagram_quality": "polished",
   "see_in_app": [
     {
-      "route": "/lab",
-      "context_key": "The re-entry-computer lesson models a super-circular lunar-return entry at ~11 km/s, where the skip appears"
-    },
-    {
       "route": "/fly",
       "query": "?mission=apollo8&descent=1",
       "context_key": "Fly Apollo 8's 11 km/s lunar-return entry and watch the skip profile"

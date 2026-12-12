@@ -137,9 +137,9 @@
   }
   .chapter p,
   .chapter li {
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.6;
     color: rgba(255, 255, 255, 0.82);
     margin: 0 0 14px;
   }

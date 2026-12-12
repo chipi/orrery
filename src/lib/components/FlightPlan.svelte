@@ -23,6 +23,7 @@
     t,
     clock,
     compact = false,
+    short = false,
   }: {
     beats: Beat[];
     /** Current time, in the beats' own units. */
@@ -31,12 +32,15 @@
     clock: (t: number) => string;
     /** One line, the next beat only (the phone HUD's collapsed mode). */
     compact?: boolean;
+    /** Three rows (the last beat, the active one, the next) instead of seven: the right column on
+     *  a short window, where the flight-computer panel and its trace need the room. */
+    short?: boolean;
   } = $props();
 
   const stamp = (b: Beat) => (b.approx ? '~' : '') + clock(b.realT ?? b.t);
 
-  const BEFORE = 2;
-  const AFTER = 4;
+  const BEFORE = $derived(short ? 1 : 2);
+  const AFTER = $derived(short ? 1 : 4);
   let active = $derived(beats.findLastIndex((b) => b.t <= t));
   let from = $derived(Math.max(0, Math.min(active - BEFORE, beats.length - (BEFORE + AFTER + 1))));
   let rows = $derived(

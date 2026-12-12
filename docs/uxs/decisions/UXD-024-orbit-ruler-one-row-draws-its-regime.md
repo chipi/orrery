@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; the screenshots and the e2e counts are in Verification, the operator's own review of the scene shapes is open)
 - **Date**: 2026-11-13 (proposed and decided)
-- **Decider**: the operator, 2026-11-13 — all 12 recommendations of `docs/wip/2026-11-13-slice-C4-C5-brief.md` §12 approved as written, and the mock-up `orbit-ruler-preview.html` approved as the target look
+- **Decider**: the operator, 2026-11-13 — all 12 recommendations of the slice C4 C5 brief approved as written, and the mock-up `orbit-ruler-preview.html` approved as the target look
 - **Answers**: O1, O2, O3, O4, O5 (the data half), O7, W2, W4 of the UX feedback plan; slices C4 and C5
 - **Builds on**: [UXD-001](UXD-001-ui-accent-blue-replaces-teal.md) (no teal in rings and states), [UXD-010](UXD-010-ruler-regimes-each-get-their-own-science-card.md) and [UXD-022](UXD-022-science-link-lists.md) (a science card per regime pane, untouched here), [UXD-014](UXD-014-one-chip-and-filter.md) (the 24 px `.ui-hit` rule for a control that is not a chip), [UXD-018](UXD-018-panel-shell-and-actions.md) (the panel shell), [UXD-019](UXD-019-select-equals-focus.md) (a mission link opens in place), [UXD-020](UXD-020-explore-readability-pins-rings-labels.md) (the ring blue, the 44 px pin ring, the pulse timing), [UXD-021](UXD-021-explore-hud-scale-bar-picker-pills-references.md) (the HUD parts that must not overlap)
 - **Changes**: `src/lib/components/OrbitRuler.svelte`, `RegimePanel.svelte`, `HudStackBL.svelte` (new), `TierContextCard.svelte`, `src/lib/orbit-regime-format.ts`, `orbit-regime-geometry.ts`, `ruler-collapse.ts`, `hud-touch.svelte.ts` (all new, each with its test), `src/lib/three/regime-highlight.ts` (new), `explore-scene-host.ts`, `explore-solar-scene.ts`, `surface-scene/SurfaceScene.svelte`, `surface-markers.ts`, the four route pages, `static/data/orbit-regime-thumbs.json` (new), 14 × 24 regime overlays in `i18n-src/`, `messages/*.json` (2 keys); [UXS-014](../UXS-014.md), [UXS-005](../UXS-005.md), [UXS-006](../UXS-006.md), [IA](../IA.md), `docs/concept/05_Design_System.md`, `docs/adr/TA.md`, `docs/accessibility.md`, the module READMEs
@@ -39,7 +39,7 @@ the opposite. Evidence: the brief's §1 to §6.
 4. **One bottom-left column (W2, W4, decision 7).** `HudStackBL` is a flex column anchored at the lower left of
    `/earth`, `/moon` and `/mars`: the "AS SEEN FROM YOU" readout (Moon, once resolved), the locate chip, the ruler,
    top to bottom, 8 px apart. Nothing is measured and nudged any more: the `--ruler-left` script is gone; the
-   footer lift (`--ruler-clear`, measured on the column) stays. On a phone only the readout stands above the scene's
+   footer lift (`--ruler-clear`) is gone with the footer (UXD-041). On a phone only the readout stands above the scene's
    bottom bar; the chip is the bar's first icon and the ruler the drawer's Ruler tab. One DOM instance of the chip
    (`hudTouch` picks the host; its test id is unique). The imagery card (`TierContextCard`) stays outside, as scene
    attribution, and clears the column by `--hud-stack-top`, the column's measured top edge, published on `<html>`.

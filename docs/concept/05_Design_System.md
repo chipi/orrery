@@ -174,12 +174,12 @@ These are data colours: the dot of a ruler row, the regime chip and the regime p
 
 ### 3.1 Typefaces
 
-Three typefaces only, all loaded from Google Fonts:
+Three typefaces only (the app self-hosts them from `static/fonts/`; this import is the source the fetch script reads):
 
 ```
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700
   &family=Bebas+Neue
-  &family=Crimson+Pro:ital,wght@0,400;0,600;1,400
+  &family=Inter:ital,wght@0,400;0,600;1,400
   &display=swap');
 ```
 
@@ -187,7 +187,7 @@ Three typefaces only, all loaded from Google Fonts:
 |---|---|---|
 | **Bebas Neue** | Hero names, screen titles, mission names | All-caps, wide letter-spacing (2–4px). The "poster" voice — bold, spatial, unapologetic |
 | **Space Mono** | All UI elements — labels, data values, buttons, nav, metadata | Monospace precision. Numbers align. Technical without being cold |
-| **Crimson Pro italic** | Real quotes and photo captions only (14px minimum) | Humanist serif. The "historian" voice — kept for the few places that are literally quoted or captioned |
+| **Inter** | Long reading text (essays, science prose, 16-17px, line-height 1.6) and, in italic, real quotes and photo captions (14px minimum) | Neutral sans, self-hosted (SIL OFL 1.1). Replaced Crimson Pro on 2026-12-07 ([UXD-056](../uxs/decisions/UXD-056-reading-font-inter.md)) |
 
 Never mix faces within a semantic role. Descriptions and overviews are Space Mono upright (lead size). Data is always Space Mono. Titles are always Bebas Neue. Nothing is set below 11px (UX A1 / Q2).
 
@@ -206,7 +206,8 @@ Never mix faces within a semantic role. Descriptions and overviews are Space Mon
 | Body label / button | Space Mono | 11–12px | 700 | 2px |
 | Metadata / credit | Space Mono | 11px | 400 | 1px |
 | Description / lead | Space Mono | 16px, 15px under 600px width (`--size-lead`) | 400 upright | — |
-| Photo caption / quote | Crimson Pro | 14px (`--size-caption`) | 400 italic | — |
+| Essay / science prose (`--font-reading`) | Inter | 16px science, 17px essays; line-height 1.6-1.65 | 400 | - |
+| Photo caption / quote | Inter | 14px (`--size-caption`) | 400 italic | — |
 
 ### 3.3 Type rendering notes
 
@@ -214,7 +215,7 @@ Never mix faces within a semantic role. Descriptions and overviews are Space Mon
 - Section labels are uppercase through CSS `text-transform` (`.page-section-label`), so translations keep their own case in the source
 - Bebas Neue renders well at all sizes; use it large — 26px minimum for mission names
 - Floor is 11px for every text (UX A1 / Q2); labels 11px at 60% white (`--size-label`, `--color-text-label`), meta 12px, body 14px, lead 15–16px
-- Crimson Pro italic is only for real quotes and photo captions, never for data or overviews
+- Inter italic is only for real quotes and photo captions, never for data or overviews
 
 ---
 
@@ -606,7 +607,7 @@ The HUD parts of `/explore` that carry a number, a choice or a name ([UXD-021](.
 | Scale navigator row | Back, picker, Reset (the seven outer scales only: the solar system's Reset is the HUD row's). Top left at every scale (UXD-021 amendment 2026-11-25); at the solar system the HUD row starts right of it, by the row's measured width plus 12px. z 8, 46 while the ladder is open (§4.7) |
 | Reset slot | One RESET VIEW per scale, always drawn, disabled while there is nothing to reset, so the row never shifts. At the solar system it is the HUD row's (top left, A5, UXD-015; enabled by a selection of any kind); at the seven outer scales it is the navigator's (a selection; at the neighbourhood also the Sun out of frame). Never two on screen. The Explore HUD row stops 12px before the navigator's left edge (cover + 8px + its width), like the worlds' `hud-beside-panel` |
 | Iconic missions legend (C7, [UXD-026](../uxs/decisions/UXD-026-iconic-missions-legend-and-milestone-boxes.md)) | Opened by the first layer chip, ICONIC MISSIONS, 280px wide under the HUD row. Title line (`explore_iconic_tagline_placeholder`, 12px mono, may wrap) with the (i) at its inline end: a 20px round trigger with a 24px `.ui-hit` area that opens `WhyPopover` (title "Why are they all in one plane?", the body `explore_why_plane_body`, the "Read full" link to `/science/transfers/coplanar-trajectories`), right-aligned inside the legend. Then 18 rows, 28px with a fine pointer (36px on touch), 12px name, 11px year, a 28px round mission photo (`EntityThumb`, L45-T3b, [UXD-025](../uxs/decisions/UXD-025-lists-carry-a-round-photo.md)) in the lead slot ringed in the trajectory colour (Voyager 2's path is magenta `#da47eb`, [UXD-037](../uxs/decisions/UXD-037-orbit-band-palette-no-teal.md); a photo that fails to load shows the 8px dot in the path colour) in place of the swatch line, so the 28px and 36px rows keep their height; only the list scrolls, and the legend ends above the lower-left stack (the folded ruler header, PLANET SCALES, the time dock), so on a short window the list scrolls and those controls stay reachable. The hovered craft's tagline is a 240px card beside the legend, level with its row (upright Crimson 16px, `rgba(15,18,35,0.92)`, edge `--color-accent-edge`), never in the list, so nothing shifts; it is `aria-hidden` and a separate visually hidden `aria-live="polite"` region reads the tagline after the pointer has rested 250 ms. The (i) is 20px with a 24px hit area (44px on touch); its popover has no eyebrow (`WhyPopover` `eyebrow=""`) and opens with logical offsets, so it stays inside the legend in right-to-left. Desktop only; the phone drawer has the title and the rows |
-| Layering under an open detail panel | In a window 600px wide or less with a mouse the detail panel (`Panel.svelte`, z 30) is as wide as the window, so no HUD piece may sit above it: the HUD cluster (view actions, layer chips, PATHS legend) is z 25 and the time dock z 24 there (the cluster one above the dock, so the legend still covers the scrubber), as the INDEX handle is z 25 (§5.13). Wider, the cluster stays z 45 and the dock z 40 beside a docked drawer. The site footer strip and its More popover (z 35, `+layout.svelte`) are z 25 in the same window while a panel is open (`html:has(aside.panel:not(.covered))`); they do not move, and touch has no footer. On touch the portrait sheet is z 80 and covers the HUD. A landscape phone's detail panel is a side drawer: the Worlds' drawer tab row (`MobileDrawerGroup`, RULER / LAYERS / NATIONS / SCAN) and the card a tab opens end at its edge (`right: panel-width + 12px`, the card clamped to the row) and the Worlds' top-left chip row starts after the 44px INDEX tab on a landscape phone (so the tab never covers BACK TO EXPLORE) and ends there too and scrolls sideways; `/explore`'s inline tab row shares the bottom line with the time dock, the scale strip and the level card, so it is hidden while one is open (visible part would open a card under the drawer) and returns when it closes. Guard: `hud-under-panel.spec.ts` samples a grid over the open panel on nine routes and names anything else on top, and on a landscape phone asserts the Worlds' tabs are visible, left of the drawer and on top |
+| Layering under an open detail panel | In a window 600px wide or less with a mouse the detail panel (`Panel.svelte`, z 30) is as wide as the window, so no HUD piece may sit above it: the HUD cluster (view actions, layer chips, PATHS legend) is z 25 and the time dock z 24 there (the cluster one above the dock, so the legend still covers the scrubber), as the INDEX handle is z 25 (§5.13). Wider, the cluster stays z 45 and the dock z 40 beside a docked drawer. The scenes have no footer (UXD-057), so there is no strip to stack. On touch the portrait sheet is z 80 and covers the HUD. A landscape phone's detail panel is a side drawer: the Worlds' drawer tab row (`MobileDrawerGroup`, RULER / LAYERS / NATIONS / SCAN) and the card a tab opens end at its edge (`right: panel-width + 12px`, the card clamped to the row) and the Worlds' top-left chip row starts after the 44px INDEX tab on a landscape phone (so the tab never covers BACK TO EXPLORE) and ends there too and scrolls sideways; `/explore`'s inline tab row shares the bottom line with the time dock, the scale strip and the level card, so it is hidden while one is open (visible part would open a card under the drawer) and returns when it closes. Guard: `hud-under-panel.spec.ts` samples a grid over the open panel on nine routes and names anything else on top, and on a landscape phone asserts the Worlds' tabs are visible, left of the drawer and on top |
 | Direction pills | ʻOumuamua's "← Vega" and a heading craft's "→ star" (Voyager 1 and 2, Pioneer 10 and 11): hidden at rest, shown while the owner is hovered or selected (a craft's with its path highlight). The arrow lines stay. A named star's name is the star panel's (`getNamedStarI18n`); a catalogue-only star keeps its data name |
 | REFERENCES overlay | The canvas (`SizesCanvas`) draws the eight bodies only: true relative size, a common baseline, size order. The names are a DOM grid under it (`SizesOverlay`): eight columns in the same left-to-right order on the 640px card, 4 x 2 under 620px; a cell holds a swatch in the planet's colour, the name in the viewer's language (`planetName`, `lab_body_*`) and the diameter (the `planet-stats.ts` mean diameter) in the page locale and unit form; a name never breaks mid-word from 360px up (Space Mono 11px, -0.02em tracking; the longest, nl MERCURIUS, is 58.6px in a 61px text box at 360px). The open planet's cell is marked; hover, focus or a tap on a cell rings its body. Heading above the canvas, source line under the grid |
 

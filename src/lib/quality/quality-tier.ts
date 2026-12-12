@@ -421,6 +421,12 @@ export function configFor(tier: QualityTier): QualityConfig {
   return CONFIGS[tier];
 }
 
+/** The Earth day map a scene loads: 4k only where the tier draws at pixel ratio 2. Elsewhere its
+ *  extra texels do not reach the screen, and its decode and upload stopped the launch's opening. */
+export function earthDayMap(q: QualityConfig): '2k' | '4k' {
+  return q.pixelRatioCap >= 2 ? '4k' : '2k';
+}
+
 /**
  * Test-only: clear the memoised auto-detected tier so a unit test can
  * exercise `detectAutoTier` against a fresh mocked `detect-gpu` result.

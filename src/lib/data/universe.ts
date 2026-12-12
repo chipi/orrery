@@ -454,7 +454,7 @@ export async function getLocalSheet(fetchFn: FetchLike = fetch): Promise<LocalSh
   return localSheetCache;
 }
 
-// #455 (WS-5b) — the Virgo Supercluster / Local Supercluster: the ~33 Mpc
+// #455 (WS-5b) — the Virgo Supercluster / Local Supercluster: the ~30 Mpc
 // supercluster the Local Group belongs to, dominated by the Virgo Cluster. One
 // shell out from the Local Sheet. Schematic, real distances (matching the
 // local-sheet precedent). `cluster` joins the group/cloud kinds.

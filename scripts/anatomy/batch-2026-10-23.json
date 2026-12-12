@@ -548,7 +548,7 @@
       "aspect_ratio": "3:2",
       "resolution": "2k",
       "reference": {
-        "sketch": "docs/wip/essay-diagram-sources/launcher-cutaways/antares.png",
+        "sketch": "docs/diagram-sources/launcher-cutaways/antares.png",
         "media": "663e9d46-b805-47a1-a554-d3a444b9f4a2",
         "why": "structural layout sketch (build-cutaway-sketches.mjs)"
       },
@@ -561,7 +561,7 @@
       "aspect_ratio": "3:2",
       "resolution": "2k",
       "reference": {
-        "sketch": "docs/wip/essay-diagram-sources/launcher-cutaways/ariane-6.png",
+        "sketch": "docs/diagram-sources/launcher-cutaways/ariane-6.png",
         "media": "9792dacc-a59a-4985-8529-0421fde144cb",
         "why": "structural layout sketch (build-cutaway-sketches.mjs)"
       },
@@ -574,7 +574,7 @@
       "aspect_ratio": "3:2",
       "resolution": "2k",
       "reference": {
-        "sketch": "docs/wip/essay-diagram-sources/launcher-cutaways/delta-ii.png",
+        "sketch": "docs/diagram-sources/launcher-cutaways/delta-ii.png",
         "media": "9dceb42c-edbe-4d80-bf57-bb3aae8391ea",
         "why": "structural layout sketch (build-cutaway-sketches.mjs)"
       },
@@ -587,7 +587,7 @@
       "aspect_ratio": "3:2",
       "resolution": "2k",
       "reference": {
-        "sketch": "docs/wip/essay-diagram-sources/launcher-cutaways/long-march-7.png",
+        "sketch": "docs/diagram-sources/launcher-cutaways/long-march-7.png",
         "media": "65036f51-cc9f-4cbf-a0a1-651cb9147cb0",
         "why": "structural layout sketch (build-cutaway-sketches.mjs)"
       },
@@ -600,7 +600,7 @@
       "aspect_ratio": "3:2",
       "resolution": "2k",
       "reference": {
-        "sketch": "docs/wip/essay-diagram-sources/launcher-cutaways/new-glenn.png",
+        "sketch": "docs/diagram-sources/launcher-cutaways/new-glenn.png",
         "media": "117a089a-beca-40b8-acd5-173e65e2ba84",
         "why": "structural layout sketch (build-cutaway-sketches.mjs)"
       },
@@ -613,7 +613,7 @@
       "aspect_ratio": "3:2",
       "resolution": "2k",
       "reference": {
-        "sketch": "docs/wip/essay-diagram-sources/launcher-cutaways/pslv-xl.png",
+        "sketch": "docs/diagram-sources/launcher-cutaways/pslv-xl.png",
         "media": "d9bacb0a-384c-462c-9240-3cf95eb2f63b",
         "why": "structural layout sketch (build-cutaway-sketches.mjs)"
       },
@@ -626,7 +626,7 @@
       "aspect_ratio": "3:2",
       "resolution": "2k",
       "reference": {
-        "sketch": "docs/wip/essay-diagram-sources/launcher-cutaways/vulcan.png",
+        "sketch": "docs/diagram-sources/launcher-cutaways/vulcan.png",
         "media": "32340966-81ff-4ba1-a385-d72e80843691",
         "why": "structural layout sketch (build-cutaway-sketches.mjs)"
       },

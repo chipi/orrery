@@ -6,10 +6,6 @@
   "diagram_quality": "polished",
   "see_in_app": [
     {
-      "route": "/lab",
-      "context_key": "The re-entry-computer's range-control lesson solves the bank angle that lands the capsule on a target inside its footprint"
-    },
-    {
       "route": "/fly",
       "query": "?descent=1",
       "context_key": "Watch a lifting capsule stretch or steepen its descent to reach a landing point"

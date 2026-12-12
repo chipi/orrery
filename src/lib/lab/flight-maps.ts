@@ -6,14 +6,36 @@
  *
  * Speeds/Δv that the Physics Lab can COMPUTE are derived here from the same kernel the lessons use
  * (see `deriveApollo`), so the map never disagrees with the cards; MET + historical burn values
- * come from the flight record (not computable). Canvas text is English, matching every other Lab
- * hero (the hardcoded-copy convention — keeps the grand hero contextual with the notebook).
+ * come from the flight record (not computable).
+ *
+ * Text is message keys (14 locales, operator 2026-12-08: the maps follow the reader's language like
+ * every other Lab figure): `tx(key, params)`, with kernel numbers as `num(value, decimals)` params
+ * formatted in the reader's locale, and mission-clock notation ("T+02:44") as `raw`.
+ * `renderFlightMap` turns a map into display strings for the canvas and the phone list.
  */
 import { MU_EARTH_KM3_S2, MU_SUN_KM3_S2 } from '$lib/physics/util/constants';
 import { circularVelocityKms, visVivaKms, escapeVelocityKms } from '$lib/physics/mechanics/orbits';
+import { APOLLO11_ASCENT, REFERENCE_CASES } from '$lib/physics/reference-cases';
+import { VOYAGER2_FLYBYS } from '$lib/physics/voyager2-flybys.data';
+
+/** "T+mm:ss" for an Apollo 11 ascent event (R4, NASA SP-4029), rounded to the second. */
+const ascentMet = (labelKey: string): Txt => {
+  const ev = APOLLO11_ASCENT.find((e) => e.labelKey === labelKey);
+  if (!ev) throw new Error(`no Apollo 11 ascent event ${labelKey}`);
+  const s = Math.round(ev.tS);
+  return raw(`T+${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`);
+};
+
+/** A kernel number, formatted in the reader's locale with a fixed number of decimals. */
+export type Num = { n: number; d: number };
+/** A text: a message key with parameters, or locale-free notation (mission clock, formulas). */
+export type Txt = { k: string; p?: Record<string, string | Num> } | { raw: string };
+const tx = (k: string, p?: Record<string, string | Num>): Txt => ({ k, p });
+const raw = (s: string): Txt => ({ raw: s });
+const num = (n: number, d: number): Num => ({ n, d });
 
 /** A body drawn on the map (Earth, Moon, …). Position is canvas-space; r is draw radius. */
-export type FlightBody = { x: number; y: number; r: number; label: string; ring?: boolean };
+export type FlightBody = { x: number; y: number; r: number; label: Txt; ring?: boolean };
 
 /** A numbered event station on the trajectory, with its real number + the physics that governs it. */
 export type FlightEvent = {
@@ -21,9 +43,9 @@ export type FlightEvent = {
   dot: [number, number]; // station dot on the path
   at: [number, number]; // text-block anchor
   align?: 'left' | 'right';
-  name: string;
-  met: string; // mission elapsed time, "T+hh:mm"
-  physics: string; // the why/how — the headline number + its mechanism
+  name: Txt;
+  met: Txt; // mission elapsed time, "T+hh:mm"
+  physics: Txt; // the why/how — the headline number + its mechanism
   burn?: boolean; // an engine event (gold)
   /** 1-based lesson-rung index that computes this phase — the map-to-lesson
    *  connective tissue (FB4: "the opening diagram isn't connected to the lesson"). */
@@ -48,7 +70,7 @@ export type IconKind =
   | 'aeroshell';
 
 /** A faint heliocentric orbit ring (drawn around a shared centre, e.g. the Sun). */
-export type OrbitRing = { cx: number; cy: number; r: number; label?: string };
+export type OrbitRing = { cx: number; cy: number; r: number; label?: Txt };
 
 /** A planetary limb — a large disc below the frame acts as the surface, with an atmosphere band
  *  (for ascent/entry profiles drawn against the horizon rather than a space trajectory). */
@@ -58,15 +80,15 @@ export type Limb = {
   r: number;
   atmoKm?: number;
   atmoPx?: number;
-  label: string;
+  label: Txt;
 };
 
 /** One filmstrip cell — a config line-icon + caption, aligned by number to a trajectory station. */
-export type FilmCell = { n: number; icon: IconKind; caption: string };
+export type FilmCell = { n: number; icon: IconKind; caption: Txt };
 
 export type FlightMap = {
-  title: string;
-  subtitle: string;
+  title: Txt;
+  subtitle: Txt;
   bodies: FlightBody[];
   /** optional planetary limb (ascent/entry profiles) — a horizon + atmosphere band. */
   limb?: Limb;
@@ -76,7 +98,7 @@ export type FlightMap = {
   beziers: number[][];
   events: FlightEvent[];
   film: FilmCell[];
-  honesty: string;
+  honesty: Txt;
 };
 
 // ─── Kernel-derived headline numbers (honest, consistent with the lessons) ────────
@@ -99,15 +121,15 @@ function deriveApollo(): {
   return { leoKms: leo, tliDvKms: tliDv, entryKms: 11.0 };
 }
 const A = deriveApollo();
-const f1 = (v: number): string => v.toFixed(1);
-const f2 = (v: number): string => v.toFixed(2);
+/** Apollo 11's flown values (the reference ledger: NASA 70-FM-20, SP-4029, the Mission Report). */
+const A11 = REFERENCE_CASES.apollo11.values;
 
 const apolloRoundTrip: FlightMap = {
-  title: 'APOLLO: THERE AND BACK',
-  subtitle: 'Earth → Moon → Earth · a lunar-landing mission profile · 8 days',
+  title: tx('lab.map.apollo.title'),
+  subtitle: tx('lab.map.apollo.subtitle'),
   bodies: [
-    { x: 175, y: 305, r: 30, label: 'Earth' },
-    { x: 778, y: 130, r: 16, label: 'Moon', ring: true },
+    { x: 175, y: 305, r: 30, label: tx('lab.body.earth') },
+    { x: 778, y: 130, r: 16, label: tx('lab.body.moon'), ring: true },
   ],
   beziers: [
     [203, 282, 380, 120, 600, 95, 758, 150], // outbound (translunar)
@@ -118,121 +140,126 @@ const apolloRoundTrip: FlightMap = {
       n: 1,
       dot: [163, 332],
       at: [34, 360],
-      name: 'Liftoff',
-      met: 'T+00:00',
+      name: tx('lab.map.liftoff'),
+      met: raw('T+00:00'),
       step: 1,
-      physics: 'Saturn V · 0→' + f1(A.leoKms) + ' km/s',
+      physics: tx('lab.map.p-saturn-v-to', { v: num(A.leoKms, 1) }),
     },
     {
       n: 2,
       dot: [203, 282],
       at: [46, 246],
-      name: 'Earth orbit',
-      met: 'T+00:12',
+      name: tx('lab.map.earth-orbit'),
+      met: raw('T+00:12'),
       step: 1,
-      physics: 'LEO ' + f2(A.leoKms) + ' km/s (ascent)',
+      physics: tx('lab.map.p-leo-ascent', { v: num(A.leoKms, 2) }),
     },
     {
       n: 3,
       dot: [257, 237],
       at: [232, 200],
-      name: 'Trans-lunar injection',
-      met: 'T+02:44',
+      name: tx('lab.map.trans-lunar-injection'),
+      met: raw('T+02:44'),
       step: 2,
-      physics: '+' + f2(A.tliDvKms) + ' km/s · Lambert',
+      physics: tx('lab.map.p-tli-lambert', { v: num(A.tliDvKms, 2) }),
       burn: true,
     },
     {
       n: 4,
       dot: [458, 141],
       at: [396, 104],
-      name: 'Midcourse correction',
-      met: 'T+27:00',
-      physics: 'few m/s trim',
+      name: tx('lab.map.midcourse-correction'),
+      met: raw('T+26:45'),
+      physics: tx('lab.map.p-mcc', { v: num(A11.mcc2Dv.value, 1) }),
     },
     {
       n: 5,
       dot: [709, 132],
       at: [566, 74],
-      name: 'Lunar orbit insertion',
-      met: 'T+75:50',
+      name: tx('lab.map.lunar-orbit-insertion'),
+      met: raw('T+75:50'),
       step: 2,
-      physics: '−0.9 km/s → 1.6 km/s',
+      physics: tx('lab.map.p-loi', {
+        a: num(A11.loi1Dv.value, 1),
+        b: num(A11.loi1CutoffSpeed.value, 1),
+      }),
       burn: true,
     },
     {
       n: 6,
       dot: [797, 148],
       at: [812, 150],
-      name: 'Powered descent',
-      met: 'T+101:36',
+      name: tx('lab.map.powered-descent'),
+      met: raw('T+102:33'),
       step: 3,
-      physics: 'throttle nulls v',
+      physics: tx('lab.map.throttle-nulls-v'),
       burn: true,
     },
     {
       n: 7,
       dot: [801, 140],
-      at: [812, 173],
-      name: 'Touchdown',
-      met: 'T+102:45',
+      at: [812, 198],
+      name: tx('lab.map.touchdown'),
+      met: raw('T+102:45'),
       step: 3,
-      physics: '<3 m/s',
+      physics: tx('lab.map.p-touchdown-down', { v: num(A11.touchdownVertical.value, 1) }),
     },
     {
       n: 8,
       dot: [806, 106],
       at: [812, 96],
-      name: 'Lunar ascent',
-      met: 'T+124:22',
+      name: tx('lab.map.lunar-ascent'),
+      met: raw('T+124:22'),
       step: 4,
-      physics: '+1.8 km/s',
+      physics: tx('lab.map.p-plus-kms', { v: num(A11.lmAscentDv.value, 2) }),
       burn: true,
     },
     {
       n: 9,
       dot: [710, 196],
-      at: [724, 234],
-      name: 'Trans-earth injection',
-      met: 'T+135:24',
+      at: [724, 252],
+      name: tx('lab.map.trans-earth-injection'),
+      met: raw('T+135:24'),
       step: 5,
-      physics: '+1.0 km/s home',
+      physics: tx('lab.map.p-plus-kms-home', { v: num(A11.teiDv.value, 1) }),
       burn: true,
     },
     {
       n: 10,
       dot: [255, 340],
       at: [286, 388],
-      name: 'Entry interface',
-      met: 'T+195:03',
+      name: tx('lab.map.entry-interface'),
+      met: raw('T+195:03'),
       step: 6,
-      physics: f1(A.entryKms) + ' km/s · lift ½-g corridor',
+      physics: tx('lab.map.p-entry-peak', {
+        v: num(A.entryKms, 1),
+        g: num(A11.maxEntryG.value, 2),
+      }),
       burn: true,
     },
     {
       n: 11,
       dot: [188, 338],
       at: [70, 400],
-      name: 'Splashdown',
-      met: 'T+195:18',
-      physics: 'Pacific · 0 km/s',
+      name: tx('lab.map.splashdown'),
+      met: raw('T+195:18'),
+      physics: tx('lab.map.p-splashdown'),
     },
   ],
   film: [
-    { n: 1, icon: 'stack-full', caption: 'Saturn V' },
-    { n: 2, icon: 'stack-upper', caption: 'S-IVB + payload' },
-    { n: 3, icon: 'burn-stage', caption: 'TLI burn' },
-    { n: 4, icon: 'docked', caption: 'CSM + LM' },
-    { n: 5, icon: 'docked-burn', caption: 'LOI burn' },
-    { n: 6, icon: 'lm-descend', caption: 'LM descent' },
-    { n: 7, icon: 'lm-surface', caption: 'on the Moon' },
-    { n: 8, icon: 'lm-ascend', caption: 'LM ascent' },
-    { n: 9, icon: 'csm-burn', caption: 'TEI burn' },
-    { n: 10, icon: 'capsule-entry', caption: 'CM entry' },
-    { n: 11, icon: 'capsule-chutes', caption: 'splashdown' },
+    { n: 1, icon: 'stack-full', caption: tx('lab.map.saturn-v') },
+    { n: 2, icon: 'stack-upper', caption: tx('lab.map.s-ivb-payload') },
+    { n: 3, icon: 'burn-stage', caption: tx('lab.map.tli-burn') },
+    { n: 4, icon: 'docked', caption: tx('lab.map.csm-lm') },
+    { n: 5, icon: 'docked-burn', caption: tx('lab.map.loi-burn') },
+    { n: 6, icon: 'lm-descend', caption: tx('lab.map.lm-descent') },
+    { n: 7, icon: 'lm-surface', caption: tx('lab.map.on-the-moon') },
+    { n: 8, icon: 'lm-ascend', caption: tx('lab.map.lm-ascent') },
+    { n: 9, icon: 'csm-burn', caption: tx('lab.map.tei-burn') },
+    { n: 10, icon: 'capsule-entry', caption: tx('lab.map.cm-entry') },
+    { n: 11, icon: 'capsule-chutes', caption: tx('lab.map.splashdown-2') },
   ],
-  honesty:
-    'Schematic conic — distances compressed for legibility. Speeds computed from the mission kernel (vis-viva); MET + burn Δv from the Apollo 11 flight record.',
+  honesty: tx('lab.map.apollo.honesty'),
 };
 
 // ─── Get to Mars — heliocentric Hohmann transfer (Earth → Mars) ──────────────────
@@ -251,16 +278,16 @@ function deriveMars(): { tmiDvKms: number; arrivalVinfKms: number; tofDays: numb
 const M = deriveMars();
 
 const getToMars: FlightMap = {
-  title: 'GET TO MARS',
-  subtitle: 'Earth → Mars · a Hohmann transfer · ' + M.tofDays.toFixed(0) + ' days',
+  title: tx('lab.map.mars.title'),
+  subtitle: tx('lab.map.mars.subtitle', { days: num(M.tofDays, 0) }),
   bodies: [
-    { x: 250, y: 250, r: 17, label: 'Sun' },
-    { x: 250, y: 350, r: 11, label: 'Earth' },
-    { x: 250, y: 85, r: 9, label: 'Mars' },
+    { x: 250, y: 250, r: 17, label: tx('lab.body.sun') },
+    { x: 250, y: 350, r: 11, label: tx('lab.body.earth') },
+    { x: 250, y: 85, r: 9, label: tx('lab.body.mars') },
   ],
   orbits: [
-    { cx: 250, cy: 250, r: 100, label: 'Earth orbit' },
-    { cx: 250, cy: 250, r: 165, label: 'Mars orbit' },
+    { cx: 250, cy: 250, r: 100, label: tx('lab.map.earth-orbit') },
+    { cx: 250, cy: 250, r: 165, label: tx('lab.map.mars-orbit') },
   ],
   beziers: [
     [250, 350, 470, 345, 520, 250, 495, 150],
@@ -273,82 +300,93 @@ const getToMars: FlightMap = {
       n: 1,
       dot: [250, 350],
       at: [300, 392],
-      name: 'Launch',
-      met: 'L+0',
-      physics: 'Earth escape (C3)',
+      name: tx('lab.map.launch'),
+      met: raw('L+0'),
+      physics: tx('lab.map.earth-escape-c3'),
     },
     {
       n: 2,
       dot: [330, 348],
       at: [330, 330],
-      name: 'Trans-Mars injection',
-      met: 'L+0',
+      name: tx('lab.map.trans-mars-injection'),
+      met: raw('L+0'),
       step: 1,
-      physics: '+' + f2(M.tmiDvKms) + ' km/s helio',
+      physics: tx('lab.map.p-tmi-helio', { v: num(M.tmiDvKms, 2) }),
       burn: true,
     },
     {
       n: 3,
       dot: [512, 232],
       at: [540, 236],
-      name: 'Heliocentric cruise',
-      met: 'L+' + (M.tofDays / 2).toFixed(0) + ' d',
+      name: tx('lab.map.heliocentric-cruise'),
+      met: tx('lab.map.met-days', { d: num(M.tofDays / 2, 0) }),
       step: 1,
-      physics: 'vis-viva coast',
+      physics: tx('lab.map.vis-viva-coast'),
     },
     {
       n: 4,
       dot: [470, 120],
       at: [500, 96],
-      name: 'Deep-space maneuver',
-      met: 'L+' + (M.tofDays * 0.8).toFixed(0) + ' d',
-      physics: 'few m/s trim',
+      name: tx('lab.map.deep-space-maneuver'),
+      met: tx('lab.map.en-route'),
+      physics: tx('lab.map.few-m-s-trim'),
     },
     {
       n: 5,
       dot: [352, 86],
       at: [372, 60],
-      name: 'Mars arrival',
-      met: 'L+' + M.tofDays.toFixed(0) + ' d',
+      name: tx('lab.map.mars-arrival'),
+      met: tx('lab.map.met-days', { d: num(M.tofDays, 0) }),
       step: 1,
-      physics: 'v∞ ' + f2(M.arrivalVinfKms) + ' km/s',
+      physics: tx('lab.map.p-vinf', { v: num(M.arrivalVinfKms, 2) }),
     },
     {
       n: 6,
       dot: [258, 78],
       at: [70, 96],
-      name: 'Orbit insertion',
-      met: 'L+' + M.tofDays.toFixed(0) + ' d',
-      physics: 'capture → areo-orbit',
+      name: tx('lab.map.orbit-insertion'),
+      met: tx('lab.map.met-days', { d: num(M.tofDays, 0) }),
+      physics: tx('lab.map.capture-areo-orbit'),
       burn: true,
     },
   ],
   film: [
-    { n: 1, icon: 'stack-full', caption: 'launcher' },
-    { n: 2, icon: 'burn-stage', caption: 'TMI burn' },
-    { n: 3, icon: 'probe', caption: 'cruise' },
-    { n: 4, icon: 'probe-burn', caption: 'trim burn' },
-    { n: 5, icon: 'probe', caption: 'approach' },
-    { n: 6, icon: 'probe-burn', caption: 'capture' },
+    { n: 1, icon: 'stack-full', caption: tx('lab.map.launcher') },
+    { n: 2, icon: 'burn-stage', caption: tx('lab.map.tmi-burn') },
+    { n: 3, icon: 'probe', caption: tx('lab.map.cruise') },
+    { n: 4, icon: 'probe-burn', caption: tx('lab.map.trim-burn') },
+    { n: 5, icon: 'probe', caption: tx('lab.map.approach') },
+    { n: 6, icon: 'probe-burn', caption: tx('lab.map.capture') },
   ],
-  honesty:
-    'Schematic Hohmann geometry — not to scale. Δv, v∞ and duration computed from the mission kernel (vis-viva, heliocentric).',
+  honesty: tx('lab.map.mars.honesty'),
 };
 
 // ─── Leave the solar system — the Voyager grand tour (gravity-assist chain) ───────
 const AU_KM = 149_597_870.7;
 const solarEscape1Au = escapeVelocityKms(AU_KM, MU_SUN_KM3_S2); // ~42.1 km/s
 const sun = { x: 110, y: 330 };
+// Voyager 2's dates as NASA's mission page gives them (science.nasa.gov/mission/voyager/voyager-2,
+// read 2026-12-08); the heliopause crossing, Nov. 5, 2018, from JPL's release of Dec. 10, 2018
+// (jpl.nasa.gov/news/nasas-voyager-2-probe-enters-interstellar-space).
+const V2_LAUNCH = Date.UTC(1977, 7, 20);
+const v2Years = (y: number, m: number, d: number): Txt =>
+  tx('lab.map.met-years', { y: num((Date.UTC(y, m - 1, d) - V2_LAUNCH) / (365.25 * 86400000), 1) });
+/** Voyager 2's speed around the Sun before → after a flyby (JPL Horizons, voyager2-flybys.data). */
+const v2Speeds = (planet: string, key: string): Txt => {
+  const f = VOYAGER2_FLYBYS.find((x) => x.planet === planet);
+  if (!f) throw new Error(`no Voyager 2 flyby at ${planet}`);
+  return tx(key, { a: num(f.vInKms, 1), b: num(f.vOutKms, 1) });
+};
 const leaveSolarSystem: FlightMap = {
-  title: 'LEAVE THE SOLAR SYSTEM',
-  subtitle: 'the Voyager 2 grand tour · four gravity assists · escape',
+  title: tx('lab.map.tour.title'),
+  subtitle: tx('lab.map.tour.subtitle'),
   bodies: [
-    { x: sun.x, y: sun.y, r: 15, label: 'Sun' },
-    { x: 152, y: 328, r: 6, label: 'Earth' },
-    { x: 300, y: 250, r: 13, label: 'Jupiter' },
-    { x: 460, y: 205, r: 11, label: 'Saturn', ring: true },
-    { x: 610, y: 176, r: 9, label: 'Uranus' },
-    { x: 760, y: 150, r: 9, label: 'Neptune' },
+    { x: sun.x, y: sun.y, r: 15, label: tx('lab.body.sun') },
+    { x: 152, y: 328, r: 6, label: tx('lab.body.earth') },
+    { x: 300, y: 250, r: 13, label: tx('lab.body.jupiter') },
+    { x: 460, y: 205, r: 11, label: tx('lab.body.saturn'), ring: true },
+    { x: 610, y: 176, r: 9, label: tx('lab.body.uranus') },
+    { x: 760, y: 150, r: 9, label: tx('lab.body.neptune') },
   ],
   orbits: [
     { cx: sun.x, cy: sun.y, r: 205 }, // Jupiter
@@ -368,79 +406,78 @@ const leaveSolarSystem: FlightMap = {
       n: 1,
       dot: [152, 326],
       at: [40, 360],
-      name: 'Launch',
-      met: 'L+0',
+      name: tx('lab.map.launch'),
+      met: raw('L+0'),
       step: 1,
-      physics: 'escape ' + solarEscape1Au.toFixed(1) + ' km/s @1 AU needed',
+      physics: tx('lab.map.p-escape-1au', { v: num(solarEscape1Au, 1) }),
     },
     {
       n: 2,
       dot: [300, 250],
       at: [244, 288],
-      name: 'Jupiter flyby',
-      met: 'L+2 yr',
+      name: tx('lab.map.jupiter-flyby'),
+      met: v2Years(1979, 7, 9),
       step: 4,
-      physics: 'assist ≤ 2·v∞ · bends path out',
+      physics: v2Speeds('jupiter', 'lab.map.p-v2-around-sun'),
       burn: true,
     },
     {
       n: 3,
       dot: [460, 205],
       at: [420, 246],
-      name: 'Saturn flyby',
-      met: 'L+4 yr',
+      name: tx('lab.map.saturn-flyby'),
+      met: v2Years(1981, 8, 26),
       step: 4,
-      physics: 'free Δv, no fuel',
+      physics: v2Speeds('saturn', 'lab.map.p-v2-no-fuel'),
       burn: true,
     },
     {
       n: 4,
       dot: [610, 176],
       at: [566, 214],
-      name: 'Uranus flyby',
-      met: 'L+9 yr',
+      name: tx('lab.map.uranus-flyby'),
+      met: v2Years(1986, 1, 24),
       step: 4,
-      physics: 'staircase up in speed',
+      physics: v2Speeds('uranus', 'lab.map.p-v2'),
       burn: true,
     },
     {
       n: 5,
       dot: [760, 150],
       at: [700, 196],
-      name: 'Neptune flyby',
-      met: 'L+12 yr',
+      name: tx('lab.map.neptune-flyby'),
+      met: v2Years(1989, 8, 25),
       step: 4,
-      physics: 'final kick outward',
+      physics: v2Speeds('neptune', 'lab.map.p-v2-slowed'),
       burn: true,
     },
     {
       n: 6,
       dot: [900, 106],
-      at: [788, 78],
-      name: 'Interstellar',
-      met: 'L+35 yr',
+      at: [770, 78],
+      name: tx('lab.map.interstellar'),
+      met: v2Years(2018, 11, 5),
       step: 5,
-      physics: 'v > solar escape · past heliopause',
+      physics: tx('lab.map.past-the-heliopause'),
     },
   ],
   film: [
-    { n: 1, icon: 'stack-full', caption: 'launcher' },
-    { n: 2, icon: 'probe-burn', caption: 'injection' },
-    { n: 3, icon: 'probe', caption: 'Jupiter flyby' },
-    { n: 4, icon: 'probe', caption: 'Saturn flyby' },
-    { n: 5, icon: 'probe', caption: 'Uranus flyby' },
-    { n: 6, icon: 'probe', caption: 'Neptune · out' },
+    { n: 1, icon: 'stack-full', caption: tx('lab.map.launcher') },
+    { n: 2, icon: 'probe-burn', caption: tx('lab.map.injection') },
+    { n: 3, icon: 'probe', caption: tx('lab.map.jupiter-flyby') },
+    { n: 4, icon: 'probe', caption: tx('lab.map.saturn-flyby') },
+    { n: 5, icon: 'probe', caption: tx('lab.map.uranus-flyby') },
+    { n: 6, icon: 'probe', caption: tx('lab.map.neptune-out') },
   ],
-  honesty:
-    'Schematic grand-tour geometry — not to scale, times approximate (Voyager 2 record). Solar-escape speed computed from the mission kernel (√2·v_circular).',
+  honesty: tx('lab.map.tour.honesty'),
 };
 
 // ─── Plan a deep-space mission (Family C capstone) — Earth → Jupiter → escape ─────
 // Shares the grand-tour geometry; the six stations mirror the capstone's six lesson steps
 // (launch window · interplanetary leg · Oberth departure · gravity assist · assist chain · verdict).
 const planAMission: FlightMap = {
-  title: 'PLAN A DEEP-SPACE MISSION',
-  subtitle: 'Earth → Jupiter → the outer planets → solar escape',
+  title: tx('lab.map.plan.title'),
+  subtitle: tx('lab.map.plan.subtitle'),
   bodies: leaveSolarSystem.bodies,
   orbits: leaveSolarSystem.orbits,
   beziers: leaveSolarSystem.beziers,
@@ -449,73 +486,72 @@ const planAMission: FlightMap = {
       n: 1,
       dot: [152, 326],
       at: [40, 360],
-      name: 'Launch window',
-      met: 'step 1',
-      physics: 'when Earth & target align',
+      name: tx('lab.map.launch-window'),
+      met: tx('lab.map.step', { n: '1' }),
+      physics: tx('lab.map.p-align'),
     },
     {
       n: 2,
       dot: [226, 288],
       at: [150, 322],
-      name: 'Oberth departure',
-      met: 'step 3',
-      physics: 'burn deep in Earth’s well',
+      name: tx('lab.map.oberth-departure'),
+      met: tx('lab.map.step', { n: '3' }),
+      physics: tx('lab.map.p-oberth'),
       burn: true,
     },
     {
       n: 3,
       dot: [300, 250],
       at: [250, 288],
-      name: 'Jupiter · gravity assist',
-      met: 'step 4',
-      physics: 'free Δv ≤ 2·v∞',
+      name: tx('lab.map.jupiter-gravity-assist'),
+      met: tx('lab.map.step', { n: '4' }),
+      physics: tx('lab.map.p-assist-ceiling'),
       burn: true,
     },
     {
       n: 4,
       dot: [460, 205],
       at: [420, 246],
-      name: 'Assist chain',
-      met: 'step 5',
-      physics: 'stack flybys for speed',
+      name: tx('lab.map.assist-chain'),
+      met: tx('lab.map.step', { n: '5' }),
+      physics: tx('lab.map.stack-flybys-for-speed'),
       burn: true,
     },
     {
       n: 5,
       dot: [760, 150],
       at: [700, 196],
-      name: 'Neptune · last kick',
-      met: 'step 5',
-      physics: 'the staircase’s top step',
+      name: tx('lab.map.neptune-last-kick'),
+      met: tx('lab.map.step', { n: '5' }),
+      physics: tx('lab.map.p-top-step'),
       burn: true,
     },
     {
       n: 6,
       dot: [900, 106],
-      at: [788, 78],
-      name: 'Escape verdict',
-      met: 'step 6',
-      physics: 'margin = capacity + assist − required',
+      at: [744, 78],
+      name: tx('lab.map.escape-verdict'),
+      met: tx('lab.map.step', { n: '6' }),
+      physics: tx('lab.map.p-margin'),
     },
   ],
   film: [
-    { n: 1, icon: 'stack-full', caption: 'launcher' },
-    { n: 2, icon: 'burn-stage', caption: 'departure' },
-    { n: 3, icon: 'probe', caption: 'Jupiter' },
-    { n: 4, icon: 'probe', caption: 'Saturn' },
-    { n: 5, icon: 'probe', caption: 'Neptune' },
-    { n: 6, icon: 'probe', caption: 'escape' },
+    { n: 1, icon: 'stack-full', caption: tx('lab.map.launcher') },
+    { n: 2, icon: 'burn-stage', caption: tx('lab.map.departure') },
+    { n: 3, icon: 'probe', caption: tx('lab.map.jupiter') },
+    { n: 4, icon: 'probe', caption: tx('lab.map.saturn') },
+    { n: 5, icon: 'probe', caption: tx('lab.map.neptune') },
+    { n: 6, icon: 'probe', caption: tx('lab.map.escape') },
   ],
-  honesty:
-    'Schematic grand-tour geometry — not to scale. The six stations map to the capstone’s six lessons; Δv relations are the patched-conic ideals the lessons compute.',
+  honesty: tx('lab.map.plan.honesty'),
 };
 
 // ─── Reach orbit — the ascent profile (altitude vs downrange over Earth's limb) ───
 const reachOrbit: FlightMap = {
-  title: 'REACH ORBIT',
-  subtitle: 'the ascent — a gravity turn from the pad to low Earth orbit',
+  title: tx('lab.map.orbit.title'),
+  subtitle: tx('lab.map.orbit.subtitle'),
   bodies: [],
-  limb: { cx: 480, cy: 1650, r: 1400, atmoKm: 100, atmoPx: 95, label: 'Earth' },
+  limb: { cx: 480, cy: 1650, r: 1400, atmoKm: 100, atmoPx: 95, label: tx('lab.body.earth') },
   beziers: [
     [150, 250, 205, 205, 250, 182, 322, 168], // vertical climb → pitch program
     [322, 168, 470, 150, 700, 112, 900, 98], // gravity turn to horizontal (orbit)
@@ -525,66 +561,68 @@ const reachOrbit: FlightMap = {
       n: 1,
       dot: [150, 250],
       at: [40, 226],
-      name: 'Liftoff',
-      met: 'T+00:00',
-      physics: 'full thrust, vertical',
+      name: tx('lab.map.liftoff'),
+      met: raw('T+00:00'),
+      physics: tx('lab.map.full-thrust-vertical'),
     },
     {
       n: 2,
       dot: [262, 186],
       at: [212, 150],
-      name: 'Max-Q',
-      met: 'T+01:10',
-      physics: 'peak dynamic pressure',
+      name: tx('lab.map.max-q'),
+      met: ascentMet('lab.ev.max-q'),
+      physics: tx('lab.map.peak-dynamic-pressure'),
       burn: true,
     },
     {
       n: 3,
       dot: [430, 154],
       at: [392, 122],
-      name: 'Stage separation',
-      met: 'T+02:40',
-      physics: 'first stage spent',
+      name: tx('lab.map.stage-separation'),
+      met: ascentMet('lab.ev.s-ic-cutoff'),
+      physics: tx('lab.map.first-stage-spent'),
       burn: true,
     },
     {
       n: 4,
       dot: [660, 116],
-      at: [612, 92],
-      name: 'Upper-stage burn',
-      met: 'T+03:00',
+      at: [548, 84],
+      name: tx('lab.map.second-stage-cutoff'),
+      met: ascentMet('lab.ev.s-ii-cutoff'),
       step: 2,
-      physics: 'vacuum thrust · PEG',
+      physics: tx('lab.map.vacuum-thrust'),
       burn: true,
     },
     {
       n: 5,
       dot: [900, 98],
       at: [740, 72],
-      name: 'Orbit insertion',
-      met: 'T+08:30',
+      name: tx('lab.map.orbit-insertion'),
+      met: ascentMet('lab.ev.insertion'),
       step: 1,
-      physics: f2(A.leoKms) + ' km/s · LEO',
+      physics: tx('lab.map.p-leo-orbit', { v: num(A.leoKms, 2) }),
     },
   ],
   film: [
-    { n: 1, icon: 'stack-full', caption: 'liftoff' },
-    { n: 2, icon: 'stack-full', caption: 'max-Q' },
-    { n: 3, icon: 'stack-upper', caption: 'stage sep' },
-    { n: 4, icon: 'burn-stage', caption: 'upper burn' },
-    { n: 5, icon: 'probe', caption: 'in orbit' },
+    { n: 1, icon: 'stack-full', caption: tx('lab.map.liftoff-2') },
+    { n: 2, icon: 'stack-full', caption: tx('lab.map.max-q-2') },
+    { n: 3, icon: 'stack-upper', caption: tx('lab.map.stage-sep') },
+    { n: 4, icon: 'burn-stage', caption: tx('lab.map.second-stage') },
+    { n: 5, icon: 'probe', caption: tx('lab.map.in-orbit') },
   ],
   honesty:
-    'Schematic gravity-turn profile — altitude exaggerated over downrange for legibility. Orbital speed computed from the mission kernel (√(µ/r)).',
+    // Kármán line: JPL Education, "How Far Away Is Space?" ("the Von Karman Line – is only 62
+    // miles (100 kilometers) above sea level"), read 2026-12-08
+    tx('lab.map.orbit.honesty'),
 };
 
 // ─── Reach the Moon — one-way Earth → lunar orbit (translunar transfer) ───────────
 const reachTheMoon: FlightMap = {
-  title: 'REACH THE MOON',
-  subtitle: 'Earth → lunar orbit · a trans-lunar transfer · 3 days',
+  title: tx('lab.map.moon.title'),
+  subtitle: tx('lab.map.moon.subtitle'),
   bodies: [
-    { x: 200, y: 300, r: 30, label: 'Earth' },
-    { x: 770, y: 150, r: 17, label: 'Moon', ring: true },
+    { x: 200, y: 300, r: 30, label: tx('lab.body.earth') },
+    { x: 770, y: 150, r: 17, label: tx('lab.body.moon'), ring: true },
   ],
   beziers: [[230, 276, 400, 130, 640, 105, 748, 165]],
   events: [
@@ -592,68 +630,71 @@ const reachTheMoon: FlightMap = {
       n: 1,
       dot: [190, 331],
       at: [50, 360],
-      name: 'Liftoff',
-      met: 'T+00:00',
-      physics: 'Earth escape ladder',
+      name: tx('lab.map.liftoff'),
+      met: raw('T+00:00'),
+      physics: tx('lab.map.earth-escape-ladder'),
     },
     {
       n: 2,
       dot: [230, 276],
       at: [70, 244],
-      name: 'Earth orbit',
-      met: 'T+00:12',
+      name: tx('lab.map.earth-orbit'),
+      met: raw('T+00:12'),
       step: 1,
-      physics: 'LEO ' + f2(A.leoKms) + ' km/s',
+      physics: tx('lab.map.p-leo', { v: num(A.leoKms, 2) }),
     },
     {
       n: 3,
       dot: [286, 228],
       at: [258, 192],
-      name: 'Trans-lunar injection',
-      met: 'T+02:44',
+      name: tx('lab.map.trans-lunar-injection'),
+      met: raw('T+02:44'),
       step: 4,
-      physics: '+' + f2(A.tliDvKms) + ' km/s · Lambert',
+      physics: tx('lab.map.p-tli-lambert', { v: num(A.tliDvKms, 2) }),
       burn: true,
     },
     {
       n: 4,
       dot: [520, 132],
       at: [452, 100],
-      name: 'Cislunar coast',
-      met: 'T+2.5 d',
+      name: tx('lab.map.cislunar-coast'),
+      met: raw('T+02:50–75:50'),
       step: 2,
-      physics: 'vis-viva to lunar distance',
+      physics: tx('lab.map.vis-viva-to-lunar-distance'),
     },
     {
       n: 5,
       dot: [724, 150],
       at: [618, 210],
-      name: 'Lunar orbit insertion',
-      met: 'T+3 d',
+      name: tx('lab.map.lunar-orbit-insertion'),
+      met: raw('T+75:50'),
       step: 4,
-      physics: '−0.9 km/s → 1.6 km/s',
+      physics: tx('lab.map.p-loi', {
+        a: num(A11.loi1Dv.value, 1),
+        b: num(A11.loi1CutoffSpeed.value, 1),
+      }),
       burn: true,
     },
     {
       n: 6,
       dot: [772, 168],
-      at: [800, 176],
-      name: 'Lunar orbit',
-      met: 'T+3 d',
+      at: [736, 64],
+      name: tx('lab.map.lunar-orbit'),
+      met: raw('T+80:12'),
       step: 1,
-      physics: 'circular @ 110 km',
+      // R6: "circularized the orbit at 66.1 by 54.5 n mi" (080:11:36.75), 122.4 × 100.9 km
+      physics: tx('lab.map.p-lunar-orbit'),
     },
   ],
   film: [
-    { n: 1, icon: 'stack-full', caption: 'launcher' },
-    { n: 2, icon: 'stack-upper', caption: 'in LEO' },
-    { n: 3, icon: 'burn-stage', caption: 'TLI burn' },
-    { n: 4, icon: 'probe', caption: 'coast' },
-    { n: 5, icon: 'probe-burn', caption: 'LOI burn' },
-    { n: 6, icon: 'probe', caption: 'lunar orbit' },
+    { n: 1, icon: 'stack-full', caption: tx('lab.map.launcher') },
+    { n: 2, icon: 'stack-upper', caption: tx('lab.map.in-leo') },
+    { n: 3, icon: 'burn-stage', caption: tx('lab.map.tli-burn') },
+    { n: 4, icon: 'probe', caption: tx('lab.map.coast') },
+    { n: 5, icon: 'probe-burn', caption: tx('lab.map.loi-burn') },
+    { n: 6, icon: 'probe', caption: tx('lab.map.lunar-orbit-2') },
   ],
-  honesty:
-    'Schematic conic — distances compressed for legibility. LEO speed + TLI Δv computed from the mission kernel (vis-viva).',
+  honesty: tx('lab.map.moon.honesty'),
 };
 
 export const FLIGHT_MAPS: Record<string, FlightMap> = {
@@ -667,4 +708,59 @@ export const FLIGHT_MAPS: Record<string, FlightMap> = {
 
 export function getFlightMap(goalId: string): FlightMap | null {
   return FLIGHT_MAPS[goalId] ?? null;
+}
+
+/** The Lab's translator (`t` from ./t), passed in so this module stays free of the message tables. */
+export type Translate = (key: string, params?: Record<string, string | number>) => string;
+
+export type ShownEvent = Omit<FlightEvent, 'name' | 'met' | 'physics'> & {
+  name: string;
+  met: string;
+  physics: string;
+};
+/** A map with every text resolved for one locale: what the canvas and the phone list draw. */
+export type ShownFlightMap = {
+  title: string;
+  subtitle: string;
+  bodies: (Omit<FlightBody, 'label'> & { label: string })[];
+  limb?: Omit<Limb, 'label'> & { label: string };
+  orbits?: (Omit<OrbitRing, 'label'> & { label?: string })[];
+  beziers: number[][];
+  events: ShownEvent[];
+  film: (Omit<FilmCell, 'caption'> & { caption: string })[];
+  honesty: string;
+};
+
+export function showText(x: Txt, t: Translate, locale: string): string {
+  if ('raw' in x) return x.raw;
+  const params: Record<string, string> = {};
+  for (const [k, v] of Object.entries(x.p ?? {}))
+    params[k] =
+      typeof v === 'string'
+        ? v
+        : new Intl.NumberFormat(locale, {
+            minimumFractionDigits: v.d,
+            maximumFractionDigits: v.d,
+          }).format(v.n);
+  return t(x.k, params);
+}
+
+export function renderFlightMap(map: FlightMap, t: Translate, locale: string): ShownFlightMap {
+  const s = (x: Txt): string => showText(x, t, locale);
+  return {
+    title: s(map.title),
+    subtitle: s(map.subtitle),
+    bodies: map.bodies.map((b) => ({ ...b, label: s(b.label) })),
+    limb: map.limb && { ...map.limb, label: s(map.limb.label) },
+    orbits: map.orbits?.map((o) => ({ ...o, label: o.label && s(o.label) })),
+    beziers: map.beziers,
+    events: map.events.map((e) => ({
+      ...e,
+      name: s(e.name),
+      met: s(e.met),
+      physics: s(e.physics),
+    })),
+    film: map.film.map((c) => ({ ...c, caption: s(c.caption) })),
+    honesty: s(map.honesty),
+  };
 }

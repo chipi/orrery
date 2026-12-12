@@ -2,14 +2,14 @@
  * comms essay — diagram SKETCHES (SVG basis for the Higgsfield "blend" art).
  * Same palette + pipeline as build-delta-v-sketches.mjs (see docs/guides/diagram-art-style.md).
  * Run: node scripts/essays/build-comms-sketches.mjs
- * Outputs: docs/wip/essay-diagram-sources/comms/{slug}.svg (+ .png)
+ * Outputs: docs/diagram-sources/comms/{slug}.svg (+ .png)
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
-const OUT = path.join(ROOT, 'docs', 'wip', 'essay-diagram-sources', 'comms');
+const OUT = path.join(ROOT, 'docs', 'diagram-sources', 'comms');
 fs.mkdirSync(OUT, { recursive: true });
 
 const BG = '#0a0e18';

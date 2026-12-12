@@ -1,5 +1,5 @@
 <!-- Every route-card glyph (the 48x48 icons on the home grid and the section hubs) in ONE place.
-     SVG children only: the caller owns the <svg viewBox="0 0 48 48"> and mounts RouteGlyphDefs once
+     SVG children only: the caller owns the <svg viewBox="0 0 48 48">; the root layout mounts RouteGlyphDefs once
      per page for the ic-* gradients these shapes reference. The Explore scale-level glyphs are
      ScaleGlyph's; this draws the rest, keyed by glyph id.
      `variant` picks between the two drawings that exist for earth, programs, live and essays: 'home'
@@ -8,6 +8,7 @@
 
 <script lang="ts" module>
   export const ROUTE_GLYPHS = new Set([
+    'home',
     'earth',
     'moon',
     'mars',
@@ -37,6 +38,31 @@
 
 {#if SCALE_GLYPHS.has(glyph)}
   <ScaleGlyph {glyph} />
+{:else if glyph === 'home'}
+  <!-- Home (the nav's first row): an orrery, the Sun on its post with two ringed arms. -->
+  <ellipse
+    cx="24"
+    cy="22"
+    rx="19"
+    ry="7"
+    fill="none"
+    stroke="rgba(120,169,255,0.55)"
+    stroke-width="1"
+  />
+  <ellipse
+    cx="24"
+    cy="22"
+    rx="11"
+    ry="4"
+    fill="none"
+    stroke="rgba(255,216,120,0.6)"
+    stroke-width="1"
+  />
+  <line x1="24" y1="26" x2="24" y2="41" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" />
+  <line x1="17" y1="41" x2="31" y2="41" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" />
+  <circle cx="24" cy="22" r="4" fill="url(#ic-sun)" />
+  <circle cx="43" cy="22" r="1.8" fill="#78a9ff" />
+  <circle cx="14" cy="25" r="1.4" fill="#e07a4a" />
 {:else if variant === 'hub' && glyph === 'earth'}
   <!-- Earth: blue gradient + atmosphere halo + ISS orbit + GPS dot -->
   <circle cx="24" cy="24" r="16" fill="url(#ic-glow-blue)" />

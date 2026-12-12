@@ -25,5 +25,27 @@
       "note": "Allumage du moteur principal de 35 minutes place Juno en orbite polaire de Jupiter.",
       "type": "nominal"
     }
+  ],
+  "flight_events": [
+    {
+      "met": 1848.8507,
+      "label": "Périjove 1 — tous les instruments allumés",
+      "description": "2016-08-27, à environ 4 200 km au-dessus des nuages : le premier passage proche de Jupiter avec tous les instruments de Juno allumés."
+    },
+    {
+      "met": 3594.0215,
+      "label": "Ganymède — survol",
+      "description": "2021-06-07, 1 038 km : le plus près qu'une sonde se soit approchée de Ganymède depuis Galileo en mai 2000."
+    },
+    {
+      "met": 4072.716,
+      "label": "Europe — survol",
+      "description": "2022-09-29, à 352 km au-dessus de la glace d'Europe."
+    },
+    {
+      "met": 4565.058,
+      "label": "Io — survol",
+      "description": "2024-02-03, à environ 1 500 km du monde le plus volcanique du système solaire. Avec le passage du 30 décembre 2023, le plus près qu'une sonde se soit approchée d'Io depuis plus de 20 ans."
+    }
   ]
 }

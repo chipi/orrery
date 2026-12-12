@@ -15,7 +15,7 @@
  *    altitude and the precessed position this module computes from the HYG J2000 position.
  *
  * Writes scripts/data-snapshots/sky-rows-reference.json (what the unit test pins; no network in
- * tests) and docs/wip/2026-11-15-sky-rows-ephemeris-check.md. Raw Horizons replies are cached under
+ * tests) and docs/research/sources/2026-11-15-sky-rows-ephemeris-check.md. Raw Horizons replies are cached under
  * ~/.cache/orrery/horizons-sky (SKY_REFRESH=1 refetches).
  *
  *   Run: npx tsx scripts/check-sky-rows-ephemeris.ts
@@ -38,7 +38,13 @@ import {
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CACHE = path.join(os.homedir(), '.cache', 'orrery', 'horizons-sky');
 const SNAPSHOT = path.join(ROOT, 'scripts', 'data-snapshots', 'sky-rows-reference.json');
-const REPORT = path.join(ROOT, 'docs', 'wip', '2026-11-15-sky-rows-ephemeris-check.md');
+const REPORT = path.join(
+  ROOT,
+  'docs',
+  'research',
+  'sources',
+  '2026-11-15-sky-rows-ephemeris-check.md',
+);
 const UNIVERSE = path.join(ROOT, 'static', 'data', 'universe');
 const DEG = Math.PI / 180;
 const DAY = 86_400_000;

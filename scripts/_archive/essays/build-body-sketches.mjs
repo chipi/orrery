@@ -7,7 +7,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
-const OUT = path.join(ROOT, 'docs', 'wip', 'essay-diagram-sources', 'the-body-in-the-dark');
+const OUT = path.join(ROOT, 'docs', 'diagram-sources', 'the-body-in-the-dark');
 fs.mkdirSync(OUT, { recursive: true });
 
 const BG = '#0a0e18',

@@ -100,8 +100,7 @@ describe('pathToRouteKey', () => {
     expect(pathToRouteKey('/images/small-bodies/ceres/01.jpg')).toBe('explore');
     expect(pathToRouteKey('/images/planets/mars/01.jpg')).toBe('explore');
   });
-  it('routes logos and textures', () => {
-    expect(pathToRouteKey('/logos/nasa.svg')).toBe('logos');
+  it('routes textures', () => {
     expect(pathToRouteKey('/textures/mars.jpg')).toBe('textures');
   });
 });
@@ -433,11 +432,11 @@ describe('bundlePhotos', () => {
     }
   });
   it('leaves a single-path photo as a one-variant bundle', () => {
-    const bundles = bundlePhotos([makePhoto({ path: '/logos/nasa.svg' })]);
+    const bundles = bundlePhotos([makePhoto({ path: '/textures/mars.jpg' })]);
     expect(bundles).toHaveLength(1);
     expect(bundles[0].variants).toEqual(['original']);
-    expect(bundles[0].paths).toEqual(['/logos/nasa.svg']);
-    expect(bundles[0].stems).toEqual(['/logos/nasa']);
+    expect(bundles[0].paths).toEqual(['/textures/mars.jpg']);
+    expect(bundles[0].stems).toEqual(['/textures/mars']);
   });
   it('collapses aspect-ratio variants of one slot via image_url', () => {
     // /images/missions/apollo11/01.{16x9,1x1,4x3,jpg} are all crops of

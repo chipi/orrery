@@ -89,6 +89,12 @@
         "description": "July 1995. Companion to the south polar pass, this time over the northern solar pole. The two passes together delivered the first true 3D map of the heliosphere — confirming the Sun's polar magnetic-field structure flips during solar maximum (a finding Ulysses confirmed in its second polar pass set, 2000-2001)."
       },
       {
+        "met_days": 2034.0088,
+        "type": "milestone",
+        "label": "Through comet Hyakutake's tail",
+        "description": "1996-05-01. Ulysses flew through the tail of comet Hyakutake, by chance: the longest comet tail ever recorded."
+      },
+      {
         "met_days": 6842,
         "type": "anomaly",
         "label": "End of mission — propellant frozen",

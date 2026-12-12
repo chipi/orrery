@@ -35,6 +35,7 @@
     flightBeats,
   } from '$lib/fly/flight-beats';
   import type { L2TransferScene, L2CamDebug } from '$lib/three/fly-l2-transfer-scene';
+  import PlayPauseIcon from '$lib/components/icons/PlayPauseIcon.svelte';
 
   interface Props {
     coast: EarthOrbitCoast;
@@ -52,6 +53,9 @@
     events?: ReadonlyArray<{ met: number; label?: string; note?: string }>;
     /** Seconds from liftoff to orbit insertion: the coast starts there, the HUD's MET at liftoff. */
     insertMetS?: number;
+    /** True while the act links its shaders out of sight (RFC-042), false once it shows: /fly holds
+     *  its master clock meanwhile. */
+    onWarming?: (on: boolean) => void;
   }
   let {
     coast,
@@ -64,7 +68,15 @@
     externalClock = false,
     events = [],
     insertMetS = 0,
+    onWarming,
   }: Props = $props();
+
+  /** The first frame is drawn only once every program it can need is linked (RFC-042); until
+   *  then the canvas stays transparent over the act's black. */
+  let painted = $state(false);
+  /** The warm-up's outcome (data-warm), for the debug tab and the e2e guard. */
+  let warmNote = $state('pending');
+  let unmounted = false;
 
   /** Wall-clock seconds to play the whole compressed coast. */
   const PLAY_S = 22;
@@ -164,8 +176,21 @@
       if (debugOn && typeof window !== 'undefined') {
         window.__flyCoastCamDebug = () => sceneObj?.getCameraDebug() ?? null;
       }
-      runLoop();
+      void ar
+        .warm()
+        .then(
+          (r) =>
+            (warmNote = `${r.mode} ${r.programsAfter - r.programsBefore} ${Math.round(r.ms)}ms${r.timedOut ? ' capped' : ''}`),
+          () => (warmNote = 'failed'),
+        )
+        .finally(() => {
+          if (unmounted) return;
+          painted = true;
+          onWarming?.(false);
+          runLoop();
+        });
     };
+    onWarming?.(true);
     if (coast.l2) {
       // The L2 transfer view loads only for the flight that needs it (/fly's route budget).
       const l2 = coast.l2;
@@ -259,6 +284,8 @@
   }
 
   onDestroy(() => {
+    unmounted = true;
+    onWarming?.(false);
     animLoop?.cleanup();
     layerStops.forEach((stop) => stop?.());
     ar?.dispose();
@@ -266,8 +293,8 @@
   });
 </script>
 
-<div class="coast" class:hud-hidden={hudHidden} data-testid="coast-scene">
-  <div class="canvas" bind:this={container}></div>
+<div class="coast" class:hud-hidden={hudHidden} data-testid="coast-scene" data-warm={warmNote}>
+  <div class="canvas" class:unpainted={!painted} bind:this={container}></div>
   {#if beatEvent?.note}
     <p class="beat-caption" data-testid="coast-beat-caption">
       {#if beatEvent.label}<b>{beatEvent.label}</b>{/if}
@@ -295,11 +322,6 @@
 
   {#if !hudHidden}
     <div class="hud">
-      <!-- 2026 HUD frame — thin corner brackets, no panel. -->
-      <span class="frame tl"></span>
-      <span class="frame tr"></span>
-      <span class="frame bl"></span>
-      <span class="frame br"></span>
       <div class="title">
         <span class="phase"
           ><span class="live-dot"></span>{coast.l2
@@ -449,10 +471,11 @@
       <div class="controls">
         <Chip
           kind="action"
+          active={!playing}
           onclick={() => (playing = !playing)}
           aria-label={playing ? m.fly_pause() : m.fly_play()}
         >
-          {playing ? '❚❚' : '▶'}
+          {#snippet icon()}<PlayPauseIcon {playing} />{/snippet}
         </Chip>
         {#if onToggleHud}
           <Chip kind="action" onclick={onToggleHud} aria-label={m.coast_hide_hud()}>HUD</Chip>
@@ -477,6 +500,9 @@
   .canvas {
     width: 100%;
     height: 100%;
+  }
+  .canvas.unpainted {
+    opacity: 0;
   }
   /* Coast camera-debug overlay (?debug=1). */
   .cam-debug {
@@ -577,7 +603,7 @@
     font-size: 0.72rem;
     letter-spacing: 0.08em;
   }
-  /* Readout stack — hairline accent rail on the right, no panel. */
+  /* Readout stack — no panel, no rail. */
   .readouts {
     position: absolute;
     top: 1.1rem;
@@ -585,8 +611,6 @@
     display: grid;
     gap: 0.4rem;
     text-align: right;
-    padding-right: 0.7rem;
-    border-right: 1px solid color-mix(in srgb, var(--color-state) 35%, transparent);
   }
   .ro.note {
     max-width: 16rem;
@@ -613,38 +637,6 @@
   .ro.rev .v {
     color: var(--color-state);
     font-weight: 600;
-  }
-  /* 2026 corner-bracket frame — thin blue L's, no fill. */
-  .frame {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    border: 1px solid color-mix(in srgb, var(--color-state) 40%, transparent);
-    pointer-events: none;
-  }
-  .frame.tl {
-    top: 0.7rem;
-    left: 0.7rem;
-    border-right: none;
-    border-bottom: none;
-  }
-  .frame.tr {
-    top: 0.7rem;
-    right: 0.7rem;
-    border-left: none;
-    border-bottom: none;
-  }
-  .frame.bl {
-    bottom: 0.7rem;
-    left: 0.7rem;
-    border-right: none;
-    border-top: none;
-  }
-  .frame.br {
-    bottom: 0.7rem;
-    right: 0.7rem;
-    border-left: none;
-    border-top: none;
   }
   .scrub {
     position: absolute;

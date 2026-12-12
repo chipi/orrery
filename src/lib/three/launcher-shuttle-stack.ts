@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { heroWhite, heroDark, heroMetal } from './hero-materials';
 import { stringerRoughness } from './launcher-detail';
+import { mergeStatic } from './merge-static';
 import type { LauncherLook, LauncherModel, StackOrbiter } from './launcher-models';
 import type { OrbiterLook } from './showcase/orbiter-stance';
 
@@ -8,7 +9,7 @@ import type { OrbiterLook } from './showcase/orbiter-stance';
  * Space Shuttle (space-shuttle-stack), from the HAER measured drawings: TX-116 sheet 3 (the full
  * stack, dimensioned: 56.40 m, the tank 46.69 m, SRB centres 6.36 m off the tank's axis) and
  * TX-116-K sheet 3 (the SRB: 45.72 m, 12'-2" case, 17'-4" aft skirt, 12'-5" nozzle exit). Read
- * at 32.74 px/m (docs/wip/2026-11-27-haer-drawing-sources.md). Authored in metres, y up from the
+ * at 32.74 px/m (docs/research/sources/2026-11-27-haer-drawing-sources.md). Authored in metres, y up from the
  * SRB nozzle exits, then scaled to `vehLen`. The ET is the `booster` (dropped at MECO), the SRBs
  * the strap-ons (jettisoned at ~124 s), the orbiter the `upperStage`: the HAER orbiter
  * (showcase/winged.ts) once preloadLauncherModel has loaded it, else a coarse stand-in. Its own
@@ -201,11 +202,13 @@ export function buildShuttleStack(
 
   // ── Two SRBs (the strap-ons), centres 6.36 m off the tank's axis on ±x.
   const strapOnGroup = new THREE.Group();
+  const srbParts: THREE.Group[] = [];
   for (const sx of [-1, 1]) {
     const srb = new THREE.Group();
     srb.position.set(sx * 6.36 * s, 0, 0);
     const m = metres();
     srb.add(m);
+    srbParts.push(m);
     m.add(lathe(SRB_PROFILE, white));
     for (const y of SRB_JOINTS) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(1.885, 0.035, 6, 48), metal);
@@ -306,5 +309,9 @@ export function buildShuttleStack(
     // The tank parts from the orbiter's belly, between the tank wall and the belly (4.2 and 5.45 m
     // off the tank's axis), at mid-orbiter.
     stageSepAt: [0, (ORBITER_Y + 18) * s, 4.8 * s],
+    // Merged inside the groups no flame is added to; the orbiter's gear and doors stay pinned.
+    settle: () => {
+      for (const part of [et, ...srbParts, og]) mergeStatic(part, { intoPinned: true });
+    },
   };
 }

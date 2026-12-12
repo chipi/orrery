@@ -1,0 +1,52 @@
+[
+  {
+    "loc": "nl",
+    "term": "burn",
+    "find": "klaar is met de motorbrand",
+    "replace": "klaar is met de motorontsteking"
+  },
+  {
+    "loc": "nl",
+    "term": "burn",
+    "find": "tijdens de brand toeneemt",
+    "replace": "tijdens de brandperiode toeneemt"
+  },
+  {
+    "loc": "nl",
+    "term": "propellant",
+    "find": "terwijl ze drijfgas verbrandt",
+    "replace": "terwijl ze drijfstof verbrandt"
+  },
+  {
+    "loc": "nl",
+    "term": "propellant",
+    "find": "omdat ze drijfgas uitstoot",
+    "replace": "omdat ze drijfstof uitstoot"
+  },
+  { "loc": "hi", "term": "burn", "find": "अपना इंजन बर्न पूरा", "replace": "अपना इंजन दहन पूरा" },
+  { "loc": "hi", "term": "burn", "find": "बर्न के दौरान", "replace": "दहन के दौरान" },
+  {
+    "loc": "zh-CN",
+    "term": "burn",
+    "find": "会在燃烧过程中不断增大",
+    "replace": "会在发动机工作过程中不断增大"
+  },
+  {
+    "loc": "de",
+    "term": "burn",
+    "find": "im Verlauf des Brennvorgangs steigt",
+    "replace": "im Verlauf der Zündung steigt"
+  },
+  {
+    "loc": "ar",
+    "term": "propellant",
+    "find": "كلما احترق وقوده،",
+    "replace": "كلما احترق وقوده الدافع،"
+  },
+  {
+    "loc": "ar",
+    "term": "propellant",
+    "find": "لأنه يقذف وقوده.",
+    "replace": "لأنه يقذف وقوده الدافع."
+  }
+]

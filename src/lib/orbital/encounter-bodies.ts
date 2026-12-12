@@ -6,7 +6,7 @@
  * trajectory puts the encounter, just off its track at the event's peak, and
  * composes it with an existing small-body preset (flyby review call 1).
  *
- * A moon (Voyager 1 at Titan) is the exception: near its planet the ship's track runs inside the
+ * A moon (Voyager 1 at Titan, Voyager 2 at Triton) is the exception: near its planet the ship's track runs inside the
  * planet's drawn size, so the moon sits on its ring in the moon layer instead, round, and the
  * ship passes it on a drawn pass.
  */
@@ -28,6 +28,9 @@ export interface EncounterBody {
   moonOf?: { parent: 'jupiter' | 'saturn' | 'uranus' | 'neptune'; orbitUnits: number };
   /** A body under thick air: the colour of the haze that softens its limb and terminator. */
   haze?: number;
+  /** A moon of the body, drawn beside it: its radius and its distance from the body's centre, in
+   *  the body's own `size`. */
+  companion?: { size: number; distance: number };
 }
 
 export const ENCOUNTER_BODIES: readonly EncounterBody[] = [
@@ -46,6 +49,9 @@ export const ENCOUNTER_BODIES: readonly EncounterBody[] = [
     color: 0x9a8e7f,
     stretch: 2.3,
     standIn: 'donaldjohanson',
+    // Dactyl, about 1.5 km across against Ida's 60 km (Galileo End of Mission press kit), drawn
+    // larger than to scale to be seen, and nearer than its real orbit.
+    companion: { size: 0.12, distance: 2.2 },
   },
   {
     id: 'mathilde',
@@ -99,6 +105,16 @@ export const ENCOUNTER_BODIES: readonly EncounterBody[] = [
     moonOf: { parent: 'saturn', orbitUnits: 14 },
     // The orange haze Voyager 1 saw, extending hundreds of km above the surface: no hard edge.
     haze: 0xd8a45e,
+  },
+  {
+    // 2,707 km, about half Titan: on Triton's ring in the Neptune moon layer, composed like Titan.
+    id: 'triton',
+    label: /^triton\b.*\bflyby\b/i,
+    size: 0.55,
+    color: 0xcdbba6,
+    stretch: 1,
+    standIn: 'mercury',
+    moonOf: { parent: 'neptune', orbitUnits: 8 },
   },
 ];
 

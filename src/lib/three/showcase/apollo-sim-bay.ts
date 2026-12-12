@@ -34,7 +34,7 @@
  *    https://ntrs.nasa.gov/citations/19730010141), which the Mission Report's anomaly section
  *    (14.1.6, the mass-spectrometer boom "1 foot 10 inches shorter") agrees with. Its appendix
  *    A.4.2 ("25-foot" and "24-foot" booms) and the press kits round both down; the boom engineers'
- *    figures stand (docs/wip/2026-11-25-sim-bay-sourced.md).
+ *    figures stand (docs/research/sources/2026-11-25-sim-bay-sourced.md).
  *  - Inside surfaces coated with a paint of absorptivity/emissivity 0.3/0.85 (light), beams and
  *    their faces 0.05/0.4 (bright metal); "protective covers and thermal blankets" over the
  *    instruments, in the photographs dark crinkled mylar over the cameras, white painted boxes for

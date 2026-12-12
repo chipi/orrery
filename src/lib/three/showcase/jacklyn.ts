@@ -2,7 +2,7 @@
  * Blue Origin's landing platform vessel Jacklyn (LPV1), real metres, deck top at y = 0,
  * long axis along x, bow at +x, deckhouse row at the stern (-x).
  *
- * Sourced (docs/wip/2026-11-24-booster-landings-sourced.md; Wikipedia "Jacklyn (LPV1)"; Universe Today):
+ * Sourced (docs/research/sources/2026-11-24-booster-landings-sourced.md; Wikipedia "Jacklyn (LPV1)"; Universe Today):
  * 115.9 m long, 45.72 m beam, 6.7 m depth; an UNPOWERED flat barge (towed: no thrusters, no bridge);
  * autonomous systems; a recovery ROV that connects to the booster's aft.
  *

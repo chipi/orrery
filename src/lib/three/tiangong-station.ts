@@ -1,12 +1,12 @@
 /**
  * Tiangong, the one model of the station: the /tiangong page, its AR replay and the /fly dockings
  * all draw this (operator decision 19; the station level-of-detail standard,
- * docs/wip/2026-11-27-station-lod-standard.md). Built in metres and drawn as of a date: Tianhe
+ * docs/research/sources/2026-11-27-station-lod-standard.md). Built in metres and drawn as of a date: Tianhe
  * from its launch, Wentian and Mengtian on the lateral ports from their transpositions, the
  * visiting craft on the ports they took. Each module is merged to a few meshes by
  * `merge-static.ts`, with its own materials (the selection highlight writes a material's emissive).
  *
- * Sourced (docs/wip/2026-11-27-tiangong-model-sourced.md): Tianhe 16.6 m long and 4.2 m across,
+ * Sourced (docs/research/sources/2026-11-27-tiangong-model-sourced.md): Tianhe 16.6 m long and 4.2 m across,
  * its node a sphere 2.8 m across, the node then the small and large sections of the living cabin,
  * the resource cabin aft, the 0.8 m passage; each Tianhe wing 67 m2; Wentian and Mengtian 17.9 m
  * long and 4.2 m across, Wentian on the starboard lateral port (2022-09-30), Mengtian on the port

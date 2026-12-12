@@ -38,5 +38,12 @@
       "type": "info"
     }
   ],
-  "vehicle_stage": "etapas superiores IUS + PAM-S"
+  "vehicle_stage": "etapas superiores IUS + PAM-S",
+  "flight_events": [
+    {
+      "met": 2034.0088,
+      "label": "A través de la cola del cometa Hyakutake",
+      "description": "1996-05-01. La Ulysses atravesó la cola del cometa Hyakutake por casualidad: la cola de cometa más larga jamás registrada."
+    }
+  ]
 }

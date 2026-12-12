@@ -38,5 +38,12 @@
       "type": "info"
     }
   ],
-  "vehicle_stage": "IUS + PAM-S 상단"
+  "vehicle_stage": "IUS + PAM-S 상단",
+  "flight_events": [
+    {
+      "met": 2034.0088,
+      "label": "햐쿠타케 혜성의 꼬리를 통과",
+      "description": "1996-05-01. Ulysses는 우연히 햐쿠타케 혜성의 꼬리를 통과했다. 지금까지 기록된 가장 긴 혜성 꼬리였다."
+    }
+  ]
 }

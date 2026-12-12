@@ -4,7 +4,7 @@
 - **Date**: 2026-11-12 (proposed and decided)
 - **Decider**: the operator, 2026-11-12 — Q3 (rename the collector card to "Share"), Q6 (one slim fixed
   header bar), "a holistic solution across Explore, Worlds and landers", and the answers D1 to D4 and
-  O1 to O8 of `docs/wip/2026-11-12-slice-B1-brief.md` §0a and §11, all approved as recommended
+  O1 to O8 of the slice B1 briefa and §11, all approved as recommended
 - **Answers**: P3, P4, P5, EP4, MI4; slice B1
 - **Changes**: `src/lib/components/Panel.svelte` (the bar), `PanelActions.svelte` (new),
   `src/lib/styles/panel-tabs.css` (hero), the seven action-carrying panels (`PlanetPanel`,
@@ -95,5 +95,4 @@ gone on touch too.
 
 ## Verification
 
-`tests/e2e/panel-shell.spec.ts`, the `chip.spec.ts` sweep, and the slice's check script
-(`docs/wip/2026-11-12-slice-B1-brief.md` §12).
+`tests/e2e/panel-shell.spec.ts`, the `chip.spec.ts` sweep, and the slice's check script.

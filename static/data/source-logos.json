@@ -20,7 +20,6 @@
       "name": "Amazon",
       "kind": "private-operator",
       "url": "https://www.aboutamazon.com/news/innovation-at-amazon/what-is-amazon-project-kuiper",
-      "logo_path": "/logos/amazon.svg",
       "license_summary": "Outbound reference links only; no Amazon copy or imagery is redistributed in-app. Project Kuiper operator."
     },
     {
@@ -42,7 +41,6 @@
       "name": "Arianespace",
       "kind": "private-operator",
       "url": "https://www.arianespace.com/",
-      "logo_path": "/logos/arianespace.svg",
       "license_summary": "Outbound reference links only; Ariane / Vega launch-service provider. Some launch imagery available via ESA under CC BY-SA 3.0 IGO."
     },
     {
@@ -50,7 +48,6 @@
       "name": "Agenzia Spaziale Italiana",
       "kind": "space-agency",
       "url": "https://www.asi.it/",
-      "logo_path": "/logos/asi.svg",
       "license_summary": "Italian Space Agency works under Italian government attribution; outbound reference links only. ASI partner contributions on Cassini-Huygens (high-gain antenna + radar) and BepiColombo."
     },
     {
@@ -58,7 +55,7 @@
       "name": "Astrobotic",
       "kind": "private-operator",
       "url": "https://www.astrobotic.com/",
-      "license_summary": "Astrobotic Technology: US lunar-lander company (Peregrine). \u00a9 Astrobotic; cited with attribution."
+      "license_summary": "Astrobotic Technology: US lunar-lander company (Peregrine). © Astrobotic; cited with attribution."
     },
     {
       "id": "astronautix",
@@ -72,7 +69,6 @@
       "name": "Axiom Space",
       "kind": "private-operator",
       "url": "https://www.axiomspace.com/",
-      "logo_path": "/logos/axiom-space.svg",
       "license_summary": "Outbound reference links only; commercial-LEO operator. AxEMU lunar EVA suit + private-astronaut Axiom Mission visits to the ISS."
     },
     {
@@ -80,7 +76,6 @@
       "name": "Blue Origin",
       "kind": "private-operator",
       "url": "https://www.blueorigin.com/",
-      "logo_path": "/logos/blue-origin.svg",
       "license_summary": "Mixed: official Blue Origin imagery used under CC BY-SA via Wikimedia Commons; partnership photographs taken by NASA staff are public domain (works of the U.S. Government)."
     },
     {
@@ -88,7 +83,6 @@
       "name": "Boeing",
       "kind": "private-operator",
       "url": "https://www.boeing.com/",
-      "logo_path": "/logos/boeing.svg",
       "license_summary": "Outbound reference links only; no Boeing copy or imagery is redistributed in-app."
     },
     {
@@ -145,7 +139,6 @@
       "name": "China National Space Administration",
       "kind": "space-agency",
       "url": "http://www.cnsa.gov.cn/",
-      "logo_path": "/logos/cnsa.svg",
       "license_summary": "Imagery commonly redistributed via Creative Commons CC BY-SA 4.0 on Wikimedia Commons; PRC government works on the official site are released for editorial reuse."
     },
     {
@@ -174,7 +167,6 @@
       "name": "Canadian Space Agency",
       "kind": "space-agency",
       "url": "https://www.asc-csa.gc.ca/",
-      "logo_path": "/logos/csa.svg",
       "license_summary": "Government of Canada works (CSA-NCO non-commercial reuse policy); editorial reuse with credit is permitted."
     },
     {
@@ -210,7 +202,6 @@
       "name": "European Space Agency",
       "kind": "space-agency",
       "url": "https://www.esa.int/",
-      "logo_path": "/logos/esa.svg",
       "license_summary": "Creative Commons CC BY-SA 3.0 IGO for most imagery; some material under CC BY 4.0 IGO. Logos under permissive ESA emblem terms."
     },
     {
@@ -232,7 +223,6 @@
       "name": "Eutelsat OneWeb",
       "kind": "private-operator",
       "url": "https://oneweb.net/",
-      "logo_path": "/logos/eutelsat-oneweb.svg",
       "license_summary": "Outbound reference links only; LEO broadband constellation operator (merger of UK OneWeb + French Eutelsat in 2023)."
     },
     {
@@ -289,7 +279,6 @@
       "name": "Intuitive Machines",
       "kind": "private-operator",
       "url": "https://www.intuitivemachines.com/",
-      "logo_path": "/logos/intuitive-machines.svg",
       "license_summary": "Outbound reference links only; NASA CLPS lunar-lander contractor (IM-1 Odysseus, IM-2 Athena, IM-3)."
     },
     {
@@ -311,7 +300,6 @@
       "name": "Iridium Communications",
       "kind": "private-operator",
       "url": "https://www.iridium.com/",
-      "logo_path": "/logos/iridium.svg",
       "license_summary": "Outbound reference links only; Iridium NEXT LEO comms constellation operator (75 satellites + spares, 2017+)."
     },
     {
@@ -319,7 +307,6 @@
       "name": "ispace",
       "kind": "private-operator",
       "url": "https://ispace-inc.com/",
-      "logo_path": "/logos/ispace.svg",
       "license_summary": "Outbound reference links only; Japanese commercial lunar-lander operator (HAKUTO-R series)."
     },
     {
@@ -327,7 +314,6 @@
       "name": "Indian Space Research Organisation",
       "kind": "space-agency",
       "url": "https://www.isro.gov.in/",
-      "logo_path": "/logos/isro.svg",
       "license_summary": "Government of India works (GODL-India) commonly redistributed under permissive terms; ISRO mission imagery is freely usable for editorial purposes with credit."
     },
     {
@@ -335,7 +321,6 @@
       "name": "Japan Aerospace Exploration Agency",
       "kind": "space-agency",
       "url": "https://global.jaxa.jp/",
-      "logo_path": "/logos/jaxa.svg",
       "license_summary": "Creative Commons CC BY 4.0 for most JAXA digital archive imagery; some assets under JAXA's editorial-reuse policy."
     },
     {
@@ -343,7 +328,6 @@
       "name": "JAXA · Kaguya TC (SELENE)",
       "kind": "research-institute",
       "url": "https://www.kaguya.jaxa.jp/",
-      "logo_path": "/logos/jaxa.svg",
       "license_summary": "Terrain Camera on JAXA's SELENE (Kaguya) lunar orbiter — ~6 m/px regional context for /moon landing zones (the CTX-equivalent layer). JAXA open-data policy; redistributed as USGS Astrogeology Analysis Ready Data. Attribute JAXA / SELENE (Kaguya) Terrain Camera."
     },
     {
@@ -400,7 +384,6 @@
       "name": "NASA",
       "kind": "space-agency",
       "url": "https://www.nasa.gov/",
-      "logo_path": "/logos/nasa.svg",
       "license_summary": "Public domain — works of the United States Government (17 U.S.C. § 105)."
     },
     {
@@ -408,7 +391,6 @@
       "name": "NASA · CTX — Murray Lab Mosaic (MRO)",
       "kind": "research-institute",
       "url": "https://murray-lab.caltech.edu/CTX/",
-      "logo_path": "/logos/nasa.svg",
       "license_summary": "CTX camera on Mars Reconnaissance Orbiter (NASA / JPL-Caltech / MSSS), blended into the Global CTX Mosaic by Caltech Murray Lab (Dickson et al. 2024, doi:10.1029/2024EA003555). Cite the mosaic paper."
     },
     {
@@ -416,7 +398,6 @@
       "name": "NASA · HiRISE (MRO)",
       "kind": "research-institute",
       "url": "https://www.uahirise.org/",
-      "logo_path": "/logos/nasa.svg",
       "license_summary": "HiRISE camera on Mars Reconnaissance Orbiter — NASA / JPL-Caltech / University of Arizona. Public domain (17 U.S.C. § 105); attribute the source."
     },
     {
@@ -424,7 +405,6 @@
       "name": "NASA · LROC NAC (LRO)",
       "kind": "research-institute",
       "url": "https://www.lroc.asu.edu/",
-      "logo_path": "/logos/nasa.svg",
       "license_summary": "Narrow Angle Camera on the Lunar Reconnaissance Orbiter — NASA / GSFC / Arizona State University. ~0.5-2 m/px detail imagery for /moon landing zones (the HiRISE-equivalent layer); per-site orthomosaics and map-projected photometric (SDPPHO) products via USGS Astrogeology and the ODE. Public domain (17 U.S.C. § 105); attribute NASA / GSFC / Arizona State University."
     },
     {
@@ -439,7 +419,6 @@
       "name": "NOAA",
       "kind": "space-agency",
       "url": "https://www.noaa.gov/",
-      "logo_path": "/logos/noaa.svg",
       "license_summary": "Public domain — works of the United States Government (17 U.S.C. § 105). NOAA imagery is freely usable with credit."
     },
     {
@@ -447,7 +426,6 @@
       "name": "Northrop Grumman",
       "kind": "private-operator",
       "url": "https://www.northropgrumman.com/space/",
-      "logo_path": "/logos/northrop-grumman.svg",
       "license_summary": "Outbound reference links only; Antares launcher + Cygnus cargo + SBIRS-HEO IR-sensor builder."
     },
     {
@@ -469,7 +447,6 @@
       "name": "Planet Labs PBC",
       "kind": "private-operator",
       "url": "https://www.planet.com/",
-      "logo_path": "/logos/planet-labs.svg",
       "license_summary": "Outbound reference links only; PlanetScope + SkySat daily-Earth-imaging constellation operator (~150 + 21 satellites)."
     },
     {
@@ -491,7 +468,6 @@
       "name": "Roscosmos",
       "kind": "space-agency",
       "url": "https://www.roscosmos.ru/",
-      "logo_path": "/logos/roscosmos.svg",
       "license_summary": "Imagery and Soviet-era space photographs are in the public domain in Russia (Article 1259, Russian Civil Code)."
     },
     {
@@ -513,7 +489,6 @@
       "name": "SES",
       "kind": "private-operator",
       "url": "https://www.ses.com/",
-      "logo_path": "/logos/ses.svg",
       "license_summary": "Outbound reference links only; Luxembourg-based GEO + MEO comms operator (O3b mPOWER + GEO fleet)."
     },
     {
@@ -521,7 +496,6 @@
       "name": "Sirius XM",
       "kind": "private-operator",
       "url": "https://www.siriusxm.com/",
-      "logo_path": "/logos/siriusxm.svg",
       "license_summary": "Outbound reference links only; US satellite-radio operator (Sirius FM Tundra-orbit + XM GEO fleet, merged 2008)."
     },
     {
@@ -557,7 +531,6 @@
       "name": "SpaceX",
       "kind": "private-operator",
       "url": "https://www.spacex.com/",
-      "logo_path": "/logos/spacex.svg",
       "license_summary": "SpaceX official launch and mission photos historically released as public domain (CC0); company logos under PD-trivial."
     },
     {
@@ -593,7 +566,6 @@
       "name": "MBRSC / UAE Space Agency",
       "kind": "space-agency",
       "url": "https://space.gov.ae/",
-      "logo_path": "/logos/uaesa.svg",
       "license_summary": "Creative Commons CC BY 4.0 for Mohammed bin Rashid Space Centre imagery (Hope Mars Mission, Rashid lunar rover)."
     },
     {
@@ -608,7 +580,6 @@
       "name": "U.S. Space Force",
       "kind": "space-agency",
       "url": "https://www.spaceforce.mil/",
-      "logo_path": "/logos/ussf.svg",
       "license_summary": "Public domain — works of the United States Government (17 U.S.C. § 105). Operates GPS (gps.gov), SBIRS-HEO, and the Cape Canaveral / Vandenberg launch ranges."
     },
     {
@@ -616,7 +587,6 @@
       "name": "United States Geological Survey",
       "kind": "space-agency",
       "url": "https://www.usgs.gov/",
-      "logo_path": "/logos/usgs.svg",
       "license_summary": "Public domain — works of the United States Government (17 U.S.C. § 105). USGS imagery + data freely usable with credit; co-operator of the Landsat Earth-observation constellation with NASA."
     },
     {
@@ -624,7 +594,6 @@
       "name": "Viasat",
       "kind": "private-operator",
       "url": "https://www.viasat.com/",
-      "logo_path": "/logos/viasat.svg",
       "license_summary": "Outbound reference links only; satellite-broadband operator + owner of Inmarsat (acquired 2023). Operates the Inmarsat GEO L-band + Ka-band fleet."
     },
     {
@@ -667,7 +636,6 @@
       "name": "USGS · NAIP aerial imagery",
       "kind": "research-institute",
       "url": "https://naip-usdaonline.hub.arcgis.com/",
-      "logo_path": "/logos/usgs.svg",
       "license_summary": "USDA/USGS National Agriculture Imagery Program aerial photography (~0.6 m/px) — the /earth launch-pad detail tier (#546). U.S. Government work, public domain; served via the USGS National Map ImageServer."
     },
     {
@@ -675,7 +643,6 @@
       "name": "Copernicus · Sentinel-2 (ESA)",
       "kind": "research-institute",
       "url": "https://sentinels.copernicus.eu/",
-      "logo_path": "/logos/esa.svg",
       "license_summary": "ESA/Copernicus Sentinel-2 true-colour imagery (10 m/px) — the /earth launch-pad regional tier (#546). Free use under the Copernicus Sentinel Data Terms with mandatory acknowledgement: Contains modified Copernicus Sentinel data."
     },
     {
@@ -1062,6 +1029,139 @@
       "kind": "media-platform",
       "url": "https://www.youtube.com/",
       "license_summary": "YouTube videos linked, never embedded or redistributed. Outbound reference links only; no YouTube copy is redistributed in-app."
+    },
+    {
+      "id": "dlr",
+      "name": "DLR (German Aerospace Center)",
+      "kind": "space-agency",
+      "url": "https://www.dlr.de/",
+      "license_summary": "Outbound reference links only; no DLR copy or imagery is redistributed in-app."
+    },
+    {
+      "id": "mpe",
+      "name": "Max Planck Institute for Extraterrestrial Physics (MPE)",
+      "kind": "research-institute",
+      "url": "https://www.mpe.mpg.de/",
+      "license_summary": "Outbound reference links only; no MPE copy or imagery is redistributed in-app."
+    },
+    {
+      "id": "uc-berkeley-ssl",
+      "name": "UC Berkeley Space Sciences Laboratory (ESCAPADE)",
+      "kind": "research-institute",
+      "url": "https://escapade.ssl.berkeley.edu/",
+      "license_summary": "Outbound reference links only; no UC Berkeley SSL copy or imagery is redistributed in-app."
+    },
+    {
+      "id": "isar-aerospace",
+      "name": "Isar Aerospace",
+      "kind": "private-operator",
+      "url": "https://isaraerospace.com/",
+      "license_summary": "Outbound reference links only; no Isar Aerospace copy or imagery is redistributed in-app. Spectrum launch vehicle operator."
+    },
+    {
+      "id": "hyimpulse",
+      "name": "HyImpulse Technologies",
+      "kind": "private-operator",
+      "url": "https://hyimpulse.de/",
+      "license_summary": "Outbound reference links only; no HyImpulse copy or imagery is redistributed in-app."
+    },
+    {
+      "id": "iceye",
+      "name": "ICEYE",
+      "kind": "private-operator",
+      "url": "https://www.iceye.com/",
+      "license_summary": "Outbound reference links only; no ICEYE copy or imagery is redistributed in-app."
+    },
+    {
+      "id": "avio",
+      "name": "Avio",
+      "kind": "private-operator",
+      "url": "https://www.avio.com/",
+      "license_summary": "Outbound reference links only; no Avio copy or imagery is redistributed in-app. Vega-C launch vehicle manufacturer."
+    },
+    {
+      "id": "spacefacts",
+      "name": "Spacefacts",
+      "kind": "encyclopedic",
+      "url": "https://spacefacts.de/",
+      "license_summary": "Reference site for crewed spaceflight missions. Cited as a source of facts; no Spacefacts copy is redistributed in-app."
+    },
+    {
+      "id": "orbital-focus",
+      "name": "Orbital Focus",
+      "kind": "encyclopedic",
+      "url": "https://orbitalfocus.uk/",
+      "license_summary": "Enthusiast reference site on spaceflight history. Cited as a source of facts; no Orbital Focus copy is redistributed in-app."
+    },
+    {
+      "id": "buran-ru",
+      "name": "Buran.ru",
+      "kind": "encyclopedic",
+      "url": "http://www.buran.ru/",
+      "license_summary": "Reference site on the Buran programme. Cited as a source of facts; no Buran.ru copy is redistributed in-app."
+    },
+    {
+      "id": "eoportal",
+      "name": "eoPortal",
+      "kind": "encyclopedic",
+      "url": "https://eoportal.org/",
+      "license_summary": "Earth-observation mission reference database. Cited as a source of facts; no eoPortal copy is redistributed in-app."
+    },
+    {
+      "id": "discmaster-textfiles",
+      "name": "DiscMaster (textfiles.com)",
+      "kind": "encyclopedic",
+      "url": "https://discmaster.textfiles.com/",
+      "license_summary": "Archive mirror of vintage CD-ROM contents. Outbound reference links only; nothing is redistributed in-app."
+    },
+    {
+      "id": "european-spaceflight",
+      "name": "European Spaceflight",
+      "kind": "media-platform",
+      "url": "https://europeanspaceflight.com/",
+      "license_summary": "European Spaceflight - space news. Outbound reference links only; no copy is redistributed in-app."
+    },
+    {
+      "id": "people-daily",
+      "name": "People's Daily Online",
+      "kind": "media-platform",
+      "url": "https://en.people.cn/",
+      "license_summary": "People's Daily Online (English) - news. Outbound reference links only; no copy is redistributed in-app."
+    },
+    {
+      "id": "china-daily",
+      "name": "China Daily",
+      "kind": "media-platform",
+      "url": "https://www.chinadaily.com.cn/",
+      "license_summary": "China Daily - news. Outbound reference links only; no copy is redistributed in-app."
+    },
+    {
+      "id": "astronomy-magazine",
+      "name": "Astronomy Magazine",
+      "kind": "media-platform",
+      "url": "https://www.astronomy.com/",
+      "license_summary": "Astronomy Magazine - science news. Outbound reference links only; no copy is redistributed in-app."
+    },
+    {
+      "id": "startbase",
+      "name": "STARTBASE",
+      "kind": "media-platform",
+      "url": "https://www.startbase.com/",
+      "license_summary": "STARTBASE - startup news. Outbound reference links only; no copy is redistributed in-app."
+    },
+    {
+      "id": "australian-defence-magazine",
+      "name": "Australian Defence Magazine",
+      "kind": "media-platform",
+      "url": "https://www.australiandefence.com.au/",
+      "license_summary": "Australian Defence Magazine - defence news. Outbound reference links only; no copy is redistributed in-app."
+    },
+    {
+      "id": "advanced-television",
+      "name": "Advanced Television",
+      "kind": "media-platform",
+      "url": "https://www.advanced-television.com/",
+      "license_summary": "Advanced Television - broadcast and satellite news. Outbound reference links only; no copy is redistributed in-app."
     }
   ]
 }

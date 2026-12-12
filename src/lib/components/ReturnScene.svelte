@@ -168,7 +168,19 @@
       // must not freeze it on the first frame (the coast does the same).
       reducedMotion: () => false,
     });
-    loop.start();
+    // The first frame is drawn only once every program it can need is linked (RFC-042).
+    void ar!
+      .warm()
+      .then(
+        (r) =>
+          (warmNote = `${r.mode} ${r.programsAfter - r.programsBefore} ${Math.round(r.ms)}ms${r.timedOut ? ' capped' : ''}`),
+        () => (warmNote = 'failed'),
+      )
+      .finally(() => {
+        if (gone) return;
+        painted = true;
+        loop?.start();
+      });
     const onResize = () => ar?.resize();
     window.addEventListener('resize', onResize);
     return () => {
@@ -178,7 +190,14 @@
     };
   }
 
+  /** Transparent until the warm-up has linked every program (RFC-042). */
+  let painted = $state(false);
+  /** The warm-up's outcome (data-warm), for the debug tab and the e2e guard. */
+  let warmNote = $state('pending');
+  let gone = false;
+
   onDestroy(() => {
+    gone = true;
     loop?.cleanup();
     scene?.dispose();
     ar?.dispose();
@@ -192,7 +211,13 @@
   role="region"
   aria-label={m.fly_return_title()}
 >
-  <div class="stage" class:tv bind:this={container}></div>
+  <div
+    class="stage"
+    class:tv
+    class:unpainted={!painted}
+    data-warm={warmNote}
+    bind:this={container}
+  ></div>
   {#if tv}
     <!-- The GCTA's colour came from a field-sequential camera: red and blue fields a little apart,
          so moving edges fringe. A soft lens and coarse lines; the 4:3 frame on a landscape screen. -->
@@ -266,6 +291,9 @@
 </div>
 
 <style>
+  .stage.unpainted {
+    opacity: 0;
+  }
   .return {
     position: fixed;
     inset: 0;

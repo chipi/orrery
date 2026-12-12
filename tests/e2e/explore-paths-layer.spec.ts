@@ -77,7 +77,7 @@ test.describe('/explore — PATHS layer', () => {
       await expect(chip).toBeVisible();
       await expect(chip).toHaveAttribute('aria-pressed', 'true');
     } else {
-      const chip = page.locator('[data-testid="layer-paths"]');
+      const chip = page.getByTestId('explore-missions-tab');
       await expect(chip).toBeVisible();
       // Default OFF per #306 — the layer ships hidden so the wide-zoom view
       // stays uncluttered for new users.
@@ -143,7 +143,7 @@ test.describe('/explore — PATHS layer', () => {
     // On mobile, scope to .mdg-body to avoid dual-render strict mode violation.
     const selector = isMobile
       ? '.mdg-body [data-testid="layer-paths"]'
-      : '[data-testid="layer-paths"]';
+      : '[data-testid="explore-missions-tab"]';
     const chip = page.locator(selector);
     await expect(chip).toBeVisible();
     await expect(chip).toHaveAttribute('aria-pressed', 'true', { timeout: 5_000 });

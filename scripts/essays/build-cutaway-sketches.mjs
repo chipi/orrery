@@ -9,7 +9,7 @@
  * base; strap-on boosters + fairing/payload where the vehicle has them.
  *
  * Run: node scripts/essays/build-cutaway-sketches.mjs [id ...]
- * Outputs: docs/wip/essay-diagram-sources/launcher-cutaways/{id}.svg (+ .png)
+ * Outputs: docs/diagram-sources/launcher-cutaways/{id}.svg (+ .png)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,7 +19,7 @@ import { ENGINE_REGISTRY } from '../../src/lib/physics/propulsion/engine-registr
 import { EXPLODED_SPECS } from '../anatomy/exploded-specs.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
-const OUT = path.join(ROOT, 'docs', 'wip', 'essay-diagram-sources', 'launcher-cutaways');
+const OUT = path.join(ROOT, 'docs', 'diagram-sources', 'launcher-cutaways');
 fs.mkdirSync(OUT, { recursive: true });
 
 const BG = '#0a0e18';

@@ -7,11 +7,14 @@ import {
   FLYBY_OFFSET_FRACTION,
   flyDestinationOf,
   flyHudTargetAt,
+  flyPathDays,
   landingDay,
+  orbitInsertionDay,
   type MissionApplyDefaults,
   type TrajectoryOverride,
 } from './fly-mission-apply';
 import { ARC_STEPS } from './fly-moon-arc';
+import { FLYBY_SLOWMO_TO_DAYS } from '$lib/orbital/flyby-shot-schedule';
 import {
   destinationPos,
   earthPos,
@@ -732,6 +735,23 @@ describe('landingDay', () => {
     } as Partial<Mission>);
     const t = computeMissionApply(late, DEFAULTS).timeline;
     expect(landingDay(late, t, 'moon')).toBe(t.arr_day);
+    // An orbiter whose film runs on in orbit burns on its own beat, not at the film's end.
+    const juno = {
+      id: 'juno',
+      flight: {
+        events: [
+          { met_days: 0, type: 'launch' },
+          { met_days: 794, type: 'flyby' },
+          { met_days: 1796, type: 'edl_or_oi' },
+        ],
+      },
+    };
+    expect(orbitInsertionDay(juno as never, t)).toBeCloseTo(t.dep_day + 1795.4535, 6);
+    expect(orbitInsertionDay({ id: 'maven', flight: { events: [] } } as never, t)).toBe(t.arr_day);
+    // A probe inside a film that runs on lands on its own day, not at the end (Galileo, Huygens).
+    expect(landingDay({ id: 'galileo', flight: { events: [] } } as never, t, 'jupiter')).toBe(
+      Math.min(t.dep_day + 2241.2158, t.arr_day),
+    );
   });
 });
 
@@ -805,7 +825,11 @@ describe('a sample return stays at its target until it leaves', () => {
       readFileSync('static/data/fly-trajectories/giotto.json', 'utf8'),
     ).waypoints;
     const r = computeMissionApply(m, DEFAULTS, { waypoints });
-    expect(r.timeline.arr_day - r.timeline.dep_day).toBe(2565);
+    // The film runs on through the Grigg-Skjellerup beat's slow passage (flight-beats.ts).
+    expect(r.timeline.arr_day - r.timeline.dep_day).toBeCloseTo(
+      2565.1713 + FLYBY_SLOWMO_TO_DAYS,
+      6,
+    );
     const d0 = r.timeline.dep_day;
     const halley = destinationPos(d0 + 255, 'halley');
     const atHalley = at(r, 255).pos;
@@ -824,16 +848,35 @@ describe('a sample return stays at its target until it leaves', () => {
 
   it('New Horizons flies on past Pluto to Arrokoth, Vega 1 and 2 past Venus to Halley', async () => {
     const { readFileSync } = await import('node:fs');
-    for (const [path, id, first, firstMet, last, lastMet, tol] of [
-      ['pluto/new-horizons', 'new-horizons', 'pluto', 3463, 'arrokoth', 4730, 0.05],
-      ['venus/vega-1', 'vega-1', 'venus', 178, 'halley', 446, 0.35 / 80],
-      ['venus/vega-2', 'vega-2', 'venus', 176, 'halley', 443, 0.35 / 80],
+    // Vega 1's and New Horizons' films run on through their last flyby beat's slow passage.
+    for (const [path, id, first, firstMet, last, lastMet, tol, end] of [
+      [
+        'pluto/new-horizons',
+        'new-horizons',
+        'pluto',
+        3463,
+        'arrokoth',
+        4730,
+        0.05,
+        4729.4396 + FLYBY_SLOWMO_TO_DAYS,
+      ],
+      [
+        'venus/vega-1',
+        'vega-1',
+        'venus',
+        178,
+        'halley',
+        446,
+        0.35 / 80,
+        445.9192 + FLYBY_SLOWMO_TO_DAYS,
+      ],
+      ['venus/vega-2', 'vega-2', 'venus', 176, 'halley', 443, 0.35 / 80, 443],
     ] as const) {
       const waypoints = JSON.parse(
         readFileSync(`static/data/fly-trajectories/${id}.json`, 'utf8'),
       ).waypoints;
       const r = computeMissionApply(await load(path), DEFAULTS, { waypoints });
-      expect(r.timeline.arr_day - r.timeline.dep_day).toBe(lastMet);
+      expect(r.timeline.arr_day - r.timeline.dep_day).toBeCloseTo(end, 6);
       const d0 = r.timeline.dep_day;
       for (const [body, met] of [
         [first, firstMet],
@@ -864,5 +907,54 @@ describe('a sample return stays at its target until it leaves', () => {
     const r = computeMissionApply(makeMission({ round_trip: true, transit_days: 100 }), DEFAULTS);
     expect(r.timeline.ret_day).toBeUndefined();
     expect(at(r, 150).phase).toBe('return');
+  });
+});
+
+describe('flyPathDays', () => {
+  const ev = (met_days: number, type: string) => ({ met_days, type, label: '' });
+  it('holds a path that ends on a flyby beat past its slow passage, so the fade misses the hero', () => {
+    // Pioneer 11: Saturn at 16:31 UT on its arrival day; the film must not end at closest approach.
+    const days = flyPathDays({
+      id: 'pioneer-11',
+      transit_days: 2339,
+      flight: { events: [ev(606.1326, 'flyby'), ev(2339.5972, 'flyby')] },
+    } as never);
+    expect(days).toBeGreaterThan(2339.5972 + 10);
+  });
+  it('a path that ends on a milestone beat runs through the beat, so it plays before the fade', () => {
+    const days = flyPathDays({
+      id: 'pioneer-10',
+      transit_days: 641,
+      flight: { events: [ev(641.0256, 'flyby'), ev(4119.4243, 'milestone')] },
+    } as never);
+    // The milestone holds 40 days, a third before its moment.
+    expect(days).toBeCloseTo(4119.4243 + 80 / 3, 6);
+  });
+  it("every run-on path's data reaches the day its film ends, so no path is stretched in time", async () => {
+    // The ship runs the path's samples over flyPathDays: data that ends earlier is stretched over
+    // the gap, and every flyby lands late (Giotto at Grigg-Skjellerup, 18 days).
+    const { readFileSync, readdirSync } = await import('node:fs');
+    const { parseWaypointDateToMet } = await import('$lib/trajectory-spline');
+    const short: string[] = [];
+    for (const dir of readdirSync('static/data/missions')) {
+      if (dir.endsWith('.json')) continue;
+      for (const f of readdirSync(`static/data/missions/${dir}`)) {
+        const m = JSON.parse(readFileSync(`static/data/missions/${dir}/${f}`, 'utf8')) as Mission;
+        const path = `static/data/fly-trajectories/${m.id}.json`;
+        const days = flyPathDays(m);
+        if (days <= (m.transit_days ?? 0)) continue;
+        let wps: { date: string }[];
+        try {
+          wps = JSON.parse(readFileSync(path, 'utf8')).waypoints;
+        } catch {
+          continue;
+        }
+        const last = Math.max(...wps.map((w) => parseWaypointDateToMet(w.date, m.departure_date!)));
+        // A sample step (at most 10 days) short is the data's own spacing.
+        if (last < days - 10)
+          short.push(`${m.id}: data to ${last.toFixed(1)}, film to ${days.toFixed(1)}`);
+      }
+    }
+    expect(short).toEqual([]);
   });
 });

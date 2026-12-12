@@ -6,7 +6,7 @@
  * the planets; no /fleet entry, so no SHOWCASE export (as msl-edl.ts).
  *
  * Metres, upright as on the launcher, base on y = 0. Sizes and their sources, and which are
- * estimates, are in docs/wip/2026-11-27-w5-cruise-sourced.md.
+ * estimates, are in docs/research/sources/2026-11-27-w5-cruise-sourced.md.
  */
 import * as THREE from 'three';
 import { add, box, crinkle, lathe, mat, strut, type Mat } from './kit';

@@ -110,7 +110,7 @@
     margin: 0 0 6px;
   }
   .caption {
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-size: var(--size-caption);
     color: rgba(255, 255, 255, 0.7);
     font-style: italic; /* a1-keep: caption */

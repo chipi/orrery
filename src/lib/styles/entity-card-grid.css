@@ -155,6 +155,21 @@
 .entity-card-grid .card:hover .card-photo img {
   transform: scale(1.04);
 }
+/* A plain-box card whose photo opens a viewer (/patches): the photo is the button. */
+.entity-card-grid .card-photo-btn {
+  all: unset;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+.entity-card-grid .card-photo-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.entity-card-grid div.card .card-photo-btn:hover img {
+  transform: scale(1.04);
+}
 
 .entity-card-grid .card-status {
   font-family: var(--font-mono, 'Space Mono', monospace);
@@ -281,11 +296,11 @@
   line-clamp: 2;
   line-height: 1;
 }
-/* An essay (`editorial`): the same body height, the summary in the editorial serif on three lines
+/* An essay (`editorial`): the same body height, the summary in the reading face on three lines
    in place of the pills row. */
 .entity-card-grid .card-body.essay .card-first {
-  font-family: var(--font-editorial);
-  font-size: 15.5px;
+  font-family: var(--font-reading);
+  font-size: 14px;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.68);
   -webkit-line-clamp: 3;
@@ -314,6 +329,7 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 .entity-card-grid .card-extra a {
   color: inherit;
@@ -346,12 +362,15 @@
   font-size: 13px;
   color: rgba(255, 255, 255, 0.78);
 }
+/* One line of agencies: one that does not fit whole wraps below the clip and is not drawn (the title
+   lists them all), and a lone name too long for the card ends in an ellipsis, never cut mid-word. */
 .entity-card-grid .card-agencies {
   display: flex;
-  flex-wrap: nowrap;
-  gap: 12px;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 14px;
   margin: 0;
-  min-height: 14px;
+  block-size: 14px;
   overflow: hidden;
   font-family: var(--font-mono);
   font-size: var(--size-label);
@@ -365,7 +384,13 @@
   align-items: center;
   gap: 6px;
   min-width: 0;
+  max-width: 100%;
   white-space: nowrap;
+}
+.entity-card-grid .card-agency-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .entity-card-grid .card-agency i {
   flex: none;
@@ -394,8 +419,27 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* On a phone the two-column card is narrow (97 px of text at 360): the first pill ends in an ellipsis
+   if it alone is too wide, and a second pill that does not fit whole is not drawn (no "LA…" stub). */
+@media (max-width: 600px) {
+  .entity-card-grid .card-pills {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    block-size: 24px;
+  }
+  .entity-card-grid .card-pills > :first-child {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .entity-card-grid .card-pills > :not(:first-child) {
+    flex: none;
+  }
+}
 .entity-card-grid .card-first {
   margin: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   font-family: var(--font-mono);
   font-size: var(--size-label);
   line-height: 1.5;

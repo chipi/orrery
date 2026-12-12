@@ -3,7 +3,7 @@
 - **Status**: accepted
 - **Date**: 2026-11-11 (proposed and decided)
 - **Decider**: the operator — "I agree with all recommendations to 1-6" on the six slice A2
-  questions (`docs/wip/2026-11-11-ux-feedback-plan.md`, line starting "- A2 page shell
+  questions (the UX feedback plan, line starting "- A2 page shell
   (operator 2026-11-11"); inputs RP1 ("All pages share one style, vibe and standard approach. For
   fonts, Gallery is the best so far"), CR1, LI1, G1, G2, G5
 - **Answers**: RP1, CR1, LI1, G1, G2, G5; slice A2
@@ -17,7 +17,7 @@
 Before A2, 27 files drew 32 text pages with ten h1 sizes (28 px to 72 px), seven lead sizes
 (14–20 px), ten container widths (720–1400 px), centred headers on two pages and three pages
 (`/gallery`, `/patches`, `/sourcing`) that added the nav height on top of the sticky nav, so their
-title started about 64 px lower than everywhere else. Full inventory: `docs/wip/2026-11-11-slice-A2-brief.md` §1.
+title started about 64 px lower than everywhere else. Full inventory: the slice A2 brief
 
 ## Options
 

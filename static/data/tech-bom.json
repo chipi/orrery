@@ -3,7 +3,7 @@
   "specVersion": "1.5",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-04T23:37:29.214Z",
+    "timestamp": "2026-12-12T11:45:58.651Z",
     "tools": [
       {
         "vendor": "Orrery",
@@ -14,7 +14,7 @@
     "component": {
       "type": "application",
       "name": "orrery",
-      "version": "0.9.12",
+      "version": "0.9.13",
       "licenses": [
         {
           "license": {

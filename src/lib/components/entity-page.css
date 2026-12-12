@@ -142,6 +142,20 @@
 .entity .learn span {
   color: var(--color-text-label);
 }
+/* A phone: the label is its own line and the links a list under it, not a ragged wrapped row; on
+   touch each link is a 44 px row. */
+@media (max-width: 600px) {
+  .entity .learn {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+html[data-touch] .entity .learn a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
 .entity .actions {
   display: flex;
   flex-wrap: wrap;

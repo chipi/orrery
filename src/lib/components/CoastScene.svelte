@@ -35,6 +35,7 @@
     flightBeats,
   } from '$lib/fly/flight-beats';
   import type { L2TransferScene, L2CamDebug } from '$lib/three/fly-l2-transfer-scene';
+  import PlayPauseIcon from '$lib/components/icons/PlayPauseIcon.svelte';
 
   interface Props {
     coast: EarthOrbitCoast;
@@ -470,10 +471,11 @@
       <div class="controls">
         <Chip
           kind="action"
+          active={!playing}
           onclick={() => (playing = !playing)}
           aria-label={playing ? m.fly_pause() : m.fly_play()}
         >
-          {playing ? '❚❚' : '▶'}
+          {#snippet icon()}<PlayPauseIcon {playing} />{/snippet}
         </Chip>
         {#if onToggleHud}
           <Chip kind="action" onclick={onToggleHud} aria-label={m.coast_hide_hud()}>HUD</Chip>

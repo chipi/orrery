@@ -195,6 +195,7 @@
   import type { LocalizedScenario } from '$types/scenario';
   import * as m from '$lib/paraglide/messages';
   import Chip from '$lib/components/Chip.svelte';
+  import PlayPauseIcon from '$lib/components/icons/PlayPauseIcon.svelte';
   import ChipGroup from '$lib/components/ChipGroup.svelte';
   import { closesPopover } from '$lib/components/chip-nav';
   import { hudLabel } from '$lib/orbital/hud-labels';
@@ -2425,7 +2426,14 @@
     if (mk.seek.phase === 'ascent' && mk.seek.actT != null && showLaunch) launchT = mk.seek.actT;
     if (mk.seek.phase === 'descent' && mk.seek.actT != null && showDescent) descentT = mk.seek.actT;
   }
+  /** The play bar's chip reads as a film's: over the opening card the film has not started, so it
+   *  shows play and does what PROCEED does (it read "Pause" and paused the card's timer). */
+  const filmPlaying = $derived(isPlaying && !openingShown);
   function masterTogglePlay() {
+    if (openingShown) {
+      skipOpening();
+      return;
+    }
     if (showLaunch || showDescent) {
       isPlaying = !isPlaying;
       track('mission-play-toggle', { id: mission?.name ?? 'unknown', playing: isPlaying });
@@ -5197,14 +5205,16 @@
     class:launch-active={showLaunch || showCoast || showDescent}
     aria-label={m.fly_scrub_label()}
   >
+    <!-- Paused, the chip takes the accent: a stopped film says where to press. -->
     <Chip
       kind="action"
       class="ui-chip--sub"
+      active={!filmPlaying}
       data-audio-stage="fly-play"
       onclick={masterTogglePlay}
-      aria-label={isPlaying ? m.fly_pause() : m.fly_play()}
+      aria-label={filmPlaying ? m.fly_pause() : m.fly_play()}
     >
-      {#snippet icon()}{isPlaying ? '⏸' : '▶'}{/snippet}
+      {#snippet icon()}<PlayPauseIcon playing={filmPlaying} />{/snippet}
     </Chip>
     <div class="scrub-track-wrap" data-audio-stage="fly-timeline" bind:clientWidth={trackWidthPx}>
       <!-- Custom-styled track underneath the (transparent) native input.

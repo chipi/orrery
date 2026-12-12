@@ -13,6 +13,7 @@ import AudioWaveIcon from './AudioWaveIcon.svelte';
 import ScienceLensIcon from './ScienceLensIcon.svelte';
 import SettingsGearIcon from './SettingsGearIcon.svelte';
 import FullscreenIcon from './FullscreenIcon.svelte';
+import PlayPauseIcon from './PlayPauseIcon.svelte';
 import ConicIcon from './ConicIcon.svelte';
 import InfoChipIcon from './InfoChipIcon.svelte';
 import VehicleIcon from './VehicleIcon.svelte';
@@ -30,6 +31,7 @@ export {
   ScienceLensIcon,
   SettingsGearIcon,
   FullscreenIcon,
+  PlayPauseIcon,
   ConicIcon,
   InfoChipIcon,
   VehicleIcon,
@@ -117,6 +119,18 @@ export const ICON_SHOWCASE: IconShowcaseEntry[] = [
     variants: [
       { label: 'enter', props: { active: false, size: 24 } },
       { label: 'exit', props: { active: true, size: 24 } },
+    ],
+  },
+  {
+    id: 'play-pause',
+    label: 'Play / pause',
+    what: 'A solid triangle (paused: press to play) or two bars (playing: press to pause).',
+    where: 'Fly play bar',
+    route: '/fly',
+    component: PlayPauseIcon as Component<Record<string, unknown>>,
+    variants: [
+      { label: 'paused', props: { playing: false, size: 24 } },
+      { label: 'playing', props: { playing: true, size: 24 } },
     ],
   },
   {

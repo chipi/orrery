@@ -61,6 +61,12 @@ cached under `~/.cache/orrery` (`CATALOGUE_REFRESH=1` refetches).
 | rebuild the cislunar waypoints of Earth-orbit-raising Moon missions (Chandrayaan-1/-3, SLIM) from the published orbit tables in the mission JSON (`cislunar_profile.orbit_raising`, `lunar_orbits`, `waypoints_source`) | `npx tsx scripts/cislunar/generate-hybrid-waypoints.ts static/data/missions/moon/<id>.json` — then re-render the thumbnail, `node scripts/mobile/build-offline-manifest.mjs`, `npm run validate-data` |
 | the font its labels use | `scripts/assets/fonts/SpaceMono-Regular.ttf` + `OFL.txt` (SIL OFL 1.1; build-time only, node-canvas cannot read the site's woff2) |
 
+## Flight films — which tool, when
+
+| Question | Run |
+|---|---|
+| record whole /fly flights as 1920×1080 H.264 films (HUD on, from the launch press to the end; real time, so a film takes as long as its flight) | `npm run build && npx vite preview` in one shell, then `node scripts/record-flights.mjs <outDir> <id…>` or `… <outDir> --iconic` (every mission in `FLIGHT_BEATS`). Env `CAP_S` (default 700 s), `STILL_S` (default 60 s), `BASE`, `RENDERER=swiftshader` when the GPU cannot be used (the film then stutters). Each line it prints ends `end=<play-bar position>`: below 0.999 the cap or a stall stopped it early. Needs ffmpeg |
+
 ## Translations — which tool, when
 
 Every locale but en-US is a translation of `i18n-src/en-US/**` (content

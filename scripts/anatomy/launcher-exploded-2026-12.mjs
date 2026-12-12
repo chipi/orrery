@@ -5,7 +5,7 @@
  * reference (several of these rockets are too new for the model to know), and the label list
  * is closed, because open lists came back with invented and doubled labels.
  *
- * `node scripts/anatomy/launcher-exploded-2026-12.mjs [out.json]` writes the batch requests.
+ * `node scripts/anatomy/launcher-exploded-2026-12.mjs <out.json> [id…]` writes the batch requests.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { EXPLODED_SPECS } from './exploded-specs.mjs';
@@ -184,7 +184,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const reqs = Object.keys(EXPLODED)
     .filter((id) => !only.length || only.includes(id))
     .map(request);
-  const out = process.argv[2] ?? '/tmp/claude-1000/v5/batch-launchers.json';
+  const out = process.argv[2];
+  if (!out) {
+    console.error('usage: node scripts/anatomy/launcher-exploded-2026-12.mjs <out.json> [id…]');
+    process.exit(2);
+  }
   writeFileSync(out, JSON.stringify(reqs.map((r, index) => ({ index, params: r.params }))));
   for (const r of reqs) console.log(r.key, r.params.prompt.length);
   for (const r of reqs) console.log(`\n${r.key}\n${r.params.prompt}`);

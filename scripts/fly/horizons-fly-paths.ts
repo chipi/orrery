@@ -15,7 +15,7 @@
  * Craft Horizons does not carry (Mariner 10, Giotto, Vega 1 and 2, Hayabusa's outbound leg)
  * stay computed: scripts/generate-fly-trajectory.ts.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { bodyPosition } from '../../src/lib/physics/ephemeris/bodies';
 import { labelToPlanetId } from '../../src/lib/fly-mission-apply';
 import { dateToSimDay } from '../../src/lib/sim-day';
@@ -165,9 +165,14 @@ function bodyWaypoint(id: string, date: string, label: string): Waypoint {
 async function build(id: string, cmd: string): Promise<void> {
   const flyPath = `${OUT}/${id}.json`;
   const explorePath = `static/data/trajectories/${id}.json`;
-  const src: PathFile = JSON.parse(
-    readFileSync(existsSync(flyPath) ? flyPath : explorePath, 'utf8'),
-  );
+  // Read, not exists-then-read: the file can change between the check and the read.
+  let text: string;
+  try {
+    text = readFileSync(flyPath, 'utf8');
+  } catch {
+    text = readFileSync(explorePath, 'utf8');
+  }
+  const src: PathFile = JSON.parse(text);
   const events = src.waypoints
     // Encounters only: /explore's milestone labels ("Past Pluto orbit") name a body it never met.
     .filter(

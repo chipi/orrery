@@ -173,21 +173,23 @@ describe('warmShaders', () => {
     expect(getTarget()).toBe(prev);
   });
 
-  it('stops at the cap, reports it, and skips the hidden draw', async () => {
+  it('past the cap links the rest at once, reports it, and still draws hidden', async () => {
     const { renderer } = stubRenderer();
     let t = 0;
+    let slots = 0;
     let drew = false;
     const r = await warmShaders(renderer, scene().s, cam, {
       target: null,
       mode: 'sliced',
       capMs: 15,
       now: () => t,
-      nextSlot: () => ((t += 10), Promise.resolve()),
+      nextSlot: () => ((t += 10), slots++, Promise.resolve()),
       drawHidden: () => (drew = true),
     });
     expect(r.timedOut).toBe(true);
-    expect(r.programsAfter).toBe(2);
-    expect(drew).toBe(false);
+    expect(slots).toBe(2);
+    expect(r.programsAfter).toBe(3);
+    expect(drew).toBe(true);
   });
 
   it('off: touches nothing', async () => {

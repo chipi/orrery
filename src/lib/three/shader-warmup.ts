@@ -14,7 +14,8 @@
  * 3. Draw one frame through the real pipeline with every object shown, while the scene is still
  *    hidden from the viewer: clipped materials and the post passes get their keys only in a draw.
  *
- * Bounded by `capMs`: a slow device reveals the scene late, never blank for good.
+ * `capMs` bounds the sliced waiting: past it the rest is linked at once, with no slot between
+ * programs, and the hidden draw still runs, so a slow device reveals late but never links in view.
  */
 import type * as THREE from 'three';
 
@@ -109,10 +110,7 @@ export async function warmShaders(
   let timedOut = false;
   try {
     for (const o of objects) {
-      if (now() - t0 > capMs) {
-        timedOut = true;
-        break;
-      }
+      if (!timedOut && now() - t0 > capMs) timedOut = true;
       renderer.setRenderTarget(opts.target);
       const before = programCount(renderer);
       const materials = renderer.compile(o, camera, lightsFrom);
@@ -121,21 +119,22 @@ export async function warmShaders(
       for (const m of materials) {
         const p = programOf(renderer, m);
         if (!p) continue;
-        if (mode === 'sliced') p.getUniforms();
+        if (mode === 'sliced' || timedOut) p.getUniforms();
         // Asked once in this program's own slot: where the link is really synchronous (WebKit),
         // the first status query is what links it, and one poll over all of them would link the
         // lot in a single task.
         else if (!p.isReady()) pending.push(p);
       }
-      await nextSlot();
+      if (!timedOut) await nextSlot();
     }
+    // Past the cap the hidden draw below links whatever is still pending.
     while (!timedOut && pending.length) {
       for (let i = pending.length - 1; i >= 0; i--) if (pending[i].isReady()) pending.splice(i, 1);
       if (!pending.length) break;
       if (now() - t0 > capMs) timedOut = true;
       else await nextSlot();
     }
-    if (!timedOut && opts.drawHidden) {
+    if (opts.drawHidden) {
       const shown: THREE.Object3D[] = [];
       scene.traverse((o) => {
         if (!o.visible) {

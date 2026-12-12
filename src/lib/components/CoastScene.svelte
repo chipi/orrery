@@ -52,6 +52,9 @@
     events?: ReadonlyArray<{ met: number; label?: string; note?: string }>;
     /** Seconds from liftoff to orbit insertion: the coast starts there, the HUD's MET at liftoff. */
     insertMetS?: number;
+    /** True while the act links its shaders out of sight (RFC-042), false once it shows: /fly holds
+     *  its master clock meanwhile. */
+    onWarming?: (on: boolean) => void;
   }
   let {
     coast,
@@ -64,7 +67,15 @@
     externalClock = false,
     events = [],
     insertMetS = 0,
+    onWarming,
   }: Props = $props();
+
+  /** The first frame is drawn only once every program it can need is linked (RFC-042); until
+   *  then the canvas stays transparent over the act's black. */
+  let painted = $state(false);
+  /** The warm-up's outcome (data-warm), for the debug tab and the e2e guard. */
+  let warmNote = $state('pending');
+  let unmounted = false;
 
   /** Wall-clock seconds to play the whole compressed coast. */
   const PLAY_S = 22;
@@ -164,8 +175,21 @@
       if (debugOn && typeof window !== 'undefined') {
         window.__flyCoastCamDebug = () => sceneObj?.getCameraDebug() ?? null;
       }
-      runLoop();
+      void ar
+        .warm()
+        .then(
+          (r) =>
+            (warmNote = `${r.mode} ${r.programsAfter - r.programsBefore} ${Math.round(r.ms)}ms${r.timedOut ? ' capped' : ''}`),
+          () => (warmNote = 'failed'),
+        )
+        .finally(() => {
+          if (unmounted) return;
+          painted = true;
+          onWarming?.(false);
+          runLoop();
+        });
     };
+    onWarming?.(true);
     if (coast.l2) {
       // The L2 transfer view loads only for the flight that needs it (/fly's route budget).
       const l2 = coast.l2;
@@ -259,6 +283,8 @@
   }
 
   onDestroy(() => {
+    unmounted = true;
+    onWarming?.(false);
     animLoop?.cleanup();
     layerStops.forEach((stop) => stop?.());
     ar?.dispose();
@@ -266,8 +292,8 @@
   });
 </script>
 
-<div class="coast" class:hud-hidden={hudHidden} data-testid="coast-scene">
-  <div class="canvas" bind:this={container}></div>
+<div class="coast" class:hud-hidden={hudHidden} data-testid="coast-scene" data-warm={warmNote}>
+  <div class="canvas" class:unpainted={!painted} bind:this={container}></div>
   {#if beatEvent?.note}
     <p class="beat-caption" data-testid="coast-beat-caption">
       {#if beatEvent.label}<b>{beatEvent.label}</b>{/if}
@@ -472,6 +498,9 @@
   .canvas {
     width: 100%;
     height: 100%;
+  }
+  .canvas.unpainted {
+    opacity: 0;
   }
   /* Coast camera-debug overlay (?debug=1). */
   .cam-debug {

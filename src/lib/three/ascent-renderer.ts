@@ -23,6 +23,7 @@ import { VignetteShader } from 'three/examples/jsm/shaders/VignetteShader.js';
 import type { FlightPhaseScene } from './flight-phase-scene';
 import { heroEnvironment } from './hero-materials';
 import { FisheyePass } from './fisheye-pass';
+import { pickWarmMode, shadersLazy, warmShaders, type WarmReport } from './shader-warmup';
 
 export interface AscentRenderer {
   renderer: THREE.WebGLRenderer;
@@ -36,6 +37,10 @@ export interface AscentRenderer {
   /** Ready a scene before it is first drawn: its environment and its shaders, so the frame it
    *  cuts to (a seek straight into a booster return) does not stall building them. */
   prepare: (scene: THREE.Scene, camera: THREE.Camera) => void;
+  /** Link every program the act's scene can need before it is seen (RFC-042): its objects,
+   *  hidden ones too, into the target its frame really draws into, then one hidden frame through
+   *  the post stack. Call while the act is still hidden; reveal when it resolves. */
+  warm: (capMs?: number) => Promise<WarmReport>;
   /** Tear down the GL context + passes (call from onDestroy). */
   dispose: () => void;
 }
@@ -107,6 +112,8 @@ export function createAscentRenderer(
   const quality = opts.quality ?? resolveQualitySync(new URL(window.location.href));
   const pipe = actPipeline(quality, window.devicePixelRatio, !!scene.fisheyeDeg);
   const renderer = newWebGLRenderer({ antialias: true }, container);
+  // Production skips the synchronous shader info-log reads behind every new program (RFC-042).
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
   // Engine flames carry a ground clipping plane (ascent-scene.ts).
   renderer.localClippingEnabled = true;
   renderer.setPixelRatio(pipe.pixelRatio);
@@ -203,6 +210,13 @@ export function createAscentRenderer(
       if (!s.environment) s.environment = heroEnvironment(renderer);
       renderer.compile(s, cam);
     },
+    warm: (capMs) =>
+      warmShaders(renderer, scene.scene, scene.camera, {
+        target: composer ? composer.readBuffer : null,
+        drawHidden: () => drawFrame(scene.scene, scene.camera),
+        mode: pickWarmMode(renderer, !shadersLazy(new URL(window.location.href))),
+        capMs,
+      }),
     dispose: () => {
       fisheye?.dispose();
       composer?.dispose();

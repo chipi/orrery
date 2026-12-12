@@ -162,6 +162,9 @@
     /** A separation beat (flight-beats.ts): the launch holds `spanS` seconds past the separation
      *  at `atS`, a clean frame from the upper stage's own camera, and the caption tells it. */
     separationCaption?: { label?: string; note?: string; atS: number; spanS: number } | null;
+    /** True while the act links its shaders out of sight (RFC-042), false once it shows: /fly holds
+     *  its master clock meanwhile, so the launch is not already under way when it appears. */
+    onWarming?: (on: boolean) => void;
   }
   let {
     profile,
@@ -179,6 +182,7 @@
     onCut,
     liftoffCaption = null,
     separationCaption = null,
+    onWarming,
   }: Props = $props();
 
   /** The active director shot (data-director-shot). */
@@ -516,6 +520,12 @@
   let onSafeResize: (() => void) | undefined;
   let safeTimer: ReturnType<typeof setInterval> | undefined;
   let loop: AnimateLoop | undefined;
+  /** The first frame is drawn only once every program it can need is linked (RFC-042); until
+   *  then the stage stays transparent, so no draw stalls on a link in view. */
+  let painted = $state(false);
+  /** The warm-up's outcome (data-warm), for the debug tab and the e2e guard. */
+  let warmNote = $state('pending');
+  let unmounted = false;
 
   let hud = $state({ altKm: 0, velKms: 0, stage: 'S1', met: 'T-00:12' });
   // Seeded once from the initial state, then reassigned every frame by applyState().
@@ -793,6 +803,24 @@
     };
     applyState();
 
+    const startLoop = () => {
+      if (unmounted) return;
+      painted = true;
+      onWarming?.(false);
+      loop?.start();
+    };
+    onWarming?.(true);
+    void director.ready
+      .then(() => (unmounted ? null : ar!.warm()))
+      .then(
+        (r) => {
+          if (r)
+            warmNote = `${r.mode} ${r.programsAfter - r.programsBefore} ${Math.round(r.ms)}ms${r.timedOut ? ' capped' : ''}`;
+        },
+        () => (warmNote = 'failed'),
+      )
+      .finally(startLoop);
+
     loop = createAnimateLoop({
       onFrame: ({ dt }) => {
         if (playing) {
@@ -816,7 +844,6 @@
         ar!.render(insetView());
       },
     });
-    loop.start();
 
     const onResize = () => ar?.resize();
     window.addEventListener('resize', onResize);
@@ -832,6 +859,8 @@
   });
 
   onDestroy(() => {
+    unmounted = true;
+    onWarming?.(false);
     if (onSafeResize) window.removeEventListener('resize', onSafeResize);
     if (safeTimer) clearInterval(safeTimer);
     director?.dispose();
@@ -857,8 +886,9 @@
   class:external={externalClock}
   data-testid="launch-scene"
   data-director-shot={directorShot}
+  data-warm={warmNote}
 >
-  <div class="stage" bind:this={container}></div>
+  <div class="stage" class:unpainted={!painted} bind:this={container}></div>
 
   <!-- HUD legibility scrim: the 2026 HUD is panel-free, which reads perfectly
        against dark space but washes the dim mono labels out against the bright
@@ -1080,6 +1110,9 @@
   .stage {
     position: absolute;
     inset: 0;
+  }
+  .stage.unpainted {
+    opacity: 0;
   }
   .fc-phone {
     display: none;

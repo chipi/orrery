@@ -403,7 +403,19 @@
       // must not freeze it on the first frame (the coast does the same).
       reducedMotion: () => false,
     });
-    loop.start();
+    // The first frame is drawn only once every program it can need is linked (RFC-042).
+    void ar!
+      .warm()
+      .then(
+        (r) =>
+          (warmNote = `${r.mode} ${r.programsAfter - r.programsBefore} ${Math.round(r.ms)}ms${r.timedOut ? ' capped' : ''}`),
+        () => (warmNote = 'failed'),
+      )
+      .finally(() => {
+        if (gone) return;
+        painted = true;
+        loop?.start();
+      });
     const onResize = () => ar?.resize();
     window.addEventListener('resize', onResize);
     return () => {
@@ -413,7 +425,14 @@
     };
   }
 
+  /** Transparent until the warm-up has linked every program (RFC-042). */
+  let painted = $state(false);
+  /** The warm-up's outcome (data-warm), for the debug tab and the e2e guard. */
+  let warmNote = $state('pending');
+  let gone = false;
+
   onDestroy(() => {
+    gone = true;
     loop?.cleanup();
     scene?.dispose();
     ar?.dispose();
@@ -427,7 +446,7 @@
   role="region"
   aria-label={title()}
 >
-  <div class="stage" bind:this={container}></div>
+  <div class="stage" class:unpainted={!painted} data-warm={warmNote} bind:this={container}></div>
   <div class="scrim" aria-hidden="true"></div>
   <div class="blackout" style="opacity:{fade}" aria-hidden="true"></div>
   <div class="header">
@@ -457,6 +476,9 @@
 </div>
 
 <style>
+  .stage.unpainted {
+    opacity: 0;
+  }
   .deploy {
     position: fixed;
     inset: 0;

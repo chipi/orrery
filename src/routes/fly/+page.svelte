@@ -469,6 +469,8 @@
   // phase and binds into LaunchScene (which renders but no longer self-advances);
   // `launchSpeed` is the ascent real-time multiplier the shared speed pills set.
   let launchT = $state(-T_MINUS_S);
+  /** An act is linking its shaders while still hidden (RFC-042): the master clock holds. */
+  let actWarming = $state(false);
   let launchSpeed = $state(5);
   let launchAvailable = $derived(
     !mission.noFlight && hasLaunchProfile(mission.fleet_refs, mission.vehicle),
@@ -3637,6 +3639,9 @@
       get isPlaying() {
         return isPlaying;
       },
+      get actWarming() {
+        return actWarming;
+      },
       set isPlaying(v) {
         isPlaying = v;
       },
@@ -3971,6 +3976,7 @@
     {launchPadSpec}
     onDirectorDebug={(d) => (launchDirectorDebug = d)}
     onCut={seamCut}
+    onWarming={(on) => (actWarming = on)}
     externalClock={true}
     liftoffCaption={liftoffBeatEvent}
     separationCaption={separationBeatEvent}
@@ -4018,6 +4024,7 @@
       agency={mission.agency ?? mission.agency_full ?? ''}
       hudHidden={hudHidden || coastBeat != null}
       onToggleHud={toggleHud}
+      onWarming={(on) => (actWarming = on)}
       externalClock={true}
       t={coastFrac}
       events={missionEvents}
@@ -4119,6 +4126,7 @@
       bind:t={descentT}
       bind:playing={isPlaying}
       bind:speed={descentSpeed}
+      onWarming={(on) => (actWarming = on)}
       externalClock={true}
       landedHoldS={missionTone(mission.id ?? '') === 'loss' ? 0 : LANDED_HOLD_S}
       signature={missionSignature(mission.id ?? '')}

@@ -105,6 +105,9 @@
     landedCaption?: { label?: string; note?: string } | null;
     /** The rover's roll-off (Chang'e 3's Yutu): captions the egress and the hold after it. */
     egressCaption?: { label?: string; note?: string } | null;
+    /** True while the act links its shaders out of sight (RFC-042), false once it shows: /fly holds
+     *  its master clock meanwhile. */
+    onWarming?: (on: boolean) => void;
   }
   let {
     profile,
@@ -122,6 +125,7 @@
     signature = null,
     landedCaption = null,
     egressCaption = null,
+    onWarming,
   }: Props = $props();
 
   const summary: DescentSummary = $derived(precomputedSummary ?? integrateDescent(profile));
@@ -288,9 +292,12 @@
 
   // The descent's craft models load on demand (descent-landers.ts); the scene is built once they
   // are in, or with the Tier 0 silhouettes if the load fails.
+  let unmounted = false;
+  /** The warm-up's outcome (data-warm), for the debug tab and the e2e guard. */
+  let warmNote = $state('pending');
   onMount(() => {
-    let unmounted = false;
     let stop: (() => void) | undefined;
+    onWarming?.(true);
     void preloadDescentModels()
       .catch(() => undefined)
       .then(() => {
@@ -390,7 +397,19 @@
         painted = true;
       },
     });
-    loop.start();
+    // The first frame is drawn only once every program it can need is linked (RFC-042).
+    void ar
+      .warm()
+      .then(
+        (r) =>
+          (warmNote = `${r.mode} ${r.programsAfter - r.programsBefore} ${Math.round(r.ms)}ms${r.timedOut ? ' capped' : ''}`),
+        () => (warmNote = 'failed'),
+      )
+      .finally(() => {
+        if (unmounted) return;
+        onWarming?.(false);
+        loop?.start();
+      });
 
     const onResize = () => ar?.resize();
     window.addEventListener('resize', onResize);
@@ -401,6 +420,8 @@
   }
 
   onDestroy(() => {
+    unmounted = true;
+    onWarming?.(false);
     loop?.cleanup();
     sceneObj?.dispose();
     ar?.dispose();
@@ -419,6 +440,7 @@
   class:beat-clean={shownCaption != null}
   class:external={externalClock}
   class:unpainted={!painted}
+  data-warm={warmNote}
   data-testid="descent-scene"
 >
   <div class="stage" bind:this={container}></div>

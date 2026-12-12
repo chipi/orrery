@@ -2547,6 +2547,7 @@
     // Duration scales with description length + fleet asset count so
     // longer missions get more read time. Base 9.5 s, capped at 22 s.
     openingStartedAt = performance.now();
+    openingEnded = false;
     dispatchPhase({ type: 'enterOpening' });
     openingTitleOpacity = 0;
     openingContextOpacity = 0;
@@ -2739,12 +2740,26 @@
     // starts advancing.
     launchDwellUntil = performance.now() + 600;
   }
-  /** The opening card's timed end. An Earth-orbit flight goes on to its launch, as PROCEED does:
-   *  the cruise it fell into had no launch and crept from DAY 0 at 0.4x, which read as a stuck
-   *  film after pressing play (operator, 2026-12-12). Others fade to the cruise, as before. */
+  /** The opening card's timed end plays the film from its start, as a press of play does: the
+   *  launch for every flight that has one, else the cruise (operator, 2026-12-12). It went to the
+   *  cruise, so a visitor who only watched never saw Apollo 11 leave the pad, and an Earth-orbit
+   *  flight crept from DAY 0 with no launch, which read as a stuck film. The frame calls this every
+   *  frame past the end until the act changes, and the launch loads first: once per opening. */
+  let openingEnded = false;
   function endOpening() {
-    if (earthCoast && launchAvailable && openingShown) skipOpening();
-    else dispatchPhase({ type: 'openingComplete' });
+    if (openingEnded || !openingShown) return;
+    openingEnded = true;
+    if (!(launchAvailable && requestedFlightLoaded)) {
+      dispatchPhase({ type: 'openingComplete' });
+      return;
+    }
+    startLaunch();
+    // A launch that never loads (a missing profile, no network) must not hold the card for good.
+    const startedAt = openingStartedAt;
+    setTimeout(() => {
+      if (openingShown && openingStartedAt === startedAt)
+        dispatchPhase({ type: 'openingComplete' });
+    }, 10_000);
   }
   // Polish-wave-3 cinematic state — all 13 timestamps + phase-tracking
   // flags live in a single CinematicBeatState instance. The struct
@@ -2834,6 +2849,7 @@
     getOpeningDurationMs: () => openingDurationMs,
     restartOpening: () => {
       openingStartedAt = performance.now();
+      openingEnded = false;
       dispatchPhase({ type: 'enterOpening' });
       openingTitleOpacity = 0;
       openingContextOpacity = 0;

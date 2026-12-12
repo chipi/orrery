@@ -12,6 +12,12 @@
  *   2. CPU TIME: call `entry-range-control` through the real MCP `callTool`
  *      path at every corner of its FieldSpec input box and assert each finishes
  *      well under a generous bound (~250 ms actual; 2 s here for CI headroom).
+ *
+ * The CPU bound holds only where nothing instruments the code. Under v8 coverage the same nine
+ * calls took 5,352 ms against 1,193 ms bare (2026-12-12, this machine), and on the CI runner the
+ * worst corner crossed 2 s in two of four coverage runs. So the coverage run (ORRERY_COVERAGE, set
+ * by test:coverage) still makes every call and checks its result, and CI runs this file once more
+ * without coverage for the bound.
  */
 import { describe, it, expect } from 'vitest';
 import { REGISTRY } from '$lib/physics/registry';
@@ -25,6 +31,11 @@ import {
 } from '$lib/physics/descent/capsule-entry';
 
 const t = makeT('en-US');
+const BUDGET_MS = 2000;
+const timed = !process.env.ORRERY_COVERAGE;
+const underBudget = (ms: number) => {
+  if (timed) expect(ms).toBeLessThan(BUDGET_MS);
+};
 
 describe('MCP compute budget — the ungated call path is bounded (H · #464)', () => {
   it('pins the entry-sim loop caps (a change here is a deliberate compute-budget edit)', () => {
@@ -77,11 +88,11 @@ describe('MCP compute budget — the ungated call path is bounded (H · #464)', 
           // It computes (fail-honest is fine — an out-of-footprint target
           // clamps with status.ok=false); what matters is it returns bounded.
           expect(result.values).toBeDefined();
-          expect(ms).toBeLessThan(2000);
+          underBudget(ms);
         }
       }
     }
-    expect(worstMs).toBeLessThan(2000);
+    underBudget(worstMs);
     // 8 corners × a full lifting-entry bisection solve. The per-call 2 s
     // assertion above is the actual compute-budget guard and is unchanged —
     // this wrapper budget only stops vitest's 5 s default from failing the
@@ -103,7 +114,7 @@ describe('MCP compute budget — the ungated call path is bounded (H · #464)', 
         );
         const d = process.cpuUsage(start);
         expect(result.values).toBeDefined();
-        expect((d.user + d.system) / 1000).toBeLessThan(2000);
+        underBudget((d.user + d.system) / 1000);
       }
     }
   }, 30_000);

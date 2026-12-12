@@ -296,6 +296,8 @@ export interface FlyFrameRefs extends Pick<
   FD_STAGES: FdStage[];
   flyUpdaters: FlyUpdaters | undefined;
   dispatchPhase: (event: FlightPhaseEvent) => void;
+  /** The opening card's timed end: an Earth-orbit flight goes on to its launch, as PROCEED does. */
+  endOpening: () => void;
   startDescent: () => void;
   startCoastDock: () => void;
   FLYBY_OVERRIDES: Record<string, { spriteScale: number; modelScale: number; toCameraR: number }>;
@@ -437,6 +439,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     FD_STAGES,
     flyUpdaters,
     dispatchPhase,
+    endOpening,
     startDescent,
     startCoastDock,
     FLYBY_OVERRIDES,
@@ -2106,7 +2109,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       }
       // End opening at adaptive endAt
       if (elapsedO >= endAt) {
-        dispatchPhase({ type: 'openingComplete' });
+        endOpening();
         bridge.openingTitleOpacity = 0;
         bridge.openingContextOpacity = 0;
         bridge.openingFleetOpacity = 0;

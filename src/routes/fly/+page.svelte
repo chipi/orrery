@@ -2711,6 +2711,13 @@
     // starts advancing.
     launchDwellUntil = performance.now() + 600;
   }
+  /** The opening card's timed end. An Earth-orbit flight goes on to its launch, as PROCEED does:
+   *  the cruise it fell into had no launch and crept from DAY 0 at 0.4x, which read as a stuck
+   *  film after pressing play (operator, 2026-12-12). Others fade to the cruise, as before. */
+  function endOpening() {
+    if (earthCoast && launchAvailable && openingShown) skipOpening();
+    else dispatchPhase({ type: 'openingComplete' });
+  }
   // Polish-wave-3 cinematic state — all 13 timestamps + phase-tracking
   // flags live in a single CinematicBeatState instance. The struct
   // + predicates + reset are in $lib/fly-cinematic-beats; per-beat
@@ -3890,6 +3897,7 @@
       FD_STAGES,
       flyUpdaters,
       dispatchPhase,
+      endOpening,
       startDescent,
       startCoastDock,
       FLYBY_OVERRIDES,

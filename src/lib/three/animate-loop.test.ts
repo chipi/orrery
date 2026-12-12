@@ -51,7 +51,7 @@ describe('createAnimateLoop — frame scheduling', () => {
     expect(onFrame).not.toHaveBeenCalled();
     pumpRaf(16);
     expect(onFrame).toHaveBeenCalledTimes(1);
-    expect(onFrame).toHaveBeenCalledWith({ dt: 0.016, elapsed: 0.016 });
+    expect(onFrame).toHaveBeenCalledWith({ dt: 0.016, elapsed: 0.016, wallDt: 0.016 });
     loop.cleanup();
   });
 
@@ -74,7 +74,20 @@ describe('createAnimateLoop — frame scheduling', () => {
     // 2-second gap simulates a tab returning to the foreground after
     // being throttled — raw dt would be 2.0s, clamp keeps it at 0.05s.
     pumpRaf(2000);
-    expect(onFrame).toHaveBeenCalledWith({ dt: 0.05, elapsed: 0.05 });
+    expect(onFrame).toHaveBeenCalledWith({ dt: 0.05, elapsed: 0.05, wallDt: 2 });
+    loop.cleanup();
+  });
+
+  it('wallDt carries the unclamped frame time, so a wall-clock timer runs true on a slow device', () => {
+    const onFrame = vi.fn();
+    const loop = createAnimateLoop({ onFrame, maxDtSec: 0.05 });
+    loop.start();
+    pumpRaf(0);
+    // 15 fps: the clamp cut each frame to 0.05 s, so a 12 s hold counted on dt lasted 16 s.
+    for (let i = 1; i <= 180; i++) pumpRaf((i * 1000) / 15);
+    const frames = onFrame.mock.calls.map((c) => c[0]);
+    expect(frames.reduce((s, f) => s + f.wallDt, 0)).toBeCloseTo(12, 1);
+    expect(frames.reduce((s, f) => s + f.dt, 0)).toBeCloseTo(9, 1);
     loop.cleanup();
   });
 
@@ -160,6 +173,56 @@ describe('createAnimateLoop — document.hidden pause (TA.md contract)', () => {
     // 5-second hidden span. The visibility-handler reset lastTime so
     // we don't hand `onFrame` an inflated dt.
     expect(onFrame.mock.calls[0][0].dt).toBeCloseTo(0.016, 3);
+    loop.cleanup();
+  });
+
+  it('resumes on its own when the tab is shown again, with no start() from the caller', () => {
+    const onFrame = vi.fn();
+    const loop = createAnimateLoop({ onFrame });
+    loop.start();
+    pumpRaf(0);
+    pumpRaf(16);
+    onFrame.mockClear();
+
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+    document.dispatchEvent(new Event('visibilitychange'));
+
+    expect(loop.running).toBe(true);
+    pumpRaf(5_000);
+    pumpRaf(5_016);
+    expect(onFrame).toHaveBeenCalledTimes(1);
+    expect(onFrame.mock.calls[0][0].dt).toBeCloseTo(0.016, 3);
+    loop.cleanup();
+  });
+
+  it('a loop started while the tab is hidden runs once the tab is shown', () => {
+    const onFrame = vi.fn();
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    const loop = createAnimateLoop({ onFrame });
+    loop.start();
+    pumpRaf(0);
+    expect(rafQueue.length).toBe(0);
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+    document.dispatchEvent(new Event('visibilitychange'));
+    pumpRaf(100);
+    pumpRaf(116);
+    expect(onFrame).toHaveBeenCalledTimes(1);
+    loop.cleanup();
+  });
+
+  it('a loop the caller stopped stays stopped when the tab is shown again', () => {
+    const onFrame = vi.fn();
+    const loop = createAnimateLoop({ onFrame });
+    loop.start();
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    loop.stop();
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(loop.running).toBe(false);
+    expect(rafQueue.length).toBe(0);
     loop.cleanup();
   });
 

@@ -786,6 +786,99 @@ const HOST_RULES: Array<{ match: RegExp; rule: HostRule }> = [
     match: /(^|\.)youtube\.com$/i,
     rule: { source_id: 'youtube', defaultKind: 'community', defaultLanguage: 'en' },
   },
+  // Hosts that arrived with the 0.9.x release merge (mirrors attributed to the original publisher).
+  {
+    match: /(^|\.)dlr\.de$/i,
+    rule: { source_id: 'dlr', defaultKind: 'agency-official', defaultLanguage: 'en' },
+  },
+  {
+    match: /(^|\.)mpe\.mpg\.de$/i,
+    rule: { source_id: 'mpe', defaultKind: 'educational', defaultLanguage: 'en' },
+  },
+  {
+    match: /^escapade\.ssl\.berkeley\.edu$/i,
+    rule: { source_id: 'uc-berkeley-ssl', defaultKind: 'mission-microsite', defaultLanguage: 'en' },
+  },
+  {
+    match: /^jwst-docs\.stsci\.edu$/i,
+    rule: { source_id: 'stsci', defaultKind: 'mission-microsite', defaultLanguage: 'en' },
+  },
+  {
+    match: /(^|\.)isaraerospace\.com$/i,
+    rule: { source_id: 'isar-aerospace', defaultKind: 'vendor-official', defaultLanguage: 'en' },
+  },
+  {
+    match: /(^|\.)hyimpulse\.de$/i,
+    rule: { source_id: 'hyimpulse', defaultKind: 'vendor-official', defaultLanguage: 'en' },
+  },
+  {
+    match: /(^|\.)iceye\.com$/i,
+    rule: { source_id: 'iceye', defaultKind: 'vendor-official', defaultLanguage: 'en' },
+  },
+  {
+    match: /(^|\.)avio\.com$/i,
+    rule: { source_id: 'avio', defaultKind: 'vendor-official', defaultLanguage: 'en' },
+  },
+  {
+    match: /^mail\.nbbd\.com$/i,
+    rule: { source_id: 'spacex', defaultKind: 'vendor-official', defaultLanguage: 'en' },
+  },
+  {
+    match: /^sky-brokers\.com$/i,
+    rule: { source_id: 'arianespace', defaultKind: 'vendor-official', defaultLanguage: 'en' },
+  },
+  {
+    match: /(^|\.)spacefacts\.de$/i,
+    rule: { source_id: 'spacefacts', defaultKind: 'encyclopedic', defaultLanguage: 'en' },
+  },
+  {
+    match: /(^|\.)orbitalfocus\.uk$/i,
+    rule: { source_id: 'orbital-focus', defaultKind: 'encyclopedic', defaultLanguage: 'en' },
+  },
+  {
+    match: /(^|\.)buran\.ru$/i,
+    rule: { source_id: 'buran-ru', defaultKind: 'encyclopedic', defaultLanguage: 'ru' },
+  },
+  {
+    match: /^eoportal\.org$/i,
+    rule: { source_id: 'eoportal', defaultKind: 'encyclopedic', defaultLanguage: 'en' },
+  },
+  {
+    match: /^discmaster\.textfiles\.com$/i,
+    rule: { source_id: 'discmaster-textfiles', defaultKind: 'encyclopedic', defaultLanguage: 'en' },
+  },
+  {
+    match: /(^|\.)europeanspaceflight\.com$/i,
+    rule: { source_id: 'european-spaceflight', defaultKind: 'community', defaultLanguage: 'en' },
+  },
+  {
+    match: /^en\.people\.cn$/i,
+    rule: { source_id: 'people-daily', defaultKind: 'community', defaultLanguage: 'en' },
+  },
+  {
+    match: /(^|\.)chinadaily\.com\.cn$/i,
+    rule: { source_id: 'china-daily', defaultKind: 'community', defaultLanguage: 'en' },
+  },
+  {
+    match: /(^|\.)astronomy\.com$/i,
+    rule: { source_id: 'astronomy-magazine', defaultKind: 'community', defaultLanguage: 'en' },
+  },
+  {
+    match: /(^|\.)startbase\.com$/i,
+    rule: { source_id: 'startbase', defaultKind: 'community', defaultLanguage: 'de' },
+  },
+  {
+    match: /(^|\.)australiandefence\.com\.au$/i,
+    rule: {
+      source_id: 'australian-defence-magazine',
+      defaultKind: 'community',
+      defaultLanguage: 'en',
+    },
+  },
+  {
+    match: /(^|\.)advanced-television\.com$/i,
+    rule: { source_id: 'advanced-television', defaultKind: 'community', defaultLanguage: 'en' },
+  },
 ];
 
 function classifyHost(url: string): HostRule {

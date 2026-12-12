@@ -1,0 +1,26 @@
+[
+  {
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "narrative_101.1",
+    "term": "burn",
+    "decision": "change",
+    "find": "klaar is met de motorbrand",
+    "replace": "klaar is met de motorontsteking"
+  },
+  {
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "narrative_101.2",
+    "term": "propellant",
+    "decision": "change",
+    "find": "terwijl ze drijfgas verbrandt",
+    "replace": "terwijl ze drijfstof verbrandt"
+  },
+  {
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "body_paragraphs.1",
+    "term": "propellant",
+    "decision": "change",
+    "find": "omdat ze drijfgas uitstoot",
+    "replace": "omdat ze drijfstof uitstoot"
+  }
+]

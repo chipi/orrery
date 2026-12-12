@@ -545,6 +545,91 @@ export function buildShenzhouReentry(): THREE.Group {
   return g;
 }
 
+/**
+ * A sample-return capsule (the uncrewed Earth returns): a blunt sphere-cone heat shield and a
+ * shallow backshell, with no windows, hatch or thrusters; nothing on board steers it. The forebody
+ * half-angle is the real one: 60° for OSIRIS-REx (Stardust's), 45° for Hayabusa's (NASA EDL papers).
+ */
+function buildSampleCapsuleCone(halfAngleDeg: number): THREE.Group {
+  const g = new THREE.Group();
+  const r = 0.5;
+  // A sphere-cone forebody of the given half-angle: a cone flank to the shoulder, a spherical nose.
+  const coneH = r / Math.tan((halfAngleDeg * Math.PI) / 180);
+  const noseR = r * 0.5;
+  const flankH = coneH * 0.5;
+  const shield = new THREE.Mesh(
+    new THREE.CylinderGeometry(r, noseR, flankH, 40, 1, true),
+    heroDark(0x2f2924),
+  );
+  shield.position.y = flankH / 2;
+  g.add(shield);
+  const nose = new THREE.Mesh(
+    new THREE.SphereGeometry(noseR, 32, 12, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5),
+    heroDark(0x2b2622),
+  );
+  g.add(nose);
+  const backshell = new THREE.Mesh(
+    new THREE.CylinderGeometry(r * 0.55, r, r * 0.55, 40),
+    heroMetal(0xc9c4b8, 0.35),
+  );
+  backshell.position.y = flankH + r * 0.275;
+  g.add(backshell);
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.3, r * 0.55, 0.06, 32), heroGold());
+  lid.position.y = flankH + r * 0.58;
+  g.add(lid);
+  return g;
+}
+
+/**
+ * Luna 16, 20 and 24's return capsule: a 0.5 m sphere whose heat shield is thickest at the front,
+ * the side that turned into the oncoming air on the way down (NASA TM-77654).
+ */
+function buildLunaSampleSphere(): THREE.Group {
+  const g = new THREE.Group();
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 24), heroMetal(0x8d8a84, 0.45));
+  sphere.position.y = 0.5;
+  g.add(sphere);
+  const front = new THREE.Mesh(
+    new THREE.SphereGeometry(0.505, 32, 12, 0, Math.PI * 2, Math.PI * 0.6, Math.PI * 0.4),
+    heroDark(0x2b2622),
+  );
+  front.position.y = 0.5;
+  g.add(front);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.012, 6, 48), heroDark(0x40454b));
+  band.rotation.x = Math.PI / 2;
+  band.position.y = 0.5;
+  g.add(band);
+  return g;
+}
+
+/**
+ * Chang'e 5 and 6's returner: a small bell with a dark ablative shell, Shenzhou's shape scaled
+ * down, drawn to the profile of the cruise stack's returner (cruise-stacks.ts). Its size is not
+ * published.
+ */
+function buildChangeReturner(): THREE.Group {
+  const g = new THREE.Group();
+  const pts = [
+    [0, 0],
+    [0.62, 0.02],
+    [0.6, 0.2],
+    [0.32, 0.95],
+    [0, 1.0],
+  ].map(([x, y]) => new THREE.Vector2(x, y));
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(pts, 40), heroDark(0x3a332c)));
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.605, 0.012, 6, 48), heroDark(0x24201c));
+  band.rotation.x = Math.PI / 2;
+  band.position.y = 0.11;
+  g.add(band);
+  const hatch = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.1, 0.16, 0.06, 24),
+    heroMetal(0x8d8a84, 0.45),
+  );
+  hatch.position.y = 0.99;
+  g.add(hatch);
+  return g;
+}
+
 /** Capsule builders keyed by family id (from the earth-orbit / descent registries). */
 const CAPSULE_BUILDERS: Record<string, () => THREE.Group> = {
   mercury: buildMercuryCapsule,
@@ -558,6 +643,14 @@ const CAPSULE_BUILDERS: Record<string, () => THREE.Group> = {
   // Starship's upper stage is its own re-entry vehicle (Flight 5's suborbital coast and return):
   // drawn to the Block 1 ship in photos (starship-ship.ts).
   starship: buildStarshipShip,
+  // The uncrewed sample returns (their -return descent profiles).
+  'sample-cone-60': () => buildSampleCapsuleCone(60),
+  'sample-cone-45': () => buildSampleCapsuleCone(45),
+  'luna-sphere': buildLunaSampleSphere,
+  // Artemis I's Orion: drawn as the detailed showcase crew module (descent-landers.ts); until
+  // that family loads, Apollo's cone (Orion's shape, larger) stands in.
+  orion: buildApolloCM,
+  'change-returner': buildChangeReturner,
 };
 
 /** Resolve a capsule family id to its builder; falls back to Mercury. */

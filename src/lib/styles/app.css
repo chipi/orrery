@@ -405,3 +405,11 @@ body.exhibit-mode .cta-row {
 html:not([data-hydrated]) :is(button, [role='button'], select) {
   animation: pre-hydrate-wait 0.2s ease 0.6s forwards;
 }
+
+/* Mathematics reads left to right in every locale: in an RTL page the bidi algorithm laid the
+   KaTeX boxes out backwards ("F = ma" rendered as "ma = F" on /ar/lab). */
+.katex,
+.katex-display {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

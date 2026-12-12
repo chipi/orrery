@@ -6,6 +6,7 @@
     "sidereal-synodic",
     "ecliptic-plane",
     "frames",
-    "long-duration"
+    "long-duration",
+    "moon-phases"
   ]
 }

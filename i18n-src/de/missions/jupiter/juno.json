@@ -25,5 +25,27 @@
       "note": "35-minütige Haupttriebwerk-Zündung setzt Juno in Jupiter-Polarbahn.",
       "type": "nominal"
     }
+  ],
+  "flight_events": [
+    {
+      "met": 1848.8507,
+      "label": "Perijove 1 — alle Instrumente an",
+      "description": "2016-08-27, etwa 4.200 km über den Wolken: der erste nahe Vorbeiflug am Jupiter mit allen Instrumenten von Juno in Betrieb."
+    },
+    {
+      "met": 3594.0215,
+      "label": "Ganymed — Vorbeiflug",
+      "description": "2021-06-07, 1.038 km: so nah war eine Raumsonde dem Ganymed seit Galileo im Mai 2000 nicht gekommen."
+    },
+    {
+      "met": 4072.716,
+      "label": "Europa — Vorbeiflug",
+      "description": "2022-09-29, 352 km über dem Eis des Europa."
+    },
+    {
+      "met": 4565.058,
+      "label": "Io — Vorbeiflug",
+      "description": "2024-02-03, etwa 1.500 km von der vulkanischsten Welt des Sonnensystems entfernt. Mit dem Vorbeiflug vom 30. Dezember 2023 war es die größte Annäherung einer Raumsonde an Io seit über 20 Jahren."
+    }
   ]
 }

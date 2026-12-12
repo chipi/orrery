@@ -329,6 +329,16 @@
       cursor: pointer;
       white-space: nowrap;
     }
+    /* The pill stays 40 px; a strip above and below it makes the tap target the 44 px minimum
+       (the chip--sub manner), so the stack above it does not move. */
+    .mdg-tab {
+      position: relative;
+    }
+    .mdg-tab::before {
+      content: '';
+      position: absolute;
+      inset: -2px 0;
+    }
     .mdg-tab.active {
       color: var(--color-state);
       border-color: var(--color-accent-strong);
@@ -382,6 +392,9 @@
     min-height: 34px;
     padding: 6px 12px;
     pointer-events: auto;
+  }
+  :global(html[data-touch][data-orientation='landscape']) .mdg.bottom-inline .mdg-tab::before {
+    inset: -5px 0;
   }
   :global(html[data-touch][data-orientation='landscape']) .mdg.bottom-inline .mdg-panel {
     pointer-events: auto;

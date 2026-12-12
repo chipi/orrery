@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; checked by unit tests, e2e on three projects and screenshots, not yet by the operator)
 - **Date**: 2026-11-14 (proposed 2026-11-13, decided and built)
-- **Decider**: the operator, 2026-11-14 — the recommendations of `docs/wip/2026-11-13-slice-E2-brief.md` §12 approved as written (E-decisions 5a, 6a, 7a, 8a, 9a, "approved all E-series recommendations")
+- **Decider**: the operator, 2026-11-14 — the recommendations of the slice E2 brief approved as written (E-decisions 5a, 6a, 7a, 8a, 9a, "approved all E-series recommendations")
 - **Answers**: PG7, PG8, PG9 of the UX feedback plan; slice E2
 - **Builds on**: [UXD-032](UXD-032-program-page-card-rails-and-compact-hardware.md) (the sections and cards of the page)
 - **Changes**: `static/data/programs/*.json` (33 files), `src/types/program.ts` (`ProgramRosterLink`, `link`, `milestone`), `src/lib/program-page.ts` (`milestoneRows`, `rowPath`, the `milestones` section), `src/routes/programs/[id]/+page.svelte`, `+page.server.ts`, `+page.ts`, `static/data/schemas/program.schema.json`, `messages/*.json` (`program_section_milestones`), `src/lib/programs-roster.test.ts` (new), `tests/e2e/programs-roster.spec.ts` (new)
@@ -18,7 +18,7 @@ Of 291 roster rows, 109 named something without linking to it. 14 of those named
 3. **Missions that exist join the roster (7a).** Luna 9, 10, 16, 17, 21 (Soviet lunar), Giotto, Rosetta, Juice, BepiColombo, SMART-1 (Ariane), Galileo, Ulysses, Magellan (Space Shuttle; the mission files name the Shuttle as vehicle), Mariner 4 and 9. Missions that do not exist (Kaguya, Chandrayaan-2, STS-1, Artemis I) are not added; they go to the content stream and the mission runbook.
 4. **Milestones (9a).** `milestone: true` marks a name-only row that is an episode, phase, decision or plan inside the program, not a flight, a craft or a test. It is drawn under a **Milestones** heading right after Missions (order: Missions, Milestones, On the surface, Hardware, Related programs, Go deeper, Sources), as the same timeline without a pane or a card; a program with no mission row draws only Milestones. A milestone row has no link.
 5. **Mission rows show the mission's own name** (`missionDetails[id].name`, localised) instead of a capitalised id (`viking1` read "Viking1").
-6. **Dispatch debt (8a).** Linking does not wait for a dispatch; the targets that have none are on the deferred list (`docs/wip/2026-11-13-slice-E2-brief.md` §2.5 counts them).
+6. **Dispatch debt (8a).** Linking does not wait for a dispatch; the targets that have none are on the deferred list (the slice E2 brief counts them).
 
 ## Consequences
 

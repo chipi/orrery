@@ -128,7 +128,7 @@
 <JsonLd data={jsonLd} />
 
 <article class="reading">
-  <nav class="crumb">
+  <nav class="crumb page-crumb">
     <a href={localHref(`/science`)}>{m.science_heading()}</a>
     <span class="sep">›</span>
     <a href={localHref(`/science/${section.tab}`)}>{tabLabel(section.tab)}</a>
@@ -228,6 +228,28 @@
 
   <MuseumsForObject objectRef="/science/{page.params.tab}/{section.id}" />
   <ObservatoriesForArticle articlePath="/science/{page.params.tab}/{section.id}" />
+
+  {#if data.tryInLab.cards.length > 0 || data.tryInLab.goals.length > 0}
+    <section class="try-in-lab">
+      <h2 class="page-section-label">{m.science_try_in_lab()}</h2>
+      <ul>
+        {#each data.tryInLab.goals as goal (goal.id)}
+          <!-- A goal is a whole notebook, a card one calculator: the goal says so, as the source
+               tier does under Learn more. -->
+          <li>
+            <span class="tier">{m.lab_ui_goal()}</span>
+            <a href={localHref(`/lab?goal=${goal.id}`)}>{goal.title}</a>
+          </li>
+        {/each}
+        {#each data.tryInLab.cards as card (card.id)}
+          <li>
+            <span class="tier tier-blank" aria-hidden="true"></span>
+            <a href={localHref(`/lab/${card.id}`)}>{card.title}</a>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
 
   {#if section.links.length > 0}
     <section class="learn-more">
@@ -346,9 +368,9 @@
     margin: 0 0 10px;
   }
   .narrative-101 p:not(.badge) {
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.6;
     color: rgba(255, 255, 255, 0.88);
     margin: 0 0 12px;
   }
@@ -372,25 +394,28 @@
     margin-top: 8px;
   }
   .body {
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.6;
     color: rgba(255, 255, 255, 0.85);
   }
   .body p {
     margin: 0 0 16px;
   }
   .see-in-app,
+  .try-in-lab,
   .learn-more {
     margin-top: 32px;
     padding-top: 16px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
   .see-in-app .page-section-label,
+  .try-in-lab .page-section-label,
   .learn-more .page-section-label {
     margin: 0 0 12px;
   }
   .see-in-app ul,
+  .try-in-lab ul,
   .learn-more ul {
     list-style: none;
     margin: 0;
@@ -400,16 +425,19 @@
     gap: 8px;
   }
   .see-in-app li,
+  .try-in-lab li,
   .learn-more li {
     font-family: var(--font-mono, 'Space Mono', monospace);
     font-size: 13px;
   }
   .see-in-app a,
+  .try-in-lab a,
   .learn-more a {
     color: var(--color-accent);
     text-decoration: underline;
   }
   .see-in-app a:hover,
+  .try-in-lab a:hover,
   .learn-more a:hover {
     text-decoration: underline;
   }
@@ -426,6 +454,10 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     text-align: center;
+  }
+  /* A Lab card's row keeps the goal rows' indent: the tag's box, empty and unseen. */
+  .tier.tier-blank {
+    visibility: hidden;
   }
   .tier:not(.ui-chip-label) {
     border: 1px solid rgba(255, 255, 255, 0.15);

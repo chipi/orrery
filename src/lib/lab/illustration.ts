@@ -8,9 +8,8 @@
  * narrative chrome), never to a FormulaResult, and never travel inside share
  * links or .orrlab documents.
  *
- * The manifest is DATA (static/data/lab-illustrations.json), empty until the
- * operator approves generated batches — absent entry → nothing renders
- * (graceful-absent is the shipped zero-asset state).
+ * The manifest is DATA (static/data/lab-illustrations.json): the 25 goal headers the
+ * operator approved on 2026-09-09. A goal with no entry renders nothing.
  */
 import manifest from '$data/lab-illustrations.json';
 

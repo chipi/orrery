@@ -95,7 +95,7 @@ For each Critical/High item:
 - Verification step
 - Test gate that proves it shipped
 
-For Medium/Low: a one-line TODO under `docs/wip/security-followups.md` (create if missing).
+For Medium/Low: a one-line local task (TaskCreate).
 
 ### Step 6 — Document outcome
 

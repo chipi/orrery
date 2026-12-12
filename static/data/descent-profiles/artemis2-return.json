@@ -1,0 +1,52 @@
+{
+  "missionId": "artemis2",
+  "siteId": "artemis2-return",
+  "body": "earth",
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "source_tier": "flagship",
+  "landingSite": {
+    "lat": 32.3,
+    "lon": -117.8
+  },
+  "entryState": {
+    "altitudeM": 122000,
+    "velocityMs": 10657,
+    "flightPathAngleDeg": 5.64
+  },
+  "entryMassKg": 9800,
+  "entryCdA": 26.07,
+  "liftToDragRatio": 0.27,
+  "targetDownrangeKm": 3148,
+  "params": {
+    "chuteDeployAltM": 7132,
+    "terminalHandoffAltM": 1646,
+    "parachuteCdA": 39,
+    "terminalCdA": 2288
+  },
+  "estimatedFields": [
+    "entryState.flightPathAngleDeg",
+    "entryMassKg",
+    "entryCdA",
+    "liftToDragRatio",
+    "params.parachuteCdA",
+    "params.terminalCdA"
+  ],
+  "provenance": [
+    {
+      "l": "Jonathan's Space Report No. 855, 13 May 2026: Integrity 'entered the atmosphere at 10.657 km/s (Earth-relative), passing the 122 km entry interface at 2353:30 UTC'; drogues and mains at 0003-0004 UTC; 'At 0007:27 UTC Apr 11 Integrity splashed down at 117.8W 32.3N off the coast of San Diego' (837 s after entry interface). The speed is Earth-relative, flown as given: the model has no Earth rotation",
+      "u": "https://planet4589.org/space/jsr/back/news.855.txt"
+    },
+    {
+      "l": "NASA, Artemis II re-entry live updates, 10 April 2026: entry interface 400,000 ft 'about 1,956 statute miles from the splashdown site' (3,148 km, the target range); 'At 23,400 feet, the drogue parachutes on Orion deployed' (7,132 m); 'At 5,400 feet, Orion's drogue parachutes were cut and the three main parachutes deployed' (1,646 m). NASA, Flight Day 10: 'up to 3.9 Gs in the planned entry profile'",
+      "u": "https://www.nasa.gov/blogs/missions/2026/04/10/artemis-ii-flight-day-10-re-entry-live-updates/"
+    },
+    {
+      "l": "NASA (NTRS 20260006849): Artemis II flew 'a modified trajectory without the skip entry'; NASA, 'Rigorous Analysis Confirms NASA's Artemis II Heat Shield Performance': the entry was changed 'by shortening the maximum downrange distance the spacecraft could fly'; splashdown 'only 0.59 miles from the predicted landing site'",
+      "u": "https://www.nasa.gov/missions/artemis/artemis-2/rigorous-analysis-confirms-nasas-artemis-ii-heat-shield-performance/"
+    },
+    {
+      "l": "Model settings, as Artemis I's (ADR-105): L/D 0.27 (the program's predicted 0.25-0.27, NTRS 20160011319), drag area 26.07 m2 (CD 1.33 on 19.6 m2), the parachute drag areas; entry mass 9,800 kg, between the 9,299 kg nominal landed and 10,387 kg liftoff crew-module masses (NASA, Orion by the Numbers 2026). Entry angle not published: 5.64 degrees, the shallowest tried that reaches the 3,148 km range (5.5 lands 300-430 km short); with these settings the peak reads 4.30 g against the planned 3.9. Guidance: the constant-bank range solve (ADR-088), not the Apollo CMC port, which lofts this short entry to about 70 km and digs a 6-7 g second pulse (ADR-105, Artemis II amendment)",
+      "u": "https://www.nasa.gov/wp-content/uploads/2026/01/orion-by-the-numbers-2026b.pdf"
+    }
+  ]
+}

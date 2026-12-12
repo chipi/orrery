@@ -3,7 +3,7 @@
  *  (A plain module: SvelteKit allows only `load` and friends as exports of +page.server.ts.) */
 
 /** The astrophysics catalogues and papers behind the star, deep-sky, black-hole and Local
- *  Group values (#658). */
+ *  Group values (#658), and the sizes and distances of the /explore scale levels. */
 export const ASTRO_SOURCE_IDS = [
   'hyg-v41',
   'gaia-dpac',
@@ -17,6 +17,12 @@ export const ASTRO_SOURCE_IDS = [
   'mcconnachie-2012',
   'black-hole-parameters',
   'gravity-eht-galactic-centre',
+  'nasa-imagine-scales',
+  'milky-way-bar-wegg-2015',
+  'milky-way-bar-lucey-2023',
+  'local-volume-distance-papers',
+  'laniakea-tully-2014',
+  'cosmic-web-structure-papers',
 ];
 
 /** NASA JPL's planetary data: positions (ADR-095), physical parameters, satellite parameters, and

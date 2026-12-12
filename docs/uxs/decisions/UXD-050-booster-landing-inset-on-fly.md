@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; unit and e2e tests, see Verification; not checked on a real GPU, see Not done); partly superseded by [UXD-052](UXD-052-booster-returns-play-full-frame-when-the-entry-burn-is-sourced.md): a drone-ship or Falcon 9 landing-zone landing with a sourced or approximate entry burn plays full frame, no longer as an inset. The inset stays for tower catches, Falcon Heavy side boosters and landings without an entry-burn time
 - **Date**: 2026-11-22 (proposed) · 2026-11-22 (decided)
-- **Decider**: the operator, 2026-11-22 — chose "inset at real time" from the three options below (plan row F2 of `docs/wip/2026-11-21-0.9.11-plan.md`)
+- **Decider**: the operator, 2026-11-22 — chose "inset at real time" from the three options below (plan row F2 of the 0.9.11 plan)
 - **Answers**: 0.9.11 plan row F2 ("Booster landings, more")
 - **Builds on**: [UXD-046](UXD-046-the-launch-runs-a-seeded-camera-director.md) (the launch scene and its camera director), [UXD-042](UXD-042-plan-to-fly-handoff-grouped-destinations-and-the-journey-bar.md) (the flight-plan beats and the play-bar marker row)
 - **Changes**: [UXS-003](../UXS-003.md) (Booster landing inset), `05_Design_System.md` §5.12 (the launch scene), TA.md (Launch / powered ascent), [IA](../IA.md) §surfaces (`/fly`), `src/lib/three/README.md`, `src/lib/three/landing-inset.ts`, `engine-plume.ts`, `ascent-renderer.ts`, `src/lib/components/LaunchScene.svelte`, `src/lib/orbital/flight-plan-beats.ts`, `ascent-hud.ts`, `src/lib/physics/ascent/ascent-physics.ts`
@@ -17,7 +17,7 @@ landing is drawn and when.
 
 The data is per flight, not per vehicle: Hera's booster and all three Europa Clipper cores were
 expended, Psyche's side boosters landed on LZ-1 and LZ-2, Inspiration4's booster landed on a drone
-ship. The sources are in `docs/wip/2026-11-22-booster-recovery-sourced.md`.
+ship. The sources are in `docs/research/sources/2026-11-22-booster-recovery-sourced.md`.
 
 ## Options
 

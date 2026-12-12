@@ -50,6 +50,7 @@
     }
   ],
   "targetDownrangeKm": 2315,
+  "entryGuidance": "apollo-cmc",
   "afterTouchdown": {
     "holdS": 12,
     "beats": [

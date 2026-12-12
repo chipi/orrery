@@ -26,6 +26,7 @@ const SEED_ROUTES = [
   '/explore',
   '/explore/hub',
   '/worlds',
+  '/stations',
   '/catalog',
   '/learn',
   '/missions',

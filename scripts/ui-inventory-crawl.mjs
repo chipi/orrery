@@ -15,7 +15,7 @@
  * the routes and the state (page or "open: <disclosure label>") it appears in.
  *
  *   node scripts/ui-inventory-crawl.mjs --base=http://localhost:4173 \
- *     [--out=docs/wip/<date>-ui-inventory.json] [--only=/moon,/missions] [--max-disclosures=12]
+ *     [--out=<file>] [--only=/moon,/missions] [--max-disclosures=12]
  *
  * Needs a running build (npm run build && npm run preview). Read-only against the site.
  */
@@ -30,7 +30,7 @@ const arg = (k, d) =>
     .slice(1)
     .join('=') ?? d;
 const BASE = arg('base', 'http://localhost:4173');
-const OUT = arg('out', `docs/wip/${new Date().toISOString().slice(0, 10)}-ui-inventory.json`);
+const OUT = arg('out', `test-results/${new Date().toISOString().slice(0, 10)}-ui-inventory.json`);
 const MAX_DISC = Number(arg('max-disclosures', '12'));
 const ONLY = arg('only', '');
 

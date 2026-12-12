@@ -35,6 +35,11 @@
   ],
   "flight_events": [
     {
+      "met": 934.4903,
+      "label": "3I/ATLAS — een interstellaire komeet",
+      "description": "November 2025. Juice observeerde de interstellaire komeet 3I/ATLAS van 2 tot 25 november; zijn dichtste nadering van de komeet was op 4 november, op ongeveer 0,4 AE (circa 60 miljoen km)."
+    },
+    {
       "met": 1263,
       "label": "Aarde nr. 2 — zwaartekrachtassist",
       "description": "September 2026. Levert energie voor de derde etappe van de reis naar Jupiter."

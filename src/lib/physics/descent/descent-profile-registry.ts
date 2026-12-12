@@ -430,7 +430,6 @@ const COMET_HARPOON: ArchetypeBuilder = (p) => [
   {
     kind: 'airbag_bounce',
     endTrigger: { type: 'ground', value: 0 },
-    events: ['first_contact', 'bounce', 'touchdown'],
   },
 ];
 
@@ -593,6 +592,12 @@ export interface RawDescentProfile {
    *  L/D, the entry computer solves the bank that lands here. MODEL ESTIMATE — declare in
    *  `estimatedFields`. Absent = full lift-up (open loop). */
   targetDownrangeKm?: number;
+  /** Fly the entry on the Apollo CMC's closed-loop guidance (ADR-104) instead of the constant-bank
+   *  solve. Needs `targetDownrangeKm` and a positive L/D. */
+  entryGuidance?: 'apollo-cmc';
+  /** Whose names the HUD gives the CMC's programs on a skip entry (ADR-105): Orion's PredGuid
+   *  phases or Chang'e's skip phases. The guidance flown is the same; only the names change. */
+  entryComputerNames?: 'orion' | 'change';
   /** Names of fields whose values are MODEL-AUTHORED ESTIMATES, not taken from the `provenance`
    *  sources (ADR-088 Phase 0b). The provenance block backs sourced fields (mass, Cd·A); it does
    *  NOT back these. A test enforces that any Earth profile setting liftToDragRatio/targetDownrangeKm
@@ -630,6 +635,8 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
     entryCdA: raw.entryCdA,
     liftToDragRatio: raw.liftToDragRatio,
     targetDownrangeKm: raw.targetDownrangeKm,
+    ...(raw.entryGuidance ? { entryGuidance: raw.entryGuidance } : {}),
+    ...(raw.entryComputerNames ? { entryComputerNames: raw.entryComputerNames } : {}),
     dynamicGamma: raw.dynamicGamma,
     retroPropellantKg: raw.retroPropellantKg,
     phases: build(raw.params ?? {}),
@@ -708,6 +715,8 @@ export const DESCENT_MISSION_IDS = new Set<string>([
   'vostok-1', // Gagarin — first human, 1 orbit, Saratov steppe landing
   'apollo7', // first crewed Apollo — Apollo CM, 163 orbits, Atlantic splashdown
   'apollo8', // first crewed lunar-return entry — 10.8 km/s guided double-pulse entry
+  'apollo10', // the dress rehearsal's lunar-return entry (2026-12-09)
+  'apollo13', // home after the aborted landing (2026-12-09)
   // The rest of the Tier-1 set (Mercury/Gemini/Vostok/Voskhod/Apollo CM/Soyuz/
   // Dragon/Shenzhou + 2 Mercury-Redstone suborbital hops).
   'aurora-7',
@@ -744,12 +753,18 @@ export const DESCENT_MISSION_IDS = new Set<string>([
   'shenzhou-12', // after the first crew's 92 days on Tiangong (W9)
   'soyuz-tm-31', // Expedition 1's Soyuz, home with the TM-32 visitors (W9)
   'soyuz-t-15', // home from Mir after the flight to Salyut 7 and back (W9)
+  'shenzhou-5', // Yang Liwei, China's first crewed flight (2026-12-09)
+  'soyuz-t-13', // home from the Salyut 7 rescue (2026-12-09)
 ]);
 
 /** True when a mission plays a descent act (has a hand-authored profile). */
 export function hasDescentProfile(missionId: string | undefined | null): boolean {
-  return missionId != null && DESCENT_MISSION_IDS.has(missionId);
+  return missionId != null && (DESCENT_MISSION_IDS.has(missionId) || missionId in DESCENT_OF);
 }
+
+/** A mission whose descent is another's profile: Cassini carried ESA's Huygens to Titan, and its
+ *  film plays Huygens' descent on the day of the landing. */
+const DESCENT_OF: Readonly<Record<string, string>> = { cassini: 'huygens' };
 
 /** Minimal fail-closed shape check for a loaded thin profile. */
 function isValidRaw(d: unknown): d is RawDescentProfile {
@@ -781,7 +796,7 @@ export async function loadDescentProfile(
   baseUrl = '',
 ): Promise<DescentProfile | null> {
   if (!hasDescentProfile(missionId)) return null;
-  return loadDescentProfileFile(missionId, fetchFn, baseUrl);
+  return loadDescentProfileFile(DESCENT_OF[missionId!] ?? missionId, fetchFn, baseUrl);
 }
 
 /**

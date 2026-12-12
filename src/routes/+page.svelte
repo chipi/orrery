@@ -9,7 +9,6 @@
   import * as m from '$lib/paraglide/messages';
   import JsonLd from '$lib/components/JsonLd.svelte';
   import RouteGlyph from '$lib/components/RouteGlyph.svelte';
-  import RouteGlyphDefs from '$lib/components/RouteGlyphDefs.svelte';
   import { SCALE_SHELL_CARD_LIST } from '$lib/explore/scale-shell-cards';
   import { website } from '$lib/json-ld';
   import { canonicalUrl, metaDescription } from '$lib/seo';
@@ -288,8 +287,6 @@
 
   <section class="route-cards" aria-labelledby="cards-heading">
     <h2 id="cards-heading">{m.landing_section_cards_heading({ count: destinationCount })}</h2>
-
-    <RouteGlyphDefs />
 
     <ul class="card-grid" data-testid="landing-cards" data-audio-stage="route-grid">
       {#each grid as item ('heading' in item ? item.heading : item.glyph)}

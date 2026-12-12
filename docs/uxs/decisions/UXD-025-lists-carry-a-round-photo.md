@@ -2,7 +2,7 @@
 
 - **Status**: accepted (T1 built: the component, the resolver, the manifest, the regime panel and its founding missions; T2 built: the solar-system and the Worlds' INDEXes; T3a built: the station lists and the belt members; T4 built: the fleet panel and the entity pages; T3b built: the PATHS legend; T5 built: the neighbourhood and outer-scale INDEXes and the galaxy and structure Related lists, L46)
 - **Date**: 2026-11-13 (proposed and decided)
-- **Decider**: the operator, 2026-11-13 — all 8 recommendations of `docs/wip/2026-11-13-L45-thumbnail-scan-brief.md` §13 approved (option a each); slices T1 to T4 approved, built in that order
+- **Decider**: the operator, 2026-11-13 — all 8 recommendations of the L45 thumbnail scan brief approved (option a each); slices T1 to T4 approved, built in that order
 - **Answers**: L45 of the UX feedback plan
 - **Builds on**: [UXD-024](UXD-024-orbit-ruler-one-row-draws-its-regime.md) (the 28 px resident photo this generalises), [UXD-001](UXD-001-ui-accent-blue-replaces-teal.md) (no teal or cyan ring), [UXD-017](UXD-017-one-index-on-every-scale.md) (the INDEX rows T2 puts a photo in)
 - **Changes**: `src/lib/components/EntityThumb.svelte`, `src/lib/entity-thumb.ts` (new, each with its test), `RegimePanel.svelte`, `surface-map/nation-palette.ts` (`agencyRingColor`), `scripts/build-entity-thumbs.ts` (new), `scripts/vision/build-credit-thumbs.mjs` (`--paths`), `scripts/validate-data.ts`, `static/data/entity-thumbs.json` (new; T2 adds `sites`), T2: `ScaleIndex.svelte`, `SurfaceIndexPanel.svelte`, `index-panel.css`, `surface-map/surface-index.ts` (`IndexItem.thumb`), `data/gallery-ids.ts` (extracted from `galleries.ts`), `static/data/orbit-regime-thumbs.json`, 352 files in `static/credit-thumbs/images/`, 22 `1x1.jpg` crops in `static/images/`, T3a and T4: `StationRoute.svelte`, `BeltPanel.svelte`, `FleetEntryPanel.svelte`, `SiteEntityPage.svelte`, `entity-page.css`, `surface-scene/MuseumPanel.svelte`, `routes/fleet/[id]/` and `routes/programs/[id]/` pages, `entity-thumb.ts` (`beltMemberThumb`), `data/site-entity.ts` (hardware `agency`), T3b: `routes/explore/HudControls.svelte`, no data file; [UXS-014](../UXS-014.md), Design System §5.16, `docs/adr/TA.md`, `docs/accessibility.md`, the component and scripts READMEs
@@ -169,8 +169,7 @@ map, loading the 512 px crop (30 to 56 KB) where the pipeline already has a 192 
 
 ## T5 — the neighbourhood and outer-scale INDEXes and the Related lists (L46, built 2026-11-15)
 
-Decision 6 held these lists until the content pass raised coverage. L46 phase 1 found the photos
-(`docs/wip/2026-11-15-L46-candidates.md`); the operator approved a set image by image on 2026-11-15; this is phase 2.
+Decision 6 held these lists until the content pass raised coverage. L46 phase 1 found the photos; the operator approved a set image by image on 2026-11-15; this is phase 2.
 
 1. **What shipped.** Deep sky: 94 photos (Commons, free licences, each file's page re-read and its licence checked;
    the 5 faint or non-round ones — M18, M25, M36, M62, M67 — dropped by the operator). Outer scales: 18 photos, 3

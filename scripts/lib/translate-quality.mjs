@@ -1,7 +1,7 @@
 /**
  * Shared translation rules and output checks for every translation script
  * (scripts/translate-*.mjs, scripts/retranslate-fields.mjs). Built from the
- * 2026-10-17 translation-quality audit (docs/wip/_archive/2026-10-17-post-v1-arc-plan.md
+ * 2026-10-17 translation-quality audit (post-v1 arc plan
  * item 9b): each check below rejects a defect found shipped in the corpus.
  *
  * translate-model.mjs's translationClient() applies BASE_RULES, NAME_POLICY and
@@ -304,6 +304,9 @@ export function gazetteer() {
     'ULA',
     'ISS',
     'JPL',
+    // a mission of the Pioneer program, named only inside programs/pioneer.json (not a top-level
+    // name the walk below reads); every locale's program page keeps it in Latin
+    'Pioneer Venus',
   ]);
   const root = path.resolve(import.meta.dirname, '../../i18n-src/en-US');
   const skipDirs = new Set([

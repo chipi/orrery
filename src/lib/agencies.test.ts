@@ -1,11 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { base } from '$app/paths';
 import {
   AGENCIES,
   resolveAgency,
   splitAgencies,
   resolveAgencyCompound,
-  agencyLogo,
   agencyShortName,
   agencyFullName,
   agencyColor,
@@ -23,6 +21,10 @@ describe('resolveAgency', () => {
 
   it('resolves a spelled-out LL2 full name alias', () => {
     expect(resolveAgency('national aeronautics and space administration')?.short).toBe('NASA');
+  });
+
+  it('gives the launch feed’s "Russian Space Forces" a short badge form', () => {
+    expect(agencyShortName('Russian Space Forces')).toBe('VKS');
   });
 
   it('returns null for null / undefined / empty input', () => {
@@ -80,26 +82,6 @@ describe('resolveAgencyCompound', () => {
 
   it('returns [] when nothing resolves', () => {
     expect(resolveAgencyCompound('Nobody / Nothing')).toEqual([]);
-  });
-});
-
-describe('agencyLogo', () => {
-  it('returns the base-prefixed logo path for an agency that ships one', () => {
-    expect(agencyLogo('nasa')).toBe(`${base}/logos/nasa.svg`);
-  });
-
-  it('returns null for an agency with no logo asset', () => {
-    // ULA ships no SVG (logo: null).
-    expect(agencyLogo('ula')).toBeNull();
-  });
-
-  it('uses the first resolved component for a compound string', () => {
-    expect(agencyLogo('NASA / ESA')).toBe(`${base}/logos/nasa.svg`);
-  });
-
-  it('returns null when the string resolves to nothing', () => {
-    expect(agencyLogo('Nobody Inc')).toBeNull();
-    expect(agencyLogo(null)).toBeNull();
   });
 });
 

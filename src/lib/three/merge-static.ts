@@ -1,7 +1,7 @@
 /**
  * Build-time merge of a model's static parts: one mesh per material and pick tag, so a station
  * module costs a handful of draw calls however many parts it is built from (the station
- * level-of-detail standard, docs/wip/2026-11-27-station-lod-standard.md §3.4: merging is the
+ * level-of-detail standard, docs/research/sources/2026-11-27-station-lod-standard.md §3.4: merging is the
  * pattern for every station wherever possible).
  *
  * A mesh is left as it is when anything may move, find or treat it on its own:

@@ -1,12 +1,12 @@
 /**
  * The ISS, the one model of the station: the /iss page, its AR replay and the /fly dockings (Soyuz
  * TM-31 to the first station, Crew Dragon Demo-2 to Harmony) all draw this (operator decisions
- * 19–20; the station level-of-detail standard, docs/wip/2026-11-27-station-lod-standard.md). Built
+ * 19–20; the station level-of-detail standard, docs/research/sources/2026-11-27-station-lod-standard.md). Built
  * in metres and drawn as of a date: the modules as they arrived and moved, the truss by segment,
  * P6 on Z1 and then at the port end, the eight wings and the eight iROSAs, the radiators,
  * Canadarm2 and Dextre, the ports where the ships dock.
  *
- * Sourced (docs/wip/2026-11-27-iss-model-sourced.md: NASA's ISS Utilization Guide 2015 fact
+ * Sourced (docs/research/sources/2026-11-27-iss-model-sourced.md: NASA's ISS Utilization Guide 2015 fact
  * sheets, the Reference Guide 2010, the Facts and Figures and Assembly Elements pages, the shuttle
  * press kits): every module's length, diameter, port and dates; the truss 94 m (310 ft) with S0
  * 13.2 m, S1/P1 13.7 m, P3/P4 13.8 m and S3/S4 13.7 m each as one element, P5/S5 3.4 m; the wings 35.1 by

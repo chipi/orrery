@@ -38,5 +38,12 @@
       "type": "info"
     }
   ],
-  "vehicle_stage": "estágios superiores IUS + PAM-S"
+  "vehicle_stage": "estágios superiores IUS + PAM-S",
+  "flight_events": [
+    {
+      "met": 2034.0088,
+      "label": "Pela cauda do cometa Hyakutake",
+      "description": "1996-05-01. A Ulysses atravessou a cauda do cometa Hyakutake, por acaso: a mais longa cauda de cometa já registrada."
+    }
+  ]
 }

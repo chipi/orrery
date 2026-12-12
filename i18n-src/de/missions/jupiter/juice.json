@@ -34,6 +34,11 @@
   ],
   "flight_events": [
     {
+      "met": 934.4903,
+      "label": "3I/ATLAS — ein interstellarer Komet",
+      "description": "November 2025. Juice beobachtete den interstellaren Kometen 3I/ATLAS vom 2. bis 25. November; seine größte Annäherung an den Kometen war am 4. November, in etwa 0,4 AE (rund 60 Millionen km)."
+    },
+    {
       "met": 1263,
       "label": "Erde Nr. 2 — Swing-by",
       "description": "September 2026. Liefert Energie für den dritten Abschnitt des Flugs zum Jupiter."

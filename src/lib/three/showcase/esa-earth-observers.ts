@@ -10,7 +10,7 @@
  * five-panel SAR antenna beside the two three-panel wings; Biomass's 12 m gold mesh reflector on
  * its lattice boom over the bus and the feed.
  *
- * Dimensions and their sources (or "estimated"): docs/wip/2026-12-03-esa-craft-models-sourced.md.
+ * Dimensions and their sources (or "estimated"): docs/research/sources/2026-12-03-esa-craft-models-sourced.md.
  */
 import * as THREE from 'three';
 import type { ShowcaseModel, ShowcaseRef } from './types';
@@ -616,7 +616,7 @@ const ESA = (u: string, what: string): ShowcaseRef => ({ l: `ESA — ${what}`, u
 
 /** Aeolus, Sentinel-1C and Biomass have no sourced length in the fleet, so each says how its height was judged. */
 const EST = (basis: string): string =>
-  `No length in the fleet; the model is drawn at ${basis} (see docs/wip/2026-12-03-esa-craft-models-sourced.md).`;
+  `No length in the fleet; the model is drawn at ${basis} (see docs/research/sources/2026-12-03-esa-craft-models-sourced.md).`;
 
 export const SHOWCASE: Record<string, ShowcaseModel> = {
   'lisa-pathfinder': {

@@ -7,8 +7,19 @@
  * scales the whole film.
  */
 
-/** Missions whose long cruise gaps run fast (operator, 2026-12-03: Voyager 1's plan). */
-export const PACED_CRUISE: ReadonlySet<string> = new Set(['voyager-1']);
+/** Missions whose long cruise gaps run fast (operator, 2026-12-03: Voyager 1's plan; Pioneer 10
+ *  and Voyager 2 run on to a milestone past their last planet, and Galileo, Cassini and Juno
+ *  through their years in orbit, and Rosetta through its 31 months asleep and two years at 67P,
+ *  2026-12-10). */
+export const PACED_CRUISE: ReadonlySet<string> = new Set([
+  'cassini',
+  'galileo',
+  'juno',
+  'pioneer-10',
+  'rosetta',
+  'voyager-1',
+  'voyager-2',
+]);
 
 /** The base clock rate (days a second) the pacing is set against. */
 export const CRUISE_BASE_DPS = 7;

@@ -4,6 +4,7 @@ import { circularVelocityKms, visVivaKms } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
 import { G0 } from '../util/constants';
 import { ORBIT_BODY_IDS } from './shared';
+import { REFERENCE_CASES } from '../reference-cases';
 
 // ─── "Come home" (M-return) — deorbit + re-entry heating, before the parachute ──
 
@@ -145,7 +146,8 @@ export const entryHeating: FormulaDef<{
       kind: 'number',
       default: 3,
       min: 0.5,
-      max: 10,
+      // probes dive steeply (Huygens at Titan about 65°); a crewed Earth entry stays under 10°
+      max: 90,
       step: 0.5,
     },
     {
@@ -184,7 +186,9 @@ export const entryHeating: FormulaDef<{
     const energyMjkg = (0.5 * v * v) / 1e6;
     const peakG = (v * v * Math.sin(gamma)) / (2 * Math.E * H) / G0;
     const points: Vec2[] = [];
-    for (let deg = 0.5; deg <= 10.001; deg += 0.5) {
+    // to 10° (crewed entries), or past a steep probe's angle when the goal sets one
+    const maxDeg = Math.min(90, Math.max(10, flightPathAngleDeg * 1.25));
+    for (let deg = 0.5; deg <= maxDeg + 1e-9; deg += maxDeg / 40) {
       points.push({
         x: deg,
         y: (v * v * Math.sin((deg * Math.PI) / 180)) / (2 * Math.E * H) / G0,
@@ -199,6 +203,12 @@ export const entryHeating: FormulaDef<{
       assumptions: ['lab.assume.ballistic-entry', 'lab.assume.exponential-atmosphere'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'flightPathAngleDeg' },
+        refs: [REFERENCE_CASES.apollo11, REFERENCE_CASES.artemis1].map((c) => ({
+          x: Math.abs(c.values.entryAngle.value),
+          labelKey: c.labelKey,
+          source: c.values.entryAngle.source,
+        })),
         provenance: { fidelity: 'computed', module: 'mechanics/atmosphere' },
         assumptions: ['lab.assume.ballistic-entry'],
         x: { labelKey: 'lab.axis.entry-angle', units: 'deg' },
@@ -348,7 +358,16 @@ export const entryCorridor: FormulaDef<{
         assumptions: ['lab.assume.ballistic-entry'],
       } satisfies FormulaResult;
     }
-    const ENTRY_ALT_KM = 122; // the conventional entry-interface altitude
+    // The entry interface where a mission defined one: Earth, Apollo's 400,000 ft (R3); Venus,
+    // the Pioneer Venus probes' 200 km (R31); Jupiter, the Galileo probe's 450 km above the 1-bar
+    // level (R32). Any other body keeps Earth's height as a model setting, and the figure says so.
+    const isEarth = Math.abs(bodyRadiusKm - 6371) < 10;
+    const flownEntry = [
+      { rKm: 6371, v: REFERENCE_CASES.apollo11.values.entryInterfaceAlt },
+      { rKm: 6051.8, v: REFERENCE_CASES.pioneerVenus.values.entryInterfaceAlt },
+      { rKm: 71492, v: REFERENCE_CASES.galileoProbe.values.entryInterfaceAlt },
+    ].find((b) => Math.abs(bodyRadiusKm - b.rKm) < 10)?.v;
+    const ENTRY_ALT_KM = flownEntry ? flownEntry.value : 122;
     const CAPTURE_ALT_KM = 60; // below this the atmosphere is dense enough to capture
     // µ from the body's own surface gravity: µ = g·R² (g[m/s²]·R[km]² / 1000 → km³/s²).
     const mu = (surfaceGravityMs2 * bodyRadiusKm * bodyRadiusKm) / 1000;
@@ -392,6 +411,43 @@ export const entryCorridor: FormulaDef<{
 
     const corridorWidthDeg = Math.max(0, gLimitBoundaryDeg - skipBoundaryDeg);
 
+    // The figure's paths: the vacuum conic from the entry interface at an angle, as (downrange
+    // km along the surface, altitude km). The kernel's own model: a path whose perigee is below
+    // the capture floor is captured, so it ends where it crosses the floor; one whose perigee
+    // stays above it skips back out through the entry interface.
+    const pathAt = (deg: number): [number, number][] => {
+      const g = (Math.max(0, deg) * Math.PI) / 180;
+      // Straight down: the conic degenerates (no angular momentum, 0/0 at the centre), and one
+      // NaN point blanked the whole figure on Venus, where the g limit sits at 90°.
+      if (Math.cos(g) < 1e-9) {
+        return [
+          [0, ENTRY_ALT_KM],
+          [0, CAPTURE_ALT_KM],
+        ];
+      }
+      const h = rEI * v * Math.cos(g);
+      const p = (h * h) / mu;
+      const e = Math.sqrt(Math.max(0, 1 + (2 * eps * h * h) / (mu * mu)));
+      if (e < 1e-9) return [[0, ENTRY_ALT_KM]];
+      const nu0 = -Math.acos(Math.max(-1, Math.min(1, (p / rEI - 1) / e)));
+      const captured = p / (1 + e) < rc - 1e-6;
+      const out: [number, number][] = [];
+      for (let i = 0; i <= 240; i += 1) {
+        const nu = nu0 + (-2 * nu0 * i) / 240;
+        const alt = p / (1 + e * Math.cos(nu)) - bodyRadiusKm;
+        const x = (nu - nu0) * bodyRadiusKm;
+        if (captured && alt <= CAPTURE_ALT_KM) {
+          // the crossing, by linear interpolation from the previous sample
+          const [px, pa] = out[out.length - 1] ?? [x, alt];
+          const k = pa === alt ? 0 : (pa - CAPTURE_ALT_KM) / (pa - alt);
+          out.push([px + (x - px) * k, CAPTURE_ALT_KM]);
+          break;
+        }
+        out.push([x, alt]);
+      }
+      return out;
+    };
+
     return {
       values: {
         perigeeAltKm: { value: perigeeAltKm, units: 'km' },
@@ -414,6 +470,32 @@ export const entryCorridor: FormulaDef<{
         entryDeg: flightPathAngleDeg,
         peakGeeAtEntry: peakG,
         perigeeAltKm,
+        entryAltKm: ENTRY_ALT_KM,
+        entryAltSource: flownEntry?.source,
+        captureAltKm: CAPTURE_ALT_KM,
+        paths: {
+          chosen: pathAt(flightPathAngleDeg),
+          skip: pathAt(skipBoundaryDeg),
+          gLimit: pathAt(gLimitBoundaryDeg),
+        },
+        // Earth: two flown lunar returns, both lifting (so not points of this ballistic model)
+        reference: isEarth
+          ? [
+              {
+                labelKey: REFERENCE_CASES.apollo11.labelKey,
+                angleDeg: -REFERENCE_CASES.apollo11.values.entryAngle.value,
+                speedKms: REFERENCE_CASES.apollo11.values.entrySpeed.value,
+                source: REFERENCE_CASES.apollo11.values.entryAngle.source,
+              },
+              {
+                labelKey: REFERENCE_CASES.artemis1.labelKey,
+                angleDeg: -REFERENCE_CASES.artemis1.values.entryAngle.value,
+                speedKms: REFERENCE_CASES.artemis1.values.entrySpeed.value,
+                source: REFERENCE_CASES.artemis1.values.entryAngle.source,
+              },
+            ]
+          : undefined,
+        drag: { inputKey: 'flightPathAngleDeg' },
       },
     } satisfies FormulaResult;
   },

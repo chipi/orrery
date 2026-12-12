@@ -41,10 +41,6 @@
           ]
         },
         "url": { "type": "string", "format": "uri" },
-        "logo_path": {
-          "type": "string",
-          "description": "Served path to the masthead logo (e.g. '/logos/nasa.svg')."
-        },
         "license_summary": {
           "type": "string",
           "description": "One-line summary of the dominant license terms (e.g. 'Public domain — U.S. Government work', 'Creative Commons CC BY-SA 4.0'). Per-image entries still carry their own license_short."

@@ -115,6 +115,10 @@ jobs:
       # `npm run test:coverage` explicitly when you want to verify the
       # gate before pushing.
       - run: npm run test:coverage
+      # The MCP compute budget is CPU time, which coverage instrumentation inflates ~4.5x; the
+      # coverage run skips that bound and this run checks it on bare code.
+      - name: MCP compute budget (no coverage)
+        run: npx vitest run server/mcp/compute-budget.test.ts
       - run: npm run validate-data
       # Build as deploy-prod does (SENTRY_SOURCEMAPS: debug ids, hidden maps, no upload) so the
       # route budget measures the bytes prod ships: 0.9.6 passed here at ~99 KB and failed the

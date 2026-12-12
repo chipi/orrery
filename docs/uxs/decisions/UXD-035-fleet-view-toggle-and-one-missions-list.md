@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; checked by unit tests, e2e on three projects and screenshots, not yet by the operator)
 - **Date**: 2026-11-14 (proposed 2026-11-13, decided and built)
-- **Decider**: the operator, 2026-11-14 — the recommendations of `docs/wip/2026-11-13-slice-E4-brief.md` §12 approved as written (E-decisions 16a, 17a, 18a, 19a, 20a, 21a, "approved all E-series recommendations")
+- **Decider**: the operator, 2026-11-14 — the recommendations of the slice E4 brief approved as written (E-decisions 16a, 17a, 18a, 19a, 20a, 21a, "approved all E-series recommendations")
 - **Answers**: FL2, FL3 of the UX feedback plan; slice E4
 - **Builds on**: [UXD-014](UXD-014-one-chip-and-filter.md) (the chip and the FILTERS strip), [UXD-025](UXD-025-lists-carry-a-round-photo.md) (the round photo of a list row, T4), ADR-053 (amended: no portraits, no patches)
 - **Changes**: `src/lib/fleet-missions.ts` (new, `fleet-missions.test.ts`), `src/lib/components/FleetEntryPanel.svelte`, `src/routes/fleet/+page.svelte`, `src/routes/fleet/[id]/+page.server.ts` and `+page.svelte`, `src/types/fleet.ts` (comments), `static/data/fleet/crewed-spacecraft/gemini.json` (6 ids), `messages/*.json` (3 keys added, 2 retired), `scripts/i18n-tools/en-source-hashes.json`, `tests/e2e/fleet-missions-view.spec.ts` and `a11y-fleet-view.spec.ts` (new), `tests/e2e/fleet.spec.ts` (the capsule line-up test)

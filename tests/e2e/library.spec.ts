@@ -69,7 +69,7 @@ test.describe('/library — outbound LEARN-link bill of links', () => {
     const block = html.match(/data-testid="library-astro-sources"[\s\S]*?<\/aside>/)?.[0] ?? '';
     expect(block).toContain('href="/credits"');
     const links = [...block.matchAll(/<a href="(https:[^"]+)"([^>]*)>/g)];
-    expect(links.length).toBe(12); // the catalogues; JPL has its own block below
+    expect(links.length).toBe(18); // the catalogues and the /explore scale-level papers; JPL has its own block below
     for (const [, , attrs] of links) {
       expect(attrs).toContain('target="_blank"');
       expect(attrs).toContain('rel="noopener noreferrer external"');
@@ -166,7 +166,7 @@ test.describe('/library — outbound LEARN-link bill of links', () => {
 
   test('linked from the site footer', async ({ page, isMobile }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    // Desktop: the floating bottom-right footer strip. Touch: the strip is
+    // Desktop: the footer strip at the end of the page (F2). Touch: the strip is
     // hidden and its links live in the nav hamburger drawer (0.7.2).
     let libraryLink;
     if (isMobile) {

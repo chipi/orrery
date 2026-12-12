@@ -2,7 +2,7 @@
   SurfaceIndexPanel — searchable orbit/land index for /mars, /moon, /earth.
 
   Renders a search box + Domain / Agency / Era / Status filter chips + a
-  scrollable, logo-badged list. A row click calls `onSelect(id)`; the host
+  scrollable list. A row click calls `onSelect(id)`; the host
   (SurfaceScene) wires that to `selectSite(id, { face: true })` which flies the
   camera + opens the detail panel. Layout-agnostic: fills its container, so the
   same component drives the desktop side-panel and the mobile drawer body.
@@ -198,7 +198,7 @@
             active={agencyFilter === a}
             onclick={() => (agencyFilter = a)}
           >
-            <AgencyBadge agency={a} /><span>{a}</span>
+            <span>{a}</span>
           </Chip>
         {/each}
       </ChipGroup>
@@ -276,7 +276,9 @@
             {/if}
           </span>
           <span class="row-name">{item.name}</span>
-          <span class="row-badge"><AgencyBadge agency={item.agencies.join(' / ')} /></span>
+          {#if item.agencies.length}<span class="row-badge"
+              ><AgencyBadge agency={item.agencies.join(' / ')} size="sm" /></span
+            >{/if}
           <span class="row-meta" title={metaOf(item)}>{metaShown(item)}</span>
         </button>
         {#if pageIds.has(item.id)}
@@ -348,9 +350,6 @@
   }
   .sidx-filters :global(.idx-filters-btn) {
     margin-inline-start: auto;
-  }
-  .sidx-fold :global(.badge) {
-    height: 13px;
   }
   .sidx-count {
     position: absolute;
@@ -424,7 +423,7 @@
     letter-spacing: 0.5px;
     color: var(--color-text);
   }
-  /* Two lines: the name and the agency logos over `year · status · In orbit|On land`, which
+  /* Two lines: the name over `year · status · In orbit|On land`, which
      would squeeze the name to nothing beside it. */
   .sidx-row {
     display: grid;
@@ -467,9 +466,12 @@
     height: 8px;
     border-radius: 50%;
   }
+  /* The agency badge at the name's end, never wider than a third of the row. */
   .row-badge {
     grid-area: badge;
     display: flex;
+    max-inline-size: 9rem;
+    min-inline-size: 0;
   }
   .row-name {
     grid-area: name;

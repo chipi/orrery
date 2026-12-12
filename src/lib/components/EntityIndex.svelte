@@ -72,6 +72,18 @@
     color: var(--color-accent);
     outline: none;
   }
+  /* On touch the summary and each link are 44 px lines. */
+  @media (hover: none), (pointer: coarse) {
+    summary {
+      min-height: 44px;
+    }
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0;
+    }
+  }
   @media (min-width: 640px) {
     ul {
       columns: 3;

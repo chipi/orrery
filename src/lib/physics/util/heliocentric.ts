@@ -7,22 +7,29 @@
  * itself reuses the frame-agnostic `hohmannTransfer(r1, r2, µ)` with the Sun's µ; the
  * kernel's frame-independence is the whole point (M2's Hohmann now serves M4 unchanged).
  *
- * Pure. Semi-major axes (AU) are the standard mean values.
+ * Pure. Semi-major axes (AU) are JPL's J2000 values, from the element table the planet positions
+ * use (`ephemeris/planets.ts`), so a circular-orbit transfer and the real positions agree on
+ * every orbit's size (operator, 2026-12-08: use the JPL planetary models, invent nothing else).
  */
 import { AU_TO_KM, MU_SUN_KM3_S2 } from './constants';
 import { orbitalPeriodS } from '../mechanics/orbits';
+import { semiMajorAxisAu, type PlanetId } from '../ephemeris/planets';
 
-/** Planet mean orbital semi-major axis (AU). */
-export const HELIO_ORBIT_AU: Record<string, number> = {
-  mercury: 0.387,
-  venus: 0.723,
-  earth: 1.0,
-  mars: 1.524,
-  jupiter: 5.204,
-  saturn: 9.583,
-  uranus: 19.191,
-  neptune: 30.07,
-};
+const PLANET_IDS: PlanetId[] = [
+  'mercury',
+  'venus',
+  'earth',
+  'mars',
+  'jupiter',
+  'saturn',
+  'uranus',
+  'neptune',
+];
+
+/** Planet orbital semi-major axis (AU), JPL J2000 (the Earth row is the Earth-Moon barycentre). */
+export const HELIO_ORBIT_AU: Record<string, number> = Object.fromEntries(
+  PLANET_IDS.map((id) => [id, semiMajorAxisAu(id)]),
+);
 
 export interface HelioModel {
   id: string;

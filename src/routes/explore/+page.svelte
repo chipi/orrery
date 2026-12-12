@@ -128,7 +128,6 @@
   import WarpOverlays from './WarpOverlays.svelte';
   import ScaleNav from './ScaleNav.svelte';
   import LevelContextCard from '$lib/components/LevelContextCard.svelte';
-  import { createLevelCardState } from '$lib/explore/level-card-state.svelte';
   import ExploreHint from '$lib/components/ExploreHint.svelte';
   import SunCompass from './SunCompass.svelte';
   import ScaleStrip from './ScaleStrip.svelte';
@@ -153,7 +152,7 @@
   import { computeLensPanel, scaleNavBackTarget, type ScaleNavExit } from '$lib/explore/lens-panel';
   import { watchExploreLayers } from '$lib/explore/layer-watchers';
   import { createUrlGuards, setupExploreUrlSync } from '$lib/explore/explore-url-sync.svelte';
-  import { distanceWithUnit, SATELLITE_STATS } from '$lib/explore/format';
+  import { SATELLITE_STATS } from '$lib/explore/format';
 
   // Planet visual config (PlanetVisual / SatelliteDef / PLANETS) now lives in
   // $lib/explore-scene as the single source of truth, shared with the AR
@@ -170,6 +169,35 @@
   // selectable object without the pointer-only canvas. One open state for all eight scales; it
   // stays open across a scale jump on a fine pointer and closes on a coarse one.
   let indexOpen = $state(false);
+  // The level card's side panel (Read more in the picker's ladder). It and the INDEX share the
+  // left side: opening one closes the other.
+  let levelOpen = $state(false);
+  $effect(() => {
+    if (indexOpen) untrack(() => (levelOpen = false));
+  });
+  // On a desktop the MISSIONS tab's panel (the iconic-missions legend, shown while PATHS is on)
+  // takes the same left slot: opening any of the three closes the other two. Touch keeps the
+  // legend in its own drawer tab, so nothing is closed there.
+  const leftSlotShared = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  $effect(() => {
+    if ((indexOpen || levelOpen) && leftSlotShared()) {
+      untrack(() => {
+        if (layers.paths) {
+          layers.paths = false;
+          clearSelectionIfHidden('paths');
+        }
+      });
+    }
+  });
+  $effect(() => {
+    if (layers.paths && leftSlotShared())
+      untrack(() => {
+        indexOpen = false;
+        levelOpen = false;
+      });
+  });
   /** A phone drawer of the solar-system HUD is open: the INDEX handle hides under it. */
   let exploreDrawerOpen = $state(false);
   // The Sun and each planet carry their own colour as the dot of their row (the scene's catalogue);
@@ -612,19 +640,13 @@
 
   // /explore v2 (PRD-030 / RFC-032) — scale-ruler HUD + boundary state, pushed
   // from the render loop. `scaleReadout` is the fitting distance measure for the
-  // current zoom; `scaleBarPx`/`scaleBarLabel` the map-style bar; `contextId`
-  // which scale-shell we're in (solar system vs stellar neighborhood).
+  // current zoom; `contextId` which scale-shell we're in (solar system vs stellar neighborhood).
   let scaleReadout = $state<ScaleReadout | null>(null);
-  let scaleBarPx = $state(0);
-  let scaleBarLabel = $state('');
   // How far a docked side panel reaches in from the right edge (measured by the host).
   let panelCoverPx = $state(0);
   // The solar system's navigator is flush right (right = panel cover + 8); the HUD row stops
   // 12 px before its left edge, so the two rows never overlap.
-  // The level card hangs under that row at the same right edge and can be wider than the picker
-  // (de at 390 px: the HUD row's second line ran under it), so the HUD row clears the wider.
   let scaleNavWidth = $state(0);
-  const levelCard = createLevelCardState();
   let hudMobileRowsHeight = $state(0);
   let contextId = $state<ExploreContextId>('solar-system');
   // Publish the live scale context to the global store so the Nav highlights the
@@ -891,11 +913,6 @@
   // top-left at every scale (operator 2026-11-25, F1).
   let hudClearRightPx = $derived(panelCoverPx + 16);
   let hudClearLeftPx = $derived(view === '3d' && scaleNavWidth > 0 ? scaleNavWidth + 12 : 0);
-  // The open level card hangs under the navigator at x 38–318 (LevelContextCard); the paths legend
-  // under the HUD row starts past it, at 326.
-  let legendClearLeftPx = $derived(
-    view === '3d' && showLevelPicker && levelCard.expanded && !indexOpen ? 326 : 0,
-  );
   // Applied a frame later: the width comes from a resize observer, and re-wrapping the observed HUD
   // rows inside the same callback raised "ResizeObserver loop completed with undelivered
   // notifications" on phones (an error event every /explore load).
@@ -1574,18 +1591,6 @@
       set scaleReadout(v) {
         scaleReadout = v;
       },
-      get scaleBarPx() {
-        return scaleBarPx;
-      },
-      set scaleBarPx(v) {
-        scaleBarPx = v;
-      },
-      get scaleBarLabel() {
-        return scaleBarLabel;
-      },
-      set scaleBarLabel(v) {
-        scaleBarLabel = v;
-      },
       get panelCoverPx() {
         return panelCoverPx;
       },
@@ -2003,7 +2008,6 @@
       smallBodyById,
       smallBodyPosition,
       DAYS_PER_YEAR,
-      distanceWithUnit,
       iconic,
       sizePathsLegend,
       selectSun,
@@ -2175,14 +2179,16 @@
       resetEnabled={scaleResetEnabled}
       bind:width={scaleNavWidth}
       onReset={resetCurrentScale}
-      levelCard={showLevelPicker ? levelCard : undefined}
+      onLevelMore={() => {
+        indexOpen = false;
+        levelOpen = true;
+      }}
     />
-    {#if showLevelPicker}
+    {#if showLevelPicker && levelOpen}
       <LevelContextCard
         shell={contextId as ShellId}
-        card={levelCard}
-        covered={indexOpen}
-        aboveRuler={exploreRegimes.length > 0 && contextId === 'solar-system' && !activeBlackHole}
+        variant="panel"
+        onClose={() => (levelOpen = false)}
       />
     {/if}
     {#if !hintDone && panelCoverPx === 0}
@@ -2237,8 +2243,6 @@
       readout={scaleReadout}
       {contextId}
       blackHole={!!activeBlackHole}
-      barPx={scaleBarPx}
-      barLabel={scaleBarLabel}
       {bodyHostName}
       {panelCoverPx}
       dockBelow={contextId === 'solar-system' && !activeBlackHole}
@@ -2328,7 +2332,6 @@
     onResetView={resetSolarView}
     clearRightPx={hudClearRightPx}
     clearLeftPx={hudClearLeftAppliedPx}
-    {legendClearLeftPx}
     bind:mobileRowsHeight={hudMobileRowsHeight}
     {layers}
     onToggleLayer={(key) => {
@@ -2544,6 +2547,25 @@
      page. The accessible counterpart to canvas picking. -->
 {#if indexAvailable}
   <div class="scale-index-handle" class:under-drawer={exploreDrawerOpen || indexOpen}>
+    <!-- MISSIONS (operator 2026-12-07): the iconic missions are their own pull tab under INDEX on
+         a desktop, not a layer chip. First in the DOM: the rotated tab column reads bottom-up. The
+         phone keeps its MISSIONS drawer tab. -->
+    {#if contextId === 'solar-system' && !activeBlackHole}
+      <Chip
+        kind="toggle"
+        class="missions-tab"
+        active={layers.paths}
+        data-testid="explore-missions-tab"
+        data-audio-stage="explore-layer-paths"
+        title={m.explore_layer_tip_paths()}
+        onclick={() => {
+          layers.paths = !layers.paths;
+          clearSelectionIfHidden('paths');
+        }}
+      >
+        {m.ui_layer_paths()}
+      </Chip>
+    {/if}
     <Chip
       kind="toggle"
       active={indexOpen}

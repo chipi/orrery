@@ -157,9 +157,9 @@
     padding-bottom: 24px;
   }
   .body :global(p) {
-    font-family: 'Crimson Pro', Georgia, serif;
-    font-size: 19px;
-    line-height: 1.72;
+    font-family: var(--font-reading);
+    font-size: 17px;
+    line-height: 1.65;
     color: rgba(255, 255, 255, 0.9);
     margin: 0 0 22px;
   }

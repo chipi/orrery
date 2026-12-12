@@ -1,5 +1,5 @@
 // Glossary for the black-hole entity pages (0.9.9, deep-level pages phase 2): the astronomy
-// terms of the four black-hole texts (docs/wip/deep-text/batch-01.md) into native-terms.json
+// terms of the four black-hole texts (docs/research/deep-text/batch-01.md) into native-terms.json
 // `term` (they feed /glossary and the term gate), plus the object names (`star`), the bare
 // surname Thorne (`person`) and Curtin University (`agency`). Binding = the site's existing
 // form where the site already writes the term (counted in i18n-src and messages, 2026-11-12),

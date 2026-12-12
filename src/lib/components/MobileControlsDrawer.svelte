@@ -17,7 +17,7 @@
   scrubber / station timeline / footer) via the `--mcd-bottom` CSS var.
 
   Model: ScienceLayersPanel's mobile bottom-drawer (collapse header, 40vh cap,
-  z-37 tier). See docs/wip mobile de-clutter plan.
+  z-37 tier).
 -->
 <script lang="ts">
   import { untrack, type Snippet } from 'svelte';

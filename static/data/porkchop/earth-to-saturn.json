@@ -6138,7 +6138,7 @@
       18.1362,
       20.4258,
       23.225,
-      28,
+      26.3795,
       28,
       28,
       28,
@@ -6448,7 +6448,7 @@
       16.8235,
       16.0471,
       16.349,
-      28,
+      17.6794,
       19.804,
       22.4764,
       25.527,
@@ -6501,13 +6501,13 @@
       28,
       25.5435,
       22.6513,
-      28,
+      20.0702,
       17.9468,
       16.4944,
       15.9874,
       16.5761,
       18.1537,
-      28,
+      20.4674,
       23.2872,
       26.4584,
       28,
@@ -11421,5 +11421,5 @@
       28
     ]
   ],
-  "credit": "Computed at build time via Lambert solver (src/lib/lambert.ts). saturn: 35% cells converged (7320 of 11200 marked no-solution). Ephemerides: static/data/planets.json and static/data/small-bodies.json (Ceres, Pluto). dv_orbit_insertion approximated from public agency technical reports."
+  "credit": "Computed at build time via Lambert solver (src/lib/lambert.ts). saturn: 35% cells converged (7316 of 11200 marked no-solution). Ephemerides: static/data/planets.json and static/data/small-bodies.json (Ceres, Pluto). dv_orbit_insertion approximated from public agency technical reports."
 }

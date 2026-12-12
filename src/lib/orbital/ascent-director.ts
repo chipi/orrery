@@ -13,7 +13,6 @@
  * ascent-cameras.ts; the kept shots (pad, tower_clear, fairing, separation,
  * orbit) delegate to `composeShot`.
  *
- * Doc: docs/wip/2026-11-14-slice-G3-brief.md §4.
  */
 
 import {

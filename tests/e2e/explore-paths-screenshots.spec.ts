@@ -27,7 +27,7 @@ test.describe('/explore — visual smoke (manual)', () => {
     await page.waitForTimeout(1200);
     await page.screenshot({ path: '/tmp/explore-default.png', fullPage: false });
 
-    const chip = page.locator('[data-testid="layer-paths"]');
+    const chip = page.getByTestId('explore-missions-tab');
     await chip.click();
     await page.waitForTimeout(1200);
     await page.screenshot({ path: '/tmp/explore-paths-on.png', fullPage: false });

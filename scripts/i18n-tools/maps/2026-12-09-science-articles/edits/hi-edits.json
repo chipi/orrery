@@ -1,0 +1,18 @@
+[
+  {
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "narrative_101.1",
+    "term": "burn",
+    "decision": "change",
+    "find": "अपना इंजन बर्न पूरा",
+    "replace": "अपना इंजन दहन पूरा"
+  },
+  {
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "narrative_101.2",
+    "term": "burn",
+    "decision": "change",
+    "find": "बर्न के दौरान",
+    "replace": "दहन के दौरान"
+  }
+]

@@ -9,7 +9,6 @@ name: Lock check
 # (@emnapi/* pulled transitively by @rolldown/binding-wasm32-wasi) from the
 # lockfile, which only detonates on the first main CI run POST-merge. This
 # job surfaces that drift on the branch push instead, before the merge.
-# See docs/wip/2026-07-23-explore-overhaul-handover.md §0.
 #
 # `--ignore-scripts` because the "Missing X from lock file" failure happens
 # during resolution, before any postinstall runs — so this catches the exact

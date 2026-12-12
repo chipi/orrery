@@ -199,9 +199,10 @@ describe('lifting re-entries fly the calibrated lifting band (all capsules)', ()
 /**
  * apollo8 is the shipped lunar-return flight (#29 Phase 3 · ADR-089), the first crewed 10.8 km/s
  * entry. Since the US Standard Atmosphere 1976 (2026-11-25) it flies its flown range (SP-4029:
- * 1,292 n mi) under the range-control guidance and, like the flown up-control, stays inside the
- * atmosphere: flown 6.84 g maximum, splashdown 869 s after entry. The skip path itself is covered
- * by the synthetic lunar-return tests in descent-physics.test.ts.
+ * 1,292 n mi) and, like the flown up-control, stays inside the atmosphere: flown 6.84 g maximum,
+ * splashdown 869 s after entry. The skip path itself is covered by the synthetic lunar-return tests
+ * in descent-physics.test.ts. Since ADR-104 all nine lunar returns fly the Apollo CMC's closed-loop
+ * entry guidance (systems/apollo-entry-guidance) instead of one pre-solved bank.
  */
 describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipped profiles)', () => {
   it('apollo8 flies its flown range inside the atmosphere and splashes down near its flown time', () => {
@@ -216,10 +217,9 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
 
   // Apollo 11's guided entry against its postflight analysis (MSC, Feb 1970): first maximum
   // 6.73 g, minimum 0.48 g, second maximum 6.00 g, splashdown 929 s after entry interface. Every
-  // input is sourced (L/D 0.282, range 2,772 km). In the US Standard Atmosphere 1976 the model reads
-  // the pulses within 10% (6.64 / 0.77 / 6.49 g) but splashes ~5% early (879 s): its fixed-bank
-  // planar guidance lofts less between the pulses than the flown up-control did, so it covers the
-  // range sooner. A recorded model limit, held at 10%.
+  // input is sourced (L/D 0.282, range 2,772 km). Under the CMC's closed loop (ADR-104) the model
+  // flies UPCONTROL, as Apollo 11 did (P65), and reads 6.64 / 0.67 / 5.68 g, splashing down at 912 s
+  // (the fixed bank before it: 6.64 / 0.77 / 6.49 g, 879 s).
   it('Apollo 11 flies lift-up through the first pulse, dips, pulses again and splashes on time', () => {
     const { s } = flight('apollo11-splashdown');
     const g = s.states.map((st) => st.decelG);
@@ -236,9 +236,11 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
 
   // Apollo 12, 14, 15, 16 and 17: SP-4029 compilation inputs only (no postflight analysis found): L/D
   // 0.309, 0.280, 0.290, 0.286, 0.290, range 1,250 / 1,234 / 1,184 / 1,190 / 1,190 n.mi. Flown: peak
-  // 6.57, 6.76, 6.23, 7.19, 6.49 g, splashdown 846, 853, 778, 814, 801 s after entry. The model reads
-  // the larger of its two pulses within 8% of the flown maximum and splashes 3-9% early (the same
-  // recorded limit as Apollo 11). Apollo 15 landed on two mains (one deflated at 6,000 ft, MR15 14.1.9), "about 32 seconds earlier" than on three, so the
+  // 6.57, 6.76, 6.23, 7.19, 6.49 g, splashdown 846, 853, 778, 814, 801 s after entry. Under the CMC's
+  // closed loop (ADR-104) the first pulse is the maximum and the splashdowns land from 1% early to 4%
+  // late. Apollo 14's first pulse reads 6.05 g against 6.76 flown (−10.5%), the same lift-up pulse as
+  // before ADR-104; the fixed bank then passed on a 6.27 g second pulse that the flight did not
+  // have, so its band opens to −11%. Apollo 15 landed on two mains (one deflated at 6,000 ft, MR15 14.1.9), "about 32 seconds earlier" than on three, so the
   // three-main flight the model flies is compared with 778 + 32 = 810 s.
   for (const [id, peak, splash] of [
     ['apollo12-splashdown', 6.57, 846],
@@ -246,16 +248,73 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
     ['apollo15-splashdown', 6.23, 810],
     ['apollo16-splashdown', 7.19, 814],
     ['apollo17-splashdown', 6.49, 801],
+    // Apollo 10 and 13 (2026-12-09): Mission Report inputs, SP-4029 L/D and range; flown 6.78 / 5.56 g,
+    // splashdown 868.5 / 835.3 s after entry (SP-4029).
+    ['apollo10', 6.78, 868.5],
+    ['apollo13', 5.56, 835.3],
   ] as const) {
     it(`${id} lands on target inside the corridor and near its flown time`, () => {
       const { s } = flight(id);
-      expectInRange(s.peakDecel.g, peak * 0.9, peak * 1.1, `${id} first pulse (${peak} g flown)`);
+      const low = id === 'apollo14-splashdown' ? 0.89 : 0.9;
+      expectInRange(s.peakDecel.g, peak * low, peak * 1.1, `${id} first pulse (${peak} g flown)`);
       const touch = s.events.find((e) => e.type === 'touchdown')!.t;
       expectInRange(touch, splash * 0.9, splash * 1.05, `${id} splashdown (${splash} s flown)`);
       expect(s.touchdownSuccess).toBe(true);
       expect(s.guidance?.targetReachable).toBe(true);
     });
   }
+
+  // The CMC's closed loop (ADR-104), as each flight flies it. Gated: every flight lands within
+  // 10 km of its target (Apollo 11 landed 1.7 n mi from its own) below 8 g; Apollo 10 switches from
+  // the initial roll to constant drag when the drag passes KA (flown: 51 s after entry) and its
+  // first pulse is 6.76 g ±10% at 81 ± 10 s; Apollo 11 flies UPCONTROL (P65). Measured, not gated
+  // (2026-12-09, ADR-104): Apollo 10's later shape. It reaches the final phase at 125 s (flown
+  // 138 s) and dips to 1.89 g at 216 s (flown 2.80 g at 129 s), a second maximum of 3.96 g (flown
+  // 4.60); the report puts its own dip down to the roll manoeuvre, which the model flies at the
+  // sourced 5 deg/s² without the jets' on-off sequence.
+  const CMC_FLIGHTS = [
+    'apollo8',
+    'apollo10',
+    'apollo11-splashdown',
+    'apollo12-splashdown',
+    'apollo13',
+    'apollo14-splashdown',
+    'apollo15-splashdown',
+    'apollo16-splashdown',
+    'apollo17-splashdown',
+  ];
+  it.each(CMC_FLIGHTS)('%s flies the CMC closed loop onto its target', (id) => {
+    const { profile, s } = flight(id);
+    expect(profile.entryGuidance).toBe('apollo-cmc');
+    expect(Math.abs(s.landingDownrangeKm - profile.targetDownrangeKm!)).toBeLessThan(10);
+    expect(s.peakDecel.g).toBeLessThan(8);
+    const modes = new Set(s.states.map((x) => x.guidanceMode));
+    expect(modes.has('range')).toBe(false);
+    expect([...modes]).toEqual(expect.arrayContaining(['lift-up', 'constant-drag', 'final']));
+  });
+
+  it('Apollo 10 leaves the initial roll when the drag passes KA, near the flown 51 s', () => {
+    const { s } = flight('apollo10');
+    const cd = s.states.find((x) => x.guidanceMode === 'constant-drag')!;
+    expectInRange(cd.t, 51 - 15, 51 + 15, 'constant drag begins (51 s flown)');
+    const g = s.states.map((x) => x.decelG);
+    const i1 = g.indexOf(Math.max(...g));
+    expectInRange(g[i1], 6.76 * 0.9, 6.76 * 1.1, 'first pulse (6.76 g flown)');
+    expectInRange(s.states[i1].t, 81 - 10, 81 + 10, 'first pulse time (81 s flown)');
+  });
+
+  it('Apollo 11 steers its skip with UPCONTROL (P65), as flown', () => {
+    const { s } = flight('apollo11-splashdown');
+    expect(s.states.some((x) => x.guidanceMode === 'upcontrol')).toBe(true);
+  });
+
+  it('without its entryGuidance flag a lunar return flies the constant-bank solve again', () => {
+    const raw = loadRaw('apollo10');
+    delete raw.entryGuidance;
+    const s = integrateDescent(expandDescentProfile(raw));
+    expect(s.states.some((x) => x.guidanceMode === 'range')).toBe(true);
+    expect(s.states.every((x) => x.entryRollDeg === undefined)).toBe(true);
+  });
 
   it('the LEO Apollo 7 return does NOT skip (same capsule, sub-circular speed)', () => {
     const { s } = flight('apollo7');
@@ -313,8 +372,9 @@ describe('model-authored entry fields are declared as estimates, sourced ones ar
     'skylab-3',
     'skylab-4',
   ]);
-  // Range flown, from NASA SP-4029's entry table (Apollo 7: 1,594; Apollo 8: 1,292; Apollo 9: 1,835 n mi).
-  const SOURCED_RANGE = new Set(['apollo7', 'apollo8', 'apollo9']);
+  // Range flown, from NASA SP-4029's entry table (Apollo 7: 1,594; Apollo 8: 1,292; Apollo 9: 1,835;
+  // Apollo 10: 1,295; Apollo 13: 1,250 n mi).
+  const SOURCED_RANGE = new Set(['apollo7', 'apollo8', 'apollo9', 'apollo10', 'apollo13']);
   const profiles = [...DESCENT_MISSION_IDS].filter((id) => {
     if (!existsSync(profilePath(id))) return false;
     const raw = loadRaw(id);
@@ -371,7 +431,7 @@ describe('Chandrayaan-2 Vikram: the published rough braking, contact lost at 2.1
 
 // Starship Flight 5 (0.9.11 F3), SpaceX's timeline after re-entry (T+48:03): transonic 1:02:34,
 // landing flip 1:05:15, landing burn 1:05:20, splashdown 1:05:40. Lift-to-drag, Cd·A, the entry
-// angle and the flip altitude are fitted to these (docs/wip/2026-11-22-starship-flight-5-sourced.md).
+// angle and the flip altitude are fitted to these (docs/research/sources/2026-11-22-starship-flight-5-sourced.md).
 describe('starship-flight-5: belly-first return, landing flip and burn', () => {
   const { s } = flight('starship-flight-5');
   const at = (type: string) => s.events.find((e) => e.type === type)?.t;

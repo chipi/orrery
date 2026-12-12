@@ -149,7 +149,7 @@ type StructureMember = {
 
 /**
  * "Part of" is shown only where the reviewed text itself says so, not for every member of a scale
- * file (docs/wip/deep-text/batch-06-review.md): the fact or bio of the entity, or of the whole it
+ * file (docs/research/deep-text/batch-06-review.md): the fact or bio of the entity, or of the whole it
  * names, says "in the Virgo Supercluster", "holds the Local Group", "inside Laniakea". Left out on
  * purpose, as the text makes no such claim: leo-i-cloud, ursa-major-cloud (Virgo scale),
  * ophiuchus-supercluster ("Laniakea extending toward it"), hydra-centaurus, great-attractor,

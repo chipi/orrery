@@ -31,7 +31,7 @@ const ROUTES: Route[] = [
   { path: '/missions', open: 'filters' },
   { path: '/fleet', open: 'filters' },
   { path: '/missions/launches', open: 'filters' },
-  { path: '/gallery/deep-sky' },
+  { path: '/gallery/deep-sky', open: 'filters' },
   { path: '/programs' },
   { path: '/iss' },
   { path: '/tiangong' },
@@ -123,7 +123,7 @@ test.describe('active look', () => {
     test(`the on chip is accent blue with white text on ${path}`, async ({ page }) => {
       await settle(page, {
         path,
-        open: ['/missions', '/fleet'].includes(path) ? 'filters' : undefined,
+        open: ['/missions', '/fleet', '/gallery/deep-sky'].includes(path) ? 'filters' : undefined,
       });
       const on = (await readChips(page)).filter((c) => c.on);
       expect(on.length, 'at least one chip is on').toBeGreaterThan(0);
@@ -245,7 +245,8 @@ test.describe('keyboard: radiogroup arrows', () => {
   });
 
   test('deep-sky filters are radios, not tabs', async ({ page }) => {
-    await settle(page, { path: '/gallery/deep-sky' });
+    // The observatory chips sit in the FILTERS panel, closed by default (1e6a43a1db1).
+    await settle(page, { path: '/gallery/deep-sky', open: 'filters' });
     await expect(page.getByRole('tab')).toHaveCount(0);
     await expect(page.getByRole('radiogroup').getByRole('radio').first()).toBeVisible();
   });
@@ -277,15 +278,20 @@ test.describe('Reset view (E8) and Watch live (ISS1)', () => {
     }
   });
 
-  test('the Explore level reset is a text chip — RESET VIEW, no icon — on every viewport', async ({
+  // The words with a mouse; on touch a ↺ in the same chip, so the phone's scene row is one line
+  // (operator 2026-12-07; 0.9.9's E8 had made it a text chip on every viewport). Its name is the
+  // label either way.
+  test('the Explore level reset is the Reset chip: words with a mouse, ↺ on touch', async ({
     page,
   }) => {
     await settle(page, { path: '/explore?goto=antares' });
     const reset = page.getByTestId('explore-scale-reset');
     await expect(reset).toBeVisible({ timeout: 20_000 });
     await expect(reset).toHaveClass(/ui-chip/);
-    await expect(reset).toHaveText(/\S{3,}/);
-    await expect(reset.locator('.ui-chip__icon')).toHaveCount(0);
+    await expect(reset).toHaveAccessibleName(/\S{3,}/);
+    const fine = await isFinePointer(page);
+    await expect(reset.locator('.reset-word')).toBeVisible({ visible: fine });
+    await expect(reset.locator('.reset-icon')).toBeVisible({ visible: !fine });
   });
 });
 
@@ -338,7 +344,6 @@ const SWEEP_ALLOW_SELF = [
   '.drawer-link',
   '.drawer-search',
   '.drawer-backdrop',
-  '.footer-more-btn',
   // Panel and pull-tab furniture: backdrops, drawer handles (the panel's close, back and Share are chips)
   '.panel-backdrop',
   '.mdg-dim',

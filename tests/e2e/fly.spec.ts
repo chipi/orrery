@@ -580,7 +580,22 @@ test.describe('/fly — narrow layout never overlaps chrome', () => {
         await page.goto('/fly?mission=mariner2');
         await expect(page.locator('.scrubber')).toBeVisible();
         const proceed = page.getByRole('button', { name: /proceed to simulation/i });
-        if (await proceed.count()) await proceed.first().click();
+        // Wait for the card rather than look once: on a slow runner it mounts after the play bar,
+        // a one-shot check missed it, and a card left alone plays the launch, whose full-screen
+        // act covers the tab bar. The mission JSON landing can arm a fresh card, so look again.
+        for (let i = 0; i < 3; i++) {
+          const shown = await proceed
+            .first()
+            .waitFor({ state: 'visible', timeout: i ? 2_000 : 15_000 })
+            .then(() => true)
+            .catch(() => false);
+          if (!shown) break;
+          await proceed.first().click();
+          await proceed
+            .first()
+            .waitFor({ state: 'detached', timeout: 5_000 })
+            .catch(() => {});
+        }
         await expect(page.locator('[data-testid="mission-name"]').first()).toContainText(
           /Mariner 2/,
           { timeout: 30_000 },

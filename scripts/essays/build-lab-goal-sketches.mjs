@@ -1,20 +1,20 @@
 /**
  * Geometry reference sketches for the 12 geometry-bearing Lab goal
  * illustrations (G · #536). NOT shipped assets — these are Higgsfield
- * composition references (docs/wip/_archive/2026-09-07-lab-goal-illustration-prompts.md):
+ * composition references (the 2026-09-07 lab-goal illustration prompts):
  * the art is text-free, so unlike the /science diagrams these carry NO labels;
  * their one job is CORRECT GEOMETRY (ellipse tangency, the free-return
  * figure-eight, phase arcs) that freestyle generation reliably gets wrong.
  *
  * Run: node scripts/essays/build-lab-goal-sketches.mjs
- * Out: docs/wip/essay-diagram-sources/lab-goals/<goal-id>.{svg,png}
+ * Out: docs/diagram-sources/lab-goals/<goal-id>.{svg,png}
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
-const OUT = path.join(ROOT, 'docs', 'wip', 'essay-diagram-sources', 'lab-goals');
+const OUT = path.join(ROOT, 'docs', 'diagram-sources', 'lab-goals');
 fs.mkdirSync(OUT, { recursive: true });
 
 const BG = '#0a0e18',

@@ -349,7 +349,11 @@ test.describe('/explore select = focus', () => {
       );
       await openDrawerTab(page, /missions/i);
       await page.locator('.mdg-body [data-testid="layer-paths"]').click();
-    } else await (await chip(page, isMobile, 'paths')).click();
+    } else {
+      // A desktop has no PATHS chip since 2026-12-07 (the MISSIONS pull tab opens it); the
+      // legend's close turns the layer off.
+      await page.locator('[data-testid="paths-legend-close"]').click();
+    }
     await expect(panels(page)).toHaveCount(0);
   });
 

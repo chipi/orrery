@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; checked by unit tests, e2e on three projects and screenshots, not yet by the operator)
 - **Date**: 2026-11-14 (proposed 2026-11-13, decided and built)
-- **Decider**: the operator, 2026-11-14 — the recommendations of `docs/wip/2026-11-13-slice-E1-brief.md` §12 approved as written (E-decisions 1a, 2a, 3a, 4a, "approved all E-series recommendations")
+- **Decider**: the operator, 2026-11-14 — the recommendations of the slice E1 brief approved as written (E-decisions 1a, 2a, 3a, 4a, "approved all E-series recommendations")
 - **Answers**: PG2, PG3, PG4, PG5, PG6 of the UX feedback plan; slice E1
 - **Builds on**: [UXD-012](UXD-012-one-page-shell.md) (the page shell and section label), [UXD-025](UXD-025-lists-carry-a-round-photo.md) (the round photo, which this record departs from for hardware on this page)
 - **Changes**: `src/routes/programs/[id]/+page.svelte`, `+page.server.ts`, `+page.ts`, `src/lib/program-page.ts` (new), `src/lib/components/MiniCard.svelte` and `CardRail.svelte` (new), `src/lib/entity-thumb.ts` (`heroOfThumb`, `siteHeroOf`, `fleetHeroOf`), `src/lib/image-sizes.ts`, `src/types/program.ts` (`ProgramSeeAlso.kind` widened to the six kinds the data has), `tests/e2e/programs-page.spec.ts` (new)

@@ -354,6 +354,16 @@ test.describe('/fly render validation — Layer 5 (visual screenshot pass)', () 
       await expect(page.locator('[data-testid="mission-name"]')).toBeVisible({
         timeout: 10_000,
       });
+      // These shots are of the cruise: PROCEED to it. Left alone, the opening card ends into the
+      // launch, which took over the page mid-scrub.
+      const proceed = page.getByTestId('fly-opening-skip');
+      await proceed.waitFor({ state: 'visible', timeout: 10_000 }).catch(() => {});
+      for (let i = 0; i < 3 && (await proceed.isVisible().catch(() => false)); i++) {
+        await proceed.click().catch(() => {});
+        await proceed.waitFor({ state: 'detached', timeout: 3_000 }).catch(() => {});
+        await page.waitForTimeout(1_000);
+      }
+      await expect(proceed).toHaveCount(0);
       const hook = page.locator('[data-testid="fly-render-state"]');
       const scrub = page.locator('input[type="range"][aria-label*="timeline" i]');
       const viewToggle = page.locator('[data-testid="fly-view-toggle"]');

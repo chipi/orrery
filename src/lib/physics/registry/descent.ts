@@ -1,5 +1,6 @@
 /** Descent and landing formulas: descent burn, powered descent, entry steering, terminal velocity, soft-landing / airbag checks, touchdown. */
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
+import { logSpace } from '../util/log-space';
 import { poweredDescentDvKms } from '../mechanics/descent';
 import { MU_BODY_M3_S2, R_BODY_M } from '../descent/descent-physics-constants';
 import { terminalVelocityMs, SURFACE_DENSITY_KGM3 } from '../mechanics/atmosphere';
@@ -7,11 +8,17 @@ import { bodyGravityMs2 } from '../mechanics/bodies';
 import { locationModel } from '../util/location';
 import { poweredDescentThrottle } from '../systems/powered-descent';
 import {
-  simulateLiftingEntry,
-  liftCorridor,
+  flyEntry,
+  entryCorridor,
   solveEntryBankForRange,
-} from '../systems/entry-steering';
+  compareEntryComputers,
+  ENTRY_ALT_M,
+} from '../descent/capsule-entry';
 import { ENGINE_REGISTRY, getEngineMeta } from '../propulsion/engine-registry';
+import { REFERENCE_CASES } from '../reference-cases';
+
+const A11 = REFERENCE_CASES.apollo11.values;
+import { MU_EARTH_M3_S2, R_EARTH_M } from '../ascent/ascent-physics-constants';
 import { G0 } from '../util/constants';
 
 /**
@@ -112,6 +119,7 @@ export const poweredDescent: FormulaDef<{
   titleKey: 'lab.f.pdescent.title',
   inWordsKey: 'lab.f.pdescent.in-words',
   citationKey: 'mission-phases/propulsive-landing',
+  alsoScience: ['propulsion/throttling-and-gimbaling'],
   learnMore: { url: 'https://en.wikipedia.org/wiki/Powered_descent', source: 'wikipedia' },
   domain: 'descent',
   tier: 3,
@@ -177,7 +185,16 @@ export const poweredDescent: FormulaDef<{
     let v = startSpeedMs;
     let dvUsed = 0;
     let peakG = 0;
-    const samples: { altKm: number; speedMs: number }[] = [{ altKm: h / 1000, speedMs: v }];
+    const SOFT_MS = 3; // the verdict's line: a touchdown under this is soft
+    const maxThrust = gMs2 + maxBrakeG * G0;
+    // Every 0.5 s over the whole descent (thinned to 400 at the end), with the time and the
+    // throttle as a share of the model's maximum thrust (gravity plus the brake cap).
+    let samples: { altKm: number; speedMs: number; tS: number; throttle: number }[] = [
+      { altKm: h / 1000, speedMs: v, tS: 0, throttle: 0 },
+    ];
+    let step = 0;
+    let lastThrottle = 0;
+    let tNow = 0;
     for (let t = 0; h > 0 && t < 600; t += dt) {
       const cmd = poweredDescentThrottle({
         altitudeM: h,
@@ -192,10 +209,24 @@ export const poweredDescent: FormulaDef<{
       h -= v * dt;
       dvUsed += cmd.thrustAccelMs2 * dt;
       peakG = Math.max(peakG, cmd.thrustAccelMs2 / G0);
-      if (samples.length < 400) samples.push({ altKm: Math.max(0, h) / 1000, speedMs: v });
+      step += 1;
+      tNow = t + dt;
+      lastThrottle = cmd.thrustAccelMs2 / maxThrust;
+      if (step % 5 === 0)
+        samples.push({
+          altKm: Math.max(0, h) / 1000,
+          speedMs: v,
+          tS: tNow,
+          throttle: lastThrottle,
+        });
+    }
+    samples.push({ altKm: Math.max(0, h) / 1000, speedMs: v, tS: tNow, throttle: lastThrottle });
+    if (samples.length > 400) {
+      const n = samples.length;
+      samples = Array.from({ length: 400 }, (_, i) => samples[Math.round((i * (n - 1)) / 399)]);
     }
     const touchdownMs = v;
-    const landedSoft = touchdownMs < 3;
+    const landedSoft = touchdownMs < SOFT_MS;
     const values: Record<string, Quantity> = {
       touchdownMs: { value: touchdownMs, units: 'm/s' },
       peakDecelG: { value: peakG, units: '' },
@@ -213,6 +244,22 @@ export const poweredDescent: FormulaDef<{
       dvUsedMs: dvUsed,
       landedSoft,
       bodyLabelKey: `lab.body.${body}`,
+      startAltKm: START_ALT_M / 1000,
+      maxBrakeMs2: maxBrakeG * G0,
+      gravityMs2: gMs2,
+      softMs: SOFT_MS,
+      // Apollo 11's own descent, for scale: it began at ~15 km and mostly flew sideways (R30, R5)
+      ...(body === 'moon'
+        ? {
+            reference: {
+              labelKey: REFERENCE_CASES.apollo11.labelKey,
+              startAltKm: A11.descentOrbitPericynthion.value,
+              durationS: A11.poweredDescentToLanding.value,
+              touchdownMs: A11.touchdownVertical.value,
+              sources: ['R30', 'R5'],
+            },
+          }
+        : {}),
     };
     // Fail-honest on a crash — but still draw the descent so you see what went wrong.
     return {
@@ -228,22 +275,24 @@ export const poweredDescent: FormulaDef<{
  * Re-entry lift-vector steering (SYSTEMS) — the payoff of the ballistic entry-corridor lesson,
  * and the last of the three flight computers. A capsule coming back from the Moon at ~11 km/s
  * has ONE control: BANK. By rolling, it points its lift vector up (pull out of the dive, avoid
- * over-g) or down (dig in, avoid skipping back to space). This lesson flies the kernel SYSTEMS
- * bank controller (`systems/entry-steering`) through a real 2-DOF lifting entry and — the honest
- * teaching claim — measures the SURVIVABLE ENTRY-ANGLE CORRIDOR: a ballistic capsule's is a
- * knife-edge (the entry-corridor lesson showed a lunar-return ballistic corridor barely exists),
- * and lift + steering roughly DOUBLES it (Apollo's L/D≈0.3). Raise the lift-to-drag and the
+ * over-g) or down (dig in, avoid skipping back to space). This lesson flies the descent kernel
+ * (`descent/capsule-entry`, the integrator /fly's capsules fly, ADR-088 Phase 0d) at a held bank
+ * and — the honest teaching claim — measures the SURVIVABLE ENTRY-ANGLE CORRIDOR: shallow edge
+ * flown lift-down, steep edge flown lift-up. A ballistic capsule's is a knife-edge (0.77° at
+ * 11 km/s), and Apollo's L/D≈0.3 widens it about 3.5× (2.67°). Raise the lift-to-drag and the
  * corridor widens; that widening is why every crewed lunar return has flown a lifting entry.
  */
 export const entrySteering: FormulaDef<{
   liftToDrag: number;
   entryAngleDeg: number;
   gLimitG: number;
+  bankDeg: number;
 }> = {
   id: 'entry-steering',
   titleKey: 'lab.f.esteer.title',
   inWordsKey: 'lab.f.esteer.in-words',
   citationKey: 'mission-phases/lifting-entry',
+  alsoScience: ['mission-phases/skip-entry'],
   learnMore: { url: 'https://en.wikipedia.org/wiki/Atmospheric_entry', source: 'wikipedia' },
   domain: 'descent',
   tier: 4,
@@ -266,10 +315,11 @@ export const entrySteering: FormulaDef<{
       labelKey: 'lab.f.esteer.angle',
       units: 'deg',
       kind: 'number',
-      default: 5.75,
+      // Apollo 11's flown entry angle, 6.48° (R3)
+      default: -REFERENCE_CASES.apollo11.values.entryAngle.value,
       min: 3,
       max: 9,
-      step: 0.25,
+      step: 0.02, // fine enough to sit on the flown 6.48°
     },
     {
       key: 'gLimitG',
@@ -280,17 +330,30 @@ export const entrySteering: FormulaDef<{
       min: 6,
       max: 20,
     },
+    {
+      // the bank held through the whole entry: 0° full lift up, 180° full lift down
+      key: 'bankDeg',
+      labelKey: 'lab.f.esteer.bank',
+      units: 'deg',
+      kind: 'number',
+      default: 60, // a model setting: inside the corridor at the flown angle
+      min: 0,
+      max: 180,
+      step: 5,
+    },
   ],
   outputs: [
     { key: 'liftWidthDeg', labelKey: 'lab.f.esteer.liftwidth', units: 'deg' },
     { key: 'ballWidthDeg', labelKey: 'lab.f.esteer.ballwidth', units: 'deg' },
     { key: 'peakGeeAtEntry', labelKey: 'lab.f.esteer.peakg', units: '' },
   ],
-  compute: ({ liftToDrag, entryAngleDeg, gLimitG }) => {
+  compute: ({ liftToDrag, entryAngleDeg, gLimitG, bankDeg }) => {
+    const bank = bankDeg ?? 60; // a card saved before the bank input: the default
     if (
       !Number.isFinite(liftToDrag) ||
       !Number.isFinite(entryAngleDeg) ||
       !Number.isFinite(gLimitG) ||
+      !Number.isFinite(bank) ||
       liftToDrag < 0 ||
       entryAngleDeg <= 0 ||
       gLimitG <= 0
@@ -299,33 +362,18 @@ export const entrySteering: FormulaDef<{
       return {
         values,
         status: { ok: false, reasonKey: 'lab.f.escape.err-input' },
-        assumptions: ['lab.assume.two-dof-entry'],
+        assumptions: ['lab.assume.entry-held-bank', 'lab.assume.us-std-atmosphere'],
       } satisfies FormulaResult;
     }
-    const V0 = 11000; // lunar-return entry speed
+    // lunar return: Apollo 11's flown entry speed, 36,194 ft/s (R3)
+    const V0 = REFERENCE_CASES.apollo11.values.entrySpeed.value * 1000;
     const BC = 400; // ballistic coefficient (Apollo-class capsule, kg/m²)
-    const TARGET_G = 6;
-    const lift = liftCorridor({
-      entryVelocityMs: V0,
-      liftToDrag,
-      ballisticCoeff: BC,
-      targetDecelG: TARGET_G,
-      gLimitG,
-    });
-    const ball = liftCorridor({
-      entryVelocityMs: V0,
-      liftToDrag: 0,
-      ballisticCoeff: BC,
-      targetDecelG: TARGET_G,
-      gLimitG,
-    });
-    const traj = simulateLiftingEntry({
-      entryVelocityMs: V0,
-      entryAngleDeg,
-      liftToDrag,
-      ballisticCoeff: BC,
-      targetDecelG: TARGET_G,
-    });
+    const lift = entryCorridor({ entryVelocityMs: V0, liftToDrag, ballisticCoeff: BC, gLimitG });
+    const ball = entryCorridor({ entryVelocityMs: V0, liftToDrag: 0, ballisticCoeff: BC, gLimitG });
+    const traj = flyEntry(
+      { entryVelocityMs: V0, entryAngleDeg, liftToDrag, ballisticCoeff: BC },
+      Math.cos((bank * Math.PI) / 180),
+    );
     const captured = traj.outcome === 'captured' && traj.peakG <= gLimitG;
     const values: Record<string, Quantity> = {
       liftWidthDeg: { value: lift.widthDeg, units: 'deg' },
@@ -334,8 +382,8 @@ export const entrySteering: FormulaDef<{
     };
     const figure = {
       kind: 'entry-steering' as const,
-      provenance: { fidelity: 'computed' as const, module: 'systems/entry-steering' },
-      assumptions: ['lab.assume.two-dof-entry', 'lab.assume.exponential-atmosphere'],
+      provenance: { fidelity: 'computed' as const, module: 'descent/descent-physics' },
+      assumptions: ['lab.assume.entry-held-bank', 'lab.assume.us-std-atmosphere'],
       trajectory: traj.trajectory,
       liftShallowDeg: lift.shallowDeg ?? 0,
       liftSteepDeg: lift.steepDeg ?? 0,
@@ -348,12 +396,25 @@ export const entrySteering: FormulaDef<{
       gLimitG,
       liftToDrag,
       captured,
+      entrySpeedKms: V0 / 1000,
+      bankDeg: bank,
+      // flown lunar returns for comparison (both lifting): their entry angles, and the two load
+      // peaks Apollo 11's entry monitor sensed
+      reference: [REFERENCE_CASES.apollo11, REFERENCE_CASES.artemis1].map((c) => ({
+        labelKey: c.labelKey,
+        angleDeg: -c.values.entryAngle.value,
+        source: c.values.entryAngle.source,
+      })),
+      referencePeaksG: [
+        REFERENCE_CASES.apollo11.values.entryPeakLoadFirst.value,
+        REFERENCE_CASES.apollo11.values.entryPeakLoadFinal.value,
+      ],
     };
     // Fail-honest when this particular entry doesn't survive (skip or over-g) — figure still drawn.
     return {
       values,
       status: captured ? { ok: true } : { ok: false, reasonKey: 'lab.f.esteer.err-lost' },
-      assumptions: ['lab.assume.two-dof-entry', 'lab.assume.exponential-atmosphere'],
+      assumptions: ['lab.assume.entry-held-bank', 'lab.assume.us-std-atmosphere'],
       figure,
     } satisfies FormulaResult;
   },
@@ -363,8 +424,8 @@ export const entrySteering: FormulaDef<{
  * Range-control entry guidance (#29 · ADR-088) — the OTHER job of the entry computer: not just to
  * survive the corridor, but to STEER to a chosen landing point. Downrange is monotone in the
  * vertical lift fraction cos(bank): full lift-up flies the farthest (a long shallow skim), lift-down
- * digs in short. So the computer bisects the bank that lands at your target
- * (systems/entry-steering `solveEntryBankForRange`). The curve is the FOOTPRINT — every reachable
+ * digs in short. So the computer bisects the bank that lands at your target (the descent kernel's
+ * guided entry, `integrateGuidedDescent`, via `descent/capsule-entry`). The curve is the FOOTPRINT — every reachable
  * landing range and the g it costs: a near target forces a lift-down dig-in that spikes the g, a far
  * target rides lift-up gently. The lesson: range and g TRADE against each other, and the computer
  * picks the single bank that hits the target. An out-of-footprint target fails honest (clamped).
@@ -433,10 +494,11 @@ export const entryRangeControl: FormulaDef<{
       return {
         values: {},
         status: { ok: false, reasonKey: 'lab.f.escape.err-input' },
-        assumptions: ['lab.assume.two-dof-entry'],
+        assumptions: ['lab.assume.entry-held-bank', 'lab.assume.us-std-atmosphere'],
       } satisfies FormulaResult;
     }
-    const V0 = 7820; // LEO-return entry speed
+    // return from low orbit: the circular speed at the entry interface, from Earth's GM
+    const V0 = Math.sqrt(MU_EARTH_M3_S2 / (R_EARTH_M + ENTRY_ALT_M));
     const BC = 400; // Apollo-class capsule ballistic coefficient (kg/m²)
     const dyn = { entryVelocityMs: V0, entryAngleDeg, liftToDrag, ballisticCoeff: BC };
     const solve = solveEntryBankForRange(dyn, targetRangeKm * 1000);
@@ -445,7 +507,7 @@ export const entryRangeControl: FormulaDef<{
     // point is (landing range, peak-g) — the trade the computer navigates.
     const footprint: { rangeKm: number; peakG: number }[] = [];
     for (let u = -1; u <= 1.0001; u += 0.08) {
-      const r = simulateLiftingEntry({ ...dyn, targetDecelG: 0, bankCommand: () => u });
+      const r = flyEntry(dyn, u, 1e6);
       footprint.push({ rangeKm: r.downrangeM / 1000, peakG: r.peakG });
     }
     const footLoKm = Math.min(...footprint.map((p) => p.rangeKm));
@@ -460,11 +522,11 @@ export const entryRangeControl: FormulaDef<{
       status: solve.reachable
         ? { ok: true }
         : { ok: false, reasonKey: 'lab.f.rangectl.err-unreachable' },
-      assumptions: ['lab.assume.two-dof-entry', 'lab.assume.exponential-atmosphere'],
+      assumptions: ['lab.assume.entry-held-bank', 'lab.assume.us-std-atmosphere'],
       figure: {
         kind: 'entry-range',
-        provenance: { fidelity: 'computed', module: 'systems/entry-steering' },
-        assumptions: ['lab.assume.two-dof-entry', 'lab.assume.exponential-atmosphere'],
+        provenance: { fidelity: 'computed', module: 'descent/descent-physics' },
+        assumptions: ['lab.assume.entry-held-bank', 'lab.assume.us-std-atmosphere'],
         footprint,
         footLoKm,
         footHiKm,
@@ -474,6 +536,141 @@ export const entryRangeControl: FormulaDef<{
         bankDeg,
         reachable: solve.reachable,
         liftToDrag,
+        entrySpeedKms: V0 / 1000,
+        // Apollo 11's planned and flown entry ranges (R3): a return from the Moon, not this model
+        reference: [
+          {
+            labelKey: REFERENCE_CASES.apollo11.labelKey,
+            plannedKm: REFERENCE_CASES.apollo11.values.entryRangePlanned.value,
+            flownKm: REFERENCE_CASES.apollo11.values.entryRangeFlown.value,
+            source: REFERENCE_CASES.apollo11.values.entryRangeFlown.source,
+          },
+        ],
+        drag: { inputKey: 'targetRangeKm', min: 2000, max: 4500, step: 100 },
+      },
+    } satisfies FormulaResult;
+  },
+};
+
+/**
+ * The command module's ballistic coefficient as /fly's Apollo 11 entry flies it: the entry mass
+ * from the mission report (5,486 kg), over a drag area the profile estimates (17.7 m²).
+ */
+const APOLLO_CM_BALLISTIC_COEFF = 5486 / 17.7;
+
+/**
+ * The bank the kernel's range control solves for Apollo 11's planned entry (85.36°), held here so
+ * a call flies two entries, not 30: with the solve inside, CI's runner took 2.1 s of CPU a call
+ * against the 2 s compute budget. capsule-entry.test.ts pins it to the live solve.
+ */
+export const APOLLO11_PLANNED_BANK_COS = 0.080838613212108557;
+
+/**
+ * Fixed bank against closed loop (ADR-104). Apollo 11's flown entry (R3, R35), planned once for
+ * the nominal angle and L/D, then flown into an entry that came in off by the learner's error:
+ * once holding the planned bank, once by the Apollo CMC steering from what it senses every 2 s.
+ * The lesson: a pre-planned bank misses by hundreds or thousands of km (a shallow error skips
+ * out), the closed loop lands within a few km; neither lowers a steep entry's first pulse.
+ */
+export const entryClosedLoop: FormulaDef<{ entryAngleErrDeg: number; liftToDragErrPct: number }> = {
+  id: 'entry-closed-loop',
+  titleKey: 'lab.f.entryloop.title',
+  inWordsKey: 'lab.f.entryloop.in-words',
+  citationKey: 'mission-phases/lifting-entry',
+  alsoScience: ['mission-phases/flight-computers'],
+  learnMore: { url: 'https://en.wikipedia.org/wiki/Apollo_PGNCS', source: 'wikipedia' },
+  domain: 'descent',
+  tier: 5,
+  prereqs: ['entry-range-control'],
+  latex:
+    '\\tfrac{L}{D}_{\\text{cmd}} = -\\tfrac{L}{D}_{\\text{eq}} + K_D\\,(D - D_0) - K_{\\dot r}\\,(\\dot r + 2H\\,D_0/V)',
+  inputs: [
+    {
+      key: 'entryAngleErrDeg',
+      labelKey: 'lab.f.entryloop.angle-err',
+      units: 'deg',
+      kind: 'number',
+      default: -0.25,
+      min: -0.5,
+      max: 0.5,
+      step: 0.05,
+    },
+    {
+      key: 'liftToDragErrPct',
+      labelKey: 'lab.f.entryloop.ld-err',
+      units: '',
+      kind: 'number',
+      default: 0,
+      min: -15,
+      max: 15,
+      step: 5,
+    },
+  ],
+  outputs: [
+    { key: 'fixedMissKm', labelKey: 'lab.f.entryloop.fixed-miss', units: 'km' },
+    { key: 'closedLoopMissKm', labelKey: 'lab.f.entryloop.cmc-miss', units: 'km' },
+    { key: 'fixedPeakG', labelKey: 'lab.f.entryloop.fixed-peakg', units: '' },
+    { key: 'closedLoopPeakG', labelKey: 'lab.f.entryloop.cmc-peakg', units: '' },
+  ],
+  compute: ({ entryAngleErrDeg, liftToDragErrPct }): FormulaResult => {
+    const assumptions = ['lab.assume.entry-loop', 'lab.assume.us-std-atmosphere'];
+    if (
+      !Number.isFinite(entryAngleErrDeg) ||
+      !Number.isFinite(liftToDragErrPct) ||
+      Math.abs(entryAngleErrDeg) > 0.5 ||
+      Math.abs(liftToDragErrPct) > 15
+    ) {
+      return {
+        values: {},
+        status: { ok: false, reasonKey: 'lab.f.escape.err-input' },
+        assumptions,
+      } satisfies FormulaResult;
+    }
+    const a11 = REFERENCE_CASES.apollo11.values;
+    const nominal = {
+      entryVelocityMs: a11.entrySpeed.value * 1000,
+      entryAngleDeg: -a11.entryAngle.value,
+      liftToDrag: a11.entryLiftToDrag.value,
+      ballisticCoeff: APOLLO_CM_BALLISTIC_COEFF,
+    };
+    const targetKm = a11.entryRangeToTarget.value;
+    const r = compareEntryComputers(
+      nominal,
+      targetKm * 1000,
+      { angleDeg: entryAngleErrDeg, liftToDragPct: liftToDragErrPct },
+      APOLLO11_PLANNED_BANK_COS,
+    );
+    const run = (x: typeof r.fixed) => ({
+      outcome: x.outcome,
+      missKm: x.missKm,
+      peakG: x.peakG,
+      trajectory: x.trajectory,
+    });
+    return {
+      values: {
+        fixedMissKm: { value: r.fixed.missKm, units: 'km' },
+        closedLoopMissKm: { value: r.closedLoop.missKm, units: 'km' },
+        fixedPeakG: { value: r.fixed.peakG, units: '' },
+        closedLoopPeakG: { value: r.closedLoop.peakG, units: '' },
+      },
+      status: { ok: true },
+      assumptions,
+      figure: {
+        kind: 'entry-loop',
+        provenance: { fidelity: 'computed', module: 'systems/apollo-entry-guidance' },
+        assumptions,
+        targetKm,
+        bankDeg: r.bankDeg,
+        angleErrDeg: entryAngleErrDeg,
+        liftToDragErrPct,
+        fixed: run(r.fixed),
+        closedLoop: run(r.closedLoop),
+        reference: {
+          labelKey: REFERENCE_CASES.apollo11.labelKey,
+          missKm: a11.landingMiss.value * 1.852,
+          source: a11.landingMiss.source,
+        },
+        drag: { inputKey: 'entryAngleErrDeg', min: -0.5, max: 0.5, step: 0.05 },
       },
     } satisfies FormulaResult;
   },
@@ -501,6 +698,7 @@ export const terminalVelocity: FormulaDef<{
   titleKey: 'lab.f.terminal.title',
   inWordsKey: 'lab.f.terminal.in-words',
   citationKey: 'mission-phases/terminal-velocity',
+  alsoScience: ['mission-phases/ballistic-coefficient'],
   learnMore: { url: 'https://www.grc.nasa.gov/www/k-12/airplane/termv.html', source: 'nasa-glenn' },
   domain: 'descent',
   tier: 6,
@@ -573,7 +771,7 @@ export const terminalVelocity: FormulaDef<{
     }
     const vt = terminalVelocityMs(massKg, loc.gMs2, rho, areaM2, cd);
     const points: Vec2[] = [];
-    for (let A = 1; A <= 400.001; A += 8) {
+    for (const A of logSpace(1, 400, 80)) {
       points.push({ x: A, y: terminalVelocityMs(massKg, loc.gMs2, rho, A, cd) });
     }
     return {
@@ -582,9 +780,10 @@ export const terminalVelocity: FormulaDef<{
       assumptions: ['lab.assume.uniform-g', 'lab.assume.constant-density'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'areaM2' },
         provenance: { fidelity: 'computed', module: 'mechanics/atmosphere' },
         assumptions: ['lab.assume.constant-density'],
-        x: { labelKey: 'lab.axis.area', units: '' },
+        x: { labelKey: 'lab.axis.area', units: '', scale: 'log' },
         y: { labelKey: 'lab.axis.speed', units: 'm/s' },
         series: [{ points }],
         marks: [{ at: { x: areaM2, y: vt }, labelKey: 'lab.mark.you-are-here', kind: 'point' }],
@@ -647,6 +846,7 @@ export const softLandingCheck: FormulaDef<{ terminalMs: number; safeMs: number }
       assumptions: ['lab.assume.ideal-no-losses'],
       figure: {
         kind: 'dv-waterfall' as const,
+        units: 'm/s' as const,
         provenance: { fidelity: 'computed' as const, module: 'mechanics/atmosphere' },
         assumptions: ['lab.assume.ideal-no-losses'],
         segments: [
@@ -723,6 +923,7 @@ export const airbagsCheck: FormulaDef<{ impactMs: number; airbagLimitMs: number 
       assumptions: ['lab.assume.ideal-no-losses'],
       figure: {
         kind: 'dv-waterfall' as const,
+        units: 'm/s' as const,
         provenance: { fidelity: 'computed' as const, module: 'mechanics/atmosphere' },
         assumptions: ['lab.assume.ideal-no-losses'],
         segments: [
@@ -762,6 +963,7 @@ export const enginePerformance: FormulaDef<{ engine: string }> = {
   titleFromInput: 'engine', // "Engine Performance — F-1" (×3 identical headings otherwise)
   inWordsKey: 'lab.f.engine-perf.in-words',
   citationKey: 'propulsion/specific-impulse',
+  alsoScience: ['propulsion/tsiolkovsky', 'propulsion/engine-types'],
   learnMore: { url: 'https://www.grc.nasa.gov/www/k-12/rocket/specimp.html', source: 'nasa-glenn' },
   domain: 'propulsion',
   tier: 4,
@@ -977,11 +1179,25 @@ export const touchdownBounce: FormulaDef<{
       assumptions,
       figure: {
         kind: 'curve' as const,
+        drag: { inputKey: 'restitution' },
         provenance: { fidelity: 'computed' as const, module: 'descent/descent-physics' },
         assumptions: ['lab.assume.point-mass'],
         x: { labelKey: 'lab.axis.restitution', units: '' as const },
-        y: { labelKey: 'lab.axis.height', units: 'm' as const },
+        y: { labelKey: 'lab.axis.height', units: 'm' as const, scale: 'log' as const },
         series: [{ points }],
+        // past e = v_esc / v_td the rebound leaves for good: hatched, so the cliff is drawn,
+        // and a point set in it is seen to be there
+        regions:
+          vEsc / touchdownMs < 1
+            ? [
+                {
+                  axis: 'x' as const,
+                  from: vEsc / touchdownMs,
+                  to: Math.max(0.95, restitution),
+                  labelKey: 'lab.region.bounce-escapes',
+                },
+              ]
+            : [],
         marks:
           vb < vEsc
             ? [
@@ -1068,6 +1284,7 @@ export const retroDescent: FormulaDef<{ terminalMs: number; safeMs: number }> = 
       assumptions: ['lab.assume.ideal-no-losses', 'lab.assume.uniform-g'],
       figure: {
         kind: 'dv-waterfall',
+        units: 'm/s',
         provenance: { fidelity: 'computed', module: 'mechanics/atmosphere' },
         assumptions: ['lab.assume.ideal-no-losses'],
         segments: [

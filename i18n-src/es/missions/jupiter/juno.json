@@ -25,5 +25,27 @@
       "note": "Un encendido de 35 minutos del motor principal sitúa a Juno en órbita polar de Júpiter.",
       "type": "nominal"
     }
+  ],
+  "flight_events": [
+    {
+      "met": 1848.8507,
+      "label": "Perijovio 1 — todos los instrumentos encendidos",
+      "description": "2016-08-27, a unos 4.200 km sobre las nubes: el primer paso cercano por Júpiter con todos los instrumentos de Juno encendidos."
+    },
+    {
+      "met": 3594.0215,
+      "label": "Ganímedes — sobrevuelo",
+      "description": "2021-06-07, 1.038 km: lo más cerca que había estado una nave de Ganímedes desde Galileo en mayo de 2000."
+    },
+    {
+      "met": 4072.716,
+      "label": "Europa — sobrevuelo",
+      "description": "2022-09-29, a 352 km sobre el hielo de Europa."
+    },
+    {
+      "met": 4565.058,
+      "label": "Ío — sobrevuelo",
+      "description": "2024-02-03, a unos 1.500 km del mundo más volcánico del Sistema Solar. Con el paso del 30 de diciembre de 2023, lo más cerca que ninguna nave había estado de Ío en más de 20 años."
+    }
   ]
 }

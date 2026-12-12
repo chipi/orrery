@@ -9,7 +9,8 @@ import { contextWalkDone } from './_helpers/explore-walk';
  * font-size of its element, so it catches a rule written in px, rem, em or
  * inherited. SVG <text> is measured as font-size × the user-unit→screen
  * scale (a 4.5-unit label in a 3× viewBox is 13.5 px on screen, not 4.5).
- * Canvas / WebGL label textures hold no DOM text, so they are out of scope.
+ * Canvas / WebGL label textures hold no DOM text, so they are out of scope, except the converted
+ * Lab figures, whose canvas fillText sizes are recorded below.
  *
  * Optional: A1_SHOT_DIR=<dir> also saves one screenshot per screen (used for
  * the before/after review sheets); A1_VIEWPORT=390x844 overrides the project
@@ -327,6 +328,106 @@ test.describe('bigger labels do not push card grids off screen (UX A1 layout)', 
       expect(stray.slice(0, 5)).toEqual([]);
     });
   }
+});
+
+// The Lab figures converted to the resolution-independent path (v0.9.13 Phase 1) are off the
+// allow-list: their title, readouts, hint and footer are DOM text (the walker above covers them
+// on every /lab screen), and their canvas text is floored at 11 CSS px by `fs()`. The first test
+// reads the DOM; the second records every fillText/strokeText any canvas inside a figure frame
+// issues (every converted figure renders in FigureFrame), on the opening screen of every goal.
+const LAB_FIGURE_CANVASES = ['figure.ff canvas'];
+const LAB_GOALS = [
+  'launch-a-rocket',
+  'scale-a-rocket',
+  'reach-orbit',
+  'land-on-earth',
+  'motion-first-principles',
+  'reach-the-moon',
+  'land-on-the-moon',
+  'get-to-mars',
+  'land-on-mars',
+  'land-on-venus',
+  'land-on-titan',
+  'probe-jupiter',
+  'engines-of-the-world',
+  'land-on-mercury',
+  'touch-small-world',
+  'leave-the-solar-system',
+  'moon-phases',
+  'choose-an-orbit',
+  'catch-the-iss',
+  'observe-the-sky',
+  'plan-a-mission',
+  'flying-computer',
+  'landing-computer',
+  'entry-computer',
+  'apollo-round-trip',
+];
+
+test.describe('converted Lab figures keep the floor (v0.9.13 Phase 1)', () => {
+  for (const goal of LAB_GOALS) {
+    test(`${goal}: figure DOM text is at least 11 px`, async ({ page }) => {
+      await page.goto(`${LOC}/lab?goal=${goal}`, { waitUntil: 'networkidle' });
+      const figs = page.locator('figure.ff');
+      await expect(figs.first()).toBeVisible({ timeout: 15_000 });
+      const found = await page.evaluate((floor) => {
+        const out: string[] = [];
+        let texts = 0;
+        for (const el of document.querySelectorAll('figure.ff, figure.ff *')) {
+          const own = [...el.childNodes].some(
+            (n) => n.nodeType === Node.TEXT_NODE && (n.textContent ?? '').trim(),
+          );
+          if (!own) continue;
+          texts += 1;
+          const px = parseFloat(getComputedStyle(el).fontSize);
+          if (px < floor - 0.01) out.push(`${el.className} ${px}px`);
+        }
+        return { out, texts };
+      }, FLOOR);
+      expect(found.texts, 'figure text nodes found').toBeGreaterThan(3);
+      expect(found.out).toEqual([]);
+    });
+  }
+
+  test('figure canvases never draw text under 11 px', async ({ page }) => {
+    test.setTimeout(25 * 20_000);
+    await page.addInitScript((sels) => {
+      const sizes: { sel: string; px: number; text: string }[] = [];
+      (window as unknown as { __labText: typeof sizes }).__labText = sizes;
+      for (const m of ['fillText', 'strokeText'] as const) {
+        const orig = CanvasRenderingContext2D.prototype[m];
+        CanvasRenderingContext2D.prototype[m] = function (
+          this: CanvasRenderingContext2D,
+          text: string,
+          x: number,
+          y: number,
+          maxWidth?: number,
+        ) {
+          const sel = sels.find((s) => this.canvas.matches(s));
+          if (sel) {
+            const px = parseFloat(/([\d.]+)px/.exec(this.font)?.[1] ?? '0');
+            sizes.push({ sel, px, text: String(text).slice(0, 20) });
+          }
+          return orig.call(this, text, x, y, maxWidth as number);
+        };
+      }
+    }, LAB_FIGURE_CANVASES);
+    const seen = new Set<string>();
+    for (const goal of LAB_GOALS) {
+      await page.goto(`${LOC}/lab?goal=${goal}`, { waitUntil: 'networkidle' });
+      await expect(page.locator('figure.ff').first()).toBeVisible({ timeout: 15_000 });
+      await page.waitForTimeout(1500);
+      const drawn = await page.evaluate(
+        () =>
+          (window as unknown as { __labText: { sel: string; px: number; text: string }[] })
+            .__labText,
+      );
+      for (const d of drawn) seen.add(d.sel);
+      const small = drawn.filter((d) => d.px < FLOOR - 0.01);
+      expect(small, `canvas text under ${FLOOR}px on ${goal}`).toEqual([]);
+    }
+    expect([...seen]).toEqual(LAB_FIGURE_CANVASES);
+  });
 });
 
 test.describe('type-floor detector catches each broken rule (self-check)', () => {

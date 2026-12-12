@@ -120,13 +120,32 @@ const TIMELINE_BEATS: DescentEventType[] = [
 
 /** Build the descent timeline strip (major beats only). */
 export function buildDescentBeats(summary: DescentSummary): DescentBeat[] {
-  return summary.events
+  const beats: DescentBeat[] = summary.events
     .filter((e) => TIMELINE_BEATS.includes(e.type))
     .map((e) => ({
-      label: EDL_BEAT_LABEL[e.type],
+      // a crash reconstruction (Hakuto-R, Beresheet) hits the ground: the status line says IMPACT
+      // there, and so does its beat
+      label:
+        e.type === 'touchdown' && !summary.touchdownSuccess ? 'IMPACT' : EDL_BEAT_LABEL[e.type],
       t: e.t,
       ...(e.realT != null ? { realT: e.realT } : {}),
     }));
+  return [...beats, ...skipBeats(summary)].sort((a, b) => a.t - b.t);
+}
+
+/**
+ * A skip entry's two beats, from the entry computer itself: the skip out where it starts its coast
+ * (the CMC's KEPLER), the second entry where it starts the final phase after it. The kernel's
+ * own skip_out beat needs the capsule back above the entry interface; Artemis I topped out at
+ * 87.6 km and never was (ADR-105), yet its computer coasted.
+ */
+function skipBeats(summary: DescentSummary): DescentBeat[] {
+  const coast = summary.states.find((s) => s.guidanceMode === 'kepler');
+  if (!coast) return [];
+  const out: DescentBeat[] = [{ label: EDL_BEAT_LABEL.skip_out, t: coast.t }];
+  const second = summary.states.find((s) => s.t > coast.t && s.guidanceMode === 'final');
+  if (second) out.push({ label: EDL_BEAT_LABEL.second_entry, t: second.t });
+  return out;
 }
 
 /** The status line for the current descent instant. */
@@ -156,6 +175,12 @@ export function descentStatus(s: DescentState, summary: DescentSummary): string 
     if (body === 'itokawa' || body === 'ryugu' || body === 'bennu') return 'SAMPLE COLLECTED';
     if (body === 'comet_67p') return summary.touchdownSuccess ? 'SETTLED' : 'IMPACT';
     return summary.touchdownSuccess ? 'TOUCHDOWN' : 'IMPACT';
+  }
+  // A crash reconstruction falling after its engine stopped (Hakuto-R out of propellant): no
+  // longer a powered descent.
+  if (s.phaseKind === 'powered_retro' && s.thrustN <= 0 && !summary.touchdownSuccess) {
+    const cutoff = summary.events.find((e) => e.type === 'engine_cutoff');
+    if (cutoff && s.t >= cutoff.t) return EDL_PHASE_LABEL.direct_impact;
   }
   return EDL_PHASE_LABEL[s.phaseKind] ?? 'DESCENT';
 }

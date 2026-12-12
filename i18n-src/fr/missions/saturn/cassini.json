@@ -43,6 +43,46 @@
       "met": 1172,
       "label": "Jupiter — assistance gravitationnelle",
       "description": "9,85 millions de km de Jupiter le 2000-12-30, avec une observation conjointe simultanée avec Galileo (en orbite jovienne). La gravité de Jupiter apporte les 2,5 derniers km/s nécessaires pour un transfert de type Hohmann vers Saturne, atteinte 3,6 ans plus tard."
+    },
+    {
+      "met": 2431.4514,
+      "label": "Phœbé — survol",
+      "description": "2004-06-11, à 2 068 km de la petite lune extérieure de Saturne, 19 jours avant l'insertion en orbite."
+    },
+    {
+      "met": 2627.7201,
+      "label": "Larguage de Huygens",
+      "description": "2004-12-25, 02:00 UTC. Cassini a lâché la sonde Huygens de l'ESA pour ses 20 jours de vol libre vers Titan."
+    },
+    {
+      "met": 2648.1217,
+      "label": "Huygens se pose sur Titan",
+      "description": "2005-01-14. Après 2 h 27 min sous ses parachutes, Huygens a touché le sol de Titan : le premier atterrissage dans le système solaire externe. Elle a continué d'émettre depuis la surface pendant environ 70 minutes."
+    },
+    {
+      "met": 2829.4667,
+      "label": "Encelade — le panache",
+      "description": "2005-07-14, 166 km. Cassini a trouvé un nuage de vapeur d'eau au-dessus du pôle sud d'Encelade, alimenté par des fractures relativement chaudes de la croûte."
+    },
+    {
+      "met": 3201.6542,
+      "label": "Titan — des lacs",
+      "description": "2006-07-22, 950 km. Le radar de Cassini a trouvé des lacs sur Titan, certains larges d'à peine 1 km."
+    },
+    {
+      "met": 7133.0139,
+      "label": "Grand Finale — la première plongée à l'intérieur des anneaux",
+      "description": "2017-04-26. La première de 22 plongées dans l'espace entre Saturne et son anneau le plus interne, un exploit qu'aucune sonde n'avait jamais tenté."
+    },
+    {
+      "met": 7271.4312,
+      "label": "Titan — le dernier survol",
+      "description": "2017-09-11, à environ 120 000 km. Le « baiser d'adieu » : la gravité de Titan a infléchi la trajectoire de Cassini vers Saturne."
+    },
+    {
+      "met": 7275.0757,
+      "label": "Dans Saturne — fin de mission",
+      "description": "2017-09-15. Cassini a plongé dans l'atmosphère de Saturne, transmettant des données jusqu'à la perte de son signal, afin de ne jamais pouvoir contaminer Titan ou Encelade."
     }
   ]
 }

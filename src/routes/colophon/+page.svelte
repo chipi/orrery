@@ -472,8 +472,8 @@
       </section>
     {/if}
 
-    <!-- Physics Lab illustrations: ORRERY originals, AI-generated (/lab).
-         Renders only once an approved batch lands (empty at v0.9 ship). -->
+    <!-- Physics Lab illustrations: ORRERY originals, AI-generated (/lab); hidden when the
+         manifest is empty. -->
     {#if data.lab_illustrations && data.lab_illustrations.length > 0}
       <section class="block" aria-labelledby="sec-lab-illustrations">
         <h2 id="sec-lab-illustrations" class="page-section-title">

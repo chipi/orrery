@@ -58,19 +58,6 @@ async function expandSearch(page: Page) {
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 }
 
-const tops = (page: Page, content: string) =>
-  page.evaluate((c) => {
-    const y = (s: string) => document.querySelector(s)!.getBoundingClientRect().top;
-    return [
-      y('.search-row'),
-      y('.filters-bar'),
-      y('.era-tiles'),
-      y('.agency-filter'),
-      y('[data-testid="browse-toolbar"]'),
-      y(c),
-    ];
-  }, content);
-
 test.describe('/programs', () => {
   test('the parts come in one order: strip, SEARCH / FILTER, search, agency row, toolbar, grid', async ({
     page,
@@ -262,11 +249,23 @@ test.describe('/missions/launches', () => {
     await expect(page).not.toHaveURL(/view=/);
   });
 
-  test('the parts come in one order: search, strip, agency row, toolbar, list', async ({
+  test('the parts come in one order: strip, SEARCH / FILTER, search, agency row, toolbar, list', async ({
     page,
   }) => {
     await openLaunches(page);
-    const t = await tops(page, '.timeline');
+    // The search and the agency row are in the SEARCH / FILTER panel, as on /programs.
+    await expandSearch(page);
+    const t = await page.evaluate(() => {
+      const y = (s: string) => document.querySelector(s)!.getBoundingClientRect().top;
+      return [
+        y('.era-tiles'),
+        y('.filters-bar'),
+        y('.search-row'),
+        y('.agency-filter'),
+        y('[data-testid="browse-toolbar"]'),
+        y('.timeline'),
+      ];
+    });
     expect([...t].sort((a, b) => a - b)).toEqual(t);
   });
 
@@ -344,6 +343,7 @@ test.describe('/missions/launches', () => {
     page,
   }) => {
     await openLaunches(page);
+    await expandSearch(page);
     const chips = page.locator('.agency-chip');
     expect(await chips.count()).toBeGreaterThanOrEqual(10);
     const nasaLike = (await launches(page, 'launches.json')).filter(

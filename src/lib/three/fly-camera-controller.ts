@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { beatInView, lensFovDeg } from '$lib/fly/flight-beats';
+import { beatInView, frameBeatAt, lensFovDeg, OVER_POLE_FOV_DEG } from '$lib/fly/flight-beats';
 import { SCENE_NORTH } from '$lib/orbital/cislunar/cislunar-sun';
 import type { HelioSceneHandles } from '$lib/three/fly-helio-scene';
 import type { FlyUpdaters } from '$lib/three/fly-updaters';
@@ -68,6 +68,7 @@ import { missionSignature, missionSignatureMet } from '$lib/fly/mission-directio
 import {
   cruiseCraftShot,
   LOOK_BACK_OFFSET,
+  sideOnShot,
   smallBodyPassShot,
   type CruiseShot,
 } from '$lib/orbital/helio-cruise-shot';
@@ -786,7 +787,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       deps.getSimDay() - deps.getArcTimeline().dep_day > lastFlybyMet + FLYBY_LOOK_BACK_AFTER_D &&
       lastFlybyMet >= (deps.getMission().transit_days ?? Infinity);
     lookBack = pastLastEncounter;
-    if (pastLastEncounter)
+    if (pastLastEncounter) {
       cruiseShot = cruiseCraftShot(
         scScene,
         new THREE.Vector3(0, 0, 0),
@@ -794,7 +795,14 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
         camera.aspect,
         LOOK_BACK_OFFSET,
       );
-    else if (!sunTarget && (frame.sub === 'cruise-out' || frame.sub === 'approach')) {
+      // Over the Sun's pole the look-back looks down on it: widen the lens to the planets below.
+      const beat = frameBeatAt(
+        deps.getMission().id ?? '',
+        deps.getSimDay() - deps.getArcTimeline().dep_day,
+      );
+      if (cruiseShot && beat?.sight === 'over_pole')
+        cruiseShot = { ...cruiseShot, fovDeg: OVER_POLE_FOV_DEG };
+    } else if (!sunTarget && (frame.sub === 'cruise-out' || frame.sub === 'approach')) {
       // Ahead is the next planet flown past, not the destination: through Voyager 1's first
       // cruise the shot looked at Saturn and Jupiter was out of the frame (storyboard 11).
       const met = deps.getSimDay() - deps.getArcTimeline().dep_day;
@@ -815,6 +823,17 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       cruiseShot = cruiseCraftShot(scScene, ahead, undefined, camera.aspect);
     } else if (frame.sub === 'cruise-back')
       cruiseShot = cruiseCraftShot(scScene, earthScene, undefined, camera.aspect);
+    // A comet beat, wherever the cruise is: in its tail (Ulysses) the tail runs from the Sun to the
+    // craft, seen side-on; a comet watched from afar (Juice and 3I/ATLAS) joins the frame.
+    const cometBeat = frameBeatAt(
+      deps.getMission().id ?? '',
+      deps.getSimDay() - deps.getArcTimeline().dep_day,
+    );
+    if (cometBeat?.sight === 'comet_tail') {
+      const head = helioHandles.scene.getObjectByName('comet-head');
+      const far = head?.visible && head.position.distanceTo(scScene) > scScene.length() * 0.2;
+      cruiseShot = sideOnShot(scScene, camera.aspect, 50, far ? head.position : undefined);
+    }
     centerX = frame.centerX;
     centerZ = frame.centerZ;
     targetR = frame.targetR;

@@ -22,10 +22,14 @@
   reason). Momentum (no figure) → FigureRenderer omitted. KaTeX is NOT imported here.
 -->
 <script lang="ts">
-  import { localHref } from '$lib/locale';
+  import { page } from '$app/state';
+  import { localHref, localeFromPage } from '$lib/locale';
+  import { loadScienceTitles } from '$lib/explore/science-titles';
   import type { FormulaDef, FieldSpec, FormulaResult } from '$lib/physics/spec';
+  import type { RefCaseId } from '$lib/physics/reference-cases';
   import { bodyGravityMs2 } from '$lib/physics/mechanics/bodies';
   import FigureRenderer from './FigureRenderer.svelte';
+  import { prettyUnit } from './figure-format';
 
   type Props = {
     formula: FormulaDef;
@@ -37,6 +41,10 @@
     wiredKeys?: string[];
     blocked?: boolean;
     blockedMessage?: string;
+    /** A flown mission the figure draws beside the result (from the goal step). */
+    referenceCase?: RefCaseId;
+    /** false: leave out the figure's own flown cases (they belong to another world). */
+    flownCases?: false;
   };
 
   let {
@@ -49,10 +57,26 @@
     wiredKeys = [],
     blocked = false,
     blockedMessage = '',
+    referenceCase,
+    flownCases,
   }: Props = $props();
 
   const wired = $derived(new Set(wiredKeys));
   const failed = $derived(blocked || (result != null && !result.status.ok));
+
+  // The extra /science links (alsoScience) are named by their section titles in the reader's
+  // language, from the science index; fetched only for a card that has such links.
+  let scienceTitles = $state(new Map<string, string>());
+  $effect(() => {
+    if (!formula.alsoScience?.length) return;
+    let live = true;
+    void loadScienceTitles(localeFromPage(page)).then((t) => {
+      if (live) scienceTitles = t;
+    });
+    return () => {
+      live = false;
+    };
+  });
 
   // ─── Helpers ─────────────────────────────────────────────────────────────
   function numVal(v: number | string | undefined): number {
@@ -125,7 +149,7 @@
       ? formula.outputs
           .map((o) => {
             const q = result.values[o.key];
-            return q ? `${t(o.labelKey)} ${fmt(q.value)} ${q.units}` : '';
+            return q ? `${t(o.labelKey)} ${fmt(q.value)} ${prettyUnit(q.units)}` : '';
           })
           .filter(Boolean)
           .join(', ')
@@ -178,7 +202,7 @@
           {#if field.gravityInLabel}
             {t('lab.ui.gravity')} [{gravityFor(inputs[field.key])} m/s²]
           {:else}
-            {t(field.labelKey)}{field.units ? ` [${field.units}]` : ''}
+            {t(field.labelKey)}{field.units ? ` [${prettyUnit(field.units)}]` : ''}
           {/if}
           {#if wired.has(field.key)}
             <span class="card__wired-chip" title={t('lab.ui.wired-title')}
@@ -193,7 +217,11 @@
             {#if blocked}
               <span class="card__derived-void">{t('lab.ui.no-value')}</span>
             {:else}
-              {fmt(numVal(inputs[field.key]))}<span class="card__derived-unit">{field.units}</span>
+              <span class="card__qty"
+                >{fmt(numVal(inputs[field.key]))}<span class="card__derived-unit"
+                  >{prettyUnit(field.units)}</span
+                ></span
+              >
             {/if}
           </output>
         {:else if field.kind === 'number'}
@@ -270,7 +298,7 @@
           <div class="card__readout-row">
             <span class="card__readout-label">{t(out.labelKey)}</span>
             <span class="card__readout-value">
-              {fmt(qty.value)}<span class="card__readout-unit">{qty.units}</span>
+              {fmt(qty.value)}<span class="card__readout-unit">{prettyUnit(qty.units)}</span>
             </span>
           </div>
         {/if}
@@ -303,7 +331,16 @@
        when the result has no figure. -->
   {#if !blocked && result?.figure}
     <div class="card__figure">
-      <FigureRenderer figure={result.figure} {t} />
+      <FigureRenderer
+        figure={result.figure}
+        {t}
+        {onInput}
+        lockedKeys={wiredKeys}
+        hideAssumptions={!!result.assumptions?.length}
+        {referenceCase}
+        {flownCases}
+        fields={formula.inputs}
+      />
     </div>
   {/if}
 
@@ -318,7 +355,7 @@
 
   <!-- Learn more — one row linking OUT: our own /science encyclopedia article
        (citationKey) and a curated external first-principles resource. -->
-  {#if formula.citationKey || formula.learnMore}
+  {#if formula.citationKey || formula.alsoScience?.length || formula.learnMore}
     <footer class="card__learn">
       <span class="card__learn-label">{t('lab.ui.learn-more')}</span>
       {#if formula.citationKey}
@@ -326,6 +363,11 @@
           >{t('lab.ui.learn-more-science')}</a
         >
       {/if}
+      {#each formula.alsoScience ?? [] as key (key)}
+        <a class="card__learn-link" href={localHref(`/science/${key}`)}
+          >{scienceTitles.get(key) ?? t('lab.ui.learn-more-science')}</a
+        >
+      {/each}
       {#if formula.learnMore}
         <a
           class="card__learn-link card__learn-link--ext"
@@ -354,7 +396,7 @@
   }
 
   .card--fail {
-    border-color: rgba(193, 68, 14, 0.35);
+    border-color: color-mix(in srgb, var(--color-lab-danger) 35%, transparent);
   }
 
   /* Data-staleness disclosure (H5) — subtle when fresh, mars-red when stale. */
@@ -365,7 +407,7 @@
     color: rgba(232, 232, 232, 0.5);
   }
   .card__staleness--stale {
-    color: #c1440e;
+    color: var(--color-lab-danger);
   }
   .card__staleness-flag {
     text-transform: uppercase;
@@ -441,6 +483,32 @@
   .card__learn-link--ext {
     color: #ffc850; /* gold = leaves Orrery (colour discipline) */
     border-bottom-color: rgba(255, 200, 80, 0.4);
+  }
+
+  /* A phone: the label is its own line and the links a list under it, one per line, in place of a
+     ragged wrapped row; on touch each is a 44 px row (the underline is the text's, not a border
+     at the foot of the row). */
+  @media (max-width: 600px) {
+    .card__learn {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+    }
+    .card__learn-link {
+      border-bottom: 0;
+      padding-bottom: 0;
+      text-decoration: underline;
+      text-decoration-color: var(--color-accent-edge);
+      text-underline-offset: 3px;
+    }
+    .card__learn-link--ext {
+      text-decoration-color: rgba(255, 200, 80, 0.4);
+    }
+  }
+  :global(html[data-touch]) .card__learn-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
   }
 
   .card__learn-link:hover,
@@ -526,15 +594,21 @@
     align-items: center;
   }
 
+  /* Number then unit in every locale (RTL put the Latin unit first). */
+  .card__qty {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
   .card__derived-unit {
     font-size: var(--size-label);
-    margin-left: 0.25rem;
+    margin-inline-start: 0.25rem;
     color: rgba(255, 200, 80, 0.6);
     font-weight: normal;
   }
 
   .card__derived-void {
-    color: #c1440e;
+    color: var(--color-lab-danger);
     font-weight: normal;
     font-size: 0.8rem;
   }
@@ -624,7 +698,7 @@
   }
 
   .card__readout--fail {
-    border-top-color: rgba(193, 68, 14, 0.3);
+    border-top-color: color-mix(in srgb, var(--color-lab-danger) 30%, transparent);
   }
 
   .card__readout-row {
@@ -647,11 +721,15 @@
     font-size: 0.95rem;
     font-weight: bold;
     color: var(--color-accent); /* accent blue strong cell — UXS-015 */
+    /* A quantity reads number-then-unit in every locale; in RTL the bidi algorithm put the
+       Latin unit before the digits ("km/s0.46"). */
+    direction: ltr;
+    unicode-bidi: isolate;
   }
 
   .card__readout-unit {
     font-size: var(--size-label);
-    margin-left: 0.2rem;
+    margin-inline-start: 0.2rem;
     color: var(--color-state);
     font-weight: normal;
   }
@@ -660,7 +738,7 @@
   .card__readout-fail {
     font-family: 'Space Mono', monospace;
     font-size: 0.8rem;
-    color: #e0622a;
+    color: var(--color-lab-danger);
     display: flex;
     align-items: center;
     gap: 0.4rem;

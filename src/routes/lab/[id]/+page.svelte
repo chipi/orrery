@@ -124,12 +124,15 @@
     </section>
   {/if}
 
-  {#if data.citation || data.learnMore}
+  {#if data.citation || data.alsoScience.length || data.learnMore}
     <p class="learn">
       <span>{m.lab_ui_learn_more()}</span>
       {#if data.citation}
         <a href={localHref(`/science/${data.citation}`)}>{m.lab_ui_learn_more_science()}</a>
       {/if}
+      {#each data.alsoScience as s (s.key)}
+        <a href={localHref(`/science/${s.key}`)}>{s.title}</a>
+      {/each}
       {#if data.learnMore}
         <a href={data.learnMore.url} target="_blank" rel="noopener noreferrer"
           >{SOURCE_LABEL[data.learnMore.source]} ↗</a

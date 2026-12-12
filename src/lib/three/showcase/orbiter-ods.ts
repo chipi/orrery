@@ -3,7 +3,7 @@
  * forward payload bay (first flown on STS-71) and the bay doors open. The ODS: the external
  * airlock, the truss round it and the APAS-89 androgynous unit on top.
  *
- * Sourced (docs/wip/2026-11-27-mir-model-sourced.md §5, NASA's Shuttle-Mir chronicle): the ODS
+ * Sourced (docs/research/sources/2026-11-27-mir-model-sourced.md §5, NASA's Shuttle-Mir chronicle): the ODS
  * 15 ft wide, 6.5 ft long, 13.5 ft high; the APAS with three guide petals. ESTIMATES: the airlock's
  * diameter, how far the ODS stands above the sill, the APAS ring's size, where along the bay it
  * sits (at the forward end), every colour.

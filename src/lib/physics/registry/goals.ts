@@ -251,6 +251,8 @@ export const motionFirstPrinciples: Goal = {
   id: 'motion-first-principles',
   titleKey: 'lab.goal.motion.title',
   descriptionKey: 'lab.goal.motion.desc',
+  // The three laws the goal's two steps rest on.
+  alsoScience: ['propulsion/newtons-laws'],
   family: 'cross-cutting',
   tier: 1,
   prereqs: [],
@@ -279,6 +281,8 @@ export const reachTheMoon: Goal = {
   id: 'reach-the-moon',
   titleKey: 'lab.goal.reach-moon.title',
   descriptionKey: 'lab.goal.reach-moon.desc',
+  // Its connection panel tells Apollo 13's free-return story.
+  alsoScience: ['transfers/free-return'],
   family: 'spaceflight',
   tier: 2,
   prereqs: ['launch-a-rocket'],
@@ -293,6 +297,7 @@ export const reachTheMoon: Goal = {
     {
       formulaId: 'delta-v-margin',
       narrativeKey: 'lab.goal.rtm.verdict',
+      referenceCase: 'apollo11',
       wiresFrom: [{ fromStep: 2, output: 'total', toInput: 'requiredKms' }],
     },
   ],
@@ -502,6 +507,7 @@ export const landOnVenus: Goal = {
     {
       formulaId: 'entry-heating',
       narrativeKey: 'lab.goal.lov.entry',
+      flownCases: false,
       presetInputs: { entryVelocityKms: 11.2, flightPathAngleDeg: 65, scaleHeightKm: 15.9 },
     },
     {
@@ -569,6 +575,7 @@ export const landOnTitan: Goal = {
     {
       formulaId: 'entry-heating',
       narrativeKey: 'lab.goal.lot.entry',
+      flownCases: false,
       presetInputs: { entryVelocityKms: 6.0, flightPathAngleDeg: 65, scaleHeightKm: 40 },
     },
     {
@@ -639,6 +646,7 @@ export const probeJupiter: Goal = {
     {
       formulaId: 'entry-heating',
       narrativeKey: 'lab.goal.pj.entry',
+      flownCases: false,
       presetInputs: { entryVelocityKms: 47.4, flightPathAngleDeg: 8.6, scaleHeightKm: 27 },
     },
     {
@@ -685,6 +693,8 @@ export const enginesOfTheWorld: Goal = {
   id: 'engines-of-the-world',
   titleKey: 'lab.goal.engines.title',
   descriptionKey: 'lab.goal.engines.desc',
+  // The engines' propellants are the article's subject; no single card cites it.
+  alsoScience: ['propulsion/fuels-and-oxidizers'],
   // FB6 (operator): engines is a propulsion CATALOG, not a guidance controller — it belongs
   // in the spaceflight ladder, and early (right after the basic rocket lessons) so the learner
   // meets engines before launch-a-rocket's thrust rung leans on them. Was systems/tier-4.
@@ -906,12 +916,10 @@ export const leaveTheSolarSystem: Goal = {
       formulaId: 'escape-verdict',
       narrativeKey: 'lab.goal.lss.verdict',
       challengeKey: 'lab.goal.lss.challenge',
-      // Required is the Oberth-discounted from-LEO Δv (~8.7); a strong stage (~8.5) lands
-      // on the line, and the flyby boost supplies margin + the speed to tour. Honest frame.
-      wiresFrom: [
-        { fromStep: 3, output: 'boost', toInput: 'assistKms' },
-        { fromStep: 2, output: 'dvFromLeo', toInput: 'requiredKms' },
-      ],
+      // One frame, the Sun's (item 10): a strong stage's 8.5 km/s from LEO leaves Earth at
+      // 41.8 km/s around the Sun, a hair under the 42.1 escape speed at 1 AU; one Jupiter flyby
+      // lifts it well above the escape speed there.
+      presetInputs: { flybys: 1 },
     },
   ],
   connection: {
@@ -947,6 +955,8 @@ export const moonPhases: Goal = {
   id: 'moon-phases',
   titleKey: 'lab.goal.moon-phases.title',
   descriptionKey: 'lab.goal.moon-phases.desc',
+  // The article on why the Moon shows phases and the two months.
+  alsoScience: ['scales-time/moon-phases'],
   family: 'observe',
   tier: 2,
   prereqs: [],
@@ -1069,6 +1079,7 @@ export const observeTheSky: Goal = {
     { formulaId: 'max-elongation', narrativeKey: 'lab.goal.g7.max' },
     { formulaId: 'retrograde-motion', narrativeKey: 'lab.goal.g7.retro' },
     { formulaId: 'planet-altitude', narrativeKey: 'lab.goal.g7.alt' },
+    { formulaId: 'planet-at-dusk', narrativeKey: 'lab.goal.g7.dusk' },
   ],
   connection: {
     whyKey: 'lab.conn.g7.why',
@@ -1142,18 +1153,18 @@ export const planAMission: Goal = {
     {
       formulaId: 'assist-chain',
       narrativeKey: 'lab.goal.fc.chain',
-      // Voyager 2's four flybys, a representative ~10 km/s approach each — the staircase upper bound.
-      presetInputs: { flybys: 4, vInfKms: 10 },
+      // Voyager 2's four planets; the tour leaves Earth on the Jupiter leg's departure v∞, so the
+      // Jupiter approach speed matches the leg's arrival speed.
+      presetInputs: { flybys: 4, periapsisRadii: 2 },
+      wiresFrom: [{ fromStep: 1, output: 'dv1', toInput: 'departVInfKms' }],
     },
     {
       formulaId: 'escape-verdict',
       narrativeKey: 'lab.goal.fc.verdict',
-      // Honest frame: required is SOLAR ESCAPE from LEO (~8.7, Oberth-discounted — the formula's
-      // documented default), NOT the Jupiter-leg cost. Reaching Jupiter (~6 km/s) is within chemical
-      // reach; a Grand Tour — escaping the system with touring speed — is not: ~8.5 from a strong
-      // stage falls just short of 8.7. The chain (assist) supplies the margin and the touring speed.
-      presetInputs: { requiredKms: 8.7 },
-      wiresFrom: [{ fromStep: 4, output: 'maxBoost', toInput: 'assistKms' }],
+      // One frame, the Sun's (item 10): reaching Jupiter (~6.3 km/s from LEO) is within chemical
+      // reach; escaping on fuel alone needs a little more than a strong stage's 8.5. The same
+      // stage with Voyager 2's four flybys leaves Neptune far above the escape speed there.
+      presetInputs: { flybys: 4, periapsisRadii: 2 },
     },
   ],
   connection: {
@@ -1189,6 +1200,8 @@ export const planAMission: Goal = {
 export const flyingComputer: Goal = {
   id: 'flying-computer',
   titleKey: 'lab.goal.flying-computer.title',
+  // the hub over the three computers, with where each flies in /fly
+  alsoScience: ['mission-phases/flight-computers'],
   descriptionKey: 'lab.goal.flying-computer.desc',
   family: 'systems',
   tier: 3,
@@ -1216,6 +1229,8 @@ export const flyingComputer: Goal = {
 export const landingComputer: Goal = {
   id: 'landing-computer',
   titleKey: 'lab.goal.landing-computer.title',
+  // the hub over the three computers, with where each flies in /fly
+  alsoScience: ['mission-phases/flight-computers'],
   descriptionKey: 'lab.goal.landing-computer.desc',
   family: 'systems',
   tier: 4,
@@ -1225,10 +1240,14 @@ export const landingComputer: Goal = {
     whyKey: 'lab.conn.sysland.why',
     hookKey: 'lab.conn.sysland.hook',
     links: [
-      { labelKey: 'lab.conn.sysland.apollo', href: '/fly?mission=apollo11', agency: 'NASA' },
+      {
+        labelKey: 'lab.conn.sysland.apollo',
+        href: '/fly?mission=apollo11&descent=1',
+        agency: 'NASA',
+      },
       {
         labelKey: 'lab.conn.sysland.perseverance',
-        href: '/fly?mission=perseverance',
+        href: '/fly?mission=perseverance&descent=1',
         agency: 'NASA',
       },
       { labelKey: 'lab.conn.sysland.falcon9', href: '/fleet?id=falcon-9', agency: 'SpaceX' },
@@ -1240,14 +1259,16 @@ export const landingComputer: Goal = {
 /**
  * "The re-entry computer" — the third SYSTEMS goal, and the payoff of the entry-corridor lesson.
  * A capsule back from the Moon at 11 km/s has ONE control: bank, to point its lift up or down.
- * The lesson flies the kernel bank controller (systems/entry-steering) through a real 2-DOF
- * lifting entry and measures the survivable corridor — ballistic is a knife-edge, lift roughly
- * DOUBLES it. Raise the lift-to-drag and watch the corridor widen; that is why lunar returns fly
+ * The lesson flies the descent kernel (`descent/capsule-entry`, the integrator /fly's capsules fly)
+ * through a real 2-DOF lifting entry and measures the survivable corridor — ballistic is a
+ * knife-edge, lift widens it several times. Raise the lift-to-drag and watch the corridor widen; that is why lunar returns fly
  * lifting entries.
  */
 export const entryComputer: Goal = {
   id: 'entry-computer',
   titleKey: 'lab.goal.entry-computer.title',
+  // the hub over the three computers, with where each flies in /fly
+  alsoScience: ['mission-phases/flight-computers'],
   descriptionKey: 'lab.goal.entry-computer.desc',
   family: 'systems',
   tier: 5,
@@ -1255,14 +1276,23 @@ export const entryComputer: Goal = {
   path: [
     { formulaId: 'entry-steering', narrativeKey: 'lab.goal.sysentry.steer' },
     { formulaId: 'entry-range-control', narrativeKey: 'lab.goal.sysentry.range' },
+    { formulaId: 'entry-closed-loop', narrativeKey: 'lab.goal.sysentry.loop' },
   ],
   connection: {
     whyKey: 'lab.conn.sysentry.why',
     hookKey: 'lab.conn.sysentry.hook',
     links: [
-      { labelKey: 'lab.conn.sysentry.apollo', href: '/fly?mission=apollo11', agency: 'NASA' },
+      {
+        labelKey: 'lab.conn.sysentry.apollo',
+        href: '/fly?mission=apollo11&descent=1&wayhome=1',
+        agency: 'NASA',
+      },
       { labelKey: 'lab.conn.sysentry.orion', href: '/fleet?id=orion', agency: 'NASA' },
-      { labelKey: 'lab.conn.sysentry.osiris', href: '/fly?mission=osiris-rex', agency: 'NASA' },
+      {
+        labelKey: 'lab.conn.sysentry.soyuz',
+        href: '/fly?mission=soyuz-t-13&descent=1',
+        agency: 'Roscosmos',
+      },
     ],
     nextKey: 'lab.conn.sysentry.next',
   },
@@ -1285,6 +1315,8 @@ export const apolloRoundTrip: Goal = {
   id: 'apollo-round-trip',
   titleKey: 'lab.goal.apollo-roundtrip.title',
   descriptionKey: 'lab.goal.apollo-roundtrip.desc',
+  // The whole goal retraces Apollo 11's journey end to end.
+  alsoScience: ['history/apollo-11-1969'],
   family: 'spaceflight',
   tier: 8,
   prereqs: ['land-on-the-moon', 'flying-computer', 'landing-computer', 'entry-computer'],
@@ -1304,14 +1336,15 @@ export const apolloRoundTrip: Goal = {
     { formulaId: 'cislunar-transfer', narrativeKey: 'lab.goal.art.tei' },
     {
       // entry-steering runs a real 2-DOF lifting entry at the 11 km/s lunar-return speed and MEASURES
-      // the survivable-corridor WIDTH ballistic vs lifting — the honest climax (lift ≈ doubles the
-      // knife-edge corridor). NOT entry-corridor (ballistic-only: at 11 km/s it reads a 0°-wide
+      // the survivable-corridor WIDTH ballistic vs lifting — the honest climax (lift widens the
+      // knife-edge corridor several times). NOT entry-corridor (ballistic-only: at 11 km/s it reads a 0°-wide
       // corridor / ~35 g, which would say the crew died — true for ballistic, wrong as the story).
       formulaId: 'entry-steering',
       narrativeKey: 'lab.goal.art.entry',
-      // Apollo CM L/D 0.3, a 5.75° interface inside the survivable band, 12 g crew limit → the
-      // corridor is 0.75° ballistic vs 1.5° lifting (lift ≈ doubles it). At 6.5° the entry is 'lost'.
-      presetInputs: { liftToDrag: 0.3, entryAngleDeg: 5.75, gLimitG: 12 },
+      // Apollo CM L/D 0.3 at Apollo 11's flown 6.48° (R3), a 60° held bank (a model setting), 12 g
+      // crew limit → on the descent kernel the corridor is 0.77° ballistic vs 2.67° lifting, with
+      // 6.48° inside it (8.1 g). Held full lift up, the same entry lofts back out.
+      presetInputs: { liftToDrag: 0.3, entryAngleDeg: 6.48, gLimitG: 12, bankDeg: 60 },
     },
   ],
   connection: {

@@ -18,7 +18,6 @@
     runs offline and updates `last_verified` here.
 -->
 <script lang="ts">
-  import { base } from '$app/paths';
   import { metaDescription } from '$lib/seo';
   import { localHref } from '$lib/locale';
   import { getDataSources, getSourceLogos, type SourceLogosManifest } from '$lib/data';
@@ -306,17 +305,6 @@
     {#each groups as group (group)}
       <article class="source-block" id="src-{group.source.id}">
         <header class="src-head">
-          {#if group.source.logo_path}
-            <img
-              class="src-logo"
-              src="{base}{group.source.logo_path}"
-              alt=""
-              width="56"
-              height="56"
-              loading="lazy"
-              decoding="async"
-            />
-          {/if}
           <div class="src-meta">
             <h2 class="page-section-title">
               <a href={group.source.url} target="_blank" rel="noopener noreferrer external">
@@ -538,13 +526,6 @@
     display: flex;
     gap: 14px;
     align-items: flex-start;
-  }
-  .src-logo {
-    background: rgba(255, 255, 255, 0.06);
-    border-radius: 4px;
-    padding: 6px;
-    object-fit: contain;
-    flex-shrink: 0;
   }
   .src-meta .page-section-title {
     margin-bottom: 4px;

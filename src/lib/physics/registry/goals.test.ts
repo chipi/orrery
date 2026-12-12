@@ -247,38 +247,38 @@ describe('M6 leave-the-solar-system · escape physics', () => {
     expect(compute('gravity-assist', { vInfKms: 6 }).values.boost.value).toBe(12);
   });
 
-  it('the verdict is honest: a top launch clears escape alone, a weaker one needs the assist', () => {
-    // New Horizons class (~9 ≥ 8.7) escapes on its own thrust — no "only the slingshot can".
-    expect(
-      compute('escape-verdict', { capacityKms: 9, assistKms: 0, requiredKms: 8.7 }).status.ok,
-    ).toBe(true);
-    // a weaker stage falls a hair short alone…
-    expect(
-      compute('escape-verdict', { capacityKms: 8, assistKms: 0, requiredKms: 8.7 }).status.ok,
-    ).toBe(false);
-    // …and the flyby boost tips it over (and buys the tour speed).
-    const withAssist = compute('escape-verdict', {
-      capacityKms: 8,
-      assistKms: 12,
-      requiredKms: 8.7,
-    });
-    expect(withAssist.status.ok).toBe(true);
-    expect(withAssist.values.margin.value).toBeCloseTo(11.3, 1);
+  it("the verdict is in the Sun's frame: 9 km/s from LEO clears escape alone, 8.5 needs a flyby", () => {
+    const alone = (c: number) =>
+      compute('escape-verdict', { capacityKms: c, flybys: 0, periapsisRadii: 2 });
+    expect(alone(9).status.ok).toBe(true);
+    expect(alone(8.5).status.ok).toBe(false);
+    // 8.5 km/s from a 200 km orbit: v∞ 12.0, 41.8 km/s around the Sun against 42.1 at 1 AU
+    expect(alone(8.5).values.departVInfKms.value).toBeCloseTo(12.0, 1);
+    expect(alone(8.5).values.finalKms.value).toBeCloseTo(41.8, 1);
+    expect(alone(8.5).values.margin.value).toBeCloseTo(-0.34, 1);
+    // one Jupiter flyby: arrive 17.7, leave 29.5 against 18.5 there
+    const one = compute('escape-verdict', { capacityKms: 8.5, flybys: 1, periapsisRadii: 2 });
+    expect(one.status.ok).toBe(true);
+    expect(one.values.finalKms.value).toBeCloseTo(29.5, 1);
+    expect(one.values.margin.value).toBeCloseTo(11.1, 1);
   });
 
-  it('the M6 ladder wires v∞ into Oberth, and the flyby boost + from-LEO Δv into the verdict', () => {
+  it('the verdict fails honestly: too little to leave Earth, or to reach Jupiter', () => {
+    const v = (c: number) =>
+      compute('escape-verdict', { capacityKms: c, flybys: 1, periapsisRadii: 2 }).status;
+    expect(v(3)).toEqual({ ok: false, reasonKey: 'lab.f.escverd.err-earth' });
+    expect(v(6)).toEqual({ ok: false, reasonKey: 'lab.f.escverd.err-short' });
+  });
+
+  it("the M6 ladder wires v∞ into Oberth; the verdict takes one flyby, in the Sun's frame", () => {
     const g = GOALS.get('leave-the-solar-system')!;
     const oberth = g.path.find((s) => s.formulaId === 'oberth-departure-dv')!;
     expect(oberth.wiresFrom).toEqual(
       expect.arrayContaining([expect.objectContaining({ output: 'dvKms', toInput: 'vInfKms' })]),
     );
     const verdict = g.path.find((s) => s.formulaId === 'escape-verdict')!;
-    expect(verdict.wiresFrom).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ output: 'boost', toInput: 'assistKms' }),
-        expect.objectContaining({ output: 'dvFromLeo', toInput: 'requiredKms' }),
-      ]),
-    );
+    expect(verdict.wiresFrom).toBeUndefined();
+    expect(verdict.presetInputs?.flybys).toBe(1);
   });
 });
 
@@ -752,12 +752,11 @@ describe('G10 choose-an-orbit · regimes, geostationary, latency', () => {
     ).toBe(false);
   });
 
-  it('geostationary now uses the canonical 23.9345 h sidereal day (MINOR-2 fix): ~35,790 km above mean radius', () => {
-    // Sidereal day → semimajor 42,164 km; altitude subtracts Earth's mean radius (6,371),
-    // so ~35,793 km (the textbook 35,786 uses the equatorial radius — a separate choice).
-    expect(
-      compute('geostationary-altitude', { body: 'earth' }).values.altitudeKm.value,
-    ).toBeCloseTo(35793, -1);
+  it('geostationary: the canonical 23.9345 h sidereal day, measured above the equator (35,786 km)', () => {
+    // Sidereal day → semimajor 42,164 km; the height subtracts Earth's equatorial radius
+    // (6,378.1366 km, R16), giving the textbook 35,786 km. It read 35,793 above the mean radius.
+    const alt = compute('geostationary-altitude', { body: 'earth' }).values.altitudeKm.value;
+    expect(Math.abs(alt - 35786)).toBeLessThan(1);
   });
 });
 
@@ -801,19 +800,49 @@ describe('G9 catch-the-iss · ground track + visibility', () => {
     expect(q.units).toBe(''); // NOT 's' — matches the output spec + the ground-track wire
   });
 
-  it('orbit-regime draws the to-scale orbit-shell hero with a geostationary reference ring', () => {
+  it('orbit-regime draws the to-scale orbit with the flown and named Earth orbits beside it', () => {
     const fig = compute('orbit-regime', { body: 'earth', altitudeKm: 550 }).figure as {
       kind: string;
       bodyRadiusKm: number;
       altitudeKm: number;
       refAltitudeKm?: number;
+      rings?: {
+        labelKey: string;
+        altitudeKm: number;
+        toAltitudeKm?: number;
+        speedKms?: number;
+        toSpeedKms?: number;
+      }[];
+      karman?: { altitudeKm: number; source: string };
+      drag?: { inputKey: string };
     };
     expect(fig.kind).toBe('orbit');
     expect(fig.bodyRadiusKm).toBeCloseTo(6371, -2); // Earth mean radius
     expect(fig.altitudeKm).toBe(550);
-    // the reference ring is Earth's geostationary altitude (~35,786 km above the mean radius).
-    expect(fig.refAltitudeKm).toBeGreaterThan(35000);
-    expect(fig.refAltitudeKm).toBeLessThan(36500);
+    expect(fig.drag?.inputKey).toBe('altitudeKm');
+    // Earth's stationary ring is the sourced one (R12 radius above R16's equator), not computed
+    expect(fig.refAltitudeKm).toBeUndefined();
+    const ring = (k: string) => fig.rings?.find((r) => r.labelKey === k);
+    expect(ring('lab.ref.geostationary')?.altitudeKm).toBeCloseTo(35786, 0);
+    expect(ring('lab.ref.iss')).toMatchObject({ altitudeKm: 370, toAltitudeKm: 460 });
+    expect(ring('lab.ref.gps')?.altitudeKm).toBe(20200);
+    expect(ring('lab.ref.a11-parking')?.altitudeKm).toBeCloseTo(183.2, 1);
+    // each ring's circular speed: GEO 3.07 km/s, GPS 3.87, the ISS band 7.69 at 370 km and
+    // 7.64 at 460 (the higher edge is the slower)
+    expect(ring('lab.ref.geostationary')?.speedKms).toBeCloseTo(3.07, 2);
+    expect(ring('lab.ref.gps')?.speedKms).toBeCloseTo(3.87, 2);
+    expect(ring('lab.ref.iss')?.speedKms).toBeCloseTo(7.69, 2);
+    expect(ring('lab.ref.iss')?.toSpeedKms).toBeCloseTo(7.64, 2);
+    expect(fig.karman).toEqual({ labelKey: 'lab.ref.karman', altitudeKm: 100, source: 'R33' });
+    // another world keeps its computed stationary ring and no Earth rings
+    const mars = compute('orbit-regime', { body: 'mars', altitudeKm: 400 }).figure as {
+      refAltitudeKm?: number;
+      rings?: unknown[];
+      karman?: unknown;
+    };
+    expect(mars.refAltitudeKm).toBeGreaterThan(16000);
+    expect(mars.rings).toBeUndefined();
+    expect(mars.karman).toBeUndefined();
   });
 
   it('the ground track now draws the westward march — 3 successive offset orbits', () => {
@@ -975,14 +1004,56 @@ describe('G7 observe-the-sky · elongation + the inner/outer split', () => {
     void dec;
   });
 
-  it('the G7 ladder is 4 rungs: elongation → its eccentric limit → retrograde → altitude', () => {
+  it('the G7 ladder is 5 rungs: elongation → its eccentric limit → retrograde → altitude → dusk', () => {
     const g = GOALS.get('observe-the-sky')!;
     expect(g.path.map((s) => s.formulaId)).toEqual([
       'planet-elongation',
       'max-elongation',
       'retrograde-motion',
       'planet-altitude',
+      'planet-at-dusk',
     ]);
+  });
+
+  it('the planet at dusk is the ephemeris placement at civil dusk, and says when it is down', () => {
+    const r = REGISTRY.get('planet-at-dusk')!.compute({
+      planet: 'venus',
+      dateIso: '2026-08-30',
+      latitudeDeg: 40,
+    });
+    const f = r.figure as {
+      side: string;
+      timeIso: string;
+      sunAltDeg: number;
+      bodies: { id: string; altDeg: number; azDeg: number }[];
+    };
+    // Venus an evening star (greatest eastern elongation 2026-08-15): low in the west-southwest
+    // from 40° N (measured 10.3° at azimuth 245°, 19:04 UTC at longitude 0°)
+    expect(r.status.ok).toBe(true);
+    expect(f.side).toBe('evening');
+    const venus = f.bodies.find((b) => b.id === 'venus')!;
+    expect(venus.altDeg).toBeGreaterThan(5);
+    expect(venus.altDeg).toBeLessThan(15);
+    expect(venus.azDeg).toBeGreaterThan(225);
+    expect(venus.azDeg).toBeLessThan(270);
+    // the Sun at civil dusk, within the 2-minute search step
+    const sun = f.bodies.find((b) => b.id === 'sun')!;
+    expect(Math.abs(sun.altDeg - f.sunAltDeg)).toBeLessThan(0.5);
+    // the same apparition rides much higher from the southern hemisphere (measured 38.2°)
+    const south = REGISTRY.get('planet-at-dusk')!.compute({
+      planet: 'venus',
+      dateIso: '2026-08-30',
+      latitudeDeg: -33,
+    }).values.altitudeDeg.value;
+    expect(south).toBeGreaterThan(30);
+    // Mercury that evening is under the horizon: fail-honest, the figure still drawn
+    const merc = REGISTRY.get('planet-at-dusk')!.compute({
+      planet: 'mercury',
+      dateIso: '2026-08-30',
+      latitudeDeg: 40,
+    });
+    expect(merc.status.ok).toBe(false);
+    expect(merc.figure).toBeDefined();
   });
 });
 
@@ -995,46 +1066,59 @@ describe('G7 observe-the-sky · elongation + the inner/outer split', () => {
 describe('Family C plan-a-mission · assist-chain physics + capstone wiring', () => {
   const compute = (id: string, i: Record<string, number | string>) => REGISTRY.get(id)!.compute(i);
 
-  it('assist-chain sums the per-flyby ceiling: 4 flybys @ 10 km/s → 80 km/s upper bound', () => {
-    const r = compute('assist-chain', { flybys: 4, vInfKms: 10 });
+  const tour = (i: Partial<{ flybys: number; departVInfKms: number; periapsisRadii: number }>) =>
+    compute('assist-chain', { flybys: 4, departVInfKms: 8.8, periapsisRadii: 2, ...i });
+
+  it('assist-chain never reports more speed than a tour can have: the old 4 × 2 v∞ = 80 km/s is gone', () => {
+    const r = tour({});
     expect(r.status.ok).toBe(true);
-    expect(r.values.maxBoost.value).toBeCloseTo(80, 5); // 4 · 2 · 10
+    // Leaving Earth at 38.6 km/s around the Sun, four outer-planet flybys end well under the
+    // Sun's 42.1 km/s escape speed at 1 AU, never near 80.
+    expect(r.values.finalKms.value).toBeGreaterThan(15);
+    expect(r.values.finalKms.value).toBeLessThan(30);
+    expect(r.values.gainKms.value).toBeLessThan(30);
   });
 
-  it('assist-chain is monotonic in both flybys and approach speed, and honest about being a ceiling', () => {
-    const base = compute('assist-chain', { flybys: 2, vInfKms: 8 }).values.maxBoost.value;
-    expect(
-      compute('assist-chain', { flybys: 3, vInfKms: 8 }).values.maxBoost.value,
-    ).toBeGreaterThan(base);
-    expect(
-      compute('assist-chain', { flybys: 2, vInfKms: 12 }).values.maxBoost.value,
-    ).toBeGreaterThan(base);
-    // the "this is only a ceiling" caveat must be a declared assumption, not buried in prose.
-    expect(compute('assist-chain', { flybys: 4, vInfKms: 10 }).assumptions).toContain(
-      'lab.assume.upper-bound-sum',
-    );
+  it('assist-chain gains shrink along the tour, and a wider pass turns less', () => {
+    const fig = tour({}).figure as { flybys: { gainKms: number; turnDeg: number }[] };
+    const g = fig.flybys.map((f) => f.gainKms);
+    expect(g).toHaveLength(4);
+    for (let i = 1; i < g.length; i += 1) expect(g[i]).toBeLessThan(g[i - 1]);
+    const wide = tour({ periapsisRadii: 20 }).figure as { flybys: { turnDeg: number }[] };
+    expect(wide.flybys[0].turnDeg).toBeLessThan(fig.flybys[0].turnDeg);
   });
 
-  it('assist-chain fails honest on a nonsense chain (negative speed, zero flybys)', () => {
-    expect(compute('assist-chain', { flybys: 4, vInfKms: -1 }).status.ok).toBe(false);
-    expect(compute('assist-chain', { flybys: 0, vInfKms: 10 }).status.ok).toBe(false);
+  it("assist-chain's Jupiter approach speed comes from the leg, not an input: it matches the transfer card", () => {
+    const leg = compute('interplanetary-transfer', { depart: 'earth', arrive: 'jupiter' });
+    const fig = tour({ departVInfKms: leg.values.dv1.value }).figure as {
+      flybys: { vInKms: number; vOutKms: number; gainKms: number }[];
+    };
+    // heliocentric arrival speed at Jupiter on the Hohmann ellipse ≈ Jupiter's 13.1 km/s − v∞
+    expect(13.06 - fig.flybys[0].vInKms).toBeCloseTo(leg.values.dv2.value, 0);
   });
 
-  it('assist-chain draws the cumulative staircase as a computed figure', () => {
-    const fig = compute('assist-chain', { flybys: 4, vInfKms: 10 }).figure as {
+  it('assist-chain fails honest: no flybys, a pass inside the planet, or an orbit that never reaches Jupiter', () => {
+    expect(tour({ flybys: 0 }).status.ok).toBe(false);
+    expect(tour({ periapsisRadii: 0.9 }).status.ok).toBe(false);
+    expect(tour({ departVInfKms: -1 }).status.ok).toBe(false);
+    const short = tour({ departVInfKms: 6 });
+    expect(short.status.ok).toBe(false);
+    expect(short.status.ok ? '' : short.status.reasonKey).toBe('lab.f.assistchain.err-short');
+  });
+
+  it('assist-chain draws speed against distance with the solar escape line, as a computed figure', () => {
+    const fig = tour({}).figure as {
       kind: string;
       provenance: { fidelity: string };
-      steps: { n: number; cumKms: number }[];
-      perFlybyKms: number;
-      totalKms: number;
+      trace: [number, number][];
+      escapeAt1AuKms: number;
+      escapes: boolean;
     };
     expect(fig.kind).toBe('assist-staircase');
     expect(fig.provenance.fidelity).toBe('computed');
-    // one step per flyby, climbing 20 km/s each to an 80 km/s upper bound.
-    expect(fig.perFlybyKms).toBe(20);
-    expect(fig.totalKms).toBe(80);
-    expect(fig.steps[0]).toEqual({ n: 1, cumKms: 20 });
-    expect(fig.steps.at(-1)).toEqual({ n: 4, cumKms: 80 });
+    expect(fig.escapeAt1AuKms).toBeCloseTo(42.1, 1);
+    expect(fig.trace[0][0]).toBeCloseTo(1.00000261, 6); // JPL J2000 a
+    expect(fig.escapes).toBe(true);
   });
 
   it('the capstone is cross-cutting and gated on BOTH families (spaceflight ∧ observe)', () => {
@@ -1048,27 +1132,36 @@ describe('Family C plan-a-mission · assist-chain physics + capstone wiring', ()
     expect(GOALS.get('observe-the-sky')!.family).toBe('observe');
   });
 
-  it('porkchop surfaces the kernel Lambert grid: a real Δv landscape with a feasible best window', () => {
+  it('porkchop contours launch energy C3 (km²/s²) from the kernel Lambert grid, with a feasible best window', () => {
     const r = compute('porkchop', { destination: 'mars' });
     expect(r.status.ok).toBe(true);
-    // the cheapest heliocentric transfer to Mars is ~5.6 km/s — agrees with the transfer rung.
-    expect(r.values.minDvKms.value).toBeGreaterThan(4);
-    expect(r.values.minDvKms.value).toBeLessThan(9);
+    // C3 = v∞² at departure. The circular-orbit Hohmann needs v∞ 2.95 km/s (C3 8.7 km²/s²);
+    // on the real elliptical orbits the 2026 window's minimum sits close to that.
+    const hohmann = compute('interplanetary-transfer', { depart: 'earth', arrive: 'mars' });
+    const hohmannC3 = hohmann.values.dv1.value ** 2;
+    expect(r.values.minC3.units).toBe('km2/s2');
+    expect(r.values.minC3.value).toBeGreaterThan(hohmannC3 * 0.75);
+    expect(r.values.minC3.value).toBeLessThan(hohmannC3 * 1.5);
+    expect(r.values.arrVInfKms.value).toBeGreaterThan(1);
+    expect(r.values.arrVInfKms.value).toBeLessThan(6);
     expect(r.values.bestDepartureDay.value).toBeGreaterThanOrEqual(0);
     expect(r.values.bestTofDay.value).toBeGreaterThan(100); // a real Mars cruise
     const fig = r.figure as {
       kind: string;
       grid: number[][];
+      vInfArrGrid: number[][];
       depDays: number[];
       tofDays: number[];
+      units: string;
     };
     expect(fig.kind).toBe('porkchop');
+    expect(fig.units).toBe('km2/s2');
     expect(fig.grid.length).toBe(fig.tofDays.length); // rows = TOF
     expect(fig.grid[0].length).toBe(fig.depDays.length); // cols = departure
-    // the grid holds real, varying Δv (not all the DV_FAILED=28 sentinel).
-    const feasible = fig.grid.flat().filter((d) => d < 27.9);
+    expect(fig.vInfArrGrid.length).toBe(fig.tofDays.length);
+    const feasible = fig.grid.flat().filter(Number.isFinite);
     expect(feasible.length).toBeGreaterThan(100);
-    expect(Math.min(...feasible)).toBeCloseTo(r.values.minDvKms.value, 5);
+    expect(Math.min(...feasible)).toBeCloseTo(r.values.minC3.value, 9);
     // get-to-mars now teaches the porkchop between the window and the verdict.
     expect(GOALS.get('get-to-mars')!.path.map((s) => s.formulaId)).toEqual([
       'interplanetary-transfer',
@@ -1093,6 +1186,14 @@ describe('Family C plan-a-mission · assist-chain physics + capstone wiring', ()
     // the Moon travels ~59-66° during the coast (why you aim ahead of it).
     expect(fig.moonTravelDeg).toBeGreaterThan(55);
     expect(fig.moonTravelDeg).toBeLessThan(72);
+    // the Moon's path comes from the Moon model: one lap ending where it meets the craft, at the
+    // transfer's apogee on −x
+    const track = (r.figure as { moonTrack: { tDays: number; x: number; y: number }[] }).moonTrack;
+    const last = track[track.length - 1];
+    expect(last.tDays).toBeCloseTo(r.values.tofDays.value, 9);
+    expect(last.x).toBeCloseTo(-fig.moonDistanceKm, 0);
+    expect(Math.abs(last.y)).toBeLessThan(1);
+    expect(track[0].tDays).toBeLessThan(r.values.tofDays.value - 26);
     // reach-the-moon now shows the ECI transfer before the verdict.
     expect(GOALS.get('reach-the-moon')!.path.map((s) => s.formulaId)).toEqual([
       'orbital-velocity',
@@ -1121,15 +1222,17 @@ describe('Family C plan-a-mission · assist-chain physics + capstone wiring', ()
     expect(inject.wiresFrom).toEqual([{ fromStep: 1, output: 'dv1', toInput: 'vInfKms' }]);
     const assist = g.path.find((s) => s.formulaId === 'gravity-assist')!;
     expect(assist.wiresFrom).toEqual([{ fromStep: 1, output: 'dv2', toInput: 'vInfKms' }]);
+    const chain = g.path.find((s) => s.formulaId === 'assist-chain')!;
+    expect(chain.wiresFrom).toEqual([{ fromStep: 1, output: 'dv1', toInput: 'departVInfKms' }]);
     const verdict = g.path.find((s) => s.formulaId === 'escape-verdict')!;
-    // the chain Δv is the assist; required is SOLAR ESCAPE from LEO (~8.7), preset — NOT the
-    // cheaper Jupiter-leg cost (chemical clears that, which would falsify the verdict narrative).
-    expect(verdict.wiresFrom).toEqual([{ fromStep: 4, output: 'maxBoost', toInput: 'assistKms' }]);
-    expect(verdict.presetInputs?.requiredKms).toBe(8.7);
-    // sanity: with 8.5 chemical capacity, chemical ALONE (no assist) falls short of the 8.7 tour bar.
+    // Voyager 2's four flybys, in the Sun's frame; chemistry alone (no flyby) falls short.
+    expect(verdict.presetInputs).toEqual({ flybys: 4, periapsisRadii: 2 });
     expect(
-      compute('escape-verdict', { capacityKms: 8.5, assistKms: 0, requiredKms: 8.7 }).status.ok,
+      compute('escape-verdict', { capacityKms: 8.5, flybys: 0, periapsisRadii: 2 }).status.ok,
     ).toBe(false);
+    expect(
+      compute('escape-verdict', { capacityKms: 8.5, flybys: 4, periapsisRadii: 2 }).status.ok,
+    ).toBe(true);
   });
 });
 
@@ -1151,9 +1254,15 @@ describe('reach-orbit · the real ascent (integrateAscent) + the Δv tax', () =>
     expect(r.values.steeringLossKms.value).toBeGreaterThan(0);
     // final speed ~ orbital speed at 200 km (~7.78 km/s).
     expect(r.values.finalSpeedKms.value).toBeGreaterThan(7.5);
-    const fig = r.figure as { kind: string; reachedOrbit: boolean; targetSpeedKms: number };
+    const fig = r.figure as {
+      kind: string;
+      reachedOrbit: boolean;
+      targetSpeedKms: number;
+      karman?: { altitudeKm: number; source: string };
+    };
     expect(fig.kind).toBe('ascent-trajectory');
     expect(fig.reachedOrbit).toBe(true);
+    expect(fig.karman).toMatchObject({ altitudeKm: 100, source: 'R33' });
     // the tax is real: orbital speed + losses is comfortably above the 7.78 orbital speed.
     const tax =
       r.values.gravityLossKms.value + r.values.dragLossKms.value + r.values.steeringLossKms.value;
@@ -1166,6 +1275,40 @@ describe('reach-orbit · the real ascent (integrateAscent) + the Δv tax', () =>
     const fig = r.figure as { kind: string; reachedOrbit: boolean };
     expect(fig.kind).toBe('ascent-trajectory'); // partial trajectory still emitted
     expect(fig.reachedOrbit).toBe(false);
+  });
+
+  it('with guidance off the same rocket flies its pitch table and misses the target orbit', () => {
+    type Fig = { openLoop?: boolean; endOrbit?: { perigeeKm: number; apogeeKm: number } };
+    const on = compute('ascent-to-orbit', { payloadKg: 100, targetOrbitAltKm: 200 });
+    const off = compute('ascent-to-orbit', {
+      payloadKg: 100,
+      targetOrbitAltKm: 200,
+      guidance: 'open',
+    });
+    const fOn = on.figure as Fig;
+    const fOff = off.figure as Fig;
+    expect(fOn.openLoop).toBe(false);
+    expect(fOff.openLoop).toBe(true);
+    // guided: inserted near the 200 km target (measured 148 × 204 km at the last state)
+    expect(fOn.endOrbit!.apogeeKm).toBeGreaterThan(190);
+    expect(fOn.endOrbit!.apogeeKm).toBeLessThan(215);
+    // unguided: nothing cuts the engine, it burns to depletion (measured 141 × 31,004 km)
+    expect(fOff.endOrbit!.apogeeKm).toBeGreaterThan(20_000);
+    // the target no longer changes the flight: the table alone decides it
+    const off500 = compute('ascent-to-orbit', {
+      payloadKg: 100,
+      targetOrbitAltKm: 500,
+      guidance: 'open',
+    }).figure as Fig;
+    expect(off500.endOrbit!.apogeeKm).toBeCloseTo(fOff.endOrbit!.apogeeKm, 3);
+    // heavy enough that the table alone does not make orbit: the guidance-off reason
+    const heavy = compute('ascent-to-orbit', {
+      payloadKg: 20000,
+      targetOrbitAltKm: 200,
+      guidance: 'open',
+    });
+    expect(heavy.status.ok).toBe(false);
+    expect(heavy.status.ok === false && heavy.status.reasonKey).toBe('lab.f.ascent.err-open-loop');
   });
 
   it('reach-orbit slots into the arc between launch-a-rocket and the Moon', () => {
@@ -1197,8 +1340,10 @@ describe('systems · ascent guidance (PEG lofts the arc, via the real integrator
       kind: string;
       reachedOrbit: boolean;
       samples: { closedLoop: boolean }[];
+      karman?: { altitudeKm: number; source: string };
     };
     expect(fig.kind).toBe('guidance-timeline');
+    expect(fig.karman).toMatchObject({ altitudeKm: 100, source: 'R33' });
     expect(fig.reachedOrbit).toBe(true);
     // the timeline has both regimes.
     expect(fig.samples.some((s) => !s.closedLoop)).toBe(true); // open-loop table phase
@@ -1247,31 +1392,56 @@ describe('systems · powered-descent guidance (the landing computer)', () => {
 });
 
 /**
- * Systems — re-entry lift-vector steering. Flies the systems/entry-steering bank controller
- * through a 2-DOF lifting entry and measures the survivable corridor: a ballistic capsule's is a
- * knife-edge, and lift roughly DOUBLES it (Apollo L/D≈0.3) — the honest payoff of entry-corridor.
+ * Systems — re-entry lift-vector steering. Flies the descent kernel (the integrator /fly's capsules
+ * fly) through a 2-DOF entry and measures the survivable corridor: a ballistic capsule's is a
+ * knife-edge, and lift several times WIDENS it (Apollo L/D≈0.3) — the payoff of entry-corridor.
  */
 describe('systems · re-entry lift steering (lift widens the corridor)', () => {
   const compute = (id: string, i: Record<string, number | string>) => REGISTRY.get(id)!.compute(i);
 
-  it('lift roughly doubles the survivable entry corridor vs ballistic', () => {
-    const r = compute('entry-steering', { liftToDrag: 0.3, entryAngleDeg: 5.75, gLimitG: 12 });
-    const fig = r.figure as { kind: string; liftWidthDeg: number; ballWidthDeg: number };
+  it('lift widens the survivable entry corridor several times over ballistic', () => {
+    const r = compute('entry-steering', {
+      liftToDrag: 0.3,
+      entryAngleDeg: 6.48,
+      gLimitG: 12,
+      bankDeg: 60,
+    });
+    const fig = r.figure as {
+      kind: string;
+      liftShallowDeg: number;
+      liftSteepDeg: number;
+      liftWidthDeg: number;
+      ballWidthDeg: number;
+    };
     expect(fig.kind).toBe('entry-steering');
-    // ballistic corridor is a narrow knife-edge; the lifting one is meaningfully wider.
-    expect(fig.ballWidthDeg).toBeGreaterThan(0);
-    expect(fig.liftWidthDeg).toBeGreaterThan(fig.ballWidthDeg * 1.5);
+    // measured on the kernel: ballistic 5.48°–6.25° (0.77°), lifting 5.03°–7.70° (2.67°)
+    expect(fig.ballWidthDeg).toBeGreaterThan(0.5);
+    expect(fig.ballWidthDeg).toBeLessThan(1);
+    expect(fig.liftWidthDeg).toBeGreaterThan(fig.ballWidthDeg * 3);
+    // Apollo 11's flown 6.48° sits inside the lifting corridor
+    expect(fig.liftShallowDeg).toBeLessThan(6.48);
+    expect(fig.liftSteepDeg).toBeGreaterThan(6.48);
+    expect(r.status.ok).toBe(true);
     // more lift → wider corridor still.
-    const hi = compute('entry-steering', { liftToDrag: 0.5, entryAngleDeg: 5.75, gLimitG: 12 })
-      .figure as { liftWidthDeg: number };
+    const hi = compute('entry-steering', {
+      liftToDrag: 0.5,
+      entryAngleDeg: 6.48,
+      gLimitG: 12,
+      bankDeg: 60,
+    }).figure as { liftWidthDeg: number };
     expect(hi.liftWidthDeg).toBeGreaterThan(fig.liftWidthDeg);
   });
 
-  it('entry-computer is the third systems-family goal (corridor + range control)', () => {
+  it('entry-computer is the third systems-family goal (corridor, range control, closed loop)', () => {
     const g = GOALS.get('entry-computer')!;
     expect(g.family).toBe('systems');
-    // Two rungs: entry-steering (lift widens the corridor) → entry-range-control (steer to a target).
-    expect(g.path.map((s) => s.formulaId)).toEqual(['entry-steering', 'entry-range-control']);
+    // entry-steering (lift widens the corridor) → entry-range-control (steer to a target) →
+    // entry-closed-loop (a planned bank against the Apollo computer, ADR-104).
+    expect(g.path.map((s) => s.formulaId)).toEqual([
+      'entry-steering',
+      'entry-range-control',
+      'entry-closed-loop',
+    ]);
   });
 });
 

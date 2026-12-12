@@ -1,7 +1,7 @@
 /** "Moon phases" formulas: phase, distance, eclipse seasons, Moon altitude. */
 import type { FormulaDef, FormulaResult, Vec2 } from '../spec';
 import { invalidDate } from './shared';
-import { moonPhase } from '../ephemeris/moon-observer';
+import { moonLibration, moonPhase, subSolarPoint } from '../ephemeris/moon-observer';
 import { geocentricMoon } from '../ephemeris/moon';
 import { skyPosition } from '../ephemeris';
 import { julianDay } from '../ephemeris/time';
@@ -9,6 +9,36 @@ import { MOON_ORBIT_RADIUS_KM, AU_TO_KM } from '../util/constants';
 
 /** Mean synodic month (new moon → new moon), days — the age scale for G8. */
 const SYNODIC_MONTH_DAYS = 29.530588;
+
+/**
+ * The next moment after `from` when the Moon's age angle (Moon − Sun ecliptic longitude) reaches
+ * `targetDeg` (180 full, 0/360 new): stepped in 6-hour steps on the Moon model, then bisected to
+ * about a minute. ISO date-time (UTC, to the minute).
+ */
+function nextAge(from: Date, targetDeg: number): string {
+  const ahead = (d: Date): number => (((targetDeg - moonPhase(d).ageDeg) % 360) + 360) % 360;
+  const t0 = from.getTime();
+  let lo = t0;
+  let prev = ahead(from);
+  for (let h = 6; h <= 32 * 24; h += 6) {
+    const t = t0 + h * 3_600_000;
+    const cur = ahead(new Date(t));
+    if (cur > prev) {
+      // passed the target between lo and t
+      let a = lo;
+      let b = t;
+      while (b - a > 60_000) {
+        const m = (a + b) / 2;
+        if (ahead(new Date(m)) > ahead(new Date(a))) b = m;
+        else a = m;
+      }
+      return new Date(b).toISOString().slice(0, 16) + 'Z';
+    }
+    lo = t;
+    prev = cur;
+  }
+  return '';
+}
 
 // ─── Family B / G8 "Moon phases" — observe the sky ───────────────────────────
 
@@ -62,6 +92,15 @@ export const moonPhaseFormula: FormulaDef<{ dateIso: string }> = {
         illuminatedFraction: ph.illuminatedFraction,
         waxing: ph.waxing,
         phaseLabelKey: `lab.moon.phase.${ph.phaseName}`,
+        dateIso: d.toISOString().slice(0, 10),
+        phaseAngleDeg: ph.phaseAngleDeg,
+        ageDeg: ph.ageDeg,
+        ageDays,
+        libration: moonLibration(d),
+        subSolar: subSolarPoint(d),
+        nextFullIso: nextAge(d, 180),
+        nextNewIso: nextAge(d, 360),
+        drag: { inputKey: 'dateIso' },
       },
     } satisfies FormulaResult;
   },
@@ -253,6 +292,8 @@ export const moonAltitude: FormulaDef<{ dateIso: string; latitudeDeg: number }> 
       assumptions: ['lab.assume.transit-altitude', 'lab.assume.point-observer'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'latitudeDeg' },
+        regions: [{ axis: 'y', from: -90, to: 0, labelKey: 'lab.region.below-horizon' }],
         provenance: { fidelity: 'computed', module: 'ephemeris/moon-observer' },
         assumptions: ['lab.assume.transit-altitude'],
         x: { labelKey: 'lab.axis.latitude', units: 'deg' },

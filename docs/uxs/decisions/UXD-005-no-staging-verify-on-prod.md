@@ -3,8 +3,7 @@
 - **Status**: accepted
 - **Date**: 2026-11-10 (decided) · 2026-11-11 (gh-pages history and follow-ups decided)
 - **Decider**: the operator — "Main work — no staging (operator, 2026-11-10): GitHub Pages serves
-  only the project docs; every release goes straight to prod, validated there"
-  (`docs/wip/2026-11-11-0.9.9-plan.md` lines 16–18); ADR-097 status line "Accepted · 2026-11-10
+  only the project docs; every release goes straight to prod, validated there"; ADR-097 status line "Accepted · 2026-11-10
   (operator)"; "DECIDED (operator 2026-11-11): no history rewrite" (plan line 24)
 - **Answers**: none from the feedback list; a process and release decision that changes what a
   reviewer looks at

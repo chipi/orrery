@@ -510,7 +510,7 @@ export const CRAFT = [
     ],
     'USSR',
   ],
-  // V5 (2026-12-02): parts and heights from docs/wip/2026-12-02-lander-exploded-research.md.
+  // V5 (2026-12-02): parts and heights from docs/research/sources/2026-12-02-lander-exploded-research.md.
   // A null height has no source: the sheet then carries only the 1.8 m figure.
   [
     'blue-ghost',

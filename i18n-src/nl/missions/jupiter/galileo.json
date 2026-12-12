@@ -49,9 +49,34 @@
       "description": "Dichtste nadering 2.400 km van de planetoïde (243) Ida op 1993-08-28. Ontdekking van Ida's piepkleine maan Dactyl (1,4 km doorsnede) — het eerste bevestigde dubbelplanetoïdenstelsel. Dat planetoïden stabiele manen kunnen hebben, veranderde de modellen van hun dynamica."
     },
     {
+      "met": 1731.2958,
+      "label": "Shoemaker-Levy 9 — het enige directe uitzicht",
+      "description": "16–22 juli 1994. Brokstukken van komeet Shoemaker-Levy 9 sloegen in op de achterkant van Jupiter. Galileo, nog onderweg, was het enige waarnemingsplatform met direct zicht op het inslaggebied."
+    },
+    {
       "met": 2094,
       "label": "Afkoppeling van de sonde",
       "description": "Galileo's atmosfeersonde koppelde vijf maanden voor aankomst bij Jupiter af, op 1995-07-13, op een iets andere ballistische baan gericht op de atmosfeer van de reuzenplaneet. De sonde had geen voortstuwing — haar aankomstgeometrie werd volledig bepaald door de afkoppelmanoeuvre."
+    },
+    {
+      "met": 2241.0361,
+      "label": "Io — zwaartekrachtassist",
+      "description": "1995-12-07, 897 km. Uren vóór de baaninsertie gaf de zwaartekracht van Io Galileo een assist richting zijn invangen in een baan om Jupiter."
+    },
+    {
+      "met": 2443.566,
+      "label": "Ganymedes — een eigen magnetisch veld",
+      "description": "1996-06-27, 835 km boven het oppervlak. Gegevens van deze eerste flyby van Ganymedes toonden dat de maan een eigen magnetosfeer heeft: de eerste bekende satelliet met een magnetisch veld."
+    },
+    {
+      "met": 2682.0062,
+      "label": "Europa — water onder het ijs",
+      "description": "1997-02-20, 587 km. Beelden van gebroken ijsvlotten van deze passage brachten het beeldvormingsteam tot de conclusie dat Europa een dunne ijskorst boven vloeibaar water of ijsmodder had, en misschien nog heeft: een deel van het bewijs voor een oceaan onder het ijs."
+    },
+    {
+      "met": 5086.0854,
+      "label": "In Jupiter — einde van de missie",
+      "description": "2003-09-21. Met bijna geen drijfgas meer werd Galileo met 48,2 km/s in Jupiter gestuurd en verbrandde in de atmosfeer, zodat hij Europa en zijn mogelijke oceaan nooit kon besmetten."
     }
   ]
 }

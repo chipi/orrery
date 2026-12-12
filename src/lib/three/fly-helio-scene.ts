@@ -222,6 +222,8 @@ export interface HelioSceneHandles {
       stretch: number;
       /** A moon: a smooth sphere, not a rock. */
       round?: boolean;
+      /** A moon of the body drawn beside it (Ida's Dactyl), in the body's `size`. */
+      companion?: { size: number; distance: number };
     } | null,
   ) => void;
 }
@@ -669,7 +671,7 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     scene.add(orbit);
     contextOrbits.set(id, orbit);
   }
-  addContextPlanetRings(contextPlanets, DEST_STYLE.saturn.size);
+  addContextPlanetRings(contextPlanets, DEST_STYLE.saturn.size, DEST_STYLE.uranus.size);
 
   // Moons + their orbit rings for the major flyby bodies — same
   // /explore satellites pattern (PRD-026, GH #287 Slice D) compressed
@@ -1199,6 +1201,13 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
   encounterMesh.name = 'encounter-body';
   encounterMesh.visible = false;
   scene.add(encounterMesh);
+  const encounterMoon = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1, 2),
+    new THREE.MeshPhongMaterial({ shininess: 2, flatShading: true }),
+  );
+  encounterMoon.name = 'encounter-moon';
+  encounterMoon.visible = false;
+  scene.add(encounterMoon);
   const encounterHaze = createHazeShell();
   encounterHaze.mesh.visible = false;
   encounterMesh.add(encounterHaze.mesh);
@@ -1215,9 +1224,20 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
       stretch: number;
       round?: boolean;
       haze?: number;
+      companion?: { size: number; distance: number };
     } | null,
   ): void {
     encounterMesh.visible = !!body;
+    encounterMoon.visible = !!body?.companion;
+    if (body?.companion) {
+      encounterMoon.scale.setScalar(body.size * body.companion.size);
+      encounterMoon.position.set(
+        body.x + body.size * body.companion.distance,
+        body.y + body.size * 0.4,
+        body.z - body.size * 0.6,
+      );
+      (encounterMoon.material as THREE.MeshPhongMaterial).color.setHex(body.color);
+    }
     encounterHaze.mesh.visible = !!body?.haze;
     if (!body) return;
     if (body.haze) encounterHaze.setColor(body.haze);

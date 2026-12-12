@@ -68,6 +68,7 @@ const GATED_ROUTES: { path: string; label: string; exclude?: string }[] = [
   { path: '/sourcing', label: 'sourcing' },
   { path: '/venus', label: 'venus' },
   { path: '/worlds', label: 'worlds' },
+  { path: '/stations', label: 'stations' },
   // Dynamic routes and panel states (0.9.4): one representative of each, since every page
   // of a kind renders the same component.
   { path: '/missions?id=apollo11', label: 'mission panel open' },

@@ -1,0 +1,46 @@
+{
+  "id": "moon-phases",
+  "tab": "scales-time",
+  "order": 8,
+  "formula_latex": "\\frac{1}{P_\\text{syn}} = \\frac{1}{P_\\text{sid}} - \\frac{1}{P_\\text{Earth}}",
+  "see_in_app": [
+    {
+      "route": "/moon",
+      "context_key": "The real Moon, with the phase it shows tonight"
+    },
+    {
+      "route": "/lab",
+      "query": "?goal=moon-phases",
+      "context_key": "The Moon phases goal: pick a date and watch the lit fraction follow the Sun-Moon-Earth angle"
+    }
+  ],
+  "links": [
+    {
+      "l": "NASA Science · Moon Phases",
+      "u": "https://science.nasa.gov/moon/moon-phases/",
+      "t": "intro"
+    },
+    {
+      "l": "NASA Science · Moon Facts (synchronous rotation)",
+      "u": "https://science.nasa.gov/moon/facts/",
+      "t": "core"
+    },
+    {
+      "l": "NASA SVS · Moon Essentials: Libration in Longitude",
+      "u": "https://svs.gsfc.nasa.gov/5195",
+      "t": "core"
+    },
+    {
+      "l": "NASA SVS · Moon Essentials: Libration in Latitude",
+      "u": "https://svs.gsfc.nasa.gov/5199",
+      "t": "core"
+    },
+    {
+      "l": "NASA NSSDCA · Moon Fact Sheet",
+      "u": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+      "t": "deep"
+    }
+  ],
+  "reviewed_at": "2026-12-09",
+  "review_hash": "1a188558c9d6"
+}

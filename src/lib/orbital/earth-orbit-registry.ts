@@ -548,7 +548,7 @@ const COASTS: Record<string, EarthOrbitCoast> = {
   // Shenzhou 5 (Yang Liwei, 2003), from CMSE's mission summary (cmse.gov.cn, 2008-09-17): 14
   // orbits, inclination 42.4 degrees, a 199 x 348 km insertion ellipse made circular at 343 km on
   // the fifth orbit (drawn as the 343 km circle it flew most of the flight on), and "21小时23分"
-  // of flight. No re-entry descent profile exists for it, so the act holds at the end of the coast.
+  // of flight. Its re-entry is descent-profiles/shenzhou-5.json (2026-12-09).
   'shenzhou-5': {
     missionId: 'shenzhou-5',
     capsuleId: 'shenzhou',

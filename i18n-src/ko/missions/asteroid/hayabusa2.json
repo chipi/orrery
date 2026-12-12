@@ -50,5 +50,27 @@
       "note": "빠르게 회전하는 소행성 (1998 KY26)과의 계획된 랑데부.",
       "type": "info"
     }
+  ],
+  "flight_events": [
+    {
+      "met": 1387.9888,
+      "label": "MINERVA-II1: 소행성 위의 로버",
+      "description": "2018-09-21. Hayabusa2는 Ryugu에 작은 호핑 로버 두 대를 내려놓았다. 소행성 표면에 착륙한 최초의 로버다."
+    },
+    {
+      "met": 1399.8995,
+      "label": "MASCOT 착륙",
+      "description": "2018-10-03. Ryugu 위 51 m에서 분리된 독일-프랑스 착륙선 MASCOT은 표면에 내려앉아 약 17시간 동안 작동했다."
+    },
+    {
+      "met": 1583.8986,
+      "label": "인공 크레이터",
+      "description": "2019-04-05. Hayabusa2는 Small Carry-on Impactor를 분리했고, 40분 뒤 그 장약이 구리 탄을 Ryugu에 쏘아 표면 아래 물질을 드러내는 크레이터를 팠다."
+    },
+    {
+      "met": 1680.8638,
+      "label": "두 번째 접지",
+      "description": "2019-07-11. Hayabusa2는 인공 크레이터 옆, 목표 중심에서 60 cm 떨어진 곳에 접지해 지하에서 튀어나온 물질을 채취했다."
+    }
   ]
 }

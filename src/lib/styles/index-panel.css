@@ -14,7 +14,17 @@
   top: 50%;
   z-index: 44;
   writing-mode: vertical-rl;
-  transform: translateY(-50%) rotate(180deg);
+  /* The column's foot stays where a lone INDEX tab's foot was (about 40 px under the middle), so
+     /explore's second tab grows the column upward, not down onto the Orbit Ruler. */
+  transform: translateY(calc(-100% + 40px)) rotate(180deg);
+  gap: 6px;
+}
+/* /explore's MISSIONS tab under INDEX is a desktop control: on touch the iconic missions are the
+   bottom drawer's MISSIONS tab. */
+@media (hover: none), (pointer: coarse) {
+  .scale-index-handle .missions-tab {
+    display: none;
+  }
 }
 
 /* A narrow window with a mouse: the detail panel (Panel.svelte, z 30) is then as wide as the window,
@@ -40,11 +50,13 @@
   display: flex;
   flex-direction: column;
   position: fixed;
-  left: 12px;
+  /* Right of the left-edge tab column (INDEX, and ICONIC MISSIONS on /explore): the tabs stay in
+     reach while a panel is open, so one click swaps panels. */
+  left: 40px;
   top: var(--index-top, 152px);
   bottom: 12px;
   z-index: 45;
-  width: min(320px, calc(100vw - 24px));
+  width: min(320px, calc(100vw - 52px));
   min-height: 0;
   padding: 12px;
   background: var(--color-panel-bg);

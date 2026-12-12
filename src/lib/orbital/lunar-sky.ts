@@ -13,15 +13,16 @@ import { gmstRad, julianDay } from '$lib/physics/ephemeris/time';
  *
  * Vectors are unit and body-fixed, in the frame the descent scene builds the Moon in: a
  * selenographic point (lat, lon) is (cos lat cos lon, sin lat, -cos lat sin lon). Accuracy follows
- * the ephemeris (about a degree here: the Moon model is J2000-referred and the site's own
- * 0.26° parallax on Earth is dropped), far finer than a shadow's length needs.
+ * the ephemeris (the Moon model's arc-minutes; the site's own 0.26° parallax on Earth is
+ * dropped), far finer than a shadow's length needs. Every input is ecliptic of date (the Moon
+ * model, the sub-solar point, GMST).
  */
 
 export type Vec3 = [number, number, number];
 
 const DEG = Math.PI / 180;
 const AU_KM = 149_597_870.7;
-/** J2000 obliquity: the Moon ephemeris is J2000 ecliptic, so Earth's axis is placed in that frame. */
+/** Obliquity at J2000; the Moon is of date, and the obliquity has changed by about 10″ since 2000. */
 const OBLIQUITY_J2000 = 23.439291 * DEG;
 
 /** The body-fixed unit vector of a selenographic (or geographic) lat/lon in degrees. */

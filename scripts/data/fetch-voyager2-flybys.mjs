@@ -1,0 +1,153 @@
+// Fetch Voyager 2's heliocentric speed before and after each of its four flybys from JPL
+// Horizons and write src/lib/physics/voyager2-flybys.data.ts. Spacecraft -32 and each planet
+// barycentre-free body (599, 699, 799, 899) as daily heliocentric vectors (CENTER 500@10) over
+// ±120 days of the encounter; the planet's sphere of influence is r·(GM_planet/GM_sun)^(2/5),
+// with both GMs read from Horizons' own object data. "Before" is the last day outside the sphere
+// on the way in, "after" the first day outside it on the way out: the speeds a patched-conic
+// flyby compares. Encounter dates: NASA's Voyager 2 page (science.nasa.gov/mission/voyager/
+// voyager-2, read 2026-12-08). Numbers we draw from (operator: "we use JPL planetary models").
+//
+//   node scripts/data/fetch-voyager2-flybys.mjs
+//
+// Network: about 14 GETs to ssd.jpl.nasa.gov. Re-run only to refresh.
+import { writeFileSync } from 'node:fs';
+
+const API = 'https://ssd.jpl.nasa.gov/api/horizons.api';
+const AU_KM = 149_597_870.7;
+const ENCOUNTERS = [
+  { planet: 'jupiter', id: '599', date: '1979-07-09' },
+  { planet: 'saturn', id: '699', date: '1981-08-26' },
+  { planet: 'uranus', id: '799', date: '1986-01-24' },
+  { planet: 'neptune', id: '899', date: '1989-08-25' },
+];
+const SPAN_DAYS = 120;
+
+async function horizons(params) {
+  const q = new URLSearchParams({ format: 'text', ...params });
+  const res = await fetch(`${API}?${q}`);
+  if (!res.ok) throw new Error(`Horizons HTTP ${res.status}`);
+  return res.text();
+}
+
+async function gm(id) {
+  const text = await horizons({ COMMAND: `'${id}'`, OBJ_DATA: "'YES'", MAKE_EPHEM: "'NO'" });
+  const m = /GM[ ,(]*km\^3\/s\^2\)?\s*=\s*([\d.]+)/.exec(text);
+  if (!m) throw new Error(`no GM for ${id}`);
+  return Number(m[1]);
+}
+
+const shift = (iso, days) => new Date(Date.parse(iso) + days * 86400000).toISOString().slice(0, 10);
+
+async function vectors(id, start, stop, center = '500@10', step = '1 d') {
+  const text = await horizons({
+    COMMAND: `'${id}'`,
+    OBJ_DATA: "'NO'",
+    MAKE_EPHEM: "'YES'",
+    EPHEM_TYPE: "'VECTORS'",
+    CENTER: `'${center}'`,
+    START_TIME: `'${start}'`,
+    STOP_TIME: `'${stop}'`,
+    STEP_SIZE: `'${step}'`,
+    VEC_TABLE: "'2'",
+    OUT_UNITS: "'KM-S'",
+    CSV_FORMAT: "'YES'",
+  });
+  const body = text.split('$$SOE')[1]?.split('$$EOE')[0];
+  if (!body) throw new Error(`no vectors for ${id}`);
+  return body
+    .trim()
+    .split('\n')
+    .map((line) => {
+      const c = line.split(',').map((x) => x.trim());
+      const date = /(\d{4})-(\w{3})-(\d{2}) (\d{2}:\d{2})/.exec(c[1]);
+      const mon = 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(date[2]) / 3 + 1;
+      return {
+        date: `${date[1]}-${String(mon).padStart(2, '0')}-${date[3]}`,
+        time: date[4],
+        r: [Number(c[2]), Number(c[3]), Number(c[4])],
+        v: [Number(c[5]), Number(c[6]), Number(c[7])],
+      };
+    });
+}
+
+const norm = (a) => Math.hypot(a[0], a[1], a[2]);
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+
+const gmSun = await gm('10');
+const out = [];
+for (const e of ENCOUNTERS) {
+  const gmPlanet = await gm(e.id);
+  const start = shift(e.date, -SPAN_DAYS);
+  const stop = shift(e.date, SPAN_DAYS);
+  const sc = await vectors('-32', start, stop);
+  const pl = await vectors(e.id, start, stop);
+  const dist = sc.map((s, i) => norm(sub(s.r, pl[i].r)));
+  const closest = dist.indexOf(Math.min(...dist));
+  const soiKm = norm(pl[closest].r) * (gmPlanet / gmSun) ** 0.4;
+  let before = closest;
+  while (before > 0 && dist[before] < soiKm) before -= 1;
+  let after = closest;
+  while (after < dist.length - 1 && dist[after] < soiKm) after += 1;
+  if (dist[before] < soiKm || dist[after] < soiKm) throw new Error(`${e.planet}: span too short`);
+  // closest approach: planet-centred range at a one-minute step across the closest day's ±1 d
+  const fine = await vectors(
+    '-32',
+    shift(sc[closest].date, -1),
+    shift(sc[closest].date, 1),
+    `500@${e.id}`,
+    '1m',
+  );
+  // the speed relative to the planet at the sphere's edge, less what the planet's pull still adds
+  // there: v∞² = |v − v_planet|² − 2·GM_planet/r (energy of the planet-centred hyperbola)
+  const vInf = (i) => {
+    const v = norm(sub(sc[i].v, pl[i].v));
+    return Math.round(Math.sqrt(v * v - (2 * gmPlanet) / dist[i]) * 100) / 100;
+  };
+  const range = fine.map((p) => norm(p.r));
+  const ca = range.indexOf(Math.min(...range));
+  out.push({
+    planet: e.planet,
+    encounter: e.date,
+    rAu: Math.round((norm(pl[closest].r) / AU_KM) * 1000) / 1000,
+    soiKm: Math.round(soiKm),
+    beforeDate: sc[before].date,
+    vInKms: Math.round(norm(sc[before].v) * 100) / 100,
+    afterDate: sc[after].date,
+    vOutKms: Math.round(norm(sc[after].v) * 100) / 100,
+    vInfInKms: vInf(before),
+    vInfOutKms: vInf(after),
+    closestUtc: `${fine[ca].date}T${fine[ca].time}Z`,
+    closestKm: Math.round(range[ca]),
+  });
+  console.log(out.at(-1));
+}
+
+const today = new Date().toISOString().slice(0, 10);
+const ts = `// GENERATED by scripts/data/fetch-voyager2-flybys.mjs on ${today}: do not edit by hand.
+// Voyager 2's speed around the Sun just outside each planet's sphere of influence, before and
+// after the flyby, from JPL Horizons (spacecraft -32, heliocentric vectors); its speed relative to
+// the planet there, as v∞ (the planet's Horizons vectors and GM); and its closest approach
+// (planet-centred vectors at a one-minute step).
+
+export const VOYAGER2_SOURCE = 'https://ssd.jpl.nasa.gov/horizons/';
+
+export interface Voyager2Flyby {
+  planet: 'jupiter' | 'saturn' | 'uranus' | 'neptune';
+  encounter: string;
+  rAu: number;
+  soiKm: number;
+  beforeDate: string;
+  vInKms: number;
+  afterDate: string;
+  vOutKms: number;
+  /** hyperbolic excess speed relative to the planet, in and out (km/s) */
+  vInfInKms: number;
+  vInfOutKms: number;
+  /** closest approach: time (UTC, to the minute) and distance from the planet's centre */
+  closestUtc: string;
+  closestKm: number;
+}
+
+export const VOYAGER2_FLYBYS: Voyager2Flyby[] = ${JSON.stringify(out, null, 2)};
+`;
+writeFileSync('src/lib/physics/voyager2-flybys.data.ts', ts);

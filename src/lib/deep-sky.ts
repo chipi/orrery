@@ -15,8 +15,7 @@ export type DeepSkyImage = {
   source: string;
   w: number;
   h: number;
-  /** Agency display string (e.g. "NASA / ESA / CSA") — resolved to vetted
-   *  logos via $lib/agency-logo. */
+  /** Agency display string (e.g. "NASA / ESA / CSA"). */
   agency: string;
   type: string;
   constellation: string;

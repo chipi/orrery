@@ -101,7 +101,7 @@ export const LOCAL_SHEET_CONTEXT: Context = {
   innerBoundaryScene: 0,
 };
 
-// #455 (WS-5b) — the Virgo Supercluster / Local Supercluster: the ~33 Mpc
+// #455 (WS-5b) — the Virgo Supercluster / Local Supercluster: the ~30 Mpc
 // supercluster the Local Group belongs to. Schematic like the shells within it;
 // outermost for now (the Laniakea / cosmic-web tiers extend the chain past it).
 export const VIRGO_CONTEXT: Context = {

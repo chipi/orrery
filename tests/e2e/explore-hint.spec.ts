@@ -50,7 +50,7 @@ for (const size of [
       await load(page, '/explore', 'explore-hint');
       const hint = await page.getByTestId('explore-hint').boundingBox();
       expect(hint).not.toBeNull();
-      const parts = ['.scale-strip', '.time-controls', '.scales-dock', '.ruler', '.footer-menu'];
+      const parts = ['.scale-strip', '.time-controls', '.scales-dock', '.ruler'];
       for (const sel of parts) {
         const el = page.locator(sel).first();
         const b = (await el.isVisible()) ? await el.boundingBox() : null;

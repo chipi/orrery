@@ -71,6 +71,8 @@ export function createSceneRenderer(
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatioCap));
   renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.setClearColor(clearColor, 1);
+  // Production skips the synchronous shader info-log reads behind every new program (RFC-042).
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
   container.appendChild(renderer.domElement);
   return renderer;
 }

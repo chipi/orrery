@@ -27,7 +27,7 @@ a 71 m booster, which a 280 px inset cannot show.
 Option 3. A tower catch (`site: 'tower'`, `outcome: 'caught'`, `timeClass: 'sourced'`) with a
 sourced boostback (`boostbackEndS`) plays full frame. Today that is Starship Flight 5 (B12, 13 Oct
 2024): boostback T+163-219 s, landing burn T+388 s, catch T+412 s
-(`docs/wip/2026-11-30-starship-flight-5-return-sourced.md`).
+(`docs/research/sources/2026-11-30-starship-flight-5-return-sourced.md`).
 
 1. **Window.** It opens 22 s before the landing burn (Flight 5's "Super Heavy is supersonic" mark)
    and holds after the catch (`catchWindow`).
@@ -38,7 +38,7 @@ sourced boostback (`boostbackEndS`) plays full frame. Today that is Starship Fli
 3. **The landing burn, from its sources.** About 1 km up at about 1200 km/h the 13 centre engines
    light; the 10 outer of them cut "soon after"; it comes in at an angle, straightens up, slows to
    a near hover and slides sideways into the arms (the sourced table in
-   `docs/wip/2026-11-30-starship-flight-5-return-sourced.md`). The profile is derived, not keyed:
+   `docs/research/sources/2026-11-30-starship-flight-5-return-sourced.md`). The profile is derived, not keyed:
    13 engines brake at about 10 g (ESTIMATE) from 333 m/s to 40 m/s in about 3 s over about 550 m,
    then the centre 3 slow it evenly to the catch, which puts the light at about 970 m, in line
    with the 1 km source (`catchBurnAltM`).

@@ -43,6 +43,46 @@
       "met": 1172,
       "label": "Jupiter — Swing-by",
       "description": "9,85 Millionen km von Jupiter am 2000-12-30, mit gleichzeitiger gemeinsamer Beobachtung mit Galileo (im Jupiterorbit). Jupiters Schwerkraft liefert die letzten 2,5 km/s für einen Hohmann-ähnlichen Transfer zum Saturn, den die Sonde 3,6 Jahre später erreicht."
+    },
+    {
+      "met": 2431.4514,
+      "label": "Phoebe — Vorbeiflug",
+      "description": "2004-06-11, 2.068 km vom kleinen äußeren Saturnmond entfernt, 19 Tage vor dem Einschwenken in die Umlaufbahn."
+    },
+    {
+      "met": 2627.7201,
+      "label": "Huygens abgesetzt",
+      "description": "2004-12-25, 02:00 UTC. Cassini ließ die Huygens-Sonde der ESA für ihren 20-tägigen Flug zum Titan los."
+    },
+    {
+      "met": 2648.1217,
+      "label": "Huygens landet auf dem Titan",
+      "description": "2005-01-14. Nach 2 h 27 min unter ihren Fallschirmen setzte Huygens auf dem Titan auf: die erste Landung im äußeren Sonnensystem. Sie sendete noch etwa 70 Minuten von der Oberfläche weiter."
+    },
+    {
+      "met": 2829.4667,
+      "label": "Enceladus — die Fahne",
+      "description": "2005-07-14, 166 km. Cassini entdeckte über dem Südpol des Enceladus eine Wasserdampfwolke, gespeist von relativ warmen Spalten in der Kruste."
+    },
+    {
+      "met": 3201.6542,
+      "label": "Titan — Seen",
+      "description": "2006-07-22, 950 km. Cassinis Radar fand Seen auf dem Titan, einige nur etwa 1 km groß."
+    },
+    {
+      "met": 7133.0139,
+      "label": "Grand Finale — der erste Tauchgang innerhalb der Ringe",
+      "description": "2017-04-26. Der erste von 22 Tauchgängen durch die Lücke zwischen Saturn und seinem innersten Ring, ein Kunststück, das noch nie eine Raumsonde versucht hatte."
+    },
+    {
+      "met": 7271.4312,
+      "label": "Titan — der letzte Vorbeiflug",
+      "description": "2017-09-11, etwa 120.000 km. Der „Abschiedskuss“: Die Schwerkraft des Titan lenkte Cassinis Bahn in den Saturn."
+    },
+    {
+      "met": 7275.0757,
+      "label": "In den Saturn — Ende der Mission",
+      "description": "2017-09-15. Cassini stürzte in die Atmosphäre des Saturn und sendete Daten, bis das Signal abbrach, damit sie Titan oder Enceladus nie verunreinigen konnte."
     }
   ]
 }

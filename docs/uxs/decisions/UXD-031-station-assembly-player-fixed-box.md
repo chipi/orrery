@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; checked by e2e on three projects and by screenshots, not yet by the operator)
 - **Date**: 2026-11-14 (proposed 2026-11-13, decided and built)
-- **Decider**: the operator, 2026-11-13/14 — the recommendations of `docs/wip/2026-11-13-slice-E5-brief.md` §12 approved as written (E-decisions 22a and 23a, "approved all E-series recommendations", `docs/wip/2026-11-11-ux-feedback-plan.md` "## E. Catalog")
+- **Decider**: the operator, 2026-11-13/14 — the recommendations of the slice E5 brief approved as written (E-decisions 22a and 23a, "approved all E-series recommendations", the UX feedback plan "## E. Catalog")
 - **Answers**: ISS2 of the UX feedback plan; slice E5
 - **Builds on**: [UXD-014](UXD-014-one-chip-and-filter.md) (the control row's chips)
 - **Changes**: `src/lib/components/StationAssemblyControl.svelte` (shared by `/iss` and `/tiangong`), `src/lib/components/StationAssemblyControl.test.ts` (new), `tests/e2e/station-assembly-height.spec.ts` (new); `docs/concept/05_Design_System.md` 5.18, `docs/adr/TA.md`, the component README, the change inventory

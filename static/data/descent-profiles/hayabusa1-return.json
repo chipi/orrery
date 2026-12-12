@@ -1,0 +1,43 @@
+{
+  "missionId": "hayabusa1",
+  "siteId": "hayabusa1-return",
+  "body": "earth",
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "dynamicGamma": true,
+  "source_tier": "flagship",
+  "landingSite": {
+    "lat": -30.955,
+    "lon": 136.532
+  },
+  "entryState": {
+    "altitudeM": 201900,
+    "velocityMs": 12035,
+    "flightPathAngleDeg": 12.35
+  },
+  "entryMassKg": 18,
+  "entryCdA": 0.144,
+  "params": {
+    "chuteDeployAltM": 10000,
+    "terminalHandoffAltM": 9900,
+    "parachuteCdA": 1,
+    "terminalCdA": 5
+  },
+  "estimatedFields": [
+    "landingSite",
+    "entryMassKg",
+    "entryCdA",
+    "params.chuteDeployAltM",
+    "params.parachuteCdA",
+    "params.terminalCdA"
+  ],
+  "provenance": [
+    {
+      "l": "Cassell et al., Hayabusa Re-entry: Trajectory Analysis and Observation Mission Design (NASA): Table 2 \"Altitude 201.9223 km ... Velocity (inertial) 12.0350 km/s; Flight Path Angle (inertial) -12.3545 deg\" at 13:51:11 UTC; \"the SRC is a blunted, 45 deg sphere cone\"",
+      "u": "https://ntrs.nasa.gov/api/citations/20110015027/downloads/20110015027.pdf"
+    },
+    {
+      "l": "Secondary (review, Atmosphere 2023, Table 1): mass 18 kg, diameter 0.4 m, landing 30.955 S 136.532 E (the same cell is given for Hayabusa 2, so the point is uncertain); entryCdA 0.144 m² = an estimated Cd 1.15 on 0.4 m; the chute opens at about 10 km per JAXA, its size an estimate",
+      "u": "https://arxiv.org/pdf/2310.01629"
+    }
+  ]
+}

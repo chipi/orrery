@@ -7,6 +7,10 @@ import type { TermLink } from '$lib/science-inline';
 import type { ScienceTabId } from '$types/science';
 import type { PageLoad } from './$types';
 
+type LabLinkRef = { id: string; titleKey: string };
+type LabLinkEntry = { cards: LabLinkRef[]; goals: LabLinkRef[] };
+type LabLink = { id: string; title: string };
+
 // Every section is a prerender entry through scripts/site-routes.mjs
 // (scienceRoutes reads each tab's _index.json), so no `entries` list here.
 export const prerender = true;
@@ -23,12 +27,17 @@ export const load: PageLoad = async ({ params, fetch }) => {
   // en-US when a locale overlay is missing (ADR-017). Pass SvelteKit's fetch
   // through so the data-layer get<T> resolves /data/science/... at prerender.
   const locale = getLocale();
-  const [section, links] = await Promise.all([
+  const [section, links, labLinks] = await Promise.all([
     getScienceSection(tab, params.section, locale, fetch),
     // static/data/glossary/<locale>.links.json is written by scripts/build-glossary.mjs; an
     // article renders without term links when it is missing.
     get<Record<string, SectionTermLinks>>(`glossary/${locale}.links.json`, fetch).catch(
       (): Record<string, SectionTermLinks> => ({}),
+    ),
+    // static/data/science/_lab-links.json (scripts/build-lab-science-links.ts): the Lab cards and
+    // goals that point at a section, as ids and message keys, so the registry stays out of the page.
+    get<Record<string, LabLinkEntry>>('science/_lab-links.json', fetch).catch(
+      (): Record<string, LabLinkEntry> => ({}),
     ),
   ]);
   if (!section) throw error(404, `Unknown section: ${tab}/${params.section}`);
@@ -36,5 +45,16 @@ export const load: PageLoad = async ({ params, fetch }) => {
   // client never loads the KaTeX library (ADR-034).
   const formulaHtml = section.formula_latex ? renderKatex(section.formula_latex) : null;
   const termLinks: SectionTermLinks = links[`${tab}/${params.section}`] ?? {};
-  return { section, formulaHtml, termLinks };
+  const refs: LabLinkEntry = labLinks[`${tab}/${params.section}`] ?? { cards: [], goals: [] };
+  // Titles in the reader's language from static/data/science/_lab-titles.<locale>.json (a few KB,
+  // written beside _lab-links.json), not the Lab's whole message table; fetched only when needed.
+  const titles: Record<string, string> =
+    refs.cards.length || refs.goals.length
+      ? await get<Record<string, string>>(`science/_lab-titles.${locale}.json`, fetch).catch(
+          () => ({}),
+        )
+      : {};
+  const named = (r: LabLinkRef): LabLink => ({ id: r.id, title: titles[r.titleKey] ?? r.id });
+  const tryInLab = { cards: refs.cards.map(named), goals: refs.goals.map(named) };
+  return { section, formulaHtml, termLinks, tryInLab };
 };

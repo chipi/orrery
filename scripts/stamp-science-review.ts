@@ -9,7 +9,7 @@
  *   npm run stamp-science-review -- --all      # stamp every section
  *
  * Stamping asserts the content is reviewed-correct NOW — do not --all blindly
- * past known-open findings (see docs/wip/factcheck/INDEX.md).
+ * past known-open findings (see docs/research/factcheck/INDEX.md).
  */
 
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';

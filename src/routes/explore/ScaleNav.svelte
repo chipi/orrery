@@ -1,9 +1,9 @@
 <script lang="ts">
   import Chip from '$lib/components/Chip.svelte';
   import ExploreScalePicker from '$lib/components/ExploreScalePicker.svelte';
+  import LevelContextCard from '$lib/components/LevelContextCard.svelte';
   import ResetViewButton from '$lib/components/ResetViewButton.svelte';
   import type { ShellId } from '$lib/explore/scale-shell-controller';
-  import { levelCardBodyId, type LevelCardState } from '$lib/explore/level-card-state.svelte';
   import * as m from '$lib/paraglide/messages';
   import { cue } from '$lib/sensory/feedback';
 
@@ -16,7 +16,7 @@
     onJump,
     resetEnabled,
     onReset,
-    levelCard,
+    onLevelMore,
     width = $bindable(0),
   }: {
     atSolar: boolean;
@@ -29,8 +29,8 @@
      *  system the HUD row's RESET VIEW is the one Reset, so the navigator draws none. */
     resetEnabled: boolean;
     onReset: () => void;
-    /** The level card under the row: its fold chip sits beside the picker (plan D15). */
-    levelCard?: LevelCardState;
+    /** Read more at the foot of the picker's ladder: open the level card's side panel. */
+    onLevelMore: () => void;
     /** The row's measured width: at the solar system the HUD row starts right of it. */
     width?: number;
   } = $props();
@@ -56,32 +56,22 @@
     <ExploreScalePicker
       {activeShell}
       disabled={pickerDisabled}
+      compact={atSolar}
       onJump={(shell) => {
         cue('select');
         onJump(shell);
       }}
-    />
-    {#if levelCard}
-      <Chip
-        kind="action"
-        active={levelCard.expanded}
-        aria-expanded={levelCard.expanded}
-        aria-controls={levelCardBodyId}
-        aria-label={levelCard.expanded
-          ? m.explore_level_card_collapse_aria()
-          : m.explore_level_card_expand_aria()}
-        title={levelCard.expanded
-          ? m.explore_level_card_collapse_aria()
-          : m.explore_level_card_expand_aria()}
-        data-testid="explore-level-card-toggle"
-        onclick={() => {
-          cue('select');
-          levelCard.toggle();
-        }}
-      >
-        {#snippet icon()}<span class="info" aria-hidden="true">i</span>{/snippet}
-      </Chip>
-    {/if}
+    >
+      {#snippet footer(close: () => void)}<LevelContextCard
+          shell={activeShell}
+          variant="summary"
+          onMore={() => {
+            cue('select');
+            close();
+            onLevelMore();
+          }}
+        />{/snippet}
+    </ExploreScalePicker>
     {#if !atSolar}
       <ResetViewButton
         onclick={onReset}
@@ -117,16 +107,12 @@
   .scale-nav:has(:global(.scale-picker [aria-expanded='true'])) {
     z-index: 46;
   }
-  .info {
-    display: inline-grid;
-    place-items: center;
-    inline-size: 16px;
-    block-size: 16px;
-    border: 1.5px solid currentColor;
-    border-radius: 50%;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1;
+  /* The zoom hint ("through the 8 scales") read through and beside the open ladder on a phone,
+     and peeked out behind the level panel: either one open is that hint answered, so it steps
+     aside until they close. */
+  :global(html:has(.scale-nav .scale-picker [aria-expanded='true']) [data-testid='explore-hint']),
+  :global(html:has([data-testid='explore-level-card']) [data-testid='explore-hint']) {
+    visibility: hidden;
   }
   /* Landscape phone: the left-edge pull tabs sit near the back button;
      the row starts past them. */

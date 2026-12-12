@@ -2,8 +2,8 @@
 
 - **Status**: accepted
 - **Date**: 2026-11-12 (proposed and decided)
-- **Decider**: the operator, 2026-11-12 — S1, S2 and O6 of `docs/wip/2026-11-11-ux-feedback-plan.md`
-  (lines 61–62, 177, 445–450), UXD-010, and Q1 to Q10 of `docs/wip/2026-11-12-slice-B2-brief.md` §9, all
+- **Decider**: the operator, 2026-11-12 — S1, S2 and O6 of the UX feedback plan
+  (lines 61–62, 177, 445–450), UXD-010, and Q1 to Q10 of the slice B2 brief, all
   "approved as recommended" (the brief's line "Operator, 2026-11-12: all open questions of §9 (Q1–Q10)
   approved as recommended"). The number: the brief's draft was written as UXD-015; that number
   went to [UXD-015](UXD-015-flat-chip-row.md) in the meantime, so this record is UXD-022.

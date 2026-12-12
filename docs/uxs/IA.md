@@ -206,11 +206,13 @@ Routes resolve client-side via SvelteKit's router. Every route is prerendered, s
 
 Regions that persist across or within a screen.
 
-**Nav bar** — `height: 52px` (`--nav-bar-height`, one token; `--nav-height` adds the safe-area inset), `top: 0`, `left: 0`, `right: 0`, z-index 40. Present on all screens. Contains wordmark, screen links, and the right-hand cluster: audio tour, locale, science lens, settings, and a More menu holding High contrast, Share and Debug (drawer rows on phones). Cluster controls are 32px on a fine pointer, 44px on touch, in both axes (`--nav-btn-fine`, `--nav-btn-touch`; [UXD-016](decisions/UXD-016-compact-nav-and-more-menu.md)). The hamburger replaces the links at ≤ 1023px (0.9.10 D2, measured in all 14 locales) or on any touch device.
+**Nav bar** — `height: 52px` (`--nav-bar-height`, one token; `--nav-height` adds the safe-area inset), `top: 0`, `left: 0`, `right: 0`, z-index 40. Present on all screens. Contains wordmark, screen links, and the right-hand cluster: audio tour, locale, science lens, settings, and a More menu holding High contrast, Share and Debug (drawer rows on phones). Cluster controls are 32px on a fine pointer, 44px on touch, in both axes (`--nav-btn-fine`, `--nav-btn-touch`; [UXD-016](decisions/UXD-016-compact-nav-and-more-menu.md)). The hamburger replaces the links at ≤ 1159px (UXD-016 amendment 2026-12-07, measured in all 14 locales; 1023px from 0.9.10 D2 until STATIONS) or on any touch device.
 
 **Right detail panel** — `width: 400px` (`--panel-width`), `top: 52px`, `right: 0`, `bottom: 68px` (68px on fly screen) or `bottom: 0`. Slides in on click. Present on: explore (planet/body panels), missions (mission detail), moon (site panels). Absent on: plan, fly, earth (these have dedicated HUD layouts). A fixed one-block header sits above the scrolling content: line 1 is the eyebrow with back (after a card link), Share (when the entity has a collectible card) and close at its end, line 2 is the entity name at full width, so the name is always visible; the entity's actions are one row of at most three chips under the identity block, above the hero, and nothing is stacked at the panel's foot ([UXD-018](decisions/UXD-018-panel-shell-and-actions.md)).
 
 **Science links in panels** — a panel offers at most five `/science` sections as cards, through one helper (`pickScienceLinks`), never a per-type default list ([UXD-022](decisions/UXD-022-science-link-lists.md)); each orbit-ruler pane has its own card, none repeating inside a ruler ([UXD-010](decisions/UXD-010-ruler-regimes-each-get-their-own-science-card.md)).
+
+**The /science navigation** (`src/routes/science/+layout.svelte`, [UXD-058](decisions/UXD-058-science-nav-topic-banner-tab-strip-icon-rail-and-topic-card.md)) — on a phone a topic banner card under the nav (the topic's glyph, name, section count, a TOPICS chip) opens a full-screen sheet of topic tiles (focus trapped, Escape closes), and the sections are a numbered underline tab strip with the current one in view; on a desktop (fine pointer, wide) the 16 topics are a 64 px icon rail on the left (tooltips; it expands over the page on a resting hover or keyboard focus) and the sections an "On this topic" card on the right (sticky, numbered, the current one marked); the rail is on the right in RTL. One glyph per topic (`ScienceTopicGlyph`); no reading-progress state. Every navigation scrolls `.science-root` back to its top.
 
 **Star, outer-scale and black-hole panels** — one body for all nine (`UniversePanelBody`, [UXD-023](decisions/UXD-023-star-and-outer-panels-follow-the-planet-pattern.md)): one hero or none, GALLERY second with two or more images, a star's IN THE SKY tab (finder, constellation, zodiac note, "Show constellation lines"), and a deep-sky object's OVERVIEW · IN THE SKY (finder with the object ringed, position, nearest bright star, best months, latitude, viewing band, [UXD-049](decisions/UXD-049-deep-sky-panel-in-the-sky-tab.md)); a black hole opens in place and "See the lensing simulation" enters the takeover.
 
@@ -283,14 +285,14 @@ color-tier-deep:  #ff9966    Deep links (peer-reviewed papers)
 ```
 font-display:   'Bebas Neue', sans-serif    Titles, screen names, mission names
 font-mono:      'Space Mono', monospace     All data, labels, HUD values, UI chrome
-font-editorial: 'Crimson Pro', serif        Real quotes and photo captions only (italic, >= 14px)
+font-reading:   'Inter', system-ui, sans-serif   Long reading text (essays, science prose); real quotes and photo captions in italic, >= 14px ([UXD-056](decisions/UXD-056-reading-font-inter.md))
 
 size-nav-title:   30px    Nav bar wordmark
 size-panel-title: 32–42px Panel planet/mission name (varies by name length)
 size-hud-value:   11–16px HUD telemetry values
 size-label:       11px    UI labels (Space Mono, letter-spacing 2px, 60% white) = --size-label; floor for ALL text
 size-data:        12–14px Data values (--size-meta 12px, --size-body 14px)
-size-lead:        16px    Panel overview / lead text, upright Space Mono (--size-lead; 15px under 600px width); captions 14px Crimson italic (--size-caption)
+size-lead:        16px    Panel overview / lead text, upright Space Mono (--size-lead; 15px under 600px width); captions 14px Inter italic (--size-caption)
 ```
 
 ### Spacing tokens

@@ -32,6 +32,7 @@
     "powered-descent",
     "entry-steering",
     "entry-range-control",
+    "entry-closed-loop",
     "terminal-velocity",
     "soft-landing-check",
     "airbags-check",
@@ -65,6 +66,7 @@
     "planet-elongation",
     "max-elongation",
     "retrograde-motion",
-    "planet-altitude"
+    "planet-altitude",
+    "planet-at-dusk"
   ]
 }

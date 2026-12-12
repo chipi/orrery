@@ -6,14 +6,14 @@
  * reference, which restyles it while preserving geometry + labels.
  *
  * Run: node scripts/essays/build-cycle-diagram-sketches.mjs
- * Outputs: docs/wip/essay-diagram-sources/propulsion-cycles/{slug}.svg (+ .png)
+ * Outputs: docs/diagram-sources/propulsion-cycles/{slug}.svg (+ .png)
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
-const OUT = path.join(ROOT, 'docs', 'wip', 'essay-diagram-sources', 'propulsion-cycles');
+const OUT = path.join(ROOT, 'docs', 'diagram-sources', 'propulsion-cycles');
 fs.mkdirSync(OUT, { recursive: true });
 
 const BG = '#0a0e18';

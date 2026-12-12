@@ -15,9 +15,9 @@ import { stationTleBlock } from '$lib/physics/satellite/stations';
 const tEn = makeT('en-US');
 const tJa = makeT('ja');
 
-/** The TLE adapter the live server uses — supplies iss-pass's injected input. */
+/** The TLE adapter the live server uses — supplies every injected `tle` input. */
 const resolveInjected = (def: FormulaDef): Record<string, number | string> | null =>
-  def.id === 'iss-pass' ? { tle: stationTleBlock('iss') } : null;
+  def.inputs.some((f) => f.injected && f.key === 'tle') ? { tle: stationTleBlock('iss') } : null;
 
 describe('S4 · tool derivation from the registry', () => {
   it('derives one tool per transfer-domain formula, ids = FormulaDef ids', () => {

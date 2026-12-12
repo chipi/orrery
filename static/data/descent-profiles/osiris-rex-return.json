@@ -1,0 +1,43 @@
+{
+  "missionId": "osiris-rex",
+  "siteId": "osiris-rex-return",
+  "body": "earth",
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "dynamicGamma": true,
+  "source_tier": "flagship",
+  "landingSite": {
+    "lat": 40.3719,
+    "lon": -113.24
+  },
+  "entryState": {
+    "altitudeM": 125000,
+    "velocityMs": 12400,
+    "flightPathAngleDeg": 8.2
+  },
+  "entryMassKg": 55,
+  "entryCdA": 0.77,
+  "params": {
+    "chuteDeployAltM": 1500,
+    "terminalHandoffAltM": 1400,
+    "parachuteCdA": 0.25,
+    "terminalCdA": 33
+  },
+  "estimatedFields": [
+    "entryState.altitudeM",
+    "entryState.velocityMs",
+    "entryCdA",
+    "params.chuteDeployAltM",
+    "params.parachuteCdA",
+    "params.terminalCdA"
+  ],
+  "provenance": [
+    {
+      "l": "Francis et al., OSIRIS-REx SRC EDL (NASA, 2024): \"the SRC crosses entry interface (6503.142 km radius) with an inertial flight path angle of -8.2 deg\"; \"approach trajectories with velocities < 12.4 km/sec\" (12.4 km/s drawn, the ceiling); \"a maximum entry mass of 55 kg\"; \"the same 60 deg half-angle forebody\" as Stardust; \"a 0.8 m diameter Disk-Gap-Band (DGB) for the drogue, and a 7.3 m diameter triconic canopy for the main\"; the drogue deployed late, main \"chute deploy altitude of 2699 m MSL considering the 1299 m touchdown site altitude\" (1,400 m above the ground, drawn here; the drogue phase is cut to the last 100 m); \"The final landing location was measured as 40.3719 N, -113.24 W\"; \"The probe is passive and there is no attitude control\"; \"expected to experience a deceleration of approximately 40 g's\"",
+      "u": "https://ntrs.nasa.gov/api/citations/20240000629/downloads/OREX_EDL_paper_011124_afternoon.pdf"
+    },
+    {
+      "l": "Entry altitude 125 km from the 6503.142 km radius less an Earth radius of 6378 km (the paper does not state its radius); entryCdA 0.77 m² = an estimated Cd 1.5 on the 0.81 m diameter of the review table (secondary); the chute drag areas are estimates from the canopy sizes",
+      "u": "https://arxiv.org/pdf/2310.01629"
+    }
+  ]
+}

@@ -246,8 +246,15 @@ export function descentDue(a: {
   arrDay: number;
   wayHomeDone: boolean;
   hasSplashdown: boolean;
+  /** Days past the landing it still fires: a probe inside a film that runs on (Galileo's, Huygens)
+   *  fires as the clock crosses it, not on a scrub to years later. */
+  lateBy?: number;
 }): DescentDue {
-  if (a.simDay >= a.landingDay && (!a.wayHomeDone || a.simDay <= a.landingDay + 1e-6)) {
+  if (
+    a.simDay >= a.landingDay &&
+    a.simDay <= a.landingDay + (a.lateBy ?? Infinity) &&
+    (!a.wayHomeDone || a.simDay <= a.landingDay + 1e-6)
+  ) {
     return 'landing';
   }
   if (a.wayHomeDone && a.hasSplashdown && a.simDay >= a.arrDay) return 'splashdown';

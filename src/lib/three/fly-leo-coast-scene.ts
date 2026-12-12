@@ -33,13 +33,12 @@ import {
   keplerRing,
   markerOpacity,
   markerWorldSize,
+  LOOP_CAP,
 } from '$lib/orbital/coast-craft';
 
 const R_EARTH_KM = 6371;
 /** A long suborbital arc ends at about the entry interface (km). */
 const ARC_END_KM = 120;
-/** Rendered orbit loops are capped here; the REV counter still shows real N. */
-export const LOOP_CAP = 3;
 /** Above this apogee an eccentric orbit gets the high-orbit shots (OTV-7's 38,838 km keeps the
  *  low-orbit ones). */
 const HIGH_ORBIT_APOGEE_KM = 50_000;

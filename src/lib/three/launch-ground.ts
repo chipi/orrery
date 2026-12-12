@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { loadBitmapTexture } from './bitmap-texture';
 
 /**
  * Launch-site ground detail (RFC-034 S8).
@@ -57,7 +58,7 @@ function radialAlphaTexture(): THREE.Texture {
 export function buildLaunchGround(site: LaunchGroundSite, azimuthDeg = 90): LaunchGround {
   const group = new THREE.Group();
 
-  const satTex = new THREE.TextureLoader().load(site.textureUrl);
+  const satTex = loadBitmapTexture(site.textureUrl);
   satTex.colorSpace = THREE.SRGBColorSpace;
   satTex.anisotropy = 8;
 

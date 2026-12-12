@@ -4,11 +4,17 @@ The prescribed path for turning a mission that plays the shared /fly scenes into
 film: one or two hero moments, true to the flight, with the shared scenes connecting the dots.
 Written 2026-12-03 from the legendary-flights pass on `tech-debt/0.9.12` (Freedom 7, Friendship 7,
 Vostok 1, Voskhod 2, Gemini 8, Apollo 8, 11 and 17, Apollo-Soyuz). Every check below is here
-because that pass got it wrong once.
+because that pass got it wrong once. Brought up to date with the code on 2026-12-06 (0.9.12 as
+shipped): boards 10–13, the `separation` and `craft_close` views, the mission direction table,
+the JPL Horizons paths.
 
 Read first: [ADR-101](../adr/ADR-101.md) (every mission its own film, shots only where true),
 [the shot language](fly-cinematic-shot-language.md) and
-[the creative direction](fly-cinematic-creative-direction.md).
+[the creative direction](fly-cinematic-creative-direction.md). ADR-101's facts per mission (the
+film look of its era, the eyes it really had, its one signature moment, its tone) live in
+`src/lib/fly/mission-direction.ts`; a signature shot plays only where `signatureFactsHold` says
+its facts hold, and `mission-direction.test.ts` checks that for every mission. Look a mission up
+there before picking its hero.
 
 ## The rules
 
@@ -62,9 +68,15 @@ from liftoff), the source, and which beat view stages it.
 | `landed` | descent | the caption over the hold on the landed craft | Apollo 11, "The Eagle has landed" |
 | `flyby` | interplanetary cruise | a gravity assist or orbit insertion: the flyby's shots and slow passage hold, the caption tells it | BepiColombo, Voyager 1 at Titan |
 | `milestone` | interplanetary cruise | a moment far from any body: the cruise shot holds, the clock eases to `spanS` over `wallS` | Voyager 1, Pale Blue Dot |
+| `separation` | launch | the spacecraft leaving its upper stage, seen from the stage's own camera; the launch holds `spanS` s past the separation | JWST off the Ariane 5, T+27:07 |
+| `craft_close` | L2 cruise | close on the craft through one step of its own unfolding, on the step's real hours; a step with an event captions its end | JWST's sunshield and mirror wings |
 
-Two heroes are scenes of their own and are not beats: Apollo 8's Earthrise (`earthrise-shot.ts`,
-250 mm) and the dockings (`static/data/docking-profiles/<id>.json`, `fly-docking-scene.ts`; a
+A `flyby` beat has `spanS` and `wallS` 0: the flyby slow-motion already sets the clock. The
+authoritative list and each view's contract are the `BeatView` comment in `flight-beats.ts`; if
+this table and that comment disagree, the comment wins and this table is fixed.
+
+Two heroes are scenes of their own and are not beats: Apollo 8's Earthrise
+(`src/lib/orbital/cislunar/earthrise-shot.ts`, 250 mm) and the dockings (`static/data/docking-profiles/<id>.json`, `fly-docking-scene.ts`; a
 mid-coast docking goes in `coast/`). A docking needs the partner's model; build one only when
 the board shows the partner.
 
@@ -81,6 +93,10 @@ every hero not yet built.
   0.25, 0.5, 0.6, 0.75, 0.85, 0.92) and screenshot each at 1280 × 800, plus the hero's own
   minutes. Wait at least 6 s after each scrub: a 2.5 s wait catches the next scene still loading
   and looks like a black frame.
+- **Render on the GPU.** Headless Chromium defaults to SwiftShader at about 7 fps. Launch it with
+  `--enable-gpu --ignore-gpu-blocklist --use-angle=vulkan --enable-features=Vulkan` (60 fps on the
+  workstation's Radeon 8060S, about nine times faster per board). Check a cut with a few
+  screenshots around it, not a long playback.
 - **One card per planned hero**: the moment, its time, the source, the view and what the frame
   will show.
 - **Label every frame** with mission time and HERO or SHARED, and number the boards (1 Freedom 7,
@@ -178,6 +194,10 @@ Check each one for the mission, in a render, before calling it done.
   skip it.
 - [ ] Repeated moments (a run of flybys or orbits) pass fast, and no two in a row use the same
   shot.
+- [ ] A flyby beat lands on the flyby. Since 0.9.12 the interplanetary paths come from JPL
+  Horizons, or a real 3D Lambert transfer where Horizons has none (`f8ab55b8e18`): check, in a
+  render, that the craft is at the body at the beat's `metS` on the path as drawn now. A board made
+  before 0.9.12 shows the old path.
 - [ ] No black frames across act hand-offs (launch to coast, coast to descent, day 4.2-style
   cuts). Re-render with a longer wait before calling a black frame a bug.
 - [ ] Desktop and phone (about 375 × 812): the subject is in frame and the caption doesn't cover
@@ -202,7 +222,11 @@ Check each one for the mission, in a render, before calling it done.
 - `npm run typecheck` (0 errors), `npx eslint` and `npx prettier --check --no-cache` on the changed
   files, `npm run validate-data`.
 - `npm run preflight:coverage` before the branch is pushed.
-- e2e only on the operator's go.
+- e2e only on the operator's go. On touch projects `expandFlyHud` skips the opening (it skips
+  again if the mission's own opening arms after the default scenario's), and an Earth-orbit SKIP
+  goes straight into the full-screen launch. After a skip the departure shot leaves no phase
+  marker on screen for about 10 s; a spec that waits on markers needs that much room. Run the
+  touched /fly specs on desktop-chromium, mobile-chromium and mobile-landscape-chromium.
 - One checkpoint commit per hero or fix, naming the board and the source in the message.
 
 ## 7. Reporting
@@ -327,6 +351,6 @@ resumed play while it waited, and the log-paced last 16 days pass in about 6 s.
 - New beat views or one-off scenes (a docking partner, an airlock) are model work, not a 10-minute
   beat. Price them on the board before the operator approves it.
 - The render and board scripts used in the 2026-12-03 pass (`zz-flyseq`, `zz-board`, `zz-card`,
-  `zz-sheet2`) are untracked scratch tools. Whether to make them permanent tooling is the
+  `zz-sheet2`, and the recorder `zz-rec`) are untracked scratch tools. Whether to make them permanent tooling is the
   operator's call.
 - Phone frame rate and real-GPU look are not part of this runbook's checks.

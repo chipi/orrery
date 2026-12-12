@@ -27,6 +27,8 @@ import {
   type InterplanetaryTrajectory,
 } from '$lib/interplanetary-geometry';
 import { parseDeltaV } from '$lib/physics/util/parse-delta-v';
+import { beatSpan, flightBeats } from '$lib/fly/flight-beats';
+import { FLYBY_SLOWMO_TO_DAYS } from '$lib/orbital/flyby-shot-schedule';
 import { dateToSimDay } from '$lib/sim-day';
 import { mergeFlightEvents } from '$lib/mission-event-merge';
 import { missionDestToHeliocentricDestinationId } from '$lib/mission-dest';
@@ -89,9 +91,8 @@ export interface LoadedMission {
   /** Editorial blurb (per ADR-017). Used by #86 cinematic opening as
    *  the mission's story-paragraph context. */
   description?: string;
-  /** Short agency string (e.g. "NASA / ESA / ASI"). Suitable input for
-   *  $lib/agency-logo helpers — resolves compound agencies to individual
-   *  logo entries. */
+  /** Short agency string (e.g. "NASA / ESA / ASI"). Compound
+   *  agencies are split by `resolveAgencyCompound`. */
   agency?: string;
   /** Full agency name (e.g. "NASA/ESA/ASI" for Cassini). Used by #86
    *  opening as the title-card subtitle. */
@@ -194,14 +195,47 @@ function computeTimeline(
  *  surface descent (Moon, Mars, asteroid; any `descentBody` but Earth) on one starts at the
  *  recorded `descent_start`, else at the arrival (`flyby_day`); an Earth-return capsule, and a
  *  one-way lander (flyby_day == arr_day), land at `arr_day`. The return arc stays intact. */
+/** A probe's entry day for a mission whose film runs on past it (MET days, at the craft):
+ *  Galileo's probe at 22:04:44 UTC on 1995-12-07 (NSSDCA arrival timeline; the galileo.json
+ *  profile), Huygens at Titan's entry interface about 09:05:50 UTC on 2005-01-14 (huygens.json). */
+const PROBE_ENTRY_MET: Readonly<Record<string, number>> = {
+  galileo: 2241.2158,
+  cassini: 2648.0155,
+  // Hayabusa2's first touchdown on Ryugu, mid-stay: its descent_start (hayabusa2.json).
+  hayabusa2: 1541.75,
+  // Philae's first touchdown at 15:34 GMT comet time on 2014-11-12 (ESA, "Three touchdowns for
+  // Rosetta's lander"), less the 192 s the modelled descent from 100 m takes (rosetta.json).
+  rosetta: 3907.3451 - 192 / 86_400,
+};
+
+/** The day of an orbiter's capture burn: the film's end, unless the film runs on past it in orbit
+ *  (Galileo, Cassini, Juno), when it is the burn's own beat. */
+export function orbitInsertionDay(
+  m: Pick<Mission, 'flight'> & Partial<Pick<Mission, 'id'>>,
+  timeline: MissionTimeline,
+): number {
+  if (!FLY_PATH_TO_LAST_FLYBY.has(m.id ?? '')) return timeline.arr_day;
+  const events = m.flight?.events ?? [];
+  const i = events.findIndex((e) => e.type === 'edl_or_oi');
+  if (i < 0) return timeline.arr_day;
+  const beat = flightBeats(m.id ?? '').find((b) => b.view === 'flyby' && b.event === i);
+  return timeline.dep_day + (beat ? beat.metS / 86_400 : events[i]!.met_days);
+}
+
+/** True when the mission's probe lands inside a film that runs on past it. */
+export function landsMidFilm(id: string | undefined): boolean {
+  return id != null && id in PROBE_ENTRY_MET;
+}
+
 export function landingDay(
-  m: Pick<Mission, 'flight'>,
+  m: Pick<Mission, 'flight'> & Partial<Pick<Mission, 'id'>>,
   timeline: MissionTimeline,
   descentBody: string | null | undefined,
 ): number {
-  if (descentBody == null || descentBody === 'earth' || timeline.arr_day <= timeline.flyby_day) {
-    return timeline.arr_day;
-  }
+  if (descentBody == null || descentBody === 'earth') return timeline.arr_day;
+  const probe = PROBE_ENTRY_MET[m.id ?? ''];
+  if (probe != null) return Math.min(timeline.dep_day + probe, timeline.arr_day);
+  if (timeline.arr_day <= timeline.flyby_day) return timeline.arr_day;
   const met = m.flight?.events?.find((e) => e.type === 'descent_start')?.met_days;
   const day = met != null && met > 0 ? timeline.dep_day + met : timeline.flyby_day;
   return Math.min(day, timeline.arr_day);
@@ -338,22 +372,46 @@ const FLY_TARGET: Record<string, DestinationId> = {
  *  parked there, reading ARRIVED, with two encounters still ahead. The same holds for New
  *  Horizons (Pluto 2015, then Arrokoth 2019) and Vega 1 and 2 (Venus 1985, then Halley 1986),
  *  operator 2026-12-02. Voyager 1 runs on past Saturn to its last milestone, one light-day from
- *  Earth in 2026 (operator 2026-12-03). */
+ *  Earth in 2026 (operator 2026-12-03). Galileo, Cassini and Juno run on past orbit insertion
+ *  through their years in orbit to their last beat (operator, 2026-12-10), and Rosetta at 67P
+ *  through Philae's landing to its own descent onto the comet in 2016. */
 /** Farthest a labelled waypoint is snapped onto its body: past the planets' element error
  *  (~0.03 AU at Saturn) a measured pass is kept where it was flown. */
 const SNAP_MAX_AU = 0.03;
 
-const FLY_PATH_TO_LAST_FLYBY = new Set(['giotto', 'new-horizons', 'vega-1', 'vega-2', 'voyager-1']);
+const FLY_PATH_TO_LAST_FLYBY = new Set([
+  'cassini',
+  'dawn',
+  'galileo',
+  'giotto',
+  'juno',
+  'new-horizons',
+  'pioneer-10',
+  'pioneer-11',
+  'rosetta',
+  'ulysses',
+  'vega-1',
+  'vega-2',
+  'voyager-1',
+  'voyager-2',
+]);
 
 /** The MET /fly's outbound path ends at: transit_days, or the last flyby or milestone for the
- *  missions above. */
+ *  missions above. A beat (flight-beats.ts) holds the end past it, so the closing fade does not
+ *  cut its shot: a flyby's slow passage (Pioneer 11 at Saturn), a milestone's span (Voyager 2 at
+ *  the heliopause). */
 export function flyPathDays(m: Pick<Mission, 'id' | 'transit_days' | 'flight'>): number {
   const transit = m.transit_days ?? 0;
   if (!FLY_PATH_TO_LAST_FLYBY.has(m.id)) return transit;
   const flybys = (m.flight?.events ?? [])
     .filter((e) => (e.type === 'flyby' || e.type === 'milestone') && e.met_days != null)
     .map((e) => e.met_days!);
-  return Math.max(transit, ...flybys);
+  const beatEnds = flightBeats(m.id)
+    .filter((b) => b.view === 'flyby' || b.view === 'milestone')
+    .map((b) =>
+      b.view === 'flyby' ? b.metS / 86_400 + FLYBY_SLOWMO_TO_DAYS : beatSpan(b).to / 86_400,
+    );
+  return Math.max(transit, ...flybys, ...beatEnds);
 }
 
 /** The heliocentric body /fly flies a mission to, or null when /fly has no body for it
@@ -586,10 +644,10 @@ export function computeMissionApply(
       // = 4.9 days/sample, so the lerp lands within a few fractions
       // of an AU of every waypoint. A dense path gets 2 samples per waypoint (up to 2400):
       // BepiColombo's and MESSENGER's 88-day Mercury loops at 500 samples were ~25°-a-step
-      // polygons. A path that runs on past its target (Giotto) gets a sample a day where the
+      // polygons. A path that runs on past its target (Giotto) gets four samples a day where the
       // cap allows: the target is then mid-path, not the exact end point, and at 3.9 days a
       // sample the lerp put the ship 0.004 AU (640,000 km) off Halley, passed at 596 km and
-      // moving 0.024 AU a day at perihelion.
+      // moving 0.024 AU a day at perihelion; at one a day Vega 1 was still 0.0047 AU off it.
       const pathPts = inMission.length >= 2 ? inMission : remapped;
       const metOf = (wp: TrajectoryWaypoint) => parseWaypointDateToMet(wp.date, m.departure_date!);
       const spanDays =
@@ -599,7 +657,7 @@ export function computeMissionApply(
       const samples = buildSplineFromTrajectoryWaypoints(
         pathPts,
         m.departure_date,
-        Math.min(2400, Math.max(500, 2 * pathPts.length, spanDays + 1)),
+        Math.min(2400, Math.max(500, 2 * pathPts.length, 4 * spanDays + 1)),
       );
       if (samples && samples.length >= 2) {
         splineOut = samples.map((p) => ({ x: p.x, y: p.y, z: p.z }));

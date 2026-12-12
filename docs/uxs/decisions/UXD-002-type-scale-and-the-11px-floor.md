@@ -2,8 +2,7 @@
 
 - **Status**: accepted
 - **Date**: 2026-11-11 (proposed and decided)
-- **Decider**: the operator, as recorded in the plan under "Answers (2026-11-11)" for Q2 (`docs/wip/2026-11-11-ux-feedback-plan.md`
-  line 430; the plan does not say where the answer was given); slice A1 brief `docs/wip/2026-11-11-slice-A1-brief.md` lines 6–9
+- **Decider**: the operator, as recorded in the plan under "Answers (2026-11-11)" for Q2 (the UX feedback plan; the plan does not say where the answer was given); the slice A1 brief
 - **Answers**: X1, P1, P2, CR1, LI1, G2, G5, Q2; slice A1 (type scale)
 - **Changes**: `src/lib/styles/tokens.css` (type scale block); IA §shared-tokens (typography
   tokens); `docs/concept/05_Design_System.md` typography and panel rules; AGENTS.md "Design system"

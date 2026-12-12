@@ -1216,9 +1216,8 @@
     <span class="mod-text">
       <span class="mod-name-row">
         <span class="mod-name">{mod.name}</span>
-        <AgencyBadge agency={mod.agency} />
       </span>
-      <span class="mod-meta">{mod.agency}</span>
+      <span class="mod-meta"><AgencyBadge agency={mod.agency} size="sm" /></span>
     </span>
   {/snippet}
   {#if loadFailed}

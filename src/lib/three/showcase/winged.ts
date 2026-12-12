@@ -569,7 +569,7 @@ function slab(
 // 1.9 m deep), the ribs, longerons and the bulkhead detail are SCHEMATIC.
 const BAY_X = 2.1;
 // The Shuttle orbiter is authored from the HAER measured drawings of Discovery (Library of Congress
-// HAER TX-116-A, sheets 5-7; readings in docs/wip/2026-11-27-orbiter-haer-measurements.md). Station
+// HAER TX-116-A, sheets 5-7; readings in docs/research/sources/2026-11-27-orbiter-haer-measurements.md). Station
 // a = NOSE_A - x, x metres aft of the nose tip; a = 0 is the fin tip's trailing corner, the
 // orbiter's aft-most point, 37.07 m behind the nose on the drawing. The vehicle-up v is 4.85 m
 // below the drawing's height above the main wheels' ground.

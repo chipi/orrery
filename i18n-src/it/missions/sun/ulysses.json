@@ -38,5 +38,12 @@
       "type": "info"
     }
   ],
-  "vehicle_stage": "stadi superiori IUS + PAM-S"
+  "vehicle_stage": "stadi superiori IUS + PAM-S",
+  "flight_events": [
+    {
+      "met": 2034.0088,
+      "label": "Attraverso la coda della cometa Hyakutake",
+      "description": "1996-05-01. Ulysses attraversò la coda della cometa Hyakutake, per caso: la coda di cometa più lunga mai registrata."
+    }
+  ]
 }

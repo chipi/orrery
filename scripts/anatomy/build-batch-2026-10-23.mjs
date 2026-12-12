@@ -564,7 +564,7 @@ for (const id of Object.keys(EXPLODED))
           why: `style reference: shipped ${MANUAL_REF[id]} (manual exception, launcher-cutaway-style.md §5)`,
         }
       : {
-          sketch: `docs/wip/essay-diagram-sources/launcher-cutaways/${id}.png`,
+          sketch: `docs/diagram-sources/launcher-cutaways/${id}.png`,
           media: SKETCH_MEDIA[id],
           why: 'structural layout sketch (build-cutaway-sketches.mjs)',
         },

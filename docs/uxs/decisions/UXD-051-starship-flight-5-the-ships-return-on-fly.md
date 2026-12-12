@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; unit tests and a dev-server browser check, see Verification; production build, docker-e2e and a real GPU not run, see Not done)
 - **Date**: 2026-11-22 (proposed) · 2026-11-22 (decided)
-- **Decider**: the operator, 2026-11-22, in two steps (plan row F3 of `docs/wip/2026-11-21-0.9.11-plan.md`): (a) which flight, (b) how far. Direction on the ship model, same day: "match photos and stick to high standards".
+- **Decider**: the operator, 2026-11-22, in two steps (plan row F3 of the 0.9.11 plan): (a) which flight, (b) how far. Direction on the ship model, same day: "match photos and stick to high standards".
 - **Answers**: 0.9.11 plan row F3 ("The latest Starship flight with the vertical return to the launch pad")
 - **Builds on**: [UXD-050](UXD-050-booster-landing-inset-on-fly.md) (the booster landing inset and its tower catch), [UXD-047](UXD-047-the-launch-draws-the-real-pad-of-its-site-and-era.md) (the launch pad models)
 - **Changes**: [UXS-003](../UXS-003.md) (Starship Flight 5), `05_Design_System.md` §5.12 (the launch scene), TA.md (Launch / powered ascent; Tier-1 Earth-orbit re-entry), [IA](../IA.md) §surfaces (`/fly`), `src/lib/three/README.md`, `src/lib/three/starship-ship.ts`, `launch-pads.ts` (`buildStarbaseTowerM`), `landing-inset.ts`, `descent-scene.ts`, `fly-leo-coast-scene.ts`, `src/lib/physics/ascent/ascent-physics.ts`, `src/lib/physics/descent/descent-profile-registry.ts`, `src/lib/orbital/earth-orbit-registry.ts`, `src/routes/fly/+page.svelte`
@@ -16,7 +16,7 @@ was also lost. Flight 5 (13 Oct 2024, Booster 12 and Ship 30) is the only catch 
 completed its flight: a suborbital coast of about -15 x 212 km x 26.2 degrees, belly-first
 re-entry over the Indian Ocean, a landing flip and a controlled splashdown 1 h 5 m after launch.
 The sources, SpaceX's timeline as Wikipedia relays it and JSR 838, are in
-`docs/wip/2026-11-22-starship-flight-5-sourced.md`.
+`docs/research/sources/2026-11-22-starship-flight-5-sourced.md`.
 
 ## Options
 

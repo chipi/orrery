@@ -125,7 +125,7 @@
     color: var(--color-text-label);
   }
   .preview {
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-size: 13px;
     line-height: 1.55;
     color: rgba(255, 255, 255, 0.78);

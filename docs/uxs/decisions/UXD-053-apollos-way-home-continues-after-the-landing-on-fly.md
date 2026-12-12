@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; unit tests and dev-server screenshots, see Verification; production build, docker-e2e, a real GPU and the e2e on both projects not run, see Not done)
 - **Date**: 2026-11-24 (proposed) · 2026-11-24 (decided)
-- **Decider**: the operator, 2026-11-24, in the way-home plan (`docs/wip/2026-11-24-apollo-way-home-plan.md`, "Flow agreed with the operator"). The operator chose: (a) a Continue button, not auto-play; (b) the `/moon` hand-off kept beside it; (c) the same chain for every Apollo landing with the camera varied per mission; (d) time compressed, with the real GET shown. A lead agent worked out the scene, the act wiring and the sourced figures.
+- **Decider**: the operator, 2026-11-24, in the way-home plan (the apollo way home plan, "Flow agreed with the operator"). The operator chose: (a) a Continue button, not auto-play; (b) the `/moon` hand-off kept beside it; (c) the same chain for every Apollo landing with the camera varied per mission; (d) time compressed, with the real GET shown. A lead agent worked out the scene, the act wiring and the sourced figures.
 - **Answers**: the operator's wish of 2026-11-24 ("after an Apollo lunar landing, the flight continues: LM ascent, docking with the CSM, LM jettison, trans-Earth injection, the coast home, re-entry and splashdown")
 - **Builds on**: [UXD-042](UXD-042-plan-to-fly-handoff-grouped-destinations-and-the-journey-bar.md) (the `/fly` to `/moon` hand-off), [UXD-051](UXD-051-starship-flight-5-the-ships-return-on-fly.md) (a return to Earth with a splashdown recovery card), RFC-034 §13 (the Earth-return bookend)
 - **Changes**: [UXS-003](../UXS-003.md) (The way home), `05_Design_System.md` §5.12, TA.md (`/fly` descent act, the way home, the landing day), [IA](../IA.md) §surfaces (`/fly`), `src/lib/three/README.md`, `src/lib/three/fly-return-scene.ts`, `src/lib/components/ReturnScene.svelte`, `src/lib/fly/return-profile.ts`, `src/lib/fly/flight-phase-controller.ts`, `src/lib/fly-mission-apply.ts`, `src/routes/fly/+page.svelte`, `static/data/return-profiles/`, `static/data/descent-profiles/apollo*-splashdown.json`
@@ -96,6 +96,6 @@ reviewed in 13 locales.
 - Production build, docker-e2e, the e2e on both projects and a real GPU were not run.
 - Apollo 12's hard splashdown (about 15 g, the camera that hit Bean), its tip-over, and Apollo
   14's fouled main have no per-profile shake or post-splash attitude; Apollo 15's deflating main
-  is drawn but the camera does not show the collapse (`docs/wip/2026-11-21-0.9.12-plan.md`, B1).
+  is drawn but the camera does not show the collapse (the 0.9.12 plan, B1).
 - Rendezvous ranges, directions and the ascent path are not to scale.
 - The entry's first pulse is above the flown figure (the recorded model limit above).

@@ -38,5 +38,11 @@
   "models-ref-commons": "维基共享资源上的飞行硬件、试验件和博物馆复制品照片，用于校正着陆器、巡视器和返回舱模型的外形与布局。未复制任何照片；模型是我们自己的几何体。",
   "magellanic-eclipsing-binaries": "由晚型食双星测得的大麦哲伦云（49.59 kpc）和小麦哲伦云（62.44 kpc）的距离，用于这两个星系及其中的星团和星云（剑鱼座30、NGC 2014/2020、NGC 346、NGC 602）。",
   "wan2014-yutu-traverse": "嫦娥三号任务团队对玉兔号月球车17个站点（N0101 至 N0209）的定位，截至2014年1月16日；着陆器和各站点从图5（米制网格，10 米比例尺）数字化，绘制在月面视图上。",
-  "vadawale2024-pragyan-stops": "Chandrayaan-3 团队绘制的地图：Vikram 着陆器周围 Pragyan 月球车的23个 APXS 观测点，带经纬度坐标轴；各观测点从图1c数字化，绘制在月面视图上。"
+  "vadawale2024-pragyan-stops": "Chandrayaan-3 团队绘制的地图：Vikram 着陆器周围 Pragyan 月球车的23个 APXS 观测点，带经纬度坐标轴；各观测点从图1c数字化，绘制在月面视图上。",
+  "nasa-imagine-scales": "/explore 比例面板中显示的两个层级的尺度：银河系（宽约 10 万光年，30 kpc）以及本超星系团，即室女座超星系团（约 1 亿光年）。这些是边缘模糊的结构的尺度；采用其他定义会得到更大或更小的数值。",
+  "milky-way-bar-wegg-2015": "银河系示意图中的棒：半长约 5 kpc（双成分棒为 5.0 ± 0.2 kpc），长棒与太阳—银心连线成 28 至 33 度夹角（核球为 27 ± 2 度，Wegg & Gerhard 2013）。场景绘出具有代表性的 27 度、4.4 kpc；旋臂是程序化模型，而不是实测地图。",
+  "milky-way-bar-lucey-2023": "示意图中棒半长范围的较短一端：约 3.5 kpc，来自 APOGEE DR17 与 Gaia eDR3 中约 21 万颗恒星的轨道；棒的末端有延伸至 4.8 kpc 的恒星密度超出区。其他方法最大可得约 5 kpc（Wegg et al. 2015）。",
+  "local-volume-distance-papers": "/explore 中本星系板、室女座超星系团和拉尼亚凯亚各层级里的星系群与星系团所依据的已发表距离（红巨星分支顶端、表面亮度涨落和红移距离，每个结构一篇论文），以及定义本星系板并给出其大小（宽约 10 Mpc，McCall 2014）的论文和关于本超星系团的论文。名称和类型来自 NASA/IPAC NED；每个层级的布局均为手绘。",
+  "laniakea-tully-2014": "拉尼亚凯亚层级：把超星系团定义为共同流动的吸引盆地，其大小（直径 12,000 km/s，约 160 Mpc）、名称和焦点（巨引源），均来自 Cosmicflows-2 的速度场。层级内的位置为手绘。",
+  "cosmic-web-structure-papers": "/explore 宇宙网层级中各结构所依据的论文：Sloan Great Wall（Gott et al. 2005，中位距离 310 Mpc）、Shapley Concentration（Proust et al. 2006）、Horologium-Reticulum Supercluster（Fleenor et al. 2005）和 Boötes Void（Kirshner et al. 1981）。该层级是手绘的网络拓扑示意图，而不是地图；只从论文中取用了大致距离。其他结构的名称来自 NASA/IPAC NED。"
 }

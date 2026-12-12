@@ -38,5 +38,12 @@
       "type": "info"
     }
   ],
-  "vehicle_stage": "Oberstufen IUS + PAM-S"
+  "vehicle_stage": "Oberstufen IUS + PAM-S",
+  "flight_events": [
+    {
+      "met": 2034.0088,
+      "label": "Durch den Schweif des Kometen Hyakutake",
+      "description": "1996-05-01. Ulysses flog zufällig durch den Schweif des Kometen Hyakutake: der längste jemals gemessene Kometenschweif."
+    }
+  ]
 }

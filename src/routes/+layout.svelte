@@ -19,6 +19,7 @@
   import { gyro } from '$lib/sensory/device-orientation';
   import '$lib/styles/app.css';
   import Nav from '$lib/components/Nav.svelte';
+  import RouteGlyphDefs from '$lib/components/RouteGlyphDefs.svelte';
   import LanguageSuggestion from '$lib/components/LanguageSuggestion.svelte';
   import CommandPalette from '$lib/components/CommandPalette.svelte';
   import { immersiveMode } from '$lib/immersive-mode.svelte';
@@ -55,28 +56,6 @@
   // Global command palette (RFC-031 S5) — Cmd/Ctrl-K jump-to-anything. Route
   // destinations; labels reuse the nav strings so they stay localised. The
   // TV/keyboard escape hatch that beats D-pad-ing across long lists.
-  let footerMoreOpen = $state(false);
-  // The full link strip is ~720 px wide: compact (More button) below 1000 px, and
-  // below 1450 px on the scene routes (/explore has the time dock, to 542 px; the floating A–Z
-  // tab that once shared this rule is gone — whether /moon /mars /venus still need it is unmeasured).
-  let narrow1000 = $state(false);
-  let narrowExplore = $state(false);
-
-  onMount(() => {
-    const q1 = window.matchMedia('(max-width: 1000px)');
-    const q2 = window.matchMedia('(max-width: 1450px)');
-    const sync = () => {
-      narrow1000 = q1.matches;
-      narrowExplore = q2.matches;
-    };
-    sync();
-    q1.addEventListener('change', sync);
-    q2.addEventListener('change', sync);
-    return () => {
-      q1.removeEventListener('change', sync);
-      q2.removeEventListener('change', sync);
-    };
-  });
   let commandOpen = $state(false);
   let commandItems = $derived([
     { id: 'home', label: m.nav_home(), href: '/', keywords: 'landing start' },
@@ -137,12 +116,10 @@
   // every URL points at the production origin. Emitted in every locale's copy
   // of the page → the hreflang set is reciprocal.
   let seoRoute = $derived(canonicalRoute(page.url.pathname, base));
-  // Scene routes whose bottom-left HUD (dock, legend) crowds the full strip: it goes
-  // compact (More button) below 1450 px.
-  const COMPACT_FOOTER_ROUTES = ['/explore', '/mars', '/moon', '/venus'];
-  // The full-screen scenes keep the floating strip (there is no page end to put it at). Every other
-  // page ends with it in the flow, so it never covers content as the page scrolls under it
-  // (operator 2026-11-25, F2; UXS-013 amendment).
+  // The full-screen scenes and the pane pages (/science) have no footer at all (UXD-041): their
+  // footer links live in the top bar's More menu and the phone drawer (Nav.svelte). Every other
+  // page ends with the link strip in the flow, so it never covers content as the page scrolls
+  // under it (operator 2026-11-25, F2; UXS-013 amendment).
   const SCENE_FOOTER_ROUTES = [
     '/explore',
     '/worlds',
@@ -158,15 +135,12 @@
     '/fly',
     '/plan',
   ];
-  // Pages that scroll inside their own full-height pane (the /science layout): the window never
-  // scrolls, so an in-flow strip would sit below the fold behind a second scroll. They float it.
+  // Pages that scroll inside their own full-height pane (the /science layout): no page end to put a
+  // strip at.
   const PANE_FOOTER_PREFIXES = ['/science'];
-  let footerInFlow = $derived(
+  let showFooter = $derived(
     !SCENE_FOOTER_ROUTES.includes(seoRoute) &&
       !PANE_FOOTER_PREFIXES.some((p) => seoRoute === p || seoRoute.startsWith(`${p}/`)),
-  );
-  let footerCompact = $derived(
-    !footerInFlow && (narrow1000 || (narrowExplore && COMPACT_FOOTER_ROUTES.includes(seoRoute))),
   );
   let canonicalHref = $derived(canonicalUrl(seoRoute, activeLocale));
   // Card share stubs (#547, /c/*) and the OAuth callback are en-US-only pages
@@ -588,6 +562,9 @@
 {#key activeLocale}
   <!-- Keyboard / screen-reader users jump past the nav (WCAG 2.4.1); visible on focus only. -->
   <a class="skip-link" href="#main-content">{m.skip_to_content()}</a>
+  <!-- The route glyphs' gradients (url(#ic-*)), once for the whole site: the nav draws route
+       glyphs on every page, the home grid and section hubs on theirs. -->
+  <RouteGlyphDefs />
   <Nav />
   <LanguageSuggestion />
   <CommandPalette items={commandItems} open={commandOpen} onClose={() => (commandOpen = false)} />
@@ -597,48 +574,39 @@
   <main id="main-content" tabindex="-1">
     {@render children?.()}
   </main>
-  <footer
-    class="site-footer"
-    class:in-flow={footerInFlow}
-    class:immersive-hidden={immersiveMode.active}
-    class:more-open={footerMoreOpen}
-    aria-label={m.footer_aria()}
-  >
-    <nav
-      class="footer-menu"
-      class:compact={footerCompact}
-      class:more-open={footerMoreOpen}
-      aria-label={m.footer_links_aria()}
-      onkeydown={(e) => {
-        if (e.key === 'Escape') footerMoreOpen = false;
-      }}
-      onfocusout={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) footerMoreOpen = false;
-      }}
+  {#if showFooter}
+    <footer
+      class="site-footer"
+      class:immersive-hidden={immersiveMode.active}
+      aria-label={m.footer_aria()}
     >
-      <div class="footer-links" id="footer-links">
-        <a class="footer-link" href={localHref(`/explore/hub`)}>{m.nav_group_explore()}</a>
-        <span class="footer-sep" aria-hidden="true">|</span>
-        <a class="footer-link" href={localHref(`/worlds`)}>{m.nav_group_worlds()}</a>
-        <span class="footer-sep" aria-hidden="true">|</span>
-        <a class="footer-link" href={localHref(`/catalog`)}>{m.nav_catalog()}</a>
-        <span class="footer-sep" aria-hidden="true">|</span>
-        <a class="footer-link" href={localHref(`/learn`)}>{m.nav_learn()}</a>
-        <span class="footer-sep" aria-hidden="true">|</span>
-        <a class="footer-link" href="{base}{localizeHref('/gallery')}"
-          >{m.layout_footer_gallery()}</a
-        >
-        <span class="footer-sep" aria-hidden="true">|</span>
-        <a class="footer-link" href={localHref(`/credits`)}>{m.layout_footer_credits()}</a>
-        <span class="footer-sep" aria-hidden="true">|</span>
-        <a class="footer-link" href={localHref(`/colophon`)}>{m.layout_footer_colophon()}</a>
-        <span class="footer-sep" aria-hidden="true">|</span>
-        <a class="footer-link" href={localHref(`/library`)}>{m.layout_footer_library()}</a>
-        <span class="footer-sep" aria-hidden="true">|</span>
-        <a class="footer-link" href={localHref(`/science/glossary`)}>{m.layout_footer_glossary()}</a
-        >
-        <span class="footer-sep" aria-hidden="true">|</span>
-        <!-- ABOUT is a hover-only group: not itself a link, just a label.
+      <nav class="footer-menu" aria-label={m.footer_links_aria()}>
+        <div class="footer-links" id="footer-links">
+          <a class="footer-link" href={localHref(`/explore/hub`)}>{m.nav_group_explore()}</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a class="footer-link" href={localHref(`/worlds`)}>{m.nav_group_worlds()}</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a class="footer-link" href={localHref(`/stations`)}>{m.nav_group_stations()}</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a class="footer-link" href={localHref(`/catalog`)}>{m.nav_catalog()}</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a class="footer-link" href={localHref(`/learn`)}>{m.nav_learn()}</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a class="footer-link" href="{base}{localizeHref('/gallery')}"
+            >{m.layout_footer_gallery()}</a
+          >
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a class="footer-link" href={localHref(`/credits`)}>{m.layout_footer_credits()}</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a class="footer-link" href={localHref(`/colophon`)}>{m.layout_footer_colophon()}</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a class="footer-link" href={localHref(`/library`)}>{m.layout_footer_library()}</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a class="footer-link" href={localHref(`/science/glossary`)}
+            >{m.layout_footer_glossary()}</a
+          >
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <!-- ABOUT is a hover-only group: not itself a link, just a label.
            The submenu (LICENSE + README) sits in a popover ABOVE the
            label; reveals on hover/focus-within (2026-06-15 user
            direction: "let's add about section in footer and move
@@ -648,55 +616,51 @@
            does the same what those options do now"). Designed to
            grow as more about-style items land (imprint, privacy, …)
            without re-flowing the inline footer strip. -->
-        <span class="footer-about-group">
-          <span class="footer-about-label" aria-haspopup="menu">{m.layout_footer_about()}</span>
-          <ul class="footer-about-menu" role="menu" aria-label={m.footer_about_aria()}>
-            <li role="none">
-              <a class="footer-link footer-link-extra" href={localHref(`/privacy`)} role="menuitem"
-                >{m.layout_footer_privacy()}</a
-              >
-            </li>
-            <li role="none">
-              <a
-                class="footer-link footer-link-extra"
-                href="https://github.com/chipi/orrery/blob/main/LICENSE"
-                target="_blank"
-                rel="noopener noreferrer external"
-                hreflang="en"
-                role="menuitem">{m.layout_footer_license()}</a
-              >
-            </li>
-            <li role="none">
-              <a
-                class="footer-link footer-link-extra"
-                href="https://github.com/chipi/orrery#readme"
-                target="_blank"
-                rel="noopener noreferrer external"
-                hreflang="en"
-                role="menuitem">{m.layout_footer_readme()}</a
-              >
-            </li>
-          </ul>
-        </span>
-        <span class="footer-sep" aria-hidden="true">|</span>
-        <a
-          class="footer-link footer-version"
-          href="https://github.com/chipi/orrery/blob/main/CHANGELOG.md"
-          target="_blank"
-          rel="noopener noreferrer external"
-          title="{m.version_info_title()}: v{displayVersion} · {__BUILD_DATE__}"
-          hreflang="en">v{displayVersion}</a
-        >
-      </div>
-      <button
-        type="button"
-        class="footer-more-btn"
-        aria-expanded={footerMoreOpen}
-        aria-controls="footer-links"
-        onclick={() => (footerMoreOpen = !footerMoreOpen)}>{m.layout_footer_more()}</button
-      >
-    </nav>
-  </footer>
+          <span class="footer-about-group">
+            <span class="footer-about-label" aria-haspopup="menu">{m.layout_footer_about()}</span>
+            <ul class="footer-about-menu" role="menu" aria-label={m.footer_about_aria()}>
+              <li role="none">
+                <a
+                  class="footer-link footer-link-extra"
+                  href={localHref(`/privacy`)}
+                  role="menuitem">{m.layout_footer_privacy()}</a
+                >
+              </li>
+              <li role="none">
+                <a
+                  class="footer-link footer-link-extra"
+                  href="https://github.com/chipi/orrery/blob/main/LICENSE"
+                  target="_blank"
+                  rel="noopener noreferrer external"
+                  hreflang="en"
+                  role="menuitem">{m.layout_footer_license()}</a
+                >
+              </li>
+              <li role="none">
+                <a
+                  class="footer-link footer-link-extra"
+                  href="https://github.com/chipi/orrery#readme"
+                  target="_blank"
+                  rel="noopener noreferrer external"
+                  hreflang="en"
+                  role="menuitem">{m.layout_footer_readme()}</a
+                >
+              </li>
+            </ul>
+          </span>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a
+            class="footer-link footer-version"
+            href="https://github.com/chipi/orrery/blob/main/CHANGELOG.md"
+            target="_blank"
+            rel="noopener noreferrer external"
+            title="{m.version_info_title()}: v{displayVersion} · {__BUILD_DATE__}"
+            hreflang="en">v{displayVersion}</a
+          >
+        </div>
+      </nav>
+    </footer>
+  {/if}
 {/key}
 
 <style>
@@ -740,54 +704,18 @@
     -webkit-touch-callout: none;
     user-select: none;
   }
-  /* Persistent footer link strip — always visible at the
-   * bottom-trailing corner so the bill of materials is one click
-   * away from every screen, including the full-bleed 3D routes.
-   * Designed as a small-footprint text strip (à la most marketing
-   * sites) so additional links (Imprint, Privacy, About, …) can
-   * grow inline without becoming a heavy chrome element.
-   *
-   * Sits above the 30-z-index bottom-sheet / drawer panels but
-   * below the lightbox overlay (z-index 100). Logical inset
-   * (inset-inline-end) mirrors for RTL locales. */
+  /* The footer link strip ends a text page, in the flow, right-aligned (start-aligned in RTL), and
+   * wraps in a narrow window. The full-screen scenes have none (UXD-041; their links are in the
+   * top bar's More menu). Touch has none either: the nav drawer carries the links. */
   .site-footer {
-    position: fixed;
-    bottom: max(6px, env(safe-area-inset-bottom));
-    inset-inline-end: 10px;
-    z-index: 35;
-    pointer-events: none;
-  }
-  /* A content page: the strip ends the page, right-aligned (start-aligned in RTL), and wraps in a
-     narrow window instead of folding into a More popover. */
-  .site-footer.in-flow {
-    position: static;
     display: flex;
     justify-content: flex-end;
     padding: 32px 10px max(10px, env(safe-area-inset-bottom));
   }
-  .site-footer.in-flow .footer-menu {
+  .site-footer .footer-menu {
     flex-wrap: wrap;
     row-gap: 2px;
   }
-  /* An open More popover must out-stack the explore time dock (z-index 40). */
-  .site-footer.more-open {
-    z-index: 60;
-  }
-  /* A narrow window with a mouse: an open detail panel (Panel.svelte, z 30) is as wide as the
-     window, so the strip and its More popover sit under it rather than over its lower corner. Only
-     while a panel is open; the strip does not move. Wider, the drawer is clear of the strip's
-     dock rules (footer-dock.spec); touch has no footer. */
-  @media (hover: hover) and (pointer: fine) and (max-width: 600px) {
-    :global(html:has(aside.panel:not(.covered))) .site-footer,
-    :global(html:has(aside.panel:not(.covered))) .site-footer.more-open {
-      z-index: 25;
-    }
-  }
-  /* Touch: the floating footer is hidden entirely — its links move into the
-     nav hamburger drawer as a bottom section (see Nav.svelte). This frees the
-     whole bottom edge for each route's drawer buttons instead of the strip
-     competing for the bottom-right corner (2026-07 user direction). Desktop
-     keeps the floating strip. (Supersedes the older immersive-only hide.) */
   :global(html[data-touch]) .site-footer {
     display: none;
   }
@@ -920,110 +848,8 @@
     padding: 0;
     text-align: center;
   }
-  /* On narrow viewports the footer pill stays compact. LICENSE +
-     README used to render inline (with .footer-link-extra hiding on
-     mobile) but now live inside the ABOUT popover, so they're only
-     visible when the user explicitly opens it. The .footer-sep-extra
-     class is no longer used (the popover replaces the inline
-     separators) — drops out naturally. */
-
-  /* Wide windows: the links are one inline strip (the wrapper adds no box)
-     and the More button is not shown. */
+  /* The links are one inline strip (the wrapper adds no box). */
   .footer-links {
     display: contents;
-  }
-  .footer-more-btn {
-    display: none;
-  }
-  /* Compact strip (JS class, see footerCompact): windows narrower than the full strip (about 720 px) whose bottom edge also
-     carries /explore's dock (to 542 px) and scale panel: the strip is ONE short
-     line, a More button, and the 13 links open in a popover above it. The button's
-     hit area is stretched to 44 px by ::after without making the strip taller. */
-  .footer-menu.compact {
-    position: relative;
-    flex-wrap: nowrap;
-  }
-  .footer-menu.compact .footer-more-btn {
-    display: inline-flex;
-    align-items: center;
-    position: relative;
-    pointer-events: auto;
-    margin: 0;
-    padding: 2px 4px;
-    background: none;
-    border: 0;
-    font-family: var(--font-mono, 'Space Mono', monospace);
-    font-size: var(--size-label);
-    letter-spacing: 0.5px;
-    color: rgba(255, 255, 255, 0.6);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-    cursor: pointer;
-  }
-  .footer-menu.compact .footer-more-btn::after {
-    content: '';
-    position: absolute;
-    inset: -15px -8px;
-  }
-  .footer-menu.compact .footer-more-btn:hover,
-  .footer-menu.compact .footer-more-btn:focus-visible,
-  .footer-menu.compact.more-open .footer-more-btn {
-    color: var(--color-state);
-    outline: none;
-  }
-  .footer-menu.compact .footer-more-btn:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .footer-menu.compact .footer-links {
-    display: none;
-  }
-  .footer-menu.compact.more-open .footer-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    position: absolute;
-    inset-inline-end: 0;
-    bottom: calc(100% + 4px);
-    max-height: calc(100vh - 76px);
-    overflow-y: auto;
-    padding: 6px 12px;
-    white-space: nowrap;
-    background: rgba(4, 4, 12, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 4px;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-  }
-  .footer-menu.compact .footer-links .footer-sep,
-  .footer-menu.compact .footer-links .footer-about-label,
-  .footer-menu.compact .footer-links .footer-about-menu::after {
-    display: none;
-  }
-  .footer-menu.compact .footer-links .footer-about-group {
-    display: contents;
-  }
-  .footer-menu.compact .footer-links .footer-about-menu {
-    display: contents;
-    pointer-events: auto;
-    padding: 0;
-    gap: 0;
-    background: none;
-    border: 0;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  .footer-menu.compact .footer-links .footer-about-menu li {
-    text-align: start;
-    line-height: 1.2;
-    font-size: var(--size-label);
-    display: flex;
-  }
-  .footer-menu.compact .footer-links .footer-about-menu .footer-link-extra {
-    pointer-events: auto;
-  }
-  .footer-menu.compact .footer-links .footer-link {
-    padding: 1px 0;
-    line-height: 1.2;
   }
 </style>

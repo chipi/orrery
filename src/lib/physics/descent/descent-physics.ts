@@ -38,10 +38,23 @@ import {
 import { ATM_PROFILE, interpAtm } from './descent-atmosphere-tables';
 // Powered-descent throttle law now lives in the kernel SYSTEMS layer (ADR-087).
 import { poweredDescentThrottle } from '../systems/powered-descent';
+// Entry range control (the bank solve and the lift-up hold) lives there too (ADR-087, 2026-12-09).
+import {
+  entryLiftHeld,
+  holdsLiftUpThroughPulse,
+  RANGE_CONTROL,
+  solveRangeControlBank,
+  type EntryGuidanceMode,
+} from '../systems/entry-guidance';
+// The Apollo CMC's closed-loop entry (ADR-104).
+import {
+  CMC_ENTRY,
+  CMC_UNITS,
+  createApolloEntryComputer,
+  type CmcEntryPhase,
+} from '../systems/apollo-entry-guidance';
 
 const DEG2RAD = Math.PI / 180;
-/** Above this entry speed (m/s) an Earth entry is a lunar return (~11 km/s), not a LEO one (~7.8). */
-const LUNAR_RETURN_ENTRY_MS = 9_000;
 
 // ─── Types ──────────────────────────────────────────────────────────
 
@@ -253,10 +266,16 @@ export interface DescentProfile {
    * Guided-entry target downrange (km) from the entry interface to touchdown. When set (with a
    * positive L/D), `integrateGuidedDescent` SOLVES the constant bank angle that lands the capsule
    * here — the real Apollo/Orion/Soyuz range-control job, the same range-target → commanded-bank
-   * PRINCIPLE the Lab entry-steering lesson teaches (the Lab uses its own `solveEntryBankForRange`;
-   * this app path is a separate solver — reconcile per ADR-088 Phase 0d). Absent = full lift-up.
+   * PRINCIPLE the Lab entry lessons teach, with the same solver (ADR-088 Phase 0d). Absent = full
+   * lift-up.
    */
   targetDownrangeKm?: number;
+  /** Fly the entry on the Apollo CMC's closed-loop guidance (ADR-104): the computer steers to
+   *  `targetDownrangeKm` every 2 s from what it senses, instead of flying one pre-solved bank. */
+  entryGuidance?: 'apollo-cmc';
+  /** Whose names the HUD gives the CMC's programs on a skip entry (ADR-105): Orion's PredGuid
+   *  phases or Chang'e's skip phases. The guidance flown is the same; only the names change. */
+  entryComputerNames?: 'orion' | 'change';
   /**
    * Integrate the flight-path angle (2-DOF) for a non-lifting super-circular entry too. A real
    * ballistic Mars entry at its true 12–16° flattens as it sheds speed (the curvature term
@@ -318,7 +337,34 @@ export interface DescentState {
   flightPathAngleDeg: number;
   /** Ground distance flown from the entry interface (km) — the entry ground track. */
   downrangeKm: number;
+  /** Which flight computer flew this instant (systems/): absent when none does. */
+  guidanceMode?: DescentGuidanceMode;
+  /** The Apollo CMC's commanded roll (deg from lift-up, positive lifts right): closed-loop entries. */
+  entryRollDeg?: number;
 }
+
+/** The landing throttle (`powered-descent`), or the entry computer's hold or bank. */
+export type DescentGuidanceMode = EntryGuidanceMode | CmcGuidanceMode | 'throttle';
+
+/** The Apollo CMC's programs past the initial roll (which reads as the lift-up hold). */
+export type CmcGuidanceMode = 'constant-drag' | 'upcontrol' | 'kepler' | 'final';
+
+/**
+ * The CM's roll angular acceleration (deg/s²): "approximately 5.0 degrees per second squared, as
+ * expected from preflight data" (Apollo 10 entry postflight analysis, MSC-00126 Supp. 10 §3.1.2).
+ * No roll-rate limit is sourced, so none is modelled.
+ */
+const CM_ROLL_ACCEL_DPS2 = 5;
+
+const CMC_MODE: Record<CmcEntryPhase, EntryGuidanceMode | CmcGuidanceMode> = {
+  'pre-entry': 'lift-up',
+  'initial-roll': 'lift-up',
+  'constant-drag': 'constant-drag',
+  upcontrol: 'upcontrol',
+  kepler: 'kepler',
+  final: 'final',
+  'steering-off': 'final',
+};
 
 /** A discrete descent beat. */
 export interface DescentEvent {
@@ -423,6 +469,15 @@ export interface DescentOptions {
    *  commanded bank (Apollo's lunar-return entry guidance). Set by the range-control solve for a
    *  lunar-return entry; an orbital-speed entry banks from the entry interface on. */
   holdLiftUpThroughPulse?: boolean;
+  /** Guided entry only: fly the Apollo CMC's closed loop (ADR-104). Set for `entryGuidance`. */
+  closedLoopEntry?: boolean;
+  /** Let a lift-free capsule climb back out on its 2-DOF arc (a super-circular ballistic entry that
+   *  is too shallow skips out, with no lift involved), with the same skip bookkeeping as a lifting
+   *  one. Opt-in, for the Lab's entry corridor; no flight sets it, so /fly keeps the γ floor. */
+  liftFreeLoft?: boolean;
+  /** End the run with the entry: when the first phase ends (chute deploy) or at the first skip-out.
+   *  For the Lab's entry sweeps, which read only the entry. */
+  stopAtEntryEnd?: boolean;
 }
 
 /** Default flight-path angle (deg below horizontal) for a phase. */
@@ -527,6 +582,8 @@ export function integrateDescent(
   let gammaRad = gammaDegFor(profile.phases[0], profile) * DEG2RAD;
   const liftBonus = profile.liftToDragRatio ?? 0;
   const hasLift = liftBonus > 0;
+  // may the capsule climb (γ < 0) and skip: a lifting one always; a lift-free one only on request
+  const canLoft = hasLift || opts.liftFreeLoft === true;
   const bodyRadiusM = R_BODY_M[body];
   const muBody = MU_BODY_M3_S2[body];
   // 2-DOF γ integration (#419) is enabled for SUB-CIRCULAR (orbital-decay) reentry — the
@@ -546,6 +603,7 @@ export function integrateDescent(
   let skipArmed = false; // true once the capsule has descended into the atmosphere (below SKIP_ALT_M)
   let lofted = false;
   let coastEnergy: number | null = null; // specific orbital energy held during the vacuum coast
+  let stoppedEarly = false; // opts.stopAtEntryEnd ended the run before the ground
   // Drag-area a phase inflates FROM (the previous phase's Cd·A). A chute/aeroshell
   // deploy is not instantaneous — it inflates over ~INFLATION_S, so the effective
   // Cd·A ramps up smoothly instead of applying full area at deploy velocity (which
@@ -563,6 +621,26 @@ export function integrateDescent(
   let curThrustN = 0;
   let curDragN = 0;
   let curDecelG = 0;
+  // Which flight computer flies this step (systems/): none, the landing throttle, or the entry
+  // computer's lift-up hold or range-control bank (a guided entry only).
+  let curMode: DescentGuidanceMode | undefined;
+  const guidedEntry = opts.entryBankCos !== undefined;
+  // The Apollo CMC (ADR-104): it senses every 2 s and commands a roll; between cycles the roll is
+  // held. Its lateral channel needs a crossrange, so a closed-loop entry also carries a heading and
+  // a lateral offset (small-angle, flat: the target is taken to lie in the entry plane).
+  const cmc =
+    opts.closedLoopEntry === true && profile.targetDownrangeKm != null && liftBonus > 0
+      ? createApolloEntryComputer(liftBonus)
+      : null;
+  let nextCmcT = 0;
+  let cmcRollDeg = 0;
+  // The capsule's actual roll chases the command at the roll jets' angular acceleration.
+  let rollDeg = 0;
+  let rollRateDps = 0;
+  let cmcMode: DescentGuidanceMode = 'lift-up';
+  let headingRad = 0;
+  let lateralM = 0;
+  let latAccel = 0;
 
   const states: DescentState[] = [];
   const events: DescentEvent[] = [];
@@ -591,6 +669,8 @@ export function integrateDescent(
       propRemainingKg: Number.isFinite(propTotal) ? Math.max(0, propTotal - propUsed) : Infinity,
       flightPathAngleDeg: gammaRad / DEG2RAD,
       downrangeKm: downrange / 1000,
+      guidanceMode: curMode,
+      ...(cmc ? { entryRollDeg: cmcRollDeg } : {}),
     };
   };
 
@@ -643,7 +723,9 @@ export function integrateDescent(
     }
     const drag = 0.5 * rho * v * v * cdA;
 
+    curMode = undefined;
     if (isGuidedPhase(phase.kind)) {
+      curMode = 'throttle';
       // Throttle-guided controlled descent — the kernel SYSTEMS powered-descent controller
       // (ADR-087) runs the descent-rate schedule + rate limit; the integrator just applies its
       // command. Same controller the /fly descent sim and the Lab powered-descent lesson use.
@@ -723,10 +805,41 @@ export function integrateDescent(
         // the chute γ still integrates as a ballistic falling body, just with no lift term.
         const isLiftingBody =
           phase.kind === 'ballistic_entry' || phase.kind === 'aeroshell_descent';
-        // A lunar-return entry holds lift up until its first deceleration pulse is past, then flies
-        // the commanded bank (Apollo's entry guidance); an orbital-speed entry banks from the start.
-        const pulsePast = peakDecel.g > 2 && curDecelG < peakDecel.g * 0.9;
-        const bankCos = holdLiftUp && !pulsePast ? 1 : entryBankCos;
+        // The entry computer: lift held up through a lunar return's first pulse, then the bank.
+        const held = entryLiftHeld(holdLiftUp, peakDecel.g, curDecelG);
+        let bankCos = held ? 1 : entryBankCos;
+        if (guidedEntry && isLiftingBody && !cmc) curMode = held ? 'lift-up' : 'range';
+        latAccel = 0;
+        if (cmc && isLiftingBody) {
+          if (t >= nextCmcT) {
+            nextCmcT += CMC_ENTRY.cycleS;
+            const ftS = 1 / 0.3048;
+            const xToGoM = (profile.targetDownrangeKm ?? 0) * 1000 - downrange;
+            // The target's offset right of the trajectory plane (m), then as the CMC's LATANG.
+            const rightM = -lateralM * Math.cos(headingRad) - xToGoM * Math.sin(headingRad);
+            const cmd = cmc.step({
+              vFps: v * ftS,
+              rdotFps: -v * sinG * ftS,
+              // The PIPAs sense the whole aerodynamic acceleration, lift with drag.
+              dFps2: (effDrag / Math.max(1, mass)) * Math.hypot(1, liftBonus) * ftS,
+              rangeToGoNmi: (xToGoM / bodyRadiusM) * CMC_UNITS.NMI_PER_RAD,
+              latAngRad: -rightM / bodyRadiusM,
+            });
+            cmcRollDeg = cmd.rollDeg;
+            cmcMode = CMC_MODE[cmd.phase];
+          }
+          curMode = cmcMode;
+          const errDeg = ((((cmcRollDeg - rollDeg) % 360) + 540) % 360) - 180;
+          const wantDps = Math.sign(errDeg) * Math.sqrt(2 * CM_ROLL_ACCEL_DPS2 * Math.abs(errDeg));
+          const accel = Math.max(
+            -CM_ROLL_ACCEL_DPS2,
+            Math.min(CM_ROLL_ACCEL_DPS2, (wantDps - rollRateDps) / dt),
+          );
+          rollRateDps += accel * dt;
+          rollDeg = ((((rollDeg + rollRateDps * dt) % 360) + 540) % 360) - 180;
+          bankCos = Math.cos(rollDeg * DEG2RAD);
+          latAccel = (liftBonus * drag * Math.sin(rollDeg * DEG2RAD)) / Math.max(1, mass);
+        }
         const lift = isLiftingBody ? liftBonus * drag * bankCos : 0; // L = (L/D)·D, bank-scaled
         const dGammaDt =
           (g * cosG - lift / Math.max(1, mass) - (v * v * cosG) / (bodyRadiusM + h)) /
@@ -734,7 +847,7 @@ export function integrateDescent(
         gammaRad += dGammaDt * dt;
         // A LIFTING entry may loft (γ<0 = climbing back up) — that IS the super-circular skip
         // (ADR-089), so don't floor it. A non-lifting capsule can't fly upward: floor γ at ~0.1°.
-        if (!hasLift && gammaRad < 0.0017) gammaRad = 0.0017;
+        if (!canLoft && gammaRad < 0.0017) gammaRad = 0.0017;
         else if (gammaRad > Math.PI / 2) gammaRad = Math.PI / 2; // cap at vertical
       }
     }
@@ -745,6 +858,10 @@ export function integrateDescent(
 
     h += -v * sinG * dt;
     downrange += v * cosG * dt; // ground track advances with the horizontal velocity component
+    if (cmc) {
+      headingRad += (latAccel / Math.max(v * cosG, 1)) * dt;
+      lateralM += v * cosG * Math.sin(headingRad) * dt;
+    }
     t += dt;
 
     if (pending.length) firePlacedBeats();
@@ -756,13 +873,17 @@ export function integrateDescent(
     // skip_out and HOLD the conserved specific orbital energy (E = v²/2 − μ/r; gravity is
     // conservative) so explicit Euler doesn't drift the vacuum coast; on the downward crossing back
     // into the air we emit second_entry and re-arm for a possible further skip.
-    if (hasLift) {
+    if (canLoft) {
       const aboveSkip = h > SKIP_ALT_M;
       if (!aboveSkip) skipArmed = true; // has now touched the atmosphere → crossings are real
       if (skipArmed && aboveSkip) {
         if (!lofted) {
           lofted = true;
           pushEvent('skip_out');
+          if (opts.stopAtEntryEnd) {
+            stoppedEarly = true;
+            break;
+          }
           coastEnergy = (v * v) / 2 - muBody / (bodyRadiusM + h); // enter the vacuum coast
         } else if (coastEnergy !== null) {
           // Conserve energy: v = √(2·(E + μ/r)). Gravity is conservative, so the coast keeps E.
@@ -805,6 +926,10 @@ export function integrateDescent(
       phase.endTrigger.type !== 'ground' &&
       triggerMet(phase.endTrigger, h, v, t - phaseStartT, bodyAmbientPressurePa(h, body))
     ) {
+      if (opts.stopAtEntryEnd && phaseIndex === 0) {
+        stoppedEarly = true;
+        break;
+      }
       if (phaseIndex < profile.phases.length - 1) {
         // Remember the drag area we're leaving so the next phase inflates FROM it.
         deployFromCdA = phase.cdA ?? profile.entryCdA;
@@ -822,6 +947,7 @@ export function integrateDescent(
   const final = makeState();
   states.push(final);
   if (
+    !stoppedEarly &&
     !events.some(
       (e) => e.type === 'touchdown' || e.type === 'probe_signal_lost' || e.type === 'record_ends',
     )
@@ -856,51 +982,33 @@ export function integrateDescent(
 }
 
 /**
- * Guided range-control entry (#29 · ADR-088). The entry computer's real job: solve the constant
- * bank angle that lands a lifting capsule at its `targetDownrangeKm`, then fly that trajectory.
- * Downrange is monotone in the vertical lift fraction cos(bank) — full lift-up flies the farthest
- * (long shallow skim), lift-down digs in short — so a bisection converges without per-case tuning.
- * Same range-target → commanded-bank PRINCIPLE as the Lab's `solveEntryBankForRange`, but a
- * SEPARATE solver (this integrates the full EDL profile incl. chutes; the Lab one is standalone) —
- * the two are to be reconciled per ADR-088 Phase 0d.
- * If the target sits outside the reachable footprint it clamps to the nearest edge and flags it.
+ * Guided range-control entry (#29 · ADR-088): the entry computer (systems/entry-guidance) solves
+ * the constant bank that lands the capsule at its `targetDownrangeKm` by flying this integrator,
+ * then this flies that trajectory. The Lab's range-control card runs the same solve
+ * (`descent/capsule-entry`, ADR-088 Phase 0d).
  */
 function integrateGuidedDescent(profile: DescentProfile, opts: DescentOptions): DescentSummary {
-  const target = profile.targetDownrangeKm ?? 0;
-  const holdLiftUpThroughPulse = profile.entryState.velocityMs > LUNAR_RETURN_ENTRY_MS;
+  if (profile.entryGuidance === 'apollo-cmc') {
+    // Closed loop (ADR-104): one flight, steered as it goes; no bank is solved beforehand.
+    const r = integrateDescent(profile, { ...opts, entryBankCos: 1, closedLoopEntry: true });
+    const last = r.states.findLast((x) => x.entryRollDeg !== undefined);
+    const missKm = Math.abs(r.landingDownrangeKm - (profile.targetDownrangeKm ?? 0));
+    return {
+      ...r,
+      guidance: {
+        entryBankCos: Math.cos(((last?.entryRollDeg ?? 0) * Math.PI) / 180),
+        targetReachable: missKm <= RANGE_CONTROL.convergedKm,
+      },
+    };
+  }
+  const holdLiftUpThroughPulse = holdsLiftUpThroughPulse(profile.entryState.velocityMs);
   const run = (u: number): DescentSummary =>
     integrateDescent(profile, { ...opts, entryBankCos: u, holdLiftUpThroughPulse });
-  const rMinus = run(-1).landingDownrangeKm;
-  const rPlus = run(1).landingDownrangeKm;
-  const footLo = Math.min(rMinus, rPlus);
-  const footHi = Math.max(rMinus, rPlus);
-  // M4 guard — no steering authority. A profile that carries a `targetDownrangeKm` but has no
-  // effective lift (liftToDragRatio absent/0, or a SUPER-CIRCULAR arrival where the γ/lift
-  // integration is disabled — the Mars/lunar case, #29) has a ~zero-width footprint: bank does
-  // nothing. Don't pretend to guide it — fly the nominal descent and flag targetReachable=false.
-  const STEERABLE_KM = 20;
-  if (footHi - footLo < STEERABLE_KM) {
-    return { ...run(1), guidance: { entryBankCos: 1, targetReachable: false } };
-  }
-  const increasing = rPlus >= rMinus;
-  const reachable = target >= footLo && target <= footHi;
-  const clamped = Math.max(footLo, Math.min(footHi, target));
-  let lo = -1;
-  let hi = 1;
-  let mid = 0;
-  let res = run(0);
-  for (let i = 0; i < 28; i += 1) {
-    mid = (lo + hi) / 2;
-    res = run(mid);
-    if (res.landingDownrangeKm < clamped === increasing) lo = mid;
-    else hi = mid;
-  }
-  // M3 guard — residual check. The bisection ASSUMES range is monotone in cos(bank); if a future
-  // profile breaks that mid-curve the solve returns a wrong bank with no other symptom. Only claim
-  // the target was reached if we actually landed near it (a converged solve misses by ~0 km; a
-  // monotonicity break misses by hundreds). 50 km is well above convergence + the ±30 km test band.
-  const converged = Math.abs(res.landingDownrangeKm - clamped) <= 50;
-  return { ...res, guidance: { entryBankCos: mid, targetReachable: reachable && converged } };
+  const s = solveRangeControlBank(profile.targetDownrangeKm ?? 0, run);
+  return {
+    ...s.result,
+    guidance: { entryBankCos: s.entryBankCos, targetReachable: s.targetReachable },
+  };
 }
 
 /** The last hop of a bounce series (m): below this the ball reads as rolling. */
@@ -1075,5 +1183,10 @@ export function sampleDescentAt(states: DescentState[], t: number): DescentState
     propRemainingKg: lerp(a.propRemainingKg, b.propRemainingKg),
     flightPathAngleDeg: lerp(a.flightPathAngleDeg, b.flightPathAngleDeg),
     downrangeKm: lerp(a.downrangeKm, b.downrangeKm),
+    guidanceMode: f < 0.5 ? a.guidanceMode : b.guidanceMode,
+    // the nearer sample's roll: interpolating across ±180° would sweep through lift up
+    ...(a.entryRollDeg !== undefined
+      ? { entryRollDeg: f < 0.5 ? a.entryRollDeg : (b.entryRollDeg ?? a.entryRollDeg) }
+      : {}),
   };
 }

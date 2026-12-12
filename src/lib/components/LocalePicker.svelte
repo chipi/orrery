@@ -174,7 +174,7 @@
     color: var(--color-text);
     /* Match the nav wordmark / HUD aesthetic — Bebas Neue display
        face with wide letter-spacing reads as part of the same UI
-       family as the rest of the chrome (avoids the Crimson Pro
+       family as the rest of the chrome (avoids the reading
        italic that felt editorial-out-of-place in a control). */
     font-family: var(--font-display);
     font-size: 15px;

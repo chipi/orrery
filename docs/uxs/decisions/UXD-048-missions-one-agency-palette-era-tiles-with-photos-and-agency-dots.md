@@ -9,7 +9,7 @@
 
 ## Context
 
-The brief (`docs/wip/2026-11-13-slice-E3-brief.md`) counted three agency palettes, 7 of 13 agency colours under 3:1 on the page, and an era strip whose labels clipped (three of nine at 1356 px, ten at 724 px). Two prototype sheets on the real index (`docs/wip/2026-11-15-E3-prototypes.md`) measured options A (tiles), B (dot ruler) and C (repaired axis): only A kept every label inside its box in en, de and ar at 1440, 768 and 390.
+The brief counted three agency palettes, 7 of 13 agency colours under 3:1 on the page, and an era strip whose labels clipped (three of nine at 1356 px, ten at 724 px). Two prototype sheets on the real index measured options A (tiles), B (dot ruler) and C (repaired axis): only A kept every label inside its box in en, de and ar at 1440, 768 and 390.
 
 ## Decision
 

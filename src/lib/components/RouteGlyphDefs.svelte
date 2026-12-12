@@ -77,3 +77,12 @@
     </linearGradient>
   </defs>
 </svg>
+
+<style>
+  /* Out of the flow: mounted in the root layout before the nav, an inline 0x0 SVG still opens a
+     line box and pushes the nav down. */
+  .card-defs {
+    position: absolute;
+    overflow: hidden;
+  }
+</style>

@@ -1,6 +1,6 @@
 /**
  * Unified agency registry. Single source of truth for:
- *   - logo file lookup (used by /fleet, /missions, /missions/launches,
+ *   - agency lookup (used by /fleet, /missions, /missions/launches,
  *     ISS/Tiangong module + visitor lists)
  *   - canonical short-name display (chip labels, trigger pills)
  *   - full-name tooltips
@@ -16,18 +16,12 @@
  * resolveAgencyCompound() which splits on " / ", " + ", " & " and
  * strips a "Multi (...)" wrapper if present.
  */
-import { base } from '$app/paths';
 
 export interface AgencyInfo {
   /** Canonical short name shown in chips / pills. */
   short: string;
   /** Spelled-out full name shown in tooltips / accessibility labels. */
   full: string;
-  /**
-   * Filename under `static/logos/` (e.g. `"nasa.svg"`), or null if no
-   * logo asset ships for this agency. Callers prepend `${base}/logos/`.
-   */
-  logo: string | null;
   /**
    * The agency's data colour: the mission-card accent and badge, the agency filter dot. The 17
    * agencies that fly on /missions carry the one palette of UXD-048 (4.5:1 on the page and the
@@ -48,35 +42,30 @@ export const AGENCIES: AgencyInfo[] = [
   {
     short: 'NASA',
     full: 'NASA',
-    logo: 'nasa.svg',
     color: '#2e72fa', // UXD-048 palette
     aliases: ['nasa', 'national aeronautics and space administration'],
   },
   {
     short: 'ESA',
     full: 'European Space Agency',
-    logo: 'esa.svg',
     color: '#e444c9', // UXD-048 palette
     aliases: ['esa', 'european space agency'],
   },
   {
     short: 'JAXA',
     full: 'Japan Aerospace Exploration Agency',
-    logo: 'jaxa.svg',
     color: '#eb7085', // UXD-048 palette
     aliases: ['jaxa', 'japan aerospace exploration agency'],
   },
   {
     short: 'ISRO',
     full: 'Indian Space Research Organisation',
-    logo: 'isro.svg',
     color: '#fa942e', // UXD-048 palette
     aliases: ['isro', 'indian space research organisation', 'indian space research organization'],
   },
   {
     short: 'CNSA',
     full: 'China National Space Administration',
-    logo: 'cnsa.svg',
     color: '#fa2e2e', // UXD-048 palette
     aliases: ['cnsa', 'china national space administration'],
   },
@@ -87,7 +76,6 @@ export const AGENCIES: AgencyInfo[] = [
     // at badge size): the badge shows the name alone.
     short: 'CMSA',
     full: 'China Manned Space Agency',
-    logo: null,
     color: '#fc92b5', // UXD-048 palette
     aliases: ['cmsa', 'china manned space agency'],
   },
@@ -96,14 +84,12 @@ export const AGENCIES: AgencyInfo[] = [
     // launches feed surfaces it as the operating agency for many missions.
     short: 'CASC',
     full: 'China Aerospace Science and Technology Corporation',
-    logo: 'cnsa.svg',
     color: '#DE2910',
     aliases: ['casc', 'china aerospace science and technology corporation'],
   },
   {
     short: 'Roscosmos',
     full: 'Roscosmos',
-    logo: 'roscosmos.svg',
     color: '#f1ab9d', // UXD-048 palette
     aliases: [
       'roscosmos',
@@ -115,42 +101,44 @@ export const AGENCIES: AgencyInfo[] = [
   {
     short: 'CSA',
     full: 'Canadian Space Agency',
-    logo: 'csa.svg',
     color: '#D52B1E',
     aliases: ['csa', 'canadian space agency'],
   },
   {
     short: 'UAESA',
     full: 'MBRSC / UAE Space Agency',
-    logo: 'uaesa.svg',
     color: '#60fb7a', // UXD-048 palette
     aliases: ['uaesa', 'mbrsc', 'mohammed bin rashid space centre', 'uae space agency'],
   },
   {
     short: 'USSF',
     full: 'United States Space Force',
-    logo: 'ussf.svg',
     color: '#ab9df1', // UXD-048 palette
     aliases: ['ussf', 'united states space force', 'us space force'],
   },
   {
+    // The Russian Aerospace Forces' space arm (Plesetsk military launches); the launch feed's
+    // "Russian Space Forces" truncated in a badge without a short form.
+    short: 'VKS',
+    full: 'Russian Space Forces',
+    color: '#ab9df1', // UXD-048 palette, the military slot USSF uses
+    aliases: ['vks', 'russian space forces', 'russian aerospace forces'],
+  },
+  {
     short: 'NOAA',
     full: 'National Oceanic and Atmospheric Administration',
-    logo: 'noaa.svg',
     color: '#003087',
     aliases: ['noaa', 'national oceanic and atmospheric administration'],
   },
   {
     short: 'USGS',
     full: 'United States Geological Survey',
-    logo: 'usgs.svg',
     color: '#00833F',
     aliases: ['usgs', 'united states geological survey'],
   },
   {
     short: 'ASI',
     full: 'Agenzia Spaziale Italiana',
-    logo: 'asi.svg',
     color: '#9df1b9', // UXD-048 palette
     aliases: ['asi', 'agenzia spaziale italiana', 'italian space agency'],
   },
@@ -159,21 +147,18 @@ export const AGENCIES: AgencyInfo[] = [
   {
     short: 'SpaceX',
     full: 'SpaceX',
-    logo: 'spacex.svg',
     color: '#d5d9e2', // UXD-048 palette
     aliases: ['spacex'],
   },
   {
     short: 'Boeing',
     full: 'Boeing',
-    logo: 'boeing.svg',
     color: '#1D4E89',
     aliases: ['boeing', 'boeing defense, space & security'],
   },
   {
     short: 'Northrop Grumman',
     full: 'Northrop Grumman',
-    logo: 'northrop-grumman.svg',
     color: '#005EB8',
     aliases: [
       'northrop grumman',
@@ -187,21 +172,18 @@ export const AGENCIES: AgencyInfo[] = [
     full: 'United Launch Alliance',
     // No PD/CC-BY SVG of the ULA corporate mark on Wikimedia Commons
     // (only rocket-specific Vulcan/Delta marks). Falls back to text-only.
-    logo: null,
     color: '#1A3668',
     aliases: ['ula', 'united launch alliance'],
   },
   {
     short: 'Blue Origin',
     full: 'Blue Origin',
-    logo: 'blue-origin.svg',
     color: '#2e94fa', // UXD-048 palette
     aliases: ['blue origin', 'blue-origin'],
   },
   {
     short: 'Arianespace',
     full: 'Arianespace',
-    logo: 'arianespace.svg',
     color: '#0033A0',
     aliases: ['arianespace'],
   },
@@ -210,21 +192,18 @@ export const AGENCIES: AgencyInfo[] = [
   {
     short: 'Axiom Space',
     full: 'Axiom Space',
-    logo: 'axiom-space.svg',
     color: '#1F3A93',
     aliases: ['axiom space', 'axiom-space'],
   },
   {
     short: 'Intuitive Machines',
     full: 'Intuitive Machines',
-    logo: 'intuitive-machines.svg',
     color: '#e44494', // UXD-048 palette
     aliases: ['intuitive machines', 'intuitive-machines'],
   },
   {
     short: 'ispace',
     full: 'ispace',
-    logo: 'ispace.svg',
     color: '#61d168', // UXD-048 palette
     aliases: ['ispace'],
   },
@@ -232,7 +211,6 @@ export const AGENCIES: AgencyInfo[] = [
     short: 'SpaceIL',
     full: 'SpaceIL',
     // No SpaceIL SVG on Wikimedia Commons. Falls back to text-only.
-    logo: null,
     color: '#92c7fc', // UXD-048 palette
     aliases: ['spaceil'],
   },
@@ -241,233 +219,202 @@ export const AGENCIES: AgencyInfo[] = [
   {
     short: 'Amazon',
     full: 'Amazon',
-    logo: 'amazon.svg',
     color: '#FF9900',
     aliases: ['amazon'],
   },
   {
     short: 'SES',
     full: 'SES',
-    logo: 'ses.svg',
     color: '#003C71',
     aliases: ['ses'],
   },
   {
     short: 'Sirius XM',
     full: 'Sirius XM',
-    logo: 'siriusxm.svg',
     color: '#0067B1',
     aliases: ['sirius xm', 'sirius-xm', 'siriusxm'],
   },
   {
     short: 'Viasat',
     full: 'Viasat',
-    logo: 'viasat.svg',
     color: '#005CAB',
     aliases: ['viasat', 'viasat (formerly inmarsat plc)'],
   },
   {
     short: 'Eutelsat OneWeb',
     full: 'Eutelsat OneWeb',
-    logo: 'eutelsat-oneweb.svg',
     color: '#003DA5',
     aliases: ['eutelsat oneweb', 'eutelsat-oneweb', 'oneweb'],
   },
   {
     short: 'Iridium',
     full: 'Iridium Communications',
-    logo: 'iridium.svg',
     color: '#00477F',
     aliases: ['iridium', 'iridium communications'],
   },
   {
     short: 'Planet Labs',
     full: 'Planet Labs PBC',
-    logo: 'planet-labs.svg',
     color: '#1B9E77', // a3-keep: agency identity colour, confirmed by the operator 2026-11-13
     aliases: ['planet labs', 'planet-labs', 'planet labs pbc'],
   },
 
-  // ─── Newspace launch operators surfaced via LL2 — no logo SVG yet ──
+  // ─── Newspace launch operators surfaced via LL2 ──
   {
     short: 'Rocket Lab',
     full: 'Rocket Lab',
-    logo: null,
     color: '#000000',
     aliases: ['rocket lab', 'rocket lab usa'],
   },
   {
     short: 'Avio',
     full: 'Avio S.p.A',
-    logo: null,
     color: '#003c71',
     aliases: ['avio', 'avio s.p.a', 'avio spa'],
   },
   {
     short: 'Firefly',
     full: 'Firefly Aerospace',
-    logo: null,
     color: '#ffff33', // UXD-048 palette
     aliases: ['firefly', 'firefly aerospace'],
   },
   {
     short: 'Astrobotic',
     full: 'Astrobotic Technology',
-    logo: null,
     color: '#cb86bd', // UXD-048 palette
     aliases: ['astrobotic', 'astrobotic technology'],
   },
   {
     short: 'Relativity',
     full: 'Relativity Space',
-    logo: null,
     color: '#5d2a86',
     aliases: ['relativity', 'relativity space'],
   },
   {
     short: 'MHI',
     full: 'Mitsubishi Heavy Industries',
-    logo: null,
     color: '#cc0000',
     aliases: ['mitsubishi heavy industries', 'mhi'],
   },
   {
     short: 'Astra',
     full: 'Astra Space',
-    logo: null,
     color: '#000000',
     aliases: ['astra', 'astra space'],
   },
 
-  // ─── Named in the mission and fleet data, no logo or colour sourced: the chip gets the name
+  // ─── Named in the mission and fleet data, no colour sourced: the chip gets the name
   //     and the tooltip the full name, with no dot rather than a guessed brand colour ─────
-  { short: 'AEB', full: 'Brazilian Space Agency (AEB)', logo: null, color: null, aliases: ['aeb'] },
+  { short: 'AEB', full: 'Brazilian Space Agency (AEB)', color: null, aliases: ['aeb'] },
   {
     short: 'BMDO',
     full: 'Ballistic Missile Defense Organization (US DoD)',
-    logo: null,
     color: null,
     aliases: ['bmdo', 'bmdo (dod)'],
   },
   {
     short: 'CNES',
     full: 'CNES, the French space agency',
-    logo: null,
     color: null,
     aliases: ['cnes'],
   },
   {
     short: 'CSNO',
     full: 'China Satellite Navigation Office',
-    logo: null,
     color: null,
     aliases: ['csno', 'china satellite navigation office'],
   },
   {
     short: 'DLR',
     full: 'German Aerospace Center (DLR)',
-    logo: null,
     color: null,
     aliases: ['dlr'],
   },
   {
     short: 'EUSPA',
     full: 'EU Agency for the Space Programme',
-    logo: null,
     color: null,
     aliases: ['euspa', 'eu agency for the space programme (euspa)'],
   },
   {
     short: 'European Commission',
     full: 'European Commission',
-    logo: null,
     color: null,
     aliases: ['european commission'],
   },
   {
     short: 'HyImpulse',
     full: 'HyImpulse Technologies',
-    logo: null,
     color: null,
     aliases: ['hyimpulse', 'hyimpulse technologies'],
   },
-  { short: 'IAF', full: 'Israeli Air Force', logo: null, color: null, aliases: ['iaf'] },
-  { short: 'ICEYE', full: 'ICEYE', logo: null, color: null, aliases: ['iceye'] },
-  { short: 'ISA', full: 'Iranian Space Agency', logo: null, color: null, aliases: ['isa'] },
+  { short: 'IAF', full: 'Israeli Air Force', color: null, aliases: ['iaf'] },
+  { short: 'ICEYE', full: 'ICEYE', color: null, aliases: ['iceye'] },
+  { short: 'ISA', full: 'Iranian Space Agency', color: null, aliases: ['isa'] },
   {
     short: 'Andøya Space',
     full: 'Andøya Space',
-    logo: null,
     color: null,
     aliases: ['andøya space', 'andoya space'],
   },
   {
     short: 'Isar Aerospace',
     full: 'Isar Aerospace',
-    logo: null,
     color: '#119955', // searched against the UXD-048 checks (2026-12-03): no published brand colour fits them
     aliases: ['isar aerospace', 'isar'],
   },
-  { short: 'JPL', full: 'Jet Propulsion Laboratory', logo: null, color: null, aliases: ['jpl'] },
+  { short: 'JPL', full: 'Jet Propulsion Laboratory', color: null, aliases: ['jpl'] },
   {
     short: 'Johns Hopkins APL',
     full: 'Johns Hopkins University Applied Physics Laboratory',
-    logo: null,
     color: null,
     aliases: ['johns hopkins apl', 'jhuapl'],
   },
   {
     short: 'KARI',
     full: 'Korea Aerospace Research Institute',
-    logo: null,
     color: null,
     aliases: ['kari'],
   },
-  { short: 'Latitude', full: 'Latitude', logo: null, color: null, aliases: ['latitude'] },
-  { short: 'MaiaSpace', full: 'MaiaSpace', logo: null, color: null, aliases: ['maiaspace'] },
+  { short: 'Latitude', full: 'Latitude', color: null, aliases: ['latitude'] },
+  { short: 'MaiaSpace', full: 'MaiaSpace', color: null, aliases: ['maiaspace'] },
   {
     short: 'NADA',
     full: 'National Aerospace Development Administration (North Korea)',
-    logo: null,
     color: null,
     aliases: ['nada'],
   },
-  { short: 'Orbital ATK', full: 'Orbital ATK', logo: null, color: null, aliases: ['orbital atk'] },
-  { short: 'PLD Space', full: 'PLD Space', logo: null, color: null, aliases: ['pld space'] },
+  { short: 'Orbital ATK', full: 'Orbital ATK', color: null, aliases: ['orbital atk'] },
+  { short: 'PLD Space', full: 'PLD Space', color: null, aliases: ['pld space'] },
   {
     short: 'RFA',
     full: 'Rocket Factory Augsburg',
-    logo: null,
     color: null,
     aliases: ['rfa', 'rocket factory augsburg'],
   },
   {
     short: 'IKI',
     full: 'Space Research Institute (IKI)',
-    logo: null,
     color: null,
     aliases: ['iki', 'soviet iki'],
   },
   {
     short: 'UC Berkeley SSL',
     full: 'Space Sciences Laboratory, University of California, Berkeley',
-    logo: null,
     color: null,
     aliases: ['uc berkeley ssl'],
   },
-  { short: 'UKSA', full: 'UK Space Agency', logo: null, color: null, aliases: ['uksa'] },
-  { short: 'USAF', full: 'United States Air Force', logo: null, color: null, aliases: ['usaf'] },
+  { short: 'UKSA', full: 'UK Space Agency', color: null, aliases: ['uksa'] },
+  { short: 'USAF', full: 'United States Air Force', color: null, aliases: ['usaf'] },
   {
     short: 'Virginia Space',
     full: 'Virginia Commercial Space Flight Authority',
-    logo: null,
     color: null,
     aliases: ['virginia space'],
   },
   {
     short: 'WRE',
     full: 'Weapons Research Establishment (Australia)',
-    logo: null,
     color: null,
     aliases: ['wre'],
   },
@@ -523,19 +470,6 @@ export function resolveAgencyCompound(input: string | null | undefined): AgencyI
     if (a && !out.includes(a)) out.push(a);
   }
   return out;
-}
-
-/**
- * Logo URL (with SvelteKit base path prepended) for an agency string,
- * or null if no logo ships. For compound strings like "NASA / ESA / ASI"
- * the FIRST resolved component's logo is returned (the primary agency
- * convention — matches how mission / fleet cards take their accent
- * from the lead partner). For multi-logo stacks use AgencyBadge /
- * agencyToLogoPaths instead.
- */
-export function agencyLogo(input: string | null | undefined): string | null {
-  const a = resolveAgency(input) ?? resolveAgencyCompound(input)[0] ?? null;
-  return a?.logo ? `${base}/logos/${a.logo}` : null;
 }
 
 /**

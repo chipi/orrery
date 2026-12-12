@@ -21,6 +21,7 @@
   takeovers, so the ladder is only meaningful in a shell context.
 -->
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import * as m from '$lib/paraglide/messages';
   import Chip from './Chip.svelte';
   import ScaleGlyphIcon from './ScaleGlyphIcon.svelte';
@@ -31,12 +32,18 @@
     activeShell,
     onJump,
     disabled = false,
+    compact = false,
+    footer,
   }: {
     activeShell: ShellId;
     /** Jump to a shell; a no-op walk (same shell) is handled upstream. */
     onJump: (shell: ShellId) => void;
     /** True until the host has wired `contextDeepLinkFn` (scene not ready). */
     disabled?: boolean;
+    /** The HUD chips share the row (the solar system): on a phone the chip is the glyph alone. */
+    compact?: boolean;
+    /** Under the rungs (the level's short summary); given the ladder's close. */
+    footer?: Snippet<[() => void]>;
   } = $props();
 
   // Top-to-bottom the rail reads outermost → innermost, so "zoom out" is "up".
@@ -108,7 +115,13 @@
   });
 </script>
 
-<div bind:this={pickerEl} class="scale-picker" class:open data-testid="explore-scale-picker">
+<div
+  bind:this={pickerEl}
+  class="scale-picker"
+  class:open
+  class:compact
+  data-testid="explore-scale-picker"
+>
   <!-- The trigger: the current level's glyph + name + a caret; opens the ladder. -->
   <Chip
     bind:ref={toggleButton}
@@ -118,6 +131,7 @@
     aria-haspopup="true"
     aria-expanded={open}
     aria-label={m.explore_scale_change()}
+    title={SCALE_SHELLS[activeShell].name()}
     {disabled}
     onclick={() => (open = !open)}
   >
@@ -153,6 +167,7 @@
         </span>
       </Chip>
     {/each}
+    {#if footer}<div class="rail-foot">{@render footer(() => (open = false))}</div>{/if}
   </nav>
 </div>
 
@@ -169,6 +184,21 @@
   }
   .caret {
     opacity: 0.7;
+  }
+  /* A phone: one row in every language (operator 2026-12-07). A long level name takes two lines
+     inside the 44 px chip (МЕСТНОЕ / СВЕРХСКОПЛЕНИЕ); where the HUD chips share the row (`compact`,
+     the solar system) the chip is the level's glyph alone, the name being in the ladder and the
+     chip's accessible name: SONNENSYSTEM or СОЛНЕЧНАЯ СИСТЕМА beside 2D, ↺ and SKY ran past 360 px. */
+  @media ((hover: none) or (pointer: coarse)) and (max-width: 480px) {
+    .toggle-label {
+      white-space: normal;
+      max-inline-size: 11em;
+      line-height: 1.15;
+      text-align: start;
+    }
+    .scale-picker.compact .toggle-label {
+      display: none;
+    }
   }
 
   /* Popover ladder: hidden until open, then drops down below the chip. */
@@ -193,6 +223,14 @@
   }
   .scale-picker.open .rail {
     display: flex;
+  }
+  /* The footer reads at the ladder's width and never sets it: the rungs size the ladder. */
+  .rail-foot {
+    inline-size: 0;
+    min-inline-size: 100%;
+    padding-block-start: 6px;
+    margin-block-start: 2px;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.1);
   }
   .rail :global(.ui-chip) {
     justify-content: flex-start;

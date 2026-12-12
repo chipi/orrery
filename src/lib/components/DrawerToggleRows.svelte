@@ -5,6 +5,8 @@
   hollow one. Each row is an aria-pressed toggle carrying the testid its chip had.
 -->
 <script lang="ts">
+  import NationFlag, { FLAG_NATIONS } from './NationFlag.svelte';
+
   interface Row {
     testid: string;
     label: string | (() => string);
@@ -13,6 +15,8 @@
     toggle: () => void;
     /** Dot colour (a nation's); the highlight blue when absent. */
     color?: string;
+    /** A nation's legend key: its round flag stands where the dot is (dim when off). */
+    flag?: string;
     visible?: boolean;
   }
   interface Props {
@@ -36,7 +40,11 @@
           style:--dot={row.color ?? 'var(--color-state)'}
           onclick={row.toggle}
         >
-          <span class="dtr-dot" aria-hidden="true"></span>
+          {#if row.flag && FLAG_NATIONS.has(row.flag)}
+            <NationFlag nation={row.flag} size={16} dim={!row.active()} />
+          {:else}
+            <span class="dtr-dot" aria-hidden="true"></span>
+          {/if}
           <span class="dtr-name">{typeof row.label === 'function' ? row.label() : row.label}</span>
         </button>
       </li>
@@ -59,7 +67,9 @@
     width: 100%;
     min-height: 32px;
     display: grid;
-    grid-template-columns: 10px minmax(0, 1fr);
+    /* The lead column fits the dot or a 16 px flag. */
+    grid-template-columns: 16px minmax(0, 1fr);
+    justify-items: center;
     align-items: center;
     gap: 8px;
     padding: 4px 8px;

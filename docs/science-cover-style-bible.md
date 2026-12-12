@@ -72,7 +72,7 @@ at varying opacity, plus the warm sun and at most two colored worlds (blue, rust
 
 ## 4. Typography — the whisper-caption
 
-- **Font:** `'Crimson Pro', serif`, **italic**, ~13px on the 600×260 canvas (scale for hero).
+- **Font:** `'Inter', sans-serif`, **italic**, ~13px on the 600×260 canvas (scale for hero).
 - **Ink:** `rgba(255,255,255,0.45)` — quiet, never competing with the art.
 - **Placement:** a corner (porkchop uses all four sparingly; scales-time uses bottom-right `text-anchor="end"`).
 - **Voice — lowercase, lyric, ≤4 words per line.** It names a *feeling*, not a fact:

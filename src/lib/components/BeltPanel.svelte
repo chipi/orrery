@@ -17,7 +17,7 @@
   import PanelGalleryGrid from './PanelGalleryGrid.svelte';
   import PanelTabRow from './PanelTabRow.svelte';
   import PanelHeroImage from './PanelHeroImage.svelte';
-  import PanelLightbox from './PanelLightbox.svelte';
+  import PanelLightbox from './PanelLightboxLazy.svelte';
   import Panel from './Panel.svelte';
   import EntityThumb from './EntityThumb.svelte';
   import { beltMemberThumb, missionTargetThumb } from '$lib/entity-thumb';
@@ -402,7 +402,7 @@
      here too but kept in CSS for any text that needs the italic
      serif treatment elsewhere. */
   .caption {
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-style: italic; /* a1-keep: caption */
     font-size: var(--size-caption);
     line-height: 1.5;

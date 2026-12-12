@@ -41,9 +41,9 @@ disk paths + the validate-data lockstep is in
 ### `fetch-assets.ts` — main fetch entry **(STANDING)**
 
 - **Command** `npm run fetch-assets` · scope: `-- --missions-only=<id,…>` · `-- --fleet-only[=<id,…>]` · `-- --iss-only` · `-- --no-stage`
-- **What** Build-time asset fetcher (ADR-016). NASA Images API → Wikimedia Commons fallback (agency-first per ADR-046). Round-trips every `.jpg`/`.jpeg` write through `sharp().jpeg()` (`lib/image-bytes.ts`) so on-disk bytes are valid JPEG (GH #251). Also fetches textures, agency logos, fonts.
+- **What** Build-time asset fetcher (ADR-016). NASA Images API → Wikimedia Commons fallback (agency-first per ADR-046). Round-trips every `.jpg`/`.jpeg` write through `sharp().jpeg()` (`lib/image-bytes.ts`) so on-disk bytes are valid JPEG (GH #251). Also fetches textures and fonts.
 - **When** Any new/refreshed gallery imagery; the entry point for sourcing.
-- **Gotchas** Stages by default per RFC-029 — gallery-slot downloads land in `static/images/_staging/` (gitignored, off `/credits`, pruned from prod), NOT the shipped tree. Promote at `/dev/staging`. `--no-stage` restores legacy write-straight-to-main. Textures/logos/fonts and single-file covers bypass staging (see `lib/staging.ts`).
+- **Gotchas** Stages by default per RFC-029 — gallery-slot downloads land in `static/images/_staging/` (gitignored, off `/credits`, pruned from prod), NOT the shipped tree. Promote at `/dev/staging`. `--no-stage` restores legacy write-straight-to-main. Textures/fonts and single-file covers bypass staging (see `lib/staging.ts`).
 - **State** Largest script in the tree (~148 KB) — carries all the curated query/fallback maps that `build-image-provenance.ts` re-imports as the single source of truth. Opportunity: the curated maps could split into data files.
 
 ### `agency-mission-sources.ts` — agency-first resolver **(STANDING, library)**
@@ -335,7 +335,7 @@ extents). Re-run only if their inputs change.
 
 | Module | Role |
 |---|---|
-| `staging.ts` | RFC-029 staging redirect — `toStagingDest()`, `STAGED_CATEGORIES`. Gallery slots stage; textures/logos/covers pass through. |
+| `staging.ts` | RFC-029 staging redirect — `toStagingDest()`, `STAGED_CATEGORIES`. Gallery slots stage; textures/covers pass through. |
 | `phash.ts` | DCT pHash + `hammingDistance` (≤4 identical, 5–10 same-subject, >20 unrelated). |
 | `image-bytes.ts` | `coerceToJpeg()` / `isJpegBytes()` — the GH #251 mime contract. Every `.jpg` write round-trips through it. |
 | `agency-resolver.mjs` | Multi-primary tier chain (agency primaries → institutional secondary → Commons) over `agency-archives.json` schema v2. |

@@ -518,6 +518,7 @@ const CAPSULE_MODEL: Record<string, Source> = {
   'apollo-cm': model('station-freighters', 'apollo-csm-block-ii'),
   shenzhou: model('station-freighters', 'shenzhou'),
   dragon: model('capsules-commercial', 'crew-dragon'),
+  orion: model('capsules-commercial', 'orion'),
 };
 
 /**

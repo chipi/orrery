@@ -6,7 +6,7 @@
   ("A4/A5 follow-up", "A3–A6 answers", "A5 last two"), then ONE ORBITERS chip on Earth and OBSERVATORIES
   for the ground telescopes ("A4–A6 open items": "1 sync all orbiters to listen 1 chip, 2a, 3a, 4a,
   5a"), and "basically we absorb A–Z into index" ("L20 / L25 / L28 and the A–Z";
-  `docs/wip/2026-11-11-ux-feedback-plan.md`); then one HUD row with a fixed RESET VIEW slot ("One HUD
+  the UX feedback plan); then one HUD row with a fixed RESET VIEW slot ("One HUD
   row", same file, 2026-11-12). Inputs: C2, W7, plan Q5
 - **Answers**: C2, W7; slice A5
 - **Changes**: `src/lib/components/LayerChipRow.svelte`, `src/lib/surface-scene/SurfaceScene.svelte`,

@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; checked by unit tests, e2e on three projects and screenshots, not yet by the operator)
 - **Date**: 2026-11-14
-- **Decider**: the operator, 2026-11-14 — "I'm okay with all the recommendations. Go for them." (the recommendations of `docs/wip/2026-11-14-slice-F1-brief.md` §12: decisions 24a, 26a, 27a, 28a; 25a is slice F2's)
+- **Decider**: the operator, 2026-11-14 — "I'm okay with all the recommendations. Go for them." (the recommendations of the slice F1 brief: decisions 24a, 26a, 27a, 28a; 25a is slice F2's)
 - **Answers**: CR2, CR3, CO1, CO2, CO3 of the UX feedback plan; Q7 and Q9; slice F1 (CR1 was closed by A2)
 - **Builds on**: [UXD-012](UXD-012-one-page-shell.md) (the page shell), [UXD-014](UXD-014-one-chip-and-filter.md) ("Show all" is the one action chip)
 - **Changes**: `src/lib/preview-list.ts` (+ test), `src/lib/components/ShowAll.svelte`, `src/lib/colophon-sections.ts` (+ test), `src/routes/credits/+page.svelte`, `src/routes/colophon/+page.svelte`, `scripts/build-original-work.mjs` and `static/data/original-work.json` (`kind` on each cutaway), `static/data/schemas/original-work.schema.json`, `src/lib/image-sizes.ts` (`colophonPortrait`), `src/lib/credits-coverage.test.ts`, `scripts/audit-scene-image-credits.mjs`, `tests/e2e/image-weight.spec.ts` (budgets, ready selector), `messages/*.json` (`colophon_section_launchers`, `colophon_totals`), `tests/e2e/colophon.spec.ts` (new), `tests/e2e/credits.spec.ts`. No image, no provenance row and no overlay file changed.

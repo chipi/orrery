@@ -1,0 +1,66 @@
+{
+  "id": "flight-computers",
+  "tab": "mission-phases",
+  "order": 19,
+  "see_in_app": [
+    {
+      "route": "/fly",
+      "query": "?mission=apollo11&launch=1",
+      "context_key": "Apollo 11's climb: the pitch program, then closed-loop guidance, named on the HUD"
+    },
+    {
+      "route": "/fly",
+      "query": "?mission=apollo11&descent=1&wayhome=1",
+      "context_key": "Apollo 11's way home: the lift-up hold, then range control"
+    },
+    {
+      "route": "/fly",
+      "query": "?mission=apollo11&descent=1",
+      "context_key": "Apollo 11's landing: the landing computer throttling the descent engine"
+    },
+    {
+      "route": "/lab",
+      "query": "?goal=flying-computer",
+      "context_key": "Fly the ascent computer: lower the upper stage's thrust and watch it loft"
+    },
+    {
+      "route": "/lab",
+      "query": "?goal=entry-computer",
+      "context_key": "Fly the entry computer: roll the lift and land on a target range"
+    },
+    {
+      "route": "/lab",
+      "query": "?goal=landing-computer",
+      "context_key": "Fly the landing computer: brake to a soft touchdown on the engine alone"
+    }
+  ],
+  "links": [
+    {
+      "l": "Wikipedia · Guidance, navigation, and control",
+      "u": "https://en.wikipedia.org/wiki/Guidance,_navigation,_and_control",
+      "t": "intro"
+    },
+    {
+      "l": "Horn · The Iterative Guidance Law for Saturn (1965)",
+      "u": "https://ibiblio.org/apollo/Documents/UAH-19651027-TheIterativeGuidanceLawForSaturn-Horn.pdf",
+      "t": "core"
+    },
+    {
+      "l": "NASA · Powered Explicit Guidance modifications for SLS (2018), from the Shuttle's PEG",
+      "u": "https://ntrs.nasa.gov/api/citations/20180002035/downloads/20180002035.pdf",
+      "t": "core"
+    },
+    {
+      "l": "NASA TN D-5399 · Entry aerodynamics at lunar return conditions, Apollo 4 (1969)",
+      "u": "https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf",
+      "t": "core"
+    },
+    {
+      "l": "NASA · Apollo 11 Mission Report (MSC-00171)",
+      "u": "https://ntrs.nasa.gov/api/citations/19700008096/downloads/19700008096.pdf",
+      "t": "core"
+    }
+  ],
+  "reviewed_at": "2026-12-09",
+  "review_hash": "13a962cbd6a3"
+}

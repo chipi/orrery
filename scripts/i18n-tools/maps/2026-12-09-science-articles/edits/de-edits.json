@@ -1,0 +1,10 @@
+[
+  {
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "narrative_101.2",
+    "term": "burn",
+    "decision": "change",
+    "find": "im Verlauf des Brennvorgangs steigt",
+    "replace": "im Verlauf der Zündung steigt"
+  }
+]

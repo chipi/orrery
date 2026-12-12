@@ -21,5 +21,17 @@
       "type": "nominal"
     }
   ],
-  "vehicle_stage": "tercera etapa TE-364-4 (Star-37E)"
+  "vehicle_stage": "tercera etapa TE-364-4 (Star-37E)",
+  "flight_events": [
+    {
+      "met": 134.4243,
+      "label": "Cinturón de asteroides — el primer cruce",
+      "description": "1972-07-15. Pioneer 10 entró en el cinturón principal de asteroides, la primera nave en hacerlo. Nadie sabía si una nave podía cruzarlo sin ser golpeada; Pioneer 10 salió ilesa el 1973-02-15."
+    },
+    {
+      "met": 4119.4243,
+      "label": "Más allá de los planetas — pasada la órbita de Neptuno",
+      "description": "1983-06-13. Pioneer 10 cruzó la órbita de Neptuno, el primer objeto fabricado por el ser humano en ir más allá de Neptuno. Plutón estaba entonces dentro de la órbita de Neptuno, así que ningún planeta quedaba más lejos."
+    }
+  ]
 }

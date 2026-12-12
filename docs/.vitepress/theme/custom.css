@@ -4,7 +4,7 @@
 /* from Google Fonts because the docs site is separate from the production  */
 /* app bundle (which self-hosts via static/fonts/ per ADR-016).              */
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Inter:ital,wght@0,400;0,600;1,400&display=swap');
 
 :root {
   /* Orrery palette — keep these in sync with src/lib/styles/tokens.css */
@@ -25,7 +25,7 @@
   /* Fonts */
   --orrery-font-display: 'Bebas Neue', 'Space Mono', system-ui, sans-serif;
   --orrery-font-mono: 'Space Mono', 'Menlo', monospace;
-  --orrery-font-editorial: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --orrery-font-editorial: 'Inter', system-ui, sans-serif; /* the site's reading face (UXD-056) */
 }
 
 /* ─── Override VitePress CSS variables (dark mode mapped to Orrery) ───── */
@@ -279,8 +279,8 @@ body {
 .VPHero .text,
 .VPHero .text .clip {
   font-family: var(--orrery-font-editorial) !important;
-  font-style: italic;
-  font-weight: 500;
+  font-style: normal;
+  font-weight: 600;
   font-size: clamp(1.2rem, 2.5vw, 1.7rem) !important;
   color: var(--orrery-teal) !important;
   margin-top: 12px !important;

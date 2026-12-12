@@ -87,6 +87,9 @@ export interface LaunchDirector {
   setSafeArea(safe: SafeArea | null): void;
   /** Feed the scene the (ground-relative) state; drive the camera unless `camera` is false. */
   apply(raw: AscentState, opts?: { camera?: boolean }): DirectorFrame;
+  /** Resolves once every object the conditions rig can show is in the scene (the trench fire is
+   *  imported on demand), so a shader warm-up sees it (RFC-042). */
+  readonly ready: Promise<void>;
   dispose(): void;
 }
 
@@ -167,6 +170,7 @@ export function createLaunchDirector(o: LaunchDirectorOptions): LaunchDirector {
       rig?.update(state, asc.camera);
       return { state, shotIndex: dp.index, shot: plan.shots[dp.index].id, pose: dp.pose };
     },
+    ready: rig?.ready ?? Promise.resolve(),
     dispose() {
       rig?.dispose();
     },

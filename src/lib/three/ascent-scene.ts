@@ -55,6 +55,7 @@ import {
   type LaunchGroundSite,
 } from '$lib/three/launch-ground';
 import type { FlightPhaseScene, ForceKey } from '$lib/three/flight-phase-scene';
+import { loadBitmapTexture } from '$lib/three/bitmap-texture';
 
 const R_EARTH_KM = 6371;
 
@@ -551,10 +552,9 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
   scene.add(sun);
   scene.add(new THREE.AmbientLight(0xeeeeff, 0.3 * Math.PI));
 
-  const texLoader = new THREE.TextureLoader();
   const loadColor = (url?: string): THREE.Texture | null => {
     if (!url) return null;
-    const t = texLoader.load(url);
+    const t = loadBitmapTexture(url);
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
   };
@@ -803,6 +803,7 @@ export function createAscentScene(opts: AscentSceneOptions): AscentScene {
       stageTopRadius = Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2;
     }
   });
+  model.settle?.();
 
   // Payload — TWO forms (#2 / operator decision 2026-07-29): a compact STOWED
   // shroud while it rides the exposed stage (fairing gone → SECO), then the real

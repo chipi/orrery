@@ -170,7 +170,7 @@ describe('fly-craft: the W5 cruise craft', () => {
   });
 });
 
-describe('fly-craft: the W5 group C cruise stacks (docs/wip/2026-11-27-w5-cruise-sourced.md)', () => {
+describe('fly-craft: the W5 group C cruise stacks (docs/research/sources/2026-11-27-w5-cruise-sourced.md)', () => {
   const size = (id: string) =>
     new THREE.Box3().setFromObject(flyCraft(id)!).getSize(new THREE.Vector3());
 

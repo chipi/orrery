@@ -1,7 +1,7 @@
 <!--
   AgencyFilterRow — the agency chips of /missions and /fleet (UXD-048): one choice chip per
   agency with its data dot, its short name as text and its count. The accessible name is the full
-  name and the count. A logo is not drawn because several are dark on the dark chip. One row for
+  name and the count. No logo is drawn. One row for
   both pages, always visible under the era strip. A long list (/fleet has 40 agencies) shows the
   `limit` agencies with the most records, the chosen one always, and "Show all <n>" for the rest.
 -->

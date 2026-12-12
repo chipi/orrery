@@ -37,6 +37,16 @@
       "met": 3079,
       "label": "Urano — asistencia gravitatoria",
       "description": "Máximo acercamiento de 81 500 km el 1986-01-24: la única visita de una nave a Urano hasta hoy. Revela la inclinación axial extrema del planeta, de 98°, 10 lunas nuevas y un campo magnético inclinado. Voyager 2 cruza el plano de los anillos a 14,5 km/s; después, el efecto honda tiene que curvar la trayectoria unos 50° para llegar a Neptuno tres años más tarde."
+    },
+    {
+      "met": 4387.7682,
+      "label": "Tritón — sobrevuelo",
+      "description": "1989-08-25, unas cinco horas después de Neptuno, a unos 40.000 km de la mayor luna de Neptuno. Tritón tenía la temperatura superficial más baja de todos los cuerpos naturales que observó la Voyager, -235 °C, una superficie joven y géiseres activos que lanzaban material hacia el cielo."
+    },
+    {
+      "met": 15051.896,
+      "label": "Heliopausa — hacia el espacio interestelar",
+      "description": "2018-11-05. La Voyager 2 cruzó el borde exterior de la heliosfera, el segundo objeto fabricado por el ser humano en llegar al espacio entre las estrellas."
     }
   ]
 }

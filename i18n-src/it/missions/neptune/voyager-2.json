@@ -37,6 +37,16 @@
       "met": 3079,
       "label": "Urano — fionda gravitazionale",
       "description": "Massimo avvicinamento di 81.500 km il 1986-01-24: l'unica visita di una sonda a Urano fino a oggi. Rivela l'inclinazione assiale estrema del pianeta, di 98°, 10 nuove lune e un campo magnetico inclinato. Voyager 2 attraversa il piano degli anelli a 14,5 km/s; la fionda deve poi piegare la traiettoria di circa 50° per raggiungere Nettuno tre anni dopo."
+    },
+    {
+      "met": 4387.7682,
+      "label": "Tritone — sorvolo",
+      "description": "1989-08-25, circa cinque ore dopo Nettuno, a circa 40.000 km dalla luna più grande di Nettuno. Tritone aveva la temperatura superficiale più bassa di qualsiasi corpo naturale osservato da Voyager, -235 °C, una superficie giovane e geyser attivi che sparavano materiale verso il cielo."
+    },
+    {
+      "met": 15051.896,
+      "label": "Eliopausa — nello spazio interstellare",
+      "description": "2018-11-05. Voyager 2 attraversò il bordo esterno dell'eliosfera, il secondo oggetto costruito dall'uomo a raggiungere lo spazio tra le stelle."
     }
   ]
 }

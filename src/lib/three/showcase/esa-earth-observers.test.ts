@@ -9,7 +9,7 @@ const size = (g: THREE.Object3D): THREE.Vector3 =>
 /** The scale `finish` applied: 1 when the parts were modelled at the stated size. */
 const fit = (g: THREE.Group): number => g.children[0].scale.x;
 
-// [x, y, z] extents in metres the sources give; see docs/wip/2026-12-03-esa-craft-models-sourced.md.
+// [x, y, z] extents in metres the sources give; see docs/research/sources/2026-12-03-esa-craft-models-sourced.md.
 const EXTENTS: Record<string, [number, number, number]> = {
   'lisa-pathfinder': [2.1, 2.9, 2.1],
   ixv: [2.2, 1.5, 5.0],

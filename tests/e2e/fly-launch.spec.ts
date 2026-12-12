@@ -118,6 +118,47 @@ test('the launch runs the camera director by default (data-director-shot names t
   }).toPass({ timeout: 15_000 });
 });
 
+// The cruise carries on from where the launch ended; it used to restart at MET 0 and replay the
+// ascent's minutes at cruise speed.
+test('the cruise starts at the MET the launch ended, not at liftoff (Apollo 17)', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await enterLaunch(page, 'apollo17');
+  const state = page.getByTestId('fly-render-state');
+  const depDay = Number(await state.getAttribute('data-sim-day'));
+  // An interplanetary or cislunar flight gives the ascent the first 15 % of the bar
+  // (coastAscentFraction): seek late into it and let the seam play. The launch must still be on
+  // screen, or the seek itself crossed into the cruise and the seam never played.
+  await page.locator('input.scrub').evaluate((el: HTMLInputElement) => {
+    el.value = '0.13';
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await expect(page.locator('[data-testid="launch-scene"]')).toBeVisible();
+  const firstCruiseMet = await page.evaluate(
+    (dep) =>
+      new Promise<number>((resolve) => {
+        const tick = () => {
+          if (!document.querySelector('[data-testid="launch-scene"]')) {
+            const day = Number(
+              document
+                .querySelector('[data-testid="fly-render-state"]')
+                ?.getAttribute('data-sim-day'),
+            );
+            resolve(day - dep);
+            return;
+          }
+          requestAnimationFrame(tick);
+        };
+        tick();
+      }),
+    depDay,
+  );
+  // The launch act ends at orbit insertion (0.0092 d on the 2026-12-07 probe); the cruise started
+  // at 0 before.
+  expect(firstCruiseMet).toBeGreaterThan(0.005);
+});
+
 // The full-HUD reference assertions are desktop-only (HUD is display:none under
 // the mobile declutter; touch pointers race the rAF commit).
 test.describe('launch ascent HUD (desktop)', () => {

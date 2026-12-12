@@ -54,7 +54,7 @@
   {/if}
 </svelte:head>
 
-<nav class="crumb">
+<nav class="crumb page-crumb">
   <a href={localHref(`/science`)}>{m.science_heading()}</a>
   <span class="sep">›</span>
   <span>{tabLabel(data.tab)}</span>

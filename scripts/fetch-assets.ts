@@ -1,7 +1,7 @@
 /**
  * Fetches external assets at build time per ADR-016.
  *
- * Slice 1: Google Fonts (Bebas Neue, Space Mono, Crimson Pro).
+ * Slice 1: Google Fonts (Bebas Neue, Space Mono, Inter).
  * Slice 3: planet textures + moon texture from Solar System Scope.
  * v0.1.x patches: agency logos from Wikimedia Commons.
  * Future: NASA Images API for per-mission imagery; rocket reference imagery.
@@ -43,7 +43,7 @@ const STAGE_FETCH = !process.argv.includes('--no-stage');
  * Other extensions pass through unchanged.
  *
  * When STAGE_FETCH is on, gallery-slot destinations are redirected into
- * the staging ground (toStagingDest is a no-op for textures/logos/etc.).
+ * the staging ground (toStagingDest is a no-op for textures/etc.).
  */
 async function writeImageBytes(dest: string, buffer: Buffer): Promise<void> {
   const finalDest = STAGE_FETCH ? toStagingDest(dest) : dest;
@@ -71,7 +71,7 @@ interface FontDef {
 const FONTS: FontDef[] = [
   { family: 'Bebas Neue', cssParam: 'Bebas+Neue' },
   { family: 'Space Mono', cssParam: 'Space+Mono:wght@400;700' },
-  { family: 'Crimson Pro', cssParam: 'Crimson+Pro:ital,wght@0,400;0,600;1,400' },
+  { family: 'Inter', cssParam: 'Inter:ital,wght@0,400;0,600;1,400' },
 ];
 
 const FONT_BASE_URL = 'https://fonts.googleapis.com/css2';
@@ -225,87 +225,7 @@ async function fetchTextures(): Promise<number> {
   return downloaded;
 }
 
-// ──────────────────────────────────────────────────────────────────────
-// AGENCY LOGOS — v0.1.x patch
-//
-// Source: Wikimedia Commons. All listed logos are public domain (NASA,
-// ESA, JAXA, ISRO, ROSCOSMOS, CNSA — government symbols / agency
-// emblems) or PD-trivial (SpaceX wordmark). License compliance per
-// ADR-016: no third-party runtime dependencies; logos fetched at build
-// and committed.
-//
-// If Wikimedia changes a file path, the fetch will fail gracefully —
-// this script logs a warning and continues. The UI falls back to a
-// text-only agency badge when an image is missing.
-// ──────────────────────────────────────────────────────────────────────
-
-export interface AgencyLogo {
-  id: string;
-  /**
-   * Wikimedia Commons filename (case-sensitive, must include extension).
-   * Resolved via Special:FilePath which is stable across hash-bucket
-   * moves — direct upload.wikimedia.org URLs change when files are
-   * recategorised.
-   */
-  filename: string;
-  ext: 'svg' | 'png';
-  license: string;
-}
-
-export const AGENCY_LOGOS: AgencyLogo[] = [
-  {
-    id: 'nasa',
-    filename: 'NASA_logo.svg',
-    ext: 'svg',
-    license: 'Public domain (US Government work)',
-  },
-  {
-    id: 'esa',
-    filename: 'ESA_logo_simple.svg',
-    ext: 'svg',
-    license: 'Permissive — ESA agency emblem',
-  },
-  {
-    id: 'roscosmos',
-    filename: 'Roscosmos_logo_en.svg',
-    ext: 'svg',
-    license: 'Public domain (Russian Federal Space Agency)',
-  },
-  {
-    id: 'cnsa',
-    filename: 'Insignia_of_CNSA.svg',
-    ext: 'svg',
-    license: 'Public domain (PRC government)',
-  },
-  {
-    id: 'isro',
-    filename: 'Indian_Space_Research_Organisation_Logo.svg',
-    ext: 'svg',
-    license: 'Public domain (Government of India)',
-  },
-  {
-    id: 'jaxa',
-    filename: 'Jaxa_logo.svg',
-    ext: 'svg',
-    license: 'Public domain (Japanese government agency)',
-  },
-  {
-    id: 'spacex',
-    filename: 'SpaceX-Logo.svg',
-    ext: 'svg',
-    license: 'PD-trivial (simple wordmark)',
-  },
-  {
-    id: 'uaesa',
-    filename: 'UAE_Space_Agency_logo.svg',
-    ext: 'svg',
-    license: 'Permissive — UAE agency emblem',
-  },
-];
-
 const WIKIMEDIA_FILEPATH_BASE = 'https://commons.wikimedia.org/wiki/Special:FilePath';
-
-const LOGOS_DIR = 'static/logos';
 
 // Wikimedia requires a descriptive User-Agent (not a generic
 // HTTP-client UA) and rate-limits anonymous bulk downloads. The
@@ -372,32 +292,6 @@ async function fetchLunarDiscPhotos(): Promise<number> {
       console.warn(`    ⚠ skipped ${photo.id}: ${msg}`);
     }
     if (i < LUNAR_DISC_PHOTOS.length - 1) {
-      await new Promise((resolve) => setTimeout(resolve, WIKIMEDIA_DELAY_MS));
-    }
-  }
-  return downloaded;
-}
-
-async function fetchAgencyLogos(): Promise<number> {
-  await mkdir(LOGOS_DIR, { recursive: true });
-  let downloaded = 0;
-  for (let i = 0; i < AGENCY_LOGOS.length; i++) {
-    const logo = AGENCY_LOGOS[i];
-    const localPath = join(LOGOS_DIR, `${logo.id}.${logo.ext}`);
-    const url = `${WIKIMEDIA_FILEPATH_BASE}/${encodeURIComponent(logo.filename)}`;
-    console.log(`  ${logo.id}.${logo.ext}…`);
-    try {
-      await downloadFromWikimedia(url, localPath);
-      downloaded++;
-    } catch (err) {
-      // Don't break the build for a missing logo. Wikimedia URLs
-      // occasionally rename files; log and continue. The UI degrades
-      // gracefully to text-only badges.
-      const msg = err instanceof Error ? err.message : String(err);
-      console.warn(`    ⚠ skipped ${logo.id}: ${msg}`);
-    }
-    // Throttle to stay under Wikimedia's anonymous-script rate limit.
-    if (i < AGENCY_LOGOS.length - 1) {
       await new Promise((resolve) => setTimeout(resolve, WIKIMEDIA_DELAY_MS));
     }
   }
@@ -3833,10 +3727,6 @@ async function main() {
   console.log('Fetching lunar disc photos:');
   const lunarCount = await fetchLunarDiscPhotos();
   console.log(`  → ${lunarCount} lunar disc files in ${TEXTURES_DIR}\n`);
-
-  console.log('Fetching agency logos:');
-  const logoCount = await fetchAgencyLogos();
-  console.log(`  → ${logoCount} logo files in ${LOGOS_DIR}\n`);
 
   console.log('Fetching rocket imagery:');
   const rocketCount = await fetchRocketImages();

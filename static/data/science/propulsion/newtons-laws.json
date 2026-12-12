@@ -1,0 +1,27 @@
+{
+  "id": "newtons-laws",
+  "tab": "propulsion",
+  "order": 22,
+  "formula_latex": "F = ma",
+  "see_in_app": [
+    {
+      "route": "/lab",
+      "query": "?goal=motion-first-principles",
+      "context_key": "Move a mass: drop it, throw it, and watch the force and the acceleration it gives"
+    }
+  ],
+  "links": [
+    {
+      "l": "NASA Glenn · Newton's Laws of Motion",
+      "u": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/",
+      "t": "intro"
+    },
+    {
+      "l": "NASA Glenn · Rocket Thrust Equation",
+      "u": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-thrust-equation/",
+      "t": "core"
+    }
+  ],
+  "reviewed_at": "2026-12-09",
+  "review_hash": "421b2b4a04a4"
+}

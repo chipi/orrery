@@ -1,0 +1,513 @@
+/**
+ * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
+ * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
+ * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
+ * from such a value, and says which. Ids R1–R33 (R19, a secondary source, retired) are the proposal's reference ledger
+ * . Numbers only: no imagery from any
+ * source is used (operator rule, 2026-12-07).
+ */
+import { VOYAGER2_FLYBYS } from './voyager2-flybys.data';
+
+const V2_JUPITER = VOYAGER2_FLYBYS.find((f) => f.planet === 'jupiter')!;
+
+export interface RefSource {
+  title: string;
+  url: string;
+  /** NASA / JPL / ESA / launch-provider record, or a secondary summary (Wikipedia, press). */
+  primary: boolean;
+}
+
+export const REF_SOURCES = {
+  R3: {
+    title: 'NASA MSC Internal Note 70-FM-20, "The Apollo 11 Adventure" (1970)',
+    url: 'https://www.ibiblio.org/apollo/NARA-SW/TheApollo11Adventure.pdf',
+    primary: true,
+  },
+  R4: {
+    title: 'NASA SP-4029, Apollo by the Numbers: Apollo 11 ascent phase',
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11d_Ascent_Phase.htm',
+    primary: true,
+  },
+  R5: {
+    title: 'NASA SP-4029, Apollo by the Numbers: Apollo 11 timeline',
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm',
+    primary: true,
+  },
+  R6: {
+    title: 'NASA SP-4029, Apollo by the Numbers: Apollo 11 summary',
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm',
+    primary: true,
+  },
+  R7: {
+    title: 'NASA SP-4029, Apollo by the Numbers: translunar injection table',
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-24_Translunar_Injection.htm',
+    primary: true,
+  },
+  R8: {
+    title: 'ULA, Atlas V Mars 2020 mission booklet',
+    url: 'https://www.ulalaunch.com/docs/default-source/launch-booklets/mars2020_mobrochure_200717.pdf',
+    primary: true,
+  },
+  R10: {
+    title: 'JPL, Mars 2020 press kit: mission',
+    url: 'http://www.jpl.nasa.gov/news/press_kits/mars_2020/launch/mission/',
+    primary: true,
+  },
+  R11: {
+    title: 'Orion Artemis I Entry Performance, AAS 24-174 (NASA NTRS)',
+    url: 'https://ntrs.nasa.gov/api/citations/20240000024/downloads/AAS_24_174_Orion_Artemis_I_Entry_Performance.pdf',
+    primary: true,
+  },
+  R12: {
+    title: 'NASA Earth Observatory, Catalog of Earth Satellite Orbits',
+    url: 'https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits',
+    primary: true,
+  },
+  R14: {
+    title: 'USGS / IAU Gazetteer of Planetary Nomenclature: Mare Tranquillitatis',
+    url: 'https://planetarynames.wr.usgs.gov/Feature/Mare%20Tranquillitatis',
+    primary: true,
+  },
+  R16: {
+    title: 'JPL Solar System Dynamics, Planetary Physical Parameters',
+    url: 'https://ssd.jpl.nasa.gov/planets/phys_par.html',
+    primary: true,
+  },
+  R17: {
+    title: 'NASA, International Space Station facts and figures',
+    url: 'https://www.nasa.gov/international-space-station/space-station-facts-and-figures/',
+    primary: true,
+  },
+  R25: {
+    title: 'NASA, International Space Station (reference page)',
+    url: 'https://www.nasa.gov/reference/international-space-station/',
+    primary: true,
+  },
+  R26: {
+    title: 'JPL, Mars 2020 press kit: quick facts',
+    url: 'https://www.jpl.nasa.gov/news/press_kits/mars_2020/launch/quick_facts/',
+    primary: true,
+  },
+  R27: {
+    title: 'JPL Horizons, Voyager 2 (spacecraft -32) trajectory',
+    url: 'https://ssd.jpl.nasa.gov/horizons/',
+    primary: true,
+  },
+  R28: {
+    title: 'NASA SP-4029, Apollo by the Numbers: entry, splashdown and recovery',
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-40_Entry_Splashdown_and_Recovery.htm',
+    primary: true,
+  },
+  R29: {
+    title:
+      'NASA SP-4029, Apollo by the Numbers (PDF): Apollo 11 translunar, lunar orbit and ascent tables',
+    url: 'https://www.nasa.gov/wp-content/uploads/2023/04/sp-4029.pdf',
+    primary: true,
+  },
+  R30: {
+    title: 'NASA MSC-00171, Apollo 11 Mission Report (1969), NTRS 19700008096',
+    url: 'https://ntrs.nasa.gov/api/citations/19700008096/downloads/19700008096.pdf',
+    primary: true,
+  },
+  R31: {
+    title:
+      'Wakefield & Pitts (NASA Ames), Analysis of the Heat-Shield Experiment on the Pioneer-Venus Entry Probes, AIAA 80-1494',
+    url: 'https://discovery.larc.nasa.gov/pdf_files/36_PV_heatshield.pdf',
+    primary: true,
+  },
+  R32: {
+    title: 'Tauber et al., A Fast Code for Jupiter Atmospheric Entry Analysis, NASA/TM-1999-208796',
+    url: 'https://ntrs.nasa.gov/api/citations/20040081035/downloads/20040081035.pdf',
+    primary: true,
+  },
+  R33: {
+    title: 'NASA JPL Education, How Far Away Is Space?',
+    url: 'https://www.jpl.nasa.gov/edu/resources/teachable-moment/how-far-away-is-space/',
+    primary: true,
+  },
+  R34: {
+    title: 'NASA SP-4029, Apollo by the Numbers: Apollo 11 Earth orbit phase',
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11e_Earth_Orbit_Phase.htm',
+    primary: true,
+  },
+  R35: {
+    title:
+      'NASA MSC Mission Planning and Analysis Division, Apollo 11 Entry Postflight Analysis (MSC Internal Note 70-FM-30, Feb 1970)',
+    url: 'https://apollojournals.org/afj/ap11fj/pdf/19740072963_as11-entry-analysis-19700220.pdf',
+    primary: true,
+  },
+} as const satisfies Record<string, RefSource>;
+
+export type RefSourceId = keyof typeof REF_SOURCES;
+
+export interface RefValue {
+  value: number;
+  /** Display unit of `value` (km/s, m/s, km2/s2, deg, km, min, day, nmi, MN; 'date': days from
+   *  2000-01-01). */
+  unit: string;
+  source: RefSourceId;
+  /** The number as the source prints it, when `value` is a unit conversion of it. */
+  original?: { value: number; unit: string };
+  /** Computed here from the source's numbers (a difference of dates, a square), not printed. */
+  computed?: boolean;
+}
+
+export interface RefCase {
+  id: string;
+  /** i18n key of the mission or object name. */
+  labelKey: string;
+  /** ISO date of the event the values describe, when there is one. */
+  date?: string;
+  values: Record<string, RefValue>;
+}
+
+const FT_PER_S_TO_KM_PER_S = 0.0003048;
+const FT2_PER_S2_TO_KM2_PER_S2 = 0.0003048 ** 2;
+const ft = (v: number): number => v * FT_PER_S_TO_KM_PER_S;
+/** The international nautical mile, exactly 1,852 m. */
+const NMI_TO_KM = 1.852;
+
+export const REFERENCE_CASES = {
+  apollo11: {
+    id: 'apollo11',
+    labelKey: 'lab.ref.apollo11',
+    date: '1969-07-16',
+    values: {
+      tliDv: {
+        value: ft(10441),
+        unit: 'km/s',
+        source: 'R3',
+        original: { value: 10441, unit: 'ft/s' },
+      },
+      loi1Dv: {
+        value: ft(2918),
+        unit: 'km/s',
+        source: 'R3',
+        original: { value: 2918, unit: 'ft/s' },
+      },
+      // "S-IVB 2nd burn ignition (STDV open). 002:44:16.2" to "S-IVB 2nd burn cutoff.
+      // 002:50:03.03" (R5): the TLI burn
+      tliBurn: {
+        value: 2 * 3600 + 50 * 60 + 3.03 - (2 * 3600 + 44 * 60 + 16.2),
+        unit: 's',
+        source: 'R5',
+        computed: true,
+      },
+      // S-IVB 2nd burn cutoff GET 002:50:03.03 to LOI ignition GET 075:49:50.37 (R5)
+      translunarCoast: {
+        value: (75 * 3600 + 49 * 60 + 50.37 - (2 * 3600 + 50 * 60 + 3.03)) / 86400,
+        unit: 'day',
+        source: 'R5',
+        computed: true,
+      },
+      // the only translunar midcourse correction (MCC-2), GET 026:44:58.64, SPS (R29, PDF p.113)
+      mcc2Dv: {
+        value: 20.9 * 0.3048,
+        unit: 'm/s',
+        source: 'R29',
+        original: { value: 20.9, unit: 'ft/s' },
+      },
+      // space-fixed speed at LOI-1 cutoff, GET 075:55:47.90: periapsis of the 169.7 × 60 n mi
+      // orbit (R29, PDF p.113)
+      loi1CutoffSpeed: {
+        value: ft(5479.0),
+        unit: 'km/s',
+        source: 'R29',
+        original: { value: 5479.0, unit: 'ft/s' },
+      },
+      // "1.7 ft/sec vertically", with 2.1 ft/s to the crew's left and negligible forward (R30,
+      // "Landing Dynamics", PDF p.55)
+      // powered descent: ignition GET 102:33:05.01 (R5) to "Landing on the surface occurred at
+      // 102:45:39.9" (R30, "Landing Dynamics")
+      poweredDescentToLanding: {
+        value: 102 * 3600 + 45 * 60 + 39.9 - (102 * 3600 + 33 * 60 + 5.01),
+        unit: 's',
+        source: 'R30',
+        computed: true,
+      },
+      // "the pericynthion point would be at approximately 50 000 feet altitude": where powered
+      // descent began (R30, section 5.2)
+      descentOrbitPericynthion: {
+        value: 50000 * 0.0003048,
+        unit: 'km',
+        source: 'R30',
+        original: { value: 50000, unit: 'ft' },
+      },
+      touchdownVertical: {
+        value: 1.7 * 0.3048,
+        unit: 'm/s',
+        source: 'R30',
+        original: { value: 1.7, unit: 'ft/s' },
+      },
+      // LM ascent burn, lunar liftoff to orbit insertion, 434.88 s (R29, PDF p.114)
+      lmAscentDv: {
+        value: ft(6070.1),
+        unit: 'km/s',
+        source: 'R29',
+        original: { value: 6070.1, unit: 'ft/s' },
+      },
+      teiDv: {
+        value: ft(3279),
+        unit: 'km/s',
+        source: 'R3',
+        original: { value: 3279, unit: 'ft/s' },
+      },
+      // "entry interface (400 000 ft) occurred at 195:03:06 g.e.t." (R3)
+      entryInterfaceAlt: {
+        value: 400000 * 0.0003048,
+        unit: 'km',
+        source: 'R3',
+        original: { value: 400000, unit: 'ft' },
+      },
+      tliC3: {
+        value: -14979133 * FT2_PER_S2_TO_KM2_PER_S2,
+        unit: 'km2/s2',
+        source: 'R7',
+        original: { value: -14979133, unit: 'ft2/s2' },
+      },
+      parkingPeriod: { value: 88.18, unit: 'min', source: 'R6' },
+      // Earth orbit insertion 000:11:49.33: "100.4 98.9 88.18 32.521" (apogee, perigee, period,
+      // inclination in deg) (R34)
+      parkingInclination: { value: 32.521, unit: 'deg', source: 'R34' },
+      // the midcourse correction gave "a pericynthion altitude of 61.5 miles, as compared with the
+      // desired value of 60.0"; the report's distances are nautical miles (R30, section 7.4.3)
+      desiredPericynthion: {
+        value: 60 * NMI_TO_KM,
+        unit: 'km',
+        source: 'R30',
+        original: { value: 60, unit: 'nmi' },
+      },
+      // "100.4 by 98.9 n mi" above a spherical Earth of 3,443.934 n mi (R6)
+      parkingApogee: {
+        value: 100.4 * NMI_TO_KM,
+        unit: 'km',
+        source: 'R6',
+        computed: true,
+        original: { value: 100.4, unit: 'nmi' },
+      },
+      parkingPerigee: {
+        value: 98.9 * NMI_TO_KM,
+        unit: 'km',
+        source: 'R6',
+        computed: true,
+        original: { value: 98.9, unit: 'nmi' },
+      },
+      entrySpeed: {
+        value: ft(36194),
+        unit: 'km/s',
+        source: 'R3',
+        original: { value: 36194, unit: 'ft/s' },
+      },
+      entryAngle: { value: -6.48, unit: 'deg', source: 'R3' },
+      // the entry table's single "Maximum g" (R28); R3's 6.7/6.1 g are the entry monitor's trace
+      maxEntryG: { value: 6.56, unit: 'g', source: 'R28' },
+      landingMiss: { value: 1.69, unit: 'nmi', source: 'R3' },
+      // the load the entry monitoring system sensed: two peaks (R3, re-read 2026-12-08)
+      entryPeakLoadFirst: { value: 6.7, unit: 'g', source: 'R3' },
+      entryPeakLoadFinal: { value: 6.1, unit: 'g', source: 'R3' },
+      // entry interface to splashdown: planned 1285 n mi, steered to 1500 n mi to overfly bad
+      // weather (R3, re-read 2026-12-08)
+      entryRangePlanned: {
+        value: 1285 * NMI_TO_KM,
+        unit: 'km',
+        source: 'R3',
+        computed: true,
+        original: { value: 1285, unit: 'nmi' },
+      },
+      entryRangeFlown: {
+        value: 1500 * NMI_TO_KM,
+        unit: 'km',
+        source: 'R3',
+        computed: true,
+        original: { value: 1500, unit: 'nmi' },
+      },
+      // the command module's hypersonic L/D, fitted after the flight to the tracking and the entry
+      // monitor's trace, and the relative (Earth-fixed) range from entry to the target the
+      // computer steered for (R35 §4.1, §5.1.1)
+      entryLiftToDrag: { value: 0.282, unit: '', source: 'R35' },
+      entryRangeToTarget: {
+        value: 1497 * NMI_TO_KM,
+        unit: 'km',
+        source: 'R35',
+        computed: true,
+        original: { value: 1497, unit: 'nmi' },
+      },
+    },
+  },
+  mars2020: {
+    id: 'mars2020',
+    labelKey: 'lab.ref.mars2020',
+    date: '2020-07-30',
+    values: {
+      launchC3: { value: 14.49, unit: 'km2/s2', source: 'R8' },
+      launchVInf: { value: Math.sqrt(14.49), unit: 'km/s', source: 'R8', computed: true },
+      launchDeclination: { value: 35.32, unit: 'deg', source: 'R8' },
+      rd180Thrust: { value: 3.83, unit: 'MN', source: 'R8' },
+      srbThrustEach: { value: 1.55, unit: 'MN', source: 'R8' },
+      // "Total mass at launch (including rocket; Mars 2020 Perseverance mission components; and
+      // Ingenuity Mars Helicopter): About 1.17 million pounds (531,000 kilograms)" (R26)
+      liftoffMass: { value: 531000, unit: 'kg', source: 'R26' },
+      // "targeted to begin July 20 and extend to Aug. 11, 2020" (R10), as days from 2000-01-01
+      launchPeriodOpen: { value: 7506, unit: 'date', source: 'R10' },
+      launchPeriodClose: { value: 7528, unit: 'date', source: 'R10' },
+      // launched 2020-07-30 (R8), landed 2021-02-18 (R10): 203 days
+      cruiseDays: { value: 203, unit: 'day', source: 'R10', computed: true },
+      launchDay: { value: 7516, unit: 'date', source: 'R8' },
+      landingDay: { value: 7719, unit: 'date', source: 'R10' },
+    },
+  },
+  artemis1: {
+    id: 'artemis1',
+    labelKey: 'lab.ref.artemis1',
+    date: '2022-12-11',
+    values: {
+      entrySpeed: {
+        value: ft(36062.66),
+        unit: 'km/s',
+        source: 'R11',
+        original: { value: 36062.66, unit: 'ft/s' },
+      },
+      entryAngle: { value: -5.664, unit: 'deg', source: 'R11' },
+      entryRange: { value: 3176.65, unit: 'nmi', source: 'R11' },
+      landingMiss: { value: 2, unit: 'nmi', source: 'R11' },
+    },
+  },
+  iss: {
+    id: 'iss',
+    labelKey: 'lab.ref.iss',
+    values: {
+      inclination: { value: 51.6397, unit: 'deg', source: 'R12' },
+      period: { value: 90, unit: 'min', source: 'R17' },
+      // "ISS orbits at an altitude of between 370–460 km (200–250 nmi)"
+      altitudeLow: { value: 370, unit: 'km', source: 'R25' },
+      altitudeHigh: { value: 460, unit: 'km', source: 'R25' },
+    },
+  },
+  gps: {
+    id: 'gps',
+    labelKey: 'lab.ref.gps',
+    values: {
+      // "26,560 kilometers from the center of the Earth (about 20,200 kilometers above the surface)"
+      altitude: { value: 20200, unit: 'km', source: 'R12' },
+      period: { value: 12 * 60, unit: 'min', source: 'R12', computed: true },
+    },
+  },
+  geostationary: {
+    id: 'geostationary',
+    labelKey: 'lab.ref.geostationary',
+    values: {
+      radius: { value: 42164, unit: 'km', source: 'R12' },
+      // 23 h 56 min 4 s
+      period: { value: 23 * 60 + 56 + 4 / 60, unit: 'min', source: 'R12', computed: true },
+    },
+  },
+  voyager2Jupiter: {
+    id: 'voyager2Jupiter',
+    labelKey: 'lab.ref.voyager2',
+    date: '1979-07-09',
+    values: {
+      // from Jupiter's centre at 1979-07-09T22:30Z (Horizons, one-minute step); the 570,000 km
+      // "altitude" it replaced (Wikipedia) put the tick a radius too close
+      closestApproachRange: { value: V2_JUPITER.closestKm, unit: 'km', source: 'R27' },
+    },
+  },
+  // "The four probes all had 11.54-km/sec velocity at 200-km altitude" (R31)
+  pioneerVenus: {
+    id: 'pioneerVenus',
+    labelKey: 'lab.ref.pioneer-venus',
+    date: '1978-12-09',
+    values: { entryInterfaceAlt: { value: 200, unit: 'km', source: 'R31' } },
+  },
+  // "The trajectory calculation was begun at an altitude of 450 km, where the datum is the
+  // altitude at which the pressure is one bar" (R32)
+  galileoProbe: {
+    id: 'galileoProbe',
+    labelKey: 'lab.ref.galileo-probe',
+    date: '1995-12-07',
+    values: { entryInterfaceAlt: { value: 450, unit: 'km', source: 'R32' } },
+  },
+  // The Atlas V 541 that launched Mars 2020: its "Flight Profile" table, T+ (hr:min:sec), up to
+  // the first Centaur cutoff (R8, p.2; "All Values Approximate")
+  atlasV541: {
+    id: 'atlasV541',
+    labelKey: 'lab.ref.atlas-v-541',
+    date: '2020-07-30',
+    values: {
+      liftoff: { value: 1.1, unit: 's', source: 'R8' },
+      srbJettison: { value: 60 + 49.3, unit: 's', source: 'R8' },
+      fairingJettison: { value: 3 * 60 + 27.6, unit: 's', source: 'R8' },
+      beco: { value: 4 * 60 + 22.1, unit: 's', source: 'R8' },
+      centaurSeparation: { value: 4 * 60 + 28.1, unit: 's', source: 'R8' },
+      mes1: { value: 4 * 60 + 38.1, unit: 's', source: 'R8' },
+      meco1: { value: 11 * 60 + 27.9, unit: 's', source: 'R8' },
+    },
+  },
+  // "the Von Karman Line – is only 62 miles (100 kilometers) above sea level" (R33, read
+  // 2026-12-08)
+  karmanLine: {
+    id: 'karmanLine',
+    labelKey: 'lab.ref.karman',
+    values: { altitude: { value: 100, unit: 'km', source: 'R33' } },
+  },
+  mareTranquillitatis: {
+    id: 'mareTranquillitatis',
+    labelKey: 'lab.ref.mare-tranquillitatis',
+    values: {
+      latitude: { value: 8.35, unit: 'deg', source: 'R14' },
+      longitude: { value: 30.83, unit: 'deg', source: 'R14' },
+      diameter: { value: 875.75, unit: 'km', source: 'R14' },
+    },
+  },
+} as const satisfies Record<string, RefCase>;
+
+export type RefCaseId = keyof typeof REFERENCE_CASES;
+
+/**
+ * Apollo 11's ascent as R4 prints it (re-read 2026-12-08): ground elapsed time, altitude (n mi)
+ * and space-fixed velocity (ft/s) at eight events, liftoff to orbit insertion. Space-fixed is
+ * inertial, the speed the Lab's ascent integrator reports, so the two compare directly.
+ */
+export const APOLLO11_ASCENT: readonly {
+  labelKey: string;
+  tS: number;
+  altNmi: number;
+  speedFtS: number;
+  source: RefSourceId;
+}[] = [
+  { labelKey: 'lab.ev.liftoff', tS: 0.63, altNmi: 0.032, speedFtS: 1340.7, source: 'R4' },
+  { labelKey: 'lab.ev.mach-1', tS: 66.3, altNmi: 4.236, speedFtS: 2023.9, source: 'R4' },
+  { labelKey: 'lab.ev.max-q', tS: 83.0, altNmi: 7.326, speedFtS: 2671.9, source: 'R4' },
+  { labelKey: 'lab.ev.s-ic-center', tS: 135.2, altNmi: 23.761, speedFtS: 6492.8, source: 'R4' },
+  { labelKey: 'lab.ev.s-ic-cutoff', tS: 161.63, altNmi: 35.701, speedFtS: 9068.6, source: 'R4' },
+  { labelKey: 'lab.ev.s-ii-cutoff', tS: 548.22, altNmi: 101.142, speedFtS: 22690.8, source: 'R4' },
+  { labelKey: 'lab.ev.s-ivb-cutoff', tS: 699.33, altNmi: 103.202, speedFtS: 25561.6, source: 'R4' },
+  { labelKey: 'lab.ev.insertion', tS: 709.33, altNmi: 103.176, speedFtS: 25567.9, source: 'R4' },
+];
+
+/** An APOLLO11_ASCENT row in SI: seconds, km, km/s. */
+export const ascentPointSi = (
+  p: (typeof APOLLO11_ASCENT)[number],
+): { tS: number; altKm: number; speedKms: number } => ({
+  tS: p.tS,
+  altKm: p.altNmi * NMI_TO_KM,
+  speedKms: ft(p.speedFtS),
+});
+
+/**
+ * Equatorial radii (km) as printed in R16 (JPL SSD, Planetary Physical Parameters). A stationary
+ * orbit's height is measured above the equator, so it subtracts this radius, not the mean radius
+ * the body tables carry (Earth: 6,378.1366 against 6,371.0084 km; the 7 km difference is why
+ * geostationary read 35,793 km instead of 35,786).
+ */
+export const EQUATORIAL_RADIUS_SOURCE = 'R16' satisfies RefSourceId;
+export const EQUATORIAL_RADIUS_KM: Readonly<Record<string, number>> = {
+  mercury: 2440.53,
+  venus: 6051.8,
+  earth: 6378.1366,
+  mars: 3396.19,
+  jupiter: 71492,
+  saturn: 60268,
+  uranus: 25559,
+  neptune: 24764,
+  pluto: 1188.3,
+};

@@ -34,6 +34,11 @@
   ],
   "flight_events": [
     {
+      "met": 934.4903,
+      "label": "3I/ATLAS — um cometa interestelar",
+      "description": "Novembro de 2025. A Juice observou o cometa interestelar 3I/ATLAS de 2 a 25 de novembro; sua maior aproximação do cometa foi em 4 de novembro, a cerca de 0,4 UA (aproximadamente 60 milhões de km)."
+    },
+    {
       "met": 1263,
       "label": "Terra nº 2 — assistência gravitacional",
       "description": "Setembro de 2026. Acrescenta energia para o terceiro trecho do cruzeiro até Júpiter."

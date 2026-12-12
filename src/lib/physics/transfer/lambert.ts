@@ -112,7 +112,15 @@ export function solveLambert(
   let aLo = s / 2 + 1e-6;
   let aHi = aMax;
 
-  if (!highPath) {
+  // Both branches start 1e-6 above the minimum-energy ellipse (a = s/2), so a TOF between the
+  // two branches' values there (the min-energy time itself, e.g. a Hohmann half-period) was
+  // rejected by both. It is the min-energy transfer: take a = s/2 on either branch.
+  const tLowAtMin = lambertTOF(aLo, s, c, mu, false, longWay);
+  const tHighAtMin = lambertTOF(aLo, s, c, mu, true, longWay);
+  if (tof >= tLowAtMin && tof <= tHighAtMin) {
+    aLo = s / 2;
+    aHi = s / 2;
+  } else if (!highPath) {
     // LOW branch: lambertTOF is monotonically DECREASING in a.
     if (lambertTOF(aLo, s, c, mu, false, longWay) < tof) return null;
     if (lambertTOF(aHi, s, c, mu, false, longWay) > tof) return null;

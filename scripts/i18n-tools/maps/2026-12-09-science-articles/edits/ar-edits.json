@@ -1,0 +1,18 @@
+[
+  {
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "narrative_101.2",
+    "term": "propellant",
+    "decision": "change",
+    "find": "كلما احترق وقوده،",
+    "replace": "كلما احترق وقوده الدافع،"
+  },
+  {
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "body_paragraphs.1",
+    "term": "propellant",
+    "decision": "change",
+    "find": "لأنه يقذف وقوده.",
+    "replace": "لأنه يقذف وقوده الدافع."
+  }
+]

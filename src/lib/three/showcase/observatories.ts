@@ -524,7 +524,7 @@ function sunshieldLayer(
 /**
  * Webb's deployments after launch, [start, end] in days after the 12:20 UTC liftoff on
  * 2021-12-25 (NASA Webb blog posts of each day; ESA for the solar array; sources and the UTC
- * times in docs/wip/2026-12-03-fly-heroes-next/jwst-sources.md). Where a post gives only the end,
+ * times in docs/research/sources/2026-12-03-jwst-sources.md). Where a post gives only the end,
  * the start is estimated from the motion's usual length (the pallets take 18 to 20 min): both
  * pallets, the momentum flap, layers 1 and 2 (layer 2's end too), layer 4 (no time published, placed on 4 Jan before layer 5), and the
  * starboard wing (NASA's coverage from 14:00 UTC). The solar array's end is an estimate too.
@@ -1806,7 +1806,7 @@ export function buildSpektrRg(): THREE.Group {
 export const ROMAN_H = 12.7;
 
 /**
- * Roman as deployed. From the sourced note (docs/wip/2026-11-26-roman-spherex-sourced.md):
+ * Roman as deployed. From the sourced note (docs/research/sources/2026-11-26-roman-spherex-sourced.md):
  * about 12.7 m tall, over 4.4 m wide across the solar panels, a barrel-shaped optical tube around
  * the 2.4 m primary mirror, the Wide Field Instrument and the Coronagraph behind it, a bus 2.5 m
  * wide and 2 m tall, a Solar Array Sun Shield that doubles as thermal shield, a lower instrument

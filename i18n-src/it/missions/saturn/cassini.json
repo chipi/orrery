@@ -43,6 +43,46 @@
       "met": 1172,
       "label": "Giove — fionda gravitazionale",
       "description": "9,85 milioni di km da Giove il 2000-12-30, con un'osservazione congiunta simultanea insieme a Galileo (in orbita gioviana). La gravità di Giove fornisce gli ultimi 2,5 km/s necessari per un trasferimento simile a quello di Hohmann verso Saturno, raggiunto 3,6 anni dopo."
+    },
+    {
+      "met": 2431.4514,
+      "label": "Febe — sorvolo",
+      "description": "2004-06-11, a 2.068 km dalla piccola luna esterna di Saturno, 19 giorni prima dell'inserimento in orbita."
+    },
+    {
+      "met": 2627.7201,
+      "label": "Huygens rilasciata",
+      "description": "2004-12-25, 02:00 UTC. Cassini lasciò andare la sonda Huygens dell'ESA per i suoi 20 giorni di volo inerziale verso Titano."
+    },
+    {
+      "met": 2648.1217,
+      "label": "Huygens atterra su Titano",
+      "description": "2005-01-14. Dopo 2 h 27 min sotto i paracadute, Huygens toccò il suolo di Titano: il primo atterraggio nel Sistema solare esterno. Continuò a trasmettere dalla superficie per circa 70 minuti."
+    },
+    {
+      "met": 2829.4667,
+      "label": "Encelado — il pennacchio",
+      "description": "2005-07-14, 166 km. Cassini trovò una nuvola di vapore acqueo sopra il polo sud di Encelado, alimentata da fratture relativamente calde della crosta."
+    },
+    {
+      "met": 3201.6542,
+      "label": "Titano — laghi",
+      "description": "2006-07-22, 950 km. Il radar di Cassini trovò laghi su Titano, alcuni larghi appena 1 km."
+    },
+    {
+      "met": 7133.0139,
+      "label": "Grand Finale — il primo tuffo all'interno degli anelli",
+      "description": "2017-04-26. Il primo di 22 tuffi attraverso lo spazio tra Saturno e il suo anello più interno, un'impresa mai tentata prima da alcuna sonda."
+    },
+    {
+      "met": 7271.4312,
+      "label": "Titano — l'ultimo sorvolo",
+      "description": "2017-09-11, circa 120.000 km. Il «bacio d'addio»: la gravità di Titano piegò la traiettoria di Cassini verso Saturno."
+    },
+    {
+      "met": 7275.0757,
+      "label": "Dentro Saturno — fine della missione",
+      "description": "2017-09-15. Cassini si tuffò nell'atmosfera di Saturno, inviando dati finché il segnale non si perse, così da non poter mai contaminare Titano o Encelado."
     }
   ]
 }

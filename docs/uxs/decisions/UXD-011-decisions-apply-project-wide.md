@@ -7,7 +7,7 @@
   segment so I can visually validate" (operator note `decisions-apply-project-wide`, modified
   2026-11-11); "Definition of done — every slice (operator, 2026-11-11: no partial updates,
   quality over speed)" and "Checks and balances (operator, 2026-11-11: invest time up front)"
-  (`docs/wip/2026-11-11-ux-feedback-plan.md` lines 467 and 483)
+  (the UX feedback plan and 483)
 - **Answers**: the whole feedback list; every slice
 - **Changes**: UXS-000 §How a UX change moves and §Definition of done (this series). AGENTS.md has
   no line for it yet.

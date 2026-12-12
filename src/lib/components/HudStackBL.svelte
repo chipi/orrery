@@ -73,7 +73,7 @@
   .hud-stack-bl {
     position: absolute;
     left: 12px;
-    /* --ruler-clear lifts the column over the centred footer on narrow windows (SurfaceScene). */
+    /* --ruler-clear lifts the column over a route's own bottom bar (/explore's time dock). */
     bottom: max(14px, var(--ruler-clear, 0px));
     z-index: 7;
     display: flex;

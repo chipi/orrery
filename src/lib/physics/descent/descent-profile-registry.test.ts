@@ -5,6 +5,7 @@ import { describe, it, expect } from 'vitest';
 import {
   expandDescentProfile,
   hasDescentProfile,
+  loadDescentProfile,
   loadDescentProfileFile,
   DESCENT_MISSION_IDS,
   type RawDescentProfile,
@@ -27,7 +28,7 @@ const apollo11 = loadRaw('apollo11');
 describe('hasDescentProfile gate', () => {
   it('covers the landers + Tier-1 Earth re-entry (incl. apollo8 lunar return), rejects the rest', () => {
     // Moon/Mars/Venus + outer/small-body + Earth-orbit capsules + apollo8 (10.8 km/s lunar return).
-    expect(DESCENT_MISSION_IDS.size).toBe(89); // + soyuz-19 (2026-12-01), + crew-dragon-demo-2, shenzhou-12, soyuz-tm-31 and soyuz-t-15 (W9), + chandrayaan2 (Vikram, to contact lost), + starship-flight-5, + the five private landers (F10)
+    expect(DESCENT_MISSION_IDS.size).toBe(93); // + apollo10, apollo13, shenzhou-5 and soyuz-t-13 (2026-12-09, guided entries), + soyuz-19 (2026-12-01), + crew-dragon-demo-2, shenzhou-12, soyuz-tm-31 and soyuz-t-15 (W9), + chandrayaan2 (Vikram, to contact lost), + starship-flight-5, + the five private landers (F10)
     expect(hasDescentProfile('apollo11')).toBe(true);
     expect(hasDescentProfile('curiosity')).toBe(true);
     expect(hasDescentProfile('friendship-7')).toBe(true);
@@ -36,6 +37,16 @@ describe('hasDescentProfile gate', () => {
     expect(hasDescentProfile('voyager1')).toBe(false);
     expect(hasDescentProfile(undefined)).toBe(false);
     expect(hasDescentProfile(null)).toBe(false);
+  });
+  it("Cassini plays Huygens' descent", async () => {
+    expect(hasDescentProfile('cassini')).toBe(true);
+    const asked: string[] = [];
+    const fetchFn = (async (url: string) => {
+      asked.push(url);
+      return new Response(null, { status: 404 });
+    }) as unknown as typeof fetch;
+    await loadDescentProfile('cassini', fetchFn);
+    expect(asked).toEqual(['/data/descent-profiles/huygens.json']);
   });
 });
 
@@ -97,6 +108,45 @@ describe('loadDescentProfileFile: a second descent that is not a mission landing
     expect(p?.siteId).toBe(id);
     expect(hasDescentProfile(id)).toBe(false);
     expect(integrateDescent(p!).touchdownSuccess).toBe(true);
+  });
+  // The sample-return capsules come home on ballistic entries: nothing steers them, so no sample
+  // names a flight computer. Peak g against the sources: OSIRIS-REx "approximately 40 g's"
+  // predicted (NASA EDL paper); Hayabusa about 48-50 g (secondary); Luna 16 and 24 "350 g's"
+  // (NASA TM-77654), the speed and angle fitted to it.
+  it.each([
+    ['osiris-rex-return', 40],
+    ['hayabusa1-return', 48],
+    ['hayabusa2-return', 50],
+    ['luna16-return', 350],
+    ['luna24-return', 350],
+  ] as const)('%s lands ballistic, no computer, near %d g', async (id, g) => {
+    const p = await loadDescentProfileFile(id, serve(id));
+    expect(p?.body).toBe('earth');
+    expect(hasDescentProfile(id)).toBe(false);
+    const s = integrateDescent(p!);
+    expect(s.touchdownSuccess).toBe(true);
+    expect(s.states.every((x) => x.guidanceMode === undefined)).toBe(true);
+    expect(s.peakDecel.g).toBeGreaterThan(g * 0.8);
+    expect(s.peakDecel.g).toBeLessThan(g * 1.1);
+  });
+  // The skip entries come home guided (ADR-105): the Apollo CMC port flies them under Orion's and
+  // Chang'e's phase names; their gates are in skip-entries.test.ts.
+  it.each([
+    ['artemis1-return', 'orion'],
+    ['change5-return', 'change'],
+    ['change6-return', 'change'],
+  ] as const)('loads %s, a guided skip entry named as %s', async (id, names) => {
+    const p = await loadDescentProfileFile(id, serve(id));
+    expect(p?.body).toBe('earth');
+    expect(hasDescentProfile(id)).toBe(false);
+    expect(p?.entryGuidance).toBe('apollo-cmc');
+    expect(p?.entryComputerNames).toBe(names);
+  });
+  it('loads artemis2-return, a direct entry on the constant-bank solve', async () => {
+    const p = await loadDescentProfileFile('artemis2-return', serve('artemis2-return'));
+    expect(p?.body).toBe('earth');
+    expect(p?.entryGuidance).toBeUndefined();
+    expect(p?.targetDownrangeKm).toBe(3148);
   });
   it('fails closed on a bad id, a missing file', async () => {
     expect(await loadDescentProfileFile('../secret', serve('x'))).toBeNull();

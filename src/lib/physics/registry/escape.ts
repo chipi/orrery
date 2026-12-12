@@ -1,9 +1,21 @@
 /** "Leave the solar system" formulas: solar escape velocity, heliocentric escape Δv, Oberth departure, gravity assists. */
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
+import { logSpace } from '../util/log-space';
 import { circularVelocityKms, escapeVelocityKms } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
+import { EQUATORIAL_RADIUS_KM } from '../reference-cases';
 import { MU_SUN_KM3_S2, AU_TO_KM } from '../util/constants';
 import { ORBIT_BODY_IDS } from './shared';
+import { assistTour, tourTrace, SOLAR_ESCAPE_1AU_KMS } from '../mechanics/assist-tour';
+import { HELIO_ORBIT_AU } from '../util/heliocentric';
+import { VOYAGER2_FLYBYS } from '../voyager2-flybys.data';
+
+const voyager2 = VOYAGER2_FLYBYS.map((f) => ({
+  planetLabelKey: `lab.body.${f.planet}`,
+  rAu: f.rAu,
+  vInKms: f.vInKms,
+  vOutKms: f.vOutKms,
+}));
 
 // ─── M6 "leave the solar system" — escape velocity + gravity assist ──────────
 
@@ -49,7 +61,7 @@ export const solarEscapeVelocity: FormulaDef<{ distanceAu: number }> = {
     }
     const vEsc = escapeVelocityKms(distanceAu * AU_TO_KM, MU_SUN_KM3_S2);
     const points: Vec2[] = [];
-    for (let au = 0.2; au <= 30.001; au += 0.5) {
+    for (const au of logSpace(0.2, 30, 80)) {
       points.push({ x: au, y: escapeVelocityKms(au * AU_TO_KM, MU_SUN_KM3_S2) });
     }
     return {
@@ -58,9 +70,10 @@ export const solarEscapeVelocity: FormulaDef<{ distanceAu: number }> = {
       assumptions: ['lab.assume.point-mass', 'lab.assume.sun-only'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'distanceAu' },
         provenance: { fidelity: 'computed', module: 'mechanics/orbits' },
         assumptions: ['lab.assume.sun-only'],
-        x: { labelKey: 'lab.axis.distance-au', units: 'AU' },
+        x: { labelKey: 'lab.axis.distance-au', units: 'AU', scale: 'log' },
         y: { labelKey: 'lab.axis.speed', units: 'km/s' },
         series: [{ points }],
         marks: [
@@ -151,6 +164,7 @@ export const oberthDepartureDv: FormulaDef<{ vInfKms: number; body: string; alti
     titleKey: 'lab.f.oberth.title',
     inWordsKey: 'lab.f.oberth.in-words',
     citationKey: 'propulsion/oberth-effect',
+    alsoScience: ['propulsion/v-infinity', 'mission-phases/trans-x-injection'],
     learnMore: { url: 'https://en.wikipedia.org/wiki/Oberth_effect', source: 'wikipedia' },
     domain: 'transfer',
     tier: 7,
@@ -235,7 +249,7 @@ export const oberthDepartureDv: FormulaDef<{ vInfKms: number; body: string; alti
  * The magnitude here is the honest UPPER bound; real flybys turn less than 180°. A massive,
  * fast planet like Jupiter bends hardest, which is why the outer-system probes flew past it.
  */
-export const gravityAssist: FormulaDef<{ vInfKms: number }> = {
+export const gravityAssist: FormulaDef<{ vInfKms: number; periapsisRadii: number }> = {
   id: 'gravity-assist',
   titleKey: 'lab.f.grav.title',
   inWordsKey: 'lab.f.grav.in-words',
@@ -255,9 +269,20 @@ export const gravityAssist: FormulaDef<{ vInfKms: number }> = {
       min: 0,
       max: 30,
     },
+    {
+      // the closest approach, in Jupiter radii: it bounds the turn (the same input as the chain)
+      key: 'periapsisRadii',
+      labelKey: 'lab.f.assistchain.periapsis',
+      units: '',
+      kind: 'number',
+      default: 2,
+      min: 1.05,
+      max: 100,
+      step: 0.05,
+    },
   ],
   outputs: [{ key: 'boost', labelKey: 'lab.f.grav.boost', units: 'km/s' }],
-  compute: ({ vInfKms }) => {
+  compute: ({ vInfKms, periapsisRadii = 2 }) => {
     if (!Number.isFinite(vInfKms) || vInfKms < 0) {
       const values: Record<string, Quantity> = {};
       return {
@@ -267,6 +292,25 @@ export const gravityAssist: FormulaDef<{ vInfKms: number }> = {
       } satisfies FormulaResult;
     }
     const boost = 2 * vInfKms; // ideal 180° turn — the ceiling, rarely reached
+    // The figure's flyby, at Jupiter (both goals fly there): the turn the closest approach
+    // allows, sin(δ/2) = 1/e with e = 1 + r_p v∞²/µ (µ: JPL's GM), and in the Sun's frame the
+    // arrival of a Hohmann leg, at its aphelion, slower than Jupiter, v∞ pointing straight back
+    // against its motion. A turn either way then raises the speed by the same amount.
+    const jup = locationModel('jupiter')!;
+    const rpRadii = Number.isFinite(periapsisRadii) ? Math.max(1, periapsisRadii) : 2;
+    // closest approach in Jupiter's equatorial radii (R16), as NASA gives flyby distances
+    const rJupKm = EQUATORIAL_RADIUS_KM.jupiter;
+    const rpKm = rpRadii * rJupKm;
+    const v2j = VOYAGER2_FLYBYS.find((f) => f.planet === 'jupiter')!;
+    const ecc = vInfKms > 0 ? 1 + (rpKm * vInfKms * vInfKms) / jup.muKm3s2 : Infinity;
+    const turnRad = vInfKms > 0 ? 2 * Math.asin(1 / ecc) : Math.PI;
+    const planetKms = Math.sqrt(MU_SUN_KM3_S2 / (HELIO_ORBIT_AU.jupiter * AU_TO_KM));
+    const inVec: [number, number] = [planetKms - vInfKms, 0];
+    const outVec: [number, number] = [
+      planetKms - vInfKms * Math.cos(turnRad),
+      vInfKms * Math.sin(turnRad),
+    ];
+    const gainKms = Math.hypot(outVec[0], outVec[1]) - Math.abs(inVec[0]);
     return {
       values: { boost: { value: boost, units: 'km/s' } },
       status: { ok: true },
@@ -276,25 +320,46 @@ export const gravityAssist: FormulaDef<{ vInfKms: number }> = {
         provenance: { fidelity: 'computed', module: 'mechanics/orbits' },
         assumptions: ['lab.assume.ideal-deflection'],
         vInfKms,
-        turnDeg: 110, // a representative strong deflection (not the 180° ideal)
+        turnDeg: (turnRad * 180) / Math.PI,
         boostKms: boost,
+        planetLabelKey: 'lab.body.jupiter',
+        planetRadiusKm: rJupKm,
+        muKm3s2: jup.muKm3s2,
+        periapsisRadii: rpRadii,
+        eccentricity: ecc,
+        planetKms,
+        helioIn: inVec,
+        helioOut: outVec,
+        gainKms,
+        drag: { inputKey: 'periapsisRadii', min: 1.05, max: 100 },
+        // Voyager 2's own Jupiter flyby, for scale: its v∞ in and out from JPL Horizons
+        voyager2: {
+          vInfInKms: v2j.vInfInKms,
+          vInfOutKms: v2j.vInfOutKms,
+        },
       },
     } satisfies FormulaResult;
   },
 };
 
 /**
- * Escape verdict (M6 payoff) — margin = capacity + assist − required, all in the honest
- * from-LEO Δv frame (required wires from the Oberth rung, ~8.7 km/s). A strong chemical
- * upper stage (~8.5) lands right on the line: the very biggest launches (New Horizons)
- * just clear it alone, most fall a hair short. A gravity assist supplies the margin — and,
- * more to the point, the extra speed to actually TOUR the outer planets (Voyager) rather
- * than merely limp past escape. Fail-honest when neither rocket nor assist is enough.
+ * Escape verdict (M6 payoff), in one frame: the Sun's (lab-visuals item 10, operator 2026-12-08).
+ * The rocket's Δv is burned at perigee of a 200 km parking orbit; the Oberth relation turns it
+ * into the v∞ it leaves Earth with, v∞ = √((v_circ + Δv)² − v_esc²), added along Earth's motion.
+ * The craft then coasts out and flies past up to four outer planets (`assistTour`, the tour card's
+ * model). The verdict compares its speed around the Sun after the last flyby with the Sun's escape
+ * speed at that distance, √(2µ/r): the margin. It replaced "capacity + assist − required", which
+ * added a speed gain in the Sun's frame to a Δv budget from low orbit.
+ *
+ * A strong chemical stage (8.5 km/s) leaves Earth at 41.8 km/s around the Sun, a hair under the
+ * 42.1 needed at 1 AU; a New Horizons-class 9 km/s clears it alone. Fail-honest when the craft
+ * cannot leave Earth, falls short of the next planet, or stays bound after the last flyby.
  */
+const PARKING_ALT_KM = 200;
 export const escapeVerdict: FormulaDef<{
   capacityKms: number;
-  assistKms: number;
-  requiredKms: number;
+  flybys: number;
+  periapsisRadii: number;
 }> = {
   id: 'escape-verdict',
   titleKey: 'lab.f.escverd.title',
@@ -307,7 +372,7 @@ export const escapeVerdict: FormulaDef<{
   domain: 'transfer',
   tier: 8,
   prereqs: ['heliocentric-escape-dv', 'gravity-assist'],
-  latex: '\\text{margin} = v_{\\text{cap}} + v_{\\text{assist}} - v_{\\text{req}}',
+  latex: '\\text{margin} = v_{\\odot,\\text{after}} - \\sqrt{2\\mu_\\odot / r}',
   inputs: [
     {
       key: 'capacityKms',
@@ -316,83 +381,123 @@ export const escapeVerdict: FormulaDef<{
       kind: 'number',
       default: 8.5, // a strong chemical upper stage's Δv from LEO
       min: 0,
+      max: 20,
+    },
+    {
+      key: 'flybys',
+      labelKey: 'lab.f.assistchain.flybys',
+      units: '',
+      kind: 'number',
+      default: 1,
+      min: 0,
+      max: 4,
+      step: 1,
+    },
+    {
+      key: 'periapsisRadii',
+      labelKey: 'lab.f.assistchain.periapsis',
+      units: '',
+      kind: 'number',
+      default: 2,
+      min: 1.05,
       max: 50,
-    },
-    {
-      key: 'assistKms',
-      labelKey: 'lab.f.escverd.assist',
-      units: 'km/s',
-      kind: 'number',
-      default: 0,
-      min: 0,
-      max: 60,
-    },
-    {
-      key: 'requiredKms',
-      labelKey: 'lab.f.escverd.required',
-      units: 'km/s',
-      kind: 'number',
-      default: 8.7, // the Oberth-discounted Δv from LEO to solar escape
-      min: 0,
-      max: 100,
+      step: 0.05,
     },
   ],
-  outputs: [{ key: 'margin', labelKey: 'lab.f.escverd.margin', units: 'km/s' }],
-  compute: ({ capacityKms, assistKms, requiredKms }) => {
+  outputs: [
+    { key: 'margin', labelKey: 'lab.f.escverd.margin', units: 'km/s' },
+    { key: 'departVInfKms', labelKey: 'lab.f.assistchain.vinf', units: 'km/s' },
+    { key: 'finalKms', labelKey: 'lab.f.assistchain.final', units: 'km/s' },
+  ],
+  compute: ({ capacityKms, flybys, periapsisRadii }) => {
+    const assumptions = [
+      'lab.assume.burn-from-leo',
+      'lab.assume.impulsive-burn',
+      'lab.assume.patched-conic',
+      'lab.assume.circular-orbits',
+      'lab.assume.coplanar',
+      'lab.assume.planets-aligned',
+      'lab.assume.best-turn',
+    ];
+    const fail = (reasonKey: string): FormulaResult => ({
+      values: {},
+      status: { ok: false, reasonKey },
+      assumptions,
+    });
     if (
-      !Number.isFinite(capacityKms) ||
-      !Number.isFinite(assistKms) ||
-      !Number.isFinite(requiredKms)
-    ) {
-      const values: Record<string, Quantity> = {};
-      return {
-        values,
-        status: { ok: false, reasonKey: 'lab.f.escape.err-input' },
-        assumptions: ['lab.assume.ideal-no-losses'],
-      } satisfies FormulaResult;
-    }
-    const margin = capacityKms + assistKms - requiredKms;
-    const base = {
-      assumptions: ['lab.assume.ideal-no-losses', 'lab.assume.patched-conic'],
-      figure: {
-        kind: 'dv-waterfall' as const,
-        provenance: { fidelity: 'computed' as const, module: 'mechanics/orbits' },
-        assumptions: ['lab.assume.ideal-no-losses'],
-        segments: [
-          { labelKey: 'lab.f.escverd.capacity', dv: capacityKms, kind: 'gain' as const },
-          { labelKey: 'lab.f.escverd.assist', dv: assistKms, kind: 'gain' as const },
-          { labelKey: 'lab.f.escverd.required', dv: requiredKms, kind: 'cost' as const },
-        ],
-      },
+      ![capacityKms, flybys, periapsisRadii].every(Number.isFinite) ||
+      capacityKms < 0 ||
+      flybys < 0 ||
+      periapsisRadii <= 1
+    )
+      return fail('lab.f.escape.err-input');
+    const earth = locationModel('earth')!;
+    const r = earth.rKm + PARKING_ALT_KM;
+    const vPeri = circularVelocityKms(r, earth.muKm3s2) + capacityKms;
+    const vEsc = escapeVelocityKms(r, earth.muKm3s2);
+    if (vPeri < vEsc) return fail('lab.f.escverd.err-earth');
+    const departVInfKms = Math.sqrt(vPeri * vPeri - vEsc * vEsc);
+    const tour = assistTour(departVInfKms, Math.round(flybys), periapsisRadii);
+    const last = tour.flybys.at(-1);
+    const rAu = last?.rAu ?? HELIO_ORBIT_AU.earth;
+    const finalKms = last?.vOutKms ?? tour.departKms;
+    const margin = finalKms - Math.sqrt((2 * MU_SUN_KM3_S2) / (rAu * AU_TO_KM));
+    const figure = {
+      kind: 'assist-staircase' as const,
+      provenance: { fidelity: 'computed' as const, module: 'mechanics/assist-tour' },
+      assumptions: ['lab.assume.planets-aligned', 'lab.assume.best-turn'],
+      departKms: tour.departKms,
+      trace: tourTrace(tour),
+      escapeAt1AuKms: SOLAR_ESCAPE_1AU_KMS,
+      flybys: tour.flybys.map((f) => ({
+        planetLabelKey: `lab.body.${f.planet}`,
+        rAu: f.rAu,
+        vInKms: f.vInKms,
+        vOutKms: f.vOutKms,
+        gainKms: f.gainKms,
+        turnDeg: f.turnDeg,
+      })),
+      stoppedAtLabelKey: tour.stoppedAt ? `lab.body.${tour.stoppedAt}` : undefined,
+      escapes: tour.escapes,
+      voyager2,
     };
-    if (margin < 0) {
-      const values: Record<string, Quantity> = {};
+    const values: Record<string, Quantity> = {
+      margin: { value: margin, units: 'km/s' },
+      departVInfKms: { value: departVInfKms, units: 'km/s' },
+      finalKms: { value: finalKms, units: 'km/s' },
+    };
+    if (tour.stoppedAt)
       return {
         values,
-        status: { ok: false, reasonKey: 'lab.f.escverd.err-insufficient' },
-        ...base,
+        status: { ok: false, reasonKey: 'lab.f.escverd.err-short' },
+        assumptions,
+        figure,
       } satisfies FormulaResult;
-    }
     return {
-      values: { margin: { value: margin, units: 'km/s' } },
-      status: { ok: true },
-      ...base,
+      values,
+      status: tour.escapes
+        ? { ok: true }
+        : { ok: false, reasonKey: 'lab.f.escverd.err-insufficient' },
+      assumptions,
+      figure,
     } satisfies FormulaResult;
   },
 };
 
 /**
- * Gravity-assist CHAIN (Family C synthesis) — the capstone move that makes a Grand Tour
- * possible. A single flyby can change heliocentric velocity by at most 2·v∞ (the M6
- * `gravity-assist` ceiling); a CHAIN of them stacks that gain flyby after flyby. This
- * emits an honest UPPER BOUND: cumulative Δv ≤ Σ 2·v∞, drawn as the staircase a mission
- * planner sketches. It is deliberately NOT a trajectory integration — real flybys vary in
- * v∞, never hit the 180° ideal, and the vectors do not add as scalars. Those four caveats
- * are the loud assumptions. The teaching payload: even this optimistic ceiling reveals a
- * chain delivers tens of km/s no chemical stage could — which is exactly why Voyager 2's
- * J→S→U→N tour, or Cassini's Venus-Venus-Earth-Jupiter run to Saturn, was flyable at all.
+ * Gravity-assist TOUR (Family C synthesis): leave Earth, then fly past Jupiter, Saturn, Uranus and
+ * Neptune in turn (`assistTour`, patched conics on circular coplanar orbits). Each planet's
+ * approach speed comes from the orbit the previous flyby left, and each turn is limited by the
+ * closest approach, so the gains are unequal and shrink along the tour. It replaced the
+ * "N × 2 v∞" ceiling (2026-12-07), which reached 80 km/s for four flybys, about twice the Sun's
+ * escape speed at 1 AU. The figure plots speed around the Sun against distance, with the solar
+ * escape speed √(2µ☉/r) as the line to beat.
  */
-export const assistChain: FormulaDef<{ flybys: number; vInfKms: number }> = {
+export const assistChain: FormulaDef<{
+  flybys: number;
+  departVInfKms: number;
+  periapsisRadii: number;
+}> = {
   id: 'assist-chain',
   titleKey: 'lab.f.assistchain.title',
   inWordsKey: 'lab.f.assistchain.in-words',
@@ -401,59 +506,99 @@ export const assistChain: FormulaDef<{ flybys: number; vInfKms: number }> = {
   domain: 'transfer',
   tier: 8,
   prereqs: ['gravity-assist'],
-  latex: '\\Delta v_{\\max} \\le \\sum_{i=1}^{N} 2\\,v_{\\infty,i}',
+  latex: '\\sin\\tfrac{\\delta}{2} = \\dfrac{1}{1 + r_p v_\\infty^2/\\mu}',
   inputs: [
     {
       key: 'flybys',
       labelKey: 'lab.f.assistchain.flybys',
       units: '',
       kind: 'number',
-      default: 4, // Voyager 2: Jupiter, Saturn, Uranus, Neptune
+      default: 4, // Voyager 2's tour: Jupiter, Saturn, Uranus, Neptune
       min: 1,
-      max: 8,
+      max: 4,
       step: 1,
     },
     {
-      key: 'vInfKms',
+      key: 'departVInfKms',
       labelKey: 'lab.f.assistchain.vinf',
       units: 'km/s',
       kind: 'number',
-      default: 10, // a representative outer-planet approach speed
+      default: 8.8, // the Earth → Jupiter Hohmann departure v∞ (interplanetary-transfer card)
       min: 0,
-      max: 30,
+      max: 20,
+    },
+    {
+      key: 'periapsisRadii',
+      labelKey: 'lab.f.assistchain.periapsis',
+      units: '',
+      kind: 'number',
+      default: 2,
+      min: 1.05,
+      max: 50,
+      step: 0.05,
     },
   ],
-  outputs: [{ key: 'maxBoost', labelKey: 'lab.f.assistchain.total', units: 'km/s' }],
-  compute: ({ flybys, vInfKms }) => {
-    const n = Math.round(flybys);
-    if (!Number.isFinite(vInfKms) || vInfKms < 0 || !Number.isFinite(flybys) || n < 1) {
+  outputs: [
+    { key: 'gainKms', labelKey: 'lab.f.assistchain.total', units: 'km/s' },
+    { key: 'finalKms', labelKey: 'lab.f.assistchain.final', units: 'km/s' },
+  ],
+  compute: ({ flybys, departVInfKms, periapsisRadii }) => {
+    const assumptions = [
+      'lab.assume.patched-conic',
+      'lab.assume.circular-orbits',
+      'lab.assume.coplanar',
+      'lab.assume.planets-aligned',
+      'lab.assume.best-turn',
+    ];
+    if (
+      ![flybys, departVInfKms, periapsisRadii].every(Number.isFinite) ||
+      Math.round(flybys) < 1 ||
+      departVInfKms < 0 ||
+      periapsisRadii <= 1
+    ) {
       const values: Record<string, Quantity> = {};
       return {
         values,
         status: { ok: false, reasonKey: 'lab.f.escape.err-input' },
-        assumptions: ['lab.assume.patched-conic'],
+        assumptions,
       } satisfies FormulaResult;
     }
-    const perFlyby = 2 * vInfKms; // the ideal 180°-turn ceiling for one flyby
-    const maxBoost = n * perFlyby; // cumulative UPPER BOUND — flybys do not add as scalars in reality
-    const steps: { n: number; cumKms: number }[] = [];
-    for (let i = 1; i <= n; i += 1) steps.push({ n: i, cumKms: i * perFlyby });
+    const tour = assistTour(departVInfKms, flybys, periapsisRadii);
+    if (tour.flybys.length === 0) {
+      const values: Record<string, Quantity> = {};
+      return {
+        values,
+        status: { ok: false, reasonKey: 'lab.f.assistchain.err-short' },
+        assumptions,
+      } satisfies FormulaResult;
+    }
+    const last = tour.flybys[tour.flybys.length - 1];
+    const gainKms = tour.flybys.reduce((a, f) => a + f.gainKms, 0);
     return {
-      values: { maxBoost: { value: maxBoost, units: 'km/s' } },
+      values: {
+        gainKms: { value: gainKms, units: 'km/s' },
+        finalKms: { value: last.vOutKms, units: 'km/s' },
+      },
       status: { ok: true },
-      assumptions: [
-        'lab.assume.patched-conic',
-        'lab.assume.ideal-deflection',
-        'lab.assume.equal-vinf-chain',
-        'lab.assume.upper-bound-sum',
-      ],
+      assumptions,
       figure: {
         kind: 'assist-staircase',
-        provenance: { fidelity: 'computed', module: 'mechanics/orbits' },
-        assumptions: ['lab.assume.upper-bound-sum'],
-        steps,
-        perFlybyKms: perFlyby,
-        totalKms: maxBoost,
+        provenance: { fidelity: 'computed', module: 'mechanics/assist-tour' },
+        assumptions: ['lab.assume.planets-aligned', 'lab.assume.best-turn'],
+        departKms: tour.departKms,
+        trace: tourTrace(tour),
+        escapeAt1AuKms: SOLAR_ESCAPE_1AU_KMS,
+        flybys: tour.flybys.map((f) => ({
+          planetLabelKey: `lab.body.${f.planet}`,
+          rAu: f.rAu,
+          vInKms: f.vInKms,
+          vOutKms: f.vOutKms,
+          gainKms: f.gainKms,
+          turnDeg: f.turnDeg,
+        })),
+        stoppedAtLabelKey: tour.stoppedAt ? `lab.body.${tour.stoppedAt}` : undefined,
+        escapes: tour.escapes,
+        voyager2,
       },
     } satisfies FormulaResult;
   },

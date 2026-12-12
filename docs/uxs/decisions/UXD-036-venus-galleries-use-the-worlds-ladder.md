@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; checked by unit tests, e2e on three projects and screenshots, not yet by the operator)
 - **Date**: 2026-11-14 (proposed 2026-11-13, decided and built)
-- **Decider**: the operator, 2026-11-14 — the recommendations of `docs/wip/2026-11-13-slice-D3-brief.md` §12 approved as written ("Ok with all 12": D-decisions 8a and 9a); "don't touch heroes ... what we have now is good" (2026-11-14)
+- **Decider**: the operator, 2026-11-14 — the recommendations of the slice D3 brief approved as written ("Ok with all 12": D-decisions 8a and 9a); "don't touch heroes ... what we have now is good" (2026-11-14)
 - **Answers**: VE1 of the UX feedback plan; slice D3
 - **Builds on**: [UXD-025](UXD-025-lists-carry-a-round-photo.md) (the INDEX photo is the image the panel shows), [UXD-034](UXD-034-worlds-orbiter-detail-tab-and-panorama-opening.md) (the photo comes first; its guard test judged nothing on Venus until now)
 - **Changes**: `src/lib/data/galleries.ts` (`getSurfaceSiteGallery`; the three site loaders are one-line calls), `src/lib/data/galleries.test.ts` and `galleries-frozen.json` (new), `src/lib/data.test.ts`, `tests/e2e/venus-sites.spec.ts` (new), `tests/e2e/surface-panel-order.spec.ts`, `tests/e2e/a11y.spec.ts`. No file under `static/images/` or `static/data/` changed.

@@ -49,5 +49,27 @@
       "note": "Geplantes Rendezvous mit dem schnell rotierenden Asteroiden (1998 KY26).",
       "type": "info"
     }
+  ],
+  "flight_events": [
+    {
+      "met": 1387.9888,
+      "label": "MINERVA-II1: Rover auf einem Asteroiden",
+      "description": "2018-09-21. Hayabusa2 setzte zwei kleine Hüpf-Rover auf Ryugu aus: die ersten Rover, die auf der Oberfläche eines Asteroiden landeten."
+    },
+    {
+      "met": 1399.8995,
+      "label": "MASCOT landet",
+      "description": "2018-10-03. In 51 m Höhe über Ryugu ausgesetzt, setzte der deutsch-französische Lander MASCOT auf der Oberfläche auf und arbeitete dort etwa 17 Stunden lang."
+    },
+    {
+      "met": 1583.8986,
+      "label": "Ein künstlicher Krater",
+      "description": "2019-04-05. Hayabusa2 setzte ihren Small Carry-on Impactor aus; 40 Minuten später feuerte seine Ladung ein Kupfergeschoss in Ryugu und grub einen Krater, der Material unterhalb der Oberfläche freilegte."
+    },
+    {
+      "met": 1680.8638,
+      "label": "Zweite Landung",
+      "description": "2019-07-11. Hayabusa2 setzte neben ihrem künstlichen Krater auf, 60 cm vom Zielpunkt entfernt, um Material zu sammeln, das aus dem Untergrund herausgeschleudert worden war."
+    }
   ]
 }

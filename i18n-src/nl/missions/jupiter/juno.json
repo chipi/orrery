@@ -25,5 +25,27 @@
       "note": "Hoofdmotorontsteking van 35 minuten plaatst Juno in een polaire Jupiter-baan.",
       "type": "nominal"
     }
+  ],
+  "flight_events": [
+    {
+      "met": 1848.8507,
+      "label": "Perijove 1 — alle instrumenten aan",
+      "description": "2016-08-27, ongeveer 4.200 km boven de wolken: de eerste dichte passage van Jupiter met alle instrumenten van Juno aan."
+    },
+    {
+      "met": 3594.0215,
+      "label": "Ganymedes — flyby",
+      "description": "2021-06-07, 1.038 km: het dichtst dat een ruimtevaartuig Ganymedes was genaderd sinds Galileo in mei 2000."
+    },
+    {
+      "met": 4072.716,
+      "label": "Europa — flyby",
+      "description": "2022-09-29, 352 km boven het ijs van Europa."
+    },
+    {
+      "met": 4565.058,
+      "label": "Io — flyby",
+      "description": "2024-02-03, ongeveer 1.500 km van de meest vulkanische wereld van het zonnestelsel. Met de passage van 30 december 2023 het dichtst dat een ruimtevaartuig Io in meer dan 20 jaar was genaderd."
+    }
   ]
 }

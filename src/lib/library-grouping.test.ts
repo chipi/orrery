@@ -10,7 +10,6 @@ const SOURCES: SourceLogo[] = [
     kind: 'space-agency',
     url: 'https://nasa.gov',
     license_summary: 'Public domain',
-    logo_path: '/logos/nasa.png',
   },
   {
     id: 'esa',
@@ -18,7 +17,6 @@ const SOURCES: SourceLogo[] = [
     kind: 'space-agency',
     url: 'https://esa.int',
     license_summary: 'CC BY-SA',
-    logo_path: '/logos/esa.png',
   },
   {
     id: 'wikipedia',
@@ -26,7 +24,6 @@ const SOURCES: SourceLogo[] = [
     kind: 'encyclopedic',
     url: 'https://wikipedia.org',
     license_summary: 'CC BY-SA',
-    logo_path: '/logos/wikipedia.png',
   },
 ];
 

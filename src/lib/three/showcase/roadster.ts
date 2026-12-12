@@ -3,7 +3,7 @@
  * with the "Starman" mannequin at the wheel, as mounted above the payload adapter. Metres, upright
  * as on the launcher (base on y = 0), the car's nose toward +z.
  *
- * Sourced (docs/wip/2026-11-26-falcon-heavy-demo-sourced.md): the production car's length
+ * Sourced (docs/research/sources/2026-11-26-falcon-heavy-demo-sourced.md): the production car's length
  * 3,946 mm, wheelbase 2,352 mm, height 1,127 mm with the top up and width 1,851-1,873 mm (two
  * sources disagree); midnight-cherry paint; flown open-top; the car mounted "in an inclined
  * position above the payload adapter", three cameras on tubular booms from the adapter; Starman in

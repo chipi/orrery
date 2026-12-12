@@ -75,8 +75,7 @@ type Vec = [number, number, number];
 const args = process.argv.slice(2);
 const rawDir = resolve(
   ROOT,
-  args.find((a) => a.startsWith('--out-raw='))?.slice(10) ??
-    'docs/wip/2026-12-04-explore-paths/horizons',
+  args.find((a) => a.startsWith('--out-raw='))?.slice(10) ?? 'scripts/data/horizons/raw',
 );
 mkdirSync(rawDir, { recursive: true });
 const only = args.filter((a) => !a.startsWith('--'));
@@ -259,7 +258,7 @@ for (const id of ids) {
     next = next.filter(
       (w) => w.label || !lab.some((l) => Math.abs(jdOf(l.date) - jdOf(w.date)) < 1),
     );
-    note = `Positions from JPL Horizons (target ${cmd}, heliocentric, ecliptic J2000, AU), ${SAMPLES} even steps from ${s.start} to ${s.stop} plus each labelled waypoint on its date; raw replies in docs/wip/2026-12-04-explore-paths/horizons.`;
+    note = `Positions from JPL Horizons (target ${cmd}, heliocentric, ecliptic J2000, AU), ${SAMPLES} even steps from ${s.start} to ${s.stop} plus each labelled waypoint on its date; raw replies in scripts/data/horizons/raw.`;
   } else if (ANCHORED.has(id)) {
     const anchors: Array<{ w: Wp; i: number; v: Vec }> = [];
     for (const { w, i } of labelled) {
@@ -293,7 +292,7 @@ for (const id of ids) {
         `${id}: trailing current position ${tail.date} kept as drawn (no tracking after the mission)`,
       );
     }
-    note = `Horizons does not carry this craft. Each labelled waypoint is on the body met that day (JPL Horizons, heliocentric, ecliptic J2000, AU; raw replies in docs/wip/2026-12-04-explore-paths/horizons); the points between are interpolated prograde in radius and longitude, a schematic leg.`;
+    note = `Horizons does not carry this craft. Each labelled waypoint is on the body met that day (JPL Horizons, heliocentric, ecliptic J2000, AU; raw replies in scripts/data/horizons/raw); the points between are interpolated prograde in radius and longitude, a schematic leg.`;
   } else {
     report.push(`${id}: no source configured; unchanged`);
     continue;

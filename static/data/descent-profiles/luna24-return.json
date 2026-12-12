@@ -1,0 +1,45 @@
+{
+  "missionId": "luna24",
+  "siteId": "luna24-return",
+  "body": "earth",
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "dynamicGamma": true,
+  "source_tier": "flagship",
+  "landingSite": {
+    "lat": 60,
+    "lon": 75.5
+  },
+  "entryState": {
+    "altitudeM": 122000,
+    "velocityMs": 11200,
+    "flightPathAngleDeg": 80
+  },
+  "entryMassKg": 39,
+  "entryCdA": 0.18,
+  "params": {
+    "chuteDeployAltM": 14500,
+    "terminalHandoffAltM": 11000,
+    "parachuteCdA": 1,
+    "terminalCdA": 10
+  },
+  "estimatedFields": [
+    "landingSite",
+    "entryState.altitudeM",
+    "entryState.velocityMs",
+    "entryState.flightPathAngleDeg",
+    "entryMassKg",
+    "entryCdA",
+    "params.parachuteCdA",
+    "params.terminalCdA"
+  ],
+  "provenance": [
+    {
+      "l": "NASA TM-77654 (Popov, Descent Vehicles, 1985, translated), for Luna 16, 20 and 24 together (no Luna 24 figures of its own): \"0.5-m diameter spheres\"; \"along a ballistic trajectory\"; \"more than 11 km/sec\"; \"350 g's\"; chutes at 14.5 km and 11 km. Speed and angle fitted to the 350 g as for Luna 16 (11.2 km/s, 80 degrees)",
+      "u": "https://ntrs.nasa.gov/api/citations/19850019621/downloads/19850019621.pdf"
+    },
+    {
+      "l": "NSSDCA (secondary): \"landed at 5:55 UT on 22 August in western Siberia, about 200 km southeast of the town of Surgut\" (the point drawn is an estimate from that); \"The sample return cabin was 50 cm in diameter and had a mass of 39 kg\"",
+      "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1976-081A"
+    }
+  ]
+}

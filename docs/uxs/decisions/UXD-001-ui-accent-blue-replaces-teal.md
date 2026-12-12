@@ -2,11 +2,10 @@
 
 - **Status**: accepted
 - **Date**: 2026-11-09 (teal ruled out, proposed for 0.9.9) · 2026-11-11 (blue D chosen and scoped)
-- **Decider**: the operator. Blue D confirmed "after the sheet" (`docs/wip/2026-11-11-ux-feedback-plan.md`
-  line 429, commit `9dda8b6813f` "Q1 blue D confirmed"); scope to every UI teal, and science
+- **Decider**: the operator. Blue D confirmed "after the sheet" (the UX feedback plan, commit `9dda8b6813f` "Q1 blue D confirmed"); scope to every UI teal, and science
   diagrams and Lab art keep their own colours, "operator 2026-11-11" (same line). Teal ruled out
   and 0.9.9 named as the redesign arc: operator, 2026-11-09 (operator notes `no-cyan`, `099-redesign`;
-  `docs/wip/2026-11-09-0.9.9-redesign.md` line 3).
+  the 0.9.9 redesign).
 - **Answers**: X2, G4, Q1; slice A3 (link and accent colour)
 - **Changes**: `src/lib/styles/tokens.css` (`--color-teal`, `--color-tier-intro`, `--color-accent-text`);
   IA §shared-tokens (colour tokens, link tier colours); `docs/concept/05_Design_System.md` §2.1 to
@@ -16,7 +15,7 @@
 ## Context
 
 - The operator ruled out cyan and teal for UI states as "out of palette" and "so fake" on
-  2026-11-09 (operator note `no-cyan`; `docs/wip/2026-11-09-0.9.9-redesign.md` line 7). 0.9.8 replaced
+  2026-11-09 (operator note `no-cyan`; the 0.9.9 redesign). 0.9.8 replaced
   only the surface-scene states with the muted blue `#889fe7` (marker hover, the ACTIVE status
   tone, the start of the route sol ramp, the 3D outline pass).
 - The same teal `#4ecdc4` is the site's brand accent: about 780 uses in 147 files at 2026-11-09
@@ -41,7 +40,7 @@ The UI accent colour is **blue D, `#5070ff`**, which is today's global link colo
 There is no cyan or teal anywhere in the UI.
 
 **The muted blue `#889fe7` stays alongside D**: D (`#5070ff`) for links and accents, `#889fe7` for
-annotation rings, hover and status states (operator go, 2026-11-11, `docs/wip/2026-11-11-ux-feedback-plan.md`,
+annotation rings, hover and status states (operator go, 2026-11-11, the UX feedback plan,
 line starting "- Operator go, 2026-11-11 (session", line 460).
 
 **Science diagrams and Lab art keep their own colours** (the `/science` diagram style and the Lab
@@ -56,8 +55,7 @@ end-of-work check (plan lines 462–465).
   line 329).
 - Teal that is science data and not UI is outside the rule; the redesign note lists the candidates
   (Moon tidal-lock overlay, Earth limb glow, microgravity axes, Lab canvases, fly velocity arrows,
-  universe scenes, `epoch-bands`) and says which stay
-  (`docs/wip/2026-11-09-0.9.9-redesign.md` lines 18–22).
+  universe scenes, `epoch-bands`) and says which stay.
 - The surface scenes keep `#889fe7` (`HOVER_BLUE`, `src/lib/surface-scene/surface-markers.ts` line 45) for rings,
   hover and status states, next to D (plan line 460).
 - The status tones ACTIVE `#889fe7` and PLANNED `#7b9cff` are near-identical; the redesign note says

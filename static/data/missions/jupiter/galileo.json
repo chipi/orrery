@@ -111,16 +111,46 @@
         "description": "Closest approach 2,400 km from asteroid 243 Ida on 1993-08-28. Discovered Ida's tiny moon Dactyl (1.4 km diameter) — the first confirmed binary asteroid system. Confirmed that asteroids could host satellites stably, reshaping models of asteroid dynamics."
       },
       {
+        "met_days": 1731.2958,
+        "type": "milestone",
+        "label": "Shoemaker-Levy 9 — the only direct view",
+        "description": "16–22 July 1994. Fragments of comet Shoemaker-Levy 9 struck Jupiter's far side. Galileo, still on its way, was the only observation platform with a direct view of the impact area."
+      },
+      {
         "met_days": 2094,
         "type": "arrival",
         "label": "Probe release",
         "description": "Galileo's atmospheric probe separated 5 months before Jupiter arrival, on 1995-07-13, on a slightly-different ballistic trajectory targeting the giant planet's atmosphere. The probe carried no propulsion — its arrival geometry was set entirely by the separation manoeuvre."
       },
       {
+        "met_days": 2241.0361,
+        "type": "flyby",
+        "label": "Io — gravity assist",
+        "description": "1995-12-07, 897 km. Hours before orbit insertion, Io's gravity gave Galileo an assist toward its capture into orbit around Jupiter."
+      },
+      {
         "met_days": 2242,
         "type": "edl_or_oi",
         "label": "Jupiter orbit insertion + probe descent",
         "description": "1995-12-07. The probe entered Jupiter's atmosphere at 47.4 km/s, survived peak deceleration of 228 g, deployed a parachute, and transmitted for 58 minutes from 0.6 to 22 bar pressure before melting. Galileo simultaneously fired its main engine for 49 minutes to capture into Jupiter orbit — the first Jupiter orbiter, beginning an 8-year tour of the moons that found evidence of liquid water under Europa's ice."
+      },
+      {
+        "met_days": 2443.566,
+        "type": "flyby",
+        "label": "Ganymede — a magnetic field of its own",
+        "description": "1996-06-27, 835 km above the surface. Data from this first Ganymede flyby showed that the moon has its own magnetosphere: the first satellite known to have a magnetic field."
+      },
+      {
+        "met_days": 2682.0062,
+        "type": "flyby",
+        "label": "Europa — water under the ice",
+        "description": "1997-02-20, 587 km. Images of broken ice rafts from this pass led the imaging team to conclude that Europa had, and may still have, a thin ice crust over liquid water or slush: part of the evidence for an ocean beneath the ice."
+      },
+      {
+        "met_days": 5086.0854,
+        "type": "milestone",
+        "label": "Into Jupiter — end of mission",
+        "description": "2003-09-21. With its propellant nearly gone, Galileo was steered into Jupiter at 48.2 km/s and burned up in the atmosphere, so it could never contaminate Europa and its possible ocean."
       }
     ],
     "interplanetary_profile": {

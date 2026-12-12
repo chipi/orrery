@@ -4,22 +4,22 @@
  * on the centre engine, legs out, standing on the X. The pose and the camera are pure functions of
  * mission time, so scrubbing is exact.
  *
- * Sourced (Inspiration4, docs/wip/2026-11-22-booster-recovery-sourced.md): entry burn start,
+ * Sourced (Inspiration4, docs/research/sources/2026-11-22-booster-recovery-sourced.md): entry burn start,
  * landing burn start, touchdown. ESTIMATED, not sourced: the entry-burn length, every altitude and
  * speed below, the RCS pattern, the attitude wobble and the camera work.
  *
- * New Glenn (ESCAPADE, docs/wip/2026-11-24-escapade-sourced.md): sourced is the entry burn on
+ * New Glenn (ESCAPADE, docs/research/sources/2026-11-24-escapade-sourced.md): sourced is the entry burn on
  * three of the seven BE-4 (Space.com), "about seven minutes into flight", and touchdown on Jacklyn
  * "about nine minutes". The landing-burn engine count, the entry-burn length, the altitudes and
  * the camera work are ESTIMATES.
  *
- * Return to launch site (IM-1, docs/wip/2026-11-24-im1-rtls-sourced.md): sourced is the whole
+ * Return to launch site (IM-1, docs/research/sources/2026-11-24-im1-rtls-sourced.md): sourced is the whole
  * timeline (entry burn 6:11-6:22, landing burn 7:17, touchdown 7:34; an aggregator citing The
  * Space Devs) and LZ-1 as an 86 m pad. The landing-burn engine count is an ESTIMATE (one centre
  * Merlin, as on the drone ship). The coast 2.5 km east, the scrub ground and the entry-burn altitudes
  * on the short 11 s burn are ESTIMATES.
  *
- * Falcon Heavy's first flight (docs/wip/2026-11-26-falcon-heavy-demo-sourced.md): the two side
+ * Falcon Heavy's first flight (docs/research/sources/2026-11-26-falcon-heavy-demo-sourced.md): the two side
  * boosters come home together, one to LZ-1 and one to LZ-2, 310 m north-west of it (Wikipedia
  * "Landing Zone 1"; both 86 m pads with the X). Sourced are the PLANNED press-kit entry burn
  * (6:41) and landing (7:58, one time for both, "nearly simultaneous"). The landing-burn start is

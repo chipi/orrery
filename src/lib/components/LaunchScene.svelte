@@ -15,6 +15,10 @@
   import { base } from '$app/paths';
   import { streamedUrl } from '$lib/asset-url';
   import ScienceChip from '$lib/components/ScienceChip.svelte';
+  import FlightComputerTag from '$lib/components/FlightComputerTag.svelte';
+  import FlightComputerPanel from '$lib/components/FlightComputerPanel.svelte';
+  import ComputerTrace from '$lib/components/ComputerTrace.svelte';
+  import { ascentComputer } from '$lib/fly/flight-computers';
   import { createAscentScene, VEHICLE_LENGTH_KM, type AscentScene } from '$lib/three/ascent-scene';
   import {
     createAscentRenderer,
@@ -36,7 +40,7 @@
     type TowerCatchLanding,
   } from '$lib/three/booster-return-timing';
   import { page } from '$app/state';
-  import { resolveQualitySync } from '$lib/quality/quality-tier';
+  import { earthDayMap, resolveQualitySync } from '$lib/quality/quality-tier';
   import { resolveLaunchGround } from '$lib/three/launch-ground';
   import LaunchTelemetry from '$lib/components/LaunchTelemetry.svelte';
   import FlightPlan from '$lib/components/FlightPlan.svelte';
@@ -44,7 +48,7 @@
   import { BOOSTER_LONG_LENS_CAPTION, launchCaption } from '$lib/fly/shot-captions';
   import AscentLosses from '$lib/components/AscentLosses.svelte';
   import {
-    integrateAscent,
+    ascentSummaryFor,
     landingsEndS,
     landingsFor,
     payloadSeparationDelayFor,
@@ -158,6 +162,9 @@
     /** A separation beat (flight-beats.ts): the launch holds `spanS` seconds past the separation
      *  at `atS`, a clean frame from the upper stage's own camera, and the caption tells it. */
     separationCaption?: { label?: string; note?: string; atS: number; spanS: number } | null;
+    /** True while the act links its shaders out of sight (RFC-042), false once it shows: /fly holds
+     *  its master clock meanwhile, so the launch is not already under way when it appears. */
+    onWarming?: (on: boolean) => void;
   }
   let {
     profile,
@@ -175,6 +182,7 @@
     onCut,
     liftoffCaption = null,
     separationCaption = null,
+    onWarming,
   }: Props = $props();
 
   /** The active director shot (data-director-shot). */
@@ -186,7 +194,7 @@
     typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('debug') === '1';
 
-  const summary: AscentSummary = $derived(integrateAscent(profile));
+  const summary: AscentSummary = $derived(ascentSummaryFor(profile));
   const duration = $derived(summary.totalDurationS);
   /** SECO itself; `duration` runs an engine-dark coast past it. */
   const secoT = $derived(secoTimeS(summary));
@@ -487,7 +495,9 @@
     const inner = telInner;
     if (!box || !inner) return;
     const fit = () => {
-      const room = window.innerHeight - 210;
+      const pad = getComputedStyle(box);
+      const room =
+        window.innerHeight - 210 - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
       const need = inner.scrollHeight;
       telScale = need > 0 ? Math.max(TEL_MIN_SCALE, Math.min(1, room / need)) : 1;
     };
@@ -510,11 +520,14 @@
   let onSafeResize: (() => void) | undefined;
   let safeTimer: ReturnType<typeof setInterval> | undefined;
   let loop: AnimateLoop | undefined;
+  /** The first frame is drawn only once every program it can need is linked (RFC-042); until
+   *  then the stage stays transparent, so no draw stalls on a link in view. */
+  let painted = $state(false);
+  /** The warm-up's outcome (data-warm), for the debug tab and the e2e guard. */
+  let warmNote = $state('pending');
+  let unmounted = false;
 
   let hud = $state({ altKm: 0, velKms: 0, stage: 'S1', met: 'T-00:12' });
-  // HUD-scrim strength: full on the pad (bright blue sky), gone by ~55 km where
-  // the sky has already faded to space-black and the panel-free HUD reads fine.
-  let scrimOpacity = $derived(Math.max(0, Math.min(1, 1 - hud.altKm / 55)));
   // Seeded once from the initial state, then reassigned every frame by applyState().
   let liveState = $state<AscentState>(untrack(() => summary.states[0]));
   // Re-basing warp: on completion the camera pulls back hard (Earth → a dot) +
@@ -527,16 +540,15 @@
   const countdown = $derived(countdownSeconds(t));
   const speedKmh = $derived(Math.round(hud.velKms * 3600));
   const dossierOpen = $derived(!warping); // keep the mission panel up through the whole launch
-  /** On desktop the telemetry and the dossier recede once the vehicle is clear of the pad, so it
-   *  has the frame (operator, W6 2026-11-25); hovering a panel brings it back. */
-  const HUD_RECEDE_AFTER_S = 20;
-  const hudRecede = $derived(t > HUD_RECEDE_AFTER_S);
   /** The separation beat playing: a clean frame (flight-beats.ts). */
   const sepBeatLive = $derived(
     !!separationCaption &&
       t >= separationCaption.atS &&
       t <= separationCaption.atS + separationCaption.spanS,
   );
+  /** The liftoff beat playing: a clean frame too, as every beat is (flight-beats.ts); it showed
+   *  its caption over the full HUD (Vostok 1, found in the 2026-12-10 HUD review). */
+  const liftoffBeatLive = $derived(!!liftoffCaption?.note && t >= 0 && t <= liftoffCaption.spanS);
   const progressPct = $derived(
     Math.max(0, Math.min(1, toSceneT(coastWarp, t) / sceneDuration)) * 100,
   );
@@ -559,6 +571,7 @@
   onMount(() => {
     const w = container.clientWidth;
     const h = container.clientHeight;
+    const quality = resolveQualitySync(page.url);
 
     // ?debug=1 pad-calibration overrides: let a developer swing the launch
     // site, texture-seam offset, downrange yaw, and launcher model from the URL
@@ -576,7 +589,7 @@
 
     sceneObj = createAscentScene({
       aspect: w / h,
-      earthDayUrl: `${base}/textures/4k_earth_daymap.jpg`,
+      earthDayUrl: `${base}/textures/${earthDayMap(quality)}_earth_daymap.jpg`,
       earthNightUrl: `${base}/textures/2k_earth_nightmap.jpg`,
       launchSite,
       lonTextureOffsetDeg: dbgNum('off'),
@@ -607,8 +620,8 @@
 
     // Hero IBL only on capable GPUs (high+); software-GL / weak renderers skip
     // the per-frame reflection cost. quality-tier.ts iblEnabled.
-    const quality = resolveQualitySync(page.url);
     ar = createAscentRenderer(container, sceneObj, {
+      quality,
       iblEnabled: quality.iblEnabled,
       bloom: quality.bloomEnabled
         ? {
@@ -790,6 +803,24 @@
     };
     applyState();
 
+    const startLoop = () => {
+      if (unmounted) return;
+      painted = true;
+      onWarming?.(false);
+      loop?.start();
+    };
+    onWarming?.(true);
+    void director.ready
+      .then(() => (unmounted ? null : ar!.warm()))
+      .then(
+        (r) => {
+          if (r)
+            warmNote = `${r.mode} ${r.programsAfter - r.programsBefore} ${Math.round(r.ms)}ms${r.timedOut ? ' capped' : ''}`;
+        },
+        () => (warmNote = 'failed'),
+      )
+      .finally(startLoop);
+
     loop = createAnimateLoop({
       onFrame: ({ dt }) => {
         if (playing) {
@@ -813,7 +844,6 @@
         ar!.render(insetView());
       },
     });
-    loop.start();
 
     const onResize = () => ar?.resize();
     window.addEventListener('resize', onResize);
@@ -829,6 +859,8 @@
   });
 
   onDestroy(() => {
+    unmounted = true;
+    onWarming?.(false);
     if (onSafeResize) window.removeEventListener('resize', onSafeResize);
     if (safeTimer) clearInterval(safeTimer);
     director?.dispose();
@@ -839,23 +871,30 @@
     returnScene?.dispose();
     ar?.dispose();
   });
+  // Below this window height the right column holds the dossier, the flight plan and the flight
+  // computer's panel and trace only with the plan cut to three rows (1280×800 overflowed with seven).
+  const SHORT_VIEW_PX = 900;
+  let viewH = $state(1080);
 </script>
+
+<svelte:window bind:innerHeight={viewH} />
 
 <div
   class="launch"
-  class:hud-hidden={hudHidden || sepBeatLive}
+  class:hud-hidden={hudHidden || sepBeatLive || liftoffBeatLive}
+  class:return-clean={returnOn}
   class:external={externalClock}
   data-testid="launch-scene"
   data-director-shot={directorShot}
-  class:recede={hudRecede && !hudHidden && !sepBeatLive}
+  data-warm={warmNote}
 >
-  <div class="stage" bind:this={container}></div>
+  <div class="stage" class:unpainted={!painted} bind:this={container}></div>
 
   <!-- HUD legibility scrim: the 2026 HUD is panel-free, which reads perfectly
        against dark space but washes the dim mono labels out against the bright
        daytime launch sky. A soft edge-vignette darkens the frame corners where
        the HUD sits and fades to nothing as the vehicle climbs into space. -->
-  <div class="hud-scrim" style="opacity:{scrimOpacity}" aria-hidden="true"></div>
+  <div class="hud-scrim" aria-hidden="true"></div>
 
   <!-- Booster-landing inset (0.9.11 F2): the WebGL renderer draws the landing into this box at
        the flight's real landing time; the box is the frame and the caption. Scene content, so it
@@ -924,6 +963,9 @@
   <div class="clock">
     <span class="met">{hud.met}</span>
     <span class="status" class:hot={t >= IGNITION_T_S && t < 6}>{hudLabel(status)}</span>
+    <span class="fc-phone"
+      ><FlightComputerTag computer={t >= 0 ? ascentComputer(liveState) : null} /></span
+    >
     <span class="plan-next"
       ><FlightPlan beats={planBeats} {t} clock={formatAscentClock} compact /></span
     >
@@ -940,7 +982,7 @@
       {separationCaption.note}
     </p>
   {/if}
-  {#if liftoffCaption?.note && t >= 0 && t <= liftoffCaption.spanS}
+  {#if liftoffBeatLive && liftoffCaption}
     <p class="beat-caption" data-testid="launch-beat-caption">
       {#if liftoffCaption.label}<b>{liftoffCaption.label}</b>{/if}
       {liftoffCaption.note}
@@ -1004,7 +1046,14 @@
       {/each}
     </dl>
     <div class="plan">
-      <FlightPlan beats={planBeats} {t} clock={formatAscentClock} />
+      <FlightPlan beats={planBeats} {t} clock={formatAscentClock} short={viewH < SHORT_VIEW_PX} />
+    </div>
+    <!-- The flight computer, as a HUD panel under the flight plan (desktop); phones show its name
+         by the clock instead. -->
+    <div class="fc-hud">
+      <FlightComputerPanel computer={t >= 0 ? ascentComputer(liveState) : null}>
+        <ComputerTrace kind="ascent" states={summary.states} {t} inline />
+      </FlightComputerPanel>
     </div>
   </div>
 
@@ -1062,6 +1111,20 @@
     position: absolute;
     inset: 0;
   }
+  .stage.unpainted {
+    opacity: 0;
+  }
+  .fc-phone {
+    display: none;
+  }
+  @media (hover: none), (pointer: coarse), (max-width: 640px) {
+    .fc-phone {
+      display: inline;
+    }
+    .fc-hud {
+      display: none;
+    }
+  }
   .plan-next {
     display: none;
   }
@@ -1081,25 +1144,35 @@
     background:
       linear-gradient(
         90deg,
-        rgba(3, 6, 14, 0.7) 0px,
-        rgba(3, 6, 14, 0.52) 200px,
-        rgba(3, 6, 14, 0.3) 330px,
-        rgba(3, 6, 14, 0.13) 450px,
-        rgba(3, 6, 14, 0.04) 560px,
+        rgba(3, 6, 14, 0.82) 0px,
+        rgba(3, 6, 14, 0.7) 200px,
+        rgba(3, 6, 14, 0.44) 330px,
+        rgba(3, 6, 14, 0.18) 450px,
+        rgba(3, 6, 14, 0.05) 560px,
         transparent 640px
       ),
       linear-gradient(
         270deg,
-        rgba(3, 6, 14, 0.7) 0px,
-        rgba(3, 6, 14, 0.52) 200px,
-        rgba(3, 6, 14, 0.3) 330px,
-        rgba(3, 6, 14, 0.13) 450px,
-        rgba(3, 6, 14, 0.04) 560px,
+        rgba(3, 6, 14, 0.82) 0px,
+        rgba(3, 6, 14, 0.7) 200px,
+        rgba(3, 6, 14, 0.44) 330px,
+        rgba(3, 6, 14, 0.18) 450px,
+        rgba(3, 6, 14, 0.05) 560px,
         transparent 640px
       ),
-      linear-gradient(180deg, rgba(3, 6, 14, 0.55) 0px, transparent 150px),
+      linear-gradient(180deg, rgba(3, 6, 14, 0.66) 0px, transparent 170px),
       radial-gradient(ellipse 130% 90% at 50% 42%, transparent 46%, rgba(3, 6, 14, 0.62) 100%);
     transition: opacity 0.4s linear;
+  }
+  /* A booster's return plays full frame as a beat: the clock and its caption stay, the upper
+     stage's title, dossier and readouts step aside (operator 2026-12-10). */
+  .launch.return-clean .header,
+  .launch.return-clean .dossier,
+  .launch.return-clean .readouts,
+  .launch.return-clean .injection,
+  .launch.return-clean .hud-scrim {
+    opacity: 0;
+    pointer-events: none;
   }
   .launch.hud-hidden .hud-scrim {
     opacity: 0 !important;
@@ -1124,20 +1197,6 @@
   .launch.hud-hidden .telemetry {
     opacity: 0;
     pointer-events: none;
-  }
-  /* The director still frames around the receded panels (its safe area counts them), so the
-     camera does not move when they fade. */
-  @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
-    .launch.recede .telemetry,
-    .launch.recede .dossier.open {
-      opacity: 0.32;
-      transition: opacity 1.2s ease;
-    }
-    .launch.recede .telemetry:hover,
-    .launch.recede .dossier.open:hover {
-      opacity: 1;
-      transition: opacity 0.2s ease;
-    }
   }
   .losses {
     position: absolute;
@@ -1247,6 +1306,20 @@
     }
     .launch.hud-hidden .rv {
       font-size: 26px;
+    }
+    /* The booster's return on a phone: as on desktop, only the clock and the caption. The minimal
+       set's speed, altitude, next beat and flight computer are the upper stage's, not the booster's (HUD review
+       2026-12-10); the caption takes the readouts' place above the bar. */
+    .launch.hud-hidden.return-clean .header,
+    .launch.hud-hidden.return-clean .readouts {
+      opacity: 0;
+    }
+    .launch.hud-hidden.return-clean .plan-next,
+    .launch.hud-hidden.return-clean .fc-phone {
+      display: none;
+    }
+    .launch.external.hud-hidden.return-clean .return-cap {
+      bottom: calc(8px + var(--fly-bar-clear, calc(46px + env(safe-area-inset-bottom, 0px))));
     }
   }
   /* Post-SECO injection-burn callout — centered under the clock, amber theme
@@ -1462,15 +1535,28 @@
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
   }
 
+  /* Desktop: the flight-computer panel follows the flight plan directly (operator 2026-12-10: no
+     gap under the plan); the column stops above the timeline and never runs under it. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
+    .dossier {
+      max-height: calc(100% - 210px);
+      display: flex;
+      flex-direction: column;
+    }
+  }
   .dossier {
     position: absolute;
     top: 90px;
     right: 22px;
     width: 250px;
     padding: 2px 14px 2px 0;
-    border-right: 1px solid color-mix(in srgb, var(--color-state) 35%, transparent);
     text-align: right;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+    /* A soft dark halo on the letters, no panel: the HUD reads over bright terrain, cloud or sea
+       as over space (operator 2026-12-10: readable always, no boxes). */
+    text-shadow:
+      0 0 2px rgba(0, 0, 0, 0.95),
+      0 0 8px rgba(0, 0, 0, 0.75),
+      0 0 18px rgba(0, 0, 0, 0.45);
     opacity: 0;
     transform: translateX(20px);
     transition:
@@ -1511,7 +1597,7 @@
   .dossier dt {
     font-size: var(--size-label);
     letter-spacing: 1px;
-    color: #7d99b5;
+    color: #a6bad0;
   }
   .dossier dd {
     margin: 0;

@@ -1,5 +1,15 @@
 import * as THREE from 'three';
-import { beatStep, flightBeats, narrowAngleAt, stopAtWindow } from '$lib/fly/flight-beats';
+import { createBalloonView } from './fly-balloon-view';
+import { createMoonPassView } from './fly-moon-pass-view';
+import { createCometTail } from './fly-comet-tail';
+import {
+  beatSpan,
+  beatStep,
+  flightBeats,
+  frameBeatAt,
+  narrowAngleAt,
+  stopAtWindow,
+} from '$lib/fly/flight-beats';
 import { createNarrowAngleView } from '$lib/three/narrow-angle-view';
 import { createSunStar } from '$lib/three/sun-star';
 import { advanceMissionT, type LaunchCoastWarp } from '$lib/orbital/launch-coast-warp';
@@ -26,6 +36,9 @@ import {
   plumeScale,
 } from '$lib/fly/fly-frame-burn';
 import { ionThrusting } from '$lib/fly/ion-thrust';
+import { cruiseCovered } from '$lib/fly/cruise-cover';
+import { createStillGate, frameKey } from '$lib/fly/paused-still';
+import { setLinePoints } from './line-buffer';
 import type { BurnConfig } from '$lib/fly/fly-frame-burn';
 import {
   clampToFrame,
@@ -168,6 +181,8 @@ export interface FlyFrameBridge {
   /** The real liftoff (ms, UTC) from the launch log, or null when it has no time of day. */
   readonly launchUtcMs: number | null;
   isPlaying: boolean;
+  /** An act is linking its shaders while still hidden (RFC-042): its clock holds until it shows. */
+  readonly actWarming: boolean;
   launchSpeed: number;
   launchT: number;
   milestoneScreens: MilestoneRender[];
@@ -213,6 +228,8 @@ export interface FlyFrameBridge {
   readonly showLaunch: boolean;
   readonly showCoast: boolean;
   readonly showDescent: boolean;
+  /** An act is ending: draw under it this frame (cruise-cover.ts `createHandoff`). */
+  readonly cruiseHandoff: boolean;
   readonly openingActive: boolean;
   readonly hasPhaseMarkers: boolean;
   readonly cruiseHoldTriggerSimDay: number | null;
@@ -281,6 +298,8 @@ export interface FlyFrameRefs extends Pick<
   FD_STAGES: FdStage[];
   flyUpdaters: FlyUpdaters | undefined;
   dispatchPhase: (event: FlightPhaseEvent) => void;
+  /** The opening card's timed end: an Earth-orbit flight goes on to its launch, as PROCEED does. */
+  endOpening: () => void;
   startDescent: () => void;
   startCoastDock: () => void;
   FLYBY_OVERRIDES: Record<string, { spriteScale: number; modelScale: number; toCameraR: number }>;
@@ -358,6 +377,18 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   // The flyby the montage camera last framed: a new flyby, or a return to the montage, cuts.
   let montageFlybyMet: number | null = null;
   const Y_AXIS = new THREE.Vector3(0, 1, 0);
+  const still = createStillGate();
+  const stillKey: number[] = [];
+  const pokeStill = () => still.poke(performance.now());
+  const STILL_INPUTS = [
+    'pointerdown',
+    'pointermove',
+    'wheel',
+    'keydown',
+    'touchstart',
+    'touchmove',
+  ];
+  for (const t of STILL_INPUTS) window.addEventListener(t, pokeStill, { passive: true });
   const {
     scene,
     camera,
@@ -410,6 +441,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     FD_STAGES,
     flyUpdaters,
     dispatchPhase,
+    endOpening,
     startDescent,
     startCoastDock,
     FLYBY_OVERRIDES,
@@ -425,6 +457,9 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   // the peak-hold hero beat so the composed frame stays composed.
   let moonDriftSec = 0;
   let narrowView: ReturnType<typeof createNarrowAngleView> | null = null;
+  let balloonView: ReturnType<typeof createBalloonView> | null = null;
+  let passView: ReturnType<typeof createMoonPassView> | null = null;
+  let cometTail: ReturnType<typeof createCometTail> | null = null;
   let sunStar: ReturnType<typeof createSunStar> | null = null;
   let sunLight: THREE.PointLight | null = null;
   let sunLightBase: number | null = null;
@@ -1062,6 +1097,9 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
    *  so every clock advanced in uneven steps (±20 % frame to frame) and flights stuttered. */
   function frame({ dt }: { dt: number }) {
     const now = performance.now();
+    // This frame ends the coast itself (below): its act is still in the DOM when the draw is
+    // decided and leaves before the paint, so the cruise must draw (cruise-cover.ts).
+    let endsAct = false;
     // Feed the runtime adaptive frame monitor — fires onStruggle if
     // the rolling-window average frame time stays over budget. The
     // monitor itself is non-blocking and drops backgrounded-tab dt
@@ -1115,7 +1153,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // Master clock — ascent phase: advance the launch MET (LaunchScene is
     // clock-driven, externalClock=true). At the seam LaunchScene's own loop
     // fires the orbit-reached warp → onComplete flips showLaunch off.
-    if (bridge.showLaunch && bridge.isPlaying) {
+    if (bridge.showLaunch && bridge.isPlaying && !bridge.actWarming) {
       const pc = bridge.launchPlayClock;
       if (pc) {
         bridge.launchT = Math.min(
@@ -1135,7 +1173,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // Master clock — descent phase: advance the EDL time (DescentScene is
     // clock-driven, externalClock=true). At touchdown DescentScene's own
     // loop fires the surface handoff → handleTouchdown navigates away.
-    if (bridge.showDescent && bridge.isPlaying && bridge.descentPlayClock) {
+    if (bridge.showDescent && bridge.isPlaying && !bridge.actWarming && bridge.descentPlayClock) {
       bridge.descentT = bridge.descentPlayClock.advance(bridge.descentT, dt, bridge.descentSpeed);
     } else if (bridge.showDescent && bridge.isPlaying) {
       // Earth re-entry: the 1-DOF shallow-corridor model yields a long path
@@ -1157,7 +1195,12 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // Master clock — coast phase (Tier-1 Earth-orbit): advance the on-orbit
     // days across a fixed ~22s wall-time play (the REV/date counters carry the
     // real scale via the hybrid rule), then cross to re-entry at the deorbit seam.
-    if (bridge.showCoast && bridge.isPlaying && bridge.coastDurationDays > 0) {
+    if (
+      bridge.showCoast &&
+      bridge.isPlaying &&
+      !bridge.actWarming &&
+      bridge.coastDurationDays > 0
+    ) {
       const COAST_PLAY_S = 22;
       // An L2 cruise (Roman) is paced in log time: its first days hold the departure and the Moon.
       const daysPerS = bridge.earthCoast?.l2
@@ -1175,6 +1218,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       bridge.coastMetDays = Math.min(bridge.coastDurationDays, nextDays);
       if (coastDockDue(prevDays, bridge.coastMetDays, bridge.coastDockAtDays)) {
         bridge.coastMetDays = bridge.coastDockAtDays!;
+        endsAct = true;
         startCoastDock();
       } else if (
         bridge.coastMetDays >= bridge.coastDurationDays &&
@@ -1185,6 +1229,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         // is clamped, so this branch retries each frame) rather than blanking
         // to an empty scene at the deorbit seam. startDescent() dispatches the
         // coast→descent transition (showCoast falls to false via the reducer).
+        endsAct = true;
         startDescent();
       }
     }
@@ -2071,7 +2116,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       }
       // End opening at adaptive endAt
       if (elapsedO >= endAt) {
-        dispatchPhase({ type: 'openingComplete' });
+        endOpening();
         bridge.openingTitleOpacity = 0;
         bridge.openingContextOpacity = 0;
         bridge.openingFleetOpacity = 0;
@@ -2100,7 +2145,10 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // at the wide framing, the rings are safe to show.
     const wideCislunar = flyCam.autoZoomTargetR >= flyCam.WIDE_DISTANCE * 0.9;
     const wideEnoughForAnchors = bridge.isMoonMission ? wideCislunar : wideHelio;
-    const showAnchors = !afterArrival && wideEnoughForAnchors;
+    // A beat is a clean frame: no launch or arrival ring in it (operator 2026-12-10).
+    const inBeat =
+      frameBeatAt(bridge.mission.id ?? '', bridge.simDay - bridge.arcTimeline.dep_day) != null;
+    const showAnchors = !afterArrival && wideEnoughForAnchors && !inBeat;
     if (depMarker) depMarker.visible = showAnchors;
     if (depLabelSprite) depLabelSprite.visible = showAnchors;
     if (arrMarker) arrMarker.visible = showAnchors;
@@ -2147,7 +2195,14 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // are when the mission completes, not keep orbiting indefinitely.
     // Manually pressing play again or scrubbing the timeline still
     // works; this just stops the auto-advance loop.
-    if (afterArrival && bridge.isPlaying) {
+    // A stay with beats still ahead (Hayabusa2 at Ryugu: rovers, an impactor, a second touchdown)
+    // plays on through them; the freeze comes after the last.
+    const stayBeatAhead =
+      sc.progress < 1 &&
+      flightBeats(bridge.mission.id ?? '').some(
+        (b) => b.metS / 86_400 > bridge.simDay - bridge.arcTimeline.dep_day,
+      );
+    if (afterArrival && bridge.isPlaying && !stayBeatAhead) {
       bridge.isPlaying = false;
     }
 
@@ -2224,12 +2279,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           ? Math.max(0, Math.min(1, (bridge.simDay - bridge.arcTimeline.dep_day) / total))
           : 0;
       // Forward-arc sampler extracted to $lib/fly/fly-frame-coast (WS-B/B4).
-      const scenePositions = sampleForwardArc(bridge.outPts, t, SCALE_3D);
-      const geom = coastLine.geometry as THREE.BufferGeometry;
-      geom.setAttribute('position', new THREE.BufferAttribute(scenePositions, 3));
-      geom.attributes.position.needsUpdate = true;
-      geom.computeBoundingSphere();
-      coastLine.computeLineDistances();
+      setLinePoints(coastLine, sampleForwardArc(bridge.outPts, t, SCALE_3D));
     }
 
     if (gravArrowEarth.visible || gravArrowSun.visible) {
@@ -2681,10 +2731,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
             { x: vx, y: vy, z: vz },
             SCALE_CISLUNAR,
           );
-          cisCoastLine.geometry.dispose();
-          cisCoastLine.geometry = new THREE.BufferGeometry();
-          cisCoastLine.geometry.setAttribute('position', new THREE.BufferAttribute(verts, 3));
-          cisCoastLine.computeLineDistances();
+          setLinePoints(cisCoastLine, verts);
         }
 
         // Conics — classify the spacecraft's Earth-centric (r, v).
@@ -2776,11 +2823,43 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
               flightBeats(bridge.mission.id ?? ''),
               (bridge.simDay - bridge.arcTimeline.dep_day) * 86400,
             );
+      // A beat is a clean frame too (operator 2026-12-10): no orbit or other diagram line in it.
+      const frameBeat = frameBeatAt(
+        bridge.mission.id ?? '',
+        bridge.simDay - bridge.arcTimeline.dep_day,
+      );
+      const cleanFrame = flyCam.montageShotKind === 'hero' || frameBeat != null;
+      // A comet a beat shows (Ulysses in Hyakutake's tail): head and ion tail on the beat's day.
+      if (frameBeat?.comet || cometTail) {
+        cometTail ??= createCometTail(scene);
+        cometTail.update(
+          bridge.viewMode === 'cislunar' ? null : (frameBeat?.comet ?? null),
+          bridge.simDay,
+        );
+      }
       const showDiagramLines =
-        bridge.viewMode === 'cislunar' || flyCam.montageShotKind !== 'hero'
+        bridge.viewMode === 'cislunar' || !cleanFrame
           ? null
           : hideDiagramLines(scene, helioMission.scModel ?? null, [outLine, retLine]);
-      if (bridge.viewMode === 'cislunar') {
+      if (cruiseCovered(document, bridge.cruiseHandoff || endsAct)) {
+        // Under an opaque act nobody sees this canvas: skip the draw, keep the state current.
+      } else if (
+        !still.draw(
+          now,
+          bridge.isPlaying,
+          frameKey(stillKey, bridge.viewMode === 'cislunar' ? cislunarCamera : camera, [
+            renderer.domElement.width,
+            renderer.domElement.height,
+            bridge.viewMode === 'cislunar' ? 1 : 0,
+            bridge.simDay,
+            narrowFov ?? -1,
+            flyCam.craftShotActive ? 1 : 0,
+            flyCam.crewViewActive ? 1 : 0,
+          ]),
+        )
+      ) {
+        // Paused and unchanged: the canvas keeps the last frame (paused-still.ts).
+      } else if (bridge.viewMode === 'cislunar') {
         // Cislunar mode bypasses the helio composer + bloom pipeline —
         // the Earth-Moon system framing is sized for diagrammatic
         // clarity, not cinematic bloom, and the close-Earth-orbit
@@ -2804,6 +2883,27 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
             }
         renderer.render(cislunarScene, cislunarCamera);
         for (const line of hidden) line.visible = true;
+      } else if (frameBeat?.sight === 'balloon') {
+        // Vega 1's balloon: its own scene in Venus' clouds, in place of the cruise.
+        const { from, to } = beatSpan(frameBeat);
+        const metS = (bridge.simDay - bridge.arcTimeline.dep_day) * 86400;
+        balloonView ??= createBalloonView();
+        balloonView.render(renderer, camera.aspect, (metS - from) / (to - from));
+      } else if (
+        (frameBeat?.sight === 'moon_pass' || frameBeat?.sight === 'plunge') &&
+        (frameBeat.planet || frameBeat.moon)
+      ) {
+        // An in-orbit beat (Galileo, Cassini, Juno) or a stay beside a small body (Rosetta, Dawn,
+        // Hayabusa2): its own scene at the moon, the body, or in the clouds.
+        const { from, to } = beatSpan(frameBeat);
+        const metS = (bridge.simDay - bridge.arcTimeline.dep_day) * 86400;
+        passView ??= createMoonPassView();
+        passView.setCraft(helioMission.scModel ?? null);
+        passView.render(renderer, camera.aspect, (metS - from) / (to - from), {
+          planet: frameBeat.planet ?? null,
+          moon: frameBeat.moon ?? null,
+          plunge: frameBeat.sight === 'plunge',
+        });
       } else if (narrowFov != null) {
         // The craft's narrow-angle camera (Voyager 1's Pale Blue Dot): its own layer, no bloom
         // to smear the dot.
@@ -2938,11 +3038,21 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         retPts: bridge.retPts,
         offArc: flyCam.passShip !== null,
       });
-      if (msScreens)
+      // A beat drawn in its own scene (the balloon, a moon or small body, a plunge) shows none of
+      // the cruise's markers: they would sit over a picture they do not belong to.
+      const ownScene = ['balloon', 'moon_pass', 'plunge'].includes(
+        frameBeatAt(bridge.mission.id ?? '', bridge.simDay - bridge.arcTimeline.dep_day)?.sight ??
+          '',
+      );
+      if (msScreens && ownScene) bridge.milestoneScreens = [];
+      else if (msScreens)
         bridge.milestoneScreens = focusMilestones(msScreens, {
           activeOnly:
             (flyCam.lastHelioSubPhase?.startsWith('flyby-') ?? false) || flyCam.cruiseShot !== null,
-          heroBeat: flyCam.montageShotKind === 'hero',
+          heroBeat:
+            flyCam.montageShotKind === 'hero' ||
+            frameBeatAt(bridge.mission.id ?? '', bridge.simDay - bridge.arcTimeline.dep_day) !=
+              null,
           width: bridge.container?.clientWidth ?? 0,
           met: bridge.simDay - bridge.arcTimeline.dep_day,
         });
@@ -2950,5 +3060,10 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     } else draw2d();
   }
 
-  return { frame };
+  return {
+    frame,
+    dispose: () => {
+      for (const t of STILL_INPUTS) window.removeEventListener(t, pokeStill);
+    },
+  };
 }

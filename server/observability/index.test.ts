@@ -364,7 +364,7 @@ describe('Umami server events', () => {
       () => {},
     );
     recordToolCall('hohmann', 'invalid');
-    await settle();
+    await until(() => umami.hits.length > 0);
     expect(umami.hits).toHaveLength(1);
     expect(umami.hits[0].url).toBe('/api/send');
     // The exact form probed against the homelab Umami (browser UA + sender); others get bot-dropped.

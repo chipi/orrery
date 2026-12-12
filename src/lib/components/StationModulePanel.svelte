@@ -3,7 +3,7 @@
   import PanelLinkTiers from './PanelLinkTiers.svelte';
   import PanelTabRow from './PanelTabRow.svelte';
   import PanelHeroImage from './PanelHeroImage.svelte';
-  import PanelLightbox from './PanelLightbox.svelte';
+  import PanelLightbox from './PanelLightboxLazy.svelte';
   import Panel from './Panel.svelte';
   import AgencyRow from './AgencyRow.svelte';
   import { formatNumber } from '$lib/format';
@@ -362,7 +362,7 @@
     text-transform: uppercase;
   }
   .anatomy-caption {
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-style: italic; /* a1-keep: caption */
     font-size: var(--size-caption);
     color: rgba(255, 255, 255, 0.55);

@@ -18,6 +18,10 @@ const R_EARTH_KM = 6371;
 /** The craft's model is scaled by this against its fitted size in the scene (see the coast scene). */
 export const CRAFT_ENLARGEMENT = 460;
 
+/** Rendered orbit loops are capped here; the REV counter still shows real N. Here, not in the
+ *  coast scene, so /fly's page reads it without loading the lazy scene (route budget). */
+export const LOOP_CAP = 3;
+
 /** Eccentricity of the orbit with these altitudes (above the surface). */
 export function eccentricity(perigeeKm: number, apogeeKm: number): number {
   const rp = R_EARTH_KM + Math.min(perigeeKm, apogeeKm);

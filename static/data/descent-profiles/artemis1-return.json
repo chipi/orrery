@@ -1,0 +1,53 @@
+{
+  "missionId": "artemis1",
+  "siteId": "artemis1-return",
+  "body": "earth",
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "source_tier": "flagship",
+  "landingSite": {
+    "lat": 27.34852,
+    "lon": -118.10181
+  },
+  "entryState": {
+    "altitudeM": 121920,
+    "velocityMs": 10991.9,
+    "flightPathAngleDeg": 5.66367
+  },
+  "entryMassKg": 8800,
+  "entryCdA": 26.07,
+  "liftToDragRatio": 0.27,
+  "targetDownrangeKm": 5883.16,
+  "entryGuidance": "apollo-cmc",
+  "entryComputerNames": "orion",
+  "params": {
+    "chuteDeployAltM": 6789,
+    "terminalHandoffAltM": 1936,
+    "parachuteCdA": 39,
+    "terminalCdA": 2288
+  },
+  "estimatedFields": [
+    "entryMassKg",
+    "entryCdA",
+    "liftToDragRatio",
+    "params.parachuteCdA",
+    "params.terminalCdA"
+  ],
+  "provenance": [
+    {
+      "l": "Rea, McNamara, Kane, Orion Artemis I Entry Performance, AAS 24-174 (NASA JSC, Feb 2024): Table 1 entry interface at 400,000 ft geodetic, inertial velocity 36,062.66 ft/s (10,991.9 m/s), inertial flight-path angle -5.66367 deg, range-to-target 3,176.65 n mi (5,883.16 km); skip apogee 287.4 kft (87.6 km); peak loads 4.05 g and 3.89 g (Fig. 10 callouts); PredGuid phases from EI: Up Control 102.5 s, Ballistic 256.5 s, Final 551.4 s; Table 4: drogue deployed at 22,273.99 ft (6,789 m), main at 6,352.48 ft (1,936 m), splashdown 27.34852 N, -118.10181; 'PredGuid builds on the heritage of Apollo's entry guidance algorithm'",
+      "u": "https://ntrs.nasa.gov/api/citations/20240000024/downloads/AAS_24_174_Orion_Artemis_I_Entry_Performance.pdf"
+    },
+    {
+      "l": "Sarafin, Logan, Artemis I: Test Flight Buys Down Risk, IAC-23-B3.1 (NASA, Oct 2023): splashdown at 09:40 PST 11 Dec 2022 (17:40 UTC); 'The velocity at splashdown under the Main parachutes was 17 mph' (7.6 m/s); 'Landing was 2.1 nmi from the guided landing'",
+      "u": "https://ntrs.nasa.gov/api/citations/20230012789/downloads/IAC%202023Artemis%20I%20paper-FINALSTRIVES.pdf"
+    },
+    {
+      "l": "Model settings: L/D 0.27, the top of the program's predicted 0.25-0.27 at Mach 25 (Rea, Orion Entry Performance-Based CG Box, NTRS 20160011319) and the lowest in that range at which this model's second pulse matches the flown 3.89 g within 15% (ADR-105); Artemis I flew 'roughly 5% less L/D than predicted' (AAS 24-174), so this is above the flown value; entry mass 8,800 kg, between the 18,200 lb (8,255 kg) landed and 20,600 lb (9,344 kg) liftoff crew-module masses (Orion Quick Facts, Artemis I column); drag area 26.07 m2 = CD 1.33 (read from Bibb et al., AIAA 2008-0356, Fig. 7) on Sref 213.8 ft2 (19.6 m2, Murphy et al. 2011)",
+      "u": "https://ntrs.nasa.gov/citations/20160011319"
+    },
+    {
+      "l": "Parachute drag areas: the two 23 ft drogues (AAS 24-173) at an estimated 39 m2 together; the mains' 2,288 m2 derived from the 17 mph (7.6 m/s) splashdown at the 8,255 kg landed mass in sea-level air (2mg / rho v^2)",
+      "u": "https://ntrs.nasa.gov/citations/20240001180"
+    }
+  ]
+}

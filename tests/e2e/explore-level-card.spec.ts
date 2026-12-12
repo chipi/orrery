@@ -2,11 +2,12 @@ import { test, expect, type Page } from '@playwright/test';
 import { waitForHydration } from './_helpers/hydration';
 
 /**
- * /explore "what you are looking at" card (C8, E9, UXD-027): one card per scale level under the
- * level picker's row, opened by the fold chip beside the picker (plan D15: the picker names the
- * level, the card has no second header) — the home-grid text, the story, up to five /science
- * sections — folded on a touch screen, remembered, clear of a docked panel, gone in 2D and in a
- * takeover. The picker chip and the nav dropdown draw the same glyphs (E10).
+ * /explore "what you are looking at" card (C8, E9, UXD-027). Operator 2026-12-07: its ⓘ fold chip
+ * split the phone's top row in two, so the level's line (three lines at most) sits at the foot of
+ * the level picker's ladder, and its Read more opens the whole card (the home-grid text, the
+ * story, up to five /science sections) in a side panel that closes on its ×, as the INDEX does.
+ * Follows the level; gone in 2D and in a takeover. The picker chip and the nav dropdown draw the
+ * same glyphs (E10).
  */
 
 const LEVELS: Array<{ id: string; name: RegExp }> = [
@@ -21,7 +22,7 @@ const LEVELS: Array<{ id: string; name: RegExp }> = [
 ];
 
 const card = (p: Page) => p.getByTestId('explore-level-card');
-const toggle = (p: Page) => p.getByTestId('explore-level-card-toggle');
+const picker = (p: Page) => p.getByTestId('explore-scale-toggle');
 
 async function gotoLevel(page: Page, id: string): Promise<void> {
   await page.goto(`/explore?context=${id}`);
@@ -31,28 +32,30 @@ async function gotoLevel(page: Page, id: string): Promise<void> {
     'true',
     { timeout: 30_000 },
   );
-  await expect(toggle(page)).toBeVisible({ timeout: 15_000 });
+  await expect(picker(page)).toBeVisible({ timeout: 15_000 });
 }
 
-/** The card is open (a pointer device opens it; a touch one folds it, so open it for the content). */
+/** Open the picker's ladder, then the card's panel from its Read more. */
 async function open(page: Page): Promise<void> {
-  if ((await toggle(page).getAttribute('aria-expanded')) !== 'true') await toggle(page).click();
-  await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');
+  if ((await picker(page).getAttribute('aria-expanded')) !== 'true') await picker(page).click();
+  await expect(picker(page)).toHaveAttribute('aria-expanded', 'true');
+  await page.getByTestId('explore-level-more').click();
+  await expect(card(page)).toBeVisible();
 }
 
 test.describe.configure({ timeout: 90_000 });
 
 test.describe('/explore — level card (C8)', () => {
   for (const lv of LEVELS) {
-    test(`${lv.id}: the card names the level, says what it is and links up to five /science sections`, async ({
+    test(`${lv.id}: the panel names the level, says what it is and links up to five /science sections`, async ({
       page,
     }) => {
       await gotoLevel(page, lv.id);
+      await expect(card(page)).toHaveCount(0);
       await open(page);
-      await expect(page.getByTestId('explore-scale-toggle').locator('.toggle-label')).toHaveText(
-        lv.name,
-      );
-      await expect(card(page)).toBeVisible();
+      await expect(picker(page)).toHaveAttribute('aria-expanded', 'false');
+      await expect(picker(page).locator('.toggle-label')).toHaveText(lv.name);
+      await expect(card(page).locator('.name')).toHaveText(lv.name);
       await expect(page.getByTestId('explore-level-card-lead')).not.toBeEmpty();
       const links = page.getByTestId('explore-level-card-links').locator('a');
       await expect(links.first()).toBeVisible({ timeout: 15_000 });
@@ -74,18 +77,22 @@ test.describe('/explore — level card (C8)', () => {
     );
   });
 
-  test('the fold toggles aria-expanded and survives a reload', async ({ page }) => {
-    // Each test has a fresh browser context, so nothing is saved yet.
+  test('no fold chip in the row; the summary is at most three lines; the × closes the panel', async ({
+    page,
+  }) => {
     await gotoLevel(page, 'virgo');
-    await open(page);
-    await toggle(page).click();
-    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.getByTestId('explore-level-card-lead')).toBeHidden();
-    await gotoLevel(page, 'virgo');
-    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
-    await toggle(page).click();
-    await gotoLevel(page, 'laniakea');
-    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByTestId('explore-level-card-toggle')).toHaveCount(0);
+    await picker(page).click();
+    const lead = page.getByTestId('explore-level-summary').locator('.summary-lead');
+    await expect(lead).toBeVisible();
+    const lines = await lead.evaluate(
+      (e) => e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight),
+    );
+    expect(lines).toBeLessThanOrEqual(3.05);
+    await page.getByTestId('explore-level-more').click();
+    await expect(card(page)).toBeVisible();
+    await page.getByTestId('explore-level-card-close').click();
+    await expect(card(page)).toHaveCount(0);
   });
 
   test('the card follows the level: jumping out through the picker changes its name', async ({
@@ -96,48 +103,29 @@ test.describe('/explore — level card (C8)', () => {
       'multi-scene walk starves the 2-CPU landscape shard',
     );
     await gotoLevel(page, 'solar-system');
-    await page.getByTestId('explore-scale-toggle').click();
+    await open(page);
+    await picker(page).click();
     await page.getByTestId('explore-scale-rung-neighborhood').click();
     await expect(card(page)).toHaveAttribute('aria-label', /Stellar Neighborhood/i, {
       timeout: 40_000,
     });
   });
 
-  test('hidden in 2D and in a black-hole takeover', async ({ page, isMobile }) => {
+  test('gone in 2D and in a black-hole takeover', async ({ page, isMobile }) => {
     await gotoLevel(page, 'solar-system');
+    await open(page);
     const viewToggle = isMobile
       ? page.getByTestId('explore-view-toggle-mobile')
       : page.getByTestId('explore-view-toggle');
     await viewToggle.click();
-    await expect(toggle(page)).toBeHidden();
+    await expect(picker(page)).toBeHidden();
+    await expect(card(page)).toHaveCount(0);
     await viewToggle.click();
-    await expect(toggle(page)).toBeVisible();
+    await expect(picker(page)).toBeVisible();
 
     await page.goto('/explore?bh=sagittarius-a-star');
     await waitForHydration(page);
     await expect(page.getByTestId('explore-scale-picker')).toBeHidden({ timeout: 40_000 });
     await expect(card(page)).toHaveCount(0);
-  });
-
-  test('clear of a docked planet panel at 1280 x 720', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop-chromium', 'the 1280 x 720 pointer window');
-    await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto('/explore?id=jupiter');
-    await waitForHydration(page);
-    const panel = page.locator('aside.panel').first();
-    await expect(panel).toBeVisible({ timeout: 40_000 });
-    await open(page);
-    // The docked panel is laid out after the page settles; give the card its clearance pass.
-    await expect
-      .poll(
-        async () => {
-          const c = await card(page).boundingBox();
-          const p = await panel.boundingBox();
-          if (!c || !p) return false;
-          return c.x + c.width <= p.x + 0.5 || c.y + c.height <= p.y + 0.5;
-        },
-        { timeout: 15_000 },
-      )
-      .toBe(true);
   });
 });

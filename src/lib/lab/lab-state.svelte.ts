@@ -18,7 +18,7 @@
  * Canvas).
  */
 import { untrack } from 'svelte';
-import type { Goal } from '$lib/physics/spec';
+import type { Goal, GoalStep } from '$lib/physics/spec';
 import { REGISTRY, defaultInputs } from '$lib/physics/registry';
 import type { CellWire } from './notebook';
 import type { CodecCell, DecodedOrrlabCell, OrrlabCell } from './codec';
@@ -32,6 +32,8 @@ export interface LabCell {
   selection?: Record<string, number | string>;
   narrativeKey?: string;
   challengeKey?: string; // P2 — optional "manipulate toward the edge" prompt on verdict rungs
+  referenceCase?: GoalStep['referenceCase']; // a flown mission drawn beside the result (goal seed only)
+  flownCases?: GoalStep['flownCases']; // false: the figure's own flown cases belong to another world
   removable: boolean;
   note?: string; // free text from a loaded .orrlab file — survives load→save
   position?: { x: number; y: number }; // canvas layout (S5); undefined until placed
@@ -78,6 +80,8 @@ function seed(goal: Goal): LabCell[] {
       })),
       narrativeKey: step.narrativeKey,
       challengeKey: step.challengeKey,
+      referenceCase: step.referenceCase,
+      flownCases: step.flownCases,
       removable: false,
     };
   });

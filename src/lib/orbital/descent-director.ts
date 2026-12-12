@@ -108,6 +108,9 @@ export interface LandedShots {
   still?: { sunAz: number };
   /** The rover's arm camera took its own portrait on the surface (Curiosity's MAHLI selfies). */
   selfie?: boolean;
+  /** The descent ends in an impact: the craft falls hundreds of m/s at the end (Hakuto-R fell
+   *  over 500), so the ground shot's last 18 s would start kilometres up with the craft a speck. */
+  impact?: boolean;
 }
 
 /** The rover selfie's length (s) in the landed hold. */
@@ -135,6 +138,8 @@ export const GROUND_SHOT_S = 18;
 /** A lander that hovered to pick its spot is held close from the hover down; the ground shot takes
  *  only the last seconds, the craft near its own dust, not high in a black sky (board 12). */
 export const GROUND_SHOT_AFTER_HOVER_S = 8;
+/** An impact is filmed close for its last seconds, to contact; the landed orbit follows as usual. */
+export const IMPACT_CLOSE_S = 12;
 
 /**
  * The shot list for a descent `duration` s long with its beats at `events` (trajectory time).
@@ -153,7 +158,9 @@ export function buildDescentShots(
   // A sky crane with its own camera is filmed from it from the lowering on, not from the ground.
   const hovered = events.some((e) => e.type === 'hover' && e.t < touchdown);
   const groundS = hovered ? GROUND_SHOT_AFTER_HOVER_S : GROUND_SHOT_S;
-  const groundT = crane ? lowerT! : Math.max(0, touchdown - groundS);
+  const groundT = crane
+    ? lowerT!
+    : Math.max(0, touchdown - (landed.impact ? IMPACT_CLOSE_S : groundS));
   const anchors = events
     .filter((e) => BEAT_SHOT[e.type] && e.t > 0 && e.t < groundT - 4)
     .sort((a, b) => a.t - b.t);
@@ -195,7 +202,8 @@ export function buildDescentShots(
     if (legT > groundT) push('ground', groundT, legT);
     shots.push({ kind: 'leg', t0: legT, t1: touchdown + LEG_AFTER_S, az: 0, dir: 1 });
     if (rest > touchdown + LEG_AFTER_S) push('ground', touchdown + LEG_AFTER_S, rest);
-  } else push('ground', groundT, rest);
+  } else if (landed.impact) push('close', groundT, touchdown);
+  else push('ground', groundT, rest);
   const petals = events.find((e) => e.type === 'petals_open' || e.type === 'arrays_open')?.t;
   let settled = rest;
   if (petals != null && petals >= rest) {

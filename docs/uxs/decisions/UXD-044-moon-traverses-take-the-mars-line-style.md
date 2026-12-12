@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; unit tests green, browser checks listed under Verification)
 - **Date**: 2026-11-15
-- **Decider**: the operator, 2026-11-13 — "Ok with all 12" (decisions 10a, 11a, 12a of `docs/wip/2026-11-13-slice-D4-brief.md` §12; Q8 answered: line style only)
+- **Decider**: the operator, 2026-11-13 — "Ok with all 12" (decisions 10a, 11a, 12a of the slice D4 brief; Q8 answered: line style only)
 - **Answers**: WM2, L49 of the UX feedback plan; Q8; slice D4
 - **Builds on**: [UXD-001](UXD-001-ui-accent-blue-replaces-teal.md) (the ramp is a data colour, `a3-keep`), ADR-072 (surface routes share one scene), #641 (the Mars sol ramp, ticks, milestones)
 - **Changes**: `src/lib/surface-scene/surface-traverses.ts` (`TRAVERSE_STYLE`, `cumulativeKm`, `traverseRampParams`; ramp, milestones, landing ring and hover for every route), `surface-picking.ts` (hover without sols), `SurfaceScene.svelte` (the "Approximate route" line), `src/types/surface-site.ts` and `static/data/schemas/traverse.schema.json` (`approximate`), `static/data/moon-traverses/change3.json`, `chandrayaan3.json`, `scripts/hotspots/build-moon-traverses.mjs`, `messages/*.json` (`traverse_hover_km`, `traverse_approximate_route`), tests (`surface-traverses.test.ts`, `.build.test.ts`, `moon-traverses.data.test.ts`, `src/routes/library/source-ids.test.ts`). No image, no dependency changed.

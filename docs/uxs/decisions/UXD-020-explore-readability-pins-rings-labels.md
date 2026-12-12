@@ -3,7 +3,7 @@
 - **Status**: accepted (built; the E2 probe table and the shots are the lead's to run, see Verification)
 - **Date**: 2026-11-12 (proposed and decided)
 - **Decider**: the operator, 2026-11-12 — every open question of
-  `docs/wip/2026-11-12-slice-C2-brief.md` §11 approved as recommended
+  the slice C2 brief approved as recommended
 - **Answers**: E2, SN1, MW1, MW2, MW4, MW6 of the UX feedback plan; slice C2
 - **Builds on**: [UXD-019](UXD-019-select-equals-focus.md) (C1: the selection state and the ring for every
   kind in the solar scene; C2 does not re-implement it), [UXD-002](UXD-002-type-scale-and-the-11px-floor.md)
@@ -108,4 +108,4 @@ rectangles, every arm ring pickable with its label hidden or not, a selection ke
 The probe, at both pixel ratios: `node scripts/readability-probe.mjs --base=<url> --dpr=1` and `--dpr=2`. Its
 "before" numbers come from a worktree at HEAD with the four pre-slice opacities put back
 (`bash scripts/readability-before.sh <dir>`, see `scripts/README.md`); only the solar-system rows have one. The
-slice's check script (`docs/wip/2026-11-12-slice-C2-brief.md` §6) prints `C2-CHECK violations: 0`.
+slice's check script prints `C2-CHECK violations: 0`.

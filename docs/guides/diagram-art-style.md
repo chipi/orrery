@@ -6,7 +6,7 @@ atlas reads as one hand). Locked with Marko, July 2026.
 
 Reference implementations: the [Navigation essay](../../static/data/essays/navigation.json)
 (first pass) and **delta-v** (first pass in this style). The sources live under
-`docs/wip/essay-diagram-sources/<slug>/*.svg`.
+`docs/diagram-sources/<slug>/*.svg`.
 
 ---
 
@@ -16,7 +16,7 @@ Reference implementations: the [Navigation essay](../../static/data/essays/navig
    in-palette, every label + number in place. Build script pattern:
    `scripts/essays/build-<slug>-sketches.mjs` (mirror `build-nav-diagram-sketches.mjs`).
    Rasterise each to a 2048-px PNG with `sharp`. Output to
-   `docs/wip/essay-diagram-sources/<slug>/` (NOT the shipped `static/` tree).
+   `docs/diagram-sources/<slug>/` (NOT the shipped `static/` tree).
 2. **Upload each PNG to Higgsfield** (`media_upload` → PUT the presigned URL → `media_confirm`).
 3. **Generate** with `nano_banana_pro`, `aspect_ratio: "16:9"`, `resolution: "2k"`,
    passing the sketch as `medias: [{ value: <media_id>, role: "image" }]` and the

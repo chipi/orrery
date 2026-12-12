@@ -65,9 +65,13 @@ describe('schema-caps', () => {
       path.join(dir, 'science-tab-intro.schema.json'),
       JSON.stringify({ properties: { headline: { maxLength: 5 } } }),
     );
-    expect(loadCaps(dir).map((c: { name: string; cap: number }) => [c.name, c.cap])).toEqual([
-      ['headline', 5],
-    ]);
+    try {
+      expect(loadCaps(dir).map((c: { name: string; cap: number }) => [c.name, c.cap])).toEqual([
+        ['headline', 5],
+      ]);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
   it('lists only the edits over their field cap, counting code points', () => {
     const e = (at: string, n: number) => ({

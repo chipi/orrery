@@ -43,6 +43,46 @@
       "met": 1172,
       "label": "Júpiter — asistencia gravitatoria",
       "description": "9,85 millones de km de Júpiter el 2000-12-30, con una observación conjunta simultánea con Galileo (en órbita joviana). La gravedad de Júpiter aporta los últimos 2,5 km/s necesarios para una transferencia de tipo Hohmann hacia Saturno, al que llegará 3,6 años después."
+    },
+    {
+      "met": 2431.4514,
+      "label": "Febe — sobrevuelo",
+      "description": "2004-06-11, a 2.068 km de la pequeña luna exterior de Saturno, 19 días antes de la inserción orbital."
+    },
+    {
+      "met": 2627.7201,
+      "label": "Huygens liberada",
+      "description": "2004-12-25, 02:00 UTC. Cassini soltó la sonda Huygens de la ESA para su travesía de 20 días hacia Titán."
+    },
+    {
+      "met": 2648.1217,
+      "label": "Huygens aterriza en Titán",
+      "description": "2005-01-14. Tras 2 h 27 min bajo sus paracaídas, Huygens tocó el suelo de Titán: el primer aterrizaje en el Sistema Solar exterior. Siguió transmitiendo desde la superficie unos 70 minutos."
+    },
+    {
+      "met": 2829.4667,
+      "label": "Encélado — la pluma",
+      "description": "2005-07-14, 166 km. Cassini encontró una nube de vapor de agua sobre el polo sur de Encélado, alimentada por fracturas relativamente cálidas de la corteza."
+    },
+    {
+      "met": 3201.6542,
+      "label": "Titán — lagos",
+      "description": "2006-07-22, 950 km. El radar de Cassini encontró lagos en Titán, algunos de apenas 1 km de ancho."
+    },
+    {
+      "met": 7133.0139,
+      "label": "Grand Finale — la primera inmersión dentro de los anillos",
+      "description": "2017-04-26. La primera de 22 inmersiones por el hueco entre Saturno y su anillo más interno, una hazaña que ninguna nave había intentado antes."
+    },
+    {
+      "met": 7271.4312,
+      "label": "Titán — el último sobrevuelo",
+      "description": "2017-09-11, a unos 120.000 km. El «beso de despedida»: la gravedad de Titán curvó la trayectoria de Cassini hacia Saturno."
+    },
+    {
+      "met": 7275.0757,
+      "label": "Dentro de Saturno — fin de la misión",
+      "description": "2017-09-15. Cassini se hundió en la atmósfera de Saturno y envió datos hasta perder la señal, para que nunca pudiera contaminar Titán ni Encélado."
     }
   ]
 }

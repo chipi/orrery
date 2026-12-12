@@ -12,7 +12,7 @@ import { join } from 'node:path';
 // such a URL from `$app/paths` `base` alone resolves to the local capacitor://
 // origin on mobile, where the asset no longer exists → a 404 (the /explore star
 // hero regression, plus badges/galleries across the app). `/textures/`,
-// `/data/`, `/diagrams/`, `/logos/`, and route hrefs stay bundled → `base` is
+// `/data/`, `/diagrams/`, and route hrefs stay bundled → `base` is
 // correct for those and is NOT matched here.
 
 const SRC = fileURLToPath(new URL('../', import.meta.url)); // src/

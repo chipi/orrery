@@ -21,5 +21,17 @@
       "type": "nominal"
     }
   ],
-  "vehicle_stage": "derde trap TE-364-4 (Star-37E)"
+  "vehicle_stage": "derde trap TE-364-4 (Star-37E)",
+  "flight_events": [
+    {
+      "met": 134.4243,
+      "label": "Planetoïdengordel — de eerste doorkruising",
+      "description": "1972-07-15. Pioneer 10 trad de hoofdgordel van planetoïden binnen, als eerste ruimtevaartuig ooit. Niemand wist of een ruimtevaartuig hem kon doorkruisen zonder geraakt te worden; Pioneer 10 kwam er op 1973-02-15 ongedeerd uit."
+    },
+    {
+      "met": 4119.4243,
+      "label": "Voorbij de planeten — voorbij de baan van Neptunus",
+      "description": "1983-06-13. Pioneer 10 kruiste de baan van Neptunus, het eerste door mensen gemaakte object dat voorbij Neptunus kwam. Pluto bevond zich toen binnen de baan van Neptunus, dus er lag geen planeet verder weg."
+    }
+  ]
 }

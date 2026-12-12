@@ -55,6 +55,11 @@
   import FlightPlan from '$lib/components/FlightPlan.svelte';
   import ShotCaption from '$lib/components/ShotCaption.svelte';
   import { DESCENT_CAPTIONS } from '$lib/fly/shot-captions';
+  import ComputerTrace from '$lib/components/ComputerTrace.svelte';
+  import DescentTelemetry from '$lib/components/DescentTelemetry.svelte';
+  import FlightComputerPanel from '$lib/components/FlightComputerPanel.svelte';
+  import FlightComputerTag from '$lib/components/FlightComputerTag.svelte';
+  import { descentComputerFor } from '$lib/fly/flight-computers';
   import type { DescentShotKind } from '$lib/orbital/descent-director';
   import { DESCENT_FORCE_LAYER_ENTRIES } from '$lib/orbital/descent-force-layers';
 
@@ -100,6 +105,9 @@
     landedCaption?: { label?: string; note?: string } | null;
     /** The rover's roll-off (Chang'e 3's Yutu): captions the egress and the hold after it. */
     egressCaption?: { label?: string; note?: string } | null;
+    /** True while the act links its shaders out of sight (RFC-042), false once it shows: /fly holds
+     *  its master clock meanwhile. */
+    onWarming?: (on: boolean) => void;
   }
   let {
     profile,
@@ -117,6 +125,7 @@
     signature = null,
     landedCaption = null,
     egressCaption = null,
+    onWarming,
   }: Props = $props();
 
   const summary: DescentSummary = $derived(precomputedSummary ?? integrateDescent(profile));
@@ -155,7 +164,7 @@
     [m.hud_body(), BODY_NAME[mission.body]?.() ?? BODY_LABEL[mission.body] ?? mission.body],
     [m.card_fact_site(), mission.siteName],
     [m.hud_edl_system(), mission.edlSystem],
-    ...(mission.entryVelocityKms != null
+    ...(mission.entryVelocityKms != null && mission.entryVelocityKms >= 0.05
       ? ([
           [
             m.mp_flight_label_entry_velocity(),
@@ -191,7 +200,8 @@
   const status = $derived(descentStatus(liveState, summary));
   const alt = $derived(formatDescentAltitude(liveState.altKm));
   // Range-control entry (#29 · ADR-088): the bank the entry computer solved to steer this capsule
-  // to its target downrange. Null for an unguided (ballistic / full-lift-up) descent.
+  // to its target downrange; on a lunar return the HUD reads the CMC's live roll instead (ADR-104).
+  // Null for an unguided (ballistic / full-lift-up) descent.
   const guidance = $derived(descentGuidanceReadout(summary));
   const progressPct = $derived(Math.max(0, Math.min(1, duration > 0 ? t / duration : 0)) * 100);
   const chuteOut = $derived(
@@ -282,9 +292,12 @@
 
   // The descent's craft models load on demand (descent-landers.ts); the scene is built once they
   // are in, or with the Tier 0 silhouettes if the load fails.
+  let unmounted = false;
+  /** The warm-up's outcome (data-warm), for the debug tab and the e2e guard. */
+  let warmNote = $state('pending');
   onMount(() => {
-    let unmounted = false;
     let stop: (() => void) | undefined;
+    onWarming?.(true);
     void preloadDescentModels()
       .catch(() => undefined)
       .then(() => {
@@ -319,6 +332,7 @@
     // Hero IBL and the sun shadow only on capable GPUs (high+); software-GL / weak renderers skip
     // the per-frame cost. quality-tier.ts iblEnabled, shadowMapSize.
     ar = createAscentRenderer(container, sceneObj, {
+      quality,
       iblEnabled: quality.iblEnabled,
       shadows: quality.shadowMapSize > 0,
       bloom: quality.bloomEnabled
@@ -359,9 +373,15 @@
       };
 
     loop = createAnimateLoop({
-      onFrame: ({ dt }) => {
+      onFrame: ({ dt, wallDt }) => {
         if (playing && !externalClock) t = Math.min(duration, t + dt * speed);
-        const hold = advanceLandedHold(holdT, { t, duration, dt, playing, holdS: landedHoldS });
+        const hold = advanceLandedHold(holdT, {
+          t,
+          duration,
+          dt: wallDt,
+          playing,
+          holdS: landedHoldS,
+        });
         holdT = hold.holdT;
         holding = holdT > 0;
         if (playing && hold.over) complete();
@@ -377,7 +397,19 @@
         painted = true;
       },
     });
-    loop.start();
+    // The first frame is drawn only once every program it can need is linked (RFC-042).
+    void ar
+      .warm()
+      .then(
+        (r) =>
+          (warmNote = `${r.mode} ${r.programsAfter - r.programsBefore} ${Math.round(r.ms)}ms${r.timedOut ? ' capped' : ''}`),
+        () => (warmNote = 'failed'),
+      )
+      .finally(() => {
+        if (unmounted) return;
+        onWarming?.(false);
+        loop?.start();
+      });
 
     const onResize = () => ar?.resize();
     window.addEventListener('resize', onResize);
@@ -388,17 +420,27 @@
   }
 
   onDestroy(() => {
+    unmounted = true;
+    onWarming?.(false);
     loop?.cleanup();
     sceneObj?.dispose();
     ar?.dispose();
   });
+  // Below this window height the right column holds the dossier, the flight plan and the flight
+  // computer's panel and trace only with the plan cut to three rows (1280×800 overflowed with seven).
+  const SHORT_VIEW_PX = 900;
+  let viewH = $state(1080);
 </script>
+
+<svelte:window bind:innerHeight={viewH} />
 
 <div
   class="descent"
   class:hud-hidden={cleanFrame}
+  class:beat-clean={shownCaption != null}
   class:external={externalClock}
   class:unpainted={!painted}
+  data-warm={warmNote}
   data-testid="descent-scene"
 >
   <div class="stage" bind:this={container}></div>
@@ -406,14 +448,6 @@
        Mars sky and the sunlit ground (operator 2026-11-23). Here always on — a descent ends on a
        bright surface on every body. -->
   <div class="hud-scrim" aria-hidden="true"></div>
-
-  {#if !flashing && !cleanFrame}
-    <!-- 2026 HUD frame — thin blue corner brackets, no panel. -->
-    <span class="frame tl"></span>
-    <span class="frame tr"></span>
-    <span class="frame bl"></span>
-    <span class="frame br"></span>
-  {/if}
 
   {#if flashing}
     <div class="flash" style="opacity:{Math.min(1, flashProgress / 0.7)}"></div>
@@ -439,12 +473,14 @@
 
   <div class="clock">
     <span class="met">{formatDescentClock(metT)}</span>
-    <span
-      class="status"
-      class:hot={retroOn}
-      class:land={liveState.altM <= 0}
-      data-testid="descent-status">{hudLabel(status)}</span
-    >
+    <div class="status-row">
+      <span
+        class="status"
+        class:hot={retroOn}
+        class:land={liveState.altM <= 0}
+        data-testid="descent-status">{hudLabel(status)}</span
+      >
+    </div>
   </div>
   {#if !shownCaption}
     <div class="caption"><ShotCaption caption={DESCENT_CAPTIONS[liveShot]} /></div>
@@ -492,21 +528,29 @@
     {/if}
   </div>
 
+  <!-- /fly's landing reads like its launch: the telemetry console on the left (desktop). The
+       standalone player keeps its own readouts at the bottom instead. -->
+  {#if externalClock}
+    <div class="telemetry">
+      <DescentTelemetry {profile} {summary} state={liveState} {hasRetro} />
+    </div>
+  {/if}
+
+  <div class="fc-phone-trace">
+    <ComputerTrace states={summary.states} t={liveState.t} names={profile.entryComputerNames} />
+  </div>
+
   <div class="dossier">
     <div class="dossier-title">
       <span
-        >{m.fly_descent_dossier_title()}<ScienceChip
-          tab="mission-phases"
-          section="edl"
-          label={m.chip_label_edl()}
-        />{#if isEarthReentry}<ScienceChip
-            tab="mission-phases"
-            section="deorbit-corridor"
-            label={m.chip_label_deorbit()}
-          />{/if}{#if mission.edlSystem === 'Sky-crane'}<ScienceChip
+        >{m.fly_descent_dossier_title()}{#if mission.edlSystem === 'Sky-crane'}<ScienceChip
             tab="mission-phases"
             section="skycrane"
             label={m.chip_label_skycrane()}
+          />{:else}<ScienceChip
+            tab="mission-phases"
+            section="edl"
+            label={m.chip_label_edl()}
           />{/if}</span
       >
       {#if profile.source_tier === 'generic'}<span class="rep"
@@ -520,7 +564,19 @@
       {/each}
     </dl>
     <div class="plan">
-      <FlightPlan {beats} t={clockT} clock={formatDescentClock} />
+      <FlightPlan {beats} t={clockT} clock={formatDescentClock} short={viewH < SHORT_VIEW_PX} />
+    </div>
+    <!-- The flight computer: a HUD panel under the flight plan on desktop, its trace under its line (ADR-104);
+         a phone shows the name in the bottom strip and the trace as a small strip at the side. -->
+    <div class="fc-hud">
+      <FlightComputerPanel computer={descentComputerFor(liveState, profile)}>
+        <ComputerTrace
+          states={summary.states}
+          t={liveState.t}
+          names={profile.entryComputerNames}
+          inline
+        />
+      </FlightComputerPanel>
     </div>
   </div>
 
@@ -580,9 +636,11 @@
         ><span class="ru">{m.hud_unit_km()}</span>
       </div>
       <div class="ro" data-testid="descent-guidance" class:guidance-miss={!guidance.reachable}>
-        <span class="rl">{m.hud_guided_bank()}</span><span class="rv">{guidance.bankDeg}</span><span
-          class="ru">°</span
-        >
+        <span class="rl">{m.hud_guided_bank()}</span><span class="rv"
+          >{liveState.entryRollDeg !== undefined
+            ? Math.round(Math.abs(liveState.entryRollDeg))
+            : guidance.bankDeg}</span
+        ><span class="ru">°</span>
       </div>
     {/if}
   </div>
@@ -606,6 +664,9 @@
       >{alt.value}<i>{alt.unit === 'KM' ? m.hud_unit_km() : m.hud_unit_m()}</i></span
     >
     <span class="ms-val">{liveState.velocityMs.toFixed(0)}<i>{m.hud_unit_ms()}</i></span>
+    {#if cleanFrame}<span class="ms-fc"
+        ><FlightComputerTag computer={descentComputerFor(liveState, profile)} /></span
+      >{/if}
   </div>
 </div>
 
@@ -653,23 +714,23 @@
     background:
       linear-gradient(
         90deg,
-        rgba(3, 6, 14, 0.7) 0px,
-        rgba(3, 6, 14, 0.52) 200px,
-        rgba(3, 6, 14, 0.3) 330px,
-        rgba(3, 6, 14, 0.13) 450px,
-        rgba(3, 6, 14, 0.04) 560px,
+        rgba(3, 6, 14, 0.82) 0px,
+        rgba(3, 6, 14, 0.7) 200px,
+        rgba(3, 6, 14, 0.44) 330px,
+        rgba(3, 6, 14, 0.18) 450px,
+        rgba(3, 6, 14, 0.05) 560px,
         transparent 640px
       ),
       linear-gradient(
         270deg,
-        rgba(3, 6, 14, 0.7) 0px,
-        rgba(3, 6, 14, 0.52) 200px,
-        rgba(3, 6, 14, 0.3) 330px,
-        rgba(3, 6, 14, 0.13) 450px,
-        rgba(3, 6, 14, 0.04) 560px,
+        rgba(3, 6, 14, 0.82) 0px,
+        rgba(3, 6, 14, 0.7) 200px,
+        rgba(3, 6, 14, 0.44) 330px,
+        rgba(3, 6, 14, 0.18) 450px,
+        rgba(3, 6, 14, 0.05) 560px,
         transparent 640px
       ),
-      linear-gradient(180deg, rgba(3, 6, 14, 0.55) 0px, transparent 150px),
+      linear-gradient(180deg, rgba(3, 6, 14, 0.66) 0px, transparent 170px),
       radial-gradient(ellipse 130% 90% at 50% 42%, transparent 46%, rgba(3, 6, 14, 0.62) 100%);
     transition: opacity 0.4s linear;
   }
@@ -684,6 +745,47 @@
   .descent.hud-hidden .readouts {
     opacity: 0;
     pointer-events: none;
+  }
+  /* The flight-computer panel goes with the HUD; on a phone it gives way to the strip's tag and
+     the small side trace. */
+  .descent.beat-clean .fc-phone-trace,
+  .descent.hud-hidden .fc-hud {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .fc-hud {
+    transition: opacity 0.3s ease;
+  }
+  .telemetry {
+    position: absolute;
+    top: 116px;
+    left: 22px;
+    max-height: calc(100% - 210px);
+    overflow: hidden;
+    transition: opacity 0.3s ease;
+  }
+  .descent.hud-hidden .telemetry {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .fc-phone-trace {
+    display: none;
+  }
+  @media (hover: none), (pointer: coarse), (max-width: 640px) {
+    .telemetry {
+      display: none;
+    }
+  }
+  @media (hover: none), (pointer: coarse) {
+    .fc-hud {
+      display: none;
+    }
+    .fc-phone-trace {
+      display: block;
+      position: absolute;
+      top: 104px;
+      left: 12px;
+    }
   }
   /* A film's subtitle: the lower third, as on the coast, kept when the HUD is hidden. */
   .beat-caption {
@@ -726,6 +828,10 @@
     position: absolute;
     top: 20px;
     left: 22px;
+    text-shadow:
+      0 0 2px rgba(0, 0, 0, 0.95),
+      0 0 8px rgba(0, 0, 0, 0.75),
+      0 0 18px rgba(0, 0, 0, 0.45);
   }
   .mission {
     font-family: 'Bebas Neue', sans-serif;
@@ -760,6 +866,10 @@
     position: absolute;
     top: 16px;
     left: 50%;
+    text-shadow:
+      0 0 2px rgba(0, 0, 0, 0.95),
+      0 0 8px rgba(0, 0, 0, 0.75),
+      0 0 18px rgba(0, 0, 0, 0.45);
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
@@ -771,6 +881,14 @@
     font-size: 32px;
     letter-spacing: 4px;
     color: #eafaff;
+  }
+  /* the flight-computer tag rides beside the phase word: the lamps sit at a fixed height below */
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 14px;
   }
   /* 2026 clean phase chip — no panel, just the accent word. */
   .status {
@@ -803,12 +921,19 @@
   .lamps {
     position: absolute;
     top: 92px;
+    text-shadow:
+      0 0 2px rgba(0, 0, 0, 0.95),
+      0 0 8px rgba(0, 0, 0, 0.75),
+      0 0 18px rgba(0, 0, 0, 0.45);
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     gap: 10px;
   }
+  /* centred: a lamp with an ⓘ is taller, and the row stretches the others to its height */
   .lamp {
+    display: inline-flex;
+    align-items: center;
     font-size: var(--size-label);
     letter-spacing: 2px;
     color: #55606e;
@@ -833,48 +958,29 @@
       opacity: 0.55;
     }
   }
-  /* 2026 corner-bracket frame — thin blue L's, no fill. */
-  .frame {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    border: 1px solid color-mix(in srgb, var(--color-state) 40%, transparent);
-    pointer-events: none;
-    z-index: 5;
-  }
-  .frame.tl {
-    top: 12px;
-    left: 12px;
-    border-right: none;
-    border-bottom: none;
-  }
-  .frame.tr {
-    top: 12px;
-    right: 12px;
-    border-left: none;
-    border-bottom: none;
-  }
-  .frame.bl {
-    bottom: 12px;
-    left: 12px;
-    border-right: none;
-    border-top: none;
-  }
-  .frame.br {
-    bottom: 12px;
-    right: 12px;
-    border-left: none;
-    border-top: none;
-  }
-  /* 2026 clean dossier — no panel; hangs off a single hairline accent rail. */
+  /* 2026 clean dossier — no panel, no rail: the text alone, haloed. */
   .dossier {
     position: absolute;
     top: 90px;
     right: 22px;
     width: 250px;
     padding: 2px 14px 2px 0;
-    border-right: 1px solid color-mix(in srgb, var(--color-state) 35%, transparent);
     text-align: right;
+    /* A soft dark halo on the letters, no panel: the HUD reads over bright terrain, cloud or sea
+       as over space (operator 2026-12-10: readable always, no boxes). */
+    text-shadow:
+      0 0 2px rgba(0, 0, 0, 0.95),
+      0 0 8px rgba(0, 0, 0, 0.75),
+      0 0 18px rgba(0, 0, 0, 0.45);
+  }
+  /* Desktop: the flight-computer panel follows the flight plan directly (operator 2026-12-10: no
+     gap under the plan); the column stops above the timeline and never runs under it. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
+    .dossier {
+      max-height: calc(100% - 210px);
+      display: flex;
+      flex-direction: column;
+    }
   }
   .dossier-title {
     font-size: var(--size-label);
@@ -906,7 +1012,7 @@
   .dossier dt {
     font-size: var(--size-label);
     letter-spacing: 1px;
-    color: #7d99b5;
+    color: #a6bad0;
   }
   .dossier dd {
     margin: 0;
@@ -1049,6 +1155,44 @@
     background: rgba(216, 168, 130, 0.25);
     color: #fff;
   }
+  /* Phones start with the HUD collapsed, as on the launch: keep its minimal set — mission, clock +
+     phase — top left and top right on the launch's own dark backing (LaunchScene). */
+  @media (hover: none), (pointer: coarse), (max-width: 640px) {
+    .descent.hud-hidden .header,
+    .descent.hud-hidden .clock {
+      opacity: 1;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(3, 8, 18, 0.62);
+    }
+    .descent.hud-hidden .header {
+      top: 12px;
+      left: 12px;
+      max-width: calc(100% - 172px);
+    }
+    .descent.hud-hidden .mission {
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+    .descent.hud-hidden .sub {
+      display: none;
+    }
+    .descent.hud-hidden .clock {
+      top: 12px;
+      left: auto;
+      right: 12px;
+      transform: none;
+      align-items: flex-end;
+      max-width: 148px;
+    }
+    .descent.hud-hidden .met {
+      font-size: 22px;
+      letter-spacing: 2px;
+    }
+    .descent.hud-hidden .caption {
+      top: 64px;
+    }
+  }
   /* Mobile-only compact telemetry strip — shown on touch viewports (where the
      full HUD is decluttered), always visible during descent so mobile keeps the
      key EDL readouts. Not gated by hud-hidden. */
@@ -1063,12 +1207,25 @@
       transform: translateX(-50%);
       display: flex;
       align-items: baseline;
-      gap: 14px;
-      padding: 4px 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 14px;
+      width: max-content;
+      max-width: calc(100vw - 16px);
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(3, 8, 18, 0.62);
       z-index: 10;
       pointer-events: none;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
+  }
+  /* the flight-computer tag takes its own line above the readouts, so it never squeezes them */
+  .descent-mstrip .ms-fc {
+    order: -1;
+    flex-basis: 100%;
+    display: flex;
+    justify-content: center;
   }
   .descent-mstrip .ms-phase {
     font-size: 11px;
@@ -1083,7 +1240,7 @@
   .descent-mstrip .ms-val i {
     font-size: var(--size-label);
     font-style: normal;
-    color: #7d99b5;
+    color: #a6bad0;
     margin-left: 2px;
   }
 </style>

@@ -16,7 +16,7 @@
  *   .count-fraction, .count-total-only, .filters-chevron
  *   .filters (the expanded panel below the strip)
  *   .filter-group, .filter-label
- *   .agency-chip, .agency-pill-logo (the chips themselves are chip.css)
+ *   .agency-chip (the chips themselves are chip.css)
  *
  * Scope: rules are wrapped in `.entity-browse-page` so the unprefixed
  * `.filters-bar`, `.filter-group`, etc. don't collide with other
@@ -42,6 +42,9 @@
 }
 .entity-browse-page .search-input {
   width: 100%;
+  /* Full width on a phone; on a wide screen a 1,350 px field for a few words read as a page
+     divider (operator 2026-12-10). 480 px holds about 55 characters of the mono face. */
+  max-inline-size: 480px;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 4px;
@@ -120,27 +123,15 @@
   font-family: var(--font-mono, 'Space Mono', monospace);
   font-size: var(--size-label);
   letter-spacing: 2px;
+  text-transform: uppercase;
   color: rgba(255, 255, 255, 0.6);
   margin-right: 4px;
 }
 
-/* Logo-mode agency chip: the logo is the label, so the padding is tighter. */
+/* Agency chip: tighter padding than the default chip. */
 .entity-browse-page .agency-chip {
   padding-inline: 8px;
   min-width: 56px;
-}
-.entity-browse-page .agency-pill-logo {
-  height: 22px;
-  width: auto;
-  max-width: 60px;
-  object-fit: contain;
-  display: block;
-  opacity: 0.6;
-  transition: opacity 0.15s;
-}
-.entity-browse-page .agency-chip:hover .agency-pill-logo,
-.entity-browse-page .agency-chip[aria-checked='true'] .agency-pill-logo {
-  opacity: 1;
 }
 
 /* CLEAR inside the open panel (/missions/launches) sits at the row's end. */
@@ -156,10 +147,15 @@
   padding: 18px 22px 40px;
 }
 @media (max-width: 600px) {
+  .entity-browse-page .search-input {
+    max-inline-size: none;
+  }
   .entity-browse-page.browse-main {
     padding: 14px 12px 30px;
   }
-  .entity-browse-page.browse-main .filters .filter-label {
+  /* Every browse page, not only the .browse-main frame: /programs and /gallery/deep-sky put the
+     label beside the first chip (2026-12-10). */
+  .entity-browse-page .filters .filter-label {
     min-width: 100%;
     margin-bottom: 2px;
   }

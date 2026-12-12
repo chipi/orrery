@@ -8,6 +8,8 @@
 
   import { onMount } from 'svelte';
   import { localHref } from '$lib/locale';
+  import AgencyBadge from './AgencyBadge.svelte';
+  import { agencyShortName } from '$lib/agencies';
   import * as m from '$lib/paraglide/messages';
   import {
     loadUpcoming,
@@ -16,7 +18,6 @@
     type LaunchEntry,
   } from '$lib/launches/manifest.js';
   import { deriveLaunchFeedState } from '$lib/live-feeds';
-  import { agencyLogo, agencyFullName } from '$lib/agencies';
   import { nativeCompound } from '$lib/name-origins.js';
   import { getLocale } from '$lib/paraglide/runtime';
 
@@ -46,9 +47,6 @@
   const liveOrImminent = $derived(
     allEntries.some((e) => deriveLaunchFeedState(e.net, now) !== null),
   );
-
-  // Agency logo lookup delegates to $lib/agencies (unified registry).
-  const logoFor = agencyLogo;
 </script>
 
 {#if loaded && entries.length > 0}
@@ -76,20 +74,14 @@
             .filter(Boolean)
             .join(' · ')}
         >
+          <!-- The feed names the provider in full (China Aerospace Science and Technology
+               Corporation): the badge shows the registry's short name (CASC), the full one as
+               its title. -->
+          {#if e.agency_name}<AgencyBadge agency={agencyShortName(e.agency_name)} size="sm" />{/if}
           <!-- Only a launch still ahead gets its countdown here; "in flight" on every card said
                nothing (operator 2026-12-02) and stays on the launches page. -->
           {#if new Date(e.net).getTime() > now.getTime()}
             <span class="countdown">{formatCountdown(e.net, now)}</span>
-          {/if}
-          {#if logoFor(e.agency_name)}
-            <img
-              class="agency-logo"
-              src={logoFor(e.agency_name)}
-              alt={m.launches_logo_alt({ agency: e.agency_name })}
-              title={agencyFullName(e.agency_name) ?? e.agency_name}
-              loading="lazy"
-              decoding="async"
-            />
           {/if}
           <span class="card-title">{native(e.rocket_config_name)}</span>
           <span class="mission">{feedText(native(e.mission_name ?? e.name))}</span>
@@ -165,6 +157,17 @@
   .all-link:hover {
     text-decoration: underline;
   }
+  /* On touch the 16 px link line is tapped through a 44 px strip around it (no layout change). */
+  @media (hover: none), (pointer: coarse) {
+    .all-link {
+      position: relative;
+    }
+    .all-link::after {
+      content: '';
+      position: absolute;
+      inset: -14px -8px;
+    }
+  }
 
   /* Four one-line cards across on desktop; below that a row that scrolls sideways, so the strip
      stays one line tall on a phone too. */
@@ -214,16 +217,6 @@
     color: #ffc850;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-  }
-
-  .agency-logo {
-    flex: none;
-    height: 16px;
-    width: auto;
-    max-width: 44px;
-    opacity: 0.85;
-    object-fit: contain;
-    filter: brightness(1.05);
   }
 
   .card-title {

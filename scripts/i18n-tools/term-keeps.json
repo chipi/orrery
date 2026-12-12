@@ -871,6 +871,10 @@
     "why": "combustion / consumption sense",
     "tr": "3cd0f8aa7a"
   },
+  "burn|ar|science/propulsion/newtons-laws.json :: body_paragraphs.2": {
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing",
+    "tr": "824928544d"
+  },
   "burn|ar|science/propulsion/nuclear-thermal.json :: body_paragraphs.0": {
     "why": "combustion sense",
     "tr": "7ca9d86ed1"
@@ -1023,6 +1027,14 @@
     "why": "combustion",
     "tr": "43421c2563"
   },
+  "burn|de|science/propulsion/newtons-laws.json :: body_paragraphs.2": {
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing",
+    "tr": "ca5e00d55d"
+  },
+  "burn|de|science/propulsion/newtons-laws.json :: narrative_101.1": {
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing",
+    "tr": "56c2cb0d5a"
+  },
   "burn|de|science/propulsion/nuclear-thermal.json :: body_paragraphs.0": {
     "why": "combustion",
     "tr": "88125bb468"
@@ -1110,6 +1122,10 @@
   "burn|es|science/propulsion/fuels-and-oxidizers.json :: body_paragraphs.1": {
     "why": "hydrogen burns to water, combustion",
     "tr": "6ba450961c"
+  },
+  "burn|es|science/propulsion/newtons-laws.json :: body_paragraphs.2": {
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing",
+    "tr": "fbd258ae89"
   },
   "burn|es|science/propulsion/nuclear-thermal.json :: body_paragraphs.0": {
     "why": "combustion temperature",
@@ -1795,6 +1811,10 @@
     "why": "combustion / fire, not an engine firing",
     "tr": "6a1c052af2"
   },
+  "burn|nl|science/propulsion/newtons-laws.json :: body_paragraphs.2": {
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing",
+    "tr": "7dec076351"
+  },
   "burn|nl|science/propulsion/nuclear-thermal.json :: body_paragraphs.0": {
     "why": "combustion / fire, not an engine firing",
     "tr": "576258e6bc"
@@ -1999,6 +2019,10 @@
     "why": "burn here means combustion / burning up / burn rate, not an engine firing",
     "tr": "6cd94caea5"
   },
+  "burn|ru|science/propulsion/newtons-laws.json :: body_paragraphs.2": {
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing",
+    "tr": "ec48b61b9b"
+  },
   "burn|ru|science/propulsion/specific-impulse.json :: body_paragraphs.0": {
     "why": "burn here means combustion / burning up / burn rate, not an engine firing",
     "tr": "22147a5472"
@@ -2158,6 +2182,10 @@
   "burn|sr-Cyrl|science/propulsion/ion-drive.json :: intro_sentence": {
     "why": "burn means combustion / stars burning / burn profile, not an engine firing",
     "tr": "171d6285bd"
+  },
+  "burn|sr-Cyrl|science/propulsion/newtons-laws.json :: body_paragraphs.2": {
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing",
+    "tr": "d11d4e3b65"
   },
   "burn|sr-Cyrl|science/propulsion/nuclear-thermal.json :: body_paragraphs.0": {
     "why": "burn means combustion / stars burning / burn profile, not an engine firing",
@@ -2334,6 +2362,14 @@
   "burn|zh-CN|science/propulsion/ion-drive.json :: intro_sentence": {
     "why": "combustion/burning of propellant or fuel (not an engine firing)",
     "tr": "5f2123fd6c"
+  },
+  "burn|zh-CN|science/propulsion/newtons-laws.json :: body_paragraphs.2": {
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing",
+    "tr": "a63c5a3d58"
+  },
+  "burn|zh-CN|science/propulsion/newtons-laws.json :: narrative_101.1": {
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing",
+    "tr": "4eb9244df7"
   },
   "burn|zh-CN|science/propulsion/nuclear-thermal.json :: body_paragraphs.0": {
     "why": "combustion/burning of propellant or fuel (not an engine firing)",
@@ -3435,6 +3471,10 @@
     "why": "verb \"تدور حولها\" is correct",
     "tr": "b6f79223c2"
   },
+  "orbit|ar|science/scales-time/moon-phases.json :: intro_sentence": {
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense",
+    "tr": "adeb947113"
+  },
   "orbit|ar|science/transfers/coplanar-trajectories.json :: body_paragraphs.2": {
     "why": "verb تدور/دارت is correct",
     "tr": "c8867fe562"
@@ -3635,6 +3675,10 @@
     "why": "orbit as verb (tourner autour), not the orbit noun",
     "tr": "1821763e7e"
   },
+  "orbit|fr|science/scales-time/moon-phases.json :: intro_sentence": {
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense",
+    "tr": "3bbcc5eb30"
+  },
   "orbit|hi|missions/earth/gemini8.json :: type": {
     "why": "field left untranslated English; term not rendered (garble listed)",
     "tr": "e27e7ac488"
@@ -3694,6 +3738,14 @@
   "orbit|ja|science/_landing.json :: chapters.0.diagram": {
     "why": "filename",
     "tr": "72874f8e10"
+  },
+  "orbit|ja|science/scales-time/moon-phases.json :: intro_sentence": {
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense",
+    "tr": "abaacc542d"
+  },
+  "orbit|ja|science/scales-time/moon-phases.json :: narrative_101.3": {
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense",
+    "tr": "e069b6f4b4"
   },
   "orbit|ko|essays/interstellar-exploration.json :: body.15.md": {
     "why": "omitted naturally: 그 둘레의 행성들",
@@ -4299,6 +4351,10 @@
     "why": "verb 'обращаться/вращаться вокруг' is correct for orbiting; noun sense covered (оборот = one revolution)",
     "tr": "a1705a15ec"
   },
+  "orbit|ru|science/scales-time/moon-phases.json :: body_paragraphs.0": {
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense",
+    "tr": "3f7d1df13e"
+  },
   "orbit|ru|science/scales-time/sidereal-synodic.json :: body_paragraphs.0": {
     "why": "verb 'обращаться/вращаться вокруг' is correct for orbiting; noun sense covered (оборот = one revolution)",
     "tr": "a3df6598fe"
@@ -4434,6 +4490,14 @@
   "orbit|sr-Cyrl|science/scales-time/frames.json :: narrative_101.1": {
     "why": "'кружи/обилази око' is the correct verb for orbiting",
     "tr": "a783b54d91"
+  },
+  "orbit|sr-Cyrl|science/scales-time/moon-phases.json :: intro_sentence": {
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense",
+    "tr": "962a3bc473"
+  },
+  "orbit|sr-Cyrl|science/scales-time/moon-phases.json :: narrative_101.3": {
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense",
+    "tr": "3d6720209c"
   },
   "orbit|sr-Cyrl|science/transfers/coplanar-trajectories.json :: body_paragraphs.2": {
     "why": "'кружи/обилази око' is the correct verb for orbiting",
@@ -4622,6 +4686,14 @@
   "orbit|zh-CN|science/scales-time/_intro.json :: paragraphs.0": {
     "why": "orbit verb rendered 绕…运行/公转/在轨 (correct); or filename",
     "tr": "73d17b5aa9"
+  },
+  "orbit|zh-CN|science/scales-time/moon-phases.json :: intro_sentence": {
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense",
+    "tr": "4444b8a381"
+  },
+  "orbit|zh-CN|science/scales-time/moon-phases.json :: narrative_101.3": {
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense",
+    "tr": "c5d6ca89ff"
   },
   "orbit|zh-CN|science/space-stations/expedition-cadence.json :: body_paragraphs.0": {
     "why": "orbit verb rendered 绕…运行/公转/在轨 (correct); or filename",

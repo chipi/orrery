@@ -200,3 +200,42 @@ test.describe('the one card (UXD-048)', () => {
     expect(Math.round(a!.width)).toBe(Math.round(b!.width));
   });
 });
+
+test.describe('a card at 360 px: nothing is cut mid-word (the two-column phone grid)', () => {
+  test.use({ viewport: { width: 360, height: 780 } });
+
+  for (const route of ['/missions', '/fleet', '/programs']) {
+    test(`${route}: the agency line and the pill row end inside the card`, async ({ page }) => {
+      await open(page, route);
+      await page.addStyleTag({
+        content: '.entity-card-grid > .card-li { content-visibility: visible !important; }',
+      });
+      const cut = await page.evaluate(() => {
+        const out: string[] = [];
+        const cards = [...document.querySelectorAll<HTMLElement>('.entity-card-grid .card')].slice(
+          0,
+          40,
+        );
+        for (const card of cards) {
+          // A row that does not fit is clipped whole (an item that wraps below the row's height is
+          // not drawn); what is drawn must end inside the row, never at the card's edge mid-word.
+          for (const [rowSel, itemSel] of [
+            ['.card-agencies', '.card-agency'],
+            ['.card-pills', ':scope > *'],
+          ]) {
+            const row = card.querySelector<HTMLElement>(rowSel);
+            if (!row) continue;
+            const r = row.getBoundingClientRect();
+            for (const item of row.querySelectorAll<HTMLElement>(itemSel)) {
+              const i = item.getBoundingClientRect();
+              if (i.width < 1 || i.top >= r.bottom - 2) continue;
+              if (i.right > r.right + 0.5) out.push(`${rowSel} ${item.textContent?.trim()}`);
+            }
+          }
+        }
+        return out;
+      });
+      expect(cut, `cut at the card edge: ${cut.join(' | ')}`).toEqual([]);
+    });
+  }
+});

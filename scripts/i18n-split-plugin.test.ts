@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeAll } from 'vitest';
-import { readFileSync, readdirSync, mkdtempSync } from 'node:fs';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { readFileSync, readdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { compile } from '@inlang/paraglide-js';
@@ -11,11 +11,16 @@ const LOCALES: string[] = JSON.parse(readFileSync('project.inlang/settings.json'
 // The production layout (one module per message): the Vite plugin writes per-locale modules in
 // dev and tests, so compile it here.
 let DIR = '';
+let out = '';
 beforeAll(async () => {
-  const out = mkdtempSync(join(tmpdir(), 'i18n-split-'));
+  out = mkdtempSync(join(tmpdir(), 'i18n-split-'));
   await compile({ ...paraglideOptions, outdir: out, outputStructure: 'message-modules' });
   DIR = join(out, 'messages');
 }, 120_000);
+// Each run compiles ~4,600 files; left behind, they fill a tmpfs's inodes.
+afterAll(() => {
+  if (out) rmSync(out, { recursive: true, force: true });
+});
 
 describe('parseMessageModule (ADR-098)', () => {
   it('reads every compiled message: its name and one function per locale', () => {

@@ -1,5 +1,7 @@
 /** "Choose an orbit" formulas: regimes, geostationary altitude, signal latency, sun-synchronous, frozen orbit, coverage, launch azimuth. */
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
+import { EQUATORIAL_RADIUS_KM, REFERENCE_CASES } from '../reference-cases';
+import { logSpace } from '../util/log-space';
 import { circularVelocityKms, orbitalPeriodS } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
 import { MU_EARTH_KM3_S2, R_EARTH_KM } from '../util/constants';
@@ -100,14 +102,69 @@ export const orbitRegime: FormulaDef<{ body: string; altitudeKm: number }> = {
         assumptions: ['lab.assume.circular-orbits'],
         bodyRadiusKm: loc.rKm,
         altitudeKm,
-        refAltitudeKm: refAlt > 0 ? refAlt : undefined,
+        // Earth's stationary ring is a sourced ring below; other worlds keep the computed one
+        refAltitudeKm: body !== 'earth' && refAlt > 0 ? refAlt : undefined,
         periodMin,
         speedKms: v,
         bodyLabelKey: `lab.body.${body}`,
+        drag: { inputKey: 'altitudeKm' },
+        rings:
+          body === 'earth'
+            ? EARTH_RINGS.map((g) => ({
+                ...g,
+                speedKms: circularVelocityKms(loc.rKm + g.altitudeKm, loc.muKm3s2),
+                toSpeedKms:
+                  g.toAltitudeKm === undefined
+                    ? undefined
+                    : circularVelocityKms(loc.rKm + g.toAltitudeKm, loc.muKm3s2),
+              }))
+            : undefined,
+        karman:
+          body === 'earth'
+            ? {
+                labelKey: REFERENCE_CASES.karmanLine.labelKey,
+                altitudeKm: REFERENCE_CASES.karmanLine.values.altitude.value,
+                source: REFERENCE_CASES.karmanLine.values.altitude.source,
+              }
+            : undefined,
       },
     } satisfies FormulaResult;
   },
 };
+
+// Flown and named Earth orbits, drawn to scale beside the learner's (proposals v2 §2.12).
+const A11 = REFERENCE_CASES.apollo11.values;
+const ISS = REFERENCE_CASES.iss.values;
+const GPS = REFERENCE_CASES.gps.values;
+const GEO = REFERENCE_CASES.geostationary.values;
+const EARTH_RINGS = [
+  {
+    labelKey: 'lab.ref.a11-parking',
+    altitudeKm: A11.parkingPerigee.value,
+    toAltitudeKm: A11.parkingApogee.value,
+    periodMin: A11.parkingPeriod.value,
+    source: A11.parkingPerigee.source,
+  },
+  {
+    labelKey: 'lab.ref.iss',
+    altitudeKm: ISS.altitudeLow.value,
+    toAltitudeKm: ISS.altitudeHigh.value,
+    source: ISS.altitudeLow.source,
+  },
+  {
+    labelKey: 'lab.ref.gps',
+    altitudeKm: GPS.altitude.value,
+    periodMin: GPS.period.value,
+    source: GPS.altitude.source,
+  },
+  {
+    // R12 gives the radius (42,164 km); the height is above the equator (R16's radius)
+    labelKey: 'lab.ref.geostationary',
+    altitudeKm: GEO.radius.value - EQUATORIAL_RADIUS_KM.earth,
+    periodMin: GEO.period.value,
+    source: GEO.radius.source,
+  },
+];
 
 /**
  * Geostationary altitude (G10 rung 2) — the one altitude where the period equals the planet's
@@ -151,14 +208,16 @@ export const geostationaryAltitude: FormulaDef<{ body: string }> = {
     // the two formulas agree to the km (review G10 MINOR-2).
     const T = body === 'earth' ? SIDEREAL_DAY_MIN * 60 : Math.abs(loc.rotationHours) * 3600;
     const a = Math.cbrt((loc.muKm3s2 * T * T) / (4 * Math.PI * Math.PI));
-    const altitudeKm = a - loc.rKm;
+    // above the equator: the equatorial radius (R16), where the table has one
+    const rEqKm = EQUATORIAL_RADIUS_KM[body] ?? loc.rKm;
+    const altitudeKm = a - rEqKm;
     // curve: stationary altitude vs day length (faster spin → lower ring).
     const points: Vec2[] = [];
     for (let h = 6; h <= 48.001; h += 1) {
       const Th = h * 3600;
       points.push({
         x: h,
-        y: Math.cbrt((loc.muKm3s2 * Th * Th) / (4 * Math.PI * Math.PI)) - loc.rKm,
+        y: Math.cbrt((loc.muKm3s2 * Th * Th) / (4 * Math.PI * Math.PI)) - rEqKm,
       });
     }
     return {
@@ -223,7 +282,7 @@ export const signalLatency: FormulaDef<{ altitudeKm: number }> = {
     }
     const rtMs = ((2 * altitudeKm) / SPEED_OF_LIGHT_KMS) * 1000;
     const points: Vec2[] = [];
-    for (let alt = 200; alt <= 40000.001; alt += 1000) {
+    for (const alt of logSpace(200, 40000, 80)) {
       points.push({ x: alt, y: ((2 * alt) / SPEED_OF_LIGHT_KMS) * 1000 });
     }
     return {
@@ -232,9 +291,10 @@ export const signalLatency: FormulaDef<{ altitudeKm: number }> = {
       assumptions: ['lab.assume.straight-line-path', 'lab.assume.vacuum-speed'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'altitudeKm' },
         provenance: { fidelity: 'computed', module: 'satellite/latency' },
         assumptions: ['lab.assume.straight-line-path'],
-        x: { labelKey: 'lab.axis.altitude', units: 'km' },
+        x: { labelKey: 'lab.axis.altitude', units: 'km', scale: 'log' },
         y: { labelKey: 'lab.axis.latency-ms', units: '' },
         series: [{ points }],
         marks: [
@@ -303,6 +363,7 @@ export const sunSynchronous: FormulaDef<{ altitudeKm: number }> = {
       assumptions: ['lab.assume.j2-secular', 'lab.assume.circular-orbits'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'altitudeKm' },
         provenance: { fidelity: 'computed', module: 'satellite/j2' },
         assumptions: ['lab.assume.j2-secular'],
         x: { labelKey: 'lab.axis.altitude', units: 'km' },
@@ -329,6 +390,7 @@ export const frozenOrbit: FormulaDef<{ inclinationDeg: number }> = {
   titleKey: 'lab.f.frozen.title',
   inWordsKey: 'lab.f.frozen.in-words',
   citationKey: 'orbits/inclination',
+  alsoScience: ['orbits/special-orbits'],
   learnMore: { url: 'https://en.wikipedia.org/wiki/Frozen_orbit', source: 'wikipedia' },
   domain: 'satellite',
   tier: 5,
@@ -374,6 +436,7 @@ export const frozenOrbit: FormulaDef<{ inclinationDeg: number }> = {
       assumptions: ['lab.assume.j2-secular', 'lab.assume.molniya-reference'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'inclinationDeg' },
         provenance: { fidelity: 'computed', module: 'satellite/j2' },
         assumptions: ['lab.assume.j2-secular'],
         x: { labelKey: 'lab.axis.inclination', units: 'deg' },
@@ -454,7 +517,7 @@ export const constellationCoverage: FormulaDef<{ altitudeKm: number; minElevatio
     const lambda = lambdaAt(altitudeKm);
     const ring = Math.max(1, Math.ceil(180 / lambda));
     const points: Vec2[] = [];
-    for (let h = 300; h <= 40000.001; h += 500) {
+    for (const h of logSpace(300, 40000, 160)) {
       points.push({ x: h, y: Math.max(1, Math.ceil(180 / lambdaAt(h))) });
     }
     return {
@@ -466,9 +529,10 @@ export const constellationCoverage: FormulaDef<{ altitudeKm: number; minElevatio
       assumptions: ['lab.assume.spherical-earth', 'lab.assume.equatorial-ring'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'altitudeKm' },
         provenance: { fidelity: 'computed', module: 'satellite/coverage' },
         assumptions: ['lab.assume.equatorial-ring'],
-        x: { labelKey: 'lab.axis.altitude', units: 'km' },
+        x: { labelKey: 'lab.axis.altitude', units: 'km', scale: 'log' },
         y: { labelKey: 'lab.axis.ring-count', units: '' },
         series: [{ points }],
         marks: [
@@ -495,6 +559,7 @@ export const launchAzimuth: FormulaDef<{
   titleKey: 'lab.f.azimuth.title',
   inWordsKey: 'lab.f.azimuth.in-words',
   citationKey: 'orbits/inclination',
+  alsoScience: ['mission-phases/launch'],
   learnMore: {
     url: 'https://en.wikipedia.org/wiki/Launch_window',
     source: 'wikipedia',
@@ -556,6 +621,14 @@ export const launchAzimuth: FormulaDef<{
       assumptions: ['lab.assume.non-rotating-launch', 'lab.assume.spherical-earth'],
       figure: {
         kind: 'curve',
+        drag: { inputKey: 'targetInclinationDeg' },
+        refs: [
+          {
+            x: REFERENCE_CASES.iss.values.inclination.value,
+            labelKey: REFERENCE_CASES.iss.labelKey,
+            source: REFERENCE_CASES.iss.values.inclination.source,
+          },
+        ],
         provenance: { fidelity: 'computed', module: 'ascent/azimuth' },
         assumptions: ['lab.assume.non-rotating-launch'],
         x: { labelKey: 'lab.axis.inclination', units: 'deg' },

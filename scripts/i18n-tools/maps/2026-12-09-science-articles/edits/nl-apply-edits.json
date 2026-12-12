@@ -1,0 +1,20 @@
+[
+  {
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "narrative_101.1",
+    "old": "De eerste wet is traagheid. Een voorwerp in rust blijft in rust, en een voorwerp in beweging blijft met constante snelheid in een rechte lijn bewegen, tenzij er een onevenwichtige kracht op werkt. Een sonde die klaar is met de motorbrand is het duidelijkste geval. Zonder lucht en zonder stuwkracht verandert alleen de zwaartekracht haar snelheid. Ver van planeten glijdt ze vrijwel onveranderd door.",
+    "new": "De eerste wet is traagheid. Een voorwerp in rust blijft in rust, en een voorwerp in beweging blijft met constante snelheid in een rechte lijn bewegen, tenzij er een onevenwichtige kracht op werkt. Een sonde die klaar is met de motorontsteking is het duidelijkste geval. Zonder lucht en zonder stuwkracht verandert alleen de zwaartekracht haar snelheid. Ver van planeten glijdt ze vrijwel onveranderd door."
+  },
+  {
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "narrative_101.2",
+    "old": "De tweede wet verbindt kracht, massa en versnelling: F = ma. Bij dezelfde kracht versnelt een zwaarder voorwerp minder dan een lichter. Een raket is het lastige geval. Haar massa daalt terwijl ze drijfgas verbrandt, zodat bij dezelfde stuwkracht haar versnelling (de stuwkracht gedeeld door haar actuele massa) tijdens de brand toeneemt. Ook zwaartekracht en luchtweerstand werken op haar.",
+    "new": "De tweede wet verbindt kracht, massa en versnelling: F = ma. Bij dezelfde kracht versnelt een zwaarder voorwerp minder dan een lichter. Een raket is het lastige geval. Haar massa daalt terwijl ze drijfstof verbrandt, zodat bij dezelfde stuwkracht haar versnelling (de stuwkracht gedeeld door haar actuele massa) tijdens de brand toeneemt. Ook zwaartekracht en luchtweerstand werken op haar."
+  },
+  {
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "body_paragraphs.1",
+    "old": "Tweede wet, kracht. Voor één lichaam met constante massa geldt F = ma: de versnelling is evenredig met de kracht en omgekeerd evenredig met de massa. NASA Glenn merkt op dat deze vorm een constante massa veronderstelt, een goede benadering voor een vliegtuig maar niet voor iets als een raket. Een raket heeft geen constante massa, omdat ze drijfgas uitstoot. De juiste boekhouding is de impuls van de raket plus die van haar uitlaatgas, wat de raketvergelijking geeft, en de stuwkracht gedeeld door de actuele massa van de raket geeft haar versnelling op elk moment. Het artikel over Tsiolkovski laat zien hoe het massaverlies in snelheid wordt omgezet. De kaart Kracht, massa en versnelling in het Physics Lab berekent de versnelling uit een kracht en een massa.",
+    "new": "Tweede wet, kracht. Voor één lichaam met constante massa geldt F = ma: de versnelling is evenredig met de kracht en omgekeerd evenredig met de massa. NASA Glenn merkt op dat deze vorm een constante massa veronderstelt, een goede benadering voor een vliegtuig maar niet voor iets als een raket. Een raket heeft geen constante massa, omdat ze drijfstof uitstoot. De juiste boekhouding is de impuls van de raket plus die van haar uitlaatgas, wat de raketvergelijking geeft, en de stuwkracht gedeeld door de actuele massa van de raket geeft haar versnelling op elk moment. Het artikel over Tsiolkovski laat zien hoe het massaverlies in snelheid wordt omgezet. De kaart Kracht, massa en versnelling in het Physics Lab berekent de versnelling uit een kracht en een massa."
+  }
+]

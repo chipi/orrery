@@ -5,7 +5,7 @@
  * parsers, and the pure transforms (unit conversion, picking, angular matching).
  *
  * Why the CfA mirrors: the CDS Strasbourg hosts answer every path with a 404 page from the
- * dev box (docs/wip/2026-11-12-catalogue-layer-brief.md). Record URLs stored in the data
+ * dev box (docs/research/sources/2026-11-12-catalogue-layer-brief.md). Record URLs stored in the data
  * still name the canonical CDS hosts, because that is what a reader's browser reaches.
  *
  * Network code lives in the fetch* functions only; everything else is pure and unit-tested

@@ -4,7 +4,7 @@
 - **Date**: 2026-11-15
 - **Decider**: the operator, 2026-11-15 — all six recommendations of the L42 brief approved (L42-1a, L42-2a, L42-3a, L42-4a, L42-5a, L42-6a)
 - **Answers**: L42 (B3 brief Q6)
-- **Builds on**: [UXD-008](UXD-008-star-panel-one-hero-and-in-the-sky-tab.md) and [UXD-023](UXD-023-star-and-outer-panels-follow-the-planet-pattern.md) (the star's IN THE SKY tab and the shared panel body); brief `docs/wip/2026-11-15-L42-constellation-finder-brief.md` §13
+- **Builds on**: [UXD-008](UXD-008-star-panel-one-hero-and-in-the-sky-tab.md) and [UXD-023](UXD-023-star-and-outer-panels-follow-the-planet-pattern.md) (the star's IN THE SKY tab and the shared panel body); the L42 constellation finder brief
 - **Changes**: `src/lib/universe/sky-finder.ts`, `src/lib/universe/constellation-actions.ts`, `src/lib/universe/constellation-finder.ts`, `src/lib/components/ConstellationFinder.svelte`, `DeepSkyPanel.svelte`, `StarPanel.svelte` (the Serpens lookup and the shared action), 13 message keys in 14 locales; amended 2026-11-15: `static/data/universe/sun-ephemeris.json`, `scripts/refresh-sun-ephemeris.mjs`, `scripts/check-sky-rows-ephemeris.ts`, data-sources entry `jpl-horizons-sun` (description in 14 locales)
 
 ## Context
@@ -34,7 +34,7 @@ On `?deepsky=M42` the reader learned "Constellation: Orion" and could not see wh
 - 20 objects have no catalogue magnitude, so no SEEN WITH row (M35 and the Carina Nebula are visible to the eye in reality; filling `mag` is a catalogue task).
 - The nearest-star list is the 62 curated stars, not a bright-star catalogue.
 - Constellation names are English in all 14 locales (B3 finding 6), unchanged.
-- No planetarium program was run. Month windows and altitudes are compared with JPL Horizons observer tables (the Sun's topocentric elevation and sidereal time every 15 minutes, 30 objects at 52.5 N, 20 N, 34 S and 52.5 N 180 E) and USNO's celestial-navigation service (altitude and position of date of 349 star sightings): `docs/wip/2026-11-15-sky-rows-ephemeris-check.md`, pinned by `sky-finder.test.ts`. Horizons has no fixed-RA / Dec target and USNO lists only the Sun, Moon, planets and navigational stars, so a deep-sky object itself is never looked up in a tool.
+- No planetarium program was run. Month windows and altitudes are compared with JPL Horizons observer tables (the Sun's topocentric elevation and sidereal time every 15 minutes, 30 objects at 52.5 N, 20 N, 34 S and 52.5 N 180 E) and USNO's celestial-navigation service (altitude and position of date of 349 star sightings): `docs/research/sources/2026-11-15-sky-rows-ephemeris-check.md`, pinned by `sky-finder.test.ts`. Horizons has no fixed-RA / Dec target and USNO lists only the Sun, Moon, planets and navigational stars, so a deep-sky object itself is never looked up in a tool.
 - The 20 degrees, the 18 degrees and the 4 hours are our thresholds, not a standard; moonlight, light pollution and horizon obstructions are not modelled.
 
 ## Verification

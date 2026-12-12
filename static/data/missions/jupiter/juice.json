@@ -74,6 +74,12 @@
         "description": "August 2025. Closest approach ~5,088 km from Venus. The encounter raises Juice's aphelion enough that two more Earth assists in 2026 + 2029 will reach Jupiter. The Venus thermal environment is the hottest the spacecraft will face — passive thermal control was designed around this pass."
       },
       {
+        "met_days": 934.4903,
+        "type": "milestone",
+        "label": "3I/ATLAS — an interstellar comet",
+        "description": "November 2025. Juice observed the interstellar comet 3I/ATLAS from 2 to 25 November; its closest approach to the comet was on 4 November, at about 0.4 AU (roughly 60 million km)."
+      },
+      {
         "met_days": 1263,
         "type": "flyby",
         "label": "Earth #2 — gravity assist",

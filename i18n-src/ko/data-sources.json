@@ -38,5 +38,11 @@
   "models-ref-commons": "위키미디어 공용에 있는 비행 하드웨어, 시험 기체, 박물관 복제품 사진. 착륙선, 로버, 캡슐 모델의 모양과 배치를 바로잡기 위해 참고했습니다. 사진은 복제하지 않았으며 모델은 자체 지오메트리입니다.",
   "magellanic-eclipsing-binaries": "만기형 식쌍성으로 구한 대마젤란운(49.59 kpc)과 소마젤란운(62.44 kpc)의 거리. 두 은하와 그 안의 성단·성운(황새치자리 30, NGC 2014/2020, NGC 346, NGC 602)에 사용합니다.",
   "wan2014-yutu-traverse": "Chang'e 3 임무팀이 2014년 1월 16일 기준으로 정한 Yutu 로버의 17개 지점(N0101~N0209) 위치. 착륙선과 각 지점은 그림 5(미터 격자, 10 m 축척 막대)에서 디지털화해 달 표면 화면에 그렸습니다.",
-  "vadawale2024-pragyan-stops": "Chandrayaan-3 팀이 Vikram 착륙선 주변 Pragyan 로버의 APXS 관측 지점 23곳을 위도·경도 축과 함께 나타낸 지도. 각 지점은 그림 1c에서 디지털화해 달 표면 화면에 그렸습니다."
+  "vadawale2024-pragyan-stops": "Chandrayaan-3 팀이 Vikram 착륙선 주변 Pragyan 로버의 APXS 관측 지점 23곳을 위도·경도 축과 함께 나타낸 지도. 각 지점은 그림 1c에서 디지털화해 달 표면 화면에 그렸습니다.",
+  "nasa-imagine-scales": "/explore의 축척 패널에 표시되는 두 단계의 크기입니다. 우리 은하(지름 약 100,000광년, 30 kpc)와 국부 초은하단 또는 처녀자리 초은하단(약 1억 광년). 경계가 흐릿한 구조의 크기이며, 다른 정의를 쓰면 더 크거나 작은 값이 나옵니다.",
+  "milky-way-bar-wegg-2015": "우리 은하 개략도의 막대 구조입니다. 반길이는 약 5 kpc(두 성분 막대의 경우 5.0 ± 0.2 kpc)이고, 태양과 은하 중심을 잇는 선에 대해 긴 막대는 28~33도(팽대부는 27 ± 2도, Wegg & Gerhard 2013)의 각도를 이룹니다. 장면에는 대표값으로 27도에서 4.4 kpc를 그리며, 나선팔은 절차적 모델이지 측정한 지도가 아닙니다.",
+  "milky-way-bar-lucey-2023": "개략도에서 막대 반길이 범위의 짧은 쪽 끝입니다. APOGEE DR17과 Gaia eDR3의 약 21만 개 별의 궤도에서 얻은 약 3.5 kpc이며, 막대 끝에는 4.8 kpc까지 별이 몰려 있는 과밀 구간이 있습니다. 다른 방법으로는 최대 약 5 kpc가 나옵니다(Wegg et al. 2015).",
+  "local-volume-distance-papers": "/explore의 국부 시트, 처녀자리 초은하단, 라니아케아 단계에 있는 은하군과 은하단의 근거가 되는 발표된 거리(적색거성가지 끝, 표면 밝기 요동, 적색이동으로 구한 거리이며 구조마다 논문 한 편)와, 국부 시트를 정의하고 그 크기(너비 약 10 Mpc, McCall 2014)를 제시하는 논문, 그리고 국부 초은하단에 관한 논문입니다. 이름과 유형은 NASA/IPAC NED에서 가져왔으며, 각 단계의 배치는 손으로 그린 것입니다.",
+  "laniakea-tully-2014": "라니아케아 단계입니다. 초은하단을 공통된 흐름의 인력 영역으로 정의한 것, 그 크기(지름 12,000 km/s, 약 160 Mpc), 이름과 중심(거대 인력체)을 Cosmicflows-2의 속도장에서 가져왔습니다. 단계 안의 위치는 손으로 그린 것입니다.",
+  "cosmic-web-structure-papers": "/explore의 우주 웹 단계에 있는 구조의 근거가 되는 논문입니다. Sloan Great Wall(Gott et al. 2005, 중앙값 거리 310 Mpc), Shapley Concentration(Proust et al. 2006), Horologium-Reticulum Supercluster(Fleenor et al. 2005), Boötes Void(Kirshner et al. 1981). 이 단계는 웹의 위상을 손으로 그린 도표이지 지도가 아니며, 논문에서 가져온 것은 대략적인 거리뿐입니다. 나머지 구조의 이름은 NASA/IPAC NED에서 가져왔습니다."
 }

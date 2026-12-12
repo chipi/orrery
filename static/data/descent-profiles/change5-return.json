@@ -1,0 +1,56 @@
+{
+  "missionId": "change5",
+  "siteId": "change5-return",
+  "body": "earth",
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "source_tier": "flagship",
+  "landingSite": {
+    "lat": 41.52,
+    "lon": 111.68
+  },
+  "entryState": {
+    "altitudeM": 120000,
+    "velocityMs": 10654,
+    "flightPathAngleDeg": 5.718
+  },
+  "entryMassKg": 300,
+  "entryCdA": 2.5,
+  "liftToDragRatio": 0.35,
+  "targetDownrangeKm": 6520,
+  "entryGuidance": "apollo-cmc",
+  "entryComputerNames": "change",
+  "survivableTouchdownMs": 13,
+  "params": {
+    "chuteDeployAltM": 11290,
+    "terminalHandoffAltM": 8000,
+    "parachuteCdA": 1.2,
+    "terminalCdA": 28.5
+  },
+  "estimatedFields": [
+    "landingSite",
+    "entryState.flightPathAngleDeg",
+    "entryCdA",
+    "liftToDragRatio",
+    "params.terminalHandoffAltM",
+    "params.parachuteCdA",
+    "params.terminalCdA"
+  ],
+  "provenance": [
+    {
+      "l": "Zheng, Wang, Chang'E-5 GNC system design, 空间控制技术与应用 47(5), Oct 2021: separation at 5,008 km 'initial speed 10.654 km/s, reentry angle -5.718°'; Table 4 flight results: first-entry peak 4.984 g, second-entry peak 3.973 g; reentry range 6,522 km",
+      "u": "https://aca.spacejournal.cn/cn/article/pdf/preview/10.3969/j.issn.1674-1579.2021.05.009.pdf"
+    },
+    {
+      "l": "Chen, Zhang, Sheng, Yang, Mission design of half-ballistic reentry, 深空探测学报 8(3), Jun 2021: entry at 120 km; flown entry angle -5.748° (Zheng gives -5.718°, drawn); range 6,515 km (6,520 km drawn, between the two published); 'about 300 kg'; L/D 'no less than 0.2' (0.35 drawn, ADR-105: with Apollo-heritage guidance standing in for Chang'e's predictor-corrector, the model needs it to reach the flown range with both flown peaks); chute program at 11.29 km; landing accuracy 1.3 km; two-stage parachute, landing under 13 m/s (the survivable touchdown speed here)",
+      "u": "https://jdse.bit.edu.cn/fileSKTCXB/journal/article/sktcxb/2021/3/PDF/sktcxb-8-3-chenchunliang.pdf"
+    },
+    {
+      "l": "Meng et al., 中国科学: 技术科学 45(3), 2015: entry interface 120 km above the equatorial radius, design entry speed (10.66 ± 0.05) km/s in the Earth-fixed frame (Zheng's flown 10.654 km/s gives no frame; flown here as given: the model has no Earth rotation); landing 01:59 BJT 17 Dec 2020 at Siziwang Banner (China News, 18 Dec 2020)",
+      "u": "https://www.sciengine.com/doi/pdf/6590b65f7d3746e8812d5492ffbcfc86"
+    },
+    {
+      "l": "Model settings: the landing point is not published, so the banner's seat (Wulanhua, 41.52 N, 111.68 E) stands in; the capsule diameter and CD are not published, so the drag area 2.5 m2 is a model setting (ADR-105); the main canopy (about 50 m2, CE-6 report, the same capsule) opens at a modelled 8 km; its drag area 28.5 m2 is derived from the 13 m/s landing limit at 300 kg (2mg / rho v^2 = 28.42, rounded up to stay under it); the 2 m2 drogue's drag area 1.2 m2 is an estimate",
+      "u": "http://paper.people.com.cn/rmrb/html/2024-06/26/nw.D110000renmrb_20240626_1-08.htm"
+    }
+  ]
+}

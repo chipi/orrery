@@ -77,7 +77,7 @@
     border-radius: 2px;
   }
   figcaption {
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-size: var(--size-caption);
     line-height: 1.45;
     font-style: italic; /* a1-keep: caption */

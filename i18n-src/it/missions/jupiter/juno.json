@@ -25,5 +25,27 @@
       "note": "Accensione del motore principale di 35 minuti pone Juno in orbita polare di Giove.",
       "type": "nominal"
     }
+  ],
+  "flight_events": [
+    {
+      "met": 1848.8507,
+      "label": "Perigiove 1 — tutti gli strumenti accesi",
+      "description": "2016-08-27, a circa 4.200 km sopra le nuvole: il primo passaggio ravvicinato di Giove con tutti gli strumenti di Juno accesi."
+    },
+    {
+      "met": 3594.0215,
+      "label": "Ganimede — sorvolo",
+      "description": "2021-06-07, 1.038 km: il più vicino che una sonda fosse stata a Ganimede dai tempi di Galileo nel maggio 2000."
+    },
+    {
+      "met": 4072.716,
+      "label": "Europa — sorvolo",
+      "description": "2022-09-29, a 352 km sopra il ghiaccio di Europa."
+    },
+    {
+      "met": 4565.058,
+      "label": "Io — sorvolo",
+      "description": "2024-02-03, a circa 1.500 km dal mondo più vulcanico del Sistema solare. Con il passaggio del 30 dicembre 2023, il più vicino che una sonda fosse stata a Io in oltre 20 anni."
+    }
   ]
 }

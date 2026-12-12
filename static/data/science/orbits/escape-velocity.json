@@ -6,10 +6,6 @@
   "diagram_quality": "polished",
   "see_in_app": [
     {
-      "route": "/lab",
-      "context_key": "The Physics Lab's leave-the-Solar-System lesson computes escape speed and the Δv beyond Earth's orbital motion to reach it"
-    },
-    {
       "route": "/explore",
       "context_key": "Trace an escape trajectory outward past the planets"
     }

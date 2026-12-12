@@ -2,14 +2,14 @@
  * delta-v essay — diagram SKETCHES (SVG basis for the Higgsfield "Wired" art).
  * Same palette + pipeline as build-nav-diagram-sketches.mjs.
  * Run: node scripts/essays/build-delta-v-sketches.mjs
- * Outputs: docs/wip/essay-diagram-sources/delta-v/{slug}.svg (+ .png)
+ * Outputs: docs/diagram-sources/delta-v/{slug}.svg (+ .png)
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
-const OUT = path.join(ROOT, 'docs', 'wip', 'essay-diagram-sources', 'delta-v');
+const OUT = path.join(ROOT, 'docs', 'diagram-sources', 'delta-v');
 fs.mkdirSync(OUT, { recursive: true });
 
 const BG = '#0a0e18';

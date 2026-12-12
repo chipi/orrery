@@ -27,7 +27,6 @@
   }
 
   import RouteGlyph from './RouteGlyph.svelte';
-  import RouteGlyphDefs from './RouteGlyphDefs.svelte';
 
   let {
     cards,
@@ -42,8 +41,6 @@
     gridAudioStage?: string;
   } = $props();
 </script>
-
-<RouteGlyphDefs />
 
 <ul class="card-grid" data-testid={gridTestId} data-audio-stage={gridAudioStage}>
   {#each cards as card (card.route + (card.query ?? ''))}

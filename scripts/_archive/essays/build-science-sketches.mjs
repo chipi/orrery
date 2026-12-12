@@ -1,14 +1,14 @@
 /**
  * 5 new /science diagram SKETCHES (blend basis) — the concepts with no essay diagram to reuse.
  * docs/guides/diagram-art-style.md. Run: node scripts/essays/build-science-sketches.mjs
- * Outputs: docs/wip/essay-diagram-sources/_science/{id}.svg (+ .png)
+ * Outputs: docs/diagram-sources/_science/{id}.svg (+ .png)
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
-const OUT = path.join(ROOT, 'docs', 'wip', 'essay-diagram-sources', '_science');
+const OUT = path.join(ROOT, 'docs', 'diagram-sources', '_science');
 fs.mkdirSync(OUT, { recursive: true });
 
 const BG = '#0a0e18',

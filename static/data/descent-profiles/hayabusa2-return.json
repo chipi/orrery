@@ -1,0 +1,45 @@
+{
+  "missionId": "hayabusa2",
+  "siteId": "hayabusa2-return",
+  "body": "earth",
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "dynamicGamma": true,
+  "source_tier": "flagship",
+  "landingSite": {
+    "lat": -31,
+    "lon": 136
+  },
+  "entryState": {
+    "altitudeM": 200000,
+    "velocityMs": 12000,
+    "flightPathAngleDeg": 12
+  },
+  "entryMassKg": 16,
+  "entryCdA": 0.144,
+  "params": {
+    "chuteDeployAltM": 10000,
+    "terminalHandoffAltM": 9900,
+    "parachuteCdA": 1,
+    "terminalCdA": 5
+  },
+  "estimatedFields": [
+    "landingSite",
+    "entryState.altitudeM",
+    "entryState.velocityMs",
+    "entryState.flightPathAngleDeg",
+    "entryMassKg",
+    "entryCdA",
+    "params.parachuteCdA",
+    "params.terminalCdA"
+  ],
+  "provenance": [
+    {
+      "l": "JAXA: the capsule \"re-enters the Earth's atmosphere at a speed of 12 km/s\"; \"At an altitude of about 10km, the front and rear heat shields are separated. A parachute attached to the main body...is deployed\"",
+      "u": "https://www.hayabusa2.jaxa.jp/en/topics/20201204_ts3"
+    },
+    {
+      "l": "Secondary: \"The SRC re-entered the atmosphere at approximately a 12° angle\" (seismic study, 2025); mass 16 kg and diameter 0.4 m from the review, Atmosphere 2023; landing point near Woomera, about 31 S 136 E, an estimate; entry altitude, drag area and chute size estimated",
+      "u": "https://arxiv.org/pdf/2505.16072"
+    }
+  ]
+}

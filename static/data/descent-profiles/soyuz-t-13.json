@@ -1,0 +1,64 @@
+{
+  "missionId": "soyuz-t-13",
+  "siteId": "soyuz-t-13",
+  "body": "earth",
+  "landingSite": {
+    "lat": 49,
+    "lon": 70
+  },
+  "entryState": {
+    "altitudeM": 122000,
+    "velocityMs": 7820,
+    "flightPathAngleDeg": 1.578
+  },
+  "entryMassKg": 2900,
+  "entryCdA": 5.44,
+  "liftToDragRatio": 0.3,
+  "targetDownrangeKm": 3000,
+  "estimatedFields": [
+    "beats.engine_cutoff",
+    "beats.heatshield_sep",
+    "beats.retro_ignition",
+    "entryCdA",
+    "entryMassKg",
+    "flightPathAngleDeg",
+    "landingSite",
+    "targetDownrangeKm"
+  ],
+  "archetype": "EARTH_CAPSULE_REENTRY",
+  "params": {
+    "chuteDeployAltM": 7000,
+    "terminalHandoffAltM": 3000,
+    "parachuteCdA": 193,
+    "terminalCdA": 726
+  },
+  "source_tier": "flagship",
+  "provenance": [
+    {
+      "l": "Spacefacts, Soyuz T-13: \"Landing date: 26.09.1985\", \"Landing time: 09:51:58 UTC\", \"Landing site: 220 km NE of Dzheskasgan\" (no coordinates)",
+      "u": "https://spacefacts.de/mission/english/soyuz-t13.htm"
+    },
+    {
+      "l": "Weebau, Soyuz T-13: \"Landing location 49°N, 70°E\" (to the whole degree only; drawn there, as Soyuz T-15 is). Consistent with 220 km north-east of Dzhezkazgan (a check, not a source)",
+      "u": "https://weebau.com/flights/soyuzt13.htm"
+    },
+    {
+      "l": "Soyuz: the descent module of every flight; the entry figures are the Soyuz 11 / Soyuz T-15 profile's, not this landing's own",
+      "u": "https://en.wikipedia.org/wiki/Soyuz_(spacecraft)"
+    }
+  ],
+  "beats": [
+    {
+      "type": "heatshield_sep",
+      "altM": 2000
+    },
+    {
+      "type": "retro_ignition",
+      "altM": 1.5
+    },
+    {
+      "type": "engine_cutoff",
+      "altM": 0.2
+    }
+  ]
+}

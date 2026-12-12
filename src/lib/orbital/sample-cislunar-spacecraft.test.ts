@@ -4,6 +4,7 @@ import {
   MOON_LOCAL_PHASE_TYPES,
   phaseIndexAt,
   phaseTimeFractions,
+  cislunarRange,
 } from './sample-cislunar-spacecraft';
 import type { CislunarPhase } from '$lib/orbital/cislunar/cislunar-geometry';
 import { buildCislunarTrajectory, translunarCoast } from '$lib/orbital/cislunar/cislunar-geometry';
@@ -201,5 +202,30 @@ describe('phaseTimeFractions', () => {
       point_met_days: [1, 1.5, 3],
     };
     expect(phaseTimeFractions(timed)).toEqual([0, 0.25, 1]);
+  });
+});
+
+describe('cislunarRange: the HUD reads the craft from Earth, not around the Sun', () => {
+  // A straight outbound leg, timed by its points: 0 → 100,000 km over one day.
+  const traj = {
+    phases: [
+      {
+        type: 'tli_coast' as const,
+        start_met_days: 0,
+        end_met_days: 1,
+        points: [
+          { x: 10_000, y: 0, z: 0 },
+          { x: 110_000, y: 0, z: 0 },
+        ],
+        point_met_days: [0, 1],
+      },
+    ],
+    moon_track: [],
+    closest_approach_km: 0,
+  };
+  it('distance from Earth and speed along the path', () => {
+    const r = cislunarRange(traj, 0.5, 0, 0);
+    expect(r.distKm).toBeCloseTo(60_000, 0);
+    expect(r.speedKms).toBeCloseTo(100_000 / 86_400, 3);
   });
 });

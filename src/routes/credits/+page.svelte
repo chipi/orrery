@@ -3,7 +3,7 @@
   text fragment in Orrery (ADR-046 + ADR-047 Milestone D).
 
   Loads three manifests through `$lib/data`:
-    static/data/source-logos.json     — agency / publisher mastheads
+    static/data/source-logos.json     — source names + license summaries
     static/data/image-provenance.json — per-image TASL
     static/data/text-sources.json     — editorial text BoM
 
@@ -16,8 +16,11 @@
   import { responsive } from '$lib/responsive-image.svelte';
   import { localHref } from '$lib/locale';
   import { IMAGE_SIZES } from '$lib/image-sizes';
-  import { base } from '$app/paths';
   import { dataLoadFailed, get } from '$lib/data/core';
+
+  // A " · " inside one string (an agency list, "spacecraft · instrument", the totals line) is glued to
+  // both neighbours with no-break spaces: a wrapped line then never starts or ends with the dot.
+  const glue = (s: string) => s.split(' · ').join('\u00a0·\u00a0');
 
   // Substitute a sentinel, not the rendered word: `.replace(word, link)` would
   // link the FIRST occurrence of that word in the sentence, which is correct in
@@ -181,8 +184,6 @@
         return m.credits_used_route_explore();
       case 'rockets':
         return m.credits_used_route_rockets();
-      case 'logos':
-        return m.credits_used_route_logos();
       case 'textures':
         return m.credits_used_route_textures();
       case 'lab':
@@ -289,6 +290,20 @@
   <meta name="description" content={metaDescription(m.credits_intro_body_2())} />
 </svelte:head>
 
+<!-- The distinct licenses of a section as items with drawn separators (see .dots), not one
+     " · "-joined string: a wrapped line never starts or ends with a separator. -->
+{#snippet licenseSummary(labels: string[])}
+  <p class="src-license">
+    <span class="lbl">{m.credits_license_summary_label()}:</span>
+    <span class="dots">
+      {#each labels as label, i (i)}
+        {#if i > 0}<span class="sep"></span>{/if}
+        <span>{label}</span>
+      {/each}
+    </span>
+  </p>
+{/snippet}
+
 <section class="credits page-shell" aria-labelledby="credits-title" data-route-ready="true">
   <header class="head">
     <h1 id="credits-title" class="page-title">{m.credits_title()}</h1>
@@ -296,11 +311,13 @@
     <p class="intro page-lead">{m.credits_intro_body_1()}</p>
     <p class="intro page-lead">{m.credits_intro_body_2()}</p>
     <p class="totals">
-      {m.credits_totals({
-        photos: totals.photos,
-        texts: totals.texts,
-        sources: totals.sources,
-      })}
+      {glue(
+        m.credits_totals({
+          photos: totals.photos,
+          texts: totals.texts,
+          sources: totals.sources,
+        }),
+      )}
     </p>
     <p class="disclaimer">{m.no_endorsement_disclaimer()}</p>
   </header>
@@ -316,10 +333,9 @@
         <header class="head-row">
           <h2>{m.credits_section_data()}</h2>
         </header>
-        <p class="src-license">
-          <span class="lbl">{m.credits_license_summary_label()}:</span>
-          {[...new Set(dataSources.entries.map((d) => licenseLabel(d.license_short)))].join(' · ')}
-        </p>
+        {@render licenseSummary([
+          ...new Set(dataSources.entries.map((d) => licenseLabel(d.license_short))),
+        ])}
         <p class="storage-blurb">{m.credits_data_intro()}</p>
         <ul class="data-list">
           {#each previewList(dataSources.entries, expanded['data']) as d, i (d.id)}
@@ -328,7 +344,7 @@
             {/if}
             <li class="data-entry">
               <p class="d-name">
-                <a href={d.source_url} target="_blank" rel="noopener noreferrer">{d.name}</a>
+                <a href={d.source_url} target="_blank" rel="noopener noreferrer">{glue(d.name)}</a>
                 {#if !d.references}<span class="d-catalog">{d.catalog}</span>{/if}
               </p>
               <p class="d-desc">{d.description}</p>
@@ -345,17 +361,23 @@
                   </ul>
                 </details>
               {/if}
-              <p class="d-row">
-                <span class="lbl">{m.credits_license_summary_label()}:</span>
-                <a href={d.license_url} target="_blank" rel="noopener noreferrer"
-                  >{licenseLabel(d.license_short)}</a
+              <p class="d-row dots">
+                <span class="pair"
+                  ><span class="lbl">{m.credits_license_summary_label()}:</span>
+                  <a href={d.license_url} target="_blank" rel="noopener noreferrer"
+                    >{licenseLabel(d.license_short)}</a
+                  ></span
                 >
-                <span class="sep">·</span>
-                <span class="lbl">{m.credits_used_on()}:</span>
-                {#each d.used_on as route, i (i)}
-                  {#if i > 0}<span class="sep">·</span>{/if}
-                  <span>{routeLabel(route)}</span>
-                {/each}
+                <span class="sep"></span>
+                <span class="pair"
+                  ><span class="lbl">{m.credits_used_on()}:</span>
+                  <span class="dots">
+                    {#each d.used_on as route, i (i)}
+                      {#if i > 0}<span class="sep"></span>{/if}
+                      <span>{routeLabel(route)}</span>
+                    {/each}
+                  </span></span
+                >
               </p>
             </li>
           {/each}
@@ -377,12 +399,12 @@
       <h3>{m.credits_toc_label()}</h3>
       <ul class="preview-narrow" class:is-open={expanded['toc']}>
         {#each groups as group (group)}
-          <li>
-            <a href="#src-{group.source.id}">{group.source.name}</a>
-            <span class="counts">
-              · {photosLabel(group.bundles.length)} ·
-              {textsLabel(group.texts.length)}
-            </span>
+          <li class="dots">
+            <a href="#src-{group.source.id}">{glue(group.source.name)}</a>
+            <span class="sep"></span>
+            <span class="counts">{photosLabel(group.bundles.length)}</span>
+            <span class="sep"></span>
+            <span class="counts">{textsLabel(group.texts.length)}</span>
           </li>
         {/each}
       </ul>
@@ -398,21 +420,10 @@
     {#each groups as group (group)}
       <article class="source-block" id="src-{group.source.id}">
         <header class="src-head">
-          {#if group.source.logo_path}
-            <img
-              class="src-logo"
-              src="{base}{group.source.logo_path}"
-              alt=""
-              width="56"
-              height="56"
-              loading="lazy"
-              decoding="async"
-            />
-          {/if}
           <div class="src-meta">
             <h2 class="page-section-title">
               <a href={group.source.url} target="_blank" rel="noopener noreferrer">
-                {group.source.name}
+                {glue(group.source.name)}
               </a>
             </h2>
             <p class="src-license">
@@ -449,9 +460,9 @@
                 </a>
                 <div class="photo-meta">
                   <p class="ph-title">{photo.title}</p>
-                  <p class="ph-row">
-                    <span class="ph-author">{photo.author ?? photo.agency}</span>
-                    <span class="sep">·</span>
+                  <p class="ph-row dots">
+                    <span class="ph-author">{glue(photo.author ?? photo.agency)}</span>
+                    <span class="sep"></span>
                     <a
                       class="ph-source"
                       href={photo.source_url}
@@ -460,7 +471,7 @@
                     >
                       {m.credits_view_original()}
                     </a>
-                    <span class="sep">·</span>
+                    <span class="sep"></span>
                     {#if photo.license_url}
                       <a
                         class="ph-license"
@@ -485,16 +496,21 @@
                         )}
                       >
                         <span aria-hidden="true">📡</span>
-                        {photo.spacecraft_name}{photo.instrument ? ` · ${photo.instrument}` : ''}
+                        {glue(
+                          photo.spacecraft_name +
+                            (photo.instrument ? ` · ${photo.instrument}` : ''),
+                        )}
                       </a>
                     </p>
                   {/if}
                   <p class="ph-row used">
                     <span class="lbl">{m.credits_used_on()}:</span>
-                    {#each bundleRoutes(bundle.stems) as route, i (i)}
-                      {#if i > 0}<span class="sep">·</span>{/if}
-                      <span>{routeLabel(route)}</span>
-                    {/each}
+                    <span class="dots used-routes">
+                      {#each bundleRoutes(bundle.stems) as route, i (i)}
+                        {#if i > 0}<span class="sep"></span>{/if}
+                        <span>{routeLabel(route)}</span>
+                      {/each}
+                    </span>
                     {#if bundle.variants.length > 1 || bundle.stems.length > 1}
                       <span class="variants" aria-label={m.credits_variants_aria()}>
                         {#each bundle.variants as v (v)}
@@ -505,8 +521,11 @@
                   </p>
                   <p class="ph-row stems">
                     {#each bundle.stems as s, i (i)}
-                      {#if i > 0}<span class="stem-sep">,</span>{/if}
-                      <code class="path">{s}{stemIsMultiVariant(s, bundle.paths) ? '.*' : ''}</code>
+                      <span class="stem"
+                        ><code class="path"
+                          >{s}{stemIsMultiVariant(s, bundle.paths) ? '.*' : ''}</code
+                        >{#if i < bundle.stems.length - 1},{/if}</span
+                      >
                     {/each}
                   </p>
                   {#if photo.modifications.length > 0}
@@ -532,11 +551,11 @@
           <ul class="text-list">
             {#each previewList(group.texts, expanded[`${group.source.id}:texts`]) as t (t)}
               <li class="text-entry">
-                <p class="t-row">
+                <p class="t-row dots">
                   <span class="t-cat">{categoryLabel(t.category)}</span>
-                  <span class="sep">·</span>
+                  <span class="sep"></span>
                   <span class="t-rel">{relationshipLabel(t.relationship)}</span>
-                  <span class="sep">·</span>
+                  <span class="sep"></span>
                   {#if t.license_url}
                     <a
                       class="t-license"
@@ -550,7 +569,7 @@
                     <span class="t-license">{licenseLabel(t.license_short)}</span>
                   {/if}
                   {#if t.source_url}
-                    <span class="sep">·</span>
+                    <span class="sep"></span>
                     <a
                       class="t-source"
                       href={t.source_url}
@@ -597,10 +616,9 @@
       <!-- Block-level license summary per ADR-047 §B (honesty surface): the
            recordings carry mixed licenses, so summarise the distinct set —
            each row below still links its own license. -->
-      <p class="src-license">
-        <span class="lbl">{m.credits_license_summary_label()}:</span>
-        {[...new Set(audioProv.entries.map((e) => licenseLabel(e.license_short)))].join(' · ')}
-      </p>
+      {@render licenseSummary([
+        ...new Set(audioProv.entries.map((e) => licenseLabel(e.license_short))),
+      ])}
       <p class="storage-blurb">{m.credits_audio_intro()}</p>
       <ul class="audio-list">
         {#each previewList(audioProv.entries, expanded['audio']) as a (a.id)}
@@ -608,12 +626,14 @@
             <span class="audio-body">{a.body}</span>
             <span class="audio-text">
               <span class="audio-title">{a.title}</span>
-              <span class="audio-meta">
-                {a.author ?? a.agency}{a.instrument ? ` · ${a.instrument}` : ''} ·
+              <span class="audio-meta dots">
+                <span>{a.author ?? a.agency}</span>
+                {#if a.instrument}<span class="sep"></span><span>{a.instrument}</span>{/if}
+                <span class="sep"></span>
                 <a href={a.license_url ?? a.source_url} target="_blank" rel="noopener noreferrer"
                   >{licenseLabel(a.license_short)}</a
                 >
-                ·
+                <span class="sep"></span>
                 <a href={a.source_url} target="_blank" rel="noopener noreferrer"
                   >{m.credits_audio_source_label()}</a
                 >
@@ -670,9 +690,12 @@
             </a>
             <div class="photo-meta">
               <p class="ph-title">{v.title}</p>
-              <p class="ph-row">
-                {v.channel}{v.agency !== v.channel ? ` · ${v.agency}` : ''} ·
-                {v.license_or_fair_use} ·
+              <p class="ph-row dots">
+                <span>{v.channel}</span>
+                {#if v.agency !== v.channel}<span class="sep"></span><span>{v.agency}</span>{/if}
+                <span class="sep"></span>
+                <span>{v.license_or_fair_use}</span>
+                <span class="sep"></span>
                 <a href={v.source_url} target="_blank" rel="noopener noreferrer"
                   >{m.credits_video_source_label()}</a
                 >
@@ -698,10 +721,7 @@
       <header class="head-row">
         <h2>{m.patches_crumb()}</h2>
       </header>
-      <p class="src-license">
-        <span class="lbl">{m.credits_license_summary_label()}:</span>
-        {[...new Set(badges.map((b) => licenseLabel(b.license_short)))].join(' · ')}
-      </p>
+      {@render licenseSummary([...new Set(badges.map((b) => licenseLabel(b.license_short)))])}
       <ul class="insignia-list">
         {#each previewList(badges, expanded['insignia']) as bdg (bdg.path)}
           <li class="insignia-row">
@@ -714,14 +734,15 @@
             />
             <span class="insignia-text">
               <span class="insignia-title">{bdg.name}</span>
-              <span class="insignia-meta">
-                {bdg.author || bdg.agency} ·
+              <span class="insignia-meta dots">
+                <span>{bdg.author || bdg.agency}</span>
+                <span class="sep"></span>
                 <a
                   href={bdg.license_url ?? bdg.source_url}
                   target="_blank"
                   rel="noopener noreferrer">{licenseLabel(bdg.license_short)}</a
                 >
-                ·
+                <span class="sep"></span>
                 <a href={bdg.source_url} target="_blank" rel="noopener noreferrer"
                   >{m.credits_audio_source_label()}</a
                 >
@@ -898,8 +919,8 @@
   }
   .data-note {
     padding: 4px 2px 0;
-    font-family: 'Crimson Pro', serif;
-    font-size: 14px;
+    font-family: var(--font-reading);
+    font-size: 13px;
     line-height: 1.55;
     color: rgba(255, 255, 255, 0.78);
   }
@@ -931,8 +952,8 @@
     overflow-wrap: anywhere;
   }
   .d-desc {
-    font-family: 'Crimson Pro', serif;
-    font-size: 14px;
+    font-family: var(--font-reading);
+    font-size: 13px;
     line-height: 1.55;
     color: rgba(255, 255, 255, 0.78);
     margin: 0 0 6px;
@@ -1092,16 +1113,6 @@
     gap: 14px;
     align-items: flex-start;
   }
-  .src-logo {
-    /* Solid white tile so the monochrome agency marks (ESA, CNSA, ISRO,
-       JAXA…) read as well as the colour ones (NASA, SpaceX) — on the dark
-       page the old 6%-white tile left the black logos all but invisible. */
-    background: #fff;
-    border-radius: 6px;
-    padding: 7px;
-    object-fit: contain;
-    flex-shrink: 0;
-  }
   .src-meta .page-section-title {
     margin-bottom: 4px;
   }
@@ -1117,6 +1128,12 @@
     color: var(--color-text-label);
     margin: 0;
     max-width: 720px;
+    display: flex;
+    align-items: baseline;
+  }
+  .src-license > .dots {
+    flex: 1 1 0;
+    min-width: 0;
   }
   .src-license .lbl {
     /* Was 0.4 — bumped to 0.6 (F3) for AA on 11 px caption. */
@@ -1166,7 +1183,9 @@
   }
   .photo {
     display: grid;
-    grid-template-columns: 64px 1fr;
+    /* minmax(0, 1fr): a long file name or path wraps inside the card instead of pushing it past the
+       screen's edge (Blue Origin's New Shepard entries at 360 px). */
+    grid-template-columns: 64px minmax(0, 1fr);
     gap: 12px;
     padding: 8px;
     background: rgba(255, 255, 255, 0.02);
@@ -1186,6 +1205,7 @@
     line-height: 1.4;
     color: rgba(255, 255, 255, 0.85);
     margin: 0 0 4px;
+    overflow-wrap: anywhere;
   }
   .ph-row,
   .t-row {
@@ -1194,6 +1214,8 @@
     line-height: 1.5;
     color: var(--color-text-label);
     margin: 0 0 2px;
+    min-width: 0;
+    overflow-wrap: anywhere;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
@@ -1208,10 +1230,49 @@
     text-decoration: none;
     border-bottom: 1px dotted var(--color-accent-edge);
   }
-  .sep {
-    color: rgba(255, 255, 255, 0.2);
+  /* A row of items with a "·" between them, drawn so a wrapped line never starts or ends with one.
+     The separator is an empty span; the item after it draws the dot in the gap before it. An item
+     that starts a line has its dot to the left of the row, where overflow-x: clip hides it, and a
+     dot is never drawn after the last item of a line. */
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 18px;
+    row-gap: 2px;
+    min-width: 0;
+    overflow-x: clip;
+  }
+  .dots > .sep {
+    display: none;
+  }
+  .dots > .sep + :global(*) {
+    position: relative;
+  }
+  .dots > .sep + :global(*)::before {
+    content: '·';
+    position: absolute;
+    left: -9px;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.3);
+  }
+  .pair {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+  }
+  .pair > .dots {
+    flex: 1 1 0;
+  }
+  .ph-row > .used-routes {
+    flex: 1 1 8em;
+  }
+  .stem {
+    color: var(--color-text-label);
   }
   .path {
+    overflow-wrap: anywhere;
     background: rgba(0, 0, 0, 0.3);
     padding: 1px 4px;
     border-radius: 2px;
@@ -1257,10 +1318,6 @@
     color: var(--color-text-label);
     gap: 4px;
   }
-  .stem-sep {
-    color: rgba(255, 255, 255, 0.25);
-    margin-right: 2px;
-  }
 
   .text-entry {
     padding: 8px;
@@ -1280,7 +1337,7 @@
     color: var(--color-text-label);
   }
   .t-snippet {
-    font-family: 'Crimson Pro', serif;
+    font-family: var(--font-reading);
     font-style: italic; /* a1-keep: quote */
     font-size: 14px;
     line-height: 1.6;
@@ -1305,7 +1362,7 @@
       grid-template-columns: 1fr 1fr;
     }
     .photo {
-      grid-template-columns: 96px 1fr;
+      grid-template-columns: 96px minmax(0, 1fr);
     }
     .thumb img {
       width: 96px;

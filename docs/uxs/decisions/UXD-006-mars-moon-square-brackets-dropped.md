@@ -3,7 +3,7 @@
 - **Status**: rejected (the proposal to align them is dropped)
 - **Date**: 2026-11-11 (proposed and decided)
 - **Decider**: the operator — "W5 (Mars/Moon square brackets): dropped by the operator
-  (2026-11-11); slice D5 removed" (`docs/wip/2026-11-11-ux-feedback-plan.md` line 451); slice table
+  (2026-11-11); slice D5 removed"; slice table
   row "D5 Brackets | W5 | DROPPED (operator 2026-11-11)" (line 365)
 - **Answers**: W5; slice D5 (removed)
 - **Changes**: none. No spec states the brackets.

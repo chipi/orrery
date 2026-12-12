@@ -155,6 +155,8 @@ const PALETTES: Record<LightId, Palette> = {
 export interface ConditionsRig {
   /** Apply to the camera and scene after setState(): sky colours, cloud and smoke motion. */
   update(s: AscentState, camera: THREE.Camera): void;
+  /** Resolves once the trench fire (imported on demand) is in the scene, or will not be. */
+  readonly ready: Promise<void>;
   dispose(): void;
 }
 
@@ -714,7 +716,7 @@ export function attachLaunchConditions(
   const endOn = new THREE.Vector3();
   const tongues: { g: THREE.Group; flame: RocketFlame }[] = [];
   let gone = false;
-  void import('./rocket-flame').then(({ createRocketFlame }) => {
+  const flamesReady = import('./rocket-flame').then(({ createRocketFlame }) => {
     if (gone) return;
     for (const dir of site.oneSided ? [1] : [1, -1]) {
       const flame = createRocketFlame([[0, 0]], tongueLen * 0.14, tongueLen, 'kerosene', 4.5);
@@ -799,6 +801,10 @@ export function attachLaunchConditions(
   const SPACE = new THREE.Color(0x03040a);
 
   return {
+    ready: flamesReady.then(
+      () => undefined,
+      () => undefined,
+    ),
     update(s, camera) {
       for (const m of flecks) {
         m.size *= 0.3;

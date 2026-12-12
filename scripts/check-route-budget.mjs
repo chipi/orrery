@@ -86,6 +86,12 @@ const LOCALES = JSON.parse(readFileSync('project.inlang/settings.json', 'utf8'))
 const LOCALE_MODULE = new RegExp(`^(.*/)(${LOCALES.join('|')})\\.[jt]s$`);
 const SHOWCASE_FAMILY = /^(src\/lib\/three\/showcase\/)[\w-]+\.ts$/;
 const alternativeSet = (src) => LOCALE_MODULE.exec(src)?.[1] ?? SHOWCASE_FAMILY.exec(src)?.[1];
+// The Lab's figure canvases (src/lib/lab/<Name>Canvas.svelte) load as a goal's cards show them:
+// a visit opens one goal, so they count as one goal's set, the K largest canvases with the code
+// they share counted once, K = lazy.labFiguresPerGoal, the most figure kinds any goal shows
+// (operator, 2026-12-08; lab-figure-set.test.ts keeps K equal to the goals' own count).
+const LAB_FIGURE = /^src\/lib\/lab\/\w+Canvas\.svelte$/;
+const LAB_FIGURES_PER_GOAL = BUDGETS.lazy?.labFiguresPerGoal ?? Infinity;
 
 /** Everything the closure's dynamic imports load that `have` doesn't: JS + its CSS. */
 function lazyKb(keys, have, haveCss) {
@@ -96,15 +102,25 @@ function lazyKb(keys, have, haveCss) {
   };
   const lazy = new Set();
   const localeSets = new Map();
+  const figures = new Set();
   for (const k of keys)
     for (const d of manifest[k].dynamicImports ?? []) {
-      const dir = alternativeSet(manifest[d]?.src ?? d);
+      const src = manifest[d]?.src ?? d;
+      const dir = alternativeSet(src);
       if (dir) localeSets.set(dir, [...(localeSets.get(dir) ?? []), d]);
+      else if (LAB_FIGURE.test(src)) figures.add(d);
       else closure(d, lazy);
     }
   let total = size(lazy);
   for (const members of localeSets.values())
     total += Math.max(...members.map((m) => size([...closure(m)].filter((c) => !lazy.has(c)))));
+  if (figures.size) {
+    const own = (m) => [...closure(m)].filter((c) => !lazy.has(c));
+    const largest = [...figures]
+      .sort((a, b) => size(own(b)) - size(own(a)))
+      .slice(0, LAB_FIGURES_PER_GOAL);
+    total += size(new Set(largest.flatMap(own)));
+  }
   return total;
 }
 const budgetOf = (table, route) => table?.routes?.[route] ?? table?.defaultRoute ?? Infinity;

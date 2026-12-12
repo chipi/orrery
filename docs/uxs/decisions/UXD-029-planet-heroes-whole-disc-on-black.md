@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built: frame, Mars hero, EP3 relocation)
 - **Date**: 2026-11-13 (proposed and decided)
-- **Decider**: the operator, 2026-11-13 — recommendations of `docs/wip/2026-11-13-slice-C10-brief.md` §12 approved as written ("I am OK on 25 recommendations", commit `ec0ceeb9be2`, for C6 to C10 together), then the side-by-side sheet: "whole disc for the eight unchanged pictures: yes"; Mars: first the 2018 picture (slot 04) with a tighter crop, then, after seeing it, **the SVS true-colour globe** (decision 4).
+- **Decider**: the operator, 2026-11-13 — recommendations of the slice C10 brief approved as written ("I am OK on 25 recommendations", commit `ec0ceeb9be2`, for C6 to C10 together), then the side-by-side sheet: "whole disc for the eight unchanged pictures: yes"; Mars: first the 2018 picture (slot 04) with a tighter crop, then, after seeing it, **the SVS true-colour globe** (decision 4).
 - **Answers**: EP2, EP3 of the UX feedback plan; slice C10; BACKFILL B-033
 - **Builds on**: [UXD-018](UXD-018-panel-shell-and-actions.md) (the panel's hero: 16:9 box, no hover glow), [UXD-023](UXD-023-star-and-outer-panels-follow-the-planet-pattern.md) (the star and outer panels keep the 16:9 cover)
 - **Changes**: `src/lib/components/PlanetPanel.svelte` and `SmallBodyPanel.svelte` (Pluto only; `heroClass="planet-hero"`), `src/lib/styles/panel-tabs.css` (`.planet-hero`), `src/lib/data/planet-heroes.test.ts` (new), `tests/e2e/planet-heroes.spec.ts` (new); [UXS-001](../UXS-001.md), `docs/concept/05_Design_System.md` 5.3, the change inventory, BACKFILL, `AGENTS.md`, `scripts/IMAGE-PIPELINE.md`, the component README

@@ -2,7 +2,7 @@
   import { untrack } from 'svelte';
   import PanelTabRow from './PanelTabRow.svelte';
   import PanelHeroImage from './PanelHeroImage.svelte';
-  import PanelLightbox from './PanelLightbox.svelte';
+  import PanelLightbox from './PanelLightboxLazy.svelte';
   import PanelGalleryGrid from './PanelGalleryGrid.svelte';
   import Panel from './Panel.svelte';
   import Chip from './Chip.svelte';
@@ -1040,6 +1040,14 @@
     letter-spacing: 2.5px;
     font-weight: 700;
     text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @media (max-width: 480px) {
+    .spec-cta .spec-label {
+      letter-spacing: 1.2px;
+    }
   }
   .spec-cta .spec-value {
     font-size: 12px;
@@ -1295,7 +1303,7 @@
   }
   .anatomy-caption {
     margin: 8px 0 0;
-    font-family: 'Crimson Pro', Georgia, serif;
+    font-family: var(--font-reading);
     font-style: italic; /* a1-keep: caption */
     font-size: var(--size-caption);
     color: rgba(255, 255, 255, 0.5);

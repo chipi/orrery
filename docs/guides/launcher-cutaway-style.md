@@ -75,7 +75,7 @@ cutaway — not a flat vector chart, not photorealistic.
    `scripts/anatomy/exploded-specs.mjs` (launchers outside /fly), plus
    `engine-registry.ts` (propellants; a stage's `prop` overrides). Emits one
    structural SVG + PNG per launcher to
-   `docs/wip/essay-diagram-sources/launcher-cutaways/`; it skips the `manual`
+   `docs/diagram-sources/launcher-cutaways/`; it skips the `manual`
    ones (§5).
 2. Upload each PNG (`media_upload` → PUT → `media_confirm`), generate with the
    template above (up to 8 concurrent, poll `job_status sync:true`), 2 credits
@@ -91,7 +91,7 @@ cutaway — not a flat vector chart, not photorealistic.
 
 | Thing | Path |
 |---|---|
-| Structural sketches (input) | `docs/wip/essay-diagram-sources/launcher-cutaways/*.svg` |
+| Structural sketches (input) | `docs/diagram-sources/launcher-cutaways/*.svg` |
 | Masters (git-LFS) | `masters/anatomy-exploded/*.png` — the raw Higgsfield PNG, or the edited one where a detail was fixed (raw kept in `masters/originals/anatomy-exploded/`) |
 | Served display images | `static/images/anatomy-exploded/*.webp` + width rungs |
 | Prompts of every shipped cutaway | `scripts/anatomy/prompts-history.json` |

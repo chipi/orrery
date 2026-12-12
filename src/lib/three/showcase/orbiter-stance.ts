@@ -5,7 +5,7 @@
  * From the HAER measured drawings of Discovery (TX-116-A sheet 6, the port elevation, drawn with
  * the fuselage reference level): the main wheels at 23.86 m aft of the nose, the nose wheels at
  * 3.55 m, touching 1.12 m above the mains' ground line. Standing on all three, the orbiter is
- * pitched nose-down by that difference over the wheelbase (docs/wip/2026-11-27-orbiter-haer-measurements.md).
+ * pitched nose-down by that difference over the wheelbase (docs/research/sources/2026-11-27-orbiter-haer-measurements.md).
  */
 const NOSE_A = 37.07; // winged.ts: station a = NOSE_A - (metres aft of the nose)
 export const MAIN_STN = NOSE_A - 23.86;

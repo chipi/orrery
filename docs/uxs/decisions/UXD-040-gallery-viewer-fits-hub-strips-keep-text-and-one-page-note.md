@@ -2,7 +2,7 @@
 
 - **Status**: accepted (built; checked by a new e2e spec on three projects and screenshots, not yet by the operator)
 - **Date**: 2026-11-14 (proposed and decided)
-- **Decider**: the operator, 2026-11-14 — the recommendations of `docs/wip/2026-11-14-slice-F4-brief.md` §12 approved as written ("I'm okay with all the recommendations. Go for them.": decisions 42a, 43a, 44a)
+- **Decider**: the operator, 2026-11-14 — the recommendations of the slice F4 brief approved as written ("I'm okay with all the recommendations. Go for them.": decisions 42a, 43a, 44a)
 - **Answers**: G2, G3, G4, G5, G6 of the UX feedback plan; slice F4
 - **Builds on**: [UXD-009](UXD-009-deep-sky-viewer-fits-one-screen.md) (the viewer fits one screen; this is its build), [UXD-012](UXD-012-one-page-shell.md) (the shell file holds the note), [UXD-001](UXD-001-ui-accent-blue-replaces-teal.md) (no teal), [UXD-002](UXD-002-type-scale-and-the-11px-floor.md) (the caption keeps italic at 14 px)
 - **Changes**: `src/routes/gallery/deep-sky/+page.svelte`, `src/routes/gallery/+page.svelte`, `src/routes/posters/+page.svelte`, `src/routes/patches/+page.svelte`, `src/routes/sourcing/+page.svelte`, `src/lib/styles/page-shell.css`, `tests/e2e/gallery.spec.ts` (new), `tests/e2e/posters.spec.ts`. No file under `static/images/`, `static/data/` or `messages/` changed; no hero, slot or override.

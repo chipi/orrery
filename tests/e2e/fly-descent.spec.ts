@@ -85,7 +85,7 @@ test.describe('descent EDL HUD (desktop)', () => {
     // 3-pass composer) it measured ~47 s; the handoff DOES complete, the runner
     // is just slow. Budget generously so it fits (was 30 s → 40 s, both too
     // tight). The deeper /fly IBL/composer perf is a tracked cinematic-vs-perf
-    // decision (docs/wip/2026-07-21-latent-bug-class-sweep.md).
+    // decision (2026-07-21 latent bug-class sweep).
     // 0.9.12: the 12 s landed hold (landed-hold.ts) now plays before the hand-off, and a runner
     // 1.5x slower than usual took the whole flow past 65 s at 3x. The test is about the hand-off,
     // not the descent's pace: play it at 10x, as a reader can.

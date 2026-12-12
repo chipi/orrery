@@ -1,0 +1,128 @@
+[
+  {
+    "term": "orbit",
+    "loc": "ru",
+    "rel": "science/scales-time/moon-phases.json",
+    "at": "body_paragraphs.0",
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense"
+  },
+  {
+    "term": "orbit",
+    "loc": "ja",
+    "rel": "science/scales-time/moon-phases.json",
+    "at": "intro_sentence",
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense"
+  },
+  {
+    "term": "orbit",
+    "loc": "ja",
+    "rel": "science/scales-time/moon-phases.json",
+    "at": "narrative_101.3",
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense"
+  },
+  {
+    "term": "orbit",
+    "loc": "zh-CN",
+    "rel": "science/scales-time/moon-phases.json",
+    "at": "intro_sentence",
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense"
+  },
+  {
+    "term": "orbit",
+    "loc": "zh-CN",
+    "rel": "science/scales-time/moon-phases.json",
+    "at": "narrative_101.3",
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense"
+  },
+  {
+    "term": "orbit",
+    "loc": "ar",
+    "rel": "science/scales-time/moon-phases.json",
+    "at": "intro_sentence",
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense"
+  },
+  {
+    "term": "orbit",
+    "loc": "sr-Cyrl",
+    "rel": "science/scales-time/moon-phases.json",
+    "at": "intro_sentence",
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense"
+  },
+  {
+    "term": "orbit",
+    "loc": "sr-Cyrl",
+    "rel": "science/scales-time/moon-phases.json",
+    "at": "narrative_101.3",
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense"
+  },
+  {
+    "term": "orbit",
+    "loc": "fr",
+    "rel": "science/scales-time/moon-phases.json",
+    "at": "intro_sentence",
+    "why": "read 2026-12-09: the verb \"to orbit\" (or the sidereal month as a revolution) rendered with the plain verb for going around once (一周, 一圈, обиђе, tourner autour, الدوران حول, оборот); natural, no noun orbit in the English sense"
+  },
+  {
+    "term": "burn",
+    "loc": "ru",
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "body_paragraphs.2",
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing"
+  },
+  {
+    "term": "burn",
+    "loc": "zh-CN",
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "narrative_101.1",
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing"
+  },
+  {
+    "term": "burn",
+    "loc": "zh-CN",
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "body_paragraphs.2",
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing"
+  },
+  {
+    "term": "burn",
+    "loc": "ar",
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "body_paragraphs.2",
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing"
+  },
+  {
+    "term": "burn",
+    "loc": "sr-Cyrl",
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "body_paragraphs.2",
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing"
+  },
+  {
+    "term": "burn",
+    "loc": "de",
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "narrative_101.1",
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing"
+  },
+  {
+    "term": "burn",
+    "loc": "de",
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "body_paragraphs.2",
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing"
+  },
+  {
+    "term": "burn",
+    "loc": "es",
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "body_paragraphs.2",
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing"
+  },
+  {
+    "term": "burn",
+    "loc": "nl",
+    "rel": "science/propulsion/newtons-laws.json",
+    "at": "body_paragraphs.2",
+    "why": "read 2026-12-09: \"fuel and oxidizer burn\" is combustion in a chamber, not an engine firing"
+  }
+]

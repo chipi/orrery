@@ -105,7 +105,13 @@ test.describe('/fly Curiosity — phase markers (#107 finding 6 — Mars depth r
 
   test('reduced-motion: at least one fresh marker mounted at sim start', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await loadCuriosity(page);
+    // Not loadCuriosity: on touch it clears the opening card with PROCEED, and a press on the card
+    // plays the film, reduced motion included, so the sim leaves MET 0 before the check. Left
+    // alone the film waits paused at sim start under the card.
+    await page.goto('/fly?mission=curiosity');
+    await expect(page.locator('[data-testid="phase-markers-overlay"]')).toBeAttached({
+      timeout: 15_000,
+    });
     // Launch event at MET 0 — under reducedMotion the marker is fresh
     // (simMet=0 == event MET, intensity snaps to 1, label visible).
     const fresh = page.locator('[data-testid="phase-marker"][data-phase-state="fresh"]').first();

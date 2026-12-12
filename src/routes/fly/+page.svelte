@@ -116,6 +116,7 @@
   import ShaderLinkDebug from '$lib/components/ShaderLinkDebug.svelte';
   import { readDebugMode } from '$lib/debug-mode.svelte';
   import { installShaderLinkMeter, type ShaderLinkMeter } from '$lib/three/shader-link-meter';
+  import { pickWarmMode, shadersLazy, warmShaders } from '$lib/three/shader-warmup';
   import RenderingDebugRegistrar from '$lib/components/RenderingDebugRegistrar.svelte';
   import QualitySettingsModal from '$lib/components/QualitySettingsModal.svelte';
   import type { QualitySource } from '$lib/components/debug-panel-context';
@@ -471,6 +472,15 @@
   let launchT = $state(-T_MINUS_S);
   /** An act is linking its shaders while still hidden (RFC-042): the master clock holds. */
   let actWarming = $state(false);
+  /** Links the cruise's programs, hidden objects too, while the opening card is up (RFC-042). */
+  let warmCruise: (() => void) | null = null;
+  let cruiseWarmedFor: string | null = null;
+  $effect(() => {
+    const id = mission?.id ?? null;
+    if (!openingShown || !id || id === cruiseWarmedFor || !warmCruise) return;
+    cruiseWarmedFor = id;
+    warmCruise();
+  });
   let launchSpeed = $state(5);
   let launchAvailable = $derived(
     !mission.noFlight && hasLaunchProfile(mission.fleet_refs, mission.vehicle),
@@ -3362,6 +3372,21 @@
       plumeMat,
       flyCam,
     } = sceneHost;
+    warmCruise = () => {
+      const lazy = shadersLazy(new URL(window.location.href));
+      const mode = pickWarmMode(renderer, !lazy);
+      // Into the target each scene really draws into (fly-frame-runner's render chain): the helio
+      // scene through the composer on the tiers with post-processing, else straight to the canvas,
+      // as the cislunar scene always is. No hidden frame: the cruise is on screen under the card.
+      const target = quality.postEnabled ? helioHandles.composer.readBuffer : null;
+      void warmShaders(renderer, scene, camera, { target, mode })
+        .then(() =>
+          isMoonMission
+            ? warmShaders(renderer, cislunarScene, cislunarCamera, { target: null, mode })
+            : null,
+        )
+        .catch(() => undefined);
+    };
     earthriseCam = flyCam;
     // Backflow — component $state a $lib module can't write. DebugPanel "Rendering"
     // tab live* passes + the mission-swap `let`s the page's $effects bind + the

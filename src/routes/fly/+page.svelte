@@ -6233,7 +6233,6 @@
        surface not to have that scroll"). 94vw cap still keeps it on
        narrow laptops. */
     width: min(1040px, 94vw);
-    max-height: 92vh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -6247,12 +6246,14 @@
     pointer-events: auto;
     overflow-y: auto;
   }
-  /* A tall briefing on a phone stops under the top bar (it used to cover the bar's lower half) and
-     leaves the same margin below, so it stays centred and scrolls inside. */
-  @media (max-width: 600px) {
-    .opening-stack {
-      max-height: calc(100dvh - 2 * (var(--nav-height) + 8px));
-    }
+  /* A tall briefing stops under the top bar and above the play bar, with the larger of the two
+     margins on both sides, so it stays centred and scrolls inside. On a landscape phone it ran over
+     the play bar, and a tap on the play chip landed on the briefing's text. */
+  .opening-stack {
+    max-height: min(
+      92vh,
+      calc(100dvh - 2 * max(var(--nav-height) + 8px, var(--fly-bar-clear, 0px) + 8px))
+    );
   }
   /* Title — hero image LEFT, text cluster RIGHT (2026-06-15 user
      direction). Stacks back to column on viewports too narrow to

@@ -551,7 +551,9 @@
     top: calc(var(--nav-height) + 10px);
     right: 12px;
     width: min(360px, calc(100vw - 24px));
-    max-height: calc(100vh - var(--nav-height) - 24px);
+    /* Ends above the bottom play bar it is drawn over (z 400), so /fly stays playable with it
+       open: on a phone it covered the play chip (operator 2026-12-12). */
+    max-height: calc(100dvh - var(--nav-height) - 10px - 112px - env(safe-area-inset-bottom, 0px));
     /* Above /fly's full-screen acts (200, the coast's play control 300), which hid it during a
        launch or descent; under the site's modals (1000 and up). */
     z-index: 400;

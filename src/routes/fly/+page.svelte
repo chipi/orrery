@@ -6226,7 +6226,9 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    z-index: 200;
+    /* Above /fly's HUD (41-60), under the site's menus (drawer, More, settings: 88-95), so a menu
+       opened over the briefing takes the taps. At 200 the phone drawer opened under it. */
+    z-index: 70;
     /* Bumped from 820 → 1040 px so the typical launcher + spacecraft
        hero-card pair (each up to 460 px) fits without horizontal
        scroll (2026-06-22 user direction: "can we expand that intro

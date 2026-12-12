@@ -894,7 +894,7 @@
   }
   /* A dropdown inside the bar (a group, the locale picker) lies over page overlays up to ~70, such
      as /fly's opening briefing; the bar rises to the site menus' layer while one is open. */
-  nav:has([aria-expanded='true']) {
+  nav:has(:global([aria-expanded='true'])) {
     z-index: 88;
   }
 

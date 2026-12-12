@@ -2430,10 +2430,16 @@
    *  shows play (it read "Pause" and paused the card's timer). Play starts the film from its
    *  start: the launch where the card offers one, as "Start with launch" does; else PROCEED. */
   const filmPlaying = $derived(isPlaying && !openingShown);
+  /** A press on the opening card (or play over it) asks for the film: it plays. Reduced motion
+   *  only keeps it from starting by itself, so it waited paused and the act opened paused, a second
+   *  press needed (operator 2026-12-12, iPhone). */
+  const pressPlay = (start: () => void) => () => {
+    isPlaying = true;
+    start();
+  };
   function masterTogglePlay() {
     if (openingShown) {
-      if (launchAvailable && requestedFlightLoaded) startLaunch();
-      else skipOpening();
+      pressPlay(launchAvailable && requestedFlightLoaded ? startLaunch : skipOpening)();
       return;
     }
     if (showLaunch || showDescent) {
@@ -4891,7 +4897,7 @@
             type="button"
             class="opening-launch"
             data-testid="fly-opening-launch"
-            onclick={startLaunch}
+            onclick={pressPlay(startLaunch)}
           >
             <span aria-hidden="true">▲</span>
             <span>{m.fly_start_with_launch()}</span>
@@ -4902,7 +4908,7 @@
             type="button"
             class="opening-descent"
             data-testid="fly-opening-descent"
-            onclick={startDescent}
+            onclick={pressPlay(startDescent)}
           >
             <span aria-hidden="true">▼</span>
             <span>{m.fly_skip_to_landing()}</span>
@@ -4913,7 +4919,7 @@
             type="button"
             class="opening-descent"
             data-testid="fly-opening-return-leg"
-            onclick={startReturnLegFromOpening}
+            onclick={pressPlay(startReturnLegFromOpening)}
           >
             <span aria-hidden="true">▼</span>
             <span>{m.fly_return_leg_home()}</span>
@@ -4924,7 +4930,7 @@
           class="opening-skip"
           data-testid="fly-opening-skip"
           data-audio-stage="fly-opening-skip"
-          onclick={skipOpening}
+          onclick={pressPlay(skipOpening)}
           aria-label={m.fly_proceed_aria()}
         >
           <span>{m.fly_proceed_to_simulation()}</span>

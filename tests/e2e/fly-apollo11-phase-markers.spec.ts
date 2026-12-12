@@ -55,6 +55,16 @@ async function loadApollo11(page: Page): Promise<void> {
       timeout: 30_000,
     })
     .toBeGreaterThan(0);
+  // The reduced-motion tests read the markers at the departure day. On touch expandFlyHud clears
+  // the opening with PROCEED, and a press on the card plays the film, reduced motion included
+  // (0.9.13): once the markers are framed, pause and go back to the start.
+  if (await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    const chip = page.locator('[data-audio-stage="fly-play"]');
+    if (/pause/i.test((await chip.getAttribute('aria-label')) ?? '')) {
+      await chip.click();
+      await page.locator('input.scrub').fill('0');
+    }
+  }
 }
 
 // Skip on mobile-chromium — same reason as fly-render-validation: the
@@ -312,13 +322,22 @@ test.describe('/fly Apollo 11 — phase markers (GH #107 reference)', () => {
     await expect(jumpBtn).toBeVisible({ timeout: 10_000 });
     // Programmatic focus from script (Playwright's keyboard tab would
     // need to walk the full document; this is a faster sanity check
-    // that the element is in the focus tree at all).
-    await jumpBtn.focus();
-    const isFocused = await jumpBtn.evaluate((el) => document.activeElement === el);
-    expect(isFocused).toBe(true);
-    // Aria-label includes the MET so screen readers convey the
-    // navigation effect.
-    const ariaLabel = await jumpBtn.getAttribute('aria-label');
-    expect(ariaLabel ?? '').toMatch(/MET.*Click to jump/);
+    // that the element is in the focus tree at all). Focus and read in one call, retried: on
+    // touch the helper's PROCEED plays the film, and a marker that leaves the screen unmounts, so a
+    // button resolved a moment earlier can be gone by the focus (docker-e2e on main, 0.9.13).
+    await expect
+      .poll(
+        () =>
+          jumpBtn.evaluate((el: HTMLElement) => {
+            el.focus();
+            return {
+              focused: document.activeElement === el,
+              // The MET in the name tells a screen reader where the jump goes.
+              named: /MET.*Click to jump/.test(el.getAttribute('aria-label') ?? ''),
+            };
+          }),
+        { timeout: 10_000 },
+      )
+      .toEqual({ focused: true, named: true });
   });
 });

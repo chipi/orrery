@@ -17,6 +17,7 @@
   import { exploreContext, type ExploreContextId } from '$lib/explore-context';
   import LocalePicker from '$lib/components/LocalePicker.svelte';
   import ScaleGlyphIcon from '$lib/components/ScaleGlyphIcon.svelte';
+  import { loadGlyphIconBody } from '$lib/components/glyph-icon-body';
   import { SCALE_SHELL_NAV_LIST } from '$lib/explore/scale-shell-nav';
   import { audio } from '$lib/audio-state.svelte';
   import { sensory } from '$lib/sensory/state.svelte';
@@ -148,6 +149,12 @@
     tvMql = window.matchMedia(TV_QUERY);
     isTv = tvMql.matches;
     tvMql.addEventListener('change', onTvChange);
+    // The row icons' drawings load while the page is idle, not at the first menu open: a tab left
+    // open across a deploy would otherwise fetch a chunk the deploy removed, and the reload guard
+    // would reload the page instead of opening the menu (#588).
+    const prefetch = () => void loadGlyphIconBody().catch(() => {});
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(prefetch, { timeout: 2000 });
+    else setTimeout(prefetch, 1);
   });
   onDestroy(() => tvMql?.removeEventListener('change', onTvChange));
 

@@ -31,7 +31,7 @@ const ROUTES: Route[] = [
   { path: '/missions', open: 'filters' },
   { path: '/fleet', open: 'filters' },
   { path: '/missions/launches', open: 'filters' },
-  { path: '/gallery/deep-sky' },
+  { path: '/gallery/deep-sky', open: 'filters' },
   { path: '/programs' },
   { path: '/iss' },
   { path: '/tiangong' },
@@ -123,7 +123,7 @@ test.describe('active look', () => {
     test(`the on chip is accent blue with white text on ${path}`, async ({ page }) => {
       await settle(page, {
         path,
-        open: ['/missions', '/fleet'].includes(path) ? 'filters' : undefined,
+        open: ['/missions', '/fleet', '/gallery/deep-sky'].includes(path) ? 'filters' : undefined,
       });
       const on = (await readChips(page)).filter((c) => c.on);
       expect(on.length, 'at least one chip is on').toBeGreaterThan(0);
@@ -245,7 +245,8 @@ test.describe('keyboard: radiogroup arrows', () => {
   });
 
   test('deep-sky filters are radios, not tabs', async ({ page }) => {
-    await settle(page, { path: '/gallery/deep-sky' });
+    // The observatory chips sit in the FILTERS panel, closed by default (1e6a43a1db1).
+    await settle(page, { path: '/gallery/deep-sky', open: 'filters' });
     await expect(page.getByRole('tab')).toHaveCount(0);
     await expect(page.getByRole('radiogroup').getByRole('radio').first()).toBeVisible();
   });

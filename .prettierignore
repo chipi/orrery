@@ -11,6 +11,7 @@ docs/
 src/lib/paraglide/
 src/lib/styles/fonts.css
 project.inlang/
+inlang-plugins/*.js
 static/fonts/
 playwright-report/
 test-results/

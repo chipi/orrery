@@ -219,6 +219,8 @@ export default [
       'ios/',
       'android/',
       'src/lib/paraglide/',
+      // The pinned inlang plugin bundle (inlang-plugins/README.md): third-party, minified.
+      'inlang-plugins/*.js',
       'docs/.vitepress/dist/',
       'docs/.vitepress/cache/',
       'playwright-report/',

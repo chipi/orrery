@@ -25,6 +25,7 @@
   } from '$lib/three/descent-scene';
   import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
   import { preloadDescentModels } from '$lib/three/descent-landers';
+  import { hasGroundDetail, prepareGroundTexture } from '$lib/three/descent-ground';
   import { page } from '$app/state';
   import { resolveQualitySync } from '$lib/quality/quality-tier';
   import { createAnimateLoop, type AnimateLoop } from '$lib/three/animate-loop';
@@ -291,14 +292,20 @@
   };
 
   // The descent's craft models load on demand (descent-landers.ts); the scene is built once they
-  // are in, or with the Tier 0 silhouettes if the load fails.
+  // are in, or with the Tier 0 silhouettes if the load fails. The ground texture too: the page
+  // starts it in a worker at mission load, and building the scene before it lands computed the
+  // rest on the main thread, the cruise frozen underneath (566 ms, Apollo 11, phone profile).
   let unmounted = false;
   /** The warm-up's outcome (data-warm), for the debug tab and the e2e guard. */
   let warmNote = $state('pending');
   onMount(() => {
     let stop: (() => void) | undefined;
     onWarming?.(true);
-    void preloadDescentModels()
+    const body = mission.body;
+    void Promise.all([
+      preloadDescentModels().catch(() => undefined),
+      hasGroundDetail(body) ? prepareGroundTexture(body) : undefined,
+    ])
       .catch(() => undefined)
       .then(() => {
         if (!unmounted) stop = start();

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import * as THREE from 'three';
 import {
   applyLunarLambert,
@@ -47,6 +47,55 @@ describe('descent ground texture, prepared ahead', () => {
     expect(sameBytes(groundTextureBytes('venus'), reference)).toBe(true);
     await done;
     expect(sameBytes(groundTextureBytes('venus'), reference)).toBe(true);
+  });
+});
+
+// The idle slices did not finish before Apollo 11's descent on a phone profile, and the descent
+// computed the rest in one blocked frame (566 ms, 2026-12-14): where a browser has workers, the
+// bytes now come from one. The stub runs the worker's own code path (groundTextureSteps).
+describe('descent ground texture, from a worker', () => {
+  class StubWorker {
+    static made = 0;
+    static fail = false;
+    terminated = false;
+    onmessage: ((e: { data: unknown }) => void) | null = null;
+    onerror: (() => void) | null = null;
+    constructor() {
+      StubWorker.made++;
+    }
+    postMessage(msg: { body: 'titan' | 'earth' }) {
+      setTimeout(() => {
+        if (StubWorker.fail) this.onerror?.();
+        else
+          this.onmessage?.({
+            data: { body: msg.body, bytes: drain(groundTextureSteps(msg.body)) },
+          });
+      }, 0);
+    }
+    terminate() {
+      this.terminated = true;
+    }
+  }
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('takes the bytes the worker computed, one worker per body', async () => {
+    vi.stubGlobal('Worker', StubWorker);
+    StubWorker.made = 0;
+    const reference = drain(groundTextureSteps('titan'));
+    const a = prepareGroundTexture('titan');
+    expect(prepareGroundTexture('titan')).toBe(a);
+    await a;
+    expect(StubWorker.made).toBe(1);
+    expect(sameBytes(groundTextureBytes('titan'), reference)).toBe(true);
+  });
+
+  it('falls back to the idle slices when the worker fails', async () => {
+    vi.stubGlobal('Worker', StubWorker);
+    StubWorker.fail = true;
+    const reference = drain(groundTextureSteps('earth'));
+    await prepareGroundTexture('earth');
+    StubWorker.fail = false;
+    expect(sameBytes(groundTextureBytes('earth'), reference)).toBe(true);
   });
 });
 

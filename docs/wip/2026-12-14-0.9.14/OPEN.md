@@ -39,9 +39,23 @@ Branch: `tech-debt/0.9.14`, from `origin/main` at `cb8b2c4e404`.
 - Done 2026-12-14 (operator go): a quick SKIP no longer links the cruise's programs while the
   film runs; the clocks hold until the cruise warm-up is done (ADR-106, guard in
   `fly-shader-warmup.spec.ts`).
-- **The descent's open still stalls 367-633 ms** on the phone profile (Apollo 11): the trajectory
-  tube's rebuild (`buildTubeGeometry`) and the descent ground's stamping, plus, on desktop, the
-  act's new WebGL context (`getContext`, 78% of a 700 ms frame). Not shader links.
+- Done 2026-12-14 (operator go): two causes of the descent's open stall.
+  - **Every Moon mission rebuilt both trajectory tubes on every frame.** The tubes' `$effect`
+    called the apsides update, which reads the film's day on a Moon mission. Apollo 11's cruise
+    (prod build, phone profile, 8 s): script 23.8-37.1 ms a frame before, 8.7-13.7 after; 642 tube
+    builds in one load before, 6 after. Guard: `fly-cruise-rebuilds.spec.ts` (93 rebuilds in 3 s
+    before, 0 after), through `__flyTubeBuilds` (ADR-056 hooks).
+  - **The ground texture now comes from a worker** (`src/workers/ground-texture.worker.ts`). Its
+    idle slices did not finish before Apollo 11's descent, which computed the rest in one frame
+    (566 ms, dev). The descent waits for it with its models.
+- **The descent's open still has one ~480 ms frame** on the phone profile (Apollo 11, prod build,
+  4 alternating runs: 483-533 ms, against 417-683 before). Measured on dev: the scene build ~120 ms,
+  then ~300 ms the main thread waits idle. Ruled out by measurement: the WebGL context (made ahead in
+  a pool: 2 ms to take), its first sizing (made ahead: skipped), its first draw (6-9 ms ahead), the
+  shader links (one 4k-character program in that frame, one per frame after). Attaching the spare
+  canvases to the page early made it worse (533-783 ms). Left: the compositor taking a new
+  full-screen canvas on SwiftShader, unconfirmed and unmeasured on a phone. The one-context
+  refactor (ADR-106, alternatives) is the structural fix.
 
 - **Flight films v2** (the HUD changed): the 12 in `~/Videos/orrery-flights/2026-12-04/` and the 18
   other iconic missions, to `~/Videos/orrery-flights/2026-12-12-v2/`, with

@@ -1514,6 +1514,8 @@
   // future part" semantics dropped: the full mission path now stays
   // visible so users can see start + end + curve at all times.
   let outLine: THREE.Mesh | undefined;
+  /** Tube rebuilds since mount, for the test hook (ADR-056). */
+  let tubeBuilds = 0;
   let retLine: THREE.Mesh | undefined;
   // v0.6.3 #228 rewrite: each arc is ONE tube with a custom shader
   // that paints bright/dim per fragment based on uProgress. See the
@@ -1601,8 +1603,16 @@
     outLine.geometry = flyUpdaters.helio.rebuildTubeGeometry(outArc, outRadius);
     retLine.geometry.dispose();
     retLine.geometry = flyUpdaters.helio.rebuildTubeGeometry(retArc, retRadius);
-    flyUpdaters?.helio.apsidesRecompute();
+    tubeBuilds += 1;
     retLine.visible = retArc.length >= 2;
+  });
+
+  // The apsides apart from the tubes: on a Moon mission they are found about the Earth on the
+  // film's day, so this reruns every frame the clock moves. In the effect above it rebuilt both
+  // tubes each such frame too (Apollo 11, ~30 rebuilds of 601 points a second).
+  $effect(() => {
+    void outPts;
+    flyUpdaters?.helio.apsidesRecompute();
   });
 
   // Position the per-mission DEPARTURE + ARRIVAL anchor rings + their
@@ -1942,6 +1952,7 @@
       lastAppliedMissionId: () => lastAppliedMissionId,
       outPtsLength: () => outPts.length,
       outVertexHash: () => outVertexHash,
+      tubeBuilds: () => tubeBuilds,
     }),
   );
 

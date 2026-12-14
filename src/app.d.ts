@@ -65,6 +65,7 @@ declare global {
     __flyArcHash?: () => string | null;
     __fly2DArcHash?: () => string | null;
     __flyMissionId?: () => string | null;
+    __flyTubeBuilds?: () => number;
     __flyJumpToMet?: (met: number) => void;
     __flySetSimDay?: (met: number) => void;
     __flyLaunchT?: (t: number) => void;

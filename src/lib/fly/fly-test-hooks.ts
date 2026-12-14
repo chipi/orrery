@@ -20,6 +20,8 @@ export interface FlyTestHooksContext {
   /** Vertex count of the outbound arc (the hash samples 11 vertices). */
   outPtsLength: () => number;
   outVertexHash: () => string;
+  /** How many times the trajectory tubes were rebuilt since the page mounted. */
+  tubeBuilds?: () => number;
 }
 
 /** Install the hooks on `window`; returns the cleanup that removes them. */
@@ -36,9 +38,13 @@ export function installFlyTestHooks(ctx: FlyTestHooksContext): () => void {
   // Lets a test verify the URL-requested mission is the one rendered: await
   // `__flyMissionId() === 'X'` before reading the hash.
   w.__flyMissionId = () => ctx.lastAppliedMissionId();
+  // A cruise that rebuilds its tubes while it plays (the apsides' day read pulled them into a
+  // per-frame effect, fly-cruise-rebuilds.spec.ts).
+  w.__flyTubeBuilds = () => ctx.tubeBuilds?.() ?? 0;
   return () => {
     delete w.__flyArcHash;
     delete w.__fly2DArcHash;
     delete w.__flyMissionId;
+    delete w.__flyTubeBuilds;
   };
 }

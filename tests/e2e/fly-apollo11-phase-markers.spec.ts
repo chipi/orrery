@@ -248,12 +248,22 @@ test.describe('/fly Apollo 11 — phase markers (GH #107 reference)', () => {
     // is rendered inside the label, deeper than the marker's direct
     // dot span).
     const dots = page.locator('[data-testid="phase-marker"] > .dot');
-    const titles = await dots.evaluateAll((els) => els.map((el) => el.getAttribute('title')));
+    // Read in a frame that has markers: on touch the film plays after PROCEED, and the markers
+    // framed when loadApollo11 returned could be off screen a moment later (0 dots on the first
+    // attempt, landscape docker-e2e, 0fcae55d5d6).
+    let titles: (string | null)[] = [];
+    await expect
+      .poll(
+        async () =>
+          (titles = await dots.evaluateAll((els) => els.map((el) => el.getAttribute('title'))))
+            .length,
+        { timeout: 15_000 },
+      )
+      .toBeGreaterThan(0);
     // Every rendered marker (≤ 8 depending on framing) carries its
     // label as hover-only milestone hint for keyboard / mouse-only
     // users. Empty title would mean a marker rendered without its
     // event label resolved — a real defect.
-    expect(titles.length).toBeGreaterThan(0);
     for (const t of titles) {
       expect(t).toBeTruthy();
       expect(t!.length).toBeGreaterThan(0);

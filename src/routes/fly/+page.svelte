@@ -473,9 +473,12 @@
   let launchT = $state(-T_MINUS_S);
   /** An act is linking its shaders while still hidden (RFC-042): the master clock holds. */
   let actWarming = $state(false);
+  /** The cruise warm-up is still linking: a SKIP before it ends must not start the film. */
+  let cruiseWarming = $state(false);
   /** Links the cruise's programs, hidden objects too, while the opening card is up (RFC-042). */
   let warmCruise: (() => void) | null = null;
   let cruiseWarmedFor: string | null = null;
+  let cruiseRun = 0;
   $effect(() => {
     const id = mission?.id ?? null;
     if (!openingShown || !id || id === cruiseWarmedFor || !warmCruise) return;
@@ -3411,13 +3414,20 @@
       // scene through the composer on the tiers with post-processing, else straight to the canvas,
       // as the cislunar scene always is. No hidden frame: the cruise is on screen under the card.
       const target = quality.postEnabled ? helioHandles.composer.readBuffer : null;
+      // The clocks hold until it ends (ADR-106): a SKIP inside its ~2 s left the rest to link
+      // once the film had started.
+      const run = (cruiseRun += 1);
+      cruiseWarming = mode !== 'off';
       void warmShaders(renderer, scene, camera, { target, mode })
         .then(() =>
           isMoonMission
             ? warmShaders(renderer, cislunarScene, cislunarCamera, { target: null, mode })
             : null,
         )
-        .catch(() => undefined);
+        .catch(() => undefined)
+        .finally(() => {
+          if (run === cruiseRun) cruiseWarming = false;
+        });
     };
     earthriseCam = flyCam;
     // Backflow — component $state a $lib module can't write. DebugPanel "Rendering"
@@ -3696,8 +3706,8 @@
       get isPlaying() {
         return isPlaying;
       },
-      get actWarming() {
-        return actWarming;
+      get shadersWarming() {
+        return actWarming || cruiseWarming;
       },
       set isPlaying(v) {
         isPlaying = v;
@@ -4681,6 +4691,7 @@
        no app-visible UI change. -->
   <div
     data-testid="fly-render-state"
+    data-shaders-warming={actWarming || cruiseWarming}
     data-sc-x={scState.pos.x.toFixed(6)}
     data-sc-z={scState.pos.z.toFixed(6)}
     data-sc-progress={scState.progress.toFixed(4)}

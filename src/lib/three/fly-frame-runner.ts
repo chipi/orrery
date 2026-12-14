@@ -181,8 +181,9 @@ export interface FlyFrameBridge {
   /** The real liftoff (ms, UTC) from the launch log, or null when it has no time of day. */
   readonly launchUtcMs: number | null;
   isPlaying: boolean;
-  /** An act is linking its shaders while still hidden (RFC-042): its clock holds until it shows. */
-  readonly actWarming: boolean;
+  /** Shaders are still linking (RFC-042, ADR-106): an act while hidden, or the cruise after an
+   *  early SKIP. The clocks hold until they are done. */
+  readonly shadersWarming: boolean;
   launchSpeed: number;
   launchT: number;
   milestoneScreens: MilestoneRender[];
@@ -1153,7 +1154,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // Master clock — ascent phase: advance the launch MET (LaunchScene is
     // clock-driven, externalClock=true). At the seam LaunchScene's own loop
     // fires the orbit-reached warp → onComplete flips showLaunch off.
-    if (bridge.showLaunch && bridge.isPlaying && !bridge.actWarming) {
+    if (bridge.showLaunch && bridge.isPlaying && !bridge.shadersWarming) {
       const pc = bridge.launchPlayClock;
       if (pc) {
         bridge.launchT = Math.min(
@@ -1173,7 +1174,12 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // Master clock — descent phase: advance the EDL time (DescentScene is
     // clock-driven, externalClock=true). At touchdown DescentScene's own
     // loop fires the surface handoff → handleTouchdown navigates away.
-    if (bridge.showDescent && bridge.isPlaying && !bridge.actWarming && bridge.descentPlayClock) {
+    if (
+      bridge.showDescent &&
+      bridge.isPlaying &&
+      !bridge.shadersWarming &&
+      bridge.descentPlayClock
+    ) {
       bridge.descentT = bridge.descentPlayClock.advance(bridge.descentT, dt, bridge.descentSpeed);
     } else if (bridge.showDescent && bridge.isPlaying) {
       // Earth re-entry: the 1-DOF shallow-corridor model yields a long path
@@ -1198,7 +1204,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     if (
       bridge.showCoast &&
       bridge.isPlaying &&
-      !bridge.actWarming &&
+      !bridge.shadersWarming &&
       bridge.coastDurationDays > 0
     ) {
       const COAST_PLAY_S = 22;
@@ -1235,6 +1241,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     }
     if (
       bridge.isPlaying &&
+      !bridge.shadersWarming &&
       now >= bridge.launchDwellUntil &&
       !cinematicFreeze &&
       !bridge.showLaunch &&

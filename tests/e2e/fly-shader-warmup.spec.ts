@@ -57,3 +57,49 @@ for (const mission of ['apollo11', 'curiosity']) {
     await expectNoLinksInView(page);
   });
 }
+
+test('a SKIP before the cruise warm-up ends holds the film until it has linked (Voyager 1)', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  // ADR-106: the cruise links its programs while the opening card is up, about 2 s on SwiftShader.
+  // A SKIP inside that window started the film with programs still to link, all in its first
+  // frame (~1 s on the desktop profile). The clocks now hold while the warm-up runs; every
+  // cruise-canvas link after the tap must come while the page says it is holding.
+  await page.addInitScript(() => {
+    const held: boolean[] = [];
+    (window as unknown as { __cruiseLinksHeld: boolean[] }).__cruiseLinksHeld = held;
+    for (const proto of [WebGLRenderingContext.prototype, WebGL2RenderingContext.prototype]) {
+      const link = proto.linkProgram;
+      proto.linkProgram = function (this: WebGLRenderingContext, p: WebGLProgram) {
+        const c = this.canvas as HTMLCanvasElement;
+        const tapped = (window as unknown as { __skipped?: boolean }).__skipped;
+        if (tapped && c.isConnected && !c.closest?.('[data-testid$="-scene"]')) {
+          const rs = document.querySelector<HTMLElement>('[data-testid="fly-render-state"]');
+          held.push(rs?.dataset.shadersWarming === 'true');
+        }
+        return link.call(this, p);
+      };
+    }
+  });
+  await page.goto('/fly?mission=voyager-1');
+  await page.waitForFunction(
+    () =>
+      (window as unknown as { __flyMissionId?: () => string }).__flyMissionId?.() === 'voyager-1',
+  );
+  const skip = page.getByTestId('fly-opening-skip');
+  await expect(skip).toBeVisible({ timeout: 30_000 });
+  const day = () =>
+    page
+      .getByTestId('fly-render-state')
+      .evaluate((el) => Number((el as HTMLElement).dataset.simDay));
+  const start = await day();
+  await page.evaluate(() => ((window as unknown as { __skipped: boolean }).__skipped = true));
+  await skip.click();
+  await expect.poll(day, { timeout: 30_000 }).not.toBe(start);
+  await page.waitForTimeout(5_000);
+  const held = await page.evaluate(
+    () => (window as unknown as { __cruiseLinksHeld: boolean[] }).__cruiseLinksHeld,
+  );
+  expect(held.filter((h) => !h).length, 'cruise links while the film ran').toBe(0);
+});

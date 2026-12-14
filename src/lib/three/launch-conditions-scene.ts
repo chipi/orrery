@@ -34,6 +34,7 @@ import { puffTexture } from './smoke-texture';
 import { SeparationBurst } from './separation-burst';
 import { buildPad, type PadBuild } from './launch-pads';
 import { genericPadSpec, type PadSpec } from '$lib/launches/pad-family';
+import { TEXTURE_2D } from './texture-canvas';
 
 const R_EARTH_KM = 6371;
 
@@ -170,7 +171,7 @@ function sunVector(c: LaunchConditions): THREE.Vector3 {
 function radialTexture(hard: number, size = 128): THREE.CanvasTexture {
   const cv = document.createElement('canvas');
   cv.width = cv.height = size;
-  const ctx = cv.getContext('2d')!;
+  const ctx = cv.getContext('2d', TEXTURE_2D)!;
   const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
   g.addColorStop(0, 'rgba(255,255,255,1)');
   g.addColorStop(0.15 + hard * 0.35, `rgba(255,255,255,${0.75 - hard * 0.2})`);
@@ -186,7 +187,7 @@ function radialTexture(hard: number, size = 128): THREE.CanvasTexture {
 function softGlowTexture(size = 128): THREE.CanvasTexture {
   const cv = document.createElement('canvas');
   cv.width = cv.height = size;
-  const ctx = cv.getContext('2d')!;
+  const ctx = cv.getContext('2d', TEXTURE_2D)!;
   const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
   for (const [s, a] of [
     [0, 1],

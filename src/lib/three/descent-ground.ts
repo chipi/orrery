@@ -16,6 +16,7 @@ import {
   rng,
   type GroundBody,
 } from './descent-ground-bytes';
+import { TEXTURE_2D } from './texture-canvas';
 
 export { groundTextureSteps, hasGroundDetail, type GroundBody };
 
@@ -108,7 +109,7 @@ export function makeGroundTexture(body: GroundBody): THREE.Texture | null {
   const data = groundTextureBytes(body);
   const cv = document.createElement('canvas');
   cv.width = cv.height = N;
-  const ctx = cv.getContext('2d');
+  const ctx = cv.getContext('2d', TEXTURE_2D);
   if (!ctx) return null;
   const img = ctx.createImageData(N, N);
   img.data.set(data);

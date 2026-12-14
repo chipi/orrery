@@ -48,14 +48,19 @@ Branch: `tech-debt/0.9.14`, from `origin/main` at `cb8b2c4e404`.
   - **The ground texture now comes from a worker** (`src/workers/ground-texture.worker.ts`). Its
     idle slices did not finish before Apollo 11's descent, which computed the rest in one frame
     (566 ms, dev). The descent waits for it with its models.
-- **The descent's open still has one ~480 ms frame** on the phone profile (Apollo 11, prod build,
-  4 alternating runs: 483-533 ms, against 417-683 before). Measured on dev: the scene build ~120 ms,
-  then ~300 ms the main thread waits idle. Ruled out by measurement: the WebGL context (made ahead in
-  a pool: 2 ms to take), its first sizing (made ahead: skipped), its first draw (6-9 ms ahead), the
-  shader links (one 4k-character program in that frame, one per frame after). Attaching the spare
-  canvases to the page early made it worse (533-783 ms). Left: the compositor taking a new
-  full-screen canvas on SwiftShader, unconfirmed and unmeasured on a phone. The one-context
-  refactor (ADR-106, alternatives) is the structural fix.
+  - **The acts' texture canvases stay in CPU memory** (`TEXTURE_2D`, `willReadFrequently`; 43
+    calls in 26 files under `src/lib/three`, guarded by `texture-canvas.test.ts`). The descent's
+    remaining ~480 ms frame was its main thread waiting on the GPU process, which spent 350 ms
+    writing the pixels of its 2D canvases on their first upload (Chromium trace; the WebGL context,
+    its sizing, first draw and links were ruled out earlier, and a context pool was reverted). Prod
+    build, phone profile, 3 runs, worst frame: descent open 450-483 ms -> 167-250 ms; STS-1 launch
+    1,083-1,100 ms -> 700-983 ms. Not measured: a real phone; whether the pixels change (the
+    software 2D path draws the same gradients and image data; not diffed).
+- **Still open on act opens:** the launch's ~0.7-1.0 s (scene build and `getContext` in
+  `LaunchScene`'s mount, ADR-106); coast, deploy/docking, return and winged return unmeasured; the
+  beat views (balloon, moon pass, narrow-angle) link in view on first show (advisor review
+  2026-12-14). The phone measurement in the FLY debug tab decides between a persistent act
+  renderer and the one-context refactor.
 
 - **Flight films v2** (the HUD changed): the 12 in `~/Videos/orrery-flights/2026-12-04/` and the 18
   other iconic missions, to `~/Videos/orrery-flights/2026-12-12-v2/`, with

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { buildSaturnRings } from './fly-helio-rings';
 import type { PassMoon, PassPlanet, PassSmallBody } from '$lib/fly/flight-beats';
 import { rockGeometry } from './fly-rock';
+import { TEXTURE_2D } from './texture-canvas';
 
 /**
  * The in-orbit beats of Galileo, Cassini and Juno (flight-beats.ts, sights `moon_pass` and
@@ -73,7 +74,7 @@ function softDisc(): THREE.Texture | null {
   if (typeof document === 'undefined') return null;
   const c = document.createElement('canvas');
   c.width = c.height = 128;
-  const g = c.getContext('2d');
+  const g = c.getContext('2d', TEXTURE_2D);
   if (!g) return null;
   const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   grad.addColorStop(0, 'rgba(255,255,255,1)');

@@ -38,6 +38,7 @@ import {
   type L2OrbitKind,
   type OrbitSize,
 } from '$lib/orbital/l2-transfer';
+import { TEXTURE_2D } from './texture-canvas';
 
 const R_EARTH_KM = 6371;
 const R_MOON_KM = 1737;
@@ -107,7 +108,7 @@ function labelSprite(text: string, color: string): THREE.Sprite {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 64;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', TEXTURE_2D);
   if (ctx) {
     ctx.font = "bold 28px 'Space Mono', monospace";
     ctx.textBaseline = 'middle';
@@ -138,7 +139,7 @@ function labelSprite(text: string, color: string): THREE.Sprite {
 function dotSprite(color: number, size: number): THREE.Sprite {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 64;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', TEXTURE_2D);
   if (ctx) {
     const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
     g.addColorStop(0, 'rgba(255,255,255,1)');
@@ -168,7 +169,7 @@ function dotSprite(color: number, size: number): THREE.Sprite {
 function diamondSprite(color: number, size: number): THREE.Sprite {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 64;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', TEXTURE_2D);
   if (ctx) {
     ctx.translate(32, 32);
     ctx.rotate(Math.PI / 4);

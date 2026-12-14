@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 /**
  * Sun lens flare — wave 2/3 polish #10. A cluster of additive-blend
@@ -130,7 +131,7 @@ function buildGhostTexture(color: string): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = SIZE;
   canvas.height = SIZE;
-  const ctx = canvas.getContext('2d')!;
+  const ctx = canvas.getContext('2d', TEXTURE_2D)!;
   const cx = SIZE / 2;
   const cy = SIZE / 2;
   const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, SIZE / 2);

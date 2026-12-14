@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 /**
  * Vega 1's balloon beat (flight-beats.ts, sight `balloon`): its own small scene in metres, drawn
@@ -29,7 +30,7 @@ function deckTexture(): THREE.Texture | null {
   const cv = document.createElement('canvas');
   cv.width = W;
   cv.height = H;
-  const ctx = cv.getContext('2d');
+  const ctx = cv.getContext('2d', TEXTURE_2D);
   if (!ctx) return null;
   const img = ctx.createImageData(W, H);
   let seed = 977;

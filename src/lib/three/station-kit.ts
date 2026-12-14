@@ -7,6 +7,7 @@
  */
 import * as THREE from 'three';
 import { mergeStatic } from './merge-static';
+import { TEXTURE_2D } from './texture-canvas';
 
 export const mat = (color: number, metalness = 0.1, roughness = 0.7) =>
   new THREE.MeshStandardMaterial({ color, metalness, roughness });
@@ -30,7 +31,7 @@ function cells(base: string, line: string, spine: string): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = 64;
   c.height = 256;
-  const ctx = c.getContext('2d')!;
+  const ctx = c.getContext('2d', TEXTURE_2D)!;
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, 64, 256);
   ctx.strokeStyle = line;

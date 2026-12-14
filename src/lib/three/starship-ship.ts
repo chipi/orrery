@@ -12,6 +12,7 @@
  */
 import * as THREE from 'three';
 import { heroDark } from './hero-materials';
+import { TEXTURE_2D } from './texture-canvas';
 
 /** Body radius: 9 m over 50.3 m. */
 export const SHIP_R = 9 / 50.3 / 2;
@@ -51,7 +52,7 @@ function hexTileTexture(): THREE.Texture | null {
   if (typeof document === 'undefined') return null;
   const c = document.createElement('canvas');
   c.width = c.height = 128;
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d', TEXTURE_2D);
   if (!ctx) return null;
   ctx.fillStyle = '#16181c';
   ctx.fillRect(0, 0, 128, 128);

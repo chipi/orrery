@@ -1,11 +1,12 @@
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 /** A lumpy cloud-puff texture: several overlapping soft discs, so smoke reads as billows. */
 export function puffTexture(): THREE.CanvasTexture {
   const size = 128;
   const cv = document.createElement('canvas');
   cv.width = cv.height = size;
-  const ctx = cv.getContext('2d')!;
+  const ctx = cv.getContext('2d', TEXTURE_2D)!;
   let seed = 12345;
   const rnd = (): number => {
     seed = (seed * 1664525 + 1013904223) >>> 0;

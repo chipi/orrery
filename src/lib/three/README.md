@@ -141,6 +141,11 @@ only — never for user-facing routes.
 - **Don't subclass Three.js classes.** Compose via the factories +
   user-data tags instead. Subclassing fights tree-shaking + makes
   disposal walks harder.
+- **A 2D canvas that is only a texture source takes `getContext('2d', TEXTURE_2D)`**
+  (`texture-canvas.ts`), so it stays in CPU memory. A GPU-backed one has its pixels written in
+  the GPU process when its texture is first uploaded, and that froze the acts' opening frames
+  (ADR-106). Only a canvas drawn on the page (the 2D map views, `c2`) leaves it out;
+  `texture-canvas.test.ts` checks every call in this folder.
 
 ## Adding a new factory
 

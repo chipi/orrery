@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 /**
  * `/fly` cislunar mission-overlay builders (RFC-036 WS-B/B3 · #441).
@@ -166,7 +167,7 @@ export function buildCislunarSpacecraftSprite(): CislunarSpacecraftSprite {
   cisScCanvas.width = CIS_GLYPH_PX;
   cisScCanvas.height = CIS_GLYPH_PX;
   {
-    const tctx = cisScCanvas.getContext('2d')!;
+    const tctx = cisScCanvas.getContext('2d', TEXTURE_2D)!;
     tctx.clearRect(0, 0, CIS_GLYPH_PX, CIS_GLYPH_PX);
     const cx = CIS_GLYPH_PX / 2;
     const cy = CIS_GLYPH_PX / 2;
@@ -232,7 +233,7 @@ export function buildAnnotationSprite(
   const canvas = document.createElement('canvas');
   canvas.width = 256;
   canvas.height = 96;
-  const ctx2 = canvas.getContext('2d');
+  const ctx2 = canvas.getContext('2d', TEXTURE_2D);
   if (ctx2) {
     ctx2.clearRect(0, 0, canvas.width, canvas.height);
     ctx2.shadowColor = 'rgba(0,0,0,0.9)';

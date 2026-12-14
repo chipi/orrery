@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 /**
  * "Hero-level" PBR material + environment toolkit (Tier B render upgrade).
@@ -90,7 +91,7 @@ export function solarCellTexture(): THREE.Texture {
   const s = 256;
   const c = document.createElement('canvas');
   c.width = c.height = s;
-  const ctx = c.getContext('2d')!;
+  const ctx = c.getContext('2d', TEXTURE_2D)!;
   ctx.fillStyle = '#16233f';
   ctx.fillRect(0, 0, s, s);
   const n = 12;
@@ -131,7 +132,7 @@ function foilRoughnessTexture(): THREE.Texture {
   const s = 128;
   const c = document.createElement('canvas');
   c.width = c.height = s;
-  const ctx = c.getContext('2d')!;
+  const ctx = c.getContext('2d', TEXTURE_2D)!;
   const img = ctx.createImageData(s, s);
   for (let i = 0; i < s * s; i++) {
     // value-noise-ish: mix a couple of hashed frequencies. Keep the range

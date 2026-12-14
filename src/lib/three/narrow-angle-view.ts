@@ -6,6 +6,7 @@
  * streaks in PIA00452 do.
  */
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 /** The render layer of the narrow-angle view; nothing else in the helio scene uses it. */
 export const NARROW_ANGLE_LAYER = 7;
@@ -30,7 +31,7 @@ function bandTexture(): THREE.Texture {
   const c = document.createElement('canvas');
   c.width = 256;
   c.height = 64;
-  const g = c.getContext('2d')!;
+  const g = c.getContext('2d', TEXTURE_2D)!;
   const across = g.createLinearGradient(0, 0, 0, 64);
   across.addColorStop(0, 'rgba(0,0,0,0)');
   across.addColorStop(0.5, 'rgba(255,255,255,1)');

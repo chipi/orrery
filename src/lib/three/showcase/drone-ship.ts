@@ -12,6 +12,7 @@
  * pod positions and sizes; all colours and the blast-wall height.
  */
 import * as THREE from 'three';
+import { TEXTURE_2D } from '../texture-canvas';
 
 export const DECK_LENGTH_M = 91;
 export const DECK_WIDTH_M = 52;
@@ -165,7 +166,7 @@ function rippleNormalMap(): THREE.Texture | null {
   const N = 256;
   const cv = document.createElement('canvas');
   cv.width = cv.height = N;
-  const ctx = cv.getContext('2d');
+  const ctx = cv.getContext('2d', TEXTURE_2D);
   if (!ctx) return null;
   const img = ctx.createImageData(N, N);
   const T = Math.PI * 2;

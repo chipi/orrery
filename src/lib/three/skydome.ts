@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 /**
  * Procedural skydome — wave 2/3 polish #9. A large inverted SphereGeometry
@@ -55,7 +56,7 @@ function buildSkydomeTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = TEX_W;
   canvas.height = TEX_H;
-  const ctx = canvas.getContext('2d')!;
+  const ctx = canvas.getContext('2d', TEXTURE_2D)!;
 
   // Base — near-black with a deep blue/violet bias.
   ctx.fillStyle = '#020310';

@@ -130,6 +130,7 @@ import { coastDockDue } from '$lib/fly/coast-dock';
 import { hideDiagramLines } from '$lib/three/hero-clean-frame';
 import type { FlyUpdaters } from '$lib/three/fly-updaters';
 import type { createFlySceneHost } from '$lib/three/fly-scene-host';
+import { TEXTURE_2D } from './texture-canvas';
 
 /**
  * `/fly` per-frame runner (RFC-036 WS-B/1b — scene-host teardown).
@@ -491,7 +492,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       map: (() => {
         const c = document.createElement('canvas');
         c.width = c.height = 64;
-        const g = c.getContext('2d')!;
+        const g = c.getContext('2d', TEXTURE_2D)!;
         const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
         grad.addColorStop(0, 'rgba(255,250,235,1)');
         grad.addColorStop(0.35, 'rgba(255,200,120,0.75)');

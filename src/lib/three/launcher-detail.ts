@@ -11,6 +11,7 @@
 import * as THREE from 'three';
 import { heroMetal, heroDark, heroWhite } from './hero-materials';
 import type { EngineArrangement } from '$lib/physics/propulsion/launcher-engines';
+import { TEXTURE_2D } from './texture-canvas';
 
 // ── Materials per agency "character" ───────────────────────────────────────
 // SpaceX = bare shiny stainless; NASA/most = white MLI + brushed metal frames;
@@ -53,7 +54,7 @@ export function stringerRoughness(repeat = 80): THREE.Texture {
     const c = document.createElement('canvas');
     c.width = w;
     c.height = h;
-    const x = c.getContext('2d')!;
+    const x = c.getContext('2d', TEXTURE_2D)!;
     const img = x.createImageData(w, h);
     for (let i = 0; i < w * h; i++) {
       const px = i % w;
@@ -385,7 +386,7 @@ export function livery(opts: LiveryOptions): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
-  const x = c.getContext('2d')!;
+  const x = c.getContext('2d', TEXTURE_2D)!;
   x.fillStyle = opts.base ?? '#eef1f5';
   x.fillRect(0, 0, w, h);
   const cx = 0.25 * w; // camera-facing column

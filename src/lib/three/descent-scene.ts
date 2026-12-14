@@ -51,6 +51,7 @@ import { buildDescentModel } from '$lib/three/descent-models';
 import { buildSmallBody, type SmallBodyId } from '$lib/three/small-body-shapes';
 import type { FlightPhaseScene, ForceKey } from '$lib/three/flight-phase-scene';
 import { blueMoonRcs } from './showcase/blue-moon-mk2';
+import { TEXTURE_2D } from './texture-canvas';
 
 /** Body mean radius (km, scene units). */
 const SMALL_BODIES = new Set<DescentBody>(['comet_67p', 'itokawa', 'ryugu', 'bennu', 'eros']);
@@ -794,7 +795,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   const glowTex = (() => {
     const c = document.createElement('canvas');
     c.width = c.height = 128;
-    const g = c.getContext('2d');
+    const g = c.getContext('2d', TEXTURE_2D);
     if (g) {
       const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
       grad.addColorStop(0, 'rgba(255,255,255,1)');
@@ -826,7 +827,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     const c = document.createElement('canvas');
     c.width = 64;
     c.height = 256;
-    const g = c.getContext('2d');
+    const g = c.getContext('2d', TEXTURE_2D);
     if (g) {
       const img = g.createImageData(64, 256);
       for (let y = 0; y < 256; y++) {
@@ -885,7 +886,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   const dustTex = (() => {
     const c = document.createElement('canvas');
     c.width = c.height = 128;
-    const g = c.getContext('2d');
+    const g = c.getContext('2d', TEXTURE_2D);
     if (g) {
       const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
       grad.addColorStop(0, 'rgba(255,255,255,1)');

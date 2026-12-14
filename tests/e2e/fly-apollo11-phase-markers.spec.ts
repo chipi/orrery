@@ -227,8 +227,10 @@ test.describe('/fly Apollo 11 — phase markers (GH #107 reference)', () => {
     // asserting the mission-name (mobile-landscape guard).
     await expandFlyHud(page);
     await expect(page.locator('[data-testid="mission-name"]')).toBeVisible({ timeout: 10_000 });
+    // The same wait as loadApollo11: after the touch PROCEED the departure shot mounts no marker
+    // for ~10 s locally and longer on the CI runner (10 s failed once on main, landscape, 0.9.13).
     await expect(page.locator('[data-testid="phase-markers-overlay"]')).toBeVisible({
-      timeout: 10_000,
+      timeout: 30_000,
     });
     const count = await page
       .locator('[data-testid="phase-markers-overlay"]')

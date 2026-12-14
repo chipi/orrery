@@ -36,6 +36,15 @@ Branch: `tech-debt/0.9.14`, from `origin/main` at `cb8b2c4e404`.
 
 ## /fly
 
+- **A quick SKIP links the cruise's programs in view** (found 2026-12-14, ADR-106 simulation): the
+  cruise warm-up runs while the opening card is up and takes about 2 s on SwiftShader; a SKIP
+  before it finishes starts the film with 11 programs still to link (Voyager 1, desktop profile,
+  worst frame ~1 s). Fix to decide: hold the film start until the warm-up resolves (as the acts'
+  `actWarming` does), or keep SKIP until it is done.
+- **The descent's open still stalls 367-633 ms** on the phone profile (Apollo 11): the trajectory
+  tube's rebuild (`buildTubeGeometry`) and the descent ground's stamping, plus, on desktop, the
+  act's new WebGL context (`getContext`, 78% of a 700 ms frame). Not shader links.
+
 - **Flight films v2** (the HUD changed): the 12 in `~/Videos/orrery-flights/2026-12-04/` and the 18
   other iconic missions, to `~/Videos/orrery-flights/2026-12-12-v2/`, with
   `scripts/record-flights.mjs <outDir> --iconic`. Needs a working GPU: this machine's has no

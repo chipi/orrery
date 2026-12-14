@@ -106,3 +106,4 @@
 | ADR-103 | Salyut 7: one dated model in metres, two parts (the station and Kosmos 1686) and Soyuz T-14, as the /salyut-7 station page; its timeline is the launch, ten crews and Kosmos 1686 | Accepted | Dec 2026 |
 | ADR-104 | The Apollo CMC's closed-loop entry guidance (a port of the Colossus entry steering) flies the nine lunar returns; the constant-bank solve stays for the other guided entries | Accepted | Dec 2026 |
 | ADR-105 | Skip entries: Artemis I and Chang'e 5 and 6 come home on the CMC port, named as Orion's PredGuid and Chang'e's skip phases, on declared aerodynamics inside sourced bounds | Accepted | Dec 2026 |
+| ADR-106 | Shader warm-up: no shader program links while a /fly scene is in view; `warmShaders` (issue, force, one hidden frame; sliced or parallel by capability), acts revealed after it, a link-counting guard spec (closes RFC-042) | Accepted | Dec 2026 |

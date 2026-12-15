@@ -170,6 +170,41 @@ on mission apply; no visible change except the corrected pad light. (2) The desk
 landscape, RTL. Separately: the Lab silhouettes (the three missing kinds `probe`, `probe-burn`,
 `aeroshell`; a canvas port: the SVG strokes vanish at 32 px cells; every Lab map's strip).
 
+## 8. Still open after the audit (planned 2026-12-15, operator: "plan the items still open")
+
+Run next to step 4 (research goes to background science reviewers; nothing here blocks the
+drawing work). Order is by what the wall depends on.
+
+1. **Per-event time precision (blocks the wall's UTC column).** The ADR that folds the two event
+   layers into one list with a source per event, brought forward from "later" into step 6. It adds
+   `time_precision` (`second` | `minute` | `day` | `pre-launch`) and `source` per event, and says
+   what a mission without a launch instant shows (Apollo 1). The wall prints the date alone for
+   `day`, a T-minus for `pre-launch`, "—" with no instant. The data rows: OTV and Salyut 7 rows to
+   `day`, Gemini 6A's pad shutdown to `pre-launch` with its real offset, Apollo 1's rows without a
+   launch time. validate-data: every new or edited event carries a source.
+2. **The other 124 missions' overlay events.** The audit covered the 51 Earth missions only; the
+   Moon, Mars, outer-planet, L1/L2 and Sun missions' editorial events carry no source either. Same
+   method per destination batch (sheet → science reviewer → fixes → retranslation → graded sample),
+   on the gateway key. Size first: event count per batch from `data-sheet/events.csv` and the
+   tokens of one batch, before the rest.
+3. **The audit's unverified claims**, one reviewer pass aimed at primary sources (NASA SP history
+   volumes, NSSDCA, Siddiqi's *Challenge to Apollo*, spacefacts): Vostok 3 launch 08:24 vs 08:30;
+   Vostok 2 sleep MET; Voskhod 1 Khrushchev call time; Voskhod 2 rescue MET and the orbit conflict;
+   Aurora 7 orbit; Gemini 12 Agena docking; Apollo 1 "CREW LOST" at 1e-7; OTV apogees (classified:
+   mark unverified or drop the figure); OTV-7 aerobraking (Oct 2024); Buran figures. A claim
+   without a source is reworded to what the source says, or dropped.
+4. **Vostok 3/4 and 5/6 close approaches.** Same pass: a sourced time adds the event; none, and it
+   stays out (the Vostok 4 rule).
+5. **MMX and Roman** are ACTIVE with departure dates (2026-10-19, 2026-08-30) and no launch entry,
+   so /fly has no launch time for them. Source each launch (agency pages); add the entry, or set the
+   status back if it has not flown.
+6. **`translate-alt-text.mjs`** uses the Message Batches API, which the gateway does not serve. Move
+   it to live calls through `translationClient` with a concurrency pool, like `retranslate-fields`.
+   Pilot on one locale before anything else runs.
+
+Not planned (decided): the graders' name-script MINORs (native forms accepted); the CodeQL "too many
+changed files" warning (PR size, no finding).
+
 ## After the wall (operator idea, 2026-12-15)
 
 The opening screen previews the flight plan. That screen is already crowded, so this starts with

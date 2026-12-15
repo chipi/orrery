@@ -57,6 +57,7 @@ async function canvasData(page: Page) {
     return {
       body: c.dataset.body2d ?? null,
       moon: c.dataset.moon2d ?? null,
+      flybys: c.dataset.flyby2d ?? null,
       scale: Number(c.dataset.scale2d),
       extent: Number(c.dataset.extent2d),
       w: c.width,
@@ -114,6 +115,17 @@ test.describe('/fly — 2D view draws and fits the destination', () => {
     await page.waitForTimeout(1500);
     const s = await canvasData(page);
     expect(s.extent * s.scale).toBeLessThanOrEqual(0.86 * (Math.min(s.w, s.h) / 2));
+  });
+});
+
+test.describe('/fly — 2D view draws the bodies a path flies past (B1)', () => {
+  test.describe.configure({ timeout: 90_000 });
+  test('Voyager 2 draws Jupiter, Saturn and Uranus besides Neptune', async ({ page, isMobile }) => {
+    await open2d(page, '/fly?mission=voyager-2', isMobile);
+    await expect
+      .poll(async () => (await canvasData(page)).flybys, { timeout: 15_000 })
+      .toBe('jupiter,saturn,uranus');
+    expect((await canvasData(page)).body).toBe('neptune');
   });
 });
 

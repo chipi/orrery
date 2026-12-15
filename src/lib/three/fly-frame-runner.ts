@@ -121,6 +121,7 @@ import type { ShotKind } from '$lib/orbital/flyby-shots';
 import type { FlightPhaseEvent } from '$lib/fly/flight-phase-controller';
 import type { DescentDue } from '$lib/fly/return-profile';
 import type { LoadedMission } from '$lib/fly-mission-apply';
+import { flybyBodyIds } from '$lib/fly-mission-apply';
 import type { createCinematicBeatState } from '$lib/fly-cinematic-beats';
 import type { resolveQualitySync } from '$lib/quality/quality-tier';
 import type { attachFrameMonitor } from '$lib/quality/frame-monitor';
@@ -534,6 +535,9 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   // Helio 2D scale (px per AU), eased toward the fit of the destination / trajectory.
   let fit2dScale = 0;
   let fit2dLastMs = 0;
+  // The bodies the path flies past, worked out once per mission.
+  let flybys2dFor: LoadedMission | null = null;
+  let flybys2d: DestinationId[] = [];
   // The moon currently highlighted in the 3D helio scene.
   let highlightedMoon: MoonMissionDestId | null = null;
 
@@ -557,18 +561,25 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
 
     const cx = W / 2;
     const cy = H / 2;
-    // Active destination (and the named moon of a planetary-moon flight). Earth is the origin
-    // and always drawn; no other planet is.
+    // Active destination (and the named moon of a planetary-moon flight), plus the bodies the
+    // path flies past. Earth is the origin and always drawn; no other planet is.
+    if (flybys2dFor !== bridge.mission) {
+      flybys2dFor = bridge.mission;
+      flybys2d = flybyBodyIds(bridge.mission);
+    }
     const targets = select2dTargets(
       bridge.activeDestination,
       bridge.mission.targetMoon ?? null,
       !!bridge.mission.sunTarget,
+      flybys2d,
     );
     let BASE_SCALE_2D = Math.min(W, H) / 4;
     if (!bridge.isMoonMission) {
-      // Fit the destination's orbit or the trajectory, whichever reaches farther (G-11a).
+      // Fit the destination's and flyby bodies' orbits or the trajectory, whichever reaches
+      // farther (G-11a).
       const extentAu = Math.max(
         targets.bodyId ? destExtentAu(targets.bodyId) : 0,
+        ...targets.flybyIds.map(destExtentAu),
         pointsExtentAu(bridge.outPts, bridge.retPts),
       );
       const nowMs = performance.now();
@@ -580,11 +591,13 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       // What the canvas drew, for the e2e (fly-visuals.spec.ts); the canvas has no DOM text.
       c2.dataset.body2d = targets.bodyId ?? '';
       c2.dataset.moon2d = targets.moonId ?? '';
+      c2.dataset.flyby2d = targets.flybyIds.join(',');
       c2.dataset.scale2d = fit2dScale.toFixed(3);
       c2.dataset.extent2d = extentAu.toFixed(3);
     } else {
       c2.dataset.body2d = 'moon';
       c2.dataset.moon2d = '';
+      c2.dataset.flyby2d = '';
       c2.dataset.scale2d = '';
       c2.dataset.extent2d = '';
     }
@@ -623,6 +636,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       };
       ringOf(EARTH_ORBIT_PATH);
       if (targets.bodyId) ringOf(destOrbitPath(targets.bodyId));
+      for (const id of targets.flybyIds) ringOf(destOrbitPath(id));
 
       const sg = ctx2.createRadialGradient(cx, cy, 0, cx, cy, 30);
       sg.addColorStop(0, 'rgba(255,228,130,0.4)');
@@ -937,14 +951,13 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       ctx2.fillStyle = '#4b9cd3'; // a3-keep: trajectory phase / Earth identity colour, palette review at the end
       ctx2.fill();
       ctx2.fillText(m.nav_earth(), ex + 9, ey + 3);
-      // Live destination — halo + disc in its identity colour, the label beside it. A
-      // planetary-moon flight draws the host plus the named moon on a short ring.
-      if (targets.bodyId) {
-        const bLive = destinationPos(bridge.simDay, targets.bodyId);
-        const bx = ptX(bLive.x);
-        const by = ptZ(bLive.z);
-        const bRgb = hexToRgb(DESTINATION_LABEL_COLORS[targets.bodyId]);
-        const discR = Math.min(9, Math.max(3.5, 2 + (DEST_STYLE[targets.bodyId]?.size ?? 1)));
+      // A live body: halo + disc in its identity colour, at its position on this day.
+      const bodyDisc = (id: DestinationId) => {
+        const live = destinationPos(bridge.simDay, id);
+        const bx = ptX(live.x);
+        const by = ptZ(live.z);
+        const bRgb = hexToRgb(DESTINATION_LABEL_COLORS[id]);
+        const discR = Math.min(9, Math.max(3.5, 2 + (DEST_STYLE[id]?.size ?? 1)));
         const bg = ctx2.createRadialGradient(bx, by, 0, bx, by, discR + 8);
         bg.addColorStop(0, rgba(bRgb, 0.6));
         bg.addColorStop(1, rgba(bRgb, 0));
@@ -957,6 +970,17 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         ctx2.fillStyle = rgba(bRgb, 1);
         ctx2.fill();
         ctx2.fillStyle = FLY_2D_STYLE.label.color;
+        return { bx, by, discR };
+      };
+      // The flyby bodies, each labelled beside its disc.
+      for (const id of targets.flybyIds) {
+        const { bx, by, discR } = bodyDisc(id);
+        ctx2.fillText(destinationLabel(id), bx + discR + 5, by + 3);
+      }
+      // The destination, the label beside it. A planetary-moon flight draws the host plus the
+      // named moon on a short ring.
+      if (targets.bodyId) {
+        const { bx, by, discR } = bodyDisc(targets.bodyId);
         if (targets.moonId) {
           const ringR = discR + 14;
           ctx2.beginPath();

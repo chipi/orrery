@@ -7,6 +7,7 @@ import {
   FLYBY_OFFSET_FRACTION,
   flyDestinationOf,
   flyHudTargetAt,
+  flybyBodyIds,
   flyPathDays,
   landingDay,
   orbitInsertionDay,
@@ -901,6 +902,28 @@ describe('a sample return stays at its target until it leaves', () => {
     expect(flyHudTargetAt(await load('comet/giotto'), 2000)).toBe('halley');
     // a mission whose path ends at its target is unchanged
     expect(flyHudTargetAt(await load('saturn/cassini'), 3000)).toBe('saturn');
+  });
+
+  it('FROM TARGET reads the English label in a translated locale', async () => {
+    const vega = await load('venus/vega-1');
+    const translated = {
+      ...vega,
+      flight: {
+        ...vega.flight!,
+        events: vega.flight!.events!.map((e) => ({ ...e, label_en: e.label, label: 'Vorbeiflug' })),
+      },
+    };
+    expect(flyHudTargetAt(translated, 300)).toBe('halley');
+  });
+
+  it('flybyBodyIds: the bodies a path passes, in MET order, once each (B1)', async () => {
+    expect(flybyBodyIds(await load('neptune/voyager-2'))).toEqual([
+      'jupiter',
+      'saturn',
+      'uranus',
+      'neptune',
+    ]);
+    expect(flybyBodyIds({})).toEqual([]);
   });
 
   it('a round trip whose record names no departure keeps its return from the arrival', () => {

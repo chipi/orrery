@@ -433,7 +433,22 @@ export function flyHudTargetAt(
   const last = (m.flight?.events ?? [])
     .filter((e) => e.type === 'flyby' && e.met_days != null)
     .sort((a, b) => b.met_days! - a.met_days!)[0];
-  return (last?.label ? labelToPlanetId(last.label) : null) ?? dest;
+  const label = last?.label_en ?? last?.label;
+  return (label ? labelToPlanetId(label) : null) ?? dest;
+}
+
+/** The bodies a mission flies past (its `flyby` events), in MET order and once each, for the 2D
+ *  view: Voyager 2 draws Jupiter, Saturn, Uranus and Neptune, not Neptune alone (B1). */
+export function flybyBodyIds(m: Pick<Mission, 'flight'>): DestinationId[] {
+  const ids: DestinationId[] = [];
+  const flybys = (m.flight?.events ?? [])
+    .filter((e) => e.type === 'flyby' && e.met_days != null)
+    .sort((a, b) => a.met_days! - b.met_days!);
+  for (const e of flybys) {
+    const id = labelToPlanetId(e.label_en ?? e.label ?? '');
+    if (id && !ids.includes(id)) ids.push(id);
+  }
+  return ids;
 }
 
 /**

@@ -12,6 +12,7 @@
  *   > +15               midday
  */
 
+import { flightOf } from '$lib/fly-trajectory-ids';
 import type { LightId } from './ascent-director';
 
 const D2R = Math.PI / 180;
@@ -131,7 +132,8 @@ export function findLaunchEntry<E extends LaunchEntryLike>(
 ): E | null {
   if (!q.missionId || q.missionId.startsWith('plan-')) return null;
   const all = [...entries];
-  const byRef = all.find((e) => e.orrery_mission_ref === q.missionId);
+  const own = flightOf(q.missionId);
+  const byRef = all.find((e) => e.orrery_mission_ref === own);
   if (byRef) return anyPrecision || hasTimeOfDay(byRef) ? byRef : null;
   if (!q.departureDate || !q.launcherId) return null;
   const same = all.filter(

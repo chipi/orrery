@@ -2349,7 +2349,7 @@
       "pad_location": "GIK-5",
       "image_credit": "-",
       "orrery_launcher_ref": null,
-      "orrery_mission_ref": null,
+      "orrery_mission_ref": "soyuz-tm-31",
       "orrery_launch_site_ref": "baikonur-1-5",
       "tier": "T3",
       "tier_reason": "standard",

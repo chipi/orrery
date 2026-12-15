@@ -105,6 +105,80 @@ Branch: `tech-debt/0.9.14`, from `origin/main` at `cb8b2c4e404`.
 - `/fly`'s first load is 400 of 405 KB, lazy 208 of 215: moving the beat scenes and their source
   strings out of the first load gives back about 8 KB.
 
+## Flight map and the CAPCOM wall (operator, 2026-12-15)
+
+Mockups, rounds 1-4: https://claude.ai/artifact/H7GZXP2NEk7nJNA23ufyeq (scripts in the session
+scratchpad). Design: CAPCOM keeps its name and becomes a small mission-control wall: an LED strip
+(flight day, MET, UTC date and time, next event, T-minus), the flight map as the main screen
+captioned with the trajectory label, LAST / NEXT screens, the flight plan as numbered console rows.
+The anomaly monitor and the comms block go. Phones: the EVENTS tab becomes CAPCOM, no MAP tab.
+Every value comes from the mission file, the launches data or the film clock; /plan flights get no
+date.
+
+Build order: PR 1 the plan drawing out of `draw2d` (`fly-frame-runner.ts:546-1098`) into one
+function shared by the 2D view and the map, the launch-time test and data fixes, TA.md and the HUD
+UXD/ADR; PR 2 the wall on desktop; PR 3 phone, landscape, RTL. The Lab silhouettes on their own.
+
+Data, for the wall:
+- Launch time: use the instant /fly already resolves (`resolveLaunchContext`,
+  `src/lib/launches/launch-instant.ts`; `static/data/launches-historic/`, 7,296 entries). A unit test
+  runs it for all 175 missions with their launchers and fails on a flown mission without a timed
+  launch. My count, not that test: 81 by mission ref (second or minute precision), 65 with one
+  timed launch on the date, 16 with several, 13 with none.
+- Vostok 4: its launch (1962-08-12T08:02:17Z, "Vostok-3A No. 6") carries
+  `orrery_mission_ref: "vostok-3"`, as does the 1962-08-11 launch. Waiting on the operator.
+- Freedom 7: no launch on 1961-05-05 in the dataset (suborbital); a sourced time to add. Liberty
+  Bell 7 not checked.
+- Huygens: take Cassini's launch (as its trajectory does). Spectrum flight 2 (2026-09-05): flown or
+  not, not checked.
+- 51 of the 68 Earth missions have no events: the map shows launch and landing only.
+
+Found on the way, not fixed:
+- /fly's 2D view of Voyager 2: Earth, Neptune's ring and a dotted line; no Jupiter, Saturn or
+  Uranus, and the inner system a few pixels wide.
+- The 2D toggle did not respond for STS-1 and JWST in a scripted run (timeout on
+  `fly-view-toggle`); cause not looked at.
+- `voyager-2.json` lists Triton (4387.77 d) after Neptune (4388 d); the map sorts by MET.
+- Parker's fly trajectory ends at the first perihelion (`ends_at_perihelion_au`): later events clamp
+  to the end of the path.
+- The anomaly banner's CRITICAL needs `dv_used`, which no mission carries; it reads NOMINAL on most
+  flights. The comms block repeats the left panel's light time.
+- `../2026-12-08-fly-flight-map-next.md` was stale: the Apollo 11 LOI/MCC-2 times were fixed in
+  0.9.13 (`d37b6ef54fc`), and the /fly budget is 405 KB eager in `scripts/route-budget.json`.
+- Phone tabs at 360 px: EREIGNISSE / ÉVÉNEMENTS need 85 px of an 80 px tab when four tabs show
+  (moot with three).
+
+Not covered yet:
+- Mockup geometry: planet angles from mean longitudes, the Moon and Lambert paths drawn by hand;
+  the build uses /fly's own arcs. One example mission per kind; the other 162 not looked at.
+- Short desktop screens (under ~700 px tall), RTL, landscape phones: not mocked.
+- The `draw2d` refactor size and the map's bundle cost: not measured. What `draw2d` draws for
+  Earth-orbit and L1/L2 missions: not checked.
+- The Lab silhouettes: the Apollo strip's 11 icons only; `probe`, `probe-burn`, `aeroshell` not
+  drawn.
+- The UXD that owns CAPCOM: not identified.
+
+## e2e trim (operator, 2026-12-15)
+
+- Four cuts applied, not committed, not run as specs: `footer-dock` and `i18n-all-routes`
+  desktop-only, the two phase-marker parity specs off landscape, the `type-floor` sprite-label
+  duplicate deleted. They do not shorten the wall clock: desktop sets it (advisor replay of run
+  49512752194: desktop 20.1 min, mobile 17.7, landscape 17.1). `shard-durations.json` must zero the
+  skipped entries in the same commit.
+- Next, by wall time per risk (advisor, not measured): skip `validate-data` in the e2e legs on
+  pull_request and workflow_run (37 s a leg; `ci.yml:122` runs it); attribute the 149 s silent
+  stretch in `npm run build` with one timed build (brotli q11 suspected; lowering it is the
+  operator's call); expose the explore dolly in `__exploreCameraState` and drop the 2.5 s sleeps
+  (explore-hud, explore-readability, select-focus, surface-orbiter-select, surface-flat-patch);
+  desktop trims (orbit-ruler locale checks to vitest, `surface-selected-site-zoom` poll,
+  `type-floor` Lab fold); landscape skips only together with a leg move; Playwright install in the
+  background during the build.
+- Rejected: the keyword-grep landscape skip, station-assembly de/ar desktop-only, readability
+  narrow-only, workers=2 (0.9.10 run 44638239726 timed out), retries changes (0 retries in all 20
+  legs).
+- Not covered: about half the desktop test time is in specs nobody read (`fly-render-validation`
+  371 s, `footer-dock`'s body, `image-weight`, ...); flake rate beyond one run; the 20-job cap.
+
 ## Deferred to this release (operator, 2026-12-08 and 2026-12-10)
 
 - #672: 3D Lambert porkchops.

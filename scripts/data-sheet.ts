@@ -10,6 +10,8 @@
  *                 number the merged list gives it, its MET and its UTC from the launch instant
  *   links.csv     the mission's cited links
  *   index.html    the same three tables, filterable, in one file
+ *   mission-sheet.md  one section per mission (launch, then its events in MET order), for reading
+ *                 or attaching where HTML does not go
  */
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -189,6 +191,44 @@ const data = JSON.stringify({
 }).replace(/</g, '\\u003c');
 const page = template.replace(DATA_MARK, () => data);
 writeFileSync(join(OUT, 'index.html'), page);
+
+const mdCell = (v: unknown) =>
+  String(v ?? '')
+    .replace(/\|/g, '\\|')
+    .replace(/\n/g, ' ');
+const md: string[] = [
+  '# Orrery mission sheet',
+  '',
+  `Generated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC by \`npm run data:sheet\`. ` +
+    `Read-only: fix data in its JSON file. ${missionRows.length} missions, ${eventRows.length} events. ` +
+    'Events come from two layers: overlay (the editorial list /fly shows first, from i18n-src/en-US) ' +
+    "and flight (the mission file's flight.events). n is the number the merged list gives an event; " +
+    'UTC is the launch instant plus MET.',
+];
+for (const dest of [...new Set(missionRows.map((r) => String(r.dest)))].sort()) {
+  md.push('', `## ${dest}`);
+  for (const m of missionRows.filter((r) => r.dest === dest)) {
+    md.push('', `### ${m.mission}`, '');
+    md.push(
+      `${m.status} · ${m.agency || '—'} · departure ${m.departure_date || '—'} · ${m.vehicle || '—'}`,
+      '',
+      m.launch_utc
+        ? `Launch ${m.launch_utc} (${m.launch_precision}; ${m.launch_source || 'no source recorded'})`
+        : 'Launch: no launch entry resolved',
+    );
+    const evs = eventRows.filter((e) => e.mission === m.mission);
+    if (!evs.length) {
+      md.push('', 'No events.');
+      continue;
+    }
+    md.push('', '| n | MET | UTC | layer | type | label | text |', '|---|---|---|---|---|---|---|');
+    for (const e of evs)
+      md.push(
+        `| ${e.n} | ${e.met} | ${String(e.utc).slice(0, 19).replace('T', ' ')} | ${e.layer} | ${e.type} | ${mdCell(e.label)} | ${mdCell(e.text)} |`,
+      );
+  }
+}
+writeFileSync(join(OUT, 'mission-sheet.md'), md.join('\n') + '\n');
 
 const noLaunch = missionRows.filter(
   (r) => !r.launch_id && !['PLANNED', 'CANCELLED'].includes(String(r.status)),

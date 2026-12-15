@@ -231,7 +231,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       spanS: 0,
       wallS: 0,
       event: 4,
-      eventMetDays: 4388,
+      eventMetDays: 4387.5599,
       source:
         'NASA (https://science.nasa.gov/mission/voyager/voyager-2/): Neptune closest approach 1989-08-25 03:56 UT, about 2,980 miles over the cloud tops',
     },

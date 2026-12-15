@@ -140,7 +140,7 @@ describe('flight beats', () => {
 
   it('Voyager 2 captions Neptune and Triton, five hours apart, each with its own event', () => {
     const events = [
-      { met: 4388, label: 'Neptune — flyby + Triton probe' },
+      { met: 4387.5599, label: 'Neptune — flyby + Triton probe' },
       { met: 4387.7682, label: 'Triton — flyby' },
     ];
     const neptune = frameBeatAt('voyager-2', 4387.56)!;
@@ -149,7 +149,7 @@ describe('flight beats', () => {
     expect(triton.event).toBe(5);
     // Each names its day, so the caption is its own event.
     expect(beatEventFor(triton, events)?.label).toBe('Triton — flyby');
-    // Neptune does too: its event keeps the catalogue's day (4388), after Triton's precise time.
+    // Neptune does too: its event is NASA's 03:56 UT closest approach, before Triton.
     expect(beatEventFor(neptune, events)?.label).toMatch(/^Neptune/);
   });
 

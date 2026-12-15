@@ -315,7 +315,7 @@
       "dest": "NEPTUNE",
       "eventType": "flyby",
       "label": "Neptune — flyby + Triton probe",
-      "metDays": 4388,
+      "metDays": 4387.5599,
       "planetId": "neptune",
       "shots": {
         "establish": "ok",

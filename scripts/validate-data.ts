@@ -1842,12 +1842,22 @@ for (const dest of missionDataDirs) {
     const m = JSON.parse(readFileSync(join(dir, file), 'utf8')) as {
       flight?: {
         cruise?: { tcm_count?: number };
-        events?: Array<{ type: string }>;
+        events?: Array<{ type: string; met_days: number }>;
       };
     };
+    const events = m.flight?.events ?? [];
+    // Events run in flight order: /fly numbers them and finds NEXT by position. Equal METs keep
+    // file order (compton-gro, hubble). Voyager 2's Neptune sat after Triton until 2026-12-15.
+    for (let i = 1; i < events.length; i++) {
+      if (events[i].met_days < events[i - 1].met_days) {
+        console.error(
+          `  ✗ ${dest}/${file}: events[${i}] met_days ${events[i].met_days} is before events[${i - 1}] ${events[i - 1].met_days}`,
+        );
+        missionDriftFailed++;
+      }
+    }
     const target = m.flight?.cruise?.tcm_count;
     if (target == null) continue;
-    const events = m.flight?.events ?? [];
     const actual = events.filter((e) => e.type === 'tcm').length;
     if (actual !== target) {
       console.error(`  ✗ ${dest}/${file}: tcm_count=${target} but events.tcm.length=${actual}`);
@@ -1856,7 +1866,7 @@ for (const dest of missionDataDirs) {
   }
 }
 if (missionDriftFailed === 0) {
-  console.log('  ✓ All flight-data tcm-counts consistent');
+  console.log('  ✓ All flight-data tcm-counts consistent, events in MET order');
 }
 
 // ─── Mission trajectory-thumbnail coverage (#390) ─────────────────

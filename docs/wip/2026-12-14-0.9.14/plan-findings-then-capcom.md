@@ -61,12 +61,16 @@ src/lib/data`, then the pad light checked on Voskhod 1 and Chang'e 4 (screenshot
 2. **Parker** (decided): the path is not extended. The cut at the first perihelion is intended
    (`horizons-fly-paths.ts`, `content-pipelines.md:360`, `fly-trajectories.test.ts:38-41`); extending
    would turn an 85-day film into 6.4 years. Events after the film are listed on the wall as such.
-3. **Earth missions without events** (52, plus peregrine-m1 with no `flight` block, and the two
-   Starship flights): four sourced events each (launch, orbit insertion, deorbit, landing) under
-   ADR-020's schema, through the science reviewer and the translator (14 locales). A release-sized
-   job: after the wall **(operator: keep it after the wall, or first?)**. Until then the wall shows
-   launch and landing and says so. Also: ADR-020 says `events` is required, the schema does not
-   enforce it (`mission.schema.json:267-271`); record which is meant.
+3. **Event audit** (corrected 2026-12-15: the "52 Earth missions without events" count read only
+   `flight.events`; 51 of them carry 2-8 events in the locale overlays, which /fly merges. Across
+   all 175: both layers 119, overlay only 54, `flight.events` only 1, neither 1, artemis3, PLANNED).
+   The gap is that overlay events carry no source. Operator go 2026-12-15: (a) `npm run
+   data:sheet`, a generated read-only flat export (missions, events of both layers with the layer
+   named, launch links, sources), published as a filterable page; (b) the science reviewer over the
+   overlay events against primary sources, using the sheet; (c) fixes through the translator. Later,
+   an ADR to fold the two event layers into one list with a source per event. ADR-020 says
+   `events` is required, the schema does not enforce it (`mission.schema.json:267-271`); the ADR
+   settles which is meant.
 
 ## 4. The 2D view and the map's drawing
 

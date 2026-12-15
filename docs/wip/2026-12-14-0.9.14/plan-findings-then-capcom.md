@@ -97,6 +97,10 @@ src/lib/data`, then the pad light checked on Voskhod 1 and Chang'e 4 (screenshot
    (Voyager 2's 2D view without Jupiter, Saturn, Uranus). Measure the module's size.
 3. **Drawings per trajectory type** (`trajectory-type.ts`): Earth orbit and suborbital, Earth-Moon,
    around the Sun, L1/L2. The "at the target" view is deferred (decided).
+   **2026-12-16:** 4.2 shipped (`49faac45e3c` compressed scale, `85e039d7d01` the module:
+   `fly/fly-2d-draw.ts`, 756 lines, `drawPlanView`). It draws the Sun and the Earth-Moon views.
+   The Earth-orbit and L1/L2 drawings move to the CAPCOM map PR: those flights have no 2D view
+   (4.1), so the map is their only consumer, and its mock (round 5) comes first.
 
 Gate: unit tests for the module; `fly-visuals.spec.ts` desktop and mobile.
 

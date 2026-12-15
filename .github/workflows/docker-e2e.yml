@@ -340,6 +340,10 @@ jobs:
       # so this step is the precondition for `docker compose up -d web`
       # to serve anything.
       - run: npm run build
+        # CI's validate-data step gates this commit on these events (plan C1); schedule and
+        # workflow_dispatch have no paired CI run and keep the build's own pass.
+        env:
+          ORRERY_VALIDATE_DATA_GATED_BY_CI: ${{ contains(fromJSON('["pull_request","push","workflow_run"]'), github.event_name) && '1' || '' }}
 
       - name: Bring up web container
         run: docker compose up -d web

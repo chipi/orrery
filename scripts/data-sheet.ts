@@ -194,6 +194,7 @@ writeFileSync(join(OUT, 'index.html'), page);
 
 const mdCell = (v: unknown) =>
   String(v ?? '')
+    .replace(/\\/g, '\\\\')
     .replace(/\|/g, '\\|')
     .replace(/\n/g, ' ');
 const md: string[] = [

@@ -10,6 +10,25 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 
 ## [Unreleased]
 
+## [0.9.14] — not released
+
+Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106.
+
+### Changed
+
+- **/fly: a quick SKIP holds the film until the cruise has linked its shaders**, so no program
+  links in view after it.
+- **/fly: the Moon cruise no longer rebuilds its trajectory tubes every frame** (Apollo 11, phone
+  profile: script 23.8-37.1 ms a frame, now 8.7-13.7).
+- **/fly: the descent's ground texture is computed in a Web Worker.**
+- **3D scenes: canvases that only feed a texture stay in CPU memory** (`TEXTURE_2D`). Phone
+  profile, worst frame: Apollo 11's descent opening 450-483 ms, now 167-250; STS-1's launch
+  1,083-1,100 ms, now 700-983.
+
+### Docs
+
+- **ADR-106:** no shader program links while a /fly scene is in view (closes RFC-042).
+
 ## [0.9.13] — 2026-12-12
 
 A release about the films and the figures. /fly's iconic missions stop at their great moments,

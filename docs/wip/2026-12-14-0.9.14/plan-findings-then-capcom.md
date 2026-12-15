@@ -111,9 +111,29 @@ Gate: unit tests for the module; `fly-visuals.spec.ts` desktop and mobile.
    switch in `validate-data-runner.ts` that the e2e legs set on `pull_request` and `workflow_run`;
    `ci` still gates the same commit.
 2. C2: one timed local build; attribute the 149 s silent stretch. Report only.
+   **Measured 2026-12-16** (`npm run build`, every line time-stamped, 216 s, exit 0): two silent
+   stretches, both `vite-plugin-compression2` (`vite.config.ts:213`, brotli + gzip):
+   - 48.1 s after the client chunks are written (94.0 → 142.1 s), ending in the burst of
+     `.svelte-kit/output/client/**.gz|.br`. It also compresses copied `static/` data
+     (`data/universe/stars/shell-*.json`) and `images/_staging/**`, which
+     `prune-build-staging.mjs` deletes afterwards.
+   - 51.2 s in the SSR environment (142.1 → 193.3 s), ending in `.br` files under
+     `.svelte-kit/output/server/`. nginx serves only `build/`; the server-side `.br`/`.gz` are
+     never served.
+   The rest of the stretch: validate-data 22.0 s (C1 removes it from the e2e legs and the CI
+   build), paraglide's message-module compile 19.1 s. Options, not done: run the plugin on the
+   client environment only (`applyToEnvironment`), exclude `images/_staging/`, and skip it on the
+   e2e legs, which serve `build/` through nginx too, so nginx must then serve the uncompressed
+   file (not verified). Each wants its own check.
 3. C3: extend `__exploreCameraState()` (`explore-scene-host.ts:2013`) with the dolly; replace the
    2.5 s sleeps (explore-hud, explore-readability, select-focus, surface-orbiter-select,
    surface-flat-patch).
+   **2026-12-16:** `__exploreCameraState()` reports `dolly`; `cameraAtRest()`
+   (`tests/e2e/_helpers/explore-walk.ts`) replaces the sleeps in explore-hud, explore-readability
+   and select-focus (237 passed, 11 skipped, desktop + mobile). The surface specs keep theirs:
+   their scenes have no `__exploreCameraState`, and surface-orbiter-select's first sleep is the
+   check itself (the dot must still be drawn after the fly-in). surface-orbiter-select:81 and
+   surface-flat-patch:220 have no recorded reason; left for a reader of those scenes.
 4. C4: orbit-ruler locale checks to vitest; `surface-selected-site-zoom` sleeps to its poll;
    `type-floor` Lab fold.
 5. C5: the landscape batch with a leg move, each spec read first.

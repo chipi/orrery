@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { cameraAtRest, contextWalkDone } from './_helpers/explore-walk';
 
 /**
  * UX slice C2 (UXD-020): readability of the /explore pin scenes.
@@ -57,7 +58,8 @@ async function open(page: Page, level: string, locale = '') {
   await page.goto(`${locale}/explore?context=${level}`);
   await page.waitForFunction(() => window.__scenePins?.() != null, null, { timeout: 60_000 });
   // The entry camera settles after the cross-out.
-  await page.waitForTimeout(2_500);
+  await contextWalkDone(page);
+  await cameraAtRest(page);
 }
 
 /** The 3D canvas box, so a probe point (canvas px) becomes a client point. */

@@ -92,6 +92,8 @@ declare global {
       camT: number;
       camP: number;
       flying: boolean;
+      /** A level crossing's dolly (the camera easing to the new level's distance) is running. */
+      dolly: boolean;
       ringVisible: boolean;
       ringAt: number[];
       viewShiftPx: number;

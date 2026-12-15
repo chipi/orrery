@@ -339,8 +339,8 @@ async function applyScopeFilters(
       if (!bytes) return false;
       const key = computeScoreCacheKey({
         imageBytes: bytes,
-        providerName: 'anthropic',
-        modelName: 'claude-sonnet-4-6',
+        providerName: PROVIDER_NAME,
+        modelName: PROVIDER_MODEL,
       });
       const cached = await readCachedScore(key);
       return cached === null;
@@ -395,7 +395,10 @@ async function asyncFilter<T>(arr: T[], pred: (t: T) => Promise<boolean>): Promi
 
 // Provider identity used by the cache key. Hardcoded so --skip-scoring
 // can read cache entries without instantiating the (key-requiring)
-// provider. Must match createAnthropicVisionProvider()'s defaults.
+// provider. The model part names the cache generation, not the model that scores
+// now: the scorer moved to the gateway's Sonnet alias on 2026-12-15, and keying new
+// scores by it would re-score the whole corpus (~$67, over the key's $50 / 30 days).
+// The manifest's vision_model records the model each run actually used.
 const PROVIDER_NAME = 'anthropic';
 const PROVIDER_MODEL = 'claude-sonnet-4-6';
 

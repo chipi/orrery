@@ -29,6 +29,7 @@
  * for the same disclaimer applied to the image-vision pipeline.
  */
 import Anthropic from '@anthropic-ai/sdk';
+import '../../lib/gateway-env.mjs'; // the homelab gateway key, never a .env key
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
@@ -217,7 +218,7 @@ async function translate(
     },
   };
   const response = await client.messages.create({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-auto-sonnet',
     max_tokens: 4096,
     system: SYSTEM_PROMPT,
     tools: [tool],

@@ -21,6 +21,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
+import './lib/gateway-env.mjs'; // the homelab gateway key, never a .env key
 import { translationClient, translationModel } from './lib/translate-model.mjs';
 import { LANGUAGE_NAMES } from './lib/translate-quality.mjs';
 

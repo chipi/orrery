@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
+import '../../lib/gateway-env.mjs'; // the homelab gateway key, never a .env key
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const EN = path.join(ROOT, 'static/data/i18n/en-US/science');
@@ -123,7 +124,7 @@ const oneTool = {
  *  model return a per-character array). */
 async function translateOne(client, locale, s) {
   const r = await client.messages.create({
-    model: 'claude-haiku-4-5-20251001',
+    model: 'claude-auto-haiku',
     max_tokens: 2048,
     system: SYSTEM,
     tools: [oneTool],
@@ -146,7 +147,7 @@ async function translate(client, locale, source) {
   collect(source, leaves);
   let translated;
   const r = await client.messages.create({
-    model: 'claude-haiku-4-5-20251001',
+    model: 'claude-auto-haiku',
     max_tokens: 16384,
     system: SYSTEM,
     tools: [tool],
@@ -177,7 +178,7 @@ async function translate(client, locale, source) {
 
 async function main() {
   if (!process.env.ANTHROPIC_API_KEY) {
-    console.error('Missing ANTHROPIC_API_KEY (set -a; source .env; set +a; node ...)');
+    console.error('Missing ANTHROPIC_API_KEY (from ~/.config/orrery/litellm.env)');
     process.exit(1);
   }
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });

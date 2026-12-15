@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
+import '../../lib/gateway-env.mjs'; // the homelab gateway key, never a .env key
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const MESSAGES_DIR = path.join(ROOT, 'messages');
@@ -74,7 +75,7 @@ CRITICAL:
 async function tx(client, locale, payload) {
   const msg = `Translate into ${NAMES[locale]}.\n\n${JSON.stringify(payload, null, 2)}`;
   const r = await client.messages.create({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-auto-sonnet',
     max_tokens: 2000,
     system: SYSTEM,
     messages: [{ role: 'user', content: msg }],

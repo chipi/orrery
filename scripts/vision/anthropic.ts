@@ -1,4 +1,4 @@
-import '../lib/load-env.ts'; // load .env before ANTHROPIC_API_KEY is read
+import '../lib/load-env.ts'; // the gateway key (and .env) before ANTHROPIC_API_KEY is read
 import Anthropic from '@anthropic-ai/sdk';
 import sharp from 'sharp';
 import { SYSTEM_PROMPT, buildUserMessage } from './prompt.ts';
@@ -32,7 +32,8 @@ import type {
  * not fail the build.
  */
 
-const DEFAULT_MODEL = 'claude-sonnet-4-6';
+// The gateway alias for the latest Sonnet (5.5 since 2026-12-15; scored with 4.6 before).
+const DEFAULT_MODEL = 'claude-auto-sonnet';
 
 /**
  * Token pricing for Sonnet 4.6 as of 2026-05 (USD per 1M tokens).

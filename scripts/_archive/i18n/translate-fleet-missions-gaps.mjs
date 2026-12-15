@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
+import '../../lib/gateway-env.mjs'; // the homelab gateway key, never a .env key
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const I18N = path.join(ROOT, 'static/data/i18n');
@@ -103,7 +104,7 @@ const MISSION_TOOL = {
 
 async function translate(client, system, tool, locale, overlay) {
   const r = await client.messages.create({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-auto-sonnet',
     max_tokens: 4096,
     system,
     tools: [tool],

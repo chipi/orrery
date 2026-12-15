@@ -17,10 +17,10 @@
 // Throttle ~10 req/sec to stay under Anthropic API rate caps.
 // Network errors / model uncertainty return verdict='unsure' so the
 // caller can decide whether to ship anyway (fail-open).
+import { GATEWAY_HAIKU, messagesUrl } from './gateway-env.mjs';
 
 const UA = 'OrreryBuildBot/0.1 (https://github.com/chipi/orrery)';
-const ANTHROPIC_API = 'https://api.anthropic.com/v1/messages';
-const MODEL = 'claude-haiku-4-5-20251001';
+const MODEL = GATEWAY_HAIKU;
 
 // Minimum confidence required for a 'related' verdict to be shipped at apply.
 // Below this, callers should treat the result as 'unsure' (block apply, defer
@@ -134,7 +134,7 @@ export async function judgeImage({ imageUrl, missionId, agency, subjectDescripti
   };
 
   try {
-    const res = await fetch(ANTHROPIC_API, {
+    const res = await fetch(messagesUrl(), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -153,7 +153,7 @@ export async function judgeImage({ imageUrl, missionId, agency, subjectDescripti
       };
     }
     const json = await res.json();
-    const reply = json?.content?.[0]?.text ?? '';
+    const reply = json?.content?.find((c) => c.type === 'text')?.text ?? ''; // Haiku 5.5 may lead with a thinking block
     // Parse JSON out of the reply (Claude may wrap it in prose)
     const match = reply.match(/\{[\s\S]*?\}/);
     if (!match) {
@@ -277,7 +277,7 @@ export async function judgeBodyImage({ imageUrl, bodyId, subjectDescription }) {
     ],
   };
   try {
-    const res = await fetch(ANTHROPIC_API, {
+    const res = await fetch(messagesUrl(), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -296,7 +296,7 @@ export async function judgeBodyImage({ imageUrl, bodyId, subjectDescription }) {
       };
     }
     const json = await res.json();
-    const reply = json?.content?.[0]?.text ?? '';
+    const reply = json?.content?.find((c) => c.type === 'text')?.text ?? ''; // Haiku 5.5 may lead with a thinking block
     const match = reply.match(/\{[\s\S]*?\}/);
     if (!match) {
       return { verdict: 'unsure', confidence: 0, reason: `unparseable: ${reply.slice(0, 80)}` };

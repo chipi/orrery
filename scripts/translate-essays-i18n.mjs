@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
+import './lib/gateway-env.mjs'; // the homelab gateway key, never a .env key
 import { translationClient, translationModel } from './lib/translate-model.mjs';
 import { TRANSLATED_LOCALES } from './lib/locales.mjs';
 import { LANGUAGE_NAMES } from './lib/translate-quality.mjs';
@@ -130,7 +131,7 @@ async function translateEssay(client, locale, strings) {
 
 async function main() {
   if (!process.env.ANTHROPIC_API_KEY) {
-    console.error('Missing ANTHROPIC_API_KEY (source .env first)');
+    console.error('Missing ANTHROPIC_API_KEY (~/.config/orrery/litellm.env)');
     process.exit(1);
   }
   const client = translationClient(new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY }));

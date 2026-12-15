@@ -18,7 +18,7 @@
  *   node scripts/translate-alt-text.mjs redo                        new batch: only the failures
  *   node scripts/translate-alt-text.mjs apply                       clean results -> locale files
  * Options: --model=<id> (default: translationModel(locale)), --chunk=50,
- *   --work=.cache/alt-text-translate. Needs ANTHROPIC_API_KEY (set -a; source .env; set +a).
+ *   --work=.cache/alt-text-translate. Needs ANTHROPIC_API_KEY (from ~/.config/orrery/litellm.env).
  *
  * Every request carries the shared translation rules (systemAddendum: whole text, target
  * script only, NAME_POLICY, locale rules) and the native-terms glossary / origin-name
@@ -30,6 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
+import './lib/gateway-env.mjs'; // the homelab gateway key, never a .env key
 import {
   systemAddendum,
   designations,
@@ -187,7 +188,7 @@ function saveResults(locale, map) {
 }
 const client = () => {
   if (!process.env.ANTHROPIC_API_KEY)
-    throw new Error('Missing ANTHROPIC_API_KEY (set -a; source .env; set +a)');
+    throw new Error('Missing ANTHROPIC_API_KEY (from ~/.config/orrery/litellm.env)');
   return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 };
 const usageLine = (u) =>

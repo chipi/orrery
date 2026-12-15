@@ -5,7 +5,7 @@
   "delta_v": "~9,4 km/s (LEO)",
   "type": "AVION SPATIAL SANS ÉQUIPAGE · RÉALISÉE",
   "first": "USA-349 / USSF-52 — 434 jours en orbite, Vandenberg Space Force Base",
-  "description": "Septième vol du X-37B — premier vers une orbite hautement elliptique (HEO) et premier lancé sur Falcon Heavy. Lancé le 2023-12-29 à 01:07 UTC depuis KSC LC-39A ; les deux propulseurs latéraux ont été récupérés à LZ-1 / LZ-2, le noyau central dépensé pour l'insertion HEO. La trajectoire HEO a porté l'OTV à environ l'altitude de la ceinture GEO à l'apogée. Des manœuvres de freinage aérodynamique en octobre 2024 ont abaissé son orbite avant la désorbitation de mars 2025 (l'USSF a publié une mise à jour publique sur les manœuvres, un départ délibéré de la transparence par rapport aux vols classifiés antérieurs). Atterri à Vandenberg Space Force Base le 2025-03-07 à 07:22 UTC.",
+  "description": "Septième vol du X-37B — premier vol vers une orbite très elliptique (HEO) et premier lancement sur Falcon Heavy. Lancé le 29/12/2023 à 01 h 07 UTC depuis le KSC, LC-39A ; les deux propulseurs d'appoint latéraux ont été récupérés à LZ-1 / LZ-2, tandis que l'étage central a été sacrifié pour fournir l'énergie nécessaire à l'insertion en orbite HEO. Son apogée, d'environ 38 800 km selon le suivi amateur, se situait à quelque 3 000 km au-dessus de la ceinture géostationnaire. En octobre 2024, il a commencé un freinage atmosphérique (aérofreinage) pour abaisser son orbite avant la désorbitation de mars 2025 ; la US Space Force a annoncé ces manœuvres, une rupture avec les vols classifiés précédents. Atterrissage à Vandenberg SFB le 07/03/2025 à 07 h 22 UTC.",
   "events": [
     {
       "met": 0,
@@ -16,7 +16,7 @@
     {
       "met": 217,
       "label": "OPÉRATIONS EN ORBITE",
-      "note": "Apogée HEO ~38 800 km × ~320 km (premier vol OTV hautement elliptique) ; opérations de charge utile classifiées.",
+      "note": "Une orbite très elliptique, d'environ 38 800 km × 320 km selon le suivi amateur (non publié), la première pour un OTV ; opérations de charge utile classifiées.",
       "type": "info"
     },
     {

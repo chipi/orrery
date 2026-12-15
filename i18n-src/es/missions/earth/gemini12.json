@@ -19,6 +19,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.1764,
+      "label": "ACOPLAMIENTO CON AGENA",
+      "note": "Lovell acopla con el objetivo Agena 4 h 14 min después del lanzamiento, a las 01:00 UTC del 12 de noviembre de 1966.",
+      "type": "nominal"
+    },
+    {
       "met": 0.8118,
       "label": "EVA DOMINADA",
       "note": "Las EVAs de Aldrin (5 h 30 m total) con asideros + entrenamiento subacuático demuestran que los paseos espaciales pueden ser rutinarios.",

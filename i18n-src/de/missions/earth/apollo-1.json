@@ -19,7 +19,7 @@
       "type": "warning"
     },
     {
-      "met": 1e-7,
+      "met": 0.00017,
       "label": "BESATZUNG VERLOREN",
       "note": "Grissom + White + Chaffee sterben durch Ersticken. Luke konnte gegen den Druckunterschied nicht geöffnet werden.",
       "type": "warning"
@@ -27,7 +27,7 @@
     {
       "met": 25,
       "label": "PROGRAMMPAUSE",
-      "note": "Die bemannten Apollo-Flüge wurden für 20 Monate ausgesetzt. Die Mission wurde zu Ehren der verstorbenen Besatzung in Apollo 1 umbenannt.",
+      "note": "Der geplante Starttermin verstreicht. Bemannte Apollo-Flüge werden erst mit Apollo 7 im Oktober 1968 wieder aufgenommen, 20 Monate nach dem Brand.",
       "type": "info"
     }
   ]

@@ -19,6 +19,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.1764,
+      "label": "AGENA-KOPPELING",
+      "note": "Lovell koppelt aan het Agena-doelvoertuig 4 uur en 14 minuten na de lancering, om 01:00 UTC op 12 november 1966.",
+      "type": "nominal"
+    },
+    {
       "met": 0.8118,
       "label": "EVA GEMEESTERD",
       "note": "Aldrins EVA’s (5 u 30 m in totaal) met handgrepen + onderwatertraining bewijzen dat ruimtewandelen routine kan zijn.",

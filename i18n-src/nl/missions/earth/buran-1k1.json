@@ -5,7 +5,7 @@
   "delta_v": "~9,4 km/s (LEO)",
   "type": "ONBEMANDE ORBITALE TEST · GEVLOGEN",
   "first": "De enige ruimtevlucht van een Buran-orbiter, gelanceerd, gevlogen en geland zonder iemand aan boord",
-  "description": "Buran 1K1 was de enige ruimtevlucht van de Sovjet-orbiter Buran, gevlogen zonder iemand aan boord. Een Energia-raket tilde hem op 1988-11-15 om 06:00 Moskouse tijd (03:00 UTC) op van lanceerplatform 110 in Baikonoer, met een stormwaarschuwing voor mist en windstoten tot 20 m/s. Acht minuten later maakte Buran zich op 115 km hoogte los van de uitgebrande kerntrap en ontstak hij zijn eigen motor tweemaal om een baan van ongeveer 250 bij 260 km te bereiken, met een inclinatie van 51,6 graden. In zijn tweede omloop vuurde hij boven de Stille Oceaan opnieuw, kwam boven de Atlantische Oceaan de atmosfeer in en vloog onder bestuur van zijn eigen computers terug naar Baikonoer. Hij koos zijn eigen route, zwenkte ten noorden van de landingsbaan om, kwam weer op de eindnadering en landde bij Yubileyniy in een vlagerige zijwind om 09:24:42 Moskouse tijd, ongeveer 205 minuten na de lancering. De remparachutes gingen open en hij kwam na een uitloop van ongeveer 1,6 km tot stilstand, een paar meter van de middellijn. Hij vloog nooit meer: het programma werd in 1993 stopgezet en deze orbiter werd in 2002 vernield toen het dak van zijn hangar instortte.",
+  "description": "Buran 1K1 was de enige ruimtevlucht van de Sovjet-orbiter Boeran, die zonder bemanning werd uitgevoerd. Een Energia-raket lanceerde hem op 15 november 1988 om 06:00 Moskouse tijd (03:00 UTC) vanaf Site 110 in Baikonoer, onder een stormwaarschuwing. Acht minuten later liet Boeran de uitgebrande kern los en ontstak zijn eigen motor tweemaal om een baan van ongeveer 250 bij 255 km te bereiken, met een helling van 51,6 graden. Tijdens zijn tweede omloop vuurde hij opnieuw over de Stille Oceaan, kwam hij de atmosfeer binnen boven de Atlantische Oceaan en vloog hij terug naar Baikonoer, aangestuurd door zijn eigen boordcomputers. Hij koos zelf zijn weg, maakte een boog naar het noorden van de landingsbaan, kwam weer op de eindnaderingskoers terecht en landde op Jubileyniy in een stotende zijwind om 09:24:42 Moskouse tijd, ongeveer 205 minuten na de lancering. Zijn remparachutes gingen open en hij kwam tot stilstand op enkele meters van de middellijn. Hij vloog nooit meer: het programma werd in 1993 geannuleerd, en deze orbiter werd in 2002 vernietigd toen het dak van zijn hangar instortte.",
   "events": [
     {
       "met": 0,
@@ -16,19 +16,19 @@
     {
       "met": 0.0056,
       "label": "BURAN SCHEIDT",
-      "note": "Acht minuten na de lift-off maakt Buran zich op 115 km hoogte los van de uitgebrande kerntrap.",
+      "note": "Acht minuten na de lancering laat Buran de uitgebrande kern los.",
       "type": "nominal"
     },
     {
       "met": 0.0325,
       "label": "BAAN",
-      "note": "De tweede ontsteking van zijn eigen motor brengt hem in zijn werkbaan, ongeveer 250 bij 260 km.",
+      "note": "De tweede ontbranding van de eigen motor brengt hem naar zijn werkbaan, van ongeveer 250 bij 255 km.",
       "type": "nominal"
     },
     {
       "met": 0.0973,
       "label": "DEORBIT-ONTSTEKING",
-      "note": "Boven de Stille Oceaan, 08:20 Moskouse tijd: een motorontsteking van 158 s remt hem af met 162 m/s.",
+      "note": "Boven de Stille Oceaan, 08:20 Moskouse tijd: de deorbitatieontbranding.",
       "type": "nominal"
     },
     {

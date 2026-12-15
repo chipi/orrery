@@ -1397,9 +1397,9 @@
       }
     },
     "2026": {
-      "n": 332,
+      "n": 334,
       "agencies": {
-        "SPX": 86,
+        "SPX": 87,
         "SpaceX": 52,
         "United Launch Alliance": 21,
         "Rocket Lab": 20,
@@ -1425,6 +1425,7 @@
         "Blue Origin": 2,
         "European Space Agency": 2,
         "EXPACE": 2,
+        "JAXA": 2,
         "KHRU": 2,
         "LANDSP": 2,
         "Relativity Space": 2,
@@ -1442,7 +1443,6 @@
         "ISAR": 1,
         "ISRO": 1,
         "Japan Aerospace Exploration Agency": 1,
-        "JAXA": 1,
         "Korea Aerospace Research Institute": 1,
         "LandSpace": 1,
         "Latitude": 1,

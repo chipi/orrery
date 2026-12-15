@@ -15,6 +15,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.1764,
+      "label": "AGENA DOCKING",
+      "note": "Lovell docks with the Agena target 4 h 14 min after launch, at 01:00 UTC on 12 November 1966.",
+      "type": "nominal"
+    },
+    {
       "met": 0.8118,
       "label": "EVA MASTERED",
       "note": "Aldrin's EVAs (5 h 30 m total) with handholds + underwater training prove spacewalking can be routine.",

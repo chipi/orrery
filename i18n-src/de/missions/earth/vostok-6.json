@@ -18,6 +18,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.007,
+      "label": "NÄHESTER ANNÄHERUNGSPUNKT",
+      "note": "Zehn Minuten nach dem Start fliegt Vostok 6 in etwa 5 km Abstand an Vostok 5 vorbei, eine Schätzung mit bloßem Auge.",
+      "type": "info"
+    },
+    {
       "met": 0.5,
       "label": "BAHNKORREKTUR­FEHLER",
       "note": "Vorgeladene Lageregelungssoftware hätte die Bahn angehoben statt abgesenkt; die Flugkontrolle übermittelte Korrekturdaten.",

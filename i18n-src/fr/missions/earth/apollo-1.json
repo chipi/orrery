@@ -19,7 +19,7 @@
       "type": "warning"
     },
     {
-      "met": 1e-7,
+      "met": 0.00017,
       "label": "ÉQUIPAGE PERDU",
       "note": "Grissom + White + Chaffee périssent par asphyxie. L'écoutille ne pouvait pas être ouverte contre la différence de pression.",
       "type": "warning"
@@ -27,7 +27,7 @@
     {
       "met": 25,
       "label": "PROGRAMME SUSPENDU",
-      "note": "Les vols habités Apollo ont été interrompus pendant 20 mois. La mission a été rebaptisée Apollo 1 en hommage posthume.",
+      "note": "La date de lancement prévue passe. Les vols habités Apollo ne reprennent qu'avec Apollo 7 en octobre 1968, 20 mois après l'incendie.",
       "type": "info"
     }
   ]

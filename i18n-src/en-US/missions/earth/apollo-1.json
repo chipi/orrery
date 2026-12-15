@@ -14,7 +14,7 @@
       "type": "warning"
     },
     {
-      "met": 1e-7,
+      "met": 0.00017,
       "label": "CREW LOST",
       "note": "Grissom + White + Chaffee perish from asphyxiation. Hatch could not be unsealed against pressure differential.",
       "type": "warning"
@@ -22,7 +22,7 @@
     {
       "met": 25,
       "label": "PROGRAM PAUSE",
-      "note": "Apollo crewed flights halted for 20 months. Mission renamed Apollo 1 in posthumous honour.",
+      "note": "The planned launch date passes. Crewed Apollo flights resume only with Apollo 7 in October 1968, 20 months after the fire.",
       "type": "info"
     }
   ]

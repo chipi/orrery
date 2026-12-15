@@ -15,15 +15,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.5,
-      "label": "EARTH PHOTOS",
-      "note": "Titov made the first hand-camera photographs of Earth from orbit.",
+      "met": 0.3958,
+      "label": "SLEEP",
+      "note": "First sleep period in space (~8 hours).",
       "type": "info"
     },
     {
-      "met": 0.8,
-      "label": "SLEEP",
-      "note": "First sleep period in space (~8 hours).",
+      "met": 0.5,
+      "label": "EARTH PHOTOS",
+      "note": "Titov made the first hand-camera photographs of Earth from orbit.",
       "type": "info"
     },
     {

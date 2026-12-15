@@ -21,6 +21,12 @@
       "type": "info"
     },
     {
+      "met": 1.9035,
+      "label": "CLOSEST APPROACH",
+      "note": "About 09:40 UTC on 16 June 1963 Vostok 6 passes about 5 km from Vostok 5, an estimate by eye.",
+      "type": "info"
+    },
+    {
       "met": 4.965,
       "label": "EJECT + LAND",
       "note": "Landed near Karatal 1963-06-19 11:06 UTC after 81 orbits.",

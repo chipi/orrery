@@ -19,6 +19,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.1764,
+      "label": "AGENA-ANDOCKEN",
+      "note": "Lovell dockt 4 h 14 min nach dem Start, um 01:00 UTC am 12. November 1966, an das Zielobjekt Agena an.",
+      "type": "nominal"
+    },
+    {
       "met": 0.8118,
       "label": "EVA GEMEISTERT",
       "note": "Aldrins EVAs (5 h 30 m insgesamt) mit Haltegriffen + Unterwassertraining beweisen, dass Weltraumausstiege Routine werden können.",

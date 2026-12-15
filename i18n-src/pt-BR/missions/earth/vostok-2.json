@@ -18,15 +18,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.5,
-      "label": "FOTOS DA TERRA",
-      "note": "Titov fez as primeiras fotografias da Terra com câmera manual a partir da órbita.",
+      "met": 0.3958,
+      "label": "SONO",
+      "note": "Primeiro período de sono no espaço (~8 horas).",
       "type": "info"
     },
     {
-      "met": 0.8,
-      "label": "SONO",
-      "note": "Primeiro período de sono no espaço (~8 horas).",
+      "met": 0.5,
+      "label": "FOTOS DA TERRA",
+      "note": "Titov fez as primeiras fotografias da Terra com câmera manual a partir da órbita.",
       "type": "info"
     },
     {

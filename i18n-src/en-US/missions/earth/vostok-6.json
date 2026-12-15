@@ -15,6 +15,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.007,
+      "label": "CLOSEST APPROACH",
+      "note": "Ten minutes after launch Vostok 6 passes about 5 km from Vostok 5, an estimate by eye.",
+      "type": "info"
+    },
+    {
       "met": 0.5,
       "label": "ORBIT-CORRECTION ERROR",
       "note": "Pre-loaded attitude software would have raised orbit instead of lowering it; ground controllers supplied corrective data.",

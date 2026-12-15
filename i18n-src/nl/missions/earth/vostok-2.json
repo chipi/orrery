@@ -18,15 +18,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.5,
-      "label": "FOTO'S VAN DE AARDE",
-      "note": "Titov maakte de eerste foto's van de aarde met handheld camera vanuit een baan om de aarde.",
+      "met": 0.3958,
+      "label": "SLAAP",
+      "note": "Eerste slaapperiode in de ruimte (~8 uur).",
       "type": "info"
     },
     {
-      "met": 0.8,
-      "label": "SLAAP",
-      "note": "Eerste slaapperiode in de ruimte (~8 uur).",
+      "met": 0.5,
+      "label": "FOTO'S VAN DE AARDE",
+      "note": "Titov maakte de eerste foto's van de aarde met handheld camera vanuit een baan om de aarde.",
       "type": "info"
     },
     {

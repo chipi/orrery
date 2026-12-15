@@ -19,7 +19,7 @@
       "type": "warning"
     },
     {
-      "met": 1e-7,
+      "met": 0.00017,
       "label": "TRIPULAÇÃO PERDIDA",
       "note": "Grissom + White + Chaffee morrem asfixiados. Escotilha não pôde ser aberta contra diferencial de pressão.",
       "type": "warning"
@@ -27,7 +27,7 @@
     {
       "met": 25,
       "label": "PROGRAMA SUSPENSO",
-      "note": "Os voos tripulados do Apollo ficaram suspensos por 20 meses. A missão passou a se chamar Apollo 1 em homenagem póstuma.",
+      "note": "A data prevista para o lançamento passa. Os voos tripulados do Apollo só são retomados com a Apollo 7, em outubro de 1968, 20 meses após o incêndio.",
       "type": "info"
     }
   ]

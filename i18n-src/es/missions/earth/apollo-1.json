@@ -19,7 +19,7 @@
       "type": "warning"
     },
     {
-      "met": 1e-7,
+      "met": 0.00017,
       "label": "TRIPULACIÓN PERDIDA",
       "note": "Grissom, White y Chaffee perecen por asfixia. La escotilla no pudo abrirse contra la diferencia de presión.",
       "type": "warning"
@@ -27,7 +27,7 @@
     {
       "met": 25,
       "label": "PROGRAMA EN PAUSA",
-      "note": "Los vuelos tripulados del Apolo se interrumpieron durante 20 meses. La misión pasó a llamarse Apollo 1 en homenaje póstumo.",
+      "note": "Pasa la fecha prevista para el lanzamiento. Los vuelos tripulados del Apolo no se reanudan hasta el Apollo 7, en octubre de 1968, 20 meses después del incendio.",
       "type": "info"
     }
   ]

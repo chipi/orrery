@@ -4203,8 +4203,8 @@
     "why": "variant: виток (count of revolutions)",
     "tr": "961ddde8e2"
   },
-  "orbit|ru|missions/earth/vostok-5.json :: events.2.note": {
-    "why": "variant: виток (count of revolutions); re-read 2026-11-06 after the Karatal fix",
+  "orbit|ru|missions/earth/vostok-5.json :: events.3.note": {
+    "why": "variant: виток (count of revolutions); moved from events.2 when the closest-approach row was added 2026-12-15",
     "tr": "c3b8bd30ca"
   },
   "orbit|ru|missions/earth/vostok-5.json :: first": {
@@ -4215,8 +4215,8 @@
     "why": "variant: виток (count of revolutions)",
     "tr": "113b2e8b54"
   },
-  "orbit|ru|missions/earth/vostok-6.json :: events.2.note": {
-    "why": "variant: виток (count of revolutions)",
+  "orbit|ru|missions/earth/vostok-6.json :: events.3.note": {
+    "why": "variant: виток (count of revolutions); moved from events.2 when the closest-approach row was added 2026-12-15",
     "tr": "b270cc0982"
   },
   "orbit|ru|missions/earth/vostok-6.json :: first": {

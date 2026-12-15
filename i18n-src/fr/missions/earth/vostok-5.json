@@ -24,6 +24,12 @@
       "type": "info"
     },
     {
+      "met": 1.9035,
+      "label": "PASSAGE LE PLUS PROCHE",
+      "note": "Vers 09 h 40 UTC le 16 juin 1963, Vostok 6 passe à environ 5 km de Vostok 5, selon une estimation à l'œil.",
+      "type": "info"
+    },
+    {
       "met": 4.965,
       "label": "ÉJECTION + ATTERRISSAGE",
       "note": "Atterrissage près de Karatal le 19 juin 1963 à 11:06 UTC après 81 orbites.",

@@ -18,6 +18,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.007,
+      "label": "DICHTSTE NADERING",
+      "note": "Tien minuten na de lancering passeert Vostok 6 op ongeveer 5 km van Vostok 5, een schatting op het oog.",
+      "type": "info"
+    },
+    {
       "met": 0.5,
       "label": "BAANCORRECTIE-FOUT",
       "note": "Vooringeladen attitudesoftware zou de baan hebben verhoogd in plaats van verlaagd; grondcontroleurs leverden corrigerende gegevens.",

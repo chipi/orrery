@@ -19,7 +19,7 @@
       "type": "warning"
     },
     {
-      "met": 1e-7,
+      "met": 0.00017,
       "label": "BEMANNING VERLOREN",
       "note": "Grissom + White + Chaffee sterven aan verstikking. Luke kon niet worden geopend tegen de drukverschil.",
       "type": "warning"
@@ -27,7 +27,7 @@
     {
       "met": 25,
       "label": "PROGRAMMA STILGELEGD",
-      "note": "Bemande Apollo-vluchten lagen 20 maanden stil. De missie werd postuum als eerbetoon omgedoopt tot Apollo 1.",
+      "note": "De geplande lanceerdatum verstrijkt. Bemande Apollo-vluchten worden pas hervat met Apollo 7 in oktober 1968, 20 maanden na de brand.",
       "type": "info"
     }
   ]

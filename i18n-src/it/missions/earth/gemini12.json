@@ -19,6 +19,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.1764,
+      "label": "AGGANCIO CON AGENA",
+      "note": "Lovell si aggancia al bersaglio Agena 4 h 14 min dopo il lancio, alle 01:00 UTC del 12 novembre 1966.",
+      "type": "nominal"
+    },
+    {
       "met": 0.8118,
       "label": "EVA PADRONEGGIATO",
       "note": "Le EVA di Aldrin (5 h 30 m totali) con maniglie + addestramento subacqueo dimostrano che le passeggiate spaziali possono essere routine.",

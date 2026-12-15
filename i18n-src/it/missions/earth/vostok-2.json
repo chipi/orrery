@@ -18,15 +18,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.5,
-      "label": "FOTO DELLA TERRA",
-      "note": "Titov scattò le prime fotografie della Terra dall'orbita con una macchina fotografica a mano.",
+      "met": 0.3958,
+      "label": "SONNO",
+      "note": "Primo periodo di sonno nello spazio (~8 ore).",
       "type": "info"
     },
     {
-      "met": 0.8,
-      "label": "SONNO",
-      "note": "Primo periodo di sonno nello spazio (~8 ore).",
+      "met": 0.5,
+      "label": "FOTO DELLA TERRA",
+      "note": "Titov scattò le prime fotografie della Terra dall'orbita con una macchina fotografica a mano.",
       "type": "info"
     },
     {

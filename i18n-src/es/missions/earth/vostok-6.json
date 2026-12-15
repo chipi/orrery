@@ -18,6 +18,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.007,
+      "label": "MÁXIMA APROXIMACIÓN",
+      "note": "Diez minutos después del lanzamiento, Vostok 6 pasa a unos 5 km de Vostok 5, una estimación a ojo.",
+      "type": "info"
+    },
+    {
       "met": 0.5,
       "label": "ERROR DE CORRECCIÓN DE ÓRBITA",
       "note": "El software de actitud precargado habría elevado la órbita en lugar de reducirla; los controladores en tierra proporcionaron datos correctivos.",

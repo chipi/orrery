@@ -18,15 +18,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.5,
-      "label": "ERDFOTOS",
-      "note": "Titow fertigte die ersten Handkamera-Fotografien der Erde aus der Umlaufbahn an.",
+      "met": 0.3958,
+      "label": "SCHLAF",
+      "note": "Erste Schlafperiode im All (~8 Stunden).",
       "type": "info"
     },
     {
-      "met": 0.8,
-      "label": "SCHLAF",
-      "note": "Erste Schlafperiode im All (~8 Stunden).",
+      "met": 0.5,
+      "label": "ERDFOTOS",
+      "note": "Titow fertigte die ersten Handkamera-Fotografien der Erde aus der Umlaufbahn an.",
       "type": "info"
     },
     {

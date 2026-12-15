@@ -18,6 +18,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.007,
+      "label": "RAPPROCHEMENT MAXIMAL",
+      "note": "Dix minutes après le lancement, Vostok 6 passe à environ 5 km de Vostok 5, selon une estimation à l'œil.",
+      "type": "info"
+    },
+    {
       "met": 0.5,
       "label": "ERREUR DE CORRECTION D'ORBITE",
       "note": "Le logiciel d'attitude préchargé aurait relevé l'orbite au lieu de l'abaisser ; les contrôleurs au sol ont fourni des données correctives.",

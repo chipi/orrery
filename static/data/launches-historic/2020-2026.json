@@ -46692,6 +46692,74 @@
         }
       ],
       "fetched_at": "2026-12-15T00:00:00.000Z"
+    },
+    "2026-08-30-falcon-heavy-roman": {
+      "id": "2026-08-30-falcon-heavy-roman",
+      "net": "2026-08-30T11:26:00.000Z",
+      "net_precision": "minute",
+      "status": {
+        "code": "SUCCESS",
+        "label": "OS"
+      },
+      "name": "Falcon Heavy | Nancy Grace Roman Space Telescope",
+      "mission_name": "Nancy Grace Roman Space Telescope",
+      "orbit_abbrev": "L2",
+      "agency_id": "spx",
+      "agency_name": "SPX",
+      "rocket_config_name": "Falcon Heavy",
+      "rocket_family": "Falcon Heavy",
+      "pad_name": "LC39A",
+      "pad_location": "KSC",
+      "image_credit": "-",
+      "orrery_launcher_ref": "falcon-heavy",
+      "orrery_mission_ref": "roman",
+      "orrery_launch_site_ref": "lc-39a",
+      "tier": "T3",
+      "tier_reason": "standard",
+      "editorial_note": null,
+      "provenance_chain": [
+        {
+          "source": "nasa-direct",
+          "source_url": "https://science.nasa.gov/blogs/roman/2026/08/30/nasas-roman-space-telescope-launch-updates/",
+          "fetched_at": "2026-12-15T00:00:00.000Z",
+          "role": "primary"
+        }
+      ],
+      "fetched_at": "2026-12-15T00:00:00.000Z"
+    },
+    "2026-10-19-h3-24l-mmx": {
+      "id": "2026-10-19-h3-24l-mmx",
+      "net": "2026-10-19T19:41:03.000Z",
+      "net_precision": "second",
+      "status": {
+        "code": "SUCCESS",
+        "label": "OS"
+      },
+      "name": "H3-24L | MMX",
+      "mission_name": "MMX",
+      "orbit_abbrev": "-",
+      "agency_id": "jaxa",
+      "agency_name": "JAXA",
+      "rocket_config_name": "H3-24L",
+      "rocket_family": "H3-24L",
+      "pad_name": "Y2",
+      "pad_location": "TNSC",
+      "image_credit": "-",
+      "orrery_launcher_ref": "h3",
+      "orrery_mission_ref": "mmx",
+      "orrery_launch_site_ref": "tanegashima-yoshinobu",
+      "tier": "T3",
+      "tier_reason": "standard",
+      "editorial_note": null,
+      "provenance_chain": [
+        {
+          "source": "jaxa-direct",
+          "source_url": "https://global.jaxa.jp/press/2026/08/20260820-1_e.html",
+          "fetched_at": "2026-12-15T00:00:00.000Z",
+          "role": "primary"
+        }
+      ],
+      "fetched_at": "2026-12-15T00:00:00.000Z"
     }
   }
 }

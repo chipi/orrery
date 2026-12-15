@@ -19,7 +19,7 @@
       "type": "warning"
     },
     {
-      "met": 1e-7,
+      "met": 0.00017,
       "label": "EQUIPAGGIO PERSO",
       "note": "Grissom + White + Chaffee muoiono per asfissia. Il portello non poteva essere aperto contro il differenziale di pressione.",
       "type": "warning"
@@ -27,7 +27,7 @@
     {
       "met": 25,
       "label": "PROGRAMMA SOSPESO",
-      "note": "I voli Apollo con equipaggio furono sospesi per 20 mesi. La missione fu ribattezzata Apollo 1 in onore postumo.",
+      "note": "La data di lancio prevista passa. I voli Apollo con equipaggio riprendono solo con Apollo 7 nell'ottobre 1968, 20 mesi dopo l'incendio.",
       "type": "info"
     }
   ]

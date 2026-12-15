@@ -19,6 +19,12 @@
       "type": "nominal"
     },
     {
+      "met": 0.1764,
+      "label": "AMARRAGE À L'AGENA",
+      "note": "Lovell s'amarre à la cible Agena 4 h 14 min après le lancement, à 01 h 00 UTC le 12 novembre 1966.",
+      "type": "nominal"
+    },
+    {
       "met": 0.8118,
       "label": "EVA MAÎTRISÉE",
       "note": "Les EVA d'Aldrin (5 h 30 m au total) avec poignées + entraînement sous l'eau prouvent que les sorties peuvent être routinières.",

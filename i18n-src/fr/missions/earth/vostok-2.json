@@ -18,15 +18,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.5,
-      "label": "PHOTOS DE LA TERRE",
-      "note": "Titov a pris les premières photographies de la Terre à main levée depuis l'orbite.",
+      "met": 0.3958,
+      "label": "SOMMEIL",
+      "note": "Première période de sommeil dans l'espace (~8 heures).",
       "type": "info"
     },
     {
-      "met": 0.8,
-      "label": "SOMMEIL",
-      "note": "Première période de sommeil dans l'espace (~8 heures).",
+      "met": 0.5,
+      "label": "PHOTOS DE LA TERRE",
+      "note": "Titov a pris les premières photographies de la Terre à main levée depuis l'orbite.",
       "type": "info"
     },
     {

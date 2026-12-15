@@ -26,9 +26,21 @@
       "type": "info"
     },
     {
+      "met": 23.5645,
+      "label": "DÉSAMARRAGE",
+      "note": "Soyuz 11 se désamarre de Salyut 1 le 29 juin 1971 à 18 h 28 UTC.",
+      "type": "nominal"
+    },
+    {
       "met": 23.7443,
       "label": "DÉCOMPRESSION",
       "note": "Soupape ouverte à la séparation des modules ; dépressurisation de la cabine à ~168 km. Équipage perdu.",
+      "type": "warning"
+    },
+    {
+      "met": 23.7651,
+      "label": "ATTERRISSAGE",
+      "note": "Le module de descente atterrit au Kazakhstan à 23 h 16 min 52 s UTC ; l'équipe de récupération découvre Dobrovolsky, Volkov et Patsayev morts.",
       "type": "warning"
     }
   ]

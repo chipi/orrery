@@ -26,9 +26,21 @@
       "type": "info"
     },
     {
+      "met": 23.5645,
+      "label": "ONTKOPPELEN",
+      "note": "Soyuz 11 koppelt op 29 juni 1971 om 18:28 UTC los van Salyut 1.",
+      "type": "nominal"
+    },
+    {
       "met": 23.7443,
       "label": "DECOMPRESSIE",
       "note": "Klep opent bij modulescheiding; cabine depressuriseert op ~168 km. Bemanning verloren.",
+      "type": "warning"
+    },
+    {
+      "met": 23.7651,
+      "label": "LANDING",
+      "note": "De afdalingsmodule landt om 23:16:52 UTC in Kazachstan; het bergingsteam vindt Dobrovolski, Volkov en Patsajev dood.",
       "type": "warning"
     }
   ]

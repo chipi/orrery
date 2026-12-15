@@ -51,6 +51,12 @@
       "type": "nominal"
     },
     {
+      "met": 1527.8007,
+      "label": "LAATSTE BEMANNING VERTREKT",
+      "note": "Soyuz T-15 koppelt op 25 juni 1986 om 14:58 UTC los en brengt de bemanning terug naar Mir: de laatste mensen aan boord van Salyut 7.",
+      "type": "nominal"
+    },
+    {
       "met": 3215.18,
       "label": "HERINTREDE",
       "note": "Salyut 7 en Kosmos 1686 treden op 1991-02-07 boven Argentinië weer de atmosfeer in.",

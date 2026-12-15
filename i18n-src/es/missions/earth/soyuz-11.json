@@ -26,9 +26,21 @@
       "type": "info"
     },
     {
+      "met": 23.5645,
+      "label": "DESACOPLAMIENTO",
+      "note": "La Soyuz 11 se desacopla de la Salyut 1 el 29 de junio de 1971 a las 18:28 UTC.",
+      "type": "nominal"
+    },
+    {
       "met": 23.7443,
       "label": "DESCOMPRESIÓN",
       "note": "La válvula se abre en la separación de módulos; la cabina se despresuriza a ~168 km. Tripulación perdida.",
+      "type": "warning"
+    },
+    {
+      "met": 23.7651,
+      "label": "ATERRIZAJE",
+      "note": "El módulo de descenso aterriza en Kazajistán a las 23:16:52 UTC; el equipo de recuperación encuentra muertos a Dobrovolski, Volkov y Patsáyev.",
       "type": "warning"
     }
   ]

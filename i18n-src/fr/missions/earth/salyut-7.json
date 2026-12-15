@@ -51,6 +51,12 @@
       "type": "nominal"
     },
     {
+      "met": 1527.8007,
+      "label": "DERNIER ÉQUIPAGE DÉPART",
+      "note": "Soyuz T-15 se désamarre le 25 juin 1986 à 14 h 58 UTC et ramène l'équipage vers Mir : les dernières personnes à bord de Salyut 7.",
+      "type": "nominal"
+    },
+    {
       "met": 3215.18,
       "label": "RENTRÉE",
       "note": "Salyut 7 et Kosmos 1686 rentrent dans l'atmosphère le 1991-02-07 au-dessus de l'Argentine.",

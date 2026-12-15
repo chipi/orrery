@@ -16,7 +16,7 @@
     {
       "met": 0.0833,
       "label": "위성 방출",
-      "note": "발사 약 두 시간 뒤, 여섯 기의 CubeSats가 약 500km 고도에서 분리되었다(Isar, Space.com 보도 기준). \\\"Let It Go\\\" 실험은 상단 단(stage)에 남았다.",
+      "note": "발사 약 두 시간 뒤, 여섯 기의 CubeSats가 약 500km 고도에서 분리되었다(Isar, Space.com 보도 기준). \"Let It Go\" 실험은 상단에 남았다.",
       "type": "nominal"
     }
   ]

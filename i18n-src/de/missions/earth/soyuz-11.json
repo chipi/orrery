@@ -26,9 +26,21 @@
       "type": "info"
     },
     {
+      "met": 23.5645,
+      "label": "ABDOCKEN",
+      "note": "Soyuz 11 koppelt am 29. Juni 1971 um 18:28 UTC von Salyut 1 ab.",
+      "type": "nominal"
+    },
+    {
       "met": 23.7443,
       "label": "DEKOMPRESSION",
       "note": "Ventil öffnet sich bei Modultrennung; Kabine depressurisiert bei ~168 km. Besatzung verloren.",
+      "type": "warning"
+    },
+    {
+      "met": 23.7651,
+      "label": "LANDUNG",
+      "note": "Das Abstiegsmodul landet um 23:16:52 UTC in Kasachstan; das Bergungsteam findet Dobrowolski, Wolkow und Pazajew tot auf.",
       "type": "warning"
     }
   ]

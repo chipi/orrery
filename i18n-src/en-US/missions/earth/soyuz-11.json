@@ -21,9 +21,21 @@
       "type": "info"
     },
     {
+      "met": 23.5645,
+      "label": "UNDOCK",
+      "note": "Soyuz 11 undocks from Salyut 1 on 29 June 1971 at 18:28 UTC.",
+      "type": "nominal"
+    },
+    {
       "met": 23.7443,
       "label": "DECOMPRESSION",
       "note": "Valve opens at module separation; cabin depressurises at ~168 km. Crew lost.",
+      "type": "warning"
+    },
+    {
+      "met": 23.7651,
+      "label": "LANDING",
+      "note": "The descent module lands in Kazakhstan at 23:16:52 UTC; the recovery team finds Dobrovolsky, Volkov and Patsayev dead.",
       "type": "warning"
     }
   ]

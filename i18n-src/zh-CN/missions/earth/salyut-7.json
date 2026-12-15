@@ -51,6 +51,12 @@
       "type": "nominal"
     },
     {
+      "met": 1527.8007,
+      "label": "最后一批乘组离开",
+      "note": "Soyuz T-15 于 1986 年 6 月 25 日 14:58 UTC 脱离对接，将乘组带回 Mir：他们是最后留在 Salyut 7 上的人。",
+      "type": "nominal"
+    },
+    {
       "met": 3215.18,
       "label": "再入大气层",
       "note": "Salyut 7 与 Kosmos 1686 于 1991-02-07 在阿根廷上空再入大气层。",

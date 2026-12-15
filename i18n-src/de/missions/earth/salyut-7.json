@@ -51,6 +51,12 @@
       "type": "nominal"
     },
     {
+      "met": 1527.8007,
+      "label": "LETZTE BESATZUNG VERLÄSST DIE STATION",
+      "note": "Soyuz T-15 koppelt am 25. Juni 1986 um 14:58 UTC ab und bringt die Besatzung zurück zur Mir: die letzten Menschen an Bord von Salyut 7.",
+      "type": "nominal"
+    },
+    {
       "met": 3215.18,
       "label": "WIEDEREINTRITT",
       "note": "Salyut 7 und Kosmos 1686 treten am 1991-02-07 über Argentinien wieder in die Atmosphäre ein.",

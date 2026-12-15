@@ -51,6 +51,12 @@
       "type": "nominal"
     },
     {
+      "met": 1527.8007,
+      "label": "ULTIMO EQUIPAGGIO PARTE",
+      "note": "La Soyuz T-15 si sgancia il 25 giugno 1986 alle 14:58 UTC e riporta l'equipaggio sulla Mir: sono gli ultimi esseri umani a bordo della Salyut 7.",
+      "type": "nominal"
+    },
+    {
       "met": 3215.18,
       "label": "RIENTRO",
       "note": "Salyut 7 e Kosmos 1686 rientrano il 1991-02-07 sopra l'Argentina.",

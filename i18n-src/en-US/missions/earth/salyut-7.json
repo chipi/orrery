@@ -51,6 +51,12 @@
       "type": "nominal"
     },
     {
+      "met": 1527.8007,
+      "label": "LAST CREW LEAVES",
+      "note": "Soyuz T-15 undocks on 25 June 1986 at 14:58 UTC and takes the crew back to Mir: the last people aboard Salyut 7.",
+      "type": "nominal"
+    },
+    {
       "met": 3215.18,
       "label": "RE-ENTRY",
       "note": "Salyut 7 and Kosmos 1686 re-enter on 1991-02-07 over Argentina.",

@@ -29,7 +29,13 @@
     {
       "met": 3.8168,
       "label": "UNDOCK",
-      "note": "Final undock 1975-07-19 15:26 UTC. Soyuz 19 lands 1975-07-21 in Kazakhstan.",
+      "note": "Final undock 1975-07-19 15:26 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 5.6256,
+      "label": "SOYUZ 19 LANDS",
+      "note": "Soyuz 19 lands in Kazakhstan on 21 July 1975 at 10:50 UTC.",
       "type": "nominal"
     },
     {

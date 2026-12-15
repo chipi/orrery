@@ -34,7 +34,13 @@
     {
       "met": 3.8168,
       "label": "DÉSARRIMAGE",
-      "note": "Dernier désamarrage le 1975-07-19 à 15 h 26 UTC. Soyuz 19 atterrit le 1975-07-21 au Kazakhstan.",
+      "note": "Désamarrage final le 1975-07-19 à 15 h 26 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 5.6256,
+      "label": "ATTERRISSAGE DE SOYUZ 19",
+      "note": "Soyuz 19 atterrit au Kazakhstan le 21 juillet 1975 à 10 h 50 UTC.",
       "type": "nominal"
     },
     {

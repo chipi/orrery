@@ -34,7 +34,13 @@
     {
       "met": 3.8168,
       "label": "DESACOPLAGEM",
-      "note": "Desacoplagem final em 1975-07-19 15:26 UTC. A Soyuz 19 pousa em 1975-07-21, no Cazaquistão.",
+      "note": "Desacoplamento final em 1975-07-19 15:26 UTC.",
+      "type": "nominal"
+    },
+    {
+      "met": 5.6256,
+      "label": "SOYUZ 19 POUSA",
+      "note": "A Soyuz 19 pousa no Cazaquistão em 21 de julho de 1975, às 10:50 UTC.",
       "type": "nominal"
     },
     {

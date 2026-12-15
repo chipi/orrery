@@ -51,6 +51,12 @@
       "type": "nominal"
     },
     {
+      "met": 1527.8007,
+      "label": "ÚLTIMA TRIPULACIÓN SE MARCHA",
+      "note": "Soyuz T-15 se desacopla el 25 de junio de 1986 a las 14:58 UTC y devuelve a la tripulación a Mir: las últimas personas a bordo de Salyut 7.",
+      "type": "nominal"
+    },
+    {
       "met": 3215.18,
       "label": "REENTRADA",
       "note": "Salyut 7 y Kosmos 1686 reentran el 1991-02-07 sobre Argentina.",

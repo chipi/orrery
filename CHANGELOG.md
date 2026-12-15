@@ -24,6 +24,16 @@ Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106
 - **3D scenes: canvases that only feed a texture stay in CPU memory** (`TEXTURE_2D`). Phone
   profile, worst frame: Apollo 11's descent opening 450-483 ms, now 167-250; STS-1's launch
   1,083-1,100 ms, now 700-983.
+- **/fly: the launch is prepared while the opening screen waits** (its data, ascent and launcher
+  model). STS-1, phone profile: the launch's worst opening frame 633-750 ms, now 400-417.
+- **/fly: Vega 1's balloon and Voyager 1's narrow-angle camera link their shaders with the cruise**,
+  not when the film reaches them.
+
+### Fixed
+
+- **Image-based lighting on every 3D scene after the first:** the environment map was shared
+  across WebGL contexts, so each /fly act after the cruise drew with none. High and cinematic
+  quality only.
 
 ### Docs
 

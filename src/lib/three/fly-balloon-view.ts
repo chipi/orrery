@@ -105,6 +105,9 @@ export function createBalloonView() {
 
   const light = new THREE.Color();
   return {
+    /** For the cruise warm-up to link its programs before the film reaches the beat. */
+    scene,
+    camera,
     /** Draw the beat at `f` (0 at entry, 1 at the last signal) with `renderer`. */
     render(renderer: THREE.WebGLRenderer, aspect: number, f: number): void {
       // The Sun rises slowly at the balloon's pace: dark until the terminator, then climbing.

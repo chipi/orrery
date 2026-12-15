@@ -134,6 +134,13 @@ export function createMoonPassView() {
   );
   scene.add(glow);
 
+  // A new program only when a material gains or loses its map: needsUpdate set on every frame
+  // made three.js rebuild both materials' program parameters each frame of the beat.
+  const setMap = (mat: THREE.MeshStandardMaterial, map: THREE.Texture | null): void => {
+    if (!mat.map !== !map) mat.needsUpdate = true;
+    mat.map = map;
+  };
+
   const craftHolder = new THREE.Group();
   scene.add(craftHolder);
   let craftSource: THREE.Object3D | null = null;
@@ -178,9 +185,8 @@ export function createMoonPassView() {
       planet.visible = shot.planet != null;
       if (shot.planet) {
         const pm = planet.material as THREE.MeshStandardMaterial;
-        pm.map = texture(TEXTURE[shot.planet]);
+        setMap(pm, texture(TEXTURE[shot.planet]));
         pm.color.set(0xffffff);
-        pm.needsUpdate = true;
         rings.visible = shot.planet === 'saturn';
       }
 
@@ -188,9 +194,8 @@ export function createMoonPassView() {
         // Beside a small body: the body large below left, the craft holding off it, drifting.
         moon.visible = true;
         const mm = moon.material as THREE.MeshStandardMaterial;
-        mm.map = null;
+        setMap(mm, null);
         mm.color.set(SMALL_BODY[small].color);
-        mm.needsUpdate = true;
         moon.scale.setScalar(1.25);
         moon.position.set(-1.3, -0.9, -9);
         moon.rotation.set(0.4, -0.5 + f * 0.6, 0.2);
@@ -215,13 +220,12 @@ export function createMoonPassView() {
         moon.visible = true;
         const mm = moon.material as THREE.MeshStandardMaterial;
         if (shot.moon === 'phoebe') {
-          mm.map = null;
+          setMap(mm, null);
           mm.color.set(0x3b3733);
         } else {
-          mm.map = texture(TEXTURE[shot.moon as Exclude<PassMoon, 'phoebe'>]);
+          setMap(mm, texture(TEXTURE[shot.moon as Exclude<PassMoon, 'phoebe'>]));
           mm.color.set(0xffffff);
         }
-        mm.needsUpdate = true;
         moon.scale.setScalar(1.9);
         moon.position.set(-1.1, -1.7, -7);
         moon.rotation.set(0.1, -0.6 + f * 0.25, 0);

@@ -10,7 +10,7 @@ import {
   narrowAngleAt,
   stopAtWindow,
 } from '$lib/fly/flight-beats';
-import { createNarrowAngleView } from '$lib/three/narrow-angle-view';
+import { createNarrowAngleView, NARROW_ANGLE_LAYER } from '$lib/three/narrow-angle-view';
 import { createSunStar } from '$lib/three/sun-star';
 import { advanceMissionT, type LaunchCoastWarp } from '$lib/orbital/launch-coast-warp';
 import type { PlayClock } from '$lib/fly/fly-clock';
@@ -3068,8 +3068,27 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     } else draw2d();
   }
 
+  /**
+   * Builds the views this mission's beats draw in, so the cruise warm-up links their programs
+   * before the film reaches them (ADR-106): built at the beat, Vega 1's balloon and Voyager 1's
+   * narrow-angle camera each linked two in view. Returns what to warm besides the cruise scenes.
+   */
+  function prepareBeatViews(missionId: string): { scene: THREE.Object3D; camera: THREE.Camera }[] {
+    const beats = flightBeats(missionId);
+    const views: { scene: THREE.Object3D; camera: THREE.Camera }[] = [];
+    if (beats.some((b) => b.narrowAngleFovDeg)) {
+      narrowView ??= createNarrowAngleView(scene);
+      const lens = camera.clone();
+      lens.layers.set(NARROW_ANGLE_LAYER);
+      views.push({ scene: narrowView.sprites, camera: lens });
+    }
+    if (beats.some((b) => b.sight === 'balloon')) views.push((balloonView ??= createBalloonView()));
+    return views;
+  }
+
   return {
     frame,
+    prepareBeatViews,
     dispose: () => {
       for (const t of STILL_INPUTS) window.removeEventListener(t, pokeStill);
     },

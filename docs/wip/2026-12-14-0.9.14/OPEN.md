@@ -56,11 +56,29 @@ Branch: `tech-debt/0.9.14`, from `origin/main` at `cb8b2c4e404`.
     build, phone profile, 3 runs, worst frame: descent open 450-483 ms -> 167-250 ms; STS-1 launch
     1,083-1,100 ms -> 700-983 ms. Not measured: a real phone; whether the pixels change (the
     software 2D path draws the same gradients and image data; not diffed).
-- **Still open on act opens:** the launch's ~0.7-1.0 s (scene build and `getContext` in
-  `LaunchScene`'s mount, ADR-106); coast, deploy/docking, return and winged return unmeasured; the
-  beat views (balloon, moon pass, narrow-angle) link in view on first show (advisor review
-  2026-12-14). The phone measurement in the FLY debug tab decides between a persistent act
-  renderer and the one-context refactor.
+- **Done 2026-12-15 (operator: items 1-3):**
+  - **The hero environment is per renderer** (`hero-materials.ts`). It is a render target, which
+    exists only in the context that drew it; shared, every renderer after the first (each act after
+    the cruise) bound a texture its context did not have and got no image-based lighting. Seen on
+    `?quality=high`: the launch act's environment had no GL texture (`glTexture=false`, then
+    `true`). The cost on SwiftShader, desktop, high tier: the launch's worst frame 1,000-1,367 ms
+    -> 1,500-1,850 ms (the first lit draw; a real GPU not measured).
+  - **The launch is prepared while the opening screen waits** (`prepareLaunch` in the page, then
+    `ascentSummaryFor` and `prepareLauncherModel`, one idle slot each). STS-1, dev, phone profile,
+    3 runs: the launch's worst frame 633-750 ms -> 400-417 ms; the opening screen's worst frame
+    150-283 -> 167-300 ms (no clear change).
+  - **Beat views linked with the cruise** (see ADR-106, not built): Vega 1's balloon and Voyager 1's
+    narrow-angle camera, 2 links each in view before, 0 after. The moon pass no longer sets
+    `needsUpdate` on every frame.
+- **Still open on act opens:** coast, deploy/docking, return and winged return unmeasured; the
+  moon-pass view on missions other than Dawn. The phone measurement in the FLY debug tab decides
+  between a persistent act renderer and the one-context refactor.
+- **Test duration (docker-e2e on 72710de7345):** 43 min wall, each shard ~9.5 min setup (6.6 min of
+  it `npm run build`, done by all 20 shards) plus 10.7-33.5 min of tests (393 test-minutes in all).
+  Playwright shards contiguous test ranges by count in file order, so the `explore-*` specs bunch.
+  Options: build once and share `build/` as an artifact (~5 min off the wall); choose each shard's
+  files from recorded durations (~14 min off); trim the heaviest specs (`explore-hud` 28 min over
+  three projects, `footer-dock` 18.5, `i18n-all-routes` 16.7, `select-focus` 16.6).
 
 - **Flight films v2** (the HUD changed): the 12 in `~/Videos/orrery-flights/2026-12-04/` and the 18
   other iconic missions, to `~/Videos/orrery-flights/2026-12-12-v2/`, with

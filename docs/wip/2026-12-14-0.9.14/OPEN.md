@@ -76,9 +76,17 @@ Branch: `tech-debt/0.9.14`, from `origin/main` at `cb8b2c4e404`.
 - **Test duration (docker-e2e on 72710de7345):** 43 min wall, each shard ~9.5 min setup (6.6 min of
   it `npm run build`, done by all 20 shards) plus 10.7-33.5 min of tests (393 test-minutes in all).
   Playwright shards contiguous test ranges by count in file order, so the `explore-*` specs bunch.
-  Options: build once and share `build/` as an artifact (~5 min off the wall); choose each shard's
-  files from recorded durations (~14 min off); trim the heaviest specs (`explore-hud` 28 min over
-  three projects, `footer-dock` 18.5, `i18n-all-routes` 16.7, `select-focus` 16.6).
+  - **Done 2026-12-15 (operator go):** each leg's spec files come from `scripts/e2e-shard.mjs`,
+    packed by recorded duration (`tests/e2e/shard-durations.json`, seeded from run 49512752194's
+    logs). Simulated on that run: legs 8.9-31.3 min of tests -> ~20 each. Every leg now uploads
+    `playwright-results.json` (artifact `e2e-results-*`); refresh the durations with
+    `scripts/e2e-durations.mjs` when legs drift apart. The five grid keyboard-nav specs count as
+    the median until then (the log names their helper, not them).
+  - **Not done: building once.** `build/` is 3.9 GB, 3.3 GB of it `static/` copied (1,325 static
+    files left out on purpose). A build job before the shards would add its ~8 min to the wall
+    instead of the shards' parallel 6.6 min, and the minutes are free (public repo).
+  - Open: the heaviest specs (`explore-hud` 28 min over three projects, `footer-dock` 18.5,
+    `i18n-all-routes` 16.7, `select-focus` 16.6).
 
 - **Flight films v2** (the HUD changed): the 12 in `~/Videos/orrery-flights/2026-12-04/` and the 18
   other iconic missions, to `~/Videos/orrery-flights/2026-12-12-v2/`, with

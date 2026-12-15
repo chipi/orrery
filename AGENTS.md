@@ -379,6 +379,10 @@ needs evidence (detector counts or a graded sample) and the operator's yes; if
 another locale's quality is insufficient, raise it with the operator, don't
 change the model. Retry ladders re-prompt with corrections on the locale's own
 model, they never escalate. `scripts/lib/translate-model.test.ts` enforces it.
+The calls go through the homelab LiteLLM gateway (budgeted key `orrery-automation`,
+traced in Langfuse): source `~/.config/orrery/litellm.env`, which sets
+`ANTHROPIC_API_KEY` and `ANTHROPIC_BASE_URL`; the models are the gateway aliases
+`claude-auto-haiku` / `claude-auto-sonnet`. Never a direct Anthropic key from a `.env`.
 Always run the translators with a **concurrency pool** (≈6-wide), never a bare
 sequential `for await` loop.
 

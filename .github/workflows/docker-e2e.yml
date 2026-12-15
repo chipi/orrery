@@ -324,6 +324,9 @@ jobs:
         run: |
           (
             set +e
+            # The runner image's packages.microsoft.com source answered 403 on 2026-12-15 and
+            # failed apt-get update inside install-deps; nothing here installs from it.
+            grep -l 'packages.microsoft.com' /etc/apt/sources.list.d/* 2>/dev/null | xargs -r sudo rm -f
             retry() { for i in 1 2 3; do "$@" && return 0; echo "attempt $i failed: $*"; sleep $((i * 15)); done; return 1; }
             if [ "${{ steps.pw-cache.outputs.cache-hit }}" = 'true' ]; then
               retry npx playwright install-deps chromium

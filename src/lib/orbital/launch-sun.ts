@@ -12,7 +12,7 @@
  *   > +15               midday
  */
 
-import { flightOf } from '$lib/fly-trajectory-ids';
+import { flightOf } from '../fly-trajectory-ids';
 import type { LightId } from './ascent-director';
 
 const D2R = Math.PI / 180;

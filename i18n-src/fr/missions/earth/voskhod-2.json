@@ -19,7 +19,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.0061,
       "label": "INSERTION ORBITALE",
       "note": "Insertion en orbite terrestre 167 × 475 km, inclinaison 64,8°.",
       "type": "nominal"
@@ -31,9 +31,9 @@
       "type": "info"
     },
     {
-      "met": 1.05,
-      "label": "DÉSORBITAGE",
-      "note": "Le système d'atterrissage automatique échoue ; Beliaïev pilote manuellement la descente. Atterrissage brutal 390 km du point cible dans la neige de l'oblast de Perm.",
+      "met": 1.085,
+      "label": "ATTERRISSAGE",
+      "note": "Le système d'atterrissage automatique tombe en panne ; Beliaïev pilote manuellement la descente. Atterrissage brutal dans la neige de l'oblast de Perm, à environ 386 km de la cible, le 1965-03-19 à 09:02 UTC.",
       "type": "warning"
     },
     {

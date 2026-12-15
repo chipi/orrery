@@ -32,9 +32,9 @@
       "type": "nominal"
     },
     {
-      "met": 3.8,
+      "met": 3.8168,
       "label": "UNDOCKING",
-      "note": "Definitieve ontkoppeling 1975-07-19 16:26 UTC. Soyuz 19 landt 1975-07-21 in Kazachstan.",
+      "note": "Laatste ontkoppeling 1975-07-19 15:26 UTC. Soyuz 19 landt 1975-07-21 in Kazachstan.",
       "type": "nominal"
     },
     {

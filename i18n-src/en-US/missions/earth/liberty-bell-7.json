@@ -15,19 +15,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.0035,
+      "met": 0.00366,
       "label": "APOGEE",
-      "note": "Apogee 190 km after 2.5 minutes; ~5 min of weightlessness.",
+      "note": "Apogee 190 km about 5 minutes after liftoff; about 5 min of weightlessness.",
       "type": "info"
     },
     {
       "met": 0.0108,
       "label": "SPLASHDOWN",
-      "note": "Atlantic Ocean 486 km downrange. Hatch fired prematurely — capsule flooded and sank. Grissom escaped; recovered by USS Randolph.",
+      "note": "Atlantic Ocean 486 km downrange. The hatch blew early (the cause is still disputed); the capsule flooded and sank. Grissom escaped and was recovered by USS Randolph.",
       "type": "warning"
     },
     {
-      "met": 13880,
+      "met": 13878,
       "label": "CAPSULE RECOVERY",
       "note": "Liberty Bell 7 raised from 4900 m depth by Oceaneering International, 1999-07-20.",
       "type": "info"

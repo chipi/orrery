@@ -14,15 +14,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.006944,
       "label": "ORBITA",
       "note": "Volo di 14 orbite a 195 × 315 km, inclinazione di 42,6°.",
       "type": "nominal"
     },
     {
-      "met": 0.875,
+      "met": 0.8465,
       "label": "DE-ORBITA",
-      "note": "Sparo retrorazzi del modulo di servizio sull'Africa.",
+      "note": "Accensione retrorazzi del modulo di servizio, comandata dalla nave di tracciamento Yuan Wang 3 al largo della Namibia.",
       "type": "nominal"
     },
     {

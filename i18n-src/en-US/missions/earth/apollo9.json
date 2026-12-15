@@ -10,7 +10,7 @@
     {
       "met": 0,
       "label": "LAUNCH",
-      "note": "Saturn V (AS-504) from Kennedy Space Center LC-39A 1969-03-03 16:00 UTC — third Saturn V flight, first crewed launch carrying LM.",
+      "note": "Saturn V (AS-504) from Kennedy Space Center LC-39A 1969-03-03 16:00 UTC: the fourth Saturn V flight and the first crewed launch carrying a lunar module.",
       "type": "nominal"
     },
     {
@@ -20,31 +20,31 @@
       "type": "nominal"
     },
     {
-      "met": 4.2,
-      "label": "LM SEPARATION",
-      "note": "McDivitt + Schweickart undock Spider, fly up to 183 km from Gumdrop over six hours. First crewed flight where the spacecraft + crew aren't both attached to a re-entry vehicle.",
-      "type": "info"
-    },
-    {
-      "met": 4.5,
+      "met": 3.041,
       "label": "EVA",
       "note": "Schweickart does EVA of about 38 min on LM porch. Scott stand-up EVA from CSM hatch. First validation of Apollo PLSS backpack.",
       "type": "info"
     },
     {
-      "met": 4.5,
+      "met": 3.8608,
+      "label": "LM SEPARATION",
+      "note": "McDivitt and Schweickart undock Spider and fly up to 183 km from Gumdrop over six hours: the first crewed flight of a lunar module.",
+      "type": "info"
+    },
+    {
+      "met": 4.1267,
       "label": "RENDEZVOUS + REDOCK",
       "note": "Spider rendezvous + redocks with Gumdrop, completing the lunar-procedure dress rehearsal in Earth orbit.",
       "type": "nominal"
     },
     {
-      "met": 5,
+      "met": 4.2241,
       "label": "LM JETTISON",
       "note": "Spider descent stage deorbited (reentered March 1969, Indian Ocean); ascent stage was fired to depletion and boosted to a high orbit — it decayed 1981.",
       "type": "nominal"
     },
     {
-      "met": 10.04,
+      "met": 10.0006,
       "label": "SPLASHDOWN",
       "note": "CM splashed down in North Atlantic 1969-03-13 17:00 UTC after 151 orbits. Recovery by USS Guadalcanal.",
       "type": "nominal"

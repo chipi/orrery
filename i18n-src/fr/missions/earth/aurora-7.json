@@ -18,7 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00353,
       "label": "INSERTION ORBITALE",
       "note": "Insertion sur une orbite terrestre de 161 × 268 km.",
       "type": "nominal"
@@ -26,7 +26,7 @@
     {
       "met": 0.205,
       "label": "AMERRISSAGE",
-      "note": "Océan Atlantique, ~400 km au-delà de la cible ; Carpenter retrouvé après près d'une heure et hissé à bord environ 3 heures après l'amerrissage. USS Pierce, USS Intrepid.",
+      "note": "Océan Atlantique, à environ 400 km au-delà de la cible.",
       "type": "warning"
     }
   ]

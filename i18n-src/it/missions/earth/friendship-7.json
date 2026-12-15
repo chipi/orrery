@@ -18,15 +18,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.003704,
       "label": "INSERIMENTO IN ORBITA",
       "note": "Inserimento in un'orbita terrestre di 159 × 265 km, inclinazione 32,5°.",
       "type": "nominal"
     },
     {
-      "met": 0.005,
+      "met": 0.052,
       "label": "«LUCCIOLE»",
-      "note": "Glenn riferisce di «lucciole» luminose fuori dal finestrino — cristalli di ghiaccio che si staccavano dall'esterno della navicella, visti all'alba orbitale.",
+      "note": "Al suo primo alba orbitale Glenn riferisce la presenza di \"lucciole\" luminose fuori dal finestrino, che in seguito si scoprirono essere particelle di ghiaccio staccatesi dalla navicella.",
       "type": "info"
     },
     {

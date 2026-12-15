@@ -22,17 +22,17 @@
     {
       "met": 0.5,
       "label": "INNALZAMENTO DELL'APOGEO",
-      "note": "Orbita innalzata a 1408 km di apogeo — l'orbita con equipaggio più alta dal lancio dell'Apollo 17.",
+      "note": "Orbita innalzata fino a un apogeo di 1.408 km: l'orbita terrestre più alta mai raggiunta da un equipaggio, al di sopra di Gemini 11 nel 1966.",
       "type": "info"
     },
     {
-      "met": 3,
+      "met": 2.0598,
       "label": "EVA COMMERCIALE",
       "note": "Isaacman + Gillis sono usciti dal portello della cabina nel vuoto — prima passeggiata spaziale commerciale.",
       "type": "nominal"
     },
     {
-      "met": 4.93,
+      "met": 4.9257,
       "label": "AMMARAGGIO",
       "note": "La Resilience è ammarata al largo della Florida il 2024-09-15 alle 07:36 UTC.",
       "type": "nominal"

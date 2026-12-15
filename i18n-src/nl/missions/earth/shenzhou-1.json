@@ -14,15 +14,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.006944,
       "label": "BAAN",
       "note": "Vlucht van 14 banen op 195 × 315 km, inclinatie 42,6°.",
       "type": "nominal"
     },
     {
-      "met": 0.875,
+      "met": 0.8465,
       "label": "BAANVERLAGING",
-      "note": "Retroraketvuur van de servicemoduul boven Afrika.",
+      "note": "Retrovuur van de servicemodule, aangestuurd vanaf het volgschip Yuan Wang 3 voor de kust van Namibië.",
       "type": "nominal"
     },
     {

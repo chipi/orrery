@@ -19,7 +19,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.0061,
       "label": "INSERCIÓN EN ÓRBITA",
       "note": "Inserción en órbita terrestre de 167 × 475 km, inclinación 64,8°.",
       "type": "nominal"
@@ -31,9 +31,9 @@
       "type": "info"
     },
     {
-      "met": 1.05,
-      "label": "DESORBITACIÓN",
-      "note": "El sistema automático de aterrizaje falla; Beliáyev pilota el descenso manualmente. Aterrizaje brusco a 390 km del punto previsto, sobre la nieve del óblast de Perm.",
+      "met": 1.085,
+      "label": "ATERRIZAJE",
+      "note": "El sistema de aterrizaje automático falla; Beliáyev pilota manualmente el descenso. Aterrizaje forzoso en la nieve del óblast de Perm, a unos 386 km del objetivo, 1965-03-19 09:02 UTC.",
       "type": "warning"
     },
     {

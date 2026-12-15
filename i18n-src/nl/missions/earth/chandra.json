@@ -14,7 +14,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.000058,
       "label": "MOTORLEK, KORTSLUITING",
       "note": "Een losse pen brak drie waterstofkoelbuizen in motor 3, en wisselstroombus 1 kreeg een kortsluiting van een halve seconde; alle drie de motoren draaiden tot de afsluiting, 16 ft/s te langzaam.",
       "type": "warning"

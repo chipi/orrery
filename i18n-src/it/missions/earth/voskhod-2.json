@@ -19,7 +19,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.0061,
       "label": "INSERIMENTO ORBITALE",
       "note": "Inserimento in orbita terrestre 167 × 475 km, inclinazione 64,8°.",
       "type": "nominal"
@@ -31,9 +31,9 @@
       "type": "info"
     },
     {
-      "met": 1.05,
-      "label": "USCITA DALL'ORBITA",
-      "note": "Il sistema di atterraggio automatico fallisce; Beljaev pilota manualmente la discesa. Atterraggio duro 390 km fuori rotta nella neve dell'Oblast di Perm.",
+      "met": 1.085,
+      "label": "ATTERRAGGIO",
+      "note": "Il sistema di atterraggio automatico si guasta; Beljaev pilota manualmente la discesa. Atterraggio duro sulla neve dell'Oblast' di Perm', circa 386 km fuori bersaglio, 1965-03-19 09:02 UTC.",
       "type": "warning"
     },
     {

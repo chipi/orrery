@@ -21,13 +21,13 @@
       "type": "warning"
     },
     {
-      "met": 9,
+      "met": 9.2633,
       "label": "TWIN-POLE SHIELD EVA",
       "note": "Crew deployed twin-pole shield over original parasol.",
       "type": "nominal"
     },
     {
-      "met": 59.46,
+      "met": 59.4646,
       "label": "SPLASHDOWN",
       "note": "CSM-117 splashed down in Pacific 1973-09-25 22:19 UTC.",
       "type": "nominal"

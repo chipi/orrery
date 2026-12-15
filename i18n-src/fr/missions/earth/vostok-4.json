@@ -18,13 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
-      "label": "COMMUNICATION INTERENGINS",
-      "note": "Première communication vocale entre deux engins spatiaux habités.",
-      "type": "info"
-    },
-    {
-      "met": 2.99,
+      "met": 2.956,
       "label": "ÉJECTION + ATTERRISSAGE",
       "note": "Atterrissage près de Karaganda 1962-08-15 06:59 UTC.",
       "type": "nominal"

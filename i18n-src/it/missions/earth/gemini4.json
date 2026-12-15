@@ -19,13 +19,13 @@
       "type": "nominal"
     },
     {
-      "met": 0.13,
+      "met": 0.1826,
       "label": "EVA",
       "note": "Ed White — prima passeggiata spaziale americana, ~23 min, vincolato da un cavo, con un'unità di manovra portatile.",
       "type": "info"
     },
     {
-      "met": 4,
+      "met": 4.0807,
       "label": "AMMARAGGIO",
       "note": "Ammaraggio nell'Atlantico dopo 4 giorni / 62 orbite.",
       "type": "nominal"

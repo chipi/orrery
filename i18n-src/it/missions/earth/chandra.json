@@ -14,7 +14,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.000058,
       "label": "PERDITA AL MOTORE, CORTOCIRCUITO",
       "note": "Un perno allentato ha rotto tre tubi di raffreddamento a idrogeno nel motore 3, e un cortocircuito di mezzo secondo ha colpito il bus in corrente alternata 1; i tre motori hanno funzionato fino allo spegnimento, con 16 ft/s in meno.",
       "type": "warning"

@@ -18,13 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
-      "label": "VOZ ENTRE NAVES",
-      "note": "Primera comunicación de voz entre dos naves tripuladas.",
-      "type": "info"
-    },
-    {
-      "met": 2.99,
+      "met": 2.956,
       "label": "EXPULSIÓN + ATERRIZAJE",
       "note": "Aterrizó cerca de Karaganda el 1962-08-15 a las 06:59 UTC.",
       "type": "nominal"

@@ -15,7 +15,7 @@
     {
       "met": 0,
       "label": "LANCERING",
-      "note": "Saturn V (AS-504) vanuit Kennedy Space Center LC-39A 1969-03-03 16:00 UTC — derde Saturn V-vlucht, eerste bemande lancering met LM.",
+      "note": "Saturn V (AS-504) vanaf Kennedy Space Center LC-39A, 1969-03-03 16:00 UTC: de vierde vlucht van een Saturn V en de eerste bemande lancering met een maanlander aan boord.",
       "type": "nominal"
     },
     {
@@ -25,31 +25,31 @@
       "type": "nominal"
     },
     {
-      "met": 4.2,
-      "label": "LM-SCHEIDING",
-      "note": "McDivitt + Schweickart ontkoppelen Spider en vliegen in zes uur tot 183 km van Gumdrop. Eerste bemande vlucht waarbij het ruimtevaartuig + de bemanning niet beide vastzitten aan een voertuig voor de atmosferische intrede.",
-      "type": "info"
-    },
-    {
-      "met": 4.5,
+      "met": 3.041,
       "label": "EVA",
       "note": "Schweickart voert ongeveer 38 minuten durende EVA uit op LM-veranda. Scott doet stand-up EVA vanuit CSM-luik. Eerste validatie van Apollo PLSS-rugzak.",
       "type": "info"
     },
     {
-      "met": 4.5,
+      "met": 3.8608,
+      "label": "LM-SCHEIDING",
+      "note": "McDivitt en Schweickart koppelen Spider los en vliegen in zes uur tot 183 km van Gumdrop weg: de eerste bemande vlucht van een maanlander.",
+      "type": "info"
+    },
+    {
+      "met": 4.1267,
       "label": "RENDEZVOUS EN OPNIEUW AANKOPPEN",
       "note": "Spider voert een rendez-vous uit en koppelt opnieuw aan Gumdrop, waarmee de generale repetitie van de maanprocedure in een aardbaan wordt voltooid.",
       "type": "nominal"
     },
     {
-      "met": 5,
+      "met": 4.2241,
       "label": "LM-AFWERPING",
       "note": "Daaltrap van Spider uit de baan gebracht (in maart 1969 in de atmosfeer verbrand boven de Indische Oceaan); de opstijgtrap brandde tot de brandstof op was en werd naar een hoge baan gestuwd, die in 1981 verviel.",
       "type": "nominal"
     },
     {
-      "met": 10.04,
+      "met": 10.0006,
       "label": "WATERLANDING",
       "note": "CM landde op water in de Noord-Atlantische Oceaan op 1969-03-13 17:00 UTC na 151 banen. Berging door USS Guadalcanal.",
       "type": "nominal"

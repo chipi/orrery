@@ -24,7 +24,7 @@
       "type": "warning"
     },
     {
-      "met": 1.1,
+      "met": 1.1166,
       "label": "FALHA DO PARAQUEDAS",
       "note": "Paraquedas principal falha na reentrada; módulo de descida impacta em alta velocidade. Komarov morto.",
       "type": "warning"

@@ -15,19 +15,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.28,
+      "met": 0.273,
       "label": "FIRST DOCKING",
       "note": "First docking of two spacecraft — Gemini 8 with the Agena target. Armstrong: \"Flight, we are docked.\"",
       "type": "info"
     },
     {
-      "met": 0.3,
+      "met": 0.292,
       "label": "TUMBLE",
       "note": "Stuck thruster sends the stack tumbling ~1 rev/s; Armstrong recovers with the reentry-control system.",
       "type": "warning"
     },
     {
-      "met": 0.44,
+      "met": 0.4454,
       "label": "EMERGENCY SPLASHDOWN",
       "note": "Emergency Pacific splashdown after 10 h 41 m.",
       "type": "nominal"

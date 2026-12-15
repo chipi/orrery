@@ -32,9 +32,9 @@
       "type": "nominal"
     },
     {
-      "met": 3.8,
+      "met": 3.8168,
       "label": "DISTACCO",
-      "note": "Distacco finale il 1975-07-19 alle 16:26 UTC. La Soyuz 19 atterra il 1975-07-21 in Kazakistan.",
+      "note": "Sgancio finale il 1975-07-19 alle 15:26 UTC. Soyuz 19 atterra il 1975-07-21 in Kazakistan.",
       "type": "nominal"
     },
     {

@@ -72,6 +72,20 @@ src/lib/data`, then the pad light checked on Voskhod 1 and Chang'e 4 (screenshot
    `events` is required, the schema does not enforce it (`mission.schema.json:267-271`); the ADR
    settles which is meant.
 
+   **Done 2026-12-15 (a)-(c):** `npm run data:sheet` (artifact
+   https://claude.ai/artifact/Jxb3knWRaffpeatTsmHphC). Four science-reviewer passes over the 51
+   missions: 29 high, 22 medium, 22 low. Applied: 51 MET corrections (all 14 locales), one row
+   dropped (Vostok 4 "inter-craft voice", no sourced time), 23 English wordings retranslated
+   (299 fields, 8 retried or hand-edited by one token), Spectrum flight 2's launch added (ESA).
+   Trail with every source: `event-audit-changes.mjs`. New validate-data rule: overlay events in
+   MET order, none at the 0.0001/0.001 d placeholders. Most corrections rest on Wikipedia,
+   spacefacts.de, ESA and NSSDCA because NASA/agency primary pages returned errors.
+   Left for the wall: date-only events (OTV, Salyut 7 rows carry an arbitrary clock time), the
+   pre-launch event (Gemini 6A's 12 Dec pad shutdown sits at MET 0), Apollo 1 (no launch);
+   these need a per-event time precision. Not done: the medium "missing event" items (Soyuz 11
+   undock and landing, Apollo-Soyuz's Soyuz 19 landing, Salyut 7's last undock, Vostok 3/4 and
+   5/6 close approaches), and the unverified claims the reviews list.
+
 ## 4. The 2D view and the map's drawing
 
 1. **B2 settled:** for Earth-orbit missions (STS-1, JWST) the whole run is a full-frame act; the 2D

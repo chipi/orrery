@@ -18,7 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00368,
       "label": "BAHNEINSCHUSS",
       "note": "Einschuss in 161 × 283 km Erdumlaufbahn.",
       "type": "nominal"

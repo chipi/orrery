@@ -14,15 +14,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.006944,
       "label": "ORBITE",
       "note": "Vol de 14 orbites à 195 × 315 km, inclinaison 42,6°.",
       "type": "nominal"
     },
     {
-      "met": 0.875,
+      "met": 0.8465,
       "label": "RENTRÉE",
-      "note": "Mise à feu rétrograde du module de service au-dessus de l'Afrique.",
+      "note": "Allumage rétro du module de service, commandé depuis le navire de suivi Yuan Wang 3 au large de la Namibie.",
       "type": "nominal"
     },
     {

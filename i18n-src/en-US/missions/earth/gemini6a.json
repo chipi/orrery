@@ -15,7 +15,7 @@
       "type": "warning"
     },
     {
-      "met": 0.001,
+      "met": 0,
       "label": "LAUNCH",
       "note": "Titan II GLV (GT-6A) from Cape Canaveral LC-19, 1965-12-15 13:37 UTC.",
       "type": "nominal"
@@ -27,9 +27,9 @@
       "type": "info"
     },
     {
-      "met": 1,
+      "met": 1.0774,
       "label": "SPLASHDOWN",
-      "note": "Atlantic splashdown after ~1 d 1 h / 16 orbits.",
+      "note": "Atlantic splashdown after 1 d 1 h 51 min / 16 orbits.",
       "type": "nominal"
     }
   ]

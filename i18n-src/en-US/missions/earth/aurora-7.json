@@ -15,7 +15,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00353,
       "label": "ORBIT INSERT",
       "note": "Insertion into 161 × 268 km Earth orbit.",
       "type": "nominal"
@@ -23,7 +23,7 @@
     {
       "met": 0.205,
       "label": "SPLASHDOWN",
-      "note": "Atlantic Ocean ~400 km past target; Carpenter found after nearly an hour and lifted out about 3 hours after splashdown. USS Pierce, USS Intrepid.",
+      "note": "Atlantic Ocean about 400 km past the target.",
       "type": "warning"
     }
   ]

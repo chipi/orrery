@@ -15,13 +15,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
-      "label": "INTER-CRAFT VOICE",
-      "note": "First voice communication between two crewed spacecraft.",
-      "type": "info"
-    },
-    {
-      "met": 2.99,
+      "met": 2.956,
       "label": "EJECT + LAND",
       "note": "Landed near Karaganda 1962-08-15 06:59 UTC.",
       "type": "nominal"

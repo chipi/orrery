@@ -20,19 +20,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.33,
+      "met": 1.1181,
       "label": "도킹",
       "note": "소프트 도킹 문제 해결 후 CSM이 Skylab 축 방향 포트에 도킹되었습니다.",
       "type": "nominal"
     },
     {
-      "met": 14,
+      "met": 13.0938,
       "label": "EVA #2 — 전력 복구",
       "note": "콘래드와 커윈이 3.5시간의 EVA 동안 고정된 태양광 패널을 해제했습니다.",
       "type": "nominal"
     },
     {
-      "met": 28.04,
+      "met": 28.0346,
       "label": "착수",
       "note": "CSM-116이 1973-06-22 13:50 UTC에 태평양에 착수했습니다.",
       "type": "nominal"

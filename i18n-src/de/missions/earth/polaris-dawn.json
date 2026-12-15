@@ -22,17 +22,17 @@
     {
       "met": 0.5,
       "label": "APOGÄUMSANHEBUNG",
-      "note": "Umlaufbahn auf 1408 km Apogäum erhöht – höchste bemannte Umlaufbahn seit Apollo 17.",
+      "note": "Anhebung der Umlaufbahn auf ein Apogäum von 1.408 km: die höchste Erdumlaufbahn, die je von einer Besatzung geflogen wurde, über Gemini 11 im Jahr 1966.",
       "type": "info"
     },
     {
-      "met": 3,
+      "met": 2.0598,
       "label": "KOMMERZIELLER AUSSTIEG",
       "note": "Isaacman + Gillis verließen die Kabine durch die Luke ins Vakuum – erster kommerzieller Weltraumausstieg.",
       "type": "nominal"
     },
     {
-      "met": 4.93,
+      "met": 4.9257,
       "label": "WASSERUNG",
       "note": "Resilience landete am 15.09.2024 um 07:36 UTC vor der Küste Floridas.",
       "type": "nominal"

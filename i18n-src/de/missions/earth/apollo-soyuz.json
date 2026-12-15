@@ -32,9 +32,9 @@
       "type": "nominal"
     },
     {
-      "met": 3.8,
+      "met": 3.8168,
       "label": "UNDOCKING",
-      "note": "Finales Undocking am 19.07.1975 16:26 UTC. Soyuz 19 landet am 21.07.1975 in Kasachstan.",
+      "note": "Endgültiges Abkoppeln am 1975-07-19 um 15:26 UTC. Soyuz 19 landet am 1975-07-21 in Kasachstan.",
       "type": "nominal"
     },
     {

@@ -8,35 +8,6 @@
   ],
   "gcat_release": "1.8.0",
   "entries": {
-    "2026-06-17-ariane-6-with-more-powerful-boosters-a-new-record-for-europe": {
-      "id": "2026-06-17-ariane-6-with-more-powerful-boosters-a-new-record-for-europe",
-      "net": "2026-06-17T13:50:00.000Z",
-      "net_precision": "minute",
-      "status": {
-        "code": "SUCCESS",
-        "label": "Launched"
-      },
-      "name": "Ariane 6 | with more powerful boosters: a new record for Europe",
-      "mission_name": "with more powerful boosters: a new record for Europe",
-      "agency_name": "European Space Agency",
-      "agency_type": "Multinational",
-      "rocket_config_name": "Ariane 6",
-      "rocket_family": "Ariane 6",
-      "pad_name": "Europe's Spaceport, Kourou, French Guiana",
-      "orrery_launcher_ref": "ariane-6",
-      "orrery_mission_ref": null,
-      "tier": "T1",
-      "tier_reason": "first-flight-vehicle",
-      "editorial_note": null,
-      "provenance_chain": [
-        {
-          "source": "esa-direct",
-          "fetched_at": "2026-07-22T18:40:39.596Z",
-          "role": "primary"
-        }
-      ],
-      "fetched_at": "2026-07-22T18:40:39.596Z"
-    },
     "2020-01-07-falcon-9-starlink-v1-0-l2": {
       "id": "2020-01-07-falcon-9-starlink-v1-0-l2",
       "net": "2020-01-07T02:19:21.000Z",
@@ -45868,6 +45839,35 @@
       ],
       "fetched_at": "2026-07-22T18:40:40.944Z"
     },
+    "2026-06-17-ariane-6-with-more-powerful-boosters-a-new-record-for-europe": {
+      "id": "2026-06-17-ariane-6-with-more-powerful-boosters-a-new-record-for-europe",
+      "net": "2026-06-17T13:50:00.000Z",
+      "net_precision": "minute",
+      "status": {
+        "code": "SUCCESS",
+        "label": "Launched"
+      },
+      "name": "Ariane 6 | with more powerful boosters: a new record for Europe",
+      "mission_name": "with more powerful boosters: a new record for Europe",
+      "agency_name": "European Space Agency",
+      "agency_type": "Multinational",
+      "rocket_config_name": "Ariane 6",
+      "rocket_family": "Ariane 6",
+      "pad_name": "Europe's Spaceport, Kourou, French Guiana",
+      "orrery_launcher_ref": "ariane-6",
+      "orrery_mission_ref": null,
+      "tier": "T1",
+      "tier_reason": "first-flight-vehicle",
+      "editorial_note": null,
+      "provenance_chain": [
+        {
+          "source": "esa-direct",
+          "fetched_at": "2026-07-22T18:40:39.596Z",
+          "role": "primary"
+        }
+      ],
+      "fetched_at": "2026-07-22T18:40:39.596Z"
+    },
     "2026-06-19-falcon-9-nro-starshield-c4": {
       "id": "2026-06-19-falcon-9-nro-starshield-c4",
       "net": "2026-06-19T08:50:45.000Z",
@@ -46658,6 +46658,40 @@
         }
       ],
       "fetched_at": "2026-07-22T18:40:40.944Z"
+    },
+    "2026-09-05-spectrum-flight-2": {
+      "id": "2026-09-05-spectrum-flight-2",
+      "net": "2026-09-05T20:12:00.000Z",
+      "net_precision": "minute",
+      "status": {
+        "code": "SUCCESS",
+        "label": "OS"
+      },
+      "name": "Spectrum | Flight 2",
+      "mission_name": "Flight 2",
+      "orbit_abbrev": "LEO",
+      "agency_id": "isar",
+      "agency_name": "ISAR",
+      "rocket_config_name": "Spectrum",
+      "rocket_family": "Spectrum",
+      "pad_name": "ISAR",
+      "pad_location": "AND",
+      "image_credit": "-",
+      "orrery_launcher_ref": "spectrum",
+      "orrery_mission_ref": "spectrum-flight-2",
+      "orrery_launch_site_ref": "andoya",
+      "tier": "T3",
+      "tier_reason": "standard",
+      "editorial_note": null,
+      "provenance_chain": [
+        {
+          "source": "esa-direct",
+          "source_url": "https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Isar_Aerospace_achieves_first_launch_to_orbit_from_continental_Europe",
+          "fetched_at": "2026-12-15T00:00:00.000Z",
+          "role": "primary"
+        }
+      ],
+      "fetched_at": "2026-12-15T00:00:00.000Z"
     }
   }
 }

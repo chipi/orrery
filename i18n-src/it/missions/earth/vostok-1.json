@@ -18,19 +18,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.006944,
       "label": "INSERIMENTO IN ORBITA",
-      "note": "Singola orbita a 169 × 327 km, inclinazione di 65°.",
+      "note": "Singola orbita a 181 × 327 km, con inclinazione di 65°.",
       "type": "nominal"
     },
     {
-      "met": 0.063,
+      "met": 0.054167,
       "label": "ACCENSIONE DEI RETRORAZZI",
       "note": "Il retrorazzo TDU-1 si accende per l'uscita dall'orbita. Il sistema di separazione del modulo di servizio si guasta in parte — le cinghie si sganciano in ritardo e la capsula rotola su sé stessa per ~10 min.",
       "type": "warning"
     },
     {
-      "met": 0.071,
+      "met": 0.075,
       "label": "EIEZIONE DEL COSMONAUTA",
       "note": "Gagarin si è eiettato dal modulo di discesa a ~7 km di quota; è sceso con il paracadute a Smelovka, nell'oblast di Saratov. La capsula è atterrata separatamente.",
       "type": "info"

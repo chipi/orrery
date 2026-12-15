@@ -19,7 +19,7 @@
       "type": "warning"
     },
     {
-      "met": 0.001,
+      "met": 0,
       "label": "LANCEMENT",
       "note": "Titan II GLV (GT-6A) depuis Cap Canaveral LC-19, 1965-12-15 13:37 UTC.",
       "type": "nominal"
@@ -31,9 +31,9 @@
       "type": "info"
     },
     {
-      "met": 1,
+      "met": 1.0774,
       "label": "AMERRISSAGE",
-      "note": "Amerrissage dans l'Atlantique après ~1 j 1 h / 16 orbites.",
+      "note": "Amerrissage dans l'Atlantique après 1 j 1 h 51 min / 16 orbites.",
       "type": "nominal"
     }
   ]

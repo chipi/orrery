@@ -18,7 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00353,
       "label": "궤도 진입",
       "note": "161 × 268 km 지구 궤도에 진입.",
       "type": "nominal"
@@ -26,7 +26,7 @@
     {
       "met": 0.205,
       "label": "착수",
-      "note": "대서양, 목표 지점에서 ~400 km 지나친 곳. 카펜터는 거의 1시간 뒤에 발견되어 착수 약 3시간 뒤에 끌어올려짐. USS Pierce, USS Intrepid.",
+      "note": "목표 지점에서 약 400km 지난 대서양 상공.",
       "type": "warning"
     }
   ]

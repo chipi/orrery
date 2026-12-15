@@ -14,7 +14,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.000058,
       "label": "FUITE MOTEUR, COURT-CIRCUIT",
       "note": "Une goupille desserrée a rompu trois tubes de refroidissement à l'hydrogène du moteur 3, et un court-circuit d'une demi-seconde a touché le bus alternatif 1 ; les trois moteurs ont tenu jusqu'à l'arrêt, 16 ft/s en dessous.",
       "type": "warning"

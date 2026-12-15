@@ -26,13 +26,13 @@
       "type": "warning"
     },
     {
-      "met": 9,
+      "met": 9.2633,
       "label": "EVA: ZONNESCHILD MET TWEE PALEN",
       "note": "Bemanning plaatste dubbele-pool scherm over originele parasol.",
       "type": "nominal"
     },
     {
-      "met": 59.46,
+      "met": 59.4646,
       "label": "WATERLANDING",
       "note": "CSM-117 plonsde neer in de Stille Oceaan op 1973-09-25 22:19 UTC.",
       "type": "nominal"

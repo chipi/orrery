@@ -19,13 +19,13 @@
       "type": "nominal"
     },
     {
-      "met": 0.13,
+      "met": 0.1826,
       "label": "EVA",
       "note": "Ed White — primer paseo espacial estadounidense, ~23 min, atado, con una unidad de maniobra manual.",
       "type": "info"
     },
     {
-      "met": 4,
+      "met": 4.0807,
       "label": "AMERIZAJE",
       "note": "Amerizaje en el Atlántico después de 4 días / 62 órbitas.",
       "type": "nominal"

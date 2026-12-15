@@ -18,7 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00347,
       "label": "入轨",
       "note": "进入 161 × 267 km的地球轨道。",
       "type": "nominal"

@@ -14,15 +14,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.006944,
       "label": "ÓRBITA",
       "note": "Voo de 14 órbitas a 195 × 315 km, inclinação de 42,6°.",
       "type": "nominal"
     },
     {
-      "met": 0.875,
+      "met": 0.8465,
       "label": "DESÓRBITA",
-      "note": "Disparo retrógrado do módulo de serviço sobre a África.",
+      "note": "Disparo retrofoguete do módulo de serviço, comandado a partir do navio de rastreamento Yuan Wang 3, ao largo da Namíbia.",
       "type": "nominal"
     },
     {

@@ -18,15 +18,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.003704,
       "label": "BAANINBRENGING",
       "note": "Inbrenging in een aardbaan van 159 × 265 km, inclinatie 32,5°.",
       "type": "nominal"
     },
     {
-      "met": 0.005,
+      "met": 0.052,
       "label": "'VUURVLIEGJES'",
-      "note": "Glenn meldt lichtgevende 'vuurvliegjes' buiten het raam — ijskristallen die van de buitenkant van het ruimtevaartuig loskwamen, gezien bij zonsopgang in de baan.",
+      "note": "Bij zijn eerste zonsopgang in een baan meldt Glenn lichtgevende \"vuurvliegjes\" buiten het raam, die later werden herleid tot ijsdeeltjes die door het ruimtevaartuig werden afgestoten.",
       "type": "info"
     },
     {

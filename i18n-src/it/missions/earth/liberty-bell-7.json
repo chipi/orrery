@@ -18,19 +18,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.0035,
+      "met": 0.00366,
       "label": "APOGEO",
-      "note": "Apogeo 190 km dopo 2,5 minuti; ~5 min di assenza di gravità.",
+      "note": "Apogeo di 190 km circa 5 minuti dopo il decollo; circa 5 minuti di assenza di peso.",
       "type": "info"
     },
     {
       "met": 0.0108,
       "label": "AMMARAGGIO",
-      "note": "Oceano Atlantico, a 486 km dalla rampa di lancio nella direzione del volo. Il portello si è azionato prematuramente — la capsula si è allagata ed è affondata. Grissom è riuscito a mettersi in salvo; recuperato dalla USS Randolph.",
+      "note": "Oceano Atlantico, 486 km oltre il punto di lancio. Il portello è saltato in anticipo (la causa è ancora oggetto di controversia); la capsula si è riempita d'acqua e affondò. Grissom si salvò e fu recuperato dalla USS Randolph.",
       "type": "warning"
     },
     {
-      "met": 13880,
+      "met": 13878,
       "label": "RECUPERO DELLA CAPSULA",
       "note": "Liberty Bell 7 sollevata da 4900 m di profondità da Oceaneering International, 1999-07-20.",
       "type": "info"

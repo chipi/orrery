@@ -18,13 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
-      "label": "COMMUNICATIE TUSSEN SCHEPEN",
-      "note": "Eerste spraakverbinding tussen twee bemande ruimtevaartuigen.",
-      "type": "info"
-    },
-    {
-      "met": 2.99,
+      "met": 2.956,
       "label": "UITWERPING + LANDING",
       "note": "Geland in de buurt van Karaganda 1962-08-15 06:59 UTC.",
       "type": "nominal"

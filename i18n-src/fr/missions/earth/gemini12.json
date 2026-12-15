@@ -19,15 +19,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.5,
+      "met": 0.8118,
       "label": "EVA MAÎTRISÉE",
       "note": "Les EVA d'Aldrin (5 h 30 m au total) avec poignées + entraînement sous l'eau prouvent que les sorties peuvent être routinières.",
       "type": "info"
     },
     {
-      "met": 4,
+      "met": 3.9406,
       "label": "AMERRISSAGE",
-      "note": "Amerrissage dans l'Atlantique après 4 jours / 59 orbites — le dernier Gemini.",
+      "note": "Amerrissage dans l'Atlantique après 3 jours 22 heures / 59 orbites : le dernier Gemini.",
       "type": "nominal"
     }
   ]

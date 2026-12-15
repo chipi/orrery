@@ -22,17 +22,17 @@
     {
       "met": 0.5,
       "label": "APOGEUM VERHOOGD",
-      "note": "Baan verhoogd tot een apogeum van 1408 km — de hoogste bemande baan sinds Apollo 17.",
+      "note": "Baan verhoogd tot een apogeum van 1.408 km: de hoogste baan om de Aarde ooit door een bemanning gevlogen, hoger dan Gemini 11 in 1966.",
       "type": "info"
     },
     {
-      "met": 3,
+      "met": 2.0598,
       "label": "COMMERCIËLE RUIMTEWANDELING",
       "note": "Isaacman + Gillis verlaten via luikje van cabine de ruimte in — eerste commerciële ruimtewandeling.",
       "type": "nominal"
     },
     {
-      "met": 4.93,
+      "met": 4.9257,
       "label": "WATERLANDING",
       "note": "Resilience geland in de oceaan voor de kust van Florida op 2024-09-15 07:36 UTC.",
       "type": "nominal"

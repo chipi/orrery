@@ -15,7 +15,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00368,
       "label": "ORBIT INSERT",
       "note": "Insertion into 161 × 283 km Earth orbit.",
       "type": "nominal"

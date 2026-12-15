@@ -19,19 +19,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.28,
+      "met": 0.273,
       "label": "EERSTE KOPPELING",
       "note": "Eerste koppeling van twee ruimtevaartuigen — Gemini 8 met het Agena-doelwit. Armstrong: \"Flight, we zijn gekoppeld.\"",
       "type": "info"
     },
     {
-      "met": 0.3,
+      "met": 0.292,
       "label": "TUIMELING",
       "note": "Een vastzittende stuurraket laat de gekoppelde voertuigen met ~1 omw/s tuimelen; Armstrong herstelt de controle met het terugkeerbesturingssysteem.",
       "type": "warning"
     },
     {
-      "met": 0.44,
+      "met": 0.4454,
       "label": "NOODLANDING OP ZEE",
       "note": "Noodlanding op zee in de Stille Oceaan na 10 u 41 m.",
       "type": "nominal"

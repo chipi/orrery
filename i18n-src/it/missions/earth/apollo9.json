@@ -15,7 +15,7 @@
     {
       "met": 0,
       "label": "LANCIO",
-      "note": "Saturn V (AS-504) da Kennedy Space Center LC-39A 1969-03-03 16:00 UTC — terzo volo Saturn V, primo lancio con equipaggio che trasporta un LM.",
+      "note": "Saturn V (AS-504) dal Kennedy Space Center, rampa LC-39A, 1969-03-03 16:00 UTC: il quarto volo del Saturn V e il primo lancio con equipaggio a trasportare un modulo lunare.",
       "type": "nominal"
     },
     {
@@ -25,31 +25,31 @@
       "type": "nominal"
     },
     {
-      "met": 4.2,
-      "label": "SEPARAZIONE LM",
-      "note": "McDivitt e Schweickart sganciano lo Spider e si allontanano fino a 183 km dal Gumdrop nel corso di sei ore. Primo volo con equipaggio in cui veicolo spaziale ed equipaggio non sono entrambi collegati a un veicolo di rientro.",
-      "type": "info"
-    },
-    {
-      "met": 4.5,
+      "met": 3.041,
       "label": "EVA",
       "note": "Schweickart esegue una EVA di circa 38 min sulla piattaforma del LM. EVA in piedi di Scott dal portello del CSM. Prima convalida dello zaino PLSS dell'Apollo.",
       "type": "info"
     },
     {
-      "met": 4.5,
+      "met": 3.8608,
+      "label": "SEPARAZIONE LM",
+      "note": "McDivitt e Schweickart si sganciano con Spider e si allontanano fino a 183 km da Gumdrop nell'arco di sei ore: il primo volo con equipaggio di un modulo lunare.",
+      "type": "info"
+    },
+    {
+      "met": 4.1267,
       "label": "RENDEZVOUS E RIAGGANCIO",
       "note": "Spider esegue rendezvous e si reaggancia a Gumdrop, completando la prova della procedura lunare in orbita terrestre.",
       "type": "nominal"
     },
     {
-      "met": 5,
+      "met": 4.2241,
       "label": "RILASCIO LM",
       "note": "Lo stadio di discesa di Spider è stato fatto uscire dall'orbita (rientrato nel marzo 1969, Oceano Indiano); lo stadio di ascesa è stato acceso fino all'esaurimento e spinto in un'orbita alta — è decaduto nel 1981.",
       "type": "nominal"
     },
     {
-      "met": 10.04,
+      "met": 10.0006,
       "label": "AMMARAGGIO",
       "note": "CM è ammarato nell'Oceano Atlantico settentrionale il 1969-03-13 17:00 UTC dopo 151 orbite. Recupero da parte di USS Guadalcanal.",
       "type": "nominal"

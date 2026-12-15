@@ -19,7 +19,7 @@
       "type": "warning"
     },
     {
-      "met": 0.001,
+      "met": 0,
       "label": "LANCIO",
       "note": "Titan II GLV (GT-6A) da Cape Canaveral LC-19, 1965-12-15 13:37 UTC.",
       "type": "nominal"
@@ -31,9 +31,9 @@
       "type": "info"
     },
     {
-      "met": 1,
+      "met": 1.0774,
       "label": "AMMARAGGIO",
-      "note": "Ammaraggio nell'Atlantico dopo ~1 g 1 h / 16 orbite.",
+      "note": "Ammaraggio nell'Atlantico dopo 1 g 1 h 51 min / 16 orbite.",
       "type": "nominal"
     }
   ]

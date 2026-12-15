@@ -18,19 +18,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.0035,
+      "met": 0.00366,
       "label": "APOGÉE",
-      "note": "Apogée 190 km après 2,5 minutes ; ~5 min d'impesanteur.",
+      "note": "Apogée à 190 km environ 5 minutes après le décollage ; environ 5 min d'apesanteur.",
       "type": "info"
     },
     {
       "met": 0.0108,
       "label": "AMERRISSAGE",
-      "note": "Océan Atlantique 486 km en aval. Écoutille déclenchée prématurément — capsule inondée et coulée. Grissom s'est échappé ; récupéré par l'USS Randolph.",
+      "note": "Océan Atlantique, à 486 km en aval de la trajectoire. La trappe a sauté prématurément (la cause fait toujours débat) ; la capsule s'est remplie d'eau et a coulé. Grissom s'est échappé et a été récupéré par l'USS Randolph.",
       "type": "warning"
     },
     {
-      "met": 13880,
+      "met": 13878,
       "label": "RÉCUPÉRATION DE LA CAPSULE",
       "note": "Liberty Bell 7 remontée de 4900 m de profondeur par Oceaneering International, 1999-07-20.",
       "type": "info"

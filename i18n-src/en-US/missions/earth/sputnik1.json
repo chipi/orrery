@@ -15,15 +15,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.00342,
       "label": "ORBIT INSERT",
       "note": "Stage-2 cutoff + payload separation; orbit 215 × 939 km, 65.1° inclination, 96.2 min period.",
       "type": "nominal"
     },
     {
-      "met": 21,
+      "met": 22,
       "label": "TRANSMITTERS SILENT",
-      "note": "Silver-zinc batteries depleted 1957-10-26; the carriers go quiet after ~315 orbits.",
+      "note": "Silver-zinc batteries depleted 1957-10-26; the carriers go quiet after 326 orbits.",
       "type": "info"
     },
     {

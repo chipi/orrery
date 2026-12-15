@@ -26,13 +26,13 @@
       "type": "warning"
     },
     {
-      "met": 9,
+      "met": 9.2633,
       "label": "EVA: ESCUDO DE DOS PÉRTIGAS",
       "note": "La tripulación desplegó un escudo de doble mástil sobre el parasol original.",
       "type": "nominal"
     },
     {
-      "met": 59.46,
+      "met": 59.4646,
       "label": "AMERIZAJE",
       "note": "CSM-117 amerizó en el Pacífico el 1973-09-25 a las 22:19 UTC.",
       "type": "nominal"

@@ -19,19 +19,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.28,
+      "met": 0.273,
       "label": "PRIMO AGGANCIO",
       "note": "Primo aggancio di due veicoli spaziali — Gemini 8 con il veicolo bersaglio Agena. Armstrong: «Flight, siamo agganciati.»",
       "type": "info"
     },
     {
-      "met": 0.3,
+      "met": 0.292,
       "label": "RUZZOLAMENTO",
       "note": "Propulsore bloccato fa ruzzolare l'insieme ~1 giro/s; Armstrong recupera con il sistema di controllo per il rientro.",
       "type": "warning"
     },
     {
-      "met": 0.44,
+      "met": 0.4454,
       "label": "AMMARAGGIO D'EMERGENZA",
       "note": "Ammaraggio d'emergenza nel Pacifico dopo 10 h 41 m.",
       "type": "nominal"

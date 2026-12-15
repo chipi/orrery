@@ -18,7 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00353,
       "label": "BAANINBRENGING",
       "note": "Inbrenging in een aardbaan van 161 × 268 km.",
       "type": "nominal"
@@ -26,7 +26,7 @@
     {
       "met": 0.205,
       "label": "WATERLANDING",
-      "note": "Atlantische Oceaan, ~400 km voorbij het doel; Carpenter na bijna een uur gevonden en ongeveer 3 uur na de landing in zee opgehesen. USS Pierce, USS Intrepid.",
+      "note": "Atlantische Oceaan, ongeveer 400 km voorbij het doel.",
       "type": "warning"
     }
   ]

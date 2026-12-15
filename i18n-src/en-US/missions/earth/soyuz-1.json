@@ -21,7 +21,7 @@
       "type": "warning"
     },
     {
-      "met": 1.1,
+      "met": 1.1166,
       "label": "PARACHUTE FAILURE",
       "note": "Main parachute fails on reentry; descent module impacts at high speed. Komarov killed.",
       "type": "warning"

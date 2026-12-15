@@ -14,15 +14,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.006944,
       "label": "ORBIT",
       "note": "14-orbit flight at 195 × 315 km, 42.6° inclination.",
       "type": "nominal"
     },
     {
-      "met": 0.875,
+      "met": 0.8465,
       "label": "DE-ORBIT",
-      "note": "Service-module retro-fire over Africa.",
+      "note": "Service-module retro-fire, commanded from the tracking ship Yuan Wang 3 off Namibia.",
       "type": "nominal"
     },
     {

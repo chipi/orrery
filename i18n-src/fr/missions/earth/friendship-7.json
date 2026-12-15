@@ -18,15 +18,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.003704,
       "label": "INSERTION ORBITALE",
       "note": "Insertion sur une orbite terrestre de 159 × 265 km, inclinaison 32,5°.",
       "type": "nominal"
     },
     {
-      "met": 0.005,
+      "met": 0.052,
       "label": "« LUCIOLES »",
-      "note": "Glenn signale des « lucioles » lumineuses devant le hublot — des cristaux de glace se détachant de la coque du vaisseau, vus au lever du soleil en orbite.",
+      "note": "Au premier lever de Soleil en orbite, Glenn signale des « lucioles » lumineuses à l'extérieur du hublot, qui seront plus tard attribuées à des particules de givre éjectées par le vaisseau.",
       "type": "info"
     },
     {

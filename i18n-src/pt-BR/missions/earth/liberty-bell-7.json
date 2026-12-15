@@ -18,19 +18,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.0035,
+      "met": 0.00366,
       "label": "APOGEU",
-      "note": "Apogeu de 190 km após 2,5 minutos; ~5 min de imponderabilidade.",
+      "note": "Apogeu de 190 km cerca de 5 minutos após a decolagem; cerca de 5 min de ausência de peso.",
       "type": "info"
     },
     {
       "met": 0.0108,
       "label": "POUSO",
-      "note": "Oceano Atlântico 486 km a favor do vento. Escotilha disparou prematuramente — cápsula encheu de água e afundou. Grissom escapou; recuperado pelo USS Randolph.",
+      "note": "Oceano Atlântico, a 486 km do ponto de lançamento. A escotilha se abriu antes do previsto (a causa ainda é controversa); a cápsula encheu de água e afundou. Grissom escapou e foi resgatado pelo USS Randolph.",
       "type": "warning"
     },
     {
-      "met": 13880,
+      "met": 13878,
       "label": "RECUPERAÇÃO DA CÁPSULA",
       "note": "Liberty Bell 7 levantada de 4900 m de profundidade pela Oceaneering International, 1999-07-20.",
       "type": "info"

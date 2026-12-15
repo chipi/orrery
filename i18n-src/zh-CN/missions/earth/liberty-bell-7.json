@@ -18,19 +18,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.0035,
+      "met": 0.00366,
       "label": "远地点",
-      "note": "2.5分钟后远地点高度190 km；约5分钟失重状态。",
+      "note": "升空后约5分钟到达远地点190千米；失重时间约5分钟。",
       "type": "info"
     },
     {
       "met": 0.0108,
       "label": "溅落",
-      "note": "大西洋下行距离486 km处。舱门意外启动——航天舱进水并沉没。格里森脱险；由USS Randolph回收。",
+      "note": "大西洋，距发射点486千米。舱门提前脱落（原因至今仍有争议）；返回舱进水并沉没。格里森成功逃生，并被美国海军“伦道夫”号（USS Randolph）回收。",
       "type": "warning"
     },
     {
-      "met": 13880,
+      "met": 13878,
       "label": "航天舱回收",
       "note": "Liberty Bell 7从4900米深度由Oceaneering International打捞起来，1999年7月20日。",
       "type": "info"

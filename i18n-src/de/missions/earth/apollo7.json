@@ -19,19 +19,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.1,
+      "met": 0.007254,
       "label": "BAHNEINSCHUSS",
-      "note": "CSM trennt sich vom S-IVB in einer 228 × 285 km-Erdumlaufbahn ab, Inklination 31,6°. Abfolge von SPS-Zündungen (8 Brennvorgänge über 11 Tage) validiert den Antrieb, der bei LOI + TEI am Mond zum Einsatz kommt.",
+      "note": "Einschuss in eine 228 × 282 km hohe Erdumlaufbahn 10 min 27 s nach dem Start, Inklination 31,6°. Acht Zündungen des SPS-Triebwerks über 11 Tage erproben das Triebwerk, das später bei LOI und TEI am Mond zum Einsatz kommen wird.",
       "type": "nominal"
     },
     {
-      "met": 1.2,
+      "met": 2.9882,
       "label": "ERSTE LIVE-ÜBERTRAGUNG",
       "note": "„Hello from the lovely Apollo room high atop everything.\" Erste Live-TV-Übertragung von einem bemannten US-Raumschiff.",
       "type": "info"
     },
     {
-      "met": 10.8,
+      "met": 10.8396,
       "label": "WASSERUNG",
       "note": "CM wasserte am 22.10.1968 11:11 UTC im Nordatlantik nach 163 Umläufen / 7,4 Millionen km / 10 d 20 h. Bergung durch USS Essex.",
       "type": "nominal"

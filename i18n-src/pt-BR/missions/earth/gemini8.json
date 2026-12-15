@@ -19,19 +19,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.28,
+      "met": 0.273,
       "label": "PRIMEIRO ACOPLAMENTO",
       "note": "Primeiro acoplamento de duas espaçonaves — Gemini 8 com o alvo Agena. Armstrong: \"Flight, estamos acoplados.\"",
       "type": "info"
     },
     {
-      "met": 0.3,
+      "met": 0.292,
       "label": "ROTAÇÃO",
       "note": "Propulsor travado faz o conjunto girar ~1 rev/s; Armstrong recupera com o sistema de controle de reentrada.",
       "type": "warning"
     },
     {
-      "met": 0.44,
+      "met": 0.4454,
       "label": "AMERISSAGEM DE EMERGÊNCIA",
       "note": "Amerissagem de emergência no Pacífico após 10 h 41 m.",
       "type": "nominal"

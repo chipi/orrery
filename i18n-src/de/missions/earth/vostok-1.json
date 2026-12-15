@@ -18,19 +18,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.006944,
       "label": "BAHNEINSCHUSS",
-      "note": "Einzelne Umlaufbahn bei 169 × 327 km, 65° Inklination.",
+      "note": "Eine Umlaufbahn auf 181 × 327 km, 65° Inklination.",
       "type": "nominal"
     },
     {
-      "met": 0.063,
+      "met": 0.054167,
       "label": "BREMSZÜNDUNG",
       "note": "TDU-1-Bremsrakete zündet für De-Orbit. Servicemodultrennungssystem versagt teilweise — Riemen geben spät frei, Kapsel taumelt ~10 min lang.",
       "type": "warning"
     },
     {
-      "met": 0.071,
+      "met": 0.075,
       "label": "AUSSTIEG MIT SCHLEUDERSITZ",
       "note": "Gagarin wurde in ~7 km Höhe aus dem Abstiegsmodul ausgestoßen; schwebte mit Fallschirm nach Smelovka, Saratov Oblast. Kapsel landete separat.",
       "type": "info"

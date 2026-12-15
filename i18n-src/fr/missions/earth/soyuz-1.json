@@ -24,7 +24,7 @@
       "type": "warning"
     },
     {
-      "met": 1.1,
+      "met": 1.1166,
       "label": "ÉCHEC DU PARACHUTE",
       "note": "Le parachute principal défaille à la rentrée ; le module de descente percute à haute vitesse. Komarov tué.",
       "type": "warning"

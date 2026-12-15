@@ -19,13 +19,13 @@
       "type": "nominal"
     },
     {
-      "met": 0.13,
+      "met": 0.1826,
       "label": "EVA",
       "note": "Ed White — primeiro passeio espacial americano, ~23 min, preso por corda, com uma unidade de manobra manual.",
       "type": "info"
     },
     {
-      "met": 4,
+      "met": 4.0807,
       "label": "POUSO NA ÁGUA",
       "note": "Pouso na água no Atlântico após 4 dias / 62 órbitas.",
       "type": "nominal"

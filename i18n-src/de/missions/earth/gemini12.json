@@ -19,15 +19,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.5,
+      "met": 0.8118,
       "label": "EVA GEMEISTERT",
       "note": "Aldrins EVAs (5 h 30 m insgesamt) mit Haltegriffen + Unterwassertraining beweisen, dass Weltraumausstiege Routine werden können.",
       "type": "info"
     },
     {
-      "met": 4,
+      "met": 3.9406,
       "label": "WASSERLANDUNG",
-      "note": "Atlantik-Wasserlandung nach 4 Tagen / 59 Orbits — das letzte Gemini.",
+      "note": "Wasserung im Atlantik nach 3 Tagen und 22 Stunden und 59 Umlaufbahnen: die letzte Gemini-Mission.",
       "type": "nominal"
     }
   ]

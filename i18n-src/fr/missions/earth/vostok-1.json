@@ -18,19 +18,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.006944,
       "label": "INSERTION ORBITALE",
-      "note": "Orbite unique à 169 × 327 km, inclinaison de 65°.",
+      "note": "Orbite unique à 181 × 327 km, inclinaison de 65°.",
       "type": "nominal"
     },
     {
-      "met": 0.063,
+      "met": 0.054167,
       "label": "RÉTROFUSÉES",
       "note": "Le rétrofusée TDU-1 s'allume pour la désorbitation. Le système de séparation du module de service fonctionne partiellement — les sangles se libèrent tardivement, la capsule effectue une chute chaotique pendant ~10 min.",
       "type": "warning"
     },
     {
-      "met": 0.071,
+      "met": 0.075,
       "label": "ÉJECTION DU COSMONAUTE",
       "note": "Gagarine a été éjecté du module de descente à ~7 km d'altitude ; a parachuté jusqu'à Smelovka, oblast de Saratov. La capsule s'est posée séparément.",
       "type": "info"

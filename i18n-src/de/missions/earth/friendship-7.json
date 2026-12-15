@@ -18,15 +18,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.003704,
       "label": "BAHNEINSCHUSS",
       "note": "Einschuss in eine Erdumlaufbahn von 159 × 265 km, Inklination 32,5°.",
       "type": "nominal"
     },
     {
-      "met": 0.005,
+      "met": 0.052,
       "label": "„GLÜHWÜRMCHEN“",
-      "note": "Glenn meldet leuchtende „Glühwürmchen“ vor dem Fenster — Eiskristalle, die sich von der Außenhaut des Raumschiffs lösten, gesehen bei Sonnenaufgang im Orbit.",
+      "note": "Beim ersten Sonnenaufgang im Orbit berichtet Glenn von leuchtenden „Glühwürmchen“ vor dem Fenster, die später auf Eispartikel zurückgeführt wurden, die das Raumfahrzeug abgestoßen hatte.",
       "type": "info"
     },
     {

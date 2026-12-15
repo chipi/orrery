@@ -14,7 +14,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.000058,
       "label": "ENGINE LEAK, BUS SHORT",
       "note": "A loose pin broke three hydrogen cooling tubes in engine 3, and a half-second short hit AC bus 1; all three engines ran to cutoff, 16 ft/s short.",
       "type": "warning"

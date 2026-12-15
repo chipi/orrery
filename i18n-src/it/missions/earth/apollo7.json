@@ -19,19 +19,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.1,
+      "met": 0.007254,
       "label": "INSERIMENTO IN ORBITA",
-      "note": "Il CSM si separa dall'S-IVB in un'orbita terrestre di 228 × 285 km, inclinazione 31,6°. La sequenza di accensioni dell'SPS (8 accensioni in 11 giorni) convalida il sistema di propulsione che eseguirà la LOI + TEI alla Luna.",
+      "note": "Inserimento in orbita 10 min 27 s dopo il decollo, su un'orbita terrestre di 228 × 282 km, con inclinazione di 31,6°. Otto accensioni del motore SPS nell'arco di 11 giorni collaudano il motore che eseguirà le manovre LOI e TEI presso la Luna.",
       "type": "nominal"
     },
     {
-      "met": 1.2,
+      "met": 2.9882,
       "label": "PRIMA DIRETTA TV",
       "note": "«Salve dalla bellissima Apollo room in cima a tutto.» Prima trasmissione televisiva in diretta da un veicolo spaziale statunitense con equipaggio.",
       "type": "info"
     },
     {
-      "met": 10.8,
+      "met": 10.8396,
       "label": "AMMARAGGIO",
       "note": "CM ammarato nell'Atlantico settentrionale il 1968-10-22 alle 11:11 UTC dopo 163 orbite / 7,4 milioni di km / 10 g 20 h. Recupero da parte di USS Essex.",
       "type": "nominal"

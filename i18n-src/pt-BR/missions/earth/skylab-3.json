@@ -26,13 +26,13 @@
       "type": "warning"
     },
     {
-      "met": 9,
+      "met": 9.2633,
       "label": "EVA: ESCUDO DE DUAS HASTES",
       "note": "Tripulação implantou protetor de duplo mastro sobre o parasol original.",
       "type": "nominal"
     },
     {
-      "met": 59.46,
+      "met": 59.4646,
       "label": "AMERISSAGEM",
       "note": "CSM-117 amerissou no Pacífico em 1973-09-25 22:19 UTC.",
       "type": "nominal"

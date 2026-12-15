@@ -18,13 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
-      "label": "VOZ ENTRE NAVES",
-      "note": "Primeira comunicação por voz entre duas espaçonaves tripuladas.",
-      "type": "info"
-    },
-    {
-      "met": 2.99,
+      "met": 2.956,
       "label": "EJEÇÃO + POUSO",
       "note": "Pousou perto de Karaganda em 1962-08-15 06:59 UTC.",
       "type": "nominal"

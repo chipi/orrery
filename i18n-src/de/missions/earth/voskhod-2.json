@@ -19,7 +19,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.0061,
       "label": "ORBITEINTRITT",
       "note": "Eintritt in 167 × 475 km Erdumlaufbahn, 64,8° Inklination.",
       "type": "nominal"
@@ -31,9 +31,9 @@
       "type": "info"
     },
     {
-      "met": 1.05,
-      "label": "BAHNABSENKUNG",
-      "note": "Automatisches Landesystem versagt; Beljajew pilotiert Abstieg manuell. Harte Landung 390 km vom Ziel entfernt im Schnee der Oblast Perm.",
+      "met": 1.085,
+      "label": "LANDUNG",
+      "note": "Das automatische Landesystem fällt aus; Beljajew steuert den Abstieg manuell. Harte Landung im Schnee des Gebiets Perm, etwa 386 km neben dem Ziel, 1965-03-19 09:02 UTC.",
       "type": "warning"
     },
     {

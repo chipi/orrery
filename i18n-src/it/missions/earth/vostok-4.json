@@ -18,13 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
-      "label": "VOCE TRA VEICOLI",
-      "note": "Prima comunicazione vocale tra due veicoli spaziali con equipaggio.",
-      "type": "info"
-    },
-    {
-      "met": 2.99,
+      "met": 2.956,
       "label": "EIEZIONE + ATTERRAGGIO",
       "note": "Atterrato vicino a Karaganda il 1962-08-15 06:59 UTC.",
       "type": "nominal"

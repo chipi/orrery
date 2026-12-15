@@ -24,7 +24,7 @@
       "type": "warning"
     },
     {
-      "met": 1.1,
+      "met": 1.1166,
       "label": "FALLO DEL PARACAÍDAS",
       "note": "El paracaídas principal falla durante la entrada atmosférica; el módulo de descenso impacta a gran velocidad. Komarov muere.",
       "type": "warning"

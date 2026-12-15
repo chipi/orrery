@@ -18,19 +18,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.0035,
+      "met": 0.00366,
       "label": "APOGÄUM",
-      "note": "Apogäum 190 km nach 2,5 Minuten; ca. 5 min Schwerelosigkeit.",
+      "note": "Apogäum 190 km etwa 5 Minuten nach dem Start; etwa 5 Minuten Schwerelosigkeit.",
       "type": "info"
     },
     {
       "met": 0.0108,
       "label": "WASSERTREFFER",
-      "note": "Atlantischer Ozean 486 km vor dem geplanten Landepunkt. Hatch feuerte vorzeitig — Kapsel lief voll Wasser und versank. Grissom entkam; geborgen durch USS Randolph.",
+      "note": "Atlantischer Ozean, 486 km downrange. Die Luke sprang vorzeitig auf (die Ursache ist nach wie vor umstritten); die Kapsel lief voll Wasser und sank. Grissom konnte sich retten und wurde von der USS Randolph geborgen.",
       "type": "warning"
     },
     {
-      "met": 13880,
+      "met": 13878,
       "label": "KAPSELBERGUNG",
       "note": "Liberty Bell 7 aus 4900 m Tiefe durch Oceaneering International gehoben, 1999-07-20.",
       "type": "info"

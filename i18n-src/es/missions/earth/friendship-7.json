@@ -18,15 +18,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.003704,
       "label": "INSERCIÓN EN ÓRBITA",
       "note": "Inserción en una órbita terrestre de 159 × 265 km, inclinación 32,5°.",
       "type": "nominal"
     },
     {
-      "met": 0.005,
+      "met": 0.052,
       "label": "«LUCIÉRNAGAS»",
-      "note": "Glenn informa de «luciérnagas» luminosas fuera de la ventanilla: cristales de hielo que se desprendían del exterior de la nave, vistos al amanecer orbital.",
+      "note": "Durante su primer amanecer orbital, Glenn informa de unas luminosas «luciérnagas» al otro lado de la ventanilla, que más tarde se atribuyeron a partículas de escarcha desprendidas por la nave.",
       "type": "info"
     },
     {

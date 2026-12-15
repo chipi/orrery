@@ -15,15 +15,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.00342,
       "label": "INSERIMENTO IN ORBITA",
       "note": "Spegnimento del secondo stadio + separazione del carico utile; orbita 215 × 939 km, inclinazione 65,1°, periodo 96,2 min.",
       "type": "nominal"
     },
     {
-      "met": 21,
+      "met": 22,
       "label": "TRASMETTITORI SILENTI",
-      "note": "Le batterie argento-zinco si esauriscono il 1957-10-26; le portanti tacciono dopo circa 315 orbite.",
+      "note": "Le batterie argento-zinco si esaurirono il 26-10-1957; i trasmettitori tacciono dopo 326 orbite.",
       "type": "info"
     },
     {

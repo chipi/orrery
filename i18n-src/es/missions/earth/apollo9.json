@@ -15,7 +15,7 @@
     {
       "met": 0,
       "label": "LANZAMIENTO",
-      "note": "Saturn V (AS-504) desde el Centro Espacial Kennedy LC-39A 1969-03-03 16:00 UTC — tercer vuelo de Saturn V, primer lanzamiento tripulado que transportaba el Módulo Lunar.",
+      "note": "Saturn V (AS-504) desde el Centro Espacial Kennedy, plataforma LC-39A, 1969-03-03 16:00 UTC: el cuarto vuelo de un Saturn V y el primer lanzamiento tripulado que llevaba un módulo lunar.",
       "type": "nominal"
     },
     {
@@ -25,31 +25,31 @@
       "type": "nominal"
     },
     {
-      "met": 4.2,
-      "label": "SEPARACIÓN DEL ML",
-      "note": "McDivitt y Schweickart desacoplan Spider, volando hasta 183 km de Gumdrop en seis horas. Primer vuelo tripulado donde la nave espacial y la tripulación no están ambas acopladas a un vehículo de reentrada.",
-      "type": "info"
-    },
-    {
-      "met": 4.5,
+      "met": 3.041,
       "label": "EVA",
       "note": "Schweickart realiza una EVA de unos 38 min en el porche del módulo lunar. Scott realiza una EVA de pie desde la escotilla del CSM. Primera validación de la mochila de soporte vital PLSS de Apollo.",
       "type": "info"
     },
     {
-      "met": 4.5,
+      "met": 3.8608,
+      "label": "SEPARACIÓN DEL ML",
+      "note": "McDivitt y Schweickart desacoplan Spider y se alejan hasta 183 km de Gumdrop a lo largo de seis horas: el primer vuelo tripulado de un módulo lunar.",
+      "type": "info"
+    },
+    {
+      "met": 4.1267,
       "label": "ENCUENTRO Y REACOPLAMIENTO",
       "note": "Spider realiza un encuentro y se reacopla con Gumdrop, completando el ensayo del procedimiento lunar en órbita terrestre.",
       "type": "nominal"
     },
     {
-      "met": 5,
+      "met": 4.2241,
       "label": "EXPULSIÓN DEL ML",
       "note": "La etapa de descenso de Spider fue sacada de órbita (reentró en marzo de 1969, Océano Índico); la etapa de ascenso se encendió hasta agotar el propelente y se elevó a una órbita alta — decayó en 1981.",
       "type": "nominal"
     },
     {
-      "met": 10.04,
+      "met": 10.0006,
       "label": "AMERIZAJE",
       "note": "El Módulo de Comando (CM) amerizó en el Atlántico Norte el 1969-03-13 a las 17:00 UTC tras 151 órbitas. La recuperación estuvo a cargo del USS Guadalcanal.",
       "type": "nominal"

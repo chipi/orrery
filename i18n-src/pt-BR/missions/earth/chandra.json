@@ -14,7 +14,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.000058,
       "label": "VAZAMENTO NO MOTOR, CURTO-CIRCUITO",
       "note": "Um pino solto rompeu três tubos de resfriamento a hidrogênio do motor 3 e um curto-circuito de meio segundo atingiu o barramento CA 1; os três motores funcionaram até o corte, 16 ft/s abaixo.",
       "type": "warning"

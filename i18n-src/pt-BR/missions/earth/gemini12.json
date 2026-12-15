@@ -19,15 +19,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.5,
+      "met": 0.8118,
       "label": "EVA DOMINADA",
       "note": "EVAs de Aldrin (5 h 30 m total) com apoios para as mãos + treinamento subaquático provam que caminhada espacial pode ser rotina.",
       "type": "info"
     },
     {
-      "met": 4,
+      "met": 3.9406,
       "label": "AMERISSAGEM",
-      "note": "Amerissagem no Atlântico após 4 dias / 59 órbitas — o último Gemini.",
+      "note": "Amerissagem no Atlântico após 3 dias e 22 horas / 59 órbitas: a última Gemini.",
       "type": "nominal"
     }
   ]

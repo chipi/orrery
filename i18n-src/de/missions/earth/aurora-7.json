@@ -18,7 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00353,
       "label": "BAHNEINSCHUSS",
       "note": "Einschuss in eine Erdumlaufbahn von 161 × 268 km.",
       "type": "nominal"
@@ -26,7 +26,7 @@
     {
       "met": 0.205,
       "label": "WASSERUNG",
-      "note": "Atlantik, ~400 km hinter dem Zielpunkt; Carpenter nach fast einer Stunde gefunden und etwa 3 Stunden nach der Wasserung herausgehoben. USS Pierce, USS Intrepid.",
+      "note": "Atlantischer Ozean, etwa 400 km hinter dem Zielpunkt.",
       "type": "warning"
     }
   ]

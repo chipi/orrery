@@ -15,7 +15,7 @@
     {
       "met": 0,
       "label": "START",
-      "note": "Saturn V (AS-504) vom Kennedy Space Center LC-39A 1969-03-03 16:00 UTC — dritter Saturn V-Flug, erstes bemannter Start mit Lunar Module.",
+      "note": "Saturn V (AS-504) vom Kennedy Space Center, Startrampe LC-39A, 03.03.1969, 16:00 UTC: der vierte Saturn-V-Flug und der erste bemannte Start mit einer Mondlandefähre an Bord.",
       "type": "nominal"
     },
     {
@@ -25,31 +25,31 @@
       "type": "nominal"
     },
     {
-      "met": 4.2,
-      "label": "LM-TRENNUNG",
-      "note": "McDivitt + Schweickart trennen Spider ab, fliegen über sechs Stunden bis zu 183 km von Gumdrop entfernt. Erster bemannter Flug, bei dem Raumschiff und Besatzung nicht beide an einem Wiedereintrittsfahrzeug befestigt sind.",
-      "type": "info"
-    },
-    {
-      "met": 4.5,
+      "met": 3.041,
       "label": "EVA",
       "note": "Schweickart führt EVA von etwa 38 min auf der LM-Veranda durch. Scott Steh-EVA von der CSM-Luke. Erste Validierung des Apollo PLSS-Rucksacks.",
       "type": "info"
     },
     {
-      "met": 4.5,
+      "met": 3.8608,
+      "label": "LM-TRENNUNG",
+      "note": "McDivitt und Schweickart koppeln Spider ab und fliegen innerhalb von sechs Stunden bis zu 183 km von Gumdrop weg: der erste bemannte Flug einer Mondlandefähre.",
+      "type": "info"
+    },
+    {
+      "met": 4.1267,
       "label": "RENDEZVOUS + RÜCKDOCKING",
       "note": "Spider führt Rendezvous durch + dockt mit Gumdrop an, was die Mond-Verfahrens-Generalprobe im Erdorbit abschließt.",
       "type": "nominal"
     },
     {
-      "met": 5,
+      "met": 4.2241,
       "label": "LM-AUSSCHLEUSUNG",
       "note": "Spider-Abstiegsstufe wurde abgeorbitet (Wiedereintritt März 1969, Indischer Ozean); die Aufstiegsstufe wurde bis zur Erschöpfung gezündet und auf eine hohe Umlaufbahn angehoben — sie verfiel 1981.",
       "type": "nominal"
     },
     {
-      "met": 10.04,
+      "met": 10.0006,
       "label": "WASSERUNG",
       "note": "CM wasserte 1969-03-13 17:00 UTC im Nordatlantik nach 151 Umläufen. Bergung durch USS Guadalcanal.",
       "type": "nominal"

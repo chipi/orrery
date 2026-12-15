@@ -18,7 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00368,
       "label": "BAAN-INBRENGING",
       "note": "Inbrenging in 161 × 283 km aardbaan.",
       "type": "nominal"

@@ -16,17 +16,17 @@
     {
       "met": 0.5,
       "label": "APOGEE BOOST",
-      "note": "Raised orbit to 1408 km apogee — highest crewed orbit since Apollo 17.",
+      "note": "Raised orbit to a 1,408 km apogee: the highest Earth orbit ever flown by a crew, above Gemini 11 in 1966.",
       "type": "info"
     },
     {
-      "met": 3,
+      "met": 2.0598,
       "label": "COMMERCIAL EVA",
       "note": "Isaacman + Gillis exited through cabin hatch into vacuum — first commercial spacewalk.",
       "type": "nominal"
     },
     {
-      "met": 4.93,
+      "met": 4.9257,
       "label": "SPLASHDOWN",
       "note": "Resilience splashed down off Florida 2024-09-15 07:36 UTC.",
       "type": "nominal"

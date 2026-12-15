@@ -26,7 +26,7 @@
       "type": "info"
     },
     {
-      "met": 23.77,
+      "met": 23.7443,
       "label": "DEKOMPRESSION",
       "note": "Ventil öffnet sich bei Modultrennung; Kabine depressurisiert bei ~168 km. Besatzung verloren.",
       "type": "warning"

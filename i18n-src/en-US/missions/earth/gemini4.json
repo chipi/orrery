@@ -15,13 +15,13 @@
       "type": "nominal"
     },
     {
-      "met": 0.13,
+      "met": 0.1826,
       "label": "EVA",
       "note": "Ed White — first American spacewalk, ~23 min, tethered, with a handheld maneuvering unit.",
       "type": "info"
     },
     {
-      "met": 4,
+      "met": 4.0807,
       "label": "SPLASHDOWN",
       "note": "Atlantic splashdown after 4 days / 62 orbits.",
       "type": "nominal"

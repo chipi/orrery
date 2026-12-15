@@ -19,7 +19,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.0061,
       "label": "BAANOPSTELLING",
       "note": "Opname in 167 × 475 km aardbaan, 64,8° inclinatie.",
       "type": "nominal"
@@ -31,9 +31,9 @@
       "type": "info"
     },
     {
-      "met": 1.05,
-      "label": "UIT DE BAAN",
-      "note": "Automatisch landingssysteem mislukt; Beljajev stuurt afdaalmodule handmatig. 390 km buiten koers harde landing in sneeuw van Perm Oblast.",
+      "met": 1.085,
+      "label": "LANDING",
+      "note": "Het automatische landingssysteem valt uit; Belyayev stuurt de afdaling handmatig. Harde landing in de sneeuw van de Oblast Perm, ongeveer 386 km naast het doel, 1965-03-19 09:02 UTC.",
       "type": "warning"
     },
     {

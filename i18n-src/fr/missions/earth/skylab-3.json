@@ -26,13 +26,13 @@
       "type": "warning"
     },
     {
-      "met": 9,
+      "met": 9.2633,
       "label": "EVA : BOUCLIER À DEUX PERCHES",
       "note": "L'équipage a déployé un écran à deux mâts au-dessus du parasol d'origine.",
       "type": "nominal"
     },
     {
-      "met": 59.46,
+      "met": 59.4646,
       "label": "AMERRISSAGE",
       "note": "CSM-117 amerri dans le Pacifique le 1973-09-25 à 22:19 UTC.",
       "type": "nominal"

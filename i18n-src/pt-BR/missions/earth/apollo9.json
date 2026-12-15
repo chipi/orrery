@@ -15,7 +15,7 @@
     {
       "met": 0,
       "label": "LANÇAMENTO",
-      "note": "Saturn V (AS-504) do Centro Espacial Kennedy LC-39A 1969-03-03 16:00 UTC — terceiro voo de Saturn V, primeiro lançamento tripulado transportando LM.",
+      "note": "Saturn V (AS-504) a partir do Kennedy Space Center, LC-39A, em 1969-03-03 às 16:00 UTC: o quarto voo do Saturn V e o primeiro lançamento tripulado a levar um módulo lunar.",
       "type": "nominal"
     },
     {
@@ -25,31 +25,31 @@
       "type": "nominal"
     },
     {
-      "met": 4.2,
-      "label": "SEPARAÇÃO DO LM",
-      "note": "McDivitt e Schweickart desacoplam o Spider, voam até 183 km do Gumdrop ao longo de seis horas. Primeiro voo tripulado onde a espaçonave e a tripulação não estão ambas presas a um veículo de reentrada.",
-      "type": "info"
-    },
-    {
-      "met": 4.5,
+      "met": 3.041,
       "label": "EVA",
       "note": "Schweickart realiza EVA de cerca de 38 min na varanda do LM. EVA em pé de Scott pela eclusa do CSM. Primeira validação da mochila PLSS Apollo.",
       "type": "info"
     },
     {
-      "met": 4.5,
+      "met": 3.8608,
+      "label": "SEPARAÇÃO DO LM",
+      "note": "McDivitt e Schweickart desacoplam o Spider e voam até 183 km de distância do Gumdrop ao longo de seis horas: o primeiro voo tripulado de um módulo lunar.",
+      "type": "info"
+    },
+    {
+      "met": 4.1267,
       "label": "RENDEZVOUS E REACOPLAMENTO",
       "note": "Spider faz rendezvous e reacopla com o Gumdrop, completando o ensaio geral de procedimentos lunares em órbita terrestre.",
       "type": "nominal"
     },
     {
-      "met": 5,
+      "met": 4.2241,
       "label": "JETTISON DO LM",
       "note": "Estágio de descida do Spider foi desenorbitado (reentrou em março de 1969, Oceano Índico); o estágio de ascida foi acionado até depleção e impulsionado para uma órbita alta — decaiu em 1981.",
       "type": "nominal"
     },
     {
-      "met": 10.04,
+      "met": 10.0006,
       "label": "POUSO NA ÁGUA",
       "note": "CM pousou na água no Atlântico Norte em 1969-03-13 17:00 UTC após 151 órbitas. Recuperação pelo USS Guadalcanal.",
       "type": "nominal"

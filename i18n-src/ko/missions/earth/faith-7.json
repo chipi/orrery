@@ -18,7 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00347,
       "label": "궤도 진입",
       "note": "161 × 267 km 지구 궤도에 진입.",
       "type": "nominal"

@@ -22,17 +22,17 @@
     {
       "met": 0.5,
       "label": "RELÈVEMENT DE L'APOGÉE",
-      "note": "Altitude orbitale portée à 1408 km d'apogée — l'orbite habitée la plus haute depuis Apollo 17.",
+      "note": "Orbite relevée jusqu'à un apogée de 1 408 km : l'orbite terrestre la plus haute jamais atteinte par un équipage, au-dessus de Gemini 11 en 1966.",
       "type": "info"
     },
     {
-      "met": 3,
+      "met": 2.0598,
       "label": "SORTIE EXTRAVÉHICULAIRE COMMERCIALE",
       "note": "Isaacman et Gillis ont quitté la cabine par le sas de sortie dans le vide — première sortie extravéhiculaire commerciale.",
       "type": "nominal"
     },
     {
-      "met": 4.93,
+      "met": 4.9257,
       "label": "AMERRISSAGE",
       "note": "Resilience a amerri au large de la Floride 2024-09-15 07:36 UTC.",
       "type": "nominal"

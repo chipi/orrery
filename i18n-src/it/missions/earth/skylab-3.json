@@ -26,13 +26,13 @@
       "type": "warning"
     },
     {
-      "met": 9,
+      "met": 9.2633,
       "label": "EVA: SCHERMO A DUE ASTE",
       "note": "L'equipaggio dispiegò uno scudo a doppio palo sul parasole originario.",
       "type": "nominal"
     },
     {
-      "met": 59.46,
+      "met": 59.4646,
       "label": "AMMARAGGIO",
       "note": "CSM-117 ammarò nell'Oceano Pacifico il 1973-09-25 22:19 UTC.",
       "type": "nominal"

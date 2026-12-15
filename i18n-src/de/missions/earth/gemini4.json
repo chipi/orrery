@@ -19,13 +19,13 @@
       "type": "nominal"
     },
     {
-      "met": 0.13,
+      "met": 0.1826,
       "label": "AUSSENBORDEINSATZ",
       "note": "Ed White — erster amerikanischer Weltraumausstieg, ~23 Min., befestigt, mit einer tragbaren Manövrierpistole.",
       "type": "info"
     },
     {
-      "met": 4,
+      "met": 4.0807,
       "label": "WASSERUNG",
       "note": "Wasserung im Atlantik nach 4 Tagen / 62 Umläufen.",
       "type": "nominal"

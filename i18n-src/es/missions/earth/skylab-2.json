@@ -20,19 +20,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.33,
+      "met": 1.1181,
       "label": "ACOPLAMIENTO",
       "note": "El CSM se acopló al puerto axial del Skylab tras resolver problemas en el acoplamiento suave.",
       "type": "nominal"
     },
     {
-      "met": 14,
+      "met": 13.0938,
       "label": "EVA #2 — ENERGÍA RESTABLECIDA",
       "note": "Conrad y Kerwin liberaron el panel solar atascado durante una EVA de 3,5 h.",
       "type": "nominal"
     },
     {
-      "met": 28.04,
+      "met": 28.0346,
       "label": "AMERIZAJE",
       "note": "El CSM-116 amarizó en el Pacífico el 1973-06-22 a las 13:50 UTC.",
       "type": "nominal"

@@ -18,7 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00353,
       "label": "入轨",
       "note": "进入 161 × 268 km的地球轨道。",
       "type": "nominal"
@@ -26,7 +26,7 @@
     {
       "met": 0.205,
       "label": "溅落",
-      "note": "大西洋，越过目标点约 400 km；卡彭特近一小时后才被发现，溅落约 3 小时后才被吊起。USS Pierce、USS Intrepid。",
+      "note": "距目标约400千米的大西洋上空。",
       "type": "warning"
     }
   ]

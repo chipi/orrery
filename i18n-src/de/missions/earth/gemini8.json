@@ -19,19 +19,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.28,
+      "met": 0.273,
       "label": "ERSTES ANDOCKEN",
       "note": "Erstes Andocken zweier Raumfahrzeuge — Gemini 8 mit dem Agena-Ziel. Armstrong: „Flight, wir sind angedockt.“",
       "type": "info"
     },
     {
-      "met": 0.3,
+      "met": 0.292,
       "label": "TAUMELFLUG",
       "note": "Festsitzendes Triebwerk versetzt den Verbund in einen Taumelflug von ~1 Umdrehung/s; Armstrong stabilisiert mit dem Wiedereintritts-Steuersystem.",
       "type": "warning"
     },
     {
-      "met": 0.44,
+      "met": 0.4454,
       "label": "NOT-WASSERLANDUNG",
       "note": "Not-Wasserlandung im Pazifik nach 10 h 41 m.",
       "type": "nominal"

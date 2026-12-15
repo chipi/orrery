@@ -24,7 +24,7 @@
       "type": "warning"
     },
     {
-      "met": 1.1,
+      "met": 1.1166,
       "label": "GUASTO DEL PARACADUTE",
       "note": "Il paracadute principale fallisce al rientro; il modulo di discesa impatta ad alta velocità. Komarov ucciso.",
       "type": "warning"

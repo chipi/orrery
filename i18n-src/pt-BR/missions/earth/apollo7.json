@@ -19,19 +19,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.1,
+      "met": 0.007254,
       "label": "INSERÇÃO EM ÓRBITA",
-      "note": "CSM separa do S-IVB em órbita terrestre de 228 × 285 km, inclinação 31,6°. Sequência de queimas SPS (8 queimas em 11 dias) valida a propulsão que realizará LOI + TEI na Lua.",
+      "note": "Inserção 10 min 27 s após a decolagem em uma órbita terrestre de 228 × 282 km, com inclinação de 31,6°. Oito queimas do SPS ao longo de 11 dias validam o motor que realizará a LOI e a TEI na Lua.",
       "type": "nominal"
     },
     {
-      "met": 1.2,
+      "met": 2.9882,
       "label": "PRIMEIRA TV AO VIVO",
       "note": "\"\"Olá da querida sala Apollo bem no topo de tudo.\" Primeira transmissão de TV ao vivo de uma espaçonave tripulada dos EUA.",
       "type": "info"
     },
     {
-      "met": 10.8,
+      "met": 10.8396,
       "label": "AMERISSAGEM",
       "note": "CM amerissou no Atlântico Norte 1968-10-22 11:11 UTC após 163 órbitas / 7,4 milhões de km / 10 d 20 h. Recuperação por USS Essex.",
       "type": "nominal"

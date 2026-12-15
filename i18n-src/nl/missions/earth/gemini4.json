@@ -19,13 +19,13 @@
       "type": "nominal"
     },
     {
-      "met": 0.13,
+      "met": 0.1826,
       "label": "EVA",
       "note": "Ed White — eerste Amerikaanse ruimtewandeling, ~23 min, vastgebonden, met een draagbaar manoeuvreerapparaat.",
       "type": "info"
     },
     {
-      "met": 4,
+      "met": 4.0807,
       "label": "NEERSLAG",
       "note": "Waterlanding in de Atlantische Oceaan na 4 dagen / 62 banen.",
       "type": "nominal"

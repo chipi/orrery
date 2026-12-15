@@ -15,15 +15,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.5,
+      "met": 0.8118,
       "label": "EVA MASTERED",
       "note": "Aldrin's EVAs (5 h 30 m total) with handholds + underwater training prove spacewalking can be routine.",
       "type": "info"
     },
     {
-      "met": 4,
+      "met": 3.9406,
       "label": "SPLASHDOWN",
-      "note": "Atlantic splashdown after 4 days / 59 orbits — the last Gemini.",
+      "note": "Atlantic splashdown after 3 days 22 hours / 59 orbits: the last Gemini.",
       "type": "nominal"
     }
   ]

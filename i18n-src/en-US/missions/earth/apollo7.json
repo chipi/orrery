@@ -14,19 +14,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.1,
+      "met": 0.007254,
       "label": "ORBIT INSERT",
-      "note": "CSM separates from S-IVB into 228 × 285 km Earth orbit, inclination 31.6°. SPS firing sequence (8 burns over 11 days) validates the propulsion that will perform LOI + TEI at the Moon.",
+      "note": "Insertion 10 min 27 s after liftoff into a 228 × 282 km Earth orbit, inclination 31.6°. Eight SPS burns over 11 days validate the engine that will perform LOI and TEI at the Moon.",
       "type": "nominal"
     },
     {
-      "met": 1.2,
+      "met": 2.9882,
       "label": "FIRST LIVE TV",
       "note": "\"Hello from the lovely Apollo room high atop everything.\" First live TV broadcast from a crewed US spacecraft.",
       "type": "info"
     },
     {
-      "met": 10.8,
+      "met": 10.8396,
       "label": "SPLASHDOWN",
       "note": "CM splashed down in the North Atlantic 1968-10-22 11:11 UTC after 163 orbits / 7.4 million km / 10 d 20 h. Recovery by USS Essex.",
       "type": "nominal"

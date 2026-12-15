@@ -1856,6 +1856,29 @@ for (const dest of missionDataDirs) {
         missionDriftFailed++;
       }
     }
+    // The en-US overlay's editorial events, which /fly merges with these: also in MET order, and
+    // none at 0.0001 or 0.001 d. Those two values were placeholders (9 s and 86 s after launch)
+    // standing in for orbit insertions that come 5-10 minutes up (event audit, 2026-12-15).
+    const overlayPath = join('i18n-src', 'en-US', 'missions', dest, file);
+    if (existsSync(overlayPath)) {
+      const oev =
+        (JSON.parse(readFileSync(overlayPath, 'utf8')) as { events?: Array<{ met: number }> })
+          .events ?? [];
+      oev.forEach((e, i) => {
+        if (i > 0 && e.met < oev[i - 1].met) {
+          console.error(
+            `  ✗ ${overlayPath}: events[${i}] met ${e.met} is before events[${i - 1}] ${oev[i - 1].met}`,
+          );
+          missionDriftFailed++;
+        }
+        if (e.met === 0.0001 || e.met === 0.001) {
+          console.error(
+            `  ✗ ${overlayPath}: events[${i}] met ${e.met} is a placeholder, not a sourced time`,
+          );
+          missionDriftFailed++;
+        }
+      });
+    }
     const target = m.flight?.cruise?.tcm_count;
     if (target == null) continue;
     const actual = events.filter((e) => e.type === 'tcm').length;

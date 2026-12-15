@@ -20,19 +20,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.33,
+      "met": 1.1181,
       "label": "对接",
       "note": "CSM 对接到 Skylab 轴向端口，完成软对接故障排除。",
       "type": "nominal"
     },
     {
-      "met": 14,
+      "met": 13.0938,
       "label": "第 2 次出舱 — 恢复供电",
       "note": "康拉德 + 克尔温在 3.5 小时的舱外活动中释放了卡住的太阳能电池翼。",
       "type": "nominal"
     },
     {
-      "met": 28.04,
+      "met": 28.0346,
       "label": "溅落",
       "note": "CSM-116 于 1973-06-22 13:50 UTC 在太平洋溅落。",
       "type": "nominal"

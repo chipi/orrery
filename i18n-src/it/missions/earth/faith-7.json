@@ -18,7 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00347,
       "label": "INSERIMENTO IN ORBITA",
       "note": "Inserimento in un'orbita terrestre di 161 × 267 km.",
       "type": "nominal"

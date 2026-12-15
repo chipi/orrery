@@ -15,7 +15,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.0061,
       "label": "ORBIT INSERT",
       "note": "Insertion into 167 × 475 km Earth orbit, 64.8° inclination.",
       "type": "nominal"
@@ -27,9 +27,9 @@
       "type": "info"
     },
     {
-      "met": 1.05,
-      "label": "DEORBIT",
-      "note": "Automatic landing system fails; Belyayev manually pilots descent. 390 km off-target hard landing in Perm Oblast snow.",
+      "met": 1.085,
+      "label": "LANDING",
+      "note": "Automatic landing system fails; Belyayev manually pilots the descent. Hard landing in Perm Oblast snow about 386 km off target, 1965-03-19 09:02 UTC.",
       "type": "warning"
     },
     {

@@ -19,7 +19,7 @@
       "type": "warning"
     },
     {
-      "met": 0.001,
+      "met": 0,
       "label": "발사",
       "note": "케이프 커내버럴 LC-19에서 Titan II GLV (GT-6A), 1965-12-15 13:37 UTC.",
       "type": "nominal"
@@ -31,9 +31,9 @@
       "type": "info"
     },
     {
-      "met": 1,
+      "met": 1.0774,
       "label": "착수",
-      "note": "약 1일 1시간 / 16회 궤도 후 대서양 착수.",
+      "note": "대서양 착수, 임무 시간 1일 1시간 51분 / 궤도 16회.",
       "type": "nominal"
     }
   ]

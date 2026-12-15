@@ -19,15 +19,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.5,
+      "met": 0.8118,
       "label": "EVA DOMINADA",
       "note": "Las EVAs de Aldrin (5 h 30 m total) con asideros + entrenamiento subacuático demuestran que los paseos espaciales pueden ser rutinarios.",
       "type": "info"
     },
     {
-      "met": 4,
+      "met": 3.9406,
       "label": "AMERIZAJE",
-      "note": "Amerizaje en el Atlántico tras 4 días / 59 órbitas — el último Gemini.",
+      "note": "Amerizaje en el Atlántico tras 3 días y 22 horas / 59 órbitas: la última Gemini.",
       "type": "nominal"
     }
   ]

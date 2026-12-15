@@ -154,11 +154,6 @@
     "en": "3236d503a3",
     "tr": "3b753c7fab"
   },
-  "fr|missions/earth/skylab-4.json|events.2.note": {
-    "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
-    "en": "04d58eb183",
-    "tr": "ee318b0694"
-  },
   "fr|missions/moon/lunar-prospector.json|vehicle_stage": {
     "why": "read: a concise rendering (compact script or tighter phrasing); every fact is kept, at most a figure of speech is left out",
     "en": "de9822a206",
@@ -258,16 +253,6 @@
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
     "en": "3236d503a3",
     "tr": "f09c5c7181"
-  },
-  "it|missions/earth/liberty-bell-7.json|events.2.note": {
-    "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
-    "en": "bdbf334a27",
-    "tr": "9c90e86c4c"
-  },
-  "it|missions/earth/skylab-4.json|events.2.note": {
-    "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
-    "en": "04d58eb183",
-    "tr": "7687e12650"
   },
   "it|missions/mars/mariner9.json|events.2.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
@@ -544,7 +529,7 @@
     "en": "e2a94caf0c",
     "tr": "b87463b2e4"
   },
-  "ru|missions/earth/apollo9.json|events.3.note": {
+  "ru|missions/earth/apollo9.json|events.2.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
     "en": "2a9ffd3bf6",
     "tr": "d130f95b36"

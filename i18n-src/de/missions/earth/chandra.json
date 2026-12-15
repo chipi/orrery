@@ -14,7 +14,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.000058,
       "label": "TRIEBWERKSLECK, KURZSCHLUSS",
       "note": "Ein loser Stift zerbrach drei Wasserstoff-Kühlrohre im Triebwerk 3, und die Wechselstromschiene 1 hatte einen halbsekündigen Kurzschluss; alle drei Triebwerke liefen bis zum Abschalten, 16 ft/s zu langsam.",
       "type": "warning"

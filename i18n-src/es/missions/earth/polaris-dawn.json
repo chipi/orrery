@@ -22,17 +22,17 @@
     {
       "met": 0.5,
       "label": "ELEVACIÓN DEL APOGEO",
-      "note": "Elevó la órbita a 1408 km de apogeo — la órbita tripulada más alta desde Apollo 17.",
+      "note": "Órbita elevada a un apogeo de 1408 km: la órbita terrestre más alta jamás alcanzada por una tripulación, por encima de Gemini 11 en 1966.",
       "type": "info"
     },
     {
-      "met": 3,
+      "met": 2.0598,
       "label": "CAMINATA ESPACIAL COMERCIAL",
       "note": "Isaacman + Gillis salieron por la escotilla de la cabina hacia el vacío — el primer paseo espacial comercial.",
       "type": "nominal"
     },
     {
-      "met": 4.93,
+      "met": 4.9257,
       "label": "AMERIZAJE",
       "note": "Resilience amerizó frente a las costas de Florida el 2024-09-15 a las 07:36 UTC.",
       "type": "nominal"

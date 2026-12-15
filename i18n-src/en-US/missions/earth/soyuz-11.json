@@ -21,7 +21,7 @@
       "type": "info"
     },
     {
-      "met": 23.77,
+      "met": 23.7443,
       "label": "DECOMPRESSION",
       "note": "Valve opens at module separation; cabin depressurises at ~168 km. Crew lost.",
       "type": "warning"

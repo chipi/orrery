@@ -15,7 +15,7 @@
     {
       "met": 0,
       "label": "LANCEMENT",
-      "note": "Saturn V (AS-504) depuis le Centre spatial Kennedy LC-39A 1969-03-03 16:00 UTC — troisième vol de Saturn V, premier lancement habité transportant un LM.",
+      "note": "Saturn V (AS-504) depuis le complexe LC-39A du Centre spatial Kennedy, le 3 mars 1969 à 16 h 00 UTC : le quatrième vol d'une Saturn V et le premier lancement habité emportant un module lunaire.",
       "type": "nominal"
     },
     {
@@ -25,31 +25,31 @@
       "type": "nominal"
     },
     {
-      "met": 4.2,
-      "label": "SÉPARATION LM",
-      "note": "McDivitt et Schweickart désamarrent Spider et s'éloignent jusqu'à 183 km de Gumdrop pendant six heures. Premier vol habité où le vaisseau et l'équipage ne sont pas tous deux rattachés à un véhicule de rentrée.",
-      "type": "info"
-    },
-    {
-      "met": 4.5,
+      "met": 3.041,
       "label": "EVA",
       "note": "Schweickart effectue une EVA d'environ 38 min sur le porche du LM. EVA en position debout de Scott depuis l'écoutille du CSM. Première validation du sac à dos PLSS Apollo.",
       "type": "info"
     },
     {
-      "met": 4.5,
+      "met": 3.8608,
+      "label": "SÉPARATION LM",
+      "note": "McDivitt et Schweickart se séparent de Spider et s'éloignent jusqu'à 183 km de Gumdrop pendant six heures : le premier vol habité d'un module lunaire.",
+      "type": "info"
+    },
+    {
+      "met": 4.1267,
       "label": "RENDEZ-VOUS + RÉARRIMAG",
       "note": "Spider effectue un rendez-vous avec Gumdrop et s'y réarrime, achevant la répétition générale de la procédure lunaire en orbite terrestre.",
       "type": "nominal"
     },
     {
-      "met": 5,
+      "met": 4.2241,
       "label": "ÉJECTION LM",
       "note": "L'étage de descente Spider a été désorbité (rentrée en mars 1969, océan Indien) ; l'étage de montée a été vidé par les tirs et poussé vers une orbite haute — il s'est désintégré en 1981.",
       "type": "nominal"
     },
     {
-      "met": 10.04,
+      "met": 10.0006,
       "label": "AMERRISSAGE",
       "note": "Le CM a amerri dans l'océan Atlantique Nord 1969-03-13 17:00 UTC après 151 orbites. Récupération par l'USS Guadalcanal.",
       "type": "nominal"

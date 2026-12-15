@@ -15,15 +15,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.00342,
       "label": "INSERTION EN ORBITE",
       "note": "Arrêt du deuxième étage + séparation de la charge utile ; orbite 215 × 939 km, inclinaison 65,1°, période 96,2 min.",
       "type": "nominal"
     },
     {
-      "met": 21,
+      "met": 22,
       "label": "ÉMETTEURS SILENCIEUX",
-      "note": "Batteries argent-zinc épuisées le 1957-10-26 ; les porteuses se taisent après ~315 orbites.",
+      "note": "Les batteries argent-zinc se sont épuisées le 1957-10-26 ; les émetteurs se taisent après 326 orbites.",
       "type": "info"
     },
     {

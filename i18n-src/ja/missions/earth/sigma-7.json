@@ -18,7 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00368,
       "label": "軌道投入",
       "note": "161 × 283 km地球周回軌道への投入",
       "type": "nominal"

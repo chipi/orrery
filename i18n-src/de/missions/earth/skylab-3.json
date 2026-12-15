@@ -26,13 +26,13 @@
       "type": "warning"
     },
     {
-      "met": 9,
+      "met": 9.2633,
       "label": "EVA: ZWEISTANGEN-SONNENSCHILD",
       "note": "Besatzung entfaltete Doppelstab-Schutzschirm über ursprünglichem Sonnenschirm.",
       "type": "nominal"
     },
     {
-      "met": 59.46,
+      "met": 59.4646,
       "label": "WASSERUNG",
       "note": "CSM-117 wasserte am 1973-09-25 22:19 UTC im Pazifik ab.",
       "type": "nominal"

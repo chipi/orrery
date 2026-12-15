@@ -20,19 +20,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.33,
+      "met": 1.1181,
       "label": "KOPPELING",
       "note": "CSM was gekoppeld aan de axiale poort van Skylab na het oplossen van een soft-dock-probleem.",
       "type": "nominal"
     },
     {
-      "met": 14,
+      "met": 13.0938,
       "label": "EVA #2 — STROOM HERSTELD",
       "note": "Conrad + Kerwin bevrijdden de vastgeklemde zonnepaneel tijdens een EVA van 3,5 uur.",
       "type": "nominal"
     },
     {
-      "met": 28.04,
+      "met": 28.0346,
       "label": "WATERLANDING",
       "note": "CSM-116 plonsde neer in de Stille Oceaan op 1973-06-22 13:50 UTC.",
       "type": "nominal"

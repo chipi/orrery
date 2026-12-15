@@ -20,19 +20,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.33,
+      "met": 1.1181,
       "label": "ATTRACCO",
       "note": "CSM agganciato alla porta assiale di Skylab dopo la risoluzione di un problema nell'aggancio morbido.",
       "type": "nominal"
     },
     {
-      "met": 14,
+      "met": 13.0938,
       "label": "EVA #2 — ENERGIA RIPRISTINATA",
       "note": "Conrad + Kerwin liberarono l'ala solare bloccata durante un'EVA di 3,5h.",
       "type": "nominal"
     },
     {
-      "met": 28.04,
+      "met": 28.0346,
       "label": "AMMARAGGIO",
       "note": "CSM-116 ammarò nell'Oceano Pacifico il 1973-06-22 alle 13:50 UTC.",
       "type": "nominal"

@@ -15,19 +15,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.006944,
       "label": "ORBIT INSERT",
-      "note": "Single orbit at 169 × 327 km, 65° inclination.",
+      "note": "Single orbit at 181 × 327 km, 65° inclination.",
       "type": "nominal"
     },
     {
-      "met": 0.063,
+      "met": 0.054167,
       "label": "RETROFIRE",
       "note": "TDU-1 retro-rocket fires for de-orbit. Service-module separation system partially fails — straps release late, capsule tumbles for ~10 min.",
       "type": "warning"
     },
     {
-      "met": 0.071,
+      "met": 0.075,
       "label": "CREW EJECT",
       "note": "Gagarin ejected from the descent module at ~7 km altitude; parachuted to Smelovka, Saratov Oblast. Capsule landed separately.",
       "type": "info"

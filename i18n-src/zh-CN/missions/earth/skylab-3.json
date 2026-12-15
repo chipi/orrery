@@ -26,13 +26,13 @@
       "type": "warning"
     },
     {
-      "met": 9,
+      "met": 9.2633,
       "label": "出舱：双杆遮阳罩",
       "note": "乘组在原始遮阳伞上方展开双极盾。",
       "type": "nominal"
     },
     {
-      "met": 59.46,
+      "met": 59.4646,
       "label": "溅落",
       "note": "CSM-117于1973-09-25 22:19 UTC在太平洋溅落。",
       "type": "nominal"

@@ -19,13 +19,13 @@
       "type": "nominal"
     },
     {
-      "met": 0.13,
+      "met": 0.1826,
       "label": "EVA",
       "note": "Ed White — première sortie extravéhiculaire américaine, ~23 min, retenu par une longe, avec une unité de manœuvre portative.",
       "type": "info"
     },
     {
-      "met": 4,
+      "met": 4.0807,
       "label": "AMERRISSAGE",
       "note": "Amerrissage dans l'Atlantique après 4 jours / 62 orbites.",
       "type": "nominal"

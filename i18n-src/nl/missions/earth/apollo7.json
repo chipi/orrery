@@ -19,19 +19,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.1,
+      "met": 0.007254,
       "label": "BAANINBRENGING",
-      "note": "CSM scheidt zich af van S-IVB in een aardebaan van 228 × 285 km, inclinatie 31,6°. SPS-ontstekingsreeks (8 ontstekingen over 11 dagen) valideert de voortstuwing die LOI + TEI bij de Maan zal uitvoeren.",
+      "note": "Insertie 10 min 27 s na lancering in een aardebaan van 228 × 282 km, inclinatie 31,6°. Acht SPS-ontstekingen over 11 dagen valideren de motor die later LOI en TEI bij de Maan zal uitvoeren.",
       "type": "nominal"
     },
     {
-      "met": 1.2,
+      "met": 2.9882,
       "label": "EERSTE LIVE-TV",
       "note": "\"Hallo vanuit de prachtige Apollo-ruimte hoog boven alles.\" Eerste live-tv-uitzending vanuit een bemand Amerikaans ruimtevaartuig.",
       "type": "info"
     },
     {
-      "met": 10.8,
+      "met": 10.8396,
       "label": "WATERLANDING",
       "note": "CM plonsde neer in de Noord-Atlantische Oceaan op 1968-10-22 11:11 UTC na 163 banen / 7,4 miljoen km / 10 d 20 h. Bergingsoperatie door USS Essex.",
       "type": "nominal"

@@ -19,15 +19,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.5,
+      "met": 0.8118,
       "label": "EVA GEMEESTERD",
       "note": "Aldrins EVA’s (5 u 30 m in totaal) met handgrepen + onderwatertraining bewijzen dat ruimtewandelen routine kan zijn.",
       "type": "info"
     },
     {
-      "met": 4,
+      "met": 3.9406,
       "label": "WATERLANDING",
-      "note": "Waterlanding in de Atlantische Oceaan na 4 dagen / 59 banen — de laatste Gemini.",
+      "note": "Waterlanding in de Atlantische Oceaan na 3 dagen en 22 uur / 59 banen: de laatste Gemini.",
       "type": "nominal"
     }
   ]

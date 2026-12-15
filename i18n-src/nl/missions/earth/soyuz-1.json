@@ -24,7 +24,7 @@
       "type": "warning"
     },
     {
-      "met": 1.1,
+      "met": 1.1166,
       "label": "PARACHUTEFALEN",
       "note": "Hoofdparachute faalt bij terugkeer; afdaalmodule slaat in met hoge snelheid. Komarov gedood.",
       "type": "warning"

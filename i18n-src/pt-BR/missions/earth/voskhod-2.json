@@ -19,7 +19,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.0061,
       "label": "INSERÇÃO EM ÓRBITA",
       "note": "Inserção em órbita terrestre de 167 × 475 km, inclinação de 64,8°.",
       "type": "nominal"
@@ -31,9 +31,9 @@
       "type": "info"
     },
     {
-      "met": 1.05,
-      "label": "DESORBITA",
-      "note": "Sistema automático de pouso falha; Belyayev pilota manualmente a descida. Pouso duro ~390 km fora do alvo na neve de Perm Oblast.",
+      "met": 1.085,
+      "label": "POUSO",
+      "note": "O sistema automático de pouso falha; Beliayev pilota manualmente a descida. Pouso forçado na neve da Oblast de Perm, cerca de 386 km fora do alvo, 1965-03-19 09:02 UTC.",
       "type": "warning"
     },
     {

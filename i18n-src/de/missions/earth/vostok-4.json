@@ -18,13 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
-      "label": "FUNKVERBINDUNG ZWISCHEN RAUMFAHRZEUGEN",
-      "note": "Erste Funksprechverbindung zwischen zwei bemannten Raumfahrzeugen.",
-      "type": "info"
-    },
-    {
-      "met": 2.99,
+      "met": 2.956,
       "label": "AUSSTOSS + LANDUNG",
       "note": "Landung in der Nähe von Karaganda am 1962-08-15 06:59 UTC.",
       "type": "nominal"

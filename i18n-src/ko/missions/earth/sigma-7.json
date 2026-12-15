@@ -18,7 +18,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.00368,
       "label": "궤도 진입",
       "note": "161 × 283 km 지구궤도로 진입.",
       "type": "nominal"

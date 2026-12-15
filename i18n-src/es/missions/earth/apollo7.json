@@ -19,19 +19,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.1,
+      "met": 0.007254,
       "label": "INSERCIÓN EN ÓRBITA",
-      "note": "El CSM se separa del S-IVB en una órbita terrestre de 228 × 285 km, con inclinación de 31,6°. La secuencia de encendidos del SPS (8 encendidos a lo largo de 11 días) valida la propulsión que realizará la LOI + TEI en la Luna.",
+      "note": "Inserción 10 min 27 s después del despegue en una órbita terrestre de 228 × 282 km, con una inclinación de 31,6°. Ocho encendidos del SPS a lo largo de 11 días validan el motor que realizará la LOI y la TEI en la Luna.",
       "type": "nominal"
     },
     {
-      "met": 1.2,
+      "met": 2.9882,
       "label": "PRIMERA TV EN DIRECTO",
       "note": "«Hola desde la preciosa sala de Apollo en lo alto de todo.» Primera transmisión televisiva en directo desde una nave espacial estadounidense tripulada.",
       "type": "info"
     },
     {
-      "met": 10.8,
+      "met": 10.8396,
       "label": "AMERIZAJE",
       "note": "El CM amerizó en el Atlántico Norte el 1968-10-22 11:11 UTC después de 163 órbitas / 7,4 millones de km / 10 d 20 h. Recuperación por el USS Essex.",
       "type": "nominal"

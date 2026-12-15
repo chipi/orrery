@@ -18,19 +18,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.006944,
       "label": "BAANINBRENGING",
-      "note": "Eén omloop in een baan van 169 × 327 km, inclinatie 65°.",
+      "note": "Enkele baan op 181 × 327 km, inclinatie 65°.",
       "type": "nominal"
     },
     {
-      "met": 0.063,
+      "met": 0.054167,
       "label": "REMRAKETTEN",
       "note": "TDU-1 retrorocket schiet af voor deorbitatie. Onttkoppelingssysteem van servicemodule faalt gedeeltelijk — spanners lossen laat los, capsule tuimelt ~10 min.",
       "type": "warning"
     },
     {
-      "met": 0.071,
+      "met": 0.075,
       "label": "SCHIETSTOEL",
       "note": "Gagarin werd uit de afdaalmodule geworpen op ~7 km hoogte; parachuteerde naar Smelovka, Saratov Oblast. Capsule landde apart.",
       "type": "info"

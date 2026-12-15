@@ -19,19 +19,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.28,
+      "met": 0.273,
       "label": "PREMIER AMARRAGE",
       "note": "Premier amarrage de deux vaisseaux spatiaux — Gemini 8 avec la cible Agena. Armstrong : « Flight, nous sommes arrimés. »",
       "type": "info"
     },
     {
-      "met": 0.3,
+      "met": 0.292,
       "label": "ROTATION INCONTRÔLÉE",
       "note": "Un propulseur bloqué fait tourner l'ensemble à ~1 tour/s ; Armstrong reprend le contrôle avec le système de contrôle de rentrée.",
       "type": "warning"
     },
     {
-      "met": 0.44,
+      "met": 0.4454,
       "label": "AMERRISSAGE D'URGENCE",
       "note": "Amerrissage d'urgence dans le Pacifique après 10 h 41 m.",
       "type": "nominal"

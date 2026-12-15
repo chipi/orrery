@@ -18,19 +18,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.006944,
       "label": "INSERCIÓN EN ÓRBITA",
-      "note": "Órbita única de 169 × 327 km, inclinación de 65°.",
+      "note": "Una sola órbita a 181 × 327 km, con una inclinación de 65°.",
       "type": "nominal"
     },
     {
-      "met": 0.063,
+      "met": 0.054167,
       "label": "ENCENDIDO DE RETROCOHETES",
       "note": "El retrocohete TDU-1 se enciende para abandonar la órbita. El sistema de separación del módulo de servicio falla parcialmente — los amarres se liberan con retraso, la cápsula da vueltas durante ~10 min.",
       "type": "warning"
     },
     {
-      "met": 0.071,
+      "met": 0.075,
       "label": "EYECCIÓN DEL COSMONAUTA",
       "note": "Gagarin fue eyectado del módulo de descenso a ~7 km de altitud; descendió en paracaídas hacia Smelovka, óblast de Saratov. La cápsula aterrizó por separado.",
       "type": "info"

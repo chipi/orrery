@@ -15,15 +15,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.003704,
       "label": "ORBIT INSERT",
       "note": "Insertion into 159 × 265 km Earth orbit, inclination 32.5°.",
       "type": "nominal"
     },
     {
-      "met": 0.005,
+      "met": 0.052,
       "label": "\"FIREFLIES\"",
-      "note": "Glenn reports luminous \"fireflies\" outside the window — ice crystals shed from the outside of the spacecraft, seen at orbital sunrise.",
+      "note": "At his first orbital sunrise Glenn reports luminous \"fireflies\" outside the window, later traced to frost particles shed by the spacecraft.",
       "type": "info"
     },
     {

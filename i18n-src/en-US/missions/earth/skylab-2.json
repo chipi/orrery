@@ -15,19 +15,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.33,
+      "met": 1.1181,
       "label": "DOCK",
       "note": "CSM docked to Skylab axial port after a soft-dock troubleshoot.",
       "type": "nominal"
     },
     {
-      "met": 14,
+      "met": 13.0938,
       "label": "EVA #2 — POWER RESTORED",
       "note": "Conrad + Kerwin freed the jammed solar wing during a 3.5h EVA.",
       "type": "nominal"
     },
     {
-      "met": 28.04,
+      "met": 28.0346,
       "label": "SPLASHDOWN",
       "note": "CSM-116 splashed down in Pacific 1973-06-22 13:50 UTC.",
       "type": "nominal"

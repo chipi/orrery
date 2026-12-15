@@ -14,7 +14,7 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.000058,
       "label": "FUGA EN EL MOTOR, CORTOCIRCUITO",
       "note": "Un pasador suelto rompió tres tubos de refrigeración de hidrógeno del motor 3, y un cortocircuito de medio segundo afectó al bus de corriente alterna 1; los tres motores funcionaron hasta el apagado, con 16 ft/s de menos.",
       "type": "warning"

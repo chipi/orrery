@@ -19,7 +19,7 @@
       "type": "warning"
     },
     {
-      "met": 0.001,
+      "met": 0,
       "label": "START",
       "note": "Titan II GLV (GT-6A) von Cape Canaveral LC-19, 1965-12-15 13:37 UTC.",
       "type": "nominal"
@@ -31,9 +31,9 @@
       "type": "info"
     },
     {
-      "met": 1,
+      "met": 1.0774,
       "label": "WASSERLANDUNG",
-      "note": "Wasserlandung im Atlantik nach ~1 d 1 h / 16 Orbits.",
+      "note": "Wasserung im Atlantik nach 1 d 1 h 51 min / 16 Umläufen.",
       "type": "nominal"
     }
   ]

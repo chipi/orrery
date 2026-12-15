@@ -18,15 +18,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.0001,
+      "met": 0.003704,
       "label": "INSERÇÃO EM ÓRBITA",
       "note": "Inserção em uma órbita terrestre de 159 × 265 km, inclinação de 32,5°.",
       "type": "nominal"
     },
     {
-      "met": 0.005,
+      "met": 0.052,
       "label": "\"VAGA-LUMES\"",
-      "note": "Glenn relata \"vaga-lumes\" luminosos do lado de fora da janela — cristais de gelo que se soltavam do casco da nave, vistos ao nascer do sol em órbita.",
+      "note": "No primeiro nascer do Sol visto em órbita, Glenn relata a presença de \"vaga-lumes\" luminosos do lado de fora da janela, que mais tarde se descobriu serem partículas de gelo desprendidas da espaçonave.",
       "type": "info"
     },
     {

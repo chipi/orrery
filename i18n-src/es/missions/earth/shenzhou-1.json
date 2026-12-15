@@ -14,15 +14,15 @@
       "type": "nominal"
     },
     {
-      "met": 0.001,
+      "met": 0.006944,
       "label": "ÓRBITA",
       "note": "Vuelo de 14 órbitas a 195 × 315 km, inclinación de 42,6°.",
       "type": "nominal"
     },
     {
-      "met": 0.875,
+      "met": 0.8465,
       "label": "DESORBITACIÓN",
-      "note": "Retroimpulso del módulo de servicio sobre África.",
+      "note": "Encendido retrofuego del módulo de servicio, ordenado desde el buque de seguimiento Yuan Wang 3 frente a Namibia.",
       "type": "nominal"
     },
     {

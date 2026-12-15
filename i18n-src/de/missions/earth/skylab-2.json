@@ -20,19 +20,19 @@
       "type": "nominal"
     },
     {
-      "met": 0.33,
+      "met": 1.1181,
       "label": "ANDOCKEN",
       "note": "CSM dockte nach einer Behebung eines Soft-Dock-Problems an der axialen Schleuse von Skylab an.",
       "type": "nominal"
     },
     {
-      "met": 14,
+      "met": 13.0938,
       "label": "EVA #2 — STROM WIEDERHERGESTELLT",
       "note": "Conrad + Kerwin befreiten die blockierte Solaranlage während eines 3,5h EVA.",
       "type": "nominal"
     },
     {
-      "met": 28.04,
+      "met": 28.0346,
       "label": "WASSERUNG",
       "note": "CSM-116 wasserte am 1973-06-22 um 13:50 UTC im Pazifik.",
       "type": "nominal"

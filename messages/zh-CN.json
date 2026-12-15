@@ -3890,6 +3890,7 @@
   "library_category_galaxy": "星系",
   "library_category_structure": "宇宙结构",
   "fly_2d_scale_label": "1 AU = {px} 像素",
+  "fly_2d_ring_au": "{n} AU",
   "fly_jpl_source": "行星：NASA JPL 轨道根数 · 探测器轨迹和小天体：NASA JPL Horizons，或在真实位置之间计算",
   "jpl_source_short": "数据：NASA JPL",
   "browse_showing": "显示：{era}（{count}）",

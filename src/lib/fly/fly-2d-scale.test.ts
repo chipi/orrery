@@ -7,6 +7,12 @@ import {
   fitScale2d,
   FLY_2D_FIT_FRACTION,
   pointsExtentAu,
+  project2d,
+  radial2d,
+  radialPx,
+  referenceRings2d,
+  ringLabelAngle,
+  ringLabelBox,
 } from './fly-2d-scale';
 
 const SIZES: [number, number][] = [
@@ -60,5 +66,78 @@ describe('easeScale2d', () => {
     for (let i = 0; i < 50; i++) s = easeScale2d(s, 10, 0.016);
     expect((250 - s) / (250 - 10)).toBeGreaterThan(0.94);
     expect(s).toBeGreaterThan(10);
+  });
+});
+
+describe('radial2d / project2d (compressed scale, plan 4.2)', () => {
+  it('is true scale up to 6 AU and matches fitScale2d there', () => {
+    for (const ext of [1.5, 1.66, 5.5, 6]) {
+      const r = radial2d(ext, 1440, 900);
+      expect(r.exponent).toBe(1);
+      expect(project2d(1, 0, r).x).toBeCloseTo(fitScale2d(ext, 1440, 900), 9);
+      expect(referenceRings2d(r)).toEqual([]);
+    }
+  });
+
+  it('compresses beyond 6 AU, the fit extent still at 85 % of the half-extent', () => {
+    const r = radial2d(95.8, 1440, 900);
+    expect(r.exponent).toBe(0.5);
+    expect(radialPx(95.8, r)).toBeCloseTo(0.85 * 450, 9);
+  });
+
+  it("Voyager 2: Earth, Jupiter, Saturn, Uranus, Neptune stay apart (B1's crowding)", () => {
+    const r = radial2d(95.8, 1440, 900);
+    const px = [1, 5.2, 9.5, 19.2, 30.1].map((au) => radialPx(au, r));
+    for (let i = 1; i < px.length; i++) expect(px[i] - px[i - 1]).toBeGreaterThan(24);
+    expect(px[0]).toBeGreaterThan(30); // Earth clear of the Sun's 30 px glow
+  });
+
+  it('keeps the direction and is monotonic in distance', () => {
+    const r = radial2d(40, 390, 844);
+    const a = project2d(3, 4, r);
+    expect(Math.atan2(a.y, a.x)).toBeCloseTo(Math.atan2(4, 3), 12);
+    expect(project2d(0, 0, r)).toEqual({ x: 0, y: 0 });
+    let last = 0;
+    for (let au = 0.1; au < 40; au *= 1.3) {
+      const px = radialPx(au, r);
+      expect(px).toBeGreaterThan(last);
+      last = px;
+    }
+  });
+
+  it('labels the reference rings inside the fit', () => {
+    expect(referenceRings2d(radial2d(95.8, 1440, 900))).toEqual([1, 3, 10, 30]);
+    expect(referenceRings2d(radial2d(10, 1440, 900))).toEqual([1, 3, 10]);
+  });
+});
+
+describe('ringLabelAngle', () => {
+  const TOP = -Math.PI / 2;
+  const at = (a: number, r = 100, w = 40, h = 14) => ringLabelBox(r, a, w, h);
+
+  it('sits at the top when nothing is there', () => {
+    expect(ringLabelAngle(100, 40, 14, [], null)).toBeCloseTo(TOP, 12);
+  });
+
+  it('moves off a body label at the top, to the next clear angle', () => {
+    expect(ringLabelAngle(100, 40, 14, [at(TOP)], null)).toBeCloseTo(TOP + Math.PI / 6, 12);
+  });
+
+  it('keeps its angle while that stays clear, and leaves it when something arrives', () => {
+    expect(ringLabelAngle(100, 40, 14, [at(TOP)], 0)).toBe(0);
+    expect(ringLabelAngle(100, 40, 14, [at(0)], 0)).toBeCloseTo(TOP, 12);
+  });
+
+  it('a wide label next to a narrow gap moves on (the phone case)', () => {
+    // a 120 px wide body label just right of the top position still overlaps a 60 px ring label
+    const body = { x: 10, y: -107, w: 120, h: 14 };
+    const a = ringLabelAngle(100, 60, 14, [body], null);
+    expect(a).not.toBeCloseTo(TOP, 6);
+  });
+
+  it('with no clear angle, takes the least-covered one', () => {
+    const everywhere = Array.from({ length: 12 }, (_, k) => at(TOP + (k * Math.PI) / 6));
+    const lessAtRight = everywhere.filter((_, k) => k !== 3).concat([at(0, 100, 10, 14)]);
+    expect(ringLabelAngle(100, 40, 14, lessAtRight, null)).toBeCloseTo(0, 12);
   });
 });

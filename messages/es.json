@@ -3890,6 +3890,7 @@
   "library_category_galaxy": "Galaxias",
   "library_category_structure": "Estructuras cósmicas",
   "fly_2d_scale_label": "1 au = {px} px",
+  "fly_2d_ring_au": "{n} au",
   "fly_jpl_source": "Planetas: elementos orbitales del JPL de la NASA · Trayectorias de las naves y cuerpos menores: NASA JPL Horizons, o calculadas entre las posiciones reales",
   "jpl_source_short": "Datos: NASA JPL",
   "browse_showing": "Mostrando: {era} ({count})",

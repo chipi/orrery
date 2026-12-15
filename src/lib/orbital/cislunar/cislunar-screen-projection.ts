@@ -22,6 +22,7 @@
  * scene units). Exposed here so callers don't repeat the magic number.
  */
 
+import { project2d, type Radial2d } from '$lib/fly/fly-2d-scale';
 import { AU_TO_KM } from '$lib/physics/transfer/orbital';
 import type { Vec3Km } from './cislunar-geometry';
 import type { Vec3Au } from '$lib/interplanetary-geometry';
@@ -122,6 +123,9 @@ export interface Canvas2dViewState {
   canvasHeight: number;
   /** Mars-mode pixels-per-AU before the Moon-mode ×6 multiplier. */
   baseScale2dPerAu: number;
+  /** The heliocentric view's radial scale (compressed beyond 6 AU); without it, true scale at
+   *  baseScale2dPerAu. */
+  radial?: Radial2d;
 }
 
 export function eciKmToCanvas2dPx(pt: Vec3Km, view: Canvas2dViewState): ScreenPoint {
@@ -177,9 +181,11 @@ export function helioAuToScreenPx(
 export function helioAuToCanvas2dPx(pt: Vec3Au, view: Canvas2dViewState): ScreenPoint {
   const cx = view.canvasWidth / 2;
   const cy = view.canvasHeight / 2;
-  const scalePerAu = view.baseScale2dPerAu;
-  const x = cx + pt.x * scalePerAu;
-  const y = cy + pt.z * scalePerAu;
+  const off = view.radial
+    ? project2d(pt.x, pt.z, view.radial)
+    : { x: pt.x * view.baseScale2dPerAu, y: pt.z * view.baseScale2dPerAu };
+  const x = cx + off.x;
+  const y = cy + off.y;
   const onScreen = x >= 0 && x <= view.canvasWidth && y >= 0 && y <= view.canvasHeight;
   return { x, y, onScreen };
 }

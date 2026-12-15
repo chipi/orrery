@@ -924,6 +924,8 @@ describe('a sample return stays at its target until it leaves', () => {
       'neptune',
     ]);
     expect(flybyBodyIds({})).toEqual([]);
+    // Cassini's Earth flyby is not a body besides Earth, the origin
+    expect(flybyBodyIds(await load('saturn/cassini'))).toEqual(['venus', 'jupiter']);
   });
 
   it('a round trip whose record names no departure keeps its return from the arrival', () => {

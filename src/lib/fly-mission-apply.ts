@@ -446,7 +446,8 @@ export function flybyBodyIds(m: Pick<Mission, 'flight'>): DestinationId[] {
     .sort((a, b) => a.met_days! - b.met_days!);
   for (const e of flybys) {
     const id = labelToPlanetId(e.label_en ?? e.label ?? '');
-    if (id && !ids.includes(id)) ids.push(id);
+    // Earth is the 2D origin, always drawn: an Earth flyby (Cassini, Galileo) is not another body.
+    if (id && (id as string) !== 'earth' && !ids.includes(id)) ids.push(id);
   }
   return ids;
 }

@@ -97,8 +97,15 @@ import {
 import {
   destinationExtentAu,
   easeScale2d,
-  fitScale2d,
   pointsExtentAu,
+  project2d,
+  radial2d,
+  radialPx,
+  referenceRings2d,
+  ringLabelAngle,
+  ringLabelBox,
+  type Box2d,
+  type Radial2d,
 } from '$lib/fly/fly-2d-scale';
 import { moonPeriodDays, select2dTargets } from '$lib/fly/fly-2d-targets';
 import { DEST_STYLE } from '$lib/three/fly-helio-scene';
@@ -532,12 +539,15 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   let cis2dTargetCenterZ = 0;
   const CIS2D_WIDE_SCALE = 1;
   const CIS2D_CLOSEUP_SCALE = 8;
-  // Helio 2D scale (px per AU), eased toward the fit of the destination / trajectory.
-  let fit2dScale = 0;
+  // Helio 2D fit extent (AU), eased toward the destination / trajectory extent; the radial scale
+  // (true, or compressed beyond 6 AU) is built from it each frame.
+  let fit2dExtent = 0;
   let fit2dLastMs = 0;
   // The bodies the path flies past, worked out once per mission.
   let flybys2dFor: LoadedMission | null = null;
   let flybys2d: DestinationId[] = [];
+  // Each reference ring's label angle, kept while clear (reset with the mission).
+  const ringLabelAngles = new Map<number, number>();
   // The moon currently highlighted in the 3D helio scene.
   let highlightedMoon: MoonMissionDestId | null = null;
 
@@ -565,6 +575,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // path flies past. Earth is the origin and always drawn; no other planet is.
     if (flybys2dFor !== bridge.mission) {
       flybys2dFor = bridge.mission;
+      ringLabelAngles.clear();
       flybys2d = flybyBodyIds(bridge.mission);
     }
     const targets = select2dTargets(
@@ -574,6 +585,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       flybys2d,
     );
     let BASE_SCALE_2D = Math.min(W, H) / 4;
+    let radial: Radial2d | null = null;
     if (!bridge.isMoonMission) {
       // Fit the destination's and flyby bodies' orbits or the trajectory, whichever reaches
       // farther (G-11a).
@@ -585,20 +597,23 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       const nowMs = performance.now();
       const dtS = fit2dLastMs ? Math.min((nowMs - fit2dLastMs) / 1000, 0.1) : 0;
       fit2dLastMs = nowMs;
-      const target = fitScale2d(extentAu, W, H);
-      fit2dScale = bridge.reducedMotion ? target : easeScale2d(fit2dScale, target, dtS);
-      BASE_SCALE_2D = fit2dScale;
+      fit2dExtent = bridge.reducedMotion ? extentAu : easeScale2d(fit2dExtent, extentAu, dtS);
+      radial = radial2d(fit2dExtent, W, H);
+      // px per AU at the fit extent: the true scale, or the compressed view's at its edge.
+      BASE_SCALE_2D = radial.fitPx / radial.extentAu;
       // What the canvas drew, for the e2e (fly-visuals.spec.ts); the canvas has no DOM text.
       c2.dataset.body2d = targets.bodyId ?? '';
       c2.dataset.moon2d = targets.moonId ?? '';
       c2.dataset.flyby2d = targets.flybyIds.join(',');
-      c2.dataset.scale2d = fit2dScale.toFixed(3);
+      c2.dataset.scale2d = BASE_SCALE_2D.toFixed(3);
+      c2.dataset.exponent2d = String(radial.exponent);
       c2.dataset.extent2d = extentAu.toFixed(3);
     } else {
       c2.dataset.body2d = 'moon';
       c2.dataset.moon2d = '';
       c2.dataset.flyby2d = '';
       c2.dataset.scale2d = '';
+      c2.dataset.exponent2d = '';
       c2.dataset.extent2d = '';
     }
     // Moon-mode 2D mirrors 3D camera: origin is live Earth (so the
@@ -608,8 +623,15 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // at canvas centre and the fitted scale.
     const originAU = bridge.isMoonMission ? earthPos(bridge.simDay) : { x: 0, z: 0 };
     const SCALE_2D = bridge.isMoonMission ? BASE_SCALE_2D * 6 : BASE_SCALE_2D;
-    const ptX = (au: number) => cx + (au - originAU.x) * SCALE_2D;
-    const ptZ = (au: number) => cy + (au - originAU.z) * SCALE_2D;
+    // Every plan-view point goes through this: the heliocentric view's radial scale, or the Moon
+    // view's linear one around live Earth.
+    const P = (p: { x: number; z: number }): [number, number] => {
+      if (radial) {
+        const o = project2d(p.x, p.z, radial);
+        return [cx + o.x, cy + o.y];
+      }
+      return [cx + (p.x - originAU.x) * SCALE_2D, cy + (p.z - originAU.z) * SCALE_2D];
+    };
 
     for (let i = 0; i < 150; i++) {
       const sx = (i * 137.5 * 31 + i * 71) % W;
@@ -627,8 +649,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       const ringOf = (path: Vec2[]) => {
         ctx2.beginPath();
         for (const [i, p] of path.entries()) {
-          const x = cx + p.x * SCALE_2D;
-          const y = cy + p.z * SCALE_2D;
+          const [x, y] = P(p);
           if (i === 0) ctx2.moveTo(x, y);
           else ctx2.lineTo(x, y);
         }
@@ -638,11 +659,15 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       if (targets.bodyId) ringOf(destOrbitPath(targets.bodyId));
       for (const id of targets.flybyIds) ringOf(destOrbitPath(id));
 
-      const sg = ctx2.createRadialGradient(cx, cy, 0, cx, cy, 30);
+      const glowR =
+        radial && radial.exponent !== 1
+          ? Math.min(30, Math.max(10, 0.6 * radialPx(1, radial)))
+          : 30;
+      const sg = ctx2.createRadialGradient(cx, cy, 0, cx, cy, glowR);
       sg.addColorStop(0, 'rgba(255,228,130,0.4)');
       sg.addColorStop(1, 'rgba(255,120,0,0)');
       ctx2.beginPath();
-      ctx2.arc(cx, cy, 30, 0, Math.PI * 2);
+      ctx2.arc(cx, cy, glowR, 0, Math.PI * 2);
       ctx2.fillStyle = sg;
       ctx2.fill();
       ctx2.beginPath();
@@ -657,17 +682,17 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       const split = Math.max(0, Math.min(pts.length - 1, Math.floor(t * (pts.length - 1))));
       if (split > 0) {
         ctx2.beginPath();
-        ctx2.moveTo(ptX(pts[0].x), ptZ(pts[0].z));
+        ctx2.moveTo(...P(pts[0]));
         for (let i = 1; i <= split; i++) {
-          ctx2.lineTo(ptX(pts[i].x), ptZ(pts[i].z));
+          ctx2.lineTo(...P(pts[i]));
         }
         ctx2.setLineDash([]);
         strokeLine2d(past);
       }
       ctx2.beginPath();
-      ctx2.moveTo(ptX(pts[split].x), ptZ(pts[split].z));
+      ctx2.moveTo(...P(pts[split]));
       for (let i = split + 1; i < pts.length; i++) {
-        ctx2.lineTo(ptX(pts[i].x), ptZ(pts[i].z));
+        ctx2.lineTo(...P(pts[i]));
       }
       ctx2.setLineDash([4, 6]);
       strokeLine2d(future);
@@ -866,21 +891,20 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       const mAnchor = bridge.outPts.length > 0 ? bridge.outPts[bridge.outPts.length - 1] : mLive;
       // LAUNCH anchor ring (where Earth was at depDay).
       ctx2.beginPath();
-      ctx2.arc(ptX(eAnchor.x), ptZ(eAnchor.z), 14, 0, Math.PI * 2);
+      ctx2.arc(...P(eAnchor), 14, 0, Math.PI * 2);
       strokeLine2d(FLY_2D_STYLE.anchor);
       ctx2.font = FLY_2D_STYLE.label.font;
       ctx2.fillStyle = FLY_2D_STYLE.label.color;
       ctx2.textAlign = 'left';
-      ctx2.fillText(m.fly_event_launch(), ptX(eAnchor.x) + 18, ptZ(eAnchor.z) + 3);
+      ctx2.fillText(m.fly_event_launch(), P(eAnchor)[0] + 18, P(eAnchor)[1] + 3);
       // ARRIVAL anchor ring (where Moon will be at arrDay).
       ctx2.beginPath();
-      ctx2.arc(ptX(mAnchor.x), ptZ(mAnchor.z), 13, 0, Math.PI * 2);
+      ctx2.arc(...P(mAnchor), 13, 0, Math.PI * 2);
       strokeLine2d(FLY_2D_STYLE.anchor);
       ctx2.fillStyle = FLY_2D_STYLE.label.color;
-      ctx2.fillText(m.fly_event_arrival(), ptX(mAnchor.x) + 16, ptZ(mAnchor.z) + 3);
+      ctx2.fillText(m.fly_event_arrival(), P(mAnchor)[0] + 16, P(mAnchor)[1] + 3);
       // Live Earth — halo + disc.
-      const ex = ptX(eLive.x);
-      const ey = ptZ(eLive.z);
+      const [ex, ey] = P(eLive);
       const eg = ctx2.createRadialGradient(ex, ey, 0, ex, ey, 14);
       eg.addColorStop(0, 'rgba(75,156,211,0.6)'); // a3-keep: trajectory phase / Earth identity colour, palette review at the end
       eg.addColorStop(1, 'rgba(75,156,211,0)'); // a3-keep: trajectory phase / Earth identity colour, palette review at the end
@@ -894,8 +918,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       ctx2.fill();
       ctx2.fillText(m.nav_earth(), ex + 11, ey + 3);
       // Live Moon — halo + disc.
-      const mx = ptX(mLive.x);
-      const my = ptZ(mLive.z);
+      const [mx, my] = P(mLive);
       const mg = ctx2.createRadialGradient(mx, my, 0, mx, my, 10);
       mg.addColorStop(0, 'rgba(220,220,220,0.5)');
       mg.addColorStop(1, 'rgba(220,220,220,0)');
@@ -918,12 +941,9 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       const eAnchor = bridge.outPts.length > 0 ? bridge.outPts[0] : eLive;
       const mAnchor =
         bridge.outPts.length > 0 ? bridge.outPts[bridge.outPts.length - 1] : { x: 0, z: 0 };
-      const ex = ptX(eLive.x);
-      const ey = ptZ(eLive.z);
-      const eAx = ptX(eAnchor.x);
-      const eAy = ptZ(eAnchor.z);
-      const mAx = ptX(mAnchor.x);
-      const mAy = ptZ(mAnchor.z);
+      const [ex, ey] = P(eLive);
+      const [eAx, eAy] = P(eAnchor);
+      const [mAx, mAy] = P(mAnchor);
       // LAUNCH anchor ring (where Earth was at depDay).
       ctx2.beginPath();
       ctx2.arc(eAx, eAy, 12, 0, Math.PI * 2);
@@ -954,8 +974,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       // A live body: halo + disc in its identity colour, at its position on this day.
       const bodyDisc = (id: DestinationId) => {
         const live = destinationPos(bridge.simDay, id);
-        const bx = ptX(live.x);
-        const by = ptZ(live.z);
+        const [bx, by] = P(live);
         const bRgb = hexToRgb(DESTINATION_LABEL_COLORS[id]);
         const discR = Math.min(9, Math.max(3.5, 2 + (DEST_STYLE[id]?.size ?? 1)));
         const bg = ctx2.createRadialGradient(bx, by, 0, bx, by, discR + 8);
@@ -972,10 +991,19 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         ctx2.fillStyle = FLY_2D_STYLE.label.color;
         return { bx, by, discR };
       };
+      // A body's label to the right of its disc, or to the left where it would leave the canvas
+      // (Saturn at the right edge of a phone).
+      const labelBeside = (text: string, bx: number, by: number, discR: number) => {
+        const w = ctx2.measureText(text).width;
+        const right = bx + discR + 5 + w <= W - 4;
+        ctx2.textAlign = right ? 'left' : 'right';
+        ctx2.fillText(text, right ? bx + discR + 5 : bx - discR - 5, by + 3);
+        ctx2.textAlign = 'left';
+      };
       // The flyby bodies, each labelled beside its disc.
       for (const id of targets.flybyIds) {
         const { bx, by, discR } = bodyDisc(id);
-        ctx2.fillText(destinationLabel(id), bx + discR + 5, by + 3);
+        labelBeside(destinationLabel(id), bx, by, discR);
       }
       // The destination, the label beside it. A planetary-moon flight draws the host plus the
       // named moon on a short ring.
@@ -1000,14 +1028,57 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           ctx2.fillText(destinationLabel(targets.bodyId), bx, by + ringR + 14);
           ctx2.textAlign = 'left';
         } else {
-          ctx2.fillText(destinationLabel(targets.bodyId), bx + discR + 5, by + 3);
+          labelBeside(destinationLabel(targets.bodyId), bx, by, discR);
         }
       }
     }
 
-    // Scale readout (G-11a): a 1 AU bar and its pixel length, so the fitted compression is
-    // honest. Heliocentric view only; the Moon view has its own scale.
-    if (!bridge.isMoonMission) {
+    // Scale readout (G-11a): on a compressed view, faint rings at 1, 3, 10, 30, 100 AU, each
+    // labelled, since no single bar holds; at true scale a 1 AU bar and its pixel length.
+    // Heliocentric view only; the Moon view has its own scale.
+    const rings = radial ? referenceRings2d(radial) : [];
+    if (radial && rings.length) {
+      // What a ring label must not cover: the bodies, the craft, the anchors, and each one's label
+      // to its right, as boxes (offsets from the Sun) sized from the text actually drawn.
+      ctx2.font = FLY_2D_STYLE.label.font;
+      const lineH = 14;
+      const obstacles: Box2d[] = [];
+      const block = (p: { x: number; z: number }, label: string, r = 8) => {
+        const [x, y] = P(p);
+        const w = label ? ctx2.measureText(label).width : 0;
+        obstacles.push({ x: x - cx - r, y: y - cy - r, w: 2 * r + 6 + w, h: 2 * r });
+      };
+      block(earthPos(bridge.simDay), m.nav_earth());
+      if (targets.bodyId)
+        block(destinationPos(bridge.simDay, targets.bodyId), destinationLabel(targets.bodyId));
+      for (const id of targets.flybyIds)
+        block(destinationPos(bridge.simDay, id), destinationLabel(id));
+      block(sc.pos, '', 10);
+      if (bridge.outPts.length) {
+        block(bridge.outPts[0], m.fly_event_launch(), 14);
+        block(bridge.outPts[bridge.outPts.length - 1], m.fly_event_arrival(), 14);
+      }
+      ctx2.textAlign = 'center';
+      ctx2.textBaseline = 'middle';
+      for (const au of rings) {
+        const rPx = radialPx(au, radial);
+        ctx2.beginPath();
+        ctx2.arc(cx, cy, rPx, 0, Math.PI * 2);
+        ctx2.setLineDash([2, 6]);
+        strokeLine2d(FLY_2D_STYLE.ring);
+        ctx2.setLineDash([]);
+        const text = m.fly_2d_ring_au({ n: au });
+        const w = ctx2.measureText(text).width;
+        const labelR = rPx + lineH / 2 + 2;
+        const a = ringLabelAngle(labelR, w, lineH, obstacles, ringLabelAngles.get(au) ?? null);
+        ringLabelAngles.set(au, a);
+        obstacles.push(ringLabelBox(labelR, a, w, lineH));
+        ctx2.fillStyle = FLY_2D_STYLE.label.color;
+        ctx2.fillText(text, cx + labelR * Math.cos(a), cy + labelR * Math.sin(a));
+      }
+      ctx2.textAlign = 'left';
+      ctx2.textBaseline = 'alphabetic';
+    } else if (!bridge.isMoonMission) {
       const barPx = Math.round(SCALE_2D);
       const barX = 16;
       const barY =
@@ -1035,8 +1106,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       bridge.outPts,
       bridge.retPts,
     );
-    const sx = ptX(sc.pos.x);
-    const sy = ptZ(sc.pos.z);
+    const [sx, sy] = P(sc.pos);
     ctx2.save();
     ctx2.translate(sx, sy);
     ctx2.rotate(Math.atan2(heading.z, heading.x));
@@ -1067,7 +1137,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       const fp = bridge.outPts[flybyIdx];
       const pulse = 0.5 + 0.5 * Math.sin(bridge.simDay * 0.5);
       ctx2.beginPath();
-      ctx2.arc(cx + fp.x * SCALE_2D, cy + fp.z * SCALE_2D, 14 + pulse * 3, 0, Math.PI * 2);
+      ctx2.arc(...P(fp), 14 + pulse * 3, 0, Math.PI * 2);
       ctx2.strokeStyle = `rgba(255,200,80,${0.5 + pulse * 0.3})`;
       ctx2.lineWidth = 1.5;
       ctx2.stroke();
@@ -1082,6 +1152,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         canvasWidth: W,
         canvasHeight: H,
         baseScale2dPerAu: BASE_SCALE_2D,
+        radial: radial ?? undefined,
       };
       const simMet = bridge.simDay - bridge.mission.timeline.dep_day;
       const next: PhaseMarkerRenderState[] = [];

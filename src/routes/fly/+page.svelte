@@ -218,7 +218,8 @@
   import type { WingedProfile } from '$lib/fly/winged-profile';
   import { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
   import { preloadFlyCraft } from '$lib/three/fly-craft';
-  import { preloadLauncherModel } from '$lib/three/launcher-models';
+  import { preloadLauncherModel, prepareLauncherModel } from '$lib/three/launcher-models';
+  import { VEHICLE_LENGTH_KM } from '$lib/three/ascent-scene';
   import { LOOP_CAP as LEO_LOOP_CAP } from '$lib/orbital/coast-craft';
   import {
     loadLaunchProfile,
@@ -477,6 +478,9 @@
   let cruiseWarming = $state(false);
   /** Links the cruise's programs, hidden objects too, while the opening card is up (RFC-042). */
   let warmCruise: (() => void) | null = null;
+  /** The frame runner's beat views for a mission, built for the cruise warm-up to link. */
+  let prepareBeatViews: ((id: string) => { scene: THREE.Object3D; camera: THREE.Camera }[]) | null =
+    null;
   let cruiseWarmedFor: string | null = null;
   let cruiseRun = 0;
   $effect(() => {
@@ -533,45 +537,105 @@
     if (!launcher) return;
     // Load the profile first, THEN swap the opening for the launch overlay — no
     // flash of the cruise scene during the fetch.
-    // The showcase craft (CSM, Soyuz, Dragon, probes) loads with the profile, so the ascent
-    // and coast scenes can build it synchronously.
-    void Promise.all([
-      loadLaunchProfile(launcher.id, fetch, base, launcher.name),
-      preloadFlyCraft(mission.id ?? ''),
-      loadLauncherHeight(),
-      preloadLauncherModel(launcher.id),
-    ])
-      .then(async ([p]) => {
-        if (!p) return;
-        // The real launch time and pad for the launch's light (null for a Plan flight or a
-        // mission with no time of day: the light is then seeded).
-        const depDate = /^\d{4}-\d{2}-\d{2}$/.test(mission.dep_label)
-          ? mission.dep_label
-          : undefined;
-        const ctx = await resolveLaunchContext(
-          {
-            missionId: mission.id,
-            departureDate: depDate,
-            launcherId: launcher.id,
-            launchSiteRef: mission.fleet_refs?.find((r) => r.role === 'launch-site')?.id,
-          },
-          p.launchSite,
-          fetch,
-          base,
-        ).catch(() => null);
-        launchInstant = ctx?.instant ?? null;
-        launchSiteName = ctx?.pad?.name;
-        launchPadSpec = ctx?.padSpec ?? null;
-        launchSepDelayS = payloadSeparationDelayFor(p, mission.id);
-        // The flight's own launch (payload, a suborbital cutoff) merged once here, so the scene
-        // and the play bar integrate the same ascent.
-        // A flight from another pad than the vehicle's usual one (DART, SPHEREx) is drawn there.
-        const flown = profileForMission(p, mission.id);
-        launchProfile = { ...flown, launchSite: launchSiteForPad(flown.launchSite, ctx?.pad) };
+    void prepareLaunch(launcher)
+      .then((prep) => {
+        if (!prep) return;
+        launchInstant = prep.instant;
+        launchSiteName = prep.siteName;
+        launchPadSpec = prep.padSpec;
+        launchSepDelayS = prep.sepDelayS;
+        launchProfile = prep.profile;
         dispatchPhase({ type: 'startLaunch' });
       })
       .catch(dataLoadFailed);
   }
+  interface LaunchPrep {
+    profile: LaunchProfile;
+    instant: LaunchInstant | null;
+    siteName: string | undefined;
+    padSpec: PadSpec | null;
+    sepDelayS: number | undefined;
+  }
+  // One preparation per mission and launcher, shared by the opening screen (which starts it
+  // while it waits) and the launch.
+  let launchPrep: { key: string; done: Promise<LaunchPrep | null> } | null = null;
+  function prepareLaunch(launcher: { id: string; name: string }): Promise<LaunchPrep | null> {
+    const key = `${mission.id}|${launcher.id}`;
+    if (launchPrep?.key === key) return launchPrep.done;
+    const missionId = mission.id;
+    const depLabel = mission.dep_label;
+    const siteRef = mission.fleet_refs?.find((r) => r.role === 'launch-site')?.id;
+    // The showcase craft (CSM, Soyuz, Dragon, probes) loads with the profile, so the ascent
+    // and coast scenes can build it synchronously.
+    const done = Promise.all([
+      loadLaunchProfile(launcher.id, fetch, base, launcher.name),
+      preloadFlyCraft(missionId ?? ''),
+      loadLauncherHeight(),
+      preloadLauncherModel(launcher.id),
+    ]).then(async ([p]): Promise<LaunchPrep | null> => {
+      if (!p) return null;
+      // The real launch time and pad for the launch's light (null for a Plan flight or a
+      // mission with no time of day: the light is then seeded).
+      const depDate = /^\d{4}-\d{2}-\d{2}$/.test(depLabel) ? depLabel : undefined;
+      const ctx = await resolveLaunchContext(
+        { missionId, departureDate: depDate, launcherId: launcher.id, launchSiteRef: siteRef },
+        p.launchSite,
+        fetch,
+        base,
+      ).catch(() => null);
+      // The flight's own launch (payload, a suborbital cutoff) merged once here, so the scene
+      // and the play bar integrate the same ascent.
+      // A flight from another pad than the vehicle's usual one (DART, SPHEREx) is drawn there.
+      const flown = profileForMission(p, missionId);
+      return {
+        profile: { ...flown, launchSite: launchSiteForPad(flown.launchSite, ctx?.pad) },
+        instant: ctx?.instant ?? null,
+        siteName: ctx?.pad?.name,
+        padSpec: ctx?.padSpec ?? null,
+        sepDelayS: payloadSeparationDelayFor(p, missionId),
+      };
+    });
+    launchPrep = { key, done };
+    // A failed load is tried again by the next call, not remembered.
+    done.catch(() => {
+      if (launchPrep?.done === done) launchPrep = null;
+    });
+    return done;
+  }
+  const whenIdle = (fn: () => void): void => {
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 1000 });
+    else setTimeout(fn, 50);
+  };
+  // While the opening screen waits for a tap: the launch's data, then its ascent, then its
+  // launcher model, one idle slot each. Done when the launch opened, they were one frame
+  // (STS-1, phone profile: ~0.6 s, the Shuttle's model ~200 ms and the ascent ~100 ms of it).
+  $effect(() => {
+    if (!openingShown || !launchAvailable || !requestedFlightLoaded) return;
+    const launcher = resolveLauncher(mission.fleet_refs, mission.vehicle);
+    if (!launcher) return;
+    const flight = launchDossier.flight;
+    let live = true;
+    whenIdle(() => {
+      if (!live) return;
+      void prepareLaunch(launcher)
+        .then((prep) => {
+          if (!prep || !live) return;
+          whenIdle(() => {
+            if (!live) return;
+            ascentSummaryFor(prep.profile);
+            whenIdle(() => {
+              if (!live) return;
+              const p = prep.profile;
+              prepareLauncherModel(p.id, VEHICLE_LENGTH_KM, p.boosters?.count ?? 0, flight);
+            });
+          });
+        })
+        .catch(() => undefined);
+    });
+    return () => {
+      live = false;
+    };
+  });
   // ?launch=1 deep-link → auto-start once the URL-requested mission is loaded.
   const launchDeepParams =
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
@@ -3429,12 +3493,17 @@
       // once the film had started.
       const run = (cruiseRun += 1);
       cruiseWarming = mode !== 'off';
+      const beatViews = prepareBeatViews?.(mission.id ?? '') ?? [];
       void warmShaders(renderer, scene, camera, { target, mode })
         .then(() =>
           isMoonMission
             ? warmShaders(renderer, cislunarScene, cislunarCamera, { target: null, mode })
             : null,
         )
+        .then(async () => {
+          for (const v of beatViews)
+            await warmShaders(renderer, v.scene, v.camera, { target: null, mode });
+        })
         .catch(() => undefined)
         .finally(() => {
           if (run === cruiseRun) cruiseWarming = false;
@@ -3988,6 +4057,7 @@
       SCALE_CISLUNAR,
     };
     const frameRunner = createFlyFrameRunner(frameBridge, frameRefs);
+    prepareBeatViews = frameRunner.prepareBeatViews;
     lifecycle.add(frameRunner.dispose);
     // The runner keeps its own reduced-motion rules (bridge.reducedMotion); the loop only times.
     const loop = createAnimateLoop({ onFrame: frameRunner.frame, reducedMotion: () => false });

@@ -1,7 +1,12 @@
 // @vitest-environment jsdom
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
-import { buildLauncherModel, LAUNCHER_MODEL_IDS, preloadLauncherModel } from './launcher-models';
+import {
+  buildLauncherModel,
+  LAUNCHER_MODEL_IDS,
+  preloadLauncherModel,
+  prepareLauncherModel,
+} from './launcher-models';
 
 /**
  * Gaps along a launcher's body axis: the y-ranges the core stack's visible meshes cover
@@ -143,4 +148,20 @@ describe('side-mounted orbiters part from their core sideways', () => {
       expect(y).toBeLessThan(orb.max.y);
     });
   }
+});
+
+describe('a launcher model built ahead (prepareLauncherModel)', () => {
+  const look = { orbiterId: 'columbia', date: '1981-04-12' };
+
+  it('is handed over once to the build with the same arguments', () => {
+    const ready = prepareLauncherModel('falcon-9', 1.2, 0, look);
+    expect(buildLauncherModel('falcon-9', 1.2, 0, { ...look })).toBe(ready);
+    expect(buildLauncherModel('falcon-9', 1.2, 0, look)).not.toBe(ready);
+  });
+
+  it('is not handed to a build with other arguments', () => {
+    const ready = prepareLauncherModel('falcon-9', 1.2, 0, look);
+    expect(buildLauncherModel('falcon-9', 1.2, 0, { ...look, date: '1981-11-12' })).not.toBe(ready);
+    expect(buildLauncherModel('falcon-9', 1.2, 0, look)).toBe(ready);
+  });
 });

@@ -34,6 +34,39 @@ const AXES: Record<string, [number, number, number]> = {
 };
 const ROUND: [number, number, number] = [1, 0.88, 0.8];
 
+/**
+ * The silhouettes the sources name, on top of the axis ratios (the boards called the rocks
+ * stand-ins, 0.9.13):
+ * - two lobes and a neck along the long axis: 67P, "two lobes ... the 'neck' region between them"
+ *   (ESA, "Comet cliffs"); Arrokoth, "two distinct lobes, connected by a narrow neck" (NASA,
+ *   Arrokoth facts). `at` is the neck's place along the long axis (direction cosine), `depth`
+ *   how far it pinches: drawing choices.
+ * - a spinning top, a raised equatorial ridge and pointed poles: Ryugu and Bennu, "so-called
+ *   'spinning-top' shapes, characterized by a raised equatorial ridge" (Science News, 2019, on the
+ *   Hayabusa2 and OSIRIS-REx teams' papers); Ryugu's ridge "much more pronounced". `ridge` is a
+ *   drawing choice.
+ */
+const SHAPE: Record<string, { neck?: { at: number; depth: number }; ridge?: number }> = {
+  '67p': { neck: { at: 0.28, depth: 0.42 } },
+  arrokoth: { neck: { at: 0.18, depth: 0.5 } },
+  ryugu: { ridge: 0.55 },
+  bennu: { ridge: 0.35 },
+};
+
+/** The silhouette's radial factor along a unit direction (1 where the body has no shape). */
+export function silhouette(id: string, d: THREE.Vector3): number {
+  const sh = SHAPE[id];
+  if (!sh) return 1;
+  let k = 1;
+  if (sh.neck) k *= 1 - sh.neck.depth * Math.exp(-(((d.x - sh.neck.at) / 0.2) ** 2));
+  if (sh.ridge) {
+    // A double cone (1 at the equator and the poles, 0.71 between), blended into the sphere.
+    const rho = Math.hypot(d.x, d.z);
+    k *= 1 - sh.ridge + sh.ridge / (rho + Math.abs(d.y));
+  }
+  return k;
+}
+
 function rng(seed: string): () => number {
   let h = 2166136261;
   for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
@@ -95,7 +128,8 @@ export function rockGeometry(id: string): THREE.BufferGeometry {
   for (let i = 0; i < p.count; i++) {
     d.fromBufferAttribute(p, i).normalize();
     const k = relief(d, lumps, craters);
-    p.setXYZ(i, d.x * k * ax, d.y * k * ay, d.z * k * az);
+    const r = k * silhouette(id, d);
+    p.setXYZ(i, d.x * r * ax, d.y * r * ay, d.z * r * az);
     const v = THREE.MathUtils.clamp(0.8 + (k - 1) * 2.4, 0.45, 1.15);
     col.set([v, v, v], i * 3);
   }

@@ -7,6 +7,16 @@
 import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { spliceSet } from './json-splice.mjs';
 
+/** The file's text, or null when it is not there (read once: no check-then-read race). */
+function readIfThere(p) {
+  try {
+    return readFileSync(p, 'utf8');
+  } catch (e) {
+    if (e.code === 'ENOENT') return null;
+    throw e;
+  }
+}
+
 const out = process.argv[2];
 if (!out) throw new Error('usage: seed-missing-text.mjs <manifest-out.json>');
 const locs = readdirSync('i18n-src').filter((l) => l !== 'en-US' && existsSync(`i18n-src/${l}/missions`));
@@ -16,13 +26,13 @@ for (const d of readdirSync('static/data/missions')) {
   if (d.endsWith('.json')) continue;
   for (const f of readdirSync(`static/data/missions/${d}`)) {
     const ev = JSON.parse(readFileSync(`static/data/missions/${d}/${f}`, 'utf8')).flight?.events ?? [];
-    const enP = `i18n-src/en-US/missions/${d}/${f}`;
-    if (!existsSync(enP)) continue;
-    const en = JSON.parse(readFileSync(enP, 'utf8')).events ?? {};
+    const enRaw = readIfThere(`i18n-src/en-US/missions/${d}/${f}`);
+    if (enRaw === null) continue;
+    const en = JSON.parse(enRaw).events ?? {};
     for (const l of locs) {
       const p = `i18n-src/${l}/missions/${d}/${f}`;
-      if (!existsSync(p)) continue;
-      let raw = readFileSync(p, 'utf8');
+      let raw = readIfThere(p);
+      if (raw === null) continue;
       const doc = JSON.parse(raw);
       const paths = [];
       for (const e of ev) {

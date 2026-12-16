@@ -152,7 +152,11 @@ for (const dest of readdirSync(ROOT)) {
     const ov = {};
     for (const loc of LOCALES) {
       const p = `${I18N}/${loc}/missions/${dest}/${file}`;
-      if (existsSync(p)) ov[loc] = { path: p, json: readJson(p) };
+      try {
+        ov[loc] = { path: p, json: readJson(p) };
+      } catch (e) {
+        if (e.code !== 'ENOENT') throw e;
+      }
     }
     const en = ov['en-US']?.json ?? {};
     const st = base.flight?.events ?? [];

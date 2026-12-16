@@ -145,6 +145,12 @@ Gate: unit tests for the module; `fly-visuals.spec.ts` desktop and mobile.
    on the same run, so optimistic). Leg wall clock on 8deb72918b8 was 22.5–33.7 min, setup and
    build included (their share not measured). C1 and C3 left the longest leg about
    where it was (34m45s on 85e039d7d01, 33m44s on 8deb72918b8); the packing set it.
+   **Result on 16254f178bb (run with the new durations):** legs 19.0–35.6 min (7d603e7b3e0:
+   20.9–36.1). The packing was not what set the spread. The slow legs are slower at every step:
+   desktop 2-of-8 build 6.2 min and Playwright 26.0 min, desktop 1-of-8 3.9 and 13.3; mobile
+   4-of-6 6.1 and 22.9, mobile 3-of-6 4.4 and 13.8. The same work at 1.6–1.9× points at the
+   runner, not the tests (not proven: the runner hardware is not in the logs). The wall clock
+   now follows the slowest runner drawn.
    C5 not started: desktop sets the wall clock, so landscape skips only pay with a leg moved to
    desktop (20-job cap); each landscape spec to be read first.
 

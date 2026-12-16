@@ -25,14 +25,19 @@ Branch: `tech-debt/0.9.14`, from `origin/main` at `cb8b2c4e404`.
   running, and the next run reuses it (`reuseExistingServer`). Two full runs failed by the
   thousand that way. Check `ss -ltnp | grep 4173` before a full run.
 
-## Next up (operator, 2026-12-14)
+## Plan (operator, 2026-12-16: "plan is good, keep going"; everything lands on this branch)
 
-1. **Two tests that pass only on retry** on `main`'s docker-e2e:
-   `panel-gallery-viewer.spec.ts:51` (ISS module gallery; flaky on three runs) and
-   `fly-apollo11-phase-markers.spec.ts:217` (the overlay on Mars missions, Mariner 4; once).
-2. **RFC-042 (shader warm-up) to its end:** record the Apollo 11 phone result in §5d (34 links,
-   233 ms blocked, longest 100 ms, 43 fps, likely partly cached from the STS-1 visits); step 6, the
-   ADR; redo the end-user simulation on the shipped build.
+1. Tighten: this list, the four retry-only e2e tests (Test and CI health), /fly first-load headroom
+   (beat scenes out of the first load) before the /fly work adds code.
+2. ADR-107 leftovers together: the wall's UTC column by precision; Gemini 6A's negative MET.
+3. The 2D toggle that did not respond for STS-1 and JWST.
+4. Note events on /fly and the busy play bar: mockups on the artifact page first, the operator
+   picks, then build. The CAPCOM checks still open (touch wall, phone launch with panels, the map
+   on more missions) go in its screenshot round.
+5. Parker's path end; the Lab silhouettes (this branch, not a PR of their own).
+
+Done from the 2026-12-14 list: the gallery and Mars phase-marker retries (`3a83423ba87`,
+`73d4f48097c`); RFC-042 to its end (§5d, ADR-106's end-user simulation).
 
 ## /fly
 
@@ -111,38 +116,32 @@ Built on `tech-debt/0.9.14` as [UXD-059](../../uxs/decisions/UXD-059-capcom-wall
 (plan `plan-findings-then-capcom.md` §7). Mockups rounds 1-5 and the built screenshots:
 https://claude.ai/artifact/H7GZXP2NEk7nJNA23ufyeq. /fly budget 405 -> 415 KB br (operator go).
 
+Done: CI green on `8f9b1e90823` with the `fly-mobile-tabs` baselines (CAP); ADR-107 migrated
+(the UTC column and negative METs are plan step 2); Vostok 4's launch (e1ec7ca7f97); Voyager 2's
+Triton after Neptune (4387.56 d, 4387.77 d since the migration).
+
 Still open to close it:
-1. CI green on the push, then the `fly-mobile-tabs` visual snapshot regenerated (EVENTS -> CAPCOM).
-2. ADR-107, accepted 2026-12-16, migration in progress: per-event time precision. Until then Voyager 2's
-   flybys print the launch's 14:29; pre-launch events (Gemini 6A) and Apollo 1 as in the ADR.
-3. ~~Vostok 4's launch~~: already done in e1ec7ca7f97 (the 1962-08-12 launch, 08:02:17Z, carries
-   `orrery_mission_ref: "vostok-4"`); this list had it open by mistake.
-4. The wall on touch screens during the coast act (desktop only today).
-5. The launch scene on a phone with the panels open: may overlap as the descent did. Not checked.
-6. The map looked at for 8 missions only; the rest not screenshotted.
-7. The Lab silhouettes (own PR): `probe`, `probe-burn`, `aeroshell` not drawn.
+1. The wall on touch screens during the coast act (desktop only today).
+2. The launch scene on a phone with the panels open: may overlap as the descent did. Not checked.
+3. The map looked at for 8 missions only; the rest not screenshotted.
+4. The Lab silhouettes: `probe`, `probe-burn`, `aeroshell` not drawn.
 
 Found on the way, not fixed:
 - The 2D toggle did not respond for STS-1 and JWST in a scripted run (timeout on
   `fly-view-toggle`); cause not looked at.
 - Parker's fly trajectory ends at the first perihelion (`ends_at_perihelion_au`): later events
   clamp to the end of the path (the wall marks them "after the film").
-- `voyager-2.json` lists Triton (4387.77 d) after Neptune (4388 d); the merged list sorts by MET.
-- 51 of the 68 Earth missions have no events: their plan lists launch and landing only.
+- 7 of the 68 Earth missions have two events or fewer (was 51 before the event audit).
 
 ## e2e trim (operator, 2026-12-15)
 
-- Four cuts applied, not committed, not run as specs: `footer-dock` and `i18n-all-routes`
-  desktop-only, the two phase-marker parity specs off landscape, the `type-floor` sprite-label
-  duplicate deleted. They do not shorten the wall clock: desktop sets it (advisor replay of run
-  49512752194: desktop 20.1 min, mobile 17.7, landscape 17.1). `shard-durations.json` must zero the
-  skipped entries in the same commit.
-- Next, by wall time per risk (advisor, not measured): skip `validate-data` in the e2e legs on
-  pull_request and workflow_run (37 s a leg; `ci.yml:122` runs it); attribute the 149 s silent
+- Committed: the four cuts (`ce2c2d9a639`: `footer-dock` and `i18n-all-routes` desktop-only, the
+  phase-marker parity specs off the phone legs, the `type-floor` duplicate gone), `validate-data`
+  skipped in the e2e builds (`2cd7a59addd`), the /explore 2.5 s sleeps replaced by a camera-rest
+  wait (`8deb72918b8`, `b8c0911353f`), durations refreshed (`16254f178bb`).
+- Still open, by wall time per risk (advisor, not measured): attribute the 149 s silent
   stretch in `npm run build` with one timed build (brotli q11 suspected; lowering it is the
-  operator's call); expose the explore dolly in `__exploreCameraState` and drop the 2.5 s sleeps
-  (explore-hud, explore-readability, select-focus, surface-orbiter-select, surface-flat-patch);
-  desktop trims (orbit-ruler locale checks to vitest, `surface-selected-site-zoom` poll,
+  operator's call); desktop trims (orbit-ruler locale checks to vitest, `surface-selected-site-zoom` poll,
   `type-floor` Lab fold); landscape skips only together with a leg move; Playwright install in the
   background during the build.
 - Rejected: the keyword-grep landscape skip, station-assembly de/ar desktop-only, readability
@@ -162,15 +161,22 @@ Found on the way, not fixed:
 
 - Regenerate-snapshots workflow: checkout fails, `LAUNCHES_BOT_TOKEN` refused. The operator renews
   it in the repo's Actions secrets; the launches bot uses the same secret.
-- Arabic scale-ladder test flaky on CI (`explore-hud.spec.ts:426`, ar, Milky Way, 393 px): right
-  edge 412.5625 against 386 on two CI runs; passes locally. Reproduce in the docker-e2e image on
-  the dev engine.
-- Curiosity phase-marker flake (`fly-curiosity-phase-markers.spec.ts:130`, 0.9.12); first-attempt
-  error not read.
 - /explore specs about 1.5x slower per test on CI since 0.9.12: time the same specs on local
   `v0.9.11` and `v0.9.12` builds.
+- Retry-only tests, checked 2026-12-16 against the last 15 docker-e2e runs:
+  - `explore-readability.spec.ts:144` (pin hover, desktop shard 5): on `8f9b1e90823` the label sat
+    1.22 and 1.79 px lower on hover, `cy` only; not reproduced locally (15/15, 6x CPU throttle, the
+    idle drift running, fonts delayed; the drift turns about Sgr A*, so it does not move it). The
+    test now measures the label against its own pin, the MW2 claim; with the hover-grown glow put
+    back it fails by 20.2 px. What moved the whole scene on CI is not known.
+  - `explore-hud.spec.ts:426` (ar ladder at 393 px): no failure in the 15 runs; the re-clamp and
+    its guard test came in 0.9.12.
+  - `fly-curiosity-phase-markers.spec.ts:130`: no failure in the 15 runs; desktop-only since
+    `ce2c2d9a639`.
+  - `fly-apollo11-phase-markers.spec.ts`: failed on landscape in two runs, both on commits before
+    `78858d23098` (the on-screen check polls); none since.
 - docker-e2e is at 20 jobs, the concurrent limit: another shard means rebalancing.
-- Mobile on-device budget 86 MB, measured 83.7.
+- Mobile on-device budget 90 MB (operator go 2026-12-16), measured 88.1.
 - Fixed in 0.9.13, for reference: the MCP compute budget is checked on bare code, not under
   coverage (`test:coverage` sets `ORRERY_COVERAGE`); the inlang plugin no longer comes from a CDN
   (`inlang-plugins/`).

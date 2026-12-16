@@ -156,8 +156,13 @@ test.describe('/explore readability (C2, UXD-020)', () => {
     const hot = await find();
     expect(hot.ring.d).toBeGreaterThan(42);
     expect(hot.ring.d).toBeLessThan(46);
-    expect(Math.abs(hot.label.cx - rest.label.cx)).toBeLessThanOrEqual(1);
-    expect(Math.abs(hot.label.cy - rest.label.cy)).toBeLessThanOrEqual(1);
+    // Against its own pin (the ring's centre), not the screen: the claim is that a hover does not
+    // move the label off its pin (MW2). On a CI runner the whole scene moved 1.2-1.8 px down
+    // between the two reads (8f9b1e90823, cause not found); that moves pin and label together.
+    const lift = (s: typeof rest) => [s.label.cx - s.ring.cx, s.label.cy - s.ring.cy];
+    const [dx, dy] = lift(hot).map((v, k) => Math.abs(v - lift(rest)[k]));
+    expect(dx, 'label x against its pin').toBeLessThanOrEqual(1);
+    expect(dy, 'label y against its pin').toBeLessThanOrEqual(1);
   });
 
   test('every arm ring is pickable and shows its ring and label on hover, hidden label or not (MW4)', async ({

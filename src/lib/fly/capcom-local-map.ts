@@ -36,6 +36,12 @@ function craft(ctx: CanvasRenderingContext2D, x: number, y: number) {
   disc(ctx, x, y, 4, CRAFT);
 }
 
+/** Where on the path an event's mark sits: its share of the film, a pre-launch event (negative MET,
+ *  ADR-107) at the start, an event after the film at the end. */
+export function markProgress(metDays: number, filmDays: number): number {
+  return filmDays > 0 ? Math.max(0, Math.min(1, metDays / filmDays)) : 0;
+}
+
 /** A path as a function of t in [0, 1]; flown up to `now`, dashed after. */
 function path(ctx: CanvasRenderingContext2D, at: (t: number) => [number, number], now: number) {
   const N = 96;
@@ -112,7 +118,7 @@ export function drawLocalMap(
     ];
     path(ctx, at, progress);
     for (const mk of input.marks) {
-      const [x, y] = at(input.filmDays > 0 ? Math.min(1, mk.metDays / input.filmDays) : 0);
+      const [x, y] = at(markProgress(mk.metDays, input.filmDays));
       placed.push({ ...mk, x, y });
     }
     const [sx, sy] = at(Math.min(1, progress));
@@ -148,7 +154,7 @@ export function drawLocalMap(
   ];
   path(ctx, at, progress);
   for (const mk of input.marks) {
-    const [x, y] = at(input.filmDays > 0 ? Math.min(1, mk.metDays / input.filmDays) : 0);
+    const [x, y] = at(markProgress(mk.metDays, input.filmDays));
     placed.push({ ...mk, x, y });
   }
   const [sx, sy] = at(Math.min(1, progress));

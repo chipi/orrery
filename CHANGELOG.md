@@ -28,6 +28,10 @@ Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106
   scene. Apollo 11's touchdown and powered descent are now two events, not one dropped as a
   duplicate. 1,579 event texts that showed English in a locale are translated. A new or edited
   event needs a `source` (validate-data; the migrated ones are in a shrink-only baseline).
+- **The CAPCOM wall's UTC column follows each event's precision** (ADR-107): the time to the minute,
+  `≈19:00` for an hour, the date alone for a day, "—" without a launch instant. A pre-launch event
+  prints T−: Gemini 6A's pad shutdown is now at T−070:43 (12 December 1965, 14:54 UTC, NASA), not at
+  the launch.
 - **/fly: a quick SKIP holds the film until the cruise has linked its shaders**, so no program
   links in view after it.
 - **/fly: the Moon cruise no longer rebuilds its trajectory tubes every frame** (Apollo 11, phone

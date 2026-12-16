@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest';
 import {
   eventUtcMs,
   formatClock,
+  formatMet,
   formatTMinus,
   formatTPlus,
   formatUtc,
@@ -11,12 +12,14 @@ import {
   pastEvents,
   reachable,
   tickLabel,
+  wallRowUtc,
   wallState,
   wallVisible,
 } from './capcom';
 import { mergeFlightEvents } from '$lib/mission-event-merge';
 import type { MissionEvent } from '$types/mission';
 import { readMissionFile } from '$lib/test-helpers/mission-file';
+import { markProgress } from './capcom-local-map';
 
 const ev = (met: number, type: MissionEvent['type'] = 'info'): MissionEvent => ({
   met,
@@ -49,6 +52,11 @@ describe('MET clock', () => {
     expect(formatTMinus(0.13, 'hours')).toBe('T−003:07');
     expect(formatTMinus(-0.13, 'hours')).toBe('T−003:07');
   });
+  it("prints an event's MET as T− before the launch (ADR-107), T+ from it", () => {
+    expect(formatMet(-2.9468, 'hours')).toBe('T−070:43');
+    expect(formatMet(0, 'hours')).toBe('T+000:00');
+    expect(formatMet(1.0774, 'hours')).toBe('T+025:51');
+  });
 });
 
 describe('UTC', () => {
@@ -58,6 +66,54 @@ describe('UTC', () => {
   });
   it('is null without a launch instant', () => {
     expect(eventUtcMs(null, 3)).toBeNull();
+  });
+
+  describe('the wall column, by precision (ADR-107)', () => {
+    const row = (met: number, time_precision: MissionEvent['time_precision']) => ({
+      met,
+      time_precision,
+    });
+    it('prints the date when the day changes, then the time alone', () => {
+      expect(wallRowUtc([row(0, 'minute'), row(0.1, 'second'), row(3, 'minute')], launch)).toEqual([
+        '07-16 13:32',
+        '15:56',
+        '07-19 13:32',
+      ]);
+    });
+    it('prints the hour alone for hour precision, the date alone for day precision', () => {
+      expect(wallRowUtc([row(0, 'minute'), row(0.25, 'hour'), row(5, 'day')], launch)).toEqual([
+        '07-16 13:32',
+        '≈19:00',
+        '07-21',
+      ]);
+      // A day-precision event prints its date even when the row above shares it.
+      expect(wallRowUtc([row(5, 'minute'), row(5.01, 'day')], launch)).toEqual([
+        '07-21 13:32',
+        '07-21',
+      ]);
+    });
+    it('prints a pre-launch event on its own date', () => {
+      const gt6 = Date.UTC(1965, 11, 15, 13, 37, 26);
+      expect(wallRowUtc([row(-2.9468, 'minute'), row(0, 'minute')], gt6)).toEqual([
+        '12-12 14:54',
+        '12-15 13:37',
+      ]);
+    });
+    it('prints "—" for every row without a launch instant', () => {
+      expect(wallRowUtc([row(0, 'minute'), row(1, 'day')], null)).toEqual(['—', '—']);
+    });
+    it('treats an event without a precision (hand-built flights) as minute', () => {
+      expect(wallRowUtc([{ met: 0 }], launch)).toEqual(['07-16 13:32']);
+    });
+  });
+});
+
+describe('the local map', () => {
+  it('puts a pre-launch event at the start of the path and a late one at its end', () => {
+    expect(markProgress(-2.9468, 1.0774)).toBe(0);
+    expect(markProgress(0.5, 1)).toBe(0.5);
+    expect(markProgress(3, 1)).toBe(1);
+    expect(markProgress(1, 0)).toBe(0);
   });
 });
 

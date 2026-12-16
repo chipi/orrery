@@ -13,12 +13,12 @@
   import { createPlan2dState } from '$lib/fly/fly-2d-draw';
   import { drawWallMap, type WallMapInput } from '$lib/fly/capcom-wall-map';
   import {
-    eventUtcMs,
     formatClock,
     formatTMinus,
-    formatTPlus,
+    formatMet,
     formatUtc,
     metStyle,
+    wallRowUtc,
     wallState,
   } from '$lib/fly/capcom';
 
@@ -61,19 +61,12 @@
   const wall = $derived(wallState(events, met, reachDays));
   const utcNow = $derived(launchUtcMs == null ? '—' : formatUtc(launchUtcMs + met * 86_400_000));
 
-  /** Each row's UTC: the date when the day changes from the row above, else the time alone. */
-  const rowUtc = $derived.by(() => {
-    let prevDay = '';
-    return wall.rows.map((r) => {
-      const ms = eventUtcMs(launchUtcMs, r.event.met);
-      if (ms == null) return '—';
-      const s = formatUtc(ms);
-      const day = s.slice(5, 10);
-      const out = day === prevDay ? s.slice(11) : `${day} ${s.slice(11)}`;
-      prevDay = day;
-      return out;
-    });
-  });
+  const rowUtc = $derived(
+    wallRowUtc(
+      wall.rows.map((r) => r.event),
+      launchUtcMs,
+    ),
+  );
 
   // The status line changes only when NEXT does: a countdown read aloud every minute is noise.
   const statusText = $derived(
@@ -197,7 +190,7 @@
     <div class="side">
       <span class="k">{m.fly_capcom_last()}{wall.last ? ` · ${wall.last.n}` : ''}</span>
       {#if wall.last}
-        <bdi class="t">{formatTPlus(wall.last.event.met, style)}</bdi>
+        <bdi class="t">{formatMet(wall.last.event.met, style)}</bdi>
         <span class="l">{wall.last.event.label}</span>
       {:else}
         <span class="l">—</span>
@@ -206,7 +199,7 @@
     <div class="side next">
       <span class="k">{m.fly_hud_next_event()}{wall.next ? ` · ${wall.next.n}` : ''}</span>
       {#if wall.next}
-        <bdi class="t">{formatTPlus(wall.next.event.met, style)}</bdi>
+        <bdi class="t">{formatMet(wall.next.event.met, style)}</bdi>
         <span class="l">{wall.next.event.label}</span>
       {:else}
         <span class="l">{m.fly_capcom_all_flown()}</span>
@@ -225,7 +218,7 @@
           aria-current={r.state === 'next' ? 'step' : undefined}
         >
           <span class="n">{r.n}</span>
-          <bdi class="t">{formatTPlus(r.event.met, style)}</bdi>
+          <bdi class="t">{formatMet(r.event.met, style)}</bdi>
           <bdi class="u">{rowUtc[i]}</bdi>
           <span class="l"
             >{r.event.label}{#if r.state === 'after'}

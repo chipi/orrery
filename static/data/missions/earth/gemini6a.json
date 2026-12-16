@@ -47,9 +47,9 @@
     "events": [
       {
         "id": "pad-shutdown",
-        "met_days": 0,
+        "met_days": -2.9468,
         "time_precision": "minute",
-        "source": "launch is MET 0 (NSSDCA 1965-104A)",
+        "source": "NASA, GEMINI-TITAN (GT)-6 - SUITING-UP (2ND TRY) - CAPE (https://www.nasa.gov/image-detail/amf-s65-61913/): attempt at 9:54 a.m. EST, Dec. 12, 1965; launch 1965-12-15 13:37:26 UTC (NSSDCA 1965-104A)",
         "kind": "note",
         "severity": "warning"
       },

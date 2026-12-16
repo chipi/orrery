@@ -1,4 +1,4 @@
-import type { MissionEvent } from '$types/mission';
+import type { MissionEvent, TimePrecision } from '$types/mission';
 import type { FlyAct } from '$lib/fly/flight-phase-controller';
 import type { TrajectoryType } from '$lib/fly/trajectory-type';
 
@@ -27,6 +27,9 @@ export function formatClock(days: number, style: MetStyle): string {
 export const formatTPlus = (days: number, style: MetStyle) => `T+${formatClock(days, style)}`;
 /** The countdown to an event. U+2212, not a hyphen: the digits stay aligned with `T+`. */
 export const formatTMinus = (days: number, style: MetStyle) => `T−${formatClock(days, style)}`;
+/** An event's MET: T− before the launch (Gemini 6A's pad shutdown, ADR-107), T+ from it. */
+export const formatMet = (days: number, style: MetStyle) =>
+  days < 0 ? formatTMinus(days, style) : formatTPlus(days, style);
 
 /** `1969-07-19 13:32`, always UTC. */
 export function formatUtc(ms: number): string {
@@ -37,6 +40,31 @@ export function formatUtc(ms: number): string {
  *  wall prints "—", never `departure_date` + MET (a date alone carries no time of day). */
 export function eventUtcMs(launchUtcMs: number | null, metDays: number): number | null {
   return launchUtcMs == null ? null : launchUtcMs + metDays * 86_400_000;
+}
+
+/**
+ * Each row's UTC column (ADR-107, by precision): the date when the day changes from the row above
+ * (always for a day-precision event, which prints the date alone); the time to the minute for
+ * second and minute precision (the wall's clocks count minutes); `≈13:00` for hour precision; "—"
+ * without a launch instant.
+ */
+export function wallRowUtc(
+  events: readonly Pick<MissionEvent, 'met' | 'time_precision'>[],
+  launchUtcMs: number | null,
+): string[] {
+  let prevDay = '';
+  return events.map((e) => {
+    const ms = eventUtcMs(launchUtcMs, e.met);
+    if (ms == null) return '—';
+    const s = formatUtc(ms);
+    const day = s.slice(5, 10);
+    const precision: TimePrecision = e.time_precision ?? 'minute';
+    const shown = day === prevDay;
+    prevDay = day;
+    if (precision === 'day') return day;
+    const time = precision === 'hour' ? `≈${s.slice(11, 13)}:00` : s.slice(11);
+    return shown ? time : `${day} ${time}`;
+  });
 }
 
 export type WallRowState = 'past' | 'next' | 'future' | 'after';

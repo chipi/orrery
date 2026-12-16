@@ -28,7 +28,7 @@ Branch: `tech-debt/0.9.14`, from `origin/main` at `cb8b2c4e404`.
 ## Plan (operator, 2026-12-16: "plan is good, keep going"; everything lands on this branch)
 
 1. Tighten: this list, the four retry-only e2e tests (Test and CI health), /fly first-load headroom
-   (beat scenes out of the first load) before the /fly work adds code.
+   (measured: no free move, see /fly below).
 2. ADR-107 leftovers together: the wall's UTC column by precision; Gemini 6A's negative MET.
 3. The 2D toggle that did not respond for STS-1 and JWST.
 4. Note events on /fly and the busy play bar: mockups on the artifact page first, the operator
@@ -107,8 +107,12 @@ Done from the 2026-12-14 list: the gallery and Mars phase-marker retries (`3a834
   distances; Juno's Europa time; the Roscosmos agency; Vega items.
 - Anniversaries on the site, not tuned: Mariner 2 (14 Dec), Galileo at Jupiter (7 Dec), Huygens
   (25 Dec), New Horizons at Arrokoth (1 Jan), Chang'e 4 (3 Jan).
-- `/fly`'s first load is 400 of 405 KB, lazy 208 of 215: moving the beat scenes and their source
-  strings out of the first load gives back about 8 KB.
+- `/fly`'s budgets (`check-route-budget.mjs --report`, 2026-12-16): first load 408 of 415 KB, lazy
+  213 of 215. The page's own chunk is 97.3 KB br; by its source map the beat views (moon pass,
+  balloon, narrow-angle) are about 1.9 KB of it, not the 8 KB estimated earlier, and the debug
+  viewers (`FlybyDebugViewer`, `LaunchDirectorDebugViewer` and its plot) about 5.7 KB. Moving the
+  viewers behind `{#await import()}` moves those 5.7 KB into the lazy budget, which has 2 KB
+  left: a budget decision (operator), taken when the note-events work shows what it adds.
 
 ## Flight map and the CAPCOM wall (operator, 2026-12-15; built 2026-12-16)
 

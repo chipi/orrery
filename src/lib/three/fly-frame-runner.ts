@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { createBalloonView } from './fly-balloon-view';
-import { createMoonPassView } from './fly-moon-pass-view';
+import { createMoonPassView, PLUNGE_AT_F, type PassShot } from './fly-moon-pass-view';
 import { createCometTail } from './fly-comet-tail';
 import { createImpactFlashes } from './fly-impact-flashes';
 import { applyReleases, createReleaseDrift } from './fly-part-release';
@@ -123,6 +123,13 @@ import { createPlan2dState, drawPlanView } from '$lib/fly/fly-2d-draw';
  */
 /** The page `$state` / `$derived` the frame reads and writes, as get/set accessors
  *  built in /fly (`$derived` members are read-only getters). */
+/** A view a beat draws in, for the cruise warm-up: `before` poses it as the beat will. */
+export interface BeatWarmView {
+  scene: THREE.Object3D;
+  camera: THREE.Camera;
+  before?: () => void;
+}
+
 export interface FlyFrameBridge {
   activeDestination: DestinationId;
   arcTimeline: MissionTimeline;
@@ -2564,9 +2571,9 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
    * before the film reaches them (ADR-106): built at the beat, Vega 1's balloon and Voyager 1's
    * narrow-angle camera each linked two in view. Returns what to warm besides the cruise scenes.
    */
-  function prepareBeatViews(missionId: string): { scene: THREE.Object3D; camera: THREE.Camera }[] {
+  function prepareBeatViews(missionId: string): BeatWarmView[] {
     const beats = flightBeats(missionId);
-    const views: { scene: THREE.Object3D; camera: THREE.Camera }[] = [];
+    const views: BeatWarmView[] = [];
     if (beats.some((b) => b.narrowAngleFovDeg)) {
       narrowView ??= createNarrowAngleView(scene);
       const lens = camera.clone();
@@ -2574,6 +2581,33 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       views.push({ scene: narrowView.sprites, camera: lens });
     }
     if (beats.some((b) => b.sight === 'balloon')) views.push((balloonView ??= createBalloonView()));
+    // The moon pass, the plunge and a stay beside a small body: built at the beat, they linked
+    // 5-8 programs in view (Cassini at Enceladus 8, Galileo at Io 6, Juno at Europa 5, Rosetta at
+    // 67P 5; SwiftShader, 2026-12-16). One warm per distinct shot, posed as the beat draws it: a
+    // map or none, the rings, the plume and the burn-up glow each change the programs.
+    const shots = new Map<string, PassShot>();
+    for (const b of beats)
+      if ((b.sight === 'moon_pass' || b.sight === 'plunge') && (b.planet || b.moon)) {
+        const shot = {
+          planet: b.planet ?? null,
+          moon: b.moon ?? null,
+          plunge: b.sight === 'plunge',
+        };
+        shots.set(JSON.stringify(shot), shot);
+      }
+    if (shots.size) {
+      const view = (passView ??= createMoonPassView());
+      for (const shot of shots.values())
+        views.push({
+          scene: view.scene,
+          camera: view.camera,
+          before: () => {
+            view.setCraft(helioMission.scModel ?? null);
+            // At the plunge's burn-up, where its glow shows; elsewhere a third in.
+            view.pose(camera.aspect, shot.plunge ? PLUNGE_AT_F + 0.02 : 1 / 3, shot);
+          },
+        });
+    }
     return views;
   }
 

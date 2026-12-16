@@ -9,7 +9,7 @@
   import * as THREE from 'three';
   import { disposeScene } from '$lib/three/dispose-object3d';
   import { createAnimateLoop } from '$lib/three/animate-loop';
-  import { createFlyFrameRunner } from '$lib/three/fly-frame-runner';
+  import { createFlyFrameRunner, type BeatWarmView } from '$lib/three/fly-frame-runner';
   import { createFlyInputHandlers } from '$lib/three/fly-input-handlers';
   import { createFlySceneHost } from '$lib/three/fly-scene-host';
   import { portraitFov } from '$lib/three/phone-framing';
@@ -492,8 +492,7 @@
   /** Links the cruise's programs, hidden objects too, while the opening card is up (RFC-042). */
   let warmCruise: (() => void) | null = null;
   /** The frame runner's beat views for a mission, built for the cruise warm-up to link. */
-  let prepareBeatViews: ((id: string) => { scene: THREE.Object3D; camera: THREE.Camera }[]) | null =
-    null;
+  let prepareBeatViews: ((id: string) => BeatWarmView[]) | null = null;
   let cruiseWarmedFor: string | null = null;
   let cruiseRun = 0;
   $effect(() => {
@@ -3633,8 +3632,10 @@
             : null,
         )
         .then(async () => {
-          for (const v of beatViews)
+          for (const v of beatViews) {
+            v.before?.();
             await warmShaders(renderer, v.scene, v.camera, { target: null, mode });
+          }
         })
         .catch(() => undefined)
         .finally(() => {

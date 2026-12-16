@@ -108,10 +108,13 @@ test('a SKIP before the cruise warm-up ends holds the film until it has linked (
 // its programs then, in view: two each for Vega 1's balloon and Voyager 1's narrow-angle camera
 // (phone profile, 2026-12-15). On the operator's iPhone a link took 100-379 ms (RFC-042 §5a).
 // Now they link with the cruise, while the opening card is up. Days from flight-beats.ts: the
-// balloon's span starts at 177.70; the Pale Blue Dot is at 4545, inside its narrow-angle cut.
+// balloon's span starts at 177.70; the Pale Blue Dot is at 4545, inside its narrow-angle cut. The
+// moon pass linked 8 at Cassini's Enceladus beat (the plume, 2026-12-16; span from 2829.38), now
+// warmed posed as each of the mission's pass beats.
 for (const [mission, day] of [
   ['vega-1', 178],
   ['voyager-1', 4545],
+  ['cassini', 2829.4],
 ] as const) {
   test(`a beat in its own scene links nothing while the film runs (${mission})`, async ({
     page,

@@ -29,6 +29,16 @@ import { TEXTURE_2D } from './texture-canvas';
 /** The share of a plunge beat's span at its moment: beatSpan puts a third of the span before it. */
 export const PLUNGE_AT_F = 1 / 3;
 
+/** What a pass beat shows (flight-beats.ts `planet`, `moon`, the plunge). */
+export interface PassShot {
+  planet: PassPlanet | null;
+  moon: PassMoon | PassSmallBody | null;
+  plunge: boolean;
+  /** The mission's beats and the flight time: a part they release leaves the craft. */
+  beats?: readonly FlightBeat[];
+  metS?: number;
+}
+
 const TEXTURE: Record<PassPlanet | Exclude<PassMoon, 'phoebe'>, string> = {
   jupiter: '2k_jupiter.jpg',
   saturn: '2k_saturn.jpg',
@@ -209,107 +219,104 @@ export function createMoonPassView() {
     craftHolder.add(copy);
   }
 
+  /** Set the scene up for the beat at `f` (0 to 1 over its span), without drawing it. */
+  function pose(aspect: number, f: number, shot: PassShot): void {
+    camera.position.set(0, 0, 0);
+    camera.lookAt(0, 0, -1);
+    glow.visible = false;
+    enceladusPlume.visible = false;
+    craftHolder.visible = true;
+    craftHolder.rotation.set(0.3, f * 1.5, 0);
+    const small =
+      shot.moon != null && shot.moon in SMALL_BODY ? (shot.moon as PassSmallBody) : null;
+    const shape = small && !SMALL_BODY[small].round ? small : 'sphere';
+    if (shape !== moonShape) {
+      moonShape = shape;
+      moon.geometry = shape === 'sphere' ? moonSphere : rockGeometry(shape);
+    }
+    planet.visible = shot.planet != null;
+    if (shot.planet) {
+      const pm = planet.material as THREE.MeshStandardMaterial;
+      setMap(pm, texture(TEXTURE[shot.planet]));
+      pm.color.set(0xffffff);
+      rings.visible = shot.planet === 'saturn';
+    }
+
+    if (small) {
+      // Beside a small body: the body large below left, the craft holding off it, drifting.
+      moon.visible = true;
+      const mm = moon.material as THREE.MeshStandardMaterial;
+      setMap(mm, null);
+      mm.color.set(SMALL_BODY[small].color);
+      moon.scale.setScalar(1.25);
+      moon.position.set(-1.3, -0.9, -9);
+      moon.rotation.set(0.4, -0.5 + f * 0.6, 0.2);
+      craftHolder.position.set(1.1 - 0.5 * f, 0.45 - 0.1 * f, -4.2);
+    } else if (shot.plunge) {
+      // The clouds fill the lower frame; the craft falls into them and is gone.
+      moon.visible = false;
+      planet.scale.setScalar(60);
+      planet.position.set(0, -62, -30);
+      planet.rotation.set(0.25, f * 0.2, 0);
+      rings.rotation.set(Math.PI / 2.05, 0, 0);
+      const fall = smooth(0, PLUNGE_AT_F, f);
+      craftHolder.position.set(0.15, 1.1 - 2.6 * fall, -7 - 2 * fall);
+      craftHolder.visible = f < PLUNGE_AT_F;
+      const burn = smooth(PLUNGE_AT_F - 0.06, PLUNGE_AT_F, f) * (1 - smooth(PLUNGE_AT_F, 0.7, f));
+      glow.visible = burn > 0.01;
+      glow.position.set(0.15, -1.5, -9);
+      glow.scale.setScalar(0.4 + 2.2 * burn);
+      glow.material.opacity = burn;
+    } else if (shot.moon) {
+      // The moon large below left, the planet behind; the craft crosses over the moon.
+      moon.visible = true;
+      const mm = moon.material as THREE.MeshStandardMaterial;
+      if (shot.moon === 'phoebe') {
+        setMap(mm, null);
+        mm.color.set(0x3b3733);
+      } else {
+        setMap(mm, texture(TEXTURE[shot.moon as Exclude<PassMoon, 'phoebe'>]));
+        mm.color.set(0xffffff);
+      }
+      moon.scale.setScalar(1.9);
+      moon.position.set(-1.1, -1.7, -7);
+      moon.rotation.set(0.1, -0.6 + f * 0.25, 0);
+      if (shot.moon === 'enceladus') {
+        // The south pole on the upper-left limb, the plume against space; the moon turns
+        // about it.
+        moon.quaternion.setFromAxisAngle(ENCELADUS_POLE, f * 0.25).multiply(POLE_TURN);
+        enceladusPlume.visible = true;
+      }
+      planet.scale.setScalar(shot.moon === 'phoebe' ? 2.5 : 9);
+      planet.position.set(5, 2.6, shot.moon === 'phoebe' ? -160 : -60);
+      planet.rotation.set(0.05, 0.4, 0);
+      rings.rotation.set(Math.PI / 2.1, 0, 0.12);
+      craftHolder.position.set(2.4 - 4.4 * f, 0.55 - 0.25 * f, -5);
+    } else {
+      // A planet pass: the limb below, the craft crossing above it.
+      moon.visible = false;
+      planet.scale.setScalar(14);
+      planet.position.set(0, -15.2, -16);
+      planet.rotation.set(0.35, f * 0.4, 0);
+      rings.rotation.set(Math.PI / 2.15, 0, 0.1);
+      craftHolder.position.set(2.2 - 4.4 * f, 0.6, -5);
+    }
+    const release =
+      shot.beats && shot.metS != null ? applyReleases(craftHolder, shot.beats, shot.metS) : null;
+    releaseDrift.update(craftHolder, craftHolder.visible ? release : null);
+    camera.aspect = aspect;
+    camera.updateProjectionMatrix();
+  }
+
   return {
     setCraft,
+    /** The scene and camera, for the cruise warm-up to link their programs ahead (ADR-106). */
+    scene,
+    camera,
+    pose,
     /** Draw the beat at `f` (0 to 1 over its span) with `renderer`. */
-    render(
-      renderer: THREE.WebGLRenderer,
-      aspect: number,
-      f: number,
-      shot: {
-        planet: PassPlanet | null;
-        moon: PassMoon | PassSmallBody | null;
-        plunge: boolean;
-        /** The mission's beats and the flight time: a part they release leaves the craft. */
-        beats?: readonly FlightBeat[];
-        metS?: number;
-      },
-    ): void {
-      camera.position.set(0, 0, 0);
-      camera.lookAt(0, 0, -1);
-      glow.visible = false;
-      enceladusPlume.visible = false;
-      craftHolder.visible = true;
-      craftHolder.rotation.set(0.3, f * 1.5, 0);
-      const small =
-        shot.moon != null && shot.moon in SMALL_BODY ? (shot.moon as PassSmallBody) : null;
-      const shape = small && !SMALL_BODY[small].round ? small : 'sphere';
-      if (shape !== moonShape) {
-        moonShape = shape;
-        moon.geometry = shape === 'sphere' ? moonSphere : rockGeometry(shape);
-      }
-      planet.visible = shot.planet != null;
-      if (shot.planet) {
-        const pm = planet.material as THREE.MeshStandardMaterial;
-        setMap(pm, texture(TEXTURE[shot.planet]));
-        pm.color.set(0xffffff);
-        rings.visible = shot.planet === 'saturn';
-      }
-
-      if (small) {
-        // Beside a small body: the body large below left, the craft holding off it, drifting.
-        moon.visible = true;
-        const mm = moon.material as THREE.MeshStandardMaterial;
-        setMap(mm, null);
-        mm.color.set(SMALL_BODY[small].color);
-        moon.scale.setScalar(1.25);
-        moon.position.set(-1.3, -0.9, -9);
-        moon.rotation.set(0.4, -0.5 + f * 0.6, 0.2);
-        craftHolder.position.set(1.1 - 0.5 * f, 0.45 - 0.1 * f, -4.2);
-      } else if (shot.plunge) {
-        // The clouds fill the lower frame; the craft falls into them and is gone.
-        moon.visible = false;
-        planet.scale.setScalar(60);
-        planet.position.set(0, -62, -30);
-        planet.rotation.set(0.25, f * 0.2, 0);
-        rings.rotation.set(Math.PI / 2.05, 0, 0);
-        const fall = smooth(0, PLUNGE_AT_F, f);
-        craftHolder.position.set(0.15, 1.1 - 2.6 * fall, -7 - 2 * fall);
-        craftHolder.visible = f < PLUNGE_AT_F;
-        const burn = smooth(PLUNGE_AT_F - 0.06, PLUNGE_AT_F, f) * (1 - smooth(PLUNGE_AT_F, 0.7, f));
-        glow.visible = burn > 0.01;
-        glow.position.set(0.15, -1.5, -9);
-        glow.scale.setScalar(0.4 + 2.2 * burn);
-        glow.material.opacity = burn;
-      } else if (shot.moon) {
-        // The moon large below left, the planet behind; the craft crosses over the moon.
-        moon.visible = true;
-        const mm = moon.material as THREE.MeshStandardMaterial;
-        if (shot.moon === 'phoebe') {
-          setMap(mm, null);
-          mm.color.set(0x3b3733);
-        } else {
-          setMap(mm, texture(TEXTURE[shot.moon as Exclude<PassMoon, 'phoebe'>]));
-          mm.color.set(0xffffff);
-        }
-        moon.scale.setScalar(1.9);
-        moon.position.set(-1.1, -1.7, -7);
-        moon.rotation.set(0.1, -0.6 + f * 0.25, 0);
-        if (shot.moon === 'enceladus') {
-          // The south pole on the upper-left limb, the plume against space; the moon turns
-          // about it.
-          moon.quaternion.setFromAxisAngle(ENCELADUS_POLE, f * 0.25).multiply(POLE_TURN);
-          enceladusPlume.visible = true;
-        }
-        planet.scale.setScalar(shot.moon === 'phoebe' ? 2.5 : 9);
-        planet.position.set(5, 2.6, shot.moon === 'phoebe' ? -160 : -60);
-        planet.rotation.set(0.05, 0.4, 0);
-        rings.rotation.set(Math.PI / 2.1, 0, 0.12);
-        craftHolder.position.set(2.4 - 4.4 * f, 0.55 - 0.25 * f, -5);
-      } else {
-        // A planet pass: the limb below, the craft crossing above it.
-        moon.visible = false;
-        planet.scale.setScalar(14);
-        planet.position.set(0, -15.2, -16);
-        planet.rotation.set(0.35, f * 0.4, 0);
-        rings.rotation.set(Math.PI / 2.15, 0, 0.1);
-        craftHolder.position.set(2.2 - 4.4 * f, 0.6, -5);
-      }
-      const release =
-        shot.beats && shot.metS != null ? applyReleases(craftHolder, shot.beats, shot.metS) : null;
-      releaseDrift.update(craftHolder, craftHolder.visible ? release : null);
-      camera.aspect = aspect;
-      camera.updateProjectionMatrix();
+    render(renderer: THREE.WebGLRenderer, aspect: number, f: number, shot: PassShot): void {
+      pose(aspect, f, shot);
       renderer.render(scene, camera);
     },
   };

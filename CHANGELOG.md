@@ -16,6 +16,11 @@ Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106
 
 ### Changed
 
+- **/fly: the CAPCOM wall** (UXD-059) replaces the events ticker, the communications panel and
+  the anomaly monitor: an LED clock (MET, UTC from the real launch time, the next event's number
+  and countdown), a flight map with the events numbered on the path, and the whole numbered
+  flight plan. It shows over the cruise and the coast; on a phone the EVENTS tab is now CAPCOM.
+  The HUD's NEXT row counts down (`T−003:07`) instead of `T+2d`.
 - **/fly: a quick SKIP holds the film until the cruise has linked its shaders**, so no program
   links in view after it.
 - **/fly: the Moon cruise no longer rebuilds its trajectory tubes every frame** (Apollo 11, phone
@@ -31,6 +36,13 @@ Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106
 
 ### Fixed
 
+- **/fly descent on a phone:** the touchdown caption no longer covers the readout strip, and a
+  descent entered with the panels open keeps the compact layout (the title ran into the clock, the
+  dossier over the RETRO chip).
+- **/fly: the launch instant is resolved when a mission is applied**, not only when its launch
+  starts, and is cleared when the next mission is applied (it was kept from the previous one).
+- **Translations: a UI message whose `{placeholder}` was translated is refused**
+  (`translate-quality.mjs`); the check found seven in this release's new strings.
 - **Image-based lighting on every 3D scene after the first:** the environment map was shared
   across WebGL contexts, so each /fly act after the cruise drew with none. High and cinematic
   quality only.

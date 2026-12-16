@@ -168,11 +168,8 @@
   } from '$lib/fly/fly-clock';
   import { declutterMarkers, journeyMarkers, type JourneyMarker } from '$lib/fly/journey-markers';
   import { buildPlanBeats, descentPlanBeats } from '$lib/orbital/flight-plan-beats';
-  import {
-    anomalyLevel as deriveAnomalyLevel,
-    dvRemaining as deriveDvRemaining,
-    pastEvents as derivePastEvents,
-  } from '$lib/fly/capcom';
+  import { formatTMinus, metStyle, wallState, wallVisible } from '$lib/fly/capcom';
+  import { labGoalFor, type WallMapInput } from '$lib/fly/capcom-wall-map';
   import { PLANET_SIZES } from '$lib/orbital/find-flyby-planet';
 
   import {
@@ -602,6 +599,39 @@
     });
     return done;
   }
+  // The launch instant, resolved when the mission is applied: the CAPCOM wall's UTC, and the
+  // light of a flight that skipped its launch (until 0.9.14 only `startLaunch` set it).
+  let launchUtcMs = $state<number | null>(null);
+  let launchUtcFor: string | null = null;
+  $effect(() => {
+    const id = mission?.id;
+    if (!requestedFlightLoaded || !id || id === launchUtcFor) return;
+    launchUtcFor = id;
+    // A previous mission's instant must not light this one.
+    launchUtcMs = null;
+    launchInstant = null;
+    const depLabel = mission.dep_label;
+    // A flight without a date (the demo, a Plan pick) has no launch entry: no decade files fetched.
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(depLabel ?? '')) return;
+    void resolveLaunchContext(
+      {
+        missionId: id,
+        departureDate: depLabel,
+        launcherId: resolveLauncher(mission.fleet_refs, mission.vehicle)?.id,
+        launchSiteRef: mission.fleet_refs?.find((r) => r.role === 'launch-site')?.id,
+      },
+      undefined,
+      fetch,
+      base,
+    )
+      .then((ctx) => {
+        // A later mission's apply owns the clock now.
+        if (mission?.id !== id) return;
+        launchUtcMs = ctx.utcMs;
+        if (!launchInstant && ctx.instant) launchInstant = ctx.instant;
+      })
+      .catch(() => undefined);
+  });
   const whenIdle = (fn: () => void): void => {
     if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 1000 });
     else setTimeout(fn, 50);
@@ -2115,20 +2145,9 @@
   // surface the scenario's headline numbers without re-running an
   // optimal-burn schedule. A future slice with per-burn data could
   // refine this into a live consume-as-you-go ledger.
-  let dvRemaining = $derived(deriveDvRemaining(mission.dv_total, mission.dv_used));
-
-  // ─── CAPCOM derivations (pure logic in $lib/fly/capcom) ──────────
-  // Past events (met ≤ current met), most-recent-first.
-  let pastEvents = $derived(derivePastEvents(missionEvents, met));
-  // Anomaly state — worst-case banner from past `warning` events and the ∆v
-  // ledger (missions carry no ledger: dv_used null).
-  let anomalyLevel = $derived(deriveAnomalyLevel(dvRemaining, pastEvents));
-  let anomalyLabel = $derived(
-    anomalyLevel === 'critical'
-      ? m.fly_capcom_anomaly_critical()
-      : anomalyLevel === 'caution'
-        ? m.fly_capcom_anomaly_caution()
-        : m.fly_capcom_anomaly_nominal(),
+  // Null when the source carries no ledger (missions: dv_used null); a Plan flight has one.
+  let dvRemaining = $derived(
+    mission.dv_used == null ? null : Math.max(0, mission.dv_total - mission.dv_used),
   );
 
   // FLIGHT PARAMS HUD readout (ADR-027). Visible only when the loaded
@@ -2154,15 +2173,6 @@
     if (value == null) return '—';
     return value.toFixed(digits);
   }
-
-  // NEXT EVENT row (v0.1.13). The first event whose met > current met,
-  // surfaced as "T+Nd · LABEL" in the FLIGHT PARAMS HUD. Displays "—"
-  // when all events have passed or no events are loaded.
-  let nextFlightEvent = $derived.by(() => {
-    const events = missionEvents;
-    if (!events || events.length === 0) return null;
-    return events.find((e) => e.met > met) ?? null;
-  });
 
   // W3.7 — find the midpoint of the longest cruise gap between two
   // consecutive labeled events. Returns null when no qualifying gap
@@ -2249,6 +2259,55 @@
     flightBeats(mission.id ?? '').find((b) => b.insertMetS)?.insertMetS ??
       (launchSummaryFly ? secoTimeS(launchSummaryFly) : 0),
   );
+
+  // ─── CAPCOM wall (plan 0.9.14 §7; pure logic in $lib/fly/capcom) ──
+  // One MET for the wall and the HUD's NEXT. The coast act runs its own clock from orbit
+  // insertion; the coast HUD adds the insertion time, and so does the wall.
+  let wallMet = $derived(flyAct === 'coast' ? coastMetDays + coastInsertMetS / 86_400 : met);
+  // The MET the film spans, and the last one it reaches: an Earth-orbit flight's film plays on
+  // through the deorbit and the landing, so every one of its events is reached.
+  let wallFilmDays = $derived(earthCoast ? etaDays + coastInsertMetS / 86_400 : etaDays);
+  let wallReachDays = $derived(earthCoast ? Number.POSITIVE_INFINITY : etaDays);
+  let wallNow = $derived(wallState(missionEvents, wallMet, wallReachDays));
+  let wallStyle = $derived(metStyle(wallFilmDays));
+  let wallTrajectoryKind = $derived(
+    trajectoryType({
+      earthCoast,
+      dest: mission.dest,
+      isMoonMission,
+      isFreeReturn,
+      activeDestination,
+    }),
+  );
+  let wallLabGoal = $derived(labGoalFor(wallTrajectoryKind, mission.dest));
+  const LAB_MAP_TITLE: Record<string, () => string> = {
+    'reach-orbit': m.lab_map_orbit_title,
+    'apollo-round-trip': m.lab_map_apollo_title,
+    'reach-the-moon': m.lab_map_moon_title,
+    'leave-the-solar-system': m.lab_map_tour_title,
+    'get-to-mars': m.lab_map_mars_title,
+    'plan-a-mission': m.lab_map_plan_title,
+  };
+  function wallMapInput(): WallMapInput {
+    return {
+      kind: wallTrajectoryKind,
+      metDays: wallMet,
+      filmDays: wallFilmDays,
+      simDaysPerMetDay: totalDays > 0 ? arcTotalDays / totalDays : 1,
+      mission,
+      activeDestination,
+      isMoonMission,
+      simDay,
+      arcTimeline,
+      outPts,
+      retPts,
+      cislunarTrajectory,
+      // The small map snaps to its fit: it redraws at 4 Hz, too seldom to ease.
+      reducedMotion: true,
+    };
+  }
+  // The HUD's NEXT row: the wall's next event (reachable, on the same clock).
+  let nextFlightEvent = $derived(wallNow.next?.event ?? null);
   // The ascent slice of the unified scrubber spans pad → SECO → (injection beat).
   // When the mission has an injection burn, extend the ascent duration by the
   // coast + burn + spacecraft-separation window so the seam lands after the
@@ -2854,6 +2913,10 @@
   // W3.5 chrome-suppression flag — drives `.cinematic-hidden` class on
   // HUD stack, scrubber, FD banner, CAPCOM panel.
   let inCinematicHeldBeat = $state(false);
+  // The CAPCOM wall: over the cruise and the coast, never over a beat (capcom.ts wallVisible).
+  let wallShown = $derived(
+    wallVisible(flyAct, inCinematicHeldBeat || frameBeat != null || coastBeat != null),
+  );
   // W3.6 cut overlay opacity — driven by animate() each frame.
   let cutBlackOpacity = $state(0);
   // #82 end-of-mission epilogue — fades in from black to a wide top-
@@ -5254,9 +5317,7 @@
           <span class="hud-key">{m.fly_hud_next_event()}</span>
           <span class="hud-val accent-vinf">
             {#if nextFlightEvent}
-              {m.fly_hud_event_t_plus({
-                day: Math.round(nextFlightEvent.met - met).toString(),
-              })}
+              <bdi>{formatTMinus(nextFlightEvent.met - wallMet, wallStyle)}</bdi>
               · {nextFlightEvent.label}
             {:else}
               —
@@ -5587,7 +5648,7 @@
       aria-pressed={mobilePanel === 'events'}
       onclick={() => setMobilePanel('events')}
     >
-      {m.mp_flight_section_events()}
+      {m.fly_tab_capcom()}
     </button>
     {#if lensOnState}
       <button
@@ -5602,71 +5663,29 @@
     {/if}
   </div>
 
-  <!-- CAPCOM panel: shown when a mission is loaded AND the user hasn't
-       dismissed it via the CAP toggle in the top-right row. -->
-  {#if mission && showCapcom}
+  <!-- CAPCOM wall (plan 0.9.14 §7): shown with a mission over the cruise and the coast, unless
+       the CAP toggle dismissed it. A lazy chunk. -->
+  {#if mission && showCapcom && wallShown}
     <aside
       class="capcom-panel"
-      class:cinematic-hidden={inCinematicHeldBeat}
+      class:over-coast={showCoast}
       class:m-open={mobilePanel === 'events'}
       aria-label={m.fly_capcom_panel_label()}
     >
-      <!-- Static header: anomaly + comms always visible. The events
-           section below scrolls independently so the most-recent
-           events stay readable as the timeline accumulates. -->
-      <div class="capcom-header">
-        <section class="capcom-section">
-          <h3>{m.fly_capcom_anomaly_title()}</h3>
-          <div class="anomaly anomaly-{anomalyLevel}">
-            <span class="anomaly-dot" aria-hidden="true"></span>
-            <span class="anomaly-label">{anomalyLabel}</span>
-            {#if dvRemaining != null}
-              <span class="anomaly-detail">
-                {m.plan_budget_margin({ value: dvRemaining.toFixed(2) })}
-              </span>
-            {/if}
-          </div>
-        </section>
-
-        <section class="capcom-section">
-          <h3>{m.fly_capcom_comms_title()}</h3>
-          <div class="comm-grid">
-            <div class="comm-row">
-              <span class="comm-key">{m.fly_capcom_signal_delay()}</span>
-              <span class="comm-val">{m.fly_capcom_lmin({ value: signalDelayMin.toFixed(2) })}</span
-              >
-            </div>
-            <div class="comm-row">
-              <span class="comm-key">{m.fly_capcom_rtt()}</span>
-              <span class="comm-val"
-                >{m.fly_capcom_lmin({ value: (signalDelayMin * 2).toFixed(2) })}</span
-              >
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- Scrolling events feed — latest at top (pastEvents is already
-           reversed in the $derived above). New entries appear at the
-           top so the eye doesn't have to chase them. -->
-      <section class="capcom-section capcom-events">
-        <h3>{m.fly_capcom_events_title()}</h3>
-        {#if pastEvents.length === 0}
-          <p class="empty">{m.fly_capcom_no_events()}</p>
-        {:else}
-          <ul>
-            {#each pastEvents as event, idx (idx + '@' + event.met + '@' + event.label)}
-              <li class="event event-{event.type}">
-                <span class="event-time">
-                  {m.fly_capcom_event_at({ day: Math.round(event.met).toString() })}
-                </span>
-                <span class="event-label">{event.label}</span>
-                <p class="event-note">{event.note}</p>
-              </li>
-            {/each}
-          </ul>
-        {/if}
-      </section>
+      {#await import('$lib/components/CapcomWall.svelte') then { default: CapcomWall }}
+        <CapcomWall
+          missionId={mission.id ?? ''}
+          events={missionEvents}
+          getMet={() => wallMet}
+          filmDays={wallFilmDays}
+          reachDays={wallReachDays}
+          {launchUtcMs}
+          trajectoryLabel={trajectoryTypeLabel}
+          labGoal={wallLabGoal}
+          labTitle={wallLabGoal ? (LAB_MAP_TITLE[wallLabGoal]?.() ?? null) : null}
+          getMapInput={wallMapInput}
+        />
+      {/await}
     </aside>
   {/if}
 </div>
@@ -7991,17 +8010,19 @@
     border-radius: 4px;
     backdrop-filter: blur(8px);
     padding: 14px 16px;
-    /* Flex column — header is fixed-height, events fill the rest and
-       scroll independently so the most-recent items stay readable. */
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    overflow: hidden;
+    /* A phone's sheet scrolls as one (the wall's LED sticks to its top); a desktop column
+       holds still and the wall scrolls its plan. */
+    overflow-y: auto;
     font-family: var(--font-mono, 'Space Mono', monospace);
     color: rgba(255, 255, 255, 0.85);
   }
-  .capcom-header {
-    flex-shrink: 0;
+  /* Over the coast act (a full-frame film at z-index 200): on a desktop, under the coast HUD's
+     readouts; a touch screen has no tabs in that act, so the wall waits for the cruise. */
+  .capcom-panel.over-coast {
+    z-index: 201;
+  }
+  :global(html[data-touch]) .capcom-panel.over-coast {
+    display: none;
   }
   /* ─── ≥ 768 px — capcom-panel becomes right-pinned 320 px column ─
      Mobile-first inversion: phone bottom-sheet is the base; desktop
@@ -8014,142 +8035,14 @@
       right: 16px;
       width: 320px;
       max-height: none;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       border-bottom-left-radius: 4px;
       border-bottom-right-radius: 4px;
     }
-  }
-  .capcom-events {
-    flex: 1 1 auto;
-    overflow-y: auto;
-    /* Counter-act the .capcom-section's bottom margin — we want the
-       events list to butt up against the panel bottom. */
-    margin-bottom: 0;
-  }
-
-  .capcom-section {
-    margin-bottom: 14px;
-  }
-  .capcom-section h3 {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--color-state);
-    margin: 0 0 6px;
-  }
-
-  .anomaly {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: 3px;
-    border: 1px solid;
-  }
-  .anomaly-nominal {
-    color: var(--color-state);
-    border-color: var(--color-accent-edge);
-    background: color-mix(in srgb, var(--color-accent) 6%, transparent);
-  }
-  .anomaly-caution {
-    color: #ffc850;
-    border-color: rgba(255, 200, 80, 0.5);
-    background: rgba(255, 200, 80, 0.08);
-  }
-  .anomaly-critical {
-    color: #c1440e;
-    border-color: rgba(193, 68, 14, 0.6);
-    background: rgba(193, 68, 14, 0.12);
-  }
-  .anomaly-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
-  }
-  .anomaly-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    font-weight: 700;
-  }
-  .anomaly-detail {
-    margin-left: auto;
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.6);
-  }
-
-  /* Same label/value grid as .hud: the rows share one label column, the value wraps inside
-     its own column. Each row draws its own rule across both columns. */
-  .comm-grid {
-    display: grid;
-    grid-template-columns: fit-content(50%) minmax(0, 1fr);
-    column-gap: 10px;
-    align-items: baseline;
-  }
-  .comm-row {
-    display: contents;
-  }
-  .comm-key,
-  .comm-val {
-    padding: 4px 0;
-    font-size: 11px;
-    min-width: 0;
-    overflow-wrap: anywhere;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  }
-  .comm-key {
-    color: var(--color-text-label);
-    letter-spacing: 2px;
-    font-weight: 700;
-  }
-  .comm-val {
-    color: #fff;
-    font-weight: 700;
-  }
-
-  .capcom-events ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .event {
-    padding: 6px 10px;
-    border-left: 2px solid transparent;
-    background: rgba(255, 255, 255, 0.02);
-    border-radius: 0 3px 3px 0;
-  }
-  .event-nominal {
-    border-left-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
-  }
-  .event-info {
-    border-left-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
-  }
-  .event-warning {
-    border-left-color: #ffc850;
-    background: rgba(255, 200, 80, 0.05);
-  }
-  .event-time {
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: var(--color-text-label);
-    margin-right: 8px;
-  }
-  .event-label {
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: #fff;
-    font-weight: 700;
-  }
-  .event-note {
-    margin: 4px 0 0;
-    font-size: var(--size-meta);
-    line-height: 1.4;
-    color: rgba(255, 255, 255, 0.6);
-  }
-  .empty {
-    font-size: var(--size-meta);
-    color: var(--color-text-label);
+    .capcom-panel.over-coast {
+      top: 168px;
+    }
   }
 </style>

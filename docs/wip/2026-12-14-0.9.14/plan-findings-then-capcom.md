@@ -209,6 +209,17 @@ desktop scrolls the plan only; phone one scroller with a sticky LED; landscape p
 side by side (stacked, two rows fit); a day-precision event prints its date and `T+Dn` with no
 clock (ADR-107), since Voyager 2's whole-day events otherwise all read the launch's 14:29.
 
+**Built 2026-12-16 in one branch** (operator: "build all of it in one go"), UXD-059. Departures
+from the rules above, decided while building: reachable is `met <= etaDays` (the film's last MET;
+`arcTotalDays` is in sim days), and every event of an Earth-orbit flight is reachable (its film
+plays on through the deorbit and landing); the coast act's MET adds the insertion time, as the
+coast HUD does; over the coast act (full frame, z-index 200) the wall shows on a desktop only;
+`dvRemaining` stays inline in the page (the Systems HUD's Plan-flight ledger reads it); the
+day-precision display waits for ADR-107 (no heuristic in shipped code). Found on the way: the
+translator could translate a `{placeholder}` (7 of 143 fields; now refused by `problems()`), and
+the phone descent overlapped its caption and strip, and showed the desktop HUD when entered with
+the panels open (operator's screenshot).
+
 PRs: (1) steps 1-4 and 6, the pure functions (clock, reachable rule, numbering), the launch instant
 on mission apply; no visible change except the corrected pad light. (2) The desktop wall. (3) Phone,
 landscape, RTL. Separately: the Lab silhouettes (the three missing kinds `probe`, `probe-burn`,

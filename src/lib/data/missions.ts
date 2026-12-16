@@ -32,7 +32,7 @@ export async function getMission(
     // FlightDirectorBanner) get translated copy without their own
     // overlay-merge code. en-US is skipped to preserve the rich
     // base descriptions (the overlay is intentionally terser/curated
-    // for the CAPCOM ticker; the tooltip wants the full prose).
+    // for the CAPCOM flight plan; the tooltip wants the full prose).
     //
     // Structural events with no editorial event at their MET are translated in the overlay's
     // own `flight_events[]` ({met, label, description}, 0.9.4); it wins over an editorial match.

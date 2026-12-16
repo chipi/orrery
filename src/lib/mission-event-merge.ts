@@ -2,11 +2,11 @@
  * Merge editorial overlay events with structural flight events
  * (v0.1.13 / Phase 3.1).
  *
- * The /fly CAPCOM ticker historically read only `mission.events[]`
+ * The /fly CAPCOM events list historically read only `mission.events[]`
  * (the editorial overlay — curated narrative moments like
  * "SEVEN MINUTES OF TERROR"). After issue #31, every mission also
  * carries `mission.flight.events[]` — the structural timeline with
- * `met_days` + `type` enum. This helper fuses the two so the ticker
+ * `met_days` + `type` enum. This helper fuses the two so the CAPCOM wall's numbered flight plan
  * shows BOTH the editorial richness AND the full event list (TCMs,
  * TLI/TMI, EDL, anomalies) for missions that have only structural
  * data (Mars 3, Luna 9/17/24, Apollo 17, etc.).
@@ -96,7 +96,7 @@ export function mergeFlightEvents(
       // Rich per-event label (e.g. "Venus #1 — gravity assist", "Saturn
       // orbit insertion") wins over the generic enum label ("FLYBY",
       // "EDL / ORBIT INSERTION") when the mission record supplied one.
-      // Without this preference, the CAPCOM ticker collapsed every
+      // Without this preference, the CAPCOM events list collapsed every
       // multi-flyby grand-tour mission to "FLYBY · FLYBY · FLYBY · …"
       // and lost the per-event narrative the data already carried (#335).
       label: sev.label ?? labels.label,

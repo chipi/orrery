@@ -129,6 +129,41 @@ test.describe('/fly — 2D view draws the bodies a path flies past (B1)', () => 
   });
 });
 
+test.describe('/fly — the CAPCOM wall numbers the events on its map and plan', () => {
+  test.describe.configure({ timeout: 90_000 });
+  // Voyager 2: a flight with no descent act, so a slow phone run cannot play into a full-frame film.
+  test('Voyager 2: every plan row numbered, the map marks them, UTC from the launch', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('/fly?mission=voyager-2');
+    await expandFlyHud(page);
+    const skip = page.getByTestId('fly-opening-skip').first();
+    await skip.waitFor({ state: 'visible', timeout: 15_000 }).catch(() => {});
+    if (await skip.isVisible().catch(() => false)) await skip.click().catch(() => {});
+    if (isMobile)
+      await page
+        .locator('.fly-mtab')
+        .filter({ hasText: /capcom/i })
+        .first()
+        .click();
+    const wall = page.getByTestId('capcom-wall');
+    const rows = wall.locator('[data-testid="capcom-plan"] li');
+    await expect(rows.first()).toBeAttached({ timeout: 20_000 });
+    const ns = await rows.evaluateAll((els) => els.map((e) => Number(e.getAttribute('data-n'))));
+    expect(ns).toEqual(ns.map((_, i) => i + 1));
+    // The map's marks cover the numbers the film reaches, merged where they meet ("5–6").
+    await expect
+      .poll(async () => (await wall.getByTestId('capcom-map').getAttribute('data-marks')) ?? '', {
+        timeout: 15_000,
+      })
+      .toMatch(/^1/);
+    // Voyager 2 launched 1977-08-20 14:29 UTC (the launch dataset's minute-precision entry).
+    await expect(wall.getByTestId('capcom-utc')).toHaveText(/^19\d\d-\d{2}-\d{2} \d{2}:\d{2}$/);
+    await expect(rows.first()).toContainText('08-20 14:29');
+  });
+});
+
 test.describe('/fly — HUD label/value grid', () => {
   for (const [label, url] of [
     ['a long vehicle name', '/fly?mission=sputnik1'],

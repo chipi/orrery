@@ -39,6 +39,7 @@ import type { DestinationId } from '$lib/physics/transfer/lambert-grid.constants
 import type { CislunarTrajectory } from '$lib/orbital/cislunar/cislunar-geometry';
 import type { LoadedMission } from '$lib/fly-mission-apply';
 import { flybyBodyIds } from '$lib/fly-mission-apply';
+import { drawMarks, type MapMark, type PlacedMark } from '$lib/fly/capcom-map';
 
 /**
  * The /fly 2D plan view, drawn onto any canvas context from plain data: the runner's `draw2d`
@@ -129,6 +130,10 @@ export interface Plan2dInput {
   reducedMotion: boolean;
   /** The caller's clock (ms): the fit extent eases by the time between frames. */
   nowMs: number;
+  /** The CAPCOM wall's numbered events, each at its sim day on the drawn path. */
+  marks?: readonly (MapMark & { simDay: number })[];
+  /** A small canvas (the wall's map): no scale readout. */
+  compact?: boolean;
 }
 
 /** What the canvas drew, as strings for `c2.dataset` (the e2e reads them; the canvas has no DOM
@@ -140,6 +145,8 @@ export interface Plan2dDataset {
   scale2d: string;
   exponent2d: string;
   extent2d: string;
+  /** The event marks drawn, "1,2,3,5–6" (only when `marks` was given). */
+  marks2d?: string;
 }
 
 /** What the caller still needs after the draw. */
@@ -170,6 +177,11 @@ export function drawPlanView(
   ctx.fillStyle = '#04040c';
   ctx.fillRect(0, 0, W, H);
 
+  // The wall's small map draws no names: they pile up at its size, and the numbered marks and
+  // the plan beside them carry the events.
+  const label = (s: string, x: number, y: number) => {
+    if (!input.compact) ctx.fillText(s, x, y);
+  };
   const cx = W / 2;
   const cy = H / 2;
   // Active destination (and the named moon of a planetary-moon flight), plus the bodies the
@@ -239,7 +251,9 @@ export function drawPlanView(
     return [cx + (p.x - originAU.x) * SCALE_2D, cy + (p.z - originAU.z) * SCALE_2D];
   };
 
-  for (let i = 0; i < 150; i++) {
+  // No stars on the wall's map: at some widths the field's x step is half the canvas and the
+  // stars stack into vertical lines (W = 321 px on a 393 px phone).
+  for (let i = 0; i < (input.compact ? 0 : 150); i++) {
     const sx = (i * 137.5 * 31 + i * 71) % W;
     const sy = (i * 137.5 * 17 + i * 53) % H;
     ctx.beginPath();
@@ -408,7 +422,7 @@ export function drawPlanView(
     ctx.font = FLY_2D_STYLE.label.font;
     ctx.fillStyle = FLY_2D_STYLE.label.color;
     ctx.textAlign = 'left';
-    ctx.fillText(m.nav_earth(), cx + 9, cy + 3);
+    label(m.nav_earth(), cx + 9, cy + 3);
 
     // Moon at current position.
     const mx = cisX(moonNow.x);
@@ -424,32 +438,36 @@ export function drawPlanView(
     ctx.arc(mx, my, 3.5, 0, Math.PI * 2);
     ctx.fillStyle = '#dddddd';
     ctx.fill();
-    ctx.fillText(m.nav_moon(), mx + 7, my + 3);
+    label(m.nav_moon(), mx + 7, my + 3);
 
     // Spacecraft sprite at its cislunar-trajectory position. Walk
     // the phase list using MET to find current absolute position,
     // applying the same lunar-frame offset for lunar phases.
-    const metDays = input.simDay - input.arcTimeline.dep_day;
-    let active = input.cislunarTrajectory.phases[0];
-    for (const p of input.cislunarTrajectory.phases) {
-      if (metDays >= p.start_met_days && metDays <= p.end_met_days) {
-        active = p;
-        break;
+    const phases = input.cislunarTrajectory.phases;
+    const cisAt = (simDay: number): [number, number] => {
+      const metDays = simDay - input.arcTimeline.dep_day;
+      let active = phases[0];
+      for (const p of phases) {
+        if (metDays >= p.start_met_days && metDays <= p.end_met_days) {
+          active = p;
+          break;
+        }
       }
-    }
-    const span = active.end_met_days - active.start_met_days;
-    const tt = span > 0 ? Math.max(0, Math.min(1, (metDays - active.start_met_days) / span)) : 0;
-    const last = active.points.length - 1;
-    const f = tt * last;
-    const i = Math.min(last - 1, Math.max(0, Math.floor(f)));
-    const frac = f - i;
-    const a = active.points[i];
-    const b = active.points[i + 1] ?? a;
-    const lunarLocal = LUNAR_LOCAL_2D.has(active.type);
-    const ox = lunarLocal ? moonDeltaX : 0;
-    const oz = lunarLocal ? moonDeltaZ : 0;
-    const sx = cisX(a.x + (b.x - a.x) * frac + ox);
-    const sy = cisZ(a.z + (b.z - a.z) * frac + oz);
+      const span = active.end_met_days - active.start_met_days;
+      const tt = span > 0 ? Math.max(0, Math.min(1, (metDays - active.start_met_days) / span)) : 0;
+      const last = active.points.length - 1;
+      const f = tt * last;
+      const i = Math.min(last - 1, Math.max(0, Math.floor(f)));
+      const frac = f - i;
+      const a = active.points[i];
+      const b = active.points[i + 1] ?? a;
+      // Lunar-frame phases ride the Moon as it is now, as the drawn path does.
+      const lunarLocal = LUNAR_LOCAL_2D.has(active.type);
+      const ox = lunarLocal ? moonDeltaX : 0;
+      const oz = lunarLocal ? moonDeltaZ : 0;
+      return [cisX(a.x + (b.x - a.x) * frac + ox), cisZ(a.z + (b.z - a.z) * frac + oz)];
+    };
+    const [sx, sy] = cisAt(input.simDay);
     // Red filled circle matching the 3D sprite glyph.
     const scGlow = ctx.createRadialGradient(sx, sy, 0, sx, sy, 10);
     scGlow.addColorStop(0, 'rgba(255,58,76,0.45)');
@@ -466,6 +484,17 @@ export function drawPlanView(
     ctx.arc(sx, sy, 4, 0, Math.PI * 2);
     ctx.fillStyle = '#ff3a4c';
     ctx.fill();
+
+    // The marks over the craft: its dot shows through a mark's translucent disc.
+    if (input.marks) {
+      dataset.marks2d = drawMarks(
+        ctx,
+        input.marks.map((mk): PlacedMark => {
+          const [x, y] = cisAt(mk.simDay);
+          return { n: mk.n, state: mk.state, x, y };
+        }),
+      );
+    }
 
     return {
       dataset,
@@ -506,13 +535,13 @@ export function drawPlanView(
     ctx.font = FLY_2D_STYLE.label.font;
     ctx.fillStyle = FLY_2D_STYLE.label.color;
     ctx.textAlign = 'left';
-    ctx.fillText(m.fly_event_launch(), P(eAnchor)[0] + 18, P(eAnchor)[1] + 3);
+    label(m.fly_event_launch(), P(eAnchor)[0] + 18, P(eAnchor)[1] + 3);
     // ARRIVAL anchor ring (where Moon will be at arrDay).
     ctx.beginPath();
     ctx.arc(...P(mAnchor), 13, 0, Math.PI * 2);
     strokeLine2d(ctx, FLY_2D_STYLE.anchor);
     ctx.fillStyle = FLY_2D_STYLE.label.color;
-    ctx.fillText(m.fly_event_arrival(), P(mAnchor)[0] + 16, P(mAnchor)[1] + 3);
+    label(m.fly_event_arrival(), P(mAnchor)[0] + 16, P(mAnchor)[1] + 3);
     // Live Earth — halo + disc.
     const [ex, ey] = P(eLive);
     const eg = ctx.createRadialGradient(ex, ey, 0, ex, ey, 14);
@@ -526,7 +555,7 @@ export function drawPlanView(
     ctx.arc(ex, ey, 6, 0, Math.PI * 2);
     ctx.fillStyle = '#4b9cd3'; // a3-keep: trajectory phase / Earth identity colour, palette review at the end
     ctx.fill();
-    ctx.fillText(m.nav_earth(), ex + 11, ey + 3);
+    label(m.nav_earth(), ex + 11, ey + 3);
     // Live Moon — halo + disc.
     const [mx, my] = P(mLive);
     const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 10);
@@ -540,7 +569,7 @@ export function drawPlanView(
     ctx.arc(mx, my, 4, 0, Math.PI * 2);
     ctx.fillStyle = '#dddddd';
     ctx.fill();
-    ctx.fillText(m.nav_moon(), mx + 9, my + 3);
+    label(m.nav_moon(), mx + 9, my + 3);
   } else {
     // Heliocentric: live Earth + the active destination orbit the Sun as the spacecraft
     // flies; the launch / arrival anchors stay pinned to outPts[0]
@@ -561,13 +590,13 @@ export function drawPlanView(
     ctx.font = FLY_2D_STYLE.label.font;
     ctx.fillStyle = FLY_2D_STYLE.label.color;
     ctx.textAlign = 'left';
-    ctx.fillText(m.fly_event_launch(), eAx + 16, eAy + 3);
+    label(m.fly_event_launch(), eAx + 16, eAy + 3);
     // ARRIVAL anchor ring (where the arc terminates).
     ctx.beginPath();
     ctx.arc(mAx, mAy, 11, 0, Math.PI * 2);
     strokeLine2d(ctx, FLY_2D_STYLE.anchor);
     ctx.fillStyle = FLY_2D_STYLE.label.color;
-    ctx.fillText(m.fly_event_arrival(), mAx + 14, mAy + 3);
+    label(m.fly_event_arrival(), mAx + 14, mAy + 3);
     // Live Earth — halo + disc.
     const eg = ctx.createRadialGradient(ex, ey, 0, ex, ey, 14);
     eg.addColorStop(0, 'rgba(75,156,211,0.6)'); // a3-keep: trajectory phase / Earth identity colour, palette review at the end
@@ -580,7 +609,7 @@ export function drawPlanView(
     ctx.arc(ex, ey, 5, 0, Math.PI * 2);
     ctx.fillStyle = '#4b9cd3'; // a3-keep: trajectory phase / Earth identity colour, palette review at the end
     ctx.fill();
-    ctx.fillText(m.nav_earth(), ex + 9, ey + 3);
+    label(m.nav_earth(), ex + 9, ey + 3);
     // A live body: halo + disc in its identity colour, at its position on this day.
     const bodyDisc = (id: DestinationId) => {
       const live = destinationPos(input.simDay, id);
@@ -607,7 +636,7 @@ export function drawPlanView(
       const w = ctx.measureText(text).width;
       const right = bx + discR + 5 + w <= W - 4;
       ctx.textAlign = right ? 'left' : 'right';
-      ctx.fillText(text, right ? bx + discR + 5 : bx - discR - 5, by + 3);
+      label(text, right ? bx + discR + 5 : bx - discR - 5, by + 3);
       ctx.textAlign = 'left';
     };
     // The flyby bodies, each labelled beside its disc.
@@ -632,10 +661,10 @@ export function drawPlanView(
         ctx.fillStyle = '#dddddd';
         ctx.fill();
         ctx.fillStyle = FLY_2D_STYLE.label.color;
-        ctx.fillText(destinationLabel(targets.moonId), moonX + 7, moonY + 3);
+        label(destinationLabel(targets.moonId), moonX + 7, moonY + 3);
         // Under the ring, centred: the moon's label follows its dot and never meets it.
         ctx.textAlign = 'center';
-        ctx.fillText(destinationLabel(targets.bodyId), bx, by + ringR + 14);
+        label(destinationLabel(targets.bodyId), bx, by + ringR + 14);
         ctx.textAlign = 'left';
       } else {
         labelBeside(destinationLabel(targets.bodyId), bx, by, discR);
@@ -646,8 +675,17 @@ export function drawPlanView(
   // Scale readout (G-11a): on a compressed view, faint rings at 1, 3, 10, 30, 100 AU, each
   // labelled, since no single bar holds; at true scale a 1 AU bar and its pixel length.
   // Heliocentric view only; the Moon view has its own scale.
+  // The wall's small map keeps the rings unlabelled and draws no bar.
   const rings = radial ? referenceRings2d(radial) : [];
-  if (radial && rings.length) {
+  if (radial && rings.length && input.compact) {
+    for (const au of rings) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, radialPx(au, radial), 0, Math.PI * 2);
+      ctx.setLineDash([2, 6]);
+      strokeLine2d(ctx, FLY_2D_STYLE.ring);
+      ctx.setLineDash([]);
+    }
+  } else if (radial && rings.length) {
     // What a ring label must not cover: the bodies, the craft, the anchors, and each one's label
     // to its right, as boxes (offsets from the Sun) sized from the text actually drawn.
     ctx.font = FLY_2D_STYLE.label.font;
@@ -688,7 +726,7 @@ export function drawPlanView(
     }
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-  } else if (!input.isMoonMission) {
+  } else if (!input.isMoonMission && !input.compact) {
     const barPx = Math.round(SCALE_2D);
     const barX = 16;
     const barY = H - (W < 768 || H < 500 ? SCALE_READOUT_BOTTOM_TOUCH_PX : SCALE_READOUT_BOTTOM_PX);
@@ -736,7 +774,19 @@ export function drawPlanView(
   // Flyby ring — anchored to the arc's flyby waypoint instead of
   // Mars's heliocentric position so the ring always sits on the
   // arc the spacecraft is flying. Same indexing the 3D side uses.
-  if (sc.progress >= 0.45 && sc.progress <= 0.55 && input.outPts.length > 0) {
+  if (input.marks) {
+    dataset.marks2d = drawMarks(
+      ctx,
+      input.marks.map((mk): PlacedMark => {
+        const at = spacecraftPos(mk.simDay, input.arcTimeline, input.outPts, input.retPts).pos;
+        const [x, y] = P(at);
+        return { n: mk.n, state: mk.state, x, y };
+      }),
+    );
+  }
+
+  // Not on the wall's map: the wall never pulses.
+  if (!input.compact && sc.progress >= 0.45 && sc.progress <= 0.55 && input.outPts.length > 0) {
     const flybyIdx = Math.floor(0.95 * (input.outPts.length - 1));
     const fp = input.outPts[flybyIdx];
     const pulse = 0.5 + 0.5 * Math.sin(input.simDay * 0.5);

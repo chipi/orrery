@@ -158,3 +158,49 @@ describe('drawPlanView', () => {
     expect(state.ringLabelAngles.has(999)).toBe(false);
   });
 });
+
+describe('drawPlanView on the CAPCOM wall (compact, numbered marks)', () => {
+  const marksAt = (r: ReturnType<typeof computeMissionApply>, mets: number[]) =>
+    mets.map((met, i) => ({
+      n: i + 1,
+      state: 'future' as const,
+      simDay: r.timeline.dep_day + met,
+    }));
+
+  it('marks the events on a Sun-centred flight and draws no names', () => {
+    const r = computeMissionApply(load('neptune/voyager-2'), DEFAULTS, {
+      waypoints: waypoints('voyager-2'),
+    });
+    const { ctx, calls } = fakeCtx();
+    const res = drawPlanView(
+      ctx,
+      320,
+      150,
+      inputFor(r, 0.2, { reducedMotion: true, compact: true, marks: marksAt(r, [0, 688, 1467]) }),
+      createPlan2dState(),
+    );
+    expect(res.dataset.marks2d?.split(',').length).toBeGreaterThan(0);
+    const texts = calls.filter((c) => c.startsWith('fillText(')).map((c) => c.split(',')[0]);
+    // Only the marks' numbers: no planet, anchor or ring names, no scale bar.
+    expect(texts.every((t) => /^fillText\([\d–,]+$/.test(t))).toBe(true);
+  });
+
+  it('marks the events on the cislunar view', () => {
+    const r = computeMissionApply(load('moon/apollo11'), DEFAULTS);
+    const res = drawPlanView(
+      fakeCtx().ctx,
+      320,
+      150,
+      inputFor(r, 0.4, { compact: true, marks: marksAt(r, [0, 0.13, 3.16]) }),
+      createPlan2dState(),
+    );
+    expect(res.cislunar).toBe(true);
+    expect(res.dataset.marks2d).toMatch(/\d/);
+  });
+
+  it('leaves the dataset without marks when none are given', () => {
+    const r = computeMissionApply(load('mars/curiosity'), DEFAULTS);
+    const res = drawPlanView(fakeCtx().ctx, 800, 600, inputFor(r, 0.5), createPlan2dState());
+    expect(res.dataset.marks2d).toBeUndefined();
+  });
+});

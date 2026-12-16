@@ -79,6 +79,9 @@ export interface FlightBeat {
   /** A `flyby` beat whose source puts closest approach over the body's lit side: its hero frame
    *  shows the full disc (flyby-shots `daySide`). */
   daySide?: boolean;
+  /** Fragments striking the destination planet during the beat (Shoemaker-Levy 9): their
+   *  fireballs and scars are drawn on it (fly-impact-flashes.ts). */
+  impacts?: number;
   /** A `comet_tail` beat's comet: its track in static/data/fly-trajectories/<comet>.json, its ion
    *  tail drawn from it (comet-ion-tail.ts) and the shot taken side-on to the tail. */
   comet?: string;
@@ -420,8 +423,10 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       wallS: 8,
       event: 'milestone-1',
       eventMetDays: 1731.2958,
+      impacts: 21,
+      planet: 'jupiter',
       source:
-        'Galileo End of Mission press kit: "the only observation platform with a direct view of the comet\'s impact area on Jupiter\'s far side"; the impacts ran 16-22 July 1994.',
+        'Galileo End of Mission press kit: "the only observation platform with a direct view of the comet\'s impact area on Jupiter\'s far side"; the impacts ran 16-22 July 1994. Fragments: NASA SVS 3636, "at least 21 discernable fragments"; JPL (2014): Galileo saw "fireballs that erupted from Jupiter\'s southern hemisphere".',
     },
     {
       metS: 2093.5507 * 86_400,

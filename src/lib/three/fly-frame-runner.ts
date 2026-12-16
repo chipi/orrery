@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { createBalloonView } from './fly-balloon-view';
 import { createMoonPassView } from './fly-moon-pass-view';
 import { createCometTail } from './fly-comet-tail';
+import { createImpactFlashes } from './fly-impact-flashes';
 import {
   beatSpan,
   beatStep,
@@ -412,6 +413,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   let balloonView: ReturnType<typeof createBalloonView> | null = null;
   let passView: ReturnType<typeof createMoonPassView> | null = null;
   let cometTail: ReturnType<typeof createCometTail> | null = null;
+  let impactFlashes: ReturnType<typeof createImpactFlashes> | null = null;
   let sunStar: ReturnType<typeof createSunStar> | null = null;
   let sunLight: THREE.PointLight | null = null;
   let sunLightBase: number | null = null;
@@ -2300,6 +2302,24 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           bridge.simDay,
         );
       }
+      // A beat's impacts on its planet (Shoemaker-Levy 9 on Jupiter, seen from Galileo).
+      if (frameBeat?.impacts && bridge.viewMode !== 'cislunar') {
+        impactFlashes ??= createImpactFlashes();
+        // Before arrival the destination mesh may stand in for a flyby body (Galileo at Ida):
+        // the planet is then drawn as a context planet.
+        const ctx = frameBeat.planet
+          ? helioHandles.contextPlanets.get(frameBeat.planet)
+          : undefined;
+        const planet = ctx?.visible ? ctx : helioHandles.destinationMesh;
+        const geo = planet.geometry as THREE.SphereGeometry;
+        impactFlashes.update(
+          frameBeat,
+          (bridge.simDay - bridge.arcTimeline.dep_day) * 86400,
+          planet,
+          geo.parameters?.radius ?? 1,
+          camera,
+        );
+      } else impactFlashes?.hide();
       const showDiagramLines =
         bridge.viewMode === 'cislunar' || !cleanFrame
           ? null

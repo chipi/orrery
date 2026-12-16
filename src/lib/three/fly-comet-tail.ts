@@ -18,17 +18,41 @@ export function createCometTail(scene: THREE.Scene) {
   head.name = 'comet-head';
   head.visible = false;
   scene.add(head);
-  // An ion tail glows blue: a bright core inside a wide soft sheath.
-  const glow = (opacity: number) =>
-    new THREE.MeshBasicMaterial({
-      color: 0x7fb8ff,
+  // An ion tail glows blue: a bright core inside a wide soft sheath. Both fade toward their edges
+  // (as the tube turns away from the view) and down the tail; a flat 12 % tube drew the sheath as
+  // a grey band with hard edges (iconic boards, 0.9.13).
+  const glow = (opacity: number, edge: number) =>
+    new THREE.ShaderMaterial({
+      uniforms: { color: { value: new THREE.Color(0x7fb8ff) }, opacity: { value: opacity } },
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec3 vView;
+        varying float vAlong;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vNormal = normalize(normalMatrix * normal);
+          vView = normalize(-mv.xyz);
+          vAlong = uv.x;
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        uniform vec3 color;
+        uniform float opacity;
+        varying vec3 vNormal;
+        varying vec3 vView;
+        varying float vAlong;
+        void main() {
+          float facing = abs(dot(normalize(vNormal), normalize(vView)));
+          float a = opacity * pow(facing, ${edge.toFixed(1)}) * (1.0 - 0.85 * smoothstep(0.0, 1.0, vAlong));
+          gl_FragColor = vec4(color, a);
+        }`,
       transparent: true,
-      opacity,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
+      side: THREE.DoubleSide,
     });
-  const coreMat = glow(0.7);
-  const sheathMat = glow(0.12);
+  const coreMat = glow(0.8, 1.5);
+  const sheathMat = glow(0.22, 3.0);
   let tail: THREE.Mesh | null = null;
   let sheath: THREE.Mesh | null = null;
   const tracks = new Map<string, CometTrack | 'loading'>();

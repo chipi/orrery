@@ -32,6 +32,22 @@ Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106
   `≈19:00` for an hour, the date alone for a day, "—" without a launch instant. A pre-launch event
   prints T−: Gemini 6A's pad shutdown is now at T−070:43 (12 December 1965, 14:54 UTC, NASA), not at
   the launch.
+- **/fly: the play bar numbers the events as the CAPCOM wall does** (operator 2026-12-16): one pip
+  per event of the one list, close ones grouped ("4–6"), NEXT ringed, a note hollow; ascent and
+  descent beats and flight-director stages stay as faint ticks. A note shows its text in a caption
+  as the film passes it, or on a click on its pip. On desktop HUD, CAP and 2D sit in the play bar,
+  above the launch and coast films that covered them at the top right.
+- **The CAPCOM wall's map keeps its numbered marks readable**: a group is a pill fitted to its
+  numbers instead of a disc that grew with them (Rosetta's covered half the map), groups merge until
+  none overlap, and no mark is drawn off the map's edge (Cassini, Dawn). Checked on 13 missions.
+- **/fly: Parker Solar Probe and Solar Orbiter fly on to their last event** (Parker's 22nd
+  perihelion, 2024-12-24; Solar Orbiter's first polar imaging, 2026-02-18) on JPL Horizons paths,
+  instead of stopping at their first perihelion with four events "after the film".
+- **The Lab's flight maps draw filled craft silhouettes in the filmstrip** (Saturn V roll pattern,
+  gold Kapton on the LM, a probe with its dish and wings, an aeroshell), and Get to Mars no longer
+  stacks ORBIT INSERTION on MARS or TRANS-MARS INJECTION on its path. A label above its dot takes
+  its leader under its last line.
+- **/fly: the coast HUD's (i) chips take a click again.**
 - **/fly: a quick SKIP holds the film until the cruise has linked its shaders**, so no program
   links in view after it.
 - **/fly: the Moon cruise no longer rebuilds its trajectory tubes every frame** (Apollo 11, phone

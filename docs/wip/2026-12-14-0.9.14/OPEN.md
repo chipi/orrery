@@ -125,18 +125,30 @@ Done: CI green on `8f9b1e90823` with the `fly-mobile-tabs` baselines (CAP); ADR-
 Triton after Neptune (4387.56 d, 4387.77 d since the migration).
 
 Still open to close it:
-1. The wall on touch screens during the coast act (desktop only today).
-2. The launch scene on a phone with the panels open: may overlap as the descent did. Not checked.
-3. The map looked at for 8 missions only; the rest not screenshotted.
-4. The Lab silhouettes: the richer set (round 3, 11 Apollo kinds, SVG mock in the scratchpad) lacks
-   `probe`, `probe-burn`, `aeroshell`, and is not in the app: the filmstrip draws the older line
-   icons (all 14 kinds). The three new ones are drawn (round 6 on the artifact page); the canvas
-   port waits for the operator's pick.
-5. Found 2026-12-16, not changed: the Lab's Mars flight map has colliding labels (ORBIT INSERTION
-   runs into MARS and MARS ORBIT; TRANS-MARS INJECTION sits on the path).
+1. Stale: the wall on touch screens over the coast was built in `97c280033bb` (HUD and CAP tabs
+   over the coast); guard `fly-launch.spec` "a phone opens the CAPCOM wall over the coast".
+2. Stale: the phone launch with a panel open keeps the compact frame (same commit); guard
+   `fly-launch.spec` "compact frame". It failed once on the new pips (a stage tick took the tap),
+   fixed in `26d8140d429`.
+3. Done 2026-12-16: the map swept on 13 more missions (Cassini, Juno, New Horizons, Rosetta, Dawn,
+   MESSENGER, Hayabusa2, Chandrayaan-3, Artemis I, Magellan, Ulysses, Hera, Psyche). Found and
+   fixed (`fd5d91021ca`): discs that grew with their text, groups overlapping, marks off the edge.
+   Not swept: JWST and Skylab 2 (SKIP opens their launch film; the wall comes with the coast),
+   OSIRIS-REx (its SKIP did not show within 90 s on the dev server; not looked into).
+4. Done 2026-12-16 (operator: "I agree with recommendations: fix it all"): the Lab filmstrip draws
+   the filled silhouettes, all 14 kinds (`src/lib/lab/filmstrip-icons.ts`, SVG images on the canvas,
+   the line icon until one decodes). Get to Mars: ORBIT INSERTION below MARS, MARS ORBIT on the
+   ring's left, TRANS-MARS INJECTION above and left of the path; a label above its dot takes its
+   leader under its last line (all six maps screenshotted). Found, not changed: Plan a Mission's
+   LAUNCH WINDOW sits on EARTH and OBERTH DEPARTURE's text on dot 1.
+5. Done 2026-12-16, round 6 option A: the play bar's numbered event pips (the wall's numbers, NEXT
+   ringed, notes hollow; beats and stages faint ticks), the note caption (as the film passes a
+   note, or on a click on its pip), and on desktop HUD, CAP and 2D in the play bar over the films.
+   Guards: `journey-markers.test.ts` (eventPct, eventPips, notePassed), `fly-event-pips.spec.ts`.
 
 Found on the way, not fixed:
-- The 2D toggle did not respond for STS-1 and JWST: cause found 2026-12-16. On a desktop the
+- Fixed 2026-12-16 (the toggles moved into the play bar, item 5 above). The 2D toggle did not
+  respond for STS-1 and JWST: On a desktop the
   page's toggle row (HUD, CAP, 2D; z-index 35) is under the launch and coast films (fixed, z 200)
   for the whole of both acts; the click hits the film's canvas, and keyboard focus still reaches
   the hidden buttons. Phones lift their tabs over the coast (z 202); desktops lift only the wall,

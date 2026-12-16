@@ -122,6 +122,28 @@ async function settledCrosshair(page: Page): Promise<{ x: number; y: number } | 
   return last;
 }
 
+/**
+ * The surface camera at rest: four reads 150 ms apart with the same radius, angles and focus (the
+ * face move eases over ~1.5 s; the old fixed waits were 3.5 s and 1.5 s).
+ */
+async function cameraAtRest(page: Page): Promise<void> {
+  const read = () =>
+    page.evaluate(() => {
+      const c = window.__surfaceSceneCamera?.();
+      return c ? [c.camR, c.camT, c.camP, ...c.focus] : null;
+    });
+  let last = await read();
+  let still = 0;
+  for (let i = 0; i < 60 && still < 3; i++) {
+    await page.waitForTimeout(150);
+    const now = await read();
+    const same = !!now && !!last && now.every((v, k) => Math.abs(v - last![k]) < 1e-6);
+    still = same ? still + 1 : 0;
+    last = now;
+  }
+  expect(still, 'the surface camera came to rest').toBe(3);
+}
+
 async function click(page: Page, isMobile: boolean, x: number, y: number): Promise<void> {
   if (isMobile) await page.touchscreen.tap(x, y);
   else await page.mouse.click(x, y);
@@ -165,7 +187,7 @@ for (const c of CASES) {
           ).__surfaceSceneFaceSite(id, rr),
         [c.id, r] as [string, number],
       );
-      await page.waitForTimeout(3500);
+      await cameraAtRest(page);
       if (await panelOpen(page)) await closePanel(page);
 
       // Empty ground: a canvas point at least 80 px from every tag, away from any HUD.
@@ -263,7 +285,7 @@ for (const c of CASES) {
       [c.lat, c.lon],
     );
     await expect(page.locator('.flat-patch canvas')).toBeVisible({ timeout: 15_000 });
-    await page.waitForTimeout(1500);
+    await cameraAtRest(page);
     if (await panelOpen(page)) await closePanel(page);
     const cv = (await page.locator('.flat-patch canvas').boundingBox())!;
     // The site is the view centre (a touch portrait, not a landscape phone, offsets it to 34 % of the height).

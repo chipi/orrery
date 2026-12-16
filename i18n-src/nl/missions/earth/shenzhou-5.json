@@ -10,13 +10,29 @@
   "first": "Chinas eerste bemande ruimtevlucht, gevlogen door Yang Liwei",
   "description": "Shenzhou 5 was Chinas eerste bemande ruimtevlucht. Yang Liwei, een 38-jarige luitenant-kolonel en voormalig gevechtspiloot, werd alleen gelanceerd met een Long March 2F vanuit Jiuquan op 2003-10-15 om 09:00 Chinese standaardtijd. Hij cirkelde 14 keer rond de aarde, vanaf de vijfde omloop in een cirkelbaan op 343 km hoogte, en landde in Binnen-Mongolië op 2003-10-16 (Chinese standaardtijd), na 21 uur en 23 minuten vliegen.",
   "events": {
-    "liftoff": {
-      "label": "LIFT-OFF",
-      "note": "Long March 2F vanuit Jiuquan om 09:00 Chinese standaardtijd, 2003-10-15."
-    },
-    "landing": {
-      "label": "LANDING",
-      "note": "Landt in Binnen-Mongolië op 2003-10-16 (Chinese standaardtijd) na 14 banen en 21 h 23 min."
-    }
+  "liftoff": {
+    "label": "LIFT-OFF",
+    "note": "Long March 2F vanuit Jiuquan om 09:00 Chinese standaardtijd, 2003-10-15."
+  },
+  "orbit-insert": {
+    "label": "BAANINSERTIE",
+    "note": "Na 587 seconden scheidt het ruimtevaartuig zich van de raket en komt het in een elliptische baan met een helling van 42,4°."
+  },
+  "module-separation": {
+    "label": "MODULESCHEIDING",
+    "note": "De module voor de atmosferische intrede scheidt zich van de orbitale module."
+  },
+  "retrofire": {
+    "label": "RETRO-ONTSTEKING",
+    "note": "De retroraketten ontbranden om de module voor de atmosferische intrede af te remmen voor haar afdaling."
+  },
+  "reentry": {
+    "label": "ATMOSFERISCHE INTREDE",
+    "note": "De module komt de atmosfeer binnen en de communicatie valt weg."
+  },
+  "landing": {
+    "label": "LANDING",
+    "note": "Landt in Binnen-Mongolië op 2003-10-16 (Chinese standaardtijd) na 14 banen en 21 h 23 min."
   }
+}
 }

@@ -16,13 +16,29 @@
   "first": "Challenger und ihre siebenköpfige Besatzung gingen 73 Sekunden nach dem Start verloren",
   "description": "STS-51-L war die 25. Mission des Space Shuttle und der 10. Flug der Challenger. Die Nutzlasten waren der Tracking and Data Relay Satellite TDRS-B und der Satellit Spartan-Halley; der Flug sollte sechs Tage in etwa 153 Seemeilen Höhe dauern. Die siebenköpfige Besatzung bestand aus Francis R. Scobee, Kommandant; Michael J. Smith, Pilot; Judith A. Resnik, Ellison S. Onizuka und Ronald E. McNair, Missionsspezialisten; S. Christa McAuliffe, Lehrerin im All (Teacher in Space); und Gregory B. Jarvis, Nutzlastspezialist. Nach drei Verschiebungen und einem Startabbruch gegenüber dem geplanten Termin 1986-01-22 hob die Challenger am 1986-01-28 um 11:38:00 EST (16:38:00 UTC) von Rampe B ab, bei einer Lufttemperatur von 36 °F (etwa 2 °C), 15 °F kälter als bei jedem früheren Start. Ein Gasleck durch die hintere Feldverbindung des rechten Feststoffraketenmotors schwächte den Außentank, und 73 Sekunden nach dem Start, bei Mach 1.92 und in 46.000 Fuß Höhe (etwa 14 km), brach das Fahrzeug auseinander. Die Besatzung kam ums Leben. Die Rogers-Kommission stellte fest, dass der Verlust durch das Versagen der Verbindung zwischen den beiden unteren Segmenten des rechten Feststoffraketenmotors verursacht wurde, das die Dichtungen zerstörte, die heiße Gase zurückhalten sollten, und dass es höchst unwahrscheinlich gewesen wäre, dass die Entscheidungsträger den Start genehmigt hätten, wenn sie alle Fakten gekannt hätten.",
   "events": {
-    "liftoff": {
-      "label": "START",
-      "note": "Challenger hebt am 28.01.1986 um 11:38:00 EST (16:38:00 UTC) von Startrampe 39B ab."
-    },
-    "vehicle-lost": {
-      "label": "FAHRZEUG VERLOREN",
-      "note": "73 Sekunden nach dem Start bricht das Fahrzeug bei Mach 1.92 und in 46.000 Fuß Höhe auseinander. Alle sieben Besatzungsmitglieder kommen ums Leben."
-    }
+  "liftoff": {
+    "label": "START",
+    "note": "Challenger hebt am 28.01.1986 um 11:38:00 EST (16:38:00 UTC) von Startrampe 39B ab."
+  },
+  "smoke-puff": {
+    "label": "RAUCH AN SRB-VERBINDUNG",
+    "note": "0,678 s nach dem Abheben tritt aus der hinteren Feldverbindung des rechten Boosters ein Stoß grauen Rauchs aus; acht weitere folgen bis 2,5 s."
+  },
+  "first-flame": {
+    "label": "FLAMME AN VERBINDUNG",
+    "note": "Bei 58,8 s zeigt sich an der hinteren Verbindung des rechten Boosters eine kleine Flamme; bis 59,3 s ist daraus eine gleichmäßige Fahne geworden."
+  },
+  "tank-breach": {
+    "label": "TANKBRUCH ERKENNBAR",
+    "note": "Bei 64,7 s ändert die Fahne abrupt Form und Farbe: das erste Anzeichen dafür, dass die Flamme den External Tank durchbrochen hat und sich mit austretendem Wasserstoff vermischt."
+  },
+  "go-throttle-up": {
+    "label": "GO BEI SCHUBERHÖHUNG",
+    "note": "Commander Scobee bestätigt gegenüber Houston: „Roger, GO bei Schuberhöhung.“"
+  },
+  "vehicle-lost": {
+    "label": "FAHRZEUG VERLOREN",
+    "note": "73 Sekunden nach dem Start bricht das Fahrzeug bei Mach 1.92 und in 46.000 Fuß Höhe auseinander. Alle sieben Besatzungsmitglieder kommen ums Leben."
   }
+}
 }

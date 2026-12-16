@@ -11,6 +11,18 @@
       "label": "LIFTOFF",
       "note": "Columbia lifts off from Pad 39A at 7:00:03 EST (12:00:03 UTC) on 1981-04-12."
     },
+    "oms-2": {
+      "label": "OMS-2 BURN",
+      "note": "Both OMS engines fire for the second manoeuvring burn. The right engine's pitch actuator froze midway; the burn went on."
+    },
+    "payload-bay-doors-open": {
+      "label": "BAY DOORS OPEN",
+      "note": "The crew opens the payload bay doors: missing and damaged tiles on the front of the OMS pods are plain to see."
+    },
+    "deorbit-burn": {
+      "label": "DEORBIT BURN",
+      "note": "The OMS fires to slow Columbia for reentry, steered by its backup actuator motor."
+    },
     "landing": {
       "label": "LANDING",
       "note": "Runway 23 at Edwards Air Force Base on 1981-04-14, 10:20:57 PST, after 36 orbits."

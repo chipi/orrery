@@ -2799,6 +2799,14 @@
     "why": "variant: entrata diretta in atmosfera",
     "tr": "8049268363"
   },
+  "entry|ko|missions/earth/shenzhou-5.json :: events.module-separation.note": {
+    "why": "귀환 모듈 is the standard Korean name for the re-entry module",
+    "tr": "729bfa3424"
+  },
+  "entry|ko|missions/earth/shenzhou-5.json :: events.retrofire.note": {
+    "why": "귀환 모듈 is the standard Korean name for the re-entry module",
+    "tr": "00105dbbb4"
+  },
   "entry|ko|science/life-in-space/vestibular-adaptation.json :: diagram_caption": {
     "why": "re-entry into 1 g is not atmospheric entry",
     "tr": "2636baa0df"
@@ -2814,6 +2822,14 @@
   "entry|ru|missions/earth/apollo9.json :: events.eva.note": {
     "why": "variant: аппарат возвращения (re-entry vehicle as a type name)",
     "tr": "be73744d0b"
+  },
+  "entry|ru|missions/earth/shenzhou-5.json :: events.module-separation.note": {
+    "why": "спускаемый аппарат is the standard Russian name for a re-entry (descent) capsule",
+    "tr": "8367e28c6f"
+  },
+  "entry|ru|missions/earth/shenzhou-5.json :: events.retrofire.note": {
+    "why": "спускаемый аппарат is the standard Russian name for a re-entry (descent) capsule",
+    "tr": "207204d364"
   },
   "entry|ru|missions/mars/mmx.json :: events.earth-return.note": {
     "why": "re-entry is an adjective of the capsule; omitted naturally",
@@ -2866,6 +2882,18 @@
   "entry|sr-Cyrl|science/life-in-space/vestibular-adaptation.json :: diagram_caption": {
     "why": "'re-entry into 1 g' is vestibular, not atmospheric entry",
     "tr": "059067f142"
+  },
+  "entry|zh-CN|missions/earth/shenzhou-5.json :: events.module-separation.note": {
+    "why": "返回舱 is the standard name of the Shenzhou re-entry capsule; 重返大气层 is the standard rendering of reentry",
+    "tr": "f1ef2f81ac"
+  },
+  "entry|zh-CN|missions/earth/shenzhou-5.json :: events.retrofire.note": {
+    "why": "返回舱 is the standard name of the Shenzhou re-entry capsule; 重返大气层 is the standard rendering of reentry",
+    "tr": "4278050972"
+  },
+  "entry|zh-CN|missions/earth/sts-1.json :: events.deorbit-burn.note": {
+    "why": "返回舱 is the standard name of the Shenzhou re-entry capsule; 重返大气层 is the standard rendering of reentry",
+    "tr": "3fc1832e41"
   },
   "entry|zh-CN|missions/mars/mmx.json :: events.earth-return.note": {
     "why": "variant: 返回舱 for re-entry capsule",
@@ -5059,6 +5087,10 @@
     "why": "payload shroud = neuskegel, the fairing named on its own as elsewhere on the site; no separate payload noun needed",
     "tr": "1369d0993c"
   },
+  "payload|nl|missions/earth/sts-1.json :: events.payload-bay-doors-open.note": {
+    "why": "laderuim is the standard Dutch name for the Shuttle payload bay",
+    "tr": "2176b81605"
+  },
   "payload|nl|missions/venus/magellan.json :: description": {
     "why": "variant: laadruim (payload bay, standard word); re-read 2026-11-06 after the fact-check fixes",
     "tr": "193a66a1ab"
@@ -5126,6 +5158,10 @@
   "payload|ru|missions/earth/skylab-1.json :: events.shroud-jettison.note": {
     "why": "payload shroud = головной обтекатель, the standard Russian term; no separate payload noun needed",
     "tr": "3122abef1e"
+  },
+  "payload|ru|missions/earth/sts-1.json :: events.payload-bay-doors-open.note": {
+    "why": "грузовой отсек is the standard Russian name for the Shuttle payload bay",
+    "tr": "d027ab98a2"
   },
   "payload|ru|missions/moon/blue-ghost-m1.json :: description": {
     "why": "read 2026-11-26: \"payload\" is part of the programme name \"Commercial Lunar Payload Services\", kept in English as in the IM-1 overlays",

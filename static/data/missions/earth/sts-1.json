@@ -54,20 +54,44 @@
   ],
   "flight": {
     "events": [
-      {
-        "id": "liftoff",
-        "met_days": 0,
-        "time_precision": "minute",
-        "kind": "note",
-        "severity": "nominal"
-      },
-      {
-        "id": "landing",
-        "met_days": 2.2645,
-        "time_precision": "minute",
-        "kind": "note",
-        "severity": "nominal"
-      }
-    ]
+  {
+    "id": "liftoff",
+    "met_days": 0,
+    "time_precision": "minute",
+    "kind": "note",
+    "severity": "nominal"
+  },
+  {
+    "id": "oms-2",
+    "met_days": 0.03058,
+    "time_precision": "minute",
+    "source": "https://archive.org/stream/48011357STS1OrbiterFinalMissionReport/48011357-STS-1-Orbiter-Final-Mission-Report_djvu.txt (STS-1 Orbiter Final Mission Report, NASA JSC; lift-off 102:12:00:03.9 G.m.t.): Table 2-III \"OMS-2 102:12:44:06\"; \"The 0MS-2 maneuver was performed in normal feed with 2 engines firing\"; \"The right pitch OMS actuator froze at the null position about midway through OMS-2\"",
+    "kind": "note",
+    "severity": "nominal"
+  },
+  {
+    "id": "payload-bay-doors-open",
+    "met_days": 0.071483,
+    "time_precision": "minute",
+    "source": "https://archive.org/stream/48011357STS1OrbiterFinalMissionReport/48011357-STS-1-Orbiter-Final-Mission-Report_djvu.txt (STS-1 Orbiter Final Mission Report, NASA JSC; lift-off 102:12:00:03.9 G.m.t.): \"opening of the payload bay doors at 102:13:43 G.m.t.\"; \"the missing and damaged diced tiles on the front of the OMS pods were readily apparent\"",
+    "kind": "note",
+    "severity": "warning"
+  },
+  {
+    "id": "deorbit-burn",
+    "met_days": 2.223265,
+    "time_precision": "minute",
+    "source": "https://archive.org/stream/48011357STS1OrbiterFinalMissionReport/48011357-STS-1-Orbiter-Final-Mission-Report_djvu.txt (STS-1 Orbiter Final Mission Report, NASA JSC; lift-off 102:12:00:03.9 G.m.t.): Table 2-III \"Deorbit 104:17:21:34\"; \"The deorbit maneuver, because of the gimbal actuator problem, was accomplished with the secondary gimbal actuator motor\"",
+    "kind": "note",
+    "severity": "nominal"
+  },
+  {
+    "id": "landing",
+    "met_days": 2.2645,
+    "time_precision": "minute",
+    "kind": "note",
+    "severity": "nominal"
+  }
+]
   }
 }

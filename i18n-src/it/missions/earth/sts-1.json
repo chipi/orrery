@@ -11,13 +11,25 @@
   "first": "Il primo volo di prova orbitale dello Space Shuttle, pilotato da due astronauti",
   "description": "STS-1 fu il primo volo di prova orbitale dello Space Shuttle. Il comandante John W. Young e il pilota Robert L. Crippen decollarono con il Columbia dal Launch Complex 39A del Kennedy Space Center il 1981-04-12 alle 7:00:03 EST (12:00:03 UTC), verso un’orbita a 166 miglia nautiche (circa 307 km) di quota, inclinata di 40.3 gradi. Il catalogo NSSDCA della NASA lo descrive come il primo volo di prova orbitale con equipaggio dello Space Transportation System, effettuato per verificare le prestazioni complessive del veicolo. In 54 ore, 20 minuti e 53 secondi l’equipaggio completò 37 rivoluzioni e atterrò sulla pista 23 della Edwards Air Force Base, in California, il 1981-04-14 alle 10:20:57 PST (18:20:57 UTC). I carichi utili erano strumenti: la Developmental Flight Instrumentation e il pallet ACIP registravano temperature, pressioni e accelerazioni. Il lancio e l’onda di sovrapressione dei booster a propellente solido fecero perdere all’orbiter 16 piastrelle e ne danneggiarono altre 148.",
   "events": {
-    "liftoff": {
-      "label": "DECOLLO",
-      "note": "Il Columbia decolla dalla rampa 39A il 1981-04-12 alle 7:00:03 EST (12:00:03 UTC)."
-    },
-    "landing": {
-      "label": "ATTERRAGGIO",
-      "note": "Pista 23 della Edwards Air Force Base, 14 aprile 1981, ore 10:20:57 PST, dopo 36 orbite."
-    }
+  "liftoff": {
+    "label": "DECOLLO",
+    "note": "Il Columbia decolla dalla rampa 39A il 1981-04-12 alle 7:00:03 EST (12:00:03 UTC)."
+  },
+  "oms-2": {
+    "label": "ACCENSIONE OMS-2",
+    "note": "Entrambi i motori OMS si accendono per la seconda accensione di manovra. L'attuatore di beccheggio del motore destro si blocca a metà corsa; l'accensione prosegue comunque."
+  },
+  "payload-bay-doors-open": {
+    "label": "PORTELLONI DELLA STIVA APERTI",
+    "note": "L'equipaggio apre i portelloni della stiva del carico utile: le piastrelle mancanti e danneggiate sulla parte anteriore dei pod OMS sono ben visibili."
+  },
+  "deorbit-burn": {
+    "label": "ACCENSIONE DI DEORBITAGGIO",
+    "note": "Il sistema OMS si accende per rallentare Columbia in vista dell'ingresso atmosferico, guidato dal suo motore attuatore di riserva."
+  },
+  "landing": {
+    "label": "ATTERRAGGIO",
+    "note": "Pista 23 della Edwards Air Force Base, 14 aprile 1981, ore 10:20:57 PST, dopo 36 orbite."
   }
+}
 }

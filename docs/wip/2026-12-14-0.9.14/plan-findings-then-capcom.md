@@ -139,6 +139,14 @@ Gate: unit tests for the module; `fly-visuals.spec.ts` desktop and mobile.
 5. C5: the landscape batch with a leg move, each spec read first.
 6. C6 done in the working tree: the Playwright install runs in the background during the build.
 7. C7: refresh the durations from the first run's reports.
+   **2026-12-16:** refreshed from run 49687393969 (7d603e7b3e0, 20 reports). Test time per
+   project: desktop 149.6 min, mobile 108.5, landscape 108.1. The old durations packed that run's
+   tests into legs of up to 22.7 / 21.6 / 20.6 min; the new ones into 18.7 / 18.1 / 18.0 (scored
+   on the same run, so optimistic). Leg wall clock on 8deb72918b8 was 22.5–33.7 min, setup and
+   build included (their share not measured). C1 and C3 left the longest leg about
+   where it was (34m45s on 85e039d7d01, 33m44s on 8deb72918b8); the packing set it.
+   C5 not started: desktop sets the wall clock, so landscape skips only pay with a leg moved to
+   desktop (20-job cap); each landscape spec to be read first.
 
 Gate: one docker-e2e run on the branch, watched to green.
 

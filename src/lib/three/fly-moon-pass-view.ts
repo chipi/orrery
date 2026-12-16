@@ -19,6 +19,10 @@ import { TEXTURE_2D } from './texture-canvas';
  *   the craft holding off it. Shaped as fly-rock draws it (Ceres round), coloured, not textured.
  *
  * Not to scale: the moon and the planet are framed for the shot.
+ *
+ * Enceladus carries its plume: jets of ice from the four "tiger stripe" fractures at its south
+ * pole (NASA, 2005-07-14 pass: "a huge cloud of water vapor over the area"), lit from behind.
+ * Its pole is turned to the upper left, on the limb, so the plume stands against space.
  */
 
 /** The share of a plunge beat's span at its moment: beatSpan puts a third of the span before it. */
@@ -70,6 +74,45 @@ function starfield(): THREE.Points {
 }
 
 /** A disc fading to nothing at its rim, so the burn-up glows round instead of drawing a square. */
+/** The plume: particles in four narrow jets off the south pole (local -y), denser near the surface,
+ *  out to PLUME_LENGTH moon radii. Positions are fixed; the moon's spin carries them. */
+const PLUME_LENGTH = 1.6;
+const ENCELADUS_POLE = new THREE.Vector3(-0.75, 0.62, 0.2).normalize();
+const POLE_TURN = new THREE.Quaternion().setFromUnitVectors(
+  new THREE.Vector3(0, -1, 0),
+  ENCELADUS_POLE,
+);
+function plume(map: THREE.Texture | null): THREE.Points {
+  const n = 6000;
+  const pos = new Float32Array(n * 3);
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  for (let i = 0; i < n; i++) {
+    const jet = i % 4;
+    // The stripes run roughly parallel near the pole: four sources along a short line.
+    const x0 = (jet - 1.5) * 0.18;
+    const h = Math.pow(rnd(), 1.8) * PLUME_LENGTH;
+    const spread = 0.06 + 0.32 * h;
+    pos[i * 3] = x0 + (rnd() - 0.5) * spread;
+    pos[i * 3 + 1] = -1 - h;
+    pos[i * 3 + 2] = (rnd() - 0.5) * spread;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  return new THREE.Points(
+    g,
+    new THREE.PointsMaterial({
+      map,
+      color: 0xcfe4ff,
+      size: 0.07,
+      transparent: true,
+      opacity: 0.2,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+}
+
 function softDisc(): THREE.Texture | null {
   if (typeof document === 'undefined') return null;
   const c = document.createElement('canvas');
@@ -121,6 +164,9 @@ export function createMoonPassView() {
   const moonSphere = moon.geometry;
   let moonShape = '';
   scene.add(planet, moon);
+  const enceladusPlume = plume(softDisc());
+  enceladusPlume.visible = false;
+  moon.add(enceladusPlume);
 
   // The burn-up of a plunge: a hot glow where the craft meets the clouds.
   const glow = new THREE.Sprite(
@@ -173,6 +219,7 @@ export function createMoonPassView() {
       camera.position.set(0, 0, 0);
       camera.lookAt(0, 0, -1);
       glow.visible = false;
+      enceladusPlume.visible = false;
       craftHolder.visible = true;
       craftHolder.rotation.set(0.3, f * 1.5, 0);
       const small =
@@ -229,6 +276,12 @@ export function createMoonPassView() {
         moon.scale.setScalar(1.9);
         moon.position.set(-1.1, -1.7, -7);
         moon.rotation.set(0.1, -0.6 + f * 0.25, 0);
+        if (shot.moon === 'enceladus') {
+          // The south pole on the upper-left limb, the plume against space; the moon turns
+          // about it.
+          moon.quaternion.setFromAxisAngle(ENCELADUS_POLE, f * 0.25).multiply(POLE_TURN);
+          enceladusPlume.visible = true;
+        }
         planet.scale.setScalar(shot.moon === 'phoebe' ? 2.5 : 9);
         planet.position.set(5, 2.6, shot.moon === 'phoebe' ? -160 : -60);
         planet.rotation.set(0.05, 0.4, 0);

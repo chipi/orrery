@@ -14,6 +14,20 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 
 Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106.
 
+### Added
+
+- **/fly: Galileo's Shoemaker-Levy 9 beat draws the impacts** on Jupiter's southern hemisphere:
+  21 fireballs (NASA SVS 3636, "at least 21 discernable fragments"), each fading into a dark scar.
+- **/fly: Enceladus' moon pass draws the south-pole plume** Cassini's beat names.
+- **/fly: Galileo's probe and Huygens leave their craft at the release beat**, drift off and stay
+  gone for the rest of the film (shown again when scrubbed back).
+- **/fly: 67P and Arrokoth have two lobes and a neck; Ryugu and Bennu an equatorial ridge** (ESA,
+  NASA), instead of one stretched rock for every small body.
+- **Sourced events for Shenzhou 5, STS-1 and Challenger** (11, in 14 locales): Shenzhou 5's orbit
+  insertion, module separation, retrofire and entry; STS-1's OMS-2, payload bay doors and
+  deorbit; Challenger's smoke puff, first flame, tank breach and "go at throttle up" (Rogers
+  Commission, NASA).
+
 ### Changed
 
 - **/fly: the CAPCOM wall** (UXD-059) replaces the events ticker, the communications panel and
@@ -60,6 +74,12 @@ Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106
   model). STS-1, phone profile: the launch's worst opening frame 633-750 ms, now 400-417.
 - **/fly: Vega 1's balloon and Voyager 1's narrow-angle camera link their shaders with the cruise**,
   not when the film reaches them.
+- **/fly: the moon-pass view links its shaders with the cruise**: built at its beat, it linked
+  5-8 programs in view (Cassini at Enceladus, Galileo at Io, Juno at Europa, Rosetta at 67P); now
+  0. Every act opening and the other beats measured 0 already.
+- **3D scenes on a software renderer (SwiftShader, llvmpipe) do not multisample** unless a tier
+  is chosen: /explore's multisampled scene target (0.9.12) drew 10 fps there, 30 without. It was
+  why the /explore e2e tests ran about 1.5x longer since 0.9.12.
 
 ### Fixed
 
@@ -77,6 +97,19 @@ Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106
 - **Image-based lighting on every 3D scene after the first:** the environment map was shared
   across WebGL contexts, so each /fly act after the cruise drew with none. High and cinematic
   quality only.
+- **/fly HUD: the ETA is the day of the ARRIVAL beside it**, not the film's end (Parker read
+  ARRIVAL 2018-11-05 beside its 22nd perihelion's day).
+- **/fly: a beat card's date counts its MET from the launch instant**: Cassini's Huygens release
+  read 2004-12-24, the day before.
+- **/fly: Rosetta's wake-up frames the craft** (it was a speck 10 million km from 67P), and its
+  third Earth pass shows the lit side it flew over (ESA), not a night disc.
+- **/fly: the comet tail's sheath glows and fades** instead of drawing a grey band with hard edges.
+- **Lab flight maps: labels clear the Sun's label, their dots and each other's leaders** (Plan a
+  deep-space mission, Leave the solar system, Apollo).
+- **Mission data corrected from the sources**: Hayabusa2's first surface images came from two
+  MINERVA-II1 rovers, not three (JAXA); Dawn's Ceres capture at 12:39 UTC (JPL); JUICE's Moon and
+  Earth passes at 750 and 6,840 km (ESA); Vega 1's balloon 46.5 hours; Vega 2 names the Soviet
+  Intercosmos; Apollo 11's touchdown at 102:45:39.9 GET, after the descent start (NASA SP-4029).
 
 ### Docs
 

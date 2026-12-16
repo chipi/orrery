@@ -36,6 +36,30 @@ Branch: `tech-debt/0.9.14`, from `origin/main` at `cb8b2c4e404`.
    on more missions) go in its screenshot round.
 5. Parker's path end; the Lab silhouettes (this branch, not a PR of their own).
 
+### Inventory (2026-12-16; operator: "fix 1-7, one by one", then "look into 9-14")
+
+1. OSIRIS-REx's SKIP not shown in 90 s on dev: not a defect, it shows within 5 s on the preview
+   build.
+2. Parker's HUD ETA beside ARRIVAL: `224fdf43baf`.
+3. The iconic boards: Rosetta's wake-up and Earth #3 `3fda0351dda`, comet tail `49e258e153e`, SL9
+   `7bd4ce9b19e`, Enceladus plume `b78fa7071c5`, probe releases `98cfeaba302`, small-body shapes
+   `ec311115d1a` (Itokawa not shaped).
+4. Beat card date: `9d4acff5b94`.
+5. Earth missions with two events or fewer: Shenzhou 5, STS-1, STS-51-L `6bb47009012`. Left: Vostok
+   4, Spectrum 1 and 2, Artemis III (no source with times, or not flown).
+6. Lab map labels: `4f9b9a3a118`.
+7. Data against sources: `c71a7ea3466`. Checked and left: Galileo probe 47.4 km/s, Dactyl, Juno's
+   Europa time, Apollo 11 LOI and MCC-2, JUICE 2026. Reported, not changed: Shenzhou 5 landing MET
+   0.8908 vs 0.8910 (06:23), STS-1 37 vs 36 revolutions, the `agency` "Roscosmos" on 26 Soviet
+   records (operator's decision).
+8. `LAUNCHES_BOT_TOKEN`: the operator's (Test and CI health).
+9. Mobile budget: 88.4 of 90 MB (`npm run build:mobile`, no source maps, EXIT=0).
+10. Act opens, SwiftShader, links in view: coast, deploy, docking, winged, the way home 0 each; the
+    moon-pass view 5-8 at Enceladus, Io, Europa, 67P, now 0 (`e121ceb1e6d`).
+11. /explore on CI: the multisampled scene target on a software renderer; fixed (Test and CI
+    health).
+12-14. Open.
+
 Done from the 2026-12-14 list: the gallery and Mars phase-marker retries (`3a83423ba87`,
 `73d4f48097c`); RFC-042 to its end (§5d, ADR-106's end-user simulation).
 
@@ -195,8 +219,16 @@ Found on the way, not fixed:
 
 - Regenerate-snapshots workflow: checkout fails, `LAUNCHES_BOT_TOKEN` refused. The operator renews
   it in the repo's Actions secrets; the launches bot uses the same secret.
-- /explore specs about 1.5x slower per test on CI since 0.9.12: time the same specs on local
-  `v0.9.11` and `v0.9.12` builds.
+- /explore specs slower on CI since 0.9.12 (docker-e2e 45645545789 at v0.9.11 against
+  49023278576 at v0.9.12): common tests 3,718 → 5,104 s (x1.37), per-test median x1.29; the
+  non-explore specs slowed x1.29 too, on the same runner image (20261111.635), and so did `npm ci`
+  (43-47 → 49-58 s) and the build (22-23 → 29-37 s). Local A/B (same machine, desktop-chromium,
+  five /explore specs, 48 tests): 195 s at v0.9.11, 295 s at v0.9.12 (x1.52, median per test
+  x1.54). Cause: the multisampled composer target (`createAaComposer`, 0.9.12). On SwiftShader
+  /explore drew 29-30 fps at v0.9.11 and 9-10 at v0.9.12; `low` (2 samples) 10, `minimal` (none)
+  34-36, the default tier with samples forced to 0 30-31. Fixed: a software renderer's auto tier
+  does not multisample (`forRenderer` in quality-tier.ts); /explore 31.7-32.7 fps after. An
+  explicit `?quality=` or saved choice still multisamples.
 - Retry-only tests, checked 2026-12-16 against the last 15 docker-e2e runs:
   - `explore-readability.spec.ts:144` (pin hover, desktop shard 5): on `8f9b1e90823` the label sat
     1.22 and 1.79 px lower on hover, `cy` only; not reproduced locally (15/15, 6x CPU throttle, the

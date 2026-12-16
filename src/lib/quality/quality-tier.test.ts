@@ -153,6 +153,23 @@ describe('resolveQualitySync', () => {
     withRenderer('ANGLE (Intel, Mesa Intel(R) Xe Graphics, OpenGL 4.6)');
     expect(resolveQualitySync().tier).toBe('medium');
   });
+
+  // 0.9.14: the multisampled scene target (0.9.12) took /explore on SwiftShader from about 30 fps
+  // to 10, and every /explore e2e test about 1.5x longer.
+  it('a software renderer does not multisample unless a tier is asked for', () => {
+    withRenderer('ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)');
+    expect(resolveQualitySync().msaaSamples).toBe(0);
+    localStorage.setItem('orrery.qualityDetected', 'medium');
+    expect(resolveQualitySync().msaaSamples).toBe(0);
+    expect(resolveQualitySync(new URL('https://x/explore?quality=low')).msaaSamples).toBe(2);
+    localStorage.setItem('orrery.qualityTier', 'high');
+    expect(resolveQualitySync().msaaSamples).toBe(4);
+  });
+
+  it('a hardware renderer keeps its tier multisampling', () => {
+    withRenderer('ANGLE (Intel, Mesa Intel(R) Xe Graphics, OpenGL 4.6)');
+    expect(resolveQualitySync().msaaSamples).toBe(4);
+  });
 });
 
 describe('resolveQualitySource', () => {

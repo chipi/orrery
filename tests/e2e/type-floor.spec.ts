@@ -346,31 +346,9 @@ const LAB_GOALS = [
 ];
 
 test.describe('converted Lab figures keep the floor (v0.9.13 Phase 1)', () => {
-  for (const goal of LAB_GOALS) {
-    test(`${goal}: figure DOM text is at least 11 px`, async ({ page }) => {
-      await page.goto(`${LOC}/lab?goal=${goal}`, { waitUntil: 'networkidle' });
-      const figs = page.locator('figure.ff');
-      await expect(figs.first()).toBeVisible({ timeout: 15_000 });
-      const found = await page.evaluate((floor) => {
-        const out: string[] = [];
-        let texts = 0;
-        for (const el of document.querySelectorAll('figure.ff, figure.ff *')) {
-          const own = [...el.childNodes].some(
-            (n) => n.nodeType === Node.TEXT_NODE && (n.textContent ?? '').trim(),
-          );
-          if (!own) continue;
-          texts += 1;
-          const px = parseFloat(getComputedStyle(el).fontSize);
-          if (px < floor - 0.01) out.push(`${el.className} ${px}px`);
-        }
-        return { out, texts };
-      }, FLOOR);
-      expect(found.texts, 'figure text nodes found').toBeGreaterThan(3);
-      expect(found.out).toEqual([]);
-    });
-  }
-
-  test('figure canvases never draw text under 11 px', async ({ page }) => {
+  // One load per goal for both checks (plan C4: the DOM check was a test of its own per goal,
+  // so every goal loaded twice).
+  test('figure DOM text and canvas text are at least 11 px on every goal', async ({ page }) => {
     test.setTimeout(25 * 20_000);
     await page.addInitScript((sels) => {
       const sizes: { sel: string; px: number; text: string }[] = [];
@@ -397,6 +375,22 @@ test.describe('converted Lab figures keep the floor (v0.9.13 Phase 1)', () => {
     for (const goal of LAB_GOALS) {
       await page.goto(`${LOC}/lab?goal=${goal}`, { waitUntil: 'networkidle' });
       await expect(page.locator('figure.ff').first()).toBeVisible({ timeout: 15_000 });
+      const dom = await page.evaluate((floor) => {
+        const out: string[] = [];
+        let texts = 0;
+        for (const el of document.querySelectorAll('figure.ff, figure.ff *')) {
+          const own = [...el.childNodes].some(
+            (n) => n.nodeType === Node.TEXT_NODE && (n.textContent ?? '').trim(),
+          );
+          if (!own) continue;
+          texts += 1;
+          const px = parseFloat(getComputedStyle(el).fontSize);
+          if (px < floor - 0.01) out.push(`${el.className} ${px}px`);
+        }
+        return { out, texts };
+      }, FLOOR);
+      expect.soft(dom.texts, `figure text nodes found on ${goal}`).toBeGreaterThan(3);
+      expect.soft(dom.out, `figure DOM text under ${FLOOR}px on ${goal}`).toEqual([]);
       await page.waitForTimeout(1500);
       const drawn = await page.evaluate(
         () =>
@@ -405,7 +399,7 @@ test.describe('converted Lab figures keep the floor (v0.9.13 Phase 1)', () => {
       );
       for (const d of drawn) seen.add(d.sel);
       const small = drawn.filter((d) => d.px < FLOOR - 0.01);
-      expect(small, `canvas text under ${FLOOR}px on ${goal}`).toEqual([]);
+      expect.soft(small, `canvas text under ${FLOOR}px on ${goal}`).toEqual([]);
     }
     expect([...seen]).toEqual(LAB_FIGURE_CANVASES);
   });

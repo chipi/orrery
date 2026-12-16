@@ -220,6 +220,10 @@ drawing work). Order is by what the wall depends on.
    `day`, a T-minus for `pre-launch`, "—" with no instant. The data rows: OTV and Salyut 7 rows to
    `day`, Gemini 6A's pad shutdown to `pre-launch` with its real offset, Apollo 1's rows without a
    launch time. validate-data: every new or edited event carries a source.
+   **2026-12-16: ADR-107 drafted, Proposed** (operator to accept). Found while writing it: three
+   layers, not two (the overlay's `flight_events` translates the structural text); 605 of 828
+   structural events duplicate an editorial one; 31 files read the structural list or the merge.
+   It proposes a negative `met_days` for pre-launch events instead of a `pre-launch` precision.
 2. **The other 124 missions' overlay events.** The audit covered the 51 Earth missions only; the
    Moon, Mars, outer-planet, L1/L2 and Sun missions' editorial events carry no source either. Same
    method per destination batch (sheet → science reviewer → fixes → retranslation → graded sample),

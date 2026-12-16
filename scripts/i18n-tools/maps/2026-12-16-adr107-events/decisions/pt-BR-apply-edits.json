@@ -1,8 +1,8 @@
 [
- {
-  "rel": "missions/ceres/dawn.json",
-  "at": "events.tli-or-tmi.label",
-  "old": "Partida de Vesta — espiral iônica rumo a Ceres",
-  "new": "Partida de Vesta — espiral de empuxo iônico rumo a Ceres"
- }
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "old": "Partida de Vesta — espiral iônica rumo a Ceres",
+    "new": "Partida de Vesta — espiral de empuxo iônico rumo a Ceres"
+  }
 ]

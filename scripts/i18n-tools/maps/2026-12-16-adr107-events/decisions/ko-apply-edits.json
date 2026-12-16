@@ -1,98 +1,98 @@
 [
- {
-  "rel": "missions/ceres/dawn.json",
-  "at": "events.tli-or-tmi.description",
-  "old": "2012-09-05 베스타를 떠났다. 이온 엔진이 2.5년 동안 나선을 바깥으로 넓히며 세레스로 향했다 — 두 천체 사이를 지속적인 저추력으로 이동한 최초의 행성 간 전이다. 이 궤도에 약 112 kg의 제논을 썼다.",
-  "new": "2012-09-05 베스타를 떠났다. 이온 엔진이 2.5년 동안 나선을 바깥으로 넓히며 세레스로 향했다 — 두 천체 사이를 지속적인 저추력으로 이동한 최초의 행성 간 전이다. 이 궤적에 약 112 kg의 제논을 썼다."
- },
- {
-  "rel": "missions/jupiter/galileo.json",
-  "at": "events.flyby-2.description",
-  "old": "1990-12-08 최근접 960 km. 두 차례 지구 플라이바이 가운데 첫 번째로, 두 번을 합쳐 목성에 닿을 만큼 궤도를 휘게 한다. Galileo는 생명 탐지 방법의 시험으로 지구의 분광 관측도 보냈다 — 우리 행성을 멀리서 보듯 분석한 것이다.",
-  "new": "1990-12-08 최근접 960 km. 두 차례 지구 플라이바이 가운데 첫 번째로, 두 번을 합쳐 목성에 닿을 만큼 궤적을 휘게 한다. Galileo는 생명 탐지 방법의 시험으로 지구의 분광 관측도 보냈다 — 우리 행성을 멀리서 보듯 분석한 것이다."
- },
- {
-  "rel": "missions/jupiter/galileo.json",
-  "at": "events.arrival.description",
-  "old": "Galileo의 대기 탐사체는 목성 도착 5개월 전인 1995-07-13에 분리되어, 거대 행성의 대기를 겨냥한 약간 다른 탄도 궤도에 올랐다. 탐사체에는 추진 장치가 없었다 — 도착 기하는 전적으로 분리 기동이 정했다.",
-  "new": "Galileo의 대기 탐사체는 목성 도착 5개월 전인 1995-07-13에 분리되어, 거대 행성의 대기를 겨냥한 약간 다른 탄도 궤적에 올랐다. 탐사체에는 추진 장치가 없었다 — 도착 기하는 전적으로 분리 기동이 정했다."
- },
- {
-  "rel": "missions/jupiter/juice.json",
-  "at": "events.flyby-4.description",
-  "old": "2029년 1월. 목성 직행 궤도에 들기 전 마지막 중력 보조 — 2031년 도착까지의 긴 순항에 필요한 마지막 약 5 km/s를 더한다.",
-  "new": "2029년 1월. 목성 직행 궤적에 오르기 전 마지막 중력 보조 — 2031년 도착까지의 긴 순항에 필요한 마지막 약 5 km/s를 더한다."
- },
- {
-  "rel": "missions/mars/curiosity.json",
-  "at": "events.tcm-2.description",
-  "old": "순항 중간의 정밀 조정 분사. 이 시점에서 Curiosity는 지구의 중력 우물을 벗어나 안정된 태양 중심 궤도를 따라간다.",
-  "new": "순항 중간의 정밀 조정 분사. 이 시점에서 Curiosity는 지구의 중력 우물을 벗어나 안정된 태양 중심 궤적를 따라간다."
- },
- {
-  "rel": "missions/mars/curiosity.json",
-  "at": "events.tcm-4.description",
-  "old": "화성 대기 진입 전 마지막 큰 궤도 미세 조정. EDL에는 대기 경계에서 1 km 미만의 조준 정확도가 필요하며, TCM-4가 이를 맞춘다.",
-  "new": "화성 대기 진입 전 마지막 큰 궤적 미세 조정. EDL에는 대기 경계에서 1 km 미만의 조준 정확도가 필요하며, TCM-4가 이를 맞춘다."
- },
- {
-  "rel": "missions/mercury/messenger.json",
-  "at": "events.flyby-6.description",
-  "old": "2009-09-29 최근접 228 km. 궤도 진입 전 마지막 플라이바이 — 궤도는 이제 17개월 뒤 수성 궤도 포획에 맞춰 조정되었다.",
-  "new": "2009-09-29 최근접 228 km. 궤도 진입 전 마지막 플라이바이 — 궤적은 이제 17개월 뒤 수성 궤도 포획에 맞춰 조정되었다."
- },
- {
-  "rel": "missions/moon/change5.json",
-  "at": "events.tei.description",
-  "old": "2020-12-12. 궤도선이 귀환 궤도를 따라 달 궤도를 떠났다.",
-  "new": "2020-12-12. 궤도선이 귀환 궤적을 따라 달 궤도를 떠났다."
- },
- {
-  "rel": "missions/moon/change6.json",
-  "at": "events.tei.description",
-  "old": "2024-06-21. 궤도선이 귀환 궤도를 따라 달 궤도를 떠났다.",
-  "new": "2024-06-21. 궤도선이 귀환 궤적을 따라 달 궤도를 떠났다."
- },
- {
-  "rel": "missions/moon/luna17.json",
-  "at": "events.tcm-1.description",
-  "old": "첫 궤도 정밀 조정.",
-  "new": "첫 궤적 정밀 조정."
- },
- {
-  "rel": "missions/moon/luna24.json",
-  "at": "events.tcm-1.description",
-  "old": "첫 궤도 정밀 조정.",
-  "new": "첫 궤적 정밀 조정."
- },
- {
-  "rel": "missions/moon/luna9.json",
-  "at": "events.tcm.description",
-  "old": "순항 중간의 궤도 미세 조정.",
-  "new": "순항 중간의 궤적 미세 조정."
- },
- {
-  "rel": "missions/neptune/voyager-2.json",
-  "at": "events.flyby-1.description",
-  "old": "1979-07-09 최근접 721,670 km. 유로파의 매끄러운 물 얼음 표면을 발견하고 가니메데의 밝은 지형과 어두운 지형을 처음으로 자세히 촬영했다. Voyager 1이 관측한 이오의 화산도 확인했다. 목성의 중력이 궤도를 바깥 토성 쪽으로 휘게 해 26개월 뒤 도착한다 — 이 임무가 거칠 세 번의 행성 중력 보조 가운데 첫 번째다.",
-  "new": "1979-07-09 최근접 721,670 km. 유로파의 매끄러운 물 얼음 표면을 발견하고 가니메데의 밝은 지형과 어두운 지형을 처음으로 자세히 촬영했다. Voyager 1이 관측한 이오의 화산도 확인했다. 목성의 중력이 궤적을 바깥 토성 쪽으로 휘게 해 26개월 뒤 도착한다 — 이 임무가 거칠 세 번의 행성 중력 보조 가운데 첫 번째다."
- },
- {
-  "rel": "missions/neptune/voyager-2.json",
-  "at": "events.flyby-3.description",
-  "old": "1986-01-24 최근접 81,500 km — 지금까지 천왕성을 찾은 유일한 탐사다. 이 행성의 98°라는 극단적인 자전축 기울기, 새 위성 10개, 기울어진 자기장을 밝혀냈다. Voyager 2는 고리 평면을 14.5 km/s로 가로질렀고, 이후 중력 새총 효과로 궤도를 약 50° 꺾어 3년 뒤 해왕성에 닿아야 했다.",
-  "new": "1986-01-24 최근접 81,500 km — 지금까지 천왕성을 찾은 유일한 탐사다. 이 행성의 98°라는 극단적인 자전축 기울기, 새 위성 10개, 기울어진 자기장을 밝혀냈다. Voyager 2는 고리 평면을 14.5 km/s로 가로질렀고, 이후 중력 새총 효과로 궤적을 약 50° 꺾어 3년 뒤 해왕성에 닿아야 했다."
- },
- {
-  "rel": "missions/psyche/psyche-mission.json",
-  "at": "events.tcm.description",
-  "old": "순항 중간의 궤도 정밀 조정. 이온 추진은 계속된다.",
-  "new": "순항 중간의 궤적 정밀 조정. 이온 추진은 계속된다."
- },
- {
-  "rel": "missions/ceres/dawn.json",
-  "at": "events.tli-or-tmi.label",
-  "old": "베스타 출발 — 세레스를 향한 이온 나선",
-  "new": "베스타 출발 — 세레스를 향한 이온 추력 나선"
- }
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.description",
+    "old": "2012-09-05 베스타를 떠났다. 이온 엔진이 2.5년 동안 나선을 바깥으로 넓히며 세레스로 향했다 — 두 천체 사이를 지속적인 저추력으로 이동한 최초의 행성 간 전이다. 이 궤도에 약 112 kg의 제논을 썼다.",
+    "new": "2012-09-05 베스타를 떠났다. 이온 엔진이 2.5년 동안 나선을 바깥으로 넓히며 세레스로 향했다 — 두 천체 사이를 지속적인 저추력으로 이동한 최초의 행성 간 전이다. 이 궤적에 약 112 kg의 제논을 썼다."
+  },
+  {
+    "rel": "missions/jupiter/galileo.json",
+    "at": "events.flyby-2.description",
+    "old": "1990-12-08 최근접 960 km. 두 차례 지구 플라이바이 가운데 첫 번째로, 두 번을 합쳐 목성에 닿을 만큼 궤도를 휘게 한다. Galileo는 생명 탐지 방법의 시험으로 지구의 분광 관측도 보냈다 — 우리 행성을 멀리서 보듯 분석한 것이다.",
+    "new": "1990-12-08 최근접 960 km. 두 차례 지구 플라이바이 가운데 첫 번째로, 두 번을 합쳐 목성에 닿을 만큼 궤적을 휘게 한다. Galileo는 생명 탐지 방법의 시험으로 지구의 분광 관측도 보냈다 — 우리 행성을 멀리서 보듯 분석한 것이다."
+  },
+  {
+    "rel": "missions/jupiter/galileo.json",
+    "at": "events.arrival.description",
+    "old": "Galileo의 대기 탐사체는 목성 도착 5개월 전인 1995-07-13에 분리되어, 거대 행성의 대기를 겨냥한 약간 다른 탄도 궤도에 올랐다. 탐사체에는 추진 장치가 없었다 — 도착 기하는 전적으로 분리 기동이 정했다.",
+    "new": "Galileo의 대기 탐사체는 목성 도착 5개월 전인 1995-07-13에 분리되어, 거대 행성의 대기를 겨냥한 약간 다른 탄도 궤적에 올랐다. 탐사체에는 추진 장치가 없었다 — 도착 기하는 전적으로 분리 기동이 정했다."
+  },
+  {
+    "rel": "missions/jupiter/juice.json",
+    "at": "events.flyby-4.description",
+    "old": "2029년 1월. 목성 직행 궤도에 들기 전 마지막 중력 보조 — 2031년 도착까지의 긴 순항에 필요한 마지막 약 5 km/s를 더한다.",
+    "new": "2029년 1월. 목성 직행 궤적에 오르기 전 마지막 중력 보조 — 2031년 도착까지의 긴 순항에 필요한 마지막 약 5 km/s를 더한다."
+  },
+  {
+    "rel": "missions/mars/curiosity.json",
+    "at": "events.tcm-2.description",
+    "old": "순항 중간의 정밀 조정 분사. 이 시점에서 Curiosity는 지구의 중력 우물을 벗어나 안정된 태양 중심 궤도를 따라간다.",
+    "new": "순항 중간의 정밀 조정 분사. 이 시점에서 Curiosity는 지구의 중력 우물을 벗어나 안정된 태양 중심 궤적를 따라간다."
+  },
+  {
+    "rel": "missions/mars/curiosity.json",
+    "at": "events.tcm-4.description",
+    "old": "화성 대기 진입 전 마지막 큰 궤도 미세 조정. EDL에는 대기 경계에서 1 km 미만의 조준 정확도가 필요하며, TCM-4가 이를 맞춘다.",
+    "new": "화성 대기 진입 전 마지막 큰 궤적 미세 조정. EDL에는 대기 경계에서 1 km 미만의 조준 정확도가 필요하며, TCM-4가 이를 맞춘다."
+  },
+  {
+    "rel": "missions/mercury/messenger.json",
+    "at": "events.flyby-6.description",
+    "old": "2009-09-29 최근접 228 km. 궤도 진입 전 마지막 플라이바이 — 궤도는 이제 17개월 뒤 수성 궤도 포획에 맞춰 조정되었다.",
+    "new": "2009-09-29 최근접 228 km. 궤도 진입 전 마지막 플라이바이 — 궤적은 이제 17개월 뒤 수성 궤도 포획에 맞춰 조정되었다."
+  },
+  {
+    "rel": "missions/moon/change5.json",
+    "at": "events.tei.description",
+    "old": "2020-12-12. 궤도선이 귀환 궤도를 따라 달 궤도를 떠났다.",
+    "new": "2020-12-12. 궤도선이 귀환 궤적을 따라 달 궤도를 떠났다."
+  },
+  {
+    "rel": "missions/moon/change6.json",
+    "at": "events.tei.description",
+    "old": "2024-06-21. 궤도선이 귀환 궤도를 따라 달 궤도를 떠났다.",
+    "new": "2024-06-21. 궤도선이 귀환 궤적을 따라 달 궤도를 떠났다."
+  },
+  {
+    "rel": "missions/moon/luna17.json",
+    "at": "events.tcm-1.description",
+    "old": "첫 궤도 정밀 조정.",
+    "new": "첫 궤적 정밀 조정."
+  },
+  {
+    "rel": "missions/moon/luna24.json",
+    "at": "events.tcm-1.description",
+    "old": "첫 궤도 정밀 조정.",
+    "new": "첫 궤적 정밀 조정."
+  },
+  {
+    "rel": "missions/moon/luna9.json",
+    "at": "events.tcm.description",
+    "old": "순항 중간의 궤도 미세 조정.",
+    "new": "순항 중간의 궤적 미세 조정."
+  },
+  {
+    "rel": "missions/neptune/voyager-2.json",
+    "at": "events.flyby-1.description",
+    "old": "1979-07-09 최근접 721,670 km. 유로파의 매끄러운 물 얼음 표면을 발견하고 가니메데의 밝은 지형과 어두운 지형을 처음으로 자세히 촬영했다. Voyager 1이 관측한 이오의 화산도 확인했다. 목성의 중력이 궤도를 바깥 토성 쪽으로 휘게 해 26개월 뒤 도착한다 — 이 임무가 거칠 세 번의 행성 중력 보조 가운데 첫 번째다.",
+    "new": "1979-07-09 최근접 721,670 km. 유로파의 매끄러운 물 얼음 표면을 발견하고 가니메데의 밝은 지형과 어두운 지형을 처음으로 자세히 촬영했다. Voyager 1이 관측한 이오의 화산도 확인했다. 목성의 중력이 궤적을 바깥 토성 쪽으로 휘게 해 26개월 뒤 도착한다 — 이 임무가 거칠 세 번의 행성 중력 보조 가운데 첫 번째다."
+  },
+  {
+    "rel": "missions/neptune/voyager-2.json",
+    "at": "events.flyby-3.description",
+    "old": "1986-01-24 최근접 81,500 km — 지금까지 천왕성을 찾은 유일한 탐사다. 이 행성의 98°라는 극단적인 자전축 기울기, 새 위성 10개, 기울어진 자기장을 밝혀냈다. Voyager 2는 고리 평면을 14.5 km/s로 가로질렀고, 이후 중력 새총 효과로 궤도를 약 50° 꺾어 3년 뒤 해왕성에 닿아야 했다.",
+    "new": "1986-01-24 최근접 81,500 km — 지금까지 천왕성을 찾은 유일한 탐사다. 이 행성의 98°라는 극단적인 자전축 기울기, 새 위성 10개, 기울어진 자기장을 밝혀냈다. Voyager 2는 고리 평면을 14.5 km/s로 가로질렀고, 이후 중력 새총 효과로 궤적을 약 50° 꺾어 3년 뒤 해왕성에 닿아야 했다."
+  },
+  {
+    "rel": "missions/psyche/psyche-mission.json",
+    "at": "events.tcm.description",
+    "old": "순항 중간의 궤도 정밀 조정. 이온 추진은 계속된다.",
+    "new": "순항 중간의 궤적 정밀 조정. 이온 추진은 계속된다."
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "old": "베스타 출발 — 세레스를 향한 이온 나선",
+    "new": "베스타 출발 — 세레스를 향한 이온 추력 나선"
+  }
 ]

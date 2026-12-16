@@ -1,25 +1,25 @@
 [
- {
-  "rel": "missions/saturn/cassini.json",
-  "at": "events.flyby-4.description",
-  "term": "trajectory",
-  "decision": "keep",
-  "why": "trajectory omitted naturally (gravity supplies the 2.5 km/s), as in ru, hi, ar"
- },
- {
-  "rel": "missions/ceres/dawn.json",
-  "at": "events.flyby.description",
-  "term": "thrust",
-  "decision": "keep",
-  "why": "variant: propulsione ionica (ion propulsion is the thrust source; correct for the sense)"
- },
- {
-  "rel": "missions/ceres/dawn.json",
-  "at": "events.tli-or-tmi.label",
-  "term": "thrust",
-  "decision": "change",
-  "find": "spirale ionica",
-  "replace": "spirale a spinta ionica",
-  "why": "ion-thrust spiral keeps the thrust, as ru, hi, ar"
- }
+  {
+    "rel": "missions/saturn/cassini.json",
+    "at": "events.flyby-4.description",
+    "term": "trajectory",
+    "decision": "keep",
+    "why": "trajectory omitted naturally (gravity supplies the 2.5 km/s), as in ru, hi, ar"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.flyby.description",
+    "term": "thrust",
+    "decision": "keep",
+    "why": "variant: propulsione ionica (ion propulsion is the thrust source; correct for the sense)"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "term": "thrust",
+    "decision": "change",
+    "find": "spirale ionica",
+    "replace": "spirale a spinta ionica",
+    "why": "ion-thrust spiral keeps the thrust, as ru, hi, ar"
+  }
 ]

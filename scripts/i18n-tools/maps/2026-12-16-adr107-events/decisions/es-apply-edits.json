@@ -1,8 +1,8 @@
 [
- {
-  "rel": "missions/ceres/dawn.json",
-  "at": "events.tli-or-tmi.label",
-  "old": "Salida de Vesta — espiral iónica hacia Ceres",
-  "new": "Salida de Vesta — espiral de empuje iónico hacia Ceres"
- }
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "old": "Salida de Vesta — espiral iónica hacia Ceres",
+    "new": "Salida de Vesta — espiral de empuje iónico hacia Ceres"
+  }
 ]

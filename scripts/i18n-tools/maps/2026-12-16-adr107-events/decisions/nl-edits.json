@@ -1,439 +1,439 @@
 [
- {
-  "rel": "missions/moon/chandrayaan3.json",
-  "at": "events.phasing-6.description",
-  "term": "orbit",
-  "decision": "keep",
-  "why": "stem gap: afdalingsbaan"
- },
- {
-  "rel": "missions/bennu/osiris-rex.json",
-  "at": "events.tcm.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/ceres/dawn.json",
-  "at": "events.arrival-1.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "chemische intredebrandstap",
-  "replace": "chemische baaninsertie-ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/mars/curiosity.json",
-  "at": "events.tcm-2.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "Verfijningsbrandstap",
-  "replace": "Verfijningsontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/mars/insight.json",
-  "at": "events.tcm-4.label",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/mars/mangalyaan.json",
-  "at": "events.tcm-4.label",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/mars/maven.json",
-  "at": "events.tcm-6.label",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/mars/mmx.json",
-  "at": "events.tcm-1.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "opruimbrandstap",
-  "replace": "opruimontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/mars/perseverance.json",
-  "at": "events.tcm-5.label",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/mars/tianwen1.json",
-  "at": "events.tcm-1.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "opruimbrandstap",
-  "replace": "opruimontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/mars/tianwen1.json",
-  "at": "events.tcm-4.label",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/mercury/mariner10.json",
-  "at": "events.tcm-1.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/mercury/mariner10.json",
-  "at": "events.tcm-3.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/apollo10.json",
-  "at": "events.tcm-1.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/apollo11.json",
-  "at": "events.tei.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "Brandstap",
-  "replace": "Ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/apollo12.json",
-  "at": "events.tcm-1.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "Brandstap",
-  "replace": "Ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/apollo14.json",
-  "at": "events.tcm-1.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "Brandstap",
-  "replace": "Ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/apollo14.json",
-  "at": "events.tcm-2.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/apollo14.json",
-  "at": "events.tcm-2.description",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/moon/apollo15.json",
-  "at": "events.tcm-1.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "Brandstap",
-  "replace": "Ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/apollo15.json",
-  "at": "events.tcm-2.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "Brandstap",
-  "replace": "Ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/apollo15.json",
-  "at": "events.tcm-2.description",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/moon/apollo16.json",
-  "at": "events.tcm-1.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "Brandstap",
-  "replace": "Ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/apollo17.json",
-  "at": "events.tei.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/apollo8.json",
-  "at": "events.tcm-1.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "Brandstap",
-  "replace": "Ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/chandrayaan3.json",
-  "at": "events.tli-or-tmi.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/chandrayaan3.json",
-  "at": "events.phasing-1.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/chandrayaan3.json",
-  "at": "events.phasing-2.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/chandrayaan3.json",
-  "at": "events.phasing-3.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "Derde verlagingsbrandstap",
-  "replace": "Derde verlagingsontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/chandrayaan3.json",
-  "at": "events.phasing-4.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "Laatste verlagingsbrandstap",
-  "replace": "Laatste verlagingsontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/change1.json",
-  "at": "events.edl-or-oi-2.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/change1.json",
-  "at": "events.edl-or-oi-3.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/luna17.json",
-  "at": "events.tli-or-tmi.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/luna24.json",
-  "at": "events.tli-or-tmi.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstap",
-  "replace": "ontsteking",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/moon/lunar-prospector.json",
-  "at": "events.tcm-1.description",
-  "term": "burn",
-  "decision": "change",
-  "find": "brandstappen",
-  "replace": "ontstekingen",
-  "why": "brandstap is not the binding; ontsteking"
- },
- {
-  "rel": "missions/jupiter/galileo.json",
-  "at": "events.milestone-2.description",
-  "term": "propellant",
-  "decision": "change",
-  "find": "drijfgas",
-  "replace": "drijfstof",
-  "why": "propellant is drijfstof, not drijfgas"
- },
- {
-  "rel": "missions/ceres/dawn.json",
-  "at": "events.tli-or-tmi.label",
-  "term": "thrust",
-  "decision": "keep",
-  "why": "natural omission: ionenspiraal (ion-thrust spiral)"
- },
- {
-  "rel": "missions/ceres/dawn.json",
-  "at": "events.arrival-1.label",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/ceres/dawn.json",
-  "at": "events.edl-or-oi.label",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/mars/hope-probe.json",
-  "at": "events.tcm-5.description",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/mars/mangalyaan.json",
-  "at": "events.tcm-4.description",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/mars/maven.json",
-  "at": "events.tcm-6.description",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/mars/tianwen1.json",
-  "at": "events.tcm-4.description",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/moon/apollo17.json",
-  "at": "events.tcm-2.description",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/moon/apollo8.json",
-  "at": "events.tcm-2.description",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/moon/change4.json",
-  "at": "events.tcm-4.description",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/moon/clementine.json",
-  "at": "events.tcm-3.description",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/moon/clementine.json",
-  "at": "events.edl-or-oi.label",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/moon/kaguya.json",
-  "at": "events.tcm-3.description",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/moon/lro.json",
-  "at": "events.tcm-5.description",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/moon/slim.json",
-  "at": "events.tcm-4.description",
-  "term": "orbit insertion",
-  "decision": "keep",
-  "why": "variant: intrede in een baan"
- },
- {
-  "rel": "missions/jupiter/pioneer-10.json",
-  "at": "events.milestone-1.description",
-  "term": "asteroid belt",
-  "decision": "keep",
-  "why": "variant: hoofdgordel van planetoïden"
- },
- {
-  "rel": "missions/didymos/hera.json",
-  "at": "events.launch.description",
-  "term": "binary star",
-  "decision": "keep",
-  "why": "different sense: binary asteroid system (dubbelsysteem)"
- }
+  {
+    "rel": "missions/moon/chandrayaan3.json",
+    "at": "events.phasing-6.description",
+    "term": "orbit",
+    "decision": "keep",
+    "why": "stem gap: afdalingsbaan"
+  },
+  {
+    "rel": "missions/bennu/osiris-rex.json",
+    "at": "events.tcm.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.arrival-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "chemische intredebrandstap",
+    "replace": "chemische baaninsertie-ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/mars/curiosity.json",
+    "at": "events.tcm-2.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Verfijningsbrandstap",
+    "replace": "Verfijningsontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/mars/insight.json",
+    "at": "events.tcm-4.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/mars/mangalyaan.json",
+    "at": "events.tcm-4.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/mars/maven.json",
+    "at": "events.tcm-6.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/mars/mmx.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "opruimbrandstap",
+    "replace": "opruimontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/mars/perseverance.json",
+    "at": "events.tcm-5.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/mars/tianwen1.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "opruimbrandstap",
+    "replace": "opruimontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/mars/tianwen1.json",
+    "at": "events.tcm-4.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/mercury/mariner10.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/mercury/mariner10.json",
+    "at": "events.tcm-3.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/apollo10.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/apollo11.json",
+    "at": "events.tei.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Brandstap",
+    "replace": "Ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/apollo12.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Brandstap",
+    "replace": "Ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/apollo14.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Brandstap",
+    "replace": "Ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/apollo14.json",
+    "at": "events.tcm-2.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/apollo14.json",
+    "at": "events.tcm-2.description",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/moon/apollo15.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Brandstap",
+    "replace": "Ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/apollo15.json",
+    "at": "events.tcm-2.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Brandstap",
+    "replace": "Ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/apollo15.json",
+    "at": "events.tcm-2.description",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/moon/apollo16.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Brandstap",
+    "replace": "Ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/apollo17.json",
+    "at": "events.tei.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/apollo8.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Brandstap",
+    "replace": "Ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/chandrayaan3.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/chandrayaan3.json",
+    "at": "events.phasing-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/chandrayaan3.json",
+    "at": "events.phasing-2.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/chandrayaan3.json",
+    "at": "events.phasing-3.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Derde verlagingsbrandstap",
+    "replace": "Derde verlagingsontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/chandrayaan3.json",
+    "at": "events.phasing-4.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Laatste verlagingsbrandstap",
+    "replace": "Laatste verlagingsontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/change1.json",
+    "at": "events.edl-or-oi-2.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/change1.json",
+    "at": "events.edl-or-oi-3.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/luna17.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/luna24.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstap",
+    "replace": "ontsteking",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/moon/lunar-prospector.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "brandstappen",
+    "replace": "ontstekingen",
+    "why": "brandstap is not the binding; ontsteking"
+  },
+  {
+    "rel": "missions/jupiter/galileo.json",
+    "at": "events.milestone-2.description",
+    "term": "propellant",
+    "decision": "change",
+    "find": "drijfgas",
+    "replace": "drijfstof",
+    "why": "propellant is drijfstof, not drijfgas"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "term": "thrust",
+    "decision": "keep",
+    "why": "natural omission: ionenspiraal (ion-thrust spiral)"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.arrival-1.label",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.edl-or-oi.label",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/mars/hope-probe.json",
+    "at": "events.tcm-5.description",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/mars/mangalyaan.json",
+    "at": "events.tcm-4.description",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/mars/maven.json",
+    "at": "events.tcm-6.description",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/mars/tianwen1.json",
+    "at": "events.tcm-4.description",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/moon/apollo17.json",
+    "at": "events.tcm-2.description",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/moon/apollo8.json",
+    "at": "events.tcm-2.description",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/moon/change4.json",
+    "at": "events.tcm-4.description",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/moon/clementine.json",
+    "at": "events.tcm-3.description",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/moon/clementine.json",
+    "at": "events.edl-or-oi.label",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/moon/kaguya.json",
+    "at": "events.tcm-3.description",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/moon/lro.json",
+    "at": "events.tcm-5.description",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/moon/slim.json",
+    "at": "events.tcm-4.description",
+    "term": "orbit insertion",
+    "decision": "keep",
+    "why": "variant: intrede in een baan"
+  },
+  {
+    "rel": "missions/jupiter/pioneer-10.json",
+    "at": "events.milestone-1.description",
+    "term": "asteroid belt",
+    "decision": "keep",
+    "why": "variant: hoofdgordel van planetoïden"
+  },
+  {
+    "rel": "missions/didymos/hera.json",
+    "at": "events.launch.description",
+    "term": "binary star",
+    "decision": "keep",
+    "why": "different sense: binary asteroid system (dubbelsysteem)"
+  }
 ]

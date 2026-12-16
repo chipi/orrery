@@ -6,49 +6,35 @@
   "type": "LANDER PRIVATO · SCHIANTATO",
   "first": "Il secondo tentativo di allunaggio di ispace, puntato su Mare Frigoris nell'estremo nord",
   "description": "Hakuto-R Missione 2, chiamata RESILIENCE, è stata la seconda missione lunare di ispace. È stata lanciata il 2025-01-15 sul Falcon 9 che portava anche il Blue Ghost di Firefly, ha percorso un trasferimento a bassa energia passando accanto alla Luna a circa 8400 km il 2025-02-14, è entrata in orbita lunare il 2025-05-06 e ha raggiunto un'orbita circolare di 100 km il 2025-05-28. Trasportava sei carichi utili, tra cui il micro-rover TENACIOUS da 5 kg di ispace-EUROPE. La discesa verso Mare Frigoris, 60.5 N, 4.6 W, è iniziata alle 18:10 UTC circa del 2025-06-05 e doveva concludersi alle 19:17 UTC. L'ultima telemetria è arrivata da 192 m sopra la superficie, con il lander più veloce del previsto, circa 1 min 45 s prima del contatto con il suolo previsto. ispace ha ricondotto la perdita al telemetro laser, lento nel fornire altitudini valide, così il lander non ha potuto rallentare abbastanza. LRO ha ripreso il punto d'impatto a 60.4445 N, 355.4120 E il 2025-06-11.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Falcon 9 in condivisione da LC-39A, 2025-01-15, 06:11 UTC.",
-      "type": "nominal"
+      "note": "Falcon 9 in condivisione da LC-39A, 2025-01-15, 06:11 UTC."
     },
-    {
-      "met": 1.56,
+    "tcm": {
       "label": "MANOVRA NELLO SPAZIO PROFONDO",
-      "note": "Un'accensione di 16 secondi il 2025-01-16, a 250000 km dalla Terra.",
-      "type": "info"
+      "note": "Un'accensione di 16 secondi il 2025-01-16, a 250000 km dalla Terra."
     },
-    {
-      "met": 30.7,
+    "phasing": {
       "label": "SORVOLO LUNARE",
-      "note": "Massimo avvicinamento a circa 8400 km il 2025-02-14, 22:43 UTC.",
-      "type": "info"
+      "note": "Massimo avvicinamento a circa 8400 km il 2025-02-14, 22:43 UTC."
     },
-    {
-      "met": 111.6,
+    "loi": {
       "label": "INSERIMENTO IN ORBITA LUNARE",
-      "note": "Un'accensione del motore principale di circa nove minuti il 2025-05-06, 20:41 UTC.",
-      "type": "nominal"
+      "note": "Un'accensione del motore principale di circa nove minuti il 2025-05-06, 20:41 UTC."
     },
-    {
-      "met": 133,
+    "arrival": {
       "label": "ORBITA CIRCOLARE DI 100 KM",
-      "note": "L'orbita finale, raggiunta il 2025-05-28.",
-      "type": "nominal"
+      "note": "L'orbita finale, raggiunta il 2025-05-28."
     },
-    {
-      "met": 140.5,
+    "descent-start": {
       "label": "DISCESA DA 100 KM",
-      "note": "2025-06-05, 18:10 UTC circa; una discesa di 66 minuti verso Mare Frigoris.",
-      "type": "nominal"
+      "note": "2025-06-05, 18:10 UTC circa; una discesa di 66 minuti verso Mare Frigoris."
     },
-    {
-      "met": 140.54,
+    "anomaly": {
       "label": "ULTIMA TELEMETRIA A 192 M",
-      "note": "Troppo veloce, circa 1 min 45 s prima del contatto con il suolo previsto; il telemetro laser è stato lento nel fornire altitudini valide.",
-      "type": "warning"
+      "note": "Troppo veloce, circa 1 min 45 s prima del contatto con il suolo previsto; il telemetro laser è stato lento nel fornire altitudini valide."
     }
-  ],
+  },
   "vehicle_stage": "secondo stadio del Falcon 9; rilasciato alle 07:44 UTC"
 }

@@ -69,34 +69,39 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Discovery from Complex 39B",
-        "description": "24 April 1990 at 12:33:51 UTC (114:12:33:50.99 GMT) from Launch Complex 39B. The first attempt, on 10 April, was stopped at T-4 minutes by an abnormal auxiliary power unit; the unit was replaced and the launch moved to 24 April."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "phasing",
         "met_days": 0.298,
-        "type": "phasing",
-        "label": "Circularization burn",
-        "description": "At 114:19:43:05 GMT a 33.5 ft/s (2 min 17 s) burn of the reaction control thrusters put Discovery in a 332 by 331 nautical mile orbit (about 615 by 613 km), higher than usual Shuttle flights."
+        "time_precision": "minute",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "anomaly",
         "met_days": 1.2944,
-        "type": "anomaly",
-        "label": "Solar array panel 2 will not deploy",
-        "description": "After the arm lifted Hubble out of the bay, solar array panel 2 failed to deploy on the first attempt, deployed partly on the second and fully on the third. Two spacewalkers waited in the airlock at 5.0 psia. The report gives no clock times for the attempts; they fall just before the release."
+        "time_precision": "minute",
+        "kind": "anomaly",
+        "severity": "warning"
       },
       {
+        "id": "separation",
         "met_days": 1.2944,
-        "type": "separation",
-        "label": "Hubble released from the arm",
-        "description": "Released from the robotic arm at 115:19:37:51 GMT, 25 April 1990, after the array deployed; the contingency spacewalk was cancelled. Two small thruster burns at 19:38:20 and 19:58:28 GMT moved Discovery away to stand by until the telescope's aperture door opened."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "earth-return",
         "met_days": 5.0528,
-        "type": "earth_return",
-        "label": "Landing at Edwards",
-        "description": "Main gear touched down at 119:13:49:56 GMT, 29 April 1990, on concrete runway 22 at Edwards Air Force Base, California, after a 291-second deorbit burn at 12:37:36 GMT; wheels stopped at 13:50:58."
+        "time_precision": "minute",
+        "kind": "earth_return",
+        "severity": "nominal"
       }
     ]
   }

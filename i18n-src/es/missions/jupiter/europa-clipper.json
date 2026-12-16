@@ -6,37 +6,31 @@
   "type": "ORBITADOR + MÚLTIPLES SOBREVUELOS · ACTIVA",
   "first": "Primera misión dedicada a caracterizar la habitabilidad de una luna helada; la nave más grande que la NASA ha lanzado jamás para una misión planetaria (6065 kg, paneles solares de 100 m²)",
   "description": "Europa Clipper viaja a Júpiter para estudiar Europa — una luna helada de 3121 km que se cree que alberga un océano global de agua líquida bajo una capa de hielo de 15-25 km, el entorno potencialmente habitable más accesible del sistema solar. Lanzada el 2024-10-14 en un Falcon Heavy con C3 de 41,7. Una asistencia gravitatoria de Marte en marzo de 2025 desvió la trayectoria hacia la Tierra; una asistencia gravitatoria terrestre en 2026-12 proporciona el último impulso hacia el exterior; llega a Júpiter el 2030-04-11 para la inserción orbital. El recorrido orbital realiza 49 sobrevuelos cercanos de Europa a lo largo de cuatro años — con pasos a 25 km de la superficie de Europa en los más cercanos —, diseñado para cartografiar la luna entera y a la vez limitar la dosis de radiación que recibe la nave en los brutales cinturones de radiación de Júpiter. Instrumentos: radar penetrador de hielo REASON, espectrómetro de masas MASPEX (toma muestras del material de la pluma, si lo hay), cámara térmica E-THEMIS (detecta géiseres activos), magnetómetro e instrumentos de plasma (confirman la profundidad del océano a partir de la respuesta magnética inducida).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Falcon Heavy desde Kennedy LC-39A.",
-      "type": "nominal"
+      "note": "Falcon Heavy desde Kennedy LC-39A."
     },
-    {
-      "met": 138,
+    "flyby-1": {
       "label": "ASISTENCIA GRAVITATORIA DE MARTE",
-      "note": "2025-03-01. Curva la trayectoria para un nuevo encuentro con la Tierra.",
-      "type": "info"
+      "note": "2025-03-01. Curva la trayectoria para un nuevo encuentro con la Tierra."
     },
-    {
-      "met": 780,
+    "flyby-2": {
       "label": "ASISTENCIA GRAVITATORIA TERRESTRE",
-      "note": "2026-12-03. Última aceleración de salida hacia Júpiter.",
-      "type": "info"
+      "note": "2026-12-03. Última aceleración de salida hacia Júpiter."
     },
-    {
-      "met": 2005,
+    "arrival": {
       "label": "APROXIMACIÓN A JÚPITER",
-      "note": "2030-04-11. Aproximación final para JOI.",
-      "type": "info"
+      "note": "2030-04-11. Aproximación final para JOI."
     },
-    {
-      "met": 2005.005,
+    "edl-or-oi": {
       "label": "INSERCIÓN EN ÓRBITA DE JÚPITER",
-      "note": "Encendido de inserción orbital. Siguen 49 sobrevuelos de Europa a lo largo de 4 años.",
-      "type": "info"
+      "note": "Encendido de inserción orbital. Siguen 49 sobrevuelos de Europa a lo largo de 4 años."
+    },
+    "tli-or-tmi": {
+      "label": "Salida de la Tierra",
+      "description": "La segunda etapa del Falcon Heavy sitúa a Clipper con un C3 de 41,7 km²/s² en una trayectoria de asistencia gravitatoria con Marte."
     }
-  ],
+  },
   "vehicle_stage": "segunda etapa del Falcon Heavy"
 }

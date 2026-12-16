@@ -6,59 +6,47 @@
   "type": "ORBITEUR · RÉALISÉE",
   "first": "Première mission asiatique vers Mars ; premier succès martien dès la première tentative",
   "description": "La mission Mars Orbiter Mission de l'ISRO a coûté 74 millions de dollars — moins que le budget du film Gravity (100 M$), et une fraction de MAVEN de la NASA (671 M$) qui est arrivé deux jours plus tôt. Construit en 18 mois en tant que démonstrateur technologique, Mangalyaan a réussi chaque objectif : injection trans-Mars, navigation en espace lointain, insertion en orbite martienne, et 8 ans de retour scientifique. L'Inde est devenue la quatrième agence spatiale à Mars et la première à réussir à sa première tentative.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "PSLV-XL (C25) depuis Sriharikota — un lanceur relativement petit nécessitant une boucle de rehaussement d'orbite.",
-      "type": "nominal"
+      "note": "PSLV-XL (C25) depuis Sriharikota — un lanceur relativement petit nécessitant une boucle de rehaussement d'orbite."
     },
-    {
-      "met": 1,
+    "perigee-burn-1": {
       "label": "ALLUMAGE AU PÉRIGÉE 1",
-      "note": "Première des six allumages de rehaussement d'orbite terrestre avant l'injection trans-Mars.",
-      "type": "nominal"
+      "note": "Première des six allumages de rehaussement d'orbite terrestre avant l'injection trans-Mars."
     },
-    {
-      "met": 25.43,
+    "tli-or-tmi": {
       "label": "INJECTION TRANS-MARS",
-      "note": "L'allumage final au périgée place le vaisseau sur la trajectoire de Mars.",
-      "type": "nominal"
+      "note": "L'allumage final au périgée place le vaisseau sur la trajectoire de Mars."
     },
-    {
-      "met": 324,
-      "label": "INSERTION EN ORBITE MARTIENNE",
-      "note": "Le moteur d'apogée liquide s'allume après ~10 mois d'inactivité — il fonctionne pendant 24 minutes pour réaliser la capture en orbite.",
-      "type": "nominal"
-    },
-    {
-      "met": 3300,
-      "label": "FIN DE MISSION",
-      "note": "Perte de contact en 2022-04 après l'épuisement du propergol et la décharge de la batterie sous sa limite de sécurité lors de longues éclipses (ISRO).",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "quatrième étage PS4 du PSLV",
-  "flight_events": [
-    {
-      "met": 50,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Première correction de croisière après l'injection vers Mars."
     },
-    {
-      "met": 97.62,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 150,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 250,
+    "tcm-4": {
       "label": "TCM-4 — dernier allumage avant l'insertion en orbite martienne",
       "description": "Visée d'approche finale avant l'insertion en orbite martienne."
+    },
+    "arrival": {
+      "label": "INSERTION EN ORBITE MARTIENNE",
+      "note": "Le moteur d'apogée liquide s'allume après ~10 mois d'inactivité — il fonctionne pendant 24 minutes pour réaliser la capture en orbite."
+    },
+    "mission-end": {
+      "label": "FIN DE MISSION",
+      "note": "Perte de contact en 2022-04 après l'épuisement du propergol et la décharge de la batterie sous sa limite de sécurité lors de longues éclipses (ISRO)."
+    },
+    "edl-or-oi": {
+      "label": "Insertion en orbite autour de Mars",
+      "description": "L'allumage de 24 minutes du moteur principal a placé Mangalyaan sur une orbite très elliptique de 421,7 × 76 994 km. La mission était prévue pour 6 mois, mais elle a fonctionné pendant environ 8 ans autour de Mars avant que le contact ne soit perdu en 2022."
     }
-  ]
+  },
+  "vehicle_stage": "quatrième étage PS4 du PSLV"
 }

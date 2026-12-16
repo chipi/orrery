@@ -6,12 +6,37 @@
   "type": "ROBOTIC SAMPLE RETURN · FLOWN",
   "first": "First robotic lunar sample return; first non-American lunar samples",
   "description": "Luna 16 was the Soviet Union's first successful robotic sample-return mission and the first non-crewed lunar return of any kind. After Apollo 11 brought home 22 kg of crewed samples in 1969, Luna 16 returned 101 grams of regolith from Mare Fecunditatis a year later — a fraction of Apollo's payload, but a profound proof-of-concept for the alternative architecture. The mission used a Proton-K booster and a direct return profile: descent to the surface, drill core, ascent stage launch, ballistic return capsule to Kazakhstan. The technique was reused for Luna 20 and Luna 24.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Proton-K from Baikonur 1970-09-12.", "type": "nominal" },
-    { "met": 0.005, "label": "TLI", "note": "Trans-lunar injection on the Blok-D upper stage.", "type": "nominal" },
-    { "met": 5, "label": "TCM", "note": "Mid-course correction during 4.5-day cruise.", "type": "info" },
-    { "met": 8, "label": "LANDING", "note": "Soft landing in Mare Fecunditatis 1970-09-20. Surface ops + drill core (101 g).", "type": "nominal" },
-    { "met": 9, "label": "SAMPLE RETURN", "note": "Capsule recovered in Kazakhstan 1970-09-24. First non-crewed lunar sample return.", "type": "nominal" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Proton-K from Baikonur 1970-09-12.",
+      "title": "Launch — Proton-K / Blok D",
+      "description": "Baikonur Cosmodrome, 1970-09-12. Luna 16 — first robotic lunar sample return. Launched 14 months after Apollo 11's crewed sample return demonstrated that the Soviet Luna program was a viable lower-risk alternative path."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "Trans-lunar injection on the Blok-D upper stage.",
+      "title": "Trans-lunar injection",
+      "description": "Blok D upper stage burn places Luna 16 on translunar trajectory."
+    },
+    "tcm": {
+      "label": "TCM",
+      "note": "Mid-course correction during 4.5-day cruise.",
+      "title": "Mid-course correction + lunar orbit insertion",
+      "description": "Approach burn + orbital capture into a 110-km circular lunar orbit."
+    },
+    "edl-or-oi": {
+      "label": "LANDING",
+      "note": "Soft landing in Mare Fecunditatis 1970-09-20. Surface ops + drill core (101 g).",
+      "title": "Lunar powered descent + sample collection — Mare Fecunditatis",
+      "description": "1970-09-20. Soft landing in the Sea of Fertility (0.51°S, 56.36°E). Extendable drill arm collected 101 g of regolith from a depth of ~35 cm — the first robotic sample return from another world."
+    },
+    "arrival": {
+      "label": "SAMPLE RETURN",
+      "note": "Capsule recovered in Kazakhstan 1970-09-24. First non-crewed lunar sample return.",
+      "title": "Ascent + Earth return — Kazakhstan",
+      "description": "Ascender lifted off 1970-09-21 with the sample capsule. Capsule re-entered Earth's atmosphere 1970-09-24, parachuted to landing in Kazakhstan. Samples scientifically analysed in the USSR + later partially exchanged with NASA for Apollo samples."
+    }
+  },
   "vehicle_stage": "Blok-D upper stage"
 }

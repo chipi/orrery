@@ -7,36 +7,27 @@
   "first": "Premier survol de Pluton et de ses lunes ; les images les plus nettes d'un monde de la ceinture de Kuiper",
   "dispatch": "New Horizons n'avait qu'une seule chance, et elle l'a saisie. Pas de mise en orbite, aucun moyen de ralentir — neuf ans et demi de voyage, le lancement depuis la Terre le plus rapide jamais enregistré, le tout convergeant vers quelques heures à Pluton, menées par une machine si lointaine que chaque commande mettait des heures à arriver. Elle a réussi son survol le 14 juillet 2015 et a renversé l'idée d'un monde mort : Pluton s'est révélé abriter des montagnes de glace d'eau, un vaste glacier en forme de cœur d'azote gelé encore lentement en mouvement, et une surface jeune et active qu'on n'aurait jamais crue possible pour un corps aussi petit et froid. Puis elle a poursuivi sa route vers Arrokoth, à 1,6 milliard de kilomètres au-delà de Pluton — le monde le plus lointain jamais vu de près — et elle continue encore.",
   "description": "Un sprint de neuf ans et demi après le lancement le plus rapide à ce jour : New Horizons a condensé des décennies d'attente en une seule journée de juillet 2015 — un monde passé d'un flou pixelisé à des montagnes de glace d'eau et des glaciers d'azote sur la région de Tombaugh, en forme de cœur, de Pluton. La sonde a ensuite survolé Arrokoth, reliant la mission au système solaire primordial.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Atlas V 551 quitte la Terre sur une trajectoire d'assistance gravitationnelle de Jupiter vers Pluton.",
-      "type": "nominal"
+      "note": "Atlas V 551 quitte la Terre sur une trajectoire d'assistance gravitationnelle de Jupiter vers Pluton."
     },
-    {
-      "met": 3463,
-      "label": "SURVOL DE PLUTON",
-      "note": "Passage au plus près de Pluton ; l'imagerie à haut débit et les données plasma inondent la Terre.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "STAR 48B (troisième étage)",
-  "flight_events": [
-    {
-      "met": 405,
+    "flyby-1": {
       "label": "Jupiter — assistance gravitationnelle",
       "description": "Approche minimale de 2,3 millions de km de Jupiter le 2007-02-28. La rencontre sert à tester les instruments et à gagner environ 4 km/s de vitesse héliocentrique, ce qui raccourcit la croisière vers Pluton d'environ trois ans. En prime : une cartographie atmosphérique détaillée, le volcanisme d'Io et les premières images de la Petite Tache rouge, jusque-là jamais observée."
     },
-    {
-      "met": 3140.2944,
+    "milestone": {
       "label": "À travers l'orbite de Neptune",
       "description": "2014-08-26, 02:04 UTC (10:04 pm EDT le 25 août). New Horizons a franchi l'orbite de Neptune environ 25 ans après le passage au plus près de Voyager 2 de la planète le 1989-08-25, à la même date du calendrier en heure de la côte est des États-Unis."
     },
-    {
-      "met": 4730,
+    "flyby-2": {
+      "label": "SURVOL DE PLUTON",
+      "note": "Passage au plus près de Pluton ; l'imagerie à haut débit et les données plasma inondent la Terre."
+    },
+    "flyby-3": {
       "label": "Arrokoth (2014 MU69) — survol dans la ceinture de Kuiper",
       "description": "Approche minimale de 3 538 km d'Arrokoth le 2019-01-01 — le survol le plus lointain jamais tenté à l'époque (43 au du Soleil). Sa structure de binaire de contact, deux lobes à peu près sphériques reliés par un col étroit, a conforté les modèles d'accrétion douce de la formation des planétésimaux aux débuts du Système solaire. La cible avait été trouvée par le télescope spatial Hubble en 2014, précisément pour donner à New Horizons un objectif après Pluton."
     }
-  ]
+  },
+  "vehicle_stage": "STAR 48B (troisième étage)"
 }

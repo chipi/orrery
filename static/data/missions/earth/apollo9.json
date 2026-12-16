@@ -51,5 +51,63 @@
       "id": "lc-39a",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "csm-lm-extraction",
+        "met_days": 0.13,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "eva",
+        "met_days": 3.041,
+        "time_precision": "minute",
+        "source": "SP-4029 Apollo 9 summary (EVA GET 72:59:02); the first 4.5 row is the EVA",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "lm-separation",
+        "met_days": 3.8608,
+        "time_precision": "minute",
+        "source": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_09a_Summary.htm (undock GET 92:39:36)",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "rendezvous-redock",
+        "met_days": 4.1267,
+        "time_precision": "minute",
+        "source": "SP-4029 Apollo 9 summary (redock GET 99:02:26); the second 4.5 row",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "lm-jettison",
+        "met_days": 4.2241,
+        "time_precision": "minute",
+        "source": "SP-4029 Apollo 9 summary (ascent stage jettison GET 101:22:45)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "splashdown",
+        "met_days": 10.0006,
+        "time_precision": "minute",
+        "source": "SP-4029 Apollo 9 summary (splashdown 17:00:54 UTC)",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

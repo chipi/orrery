@@ -42,5 +42,30 @@
       "id": "titan-ii-glv",
       "role": "launcher"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "orbit-maneuver",
+        "met_days": 0.06,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "splashdown",
+        "met_days": 0.2,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

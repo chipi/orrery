@@ -60,34 +60,39 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch from Kourou",
-        "description": "11 February 2015 at 13:40 UTC (10:40 local), Vega flight VV04 from French Guiana."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "separation",
         "met_days": 0.0125,
-        "type": "separation",
-        "label": "IXV separates",
-        "description": "About 18 minutes after liftoff at about 340 km, on a suborbital path."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "phasing",
         "met_days": 0.0222,
-        "type": "phasing",
-        "label": "Highest point",
-        "description": "About 32 minutes after liftoff the vehicle peaked at about 412 km."
+        "time_precision": "minute",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 0.0444,
-        "type": "edl_or_oi",
-        "label": "Entry into Earth's atmosphere",
-        "description": "About 64 minutes in, at 120 km and 7.5 km/s, with surface temperatures near 1,700 C."
+        "time_precision": "minute",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 0.0694,
-        "type": "arrival",
-        "label": "Splashdown",
-        "description": "About 100 minutes after launch IXV came down under parachutes in the Pacific, west of the Galapagos, and was recovered by the ship Nos Aries."
+        "time_precision": "minute",
+        "kind": "arrival",
+        "severity": "nominal"
       }
     ]
   }

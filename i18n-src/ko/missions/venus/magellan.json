@@ -6,55 +6,47 @@
   "type": "궤도선 · 비행 완료",
   "first": "금성의 가장 완전한 레이더 지도 — 표면의 98%를 ~120m 해상도로 촬영; Space Shuttle에서 발사된 첫 번째 행성 우주선",
   "description": "Magellan은 금성을 구름으로 뒤덮인 특징 없는 원판에서 지도화된 행성으로 변모시켰다. 1989-05-04 Shuttle Atlantis의 페이로드 베이에서 발사되었으며 — Shuttle을 탄 첫 번째 행성 탐사선 — 긴 Type-IV 궤적(1.5 태양 공전)을 통해 1990-08-10 금성에 도착했다. 3개의 지도 작성 사이클에 걸쳐 합성 개구 레이더는 금성 표면의 98%를 ~120m 해상도로 촬영하여 테세라 고지, 코로나, 팬케이크 돔, 그리고 젊고 화산 활동으로 새로 덮인 표면을 드러냈다. 임무는 1994-10-13 Termination Experiment에서 종료되었으며 — 행성 탐사선의 계획된 제어된 대기권 진입이었다.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "발사",
-      "note": "STS-30 / Atlantis, Kennedy LC-39B에서 발사; Shuttle 베이에서 IUS 분리.",
-      "type": "nominal"
+      "note": "STS-30 / Atlantis, Kennedy LC-39B에서 발사; Shuttle 베이에서 IUS 분리."
     },
-    {
-      "met": 60,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "첫 번째 중간 궤도 수정.",
-      "type": "nominal"
+      "note": "첫 번째 중간 궤도 수정."
     },
-    {
-      "met": 455,
-      "label": "TCM-4",
-      "note": "금성 궤도 진입 전 최종 미세 조정.",
-      "type": "nominal"
-    },
-    {
-      "met": 463,
-      "label": "VOI",
-      "note": "고체 모터 분사로 294 × 8543 km, 85.5° 극궤도 진입.",
-      "type": "info"
-    },
-    {
-      "met": 950,
-      "label": "지도 작성 사이클 1 완료",
-      "note": "첫 번째 완전 통과 — ~120m 해상도에서 84% 표면 커버리지.",
-      "type": "info"
-    },
-    {
-      "met": 1988,
-      "label": "종료 실험",
-      "note": "1994-10-13. 근점을 대기권으로 강하 — 행성 우주선의 계획된 진입.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "관성 상단 Inertial Upper Stage (IUS)",
-  "flight_events": [
-    {
-      "met": 175,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "순항 중간 정밀 조정."
     },
-    {
-      "met": 325,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "접근 단계 미세 조정."
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "note": "금성 궤도 진입 전 최종 미세 조정."
+    },
+    "arrival": {
+      "label": "VOI",
+      "note": "고체 모터 분사로 294 × 8543 km, 85.5° 극궤도 진입."
+    },
+    "mapping-cycle-1-complete": {
+      "label": "지도 작성 사이클 1 완료",
+      "note": "첫 번째 완전 통과 — ~120m 해상도에서 84% 표면 커버리지."
+    },
+    "anomaly": {
+      "label": "종료 실험",
+      "note": "1994-10-13. 근점을 대기권으로 강하 — 행성 우주선의 계획된 진입."
+    },
+    "tli-or-tmi": {
+      "label": "금성 전이 분사",
+      "description": "IUS 고체 로켓 연소로 Magellan은 IV형 궤적에 놓이게 되며, 금성 도달 전 태양 공전 1.5회에 해당하는 이 특이한 장기간 비행 궤적은 IUS의 제한된 에너지와 챌린저 호 사고 이후 셔틀 발사 일정의 발사 기간 제약에 의해 결정되었다."
+    },
+    "edl-or-oi": {
+      "label": "금성 궤도 진입",
+      "description": "고체 로켓 금성 궤도 진입(VOI) 연소로 Magellan은 294 × 8543 km, 궤도 경사각 85.5°의 매우 긴 타원 극궤도에 놓였다. 궤도를 낮춘 세 차례의 관측 주기와 공기 제동 단계를 거치며, Magellan의 합성개구레이더는 약 120 m 해상도로 금성 표면의 98%를 지도로 만들었다. 이는 지금까지 수행된 행성 레이더 탐사 가운데 가장 완전한 것이다. 이 탐사로 테세라 고지대, 코로나, 팬케이크 돔이 지도에 담겼고, 충돌 크레이터가 상대적으로 드물다는 점도 확인되었다(전 지구적 화산 활동으로 표면이 다시 덮인 젊은 표면)."
     }
-  ]
+  },
+  "vehicle_stage": "관성 상단 Inertial Upper Stage (IUS)"
 }

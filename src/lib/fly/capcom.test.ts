@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
@@ -16,6 +16,7 @@ import {
 } from './capcom';
 import { mergeFlightEvents } from '$lib/mission-event-merge';
 import type { MissionEvent } from '$types/mission';
+import { readMissionFile } from '$lib/test-helpers/mission-file';
 
 const ev = (met: number, type: MissionEvent['type'] = 'info'): MissionEvent => ({
   met,
@@ -112,7 +113,6 @@ describe('pastEvents', () => {
 
 describe('every mission file', () => {
   const BASE = resolve(process.cwd(), 'static/data/missions');
-  const OVERLAY = resolve(process.cwd(), 'i18n-src/en-US/missions');
   const files = readdirSync(BASE, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .flatMap((d) =>
@@ -127,10 +127,8 @@ describe('every mission file', () => {
 
   it('numbers each merged list 1..n in MET order, and walks NEXT forward one event at a time', () => {
     for (const f of files) {
-      const base = JSON.parse(readFileSync(resolve(BASE, f), 'utf-8'));
-      const ovPath = resolve(OVERLAY, f);
-      const overlay = existsSync(ovPath) ? JSON.parse(readFileSync(ovPath, 'utf-8')) : {};
-      const merged = mergeFlightEvents(overlay.events, base.flight?.events);
+      const m = readMissionFile(resolve(BASE, f));
+      const merged = mergeFlightEvents(m.events, m.flight?.events);
       const mets = merged.map((e) => e.met);
       expect(mets, f).toEqual([...mets].sort((a, b) => a - b));
       const film = Math.max(0, ...mets);

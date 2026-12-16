@@ -11,24 +11,18 @@
   "type": "ÓRBITA TERRESTRE TRIPULADA · CANCELADA",
   "first": "Incêndio fatal na plataforma em 1967-01-27 matou Grissom + White + Chaffee",
   "description": "Apollo 1 foi o primeiro voo tripulado planejado do CSM Apollo Block I, originalmente designado AS-204 e programado para lançar em 1967-02-21 do LC-34. Durante um teste de rotina 'plugs-out' em 1967-01-27 às 18:31 EST, com a tripulação selada dentro da cabine pressurizada de oxigênio puro, um incêndio repentino se acendeu na baia de equipamentos inferior — provavelmente um arco elétrico em um fio isolado com Teflon através de cobre prateado que foi danificado durante a instalação. A pressão da cabine subiu para 29 psi em 15 segundos; a escotilha de abertura interna não pôde ser desselada contra o diferencial de pressão. Gus Grissom, Ed White e Roger Chaffee morreram por asfixia em segundos. A investigação levou a uma redesenho completo Block I → Block II + a escotilha unificada mais segura abrindo para fora + materiais de cabine não inflamáveis + atmosfera de cabine rica em nitrogênio antes do lançamento. A designação oficial de Apollo 1 foi atribuída postumamente para honrar a tripulação. As missões Apollo subsequentes (CSM-101 até CSM-114) voaram o hardware Block II que esse redesenho produziu.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "pad-fire": {
       "label": "INCÊNDIO NA PLATAFORMA",
-      "note": "Teste de desconexão de plugues 27 jan 1967 18:31 EST. Incêndio fulminante em cabine pressuriz­ada com O₂ puro; pressão da cabine atingiu 29 psi em 15 s.",
-      "type": "warning"
+      "note": "Teste de desconexão de plugues 27 jan 1967 18:31 EST. Incêndio fulminante em cabine pressuriz­ada com O₂ puro; pressão da cabine atingiu 29 psi em 15 s."
     },
-    {
-      "met": 0.00017,
+    "crew-lost": {
       "label": "TRIPULAÇÃO PERDIDA",
-      "note": "Grissom + White + Chaffee morrem asfixiados. Escotilha não pôde ser aberta contra diferencial de pressão.",
-      "type": "warning"
+      "note": "Grissom + White + Chaffee morrem asfixiados. Escotilha não pôde ser aberta contra diferencial de pressão."
     },
-    {
-      "met": 25,
+    "program-pause": {
       "label": "PROGRAMA SUSPENSO",
-      "note": "A data prevista para o lançamento passa. Os voos tripulados do Apollo só são retomados com a Apollo 7, em outubro de 1968, 20 meses após o incêndio.",
-      "type": "info"
+      "note": "A data prevista para o lançamento passa. Os voos tripulados do Apollo só são retomados com a Apollo 7, em outubro de 1968, 20 meses após o incêndio."
     }
-  ]
+  }
 }

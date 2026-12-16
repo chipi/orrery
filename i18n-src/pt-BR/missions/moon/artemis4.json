@@ -6,61 +6,43 @@
   "type": "LANDER TRIPULADO · PLANEJADA",
   "first": "Primeiro pouso lunar tripulado desde a Apollo 17 (1972)",
   "description": "Desde a mudança de plano da NASA em fevereiro de 2026, a Artemis IV é a missão que devolve pessoas à superfície lunar — o primeiro pouso tripulado desde a Apollo 17, em 1972, e o primeiro pouso tripulado perto do polo sul. O SLS, em seu último voo com o estágio superior provisório, lança a Orion com quatro tripulantes rumo à Lua. Em órbita lunar, eles encontram um módulo de pouso comercial — a Starship da SpaceX ou o Blue Moon da Blue Origin, a ser escolhido após os testes de acoplamento da Artemis III — e dois astronautas descem à região polar sul para cerca de uma semana de trabalho na superfície, enquanto dois permanecem a bordo da Orion. O polo sul é o alvo porque suas crateras permanentemente sombreadas guardam gelo de água, que missões futuras poderão transformar em água potável, oxigênio e propelente. A NASA identificou nove regiões candidatas ao pouso. Previsto para o início de 2028; a tripulação ainda não foi nomeada.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO SLS",
-      "note": "Orion é lançado do KSC LC-39B com tripulação de 4 pessoas.",
-      "type": "nominal"
+      "note": "Orion é lançado do KSC LC-39B com tripulação de 4 pessoas."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Injeção translunar.",
-      "type": "nominal"
+      "note": "Injeção translunar."
     },
-    {
-      "met": 4,
-      "label": "CHEGADA DO NRHO",
-      "note": "A Orion chega a uma órbita lunar alta e encontra o módulo de pouso à espera.",
-      "type": "nominal"
-    },
-    {
-      "met": 5,
-      "label": "DESCIDA",
-      "note": "Transferência de 2 tripulantes para o módulo de pouso; descida motorizada ao polo sul lunar.",
-      "type": "info"
-    },
-    {
-      "met": 12,
-      "label": "SUBIDA",
-      "note": "O módulo de pouso retorna à órbita lunar após cerca de uma semana de operações de superfície.",
-      "type": "nominal"
-    },
-    {
-      "met": 14,
-      "label": "TEI",
-      "note": "Injeção Trans-Terra.",
-      "type": "nominal"
-    },
-    {
-      "met": 18,
-      "label": "AMERISSAGEM",
-      "note": "Orion amerissa no Oceano Pacífico.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "SLS ICPS (estágio de propulsão criogênico provisório)",
-  "flight_events": [
-    {
-      "met": 1.48,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Primeira correção de trajetória."
     },
-    {
-      "met": 1.5,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Refinamento da fase de aproximação."
+    },
+    "loi": {
+      "label": "CHEGADA DO NRHO",
+      "note": "A Orion chega a uma órbita lunar alta e encontra o módulo de pouso à espera."
+    },
+    "descent-start": {
+      "label": "DESCIDA",
+      "note": "Transferência de 2 tripulantes para o módulo de pouso; descida motorizada ao polo sul lunar."
+    },
+    "ascent": {
+      "label": "SUBIDA",
+      "note": "O módulo de pouso retorna à órbita lunar após cerca de uma semana de operações de superfície."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Injeção Trans-Terra."
+    },
+    "earth-return": {
+      "label": "AMERISSAGEM",
+      "note": "Orion amerissa no Oceano Pacífico."
     }
-  ]
+  },
+  "vehicle_stage": "SLS ICPS (estágio de propulsão criogênico provisório)"
 }

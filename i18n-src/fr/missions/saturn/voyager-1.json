@@ -7,55 +7,39 @@
   "first": "L'objet le plus lointain créé par l'humanité — actuellement à ~170 au du Soleil dans l'espace interstellaire",
   "dispatch": "Voyager 1 est l'objet le plus lointain jamais créé par l'humanité. Un passage rapproché de Titan, la géante lune de Saturne — choisie pour la science — l’a fait passer sous le pôle Sud de Saturne, dont la gravité a courbé sa trajectoire vers le haut et hors du plan des planètes et l'a pointé vers le bord du système solaire, et il n'a cessé de s'en éloigner depuis. En chemin, il a découvert des volcans actifs sur Io, les premiers jamais observés en dehors de la Terre, et en 1990 il s'est retourné pour photographier le Pale Blue Dot. En 2012, il est devenu la première machine à pénétrer dans l'espace interstellaire. Il émet toujours, alimenté par une énergie nucléaire déclinante, à plus de cent fois la distance de la Terre au Soleil.",
   "description": "Lancée 16 jours après Voyager 2, Voyager 1 a volé plus vite et est arrivée à Jupiter en premier (1979) et à Saturne en premier (1980). Viser Titan l’a fait passer sous le pôle Sud de Saturne, dont la gravité a dévié la trajectoire vers le haut, hors du plan de l'écliptique, mettant fin à la visite des planètes mais l'envoyant vers l'héliopause — qu'elle a franchie le 2012-08-25, le premier objet créé par l'humanité à entrer dans l'espace interstellaire. À une distance héliocentrique de ~6 milliards de km, elle a pris le portrait du Système solaire en 60 images dont fait partie le Pale Blue Dot (1990-02-14); c’est sur cette seule image de la Terre que Carl Sagan a écrit. Les deux Voyagers portent le Golden Record, message de l'humanité.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Le lanceur Titan IIIE / Centaur décolle de Cap Canaveral avec Voyager 1.",
-      "type": "nominal"
+      "note": "Le lanceur Titan IIIE / Centaur décolle de Cap Canaveral avec Voyager 1."
     },
-    {
-      "met": 546.5035,
+    "flyby-1": {
       "label": "PASSAGE AU PLUS PRÈS DE JUPITER",
-      "note": "Survol à ~349 000 km ; découverte du volcanisme d'Io, images d'Europe.",
-      "type": "nominal"
+      "note": "Survol à ~349 000 km ; découverte du volcanisme d'Io, images d'Europe."
     },
-    {
-      "met": 549,
+    "io-erupting": {
       "label": "IO EN ÉRUPTION",
-      "note": "Une image de navigation prise trois jours après Jupiter montre un panache d'environ 300 km de haut au-dessus du limbe d'Io ; Linda Morabito l'a repéré le lendemain. Le premier volcan actif vu hors de la Terre.",
-      "type": "nominal"
+      "note": "Une image de navigation prise trois jours après Jupiter montre un panache d'environ 300 km de haut au-dessus du limbe d'Io ; Linda Morabito l'a repéré le lendemain. Le premier volcan actif vu hors de la Terre."
     },
-    {
-      "met": 1164.237,
+    "flyby-2": {
       "label": "PASSAGE AU PLUS PRÈS DE TITAN",
-      "note": "À 6490 km du centre de Titan, 18 heures avant Saturne : une brume épaisse cache sa surface.",
-      "type": "nominal"
+      "note": "À 6490 km du centre de Titan, 18 heures avant Saturne : une brume épaisse cache sa surface."
     },
-    {
-      "met": 1164.99,
+    "flyby-3": {
       "label": "PASSAGE AU PLUS PRÈS DE SATURNE",
-      "note": "Viser Titan a fait passer la sonde sous le pôle sud de Saturne, dont la gravité a courbé sa trajectoire vers le nord, hors du plan de l'écliptique : plus aucune planète devant elle.",
-      "type": "nominal"
+      "note": "Viser Titan a fait passer la sonde sous le pôle sud de Saturne, dont la gravité a courbé sa trajectoire vers le nord, hors du plan de l'écliptique : plus aucune planète devant elle."
     },
-    {
-      "met": 4545,
+    "milestone-1": {
       "label": "PÂLE POINT BLEU",
-      "note": "Regard en arrière depuis environ 6 milliards de km : la Terre, plus petite qu’un pixel, dans une bande de lumière solaire diffusée. Les dernières images prises par Voyager 1.",
-      "type": "nominal"
+      "note": "Regard en arrière depuis environ 6 milliards de km : la Terre, plus petite qu’un pixel, dans une bande de lumière solaire diffusée. Les dernières images prises par Voyager 1."
     },
-    {
-      "met": 12773,
+    "milestone-2": {
       "label": "HÉLIOPAUSE",
-      "note": "Sortie de la bulle du vent solaire vers 121 au : le premier objet humain dans l’espace interstellaire.",
-      "type": "nominal"
+      "note": "Sortie de la bulle du vent solaire vers 121 au : le premier objet humain dans l’espace interstellaire."
     },
-    {
-      "met": 17971.428,
+    "milestone-3": {
       "label": "À UN JOUR-LUMIÈRE DE LA TERRE",
-      "note": "À 25,9 milliards de km : un signal met 24 heures à arriver, une réponse deux jours.",
-      "type": "nominal"
+      "note": "À 25,9 milliards de km : un signal met 24 heures à arriver, une réponse deux jours."
     }
-  ],
+  },
   "vehicle_stage": "Centaur + TE-364-4 (Star-37E)"
 }

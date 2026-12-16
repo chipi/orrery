@@ -6,37 +6,27 @@
   "type": "VÉHICULE D'ESSAI DE RENTRÉE · ACCOMPLI",
   "first": "Le premier vol de rentrée à corps portant de l'ESA, un essai suborbital de 100 minutes terminé par un amerrissage récupéré dans le Pacifique",
   "description": "IXV, l'Intermediate eXperimental Vehicle de l'ESA, a quitté Kourou sur un Vega le 11 février 2015 à 13:40 UTC et s'est séparé environ 18 minutes plus tard à environ 340 km, sur une trajectoire suborbitale. Il a culminé à environ 412 km, puis est entré dans l'atmosphère à 120 km et 7,5 km/s, la vitesse d'un retour depuis l'orbite terrestre basse, avec des températures de surface proches de 1700 °C. L'engin de cinq mètres a volé de façon autonome, enregistrant les données de plus de 300 capteurs, et environ 100 minutes après le lancement est redescendu sous parachutes dans le Pacifique, à l'ouest des Galápagos. Le navire Nos Aries l'a récupéré pour étude en Europe.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "DÉCOLLAGE",
-      "note": "Vega VV04 depuis Kourou, 11 février 2015, 13:40 UTC.",
-      "type": "nominal"
+      "note": "Vega VV04 depuis Kourou, 11 février 2015, 13:40 UTC."
     },
-    {
-      "met": 0.0125,
+    "separation": {
       "label": "SÉPARATION D'IXV",
-      "note": "Environ 18 min après le décollage, à environ 340 km.",
-      "type": "nominal"
+      "note": "Environ 18 min après le décollage, à environ 340 km."
     },
-    {
-      "met": 0.0222,
+    "phasing": {
       "label": "POINT LE PLUS HAUT",
-      "note": "Environ 32 min plus tard, à environ 412 km.",
-      "type": "nominal"
+      "note": "Environ 32 min plus tard, à environ 412 km."
     },
-    {
-      "met": 0.0444,
+    "edl-or-oi": {
       "label": "ENTRÉE",
-      "note": "Environ 64 min plus tard, à 120 km et 7,5 km/s.",
-      "type": "nominal"
+      "note": "Environ 64 min plus tard, à 120 km et 7,5 km/s."
     },
-    {
-      "met": 0.0694,
+    "arrival": {
       "label": "AMERRISSAGE",
-      "note": "Environ 100 min après le lancement, dans le Pacifique à l'ouest des Galápagos ; récupéré par le Nos Aries.",
-      "type": "nominal"
+      "note": "Environ 100 min après le lancement, dans le Pacifique à l'ouest des Galápagos ; récupéré par le Nos Aries."
     }
-  ],
+  },
   "vehicle_stage": "quatrième étage AVUM du Vega"
 }

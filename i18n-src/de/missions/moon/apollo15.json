@@ -12,89 +12,66 @@
   "first": "Erste J-Mission — erweiterter Aufenthalt, erstes Lunar Roving Vehicle, „Genesis Rock\"",
   "dispatch": "Zur Zeit von Apollo 15 war das Rennen lange vorbei, und die Wissenschaft übernahm das Steuer — buchstäblich. Dies war der erste Flug mit dem Lunar Rover, der einen Umkreis von 3,2 km Fußmarsch in eine echte 28,9 km lange Feldexpedition umwandelte, und er setzte nicht auf einer sicheren ebenen Fläche auf, sondern in einem Tal zwischen einer Gebirgskette und einem geschwungenen Canyon. Scott und Irwin kehrten mit dem „Genesis Rock\" nach Hause zurück, einem vier Milliarden Jahre alten Stück der ursprünglichen Mondkruste, das bestätigte, wie sie sich geformt hatte. Apollo hatte aufgehört, den Mond zu besuchen, und angefangen, ihn zu erforschen — und wurde darin immer besser, bis es abgebrochen wurde.",
   "description": "Die erste „J-Mission\" – Apollo mit erweitertem Aufenthalt und wissenschaftlichem Fokus und dem neuen Lunar Roving Vehicle. Das LRV ermöglichte Scott und Irwin eine Traverse von 27,9 km Reichweite (gegenüber den 3,5 km bei reiner Fußerkundung bei Apollo 14) und eröffnete die dramatische Hadley-Apennine-Stelle am Fuße einer 4,5 km hohen Bergkette und am Rand der gewundenen Hadley Rille. Drei EVAs mit insgesamt 18 h 35 m, 77 kg Proben zurückgebracht, einschließlich des berühmten „Genesis Rock\" (Probe 15415) – ein 4,1 Milliarden Jahre alter Anorthosit, der den Magmaozean-Ursprung der Kruste des Mondhochlandes bestätigte. Scotts im Fernsehen übertragener „Hammer-Feder-Fallversuch\" bestätigte Galileos Gravitationsgesetz live. Worden in der Mondumlaufbahn betrieb eine SIM-Bay voller Fernerkundungsinstrumente (Kartierungskameras, Gamma-Strahlen-, Röntgen-, Alpha-Teilchen-Spektrometer) und führte die erste Tiefraum-EVA auf dem Rückweg durch (~39-minütige EVA in ~317.000 km Entfernung von der Erde, um die Filmpatronen zu bergen). Die Bergung von Apollo 15 wurde durch das Versagen eines von drei Fallschirmen getrübt – die CM setzte hart auf, aber die Besatzung war sicher.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Saturn V (AS-510) vom Kennedy Space Center LC-39A 1971-07-26 13:34 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-510) vom Kennedy Space Center LC-39A 1971-07-26 13:34 UTC."
     },
-    {
-      "met": 0.118,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Trans-Lunar-Injection.",
-      "type": "nominal"
+      "note": "Trans-Lunar-Injection."
     },
-    {
-      "met": 3.272,
-      "label": "LOI",
-      "note": "Einschwenken in die Mondumlaufbahn. SPS ∆v ~0,91 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.363,
-      "label": "LANDUNG",
-      "note": "Falcon landet in Hadley-Apenninen 1971-07-30 22:16 UTC — Landung neben der Hadley-Rille am Fuß der Apenninen.",
-      "type": "nominal"
-    },
-    {
-      "met": 5,
-      "label": "ERSTE LRV-FAHRT",
-      "note": "EVA-1: Erstes Deployment des Lunar Roving Vehicle + 10,3 km Fahrt zum Elbow Crater + Rand der Hadley Rille.",
-      "type": "info"
-    },
-    {
-      "met": 5.5,
-      "label": "GENESIS-STEIN",
-      "note": "EVA-2: Am Spur Crater bergen Scott + Irwin Probe 15415 — einen 4,1 Milliarden Jahre alten Anorthosit aus der ursprünglichen Mondkruste.",
-      "type": "info"
-    },
-    {
-      "met": 6.1,
-      "label": "HAMMER-FEDER-FALL",
-      "note": "EVA-3 / vor Aufstieg: Scott überträgt im Fernsehen einen Hammer + Feder, die zusammen fallen; beide treffen den Regolith gleichzeitig auf und verifizieren Galileos 1589er Vorhersage live.",
-      "type": "info"
-    },
-    {
-      "met": 7.151,
-      "label": "AUFSTIEG",
-      "note": "Falcon hebt nach 66 h 55 m Oberflächenaufenthalt ab. 77 kg Proben + erster von der LRV-montierten Kamera aus im Fernsehen übertragener Aufstieg (ferngesteuert von Houston).",
-      "type": "nominal"
-    },
-    {
-      "met": 9.326,
-      "label": "TEI",
-      "note": "Trans-Earth-Injection. SPS ∆v ~1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 9.5,
-      "label": "WELTRAUM-EVA",
-      "note": "Worden führt erste EVA im zislunarenraum durch (~39 Min. bei ~317.000 km Entfernung von der Erde) zur Bergung der SIM-Bay-Filmmaga-zine.",
-      "type": "info"
-    },
-    {
-      "met": 12.3,
-      "label": "WASSERLANDUNG",
-      "note": "CM wasserte im Nordpazifik 1971-08-07 20:46 UTC. Einer von drei Hauptfallschirmen entfaltete sich nicht vollständig; harte aber sichere Landung. Bergung durch USS Okinawa.",
-      "type": "warning"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.195,
+    "tcm-1": {
       "label": "Kurskorrektur",
       "description": "SPS-Zündung bei GET 28:40:22 (1971-07-27 18:14 UTC), 0,8 s und 5,3 ft/s (1,6 m/s), zugleich ein Test des SPS-Triebwerks."
     },
-    {
-      "met": 3.063,
+    "tcm-2": {
       "label": "Kurskorrektur",
       "description": "SPS-Zündung bei GET 73:31:15 (1971-07-29 15:05 UTC), 0,9 s und 5,4 ft/s (1,6 m/s), die letzte translunare Korrektur vor dem Einschwenken in die Mondumlaufbahn."
     },
-    {
-      "met": 12.164,
+    "loi": {
+      "label": "LOI",
+      "note": "Einschwenken in die Mondumlaufbahn. SPS ∆v ~0,91 km/s."
+    },
+    "touchdown": {
+      "label": "LANDUNG",
+      "note": "Falcon landet in Hadley-Apenninen 1971-07-30 22:16 UTC — Landung neben der Hadley-Rille am Fuß der Apenninen."
+    },
+    "first-lrv-traverse": {
+      "label": "ERSTE LRV-FAHRT",
+      "note": "EVA-1: Erstes Deployment des Lunar Roving Vehicle + 10,3 km Fahrt zum Elbow Crater + Rand der Hadley Rille."
+    },
+    "genesis-rock": {
+      "label": "GENESIS-STEIN",
+      "note": "EVA-2: Am Spur Crater bergen Scott + Irwin Probe 15415 — einen 4,1 Milliarden Jahre alten Anorthosit aus der ursprünglichen Mondkruste."
+    },
+    "hammer-feather-drop": {
+      "label": "HAMMER-FEDER-FALL",
+      "note": "EVA-3 / vor Aufstieg: Scott überträgt im Fernsehen einen Hammer + Feder, die zusammen fallen; beide treffen den Regolith gleichzeitig auf und verifizieren Galileos 1589er Vorhersage live."
+    },
+    "ascent": {
+      "label": "AUFSTIEG",
+      "note": "Falcon hebt nach 66 h 55 m Oberflächenaufenthalt ab. 77 kg Proben + erster von der LRV-montierten Kamera aus im Fernsehen übertragener Aufstieg (ferngesteuert von Houston)."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Trans-Earth-Injection. SPS ∆v ~1,0 km/s."
+    },
+    "deep-space-eva": {
+      "label": "WELTRAUM-EVA",
+      "note": "Worden führt erste EVA im zislunarenraum durch (~39 Min. bei ~317.000 km Entfernung von der Erde) zur Bergung der SIM-Bay-Filmmaga-zine."
+    },
+    "tcm-3": {
       "label": "Kurskorrektur auf dem Rückflug zur Erde",
       "description": "22,3 Sekunden lange RCS-Korrektur bei GET 291:56:50 (1971-08-07 17:30 UTC), 5,6 ft/s, drei Stunden vor dem Wiedereintritt."
+    },
+    "earth-return": {
+      "label": "WASSERLANDUNG",
+      "note": "CM wasserte im Nordpazifik 1971-08-07 20:46 UTC. Einer von drei Hauptfallschirmen entfaltete sich nicht vollständig; harte aber sichere Landung. Bergung durch USS Okinawa."
+    },
+    "descent-start": {
+      "label": "LM Falcon: Antriebsphase des Abstiegs",
+      "description": "1971-07-30 22:04 UTC, GET 104:30:09. Eine 739,2 Sekunden währende Abstiegszündung endet bei GET 104:42:29 (1971-07-30 22:16 UTC) am Hadley Rille, der ersten Landung einer Apollo-J-Mission."
     }
-  ]
+  }
 }

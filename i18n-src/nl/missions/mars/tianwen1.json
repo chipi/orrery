@@ -6,53 +6,43 @@
   "type": "ORBITER · LANDER · ROVER · ACTIEF",
   "first": "Eerste missie die erin slaagde orbiter, lander en rover in één lancering naar Mars te brengen",
   "description": "China's eerste Marsmissie slaagde er als eerste in, in één lancering, wat tot dan toe alleen de Sovjet-Mars 3 in 1971 had geprobeerd: baaninsertie, atmosferische intrede, zachte landing en het uitzetten van een rover. De rover Zhurong werkte 347 sols (358 aardse dagen) op Utopia Planitia, legde 1,9 km af en ging in mei 2022 in geplande hibernatie; sindsdien is hij niet meer wakker geworden (waarschijnlijk door stofophoping op de zonnepanelen). De orbiter blijft actief, brengt de planeet met hoge resolutie in kaart en dient als relais voor de toestellen op de grond.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Long March 5 van Wenchang — Chinas eerste interplanetaire lancering, met een zware draagraket.",
-      "type": "nominal"
+      "note": "Long March 5 van Wenchang — Chinas eerste interplanetaire lancering, met een zware draagraket."
     },
-    {
-      "met": 202,
-      "label": "MARS-BAAN INSERTIE",
-      "note": "Motorontsteking vangt ruimtevaartuig in Mars-baan.",
-      "type": "nominal"
-    },
-    {
-      "met": 295,
-      "label": "ZHURONG-LANDING",
-      "note": "Lander/rover daalt neer op Utopia Planitia 2021-05-14; Zhurong rolt 2021-05-22 van de oprijplaat.",
-      "type": "nominal"
-    },
-    {
-      "met": 651,
-      "label": "ZHURONG HIBERNATIE",
-      "note": "Rover gaat in geplande slaap 2022-05; orbiter zet operaties voort.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "bovenste trap YZ-1 van de Long March 5",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "description": "Eerste opruimbrandstap na de injectie richting Mars."
+      "description": "Eerste opruimontsteking na de injectie richting Mars."
     },
-    {
-      "met": 46.46,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 100,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 200,
-      "label": "TCM-4 — laatste brandstap voor de intrede in een baan om Mars",
+    "tcm-4": {
+      "label": "TCM-4 — laatste ontsteking voor de intrede in een baan om Mars",
       "description": "Laatste naderingsrichting voor de intrede in een baan om Mars."
+    },
+    "arrival": {
+      "label": "MARS-BAAN INSERTIE",
+      "note": "Motorontsteking vangt ruimtevaartuig in Mars-baan."
+    },
+    "edl-or-oi": {
+      "label": "ZHURONG-LANDING",
+      "note": "Lander/rover daalt neer op Utopia Planitia 2021-05-14; Zhurong rolt 2021-05-22 van de oprijplaat."
+    },
+    "zhurong-hibernation": {
+      "label": "ZHURONG HIBERNATIE",
+      "note": "Rover gaat in geplande slaap 2022-05; orbiter zet operaties voort."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Marsinjectie",
+      "description": "Een ontsteking van de bovenste trap Long March 5 YZ-1 brengt Tianwen-1 op een traject van zeven maanden naar Mars."
     }
-  ]
+  },
+  "vehicle_stage": "bovenste trap YZ-1 van de Long March 5"
 }

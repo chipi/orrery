@@ -6,46 +6,34 @@
   "type": "Orbitador · ATIVA",
   "first": "Primeira orbitadora polar de Júpiter; primeira utilização de energia solar além do cinturão de asteroides",
   "description": "Juno entrou na órbita de Júpiter em 2016-07-05 seguindo uma trajetória polar altamente elíptica de 53 dias que a leva de dentro dos cinturões de radiação (perijove ~4200 km acima do topo das nuvens) até além de Calisto. Alimentada por energia solar — seus arranjos de junção tripla com ~50 m² entregam 14 kW na Terra, mas apenas ~500 W em Júpiter, a primeira vez que energia solar é utilizada a essa distância. Confirmou que Júpiter possui um núcleo rochoso diluído (sem uma fronteira bem definida), mediu a disposição do ciclone polar (oito tempestades circunpolares ao redor do polo norte e cinco, depois seis, ao redor do sul) e capturou imagens do vulcanismo de Io com detalhes sem precedentes em 2023. A missão estendida inclui sobrevoos de todas as quatro luas galileanas até 2025.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Atlas V 551 eleva a Juno de Cabo Canaveral.",
-      "type": "nominal"
+      "note": "Atlas V 551 eleva a Juno de Cabo Canaveral."
     },
-    {
-      "met": 796,
+    "flyby-1": {
       "label": "ASSISTÊNCIA GRAVITACIONAL TERRESTRE",
-      "note": "O estilingue eleva a energia heliocêntrica o suficiente para alcançar Júpiter.",
-      "type": "nominal"
+      "note": "O estilingue eleva a energia heliocêntrica o suficiente para alcançar Júpiter."
     },
-    {
-      "met": 1796,
+    "edl-or-oi": {
       "label": "INSERÇÃO EM ÓRBITA DE JÚPITER",
-      "note": "Queima de 35 minutos do motor principal coloca a Juno em órbita polar de Júpiter.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1848.8507,
+      "note": "Queima de 35 minutos do motor principal coloca a Juno em órbita polar de Júpiter."
+    },
+    "flyby-2": {
       "label": "Perijove 1 — todos os instrumentos ligados",
       "description": "2016-08-27, a cerca de 4.200 km acima das nuvens: a primeira passagem próxima por Júpiter com todos os instrumentos da Juno ligados."
     },
-    {
-      "met": 3594.0215,
+    "flyby-3": {
       "label": "Ganimedes — sobrevoo",
       "description": "2021-06-07, 1.038 km: a maior proximidade de uma nave com Ganimedes desde a Galileo em maio de 2000."
     },
-    {
-      "met": 4072.716,
+    "flyby-4": {
       "label": "Europa — sobrevoo",
       "description": "2022-09-29, a 352 km acima do gelo de Europa."
     },
-    {
-      "met": 4565.058,
+    "flyby-5": {
       "label": "Io — sobrevoo",
       "description": "2024-02-03, a cerca de 1.500 km do mundo mais vulcânico do Sistema Solar. Com a passagem de 30 de dezembro de 2023, a maior proximidade de uma nave com Io em mais de 20 anos."
     }
-  ]
+  }
 }

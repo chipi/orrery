@@ -6,58 +6,51 @@
   "type": "軌道機 · 運用中",
   "first": "これまでで最高分解能の月面地図",
   "description": "2009年から月面平均高度50 kmで月を周回しているLROの狭角カメラは、50 cm/ピクセルで撮像する — Apolloの降下段、ローバーの轍、宇宙飛行士の足跡が、レゴリスの上に今も残る様子が見えるほどの解像度だ。ローバーが沈黙してから39年後に、Lunokhod 1を発見した。Artemis向けに200か所以上の着陸地点候補を特定した。現代のあらゆる月探査計画を動かしている月の南極の水氷の堆積も、LROの観測機器が定量化した。偵察ミッションとして始まり、現代の月探査時代の礎となった。",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "打ち上げ",
-      "note": "ケープ・カナベラル SLC-41からAtlas V 401（副搭載でLCROSS衝突機）。",
-      "type": "nominal"
+      "note": "ケープ・カナベラル SLC-41からAtlas V 401（副搭載でLCROSS衝突機）。"
     },
-    {
-      "met": 5,
-      "label": "LOI",
-      "note": "月軌道投入 2009-06-23。",
-      "type": "nominal"
-    },
-    {
-      "met": 90,
-      "label": "主ミッション",
-      "note": "一年間の探索フェーズ（NASA 計画）開始。",
-      "type": "info"
-    },
-    {
-      "met": 455,
-      "label": "延長科学ミッション",
-      "note": "NASA SMD のもと多年科学フェーズへ延長。",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur 上段（Atlas V 401）",
-  "flight_events": [
-    {
-      "met": 1,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "月遷移軌道投入後の最初の中間軌道修正。"
     },
-    {
-      "met": 1.04,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "巡航中間の精密化。"
     },
-    {
-      "met": 1.78,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "巡航中間の精密化。"
     },
-    {
-      "met": 2.52,
+    "tcm-4": {
       "label": "MCC-4",
       "description": "接近フェーズの精密化。"
     },
-    {
-      "met": 3.27,
+    "tcm-5": {
       "label": "MCC-5——月周回軌道投入前の最後",
       "description": "月周回軌道投入前の最終接近照準。"
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "月軌道投入 2009-06-23。"
+    },
+    "prime-mission": {
+      "label": "主ミッション",
+      "note": "一年間の探索フェーズ（NASA 計画）開始。"
+    },
+    "extended-science": {
+      "label": "延長科学ミッション",
+      "note": "NASA SMD のもと多年科学フェーズへ延長。"
+    },
+    "tli-or-tmi": {
+      "label": "月遷移軌道投入",
+      "description": "セントールの上段の噴射により、LROは4日間の月遷移の慣性飛行に入る。"
+    },
+    "edl-or-oi": {
+      "label": "月周回軌道投入",
+      "description": "2009-06-23。4日間にわたる4回の噴射により、LROは30 × 216 kmの極域マッピング軌道に捕捉された。0.5 m/ピクセルのLROC NAC撮像は、17年後の今も稼働しており、初めての本格的な高解像度の月全球地図をもたらし、Apollo の着陸地点すべてを数メートル以内の精度で特定した。"
     }
-  ]
+  },
+  "vehicle_stage": "Centaur 上段（Atlas V 401）"
 }

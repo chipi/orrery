@@ -6,81 +6,63 @@
   "type": "RETOUR D'ÉCHANTILLON · RÉALISÉE",
   "first": "Premier retour d'échantillon lunaire en 44 ans (depuis Luna 24, 1976)",
   "description": "Chang'e 5 a été le premier retour d'échantillons de la Lune depuis Luna 24 de l'Union soviétique en 1976 — un écart de 44 ans. L'architecture : orbiteur + atterrisseur + véhicule d'ascension + capsule de retour d'échantillons, le tout en un seul lancement. L'atterrisseur s'est posé à Mons Rümker, a foré et prélevé 1,731 kg de régolithe, a décollé, puis a effectué un rendez-vous avec l'orbiteur et s'y est amarré (le premier rendez-vous lunaire robotisé), et la capsule est revenue sur Terre. Les échantillons proviennent d'une région vieille de seulement 2 milliards d'années — bien plus jeune que tout échantillon d'Apollo ou de Luna — et réécrivent ainsi les modèles du volcanisme lunaire.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Long March 5 depuis Wenchang.",
-      "type": "nominal"
+      "note": "Long March 5 depuis Wenchang."
     },
-    {
-      "met": 5,
-      "label": "Moi",
-      "note": "Insertion en orbite lunaire.",
-      "type": "nominal"
-    },
-    {
-      "met": 8,
-      "label": "ATTERRISSAGE",
-      "note": "Lander descend au Mons Rümker (Océan des Tempêtes) 01/12/2020.",
-      "type": "nominal"
-    },
-    {
-      "met": 8.5,
-      "label": "ÉCHANTILLONNAGE",
-      "note": "1,731 kg collectés via pelle et foreuse.",
-      "type": "info"
-    },
-    {
-      "met": 10,
-      "label": "ASCENSION",
-      "note": "Le véhicule d'ascension décolle de la surface lunaire.",
-      "type": "nominal"
-    },
-    {
-      "met": 13,
-      "label": "RENDEZ-VOUS",
-      "note": "Premier rendez-vous lunaire robotisé ; conteneur d'échantillons transféré à l'orbiteur.",
-      "type": "info"
-    },
-    {
-      "met": 23,
-      "label": "RETOUR DE LA TERRE",
-      "note": "La capsule d'échantillons atterrit en Mongolie-Intérieure le 2020-12-16.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "étage supérieur YZ-1 de Long March 5",
-  "flight_events": [
-    {
-      "met": 1.04,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Premier nettoyage après l'injection translunaire."
     },
-    {
-      "met": 1.78,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 2.52,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 3,
+    "tcm-4": {
       "label": "MCC-4",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 3.27,
+    "tcm-5": {
       "label": "MCC-5 — dernière avant l'insertion en orbite lunaire",
       "description": "Visée d'approche finale."
     },
-    {
-      "met": 19,
+    "loi": {
+      "label": "Moi",
+      "note": "Insertion en orbite lunaire."
+    },
+    "descent-start": {
+      "label": "ATTERRISSAGE",
+      "note": "Lander descend au Mons Rümker (Océan des Tempêtes) 01/12/2020."
+    },
+    "sampling": {
+      "label": "ÉCHANTILLONNAGE",
+      "note": "1,731 kg collectés via pelle et foreuse."
+    },
+    "ascent": {
+      "label": "ASCENSION",
+      "note": "Le véhicule d'ascension décolle de la surface lunaire."
+    },
+    "rendezvous": {
+      "label": "RENDEZ-VOUS",
+      "note": "Premier rendez-vous lunaire robotisé ; conteneur d'échantillons transféré à l'orbiteur."
+    },
+    "tei": {
       "label": "Injection transterrestre",
       "description": "2020-12-12. L'orbiteur quitte l'orbite lunaire sur une trajectoire de retour."
+    },
+    "earth-return": {
+      "label": "RETOUR DE LA TERRE",
+      "note": "La capsule d'échantillons atterrit en Mongolie-Intérieure le 2020-12-16."
+    },
+    "tli-or-tmi": {
+      "label": "Injection trans-lunaire",
+      "description": "L'allumage de l'étage supérieur de la fusée Long March 5 place Chang'e 5 directement sur une trajectoire translunaire."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur YZ-1 de Long March 5"
 }

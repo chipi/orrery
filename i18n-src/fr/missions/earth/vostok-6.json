@@ -10,30 +10,22 @@
   "first": "Première femme dans l'espace — Valentina Terechkova, 48 orbites",
   "dispatch": "Vostok 6 transportait Valentina Terechkova et en fit la première femme dans l'espace — un record qui resta inégalé pendant dix-neuf ans et que les États-Unis ne battirent pas avant 1983. Elle n'était pas pilote mais ouvrière textile et parachutiste amateur, choisie en partie pour cette symbolique même : la preuve, déclarait le programme soviétique, que dans l'État des travailleurs, même la frontière de l'espace était ouverte à tous. Quelles qu'aient été les motivations, quarante-huit orbites plus tard ce jalon était réel et permanent, et il faudrait deux décennies avant qu'une autre nation puisse en dire autant.",
   "description": "Vol de 48 orbites sur 2 jours et 23 heures de Valentina Terechkova — la première femme dans l'espace, et toujours l'unique femme à avoir piloté en solo une mission spatiale. Sélectionnée parmi un groupe de cinq candidates cosmonautes assemblé en 1962, Terechkova a lancé le 1963-06-16 à 09:30 UTC, seulement 2 ans après le premier vol orbital de Gagarine. Sa capsule était programmée pour un allumage de correction d'orbite vers le haut plutôt que vers le bas — elle a manuellement identifié l'erreur et les contrôleurs au sol ont fourni des données correctives. Atterrissage le 1963-06-19 à 08:20 UTC près de Bayevo, Altai Krai. Terechkova est devenue plus tard une figure importante de la politique soviétique et reste la plus jeune femme jamais envoyée en orbite à 26 ans.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Vostok-K depuis le site 1 de Baïkonour, 1963-06-16 à 09:30 UTC.",
-      "type": "nominal"
+      "note": "Vostok-K depuis le site 1 de Baïkonour, 1963-06-16 à 09:30 UTC."
     },
-    {
-      "met": 0.007,
+    "closest-approach": {
       "label": "RAPPROCHEMENT MAXIMAL",
-      "note": "Dix minutes après le lancement, Vostok 6 passe à environ 5 km de Vostok 5, selon une estimation à l'œil.",
-      "type": "info"
+      "note": "Dix minutes après le lancement, Vostok 6 passe à environ 5 km de Vostok 5, selon une estimation à l'œil."
     },
-    {
-      "met": 0.5,
+    "orbit-correction-error": {
       "label": "ERREUR DE CORRECTION D'ORBITE",
-      "note": "Le logiciel d'attitude préchargé aurait relevé l'orbite au lieu de l'abaisser ; les contrôleurs au sol ont fourni des données correctives.",
-      "type": "warning"
+      "note": "Le logiciel d'attitude préchargé aurait relevé l'orbite au lieu de l'abaisser ; les contrôleurs au sol ont fourni des données correctives."
     },
-    {
-      "met": 2.95,
+    "eject-land": {
       "label": "ÉJECTION + ATTERRISSAGE",
-      "note": "Atterrissage près de Bayevo, Altai Krai, le 1963-06-19 à 08:20 UTC après 48 orbites.",
-      "type": "nominal"
+      "note": "Atterrissage près de Bayevo, Altai Krai, le 1963-06-19 à 08:20 UTC après 48 orbites."
     }
-  ]
+  }
 }

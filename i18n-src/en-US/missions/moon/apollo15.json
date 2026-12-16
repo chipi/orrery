@@ -7,72 +7,78 @@
   "first": "First J-mission — extended stay, first Lunar Roving Vehicle, \"Genesis Rock\"",
   "dispatch": "By Apollo 15 the race was long over, and the science took the wheel — literally. This was the first flight to carry the Lunar Rover, which turned a two-mile walking radius into a proper eighteen-mile field expedition, and it set down not on a safe flat plain but in a valley between a mountain range and a winding canyon. Scott and Irwin came home with the \"Genesis Rock,\" a four-billion-year-old shard of the Moon's original crust that confirmed how it had formed. Apollo had stopped visiting the Moon and started studying it — and it kept getting better at that right up until it was cancelled.",
   "description": "The first \"J-mission\" — extended-stay scientific Apollo with the new Lunar Roving Vehicle. The LRV gave Scott + Irwin a 27.9 km traverse range (vs the 3.5 km of walking-only Apollo 14), opening the dramatic Hadley-Apennine site at the foot of a 4.5-km mountain range and the edge of the sinuous Hadley Rille. Three EVAs totalling 18 h 35 m, 77 kg of samples returned, including the famous \"Genesis Rock\" (sample 15415) — a 4.1-billion-year-old anorthosite confirming the magma-ocean origin of the lunar highlands crust. Scott's televised \"hammer-feather drop\" verified Galileo's law of gravitation live. Worden in lunar orbit operated a SIM-bay full of remote-sensing instruments (mapping cameras, gamma-ray, X-ray, alpha-particle spectrometers) and performed the first deep-space EVA on the way home (~39-minute EVA at ~317 000 km from Earth to retrieve the film canisters). Apollo 15's recovery was marred by one of three parachutes failing to deploy — CM splashed down hard but crew was safe.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Saturn V (AS-510) from Kennedy Space Center LC-39A 1971-07-26 13:34 UTC.",
-      "type": "nominal"
+      "title": "Launch — Saturn V",
+      "description": "Kennedy Space Center pad 39A, 1971-07-26 13:34:00 UTC (9:34 a.m. EDT). Saturn V lifts Scott, Worden and Irwin on the first J-mission, bound for Hadley-Apennine."
     },
-    {
-      "met": 0.118,
+    "tli-or-tmi": {
       "label": "TLI",
       "note": "Trans-lunar injection.",
-      "type": "nominal"
+      "title": "Trans-lunar injection",
+      "description": "S-IVB burn at GET 2:50:03 (1971-07-26 16:24 UTC), 350.8 seconds, 10,414.7 ft/s (3,174 m/s) of delta-v."
     },
-    {
-      "met": 3.272,
+    "tcm-1": {
+      "label": "Midcourse correction",
+      "description": "SPS burn at GET 28:40:22 (1971-07-27 18:14 UTC), 0.8 s and 5.3 ft/s (1.6 m/s), doubling as an SPS engine test."
+    },
+    "tcm-2": {
+      "label": "Midcourse correction",
+      "description": "SPS burn at GET 73:31:15 (1971-07-29 15:05 UTC), 0.9 s and 5.4 ft/s (1.6 m/s), the last translunar correction before lunar orbit insertion."
+    },
+    "loi": {
       "label": "LOI",
       "note": "Lunar orbit insertion. SPS ∆v ~0.91 km/s.",
-      "type": "nominal"
+      "title": "Lunar orbit insertion",
+      "description": "1971-07-29 20:05 UTC, GET 78:31:47. A ~398-second SPS burn, 3,000 ft/s (914 m/s), captures Endeavour and Falcon into a 170.1 x 57.7 mile orbit."
     },
-    {
-      "met": 4.363,
+    "descent-start": {
+      "label": "LM Falcon powered descent",
+      "description": "1971-07-30 22:04 UTC, GET 104:30:09. A 739.2-second descent burn ends at GET 104:42:29 (1971-07-30 22:16 UTC) at Hadley Rille, the first Apollo J-mission landing."
+    },
+    "touchdown": {
       "label": "TOUCHDOWN",
-      "note": "Falcon lands at Hadley-Apennine 1971-07-30 22:16 UTC — landing beside Hadley Rille at the foot of the Apennine mountains.",
-      "type": "nominal"
+      "note": "Falcon lands at Hadley-Apennine 1971-07-30 22:16 UTC — landing beside Hadley Rille at the foot of the Apennine mountains."
     },
-    {
-      "met": 5,
+    "first-lrv-traverse": {
       "label": "FIRST LRV TRAVERSE",
-      "note": "EVA-1: First Lunar Roving Vehicle deployment + 10.3 km traverse to Elbow Crater + the rim of Hadley Rille.",
-      "type": "info"
+      "note": "EVA-1: First Lunar Roving Vehicle deployment + 10.3 km traverse to Elbow Crater + the rim of Hadley Rille."
     },
-    {
-      "met": 5.5,
+    "genesis-rock": {
       "label": "GENESIS ROCK",
-      "note": "EVA-2: At Spur Crater, Scott + Irwin recover sample 15415 — a 4.1-billion-year-old anorthosite from the original lunar crust.",
-      "type": "info"
+      "note": "EVA-2: At Spur Crater, Scott + Irwin recover sample 15415 — a 4.1-billion-year-old anorthosite from the original lunar crust."
     },
-    {
-      "met": 6.1,
+    "hammer-feather-drop": {
       "label": "HAMMER-FEATHER DROP",
-      "note": "EVA-3 / pre-ascent: Scott televises a hammer + feather dropped together; both hit the regolith simultaneously, verifying Galileo's 1589 prediction live.",
-      "type": "info"
+      "note": "EVA-3 / pre-ascent: Scott televises a hammer + feather dropped together; both hit the regolith simultaneously, verifying Galileo's 1589 prediction live."
     },
-    {
-      "met": 7.151,
+    "ascent": {
       "label": "ASCENT",
       "note": "Falcon lifts off after 66 h 55 m on surface. 77 kg samples + first ascent televised from the LRV-mounted camera (operated remotely by Houston).",
-      "type": "nominal"
+      "title": "LM Falcon ascent",
+      "description": "1971-08-02 17:11 UTC, GET 171:37:23. A 431-second ascent burn after three moonwalks and the first lunar rover drives; docking at GET 173:36:26."
     },
-    {
-      "met": 9.326,
+    "tei": {
       "label": "TEI",
       "note": "Trans-Earth injection. SPS ∆v ~1.0 km/s.",
-      "type": "nominal"
+      "title": "Trans-earth injection",
+      "description": "1971-08-04 21:22 UTC, GET 223:48:46. A 141-second SPS burn, 3,046.8 ft/s (929 m/s), follows the subsatellite launch at GET 222:39:29."
     },
-    {
-      "met": 9.5,
+    "deep-space-eva": {
       "label": "DEEP-SPACE EVA",
-      "note": "Worden performs first-ever EVA in cislunar space (~39 min at ~317 000 km from Earth) to retrieve SIM-bay film canisters.",
-      "type": "info"
+      "note": "Worden performs first-ever EVA in cislunar space (~39 min at ~317 000 km from Earth) to retrieve SIM-bay film canisters."
     },
-    {
-      "met": 12.3,
+    "tcm-3": {
+      "label": "Trans-earth midcourse correction",
+      "description": "22.3-second RCS correction at GET 291:56:50 (1971-08-07 17:30 UTC), 5.6 ft/s, three hours before entry."
+    },
+    "earth-return": {
       "label": "SPLASHDOWN",
       "note": "CM splashed down in North Pacific 1971-08-07 20:46 UTC. One of three main parachutes failed to deploy fully; landing hard but safe. Recovery by USS Okinawa.",
-      "type": "warning"
+      "title": "Splashdown — Pacific Ocean",
+      "description": "1971-08-07 20:45 UTC, GET 295:11:53. Apollo 15 lands after 12 days 7 h 12 min."
     }
-  ]
+  }
 }

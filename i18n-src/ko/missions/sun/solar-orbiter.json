@@ -6,50 +6,39 @@
   "type": "태양궤도선 · 운용 중",
   "first": "태양의 극지방을 상세히 촬영하도록 설계된 최초의 임무; Parker Solar Probe의 코로나 내부 측정을 고위도 원격 관측으로 보완",
   "description": "ESA 주도 임무로, NASA가 발사를 맡고 기기 두 개(SoloHI와 Heavy Ion Sensor)를 제공했다. Parker Solar Probe가 누구보다 가까이 다가간다면 Solar Orbiter는 더 높이 올라간다 — 10년에 걸친 금성 중력 보조를 거듭해 황도면에서 벗어나 태양 적도면 기준 약 33°의 경사각까지 올라간다. 이 위치에서 탑재 기기들(PHI, EUI, SPICE, STIX, METIS, SoloHI와 현장 측정 장비 4종)은 태양 극지의 자기장을 촬영하고, 태양풍이 가속되는 모습을 실시간으로 추적하며, 원격 관측과 현장 관측을 동시에 연결한다. 첫 근일점은 2020-06-15, 0.51 AU. 근일점 P5는 2022-10-12, 0.29 AU로 수성의 근일점보다 안쪽이다.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "발사",
-      "note": "케이프 커내버럴 SLC-41에서 Atlas V 411 발사.",
-      "type": "nominal"
+      "note": "케이프 커내버럴 SLC-41에서 Atlas V 411 발사."
     },
-    {
-      "met": 60,
+    "tcm": {
       "label": "TCM-1",
-      "note": "첫 번째 중간 궤도 수정.",
-      "type": "nominal"
+      "note": "첫 번째 중간 궤도 수정."
     },
-    {
-      "met": 126,
+    "arrival": {
       "label": "P1 — 첫 번째 근일점",
-      "note": "2020-06-15, 0.51 AU. 초기 과학 임무 시작.",
-      "type": "info"
+      "note": "2020-06-15, 0.51 AU. 초기 과학 임무 시작."
     },
-    {
-      "met": 937,
+    "flyby-1": {
       "label": "VGA-3",
-      "note": "2022-09-04. 황도면에서 벗어나 경사각 상승 시작.",
-      "type": "info"
+      "note": "2022-09-04. 황도면에서 벗어나 경사각 상승 시작."
     },
-    {
-      "met": 975,
+    "edl-or-oi-1": {
       "label": "P5 — 0.29 AU",
-      "note": "2022-10-12, 0.29 AU. 수성의 근일점 내부.",
-      "type": "info"
+      "note": "2022-10-12, 0.29 AU. 수성의 근일점 내부."
     },
-    {
-      "met": 2200,
-      "label": "극지 촬영",
-      "note": "태양권 위도 17° 초과 — 첫 번째 근접 극지 자기장 이미지.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur 상단 (Atlas V 411)",
-  "flight_events": [
-    {
-      "met": 1835,
+    "flyby-2": {
       "label": "금성 중력 보조 4차",
       "description": "2025-02. 네 번째 금성 중력 보조가 태양면 위도를 약 17°로 계속 높인다 (연장 임무 목표는 약 33°)."
+    },
+    "edl-or-oi-2": {
+      "label": "극지 촬영",
+      "note": "태양권 위도 17° 초과 — 첫 번째 근접 극지 자기장 이미지."
+    },
+    "tli-or-tmi": {
+      "label": "금성 전이 주입",
+      "description": "Centaur 상단 연소로 Solar Orbiter는 궤도 경사각을 조정하는 단계를 위한 금성 접근 궤적에 오르게 됩니다."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur 상단 (Atlas V 411)"
 }

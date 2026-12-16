@@ -5,21 +5,21 @@
  *
  * Writes (gitignored) `data-sheet/`:
  *   missions.csv  one row per mission: status, dates, the launch /fly resolves, event counts
- *   events.csv    one row per event of either layer: the locale overlay (`i18n-src/en-US`, what
- *                 /fly shows first) and the mission file's `flight.events`, each named, with the
- *                 number the merged list gives it, its MET and its UTC from the launch instant
+ *   events.csv    one row per event (ADR-107: the mission file's `flight.events`, named by the
+ *                 en-US overlay's `events`), with its number in MET order, its MET and its UTC
+ *                 from the launch instant
  *   links.csv     the mission's cited links
  *   index.html    the same three tables, filterable, in one file
  *   mission-sheet.md  one section per mission (launch, then its events in MET order), for reading
  *                 or attaching where HTML does not go
  */
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findLaunchEntry, type LaunchEntryLike } from '../src/lib/orbital/launch-sun.js';
 import { resolveLauncher } from '../src/lib/physics/ascent/launch-profile-registry.js';
-import { mergeFlightEvents } from '../src/lib/mission-event-merge.js';
-import type { FleetRef, FlightTimelineEvent, MissionEvent } from '../src/types/mission.js';
+import type { FleetRef } from '../src/types/mission.js';
+import { readMissionEvents } from './lib/mission-events-file';
 
 const DATA = 'static/data';
 const OUT = 'data-sheet';
@@ -51,7 +51,7 @@ interface Mission {
   flight_data_quality?: string;
   fleet_refs?: FleetRef[];
   links?: Array<{ l: string; u: string; t?: string }>;
-  flight?: { events?: FlightTimelineEvent[]; launch?: { source?: string } };
+  flight?: { launch?: { source?: string } };
 }
 
 const csvCell = (v: unknown): string => {
@@ -89,10 +89,8 @@ for (const dir of dests) {
     x.endsWith('.json'),
   )) {
     const m = JSON.parse(readFileSync(join(DATA, 'missions', dir.name, f), 'utf8')) as Mission;
-    const overlayPath = join('i18n-src', 'en-US', 'missions', dir.name, f);
-    const overlay: { events?: MissionEvent[] } = existsSync(overlayPath)
-      ? JSON.parse(readFileSync(overlayPath, 'utf8'))
-      : {};
+    const { events, flight } = readMissionEvents(join(DATA, 'missions', dir.name, f));
+    const kindOf = new Map(flight.map((e) => [e.id, e.type]));
     const launcher = resolveLauncher(m.fleet_refs, m.vehicle);
     const launch = findLaunchEntry(entries, {
       missionId: m.id,
@@ -104,8 +102,6 @@ for (const dir of dests) {
     const t0 = launch?.net ? Date.parse(launch.net) : NaN;
     const prov = launch?.provenance_chain?.[0];
 
-    const overlayEvents = overlay.events ?? [];
-    const flightEvents = m.flight?.events ?? [];
     missionRows.push({
       mission: m.id,
       dest: m.dest,
@@ -119,48 +115,30 @@ for (const dir of dests) {
       launch_utc: launch?.net ?? '',
       launch_precision: launch?.net_precision ?? '',
       launch_source: prov ? `${prov.source}${prov.source_url ? ` ${prov.source_url}` : ''}` : '',
-      overlay_events: overlayEvents.length,
-      flight_events: flightEvents.length,
+      events: events.length,
       links: m.links?.length ?? 0,
       data_quality: m.data_quality ?? '',
       flight_data_quality: m.flight_data_quality ?? '',
     });
 
-    const merged = mergeFlightEvents(overlayEvents, flightEvents);
-    const numberOf = (met: number, label: string) =>
-      merged.findIndex((e) => e.met === met && e.label === label) + 1 || '';
     const utc = (met: number) =>
       Number.isFinite(t0) ? new Date(t0 + met * 86_400_000).toISOString() : '';
-    overlayEvents.forEach((e, i) =>
+    events.forEach((e, i) =>
       eventRows.push({
         mission: m.id,
         dest: m.dest,
         status: m.status,
-        layer: 'overlay',
-        i,
-        n: numberOf(e.met, e.label),
+        n: i + 1,
+        id: e.id ?? '',
         met_days: e.met,
         met: metClock(e.met),
         utc: utc(e.met),
-        type: e.type,
+        precision: e.time_precision ?? '',
+        kind: kindOf.get(e.id) ?? 'note',
+        severity: e.type,
         label: e.label,
-        text: e.note ?? '',
-      }),
-    );
-    flightEvents.forEach((e, i) =>
-      eventRows.push({
-        mission: m.id,
-        dest: m.dest,
-        status: m.status,
-        layer: 'flight',
-        i,
-        n: e.label ? numberOf(e.met_days, e.label) : '',
-        met_days: e.met_days,
-        met: metClock(e.met_days),
-        utc: utc(e.met_days),
-        type: e.type,
-        label: e.label ?? '',
-        text: e.description ?? '',
+        text: e.note,
+        source: e.source ?? '',
       }),
     );
     for (const l of m.links ?? [])
@@ -202,8 +180,8 @@ const md: string[] = [
   '',
   `Generated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC by \`npm run data:sheet\`. ` +
     `Read-only: fix data in its JSON file. ${missionRows.length} missions, ${eventRows.length} events. ` +
-    'Events come from two layers: overlay (the editorial list /fly shows first, from i18n-src/en-US) ' +
-    "and flight (the mission file's flight.events). n is the number the merged list gives an event; " +
+    "Events are the mission file's flight.events (ADR-107), named by the en-US overlay; " +
+    'n is the event number in MET order, the one the CAPCOM wall shows. ' +
     'UTC is the launch instant plus MET.',
 ];
 for (const dest of [...new Set(missionRows.map((r) => String(r.dest)))].sort()) {
@@ -222,10 +200,14 @@ for (const dest of [...new Set(missionRows.map((r) => String(r.dest)))].sort()) 
       md.push('', 'No events.');
       continue;
     }
-    md.push('', '| n | MET | UTC | layer | type | label | text |', '|---|---|---|---|---|---|---|');
+    md.push(
+      '',
+      '| n | MET | UTC | kind | severity | label | text |',
+      '|---|---|---|---|---|---|---|',
+    );
     for (const e of evs)
       md.push(
-        `| ${e.n} | ${e.met} | ${String(e.utc).slice(0, 19).replace('T', ' ')} | ${e.layer} | ${e.type} | ${mdCell(e.label)} | ${mdCell(e.text)} |`,
+        `| ${e.n} | ${e.met} | ${String(e.utc).slice(0, 19).replace('T', ' ')} | ${e.kind} | ${e.severity} | ${mdCell(e.label)} | ${mdCell(e.text)} |`,
       );
   }
 }

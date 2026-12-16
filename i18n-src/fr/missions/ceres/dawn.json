@@ -6,41 +6,31 @@
   "type": "ORBITEUR · RÉALISÉE",
   "first": "Première mission en orbite autour de deux corps extraterrestres — Vesta, puis Cérès",
   "description": "Dawn a prouvé la propulsion ionique à l’échelle planétaire : elle s’est placée sur la même orbite que l’imposant Vesta, puis est repartie et s’est dirigée en spirale vers la planète naine Cérès – le plus gros objet de la ceinture d’astéroïdes. Les points lumineux dans le cratère Occator sont devenus l'un des mystères emblématiques de la mission, plus tard reliés à des éruptions de saumure issues d'un réservoir profond. Cette entrée de catalogue utilise Cérès comme destination principale ; Vesta est couverte dans le récit ci-dessus.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Delta II élève Dawn vers Vesta et Cérès sur une autoroute en spirale à faible poussée.",
-      "type": "nominal"
+      "note": "Delta II élève Dawn vers Vesta et Cérès sur une autoroute en spirale à faible poussée."
     },
-    {
-      "met": 2717,
-      "label": "CAPTURE DE CÉRÈS",
-      "note": "Les moteurs ioniques freinent Dawn en orbite autour de Cérès ; la campagne de cartographie commence.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Delta II Star-48B (troisième étage)",
-  "flight_events": [
-    {
-      "met": 510,
+    "flyby": {
       "label": "Mars — assistance gravitationnelle",
       "description": "Approche minimale de 542 km le 2009-02-18. L'assistance de Mars a apporté environ 2,6 km/s — de quoi atteindre l'astéroïde Vesta après deux années supplémentaires de spirale à propulsion ionique. Sans elle, Dawn aurait eu besoin de deux fois plus d'ergols ou de deux fois plus de temps de croisière."
     },
-    {
-      "met": 1388,
+    "arrival-1": {
       "label": "Insertion en orbite de Vesta",
       "description": "Capture en orbite de Vesta le 2011-07-16 par propulsion ionique continue — aucun allumage chimique d'insertion n'a été nécessaire, la poussée ionique assurant l'approche progressive. Dawn passe 14 mois en orbite de Vesta, cartographie cette protoplanète différenciée de 530 km de diamètre et confirme que le bassin d'impact Rheasilvia, au pôle sud, est la source des météorites HED qui atteignent la Terre."
     },
-    {
-      "met": 1805,
-      "label": "Départ de Vesta — spirale ionique vers Cérès",
+    "tli-or-tmi": {
+      "label": "Départ de Vesta — spirale à poussée ionique vers Cérès",
       "description": "Départ de Vesta le 2012-09-05. Les moteurs ioniques élargissent la spirale pendant 2,5 ans en direction de Cérès — le premier transfert interplanétaire jamais réalisé sous faible poussée continue entre deux corps. La trajectoire a consommé environ 112 kg de xénon."
     },
-    {
-      "met": 2717.53,
+    "arrival-2": {
+      "label": "CAPTURE DE CÉRÈS",
+      "note": "Les moteurs ioniques freinent Dawn en orbite autour de Cérès ; la campagne de cartographie commence."
+    },
+    "edl-or-oi": {
       "label": "Insertion en orbite de Cérès",
       "description": "Capture en orbite de Cérès le 2015-03-06 — premier engin à orbiter autour d'une planète naine, et premier à orbiter autour de deux corps extraterrestres. Descente en spirale jusqu'à une orbite de cartographie à basse altitude de 35 km en 2018. À court d'hydrazine pour le contrôle d'attitude le 2018-10-31, l'engin reste sur une orbite stable autour de Cérès, monument planétaire protégé à long terme par les règles de protection planétaire."
     }
-  ]
+  },
+  "vehicle_stage": "Delta II Star-48B (troisième étage)"
 }

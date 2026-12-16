@@ -90,64 +90,74 @@
     },
     "events": [
       {
+        "id": "launch-1",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch from LC-39A",
-        "description": "30 August 2026 at 11:26 UTC (7:26 a.m. EDT), Falcon Heavy from Kennedy Space Center."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "launch-2",
         "met_days": 0.0053,
-        "type": "launch",
-        "label": "Side boosters land",
-        "description": "The two side boosters returned to Landing Zones 2 and 40 at Cape Canaveral, scheduled for about T+7:40; the centre core was expended."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "separation",
         "met_days": 0.0219,
-        "type": "separation",
-        "label": "Roman separates",
-        "description": "At T+31:31, after the second stage's second burn put Roman on its roughly three-month transfer to Sun–Earth L2."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-1",
         "met_days": 0.0576,
-        "type": "phasing",
-        "label": "Solar Array Sun Shield",
-        "description": "An hour and 23 minutes after launch the team confirmed Roman's solar array, which also shades the telescope, had deployed."
+        "time_precision": "minute",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "tcm",
         "met_days": 1.19,
-        "type": "tcm",
-        "label": "First course correction",
-        "description": "A burn of about 3 minutes from 12:02 p.m. EDT on 31 August, so accurate that it used about 40 of the 441 pounds of fuel budgeted."
+        "time_precision": "hour",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-2",
         "met_days": 1.28,
-        "type": "phasing",
-        "label": "High-gain antenna",
-        "description": "The 1.7 m antenna swung out in about 4 minutes, done at 2:03 p.m. EDT on 31 August."
+        "time_precision": "hour",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-3",
         "met_days": 1.94,
-        "type": "phasing",
-        "label": "Aperture cover",
-        "description": "The visor-like cover over the telescope's opening deployed on three booms, done at 6:05 a.m. EDT on 1 September."
+        "time_precision": "hour",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-4",
         "met_days": 14,
-        "type": "phasing",
-        "label": "Wide Field Instrument on",
-        "description": "From the morning of 11 September the team cooled the Wide Field Instrument and switched on its 18 detectors; on 13 September they checked its focus mechanism."
+        "time_precision": "day",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-5",
         "met_days": 23,
-        "type": "phasing",
-        "label": "Coronagraph first light",
-        "description": "On 22 September the Coronagraph Instrument saw starlight for the first time: a faint star in the Large Magellanic Cloud."
+        "time_precision": "day",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 100,
-        "type": "edl_or_oi",
-        "label": "L2 orbit insertion (planned)",
-        "description": "About 100 days after launch, early December 2026, Roman enters its halo orbit round L2, 1.5 million km from Earth; then station-keeping burns about every 28 days."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
       }
     ]
   }

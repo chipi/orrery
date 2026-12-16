@@ -6,14 +6,51 @@
   "type": "ORBITER · SUBSATELLITES · FLOWN",
   "first": "High-definition video of Earth rising over the Moon's limb",
   "description": "Kaguya, formally SELENE (Selenological and Engineering Explorer), was Japan's second lunar orbiter after Hiten. Launched on an H-IIA from Tanegashima on 2007-09-14, it carried a 2914 kg main orbiter and two 53 kg subsatellites, Okina and Ouna. All three names come from The Tale of the Bamboo Cutter, whose heroine, Kaguya, is a princess from the Moon. Okina relayed the orbiter's radio link from behind the Moon, which allowed Doppler tracking of the far side's gravity, and Ouna served as a radio source for VLBI tracking. After lunar orbit insertion on 2007-10-03 the orbiter settled into a circular polar orbit at 100 km on 2007-10-18 (Japan time). There its terrain camera, multiband imager, spectral profiler, X-ray and gamma-ray spectrometers, laser altimeter and radar sounder mapped the Moon's shape, composition, gravity and magnetism, while its high-definition camera filmed Earth rising over the limb. The orbiter was lowered to about 50 km on 2009-02-01 and, on 2009-06-10, commanded into a controlled impact near Gill crater.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "H-IIA 2022 (F13) from Tanegashima 2007-09-14.", "type": "nominal" },
-    { "met": 19, "label": "LOI", "note": "Lunar orbit insertion 2007-10-03 into a polar orbit with a 100 km perilune.", "type": "nominal" },
-    { "met": 25, "label": "OKINA RELEASED", "note": "The relay satellite is released 2007-10-09 into a 100 x 2400 km orbit.", "type": "info" },
-    { "met": 28.1, "label": "OUNA RELEASED", "note": "The VLBI radio-source satellite is released 2007-10-12 into a 100 x 800 km orbit.", "type": "info" },
-    { "met": 35, "label": "100 KM ORBIT", "note": "Circular polar orbit at 100 km reached 2007-10-18 (Japan time); the main science phase begins.", "type": "nominal" },
-    { "met": 517.4, "label": "OKINA IMPACT", "note": "Okina falls on the far side near Mineur D crater 2009-02-12.", "type": "info" },
-    { "met": 635.7, "label": "CONTROLLED IMPACT", "note": "The main orbiter is commanded into the surface near Gill crater 2009-06-10 18:25 UTC, ending the mission.", "type": "nominal" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "H-IIA 2022 (F13) from Tanegashima 2007-09-14.",
+      "title": "Launch — H-IIA F13",
+      "description": "Tanegashima Space Center, Japan, 2007-09-14. SELENE (Kaguya) rides an H-IIA 2022 with a 2914 kg main orbiter and two 53 kg subsatellites, Okina and Ouna."
+    },
+    "tcm-1": {
+      "label": "Orbit correction ΔVc1",
+      "description": "2007-09-15 (JST). Corrects the launch injection error with the 500 N engine; the orbit afterwards runs 232,782 x 956 km."
+    },
+    "tcm-2": {
+      "label": "Period adjustment ΔVp1",
+      "description": "By 2007-09-19 (JST). Stretches the orbit to 377,809 x 1,039 km, a period of almost ten days, timed for the Moon."
+    },
+    "tcm-3": {
+      "label": "Period adjustment ΔVp2",
+      "description": "By 2007-09-30 (JST). A trim to 378,132 x 2,243 km before lunar orbit insertion."
+    },
+    "edl-or-oi": {
+      "label": "LOI",
+      "note": "Lunar orbit insertion 2007-10-03 into a polar orbit with a 100 km perilune.",
+      "title": "Lunar orbit insertion",
+      "description": "2007-10-03. After a phasing orbit of about 2.5 revolutions around the Earth, Kaguya is captured into a polar lunar orbit with a 100 km perilune. It settles into a circular orbit at 100 km on 2007-10-18 (Japan time)."
+    },
+    "okina-released": {
+      "label": "OKINA RELEASED",
+      "note": "The relay satellite is released 2007-10-09 into a 100 x 2400 km orbit."
+    },
+    "ouna-released": {
+      "label": "OUNA RELEASED",
+      "note": "The VLBI radio-source satellite is released 2007-10-12 into a 100 x 800 km orbit."
+    },
+    "100-km-orbit": {
+      "label": "100 KM ORBIT",
+      "note": "Circular polar orbit at 100 km reached 2007-10-18 (Japan time); the main science phase begins."
+    },
+    "okina-impact": {
+      "label": "OKINA IMPACT",
+      "note": "Okina falls on the far side near Mineur D crater 2009-02-12."
+    },
+    "controlled-impact": {
+      "label": "CONTROLLED IMPACT",
+      "note": "The main orbiter is commanded into the surface near Gill crater 2009-06-10 18:25 UTC, ending the mission."
+    }
+  },
   "vehicle_stage": "H-IIA 2nd stage"
 }

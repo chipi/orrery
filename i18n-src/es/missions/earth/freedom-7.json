@@ -10,30 +10,22 @@
   "type": "TRIPULADO SUBORBITAL · REALIZADA",
   "first": "Primer estadounidense en el espacio",
   "description": "El vuelo suborbital de 15 minutos de Alan Shepard — primer estadounidense en el espacio, 23 días después del vuelo orbital Vostok 1 de Yuri Gagarin. Apogeo 187 km; aceleración máxima 11,6 g durante la entrada atmosférica; pico de 6,3 g en el ascenso; presión dinámica máxima de unos 28 kPa. La cápsula Freedom 7 amerizó a 487 km en la dirección del vuelo, en el océano Atlántico. Se dice que Shepard comentó «Qué hermosa vista» en el apogeo. El vuelo fue suborbital porque el lanzador Mercury-Redstone no podía alcanzar la velocidad orbital; las misiones orbitales Mercury posteriores usaron el más potente Atlas LV-3B. La cápsula Freedom 7 está expuesta en el Museo Nacional del Aire y el Espacio del Smithsonian, en Washington D. C..",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Mercury-Redstone 3 (MR-3) desde Cabo Cañaveral LC-5, 1961-05-05 14:34 UTC.",
-      "type": "nominal"
+      "note": "Mercury-Redstone 3 (MR-3) desde Cabo Cañaveral LC-5, 1961-05-05 14:34 UTC."
     },
-    {
-      "met": 0.0028,
+    "periscope": {
       "label": "PERISCOPIO",
-      "note": "Shepard en el periscopio: «Qué vista tan hermosa». Nubes sobre la costa este de Florida; informa del lago Okeechobee e identifica la isla Andros.",
-      "type": "info"
+      "note": "Shepard en el periscopio: «Qué vista tan hermosa». Nubes sobre la costa este de Florida; informa del lago Okeechobee e identifica la isla Andros."
     },
-    {
-      "met": 0.0035,
+    "apogee": {
       "label": "APOGEO",
-      "note": "Apogeo de 187 km; ingravidez durante ~5 min.",
-      "type": "info"
+      "note": "Apogeo de 187 km; ingravidez durante ~5 min."
     },
-    {
-      "met": 0.0107,
+    "splashdown": {
       "label": "AMERIZAJE",
-      "note": "La cápsula amerizó a 487 km en la dirección del vuelo, en el océano Atlántico. Recuperación por el USS Lake Champlain.",
-      "type": "nominal"
+      "note": "La cápsula amerizó a 487 km en la dirección del vuelo, en el océano Atlántico. Recuperación por el USS Lake Champlain."
     }
-  ]
+  }
 }

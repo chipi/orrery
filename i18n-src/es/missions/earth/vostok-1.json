@@ -10,30 +10,22 @@
   "type": "ÓRBITA TERRESTRE TRIPULADA · REALIZADA",
   "first": "Primer humano en el espacio; primer vuelo orbital tripulado",
   "description": "El vuelo de una sola órbita de 108 minutos de Yuri Gagarin — el primer vuelo espacial tripulado de la historia y el primer humano en orbitar la Tierra. Lanzado el 1961-04-12 a las 06:07 UTC desde Baikonur en un cohete Vostok-K (8K72K); órbita de 169 × 327 km, inclinación de 65°. El módulo de descenso esférico eyectó a Gagarin a unos 7 km de altitud (un hecho que la URSS ocultó durante años para reclamar un aterrizaje tripulado completo según las reglas de la FAI). Gagarin descendió en paracaídas hasta Smelovka, óblast de Sarátov; la cápsula aterrizó por separado y se exhibe en el Museo RKK Energia en Korolyov, Rusia. El vuelo puso fin a la década de trabajo de Korolyov en misiles y satélites y desencadenó el programa estadounidense de vuelos tripulados + el compromiso de Kennedy de llegar a la Luna seis semanas después.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Vostok-K desde Baikonur, sitio 1 (Plataforma Gagarin), 1961-04-12 06:07 UTC. Gagarin: «¡Poyejali!» (¡Vamos!)",
-      "type": "nominal"
+      "note": "Vostok-K desde Baikonur, sitio 1 (Plataforma Gagarin), 1961-04-12 06:07 UTC. Gagarin: «¡Poyejali!» (¡Vamos!)"
     },
-    {
-      "met": 0.006944,
+    "orbit-insert": {
       "label": "INSERCIÓN EN ÓRBITA",
-      "note": "Una sola órbita a 181 × 327 km, con una inclinación de 65°.",
-      "type": "nominal"
+      "note": "Una sola órbita a 181 × 327 km, con una inclinación de 65°."
     },
-    {
-      "met": 0.054167,
+    "retrofire": {
       "label": "ENCENDIDO DE RETROCOHETES",
-      "note": "El retrocohete TDU-1 se enciende para abandonar la órbita. El sistema de separación del módulo de servicio falla parcialmente — los amarres se liberan con retraso, la cápsula da vueltas durante ~10 min.",
-      "type": "warning"
+      "note": "El retrocohete TDU-1 se enciende para abandonar la órbita. El sistema de separación del módulo de servicio falla parcialmente — los amarres se liberan con retraso, la cápsula da vueltas durante ~10 min."
     },
-    {
-      "met": 0.075,
+    "crew-eject": {
       "label": "EYECCIÓN DEL COSMONAUTA",
-      "note": "Gagarin fue eyectado del módulo de descenso a ~7 km de altitud; descendió en paracaídas hacia Smelovka, óblast de Saratov. La cápsula aterrizó por separado.",
-      "type": "info"
+      "note": "Gagarin fue eyectado del módulo de descenso a ~7 km de altitud; descendió en paracaídas hacia Smelovka, óblast de Saratov. La cápsula aterrizó por separado."
     }
-  ]
+  }
 }

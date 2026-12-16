@@ -6,31 +6,27 @@
   "type": "VOORBIJVLUCHT · GEVLOGEN",
   "first": "Eerste ruimtevaartuig dat Mars bereikte en close-upbeelden van een andere planeet terugzond",
   "description": "De missie die de dromen van een leefbare Mars beëindigde. De 22 korrelige beelden van Mariner 4, genomen tijdens een 25 minuten durende dichtste nadering op 9.846 km hoogte, toonden een gekraterd oppervlak dat op de Maan leek — geen kanalen, geen vegetatie, geen duidelijk leven. De atmosfeer was ongeveer 15× dunner dan verwacht. De ontdekking veranderde Mars in de publieke verbeelding van zusterplaneet van de Aarde in een dode wereld. Het volgen van het ruimtevaartuig leverde ook een meting op van de structuur van de zonnewind tussen de planeten.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Atlas LV-3 Agena-D stijgt op vanaf Cape Canaveral LC-12.",
-      "type": "nominal"
+      "note": "Atlas LV-3 Agena-D stijgt op vanaf Cape Canaveral LC-12."
     },
-    {
-      "met": 8,
+    "tcm": {
       "label": "TCM-1",
-      "note": "Eerste tussenkoerscorrectie voltooid; traject vergrendeld.",
-      "type": "nominal"
+      "note": "Eerste tussenkoerscorrectie voltooid; traject vergrendeld."
     },
-    {
-      "met": 229,
+    "flyby": {
       "label": "SCHEERVLUCHT LANGS MARS",
-      "note": "Dichtste nadering 9.846 km. 22 beelden teruggestuurd in ongeveer drie weken tijdens het afspelen van de gegevens.",
-      "type": "nominal"
+      "note": "Dichtste nadering 9.846 km. 22 beelden teruggestuurd in ongeveer drie weken tijdens het afspelen van de gegevens."
     },
-    {
-      "met": 229.5,
+    "first-images": {
       "label": "EERSTE BEELDEN",
-      "note": "Eerste close-upbeelden van een andere planeet die ooit naar de Aarde zijn teruggestuurd.",
-      "type": "info"
+      "note": "Eerste close-upbeelden van een andere planeet die ooit naar de Aarde zijn teruggestuurd."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-injectie",
+      "description": "Een ontsteking van de Agena D bovenste trap stuurt Mariner 4 op een overbrengingstraject van 228 dagen naar Mars."
     }
-  ],
+  },
   "vehicle_stage": "Agena D-bovenste trap"
 }

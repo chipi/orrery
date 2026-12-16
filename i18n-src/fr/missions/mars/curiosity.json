@@ -7,61 +7,43 @@
   "first": "Premier rover martien alimenté par énergie nucléaire ; premier atterrissage par grue volante",
   "dispatch": "Curiosity est un laboratoire alimenté par énergie nucléaire de la taille d'une petite voiture, et le difficile était de le poser au sol. Trop lourd pour les airbags, il a été abaissé sur Mars en 2012 par une grue volante propulsée par fusée selon une séquence si risquée que ses concepteurs l'ont appelée sept minutes de terreur — et cela a fonctionné du premier coup. Depuis, il a creusé son chemin à travers cratère Gale et répondu à la question pour laquelle il avait été envoyé : le cratère contenait autrefois un lac, avec la chimie qu'une forme de vie aurait pu utiliser. Mars avait été habitable. Curiosity roule toujours, escaladant une montagne de roches en strates qui se lit comme le propre livre d'histoire de la planète.",
   "description": "La mission phare qui a défini l'exploration moderne de Mars. Curiosity a la taille d'une voiture, est alimenté au plutonium, et a parcouru plus de 36 km à travers cratère Gale depuis son atterrissage en 2012. Ses instruments ont confirmé que Mars avait autrefois des conditions habitables — de l'eau en écoulement, des composés organiques complexes, la chimie dont la vie aurait besoin. La séquence d'entrée, descente et atterrissage « sept minutes de terreur », terminée par une grue volante abaissant le rover par câbles, est maintenant la norme de la NASA pour livrer de grandes charges utiles à la surface de Mars.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Atlas V 541 décollage de Cap Canaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 541 décollage de Cap Canaveral SLC-41."
     },
-    {
-      "met": 0.005,
+    "tli-or-tmi": {
       "label": "ALLUMAGE D'INJECTION TRANS-MARTIENNE",
-      "note": "Injection trans-Mars : MSL est placé sur une trajectoire héliocentrique en direction de Mars.",
-      "type": "nominal"
+      "note": "Injection trans-Mars : MSL est placé sur une trajectoire héliocentrique en direction de Mars."
     },
-    {
-      "met": 46,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Premier correctif de trajectoire mid-course.",
-      "type": "nominal"
+      "note": "Premier correctif de trajectoire mid-course."
     },
-    {
-      "met": 213,
-      "label": "TCM-3",
-      "note": "Troisième correction de trajectoire ; affine la cible dans le cratère Gale.",
-      "type": "nominal"
-    },
-    {
-      "met": 254,
-      "label": "EDA — SEPT MINUTES DE TERREUR",
-      "note": "Entrée atmosphérique, parachute supersonique, rétrofusées de la grue volante, rover abaissé par câbles.",
-      "type": "nominal"
-    },
-    {
-      "met": 254.005,
-      "label": "PRISE DE CONTACT",
-      "note": "Curiosity arrive à Aeolis Palus, cratère Gale, 2012-08-06 05:17:57 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 254.01,
-      "label": "PREMIÈRES IMAGES",
-      "note": "Hazcam transmet la première image en basse résolution de la surface.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "étage supérieur Centaur (Atlas V 541)",
-  "flight_events": [
-    {
-      "met": 121,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Allumage d'affinage à mi-croisière. À ce stade, Curiosity est sorti du puits gravitationnel terrestre et suit une trajectoire héliocentrique stable."
     },
-    {
-      "met": 246,
+    "tcm-3": {
+      "label": "TCM-3",
+      "note": "Troisième correction de trajectoire ; affine la cible dans le cratère Gale."
+    },
+    "tcm-4": {
       "label": "TCM-4 — quatrième correction (deux autres possibilités restaient avant l'atterrissage)",
       "description": "Dernière grande retouche de trajectoire avant l'entrée dans l'atmosphère martienne. L'EDL exige une précision de visée inférieure à 1 km à l'interface atmosphérique ; la TCM-4 la fournit."
+    },
+    "arrival": {
+      "label": "EDA — SEPT MINUTES DE TERREUR",
+      "note": "Entrée atmosphérique, parachute supersonique, rétrofusées de la grue volante, rover abaissé par câbles."
+    },
+    "edl-or-oi": {
+      "label": "PRISE DE CONTACT",
+      "note": "Curiosity arrive à Aeolis Palus, cratère Gale, 2012-08-06 05:17:57 UTC."
+    },
+    "first-images": {
+      "label": "PREMIÈRES IMAGES",
+      "note": "Hazcam transmet la première image en basse résolution de la surface."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur Centaur (Atlas V 541)"
 }

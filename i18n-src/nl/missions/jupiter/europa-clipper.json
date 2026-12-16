@@ -6,37 +6,31 @@
   "type": "ORBITER + MEERDERE VOORBIJVLUCHTEN · ACTIEF",
   "first": "Eerste missie gewijd aan het karakteriseren van de bewoonbaarheid van een ijzige maan; grootste ruimtevaartuig dat NASA ooit voor een planetaire missie heeft gelanceerd (6065 kg, 100-m² zonnepanelen)",
   "description": "Europa Clipper gaat naar Jupiter om Europa te bestuderen — een 3.121-km ijzige maan waarvan wordt aangenomen dat deze een wereldwijd vloeibaar-waterocean onder een 15-25 km dikke ijslaag herbergt, de meest toegankelijke potentieel-bewoonbare omgeving in het zonnestelsel. Gelanceerd 2024-10-14 op een Falcon Heavy bij C3 41,7. Een Mars-zwaartekrachtassist in maart 2025 boog de baan richting Aarde; een Aarde-zwaartekrachtassist 2026-12 geeft de laatste duw naar buiten; aankomst Jupiter 2030-04-11 voor baaninsertie. De baanronde voert 49 nauwe Europa-voorbijvluchten uit over vier jaar — passerend binnen 25 km van Europa's oppervlak bij de nauwste passages, ontworpen om de hele maan in kaart te brengen en tegelijkertijd de stralingsdosis van het ruimtevaartuig in Jupiters brute stralingsgordels te beperken. Instrumenten: REASON ijsdoordringende radar, MASPEX massaspectrometer (bemonstert pluimmateriaal indien aanwezig), E-THEMIS thermische beeldvormer (vindt actieve geysers), magnetometer + plasmainstrumenten bevestigen oceaandiepte uit geïnduceerde magnetische respons.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Falcon Heavy van Kennedy LC-39A.",
-      "type": "nominal"
+      "note": "Falcon Heavy van Kennedy LC-39A."
     },
-    {
-      "met": 138,
+    "flyby-1": {
       "label": "MARS-ZWAARTEKRACHTASSIST",
-      "note": "2025-03-01. Buigt het traject af richting een nieuwe ontmoeting met de Aarde.",
-      "type": "info"
+      "note": "2025-03-01. Buigt het traject af richting een nieuwe ontmoeting met de Aarde."
     },
-    {
-      "met": 780,
+    "flyby-2": {
       "label": "AARDE-ZWAARTEKRACHTASSIST",
-      "note": "2026-12-03. Laatste versnelling op de uitgaande route naar Jupiter.",
-      "type": "info"
+      "note": "2026-12-03. Laatste versnelling op de uitgaande route naar Jupiter."
     },
-    {
-      "met": 2005,
+    "arrival": {
       "label": "JUPITER-BENADERING",
-      "note": "2030-04-11. Finale benadering naar JOI.",
-      "type": "info"
+      "note": "2030-04-11. Finale benadering naar JOI."
     },
-    {
-      "met": 2005.005,
+    "edl-or-oi": {
       "label": "JUPITER-BAANINSERTIE",
-      "note": "Baaninsertie-ontsteking. 49 Europa-voorbijvluchten over 4 jaar volgen.",
-      "type": "info"
+      "note": "Baaninsertie-ontsteking. 49 Europa-voorbijvluchten over 4 jaar volgen."
+    },
+    "tli-or-tmi": {
+      "label": "Vertrek van de Aarde",
+      "description": "De tweede trap van de Falcon Heavy brengt Clipper op een C3 van 41,7 km²/s² in een traject met een zwaartekrachtassist bij Mars."
     }
-  ],
+  },
   "vehicle_stage": "tweede trap van de Falcon Heavy"
 }

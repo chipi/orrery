@@ -6,59 +6,51 @@
   "type": "PHOBOS-PROBENRÜCKGABE · AKTIV",
   "first": "Erste Probenrückkehr von einem Marsmond",
   "description": "Martian Moons eXploration ist der Plan von JAXA, auf Phobos zu landen, etwa 10 g Regolith zu schöpfen und nach Hause zu bringen. Die Proben könnten eine seit langem diskutierte Frage klären: Handelt es sich bei Phobos und Deimos um eingefangene Asteroiden oder um Fragmente eines antiken Einschlags auf dem Mars selbst? Die Mission umfasst auch einen deutsch-französischen Rover für die Oberflächenmobilität von Phobos – ein völlig anderes Operationsmodell als alles, was die Hayabusa-Missionen in Itokawa oder Ryugu taten. Wegen der Verzögerungen der H3-Rakete von JAXA rückte der Start von 2024 auf 2026; MMX startete am 19. Oktober 2026 und soll im August 2027 in die Marsumlaufbahn einschwenken.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "H3-Flug 10 von Tanegashima, 19. Oktober 2026 – die erste H3, die eine Sonde zu einem anderen Planeten schickte.",
-      "type": "nominal"
+      "note": "H3-Flug 10 von Tanegashima, 19. Oktober 2026 – die erste H3, die eine Sonde zu einem anderen Planeten schickte."
     },
-    {
-      "met": 286,
-      "label": "EINSCHWENKEN IN DIE MARSUMLAUFBAHN",
-      "note": "Einfangen in der Marsumlaufbahn; Transfer in die Quasi-Umlaufbahn von Phobos in den folgenden Monaten.",
-      "type": "nominal"
-    },
-    {
-      "met": 986,
-      "label": "ROVER-EINSATZ",
-      "note": "DLR/CNES-Rover (~25 kg) wird für Messungen vor Ort auf der Phobos-Oberfläche abgesetzt.",
-      "type": "info"
-    },
-    {
-      "met": 1351,
-      "label": "PHOBOS-PROBE",
-      "note": "MMX landet auf Phobos; ~10 g Regolith gesammelt.",
-      "type": "info"
-    },
-    {
-      "met": 1716,
-      "label": "RÜCKKEHR ZUR ERDE",
-      "note": "Proben-Wiedereintrittskapsel erreicht die Erde etwa 2031.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "zweite Stufe der H3-24L",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Erste Nachkorrekturzündung nach dem Einschuss Richtung Mars."
     },
-    {
-      "met": 150,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 250,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 275,
+    "tcm-4": {
       "label": "TCM-4 — letzte vor dem Einschwenken in die Marsumlaufbahn",
       "description": "Letzte Anflugausrichtung."
+    },
+    "arrival": {
+      "label": "EINSCHWENKEN IN DIE MARSUMLAUFBAHN",
+      "note": "Einfangen in der Marsumlaufbahn; Transfer in die Quasi-Umlaufbahn von Phobos in den folgenden Monaten."
+    },
+    "rover-deploy": {
+      "label": "ROVER-EINSATZ",
+      "note": "DLR/CNES-Rover (~25 kg) wird für Messungen vor Ort auf der Phobos-Oberfläche abgesetzt."
+    },
+    "phobos-sample": {
+      "label": "PHOBOS-PROBE",
+      "note": "MMX landet auf Phobos; ~10 g Regolith gesammelt."
+    },
+    "earth-return": {
+      "label": "RÜCKKEHR ZUR ERDE",
+      "note": "Proben-Wiedereintrittskapsel erreicht die Erde etwa 2031."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-Injektion",
+      "description": "Die H3-Oberstufe brachte MMX auf ihren Transferkurs zum Mars; JAXA bestätigte die Trennung 71 Minuten und 13 Sekunden nach dem Start."
+    },
+    "edl-or-oi": {
+      "label": "Probenentnahme auf Phobos",
+      "description": "Geplant für 2030, nachdem der Rover Idefix im Jahr 2029 gelandet ist. MMX wird zur Oberfläche von Phobos absinken, mit seinen Bohr- und pneumatischen Probennehmern mindestens 10 g Regolith sammeln und dann wieder abheben. Die Proben kehren 2031 zur Erde zurück – das erste Material von einem Mond des Mars, das voraussichtlich dabei helfen wird zu klären, ob Phobos ein eingefangener Asteroid ist oder Trümmer eines gewaltigen Einschlags auf dem Mars."
     }
-  ]
+  },
+  "vehicle_stage": "zweite Stufe der H3-24L"
 }

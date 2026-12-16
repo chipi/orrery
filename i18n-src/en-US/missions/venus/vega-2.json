@@ -6,24 +6,24 @@
   "type": "FLYBY + LANDER + BALLOON · FLOWN",
   "first": "First chemical analysis of Venusian highland-type soil (Aphrodite Terra, 1985); paired Halley encounter with Vega 1 fed Giotto's targeting solution",
   "description": "Twin of Vega 1, launched 6 days later (1984-12-21) for redundancy + a paired Halley armada solution. Vega 2's descent module landed 1985-06-15 in Rusalka Planitia, on the northern flank of Aphrodite Terra, and used XRF spectrometry to find anorthosite-norite-troctolite material — the first chemical analysis of highland-type Venusian crust (the composition resembles lunar highlands, though the landing site itself is a plain). Its balloon performed identically to Vega 1's, drifting in the opposite hemisphere at ~240 km/h. The bus flew past comet 1P/Halley at 8030 km on 1986-03-09. Together the two Vega buses returned the first close-up cometary-nucleus images and refined the position fix that allowed Giotto to attempt a 596 km flyby five days later.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Proton-K / D-1 lifts Vega 2 from Baikonur 6 days behind Vega 1.",
-      "type": "nominal"
+      "title": "Launch — Proton-K",
+      "description": "Baikonur Cosmodrome, 1984-12-21 — 6 days after Vega 1. Twin mission, identical hardware, slightly different Venus arrival geometry so the two landers + balloons sampled different regions of the atmosphere + surface."
     },
-    {
-      "met": 176,
+    "flyby-1": {
       "label": "VENUS ENCOUNTER",
       "note": "Descent module lands at Aphrodite Terra (Rusalka Planitia) + returns first chemical analysis of highland-type Venusian crust.",
-      "type": "nominal"
+      "title": "Venus — flyby + lander + balloon",
+      "description": "1985-06-15. Lander touched down on Aphrodite Terra; balloon drifted about 11,100 km at 54 km altitude before its batteries failed. Vega 2 surface samples returned the first X-ray fluorescence chemistry from the highlands — anorthositic, distinct from Vega 1's lowland sampling."
     },
-    {
-      "met": 443,
+    "flyby-2": {
       "label": "HALLEY FLYBY",
       "note": "Closest approach to comet 1P/Halley at 8030 km — paired position fix for Giotto.",
-      "type": "nominal"
+      "title": "Halley — flyby (Halley Armada)",
+      "description": "Closest approach 8,030 km from Halley's nucleus on 1986-03-09, three days after Vega 1. Together the two Vegas + Sakigake/Suisei + Giotto delivered the first multi-spacecraft cometary observation campaign in history — pathway-data sharing across NASA, ESA, Roscosmos (then Soviet Intercosmos), and JAXA's predecessors was unprecedented for the period."
     }
-  ]
+  }
 }

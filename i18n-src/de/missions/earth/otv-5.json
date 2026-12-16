@@ -6,24 +6,18 @@
   "type": "UNBEMANNTES RAUMFLUGZEUG · GEFLOGEN",
   "first": "USA-277 — 780 Tage im Orbit, KSC Shuttle Landing Facility",
   "description": "Fünfter X-37B-Flug, erster Start auf einer Falcon 9 anstelle einer Atlas V — und der einzige X-37B-Flug auf einer Falcon 9 Block 4. Gestartet am 2017-09-07 um 14:00 UTC von KSC LC-39A (die Erststufe wurde entlang der Flugbahn auf LZ-1 geborgen); landete am 2019-10-27 um 07:51 UTC am KSC SLF. 780 Tage im Orbit. Erster X-37B-Flug in eine Umlaufbahn mit höherer Inklination (54,5°) — erweitert das öffentlich verfolgbare Überflugmuster.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Falcon 9 Block 4 von KSC LC-39A, 2017-09-07.",
-      "type": "nominal"
+      "note": "Falcon 9 Block 4 von KSC LC-39A, 2017-09-07."
     },
-    {
-      "met": 390,
+    "on-orbit-ops": {
       "label": "ORBITALE OPERATIONEN",
-      "note": "Apogäum etwa 360 km, Inklination 54,5°, durch Beobachtung von Amateuren verfolgt (nicht veröffentlicht); eingestufte Nutzlastoperationen.",
-      "type": "info"
+      "note": "Apogäum etwa 360 km, Inklination 54,5°, durch Beobachtung von Amateuren verfolgt (nicht veröffentlicht); eingestufte Nutzlastoperationen."
     },
-    {
-      "met": 780,
+    "landing": {
       "label": "LANDUNG",
-      "note": "Autonome Landung auf der Landebahn am KSC Shuttle Landing Facility 2019-10-27.",
-      "type": "nominal"
+      "note": "Autonome Landung auf der Landebahn am KSC Shuttle Landing Facility 2019-10-27."
     }
-  ]
+  }
 }

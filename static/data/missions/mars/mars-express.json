@@ -67,52 +67,67 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Soyuz-FG / Fregat",
-        "description": "Baikonur Cosmodrome, 2003-06-02. ESA's first Mars mission, launched on a Russian Soyuz under a cooperative contract. Carried the Beagle 2 lander, designed by the UK's Beagle Project. Mars Express is still operational, one of the longest-running Mars orbiters (after Mars Odyssey)."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.064,
-        "type": "tli_or_tmi",
-        "label": "Trans-Mars injection",
-        "description": "Fregat upper stage burn at T+90 minutes sends Mars Express on a 6.5-month Hohmann-like transfer."
+        "time_precision": "minute",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 2,
-        "type": "tcm",
-        "label": "TCM-1",
-        "description": "First post-TMI cleanup."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-2",
         "met_days": 47.38,
-        "type": "tcm",
-        "label": "TCM-2",
-        "description": "Mid-cruise refinement."
+        "time_precision": "hour",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-3",
         "met_days": 110,
-        "type": "tcm",
-        "label": "TCM-3",
-        "description": "Mid-cruise refinement."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-4",
         "met_days": 200,
-        "type": "tcm",
-        "label": "TCM-4",
-        "description": "Final approach targeting."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 206,
-        "type": "arrival",
-        "label": "Mars approach + Beagle 2 release",
-        "description": "2003-12-19. Beagle 2 lander separated for independent EDL toward Isidis Planitia. Mars Express continued to MOI alone."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 206.01,
-        "type": "edl_or_oi",
-        "label": "Mars orbit insertion",
-        "description": "2003-12-25 — Christmas Day. 37-minute main engine burn captured Mars Express into an initial ~250 × 150,000 km orbit, later trimmed to the operational ~298 × 10,107 km near-polar science orbit. Beagle 2 had separated 6 days earlier and landed the same day (2003-12-25) but failed to fully deploy its solar panels — only discovered in 2015 from MRO HiRISE imagery. Mars Express's MARSIS radar later mapped subsurface ice and in 2018 found a bright radar reflector under the south polar cap, read as a subglacial lake — an interpretation still disputed."
+        "time_precision": "hour",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
+      },
+      {
+        "id": "beagle-2-silent",
+        "met_days": 212,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "warning"
       }
     ],
     "interplanetary_profile": {

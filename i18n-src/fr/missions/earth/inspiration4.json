@@ -12,30 +12,22 @@
   "type": "VOL LIBRE HABITÉ · RÉALISÉE",
   "first": "Premier vol spatial orbital entièrement civil ; collecta 243 M$ pour le St. Jude Children's Research Hospital",
   "description": "Jared Isaacman, Sian Proctor, Hayley Arceneaux et Chris Sembroski — le premier vol orbital intégralement habité par des personnes qui n'étaient pas des astronautes gouvernementaux professionnels. Lancés le 2021-09-16 à 00:02 UTC depuis LC-39A sur Falcon 9 B1062 (troisième vol), à bord de Crew Dragon Resilience (C207, déjà volé sur Crew-1). Atteignirent une orbite circulaire à 585 km, 51,6° d'inclinaison — l'orbite habitée la plus haute depuis les missions de service de Hubble. Sans amarrage à une station ; trois jours de vol libre, incluant la première coupole à bord (en remplacement de l'adaptateur d'amarrage). Amerrissage au large de la Floride le 2021-09-18 à 23:06 UTC. La mission collecta plus de 243 M$ pour le St. Jude Children's Research Hospital — Arceneaux est une ancienne patiente de St. Jude et la première survivante du cancer en orbite.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Falcon 9 B1062 depuis LC-39A, 2021-09-16 00:02 UTC.",
-      "type": "nominal"
+      "note": "Falcon 9 B1062 depuis LC-39A, 2021-09-16 00:02 UTC."
     },
-    {
-      "met": 0.05,
+    "orbit": {
       "label": "ORBITE",
-      "note": "Orbite circulaire de 585 km, inclinaison de 51,6° — orbite habitée la plus haute depuis l'entretien de Hubble.",
-      "type": "nominal"
+      "note": "Orbite circulaire de 585 km, inclinaison de 51,6° — orbite habitée la plus haute depuis l'entretien de Hubble."
     },
-    {
-      "met": 1,
+    "cupola-window": {
       "label": "HUBLOT DE LA COUPOLE",
-      "note": "Premier regard à travers le dôme de la Crew Dragon (remplaçant l'adaptateur d'amarrage).",
-      "type": "info"
+      "note": "Premier regard à travers le dôme de la Crew Dragon (remplaçant l'adaptateur d'amarrage)."
     },
-    {
-      "met": 2.96,
+    "splashdown": {
       "label": "AMERRISSAGE",
-      "note": "Resilience a amerri au large de la côte de la Floride le 2021-09-18 à 23:06 UTC.",
-      "type": "nominal"
+      "note": "Resilience a amerri au large de la côte de la Floride le 2021-09-18 à 23:06 UTC."
     }
-  ]
+  }
 }

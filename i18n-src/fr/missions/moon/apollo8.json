@@ -12,65 +12,46 @@
   "type": "HABITÉ ORBITE LUNAIRE · RÉALISÉE",
   "first": "Premiers humains à quitter l'orbite terrestre basse + à se mettre en orbite autour de la Lune",
   "description": "La première mission habitée à quitter l'orbite terrestre basse, la première à s'échapper de la gravité terrestre, et la première à orbiter autour de la Lune. Lancée le 1968-12-21 lors du premier vol habité de Saturn V (AS-503), Apollo 8 est entrée en orbite lunaire la veille de Noël 1968. La photographie « Earthrise » d'Anders, prise lors de la quatrième orbite, est devenue l'une des images les plus influentes de l'histoire. L'équipage a lu la Genèse à la télévision en direct pour un public estimé jusqu'à un milliard de spectateurs — l'émission la plus regardée jusque-là. 10 orbites plus tard, ils ont allumé le moteur SPS pour la TEI à l'arrière de la Lune, revenant à un amerrissage dans l'océan Pacifique le 1968-12-27. La NASA avait décidé en août 1968 de remplacer la charge utile d'Apollo 8 par une mission d'orbite lunaire CSM uniquement, en remplacement d'un test de LM en orbite terrestre haute, après que les renseignements de la CIA ont suggéré que l'URSS pourrait tenter un vol circumlunaire en premier.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Saturn V (AS-503) depuis Centre spatial Kennedy LC-39A 1968-12-21 12:51 UTC — premier vol habité du Saturn V.",
-      "type": "nominal"
+      "note": "Saturn V (AS-503) depuis Centre spatial Kennedy LC-39A 1968-12-21 12:51 UTC — premier vol habité du Saturn V."
     },
-    {
-      "met": 0.118,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Allumage d'injection translunaire — première évasion habitée de la gravité terrestre. S-IVB ∆v ~3,05 km/s.",
-      "type": "nominal"
+      "note": "Allumage d'injection translunaire — première évasion habitée de la gravité terrestre. S-IVB ∆v ~3,05 km/s."
     },
-    {
-      "met": 2.881,
-      "label": "LOI",
-      "note": "Insertion en orbite lunaire derrière la Lune, hors contact radio. Allumage SPS ~0,91 km/s. Premiers humains à orbiter autour d'un autre corps céleste.",
-      "type": "nominal"
-    },
-    {
-      "met": 3.16,
-      "label": "LEVER DE TERRE",
-      "note": "Anders photographie la Terre se levant au-dessus de l'horizon lunaire lors de la quatrième orbite (1968-12-24, AS08-14-2383).",
-      "type": "info"
-    },
-    {
-      "met": 3.5,
-      "label": "LECTURE DE LA GENÈSE",
-      "note": "L'équipage lit la Genèse à la télévision en direct devant un public estimé jusqu'à un milliard de téléspectateurs — l'émission la plus regardée jusqu'à cette date.",
-      "type": "info"
-    },
-    {
-      "met": 3.722,
-      "label": "TEI",
-      "note": "Injection Trans-Terre derrière la Lune (1968-12-25 06:10 UTC). SPS ∆v ~1,07 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 6.125,
-      "label": "AMERRISSAGE",
-      "note": "CM amerri dans le Pacifique Nord le 1968-12-27. Récupération par l'USS Yorktown.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 0.458,
+    "tcm-1": {
       "label": "Correction de trajectoire",
       "description": "Allumage du SPS à GET 10:59:59 (1968-12-21 23:50 UTC), 24,8 ft/s (7,6 m/s), abaissant le périlune prévu de 459 à 66,3 nmi."
     },
-    {
-      "met": 2.542,
+    "tcm-2": {
       "label": "Correction de trajectoire",
       "description": "Retouche RCS à GET 60:59:56 (1968-12-24 01:50 UTC), 1,4 ft/s (0,4 m/s), affinant les conditions d'insertion en orbite lunaire."
     },
-    {
-      "met": 4.333,
+    "loi": {
+      "label": "LOI",
+      "note": "Insertion en orbite lunaire derrière la Lune, hors contact radio. Allumage SPS ~0,91 km/s. Premiers humains à orbiter autour d'un autre corps céleste."
+    },
+    "earthrise": {
+      "label": "LEVER DE TERRE",
+      "note": "Anders photographie la Terre se levant au-dessus de l'horizon lunaire lors de la quatrième orbite (1968-12-24, AS08-14-2383)."
+    },
+    "genesis-reading": {
+      "label": "LECTURE DE LA GENÈSE",
+      "note": "L'équipage lit la Genèse à la télévision en direct devant un public estimé jusqu'à un milliard de téléspectateurs — l'émission la plus regardée jusqu'à cette date."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Injection Trans-Terre derrière la Lune (1968-12-25 06:10 UTC). SPS ∆v ~1,07 km/s."
+    },
+    "tcm-3": {
       "label": "Correction de trajectoire sur le trajet de retour",
       "description": "La seule correction du trajet de retour (le rapport la nomme la troisième), 4,8 ft/s (1,5 m/s) à GET 103:59:54, 1968-12-25 20:50 UTC."
+    },
+    "earth-return": {
+      "label": "AMERRISSAGE",
+      "note": "CM amerri dans le Pacifique Nord le 1968-12-27. Récupération par l'USS Yorktown."
     }
-  ]
+  }
 }

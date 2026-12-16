@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { readMissionFile } from '$lib/test-helpers/mission-file';
 
 const ROOT = join(process.cwd(), 'static/data/missions');
 
@@ -15,11 +16,9 @@ for (const d of readdirSync(ROOT, { withFileTypes: true })) {
   if (!d.isDirectory()) continue;
   for (const f of readdirSync(join(ROOT, d.name))) {
     if (!f.endsWith('.json') || f === 'index.json') continue;
-    const m = JSON.parse(readFileSync(join(ROOT, d.name, f), 'utf8')) as {
-      id: string;
-      flight?: { events?: Ev[] };
-    };
-    if (m.flight?.events?.length) missions.push({ id: m.id, events: m.flight.events });
+    const m = readMissionFile(join(ROOT, d.name, f));
+    const events = (m.flight?.events ?? []) as Ev[];
+    if (events.length) missions.push({ id: m.id, events });
   }
 }
 

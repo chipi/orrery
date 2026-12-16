@@ -12,65 +12,46 @@
   "type": "EQUIPAGGIATO ORBITA LUNARE · COMPLETATA",
   "first": "Primi esseri umani a lasciare l'orbita terrestre bassa + a orbitare intorno alla Luna",
   "description": "La prima missione con equipaggio a lasciare l'orbita terrestre bassa, la prima a sfuggire alla gravità terrestre e la prima a orbitare attorno alla Luna. Lanciato il 1968-12-21 con il primo volo con equipaggio del Saturn V (AS-503), Apollo 8 entrò in orbita lunare alla Vigilia di Natale del 1968. La fotografia «Earthrise» di Anders, scattata durante la quarta orbita, divenne una delle immagini più influenti della storia. L'equipaggio lesse dal Genesi in diretta televisiva davanti a un pubblico stimato fino a 1 miliardo di spettatori — la trasmissione più vista fino ad allora. 10 orbite dopo accesero il motore SPS per la TEI sul lato nascosto della Luna, rientrando con l'ammaraggio nel Pacifico il 1968-12-27. La NASA aveva deciso nell'agosto 1968 di sostituire il carico utile di Apollo 8, da un test del LM in orbita terrestre alta a una missione lunare con solo il CSM, dopo che i servizi segreti della CIA avevano suggerito che l'URSS potesse tentare per prima un volo circumlunare.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Saturn V (AS-503) da Kennedy Space Center LC-39A 1968-12-21 12:51 UTC — primo volo con equipaggio del Saturn V.",
-      "type": "nominal"
+      "note": "Saturn V (AS-503) da Kennedy Space Center LC-39A 1968-12-21 12:51 UTC — primo volo con equipaggio del Saturn V."
     },
-    {
-      "met": 0.118,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Accensione per l'iniezione translunare — primo equipaggio a sfuggire alla gravità terrestre. S-IVB ∆v ~3,05 km/s.",
-      "type": "nominal"
+      "note": "Accensione per l'iniezione translunare — primo equipaggio a sfuggire alla gravità terrestre. S-IVB ∆v ~3,05 km/s."
     },
-    {
-      "met": 2.881,
-      "label": "LOI",
-      "note": "Inserimento in orbita lunare dietro la Luna, fuori contatto radio. Accensione dell'SPS di ~0,91 km/s. I primi esseri umani in orbita attorno a un altro corpo celeste.",
-      "type": "nominal"
-    },
-    {
-      "met": 3.16,
-      "label": "SORGERE DELLA TERRA",
-      "note": "Anders fotografa la Terra che sorge sull'orizzonte lunare durante la quarta orbita (1968-12-24, AS08-14-2383).",
-      "type": "info"
-    },
-    {
-      "met": 3.5,
-      "label": "LETTURA DELLA GENESI",
-      "note": "L'equipaggio legge dalla Genesi in diretta televisiva a un pubblico stimato fino a 1 miliardo di spettatori — la trasmissione più vista fino a quella data.",
-      "type": "info"
-    },
-    {
-      "met": 3.722,
-      "label": "TEI",
-      "note": "Iniezione trans-terrestre dietro la Luna (1968-12-25 06:10 UTC). SPS ∆v ~1,07 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 6.125,
-      "label": "AMMARAGGIO",
-      "note": "Il CM ammarò nel Pacifico settentrionale il 1968-12-27. Recupero da parte della USS Yorktown.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 0.458,
+    "tcm-1": {
       "label": "Correzione di traiettoria",
       "description": "Accensione dell'SPS a GET 10:59:59 (1968-12-21 23:50 UTC), 24,8 ft/s (7,6 m/s), che abbassò il pericinzio previsto da 459 a 66,3 nmi."
     },
-    {
-      "met": 2.542,
+    "tcm-2": {
       "label": "Correzione di traiettoria",
       "description": "Ritocco con l'RCS a GET 60:59:56 (1968-12-24 01:50 UTC), 1,4 ft/s (0,4 m/s), che affinò le condizioni di inserimento in orbita lunare."
     },
-    {
-      "met": 4.333,
+    "loi": {
+      "label": "LOI",
+      "note": "Inserimento in orbita lunare dietro la Luna, fuori contatto radio. Accensione dell'SPS di ~0,91 km/s. I primi esseri umani in orbita attorno a un altro corpo celeste."
+    },
+    "earthrise": {
+      "label": "SORGERE DELLA TERRA",
+      "note": "Anders fotografa la Terra che sorge sull'orizzonte lunare durante la quarta orbita (1968-12-24, AS08-14-2383)."
+    },
+    "genesis-reading": {
+      "label": "LETTURA DELLA GENESI",
+      "note": "L'equipaggio legge dalla Genesi in diretta televisiva a un pubblico stimato fino a 1 miliardo di spettatori — la trasmissione più vista fino a quella data."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Iniezione trans-terrestre dietro la Luna (1968-12-25 06:10 UTC). SPS ∆v ~1,07 km/s."
+    },
+    "tcm-3": {
       "label": "Correzione di traiettoria sulla via del ritorno",
       "description": "L'unica correzione sulla via del ritorno (il rapporto la chiama la terza), 4,8 ft/s (1,5 m/s) a GET 103:59:54, 1968-12-25 20:50 UTC."
+    },
+    "earth-return": {
+      "label": "AMMARAGGIO",
+      "note": "Il CM ammarò nel Pacifico settentrionale il 1968-12-27. Recupero da parte della USS Yorktown."
     }
-  ]
+  }
 }

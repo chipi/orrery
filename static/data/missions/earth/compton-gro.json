@@ -69,28 +69,32 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Atlantis from pad 39B",
-        "description": "5 April 1991 at 14:22:45 UTC (095:14:22:44.988 GMT) from pad 39B, after the countdown resumed about 4 min 45 s late at the T-9 minute hold because of weather limits. The second burn at 15:04 GMT left Atlantis in a circular orbit of about 243 nautical miles."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "anomaly",
         "met_days": 2.343,
-        "type": "anomaly",
-        "label": "High-gain antenna stuck; spacewalk",
-        "description": "On flight day 3 the arm raised the observatory and its high-gain antenna would not deploy. Shaking it with thrusters, then with the arm, failed. A contingency spacewalk began; the arm lowered the observatory and Jerry Ross shook the boom free early in the walk. The report gives no clock time for the antenna failure or the walk."
+        "time_precision": "minute",
+        "kind": "anomaly",
+        "severity": "warning"
       },
       {
+        "id": "separation",
         "met_days": 2.343,
-        "type": "separation",
-        "label": "Observatory released by the arm",
-        "description": "Released at 097:22:36:47 GMT, 7 April 1991, MET 2 d 8 h 14 min, three orbits later than planned (planned MET 2 d 3 h 35 min). It was the heaviest payload the arm had moved. A planned spacewalk on flight day 4 tested equipment and arm handling."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "earth-return",
         "met_days": 5.9811,
-        "type": "earth_return",
-        "label": "Landing at Edwards, a day late",
-        "description": "Landing was delayed one day by high winds at Edwards, and fog closed the first Kennedy chance. Main gear touched down at 101:13:55:29 GMT, 11 April 1991, on lakebed runway 33 after a 221.4-second deorbit burn at 12:45:50 GMT. Flight duration 5 d 23 h 32 min 45 s."
+        "time_precision": "minute",
+        "kind": "earth_return",
+        "severity": "nominal"
       }
     ]
   }

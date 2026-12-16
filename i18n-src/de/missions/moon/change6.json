@@ -6,75 +6,59 @@
   "type": "PROBENRÜCKFÜHRUNG AUF DER FERNERSEITE · GEFLOGEN",
   "first": "Erste Probenrückführung von der Mondrückseite",
   "description": "Vereint die Architektur von Chang'e 4 (Kommunikation auf der Mondrückseite) und Chang'e 5 (Probenrückführung). Der Relaissatellit Queqiao-2 wurde zuerst gestartet (März 2024), um die Mission zu unterstützen. Chang'e 6 sammelte dann 1,935 kg aus dem Apollo-Krater auf der Mondrückseite – Material mit völlig anderer Zusammensetzung als jede Mondprobe, die zuvor zurückgebracht wurde. Die beiden Hemisphären des Mondes sind radikal verschieden (die Rückseite hat dickere Kruste, weniger Maria); diese Proben könnten endlich erklären, warum.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Long March 5 von Wenchang.",
-      "type": "nominal"
+      "note": "Long March 5 von Wenchang."
     },
-    {
-      "met": 5,
-      "label": "LOI",
-      "note": "Einschwenken in die Mondumlaufbahn.",
-      "type": "nominal"
-    },
-    {
-      "met": 29.54,
-      "label": "LANDUNG",
-      "note": "Lander sinkt zum Apollo-Krater (gegenüberliegende Seite) 01.06.2024 (UTC). Die gesamte Kommunikation erfolgt über das Queqiao-2-Relais.",
-      "type": "nominal"
-    },
-    {
-      "met": 29.6,
-      "label": "PROBENAHME",
-      "note": "1,935 kg aus Regolith auf der anderen Seite gesammelt.",
-      "type": "info"
-    },
-    {
-      "met": 31.59,
-      "label": "AUFSTIEG",
-      "note": "Aufstiegsfahrzeug hebt ab; Rendezvous mit dem Orbiter.",
-      "type": "nominal"
-    },
-    {
-      "met": 53,
-      "label": "ERDE RÜCKKEHR",
-      "note": "Kapsel landet in der Inneren Mongolei am 25.06.2024 mit den ersten jemals geborgenen Proben von der Rückseite.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Oberstufe YZ-1 der Long March 5",
-  "flight_events": [
-    {
-      "met": 1.04,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Erste Nachkorrektur nach dem Einschuss zum Mond."
     },
-    {
-      "met": 1.78,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 2.52,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 3,
+    "tcm-4": {
       "label": "MCC-4",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 3.27,
+    "tcm-5": {
       "label": "MCC-5 — letzte vor dem Einschwenken in die Mondumlaufbahn",
       "description": "Letzte Anflugausrichtung."
     },
-    {
-      "met": 48.6,
+    "loi": {
+      "label": "LOI",
+      "note": "Einschwenken in die Mondumlaufbahn."
+    },
+    "descent-start": {
+      "label": "LANDUNG",
+      "note": "Lander sinkt zum Apollo-Krater (gegenüberliegende Seite) 01.06.2024 (UTC). Die gesamte Kommunikation erfolgt über das Queqiao-2-Relais."
+    },
+    "sampling": {
+      "label": "PROBENAHME",
+      "note": "1,935 kg aus Regolith auf der anderen Seite gesammelt."
+    },
+    "ascent": {
+      "label": "AUFSTIEG",
+      "note": "Aufstiegsfahrzeug hebt ab; Rendezvous mit dem Orbiter."
+    },
+    "tei": {
       "label": "Einschuss Richtung Erde",
       "description": "2024-06-21. Der Orbiter verließ die Mondumlaufbahn auf einer Rückkehrbahn."
+    },
+    "earth-return": {
+      "label": "ERDE RÜCKKEHR",
+      "note": "Kapsel landet in der Inneren Mongolei am 25.06.2024 mit den ersten jemals geborgenen Proben von der Rückseite."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mond-Injektion",
+      "description": "Die Zündung der Oberstufe der Long March 5 versetzt Chang'e 6 auf eine translunare Flugbahn."
     }
-  ]
+  },
+  "vehicle_stage": "Oberstufe YZ-1 der Long March 5"
 }

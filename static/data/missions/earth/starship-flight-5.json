@@ -38,5 +38,44 @@
     { "id": "starship", "role": "launcher" },
     { "id": "starship", "role": "spacecraft" },
     { "id": "starbase-orbital-a", "role": "launch-site" }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "tower-catch",
+        "met_days": 0.0048,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "seco",
+        "met_days": 0.0058,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "re-entry",
+        "met_days": 0.0333,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "splashdown",
+        "met_days": 0.0456,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

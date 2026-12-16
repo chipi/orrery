@@ -6,55 +6,47 @@
   "type": "RETOUR D'ÉCHANTILLONS · RÉALISÉE",
   "first": "Premier échantillon d'astéroïde jamais ramené sur Terre (~1 500 grains de poussière d'Itokawa, masse inférieure au milligramme)",
   "description": "La Hayabusa (« faucon » en japonais) de la JAXA a exécuté la mission de sauvetage la plus héroïque de l'histoire du vol spatial. Lancée le 2003-05-09 sur un M-V-5 équipée de quatre propulseurs ioniques μ10 — les premiers moteurs ioniques à décharge micro-onde jamais lancés. Arrivée à 25143 Itokawa le 2005-09-12 — un astéroïde géocroiseur en forme de tas de gravats de 540×270×210 m. Deux poses de contact (2005-11-20 et 25), toutes deux avec défaillances du système de collecte par projectile, bien que du régolithe ait été projeté dans le bras collecteur malgré tout. Puis une fuite d'hydrazine paralysa le contrôle d'attitude, deux de ses trois roues de réaction tombèrent en panne, les communications furent perdues pendant sept semaines, et la fenêtre de retour vers la Terre se décala de trois ans. Les ingénieurs assemblèrent un propulseur ionique fonctionnant à partir des moitiés survivantes de deux moteurs endommagés et ramenèrent Hayabusa sur Terre. La capsule d'échantillons récupérée à Woomera AUS le 2010-06-13 contenait ~1 500 grains de poussière d'Itokawa (masse inférieure au milligramme) — confirmant la composition de type S de l'astéroïde et sa structure de tas de gravats, et prouvant que le retour d'échantillons d'astéroïdes était possible.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "M-V-5 depuis la base de lancement d'Uchinoura.",
-      "type": "nominal"
+      "note": "M-V-5 depuis la base de lancement d'Uchinoura."
     },
-    {
-      "met": 376,
+    "flyby": {
       "label": "ASSISTANCE GRAVITATIONNELLE TERRESTRE",
-      "note": "2004-05-19.",
-      "type": "info"
+      "note": "2004-05-19."
     },
-    {
-      "met": 857,
+    "arrival": {
       "label": "ARRIVÉE À ITOKAWA",
-      "note": "2005-09-12. Maintien à poste à la position « porte » de 20 km.",
-      "type": "info"
+      "note": "2005-09-12. Maintien à poste à la position « porte » de 20 km."
     },
-    {
-      "met": 925.67,
+    "edl-or-oi": {
       "label": "POSES DE CONTACT",
-      "note": "Deux contacts avec la surface les 2005-11-20 et 25. Les projectiles de prélèvement ne se déclenchent pas sur commande.",
-      "type": "warning"
+      "note": "Deux contacts avec la surface les 2005-11-20 et 25. Les projectiles de prélèvement ne se déclenchent pas sur commande."
     },
-    {
-      "met": 944,
+    "anomaly": {
       "label": "TENTATIVE DE RÉCUPÉRATION",
-      "note": "Fuite d'hydrazine, 2 roues de réaction hors service, communications perdues 7 semaines.",
-      "type": "warning"
+      "note": "Fuite d'hydrazine, 2 roues de réaction hors service, communications perdues 7 semaines."
     },
-    {
-      "met": 1447,
+    "tli-or-tmi-2": {
       "label": "DÉBUT DE LA CROISIÈRE RETOUR",
-      "note": "2007-04-25. Hayabusa entame sa pleine croisière de retour aux moteurs ioniques, orientée par sa dernière roue de réaction, des jets de xénon froid et la pression de la lumière solaire ; l'arrivée à la Terre glisse de 2007 à 2010.",
-      "type": "nominal"
+      "note": "2007-04-25. Hayabusa entame sa pleine croisière de retour aux moteurs ioniques, orientée par sa dernière roue de réaction, des jets de xénon froid et la pression de la lumière solaire ; l'arrivée à la Terre glisse de 2007 à 2010."
     },
-    {
-      "met": 1900,
+    "tcm": {
       "label": "MOTEUR IONIQUE FRANKENSTEIN",
-      "note": "Un seul moteur fonctionnant assemblé à partir des moitiés survivantes de deux moteurs endommagés.",
-      "type": "info"
+      "note": "Un seul moteur fonctionnant assemblé à partir des moitiés survivantes de deux moteurs endommagés."
     },
-    {
-      "met": 2592,
+    "earth-return": {
       "label": "RETOUR D'ÉCHANTILLONS",
-      "note": "2010-06-13. ~1 500 grains de poussière d'Itokawa (masse inférieure au milligramme) récupérés à Woomera. Premier échantillon d'astéroïde jamais ramené.",
-      "type": "info"
+      "note": "2010-06-13. ~1 500 grains de poussière d'Itokawa (masse inférieure au milligramme) récupérés à Woomera. Premier échantillon d'astéroïde jamais ramené."
+    },
+    "tli-or-tmi-1": {
+      "label": "Injection trans-astéroïde",
+      "description": "Le quatrième étage du lanceur M-V-5 place Hayabusa sur une trajectoire héliocentrique en direction de l'astéroïde Itokawa."
+    },
+    "descent-start": {
+      "label": "Posé sur Itokawa",
+      "description": "2005-11-19 21:10 UTC (06:10 JST, 20 novembre). Hayabusa effectue en chute libre les derniers mètres après le largage du marqueur cible à 54 m, et touche Itokawa à environ 10 cm/s ; il rebondit deux fois et reste posé à la surface pendant environ 30 minutes ; le projectile de l'échantillonneur n'a pas été tiré."
     }
-  ],
+  },
   "vehicle_stage": "quatrième étage du M-V-5 (KM-V2)"
 }

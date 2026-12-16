@@ -7,37 +7,50 @@
   "first": "First wheels on Mars; demonstrated airbag landing",
   "dispatch": "Mars Pathfinder was NASA’s proof that landing on Mars did not have to cost a fortune. Instead of the retrorocket hover the Vikings used, it hit the atmosphere behind a heat shield, popped a parachute, inflated a cocoon of airbags, and bounced about fifteen times across the surface before rolling to a stop and opening like a flower. Out drove Sojourner — a rover the size of a microwave, the first wheels ever to turn on another planet. The science was modest; the point was the method. The airbag landing and the faster-cheaper-better approach it proved became the template for the far more ambitious rovers — Spirit and Opportunity — that followed.",
   "description": "The mission that proved cheap interplanetary missions could work. Pathfinder used a novel airbag landing system — bouncing about fifteen times across the surface before coming to rest — and delivered Sojourner, the first rover to operate on another planet. Sojourner traversed 100 m, examined a dozen rocks, and worked far past its 8-sol design lifetime. Pathfinder operated for nearly three months (85 days); the mission's success revived NASA's interplanetary programme after the failures of the 1990s.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Delta II 7925 from Cape Canaveral.",
-      "type": "nominal"
+      "title": "Launch — Delta II 7925",
+      "description": "Cape Canaveral, 1996-12-04. Mars Pathfinder carried the first rover to operate on Mars — Sojourner, a 10.5-kg microwave-oven-sized vehicle. The mission also demonstrated airbag-cushioned EDL — a radical lower-cost alternative to the heritage Viking propulsive landing."
     },
-    {
-      "met": 30,
+    "tli-or-tmi": {
+      "label": "Trans-Mars injection",
+      "description": "Delta II second stage burn sends Pathfinder on a 7-month Mars transfer."
+    },
+    "tcm-1": {
       "label": "TCM-1",
       "note": "First trajectory correction.",
-      "type": "nominal"
+      "description": "First post-TMI cleanup burn."
     },
-    {
-      "met": 212,
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-4": {
+      "label": "TCM-4 — final pre-EDL",
+      "description": "Final approach targeting for the Ares Vallis EDL site."
+    },
+    "arrival": {
       "label": "EDL",
       "note": "Direct atmospheric entry — no orbit insertion. Heat shield, parachute, retro-rockets, then airbag inflation.",
-      "type": "nominal"
+      "title": "Mars approach + cruise-stage separation",
+      "description": "1997-07-04 — Independence Day. Cruise stage separated; the backshell entered Mars's atmosphere at 7.3 km/s."
     },
-    {
-      "met": 212.01,
+    "edl-or-oi": {
       "label": "TOUCHDOWN",
       "note": "Lander bounces 15 times across Ares Vallis before coming to rest.",
-      "type": "nominal"
+      "title": "Mars EDL — airbag landing in Ares Vallis",
+      "description": "First-ever airbag landing on Mars. After parachute + retrorockets, the airbag-cocooned lander bounced 15+ times across the Ares Vallis floodplain before rolling to a stop. Sojourner deployed via the lander's solar-panel ramps and roamed for 83 sols, returning the first wheeled mobility data from another planet. Communications lost 1997-09-27 probably due to battery failure."
     },
-    {
-      "met": 213,
+    "sojourner-deployed": {
       "label": "SOJOURNER DEPLOYED",
-      "note": "First wheels on another planet.",
-      "type": "info"
+      "note": "First wheels on another planet."
     }
-  ],
+  },
   "vehicle_stage": "PAM-D solid upper stage"
 }

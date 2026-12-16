@@ -12,66 +12,47 @@
   "type": "BEMANDE LANDER · ROVER · GEVLOGEN",
   "first": "Laatste bemande missie naar de Maan (en de enige Apollo met een getrainde geoloog)",
   "description": "De laatste keer dat mensen een andere wereld bezochten — meer dan een halve eeuw geleden. Cernan en Schmitt brachten 75 uur op het oppervlak door, reden de LRV 35,7 km en brachten 110,5 kg monsters terug. Schmitt was de enige getrainde wetenschapper (geoloog) die ooit op de Maan liep, en zijn bevindingen — met name het oranje vulkanisch glas bij de Shorty-krater — hervormden de maangeologie. Cernan's laatste woorden voordat hij voor de laatste keer de ladder beklom: 'We vertrekken zoals we kwamen, en zo God het wil, zullen we terugkeren.' Artemis IV moet die belofte nu waarmaken.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Saturn V (AS-512) vanuit KSC LC-39A 1972-12-07 — de enige nachtlancering van Apollo.",
-      "type": "nominal"
+      "note": "Saturn V (AS-512) vanuit KSC LC-39A 1972-12-07 — de enige nachtlancering van Apollo."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Trans-lunaire injectie.",
-      "type": "nominal"
+      "note": "Trans-lunaire injectie."
     },
-    {
-      "met": 3.7,
-      "label": "LOI",
-      "note": "Maanbaan-insertie.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.6,
-      "label": "NEERKOMST",
-      "note": "Lunar Module Challenger landt in de Taurus-Littrowvallei 1972-12-11 19:54 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.76,
-      "label": "EERSTE EVA",
-      "note": "Cernan en Schmitt beginnen eerste van drie maan-EVA's (totaal 22u 4m).",
-      "type": "info"
-    },
-    {
-      "met": 7.8,
-      "label": "ASCENSIE",
-      "note": "Cernan: 'We vertrekken zoals we kwamen, en zo God het wil, zullen we terugkeren.'",
-      "type": "nominal"
-    },
-    {
-      "met": 12.6,
-      "label": "WATERLANDING",
-      "note": "CM America brengt bemanning terug naar de Stille Oceaan 1972-12-19.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Saturn V S-IVB (derde trap)",
-  "flight_events": [
-    {
-      "met": 1.27,
+    "tcm-1": {
       "label": "MCC-2",
       "description": "Eerste koerscorrectie."
     },
-    {
-      "met": 1.5,
+    "tcm-2": {
       "label": "MCC-3",
       "description": "Verfijning in de naderingsfase voor de intrede in een baan om de maan."
     },
-    {
-      "met": 9.75,
+    "loi": {
+      "label": "LOI",
+      "note": "Maanbaan-insertie."
+    },
+    "descent-start": {
+      "label": "NEERKOMST",
+      "note": "Lunar Module Challenger landt in de Taurus-Littrowvallei 1972-12-11 19:54 UTC."
+    },
+    "first-eva": {
+      "label": "EERSTE EVA",
+      "note": "Cernan en Schmitt beginnen eerste van drie maan-EVA's (totaal 22u 4m)."
+    },
+    "ascent": {
+      "label": "ASCENSIE",
+      "note": "Cernan: 'We vertrekken zoals we kwamen, en zo God het wil, zullen we terugkeren.'"
+    },
+    "tei": {
       "label": "Injectie richting de aarde",
-      "description": "1972-12-16. De SPS-brandstap stuurt Apollo 17 naar huis na 75 uur in een baan om de maan en drie dagen op het oppervlak."
+      "description": "1972-12-16. De SPS-ontsteking stuurt Apollo 17 naar huis na 75 uur in een baan om de maan en drie dagen op het oppervlak."
+    },
+    "earth-return": {
+      "label": "WATERLANDING",
+      "note": "CM America brengt bemanning terug naar de Stille Oceaan 1972-12-19."
     }
-  ]
+  },
+  "vehicle_stage": "Saturn V S-IVB (derde trap)"
 }

@@ -6,74 +6,59 @@
   "type": "MEERVOUDIGE FLYBY · ACTIEF",
   "first": "Eerste missie naar de Jupiter-trojanen; bezoekt 11 lichamen verspreid over 8 asteroïden en hun satellieten in een enkel traject van 12 jaar — een recordaantal objecten op afzonderlijke zonnebanen",
   "description": "Lucy reikt naar de L4- en L5-Lagrange-wolken — populaties van primordiale asteroïden die Jupiter met 60° voorafgaan en volgen, waarvan wordt aangenomen dat ze materiaal uit de buitenste protoplanetaire schijf bewaren. Drie zwaartekrachtassistenties vanuit de Aarde (2022, 2024, 2030) bepalen een enkele baan die zeven Trojaanse asteroïden bezoekt plus extra doelen in de hoofdgordel. Eerste asteroïde-ontmoeting: 152830 Dinkinesh (2023-11-01, ~790 m), waarbij beeldvorming de contactbinaire satelliet Selam onthulde. Bonus hoofdgordel: Donaldjohanson 2025-04. L4-zwerm: Eurybates + maan Queta (2027-08), Polymele (2027-09), Leucus (2028-04), Orus (2028-11). Na EGA-3 (2030-12) volgt de achterlopende L5-zwerm: binair Patroclus-Menoetius (2033-03) — de grootste bekende Trojaanse binaire, een passende climax voor de naamgever van de missie (Lucy het hominide-fossiel; Patroclus-Menoetius de twee karakters die samen vielen in de Iliade).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Atlas V 401 vanaf Cape Canaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 401 vanaf Cape Canaveral SLC-41."
     },
-    {
-      "met": 365,
+    "flyby-1": {
       "label": "EGA-1",
-      "note": "Eerste zwaartekrachtassistentie vanuit de Aarde 2022-10-16.",
-      "type": "info"
+      "note": "Eerste zwaartekrachtassistentie vanuit de Aarde 2022-10-16."
     },
-    {
-      "met": 746,
+    "flyby-2": {
       "label": "DINKINESH",
-      "note": "2023-11-01. Eerste asteroïde-flyby — ~790 m lichaam uit de hoofdgordel; satelliet Selam (contact-binaire) ontdekt.",
-      "type": "info"
+      "note": "2023-11-01. Eerste asteroïde-flyby — ~790 m lichaam uit de hoofdgordel; satelliet Selam (contact-binaire) ontdekt."
     },
-    {
-      "met": 1282,
-      "label": "DONALDJOHANSON",
-      "note": "Bonus-flyby door hoofdgordel 2025-04. C-type contactbinaire asteroïde van ongeveer 8 km lang.",
-      "type": "info"
-    },
-    {
-      "met": 2126.001,
-      "label": "EURYBATES + QUETA",
-      "note": "2027-08. Eerste ontmoeting met een Trojaan. C-type van 64 km + maan van 1 km.",
-      "type": "info"
-    },
-    {
-      "met": 2160,
-      "label": "POLYMELE",
-      "note": "21-km P-type Trojaan met onbenoemde satelliet.",
-      "type": "info"
-    },
-    {
-      "met": 2376,
-      "label": "LEUCUS",
-      "note": "35-km D-type Trojaan, trage rotator (446 u).",
-      "type": "info"
-    },
-    {
-      "met": 2583,
-      "label": "ORUS",
-      "note": "51-km D-type Trojaan.",
-      "type": "info"
-    },
-    {
-      "met": 3358,
-      "label": "EGA-3",
-      "note": "Laatste zwaartekrachtassist langs de Aarde 2030-12. Koers naar de L5-wolk.",
-      "type": "info"
-    },
-    {
-      "met": 4155,
-      "label": "PATROCLUS-MENOETIUS",
-      "note": "2033-03. Missie-climax: 113-km + 104-km binaire Trojaan.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur-bovenste trap (Atlas V 401)",
-  "flight_events": [
-    {
-      "met": 1154,
+    "flyby-3": {
       "label": "Zwaartekrachtassist bij de aarde nr. 2",
       "description": "2024-12-13 (volgens het herziene missieprofiel)."
+    },
+    "flyby-4": {
+      "label": "DONALDJOHANSON",
+      "note": "Bonus-flyby door hoofdgordel 2025-04. C-type contactbinaire asteroïde van ongeveer 8 km lang."
+    },
+    "flyby-5": {
+      "label": "EURYBATES + QUETA",
+      "note": "2027-08. Eerste ontmoeting met een Trojaan. C-type van 64 km + maan van 1 km."
+    },
+    "flyby-6": {
+      "label": "POLYMELE",
+      "note": "21-km P-type Trojaan met onbenoemde satelliet."
+    },
+    "flyby-7": {
+      "label": "LEUCUS",
+      "note": "35-km D-type Trojaan, trage rotator (446 u)."
+    },
+    "flyby-8": {
+      "label": "ORUS",
+      "note": "51-km D-type Trojaan."
+    },
+    "flyby-9": {
+      "label": "EGA-3",
+      "note": "Laatste zwaartekrachtassist langs de Aarde 2030-12. Koers naar de L5-wolk."
+    },
+    "edl-or-oi": {
+      "label": "PATROCLUS-MENOETIUS",
+      "note": "2033-03. Missie-climax: 113-km + 104-km binaire Trojaan."
+    },
+    "tli-or-tmi": {
+      "label": "Injectie naar trans-Trojaanse baan",
+      "description": "De Centaur-bovenste trap brengt Lucy op een complex traject met meerdere ontmoetingen, met gebruik van drie zwaartekrachtassists van de Aarde (2022, 2024, 2030) om beide Trojaanse zwermen te bereiken."
+    },
+    "arrival": {
+      "label": "Nadering tot Eurybates (Trojaan bij L4)",
+      "description": "2027-08-12. Lucy bereikt de Trojaanse wolk bij L4."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-bovenste trap (Atlas V 401)"
 }

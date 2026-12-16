@@ -6,80 +6,59 @@
   "type": "LANDER · ROVER · COMPLETATA",
   "first": "Primo allunaggio morbido vicino al polo sud lunare",
   "description": "Dopo la perdita del lander Vikram di Chandrayaan-2 nel 2019, la terza missione lunare dell'ISRO è stata deliberatamente conservativa — focalizzata sul lander anziché trasportare un orbiter. Vikram si è posato a 69,4° S di latitudine, il punto più vicino a un polo lunare raggiunto da un veicolo spaziale fino ad allora (nel 2025 IM-2 è atterrato più vicino). Il rover Pragyan ha effettuato la prima misurazione in situ dello zolfo vicino al polo sud lunare e misurazioni termiche in situ. L'India è diventata la quarta nazione a effettuare un allunaggio morbido sulla Luna, atterrando più vicino a un polo lunare di qualsiasi altro veicolo spaziale precedente — una regione dove in futuro potrebbe diventare possibile l'estrazione di ghiaccio d'acqua.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "LVM3 M4 (precedentemente GSLV Mk III) da Sriharikota.",
-      "type": "nominal"
+      "note": "LVM3 M4 (precedentemente GSLV Mk III) da Sriharikota."
     },
-    {
-      "met": 22.2,
-      "label": "LOI",
-      "note": "Inserimento in orbita lunare (con più accensioni di innalzamento dell'orbita terrestre e lunare).",
-      "type": "nominal"
-    },
-    {
-      "met": 34,
-      "label": "SEPARAZIONE LANDER",
-      "note": "Il lander Vikram si separa dal modulo di propulsione.",
-      "type": "nominal"
-    },
-    {
-      "met": 40,
-      "label": "ALLUNAGGIO",
-      "note": "Vikram atterra a Shiv Shakti Point vicino al polo sud 2023-08-23 12:33 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 40.5,
-      "label": "PRAGYAN DISPIEGATO",
-      "note": "Il rover scende la rampa; inizia le operazioni scientifiche sulla superficie.",
-      "type": "info"
-    },
-    {
-      "met": 53,
-      "label": "NOTTE LUNARE",
-      "note": "Il lander e il rover vengono messi in ibernazione con l'inizio della notte lunare.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "stadio superiore criogenico C25 dell'LVM3",
-  "flight_events": [
-    {
-      "met": 17.8,
+    "tli-or-tmi": {
       "label": "Immissione translunare",
       "description": "Ultima accensione al perigeo dopo 18 giorni di innalzamento progressivo dell'orbita terrestre: lo stesso trasferimento lunare a basso costo che l'ISRO usa da Chandrayaan-1."
     },
-    {
-      "met": 23.35,
+    "arrival": {
+      "label": "LOI",
+      "note": "Inserimento in orbita lunare (con più accensioni di innalzamento dell'orbita terrestre e lunare)."
+    },
+    "phasing-1": {
       "label": "Riduzione dell'orbita lunare n. 1",
       "description": "2023-08-06. Prima accensione dopo la cattura lunare: l'orbita scende a 170 × 4.313 km."
     },
-    {
-      "met": 26.2,
+    "phasing-2": {
       "label": "Riduzione dell'orbita lunare n. 2",
       "description": "2023-08-09. Seconda accensione, che avvicina l'orbita a una quasi circolare."
     },
-    {
-      "met": 31.2,
+    "phasing-3": {
       "label": "Riduzione dell'orbita lunare n. 3",
       "description": "2023-08-14. Terza accensione di riduzione."
     },
-    {
-      "met": 33.1,
+    "phasing-4": {
       "label": "Riduzione dell'orbita lunare n. 4",
       "description": "2023-08-16. Ultima accensione di riduzione: un'orbita quasi circolare di 153 × 163 km."
     },
-    {
-      "met": 35,
+    "separation": {
+      "label": "SEPARAZIONE LANDER",
+      "note": "Il lander Vikram si separa dal modulo di propulsione."
+    },
+    "phasing-5": {
       "label": "Frenata del lander n. 1",
       "description": "2023-08-18. La prima frenata di Vikram abbassa la sua orbita a 113 × 157 km."
     },
-    {
-      "met": 36.5,
+    "phasing-6": {
       "label": "Frenata del lander n. 2",
       "description": "La seconda frenata porta Vikram sull'orbita bassa di discesa, pronto per il tentativo di allunaggio."
+    },
+    "edl-or-oi": {
+      "label": "ALLUNAGGIO",
+      "note": "Vikram atterra a Shiv Shakti Point vicino al polo sud 2023-08-23 12:33 UTC."
+    },
+    "pragyan-deployed": {
+      "label": "PRAGYAN DISPIEGATO",
+      "note": "Il rover scende la rampa; inizia le operazioni scientifiche sulla superficie."
+    },
+    "lunar-night": {
+      "label": "NOTTE LUNARE",
+      "note": "Il lander e il rover vengono messi in ibernazione con l'inizio della notte lunare."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore criogenico C25 dell'LVM3"
 }

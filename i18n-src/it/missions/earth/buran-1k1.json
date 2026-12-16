@@ -6,36 +6,26 @@
   "type": "TEST ORBITALE SENZA EQUIPAGGIO · COMPLETATO",
   "first": "L’unico volo spaziale di un orbiter Buran, lanciato, pilotato e atterrato senza nessuno a bordo",
   "description": "Buran 1K1 è stato l'unico volo spaziale dell'orbiter sovietico Buran, effettuato senza nessun essere umano a bordo. Un razzo Energia lo ha sollevato dal Sito 110 di Baikonur il 15 novembre 1988 alle 06:00 ora di Mosca (03:00 UTC), nonostante un avviso di tempesta. Otto minuti dopo, Buran ha abbandonato lo stadio centrale esaurito e ha acceso due volte il proprio motore per raggiungere un'orbita di circa 250 per 255 km, inclinata di 51,6 gradi. Durante la sua seconda rivoluzione ha acceso di nuovo il motore sopra il Pacifico, è rientrato nell'atmosfera sull'Atlantico e ha fatto ritorno a Baikonur guidato dai propri computer di bordo. Scegliendo autonomamente la traiettoria, ha compiuto una virata verso nord rispetto alla pista, è rientrato sulla rotta finale e ha toccato terra a Yubileyniy con un vento laterale a raffiche alle 09:24:42 ora di Mosca, circa 205 minuti dopo il decollo. I paracadute di frenata si sono aperti e il velivolo si è fermato a pochi metri dall'asse della pista. Non ha più volato: il programma è stato cancellato nel 1993, e questo orbiter è stato distrutto nel 2002, quando il tetto del suo hangar è crollato.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "liftoff": {
       "label": "DECOLLO",
-      "note": "L’Energia decolla dal sito 110 di Baikonur alle 06:00 ora di Mosca (03:00 UTC) del 1988-11-15.",
-      "type": "nominal"
+      "note": "L’Energia decolla dal sito 110 di Baikonur alle 06:00 ora di Mosca (03:00 UTC) del 1988-11-15."
     },
-    {
-      "met": 0.0056,
+    "buran-separates": {
       "label": "SEPARAZIONE DEL BURAN",
-      "note": "Otto minuti dopo il decollo, Buran si separa dallo stadio centrale esaurito.",
-      "type": "nominal"
+      "note": "Otto minuti dopo il decollo, Buran si separa dallo stadio centrale esaurito."
     },
-    {
-      "met": 0.0325,
+    "orbit": {
       "label": "ORBITA",
-      "note": "La seconda accensione del proprio motore lo porta sulla sua orbita di lavoro, di circa 250 per 255 km.",
-      "type": "nominal"
+      "note": "La seconda accensione del proprio motore lo porta sulla sua orbita di lavoro, di circa 250 per 255 km."
     },
-    {
-      "met": 0.0973,
+    "deorbit-burn": {
       "label": "ACCENSIONE DI DEORBITAZIONE",
-      "note": "Sul Pacifico, alle 08:20 ora di Mosca: l'accensione per la deorbitazione.",
-      "type": "nominal"
+      "note": "Sul Pacifico, alle 08:20 ora di Mosca: l'accensione per la deorbitazione."
     },
-    {
-      "met": 0.1421,
+    "landing": {
       "label": "ATTERRAGGIO",
-      "note": "Yubileyniy, Baikonur, 09:24:42 ora di Mosca, dopo due rivoluzioni.",
-      "type": "nominal"
+      "note": "Yubileyniy, Baikonur, 09:24:42 ora di Mosca, dopo due rivoluzioni."
     }
-  ]
+  }
 }

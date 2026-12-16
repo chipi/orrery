@@ -6,38 +6,31 @@
   "type": "SONDE ALUNISSEUSE · RÉALISÉE",
   "first": "Premier alunissage en douceur sur la Lune ; premières photographies de la surface lunaire",
   "description": "Après 11 échecs soviétiques et 5 missions américaines Ranger conçues uniquement pour s'écraser, Luna 9 devint le premier engin à alunir en douceur sur un autre monde. Neuf images — dont cinq panoramas — transmises lors de sept sessions radio (8 h 5 min au total) étalées sur trois jours mirent fin à un long débat scientifique : la surface lunaire était solide, non pas une mer de poussière assez profonde pour engloutir une sonde. La mission dura 3 jours avant l'épuisement des batteries. En quelques mois, toute mission lunaire suivante adopta l'alunissage en douceur comme approche standard.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Molniya-M depuis Baïkonour 1966-01-31.",
-      "type": "nominal"
+      "note": "Molniya-M depuis Baïkonour 1966-01-31."
     },
-    {
-      "met": 3,
-      "label": "ALUNISSAGE",
-      "note": "Alunissage en douceur à Océan des Tempêtes 1966-02-03 18:45 UTC. Premier alunissage en douceur sur un autre monde.",
-      "type": "nominal"
-    },
-    {
-      "met": 3.01,
-      "label": "PREMIÈRES IMAGES",
-      "note": "Neuf images dont cinq panoramas, transmises en sept sessions (8 h 5 min au total) réparties sur trois jours.",
-      "type": "info"
-    },
-    {
-      "met": 6,
-      "label": "PERTE DU SIGNAL",
-      "note": "Batteries épuisées ; dernière transmission 1966-02-06.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "étage supérieur Block-L de Molniya-M",
-  "flight_events": [
-    {
-      "met": 1.5,
+    "tcm": {
       "label": "Correction de trajectoire",
       "description": "Retouche de trajectoire à mi-croisière."
+    },
+    "arrival": {
+      "label": "ALUNISSAGE",
+      "note": "Alunissage en douceur à Océan des Tempêtes 1966-02-03 18:45 UTC. Premier alunissage en douceur sur un autre monde."
+    },
+    "edl-or-oi": {
+      "label": "PREMIÈRES IMAGES",
+      "note": "Neuf images dont cinq panoramas, transmises en sept sessions (8 h 5 min au total) réparties sur trois jours."
+    },
+    "signal-loss": {
+      "label": "PERTE DU SIGNAL",
+      "note": "Batteries épuisées ; dernière transmission 1966-02-06."
+    },
+    "tli-or-tmi": {
+      "label": "Injection trans-lunaire",
+      "description": "L'allumage de l'étage supérieur Molniya-M envoie Luna 9 sur une trajectoire de descente directe de 3 jours."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur Block-L de Molniya-M"
 }

@@ -71,34 +71,39 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch from Kourou",
-        "description": "22 August 2018 at 21:20 UTC, Vega flight VV12 from French Guiana, heading north."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "separation",
         "met_days": 0.0382,
-        "type": "separation",
-        "label": "Aeolus separates",
-        "description": "54 minutes 57 seconds after liftoff, into a Sun-synchronous orbit at about 320 km."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-1",
         "met_days": 1762,
-        "type": "phasing",
-        "label": "Orbit starts to decay",
-        "description": "From 19 June 2023 ESA stopped holding Aeolus at 320 km and let it fall, keeping its fuel for the reentry."
+        "time_precision": "day",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-2",
         "met_days": 1797,
-        "type": "phasing",
-        "label": "Reentry manoeuvres begin",
-        "description": "On 24 July 2023, at 280 km, the first of the burns that steered the final path."
+        "time_precision": "day",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 1801,
-        "type": "arrival",
-        "label": "Assisted reentry",
-        "description": "On 28 July 2023 a last burn took Aeolus from 150 km to 120 km, and it entered the atmosphere over Antarctica, with its path planned over the Atlantic. Its planned life was 3 years; it flew almost 5."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       }
     ]
   }

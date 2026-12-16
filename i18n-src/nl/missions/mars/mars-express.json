@@ -6,49 +6,43 @@
   "type": "ORBITER · ACTIEF",
   "first": "Europa's eerste missie naar een andere planeet; langstlopende Marsorbiter buiten NASA",
   "description": "ESA's eerste missie naar een andere planeet dan de Aarde. De orbiter heeft het langste continue record van Mars' atmosfeer geproduceerd, met kartering van waterijsdepots, methaanpluimen en het driedimensionale weer van de planeet. Beagle 2, de Britse lander die het droeg, bereikte het oppervlak maar ontvouwde nooit volledig zijn zonnepanelen — verklaard verloren in 2004, intact gevonden door NASA's Mars Reconnaissance Orbiter in 2015. De orbiter is in zijn derde decennium van werking.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Soyuz-FG / Fregat vanuit Bajkonoer.",
-      "type": "nominal"
+      "note": "Soyuz-FG / Fregat vanuit Bajkonoer."
     },
-    {
-      "met": 2,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Eerste tussenkoerscorrectie.",
-      "type": "nominal"
+      "note": "Eerste tussenkoerscorrectie."
     },
-    {
-      "met": 200,
-      "label": "BEAGLE 2 VRIJGAVE",
-      "note": "De lander scheidt zich los van de orbiter voor een onafhankelijke afdaling.",
-      "type": "nominal"
-    },
-    {
-      "met": 206,
-      "label": "MARS-BAAN INSERTIE",
-      "note": "Hoofdmotorontsteking van 37 minuten vangt orbiter in Mars-baan op kerstdag 2003.",
-      "type": "nominal"
-    },
-    {
-      "met": 212,
-      "label": "BEAGLE 2 STIL",
-      "note": "Verwacht eerste signaal niet ontvangen; lander verklaard verloren.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "bovenste trap Fregat",
-  "flight_events": [
-    {
-      "met": 47.38,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 110,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Verfijning halverwege de reis."
+    },
+    "tcm-4": {
+      "label": "BEAGLE 2 VRIJGAVE",
+      "note": "De lander scheidt zich los van de orbiter voor een onafhankelijke afdaling."
+    },
+    "arrival": {
+      "label": "MARS-BAAN INSERTIE",
+      "note": "Hoofdmotorontsteking van 37 minuten vangt orbiter in Mars-baan op kerstdag 2003."
+    },
+    "beagle-2-silent": {
+      "label": "BEAGLE 2 STIL",
+      "note": "Verwacht eerste signaal niet ontvangen; lander verklaard verloren."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-injectie",
+      "description": "Ontsteking van de bovenste trap Fregat op T+90 minuten stuurt Mars Express op een Hohmann-achtige overdracht van 6,5 maand."
+    },
+    "edl-or-oi": {
+      "label": "Mars-baaninsertie",
+      "description": "2003-12-25 — Eerste Kerstdag. Een ontsteking van de hoofdmotor van 37 minuten bracht Mars Express in een aanvankelijke baan van ~250 × 150.000 km, die later werd bijgesteld naar de operationele wetenschappelijke baan van ~298 × 10.107 km, bijna over de polen. Beagle 2 was zes dagen eerder losgekoppeld en landde diezelfde dag (2003-12-25), maar klapte zijn zonnepanelen niet volledig uit — dit werd pas in 2015 ontdekt op basis van beelden van HiRISE aan boord van MRO. De MARSIS-radar van Mars Express heeft later ondergronds ijs in kaart gebracht en in 2018 een heldere radarreflector onder de zuidelijke poolkap gevonden, die werd geïnterpreteerd als een subglaciaal meer — een interpretatie die nog steeds wordt betwist."
     }
-  ]
+  },
+  "vehicle_stage": "bovenste trap Fregat"
 }

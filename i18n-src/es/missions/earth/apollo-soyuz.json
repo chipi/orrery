@@ -12,42 +12,30 @@
   "first": "Primera cooperación internacional en vuelo espacial tripulado; primer encuentro y acoplamiento EE.UU.-URSS",
   "dispatch": "Apollo-Soyuz es donde termina la carrera espacial — no en una línea de meta, sino con un apretón de manos. En julio de 1975, un Apollo estadounidense y un Soyuz soviético, las naves rivales de las superpotencias rivales, se encontraron y se acoplaron en órbita, y Tom Stafford y Alekséi Leónov se estrecharon la mano a través de la escotilla abierta entre ambas. Hicieron falta un adaptador de acoplamiento construido conjuntamente, dos tripulaciones aprendiendo el idioma de la otra y un deshielo de la Guerra Fría lo bastante profundo como para que los competidores más feroces de la época cooperaran a la vista del mundo entero. Nada de ello era estrictamente necesario; ese era el sentido. Tras dieciocho años de carrera por llegar primero, los dos programas eligieron, por un solo vuelo, limitarse a encontrarse — y marcaron la pauta de la cooperación internacional que algún día construiría la Estación Espacial.",
   "description": "El Apollo-Soyuz Test Project — primer vuelo espacial tripulado internacional, primer encuentro y acoplamiento EE. UU.-URSS, y último vuelo de un CSM Apollo. El Apollo (Stafford + Brand + Slayton) se lanzó el 1975-07-15 desde LC-39B; la Soyuz 19 (Leónov + Kubásov) se lanzó el mismo día desde Baikonur. El módulo de acoplamiento del Apollo (construido por NASA + Rockwell) usaba un nuevo anillo de acoplamiento andrógino (APAS) que permitía que cualquiera de las dos naves fuera la activa — el precursor de todos los sistemas de acoplamiento internacionales posteriores (Mir, EEI, Tiangong, Dragon, Starliner). Apertura de la escotilla el 1975-07-17 ~16:00 UTC; las tripulaciones intercambiaron banderas, regalos y experimentos conjuntos durante 2 acoplamientos (el inicial el 17 de julio y uno de práctica el 19 de julio), con unas ~44 horas acopladas en total. La Soyuz regresó el 1975-07-21; el Apollo continuó 5 días más en órbita antes del amerizaje el 1975-07-24 — el último amerizaje de un Apollo. El CSM-111 se exhibe en el California Science Center, LA (junto al Endeavour). La cooperación de la era de la distensión que modeló el ASTP sirvió de base al programa Shuttle-Mir 20 años después.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch-apollo": {
       "label": "LANZAMIENTO (Apollo)",
-      "note": "Saturn IB (AS-210) desde LC-39B el 1975-07-15 19:50 UTC. 7,5 h después de Soyuz 19 (Baikonur el 1975-07-15 12:20 UTC).",
-      "type": "nominal"
+      "note": "Saturn IB (AS-210) desde LC-39B el 1975-07-15 19:50 UTC. 7,5 h después de Soyuz 19 (Baikonur el 1975-07-15 12:20 UTC)."
     },
-    {
-      "met": 1.85,
+    "docking": {
       "label": "ACOPLAMIENTO",
-      "note": "Apollo + Soyuz 19 establecen el primer contacto el 1975-07-17 16:09 UTC (acoplamiento firme ~16:12 UTC). Primer encuentro y acoplamiento EE.UU.-URSS. La escotilla se abre a las 19:17 UTC; Stafford y Leónov se dan la mano unos dos minutos después (~19:19 UTC).",
-      "type": "info"
+      "note": "Apollo + Soyuz 19 establecen el primer contacto el 1975-07-17 16:09 UTC (acoplamiento firme ~16:12 UTC). Primer encuentro y acoplamiento EE.UU.-URSS. La escotilla se abre a las 19:17 UTC; Stafford y Leónov se dan la mano unos dos minutos después (~19:19 UTC)."
     },
-    {
-      "met": 2,
+    "joint-ops": {
       "label": "OPS CONJUNTA",
-      "note": "Intercambio de banderas y regalos; experimentos conjuntos; 2 acoplamientos en ~44 horas acopladas.",
-      "type": "nominal"
+      "note": "Intercambio de banderas y regalos; experimentos conjuntos; 2 acoplamientos en ~44 horas acopladas."
     },
-    {
-      "met": 3.8168,
+    "undock": {
       "label": "DESACOPLAMIENTO",
-      "note": "Desacoplamiento final el 19/07/1975 a las 15:26 UTC.",
-      "type": "nominal"
+      "note": "Desacoplamiento final el 19/07/1975 a las 15:26 UTC."
     },
-    {
-      "met": 5.6256,
+    "soyuz-19-lands": {
       "label": "ATERRIZAJE DE SOYUZ 19",
-      "note": "Soyuz 19 aterriza en Kazajistán el 21/07/1975 a las 10:50 UTC.",
-      "type": "nominal"
+      "note": "Soyuz 19 aterriza en Kazajistán el 21/07/1975 a las 10:50 UTC."
     },
-    {
-      "met": 9.06,
+    "splashdown-apollo": {
       "label": "AMERIZAJE (Apollo)",
-      "note": "Apollo amerizó en el Pacífico el 1975-07-24 a las 21:18 UTC — el último amerizaje de un Apollo y el último amerizaje tripulado estadounidense hasta la Crew Dragon de SpaceX en 2020. CSM-111 expuesto en el California Science Center de Los Ángeles.",
-      "type": "nominal"
+      "note": "Apollo amerizó en el Pacífico el 1975-07-24 a las 21:18 UTC — el último amerizaje de un Apollo y el último amerizaje tripulado estadounidense hasta la Crew Dragon de SpaceX en 2020. CSM-111 expuesto en el California Science Center de Los Ángeles."
     }
-  ]
+  }
 }

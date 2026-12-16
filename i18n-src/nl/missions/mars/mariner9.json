@@ -6,43 +6,39 @@
   "type": "ORBITER · GEVLOGEN",
   "first": "Eerste ruimtevaartuig in een baan om een andere planeet",
   "description": "Mariner 9 maakte alle orbiters die daarna volgden mogelijk. Nadat een MOI-ontsteking van 15 minuten het op 1971-11-14 in een baan om Mars had gebracht, was de planeet eronder onherkenbaar — een globale stofstorm had alles verborgen behalve de vier vulkaantoppen van Tharsis. JPL wachtte het af. Door januari 1972 heen zakte het stof neer en Mariner 9 stuurde 7.329 beelden terug die ~85% van het Marsoppervlak bedekten, waaruit Olympus Mons (de grootste vulkaan in het zonnestelsel), Valles Marineris (het canyonsysteem dat zijn naam draagt), uitgedroogde rivierkanalen die wijzen op een voorbije tijd met vloeibaar water, en de eerste close-ups van Phobos en Deimos naar voren kwamen. De missie eindigde op 1972-10-27 toen het gas voor de standregeling op was; het ruimtevaartuig zou decennialang in een baan blijven; of het inmiddels is teruggekeerd, is onbekend.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Atlas SLV-3C / Centaur vanuit Cape Canaveral LC-36B.",
-      "type": "nominal"
+      "note": "Atlas SLV-3C / Centaur vanuit Cape Canaveral LC-36B."
     },
-    {
-      "met": 5,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Eerste baancorrectie.",
-      "type": "nominal"
+      "note": "Eerste baancorrectie."
     },
-    {
-      "met": 98,
+    "tcm-2": {
       "label": "TCM-2",
-      "note": "De correctie tijdens de nadering richt zich nauwkeurig op het periapsis van de MOI.",
-      "type": "nominal"
+      "note": "De correctie tijdens de nadering richt zich nauwkeurig op het periapsis van de MOI."
     },
-    {
-      "met": 168,
+    "arrival": {
       "label": "MOI",
-      "note": "15 min. ontsteking van de vloeibarebrandstof-hoofdmotor plaatst Mariner 9 in een baan van 1398 × 17.917 km met een inclinatie van 64,4° — de eerste baan om een andere planeet ooit.",
-      "type": "info"
+      "note": "15 min. ontsteking van de vloeibarebrandstof-hoofdmotor plaatst Mariner 9 in een baan van 1398 × 17.917 km met een inclinatie van 64,4° — de eerste baan om een andere planeet ooit."
     },
-    {
-      "met": 200.092,
+    "dust-clears": {
       "label": "STOF VERDWENEN",
-      "note": "Globale storm neemt af; beeldvorming begint.",
-      "type": "info"
+      "note": "Globale storm neemt af; beeldvorming begint."
     },
-    {
-      "met": 516,
+    "anomaly": {
       "label": "MISSIE AFGELOPEN",
-      "note": "1972-10-27. Gas voor standregeling uitgeput.",
-      "type": "warning"
+      "note": "1972-10-27. Gas voor standregeling uitgeput."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-injectie",
+      "description": "Met de ontsteking van de Centaur D-1A bovenste trap wordt Mariner 9 op een 167 dagen durende Type-I-overdracht naar Mars gebracht."
+    },
+    "edl-or-oi": {
+      "label": "Mars-baaninsertie — voor het eerst ooit",
+      "description": "Met een ontsteking van 15 minuten van de vloeibaar gestookte hoofdmotor om 00:18 UT op 1971-11-14 werd Mariner 9 in een baan van 1398 × 17.917 km met een inclinatie van 64,4° gebracht — het eerste ruimtevaartuig van enig land dat om een andere planeet cirkelde, 13 dagen vóór de Sovjet-sonde Mars 2. De stofstorm trok in januari weg; in de volgende 11 maanden leverde Mariner 9 7.329 beelden op die ongeveer 85% van het Marsoppervlak bestreken, en ontdekte het Olympus Mons (de grootste vulkaan in het zonnestelsel), Valles Marineris (het canyonstelsel dat naar het ruimtevaartuig is genoemd... ) en de eerste close-ups van Phobos + Deimos."
     }
-  ],
+  },
   "vehicle_stage": "Centaur D-1A-bovenste trap"
 }

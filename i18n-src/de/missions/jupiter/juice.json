@@ -6,47 +6,34 @@
   "type": "ORBITER · AKTIV",
   "first": "Größtes interplanetares Raumschiff, das in Europa gebaut wurde; erstes Raumschiff überhaupt, das einen Mond eines anderen Planeten umkreist (Ganymed, 2034)",
   "description": "JUpiter ICy moons Explorer – ESAs L-Klasse-Flaggschiff, gestartet 2023-04-14. Die achtjährige Reisephase nutzt eine der komplexesten Swing-by-Sequenzen, die je durchgeführt wurden: ein erstmaliger Swing-by an Mond und Erde am 2024-08-19, Venus am 2025-08-31, dann zwei weitere Erdvorbeiflüge 2026 und 2029. Die Einschwenkung in die Jupiterumlaufbahn ist für 2031-07-21 vorgesehen. Nach 35 Nahvorbeiflügen an Europa, Ganymed und Kallisto über 3,5 Jahre wird JUICE am 2034-12-31 in eine dedizierte Ganymed-Umlaufbahn manövrieren – das erste Raumfahrzeug, das jemals den Mond eines anderen Planeten umkreist. Die Mission endet 2035 mit dem Aufschlag auf Ganymed. Primärwissenschaft: Existenz und Eigenschaften von unterirdischen Ozeanen auf den eisigen Galileischen Monden, Zusammensetzung der Eiskruste und Gezeitenheizung sowie die Struktur der Jupiter-Magnetosphäre.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Ariane 5 ECA hebt JUICE von Kourou ab.",
-      "type": "nominal"
+      "note": "Ariane 5 ECA hebt JUICE von Kourou ab."
     },
-    {
-      "met": 493,
+    "flyby-1": {
       "label": "MOND-ERDE-VORBEIFLUG",
-      "note": "Erstes Mond-Erde-Swing-by-Manöver überhaupt — Mond und Erde in einem einzigen Vorbeiflug.",
-      "type": "nominal"
+      "note": "Erstes Mond-Erde-Swing-by-Manöver überhaupt — Mond und Erde in einem einzigen Vorbeiflug."
     },
-    {
-      "met": 870,
+    "flyby-2": {
       "label": "VENUS VORBEIFLUG",
-      "note": "Venus-Swing-by auf dem Weg zurück zu zwei weiteren Erdvorbeiflügen.",
-      "type": "nominal"
+      "note": "Venus-Swing-by auf dem Weg zurück zu zwei weiteren Erdvorbeiflügen."
     },
-    {
-      "met": 3020,
-      "label": "EINSCHWENKEN IN DIE JUPITERUMLAUFBAHN",
-      "note": "Haupttriebwerk-Brennphase platziert JUICE in die Jupiter-Umlaufbahn für die Eis-Monde-Tour.",
-      "type": "info"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 934.4903,
+    "milestone": {
       "label": "3I/ATLAS — ein interstellarer Komet",
       "description": "November 2025. Juice beobachtete den interstellaren Kometen 3I/ATLAS vom 2. bis 25. November; seine größte Annäherung an den Kometen war am 4. November, in etwa 0,4 AE (rund 60 Millionen km)."
     },
-    {
-      "met": 1263,
+    "flyby-3": {
       "label": "Erde Nr. 2 — Swing-by",
-      "description": "September 2026. Liefert Energie für den dritten Abschnitt des Flugs zum Jupiter."
+      "description": "Größte Annäherung 8.641 km am 28.09.2026. Liefert Energie für den dritten Abschnitt des Anflugs auf Jupiter."
     },
-    {
-      "met": 2106,
+    "flyby-4": {
       "label": "Erde Nr. 3 — Swing-by",
       "description": "Januar 2029. Letzter Swing-by vor der direkten Bahn zum Jupiter — er liefert die letzten ~5 km/s für den langen Flug bis zur Ankunft 2031."
+    },
+    "edl-or-oi": {
+      "label": "EINSCHWENKEN IN DIE JUPITERUMLAUFBAHN",
+      "note": "Haupttriebwerk-Brennphase platziert JUICE in die Jupiter-Umlaufbahn für die Eis-Monde-Tour."
     }
-  ]
+  }
 }

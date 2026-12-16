@@ -6,24 +6,18 @@
   "type": "VOORBIJVLUCHT + LANDER + BALLON · GEVLOGEN",
   "first": "Eerste chemische analyse van Venusiaanse bodem van het hooglandtype (Aphrodite Terra, 1985); gepaarde Halley-ontmoeting met Vega 1 voedde de richtoplossing van Giotto",
   "description": "Tweelingvaartuig van Vega 1, gelanceerd 6 dagen later (1984-12-21) voor redundantie + een gepaarde Halley-vloot-oplossing. Vega 2's afdalingsmodule landde op 1985-06-15 in Rusalka Planitia, op de noordelijke flank van Aphrodite Terra, en gebruikte XRF-spectrometrie om anortosiet-noriet-troctoliet-materiaal te vinden — de eerste chemische analyse van hooglanden-type Venusiaanse korst (de samenstelling lijkt op maanhooglanden, hoewel de landingsplaats zelf een vlakte is). Zijn ballon presteerde identiek aan die van Vega 1 en dreef op het andere halfrond met ~240 km/u. De bus vloog op 1986-03-09 op 8030 km afstand voorbij komeet 1P/Halley. Samen leverden de twee Vega-bussen de eerste close-up beelden van komeetkernen en verfijnde de positiefix die Giotto in staat stelde een voorbijvlucht op 596 km vijf dagen later uit te voeren.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Proton-K / D-1 tilt Vega 2 van Bajkonoer 6 dagen achter Vega 1.",
-      "type": "nominal"
+      "note": "Proton-K / D-1 tilt Vega 2 van Bajkonoer 6 dagen achter Vega 1."
     },
-    {
-      "met": 176,
+    "flyby-1": {
       "label": "VENUS-ONTMOETING",
-      "note": "Afdalingsmodule landt bij Aphrodite Terra (Rusalka Planitia) + levert eerste chemische analyse van hooglanden-type Venusiaanse korst.",
-      "type": "nominal"
+      "note": "Afdalingsmodule landt bij Aphrodite Terra (Rusalka Planitia) + levert eerste chemische analyse van hooglanden-type Venusiaanse korst."
     },
-    {
-      "met": 443,
+    "flyby-2": {
       "label": "HALLEY-VOORBIJVLUCHT",
-      "note": "Kleinste afstand tot komeet 1P/Halley: 8030 km — aanvullende positiebepaling voor Giotto.",
-      "type": "nominal"
+      "note": "Kleinste afstand tot komeet 1P/Halley: 8030 km — aanvullende positiebepaling voor Giotto."
     }
-  ]
+  }
 }

@@ -6,55 +6,39 @@
   "type": "RETORNO DE MUESTRAS TRIPULADO · CONCEPTO",
   "first": "Viaje tripulado de ida y vuelta a Marte propuesto por SpaceX",
   "description": "La arquitectura de SpaceX para misiones tripuladas a Marte a largo plazo, tal como la expuso Elon Musk en sus presentaciones del IAC de 2016, 2017 y 2024. Una Starship despega de la Tierra y se carga por completo de propelente en órbita baja terrestre mediante una flota de vuelos cisterna de repostaje, realiza la inyección transmarciana y posa en la superficie marciana una tripulación de unas 10 personas con carga y equipo de ISRU. El propelente del viaje de vuelta (metano + oxígeno líquido) se fabrica en Marte a partir del CO₂ atmosférico y del hielo de agua del subsuelo mediante el proceso Sabatier, lo que permite que la misma Starship despegue de nuevo, realice la inyección transterrestre y devuelva a la tripulación. La duración del viaje de ida y vuelta depende de la ventana de lanzamiento y de la estancia en superficie; la cronología ilustrativa que se muestra aquí es de ~2,5 años puerta a puerta (213 días de ida, ~500 días de estancia en superficie y regreso en la siguiente ventana favorable). La arquitectura es conceptual: la fecha y los parámetros están sujetos a revisiones sustanciales a la espera de la maduración de Starship y la validación de ISRU. En febrero de 2026, Musk dijo que el trabajo en Marte empezaría dentro de unos cinco a siete años; la fecha de 2031 que se muestra aquí es anterior a ese anuncio y no hay una nueva.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "starship-launch": {
       "label": "LANZAMIENTO STARSHIP",
-      "note": "Starship tripulada despega desde Boca Chica o Cabo Cañaveral.",
-      "type": "nominal"
+      "note": "Starship tripulada despega desde Boca Chica o Cabo Cañaveral."
     },
-    {
-      "met": 1,
+    "orbital-refilling": {
       "label": "REPOSTAJE ORBITAL",
-      "note": "Encuentro de la flota de cisternas y transferencia de propelente en LEO a lo largo de varios vuelos.",
-      "type": "nominal"
+      "note": "Encuentro de la flota de cisternas y transferencia de propelente en LEO a lo largo de varios vuelos."
     },
-    {
-      "met": 2,
+    "tmi-burn": {
       "label": "ENCENDIDO ITM",
-      "note": "Inyección transmarciana desde la LEO, con los depósitos completamente llenos.",
-      "type": "nominal"
+      "note": "Inyección transmarciana desde la LEO, con los depósitos completamente llenos."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primera corrección de trayectoria.",
-      "type": "nominal"
+      "note": "Primera corrección de trayectoria."
     },
-    {
-      "met": 213,
+    "mars-landing": {
       "label": "ATERRIZAJE EN MARTE",
-      "note": "Descenso propulsado a la superficie de Marte — sin paracaídas, sin airbags, sin grúa aérea.",
-      "type": "info"
+      "note": "Descenso propulsado a la superficie de Marte — sin paracaídas, sin airbags, sin grúa aérea."
     },
-    {
-      "met": 700,
+    "return-prop-complete": {
       "label": "PROPELENTE DE RETORNO LISTO",
-      "note": "La planta de ISRU ha producido suficiente metano + LOX para el propelente del viaje de retorno.",
-      "type": "info"
+      "note": "La planta de ISRU ha producido suficiente metano + LOX para el propelente del viaje de retorno."
     },
-    {
-      "met": 750,
+    "tei-burn": {
       "label": "ENCENDIDO ITT",
-      "note": "Inyección transterrestre — Starship despega de la superficie marciana y realiza un encendido hacia la trayectoria de retorno a la Tierra.",
-      "type": "nominal"
+      "note": "Inyección transterrestre — Starship despega de la superficie marciana y realiza un encendido hacia la trayectoria de retorno a la Tierra."
     },
-    {
-      "met": 950,
+    "earth-arrival": {
       "label": "LLEGADA A LA TIERRA",
-      "note": "Entrada atmosférica. Misión completa.",
-      "type": "info"
+      "note": "Entrada atmosférica. Misión completa."
     }
-  ],
+  },
   "vehicle_stage": "etapa superior Starship"
 }

@@ -6,60 +6,47 @@
   "type": "궤도선 · 착륙선 · 비행 완료",
   "first": "화성 착륙에 처음으로 완전히 성공; 최초의 장기 표면 과학 탐사",
   "description": "화성 표면을 최초로 지속적으로 관찰할 수 있게 해준 임무. Viking 1 착륙선은 크리세 평원에서 6년 4개월간 작동하며, 생명 탐지를 위해 설계된 생물학 실험(결과는 모호했으며, 한 실험은 수십 년이 지난 지금까지도 논쟁이 계속되는 양성 신호를 나타냄), 기상 측정, 파노라마 이미지 촬영, 토양 성분 분석을 수행했다. Viking 궤도선들은 함께 화성의 97%를 약 300 m 해상도로 지도화했으며, 수십 년 뒤의 임무들을 위한 착륙 지점 탐사를 지원했다.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "발사",
-      "note": "케이프 커내버럴 LC-41에서 Titan IIIE-Centaur로 발사.",
-      "type": "nominal"
+      "note": "케이프 커내버럴 LC-41에서 Titan IIIE-Centaur로 발사."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "첫 번째 궤적 보정.",
-      "type": "nominal"
+      "note": "첫 번째 궤적 보정."
     },
-    {
-      "met": 304,
-      "label": "화성 궤도 진입",
-      "note": "궤도선이 화성 궤도로 진입; 착륙선은 지점 조사를 위해 부착된 상태 유지.",
-      "type": "nominal"
-    },
-    {
-      "met": 334.87,
-      "label": "착륙선 분리",
-      "note": "착륙선이 크리세 평원으로의 강하를 위해 분리.",
-      "type": "nominal"
-    },
-    {
-      "met": 335,
-      "label": "착륙",
-      "note": "착륙선이 1976-07-20에 착륙, 정확히 Apollo 11로부터 7년 뒤.",
-      "type": "nominal"
-    },
-    {
-      "met": 335.1,
-      "label": "첫 파노라마",
-      "note": "최초 고해상도 표면 이미지 반환.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur D-1T 상단",
-  "flight_events": [
-    {
-      "met": 69.92,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "순항 중간 정밀 조정."
     },
-    {
-      "met": 124.64,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "순항 중간 정밀 조정."
     },
-    {
-      "met": 200,
+    "tcm-4": {
       "label": "TCM-4 — 화성 궤도 진입 전 마지막",
       "description": "접근 단계의 조준 정밀 조정."
+    },
+    "arrival": {
+      "label": "화성 궤도 진입",
+      "note": "궤도선이 화성 궤도로 진입; 착륙선은 지점 조사를 위해 부착된 상태 유지."
+    },
+    "lander-separation": {
+      "label": "착륙선 분리",
+      "note": "착륙선이 크리세 평원으로의 강하를 위해 분리."
+    },
+    "edl-or-oi": {
+      "label": "착륙",
+      "note": "착륙선이 1976-07-20에 착륙, 정확히 Apollo 11로부터 7년 뒤."
+    },
+    "first-panorama": {
+      "label": "첫 파노라마",
+      "note": "최초 고해상도 표면 이미지 반환."
+    },
+    "tli-or-tmi": {
+      "label": "화성 전이 분사",
+      "description": "센타우르 상단 연소로 Viking 1은 10개월에 걸친 화성 전이 궤도에 오른다."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur D-1T 상단"
 }

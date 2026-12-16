@@ -6,54 +6,39 @@
   "type": "ROVER · GEVLOGEN",
   "first": "Eerste op afstand bediende rover die op een andere wereld werkte",
   "description": "De eerste wielen op de Maan — bestuurd vanuit een controlekamer op de Krim. Lunokhod 1 was een 756 kg zware, onder druk gebrachte ton gemonteerd op acht onafhankelijk aangedreven wielen, in real time bestuurd door een vijfpersoonsteam over de 2,5-seconden lichtsnelheidsvertraging. Hij reed 10,5 km in 11 lunaire dagen (322 Aardse dagen), fotografeerde 20.000+ scènes en werkte ver voorbij zijn ontwerplevensduur van 90 dagen. Verloren in de jaren 1970, opnieuw gelokaliseerd in 2010 toen NASA's Lunar Reconnaissance Orbiter hem zag zitten waar hij was gestopt.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Proton-K met Blok-D bovenste-trap vanuit Bajkonoer.",
-      "type": "nominal"
+      "note": "Proton-K met Blok-D bovenste-trap vanuit Bajkonoer."
     },
-    {
-      "met": 5,
-      "label": "LOI",
-      "note": "Maanbaan-insertie; orbitale correcties tot afdalingsinclinatie.",
-      "type": "nominal"
-    },
-    {
-      "met": 7,
-      "label": "NEERKOMST",
-      "note": "Zachte landing bij Mare Imbrium 1970-11-17.",
-      "type": "nominal"
-    },
-    {
-      "met": 7.005,
-      "label": "ROVER INGEZET",
-      "note": "Lunokhod 1 rolt van hellingen op het maanoppervlak.",
-      "type": "info"
-    },
-    {
-      "met": 329,
-      "label": "LAATSTE CONTACT",
-      "note": "Laatste commando-sessie 1971-09-14; rover bewaard in de koude maannacht.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "bovenste trap Blok-D",
-  "flight_events": [
-    {
-      "met": 0.1,
+    "tli-or-tmi": {
       "label": "Injectie richting de maan",
-      "description": "De brandstap van de bovenste trap Blok D zet Luna 17 op een traject richting de maan."
+      "description": "De ontsteking van de bovenste trap Blok D zet Luna 17 op een traject richting de maan."
     },
-    {
-      "met": 1.5,
+    "tcm-1": {
       "label": "Koerscorrectie nr. 1",
       "description": "Eerste verfijning van het traject."
     },
-    {
-      "met": 4,
+    "tcm-2": {
       "label": "Koerscorrectie nr. 2",
       "description": "Verfijning in de naderingsfase."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Maanbaan-insertie; orbitale correcties tot afdalingsinclinatie."
+    },
+    "edl-or-oi": {
+      "label": "NEERKOMST",
+      "note": "Zachte landing bij Mare Imbrium 1970-11-17."
+    },
+    "rover-deployed": {
+      "label": "ROVER INGEZET",
+      "note": "Lunokhod 1 rolt van hellingen op het maanoppervlak."
+    },
+    "final-contact": {
+      "label": "LAATSTE CONTACT",
+      "note": "Laatste commando-sessie 1971-09-14; rover bewaard in de koude maannacht."
     }
-  ]
+  },
+  "vehicle_stage": "bovenste trap Blok-D"
 }

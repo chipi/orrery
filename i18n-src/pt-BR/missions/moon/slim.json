@@ -6,65 +6,51 @@
   "type": "LANDER DE PRECISÃO · REALIZADA",
   "first": "Primeiro pouso de precisão a 100 m do alvo em outro mundo",
   "description": "Até o SLIM, os pousos lunares tinham uma precisão de mira em escala de quilômetros. O Smart Lander do JAXA demonstrou precisão de 100 m - a precisão necessária para missões tripuladas para atracar com carga pré-posicionada, para veículos de subida de retorno de amostra encontrarem seus parceiros orbitais e para qualquer arquitetura futura que dependa do pouso em locais específicos cientificamente valiosos. O SLIM também usou uma transferência balística de baixa energia para a Lua (pioneirismo da Hiten, em 1991), demorando 135 dias para chegar, mas usando menos propelente do que as trajetórias diretas. Uma demonstração da paciência que as missões interplanetárias podem oferecer quando o cronograma não é a restrição vinculativa.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAR",
-      "note": "H-IIA 202 a partir de Tanegashima em 2023-09-06.",
-      "type": "nominal"
+      "note": "H-IIA 202 a partir de Tanegashima em 2023-09-06."
     },
-    {
-      "met": 90,
-      "label": "TRANSFERÊNCIA BALÍSTICA",
-      "note": "Trajetória de captura balística de baixa energia em andamento.",
-      "type": "info"
-    },
-    {
-      "met": 110,
-      "label": "LOI",
-      "note": "Inserção em órbita lunar.",
-      "type": "nominal"
-    },
-    {
-      "met": 135,
-      "label": "ATERRAGEM",
-      "note": "Pouso suave na cratera Shioli 2024-01-19 15:20 UTC. Dentro da precisão alvo: cerca de 10 m do alvo.",
-      "type": "nominal"
-    },
-    {
-      "met": 135.01,
-      "label": "ATERRAGEM INCLINADA",
-      "note": "Lander descansando com o nariz para baixo devido a uma anomalia no motor durante a descida final. Painéis solares inicialmente na sombra.",
-      "type": "warning"
-    },
-    {
-      "met": 144,
-      "label": "ENERGIA RETOMADA",
-      "note": "Mudanças no ângulo do sol; painéis solares geram energia; o módulo sobreviveu a três noites lunares, com contato até abril de 2024.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "segundo estágio do H-IIA",
-  "flight_events": [
-    {
-      "met": 25.34,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Primeira limpeza após a injeção."
     },
-    {
-      "met": 30,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 45.13,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 64.92,
+    "tcm-4": {
       "label": "TCM-4 — última antes da inserção em órbita lunar",
       "description": "Mira final de aproximação antes da inserção em órbita lunar."
+    },
+    "ballistic-transfer": {
+      "label": "TRANSFERÊNCIA BALÍSTICA",
+      "note": "Trajetória de captura balística de baixa energia em andamento."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Inserção em órbita lunar."
+    },
+    "edl-or-oi": {
+      "label": "ATERRAGEM",
+      "note": "Pouso suave na cratera Shioli 2024-01-19 15:20 UTC. Dentro da precisão alvo: cerca de 10 m do alvo."
+    },
+    "tilted-landing": {
+      "label": "ATERRAGEM INCLINADA",
+      "note": "Lander descansando com o nariz para baixo devido a uma anomalia no motor durante a descida final. Painéis solares inicialmente na sombra."
+    },
+    "power-resumed": {
+      "label": "ENERGIA RETOMADA",
+      "note": "Mudanças no ângulo do sol; painéis solares geram energia; o módulo sobreviveu a três noites lunares, com contato até abril de 2024."
+    },
+    "tli-or-tmi": {
+      "label": "Injeção trans-lunar",
+      "description": "A queima do estágio superior H-IIA coloca a SLIM em uma transferência de longa duração e energeticamente eficiente."
     }
-  ]
+  },
+  "vehicle_stage": "segundo estágio do H-IIA"
 }

@@ -57,28 +57,46 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — PSLV-XL",
-        "description": "Sriharikota, India, 2008-10-22. Chandrayaan-1 — India's first lunar mission. Carried 11 instruments including NASA's M³ (Moon Mineralogy Mapper) that would later be credited with the first detection of widespread water on the Moon."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 12.94,
-        "type": "tli_or_tmi",
-        "label": "Trans-lunar injection",
-        "description": "Series of phasing perigee burns lifted Chandrayaan-1 from Earth orbit to lunar transfer — same energy-saving Earth-orbit raising strategy ISRO would reuse on Mangalyaan."
+        "time_precision": "hour",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 17,
-        "type": "arrival",
-        "label": "Lunar approach",
-        "description": "Pre-LOI checkout phase."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 17.01,
-        "type": "edl_or_oi",
-        "label": "Lunar orbit insertion + MIP release",
-        "description": "2008-11-08. Captured into a 504 × 7,502 km polar orbit, lowered to 100 km on 2008-11-12. Released the Moon Impact Probe on 2008-11-14, which hard-landed at Shackleton crater near the south pole — making India the 5th national space agency to reach the lunar surface. Mission ended 2009-08-29 (10 months) when its power supply units failed. NASA's M³ data was later analysed to discover lunar surface water at >40 ppm."
+        "time_precision": "hour",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
+      },
+      {
+        "id": "mip-impact",
+        "met_days": 24,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "contact-lost",
+        "met_days": 320,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "warning"
       }
     ],
     "cislunar_profile": {

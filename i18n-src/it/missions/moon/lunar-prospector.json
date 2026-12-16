@@ -6,49 +6,35 @@
   "type": "ORBITER ROBOTICO · COMPLETATA",
   "first": "Rilevamento dell'idrogeno mediante spettrometro neutronico a entrambi i poli lunari",
   "description": "La terza missione della classe Discovery della NASA e il primo orbiter lunare dedicato gestito dalla NASA nell'era post-Apollo. Lanciato il 1998-01-07 su un Athena II da Cape Canaveral, Lunar Prospector fu catturato il 1998-01-11 in un'orbita lunare di 11,6 ore e portato il 16 gennaio nell'orbita polare di mappatura di 100 km. La sonda in rotazione, di 296 kg, portava cinque strumenti: uno spettrometro a raggi gamma per la composizione della crosta a scala globale, uno spettrometro neutronico per rilevare idrogeno e ghiaccio d'acqua ai poli, uno spettrometro a particelle alfa per il gas radon (rilevamento indiretto del vulcanesimo), un magnetometro e un riflettometro di elettroni per il magnetismo crostale e un esperimento gravimetrico Doppler. L'analisi dei dati neutronici del team di Feldman (Feldman et al., Science 281 + 284) trovò marcati deficit di flusso neutronico su entrambi i poli lunari, coerenti con 10–300 milioni di tonnellate di ghiaccio d'acqua (stima del 1998) nei crateri polari in ombra permanente. La missione terminò il 1999-07-31 con un impatto deliberato nel cratere Shoemaker, nella speranza di sollevare una nube di vapore acqueo rilevabile; non ne fu osservata alcuna. La scoperta dell'idrogeno resse fino a quando LCROSS e Chandrayaan-1 / M3 (2009) ne fornirono una conferma indipendente.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Athena II da Cape Canaveral SLC-46 1998-01-07 02:28 UTC.",
-      "type": "nominal"
+      "note": "Athena II da Cape Canaveral SLC-46 1998-01-07 02:28 UTC."
     },
-    {
-      "met": 0.039,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Iniezione trans-lunare.",
-      "type": "nominal"
+      "note": "Iniezione trans-lunare."
     },
-    {
-      "met": 4.386,
-      "label": "LOI",
-      "note": "Inserimento in orbita lunare 1998-01-11 — catturato in un'orbita di 11,6 ore; il 16 gennaio portato nell'orbita polare di mappatura di 100 km.",
-      "type": "nominal"
-    },
-    {
-      "met": 60,
-      "label": "IDROGENO POLARE",
-      "note": "Lo spettrometro neutronico rileva deficit di flusso neutronico marcati su entrambi i poli lunari — forte segnale di idrogeno, coerente con ghiaccio d'acqua polare.",
-      "type": "info"
-    },
-    {
-      "met": 569,
-      "label": "IMPATTO SHOEMAKER",
-      "note": "Impatto deliberato nel cratere Shoemaker il 1999-07-31 09:52 UTC. Nessuna nube di vapore acqueo rilevata dalla Terra.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "modulo di iniezione translunare (Star-37) della sonda",
-  "flight_events": [
-    {
-      "met": 0.394,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "1998-01-07 11:55 GMT, circa 8,5 ore dopo la TLI. Una correzione di 50,2 m/s divisa in accensioni dei propulsori assiali e tangenziali, conclusa alle 12:27 GMT."
     },
-    {
-      "met": 1.248,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "1998-01-08 08:25 GMT. Un ritocco di 7,4 m/s rifinisce l'arrivo alla Luna; la terza correzione prevista non fu necessaria."
+    },
+    "edl-or-oi": {
+      "label": "LOI",
+      "note": "Inserimento in orbita lunare 1998-01-11 — catturato in un'orbita di 11,6 ore; il 16 gennaio portato nell'orbita polare di mappatura di 100 km."
+    },
+    "polar-hydrogen": {
+      "label": "IDROGENO POLARE",
+      "note": "Lo spettrometro neutronico rileva deficit di flusso neutronico marcati su entrambi i poli lunari — forte segnale di idrogeno, coerente con ghiaccio d'acqua polare."
+    },
+    "shoemaker-impact": {
+      "label": "IMPATTO SHOEMAKER",
+      "note": "Impatto deliberato nel cratere Shoemaker il 1999-07-31 09:52 UTC. Nessuna nube di vapore acqueo rilevata dalla Terra."
     }
-  ]
+  },
+  "vehicle_stage": "modulo di iniezione translunare (Star-37) della sonda"
 }

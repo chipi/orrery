@@ -6,30 +6,22 @@
   "type": "TESTE COM TRIPULAÇÃO NOMINAL · NÃO TRIPULADO · REALIZADA",
   "first": "Primeiro teste orbital Shenzhou da China — abriu o caminho para voos espaciais tripulados da RPC",
   "description": "Primeiro voo do programa de naves espaciais tripuladas Shenzhou. Lançado em 1999-11-19 22:30 UTC de Jiuquan no voo inaugural do Long March 2F (CZ-2F) certificado para humanos. A cápsula completou 14 órbitas a 195 × 315 km, inclinação de 42,6°, e reentrou com recuperação na estepe da Mongólia Interior em 1999-11-20 19:41 UTC. Transportava uma carga útil simulada e cerca de 100 kg de sementes expostas ao ambiente espacial. Marcou o compromisso da China em seguir a URSS e os EUA em voos espaciais tripulados independentes; levou, após mais três testes não tripulados, ao Shenzhou 5 (2003) com Yang Liwei.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Primeiro voo do Long March 2F do LA-4 de Jiuquan em 1999-11-19 22:30 UTC.",
-      "type": "nominal"
+      "note": "Primeiro voo do Long March 2F do LA-4 de Jiuquan em 1999-11-19 22:30 UTC."
     },
-    {
-      "met": 0.006944,
+    "orbit": {
       "label": "ÓRBITA",
-      "note": "Voo de 14 órbitas a 195 × 315 km, inclinação de 42,6°.",
-      "type": "nominal"
+      "note": "Voo de 14 órbitas a 195 × 315 km, inclinação de 42,6°."
     },
-    {
-      "met": 0.8465,
+    "de-orbit": {
       "label": "DESÓRBITA",
-      "note": "Disparo retrofoguete do módulo de serviço, comandado a partir do navio de rastreamento Yuan Wang 3, ao largo da Namíbia.",
-      "type": "nominal"
+      "note": "Disparo retrofoguete do módulo de serviço, comandado a partir do navio de rastreamento Yuan Wang 3, ao largo da Namíbia."
     },
-    {
-      "met": 0.882,
+    "recovery": {
       "label": "RECUPERAÇÃO",
-      "note": "Cápsula desceu para Dorbod Banner, Mongólia Interior, em 1999-11-20 19:41 UTC.",
-      "type": "nominal"
+      "note": "Cápsula desceu para Dorbod Banner, Mongólia Interior, em 1999-11-20 19:41 UTC."
     }
-  ]
+  }
 }

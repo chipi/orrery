@@ -11,26 +11,24 @@
  */
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { readMissionEvents } from '../lib/mission-events-file';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const fixesOut = process.argv.find((a) => a.startsWith('--fixes='))?.slice(8);
 const day = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / 86_400_000;
 const iso = (d: number) => new Date(d * 86_400_000).toISOString().slice(0, 10);
 
-const fixes: { mission: string; label: string; realDate: string; from: string }[] = [];
+const fixes: { mission: string; id?: string; label: string; realDate: string; from: string }[] = [];
 let n = 0;
 for (const dir of readdirSync(resolve(ROOT, 'static/data/missions'), { withFileTypes: true })) {
   if (!dir.isDirectory()) continue;
   for (const f of readdirSync(resolve(ROOT, 'static/data/missions', dir.name))) {
     if (!f.endsWith('.json')) continue;
-    const m = JSON.parse(readFileSync(resolve(ROOT, 'static/data/missions', dir.name, f), 'utf8'));
-    if (!m.departure_date || !m.flight?.events) continue;
+    const path = resolve(ROOT, 'static/data/missions', dir.name, f);
+    const m = JSON.parse(readFileSync(path, 'utf8'));
+    if (!m.departure_date) continue;
     const dep = day(m.departure_date.slice(0, 10));
-    for (const e of m.flight.events as {
-      met_days: number;
-      label: string;
-      description?: string;
-    }[]) {
+    for (const e of readMissionEvents(path).flight) {
       n++;
       const desc = e.description ?? '';
       // The event's own date: "on YYYY-MM-DD" or a description that opens with the date.
@@ -41,11 +39,12 @@ for (const dir of readdirSync(resolve(ROOT, 'static/data/missions'), { withFileT
       const gap = day(shown) - day(hit[1]);
       console.log(
         `${dir.name}/${f.replace('.json', '')}`.padEnd(34),
-        `MET ${String(e.met_days).padStart(8)} → ${shown}  text ${hit[1]}  (${gap > 0 ? '+' : ''}${gap} d)  ${e.label}`,
+        `MET ${String(e.met_days).padStart(8)} → ${shown}  text ${hit[1]}  (${gap > 0 ? '+' : ''}${gap} d)  ${e.label_en ?? e.label}`,
       );
       fixes.push({
         mission: `${dir.name}/${f.replace('.json', '')}`,
-        label: e.label,
+        id: e.id,
+        label: e.label_en ?? e.label ?? '',
         realDate: hit[1],
         from: desc.slice(0, 120),
       });

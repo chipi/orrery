@@ -7,60 +7,47 @@
   "first": "Ultima missione lunare sovietica; ultimo allunaggio senza equipaggio per 37 anni",
   "description": "L'ultima missione lunare dell'Unione Sovietica e l'ultimo allunaggio senza equipaggio fino al Chang'e 3 della Cina nel 2013 — un intervallo di 37 anni. Il carotaggio estratto ha prelevato regolite da una profondità di 2 m e ha riportato 170 g sulla Terra. Un'analisi sovietica del 1978 ha segnalato ~0,1% di acqua in massa nel campione — un risultato non confermato e ancora dibattuto — anticipando le successive rilevazioni confermate di acqua lunare. Luna 24 ha anche segnato la chiusura del programma lunare sovietico; le risorse si sono spostate verso Marte e Venere.",
   "dispatch": "L'ultima missione lunare dell'Unione Sovietica e l'ultimo allunaggio senza equipaggio fino al Chang'e 3 della Cina nel 2013 — un intervallo di 37 anni. Il carotaggio estratto ha prelevato regolite da una profondità di 2 m e ha riportato 170 g sulla Terra. Un'analisi sovietica del 1978 ha segnalato ~0,1% di acqua in massa nel campione — un risultato non confermato e ancora dibattuto — anticipando le successive rilevazioni confermate di acqua lunare. Luna 24 ha anche segnato la chiusura del programma lunare sovietico; le risorse si sono spostate verso Marte e Venere.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Proton-K da Bajkonur 1976-08-09.",
-      "type": "nominal"
+      "note": "Proton-K da Bajkonur 1976-08-09."
     },
-    {
-      "met": 5,
-      "label": "INSERIMENTO IN ORBITA LUNARE",
-      "note": "Inserimento in orbita lunare.",
-      "type": "nominal"
-    },
-    {
-      "met": 9,
-      "label": "ALLUNAGGIO",
-      "note": "Allunaggio controllato a Mare Crisium 1976-08-18.",
-      "type": "nominal"
-    },
-    {
-      "met": 9.5,
-      "label": "CAROTAGGIO",
-      "note": "Campione di carotaggio estratto da una profondità di 2 m.",
-      "type": "info"
-    },
-    {
-      "met": 10,
-      "label": "ASCESA",
-      "note": "Lo stadio di ascesa decolla; iniezione trans-Terra.",
-      "type": "nominal"
-    },
-    {
-      "met": 13,
-      "label": "RITORNO SULLA TERRA",
-      "note": "La capsula atterra a Surgut, URSS 1976-08-22 con 170 g di regolite.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "stadio superiore Blok-D",
-  "flight_events": [
-    {
-      "met": 0.1,
+    "tli-or-tmi": {
       "label": "Immissione translunare",
       "description": "L'accensione dello stadio superiore Blok D mette Luna 24 su una traiettoria translunare."
     },
-    {
-      "met": 1.5,
+    "tcm-1": {
       "label": "Correzione di traiettoria n. 1",
       "description": "Primo affinamento della traiettoria."
     },
-    {
-      "met": 4,
+    "tcm-2": {
       "label": "Correzione di traiettoria n. 2",
       "description": "Affinamento della fase di avvicinamento."
+    },
+    "loi": {
+      "label": "INSERIMENTO IN ORBITA LUNARE",
+      "note": "Inserimento in orbita lunare."
+    },
+    "descent-start": {
+      "label": "ALLUNAGGIO",
+      "note": "Allunaggio controllato a Mare Crisium 1976-08-18."
+    },
+    "drilling": {
+      "label": "CAROTAGGIO",
+      "note": "Campione di carotaggio estratto da una profondità di 2 m."
+    },
+    "ascent": {
+      "label": "ASCESA",
+      "note": "Lo stadio di ascesa decolla; iniezione trans-Terra."
+    },
+    "earth-return": {
+      "label": "RITORNO SULLA TERRA",
+      "note": "La capsula atterra a Surgut, URSS 1976-08-22 con 170 g di regolite."
+    },
+    "tei": {
+      "label": "Iniezione verso la Terra",
+      "description": "Traiettoria di ritorno diretta — nessun rendezvous di ritorno necessario."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore Blok-D"
 }

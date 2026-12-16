@@ -6,37 +6,31 @@
   "type": "IMPACTEUR CINÉTIQUE · RÉALISÉE",
   "first": "Première démonstration d'une défense planétaire par impacteur cinétique ; première fois que l'humanité a dévié un astéroïde",
   "description": "DART (Double Asteroid Redirection Test) était la première mission de défense planétaire jamais lancée — un engin spatial de 611 kg envoyé heurter un astéroïde de 160 m suffisamment fort pour modifier son orbite. La cible était Dimorphos, un satellite de l'astéroïde Didymos de 780 m. Lancé le 2021-11-24 sur une Falcon 9 ; le système de navigation autonome SMART Nav a pris le contrôle 4 heures avant l'impact pour distinguer Dimorphos de son corps parent et viser le plus petit corps. Impact le 2022-09-26 à 23:14 UTC à ≈ 6,6 km/s. Changement mesuré de la période orbitale : 33 minutes (~4,6 %), dépassant le seuil de réussite de 73 secondes de ≈ 25×. Le facteur d'amélioration du transfert de quantité de mouvement β ≈ 3,6 indiquait une contribution significative des matériaux de surface éjectés. Le CubeSat LICIACube a observé le panache ; le HST a imagé la queue d'éjecta résultante pendant plusieurs semaines ; le JWST a observé l'impact. Première démonstration que l'humanité peut dévier un astéroïde.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Falcon 9 Block 5 depuis Vandenberg SLC-4E.",
-      "type": "nominal"
+      "note": "Falcon 9 Block 5 depuis Vandenberg SLC-4E."
     },
-    {
-      "met": 150,
+    "tcm": {
       "label": "MI-CROISIÈRE",
-      "note": "TCM + tirs de démonstration du propulseur ionique NEXT-C.",
-      "type": "nominal"
+      "note": "TCM + tirs de démonstration du propulseur ionique NEXT-C."
     },
-    {
-      "met": 306,
+    "arrival": {
       "label": "APPROCHE",
-      "note": "2022-09-26. SMART Nav prend le contrôle 4h avant l'impact.",
-      "type": "info"
+      "note": "2022-09-26. SMART Nav prend le contrôle 4h avant l'impact."
     },
-    {
-      "met": 306.001,
+    "edl-or-oi": {
       "label": "IMPACT",
-      "note": "23:14 UTC. ≈ 6,6 km/s. Changement de période orbitale de 33 min — première déviation d'un astéroïde par l'humanité.",
-      "type": "info"
+      "note": "23:14 UTC. ≈ 6,6 km/s. Changement de période orbitale de 33 min — première déviation d'un astéroïde par l'humanité."
     },
-    {
-      "met": 306.002,
+    "anomaly": {
       "label": "PERTE DE SIGNAL",
-      "note": "LICIACube + HST + JWST observent le panache d'éjectas.",
-      "type": "warning"
+      "note": "LICIACube + HST + JWST observent le panache d'éjectas."
+    },
+    "tli-or-tmi": {
+      "label": "Injection trans-astéroïde",
+      "description": "Le deuxième étage du Falcon 9 place DART sur une trajectoire héliocentrique à la traîne de la Terre, en direction du système binaire de Didymos."
     }
-  ],
+  },
   "vehicle_stage": "deuxième étage du Falcon 9 Block 5"
 }

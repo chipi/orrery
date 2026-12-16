@@ -6,12 +6,37 @@
   "type": "COMMERCIAL LANDER · LANDED UPRIGHT",
   "first": "Firefly's first Moon mission: it landed upright and worked for more than 14 days",
   "description": "Blue Ghost Mission 1 was Firefly Aerospace's first Moon mission, flown for NASA's Commercial Lunar Payload Services with ten NASA instruments. The lander, 2 m tall and 3.5 m wide, launched on a Falcon 9 on 2025-01-15 and spent about 25 days in Earth orbit, about four days on the lunar transit and about 16 days in lunar orbit. It entered lunar orbit on 2025-02-14. After a descent orbit insertion burn at 100 km on 2025-03-01, its powered descent began at 08:22 UTC on 2025-03-02, and it touched down at 08:34 UTC in Mare Crisium, near Mons Latreille, at 18.5623 N, 61.8103 E, within its 100 m landing target and upright. It worked for more than 14 days, took pictures of Earth eclipsing the Sun on 2025-03-14, and stopped after lunar sunset on 2025-03-16, having sent back more than 119 GB of data.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Falcon 9 rideshare from LC-39A, 2025-01-15, 06:11 UTC.", "type": "nominal" },
-    { "met": 25, "label": "TRANS-LUNAR INJECTION", "note": "About 25 days in Earth orbit come before the lunar transit of about four days.", "type": "info" },
-    { "met": 29.82, "label": "LUNAR ORBIT INSERTION", "note": "A 4 min 15 s burn on 2025-02-14, 01:51 UTC.", "type": "nominal" },
-    { "met": 46.09, "label": "POWERED DESCENT", "note": "2025-03-02, 08:22 UTC: a braking burn of about nine minutes.", "type": "nominal" },
-    { "met": 46.1, "label": "TOUCHDOWN", "note": "08:34 UTC in Mare Crisium, upright and within the 100 m target.", "type": "nominal" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Falcon 9 rideshare from LC-39A, 2025-01-15, 06:11 UTC.",
+      "title": "Launch — Falcon 9 (rideshare)",
+      "description": "Kennedy Space Center LC-39A, 2025-01-15, 06:11 UTC (1:11 a.m. EST). Separation into a highly elliptical Earth orbit came at 2:17 a.m. EST."
+    },
+    "tli-or-tmi": {
+      "label": "TRANS-LUNAR INJECTION",
+      "note": "About 25 days in Earth orbit come before the lunar transit of about four days.",
+      "title": "Trans-lunar injection (about day 25)",
+      "description": "About 25 days in Earth orbit, raising the orbit, came before the lunar transit of about four days; Firefly gives the durations, not the burn time."
+    },
+    "loi": {
+      "label": "LUNAR ORBIT INSERTION",
+      "note": "A 4 min 15 s burn on 2025-02-14, 01:51 UTC.",
+      "title": "Lunar orbit insertion",
+      "description": "2025-02-14, 01:51 UTC (13 February, 7:51 p.m. CST): a 4 min 15 s burn on the RCS thrusters and the main engine, into an elliptical lunar orbit."
+    },
+    "descent-start": {
+      "label": "POWERED DESCENT",
+      "note": "2025-03-02, 08:22 UTC: a braking burn of about nine minutes.",
+      "title": "Powered descent begins",
+      "description": "2025-03-02, 08:22 UTC, after a descent orbit insertion burn at 100 km perilune on 2025-03-01. The braking burn took about nine minutes, cutting the speed from about 1,700 m/s to about 40 m/s."
+    },
+    "edl-or-oi": {
+      "label": "TOUCHDOWN",
+      "note": "08:34 UTC in Mare Crisium, upright and within the 100 m target.",
+      "title": "Lunar touchdown in Mare Crisium",
+      "description": "2025-03-02, 08:34 UTC, near Mons Latreille at 18.5623 N, 61.8103 E, within the 100 m landing target and upright. The main engine shut off at 08:32 UTC; RCS thrusters slowed the last metres to about 1 m/s. It worked for more than 14 days, until sunset on 2025-03-16."
+    }
+  },
   "vehicle_stage": "Falcon 9 second stage, to a highly elliptical Earth orbit"
 }

@@ -7,82 +7,63 @@
   "first": "13 Jahre im Orbit um Saturn — Huygens landete am 14.01.2005 auf Titan (erste sanfte Landung im äußeren Sonnensystem)",
   "dispatch": "Cassini tat etwas, das kein Raumschiff zuvor bei einem Riesenplaneten getan hatte: es hielt an. Dreizehn Jahre lang lebte es beim Saturn, und die Entdeckungen, die am meisten zählten, kamen aus dem Bleiben — die Geysire von Enceladus, eingefangen, weil die Sonde nah genug, oft genug vorbeiflog, um einen winzigen Mond zu sehen, der seinen verborgenen Ozean ins All hinausstößt. Es setzte Europas Huygens-Sonde auf Titan ab, die einzige Landung, die jemals im äußeren Sonnensystem durchgeführt wurde, und kartierte eine Welt aus Methanflüssen und -seen. Am Ende, ohne Treibstoff, wurde es absichtlich in den Saturn hineingesteuert, damit es niemals auf die Ozeanmonde fallen und sie kontaminieren könnte, die es gefunden hatte — eine Mission, die damit endete, die Orte zu schützen, die sie entdeckt hatte.",
   "description": "Gemeinsame Mission von NASA, ESA und ASI. Nach siebenjähriger Reise mit Swing-by-Manövern an Venus, Erde und Jupiter erreichte Cassini am 01.07.2004 die Saturn-Umlaufbahn und arbeitete dort 13 Jahre, vollendete 294 Umläufe und 162 nahe Vorbeiflüge an Monden. Die Sonde entdeckte die Fontänen am Südpol von Enceladus (aktive Wassereis-Geysire), kartierte mit Radar die Methanseen des Titan und löste Saturns sechseckigen Polarsturm auf. Das Grand Finale (April–September 2017) führte 22 Umläufe durch die Lücke zwischen den Ringen und den Wolkenobergrenzen und endete mit einem kontrollierten Eintritt in die Atmosphäre, um jede Kontamination von Enceladus oder Titan mit irdischen Mikroben auszuschließen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Titan IVB / Centaur hebt das Cassini-Huygens-Gespann.",
-      "type": "nominal"
+      "note": "Titan IVB / Centaur hebt das Cassini-Huygens-Gespann."
     },
-    {
-      "met": 193,
+    "flyby-1": {
       "label": "VENUS-SWING-BY",
-      "note": "Erste von vier Unterstützungen, die Energie für die Saturn-Ankunft aufbauen.",
-      "type": "nominal"
+      "note": "Erste von vier Unterstützungen, die Energie für die Saturn-Ankunft aufbauen."
     },
-    {
-      "met": 2451,
-      "label": "EINSCHWENKEN IN DIE SATURNUMLAUFBAHN",
-      "note": "Haupttriebwerk-Manöver setzt Cassini in den Saturn-Orbit und beginnt die 13-jährige Tour.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Centaur-Oberstufe",
-  "flight_events": [
-    {
-      "met": 617,
+    "flyby-2": {
       "label": "Venus Nr. 2 — Swing-by",
       "description": "Zweite Begegnung mit der Venus (1999-06-24) in 623 km Höhe, nach einem Manöver im tiefen Raum, das die Bahn umformte. Die beiden Venus-Swing-bys schieben das Aphel zusammen über die Erdbahn hinaus und bereiten den dritten Swing-by 55 Tage später vor."
     },
-    {
-      "met": 672,
+    "flyby-3": {
       "label": "Erde — Swing-by",
       "description": "1.171 km über dem Südpazifik (1999-08-18) — der bis dahin engste Planetenvorbeiflug einer nach außen fliegenden interplanetaren Mission. Die Bahn ist nun energiereich genug, um die des Jupiter zu kreuzen, wo der letzte Swing-by zum Saturn führt."
     },
-    {
-      "met": 1172,
+    "flyby-4": {
       "label": "Jupiter — Swing-by",
       "description": "9,85 Millionen km von Jupiter am 2000-12-30, mit gleichzeitiger gemeinsamer Beobachtung mit Galileo (im Jupiterorbit). Jupiters Schwerkraft liefert die letzten 2,5 km/s für einen Hohmann-ähnlichen Transfer zum Saturn, den die Sonde 3,6 Jahre später erreicht."
     },
-    {
-      "met": 2431.4514,
+    "flyby-5": {
       "label": "Phoebe — Vorbeiflug",
       "description": "2004-06-11, 2.068 km vom kleinen äußeren Saturnmond entfernt, 19 Tage vor dem Einschwenken in die Umlaufbahn."
     },
-    {
-      "met": 2627.7201,
+    "edl-or-oi": {
+      "label": "EINSCHWENKEN IN DIE SATURNUMLAUFBAHN",
+      "note": "Haupttriebwerk-Manöver setzt Cassini in den Saturn-Orbit und beginnt die 13-jährige Tour."
+    },
+    "milestone-1": {
       "label": "Huygens abgesetzt",
       "description": "2004-12-25, 02:00 UTC. Cassini ließ die Huygens-Sonde der ESA für ihren 20-tägigen Flug zum Titan los."
     },
-    {
-      "met": 2648.1217,
+    "milestone-2": {
       "label": "Huygens landet auf dem Titan",
       "description": "2005-01-14. Nach 2 h 27 min unter ihren Fallschirmen setzte Huygens auf dem Titan auf: die erste Landung im äußeren Sonnensystem. Sie sendete noch etwa 70 Minuten von der Oberfläche weiter."
     },
-    {
-      "met": 2829.4667,
+    "flyby-6": {
       "label": "Enceladus — die Fahne",
       "description": "2005-07-14, 166 km. Cassini entdeckte über dem Südpol des Enceladus eine Wasserdampfwolke, gespeist von relativ warmen Spalten in der Kruste."
     },
-    {
-      "met": 3201.6542,
+    "flyby-7": {
       "label": "Titan — Seen",
       "description": "2006-07-22, 950 km. Cassinis Radar fand Seen auf dem Titan, einige nur etwa 1 km groß."
     },
-    {
-      "met": 7133.0139,
+    "flyby-8": {
       "label": "Grand Finale — der erste Tauchgang innerhalb der Ringe",
       "description": "2017-04-26. Der erste von 22 Tauchgängen durch die Lücke zwischen Saturn und seinem innersten Ring, ein Kunststück, das noch nie eine Raumsonde versucht hatte."
     },
-    {
-      "met": 7271.4312,
+    "flyby-9": {
       "label": "Titan — der letzte Vorbeiflug",
       "description": "2017-09-11, etwa 120.000 km. Der „Abschiedskuss“: Die Schwerkraft des Titan lenkte Cassinis Bahn in den Saturn."
     },
-    {
-      "met": 7275.0757,
+    "milestone-3": {
       "label": "In den Saturn — Ende der Mission",
       "description": "2017-09-15. Cassini stürzte in die Atmosphäre des Saturn und sendete Daten, bis das Signal abbrach, damit sie Titan oder Enceladus nie verunreinigen konnte."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-Oberstufe"
 }

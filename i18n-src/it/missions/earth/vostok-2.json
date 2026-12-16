@@ -10,30 +10,22 @@
   "type": "ORBITA TERRESTRE CON EQUIPAGGIO · COMPLETATA",
   "first": "Primo giorno nello spazio — 17 orbite in 25 ore",
   "description": "Il volo di German Titov, di 17 orbite e 25 ore — secondo essere umano nello spazio e primo a trascorrere più di un giorno in orbita. Lanciato il 1961-08-06 alle 06:00 UTC da Bajkonur; a 25 anni e 10 mesi, Titov è rimasto la persona più giovane mai lanciata nello spazio fino al 2021 (Oliver Daemen, NS-16). Mise alla prova le reazioni umane alla microgravità prolungata — Titov segnalò il primo caso di cinetosi spaziale, dormì circa 8 ore in orbita e scattò le prime fotografie della Terra con una macchina fotografica a mano. La capsula atterrò vicino a Krasny Kut, oblast di Saratov, il 1961-08-07 alle 07:18 UTC, dopo che Titov si era eiettato durante la discesa. Si ripresentò il problema della separazione delle cinghie del modulo di servizio (lo stesso di Vostok 1).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Vostok-K da Bajkonur, sito 1, 1961-08-06 06:00 UTC.",
-      "type": "nominal"
+      "note": "Vostok-K da Bajkonur, sito 1, 1961-08-06 06:00 UTC."
     },
-    {
-      "met": 0.3958,
+    "sleep": {
       "label": "SONNO",
-      "note": "Primo periodo di sonno nello spazio (~8 ore).",
-      "type": "info"
+      "note": "Primo periodo di sonno nello spazio (~8 ore)."
     },
-    {
-      "met": 0.5,
+    "earth-photos": {
       "label": "FOTO DELLA TERRA",
-      "note": "Titov scattò le prime fotografie della Terra dall'orbita con una macchina fotografica a mano.",
-      "type": "info"
+      "note": "Titov scattò le prime fotografie della Terra dall'orbita con una macchina fotografica a mano."
     },
-    {
-      "met": 1.0542,
+    "eject-land": {
       "label": "EIEZIONE + ATTERRAGGIO",
-      "note": "La capsula esce dall'orbita; Titov si eietta a ~7 km e atterra con il paracadute a Krasny Kut.",
-      "type": "nominal"
+      "note": "La capsula esce dall'orbita; Titov si eietta a ~7 km e atterra con il paracadute a Krasny Kut."
     }
-  ]
+  }
 }

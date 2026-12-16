@@ -15748,7 +15748,7 @@
       "_sense": "a ROCKET stage",
       "_en": "\\b(?:first|second|third|upper|core|ascent|descent|kick|cryogenic|lower|single|two|three)[- ]stages?\\b",
       "_match": {
-        "ru": ["ступен", "первая ступень", "верхняя ступень", "разгонный блок"],
+        "ru": ["ступен", "первая ступень", "верхняя ступень", "разгонн\\p{L}* блок\\p{L}*"],
         "ja": ["段", "第1段", "上段"],
         "zh-CN": ["级", "一级", "二级", "上面级"],
         "ko": [
@@ -16330,7 +16330,8 @@
           "ingaan van de \\p{L}*baan",
           "in een baan (?:te )?komen",
           "baaninvoe\\p{L}*",
-          "baanopname"
+          "baanopname",
+          "intrede in een baan"
         ],
         "pt-BR": [
           "inserção (em órbita|orbital)",

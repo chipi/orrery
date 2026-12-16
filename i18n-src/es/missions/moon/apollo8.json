@@ -12,65 +12,46 @@
   "type": "TRIPULADO ÓRBITA LUNAR · REALIZADA",
   "first": "Primeros humanos en salir de órbita terrestre baja + orbitar la Luna",
   "description": "La primera misión tripulada en abandonar la órbita baja terrestre, la primera en escapar de la gravedad de la Tierra y la primera en orbitar la Luna. Lanzada el 1968-12-21 en el primer vuelo tripulado del Saturn V (AS-503), Apollo 8 entró en órbita lunar en la Nochebuena de 1968. La fotografía «Earthrise» de Anders, tomada durante la cuarta órbita, se convirtió en una de las imágenes más influyentes de la historia. La tripulación leyó el Génesis en televisión en directo ante una audiencia estimada de hasta 1000 millones — la emisión más vista hasta esa fecha. 10 órbitas después encendieron el motor SPS para la TEI en la cara oculta de la Luna y regresaron para un amerizaje en el Pacífico el 1968-12-27. La NASA había decidido en agosto de 1968 cambiar la carga útil del Apollo 8, de una prueba del LM en órbita terrestre alta a una misión lunar solo con el CSM, después de que la inteligencia de la CIA sugiriera que la URSS podría intentar primero un vuelo circunlunar.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Saturn V (AS-503) desde el Centro Espacial Kennedy LC-39A 1968-12-21 12:51 UTC — primer vuelo tripulado del Saturn V.",
-      "type": "nominal"
+      "note": "Saturn V (AS-503) desde el Centro Espacial Kennedy LC-39A 1968-12-21 12:51 UTC — primer vuelo tripulado del Saturn V."
     },
-    {
-      "met": 0.118,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Encendido de inyección translunar — primer escape tripulado de la gravedad terrestre. S-IVB ∆v ~3,05 km/s.",
-      "type": "nominal"
+      "note": "Encendido de inyección translunar — primer escape tripulado de la gravedad terrestre. S-IVB ∆v ~3,05 km/s."
     },
-    {
-      "met": 2.881,
-      "label": "LOI",
-      "note": "Inserción en órbita lunar detrás de la Luna, sin contacto de radio. Encendido del SPS de ~0,91 km/s. Primeros humanos en orbitar otro cuerpo celeste.",
-      "type": "nominal"
-    },
-    {
-      "met": 3.16,
-      "label": "SALIDA DE LA TIERRA",
-      "note": "Anders fotografía la Tierra elevándose sobre el horizonte lunar durante la cuarta órbita (1968-12-24, AS08-14-2383).",
-      "type": "info"
-    },
-    {
-      "met": 3.5,
-      "label": "LECTURA DEL GÉNESIS",
-      "note": "La tripulación lee el Génesis en televisión en directo ante una audiencia estimada de hasta 1000 millones — la emisión más vista hasta esa fecha.",
-      "type": "info"
-    },
-    {
-      "met": 3.722,
-      "label": "TEI",
-      "note": "Inyección de regreso a la Tierra detrás de la Luna (1968-12-25 06:10 UTC). SPS ∆v ~1,07 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 6.125,
-      "label": "AMERIZAJE",
-      "note": "CM amerizó en el Pacífico norte 1968-12-27. Recuperado por el USS Yorktown.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 0.458,
+    "tcm-1": {
       "label": "Corrección de trayectoria",
       "description": "Encendido del SPS a GET 10:59:59 (1968-12-21 23:50 UTC), 24,8 ft/s (7,6 m/s), que redujo el pericintio previsto de 459 a 66,3 nmi."
     },
-    {
-      "met": 2.542,
+    "tcm-2": {
       "label": "Corrección de trayectoria",
       "description": "Ajuste con el RCS a GET 60:59:56 (1968-12-24 01:50 UTC), 1,4 ft/s (0,4 m/s), que afinó las condiciones de inserción en órbita lunar."
     },
-    {
-      "met": 4.333,
+    "loi": {
+      "label": "LOI",
+      "note": "Inserción en órbita lunar detrás de la Luna, sin contacto de radio. Encendido del SPS de ~0,91 km/s. Primeros humanos en orbitar otro cuerpo celeste."
+    },
+    "earthrise": {
+      "label": "SALIDA DE LA TIERRA",
+      "note": "Anders fotografía la Tierra elevándose sobre el horizonte lunar durante la cuarta órbita (1968-12-24, AS08-14-2383)."
+    },
+    "genesis-reading": {
+      "label": "LECTURA DEL GÉNESIS",
+      "note": "La tripulación lee el Génesis en televisión en directo ante una audiencia estimada de hasta 1000 millones — la emisión más vista hasta esa fecha."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Inyección de regreso a la Tierra detrás de la Luna (1968-12-25 06:10 UTC). SPS ∆v ~1,07 km/s."
+    },
+    "tcm-3": {
       "label": "Corrección de trayectoria en el trayecto de regreso",
       "description": "La única corrección del trayecto de regreso (el informe la llama la tercera), 4,8 ft/s (1,5 m/s) a GET 103:59:54, 1968-12-25 20:50 UTC."
+    },
+    "earth-return": {
+      "label": "AMERIZAJE",
+      "note": "CM amerizó en el Pacífico norte 1968-12-27. Recuperado por el USS Yorktown."
     }
-  ]
+  }
 }

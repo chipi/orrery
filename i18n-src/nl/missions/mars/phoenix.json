@@ -6,71 +6,55 @@
   "type": "LANDER · GEVLOGEN",
   "first": "Eerste bevestiging van waterijs in het Martiaanse arctische regoliet; eerste zachte voortstuwingslanding op Mars sinds Viking 2",
   "description": "Phoenix werd gered uit het geannuleerde Mars Surveyor 2001-programma — vluchthardware die zes jaar in opslag had gelegen, opnieuw gemonteerd en herbestemd voor de noordelijke poolvlakten van Mars. De naam werd letterlijk gekozen. De lander landde op 2008-05-25 op 68,22°N, 234,25°O in Vastitas Borealis, verder noordelijk dan enige eerdere oppervlaktemissie. Binnen drie weken schraapte de robotarm door de toplaag en legde helder wit ijs bloot dat gedurende vier sols zichtbaar sublimeerde voor de camera — directe bevestiging van waterijs onder de oppervlakte in het Martiaanse poolgebied. De lander detecteerde perchloraten in het regoliet en zag sneeuw uit wolken vallen. De missie eindigde op 2008-11-02 toen de zonne-energie onder de operationele drempel zakte bij het begin van de Marswinter; niemand verwachtte dat de lander de poolnacht zou overleven.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Delta II 7925-9.5 vanaf Cape Canaveral LC-17A.",
-      "type": "nominal"
+      "note": "Delta II 7925-9.5 vanaf Cape Canaveral LC-17A."
     },
-    {
-      "met": 7,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Eerste middenbaan correctie.",
-      "type": "nominal"
+      "note": "Eerste middenbaan correctie."
     },
-    {
-      "met": 294,
-      "label": "TCM-6",
-      "note": "Laatste koerscorrectie vóór de EDL, 21 uur vóór de atmosferische intrede.",
-      "type": "nominal"
-    },
-    {
-      "met": 295,
-      "label": "EDL",
-      "note": "Aeroshell, supersonische parachute, twaalf hydrazine-retroraketten — aangedreven afdaling in Viking-stijl.",
-      "type": "info"
-    },
-    {
-      "met": 295.01,
-      "label": "LANDING",
-      "note": "Zachte landing op 68,22°N, 234,25°O — de noordelijkste oppervlaktemissie op Mars.",
-      "type": "info"
-    },
-    {
-      "met": 315,
-      "label": "IJS BLOOTGELEGD",
-      "note": "Arm schrapt door toplaag. Helder wit ijs sublimeert voor de camera gedurende 4 sols.",
-      "type": "info"
-    },
-    {
-      "met": 458,
-      "label": "MISSIE EINDE",
-      "note": "2008-11-02. Marswinter; zonne-energie onder de operationele drempel.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "vastestofbovenste trap Star 48B PAM-D",
-  "flight_events": [
-    {
-      "met": 65,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 145,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 220,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 287,
+    "tcm-5": {
       "label": "TCM-5",
       "description": "Naderingsbijstelling naar de doelellips van Vastitas Borealis."
+    },
+    "tcm-6": {
+      "label": "TCM-6",
+      "note": "Laatste koerscorrectie vóór de EDL, 21 uur vóór de atmosferische intrede."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Aeroshell, supersonische parachute, twaalf hydrazine-retroraketten — aangedreven afdaling in Viking-stijl."
+    },
+    "edl-or-oi": {
+      "label": "LANDING",
+      "note": "Zachte landing op 68,22°N, 234,25°O — de noordelijkste oppervlaktemissie op Mars."
+    },
+    "ice-exposed": {
+      "label": "IJS BLOOTGELEGD",
+      "note": "Arm schrapt door toplaag. Helder wit ijs sublimeert voor de camera gedurende 4 sols."
+    },
+    "mission-end": {
+      "label": "MISSIE EINDE",
+      "note": "2008-11-02. Marswinter; zonne-energie onder de operationele drempel."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-injectie",
+      "description": "De vaste bovenste trap PAM-D voert een ontsteking uit die Phoenix op een overdrachtsbaan van 295 dagen van het Type II naar Mars brengt."
     }
-  ]
+  },
+  "vehicle_stage": "vastestofbovenste trap Star 48B PAM-D"
 }

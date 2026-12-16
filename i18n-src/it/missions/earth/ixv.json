@@ -6,37 +6,27 @@
   "type": "VEICOLO DI PROVA PER IL RIENTRO · COMPLETATO",
   "first": "Il primo volo di rientro a corpo portante dell'ESA, un test suborbitale di 100 minuti terminato con un ammaraggio recuperato nel Pacifico",
   "description": "IXV, l'Intermediate eXperimental Vehicle dell'ESA, ha lasciato Kourou su un Vega l'11 febbraio 2015 alle 13:40 UTC e si è separato circa 18 minuti dopo a circa 340 km, su una traiettoria suborbitale. Ha raggiunto il picco a circa 412 km, poi è entrato nell'atmosfera a 120 km e 7,5 km/s, la velocità di un ritorno dall'orbita terrestre bassa, con temperature superficiali vicine a 1700 °C. Il veicolo di cinque metri ha volato da solo, registrando i dati di più di 300 sensori, e circa 100 minuti dopo il lancio è sceso con i paracadute nel Pacifico a ovest delle Galápagos. La nave Nos Aries lo ha recuperato per lo studio in Europa.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Vega VV04 da Kourou, 11 febbraio 2015, 13:40 UTC.",
-      "type": "nominal"
+      "note": "Vega VV04 da Kourou, 11 febbraio 2015, 13:40 UTC."
     },
-    {
-      "met": 0.0125,
+    "separation": {
       "label": "IXV SI SEPARA",
-      "note": "Circa 18 min dopo il decollo, a circa 340 km.",
-      "type": "nominal"
+      "note": "Circa 18 min dopo il decollo, a circa 340 km."
     },
-    {
-      "met": 0.0222,
+    "phasing": {
       "label": "PUNTO PIÙ ALTO",
-      "note": "Circa 32 min dopo, a circa 412 km.",
-      "type": "nominal"
+      "note": "Circa 32 min dopo, a circa 412 km."
     },
-    {
-      "met": 0.0444,
+    "edl-or-oi": {
       "label": "INGRESSO",
-      "note": "Circa 64 min dopo, a 120 km e 7,5 km/s.",
-      "type": "nominal"
+      "note": "Circa 64 min dopo, a 120 km e 7,5 km/s."
     },
-    {
-      "met": 0.0694,
+    "arrival": {
       "label": "AMMARAGGIO",
-      "note": "Circa 100 min dopo il lancio, nel Pacifico a ovest delle Galápagos; recuperato dalla Nos Aries.",
-      "type": "nominal"
+      "note": "Circa 100 min dopo il lancio, nel Pacifico a ovest delle Galápagos; recuperato dalla Nos Aries."
     }
-  ],
+  },
   "vehicle_stage": "quarto stadio AVUM del Vega"
 }

@@ -6,49 +6,35 @@
   "type": "ROBOTISCHE ORBITER · GEVLOGEN",
   "first": "Neutronenspectrometer-waarneming van waterstof aan beide maanpolen",
   "description": "De derde NASA Discovery-class missie en de eerste door NASA beheerde, speciaal aan de Maan gewijde orbiter van het post-Apollo-tijdperk. Gelanceerd op 1998-01-07 op een Athena II vanaf Cape Canaveral, werd Lunar Prospector op 1998-01-11 ingevangen in een maanbaan van 11,6 uur en op 16 januari verlaagd naar de polaire karteringsbaan van 100 km. Het roterende ruimtevaartuig van 296 kg droeg vijf instrumenten: een gammastralenspectrometer voor de globale samenstelling van de korst, een neutronenspectrometer voor waterstof- / waterijsdetectie op de polen, een alfadeeltjesspectrometer voor radongas (indirecte detectie van vulkanisme), een magnetometer + elektronenreflectometer voor korstmagnetisme, en een Doppler-zwaartekrachtexperiment. Analyse van de neutronengegevens door het team van Feldman (Feldman et al., Science 281 + 284) vond scherpe tekorten aan neutronenflux boven beide maanpolen — consistent met 10–300 miljoen ton waterijs (schatting uit 1998) in permanent beschaduwde polaire kraters. De missie eindigde op 1999-07-31 met opzettelijke inslag in de krater Shoemaker, in de hoop een waarneembare waterdampluim vrij te stellen; er werd er geen waargenomen. De waterstofbevinding bleef staan tot LCROSS en Chandrayaan-1 / M3 (2009) onafhankelijke bevestiging gaven.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Athena II vanaf Cape Canaveral SLC-46 1998-01-07 02:28 UTC.",
-      "type": "nominal"
+      "note": "Athena II vanaf Cape Canaveral SLC-46 1998-01-07 02:28 UTC."
     },
-    {
-      "met": 0.039,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Trans-lunar injectie.",
-      "type": "nominal"
+      "note": "Trans-lunar injectie."
     },
-    {
-      "met": 4.386,
-      "label": "LOI",
-      "note": "Maanbaaninsertie 1998-01-11 — ingevangen in een baan van 11,6 uur; op 16 januari verlaagd naar de polaire karteringsbaan van 100 km.",
-      "type": "nominal"
-    },
-    {
-      "met": 60,
-      "label": "POLAIRE WATERSTOF",
-      "note": "Neutronenspectrometer detecteert scherpe tekorten in de neutronenflux boven beide maanpolen — sterk waterstofsignaal, passend bij polair waterijs.",
-      "type": "info"
-    },
-    {
-      "met": 569,
-      "label": "SHOEMAKER-INSLAG",
-      "note": "Opzettelijke inslag in de krater Shoemaker 1999-07-31 09:52 UTC. Geen waterdampwolk waargenomen vanaf de Aarde.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "translunaire injectiemodule (Star-37) van de sonde",
-  "flight_events": [
-    {
-      "met": 0.394,
+    "tcm-1": {
       "label": "TCM-1",
-      "description": "1998-01-07 11:55 GMT, ongeveer 8,5 uur na de TLI. Een correctie van 50,2 m/s, verdeeld over brandstappen van axiale en tangentiale stuwraketten, afgerond om 12:27 GMT."
+      "description": "1998-01-07 11:55 GMT, ongeveer 8,5 uur na de TLI. Een correctie van 50,2 m/s, verdeeld over ontstekingen van axiale en tangentiale stuwraketten, afgerond om 12:27 GMT."
     },
-    {
-      "met": 1.248,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "1998-01-08 08:25 GMT. Een bijstelling van 7,4 m/s verfijnt de aankomst bij de maan; de geplande derde correctie was niet nodig."
+    },
+    "edl-or-oi": {
+      "label": "LOI",
+      "note": "Maanbaaninsertie 1998-01-11 — ingevangen in een baan van 11,6 uur; op 16 januari verlaagd naar de polaire karteringsbaan van 100 km."
+    },
+    "polar-hydrogen": {
+      "label": "POLAIRE WATERSTOF",
+      "note": "Neutronenspectrometer detecteert scherpe tekorten in de neutronenflux boven beide maanpolen — sterk waterstofsignaal, passend bij polair waterijs."
+    },
+    "shoemaker-impact": {
+      "label": "SHOEMAKER-INSLAG",
+      "note": "Opzettelijke inslag in de krater Shoemaker 1999-07-31 09:52 UTC. Geen waterdampwolk waargenomen vanaf de Aarde."
     }
-  ]
+  },
+  "vehicle_stage": "translunaire injectiemodule (Star-37) van de sonde"
 }

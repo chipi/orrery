@@ -12,55 +12,39 @@
   "first": "Die Mission, die eine Beinahe-Katastrophe in NASAs gefeiertste Rettung verwandelte",
   "dispatch": "Apollo 13 landete nie, und es ist die Mission, die jeder in Erinnerung behält. Zwei Tage nach dem Start riss sich ein Sauerstofftank selbst auseinander und verwandelte einen Routineflug zu den Fra-Mauro-Hochländern in ein viertägiges Problem, drei Männer am Leben zu halten in einem sterbenden Raumschiff eine Viertelmillion Meilen von zu Hause entfernt. Was sie rettete, waren keine Heldentaten; es war Vorbereitung und ein Zimmer voller Menschen, die in Echtzeit an dem Problem arbeiteten und aus dem, was bereits am Fahrzeug befestigt war, eine Möglichkeit zum Atmen und einen Weg nach Hause improvisierten. Die NASA nannte es einen erfolgreichen Fehlschlag. Der Wahrheit näher kommt, dass es der Flug war, der bewies, dass die Behörde so gut war, wie sie behauptet hatte.",
   "description": "Apollo 13 sollte die dritte bemannte Mondlandung sein, gezielt auf die Fra-Mauro-Hochebene. Nach 55 Stunden und 54 Minuten des Fluges platzte ein Sauerstofftank im Service Module, was die elektrischen und Lebenserhaltungssysteme des Command-Service Module außer Gefecht setzte. Mit abgesagter Landung schalteten die Besatzungsmitglieder – James Lovell, Jack Swigert und Fred Haise – das CSM ab, zogen sich ins Lunar Module Aquarius als Rettungsboot zurück und nutzten das Abstiegstriebwerk des LM für eine Zündung zwei Stunden nach dem Pericynthion, der sie auf eine schnelle Free-Return-Bahn brachte. Sie flogen in 254 km Höhe am 1970-04-15 am Mond vorbei und wasserten sicher im Südpazifik am 1970-04-17. Die Mission wird heute als Vorbild der disziplinierten Echtzeitimprovisierung im Ingenieurwesen studiert.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "SATURN-V-START",
-      "note": "Abheben von KSC LC-39A. Mittleres Triebwerk der S-II-Stufe schaltete zwei Minuten früh ab — äußere Triebwerke kompensieren.",
-      "type": "nominal"
+      "note": "Abheben von KSC LC-39A. Mittleres Triebwerk der S-II-Stufe schaltete zwei Minuten früh ab — äußere Triebwerke kompensieren."
     },
-    {
-      "met": 0.117,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Trans-Lunar-Injection-Zündung durch S-IVB; CSM + LM verpflichten sich zu zislunar-Flugbahn.",
-      "type": "nominal"
+      "note": "Trans-Lunar-Injection-Zündung durch S-IVB; CSM + LM verpflichten sich zu zislunar-Flugbahn."
     },
-    {
-      "met": 1.2,
+    "tcm-1": {
       "label": "MCC-2",
-      "note": "Mittelkurskorrektur verschiebt das Raumschiff von der Freiflugbahn auf einen Fra-Mauro-Anflug.",
-      "type": "nominal"
+      "note": "Mittelkurskorrektur verschiebt das Raumschiff von der Freiflugbahn auf einen Fra-Mauro-Anflug."
     },
-    {
-      "met": 2.33,
+    "anomaly": {
       "label": "SAUERSTOFFTANK #2 RUPTUR",
-      "note": "Der SM-Kryo-Rührbefehl löst einen Kurzschlussbrand und einen Tankbruch aus. »Houston, wir hatten ein Problem.« Strom und Wasser schwinden; die LM Aquarius wird zum Rettungsboot.",
-      "type": "warning"
+      "note": "Der SM-Kryo-Rührbefehl löst einen Kurzschlussbrand und einen Tankbruch aus. »Houston, wir hatten ein Problem.« Strom und Wasser schwinden; die LM Aquarius wird zum Rettungsboot."
     },
-    {
-      "met": 2.56,
+    "tcm-2": {
       "label": "FREIFLUGBAHN-ZÜNDUNG",
-      "note": "34-Sekunden-LM-Abstiegstriebwerks-Brennphase setzt das Raumschiff auf eine Freiflugbahn zurück.",
-      "type": "info"
+      "note": "34-Sekunden-LM-Abstiegstriebwerks-Brennphase setzt das Raumschiff auf eine Freiflugbahn zurück."
     },
-    {
-      "met": 3.21,
+    "flyby": {
       "label": "MONDFLYBY",
-      "note": "Nächste Annäherung 254 km Höhe über der Rückseite des Mondes — auf 400.171 km, die weiteste Entfernung, die Menschen von der Erde gereist hatten (Rekord gehalten 1970–2026, übertroffen durch Artemis II im April 2026).",
-      "type": "info"
+      "note": "Nächste Annäherung 254 km Höhe über der Rückseite des Mondes — auf 400.171 km, die weiteste Entfernung, die Menschen von der Erde gereist hatten (Rekord gehalten 1970–2026, übertroffen durch Artemis II im April 2026)."
     },
-    {
-      "met": 3.31,
+    "tcm-3": {
       "label": "PC+2-ZÜNDUNG",
-      "note": "Perizynthion-Plus-2-Stunden-Zündung verkürzt die Rückkehrzeit zur Erde um zehn Stunden.",
-      "type": "nominal"
+      "note": "Perizynthion-Plus-2-Stunden-Zündung verkürzt die Rückkehrzeit zur Erde um zehn Stunden."
     },
-    {
-      "met": 5.95,
+    "earth-return": {
       "label": "WASSERLANDUNG",
-      "note": "CSM-Wiedereintritt und Südpazifik-Wasserlandung, geborgen durch die USS Iwo Jima.",
-      "type": "info"
+      "note": "CSM-Wiedereintritt und Südpazifik-Wasserlandung, geborgen durch die USS Iwo Jima."
     }
-  ],
+  },
   "vehicle_stage": "Saturn V S-IVB (dritte Stufe)"
 }

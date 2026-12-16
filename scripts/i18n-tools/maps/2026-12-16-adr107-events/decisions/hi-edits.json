@@ -1,0 +1,216 @@
+[
+ {
+  "rel": "missions/ceres/dawn.json",
+  "at": "events.tli-or-tmi.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "इस पथ में",
+  "replace": "इस प्रक्षेपवक्र में",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/didymos/hera.json",
+  "at": "events.launch.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "पलायन के पथ पर",
+  "replace": "पलायन के प्रक्षेपवक्र पर",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/jupiter/galileo.json",
+  "at": "events.flyby-2.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "पथ को बृहस्पति",
+  "replace": "प्रक्षेपवक्र को बृहस्पति",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/jupiter/galileo.json",
+  "at": "events.arrival.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "प्रक्षेपी पथ",
+  "replace": "प्रक्षेपवक्र",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/jupiter/juice.json",
+  "at": "events.flyby-4.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "सीधे पथ से",
+  "replace": "सीधे प्रक्षेपवक्र से",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/mars/curiosity.json",
+  "at": "events.tcm-2.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "सूर्यकेंद्री पथ पर",
+  "replace": "सूर्यकेंद्री प्रक्षेपवक्र पर",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/mars/curiosity.json",
+  "at": "events.tcm-4.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "पथ का अंतिम",
+  "replace": "प्रक्षेपवक्र का अंतिम",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/mercury/messenger.json",
+  "at": "events.flyby-6.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "पथ अब",
+  "replace": "प्रक्षेपवक्र अब",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/moon/apollo14.json",
+  "at": "events.tcm-1.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "हाइब्रिड पथ पर",
+  "replace": "हाइब्रिड प्रक्षेपवक्र पर",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/moon/change5.json",
+  "at": "events.tei.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "वापसी पथ पर",
+  "replace": "वापसी प्रक्षेपवक्र पर",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/moon/change6.json",
+  "at": "events.tei.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "वापसी पथ पर",
+  "replace": "वापसी प्रक्षेपवक्र पर",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/moon/luna17.json",
+  "at": "events.tli-or-tmi.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "ओर पथ पर",
+  "replace": "ओर प्रक्षेपवक्र पर",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/moon/luna17.json",
+  "at": "events.tcm-1.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "पथ का",
+  "replace": "प्रक्षेपवक्र का",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/moon/luna24.json",
+  "at": "events.tli-or-tmi.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "ओर पथ पर",
+  "replace": "ओर प्रक्षेपवक्र पर",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/moon/luna24.json",
+  "at": "events.tcm-1.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "पथ का",
+  "replace": "प्रक्षेपवक्र का",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/moon/luna9.json",
+  "at": "events.tcm.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "पथ का",
+  "replace": "प्रक्षेपवक्र का",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/neptune/voyager-2.json",
+  "at": "events.flyby-1.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "पथ को बाहर",
+  "replace": "प्रक्षेपवक्र को बाहर",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/neptune/voyager-2.json",
+  "at": "events.flyby-3.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "को पथ लगभग",
+  "replace": "को प्रक्षेपवक्र लगभग",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/psyche/psyche-mission.json",
+  "at": "events.tcm.description",
+  "term": "trajectory",
+  "decision": "change",
+  "find": "पथ परिशोधन",
+  "replace": "प्रक्षेपवक्र परिशोधन",
+  "why": "path rendered as bare पथ"
+ },
+ {
+  "rel": "missions/saturn/cassini.json",
+  "at": "events.flyby-4.description",
+  "term": "trajectory",
+  "decision": "keep",
+  "why": "natural omission; English trajectory is implicit in the gravity giving the last 2.5 km/s"
+ },
+ {
+  "rel": "missions/ceres/dawn.json",
+  "at": "events.flyby.description",
+  "term": "thrust",
+  "decision": "change",
+  "find": "आयन प्रणोदन पर",
+  "replace": "आयन प्रणोद पर",
+  "why": "ion thrust rendered as propulsion (प्रणोदन)"
+ },
+ {
+  "rel": "missions/ceres/dawn.json",
+  "at": "events.tli-or-tmi.label",
+  "term": "thrust",
+  "decision": "change",
+  "find": "आयन सर्पिल",
+  "replace": "आयन-प्रणोद सर्पिल",
+  "why": "ion-thrust dropped"
+ },
+ {
+  "rel": "missions/neptune/voyager-2.json",
+  "at": "events.flyby-5.label",
+  "term": "flyby",
+  "decision": "change",
+  "find": "निकट से गुज़रना",
+  "replace": "फ्लाईबाई",
+  "why": "flyby rendered as a paraphrase"
+ },
+ {
+  "rel": "missions/moon/chandrayaan3.json",
+  "at": "events.phasing-6.description",
+  "term": "descent",
+  "decision": "change",
+  "find": "अवतरण की निचली",
+  "replace": "अवरोहण की निचली",
+  "why": "descent orbit uses अवतरण (landing)"
+ }
+]

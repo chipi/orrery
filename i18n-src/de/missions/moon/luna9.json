@@ -6,38 +6,31 @@
   "type": "UNBEMANNTES LANDER-MODUL · GEFLOGEN",
   "first": "Erste Weichlandung auf dem Mond; erste Fotografien von der Mondoberfläche",
   "description": "Nach 11 sowjetischen Fehlschlägen und 5 amerikanischen Ranger-Missionen, die nur zum Absturz bestimmt waren, gelang es Luna 9, als erstes Raumfahrzeug eine Weichlandung auf einem anderen Himmelskörper durchzuführen. Neun Bilder — darunter fünf Panoramen — übertragen in sieben Funksitzungen (insgesamt 8 h 5 min) über drei Tage hinweg klärten eine lang anhaltende wissenschaftliche Debatte: Die Mondoberfläche war fest, kein Staubmeer, das ein Lander-Modul hätte versinken lassen können. Die Mission dauerte 3 Tage bis zur Batterieerschöpfung. Innerhalb weniger Monate nutzte jede darauffolgende Mond-Mission die Weichlandung als Standard-Verfahren.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Molniya-M von Baikonur 1966-01-31.",
-      "type": "nominal"
+      "note": "Molniya-M von Baikonur 1966-01-31."
     },
-    {
-      "met": 3,
-      "label": "LANDUNG",
-      "note": "Weichlandung bei Oceanus Procellarum 1966-02-03 18:45 UTC. Erste Weichlandung auf einem anderen Himmelskörper.",
-      "type": "nominal"
-    },
-    {
-      "met": 3.01,
-      "label": "ERSTE BILDER",
-      "note": "Neun Bilder einschließlich fünf Panoramen, übertragen in sieben Transmissionssitzungen (insgesamt 8 h 5 min) über drei Tage.",
-      "type": "info"
-    },
-    {
-      "met": 6,
-      "label": "SIGNALVERLUST",
-      "note": "Batterie erschöpft; letzte Übertragung 1966-02-06.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "Oberstufe Block-L der Molniya-M",
-  "flight_events": [
-    {
-      "met": 1.5,
+    "tcm": {
       "label": "Kurskorrektur",
       "description": "Bahnkorrektur zur Flugmitte."
+    },
+    "arrival": {
+      "label": "LANDUNG",
+      "note": "Weichlandung bei Oceanus Procellarum 1966-02-03 18:45 UTC. Erste Weichlandung auf einem anderen Himmelskörper."
+    },
+    "edl-or-oi": {
+      "label": "ERSTE BILDER",
+      "note": "Neun Bilder einschließlich fünf Panoramen, übertragen in sieben Transmissionssitzungen (insgesamt 8 h 5 min) über drei Tage."
+    },
+    "signal-loss": {
+      "label": "SIGNALVERLUST",
+      "note": "Batterie erschöpft; letzte Übertragung 1966-02-06."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mond-Injektion",
+      "description": "Die Zündung der Molniya-M-Oberstufe schickt Luna 9 auf eine dreitägige Flugbahn mit direktem Abstieg."
     }
-  ]
+  },
+  "vehicle_stage": "Oberstufe Block-L der Molniya-M"
 }

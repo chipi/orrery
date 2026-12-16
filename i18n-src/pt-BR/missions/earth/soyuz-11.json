@@ -12,36 +12,26 @@
   "first": "Primeira tripulação em uma estação espacial (Salyut 1); os 3 morreram por descompressão na reentrada",
   "dispatch": "Soyuz 11 realizou algo extraordinário e depois perdeu sua tripulação nos últimos minutos do voo. Georgi Dobrovolski, Vladislav Volkov e Viktor Patsayev tornaram-se os primeiros seres humanos a viver a bordo de uma estação espacial, passando vinte e dois dias a bordo de Salyut 1 — e então, durante a reentrada, uma válvula abriu-se bruscamente no instante da separação dos módulos, deixando o ar da cabine vazar para o espaço. Não usavam trajes de pressão; não havia espaço para trajes quando os assentos foram ajustados para três pessoas. Em poucos segundos, na borda do espaço, todos os três estavam mortos. A cápsula pousou sozinha, perfeitamente no alvo; a equipe de recuperação a abriu e encontrou a tripulação ainda presa aos seus assentos. Eles permanecem sendo os únicos seres humanos a terem morrido no espaço — e o preço dessa tragédia comprou uma regra que se mantém desde então: tripulações usam trajes de pressão durante o lançamento e a reentrada, sempre.",
   "description": "A primeira missão tripulada para uma estação espacial — Salyut 1 — lançou em 6 de junho de 1971 com Georgi Dobrovolski, Vladislav Volkov e Viktor Patsayev. A tripulação passou 22 dias a bordo de Salyut 1 (duração total da missão 23 dias 18 horas). Durante a reentrada em 29 de junho uma válvula de equalização de pressão abriu-se prematuramente na separação dos módulos (~168 km); a cabine descomprimiu e os três cosmonautas, sem trajes, morreram em poucos segundos. A cápsula pousou normalmente. Eles permanecem sendo os únicos seres humanos a terem morrido acima da linha de Kármán.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Soyuz 11A511 de Baikonur, 1971-06-06 04:55 UTC.",
-      "type": "nominal"
+      "note": "Soyuz 11A511 de Baikonur, 1971-06-06 04:55 UTC."
     },
-    {
-      "met": 1.12,
+    "dock-salyut-1": {
       "label": "ACOPLAMENTO — SALYUT 1",
-      "note": "Primeira tripulação a bordo de uma estação espacial; 22 dias a bordo de Salyut 1.",
-      "type": "info"
+      "note": "Primeira tripulação a bordo de uma estação espacial; 22 dias a bordo de Salyut 1."
     },
-    {
-      "met": 23.5645,
+    "undock": {
       "label": "DESACOPLAMENTO",
-      "note": "A Soyuz 11 desacopla da Salyut 1 em 29 de junho de 1971, às 18:28 UTC.",
-      "type": "nominal"
+      "note": "A Soyuz 11 desacopla da Salyut 1 em 29 de junho de 1971, às 18:28 UTC."
     },
-    {
-      "met": 23.7443,
+    "decompression": {
       "label": "DESCOMPRESSÃO",
-      "note": "Válvula abre na separação dos módulos; cabine descomprime em ~168 km. Tripulação perdida.",
-      "type": "warning"
+      "note": "Válvula abre na separação dos módulos; cabine descomprime em ~168 km. Tripulação perdida."
     },
-    {
-      "met": 23.7651,
+    "landing": {
       "label": "POUSO",
-      "note": "O módulo de descida pousa no Cazaquistão às 23:16:52 UTC; a equipe de resgate encontra Dobrovolsky, Volkov e Patsayev mortos.",
-      "type": "warning"
+      "note": "O módulo de descida pousa no Cazaquistão às 23:16:52 UTC; a equipe de resgate encontra Dobrovolsky, Volkov e Patsayev mortos."
     }
-  ]
+  }
 }

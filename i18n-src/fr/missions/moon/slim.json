@@ -6,65 +6,51 @@
   "type": "ATTERRISSEUR DE PRÉCISION · RÉALISÉE",
   "first": "Premier atterrissage de précision à moins de 100 m de la cible sur un autre monde",
   "description": "Jusqu'à SLIM, les alunissages avaient une précision de ciblage à l'échelle kilométrique. Le Smart Lander de JAXA a démontré une précision de 100 m - la précision requise pour que les missions avec équipage s'amarrent avec une cargaison prépositionnée, pour que les véhicules de remontée d'échantillons trouvent leurs partenaires orbitaux et pour toute architecture future qui dépend de l'atterrissage sur des sites spécifiques de valeur scientifique. SLIM a également utilisé un transfert balistique à faible énergie vers la Lune (Hiten l'avait inauguré en 1991), prenant 135 jours pour arriver mais utilisant moins de propergol que les trajectoires directes. Une démonstration de la patience que les missions interplanétaires peuvent permettre lorsque le calendrier n’est pas la contrainte contraignante.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "H-IIA 202 de Tanegashima 06/09/2023.",
-      "type": "nominal"
+      "note": "H-IIA 202 de Tanegashima 06/09/2023."
     },
-    {
-      "met": 90,
-      "label": "TRANSFERT BALISTIQUE",
-      "note": "Trajectoire de capture balistique à basse énergie en cours.",
-      "type": "info"
-    },
-    {
-      "met": 110,
-      "label": "Moi",
-      "note": "Insertion en orbite lunaire.",
-      "type": "nominal"
-    },
-    {
-      "met": 135,
-      "label": "ATTERRISSAGE",
-      "note": "Atterrissage en douceur au cratère Shioli 2024-01-19 15:20 UTC. Dans la précision visée : à environ 10 m de la cible.",
-      "type": "nominal"
-    },
-    {
-      "met": 135.01,
-      "label": "ATTERRISSAGE INCLINÉ",
-      "note": "L'atterrisseur repose le nez vers le bas à cause d'une anomalie moteur lors de la descente finale. Panneaux solaires d'abord dans l'ombre.",
-      "type": "warning"
-    },
-    {
-      "met": 144,
-      "label": "PUISSANCE REPRISE",
-      "note": "Changements d’angle du soleil ; les panneaux solaires produisent de l'électricité ; l'atterrisseur a survécu à trois nuits lunaires, avec des contacts jusqu'en avril 2024.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "deuxième étage du H-IIA",
-  "flight_events": [
-    {
-      "met": 25.34,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Premier nettoyage après l'injection."
     },
-    {
-      "met": 30,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 45.13,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 64.92,
+    "tcm-4": {
       "label": "TCM-4 — dernière avant l'insertion en orbite lunaire",
       "description": "Visée d'approche finale avant l'insertion en orbite lunaire."
+    },
+    "ballistic-transfer": {
+      "label": "TRANSFERT BALISTIQUE",
+      "note": "Trajectoire de capture balistique à basse énergie en cours."
+    },
+    "arrival": {
+      "label": "Moi",
+      "note": "Insertion en orbite lunaire."
+    },
+    "edl-or-oi": {
+      "label": "ATTERRISSAGE",
+      "note": "Atterrissage en douceur au cratère Shioli 2024-01-19 15:20 UTC. Dans la précision visée : à environ 10 m de la cible."
+    },
+    "tilted-landing": {
+      "label": "ATTERRISSAGE INCLINÉ",
+      "note": "L'atterrisseur repose le nez vers le bas à cause d'une anomalie moteur lors de la descente finale. Panneaux solaires d'abord dans l'ombre."
+    },
+    "power-resumed": {
+      "label": "PUISSANCE REPRISE",
+      "note": "Changements d’angle du soleil ; les panneaux solaires produisent de l'électricité ; l'atterrisseur a survécu à trois nuits lunaires, avec des contacts jusqu'en avril 2024."
+    },
+    "tli-or-tmi": {
+      "label": "Injection trans-lunaire",
+      "description": "L'allumage de l'étage supérieur de l'H-IIA place SLIM sur un transfert de longue durée et économe en énergie."
     }
-  ]
+  },
+  "vehicle_stage": "deuxième étage du H-IIA"
 }

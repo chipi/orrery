@@ -10,24 +10,18 @@
   "first": "Primer encuentro en un vuelo doble — voló a ~6,5 km de Vostok 4",
   "dispatch": "Vostok 3 abrió el primer acto de una obra de teatro orbital. Un día después de que Andrián Nikoláyev alcanzase la órbita, Vostok 4 lo siguió, y durante un tiempo ambas naves volaron a pocos kilómetros la una de la otra — la primera vez que dos naves tripuladas estaban simultáneamente en el espacio. Para el mundo parecía un encuentro de proximidad, y los soviéticos estaban encantados de permitirlo. En realidad ninguna de las dos naves podía maniobrar; la proximidad resultó de lanzar una casi en la trayectoria de la otra, y la distancia se incrementó constantemente después. Un primer logro genuino y también un truco de magia — e indicio de la verdadera destreza, un encuentro real, que aún nadie había dominado.",
   "description": "El vuelo de Andriyan Nikolayev de 64 órbitas, lanzado el 11/08/1962 a las 08:30 UTC. Veinticuatro horas después del lanzamiento, el Vostok 4 (Popóvich) se unió a él en órbita: el acercamiento más estrecho fue de aproximadamente 6,5 km, aunque en realidad no existía ninguna capacidad de encuentro (las dos cápsulas no disponían de propulsores de maniobra). El vuelo simultáneo fue una respuesta propagandística a las misiones suborbitales estadounidenses. Nikolayev aterrizó el 15/08/1962 a las 06:52 UTC cerca de Karagandá, RSS de Kazajistán, tras casi 4 días en el espacio.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Vostok-K desde el Sitio 1 de Baikonur, 11/08/1962 a las 08:30 UTC.",
-      "type": "nominal"
+      "note": "Vostok-K desde el Sitio 1 de Baikonur, 11/08/1962 a las 08:30 UTC."
     },
-    {
-      "met": 0.98,
+    "vostok-4-rdv": {
       "label": "VOSTOK 4 ENCUENTRO",
-      "note": "Vostok 4 se lanza 24 h después; máximo acercamiento de ~6,5 km el día 2.",
-      "type": "info"
+      "note": "Vostok 4 se lanza 24 h después; máximo acercamiento de ~6,5 km el día 2."
     },
-    {
-      "met": 3.9319,
+    "eject-land": {
       "label": "EYECCIÓN + ATERRIZAJE",
-      "note": "Nikoláyev aterrizó cerca de Karaganda 1962-08-15 06:52 UTC después de 64 órbitas.",
-      "type": "nominal"
+      "note": "Nikoláyev aterrizó cerca de Karaganda 1962-08-15 06:52 UTC después de 64 órbitas."
     }
-  ]
+  }
 }

@@ -53,6 +53,64 @@
       "edl_system": "powered",
       "edl_duration_s": 464,
       "touchdown_velocity_ms": 1.2
-    }
+    },
+    "events": [
+      {
+        "id": "starship-launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "orbital-refilling",
+        "met_days": 1,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "tmi-burn",
+        "met_days": 2,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "tcm-1",
+        "met_days": 30,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "mars-landing",
+        "met_days": 213,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "return-prop-complete",
+        "met_days": 700,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "tei-burn",
+        "met_days": 750,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "earth-arrival",
+        "met_days": 950,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      }
+    ]
   }
 }

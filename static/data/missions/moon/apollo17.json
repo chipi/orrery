@@ -84,60 +84,76 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Saturn V (only night Apollo launch)",
-        "description": "Kennedy Space Center LC-39A, 1972-12-07 05:33 UTC. The first and only night-time Saturn V launch + the last crewed Moon mission. Crew: Cernan + Evans + Schmitt (the first scientist-astronaut, geologist). Bound for Taurus-Littrow valley to investigate explosive volcanic activity in a mountain-fringed lowland."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.13,
-        "type": "tli_or_tmi",
-        "label": "Trans-lunar injection",
-        "description": "S-IVB third-stage burn at 3h 13m sends the Apollo 17 stack on its translunar coast."
+        "time_precision": "hour",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 1.27,
-        "type": "tcm",
-        "label": "MCC-2",
-        "description": "First mid-course correction."
+        "time_precision": "hour",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-2",
         "met_days": 1.5,
-        "type": "tcm",
-        "label": "MCC-3",
-        "description": "Approach-phase refinement before lunar orbit insertion."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "loi",
         "met_days": 3.7,
-        "type": "loi",
-        "label": "Lunar orbit insertion",
-        "description": "1972-12-10. 387-second SPS burn captures America (CSM) + Challenger (LM) into a 110 × 314 km lunar orbit.",
+        "time_precision": "day",
+        "kind": "loi",
+        "severity": "nominal",
         "dv_km_s": 0.91
       },
       {
+        "id": "descent-start",
         "met_days": 4.6,
-        "type": "descent_start",
-        "label": "LM Challenger powered descent",
-        "description": "1972-12-11. Cernan + Schmitt landed at Taurus-Littrow (20.16°N, 30.77°E). Logged 22 hours of EVA over 3 moonwalks — the most of any Apollo mission. Drove the Lunar Roving Vehicle 35.7 km total."
+        "time_precision": "day",
+        "kind": "descent_start",
+        "severity": "nominal"
       },
       {
+        "id": "first-eva",
+        "met_days": 4.76,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "ascent",
         "met_days": 7.723,
-        "type": "ascent",
-        "label": "LM Challenger ascent — last humans on the Moon",
-        "description": "1972-12-14. Cernan was the last person to step off the Moon — his footprint at the LM ladder remains the most recent human surface activity on another world. The ascent stage rendezvoused with America in orbit."
+        "time_precision": "minute",
+        "kind": "ascent",
+        "severity": "nominal"
       },
       {
+        "id": "tei",
         "met_days": 9.75,
-        "type": "tei",
-        "label": "Trans-Earth injection",
-        "description": "1972-12-16. SPS burn sends Apollo 17 home after 75 hours in lunar orbit + the 3-day surface stay.",
+        "time_precision": "hour",
+        "kind": "tei",
+        "severity": "nominal",
         "dv_km_s": 1.05
       },
       {
+        "id": "earth-return",
         "met_days": 12.578,
-        "type": "earth_return",
-        "label": "Splashdown — Pacific Ocean",
-        "description": "1972-12-19 19:25 UTC. Apollo 17 splashed down 6.4 km from USS Ticonderoga, ending the Apollo program. The 110-kg sample haul (still the largest single Moon-rock collection) became the cornerstone of subsequent decades of lunar science."
+        "time_precision": "minute",
+        "kind": "earth_return",
+        "severity": "nominal"
       }
     ],
     "cislunar_profile": {

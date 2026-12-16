@@ -6,67 +6,67 @@
   "type": "WIDE-FIELD INFRARED SURVEY · ACTIVE",
   "first": "Built to send home more data than any NASA astrophysics mission before it: Hubble's infrared sharpness over a field of view at least 100 times larger",
   "description": "The Nancy Grace Roman Space Telescope left Kennedy Space Center on a Falcon Heavy on 30 August 2026 at 11:26 UTC. The two side boosters flew back to Landing Zones 2 and 40 at Cape Canaveral; the centre core was expended. The second stage burned twice and released Roman 31 minutes after liftoff on a roughly three-month transfer to the Sun–Earth L2 point, about 1.5 million km beyond the Earth on the side away from the Sun. Within an hour and a half its Solar Array Sun Shield was confirmed deployed; the next day it made its first course correction, so precise that it used about a tenth of the fuel set aside for it, and swung out its high-gain antenna, and on 1 September it raised its aperture cover. In September the team switched on the Wide Field Instrument, its main camera, and the Coronagraph saw its first starlight. It is due to enter a halo orbit round L2 about 100 days after launch, in early December 2026, where it will map the sky to study dark energy, dark matter and planets round other stars.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch-1": {
       "label": "LAUNCH",
       "note": "Falcon Heavy from LC-39A, Kennedy Space Center, 30 August 2026, 11:26 UTC.",
-      "type": "nominal"
+      "title": "Launch from LC-39A",
+      "description": "30 August 2026 at 11:26 UTC (7:26 a.m. EDT), Falcon Heavy from Kennedy Space Center."
     },
-    {
-      "met": 0.0053,
+    "launch-2": {
       "label": "SIDE BOOSTERS LAND",
       "note": "Back at Landing Zones 2 and 40, scheduled about T+7:40; the centre core expended.",
-      "type": "nominal"
+      "title": "Side boosters land",
+      "description": "The two side boosters returned to Landing Zones 2 and 40 at Cape Canaveral, scheduled for about T+7:40; the centre core was expended."
     },
-    {
-      "met": 0.0219,
+    "separation": {
       "label": "ROMAN SEPARATES",
       "note": "T+31:31, after the second stage's second burn, on its way to L2.",
-      "type": "nominal"
+      "title": "Roman separates",
+      "description": "At T+31:31, after the second stage's second burn put Roman on its roughly three-month transfer to Sun–Earth L2."
     },
-    {
-      "met": 0.0576,
+    "phasing-1": {
       "label": "SOLAR ARRAY SUN SHIELD",
       "note": "Confirmed deployed 1 h 23 min after launch.",
-      "type": "nominal"
+      "title": "Solar Array Sun Shield",
+      "description": "An hour and 23 minutes after launch the team confirmed Roman's solar array, which also shades the telescope, had deployed."
     },
-    {
-      "met": 1.19,
+    "tcm": {
       "label": "COURSE CORRECTION 1",
       "note": "About 3 min from 12:02 p.m. EDT on 31 August; about 40 of 441 lb of fuel used.",
-      "type": "nominal"
+      "title": "First course correction",
+      "description": "A burn of about 3 minutes from 12:02 p.m. EDT on 31 August, so accurate that it used about 40 of the 441 pounds of fuel budgeted."
     },
-    {
-      "met": 1.28,
+    "phasing-2": {
       "label": "HIGH-GAIN ANTENNA",
       "note": "Swung out in about 4 min, done at 18:03 UTC on 31 August.",
-      "type": "nominal"
+      "title": "High-gain antenna",
+      "description": "The 1.7 m antenna swung out in about 4 minutes, done at 2:03 p.m. EDT on 31 August."
     },
-    {
-      "met": 1.94,
+    "phasing-3": {
       "label": "APERTURE COVER",
       "note": "Raised on three booms, done at 6:05 a.m. EDT on 1 September.",
-      "type": "nominal"
+      "title": "Aperture cover",
+      "description": "The visor-like cover over the telescope's opening deployed on three booms, done at 6:05 a.m. EDT on 1 September."
     },
-    {
-      "met": 14,
+    "phasing-4": {
       "label": "WIDE FIELD INSTRUMENT ON",
       "note": "Cooled from 11 September, 18 detectors on; focus checked 13 September.",
-      "type": "nominal"
+      "title": "Wide Field Instrument on",
+      "description": "From the morning of 11 September the team cooled the Wide Field Instrument and switched on its 18 detectors; on 13 September they checked its focus mechanism."
     },
-    {
-      "met": 23,
+    "phasing-5": {
       "label": "CORONAGRAPH FIRST LIGHT",
       "note": "22 September: a faint star in the Large Magellanic Cloud.",
-      "type": "nominal"
+      "title": "Coronagraph first light",
+      "description": "On 22 September the Coronagraph Instrument saw starlight for the first time: a faint star in the Large Magellanic Cloud."
     },
-    {
-      "met": 100,
+    "edl-or-oi": {
       "label": "L2 INSERTION (PLANNED)",
       "note": "About 100 days after launch, early December 2026: a halo orbit round L2.",
-      "type": "nominal"
+      "title": "L2 orbit insertion (planned)",
+      "description": "About 100 days after launch, early December 2026, Roman enters its halo orbit round L2, 1.5 million km from Earth; then station-keeping burns about every 28 days."
     }
-  ],
+  },
   "vehicle_stage": "Falcon Heavy second stage"
 }

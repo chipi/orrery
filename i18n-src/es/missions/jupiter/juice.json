@@ -6,47 +6,34 @@
   "type": "ORBITADOR · ACTIVA",
   "first": "Nave interplanetaria más grande construida en Europa; primera nave espacial en orbitar una luna de otro planeta (Ganímedes, 2034)",
   "description": "JUpiter ICy moons Explorer — buque insignia de clase L de la ESA, lanzado 2023-04-14. El crucero de 8 años utiliza una de las secuencias de asistencia gravitatoria más complejas jamás realizadas: una maniobra de asistencia gravitatoria Lunar-Tierra sin precedentes el 2024-08-19, Venus 2025-08-31, seguida de dos aproximaciones adicionales a la Tierra en 2026 y 2029. La inserción en órbita de Júpiter está prevista para 2031-07-21. Tras 35 sobrevuelos cercanos de Europa, Ganímedes y Calisto durante 3,5 años, JUICE se posicionará en una órbita dedicada de Ganímedes el 2034-12-31 — la primera nave espacial en orbitar una luna de otro planeta. La misión concluye en 2035 con un impacto en Ganímedes. Ciencia principal: existencia + propiedades de océanos subsuperficiales en las lunas galileanas heladas, composición de la corteza de hielo + calentamiento de mareas, y estructura de la magnetosfera joviana.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Ariane 5 ECA despega con JUICE desde Kourou.",
-      "type": "nominal"
+      "note": "Ariane 5 ECA despega con JUICE desde Kourou."
     },
-    {
-      "met": 493,
+    "flyby-1": {
       "label": "SOBREVUELO LUNAR-TERRESTRE",
-      "note": "Primera maniobra de asistencia gravitatoria Luna-Tierra de la historia — Luna + Tierra en una sola pasada.",
-      "type": "nominal"
+      "note": "Primera maniobra de asistencia gravitatoria Luna-Tierra de la historia — Luna + Tierra en una sola pasada."
     },
-    {
-      "met": 870,
+    "flyby-2": {
       "label": "SOBREVUELO DE VENUS",
-      "note": "Asistencia gravitatoria de Venus en ruta de regreso hacia dos nuevas aproximaciones a la Tierra.",
-      "type": "nominal"
+      "note": "Asistencia gravitatoria de Venus en ruta de regreso hacia dos nuevas aproximaciones a la Tierra."
     },
-    {
-      "met": 3020,
-      "label": "INSERCIÓN EN ÓRBITA DE JÚPITER",
-      "note": "El encendido del motor principal sitúa JUICE en órbita de Júpiter para el recorrido de las lunas heladas.",
-      "type": "info"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 934.4903,
+    "milestone": {
       "label": "3I/ATLAS — un cometa interestelar",
       "description": "Noviembre de 2025. Juice observó el cometa interestelar 3I/ATLAS del 2 al 25 de noviembre; su máxima aproximación al cometa fue el 4 de noviembre, a unas 0,4 UA (unos 60 millones de km)."
     },
-    {
-      "met": 1263,
+    "flyby-3": {
       "label": "Tierra n.º 2 — asistencia gravitatoria",
-      "description": "Septiembre de 2026. Aporta energía para el tercer tramo del crucero hacia Júpiter."
+      "description": "Máxima aproximación de 8.641 km el 28/09/2026. Aporta energía para el tercer tramo del crucero hacia Júpiter."
     },
-    {
-      "met": 2106,
+    "flyby-4": {
       "label": "Tierra n.º 3 — asistencia gravitatoria",
       "description": "Enero de 2029. Última asistencia gravitatoria antes de la trayectoria directa a Júpiter: aporta los últimos ~5 km/s necesarios para el largo crucero hasta la llegada en 2031."
+    },
+    "edl-or-oi": {
+      "label": "INSERCIÓN EN ÓRBITA DE JÚPITER",
+      "note": "El encendido del motor principal sitúa JUICE en órbita de Júpiter para el recorrido de las lunas heladas."
     }
-  ]
+  }
 }

@@ -7,30 +7,22 @@
   "first": "Longest solo Earth-orbital flight — 4 days 23 hours, 81 orbits",
   "dispatch": "Vostok 5 set a record that still stands. Valery Bykovsky flew nearly five days alone in orbit — eighty-one laps of the planet — which remains, six decades on, the longest solo spaceflight anyone has ever made. It was an endurance test above all, pushing a single cosmonaut and a small spacecraft far past the day Titov managed, to see whether a person could simply keep going. He could. And Bykovsky wasn't even the headline of his own mission: two days into his flight, Vostok 6 went up carrying the first woman in space, and the world's attention went with her.",
   "description": "Valery Bykovsky's 81-orbit, 4-day-23-hour flight — still the longest solo Earth-orbital mission in history. Launched 1963-06-14 11:59 UTC; flew the second half of his mission alongside Vostok 6 (Tereshkova, launched 2 days later). Bykovsky's planned 8-day duration was shortened due to solar-flare radiation concerns and a slow orbital decay. Landed 1963-06-19 11:06 UTC near Karatal after parachute separation.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
-      "note": "Vostok-K from Baikonur Site 1 1963-06-14 11:59 UTC.",
-      "type": "nominal"
+      "note": "Vostok-K from Baikonur Site 1 1963-06-14 11:59 UTC."
     },
-    {
-      "met": 1.8964,
+    "vostok-6-join": {
       "label": "VOSTOK 6 JOIN",
-      "note": "Vostok 6 (Tereshkova) launched 1963-06-16 09:30 UTC.",
-      "type": "info"
+      "note": "Vostok 6 (Tereshkova) launched 1963-06-16 09:30 UTC."
     },
-    {
-      "met": 1.9035,
+    "closest-approach": {
       "label": "CLOSEST APPROACH",
-      "note": "About 09:40 UTC on 16 June 1963 Vostok 6 passes about 5 km from Vostok 5, an estimate by eye.",
-      "type": "info"
+      "note": "About 09:40 UTC on 16 June 1963 Vostok 6 passes about 5 km from Vostok 5, an estimate by eye."
     },
-    {
-      "met": 4.965,
+    "eject-land": {
       "label": "EJECT + LAND",
-      "note": "Landed near Karatal 1963-06-19 11:06 UTC after 81 orbits.",
-      "type": "nominal"
+      "note": "Landed near Karatal 1963-06-19 11:06 UTC after 81 orbits."
     }
-  ]
+  }
 }

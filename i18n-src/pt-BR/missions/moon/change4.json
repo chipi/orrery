@@ -6,53 +6,43 @@
   "type": "MÓDULO DE POUSO NO LADO OPOSTO · ROVER · ATIVA",
   "first": "Primeiro pouso suave no lado oposto da Lua",
   "description": "O lado oposto da Lua não tem linha de visão direta para a Terra. Para pousar uma nave espacial lá, a China primeiro lançou o satélite retransmissor Queqiao para uma órbita halo em torno do ponto de Lagrange Terra-Lua L2 — uma posição privilegiada que vê simultaneamente o lado oposto e a Terra. Com essa infraestrutura em funcionamento, Chang'e 4 se tornou a primeira nave espacial a fazer um pouso suave no lado oposto. O rover Yutu-2 está operando desde janeiro de 2019 e percorreu ~1,6 km até 2024, tornando-o o rover lunar de operação mais prolongada da história.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Long March 3B de Xichang.",
-      "type": "nominal"
+      "note": "Long March 3B de Xichang."
     },
-    {
-      "met": 5,
-      "label": "INSERÇÃO LUNAR",
-      "note": "Inserção em órbita lunar.",
-      "type": "nominal"
-    },
-    {
-      "met": 27,
-      "label": "POUSO",
-      "note": "Módulo de pouso toca o solo na Cratera Von Kármán 2019-01-03 — primeira espaçonave no lado oculto. Todas as comunicações via retransmissor Queqiao no ponto Terra-Lua L2.",
-      "type": "nominal"
-    },
-    {
-      "met": 27.01,
-      "label": "YUTU-2 IMPLANTADO",
-      "note": "Rover desce a rampa.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "terceiro estágio do Long March 3B",
-  "flight_events": [
-    {
-      "met": 1.19,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Primeira correção de trajetória."
     },
-    {
-      "met": 2.08,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 2.97,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 4.9,
+    "tcm-4": {
       "label": "MCC-4 — última antes da inserção em órbita lunar",
       "description": "Mira final de aproximação antes da inserção em órbita lunar."
+    },
+    "arrival": {
+      "label": "INSERÇÃO LUNAR",
+      "note": "Inserção em órbita lunar."
+    },
+    "edl-or-oi": {
+      "label": "POUSO",
+      "note": "Módulo de pouso toca o solo na Cratera Von Kármán 2019-01-03 — primeira espaçonave no lado oculto. Todas as comunicações via retransmissor Queqiao no ponto Terra-Lua L2."
+    },
+    "yutu-2-deployed": {
+      "label": "YUTU-2 IMPLANTADO",
+      "note": "Rover desce a rampa."
+    },
+    "tli-or-tmi": {
+      "label": "Injeção trans-lunar",
+      "description": "A queima do terceiro estágio do Long March 3B/E coloca a Chang'e 4 em uma trajetória translunar direta."
     }
-  ]
+  },
+  "vehicle_stage": "terceiro estágio do Long March 3B"
 }

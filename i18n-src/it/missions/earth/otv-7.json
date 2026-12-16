@@ -6,24 +6,18 @@
   "type": "SPAZIOPLANO SENZA EQUIPAGGIO · COMPLETATA",
   "first": "USA-349 / USSF-52 — 434 giorni in orbita, Vandenberg Space Force Base",
   "description": "Settima missione dell'X-37B — la prima verso un'orbita altamente ellittica (HEO) e la prima lanciata con un Falcon Heavy. Lanciata il 29/12/2023 alle 01:07 UTC dal KSC, rampa LC-39A; entrambi i booster laterali sono stati recuperati presso LZ-1 / LZ-2, mentre lo stadio centrale è stato esaurito per l'energia necessaria all'inserimento in orbita HEO. Il suo apogeo, di circa 38.800 km secondo il tracciamento amatoriale, si trovava a circa 3.000 km al di sopra della cintura geostazionaria. Nell'ottobre 2024 ha iniziato l'aerofrenaggio per abbassare la propria orbita prima della deorbitazione del marzo 2025; la US Space Force ha annunciato le manovre, un cambiamento rispetto ai voli classificati precedenti. Atterraggio alla Vandenberg SFB il 07/03/2025 alle 07:22 UTC.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Falcon Heavy da KSC LC-39A il 2023-12-29.",
-      "type": "nominal"
+      "note": "Falcon Heavy da KSC LC-39A il 2023-12-29."
     },
-    {
-      "met": 217,
+    "on-orbit-ops": {
       "label": "OPERAZIONI IN ORBITA",
-      "note": "Un'orbita altamente ellittica, di circa 38.800 km × 320 km secondo il tracciamento amatoriale (non pubblicato), la prima per un OTV; operazioni con carico utile classificato.",
-      "type": "info"
+      "note": "Un'orbita altamente ellittica, di circa 38.800 km × 320 km secondo il tracciamento amatoriale (non pubblicato), la prima per un OTV; operazioni con carico utile classificato."
     },
-    {
-      "met": 434,
+    "landing": {
       "label": "ATTERRAGGIO",
-      "note": "Atterraggio autonomo sulla pista a Vandenberg Space Force Base il 2025-03-07.",
-      "type": "nominal"
+      "note": "Atterraggio autonomo sulla pista a Vandenberg Space Force Base il 2025-03-07."
     }
-  ]
+  }
 }

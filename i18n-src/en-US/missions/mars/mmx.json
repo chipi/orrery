@@ -6,37 +6,55 @@
   "type": "PHOBOS SAMPLE RETURN · ACTIVE",
   "first": "First sample return from a Martian moon",
   "description": "Martian Moons eXploration is JAXA's plan to land on Phobos, scoop ~10 g of regolith, and bring it home. The samples may settle a long-debated question: are Phobos and Deimos captured asteroids, or fragments from an ancient impact on Mars itself? The mission also includes a German-French rover for Phobos surface mobility — a wholly different operations model from anything the Hayabusa missions did at Itokawa or Ryugu. Launch slipped from 2024 to 2026 with the delays of JAXA's H3 rocket; MMX lifted off on 19 October 2026 and is due to enter Mars orbit in August 2027.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "H3 flight 10 from Tanegashima, 19 October 2026 — the first H3 to send a spacecraft to another planet.",
-      "type": "nominal"
+      "title": "Launch — H3 flight 10",
+      "description": "Tanegashima, Japan, 19 October 2026 at 19:41 UTC (20 October, 04:41 JST) — the first H3 to send a spacecraft to another planet. MMX (Martian Moons eXploration) is JAXA's sample-return mission to Phobos, the larger and inner of Mars's two moons, in the line of Hayabusa 1 and 2."
     },
-    {
-      "met": 286,
+    "tli-or-tmi": {
+      "label": "Trans-Mars injection",
+      "description": "The H3 upper stage put MMX on its Mars transfer; JAXA confirmed separation 71 minutes 13 seconds after liftoff."
+    },
+    "tcm-1": {
+      "label": "TCM-1",
+      "description": "First post-TMI cleanup burn."
+    },
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-4": {
+      "label": "TCM-4 — final pre-MOI",
+      "description": "Final approach targeting."
+    },
+    "arrival": {
       "label": "MARS ORBIT INSERTION",
       "note": "Capture into Mars orbit; transfer to Phobos quasi-orbit over following months.",
-      "type": "nominal"
+      "title": "Mars orbit insertion",
+      "description": "Planned August 2027. Captures into Mars orbit, then moves to a quasi-satellite orbit around Phobos about a month later — a Mars-relative path that keeps MMX close to Phobos without orbiting it directly (Phobos's gravity is too weak for a stable orbit)."
     },
-    {
-      "met": 986,
+    "edl-or-oi": {
+      "label": "Phobos sample collection",
+      "description": "Planned 2030, after the Idefix rover lands in 2029. MMX will descend to Phobos's surface, collect ≥10 g of regolith with its coring and pneumatic samplers, and lift off again. The samples return to Earth in 2031 — the first material from a moon of Mars, expected to help settle whether Phobos is a captured asteroid or debris from a giant impact on Mars."
+    },
+    "rover-deploy": {
       "label": "ROVER DEPLOY",
-      "note": "DLR/CNES rover (~25 kg) released onto Phobos surface for in-situ studies.",
-      "type": "info"
+      "note": "DLR/CNES rover (~25 kg) released onto Phobos surface for in-situ studies."
     },
-    {
-      "met": 1351,
+    "phobos-sample": {
       "label": "PHOBOS SAMPLE",
-      "note": "MMX touches down on Phobos; ~10 g of regolith collected.",
-      "type": "info"
+      "note": "MMX touches down on Phobos; ~10 g of regolith collected."
     },
-    {
-      "met": 1716,
+    "earth-return": {
       "label": "EARTH RETURN",
-      "note": "Sample re-entry capsule arrives at Earth ~2031.",
-      "type": "info"
+      "note": "Sample re-entry capsule arrives at Earth ~2031."
     }
-  ],
+  },
   "vehicle_stage": "H3-24L second stage"
 }

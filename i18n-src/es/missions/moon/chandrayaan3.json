@@ -6,80 +6,59 @@
   "type": "MÓDULO DE DESCENSO · RÓVER · REALIZADA",
   "first": "Primer alunizaje suave cerca del polo sur lunar",
   "description": "Tras la pérdida del módulo de descenso Vikram de Chandrayaan-2 en 2019, la tercera misión lunar de la ISRO fue deliberadamente conservadora, enfocándose en el módulo de descenso en lugar de llevar un orbitador. Vikram se posó a 69,4° S de latitud, lo más cerca que cualquier nave había llegado a un polo lunar hasta entonces (IM-2 alunizó más cerca en 2025). El róver Pragyan hizo la primera medición in situ de azufre cerca del polo sur lunar y mediciones térmicas in situ. India se convirtió en la cuarta nación en alunizar suavemente en la Luna, posándose más cerca de un polo lunar que cualquier nave anterior — una región donde en el futuro la minería de hielo de agua podría ser posible.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "LVM3 M4 (anteriormente GSLV Mk III) desde Sriharikota.",
-      "type": "nominal"
+      "note": "LVM3 M4 (anteriormente GSLV Mk III) desde Sriharikota."
     },
-    {
-      "met": 22.2,
-      "label": "LOI",
-      "note": "Inserción en órbita lunar (con múltiples encendidos de elevación de la órbita terrestre y lunar).",
-      "type": "nominal"
-    },
-    {
-      "met": 34,
-      "label": "SEPARACIÓN DEL MÓDULO DE DESCENSO",
-      "note": "El módulo de descenso Vikram se separa del módulo de propulsión.",
-      "type": "nominal"
-    },
-    {
-      "met": 40,
-      "label": "ALUNIZAJE",
-      "note": "Vikram aluniza en Shiv Shakti Point cerca del polo sur 2023-08-23 12:33 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 40.5,
-      "label": "PRAGYAN DESPLEGADO",
-      "note": "El róver desciende por la rampa; comienza el análisis de la superficie.",
-      "type": "info"
-    },
-    {
-      "met": 53,
-      "label": "NOCHE LUNAR",
-      "note": "El módulo de descenso y el róver se ponen en hibernación al comenzar la noche lunar.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "etapa superior criogénica C25 del LVM3",
-  "flight_events": [
-    {
-      "met": 17.8,
+    "tli-or-tmi": {
       "label": "Inyección translunar",
       "description": "Último encendido en el perigeo tras 18 días de elevación progresiva de la órbita terrestre: la misma transferencia lunar de bajo coste que la ISRO usa desde Chandrayaan-1."
     },
-    {
-      "met": 23.35,
+    "arrival": {
+      "label": "LOI",
+      "note": "Inserción en órbita lunar (con múltiples encendidos de elevación de la órbita terrestre y lunar)."
+    },
+    "phasing-1": {
       "label": "Reducción de la órbita lunar n.º 1",
       "description": "2023-08-06. Primer encendido tras la captura lunar: la órbita baja a 170 × 4313 km."
     },
-    {
-      "met": 26.2,
+    "phasing-2": {
       "label": "Reducción de la órbita lunar n.º 2",
       "description": "2023-08-09. Segundo encendido, que acerca la órbita a una casi circular."
     },
-    {
-      "met": 31.2,
+    "phasing-3": {
       "label": "Reducción de la órbita lunar n.º 3",
       "description": "2023-08-14. Tercer encendido de reducción."
     },
-    {
-      "met": 33.1,
+    "phasing-4": {
       "label": "Reducción de la órbita lunar n.º 4",
       "description": "2023-08-16. Último encendido de reducción: una órbita casi circular de 153 × 163 km."
     },
-    {
-      "met": 35,
+    "separation": {
+      "label": "SEPARACIÓN DEL MÓDULO DE DESCENSO",
+      "note": "El módulo de descenso Vikram se separa del módulo de propulsión."
+    },
+    "phasing-5": {
       "label": "Frenado del módulo de aterrizaje n.º 1",
       "description": "2023-08-18. El primer frenado de Vikram baja su órbita a 113 × 157 km."
     },
-    {
-      "met": 36.5,
+    "phasing-6": {
       "label": "Frenado del módulo de aterrizaje n.º 2",
       "description": "El segundo frenado coloca a Vikram en la órbita baja de descenso, listo para el intento de alunizaje."
+    },
+    "edl-or-oi": {
+      "label": "ALUNIZAJE",
+      "note": "Vikram aluniza en Shiv Shakti Point cerca del polo sur 2023-08-23 12:33 UTC."
+    },
+    "pragyan-deployed": {
+      "label": "PRAGYAN DESPLEGADO",
+      "note": "El róver desciende por la rampa; comienza el análisis de la superficie."
+    },
+    "lunar-night": {
+      "label": "NOCHE LUNAR",
+      "note": "El módulo de descenso y el róver se ponen en hibernación al comenzar la noche lunar."
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior criogénica C25 del LVM3"
 }

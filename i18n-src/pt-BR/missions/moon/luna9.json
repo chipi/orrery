@@ -6,38 +6,31 @@
   "type": "SONDA NÃO TRIPULADA · REALIZADA",
   "first": "Primeiro pouso suave na Lua; primeiras fotografias da superfície lunar",
   "description": "Após 11 fracassos soviéticos e 5 missões Ranger americanas projetadas apenas para se chocar, a Luna 9 se tornou a primeira sonda a pousar suavemente em outro mundo. Nove imagens — incluindo cinco panoramas — foram retornadas em sete sessões de rádio (8 h 5 min no total) ao longo de três dias e encerraram um longo debate científico: a superfície da Lua era sólida, não um mar de poeira profundo o suficiente para engolir uma sonda. A missão durou 3 dias antes do esgotamento da bateria. Nos meses seguintes, todas as missões posteriores em direção à Lua adotaram o pouso suave como padrão.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Molniya-M de Baikonur em 1966-01-31.",
-      "type": "nominal"
+      "note": "Molniya-M de Baikonur em 1966-01-31."
     },
-    {
-      "met": 3,
-      "label": "TOQUE DE POUSO",
-      "note": "Pouso suave em Oceanus Procellarum em 1966-02-03 18:45 UTC. Primeiro pouso suave em outro mundo.",
-      "type": "nominal"
-    },
-    {
-      "met": 3.01,
-      "label": "PRIMEIRAS IMAGENS",
-      "note": "Nove imagens incluindo cinco panoramas, retornadas em sete sessões de transmissão (8 h 5 min no total) ao longo de três dias.",
-      "type": "info"
-    },
-    {
-      "met": 6,
-      "label": "PERDA DE SINAL",
-      "note": "Bateria esgotada; transmissão final em 1966-02-06.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "estágio superior Block-L do Molniya-M",
-  "flight_events": [
-    {
-      "met": 1.5,
+    "tcm": {
       "label": "Correção de trajetória",
       "description": "Ajuste de trajetória no meio do cruzeiro."
+    },
+    "arrival": {
+      "label": "TOQUE DE POUSO",
+      "note": "Pouso suave em Oceanus Procellarum em 1966-02-03 18:45 UTC. Primeiro pouso suave em outro mundo."
+    },
+    "edl-or-oi": {
+      "label": "PRIMEIRAS IMAGENS",
+      "note": "Nove imagens incluindo cinco panoramas, retornadas em sete sessões de transmissão (8 h 5 min no total) ao longo de três dias."
+    },
+    "signal-loss": {
+      "label": "PERDA DE SINAL",
+      "note": "Bateria esgotada; transmissão final em 1966-02-06."
+    },
+    "tli-or-tmi": {
+      "label": "Injeção trans-lunar",
+      "description": "A queima do estágio superior Molniya-M lança a Luna 9 em uma trajetória de descida direta de 3 dias."
     }
-  ]
+  },
+  "vehicle_stage": "estágio superior Block-L do Molniya-M"
 }

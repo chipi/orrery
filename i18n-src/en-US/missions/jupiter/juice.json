@@ -6,30 +6,42 @@
   "type": "ORBITER · ACTIVE",
   "first": "Largest interplanetary spacecraft built in Europe; first spacecraft ever to orbit a moon of another planet (Ganymede, 2034)",
   "description": "JUpiter ICy moons Explorer — ESA's L-class flagship, launched 2023-04-14. The 8-year cruise uses one of the most complex gravity-assist sequences ever flown: a first-of-kind Lunar-Earth Gravity Assist on 2024-08-19, Venus 2025-08-31, then two more Earth passes in 2026 and 2029. Jupiter orbit insertion is set for 2031-07-21. After 35 close flybys of Europa, Ganymede, and Callisto over 3.5 years, JUICE will manoeuvre into a dedicated Ganymede orbit on 2034-12-31 — the first spacecraft ever to orbit a moon of another planet. Mission ends 2035 by impact on Ganymede. Primary science: existence + properties of subsurface oceans across the icy Galilean moons, ice-shell composition + tidal heating, and Jovian magnetospheric structure.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Ariane 5 ECA lifts JUICE from Kourou.",
-      "type": "nominal"
+      "title": "Launch — Ariane 5 ECA",
+      "description": "Kourou, French Guiana, 2023-04-14. ESA's first L-class mission and the first spacecraft to the outer planets not launched by the United States. Juice (JUpiter ICy moons Explorer) targets the three Galilean ice moons — Ganymede, Callisto, Europa — to test whether their subsurface oceans could be habitable."
     },
-    {
-      "met": 493,
+    "flyby-1": {
       "label": "LUNAR-EARTH FLYBY",
       "note": "First-ever Lunar-Earth Gravity Assist manoeuvre — Moon + Earth in one swing.",
-      "type": "nominal"
+      "title": "Earth + Moon — first-ever lunar gravity assist",
+      "description": "August 2024. The first spacecraft to use a Moon flyby (closest approach 700 km) followed by an Earth flyby (closest approach 6,800 km) within 24 hours — a coupled double assist that ESA engineers designed to bend Juice's trajectory toward Venus while saving ~100 m/s of ∆v versus a pure Earth-only flyby."
     },
-    {
-      "met": 870,
+    "flyby-2": {
       "label": "VENUS FLYBY",
       "note": "Venus gravity assist en route back to two more Earth passes.",
-      "type": "nominal"
+      "title": "Venus — gravity assist",
+      "description": "August 2025. Closest approach ~5,088 km from Venus. The encounter raises Juice's aphelion enough that two more Earth assists in 2026 + 2029 will reach Jupiter. The Venus thermal environment is the hottest the spacecraft will face — passive thermal control was designed around this pass."
     },
-    {
-      "met": 3020,
+    "milestone": {
+      "label": "3I/ATLAS — an interstellar comet",
+      "description": "November 2025. Juice observed the interstellar comet 3I/ATLAS from 2 to 25 November; its closest approach to the comet was on 4 November, at about 0.4 AU (roughly 60 million km)."
+    },
+    "flyby-3": {
+      "label": "Earth #2 — gravity assist",
+      "description": "Closest approach 8,641 km on 2026-09-28. Adds energy for the third leg of the cruise to Jupiter."
+    },
+    "flyby-4": {
+      "label": "Earth #3 — gravity assist",
+      "description": "January 2029. Final gravity assist before the direct trajectory to Jupiter — adds the last ~5 km/s needed for the long cruise to arrival in 2031."
+    },
+    "edl-or-oi": {
       "label": "JUPITER ORBIT INSERTION",
       "note": "Main engine burn places JUICE into Jupiter orbit for the icy-moons tour.",
-      "type": "info"
+      "title": "Jupiter orbit insertion",
+      "description": "Planned 2031-07. A capture burn puts Juice into orbit around Jupiter. After 35 Jupiter orbits with Europa + Callisto + Ganymede flybys, Juice will become the first spacecraft to orbit a moon other than Earth's (Ganymede) in 2034 — settling into a 5,000 km circular orbit to map the largest moon in the solar system."
     }
-  ]
+  }
 }

@@ -6,79 +6,58 @@
   "type": "ORBITER + LANDER · GEVLOGEN",
   "first": "Eerste ruimtevaartuig om een komeet te omcirkelen — en om erop te landen (Philae, 2014-11-12)",
   "description": "De vlaggenschipmissie van ESA voor een komeetontmoeting. Na een tocht van tien jaar met drie aardsteunen, één Marssteun, twee scheervluchten langs asteroïden en 957 dagen winterslaap in de diepe ruimte haalde Rosetta in augustus 2014 komeet 67P/Tsjoerjoemov-Gerasimenko in en draaide er ruim twee jaar omheen, door het perihelium heen en erachter weer uit. De Philae-lander bereikte het oppervlak van 67P op 2014-11-12 — de eerste zachte landing op een komeet — en leverde ~64 uur aan wetenschappelijke gegevens, nadat een mislukte harpoen hem in de schaduw van een klif had achtergelaten. Rosetta zelf beëindigde de missie met een gecontroleerde afdaling naar het oppervlak van 67P op 2016-09-30. Belangrijkste resultaten: organische moleculen en glycine in de coma; de aanvankelijk gemeten D/H-verhouding van 67P (≈3× de aardse) pleitte tegen kometen uit de Jupiterfamilie als bron van het water op Aarde — een resultaat dat een heranalyse uit 2024 sindsdien in twijfel heeft getrokken na ontdekking van een meetfout; de eerste gedetailleerde kaarten van de geometrie van de gasuitstoot van een komeet.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Ariane 5G+ lanceert Rosetta vanaf Kourou voor de tienjarige reis naar komeet 67P.",
-      "type": "nominal"
+      "note": "Ariane 5G+ lanceert Rosetta vanaf Kourou voor de tienjarige reis naar komeet 67P."
     },
-    {
-      "met": 367,
+    "flyby-1": {
       "label": "AARDE-FLYBY #1",
-      "note": "Eerste van drie aardse zwaartekrachtassists om snelheid voor de kometenontmoeting op te bouwen.",
-      "type": "nominal"
+      "note": "Eerste van drie aardse zwaartekrachtassists om snelheid voor de kometenontmoeting op te bouwen."
     },
-    {
-      "met": 1090,
+    "flyby-2": {
       "label": "MARS-FLYBY",
-      "note": "Enkele Mars-zwaartekrachtassist + eerste close-up beelden van Phobos en Mars op 250 km.",
-      "type": "nominal"
+      "note": "Enkele Mars-zwaartekrachtassist + eerste close-up beelden van Phobos en Mars op 250 km."
     },
-    {
-      "met": 1648,
-      "label": "ASTEROÏDE 2867 ŠTEINS",
-      "note": "Allereerste close-up van een asteroïde van type E.",
-      "type": "nominal"
-    },
-    {
-      "met": 2321,
-      "label": "ASTEROÏDE 21 LUTETIA",
-      "note": "Flyby van ~120 km langs een van de grootste asteroïden in de hoofdgordel die ooit van dichtbij zijn waargenomen.",
-      "type": "nominal"
-    },
-    {
-      "met": 3809,
-      "label": "KOMEET 67P ONTMOETING",
-      "note": "Baaninsertie rond komeet 67P/Tsjoerjoemov-Gerasimenko. Philae landt op 2014-11-12.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1351,
+    "flyby-3": {
       "label": "Aarde nr. 2 — zwaartekrachtassist",
       "description": "Dichtste nadering 5.301 km op 2007-11-13. Kort aangezien voor een aardscheerder (aanduiding 2007 VN84), tot waarnemers doorhadden dat het Rosetta was, op weg naar buiten."
     },
-    {
-      "met": 2082,
+    "flyby-4": {
+      "label": "ASTEROÏDE 2867 ŠTEINS",
+      "note": "Allereerste close-up van een asteroïde van type E."
+    },
+    "flyby-5": {
       "label": "Aarde nr. 3 — zwaartekrachtassist",
       "description": "Laatste flyby van de aarde op 2009-11-13, dichtste nadering 2.481 km. De extra energie brengt Rosetta naar het aphelium dat nodig is om de baan van 67P te bereiken; daarna ging de sonde in de diepe ruimte in winterslaap."
     },
-    {
-      "met": 2654.2889,
+    "flyby-6": {
+      "label": "ASTEROÏDE 21 LUTETIA",
+      "note": "Flyby van ~120 km langs een van de grootste asteroïden in de hoofdgordel die ooit van dichtbij zijn waargenomen."
+    },
+    "milestone-1": {
       "label": "In winterslaap",
       "description": "2011-06-08. Te ver van de zon om met zijn zonnepanelen normale werking van stroom te voorzien, werd Rosetta in diepe-ruimtewinterslaap gebracht; het radiocontact ging verloren, zoals verwacht."
     },
-    {
-      "met": 3611.459,
+    "milestone-2": {
       "label": "Ontwaken",
       "description": "2014-01-20. Na 957 dagen winterslaap maakte Rosetta zichzelf wakker; haar eerste signaal bereikte de aarde om 18:18 GMT."
     },
-    {
-      "met": 3907.3451,
+    "edl-or-oi": {
+      "label": "KOMEET 67P ONTMOETING",
+      "note": "Baaninsertie rond komeet 67P/Tsjoerjoemov-Gerasimenko. Philae landt op 2014-11-12."
+    },
+    "milestone-3": {
       "label": "Philae landt op een komeet",
       "description": "2014-11-12. Philae raakte komeet 67P om 15:34 GMT (kometentijd), de eerste zachte landing op een komeet. Zijn harpoenen vuurden niet af, en hij stuiterde twee keer voordat hij om 17:32 tot rust kwam."
     },
-    {
-      "met": 4180.7819,
+    "milestone-4": {
       "label": "67P in het perihelium",
       "description": "2015-08-13, 02:03 GMT. Komeet 67P passeerde het dichtst bij de zon, 186 miljoen km, met Rosetta als escorte door zijn actiefste weken."
     },
-    {
-      "met": 4595.1407,
+    "milestone-5": {
       "label": "Einde van de missie: op de komeet",
       "description": "2016-09-30. Rosetta daalde neer op komeet 67P en nam tot het laatst metingen; haar signaal hield op om 11:19 GMT op aarde."
     }
-  ]
+  }
 }

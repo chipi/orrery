@@ -6,53 +6,43 @@
   "type": "궤도선 · 착륙선 · 로버 · 운용 중",
   "first": "한 번의 발사로 궤도선·착륙선·로버를 화성에 보내는 데 최초로 성공한 임무",
   "description": "중국의 첫 화성 임무는 한 번의 발사로는 1971년 소련의 Mars 3만 시도했던 일을 최초로 성공시켰다: 궤도 진입, 대기 진입, 연착륙, 로버 전개. Zhurong 로버는 유토피아 평원에서 347솔(지구일 기준 358일) 동안 1.9 km를 주행한 뒤 2022년 5월 계획된 동면에 들어갔고, 그 뒤 깨어나지 않았다(태양전지판에 먼지가 쌓인 탓으로 보인다). 궤도선은 계속 활동하며 화성을 고해상도로 관측하고 지상 탐사 장비의 통신을 중계한다.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "발사",
-      "note": "원창의 Long March 5 — 중국 최초의 행성간 발사, 대형 로켓 사용.",
-      "type": "nominal"
+      "note": "원창의 Long March 5 — 중국 최초의 행성간 발사, 대형 로켓 사용."
     },
-    {
-      "met": 202,
-      "label": "화성 궤도 진입",
-      "note": "엔진 연소로 우주선 화성 궤도 포획.",
-      "type": "nominal"
-    },
-    {
-      "met": 295,
-      "label": "주룽 착륙",
-      "note": "착륙선/로버가 2021-05-14 유토피아 평원 하강; Zhurong이 2021-05-22 램프 하차.",
-      "type": "nominal"
-    },
-    {
-      "met": 651,
-      "label": "주룽 휴면",
-      "note": "로버 2022-05 계획 휴면; 궤도선은 계속.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Long March 5 YZ-1 상단",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "화성 전이 궤도 진입 후 첫 정리 분사."
     },
-    {
-      "met": 46.46,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "순항 중간 정밀 조정."
     },
-    {
-      "met": 100,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "순항 중간 정밀 조정."
     },
-    {
-      "met": 200,
+    "tcm-4": {
       "label": "TCM-4 — 화성 궤도 진입 전 마지막 분사",
       "description": "화성 궤도 진입을 위한 최종 접근 조준."
+    },
+    "arrival": {
+      "label": "화성 궤도 진입",
+      "note": "엔진 연소로 우주선 화성 궤도 포획."
+    },
+    "edl-or-oi": {
+      "label": "주룽 착륙",
+      "note": "착륙선/로버가 2021-05-14 유토피아 평원 하강; Zhurong이 2021-05-22 램프 하차."
+    },
+    "zhurong-hibernation": {
+      "label": "주룽 휴면",
+      "note": "로버 2022-05 계획 휴면; 궤도선은 계속."
+    },
+    "tli-or-tmi": {
+      "label": "화성 전이 분사",
+      "description": "Long March 5 YZ-1 상단 연소로 Tianwen-1은 7개월짜리 화성 전이 궤적에 오르게 된다."
     }
-  ]
+  },
+  "vehicle_stage": "Long March 5 YZ-1 상단"
 }

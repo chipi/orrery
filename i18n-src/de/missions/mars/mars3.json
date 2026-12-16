@@ -6,49 +6,39 @@
   "type": "ORBITER · LANDER · GEFLOGEN",
   "first": "Erstes Raumfahrzeug mit erfolgreicher Landung auf dem Mars",
   "description": "Die ehrgeizige Doppelmission der Sowjetunion zum Mars im Jahr 1971 — Mars 2 und Mars 3 wurden 9 Tage auseinander gestartet. Der Lander von Mars 2 stürzte ab; der Lander von Mars 3 erreichte die erste erfolgreiche Landung auf dem Mars, verstummte aber ~110 Sekunden nach der Landung — die tatsächliche Übertragung dauerte nur ~14,5 Sekunden — möglicherweise aufgrund des zu dieser Zeit wütenden globalen Staubsturms. Der Orbiter operierte 8 Monate lang und lieferte Dutzende von Bildern und Atmosphärenmessungen. Trotz der kurzen Oberflächenmission zeigte Mars 3, dass das Abstiegs- und Landeproblem auf dem Mars lösbar war.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Proton-K mit Blok-D-Oberstufe von Baikonur.",
-      "type": "nominal"
+      "note": "Proton-K mit Blok-D-Oberstufe von Baikonur."
     },
-    {
-      "met": 188,
-      "label": "ORBITER: EINTRITT IN DIE MARSUMLAUFBAHN",
-      "note": "Orbiter wird während eines globalen Staubsturms in die Marsumlaufbahn eingefangen.",
-      "type": "nominal"
-    },
-    {
-      "met": 188.005,
-      "label": "LANDER-TRENNUNG",
-      "note": "Lander trennt sich und beginnt den Atmosphäreneintritt.",
-      "type": "nominal"
-    },
-    {
-      "met": 188.01,
-      "label": "OBERFLÄCHENBERÜHRUNG",
-      "note": "Erste erfolgreiche Landung auf dem Mars; Übertragung beginnt.",
-      "type": "nominal"
-    },
-    {
-      "met": 188.013,
-      "label": "SIGNALVERLUST",
-      "note": "Signal ~110 s nach der Landung verloren (Übertragung dauerte ~14,5 s). Ursache unbestätigt; Staubsturm ist der Hauptverdächtige.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "Oberstufe Blok-D",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Erste Kurskorrektur."
     },
-    {
-      "met": 150,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Feinkorrektur in der Anflugphase."
+    },
+    "arrival": {
+      "label": "ORBITER: EINTRITT IN DIE MARSUMLAUFBAHN",
+      "note": "Orbiter wird während eines globalen Staubsturms in die Marsumlaufbahn eingefangen."
+    },
+    "lander-separation": {
+      "label": "LANDER-TRENNUNG",
+      "note": "Lander trennt sich und beginnt den Atmosphäreneintritt."
+    },
+    "edl-or-oi": {
+      "label": "OBERFLÄCHENBERÜHRUNG",
+      "note": "Erste erfolgreiche Landung auf dem Mars; Übertragung beginnt."
+    },
+    "anomaly": {
+      "label": "SIGNALVERLUST",
+      "note": "Signal ~110 s nach der Landung verloren (Übertragung dauerte ~14,5 s). Ursache unbestätigt; Staubsturm ist der Hauptverdächtige."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-Injektion",
+      "description": "Die Zündung der Blok-D-Oberstufe schickt Mars 3 auf einen etwa sechsmonatigen Transferflug."
     }
-  ]
+  },
+  "vehicle_stage": "Oberstufe Blok-D"
 }

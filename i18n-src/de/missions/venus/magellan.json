@@ -6,55 +6,47 @@
   "type": "ORBITER · GEFLOGEN",
   "first": "Vollständigste Radarkarte der Venus — 98% der Oberfläche mit ~120-m-Auflösung; erstes Planetenraumschiff vom Space Shuttle gestartet",
   "description": "Magellan verwandelte die Venus von einer strukturlosen wolkenumhüllten Scheibe in einen kartierten Planeten. Gestartet aus der Nutzlastbucht des Space Shuttles Atlantis am 1989-05-04 — das erste Planetenraumschiff, das mit einem Shuttle flog — und kam über eine lange Type-IV-Bahn (1,5 Sonnenumläufe) am 1990-08-10 bei der Venus an. Über drei Kartierungszyklen bildete das Radar mit synthetischer Apertur 98% der Venusoberfläche mit ~120-m-Auflösung ab und offenbarte Tessera-Hochländer, Coronae, Pfannkuchenkuppeln und eine junge, vulkanisch erneuerte Oberfläche. Die Mission endete am 1994-10-13 mit dem Termination Experiment — einem geplanten kontrollierten atmosphärischen Wiedereintritt eines Planetenraumschiffs.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "STS-30 / Atlantis von Kennedy LC-39B; IUS aus der Shuttlebucht ausgesetzt.",
-      "type": "nominal"
+      "note": "STS-30 / Atlantis von Kennedy LC-39B; IUS aus der Shuttlebucht ausgesetzt."
     },
-    {
-      "met": 60,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Erste Flugbahnkorrektur.",
-      "type": "nominal"
+      "note": "Erste Flugbahnkorrektur."
     },
-    {
-      "met": 455,
-      "label": "TCM-4",
-      "note": "Letzte Feinausrichtung vor VOI.",
-      "type": "nominal"
-    },
-    {
-      "met": 463,
-      "label": "VOI",
-      "note": "Feststoffmotor-Zündung in eine 294 × 8543 km, 85,5°-Bahn mit polarer Neigung.",
-      "type": "info"
-    },
-    {
-      "met": 950,
-      "label": "KARTENZYKLUS 1 ABGESCHLOSSEN",
-      "note": "Erste vollständige Passage — 84% Oberflächenabdeckung mit ~120-m-Auflösung.",
-      "type": "info"
-    },
-    {
-      "met": 1988,
-      "label": "ABSCHLUSSEXPERIMENT",
-      "note": "1994-10-13. Periapsis in die Atmosphäre abgesenkt — geplantes Eindringen eines Planetenraumschiffs.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "Inertial Upper Stage (IUS, Oberstufe)",
-  "flight_events": [
-    {
-      "met": 175,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 325,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Korrektur in der Anflugphase."
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "note": "Letzte Feinausrichtung vor VOI."
+    },
+    "arrival": {
+      "label": "VOI",
+      "note": "Feststoffmotor-Zündung in eine 294 × 8543 km, 85,5°-Bahn mit polarer Neigung."
+    },
+    "mapping-cycle-1-complete": {
+      "label": "KARTENZYKLUS 1 ABGESCHLOSSEN",
+      "note": "Erste vollständige Passage — 84% Oberflächenabdeckung mit ~120-m-Auflösung."
+    },
+    "anomaly": {
+      "label": "ABSCHLUSSEXPERIMENT",
+      "note": "1994-10-13. Periapsis in die Atmosphäre abgesenkt — geplantes Eindringen eines Planetenraumschiffs."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Venus-Injektion",
+      "description": "Die Zündung des Feststoffmotors der IUS versetzt Magellan auf eine Flugbahn vom Typ IV – 1,5 Sonnenumläufe vor der Ankunft an der Venus, ein ungewöhnlich langes Profil, das durch die bescheidene Energie der IUS und die Startfenster-Beschränkungen des Shuttle-Manifests nach der Challenger-Katastrophe vorgegeben war."
+    },
+    "edl-or-oi": {
+      "label": "Einschwenken in die Venus-Umlaufbahn",
+      "description": "Die Zündung des Feststoffmotors für das Einschwenken in die Venus-Umlaufbahn (VOI) brachte Magellan in eine stark elliptische, nahezu polare Umlaufbahn von 294 × 8543 km mit einer Inklination von 85,5°. Über drei Kartierungszyklen sowie eine Aerobraking-Phase, die die Umlaufbahn absenkte, kartierte das Synthetische-Apertur-Radar von Magellan 98 % der Venusoberfläche mit einer Auflösung von etwa 120 m – die vollständigste planetare Radarvermessung, die je geflogen wurde. Kartiert wurden Tessera-Hochländer, Coronae und Pfannkuchenkuppeln; außerdem bestätigte die Mission das relative Fehlen von Impaktkratern (eine junge Oberfläche, die durch globalen Vulkanismus neu überzogen wurde)."
     }
-  ]
+  },
+  "vehicle_stage": "Inertial Upper Stage (IUS, Oberstufe)"
 }

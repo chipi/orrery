@@ -7,55 +7,39 @@
   "first": "Objeto mais distante criado pela humanidade — atualmente a ~170 au do Sol no espaço interestelar",
   "dispatch": "Voyager 1 é a coisa mais distante que a humanidade já criou. Um encontro próximo com a gigantesca lua Titã de Saturno — escolhida pela ciência — levou-a por baixo do polo sul de Saturno, cuja gravidade desviou seu caminho para cima e para fora do plano dos planetas e a apontou para a beira do sistema solar, e ela tem estado subindo desde então. Pelo caminho, encontrou vulcões ativos em Io, os primeiros já vistos fora da Terra, e em 1990 se virou para fotografar a Pale Blue Dot. Em 2012, tornou-se a primeira máquina a cruzar para o espaço interestelar. Ainda está transmitindo, alimentada por energia nuclear que se desvanece, de mais de cem vezes a distância da Terra ao Sol.",
   "description": "Lançada 16 dias depois de Voyager 2, Voyager 1 voou mais rápido e chegou a Júpiter primeiro (1979) e a Saturno primeiro (1980). Mirar em Titã levou-a por baixo do polo sul de Saturno, cuja gravidade desviou a trajetória para cima, saindo do plano da eclíptica, terminando o tour planetário mas enviando-a rumo à heliopausa — que ela cruzou em 2012-08-25, o primeiro objeto humano a entrar no espaço interestelar. De uma distância heliocêntrica de ~6 bilhões de km fez o retrato do Sistema Solar em 60 quadros que contém o Pale Blue Dot (1990-02-14); foi sobre esse único quadro da Terra que Carl Sagan escreveu. Ambas as Voyagers carregam o Golden Record como cartão de visitas da humanidade.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Titan IIIE / Centaur lança Voyager 1 de Cabo Canaveral.",
-      "type": "nominal"
+      "note": "Titan IIIE / Centaur lança Voyager 1 de Cabo Canaveral."
     },
-    {
-      "met": 546.5035,
+    "flyby-1": {
       "label": "APROXIMAÇÃO MÁXIMA DE JÚPITER",
-      "note": "Sobrevoo a ~349.000 km; descobriu vulcanismo em Io, fotografou Europa.",
-      "type": "nominal"
+      "note": "Sobrevoo a ~349.000 km; descobriu vulcanismo em Io, fotografou Europa."
     },
-    {
-      "met": 549,
+    "io-erupting": {
       "label": "IO EM ERUPÇÃO",
-      "note": "Uma imagem de navegação feita três dias depois de Júpiter mostra uma pluma de cerca de 300 km de altura sobre a borda de Io; Linda Morabito a percebeu no dia seguinte. O primeiro vulcão ativo visto fora da Terra.",
-      "type": "nominal"
+      "note": "Uma imagem de navegação feita três dias depois de Júpiter mostra uma pluma de cerca de 300 km de altura sobre a borda de Io; Linda Morabito a percebeu no dia seguinte. O primeiro vulcão ativo visto fora da Terra."
     },
-    {
-      "met": 1164.237,
+    "flyby-2": {
       "label": "APROXIMAÇÃO MÁXIMA DE TITÃ",
-      "note": "A 6.490 km do centro de Titã, 18 horas antes de Saturno; uma névoa espessa esconde a superfície.",
-      "type": "nominal"
+      "note": "A 6.490 km do centro de Titã, 18 horas antes de Saturno; uma névoa espessa esconde a superfície."
     },
-    {
-      "met": 1164.99,
+    "flyby-3": {
       "label": "APROXIMAÇÃO MÁXIMA DE SATURNO",
-      "note": "A rota rumo a Titã levou a sonda por baixo do polo sul de Saturno; a gravidade de Saturno curvou a trajetória para o norte, para fora do plano da eclíptica, sem nenhum planeta à frente.",
-      "type": "nominal"
+      "note": "A rota rumo a Titã levou a sonda por baixo do polo sul de Saturno; a gravidade de Saturno curvou a trajetória para o norte, para fora do plano da eclíptica, sem nenhum planeta à frente."
     },
-    {
-      "met": 4545,
+    "milestone-1": {
       "label": "PÁLIDO PONTO AZUL",
-      "note": "Olhando para trás a cerca de 6 bilhões de km: a Terra menor que um pixel, numa faixa de luz solar espalhada. As últimas fotos que a Voyager 1 tirou.",
-      "type": "nominal"
+      "note": "Olhando para trás a cerca de 6 bilhões de km: a Terra menor que um pixel, numa faixa de luz solar espalhada. As últimas fotos que a Voyager 1 tirou."
     },
-    {
-      "met": 12773,
+    "milestone-2": {
       "label": "HELIOPAUSA",
-      "note": "Sai da bolha do vento solar a cerca de 121 au: o primeiro objeto feito pelo homem no espaço interestelar.",
-      "type": "nominal"
+      "note": "Sai da bolha do vento solar a cerca de 121 au: o primeiro objeto feito pelo homem no espaço interestelar."
     },
-    {
-      "met": 17971.428,
+    "milestone-3": {
       "label": "A UM DIA-LUZ DA TERRA",
-      "note": "A 25,9 bilhões de km: um sinal leva 24 horas para chegar, e uma resposta, dois dias.",
-      "type": "nominal"
+      "note": "A 25,9 bilhões de km: um sinal leva 24 horas para chegar, e uma resposta, dois dias."
     }
-  ],
+  },
   "vehicle_stage": "Centaur + TE-364-4 (Star-37E)"
 }

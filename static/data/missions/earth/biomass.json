@@ -75,34 +75,39 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch from Kourou",
-        "description": "29 April 2025 at 09:15 UTC (06:15 local), Vega C flight VV26."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "separation",
         "met_days": 0.0396,
-        "type": "separation",
-        "label": "Biomass separates",
-        "description": "57 minutes after liftoff, in a Sun-synchronous orbit at about 666 km."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-1",
         "met_days": 0.0507,
-        "type": "phasing",
-        "label": "First signal",
-        "description": "At 12:28 CEST (10:28 UTC) ESA's controllers received the satellite's first signal, 73 minutes after liftoff."
+        "time_precision": "minute",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-2",
         "met_days": 8,
-        "type": "phasing",
-        "label": "Reflector deployed",
-        "description": "On 7 May 2025 the 12 m reflector on its 7.5 m boom was fully deployed; commissioning followed."
+        "time_precision": "day",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 55,
-        "type": "arrival",
-        "label": "First images released",
-        "description": "On 23 June 2025 ESA showed the first P-band radar images, among them the Amazon in northern Brazil and forests in Gabon and Indonesia, while the satellite was still in commissioning."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       }
     ]
   }

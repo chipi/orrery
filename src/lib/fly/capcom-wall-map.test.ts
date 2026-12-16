@@ -1,11 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { computeMissionApply } from '$lib/fly-mission-apply';
-import type { Mission } from '$types/mission';
 import { createPlan2dState } from './fly-2d-draw';
 import { drawWallMap, type WallMapInput } from './capcom-wall-map';
 import { labGoalFor } from './capcom';
 import type { WallRow } from './capcom';
+import { readMissionFile } from '$lib/test-helpers/mission-file';
 
 function fakeCtx() {
   const props: Record<string, unknown> = {};
@@ -29,10 +28,12 @@ const rows: WallRow[] = [
 ];
 
 describe('drawWallMap', () => {
-  const apollo = computeMissionApply(
-    JSON.parse(readFileSync('static/data/missions/moon/apollo11.json', 'utf8')) as Mission,
-    { depFallback: 9000, dvFallback: 15, depLabelFallback: 'DEP', arrLabelFallback: 'ARR' },
-  );
+  const apollo = computeMissionApply(readMissionFile('moon/apollo11'), {
+    depFallback: 9000,
+    dvFallback: 15,
+    depLabelFallback: 'DEP',
+    arrLabelFallback: 'ARR',
+  });
   const base: WallMapInput = {
     kind: 'cislunar-free-return',
     metDays: 2,

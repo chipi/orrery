@@ -6,13 +6,56 @@
   "type": "ORBITER · FLOWN",
   "first": "Most complete radar map of Venus — 98% of the surface at ~120-m resolution; first planetary spacecraft launched from the Space Shuttle",
   "description": "Magellan turned Venus from a featureless cloud-veiled disc into a mapped planet. Launched from Shuttle Atlantis's payload bay 1989-05-04 — the first planetary spacecraft to ride a Shuttle — and arrived at Venus 1990-08-10 via a long Type-IV trajectory (1.5 solar revolutions). Over three mapping cycles the synthetic-aperture radar imaged 98% of Venus's surface at ~120-m resolution, revealing tessera highlands, coronae, pancake domes, and a young, volcanically-resurfaced surface. Mission ended 1994-10-13 in the Termination Experiment — a planned controlled atmospheric entry of a planetary spacecraft.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "STS-30 / Atlantis from Kennedy LC-39B; IUS deployed from Shuttle bay.", "type": "nominal" },
-    { "met": 60, "label": "TCM-1", "note": "First mid-course correction.", "type": "nominal" },
-    { "met": 455, "label": "TCM-4", "note": "Final pre-VOI trim.", "type": "nominal" },
-    { "met": 463, "label": "VOI", "note": "Solid-motor burn into a 294 × 8543 km, 85.5° near-polar orbit.", "type": "info" },
-    { "met": 950, "label": "MAPPING CYCLE 1 COMPLETE", "note": "First full pass — 84% surface coverage at ~120 m resolution.", "type": "info" },
-    { "met": 1988, "label": "TERMINATION EXPERIMENT", "note": "1994-10-13. Periapsis lowered into atmosphere — a planned planetary spacecraft entry.", "type": "warning" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "STS-30 / Atlantis from Kennedy LC-39B; IUS deployed from Shuttle bay.",
+      "title": "Launch — STS-30 / Atlantis + IUS",
+      "description": "Kennedy Space Center LC-39B, 1989-05-04. Magellan was the first planetary spacecraft launched from the Space Shuttle bay. Shuttle Atlantis released the stack at low Earth orbit; the Inertial Upper Stage solid motor then fired for trans-Venus injection — the first IUS use for a planetary mission."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Venus injection",
+      "description": "IUS solid-motor burn places Magellan onto a Type-IV trajectory — 1.5 solar revolutions before Venus arrival, the unusual long-duration profile dictated by the IUS's modest energy and the launch-window constraints of the post-Challenger Shuttle manifest."
+    },
+    "tcm-1": {
+      "label": "TCM-1",
+      "note": "First mid-course correction.",
+      "description": "First mid-course correction."
+    },
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3",
+      "description": "Approach-phase trim."
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "note": "Final pre-VOI trim.",
+      "title": "TCM-4 — final pre-VOI",
+      "description": "Final trim before Venus orbit insertion."
+    },
+    "arrival": {
+      "label": "VOI",
+      "note": "Solid-motor burn into a 294 × 8543 km, 85.5° near-polar orbit.",
+      "title": "Venus approach",
+      "description": "1990-08-10. Magellan closes on Venus after 15 months and 1.5 solar revolutions on a Type-IV transfer."
+    },
+    "edl-or-oi": {
+      "label": "Venus orbit insertion",
+      "description": "Solid-motor VOI burn placed Magellan into a highly elliptical 294 × 8543 km, 85.5°-inclination near-polar orbit. Over three mapping cycles + an aerobraking phase that lowered the orbit, Magellan's synthetic-aperture radar mapped 98% of Venus's surface at ~120-m resolution — the most complete planetary radar survey ever flown. Mapped tessera highlands, coronae, pancake domes, and confirmed the relative absence of impact craters (a young surface, repaved by global volcanism)."
+    },
+    "mapping-cycle-1-complete": {
+      "label": "MAPPING CYCLE 1 COMPLETE",
+      "note": "First full pass — 84% surface coverage at ~120 m resolution."
+    },
+    "anomaly": {
+      "label": "TERMINATION EXPERIMENT",
+      "note": "1994-10-13. Periapsis lowered into atmosphere — a planned planetary spacecraft entry.",
+      "title": "Termination Experiment",
+      "description": "1994-10-13. Mission deliberately ended by lowering periapsis into the atmosphere — a planned controlled atmospheric entry of a planetary spacecraft. Atmospheric drag data from the descent informed Venus atmosphere modelling. Final signal lost as the spacecraft burned."
+    }
+  },
   "vehicle_stage": "Inertial Upper Stage (IUS)"
 }

@@ -6,31 +6,31 @@
   "type": "FLYBY · FLOWN",
   "first": "ESA's first deep-space mission; closest comet flyby ever attempted (Halley, 596 km, 1986); first close-up imaging of a cometary nucleus",
   "description": "Giotto was Europe's pillar of the Halley armada — a spin-stabilised 960 kg probe wrapped in a layered Whipple-Kevlar dust shield. Launched 1985-07-02, it flew through Halley's coma at 68 km/s relative velocity on 1986-03-14 with closest approach 596 km, returning the first close-up images of any cometary nucleus (an irregular 15 × 7.2 × 7.2 km elongated body with concentrated dust jets). A dust impact ~7.6 seconds before closest approach destabilised the spin axis and killed the camera, but the other instruments kept transmitting through the coma. After hibernating in heliocentric orbit, Giotto reactivated 1990 + used Earth gravity assist to retarget to comet 26P/Grigg-Skjellerup, flying past it at 200 km on 1992-07-10 — the closest cometary flyby ever performed.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Ariane 1 lifts Giotto from Kourou — ESA's first deep-space mission.",
-      "type": "nominal"
+      "title": "Launch — Ariane 1",
+      "description": "Kourou, French Guiana, 1985-07-02. ESA's first deep-space mission, named after the painter who saw Halley's Comet in 1301 and painted it as the Star of Bethlehem. Part of the multi-spacecraft Halley Armada (Soviet Vega 1/2, Japanese Sakigake/Suisei, ICE) — Giotto went closest — 596 km, against the Vegas' 8,030 and 8,889 km."
     },
-    {
-      "met": 255,
+    "flyby-1": {
       "label": "HALLEY FLYBY",
       "note": "596 km closest approach to comet 1P/Halley; first close-up imagery of a cometary nucleus.",
-      "type": "nominal"
+      "title": "Halley — closest comet encounter",
+      "description": "Closest approach 596 km from Halley's nucleus on 1986-03-14 — the closest cometary encounter of its time. A dust-grain impact ~7.6 seconds before closest approach damaged the camera and tumbled the spacecraft, but Giotto recovered and returned the first close images of any comet nucleus. Revealed Halley as a peanut-shaped 15-km dark body, not the bright ice ball expected."
     },
-    {
-      "met": 1826,
+    "flyby-2": {
       "label": "EARTH FLYBY",
       "note": "Earth gravity assist retargets Giotto to comet 26P/Grigg-Skjellerup.",
-      "type": "nominal"
+      "title": "Earth — gravity assist",
+      "description": "Closest approach 22,730 km on 1990-07-02 — the first spacecraft to return from interplanetary space to use an Earth gravity assist. Bent the orbit to set up the second cometary encounter."
     },
-    {
-      "met": 2565,
+    "flyby-3": {
       "label": "GRIGG-SKJELLERUP FLYBY",
       "note": "200 km closest approach — the closest cometary flyby on record.",
-      "type": "nominal"
+      "title": "Grigg-Skjellerup — extended-mission flyby",
+      "description": "Closest approach 200 km from comet 26P/Grigg-Skjellerup on 1992-07-10. A bonus encounter possible only because Giotto survived Halley dust-storm damage. Showed Grigg-Skjellerup to be a much smaller and less dust-rich comet than Halley, broadening the early sample of in-situ cometary observations."
     }
-  ],
+  },
   "vehicle_stage": "Ariane 1 third stage"
 }

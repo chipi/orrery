@@ -59,28 +59,39 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Atlas-Agena D",
-        "description": "Cape Canaveral, 1964-11-28. The first successful Mars mission of any kind — earlier Soviet attempts (Mars 1960A/B/C) and NASA's Mariner 3 (failed shroud separation 3 weeks before) all collapsed before reaching Mars."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.005,
-        "type": "tli_or_tmi",
-        "label": "Trans-Mars injection",
-        "description": "Agena D upper stage burn sends Mariner 4 on a 228-day transfer to Mars."
+        "time_precision": "minute",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm",
         "met_days": 8,
-        "type": "tcm",
-        "label": "TCM-1",
-        "description": "First mid-course correction."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "flyby",
         "met_days": 229,
-        "type": "flyby",
-        "label": "Mars — first successful flyby",
-        "description": "Closest approach 9,846 km on 1965-07-15 UTC (1965-07-14 US Eastern) — the first close-up images of Mars ever returned, shattering the pre-spacecraft picture of canals + dense atmosphere. The 22 grainy images revealed cratered terrain resembling the Moon and a thin (4.1–7 mbar) CO₂ atmosphere — Mars looked dead, not Earth-like, and the discovery reshaped a generation of planetary science."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
+      },
+      {
+        "id": "first-images",
+        "met_days": 229.5,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
       }
     ],
     "interplanetary_profile": {

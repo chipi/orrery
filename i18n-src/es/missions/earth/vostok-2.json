@@ -10,30 +10,22 @@
   "type": "ÓRBITA TERRESTRE TRIPULADA · REALIZADA",
   "first": "Primer día en el espacio — 17 órbitas en 25 horas",
   "description": "Vuelo de 17 órbitas y 25 horas de Guerman Titov — segundo humano en el espacio y primero en pasar más de un día en órbita. Lanzado el 1961-08-06 a las 06:00 UTC desde Baikonur; con 25 años y 10 meses, Titov siguió siendo la persona más joven jamás lanzada al espacio hasta 2021 (Oliver Daemen, NS-16). Probó la reacción humana a una microgravedad prolongada — Titov informó el primer caso de mal del espacio, durmió ~8 horas en órbita e hizo las primeras fotografías de la Tierra con cámara de mano. La cápsula aterrizó cerca de Krasni Kut, óblast de Sarátov, el 1961-08-07 a las 07:18 UTC, tras eyectarse Titov durante el descenso. Reapareció el problema de separación de las correas del módulo de servicio (el mismo que en Vostok 1).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Vostok-K desde Baikonur, sitio 1, 1961-08-06 06:00 UTC.",
-      "type": "nominal"
+      "note": "Vostok-K desde Baikonur, sitio 1, 1961-08-06 06:00 UTC."
     },
-    {
-      "met": 0.3958,
+    "sleep": {
       "label": "SUEÑO",
-      "note": "Primer período de sueño en el espacio (~8 horas).",
-      "type": "info"
+      "note": "Primer período de sueño en el espacio (~8 horas)."
     },
-    {
-      "met": 0.5,
+    "earth-photos": {
       "label": "FOTOS DE LA TIERRA",
-      "note": "Titov realizó las primeras fotografías de la Tierra desde la órbita con una cámara de mano.",
-      "type": "info"
+      "note": "Titov realizó las primeras fotografías de la Tierra desde la órbita con una cámara de mano."
     },
-    {
-      "met": 1.0542,
+    "eject-land": {
       "label": "EYECCIÓN + ATERRIZAJE",
-      "note": "La cápsula se desorbitó; Titov fue eyectado a ~7 km y descendió en paracaídas hasta Krasni Kut.",
-      "type": "nominal"
+      "note": "La cápsula se desorbitó; Titov fue eyectado a ~7 km y descendió en paracaídas hasta Krasni Kut."
     }
-  ]
+  }
 }

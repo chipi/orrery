@@ -6,31 +6,23 @@
   "type": "ONBEMANDE MARS-DEMO · GEANNULEERD",
   "first": "Eerste volledig herbruikbare lanceersysteem dat een Mars-landing probeert",
   "description": "Een onbemande demonstratie van de Starship Mars-architectuur: lancering op Super Heavy, hervullen in LEO vanuit een tankvariant, dan trans-Mars-injectie van een volledig getankte Starship en aangedreven afdaling naar het Marsoppervlak. SpaceX mikte op het lanceervenster eind 2026. In februari 2026 gaf Elon Musk de Maan voorrang en zei hij dat het werk aan Mars over ongeveer vijf tot zeven jaar zou beginnen; het doel van eind 2026 is daarmee losgelaten en er is geen nieuwe datum. Een Mars-Starship zou per landing zo'n honderd ton neerzetten, tegen enkele duizenden kilo's voor de landers van nu.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Starship vanuit Boca Chica of Cape Canaveral — eerste superzware interplanetaire lancering.",
-      "type": "nominal"
+      "note": "Starship vanuit Boca Chica of Cape Canaveral — eerste superzware interplanetaire lancering."
     },
-    {
-      "met": 1,
+    "orbital-refilling": {
       "label": "BAAN-HERVULLEN",
-      "note": "Tanker-rendezvous en drijfstofoverdracht in LEO over meerdere vluchten.",
-      "type": "nominal"
+      "note": "Tanker-rendezvous en drijfstofoverdracht in LEO over meerdere vluchten."
     },
-    {
-      "met": 2,
+    "tmi-burn": {
       "label": "TMI-ONTSTEKING",
-      "note": "Trans-Mars-injectie vanuit een lage aardbaan (LEO) met volle tanks.",
-      "type": "nominal"
+      "note": "Trans-Mars-injectie vanuit een lage aardbaan (LEO) met volle tanks."
     },
-    {
-      "met": 274,
+    "mars-landing": {
       "label": "MARS-LANDING",
-      "note": "Aangedreven afdaling naar het Marsoppervlak — geen parachutes, geen airbags, geen sky-crane.",
-      "type": "info"
+      "note": "Aangedreven afdaling naar het Marsoppervlak — geen parachutes, geen airbags, geen sky-crane."
     }
-  ],
+  },
   "vehicle_stage": "Starship-bovenste trap"
 }

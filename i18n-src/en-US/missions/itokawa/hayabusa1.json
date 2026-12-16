@@ -6,55 +6,63 @@
   "type": "SAMPLE-RETURN · FLOWN",
   "first": "First asteroid sample ever returned to Earth (~1,500 grains of Itokawa dust, sub-milligram total)",
   "description": "JAXA's Hayabusa (Japanese for 'falcon') flew the most heroic mission-save in spaceflight history. Launched 2003-05-09 on an M-V-5 with four μ10 ion thrusters — the first microwave-discharge ion engines ever flown. Arrived at 25143 Itokawa 2005-09-12 — a 540×270×210-m rubble-pile near-Earth asteroid. Two touchdowns (2005-11-20 + 25), both with sample-collection projectile failures, though regolith was kicked into the collection horn anyway. Then a hydrazine leak crippled attitude control, two of its three reaction wheels failed, communications lost for seven weeks, the Earth-return window slipped by three years. Engineers assembled a single working ion engine from the surviving halves of two damaged engines and nursed Hayabusa back to Earth. Sample capsule recovered at Woomera AUS 2010-06-13 returned ~1,500 grains of Itokawa dust (sub-milligram total) — confirming the asteroid's S-type composition and rubble-pile structure, and proving that asteroid sample return was possible.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "M-V-5 from Uchinoura Space Center.",
-      "type": "nominal"
+      "title": "Launch — M-V-5",
+      "description": "Uchinoura Space Center, 2003-05-09. JAXA's first-of-its-kind sample-return mission to a near-Earth asteroid. Hayabusa (Japanese for 'falcon') carried four μ10 microwave-discharge ion thrusters — the first microwave-discharge ion engines ever flown."
     },
-    {
-      "met": 376,
+    "tli-or-tmi-1": {
+      "label": "Trans-asteroid injection",
+      "description": "M-V-5 fourth stage delivers Hayabusa onto a heliocentric trajectory toward asteroid Itokawa."
+    },
+    "flyby": {
       "label": "EARTH GRAVITY ASSIST",
       "note": "2004-05-19.",
-      "type": "info"
+      "title": "Earth gravity assist",
+      "description": "2004-05-19. Earth swingby provides the orbital energy needed to reach Itokawa's higher-eccentricity orbit."
     },
-    {
-      "met": 857,
+    "arrival": {
       "label": "ITOKAWA ARRIVAL",
       "note": "2005-09-12. Station-keep at 20-km gate position.",
-      "type": "info"
+      "title": "Itokawa station-keeping",
+      "description": "2005-09-12. Hayabusa arrived at 25143 Itokawa — a 540×270×210-m near-Earth asteroid. The body is too small to orbit gravitationally; the spacecraft station-kept at a 20-km gate position and descended for sample attempts."
     },
-    {
-      "met": 925.67,
+    "edl-or-oi": {
       "label": "TOUCHDOWNS",
       "note": "Two surface contacts 2005-11-20 + 25. Sample-collection projectiles fail to fire on command.",
-      "type": "warning"
+      "title": "Itokawa surface operations — sample attempts",
+      "description": "Two touchdowns 2005-11-20 + 2005-11-25. On the first descent the sampling sequence aborted; Hayabusa came down softly, bounced and rested on the surface for about 30 minutes. The second touchdown was planned but the sample-collection projectile failed to fire on command. Both surface contacts kicked up regolith into the collection horn anyway. The team would not know whether material had been captured until the capsule's recovery 5 years later."
     },
-    {
-      "met": 944,
+    "descent-start": {
+      "label": "Itokawa touchdown",
+      "description": "2005-11-19 21:10 UTC (06:10 JST, 20 Nov). Hayabusa free-falls the last metres after the target marker release at 54 m and touches Itokawa at ~10 cm/s, bouncing twice and resting on the surface for about 30 minutes; the sampler projectile did not fire."
+    },
+    "anomaly": {
       "label": "RECOVERY ATTEMPT",
       "note": "Hydrazine leak, 2 reaction wheels dead, comms lost 7 weeks.",
-      "type": "warning"
+      "title": "Series of failures",
+      "description": "Late 2005. After the second touchdown, a hydrazine leak caused attitude loss and battery depletion. Two of its three reaction wheels had already failed; communications lost for 7 weeks. Earth-return window slipped by 3 years. Engineers eventually re-established contact and devised a recovery plan."
     },
-    {
-      "met": 1447,
+    "tli-or-tmi-2": {
       "label": "RETURN CRUISE BEGINS",
       "note": "2007-04-25. Hayabusa begins its full-scale ion-engine cruise home, steered by its last reaction wheel, xenon cold-gas jets and sunlight pressure; Earth arrival slips from 2007 to 2010.",
-      "type": "nominal"
+      "title": "Return cruise begins",
+      "description": "2007-04-25, 14:30 JST. After the late-2005 fuel leak and the seven weeks without contact that followed, JAXA switches Hayabusa to its full-scale return cruise on ion-engine thrust. With two of its three reaction wheels dead, attitude was held by the last wheel, xenon cold-gas jets and sunlight pressure on the solar panels. The missed 2007 Earth-return window put arrival in June 2010."
     },
-    {
-      "met": 1900,
+    "tcm": {
       "label": "ION ENGINE FRANKENSTEIN",
       "note": "One working engine assembled from surviving halves of two damaged ones.",
-      "type": "info"
+      "title": "Heroic recovery cruise",
+      "description": "2008-2010. One ion engine assembled from the surviving halves of two damaged engines (neutralizer of one + ion source of another), powering Hayabusa back to Earth for sample return. Mission engineers became national heroes in Japan."
     },
-    {
-      "met": 2592,
+    "earth-return": {
       "label": "SAMPLE RETURN",
       "note": "2010-06-13. ~1,500 grains of Itokawa dust (sub-milligram total) recovered at Woomera. First asteroid sample ever returned.",
-      "type": "info"
+      "title": "Earth sample-return capsule splashdown",
+      "description": "2010-06-13. Sample-return capsule splashed down at Woomera, Australia. The spacecraft itself burned in the atmosphere immediately afterward — the recovery imagery of the capsule descending under parachute while the spacecraft streaked overhead was widely shared. Capsule recovery returned ~1,500 grains of Itokawa dust (sub-milligram total) — the first asteroid sample ever returned to Earth. Confirmed Itokawa's S-type composition and rubble-pile structure."
     }
-  ],
+  },
   "vehicle_stage": "M-V-5 fourth stage (KM-V2)"
 }

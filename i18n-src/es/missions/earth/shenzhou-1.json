@@ -6,30 +6,22 @@
   "type": "NAVE PRUEBA CON CAPACIDAD TRIPULADA · SIN TRIPULACIÓN · REALIZADA",
   "first": "Primera prueba orbital Shenzhou de China — abrió el camino al vuelo espacial tripulado de la República Popular China",
   "description": "Primer vuelo del programa de naves espaciales tripuladas Shenzhou. Lanzada el 1999-11-19 a las 22:30 UTC desde Jiuquan, en el vuelo inaugural del Long March 2F (CZ-2F) certificado para vuelos tripulados. La cápsula completó 14 órbitas a 195 × 315 km, con una inclinación de 42,6°, y tras la entrada atmosférica fue recuperada en la estepa de Mongolia Interior el 1999-11-20 a las 19:41 UTC. Llevaba una carga útil simulada y unos 100 kg de semillas expuestas al entorno espacial. Marcó el compromiso de China de seguir a la Unión Soviética y a Estados Unidos hacia vuelos espaciales tripulados independientes; tras otras tres pruebas no tripuladas condujo a Shenzhou 5 (2003) con Yang Liwei.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Primer vuelo del Long March 2F desde Jiuquan LA-4 el 1999-11-19 a las 22:30 UTC.",
-      "type": "nominal"
+      "note": "Primer vuelo del Long March 2F desde Jiuquan LA-4 el 1999-11-19 a las 22:30 UTC."
     },
-    {
-      "met": 0.006944,
+    "orbit": {
       "label": "ÓRBITA",
-      "note": "Vuelo de 14 órbitas a 195 × 315 km, inclinación de 42,6°.",
-      "type": "nominal"
+      "note": "Vuelo de 14 órbitas a 195 × 315 km, inclinación de 42,6°."
     },
-    {
-      "met": 0.8465,
+    "de-orbit": {
       "label": "DESORBITACIÓN",
-      "note": "Encendido retrofuego del módulo de servicio, ordenado desde el buque de seguimiento Yuan Wang 3 frente a Namibia.",
-      "type": "nominal"
+      "note": "Encendido retrofuego del módulo de servicio, ordenado desde el buque de seguimiento Yuan Wang 3 frente a Namibia."
     },
-    {
-      "met": 0.882,
+    "recovery": {
       "label": "RECUPERACIÓN",
-      "note": "La cápsula descendió a Dorbod Banner, Mongolia Interior, el 1999-11-20 a las 19:41 UTC.",
-      "type": "nominal"
+      "note": "La cápsula descendió a Dorbod Banner, Mongolia Interior, el 1999-11-20 a las 19:41 UTC."
     }
-  ]
+  }
 }

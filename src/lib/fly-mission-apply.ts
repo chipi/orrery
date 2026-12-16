@@ -31,6 +31,7 @@ import { beatSpan, flightBeats } from '$lib/fly/flight-beats';
 import { FLYBY_SLOWMO_TO_DAYS } from '$lib/orbital/flyby-shot-schedule';
 import { dateToSimDay } from '$lib/sim-day';
 import { mergeFlightEvents } from '$lib/mission-event-merge';
+import { flightHasParams } from '$lib/data/flight-record';
 import { missionDestToHeliocentricDestinationId } from '$lib/mission-dest';
 import type {
   Destination,
@@ -216,10 +217,10 @@ export function orbitInsertionDay(
 ): number {
   if (!FLY_PATH_TO_LAST_FLYBY.has(m.id ?? '')) return timeline.arr_day;
   const events = m.flight?.events ?? [];
-  const i = events.findIndex((e) => e.type === 'edl_or_oi');
-  if (i < 0) return timeline.arr_day;
-  const beat = flightBeats(m.id ?? '').find((b) => b.view === 'flyby' && b.event === i);
-  return timeline.dep_day + (beat ? beat.metS / 86_400 : events[i]!.met_days);
+  const oi = events.find((e) => e.type === 'edl_or_oi');
+  if (!oi) return timeline.arr_day;
+  const beat = flightBeats(m.id ?? '').find((b) => b.view === 'flyby' && b.event === oi.id);
+  return timeline.dep_day + (beat ? beat.metS / 86_400 : oi.met_days);
 }
 
 /** True when the mission's probe lands inside a film that runs on past it. */
@@ -305,7 +306,7 @@ function buildMissionMeta(
     isFromData: true,
     flight: m.flight,
     flight_data_quality: m.flight_data_quality,
-    noFlight: m.flight == null && m.flight_data_quality == null,
+    noFlight: !flightHasParams(m.flight) && m.flight_data_quality == null,
     description: m.description,
     agency: m.agency,
     agency_full: m.agency_full,

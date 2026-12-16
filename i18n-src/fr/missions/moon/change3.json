@@ -6,18 +6,27 @@
   "type": "ALUNISSEUR AUTOMATIQUE + ROVER · RÉALISÉE",
   "first": "Premier alunissage en douceur chinois sur la Lune ; a déployé Yutu, le premier rover lunaire chinois",
   "description": "Chang'e 3 était le premier atterrisseur (la troisième mission) du programme Chang'e de la CNSA et le premier alunissage en douceur réussi sur la Lune depuis le Luna 24 soviétique en 1976 — un écart de 37 ans. La Long March 3B a été lancée sur une trajectoire lunaire directe en décembre 2013, avec une seule correction de trajectoire intermédiaire avant l'insertion en orbite lunaire. L'atterrisseur s'est posé dans la Mer des Pluies le 14 décembre et a déployé le rover Yutu (Jade Rabbit), qui a fonctionné pendant 31 mois malgré une défaillance de mobilité qui a mis fin à sa progression le jour lunaire 2. L'atterrisseur de Chang'e 3 a continué de prendre des images pendant des années par la suite.",
-  "flight_events": [
-    {
-      "met": 14,
+  "events": {
+    "launch": {
+      "label": "LANCEMENT",
+      "note": "Long March 3B depuis Xichang, 2013-12-01."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "Injection trans-lunaire directe sur l'étage supérieur du LM-3B."
+    },
+    "loi": {
+      "label": "INSERTION EN ORBITE LUNAIRE",
+      "note": "Capture en orbite lunaire circulaire de 100 km le 2013-12-06."
+    },
+    "edl-or-oi": {
+      "label": "ATTERRISSAGE",
+      "note": "Posé dans la Mer des Pluies à 13 h 11 UTC le 2013-12-14, après 12 minutes de descente propulsée depuis 15 km et un bref vol stationnaire à 100 m pour choisir un endroit dégagé. Premier alunissage en douceur depuis Luna 24 en 1976 ; la Chine devient le troisième pays à s'y poser."
+    },
+    "arrival": {
       "label": "Opérations de surface du rover Yutu",
       "description": "Yutu (« Lapin de jade ») descend la rampe de l'atterrisseur à 20 h 35 UTC le 2013-12-14, 7 h 24 min après le contact ; le 15 décembre, l'atterrisseur et le rover se photographient mutuellement. Yutu parcourt 114,8 m avant qu'une panne mécanique ne l'immobilise, 42 jours après l'atterrissage ; l'atterrisseur fonctionne encore des années."
     }
-  ],
-  "events": [
-    { "met": 0, "label": "LANCEMENT", "note": "Long March 3B depuis Xichang, 2013-12-01.", "type": "nominal" },
-    { "met": 0.01, "label": "TLI", "note": "Injection trans-lunaire directe sur l'étage supérieur du LM-3B.", "type": "nominal" },
-    { "met": 5, "label": "INSERTION EN ORBITE LUNAIRE", "note": "Capture en orbite lunaire circulaire de 100 km le 2013-12-06.", "type": "nominal" },
-    { "met": 13, "label": "ATTERRISSAGE", "note": "Posé dans la Mer des Pluies à 13 h 11 UTC le 2013-12-14, après 12 minutes de descente propulsée depuis 15 km et un bref vol stationnaire à 100 m pour choisir un endroit dégagé. Premier alunissage en douceur depuis Luna 24 en 1976 ; la Chine devient le troisième pays à s'y poser.", "type": "nominal" }
-  ],
+  },
   "vehicle_stage": "Long March 3B/E avec étage supérieur YZ-1"
 }

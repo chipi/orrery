@@ -6,61 +6,43 @@
   "type": "ATTERRISSAGE AVEC ÉQUIPAGE · PRÉVUE",
   "first": "Premier alunissage en équipage depuis Apollo 17 (1972)",
   "description": "Depuis le changement de plan de la NASA en février 2026, Artemis IV est la mission qui ramène des humains à la surface de la Lune — le premier alunissage en équipage depuis Apollo 17 en 1972, et le premier en équipage près du pôle sud. Le SLS, lors de son dernier vol avec l'étage supérieur provisoire, lance Orion avec quatre astronautes vers la Lune. En orbite lunaire, ils rejoignent un atterrisseur commercial — le Starship de SpaceX ou le Blue Moon de Blue Origin, choisi après les essais d'amarrage d'Artemis III — et deux astronautes descendent vers la région du pôle sud pour environ une semaine de travail en surface, tandis que deux restent à bord d'Orion. Le pôle sud est l'objectif parce que ses cratères en ombre permanente renferment de la glace d'eau, que de futures missions pourraient transformer en eau potable, en oxygène et en ergols. La NASA a identifié neuf régions d'alunissage candidates. Prévu pour début 2028 ; l'équipage n'a pas encore été nommé.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT DU SLS",
-      "note": "Orion est lancé depuis le KSC LC-39B avec un équipage de 4 personnes.",
-      "type": "nominal"
+      "note": "Orion est lancé depuis le KSC LC-39B avec un équipage de 4 personnes."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Injection translunaire.",
-      "type": "nominal"
+      "note": "Injection translunaire."
     },
-    {
-      "met": 4,
-      "label": "ARRIVÉE NRHO",
-      "note": "Orion arrive sur une orbite lunaire haute et rejoint l'atterrisseur qui l'attend.",
-      "type": "nominal"
-    },
-    {
-      "met": 5,
-      "label": "DESCENTE",
-      "note": "Transfert de 2 équipages vers l'atterrisseur ; descente motorisée vers le pôle sud lunaire.",
-      "type": "info"
-    },
-    {
-      "met": 12,
-      "label": "ASCENSION",
-      "note": "L'atterrisseur retourne en orbite lunaire après environ une semaine d'opérations de surface.",
-      "type": "nominal"
-    },
-    {
-      "met": 14,
-      "label": "TEI",
-      "note": "Injection trans-terrestre.",
-      "type": "nominal"
-    },
-    {
-      "met": 18,
-      "label": "AMERRISSAGE",
-      "note": "Orion amerrit dans l'océan Pacifique.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "SLS ICPS (étage cryogénique de propulsion intérimaire)",
-  "flight_events": [
-    {
-      "met": 1.48,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Première correction de trajectoire."
     },
-    {
-      "met": 1.5,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Affinage de la phase d'approche."
+    },
+    "loi": {
+      "label": "ARRIVÉE NRHO",
+      "note": "Orion arrive sur une orbite lunaire haute et rejoint l'atterrisseur qui l'attend."
+    },
+    "descent-start": {
+      "label": "DESCENTE",
+      "note": "Transfert de 2 équipages vers l'atterrisseur ; descente motorisée vers le pôle sud lunaire."
+    },
+    "ascent": {
+      "label": "ASCENSION",
+      "note": "L'atterrisseur retourne en orbite lunaire après environ une semaine d'opérations de surface."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Injection trans-terrestre."
+    },
+    "earth-return": {
+      "label": "AMERRISSAGE",
+      "note": "Orion amerrit dans l'océan Pacifique."
     }
-  ]
+  },
+  "vehicle_stage": "SLS ICPS (étage cryogénique de propulsion intérimaire)"
 }

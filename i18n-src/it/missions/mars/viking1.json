@@ -6,60 +6,47 @@
   "type": "ORBITER · LANDER · COMPLETATA",
   "first": "Primo atterraggio su Marte pienamente riuscito; prime ricerche scientifiche di lunga durata in superficie",
   "description": "La missione che ci ha dato il primo sguardo prolungato alla superficie marziana. Il lander di Viking 1 ha operato per 6 anni e 4 mesi a Chryse Planitia — conducendo esperimenti biologici progettati per rilevare la vita (risultati ambigui; un esperimento ha prodotto un segnale positivo ancora dibattuto decenni dopo), misurando il meteo, restituendo immagini panoramiche e analizzando la composizione del suolo. Insieme, gli orbiter Viking hanno mappato il 97% di Marte con una risoluzione di ~300 m e hanno aiutato a individuare i siti di atterraggio per missioni ancora lontane decenni.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Titan IIIE-Centaur da Cape Canaveral LC-41.",
-      "type": "nominal"
+      "note": "Titan IIIE-Centaur da Cape Canaveral LC-41."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primo correttore di traiettoria.",
-      "type": "nominal"
+      "note": "Primo correttore di traiettoria."
     },
-    {
-      "met": 304,
-      "label": "INSERIMENTO IN ORBITA MARZIANA",
-      "note": "L'orbiter si inserisce in orbita marziana; il lander rimane agganciato per il sopralluogo del sito.",
-      "type": "nominal"
-    },
-    {
-      "met": 334.87,
-      "label": "SEPARAZIONE DEL LANDER",
-      "note": "Il lander si stacca per la discesa a Chryse Planitia.",
-      "type": "nominal"
-    },
-    {
-      "met": 335,
-      "label": "ATTERRAGGIO",
-      "note": "Il lander tocca il suolo il 1976-07-20, esattamente 7 anni dopo l'Apollo 11.",
-      "type": "nominal"
-    },
-    {
-      "met": 335.1,
-      "label": "PRIMO PANORAMA",
-      "note": "Prime immagini ad alta risoluzione della superficie restituite.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "stadio superiore Centaur D-1T",
-  "flight_events": [
-    {
-      "met": 69.92,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 124.64,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 200,
+    "tcm-4": {
       "label": "TCM-4 — ultima prima dell'inserimento in orbita marziana",
       "description": "Affinamento del puntamento nella fase di avvicinamento."
+    },
+    "arrival": {
+      "label": "INSERIMENTO IN ORBITA MARZIANA",
+      "note": "L'orbiter si inserisce in orbita marziana; il lander rimane agganciato per il sopralluogo del sito."
+    },
+    "lander-separation": {
+      "label": "SEPARAZIONE DEL LANDER",
+      "note": "Il lander si stacca per la discesa a Chryse Planitia."
+    },
+    "edl-or-oi": {
+      "label": "ATTERRAGGIO",
+      "note": "Il lander tocca il suolo il 1976-07-20, esattamente 7 anni dopo l'Apollo 11."
+    },
+    "first-panorama": {
+      "label": "PRIMO PANORAMA",
+      "note": "Prime immagini ad alta risoluzione della superficie restituite."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione trans-marziana",
+      "description": "L'accensione dello stadio superiore Centaur invia Viking 1 in un trasferimento di 10 mesi verso Marte."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore Centaur D-1T"
 }

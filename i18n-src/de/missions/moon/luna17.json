@@ -6,54 +6,39 @@
   "type": "ROVER · GEFLOGEN",
   "first": "Erster teleoperierter Rover, der auf einer anderen Welt operiert",
   "description": "Die ersten Räder auf dem Mond – gesteuert von einem Kontrollraum auf der Krim. Lunokhod 1 war eine 756 kg schwere Druckwanne, die auf acht unabhängig voneinander angetriebenen Rädern montiert war und von einem fünfköpfigen Team in Echtzeit über eine Lichtgeschwindigkeitsverzögerung von 2,5 Sekunden gesteuert wurde. Es legte an 11 Mondtagen (322 Erdentage) 10,5 km zurück, fotografierte mehr als 20.000 Szenen und funktionierte lange über seine 90-tägige Lebensdauer hinaus. In den 1970er-Jahren in Vergessenheit geraten, wurde es 2010 wieder gefunden, als der Lunar Reconnaissance Orbiter der NASA es dort entdeckte, wo es aufgehört hatte.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Proton-K mit Blok-D-Oberstufe aus Baikonur.",
-      "type": "nominal"
+      "note": "Proton-K mit Blok-D-Oberstufe aus Baikonur."
     },
-    {
-      "met": 5,
-      "label": "LOI",
-      "note": "Einschwenken in die Mondumlaufbahn; Orbitalkorrekturen der Abstiegsinklination.",
-      "type": "nominal"
-    },
-    {
-      "met": 7,
-      "label": "LANDUNG",
-      "note": "Sanfte Landung bei Mare Imbrium 17.11.1970.",
-      "type": "nominal"
-    },
-    {
-      "met": 7.005,
-      "label": "ROVER IM EINSATZ",
-      "note": "Lunokhod 1 rollt Rampen hinunter auf die Mondoberfläche.",
-      "type": "info"
-    },
-    {
-      "met": 329,
-      "label": "ENDGÜLTIGER KONTAKT",
-      "note": "Letzte Kommandositzung 14.09.1971; Rover in kalter Mondnacht konserviert.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Oberstufe Blok-D",
-  "flight_events": [
-    {
-      "met": 0.1,
+    "tli-or-tmi": {
       "label": "Einschuss Richtung Mond",
       "description": "Die Zündung der Oberstufe Blok D bringt Luna 17 auf die Bahn zum Mond."
     },
-    {
-      "met": 1.5,
+    "tcm-1": {
       "label": "Kurskorrektur Nr. 1",
       "description": "Erste Feinkorrektur der Bahn."
     },
-    {
-      "met": 4,
+    "tcm-2": {
       "label": "Kurskorrektur Nr. 2",
       "description": "Feinkorrektur in der Anflugphase."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Einschwenken in die Mondumlaufbahn; Orbitalkorrekturen der Abstiegsinklination."
+    },
+    "edl-or-oi": {
+      "label": "LANDUNG",
+      "note": "Sanfte Landung bei Mare Imbrium 17.11.1970."
+    },
+    "rover-deployed": {
+      "label": "ROVER IM EINSATZ",
+      "note": "Lunokhod 1 rollt Rampen hinunter auf die Mondoberfläche."
+    },
+    "final-contact": {
+      "label": "ENDGÜLTIGER KONTAKT",
+      "note": "Letzte Kommandositzung 14.09.1971; Rover in kalter Mondnacht konserviert."
     }
-  ]
+  },
+  "vehicle_stage": "Oberstufe Blok-D"
 }

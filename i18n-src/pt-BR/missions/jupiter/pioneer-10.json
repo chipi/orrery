@@ -7,31 +7,23 @@
   "first": "Primeira nave a atravessar o cinturão de asteroides e a sobrevoar Júpiter (04-12-1973)",
   "dispatch": "O Pioneer 10 foi primeiro, adentrando dois perigos que ninguém havia medido. Nenhuma espaçonave tinha cruzado o cinturão de asteroides — considerado uma galeria de tiro de detritos — ou sobrevivido à radiação de Júpiter, tida como letal para componentes eletrônicos. O Pioneer 10 fez as duas coisas: cruzou o cinturão ileso (o cinturão, descobriu-se, é majoritariamente vazio), chegou a Júpiter em dezembro de 1973 como a primeira espaçonave a fazê-lo, e retornou as primeiras imagens próximas do planeta gigante. Então se tornou o primeiro objeto feito pelo homem direcionado para fora do sistema solar de vez. Seu valor foi a prova — ele transformou os perigos desconhecidos no caminho para os planetas exteriores em perigos conhecidos, para que as Voyagers pudessem ser construídas para enfrentá-los.",
   "description": "Pioneer 10 foi a desbravadora — primeira a atravessar o cinturão de asteroides (que depois descobrimos ser muito menos perigoso do que previsto), primeira a fotografar Júpiter em close-up, primeira a alcançar uma distância heliocêntrica maior que o periélio de Plutão (1983). Carrega a placa Pioneer projetada por Carl Sagan, Frank Drake e Linda Salzman Sagan — a primeira mensagem interestelar deliberada da humanidade. Último contato bem-sucedido em 2003-01-23 a partir de ~80 au; a sonda agora flutua em direção à constelação Taurus, com um encontro próximo a Aldebarã em aproximadamente dois milhões de anos.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Atlas-Centaur eleva a Pioneer 10 em ascensão direta a Júpiter.",
-      "type": "nominal"
+      "note": "Atlas-Centaur eleva a Pioneer 10 em ascensão direta a Júpiter."
     },
-    {
-      "met": 641,
-      "label": "MAIOR APROXIMAÇÃO DE JÚPITER",
-      "note": "Sobrevoo a ~132.000 km — primeiras imagens próximas do planeta.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "terceiro estágio TE-364-4 (Star-37E)",
-  "flight_events": [
-    {
-      "met": 134.4243,
+    "milestone-1": {
       "label": "Cinturão de asteroides — a primeira travessia",
       "description": "1972-07-15. A Pioneer 10 entrou no cinturão principal de asteroides, a primeira nave a fazê-lo. Ninguém sabia se uma nave poderia atravessá-lo sem ser atingida; a Pioneer 10 saiu ilesa em 1973-02-15."
     },
-    {
-      "met": 4119.4243,
+    "flyby": {
+      "label": "MAIOR APROXIMAÇÃO DE JÚPITER",
+      "note": "Sobrevoo a ~132.000 km — primeiras imagens próximas do planeta."
+    },
+    "milestone-2": {
       "label": "Além dos planetas — passada a órbita de Netuno",
       "description": "1983-06-13. A Pioneer 10 cruzou a órbita de Netuno, o primeiro objeto feito pelo ser humano a ir além de Netuno. Plutão estava então dentro da órbita de Netuno, de modo que nenhum planeta ficava mais longe."
     }
-  ]
+  },
+  "vehicle_stage": "terceiro estágio TE-364-4 (Star-37E)"
 }

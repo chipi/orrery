@@ -7,46 +7,35 @@
   "first": "Einzige Raumsonde, die Uranus und Neptun besucht hat; Grand Tour zu vier Riesenplaneten",
   "dispatch": "Voyager 2 flog die Tour, die vielleicht nie wieder geflogen wird. Sechzehn Tage vor ihrem Zwilling auf einem langsameren, längeren Bogen gestartet, ist sie das einzige Raumfahrzeug, das jemals Uranus und Neptun besucht hat — zwei Welten, die Jahrzehnte später fast ausschließlich aus den wenigen Stunden bekannt bleiben, die sie im Vorbeiflug an jedem der beiden verbrachte. Sie fand einen Planeten, der auf der Seite liegt, die schnellsten Winde im Sonnensystem und einen gefrorenen Mond, der Geysire ins All schleudert, und dann überquerte auch sie 2018 die Grenze zum interstellaren Raum. Jeder ernsthafte Plan zur Rückkehr zu den Eisriesen stützt sich noch immer auf das, was dieses einzelne Raumfahrzeug auf seinem Weg nach draußen gesehen hat.",
   "description": "Voyager 2, der Zwilling, der weitermachte, als die Budgets knapper wurden, führte die Grand Tour von Jupiter und Saturn bis hin zu Uranus und Neptun durch – immer noch die einzigen Nahaufnahmen, die wir von den Eisriesen haben. Bei seiner Begegnung mit Neptun im Jahr 1989 wurden der Große Dunkle Fleck und die Geysire von Triton entdeckt. Heute segeln beide Voyagers im interstellaren Raum mit einer goldenen Schallplatte als Visitenkarte der Menschheit. Orrery listet Neptun als Katalogziel auf; der eigentliche Weg beruhte auf mehreren Schwerkraftunterstützungen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Titan IIIE bringt Voyager 2 von Cape Canaveral auf eine Grand-Tour-Flugbahn.",
-      "type": "nominal"
+      "note": "Titan IIIE bringt Voyager 2 von Cape Canaveral auf eine Grand-Tour-Flugbahn."
     },
-    {
-      "met": 4388,
-      "label": "NÄCHSTE ANNÄHERUNG AN NEPTUN",
-      "note": "Vorbeiflug von Neptun und dem großen Mond Triton; letzte Planetenbegegnung der Grand Tour.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Centaur + TE-364-4 (Star-37E)",
-  "flight_events": [
-    {
-      "met": 688,
+    "flyby-1": {
       "label": "Jupiter — Swing-by",
       "description": "Größte Annäherung 721.670 km am 1979-07-09. Entdeckt Europas glatte Wassereisoberfläche und liefert die ersten detaillierten Bilder der hellen und dunklen Gebiete von Ganymed; bestätigt die Vulkanbeobachtungen von Voyager 1 auf Io. Jupiters Schwerkraft biegt die Bahn nach außen zum Saturn, den die Sonde 26 Monate später erreicht — der erste von drei planetaren Swing-bys der Mission."
     },
-    {
-      "met": 1467,
+    "flyby-2": {
       "label": "Saturn — Swing-by",
       "description": "Größte Annäherung 101.000 km am 1981-08-26. Liefert die bis dahin detailliertesten Bilder der Saturnringe (Speichen, geflochtener F-Ring) und zeigt die Grundzüge der chaotischen Rotation von Hyperion. Die Geometrie der Begegnung musste durch den schmalen Korridor zwischen Uranus und dem tiefen Süden der Ekliptik führen — der einzige Weg, auf dem beide Eisriesen erreichbar blieben."
     },
-    {
-      "met": 3079,
+    "flyby-3": {
       "label": "Uranus — Swing-by",
       "description": "Größte Annäherung 81.500 km am 1986-01-24 — bis heute der einzige Besuch einer Sonde bei Uranus. Zeigt die extreme Achsneigung des Planeten von 98°, 10 neue Monde und ein geneigtes Magnetfeld. Voyager 2 durchquert die Ringebene mit 14,5 km/s; der Swing-by muss die Bahn danach um etwa 50° biegen, um Neptun drei Jahre später zu erreichen."
     },
-    {
-      "met": 4387.7682,
+    "flyby-4": {
+      "label": "NÄCHSTE ANNÄHERUNG AN NEPTUN",
+      "note": "Vorbeiflug von Neptun und dem großen Mond Triton; letzte Planetenbegegnung der Grand Tour."
+    },
+    "flyby-5": {
       "label": "Triton — Vorbeiflug",
       "description": "1989-08-25, etwa fünf Stunden nach Neptun, in etwa 40.000 km Abstand vom größten Neptunmond. Triton hatte die niedrigste Oberflächentemperatur aller natürlichen Körper, die Voyager beobachtete, -235 °C, eine junge Oberfläche und aktive Geysire, die Material himmelwärts schleuderten."
     },
-    {
-      "met": 15051.896,
+    "milestone": {
       "label": "Heliopause — in den interstellaren Raum",
       "description": "2018-11-05. Voyager 2 überquerte den äußeren Rand der Heliosphäre, als zweites menschengemachtes Objekt, das den Raum zwischen den Sternen erreichte."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur + TE-364-4 (Star-37E)"
 }

@@ -6,41 +6,31 @@
   "type": "ORBITER · COMPLETATA",
   "first": "Prima missione in orbita attorno a due corpi extraterrestri: Vesta, poi Cerere",
   "description": "Dawn ha dimostrato la propulsione ionica su scala planetaria: si è portata sulla stessa orbita della massiccia Vesta, poi è ripartita ed è scesa a spirale sul pianeta nano Cerere, l’oggetto più grande nella fascia degli asteroidi. I punti luminosi nel cratere Occator divennero uno dei misteri iconici della missione, in seguito legati alle eruzioni di salamoia provenienti da un serbatoio profondo. Questa voce di catalogo utilizza Cerere come destinazione principale; Vesta è trattata nella narrazione sopra.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Delta II solleva Dawn verso Vesta e Cerere su un'autostrada a spirale a bassa spinta.",
-      "type": "nominal"
+      "note": "Delta II solleva Dawn verso Vesta e Cerere su un'autostrada a spirale a bassa spinta."
     },
-    {
-      "met": 2717,
-      "label": "CATTURA DI CERERE",
-      "note": "I motori ionici frenano Dawn portandola in orbita attorno a Cerere; inizia la campagna di mappatura.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Delta II Star-48B (terzo stadio)",
-  "flight_events": [
-    {
-      "met": 510,
+    "flyby": {
       "label": "Marte — fionda gravitazionale",
       "description": "Massimo avvicinamento di 542 km il 2009-02-18. La fionda di Marte ha aggiunto circa 2,6 km/s, abbastanza per raggiungere l'asteroide Vesta dopo altri due anni di spirale a propulsione ionica. Senza di essa Dawn avrebbe avuto bisogno del doppio di propellente o del doppio del tempo di crociera."
     },
-    {
-      "met": 1388,
+    "arrival-1": {
       "label": "Inserimento in orbita attorno a Vesta",
       "description": "Cattura in orbita attorno a Vesta il 2011-07-16 grazie alla spinta ionica continua: non è servita alcuna accensione chimica di inserimento, perché la spinta ionica ha gestito l'avvicinamento graduale. Dawn ha trascorso 14 mesi in orbita, ha mappato questo protopianeta differenziato di 530 km di diametro e ha confermato che il bacino d'impatto Rheasilvia, al polo sud, è l'origine delle meteoriti HED che arrivano sulla Terra."
     },
-    {
-      "met": 1805,
-      "label": "Partenza da Vesta — spirale ionica verso Cerere",
+    "tli-or-tmi": {
+      "label": "Partenza da Vesta — spirale a spinta ionica verso Cerere",
       "description": "Partenza da Vesta il 2012-09-05. I motori ionici hanno allargato la spirale verso l'esterno per 2,5 anni in direzione di Cerere: il primo trasferimento interplanetario tra due corpi compiuto con spinta bassa e continua. La traiettoria ha consumato circa 112 kg di xeno."
     },
-    {
-      "met": 2717.53,
+    "arrival-2": {
+      "label": "CATTURA DI CERERE",
+      "note": "I motori ionici frenano Dawn portandola in orbita attorno a Cerere; inizia la campagna di mappatura."
+    },
+    "edl-or-oi": {
       "label": "Inserimento in orbita attorno a Cerere",
       "description": "Cattura in orbita attorno a Cerere il 2015-03-06: la prima sonda in orbita attorno a un pianeta nano e la prima in orbita attorno a due corpi extraterrestri. Nel 2018 è scesa a spirale fino a un'orbita di mappatura bassa a 35 km. Il 2018-10-31 ha esaurito l'idrazina per il controllo d'assetto; la sonda resta in un'orbita stabile attorno a Cerere, monumento planetario protetto a lungo termine dalle regole di protezione planetaria."
     }
-  ]
+  },
+  "vehicle_stage": "Delta II Star-48B (terzo stadio)"
 }

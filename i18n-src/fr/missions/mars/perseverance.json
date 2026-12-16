@@ -7,71 +7,51 @@
   "first": "Premier hélicoptère sur une autre planète (Ingenuity) ; premier stockage d'échantillons sur Mars",
   "dispatch": "Perseverance est allé sur Mars chercher les morts. Posé en 2021 au fond du cratère Jezero — un bassin qui abrite le delta d'une rivière ayant alimenté un lac il y a des milliards d'années, exactement le genre d'endroit où la vie aurait laissé des traces — c'est le premier rover conçu spécifiquement pour rechercher des signes de vie ancienne, et pour faire ce qu'aucune mission n'avait fait : sceller de la roche martienne dans des tubes et les mettre de côté pour qu'un futur engin spatial les rapporte sur Terre. Il a aussi livré Ingenuity, le petit hélicoptère qui a réalisé le premier vol propulsé sur une autre planète. Si les échantillons qu'il met en dépôt sont un jour rapportés, ils seront les premiers fragments de la surface d'une autre planète ramenés sur Terre.",
   "description": "Perseverance est la mission de surface martienne la plus ambitieuse jamais envoyée. Le rover a stocké des échantillons dans des tubes destinés à Mars Sample Return, mais la NASA et l'ESA ont annulé cette mission en 2026 : aucune mission de récupération n'est prévue pour ces tubes. Ingenuity, le premier hélicoptère sur une autre planète, a volé lors de 72 missions avant de se retirer avec des rotors endommagés en janvier 2024 — prouvant que le vol contrôlé est possible dans la fine atmosphère de Mars. MOXIE, un démonstrateur d'oxygène à partir de CO2, a produit le premier oxygène fabriqué localement sur une autre planète, une répétition générale pour les missions martiennes habitées.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Atlas V 541 depuis Cap Canaveral SLC-41 — même classe de véhicule que Curiosity.",
-      "type": "nominal"
+      "note": "Atlas V 541 depuis Cap Canaveral SLC-41 — même classe de véhicule que Curiosity."
     },
-    {
-      "met": 0.005,
+    "tli-or-tmi": {
       "label": "ALLUMAGE D'INJECTION VERS MARS",
-      "note": "Injection vers Mars.",
-      "type": "nominal"
+      "note": "Injection vers Mars."
     },
-    {
-      "met": 15,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Première correction de trajectoire.",
-      "type": "nominal"
+      "note": "Première correction de trajectoire."
     },
-    {
-      "met": 203,
-      "label": "EDL",
-      "note": "La grue volante dépose le rover dans le cratère Jezero le 2021-02-18 — site d'un ancien delta fluvial.",
-      "type": "nominal"
-    },
-    {
-      "met": 203.01,
-      "label": "ATTERRISSAGE",
-      "note": "Perseverance se pose à Jezero à 20:55 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 271,
-      "label": "PREMIER VOL D'INGENUITY",
-      "note": "Premier vol motorisé contrôlé sur une autre planète — 39,1 secondes à 3 m d'altitude.",
-      "type": "info"
-    },
-    {
-      "met": 1278,
-      "label": "INGENUITY RETIRÉ",
-      "note": "Pale du rotor endommagée lors du 72e vol le 2024-01-18 ; hélicoptère cloué au sol, reconverti en station météorologique et de données fixe, qui stocke des relevés en vue d'une récupération ultérieure.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "étage supérieur Centaur (Atlas V 541)",
-  "flight_events": [
-    {
-      "met": 40.6,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 60,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 140,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "Ajustement de la phase d'approche."
     },
-    {
-      "met": 180,
+    "tcm-5": {
       "label": "TCM-5 — dernier allumage avant l'EDL",
       "description": "Resserre la visée d'approche de l'ellipse d'EDL de Jezero."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "La grue volante dépose le rover dans le cratère Jezero le 2021-02-18 — site d'un ancien delta fluvial."
+    },
+    "edl-or-oi": {
+      "label": "ATTERRISSAGE",
+      "note": "Perseverance se pose à Jezero à 20:55 UTC."
+    },
+    "ingenuity-first-flight": {
+      "label": "PREMIER VOL D'INGENUITY",
+      "note": "Premier vol motorisé contrôlé sur une autre planète — 39,1 secondes à 3 m d'altitude."
+    },
+    "ingenuity-retired": {
+      "label": "INGENUITY RETIRÉ",
+      "note": "Pale du rotor endommagée lors du 72e vol le 2024-01-18 ; hélicoptère cloué au sol, reconverti en station météorologique et de données fixe, qui stocke des relevés en vue d'une récupération ultérieure."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur Centaur (Atlas V 541)"
 }

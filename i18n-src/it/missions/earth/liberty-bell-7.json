@@ -10,30 +10,22 @@
   "first": "Secondo volo suborbitale americano; un guasto al portello causò la perdita della capsula (recuperata nel 1999)",
   "dispatch": "La Liberty Bell 7 volò alla perfezione ed è ricordata per i trenta secondi dopo che aveva smesso di volare. Il balzo suborbitale di Gus Grissom ripeté quello di Shepard — la prova che il primo volo non era stato un caso fortunato — ma sull'acqua il nuovo portello esplosivo scattò da solo, la capsula si allagò e affondò sul fondo dell'Atlantico mentre Grissom rischiava di annegare nella tuta che si riempiva d'acqua. Se avesse urtato l'innesco o se questo fosse scattato da solo fu oggetto di discussione per il resto della sua vita e non fu mai chiarito. La vera lezione del volo era più discreta e più utile: la parte più pericolosa di un volo spaziale non è sempre il volo spaziale.",
   "description": "Il volo suborbitale di 15 minuti di Gus Grissom — secondo americano nello spazio, primo volo Mercury con un portello di fuga esplosivo. Dopo l'ammaraggio il portello si è azionato prematuramente, la capsula si è allagata e la Liberty Bell 7 è affondata in 4900 m d'acqua; Grissom è riuscito a mettersi in salvo, ma la sua tuta ha imbarcato acqua e per poco non è annegato mentre l'elicottero lo recuperava. La causa dell'azionamento del portello rimase controversa per decenni; Grissom sostenne di non aver urtato il percussore. Recuperata il 1999-07-20 da una spedizione di Oceaneering e Discovery Channel, restaurata e oggi esposta al Kansas Cosmosphere & Space Center di Hutchinson (Kansas). Il libro di Tom Wolfe e il film del 1983 The Right Stuff hanno drammatizzato questo volo e la controversia sul portello.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "MR-4 da Cape Canaveral LC-5 1961-07-21 12:20 UTC.",
-      "type": "nominal"
+      "note": "MR-4 da Cape Canaveral LC-5 1961-07-21 12:20 UTC."
     },
-    {
-      "met": 0.00366,
+    "apogee": {
       "label": "APOGEO",
-      "note": "Apogeo di 190 km circa 5 minuti dopo il decollo; circa 5 minuti di assenza di peso.",
-      "type": "info"
+      "note": "Apogeo di 190 km circa 5 minuti dopo il decollo; circa 5 minuti di assenza di peso."
     },
-    {
-      "met": 0.0108,
+    "splashdown": {
       "label": "AMMARAGGIO",
-      "note": "Oceano Atlantico, a 486 km dal sito di lancio lungo la traiettoria. Il portello è saltato in anticipo (la causa è ancora oggetto di controversia); la capsula si è riempita d'acqua ed è affondata. Grissom si è salvato ed è stato recuperato dalla USS Randolph.",
-      "type": "warning"
+      "note": "Oceano Atlantico, a 486 km dal sito di lancio lungo la traiettoria. Il portello è saltato in anticipo (la causa è ancora oggetto di controversia); la capsula si è riempita d'acqua ed è affondata. Grissom si è salvato ed è stato recuperato dalla USS Randolph."
     },
-    {
-      "met": 13878,
+    "capsule-recovery": {
       "label": "RECUPERO DELLA CAPSULA",
-      "note": "Liberty Bell 7 sollevata da 4900 m di profondità da Oceaneering International, 1999-07-20.",
-      "type": "info"
+      "note": "Liberty Bell 7 sollevata da 4900 m di profondità da Oceaneering International, 1999-07-20."
     }
-  ]
+  }
 }

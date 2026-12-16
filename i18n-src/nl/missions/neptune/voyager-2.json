@@ -7,46 +7,35 @@
   "first": "Enige ruimtevaartuig dat Uranus en Neptunus bezocht; Grand Tour van vier reuzenplaneten",
   "dispatch": "Voyager 2 vloog de tour die misschien nooit meer gevlogen zal worden. Gelanceerd zestien dagen vóór zijn tweelingbroer op een langzamere, langere boog, is het het enige ruimtevaartuig ooit dat Uranus en Neptunus heeft bezocht — twee werelden die tientallen jaren later nog steeds bijna volledig bekend zijn uit de paar uur waarin het langs elk van beide raasde. Het vond een planeet die op zijn kant lag, de snelste winden van het zonnestelsel en een bevroren maan die geisers de ruimte in spoot, en daarna stak ook Voyager 2 de grens over naar de interstellaire ruimte, in 2018. Elk serieus plan om terug te keren naar de ijsreuzen steunt nog steeds op wat dit ene ruimtevaartuig zag op zijn weg naar buiten.",
   "description": "De tweeling die bleef doorgaan toen de budgetten krapper werden, Voyager 2 droeg de Grand Tour van Jupiter en Saturnus uit naar Uranus en Neptunus — nog steeds de enige close-up beelden die we hebben van de ijsreuzen. Zijn Neptunus-ontmoeting in 1989 onthulde de Great Dark Spot en Tritons geisers. Vandaag de dag zeilen beide Voyagers in de interstellaire ruimte met een gouden plaat als visitekaartje van de mensheid. Orrery vermeldt Neptunus als de catalogus-bestemming; het echte pad steunde op meerdere zwaartekrachtassists.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Titan IIIE lanceert Voyager 2 vanaf Cape Canaveral op een Grand Tour-traject.",
-      "type": "nominal"
+      "note": "Titan IIIE lanceert Voyager 2 vanaf Cape Canaveral op een Grand Tour-traject."
     },
-    {
-      "met": 4388,
-      "label": "NEPTUNUS DICHTSTE BENADERING",
-      "note": "Flyby van Neptunus en grote maan Triton; laatste planetaire ontmoeting van de Grand Tour.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Centaur + TE-364-4 (Star-37E)",
-  "flight_events": [
-    {
-      "met": 688,
+    "flyby-1": {
       "label": "Jupiter — zwaartekrachtassist",
       "description": "Dichtste nadering 721.670 km op 1979-07-09. Ontdekt het gladde waterijsoppervlak van Europa en maakt de eerste gedetailleerde beelden van de lichte en donkere gebieden op Ganymedes; bevestigt de vulkaanwaarnemingen van Voyager 1 op Io. De zwaartekracht van Jupiter buigt het traject naar buiten af, richting Saturnus, dat 26 maanden later wordt bereikt — de eerste van drie planetaire assists van de missie."
     },
-    {
-      "met": 1467,
+    "flyby-2": {
       "label": "Saturnus — zwaartekrachtassist",
       "description": "Dichtste nadering 101.000 km op 1981-08-26. Levert de meest gedetailleerde beelden van de ringen van Saturnus tot dan toe (spaken, gevlochten F-ring) en toont de grote lijnen van de chaotische rotatie van Hyperion. De geometrie van de ontmoeting moest door de smalle doorgang tussen Uranus en het diepe zuiden van de ecliptica — de enige route waarop beide ijsreuzen bereikbaar bleven."
     },
-    {
-      "met": 3079,
+    "flyby-3": {
       "label": "Uranus — zwaartekrachtassist",
       "description": "Dichtste nadering 81.500 km op 1986-01-24 — tot nu toe het enige bezoek van een ruimtesonde aan Uranus. Onthult de extreme ashelling van 98°, 10 nieuwe manen en een scheefstaand magnetisch veld. Voyager 2 kruist het ringvlak met 14,5 km/s; de katapult moet het traject daarna ongeveer 50° afbuigen om Neptunus drie jaar later te bereiken."
     },
-    {
-      "met": 4387.7682,
+    "flyby-4": {
+      "label": "NEPTUNUS DICHTSTE BENADERING",
+      "note": "Flyby van Neptunus en grote maan Triton; laatste planetaire ontmoeting van de Grand Tour."
+    },
+    "flyby-5": {
       "label": "Triton — voorbijvlucht",
       "description": "1989-08-25, ongeveer vijf uur na Neptunus, op ongeveer 40.000 km van de grootste maan van Neptunus. Triton had de laagste oppervlaktetemperatuur van alle natuurlijke lichamen die Voyager waarnam, -235 °C, een jong oppervlak en actieve geisers die materiaal de lucht in spoten."
     },
-    {
-      "met": 15051.896,
+    "milestone": {
       "label": "Heliopauze — de interstellaire ruimte in",
       "description": "2018-11-05. Voyager 2 kruiste de buitenrand van de heliosfeer, het tweede door mensen gemaakte object dat de ruimte tussen de sterren bereikte."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur + TE-364-4 (Star-37E)"
 }

@@ -6,41 +6,31 @@
   "type": "ORBITER · GEVLOGEN",
   "first": "Eerste missie die in een baan om twee buitenaardse lichamen draaide — Vesta, daarna Ceres",
   "description": "Dawn bewees ionvoortstuwing op planetaire schaal: het bracht zich in dezelfde baan als de massieve Vesta, vertrok weer en spiraalde omlaag naar de dwergplaneet Ceres — het grootste object in de planetoïdengordel. Heldere vlekken in de Occator-krater werden een van de iconische mysteries van de missie, later gekoppeld aan zoute uitbarstingen vanuit een diep reservoir. Deze cataloguspost gebruikt Ceres als de primaire bestemming; Vesta wordt behandeld in het verhaal hierboven.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Een Delta II lanceert Dawn richting Vesta en Ceres, op een spiraalvormige snelweg met lage stuwkracht.",
-      "type": "nominal"
+      "note": "Een Delta II lanceert Dawn richting Vesta en Ceres, op een spiraalvormige snelweg met lage stuwkracht."
     },
-    {
-      "met": 2717,
-      "label": "CERES-VANGST",
-      "note": "Ionenmotoren remmen Dawn af tot een baan om Ceres; de karteringscampagne begint.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Delta II Star-48B (derde trap)",
-  "flight_events": [
-    {
-      "met": 510,
+    "flyby": {
       "label": "Mars — zwaartekrachtassist",
       "description": "Dichtste nadering 542 km op 2009-02-18. De assist van Mars leverde ongeveer 2,6 km/s op — genoeg om na nog twee jaar spiraleren op ionenstuwing de planetoïde Vesta te bereiken. Zonder die assist had Dawn twee keer zoveel stuwstof of twee keer zoveel reistijd nodig gehad."
     },
-    {
-      "met": 1388,
+    "arrival-1": {
       "label": "Intrede in een baan om Vesta",
-      "description": "Ingevangen in een baan om Vesta op 2011-07-16 door voortdurende ionenstuwing — een chemische intredebrandstap was niet nodig, omdat de ionenstuwing de geleidelijke nadering verzorgde. Dawn bracht 14 maanden in een baan om Vesta door, bracht deze gedifferentieerde protoplaneet van 530 km doorsnede in kaart en bevestigde dat het inslagbekken Rheasilvia bij de zuidpool de bron is van de HED-meteorieten die de aarde bereiken."
+      "description": "Ingevangen in een baan om Vesta op 2011-07-16 door voortdurende ionenstuwing — een chemische baaninsertie-ontsteking was niet nodig, omdat de ionenstuwing de geleidelijke nadering verzorgde. Dawn bracht 14 maanden in een baan om Vesta door, bracht deze gedifferentieerde protoplaneet van 530 km doorsnede in kaart en bevestigde dat het inslagbekken Rheasilvia bij de zuidpool de bron is van de HED-meteorieten die de aarde bereiken."
     },
-    {
-      "met": 1805,
+    "tli-or-tmi": {
       "label": "Vertrek van Vesta — ionenspiraal naar Ceres",
       "description": "Vertrek van Vesta op 2012-09-05. De ionenmotoren verwijdden de spiraal 2,5 jaar lang naar buiten, richting Ceres — de eerste interplanetaire overdracht tussen twee hemellichamen met voortdurende lage stuwkracht. Het traject verbruikte ongeveer 112 kg xenon."
     },
-    {
-      "met": 2717.53,
+    "arrival-2": {
+      "label": "CERES-VANGST",
+      "note": "Ionenmotoren remmen Dawn af tot een baan om Ceres; de karteringscampagne begint."
+    },
+    "edl-or-oi": {
       "label": "Intrede in een baan om Ceres",
       "description": "Ingevangen in een baan om Ceres op 2015-03-06 — de eerste ruimtesonde in een baan om een dwergplaneet en de eerste die om twee buitenaardse hemellichamen draaide. Daalde tegen 2018 in een spiraal af naar een lage karteringsbaan op 35 km hoogte. Op 2018-10-31 raakte de hydrazine voor de standregeling op; de sonde blijft in een stabiele baan om Ceres, een volgens de regels van planetaire bescherming langdurig beschermd planetair monument."
     }
-  ]
+  },
+  "vehicle_stage": "Delta II Star-48B (derde trap)"
 }

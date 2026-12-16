@@ -6,53 +6,47 @@
   "type": "轨道器 · 运行中",
   "first": "首个阿拉伯行星际探测任务",
   "description": "阿联酋火星任务——Al Amal（“希望”）——构想于2014年，为纪念2021年阿联酋联邦成立50周年。MBRSC团队与科罗拉多大学、亚利桑那州立大学和加州大学伯克利分校合作设计并集成该航天器，但航天器由他们自己建造。科学轨道（周期55小时，约20,000 km × 43,000 km）覆盖所有经度和一天中的所有时段，能够捕捉到其他火星轨道器无法分辨的天气模式。该任务一次成功，使阿联酋成为抵达火星的第五个航天机构。",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "发射",
-      "note": "H-IIA 202从种子岛发射——Mitsubishi Heavy Industries提供发射服务。",
-      "type": "nominal"
+      "note": "H-IIA 202从种子岛发射——Mitsubishi Heavy Industries提供发射服务。"
     },
-    {
-      "met": 25,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "第一次中途修正。",
-      "type": "nominal"
+      "note": "第一次中途修正。"
     },
-    {
-      "met": 205,
-      "label": "火星轨道插入",
-      "note": "27分钟推进器点火将Hope捕获进入火星轨道，时间为2021-02-09。",
-      "type": "nominal"
-    },
-    {
-      "met": 250,
-      "label": "科学轨道",
-      "note": "微调机动将Hope置于其55小时科学轨道。",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "H-IIA 第二级",
-  "flight_events": [
-    {
-      "met": 41,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "巡航中途精修。"
     },
-    {
-      "met": 71.75,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "巡航中途精修。"
     },
-    {
-      "met": 100,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "接近阶段调整。"
     },
-    {
-      "met": 102.5,
+    "tcm-5": {
       "label": "TCM-5——进入火星轨道前最后一次",
       "description": "收紧进入火星轨道的接近瞄准。"
+    },
+    "arrival": {
+      "label": "火星轨道插入",
+      "note": "27分钟推进器点火将Hope捕获进入火星轨道，时间为2021-02-09。"
+    },
+    "science-orbit": {
+      "label": "科学轨道",
+      "note": "微调机动将Hope置于其55小时科学轨道。"
+    },
+    "tli-or-tmi": {
+      "label": "奔火点火",
+      "description": "H-IIA二级火箭将“希望号”送上为期7个月的火星转移轨道。"
+    },
+    "edl-or-oi": {
+      "label": "火星轨道制动捕获",
+      "description": "2021年2月9日，27分钟的主发动机点火将“希望号”捕获至初始的40小时捕获轨道；约20,000 × 43,000公里的科学轨道则是之后才实现的。“希望号”是首个从高空55小时轨道研究火星低层大气、天气和沙尘暴的火星探测任务——这一有利视角与其共处火星系统的低轨道科学任务（MAVEN、TGO）形成互补。"
     }
-  ]
+  },
+  "vehicle_stage": "H-IIA 第二级"
 }

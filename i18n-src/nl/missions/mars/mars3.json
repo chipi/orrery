@@ -6,49 +6,39 @@
   "type": "ORBITER · LANDER · GEVLOGEN",
   "first": "Eerste ruimtevaartuig met zachte landing op Mars",
   "description": "De ambitieuze dubbelmissie van de Sovjet-Unie naar Mars in 1971 — Mars 2 en Mars 3 werden met 9 dagen tussentijd gelanceerd. De lander van Mars 2 stortte neer; de lander van Mars 3 maakte de eerste zachte landing op Mars, maar zweeg ~110 seconden na de landing — de eigenlijke transmissie duurde slechts ~14,5 seconden — mogelijk door de wereldwijde stofstorm die toen woedde. De orbiter werkte 8 maanden en leverde tientallen beelden en atmosferische metingen op. Ondanks de korte oppervlaktemissie toonde Mars 3 aan dat het probleem van afdaling en landing op Mars oplosbaar was.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Proton-K met Blok-D boventrap van Baikonoer.",
-      "type": "nominal"
+      "note": "Proton-K met Blok-D boventrap van Baikonoer."
     },
-    {
-      "met": 188,
-      "label": "ORBITER: INTREDE IN MARSBAAN",
-      "note": "Orbiter gaat in een baan rond Mars tijdens wereldwijde stofstorm.",
-      "type": "nominal"
-    },
-    {
-      "met": 188.005,
-      "label": "LANDER SCHEIDING",
-      "note": "Lander scheidt zich af en begint atmosferische intrede.",
-      "type": "nominal"
-    },
-    {
-      "met": 188.01,
-      "label": "OPPERVLAKTECONTACT",
-      "note": "Eerste zachte landing op Mars; transmissie begint.",
-      "type": "nominal"
-    },
-    {
-      "met": 188.013,
-      "label": "SIGNAALVERLIES",
-      "note": "Signaal verloren ~110 s na landing (transmissie duurde ~14,5 s). Oorzaak onbevestigd; stofstorm is de meest waarschijnlijke kandidaat.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "bovenste trap Blok-D",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Eerste koerscorrectie."
     },
-    {
-      "met": 150,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Verfijning in de naderingsfase."
+    },
+    "arrival": {
+      "label": "ORBITER: INTREDE IN MARSBAAN",
+      "note": "Orbiter gaat in een baan rond Mars tijdens wereldwijde stofstorm."
+    },
+    "lander-separation": {
+      "label": "LANDER SCHEIDING",
+      "note": "Lander scheidt zich af en begint atmosferische intrede."
+    },
+    "edl-or-oi": {
+      "label": "OPPERVLAKTECONTACT",
+      "note": "Eerste zachte landing op Mars; transmissie begint."
+    },
+    "anomaly": {
+      "label": "SIGNAALVERLIES",
+      "note": "Signaal verloren ~110 s na landing (transmissie duurde ~14,5 s). Oorzaak onbevestigd; stofstorm is de meest waarschijnlijke kandidaat."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Marsinjectie",
+      "description": "Een ontsteking van de bovenste trap Blok D stuurt Mars 3 op een overgang van ongeveer zes maanden."
     }
-  ]
+  },
+  "vehicle_stage": "bovenste trap Blok-D"
 }

@@ -169,6 +169,7 @@
   import { declutterMarkers, journeyMarkers, type JourneyMarker } from '$lib/fly/journey-markers';
   import { buildPlanBeats, descentPlanBeats } from '$lib/orbital/flight-plan-beats';
   import { formatTMinus, labGoalFor, metStyle, wallState, wallVisible } from '$lib/fly/capcom';
+  import { flightHasParams } from '$lib/data/flight-record';
   import type { WallMapInput } from '$lib/fly/capcom-wall-map';
   import { PLANET_SIZES } from '$lib/orbital/find-flyby-planet';
 
@@ -387,7 +388,7 @@
     const rise = earthriseFrame ? earthriseCam?.earthriseMet : null;
     if (rise != null) return missionEvents.find((e) => Math.abs(e.met - rise) < 0.01) ?? null;
     const b = frameBeat;
-    if (!b || b.event < 0) return null;
+    if (!b || b.event == null) return null;
     // A beat that names its event's day takes that event, not a later one in reach (Triton,
     // 5 hours after a Neptune the mission file logs on the rounded day).
     if (b.eventMetDays != null) return beatEventFor(b, missionEvents);
@@ -2153,7 +2154,7 @@
   // FLIGHT PARAMS HUD readout (ADR-027). Visible only when the loaded
   // mission has structured flight data; missing fields render as `—`
   // (em-dash) — never fake numbers.
-  let hasFlightParams = $derived(mission.flight != null);
+  let hasFlightParams = $derived(flightHasParams(mission.flight));
   let flightCaveat = $derived.by<string | null>(() => {
     const q = mission.flight_data_quality;
     if (q === 'reconstructed') return m.fly_flight_caveat_reconstructed();
@@ -5312,7 +5313,7 @@
           </div>
         {/if}
         <!-- NEXT EVENT row (v0.1.13). Reads from the merged events
-             list (mergeFlightEvents fuses editorial + structural). -->
+             list (ADR-107: every event, the note kind included). -->
         <div class="hud-row" data-testid="fly-next-event">
           <span class="hud-key">{m.fly_hud_next_event()}</span>
           <span class="hud-val accent-vinf">

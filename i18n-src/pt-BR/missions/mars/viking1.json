@@ -6,60 +6,47 @@
   "type": "ORBITADOR · SONDA · REALIZADA",
   "first": "Primeiro pouso em Marte totalmente bem-sucedido; primeira ciência de superfície de longa duração",
   "description": "A missão que nos deu nossa primeira visão sustentada da superfície marciana. A sonda de Viking 1 operou por 6 anos 4 meses em Chryse Planitia — executando experimentos de biologia projetados para detectar vida (resultados ambíguos; um experimento produziu um sinal positivo ainda debatido décadas depois), medindo clima, retornando imagens panorâmicas e analisando a composição do solo. Os orbitadores Viking juntos mapearam 97% de Marte em resolução de ~300 m e ajudaram a explorar locais de pouso para missões ainda décadas distantes.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Titan IIIE-Centaur de Cabo Canaveral LC-41.",
-      "type": "nominal"
+      "note": "Titan IIIE-Centaur de Cabo Canaveral LC-41."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primeira correção de trajetória.",
-      "type": "nominal"
+      "note": "Primeira correção de trajetória."
     },
-    {
-      "met": 304,
-      "label": "INSERÇÃO EM ÓRBITA DE MARTE",
-      "note": "Orbitador captura órbita marciana; sonda permanece acoplada para levantamento de local.",
-      "type": "nominal"
-    },
-    {
-      "met": 334.87,
-      "label": "SEPARAÇÃO DA SONDA",
-      "note": "Sonda se desacopla para descida a Chryse Planitia.",
-      "type": "nominal"
-    },
-    {
-      "met": 335,
-      "label": "POUSO",
-      "note": "Sonda toca o solo em 1976-07-20, exatamente 7 anos após Apollo 11.",
-      "type": "nominal"
-    },
-    {
-      "met": 335.1,
-      "label": "PRIMEIRO PANORAMA",
-      "note": "Primeiras imagens de alta resolução da superfície retornadas.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "estágio superior Centaur D-1T",
-  "flight_events": [
-    {
-      "met": 69.92,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 124.64,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 200,
+    "tcm-4": {
       "label": "TCM-4 — última antes da inserção em órbita de Marte",
       "description": "Refinamento da mira na fase de aproximação."
+    },
+    "arrival": {
+      "label": "INSERÇÃO EM ÓRBITA DE MARTE",
+      "note": "Orbitador captura órbita marciana; sonda permanece acoplada para levantamento de local."
+    },
+    "lander-separation": {
+      "label": "SEPARAÇÃO DA SONDA",
+      "note": "Sonda se desacopla para descida a Chryse Planitia."
+    },
+    "edl-or-oi": {
+      "label": "POUSO",
+      "note": "Sonda toca o solo em 1976-07-20, exatamente 7 anos após Apollo 11."
+    },
+    "first-panorama": {
+      "label": "PRIMEIRO PANORAMA",
+      "note": "Primeiras imagens de alta resolução da superfície retornadas."
+    },
+    "tli-or-tmi": {
+      "label": "Injeção trans-Marte",
+      "description": "A queima do estágio superior Centaur envia a Viking 1 em uma trajetória de transferência de 10 meses até Marte."
     }
-  ]
+  },
+  "vehicle_stage": "estágio superior Centaur D-1T"
 }

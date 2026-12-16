@@ -6,63 +6,31 @@
   "type": "ORBITER · GEFLOGEN",
   "first": "Indiens erste Mondmission; bestätigte weit verbreitetes Wasser auf dem Mond",
   "description": "ISROs erstes interplanetares Raumschiff. Der Orbiter brachte die Moon Impact Probe zur Mondoberfläche – das erste indische Objekt auf einer anderen Welt – und beförderte 11 Instrumente aus 6 Ländern. Das an Bord von Chandrayaan-1 mitgeführte Instrument Moon Mineralogy Mapper (M3) der NASA machte die Entdeckung, die Lehrbücher neu schrieb: Wassermoleküle sind auf der Mondoberfläche weit verbreitet und nicht nur in polaren, im Schatten liegenden Kratern eingeschlossen. Die Mission endete abrupt im August 2009, als ISRO die Kommunikation mit der Raumsonde verlor.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "PSLV-XL (C11) von Sriharikota.",
-      "type": "nominal"
+      "note": "PSLV-XL (C11) von Sriharikota."
     },
-    {
-      "met": 17,
+    "arrival": {
       "label": "LOI",
-      "note": "Einschwenken in die Mondumlaufbahn 08.11.2008.",
-      "type": "nominal"
+      "note": "Einschwenken in die Mondumlaufbahn 08.11.2008."
     },
-    {
-      "met": 24,
+    "mip-impact": {
       "label": "MIP-WIRKUNG",
-      "note": "Moon Impact Probe zielte auf eine Hartlandung nahe des Südpols ab.",
-      "type": "info"
+      "note": "Moon Impact Probe zielte auf eine Hartlandung nahe des Südpols ab."
     },
-    {
-      "met": 320,
+    "contact-lost": {
       "label": "KONTAKT VERLOREN",
-      "note": "Kommunikation verloren 29.08.2009; 312 Einsatztage.",
-      "type": "warning"
+      "note": "Kommunikation verloren 29.08.2009; 312 Einsatztage."
+    },
+    "tli-or-tmi": {
+      "label": "Translunare Injektion",
+      "description": "Eine Reihe phasenangepasster Perigäums-Zündungen hob Chandrayaan-1 von der Erdumlaufbahn in den Mondtransfer – dieselbe energiesparende Strategie zur Anhebung der Erdumlaufbahn, die ISRO später bei Mangalyaan wiederverwenden sollte."
+    },
+    "edl-or-oi": {
+      "label": "Einschwenken in die Mondumlaufbahn + Freigabe der MIP",
+      "description": "2008-11-08. Eingefangen in eine polare Umlaufbahn von 504 × 7.502 km, am 2008-11-12 auf 100 km abgesenkt. Am 2008-11-14 die Moon Impact Probe freigegeben, die im Shackleton-Krater nahe dem Südpol hart aufschlug – damit wurde Indien zur fünften nationalen Raumfahrtagentur, die die Mondoberfläche erreichte. Die Mission endete am 2009-08-29 (10 Monate), als ihre Stromversorgungseinheiten ausfielen. Die M³-Daten der NASA wurden später ausgewertet und wiesen Wasser auf der Mondoberfläche mit >40 ppm nach."
     }
-  ],
-  "vehicle_stage": "vierte Stufe PS4 der PSLV",
-  "flight_events": [
-    {
-      "met": 8,
-      "label": "Einschuss Richtung Mond",
-      "description": "Eine Reihe phasengesteuerter Zündungen im Perigäum brachte Chandrayaan-1 von der Erdumlaufbahn auf den Transfer zum Mond — dieselbe sparsame Strategie des Bahnanhebens, die die ISRO später bei Mangalyaan wiederverwendete."
-    },
-    {
-      "met": 9.8,
-      "label": "TCM-1",
-      "description": "Nachkorrekturzündung nach dem Einschuss zum Mond."
-    },
-    {
-      "met": 11.15,
-      "label": "TCM-2",
-      "description": "Feinkorrektur zur Flugmitte."
-    },
-    {
-      "met": 12,
-      "label": "TCM-3",
-      "description": "Feinkorrektur zur Flugmitte."
-    },
-    {
-      "met": 12.5,
-      "label": "TCM-4",
-      "description": "Feinkorrektur in der Anflugphase."
-    },
-    {
-      "met": 13.85,
-      "label": "TCM-5 — letzte vor dem Einschwenken in die Mondumlaufbahn",
-      "description": "Letzte Anflugausrichtung."
-    }
-  ]
+  },
+  "vehicle_stage": "vierte Stufe PS4 der PSLV"
 }

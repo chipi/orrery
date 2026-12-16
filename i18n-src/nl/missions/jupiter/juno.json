@@ -6,46 +6,34 @@
   "type": "Orbiter · ACTIEF",
   "first": "Eerste polaire orbiter van Jupiter; voor het eerst op zonne-energie voorbij de planetoïdengordel",
   "description": "Juno trad op 05-07-2016 in een sterk elliptische polaire baan van 53 dagen rond Jupiter, die haar van binnen de stralingsgordels (perijove ~4.200 km boven de wolkentoppen) tot voorbij Callisto voert. Op zonne-energie — haar zonnepanelen met drievoudige junctiecellen van ~50 m² leveren bij de Aarde 14 kW maar bij Jupiter slechts ~500 W, de eerste keer dat zonne-energie op die afstand gebruikt wordt. Bevestigde dat Jupiter een verdunde rotsachtige kern heeft (geen scherpe grens), bracht de polaire-cyclonenstructuur in kaart (acht circumpolaire stormen rond de noordpool, vijf, later zes, rond de zuidpool) en bracht in 2023 het vulkanisme van Io met ongekende details in beeld. Uitgebreide missie met scheervluchten van alle vier de Galileïsche manen tot 2025.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Een Atlas V 551 lanceert Juno vanaf Cape Canaveral.",
-      "type": "nominal"
+      "note": "Een Atlas V 551 lanceert Juno vanaf Cape Canaveral."
     },
-    {
-      "met": 796,
+    "flyby-1": {
       "label": "AARDSE ZWAARTEKRACHTASSIST",
-      "note": "De zwaartekrachtassist verhoogt de heliocentrische energie genoeg om Jupiter te bereiken.",
-      "type": "nominal"
+      "note": "De zwaartekrachtassist verhoogt de heliocentrische energie genoeg om Jupiter te bereiken."
     },
-    {
-      "met": 1796,
+    "edl-or-oi": {
       "label": "JUPITER-BAANINSERTIE",
-      "note": "Hoofdmotorontsteking van 35 minuten plaatst Juno in een polaire Jupiter-baan.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1848.8507,
+      "note": "Hoofdmotorontsteking van 35 minuten plaatst Juno in een polaire Jupiter-baan."
+    },
+    "flyby-2": {
       "label": "Perijove 1 — alle instrumenten aan",
       "description": "2016-08-27, ongeveer 4.200 km boven de wolken: de eerste dichte passage van Jupiter met alle instrumenten van Juno aan."
     },
-    {
-      "met": 3594.0215,
+    "flyby-3": {
       "label": "Ganymedes — flyby",
       "description": "2021-06-07, 1.038 km: het dichtst dat een ruimtevaartuig Ganymedes was genaderd sinds Galileo in mei 2000."
     },
-    {
-      "met": 4072.716,
+    "flyby-4": {
       "label": "Europa — flyby",
       "description": "2022-09-29, 352 km boven het ijs van Europa."
     },
-    {
-      "met": 4565.058,
+    "flyby-5": {
       "label": "Io — flyby",
       "description": "2024-02-03, ongeveer 1.500 km van de meest vulkanische wereld van het zonnestelsel. Met de passage van 30 december 2023 het dichtst dat een ruimtevaartuig Io in meer dan 20 jaar was genaderd."
     }
-  ]
+  }
 }

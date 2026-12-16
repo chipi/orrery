@@ -11,36 +11,26 @@
   "first": "Eerste extravehiculaire activiteit (Leonov, 12 min, 1965-03-18)",
   "dispatch": "Voskhod 2 bereikte de eerste ruimtewandeling en was bijna de eerste dood in de ruimte geworden. Aleksej Leonov dreef uit een opblaasbare sluis het vacuüm in, de eerste mens ooit volledig buiten een ruimtevaartuig — en toen zijn pak zo stijf opzwol dat hij zich niet kon buigen om terug naar binnen te gaan. Hij moest een ventiel openen en zijn eigen lucht eruit laten stromen, op het risico van caisson-ziekte af, alleen maar om klein genoeg te worden om door het luik naar binnen te passen. Het was nog niet voorbij: de automatische terugkeer mislukte, de bemanning vloog handmatig omlaag, en zij landden honderden kilometers van koers af in het bevroren bos van het Oeralgebergte, waar zij twee nachten uitwachtten temidden van wolven totdat reddingswerkers op ski's hen bereikten. Het publiek zag twaalf triomfantelijke minuten; hoe dicht het bij rampspoed was gekomen bleef jarenlang geheim.",
   "description": "Eendaagse vlucht van Pavel Belyayev en Alexei Leonov — de eerste ruimtewandeling in de geschiedenis. Leonov bracht 12 minuten buiten Voskhod 2 door (1965-03-18 om 08:34 UTC), via een opblaasbare Volga-luchtsluis die Sovjet-ingenieurs hadden toegevoegd omdat de romp van de Voskhod te weinig ruimte bood voor volledige drukverlaging. Het pak van Leonov zwol op in het vacuüm, waardoor hij buiten de luchtsluis bleef steken; hij moest de druk in het pak laten ontsnappen om weer binnen te kunnen komen, wat het risico op decompressieziekte vergrootte. De atmosferische intrede was minstens even dramatisch: het automatische landingssysteem viel uit, en Belyayev bestuurde de afdalingsmodule handmatig naar een harde landing in diepe sneeuw in de Oeral, ongeveer 386 km van het beoogde doel. De bemanning bracht twee nachten door in het sneeuwbedekte bos, tot een reddingsploeg hen op 1965-03-20 bereikte. Op 1965-03-21 skieden ze ongeveer 9 km naar een helikopterlocatie en werden ze uitgevlogen. Nadat Leonov was binnengekomen, sloot het luik niet goed af en vulde het systeem voor levensondersteuning de cabine te veel met zuurstof — een brandgevaar, als er een vonk was ontstaan.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Voskhod 11A57 van Bajkonoer, platform 1 (Gagarins Start) 1965-03-18 07:00 UTC.",
-      "type": "nominal"
+      "note": "Voskhod 11A57 van Bajkonoer, platform 1 (Gagarins Start) 1965-03-18 07:00 UTC."
     },
-    {
-      "met": 0.0061,
+    "orbit-insert": {
       "label": "BAANOPSTELLING",
-      "note": "Opname in 167 × 475 km aardbaan, 64,8° inclinatie.",
-      "type": "nominal"
+      "note": "Opname in 167 × 475 km aardbaan, 64,8° inclinatie."
     },
-    {
-      "met": 0.065,
+    "eva": {
       "label": "EVA",
-      "note": "Leonov verlaat de Volga-sluis 1965-03-18 08:34 UTC; eerste menselijke EVA. 12 min buiten; zijn pak zwol op in het vacuüm en hij liet druk ontsnappen om weer naar binnen te kunnen.",
-      "type": "info"
+      "note": "Leonov verlaat de Volga-sluis 1965-03-18 08:34 UTC; eerste menselijke EVA. 12 min buiten; zijn pak zwol op in het vacuüm en hij liet druk ontsnappen om weer naar binnen te kunnen."
     },
-    {
-      "met": 1.085,
+    "landing": {
       "label": "LANDING",
-      "note": "Het automatische landingssysteem valt uit; Belyayev stuurt de afdaling handmatig. Harde landing in de sneeuw van de Oblast Perm, ongeveer 386 km naast het doel, 1965-03-19 09:02 UTC.",
-      "type": "warning"
+      "note": "Het automatische landingssysteem valt uit; Belyayev stuurt de afdaling handmatig. Harde landing in de sneeuw van de Oblast Perm, ongeveer 386 km naast het doel, 1965-03-19 09:02 UTC."
     },
-    {
-      "met": 2.5,
+    "rescue": {
       "label": "REDDINGSOPERATIE",
-      "note": "De bemanning bracht 2 nachten door in het besneeuwde bos, tot een reddingsploeg hen op 1965-03-20 bereikte; op 1965-03-21 skiden ze ongeveer 9 km naar een helikopterlocatie en werden ze weggevlogen.",
-      "type": "info"
+      "note": "De bemanning bracht 2 nachten door in het besneeuwde bos, tot een reddingsploeg hen op 1965-03-20 bereikte; op 1965-03-21 skiden ze ongeveer 9 km naar een helikopterlocatie en werden ze weggevlogen."
     }
-  ]
+  }
 }

@@ -11,30 +11,22 @@
   "type": "HABITÉ ORBITE TERRESTRE · RÉALISÉE",
   "first": "Premier vol Apollo habité — essai du CSM en orbite terrestre",
   "description": "Le premier vol Apollo habité, 21 mois après l'incendie d'Apollo 1 (1967-01-27) qui a tué Grissom, White et Chaffee sur le pas de tir. Apollo 7 a validé le module de commande et de service Block II redessiné en orbite terrestre — support vital, électricité, propulsion (le système SPS a fonctionné huit fois), contrôle thermique, et la première émission télévisée en direct du monde depuis un vaisseau spatial américain habité. Schirra (rhume + irritable tout au long de la mission) s'est opposé à Houston sur une question de casque de rentrée atmosphérique, ce qui a contribué à la décision de Mission Control que les trois membres d'équipage ne voleraient plus jamais. Le vol de 10 jours et 20 heures a ouvert la voie au pari d'orbite lunaire d'Apollo 8 deux mois plus tard.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Saturn IB (AS-205) depuis Cape Kennedy LC-34, 1968-10-11 15:02 UTC.",
-      "type": "nominal"
+      "note": "Saturn IB (AS-205) depuis Cape Kennedy LC-34, 1968-10-11 15:02 UTC."
     },
-    {
-      "met": 0.007254,
+    "orbit-insert": {
       "label": "INSERTION ORBITALE",
-      "note": "Insertion 10 min 27 s après le décollage sur une orbite terrestre de 228 × 282 km, d'inclinaison 31,6°. Huit allumages du SPS sur 11 jours valident le moteur qui assurera l'insertion en orbite lunaire (LOI) et l'injection transterrestre (TEI) à proximité de la Lune.",
-      "type": "nominal"
+      "note": "Insertion 10 min 27 s après le décollage sur une orbite terrestre de 228 × 282 km, d'inclinaison 31,6°. Huit allumages du SPS sur 11 jours valident le moteur qui assurera l'insertion en orbite lunaire (LOI) et l'injection transterrestre (TEI) à proximité de la Lune."
     },
-    {
-      "met": 2.9882,
+    "first-live-tv": {
       "label": "PREMIÈRE TÉLÉ EN DIRECT",
-      "note": "« Hello from the lovely Apollo room high atop everything. » Premier direct télévisé depuis un vaisseau spatial habité américain.",
-      "type": "info"
+      "note": "« Hello from the lovely Apollo room high atop everything. » Premier direct télévisé depuis un vaisseau spatial habité américain."
     },
-    {
-      "met": 10.8396,
+    "splashdown": {
       "label": "AMERRISSAGE",
-      "note": "Le CM a amerri dans l'Atlantique Nord le 1968-10-22 à 11:11 UTC après 163 orbites / 7,4 millions km / 10 j 20 h. Récupération par l'USS Essex.",
-      "type": "nominal"
+      "note": "Le CM a amerri dans l'Atlantique Nord le 1968-10-22 à 11:11 UTC après 163 orbites / 7,4 millions km / 10 j 20 h. Récupération par l'USS Essex."
     }
-  ]
+  }
 }

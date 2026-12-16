@@ -10,30 +10,22 @@
   "type": "BEMANDE AARDOMLOOPBAAN · GEVLOGEN",
   "first": "Langste solovlucht in een baan om de Aarde — 4 dagen 23 uur, 81 banen",
   "description": "Valeri Bykovski's vlucht van 81 omwentelingen en 4 dagen 23 uur — nog steeds de langste solo aardomloop-missie uit de geschiedenis. Gelanceerd op 1963-06-14 om 11:59 UTC; vloog de tweede helft van zijn missie samen met Vostok 6 (Teresjkova, 2 dagen later gelanceerd). De geplande 8-daagse duur werd ingekort wegens zorgen over straling van een zonnevlam en een trage baanafname. Landde op 1963-06-19 om 11:06 UTC nabij Karatal na parachutescheiding.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Vostok-K vanaf Bajkonoer, platform 1, 1963-06-14 11:59 UTC.",
-      "type": "nominal"
+      "note": "Vostok-K vanaf Bajkonoer, platform 1, 1963-06-14 11:59 UTC."
     },
-    {
-      "met": 1.8964,
+    "vostok-6-join": {
       "label": "VOSTOK 6 SLUIT AAN",
-      "note": "Vostok 6 (Teresjkova) gelanceerd op 1963-06-16 om 09:30 UTC.",
-      "type": "info"
+      "note": "Vostok 6 (Teresjkova) gelanceerd op 1963-06-16 om 09:30 UTC."
     },
-    {
-      "met": 1.9035,
+    "closest-approach": {
       "label": "DICHTSTE NADERING",
-      "note": "Om ongeveer 09:40 UTC op 16 juni 1963 passeert Vostok 6 op ongeveer 5 km van Vostok 5, een schatting op het oog.",
-      "type": "info"
+      "note": "Om ongeveer 09:40 UTC op 16 juni 1963 passeert Vostok 6 op ongeveer 5 km van Vostok 5, een schatting op het oog."
     },
-    {
-      "met": 4.965,
+    "eject-land": {
       "label": "SCHIETSTOEL + LANDING",
-      "note": "Geland bij Karatal op 1963-06-19 om 11:06 UTC na 81 banen.",
-      "type": "nominal"
+      "note": "Geland bij Karatal op 1963-06-19 om 11:06 UTC na 81 banen."
     }
-  ]
+  }
 }

@@ -51,5 +51,40 @@
       "id": "lc-39b",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "dock",
+        "met_days": 1.1181,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Skylab_2 (hard dock 15:50 UTC 26 May; SF gives 21:56, sources conflict)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "eva-2-power-restored",
+        "met_days": 13.0938,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Skylab_2 + https://spacefacts.de/mission/english/skylab-2.htm (EVA 7 Jun 15:15 UTC)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "splashdown",
+        "met_days": 28.0346,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Skylab_2 (splashdown 13:49:48 UTC)",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

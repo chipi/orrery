@@ -6,24 +6,18 @@
   "type": "AEREO SPAZIALE SENZA EQUIPAGGIO · COMPLETATA",
   "first": "USA-277 — 780 giorni in orbita, Shuttle Landing Facility del KSC",
   "description": "Quinto volo dell'X-37B, primo lancio su Falcon 9 anziché Atlas V — e l'unico volo X-37B su un Falcon 9 Block 4. Lanciato il 2017-09-07 alle 14:00 UTC da KSC LC-39A (il booster recuperato a valle a LZ-1); atterrato al KSC SLF il 2019-10-27 alle 07:51 UTC. 780 giorni in orbita. Primo volo X-37B su un'orbita a inclinazione più alta (54,5°) — amplia lo schema di sorvolo tracciato pubblicamente.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Falcon 9 Block 4 da KSC LC-39A, 2017-09-07.",
-      "type": "nominal"
+      "note": "Falcon 9 Block 4 da KSC LC-39A, 2017-09-07."
     },
-    {
-      "met": 390,
+    "on-orbit-ops": {
       "label": "OPERAZIONI IN ORBITA",
-      "note": "Apogeo di circa 360 km, inclinazione di 54,5°, secondo il tracciamento amatoriale (non pubblicato); operazioni con carico utile classificato.",
-      "type": "info"
+      "note": "Apogeo di circa 360 km, inclinazione di 54,5°, secondo il tracciamento amatoriale (non pubblicato); operazioni con carico utile classificato."
     },
-    {
-      "met": 780,
+    "landing": {
       "label": "ATTERRAGGIO",
-      "note": "Atterraggio autonomo in pista presso lo Shuttle Landing Facility del KSC il 2019-10-27.",
-      "type": "nominal"
+      "note": "Atterraggio autonomo in pista presso lo Shuttle Landing Facility del KSC il 2019-10-27."
     }
-  ]
+  }
 }

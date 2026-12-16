@@ -6,44 +6,31 @@
   "type": "ORBITER POLARE SOLARE · COMPLETATA",
   "first": "Unico veicolo mai posto in un'orbita eliocentrica ad alta inclinazione; uniche misurazioni dirette del vento solare a tutte le latitudini eliografiche",
   "description": "Missione congiunta ESA/NASA. Lanciata il 1990-10-06 dallo Space Shuttle Discovery (STS-41) con gli stadi superiori IUS e PAM-S, Ulysses ha usato una fionda gravitazionale di Giove il 1992-02-08 per deviare di ~80° fuori dall'eclittica — l'unico modo per raggiungere un'orbita quasi polare rispetto al Sole partendo dal piano orbitale quasi equatoriale della Terra. Tre orbite polari complete attorno al Sole nell'arco di 18,5 anni hanno mappato il vento solare, il campo magnetico eliosferico e le particelle energetiche a tutte le latitudini eliografiche — misurazioni dirette che hanno rivelato come la struttura del vento solare vari tra le regioni equatoriali di vento lento e i flussi di vento veloce ad alta latitudine provenienti dai buchi coronali. La missione è terminata il 2009-06-30, quando l'idrazina dei propulsori si è congelata nelle tubazioni. L'hardware rimane in un'orbita polare eliocentrica.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "STS-41 Discovery dispiega Ulysses + stadi superiori IUS / PAM-S.",
-      "type": "nominal"
+      "note": "STS-41 Discovery dispiega Ulysses + stadi superiori IUS / PAM-S."
     },
-    {
-      "met": 490,
+    "flyby": {
       "label": "SORVOLO GIOVE",
-      "note": "La fionda gravitazionale devia Ulysses ~80° fuori dall'eclittica in un'orbita polare rispetto al Sole.",
-      "type": "nominal"
+      "note": "La fionda gravitazionale devia Ulysses ~80° fuori dall'eclittica in un'orbita polare rispetto al Sole."
     },
-    {
-      "met": 1359,
+    "phasing-1": {
       "label": "PRIMO PASSAGGIO POLARE SUD",
-      "note": "Prime misurazioni dirette del vento solare sopra un polo solare.",
-      "type": "nominal"
+      "note": "Prime misurazioni dirette del vento solare sopra un polo solare."
     },
-    {
-      "met": 1758,
+    "phasing-2": {
       "label": "PRIMO PASSAGGIO POLARE NORD",
-      "note": "Completamento della prima orbita solare polare completa.",
-      "type": "nominal"
+      "note": "Completamento della prima orbita solare polare completa."
     },
-    {
-      "met": 6842,
-      "label": "FINE MISSIONE",
-      "note": "Le linee del propulsore si congelano; comando finale emesso il 2009-06-30.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "stadi superiori IUS + PAM-S",
-  "flight_events": [
-    {
-      "met": 2034.0088,
+    "milestone": {
       "label": "Attraverso la coda della cometa Hyakutake",
       "description": "1996-05-01. Ulysses attraversò la coda della cometa Hyakutake, per caso: la coda di cometa più lunga mai registrata."
+    },
+    "anomaly": {
+      "label": "FINE MISSIONE",
+      "note": "Le linee del propulsore si congelano; comando finale emesso il 2009-06-30."
     }
-  ]
+  },
+  "vehicle_stage": "stadi superiori IUS + PAM-S"
 }

@@ -11,30 +11,22 @@
   "first": "EVA résolue — sorties d'Aldrin ; dernier Gemini",
   "dispatch": "Avec le dernier vol Gemini, un problème restait entier : les sorties extravéhiculaires ne fonctionnaient pas. Les vols entre Ed White et Gemini 12 avaient fait des EVA une série de quasi-échecs épuisants — des astronautes qui luttaient pour chaque mouvement, surchauffaient, manquaient de temps. Buzz Aldrin y a remédié, et le remède tenait à la préparation : il a répété l'ensemble sous l'eau jusqu'à en faire une routine, et le vaisseau a été équipé de poignées, de cale-pieds et de longes pour qu'il ait un appui contre lequel travailler. Pendant plus de cinq heures à l'extérieur, il a accompli des tâches ordinaires avec calme et est rentré sans être à bout de forces — preuve que l'EVA pouvait être rendue fiable. C'était le dernier point de la liste de contrôle de Gemini ; avec lui, le programme s'est achevé, ayant appris à la NASA tout ce dont la Lune aurait besoin.",
   "description": "James Lovell et Buzz Aldrin ont effectué le dernier vol Gemini, 11-15 novembre 1966. Les trois EVA d'Aldrin totalisant 5 h 30 m — soutenues par un entraînement sous l'eau, des poignées et des cale-pieds — ont finalement démontré qu'un travail utile pouvait être accompli dans l'espace, résolvant les difficultés EVA des vols précédents. 59 orbites.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Titan II GLV (GT-12) depuis Cap Canaveral LC-19, 1966-11-11 20:46 UTC.",
-      "type": "nominal"
+      "note": "Titan II GLV (GT-12) depuis Cap Canaveral LC-19, 1966-11-11 20:46 UTC."
     },
-    {
-      "met": 0.1764,
+    "agena-docking": {
       "label": "AMARRAGE À L'AGENA",
-      "note": "Lovell s'amarre à la cible Agena 4 h 14 min après le lancement, à 01 h 00 UTC le 12 novembre 1966.",
-      "type": "nominal"
+      "note": "Lovell s'amarre à la cible Agena 4 h 14 min après le lancement, à 01 h 00 UTC le 12 novembre 1966."
     },
-    {
-      "met": 0.8118,
+    "eva-mastered": {
       "label": "EVA MAÎTRISÉE",
-      "note": "Les EVA d'Aldrin (5 h 30 m au total) avec poignées + entraînement sous l'eau prouvent que les sorties peuvent être routinières.",
-      "type": "info"
+      "note": "Les EVA d'Aldrin (5 h 30 m au total) avec poignées + entraînement sous l'eau prouvent que les sorties peuvent être routinières."
     },
-    {
-      "met": 3.9406,
+    "splashdown": {
       "label": "AMERRISSAGE",
-      "note": "Amerrissage dans l'Atlantique après 3 jours 22 heures / 59 orbites : le dernier Gemini.",
-      "type": "nominal"
+      "note": "Amerrissage dans l'Atlantique après 3 jours 22 heures / 59 orbites : le dernier Gemini."
     }
-  ]
+  }
 }

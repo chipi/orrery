@@ -31,31 +31,31 @@
     "why": "read 2026-11-04 (chunk 3): the general apoapsis word (ja 遠点) in the eccentricity article",
     "tr": "847fb8ec2a"
   },
-  "apogee|de|missions/mars/mangalyaan.json :: events.3.note": {
+  "apogee|de|missions/mars/mangalyaan.json :: events.arrival.note": {
     "why": "engine name: Liquid Apogee Motor",
     "tr": "31b9b9beda"
   },
-  "apogee|hi|missions/mars/mangalyaan.json :: events.3.note": {
+  "apogee|hi|missions/mars/mangalyaan.json :: events.arrival.note": {
     "why": "engine proper name: Liquid Apogee Motor",
     "tr": "7e4545da7c"
   },
-  "apogee|ja|missions/earth/liberty-bell-7.json :: events.1.note": {
+  "apogee|ja|missions/earth/liberty-bell-7.json :: events.apogee.note": {
     "why": "variant: 最高点 (suborbital ballistic arc, not an orbit apogee)",
     "tr": "b7ddea8866"
   },
-  "apogee|ja|missions/mars/mangalyaan.json :: events.3.note": {
+  "apogee|ja|missions/mars/mangalyaan.json :: events.arrival.note": {
     "why": "Liquid Apogee Motor is a proper engine name kept in Latin",
     "tr": "eb7c0e663b"
   },
-  "apogee|ko|missions/mars/mangalyaan.json :: events.3.note": {
+  "apogee|ko|missions/mars/mangalyaan.json :: events.arrival.note": {
     "why": "Liquid Apogee Motor is a proper engine name kept in Latin",
     "tr": "7d10028216"
   },
-  "apogee|ru|missions/mars/mangalyaan.json :: events.3.note": {
+  "apogee|ru|missions/mars/mangalyaan.json :: events.arrival.note": {
     "why": "Liquid Apogee Motor is a proper name left in English",
     "tr": "08bcd9be03"
   },
-  "apogee|zh-CN|missions/mars/mangalyaan.json :: events.3.note": {
+  "apogee|zh-CN|missions/mars/mangalyaan.json :: events.arrival.note": {
     "why": "engine name left in English (Liquid Apogee Motor)",
     "tr": "4924c9f2e3"
   },
@@ -70,6 +70,34 @@
   "apparent magnitude|zh-CN|glossary/terms.json :: apparent magnitude": {
     "why": "read 2026-11-12: the match is the value \"magnitude 6\" inside the definition of the term itself, written as the plain value word in this locale",
     "tr": "5cc05061c3"
+  },
+  "asteroid belt|de|missions/jupiter/pioneer-10.json :: events.milestone-1.description": {
+    "why": "variant: Hauptgürtel der Asteroiden (main asteroid belt)",
+    "tr": "5081024dbe"
+  },
+  "asteroid belt|nl|missions/jupiter/pioneer-10.json :: events.milestone-1.description": {
+    "why": "variant: hoofdgordel van planetoïden",
+    "tr": "30d2c87577"
+  },
+  "binary star|de|missions/didymos/hera.json :: events.launch.description": {
+    "why": "different sense: binary asteroid system (Doppelsystem)",
+    "tr": "e39f5e2161"
+  },
+  "binary star|ja|missions/didymos/hera.json :: events.launch.description": {
+    "why": "binary asteroid system (二重小惑星系), not a binary star",
+    "tr": "996e149b2c"
+  },
+  "binary star|ko|missions/didymos/hera.json :: events.launch.description": {
+    "why": "binary asteroid system, not a binary star; 쌍소행성계 correct (stem gap: 쌍소행성계 only if widened)",
+    "tr": "18f3538573"
+  },
+  "binary star|nl|missions/didymos/hera.json :: events.launch.description": {
+    "why": "different sense: binary asteroid system (dubbelsysteem)",
+    "tr": "a812efeb2e"
+  },
+  "binary star|zh-CN|missions/didymos/hera.json :: events.launch.description": {
+    "why": "binary asteroid system (双小行星系统), not a binary star",
+    "tr": "c2fbbb53c0"
   },
   "booster|ar|essays/going-to-the-moon.json :: body.24.md": {
     "why": "read 2026-11-06 (second race): the Long March 10-series test vehicle that flew on 11 Feb 2026 is a core first stage, not a side booster; \"first stage\" / \"test stage\" is the accurate word",
@@ -983,7 +1011,7 @@
     "why": "fire: burned on the pad",
     "tr": "f60a6cd7cd"
   },
-  "burn|de|missions/venus/akatsuki.json :: events.2.note": {
+  "burn|de|missions/venus/akatsuki.json :: events.arrival-1.note": {
     "why": "variant: Brennbeginn (\"into the burn\")",
     "tr": "26054b7512"
   },
@@ -1195,7 +1223,7 @@
     "why": "burned on pad = destroyed by fire, not an engine firing",
     "tr": "2515e24719"
   },
-  "burn|fr|missions/jupiter/galileo.json :: events.1.note": {
+  "burn|fr|missions/jupiter/galileo.json :: events.edl-or-oi.note": {
     "why": "variant: mise à feu",
     "tr": "baa64d0e2b"
   },
@@ -1615,7 +1643,7 @@
     "why": "burned on pad = fire, not engine firing",
     "tr": "ef99e816ec"
   },
-  "burn|ja|missions/mars/starship-mars-crew.json :: events.6.note": {
+  "burn|ja|missions/mars/starship-mars-crew.json :: events.tei-burn.note": {
     "why": "liftoff/ascent from Mars; engine firing implied by 再上昇",
     "tr": "bbf9427edc"
   },
@@ -1955,11 +1983,15 @@
     "why": "burned on pad = fire, not an engine firing",
     "tr": "6f497ab45a"
   },
-  "burn|ru|missions/mars/mariner9.json :: events.3.note": {
+  "burn|ru|missions/mars/mariner9.json :: events.arrival.note": {
     "why": "variant: включение двигателя (engine firing = burn); read 2026-11-06",
     "tr": "758e157dc1"
   },
-  "burn|ru|missions/venus/akatsuki.json :: events.2.note": {
+  "burn|ru|missions/moon/lunar-prospector.json :: events.tcm-1.description": {
+    "why": "stem gap: включения осевых и тангенциальных двигателей",
+    "tr": "adbdd65cc9"
+  },
+  "burn|ru|missions/venus/akatsuki.json :: events.arrival-1.note": {
     "why": "binding inflected and split: двигателя OME на 152-й секунде включения",
     "tr": "8385de784e"
   },
@@ -2135,7 +2167,7 @@
     "why": "burned on pad = fire, not an engine firing",
     "tr": "73f4f3e05d"
   },
-  "burn|sr-Cyrl|missions/mars/hope-probe.json :: events.2.note": {
+  "burn|sr-Cyrl|missions/mars/hope-probe.json :: events.arrival.note": {
     "why": "variant: Потисници су радили (thrusters ran; рад мотора)",
     "tr": "361b4126de"
   },
@@ -2671,7 +2703,7 @@
     "why": "variant: تعود من المدار بهبوط على مدرج",
     "tr": "631f50a056"
   },
-  "entry|ar|missions/earth/soyuz-1.json :: events.2.note": {
+  "entry|ar|missions/earth/soyuz-1.json :: events.parachute-failure.note": {
     "why": "variant: عند العودة",
     "tr": "f56bf120d0"
   },
@@ -2759,11 +2791,11 @@
     "why": "\"re-entry into 1 g\" is not atmospheric entry",
     "tr": "84f0be49f2"
   },
-  "entry|it|missions/mars/curiosity.json :: events.4.note": {
+  "entry|it|missions/mars/curiosity.json :: events.arrival.note": {
     "why": "variant: entrata in atmosfera",
     "tr": "2cca31366f"
   },
-  "entry|it|missions/mars/mars-pathfinder.json :: events.2.note": {
+  "entry|it|missions/mars/mars-pathfinder.json :: events.arrival.note": {
     "why": "variant: entrata diretta in atmosfera",
     "tr": "8049268363"
   },
@@ -2779,11 +2811,11 @@
     "why": "variant: вошла в атмосферу (verb)",
     "tr": "d45d83ac37"
   },
-  "entry|ru|missions/earth/apollo9.json :: events.2.note": {
+  "entry|ru|missions/earth/apollo9.json :: events.eva.note": {
     "why": "variant: аппарат возвращения (re-entry vehicle as a type name)",
     "tr": "be73744d0b"
   },
-  "entry|ru|missions/mars/mmx.json :: events.4.note": {
+  "entry|ru|missions/mars/mmx.json :: events.earth-return.note": {
     "why": "re-entry is an adjective of the capsule; omitted naturally",
     "tr": "1315b0fe09"
   },
@@ -2835,7 +2867,7 @@
     "why": "'re-entry into 1 g' is vestibular, not atmospheric entry",
     "tr": "059067f142"
   },
-  "entry|zh-CN|missions/mars/mmx.json :: events.4.note": {
+  "entry|zh-CN|missions/mars/mmx.json :: events.earth-return.note": {
     "why": "variant: 返回舱 for re-entry capsule",
     "tr": "6a58dd864f"
   },
@@ -3051,6 +3083,10 @@
     "why": "read 2026-11-04 (chunk 1): natural omission: the sentence does without the word",
     "tr": "6a8b463ee3"
   },
+  "inclination|de|missions/moon/change1.json :: events.edl-or-oi-3.description": {
+    "why": "variant: stark geneigte (high-inclination), correct",
+    "tr": "75a0955d82"
+  },
   "inclination|de|programs/ros.json :: goals.0.md": {
     "why": "stem gap: hochgeneigte",
     "tr": "22ae2fc42e"
@@ -3078,6 +3114,10 @@
   "inclination|ja|missions/earth/otv-5.json :: description": {
     "why": "variant: 高傾斜軌道 (standard adjectival compound)",
     "tr": "beb3aa091f"
+  },
+  "inclination|ja|missions/moon/change1.json :: events.edl-or-oi-3.description": {
+    "why": "stem gap: 高傾斜 (high-inclination, standard compound)",
+    "tr": "5be8845202"
   },
   "inclination|ja|missions/sun/ulysses.json :: first": {
     "why": "variant: 高傾斜 (standard adjectival compound)",
@@ -3115,7 +3155,7 @@
     "why": "read 2026-11-04 (chunk 1): a part of the craft (orbital section, landing capsule, deck), written as such",
     "tr": "1393bdf8f4"
   },
-  "lander|ar|missions/moon/slim.json :: events.5.note": {
+  "lander|ar|missions/moon/slim.json :: events.power-resumed.note": {
     "why": "a generic word for the craft (aircraft/vehicle) or a compound with the term (Marslandeversuch); read 2026-11-06",
     "tr": "871b439f10"
   },
@@ -3127,7 +3167,7 @@
     "why": "a generic word for the craft (aircraft/vehicle) or a compound with the term (Marslandeversuch); read 2026-11-06",
     "tr": "0cbb39ad88"
   },
-  "lander|de|missions/moon/blue-moon-mk1.json :: events.1.note": {
+  "lander|de|missions/moon/blue-moon-mk1.json :: events.tli-or-tmi.note": {
     "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
     "tr": "50ffe5b423"
   },
@@ -3187,7 +3227,7 @@
     "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
     "tr": "1c7576f497"
   },
-  "lander|ja|missions/moon/blue-moon-mk1.json :: events.1.note": {
+  "lander|ja|missions/moon/blue-moon-mk1.json :: events.tli-or-tmi.note": {
     "why": "read 2026-11-04 (chunk 1): natural omission: the sentence does without the word",
     "tr": "f11e71c3fb"
   },
@@ -3219,7 +3259,7 @@
     "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
     "tr": "5c97ecd53d"
   },
-  "lander|pt-BR|missions/mars/viking1.json :: events.2.note": {
+  "lander|pt-BR|missions/mars/viking1.json :: events.arrival.note": {
     "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
     "tr": "4381d24211"
   },
@@ -3251,7 +3291,7 @@
     "why": "read 2026-11-04 (chunk 1): a part of the craft (orbital section, landing capsule, deck), written as such",
     "tr": "d64b44a1db"
   },
-  "lander|ru|missions/moon/slim.json :: events.5.note": {
+  "lander|ru|missions/moon/slim.json :: events.power-resumed.note": {
     "why": "a generic word for the craft (aircraft/vehicle) or a compound with the term (Marslandeversuch); read 2026-11-06",
     "tr": "1c929d423d"
   },
@@ -3295,6 +3335,10 @@
     "why": "read 2026-11-04 (chunk 5): ar المجال المغناطيسي (magnetic field) where the sentence is about leaving Earth's protection, or a sentence-split artefact of the brief view",
     "tr": "9c58d27f60"
   },
+  "magnetosphere|ar|missions/jupiter/galileo.json :: events.flyby-7.description": {
+    "why": "stem gap: غلافًا مغناطيسيًا",
+    "tr": "c03e844539"
+  },
   "magnetosphere|ar|science/life-in-space/mars-human-architecture.json :: body_paragraphs.1": {
     "why": "the sentence is about leaving Earth's protection and says المجال المغناطيسي للأرض (Earth's magnetic field); re-read 2026-11-09 after the fact-check fixes",
     "tr": "cdbef022ee"
@@ -3311,9 +3355,29 @@
     "why": "\"إدخال ... في مدار\" matches the accepted pattern with a name inserted",
     "tr": "c7831c2799"
   },
+  "orbit insertion|fr|missions/psyche/psyche-mission.json :: events.edl-or-oi.label": {
+    "why": "stem gap: Insertion de Psyche en orbite (the name sits inside the term)",
+    "tr": "b0eb1beda3"
+  },
   "orbit insertion|hi|science/mission-phases/orbit-insertion.json :: narrative_101.0": {
     "why": "English manoeuvre names kept as proper names",
     "tr": "38df64965f"
+  },
+  "orbit insertion|nl|missions/moon/apollo14.json :: events.tcm-2.description": {
+    "why": "variant: intrede in een baan",
+    "tr": "c6fb41d776"
+  },
+  "orbit insertion|nl|missions/moon/apollo15.json :: events.tcm-2.description": {
+    "why": "variant: intrede in een baan",
+    "tr": "4b013bdeac"
+  },
+  "orbit insertion|nl|missions/moon/apollo8.json :: events.tcm-2.description": {
+    "why": "variant: intrede in een baan",
+    "tr": "1dbee68b9a"
+  },
+  "orbit insertion|nl|missions/moon/kaguya.json :: events.tcm-3.description": {
+    "why": "variant: intrede in een baan",
+    "tr": "fb38305ee7"
   },
   "orbit insertion|nl|science/mission-phases/gravity-turn.json :: diagram_caption": {
     "why": "launch: tegen de tijd dat de baan bereikt is",
@@ -3335,7 +3399,7 @@
     "why": "variant: 进入水星轨道",
     "tr": "2db9ce4198"
   },
-  "orbit insertion|zh-CN|missions/comet/rosetta.json :: events.5.note": {
+  "orbit insertion|zh-CN|missions/comet/rosetta.json :: events.edl-or-oi.note": {
     "why": "stem gap: 进入…彗星的轨道",
     "tr": "2076cfd1bb"
   },
@@ -3363,7 +3427,7 @@
     "why": "variant: 22 دورة",
     "tr": "98f75ab2bd"
   },
-  "orbit|ar|missions/earth/faith-7.json :: events.3.note": {
+  "orbit|ar|missions/earth/faith-7.json :: events.splashdown.note": {
     "why": "variant: 22 دورة",
     "tr": "1b364708be"
   },
@@ -3371,7 +3435,7 @@
     "why": "variant: دورة (lap count)",
     "tr": "d4e24050f2"
   },
-  "orbit|ar|missions/earth/friendship-7.json :: events.3.note": {
+  "orbit|ar|missions/earth/friendship-7.json :: events.splashdown.note": {
     "why": "variant: 3 دورات",
     "tr": "5455299dc9"
   },
@@ -3379,7 +3443,7 @@
     "why": "variant: 62 دورة حول الأرض",
     "tr": "ab1fd1d85d"
   },
-  "orbit|ar|missions/earth/gemini4.json :: events.2.note": {
+  "orbit|ar|missions/earth/gemini4.json :: events.splashdown.note": {
     "why": "variant: 62 دورة حول الأرض",
     "tr": "c383979480"
   },
@@ -3387,15 +3451,15 @@
     "why": "variant: رحلة حول الأرض",
     "tr": "c4f2fde0ea"
   },
-  "orbit|ar|missions/earth/sputnik1.json :: events.2.note": {
-    "why": "variant: 315 دورة",
-    "tr": "b2658df950"
-  },
-  "orbit|ar|missions/earth/sputnik1.json :: events.3.note": {
+  "orbit|ar|missions/earth/sputnik1.json :: events.re-entry.note": {
     "why": "variant: 1440 دورة",
     "tr": "7f74257c48"
   },
-  "orbit|ar|missions/moon/artemis2.json :: events.1.note": {
+  "orbit|ar|missions/earth/sputnik1.json :: events.transmitters-silent.note": {
+    "why": "variant: 315 دورة",
+    "tr": "b2658df950"
+  },
+  "orbit|ar|missions/moon/artemis2.json :: events.tli-or-tmi.note": {
     "why": "natural omission: 'sets off on a cislunar trajectory' (leaving Earth orbit implied); read 2026-11-06",
     "tr": "896549435e"
   },
@@ -3655,7 +3719,7 @@
     "why": "natural omission: lanzamientos polares y heliosíncronos",
     "tr": "4a61a2889f"
   },
-  "orbit|es|missions/moon/artemis2.json :: events.1.note": {
+  "orbit|es|missions/moon/artemis2.json :: events.tli-or-tmi.note": {
     "why": "natural omission: 'sets off on a cislunar trajectory' (leaving Earth orbit implied); read 2026-11-06",
     "tr": "71bfb56831"
   },
@@ -3663,7 +3727,7 @@
     "why": "variant: en faire le tour (circled the Earth)",
     "tr": "b41eca8bf4"
   },
-  "orbit|fr|missions/moon/artemis2.json :: events.1.note": {
+  "orbit|fr|missions/moon/artemis2.json :: events.tli-or-tmi.note": {
     "why": "natural omission: 'sets off on a cislunar trajectory' (leaving Earth orbit implied); read 2026-11-06",
     "tr": "4a0fc663a2"
   },
@@ -3687,7 +3751,7 @@
     "why": "field left untranslated English; term not rendered (garble listed)",
     "tr": "e27e7ac488"
   },
-  "orbit|hi|missions/moon/artemis2.json :: events.1.note": {
+  "orbit|hi|missions/moon/artemis2.json :: events.tli-or-tmi.note": {
     "why": "natural omission: 'sets off on a cislunar trajectory' (leaving Earth orbit implied); read 2026-11-06",
     "tr": "6d3a9e8add"
   },
@@ -3703,7 +3767,7 @@
     "why": "natural omission: lanci polari ed eliosincroni",
     "tr": "e3f53a1559"
   },
-  "orbit|it|missions/moon/artemis2.json :: events.1.note": {
+  "orbit|it|missions/moon/artemis2.json :: events.tli-or-tmi.note": {
     "why": "natural omission: 'sets off on a cislunar trajectory' (leaving Earth orbit implied); read 2026-11-06",
     "tr": "ba71fe8613"
   },
@@ -3723,15 +3787,15 @@
     "why": "variant: revolution count (周 / витков / revolutions), not the orbit noun",
     "tr": "39dfbc3810"
   },
-  "orbit|ja|missions/earth/faith-7.json :: events.3.note": {
+  "orbit|ja|missions/earth/faith-7.json :: events.splashdown.note": {
     "why": "variant: 周 (revolution counter)",
     "tr": "81d3c56f75"
   },
-  "orbit|ja|missions/earth/friendship-7.json :: events.3.note": {
+  "orbit|ja|missions/earth/friendship-7.json :: events.splashdown.note": {
     "why": "variant: 周 (revolution counter)",
     "tr": "08c0dd2469"
   },
-  "orbit|ja|missions/earth/shenzhou-5.json :: events.1.note": {
+  "orbit|ja|missions/earth/shenzhou-5.json :: events.landing.note": {
     "why": "re-read 2026-11-18 after the S-row fix (text changed): '14 orbits' counts revolutions of the Earth; Japanese counts them as 14周 (laps), not the orbit as a path",
     "tr": "a5e558c6ee"
   },
@@ -3755,11 +3819,11 @@
     "why": "variant: 돈 (verb to orbit)",
     "tr": "d972ee6daa"
   },
-  "orbit|ko|missions/earth/apollo7.json :: events.3.note": {
+  "orbit|ko|missions/earth/apollo7.json :: events.splashdown.note": {
     "why": "variant: 바퀴 (revolution counter)",
     "tr": "958a1dec80"
   },
-  "orbit|ko|missions/earth/faith-7.json :: events.3.note": {
+  "orbit|ko|missions/earth/faith-7.json :: events.splashdown.note": {
     "why": "variant: 바퀴 (revolution counter)",
     "tr": "5a41c110f0"
   },
@@ -3767,11 +3831,11 @@
     "why": "variant: 돈 (verb to orbit)",
     "tr": "707063ff50"
   },
-  "orbit|ko|missions/earth/friendship-7.json :: events.3.note": {
+  "orbit|ko|missions/earth/friendship-7.json :: events.splashdown.note": {
     "why": "variant: 바퀴 (revolution counter)",
     "tr": "3b8465974d"
   },
-  "orbit|ko|missions/earth/shenzhou-5.json :: events.1.note": {
+  "orbit|ko|missions/earth/shenzhou-5.json :: events.landing.note": {
     "why": "re-read 2026-11-18 after the S-row fix (text changed): '14 orbits' counts revolutions of the Earth; Korean counts them as 14바퀴 (laps), not the orbit as a path",
     "tr": "58e165e28c"
   },
@@ -3779,7 +3843,7 @@
     "why": "variant: 돈 / 바퀴 (verb to orbit)",
     "tr": "ac06db95d9"
   },
-  "orbit|ko|missions/moon/artemis2.json :: events.1.note": {
+  "orbit|ko|missions/moon/artemis2.json :: events.tli-or-tmi.note": {
     "why": "natural omission: 'sets off on a cislunar trajectory' (leaving Earth orbit implied); read 2026-11-06",
     "tr": "9a2eba4f06"
   },
@@ -3883,11 +3947,11 @@
     "why": "variant: omwentelingen (counted revolutions)",
     "tr": "73b69542ff"
   },
-  "orbit|nl|missions/earth/faith-7.json :: events.3.note": {
+  "orbit|nl|missions/earth/faith-7.json :: events.splashdown.note": {
     "why": "variant: omlopen (counted revolutions)",
     "tr": "95ea3efbfa"
   },
-  "orbit|nl|missions/earth/friendship-7.json :: events.3.note": {
+  "orbit|nl|missions/earth/friendship-7.json :: events.splashdown.note": {
     "why": "variant: omlopen (counted revolutions)",
     "tr": "222f9e85e4"
   },
@@ -3895,11 +3959,11 @@
     "why": "variant: omlopen (counted revolutions)",
     "tr": "51827e149f"
   },
-  "orbit|nl|missions/earth/gemini12.json :: events.2.note": {
+  "orbit|nl|missions/earth/gemini12.json :: events.eva-mastered.note": {
     "why": "variant: omlopen (counted revolutions)",
     "tr": "b4bd28d2a9"
   },
-  "orbit|nl|missions/earth/gemini3.json :: events.2.note": {
+  "orbit|nl|missions/earth/gemini3.json :: events.splashdown.note": {
     "why": "variant: omwentelingen (counted revolutions)",
     "tr": "f0fe7d20fc"
   },
@@ -3907,11 +3971,11 @@
     "why": "variant: omwentelingen (counted revolutions)",
     "tr": "f41d2bf51d"
   },
-  "orbit|nl|missions/earth/gemini7.json :: events.2.note": {
+  "orbit|nl|missions/earth/gemini7.json :: events.splashdown.note": {
     "why": "variant: omwentelingen (counted revolutions)",
     "tr": "50080ad897"
   },
-  "orbit|nl|missions/earth/sputnik1.json :: events.2.note": {
+  "orbit|nl|missions/earth/sputnik1.json :: events.transmitters-silent.note": {
     "why": "variant: omwentelingen (counted revolutions)",
     "tr": "c4bce3121a"
   },
@@ -3919,7 +3983,7 @@
     "why": "variant: omwentelingen (counted revolutions)",
     "tr": "f4952d2167"
   },
-  "orbit|nl|missions/earth/vostok-3.json :: events.2.note": {
+  "orbit|nl|missions/earth/vostok-3.json :: events.eject-land.note": {
     "why": "variant: omwentelingen (counted revolutions)",
     "tr": "f904872819"
   },
@@ -3927,9 +3991,13 @@
     "why": "variant: aardomloopvlucht / omwentelingen",
     "tr": "d01065d502"
   },
-  "orbit|nl|missions/moon/artemis2.json :: events.1.note": {
+  "orbit|nl|missions/moon/artemis2.json :: events.tli-or-tmi.note": {
     "why": "natural omission: 'sets off on a cislunar trajectory' (leaving Earth orbit implied); read 2026-11-06",
     "tr": "3d4c7e0098"
+  },
+  "orbit|nl|missions/moon/chandrayaan3.json :: events.phasing-6.description": {
+    "why": "stem gap: afdalingsbaan",
+    "tr": "c958d84b9c"
   },
   "orbit|nl|programs/cassini.json :: narrative.0.md": {
     "why": "variant: omloop (orbit as revolution)",
@@ -4067,7 +4135,7 @@
     "why": "draaien/omloop verb or period sense, natural",
     "tr": "06e76d0781"
   },
-  "orbit|pt-BR|missions/moon/artemis2.json :: events.1.note": {
+  "orbit|pt-BR|missions/moon/artemis2.json :: events.tli-or-tmi.note": {
     "why": "natural omission: 'sets off on a cislunar trajectory' (leaving Earth orbit implied); read 2026-11-06",
     "tr": "a49ca09b83"
   },
@@ -4083,7 +4151,7 @@
     "why": "variant: околоземных (Earth-orbit)",
     "tr": "22bb733097"
   },
-  "orbit|ru|missions/earth/apollo7.json :: events.3.note": {
+  "orbit|ru|missions/earth/apollo7.json :: events.splashdown.note": {
     "why": "variant: виток (count of revolutions)",
     "tr": "43f66fa979"
   },
@@ -4091,7 +4159,7 @@
     "why": "variant: ОКОЛОЗЕМНЫЙ (Earth-orbit adjective, same as sibling pages)",
     "tr": "f4dd31e0df"
   },
-  "orbit|ru|missions/earth/apollo9.json :: events.6.note": {
+  "orbit|ru|missions/earth/apollo9.json :: events.splashdown.note": {
     "why": "variant: виток (count of revolutions)",
     "tr": "78f9e9ce18"
   },
@@ -4115,7 +4183,7 @@
     "why": "variant: виток (count of revolutions)",
     "tr": "1172e8f9ab"
   },
-  "orbit|ru|missions/earth/faith-7.json :: events.3.note": {
+  "orbit|ru|missions/earth/faith-7.json :: events.splashdown.note": {
     "why": "variant: виток (count of revolutions)",
     "tr": "68becec42e"
   },
@@ -4123,7 +4191,7 @@
     "why": "variant: виток (count of revolutions)",
     "tr": "bd71af8a99"
   },
-  "orbit|ru|missions/earth/friendship-7.json :: events.3.note": {
+  "orbit|ru|missions/earth/friendship-7.json :: events.splashdown.note": {
     "why": "variant: виток (count of revolutions)",
     "tr": "f9049b77f8"
   },
@@ -4131,7 +4199,7 @@
     "why": "variant: виток (count of revolutions)",
     "tr": "04f151fa3e"
   },
-  "orbit|ru|missions/earth/gemini12.json :: events.2.note": {
+  "orbit|ru|missions/earth/gemini12.json :: events.eva-mastered.note": {
     "why": "variant: виток (count of revolutions)",
     "tr": "707232bd19"
   },
@@ -4139,7 +4207,7 @@
     "why": "variant: ОКОЛОЗЕМНЫЙ (Earth-orbit adjective, same as sibling pages)",
     "tr": "f4dd31e0df"
   },
-  "orbit|ru|missions/earth/gemini3.json :: events.2.note": {
+  "orbit|ru|missions/earth/gemini3.json :: events.splashdown.note": {
     "why": "variant: виток (count of revolutions)",
     "tr": "e6d16dfbf2"
   },
@@ -4147,7 +4215,7 @@
     "why": "variant: виток (count of revolutions)",
     "tr": "e462efad16"
   },
-  "orbit|ru|missions/earth/gemini6a.json :: events.3.note": {
+  "orbit|ru|missions/earth/gemini6a.json :: events.splashdown.note": {
     "why": "variant: виток (count of revolutions)",
     "tr": "9d35c38211"
   },
@@ -4159,7 +4227,7 @@
     "why": "variant: виток (count of revolutions)",
     "tr": "8c95e91251"
   },
-  "orbit|ru|missions/earth/gemini7.json :: events.2.note": {
+  "orbit|ru|missions/earth/gemini7.json :: events.splashdown.note": {
     "why": "variant: виток (count of revolutions)",
     "tr": "46049cb661"
   },
@@ -4167,7 +4235,7 @@
     "why": "variant: ОКОЛОЗЕМНЫЙ (Earth-orbit adjective, same as sibling pages)",
     "tr": "f4dd31e0df"
   },
-  "orbit|ru|missions/earth/shenzhou-5.json :: events.1.note": {
+  "orbit|ru|missions/earth/shenzhou-5.json :: events.landing.note": {
     "why": "re-read 2026-11-18 after the S-row fix (text changed): '14 orbits' counts revolutions of the Earth; the Russian word is витки (revolutions), not the orbit as a path",
     "tr": "fb8b8cca46"
   },
@@ -4175,7 +4243,7 @@
     "why": "variant: виток (count of revolutions)",
     "tr": "3eba8787d7"
   },
-  "orbit|ru|missions/earth/sigma-7.json :: events.2.note": {
+  "orbit|ru|missions/earth/sigma-7.json :: events.splashdown.note": {
     "why": "variant: виток (count of revolutions)",
     "tr": "736ffbf05e"
   },
@@ -4183,7 +4251,7 @@
     "why": "variant: виток (count of revolutions)",
     "tr": "c3cf5ed569"
   },
-  "orbit|ru|missions/earth/sputnik1.json :: events.2.note": {
+  "orbit|ru|missions/earth/sputnik1.json :: events.transmitters-silent.note": {
     "why": "variant: виток (count of revolutions)",
     "tr": "8ad9c1d4b9"
   },
@@ -4199,11 +4267,11 @@
     "why": "variant: виток (count of revolutions)",
     "tr": "92943f8567"
   },
-  "orbit|ru|missions/earth/vostok-3.json :: events.2.note": {
+  "orbit|ru|missions/earth/vostok-3.json :: events.eject-land.note": {
     "why": "variant: виток (count of revolutions)",
     "tr": "961ddde8e2"
   },
-  "orbit|ru|missions/earth/vostok-5.json :: events.3.note": {
+  "orbit|ru|missions/earth/vostok-5.json :: events.eject-land.note": {
     "why": "variant: виток (count of revolutions); moved from events.2 when the closest-approach row was added 2026-12-15",
     "tr": "c3b8bd30ca"
   },
@@ -4215,7 +4283,7 @@
     "why": "variant: виток (count of revolutions)",
     "tr": "113b2e8b54"
   },
-  "orbit|ru|missions/earth/vostok-6.json :: events.3.note": {
+  "orbit|ru|missions/earth/vostok-6.json :: events.eject-land.note": {
     "why": "variant: виток (count of revolutions); moved from events.2 when the closest-approach row was added 2026-12-15",
     "tr": "b270cc0982"
   },
@@ -4227,11 +4295,11 @@
     "why": "ОКОЛОЗЕМНЫЙ (near-Earth, orbit implied) for EARTH-ORBIT in a type label",
     "tr": "f4dd31e0df"
   },
-  "orbit|ru|missions/moon/artemis2.json :: events.1.note": {
+  "orbit|ru|missions/moon/artemis2.json :: events.tli-or-tmi.note": {
     "why": "natural omission: 'sets off on a cislunar trajectory' (leaving Earth orbit implied); read 2026-11-06",
     "tr": "be809ab8b4"
   },
-  "orbit|ru|missions/moon/beresheet.json :: events.2.note": {
+  "orbit|ru|missions/moon/beresheet.json :: events.tcm-1.note": {
     "why": "variant: многооборотном (multi-orbit)",
     "tr": "bad5112a64"
   },
@@ -4371,11 +4439,11 @@
     "why": "variant: летови око Земље (orbital flight)",
     "tr": "1e15f6448d"
   },
-  "orbit|sr-Cyrl|missions/moon/apollo8.json :: events.3.note": {
+  "orbit|sr-Cyrl|missions/moon/apollo8.json :: events.earthrise.note": {
     "why": "variant: обилазак (orbit count)",
     "tr": "a852cc3816"
   },
-  "orbit|sr-Cyrl|missions/moon/artemis2.json :: events.1.note": {
+  "orbit|sr-Cyrl|missions/moon/artemis2.json :: events.tli-or-tmi.note": {
     "why": "natural omission: 'sets off on a cislunar trajectory' (leaving Earth orbit implied); read 2026-11-06",
     "tr": "04935a7adb"
   },
@@ -4523,6 +4591,10 @@
     "why": "variant: 绕…运行",
     "tr": "fd8715d45b"
   },
+  "orbit|zh-CN|missions/bennu/osiris-rex.json :: events.edl-or-oi-1.label": {
+    "why": "orbit insertion is 制动捕获, the accepted standard Chinese term; orbit is inside it",
+    "tr": "5f20e4f7cf"
+  },
   "orbit|zh-CN|missions/ceres/dawn.json :: description": {
     "why": "variant: 同轨运行 (matched orbits)",
     "tr": "07cce2bb1b"
@@ -4543,7 +4615,7 @@
     "why": "variant: 圈 (laps); re-read 2026-11-06 after the fact-check fixes",
     "tr": "a29da6a264"
   },
-  "orbit|zh-CN|missions/earth/faith-7.json :: events.3.note": {
+  "orbit|zh-CN|missions/earth/faith-7.json :: events.splashdown.note": {
     "why": "variant: 圈 (laps)",
     "tr": "e6424e0e7c"
   },
@@ -4551,15 +4623,15 @@
     "why": "variant: 圈 (laps)",
     "tr": "78c58f3e62"
   },
-  "orbit|zh-CN|missions/earth/friendship-7.json :: events.3.note": {
+  "orbit|zh-CN|missions/earth/friendship-7.json :: events.splashdown.note": {
     "why": "variant: 圈 (laps)",
     "tr": "05afbbb0f2"
   },
-  "orbit|zh-CN|missions/earth/vostok-1.json :: events.2.note": {
+  "orbit|zh-CN|missions/earth/vostok-1.json :: events.retrofire.note": {
     "why": "variant: 降轨 (de-orbit)",
     "tr": "ad0d7a1167"
   },
-  "orbit|zh-CN|missions/earth/vostok-2.json :: events.3.note": {
+  "orbit|zh-CN|missions/earth/vostok-2.json :: events.eject-land.note": {
     "why": "variant: 降轨 (de-orbit)",
     "tr": "111d63e764"
   },
@@ -4571,9 +4643,25 @@
     "why": "variant: 圈 (laps)",
     "tr": "b309b7884e"
   },
-  "orbit|zh-CN|missions/moon/artemis2.json :: events.1.note": {
+  "orbit|zh-CN|missions/mars/escapade.json :: events.edl-or-oi.label": {
+    "why": "orbit insertion is 制动捕获, the accepted standard term",
+    "tr": "a90ebb5fda"
+  },
+  "orbit|zh-CN|missions/mars/maven.json :: events.edl-or-oi.label": {
+    "why": "orbit insertion is 制动捕获, the accepted standard term",
+    "tr": "a90ebb5fda"
+  },
+  "orbit|zh-CN|missions/moon/artemis2.json :: events.tli-or-tmi.note": {
     "why": "natural omission: 'sets off on a cislunar trajectory' (leaving Earth orbit implied); read 2026-11-06",
     "tr": "d7598606a4"
+  },
+  "orbit|zh-CN|missions/psyche/psyche-mission.json :: events.edl-or-oi.label": {
+    "why": "orbit insertion is 制动捕获, the accepted standard term",
+    "tr": "0b1fe2c132"
+  },
+  "orbit|zh-CN|missions/venus/magellan.json :: events.edl-or-oi.label": {
+    "why": "orbit insertion is 制动捕获, the accepted standard term",
+    "tr": "3919acefd9"
   },
   "orbit|zh-CN|programs/chandrayaan.json :: goals.2.md": {
     "why": "variant: 绕月飞行",
@@ -4747,7 +4835,7 @@
     "why": "read 2026-11-04 (chunk 1): a part of the craft (orbital section, landing capsule, deck), written as such",
     "tr": "7db997db4a"
   },
-  "orbiter|ko|missions/mars/mars-express.json :: events.3.note": {
+  "orbiter|ko|missions/mars/mars-express.json :: events.arrival.note": {
     "why": "read 2026-11-04 (chunk 1): natural omission: the sentence does without the word",
     "tr": "4e93e02cb9"
   },
@@ -4759,13 +4847,13 @@
     "why": "read 2026-11-04 (chunk 1): the Shuttle / Buran orbiter: another sense than the binding (a robotic orbiter); re-read 2026-11-06 after the fact-check fixes",
     "tr": "ea65194e0e"
   },
-  "orbiter|ru|missions/mars/mars-express.json :: events.2.note": {
-    "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
-    "tr": "23e7f8b6df"
-  },
-  "orbiter|ru|missions/mars/mars-express.json :: events.3.note": {
+  "orbiter|ru|missions/mars/mars-express.json :: events.arrival.note": {
     "why": "read 2026-11-04 (chunk 1): natural omission: the sentence does without the word",
     "tr": "a7fd5826c4"
+  },
+  "orbiter|ru|missions/mars/mars-express.json :: events.tcm-4.note": {
+    "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
+    "tr": "23e7f8b6df"
   },
   "orbiter|ru|missions/mars/mars3.json :: payload": {
     "why": "read 2026-11-04 (chunk 1): a part of the craft (orbital section, landing capsule, deck), written as such",
@@ -4943,7 +5031,7 @@
     "why": "variant: 탑재량 (payload mass); re-read 2026-11-06 after the fact-check fixes",
     "tr": "e9c5e4c48e"
   },
-  "payload|ko|missions/moon/smart-1.json :: events.0.note": {
+  "payload|ko|missions/moon/smart-1.json :: events.launch.note": {
     "why": "variant: 공동 탑재 (shared ride)",
     "tr": "56ad75dcc0"
   },
@@ -5035,7 +5123,7 @@
     "why": "payload shroud = головной обтекатель, the standard Russian term; no separate payload noun needed",
     "tr": "198e7c88a5"
   },
-  "payload|ru|missions/earth/skylab-1.json :: events.3.note": {
+  "payload|ru|missions/earth/skylab-1.json :: events.shroud-jettison.note": {
     "why": "payload shroud = головной обтекатель, the standard Russian term; no separate payload noun needed",
     "tr": "3122abef1e"
   },
@@ -5155,7 +5243,7 @@
     "why": "read 2026-11-04 (chunk 3): 'polar' shared with another orbit noun (sun-synchronous + polar orbits) or 'orbit near the pole'",
     "tr": "79fc4e58e6"
   },
-  "polar orbit|nl|missions/venus/magellan.json :: events.3.note": {
+  "polar orbit|nl|missions/venus/magellan.json :: events.arrival.note": {
     "why": "read 2026-11-04 (chunk 3): 'polar' shared with another orbit noun (sun-synchronous + polar orbits) or 'orbit near the pole'",
     "tr": "483f654ec3"
   },
@@ -5187,7 +5275,7 @@
     "why": "RP-1 name in English; text uses kérosène/carburant for fuel, no propellant sense",
     "tr": "87372ab221"
   },
-  "propellant|hi|missions/mars/starship-mars-crew.json :: events.5.note": {
+  "propellant|hi|missions/mars/starship-mars-crew.json :: events.return-prop-complete.note": {
     "why": "natural omission",
     "tr": "18c423f6d7"
   },
@@ -5227,7 +5315,7 @@
     "why": "propellant omitted naturally; hydrazine named",
     "tr": "cb6707424d"
   },
-  "propellant|ru|missions/mars/starship-mars-crew.json :: events.5.note": {
+  "propellant|ru|missions/mars/starship-mars-crew.json :: events.return-prop-complete.note": {
     "why": "propellant named by its components (метан, ЖКС)",
     "tr": "071ebba279"
   },
@@ -5314,6 +5402,10 @@
   "rendezvous|ar|fleet/orbiter/near-shoemaker.json :: description": {
     "why": "proper name (mission name in English)",
     "tr": "09cabea57b"
+  },
+  "rendezvous|ar|missions/didymos/hera.json :: events.tcm-2.description": {
+    "why": "stem gap: لالتقائها",
+    "tr": "c8fbcefe61"
   },
   "rendezvous|ar|programs/gemini.json :: goals.1.md": {
     "why": "variant: اللقاء المداري",
@@ -5407,7 +5499,7 @@
     "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
     "tr": "35d5b81581"
   },
-  "rover|ar|missions/moon/luna17.json :: events.4.note": {
+  "rover|ar|missions/moon/luna17.json :: events.final-contact.note": {
     "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
     "tr": "00f126ed8f"
   },
@@ -5443,7 +5535,7 @@
     "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
     "tr": "45387192db"
   },
-  "rover|zh-CN|missions/mars/perseverance.json :: events.3.note": {
+  "rover|zh-CN|missions/mars/perseverance.json :: events.arrival.note": {
     "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
     "tr": "d44dfaff9c"
   },
@@ -5659,7 +5751,7 @@
     "why": "\"دفعه النوعي\" is the binding form with pronoun",
     "tr": "59e147f936"
   },
-  "splashdown|ar|missions/earth/gemini8.json :: events.3.label": {
+  "splashdown|ar|missions/earth/gemini8.json :: events.emergency-splashdown.label": {
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "ec36c41b82"
   },
@@ -5667,7 +5759,7 @@
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "04b009afec"
   },
-  "splashdown|de|missions/earth/polaris-dawn.json :: events.3.note": {
+  "splashdown|de|missions/earth/polaris-dawn.json :: events.splashdown.note": {
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "0b0d0a0c0b"
   },
@@ -5675,11 +5767,11 @@
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "953c84b1e3"
   },
-  "splashdown|de|missions/moon/apollo16.json :: events.10.note": {
+  "splashdown|de|missions/moon/apollo16.json :: events.earth-return.note": {
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "15d04789fa"
   },
-  "splashdown|de|missions/moon/apollo8.json :: events.6.note": {
+  "splashdown|de|missions/moon/apollo8.json :: events.earth-return.note": {
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "6b0c2deff5"
   },
@@ -5691,7 +5783,7 @@
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "025a484fe2"
   },
-  "splashdown|hi|missions/earth/apollo7.json :: events.3.note": {
+  "splashdown|hi|missions/earth/apollo7.json :: events.splashdown.note": {
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "dd33f29a00"
   },
@@ -5699,11 +5791,11 @@
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean; re-read 2026-11-06 after the fact-check fixes",
     "tr": "5f601acb7a"
   },
-  "splashdown|hi|missions/earth/freedom-7.json :: events.3.note": {
+  "splashdown|hi|missions/earth/freedom-7.json :: events.splashdown.note": {
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "5a3d8a65ca"
   },
-  "splashdown|hi|missions/moon/apollo12.json :: events.8.note": {
+  "splashdown|hi|missions/moon/apollo12.json :: events.earth-return.note": {
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "4a7b225c08"
   },
@@ -5711,19 +5803,19 @@
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "b6f86c1ebe"
   },
-  "splashdown|hi|missions/moon/apollo15.json :: events.10.note": {
+  "splashdown|hi|missions/moon/apollo15.json :: events.earth-return.note": {
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "8bf720c063"
   },
-  "splashdown|hi|missions/moon/apollo16.json :: events.10.note": {
+  "splashdown|hi|missions/moon/apollo16.json :: events.earth-return.note": {
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "2382b13050"
   },
-  "splashdown|nl|missions/earth/friendship-7.json :: events.3.note": {
+  "splashdown|nl|missions/earth/friendship-7.json :: events.splashdown.note": {
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "222f9e85e4"
   },
-  "splashdown|nl|missions/earth/inspiration4.json :: events.3.note": {
+  "splashdown|nl|missions/earth/inspiration4.json :: events.splashdown.note": {
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "5cb39b169c"
   },
@@ -5735,7 +5827,7 @@
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "eec2c93b86"
   },
-  "splashdown|pt-BR|missions/moon/apollo10.json :: events.7.note": {
+  "splashdown|pt-BR|missions/moon/apollo10.json :: events.earth-return.note": {
     "why": "read 2026-11-04 (chunk 2): a plain 'came down / landed in the ocean' rendering, or the word left out where the sentence names the ocean",
     "tr": "c936fbe27e"
   },
@@ -5899,7 +5991,7 @@
     "why": "read 2026-12-03: the three deployment steps of the Biomass boom, not a launcher stage",
     "tr": "99187fede1"
   },
-  "stage|ru|missions/mars/mars3.json :: events.0.note": {
+  "stage|ru|missions/mars/mars3.json :: events.launch.note": {
     "why": "variant: разгонный блок (upper stage)",
     "tr": "922929836c"
   },
@@ -6023,17 +6115,37 @@
     "why": "read 2026-11-12: the maser definition says \"star-forming clouds\", a cloud where stars form, not the term \"star-forming region\"; the translation renders that phrase",
     "tr": "0ec03b25b0"
   },
-  "thrust|ar|missions/psyche/psyche-mission.json :: events.3.note": {
+  "thrust|ar|missions/psyche/psyche-mission.json :: events.arrival.note": {
     "why": "variant: محرك أيوني (ion engine)",
     "tr": "7840ad83bd"
+  },
+  "thrust|de|missions/ceres/dawn.json :: events.flyby.description": {
+    "why": "variant: Ionenantrieb (ion propulsion is the thrust source; correct for the sense)",
+    "tr": "87169856d6"
   },
   "thrust|de|science/transfers/coplanar-trajectories.json :: body_paragraphs.0": {
     "why": "\"chemical thrust\" = propulsion, Antrieb natural",
     "tr": "5e0b3709eb"
   },
-  "thrust|fr|missions/psyche/psyche-mission.json :: events.3.note": {
+  "thrust|es|missions/ceres/dawn.json :: events.flyby.description": {
+    "why": "variant: propulsión iónica (ion propulsion is the thrust source; correct for the sense)",
+    "tr": "db5d817eab"
+  },
+  "thrust|fr|missions/ceres/dawn.json :: events.flyby.description": {
+    "why": "variant: propulsion ionique (ion propulsion is the thrust source; correct for the sense)",
+    "tr": "6becdb4b73"
+  },
+  "thrust|fr|missions/psyche/psyche-mission.json :: events.arrival.note": {
     "why": "variant: propulsion ionique (ion propulsion)",
     "tr": "91c9f3e46f"
+  },
+  "thrust|it|missions/ceres/dawn.json :: events.flyby.description": {
+    "why": "variant: propulsione ionica (ion propulsion is the thrust source; correct for the sense)",
+    "tr": "2630f1c425"
+  },
+  "thrust|ja|missions/ceres/dawn.json :: events.flyby.description": {
+    "why": "variant: イオン推進 (ion propulsion), as agreed with other locales",
+    "tr": "e2e00a6390"
   },
   "thrust|ja|missions/mercury/bepicolombo.json :: description": {
     "why": "variant: 推進 (electric propulsion, not a force value)",
@@ -6043,29 +6155,57 @@
     "why": "variant: イオン推進 (propulsion)",
     "tr": "a59cbda3a8"
   },
-  "thrust|ja|missions/psyche/psyche-mission.json :: events.3.note": {
+  "thrust|ja|missions/psyche/psyche-mission.json :: events.arrival.note": {
     "why": "variant: イオン推進 (propulsion)",
     "tr": "0a0e69b38f"
+  },
+  "thrust|ja|missions/psyche/psyche-mission.json :: events.tcm.description": {
+    "why": "variant: イオン推進 (ion propulsion)",
+    "tr": "b85f498a08"
   },
   "thrust|ja|science/transfers/coplanar-trajectories.json :: body_paragraphs.0": {
     "why": "化学推進 = chemical propulsion as a method; natural",
     "tr": "1e1ef038f0"
   },
+  "thrust|ko|missions/ceres/dawn.json :: events.flyby.description": {
+    "why": "variant: 이온 추진 (ion propulsion), as agreed with other locales",
+    "tr": "01bcf67474"
+  },
   "thrust|ko|missions/psyche/psyche-mission.json :: description": {
     "why": "variant: 이온 추진 (propulsion)",
     "tr": "fb2f8ba8b9"
   },
-  "thrust|ko|missions/psyche/psyche-mission.json :: events.3.note": {
+  "thrust|ko|missions/psyche/psyche-mission.json :: events.arrival.note": {
     "why": "variant: 이온 추진 (propulsion)",
     "tr": "fdacfd5251"
+  },
+  "thrust|ko|missions/psyche/psyche-mission.json :: events.tcm.description": {
+    "why": "variant: 이온 추진 (ion propulsion), as agreed for Dawn flyby",
+    "tr": "867d2d8752"
   },
   "thrust|ko|science/transfers/coplanar-trajectories.json :: body_paragraphs.0": {
     "why": "화학 추진 = chemical propulsion method; natural for \"chemical thrust\" as means",
     "tr": "f6ba624598"
   },
+  "thrust|nl|missions/ceres/dawn.json :: events.tli-or-tmi.label": {
+    "why": "natural omission: ionenspiraal (ion-thrust spiral)",
+    "tr": "0047b4d383"
+  },
+  "thrust|pt-BR|missions/ceres/dawn.json :: events.flyby.description": {
+    "why": "variant: propulsão iônica (ion propulsion is the thrust source; correct for the sense)",
+    "tr": "b0c07531cb"
+  },
   "thrust|ru|essays/new-propulsion.json :: body.6.md": {
     "why": "omitted naturally (\"проработав суммарно более пяти с половиной лет\")",
     "tr": "7abd0ee404"
+  },
+  "thrust|sr-Cyrl|missions/ceres/dawn.json :: events.flyby.description": {
+    "why": "variant: јонски погон (ion propulsion); Serbian judgment call, keep",
+    "tr": "09685c6ca8"
+  },
+  "thrust|sr-Cyrl|missions/ceres/dawn.json :: events.tli-or-tmi.label": {
+    "why": "ion thrust dropped in label; Serbian judgment call, keep (candidate: спирала на јонском потиску)",
+    "tr": "6938fe19f3"
   },
   "thrust|zh-CN|essays/new-propulsion.json :: body.33.caption": {
     "why": "figurative brute thrust = 蛮力",
@@ -6075,9 +6215,17 @@
     "why": "thrust time rendered by 工作 (natural omission)",
     "tr": "104d14cfb6"
   },
+  "thrust|zh-CN|missions/ceres/dawn.json :: events.flyby.description": {
+    "why": "variant: 离子推进 (ion propulsion), as agreed with other locales",
+    "tr": "15a9a4bc70"
+  },
   "thrust|zh-CN|missions/mercury/bepicolombo.json :: description": {
     "why": "variant: 电推进 (electric propulsion compound)",
     "tr": "20c6b52d11"
+  },
+  "thrust|zh-CN|missions/psyche/psyche-mission.json :: events.tcm.description": {
+    "why": "variant: 离子推进 (ion propulsion)",
+    "tr": "cce85cdf30"
   },
   "thrust|zh-CN|science/mission-phases/ascent-guidance.json :: body_paragraphs.2": {
     "why": "推重比 is the standard term for thrust-to-weight ratio",
@@ -6087,6 +6235,10 @@
     "why": "化学推进 = chemical propulsion as a method; natural",
     "tr": "e9a011f2ba"
   },
+  "trajectory|ar|missions/saturn/cassini.json :: events.flyby-4.description": {
+    "why": "natural omission",
+    "tr": "fd6f6af2ef"
+  },
   "trajectory|de|essays/new-propulsion.json :: body.29.md": {
     "why": "figurative 'the direction/trend is clear', not a flight path",
     "tr": "c25913ec2b"
@@ -6095,17 +6247,29 @@
     "why": "figurative scale/outlook, not a flight path",
     "tr": "a798cdb6e9"
   },
-  "trajectory|de|missions/mars/mangalyaan.json :: events.2.note": {
+  "trajectory|de|missions/mars/mangalyaan.json :: events.tli-or-tmi.note": {
     "why": "variant: Marskurs",
     "tr": "f557273072"
+  },
+  "trajectory|de|missions/saturn/cassini.json :: events.flyby-4.description": {
+    "why": "trajectory omitted naturally (gravity supplies the 2.5 km/s), as in ru, hi, ar",
+    "tr": "ea5367a0b6"
   },
   "trajectory|de|programs/gaganyaan.json :: outcome.2.md": {
     "why": "figurative \"Richtung\"; not a flight path",
     "tr": "ab038ee189"
   },
-  "trajectory|es|missions/neptune/voyager-2.json :: events.0.note": {
+  "trajectory|es|missions/neptune/voyager-2.json :: events.launch.note": {
     "why": "omitted naturally ('hacia el Grand Tour')",
     "tr": "6df09f2dd3"
+  },
+  "trajectory|es|missions/saturn/cassini.json :: events.flyby-4.description": {
+    "why": "trajectory omitted naturally (gravity supplies the 2.5 km/s), as in ru, hi, ar",
+    "tr": "c9b37de82d"
+  },
+  "trajectory|fr|missions/saturn/cassini.json :: events.flyby-4.description": {
+    "why": "trajectory omitted naturally (gravity supplies the 2.5 km/s), as in ru, hi, ar",
+    "tr": "38435b3cf7"
   },
   "trajectory|hi|essays/generational-starships.json :: body.0.md": {
     "why": "variant: पलायन-पथ (escape trajectory)",
@@ -6119,6 +6283,10 @@
     "why": "orbit sense; कक्षा is correct; re-read 2026-11-06 after the cyclone-count fix",
     "tr": "f01d3b5834"
   },
+  "trajectory|hi|missions/saturn/cassini.json :: events.flyby-4.description": {
+    "why": "natural omission; English trajectory is implicit in the gravity giving the last 2.5 km/s",
+    "tr": "707131478c"
+  },
   "trajectory|hi|programs/gaganyaan.json :: outcome.2.md": {
     "why": "figurative: direction/course, not a flight path",
     "tr": "e20c1533cf"
@@ -6127,6 +6295,10 @@
     "why": "variant: पथ",
     "tr": "57a7aac5f6"
   },
+  "trajectory|it|missions/saturn/cassini.json :: events.flyby-4.description": {
+    "why": "trajectory omitted naturally (gravity supplies the 2.5 km/s), as in ru, hi, ar",
+    "tr": "fc5aa66f81"
+  },
   "trajectory|ja|essays/new-propulsion.json :: body.29.md": {
     "why": "figurative sense (course of events / path ahead), not a flight path",
     "tr": "fd515e983f"
@@ -6134,6 +6306,10 @@
   "trajectory|ja|essays/space-comm-arrays.json :: body.23.md": {
     "why": "figurative sense (course of events / path ahead), not a flight path",
     "tr": "91ea40daa0"
+  },
+  "trajectory|ja|missions/saturn/cassini.json :: events.flyby-4.description": {
+    "why": "natural omission, same as other locales",
+    "tr": "88540c8b6a"
   },
   "trajectory|ko|essays/new-propulsion.json :: body.29.md": {
     "why": "figurative sense (direction of progress / distance scale), not a flight path",
@@ -6155,9 +6331,17 @@
     "why": "variant: 극궤도 (polar orbit around Jupiter); re-read 2026-11-06 after the cyclone-count fix",
     "tr": "f3203fd81b"
   },
-  "trajectory|ko|missions/mercury/messenger.json :: events.1.note": {
+  "trajectory|ko|missions/mercury/messenger.json :: events.flyby-1.note": {
     "why": "trajectory omitted by paraphrase (속도를 낮추기 위한)",
     "tr": "b7b61ec77c"
+  },
+  "trajectory|ko|missions/moon/luna17.json :: events.tli-or-tmi.description": {
+    "why": "variant: 달 전이 궤도 (standard translunar transfer-orbit compound)",
+    "tr": "f14438d85a"
+  },
+  "trajectory|ko|missions/moon/luna24.json :: events.tli-or-tmi.description": {
+    "why": "variant: 달 전이 궤도 (standard translunar transfer-orbit compound)",
+    "tr": "4ba80aa7dd"
   },
   "trajectory|ko|programs/apollo.json :: link_labels./science/transfers/free-return": {
     "why": "variant: 자유 귀환 궤도 (standard compound)",
@@ -6175,6 +6359,18 @@
     "why": "figurative 'the course/direction is clear'",
     "tr": "8dd15f16dd"
   },
+  "trajectory|pt-BR|missions/saturn/cassini.json :: events.flyby-4.description": {
+    "why": "trajectory omitted naturally (gravity supplies the 2.5 km/s), as in ru, hi, ar",
+    "tr": "b48665212e"
+  },
+  "trajectory|ru|missions/saturn/cassini.json :: events.flyby-4.description": {
+    "why": "trajectory omitted naturally (гравитация добавляет скорость)",
+    "tr": "4e3b39ff1b"
+  },
+  "trajectory|sr-Cyrl|missions/saturn/cassini.json :: events.flyby-4.description": {
+    "why": "trajectory omitted naturally (гравитација додаје брзину)",
+    "tr": "6fc3156219"
+  },
   "trajectory|zh-CN|essays/new-propulsion.json :: body.29.md": {
     "why": "figurative sense (the way things are heading / scale), not a flight path",
     "tr": "7aff581353"
@@ -6182,6 +6378,10 @@
   "trajectory|zh-CN|essays/space-comm-arrays.json :: body.23.md": {
     "why": "figurative sense (the way things are heading / scale), not a flight path",
     "tr": "ab5947dc18"
+  },
+  "trajectory|zh-CN|missions/jupiter/juice.json :: events.flyby-4.description": {
+    "why": "natural omission: 直飞木星前 (direct flight to Jupiter), same as other locales",
+    "tr": "7338415144"
   },
   "trajectory|zh-CN|missions/saturn/voyager-1.json :: description": {
     "why": "path rendered as 最直接路径, natural",
@@ -6195,7 +6395,7 @@
     "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
     "tr": "cc0321c642"
   },
-  "upper stage|de|missions/jupiter/galileo.json :: events.0.note": {
+  "upper stage|de|missions/jupiter/galileo.json :: events.launch.note": {
     "why": "read 2026-11-04 (chunk 1): natural omission: the sentence does without the word",
     "tr": "a2aeb30449"
   },
@@ -6203,7 +6403,7 @@
     "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
     "tr": "9bfe9e9fde"
   },
-  "upper stage|es|missions/mars/mars3.json :: events.0.note": {
+  "upper stage|es|missions/mars/mars3.json :: events.launch.note": {
     "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
     "tr": "ef3f056c4d"
   },
@@ -6215,7 +6415,7 @@
     "why": "read 2026-11-04 (chunk 1): natural omission: the sentence does without the word",
     "tr": "bb139f7298"
   },
-  "upper stage|ru|missions/moon/luna21.json :: events.1.note": {
+  "upper stage|ru|missions/moon/luna21.json :: events.tli-or-tmi.note": {
     "why": "read 2026-11-04 (chunk 1): natural omission: the sentence does without the word",
     "tr": "e113ceba6a"
   },

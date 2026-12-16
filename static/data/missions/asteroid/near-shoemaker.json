@@ -61,34 +61,39 @@
   "flight": {
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Delta II",
-        "description": "Cape Canaveral, 1996-02-17. First Discovery-program planetary mission. The spacecraft carried five science instruments to perform the first orbital survey of an asteroid."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-1",
         "met_days": 496,
-        "type": "flyby",
-        "label": "253 Mathilde — flyby",
-        "description": "1997-06-27: NEAR flew within 1,212 km of carbonaceous asteroid 253 Mathilde, returning 500 images of the 50 km body. Largest cratered object ever imaged relative to its size — several giant craters 20–33 km across."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-2",
         "met_days": 706,
-        "type": "flyby",
-        "label": "Earth — gravity assist",
-        "description": "1998-01-23: 540 km Earth flyby, raising the aphelion to match Eros's orbit. The spacecraft was briefly lost after a thruster anomaly aborted its burn of 1998-12-20, 11 months later; NEAR flew past Eros instead and returned 14 months later."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi-1",
         "met_days": 1458,
-        "type": "edl_or_oi",
-        "label": "Eros orbit insertion",
-        "description": "2000-02-14: orbital insertion burn into a 321 × 366 km elliptical orbit around Eros — the first spacecraft to orbit an asteroid. Over 12 months, orbit altitude was steadily reduced to build a 35 km near-circular mapping orbit."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi-2",
         "met_days": 1822,
-        "type": "edl_or_oi",
-        "label": "Eros landing — EDL",
-        "description": "2001-02-12: four braking burns brought it down from about 26 km; it touched down at 1.9 m/s. NEAR Shoemaker soft-landed just south of the saddle-shaped Himeros, near 35.7°S, returning images from about 120 m altitude. First soft landing on any small body. The spacecraft survived and transmitted from the surface for ~16 days."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
       }
     ],
     "interplanetary_profile": {

@@ -12,30 +12,22 @@
   "type": "TRIPULACIÓN DE ESTACIÓN · REALIZADA",
   "first": "Segunda tripulación de Skylab — 59 días, desplegó el parasol de doble mástil para sustituir al original",
   "description": "Bean, Garriott y Lousma — la segunda tripulación que vivió a bordo de Skylab, durante 59 días y 11 horas. Lanzados el 1973-07-28 a las 11:11 UTC en un Saturn IB (SA-207). Durante la aproximación a la estación, un cuarteto de propulsores de control de actitud del módulo de servicio del CSM sufrió una fuga; tras una segunda fuga unos seis días después, el CSM-119 de respaldo fue preparado en Cabo Cañaveral para una posible misión de rescate, pero la tripulación completó el vuelo de forma nominal. Garriott dirigió unas 305 horas-tripulante de observaciones solares con los instrumentos del Apollo Telescope Mount. Tres EVA desplegaron un parasol solar de doble mástil sobre el original, repararon el paquete de giróscopos de velocidad y recuperaron cartuchos de película del ATM. Amerizaron el 1973-09-25 a las 22:19 UTC; el CSM-117 se exhibe en el Glenn Visitor Center, Cleveland.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Saturn IB SA-207 desde LC-39B, 1973-07-28 11:11 UTC.",
-      "type": "nominal"
+      "note": "Saturn IB SA-207 desde LC-39B, 1973-07-28 11:11 UTC."
     },
-    {
-      "met": 6,
+    "csm-thruster-leak": {
       "label": "FUGA EN LOS PROPULSORES DEL CSM",
-      "note": "Segunda fuga en un cuarteto de propulsores RCS del módulo de servicio (la primera fue en la aproximación); el CSM-119 de rescate se preparó en Cabo Cañaveral, pero no voló.",
-      "type": "warning"
+      "note": "Segunda fuga en un cuarteto de propulsores RCS del módulo de servicio (la primera fue en la aproximación); el CSM-119 de rescate se preparó en Cabo Cañaveral, pero no voló."
     },
-    {
-      "met": 9.2633,
+    "twin-pole-shield-eva": {
       "label": "EVA: ESCUDO DE DOS PÉRTIGAS",
-      "note": "La tripulación desplegó un escudo de doble mástil sobre el parasol original.",
-      "type": "nominal"
+      "note": "La tripulación desplegó un escudo de doble mástil sobre el parasol original."
     },
-    {
-      "met": 59.4646,
+    "splashdown": {
       "label": "AMERIZAJE",
-      "note": "CSM-117 amerizó en el Pacífico el 1973-09-25 a las 22:19 UTC.",
-      "type": "nominal"
+      "note": "CSM-117 amerizó en el Pacífico el 1973-09-25 a las 22:19 UTC."
     }
-  ]
+  }
 }

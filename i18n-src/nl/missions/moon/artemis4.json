@@ -6,61 +6,43 @@
   "type": "BEMANDE LANDER · GEPLAND",
   "first": "Eerste bemande maanlanding sinds Apollo 17 (1972)",
   "description": "Sinds NASA's planwijziging van februari 2026 is Artemis IV de missie die mensen terugbrengt naar het maanoppervlak — de eerste bemande landing sinds Apollo 17 in 1972, en de eerste bemande landing bij de zuidpool. De SLS, op zijn laatste vlucht met de tijdelijke bovenste trap, lanceert Orion met vier bemanningsleden naar de Maan. In een baan om de Maan ontmoeten ze een commerciële lander — SpaceX' Starship of Blue Origins Blue Moon, te kiezen na de koppelingstests van Artemis III — en dalen twee astronauten af naar het zuidpoolgebied voor ongeveer een week werk aan het oppervlak, terwijl twee aan boord van Orion blijven. De zuidpool is het doel omdat de permanent beschaduwde kraters waterijs bevatten, dat toekomstige missies kunnen omzetten in drinkwater, zuurstof en raketbrandstof. NASA heeft negen kandidaat-landingsgebieden aangewezen. Gepland voor begin 2028; de bemanning is nog niet bekendgemaakt.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "SLS-LANCERING",
-      "note": "Orion lanceert vanuit KSC LC-39B met bemanning van 4.",
-      "type": "nominal"
+      "note": "Orion lanceert vanuit KSC LC-39B met bemanning van 4."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Trans-lunaire injectie.",
-      "type": "nominal"
+      "note": "Trans-lunaire injectie."
     },
-    {
-      "met": 4,
-      "label": "NRHO-AANKOMST",
-      "note": "Orion arriveert in een hoge maanbaan en ontmoet de wachtende lander.",
-      "type": "nominal"
-    },
-    {
-      "met": 5,
-      "label": "AFDALING",
-      "note": "2 bemanningsleden stappen over naar de lander; aangedreven afdaling naar de zuidpool van de Maan.",
-      "type": "info"
-    },
-    {
-      "met": 12,
-      "label": "ASCENSIE",
-      "note": "De lander keert na ongeveer een week oppervlakteoperaties terug naar een maanbaan.",
-      "type": "nominal"
-    },
-    {
-      "met": 14,
-      "label": "TEI",
-      "note": "Trans-Aarde-injectie.",
-      "type": "nominal"
-    },
-    {
-      "met": 18,
-      "label": "WATERLANDING",
-      "note": "Orion landt in de Stille Oceaan.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "SLS ICPS (tijdelijke cryogene voortstuwingstrap)",
-  "flight_events": [
-    {
-      "met": 1.48,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Eerste koerscorrectie."
     },
-    {
-      "met": 1.5,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Verfijning in de naderingsfase."
+    },
+    "loi": {
+      "label": "NRHO-AANKOMST",
+      "note": "Orion arriveert in een hoge maanbaan en ontmoet de wachtende lander."
+    },
+    "descent-start": {
+      "label": "AFDALING",
+      "note": "2 bemanningsleden stappen over naar de lander; aangedreven afdaling naar de zuidpool van de Maan."
+    },
+    "ascent": {
+      "label": "ASCENSIE",
+      "note": "De lander keert na ongeveer een week oppervlakteoperaties terug naar een maanbaan."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Trans-Aarde-injectie."
+    },
+    "earth-return": {
+      "label": "WATERLANDING",
+      "note": "Orion landt in de Stille Oceaan."
     }
-  ]
+  },
+  "vehicle_stage": "SLS ICPS (tijdelijke cryogene voortstuwingstrap)"
 }

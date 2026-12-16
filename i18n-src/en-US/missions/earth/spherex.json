@@ -6,43 +6,43 @@
   "type": "ALL-SKY INFRARED SURVEY · ACTIVE",
   "first": "NASA's first mission to map the whole sky in 102 infrared colours, launched with the four PUNCH satellites",
   "description": "SPHEREx, NASA's all-sky infrared survey telescope, left Vandenberg on a Falcon 9 on 12 March 2025 at 03:10 UTC, flying south over the Pacific. The booster landed beside the pad about eight minutes later. The second stage coasted, restarted for about 40 seconds, and released SPHEREx 42 minutes after liftoff into a polar, Sun-synchronous orbit about 650 km up that keeps it over the line between day and night, about 98 minutes a lap. Ten minutes later the four PUNCH satellites, which had ridden on a ring below it, were released in pairs. SPHEREx ejected its dust cover on 18 March, began mapping in May and finished its first map of the whole sky in December 2025; three more follow in its two-year prime mission.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch-1": {
       "label": "LAUNCH",
       "note": "Falcon 9 from SLC-4E, Vandenberg, 12 March 2025, 03:10 UTC; south over the Pacific.",
-      "type": "nominal"
+      "title": "Launch from Vandenberg",
+      "description": "12 March 2025 at 03:10 UTC (11 March, 8:10 p.m. PDT), Falcon 9 from Space Launch Complex 4E, flying south over the Pacific into a polar orbit."
     },
-    {
-      "met": 0.0054,
+    "launch-2": {
       "label": "BOOSTER LANDS",
       "note": "B1088, third flight, at Landing Zone 4 a little under 8 min after liftoff.",
-      "type": "nominal"
+      "title": "Booster lands at LZ-4",
+      "description": "Booster B1088, on its third flight, touched down at Landing Zone 4 beside the pad a little under eight minutes after liftoff."
     },
-    {
-      "met": 0.0292,
+    "separation-1": {
       "label": "SPHEREX SEPARATES",
       "note": "42 min after liftoff, after a 40 s second-stage restart to the 650 km orbit.",
-      "type": "nominal"
+      "title": "SPHEREx separates",
+      "description": "About 42 minutes after liftoff, after the second stage restarted for about 40 seconds to reach the 650 km orbit."
     },
-    {
-      "met": 0.0365,
+    "separation-2": {
       "label": "PUNCH DEPLOYED",
       "note": "The four PUNCH satellites leave the ring in pairs at about 52 and 53 min.",
-      "type": "nominal"
+      "title": "PUNCH deployed",
+      "description": "The four PUNCH satellites left the ring below SPHEREx in pairs, about 52 and 53 minutes after liftoff."
     },
-    {
-      "met": 6.0,
+    "phasing": {
       "label": "DUST COVER OFF",
       "note": "Ejected on 18 March 2025, opening the telescope.",
-      "type": "nominal"
+      "title": "Dust cover ejected",
+      "description": "On 18 March 2025 the team commanded SPHEREx to eject the cover that shielded the telescope opening."
     },
-    {
-      "met": 281,
+    "arrival": {
       "label": "FIRST ALL-SKY MAP",
       "note": "Completed in December 2025, after mapping since May; three more to come.",
-      "type": "nominal"
+      "title": "First all-sky map",
+      "description": "SPHEREx completed its first map of the whole sky in December 2025, after mapping since May; three more follow in its two-year prime mission."
     }
-  ],
+  },
   "vehicle_stage": "Falcon 9 second stage"
 }

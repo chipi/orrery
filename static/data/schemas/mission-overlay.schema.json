@@ -60,30 +60,34 @@
       "description": "Editorial lead paragraph (PRD-029 / programs-editorial-voice.md §6) — the why-it-matters, in the programs voice, shown at the top of OVERVIEW. Authored when a program's roster links this mission. Optional; distinct from `description` (the facts)."
     },
     "events": {
-      "type": "array",
-      "items": {
+      "type": "object",
+      "description": "ADR-107: the text of the base record's `flight.events`, keyed by event id. `label` is the short label (the CAPCOM plan, the mission page); `title` the longer label /fly's chips show when it differs; `note` the editorial note; `description` the text /fly's milestone card shows. A field a locale lacks falls back as getMission() says.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["met", "label", "note", "type"],
+        "required": [
+          "label"
+        ],
         "properties": {
-          "met": { "type": "number", "minimum": 0 },
-          "label": { "type": "string", "minLength": 1 },
-          "note": { "type": "string", "minLength": 1 },
-          "type": { "enum": ["nominal", "info", "warning"] }
-        }
-      }
-    },
-    "flight_events": {
-      "type": "array",
-      "description": "Translated label / description of the base record's structural `flight.events[]` that no editorial `events[]` entry sits at (matched by MET, 0.05-day tolerance). getMission() merges them; they win over an editorial match. Locales other than en-US only.",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["met", "label", "description"],
-        "properties": {
-          "met": { "type": "number", "minimum": 0 },
-          "label": { "type": "string", "minLength": 1 },
-          "description": { "type": "string", "minLength": 1 }
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     }

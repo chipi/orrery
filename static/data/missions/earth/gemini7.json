@@ -42,5 +42,31 @@
       "id": "titan-ii-glv",
       "role": "launcher"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "rendezvous-target",
+        "met_days": 11,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "splashdown",
+        "met_days": 13.7743,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Gemini_7 + NSSDCA 1965-100A (landing 14:05:04 UTC 18 Dec)",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

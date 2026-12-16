@@ -6,14 +6,51 @@
   "type": "PRIVATE LANDER · CRASHED",
   "first": "First privately-funded mission to reach the Moon; first Israeli lunar mission",
   "description": "SpaceIL's Beresheet (Hebrew: 'In the beginning') launched as a shared-ride passenger on a Falcon 9 in February 2019. Instead of a direct trans-lunar injection, the small lander performed weeks of perigee-raising phasing burns to climb from a parking orbit out to the Moon — a fuel-saving trajectory pioneered for low-budget missions. After successful lunar orbit insertion on 4 April 2019, an inertial measurement unit reset during descent caused the main engine to shut down. Beresheet crashed in Mare Serenitatis. SpaceIL committed to a successor (Beresheet 2) within days.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Falcon 9 rideshare from Cape Canaveral 2019-02-22.", "type": "nominal" },
-    { "met": 0.01, "label": "PHASING BURN", "note": "First of seven perigee raises to climb from LEO to lunar approach.", "type": "info" },
-    { "met": 10, "label": "TCM 1", "note": "Trajectory correction during multi-orbit climb.", "type": "info" },
-    { "met": 20, "label": "TCM 2", "note": "Second TCM. Apogee approaching lunar capture distance.", "type": "info" },
-    { "met": 41, "label": "LUNAR APPROACH", "note": "Final translunar burn — Beresheet on direct lunar trajectory.", "type": "nominal" },
-    { "met": 41, "label": "LUNAR ORBIT INSERTION", "note": "Capture into elliptical lunar orbit 2019-04-04.", "type": "nominal" },
-    { "met": 48.01, "label": "DESCENT ANOMALY", "note": "IMU reset during powered descent → engine shutdown → crash in Mare Serenitatis 2019-04-11.", "type": "warning" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Falcon 9 rideshare from Cape Canaveral 2019-02-22.",
+      "title": "Launch — Falcon 9 (rideshare)",
+      "description": "Cape Canaveral, 2019-02-22. Israel's SpaceIL Beresheet (\"Genesis\") — the first private/non-governmental lunar mission, launched as a SpaceX rideshare. Funded mostly by Israeli entrepreneur Morris Kahn (~$100M total) after the Google Lunar X PRIZE — for which Beresheet had been a contender — was cancelled."
+    },
+    "phasing": {
+      "label": "PHASING BURN",
+      "note": "First of seven perigee raises to climb from LEO to lunar approach.",
+      "title": "GTO insertion + phasing orbit",
+      "description": "Released into a geostationary transfer orbit. The mission used 6 successive perigee-raise burns over 6 weeks (instead of a single direct TLI) to gradually raise apogee until lunar capture geometry."
+    },
+    "tcm-1": {
+      "label": "TCM 1",
+      "note": "Trajectory correction during multi-orbit climb.",
+      "title": "Perigee raise burn 1",
+      "description": "First of 6 progressive perigee maneuvers."
+    },
+    "tcm-2": {
+      "label": "TCM 2",
+      "note": "Second TCM. Apogee approaching lunar capture distance.",
+      "title": "Perigee raise burn 4",
+      "description": "Mid-sequence orbit raise."
+    },
+    "tli-or-tmi": {
+      "label": "LUNAR APPROACH",
+      "note": "Final translunar burn — Beresheet on direct lunar trajectory.",
+      "title": "Lunar capture",
+      "description": "2019-04-04. Final maneuver captured Beresheet into a 200 × 10,000 km lunar orbit — Israel becomes the 7th country to reach the Moon (after USSR, USA, Japan, ESA, China, India)."
+    },
+    "lunar-orbit-insertion": {
+      "label": "LUNAR ORBIT INSERTION",
+      "note": "Capture into elliptical lunar orbit 2019-04-04."
+    },
+    "edl-or-oi": {
+      "label": "Lunar powered descent — Mare Serenitatis",
+      "description": "2019-04-11. Powered descent toward Mare Serenitatis began nominally."
+    },
+    "anomaly": {
+      "label": "DESCENT ANOMALY",
+      "note": "IMU reset during powered descent → engine shutdown → crash in Mare Serenitatis 2019-04-11.",
+      "title": "Engine shutdown — surface impact",
+      "description": "An IMU failure 14 km above the surface caused the main engine to shut down. The backup engine could not be restarted. Beresheet impacted the surface at ~134 m/s. Despite the failure, the mission achieved lunar orbit and partial descent — the first privately-funded vehicle to do so."
+    }
+  },
   "vehicle_stage": "Falcon 9 second stage to GTO (rideshare)"
 }

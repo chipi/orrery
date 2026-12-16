@@ -6,14 +6,57 @@
   "type": "CREWED LANDER · PLANNED",
   "first": "First crewed lunar landing since Apollo 17 (1972)",
   "description": "Since NASA's February 2026 change of plan, Artemis IV is the mission that returns people to the lunar surface — the first crewed landing since Apollo 17 in 1972, and the first crewed landing near the south pole. SLS, on its last flight with the interim upper stage, launches Orion with four crew towards the Moon. In lunar orbit they meet a commercial lander — SpaceX's Starship or Blue Origin's Blue Moon, chosen after the Artemis III docking tests — and two astronauts descend to the south polar region for about a week of surface work, while two remain aboard Orion. The south pole is the target because its permanently shadowed craters hold water ice, which future missions may turn into drinking water, oxygen and rocket propellant. NASA has identified nine candidate landing regions. Planned for early 2028; the crew has not yet been named.",
-  "events": [
-    { "met": 0, "label": "SLS LAUNCH", "note": "Orion launches from KSC LC-39B with crew of 4.", "type": "nominal" },
-    { "met": 0.13, "label": "TLI", "note": "Trans-lunar injection.", "type": "nominal" },
-    { "met": 4, "label": "NRHO ARRIVAL", "note": "Orion arrives in a high lunar orbit and meets the waiting lander.", "type": "nominal" },
-    { "met": 5, "label": "DESCENT", "note": "2 crew transfer to the lander; powered descent to the lunar south pole.", "type": "info" },
-    { "met": 12, "label": "ASCENT", "note": "The lander returns to lunar orbit after about a week of surface operations.", "type": "nominal" },
-    { "met": 14, "label": "TEI", "note": "Trans-Earth injection.", "type": "nominal" },
-    { "met": 18, "label": "SPLASHDOWN", "note": "Orion splashes down in the Pacific Ocean.", "type": "info" }
-  ],
+  "events": {
+    "launch": {
+      "label": "SLS LAUNCH",
+      "note": "Orion launches from KSC LC-39B with crew of 4.",
+      "title": "Launch — SLS Block 1 / Orion (planned)",
+      "description": "Kennedy Space Center LC-39B, planned for early 2028. Artemis IV is planned as the first crewed lunar landing since Apollo 17 (1972) and the first crewed landing near the south pole. SLS Block 1 flies for the last time with the ICPS upper stage, carrying Orion and four crew."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "Trans-lunar injection.",
+      "title": "Trans-lunar injection",
+      "description": "The ICPS burn sends Orion and its crew on a 4-day coast to Near-Rectilinear Halo Orbit, where the commercial lander — Starship HLS or Blue Moon, not yet chosen — waits."
+    },
+    "tcm-1": {
+      "label": "MCC-1",
+      "description": "First mid-course correction."
+    },
+    "tcm-2": {
+      "label": "MCC-2",
+      "description": "Approach-phase refinement."
+    },
+    "loi": {
+      "label": "NRHO ARRIVAL",
+      "note": "Orion arrives in a high lunar orbit and meets the waiting lander.",
+      "title": "NRHO insertion + lander rendezvous",
+      "description": "Orion captures into Near-Rectilinear Halo Orbit — an elongated lunar orbit with a 3,000 km perilune and a 70,000 km apolune, much cheaper to reach than Apollo's circular low lunar orbit (~0.45 km/s against Apollo's 0.89 km/s). The crew docks with the waiting lander."
+    },
+    "descent-start": {
+      "label": "DESCENT",
+      "note": "2 crew transfer to the lander; powered descent to the lunar south pole.",
+      "title": "Lander powered descent — lunar south pole",
+      "description": "Two crew descend in the lander while two remain in Orion. The target is the south polar region, where NASA has named nine candidate landing regions. A surface stay of about a week is planned — more than twice Apollo's longest, about 3 days on Apollo 17."
+    },
+    "ascent": {
+      "label": "ASCENT",
+      "note": "The lander returns to lunar orbit after about a week of surface operations.",
+      "title": "Lander ascent + return to NRHO",
+      "description": "The lander lifts off and carries the two surface crew back to NRHO, where they transfer to Orion."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Trans-Earth injection.",
+      "title": "Trans-Earth injection",
+      "description": "Orion leaves NRHO on its return trajectory, about ten days after arriving."
+    },
+    "earth-return": {
+      "label": "SPLASHDOWN",
+      "note": "Orion splashes down in the Pacific Ocean.",
+      "title": "Splashdown — Pacific Ocean",
+      "description": "Planned for early 2028. Orion re-enters Earth's atmosphere at lunar-return velocity (~11 km/s) and splashes down in the Pacific."
+    }
+  },
   "vehicle_stage": "SLS ICPS (Interim Cryogenic Propulsion Stage)"
 }

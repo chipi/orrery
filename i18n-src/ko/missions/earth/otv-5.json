@@ -6,24 +6,18 @@
   "type": "무인 우주비행기 · 비행 완료",
   "first": "USA-277 — 궤도상 780일, KSC 셔틀 착륙시설",
   "description": "다섯 번째 X-37B 비행, Atlas V 대신 Falcon 9로 발사한 첫 비행이자 Block 4 Falcon 9에 실린 유일한 X-37B 비행. 2017-09-07 14:00 UTC KSC LC-39A에서 발사(부스터는 발사 경로 아래쪽 LZ-1에서 회수); 2019-10-27 07:51 UTC KSC SLF에 착륙. 궤도상 780일. X-37B가 더 높은 경사각 궤도(54.5°)로 간 첫 비행 — 공개 추적되는 상공 통과 범위를 넓혔다.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "발사",
-      "note": "KSC LC-39A에서 Falcon 9 Block 4 발사, 2017-09-07.",
-      "type": "nominal"
+      "note": "KSC LC-39A에서 Falcon 9 Block 4 발사, 2017-09-07."
     },
-    {
-      "met": 390,
+    "on-orbit-ops": {
       "label": "궤도 운용",
-      "note": "원지점 약 360km, 궤도 경사각 54.5°, 아마추어 추적 기준(공식 발표 없음); 기밀 탑재체 운용.",
-      "type": "info"
+      "note": "원지점 약 360km, 궤도 경사각 54.5°, 아마추어 추적 기준(공식 발표 없음); 기밀 탑재체 운용."
     },
-    {
-      "met": 780,
+    "landing": {
       "label": "착륙",
-      "note": "자동 활주로 착륙(KSC Shuttle Landing Facility, 2019-10-27).",
-      "type": "nominal"
+      "note": "자동 활주로 착륙(KSC Shuttle Landing Facility, 2019-10-27)."
     }
-  ]
+  }
 }

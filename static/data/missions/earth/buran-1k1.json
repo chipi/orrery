@@ -57,5 +57,44 @@
       "id": "baikonur-110",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "liftoff",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "buran-separates",
+        "met_days": 0.0056,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "orbit",
+        "met_days": 0.0325,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "deorbit-burn",
+        "met_days": 0.0973,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "landing",
+        "met_days": 0.1421,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

@@ -7,19 +7,27 @@
   "first": "First spacecraft through the asteroid belt and the first to fly past Jupiter (1973-12-04)",
   "dispatch": "Pioneer 10 went first, into two dangers nobody had measured. No spacecraft had crossed the asteroid belt — thought to be a shooting gallery of debris — or survived Jupiter’s radiation, believed lethal to electronics. Pioneer 10 did both: it crossed the belt unharmed (the belt, it turned out, is mostly empty), reached Jupiter in December 1973 as the first spacecraft ever to do so, and returned the first close images of the giant planet. Then it became the first human-made object aimed out of the solar system for good. Its value was proof — it turned the unknown hazards on the road to the outer planets into known ones, so the Voyagers could be built to face them.",
   "description": "Pioneer 10 was the trail-blazer — first to cross the asteroid belt (which we then learned was much less hazardous than predicted), first to image Jupiter at close range, first to reach a heliocentric distance greater than Pluto’s perihelion (1983). It carries the Pioneer plaque designed by Carl Sagan, Frank Drake, and Linda Salzman Sagan — humanity’s first deliberate interstellar message. Final successful contact 2003-01-23 from ~80 AU; the spacecraft now drifts toward the constellation Taurus, with an encounter near Aldebaran in roughly two million years.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Atlas-Centaur lifts Pioneer 10 on a direct ascent to Jupiter.",
-      "type": "nominal"
+      "title": "Launch — Atlas / Centaur",
+      "description": "Cape Canaveral, 1972-03-03. The first spacecraft launched on a trajectory to escape the solar system — Pioneer 10's primary objective was to prove a probe could survive the asteroid belt crossing and Jupiter's radiation environment. NASA Ames managed the program; engineered by TRW."
     },
-    {
-      "met": 641,
+    "milestone-1": {
+      "label": "Asteroid belt — the first crossing",
+      "description": "1972-07-15. Pioneer 10 entered the main asteroid belt, the first spacecraft to do so. No one knew whether a craft could cross it without being hit; Pioneer 10 came out unscathed on 1973-02-15."
+    },
+    "flyby": {
       "label": "JUPITER CLOSEST APPROACH",
       "note": "Flyby at ~132,000 km — first close-range photographs of the planet.",
-      "type": "nominal"
+      "title": "Jupiter — first encounter",
+      "description": "Closest approach 132,252 km from Jupiter's cloud tops on 1973-12-04 at 02:26 UTC (the evening of 3 December in the US) — the first spacecraft ever to fly past the giant planet. Survived the previously-untested radiation belts, mapped the magnetosphere, returned the first close-up imagery, and gained enough energy from Jupiter's gravity to escape the solar system. Last signal received 2003-01-23 from 80 AU."
+    },
+    "milestone-2": {
+      "label": "Beyond the planets — past Neptune's orbit",
+      "description": "1983-06-13. Pioneer 10 crossed the orbit of Neptune, the first human-made object to go beyond Neptune. Pluto was then inside Neptune's orbit, so no planet lay farther out."
     }
-  ],
+  },
   "vehicle_stage": "TE-364-4 (Star-37E) third stage"
 }

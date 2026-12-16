@@ -6,36 +6,26 @@
   "type": "TESTE ORBITAL NÃO TRIPULADO · REALIZADO",
   "first": "O único voo espacial de um orbitador Buran, lançado, pilotado e pousado sem ninguém a bordo",
   "description": "O Buran 1K1 foi o único voo espacial do orbitador soviético Buran, realizado sem nenhum tripulante a bordo. Um foguete Energia o lançou do Sítio 110 de Baikonur em 15 de novembro de 1988, às 06:00 pelo horário de Moscou (03:00 UTC), sob um alerta de tempestade. Oito minutos depois, o Buran se separou do núcleo já esgotado e acionou o próprio motor duas vezes para atingir uma órbita de cerca de 250 por 255 km, com inclinação de 51,6 graus. Na sua segunda revolução, disparou novamente sobre o Pacífico, reentrou na atmosfera sobre o Atlântico e voltou para Baikonur sob o controle de seus próprios computadores. Escolhendo o próprio caminho, fez uma curva para o norte da pista, retomou o curso final e pousou em Yubileyniy, em meio a um vento lateral de rajadas, às 09:24:42 pelo horário de Moscou, cerca de 205 minutos após a decolagem. Seus paraquedas de frenagem se abriram e ele parou a poucos metros da linha central. Nunca mais voou: o programa foi cancelado em 1993, e este orbitador foi destruído em 2002, quando o teto de seu hangar desabou.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "liftoff": {
       "label": "DECOLAGEM",
-      "note": "O Energia decola da Plataforma 110 de Baikonur, 06:00, horário de Moscou (03:00 UTC), 1988-11-15.",
-      "type": "nominal"
+      "note": "O Energia decola da Plataforma 110 de Baikonur, 06:00, horário de Moscou (03:00 UTC), 1988-11-15."
     },
-    {
-      "met": 0.0056,
+    "buran-separates": {
       "label": "SEPARAÇÃO DO BURAN",
-      "note": "Oito minutos após a decolagem, o Buran se separa do núcleo já esgotado.",
-      "type": "nominal"
+      "note": "Oito minutos após a decolagem, o Buran se separa do núcleo já esgotado."
     },
-    {
-      "met": 0.0325,
+    "orbit": {
       "label": "ÓRBITA",
-      "note": "A segunda ignição do próprio motor o leva à sua órbita de trabalho, de cerca de 250 por 255 km.",
-      "type": "nominal"
+      "note": "A segunda ignição do próprio motor o leva à sua órbita de trabalho, de cerca de 250 por 255 km."
     },
-    {
-      "met": 0.0973,
+    "deorbit-burn": {
       "label": "QUEIMA DE DESORBITAÇÃO",
-      "note": "Sobre o Pacífico, 08:20 pelo horário de Moscou: a ignição de desorbitagem.",
-      "type": "nominal"
+      "note": "Sobre o Pacífico, 08:20 pelo horário de Moscou: a ignição de desorbitagem."
     },
-    {
-      "met": 0.1421,
+    "landing": {
       "label": "POUSO",
-      "note": "Yubileyniy, Baikonur, 09:24:42, horário de Moscou, após duas revoluções.",
-      "type": "nominal"
+      "note": "Yubileyniy, Baikonur, 09:24:42, horário de Moscou, após duas revoluções."
     }
-  ]
+  }
 }

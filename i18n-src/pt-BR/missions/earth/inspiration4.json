@@ -12,30 +12,22 @@
   "type": "VEÍCULO LIVRE TRIPULADO · REALIZADA",
   "first": "Primeiro voo espacial orbital totalmente civil; arrecadou US$ 243 M para o St. Jude Children's Research Hospital",
   "description": "Jared Isaacman, Sian Proctor, Hayley Arceneaux e Chris Sembroski — o primeiro voo orbital tripulado inteiramente por pessoas que não eram astronautas governamentais profissionais. Lançados em 2021-09-16 às 00:02 UTC do LC-39A no Falcon 9 B1062 (terceiro voo), a bordo da Crew Dragon Resilience (C207, já voada na Crew-1). Atingiram uma órbita circular de 585 km com 51,6° de inclinação — a maior órbita tripulada desde as missões de manutenção do Hubble. Sem atracagem com qualquer estação; três dias de voo livre, incluindo a primeira cúpula a bordo (substituindo o adaptador de atracagem). Amerissaram na costa da Flórida em 2021-09-18 às 23:06 UTC. A missão arrecadou mais de US$ 243 M para o St. Jude Children's Research Hospital — Arceneaux é ex-paciente do St. Jude e a primeira sobrevivente de câncer em órbita.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Falcon 9 B1062 a partir de LC-39A, 2021-09-16 00:02 UTC.",
-      "type": "nominal"
+      "note": "Falcon 9 B1062 a partir de LC-39A, 2021-09-16 00:02 UTC."
     },
-    {
-      "met": 0.05,
+    "orbit": {
       "label": "ÓRBITA",
-      "note": "585 km circular, inclinação de 51,6° — a órbita tripulada mais alta desde a manutenção do Hubble.",
-      "type": "nominal"
+      "note": "585 km circular, inclinação de 51,6° — a órbita tripulada mais alta desde a manutenção do Hubble."
     },
-    {
-      "met": 1,
+    "cupola-window": {
       "label": "JANELA DA CÚPULA",
-      "note": "Primeira visualização através da cúpula do Crew Dragon (substituindo o adaptador de acoplamento).",
-      "type": "info"
+      "note": "Primeira visualização através da cúpula do Crew Dragon (substituindo o adaptador de acoplamento)."
     },
-    {
-      "met": 2.96,
+    "splashdown": {
       "label": "AMERISSAGEM",
-      "note": "Resilience amarou ao largo da costa da Flórida em 2021-09-18 23:06 UTC.",
-      "type": "nominal"
+      "note": "Resilience amarou ao largo da costa da Flórida em 2021-09-18 23:06 UTC."
     }
-  ]
+  }
 }

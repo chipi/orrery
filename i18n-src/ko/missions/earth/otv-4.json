@@ -6,24 +6,18 @@
   "type": "무인 우주비행기 · 비행 완료",
   "first": "USA-261 / AFSPC-5 — 궤도상 718일, KSC 셔틀 착륙시설",
   "description": "네 번째 X-37B 비행입니다. 2015-05-20 15:05 UTC CCAFS SLC-41에서 Atlas V 501 AV-054로 발사되었고, 2017-05-07 11:47 UTC에 케네디 우주 센터 셔틀 착륙시설(Space Shuttle 궤도선이 쓰던 바로 그 4.6 km 활주로)에 OTV로는 처음 착륙했습니다. AFRL의 홀 효과 추력기 실험(XR-5A, 이온 추진)과 NASA Materials Exposure Test bed를 탑재했습니다.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "발사",
-      "note": "CCAFS SLC-41에서 Atlas V 501 (AV-054) 발사, 2015-05-20.",
-      "type": "nominal"
+      "note": "CCAFS SLC-41에서 Atlas V 501 (AV-054) 발사, 2015-05-20."
     },
-    {
-      "met": 359,
+    "on-orbit-ops": {
       "label": "궤도 운용",
-      "note": "아마추어 관측에 따른 원지점 약 325 km(공식 발표 없음); 기밀 탑재체 운용.",
-      "type": "info"
+      "note": "아마추어 관측에 따른 원지점 약 325 km(공식 발표 없음); 기밀 탑재체 운용."
     },
-    {
-      "met": 718,
+    "landing": {
       "label": "착륙",
-      "note": "자동 활주로 착륙(KSC Shuttle Landing Facility) 2017-05-07.",
-      "type": "nominal"
+      "note": "자동 활주로 착륙(KSC Shuttle Landing Facility) 2017-05-07."
     }
-  ]
+  }
 }

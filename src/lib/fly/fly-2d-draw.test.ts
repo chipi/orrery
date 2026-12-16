@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { computeMissionApply, type MissionApplyDefaults } from '$lib/fly-mission-apply';
 import type { Mission } from '$types/mission';
 import { createPlan2dState, drawPlanView, type Plan2dInput } from './fly-2d-draw';
+import { readMissionFile } from '$lib/test-helpers/mission-file';
 
 const DEFAULTS: MissionApplyDefaults = {
   depFallback: 9000,
@@ -11,8 +12,7 @@ const DEFAULTS: MissionApplyDefaults = {
   arrLabelFallback: 'ARR TBD',
 };
 
-const load = (path: string) =>
-  JSON.parse(readFileSync(`static/data/missions/${path}.json`, 'utf8')) as Mission;
+const load = (path: string): Mission => readMissionFile(path);
 
 /** The trajectory file /fly loads for a mission (flyTrajectoryPath), not /explore's. */
 const waypoints = (id: string) =>

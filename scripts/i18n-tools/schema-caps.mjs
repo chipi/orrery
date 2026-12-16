@@ -2,7 +2,7 @@
 // static/data/schemas/*.schema.json, not copied here), written for a shortening round.
 //   node scripts/i18n-tools/schema-caps.mjs <edits.json> <work.json> [--out=over-cap.json]
 // Capped fields: science-section-overlay intro_sentence, science-tab-intro headline,
-// fleet-overlay tagline, mission events[].label. Lengths are code points, as the schema counts.
+// fleet-overlay tagline, mission events.<id>.label. Lengths are code points, as the schema counts.
 // --out defaults to over-cap.json beside the edits: [{rel, at, cap, len, en, new}].
 // Prints per field the count over and the longest.
 import fs from 'node:fs';
@@ -31,9 +31,9 @@ const FIELDS = [
   ['tagline', /^tagline$/, 'fleet-overlay', ['properties', 'tagline']],
   [
     'label',
-    /(^|\.)events\.\d+\.label$/,
-    'mission',
-    ['properties', 'flight', 'properties', 'events', 'items', 'properties', 'label'],
+    /(^|\.)events\.[a-z0-9-]+\.label$/,
+    'mission-overlay',
+    ['properties', 'events', 'additionalProperties', 'properties', 'label'],
   ],
 ];
 

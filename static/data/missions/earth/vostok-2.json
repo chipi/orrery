@@ -45,5 +45,39 @@
       "id": "baikonur-1-5",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "sleep",
+        "met_days": 0.3958,
+        "time_precision": "minute",
+        "source": "Orbital Focus https://www.orbitalfocus.uk/Diaries/Vostok/Vostok.php (rest period from 15:30 UTC, awakened 23:37) + RussianSpaceWeb https://www.russianspaceweb.com/vostok2.html (scheduled sleep 18:30-02:00 Moscow time)",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "earth-photos",
+        "met_days": 0.5,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "eject-land",
+        "met_days": 1.0542,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Vostok_2 (landing 07:18 UTC 7 Aug)",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

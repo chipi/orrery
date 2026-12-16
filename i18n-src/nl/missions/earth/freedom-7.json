@@ -10,30 +10,22 @@
   "type": "BEMAND SUBORBITAAL · GEVLOGEN",
   "first": "Eerste Amerikaan in de ruimte",
   "description": "De 15 minuten durende suborbitale vlucht van Alan Shepard — eerste Amerikaan in de ruimte, 23 dagen na Joeri Gagarins Vostok 1-baanvlucht. Apogeum 187 km; maximale versnelling 11,6 g bij terugkeer; piek van 6,3 g bij de lancering; maximale dynamische druk ongeveer 28 kPa. De capsule Freedom 7 plonsde 487 km verder in de Atlantische Oceaan neer. Shepard zou bij het apogeum \"What a beautiful view\" hebben opgemerkt. De vlucht was suborbitaal omdat de Mercury-Redstone-draagraket de baansnelheid niet kon halen; volgende orbitale Mercury-missies gebruikten de krachtigere Atlas LV-3B. De capsule Freedom 7 is te zien in het Smithsonian National Air and Space Museum, Washington DC.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Mercury-Redstone 3 (MR-3) vanaf Cape Canaveral LC-5, 1961-05-05 14:34 UTC.",
-      "type": "nominal"
+      "note": "Mercury-Redstone 3 (MR-3) vanaf Cape Canaveral LC-5, 1961-05-05 14:34 UTC."
     },
-    {
-      "met": 0.0028,
+    "periscope": {
       "label": "PERISCOOP",
-      "note": "Shepard aan de periscoop: \"Wat een prachtig uitzicht.\" Bewolking boven de oostkust van Florida; hij meldt het Okeechobeemeer en identificeert Andros.",
-      "type": "info"
+      "note": "Shepard aan de periscoop: \"Wat een prachtig uitzicht.\" Bewolking boven de oostkust van Florida; hij meldt het Okeechobeemeer en identificeert Andros."
     },
-    {
-      "met": 0.0035,
+    "apogee": {
       "label": "APOGEUM",
-      "note": "Apogeum van 187 km; gewichtloosheid gedurende ~5 min.",
-      "type": "info"
+      "note": "Apogeum van 187 km; gewichtloosheid gedurende ~5 min."
     },
-    {
-      "met": 0.0107,
+    "splashdown": {
       "label": "WATERLANDING",
-      "note": "De capsule landde 487 km verderop in de Atlantische Oceaan. Berging door de USS Lake Champlain.",
-      "type": "nominal"
+      "note": "De capsule landde 487 km verderop in de Atlantische Oceaan. Berging door de USS Lake Champlain."
     }
-  ]
+  }
 }

@@ -6,43 +6,31 @@
   "type": "ORBITADOR EN SERVICIO · MÓDULO DE ATERRIZAJE PERDIDO",
   "first": "Primer intento de la India de alunizar suavemente en la Luna",
   "description": "Chandrayaan-2 fue la segunda misión lunar de la ISRO y su primer intento de alunizaje suave: un orbitador, el módulo de aterrizaje Vikram y el róver Pragyan de 27 kg, lanzados juntos desde Sriharikota el 2019-07-22. El orbitador fue capturado en órbita lunar el 2019-08-20, Vikram se separó el 2019-09-02 y el módulo inició su descenso propulsado hacia la región polar sur el 2019-09-06. Se perdió el contacto a unos 2.1 km de altitud y Vikram se estrelló. El Lunar Reconnaissance Orbiter (LRO) de la NASA encontró después el lugar del impacto (70.881° S, 22.784° E), cuando un particular de Chennai detectó restos en sus imágenes. El orbitador siguió funcionando: sus ocho instrumentos (CLASS, XSM, DFSAR, IIRS, ChACE-2, TMC-2, RAMBHA-DFRS y OHRC) seguían cartografiando la Luna desde una órbita polar en 2026, y su cámara OHRC fotografió más tarde el lugar de alunizaje de Chandrayaan-3.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "LVM3 M1 (anteriormente GSLV Mk III) desde Sriharikota, 2019-07-22.",
-      "type": "nominal"
+      "note": "LVM3 M1 (anteriormente GSLV Mk III) desde Sriharikota, 2019-07-22."
     },
-    {
-      "met": 22.49,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Inyección translunar el 2019-08-13, tras una serie de encendidos para elevar la órbita terrestre.",
-      "type": "nominal"
+      "note": "Inyección translunar el 2019-08-13, tras una serie de encendidos para elevar la órbita terrestre."
     },
-    {
-      "met": 28.76,
+    "arrival": {
       "label": "LOI",
-      "note": "Inserción en órbita lunar el 2019-08-20, en una órbita de 18,072 x 114 km.",
-      "type": "nominal"
+      "note": "Inserción en órbita lunar el 2019-08-20, en una órbita de 18,072 x 114 km."
     },
-    {
-      "met": 41.94,
+    "separation": {
       "label": "SEPARACIÓN DE VIKRAM",
-      "note": "Vikram, con el róver Pragyan en su interior, se separa del orbitador el 2019-09-02.",
-      "type": "nominal"
+      "note": "Vikram, con el róver Pragyan en su interior, se separa del orbitador el 2019-09-02."
     },
-    {
-      "met": 46.45,
+    "edl-or-oi": {
       "label": "MÓDULO PERDIDO",
-      "note": "El descenso propulsado comienza hacia las 20:08 UTC del 2019-09-06 (7 de septiembre en la India); se pierde el contacto a unos 2.1 km de altitud y Vikram se estrella.",
-      "type": "warning"
+      "note": "El descenso propulsado comienza hacia las 20:08 UTC del 2019-09-06 (7 de septiembre en la India); se pierde el contacto a unos 2.1 km de altitud y Vikram se estrella."
     },
-    {
-      "met": 133,
+    "crash-site-found": {
       "label": "LUGAR DEL IMPACTO HALLADO",
-      "note": "El LRO de la NASA localiza el lugar del impacto de Vikram (70.881° S, 22.784° E), anunciado el 2019-12-02; el orbitador sigue cartografiando.",
-      "type": "info"
+      "note": "El LRO de la NASA localiza el lugar del impacto de Vikram (70.881° S, 22.784° E), anunciado el 2019-12-02; el orbitador sigue cartografiando."
     }
-  ],
+  },
   "vehicle_stage": "etapa superior criogénica del LVM3"
 }

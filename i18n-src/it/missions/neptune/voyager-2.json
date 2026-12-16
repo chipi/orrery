@@ -7,46 +7,35 @@
   "first": "L'unica navicella spaziale a visitare Urano e Nettuno; Grand Tour di quattro pianeti giganti",
   "dispatch": "Voyager 2 ha compiuto il viaggio che forse non verrà mai più ripetuto. Lanciata sedici giorni prima della sua gemella, su un arco più lento e più lungo, è l'unica sonda ad aver mai visitato Urano e Nettuno — due mondi che, a distanza di decenni, conosciamo ancora quasi solo grazie alle poche ore che ha impiegato a sfrecciare accanto a ciascuno. Ha scoperto un pianeta inclinato su un fianco, i venti più veloci del sistema solare e una luna ghiacciata che sprigiona geyser nello spazio; poi, nel 2018, anch'essa è entrata nello spazio interstellare. Ogni piano serio di ritorno ai giganti di ghiaccio poggia ancora su ciò che questa singola sonda ha visto mentre si allontanava.",
   "description": "La gemella che non si fermò quando i budget si ridussero, la Voyager 2 portò il Grand Tour da Giove e Saturno fino a Urano e Nettuno — ancora oggi le uniche immagini ravvicinate che abbiamo dei giganti di ghiaccio. Il suo incontro con Nettuno nel 1989 rivelò la Grande Macchia Oscura e i geyser di Tritone. Oggi entrambe le Voyager navigano nello spazio interstellare con un disco d'oro come biglietto da visita dell'umanità. Orrery elenca Nettuno come destinazione del catalogo; il percorso reale si basava su molteplici fionde gravitazionali.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Titan IIIE solleva la Voyager 2 da Cape Canaveral su una traiettoria Grand-Tour.",
-      "type": "nominal"
+      "note": "Titan IIIE solleva la Voyager 2 da Cape Canaveral su una traiettoria Grand-Tour."
     },
-    {
-      "met": 4388,
-      "label": "NETTUNO AVVICINAMENTO PIÙ VICINO",
-      "note": "Sorvolo di Nettuno e della grande luna Tritone; ultimo incontro planetario del Grand Tour.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Centaur + TE-364-4 (Star-37E)",
-  "flight_events": [
-    {
-      "met": 688,
+    "flyby-1": {
       "label": "Giove — fionda gravitazionale",
       "description": "Massimo avvicinamento di 721.670 km il 1979-07-09. Scopre la superficie liscia di ghiaccio d'acqua di Europa e riprende le prime immagini dettagliate dei terreni chiari e scuri di Ganimede; conferma le osservazioni vulcaniche di Voyager 1 su Io. La gravità di Giove piega la traiettoria verso Saturno, raggiunto 26 mesi dopo: la prima delle tre fionde planetarie della missione."
     },
-    {
-      "met": 1467,
+    "flyby-2": {
       "label": "Saturno — fionda gravitazionale",
       "description": "Massimo avvicinamento di 101.000 km il 1981-08-26. Invia le immagini più dettagliate degli anelli di Saturno mai ottenute fino ad allora (raggi, anello F intrecciato) e rivela la struttura generale della rotazione caotica di Iperione. La geometria dell'incontro doveva passare per lo stretto corridoio tra Urano e l'estremo sud dell'eclittica: l'unica via che manteneva raggiungibili entrambi i giganti di ghiaccio."
     },
-    {
-      "met": 3079,
+    "flyby-3": {
       "label": "Urano — fionda gravitazionale",
       "description": "Massimo avvicinamento di 81.500 km il 1986-01-24: l'unica visita di una sonda a Urano fino a oggi. Rivela l'inclinazione assiale estrema del pianeta, di 98°, 10 nuove lune e un campo magnetico inclinato. Voyager 2 attraversa il piano degli anelli a 14,5 km/s; la fionda deve poi piegare la traiettoria di circa 50° per raggiungere Nettuno tre anni dopo."
     },
-    {
-      "met": 4387.7682,
+    "flyby-4": {
+      "label": "NETTUNO AVVICINAMENTO PIÙ VICINO",
+      "note": "Sorvolo di Nettuno e della grande luna Tritone; ultimo incontro planetario del Grand Tour."
+    },
+    "flyby-5": {
       "label": "Tritone — sorvolo",
       "description": "1989-08-25, circa cinque ore dopo Nettuno, a circa 40.000 km dalla luna più grande di Nettuno. Tritone aveva la temperatura superficiale più bassa di qualsiasi corpo naturale osservato da Voyager, -235 °C, una superficie giovane e geyser attivi che sparavano materiale verso il cielo."
     },
-    {
-      "met": 15051.896,
+    "milestone": {
       "label": "Eliopausa — nello spazio interstellare",
       "description": "2018-11-05. Voyager 2 attraversò il bordo esterno dell'eliosfera, il secondo oggetto costruito dall'uomo a raggiungere lo spazio tra le stelle."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur + TE-364-4 (Star-37E)"
 }

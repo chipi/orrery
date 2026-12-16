@@ -6,53 +6,38 @@
   "type": "ORBITEUR ROBOTISÉ · RÉALISÉE",
   "first": "Premier engin spatial européen à atteindre la Lune ; première mission à atteindre la Lune sous propulsion ionique",
   "description": "Première mission lunaire de l'ESA et premier engin spatial européen à atteindre la Lune. SMART = Small Missions for Advanced Research in Technology — et la technologie clé était un propulseur ionique électrique solaire à effet Hall (PPS-1350-G), à l'époque le plus grand propulseur de ce type jamais lancé. Lancé le 2003-09-27 en charge utile partagée sur une Ariane 5 depuis Kourou, l'engin spatial de 367 kg a utilisé son moteur ionique au xénon de 1,2 kW pendant 13 mois pour relever lentement son orbite terrestre, avant d'être capturé par la gravité lunaire le 2004-11-15 — une spirale à faible poussée de 13 mois, au lieu du transfert chimique habituel de quelques jours. Exploité pendant environ 22 mois en orbite lunaire polaire, il a renvoyé des images de la caméra AMIE, des cartes élémentaires de la Lune par fluorescence X (D-CIXS) et des spectres minéralogiques dans l'infrarouge (SIR). Il a percuté volontairement Lacus Excellentiae (34,4° S, 46,2° W) le 2006-09-03 à 05:42 UTC — l'éclair de l'impact a été observé en direct depuis le Canada-France-Hawaii Telescope.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Ariane 5G depuis Kourou 2003-09-27 23:14 UTC — charge utile partagée avec Insat-3E + e-Bird.",
-      "type": "nominal"
+      "note": "Ariane 5G depuis Kourou 2003-09-27 23:14 UTC — charge utile partagée avec Insat-3E + e-Bird."
     },
-    {
-      "met": 0,
+    "ion-drive-start": {
       "label": "DÉMARRAGE MOTEUR IONIQUE",
-      "note": "Le propulseur ionique à effet Hall PPS-1350-G débute une spirale à faible poussée de 13 mois.",
-      "type": "nominal"
+      "note": "Le propulseur ionique à effet Hall PPS-1350-G débute une spirale à faible poussée de 13 mois."
     },
-    {
-      "met": 412.531,
-      "label": "CAPTURE LUNAIRE",
-      "note": "Capturé par la gravité lunaire 2004-11-15 — premier engin spatial européen à la Lune.",
-      "type": "nominal"
-    },
-    {
-      "met": 720,
-      "label": "CARTOGRAPHIE D-CIXS",
-      "note": "D-CIXS par fluorescence X livre des cartes élémentaires de la Lune.",
-      "type": "info"
-    },
-    {
-      "met": 1072,
-      "label": "IMPACT LACUS EXCELLENTIAE",
-      "note": "Impact délibéré à 34,4° S, 46,2° W le 2006-09-03 05:42 UTC. Éclair d'impact observé depuis le CFHT.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 378.531,
+    "tli-or-tmi": {
       "label": "Dernier arc à poussée continue",
       "description": "Après des manœuvres de résonance lunaire en août, septembre et octobre 2004, un dernier arc de 100 heures de poussée ionique continue (10-14 octobre 2004) porte l'apogée à la distance de la Lune."
     },
-    {
-      "met": 414.256,
+    "arrival": {
+      "label": "CAPTURE LUNAIRE",
+      "note": "Capturé par la gravité lunaire 2004-11-15 — premier engin spatial européen à la Lune."
+    },
+    "tcm": {
       "label": "Le moteur ionique s'allume pour abaisser l'orbite lunaire",
       "description": "2004-11-15 05:24 UT. Le moteur ionique entame une période de poussée de 4,5 jours pour abaisser l'orbite, de l'orbite de capture initiale de 4 962 x 51 477 km à 81 degrés vers une orbite polaire de 300 x 3 000 km."
     },
-    {
-      "met": 414.773,
+    "edl-or-oi": {
       "label": "Premier périlune — en orbite lunaire",
       "description": "2004-11-15 17:48 UT. SMART-1 passe son premier périlune à environ 5 000 km au-dessus de la surface ; l'ESA fait du 15 novembre 2004 la date d'arrivée en orbite lunaire, 415 jours après le lancement."
+    },
+    "d-cixs-mapping": {
+      "label": "CARTOGRAPHIE D-CIXS",
+      "note": "D-CIXS par fluorescence X livre des cartes élémentaires de la Lune."
+    },
+    "lacus-excellentiae-impact": {
+      "label": "IMPACT LACUS EXCELLENTIAE",
+      "note": "Impact délibéré à 34,4° S, 46,2° W le 2006-09-03 05:42 UTC. Éclair d'impact observé depuis le CFHT."
     }
-  ]
+  }
 }

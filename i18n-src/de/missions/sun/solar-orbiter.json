@@ -6,50 +6,39 @@
   "type": "SONNEN-ORBITER · AKTIV",
   "first": "Erste Mission, die für detaillierte Aufnahmen der Polarregionen der Sonne konzipiert wurde; ergänzt die Messungen der Parker Solar Probe in der Korona durch Fernerkundung aus hohen Breitengraden",
   "description": "Von der ESA geleitete Mission mit NASA-Start und zwei Instrumenten (SoloHI und Heavy Ion Sensor). Während die Parker Solar Probe näher herankommt als je zuvor, fliegt Solar Orbiter höher — mit wiederholten Venus-Swing-by-Manövern über ein Jahrzehnt, um aus der Ekliptik auf ~33° heliografische Inklination zu steigen. Von diesem Aussichtspunkt aus bildet die Instrumentenausstattung (PHI, EUI, SPICE, STIX, METIS, SoloHI + vier In-situ-Pakete) die polaren Magnetfelder der Sonne ab, verfolgt die Beschleunigung des Sonnenwinds in Echtzeit und verknüpft Fern- und In-situ-Messungen simultan. Erstes Perihel am 15.06.2020 bei 0,51 AE. Perihelpassage P5 am 12.10.2022 bei 0,29 AE (innerhalb des Perihels des Merkur).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Atlas V 411 von Cape Canaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 411 von Cape Canaveral SLC-41."
     },
-    {
-      "met": 60,
+    "tcm": {
       "label": "TCM-1",
-      "note": "Erste Bahnkorrektur.",
-      "type": "nominal"
+      "note": "Erste Bahnkorrektur."
     },
-    {
-      "met": 126,
+    "arrival": {
       "label": "P1 — ERSTES PERIHEL",
-      "note": "15.06.2020, 0,51 AE. Beginn der wissenschaftlichen Messungen.",
-      "type": "info"
+      "note": "15.06.2020, 0,51 AE. Beginn der wissenschaftlichen Messungen."
     },
-    {
-      "met": 937,
+    "flyby-1": {
       "label": "VGA-3",
-      "note": "04.09.2022. Beginn des Inklinationsanstiegs aus der Ekliptik.",
-      "type": "info"
+      "note": "04.09.2022. Beginn des Inklinationsanstiegs aus der Ekliptik."
     },
-    {
-      "met": 975,
+    "edl-or-oi-1": {
       "label": "P5 — 0,29 AE",
-      "note": "12.10.2022, 0,29 AE. Innerhalb des Perihels des Merkur.",
-      "type": "info"
+      "note": "12.10.2022, 0,29 AE. Innerhalb des Perihels des Merkur."
     },
-    {
-      "met": 2200,
-      "label": "POLARE BILDGEBUNG",
-      "note": "Heliografischer Breitengrad übersteigt 17° — erste Nahaufnahmen der polaren Magnetfelder.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur-Oberstufe (Atlas V 411)",
-  "flight_events": [
-    {
-      "met": 1835,
+    "flyby-2": {
       "label": "Swing-by an der Venus Nr. 4",
       "description": "2025-02. Der vierte Venus-Swing-by hebt die heliografische Breite weiter auf ~17° an (Ziel der verlängerten Mission: ~33°)."
+    },
+    "edl-or-oi-2": {
+      "label": "POLARE BILDGEBUNG",
+      "note": "Heliografischer Breitengrad übersteigt 17° — erste Nahaufnahmen der polaren Magnetfelder."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Venus-Injektion",
+      "description": "Die Zündung der Centaur-Oberstufe bringt Solar Orbiter auf eine Venus-Begegnungsflugbahn für die Phase der Inklinationsformung."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-Oberstufe (Atlas V 411)"
 }

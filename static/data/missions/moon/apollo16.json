@@ -727,64 +727,109 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Saturn V",
-        "description": "Kennedy Space Center Launch Complex 39A, 1972-04-16 17:54:00 UTC (12:54 p.m. EST). Saturn V lifts Young, Mattingly and Duke on the first mission to the lunar highlands."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.107,
-        "type": "tli_or_tmi",
-        "label": "Trans-lunar injection",
-        "description": "S-IVB second burn at GET 2:33:37 (1972-04-16 20:27 UTC), 341.9 seconds, 10,389.6 ft/s (3,167 m/s)."
+        "time_precision": "minute",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 1.277,
-        "type": "tcm",
-        "label": "Midcourse correction",
-        "description": "SPS burn at GET 30:39:01 (1972-04-18 00:33 UTC), 2.0 s and 12.5 ft/s (3.8 m/s), the only translunar correction."
+        "time_precision": "minute",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "loi",
         "met_days": 3.103,
-        "type": "loi",
-        "label": "Lunar orbit insertion",
-        "description": "1972-04-19 20:22 UTC, GET 74:28:28. A 374.9-second SPS burn, 2,802 ft/s (854 m/s), captures Casper and Orion into a 170.3 x 58.1 mile orbit; descent orbit insertion follows at GET 78:33:45."
+        "time_precision": "minute",
+        "kind": "loi",
+        "severity": "nominal"
       },
       {
+        "id": "sps-anomaly",
+        "met_days": 4.174,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "warning"
+      },
+      {
+        "id": "descent-start",
         "met_days": 4.345,
-        "type": "descent_start",
-        "label": "LM Orion powered descent",
-        "description": "1972-04-21 02:11 UTC, GET 104:17:25. A 734-second descent burn ends at GET 104:29:35 in the Descartes highlands."
+        "time_precision": "minute",
+        "kind": "descent_start",
+        "severity": "nominal"
       },
       {
+        "id": "touchdown",
+        "met_days": 4.354,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "first-highlands-eva",
+        "met_days": 5.5,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "lunar-grand-prix",
+        "met_days": 6.1,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "far-uv-camera",
+        "met_days": 6.7,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "ascent",
         "met_days": 7.314,
-        "type": "ascent",
-        "label": "LM Orion ascent",
-        "description": "1972-04-24 01:25 UTC, GET 175:31:48. A 427.7-second ascent burn after three EVAs; docking with Casper at GET 177:41:18."
+        "time_precision": "minute",
+        "kind": "ascent",
+        "severity": "nominal"
       },
       {
+        "id": "tei",
         "met_days": 8.348,
-        "type": "tei",
-        "label": "Trans-earth injection",
-        "description": "1972-04-25 02:15 UTC, GET 200:21:33. A 162.3-second SPS burn, 3,370.9 ft/s (1,027 m/s), follows the subsatellite launch at GET 196:02:09."
+        "time_precision": "minute",
+        "kind": "tei",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-2",
         "met_days": 8.941,
-        "type": "tcm",
-        "label": "Trans-earth midcourse correction",
-        "description": "8.0-second RCS correction at GET 214:35:03 (1972-04-25 16:29 UTC), 3.4 ft/s; a second 3.2-second trim follows at GET 262:37:21."
+        "time_precision": "minute",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-3",
         "met_days": 10.943,
-        "type": "tcm",
-        "label": "Trans-earth midcourse correction",
-        "description": "Final entry-corridor trim at GET 262:37:21 (1972-04-27 16:31 UTC), 1.4 ft/s."
+        "time_precision": "minute",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "earth-return",
         "met_days": 11.077,
-        "type": "earth_return",
-        "label": "Splashdown — Pacific Ocean",
-        "description": "1972-04-27 19:45 UTC, GET 265:51:05. Apollo 16 lands after 11 days 1 h 51 min."
+        "time_precision": "minute",
+        "kind": "earth_return",
+        "severity": "nominal"
       }
     ]
   }

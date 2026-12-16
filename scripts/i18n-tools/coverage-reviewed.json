@@ -164,7 +164,7 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
-  "ar|missions/earth/starship-flight-5.json|events.2.label": {
+  "ar|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
     "tr": "9764eaf305"
@@ -879,17 +879,17 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
-  "de|missions/earth/starship-flight-5.json|events.2.label": {
+  "de|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
     "tr": "9764eaf305"
   },
-  "de|missions/saturn/voyager-1.json|events.5.label": {
+  "de|missions/saturn/voyager-1.json|events.milestone-1.label": {
     "why": "the photograph's name: German Wikipedia and press call it Pale Blue Dot",
     "en": "d9619958a8",
     "tr": "d9619958a8"
   },
-  "de|missions/saturn/voyager-1.json|events.6.label": {
+  "de|missions/saturn/voyager-1.json|events.milestone-2.label": {
     "why": "Heliopause is the German term, spelled as in English",
     "en": "e1ca9431ae",
     "tr": "e1ca9431ae"
@@ -1674,7 +1674,7 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
-  "es|missions/earth/starship-flight-5.json|events.2.label": {
+  "es|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
     "tr": "9764eaf305"
@@ -2399,7 +2399,7 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
-  "fr|missions/earth/starship-flight-5.json|events.2.label": {
+  "fr|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
     "tr": "9764eaf305"
@@ -3129,7 +3129,7 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
-  "hi|missions/earth/starship-flight-5.json|events.2.label": {
+  "hi|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
     "tr": "9764eaf305"
@@ -3849,7 +3849,7 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
-  "it|missions/earth/starship-flight-5.json|events.2.label": {
+  "it|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
     "tr": "9764eaf305"
@@ -4579,7 +4579,7 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
-  "ja|missions/earth/starship-flight-5.json|events.2.label": {
+  "ja|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
     "tr": "9764eaf305"
@@ -5244,7 +5244,7 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
-  "ko|missions/earth/starship-flight-5.json|events.2.label": {
+  "ko|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
     "tr": "9764eaf305"
@@ -5949,17 +5949,32 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
-  "nl|missions/earth/starship-flight-5.json|events.2.label": {
+  "nl|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
     "tr": "9764eaf305"
+  },
+  "nl|missions/jupiter/juno.json|events.flyby-4.label": {
+    "why": "Dutch uses the loanword flyby (as in 'Ganymedes — flyby' on the same mission); Europa, Io and Phoebe are spelled the same in Dutch.",
+    "en": "2c199ff904",
+    "tr": "2c199ff904"
+  },
+  "nl|missions/jupiter/juno.json|events.flyby-5.label": {
+    "why": "Dutch uses the loanword flyby (as in 'Ganymedes — flyby' on the same mission); Europa, Io and Phoebe are spelled the same in Dutch.",
+    "en": "84ce5684db",
+    "tr": "84ce5684db"
   },
   "nl|missions/mars/viking1.json|payload": {
     "why": "orbiter and lander are the Italian/Dutch words too",
     "en": "97a7160283",
     "tr": "97a7160283"
   },
-  "nl|missions/saturn/voyager-1.json|events.5.label": {
+  "nl|missions/saturn/cassini.json|events.flyby-5.label": {
+    "why": "Dutch uses the loanword flyby (as in 'Ganymedes — flyby' on the same mission); Europa, Io and Phoebe are spelled the same in Dutch.",
+    "en": "d4ecb60bbe",
+    "tr": "d4ecb60bbe"
+  },
+  "nl|missions/saturn/voyager-1.json|events.milestone-1.label": {
     "why": "the photograph's name: Dutch Wikipedia and press call it Pale Blue Dot",
     "en": "d9619958a8",
     "tr": "d9619958a8"
@@ -6939,7 +6954,7 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
-  "pt-BR|missions/earth/starship-flight-5.json|events.2.label": {
+  "pt-BR|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
     "tr": "9764eaf305"
@@ -7659,7 +7674,7 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
-  "ru|missions/earth/starship-flight-5.json|events.2.label": {
+  "ru|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
     "tr": "9764eaf305"
@@ -8269,7 +8284,7 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
-  "sr-Cyrl|missions/earth/starship-flight-5.json|events.2.label": {
+  "sr-Cyrl|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
     "tr": "9764eaf305"
@@ -8964,7 +8979,7 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
-  "zh-CN|missions/earth/starship-flight-5.json|events.2.label": {
+  "zh-CN|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
     "tr": "9764eaf305"

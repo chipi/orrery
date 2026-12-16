@@ -6,80 +6,59 @@
   "type": "POUSADOR · ROVER · REALIZADA",
   "first": "Primeiro pouso suave próximo ao pólo lunar sul",
   "description": "Após a perda do módulo de pouso Vikram, da Chandrayaan-2, em 2019, a terceira missão lunar da ISRO foi deliberadamente conservadora — concentrada no módulo de pouso, sem levar um orbitador. O Vikram pousou a 69,4° S de latitude, o ponto mais próximo de um polo lunar alcançado por uma espaçonave até então (o IM-2 pousou mais perto em 2025). O rover Pragyan fez a primeira medição in situ de enxofre perto do polo sul lunar e medições térmicas in situ. A Índia se tornou a quarta nação a pousar suavemente na Lua, mais perto de um polo lunar do que qualquer espaçonave antes dela — uma região onde a futura mineração de gelo de água pode se tornar possível.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "LVM3 M4 (anteriormente GSLV Mk III) de Sriharikota.",
-      "type": "nominal"
+      "note": "LVM3 M4 (anteriormente GSLV Mk III) de Sriharikota."
     },
-    {
-      "met": 22.2,
-      "label": "INSERÇÃO LUNAR",
-      "note": "Inserção em órbita lunar (múltiplas queimas de aumento de órbita terrestre e lunar utilizadas).",
-      "type": "nominal"
-    },
-    {
-      "met": 34,
-      "label": "SEPARAÇÃO DO POUSADOR",
-      "note": "Pousador Vikram se separa do módulo de propulsão.",
-      "type": "nominal"
-    },
-    {
-      "met": 40,
-      "label": "TOQUE",
-      "note": "Vikram pousa em Shiv Shakti Point próximo ao pólo sul 2023-08-23 12:33 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 40.5,
-      "label": "PRAGYAN DESDOBRADO",
-      "note": "Rover desce pela rampa; inicia ciência de superfície.",
-      "type": "info"
-    },
-    {
-      "met": 53,
-      "label": "NOITE LUNAR",
-      "note": "Pousador/rover colocado em hibernação conforme a noite lunar começa.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "estágio superior criogênico C25 do LVM3",
-  "flight_events": [
-    {
-      "met": 17.8,
+    "tli-or-tmi": {
       "label": "Injeção translunar",
       "description": "Última queima no perigeu após 18 dias de elevação progressiva da órbita terrestre — a mesma transferência lunar de baixo custo que a ISRO usa desde a Chandrayaan-1."
     },
-    {
-      "met": 23.35,
+    "arrival": {
+      "label": "INSERÇÃO LUNAR",
+      "note": "Inserção em órbita lunar (múltiplas queimas de aumento de órbita terrestre e lunar utilizadas)."
+    },
+    "phasing-1": {
       "label": "Redução da órbita lunar nº 1",
       "description": "2023-08-06. Primeira queima após a captura lunar: a órbita desce para 170 × 4.313 km."
     },
-    {
-      "met": 26.2,
+    "phasing-2": {
       "label": "Redução da órbita lunar nº 2",
       "description": "2023-08-09. Segunda queima, aproximando a órbita de uma quase circular."
     },
-    {
-      "met": 31.2,
+    "phasing-3": {
       "label": "Redução da órbita lunar nº 3",
       "description": "2023-08-14. Terceira queima de redução."
     },
-    {
-      "met": 33.1,
+    "phasing-4": {
       "label": "Redução da órbita lunar nº 4",
       "description": "2023-08-16. Última queima de redução: uma órbita quase circular de 153 × 163 km."
     },
-    {
-      "met": 35,
+    "separation": {
+      "label": "SEPARAÇÃO DO POUSADOR",
+      "note": "Pousador Vikram se separa do módulo de propulsão."
+    },
+    "phasing-5": {
       "label": "Frenagem do módulo de pouso nº 1",
       "description": "2023-08-18. A primeira frenagem do Vikram baixa sua órbita para 113 × 157 km."
     },
-    {
-      "met": 36.5,
+    "phasing-6": {
       "label": "Frenagem do módulo de pouso nº 2",
       "description": "A segunda frenagem coloca o Vikram na órbita baixa de descida, pronto para a tentativa de pouso."
+    },
+    "edl-or-oi": {
+      "label": "TOQUE",
+      "note": "Vikram pousa em Shiv Shakti Point próximo ao pólo sul 2023-08-23 12:33 UTC."
+    },
+    "pragyan-deployed": {
+      "label": "PRAGYAN DESDOBRADO",
+      "note": "Rover desce pela rampa; inicia ciência de superfície."
+    },
+    "lunar-night": {
+      "label": "NOITE LUNAR",
+      "note": "Pousador/rover colocado em hibernação conforme a noite lunar começa."
     }
-  ]
+  },
+  "vehicle_stage": "estágio superior criogênico C25 do LVM3"
 }

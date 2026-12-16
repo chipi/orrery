@@ -12,66 +12,46 @@
   "type": "EQUIPAGGIATO ORBITA LUNARE · COMPLETATA",
   "first": "Prova generale completa dell'allunaggio — il LM è sceso a ~14,4 km di altitudine",
   "description": "La prova generale completa del primo allunaggio. Stafford e Cernan portarono il LM Snoopy fino a una quota di ~14,4 km sul sito di allunaggio previsto per l'Apollo 11 nel Mare Tranquillitatis — ogni fase dell'avvicinamento all'allunaggio tranne l'allunaggio vero e proprio. Confermarono il profilo di discesa, il radar di allunaggio, la traiettoria di salita e la procedura di rendezvous che l'Apollo 11 avrebbe usato due mesi dopo. I serbatoi di propellente dello stadio di salita del LM furono volutamente caricati solo a metà (~50 % del nominale) per evitare qualsiasi tentazione di tentare un allunaggio. Lo stadio di salita di Snoopy fu l'unico a lasciare l'orbita lunare con ∆v positivo — gettato in un'orbita eliocentrica dove si trova ancora oggi, rilevato a intermittenza da astronomi dilettanti (nel 2019 è stata annunciata una possibile riscoperta, il candidato 2018 AV2, ma non è confermata).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Saturn V (AS-505) dal Kennedy Space Center LC-39B 1969-05-18 16:49 UTC — primo lancio con equipaggio da LC-39B.",
-      "type": "nominal"
+      "note": "Saturn V (AS-505) dal Kennedy Space Center LC-39B 1969-05-18 16:49 UTC — primo lancio con equipaggio da LC-39B."
     },
-    {
-      "met": 0.107,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Iniezione translunare. S-IVB ∆v ~3,05 km/s.",
-      "type": "nominal"
+      "note": "Iniezione translunare. S-IVB ∆v ~3,05 km/s."
     },
-    {
-      "met": 3.164,
-      "label": "LOI",
-      "note": "Inserimento in orbita lunare. SPS ∆v ~0,91 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.157,
-      "label": "SEPARAZIONE DEL LM",
-      "note": "Snoopy si stacca da Charlie Brown. Equipaggio di due (Stafford + Cernan) scende verso Mare Tranquillitatis.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.196,
-      "label": "MASSIMO AVVICINAMENTO",
-      "note": "Snoopy raggiunge ~14,4 km sopra il sito bersaglio di Apollo 11 — senza allunaggio; tutto verificato tranne l'allunaggio stesso.",
-      "type": "info"
-    },
-    {
-      "met": 4.288,
-      "label": "RISALITA + RENDEZVOUS",
-      "note": "Lo stadio di risalita di Snoopy esegue il rendezvous con Charlie Brown — primo riaggancio completo LM-CSM in orbita lunare.",
-      "type": "nominal"
-    },
-    {
-      "met": 5.734,
-      "label": "TEI",
-      "note": "Iniezione trans-Terra. SPS ∆v ~1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 8.002,
-      "label": "AMMARAGGIO",
-      "note": "Il CM ammara nel Pacifico meridionale il 1969-05-26 alle 16:52 UTC. Recupero a cura della USS Princeton.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.106,
+    "tcm-1": {
       "label": "Correzione di traiettoria",
       "description": "L'unica correzione translunare, accensione dell'SPS a GET 26:32:57 (1969-05-19 19:21 UTC): 7,1 s, 49,2 ft/s (15,0 m/s), che allineò il percorso alla traiettoria dell'allunaggio di luglio."
     },
-    {
-      "met": 7.868,
+    "loi": {
+      "label": "LOI",
+      "note": "Inserimento in orbita lunare. SPS ∆v ~0,91 km/s."
+    },
+    "descent-start": {
+      "label": "SEPARAZIONE DEL LM",
+      "note": "Snoopy si stacca da Charlie Brown. Equipaggio di due (Stafford + Cernan) scende verso Mare Tranquillitatis."
+    },
+    "flyby": {
+      "label": "MASSIMO AVVICINAMENTO",
+      "note": "Snoopy raggiunge ~14,4 km sopra il sito bersaglio di Apollo 11 — senza allunaggio; tutto verificato tranne l'allunaggio stesso."
+    },
+    "ascent": {
+      "label": "RISALITA + RENDEZVOUS",
+      "note": "Lo stadio di risalita di Snoopy esegue il rendezvous con Charlie Brown — primo riaggancio completo LM-CSM in orbita lunare."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Iniezione trans-Terra. SPS ∆v ~1,0 km/s."
+    },
+    "tcm-2": {
       "label": "Correzione di traiettoria sulla via del ritorno",
       "description": "Correzione a GET 188:49:58 (1969-05-26 13:38 UTC) per fissare il corridoio di rientro, tre ore prima della separazione del modulo di comando."
+    },
+    "earth-return": {
+      "label": "AMMARAGGIO",
+      "note": "Il CM ammara nel Pacifico meridionale il 1969-05-26 alle 16:52 UTC. Recupero a cura della USS Princeton."
     }
-  ]
+  }
 }

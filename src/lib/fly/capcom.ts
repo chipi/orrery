@@ -61,7 +61,7 @@ export function reachable(e: MissionEvent, filmDays: number): boolean {
 }
 
 /**
- * The wall's rows at `metDays`. `events` is the merged list (`mergeFlightEvents`, MET-sorted); its
+ * The wall's rows at `metDays`. `events` is the mission's one list (ADR-107, MET-sorted); its
  * index is the event's number. An event at the current MET counts as flown.
  */
 export function wallState(

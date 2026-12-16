@@ -6,46 +6,34 @@
   "type": "Orbiter · AKTIV",
   "first": "Erster Polarorbiter Jupiters; erstmals Solarstrom jenseits des Asteroidengürtels",
   "description": "Juno trat am 2016-07-05 in eine hochelliptische, 53 Tage dauernde polare Umlaufbahn um Jupiter ein, die sie von innerhalb der Strahlungsgürtel (Perijove ~4200 km über den Wolkenobergrenzen) bis weit über Kallisto hinaus führt. Solarbetrieben — ihre ~50 m² großen Dreifachsolarzellen-Felder liefern 14 kW bei der Erde, aber nur ~500 W bei Jupiter, das erste Mal, dass Solarenergie in dieser Entfernung genutzt wurde. Bestätigte, dass Jupiter einen verdünnten felsigen Kern hat (keine scharfe Grenze), vermaß die Anordnung der polaren Zyklone (acht zirkumpolare Stürme um den Nordpol, fünf, später sechs, um den Südpol) und bildete Ios Vulkanismus 2023 in beispielloser Detailgenauigkeit ab. Die erweiterte Mission umfasst Vorbeiflüge an allen vier Galileischen Monden bis 2025.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Atlas V 551 hebt Juno von Cape Canaveral.",
-      "type": "nominal"
+      "note": "Atlas V 551 hebt Juno von Cape Canaveral."
     },
-    {
-      "met": 796,
+    "flyby-1": {
       "label": "ERD-SWING-BY",
-      "note": "Schwerkraftunterstützung erhöht die heliozentrische Energie bis zum Erreichen Jupiters.",
-      "type": "nominal"
+      "note": "Schwerkraftunterstützung erhöht die heliozentrische Energie bis zum Erreichen Jupiters."
     },
-    {
-      "met": 1796,
+    "edl-or-oi": {
       "label": "EINSCHWENKEN IN DIE JUPITERUMLAUFBAHN",
-      "note": "35-minütige Haupttriebwerk-Zündung setzt Juno in Jupiter-Polarbahn.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1848.8507,
+      "note": "35-minütige Haupttriebwerk-Zündung setzt Juno in Jupiter-Polarbahn."
+    },
+    "flyby-2": {
       "label": "Perijove 1 — alle Instrumente an",
       "description": "2016-08-27, etwa 4.200 km über den Wolken: der erste nahe Vorbeiflug am Jupiter mit allen Instrumenten von Juno in Betrieb."
     },
-    {
-      "met": 3594.0215,
+    "flyby-3": {
       "label": "Ganymed — Vorbeiflug",
       "description": "2021-06-07, 1.038 km: so nah war eine Raumsonde dem Ganymed seit Galileo im Mai 2000 nicht gekommen."
     },
-    {
-      "met": 4072.716,
+    "flyby-4": {
       "label": "Europa — Vorbeiflug",
       "description": "2022-09-29, 352 km über dem Eis des Europa."
     },
-    {
-      "met": 4565.058,
+    "flyby-5": {
       "label": "Io — Vorbeiflug",
       "description": "2024-02-03, etwa 1.500 km von der vulkanischsten Welt des Sonnensystems entfernt. Mit dem Vorbeiflug vom 30. Dezember 2023 war es die größte Annäherung einer Raumsonde an Io seit über 20 Jahren."
     }
-  ]
+  }
 }

@@ -12,83 +12,62 @@
   "type": "ATTERRISSEUR HABITÉ · RÉALISÉE",
   "first": "Troisième alunissage — cible perdue d'Apollo 13 atteinte ; coups de golf de Shepard",
   "description": "Le troisième alunissage habité et deuxième vol d'Alan Shepard — ce qui en fait à la fois le premier Américain dans l'espace (Freedom 7, 1961) et le cinquième homme sur la Lune, à 47 ans le plus ancien marcheur lunaire. Apollo 14 était la mission de récupération après l'alunissage avorté d'Apollo 13, reprenant la cible initiale d'Apollo 13 dans les highlands de Fra Mauro. Shepard et Mitchell ont déployé l'ALSEP, effectué deux EVA d'une durée totale de 9 h 23 m, et tracté le transporteur d'équipement modulaire (MET, un chariot de type pousse-pousse — le LRV était encore à une mission de distance) vers le cratère Cone, bien qu'ils se soient arrêtés à environ 30 m du bord en raison de l'incertitude de navigation dans le terrain cratérisé. Dans les dernières minutes de l'EVA-2, Shepard a improvisé une tête de club de golf six-iron sur une perche de collecte d'échantillons et frappé deux balles de golf « des kilomètres et des kilomètres et des kilomètres » (l'une a été analysée ultérieurement à partir d'imagerie à environ 22 m et 37 m). Stuart Roosa transportait des graines d'arbres dans Kitty Hawk qui sont devenues les « Moon Trees » plantés aux États-Unis. 42 kg d'échantillons ont été rapportés.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Saturn V (AS-509) depuis Centre spatial Kennedy LC-39A, 1971-01-31 21:03 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-509) depuis Centre spatial Kennedy LC-39A, 1971-01-31 21:03 UTC."
     },
-    {
-      "met": 0.103,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Injection trans-lunaire. S-IVB ∆v ~3,05 km/s.",
-      "type": "nominal"
+      "note": "Injection trans-lunaire. S-IVB ∆v ~3,05 km/s."
     },
-    {
-      "met": 0.25,
+    "csm-lm-docking": {
       "label": "AMARRAGE CSM-LM",
-      "note": "Six tentatives d'amarrage (les cinq premières ont échoué) avant que Kitty Hawk ne saisisse doucement Antares — anomalie dans les verrous d'amarrage ; la cause première n'a jamais pu être reproduite au sol.",
-      "type": "warning"
+      "note": "Six tentatives d'amarrage (les cinq premières ont échoué) avant que Kitty Hawk ne saisisse doucement Antares — anomalie dans les verrous d'amarrage ; la cause première n'a jamais pu être reproduite au sol."
     },
-    {
-      "met": 3.414,
-      "label": "LOI",
-      "note": "Insertion en orbite lunaire. SPS ∆v ~0,88 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.511,
-      "label": "CONTACT AVEC LE SOL",
-      "note": "Antares se pose dans les Fra Mauro Highlands le 1971-02-05 09:18 UTC — à 53 m de la cible malgré une défaillance du programme d'abandon dans l'ordinateur du LM que l'équipe a corrigée en temps réel.",
-      "type": "nominal"
-    },
-    {
-      "met": 5,
-      "label": "EVA-1",
-      "note": "Shepard et Mitchell déploient ALSEP et effectuent la première traversée géologique lunaire sur cette mission.",
-      "type": "info"
-    },
-    {
-      "met": 5.4,
-      "label": "CONE CRATER + GOLF",
-      "note": "EVA-2 : traversée vers le cratère Cone (s'arrêtèrent à environ 30 m du bord). Dernières minutes — Shepard frappe deux balles de golf avec un club improvisé.",
-      "type": "info"
-    },
-    {
-      "met": 5.907,
-      "label": "REMONTÉE",
-      "note": "Antares décolle après 33 h 31 m à la surface. 42 kg d'échantillons rapportés.",
-      "type": "nominal"
-    },
-    {
-      "met": 6.192,
-      "label": "TEI",
-      "note": "Injection trans-terrestre. SPS ∆v ~1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 9.001,
-      "label": "AMERRISSAGE",
-      "note": "CM amerrit dans le Pacifique Sud le 1971-02-09 21:05 UTC. Récupération par l'USS New Orleans. Dernière quarantaine Apollo.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.275,
+    "tcm-1": {
       "label": "MCC-2 — correction de trajectoire",
       "description": "Allumage du SPS à GET 30:36:08 (1971-02-02 03:39 UTC), 10,1 secondes, plaçant le vaisseau sur la trajectoire hybride visant Fra Mauro."
     },
-    {
-      "met": 3.207,
+    "tcm-2": {
       "label": "MCC-4 — correction de trajectoire",
       "description": "Un allumage à impulsion minimale de 0,65 seconde à GET 76:58:12 (1971-02-04 02:01 UTC), environ 5 h avant l'insertion en orbite lunaire."
     },
-    {
-      "met": 6.899,
+    "loi": {
+      "label": "LOI",
+      "note": "Insertion en orbite lunaire. SPS ∆v ~0,88 km/s."
+    },
+    "touchdown": {
+      "label": "CONTACT AVEC LE SOL",
+      "note": "Antares se pose dans les Fra Mauro Highlands le 1971-02-05 09:18 UTC — à 53 m de la cible malgré une défaillance du programme d'abandon dans l'ordinateur du LM que l'équipe a corrigée en temps réel."
+    },
+    "eva-1": {
+      "label": "EVA-1",
+      "note": "Shepard et Mitchell déploient ALSEP et effectuent la première traversée géologique lunaire sur cette mission."
+    },
+    "cone-crater-golf": {
+      "label": "CONE CRATER + GOLF",
+      "note": "EVA-2 : traversée vers le cratère Cone (s'arrêtèrent à environ 30 m du bord). Dernières minutes — Shepard frappe deux balles de golf avec un club improvisé."
+    },
+    "ascent": {
+      "label": "REMONTÉE",
+      "note": "Antares décolle après 33 h 31 m à la surface. 42 kg d'échantillons rapportés."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Injection trans-terrestre. SPS ∆v ~1,0 km/s."
+    },
+    "tcm-3": {
       "label": "MCC-5 — correction de trajectoire sur le trajet de retour",
       "description": "Une correction de 3,0 secondes à GET 165:34:57 (1971-02-07 18:37 UTC) ajuste la trajectoire de rentrée ; MCC-5 est la désignation de l'AFJ (jour 7, partie 1)."
+    },
+    "earth-return": {
+      "label": "AMERRISSAGE",
+      "note": "CM amerrit dans le Pacifique Sud le 1971-02-09 21:05 UTC. Récupération par l'USS New Orleans. Dernière quarantaine Apollo."
+    },
+    "descent-start": {
+      "label": "Descente motorisée du LM Antares",
+      "description": "1971-02-05 09:05 UTC, GET 108:02:27. Un allumage de descente de 764,6 secondes se termine à GET 108:15:09 (1971-02-05 09:18 UTC) au-dessus de la formation de Fra Mauro."
     }
-  ]
+  }
 }

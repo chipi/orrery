@@ -37,5 +37,44 @@
     { "id": "soyuz-u", "role": "launcher" },
     { "id": "soyuz-7k-ok", "role": "spacecraft" },
     { "id": "baikonur-1-5", "role": "launch-site" }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "circularization",
+        "met_days": 1.0164,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "docked-with-apollo",
+        "met_days": 2.1591,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "final-undocking",
+        "met_days": 4.1293,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "landing",
+        "met_days": 5.9381,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

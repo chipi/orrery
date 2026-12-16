@@ -6,31 +6,27 @@
   "type": "SURVOL · RÉALISÉE",
   "first": "Premier vaisseau spatial à atteindre Mars et à renvoyer des images rapprochées d'une autre planète",
   "description": "La mission qui a mis fin aux rêves d'un Mars habitable. Les 22 images granuleuses de Mariner 4, prises lors d'un passage au plus près de 25 minutes à 9 846 km d'altitude, montraient une surface criblée de cratères et semblable à la Lune — pas de canaux, pas de végétation, pas de vie évidente. L'atmosphère était environ 15 fois plus ténue que prévu. La découverte a fait passer Mars, dans l'imaginaire public, d'une planète sœur de la Terre à un monde mort. Le suivi du vaisseau a aussi produit une mesure de la structure du vent solaire entre les planètes.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Atlas LV-3 Agena-D décolle de Cap Canaveral LC-12.",
-      "type": "nominal"
+      "note": "Atlas LV-3 Agena-D décolle de Cap Canaveral LC-12."
     },
-    {
-      "met": 8,
+    "tcm": {
       "label": "TCM-1",
-      "note": "Première correction à mi-parcours terminée ; trajectoire verrouillée.",
-      "type": "nominal"
+      "note": "Première correction à mi-parcours terminée ; trajectoire verrouillée."
     },
-    {
-      "met": 229,
+    "flyby": {
       "label": "SURVOL DE MARS",
-      "note": "Approche la plus proche 9 846 km. 22 images renvoyées sur environ trois semaines lors de la lecture des données.",
-      "type": "nominal"
+      "note": "Approche la plus proche 9 846 km. 22 images renvoyées sur environ trois semaines lors de la lecture des données."
     },
-    {
-      "met": 229.5,
+    "first-images": {
       "label": "PREMIÈRES IMAGES",
-      "note": "Premières images en gros plan d’une autre planète jamais revenues sur Terre.",
-      "type": "info"
+      "note": "Premières images en gros plan d’une autre planète jamais revenues sur Terre."
+    },
+    "tli-or-tmi": {
+      "label": "Injection trans-martienne",
+      "description": "L'allumage de l'étage supérieur Agena D envoie Mariner 4 sur un transfert de 228 jours vers Mars."
     }
-  ],
+  },
   "vehicle_stage": "étage supérieur Agena D"
 }

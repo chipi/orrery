@@ -6,60 +6,47 @@
   "type": "ATTERRISSEUR · RÉALISÉE",
   "first": "Première à détecter des séismes sur Mars ; premier lancement interplanétaire depuis la côte ouest des États-Unis",
   "description": "InSight a donné à Mars son premier stéthoscope. Son sismomètre, déposé par un bras robotique sur le régolithe, a enregistré plus de 1 300 séismes martiens — dont un de magnitude 5 en 2022, le plus fort jamais détecté sur une autre planète. Les données ont révélé la structure interne de Mars : un noyau fondu d'un rayon de 1 800 km, une croûte épaisse et une surprenante stratification du manteau. L'expérience de flux thermique à taupe a échoué parce que le régolithe s'est révélé trop cohésif pour son système à auto-martelage. La mission s'est achevée lorsque l'accumulation de poussière sur les panneaux solaires a fait passer la puissance sous le seuil opérationnel.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Atlas V 401 depuis la base aérienne de Vandenberg — première mission interplanétaire jamais lancée depuis la côte ouest des États-Unis.",
-      "type": "nominal"
+      "note": "Atlas V 401 depuis la base aérienne de Vandenberg — première mission interplanétaire jamais lancée depuis la côte ouest des États-Unis."
     },
-    {
-      "met": 22,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Première correction à mi-parcours.",
-      "type": "nominal"
+      "note": "Première correction à mi-parcours."
     },
-    {
-      "met": 205,
-      "label": "JDE",
-      "note": "Entrée atmosphérique, parachute, descente terminale propulsée par fusée jusqu'à l'atterrissage à Elysium Planitia.",
-      "type": "nominal"
-    },
-    {
-      "met": 205.01,
-      "label": "ATTERRISSAGE",
-      "note": "Lander arrive le 26/11/2018 à 19h54 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 228,
-      "label": "SISMOMÈTRE DÉPLOYÉ",
-      "note": "Le bras robotique place l'instrument SEIS à la surface ; le pare-vent a été ajouté en février 2019.",
-      "type": "info"
-    },
-    {
-      "met": 1683,
-      "label": "FIN DE MISSION",
-      "note": "Transmission finale à faible puissance 2022-12-15. Panneaux solaires trop recouverts de poussière pour se recharger.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "étage supérieur Centaur (Atlas V 401)",
-  "flight_events": [
-    {
-      "met": 47.15,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 80,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 200,
+    "tcm-4": {
       "label": "TCM-4 — dernier allumage avant l'EDL",
       "description": "Resserre la visée d'approche du site d'EDL d'Elysium Planitia."
+    },
+    "arrival": {
+      "label": "JDE",
+      "note": "Entrée atmosphérique, parachute, descente terminale propulsée par fusée jusqu'à l'atterrissage à Elysium Planitia."
+    },
+    "edl-or-oi": {
+      "label": "ATTERRISSAGE",
+      "note": "Lander arrive le 26/11/2018 à 19h54 UTC."
+    },
+    "seismometer-deployed": {
+      "label": "SISMOMÈTRE DÉPLOYÉ",
+      "note": "Le bras robotique place l'instrument SEIS à la surface ; le pare-vent a été ajouté en février 2019."
+    },
+    "mission-end": {
+      "label": "FIN DE MISSION",
+      "note": "Transmission finale à faible puissance 2022-12-15. Panneaux solaires trop recouverts de poussière pour se recharger."
+    },
+    "tli-or-tmi": {
+      "label": "Injection trans-martienne",
+      "description": "L'allumage de l'étage supérieur Centaur place InSight et MarCO sur un transfert vers Mars de 6,5 mois."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur Centaur (Atlas V 401)"
 }

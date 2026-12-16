@@ -10,30 +10,22 @@
   "type": "ÓRBITA TERRESTRE TRIPULADA · REALIZADA",
   "first": "Primeiro humano no espaço; primeiro voo orbital tripulado",
   "description": "O voo de uma única órbita de 108 minutos de Iuri Gagarin — o primeiro voo espacial tripulado da história e o primeiro humano a orbitar a Terra. Lançado em 1961-04-12 às 06:07 UTC de Baikonur em um lançador Vostok-K (8K72K); órbita 169 × 327 km, inclinação 65°. O módulo de descida esférico ejetou Gagarin a cerca de 7 km de altitude (um fato que a URSS ocultou por anos para reivindicar pouso tripulado completo segundo as regras da FAI). Gagarin desceu de paraquedas até Smelovka, oblast de Saratov; a cápsula pousou separadamente e está em exibição no Museu RKK Energia em Korolyov, Rússia. O voo encerrou uma década de trabalho de Korolev com mísseis/satélites e desencadeou o programa norte-americano de voos tripulados + o compromisso lunar de Kennedy seis semanas depois.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Vostok-K a partir de Baikonur, sítio 1 (Plataforma Gagarin), 1961-04-12 06:07 UTC. Gagarin: \"Poyekhali!\" (Vamos!)",
-      "type": "nominal"
+      "note": "Vostok-K a partir de Baikonur, sítio 1 (Plataforma Gagarin), 1961-04-12 06:07 UTC. Gagarin: \"Poyekhali!\" (Vamos!)"
     },
-    {
-      "met": 0.006944,
+    "orbit-insert": {
       "label": "INSERÇÃO EM ÓRBITA",
-      "note": "Órbita única a 181 × 327 km, com inclinação de 65°.",
-      "type": "nominal"
+      "note": "Órbita única a 181 × 327 km, com inclinação de 65°."
     },
-    {
-      "met": 0.054167,
+    "retrofire": {
       "label": "ACIONAMENTO DOS RETROFOGUETES",
-      "note": "O foguete retrorracete TDU-1 dispara para sair de órbita. Sistema de separação do módulo de serviço falha parcialmente — as tiras se soltam tarde, a cápsula gira descontrolada por ~10 min.",
-      "type": "warning"
+      "note": "O foguete retrorracete TDU-1 dispara para sair de órbita. Sistema de separação do módulo de serviço falha parcialmente — as tiras se soltam tarde, a cápsula gira descontrolada por ~10 min."
     },
-    {
-      "met": 0.075,
+    "crew-eject": {
       "label": "EJEÇÃO DO COSMONAUTA",
-      "note": "Gagarin foi ejetado do módulo de descida a ~7 km de altitude; desceu de paraquedas para Smelovka, Saratov Oblast. A cápsula pousou separadamente.",
-      "type": "info"
+      "note": "Gagarin foi ejetado do módulo de descida a ~7 km de altitude; desceu de paraquedas para Smelovka, Saratov Oblast. A cápsula pousou separadamente."
     }
-  ]
+  }
 }

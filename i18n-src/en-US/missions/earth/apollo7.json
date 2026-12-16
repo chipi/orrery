@@ -6,30 +6,22 @@
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "First crewed Apollo flight — Earth-orbit CSM shakedown",
   "description": "The first crewed Apollo flight, 21 months after the Apollo 1 fire (1967-01-27) killed Grissom, White and Chaffee on the pad. Apollo 7 verified the redesigned Block II Command and Service Module in Earth orbit — life support, power, propulsion (SPS fired eight times), thermal control, and the world's first live TV broadcast from a crewed US spacecraft. Schirra (head cold + irritable throughout) overruled Houston on a re-entry helmet question, contributing to Mission Control's decision that none of the three crewmembers would fly again. The 10 day 20 hour flight cleared the way for Apollo 8's lunar-orbit gamble two months later.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
-      "note": "Saturn IB (AS-205) from Cape Kennedy LC-34 1968-10-11 15:02 UTC.",
-      "type": "nominal"
+      "note": "Saturn IB (AS-205) from Cape Kennedy LC-34 1968-10-11 15:02 UTC."
     },
-    {
-      "met": 0.007254,
+    "orbit-insert": {
       "label": "ORBIT INSERT",
-      "note": "Insertion 10 min 27 s after liftoff into a 228 × 282 km Earth orbit, inclination 31.6°. Eight SPS burns over 11 days validate the engine that will perform LOI and TEI at the Moon.",
-      "type": "nominal"
+      "note": "Insertion 10 min 27 s after liftoff into a 228 × 282 km Earth orbit, inclination 31.6°. Eight SPS burns over 11 days validate the engine that will perform LOI and TEI at the Moon."
     },
-    {
-      "met": 2.9882,
+    "first-live-tv": {
       "label": "FIRST LIVE TV",
-      "note": "\"Hello from the lovely Apollo room high atop everything.\" First live TV broadcast from a crewed US spacecraft.",
-      "type": "info"
+      "note": "\"Hello from the lovely Apollo room high atop everything.\" First live TV broadcast from a crewed US spacecraft."
     },
-    {
-      "met": 10.8396,
+    "splashdown": {
       "label": "SPLASHDOWN",
-      "note": "CM splashed down in the North Atlantic 1968-10-22 11:11 UTC after 163 orbits / 7.4 million km / 10 d 20 h. Recovery by USS Essex.",
-      "type": "nominal"
+      "note": "CM splashed down in the North Atlantic 1968-10-22 11:11 UTC after 163 orbits / 7.4 million km / 10 d 20 h. Recovery by USS Essex."
     }
-  ]
+  }
 }

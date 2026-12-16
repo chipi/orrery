@@ -6,67 +6,47 @@
   "type": "WEITFELD-INFRAROTDURCHMUSTERUNG · AKTIV",
   "first": "Gebaut, um mehr Daten zur Erde zu senden als jede NASA-Astrophysikmission zuvor: die Infrarotschärfe von Hubble auf einem mindestens 100-mal größeren Blickfeld",
   "description": "Das Nancy Grace Roman Space Telescope verließ das Kennedy Space Center am 30. August 2026 um 11:26 UTC auf einer Falcon Heavy. Die beiden seitlichen Booster flogen zurück zu den Landing Zones 2 und 40 am Cape Canaveral; die mittlere Kernstufe wurde nicht geborgen. Die zweite Stufe zündete zweimal und setzte Roman 31 Minuten nach dem Start auf einem etwa dreimonatigen Transfer zum Punkt L2 des Systems Sonne–Erde aus, etwa 1,5 Millionen km hinter der Erde auf der sonnenabgewandten Seite. Innerhalb von anderthalb Stunden war sein Solarmodul-Sonnenschild als entfaltet bestätigt; am nächsten Tag führte es seine erste Kurskorrektur aus, so präzise, dass es nur etwa ein Zehntel des dafür vorgesehenen Treibstoffs brauchte, und schwenkte seine Hochgewinnantenne aus, und am 1. September hob es seine Blendenabdeckung an. Im September schaltete das Team das Wide Field Instrument ein, seine Hauptkamera, und der Coronagraph sah sein erstes Sternenlicht. Es soll etwa 100 Tage nach dem Start, Anfang Dezember 2026, in einen Halo-Orbit um L2 einschwenken und dort den Himmel kartieren, um Dunkle Energie, Dunkle Materie und Planeten um andere Sterne zu erforschen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch-1": {
       "label": "START",
-      "note": "Falcon Heavy von LC-39A, Kennedy Space Center, 30. August 2026, 11:26 UTC.",
-      "type": "nominal"
+      "note": "Falcon Heavy von LC-39A, Kennedy Space Center, 30. August 2026, 11:26 UTC."
     },
-    {
-      "met": 0.0053,
+    "launch-2": {
       "label": "SEITENBOOSTER LANDEN",
-      "note": "Zurück an den Landing Zones 2 und 40, geplant etwa bei T+7:40; die mittlere Kernstufe nicht geborgen.",
-      "type": "nominal"
+      "note": "Zurück an den Landing Zones 2 und 40, geplant etwa bei T+7:40; die mittlere Kernstufe nicht geborgen."
     },
-    {
-      "met": 0.0219,
+    "separation": {
       "label": "ROMAN TRENNT SICH",
-      "note": "T+31:31, nach der zweiten Zündung der zweiten Stufe, auf dem Weg nach L2.",
-      "type": "nominal"
+      "note": "T+31:31, nach der zweiten Zündung der zweiten Stufe, auf dem Weg nach L2."
     },
-    {
-      "met": 0.0576,
+    "phasing-1": {
       "label": "SOLARMODUL-SONNENSCHILD",
-      "note": "Als entfaltet bestätigt 1 h 23 min nach dem Start.",
-      "type": "nominal"
+      "note": "Als entfaltet bestätigt 1 h 23 min nach dem Start."
     },
-    {
-      "met": 1.19,
+    "tcm": {
       "label": "KURSKORREKTUR 1",
-      "note": "Etwa 3 min ab 12:02 Uhr EDT am 31. August; etwa 40 von 441 lb Treibstoff verbraucht.",
-      "type": "nominal"
+      "note": "Etwa 3 min ab 12:02 Uhr EDT am 31. August; etwa 40 von 441 lb Treibstoff verbraucht."
     },
-    {
-      "met": 1.28,
+    "phasing-2": {
       "label": "HOCHGEWINNANTENNE",
-      "note": "In etwa 4 min ausgeschwenkt, fertig um 18:03 UTC am 31. August.",
-      "type": "nominal"
+      "note": "In etwa 4 min ausgeschwenkt, fertig um 18:03 UTC am 31. August."
     },
-    {
-      "met": 1.94,
+    "phasing-3": {
       "label": "BLENDENABDECKUNG",
-      "note": "An drei Auslegern angehoben, fertig um 6:05 Uhr EDT am 1. September.",
-      "type": "nominal"
+      "note": "An drei Auslegern angehoben, fertig um 6:05 Uhr EDT am 1. September."
     },
-    {
-      "met": 14,
+    "phasing-4": {
       "label": "WIDE FIELD INSTRUMENT EIN",
-      "note": "Ab dem 11. September gekühlt, 18 Detektoren an; Fokus am 13. September geprüft.",
-      "type": "nominal"
+      "note": "Ab dem 11. September gekühlt, 18 Detektoren an; Fokus am 13. September geprüft."
     },
-    {
-      "met": 23,
+    "phasing-5": {
       "label": "ERSTES LICHT DES CORONAGRAPH",
-      "note": "22. September: ein schwacher Stern in der Großen Magellanschen Wolke.",
-      "type": "nominal"
+      "note": "22. September: ein schwacher Stern in der Großen Magellanschen Wolke."
     },
-    {
-      "met": 100,
+    "edl-or-oi": {
       "label": "EINSCHWENKEN IN L2 (GEPLANT)",
-      "note": "Etwa 100 Tage nach dem Start, Anfang Dezember 2026: ein Halo-Orbit um L2.",
-      "type": "nominal"
+      "note": "Etwa 100 Tage nach dem Start, Anfang Dezember 2026: ein Halo-Orbit um L2."
     }
-  ],
+  },
   "vehicle_stage": "zweite Stufe der Falcon Heavy"
 }

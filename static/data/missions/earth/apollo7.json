@@ -47,5 +47,40 @@
       "id": "lc-34",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "orbit-insert",
+        "met_days": 0.007254,
+        "time_precision": "minute",
+        "source": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_07a_Summary.htm (insertion GET 00:10:26.76)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "first-live-tv",
+        "met_days": 2.9882,
+        "time_precision": "minute",
+        "source": "SP-4029 Apollo 7 summary (first live TV GET 71:43)",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "splashdown",
+        "met_days": 10.8396,
+        "time_precision": "minute",
+        "source": "SP-4029 Apollo 7 summary (duration 10d 20h 09m 03s)",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

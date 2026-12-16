@@ -32,6 +32,8 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { computeMissionApply, labelToPlanetId } from '../src/lib/fly-mission-apply';
+import { flightHasParams } from '../src/lib/data/flight-record';
+import { readMissionEvents } from './lib/mission-events-file';
 import { flyTrajectoryPath } from '../src/lib/fly-trajectory-ids';
 import { orbitPath, earthOrbitPath } from '../src/lib/physics/transfer/mission-arc';
 import { predictShipPosAtMet } from '../src/lib/physics/transfer/predict-ship-pos';
@@ -133,7 +135,16 @@ function loadMissions(): MissionRec[] {
     if (!d.isDirectory()) continue;
     for (const f of readdirSync(join(root, d.name)).sort()) {
       if (!f.endsWith('.json') || f === 'index.json') continue;
-      out.push(JSON.parse(readFileSync(join(root, d.name, f), 'utf8')) as MissionRec);
+      const path = join(root, d.name, f);
+      const raw = JSON.parse(readFileSync(path, 'utf8')) as MissionRec;
+      const views = readMissionEvents(path);
+      // A flight record that holds only events (ADR-107) is no flight, as before the move.
+      const { flight, ...rest } = raw;
+      out.push({
+        ...rest,
+        events: views.events,
+        ...(flightHasParams(flight) ? { flight: { ...flight, events: views.flight } } : {}),
+      } as MissionRec);
     }
   }
   return out.sort((a, b) => a.id.localeCompare(b.id));

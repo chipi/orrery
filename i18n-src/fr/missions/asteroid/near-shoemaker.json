@@ -7,37 +7,27 @@
   "first": "Premier vaisseau spatial à orbiter un astéroïde (433 Éros, 2000) et premier atterrissage en douceur sur n'importe quel petit corps (12-02-2001)",
   "dispatch": "NEAR Shoemaker est allé à Éros parce que personne ne savait vraiment à quoi ressemblait un astéroïde de près. Il arriva pour trouver un monde constellé de cratères, creusé d'une dépression en forme de selle, recouvert d'un fin régolithe qui n'avait nulle part où aller en microgravité quasi nulle. Pendant un an, il a cartographié chaque crête et rocher depuis l'orbite, puis en février 2001, les contrôleurs ont tenté leur chance : ils ont abaissé l'orbite du vaisseau cinq fois en deux semaines, l'ont ralenti à allure de marche, et l'ont posé à la surface. Il a survécu. Pendant seize jours de plus, il a transmis depuis Éros — le premier émissaire de la Terre à se reposer sur un petit corps.",
   "description": "Mission du programme Discovery de la NASA, dirigée par l'APL de l'Université Johns Hopkins. Lancée le 17-02-1996, NEAR Shoemaker a survolé l'astéroïde 253 Mathilde (27-06-1997) avant une assistance gravitationnelle terrestre (23-01-1998) qui a fait correspondre son orbite à celle d'Éros. L'insertion orbitale autour de 433 Éros le 14-02-2000 a commencé un relevé de 12 mois qui a retourné 160 000 images et des cartes spectrales, compositionnelles et gravitationnelles complètes du corps de type S de 34 × 11 × 11 km. Le 12-02-2001, quatre allumages de freinage ont ramené le vaisseau d'environ 26 km d'altitude ; il s'est posé à 1,9 m/s, en douceur, juste au sud de Himeros, en forme de selle, près de 35,7°S, renvoyant des images jusqu'à environ 120 m de la surface. Le vaisseau a survécu et a transmis depuis la surface pendant ~16 jours.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT — DELTA II",
-      "note": "Cap Canaveral, 17-02-1996. Première mission planétaire du programme Discovery.",
-      "type": "nominal"
+      "note": "Cap Canaveral, 17-02-1996. Première mission planétaire du programme Discovery."
     },
-    {
-      "met": 496,
+    "flyby-1": {
       "label": "SURVOL DE 253 MATHILDE",
-      "note": "27-06-1997 : survol à 1 212 km de l'astéroïde carbonacé Mathilde ; 500 images.",
-      "type": "nominal"
+      "note": "27-06-1997 : survol à 1 212 km de l'astéroïde carbonacé Mathilde ; 500 images."
     },
-    {
-      "met": 706,
+    "flyby-2": {
       "label": "ASSISTANCE GRAVITATIONNELLE TERRESTRE",
-      "note": "23-01-1998 : survol à 540 km ajuste l'orbite pour correspondre à Éros.",
-      "type": "nominal"
+      "note": "23-01-1998 : survol à 540 km ajuste l'orbite pour correspondre à Éros."
     },
-    {
-      "met": 1458,
+    "edl-or-oi-1": {
       "label": "INSERTION EN ORBITE D'EROS",
-      "note": "14-02-2000 : premier vaisseau spatial à orbiter un astéroïde ; 12 mois de science orbitale.",
-      "type": "nominal"
+      "note": "14-02-2000 : premier vaisseau spatial à orbiter un astéroïde ; 12 mois de science orbitale."
     },
-    {
-      "met": 1822,
+    "edl-or-oi-2": {
       "label": "ATTERRISSAGE À EROS — EDL",
-      "note": "12-02-2001 : toucher du sol à 1,9 m/s — premier atterrissage en douceur sur n'importe quel petit corps.",
-      "type": "nominal"
+      "note": "12-02-2001 : toucher du sol à 1,9 m/s — premier atterrissage en douceur sur n'importe quel petit corps."
     }
-  ],
+  },
   "vehicle_stage": "troisième étage du Delta II 7925-8"
 }

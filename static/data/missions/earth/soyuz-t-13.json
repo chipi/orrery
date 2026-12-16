@@ -68,28 +68,46 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Soyuz-U2 and Soyuz T-13 from Baikonur",
-        "description": "6 June 1985 at 06:39:52 UTC from Baikonur Site 1/5: Vladimir Dzhanibekov and Viktor Savinykh, sent to a station that had stopped answering in February."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 2.0904,
-        "type": "arrival",
-        "label": "Docking at the forward port of Salyut 7",
-        "description": "8 June 1985 at 08:50 UTC. The station was dark and rolling slowly about its long axis, its arrays pointing at random; the crew judged the range with a handheld laser rangefinder, flew round it to check the hull, then Dzhanibekov matched its roll and docked by hand (NASA RP-1357, Wikipedia). No source gives the ranges, the closing speed or the roll rate."
+        "time_precision": "minute",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "station-revived",
+        "met_days": 6.7223,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "spacewalk",
+        "met_days": 56.7223,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "separation",
         "met_days": 110.8876,
-        "type": "separation",
-        "label": "Undocking from Salyut 7",
-        "description": "25 September 1985 at 03:58 UTC (Orbital Focus; NASA RP-1357), with Dzhanibekov and Georgy Grechko, who had come up on Soyuz T-14; Savinykh stayed aboard. The Soyuz then spent about 30 hours on rendezvous and docking tests (Wikipedia)."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "earth-return",
         "met_days": 112.1334,
-        "type": "earth_return",
-        "label": "Landing in Kazakhstan",
-        "description": "26 September 1985 at 09:51:58 UTC, about 220 km north-east of Dzhezkazgan (Spacefacts; 200 km in Orbital Focus), after 112 days, 3 hours and 12 minutes."
+        "time_precision": "minute",
+        "kind": "earth_return",
+        "severity": "nominal"
       }
     ]
   }

@@ -12,89 +12,66 @@
   "type": "ATTERRISSEUR HABITÉ · RÉALISÉE",
   "first": "Premier alunissage dans les hautes terres lunaires — Descartes ; le « Grand Prix lunaire » de John Young",
   "description": "Le cinquième alunissage habité et le premier sur un site de hautes terres non-marine. Les géologues s'attendaient à ce que Descartes soit volcanique ; Apollo 16 a réfuté cette hypothèse — presque chaque roche ramenée était une brèche (débris écrasé par un impact) et aucune n'était volcanique, restructurant la compréhension des hautes terres lunaires comme produits d'impacts catastrophiques plutôt que d'un volcanisme ancien. Young et Duke ont complété trois EVA soutenues par LRV totalisant 20 h 14 m, ont parcouru 26,7 km et ont ramené 95,7 kg d'échantillons (la plus importante cargaison d'Apollo à cette date). Le « Grand Prix lunaire » de Young — un test de vitesse du LRV retransmis à la télévision — a atteint un pic d'environ 17 km/h. À la fin de la troisième EVA, Duke est tombé à la renverse sur son sac à dos PLSS lors d'une tentative de saut en hauteur. La photo de famille de Charlie Duke et le « Far-UV Camera/Spectrograph » — le premier observatoire astronomique exploité à la surface d'un autre monde — se sont tous deux retrouvés au site d'alunissage. Mattingly, initialement affecté à Apollo 13 (remplacé avant le lancement en raison de préoccupations liées à la rougeole allemande), a finalement pu se rendre à la Lune.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Saturn V (AS-511) depuis Centre spatial Kennedy LC-39A, 1972-04-16 17:54 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-511) depuis Centre spatial Kennedy LC-39A, 1972-04-16 17:54 UTC."
     },
-    {
-      "met": 0.107,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Injection translunaire.",
-      "type": "nominal"
+      "note": "Injection translunaire."
     },
-    {
-      "met": 3.103,
-      "label": "LOI",
-      "note": "Insertion en orbite lunaire. SPS ∆v ~0,91 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.174,
-      "label": "ANOMALIE DU SPS",
-      "note": "Avant la descente : une oscillation de cardan SPS de secours a forcé un examen technique en temps réel de 6 heures sur l'atterrissage par rapport à l'abandon. L'atterrissage a finalement été approuvé.",
-      "type": "warning"
-    },
-    {
-      "met": 4.354,
-      "label": "CONTACT AVEC LE SOL",
-      "note": "Orion atterrit aux hauts plateaux Descartes 1972-04-21 02:23 UTC — premier atterrissage en highlands (non-mare).",
-      "type": "nominal"
-    },
-    {
-      "met": 5.5,
-      "label": "PREMIÈRE EVA DANS LES HAUTS PLATEAUX",
-      "note": "EVA-1 : déploiement d'ALSEP + déploiement du LRV + premier parcours scientifique des highlands lunaires.",
-      "type": "info"
-    },
-    {
-      "met": 6.1,
-      "label": "GRAND PRIX LUNAIRE",
-      "note": "EVA-2 : test de vitesse du LRV télédiffusé par Young (« Grand Prix lunaire ») — vitesse maximale ~17 km/h. Parcours géologique vers Stone Mountain.",
-      "type": "info"
-    },
-    {
-      "met": 6.7,
-      "label": "CAMÉRA UV LOINTAIN",
-      "note": "EVA-3 : Premier observatoire astronomique déployé à la surface d'un autre monde (caméra-spectographe UV du NRL).",
-      "type": "info"
-    },
-    {
-      "met": 7.314,
-      "label": "REMONTÉE",
-      "note": "Orion décolle après 71 h 02 m à la surface. 95,7 kg d'échantillons rapportés — plus lourd chargement Apollo jusqu'à cette date.",
-      "type": "nominal"
-    },
-    {
-      "met": 8.348,
-      "label": "TEI",
-      "note": "Injection trans-Terre. SPS ∆v ~1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 11.077,
-      "label": "AMERRISSAGE",
-      "note": "CM amerri dans le Pacifique central 1972-04-27 19:45 UTC. Récupération par l'USS Ticonderoga.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.277,
+    "tcm-1": {
       "label": "Correction de trajectoire",
       "description": "Allumage du SPS à GET 30:39:01 (1972-04-18 00:33 UTC), 2,0 s et 12,5 ft/s (3,8 m/s), la seule correction translunaire."
     },
-    {
-      "met": 8.941,
+    "loi": {
+      "label": "LOI",
+      "note": "Insertion en orbite lunaire. SPS ∆v ~0,91 km/s."
+    },
+    "sps-anomaly": {
+      "label": "ANOMALIE DU SPS",
+      "note": "Avant la descente : une oscillation de cardan SPS de secours a forcé un examen technique en temps réel de 6 heures sur l'atterrissage par rapport à l'abandon. L'atterrissage a finalement été approuvé."
+    },
+    "touchdown": {
+      "label": "CONTACT AVEC LE SOL",
+      "note": "Orion atterrit aux hauts plateaux Descartes 1972-04-21 02:23 UTC — premier atterrissage en highlands (non-mare)."
+    },
+    "first-highlands-eva": {
+      "label": "PREMIÈRE EVA DANS LES HAUTS PLATEAUX",
+      "note": "EVA-1 : déploiement d'ALSEP + déploiement du LRV + premier parcours scientifique des highlands lunaires."
+    },
+    "lunar-grand-prix": {
+      "label": "GRAND PRIX LUNAIRE",
+      "note": "EVA-2 : test de vitesse du LRV télédiffusé par Young (« Grand Prix lunaire ») — vitesse maximale ~17 km/h. Parcours géologique vers Stone Mountain."
+    },
+    "far-uv-camera": {
+      "label": "CAMÉRA UV LOINTAIN",
+      "note": "EVA-3 : Premier observatoire astronomique déployé à la surface d'un autre monde (caméra-spectographe UV du NRL)."
+    },
+    "ascent": {
+      "label": "REMONTÉE",
+      "note": "Orion décolle après 71 h 02 m à la surface. 95,7 kg d'échantillons rapportés — plus lourd chargement Apollo jusqu'à cette date."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Injection trans-Terre. SPS ∆v ~1,0 km/s."
+    },
+    "tcm-2": {
       "label": "Correction de trajectoire sur le trajet de retour",
       "description": "Correction RCS de 8,0 secondes à GET 214:35:03 (1972-04-25 16:29 UTC), 3,4 ft/s ; une seconde retouche de 3,2 secondes suit à GET 262:37:21."
     },
-    {
-      "met": 10.943,
+    "tcm-3": {
       "label": "Correction de trajectoire sur le trajet de retour",
       "description": "Dernière retouche du corridor de rentrée à GET 262:37:21 (1972-04-27 16:31 UTC), 1,4 ft/s."
+    },
+    "earth-return": {
+      "label": "AMERRISSAGE",
+      "note": "CM amerri dans le Pacifique central 1972-04-27 19:45 UTC. Récupération par l'USS Ticonderoga."
+    },
+    "descent-start": {
+      "label": "Descente motorisée du LM Orion",
+      "description": "1972-04-21 02:11 UTC, GET 104:17:25. Un allumage de descente de 734 secondes se termine à GET 104:29:35 dans les hautes terres de Descartes."
     }
-  ]
+  }
 }

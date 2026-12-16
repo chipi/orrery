@@ -7,25 +7,69 @@
   "first": "13 years in orbit around Saturn — Huygens landed on Titan 2005-01-14 (first outer-solar-system soft landing)",
   "dispatch": "Cassini did what no spacecraft had done at any giant planet: it stopped. For thirteen years it lived at Saturn, and the discoveries that mattered most came from staying — the geysers of Enceladus, caught because the orbiter flew close enough, often enough, to see a tiny moon venting its hidden ocean into space. It dropped Europe’s Huygens probe onto Titan, the only landing ever made in the outer solar system, and charted a world of methane rivers and lakes. At the end, out of fuel, it was flown deliberately into Saturn so it could never fall onto the ocean moons it had found and contaminate them — a mission that closed by protecting the places it discovered.",
   "description": "Joint NASA-ESA-ASI mission. After a 7-year cruise using gravity assists at Venus, Earth, and Jupiter, Cassini entered Saturn orbit 2004-07-01 and operated for 13 years, completing 294 orbits and 162 close moon flybys. It discovered Enceladus’s south-polar plumes (active water-ice geysers), mapped Titan’s methane lakes via radar, and resolved Saturn’s hexagonal polar storm. The Grand Finale (April–September 2017) wove 22 orbits through the gap between the rings and the cloud tops, ending with a controlled atmospheric entry to prevent any chance of contaminating Enceladus or Titan with terrestrial microbes.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Titan IVB / Centaur lifts the combined Cassini-Huygens stack.",
-      "type": "nominal"
+      "title": "Launch",
+      "description": "Titan IVB / Centaur lifts the 5712 kg Cassini–Huygens stack from Cape Canaveral toward a 6.7-year VVEJGA cruise — too heavy for a direct shot at Saturn, so four planetary gravity assists do the work the chemical engine cannot."
     },
-    {
-      "met": 193,
+    "flyby-1": {
       "label": "VENUS GRAVITY ASSIST",
       "note": "First of four assists building the energy for Saturn arrival.",
-      "type": "nominal"
+      "title": "Venus #1 — gravity assist",
+      "description": "First of four assists (1998-04-26). Cassini sweeps 284 km above Venus, stealing 7 km/s of orbital velocity from the planet to raise its aphelion outward. Total mission ∆v is fixed; this exchange is what makes Saturn reachable."
     },
-    {
-      "met": 2451,
+    "flyby-2": {
+      "label": "Venus #2 — gravity assist",
+      "description": "Second Venus encounter (1999-06-24), 623 km altitude, after a Deep Space Manoeuvre that re-shaped the orbit. The two Venus assists together raise the aphelion past Earth, setting up the third assist 55 days later."
+    },
+    "flyby-3": {
+      "label": "Earth — gravity assist",
+      "description": "1171 km above the South Pacific (1999-08-18) — the closest planetary flyby of any outbound interplanetary mission to date. The orbit is now energetic enough to cross Jupiter's, where the final assist will deliver Saturn."
+    },
+    "flyby-4": {
+      "label": "Jupiter — gravity assist",
+      "description": "9.85 million km from Jupiter on 2000-12-30, simultaneous joint observation with Galileo (in Jovian orbit). Jupiter's gravity bends the trajectory the last 2.5 km/s needed to ride a Hohmann-like transfer to Saturn 3.6 years later."
+    },
+    "flyby-5": {
+      "label": "Phoebe — flyby",
+      "description": "2004-06-11, 2,068 km from Saturn's small outer moon, 19 days before orbit insertion."
+    },
+    "edl-or-oi": {
       "label": "SATURN ORBIT INSERTION",
       "note": "Main engine burn places Cassini into Saturn orbit, beginning the 13-year tour.",
-      "type": "nominal"
+      "title": "Saturn orbit insertion",
+      "description": "96-minute main-engine burn (2004-07-01) slows the spacecraft from 30.5 km/s hyperbolic to 23.7 km/s, capturing into a 116-day orbit. The 13-year Saturn tour begins. Huygens will release toward Titan five months later."
+    },
+    "milestone-1": {
+      "label": "Huygens released",
+      "description": "2004-12-25, 02:00 UTC. Cassini let go of ESA's Huygens probe for its 20-day coast to Titan."
+    },
+    "milestone-2": {
+      "label": "Huygens lands on Titan",
+      "description": "2005-01-14. After 2 h 27 min under its parachutes, Huygens touched down on Titan: the first landing in the outer solar system. It kept transmitting from the surface for about 70 minutes."
+    },
+    "flyby-6": {
+      "label": "Enceladus — the plume",
+      "description": "2005-07-14, 166 km. Cassini found a cloud of water vapour over Enceladus' south pole, fed by relatively warm fractures in the crust."
+    },
+    "flyby-7": {
+      "label": "Titan — lakes",
+      "description": "2006-07-22, 950 km. Cassini's radar found lakes on Titan, some only about 1 km across."
+    },
+    "flyby-8": {
+      "label": "Grand Finale — the first dive inside the rings",
+      "description": "2017-04-26. The first of 22 dives through the gap between Saturn and its innermost ring, a feat never before attempted by any spacecraft."
+    },
+    "flyby-9": {
+      "label": "Titan — the last flyby",
+      "description": "2017-09-11, about 120,000 km. The \"goodbye kiss\": Titan's gravity bent Cassini's path into Saturn."
+    },
+    "milestone-3": {
+      "label": "Into Saturn — end of mission",
+      "description": "2017-09-15. Cassini plunged into Saturn's atmosphere, sending data until its signal was lost, so it could never contaminate Titan or Enceladus."
     }
-  ],
+  },
   "vehicle_stage": "Centaur upper stage"
 }

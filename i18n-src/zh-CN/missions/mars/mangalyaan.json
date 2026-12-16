@@ -6,59 +6,47 @@
   "type": "环绕器 · 已飞行",
   "first": "首个亚洲火星任务；首次尝试即成功到达火星",
   "description": "ISRO的Mars Orbiter Mission耗资7400万美元——低于电影《地心引力》的预算（1亿美元），仅为NASA的MAVEN（6.71亿美元）的一小部分，后者比它早两天抵达。Mangalyaan作为技术演示项目，在18个月内建成，圆满达成每一项目标：火星转移注入、深空导航、火星轨道插入，以及8年的科学回报。印度成为抵达火星的第四个航天机构，也是第一个首次尝试就获得成功的国家。",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "发射",
-      "note": "PSLV-XL (C25)从斯里赫里戈达发射——一个相对较小的运载火箭，需要轨道升高环路。",
-      "type": "nominal"
+      "note": "PSLV-XL (C25)从斯里赫里戈达发射——一个相对较小的运载火箭，需要轨道升高环路。"
     },
-    {
-      "met": 1,
+    "perigee-burn-1": {
       "label": "近地点变轨 1",
-      "note": "火星转移注入前六次地球轨道升高变轨中的第一次。",
-      "type": "nominal"
+      "note": "火星转移注入前六次地球轨道升高变轨中的第一次。"
     },
-    {
-      "met": 25.43,
+    "tli-or-tmi": {
       "label": "火星转移注入",
-      "note": "最后的近地点变轨将航天器送入火星轨迹。",
-      "type": "nominal"
+      "note": "最后的近地点变轨将航天器送入火星轨迹。"
     },
-    {
-      "met": 324,
-      "label": "火星轨道插入",
-      "note": "Liquid Apogee Motor在休眠约10个月后启动——燃烧24分钟以捕获进入轨道。",
-      "type": "nominal"
-    },
-    {
-      "met": 3300,
-      "label": "任务结束",
-      "note": "2022年4月失去联系，推进剂耗尽，且电池在长时间食期间放电至安全限度以下（ISRO）。",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "PSLV 第四级 PS4",
-  "flight_events": [
-    {
-      "met": 50,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "地火转移入射后的首次巡航修正。"
     },
-    {
-      "met": 97.62,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "巡航中途精修。"
     },
-    {
-      "met": 150,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "巡航中途精修。"
     },
-    {
-      "met": 250,
+    "tcm-4": {
       "label": "TCM-4——进入火星轨道前最后一次点火",
       "description": "进入火星轨道前的最终接近瞄准。"
+    },
+    "arrival": {
+      "label": "火星轨道插入",
+      "note": "Liquid Apogee Motor在休眠约10个月后启动——燃烧24分钟以捕获进入轨道。"
+    },
+    "mission-end": {
+      "label": "任务结束",
+      "note": "2022年4月失去联系，推进剂耗尽，且电池在长时间食期间放电至安全限度以下（ISRO）。"
+    },
+    "edl-or-oi": {
+      "label": "火星轨道制动捕获",
+      "description": "24分钟的主发动机点火将Mangalyaan捕获至一条高度椭圆形的421.7 × 76,994 km轨道。该任务原定设计寿命为6个月，但在火星上运行了约8年，直至2022年失去联系。"
     }
-  ]
+  },
+  "vehicle_stage": "PSLV 第四级 PS4"
 }

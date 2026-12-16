@@ -9,18 +9,14 @@
   "type": "VOLO ORBITALE CON EQUIPAGGIO · COMPLETATO",
   "first": "Il primo volo spaziale con equipaggio della Cina, compiuto da Yang Liwei",
   "description": "Shenzhou 5 è stato il primo volo spaziale con equipaggio della Cina. Yang Liwei, tenente colonnello di 38 anni ed ex pilota da caccia, è decollato da solo su un Long March 2F da Jiuquan il 2003-10-15 alle 09:00 ora standard della Cina. Ha compiuto 14 giri attorno alla Terra, su un'orbita circolare a 343 km dalla quinta orbita in poi, ed è atterrato in Mongolia Interna il 2003-10-16 (ora standard della Cina), dopo 21 ore e 23 minuti di volo.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "liftoff": {
       "label": "DECOLLO",
-      "note": "Long March 2F da Jiuquan alle 09:00 ora standard della Cina, 2003-10-15.",
-      "type": "nominal"
+      "note": "Long March 2F da Jiuquan alle 09:00 ora standard della Cina, 2003-10-15."
     },
-    {
-      "met": 0.8908,
+    "landing": {
       "label": "ATTERRAGGIO",
-      "note": "Atterra in Mongolia Interna il 2003-10-16 (ora standard della Cina) dopo 14 orbite e 21 h 23 min.",
-      "type": "nominal"
+      "note": "Atterra in Mongolia Interna il 2003-10-16 (ora standard della Cina) dopo 14 orbite e 21 h 23 min."
     }
-  ]
+  }
 }

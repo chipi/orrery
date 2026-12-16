@@ -6,31 +6,23 @@
   "type": "DÉMONSTRATION MARTIENNE SANS ÉQUIPAGE · ANNULÉE",
   "first": "Premier système de lancement entièrement réutilisable pour tenter l'atterrissage sur Mars",
   "description": "Une démonstration sans équipage de l'architecture du Starship Mars : lancement sur Super Heavy, ravitaillement en LEO à partir d'une variante ravitailleur, puis injection trans-Mars d'un Starship entièrement ravitaillé et descente propulsée vers la surface martienne. SpaceX visait la fenêtre de fin 2026. En février 2026, Elon Musk a donné la priorité à la Lune et annoncé que le travail sur Mars commencerait dans cinq à sept ans environ, abandonnant l’objectif de fin 2026 ; aucune nouvelle date n’a été fixée. Un Starship martien poserait une centaine de tonnes par atterrissage, contre quelques milliers de kilogrammes pour les atterrisseurs actuels.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Starship de Boca Chica ou Cap Canaveral — premier lancement interplanétaire super-lourd.",
-      "type": "nominal"
+      "note": "Starship de Boca Chica ou Cap Canaveral — premier lancement interplanétaire super-lourd."
     },
-    {
-      "met": 1,
+    "orbital-refilling": {
       "label": "REMPLISSAGE ORBITAL",
-      "note": "Rendez-vous des ravitailleurs et transfert de propergol en LEO sur plusieurs vols.",
-      "type": "nominal"
+      "note": "Rendez-vous des ravitailleurs et transfert de propergol en LEO sur plusieurs vols."
     },
-    {
-      "met": 2,
+    "tmi-burn": {
       "label": "ALLUMAGE TMI",
-      "note": "Injection trans-martienne à partir d'un état LEO à réservoirs pleins.",
-      "type": "nominal"
+      "note": "Injection trans-martienne à partir d'un état LEO à réservoirs pleins."
     },
-    {
-      "met": 274,
+    "mars-landing": {
       "label": "ATTERRISSAGE SUR MARS",
-      "note": "Descente propulsée vers la surface de Mars — pas de parachutes, pas d'airbags, pas de grue céleste.",
-      "type": "info"
+      "note": "Descente propulsée vers la surface de Mars — pas de parachutes, pas d'airbags, pas de grue céleste."
     }
-  ],
+  },
   "vehicle_stage": "étage supérieur Starship"
 }

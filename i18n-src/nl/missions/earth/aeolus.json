@@ -6,37 +6,27 @@
   "type": "WINDLIDAR · UITGEVOERD",
   "first": "ESA's eerste satelliet die de wind op aarde op wereldschaal in profielen mat, en volgens ESA de eerste ondersteunde terugkeer van dit soort",
   "description": "Aeolus, ESA's lidarsatelliet voor windprofielen, verliet Kourou op een Vega op 22 augustus 2018 om 21:20 UTC en werd 55 minuten later vrijgegeven in een zonsynchrone baan op ongeveer 320 km hoogte, vanaf het lanceerterrein naar het noorden vliegend. Hij droeg één instrument, een Doppler-lidar die de wind vanuit de ruimte op wereldschaal mat. Hij was gepland voor 3 jaar en vloog bijna 5. Vanaf 19 juni 2023 hield ESA hem niet meer op 320 km en liet hem dalen, en op 24 juli begon ESA op 280 km met een reeks ontstekingen met de resterende brandstof. De laatste, op 28 juli, bracht hem van 150 km naar 120 km. ESA noemt het de eerste ondersteunde terugkeer van dit soort, voor een satelliet die er niet voor was ontworpen: hij kwam boven Antarctica binnen en ESA zegt dat het risico van overlevende fragmenten 150 keer lager werd gemaakt dan bij een natuurlijke terugkeer.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Vega VV12 vanaf Kourou, 22 augustus 2018, 21:20 UTC.",
-      "type": "nominal"
+      "note": "Vega VV12 vanaf Kourou, 22 augustus 2018, 21:20 UTC."
     },
-    {
-      "met": 0.0382,
+    "separation": {
       "label": "AEOLUS SCHEIDT",
-      "note": "54 min 57 s na de lancering, op ongeveer 320 km.",
-      "type": "nominal"
+      "note": "54 min 57 s na de lancering, op ongeveer 320 km."
     },
-    {
-      "met": 1762,
+    "phasing-1": {
       "label": "BAAN DAALT",
-      "note": "Vanaf 19 juni 2023 liet ESA hem dalen vanaf 320 km.",
-      "type": "nominal"
+      "note": "Vanaf 19 juni 2023 liet ESA hem dalen vanaf 320 km."
     },
-    {
-      "met": 1797,
+    "phasing-2": {
       "label": "TERUGKEERONTSTEKINGEN BEGINNEN",
-      "note": "24 juli 2023, op 280 km.",
-      "type": "nominal"
+      "note": "24 juli 2023, op 280 km."
     },
-    {
-      "met": 1801,
+    "arrival": {
       "label": "ONDERSTEUNDE TERUGKEER",
-      "note": "28 juli 2023; laatste ontsteking van 150 km naar 120 km; kwam boven Antarctica binnen.",
-      "type": "nominal"
+      "note": "28 juli 2023; laatste ontsteking van 150 km naar 120 km; kwam boven Antarctica binnen."
     }
-  ],
+  },
   "vehicle_stage": "vierde trap AVUM van de Vega"
 }

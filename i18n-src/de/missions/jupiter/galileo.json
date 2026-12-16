@@ -7,76 +7,59 @@
   "first": "Erstes Raumfahrzeug, das Jupiter umkreiste; Atmosphärensonde in die Jupiterwolken",
   "dispatch": "Galileo hätte schon vor der Ankunft bei Jupiter lahmgelegt sein müssen. Auf dem Weg zum Jupiter blieb seine Hauptantenne halb offen stecken, wodurch ihre Datenrate auf ein Minimum sank — und dennoch war die Mission erfolgreich, weil Ingenieure die Software von der Erde aus so anpassten, dass die wissenschaftlichen Daten durch eine winzige Ersatzantenne übertragen werden konnten. Sie wurde das erste Raumfahrzeug, das Jupiter umkreiste, ließ eine Sonde in die Atmosphäre des Riesenplaneten hinab und verbrachte acht Jahre damit, die Monde zu erforschen. Ihre größte Entdeckung ergab sich langsam aus dieser Ausdauer: Die Art und Weise, wie das Magnetfeld Jupiters sich um Europa wickelte, konnte nur durch einen salzigen Ozean unter dem Eis erklärt werden — der stärkste Hinweis bisher, dass ein Mond Jupiters flüssiges Wasser und möglicherweise Leben beherbergen könnte. Am Ende wurde das Raumfahrzeug absichtlich in Jupiter gesteuert, damit es niemals auf Europa aufschlagen und es kontaminieren könnte.",
   "description": "Nach dem langen Post-Challenger-Stillstand vom Space Shuttle Atlantis gestartet, trotzte Galileo dem inneren Asteroidengürtel und führte die erste langfristige Studie Jupiters und seiner Monde aus einer Umlaufbahn durch. Sie entdeckte Europas induziertes Magnetfeld — ein starker Hinweis auf einen unterirdischen Ozean — und beobachtete, wie Shoemaker-Levy 9 in Jupiter einschlug. Die Mission endete 2003 mit einem kontrollierten Tauchgang in Jupiters Atmosphäre, um eine Kontaminierung eisiger Monde zu vermeiden, die möglicherweise Bedingungen für Leben bieten könnten.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "STS-34 setzt Galileo und eine Trägheitsreaktionsstufe von Atlantis aus.",
-      "type": "nominal"
+      "note": "STS-34 setzt Galileo und eine Trägheitsreaktionsstufe von Atlantis aus."
     },
-    {
-      "met": 2242,
-      "label": "JUPITERORBIT-EINSCHWUNG",
-      "note": "Haupttriebwerk-Zündung bringt Galileo in Orbit; eine 8-jährige Tour der Mondenforschung beginnt.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Inertial Upper Stage (IUS, Oberstufe)",
-  "flight_events": [
-    {
-      "met": 115,
+    "flyby-1": {
       "label": "Venus — Swing-by",
       "description": "Größte Annäherung 16.000 km an der Venus am 1990-02-10. Hier beginnt das VEEGA-Profil (Swing-bys an Venus, Erde, Erde): Galileo entzieht der Venus Bahnenergie, um sein Aphel nach außen zu schieben. Die Wärmelast nahe der Venus überstieg die ursprüngliche Auslegung; die Ingenieure brachten Isolierung am Antennenmast an, die die Hochgewinnantenne später geschlossen hielt."
     },
-    {
-      "met": 416,
+    "flyby-2": {
       "label": "Erde Nr. 1 — Swing-by",
       "description": "Größte Annäherung 960 km am 1990-12-08. Der erste von zwei Erd-Vorbeiflügen; zusammen biegen sie die Bahn genug, um Jupiter zu erreichen. Galileo lieferte auch Spektralbeobachtungen der Erde als Testfall für Methoden zum Nachweis von Leben — den eigenen Planeten so untersuchen, als sähe man ihn aus der Ferne."
     },
-    {
-      "met": 741,
+    "flyby-3": {
       "label": "Gaspra — erste Begegnung mit einem Asteroiden",
       "description": "Größte Annäherung 1.600 km an den Asteroiden (951) Gaspra am 1991-10-29. Die ersten Nahaufnahmen eines Asteroiden überhaupt. Gaspras unregelmäßige Form, rund 20 km lang, deutete auf ein Kollisionsbruchstück eines größeren Mutterkörpers hin — eine Bestätigung der frühen Kollisionsgeschichte des Sonnensystems."
     },
-    {
-      "met": 1147,
+    "flyby-4": {
       "label": "Erde Nr. 2 — Swing-by",
       "description": "Größte Annäherung 304 km am 1992-12-08 — der letzte Swing-by, der nötig war, um Jupiter zu erreichen. Die Begegnung diente einem weiteren Versuch, die Hochgewinnantenne zu entfalten (sie öffnete sich nie ganz; die Mission lief ihr ganzes Leben über die Niedriggewinnantenne und brauchte aufwendige Datenkompression als Ausweg)."
     },
-    {
-      "met": 1410,
+    "flyby-5": {
       "label": "Ida und Dactyl — zweite Begegnung mit einem Asteroiden",
       "description": "Größte Annäherung 2.400 km an den Asteroiden (243) Ida am 1993-08-28. Entdeckung von Idas winzigem Mond Dactyl (1,4 km Durchmesser) — das erste bestätigte Doppelasteroidensystem. Der Nachweis, dass Asteroiden stabile Monde haben können, veränderte die Modelle der Asteroidendynamik."
     },
-    {
-      "met": 1731.2958,
+    "milestone-1": {
       "label": "Shoemaker-Levy 9 — der einzige direkte Blick",
       "description": "16.–22. Juli 1994. Bruchstücke des Kometen Shoemaker-Levy 9 schlugen auf der Rückseite des Jupiter ein. Galileo, noch unterwegs, war die einzige Beobachtungsplattform mit direktem Blick auf das Einschlaggebiet."
     },
-    {
-      "met": 2094,
+    "arrival": {
       "label": "Abtrennung der Sonde",
       "description": "Galileos Atmosphärensonde trennte sich fünf Monate vor der Ankunft am Jupiter, am 1995-07-13, auf einer leicht abweichenden ballistischen Bahn, die auf die Atmosphäre des Gasriesen zielte. Sie hatte keinen Antrieb — ihre Ankunftsgeometrie legte allein das Trennmanöver fest."
     },
-    {
-      "met": 2241.0361,
+    "flyby-6": {
       "label": "Io — Swing-by",
       "description": "1995-12-07, 897 km. Wenige Stunden vor dem Einschwenken in die Umlaufbahn gab die Schwerkraft von Io Galileo einen Schub in Richtung seines Einfangs in eine Umlaufbahn um Jupiter."
     },
-    {
-      "met": 2443.566,
+    "edl-or-oi": {
+      "label": "JUPITERORBIT-EINSCHWUNG",
+      "note": "Haupttriebwerk-Zündung bringt Galileo in Orbit; eine 8-jährige Tour der Mondenforschung beginnt."
+    },
+    "flyby-7": {
       "label": "Ganymed — ein eigenes Magnetfeld",
       "description": "1996-06-27, 835 km über der Oberfläche. Die Daten dieses ersten Ganymed-Vorbeiflugs zeigten, dass der Mond eine eigene Magnetosphäre besitzt: der erste bekannte Satellit mit einem Magnetfeld."
     },
-    {
-      "met": 2682.0062,
+    "flyby-8": {
       "label": "Europa — Wasser unter dem Eis",
       "description": "1997-02-20, 587 km. Bilder zerbrochener Eisschollen von diesem Vorbeiflug führten das Bildgebungsteam zu dem Schluss, dass Europa eine dünne Eiskruste über flüssigem Wasser oder Eisbrei hatte und womöglich noch hat: ein Teil der Belege für einen Ozean unter dem Eis."
     },
-    {
-      "met": 5086.0854,
+    "milestone-2": {
       "label": "In den Jupiter — Ende der Mission",
       "description": "2003-09-21. Mit fast aufgebrauchtem Treibstoff wurde Galileo mit 48,2 km/s in den Jupiter gelenkt und verglühte in der Atmosphäre, damit er Europa und seinen möglichen Ozean nie verunreinigen konnte."
     }
-  ]
+  },
+  "vehicle_stage": "Inertial Upper Stage (IUS, Oberstufe)"
 }

@@ -68,52 +68,74 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Titan IIIE / Centaur",
-        "description": "Cape Canaveral, 1975-08-20. Viking 1 + lander. The first successful US Mars surface mission, designed to search for life via a biological lab built into the lander."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.005,
-        "type": "tli_or_tmi",
-        "label": "Trans-Mars injection",
-        "description": "Centaur upper stage burn sends Viking 1 on a 10-month transfer to Mars."
+        "time_precision": "minute",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 30,
-        "type": "tcm",
-        "label": "TCM-1",
-        "description": "First post-TMI cleanup burn."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-2",
         "met_days": 69.92,
-        "type": "tcm",
-        "label": "TCM-2",
-        "description": "Mid-cruise refinement."
+        "time_precision": "hour",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-3",
         "met_days": 124.64,
-        "type": "tcm",
-        "label": "TCM-3",
-        "description": "Mid-cruise refinement."
+        "time_precision": "hour",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-4",
         "met_days": 200,
-        "type": "tcm",
-        "label": "TCM-4 — final pre-MOI",
-        "description": "Approach-phase targeting refinement."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "arrival",
         "met_days": 304,
-        "type": "arrival",
-        "label": "Mars orbit insertion",
-        "description": "1976-06-19. The orbiter captured Viking 1 into Mars orbit and spent a month imaging candidate lander sites — the original Chryse Planitia target proved too rough, so the team re-targeted from orbit."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "lander-separation",
+        "met_days": 334.87,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "edl-or-oi",
         "met_days": 335,
-        "type": "edl_or_oi",
-        "label": "Viking 1 Mars touchdown — Chryse Planitia",
-        "description": "1976-07-20 — the 7th anniversary of Apollo 11. First successful US Mars surface landing (the Soviet Mars 3 landed in 1971 but operated for only 15 seconds). Viking 1 returned high-resolution colour panoramas + the first biological-experiment results (ambiguous to this day) + 6 years of meteorological data. Lasted until 1982-11-11."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
+      },
+      {
+        "id": "first-panorama",
+        "met_days": 335.1,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
       }
     ],
     "interplanetary_profile": {

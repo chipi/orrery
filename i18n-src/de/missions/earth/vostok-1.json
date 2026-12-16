@@ -10,30 +10,22 @@
   "type": "BEMANNTER ERDORBIT · GEFLOGEN",
   "first": "Erster Mensch im All; erster bemannter Orbitalflug",
   "description": "Juri Gagarins 108-minütiger Flug über eine einzelne Umlaufbahn – der erste bemannte Raumflug der Geschichte und der erste Mensch, der die Erde umkreiste. Gestartet am 12.04.1961 06:07 UTC von Baikonur mit einer Vostok-K-Trägerrakete (8K72K); Umlaufbahn 169 × 327 km, Inklination 65°. Das sphärische Abstiegsmodul setzte Gagarin in einer Höhe von etwa 7 km aus (ein Sachverhalt, den die UdSSR jahrelang verbarg, um eine vollständige bemannte Landung nach FAI-Regeln beanspruchen zu können). Gagarin landete per Fallschirm bei Smelowka, Oblast Saratow; die Kapsel landete separat und wird im RKK Energia Museum in Koroljow, Russland, ausgestellt. Der Flug beendete Koroljows zehn Jahre andauernde Arbeit an Raketen und Satelliten und löste das amerikanische Programm für bemannte Raumfahrt aus + Kennedys Mond-Landungszusage sechs Wochen später.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Vostok-K von Baikonur Startplatz 1 (Gagarins Start), 1961-04-12 06:07 UTC. Gagarin: „Poechali!“ (Los geht's!)",
-      "type": "nominal"
+      "note": "Vostok-K von Baikonur Startplatz 1 (Gagarins Start), 1961-04-12 06:07 UTC. Gagarin: „Poechali!“ (Los geht's!)"
     },
-    {
-      "met": 0.006944,
+    "orbit-insert": {
       "label": "BAHNEINSCHUSS",
-      "note": "Eine Umlaufbahn auf 181 × 327 km, 65° Inklination.",
-      "type": "nominal"
+      "note": "Eine Umlaufbahn auf 181 × 327 km, 65° Inklination."
     },
-    {
-      "met": 0.054167,
+    "retrofire": {
       "label": "BREMSZÜNDUNG",
-      "note": "TDU-1-Bremsrakete zündet für De-Orbit. Servicemodultrennungssystem versagt teilweise — Riemen geben spät frei, Kapsel taumelt ~10 min lang.",
-      "type": "warning"
+      "note": "TDU-1-Bremsrakete zündet für De-Orbit. Servicemodultrennungssystem versagt teilweise — Riemen geben spät frei, Kapsel taumelt ~10 min lang."
     },
-    {
-      "met": 0.075,
+    "crew-eject": {
       "label": "AUSSTIEG MIT SCHLEUDERSITZ",
-      "note": "Gagarin wurde in ~7 km Höhe aus dem Abstiegsmodul ausgestoßen; schwebte mit Fallschirm nach Smelovka, Saratov Oblast. Kapsel landete separat.",
-      "type": "info"
+      "note": "Gagarin wurde in ~7 km Höhe aus dem Abstiegsmodul ausgestoßen; schwebte mit Fallschirm nach Smelovka, Saratov Oblast. Kapsel landete separat."
     }
-  ]
+  }
 }

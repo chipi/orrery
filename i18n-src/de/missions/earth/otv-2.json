@@ -6,24 +6,18 @@
   "type": "UNBEMANNTES RAUMFLUGZEUG · GEFLOGEN",
   "first": "USA-226 — 469 Tage im Orbit, Vandenberg Air Force Base",
   "description": "Zweiter X-37B-Flug, das zweite von zwei Flugfahrzeugen. Gestartet am 2011-03-05 um 22:46 UTC von CCAFS SLC-41 auf einer Atlas V 501 AV-026; landete am 2012-06-16 um 12:48 UTC auf der Vandenberg Air Force Base. 469 Tage im Orbit — damals der längste autonome orbitale US-Raumflug, übertroffen von jedem nachfolgenden OTV-Flug. Nutzlasten klassifiziert.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Atlas V 501 (AV-026) von CCAFS SLC-41, 2011-03-05.",
-      "type": "nominal"
+      "note": "Atlas V 501 (AV-026) von CCAFS SLC-41, 2011-03-05."
     },
-    {
-      "met": 234.5,
+    "on-orbit-ops": {
       "label": "ORBITALE OPERATIONEN",
-      "note": "Apogäum etwa 340 km laut Beobachtungen von Amateuren (nicht veröffentlicht); Betrieb einer geheimen Nutzlast.",
-      "type": "info"
+      "note": "Apogäum etwa 340 km laut Beobachtungen von Amateuren (nicht veröffentlicht); Betrieb einer geheimen Nutzlast."
     },
-    {
-      "met": 469,
+    "landing": {
       "label": "LANDUNG",
-      "note": "Autonome Landung auf einer Landebahn der Vandenberg Air Force Base 2012-06-16.",
-      "type": "nominal"
+      "note": "Autonome Landung auf einer Landebahn der Vandenberg Air Force Base 2012-06-16."
     }
-  ]
+  }
 }

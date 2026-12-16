@@ -12,65 +12,46 @@
   "type": "BEMANNTE MONDUMLAUFBAHN · GEFLOGEN",
   "first": "Erste Menschen verlassen die niedrige Erdumlaufbahn + umkreisen den Mond",
   "description": "Die erste bemannte Mission, die die niedrige Erdumlaufbahn verließ, die erste, die der Erdgravitation entkam, und die erste, die den Mond umkreiste. Apollo 8 startete am 1968-12-21 auf dem ersten bemannten Flug der Saturn V (AS-503) und trat am Heiligabend 1968 in die Mondumlaufbahn ein. Das Foto „Earthrise\" von Anders während der vierten Umlaufbahn wurde eines der einflussreichsten Bilder der Geschichte. Die Besatzung las live im Fernsehen aus der Genesis vor — für ein geschätztes Publikum von bis zu einer Milliarde — die meistgesehene Sendung bis zu diesem Zeitpunkt. Nach 10 weiteren Umläufen zündeten sie das SPS-Triebwerk für das TEI auf der Rückseite des Mondes und kehrten am 1968-12-27 mit einer Wasserung im Pazifik zurück. Die NASA hatte im August 1968 entschieden, Apollo 8s Nutzlast von einem Test der LM in der hohen Erdumlaufbahn auf eine Mission mit nur einem CSM in der Mondumlaufbahn umzustellen, nachdem CIA-Geheimdienstinformationen darauf hindeuteten, dass die UdSSR möglicherweise zuerst einen Flug um den Mond versuchen könnte.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Saturn V (AS-503) vom Kennedy Space Center LC-39A 1968-12-21 12:51 UTC — erster bemannter Saturn V Flug.",
-      "type": "nominal"
+      "note": "Saturn V (AS-503) vom Kennedy Space Center LC-39A 1968-12-21 12:51 UTC — erster bemannter Saturn V Flug."
     },
-    {
-      "met": 0.118,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Translunare Injektionszündung — erste bemannte Flucht aus der Erdgravitation. S-IVB ∆v ~3,05 km/s.",
-      "type": "nominal"
+      "note": "Translunare Injektionszündung — erste bemannte Flucht aus der Erdgravitation. S-IVB ∆v ~3,05 km/s."
     },
-    {
-      "met": 2.881,
-      "label": "LOI",
-      "note": "Mondorbitale Einschwenkung hinter dem Mond, außerhalb des Funkkontakts. SPS-Zündung ~0,91 km/s. Erste Menschen, die einen anderen Himmelskörper umkreisen.",
-      "type": "nominal"
-    },
-    {
-      "met": 3.16,
-      "label": "ERDAUFGANG",
-      "note": "Anders fotografiert die über dem Mondhorizont aufgehende Erde während der vierten Umlaufbahn (1968-12-24, AS08-14-2383).",
-      "type": "info"
-    },
-    {
-      "met": 3.5,
-      "label": "LESUNG AUS DER GENESIS",
-      "note": "Besatzung liest live im Fernsehen aus Genesis für ein geschätztes Publikum von bis zu einer Milliarde — meistgesehene Sendung bis dahin.",
-      "type": "info"
-    },
-    {
-      "met": 3.722,
-      "label": "TEI",
-      "note": "Trans-Earth injection hinter dem Mond (1968-12-25 06:10 UTC). SPS ∆v ~1,07 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 6.125,
-      "label": "WASSERUNG",
-      "note": "CM landete am 1968-12-27 im Nordpazifik. Bergung durch USS Yorktown.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 0.458,
+    "tcm-1": {
       "label": "Kurskorrektur",
       "description": "SPS-Zündung bei GET 10:59:59 (1968-12-21 23:50 UTC), 24,8 ft/s (7,6 m/s); der geplante Perizynthion sank von 459 auf 66,3 nmi."
     },
-    {
-      "met": 2.542,
+    "tcm-2": {
       "label": "Kurskorrektur",
       "description": "RCS-Korrektur bei GET 60:59:56 (1968-12-24 01:50 UTC), 1,4 ft/s (0,4 m/s), verfeinert die Bedingungen für das Einschwenken in die Mondumlaufbahn."
     },
-    {
-      "met": 4.333,
+    "loi": {
+      "label": "LOI",
+      "note": "Mondorbitale Einschwenkung hinter dem Mond, außerhalb des Funkkontakts. SPS-Zündung ~0,91 km/s. Erste Menschen, die einen anderen Himmelskörper umkreisen."
+    },
+    "earthrise": {
+      "label": "ERDAUFGANG",
+      "note": "Anders fotografiert die über dem Mondhorizont aufgehende Erde während der vierten Umlaufbahn (1968-12-24, AS08-14-2383)."
+    },
+    "genesis-reading": {
+      "label": "LESUNG AUS DER GENESIS",
+      "note": "Besatzung liest live im Fernsehen aus Genesis für ein geschätztes Publikum von bis zu einer Milliarde — meistgesehene Sendung bis dahin."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Trans-Earth injection hinter dem Mond (1968-12-25 06:10 UTC). SPS ∆v ~1,07 km/s."
+    },
+    "tcm-3": {
       "label": "Kurskorrektur auf dem Rückflug zur Erde",
       "description": "Die einzige Korrektur auf dem Rückflug (der Bericht nennt sie die dritte), 4,8 ft/s (1,5 m/s) bei GET 103:59:54, 1968-12-25 20:50 UTC."
+    },
+    "earth-return": {
+      "label": "WASSERUNG",
+      "note": "CM landete am 1968-12-27 im Nordpazifik. Bergung durch USS Yorktown."
     }
-  ]
+  }
 }

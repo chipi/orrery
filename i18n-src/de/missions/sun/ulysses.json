@@ -6,44 +6,31 @@
   "type": "SOLAR-POLAR-ORBITER · GEFLOGEN",
   "first": "Einziges Raumfahrzeug, das je in eine hochinklinierte heliozentrische Umlaufbahn eingetreten ist; einzige direkte Messungen des Sonnenwinds in allen heliographischen Breiten",
   "description": "Gemeinsame Mission der ESA und NASA. Gestartet am 06.10.1990 von STS-41 Discovery mit Oberstufen IUS und PAM-S. Ulysses nutzte ein Swing-by-Manöver am Jupiter am 08.02.1992, um sich etwa 80° aus der Ekliptik abzulenken – die einzige Möglichkeit, aus der nahezu äquatorialen Umlaufbahn der Erde eine sonnennahe Umlaufbahn mit hoher Inklination zu erreichen. Drei vollständige Polarumläufe um die Sonne über 18,5 Jahre kartografierten den Sonnenwind, das heliosphärische Magnetfeld und energiereiche Teilchen auf allen heliographischen Breiten – direkte Messungen, die zeigten, wie sich die Sonnenwindstruktur zwischen äquatorialen Regionen mit langsamem Wind und schnellen Windströmen aus Koronallöchern in hohen Breiten unterscheidet. Die Mission endete am 30.06.2009, als das Hydrazin des Triebwerks in den Rohrleitungen gefror. Die Hardware verbleibt in einer heliozentrischen Polarbahn.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "STS-41 Discovery setzt Ulysses + IUS / PAM-S Oberstufen aus.",
-      "type": "nominal"
+      "note": "STS-41 Discovery setzt Ulysses + IUS / PAM-S Oberstufen aus."
     },
-    {
-      "met": 490,
+    "flyby": {
       "label": "JUPITERVORBEIFLUG",
-      "note": "Ein Swing-by lenkt Ulysses ~80° aus der Ekliptik in eine polare Sonnenumlaufbahn.",
-      "type": "nominal"
+      "note": "Ein Swing-by lenkt Ulysses ~80° aus der Ekliptik in eine polare Sonnenumlaufbahn."
     },
-    {
-      "met": 1359,
+    "phasing-1": {
       "label": "ERSTE SÜDPOLPASSAGE",
-      "note": "Erste direkte Messungen des Sonnenwinds über einem Sonnenpol überhaupt.",
-      "type": "nominal"
+      "note": "Erste direkte Messungen des Sonnenwinds über einem Sonnenpol überhaupt."
     },
-    {
-      "met": 1758,
+    "phasing-2": {
       "label": "ERSTE NORDPOLPASSAGE",
-      "note": "Abschluss der ersten vollständigen polaren Sonnenumkreisung.",
-      "type": "nominal"
+      "note": "Abschluss der ersten vollständigen polaren Sonnenumkreisung."
     },
-    {
-      "met": 6842,
-      "label": "MISSIONSENDE",
-      "note": "Triebwerksleitungen einfrieren; letzter Befehl am 30.6.2009 erteilt.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Oberstufen IUS + PAM-S",
-  "flight_events": [
-    {
-      "met": 2034.0088,
+    "milestone": {
       "label": "Durch den Schweif des Kometen Hyakutake",
       "description": "1996-05-01. Ulysses flog zufällig durch den Schweif des Kometen Hyakutake: der längste jemals gemessene Kometenschweif."
+    },
+    "anomaly": {
+      "label": "MISSIONSENDE",
+      "note": "Triebwerksleitungen einfrieren; letzter Befehl am 30.6.2009 erteilt."
     }
-  ]
+  },
+  "vehicle_stage": "Oberstufen IUS + PAM-S"
 }

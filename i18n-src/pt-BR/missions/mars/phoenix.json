@@ -6,71 +6,55 @@
   "type": "ATERRISSADOR · REALIZADA",
   "first": "Primeira confirmação de gelo de água no regolito ártico marciano; primeiro pouso propulsivo suave em Marte desde a Viking 2",
   "description": "A Phoenix foi recuperada do cancelado programa Mars Surveyor 2001 — hardware de voo armazenado por seis anos, remontado e redirecionado para as planícies do polo norte marciano. O nome foi escolhido literalmente. Pousou em 2008-05-25 em 68.22°N, 234.25°E em Vastitas Borealis, mais ao norte do que qualquer missão de superfície anterior. Em três semanas o braço robótico raspou através do solo superficial e expôs gelo branco brilhante que visivelmente sublimou na câmera ao longo de quatro sols — confirmação direta de gelo de água subsuperficial no ártico marciano. Detectou percloratos no regolito e observou neve caindo de nuvens. A missão terminou em 2008-11-02 quando a energia solar caiu abaixo do limite operacional no início do inverno marciano; nunca se esperou que o módulo de pouso sobrevivesse à noite polar.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Delta II 7925-9.5 de Cabo Canaveral LC-17A.",
-      "type": "nominal"
+      "note": "Delta II 7925-9.5 de Cabo Canaveral LC-17A."
     },
-    {
-      "met": 7,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primeira correção de meio de curso.",
-      "type": "nominal"
+      "note": "Primeira correção de meio de curso."
     },
-    {
-      "met": 294,
-      "label": "TCM-6",
-      "note": "Ajuste final pré-EDL 21 horas antes da entrada.",
-      "type": "nominal"
-    },
-    {
-      "met": 295,
-      "label": "EDL",
-      "note": "Aeroshell, paraquedas supersônico, doze retrofoguetes de hidrazina — descida propulsiva estilo Viking.",
-      "type": "info"
-    },
-    {
-      "met": 295.01,
-      "label": "TOQUE NO SOLO",
-      "note": "Pouso suave em 68.22°N, 234.25°E — missão de superfície marciana mais ao norte.",
-      "type": "info"
-    },
-    {
-      "met": 315,
-      "label": "GELO EXPOSTO",
-      "note": "Braço raspa através do solo superficial. Gelo branco brilhante sublima na câmera ao longo de 4 sols.",
-      "type": "info"
-    },
-    {
-      "met": 458,
-      "label": "FIM DA MISSÃO",
-      "note": "2008-11-02. Inverno marciano; energia solar abaixo do limite operacional.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "estágio superior sólido Star 48B PAM-D",
-  "flight_events": [
-    {
-      "met": 65,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 145,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 220,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 287,
+    "tcm-5": {
       "label": "TCM-5",
       "description": "Retoque de aproximação rumo à elipse-alvo de Vastitas Borealis."
+    },
+    "tcm-6": {
+      "label": "TCM-6",
+      "note": "Ajuste final pré-EDL 21 horas antes da entrada."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Aeroshell, paraquedas supersônico, doze retrofoguetes de hidrazina — descida propulsiva estilo Viking."
+    },
+    "edl-or-oi": {
+      "label": "TOQUE NO SOLO",
+      "note": "Pouso suave em 68.22°N, 234.25°E — missão de superfície marciana mais ao norte."
+    },
+    "ice-exposed": {
+      "label": "GELO EXPOSTO",
+      "note": "Braço raspa através do solo superficial. Gelo branco brilhante sublima na câmera ao longo de 4 sols."
+    },
+    "mission-end": {
+      "label": "FIM DA MISSÃO",
+      "note": "2008-11-02. Inverno marciano; energia solar abaixo do limite operacional."
+    },
+    "tli-or-tmi": {
+      "label": "Injeção trans-marciana",
+      "description": "A queima do estágio superior sólido PAM-D coloca a Phoenix em uma transferência do Tipo II de 295 dias até Marte."
     }
-  ]
+  },
+  "vehicle_stage": "estágio superior sólido Star 48B PAM-D"
 }

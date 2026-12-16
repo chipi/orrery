@@ -17,6 +17,7 @@ import {
   type CatalogueEntry,
   type SignatureFacts,
 } from './mission-direction';
+import { readMissionFile } from '$lib/test-helpers/mission-file';
 
 const DATA = resolve(__dirname, '../../../static/data');
 const json = (p: string) => JSON.parse(readFileSync(resolve(DATA, p), 'utf-8'));
@@ -52,7 +53,7 @@ function factsOf(id: string): SignatureFacts {
   }
   facts.hasReturnProfile = existsSync(resolve(DATA, `return-profiles/${id}.json`));
   const events: { type?: string; met_days?: number }[] = file
-    ? (json(file).flight?.events ?? [])
+    ? (readMissionFile(resolve(DATA, file)).flight?.events ?? [])
     : [];
   const loi = events.find((e) => e.type === 'loi')?.met_days;
   const tei = events.find((e) => e.type === 'tei')?.met_days;

@@ -89,11 +89,10 @@ export interface FlightBeat {
   /** Flight seconds the beat spans, and the screen seconds they play over. */
   spanS: number;
   wallS: number;
-  /** Index of the mission event this beat stages (its caption), in the mission's event list; -1
-   *  for none. */
-  event: number;
+  /** Id of the mission event this beat stages (its caption, ADR-107); null for none. */
+  event: string | null;
   /** The MET (days) the mission's event list logs the moment at, when it rounds it away from
-   *  `metS` (Chang'e 3's landing at day 13, Yutu's roll-off at day 14): the caption is found there. */
+   *  `metS` (Chang'e 3's landing at day 13, Yutu's roll-off at day 14). */
   eventMetDays?: number;
   source: string;
 }
@@ -109,7 +108,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 1,
+      event: 'flyby-1',
       source:
         'NASA/JPL (https://science.nasa.gov/mission/voyager/voyager-1/): Jupiter closest approach 1979-03-05, 348,890 km from the centre',
     },
@@ -118,7 +117,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 2,
+      event: 'flyby-2',
       source:
         'NASA/JPL (https://science.nasa.gov/mission/voyager/voyager-1/): Titan 1980-11-12 05:41 UT at 6,490 km from the centre, 18 hours before Saturn',
     },
@@ -127,7 +126,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 3,
+      event: 'flyby-3',
       source:
         'NASA/JPL (https://science.nasa.gov/mission/voyager/voyager-1/): Saturn closest approach 1980-11-12, 124,000 km above the cloud tops',
     },
@@ -139,7 +138,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       narrowAngleFovDeg: 0.42,
       spanS: 40 * 86_400,
       wallS: 8,
-      event: 4,
+      event: 'milestone-1',
       source:
         'NASA PIA00452 (https://science.nasa.gov/photojournal/solar-system-portrait-earth-as-pale-blue-dot): 1990-02-14, about 6 billion km, 32 degrees above the ecliptic',
     },
@@ -148,7 +147,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'milestone',
       spanS: 40 * 86_400,
       wallS: 8,
-      event: 5,
+      event: 'milestone-2',
       source:
         'NASA/JPL (https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/): heliopause 2012-08-25 at about 121 AU',
     },
@@ -157,7 +156,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'milestone',
       spanS: 40 * 86_400,
       wallS: 8,
-      event: 6,
+      event: 'milestone-3',
       source:
         'NASA (https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/): one light-day from Earth 2026-11-18 10:16 UTC',
     },
@@ -170,7 +169,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'milestone',
       spanS: 40 * 86_400,
       wallS: 8,
-      event: 1,
+      event: 'milestone-1',
       source:
         'NASA (https://science.nasa.gov/mission/pioneer-10/): "July 15, 1972: Spacecraft entered the asteroid belt"; the first spacecraft through it',
     },
@@ -179,7 +178,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 2,
+      event: 'flyby',
       source:
         'NASA (https://science.nasa.gov/mission/pioneer-10/): Jupiter closest approach 02:26 UT Dec. 4, 1973, the first flyby of Jupiter',
     },
@@ -188,7 +187,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'milestone',
       spanS: 40 * 86_400,
       wallS: 8,
-      event: 3,
+      event: 'milestone-2',
       source:
         'NASA release 83-91 (https://ntrs.nasa.gov/api/citations/19830017473/downloads/19830017473.pdf): Neptune\'s orbit crossed 1983-06-13, predicted "approximately 5:00 a.m. PDT"; science.nasa.gov: "the first human-made object to go beyond Neptune"',
     },
@@ -199,7 +198,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 1,
+      event: 'flyby-1',
       source:
         "NASA (https://science.nasa.gov/mission/pioneer-11/): Jupiter closest approach 1974-12-03 05:22 UT, the first images of Jupiter's polar regions",
     },
@@ -208,7 +207,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 2,
+      event: 'flyby-2',
       eventMetDays: 2339,
       source:
         'NASA (https://science.nasa.gov/mission/pioneer-11/): Saturn closest approach 1979-09-01 16:31 UT, the first flyby of Saturn',
@@ -221,7 +220,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 3,
+      event: 'flyby-3',
       source:
         'NASA (https://science.nasa.gov/mission/voyager/voyager-2/): Uranus 17:59 UT Jan. 24, 1986; "the only spacecraft to visit Uranus and Neptune"',
     },
@@ -230,7 +229,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 4,
+      event: 'flyby-4',
       eventMetDays: 4387.5599,
       source:
         'NASA (https://science.nasa.gov/mission/voyager/voyager-2/): Neptune closest approach 1989-08-25 03:56 UT, about 2,980 miles over the cloud tops',
@@ -240,7 +239,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 5,
+      event: 'flyby-5',
       eventMetDays: 4387.7682,
       source:
         'NASA (https://www.nasa.gov/feature/30-years-ago-voyager-2-explores-neptune): Triton "about five hours later" than Neptune, about 25,000 miles away; no clock time published',
@@ -250,7 +249,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'milestone',
       spanS: 40 * 86_400,
       wallS: 8,
-      event: 6,
+      event: 'milestone',
       source:
         'NASA/JPL (https://www.caltech.edu/about/news/jpl-news-nasas-voyager-2-probe-enters-interstellar-space-84606): heliopause crossed on November 5, 2018',
     },
@@ -263,7 +262,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 1,
+      event: 'flyby',
       source:
         'ESA (https://www.cosmos.esa.int/web/ulysses/jupiter-flyby): "Closest approach to the planet occurred at 12:02 UT on 8 February, 1992"',
     },
@@ -273,7 +272,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       sight: 'over_pole',
       spanS: 40 * 86_400,
       wallS: 8,
-      event: 2,
+      event: 'phasing-1',
       eventMetDays: 1359,
       source:
         'ESA (https://www.cosmos.esa.int/web/ulysses/south-polar-pass): "80.2 degrees south of the solar equator, on 13 September 1994"',
@@ -284,7 +283,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       sight: 'over_pole',
       spanS: 40 * 86_400,
       wallS: 8,
-      event: 3,
+      event: 'phasing-2',
       eventMetDays: 1758,
       source:
         'ESA release 29-1995 (https://sci.esa.int/web/ulysses/-/36863-pr-29-1995-ulysses-s-first-north-polar-pass): "maximum latitude of 80.2 degrees north of the Sun\'s equator on 31 July 1995"',
@@ -296,7 +295,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       comet: 'hyakutake',
       spanS: 40 * 86_400,
       wallS: 8,
-      event: 4,
+      event: 'milestone',
       source:
         'ESA (https://www.esa.int/Newsroom/Press_Releases/Ulysses_feels_the_brush_of_a_comet_s_tail): "on 1 May 1996, Ulysses flew through the tail of comet Hyakutake", the longest comet tail ever recorded',
     },
@@ -309,7 +308,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'landed',
       spanS: 0,
       wallS: 0,
-      event: 1,
+      event: 'edl-or-oi',
       eventMetDays: 122,
       source:
         'NASA SP-2002-4524, Deep Space Chronicle (NASA History): launch 1981-10-30 06:04 UTC, touchdown 1982-03-01 03:57:21 UTC, 127 minutes on the surface against a planned 32, the first colour pictures of the surface; NASA NSSDCA image captions.',
@@ -325,7 +324,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       sight: 'balloon',
       spanS: (179.636 - 177.6973) * 86_400,
       wallS: 8,
-      event: 1,
+      event: 'flyby-1',
       eventMetDays: 178,
       source:
         "NASA TM-88516 (the Vega team): the first balloon in another planet's atmosphere, 46.5 hours and about 11,600 km; PDS Vega 1 balloon catalogue (entry 1985-06-11 02:06:10 and last signal 06-13 00:38 Earth-received, less the 5.7-minute light time from Horizons; the terminator crossed 1985-06-12 12:20 UT); NASA SP-2002-4524, Deep Space Chronicle (NASA History).",
@@ -335,7 +334,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 2,
+      event: 'flyby-2',
       eventMetDays: 446,
       source:
         'NASA SP-2002-4524, Deep Space Chronicle (NASA History): Halley closest approach 1986-03-06 07:20:06 UTC at 8,889 km, more than 500 pictures; Nature 321, 259 (1986).',
@@ -347,7 +346,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'landed',
       spanS: 0,
       wallS: 0,
-      event: 1,
+      event: 'flyby-1',
       eventMetDays: 176,
       source:
         'NASA SP-2002-4524, Deep Space Chronicle (NASA History): launch 1984-12-21 09:13:52 UTC, touchdown in Aphrodite Terra 1985-06-15 03:00:50 UTC, 57 minutes on the surface; NASA TM-88516 (Surkov et al.): an anorthosite-troctolite rock, the first sample of the highlands.',
@@ -359,7 +358,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 1,
+      event: 'flyby-1',
       eventMetDays: 255,
       source:
         'NASA NSSDCA (1985-056A); ESA: Halley closest approach 1986-03-14 00:03:02 UTC at 596 km, the first close images of a comet nucleus; a dust impact set the craft spinning seconds before.',
@@ -369,7 +368,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 2,
+      event: 'flyby-2',
       eventMetDays: 1826,
       source:
         'ESA Giotto overview; NTRS 19910068135: the Earth gravity assist on 1990-07-02 (day only; the beat is set at noon), 22,730 km above the cloud tops, the first deep-space craft to return to Earth for one.',
@@ -379,7 +378,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 3,
+      event: 'flyby-3',
       eventMetDays: 2565,
       source:
         'ESA (sci.esa.int): Grigg-Skjellerup 1992-07-10 15:30 UTC at 100-200 km, "the closest ever cometary flyby", the first craft at two comets; NASA SP-2002-4524, Deep Space Chronicle (NASA History).',
@@ -395,7 +394,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 3,
+      event: 'flyby-3',
       eventMetDays: 741,
       source:
         'NASA PDS Galileo mission catalogue: Gaspra closest approach 1991-10-29T22:36:59; Galileo End of Mission press kit (JPL, 2003): "the first spacecraft ever to encounter an asteroid", 1,601 km.',
@@ -405,7 +404,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 5,
+      event: 'flyby-5',
       eventMetDays: 1410,
       source:
         'NASA PDS Galileo mission catalogue: Ida closest approach 1993-08-28T16:35:00; Galileo End of Mission press kit: Dactyl, "the first asteroid known to have a natural satellite".',
@@ -416,7 +415,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'milestone',
       spanS: 6 * 86_400,
       wallS: 8,
-      event: 6,
+      event: 'milestone-1',
       eventMetDays: 1731.2958,
       source:
         'Galileo End of Mission press kit: "the only observation platform with a direct view of the comet\'s impact area on Jupiter\'s far side"; the impacts ran 16-22 July 1994.',
@@ -426,7 +425,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'milestone',
       spanS: 86_400,
       wallS: 6,
-      event: 7,
+      event: 'arrival',
       eventMetDays: 2094,
       source:
         'Galileo Jupiter Arrival press kit (JPL): "Probe release July 12, 1995 11:07 p.m. PDT", 06:07 UTC on 13 July as received on Earth.',
@@ -439,7 +438,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'io',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 8,
+      event: 'flyby-6',
       eventMetDays: 2241.0361,
       source:
         'NSSDCA Galileo arrival timeline (time at the craft, EST): "12:46 p.m. Orbiter flyby of Io", 17:46 UTC; the press kit gives 897 km.',
@@ -450,7 +449,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'landed',
       spanS: 0,
       wallS: 0,
-      event: 9,
+      event: 'edl-or-oi',
       eventMetDays: 2242,
       source:
         'NSSDCA Galileo arrival timeline: "5:04 p.m. Probe entry and data relay" (EST at the craft), 22:04 UTC; entry 22:04:43.8 UT in the descent profile (PDS).',
@@ -460,7 +459,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 9,
+      event: 'edl-or-oi',
       eventMetDays: 2242,
       source:
         'NSSDCA Galileo arrival timeline: "7:27 p.m. Ignition of Galileo main engine (49 minute duration) to insert into Jovian orbit", 00:27 UTC on 1995-12-08; End of Mission press kit: the first spacecraft to orbit an outer planet.',
@@ -473,7 +472,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'ganymede',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 10,
+      event: 'flyby-7',
       eventMetDays: 2443.566,
       source:
         'NSSDCA Galileo G1 timeline: "06:29 Ganymede closest approach" (UTC at the craft), 835 km altitude; JPL release 1996-07-10: Ganymede "possesses its own magnetosphere".',
@@ -486,7 +485,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'europa',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 11,
+      event: 'flyby-8',
       eventMetDays: 2682.0062,
       source:
         'NSSDCA Galileo E6 timeline: 1997-02-20 17:03 UTC, about 587 km; JPL release, April 1997: Europa "had, and may still have, a very thin ice crust covering either liquid water or slush".',
@@ -498,7 +497,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       planet: 'jupiter',
       spanS: 3 * 3600,
       wallS: 7,
-      event: 12,
+      event: 'milestone-2',
       eventMetDays: 5086.0854,
       source:
         'JPL end-of-mission release (2003-09-21): "disintegrated in the planet\'s dense atmosphere at 11:57 a.m. Pacific Daylight Time" (18:57 UTC at the craft); press kit: 48.2 km/s.',
@@ -513,7 +512,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'phoebe',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 5,
+      event: 'flyby-5',
       eventMetDays: 2431.4514,
       source:
         'Cassini Tour Events Summary, 180628RU reconstructed (NASA PDS): "PHOEBE 2004-163T19:33 ... 2068.1 km flyby".',
@@ -523,7 +522,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 6,
+      event: 'edl-or-oi',
       eventMetDays: 2451,
       source:
         'ESA (sci.esa.int, approach and arrival): "Saturn Orbit Insertion burn start" 01:12 UTC on 2004-07-01, a 96-minute burn after the ring-plane crossing at 00:47 (the plan; time at the craft).',
@@ -535,7 +534,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       planet: 'saturn',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 7,
+      event: 'milestone-1',
       eventMetDays: 2627.7201,
       source:
         'ESA (Huygens probe separation): "On 25 December 2004 at 02:00 UTC the Spin/Eject Device (SED) separated Huygens from Cassini".',
@@ -545,7 +544,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'landed',
       spanS: 0,
       wallS: 0,
-      event: 8,
+      event: 'milestone-2',
       eventMetDays: 2648.1217,
       source:
         'ESA (Titan surface landing): "the first probe to land on an object in the outer Solar System", descent 2 h 27 min 50 s; touchdown 11:38:11 UTC in the huygens.json profile.',
@@ -558,7 +557,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'enceladus',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 9,
+      event: 'flyby-6',
       eventMetDays: 2829.4667,
       source:
         'Cassini Tour Events Summary: "ENCELADUS 2005-195T19:55 ... 166.3 km flyby"; NASA: "a huge cloud of water vapor over the area -- and relatively warm fractures in the crust".',
@@ -571,7 +570,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'titan',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 10,
+      event: 'flyby-7',
       eventMetDays: 3201.6542,
       source:
         'Cassini Tour Events Summary: "T16 TITAN 2006-203T00:25 ... 949.9 km flyby"; NASA: lakes "as small as 0.6 miles (1 kilometer) wide".',
@@ -583,7 +582,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       planet: 'saturn',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 11,
+      event: 'flyby-8',
       eventMetDays: 7133.0139,
       source:
         'Cassini Tour Events Summary: "Periapse 2017-116T09:03 ... R = 1.047 Rs"; NASA: 22 dives between Saturn and its rings, "a feat never before attempted by any spacecraft".',
@@ -596,7 +595,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'titan',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 12,
+      event: 'flyby-9',
       eventMetDays: 7271.4312,
       source:
         'Cassini Tour Events Summary: "TITAN 2017-254T19:04 ... 119732.7 km flyby"; End of Mission press kit: the final, distant Titan flyby, "the goodbye kiss".',
@@ -608,7 +607,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       planet: 'saturn',
       spanS: 3 * 3600,
       wallS: 7,
-      event: 13,
+      event: 'milestone-3',
       eventMetDays: 7275.0757,
       source:
         'Cassini Tour Events Summary: "END OF MISSION 2017-258T10:32 ... Loss of S band carrier" (time at the craft); NASA: the signal was received at Earth at 7:55 a.m. EDT.',
@@ -620,7 +619,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 2,
+      event: 'edl-or-oi',
       eventMetDays: 1796,
       source:
         'NASA release 16-071: the 35-minute burn "began on time at 8:18 p.m. PDT", 03:18 UTC on 2016-07-05 as received on Earth; NSSDCA: a 53.5-day polar orbit.',
@@ -632,7 +631,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       planet: 'jupiter',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 3,
+      event: 'flyby-2',
       eventMetDays: 1848.8507,
       source:
         'NASA photojournal PIA21034: closest approach on 2016-08-27 at 12:50 UTC (JPL\'s 13:44 UTC is 54 minutes of light time later); JPL: the first pass with "its entire suite of science instruments activated", 4,200 km.',
@@ -645,7 +644,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'ganymede',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 4,
+      event: 'flyby-3',
       eventMetDays: 3594.0215,
       source:
         'EGU24-10142 (Greathouse et al.): "Ganymede during PJ34 at 16:56 UTC on 7 June 2021"; NASA: 1,038 km, the closest since Galileo in May 2000.',
@@ -658,7 +657,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'europa',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 5,
+      event: 'flyby-4',
       eventMetDays: 4072.716,
       source:
         'NASA: "On Thursday, Sept. 29, at 2:36 a.m. PDT" (09:36 UTC, probably as received on Earth); JPL after the flyby: 352 km.',
@@ -671,7 +670,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'io',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 6,
+      event: 'flyby-5',
       eventMetDays: 4565.058,
       source:
         'SwRI abstract: Io "scheduled to occur at 17:48:35 UTC on 3 Feb. 2024", about 1,500 km; NASA: the closest any spacecraft had come to Io in over 20 years (with the pass of 30 December 2023, which has no published time).',
@@ -683,7 +682,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 1,
+      event: 'flyby-1',
       eventMetDays: 493,
       source:
         'ESA Science Programme: "The closest approach to the Moon was at 23:15 CEST on 19 August" (21:15 UTC), 750 km; the first lunar-Earth flyby.',
@@ -693,7 +692,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 1,
+      event: 'flyby-1',
       eventMetDays: 493,
       source:
         'ESA Science Programme: Earth "just over 24 hours later at 23:56 CEST on 20 August" (21:56 UTC), 6,840 km.',
@@ -703,7 +702,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 2,
+      event: 'flyby-2',
       eventMetDays: 870,
       source:
         'ESA operations: "Juice will pass its closest point to Venus at 07:28 CEST on Sunday, 31 August" (05:28 UTC); "Juice\'s Venus flyby was a success!".',
@@ -715,7 +714,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       comet: '3i-atlas',
       spanS: 6 * 86_400,
       wallS: 8,
-      event: 3,
+      event: 'milestone',
       eventMetDays: 934.4903,
       source:
         'ESA operations: observations from 2 to 25 November 2025; "The closest approach was on 4 November at about 0.4 AU (roughly 60 million km)" (day only).',
@@ -730,7 +729,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 1,
+      event: 'flyby-1',
       eventMetDays: 367,
       source:
         'ESA press release: "at 22:09:14 GMT, Rosetta passed above the Pacific Ocean just west of Mexico at an altitude of 1954.74 km" (2005-03-04).',
@@ -740,7 +739,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 2,
+      event: 'flyby-2',
       eventMetDays: 1090,
       source:
         'ESA (sci.esa.int, Rosetta Mars swing-by): closest approach "at approximately 01:54 UT", 250 km; ESOC\'s timeline gives 02:57 CET at the craft, three minutes later (unresolved).',
@@ -750,7 +749,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 3,
+      event: 'flyby-3',
       eventMetDays: 1351,
       source:
         'ESA Rosetta status report: "The time of closest approach was 20:57:22.964 UTC on 13 November", 5294.852 km.',
@@ -760,7 +759,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 4,
+      event: 'flyby-4',
       eventMetDays: 1648,
       source:
         'ESA Rosetta status report no. 104: "flyby on the evening of 5 September 2008 at 18:38 UTC", 800.7 km.',
@@ -770,7 +769,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 5,
+      event: 'flyby-5',
       eventMetDays: 2082,
       source:
         'NSSDCA (ESA release 2009-11-13): "at exactly 08:45:40 CET ... at an altitude of 2481 km".',
@@ -780,7 +779,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 6,
+      event: 'flyby-6',
       eventMetDays: 2321,
       source:
         'ESA Rosetta status report no. 141: "at 15:44:57 UTC, Rosetta successfully flew past asteroid (21) Lutetia at a distance of 3160 km".',
@@ -790,7 +789,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'milestone',
       spanS: 86_400,
       wallS: 5,
-      event: 7,
+      event: 'milestone-1',
       eventMetDays: 2654.2889,
       source:
         'ESA operations: hibernation, 2011-06-08; loss of radio contact at 14:13 UT, "as expected" (ground or craft time not stated).',
@@ -800,7 +799,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'milestone',
       spanS: 86_400,
       wallS: 5,
-      event: 8,
+      event: 'milestone-2',
       eventMetDays: 3611.459,
       source:
         'ESA press release: the wake-up signal was "received by both NASA\'s Goldstone and Canberra ground stations at 18:18 GMT" (time received on Earth).',
@@ -812,7 +811,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: '67p',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 9,
+      event: 'edl-or-oi',
       eventMetDays: 3809,
       source:
         'ESA operations: the last rendezvous burn started 09:00 GMT at the craft on 2014-08-06, Rosetta 100 km from the comet.',
@@ -822,7 +821,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'landed',
       spanS: 0,
       wallS: 0,
-      event: 10,
+      event: 'milestone-3',
       eventMetDays: 3907.3451,
       source:
         'ESA, "Three touchdowns for Rosetta\'s lander": "touched the surface at 15:34, 17:25 and 17:32 GMT (comet time...)".',
@@ -834,7 +833,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       comet: '67p',
       spanS: 6 * 86_400,
       wallS: 8,
-      event: 11,
+      event: 'milestone-4',
       eventMetDays: 4180.7819,
       source:
         'ESA, "Rosetta\'s big day in the Sun": "The exact moment of perihelion occurred at 02:03 GMT ... within 186 million km of the Sun".',
@@ -846,7 +845,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: '67p',
       spanS: 3 * 3600,
       wallS: 7,
-      event: 12,
+      event: 'milestone-5',
       eventMetDays: 4595.1407,
       source:
         'ESA Rosetta blog (2016-12-15): last measurement at the comet 10:39:34 UT; "11:19:37 UT in ESA\'s mission control, Rosetta\'s signal flat-lin[ed]".',
@@ -858,7 +857,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 1,
+      event: 'flyby-1',
       eventMetDays: 405,
       source:
         'NASA release 07-055: "New Horizons came within 1.4 million miles of Jupiter at 12:43 a.m. EST" (2007-02-28).',
@@ -868,7 +867,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'milestone',
       spanS: 86_400,
       wallS: 5,
-      event: 2,
+      event: 'milestone',
       eventMetDays: 3140.2944,
       source:
         "JHUAPL release 2014-08-25: New Horizons crossed Neptune's orbit at 10:04 p.m. EDT on 25 August (02:04 UTC on the 26th).",
@@ -878,7 +877,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 3,
+      event: 'flyby-2',
       eventMetDays: 3463,
       source:
         'NASA APOD 2015-07-14: "the time of closest approach being at 11:50 UT (7:50 am EDT)", about 12,500 km.',
@@ -888,7 +887,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 4,
+      event: 'flyby-3',
       eventMetDays: 4730,
       source:
         'NASA: closest approach to Arrokoth at 12:33 a.m. EST on 2019-01-01 (05:33 UTC), about 3,500 km.',
@@ -900,7 +899,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 1,
+      event: 'flyby',
       eventMetDays: 510,
       source:
         'Rayman (Planetary Society, Dawn journal): "reaching that lowest altitude at 4:27:58 pm PST on February 17" (00:27:58 UTC on the 18th), 542 km.',
@@ -910,7 +909,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 2,
+      event: 'arrival-1',
       eventMetDays: 1388,
       source:
         'JPL Dawn journal: "Around 10:00 pm PDT on July 15 ... the protoplanet\'s gravity could take hold of it"; JPL: "the precise time this milestone occurred is unknown".',
@@ -922,7 +921,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'vesta',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 3,
+      event: 'tli-or-tmi',
       eventMetDays: 1805,
       source:
         'JPL release: "Dawn departed from Vesta at about 11:26 p.m. PDT on Sept. 4 (2:26 a.m. EDT on Sept. 5)".',
@@ -934,7 +933,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'ceres',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 5,
+      event: 'edl-or-oi',
       eventMetDays: 2717.53,
       source:
         'JPL release: captured by Ceres at 4:39 a.m. PST on 2015-03-06 (12:39 UTC), about 61,000 km; the first craft to orbit a dwarf planet.',
@@ -946,7 +945,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 1,
+      event: 'flyby',
       eventMetDays: 365,
       source:
         'JAXA release 2015-12-03: closest to Earth "at 7:08 p.m. (JST) ... at an altitude of about 3,090 km" (10:08 UTC).',
@@ -958,7 +957,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'ryugu',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 2,
+      event: 'arrival',
       eventMetDays: 1302,
       source:
         'JAXA release 2018-06-27: "The confirmation of the Hayabusa2 rendezvous made at 9:35 a.m. (JST)" (00:35 UTC), 20 km from Ryugu.',
@@ -970,7 +969,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'ryugu',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 3,
+      event: 'milestone-1',
       eventMetDays: 1387.9888,
       source:
         'JAXA (hayabusa2.jaxa.jp, 2018-09-22): MINERVA-II1 released 13:06 JST (04:06 UTC) on 2018-09-21; "the world\'s first rover ... to land on the surface of an asteroid".',
@@ -982,7 +981,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'ryugu',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 4,
+      event: 'milestone-2',
       eventMetDays: 1399.8995,
       source:
         'DLR, MASCOT operational sequence: "At an altitude of 51 metres above Ryugu, a bolt released ... ejected MASCOT", 01:57:21 UTC on 2018-10-03.',
@@ -992,7 +991,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'landed',
       spanS: 0,
       wallS: 0,
-      event: 5,
+      event: 'descent-start',
       eventMetDays: 1541.75,
       source:
         'JAXA press material 2019-03-05: touchdown "February 22, 2019, 07:29:10 ... JST onboard time" (22:29:10 UTC on the 21st).',
@@ -1004,7 +1003,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'ryugu',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 6,
+      event: 'milestone-3',
       eventMetDays: 1583.8986,
       source:
         'JAXA (hayabusa2.jaxa.jp): the Small Carry-on Impactor separated at 10:56 JST onboard (01:56 UTC) on 2019-04-05.',
@@ -1016,7 +1015,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'ryugu',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 7,
+      event: 'milestone-4',
       eventMetDays: 1680.8638,
       source:
         'JAXA release 2019-07-11: "touchdown occurred at 10:06 JST at the onboard time" (01:06 UTC), 60 cm from the target centre.',
@@ -1028,7 +1027,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       moon: 'ryugu',
       spanS: 6 * 3600,
       wallS: 6,
-      event: 8,
+      event: 'tli-or-tmi',
       eventMetDays: 1806,
       source:
         'JAXA release 2019-11-13: departure "on November 13, 2019 at 10:05 JST (onboard time)" (01:05 UTC).',
@@ -1040,7 +1039,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 1,
+      event: 'flyby-1',
       source:
         'ESA (https://www.esa.int/Science_Exploration/Space_Science/BepiColombo): Earth flyby 2020-04-10, closest approach 12,700 km',
     },
@@ -1049,7 +1048,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 3,
+      event: 'flyby-3',
       source:
         'ESA; JAXA ISAS (https://cosmos.isas.jaxa.jp/bepicolombo-grazes-venus-in-a-second-swing-by-at-an-altitude-of-just-550-km/): second Venus flyby 2021-08-10 at 552 km',
     },
@@ -1058,7 +1057,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'flyby',
       spanS: 0,
       wallS: 0,
-      event: 4,
+      event: 'flyby-4',
       source:
         'ESA (https://www.esa.int/Science_Exploration/Space_Science/BepiColombo): first Mercury flyby 2021-10-01, 23:34 UTC, 199 km',
     },
@@ -1071,7 +1070,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'liftoff',
       spanS: 30,
       wallS: 0,
-      event: 0,
+      event: 'launch',
       source:
         'Vostok 1 (Wikipedia; First Orbit, firstorbit.org): Gagarin\'s recorded cry at liftoff, 06:07 UTC on 12 April 1961, "Poyekhali!" (Let\'s go!). Science review 2026-12-03: no primary transcript found that carries the line (the Spacelog Vostok 1 log has only the countdown at 00:00:00); the onboard recording is the source, not an air-to-ground transcript',
     },
@@ -1085,7 +1084,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'caption',
       spanS: 90,
       wallS: 12,
-      event: 1,
+      event: 'periscope',
       source:
         'Freedom 7 air-to-ground transcript (Spacelog, mercury3.spacelog.org): 00:00:04:01 Shepard, "On the periscope. What a beautiful view"; 00:00:04:06 "Cloud cover over Florida. 3 to 4 tenths near the eastern coast. Obscures up to Hatteras"; 00:00:04:21 "I can see Okeechobee. Identify Andros Island. Identify the Reefs"',
     },
@@ -1098,7 +1097,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_beam',
       spanS: 180,
       wallS: 12,
-      event: 2,
+      event: 'eva',
       source:
         'Russian Space Web, "Voskhod-2 launch": liftoff 10:00 Moscow Time (07:00 UTC) on 18 March 1965, orbit about 527 s later (137 x 498 km, about 65 deg); "Voskhod-2 EVA": Leonov 12 min 9 s outside, from about 11:30 Moscow Time (08:30 GMT). The exact 08:34:51 GMT (Wikipedia / FAI record) is not confirmed by a primary source (science review 2026-12-03)',
     },
@@ -1112,7 +1111,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'caption',
       spanS: 180,
       wallS: 12,
-      event: 1,
+      event: 'first-docking',
       source:
         'Gemini VIII voice transcription (NASA GT08_TEC, Wayback copy of jsc.nasa.gov): 06:32:21 Agena "about 2 feet out"; 06:33:52 Armstrong, "Flight, we are docked"',
     },
@@ -1125,7 +1124,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'caption',
       spanS: 180,
       wallS: 12,
-      event: 1,
+      event: 'docking',
       source:
         'Russian Space Web, "Apollo and Soyuz dock in space"; NASA, "45 Years Ago: Historic Handshake in Space": docking 16:09:00 GMT on 17 July 1975, Apollo launched 19:50:01 GMT on 15 July (met derived)',
     },
@@ -1140,7 +1139,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       sight: 'fireflies',
       spanS: 240,
       wallS: 10,
-      event: 2,
+      event: 'fireflies',
       source:
         'Friendship 7 air-to-ground transcript (Spacelog, mercury6.spacelog.org), 01:15:24 GET, at his first orbital sunrise: "I am in a big mass of some very small particles, that are brilliantly lit up like they\'re luminescent. I never saw anything like it." Later: "They\'re very slow; they\'re not going away from me more than maybe 3 or 4 miles per hour."',
     },
@@ -1151,7 +1150,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'landed',
       spanS: 0,
       wallS: 0,
-      event: 3,
+      event: 'touchdown',
       source:
         'Apollo 11 Lunar Surface Journal, "The First Lunar Landing" (apollojournals.org/alsj/a11/a11.landing.html): contact light 102:45:40, engine stop, then Armstrong at 102:45:58, "Houston, Tranquility Base here. The Eagle has landed."',
     },
@@ -1164,7 +1163,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'landed',
       spanS: 0,
       wallS: 0,
-      event: 3,
+      event: 'edl-or-oi',
       eventMetDays: 13,
       source:
         "Touchdown 13:11:18 GMT (Spaceflight Now, spaceflightnow.com/china/change3/131216rover); the 12-minute powered descent from 15 km and the hover at 100 m (Wikipedia, Chang'e 3; Planetary Society, 'Amazing Chang'e 3 descent'); launch 2013-12-01 17:30 UTC (Wikipedia; Planetary Society).",
@@ -1174,7 +1173,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'landed',
       spanS: 0,
       wallS: 0,
-      event: -1,
+      event: null,
       eventMetDays: 14,
       source:
         'Yutu on the surface at 20:35 UTC on 14 Dec 2013, 7 h 24 min after touchdown (Wikipedia, Yutu (rover); no primary source found).',
@@ -1189,7 +1188,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'separation',
       spanS: 100,
       wallS: 0,
-      event: 2,
+      event: 'separation',
       eventMetDays: 0.01875,
       source:
         'Arianespace VA256 kit (Webb separation +27:07); ESA, "Webb separation from the Ariane 5" (12:47:14 GMT; the solar array 69 s later, filmed by the upper stage camera)',
@@ -1200,7 +1199,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_close',
       spanS: 37575,
       wallS: 6,
-      event: -1,
+      event: null,
       source:
         'Sunshield pallets, forward 28 Dec 14:21 to 18:21 UTC, aft by 00:27 UTC 29 Dec: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
@@ -1210,7 +1209,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_close',
       spanS: 2400,
       wallS: 5,
-      event: 0,
+      event: 'phasing-2',
       eventMetDays: 3.5049,
       source:
         'Pallets down: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
@@ -1221,7 +1220,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_close',
       spanS: 24866,
       wallS: 6,
-      event: -1,
+      event: null,
       source:
         'Tower extended 29 Dec 14:45 to 21:24 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
@@ -1231,7 +1230,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_close',
       spanS: 2400,
       wallS: 5,
-      event: 0,
+      event: 'phasing-3',
       eventMetDays: 4.3778,
       source:
         'Tower extended: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
@@ -1242,7 +1241,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_close',
       spanS: 32841,
       wallS: 6,
-      event: -1,
+      event: null,
       source:
         'Mid-booms, port 31 Dec 18:30 to 21:49, starboard 23:31 to 03:13 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
@@ -1252,7 +1251,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_close',
       spanS: 2400,
       wallS: 5,
-      event: 0,
+      event: 'phasing-4',
       eventMetDays: 6.6201,
       source:
         'Mid-booms out: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
@@ -1263,7 +1262,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_close',
       spanS: 95368,
       wallS: 8,
-      event: -1,
+      event: null,
       source:
         'Five layers tensioned 3 Jan 15:00 to 4 Jan 16:59 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
@@ -1273,7 +1272,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_close',
       spanS: 2400,
       wallS: 5,
-      event: 0,
+      event: 'phasing-5',
       eventMetDays: 10.1938,
       source:
         'Sunshield tensioned: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
@@ -1284,7 +1283,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_close',
       spanS: 8467,
       wallS: 5,
-      event: -1,
+      event: null,
       source:
         'Secondary mirror 5 Jan 14:52 to 16:51 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
@@ -1294,7 +1293,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_close',
       spanS: 2400,
       wallS: 5,
-      event: 0,
+      event: 'phasing-6',
       eventMetDays: 11.2104,
       source:
         'Secondary mirror latched: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
@@ -1305,7 +1304,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_close',
       spanS: 21203,
       wallS: 5,
-      event: -1,
+      event: null,
       source:
         'Port mirror wing 7 Jan 13:36 to 19:11 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
@@ -1315,7 +1314,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_close',
       spanS: 17099,
       wallS: 6,
-      event: -1,
+      event: null,
       source:
         'Starboard mirror wing latched 8 Jan 18:17 UTC: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
     },
@@ -1325,7 +1324,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       view: 'craft_close',
       spanS: 2400,
       wallS: 5,
-      event: 0,
+      event: 'phasing-7',
       eventMetDays: 14.2479,
       source:
         'All major deployments done: NASA Webb blog of the day (science.nasa.gov/blogs/webb/); times in docs/research/sources/2026-12-03-jwst-sources.md',
@@ -1339,7 +1338,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       fullEarth: true,
       spanS: 240,
       wallS: 9,
-      event: -1,
+      event: null,
       source:
         'Apollo 17 Flight Journal, day 1 (apollojournals.org): the Blue Marble frames AS17-148-22725 to 22728 (22727 the definitive one), taken with an 80 mm Hasselblad lens about 29,400 km out, lie between the transcript lines at 005:06:24 and 005:08:38 GET; the exposure itself is not timed. The Earth is full (Cernan, 005:21:27: "as 100 per cent full Earth as we\'ll ever see"), so the Sun stood behind the crew',
     },
@@ -1506,16 +1505,17 @@ export function coastBeatMet(insertMetS: number, coastDays: number, l2: boolean)
   return `${Math.floor(s / 3600)}:${p2(Math.floor((s % 3600) / 60))}:${p2(s % 60)}`;
 }
 
-/** The event a beat captions, or null: the one logged at `eventMetDays` when the beat names a
- *  day (/fly's list adds the planned burns, so an index into the mission file can miss), else its
- *  index. */
-export function beatEventFor<E extends { met: number }>(
+/** The event a beat captions, or null: the one with its id, else (a list built by hand, without
+ *  ids) the one logged at `eventMetDays`. */
+export function beatEventFor<E extends { met: number; id?: string }>(
   b: FlightBeat,
   events: readonly E[],
 ): E | null {
-  if (b.event < 0) return null;
+  if (b.event == null) return null;
+  const own = events.find((e) => e.id === b.event);
+  if (own) return own;
   const d = b.eventMetDays;
-  if (d == null) return events[b.event] ?? null;
+  if (d == null) return null;
   let best: E | null = null;
   for (const e of events)
     if (Math.abs(e.met - d) < 0.02 && (!best || Math.abs(e.met - d) < Math.abs(best.met - d)))

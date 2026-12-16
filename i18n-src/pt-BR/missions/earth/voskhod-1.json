@@ -12,24 +12,18 @@
   "type": "ÓRBITA TERRESTRE TRIPULADA · REALIZADA",
   "first": "Primeiro voo espacial multitripulado — três cosmonautas em uma cápsula derivada de Vostok",
   "description": "Primeiro voo espacial com três tripulantes da história. Komarov, Feoktistov e Yegorov voaram de 1964-10-12 a 1964-10-13 em uma cápsula Vostok bastante modificada (designada Voskhod / 'Amanhecer'). Os assentos ejetáveis foram removidos e o sistema de pressurização da cabine recertificado para permitir que três homens viajassem em mangas de camisa — uma vitória propagandística sobre os voos Gemini americanos com dois tripulantes em planejamento, mas uma concessão brutal que deixou a tripulação sem qualquer capacidade de fuga durante o lançamento ou a reentrada. Pousaram em 1964-10-13 às 07:47 UTC no norte do Cazaquistão, a cerca de 312 km a nordeste de Kostanai, usando o novo sistema retro de pouso suave a foguete sólido, pois a ejeção com paraquedas não era possível. Khrushchov foi deposto logo após o pouso; a tripulação foi recebida por uma nova liderança soviética.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Voskhod 11A57 a partir de Baikonur, sítio 1, 1964-10-12 07:30 UTC.",
-      "type": "nominal"
+      "note": "Voskhod 11A57 a partir de Baikonur, sítio 1, 1964-10-12 07:30 UTC."
     },
-    {
-      "met": 1.0118,
+    "land": {
       "label": "POUSO",
-      "note": "Pouso suave com foguete retro em território do Cazaquistão, em 13/10/1964, às 07:47 UTC.",
-      "type": "nominal"
+      "note": "Pouso suave com foguete retro em território do Cazaquistão, em 13/10/1964, às 07:47 UTC."
     },
-    {
-      "met": 1.4,
+    "khrushchev-deposed": {
       "label": "KHRUSHCHEV DEPOSTO",
-      "note": "Khrushchov foi afastado do poder em 13–14 de outubro, logo após o pouso.",
-      "type": "info"
+      "note": "Khrushchov foi afastado do poder em 13–14 de outubro, logo após o pouso."
     }
-  ]
+  }
 }

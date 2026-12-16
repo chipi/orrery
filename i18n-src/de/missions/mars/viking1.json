@@ -6,60 +6,47 @@
   "type": "ORBITER · LANDER · GEFLOGEN",
   "first": "Erste vollständig erfolgreiche Marslandung; erste langfristige Oberflächenwissenschaft",
   "description": "Die Mission, die uns unseren ersten andauernden Blick auf die Marsoberfläche gab. Der Lander von Viking 1 operierte 6 Jahre 4 Monate lang auf der Chryse Planitia — führte Biologie-Experimente durch, um Leben zu erkennen (Ergebnisse mehrdeutig; eines der Experimente zeigte ein positives Signal, das Jahrzehnte später noch debattiert wird), maß Wetter, lieferte Panoramabilder und analysierte die Bodenzusammensetzung. Die Viking-Orbiter kartierten gemeinsam 97% des Mars in einer Auflösung von ~300 m und halfen bei der Auswahl von Landestellen für Missionen, die noch Jahrzehnte entfernt waren.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Titan IIIE-Centaur von Cape Canaveral LC-41.",
-      "type": "nominal"
+      "note": "Titan IIIE-Centaur von Cape Canaveral LC-41."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Erste Bahnkorrektur.",
-      "type": "nominal"
+      "note": "Erste Bahnkorrektur."
     },
-    {
-      "met": 304,
-      "label": "MARSORBITEINSCHWUNG",
-      "note": "Orbiter fängt sich in die Marsumlaufbahn ein; Lander bleibt angebracht für Geländeerkundung.",
-      "type": "nominal"
-    },
-    {
-      "met": 334.87,
-      "label": "LANDERTRENNUNG",
-      "note": "Lander trennt sich für den Abstieg zur Chryse Planitia.",
-      "type": "nominal"
-    },
-    {
-      "met": 335,
-      "label": "LANDUNG",
-      "note": "Lander setzt am 1976-07-20 auf, genau 7 Jahre nach Apollo 11.",
-      "type": "nominal"
-    },
-    {
-      "met": 335.1,
-      "label": "ERSTE PANORAMA",
-      "note": "Erste hochauflösende Oberflächenbilder zurückgegeben.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur-D-1T-Oberstufe",
-  "flight_events": [
-    {
-      "met": 69.92,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 124.64,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 200,
+    "tcm-4": {
       "label": "TCM-4 — letzte vor dem Einschwenken in die Marsumlaufbahn",
       "description": "Feinkorrektur der Ausrichtung in der Anflugphase."
+    },
+    "arrival": {
+      "label": "MARSORBITEINSCHWUNG",
+      "note": "Orbiter fängt sich in die Marsumlaufbahn ein; Lander bleibt angebracht für Geländeerkundung."
+    },
+    "lander-separation": {
+      "label": "LANDERTRENNUNG",
+      "note": "Lander trennt sich für den Abstieg zur Chryse Planitia."
+    },
+    "edl-or-oi": {
+      "label": "LANDUNG",
+      "note": "Lander setzt am 1976-07-20 auf, genau 7 Jahre nach Apollo 11."
+    },
+    "first-panorama": {
+      "label": "ERSTE PANORAMA",
+      "note": "Erste hochauflösende Oberflächenbilder zurückgegeben."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-Injektion",
+      "description": "Die Zündung der Centaur-Oberstufe schickt Viking 1 auf einen 10-monatigen Transferflug zum Mars."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-D-1T-Oberstufe"
 }

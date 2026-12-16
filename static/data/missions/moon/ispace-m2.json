@@ -67,46 +67,53 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Falcon 9 (rideshare)",
-        "description": "Kennedy Space Center LC-39A, 2025-01-15, 06:11 UTC, on the Falcon 9 that also carried Firefly's Blue Ghost Mission 1. Deployed from the upper stage at 07:44 UTC."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tcm",
         "met_days": 1.56,
-        "type": "tcm",
-        "label": "Deep-space manoeuvre at 250,000 km",
-        "description": "2025-01-16, 19:40 UTC: a 16-second burn, 250,000 km from Earth."
+        "time_precision": "hour",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "phasing",
         "met_days": 30.7,
-        "type": "phasing",
-        "label": "Lunar flyby at about 8,400 km",
-        "description": "2025-02-14, closest approach 22:43 UTC at about 8,400 km; the lander imaged the Moon from 14,439 km altitude."
+        "time_precision": "day",
+        "kind": "phasing",
+        "severity": "info"
       },
       {
+        "id": "loi",
         "met_days": 111.6,
-        "type": "loi",
-        "label": "Lunar orbit insertion",
-        "description": "2025-05-06, 20:41 UTC (7 May 05:41 JST): a main-engine burn of about nine minutes, after the deep-space manoeuvres finished on 2025-04-24."
+        "time_precision": "day",
+        "kind": "loi",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 133,
-        "type": "arrival",
-        "label": "100 km circular orbit",
-        "description": "2025-05-28: the final circular orbit, about 100 km above the Moon, from which the descent began."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "descent-start",
         "met_days": 140.5,
-        "type": "descent_start",
-        "label": "Descent from 100 km",
-        "description": "2025-06-05, about 18:10 UTC. A 66-minute descent toward Mare Frigoris, 60.5 N, 4.6 W, with the landing scheduled for 19:17 UTC."
+        "time_precision": "day",
+        "kind": "descent_start",
+        "severity": "nominal"
       },
       {
+        "id": "anomaly",
         "met_days": 140.54,
-        "type": "anomaly",
-        "label": "Last telemetry at 192 m — too fast",
-        "description": "About 1 min 45 s before the scheduled touchdown (so about 19:15 UTC, an estimate), the lander was 192 m up and faster than expected. Its laser range finder had been slow to give valid altitudes, so it could not slow enough."
+        "time_precision": "hour",
+        "kind": "anomaly",
+        "severity": "warning"
       }
     ],
     "cislunar_profile": {

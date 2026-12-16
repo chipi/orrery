@@ -6,24 +6,18 @@
   "type": "AVION SPATIAL SANS ÉQUIPAGE · RÉALISÉE",
   "first": "USA-349 / USSF-52 — 434 jours en orbite, Vandenberg Space Force Base",
   "description": "Septième vol du X-37B — premier vol vers une orbite très elliptique (HEO) et premier lancement sur Falcon Heavy. Lancé le 29/12/2023 à 01 h 07 UTC depuis le KSC, LC-39A ; les deux propulseurs d'appoint latéraux ont été récupérés à LZ-1 / LZ-2, tandis que l'étage central a été sacrifié pour fournir l'énergie nécessaire à l'insertion en orbite HEO. Son apogée, d'environ 38 800 km selon le suivi amateur, se situait à quelque 3 000 km au-dessus de la ceinture géostationnaire. En octobre 2024, il a commencé un freinage atmosphérique (aérofreinage) pour abaisser son orbite avant la désorbitation de mars 2025 ; la US Space Force a annoncé ces manœuvres, une rupture avec les vols classifiés précédents. Atterrissage à Vandenberg SFB le 07/03/2025 à 07 h 22 UTC.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Falcon Heavy depuis KSC LC-39A 2023-12-29.",
-      "type": "nominal"
+      "note": "Falcon Heavy depuis KSC LC-39A 2023-12-29."
     },
-    {
-      "met": 217,
+    "on-orbit-ops": {
       "label": "OPÉRATIONS EN ORBITE",
-      "note": "Une orbite très elliptique, d'environ 38 800 km × 320 km selon le suivi amateur (non publié), la première pour un OTV ; opérations de charge utile classifiées.",
-      "type": "info"
+      "note": "Une orbite très elliptique, d'environ 38 800 km × 320 km selon le suivi amateur (non publié), la première pour un OTV ; opérations de charge utile classifiées."
     },
-    {
-      "met": 434,
+    "landing": {
       "label": "ATTERRISSAGE",
-      "note": "Atterrissage autonome sur piste à Vandenberg Space Force Base 2025-03-07.",
-      "type": "nominal"
+      "note": "Atterrissage autonome sur piste à Vandenberg Space Force Base 2025-03-07."
     }
-  ]
+  }
 }

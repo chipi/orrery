@@ -71,34 +71,39 @@
   "flight": {
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Atlas V 551 / Star 48B",
-        "description": "Cape Canaveral, 2006-01-19. The fastest spacecraft ever launched at the time — 16.26 km/s relative to Earth — leaving Earth's gravity well at a velocity high enough to reach Jupiter in 13 months without a circular parking orbit. The trajectory was constrained by the launch window for the Pluto encounter ~9.5 years later; missing it would have added 5+ years."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-1",
         "met_days": 405,
-        "type": "flyby",
-        "label": "Jupiter — gravity assist",
-        "description": "Closest approach 2.3 million km from Jupiter on 2007-02-28. Used the encounter to test instruments and gain ~4 km/s of heliocentric velocity, cutting about three years off the cruise to Pluto. Bonus science: detailed atmospheric mapping, Io's volcanism, and the first imaging of the previously-unobserved Little Red Spot storm system."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "milestone",
         "met_days": 3140.2944,
-        "type": "milestone",
-        "label": "Across Neptune's orbit",
-        "description": "2014-08-26, 02:04 UTC (10:04 pm EDT on 25 August). New Horizons crossed the orbit of Neptune about 25 years after Voyager 2's closest approach to the planet on 1989-08-25, the same calendar date in US Eastern time."
+        "time_precision": "minute",
+        "kind": "milestone",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-2",
         "met_days": 3463,
-        "type": "flyby",
-        "label": "Pluto — first close encounter",
-        "description": "Closest approach 12,500 km from Pluto's surface on 2015-07-14 — humanity's first close look at the dwarf planet system after a 9.5-year cruise. Revealed Sputnik Planitia (the heart-shaped nitrogen-ice plain), cryovolcanoes, and a thin atmosphere with haze layers. All five known Pluto moons imaged in the same encounter. Data downlink took 16 months at the 1-2 kbps far-distance rate."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-3",
         "met_days": 4730,
-        "type": "flyby",
-        "label": "Arrokoth (2014 MU69) — Kuiper Belt flyby",
-        "description": "Closest approach 3,538 km from Arrokoth on 2019-01-01 — the most distant flyby ever attempted at the time (43 AU from the Sun). The contact-binary structure of two roughly-spherical lobes joined at a narrow neck supported gentle-accretion models of planetesimal formation in the early solar system. Target found by HST in 2014 specifically to give New Horizons a post-Pluto secondary."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       }
     ],
     "interplanetary_profile": {

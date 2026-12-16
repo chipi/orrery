@@ -6,11 +6,37 @@
   "type": "UNCREWED LANDER · FLOWN",
   "first": "First soft-landing on the Moon; first photographs from the lunar surface",
   "description": "After 11 Soviet failures and 5 American Ranger missions designed only to crash, Luna 9 became the first spacecraft to soft-land on another world. Nine images — including five panoramas — returned across seven radio sessions (8 h 5 min in total) over three days settled a long-running scientific debate: the Moon's surface was solid, not a sea of dust deep enough to swallow a lander. The mission lasted 3 days before battery depletion. Within months, every Moon-bound mission afterwards used soft-landing as the baseline.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Molniya-M from Baikonur 1966-01-31.", "type": "nominal" },
-    { "met": 3, "label": "TOUCHDOWN", "note": "Soft-landing at Oceanus Procellarum 1966-02-03 18:45 UTC. First soft-landing on another world.", "type": "nominal" },
-    { "met": 3.01, "label": "FIRST IMAGES", "note": "Nine images including five panoramas, returned in seven transmission sessions (8 h 5 min in total) over three days.", "type": "info" },
-    { "met": 6, "label": "SIGNAL LOSS", "note": "Battery depleted; final transmission 1966-02-06.", "type": "warning" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Molniya-M from Baikonur 1966-01-31.",
+      "title": "Launch — Molniya-M",
+      "description": "Baikonur Cosmodrome, 1966-01-31. Luna 9 — the first spacecraft to achieve a soft landing on the Moon (or anywhere off-Earth). 11 earlier Soviet soft-landing attempts had failed (Luna 9 was the twelfth)."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-lunar injection",
+      "description": "Molniya-M upper stage burn sends Luna 9 on a 3-day direct-descent trajectory."
+    },
+    "tcm": {
+      "label": "Mid-course correction",
+      "description": "Mid-cruise trajectory tweak."
+    },
+    "arrival": {
+      "label": "TOUCHDOWN",
+      "note": "Soft-landing at Oceanus Procellarum 1966-02-03 18:45 UTC. First soft-landing on another world.",
+      "title": "Lunar approach",
+      "description": "Direct-descent geometry — Luna 9 did not enter lunar orbit, descending straight to the surface."
+    },
+    "edl-or-oi": {
+      "label": "FIRST IMAGES",
+      "note": "Nine images including five panoramas, returned in seven transmission sessions (8 h 5 min in total) over three days.",
+      "title": "First soft landing on the Moon — Oceanus Procellarum",
+      "description": "1966-02-03. Retrorocket fired at 75 km altitude; airbag-cushioned capsule bounced + rolled to rest at Oceanus Procellarum (7.13°N, 64.37°W). Transmitted the first panoramic images from the lunar surface — settling whether the lunar regolith could support a lander's weight (NASA had feared it might sink, a fear that delayed Apollo lander design)."
+    },
+    "signal-loss": {
+      "label": "SIGNAL LOSS",
+      "note": "Battery depleted; final transmission 1966-02-06."
+    }
+  },
   "vehicle_stage": "Molniya-M Block-L upper stage"
 }

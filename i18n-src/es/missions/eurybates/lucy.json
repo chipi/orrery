@@ -6,74 +6,59 @@
   "type": "SOBREVUELO MÚLTIPLE · ACTIVA",
   "first": "Primera misión a los Troyanos de Júpiter; visita 11 cuerpos en 8 asteroides y sus satélites en una única trayectoria de 12 años — un récord de objetos en órbitas solares separadas",
   "description": "Lucy se dirige hacia las nubes de Lagrange L4 y L5 — poblaciones de asteroides primordiales que se sitúan 60° por delante y por detrás de Júpiter, que se cree preservan material del disco protoplanetario exterior. Tres asistencias gravitatorias de la Tierra (2022, 2024, 2030) moldean una única trayectoria que visita siete asteroides troyanos además de objetivos adicionales en el cinturón principal. Primer encuentro con asteroide: 152830 Dinkinesh (2023-11-01, ~790 m), en el que las imágenes revelaron que su satélite Selam es un binario de contacto. Objetivo adicional en el cinturón principal: Donaldjohanson 2025-04. Grupo L4: Euríbates + satélite Queta (2027-08), Polimele (2027-09), Leuco (2028-04), Orus (2028-11). Tras EGA-3 (2030-12), el grupo L5, que sigue a Júpiter: el binario Patroclo-Menecio (2033-03) — el binario troyano más grande conocido, un clímax apropiado para el homónimo de la misión (Lucy el fósil homínido; Patroclo-Menecio los dos personajes que cayeron juntos en la Ilíada).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Atlas V 401 desde Cabo Cañaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 401 desde Cabo Cañaveral SLC-41."
     },
-    {
-      "met": 365,
+    "flyby-1": {
       "label": "EGA-1",
-      "note": "Primer asistencia gravitatoria de la Tierra 2022-10-16.",
-      "type": "info"
+      "note": "Primer asistencia gravitatoria de la Tierra 2022-10-16."
     },
-    {
-      "met": 746,
+    "flyby-2": {
       "label": "DINKINESH",
-      "note": "2023-11-01. Primer sobrevuelo de asteroide — cuerpo del cinturón principal de ~790 m; satélite Selam (binario de contacto) descubierto.",
-      "type": "info"
+      "note": "2023-11-01. Primer sobrevuelo de asteroide — cuerpo del cinturón principal de ~790 m; satélite Selam (binario de contacto) descubierto."
     },
-    {
-      "met": 1282,
-      "label": "DONALDJOHANSON",
-      "note": "Sobrevuelo adicional en el cinturón principal 2025-04. Asteroide binario de contacto de tipo C de unos 8 km de largo.",
-      "type": "info"
-    },
-    {
-      "met": 2126.001,
-      "label": "EURYBATES + QUETA",
-      "note": "2027-08. Primer encuentro con un troyano. Asteroide de tipo C de 64 km + luna de 1 km.",
-      "type": "info"
-    },
-    {
-      "met": 2160,
-      "label": "POLYMELE",
-      "note": "Troyano tipo P de 21 km con satélite sin nombre.",
-      "type": "info"
-    },
-    {
-      "met": 2376,
-      "label": "LEUCUS",
-      "note": "Troyano tipo D de 35 km, rotador lento (446 h).",
-      "type": "info"
-    },
-    {
-      "met": 2583,
-      "label": "ORUS",
-      "note": "Troyano tipo D de 51 km.",
-      "type": "info"
-    },
-    {
-      "met": 3358,
-      "label": "EGA-3",
-      "note": "Asistencia final de la Tierra 2030-12. Se dirige a la nube L5.",
-      "type": "info"
-    },
-    {
-      "met": 4155,
-      "label": "PATROCLUS-MENOETIUS",
-      "note": "2033-03. Clímax de la misión: binario troyano de 113 km + 104 km.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "etapa superior Centaur (Atlas V 401)",
-  "flight_events": [
-    {
-      "met": 1154,
+    "flyby-3": {
       "label": "Asistencia gravitatoria de la Tierra n.º 2",
       "description": "2024-12-13 (según el perfil de misión rediseñado)."
+    },
+    "flyby-4": {
+      "label": "DONALDJOHANSON",
+      "note": "Sobrevuelo adicional en el cinturón principal 2025-04. Asteroide binario de contacto de tipo C de unos 8 km de largo."
+    },
+    "flyby-5": {
+      "label": "EURYBATES + QUETA",
+      "note": "2027-08. Primer encuentro con un troyano. Asteroide de tipo C de 64 km + luna de 1 km."
+    },
+    "flyby-6": {
+      "label": "POLYMELE",
+      "note": "Troyano tipo P de 21 km con satélite sin nombre."
+    },
+    "flyby-7": {
+      "label": "LEUCUS",
+      "note": "Troyano tipo D de 35 km, rotador lento (446 h)."
+    },
+    "flyby-8": {
+      "label": "ORUS",
+      "note": "Troyano tipo D de 51 km."
+    },
+    "flyby-9": {
+      "label": "EGA-3",
+      "note": "Asistencia final de la Tierra 2030-12. Se dirige a la nube L5."
+    },
+    "edl-or-oi": {
+      "label": "PATROCLUS-MENOETIUS",
+      "note": "2033-03. Clímax de la misión: binario troyano de 113 km + 104 km."
+    },
+    "tli-or-tmi": {
+      "label": "Inyección trans-troyana",
+      "description": "La etapa superior Centaur coloca a Lucy en una compleja trayectoria de múltiples encuentros, con tres asistencias gravitatorias terrestres (2022, 2024 y 2030) para alcanzar ambos enjambres troyanos."
+    },
+    "arrival": {
+      "label": "Aproximación a Euríbates (troyano de L4)",
+      "description": "2027-08-12. Lucy llega a la nube troyana de L4."
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior Centaur (Atlas V 401)"
 }

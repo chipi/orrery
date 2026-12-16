@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { getEarthOrbitCoast } from '../src/lib/orbital/earth-orbit-registry';
+import { readMissionFile } from '../src/lib/test-helpers/mission-file';
 import { sceneFor, suborbitalSpanRad } from './render-mission-thumbnails';
 
 describe('suborbital thumbnail arch', () => {
@@ -16,8 +16,9 @@ describe('suborbital thumbnail arch', () => {
 
 describe('Sun mission thumbnail', () => {
   it('marks no ARRIVAL where the Roadster record ends: a Sun path ends with its data, not at a body', () => {
-    const m = JSON.parse(readFileSync('static/data/missions/sun/falcon-heavy-demo.json', 'utf8'));
-    const labels = sceneFor(m).marks.map((k) => k.label);
+    const labels = sceneFor(readMissionFile('sun/falcon-heavy-demo') as never).marks.map(
+      (k) => k.label,
+    );
     expect(labels).toContain('LAUNCH');
     expect(labels.filter((l) => /ARRIVAL/.test(l))).toEqual([]);
   });

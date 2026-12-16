@@ -7,55 +7,53 @@
   "first": "Most distant human-made object — currently ~170 AU from the Sun in interstellar space",
   "dispatch": "Voyager 1 is the farthest thing humanity has ever made. A close pass by Saturn’s giant moon Titan — chosen for the science — took it under Saturn’s south pole, where Saturn’s gravity bent its path up and out of the plane of the planets and aimed it at the edge of the solar system, and it has been climbing ever since. Along the way it found active volcanoes on Io, the first ever seen off Earth, and in 1990 it turned back to take the Pale Blue Dot. In 2012 it became the first machine to cross into interstellar space. It is still transmitting, on fading nuclear power, from more than a hundred times the Earth’s distance from the Sun.",
   "description": "Launched 16 days after Voyager 2, Voyager 1 flew faster and arrived at Jupiter first (1979) and Saturn first (1980). Aiming at Titan took it under Saturn’s south pole, where Saturn’s gravity bent the trajectory upward out of the ecliptic plane, ending the planetary tour but sending it out toward the heliopause — which it crossed on 2012-08-25, the first human-made object to enter interstellar space. From a heliocentric distance of ~6 billion km it took the 60-frame portrait of the Solar System that holds the Pale Blue Dot (1990-02-14); Carl Sagan wrote about that one frame of Earth. Both Voyagers carry the Golden Record as humanity’s calling card.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Titan IIIE / Centaur lifts Voyager 1 from Cape Canaveral.",
-      "type": "nominal"
+      "title": "Launch — Titan IIIE / Centaur",
+      "description": "Cape Canaveral, 1977-09-05. Launched 16 days AFTER Voyager 2 but on a higher-energy direct trajectory that overtakes its twin en route to Jupiter. Gary Flandro's Grand Tour mission profile exploits a late-1970s outer-planet alignment that won't recur for ~175 years; the chemical engine alone can't reach Saturn, so Jupiter's gravity does the bending."
     },
-    {
-      "met": 546.5035,
+    "flyby-1": {
       "label": "JUPITER CLOSEST APPROACH",
       "note": "Flyby at ~349,000 km; discovered Io volcanism, imaged Europa.",
-      "type": "nominal"
+      "title": "Jupiter — gravity assist",
+      "description": "Closest approach 348,890 km from Jupiter's centre (about 280,000 km above the cloud tops) on 1979-03-05. The encounter discovers Jupiter's rings, captures Io's active volcanism (Linda Morabito's chance pixel), and maps the magnetic-field structure that traps the Io plasma torus. Jupiter's gravity bends and speeds Voyager 1 on to Saturn, set up for Titan's haze at Saturn about 20 months later."
     },
-    {
-      "met": 549,
+    "io-erupting": {
       "label": "IO ERUPTING",
-      "note": "A navigation image taken three days after Jupiter shows a plume about 300 km high over Io’s limb; Linda Morabito spotted it the next day. The first active volcano seen beyond Earth.",
-      "type": "nominal"
+      "note": "A navigation image taken three days after Jupiter shows a plume about 300 km high over Io’s limb; Linda Morabito spotted it the next day. The first active volcano seen beyond Earth."
     },
-    {
-      "met": 1164.237,
+    "flyby-2": {
       "label": "TITAN CLOSEST APPROACH",
       "note": "6,490 km from Titan's centre, 18 hours before Saturn; a thick haze hides its surface.",
-      "type": "nominal"
+      "title": "Titan — flyby",
+      "description": "1980-11-12, 05:41 UT: closest approach 6,490 km from Titan's centre, about 3,900 km above its surface, 18 hours before Saturn. A thick orange haze hides the surface from Voyager's cameras. The closest Voyager 1 came to any world."
     },
-    {
-      "met": 1164.99,
+    "flyby-3": {
       "label": "SATURN CLOSEST APPROACH",
       "note": "Aiming at Titan sent the craft under Saturn's south pole; Saturn's gravity bent its path north out of the ecliptic plane, with no planet ahead.",
-      "type": "nominal"
+      "title": "Saturn — flyby",
+      "description": "Closest approach on 1980-11-12, about 124,000 km above the cloud tops, passing under Saturn's south pole. Saturn's gravity bent the path north out of the ecliptic plane, leaving Voyager 1 heading about 35° above it: the price of aiming at Titan 18 hours earlier, and no further planetary encounter was possible. Voyager 1 crossed the heliopause on 2012-08-25 and is the most distant human-made object."
     },
-    {
-      "met": 4545,
+    "milestone-1": {
       "label": "PALE BLUE DOT",
       "note": "Looking back from about 6 billion km: Earth less than a pixel, in a band of scattered sunlight. The last pictures Voyager 1 took.",
-      "type": "nominal"
+      "title": "Pale Blue Dot — the last pictures",
+      "description": "1990-02-14. About 6 billion km from Earth and 32° above the plane of the planets, Voyager 1 turned its cameras back toward the Sun and took 60 frames, the first portrait of the Solar System. In the narrow-angle frame Earth is 0.12 of a pixel, inside a band of sunlight scattered in the camera. They were the last pictures Voyager 1 took: its cameras were switched off soon after."
     },
-    {
-      "met": 12773,
+    "milestone-2": {
       "label": "HELIOPAUSE",
       "note": "Out of the Sun's bubble of solar wind at about 121 AU: the first human-made object in interstellar space.",
-      "type": "nominal"
+      "title": "Heliopause — into interstellar space",
+      "description": "2012-08-25, about 121 AU from the Sun. Voyager 1 left the heliosphere, the bubble the solar wind blows around the Sun, and became the first human-made object in interstellar space. Nobody saw it happen: a solar outburst that left the Sun in March 2012 reached the craft in April 2013 and made the gas around it vibrate, its plasma wave instrument measured how dense that gas was, and the date was worked back from the data (NASA)."
     },
-    {
-      "met": 17971.428,
+    "milestone-3": {
       "label": "ONE LIGHT-DAY FROM EARTH",
       "note": "25.9 billion km away: a signal takes 24 hours to arrive, and an answer two days.",
-      "type": "nominal"
+      "title": "One light-day from Earth",
+      "description": "2026-11-18, about 10:16 UTC by JPL's ephemeris. Voyager 1 is 25.9 billion km from Earth, so far that its radio signal takes a whole day to arrive, and a command and its answer take two. This is where the film ends; the craft is still flying."
     }
-  ],
+  },
   "vehicle_stage": "Centaur + TE-364-4 (Star-37E)"
 }

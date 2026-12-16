@@ -6,37 +6,41 @@
   "type": "ROBOTIC ORBITER · FLOWN",
   "first": "Neutron-spectrometer hydrogen finding at both lunar poles",
   "description": "The third NASA Discovery-class mission and the first NASA-managed dedicated lunar orbiter of the post-Apollo era. Launched 1998-01-07 on an Athena II from Cape Canaveral, Lunar Prospector was captured into an 11.6-hour lunar orbit on 1998-01-11 and lowered to its 100-km polar mapping orbit on 16 January. The 296-kg spinning spacecraft carried five instruments: a gamma-ray spectrometer for global crustal composition, a neutron spectrometer for hydrogen / water-ice detection at the poles, an alpha-particle spectrometer for radon gas (indirect volcanism detection), a magnetometer + electron reflectometer for crustal magnetism, and a Doppler gravity experiment. Feldman-team analysis of the neutron data (Feldman et al., Science 281 + 284) found sharp neutron-flux deficits over both lunar poles — consistent with 10–300 million tonnes of water ice (1998 estimate) in permanently shadowed polar craters. Mission ended 1999-07-31 with deliberate impact in Shoemaker crater hoping to release a detectable water-vapour plume; none was seen. The hydrogen finding stood until LCROSS and Chandrayaan-1 / M3 (2009) provided independent confirmation.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Athena II from Cape Canaveral SLC-46 1998-01-07 02:28 UTC.",
-      "type": "nominal"
+      "title": "Launch — Athena II",
+      "description": "Cape Canaveral, 1998-01-07 02:28:44 UT (6 January 21:28 EST). The new Athena II places the 296-kg probe and its Star 37 injection stage in a parking orbit after a 13-minute flight."
     },
-    {
-      "met": 0.039,
+    "tli-or-tmi": {
       "label": "TLI",
       "note": "Trans-lunar injection.",
-      "type": "nominal"
+      "title": "Trans-lunar injection (nominal)",
+      "description": "Nominal design: Star 37 firing about 56 minutes after launch (~03:25 UT), a 64-second, 3,142 m/s burn that starts a 105-hour cruise. Actual burn time not found; the figure is the planned value."
     },
-    {
-      "met": 4.386,
+    "tcm-1": {
+      "label": "TCM-1",
+      "description": "1998-01-07 11:55 GMT, about 8.5 hours after TLI. A 50.2 m/s correction split into axial and tangential thruster burns, finished by 12:27 GMT."
+    },
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "1998-01-08 08:25 GMT. A 7.4 m/s trim refining the lunar arrival; the planned third correction was not needed."
+    },
+    "edl-or-oi": {
       "label": "LOI",
       "note": "Lunar orbit insertion 1998-01-11 — captured into an 11.6-hour orbit; lowered to the 100 km polar mapping orbit on 16 January.",
-      "type": "nominal"
+      "title": "LOI-1 — lunar capture",
+      "description": "1998-01-11 11:44 GMT. First of three insertion burns (about 32 minutes, to 12:17 GMT; planned 354 m/s) captures Lunar Prospector into an 11.6-hour lunar orbit."
     },
-    {
-      "met": 60,
+    "polar-hydrogen": {
       "label": "POLAR HYDROGEN",
-      "note": "Neutron-spectrometer detects sharp neutron-flux deficits over both lunar poles — strong hydrogen signal, consistent with polar water ice.",
-      "type": "info"
+      "note": "Neutron-spectrometer detects sharp neutron-flux deficits over both lunar poles — strong hydrogen signal, consistent with polar water ice."
     },
-    {
-      "met": 569,
+    "shoemaker-impact": {
       "label": "SHOEMAKER IMPACT",
-      "note": "Deliberate impact in Shoemaker crater 1999-07-31 09:52 UTC. No water-vapour plume detected from Earth.",
-      "type": "nominal"
+      "note": "Deliberate impact in Shoemaker crater 1999-07-31 09:52 UTC. No water-vapour plume detected from Earth."
     }
-  ],
+  },
   "vehicle_stage": "Trans-Lunar Injection Module (Star-37), carried by the spacecraft"
 }

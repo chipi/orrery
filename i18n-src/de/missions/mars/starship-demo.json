@@ -6,31 +6,23 @@
   "type": "UNBEMANNTE MARS-DEMO · ABGESAGT",
   "first": "Erstes vollständig wiederverwendbares Startsystem für den Versuch einer Marslandung",
   "description": "Eine unbemannte Demonstration der Starship-Architektur für Mars: Start auf Super Heavy, Betankung in LEO von einer Tankervariante, dann Transmars-Injektion eines vollgetankten Starship und angetriebener Abstieg zur Marsoberfläche. SpaceX zielte auf das Startfenster Ende 2026. Im Februar 2026 stellte Elon Musk den Mond an die erste Stelle und sagte, die Arbeit am Mars beginne in etwa fünf bis sieben Jahren – das Ziel Ende 2026 ist damit aufgegeben; ein neues Datum gibt es nicht. Ein Mars-Starship würde rund hundert Tonnen pro Landung absetzen, statt der wenigen Tausend Kilogramm heutiger Lander.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Starship von Boca Chica oder Cape Canaveral – erster superschwerer interplanetarer Start.",
-      "type": "nominal"
+      "note": "Starship von Boca Chica oder Cape Canaveral – erster superschwerer interplanetarer Start."
     },
-    {
-      "met": 1,
+    "orbital-refilling": {
       "label": "ORBITALE NACHFÜLLUNG",
-      "note": "Tanker-Rendezvous und Treibstofftransfer im LEO über mehrere Flüge.",
-      "type": "nominal"
+      "note": "Tanker-Rendezvous und Treibstofftransfer im LEO über mehrere Flüge."
     },
-    {
-      "met": 2,
+    "tmi-burn": {
       "label": "TMI-ZÜNDUNG",
-      "note": "Trans-Mars-Injektion aus vollgetanktem LEO-Zustand.",
-      "type": "nominal"
+      "note": "Trans-Mars-Injektion aus vollgetanktem LEO-Zustand."
     },
-    {
-      "met": 274,
+    "mars-landing": {
       "label": "MARS-LANDUNG",
-      "note": "Angetriebener Abstieg zur Marsoberfläche – keine Fallschirme, keine Airbags, kein Himmelskran.",
-      "type": "info"
+      "note": "Angetriebener Abstieg zur Marsoberfläche – keine Fallschirme, keine Airbags, kein Himmelskran."
     }
-  ],
+  },
   "vehicle_stage": "Starship-Oberstufe"
 }

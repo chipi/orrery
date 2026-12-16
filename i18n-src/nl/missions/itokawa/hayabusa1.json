@@ -6,55 +6,47 @@
   "type": "MONSTERTERUGKEER · GEVLOGEN",
   "first": "Eerste asteroïdemonster ooit naar de Aarde teruggebracht (~1.500 korrels Itokawa-stof, in totaal minder dan een milligram)",
   "description": "JAXA's Hayabusa (Japans voor 'valk') voerde de meest heldhaftige missieredding in de ruimtevaartgeschiedenis uit. Gelanceerd 2003-05-09 op een M-V-5 met vier μ10-ionthrusters — de eerste ooit gevlogen ionenmotoren met microgolfontlading. Arriveerde bij 25143 Itokawa 2005-09-12 — een 540×270×210-m grote puinhoop-asteroïde nabij de Aarde. Twee landingen (2005-11-20 + 25), beide met een mislukt monsternameprojectiel, hoewel regoliet toch in de verzameltrechter werd geschopt. Vervolgens veroorzaakte een hydrazinelekkage storing in de attituderegeling, vielen twee van de drie reactiewielen uit, ging de communicatie zeven weken verloren en schoof het terugkeervenster naar de Aarde drie jaar op. Ingenieurs stelden één werkende ionmotor samen uit de overgebleven helften van twee beschadigde motoren en begeleidden Hayabusa terug naar de Aarde. De monstercapsule, teruggevonden te Woomera (AUS) 2010-06-13, bevatte ~1.500 korrels Itokawa-stof (in totaal minder dan een milligram) — wat de S-type samenstelling en puinhoopstructuur van de asteroïde bevestigde en aantoonde dat het terugbrengen van asteroïdemonsters mogelijk was.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "M-V-5 van Ruimtecentrum Uchinoura.",
-      "type": "nominal"
+      "note": "M-V-5 van Ruimtecentrum Uchinoura."
     },
-    {
-      "met": 376,
+    "flyby": {
       "label": "ZWAARTEKRACHTASSISTENTIE AARDE",
-      "note": "2004-05-19.",
-      "type": "info"
+      "note": "2004-05-19."
     },
-    {
-      "met": 857,
+    "arrival": {
       "label": "ITOKAWA-AANKOMST",
-      "note": "2005-09-12. Houdt positie aan op de poortpositie op 20 km.",
-      "type": "info"
+      "note": "2005-09-12. Houdt positie aan op de poortpositie op 20 km."
     },
-    {
-      "met": 925.67,
+    "edl-or-oi": {
       "label": "LANDINGEN",
-      "note": "Twee oppervlaktecontacten 2005-11-20 + 25. De monsternameprojectielen vuren niet af op commando.",
-      "type": "warning"
+      "note": "Twee oppervlaktecontacten 2005-11-20 + 25. De monsternameprojectielen vuren niet af op commando."
     },
-    {
-      "met": 944,
+    "anomaly": {
       "label": "HERSTELPOGING",
-      "note": "Hydrazinelekkage, 2 reactiewielen defect, communicatie 7 weken verloren.",
-      "type": "warning"
+      "note": "Hydrazinelekkage, 2 reactiewielen defect, communicatie 7 weken verloren."
     },
-    {
-      "met": 1447,
+    "tli-or-tmi-2": {
       "label": "BEGIN TERUGREIS",
-      "note": "2007-04-25. Hayabusa begint de volledige terugreis op de ionenmotoren, gestuurd met het laatste reactiewiel, koude xenongasstralen en de druk van zonlicht; de aankomst bij de aarde schuift van 2007 naar 2010.",
-      "type": "nominal"
+      "note": "2007-04-25. Hayabusa begint de volledige terugreis op de ionenmotoren, gestuurd met het laatste reactiewiel, koude xenongasstralen en de druk van zonlicht; de aankomst bij de aarde schuift van 2007 naar 2010."
     },
-    {
-      "met": 1900,
+    "tcm": {
       "label": "IONMOTOR FRANKENSTEIN",
-      "note": "Één werkende motor samengesteld uit overgebleven helften van twee beschadigde motoren.",
-      "type": "info"
+      "note": "Één werkende motor samengesteld uit overgebleven helften van twee beschadigde motoren."
     },
-    {
-      "met": 2592,
+    "earth-return": {
       "label": "MONSTERTERUGKEER",
-      "note": "2010-06-13. ~1.500 korrels Itokawa-stof (in totaal minder dan een milligram) teruggevonden bij Woomera. Eerste asteroïdemonster ooit naar de Aarde teruggebracht.",
-      "type": "info"
+      "note": "2010-06-13. ~1.500 korrels Itokawa-stof (in totaal minder dan een milligram) teruggevonden bij Woomera. Eerste asteroïdemonster ooit naar de Aarde teruggebracht."
+    },
+    "tli-or-tmi-1": {
+      "label": "Injectie naar asteroïde-traject",
+      "description": "De vierde trap van de M-V-5 brengt Hayabusa op een heliocentrisch traject naar de planetoïde Itokawa."
+    },
+    "descent-start": {
+      "label": "Landing op Itokawa",
+      "description": "2005-11-19 21:10 UTC (06:10 JST, 20 nov). Hayabusa valt de laatste meters vrij nadat de doelmarkering op 54 m is losgelaten, raakt Itokawa aan met ongeveer 10 cm/s, stuitert twee keer en blijft ongeveer 30 minuten op het oppervlak liggen; het monsterprojectiel werd niet afgevuurd."
     }
-  ],
+  },
   "vehicle_stage": "vierde trap van de M-V-5 (KM-V2)"
 }

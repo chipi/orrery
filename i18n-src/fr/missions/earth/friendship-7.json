@@ -10,30 +10,22 @@
   "type": "HABITÉ ORBITE TERRESTRE · RÉALISÉE",
   "first": "Premier Américain en orbite autour de la Terre",
   "description": "Le vol de trois orbites de John Glenn — premier Américain à orbiter autour de la Terre, 10 mois après Gagarine et 6 mois après Titov. Orbite : 159 × 265 km, inclinaison 32,5°. Un indicateur d'alerte du bouclier thermique au contrôle de mission a suggéré que le bouclier pouvait être desserré — le retropack a été conservé en place lors de la rentrée par sécurité. Lors de la première orbite, au lever du soleil, Glenn a fait sa célèbre observation des « lucioles » : des cristaux de glace se détachant de la coque du vaisseau. Amerrissage à 1287 km au sud-est de Cap Canaveral, 4 h 55 min après le décollage. Glenn est retourné dans l'espace 36 ans plus tard sur STS-95 (1998) à l'âge de 77 ans. Friendship 7 est exposée au National Air and Space Museum, Washington DC.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Atlas LV-3B depuis Cap Canaveral LC-14, 1962-02-20 14:47 UTC.",
-      "type": "nominal"
+      "note": "Atlas LV-3B depuis Cap Canaveral LC-14, 1962-02-20 14:47 UTC."
     },
-    {
-      "met": 0.003704,
+    "orbit-insert": {
       "label": "INSERTION ORBITALE",
-      "note": "Insertion sur une orbite terrestre de 159 × 265 km, inclinaison 32,5°.",
-      "type": "nominal"
+      "note": "Insertion sur une orbite terrestre de 159 × 265 km, inclinaison 32,5°."
     },
-    {
-      "met": 0.052,
+    "fireflies": {
       "label": "« LUCIOLES »",
-      "note": "Au premier lever de Soleil en orbite, Glenn signale des « lucioles » lumineuses à l'extérieur du hublot, qui seront plus tard attribuées à des particules de givre éjectées par le vaisseau.",
-      "type": "info"
+      "note": "Au premier lever de Soleil en orbite, Glenn signale des « lucioles » lumineuses à l'extérieur du hublot, qui seront plus tard attribuées à des particules de givre éjectées par le vaisseau."
     },
-    {
-      "met": 0.205,
+    "splashdown": {
       "label": "AMERRISSAGE",
-      "note": "La capsule a amerri à 1287 km au sud-est de Cap Canaveral après 3 orbites / 4 h 55 min. Récupération par l'USS Noa.",
-      "type": "nominal"
+      "note": "La capsule a amerri à 1287 km au sud-est de Cap Canaveral après 3 orbites / 4 h 55 min. Récupération par l'USS Noa."
     }
-  ]
+  }
 }

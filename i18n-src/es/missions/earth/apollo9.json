@@ -11,48 +11,34 @@
   "type": "VUELO TRIPULADO EN ÓRBITA TERRESTRE · REALIZADA",
   "first": "Primer vuelo tripulado del LM — pruebas de separación y encuentro en órbita terrestre",
   "description": "El primer vuelo tripulado del módulo lunar. En órbita terrestre, McDivitt y Schweickart desacoplaron el LM Spider del CSM Gumdrop, se alejaron hasta 183 km a lo largo de seis horas y luego realizaron el encuentro y volvieron a acoplarse — se puso a prueba cada paso del procedimiento de encuentro lunar sin la opción de devolver a la tripulación a casa en el CSM si algo salía mal. Schweickart realizó una EVA de unos 38 minutos en el porche del LM, demostrando el diseño del traje espacial Apollo para EVA y de la mochila PLSS que usarían las tripulaciones que caminarían por la Luna. Scott realizó una EVA de pie desde la escotilla del CSM. Con el hardware del LM y los procedimientos de encuentro verificados, la NASA quedó libre para enviar el Apollo 10 a la Luna dos meses después.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Saturn V (AS-504) desde el Centro Espacial Kennedy, plataforma LC-39A, 1969-03-03 16:00 UTC: el cuarto vuelo de un Saturn V y el primer lanzamiento tripulado que llevaba un módulo lunar.",
-      "type": "nominal"
+      "note": "Saturn V (AS-504) desde el Centro Espacial Kennedy, plataforma LC-39A, 1969-03-03 16:00 UTC: el cuarto vuelo de un Saturn V y el primer lanzamiento tripulado que llevaba un módulo lunar."
     },
-    {
-      "met": 0.13,
+    "csm-lm-extraction": {
       "label": "EXTRACCIÓN CSM-ML",
-      "note": "El CSM Gumdrop da la vuelta y se acopla con el LM Spider dentro del adaptador SLA — primera transposición y acoplamiento tripulados. Todas las misiones lunares Apollo repiten esta maniobra.",
-      "type": "nominal"
+      "note": "El CSM Gumdrop da la vuelta y se acopla con el LM Spider dentro del adaptador SLA — primera transposición y acoplamiento tripulados. Todas las misiones lunares Apollo repiten esta maniobra."
     },
-    {
-      "met": 3.041,
+    "eva": {
       "label": "EVA",
-      "note": "Schweickart realiza una EVA de unos 38 min en el porche del módulo lunar. Scott realiza una EVA de pie desde la escotilla del CSM. Primera validación de la mochila de soporte vital PLSS de Apollo.",
-      "type": "info"
+      "note": "Schweickart realiza una EVA de unos 38 min en el porche del módulo lunar. Scott realiza una EVA de pie desde la escotilla del CSM. Primera validación de la mochila de soporte vital PLSS de Apollo."
     },
-    {
-      "met": 3.8608,
+    "lm-separation": {
       "label": "SEPARACIÓN DEL ML",
-      "note": "McDivitt y Schweickart desacoplan Spider y se alejan hasta 183 km de Gumdrop a lo largo de seis horas: el primer vuelo tripulado de un módulo lunar.",
-      "type": "info"
+      "note": "McDivitt y Schweickart desacoplan Spider y se alejan hasta 183 km de Gumdrop a lo largo de seis horas: el primer vuelo tripulado de un módulo lunar."
     },
-    {
-      "met": 4.1267,
+    "rendezvous-redock": {
       "label": "ENCUENTRO Y REACOPLAMIENTO",
-      "note": "Spider realiza un encuentro y se reacopla con Gumdrop, completando el ensayo del procedimiento lunar en órbita terrestre.",
-      "type": "nominal"
+      "note": "Spider realiza un encuentro y se reacopla con Gumdrop, completando el ensayo del procedimiento lunar en órbita terrestre."
     },
-    {
-      "met": 4.2241,
+    "lm-jettison": {
       "label": "EXPULSIÓN DEL ML",
-      "note": "La etapa de descenso de Spider fue sacada de órbita (reentró en marzo de 1969, Océano Índico); la etapa de ascenso se encendió hasta agotar el propelente y se elevó a una órbita alta — decayó en 1981.",
-      "type": "nominal"
+      "note": "La etapa de descenso de Spider fue sacada de órbita (reentró en marzo de 1969, Océano Índico); la etapa de ascenso se encendió hasta agotar el propelente y se elevó a una órbita alta — decayó en 1981."
     },
-    {
-      "met": 10.0006,
+    "splashdown": {
       "label": "AMERIZAJE",
-      "note": "El Módulo de Comando (CM) amerizó en el Atlántico Norte el 1969-03-13 a las 17:00 UTC tras 151 órbitas. La recuperación estuvo a cargo del USS Guadalcanal.",
-      "type": "nominal"
+      "note": "El Módulo de Comando (CM) amerizó en el Atlántico Norte el 1969-03-13 a las 17:00 UTC tras 151 órbitas. La recuperación estuvo a cargo del USS Guadalcanal."
     }
-  ]
+  }
 }

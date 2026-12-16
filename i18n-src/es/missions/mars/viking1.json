@@ -6,60 +6,47 @@
   "type": "ORBITADOR · MÓDULO DE DESCENSO · REALIZADA",
   "first": "Primer aterrizaje en Marte completamente exitoso; primera ciencia de superficie de larga duración",
   "description": "La misión que nos dio la primera mirada prolongada a la superficie marciana. El módulo de aterrizaje de Viking 1 funcionó durante 6 años y 4 meses en Chryse Planitia — hizo experimentos biológicos para detectar vida (resultados ambiguos; uno produjo una señal positiva aún debatida décadas después), midió el tiempo atmosférico, envió imágenes panorámicas y analizó la composición del suelo. Los orbitadores Viking, en conjunto, cartografiaron el 97 % de Marte con una resolución de ~300 m y ayudaron a explorar lugares de aterrizaje para misiones que aún tardarían décadas.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Titan IIIE-Centaur desde Cabo Cañaveral LC-41.",
-      "type": "nominal"
+      "note": "Titan IIIE-Centaur desde Cabo Cañaveral LC-41."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primera corrección de trayectoria.",
-      "type": "nominal"
+      "note": "Primera corrección de trayectoria."
     },
-    {
-      "met": 304,
-      "label": "INSERCIÓN EN ÓRBITA DE MARTE",
-      "note": "El orbitador se inserta en órbita marciana; el módulo de descenso permanece acoplado para el reconocimiento del lugar de aterrizaje.",
-      "type": "nominal"
-    },
-    {
-      "met": 334.87,
-      "label": "SEPARACIÓN DEL MÓDULO DE DESCENSO",
-      "note": "El módulo de descenso se separa para descender a Chryse Planitia.",
-      "type": "nominal"
-    },
-    {
-      "met": 335,
-      "label": "TOMA DE CONTACTO",
-      "note": "El módulo de descenso toca la superficie el 1976-07-20, exactamente 7 años después del Apollo 11.",
-      "type": "nominal"
-    },
-    {
-      "met": 335.1,
-      "label": "PRIMER PANORAMA",
-      "note": "Se reciben las primeras imágenes de alta resolución de la superficie.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "etapa superior Centaur D-1T",
-  "flight_events": [
-    {
-      "met": 69.92,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Ajuste a mitad del crucero."
     },
-    {
-      "met": 124.64,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Ajuste a mitad del crucero."
     },
-    {
-      "met": 200,
+    "tcm-4": {
       "label": "TCM-4 — última antes de la inserción en órbita de Marte",
       "description": "Ajuste de la puntería en la fase de aproximación."
+    },
+    "arrival": {
+      "label": "INSERCIÓN EN ÓRBITA DE MARTE",
+      "note": "El orbitador se inserta en órbita marciana; el módulo de descenso permanece acoplado para el reconocimiento del lugar de aterrizaje."
+    },
+    "lander-separation": {
+      "label": "SEPARACIÓN DEL MÓDULO DE DESCENSO",
+      "note": "El módulo de descenso se separa para descender a Chryse Planitia."
+    },
+    "edl-or-oi": {
+      "label": "TOMA DE CONTACTO",
+      "note": "El módulo de descenso toca la superficie el 1976-07-20, exactamente 7 años después del Apollo 11."
+    },
+    "first-panorama": {
+      "label": "PRIMER PANORAMA",
+      "note": "Se reciben las primeras imágenes de alta resolución de la superficie."
+    },
+    "tli-or-tmi": {
+      "label": "Inyección trans-marciana",
+      "description": "El encendido de la etapa superior Centaur envía a Viking 1 en una trayectoria de transferencia de 10 meses hacia Marte."
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior Centaur D-1T"
 }

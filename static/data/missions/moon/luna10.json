@@ -541,22 +541,46 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Molniya-M",
-        "description": "Baikonur (Tyuratam), 1966-03-31 10:47 UT. The Ye-6S probe is placed in a 200 x 250 km, 52-degree Earth orbit before being sent toward the Moon from its Earth-orbiting platform; an identical attempt on 1 March (Cosmos 111) had failed to leave Earth orbit."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli",
+        "met_days": 0.01,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "tcm",
         "met_days": 1.05,
-        "type": "tcm",
-        "label": "Midcourse correction",
-        "description": "A single midcourse correction on 1 April 1966 refines the approach to the Moon about a day after launch."
+        "time_precision": "hour",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 3.331,
-        "type": "edl_or_oi",
-        "label": "Lunar orbit insertion — first artificial lunar satellite",
-        "description": "1966-04-03 18:44 UT. About 8,000 km from the Moon the probe turns around and fires its rockets, slowing by 0.64 km/s into a 349 x 1015 km, 71.9-degree, 2 h 58 min orbit; the instrument module separates 20 s later."
+        "time_precision": "minute",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
+      },
+      {
+        "id": "internationale-broadcast",
+        "met_days": 3.5,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "eol",
+        "met_days": 60,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "nominal"
       }
     ]
   }

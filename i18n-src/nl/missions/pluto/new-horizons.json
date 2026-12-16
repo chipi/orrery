@@ -7,36 +7,27 @@
   "first": "Eerste scheervlucht langs Pluto en zijn manen; scherpste beelden van een Kuipergordelwereld",
   "dispatch": "New Horizons had precies één kans en greep die. Er was geen baan om in te draaien en geen manier om af te remmen — negen en een half jaar reizen, de snelste lancering vanaf de Aarde ooit, allemaal samenvloeiend in een paar uur bij Pluto, uitgevoerd door een machine zo ver weg dat elk commando uren deed over het aankomen. Het voltooide de scheervlucht op 14 juli 2015 vlekkeloos en keerde de verwachting van een dode wereld om: Pluto bleek bergen van waterijs te hebben, een uitgestrekte hartvormige gletsjer van bevroren stikstof die nog steeds langzaam kolkte, en een jong, actief oppervlak waarvan niemand dacht dat een hemellichaam zo klein en koud het kon behouden. Daarna vloog het verder naar Arrokoth, 1,6 miljard kilometer voorbij Pluto — de verst verwijderde wereld ooit van dichtbij gezien — en het gaat nog steeds door.",
   "description": "Een sprint van negenenhalf jaar na de snelste lancering tot dan toe: New Horizons perste decennia van verwachting samen in één dag in juli 2015 — een wereld die van een gepixelde vlek veranderde in bergen van waterijs en stikstofgletsjers op het hartvormige Tombaugh Regio van Pluto. Het ruimtevaartuig vloog later langs Arrokoth en verbond de missie zo met het oerzonnestelsel.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Atlas V 551 verlaat de Aarde op weg naar Pluto via een zwaartekrachtassist bij Jupiter.",
-      "type": "nominal"
+      "note": "Atlas V 551 verlaat de Aarde op weg naar Pluto via een zwaartekrachtassist bij Jupiter."
     },
-    {
-      "met": 3463,
-      "label": "PLUTO-FLYBY",
-      "note": "Dichtste nadering tot Pluto; beeldvorming en plasmagegevens met hoge datasnelheid overspoelen de Aarde.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "STAR 48B (derde trap)",
-  "flight_events": [
-    {
-      "met": 405,
+    "flyby-1": {
       "label": "Jupiter — zwaartekrachtassist",
       "description": "Dichtste nadering 2,3 miljoen km van Jupiter op 2007-02-28. De ontmoeting diende om de instrumenten te testen en ongeveer 4 km/s heliocentrische snelheid te winnen, waardoor de reis naar Pluto zo'n drie jaar korter werd. Extra wetenschap: gedetailleerde kartering van de atmosfeer, het vulkanisme van Io en de eerste beelden van de eerder nooit waargenomen Kleine Rode Vlek."
     },
-    {
-      "met": 3140.2944,
+    "milestone": {
       "label": "Over de baan van Neptunus",
       "description": "2014-08-26, 02:04 UTC (10:04 pm EDT op 25 augustus). New Horizons kruiste de baan van Neptunus ongeveer 25 jaar na de dichtste nadering van Voyager 2 tot de planeet op 1989-08-25, dezelfde kalenderdatum in Amerikaanse oostkusttijd."
     },
-    {
-      "met": 4730,
+    "flyby-2": {
+      "label": "PLUTO-FLYBY",
+      "note": "Dichtste nadering tot Pluto; beeldvorming en plasmagegevens met hoge datasnelheid overspoelen de Aarde."
+    },
+    "flyby-3": {
       "label": "Arrokoth (2014 MU69) — flyby in de Kuipergordel",
       "description": "Dichtste nadering 3.538 km van Arrokoth op 2019-01-01 — de verste flyby die toen ooit was geprobeerd (43 AE van de zon). De structuur van een contactdubbel, twee ruwweg bolvormige lobben verbonden door een smalle hals, ondersteunde modellen van zachte aangroei bij de vorming van planetesimalen in het vroege zonnestelsel. Het doel werd in 2014 door de ruimtetelescoop Hubble gevonden, speciaal om New Horizons na Pluto een tweede doel te geven."
     }
-  ]
+  },
+  "vehicle_stage": "STAR 48B (derde trap)"
 }

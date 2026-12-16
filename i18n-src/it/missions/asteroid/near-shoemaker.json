@@ -7,37 +7,27 @@
   "first": "Primo veicolo spaziale a entrare in orbita attorno a un asteroide (433 Eros, 2000) e primo atterraggio morbido su un qualsiasi corpo minore (2001-02-12)",
   "dispatch": "NEAR Shoemaker è andato su Eros perché nessuno sapeva davvero che aspetto avesse un asteroide da vicino. Giunto a destinazione, ha trovato un mondo butterato di crateri, con un avvallamento a forma di sella, coperto di regolite fine che non aveva dove andare in una gravità quasi nulla. Per un anno ha cartografato ogni cresta e ogni masso dall'orbita; poi, nel febbraio 2001, i controllori hanno tentato la sorte: hanno abbassato l'orbita della sonda cinque volte in due settimane, l'hanno rallentata fino a una velocità da passeggio e l'hanno fatta posare sulla superficie. È sopravvissuta. Per altri sedici giorni ha trasmesso da Eros — il primo emissario della Terra a posarsi su un corpo minore.",
   "description": "Missione del programma Discovery della NASA, guidata dall'APL della Johns Hopkins University. Lanciata il 1996-02-17, NEAR Shoemaker sorvolò l'asteroide 253 Mathilde (1997-06-27) prima di una fionda gravitazionale terrestre (1998-01-23) che adattò la sua orbita a quella di Eros. L'inserimento in orbita attorno a 433 Eros il 2000-02-14 diede il via a un rilevamento di 12 mesi che restituì 160.000 immagini e mappe spettrali, composizionali e gravitazionali complete del corpo di tipo S di 34 × 11 × 11 km. Il 2001-02-12 quattro accensioni di frenata portarono il veicolo giù da circa 26 km di quota; toccò la superficie a 1,9 m/s con un atterraggio morbido subito a sud di Himeros, a forma di sella, vicino a 35,7°S, restituendo immagini fino a circa 120 m dalla superficie. Il veicolo sopravvisse e trasmise dalla superficie per ~16 giorni.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO — DELTA II",
-      "note": "Capo Canaveral, 1996-02-17. Prima missione planetaria del programma Discovery.",
-      "type": "nominal"
+      "note": "Capo Canaveral, 1996-02-17. Prima missione planetaria del programma Discovery."
     },
-    {
-      "met": 496,
+    "flyby-1": {
       "label": "SORVOLO DI 253 MATHILDE",
-      "note": "1997-06-27: sorvolo a 1.212 km dell'asteroide carbonaceo Mathilde; 500 immagini.",
-      "type": "nominal"
+      "note": "1997-06-27: sorvolo a 1.212 km dell'asteroide carbonaceo Mathilde; 500 immagini."
     },
-    {
-      "met": 706,
+    "flyby-2": {
       "label": "FIONDA GRAVITAZIONALE TERRESTRE",
-      "note": "1998-01-23: il sorvolo a 540 km adatta l'orbita a quella di Eros.",
-      "type": "nominal"
+      "note": "1998-01-23: il sorvolo a 540 km adatta l'orbita a quella di Eros."
     },
-    {
-      "met": 1458,
+    "edl-or-oi-1": {
       "label": "INSERIMENTO IN ORBITA DI EROS",
-      "note": "2000-02-14: primo veicolo spaziale in orbita attorno a un asteroide; 12 mesi di scienza in orbita.",
-      "type": "nominal"
+      "note": "2000-02-14: primo veicolo spaziale in orbita attorno a un asteroide; 12 mesi di scienza in orbita."
     },
-    {
-      "met": 1822,
+    "edl-or-oi-2": {
       "label": "ATTERRAGGIO SU EROS — EDL",
-      "note": "2001-02-12: contatto con la superficie a 1,9 m/s — primo atterraggio morbido su un corpo minore.",
-      "type": "nominal"
+      "note": "2001-02-12: contatto con la superficie a 1,9 m/s — primo atterraggio morbido su un corpo minore."
     }
-  ],
+  },
   "vehicle_stage": "terzo stadio del Delta II 7925-8"
 }

@@ -45,5 +45,37 @@
       "id": "lc-5",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "periscope",
+        "met_days": 0.0028,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "apogee",
+        "met_days": 0.0035,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "splashdown",
+        "met_days": 0.0107,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

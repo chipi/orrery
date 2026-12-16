@@ -12,83 +12,62 @@
   "type": "载人着陆器 · 已飞行",
   "first": "第三次登月——抵达Apollo 13未能到达的目标；谢泼德的高尔夫击球",
   "description": "第三次载人月球着陆，也是艾伦·谢泼德的第二次飞行任务——他因此成为既是第一位进入太空的美国人（Freedom 7，1961年）又是第五位登月者的宇航员，47岁时成为最年长的月球漫步者。Apollo 14是在Apollo 13登月任务流产后的恢复任务，接过了Apollo 13原定的毛罗修士高地目标。谢泼德和米切尔部署了ALSEP，完成了两次总计9小时23分钟的舱外活动，并驾驶模块化设备运输车（MET，一种人力车风格的运输工具——月球车还要再等一个任务才能使用）朝向锥形撞击坑行进，但由于陨石坑地形中的导航不确定性，最终距离陨石坑边缘约30米处停下。在舱外活动EVA-2的最后几分钟，谢泼德即兴将一个六号铁杆高尔夫球头安装在样本采集手柄上，打出两颗高尔夫球\"几英里又几英里\"（其中一颗后来通过影像分析确定距离约22米和37米）。斯图尔特·罗萨在Kitty Hawk上携带了树种，这些种子后来在美国各地种植成为\"月球树\"。返回样品42千克。",
-  "flight_events": [
-    {
-      "met": 1.275,
+  "events": {
+    "launch": {
+      "label": "发射",
+      "note": "Saturn V (AS-509) 从肯尼迪航天中心 LC-39A 发射，1971-01-31 21:03 UTC。"
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "跨月注入。S-IVB ∆v ~3.05 km/s。"
+    },
+    "csm-lm-docking": {
+      "label": "CSM-LM 对接",
+      "note": "六次对接尝试（前五次失败）后，Kitty Hawk 软捕获了 Antares——对接闩锁出现异常;根本原因从未在地面上复现。"
+    },
+    "tcm-1": {
       "label": "MCC-2——中途修正",
       "description": "GET 30:36:08（1971-02-02 03:39 UTC）SPS 发动机点火 10.1 秒，将飞船转入瞄准毛罗修士高地的混合轨道。"
     },
-    {
-      "met": 3.207,
+    "tcm-2": {
       "label": "MCC-4——中途修正",
       "description": "GET 76:58:12（1971-02-04 02:01 UTC）最小冲量点火 0.65 秒，距月球轨道入轨约 5 小时。"
     },
-    {
-      "met": 6.899,
+    "loi": {
+      "label": "LOI",
+      "note": "月球轨道插入。SPS ∆v ~0.88 km/s。"
+    },
+    "touchdown": {
+      "label": "触地",
+      "note": "Antares 在 1971-02-05 09:18 UTC 登陆毛罗修士高地——尽管 LM 计算机中的中止程序故障，团队在实时进行了修补，但仍在距目标 53 m 以内。"
+    },
+    "eva-1": {
+      "label": "EVA-1",
+      "note": "谢泼德 + 米切尔部署 ALSEP 并在此任务中进行首次月球地质越野考察。"
+    },
+    "cone-crater-golf": {
+      "label": "CONE CRATER + 高尔夫",
+      "note": "EVA-2：向锥形陨石坑进行越野考察（距陨石坑边缘相差约 30 m）。最后几分钟——谢泼德用临时制作的球杆击打了两个高尔夫球。"
+    },
+    "ascent": {
+      "label": "上升",
+      "note": "Antares 在月面停留 33 h 31 m 后升空。返回了 42 kg 的样品。"
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "跨地球注入。SPS ∆v ~1.0 km/s。"
+    },
+    "tcm-3": {
       "label": "MCC-5——返回地球途中修正",
       "description": "GET 165:34:57（1971-02-07 18:37 UTC）3.0 秒修正，调整再入轨迹；MCC-5 是 AFJ 的称呼（第 7 天，第 1 部分）。"
-    }
-  ],
-  "events": [
-    {
-      "met": 0,
-      "label": "发射",
-      "note": "Saturn V (AS-509) 从肯尼迪航天中心 LC-39A 发射，1971-01-31 21:03 UTC。",
-      "type": "nominal"
     },
-    {
-      "met": 0.103,
-      "label": "TLI",
-      "note": "跨月注入。S-IVB ∆v ~3.05 km/s。",
-      "type": "nominal"
-    },
-    {
-      "met": 0.25,
-      "label": "CSM-LM 对接",
-      "note": "六次对接尝试（前五次失败）后，Kitty Hawk 软捕获了 Antares——对接闩锁出现异常;根本原因从未在地面上复现。",
-      "type": "warning"
-    },
-    {
-      "met": 3.414,
-      "label": "LOI",
-      "note": "月球轨道插入。SPS ∆v ~0.88 km/s。",
-      "type": "nominal"
-    },
-    {
-      "met": 4.511,
-      "label": "触地",
-      "note": "Antares 在 1971-02-05 09:18 UTC 登陆毛罗修士高地——尽管 LM 计算机中的中止程序故障，团队在实时进行了修补，但仍在距目标 53 m 以内。",
-      "type": "nominal"
-    },
-    {
-      "met": 5,
-      "label": "EVA-1",
-      "note": "谢泼德 + 米切尔部署 ALSEP 并在此任务中进行首次月球地质越野考察。",
-      "type": "info"
-    },
-    {
-      "met": 5.4,
-      "label": "CONE CRATER + 高尔夫",
-      "note": "EVA-2：向锥形陨石坑进行越野考察（距陨石坑边缘相差约 30 m）。最后几分钟——谢泼德用临时制作的球杆击打了两个高尔夫球。",
-      "type": "info"
-    },
-    {
-      "met": 5.907,
-      "label": "上升",
-      "note": "Antares 在月面停留 33 h 31 m 后升空。返回了 42 kg 的样品。",
-      "type": "nominal"
-    },
-    {
-      "met": 6.192,
-      "label": "TEI",
-      "note": "跨地球注入。SPS ∆v ~1.0 km/s。",
-      "type": "nominal"
-    },
-    {
-      "met": 9.001,
+    "earth-return": {
       "label": "溅落",
-      "note": "CM 于 1971-02-09 21:05 UTC 在南太平洋溅落。由 USS New Orleans 进行回收。最后一次 Apollo 隔离检疫。",
-      "type": "nominal"
+      "note": "CM 于 1971-02-09 21:05 UTC 在南太平洋溅落。由 USS New Orleans 进行回收。最后一次 Apollo 隔离检疫。"
+    },
+    "descent-start": {
+      "label": "LM Antares 动力下降",
+      "description": "1971-02-05 09:05 UTC，GET 108:02:27。一次持续764.6秒的下降点火于GET 108:15:09（1971-02-05 09:18 UTC）结束，地点位于弗拉芒洛地层上空。"
     }
-  ]
+  }
 }

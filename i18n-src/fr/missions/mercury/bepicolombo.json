@@ -6,69 +6,50 @@
   "type": "ORBITEUR · ACTIVE",
   "first": "Première mission planétaire conjointe Europe + Japon ; deuxième vaisseau spatial de l'histoire à se placer en orbite autour de Mercure (après Messenger)",
   "description": "Mission conjointe ESA / JAXA vers Mercure, lancée 2018-10-20 — nommée d'après le mathématicien italien Giuseppe (Bepi) Colombo, qui a conçu la trajectoire multi-survols de Mariner 10. La croisière de 8 ans utilise 9 assistances gravitationnelles (Terre 2020, Vénus 2020, Vénus 2021, puis six survols Mercure 2021–2025) plus une poussée ionique-électrique continue du Module de Transfert vers Mercure pour réduire l'énorme gradient de gravité solaire entre les orbites terrestre et mercurienne. Le MTM a été éjecté le 2026-09-03 et l'ensemble est entré en orbite de Mercure le 2026-11-21 ; les deux orbiteurs — l'OMM d'ESA (surface et composition planétaires) et Mio de JAXA (magnétosphère) — doivent se séparer les 9 et 10 décembre 2026, les opérations scientifiques commençant en avril 2027. Des tests de relativité générale par suivi radio-scientifique du télémètre à travers l'environnement fort de gravité solaire de Mercure sont également prévus.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Une Ariane 5 ECA lance BepiColombo depuis Kourou pour sa croisière ionique de 8 ans vers Mercure.",
-      "type": "nominal"
+      "note": "Une Ariane 5 ECA lance BepiColombo depuis Kourou pour sa croisière ionique de 8 ans vers Mercure."
     },
-    {
-      "met": 538,
+    "flyby-1": {
       "label": "SURVOL TERRE",
-      "note": "Une unique assistance gravitationnelle terrestre amorce la chaîne d'assistances gravitationnelles du système solaire interne.",
-      "type": "nominal"
+      "note": "Une unique assistance gravitationnelle terrestre amorce la chaîne d'assistances gravitationnelles du système solaire interne."
     },
-    {
-      "met": 726,
+    "flyby-2": {
       "label": "SURVOL VÉNUS #1",
-      "note": "Première assistance gravitationnelle vénusienne.",
-      "type": "nominal"
+      "note": "Première assistance gravitationnelle vénusienne."
     },
-    {
-      "met": 1025,
+    "flyby-3": {
       "label": "SURVOL VÉNUS #2",
-      "note": "La deuxième assistance gravitationnelle de Vénus amorce la phase d'approche de Mercure.",
-      "type": "nominal"
+      "note": "La deuxième assistance gravitationnelle de Vénus amorce la phase d'approche de Mercure."
     },
-    {
-      "met": 1077,
+    "flyby-4": {
       "label": "SURVOL MERCURE #1",
-      "note": "Premier des six survols avec assistance gravitationnelle mercurienne.",
-      "type": "nominal"
+      "note": "Premier des six survols avec assistance gravitationnelle mercurienne."
     },
-    {
-      "met": 2954,
-      "label": "INSERTION EN ORBITE MERCURE",
-      "note": "En orbite le 21 nov. 2026 ; MPO et Mio se séparent les 9–10 déc. (prévu) ; science à partir d'avril 2027.",
-      "type": "info"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1342,
+    "flyby-5": {
       "label": "Mercure n° 2 — assistance gravitationnelle",
       "description": "Approche minimale de 200 km le 2022-06-23."
     },
-    {
-      "met": 1703,
+    "flyby-6": {
       "label": "Mercure n° 3 — assistance gravitationnelle",
       "description": "Approche minimale de 236 km le 2023-06-19. Point d'étape à mi-croisière — la mise en service des instruments se poursuit sur les arcs à haute altitude."
     },
-    {
-      "met": 2146,
+    "flyby-7": {
       "label": "Mercure n° 4 — assistance gravitationnelle",
       "description": "Approche minimale de 165 km le 2024-09-04. Le survol le plus rapproché à ce jour de la séquence de BepiColombo ; cette proximité apporte un ∆v de freinage important."
     },
-    {
-      "met": 2234,
+    "flyby-8": {
       "label": "Mercure n° 5 — assistance gravitationnelle",
       "description": "Approche minimale de 37 626 km le 2024-12-01. Avant-dernier survol de Mercure — les deux dernières assistances réduisent l'orbite à la géométrie requise pour la capture."
     },
-    {
-      "met": 2272,
+    "flyby-9": {
       "label": "Mercure n° 6 — assistance gravitationnelle",
       "description": "Dernier survol le 2025-01-08. Une panne d'alimentation des propulseurs découverte le 26 avril 2024 a retardé l'arrivée d'environ 11 mois, repoussant l'insertion en orbite de décembre 2025 à novembre 2026."
+    },
+    "edl-or-oi": {
+      "label": "INSERTION EN ORBITE MERCURE",
+      "note": "En orbite le 21 nov. 2026 ; MPO et Mio se séparent les 9–10 déc. (prévu) ; science à partir d'avril 2027."
     }
-  ]
+  }
 }

@@ -6,44 +6,31 @@
   "type": "ORBITER ROBOTICO · COMPLETATA",
   "first": "Primo veicolo spaziale a orbitare attorno alla Luna (e a qualsiasi corpo celeste diverso dalla Terra)",
   "description": "Lanciato il 1966-03-31 da Bajkonur, Luna 10 divenne il primo veicolo spaziale a orbitare attorno alla Luna — e il primo satellite artificiale di qualsiasi corpo celeste diverso dalla Terra — quando si inserì in un'orbita lunare di 350 × 1017 km con inclinazione di 71,9° il 1966-04-03. Due anni e mezzo prima che l'Apollo 8 raggiungesse la Luna con equipaggio umano. Trasportava un magnetometro, uno spettrometro a raggi gamma, un radiometro infrarosso, rivelatori di micrometeoriti, sensori al plasma e una sonda radio del campo gravitazionale lunare. I dati dei raggi gamma rappresentarono il primo telerilevamento composizionale della Luna, suggerendo una composizione dei mari simile a quella del basalto. Ha trasmesso in modo celebre l'inno Internationale durante il 23° Congresso del Partito Comunista Sovietico il 1966-04-04 — una trovata propagandistica più che scientifica. Ha operato per 56 giorni / 460 orbite prima che le batterie NiCd si esaurissero il 1966-05-30; rimane in orbita lunare.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Molniya-M da Bajkonur 1966-03-31 10:46 UTC.",
-      "type": "nominal"
+      "note": "Molniya-M da Bajkonur 1966-03-31 10:46 UTC."
     },
-    {
-      "met": 0.01,
+    "tli": {
       "label": "TLI",
-      "note": "Lo stadio superiore Block-L spinge Luna 10 verso la Luna.",
-      "type": "nominal"
+      "note": "Lo stadio superiore Block-L spinge Luna 10 verso la Luna."
     },
-    {
-      "met": 3.331,
-      "label": "LOI",
-      "note": "Inserimento in orbita lunare 1966-04-03 — primo satellite artificiale di qualsiasi corpo celeste diverso dalla Terra.",
-      "type": "nominal"
-    },
-    {
-      "met": 3.5,
-      "label": "TRASMISSIONE L'INTERNAZIONALE",
-      "note": "Trasmissione dell'inno Internationale durante il 23° Congresso del Partito Comunista Sovietico (1966-04-04).",
-      "type": "info"
-    },
-    {
-      "met": 60,
-      "label": "EOL",
-      "note": "Batterie NiCd esaurite; missione terminata 1966-05-30. Rimane in orbita lunare.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "stadio superiore Block-L del Molniya-M",
-  "flight_events": [
-    {
-      "met": 1.05,
+    "tcm": {
       "label": "Correzione di traiettoria",
       "description": "Una singola correzione di traiettoria il 1º aprile 1966 rifinisce l'avvicinamento alla Luna, circa un giorno dopo il lancio."
+    },
+    "edl-or-oi": {
+      "label": "LOI",
+      "note": "Inserimento in orbita lunare 1966-04-03 — primo satellite artificiale di qualsiasi corpo celeste diverso dalla Terra."
+    },
+    "internationale-broadcast": {
+      "label": "TRASMISSIONE L'INTERNAZIONALE",
+      "note": "Trasmissione dell'inno Internationale durante il 23° Congresso del Partito Comunista Sovietico (1966-04-04)."
+    },
+    "eol": {
+      "label": "EOL",
+      "note": "Batterie NiCd esaurite; missione terminata 1966-05-30. Rimane in orbita lunare."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore Block-L del Molniya-M"
 }

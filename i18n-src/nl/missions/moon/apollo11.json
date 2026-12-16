@@ -12,61 +12,47 @@
   "type": "BEMANDE LANDER · GEVLOGEN",
   "first": "Eerste mensen op een ander hemellichaam",
   "description": "De missie die Kennedy's verbintenis uit 1961 vervulde om voor het einde van het decennium een man op de Maan te zetten. Armstrong en Aldrin brachten 21 uur 36 minuten op het maanoppervlak door — 2,5 uur EVA, 21,55 kg monsters en een enkele herdenkingsplaat. De laserretroreflector die zij installeerden bij Mare Tranquillitatis ontvangt vandaag nog steeds pulsen, en meet de Aarde-Maan-afstand met millimeterprecisie. De missie werd live bekeken door ~600 miljoen mensen, een vijfde van de mensheid van toen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Saturn V (AS-506) vanuit Kennedy Space Center LC-39A 1969-07-16 13:32 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-506) vanuit Kennedy Space Center LC-39A 1969-07-16 13:32 UTC."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Trans-lunaire injectie-ontsteking — S-IVB-trap stuwt CSM/LM naar de Maan.",
-      "type": "nominal"
+      "note": "Trans-lunaire injectie-ontsteking — S-IVB-trap stuwt CSM/LM naar de Maan."
     },
-    {
-      "met": 3.13,
+    "loi": {
       "label": "LOI",
-      "note": "Maanbaan-insertie.",
-      "type": "nominal"
+      "note": "Maanbaan-insertie."
     },
-    {
-      "met": 4.25,
+    "touchdown": {
       "label": "NEERKOMST",
-      "note": "Lunar Module Eagle landt in Mare Tranquillitatis 1969-07-20 20:17:40 UTC. Armstrong: \"Houston, hier Tranquility Base. De Eagle is geland.\"",
-      "type": "nominal"
+      "note": "Lunar Module Eagle landt in Mare Tranquillitatis 1969-07-20 20:17:40 UTC. Armstrong: \"Houston, hier Tranquility Base. De Eagle is geland.\""
     },
-    {
-      "met": 4.56,
+    "first-step": {
       "label": "EERSTE STAP",
-      "note": "Armstrong stapt op het maanoppervlak; 'one small step for [a] man'.",
-      "type": "info"
+      "note": "Armstrong stapt op het maanoppervlak; 'one small step for [a] man'."
     },
-    {
-      "met": 5.18,
+    "ascent": {
       "label": "ASCENSIE",
-      "note": "Eagle stijgt op na 21u 36m op het oppervlak.",
-      "type": "nominal"
+      "note": "Eagle stijgt op na 21u 36m op het oppervlak."
     },
-    {
-      "met": 8.13,
-      "label": "WATERLANDING",
-      "note": "Columbia brengt bemanning terug naar de Stille Oceaan 1969-07-24.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Saturn V S-IVB (derde trap)",
-  "flight_events": [
-    {
-      "met": 1.4,
-      "label": "MCC-2 — koerscorrectie",
-      "description": "Baanbijstelling halverwege de reis. De missieplanning voorzag in 4 koerscorrecties; alleen MCC-2 was nodig, omdat de injectie naar de maan zo nauwkeurig was dat de andere drie vervielen."
-    },
-    {
-      "met": 5.64,
+    "tei": {
       "label": "Injectie richting de aarde",
-      "description": "1969-07-22. Brandstap van de SPS-motor om de baan om de maan te verlaten. Bracht Apollo 11 op koers terug naar de aarde."
+      "description": "1969-07-22. Ontsteking van de SPS-motor om de baan om de maan te verlaten. Bracht Apollo 11 op koers terug naar de aarde."
+    },
+    "earth-return": {
+      "label": "WATERLANDING",
+      "note": "Columbia brengt bemanning terug naar de Stille Oceaan 1969-07-24."
+    },
+    "tcm": {
+      "label": "MCC-2 — koerscorrectie onderweg",
+      "description": "Traject-aanpassing halverwege de tocht. De missieplanning voorzag in 4 MCC's; alleen MCC-2 was nodig, omdat de TLI nauwkeurig genoeg was dat de andere drie konden worden geschrapt."
+    },
+    "descent-start": {
+      "label": "LM Eagle: aangedreven afdaling",
+      "description": "1969-07-20 20:05 UTC. Na het loskoppelen van Columbia begon Eagle met de aangedreven afdaling van 15 km hoogte naar het oppervlak. De beroemde programmeringsalarmen 1201 en 1202 — overlopen van de geleidingscomputer — werden door de 24-jarige Steve Bales in de Mission Control als 'GO' beoordeeld. Armstrong stuurde handmatig om een veld met rotsblokken heen en landde met minder dan 30 seconden brandstofreserve."
     }
-  ]
+  },
+  "vehicle_stage": "Saturn V S-IVB (derde trap)"
 }

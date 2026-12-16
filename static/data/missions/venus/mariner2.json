@@ -59,16 +59,18 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Atlas-Agena B",
-        "description": "Cape Canaveral, 1962-08-27, 06:53:14 UT."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 109,
-        "type": "arrival",
-        "label": "Venus flyby",
-        "description": "1962-12-14, 19:59:28 UT, closest approach 34,773 km. Last contact 1963-01-03."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       }
     ],
     "interplanetary_profile": {

@@ -12,89 +12,66 @@
   "first": "Eerste J-missie — langer verblijf, eerste Lunar Roving Vehicle (maanwagen), \"Genesis Rock\"",
   "dispatch": "Bij Apollo 15 was de race al lang voorbij, en de wetenschap nam het stuur over — letterlijk. Dit was de eerste vlucht met de Lunar Rover, die een wandelradius van twee mijl veranderde in een echte veldexpeditie van achttien mijl, en hij landde niet op een veilige vlakke vlakte maar in een vallei tussen een bergketen en een bochtige canyon. Scott en Irwin keerden huiswaarts met de \"Genesis Rock\", een vier miljard jaar oud scherfje van de oorspronkelijke korst van de Maan dat bevestigde hoe deze was ontstaan. Apollo was gestopt met de Maan bezoeken en was begonnen deze te bestuderen — en het werd er steeds beter in totdat het werd geannuleerd.",
   "description": "De eerste \"J-missie\" — wetenschappelijke Apollo met een langer verblijf en de nieuwe Lunar Roving Vehicle. De LRV gaf Scott + Irwin een actieradius van 27,9 km (tegen de 3,5 km van Apollo 14, waar alleen te voet werd gelopen), en opende zo de dramatische landingsplaats Hadley-Apennijnen aan de voet van een 4,5 km hoge bergketen en de rand van de kronkelende Hadley-rille. Drie EVA's van in totaal 18 u 35 m, 77 kg monsters teruggebracht, waaronder de beroemde \"Genesis Rock\" (monster 15415) — een 4,1 miljard jaar oud anortosiet dat de magma-oceaan-oorsprong van de korst van de maanhooglanden bevestigt. Scotts live uitgezonden proef met hamer en veer verifieerde de zwaartekrachtswet van Galileo. Worden in maanbaan bediende een SIM-baai vol instrumenten voor teledetectie (karteringscamera's, gammastraling-, röntgen- en alfadeeltjesspectrometers) en voerde op de terugweg de eerste EVA in de diepe ruimte uit (~39 minuten op ~317 000 km van de aarde om filmcassettes op te halen). De terugkeer van Apollo 15 werd bemoeilijkt doordat een van de drie parachutes niet openging — de CM maakte een harde landing in zee, maar de bemanning was veilig.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Saturn V (AS-510) vanaf Kennedy Space Center LC-39A 1971-07-26 13:34 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-510) vanaf Kennedy Space Center LC-39A 1971-07-26 13:34 UTC."
     },
-    {
-      "met": 0.118,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Trans-maanvlucht injectie.",
-      "type": "nominal"
+      "note": "Trans-maanvlucht injectie."
     },
-    {
-      "met": 3.272,
+    "tcm-1": {
+      "label": "Koerscorrectie",
+      "description": "Ontsteking van de SPS bij GET 28:40:22 (1971-07-27 18:14 UTC), 0,8 s en 5,3 ft/s (1,6 m/s), tegelijk een test van de SPS-motor."
+    },
+    "tcm-2": {
+      "label": "Koerscorrectie",
+      "description": "Ontsteking van de SPS bij GET 73:31:15 (1971-07-29 15:05 UTC), 0,9 s en 5,4 ft/s (1,6 m/s), de laatste correctie op weg naar de maan vóór de intrede in de maanbaan."
+    },
+    "loi": {
       "label": "LOI",
-      "note": "Maanbaaninsertie. SPS ∆v ~0,91 km/s.",
-      "type": "nominal"
+      "note": "Maanbaaninsertie. SPS ∆v ~0,91 km/s."
     },
-    {
-      "met": 4.363,
+    "touchdown": {
       "label": "LANDING",
-      "note": "Falcon landt op 1971-07-30 22:16 UTC bij Hadley-Apennine — landing naast de Hadley-rille aan de voet van de Apennijnen.",
-      "type": "nominal"
+      "note": "Falcon landt op 1971-07-30 22:16 UTC bij Hadley-Apennine — landing naast de Hadley-rille aan de voet van de Apennijnen."
     },
-    {
-      "met": 5,
+    "first-lrv-traverse": {
       "label": "EERSTE MAANROVER-TRAVERSERING",
-      "note": "EVA-1: Inzet van de eerste maanwagen (Lunar Roving Vehicle) + tocht van 10,3 km naar Elbow Crater + de rand van de Hadley-rille.",
-      "type": "info"
+      "note": "EVA-1: Inzet van de eerste maanwagen (Lunar Roving Vehicle) + tocht van 10,3 km naar Elbow Crater + de rand van de Hadley-rille."
     },
-    {
-      "met": 5.5,
+    "genesis-rock": {
       "label": "GENESISROTS",
-      "note": "EVA-2: Bij Spur Crater, Scott + Irwin bergen monster 15415 — een 4,1 miljard jaar oud anortosiet uit de originele maankorst.",
-      "type": "info"
+      "note": "EVA-2: Bij Spur Crater, Scott + Irwin bergen monster 15415 — een 4,1 miljard jaar oud anortosiet uit de originele maankorst."
     },
-    {
-      "met": 6.1,
+    "hammer-feather-drop": {
       "label": "HAMER-VEERDROP",
-      "note": "EVA-3 / vóór de opstijging: Scott laat voor de tv-camera een hamer + veer tegelijk vallen; beide raken tegelijk het regoliet, waarmee de voorspelling van Galileo uit 1589 live wordt bevestigd.",
-      "type": "info"
+      "note": "EVA-3 / vóór de opstijging: Scott laat voor de tv-camera een hamer + veer tegelijk vallen; beide raken tegelijk het regoliet, waarmee de voorspelling van Galileo uit 1589 live wordt bevestigd."
     },
-    {
-      "met": 7.151,
+    "ascent": {
       "label": "OPSTIJGING",
-      "note": "Falcon stijgt op na 66 u 55 m op het oppervlak. 77 kg monsters + eerste opstijging die op televisie werd uitgezonden via de op de LRV gemonteerde camera (op afstand bediend door Houston).",
-      "type": "nominal"
+      "note": "Falcon stijgt op na 66 u 55 m op het oppervlak. 77 kg monsters + eerste opstijging die op televisie werd uitgezonden via de op de LRV gemonteerde camera (op afstand bediend door Houston)."
     },
-    {
-      "met": 9.326,
+    "tei": {
       "label": "TEI",
-      "note": "Trans-aarde injectie. SPS ∆v ~1,0 km/s.",
-      "type": "nominal"
+      "note": "Trans-aarde injectie. SPS ∆v ~1,0 km/s."
     },
-    {
-      "met": 9.5,
+    "deep-space-eva": {
       "label": "DIEPE-RUIMTE EVA",
-      "note": "Worden voert eerste EVA ooit in cismaanruimte uit (~39 min op ~317 000 km van aarde) om SIM-baai filmcassettes op te halen.",
-      "type": "info"
+      "note": "Worden voert eerste EVA ooit in cismaanruimte uit (~39 min op ~317 000 km van aarde) om SIM-baai filmcassettes op te halen."
     },
-    {
-      "met": 12.3,
-      "label": "SPLASH-DOWN",
-      "note": "De CM maakt een waterlanding in de noordelijke Stille Oceaan 1971-08-07 20:46 UTC. Een van de drie hoofdparachutes gaat niet volledig open; harde maar veilige landing. Berging door de USS Okinawa.",
-      "type": "warning"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.195,
-      "label": "Koerscorrectie",
-      "description": "Brandstap van de SPS bij GET 28:40:22 (1971-07-27 18:14 UTC), 0,8 s en 5,3 ft/s (1,6 m/s), tegelijk een test van de SPS-motor."
-    },
-    {
-      "met": 3.063,
-      "label": "Koerscorrectie",
-      "description": "Brandstap van de SPS bij GET 73:31:15 (1971-07-29 15:05 UTC), 0,9 s en 5,4 ft/s (1,6 m/s), de laatste correctie op weg naar de maan vóór de intrede in de maanbaan."
-    },
-    {
-      "met": 12.164,
+    "tcm-3": {
       "label": "Koerscorrectie op de terugweg",
       "description": "RCS-correctie van 22,3 seconden bij GET 291:56:50 (1971-08-07 17:30 UTC), 5,6 ft/s, drie uur voor de terugkeer in de atmosfeer."
+    },
+    "earth-return": {
+      "label": "SPLASH-DOWN",
+      "note": "De CM maakt een waterlanding in de noordelijke Stille Oceaan 1971-08-07 20:46 UTC. Een van de drie hoofdparachutes gaat niet volledig open; harde maar veilige landing. Berging door de USS Okinawa."
+    },
+    "descent-start": {
+      "label": "LM Falcon afdaling met motorvermogen",
+      "description": "1971-07-30 22:04 UTC, GET 104:30:09. Een ontsteking van 739,2 seconden voor de afdaling eindigt om GET 104:42:29 (1971-07-30 22:16 UTC) bij Hadley Rille, de eerste landing van een Apollo J-missie."
     }
-  ]
+  }
 }

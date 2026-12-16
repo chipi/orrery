@@ -7,36 +7,27 @@
   "first": "Primo sorvolo di Plutone e delle sue lune; le immagini più nitide di un mondo della fascia di Kuiper",
   "dispatch": "New Horizons ha avuto esattamente una possibilità e l'ha colta. Non c'era orbita né modo di rallentare — nove anni e mezzo di viaggio, il lancio dalla Terra più veloce mai registrato, tutto convergente su poche ore presso Plutone, eseguito da una macchina così lontana che ogni comando impiegava ore ad arrivare. Ha centrato il sorvolo il 14 luglio 2015 e ha ribaltato l'aspettativa di un mondo morto: Plutone si è rivelato avere montagne di ghiaccio d'acqua, un vasto ghiacciaio a forma di cuore di azoto congelato ancora in lento movimento, e una superficie giovane e attiva che nessuno pensava un corpo così piccolo e freddo potesse mantenere. Poi ha proseguito verso Arrokoth, 1,6 miliardi di chilometri oltre Plutone — il mondo più distante mai visto da vicino — e sta ancora andando.",
   "description": "Uno sprint di nove anni e mezzo dopo il lancio più veloce fino ad oggi, New Horizons ha compresso decenni di anticipazione in un giorno di luglio 2015: un mondo trasformato da una sfocatura pixelata in montagne di ghiaccio d'acqua e ghiacciai di azoto sul Tombaugh Regio di Plutone a forma di cuore. La navicella spaziale successivamente volò su Arrokoth, collegando la missione al sistema solare primordiale.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Atlas V 551 lascia la Terra su un percorso con fionda gravitazionale di Giove verso Plutone.",
-      "type": "nominal"
+      "note": "Atlas V 551 lascia la Terra su un percorso con fionda gravitazionale di Giove verso Plutone."
     },
-    {
-      "met": 3463,
-      "label": "SORVOLO DI PLUTONE",
-      "note": "Massimo avvicinamento a Plutone; un diluvio di immagini ad alta cadenza e di dati sul plasma raggiunge la Terra.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "STAR 48B (terzo stadio)",
-  "flight_events": [
-    {
-      "met": 405,
+    "flyby-1": {
       "label": "Giove — fionda gravitazionale",
       "description": "Massimo avvicinamento di 2,3 milioni di km a Giove il 2007-02-28. L'incontro servì a provare gli strumenti e a guadagnare circa 4 km/s di velocità eliocentrica, accorciando di circa tre anni la crociera verso Plutone. Scienza extra: mappatura dettagliata dell'atmosfera, il vulcanismo di Io e le prime immagini della Piccola Macchia Rossa, mai osservata prima."
     },
-    {
-      "met": 3140.2944,
+    "milestone": {
       "label": "Oltre l'orbita di Nettuno",
       "description": "2014-08-26, 02:04 UTC (10:04 pm EDT del 25 agosto). New Horizons attraversò l'orbita di Nettuno circa 25 anni dopo il massimo avvicinamento di Voyager 2 al pianeta il 1989-08-25, lo stesso giorno del calendario nell'ora della costa orientale degli Stati Uniti."
     },
-    {
-      "met": 4730,
+    "flyby-2": {
+      "label": "SORVOLO DI PLUTONE",
+      "note": "Massimo avvicinamento a Plutone; un diluvio di immagini ad alta cadenza e di dati sul plasma raggiunge la Terra."
+    },
+    "flyby-3": {
       "label": "Arrokoth (2014 MU69) — sorvolo nella fascia di Kuiper",
       "description": "Massimo avvicinamento di 3.538 km ad Arrokoth il 2019-01-01: il sorvolo più lontano mai tentato fino ad allora (43 au dal Sole). La struttura di binaria a contatto, due lobi quasi sferici uniti da un collo stretto, ha sostenuto i modelli di accrescimento dolce nella formazione dei planetesimi del Sistema solare primordiale. L'obiettivo fu trovato dal telescopio spaziale Hubble nel 2014 proprio per dare a New Horizons una seconda meta dopo Plutone."
     }
-  ]
+  },
+  "vehicle_stage": "STAR 48B (terzo stadio)"
 }

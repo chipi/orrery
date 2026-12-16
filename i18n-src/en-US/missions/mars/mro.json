@@ -6,19 +6,19 @@
   "type": "ORBITER · ACTIVE",
   "first": "A Mars orbiter whose HiRISE camera can spot objects as small as a kitchen table",
   "description": "The Mars Reconnaissance Orbiter launched on 2005-08-12 on an Atlas V 401 and reached Mars on 2006-03-10, when a 1641 second burn put it into a 400 x 35,000 km polar capture orbit. About six months of aerobraking lowered it to its working orbit of 255 x 320 km, which is sun-synchronous and polar. Science began in November 2006 after solar conjunction. It carries six instruments, among them the HiRISE camera, the CRISM spectrometer, the SHARAD radar and the Context Camera. NASA built it to look for evidence that water persisted on the surface for long periods: it has found mineral deposits formed in water, possible ancient shorelines and layered deposits. It also serves as a relay for other Mars missions and is still operating.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Atlas V 401 from Cape Canaveral, 2005-08-12.",
-      "type": "nominal"
+      "title": "Launch — Atlas V 401",
+      "description": "Cape Canaveral, 2005-08-12, 11:43 UT."
     },
-    {
-      "met": 210,
+    "arrival": {
       "label": "MARS ORBIT INSERTION",
       "note": "1641 second burn on 2006-03-10 into a 400 x 35,000 km orbit.",
-      "type": "nominal"
+      "title": "Mars orbit insertion",
+      "description": "2006-03-10. A 1641 second burn reduced the speed and put MRO into a 400 x 35,000 km polar capture orbit; six months of aerobraking then lowered it to 255 x 320 km."
     }
-  ],
+  },
   "vehicle_stage": "Centaur upper stage"
 }

@@ -42,5 +42,40 @@
       "id": "titan-ii-glv",
       "role": "launcher"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "pad-shutdown",
+        "met_days": 0,
+        "time_precision": "minute",
+        "source": "launch is MET 0 (NSSDCA 1965-104A)",
+        "kind": "note",
+        "severity": "warning"
+      },
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "source": "launch is MET 0 (NSSDCA 1965-104A)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "rendezvous",
+        "met_days": 0.25,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "splashdown",
+        "met_days": 1.0774,
+        "time_precision": "minute",
+        "source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1965-104A (duration 1d 1h 51m 24s)",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

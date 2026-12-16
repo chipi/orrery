@@ -7,53 +7,39 @@
   "first": "Eerste en enige zachte landing in het buitenste zonnestelsel — per parachute door Titans atmosfeer op 14-01-2005",
   "dispatch": "Huygens werd niet gestuurd om te cirkelen, maar om te vallen. Zeven jaar lang aan Cassini vastgemaakt, scheidde het zich af op eerste kerstdag 2004 en gleed twintig dagen lang alleen naar Titan. Toen het Titans atmosfeer raakte met zes kilometer per seconde, kocht een hitteschild de benodigde tijd; daarna vertraagden drie valschermstadia het gedurende twee en een half uur door een oranje waas die nog nooit door een instrument was doorstoten. Het fotografeerde rivierdalen, mat windsnelheden, rook de atmosfeer — en landde op een vlakte van afgeronde water-ijskeien. Het was de eerste landing ooit in het buitenste zonnestelsel, en geen ruimtevaartuig is sindsdien daar geland.",
   "description": "ESA's Huygens-sonde reisde mee aan boord van NASA's Cassini-ruimtevaartuig op een 7-jarige interplanetaire reis naar het Saturnusstelsel en arriveerde in juli 2004 bij Saturnus. Losgekoppeld op 25-12-2004, gleed het gedurende 20 dagen voordat het op 14-01-2005 met 6 km/s de stikstof-methaanatmosfeer van Titan binnenging. Een aeroshell vertraagde de sonde tot subsonische snelheid; drie opeenvolgende valschermstadia leidden het vervolgens door 2 uur 27 minuten afdaling, waarbij de eerste rechtstreekse metingen van Titans atmosfeer werden verzameld — temperatuur, druk, wind en chemische samenstelling op alle hoogten. De sonde verzond 350 afbeeldingen tijdens de afdaling en bleef vanaf het oppervlak nog 72 minuten uitzenden, wat een vlakte van afgeronde water-ijskeien onder een dun laagje vloeibaar methaan op 10,3°Z, 192,3°W onthulde.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING (MET CASSINI)",
-      "note": "Titan IVB / Centaur tilt de Cassini-Huygens-stapel op. Huygens reist als bijgevoegde sonde gedurende de 7-jarige VVEJGA-reis.",
-      "type": "nominal"
+      "note": "Titan IVB / Centaur tilt de Cassini-Huygens-stapel op. Huygens reist als bijgevoegde sonde gedurende de 7-jarige VVEJGA-reis."
     },
-    {
-      "met": 2451,
-      "label": "SATURNUS-BAANINSERTIE",
-      "note": "Cassini (en bijgevoegde Huygens) gevangen in Saturnus-baan op 01-07-2004.",
-      "type": "nominal"
-    },
-    {
-      "met": 2628,
-      "label": "LOSKOPPELING VAN HUYGENS",
-      "note": "Sonde vrijgesteld van Cassini op 25-12-2004; 20-daagse ballistische reis naar Titan.",
-      "type": "nominal"
-    },
-    {
-      "met": 2648,
-      "label": "TITAN-INTREDE + LANDING",
-      "note": "14-01-2005: hitteschild, drie valschermstadia, 2,5-uurs afdaling, oppervlaklanding — eerste zachte landing in het buitenste zonnestelsel.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Centaur-bovenste trap",
-  "flight_events": [
-    {
-      "met": 193,
+    "flyby-1": {
       "label": "Venus nr. 1 — zwaartekrachtassist",
       "description": "Eerste flyby van Venus (1998-04-26, 284 km hoogte). De zwaartekrachtassist verhoogt het aphelium van de sonde als onderdeel van de VVEJGA-reeks, die energie opbouwt."
     },
-    {
-      "met": 617,
+    "flyby-2": {
       "label": "Venus nr. 2 — zwaartekrachtassist",
       "description": "Tweede flyby van Venus (1999-06-24, 623 km). Samen met de eerste assist bereidt hij de flyby van de aarde 55 dagen later voor."
     },
-    {
-      "met": 672,
+    "flyby-3": {
       "label": "Aarde — zwaartekrachtassist",
       "description": "1.171 km boven de zuidelijke Stille Oceaan (1999-08-18). De baan heeft nu genoeg energie om die van Jupiter te kruisen."
     },
-    {
-      "met": 1172,
+    "flyby-4": {
       "label": "Jupiter — zwaartekrachtassist",
       "description": "9,85 miljoen km van Jupiter (2000-12-30). De laatste assist levert de resterende snelheid voor aankomst bij Saturnus."
+    },
+    "edl-or-oi-1": {
+      "label": "SATURNUS-BAANINSERTIE",
+      "note": "Cassini (en bijgevoegde Huygens) gevangen in Saturnus-baan op 01-07-2004."
+    },
+    "separation": {
+      "label": "LOSKOPPELING VAN HUYGENS",
+      "note": "Sonde vrijgesteld van Cassini op 25-12-2004; 20-daagse ballistische reis naar Titan."
+    },
+    "edl-or-oi-2": {
+      "label": "TITAN-INTREDE + LANDING",
+      "note": "14-01-2005: hitteschild, drie valschermstadia, 2,5-uurs afdaling, oppervlaklanding — eerste zachte landing in het buitenste zonnestelsel."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-bovenste trap"
 }

@@ -6,53 +6,43 @@
   "type": "ALUNISSEUR CÔTÉ LOINTAIN · ROVER · ACTIVE",
   "first": "Premier alunissage en douceur sur la face cachée de la Lune",
   "description": "La face cachée de la Lune n'a pas de ligne de visée radio directe avec la Terre. Pour y poser un engin spatial, la Chine a d'abord lancé le satellite relais Queqiao sur une orbite de halo autour du point de Lagrange L2 Terre-Lune — un point d'observation qui voit simultanément la face cachée et la Terre. Cette infrastructure en place, Chang'e 4 est devenu le premier engin spatial à se poser en douceur sur la face cachée. Le rover Yutu-2 fonctionne depuis janvier 2019 et a parcouru ~1,6 km en 2024, ce qui en fait le rover lunaire resté le plus longtemps en activité de l'histoire.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Long March 3B depuis Xichang.",
-      "type": "nominal"
+      "note": "Long March 3B depuis Xichang."
     },
-    {
-      "met": 5,
-      "label": "LOI",
-      "note": "Insertion en orbite lunaire.",
-      "type": "nominal"
-    },
-    {
-      "met": 27,
-      "label": "ALUNISSAGE",
-      "note": "L'atterrisseur se pose au cratère Von Kármán 2019-01-03 — premier engin spatial sur la face cachée. Toutes les communications via le relais Queqiao en Terre-Lune L2.",
-      "type": "nominal"
-    },
-    {
-      "met": 27.01,
-      "label": "YUTU-2 DÉPLOYÉ",
-      "note": "Le rover descend la rampe.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "troisième étage de Long March 3B",
-  "flight_events": [
-    {
-      "met": 1.19,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Première correction de trajectoire."
     },
-    {
-      "met": 2.08,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 2.97,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 4.9,
+    "tcm-4": {
       "label": "MCC-4 — dernière avant l'insertion en orbite lunaire",
       "description": "Visée d'approche finale avant l'insertion en orbite lunaire."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Insertion en orbite lunaire."
+    },
+    "edl-or-oi": {
+      "label": "ALUNISSAGE",
+      "note": "L'atterrisseur se pose au cratère Von Kármán 2019-01-03 — premier engin spatial sur la face cachée. Toutes les communications via le relais Queqiao en Terre-Lune L2."
+    },
+    "yutu-2-deployed": {
+      "label": "YUTU-2 DÉPLOYÉ",
+      "note": "Le rover descend la rampe."
+    },
+    "tli-or-tmi": {
+      "label": "Injection trans-lunaire",
+      "description": "L'allumage du troisième étage de la Long March 3B/E place Chang'e 4 sur une trajectoire translunaire directe."
     }
-  ]
+  },
+  "vehicle_stage": "troisième étage de Long March 3B"
 }

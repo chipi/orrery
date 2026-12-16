@@ -7,82 +7,63 @@
   "first": "13 años en órbita de Saturno — Huygens aterrizó en Titán el 2005-01-14 (primer aterrizaje suave en el sistema solar exterior)",
   "dispatch": "Cassini hizo lo que ninguna nave había hecho en ningún planeta gigante: se detuvo. Durante trece años vivió en Saturno, y los descubrimientos que más importaron vinieron de quedarse — los géiseres de Encélado, descubiertos porque el orbitador voló lo bastante cerca y con la frecuencia suficiente para ver una luna diminuta expulsando su océano oculto al espacio. Dejó caer sobre Titán la sonda europea Huygens, el único aterrizaje jamás hecho en el sistema solar exterior, y cartografió un mundo de ríos y lagos de metano. Al final, sin combustible, se la dirigió deliberadamente contra Saturno para que nunca pudiera caer sobre las lunas oceánicas que había encontrado y contaminarlas — una misión que terminó protegiendo los lugares que descubrió.",
   "description": "Misión conjunta NASA-ESA-ASI. Tras un crucero de 7 años con asistencias gravitatorias en Venus, la Tierra y Júpiter, Cassini entró en órbita de Saturno el 2004-07-01 y operó durante 13 años, completando 294 órbitas y 162 sobrevuelos cercanos de lunas. Descubrió los penachos del polo sur de Encélado (géiseres activos de hielo de agua), cartografió con radar los lagos de metano de Titán y resolvió la tormenta polar hexagonal de Saturno. El Grand Finale (abril–septiembre de 2017) trazó 22 órbitas por el hueco entre los anillos y las cimas de las nubes, y terminó con una entrada atmosférica controlada para evitar cualquier posibilidad de contaminar Encélado o Titán con microbios terrestres.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Titan IVB / Centaur eleva el conjunto Cassini-Huygens.",
-      "type": "nominal"
+      "note": "Titan IVB / Centaur eleva el conjunto Cassini-Huygens."
     },
-    {
-      "met": 193,
+    "flyby-1": {
       "label": "ASISTENCIA GRAVITACIONAL DE VENUS",
-      "note": "Primera de cuatro asistencias que acumulan la energía para llegar a Saturno.",
-      "type": "nominal"
+      "note": "Primera de cuatro asistencias que acumulan la energía para llegar a Saturno."
     },
-    {
-      "met": 2451,
-      "label": "INSERCIÓN EN ÓRBITA DE SATURNO",
-      "note": "El encendido del motor principal sitúa a Cassini en órbita de Saturno e inicia la gira de 13 años.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "etapa superior Centaur",
-  "flight_events": [
-    {
-      "met": 617,
+    "flyby-2": {
       "label": "Venus n.º 2 — asistencia gravitatoria",
       "description": "Segundo encuentro con Venus (1999-06-24), a 623 km de altitud, tras una maniobra en el espacio profundo que remodeló la órbita. Juntas, las dos asistencias de Venus llevan el afelio más allá de la Tierra y preparan la tercera asistencia 55 días después."
     },
-    {
-      "met": 672,
+    "flyby-3": {
       "label": "Tierra — asistencia gravitatoria",
       "description": "1171 km sobre el Pacífico Sur (1999-08-18): el sobrevuelo planetario más cercano de cualquier misión interplanetaria de salida hasta la fecha. La órbita ya tiene energía suficiente para cruzar la de Júpiter, cuya asistencia final llevará a Saturno."
     },
-    {
-      "met": 1172,
+    "flyby-4": {
       "label": "Júpiter — asistencia gravitatoria",
       "description": "9,85 millones de km de Júpiter el 2000-12-30, con una observación conjunta simultánea con Galileo (en órbita joviana). La gravedad de Júpiter aporta los últimos 2,5 km/s necesarios para una transferencia de tipo Hohmann hacia Saturno, al que llegará 3,6 años después."
     },
-    {
-      "met": 2431.4514,
+    "flyby-5": {
       "label": "Febe — sobrevuelo",
       "description": "2004-06-11, a 2.068 km de la pequeña luna exterior de Saturno, 19 días antes de la inserción orbital."
     },
-    {
-      "met": 2627.7201,
+    "edl-or-oi": {
+      "label": "INSERCIÓN EN ÓRBITA DE SATURNO",
+      "note": "El encendido del motor principal sitúa a Cassini en órbita de Saturno e inicia la gira de 13 años."
+    },
+    "milestone-1": {
       "label": "Huygens liberada",
       "description": "2004-12-25, 02:00 UTC. Cassini soltó la sonda Huygens de la ESA para su travesía de 20 días hacia Titán."
     },
-    {
-      "met": 2648.1217,
+    "milestone-2": {
       "label": "Huygens aterriza en Titán",
       "description": "2005-01-14. Tras 2 h 27 min bajo sus paracaídas, Huygens tocó el suelo de Titán: el primer aterrizaje en el Sistema Solar exterior. Siguió transmitiendo desde la superficie unos 70 minutos."
     },
-    {
-      "met": 2829.4667,
+    "flyby-6": {
       "label": "Encélado — la pluma",
       "description": "2005-07-14, 166 km. Cassini encontró una nube de vapor de agua sobre el polo sur de Encélado, alimentada por fracturas relativamente cálidas de la corteza."
     },
-    {
-      "met": 3201.6542,
+    "flyby-7": {
       "label": "Titán — lagos",
       "description": "2006-07-22, 950 km. El radar de Cassini encontró lagos en Titán, algunos de apenas 1 km de ancho."
     },
-    {
-      "met": 7133.0139,
+    "flyby-8": {
       "label": "Grand Finale — la primera inmersión dentro de los anillos",
       "description": "2017-04-26. La primera de 22 inmersiones por el hueco entre Saturno y su anillo más interno, una hazaña que ninguna nave había intentado antes."
     },
-    {
-      "met": 7271.4312,
+    "flyby-9": {
       "label": "Titán — el último sobrevuelo",
       "description": "2017-09-11, a unos 120.000 km. El «beso de despedida»: la gravedad de Titán curvó la trayectoria de Cassini hacia Saturno."
     },
-    {
-      "met": 7275.0757,
+    "milestone-3": {
       "label": "Dentro de Saturno — fin de la misión",
       "description": "2017-09-15. Cassini se hundió en la atmósfera de Saturno y envió datos hasta perder la señal, para que nunca pudiera contaminar Titán ni Encélado."
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior Centaur"
 }

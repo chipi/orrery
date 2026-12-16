@@ -42,5 +42,40 @@
       "id": "titan-ii-glv",
       "role": "launcher"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "first-docking",
+        "met_days": 0.273,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Gemini_8 (docking about 6 h 33 min)",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "tumble",
+        "met_days": 0.292,
+        "time_precision": "minute",
+        "source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-020A (tumble about 27 min after docking)",
+        "kind": "note",
+        "severity": "warning"
+      },
+      {
+        "id": "emergency-splashdown",
+        "met_days": 0.4454,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Gemini_8 (splashdown 03:22:28 UTC)",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

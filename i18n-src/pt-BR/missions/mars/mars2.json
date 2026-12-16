@@ -6,25 +6,19 @@
   "type": "ORBITADOR OPEROU · MÓDULO DE POUSO PERDIDO",
   "first": "Um orbitador e módulo de pouso soviéticos lançados a Marte em 1971: o módulo de pouso colidiu, o orbitador funcionou",
   "description": "A Mars 2 foi uma espaçonave soviética composta por um orbitador e um módulo de pouso. Foi lançada em 1971-05-19 em um Proton-K com estágio superior Blok D, nove dias antes de sua gêmea Mars 3. O módulo de descida se separou cerca de 4,5 horas antes da chegada. Seu sistema de descida falhou, o paraquedas não abriu e o módulo de pouso colidiu com Marte. O orbitador entrou em órbita de Marte em 1971-11-27, em uma órbita de 18 horas, e enviou dados até cerca de agosto de 1972.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Proton-K com estágio superior Blok-D de Baikonur, 1971-05-19.",
-      "type": "nominal"
+      "note": "Proton-K com estágio superior Blok-D de Baikonur, 1971-05-19."
     },
-    {
-      "met": 192,
+    "arrival": {
       "label": "INSERÇÃO ORBITAL DO ORBITADOR",
-      "note": "Orbitador entra em órbita de Marte em 1971-11-27.",
-      "type": "nominal"
+      "note": "Orbitador entra em órbita de Marte em 1971-11-27."
     },
-    {
-      "met": 192.1,
+    "anomaly": {
       "label": "MÓDULO DE POUSO PERDIDO",
-      "note": "O módulo de descida se separou cerca de 4,5 horas antes da chegada; o módulo de pouso colidiu.",
-      "type": "warning"
+      "note": "O módulo de descida se separou cerca de 4,5 horas antes da chegada; o módulo de pouso colidiu."
     }
-  ],
+  },
   "vehicle_stage": "estágio superior Blok-D"
 }

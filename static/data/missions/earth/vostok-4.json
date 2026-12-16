@@ -45,5 +45,24 @@
       "id": "baikonur-1-5",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "eject-land",
+        "met_days": 2.956,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Vostok_4 + https://spacefacts.de/mission/english/vostok-4.htm (landing 06:59 UTC 15 Aug)",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

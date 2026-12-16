@@ -6,59 +6,47 @@
   "type": "ORBITADOR · REALIZADA",
   "first": "Primera misión marciana asiática; primer éxito en Marte en el primer intento",
   "description": "La Misión Orbitador Marciano de ISRO costó 74 millones de dólares — menos que el presupuesto de la película Gravity (100 millones de dólares), y una fracción del MAVEN de la NASA (671 millones de dólares), que llegó dos días antes. Construido en 18 meses como demostrador de tecnología, Mangalyaan cumplió todos sus objetivos: inyección trans-Marte, navegación en el espacio profundo, inserción orbital en Marte y 8 años de retorno científico. India se convirtió en la cuarta agencia espacial en llegar a Marte y la primera en lograrlo al primer intento.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "PSLV-XL (C25) desde Sriharikota — un lanzador relativamente pequeño que requiere un bucle de elevación de órbita.",
-      "type": "nominal"
+      "note": "PSLV-XL (C25) desde Sriharikota — un lanzador relativamente pequeño que requiere un bucle de elevación de órbita."
     },
-    {
-      "met": 1,
+    "perigee-burn-1": {
       "label": "ENCENDIDO DEL PERIGEO 1",
-      "note": "Primero de seis encendidos para elevar la órbita terrestre antes de la inyección transmarciana.",
-      "type": "nominal"
+      "note": "Primero de seis encendidos para elevar la órbita terrestre antes de la inyección transmarciana."
     },
-    {
-      "met": 25.43,
+    "tli-or-tmi": {
       "label": "INYECCIÓN TRANS-MARTE",
-      "note": "El encendido del perigeo final coloca la nave en trayectoria hacia Marte.",
-      "type": "nominal"
+      "note": "El encendido del perigeo final coloca la nave en trayectoria hacia Marte."
     },
-    {
-      "met": 324,
-      "label": "INSERCIÓN EN ÓRBITA MARCIANA",
-      "note": "El Motor de Apogeo Líquido se enciende después de ~10 meses en reposo — encendido durante 24 minutos para capturar en órbita.",
-      "type": "nominal"
-    },
-    {
-      "met": 3300,
-      "label": "FIN DE LA MISIÓN",
-      "note": "Se perdió el contacto en 2022-04 tras agotarse el propelente y descargarse la batería por debajo de su límite seguro durante largos eclipses (ISRO).",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "cuarta etapa PS4 del PSLV",
-  "flight_events": [
-    {
-      "met": 50,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Primera corrección de crucero tras la inyección hacia Marte."
     },
-    {
-      "met": 97.62,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Ajuste a mitad del crucero."
     },
-    {
-      "met": 150,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Ajuste a mitad del crucero."
     },
-    {
-      "met": 250,
+    "tcm-4": {
       "label": "TCM-4 — último encendido antes de la inserción en órbita de Marte",
       "description": "Puntería final de aproximación antes de la inserción en órbita de Marte."
+    },
+    "arrival": {
+      "label": "INSERCIÓN EN ÓRBITA MARCIANA",
+      "note": "El Motor de Apogeo Líquido se enciende después de ~10 meses en reposo — encendido durante 24 minutos para capturar en órbita."
+    },
+    "mission-end": {
+      "label": "FIN DE LA MISIÓN",
+      "note": "Se perdió el contacto en 2022-04 tras agotarse el propelente y descargarse la batería por debajo de su límite seguro durante largos eclipses (ISRO)."
+    },
+    "edl-or-oi": {
+      "label": "Inserción orbital en Marte",
+      "description": "El encendido del motor principal de 24 minutos situó a Mangalyaan en una órbita altamente elíptica de 421,7 × 76 994 km. La misión estaba diseñada para 6 meses, pero operó durante unos 8 años en Marte antes de que se perdiera el contacto en 2022."
     }
-  ]
+  },
+  "vehicle_stage": "cuarta etapa PS4 del PSLV"
 }

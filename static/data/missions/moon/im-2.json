@@ -66,28 +66,32 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Falcon 9",
-        "description": "Kennedy Space Center LC-39A, 2025-02-26 7:16 p.m. EST (2025-02-27, 00:16 UTC), with NASA's Lunar Trailblazer."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "loi",
         "met_days": 4,
-        "type": "loi",
-        "label": "Lunar orbit insertion",
-        "description": "2025-03-03 (time not given). About 39 lunar orbits were planned before the descent."
+        "time_precision": "day",
+        "kind": "loi",
+        "severity": "nominal"
       },
       {
+        "id": "descent-start",
         "met_days": 7.71,
-        "type": "descent_start",
-        "label": "Main-engine relight",
-        "description": "2025-03-06, about 17:15 UTC (collectSPACE; Wikipedia says 17:27). The lander pitched to mostly upright at about 2 km altitude."
+        "time_precision": "hour",
+        "kind": "descent_start",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 7.72,
-        "type": "edl_or_oi",
-        "label": "Lunar touchdown on its side near Mons Mouton",
-        "description": "2025-03-06, about 17:30 UTC, at 84.7906 S, 29.1957 E inside a 20 m crater. Its laser altimeter gave noisy readings all the way down; Athena hit the surface faster than intended and came to rest on its side. The mission ended under 13 hours later, on 2025-03-07."
+        "time_precision": "hour",
+        "kind": "edl_or_oi",
+        "severity": "warning"
       }
     ],
     "cislunar_profile": {

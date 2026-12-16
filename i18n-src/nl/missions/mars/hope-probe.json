@@ -6,53 +6,47 @@
   "type": "ORBITER · ACTIEF",
   "first": "Eerste interplanetaire missie van Arabische staten",
   "description": "De Emirates Mars Mission — Al Amal, 'Hope' — werd in 2014 opgezet ter gelegenheid van het 50-jarig jubileum van de VAE-federatie in 2021. Het MBRSC-team werkte samen met de Universiteit van Colorado, Arizona State en UC Berkeley om de ruimtesonde te ontwerpen en te integreren, maar bouwde deze zelf. De wetenschappelijke baan (periode van 55 uur, ~20.000 km × 43.000 km) bestrijkt alle lengtegraden en tijden van de dag, waardoor weerpatronen worden vastgelegd die geen andere Marsorbiter kan onderscheiden. De missie slaagde bij de eerste poging, waardoor de VAE het vijfde agentschap op Mars werd.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "H-IIA 202 van Tanegashima — Mitsubishi Heavy Industries verzorgde de lancering.",
-      "type": "nominal"
+      "note": "H-IIA 202 van Tanegashima — Mitsubishi Heavy Industries verzorgde de lancering."
     },
-    {
-      "met": 25,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Eerste correctie tijdens de tocht.",
-      "type": "nominal"
+      "note": "Eerste correctie tijdens de tocht."
     },
-    {
-      "met": 205,
-      "label": "MARSBAANINSERTIE",
-      "note": "27-minuten stuwerontsteking brengt Hope in een Marsbaan op 2021-02-09.",
-      "type": "nominal"
-    },
-    {
-      "met": 250,
-      "label": "WETENSCHAPPELIJKE BAAN",
-      "note": "Correctiemanoeuvres brengen Hope in haar wetenschappelijke baan van 55 uur.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "tweede trap van de H-IIA",
-  "flight_events": [
-    {
-      "met": 41,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 71.75,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 100,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "Bijstelling in de naderingsfase."
     },
-    {
-      "met": 102.5,
+    "tcm-5": {
       "label": "TCM-5 — laatste voor de intrede in een baan om Mars",
       "description": "Scherpt de naderingsrichting aan voor de intrede in een baan om Mars."
+    },
+    "arrival": {
+      "label": "MARSBAANINSERTIE",
+      "note": "27-minuten stuwerontsteking brengt Hope in een Marsbaan op 2021-02-09."
+    },
+    "science-orbit": {
+      "label": "WETENSCHAPPELIJKE BAAN",
+      "note": "Correctiemanoeuvres brengen Hope in haar wetenschappelijke baan van 55 uur."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-injectie",
+      "description": "De tweede trap van de H-IIA draagt Hope op een overdracht van zeven maanden naar Mars."
+    },
+    "edl-or-oi": {
+      "label": "Mars-baaninsertie",
+      "description": "Een hoofdmotorontsteking van 27 minuten op 2021-02-09 ving Hope in een eerste vangbaan van 40 uur; de wetenschappelijke baan van ongeveer 20.000 × 43.000 km volgde later. Hope is de eerste Mars-missie die de lagere atmosfeer + het weer + stofstormen van de planeet bestudeert vanuit een baan op grote hoogte van 55 uur – een uitkijkpunt dat aanvult op de wetenschappelijke missies in lagere banen (MAVEN, TGO) die het Mars-systeem met haar deelt."
     }
-  ]
+  },
+  "vehicle_stage": "tweede trap van de H-IIA"
 }

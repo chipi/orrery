@@ -6,43 +6,39 @@
   "type": "ORBITER · COMPLETATA",
   "first": "Primo veicolo spaziale in orbita attorno a un altro pianeta",
   "description": "Mariner 9 rese possibile ogni orbiter successivo. Dopo che un'accensione MOI di 15 minuti lo ebbe immesso in orbita attorno a Marte il 1971-11-14, il pianeta sottostante era irriconoscibile — una tempesta di polvere globale aveva nascosto tutto tranne le cime dei quattro vulcani di Tharsis. Il JPL attese. Fino a gennaio 1972 la polvere si depositò e Mariner 9 restituì 7.329 immagini che coprivano ~85% della superficie marziana, rivelando Olympus Mons (il vulcano più grande del sistema solare), Valles Marineris (il sistema di canyon che porta il suo nome), canali fluviali prosciugati che suggerivano un'antica era liquida e le prime riprese ravvicinate di Fobos e Deimos. La missione terminò il 1972-10-27, quando il gas per il controllo dell'assetto si esaurì; la sonda doveva restare in orbita per decenni; non si sa se sia già rientrata.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Atlas SLV-3C / Centaur da Cape Canaveral LC-36B.",
-      "type": "nominal"
+      "note": "Atlas SLV-3C / Centaur da Cape Canaveral LC-36B."
     },
-    {
-      "met": 5,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Prima correzione di mezzacorsa.",
-      "type": "nominal"
+      "note": "Prima correzione di mezzacorsa."
     },
-    {
-      "met": 98,
+    "tcm-2": {
       "label": "TCM-2",
-      "note": "Manovra di assestamento in avvicinamento che mira con precisione al periapside della MOI.",
-      "type": "nominal"
+      "note": "Manovra di assestamento in avvicinamento che mira con precisione al periapside della MOI."
     },
-    {
-      "met": 168,
+    "arrival": {
       "label": "MOI",
-      "note": "Accensione di 15 minuti del motore principale a propellente liquido che pone Mariner 9 in un'orbita di 1398 × 17.917 km, inclinazione 64,4° — primo orbiter di un altro pianeta.",
-      "type": "info"
+      "note": "Accensione di 15 minuti del motore principale a propellente liquido che pone Mariner 9 in un'orbita di 1398 × 17.917 km, inclinazione 64,4° — primo orbiter di un altro pianeta."
     },
-    {
-      "met": 200.092,
+    "dust-clears": {
       "label": "LA POLVERE SI DISPERDE",
-      "note": "La tempesta globale si placa; inizio dell'imaging.",
-      "type": "info"
+      "note": "La tempesta globale si placa; inizio dell'imaging."
     },
-    {
-      "met": 516,
+    "anomaly": {
       "label": "FINE DELLA MISSIONE",
-      "note": "1972-10-27. Gas di controllo dell'assetto esaurito.",
-      "type": "warning"
+      "note": "1972-10-27. Gas di controllo dell'assetto esaurito."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione trans-marziana",
+      "description": "L'accensione dello stadio superiore Centaur D-1A immette Mariner 9 su un trasferimento di tipo I di 167 giorni verso Marte."
+    },
+    "edl-or-oi": {
+      "label": "Inserimento in orbita marziana — il primo di sempre",
+      "description": "Un'accensione di 15 minuti del motore principale a propellente liquido, alle 00:18 UT del 14 novembre 1971, ha immesso Mariner 9 in un'orbita di 1398 × 17.917 km con inclinazione di 64,4° — il primo veicolo spaziale di qualsiasi nazione a orbitare attorno a un altro pianeta, precedendo di 13 giorni la sonda sovietica Mars 2. La tempesta si placò entro gennaio; nei successivi 11 mesi Mariner 9 trasmise 7.329 immagini che coprivano circa l'85% della superficie marziana, scoprendo Olympus Mons (il vulcano più grande del Sistema Solare), Valles Marineris (il sistema di canyon che porta il suo nome) e le prime riprese ravvicinate di Fobos e Deimos."
     }
-  ],
+  },
   "vehicle_stage": "stadio superiore Centaur D-1A"
 }

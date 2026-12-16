@@ -79,52 +79,67 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Atlas V 541",
-        "description": "Cape Canaveral, 2011-11-26. Mars Science Laboratory carries Curiosity, the largest, most capable rover at the time (900 kg, plutonium-powered RTG, mission lifetime targets 1 Mars year (687 days) — actually 12+ years and counting). Launched on the second-largest Atlas V configuration available."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.005,
-        "type": "tli_or_tmi",
-        "label": "Trans-Mars injection",
-        "description": "Centaur upper stage burn at T+45 minutes accelerates MSL onto a Hohmann-like transfer to Mars. Cruise stage handles solar panels + attitude control during the ~8.5-month cruise."
+        "time_precision": "minute",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 46,
-        "type": "tcm",
-        "label": "TCM-1 — first trajectory correction",
-        "description": "Cleanup burn on 2012-01-11, about 46 days after launch, removing the small dispersion from the launch + TMI. Standard Mars-cruise practice: schedule TCMs at lengthening intervals as the trajectory firms up."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-2",
         "met_days": 121,
-        "type": "tcm",
-        "label": "TCM-2",
-        "description": "Mid-cruise refinement burn. By this point Curiosity is past Earth's gravity well and on a stable heliocentric trajectory."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-3",
         "met_days": 213,
-        "type": "tcm",
-        "label": "TCM-3",
-        "description": "Approach-phase pre-burn. Begins tightening the targeting for the Gale Crater EDL site."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-4",
         "met_days": 246,
-        "type": "tcm",
-        "label": "TCM-4 — fourth correction (two more chances remained before landing)",
-        "description": "Last large trajectory tweak before Mars entry. EDL requires <1 km targeting accuracy at the atmospheric interface; TCM-4 delivers it."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "arrival",
         "met_days": 254,
-        "type": "arrival",
-        "label": "Mars approach + cruise-stage separation",
-        "description": "2012-08-06 UTC (the evening of 5 August in California). 10 minutes before atmospheric entry, the cruise stage separates and the backshell + descent stage + rover hits Mars's atmosphere at 5.85 km/s."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 254.005,
-        "type": "edl_or_oi",
-        "label": "Mars EDL — sky-crane landing in Gale Crater",
-        "description": "\"Seven minutes of terror\": the parachute deploys, then the descent stage fires retro-rockets and lowers Curiosity on a 7.5-m sky-crane tether — a one-shot technique no Mars mission had used before. Landed 2012-08-06 05:17 UTC (the signal reached Earth at 22:32 PDT on 5 August) at 4.5895°S, 137.4417°E, a few hundred metres from target inside Gale Crater. The first Hazcam images came within minutes; the first panorama followed on 7 August. Still operational 12+ years on, climbing Mount Sharp's stratigraphic column."
+        "time_precision": "minute",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
+      },
+      {
+        "id": "first-images",
+        "met_days": 254.01,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "info"
       }
     ],
     "interplanetary_profile": {

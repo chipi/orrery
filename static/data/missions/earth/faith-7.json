@@ -40,5 +40,38 @@
       "id": "lc-14",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "orbit-insert",
+        "met_days": 0.00347,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Mercury-Atlas_9 (insertion about 5 min)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "power-failure",
+        "met_days": 1.3,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "warning"
+      },
+      {
+        "id": "splashdown",
+        "met_days": 1.43,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

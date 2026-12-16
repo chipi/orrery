@@ -11,30 +11,22 @@
   "type": "BEMANNTE ERDUMLAUFBAHN · GEFLOGEN",
   "first": "Erster bemannter Apollo-Flug — Erdumlaufbahn-CSM-Erprobung",
   "description": "Der erste bemannte Apollo-Flug, 21 Monate nach dem Apollo 1-Brand (1967-01-27), der Grissom, White und Chaffee auf der Startrampe tötete. Apollo 7 verifizierte das überarbeitete Block II Command and Service Module in der Erdumlaufbahn – Lebenserhaltung, Stromversorgung, Antrieb (SPS achtmal gezündet), thermische Kontrolle und die erste Live-Fernsehübertragung von einem bemannten US-Raumfahrzeug. Schirra (die ganze Zeit erkältet und gereizt) setzte sich gegen Houston in einer Frage zu den Helmen beim Wiedereintritt durch, was zu Mission Controls Entscheidung beitrug, dass keiner der drei Besatzungsmitglieder jemals wieder fliegen würde. Der 10 Tage 20 Stunden lange Flug ebnete den Weg für Apollo 8s Mondumkreisungs-Wagnis zwei Monate später.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Saturn IB (AS-205) von Cape Kennedy LC-34, 1968-10-11 15:02 UTC.",
-      "type": "nominal"
+      "note": "Saturn IB (AS-205) von Cape Kennedy LC-34, 1968-10-11 15:02 UTC."
     },
-    {
-      "met": 0.007254,
+    "orbit-insert": {
       "label": "BAHNEINSCHUSS",
-      "note": "Einschuss in eine 228 × 282 km hohe Erdumlaufbahn 10 min 27 s nach dem Start, Inklination 31,6°. Acht Zündungen des SPS-Triebwerks über 11 Tage erproben das Triebwerk, das später bei LOI und TEI am Mond zum Einsatz kommen wird.",
-      "type": "nominal"
+      "note": "Einschuss in eine 228 × 282 km hohe Erdumlaufbahn 10 min 27 s nach dem Start, Inklination 31,6°. Acht Zündungen des SPS-Triebwerks über 11 Tage erproben das Triebwerk, das später bei LOI und TEI am Mond zum Einsatz kommen wird."
     },
-    {
-      "met": 2.9882,
+    "first-live-tv": {
       "label": "ERSTE LIVE-ÜBERTRAGUNG",
-      "note": "„Hello from the lovely Apollo room high atop everything.\" Erste Live-TV-Übertragung von einem bemannten US-Raumschiff.",
-      "type": "info"
+      "note": "„Hello from the lovely Apollo room high atop everything.\" Erste Live-TV-Übertragung von einem bemannten US-Raumschiff."
     },
-    {
-      "met": 10.8396,
+    "splashdown": {
       "label": "WASSERUNG",
-      "note": "CM wasserte am 22.10.1968 11:11 UTC im Nordatlantik nach 163 Umläufen / 7,4 Millionen km / 10 d 20 h. Bergung durch USS Essex.",
-      "type": "nominal"
+      "note": "CM wasserte am 22.10.1968 11:11 UTC im Nordatlantik nach 163 Umläufen / 7,4 Millionen km / 10 d 20 h. Bergung durch USS Essex."
     }
-  ]
+  }
 }

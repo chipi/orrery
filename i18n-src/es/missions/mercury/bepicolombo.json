@@ -6,69 +6,50 @@
   "type": "ORBITADOR · ACTIVA",
   "first": "Primera misión conjunta Europa + Japón a un planeta; segunda nave espacial en orbitar Mercurio (después de Messenger)",
   "description": "Misión conjunta ESA / JAXA a Mercurio, lanzada el 2018-10-20 — nombrada en honor del matemático italiano Giuseppe (Bepi) Colombo, quien diseñó la trayectoria de múltiples sobrevuelos de Mariner 10. El crucero de 8 años utiliza 9 asistencias gravitatorias (Tierra 2020, Venus 2020, Venus 2021, seguidas de seis sobrevuelos de Mercurio 2021–2025) más un empuje iónico-eléctrico continuo del Módulo de Transferencia a Mercurio para reducir el enorme gradiente gravitatorio solar entre las órbitas de la Tierra y Mercurio. El MTM fue eyectado el 2026-09-03 y la pila entró en órbita de Mercurio el 2026-11-21; está previsto que los dos orbitadores — el MPO de la ESA (superficie y composición planetaria) y el Mio de la JAXA (magnetosfera) — se separen el 9 y 10 de diciembre de 2026, con operaciones científicas a partir de abril de 2027. También se planean pruebas de relatividad general mediante seguimiento de rango de radiociencia a través del intenso entorno de gravedad solar de Mercurio.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "El Ariane 5 ECA despega con BepiColombo desde Kourou en su crucero iónico de 8 años hacia Mercurio.",
-      "type": "nominal"
+      "note": "El Ariane 5 ECA despega con BepiColombo desde Kourou en su crucero iónico de 8 años hacia Mercurio."
     },
-    {
-      "met": 538,
+    "flyby-1": {
       "label": "SOBREVUELO DE LA TIERRA",
-      "note": "Una única asistencia gravitatoria terrestre inicia la cadena de asistencias gravitatorias del sistema interior.",
-      "type": "nominal"
+      "note": "Una única asistencia gravitatoria terrestre inicia la cadena de asistencias gravitatorias del sistema interior."
     },
-    {
-      "met": 726,
+    "flyby-2": {
       "label": "SOBREVUELO DE VENUS #1",
-      "note": "Primera asistencia gravitatoria de Venus.",
-      "type": "nominal"
+      "note": "Primera asistencia gravitatoria de Venus."
     },
-    {
-      "met": 1025,
+    "flyby-3": {
       "label": "SOBREVUELO DE VENUS #2",
-      "note": "Segunda asistencia gravitatoria de Venus inicia la fase de aproximación a Mercurio.",
-      "type": "nominal"
+      "note": "Segunda asistencia gravitatoria de Venus inicia la fase de aproximación a Mercurio."
     },
-    {
-      "met": 1077,
+    "flyby-4": {
       "label": "SOBREVUELO DE MERCURIO #1",
-      "note": "El primero de seis sobrevuelos de asistencia gravitatoria de Mercurio.",
-      "type": "nominal"
+      "note": "El primero de seis sobrevuelos de asistencia gravitatoria de Mercurio."
     },
-    {
-      "met": 2954,
-      "label": "INSERCIÓN EN ÓRBITA DE MERCURIO",
-      "note": "En órbita el 21 de nov. de 2026; el MPO y el Mio se separan el 9–10 de dic. (previsto); ciencia desde abril de 2027.",
-      "type": "info"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1342,
+    "flyby-5": {
       "label": "Mercurio n.º 2 — asistencia gravitatoria",
       "description": "Máximo acercamiento de 200 km el 2022-06-23."
     },
-    {
-      "met": 1703,
+    "flyby-6": {
       "label": "Mercurio n.º 3 — asistencia gravitatoria",
       "description": "Máximo acercamiento de 236 km el 2023-06-19. Punto de control a mitad del crucero: la puesta en servicio de los instrumentos continúa en los tramos de gran altitud."
     },
-    {
-      "met": 2146,
+    "flyby-7": {
       "label": "Mercurio n.º 4 — asistencia gravitatoria",
       "description": "Máximo acercamiento de 165 km el 2024-09-04. El sobrevuelo más cercano hasta la fecha de la serie de BepiColombo; la proximidad aporta un ∆v de frenado considerable."
     },
-    {
-      "met": 2234,
+    "flyby-8": {
       "label": "Mercurio n.º 5 — asistencia gravitatoria",
       "description": "Máximo acercamiento de 37 626 km el 2024-12-01. Penúltimo sobrevuelo de Mercurio: las dos últimas asistencias reducen la órbita a la geometría necesaria para la captura."
     },
-    {
-      "met": 2272,
+    "flyby-9": {
       "label": "Mercurio n.º 6 — asistencia gravitatoria",
       "description": "Último sobrevuelo el 2025-01-08. Un fallo de potencia de los propulsores detectado el 26 de abril de 2024 retrasó la llegada unos 11 meses y trasladó la inserción en órbita de diciembre de 2025 a noviembre de 2026."
+    },
+    "edl-or-oi": {
+      "label": "INSERCIÓN EN ÓRBITA DE MERCURIO",
+      "note": "En órbita el 21 de nov. de 2026; el MPO y el Mio se separan el 9–10 de dic. (previsto); ciencia desde abril de 2027."
     }
-  ]
+  }
 }

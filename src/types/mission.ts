@@ -78,6 +78,36 @@ export type FlightEventType =
   // its heliopause crossing).
   | 'milestone';
 
+/** ADR-107: a mission's one event list (`flight.events` in the base record) also carries the
+ *  editorial moments that are not flight dynamics (Apollo 11's first step). They are listed by the
+ *  CAPCOM wall and the mission page, never staged by /fly's scene. */
+export type EventKind = FlightEventType | 'note';
+
+/** How well an event's time is known (ADR-107): a reader prints a UTC time only to this unit. */
+export type TimePrecision = 'second' | 'minute' | 'hour' | 'day';
+
+/** An event as the base record stores it (ADR-107); its text is in the overlay, keyed by `id`. */
+export interface StoredFlightEvent {
+  id: string;
+  met_days: number;
+  time_precision: TimePrecision;
+  source?: string;
+  kind: EventKind;
+  severity: EventType;
+  dv_km_s?: number;
+}
+
+/** An event's text in one locale's overlay (ADR-107 `events`, keyed by id). */
+export interface EventText {
+  /** The short label (the CAPCOM plan, the mission page). */
+  label: string;
+  /** The longer structural label /fly's chips show, when it differs from `label`. */
+  title?: string;
+  note?: string;
+  /** The structural description /fly's milestone card shows. */
+  description?: string;
+}
+
 /** Who leaves Earth orbit — see mission.schema.json `flight.launch.departure`. */
 export type LaunchDeparture =
   'launcher' | 'stage-then-kick' | 'kick-stage' | 'spacecraft' | 'direct';
@@ -139,7 +169,13 @@ export interface FlightTotals {
   source?: string;
 }
 
+/** A scene event as getMission() hands it to readers: every kind but `note`, with its text. */
 export interface FlightTimelineEvent {
+  /** ADR-107 id; absent only on hand-built events (/plan flights, tests). */
+  id?: string;
+  time_precision?: TimePrecision;
+  source?: string;
+  severity?: EventType;
   met_days: number;
   type: FlightEventType;
   dv_km_s?: number;
@@ -238,10 +274,14 @@ export interface MissionLink {
 }
 
 export interface MissionEvent {
+  /** ADR-107 id; absent only on hand-built events (/plan flights, the demo flight, tests). */
+  id?: string;
   met: number;
   label: string;
   note: string;
   type: EventType;
+  time_precision?: TimePrecision;
+  source?: string;
 }
 
 /** Cross-link to a fleet entry (launcher / spacecraft / payload /

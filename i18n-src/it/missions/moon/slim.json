@@ -6,65 +6,51 @@
   "type": "LANDER DI PRECISIONE · COMPLETATA",
   "first": "Primo atterraggio di precisione entro 100 m dal bersaglio su un altro mondo",
   "description": "Prima di SLIM, gli atterraggi lunari avevano una precisione di mira su scala chilometrica. Lo Smart Lander della JAXA ha dimostrato una precisione di 100 m: la precisione necessaria perché le missioni con equipaggio possano attraccare a un carico posizionato in anticipo, perché i veicoli di risalita dei campioni trovino i loro partner in orbita e per qualsiasi architettura futura che dipenda dall'atterraggio in siti specifici di grande valore scientifico. SLIM ha anche usato un trasferimento balistico a bassa energia verso la Luna (aperto da Hiten nel 1991), impiegando 135 giorni per arrivare ma usando meno propellente delle traiettorie dirette. Una dimostrazione della pazienza che le missioni interplanetarie possono permettersi quando i tempi non sono il vincolo decisivo.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "H-IIA 202 da Tanegashima 2023-09-06.",
-      "type": "nominal"
+      "note": "H-IIA 202 da Tanegashima 2023-09-06."
     },
-    {
-      "met": 90,
-      "label": "TRASFERIMENTO BALISTICO",
-      "note": "Traiettoria di cattura balistica a bassa energia in corso.",
-      "type": "info"
-    },
-    {
-      "met": 110,
-      "label": "LOI",
-      "note": "Inserimento nell'orbita lunare.",
-      "type": "nominal"
-    },
-    {
-      "met": 135,
-      "label": "TOCCO",
-      "note": "Atterraggio morbido al cratere Shioli 2024-01-19 15:20 UTC. Entro la precisione prevista: a circa 10 m dal bersaglio.",
-      "type": "nominal"
-    },
-    {
-      "met": 135.01,
-      "label": "ATTERRAGGIO INCLINATO",
-      "note": "Lander fermo con il muso rivolto verso il basso a causa di un'anomalia al motore durante la discesa finale. Pannelli solari inizialmente in ombra.",
-      "type": "warning"
-    },
-    {
-      "met": 144,
-      "label": "POTENZA RIPRESA",
-      "note": "L'angolo del Sole cambia; i pannelli solari generano energia; il lander è sopravvissuto a tre notti lunari, con contatti fino ad aprile 2024.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "secondo stadio dell'H-IIA",
-  "flight_events": [
-    {
-      "met": 25.34,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Prima pulizia dopo l'immissione."
     },
-    {
-      "met": 30,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 45.13,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 64.92,
+    "tcm-4": {
       "label": "TCM-4 — ultima prima dell'inserimento in orbita lunare",
       "description": "Puntamento finale di avvicinamento prima dell'inserimento in orbita lunare."
+    },
+    "ballistic-transfer": {
+      "label": "TRASFERIMENTO BALISTICO",
+      "note": "Traiettoria di cattura balistica a bassa energia in corso."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Inserimento nell'orbita lunare."
+    },
+    "edl-or-oi": {
+      "label": "TOCCO",
+      "note": "Atterraggio morbido al cratere Shioli 2024-01-19 15:20 UTC. Entro la precisione prevista: a circa 10 m dal bersaglio."
+    },
+    "tilted-landing": {
+      "label": "ATTERRAGGIO INCLINATO",
+      "note": "Lander fermo con il muso rivolto verso il basso a causa di un'anomalia al motore durante la discesa finale. Pannelli solari inizialmente in ombra."
+    },
+    "power-resumed": {
+      "label": "POTENZA RIPRESA",
+      "note": "L'angolo del Sole cambia; i pannelli solari generano energia; il lander è sopravvissuto a tre notti lunari, con contatti fino ad aprile 2024."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione translunare",
+      "description": "L'accensione dello stadio superiore dell'H-IIA immette SLIM su un trasferimento a lunga durata ed efficiente dal punto di vista energetico."
     }
-  ]
+  },
+  "vehicle_stage": "secondo stadio dell'H-IIA"
 }

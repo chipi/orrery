@@ -12,66 +12,47 @@
   "type": "LANDER MIT BESATZUNG · ROVER · GEFLOGEN",
   "first": "Letzte bemannte Mission zum Mond (und die einzige Apollo-Mission mit einem ausgebildeten Geologen)",
   "description": "Das letzte Mal, dass Menschen eine andere Welt besuchten – vor mehr als einem halben Jahrhundert. Cernan und Schmitt verbrachten 75 Stunden auf der Oberfläche, fuhren mit dem LRV 35,7 km und brachten 110,5 kg Proben mit zurück. Schmitt war der einzige ausgebildete Wissenschaftler (Geologe), der je auf dem Mond gelaufen ist, und seine Erkenntnisse – besonders das orangefarbene Vulkanglas am Shorty-Krater – veränderten die Mondgeologie grundlegend. Cernans letzte Worte, bevor er zum letzten Mal die Leiter hinaufkletterte: „Wir gehen, wie wir kamen, und so Gott will, werden wir zurückkehren.\" Artemis IV soll dieses Versprechen nun einlösen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Saturn V (AS-512) von KSC LC-39A 07.12.1972 – nur Apollo-Nachtstart.",
-      "type": "nominal"
+      "note": "Saturn V (AS-512) von KSC LC-39A 07.12.1972 – nur Apollo-Nachtstart."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Translunare Injektion.",
-      "type": "nominal"
+      "note": "Translunare Injektion."
     },
-    {
-      "met": 3.7,
-      "label": "LOI",
-      "note": "Einschwenken in die Mondumlaufbahn.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.6,
-      "label": "LANDUNG",
-      "note": "Die Mondlandefähre Challenger landet am 11.12.1972 um 19:54 UTC im Taurus-Littrow-Tal.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.76,
-      "label": "ERSTE EVA",
-      "note": "Cernan und Schmitt beginnen mit der ersten von drei Mond-EVAs (insgesamt 22 Stunden und 4 Minuten).",
-      "type": "info"
-    },
-    {
-      "met": 7.8,
-      "label": "AUFSTIEG",
-      "note": "Cernan: „Wir gehen, wie wir kamen, und so Gott will, werden wir zurückkehren.\"",
-      "type": "nominal"
-    },
-    {
-      "met": 12.6,
-      "label": "WASSERUNG",
-      "note": "CM America bringt seine Besatzung am 19.12.1972 in den Pazifischen Ozean zurück.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Saturn V S-IVB (dritte Stufe)",
-  "flight_events": [
-    {
-      "met": 1.27,
+    "tcm-1": {
       "label": "MCC-2",
       "description": "Erste Kurskorrektur."
     },
-    {
-      "met": 1.5,
+    "tcm-2": {
       "label": "MCC-3",
       "description": "Feinkorrektur in der Anflugphase vor dem Einschwenken in die Mondumlaufbahn."
     },
-    {
-      "met": 9.75,
+    "loi": {
+      "label": "LOI",
+      "note": "Einschwenken in die Mondumlaufbahn."
+    },
+    "descent-start": {
+      "label": "LANDUNG",
+      "note": "Die Mondlandefähre Challenger landet am 11.12.1972 um 19:54 UTC im Taurus-Littrow-Tal."
+    },
+    "first-eva": {
+      "label": "ERSTE EVA",
+      "note": "Cernan und Schmitt beginnen mit der ersten von drei Mond-EVAs (insgesamt 22 Stunden und 4 Minuten)."
+    },
+    "ascent": {
+      "label": "AUFSTIEG",
+      "note": "Cernan: „Wir gehen, wie wir kamen, und so Gott will, werden wir zurückkehren.\""
+    },
+    "tei": {
       "label": "Einschuss Richtung Erde",
       "description": "1972-12-16. Die SPS-Zündung schickt Apollo 17 nach 75 Stunden in der Mondumlaufbahn und drei Tagen auf der Oberfläche nach Hause."
+    },
+    "earth-return": {
+      "label": "WASSERUNG",
+      "note": "CM America bringt seine Besatzung am 19.12.1972 in den Pazifischen Ozean zurück."
     }
-  ]
+  },
+  "vehicle_stage": "Saturn V S-IVB (dritte Stufe)"
 }

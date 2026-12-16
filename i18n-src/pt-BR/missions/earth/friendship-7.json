@@ -10,30 +10,22 @@
   "type": "TRIPULADO ÓRBITA TERRESTRE · REALIZADA",
   "first": "Primeiro norte-americano a orbitar a Terra",
   "description": "O voo de 3 órbitas de John Glenn — primeiro norte-americano a orbitar a Terra, 10 meses após Gagarin e 6 meses após Titov. Órbita: 159 × 265 km, inclinação 32,5°. Um indicador de alerta do escudo térmico no controle da missão sugeriu que o escudo poderia estar solto — o retropack foi mantido acoplado durante a reentrada como precaução. Na primeira órbita, ao nascer do sol, Glenn fez sua famosa observação dos 'vaga-lumes': cristais de gelo que se soltavam do casco da nave. Amerissagem a 1287 km a sudeste de Cabo Canaveral, 4 h 55 min após o lançamento. Glenn retornou ao espaço 36 anos depois na STS-95 (1998), aos 77 anos. Friendship 7 está em exposição no National Air and Space Museum, Washington DC.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Atlas LV-3B a partir de Cabo Canaveral LC-14, 1962-02-20 14:47 UTC.",
-      "type": "nominal"
+      "note": "Atlas LV-3B a partir de Cabo Canaveral LC-14, 1962-02-20 14:47 UTC."
     },
-    {
-      "met": 0.003704,
+    "orbit-insert": {
       "label": "INSERÇÃO EM ÓRBITA",
-      "note": "Inserção em uma órbita terrestre de 159 × 265 km, inclinação de 32,5°.",
-      "type": "nominal"
+      "note": "Inserção em uma órbita terrestre de 159 × 265 km, inclinação de 32,5°."
     },
-    {
-      "met": 0.052,
+    "fireflies": {
       "label": "\"VAGA-LUMES\"",
-      "note": "No primeiro nascer do Sol visto em órbita, Glenn relata a presença de \"vaga-lumes\" luminosos do lado de fora da janela, que mais tarde se descobriu serem partículas de gelo desprendidas da espaçonave.",
-      "type": "info"
+      "note": "No primeiro nascer do Sol visto em órbita, Glenn relata a presença de \"vaga-lumes\" luminosos do lado de fora da janela, que mais tarde se descobriu serem partículas de gelo desprendidas da espaçonave."
     },
-    {
-      "met": 0.205,
+    "splashdown": {
       "label": "AMERISSAGEM",
-      "note": "A cápsula pousou no mar a 1287 km a sudeste de Cabo Canaveral após 3 órbitas / 4 h 55 min. Resgate pelo USS Noa.",
-      "type": "nominal"
+      "note": "A cápsula pousou no mar a 1287 km a sudeste de Cabo Canaveral após 3 órbitas / 4 h 55 min. Resgate pelo USS Noa."
     }
-  ]
+  }
 }

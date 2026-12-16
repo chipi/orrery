@@ -7,71 +7,51 @@
   "first": "首架在另一颗行星上飞行的直升机（Ingenuity）；首次在火星上缓存样本",
   "dispatch": "Perseverance前往火星寻找逝去的生命。它于2021年降落在耶泽罗撞击坑的坑底——这是一处盆地，保存着数十亿年前注入一座湖泊的河流留下的三角洲，正是生命最可能留下痕迹的那类地方——它是第一辆专为寻找远古生命迹象而建造的火星车，还要做此前没有任何任务做过的事：把火星岩石封入管中，留待未来的航天器带回家。它还送去了Ingenuity，这架小型直升机完成了在另一颗行星上的首次动力飞行。若它缓存的样本有朝一日得以带回，它们将是首批从另一颗行星表面带回地球的物质。",
   "description": "Perseverance是迄今飞行过的最雄心勃勃的火星表面任务。这辆火星车已将样本装入为火星样本返回计划准备的样品管缓存，但NASA和ESA已于2026年取消该计划，这些样品管目前没有计划中的取回任务。Ingenuity是另一颗行星上的第一架直升机，在2024年1月因旋翼受损退役之前共飞行72次——证明了在火星稀薄的大气中也能实现受控飞行。MOXIE是一台从CO2制氧的演示装置，在另一颗行星上产出了第一批就地制造的氧气，是为载人火星任务所做的预演。",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "发射",
-      "note": "Atlas V 541从卡纳维拉尔角 SLC-41发射——与Curiosity使用的火箭型号相同。",
-      "type": "nominal"
+      "note": "Atlas V 541从卡纳维拉尔角 SLC-41发射——与Curiosity使用的火箭型号相同。"
     },
-    {
-      "met": 0.005,
+    "tli-or-tmi": {
       "label": "行星际转移制动",
-      "note": "火星转移注入。",
-      "type": "nominal"
+      "note": "火星转移注入。"
     },
-    {
-      "met": 15,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "首次中途修正。",
-      "type": "nominal"
+      "note": "首次中途修正。"
     },
-    {
-      "met": 203,
-      "label": "进入下降着陆",
-      "note": "Sky-crane将探测器送至Jezero陨石坑 2021-02-18 — 古代河流三角洲遗址。",
-      "type": "nominal"
-    },
-    {
-      "met": 203.01,
-      "label": "着陆",
-      "note": "Perseverance在杰泽罗北京时间04:55（UTC 20:55）接触地面。",
-      "type": "nominal"
-    },
-    {
-      "met": 271,
-      "label": "机智号首次飞行",
-      "note": "首次在另一个星球上实现动力控制飞行——飞行持续39.1秒，飞行高度3 m。",
-      "type": "info"
-    },
-    {
-      "met": 1278,
-      "label": "机智号退役",
-      "note": "2024-01-18第72次飞行时旋翼受损；直升机停飞，改作为固定气象站和数据记录仪，储存相关数据供未来检索。",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur 上面级（Atlas V 541）",
-  "flight_events": [
-    {
-      "met": 40.6,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "巡航中途精修。"
     },
-    {
-      "met": 60,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "巡航中途精修。"
     },
-    {
-      "met": 140,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "接近阶段调整。"
     },
-    {
-      "met": 180,
+    "tcm-5": {
       "label": "TCM-5——EDL 前最后一次点火",
       "description": "收紧对耶泽罗撞击坑 EDL 椭圆的接近瞄准。"
+    },
+    "arrival": {
+      "label": "进入下降着陆",
+      "note": "Sky-crane将探测器送至Jezero陨石坑 2021-02-18 — 古代河流三角洲遗址。"
+    },
+    "edl-or-oi": {
+      "label": "着陆",
+      "note": "Perseverance在杰泽罗北京时间04:55（UTC 20:55）接触地面。"
+    },
+    "ingenuity-first-flight": {
+      "label": "机智号首次飞行",
+      "note": "首次在另一个星球上实现动力控制飞行——飞行持续39.1秒，飞行高度3 m。"
+    },
+    "ingenuity-retired": {
+      "label": "机智号退役",
+      "note": "2024-01-18第72次飞行时旋翼受损；直升机停飞，改作为固定气象站和数据记录仪，储存相关数据供未来检索。"
     }
-  ]
+  },
+  "vehicle_stage": "Centaur 上面级（Atlas V 541）"
 }

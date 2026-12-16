@@ -6,12 +6,37 @@
   "type": "UNCREWED LANDER + ROVER · FLOWN",
   "first": "Second Soviet lunar rover; longest off-world drive (~39 km) for over 40 years",
   "description": "Luna 21 delivered Lunokhod 2, the Soviet Union's second crewed-controlled lunar rover, to Le Monnier crater on the eastern edge of Mare Serenitatis in January 1973. The rover was driven from a control room in Crimea by a five-person team and traversed approximately 39 km over four lunar days — a record off-world distance that held until NASA's Opportunity rover passed it on Mars in 2014. Lunokhod 2 returned 80,000 television frames and 86 panoramas before dust contamination of its solar arrays ended operations.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Proton-K from Baikonur 1973-01-08.", "type": "nominal" },
-    { "met": 0.005, "label": "TLI", "note": "Trans-lunar injection on the Blok-D upper stage.", "type": "nominal" },
-    { "met": 4, "label": "TCM", "note": "Mid-course correction during cruise.", "type": "info" },
-    { "met": 7, "label": "LANDING", "note": "Soft landing in Le Monnier crater 1973-01-15. Lunokhod 2 rolled off ramps a few hours later.", "type": "nominal" },
-    { "met": 8, "label": "ROVER ACTIVE", "note": "Five-person ground crew in Crimea began driving operations. Total traverse: ~39 km.", "type": "nominal" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Proton-K from Baikonur 1973-01-08.",
+      "title": "Launch — Proton-K / Blok D",
+      "description": "Baikonur Cosmodrome, 1973-01-08. Luna 21 — carried Lunokhod 2, the second + final Soviet lunar rover."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "Trans-lunar injection on the Blok-D upper stage.",
+      "title": "Trans-lunar injection",
+      "description": "Blok D upper stage burn places Luna 21 on translunar trajectory."
+    },
+    "tcm": {
+      "label": "TCM",
+      "note": "Mid-course correction during cruise.",
+      "title": "Mid-course correction + lunar orbit insertion",
+      "description": "Approach burn + capture into 90 × 100 km lunar orbit."
+    },
+    "edl-or-oi": {
+      "label": "LANDING",
+      "note": "Soft landing in Le Monnier crater 1973-01-15. Lunokhod 2 rolled off ramps a few hours later.",
+      "title": "Lunar soft landing + Lunokhod 2 deployment — Le Monnier crater",
+      "description": "1973-01-15. Landed in Le Monnier crater (26.00°N, 30.41°E). Lunokhod 2 drove 39 km over 4 lunar days — the longest distance any extraterrestrial rover travelled until the Mars Opportunity rover broke the record in 2014."
+    },
+    "arrival": {
+      "label": "ROVER ACTIVE",
+      "note": "Five-person ground crew in Crimea began driving operations. Total traverse: ~39 km.",
+      "title": "Lunokhod 2 surface operations",
+      "description": "Mission ended 1973-05 when soil contamination on a thermal panel caused overheating. Lunokhod 1 (1970) and Lunokhod 2 (1973) remain the only Soviet lunar rovers; Lunokhod 1 predated Apollo’s Lunar Roving Vehicle (1971) by months, while Lunokhod 2 followed the first Apollo rover drive (Apollo 15, July 1971) by about a year and a half."
+    }
+  },
   "vehicle_stage": "Blok-D upper stage"
 }

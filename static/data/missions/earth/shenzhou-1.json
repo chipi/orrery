@@ -47,5 +47,39 @@
       "id": "jiuquan-slc-43",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "orbit",
+        "met_days": 0.006944,
+        "time_precision": "minute",
+        "source": "https://www.spacedaily.com/news/china-99n.html (separated and in orbit 10 min after liftoff)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "de-orbit",
+        "met_days": 0.8465,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Shenzhou_1 (reentry command 18:49 UTC 20 Nov)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "recovery",
+        "met_days": 0.882,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

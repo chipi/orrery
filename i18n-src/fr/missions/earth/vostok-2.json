@@ -10,30 +10,22 @@
   "type": "ORBITE TERRESTRE HABITÉE · RÉALISÉE",
   "first": "Première journée dans l'espace — 17 orbites en 25 heures",
   "description": "Vol de 17 orbites et 25 heures de Guerman Titov — deuxième humain dans l'espace et premier à y passer plus d'une journée. Lancé le 1961-08-06 à 06:00 UTC depuis Baïkonour ; à 25 ans et 10 mois, Titov est resté la personne la plus jeune jamais envoyée dans l'espace jusqu'en 2021 (Oliver Daemen, NS-16). Testa les réactions humaines à une microgravité prolongée — Titov rapporta le premier cas de mal de l'espace, dormit environ 8 heures en orbite et prit les premières photographies de la Terre avec un appareil tenu en main. La capsule atterrit près de Krasny Kout, oblast de Saratov, le 1961-08-07 à 07:18 UTC, après que Titov se fut éjecté pendant la descente. Le problème de séparation des sangles du module de service (identique à Vostok 1) se reproduisit.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Vostok-K depuis Baïkonour, site 1, 1961-08-06 06:00 UTC.",
-      "type": "nominal"
+      "note": "Vostok-K depuis Baïkonour, site 1, 1961-08-06 06:00 UTC."
     },
-    {
-      "met": 0.3958,
+    "sleep": {
       "label": "SOMMEIL",
-      "note": "Première période de sommeil dans l'espace (~8 heures).",
-      "type": "info"
+      "note": "Première période de sommeil dans l'espace (~8 heures)."
     },
-    {
-      "met": 0.5,
+    "earth-photos": {
       "label": "PHOTOS DE LA TERRE",
-      "note": "Titov a pris les premières photographies de la Terre à main levée depuis l'orbite.",
-      "type": "info"
+      "note": "Titov a pris les premières photographies de la Terre à main levée depuis l'orbite."
     },
-    {
-      "met": 1.0542,
+    "eject-land": {
       "label": "ÉJECTION + ATTERRISSAGE",
-      "note": "La capsule a été mise en désorbite ; Titov a été éjecté à ~7 km et a fait un parachutage vers Krasny Kut.",
-      "type": "nominal"
+      "note": "La capsule a été mise en désorbite ; Titov a été éjecté à ~7 km et a fait un parachutage vers Krasny Kut."
     }
-  ]
+  }
 }

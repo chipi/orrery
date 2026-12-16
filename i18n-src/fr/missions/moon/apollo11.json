@@ -12,61 +12,47 @@
   "type": "ATTERRISSEUR HABITÉ · RÉALISÉE",
   "first": "Premiers humains sur un autre corps céleste",
   "description": "La mission qui répondait à l'engagement pris par Kennedy en 1961 d'envoyer un homme sur la Lune d'ici la fin de la décennie. Armstrong et Aldrin ont passé 21 heures et 36 minutes sur la surface lunaire – 2,5 heures d'EVA, 21,55 kg d'échantillons et une seule plaque commémorative. Le rétroréflecteur laser installé à Mer de la Tranquillité reçoit encore aujourd'hui des impulsions mesurant la distance Terre-Lune avec une précision millimétrique. La mission a été suivie en direct par environ 600 millions de personnes, soit un cinquième de l'humanité à l'époque.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Saturn V (AS-506) depuis le Centre spatial Kennedy, LC-39A, 1969-07-16 13:32 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-506) depuis le Centre spatial Kennedy, LC-39A, 1969-07-16 13:32 UTC."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Allumage d'injection trans-lunaire – Le stade S-IVB propulse le CSM/LM vers la Lune.",
-      "type": "nominal"
+      "note": "Allumage d'injection trans-lunaire – Le stade S-IVB propulse le CSM/LM vers la Lune."
     },
-    {
-      "met": 3.13,
+    "loi": {
       "label": "Moi",
-      "note": "Insertion en orbite lunaire.",
-      "type": "nominal"
+      "note": "Insertion en orbite lunaire."
     },
-    {
-      "met": 4.25,
+    "touchdown": {
       "label": "ATTERRISSAGE",
-      "note": "Le module lunaire Eagle atterrit dans la mer de la Tranquillité le 20/07/1969 20:17:40 UTC. Armstrong : « Houston, ici la base de la Tranquillité. L'Eagle a atterri. »",
-      "type": "nominal"
+      "note": "Le module lunaire Eagle atterrit dans la mer de la Tranquillité le 20/07/1969 20:17:40 UTC. Armstrong : « Houston, ici la base de la Tranquillité. L'Eagle a atterri. »"
     },
-    {
-      "met": 4.56,
+    "first-step": {
       "label": "PREMIER PAS",
-      "note": "Armstrong marche sur la surface lunaire ; « un petit pas pour [un] homme ».",
-      "type": "info"
+      "note": "Armstrong marche sur la surface lunaire ; « un petit pas pour [un] homme »."
     },
-    {
-      "met": 5.18,
+    "ascent": {
       "label": "ASCENSION",
-      "note": "Eagle décolle après 21h 36m en surface.",
-      "type": "nominal"
+      "note": "Eagle décolle après 21h 36m en surface."
     },
-    {
-      "met": 8.13,
-      "label": "AMERRISSAGE",
-      "note": "CM Columbia ramène l'équipage dans l'océan Pacifique 1969-07-24.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Saturn V S-IVB (troisième étage)",
-  "flight_events": [
-    {
-      "met": 1.4,
-      "label": "MCC-2 — correction de trajectoire",
-      "description": "Retouche de trajectoire à mi-croisière. Le plan de mission prévoyait 4 MCC ; seule la MCC-2 a été nécessaire, car l'injection translunaire avait été assez précise pour que les trois autres soient annulées."
-    },
-    {
-      "met": 5.64,
+    "tei": {
       "label": "Injection transterrestre",
       "description": "1969-07-22. Allumage du moteur SPS pour quitter l'orbite lunaire. Il place Apollo 11 sur une trajectoire de retour vers la Terre."
+    },
+    "earth-return": {
+      "label": "AMERRISSAGE",
+      "note": "CM Columbia ramène l'équipage dans l'océan Pacifique 1969-07-24."
+    },
+    "tcm": {
+      "label": "MCC-2 — correction de trajectoire à mi-parcours",
+      "description": "Correction de trajectoire en milieu de croisière. La planification de la mission prévoyait 4 MCC ; seule la MCC-2 a été nécessaire, car l'injection translunaire (TLI) était suffisamment précise pour que les trois autres soient supprimées."
+    },
+    "descent-start": {
+      "label": "Descente motorisée du LM Eagle",
+      "description": "1969-07-20 20:05 UTC. Après le désaccostage de Columbia, Eagle entame la descente motorisée depuis une altitude de 15 km jusqu'à la surface. Les fameuses alarmes de programme 1201 et 1202 — dépassements de capacité de l'ordinateur de guidage — sont jugées « GO » par Steve Bales, âgé de 24 ans, au Mission Control. Armstrong reprend manuellement le pilotage pour éviter un champ de blocs rocheux, et se pose avec moins de 30 secondes de réserve de carburant."
     }
-  ]
+  },
+  "vehicle_stage": "Saturn V S-IVB (troisième étage)"
 }

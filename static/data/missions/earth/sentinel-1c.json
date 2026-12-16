@@ -60,22 +60,25 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch from Kourou",
-        "description": "5 December 2024 at 21:20 UTC (18:20 local), Vega C flight VV25, the rocket's return to flight after its December 2022 failure."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "separation",
         "met_days": 0.0722,
-        "type": "separation",
-        "label": "Sentinel-1C separates",
-        "description": "About 104 minutes after liftoff the satellite left the upper stage in a Sun-synchronous orbit at 693 km; ESA had first contact eight minutes later."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 2.375,
-        "type": "arrival",
-        "label": "First radar image",
-        "description": "57 hours after liftoff, Sentinel-1C imaged Svalbard; commissioning followed before routine operations."
+        "time_precision": "minute",
+        "kind": "arrival",
+        "severity": "nominal"
       }
     ]
   }

@@ -6,37 +6,27 @@
   "type": "FRACHTLANDER · GEPLANT",
   "first": "Erster Flug der Blue Moon-Mondlander-Architektur von Blue Origin",
   "description": "Der erste Fracht-Lander Blue Moon von Blue Origin, der im Rahmen des CLPS-Programms (Commercial Lunar Payload Services) der NASA in Auftrag gegeben wurde. Ein einstufiges Abstiegsfahrzeug mit dem kryogenen Triebwerk BE-7, das bis zu ca. 3 Tonnen Nutzlast auf die Mondoberfläche bringen soll. Startet auf der New Glenn von Blue Origin von Cape Canaveral aus, wird in einer niedrigen Erdumlaufbahn ausgesetzt und führt dann mit dem eigenen BE-7 die translunare Injektion, das Einschwenken in die Mondumlaufbahn sowie den angetriebenen Abstieg durch. Der Frachtflug Mark 1 geht dem bemannten Mark 2 voraus, den die NASA für bemannte Artemis-Landungen beauftragt hat – jetzt einer der beiden Kandidaten für den Lander von Artemis IV und späteren Missionen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START DER NEW GLENN",
-      "note": "Startet von Cape Canaveral LC-36; Die erste Stufe kehrt zur Erholung im unteren Bereich zurück.",
-      "type": "nominal"
+      "note": "Startet von Cape Canaveral LC-36; Die erste Stufe kehrt zur Erholung im unteren Bereich zurück."
     },
-    {
-      "met": 0.2,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Das eigene BE-7 des MK1 führt die translunare Injektionszündung durch; die New Glenn hat ihn in einer niedrigen Erdumlaufbahn ausgesetzt.",
-      "type": "nominal"
+      "note": "Das eigene BE-7 des MK1 führt die translunare Injektionszündung durch; die New Glenn hat ihn in einer niedrigen Erdumlaufbahn ausgesetzt."
     },
-    {
-      "met": 1.5,
+    "tcm": {
       "label": "TCM-1",
-      "note": "Erste Korrektur in der Mitte des Kurses.",
-      "type": "nominal"
+      "note": "Erste Korrektur in der Mitte des Kurses."
     },
-    {
-      "met": 4,
+    "arrival": {
       "label": "LOI",
-      "note": "Einschwenken in die Mondumlaufbahn mittels BE-7-Haupttriebwerk.",
-      "type": "nominal"
+      "note": "Einschwenken in die Mondumlaufbahn mittels BE-7-Haupttriebwerk."
     },
-    {
-      "met": 4.1,
+    "edl-or-oi": {
       "label": "ABSTIEG MIT TRIEBWERK",
-      "note": "BE-7 drosselte den Abstieg zur Mondoberfläche – erste Mondlandung von Blue Origin.",
-      "type": "info"
+      "note": "BE-7 drosselte den Abstieg zur Mondoberfläche – erste Mondlandung von Blue Origin."
     }
-  ],
+  },
   "vehicle_stage": "zweite Stufe der New Glenn (in eine niedrige Erdumlaufbahn)"
 }

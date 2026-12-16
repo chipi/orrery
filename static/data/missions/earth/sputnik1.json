@@ -42,5 +42,39 @@
       "id": "baikonur-1-5",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "orbit-insert",
+        "met_days": 0.00342,
+        "time_precision": "minute",
+        "source": "https://russianspaceweb.com/sputnik_mission.html (stage II cutoff 295.4 s, separation 314.5 s)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "transmitters-silent",
+        "met_days": 22,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Sputnik_1 (batteries ran out 26 Oct 1957)",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "re-entry",
+        "met_days": 92,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      }
+    ]
+  }
 }

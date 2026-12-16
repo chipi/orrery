@@ -80,34 +80,39 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch from Kourou",
-        "description": "10 December 1999 at 14:32 UTC, Ariane 5 flight 504."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "separation",
         "met_days": 0.0201,
-        "type": "separation",
-        "label": "XMM separates",
-        "description": "Twenty-nine minutes after liftoff, 826 km up, on an ellipse reaching 113,946 km."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-1",
         "met_days": 1.9,
-        "type": "phasing",
-        "label": "Raising the perigee",
-        "description": "On the first orbit two burns of 53 and 98 minutes raised the low point to 4,900 km; two more followed on the next orbits."
+        "time_precision": "day",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-2",
         "met_days": 6,
-        "type": "phasing",
-        "label": "Working orbit",
-        "description": "By 16 December it was on its working orbit: 7,000 by 114,000 km, 40 degrees, 48 hours."
+        "time_precision": "day",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-3",
         "met_days": 40,
-        "type": "phasing",
-        "label": "EPIC first views",
-        "description": "From 19 to 24 January 2000 its three EPIC X-ray cameras took turns at their first views of the sky."
+        "time_precision": "day",
+        "kind": "phasing",
+        "severity": "nominal"
       }
     ]
   }

@@ -6,53 +6,47 @@
   "type": "ORBITER · ATTIVA",
   "first": "Prima missione interplanetaria araba",
   "description": "La Emirates Mars Mission — Al Amal, «Hope» — è stata concepita nel 2014 per celebrare il 50º anniversario della federazione degli EAU nel 2021. Il team dell'MBRSC ha collaborato con l'Università del Colorado, l'Arizona State University e l'UC Berkeley per progettare e integrare il veicolo spaziale, ma l'ha costruito da sé. L'orbita scientifica (periodo di 55 ore, ~20.000 km × 43.000 km) copre tutte le longitudini e le ore del giorno, osservando fenomeni meteorologici che nessun altro orbiter di Marte è in grado di distinguere. La missione ha avuto successo al primo tentativo, rendendo gli EAU la quinta agenzia a Marte.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "H-IIA 202 da Tanegashima — Mitsubishi Heavy Industries ha fornito il lancio.",
-      "type": "nominal"
+      "note": "H-IIA 202 da Tanegashima — Mitsubishi Heavy Industries ha fornito il lancio."
     },
-    {
-      "met": 25,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Prima correzione di rotta.",
-      "type": "nominal"
+      "note": "Prima correzione di rotta."
     },
-    {
-      "met": 205,
-      "label": "INSERIMENTO IN ORBITA MARZIANA",
-      "note": "Accensione dei motori di 27 minuti inserisce Hope nell'orbita di Marte il 2021-02-09.",
-      "type": "nominal"
-    },
-    {
-      "met": 250,
-      "label": "ORBITA SCIENTIFICA",
-      "note": "Le manovre di rifinitura portano Hope nella sua orbita scientifica di 55 ore.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "secondo stadio dell'H-IIA",
-  "flight_events": [
-    {
-      "met": 41,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 71.75,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 100,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "Correzione della fase di avvicinamento."
     },
-    {
-      "met": 102.5,
+    "tcm-5": {
       "label": "TCM-5 — ultima prima dell'inserimento in orbita marziana",
       "description": "Affina il puntamento di avvicinamento per l'inserimento in orbita marziana."
+    },
+    "arrival": {
+      "label": "INSERIMENTO IN ORBITA MARZIANA",
+      "note": "Accensione dei motori di 27 minuti inserisce Hope nell'orbita di Marte il 2021-02-09."
+    },
+    "science-orbit": {
+      "label": "ORBITA SCIENTIFICA",
+      "note": "Le manovre di rifinitura portano Hope nella sua orbita scientifica di 55 ore."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione verso Marte",
+      "description": "Il secondo stadio dell'H-IIA trasporta Hope in un trasferimento di 7 mesi verso Marte."
+    },
+    "edl-or-oi": {
+      "label": "Inserimento in orbita attorno a Marte",
+      "description": "Un'accensione del motore principale della durata di 27 minuti, avvenuta il 9 febbraio 2021, ha catturato Hope in un'orbita di cattura iniziale di 40 ore; l'orbita scientifica di circa 20.000 × 43.000 km è stata raggiunta in seguito. Hope è la prima missione su Marte a studiare la bassa atmosfera del pianeta, il suo meteo e le tempeste di polvere da un'orbita d'alta quota di 55 ore: un punto di osservazione che integra le missioni scientifiche in orbita più bassa (MAVEN, TGO) con cui condivide il sistema marziano."
     }
-  ]
+  },
+  "vehicle_stage": "secondo stadio dell'H-IIA"
 }

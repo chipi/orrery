@@ -7,82 +7,63 @@
   "first": "13 jaar in baan om Saturnus — Huygens landde op 2005-01-14 op Titan (eerste zachte landing in het buitenste zonnestelsel)",
   "dispatch": "Cassini deed wat geen enkel ruimtevaartuig bij welke reuzenplaneet dan ook had gedaan: het stopte. Dertien jaar lang verbleef het bij Saturnus, en de ontdekkingen die het meest ertoe deden kwamen voort uit dat blijven — de geisers van Enceladus, waargenomen doordat de orbiter dichtbij genoeg en vaak genoeg vloog om een kleine maan zijn verborgen oceaan de ruimte in te zien spuiten. Het zette de Europese Huygens-sonde af op Titan, de enige landing ooit in het buitenste zonnestelsel, en bracht een wereld van methaanrivieren en -meren in kaart. Aan het eind, zonder brandstof, werd het opzettelijk Saturnus in gevlogen, zodat het nooit op de oceaanmanen zou kunnen vallen die het had gevonden en ze zou kunnen verontreinigen — een missie die eindigde met het beschermen van de plaatsen die het had ontdekt.",
   "description": "Gezamenlijke missie van NASA, ESA en ASI. Na zeven jaar reizen met zwaartekrachtsslingers bij Venus, Aarde en Jupiter ging Cassini op 01-07-2004 in een baan om Saturnus en werkte daar 13 jaar lang, met 294 omlopen en 162 nauwe maanflybys. Ze ontdekte de zuidpoolpluimen van Enceladus (actieve waterijs-geisers), bracht met radar de methaanmeren van Titan in kaart en bracht de zeshoekige poolstorm van Saturnus tot ontleding. De Grand Finale (april–september 2017) vlocht 22 omlopen door de opening tussen ringen en wolkentoppen, en eindigde met een gecontroleerde intrede in de atmosfeer om elke besmetting van Enceladus of Titan met aardse microben te voorkomen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Titan IVB / Centaur lanceert het gecombineerde Cassini-Huygens-geheel.",
-      "type": "nominal"
+      "note": "Titan IVB / Centaur lanceert het gecombineerde Cassini-Huygens-geheel."
     },
-    {
-      "met": 193,
+    "flyby-1": {
       "label": "VENUS-ZWAARTEKRACHTASSIST",
-      "note": "Eerste van vier zwaartekrachtassists die de energie opbouwen voor de aankomst bij Saturnus.",
-      "type": "nominal"
+      "note": "Eerste van vier zwaartekrachtassists die de energie opbouwen voor de aankomst bij Saturnus."
     },
-    {
-      "met": 2451,
-      "label": "SATURNUS-BAANINSERTIE",
-      "note": "Hoofdmotorontsteking brengt Cassini in Saturnus-baan, start van de 13-jarige tour.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Centaur-bovenste trap",
-  "flight_events": [
-    {
-      "met": 617,
+    "flyby-2": {
       "label": "Venus nr. 2 — zwaartekrachtassist",
       "description": "Tweede ontmoeting met Venus (1999-06-24), op 623 km hoogte, na een manoeuvre in de diepe ruimte die de baan omvormde. Samen schuiven de twee Venus-assists het aphelium voorbij de aarde en bereiden ze de derde assist 55 dagen later voor."
     },
-    {
-      "met": 672,
+    "flyby-3": {
       "label": "Aarde — zwaartekrachtassist",
       "description": "1.171 km boven de zuidelijke Stille Oceaan (1999-08-18) — de dichtste planeetflyby tot dan toe van een naar buiten vliegende interplanetaire missie. De baan heeft nu genoeg energie om die van Jupiter te kruisen, waar de laatste assist naar Saturnus leidt."
     },
-    {
-      "met": 1172,
+    "flyby-4": {
       "label": "Jupiter — zwaartekrachtassist",
       "description": "9,85 miljoen km van Jupiter op 2000-12-30, met een gelijktijdige gezamenlijke waarneming met Galileo (in een baan om Jupiter). De zwaartekracht van Jupiter levert de laatste 2,5 km/s voor een Hohmann-achtige overdracht naar Saturnus, dat 3,6 jaar later wordt bereikt."
     },
-    {
-      "met": 2431.4514,
+    "flyby-5": {
       "label": "Phoebe — flyby",
       "description": "2004-06-11, 2.068 km van de kleine buitenmaan van Saturnus, 19 dagen vóór de baaninsertie."
     },
-    {
-      "met": 2627.7201,
+    "edl-or-oi": {
+      "label": "SATURNUS-BAANINSERTIE",
+      "note": "Hoofdmotorontsteking brengt Cassini in Saturnus-baan, start van de 13-jarige tour."
+    },
+    "milestone-1": {
       "label": "Huygens losgelaten",
       "description": "2004-12-25, 02:00 UTC. Cassini liet de Huygens-sonde van de ESA los voor zijn 20 dagen durende vrije vlucht naar Titan."
     },
-    {
-      "met": 2648.1217,
+    "milestone-2": {
       "label": "Huygens landt op Titan",
       "description": "2005-01-14. Na 2 h 27 min onder zijn parachutes raakte Huygens de grond van Titan: de eerste landing in het buitenste zonnestelsel. Hij bleef nog ongeveer 70 minuten vanaf het oppervlak zenden."
     },
-    {
-      "met": 2829.4667,
+    "flyby-6": {
       "label": "Enceladus — de pluim",
       "description": "2005-07-14, 166 km. Cassini vond een wolk waterdamp boven de zuidpool van Enceladus, gevoed door relatief warme breuken in de korst."
     },
-    {
-      "met": 3201.6542,
+    "flyby-7": {
       "label": "Titan — meren",
       "description": "2006-07-22, 950 km. De radar van Cassini vond meren op Titan, sommige slechts ongeveer 1 km breed."
     },
-    {
-      "met": 7133.0139,
+    "flyby-8": {
       "label": "Grand Finale — de eerste duik binnen de ringen",
       "description": "2017-04-26. De eerste van 22 duiken door de kloof tussen Saturnus en zijn binnenste ring, een prestatie die nog nooit eerder door een ruimtesonde was geprobeerd."
     },
-    {
-      "met": 7271.4312,
+    "flyby-9": {
       "label": "Titan — de laatste flyby",
       "description": "2017-09-11, ongeveer 120.000 km. De 'afscheidskus': de zwaartekracht van Titan boog het pad van Cassini af naar Saturnus."
     },
-    {
-      "met": 7275.0757,
+    "milestone-3": {
       "label": "In Saturnus — einde van de missie",
       "description": "2017-09-15. Cassini dook in de atmosfeer van Saturnus en zond gegevens tot het signaal verloren ging, zodat hij Titan of Enceladus nooit kon besmetten."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-bovenste trap"
 }

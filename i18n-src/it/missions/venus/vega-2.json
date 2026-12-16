@@ -6,24 +6,18 @@
   "type": "SORVOLO + LANDER + PALLONE · COMPLETATA",
   "first": "Prima analisi chimica di un suolo di tipo altopiano venusiano (Aphrodite Terra, 1985); l'incontro con Halley in coppia con Vega 1 fornì a Giotto i dati per calcolare la sua traiettoria di puntamento",
   "description": "Gemello di Vega 1, lanciato 6 giorni dopo (1984-12-21) per ridondanza e per formare con esso una coppia di sonde destinate a Halley. Il modulo di discesa di Vega 2 si è posato il 1985-06-15 su Rusalka Planitia, sul fianco settentrionale di Aphrodite Terra, e ha usato la spettrometria XRF per individuare materiale di anortosite-norite-troctolite — la prima analisi chimica della crosta venusiana di tipo altopiano (la composizione assomiglia agli altopiani lunari, anche se il sito di atterraggio è una pianura). Il suo pallone ha funzionato in modo identico a quello di Vega 1, andando alla deriva nell'emisfero opposto a ~240 km/h. Il bus ha sorvolato la cometa 1P/Halley a 8030 km il 1986-03-09. Insieme, i due bus Vega hanno restituito le prime immagini ravvicinate di un nucleo cometario e hanno affinato la determinazione della posizione che ha permesso a Giotto di tentare un sorvolo a 596 km cinque giorni dopo.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Il Proton-K / D-1 lancia Vega 2 da Bajkonur 6 giorni dopo Vega 1.",
-      "type": "nominal"
+      "note": "Il Proton-K / D-1 lancia Vega 2 da Bajkonur 6 giorni dopo Vega 1."
     },
-    {
-      "met": 176,
+    "flyby-1": {
       "label": "INCONTRO CON VENERE",
-      "note": "Il modulo di discesa si posa su Aphrodite Terra (Rusalka Planitia) + restituisce la prima analisi chimica della crosta venusiana di tipo altopiano.",
-      "type": "nominal"
+      "note": "Il modulo di discesa si posa su Aphrodite Terra (Rusalka Planitia) + restituisce la prima analisi chimica della crosta venusiana di tipo altopiano."
     },
-    {
-      "met": 443,
+    "flyby-2": {
       "label": "SORVOLO DI HALLEY",
-      "note": "Avvicinamento minimo alla cometa 1P/Halley a 8030 km — rilevamento di posizione abbinato per Giotto.",
-      "type": "nominal"
+      "note": "Avvicinamento minimo alla cometa 1P/Halley a 8030 km — rilevamento di posizione abbinato per Giotto."
     }
-  ]
+  }
 }

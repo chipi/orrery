@@ -6,59 +6,51 @@
   "type": "RETORNO DE MUESTRAS DE FOBOS · ACTIVA",
   "first": "Primer retorno de muestras de una luna marciana",
   "description": "Martian Moons eXploration es el plan de la JAXA para aterrizar en Fobos, recoger ~10 g de regolito y traerlo a casa. Las muestras pueden zanjar una pregunta debatida durante décadas: ¿son Fobos y Deimos asteroides capturados, o fragmentos de un impacto antiguo en Marte? La misión también incluye un róver germano-francés para movilidad en la superficie de Fobos — un modelo de operaciones completamente distinto al de cualquiera de las misiones Hayabusa en Itokawa o Ryugu. Los retrasos del cohete H3 de la JAXA llevaron el lanzamiento de 2024 a 2026; MMX despegó el 19 de octubre de 2026 y debe entrar en órbita de Marte en agosto de 2027.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Vuelo 10 del H3 desde Tanegashima, 19 de octubre de 2026: el primer H3 que envía una sonda a otro planeta.",
-      "type": "nominal"
+      "note": "Vuelo 10 del H3 desde Tanegashima, 19 de octubre de 2026: el primer H3 que envía una sonda a otro planeta."
     },
-    {
-      "met": 286,
-      "label": "INSERCIÓN ORBITAL EN MARTE",
-      "note": "Captura en órbita marciana; transferencia a cuasi-órbita de Fobos durante los meses siguientes.",
-      "type": "nominal"
-    },
-    {
-      "met": 986,
-      "label": "DESPLIEGUE DEL RÓVER",
-      "note": "Un róver del DLR/CNES (~25 kg) se libera sobre la superficie de Fobos para estudios in situ.",
-      "type": "info"
-    },
-    {
-      "met": 1351,
-      "label": "MUESTRA DE FOBOS",
-      "note": "MMX se posa en Fobos; se recogen ~10 g de regolito.",
-      "type": "info"
-    },
-    {
-      "met": 1716,
-      "label": "RETORNO A LA TIERRA",
-      "note": "La cápsula de reentrada con la muestra llega a la Tierra ~2031.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "segunda etapa del H3-24L",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Primer encendido de limpieza tras la inyección hacia Marte."
     },
-    {
-      "met": 150,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Ajuste a mitad del crucero."
     },
-    {
-      "met": 250,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Ajuste a mitad del crucero."
     },
-    {
-      "met": 275,
+    "tcm-4": {
       "label": "TCM-4 — última antes de la inserción en órbita de Marte",
       "description": "Puntería final de aproximación."
+    },
+    "arrival": {
+      "label": "INSERCIÓN ORBITAL EN MARTE",
+      "note": "Captura en órbita marciana; transferencia a cuasi-órbita de Fobos durante los meses siguientes."
+    },
+    "rover-deploy": {
+      "label": "DESPLIEGUE DEL RÓVER",
+      "note": "Un róver del DLR/CNES (~25 kg) se libera sobre la superficie de Fobos para estudios in situ."
+    },
+    "phobos-sample": {
+      "label": "MUESTRA DE FOBOS",
+      "note": "MMX se posa en Fobos; se recogen ~10 g de regolito."
+    },
+    "earth-return": {
+      "label": "RETORNO A LA TIERRA",
+      "note": "La cápsula de reentrada con la muestra llega a la Tierra ~2031."
+    },
+    "tli-or-tmi": {
+      "label": "Inyección transmarciana",
+      "description": "La etapa superior H3 puso a MMX en su trayectoria de transferencia a Marte; JAXA confirmó la separación 71 minutos y 13 segundos después del lanzamiento."
+    },
+    "edl-or-oi": {
+      "label": "Recogida de muestras de Fobos",
+      "description": "Previsto para 2030, después de que el róver Idefix aterrice en 2029. MMX descenderá a la superficie de Fobos, recogerá ≥10 g de regolito con sus muestreadores de perforación y neumático, y volverá a despegar. Las muestras regresarán a la Tierra en 2031: serán el primer material procedente de una luna de Marte, y se espera que ayuden a determinar si Fobos es un asteroide capturado o los restos de un gran impacto contra Marte."
     }
-  ]
+  },
+  "vehicle_stage": "segunda etapa del H3-24L"
 }

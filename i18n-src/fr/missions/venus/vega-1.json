@@ -6,24 +6,18 @@
   "type": "SURVOL + ATTERRISSEUR + BALLON · RÉALISÉE",
   "first": "Premier aérostat-ballon jamais déployé dans l'atmosphère d'une autre planète (Vénus, 1985) ; premier engin spatial à avoir visité une planète et une comète",
   "description": "Navire amiral soviétique de l'armada de Halley. Vega 1 lancé le 1984-12-15 avec un atterrisseur de la lignée Venera ainsi qu'un ballon hélium de premier type, construit par le CNES avec l'IKI, qui dériva dans la couche nuageuse de Vénus à 54 km d'altitude pendant 46,5 heures en transmettant des données de vent et de température via un réseau radio mondial de 20 stations. Après avoir largué son module de descente, l'engin utilisa l'assistance gravitationnelle de Vénus pour se rediriger vers la comète 1P/Halley, réalisant une distance minimale de 8890 km le 1986-03-06 — les premières images d'un noyau cométaire, et la détermination de position que l'ESA utilisa avec Giotto pour naviguer son propre survol de Halley beaucoup plus rapproché 8 jours plus tard.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Proton-K / D-1 décolle de Baïkonour avec Vega 1.",
-      "type": "nominal"
+      "note": "Proton-K / D-1 décolle de Baïkonour avec Vega 1."
     },
-    {
-      "met": 178,
+    "flyby-1": {
       "label": "RENCONTRE VÉNUS",
-      "note": "Le module de descente se sépare + se pose ; le ballon se déploie à 54 km d'altitude pendant 46,5 heures.",
-      "type": "nominal"
+      "note": "Le module de descente se sépare + se pose ; le ballon se déploie à 54 km d'altitude pendant 46,5 heures."
     },
-    {
-      "met": 446,
+    "flyby-2": {
       "label": "SURVOL HALLEY",
-      "note": "Approche minimale de la comète 1P/Halley à 8890 km — première observation d'un noyau cométaire.",
-      "type": "nominal"
+      "note": "Approche minimale de la comète 1P/Halley à 8890 km — première observation d'un noyau cométaire."
     }
-  ]
+  }
 }

@@ -10,30 +10,22 @@
   "type": "유인 준궤도 · 비행 완료",
   "first": "미국인 최초의 우주비행",
   "description": "앨런 셰퍼드의 15분간 준궤도 비행 — 미국인 최초로 우주에 진입했으며, 유리 가가린의 Vostok 1 궤도 비행으로부터 23일 후. 원지점 187 km, 재진입 시 최대 가속도 11.6 g, 상승 중 최대 6.3 g, 최대 동압 약 28 kPa. 캡슐 Freedom 7은 대서양 487 km 해상에 착수. 셰퍼드는 원지점에서 '정말 아름다운 광경이다'라고 말한 것으로 전해진다. Mercury-Redstone 발사체가 궤도 속도에 도달할 수 없어 준궤도 비행으로 진행되었고, 이후의 궤도 비행 미션에서는 더 강력한 Atlas LV-3B가 사용되었다. 캡슐 Freedom 7은 Washington DC의 Smithsonian National Air and Space Museum에 전시되어 있다.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "발사",
-      "note": "케이프 커내버럴 LC-5에서 Mercury-Redstone 3 (MR-3) 발사, 1961-05-05 14:34 UTC.",
-      "type": "nominal"
+      "note": "케이프 커내버럴 LC-5에서 Mercury-Redstone 3 (MR-3) 발사, 1961-05-05 14:34 UTC."
     },
-    {
-      "met": 0.0028,
+    "periscope": {
       "label": "잠망경",
-      "note": "잠망경을 보는 셰퍼드: \"정말 아름다운 광경이다.\" 플로리다 동해안 위의 구름, 오키초비 호를 보고하고 앤드로스 섬을 식별한다.",
-      "type": "info"
+      "note": "잠망경을 보는 셰퍼드: \"정말 아름다운 광경이다.\" 플로리다 동해안 위의 구름, 오키초비 호를 보고하고 앤드로스 섬을 식별한다."
     },
-    {
-      "met": 0.0035,
+    "apogee": {
       "label": "원지점",
-      "note": "원지점 187 km. 약 5분간 무중력.",
-      "type": "info"
+      "note": "원지점 187 km. 약 5분간 무중력."
     },
-    {
-      "met": 0.0107,
+    "splashdown": {
       "label": "착수",
-      "note": "캡슐이 487 km 떨어진 대서양에 착수. USS Lake Champlain이 회수.",
-      "type": "nominal"
+      "note": "캡슐이 487 km 떨어진 대서양에 착수. USS Lake Champlain이 회수."
     }
-  ]
+  }
 }

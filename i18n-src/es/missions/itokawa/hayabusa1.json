@@ -6,55 +6,47 @@
   "type": "RETORNO DE MUESTRAS · REALIZADA",
   "first": "Primer retorno de muestras de asteroide a la Tierra (~1500 granos de polvo de Itokawa, menos de un miligramo en total)",
   "description": "El Hayabusa de JAXA (halcón en japonés) realizó el rescate de misión más heroico de la historia de la astronáutica. Lanzado el 2003-05-09 con un M-V-5 y cuatro propulsores iónicos μ10 — los primeros motores iónicos de descarga por microondas que han volado. Llegó al asteroide cercano a la Tierra 25143 Itokawa el 2005-09-12 — un montículo de escombros de 540×270×210 m. Dos contactos con la superficie (2005-11-20 y 25), ambos con fallos en los proyectiles de recolección de muestras, aunque el regolito fue desplazado hacia la campana de recolección de todas formas. Luego, una fuga de hidracina incapacitó el control de actitud, dos de sus tres ruedas de reacción fallaron, la comunicación se perdió durante siete semanas y la ventana de retorno a la Tierra se retrasó tres años. Los ingenieros ensamblaron un único motor iónico funcional a partir de las mitades supervivientes de dos motores dañados y devolvieron Hayabusa a la Tierra. La cápsula de muestras recuperada en Woomera AUS el 2010-06-13 contenía ~1500 granos de polvo de Itokawa (menos de un miligramo en total) — confirmando la composición tipo S del asteroide y su estructura de montículo de escombros, y demostrando que el retorno de muestras de asteroides era posible.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "M-V-5 desde el Centro Espacial de Uchinoura.",
-      "type": "nominal"
+      "note": "M-V-5 desde el Centro Espacial de Uchinoura."
     },
-    {
-      "met": 376,
+    "flyby": {
       "label": "ASISTENCIA GRAVITATORIA TERRESTRE",
-      "note": "2004-05-19.",
-      "type": "info"
+      "note": "2004-05-19."
     },
-    {
-      "met": 857,
+    "arrival": {
       "label": "LLEGADA A ITOKAWA",
-      "note": "2005-09-12. Mantenimiento de posición en la «posición de puerta» (gate) a 20 km.",
-      "type": "info"
+      "note": "2005-09-12. Mantenimiento de posición en la «posición de puerta» (gate) a 20 km."
     },
-    {
-      "met": 925.67,
+    "edl-or-oi": {
       "label": "CONTACTOS CON LA SUPERFICIE",
-      "note": "Dos contactos con la superficie el 2005-11-20 y 25. Los proyectiles de recolección de muestras no se disparan por comando.",
-      "type": "warning"
+      "note": "Dos contactos con la superficie el 2005-11-20 y 25. Los proyectiles de recolección de muestras no se disparan por comando."
     },
-    {
-      "met": 944,
+    "anomaly": {
       "label": "INTENTO DE RECUPERACIÓN",
-      "note": "Fuga de hidracina, 2 ruedas de reacción inactivas, comunicación perdida 7 semanas.",
-      "type": "warning"
+      "note": "Fuga de hidracina, 2 ruedas de reacción inactivas, comunicación perdida 7 semanas."
     },
-    {
-      "met": 1447,
+    "tli-or-tmi-2": {
       "label": "COMIENZA EL CRUCERO DE REGRESO",
-      "note": "2007-04-25. Hayabusa inicia su crucero de regreso a pleno con motores iónicos, orientada por su última rueda de reacción, chorros de gas frío de xenón y la presión de la luz solar; la llegada a la Tierra se retrasa de 2007 a 2010.",
-      "type": "nominal"
+      "note": "2007-04-25. Hayabusa inicia su crucero de regreso a pleno con motores iónicos, orientada por su última rueda de reacción, chorros de gas frío de xenón y la presión de la luz solar; la llegada a la Tierra se retrasa de 2007 a 2010."
     },
-    {
-      "met": 1900,
+    "tcm": {
       "label": "MOTOR IÓNICO FRANKENSTEIN",
-      "note": "Un motor funcional ensamblado a partir de las mitades supervivientes de dos motores dañados.",
-      "type": "info"
+      "note": "Un motor funcional ensamblado a partir de las mitades supervivientes de dos motores dañados."
     },
-    {
-      "met": 2592,
+    "earth-return": {
       "label": "RETORNO DE MUESTRAS",
-      "note": "2010-06-13. ~1500 granos de polvo de Itokawa (menos de un miligramo en total) recuperados en Woomera. Primer retorno de muestras de asteroide.",
-      "type": "info"
+      "note": "2010-06-13. ~1500 granos de polvo de Itokawa (menos de un miligramo en total) recuperados en Woomera. Primer retorno de muestras de asteroide."
+    },
+    "tli-or-tmi-1": {
+      "label": "Inyección trans-asteroidal",
+      "description": "La cuarta etapa del M-V-5 sitúa a Hayabusa en una trayectoria heliocéntrica hacia el asteroide Itokawa."
+    },
+    "descent-start": {
+      "label": "Descenso y toma de contacto en Itokawa",
+      "description": "2005-11-19 21:10 UTC (06:10 JST, 20 nov). Hayabusa cae en caída libre los últimos metros tras soltar el marcador de objetivo a 54 m y toca Itokawa a unos 10 cm/s, rebota dos veces y permanece posada sobre la superficie durante unos 30 minutos; el proyectil del muestreador no llegó a dispararse."
     }
-  ],
+  },
   "vehicle_stage": "cuarta etapa del M-V-5 (KM-V2)"
 }

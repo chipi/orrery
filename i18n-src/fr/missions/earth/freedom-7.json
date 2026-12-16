@@ -10,30 +10,22 @@
   "type": "HABITÉ SUBORBITAL · RÉALISÉE",
   "first": "Premier Américain dans l'espace",
   "description": "Le vol suborbital de 15 minutes d'Alan Shepard — premier Américain dans l'espace, 23 jours après le vol orbital Vostok 1 de Youri Gagarine. Apogée 187 km ; g maximal 11,6 g lors de la rentrée ; pic de 6,3 g à la montée ; pression dynamique maximale d'environ 28 kPa. La capsule Freedom 7 s'est posée en douceur à 487 km en aval dans l'Atlantique. Shepard aurait déclaré « Quelle belle vue » à l'apogée. Le vol était suborbital car le lanceur Mercury-Redstone ne pouvait pas atteindre la vitesse orbitale ; les missions Mercury orbitales suivantes ont utilisé l'Atlas LV-3B plus puissant. La capsule Freedom 7 est exposée au Smithsonian National Air and Space Museum, Washington DC.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Mercury-Redstone 3 (MR-3) depuis Cap Canaveral LC-5, 1961-05-05 14:34 UTC.",
-      "type": "nominal"
+      "note": "Mercury-Redstone 3 (MR-3) depuis Cap Canaveral LC-5, 1961-05-05 14:34 UTC."
     },
-    {
-      "met": 0.0028,
+    "periscope": {
       "label": "PÉRISCOPE",
-      "note": "Shepard au périscope : « Quelle vue magnifique. » Des nuages sur la côte est de la Floride ; il signale le lac Okeechobee et identifie l'île d'Andros.",
-      "type": "info"
+      "note": "Shepard au périscope : « Quelle vue magnifique. » Des nuages sur la côte est de la Floride ; il signale le lac Okeechobee et identifie l'île d'Andros."
     },
-    {
-      "met": 0.0035,
+    "apogee": {
       "label": "APOGÉE",
-      "note": "Apogée de 187 km ; apesanteur pendant ~5 min.",
-      "type": "info"
+      "note": "Apogée de 187 km ; apesanteur pendant ~5 min."
     },
-    {
-      "met": 0.0107,
+    "splashdown": {
       "label": "AMERRISSAGE",
-      "note": "La capsule a amerri à 487 km en aval, dans l'océan Atlantique. Récupération par l'USS Lake Champlain.",
-      "type": "nominal"
+      "note": "La capsule a amerri à 487 km en aval, dans l'océan Atlantique. Récupération par l'USS Lake Champlain."
     }
-  ]
+  }
 }

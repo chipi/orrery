@@ -6,80 +6,59 @@
   "type": "ATTERRISSEUR · ROVER · RÉALISÉE",
   "first": "Premier alunissage en douceur près du pôle sud lunaire",
   "description": "Suite à la perte de l'atterrisseur Vikram de Chandrayaan-2 en 2019, la troisième mission lunaire de l'ISRO a été délibérément prudente — centrée sur l'atterrisseur plutôt que de transporter un orbiteur. Vikram s'est posé à 69,4° S de latitude, le plus près qu'un engin spatial se soit approché d'un pôle lunaire jusque-là (IM-2 s'est posé plus près en 2025). Le rover Pragyan a réalisé la première mesure in situ de soufre près du pôle sud lunaire, ainsi que des mesures thermiques in-situ. L'Inde est devenue la quatrième nation à alunir en douceur sur la Lune, s'approchant d'un pôle lunaire plus près qu'aucun engin spatial avant elle — une région où l'exploitation minière de glace d'eau pourrait devenir possible à l'avenir.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "LVM3 M4 (anciennement GSLV Mk III) depuis Sriharikota.",
-      "type": "nominal"
+      "note": "LVM3 M4 (anciennement GSLV Mk III) depuis Sriharikota."
     },
-    {
-      "met": 22.2,
-      "label": "LOI",
-      "note": "Insertion en orbite lunaire (plusieurs allumages d'orbite terrestre et lunaire utilisés).",
-      "type": "nominal"
-    },
-    {
-      "met": 34,
-      "label": "SÉPARATION DE L'ATTERRISSEUR",
-      "note": "L'atterrisseur Vikram se sépare du module de propulsion.",
-      "type": "nominal"
-    },
-    {
-      "met": 40,
-      "label": "ALUNISSAGE",
-      "note": "Vikram se pose à Statio Shiv Shakti près du pôle sud 2023-08-23 12:33 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 40.5,
-      "label": "PRAGYAN DÉPLOYÉ",
-      "note": "Le rover descend la rampe et entame ses recherches scientifiques en surface.",
-      "type": "info"
-    },
-    {
-      "met": 53,
-      "label": "NUIT LUNAIRE",
-      "note": "L'atterrisseur et le rover sont mis en hibernation alors que la nuit lunaire commence.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "étage supérieur cryogénique C25 du LVM3",
-  "flight_events": [
-    {
-      "met": 17.8,
+    "tli-or-tmi": {
       "label": "Injection translunaire",
       "description": "Dernier allumage au périgée après 18 jours de relèvement progressif de l'orbite terrestre — le même transfert lunaire peu coûteux que l'ISRO utilise depuis Chandrayaan-1."
     },
-    {
-      "met": 23.35,
+    "arrival": {
+      "label": "LOI",
+      "note": "Insertion en orbite lunaire (plusieurs allumages d'orbite terrestre et lunaire utilisés)."
+    },
+    "phasing-1": {
       "label": "Réduction de l'orbite lunaire n° 1",
       "description": "2023-08-06. Premier allumage après la capture lunaire : l'orbite descend à 170 × 4 313 km."
     },
-    {
-      "met": 26.2,
+    "phasing-2": {
       "label": "Réduction de l'orbite lunaire n° 2",
       "description": "2023-08-09. Deuxième allumage, qui abaisse l'orbite vers une orbite presque circulaire."
     },
-    {
-      "met": 31.2,
+    "phasing-3": {
       "label": "Réduction de l'orbite lunaire n° 3",
       "description": "2023-08-14. Troisième allumage de réduction."
     },
-    {
-      "met": 33.1,
+    "phasing-4": {
       "label": "Réduction de l'orbite lunaire n° 4",
       "description": "2023-08-16. Dernier allumage de réduction : une orbite presque circulaire de 153 × 163 km."
     },
-    {
-      "met": 35,
+    "separation": {
+      "label": "SÉPARATION DE L'ATTERRISSEUR",
+      "note": "L'atterrisseur Vikram se sépare du module de propulsion."
+    },
+    "phasing-5": {
       "label": "Freinage de l'atterrisseur n° 1",
       "description": "2023-08-18. Le premier freinage de Vikram abaisse son orbite à 113 × 157 km."
     },
-    {
-      "met": 36.5,
+    "phasing-6": {
       "label": "Freinage de l'atterrisseur n° 2",
       "description": "Le deuxième freinage place Vikram sur l'orbite basse de descente, prêt pour la tentative d'alunissage."
+    },
+    "edl-or-oi": {
+      "label": "ALUNISSAGE",
+      "note": "Vikram se pose à Statio Shiv Shakti près du pôle sud 2023-08-23 12:33 UTC."
+    },
+    "pragyan-deployed": {
+      "label": "PRAGYAN DÉPLOYÉ",
+      "note": "Le rover descend la rampe et entame ses recherches scientifiques en surface."
+    },
+    "lunar-night": {
+      "label": "NUIT LUNAIRE",
+      "note": "L'atterrisseur et le rover sont mis en hibernation alors que la nuit lunaire commence."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur cryogénique C25 du LVM3"
 }

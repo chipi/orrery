@@ -6,14 +6,64 @@
   "type": "LANDER · FLOWN",
   "first": "First confirmation of water ice in the Martian arctic regolith; first soft propulsive Mars landing since Viking 2",
   "description": "Phoenix was salvaged from the cancelled Mars Surveyor 2001 program — flight hardware in storage for six years, reassembled and retargeted to the Martian north polar plains. The name was chosen literally. Landed 2008-05-25 at 68.22°N, 234.25°E on Vastitas Borealis, further north than any prior surface mission. Within three weeks the robotic arm scraped through topsoil and exposed bright white ice that visibly sublimated on camera over four sols — direct confirmation of subsurface water ice in the Martian arctic. Detected perchlorates in the regolith and observed snow falling from clouds. Mission ended 2008-11-02 as solar power fell below operational threshold at the onset of Mars winter; the lander was never expected to survive the polar night.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Delta II 7925-9.5 from Cape Canaveral LC-17A.", "type": "nominal" },
-    { "met": 7, "label": "TCM-1", "note": "First mid-course correction.", "type": "nominal" },
-    { "met": 294, "label": "TCM-6", "note": "Final pre-EDL trim 21 hours before entry.", "type": "nominal" },
-    { "met": 295, "label": "EDL", "note": "Aeroshell, supersonic parachute, twelve hydrazine retro-rockets — Viking-style propulsive descent.", "type": "info" },
-    { "met": 295.01, "label": "TOUCHDOWN", "note": "Soft landing at 68.22°N, 234.25°E — northernmost Mars surface mission.", "type": "info" },
-    { "met": 315, "label": "ICE EXPOSED", "note": "Arm scrapes through topsoil. Bright white ice sublimates on camera over 4 sols.", "type": "info" },
-    { "met": 458, "label": "MISSION END", "note": "2008-11-02. Mars winter; solar power below operations threshold.", "type": "warning" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Delta II 7925-9.5 from Cape Canaveral LC-17A.",
+      "title": "Launch — Delta II 7925",
+      "description": "Cape Canaveral LC-17A, 2007-08-04. Phoenix was salvaged from the cancelled Mars Surveyor 2001 lander program — flight hardware put in storage for six years, reassembled, retargeted to the Martian north polar plains. The name was chosen literally."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars injection",
+      "description": "PAM-D solid upper-stage burn places Phoenix on a 295-day Type-II transfer to Mars."
+    },
+    "tcm-1": {
+      "label": "TCM-1",
+      "note": "First mid-course correction.",
+      "description": "First post-TMI cleanup burn."
+    },
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-5": {
+      "label": "TCM-5",
+      "description": "Approach trim toward the Vastitas Borealis target ellipse."
+    },
+    "tcm-6": {
+      "label": "TCM-6",
+      "note": "Final pre-EDL trim 21 hours before entry.",
+      "title": "TCM-6 — final pre-EDL",
+      "description": "Last trim 21 hours before atmospheric entry."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Aeroshell, supersonic parachute, twelve hydrazine retro-rockets — Viking-style propulsive descent.",
+      "title": "Mars approach + cruise-stage separation",
+      "description": "2008-05-25. Cruise stage jettisoned 7 minutes before entry; backshell + heat shield + lander entered the atmosphere at 5.59 km/s — the first soft propulsive landing on Mars since Viking 2 in 1976."
+    },
+    "edl-or-oi": {
+      "label": "TOUCHDOWN",
+      "note": "Soft landing at 68.22°N, 234.25°E — northernmost Mars surface mission.",
+      "title": "Mars EDL — propulsive landing on Vastitas Borealis",
+      "description": "Viking-style EDL: aeroshell, supersonic parachute, then twelve hydrazine retrorockets that throttled the lander down to 2.4 m/s touchdown velocity at 68.22°N, 234.25°E — further north than any prior Mars surface mission. Within three weeks the robotic arm scraped through topsoil and exposed bright white ice that visibly sublimated on camera over four sols — the first direct confirmation of water ice in the Martian arctic regolith. Mission ended 2008-11-02 as solar power fell below operational threshold at the onset of Mars winter; it was never expected to survive the polar night."
+    },
+    "ice-exposed": {
+      "label": "ICE EXPOSED",
+      "note": "Arm scrapes through topsoil. Bright white ice sublimates on camera over 4 sols."
+    },
+    "mission-end": {
+      "label": "MISSION END",
+      "note": "2008-11-02. Mars winter; solar power below operations threshold."
+    }
+  },
   "vehicle_stage": "Star 48B PAM-D solid upper stage"
 }

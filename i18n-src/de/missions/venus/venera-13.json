@@ -6,18 +6,14 @@
   "type": "LANDER · GEFLOGEN",
   "first": "Längstes Überleben auf der Oberfläche aller Venus-Missionen (127 min); erste Farbpanoramen + erste Audiodaten von der Oberfläche eines anderen Planeten",
   "description": "Höhepunkt des sowjetischen Venera-Programms. Venera 13 startete am 1981-10-30 und landete am 1982-03-01 bei 7,5°S 303°E im Hochland Phoebe Regio. Oberflächenbedingungen bei der Landung: 457 °C, 89 atm, Schwefelsäure-Dunst. Der Lander überlebte 127 Minuten — etwa viermal so lange wie die ausgelegten 32 Minuten —, lieferte die ersten Farbpanoramen von der Oberfläche eines anderen Planeten, zeichnete mit einem Windmikrofon Töne auf und stellte mit seinem Bohrer und dem bordeigenen Röntgenfluoreszenzspektrometer fest, dass der Basalt am Landeplatz eine schwach differenzierte leucit-alkalische Zusammensetzung hatte. Das Schwesterraumschiff Venera 14 führte fünf Tage später an einem anderen Standort identische Operationen durch. Die Venera-Serie (1967–1983) ist bis heute das einzige erfolgreiche Oberflächenprogramm auf der Venus.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Proton-K / D-1 startet Venera 13 von Baikonur auf eine 122-tägige Reise.",
-      "type": "nominal"
+      "note": "Proton-K / D-1 startet Venera 13 von Baikonur auf eine 122-tägige Reise."
     },
-    {
-      "met": 122,
+    "edl-or-oi": {
       "label": "VENUS-LANDUNG",
-      "note": "Aufsetzen in Phoebe Regio bei 7,5°S 303°E; 127 Minuten Oberflächenbetrieb unter 457 °C / 89 atm.",
-      "type": "nominal"
+      "note": "Aufsetzen in Phoebe Regio bei 7,5°S 303°E; 127 Minuten Oberflächenbetrieb unter 457 °C / 89 atm."
     }
-  ]
+  }
 }

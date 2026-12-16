@@ -6,53 +6,43 @@
   "type": "LANDEGERÄT AUF DER MONDRÜCKSEITE · ROVER · AKTIV",
   "first": "Erste Weichlandung auf der Mondrückseite",
   "description": "Die Mondrückseite hat keine direkte Funkverbindung zur Erde. Um ein Raumschiff dort zu landen, startete China zunächst den Relaisflugkörper Queqiao in eine Halo-Umlaufbahn um den Erde-Mond-Lagrangepunkt L2 — einen Aussichtspunkt, von dem aus man gleichzeitig die Rückseite und die Erde sieht. Mit dieser Infrastruktur an Ort und Stelle wurde Chang'e 4 zum ersten Raumschiff, das eine Weichlandung auf der Rückseite absolvierte. Der Rover Yutu-2 ist seit Januar 2019 in Betrieb und hat bis 2024 etwa 1,6 km zurückgelegt, was ihn zum am längsten betriebenen Mondrover der Geschichte macht.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Long March 3B vom Weltraumbahnhof Xichang.",
-      "type": "nominal"
+      "note": "Long March 3B vom Weltraumbahnhof Xichang."
     },
-    {
-      "met": 5,
-      "label": "LOI",
-      "note": "Einschwenken in die Mondumlaufbahn.",
-      "type": "nominal"
-    },
-    {
-      "met": 27,
-      "label": "LANDUNG",
-      "note": "Landegerät berührt Von-Kármán-Krater am 03.01.2019 — erstes Raumfahrzeug auf der Rückseite. Alle Kommunikation über Queqiao-Relais beim Erde-Mond L2.",
-      "type": "nominal"
-    },
-    {
-      "met": 27.01,
-      "label": "YUTU-2 AUSGESETZT",
-      "note": "Rover rollt die Rampe hinab.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "dritte Stufe der Long March 3B",
-  "flight_events": [
-    {
-      "met": 1.19,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Erste Kurskorrektur."
     },
-    {
-      "met": 2.08,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 2.97,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 4.9,
+    "tcm-4": {
       "label": "MCC-4 — letzte vor dem Einschwenken in die Mondumlaufbahn",
       "description": "Letzte Anflugausrichtung vor dem Einschwenken in die Mondumlaufbahn."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Einschwenken in die Mondumlaufbahn."
+    },
+    "edl-or-oi": {
+      "label": "LANDUNG",
+      "note": "Landegerät berührt Von-Kármán-Krater am 03.01.2019 — erstes Raumfahrzeug auf der Rückseite. Alle Kommunikation über Queqiao-Relais beim Erde-Mond L2."
+    },
+    "yutu-2-deployed": {
+      "label": "YUTU-2 AUSGESETZT",
+      "note": "Rover rollt die Rampe hinab."
+    },
+    "tli-or-tmi": {
+      "label": "Mondtransferinjektion",
+      "description": "Die Zündung der dritten Stufe der Long March 3B/E bringt Chang'e 4 auf eine direkte Mondtransferflugbahn."
     }
-  ]
+  },
+  "vehicle_stage": "dritte Stufe der Long March 3B"
 }

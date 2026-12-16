@@ -6,59 +6,47 @@
   "type": "ORBITER · COMPLETATA",
   "first": "Prima missione asiatica su Marte; primo successo su Marte al primo tentativo",
   "description": "La Mars Orbiter Mission dell'ISRO è costata 74 milioni di dollari — meno del budget del film Gravity (100 milioni di dollari) e una frazione della MAVEN della NASA (671 milioni di dollari) che è arrivata due giorni prima. Costruito in 18 mesi come dimostratore tecnologico, Mangalyaan ha avuto successo in ogni obiettivo: iniezione trans-Marte, navigazione nello spazio profondo, inserimento in orbita marziana e 8 anni di ritorni scientifici. L'India è diventata la quarta agenzia spaziale su Marte e la prima a riuscire al primo tentativo.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "PSLV-XL (C25) da Sriharikota — un lanciatore relativamente piccolo, che richiedeva una sequenza di innalzamento dell'orbita.",
-      "type": "nominal"
+      "note": "PSLV-XL (C25) da Sriharikota — un lanciatore relativamente piccolo, che richiedeva una sequenza di innalzamento dell'orbita."
     },
-    {
-      "met": 1,
+    "perigee-burn-1": {
       "label": "ACCENSIONE PERIGEO 1",
-      "note": "La prima di sei accensioni di innalzamento dell'orbita terrestre prima dell'iniezione trans-Marte.",
-      "type": "nominal"
+      "note": "La prima di sei accensioni di innalzamento dell'orbita terrestre prima dell'iniezione trans-Marte."
     },
-    {
-      "met": 25.43,
+    "tli-or-tmi": {
       "label": "INIEZIONE TRANS-MARTE",
-      "note": "L'ultima accensione al perigeo pone il veicolo spaziale sulla traiettoria verso Marte.",
-      "type": "nominal"
+      "note": "L'ultima accensione al perigeo pone il veicolo spaziale sulla traiettoria verso Marte."
     },
-    {
-      "met": 324,
-      "label": "INSERIMENTO IN ORBITA MARZIANA",
-      "note": "Il Liquid Apogee Motor si accende dopo ~10 mesi di inattività — acceso per 24 minuti per inserirsi in orbita.",
-      "type": "nominal"
-    },
-    {
-      "met": 3300,
-      "label": "FINE MISSIONE",
-      "note": "Perdita di contatto 2022-04 dopo l'esaurimento del propellente e la scarica della batteria sotto il limite di sicurezza durante lunghe eclissi (ISRO).",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "quarto stadio PS4 del PSLV",
-  "flight_events": [
-    {
-      "met": 50,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Prima correzione di crociera dopo l'immissione verso Marte."
     },
-    {
-      "met": 97.62,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 150,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 250,
+    "tcm-4": {
       "label": "TCM-4 — ultima accensione prima dell'inserimento in orbita marziana",
       "description": "Puntamento finale di avvicinamento prima dell'inserimento in orbita marziana."
+    },
+    "arrival": {
+      "label": "INSERIMENTO IN ORBITA MARZIANA",
+      "note": "Il Liquid Apogee Motor si accende dopo ~10 mesi di inattività — acceso per 24 minuti per inserirsi in orbita."
+    },
+    "mission-end": {
+      "label": "FINE MISSIONE",
+      "note": "Perdita di contatto 2022-04 dopo l'esaurimento del propellente e la scarica della batteria sotto il limite di sicurezza durante lunghe eclissi (ISRO)."
+    },
+    "edl-or-oi": {
+      "label": "Inserimento in orbita marziana",
+      "description": "Un'accensione del motore principale della durata di 24 minuti ha immesso Mangalyaan in un'orbita altamente ellittica di 421,7 × 76.994 km. La missione era stata progettata per 6 mesi, ma ha operato per circa 8 anni attorno a Marte, prima che il contatto venisse perso nel 2022."
     }
-  ]
+  },
+  "vehicle_stage": "quarto stadio PS4 del PSLV"
 }

@@ -1,0 +1,200 @@
+[
+ {
+  "rel": "missions/bennu/osiris-rex.json",
+  "at": "events.tcm.description",
+  "old": "Eerste brandstap van de naderingsfase. Remt OSIRIS-REx af tot de heliocentrische snelheid van Bennu, voor het rendez-vous.",
+  "new": "Eerste ontsteking van de naderingsfase. Remt OSIRIS-REx af tot de heliocentrische snelheid van Bennu, voor het rendez-vous."
+ },
+ {
+  "rel": "missions/ceres/dawn.json",
+  "at": "events.arrival-1.description",
+  "old": "Ingevangen in een baan om Vesta op 2011-07-16 door voortdurende ionenstuwing — een chemische intredebrandstap was niet nodig, omdat de ionenstuwing de geleidelijke nadering verzorgde. Dawn bracht 14 maanden in een baan om Vesta door, bracht deze gedifferentieerde protoplaneet van 530 km doorsnede in kaart en bevestigde dat het inslagbekken Rheasilvia bij de zuidpool de bron is van de HED-meteorieten die de aarde bereiken.",
+  "new": "Ingevangen in een baan om Vesta op 2011-07-16 door voortdurende ionenstuwing — een chemische baaninsertie-ontsteking was niet nodig, omdat de ionenstuwing de geleidelijke nadering verzorgde. Dawn bracht 14 maanden in een baan om Vesta door, bracht deze gedifferentieerde protoplaneet van 530 km doorsnede in kaart en bevestigde dat het inslagbekken Rheasilvia bij de zuidpool de bron is van de HED-meteorieten die de aarde bereiken."
+ },
+ {
+  "rel": "missions/mars/curiosity.json",
+  "at": "events.tcm-2.description",
+  "old": "Verfijningsbrandstap halverwege de reis. Op dit punt is Curiosity uit de zwaartekrachtput van de aarde en volgt een stabiele heliocentrische baan.",
+  "new": "Verfijningsontsteking halverwege de reis. Op dit punt is Curiosity uit de zwaartekrachtput van de aarde en volgt een stabiele heliocentrische baan."
+ },
+ {
+  "rel": "missions/mars/insight.json",
+  "at": "events.tcm-4.label",
+  "old": "TCM-4 — laatste brandstap voor de EDL",
+  "new": "TCM-4 — laatste ontsteking voor de EDL"
+ },
+ {
+  "rel": "missions/mars/mangalyaan.json",
+  "at": "events.tcm-4.label",
+  "old": "TCM-4 — laatste brandstap voor de intrede in een baan om Mars",
+  "new": "TCM-4 — laatste ontsteking voor de intrede in een baan om Mars"
+ },
+ {
+  "rel": "missions/mars/maven.json",
+  "at": "events.tcm-6.label",
+  "old": "TCM-6 — laatste brandstap voor de intrede in een baan om Mars",
+  "new": "TCM-6 — laatste ontsteking voor de intrede in een baan om Mars"
+ },
+ {
+  "rel": "missions/mars/mmx.json",
+  "at": "events.tcm-1.description",
+  "old": "Eerste opruimbrandstap na de injectie richting Mars.",
+  "new": "Eerste opruimontsteking na de injectie richting Mars."
+ },
+ {
+  "rel": "missions/mars/perseverance.json",
+  "at": "events.tcm-5.label",
+  "old": "TCM-5 — laatste brandstap voor de EDL",
+  "new": "TCM-5 — laatste ontsteking voor de EDL"
+ },
+ {
+  "rel": "missions/mars/tianwen1.json",
+  "at": "events.tcm-1.description",
+  "old": "Eerste opruimbrandstap na de injectie richting Mars.",
+  "new": "Eerste opruimontsteking na de injectie richting Mars."
+ },
+ {
+  "rel": "missions/mars/tianwen1.json",
+  "at": "events.tcm-4.label",
+  "old": "TCM-4 — laatste brandstap voor de intrede in een baan om Mars",
+  "new": "TCM-4 — laatste ontsteking voor de intrede in een baan om Mars"
+ },
+ {
+  "rel": "missions/mercury/mariner10.json",
+  "at": "events.tcm-1.description",
+  "old": "13 november 1973 (PST), reeks voltooid om 5:08 p.m. PST = 01:08 UTC op 14 november. Een brandstap van 19,9 seconden van ongeveer 7,8 m/s (gepland) richt de sonde op het zwaartekrachtassistpunt bij Venus.",
+  "new": "13 november 1973 (PST), reeks voltooid om 5:08 p.m. PST = 01:08 UTC op 14 november. Een ontsteking van 19,9 seconden van ongeveer 7,8 m/s (gepland) richt de sonde op het zwaartekrachtassistpunt bij Venus."
+ },
+ {
+  "rel": "missions/mercury/mariner10.json",
+  "at": "events.tcm-3.description",
+  "old": "1974-03-16 11:54 UTC. Een brandstap van 51 seconden van 17,8 m/s recht van de zon af verplaatst de eerste Mercurius-flyby naar de nachtzijde van de planeet en zet een terugkeer na zes maanden op.",
+  "new": "1974-03-16 11:54 UTC. Een ontsteking van 51 seconden van 17,8 m/s recht van de zon af verplaatst de eerste Mercurius-flyby naar de nachtzijde van de planeet en zet een terugkeer na zes maanden op."
+ },
+ {
+  "rel": "missions/moon/apollo10.json",
+  "at": "events.tcm-1.description",
+  "old": "De enige correctie op weg naar de maan, brandstap van de SPS bij GET 26:32:57 (1969-05-19 19:21 UTC): 7,1 s, 49,2 ft/s (15,0 m/s), die het traject afstemde op de landingsbaan van juli.",
+  "new": "De enige correctie op weg naar de maan, ontsteking van de SPS bij GET 26:32:57 (1969-05-19 19:21 UTC): 7,1 s, 49,2 ft/s (15,0 m/s), die het traject afstemde op de landingsbaan van juli."
+ },
+ {
+  "rel": "missions/moon/apollo11.json",
+  "at": "events.tei.description",
+  "old": "1969-07-22. Brandstap van de SPS-motor om de baan om de maan te verlaten. Bracht Apollo 11 op koers terug naar de aarde.",
+  "new": "1969-07-22. Ontsteking van de SPS-motor om de baan om de maan te verlaten. Bracht Apollo 11 op koers terug naar de aarde."
+ },
+ {
+  "rel": "missions/moon/apollo12.json",
+  "at": "events.tcm-1.description",
+  "old": "Brandstap van de SPS bij GET 30:52:44 (1969-11-15 23:14 UTC), 61,8 ft/s (18,8 m/s), die Apollo 12 van de vrije-terugkeerbaan op de hybride baan zonder vrije terugkeer bracht, nodig voor de precisielanding.",
+  "new": "Ontsteking van de SPS bij GET 30:52:44 (1969-11-15 23:14 UTC), 61,8 ft/s (18,8 m/s), die Apollo 12 van de vrije-terugkeerbaan op de hybride baan zonder vrije terugkeer bracht, nodig voor de precisielanding."
+ },
+ {
+  "rel": "missions/moon/apollo14.json",
+  "at": "events.tcm-1.description",
+  "old": "Brandstap van de SPS bij GET 30:36:08 (1971-02-02 03:39 UTC), 10,1 seconden, die het ruimtevaartuig op de hybride baan richting Fra Mauro bracht.",
+  "new": "Ontsteking van de SPS bij GET 30:36:08 (1971-02-02 03:39 UTC), 10,1 seconden, die het ruimtevaartuig op de hybride baan richting Fra Mauro bracht."
+ },
+ {
+  "rel": "missions/moon/apollo14.json",
+  "at": "events.tcm-2.description",
+  "old": "Een brandstap met minimale impuls van 0,65 seconde bij GET 76:58:12 (1971-02-04 02:01 UTC), ongeveer 5 uur voor de intrede in de maanbaan.",
+  "new": "Een ontsteking met minimale impuls van 0,65 seconde bij GET 76:58:12 (1971-02-04 02:01 UTC), ongeveer 5 uur voor de intrede in de maanbaan."
+ },
+ {
+  "rel": "missions/moon/apollo15.json",
+  "at": "events.tcm-1.description",
+  "old": "Brandstap van de SPS bij GET 28:40:22 (1971-07-27 18:14 UTC), 0,8 s en 5,3 ft/s (1,6 m/s), tegelijk een test van de SPS-motor.",
+  "new": "Ontsteking van de SPS bij GET 28:40:22 (1971-07-27 18:14 UTC), 0,8 s en 5,3 ft/s (1,6 m/s), tegelijk een test van de SPS-motor."
+ },
+ {
+  "rel": "missions/moon/apollo15.json",
+  "at": "events.tcm-2.description",
+  "old": "Brandstap van de SPS bij GET 73:31:15 (1971-07-29 15:05 UTC), 0,9 s en 5,4 ft/s (1,6 m/s), de laatste correctie op weg naar de maan vóór de intrede in de maanbaan.",
+  "new": "Ontsteking van de SPS bij GET 73:31:15 (1971-07-29 15:05 UTC), 0,9 s en 5,4 ft/s (1,6 m/s), de laatste correctie op weg naar de maan vóór de intrede in de maanbaan."
+ },
+ {
+  "rel": "missions/moon/apollo16.json",
+  "at": "events.tcm-1.description",
+  "old": "Brandstap van de SPS bij GET 30:39:01 (1972-04-18 00:33 UTC), 2,0 s en 12,5 ft/s (3,8 m/s), de enige correctie op weg naar de maan.",
+  "new": "Ontsteking van de SPS bij GET 30:39:01 (1972-04-18 00:33 UTC), 2,0 s en 12,5 ft/s (3,8 m/s), de enige correctie op weg naar de maan."
+ },
+ {
+  "rel": "missions/moon/apollo17.json",
+  "at": "events.tei.description",
+  "old": "1972-12-16. De SPS-brandstap stuurt Apollo 17 naar huis na 75 uur in een baan om de maan en drie dagen op het oppervlak.",
+  "new": "1972-12-16. De SPS-ontsteking stuurt Apollo 17 naar huis na 75 uur in een baan om de maan en drie dagen op het oppervlak."
+ },
+ {
+  "rel": "missions/moon/apollo8.json",
+  "at": "events.tcm-1.description",
+  "old": "Brandstap van de SPS bij GET 10:59:59 (1968-12-21 23:50 UTC), 24,8 ft/s (7,6 m/s), die het geplande perilunium verlaagde van 459 naar 66,3 nmi.",
+  "new": "Ontsteking van de SPS bij GET 10:59:59 (1968-12-21 23:50 UTC), 24,8 ft/s (7,6 m/s), die het geplande perilunium verlaagde van 459 naar 66,3 nmi."
+ },
+ {
+  "rel": "missions/moon/chandrayaan3.json",
+  "at": "events.tli-or-tmi.description",
+  "old": "Laatste brandstap in het perigeum na 18 dagen geleidelijke verhoging van de baan om de aarde — dezelfde goedkope overdracht naar de maan die ISRO sinds Chandrayaan-1 gebruikt.",
+  "new": "Laatste ontsteking in het perigeum na 18 dagen geleidelijke verhoging van de baan om de aarde — dezelfde goedkope overdracht naar de maan die ISRO sinds Chandrayaan-1 gebruikt."
+ },
+ {
+  "rel": "missions/moon/chandrayaan3.json",
+  "at": "events.phasing-1.description",
+  "old": "2023-08-06. Eerste brandstap na de invangst door de maan: de baan zakt naar 170 × 4.313 km.",
+  "new": "2023-08-06. Eerste ontsteking na de invangst door de maan: de baan zakt naar 170 × 4.313 km."
+ },
+ {
+  "rel": "missions/moon/chandrayaan3.json",
+  "at": "events.phasing-2.description",
+  "old": "2023-08-09. Tweede brandstap, die de baan dichter bij een vrijwel cirkelvormige brengt.",
+  "new": "2023-08-09. Tweede ontsteking, die de baan dichter bij een vrijwel cirkelvormige brengt."
+ },
+ {
+  "rel": "missions/moon/chandrayaan3.json",
+  "at": "events.phasing-3.description",
+  "old": "2023-08-14. Derde verlagingsbrandstap.",
+  "new": "2023-08-14. Derde verlagingsontsteking."
+ },
+ {
+  "rel": "missions/moon/chandrayaan3.json",
+  "at": "events.phasing-4.description",
+  "old": "2023-08-16. Laatste verlagingsbrandstap: een vrijwel cirkelvormige baan van 153 × 163 km.",
+  "new": "2023-08-16. Laatste verlagingsontsteking: een vrijwel cirkelvormige baan van 153 × 163 km."
+ },
+ {
+  "rel": "missions/moon/change1.json",
+  "at": "events.edl-or-oi-2.description",
+  "old": "2007-11-06 03:21 UT. Een tweede remmende brandstap van 14 minuten (tot 03:35 UT) verlaagt de baan tot 3,5 uur, 213 x 1.700 km.",
+  "new": "2007-11-06 03:21 UT. Een tweede remmende ontsteking van 14 minuten (tot 03:35 UT) verlaagt de baan tot 3,5 uur, 213 x 1.700 km."
+ },
+ {
+  "rel": "missions/moon/change1.json",
+  "at": "events.edl-or-oi-3.description",
+  "old": "2007-11-07 00:24 UT. Een laatste brandstap van 10 minuten (tot 00:34 UT) remt de sonde af tot 1,59 km/s en brengt hem in de cirkelvormige wetenschappelijke baan van 200 km, 127 minuten, met grote inclinatie.",
+  "new": "2007-11-07 00:24 UT. Een laatste ontsteking van 10 minuten (tot 00:34 UT) remt de sonde af tot 1,59 km/s en brengt hem in de cirkelvormige wetenschappelijke baan van 200 km, 127 minuten, met grote inclinatie."
+ },
+ {
+  "rel": "missions/moon/luna17.json",
+  "at": "events.tli-or-tmi.description",
+  "old": "De brandstap van de bovenste trap Blok D zet Luna 17 op een traject richting de maan.",
+  "new": "De ontsteking van de bovenste trap Blok D zet Luna 17 op een traject richting de maan."
+ },
+ {
+  "rel": "missions/moon/luna24.json",
+  "at": "events.tli-or-tmi.description",
+  "old": "De brandstap van de bovenste trap Blok D zet Luna 24 op een traject richting de maan.",
+  "new": "De ontsteking van de bovenste trap Blok D zet Luna 24 op een traject richting de maan."
+ },
+ {
+  "rel": "missions/moon/lunar-prospector.json",
+  "at": "events.tcm-1.description",
+  "old": "1998-01-07 11:55 GMT, ongeveer 8,5 uur na de TLI. Een correctie van 50,2 m/s, verdeeld over brandstappen van axiale en tangentiale stuwraketten, afgerond om 12:27 GMT.",
+  "new": "1998-01-07 11:55 GMT, ongeveer 8,5 uur na de TLI. Een correctie van 50,2 m/s, verdeeld over ontstekingen van axiale en tangentiale stuwraketten, afgerond om 12:27 GMT."
+ },
+ {
+  "rel": "missions/jupiter/galileo.json",
+  "at": "events.milestone-2.description",
+  "old": "2003-09-21. Met bijna geen drijfgas meer werd Galileo met 48,2 km/s in Jupiter gestuurd en verbrandde in de atmosfeer, zodat hij Europa en zijn mogelijke oceaan nooit kon besmetten.",
+  "new": "2003-09-21. Met bijna geen drijfstof meer werd Galileo met 48,2 km/s in Jupiter gestuurd en verbrandde in de atmosfeer, zodat hij Europa en zijn mogelijke oceaan nooit kon besmetten."
+ }
+]

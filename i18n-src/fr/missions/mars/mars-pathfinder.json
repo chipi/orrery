@@ -7,54 +7,43 @@
   "first": "Premières roues sur Mars ; démonstration d'atterrissage par airbags",
   "dispatch": "Mars Pathfinder a été la preuve, pour la NASA, que l'atterrissage sur Mars ne devait pas coûter une fortune. Plutôt que d'utiliser les rétrofusées stationnaires des Vikings, il est entré dans l'atmosphère protégé par un bouclier thermique, a déployé un parachute, gonflé un coussin d'airbags, et a rebondi une quinzaine de fois sur la surface avant de s'immobiliser et de s'ouvrir comme une fleur. Sojourner en est sorti — un rover de la taille d'un micro-ondes, les premières roues à tourner sur une autre planète. La science était modeste ; l'important était la méthode. L'atterrissage par airbags et l'approche plus rapide, moins chère et meilleure qu'il a prouvée sont devenus le modèle des rovers bien plus ambitieux — Spirit et Opportunity — qui ont suivi.",
   "description": "La mission qui a prouvé que les missions interplanétaires peu coûteuses pouvaient fonctionner. Pathfinder a utilisé un système d'atterrissage par airbags novateur — rebondissant une quinzaine de fois sur la surface avant de s'immobiliser — et a livré Sojourner, le premier rover à opérer sur une autre planète. Sojourner a parcouru 100 m, examiné une douzaine de roches, et a fonctionné bien au-delà de sa durée de vie nominale de 8 sols. Pathfinder a opéré pendant près de trois mois (85 jours) ; le succès de la mission a relancé le programme interplanétaire de la NASA après les échecs des années 1990.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Delta II 7925 depuis Cap Canaveral.",
-      "type": "nominal"
+      "note": "Delta II 7925 depuis Cap Canaveral."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Première correction de trajectoire.",
-      "type": "nominal"
+      "note": "Première correction de trajectoire."
     },
-    {
-      "met": 212,
-      "label": "EDL",
-      "note": "Entrée atmosphérique directe — pas d'insertion en orbite. Bouclier thermique, parachute, rétrofusées, puis gonflage des airbags.",
-      "type": "nominal"
-    },
-    {
-      "met": 212.01,
-      "label": "CONTACT AVEC LE SOL",
-      "note": "L'atterrisseur rebondit 15 fois à travers Ares Vallis avant de s'immobiliser.",
-      "type": "nominal"
-    },
-    {
-      "met": 213,
-      "label": "SOJOURNER DÉPLOYÉ",
-      "note": "Premières roues sur une autre planète.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "étage supérieur à poudre PAM-D",
-  "flight_events": [
-    {
-      "met": 48.76,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 86.92,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 100,
+    "tcm-4": {
       "label": "TCM-4 — dernière avant l'EDL",
       "description": "Visée d'approche finale du site d'EDL d'Ares Vallis."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Entrée atmosphérique directe — pas d'insertion en orbite. Bouclier thermique, parachute, rétrofusées, puis gonflage des airbags."
+    },
+    "edl-or-oi": {
+      "label": "CONTACT AVEC LE SOL",
+      "note": "L'atterrisseur rebondit 15 fois à travers Ares Vallis avant de s'immobiliser."
+    },
+    "sojourner-deployed": {
+      "label": "SOJOURNER DÉPLOYÉ",
+      "note": "Premières roues sur une autre planète."
+    },
+    "tli-or-tmi": {
+      "label": "Injection trans-martienne",
+      "description": "L'allumage du deuxième étage de la Delta II envoie Pathfinder sur un transfert de 7 mois vers Mars."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur à poudre PAM-D"
 }

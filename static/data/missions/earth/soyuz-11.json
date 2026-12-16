@@ -47,5 +47,45 @@
       "id": "baikonur-1-5",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "dock-salyut-1",
+        "met_days": 1.12,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "undock",
+        "met_days": 23.5645,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "decompression",
+        "met_days": 23.7443,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Soyuz_11 (module separation about 22:47 UTC 29 Jun)",
+        "kind": "note",
+        "severity": "warning"
+      },
+      {
+        "id": "landing",
+        "met_days": 23.7651,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "warning"
+      }
+    ]
+  }
 }

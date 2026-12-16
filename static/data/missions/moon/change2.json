@@ -47,16 +47,18 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Long March 3C",
-        "description": "Xichang, 2010-10-01, 10:59:57 UT."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 5,
-        "type": "edl_or_oi",
-        "label": "Lunar orbit insertion",
-        "description": "2010-10-06, into lunar orbit; the 100 km working orbit followed on 2010-10-09."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
       }
     ],
     "cislunar_profile": {

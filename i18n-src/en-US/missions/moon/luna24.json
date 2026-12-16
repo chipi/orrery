@@ -6,13 +6,57 @@
   "type": "SAMPLE RETURN · FLOWN",
   "first": "Last Soviet lunar mission; last uncrewed lunar landing for 37 years",
   "description": "The Soviet Union's final lunar mission and the last uncrewed lunar landing until China's Chang'e 3 in 2013 — a gap of 37 years. The drilled core extracted regolith from 2 m depth and returned 170 g to Earth. A 1978 Soviet analysis reported ~0.1% water by mass in the core — an unconfirmed, still-debated result — foreshadowing later confirmed detections of lunar water. Luna 24 also marked the closure of the Soviet lunar programme; resources shifted to Mars and Venus.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Proton-K from Baikonur 1976-08-09.", "type": "nominal" },
-    { "met": 5, "label": "LOI", "note": "Lunar orbit insertion.", "type": "nominal" },
-    { "met": 9, "label": "TOUCHDOWN", "note": "Soft-landing at Mare Crisium 1976-08-18.", "type": "nominal" },
-    { "met": 9.5, "label": "DRILLING", "note": "Core sample extracted from 2 m depth.", "type": "info" },
-    { "met": 10, "label": "ASCENT", "note": "Ascent stage lifts off; trans-Earth injection.", "type": "nominal" },
-    { "met": 13, "label": "EARTH RETURN", "note": "Capsule lands in Surgut, USSR 1976-08-22 with 170 g of regolith.", "type": "info" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Proton-K from Baikonur 1976-08-09.",
+      "title": "Launch — Proton-K / Blok D",
+      "description": "Baikonur Cosmodrome, 1976-08-09. Luna 24 — the final mission of the Soviet Luna program and the last soft lunar landing of any nation until China's Chang'e 3 (2013), 37 years later."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-lunar injection",
+      "description": "Blok D upper stage burn places Luna 24 on translunar trajectory."
+    },
+    "tcm-1": {
+      "label": "Mid-course correction 1",
+      "description": "First trajectory refinement."
+    },
+    "tcm-2": {
+      "label": "Mid-course correction 2",
+      "description": "Approach-phase refinement."
+    },
+    "loi": {
+      "label": "LOI",
+      "note": "Lunar orbit insertion.",
+      "title": "Lunar orbit insertion",
+      "description": "1976-08-14. Captured into a 115-km circular lunar orbit."
+    },
+    "descent-start": {
+      "label": "TOUCHDOWN",
+      "note": "Soft-landing at Mare Crisium 1976-08-18.",
+      "title": "Powered descent + sample collection — Mare Crisium",
+      "description": "1976-08-18. Soft landing in the Sea of Crises (12.71°N, 62.21°E). Deep drill collected 170 g of regolith from 2 m depth — much deeper than Luna 16's 35 cm."
+    },
+    "drilling": {
+      "label": "DRILLING",
+      "note": "Core sample extracted from 2 m depth."
+    },
+    "ascent": {
+      "label": "ASCENT",
+      "note": "Ascent stage lifts off; trans-Earth injection.",
+      "title": "Ascent — sample capsule liftoff",
+      "description": "1976-08-19. Ascender lifted off with the sample capsule, heading back to Earth on a direct trajectory."
+    },
+    "tei": {
+      "label": "Trans-Earth injection",
+      "description": "Direct return trajectory — no return rendezvous needed."
+    },
+    "earth-return": {
+      "label": "EARTH RETURN",
+      "note": "Capsule lands in Surgut, USSR 1976-08-22 with 170 g of regolith.",
+      "title": "Sample capsule landing — Western Siberia",
+      "description": "1976-08-22. Capsule re-entered Earth's atmosphere, parachuted to landing in western Siberia. The 170 g sample was analysed at the Vernadsky Institute; later partially exchanged with the United States for Apollo samples. The Soviet lunar program closed with Luna 24."
+    }
+  },
   "vehicle_stage": "Blok-D upper stage"
 }

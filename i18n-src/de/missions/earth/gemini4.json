@@ -11,24 +11,18 @@
   "first": "Erster amerikanischer Weltraumausstieg (Ed White)",
   "dispatch": "Gemini 4 wird vor allem wegen eines Fotos erinnert: Ed White, mit einer goldenen Nabelschnur am Raumschiff befestigt, schwebt über der blauen Erde mit einer tragbaren Manövrierpistole in der Hand — der erste Amerikaner, der im Weltall spaziert. Der Moment war so berauschend, dass White es den traurigsten Moment seines Lebens nannte, als Mission Control ihn nach zwanzig Minuten wieder hineinbeorderte. Der Weltraumausstieg sah mühelos aus und war es auch größtenteils, denn White trieb frei im All statt zu arbeiten — die bittere Wahrheit, dass ein Außenbordeinsatz anstrengende Arbeit ist, würde erst bei den folgenden Flügen deutlich werden. Aber für ein Land, das den Sowjets hinterhergekommen war, die elf Wochen zuvor den ersten Weltraumausstieg gemacht hatten, war es der Beweis, dass Amerika das auch konnte, und das Bild wurde zu einem der ikonischen Fotos dieser Epoche.",
   "description": "James McDivitt und Edward White absolvierten eine viertägige Mission mit 62 Umläufen vom 3. Juni 1965. Während der dritten Umlaufbahn führte White den ersten amerikanischen Weltraumausstieg durch — etwa 23 Minuten außerhalb des Raumschiffs, befestigt, mit einer tragbaren Manövrierpistole. Der Flug zeigte auch das erste US-amerikanische erweiterte medizinische und naturwissenschaftliche Programm.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Titan II GLV (GT-4) von Cape Canaveral LC-19, 1965-06-03 15:16 UTC.",
-      "type": "nominal"
+      "note": "Titan II GLV (GT-4) von Cape Canaveral LC-19, 1965-06-03 15:16 UTC."
     },
-    {
-      "met": 0.1826,
+    "eva": {
       "label": "AUSSENBORDEINSATZ",
-      "note": "Ed White — erster amerikanischer Weltraumausstieg, ~23 Min., befestigt, mit einer tragbaren Manövrierpistole.",
-      "type": "info"
+      "note": "Ed White — erster amerikanischer Weltraumausstieg, ~23 Min., befestigt, mit einer tragbaren Manövrierpistole."
     },
-    {
-      "met": 4.0807,
+    "splashdown": {
       "label": "WASSERUNG",
-      "note": "Wasserung im Atlantik nach 4 Tagen / 62 Umläufen.",
-      "type": "nominal"
+      "note": "Wasserung im Atlantik nach 4 Tagen / 62 Umläufen."
     }
-  ]
+  }
 }

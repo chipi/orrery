@@ -6,37 +6,27 @@
   "type": "PRIVÉ-LANDER · NEERGESTORT",
   "first": "De eerste maanlandingspoging van ispace: acht van de tien mijlpalen gehaald voordat de landing mislukte",
   "description": "Hakuto-R Mission 1 was de eerste Maanmissie van het Japanse bedrijf ispace. De Series 1-lander, 2,3 m hoog en 2,6 m breed met uitgeklapte poten, werd op 2022-12-11 gelanceerd met een Falcon 9 en vloog een overgang met lage energie van ongeveer drie maanden, tot 1,38 miljoen km van de Aarde. Hij kwam op 2023-03-21 in een maanbaan en bereikte op 2023-04-13 een cirkelvormige baan van 100 km. De afdaling begon op 2023-04-25 om 15:40 UTC. Bij het passeren van een kraterrand van ongeveer 3 km hoog sprong de gemeten hoogte; de software beoordeelde de hoogtemeter als afwijkend en negeerde alle latere sensordata, waardoor de lander dacht dat hij op het oppervlak was terwijl hij nog ongeveer 5 km hoog zat. Hij bleef langzaam dalen tot zijn drijfstof op was en viel toen. NASA's Lunar Reconnaissance Orbiter fotografeerde het gebied op 2023-04-26 en vond het inslagpunt op 47.581 N, 44.094 E, met minstens vier stukken puin. ispace vond een softwareoorzaak, geen hardwareoorzaak.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Falcon 9-meeliftlancering vanaf Cape Canaveral SLC-40, 2022-12-11, 07:38 UTC.",
-      "type": "nominal"
+      "note": "Falcon 9-meeliftlancering vanaf Cape Canaveral SLC-40, 2022-12-11, 07:38 UTC."
     },
-    {
-      "met": 99.7,
+    "loi": {
       "label": "INBRENGING IN MAANBAAN",
-      "note": "Eerste inbrengingsontsteking op 2023-03-21, om ongeveer 01:24 UTC.",
-      "type": "nominal"
+      "note": "Eerste inbrengingsontsteking op 2023-03-21, om ongeveer 01:24 UTC."
     },
-    {
-      "met": 123,
+    "arrival": {
       "label": "CIRKELVORMIGE BAAN VAN 100 KM",
-      "note": "Een ontsteking van 10 minuten op 2023-04-13 brengt hem in de baan waaruit de afdaling begint.",
-      "type": "nominal"
+      "note": "Een ontsteking van 10 minuten op 2023-04-13 brengt hem in de baan waaruit de afdaling begint."
     },
-    {
-      "met": 135.33,
+    "descent-start": {
       "label": "AFDALING VANAF 100 KM",
-      "note": "2023-04-25, 15:40 UTC; de afdaling duurt ongeveer een uur.",
-      "type": "nominal"
+      "note": "2023-04-25, 15:40 UTC; de afdaling duurt ongeveer een uur."
     },
-    {
-      "met": 135.38,
+    "anomaly": {
       "label": "HOOGTEMETER VERWORPEN",
-      "note": "Op het geplande landingstijdstip, 16:43 UTC, denkt de lander nog steeds op het oppervlak te zijn terwijl hij ongeveer 5 km hoog zit; hij valt zodra zijn drijfstof op is.",
-      "type": "warning"
+      "note": "Op het geplande landingstijdstip, 16:43 UTC, denkt de lander nog steeds op het oppervlak te zijn terwijl hij ongeveer 5 km hoog zit; hij valt zodra zijn drijfstof op is."
     }
-  ],
+  },
   "vehicle_stage": "tweede trap Falcon 9; Hakuto-R losgekoppeld op T+46:59"
 }

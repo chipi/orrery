@@ -7,31 +7,23 @@
   "first": "Premier vaisseau spatial à traverser la ceinture d'astéroïdes et premier à survoler Jupiter (1973-12-04)",
   "dispatch": "Pioneer 10 partit en premier, vers deux dangers que personne n'avait mesurés. Aucun vaisseau spatial n'avait traversé la ceinture d'astéroïdes — considérée comme un champ de tir de débris — ni survécu aux radiations de Jupiter, jugées létales pour l'électronique. Pioneer 10 fit les deux : il traversa la ceinture indemne (la ceinture, il s'avéra, est en grande partie vide), atteignit Jupiter en décembre 1973 comme premier vaisseau spatial à le faire, et renvoya les premières images rapprochées de la planète géante. Puis il devint le premier objet de fabrication humaine dirigé hors du système solaire pour de bon. Sa valeur était la preuve — il transforma les dangers inconnus sur la route des planètes extérieures en dangers connus, de sorte que les Voyagers purent être construits pour y faire face.",
   "description": "Pioneer 10 a été le précurseur — premier à traverser la ceinture d'astéroïdes (que nous avons appris être bien moins dangereuse qu'on ne l'avait prédit), premier à imager Jupiter de près, premier à atteindre une distance héliocentrique supérieure à celle du périhélie de Pluton (1983). Il porte la plaque Pioneer conçue par Carl Sagan, Frank Drake et Linda Salzman Sagan — le premier message interstellaire délibéré de l'humanité. Dernier contact réussi 2003-01-23 depuis ~80 au ; l'engin spatial dérive désormais vers la constellation Taurus, avec une rencontre près d'Aldébaran dans environ deux millions d'années.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Atlas-Centaur lance Pioneer 10 en trajectoire directe vers Jupiter.",
-      "type": "nominal"
+      "note": "Atlas-Centaur lance Pioneer 10 en trajectoire directe vers Jupiter."
     },
-    {
-      "met": 641,
-      "label": "APPROCHE LA PLUS PROCHE DE JUPITER",
-      "note": "Survol à ~132 000 km — premières images rapprochées de la planète.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "troisième étage TE-364-4 (Star-37E)",
-  "flight_events": [
-    {
-      "met": 134.4243,
+    "milestone-1": {
       "label": "Ceinture d'astéroïdes — la première traversée",
       "description": "1972-07-15. Pioneer 10 est entrée dans la ceinture principale d'astéroïdes, premier engin à le faire. Personne ne savait si un engin pouvait la traverser sans être touché ; Pioneer 10 en est sortie indemne le 1973-02-15."
     },
-    {
-      "met": 4119.4243,
+    "flyby": {
+      "label": "APPROCHE LA PLUS PROCHE DE JUPITER",
+      "note": "Survol à ~132 000 km — premières images rapprochées de la planète."
+    },
+    "milestone-2": {
       "label": "Au-delà des planètes — passé l'orbite de Neptune",
       "description": "1983-06-13. Pioneer 10 a franchi l'orbite de Neptune, premier objet fabriqué par l'humain à aller au-delà de Neptune. Pluton se trouvait alors à l'intérieur de l'orbite de Neptune, de sorte qu'aucune planète ne se trouvait plus loin."
     }
-  ]
+  },
+  "vehicle_stage": "troisième étage TE-364-4 (Star-37E)"
 }

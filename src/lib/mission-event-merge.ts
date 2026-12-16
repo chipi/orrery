@@ -82,6 +82,11 @@ export function mergeFlightEvents(
   structural: FlightTimelineEvent[] | undefined,
   labelMap: Partial<Record<FlightEventType, FlightEventLabels>> = {},
 ): MissionEvent[] {
+  // ADR-107: a mission read by getMission() already carries its one list (every event, with
+  // ids); the structural list is the same events, so nothing is added. Hand-built flights (/plan,
+  // the demo flight, tests) still merge.
+  if (editorial?.length && editorial.every((e) => e.id))
+    return [...editorial].sort((a, b) => a.met - b.met);
   const out: MissionEvent[] = [...(editorial ?? [])];
   const editorialMets = (editorial ?? []).map((e) => e.met);
 

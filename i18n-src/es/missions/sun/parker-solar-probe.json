@@ -6,50 +6,39 @@
   "type": "SONDA SOLAR · ACTIVA",
   "first": "Nave más cercana al Sol jamás lanzada (6,1 M km, 9,86 R☉); primera nave en entrar en la corona solar (2021-04-28); objeto hecho por humanos más rápido (~191 km/s)",
   "description": "Parker Solar Probe protagonizó uno de los lanzamientos de mayor energía jamás realizados — C3 de 154 km²/s² (solo el de New Horizons fue mayor), lo que exigió una tercera etapa sólida Star 48BV hecha a medida sobre un Delta IV Heavy solo para escapar de la Tierra hacia una trayectoria de caída hacia el Sol. Siete asistencias gravitatorias de Venus a lo largo de seis años fueron bajando el perihelio de 0,16 au (P1, 2018-11-05) a 0,046 au (P22, 2024-12-24 — 9,86 radios solares, a 6,1 millones de km de la superficie). En P8, el 2021-04-28, Parker se hundió por debajo de la superficie crítica de Alfvén — la primera nave en entrar en la corona del Sol. En P22 alcanzó ~191 km/s y se convirtió en el objeto fabricado por humanos más rápido de la historia. El escudo térmico de carbono-carbono, de 11,43 cm, soportó 1377 °C mientras la plataforma de la nave, a 1 metro detrás, se mantenía a temperatura ambiente.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Delta IV Heavy + Star 48BV — uno de los C3 más altos jamás alcanzados (154 km²/s²; solo el de New Horizons fue mayor).",
-      "type": "nominal"
+      "note": "Delta IV Heavy + Star 48BV — uno de los C3 más altos jamás alcanzados (154 km²/s²; solo el de New Horizons fue mayor)."
     },
-    {
-      "met": 52,
+    "flyby-1": {
       "label": "VGA-1",
-      "note": "Primer asistencia gravitatoria de Venus 2018-10-03.",
-      "type": "info"
+      "note": "Primer asistencia gravitatoria de Venus 2018-10-03."
     },
-    {
-      "met": 85,
+    "arrival": {
       "label": "P1 — PRIMER PERIHELIO",
-      "note": "2018-11-05, 0,16 au. Más cercana al Sol jamás lograda, superando a Helios 2.",
-      "type": "info"
+      "note": "2018-11-05, 0,16 au. Más cercana al Sol jamás lograda, superando a Helios 2."
     },
-    {
-      "met": 990,
-      "label": "P8 — ENTRADA A LA CORONA",
-      "note": "2021-04-28. Primera nave en sumergirse por debajo de la superficie crítica de Alfvén.",
-      "type": "info"
-    },
-    {
-      "met": 1835,
-      "label": "VGA-6",
-      "note": "Sexta asistencia de Venus 2023-08-21.",
-      "type": "info"
-    },
-    {
-      "met": 2326,
-      "label": "P22 — HITO DE DISEÑO",
-      "note": "2024-12-24. 9,86 R☉ (6,1 M km del Sol). ~191 km/s. Escudo térmico 1377 °C.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "tercera etapa sólida Star 48BV (núcleo del Delta IV Heavy + 2 propulsores laterales)",
-  "flight_events": [
-    {
-      "met": 923,
+    "flyby-2": {
       "label": "Asistencia gravitatoria de Venus n.º 4",
       "description": "2021-02-20. La cuarta asistencia de Venus reduce aún más el perihelio hacia el objetivo de 9,86 R☉."
+    },
+    "edl-or-oi-1": {
+      "label": "P8 — ENTRADA A LA CORONA",
+      "note": "2021-04-28. Primera nave en sumergirse por debajo de la superficie crítica de Alfvén."
+    },
+    "flyby-3": {
+      "label": "VGA-6",
+      "note": "Sexta asistencia de Venus 2023-08-21."
+    },
+    "edl-or-oi-2": {
+      "label": "P22 — HITO DE DISEÑO",
+      "note": "2024-12-24. 9,86 R☉ (6,1 M km del Sol). ~191 km/s. Escudo térmico 1377 °C."
+    },
+    "tli-or-tmi": {
+      "label": "Inyección trans-solar",
+      "description": "El cohete Delta IV Heavy con la etapa Star 48BV coloca a Parker en una trayectoria de encuentro con Venus."
     }
-  ]
+  },
+  "vehicle_stage": "tercera etapa sólida Star 48BV (núcleo del Delta IV Heavy + 2 propulsores laterales)"
 }

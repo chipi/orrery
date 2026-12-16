@@ -11,36 +11,26 @@
   "first": "Prima attività extraveicolare (Leonov, 12 min, 1965-03-18)",
   "dispatch": "La Voskhod 2 realizzò la prima passeggiata nello spazio e per poco non la trasformò nella prima morte nello spazio. Aleksej Leonov galleggiò fuori da una camera di equilibrio gonfiabile nel vuoto, il primo essere umano mai completamente al di fuori di un veicolo spaziale — e poi la sua tuta si gonfiò tanto che non riusciva a piegarsi per rientrare. Dovette aprire una valvola e far uscire il suo stesso ossigeno, rischiando la malattia da decompressione, solo per restringersi abbastanza da entrare nel portellone. Non era finita: il rientro automatico fallì, l'equipaggio scese manualmente e atterrò centinaia di chilometri fuori rotta nella foresta gelata degli Urali, dove aspettarono due notti tra i lupi prima che i soccorritori li raggiungessero con gli sci. Il pubblico vide dodici minuti trionfali; quanto vicino fosse stato il disastro rimase segreto per anni.",
   "description": "Il volo di un giorno di Pavel Belyayev e Alexei Leonov — la prima attività extraveicolare della storia. Leonov trascorse 12 minuti fuori da Voskhod 2 (1965-03-18 08:34 UTC), pressurizzato attraverso una camera di equilibrio gonfiabile chiamata Volga, che gli ingegneri sovietici aggiunsero perché lo scafo della Voskhod non aveva lo spazio necessario per una depressurizzazione completa. La tuta di Leonov si gonfiò nel vuoto, bloccandolo all'esterno della camera di equilibrio; dovette scaricare la pressione della tuta per rientrare, aumentando il rischio di malattia da decompressione. Il rientro fu altrettanto drammatico: il sistema di atterraggio automatico si guastò e Belyayev pilotò manualmente il modulo di discesa fino a un atterraggio duro nella neve profonda degli Urali, circa 386 km fuori bersaglio. L'equipaggio trascorse due notti nella foresta innevata, finché una squadra di soccorso non li raggiunse il 1965-03-20; il 1965-03-21 percorsero a sci circa 9 km fino a un sito per elicotteri e furono portati via in volo. Dopo il rientro di Leonov, il portello non si chiuse correttamente e il sistema di supporto vitale riempì la cabina di ossigeno in eccesso, con il rischio di incendio nel caso in cui si fosse prodotta una scintilla.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Voskhod 11A57 da Bajkonur Sito 1 (rampa Gagarin) 1965-03-18 07:00 UTC.",
-      "type": "nominal"
+      "note": "Voskhod 11A57 da Bajkonur Sito 1 (rampa Gagarin) 1965-03-18 07:00 UTC."
     },
-    {
-      "met": 0.0061,
+    "orbit-insert": {
       "label": "INSERIMENTO ORBITALE",
-      "note": "Inserimento in orbita terrestre 167 × 475 km, inclinazione 64,8°.",
-      "type": "nominal"
+      "note": "Inserimento in orbita terrestre 167 × 475 km, inclinazione 64,8°."
     },
-    {
-      "met": 0.065,
+    "eva": {
       "label": "EVA",
-      "note": "Leonov esce dalla camera di equilibrio Volga 1965-03-18 08:34 UTC; prima EVA umana. 12 min all'esterno; la tuta si gonfiò nel vuoto ed egli ne sfiatò la pressione per rientrare.",
-      "type": "info"
+      "note": "Leonov esce dalla camera di equilibrio Volga 1965-03-18 08:34 UTC; prima EVA umana. 12 min all'esterno; la tuta si gonfiò nel vuoto ed egli ne sfiatò la pressione per rientrare."
     },
-    {
-      "met": 1.085,
+    "landing": {
       "label": "ATTERRAGGIO",
-      "note": "Il sistema di atterraggio automatico si guasta; Beljaev pilota manualmente la discesa. Atterraggio duro sulla neve dell'Oblast' di Perm', circa 386 km fuori bersaglio, 1965-03-19 09:02 UTC.",
-      "type": "warning"
+      "note": "Il sistema di atterraggio automatico si guasta; Beljaev pilota manualmente la discesa. Atterraggio duro sulla neve dell'Oblast' di Perm', circa 386 km fuori bersaglio, 1965-03-19 09:02 UTC."
     },
-    {
-      "met": 2.5,
+    "rescue": {
       "label": "SOCCORSO",
-      "note": "L'equipaggio trascorse 2 notti nella foresta innevata finché una squadra di soccorso non li raggiunse il 1965-03-20; il 1965-03-21 percorsero con gli sci circa 9 km fino a un punto di atterraggio per elicotteri e furono portati via in volo.",
-      "type": "info"
+      "note": "L'equipaggio trascorse 2 notti nella foresta innevata finché una squadra di soccorso non li raggiunse il 1965-03-20; il 1965-03-21 percorsero con gli sci circa 9 km fino a un punto di atterraggio per elicotteri e furono portati via in volo."
     }
-  ]
+  }
 }

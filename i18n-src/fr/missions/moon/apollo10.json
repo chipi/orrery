@@ -12,66 +12,46 @@
   "type": "HABITÉ ORBITE LUNAIRE · RÉALISÉE",
   "first": "Répétition générale complète de l'alunissage — le LM descendit à ~14,4 km d'altitude",
   "description": "La répétition générale du premier alunissage. Stafford et Cernan ont piloté le LM Snoopy jusqu'à une altitude d'environ 14,4 km au-dessus du site d'alunissage prévu d'Apollo 11 à Mer de la Tranquillité — chaque étape d'une approche d'alunissage sauf l'alunissage lui-même. Ils ont confirmé le profil de descente, le radar d'alunissage, la trajectoire d'ascension et la procédure de rendez-vous qu'Apollo 11 utiliserait deux mois plus tard. Les réservoirs de propergol de l'étage d'ascension du LM ont été volontairement sous-alimentés (~50 % de la valeur nominale) pour empêcher toute tentation de tenter un alunissage. L'étage d'ascension de Snoopy était le seul à quitter l'orbite lunaire avec un ∆v positif — éjecté dans une orbite héliocentriste où il se trouve toujours aujourd'hui, redécelé par intermittence par des astronomes amateurs (une possible redécouverte a été annoncée en 2019, le candidat 2018 AV2, mais elle n'est pas confirmée).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Saturn V (AS-505) depuis le Centre spatial Kennedy LC-39B le 18/05/1969 à 16:49 UTC — premier vol habité depuis LC-39B.",
-      "type": "nominal"
+      "note": "Saturn V (AS-505) depuis le Centre spatial Kennedy LC-39B le 18/05/1969 à 16:49 UTC — premier vol habité depuis LC-39B."
     },
-    {
-      "met": 0.107,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Injection translunaireInjection trans-lunaire. S-IVB ∆v ~3,05 km/s.",
-      "type": "nominal"
+      "note": "Injection translunaireInjection trans-lunaire. S-IVB ∆v ~3,05 km/s."
     },
-    {
-      "met": 3.164,
-      "label": "LOI",
-      "note": "Insertion en orbite lunaire. SPS ∆v ~0,91 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.157,
-      "label": "SÉPARATION DU LM",
-      "note": "Snoopy se détache de Charlie Brown. L'équipage de deux (Stafford + Cernan) descend vers Mer de la Tranquillité.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.196,
-      "label": "APPROCHE MAXIMALE",
-      "note": "Snoopy atteint ~14,4 km au-dessus du site cible d'Apollo 11 — pas d'atterrissage ; tout a été vérifié sauf l'atterrissage lui-même.",
-      "type": "info"
-    },
-    {
-      "met": 4.288,
-      "label": "REMONTÉE + RENDEZ-VOUS",
-      "note": "Rendez-vous de l'étage de remontée de Snoopy avec Charlie Brown — premier amarrage complet LM-vers-CSM en orbite lunaire.",
-      "type": "nominal"
-    },
-    {
-      "met": 5.734,
-      "label": "TEI",
-      "note": "Injection trans-Terre. SPS ∆v ~1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 8.002,
-      "label": "AMERRISSAGE",
-      "note": "CM amerri dans le Pacifique sud le 26/05/1969 à 16:52 UTC. Récupération par l'USS Princeton.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.106,
+    "tcm-1": {
       "label": "Correction de trajectoire",
       "description": "La seule correction translunaire, allumage du SPS à GET 26:32:57 (1969-05-19 19:21 UTC) : 7,1 s, 49,2 ft/s (15,0 m/s), alignant la trajectoire sur celle de l'alunissage de juillet."
     },
-    {
-      "met": 7.868,
+    "loi": {
+      "label": "LOI",
+      "note": "Insertion en orbite lunaire. SPS ∆v ~0,91 km/s."
+    },
+    "descent-start": {
+      "label": "SÉPARATION DU LM",
+      "note": "Snoopy se détache de Charlie Brown. L'équipage de deux (Stafford + Cernan) descend vers Mer de la Tranquillité."
+    },
+    "flyby": {
+      "label": "APPROCHE MAXIMALE",
+      "note": "Snoopy atteint ~14,4 km au-dessus du site cible d'Apollo 11 — pas d'atterrissage ; tout a été vérifié sauf l'atterrissage lui-même."
+    },
+    "ascent": {
+      "label": "REMONTÉE + RENDEZ-VOUS",
+      "note": "Rendez-vous de l'étage de remontée de Snoopy avec Charlie Brown — premier amarrage complet LM-vers-CSM en orbite lunaire."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Injection trans-Terre. SPS ∆v ~1,0 km/s."
+    },
+    "tcm-2": {
       "label": "Correction de trajectoire sur le trajet de retour",
       "description": "Correction à GET 188:49:58 (1969-05-26 13:38 UTC) pour régler le corridor de rentrée, trois heures avant la séparation du module de commande."
+    },
+    "earth-return": {
+      "label": "AMERRISSAGE",
+      "note": "CM amerri dans le Pacifique sud le 26/05/1969 à 16:52 UTC. Récupération par l'USS Princeton."
     }
-  ]
+  }
 }

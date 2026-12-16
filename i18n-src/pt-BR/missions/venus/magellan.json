@@ -6,55 +6,47 @@
   "type": "ORBITADOR · REALIZADA",
   "first": "Mapa de radar mais completo de Vênus — 98% da superfície com resolução de ~120 m; primeira sonda planetária lançada pelo Space Shuttle",
   "description": "Magellan transformou Vênus de um disco amorfo coberto por nuvens em um planeta mapeado. Lançada da baía de carga do Shuttle Atlantis em 1989-05-04 — primeira sonda planetária a viajar em um Shuttle — e chegou a Vênus em 1990-08-10 através de uma longa trajetória Type-IV (1,5 revoluções solares). Durante três ciclos de mapeamento, o radar de abertura sintética imageou 98% da superfície venusiana com resolução de ~120 m, revelando serras de tessera, coronas, domos em forma de panqueca e uma superfície jovem, ressurfaceada vulcanicamente. A missão terminou em 1994-10-13 no Experimento de Encerramento — entrada atmosférica controlada e planejada de uma sonda planetária.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "STS-30 / Atlantis a partir do Kennedy LC-39B; IUS liberado do compartimento de carga do Ônibus Espacial.",
-      "type": "nominal"
+      "note": "STS-30 / Atlantis a partir do Kennedy LC-39B; IUS liberado do compartimento de carga do Ônibus Espacial."
     },
-    {
-      "met": 60,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primeira correção de trajetória.",
-      "type": "nominal"
+      "note": "Primeira correção de trajetória."
     },
-    {
-      "met": 455,
-      "label": "TCM-4",
-      "note": "Ajuste final antes da inserção em órbita venusiana.",
-      "type": "nominal"
-    },
-    {
-      "met": 463,
-      "label": "VOI",
-      "note": "Queima do motor sólido em uma órbita quase polar de 294 × 8543 km, 85,5°.",
-      "type": "info"
-    },
-    {
-      "met": 950,
-      "label": "PRIMEIRO CICLO DE MAPEAMENTO COMPLETO",
-      "note": "Primeira passagem completa — cobertura de 84% da superfície com resolução de ~120 m.",
-      "type": "info"
-    },
-    {
-      "met": 1988,
-      "label": "EXPERIMENTO DE ENCERRAMENTO",
-      "note": "1994-10-13. Periapse baixado para a atmosfera — entrada atmosférica planejada de uma sonda planetária.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "Inertial Upper Stage (IUS, estágio superior)",
-  "flight_events": [
-    {
-      "met": 175,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 325,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Retoque da fase de aproximação."
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "note": "Ajuste final antes da inserção em órbita venusiana."
+    },
+    "arrival": {
+      "label": "VOI",
+      "note": "Queima do motor sólido em uma órbita quase polar de 294 × 8543 km, 85,5°."
+    },
+    "mapping-cycle-1-complete": {
+      "label": "PRIMEIRO CICLO DE MAPEAMENTO COMPLETO",
+      "note": "Primeira passagem completa — cobertura de 84% da superfície com resolução de ~120 m."
+    },
+    "anomaly": {
+      "label": "EXPERIMENTO DE ENCERRAMENTO",
+      "note": "1994-10-13. Periapse baixado para a atmosfera — entrada atmosférica planejada de uma sonda planetária."
+    },
+    "tli-or-tmi": {
+      "label": "Injeção trans-Vênus",
+      "description": "A queima do motor sólido do IUS coloca a Magellan em uma trajetória do Tipo IV — 1,5 revolução solar antes da chegada a Vênus, um perfil incomum de longa duração ditado pela energia modesta do IUS e pelas restrições de janela de lançamento do manifesto do ônibus espacial pós-Challenger."
+    },
+    "edl-or-oi": {
+      "label": "Inserção em órbita de Vênus",
+      "description": "A queima do motor sólido do VOI colocou a Magellan em uma órbita polar quase polar, altamente elíptica, de 294 × 8543 km e inclinação de 85,5°. Ao longo de três ciclos de mapeamento, somados a uma fase de aerofrenagem que reduziu a órbita, o radar de abertura sintética da Magellan mapeou 98% da superfície de Vênus com resolução de cerca de 120 m — o levantamento radar planetário mais completo já realizado. Foram mapeados os planaltos de tesserae, as coronae e as cúpulas em forma de panqueca, além de confirmada a relativa ausência de crateras de impacto (uma superfície jovem, reasfaltada pelo vulcanismo global)."
     }
-  ]
+  },
+  "vehicle_stage": "Inertial Upper Stage (IUS, estágio superior)"
 }

@@ -6,60 +6,47 @@
   "type": "RETOUR D'ÉCHANTILLONS · RÉALISÉE",
   "first": "Dernière mission lunaire soviétique ; dernier alunissage sans équipage pendant 37 ans",
   "description": "La dernière mission lunaire de l'Union soviétique et le dernier alunissage sans équipage jusqu'à Chang'e 3 de la Chine en 2013 — un intervalle de 37 ans. Le carottage a extrait du régolithe d'une profondeur de 2 m et a ramené 170 g sur Terre. Une analyse soviétique de 1978 a signalé ~0,1 % d'eau en masse dans la carotte — un résultat non confirmé et toujours débattu — préfigurant les détections confirmées ultérieures d'eau lunaire. Luna 24 a également marqué la fin du programme lunaire soviétique ; les ressources ont été orientées vers Mars et Vénus.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Proton-K depuis Baïkonour 1976-08-09.",
-      "type": "nominal"
+      "note": "Proton-K depuis Baïkonour 1976-08-09."
     },
-    {
-      "met": 5,
-      "label": "MIL",
-      "note": "Insertion en orbite lunaire.",
-      "type": "nominal"
-    },
-    {
-      "met": 9,
-      "label": "ALUNISSAGE",
-      "note": "Alunissage en douceur à Mare Crisium 1976-08-18.",
-      "type": "nominal"
-    },
-    {
-      "met": 9.5,
-      "label": "CAROTTAGE",
-      "note": "Carotte d'échantillon extraite d'une profondeur de 2 m.",
-      "type": "info"
-    },
-    {
-      "met": 10,
-      "label": "ASCENSION",
-      "note": "L'étage de remontée décolle ; injection trans-Terre.",
-      "type": "nominal"
-    },
-    {
-      "met": 13,
-      "label": "RETOUR SUR TERRE",
-      "note": "La capsule atterrit à Surgut, URSS 1976-08-22 avec 170 g de régolithe.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "étage supérieur Blok-D",
-  "flight_events": [
-    {
-      "met": 0.1,
+    "tli-or-tmi": {
       "label": "Injection translunaire",
       "description": "L'allumage de l'étage supérieur Blok D place Luna 24 sur une trajectoire translunaire."
     },
-    {
-      "met": 1.5,
+    "tcm-1": {
       "label": "Correction de trajectoire n° 1",
       "description": "Premier affinage de la trajectoire."
     },
-    {
-      "met": 4,
+    "tcm-2": {
       "label": "Correction de trajectoire n° 2",
       "description": "Affinage de la phase d'approche."
+    },
+    "loi": {
+      "label": "MIL",
+      "note": "Insertion en orbite lunaire."
+    },
+    "descent-start": {
+      "label": "ALUNISSAGE",
+      "note": "Alunissage en douceur à Mare Crisium 1976-08-18."
+    },
+    "drilling": {
+      "label": "CAROTTAGE",
+      "note": "Carotte d'échantillon extraite d'une profondeur de 2 m."
+    },
+    "ascent": {
+      "label": "ASCENSION",
+      "note": "L'étage de remontée décolle ; injection trans-Terre."
+    },
+    "earth-return": {
+      "label": "RETOUR SUR TERRE",
+      "note": "La capsule atterrit à Surgut, URSS 1976-08-22 avec 170 g de régolithe."
+    },
+    "tei": {
+      "label": "Injection trans-terrestre",
+      "description": "Trajectoire de retour directe — aucun rendez-vous de retour n'est nécessaire."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur Blok-D"
 }

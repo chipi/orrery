@@ -6,64 +6,47 @@
   "type": "ORBITADOR · REALIZADA",
   "first": "Missão lunar conjunta NASA-DoD; primeiros indícios de água gelada nos pólos lunares",
   "description": "Projetado principalmente como um demonstrador de tecnologia da Strategic Defense Initiative, Clementine passou 10 semanas na órbita lunar, retornando o primeiro mapa topográfico e multiespectral global sistemático da Lua. Medições de radar biestático no pólo sul lunar produziram os primeiros indícios tentadores de gelo de água – um resultado contestado; o Lunar Prospector (hidrogênio), o LCROSS e o Chandrayaan-1 encontraram depois indícios de gelo de água. A missão seguinte de sobrevoar o asteroide Geographos falhou quando um mau funcionamento do propulsor esgotou o propelente da espaçonave.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAR",
-      "note": "Titan II G da Base Aérea de Vandenberg.",
-      "type": "nominal"
+      "note": "Titan II G da Base Aérea de Vandenberg."
     },
-    {
-      "met": 25,
-      "label": "LOI",
-      "note": "Inserção na órbita lunar 1994-02-19.",
-      "type": "nominal"
-    },
-    {
-      "met": 30,
-      "label": "INÍCIO DO MAPEAMENTO",
-      "note": "O mapeamento multiespectral e topográfico sistemático é iniciado.",
-      "type": "info"
-    },
-    {
-      "met": 95,
-      "label": "PARTIDA",
-      "note": "Sai da órbita lunar para sobrevoar o asteroide Geographos.",
-      "type": "nominal"
-    },
-    {
-      "met": 100,
-      "label": "FALHA NO PROPULSOR",
-      "note": "O mau funcionamento do propulsor a bordo esgota o propelente; encontro com asteroide cancelado.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "estágio de impulso Star-37 da sonda (Titan II G até a órbita terrestre baixa)",
-  "flight_events": [
-    {
-      "met": 9,
+    "tli-or-tmi": {
       "label": "Injeção translunar",
       "description": "1994-02-03, após oito dias de verificação em órbita terrestre baixa. O motor de propelente sólido STAR 37FM colocou a Clementine em uma órbita de faseamento que passou duas vezes pela Terra antes de chegar à Lua."
     },
-    {
-      "met": 10,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Primeira limpeza após a injeção translunar."
     },
-    {
-      "met": 10.24,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 12.75,
+    "tcm-3": {
       "label": "TCM-3 — última antes da inserção em órbita lunar",
       "description": "Mira final de aproximação antes da inserção em órbita lunar."
     },
-    {
-      "met": 25.05,
+    "arrival": {
+      "label": "LOI",
+      "note": "Inserção na órbita lunar 1994-02-19."
+    },
+    "edl-or-oi": {
       "label": "Inserção em órbita lunar",
       "description": "1994-02-19. Captura numa órbita polar de 415 × 2.940 km. Mapeou a superfície lunar em vários comprimentos de onda ao longo de 71 dias — o primeiro mapa lunar multiespectral global de alta resolução. Dados de um experimento de radar biestático foram depois interpretados (de forma controversa) como indício de gelo de água no polo sul lunar — a descoberta que deu origem ao LRO e a todas as missões seguintes de busca de gelo."
+    },
+    "mapping-begin": {
+      "label": "INÍCIO DO MAPEAMENTO",
+      "note": "O mapeamento multiespectral e topográfico sistemático é iniciado."
+    },
+    "departure": {
+      "label": "PARTIDA",
+      "note": "Sai da órbita lunar para sobrevoar o asteroide Geographos."
+    },
+    "thruster-fail": {
+      "label": "FALHA NO PROPULSOR",
+      "note": "O mau funcionamento do propulsor a bordo esgota o propelente; encontro com asteroide cancelado."
     }
-  ]
+  },
+  "vehicle_stage": "estágio de impulso Star-37 da sonda (Titan II G até a órbita terrestre baixa)"
 }

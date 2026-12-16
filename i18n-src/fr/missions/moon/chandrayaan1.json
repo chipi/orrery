@@ -6,63 +6,31 @@
   "type": "ORBITEUR · RÉALISÉE",
   "first": "La première mission lunaire de l'Inde ; confirmation d'une présence d'eau répandue sur la Lune",
   "description": "Le premier vaisseau spatial interplanétaire de l'ISRO. L'orbiteur a livré la Moon Impact Probe à la surface lunaire — le premier objet indien sur un autre monde — et transportait 11 instruments de 6 pays. L'instrument Moon Mineralogy Mapper (M3) de la NASA, hébergé sur Chandrayaan-1, a fait la découverte qui a réécrit les manuels : les molécules d'eau sont répandues sur toute la surface lunaire, et pas seulement piégées dans les cratères polaires dans l'ombre. La mission s'est achevée brutalement en août 2009, lorsque l'ISRO a perdu le contact avec le vaisseau.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "PSLV-XL (C11) de Sriharikota.",
-      "type": "nominal"
+      "note": "PSLV-XL (C11) de Sriharikota."
     },
-    {
-      "met": 17,
+    "arrival": {
       "label": "Moi",
-      "note": "Insertion en orbite lunaire 2008-11-08.",
-      "type": "nominal"
+      "note": "Insertion en orbite lunaire 2008-11-08."
     },
-    {
-      "met": 24,
+    "mip-impact": {
       "label": "IMPACT DU MIP",
-      "note": "Moon Impact Probe a ciblé un atterrissage brutal près du pôle sud.",
-      "type": "info"
+      "note": "Moon Impact Probe a ciblé un atterrissage brutal près du pôle sud."
     },
-    {
-      "met": 320,
+    "contact-lost": {
       "label": "CONTACT PERDU",
-      "note": "Communication perdue le 2009-08-29 ; 312 jours d'opérations.",
-      "type": "warning"
+      "note": "Communication perdue le 2009-08-29 ; 312 jours d'opérations."
+    },
+    "tli-or-tmi": {
+      "label": "Injection trans-lunaire",
+      "description": "Une série d'allumages de périgée de phasage a fait passer Chandrayaan-1 de l'orbite terrestre à un transfert lunaire — la même stratégie d'élévation d'orbite terrestre économe en énergie que l'ISRO réutiliserait ensuite pour Mangalyaan."
+    },
+    "edl-or-oi": {
+      "label": "Insertion en orbite lunaire + largage de la MIP",
+      "description": "2008-11-08. Capturée sur une orbite polaire de 504 × 7 502 km, abaissée à 100 km le 2008-11-12. Largage de la sonde d'impact lunaire (Moon Impact Probe) le 2008-11-14, qui s'est écrasée à la surface du cratère Shackleton, près du pôle Sud, faisant de l'Inde la 5e agence spatiale nationale à atteindre la surface lunaire. Mission terminée le 2009-08-29 (10 mois) lorsque ses blocs d'alimentation électrique sont tombés en panne. Les données de M³ de la NASA ont ensuite été analysées pour découvrir la présence d'eau à la surface lunaire, à plus de 40 ppm."
     }
-  ],
-  "vehicle_stage": "quatrième étage PS4 du PSLV",
-  "flight_events": [
-    {
-      "met": 8,
-      "label": "Injection translunaire",
-      "description": "Une série d'allumages de phasage au périgée fait passer Chandrayaan-1 de l'orbite terrestre au transfert lunaire — la même stratégie économe de relèvement d'orbite terrestre que l'ISRO réutilisera pour Mangalyaan."
-    },
-    {
-      "met": 9.8,
-      "label": "TCM-1",
-      "description": "Allumage de nettoyage après l'injection translunaire."
-    },
-    {
-      "met": 11.15,
-      "label": "TCM-2",
-      "description": "Affinage à mi-croisière."
-    },
-    {
-      "met": 12,
-      "label": "TCM-3",
-      "description": "Affinage à mi-croisière."
-    },
-    {
-      "met": 12.5,
-      "label": "TCM-4",
-      "description": "Affinage de la phase d'approche."
-    },
-    {
-      "met": 13.85,
-      "label": "TCM-5 — dernière avant l'insertion en orbite lunaire",
-      "description": "Visée d'approche finale."
-    }
-  ]
+  },
+  "vehicle_stage": "quatrième étage PS4 du PSLV"
 }

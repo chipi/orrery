@@ -7,49 +7,35 @@
   "first": "Chinas erste Mondmission und erstes chinesisches Raumfahrzeug, das den Mond erreichte",
   "description": "Die erste Phase des chinesischen Mondforschungsprogramms (CLEP) und erste Mission der CNSA jenseits der Erde. Gestartet 2007-10-24 vom Kosmodrom Xichang auf einer Long March 3A, trat Chang'e 1 (benannt nach der Mondgöttin der chinesischen Folklore) am 2007-11-07 in eine 200-km-Kreispolar-Mondumlaufbahn ein. Trug 8 Instrumente — eine CCD-Stereokamera, ein Laser-Altimeter, ein abbildendes Spektrometer, Gamma- und Röntgen-Spektrometer, ein Mikrowellen-Radiometer, einen Sonnenwind-Detektor und einen Hochenergie-Teilchen-Detektor. Erzeugte Chinas erste vollständige globale Mondoberflächentopographiekarte in einer Auflösung von 120–200 m und Elementhäufigkeitskarten für Th, K, U, O, Si, Mg, Al, Ca, Ti, Fe. Mission gezielt beendet am 2009-03-01 mit einem kontrollierten Aufprall bei 1,50° S, 52,36° E in Mare Fecunditatis — Chinas erstes Objekt auf der Mondoberfläche, was den Weg für Chang'e 3 (2013 Oberflächenlandung) und Chang'e 5 (2020 Probenrückführung) ebnete. Betrieb über 16 Monate — 4 Monate über nominal.",
   "dispatch": "Chang'e 1 markierte einen Meilenstein in der chinesischen Raumfahrt — das erste Raumfahrzeug des Landes, das den Mond erreichte und eine vollständige globale Topografiekarte der Mondoberfläche erstellte. Der Orbiter, benannt nach der antiken Mondgöttin, demonstrierte Chinas wachsende Fähigkeiten in der interplanetaren Erkundung und legte den Grundstein für eine ehrgeizige Serie von Mondmissionen, die später mit bemannten Landungen und Probenrückführungen fortgesetzt werden sollte.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Long March 3A vom Xichang LC-3 am 2007-10-24 10:05 UTC.",
-      "type": "nominal"
+      "note": "Long March 3A vom Xichang LC-3 am 2007-10-24 10:05 UTC."
     },
-    {
-      "met": 6.965,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Translunar-Injektion über Erd-Parkorbit + Phasenorbits.",
-      "type": "nominal"
+      "note": "Translunar-Injektion über Erd-Parkorbit + Phasenorbits."
     },
-    {
-      "met": 11.715,
+    "edl-or-oi-1": {
       "label": "LOI",
-      "note": "Mondumlaufbahneinschuss am 2007-11-05 — erstes chinesisches Raumfahrzeug am Mond.",
-      "type": "nominal"
+      "note": "Mondumlaufbahneinschuss am 2007-11-05 — erstes chinesisches Raumfahrzeug am Mond."
     },
-    {
-      "met": 200,
-      "label": "GLOBALE TOPOGRAFIEKARTE",
-      "note": "Stereo-CCD + Laser-Höhenmesser erzeugen Chinas erste vollständige globale Mondtopografiekarte mit einer Auflösung von 120–200 m.",
-      "type": "info"
-    },
-    {
-      "met": 494,
-      "label": "MARE-FECUNDITATIS-EINSCHLAG",
-      "note": "Kontrollierter Einschlag bei 1,50° S, 52,36° E am 2009-03-01 — Chinas erstes Objekt auf der Mondoberfläche.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "dritte Stufe der Long March 3A (H-18)",
-  "flight_events": [
-    {
-      "met": 12.719,
+    "edl-or-oi-2": {
       "label": "LOI-2 — Mondumlaufbahn abgesenkt",
       "description": "2007-11-06 03:21 UT. Eine 14-minütige zweite Bremszündung (bis 03:35 UT) senkt die Umlaufbahn auf 3,5 Stunden Umlaufzeit, 213 x 1.700 km."
     },
-    {
-      "met": 13.596,
+    "edl-or-oi-3": {
       "label": "LOI-3 — 200-km-Wissenschaftsumlaufbahn um den Mond erreicht",
       "description": "2007-11-07 00:24 UT. Eine letzte 10-minütige Zündung (bis 00:34 UT) bremst die Sonde auf 1,59 km/s ab und bringt sie in die kreisförmige, stark geneigte Wissenschaftsumlaufbahn in 200 km Höhe mit 127 Minuten Umlaufzeit."
+    },
+    "global-topo-map": {
+      "label": "GLOBALE TOPOGRAFIEKARTE",
+      "note": "Stereo-CCD + Laser-Höhenmesser erzeugen Chinas erste vollständige globale Mondtopografiekarte mit einer Auflösung von 120–200 m."
+    },
+    "mare-fecunditatis-impact": {
+      "label": "MARE-FECUNDITATIS-EINSCHLAG",
+      "note": "Kontrollierter Einschlag bei 1,50° S, 52,36° E am 2009-03-01 — Chinas erstes Objekt auf der Mondoberfläche."
     }
-  ]
+  },
+  "vehicle_stage": "dritte Stufe der Long March 3A (H-18)"
 }

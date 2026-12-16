@@ -6,31 +6,23 @@
   "type": "DOOR DE SHUTTLE UITGEZET GAMMASTRALINGSOBSERVATORIUM · AFGESLOTEN",
   "first": "De shuttlevlucht die het Compton Gamma Ray Observatory losliet van de robotarm nadat een noodruimtewandeling de vastzittende antenne had bevrijd",
   "description": "STS-37 lanceerde Atlantis op 5 april 1991 om 14:22:45 UTC van lanceerplatform 39B met het Gamma Ray Observatory (GRO), het tweede van de vier Grote Observatoria van NASA, in de ladingruimte. Op vliegdag 3 tilde de arm het observatorium op, maar de hoogwinstantenne klapte niet uit, en schudden met stuurraketten en met de arm hielp niet. Er volgde een noodruimtewandeling van Jerry Ross en Jay Apt, en de antenne kwam al vroeg los. De arm liet het observatorium op 7 april om 22:36:47 UTC los, drie omlopen later dan gepland. Een geplande ruimtewandeling op vliegdag 4 testte uitrusting en het gebruik van de arm. Atlantis landde op 11 april op Edwards Air Force Base, een dag te laat vanwege harde wind. Het observatorium, later Compton genoemd, werkte tot juni 2000; NASA noemt 4 juni 2000 als het einde, toen het de atmosfeer weer binnenging.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Atlantis van lanceerplatform 39B, 5 april 1991, 14:22:45 UTC.",
-      "type": "nominal"
+      "note": "Atlantis van lanceerplatform 39B, 5 april 1991, 14:22:45 UTC."
     },
-    {
-      "met": 2.343,
+    "anomaly": {
       "label": "ANTENNE KLEMT",
-      "note": "De hoogwinstantenne klapte niet uit; schudden met stuurraketten en arm mislukte, en een noodruimtewandeling maakte haar los. Het rapport geeft geen kloktijd.",
-      "type": "warning"
+      "note": "De hoogwinstantenne klapte niet uit; schudden met stuurraketten en arm mislukte, en een noodruimtewandeling maakte haar los. Het rapport geeft geen kloktijd."
     },
-    {
-      "met": 2.343,
+    "separation": {
       "label": "OBSERVATORIUM LOSGELATEN",
-      "note": "Op 7 april om 22:36:47 UTC losgelaten door de arm, drie omlopen later dan gepland.",
-      "type": "nominal"
+      "note": "Op 7 april om 22:36:47 UTC losgelaten door de arm, drie omlopen later dan gepland."
     },
-    {
-      "met": 5.9811,
+    "earth-return": {
       "label": "LANDING",
-      "note": "Edwards, baan 33 op de opgedroogde meerbodem, 11 april 1991, 13:55:29 UTC, een dag te laat vanwege wind.",
-      "type": "nominal"
+      "note": "Edwards, baan 33 op de opgedroogde meerbodem, 11 april 1991, 13:55:29 UTC, een dag te laat vanwege wind."
     }
-  ],
+  },
   "vehicle_stage": "Space Shuttle"
 }

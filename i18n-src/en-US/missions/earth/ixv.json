@@ -6,37 +6,37 @@
   "type": "RE-ENTRY TEST VEHICLE · FLOWN",
   "first": "ESA's first lifting-body re-entry flight, a 100-minute suborbital test that ended in a recovered splashdown in the Pacific",
   "description": "IXV, ESA's Intermediate eXperimental Vehicle, left Kourou on a Vega on 11 February 2015 at 13:40 UTC and separated about 18 minutes later at about 340 km, on a suborbital path. It peaked at about 412 km, then entered the atmosphere at 120 km and 7.5 km/s, the speed of a return from low Earth orbit, with surface temperatures near 1,700 C. The five-metre craft flew itself, recording data from more than 300 sensors, and about 100 minutes after launch came down under parachutes in the Pacific west of the Galapagos. The ship Nos Aries recovered it for study in Europe.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Vega VV04 from Kourou, 11 February 2015, 13:40 UTC.",
-      "type": "nominal"
+      "title": "Launch from Kourou",
+      "description": "11 February 2015 at 13:40 UTC (10:40 local), Vega flight VV04 from French Guiana."
     },
-    {
-      "met": 0.0125,
+    "separation": {
       "label": "IXV SEPARATES",
       "note": "About 18 min after liftoff, at about 340 km.",
-      "type": "nominal"
+      "title": "IXV separates",
+      "description": "About 18 minutes after liftoff at about 340 km, on a suborbital path."
     },
-    {
-      "met": 0.0222,
+    "phasing": {
       "label": "HIGHEST POINT",
       "note": "About 32 min in, at about 412 km.",
-      "type": "nominal"
+      "title": "Highest point",
+      "description": "About 32 minutes after liftoff the vehicle peaked at about 412 km."
     },
-    {
-      "met": 0.0444,
+    "edl-or-oi": {
       "label": "ENTRY",
       "note": "About 64 min in, at 120 km and 7.5 km/s.",
-      "type": "nominal"
+      "title": "Entry into Earth's atmosphere",
+      "description": "About 64 minutes in, at 120 km and 7.5 km/s, with surface temperatures near 1,700 C."
     },
-    {
-      "met": 0.0694,
+    "arrival": {
       "label": "SPLASHDOWN",
       "note": "About 100 min after launch, in the Pacific west of the Galapagos; recovered by Nos Aries.",
-      "type": "nominal"
+      "title": "Splashdown",
+      "description": "About 100 minutes after launch IXV came down under parachutes in the Pacific, west of the Galapagos, and was recovered by the ship Nos Aries."
     }
-  ],
+  },
   "vehicle_stage": "Vega AVUM fourth stage"
 }

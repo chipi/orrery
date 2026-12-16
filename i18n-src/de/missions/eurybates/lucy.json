@@ -6,74 +6,59 @@
   "type": "MEHRFACH-VORBEIFLUG · AKTIV",
   "first": "Erste Mission zu den Jupiter-Trojanern; besucht 11 Körper auf 8 Asteroiden und ihren Monden auf einer einzigen 12-jährigen Flugbahn — eine Rekordanzahl von Objekten auf getrennten Sonnenumlaufbahnen",
   "description": "Lucy greift nach den Lagrange-Wolken L4 und L5 — Populationen ursprünglicher Asteroiden, die Jupiter um 60° vorauslaufen und nachfolgen und von denen man glaubt, dass sie Material aus der äußeren protoplanetaren Scheibe bewahrt haben. Drei Erd-Swing-bys (2022, 2024, 2030) bilden eine einzige Flugbahn, die sieben Trojaner-Asteroiden plus zusätzliche Ziele im Hauptgürtel besucht. Erste Asteroidenbegegnung: (152830) Dinkinesh (2023-11-01, ~790 m), bei der Aufnahmen den Kontaktbinär-Begleiter Selam offenbarten. Zusätzliches Ziel im Hauptgürtel: Donaldjohanson 2025-04. L4-Schwarm: Eurybates + Mond Queta (2027-08), Polymele (2027-09), Leucus (2028-04), Orus (2028-11). Nach EGA-3 (2030-12) der nachlaufende L5-Schwarm: Doppelasteroid Patroklos–Menoitios (2033-03) — der größte bekannte Trojaner-Doppelasteroid, ein passender Höhepunkt für die Namensgeberin der Mission (Lucy, das Hominiden-Fossil; Patroklos und Menoitios, die beiden Gestalten, die in der Ilias gemeinsam fielen).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Atlas V 401 von Cape Canaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 401 von Cape Canaveral SLC-41."
     },
-    {
-      "met": 365,
+    "flyby-1": {
       "label": "EGA-1",
-      "note": "Erste Schwerkraftunterstützung durch die Erde 2022-10-16.",
-      "type": "info"
+      "note": "Erste Schwerkraftunterstützung durch die Erde 2022-10-16."
     },
-    {
-      "met": 746,
+    "flyby-2": {
       "label": "DINKINESH",
-      "note": "2023-11-01. Erster Asteroidenvorbeiflug — ~790 m Hauptgürtelelement; Satellit Selam (Kontaktbinär) entdeckt.",
-      "type": "info"
+      "note": "2023-11-01. Erster Asteroidenvorbeiflug — ~790 m Hauptgürtelelement; Satellit Selam (Kontaktbinär) entdeckt."
     },
-    {
-      "met": 1282,
-      "label": "DONALDJOHANSON",
-      "note": "Bonusvorbeiflug im Hauptgürtel 2025-04. C-Typ-Kontaktbinärasteroid von etwa 8 km Länge.",
-      "type": "info"
-    },
-    {
-      "met": 2126.001,
-      "label": "EURYBATES + QUETA",
-      "note": "2027-08. Erster Trojanerkontakt. 64-km C-Typ + 1-km Mond.",
-      "type": "info"
-    },
-    {
-      "met": 2160,
-      "label": "POLYMELE",
-      "note": "21-km P-Typ-Trojaner mit unbenanntem Satelliten.",
-      "type": "info"
-    },
-    {
-      "met": 2376,
-      "label": "LEUCUS",
-      "note": "35-km D-Typ-Trojaner, langsamer Rotator (446 h).",
-      "type": "info"
-    },
-    {
-      "met": 2583,
-      "label": "ORUS",
-      "note": "51-km D-Typ-Trojaner.",
-      "type": "info"
-    },
-    {
-      "met": 3358,
-      "label": "EGA-3",
-      "note": "Letzte Schwerkraftunterstützung durch die Erde 2030-12. Wendet sich zur L5-Wolke.",
-      "type": "info"
-    },
-    {
-      "met": 4155,
-      "label": "PATROCLUS-MENOETIUS",
-      "note": "2033-03. Missionshöhepunkt: 113-km + 104-km Trojaner-Binär.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur-Oberstufe (Atlas V 401)",
-  "flight_events": [
-    {
-      "met": 1154,
+    "flyby-3": {
       "label": "Swing-by an der Erde Nr. 2",
       "description": "2024-12-13 (nach dem überarbeiteten Missionsprofil)."
+    },
+    "flyby-4": {
+      "label": "DONALDJOHANSON",
+      "note": "Bonusvorbeiflug im Hauptgürtel 2025-04. C-Typ-Kontaktbinärasteroid von etwa 8 km Länge."
+    },
+    "flyby-5": {
+      "label": "EURYBATES + QUETA",
+      "note": "2027-08. Erster Trojanerkontakt. 64-km C-Typ + 1-km Mond."
+    },
+    "flyby-6": {
+      "label": "POLYMELE",
+      "note": "21-km P-Typ-Trojaner mit unbenanntem Satelliten."
+    },
+    "flyby-7": {
+      "label": "LEUCUS",
+      "note": "35-km D-Typ-Trojaner, langsamer Rotator (446 h)."
+    },
+    "flyby-8": {
+      "label": "ORUS",
+      "note": "51-km D-Typ-Trojaner."
+    },
+    "flyby-9": {
+      "label": "EGA-3",
+      "note": "Letzte Schwerkraftunterstützung durch die Erde 2030-12. Wendet sich zur L5-Wolke."
+    },
+    "edl-or-oi": {
+      "label": "PATROCLUS-MENOETIUS",
+      "note": "2033-03. Missionshöhepunkt: 113-km + 104-km Trojaner-Binär."
+    },
+    "tli-or-tmi": {
+      "label": "Injektion in den Trojaner-Bereich",
+      "description": "Die Oberstufe Centaur bringt Lucy auf eine komplexe Flugbahn mit mehreren Begegnungen, bei der drei Swing-by-Manöver an der Erde (2022, 2024, 2030) genutzt werden, um beide Trojaner-Schwärme zu erreichen."
+    },
+    "arrival": {
+      "label": "Annäherung an Eurybates (L4-Trojaner)",
+      "description": "2027-08-12. Lucy erreicht die Trojaner-Wolke am L4."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-Oberstufe (Atlas V 401)"
 }

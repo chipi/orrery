@@ -6,37 +6,27 @@
   "type": "LANDER CARGO · PIANIFICATA",
   "first": "Primo volo dell'architettura del lander lunare Blue Moon di Blue Origin",
   "description": "Il primo lander cargo Blue Moon di Blue Origin, commissionato nell'ambito del programma CLPS (Commercial Lunar Payload Services) della NASA. Un veicolo di discesa a stadio singolo alimentato dal motore criogenico BE-7, progettato per portare fino a circa 3 tonnellate di carico utile sulla superficie lunare. Viene lanciato dal New Glenn di Blue Origin da Cape Canaveral, viene lasciato in orbita terrestre bassa, poi esegue con il proprio BE-7 l'iniezione translunare, l'inserimento in orbita lunare e la discesa propulsa. Il volo cargo Mark 1 precede il Mark 2, certificato per il trasporto di esseri umani, che la NASA ha commissionato per gli allunaggi con equipaggio di Artemis — ora uno dei due lander candidati per Artemis IV e le missioni successive.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO DEL NUOVO GLENN",
-      "note": "Decolla da Cape Canaveral LC-36; il primo stadio rientra per il recupero lungo la rotta di volo.",
-      "type": "nominal"
+      "note": "Decolla da Cape Canaveral LC-36; il primo stadio rientra per il recupero lungo la rotta di volo."
     },
-    {
-      "met": 0.2,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Il BE-7 del lander esegue l'accensione di iniezione translunare; il New Glenn lo ha lasciato in orbita terrestre bassa.",
-      "type": "nominal"
+      "note": "Il BE-7 del lander esegue l'accensione di iniezione translunare; il New Glenn lo ha lasciato in orbita terrestre bassa."
     },
-    {
-      "met": 1.5,
+    "tcm": {
       "label": "TCM-1",
-      "note": "Prima correzione di metà percorso.",
-      "type": "nominal"
+      "note": "Prima correzione di metà percorso."
     },
-    {
-      "met": 4,
+    "arrival": {
       "label": "LOI",
-      "note": "Inserimento nell'orbita lunare tramite il motore principale BE-7.",
-      "type": "nominal"
+      "note": "Inserimento nell'orbita lunare tramite il motore principale BE-7."
     },
-    {
-      "met": 4.1,
+    "edl-or-oi": {
       "label": "DISCESA MOTORIZZATA",
-      "note": "Discesa a spinta regolata del BE-7 verso la superficie lunare — primo allunaggio di Blue Origin.",
-      "type": "info"
+      "note": "Discesa a spinta regolata del BE-7 verso la superficie lunare — primo allunaggio di Blue Origin."
     }
-  ],
+  },
   "vehicle_stage": "secondo stadio del New Glenn (fino all'orbita terrestre bassa)"
 }

@@ -78,28 +78,32 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Atlantis from Pad 39A",
-        "description": "27 June 1995 at 19:32:18.988 UTC (3:32 p.m. EDT) from Pad 39A at Kennedy Space Center: five astronauts and the two cosmonauts of the Mir-19 crew, the 100th U.S. human spaceflight mission."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 1.7277,
-        "type": "arrival",
-        "label": "Docking at Kristall's port on Mir",
-        "description": "29 June 1995, 216 nautical miles (400 km) above the Lake Baikal region (NASA Mir Mission Chronicle). Gibson flew the last stretch by hand, up to Mir from directly below so that Earth's gravity braked the approach, held at 250 ft (76 m) until both ground teams gave a go, then closed at 0.1 ft/s. Capture latch at about 13:00:14 UTC and hooks closed at 13:08:18 UTC (mission report); contact at about 0.107 ft/s, off by under one inch and 0.5 degree per axis."
+        "time_precision": "minute",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "separation",
         "met_days": 6.6512,
-        "type": "separation",
-        "label": "Undocking from Mir",
-        "description": "4 July 1995 at 11:10 UTC (7:10 a.m. EDT; Spacefacts 11:09:42). The Mir-19 crew had left Mir in their Soyuz TM-21 to a point a short way off and photographed Mir with Atlantis still docked; Atlantis undocked about 15 minutes later and flew round the station."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "earth-return",
         "met_days": 9.8071,
-        "type": "earth_return",
-        "label": "Landing at Kennedy Space Center",
-        "description": "7 July 1995 at 14:54:36 UTC (10:54 a.m. EDT) on Runway 15 at Kennedy Space Center, after 9 days 19 hours 22 minutes and 153 revolutions; Mir-18's Thagard, Dezhurov and Strekalov came home aboard."
+        "time_precision": "minute",
+        "kind": "earth_return",
+        "severity": "nominal"
       }
     ]
   }

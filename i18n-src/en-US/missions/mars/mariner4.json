@@ -6,11 +6,32 @@
   "type": "FLYBY · FLOWN",
   "first": "First spacecraft to reach Mars and return close-up images of another planet",
   "description": "The mission that ended dreams of a habitable Mars. Mariner 4's 22 grainy images, taken during a 25-minute closest approach at 9,846 km altitude, showed a cratered surface resembling the Moon — no canals, no vegetation, no obvious life. The atmosphere was about 15 times thinner than expected. The discovery reshaped Mars in the public imagination from sister-Earth to dead world. Tracking the spacecraft also produced a measurement of the solar wind's structure between planets.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Atlas LV-3 Agena-D lifts off from Cape Canaveral LC-12.", "type": "nominal" },
-    { "met": 8, "label": "TCM-1", "note": "First mid-course correction completed; trajectory locked.", "type": "nominal" },
-    { "met": 229, "label": "MARS FLYBY", "note": "Closest approach 9,846 km. 22 images returned over about three weeks of data playback.", "type": "nominal" },
-    { "met": 229.5, "label": "FIRST IMAGES", "note": "First close-up images of another planet ever returned to Earth.", "type": "info" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Atlas LV-3 Agena-D lifts off from Cape Canaveral LC-12.",
+      "title": "Launch — Atlas-Agena D",
+      "description": "Cape Canaveral, 1964-11-28. The first successful Mars mission of any kind — earlier Soviet attempts (Mars 1960A/B/C) and NASA's Mariner 3 (failed shroud separation 3 weeks before) all collapsed before reaching Mars."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars injection",
+      "description": "Agena D upper stage burn sends Mariner 4 on a 228-day transfer to Mars."
+    },
+    "tcm": {
+      "label": "TCM-1",
+      "note": "First mid-course correction completed; trajectory locked.",
+      "description": "First mid-course correction."
+    },
+    "flyby": {
+      "label": "MARS FLYBY",
+      "note": "Closest approach 9,846 km. 22 images returned over about three weeks of data playback.",
+      "title": "Mars — first successful flyby",
+      "description": "Closest approach 9,846 km on 1965-07-15 UTC (1965-07-14 US Eastern) — the first close-up images of Mars ever returned, shattering the pre-spacecraft picture of canals + dense atmosphere. The 22 grainy images revealed cratered terrain resembling the Moon and a thin (4.1–7 mbar) CO₂ atmosphere — Mars looked dead, not Earth-like, and the discovery reshaped a generation of planetary science."
+    },
+    "first-images": {
+      "label": "FIRST IMAGES",
+      "note": "First close-up images of another planet ever returned to Earth."
+    }
+  },
   "vehicle_stage": "Agena D upper stage"
 }

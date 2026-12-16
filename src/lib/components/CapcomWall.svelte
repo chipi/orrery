@@ -35,7 +35,7 @@
     getMapInput,
   }: {
     missionId: string;
-    /** The merged, MET-sorted list (`mergeFlightEvents`): its index is each event's number. */
+    /** The mission's MET-sorted event list (ADR-107): its index is each event's number. */
     events: readonly MissionEvent[];
     /** The page's MET (days), read 4 times a second. */
     getMet: () => number;

@@ -6,18 +6,14 @@
   "type": "LANDER · COMPLETATA",
   "first": "Più lunga sopravvivenza in superficie di qualsiasi missione su Venere (127 min); prime panoramiche a colori e primo audio dalla superficie di un altro pianeta",
   "description": "L'apice del programma sovietico Venera. Venera 13 fu lanciata il 1981-10-30 e atterrò il 1982-03-01 a 7,5°S 303°E negli altopiani di Phoebe Regio. Condizioni in superficie all'atterraggio: 457 °C, 89 atm, foschia di acido solforico. Il lander sopravvisse 127 minuti — circa quattro volte i 32 minuti di progetto — restituendo le prime panoramiche a colori della superficie di un altro pianeta, registrando l'audio del vento con un microfono e usando il suo trapano e uno spettrometro a fluorescenza X di bordo per determinare che il basalto del sito di atterraggio aveva una composizione alcalina a leucite, debolmente differenziata. La sonda gemella Venera 14 eseguì operazioni identiche in un altro sito cinque giorni dopo. La serie Venera (1967–1983) resta a oggi l'unico programma di superficie riuscito su Venere.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Il Proton-K / D-1 lancia Venera 13 da Bajkonur su una crociera di 122 giorni.",
-      "type": "nominal"
+      "note": "Il Proton-K / D-1 lancia Venera 13 da Bajkonur su una crociera di 122 giorni."
     },
-    {
-      "met": 122,
+    "edl-or-oi": {
       "label": "ATTERRAGGIO SUPERFICIE VENERE",
-      "note": "Atterraggio a Phoebe Regio a 7,5°S 303°E; 127 minuti di operazioni in superficie a 457 °C / 89 atm.",
-      "type": "nominal"
+      "note": "Atterraggio a Phoebe Regio a 7,5°S 303°E; 127 minuti di operazioni in superficie a 457 °C / 89 atm."
     }
-  ]
+  }
 }

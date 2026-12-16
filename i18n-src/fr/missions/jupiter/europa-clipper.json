@@ -6,37 +6,31 @@
   "type": "ORBITEUR + SURVOL MULTIPLE · ACTIVE",
   "first": "Première mission dédiée à la caractérisation de l'habitabilité d'une lune glacée ; vaisseau spatial le plus volumineux que la NASA ait jamais lancé pour une mission planétaire (6065 kg, panneaux solaires de 100 m²)",
   "description": "Europa Clipper se rend à Jupiter pour étudier Europe — une lune glacée de 3121 km, censée abriter un océan global d'eau liquide sous une croûte de glace de 15–25 km, l'environnement potentiellement habitable le plus accessible du système solaire. Lancé le 2024-10-14 sur un Falcon Heavy avec une C3 de 41,7. Une assistance gravitationnelle de Mars en mars 2025 a infléchi la trajectoire vers la Terre ; une assistance gravitationnelle terrestre en 2026-12 donne l'impulsion finale vers l'extérieur ; arrivée à Jupiter le 2030-04-11 pour l'insertion en orbite. La tournée orbitale comprend 49 survols rapprochés d'Europe en quatre ans — à moins de 25 km de sa surface lors des passages les plus proches ; elle est conçue pour cartographier toute la lune tout en limitant la dose reçue par la sonde dans les terribles ceintures de radiation de Jupiter. Instruments : radar à pénétration de glace REASON, spectromètre de masse MASPEX (échantillonne la matière d'un éventuel panache), imageur thermique E-THEMIS (repère les geysers actifs), magnétomètre et instruments à plasma qui confirment la profondeur de l'océan d'après la réponse magnétique induite.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Falcon Heavy depuis Kennedy LC-39A.",
-      "type": "nominal"
+      "note": "Falcon Heavy depuis Kennedy LC-39A."
     },
-    {
-      "met": 138,
+    "flyby-1": {
       "label": "ASSISTANCE GRAVITATIONNELLE DE MARS",
-      "note": "2025-03-01. Infléchit la trajectoire en vue de la nouvelle rencontre avec la Terre.",
-      "type": "info"
+      "note": "2025-03-01. Infléchit la trajectoire en vue de la nouvelle rencontre avec la Terre."
     },
-    {
-      "met": 780,
+    "flyby-2": {
       "label": "ASSISTANCE GRAVITATIONNELLE TERRESTRE",
-      "note": "2026-12-03. Accélération finale vers Jupiter.",
-      "type": "info"
+      "note": "2026-12-03. Accélération finale vers Jupiter."
     },
-    {
-      "met": 2005,
+    "arrival": {
       "label": "APPROCHE DE JUPITER",
-      "note": "11/04/2030. Approche finale de JOI.",
-      "type": "info"
+      "note": "11/04/2030. Approche finale de JOI."
     },
-    {
-      "met": 2005.005,
+    "edl-or-oi": {
       "label": "INSERTION EN ORBITE DE JUPITER",
-      "note": "Allumage d'insertion en orbite. 49 survols d'Europe sur 4 ans à suivre.",
-      "type": "info"
+      "note": "Allumage d'insertion en orbite. 49 survols d'Europe sur 4 ans à suivre."
+    },
+    "tli-or-tmi": {
+      "label": "Départ de la Terre",
+      "description": "Le deuxième étage du Falcon Heavy place Clipper avec un C3 de 41,7 km²/s² sur une trajectoire d'assistance gravitationnelle martienne."
     }
-  ],
+  },
   "vehicle_stage": "deuxième étage du Falcon Heavy"
 }

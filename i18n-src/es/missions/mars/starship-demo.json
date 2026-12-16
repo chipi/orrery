@@ -6,31 +6,23 @@
   "type": "DEMO MARCIANA NO TRIPULADA · CANCELADA",
   "first": "Primer sistema de lanzamiento totalmente reutilizable que intenta aterrizar en Marte",
   "description": "Una demostración no tripulada de la arquitectura Starship a Marte: lanzamiento sobre Super Heavy, repostaje en LEO desde una variante cisterna, luego inyección transmarciana de una Starship totalmente cargada y descenso propulsado a la superficie marciana. SpaceX apuntaba a la ventana de finales de 2026. En febrero de 2026, Elon Musk dio prioridad a la Luna y dijo que el trabajo en Marte empezaría dentro de unos cinco a siete años, con lo que abandonó el objetivo de finales de 2026; no hay nueva fecha. Una Starship marciana posaría unas cien toneladas por aterrizaje, frente a unos pocos miles de kilogramos de los módulos actuales.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Starship desde Boca Chica o Cabo Cañaveral — primer lanzamiento interplanetario con un lanzador superpesado.",
-      "type": "nominal"
+      "note": "Starship desde Boca Chica o Cabo Cañaveral — primer lanzamiento interplanetario con un lanzador superpesado."
     },
-    {
-      "met": 1,
+    "orbital-refilling": {
       "label": "REPOSTAJE ORBITAL",
-      "note": "Encuentro con cisternas y transferencia de propelente en LEO a lo largo de varios vuelos.",
-      "type": "nominal"
+      "note": "Encuentro con cisternas y transferencia de propelente en LEO a lo largo de varios vuelos."
     },
-    {
-      "met": 2,
+    "tmi-burn": {
       "label": "ENCENDIDO ITM",
-      "note": "Inyección trans-Marte desde LEO con los depósitos llenos.",
-      "type": "nominal"
+      "note": "Inyección trans-Marte desde LEO con los depósitos llenos."
     },
-    {
-      "met": 274,
+    "mars-landing": {
       "label": "ATERRIZAJE EN MARTE",
-      "note": "Descenso propulsado a la superficie de Marte — sin paracaídas, sin airbags, sin grúa aérea.",
-      "type": "info"
+      "note": "Descenso propulsado a la superficie de Marte — sin paracaídas, sin airbags, sin grúa aérea."
     }
-  ],
+  },
   "vehicle_stage": "etapa superior Starship"
 }

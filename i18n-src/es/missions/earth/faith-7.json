@@ -10,30 +10,22 @@
   "type": "TRIPULADO ÓRBITA TERRESTRE · REALIZADA",
   "first": "Último vuelo orbital tripulado en solitario estadounidense; 22 órbitas / 34 horas",
   "description": "El vuelo de 22 órbitas de Gordon Cooper — última misión Mercury y último vuelo orbital tripulado en solitario estadounidense de la historia (todos los programas estadounidenses posteriores volaron con tripulación múltiple). Duración 34 h 19 min — más que todos los vuelos Mercury anteriores juntos. Cooper realizó observación de la Tierra, fotografía y comió en el espacio. Al final de la misión, una falla en el suministro eléctrico obligó al control manual de toda la actitud y del encendido de retrocohetes — Cooper utilizó las marcas de alineación pintadas en la ventanilla contra el horizonte terrestre para orientarse, logrando el amerizaje más preciso de cualquier vuelo Mercury (a unos 6 km (4 mi) del buque de recuperación USS Kearsarge). La cápsula Faith 7 está expuesta en el Space Center Houston, TX.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Atlas LV-3B desde Cabo Cañaveral LC-14, 1963-05-15 13:04 UTC.",
-      "type": "nominal"
+      "note": "Atlas LV-3B desde Cabo Cañaveral LC-14, 1963-05-15 13:04 UTC."
     },
-    {
-      "met": 0.00347,
+    "orbit-insert": {
       "label": "INSERCIÓN EN ÓRBITA",
-      "note": "Inserción en una órbita terrestre de 161 × 267 km.",
-      "type": "nominal"
+      "note": "Inserción en una órbita terrestre de 161 × 267 km."
     },
-    {
-      "met": 1.3,
+    "power-failure": {
       "label": "FALLO ELÉCTRICO",
-      "note": "Fallo del suministro eléctrico; Cooper pasa al control manual de actitud + encendido de retrocohetes, lo que le valió su fama de «mejor piloto».",
-      "type": "warning"
+      "note": "Fallo del suministro eléctrico; Cooper pasa al control manual de actitud + encendido de retrocohetes, lo que le valió su fama de «mejor piloto»."
     },
-    {
-      "met": 1.43,
+    "splashdown": {
       "label": "AMERIZAJE",
-      "note": "Océano Pacífico, a unos 6 km (4 mi) del buque de recuperación tras 22 órbitas / 34 h 19 min. Recuperación por el USS Kearsarge.",
-      "type": "nominal"
+      "note": "Océano Pacífico, a unos 6 km (4 mi) del buque de recuperación tras 22 órbitas / 34 h 19 min. Recuperación por el USS Kearsarge."
     }
-  ]
+  }
 }

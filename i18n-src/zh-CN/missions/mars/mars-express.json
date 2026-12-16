@@ -6,49 +6,43 @@
   "type": "轨道器 · 运行中",
   "first": "欧洲首次前往其他行星的探测任务；运行时间最长的非NASA火星轨道器",
   "description": "ESA首次前往地球以外行星的任务。该轨道器取得了最长的火星大气连续观测记录，绘制了水冰沉积、甲烷羽流以及这颗行星三维天气的分布图。它搭载的英国制造的着陆器Beagle 2抵达了火星表面，但太阳能电池板始终没有完全展开——2004年被宣告失联，2015年被NASA的Mars Reconnaissance Orbiter发现其完好无损。该轨道器已进入运行的第三个十年。",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "发射",
-      "note": "Soyuz-FG / Fregat火箭从拜科努尔发射升空",
-      "type": "nominal"
+      "note": "Soyuz-FG / Fregat火箭从拜科努尔发射升空"
     },
-    {
-      "met": 2,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "首次中途修正",
-      "type": "nominal"
+      "note": "首次中途修正"
     },
-    {
-      "met": 200,
-      "label": "释放 BEAGLE 2",
-      "note": "着陆器与轨道器分离，开始独立下降",
-      "type": "nominal"
-    },
-    {
-      "met": 206,
-      "label": "进入火星轨道",
-      "note": "37分钟的主发动机点火将轨道器捕获进入火星轨道，时间是2003年圣诞节当天。",
-      "type": "nominal"
-    },
-    {
-      "met": 212,
-      "label": "BEAGLE 2 失联",
-      "note": "预期的首次信号未被接收；着陆器被宣布丧失。",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "Fregat 上面级",
-  "flight_events": [
-    {
-      "met": 47.38,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "巡航中途精修。"
     },
-    {
-      "met": 110,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "巡航中途精修。"
+    },
+    "tcm-4": {
+      "label": "释放 BEAGLE 2",
+      "note": "着陆器与轨道器分离，开始独立下降"
+    },
+    "arrival": {
+      "label": "进入火星轨道",
+      "note": "37分钟的主发动机点火将轨道器捕获进入火星轨道，时间是2003年圣诞节当天。"
+    },
+    "beagle-2-silent": {
+      "label": "BEAGLE 2 失联",
+      "note": "预期的首次信号未被接收；着陆器被宣布丧失。"
+    },
+    "tli-or-tmi": {
+      "label": "奔火轨道注入",
+      "description": "弗雷加特上面级在T+90分钟时进行点火，将Mars Express送入一条类似霍曼转移的、历时6.5个月的飞行轨道。"
+    },
+    "edl-or-oi": {
+      "label": "火星轨道制动捕获",
+      "description": "2003-12-25 — 圣诞节。37分钟的主发动机点火将Mars Express捕获进入初始约250 × 150,000 km的轨道，之后经修正调整为运行期的约298 × 10,107 km近极地科学轨道。Beagle 2于6天前与探测器分离，并于同一天（2003-12-25）着陆，但其太阳能电池板未能完全展开——直到2015年才根据MRO的HiRISE图像发现这一问题。Mars Express的MARSIS雷达后来绘制了地下冰层分布图，并于2018年在南极冠之下发现一个明亮的雷达反射体，被解读为冰下湖——但这一解释仍有争议。"
     }
-  ]
+  },
+  "vehicle_stage": "Fregat 上面级"
 }

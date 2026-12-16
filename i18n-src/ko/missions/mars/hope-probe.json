@@ -6,53 +6,47 @@
   "type": "궤도선 · 운용 중",
   "first": "아랍 최초의 행성 간 미션",
   "description": "Emirates Mars Mission(Al Amal, '희망')은 2021년 아랍에미리트 연방 수립 50주년을 기념하려고 2014년에 구상되었습니다. MBRSC 팀은 콜로라도 대학교, 애리조나 주립 대학교, UC 버클리와 협력해 탐사선을 설계하고 통합했지만 제작은 직접 했습니다. 과학 궤도(주기 55시간, ~20,000 km × 43,000 km)는 모든 경도와 하루 중 모든 시간대를 포괄해, 다른 화성 궤도선이 분해할 수 없는 날씨 패턴을 포착합니다. 이 임무는 첫 시도에 성공해 아랍에미리트를 화성에 도달한 다섯 번째 우주 기관의 나라로 만들었습니다.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "발사",
-      "note": "다네가시마의 H-IIA 202 — Mitsubishi Heavy Industries에서 발사 서비스를 제공했다.",
-      "type": "nominal"
+      "note": "다네가시마의 H-IIA 202 — Mitsubishi Heavy Industries에서 발사 서비스를 제공했다."
     },
-    {
-      "met": 25,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "첫 번째 중간 궤도 보정.",
-      "type": "nominal"
+      "note": "첫 번째 중간 궤도 보정."
     },
-    {
-      "met": 205,
-      "label": "화성 궤도 진입",
-      "note": "27분간의 추진 엔진 연소로 Hope를 화성 궤도에 포획, 2021-02-09.",
-      "type": "nominal"
-    },
-    {
-      "met": 250,
-      "label": "과학 궤도",
-      "note": "미세 조정 기동으로 Hope를 55시간 과학 궤도에 배치.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "H-IIA 2단",
-  "flight_events": [
-    {
-      "met": 41,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "순항 중간 정밀 조정."
     },
-    {
-      "met": 71.75,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "순항 중간 정밀 조정."
     },
-    {
-      "met": 100,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "접근 단계 조정."
     },
-    {
-      "met": 102.5,
+    "tcm-5": {
       "label": "TCM-5 — 화성 궤도 진입 전 마지막",
       "description": "화성 궤도 진입을 위해 접근 조준을 좁힌다."
+    },
+    "arrival": {
+      "label": "화성 궤도 진입",
+      "note": "27분간의 추진 엔진 연소로 Hope를 화성 궤도에 포획, 2021-02-09."
+    },
+    "science-orbit": {
+      "label": "과학 궤도",
+      "note": "미세 조정 기동으로 Hope를 55시간 과학 궤도에 배치."
+    },
+    "tli-or-tmi": {
+      "label": "화성 전이 분사",
+      "description": "H-IIA 2단이 호프를 싣고 7개월에 걸쳐 화성으로 향하는 전이 궤도에 올려놓습니다."
+    },
+    "edl-or-oi": {
+      "label": "화성 궤도 진입",
+      "description": "2021년 2월 9일의 27분간 주엔진 연소로 호프는 40시간 주기의 초기 포획 궤도에 들어섰고, 약 20,000 × 43,000km의 과학 관측 궤도는 그 뒤에 이루어졌습니다. 호프는 화성의 낮은 대기, 기상, 먼지 폭풍을 고도가 높은 55시간 주기 궤도에서 연구하는 최초의 화성 탐사선으로, 화성 계에서 함께 임무를 수행하는 저궤도 과학 임무(MAVEN, TGO)를 보완하는 관측 지점을 제공합니다."
     }
-  ]
+  },
+  "vehicle_stage": "H-IIA 2단"
 }

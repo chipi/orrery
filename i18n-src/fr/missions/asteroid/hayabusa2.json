@@ -6,70 +6,54 @@
   "type": "RETOUR D'ÉCHANTILLON + ATTERRISSEURS · ACTIF (mission étendue)",
   "first": "Deuxième retour d'échantillon d'astéroïde (Ryugu, 2020) ; premier cratère d'impact artificiel sur un astéroïde ; premier matériau du sous-sol astéroïdal ramené sur Terre",
   "description": "Suite directe par la JAXA de la sonde Hayabusa originale. Lancée le 2014-12-03, Hayabusa2 a atteint l'astéroïde carbonacé proche de la Terre (162173) Ryugu le 2018-06-27 après une croisière de 3,5 ans à propulsion ionique à faible poussée ponctuée d'une assistance gravitationnelle terrestre. Opérations de surface 2018–2019 : deux collectes d'échantillons en « touch-and-go » encadrant une expérience Small Carry-on Impactor (2019-04-05) qui a excavé un cratère de 14 m pour le deuxième prélèvement. Trois rovers MINERVA-II ont retourné les premières images de surface d'un astéroïde ; l'atterrisseur MASCOT du DLR/CNES a opéré pendant 17 heures. La capsule de retour d'échantillons est rentrée au-dessus de Woomera le 2020-12-05 (UTC ; récupérée le 2020-12-06 heure locale/JST) et a livré 5,4 g de matériau pristine de Ryugu — le premier échantillon d'astéroïde avec stratigraphie subsuperficielle. Mission étendue : survol de 98943 Torifune (2001 CC21) en 2026-07 ; rendez-vous avec (1998 KY26) en rotation rapide prévu pour 2031-07.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "H-IIA 202 depuis Tanegashima débute la croisière de 3,5 ans vers l'astéroïde Ryugu.",
-      "type": "nominal"
+      "note": "H-IIA 202 depuis Tanegashima débute la croisière de 3,5 ans vers l'astéroïde Ryugu."
     },
-    {
-      "met": 365,
+    "flyby": {
       "label": "SURVOL TERRESTRE",
-      "note": "L'assistance gravitationnelle terrestre ajuste l'orbite de rendez-vous.",
-      "type": "nominal"
+      "note": "L'assistance gravitationnelle terrestre ajuste l'orbite de rendez-vous."
     },
-    {
-      "met": 1302,
+    "arrival": {
       "label": "ARRIVÉE À RYUGU",
-      "note": "Stationnaire à 20 km — début des opérations de proximité d'1,5 an incluant la collecte d'échantillons.",
-      "type": "nominal"
+      "note": "Stationnaire à 20 km — début des opérations de proximité d'1,5 an incluant la collecte d'échantillons."
     },
-    {
-      "met": 1806,
-      "label": "DÉPART DE RYUGU",
-      "note": "2019-11-13. Les propulseurs chimiques éloignent Hayabusa2 après 504 jours à Ryugu ; la croisière de retour aux moteurs ioniques commence en décembre.",
-      "type": "nominal"
-    },
-    {
-      "met": 2194,
-      "label": "RETOUR SUR TERRE",
-      "note": "La capsule d'échantillon se pose à Woomera, Australie, avec 5,4 g de matériau de Ryugu.",
-      "type": "nominal"
-    },
-    {
-      "met": 4564,
-      "label": "SURVOL DE TORIFUNE",
-      "note": "Survol de mission étendue de 98943 Torifune (2001 CC21).",
-      "type": "info"
-    },
-    {
-      "met": 6406,
-      "label": "RENDEZ-VOUS AVEC 1998 KY26",
-      "note": "Rendez-vous prévu avec l'astéroïde en rotation rapide (1998 KY26).",
-      "type": "info"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1387.9888,
+    "milestone-1": {
       "label": "MINERVA-II1 : des rovers sur un astéroïde",
       "description": "2018-09-21. Hayabusa2 a largué deux petits rovers sauteurs sur Ryugu : les premiers rovers à se poser à la surface d'un astéroïde."
     },
-    {
-      "met": 1399.8995,
+    "milestone-2": {
       "label": "MASCOT se pose",
       "description": "2018-10-03. Largué à 51 m au-dessus de Ryugu, l'atterrisseur franco-allemand MASCOT est arrivé à la surface et y a fonctionné environ 17 heures."
     },
-    {
-      "met": 1583.8986,
+    "milestone-3": {
       "label": "Un cratère artificiel",
       "description": "2019-04-05. Hayabusa2 a largué son Small Carry-on Impactor ; 40 minutes plus tard, sa charge a tiré un projectile de cuivre sur Ryugu, creusant un cratère qui a mis à nu des matériaux du sous-sol."
     },
-    {
-      "met": 1680.8638,
+    "milestone-4": {
       "label": "Second contact avec le sol",
       "description": "2019-07-11. Hayabusa2 a touché la surface à côté de son cratère artificiel, à 60 cm du centre de la cible, pour recueillir de la matière éjectée du sous-sol."
+    },
+    "tli-or-tmi": {
+      "label": "DÉPART DE RYUGU",
+      "note": "2019-11-13. Les propulseurs chimiques éloignent Hayabusa2 après 504 jours à Ryugu ; la croisière de retour aux moteurs ioniques commence en décembre."
+    },
+    "earth-return": {
+      "label": "RETOUR SUR TERRE",
+      "note": "La capsule d'échantillon se pose à Woomera, Australie, avec 5,4 g de matériau de Ryugu."
+    },
+    "torifune-flyby": {
+      "label": "SURVOL DE TORIFUNE",
+      "note": "Survol de mission étendue de 98943 Torifune (2001 CC21)."
+    },
+    "1998-ky26-rendezvous": {
+      "label": "RENDEZ-VOUS AVEC 1998 KY26",
+      "note": "Rendez-vous prévu avec l'astéroïde en rotation rapide (1998 KY26)."
+    },
+    "descent-start": {
+      "label": "Premier posé sur Ryugu",
+      "description": "2019-02-21 22:29 UTC. Après la descente depuis 20 km, la séquence finale à partir du point de contrôle à 45 m a duré 22 minutes ; le projectile en tantale a été tiré et le collecteur a touché Ryugu à environ 1 m du centre de la zone cible de 6 m."
     }
-  ]
+  }
 }

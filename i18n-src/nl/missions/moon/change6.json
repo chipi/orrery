@@ -6,75 +6,59 @@
   "type": "ACHTERZIJDE-MONSTERTERUGKEER · GEVLOGEN",
   "first": "Eerste monsterterugkeer van de maanachterzijde",
   "description": "Combineert de architecturen van Chang'e 4 (achterzijde-communicatie) en Chang'e 5 (monsterterugkeer). De Queqiao-2-relais-satelliet werd eerst gelanceerd (maart 2024) om de missie te ondersteunen. Chang'e 6 verzamelde vervolgens 1,935 kg uit Apollo-krater op de achterzijde — materiaal met een zeer andere samenstelling dan enig eerder teruggebracht maanmonster. De twee halfronden van de Maan zijn radicaal verschillend (de achterzijde heeft dikkere korst, minder mare); deze monsters kunnen eindelijk verklaren waarom.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Long March 5 vanaf Wenchang.",
-      "type": "nominal"
+      "note": "Long March 5 vanaf Wenchang."
     },
-    {
-      "met": 5,
-      "label": "LOI",
-      "note": "Maanbaan-insertie.",
-      "type": "nominal"
-    },
-    {
-      "met": 29.54,
-      "label": "NEERKOMST",
-      "note": "Lander daalt af naar Apollo-krater (achterzijde) 2024-06-01 (UTC). Alle comms via Queqiao-2-relais.",
-      "type": "nominal"
-    },
-    {
-      "met": 29.6,
-      "label": "BEMONSTERING",
-      "note": "1,935 kg verzameld uit regoliet van de achterkant van de Maan.",
-      "type": "info"
-    },
-    {
-      "met": 31.59,
-      "label": "ASCENSIE",
-      "note": "Het opstijgvoertuig stijgt op; rendez-vous met de orbiter.",
-      "type": "nominal"
-    },
-    {
-      "met": 53,
-      "label": "AARDE-TERUGKEER",
-      "note": "Capsule landt in Binnen-Mongolië 2024-06-25 met de eerste monsters van de achterkant van de Maan die ooit zijn teruggebracht.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "bovenste trap YZ-1 van de Long March 5",
-  "flight_events": [
-    {
-      "met": 1.04,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Eerste opruimcorrectie na de injectie richting de maan."
     },
-    {
-      "met": 1.78,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 2.52,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 3,
+    "tcm-4": {
       "label": "MCC-4",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 3.27,
+    "tcm-5": {
       "label": "MCC-5 — laatste voor de intrede in een baan om de maan",
       "description": "Laatste naderingsrichting."
     },
-    {
-      "met": 48.6,
+    "loi": {
+      "label": "LOI",
+      "note": "Maanbaan-insertie."
+    },
+    "descent-start": {
+      "label": "NEERKOMST",
+      "note": "Lander daalt af naar Apollo-krater (achterzijde) 2024-06-01 (UTC). Alle comms via Queqiao-2-relais."
+    },
+    "sampling": {
+      "label": "BEMONSTERING",
+      "note": "1,935 kg verzameld uit regoliet van de achterkant van de Maan."
+    },
+    "ascent": {
+      "label": "ASCENSIE",
+      "note": "Het opstijgvoertuig stijgt op; rendez-vous met de orbiter."
+    },
+    "tei": {
       "label": "Injectie richting de aarde",
       "description": "2024-06-21. De orbiter verliet de baan om de maan op een terugkeertraject."
+    },
+    "earth-return": {
+      "label": "AARDE-TERUGKEER",
+      "note": "Capsule landt in Binnen-Mongolië 2024-06-25 met de eerste monsters van de achterkant van de Maan die ooit zijn teruggebracht."
+    },
+    "tli-or-tmi": {
+      "label": "Injectie naar de Maan",
+      "description": "Een ontsteking van de bovenste trap van de Long March 5 brengt Chang'e 6 op een translunair traject."
     }
-  ]
+  },
+  "vehicle_stage": "bovenste trap YZ-1 van de Long March 5"
 }

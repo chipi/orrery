@@ -21,6 +21,13 @@ Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106
   and countdown), a flight map with the events numbered on the path, and the whole numbered
   flight plan. It shows over the cruise and the coast; on a phone the EVENTS tab is now CAP, as the desktop chip, and the coast act keeps HUD and CAP above the film.
   The HUD's NEXT row counts down (`T−003:07`) instead of `T+2d`.
+- **Mission events are one list** (ADR-107): `flight.events` in the base record holds every event
+  (1,139 in 174 missions) with an id, `time_precision`, `kind`, `severity` and, for 55, a source;
+  each locale's overlay keys its text by id. The overlays' `events[]` / `flight_events[]` and the
+  merge by MET are gone. Editorial moments are the new `note` kind: on the CAPCOM wall, not on the
+  scene. Apollo 11's touchdown and powered descent are now two events, not one dropped as a
+  duplicate. 1,579 event texts that showed English in a locale are translated. A new or edited
+  event needs a `source` (validate-data; the migrated ones are in a shrink-only baseline).
 - **/fly: a quick SKIP holds the film until the cruise has linked its shaders**, so no program
   links in view after it.
 - **/fly: the Moon cruise no longer rebuilds its trajectory tubes every frame** (Apollo 11, phone

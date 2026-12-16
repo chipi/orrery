@@ -6,49 +6,35 @@
   "type": "ORBITEUR ROBOTIQUE · RÉALISÉE",
   "first": "Détection de l'hydrogène aux deux pôles lunaires par spectromètre à neutrons",
   "description": "La troisième mission NASA Discovery-class et le premier orbiteur lunaire dédié géré par la NASA de l'ère post-Apollo. Lancé le 1998-01-07 sur un Athena II depuis Cap Canaveral, Lunar Prospector a été capturé en orbite lunaire de 11,6 heures le 1998-01-11, puis abaissé le 16 janvier sur l'orbite polaire de cartographie de 100 km. L'engin spatial tournoyant de 296 kg était équipé de cinq instruments : un spectromètre gamma pour la composition crustale mondiale, un spectromètre à neutrons pour la détection de l'hydrogène / glace d'eau aux pôles, un spectromètre à particules alpha pour le gaz radon (détection indirecte du volcanisme), un magnétomètre + réflectomètre d'électrons pour le magnétisme crustal, et une expérience de gravité Doppler. L'analyse par l'équipe Feldman des données de neutrons (Feldman et al., Science 281 + 284) a révélé des déficits aigus du flux de neutrons aux deux pôles lunaires — compatibles avec 10 à 300 millions de tonnes de glace d'eau (estimation de 1998) dans des cratères polaires en permanence à l'ombre. La mission s'est terminée le 1999-07-31 par un impact volontaire dans le cratère Shoemaker dans l'espoir de libérer un panache de vapeur d'eau détectable ; aucun n'a été observé. La découverte d'hydrogène est restée valide jusqu'à ce que LCROSS et Chandrayaan-1 / M3 (2009) fournissent une confirmation indépendante.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Athena II depuis Cap Canaveral SLC-46 le 1998-01-07 à 02:28 UTC.",
-      "type": "nominal"
+      "note": "Athena II depuis Cap Canaveral SLC-46 le 1998-01-07 à 02:28 UTC."
     },
-    {
-      "met": 0.039,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Injection trans-lunaire.",
-      "type": "nominal"
+      "note": "Injection trans-lunaire."
     },
-    {
-      "met": 4.386,
-      "label": "LOI",
-      "note": "Insertion en orbite lunaire le 1998-01-11 — capture sur une orbite de 11,6 heures ; abaissée le 16 janvier sur l'orbite polaire de cartographie de 100 km.",
-      "type": "nominal"
-    },
-    {
-      "met": 60,
-      "label": "HYDROGÈNE POLAIRE",
-      "note": "Le spectromètre à neutrons détecte des déficits aigus du flux de neutrons aux deux pôles lunaires — signal d'hydrogène intense, compatible avec de la glace d'eau polaire.",
-      "type": "info"
-    },
-    {
-      "met": 569,
-      "label": "IMPACT SHOEMAKER",
-      "note": "Impact volontaire dans le cratère Shoemaker le 1999-07-31 à 09:52 UTC. Aucun panache de vapeur d'eau n'a été détecté depuis la Terre.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "module d'injection translunaire (Star-37) de la sonde",
-  "flight_events": [
-    {
-      "met": 0.394,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "1998-01-07 11:55 GMT, environ 8,5 heures après la TLI. Une correction de 50,2 m/s répartie en allumages de propulseurs axiaux et tangentiels, achevée à 12:27 GMT."
     },
-    {
-      "met": 1.248,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "1998-01-08 08:25 GMT. Une retouche de 7,4 m/s affine l'arrivée lunaire ; la troisième correction prévue n'a pas été nécessaire."
+    },
+    "edl-or-oi": {
+      "label": "LOI",
+      "note": "Insertion en orbite lunaire le 1998-01-11 — capture sur une orbite de 11,6 heures ; abaissée le 16 janvier sur l'orbite polaire de cartographie de 100 km."
+    },
+    "polar-hydrogen": {
+      "label": "HYDROGÈNE POLAIRE",
+      "note": "Le spectromètre à neutrons détecte des déficits aigus du flux de neutrons aux deux pôles lunaires — signal d'hydrogène intense, compatible avec de la glace d'eau polaire."
+    },
+    "shoemaker-impact": {
+      "label": "IMPACT SHOEMAKER",
+      "note": "Impact volontaire dans le cratère Shoemaker le 1999-07-31 à 09:52 UTC. Aucun panache de vapeur d'eau n'a été détecté depuis la Terre."
     }
-  ]
+  },
+  "vehicle_stage": "module d'injection translunaire (Star-37) de la sonde"
 }

@@ -21,6 +21,7 @@ import { resolve } from 'node:path';
 import { earthPos, destinationPos } from '../src/lib/physics/transfer/mission-arc';
 import { flyPathDays, labelToPlanetId } from '../src/lib/fly-mission-apply';
 import type { FlightTimelineEvent } from '../src/types/mission';
+import { readMissionEvents } from './lib/mission-events-file';
 import { dateToSimDay } from '../src/lib/sim-day';
 import { lambertLeg3 } from '../src/lib/physics/transfer/conic-leg';
 import type { DestinationId } from '../src/lib/physics/transfer/lambert-grid.constants';
@@ -42,9 +43,9 @@ const findMission = (id: string): MissionFile => {
   for (const d of readdirSync(resolve(ROOT, 'static/data/missions'), { withFileTypes: true })) {
     if (!d.isDirectory()) continue;
     try {
-      return JSON.parse(
-        readFileSync(resolve(ROOT, 'static/data/missions', d.name, `${id}.json`), 'utf8'),
-      );
+      const path = resolve(ROOT, 'static/data/missions', d.name, `${id}.json`);
+      const raw = JSON.parse(readFileSync(path, 'utf8')) as MissionFile;
+      return { ...raw, flight: { ...raw.flight, events: readMissionEvents(path).flight } };
     } catch {
       /* not in this folder */
     }

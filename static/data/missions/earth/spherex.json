@@ -76,40 +76,46 @@
     },
     "events": [
       {
+        "id": "launch-1",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch from Vandenberg",
-        "description": "12 March 2025 at 03:10 UTC (11 March, 8:10 p.m. PDT), Falcon 9 from Space Launch Complex 4E, flying south over the Pacific into a polar orbit."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "launch-2",
         "met_days": 0.0054,
-        "type": "launch",
-        "label": "Booster lands at LZ-4",
-        "description": "Booster B1088, on its third flight, touched down at Landing Zone 4 beside the pad a little under eight minutes after liftoff."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "separation-1",
         "met_days": 0.0292,
-        "type": "separation",
-        "label": "SPHEREx separates",
-        "description": "About 42 minutes after liftoff, after the second stage restarted for about 40 seconds to reach the 650 km orbit."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "separation-2",
         "met_days": 0.0365,
-        "type": "separation",
-        "label": "PUNCH deployed",
-        "description": "The four PUNCH satellites left the ring below SPHEREx in pairs, about 52 and 53 minutes after liftoff."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
-        "met_days": 6.0,
-        "type": "phasing",
-        "label": "Dust cover ejected",
-        "description": "On 18 March 2025 the team commanded SPHEREx to eject the cover that shielded the telescope opening."
+        "id": "phasing",
+        "met_days": 6,
+        "time_precision": "day",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 281,
-        "type": "arrival",
-        "label": "First all-sky map",
-        "description": "SPHEREx completed its first map of the whole sky in December 2025, after mapping since May; three more follow in its two-year prime mission."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       }
     ]
   }

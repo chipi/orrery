@@ -10,30 +10,22 @@
   "type": "BEMAND AARDBAAN · GEVLOGEN",
   "first": "Eerste Amerikaan in een baan om de aarde",
   "description": "John Glenns vlucht van 3 banen — eerste Amerikaan in een baan om de aarde, 10 maanden na Gagarin en 6 maanden na Titov. Baan: 159 × 265 km, inclinatie 32,5°. Een waarschuwingsindicator van het hitteschild in de missiecontrole suggereerde dat het schild los kon zitten — het retropack werd voor de zekerheid tijdens de terugkeer aangekoppeld gelaten. In de eerste baan, bij zonsopgang, deed Glenn zijn beroemde waarneming van 'vuurvliegjes': ijskristallen die van de buitenkant van het ruimtevaartuig loskwamen. Landing in zee 1287 km ten zuidoosten van Cape Canaveral, 4 u 55 min na de lancering. Glenn keerde 36 jaar later op zijn 77e terug naar de ruimte met STS-95 (1998). Friendship 7 is te zien in het National Air and Space Museum, Washington DC.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Atlas LV-3B vanaf Cape Canaveral LC-14, 1962-02-20 14:47 UTC.",
-      "type": "nominal"
+      "note": "Atlas LV-3B vanaf Cape Canaveral LC-14, 1962-02-20 14:47 UTC."
     },
-    {
-      "met": 0.003704,
+    "orbit-insert": {
       "label": "BAANINBRENGING",
-      "note": "Inbrenging in een aardbaan van 159 × 265 km, inclinatie 32,5°.",
-      "type": "nominal"
+      "note": "Inbrenging in een aardbaan van 159 × 265 km, inclinatie 32,5°."
     },
-    {
-      "met": 0.052,
+    "fireflies": {
       "label": "'VUURVLIEGJES'",
-      "note": "Bij zijn eerste zonsopgang in een baan meldt Glenn lichtgevende \"vuurvliegjes\" buiten het raam, die later werden herleid tot ijsdeeltjes die door het ruimtevaartuig werden afgestoten.",
-      "type": "info"
+      "note": "Bij zijn eerste zonsopgang in een baan meldt Glenn lichtgevende \"vuurvliegjes\" buiten het raam, die later werden herleid tot ijsdeeltjes die door het ruimtevaartuig werden afgestoten."
     },
-    {
-      "met": 0.205,
+    "splashdown": {
       "label": "WATERLANDING",
-      "note": "De capsule landde 1287 km ten zuidoosten van Cape Canaveral na 3 omlopen / 4 u 55 min. Berging door de USS Noa.",
-      "type": "nominal"
+      "note": "De capsule landde 1287 km ten zuidoosten van Cape Canaveral na 3 omlopen / 4 u 55 min. Berging door de USS Noa."
     }
-  ]
+  }
 }

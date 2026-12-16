@@ -9,6 +9,7 @@ import {
   type EarthOrbitCoast,
 } from './earth-orbit-registry';
 import { CAPSULE_FAMILY_IDS } from '../three/capsule-models';
+import { flightHasParams } from '$lib/data/flight-record';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../');
 
@@ -105,8 +106,9 @@ describe('Space Shuttle flights coast in Earth orbit (no cislunar arc after the 
       const rec = JSON.parse(
         readFileSync(resolve(ROOT, `static/data/missions/earth/${id}.json`), 'utf8'),
       ) as Record<string, unknown>;
-      // /fly's noFlight guard (fly-mission-apply.ts) hides the launch for exactly this shape
-      expect(rec.flight, id).toBeUndefined();
+      // /fly's noFlight guard (fly-mission-apply.ts) hides the launch for exactly this shape: a
+      // flight record, if any, holds only the event list (ADR-107)
+      expect(flightHasParams(rec.flight as object | undefined), id).toBe(false);
       expect(rec.flight_data_quality, id).toBeUndefined();
     }
   });

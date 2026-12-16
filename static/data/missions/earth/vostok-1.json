@@ -50,5 +50,40 @@
       "id": "baikonur-1-5",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "orbit-insert",
+        "met_days": 0.006944,
+        "time_precision": "minute",
+        "source": "https://esa.int/About_Us/ESA_history/50_years_of_humans_in_space/The_flight_of_Vostok_1 (insertion 06:17 UTC)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "retrofire",
+        "met_days": 0.054167,
+        "time_precision": "minute",
+        "source": "ESA Vostok 1 page + SF + W (retrofire 07:25 UTC)",
+        "kind": "note",
+        "severity": "warning"
+      },
+      {
+        "id": "crew-eject",
+        "met_days": 0.075,
+        "time_precision": "minute",
+        "source": "ESA Vostok 1 page + W (ejection 07:55 UTC)",
+        "kind": "note",
+        "severity": "info"
+      }
+    ]
+  }
 }

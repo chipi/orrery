@@ -123,7 +123,7 @@ _Top-level routes: catalog · colophon · credits · earth · essays · explore 
 
 ### Data layer
 
-**Data client** (`src/lib/data.ts`) — fetch-and-cache layer for every JSON under `static/data/` (runtime URLs `/data/...` with SvelteKit `base` prefix). Returns parsed JSON with locale-overlay shallow merge for missions, planets, science sections, fleet entries, surface sites, and other localised records per ADR-017 / ADR-054. Cache is a `Map` keyed by URL, session-only. Cross-locale fallback: a missing non-English overlay falls back to **en-US** (not the base file) per ADR-054. See ADR-006, ADR-017, ADR-054.
+**Data client** (`src/lib/data.ts`) — fetch-and-cache layer for every JSON under `static/data/` (runtime URLs `/data/...` with SvelteKit `base` prefix). Returns parsed JSON with locale-overlay shallow merge for missions, planets, science sections, fleet entries, surface sites, and other localised records per ADR-017 / ADR-054. Cache is a `Map` keyed by URL, session-only. Cross-locale fallback: a missing non-English overlay falls back to **en-US** (not the base file) per ADR-054. **Mission events** (ADR-107): one list in the base record (`flight.events`: id, MET, `time_precision`, `source`, `kind`, `severity`), text in each overlay's `events` keyed by id; `getMission()` hands readers `events` (every event, the CAPCOM wall) and `flight.events` (every kind but `note`, /fly's scene) via `src/lib/data/mission-events.ts`. See ADR-006, ADR-017, ADR-054, ADR-107.
 
 **Schema validation** (`scripts/validate-data.ts` + `static/data/schemas/`) — 33 JSON Schema files (mission, fleet, planet, surface-site, science-section, provenance manifests, etc.) validated by `ajv` at every build. Fail-closed: schema mismatch breaks `npm run build`. See ADR-019, ADR-020.
 

@@ -14,7 +14,7 @@
     "en": "e3d476d317",
     "tr": "781f53c621"
   },
-  "ar|missions/mars/mmx.json|events.4.note": {
+  "ar|missions/mars/mmx.json|events.earth-return.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
     "en": "158f572536",
     "tr": "f29623fb5d"
@@ -124,7 +124,7 @@
     "en": "95b8b52efe",
     "tr": "1bae3d9f2b"
   },
-  "es|missions/moon/change4.json|events.2.note": {
+  "es|missions/moon/change4.json|events.edl-or-oi.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
     "en": "dfed835862",
     "tr": "ba1bd64bfe"
@@ -204,7 +204,7 @@
     "en": "10fe69cd7c",
     "tr": "c44f784a88"
   },
-  "hi|missions/moon/luna17.json|events.1.note": {
+  "hi|missions/moon/luna17.json|events.arrival.note": {
     "why": "read: a concise rendering (compact script or tighter phrasing); every fact is kept, at most a figure of speech is left out",
     "en": "0f5d2c67a1",
     "tr": "68cdff6594"
@@ -254,7 +254,7 @@
     "en": "3236d503a3",
     "tr": "f09c5c7181"
   },
-  "it|missions/mars/mariner9.json|events.2.note": {
+  "it|missions/mars/mariner9.json|events.tcm-2.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
     "en": "4bba192d89",
     "tr": "f81bfa9b89"
@@ -289,10 +289,15 @@
     "en": "f37cdc9656",
     "tr": "a58455b7ab"
   },
-  "ja|missions/earth/otv-5.json|events.0.note": {
+  "ja|missions/earth/otv-5.json|events.launch.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
     "en": "fb03490d00",
     "tr": "ac2f533e50"
+  },
+  "ja|missions/moon/apollo8.json|events.tcm-1.description": {
+    "why": "Mostly numbers and units (GET, UTC, ft/s, m/s, nmi), which keep their width in Japanese; the translation is complete (0.81x against a 0.80 bound).",
+    "en": "33644a1a12",
+    "tr": "6255834329"
   },
   "ja|moon-sites/luna9.json|capability": {
     "why": "read: a concise rendering (compact script or tighter phrasing); every fact is kept, at most a figure of speech is left out",
@@ -384,12 +389,12 @@
     "en": "f37cdc9656",
     "tr": "88bede4abe"
   },
-  "ko|missions/earth/skylab-4.json|events.0.note": {
+  "ko|missions/earth/skylab-4.json|events.launch.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
     "en": "aa791ab247",
     "tr": "523539b8e3"
   },
-  "ko|missions/earth/vostok-4.json|events.0.note": {
+  "ko|missions/earth/vostok-4.json|events.launch.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
     "en": "1eab806fc1",
     "tr": "e5c4c0952c"
@@ -434,7 +439,7 @@
     "en": "94642630cc",
     "tr": "b42e444d23"
   },
-  "nl|missions/mars/mariner9.json|events.2.note": {
+  "nl|missions/mars/mariner9.json|events.tcm-2.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
     "en": "4bba192d89",
     "tr": "146ea53f2b"
@@ -529,7 +534,7 @@
     "en": "e2a94caf0c",
     "tr": "b87463b2e4"
   },
-  "ru|missions/earth/apollo9.json|events.2.note": {
+  "ru|missions/earth/apollo9.json|events.eva.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
     "en": "2a9ffd3bf6",
     "tr": "d130f95b36"
@@ -594,7 +599,7 @@
     "en": "3236d503a3",
     "tr": "99a5792232"
   },
-  "sr-Cyrl|missions/earth/sigma-7.json|events.0.note": {
+  "sr-Cyrl|missions/earth/sigma-7.json|events.launch.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
     "en": "7c4edb62f6",
     "tr": "88c446b471"
@@ -644,7 +649,7 @@
     "en": "69f728349e",
     "tr": "3bb596a4e8"
   },
-  "zh-CN|missions/earth/otv-6.json|events.0.note": {
+  "zh-CN|missions/earth/otv-6.json|events.launch.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",
     "en": "b02b1359da",
     "tr": "d686fcab17"

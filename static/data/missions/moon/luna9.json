@@ -69,34 +69,46 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Molniya-M",
-        "description": "Baikonur Cosmodrome, 1966-01-31. Luna 9 — the first spacecraft to achieve a soft landing on the Moon (or anywhere off-Earth). 11 earlier Soviet soft-landing attempts had failed (Luna 9 was the twelfth)."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.01,
-        "type": "tli_or_tmi",
-        "label": "Trans-lunar injection",
-        "description": "Molniya-M upper stage burn sends Luna 9 on a 3-day direct-descent trajectory."
+        "time_precision": "hour",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm",
         "met_days": 1.5,
-        "type": "tcm",
-        "label": "Mid-course correction",
-        "description": "Mid-cruise trajectory tweak."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "arrival",
         "met_days": 3,
-        "type": "arrival",
-        "label": "Lunar approach",
-        "description": "Direct-descent geometry — Luna 9 did not enter lunar orbit, descending straight to the surface."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 3.005,
-        "type": "edl_or_oi",
-        "label": "First soft landing on the Moon — Oceanus Procellarum",
-        "description": "1966-02-03. Retrorocket fired at 75 km altitude; airbag-cushioned capsule bounced + rolled to rest at Oceanus Procellarum (7.13°N, 64.37°W). Transmitted the first panoramic images from the lunar surface — settling whether the lunar regolith could support a lander's weight (NASA had feared it might sink, a fear that delayed Apollo lander design)."
+        "time_precision": "minute",
+        "kind": "edl_or_oi",
+        "severity": "info"
+      },
+      {
+        "id": "signal-loss",
+        "met_days": 6,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "warning"
       }
     ],
     "cislunar_profile": {

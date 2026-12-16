@@ -12,65 +12,46 @@
   "type": "TRIPULADO ÓRBITA LUNAR · REALIZADA",
   "first": "Primeiros humanos a deixar a órbita terrestre baixa + orbitar a Lua",
   "description": "A primeira missão tripulada a deixar a órbita baixa terrestre, a primeira a escapar da gravidade terrestre e a primeira a orbitar a Lua. Lançada em 1968-12-21 no primeiro voo tripulado do Saturn V (AS-503), Apollo 8 entrou em órbita lunar na véspera de Natal de 1968. A fotografia \"Earthrise\" de Anders, durante a quarta órbita, tornou-se uma das imagens mais influentes da história. A tripulação leu trechos do Gênesis em transmissão televisiva ao vivo para uma audiência estimada em até 1 bilhão de telespectadores — a transmissão mais assistida até aquela data. 10 órbitas depois, acionaram o motor SPS para a TEI no lado oposto da Lua, retornando ao pouso no Oceano Pacífico em 1968-12-27. A NASA havia decidido em agosto de 1968 trocar a carga útil de Apollo 8 de um teste de LM em órbita alta terrestre para uma missão CSM-only em órbita lunar após inteligência da CIA sugerir que a URSS poderia tentar um voo circunlunar primeiro.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Saturn V (AS-503) do Centro Espacial Kennedy LC-39A 1968-12-21 12:51 UTC — primeiro voo tripulado do Saturn V.",
-      "type": "nominal"
+      "note": "Saturn V (AS-503) do Centro Espacial Kennedy LC-39A 1968-12-21 12:51 UTC — primeiro voo tripulado do Saturn V."
     },
-    {
-      "met": 0.118,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Queima de injeção translunar — primeira fuga tripulada da gravidade terrestre. ∆v do S-IVB ~3,05 km/s.",
-      "type": "nominal"
+      "note": "Queima de injeção translunar — primeira fuga tripulada da gravidade terrestre. ∆v do S-IVB ~3,05 km/s."
     },
-    {
-      "met": 2.881,
-      "label": "LOI",
-      "note": "Inserção em órbita lunar atrás da Lua, fora do contato por rádio. Queima do SPS ~0,91 km/s. Primeiros humanos a orbitar outro corpo celeste.",
-      "type": "nominal"
-    },
-    {
-      "met": 3.16,
-      "label": "NASCER DA TERRA",
-      "note": "Anders fotografa a Terra nascendo sobre o horizonte lunar durante a quarta órbita (1968-12-24, AS08-14-2383).",
-      "type": "info"
-    },
-    {
-      "met": 3.5,
-      "label": "LEITURA DO GÊNESIS",
-      "note": "A tripulação lê trechos do Gênesis na TV ao vivo para uma audiência estimada em até 1 bilhão de espectadores — a transmissão mais assistida até essa data.",
-      "type": "info"
-    },
-    {
-      "met": 3.722,
-      "label": "TEI",
-      "note": "Injeção Trans-Terra atrás da Lua (1968-12-25 06:10 UTC). ∆v do SPS ~1,07 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 6.125,
-      "label": "AMERISSAGEM",
-      "note": "O CM amerissou no Pacífico Norte em 1968-12-27. Recuperação pelo USS Yorktown.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 0.458,
+    "tcm-1": {
       "label": "Correção de trajetória",
       "description": "Queima do SPS em GET 10:59:59 (1968-12-21 23:50 UTC), 24,8 ft/s (7,6 m/s), que reduziu o pericíntio planejado de 459 para 66,3 nmi."
     },
-    {
-      "met": 2.542,
+    "tcm-2": {
       "label": "Correção de trajetória",
       "description": "Ajuste com o RCS em GET 60:59:56 (1968-12-24 01:50 UTC), 1,4 ft/s (0,4 m/s), que refinou as condições de inserção em órbita lunar."
     },
-    {
-      "met": 4.333,
+    "loi": {
+      "label": "LOI",
+      "note": "Inserção em órbita lunar atrás da Lua, fora do contato por rádio. Queima do SPS ~0,91 km/s. Primeiros humanos a orbitar outro corpo celeste."
+    },
+    "earthrise": {
+      "label": "NASCER DA TERRA",
+      "note": "Anders fotografa a Terra nascendo sobre o horizonte lunar durante a quarta órbita (1968-12-24, AS08-14-2383)."
+    },
+    "genesis-reading": {
+      "label": "LEITURA DO GÊNESIS",
+      "note": "A tripulação lê trechos do Gênesis na TV ao vivo para uma audiência estimada em até 1 bilhão de espectadores — a transmissão mais assistida até essa data."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Injeção Trans-Terra atrás da Lua (1968-12-25 06:10 UTC). ∆v do SPS ~1,07 km/s."
+    },
+    "tcm-3": {
       "label": "Correção de trajetória no trecho de volta",
       "description": "A única correção do trecho de volta (o relatório a chama de terceira), 4,8 ft/s (1,5 m/s) em GET 103:59:54, 1968-12-25 20:50 UTC."
+    },
+    "earth-return": {
+      "label": "AMERISSAGEM",
+      "note": "O CM amerissou no Pacífico Norte em 1968-12-27. Recuperação pelo USS Yorktown."
     }
-  ]
+  }
 }

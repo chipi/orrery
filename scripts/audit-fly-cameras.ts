@@ -26,6 +26,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { computeMissionApply, type MissionApplyDefaults } from '../src/lib/fly-mission-apply';
 import { flyTrajectoryPath } from '../src/lib/fly-trajectory-ids';
+import { readMissionEvents } from './lib/mission-events-file';
 import { earthPos, destinationPos } from '../src/lib/physics/transfer/mission-arc';
 import { predictShipPosAtMet } from '../src/lib/physics/transfer/predict-ship-pos';
 import { PLANET_SIZES, findFlybyPlanetFromLabel } from '../src/lib/orbital/find-flyby-planet';
@@ -223,8 +224,11 @@ function main() {
     const folder = missionDestToDataFolder(entry.dest as never);
     const missionPath = join(MISSIONS_DIR, folder, `${entry.id}.json`);
     if (!existsSync(missionPath)) continue;
-    const m = JSON.parse(readFileSync(missionPath, 'utf-8'));
-    const events = (m.flight?.events ?? []) as FlightEvent[];
+    // getMission() joins the events with their text the same way (ADR-107).
+    const raw = JSON.parse(readFileSync(missionPath, 'utf-8'));
+    const views = readMissionEvents(missionPath);
+    const m = { ...raw, events: views.events, flight: { ...raw.flight, events: views.flight } };
+    const events: FlightEvent[] = views.flight;
     const cinemaEvents = events.filter(
       (e) => e.type && CINEMA_TYPES.has(e.type) && e.met_days != null,
     );

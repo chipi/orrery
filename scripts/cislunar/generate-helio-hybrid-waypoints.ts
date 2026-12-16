@@ -42,6 +42,7 @@ import type { DestinationId } from '../../src/lib/physics/transfer/lambert-grid.
 import { earthPos, destinationPos } from '../../src/lib/physics/transfer/mission-arc.ts';
 import { lambertLeg } from '../../src/lib/physics/transfer/conic-leg.ts';
 import { loadHorizonsOrbitsFromDisk } from '../../src/lib/physics/ephemeris/horizons-orbits-disk';
+import { readMissionEvents } from '../lib/mission-events-file';
 
 loadHorizonsOrbitsFromDisk();
 
@@ -54,7 +55,6 @@ interface MissionJson {
   departure_date?: string;
   arrival_date?: string;
   flight?: {
-    events?: Array<{ type: string; met_days?: number }>;
     cruise?: { tcm_count?: number };
     arrival?: { v_infinity_km_s?: number };
     interplanetary_profile?: InterplanetaryProfile;
@@ -70,6 +70,7 @@ if (!file) {
 const raw = readFileSync(file, 'utf8');
 const json = JSON.parse(raw) as MissionJson;
 const flight = json.flight ?? {};
+const flightEvents = readMissionEvents(file).flight;
 if (!flight.interplanetary_profile) {
   // Seed an empty profile with sensible defaults derived from dest.
   const arrivalBody = (json.dest ?? 'mars').toLowerCase() as DestinationId;
@@ -121,10 +122,7 @@ const trajectory = buildInterplanetaryTrajectory(analyticProfile, {
 // The conic starts at the injection burn: a craft that waits in Earth orbit
 // first (Mangalyaan, 25 days of perigee raising) rides with Earth until then.
 const arrivalBody = (analyticProfile.arrival_body ?? 'mars') as DestinationId;
-const injectionMet = Math.max(
-  0,
-  flight.events?.find((e) => e.type === 'tli_or_tmi')?.met_days ?? 0,
-);
+const injectionMet = Math.max(0, flightEvents.find((e) => e.type === 'tli_or_tmi')?.met_days ?? 0);
 const r1 = earthPos(depDaySim + injectionMet);
 const r2 = destinationPos(depDaySim + transitDays, arrivalBody);
 const leg = lambertLeg(r1, r2, transitDays - injectionMet);
@@ -182,7 +180,7 @@ function interpAt(met: number): Vec3Au {
 // Mission window: parallels the Moon-side logic — max of transit ×
 // multiplier and latest event MET × 1.05.
 const transitWindow = transitDays * (isReturnTrip ? 2 : 1);
-const latestEventMet = (flight.events ?? [])
+const latestEventMet = flightEvents
   .map((e) => e.met_days)
   .filter((v): v is number => typeof v === 'number')
   .reduce((max, v) => (v > max ? v : max), 0);
@@ -197,9 +195,7 @@ targetMets[0] = 0;
 targetMets[TARGET_WAYPOINTS - 1] = missionEndMet;
 
 // Pin event-MET anchors to the nearest slot index.
-const eventMets = (flight.events ?? []).filter(
-  (e): e is { type: string; met_days: number } => typeof e.met_days === 'number',
-);
+const eventMets = flightEvents.filter((e) => typeof e.met_days === 'number');
 for (const e of eventMets) {
   if (e.met_days > missionEndMet * 1.05) continue;
   if (e.met_days < 0) continue;

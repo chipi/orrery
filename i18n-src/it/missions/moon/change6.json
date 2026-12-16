@@ -6,75 +6,59 @@
   "type": "RITORNO DEL CAMPIONE DAL LATO LONTANO · COMPLETATA",
   "first": "Primo ritorno di campioni dal lato nascosto della Luna",
   "description": "Combina le architetture di Chang'e 4 (comunicazioni sul lato nascosto) e di Chang'e 5 (ritorno di campioni). Il satellite relè Queqiao-2 è stato lanciato per primo (marzo 2024) a supporto della missione. Chang'e 6 ha poi raccolto 1,935 kg dal cratere Apollo, sul lato nascosto: materiale con una composizione molto diversa da qualsiasi campione lunare riportato in precedenza. I due emisferi della Luna sono radicalmente diversi (il lato nascosto ha una crosta più spessa e meno mari); questi campioni potrebbero finalmente spiegare perché.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Long March 5 da Wenchang.",
-      "type": "nominal"
+      "note": "Long March 5 da Wenchang."
     },
-    {
-      "met": 5,
-      "label": "LOI",
-      "note": "Inserimento nell'orbita lunare.",
-      "type": "nominal"
-    },
-    {
-      "met": 29.54,
-      "label": "TOCCO",
-      "note": "Lander scende verso il cratere Apollo (lato nascosto) 2024-06-01 (UTC). Tutte le comunicazioni via relè Queqiao-2.",
-      "type": "nominal"
-    },
-    {
-      "met": 29.6,
-      "label": "CAMPIONAMENTO",
-      "note": "1,935 kg raccolti dalla regolite del lato nascosto.",
-      "type": "info"
-    },
-    {
-      "met": 31.59,
-      "label": "SALITA",
-      "note": "Il veicolo di risalita decolla; rendezvous con l'orbiter.",
-      "type": "nominal"
-    },
-    {
-      "met": 53,
-      "label": "RITORNO DELLA TERRA",
-      "note": "La capsula atterra nella Mongolia Interna il 2024-06-25 con i primi campioni mai recuperati dal lato nascosto della Luna.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "stadio superiore YZ-1 del Long March 5",
-  "flight_events": [
-    {
-      "met": 1.04,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Prima pulizia dopo l'immissione translunare."
     },
-    {
-      "met": 1.78,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 2.52,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 3,
+    "tcm-4": {
       "label": "MCC-4",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 3.27,
+    "tcm-5": {
       "label": "MCC-5 — ultima prima dell'inserimento in orbita lunare",
       "description": "Puntamento finale di avvicinamento."
     },
-    {
-      "met": 48.6,
+    "loi": {
+      "label": "LOI",
+      "note": "Inserimento nell'orbita lunare."
+    },
+    "descent-start": {
+      "label": "TOCCO",
+      "note": "Lander scende verso il cratere Apollo (lato nascosto) 2024-06-01 (UTC). Tutte le comunicazioni via relè Queqiao-2."
+    },
+    "sampling": {
+      "label": "CAMPIONAMENTO",
+      "note": "1,935 kg raccolti dalla regolite del lato nascosto."
+    },
+    "ascent": {
+      "label": "SALITA",
+      "note": "Il veicolo di risalita decolla; rendezvous con l'orbiter."
+    },
+    "tei": {
       "label": "Immissione transterrestre",
       "description": "2024-06-21. L'orbiter ha lasciato l'orbita lunare su una traiettoria di ritorno."
+    },
+    "earth-return": {
+      "label": "RITORNO DELLA TERRA",
+      "note": "La capsula atterra nella Mongolia Interna il 2024-06-25 con i primi campioni mai recuperati dal lato nascosto della Luna."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione trans-lunare",
+      "description": "L'accensione dello stadio superiore del Long March 5 immette Chang'e 6 su una traiettoria trans-lunare."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore YZ-1 del Long March 5"
 }

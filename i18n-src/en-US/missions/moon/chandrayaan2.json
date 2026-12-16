@@ -6,13 +6,41 @@
   "type": "ORBITER WORKING · LANDER LOST",
   "first": "India's first attempt at a soft landing on the Moon",
   "description": "Chandrayaan-2 was ISRO's second Moon mission and its first attempt at a soft landing: an orbiter, the Vikram lander and the 27 kg Pragyan rover, launched together from Sriharikota on 2019-07-22. The orbiter was captured into lunar orbit on 2019-08-20, Vikram separated on 2019-09-02, and the lander began its powered descent toward the south polar region on 2019-09-06. Contact was lost at about 2.1 km altitude and Vikram crashed. NASA's Lunar Reconnaissance Orbiter later found the impact site at 70.881° S, 22.784° E, after a member of the public in Chennai spotted debris in its images. The orbiter kept working: its eight instruments (CLASS, XSM, DFSAR, IIRS, ChACE-2, TMC-2, RAMBHA-DFRS and OHRC) were still mapping the Moon from polar orbit in 2026, and its OHRC camera later imaged the Chandrayaan-3 landing site.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "LVM3 M1 (formerly GSLV Mk III) from Sriharikota 2019-07-22.", "type": "nominal" },
-    { "met": 22.49, "label": "TLI", "note": "Trans-lunar injection 2019-08-13, after a series of Earth-orbit raising burns.", "type": "nominal" },
-    { "met": 28.76, "label": "LOI", "note": "Lunar orbit insertion 2019-08-20 into an 18,072 x 114 km orbit.", "type": "nominal" },
-    { "met": 41.94, "label": "VIKRAM SEPARATION", "note": "Vikram, with the Pragyan rover inside, separates from the orbiter 2019-09-02.", "type": "nominal" },
-    { "met": 46.45, "label": "LANDER LOST", "note": "Powered descent begins about 20:08 UTC on 2019-09-06 (7 September in India); contact is lost at about 2.1 km altitude and Vikram crashes.", "type": "warning" },
-    { "met": 133, "label": "CRASH SITE FOUND", "note": "NASA's LRO locates Vikram's impact site at 70.881° S, 22.784° E, announced 2019-12-02; the orbiter keeps mapping.", "type": "info" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "LVM3 M1 (formerly GSLV Mk III) from Sriharikota 2019-07-22.",
+      "title": "Launch — LVM3 M1",
+      "description": "Satish Dhawan Space Centre, Sriharikota, India, 2019-07-22 09:13 UTC. The orbiter, the Vikram lander and the Pragyan rover are lifted to an Earth orbit of 45,475 x 169 km."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "Trans-lunar injection 2019-08-13, after a series of Earth-orbit raising burns.",
+      "title": "Trans-lunar injection",
+      "description": "2019-08-13 20:51 UTC. After a series of apogee-raising burns the orbiter's engine sends the stack toward the Moon from an Earth orbit of 142,975 x 276 km."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Lunar orbit insertion 2019-08-20 into an 18,072 x 114 km orbit.",
+      "title": "Lunar orbit insertion",
+      "description": "2019-08-20 03:32 UTC. Captured into an 18,072 x 114 km lunar orbit; four lowering burns follow, reaching a near-circular orbit of about 127 x 119 km on 2019-09-01."
+    },
+    "separation": {
+      "label": "VIKRAM SEPARATION",
+      "note": "Vikram, with the Pragyan rover inside, separates from the orbiter 2019-09-02.",
+      "title": "Vikram separation",
+      "description": "2019-09-02 07:45 UTC. The Vikram lander, with the Pragyan rover inside, separates from the orbiter."
+    },
+    "edl-or-oi": {
+      "label": "LANDER LOST",
+      "note": "Powered descent begins about 20:08 UTC on 2019-09-06 (7 September in India); contact is lost at about 2.1 km altitude and Vikram crashes.",
+      "title": "Lunar powered descent — Vikram lost",
+      "description": "2019-09-06 about 20:08 UTC. Vikram begins its powered descent toward the south polar region; signal is lost at about 2.1 km altitude and the lander crashes. The orbiter continues its mission."
+    },
+    "crash-site-found": {
+      "label": "CRASH SITE FOUND",
+      "note": "NASA's LRO locates Vikram's impact site at 70.881° S, 22.784° E, announced 2019-12-02; the orbiter keeps mapping."
+    }
+  },
   "vehicle_stage": "LVM3 cryogenic upper stage"
 }

@@ -10,24 +10,18 @@
   "type": "EQUIPAGGIO ORBITA TERRESTRE · COMPLETATA",
   "first": "Ripeté il profilo a 3 orbite di Glenn; superò di 400 km il punto di atterraggio previsto",
   "description": "Il volo di Scott Carpenter, di 3 orbite, ripeté il profilo MA-6 di Glenn per consolidare la fiducia nel veicolo Mercury-Atlas prima dei voli più lunghi di Schirra e Cooper. Carpenter eseguì numerosi esperimenti in assenza di gravità e attività di osservazione; il pesante carico sperimentale, uno scanner d'orizzonte di beccheggio difettoso e il carburante consumato facendo funzionare insieme i sistemi di assetto manuale e automatico lasciarono la capsula fuori di ~25° in imbardata, e l'accensione dei retrorazzi avvenne con ~3 s di ritardo, mancando il bersaglio di atterraggio di circa 400 km. Il ritardo nel recupero (Carpenter fu trovato dopo quasi un'ora e issato a bordo circa 3 ore dopo l'ammaraggio) ebbe ampia eco sulla stampa e danneggiò la reputazione di Carpenter presso la dirigenza della NASA; non volò mai più. La capsula Aurora 7 è esposta al Museum of Science and Industry, Chicago IL.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Atlas LV-3B da Cape Canaveral LC-14, 1962-05-24 12:45 UTC.",
-      "type": "nominal"
+      "note": "Atlas LV-3B da Cape Canaveral LC-14, 1962-05-24 12:45 UTC."
     },
-    {
-      "met": 0.00353,
+    "orbit-insert": {
       "label": "INSERIMENTO IN ORBITA",
-      "note": "Inserimento in un'orbita terrestre di 161 × 268 km.",
-      "type": "nominal"
+      "note": "Inserimento in un'orbita terrestre di 161 × 268 km."
     },
-    {
-      "met": 0.205,
+    "splashdown": {
       "label": "AMMARAGGIO",
-      "note": "Oceano Atlantico, circa 400 km oltre il bersaglio.",
-      "type": "warning"
+      "note": "Oceano Atlantico, circa 400 km oltre il bersaglio."
     }
-  ]
+  }
 }

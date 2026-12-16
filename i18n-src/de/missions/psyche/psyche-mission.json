@@ -6,38 +6,35 @@
   "type": "ORBITER · AKTIV",
   "first": "Erste Mission zu einem metallreichen M-Klasse-Asteroiden; erste interplanetare Raumsonde mit Hall-Effekt-Triebwerken",
   "description": "Psyche zielt auf den freigelegten Nickel-Eisen-Kern eines differenzierten Protoplaneten — einen 226 km großen Metallkörper, der möglicherweise das erreichbare Gegenstück zum Erdkern darstellt. Gestartet am 2023-10-13 von einer Falcon Heavy vom Kennedy LC-39A. Vier SPT-140 Hall-Effekt-Ionentriebwerke treiben die Flugbahn spiralförmig nach außen; ein Mars-Swing-by im Mai 2026 (nächste Annäherung 4.609 km) brachte die Energie, die der Ionenschub allein nicht rechtzeitig liefern konnte. Ankunft geplant 2029-08, gefolgt von einer 26-monatigen vierphasigen Bahnabsenkung (A → B → C → D) zur Kartierung von Gravitation, Magnetismus, Topografie und Zusammensetzung des Asteroiden. Wenn die Metallkern-Hypothese richtig ist, wird Psyche anders aussehen als alles andere, das wir je besucht haben — bloße Metalloberfläche, Eisensulfid-Lagerstätten, nichts vom Trümmerhaufen-Chaos typischer Asteroiden.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Falcon Heavy von Kennedy LC-39A.",
-      "type": "nominal"
+      "note": "Falcon Heavy von Kennedy LC-39A."
     },
-    {
-      "met": 30,
+    "tli-or-tmi-2": {
       "label": "IONENANTRIEB-REISEPHASE BEGINNT",
-      "note": "Vier Hall-Effekt-Ionentriebwerke übernehmen. Kontinuierliche Niedrig-Schub-Beschleunigung über 4+ Jahre.",
-      "type": "info"
+      "note": "Vier Hall-Effekt-Ionentriebwerke übernehmen. Kontinuierliche Niedrig-Schub-Beschleunigung über 4+ Jahre."
     },
-    {
-      "met": 945,
+    "flyby": {
       "label": "MARS-SWING-BY",
-      "note": "2026-05-15. Nächste Annäherung 4.609 km — Mars-Vorbeiflug abgeschlossen.",
-      "type": "info"
+      "note": "2026-05-15. Nächste Annäherung 4.609 km — Mars-Vorbeiflug abgeschlossen."
     },
-    {
-      "met": 2118,
-      "label": "PSYCHE-ANKUNFT",
-      "note": "Ionenschub-Gravitationsfang in 700-km-Umlaufbahn. 26-monatige Mission, vier Bahnphasen.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "zweite Stufe der Falcon Heavy",
-  "flight_events": [
-    {
-      "met": 1500,
+    "tcm": {
       "label": "Feinkorrektur im Flug",
       "description": "Bahnfeinkorrektur zur Flugmitte. Der Ionenschub läuft weiter."
+    },
+    "arrival": {
+      "label": "PSYCHE-ANKUNFT",
+      "note": "Ionenschub-Gravitationsfang in 700-km-Umlaufbahn. 26-monatige Mission, vier Bahnphasen."
+    },
+    "tli-or-tmi-1": {
+      "label": "Start von der Erde",
+      "description": "Die zweite Stufe der Falcon Heavy bringt Psyche auf Fluchtgeschwindigkeit. Die Ionentriebwerke übernehmen innerhalb weniger Stunden nach der Trennung – ein kontinuierlicher Beschleunigungsschub mit geringem Schub prägt den gesamten Transfer."
+    },
+    "edl-or-oi": {
+      "label": "Einschwenken von Psyche in die Umlaufbahn",
+      "description": "Gravitationseinfang mit Ionenschub in eine hohe Umlaufbahn (700 km Höhe). Im Verlauf der folgenden 26-monatigen Mission wird Psyche über vier Umlaufphasen (A → B → C → D) absteigen und dabei die Schwerkraft, den Magnetismus, die Topografie und die Zusammensetzung des Asteroiden kartieren. Sollte die Hypothese eines metallischen Kerns zutreffen, wird Psyche grundlegend anders aussehen als jeder andere kleine Himmelskörper, den wir bisher gesehen haben – eine freiliegende Metalloberfläche mit Eisensulfid-Ablagerungen, ohne jedes Geröllhaufen-Chaos typischer Asteroiden."
     }
-  ]
+  },
+  "vehicle_stage": "zweite Stufe der Falcon Heavy"
 }

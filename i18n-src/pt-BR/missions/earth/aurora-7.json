@@ -10,24 +10,18 @@
   "type": "TRIPULADO ÓRBITA TERRESTRE · REALIZADA",
   "first": "Repetiu o perfil de 3 órbitas de Glenn; ultrapassou o alvo de pouso em 400 km",
   "description": "O voo de 3 órbitas de Scott Carpenter — repetiu o perfil MA-6 de Glenn para reforçar a confiança no veículo Mercury-Atlas antes dos voos mais longos de Schirra/Cooper. Carpenter realizou extensos experimentos em microgravidade e tarefas de observação; a carga experimental pesada, um sensor de horizonte de arfagem defeituoso e o combustível gasto ao operar juntos os sistemas de atitude manual e automático deixaram a cápsula ~25° desviada em guinada, e a ignição dos retrofoguetes veio ~3 s atrasada, ultrapassando o alvo de pouso em ~400 km. O atraso no resgate (Carpenter foi encontrado após quase uma hora e içado cerca de 3 horas após a amerissagem) teve ampla cobertura e prejudicou a reputação de Carpenter junto à gerência da NASA; ele nunca mais voou. A cápsula Aurora 7 está exposta no Museum of Science and Industry, Chicago IL.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Atlas LV-3B a partir de Cabo Canaveral LC-14, 1962-05-24 12:45 UTC.",
-      "type": "nominal"
+      "note": "Atlas LV-3B a partir de Cabo Canaveral LC-14, 1962-05-24 12:45 UTC."
     },
-    {
-      "met": 0.00353,
+    "orbit-insert": {
       "label": "INSERÇÃO EM ÓRBITA",
-      "note": "Inserção em uma órbita terrestre de 161 × 268 km.",
-      "type": "nominal"
+      "note": "Inserção em uma órbita terrestre de 161 × 268 km."
     },
-    {
-      "met": 0.205,
+    "splashdown": {
       "label": "AMERISSAGEM",
-      "note": "Oceano Atlântico, cerca de 400 km além do alvo.",
-      "type": "warning"
+      "note": "Oceano Atlântico, cerca de 400 km além do alvo."
     }
-  ]
+  }
 }

@@ -6,55 +6,47 @@
   "type": "ORBITADOR · REALIZADA",
   "first": "Mapa de radar más completo de Venus — 98% de la superficie a ~120 m de resolución; primer vehículo espacial planetario lanzado desde el Space Shuttle",
   "description": "Magellan convirtió Venus, un disco liso cubierto de nubes, en un planeta cartografiado. Fue lanzada desde la bodega de carga útil del transbordador Atlantis el 1989-05-04 — la primera nave planetaria en viajar en un transbordador — y llegó a Venus el 1990-08-10 por una larga trayectoria de tipo IV (1,5 revoluciones solares). A lo largo de tres ciclos de cartografía, el radar de apertura sintética cubrió el 98 % de la superficie de Venus con una resolución de ~120 m y reveló tierras altas de teselas, coronas, domos en forma de tortita y una superficie joven, renovada por el vulcanismo. La misión terminó el 1994-10-13 con el Experimento de Terminación — una entrada atmosférica controlada y planificada de una nave planetaria.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "STS-30 / Atlantis desde Kennedy LC-39B; IUS desplegado desde la bodega del transbordador.",
-      "type": "nominal"
+      "note": "STS-30 / Atlantis desde Kennedy LC-39B; IUS desplegado desde la bodega del transbordador."
     },
-    {
-      "met": 60,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primera corrección de trayectoria.",
-      "type": "nominal"
+      "note": "Primera corrección de trayectoria."
     },
-    {
-      "met": 455,
-      "label": "TCM-4",
-      "note": "Corrección final anterior a VOI.",
-      "type": "nominal"
-    },
-    {
-      "met": 463,
-      "label": "VOI",
-      "note": "Encendido del motor sólido que sitúa la nave en una órbita casi polar de 294 × 8543 km, 85,5°.",
-      "type": "info"
-    },
-    {
-      "met": 950,
-      "label": "CICLO DE CARTOGRAFÍA 1 COMPLETADO",
-      "note": "Primer pase completo — 84% de cobertura de superficie a ~120 m de resolución.",
-      "type": "info"
-    },
-    {
-      "met": 1988,
-      "label": "EXPERIMENTO DE TERMINACIÓN",
-      "note": "1994-10-13. Periapsis rebajado hasta la atmósfera: entrada atmosférica planificada de una nave planetaria.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "Inertial Upper Stage (IUS, etapa superior)",
-  "flight_events": [
-    {
-      "met": 175,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Ajuste a mitad del crucero."
     },
-    {
-      "met": 325,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Retoque de la fase de aproximación."
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "note": "Corrección final anterior a VOI."
+    },
+    "arrival": {
+      "label": "VOI",
+      "note": "Encendido del motor sólido que sitúa la nave en una órbita casi polar de 294 × 8543 km, 85,5°."
+    },
+    "mapping-cycle-1-complete": {
+      "label": "CICLO DE CARTOGRAFÍA 1 COMPLETADO",
+      "note": "Primer pase completo — 84% de cobertura de superficie a ~120 m de resolución."
+    },
+    "anomaly": {
+      "label": "EXPERIMENTO DE TERMINACIÓN",
+      "note": "1994-10-13. Periapsis rebajado hasta la atmósfera: entrada atmosférica planificada de una nave planetaria."
+    },
+    "tli-or-tmi": {
+      "label": "Inyección hacia Venus",
+      "description": "El encendido del motor de combustible sólido de la IUS coloca a Magellan en una trayectoria de tipo IV: 1,5 revoluciones solares antes de la llegada a Venus, un perfil inusual de larga duración dictado por la modesta energía de la IUS y por las restricciones de la ventana de lanzamiento del manifiesto del transbordador posterior al Challenger."
+    },
+    "edl-or-oi": {
+      "label": "Inserción en órbita de Venus",
+      "description": "El encendido del motor de combustible sólido para la VOI colocó a Magellan en una órbita polar casi polar, muy elíptica, de 294 × 8543 km y con una inclinación de 85,5°. Tras tres ciclos de cartografiado más una fase de frenado atmosférico que redujo la órbita, el radar de apertura sintética de Magellan cartografió el 98 % de la superficie de Venus con una resolución de unos 120 m: el estudio radar planetario más completo jamás realizado. Cartografió las tierras altas de tesserae, las coronae, los domos en forma de tortita y confirmó la relativa ausencia de cráteres de impacto (una superficie joven, reasfaltada por el vulcanismo global)."
     }
-  ]
+  },
+  "vehicle_stage": "Inertial Upper Stage (IUS, etapa superior)"
 }

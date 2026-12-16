@@ -6,60 +6,43 @@
   "type": "SURVOL PLANÉTAIRE · RÉALISÉE",
   "first": "Premier survol de Mercure ; premier survol de deux planètes ; première mission avec assistance gravitationnelle",
   "description": "Première sonde à visiter Mercure, première à survoler deux planètes et première à utiliser une assistance gravitationnelle pour atteindre sa destination. Lancée le 1973-11-03 à 05:45 UTC depuis Cap Canaveral LC-36B sur un Atlas SLV-3D Centaur AC-34. Mariner 10 a survolé Vénus le 1974-02-05 (5768 km au plus près, première imagerie UV des bandes nuageuses de Vénus) en utilisant cette rencontre pour abaisser son périhélie jusqu'au domaine orbital de Mercure — la première utilisation de la gravité d'une planète pour en atteindre une autre. A effectué trois survols de Mercure : 1974-03-29 (703 km), 1974-09-21 (48069 km) et 1975-03-16 (327 km). A imagé environ 45 % de la surface de Mercure — les seules images résolues disponibles jusqu'à MESSENGER (2008-2015). A découvert le champ magnétique intrinsèque de Mercure et sa fine exosphère d'hélium. La gestion thermique des panneaux solaires était un problème d'ingénierie de mission ouvert : les scientifiques du projet ont incliné les panneaux et fait rouler la sonde pour les maintenir sous 115 °C. La mission s'est achevée le 1975-03-24 lorsque le propergol azote de contrôle d'attitude a été épuisé ; la sonde est présumée en orbite héliocentrique, passant périodiquement près de Mercure.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Atlas SLV-3D Centaur AC-34 depuis CCAFS LC-36B, 1973-11-03 05:45 UTC.",
-      "type": "nominal"
+      "note": "Atlas SLV-3D Centaur AC-34 depuis CCAFS LC-36B, 1973-11-03 05:45 UTC."
     },
-    {
-      "met": 94.469,
-      "label": "SURVOL DE VÉNUS",
-      "note": "Approche minimale 5768 km le 1974-02-05 ; première utilisation de la gravité d'une planète pour en atteindre une autre.",
-      "type": "nominal"
-    },
-    {
-      "met": 146.626,
-      "label": "MERCURE 1",
-      "note": "Approche minimale 703 km le 1974-03-29 ; premières images de Mercure.",
-      "type": "nominal"
-    },
-    {
-      "met": 322,
-      "label": "MERCURE 2",
-      "note": "Approche minimale 48069 km le 1974-09-21 ; imagerie de l'hémisphère sud.",
-      "type": "nominal"
-    },
-    {
-      "met": 498,
-      "label": "MERCURE 3",
-      "note": "Approche minimale 327 km le 1975-03-16 ; re-confirmation du champ magnétique.",
-      "type": "nominal"
-    },
-    {
-      "met": 506,
-      "label": "FIN DU PROPERGOL",
-      "note": "Réserve de gaz N₂ de contrôle d'attitude épuisée le 1975-03-24 ; émetteur commandé hors tension.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "étage supérieur Centaur D-1A",
-  "flight_events": [
-    {
-      "met": 10.808,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "13 novembre 1973 (PST), séquence achevée à 5:08 p.m. PST = 01:08 UTC le 14 novembre. Un allumage de 19,9 secondes d'environ 7,8 m/s (prévu) dirige la sonde vers le point d'assistance gravitationnelle de Vénus."
     },
-    {
-      "met": 79.562,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "1974-01-21 19:14 UTC. La rotation commence à 11:50 a.m. PDT ; 24 min plus tard, le moteur s'allume pendant 3,8 s, environ 1,3 m/s, affinant le survol de Vénus et l'arrivée ultérieure près de Mercure."
     },
-    {
-      "met": 133.256,
+    "flyby-1": {
+      "label": "SURVOL DE VÉNUS",
+      "note": "Approche minimale 5768 km le 1974-02-05 ; première utilisation de la gravité d'une planète pour en atteindre une autre."
+    },
+    "tcm-3": {
       "label": "TCM-3 — manœuvre sur la ligne du Soleil",
       "description": "1974-03-16 11:54 UTC. Un allumage de 51 secondes de 17,8 m/s directement à l'opposé du Soleil déplace le premier survol de Mercure du côté nocturne de la planète et prépare un retour six mois plus tard."
+    },
+    "flyby-2": {
+      "label": "MERCURE 1",
+      "note": "Approche minimale 703 km le 1974-03-29 ; premières images de Mercure."
+    },
+    "mercury-2": {
+      "label": "MERCURE 2",
+      "note": "Approche minimale 48069 km le 1974-09-21 ; imagerie de l'hémisphère sud."
+    },
+    "mercury-3": {
+      "label": "MERCURE 3",
+      "note": "Approche minimale 327 km le 1975-03-16 ; re-confirmation du champ magnétique."
+    },
+    "propellant-end": {
+      "label": "FIN DU PROPERGOL",
+      "note": "Réserve de gaz N₂ de contrôle d'attitude épuisée le 1975-03-24 ; émetteur commandé hors tension."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur Centaur D-1A"
 }

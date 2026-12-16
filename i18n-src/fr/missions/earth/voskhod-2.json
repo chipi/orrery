@@ -11,36 +11,26 @@
   "first": "Première activité extravéhiculaire (Leonov, 12 min, 1965-03-18)",
   "dispatch": "Voskhod 2 a réalisé la première sortie dans l'espace et a failli en faire le premier décès dans le vide. Alexeï Leonov s'est échappé par un sas gonflable dans le vide — le premier humain jamais entièrement sorti d'un vaisseau spatial — et son scaphandre s'est gonflé si raide qu'il ne pouvait pas se plier pour rentrer. Il a dû ouvrir une soupape et purger son propre air, risquant l'accident de décompression, juste pour rétrécir assez et pouvoir passer par l'écoutille. Ce n'était pas fini : la rentrée automatique a échoué, l'équipage a piloté manuellement la descente, et ils ont atterri à des centaines de kilomètres du point d'impact prévu dans la forêt gelée de l'Oural, où ils ont attendu deux nuits parmi les loups avant que les sauveteurs ne les atteignent en skis. Le public a vu douze minutes triomphantes ; à quel point cela s'était approché du drame a resté secret pendant des années.",
   "description": "Vol de 1 jour de Pavel Beliaïev et Alexeï Leonov — première sortie extravéhiculaire de l'histoire. Leonov passa 12 min à l'extérieur de Voskhod 2 (1965-03-18 à 08:34 UTC), pressurisé grâce à un sas gonflable Volga ajouté par les ingénieurs soviétiques, car la coque du Voskhod ne disposait pas de l'espace nécessaire à une dépressurisation complète. La combinaison de Leonov se dilata dans le vide, le bloquant à l'extérieur du sas ; il dut évacuer la pression de sa combinaison pour rentrer, ce qui augmenta le risque de maladie de décompression. L'entrée atmosphérique fut tout aussi dramatique : le système d'atterrissage automatique défaillit, et Beliaïev pilota manuellement le module de descente jusqu'à un atterrissage brutal dans la neige profonde de l'Oural, à environ 386 km de la cible ; l'équipage passa deux nuits dans la forêt enneigée jusqu'à l'arrivée d'une équipe de secours, le 1965-03-20 ; le 1965-03-21, ils skièrent sur environ 9 km jusqu'à un site d'hélicoptère et furent évacués par les airs. Après que Leonov fut rentré dans la cabine, l'écoutille ne se referma pas correctement, et le système de support de vie suralimenta la cabine en oxygène — un risque d'incendie si une étincelle s'était produite.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Voskhod 11A57 depuis le site 1 de Baïkonour (le Cosmodrome de Gagarine) 1965-03-18 07:00 UTC.",
-      "type": "nominal"
+      "note": "Voskhod 11A57 depuis le site 1 de Baïkonour (le Cosmodrome de Gagarine) 1965-03-18 07:00 UTC."
     },
-    {
-      "met": 0.0061,
+    "orbit-insert": {
       "label": "INSERTION ORBITALE",
-      "note": "Insertion en orbite terrestre 167 × 475 km, inclinaison 64,8°.",
-      "type": "nominal"
+      "note": "Insertion en orbite terrestre 167 × 475 km, inclinaison 64,8°."
     },
-    {
-      "met": 0.065,
+    "eva": {
       "label": "EVA",
-      "note": "Leonov sort du sas Volga 1965-03-18 08:34 UTC ; première EVA humaine. 12 min à l'extérieur ; le scaphandre s'est gonflé dans le vide et il a purgé la pression pour rentrer.",
-      "type": "info"
+      "note": "Leonov sort du sas Volga 1965-03-18 08:34 UTC ; première EVA humaine. 12 min à l'extérieur ; le scaphandre s'est gonflé dans le vide et il a purgé la pression pour rentrer."
     },
-    {
-      "met": 1.085,
+    "landing": {
       "label": "ATTERRISSAGE",
-      "note": "Le système d'atterrissage automatique tombe en panne ; Beliaïev pilote manuellement la descente. Atterrissage brutal dans la neige de l'oblast de Perm, à environ 386 km de la cible, le 1965-03-19 à 09:02 UTC.",
-      "type": "warning"
+      "note": "Le système d'atterrissage automatique tombe en panne ; Beliaïev pilote manuellement la descente. Atterrissage brutal dans la neige de l'oblast de Perm, à environ 386 km de la cible, le 1965-03-19 à 09:02 UTC."
     },
-    {
-      "met": 2.5,
+    "rescue": {
       "label": "SAUVETAGE",
-      "note": "L'équipage passa 2 nuits dans la forêt enneigée, jusqu'à l'arrivée d'une équipe de secours le 1965-03-20 ; le 1965-03-21, ils skièrent sur environ 9 km jusqu'à un site d'hélicoptère et furent évacués par les airs.",
-      "type": "info"
+      "note": "L'équipage passa 2 nuits dans la forêt enneigée, jusqu'à l'arrivée d'une équipe de secours le 1965-03-20 ; le 1965-03-21, ils skièrent sur environ 9 km jusqu'à un site d'hélicoptère et furent évacués par les airs."
     }
-  ]
+  }
 }

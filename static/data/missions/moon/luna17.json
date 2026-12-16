@@ -80,40 +80,60 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Proton-K / Blok D",
-        "description": "Baikonur Cosmodrome, 1970-11-10. Luna 17 — delivered Lunokhod 1, the first remote-controlled rover on another world."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.1,
-        "type": "tli_or_tmi",
-        "label": "Trans-lunar injection",
-        "description": "Blok D upper stage burn places Luna 17 on translunar trajectory."
+        "time_precision": "day",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 1.5,
-        "type": "tcm",
-        "label": "Mid-course correction 1",
-        "description": "First trajectory refinement."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-2",
         "met_days": 4,
-        "type": "tcm",
-        "label": "Mid-course correction 2",
-        "description": "Approach-phase refinement."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "arrival",
         "met_days": 5,
-        "type": "arrival",
-        "label": "Lunar orbit insertion",
-        "description": "1970-11-15. Captured into 85 × 141 km lunar orbit."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 7,
-        "type": "edl_or_oi",
-        "label": "Lunar powered descent + Lunokhod 1 deployment — Mare Imbrium",
-        "description": "1970-11-17. Soft landing at Mare Imbrium (38.24°N, 35.00°W). Lunokhod 1 rolled off the ramp + drove 10.5 km over 11 lunar days, surviving 10 months of operations (originally planned for 3) — the first wheeled vehicle on another world and the basis for every later rover design."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
+      },
+      {
+        "id": "rover-deployed",
+        "met_days": 7.005,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "final-contact",
+        "met_days": 329,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
       }
     ],
     "cislunar_profile": {

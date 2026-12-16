@@ -10,55 +10,39 @@
   "type": "MISIÓN TRIPULADA A UNA ESTACIÓN ESPACIAL · REALIZADA",
   "first": "La primera tripulación en llegar a Mir y la primera nave que se acopló a dos estaciones espaciales en un mismo vuelo",
   "description": "Soyuz T-15 llevó a Leonid Kizim y Vladímir Soloviov, la primera tripulación de Mir. Un Soyuz-U2 despegó del sitio 1/5 de Baikonur el 1986-03-13 a las 12:33:09 UTC. La antigua Soyuz T solo tenía el sistema de encuentro Igla, mientras que el puerto delantero de Mir estaba equipado para Kurs: Igla llevó la nave desde atrás hasta 200 m, y entonces Kizim rodeó la estación a mano y se acopló al puerto delantero el 1986-03-15 a las 13:38:42 UTC. Tras 50 días en Mir, la tripulación se desacopló el 1986-05-05 y se acopló al puerto trasero de Salyut 7 el 1986-05-06 a las 16:57:52 UTC; lo dejó el 1986-06-25 y regresó al puerto delantero de Mir el 1986-06-26 a las 19:46:07 UTC. Fue la primera vez que una nave se acoplaba a dos estaciones espaciales en una misma misión. La Soyuz se desacopló de Mir el 1986-07-16 a las 09:09:50 UTC y aterrizó a las 12:34:05 UTC, a unos 55 km al nordeste de Arkalyk, en Kazajistán, tras 125 días.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Soyuz-U2 desde el sitio 1/5 de Baikonur, 1986-03-13, 12:33:09 UTC.",
-      "type": "nominal"
+      "note": "Soyuz-U2 desde el sitio 1/5 de Baikonur, 1986-03-13, 12:33:09 UTC."
     },
-    {
-      "met": 2.0455,
+    "arrival-1": {
       "label": "ACOPLAMIENTO · MIR",
-      "note": "Se acopla al puerto delantero de Mir a las 13:38:42 UTC del 1986-03-15: Igla lleva la nave hasta 200 m detrás de la estación y luego Kizim la rodea a mano hasta el frente.",
-      "type": "nominal"
+      "note": "Se acopla al puerto delantero de Mir a las 13:38:42 UTC del 1986-03-15: Igla lleva la nave hasta 200 m detrás de la estación y luego Kizim la rodea a mano hasta el frente."
     },
-    {
-      "met": 52.9854,
+    "separation-1": {
       "label": "DESACOPLAMIENTO · MIR",
-      "note": "Se desacopla de Mir a las 12:12:09 UTC del 1986-05-05, rumbo a Salyut 7.",
-      "type": "nominal"
+      "note": "Se desacopla de Mir a las 12:12:09 UTC del 1986-05-05, rumbo a Salyut 7."
     },
-    {
-      "met": 54.1838,
+    "arrival-2": {
       "label": "ACOPLAMIENTO · SALYUT 7",
-      "note": "Se acopla al puerto trasero de Salyut 7 a las 16:57:52 UTC del 1986-05-06.",
-      "type": "nominal"
+      "note": "Se acopla al puerto trasero de Salyut 7 a las 16:57:52 UTC del 1986-05-06."
     },
-    {
-      "met": 104.1006,
+    "separation-2": {
       "label": "DESACOPLAMIENTO · SALYUT 7",
-      "note": "Se desacopla de Salyut 7 a las 14:58:00 UTC del 1986-06-25.",
-      "type": "nominal"
+      "note": "Se desacopla de Salyut 7 a las 14:58:00 UTC del 1986-06-25."
     },
-    {
-      "met": 105.3007,
+    "arrival-3": {
       "label": "ACOPLAMIENTO · MIR DE NUEVO",
-      "note": "Se acopla de nuevo al puerto delantero de Mir a las 19:46:07 UTC del 1986-06-26.",
-      "type": "nominal"
+      "note": "Se acopla de nuevo al puerto delantero de Mir a las 19:46:07 UTC del 1986-06-26."
     },
-    {
-      "met": 124.8588,
+    "separation-3": {
       "label": "DESACOPLAMIENTO · MIR",
-      "note": "Se desacopla de Mir a las 09:09:50 UTC del 1986-07-16.",
-      "type": "nominal"
+      "note": "Se desacopla de Mir a las 09:09:50 UTC del 1986-07-16."
     },
-    {
-      "met": 125.0006,
+    "earth-return": {
       "label": "ATERRIZAJE",
-      "note": "Aterriza a las 12:34:05 UTC del 1986-07-16 en Kazajistán, a unos 55 km al nordeste de Arkalyk, tras 125 días.",
-      "type": "nominal"
+      "note": "Aterriza a las 12:34:05 UTC del 1986-07-16 en Kazajistán, a unos 55 km al nordeste de Arkalyk, tras 125 días."
     }
-  ],
+  },
   "vehicle_stage": "Soyuz-U2"
 }

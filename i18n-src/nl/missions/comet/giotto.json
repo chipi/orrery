@@ -6,31 +6,23 @@
   "type": "VOORBIJVLUCHT · GEVLOGEN",
   "first": "ESA's eerste missie in de diepe ruimte; dichtste komeet-flyby ooit (Halley, 596 km, 1986); eerste close-upbeelden van een komeetkern",
   "description": "Giotto was Europa's hoeksteen van de Halley-armada — een spingestabiliseerde 960 kg-sonde omwikkeld met een gelaagd Whipple-Kevlar stofschild. Gelanceerd 1985-07-02, vloog het door Halley's coma met een relatieve snelheid van 68 km/s op 1986-03-14 met een kleinste afstand van 596 km, en leverde de eerste close-upbeelden van een komeetkern (een onregelmatig 15 × 7,2 × 7,2 km langwerpig lichaam met geconcentreerde stofstralen). Een stofimpact ongeveer 7,6 seconden voor de dichtste nadering destabiliseerde de spinas en schakelde de camera uit, maar de andere instrumenten bleven door de coma zenden. Na sluimering in heliocentrische baan, werd Giotto in 1990 opnieuw geactiveerd en gebruikte een zwaartekrachtassist langs de Aarde om opnieuw gericht te worden op komeet 26P/Grigg–Skjellerup, voorbijvliegend op 200 km op 1992-07-10 — de dichtstbijzijnste komeetvoorbijvlucht ooit uitgevoerd.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Ariane 1 lanceert Giotto vanaf Kourou — de eerste missie van ESA in de diepe ruimte.",
-      "type": "nominal"
+      "note": "Ariane 1 lanceert Giotto vanaf Kourou — de eerste missie van ESA in de diepe ruimte."
     },
-    {
-      "met": 255,
+    "flyby-1": {
       "label": "HALLEY VOORBIJVLUCHT",
-      "note": "Dichtste nadering van 596 km tot komeet 1P/Halley; eerste close-upbeelden van een komeetkern.",
-      "type": "nominal"
+      "note": "Dichtste nadering van 596 km tot komeet 1P/Halley; eerste close-upbeelden van een komeetkern."
     },
-    {
-      "met": 1826,
+    "flyby-2": {
       "label": "AARDE VOORBIJVLUCHT",
-      "note": "Aardse zwaartekrachtassist richt Giotto opnieuw naar komeet 26P/Grigg–Skjellerup.",
-      "type": "nominal"
+      "note": "Aardse zwaartekrachtassist richt Giotto opnieuw naar komeet 26P/Grigg–Skjellerup."
     },
-    {
-      "met": 2565,
+    "flyby-3": {
       "label": "GRIGG-SKJELLERUP VOORBIJVLUCHT",
-      "note": "200 km dichtste nadering — de dichtste flyby van een komeet ooit.",
-      "type": "nominal"
+      "note": "200 km dichtste nadering — de dichtste flyby van een komeet ooit."
     }
-  ],
+  },
   "vehicle_stage": "derde trap van de Ariane 1"
 }

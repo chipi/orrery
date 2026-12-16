@@ -63,12 +63,15 @@
  * 89.8 MB (science 7.3 → 12.4, _app 11.6 → 12.2): its topic rail inlined ~20 KB of glyph SVG on
  * each of the ~194 prerendered pages. The glyphs now draw after hydration (science/+layout.svelte),
  * ~14.6 KB a page less, ~2.8 MB; the rest is the nav's markup and the Lab's 14-locale text.
+ *
+ * 2026-12-16 re-baseline 88 → 90 MB (operator go: "Yes!"): CI measured 88.0 MB on d916084eaf4, the
+ * 0.9.14 CAPCOM wall's local maps and the ADR-107 event text (1,579 newly translated fields).
  */
 import { statSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 const BUILD = path.resolve(process.cwd(), 'build');
-const BUDGET_MB = 88;
+const BUDGET_MB = 90;
 
 if (process.env.MOBILE !== '1') {
   console.log('[size-budget] MOBILE != 1 — skipping (browser build is not budgeted).');

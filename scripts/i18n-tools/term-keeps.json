@@ -2816,8 +2816,8 @@
     "tr": "9378d3f7eb"
   },
   "entry|ru|missions/asteroid/hayabusa2.json :: description": {
-    "why": "variant: вошла в атмосферу (verb)",
-    "tr": "d45d83ac37"
+    "why": "variant: вошла в атмосферу (verb); re-read 2026-12-16 after the MINERVA-II count fix (the term's sentence unchanged)",
+    "tr": "7c561a9454"
   },
   "entry|ru|missions/earth/apollo9.json :: events.eva.note": {
     "why": "variant: аппарат возвращения (re-entry vehicle as a type name)",
@@ -5564,8 +5564,8 @@
     "tr": "28e64ae07e"
   },
   "rover|pt-BR|missions/asteroid/hayabusa2.json :: description": {
-    "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
-    "tr": "ab963358c0"
+    "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text; re-read 2026-12-16 after the MINERVA-II count fix (the term's sentence unchanged)",
+    "tr": "5748087636"
   },
   "rover|zh-CN|missions/mars/mmx.json :: description": {
     "why": "read 2026-11-04 (chunk 1): a generic word for the craft (probe, spacecraft, module, vehicle) in running text",
@@ -5728,8 +5728,8 @@
     "tr": "db26ab15bf"
   },
   "sample return|ru|missions/asteroid/hayabusa2.json :: description": {
-    "why": "read 2026-11-04 (chunk 2): phrased around the samples (first samples brought back, samples returned) or the mission name kept",
-    "tr": "d45d83ac37"
+    "why": "read 2026-11-04 (chunk 2): phrased around the samples (first samples brought back, samples returned) or the mission name kept; re-read 2026-12-16 after the MINERVA-II count fix (the term's sentence unchanged)",
+    "tr": "7c561a9454"
   },
   "sample return|ru|missions/asteroid/hayabusa2.json :: payload": {
     "why": "read 2026-11-04 (chunk 2): phrased around the samples (first samples brought back, samples returned) or the mission name kept; re-read 2026-11-06 after the dry-mass fix",
@@ -5744,8 +5744,8 @@
     "tr": "e05fc8f430"
   },
   "sample return|sr-Cyrl|missions/asteroid/hayabusa2.json :: description": {
-    "why": "read 2026-11-04 (chunk 2): phrased around the samples (first samples brought back, samples returned) or the mission name kept",
-    "tr": "201570e26c"
+    "why": "read 2026-11-04 (chunk 2): phrased around the samples (first samples brought back, samples returned) or the mission name kept; re-read 2026-12-16 after the MINERVA-II count fix (the term's sentence unchanged)",
+    "tr": "f62d772343"
   },
   "sample return|sr-Cyrl|missions/moon/change1.json :: description": {
     "why": "read 2026-11-04 (chunk 2): phrased around the samples (first samples brought back, samples returned) or the mission name kept",

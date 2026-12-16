@@ -37,8 +37,7 @@
     "flyby": "ce94cddb7960",
     "arrival-1": "5a88654ab9a8",
     "tli-or-tmi": "441a3b55f82c",
-    "arrival-2": "76cac0770b35",
-    "edl-or-oi": "d624079f04ed"
+    "arrival-2": "76cac0770b35"
   },
   "comet/giotto": {
     "launch": "2dd795c79e08",
@@ -868,7 +867,6 @@
     "tli-or-tmi": "252a488f59f0",
     "tcm": "c9e3f670b00e",
     "loi": "b0dbd5e0b4c7",
-    "touchdown": "2b7604444c10",
     "descent-start": "26c2e11e18f8",
     "first-step": "20ce63d30019",
     "ascent": "a11f11d0cd70",

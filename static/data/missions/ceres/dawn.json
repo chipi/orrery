@@ -111,8 +111,9 @@
       },
       {
         "id": "edl-or-oi",
-        "met_days": 2717.53,
-        "time_precision": "hour",
+        "met_days": 2717.0451,
+        "time_precision": "minute",
+        "source": "https://www.jpl.nasa.gov/news/nasa-spacecraft-becomes-first-to-orbit-a-dwarf-planet/ (\"captured by the dwarf planet's gravity at about 4:39 a.m. PST\", 12:39 UTC 2015-03-06; launch 11:34 UTC 2007-09-27)",
         "kind": "edl_or_oi",
         "severity": "nominal"
       }

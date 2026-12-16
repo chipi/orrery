@@ -119,17 +119,18 @@
         "dv_km_s": 0.89
       },
       {
-        "id": "touchdown",
-        "met_days": 4.25,
-        "time_precision": "hour",
-        "kind": "note",
-        "severity": "nominal"
-      },
-      {
         "id": "descent-start",
         "met_days": 4.273,
         "time_precision": "minute",
         "kind": "descent_start",
+        "severity": "nominal"
+      },
+      {
+        "id": "touchdown",
+        "met_days": 4.281943,
+        "time_precision": "second",
+        "source": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm (\"LM lunar landing. 102:45:39.9\")",
+        "kind": "note",
         "severity": "nominal"
       },
       {

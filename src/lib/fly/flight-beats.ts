@@ -949,7 +949,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       spanS: 6 * 3600,
       wallS: 6,
       event: 'edl-or-oi',
-      eventMetDays: 2717.53,
+      eventMetDays: 2717.0451,
       source:
         'JPL release: captured by Ceres at 4:39 a.m. PST on 2015-03-06 (12:39 UTC), about 61,000 km; the first craft to orbit a dwarf planet.',
     },

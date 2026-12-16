@@ -123,7 +123,7 @@ export function drawLocalMap(
     }
     const [sx, sy] = at(Math.min(1, progress));
     craft(ctx, sx, sy);
-    return { marks2d: drawMarks(ctx, placed) };
+    return { marks2d: drawMarks(ctx, placed, { w: W, h: H }) };
   }
 
   // L1 / L2: the Sun is off the left edge for L2 (the point is to the right), off the right for L1.
@@ -159,5 +159,5 @@ export function drawLocalMap(
   }
   const [sx, sy] = at(Math.min(1, progress));
   craft(ctx, sx, sy);
-  return { marks2d: drawMarks(ctx, placed) };
+  return { marks2d: drawMarks(ctx, placed, { w: W, h: H }) };
 }

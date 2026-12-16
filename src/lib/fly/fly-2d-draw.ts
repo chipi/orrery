@@ -493,6 +493,7 @@ export function drawPlanView(
           const [x, y] = cisAt(mk.simDay);
           return { n: mk.n, state: mk.state, x, y };
         }),
+        { w: W, h: H },
       );
     }
 
@@ -782,6 +783,7 @@ export function drawPlanView(
         const [x, y] = P(at);
         return { n: mk.n, state: mk.state, x, y };
       }),
+      { w: W, h: H },
     );
   }
 

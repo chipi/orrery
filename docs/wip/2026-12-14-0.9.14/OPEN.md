@@ -105,58 +105,30 @@ Branch: `tech-debt/0.9.14`, from `origin/main` at `cb8b2c4e404`.
 - `/fly`'s first load is 400 of 405 KB, lazy 208 of 215: moving the beat scenes and their source
   strings out of the first load gives back about 8 KB.
 
-## Flight map and the CAPCOM wall (operator, 2026-12-15)
+## Flight map and the CAPCOM wall (operator, 2026-12-15; built 2026-12-16)
 
-Mockups, rounds 1-4: https://claude.ai/artifact/H7GZXP2NEk7nJNA23ufyeq (scripts in the session
-scratchpad). Design: CAPCOM keeps its name and becomes a small mission-control wall: an LED strip
-(flight day, MET, UTC date and time, next event, T-minus), the flight map as the main screen
-captioned with the trajectory label, LAST / NEXT screens, the flight plan as numbered console rows.
-The anomaly monitor and the comms block go. Phones: the EVENTS tab becomes CAPCOM, no MAP tab.
-Every value comes from the mission file, the launches data or the film clock; /plan flights get no
-date.
+Built on `tech-debt/0.9.14` as [UXD-059](../../uxs/decisions/UXD-059-capcom-wall-led-clock-flight-map-and-numbered-flight-plan.md)
+(plan `plan-findings-then-capcom.md` §7). Mockups rounds 1-5 and the built screenshots:
+https://claude.ai/artifact/H7GZXP2NEk7nJNA23ufyeq. /fly budget 405 -> 415 KB br (operator go).
 
-Build order: PR 1 the plan drawing out of `draw2d` (`fly-frame-runner.ts:546-1098`) into one
-function shared by the 2D view and the map, the launch-time test and data fixes, TA.md and the HUD
-UXD/ADR; PR 2 the wall on desktop; PR 3 phone, landscape, RTL. The Lab silhouettes on their own.
-
-Data, for the wall:
-- Launch time: use the instant /fly already resolves (`resolveLaunchContext`,
-  `src/lib/launches/launch-instant.ts`; `static/data/launches-historic/`, 7,296 entries). A unit test
-  runs it for all 175 missions with their launchers and fails on a flown mission without a timed
-  launch. My count, not that test: 81 by mission ref (second or minute precision), 65 with one
-  timed launch on the date, 16 with several, 13 with none.
-- Vostok 4: its launch (1962-08-12T08:02:17Z, "Vostok-3A No. 6") carries
-  `orrery_mission_ref: "vostok-3"`, as does the 1962-08-11 launch. Waiting on the operator.
-- Freedom 7: no launch on 1961-05-05 in the dataset (suborbital); a sourced time to add. Liberty
-  Bell 7 not checked.
-- Huygens: take Cassini's launch (as its trajectory does). Spectrum flight 2 (2026-09-05): flown or
-  not, not checked.
-- 51 of the 68 Earth missions have no events: the map shows launch and landing only.
+Still open to close it:
+1. CI green on the push, then the `fly-mobile-tabs` visual snapshot regenerated (EVENTS -> CAPCOM).
+2. ADR-107, accepted 2026-12-16, migration in progress: per-event time precision. Until then Voyager 2's
+   flybys print the launch's 14:29; pre-launch events (Gemini 6A) and Apollo 1 as in the ADR.
+3. ~~Vostok 4's launch~~: already done in e1ec7ca7f97 (the 1962-08-12 launch, 08:02:17Z, carries
+   `orrery_mission_ref: "vostok-4"`); this list had it open by mistake.
+4. The wall on touch screens during the coast act (desktop only today).
+5. The launch scene on a phone with the panels open: may overlap as the descent did. Not checked.
+6. The map looked at for 8 missions only; the rest not screenshotted.
+7. The Lab silhouettes (own PR): `probe`, `probe-burn`, `aeroshell` not drawn.
 
 Found on the way, not fixed:
-- /fly's 2D view of Voyager 2: Earth, Neptune's ring and a dotted line; no Jupiter, Saturn or
-  Uranus, and the inner system a few pixels wide.
 - The 2D toggle did not respond for STS-1 and JWST in a scripted run (timeout on
   `fly-view-toggle`); cause not looked at.
-- `voyager-2.json` lists Triton (4387.77 d) after Neptune (4388 d); the map sorts by MET.
-- Parker's fly trajectory ends at the first perihelion (`ends_at_perihelion_au`): later events clamp
-  to the end of the path.
-- The anomaly banner's CRITICAL needs `dv_used`, which no mission carries; it reads NOMINAL on most
-  flights. The comms block repeats the left panel's light time.
-- `../2026-12-08-fly-flight-map-next.md` was stale: the Apollo 11 LOI/MCC-2 times were fixed in
-  0.9.13 (`d37b6ef54fc`), and the /fly budget is 405 KB eager in `scripts/route-budget.json`.
-- Phone tabs at 360 px: EREIGNISSE / ÉVÉNEMENTS need 85 px of an 80 px tab when four tabs show
-  (moot with three).
-
-Not covered yet:
-- Mockup geometry: planet angles from mean longitudes, the Moon and Lambert paths drawn by hand;
-  the build uses /fly's own arcs. One example mission per kind; the other 162 not looked at.
-- Short desktop screens (under ~700 px tall), RTL, landscape phones: not mocked.
-- The `draw2d` refactor size and the map's bundle cost: not measured. What `draw2d` draws for
-  Earth-orbit and L1/L2 missions: not checked.
-- The Lab silhouettes: the Apollo strip's 11 icons only; `probe`, `probe-burn`, `aeroshell` not
-  drawn.
-- The UXD that owns CAPCOM: not identified.
+- Parker's fly trajectory ends at the first perihelion (`ends_at_perihelion_au`): later events
+  clamp to the end of the path (the wall marks them "after the film").
+- `voyager-2.json` lists Triton (4387.77 d) after Neptune (4388 d); the merged list sorts by MET.
+- 51 of the 68 Earth missions have no events: their plan lists launch and landing only.
 
 ## e2e trim (operator, 2026-12-15)
 

@@ -17,6 +17,7 @@
   import { prefersReducedMotion } from './hero-canvas';
   import { FIGURE_BG } from './figure-style';
   import type { IconKind, ShownFlightMap, Translate } from './flight-maps';
+  import { filmstripIconSvg, ICON_VIEW } from './filmstrip-icons';
 
   type Props = {
     flight: ShownFlightMap;
@@ -38,6 +39,23 @@
 
   let canvas = $state<HTMLCanvasElement | null>(null);
   let hasAnimated = false;
+  let looping = false;
+
+  // The filmstrip's silhouettes (filmstrip-icons.ts) are SVG images: each decodes once, and until
+  // it has, the cell draws the line icon below. A decode after the intro animation redraws.
+  const ICON_H = 45;
+  const iconImages = new Map<IconKind, HTMLImageElement>();
+  let iconsDecoded = $state(0);
+  function iconImage(kind: IconKind): HTMLImageElement {
+    let img = iconImages.get(kind);
+    if (!img) {
+      img = new Image();
+      img.onload = () => (iconsDecoded += 1);
+      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(filmstripIconSvg(kind))}`;
+      iconImages.set(kind, img);
+    }
+    return img;
+  }
 
   function sampleBezier(b: number[], n: number): [number, number][] {
     const [x0, y0, c1x, c1y, c2x, c2y, x1, y1] = b;
@@ -166,6 +184,12 @@
     }
   }
   function drawIcon(ctx: CanvasRenderingContext2D, kind: IconKind, cx: number, cy: number): void {
+    const img = iconImage(kind);
+    if (img.complete && img.naturalWidth > 0) {
+      const w = (ICON_H * ICON_VIEW.w) / ICON_VIEW.h;
+      ctx.drawImage(img, cx - w / 2, cy - 20, w, ICON_H);
+      return;
+    }
     ctx.save();
     ctx.strokeStyle = `rgba(${TEAL_RGB},0.92)`;
     ctx.fillStyle = `rgba(${TEAL_RGB},0.92)`;
@@ -401,7 +425,7 @@
 
   function orbitRing(
     ctx: CanvasRenderingContext2D,
-    o: { cx: number; cy: number; r: number; label?: string },
+    o: { cx: number; cy: number; r: number; label?: string; labelAt?: [number, number] },
   ): void {
     ctx.strokeStyle = 'rgba(136,159,231,0.14)'; // a3-keep: Lab figure art, palette review at the end
     ctx.lineWidth = 1;
@@ -414,7 +438,8 @@
       ctx.fillStyle = 'rgba(136,159,231,0.4)'; // a3-keep: Lab figure art, palette review at the end
       ctx.font = "7px 'Space Mono', monospace";
       ctx.textAlign = 'left';
-      ctx.fillText(o.label.toUpperCase(), o.cx + 3, o.cy - o.r + 9);
+      const [x, y] = o.labelAt ?? [o.cx + 3, o.cy - o.r + 9];
+      ctx.fillText(o.label.toUpperCase(), x, y);
     }
   }
 
@@ -592,7 +617,10 @@
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(dx, dy);
-      ctx.lineTo(lx, ly < dy ? ly + 2 : ly - 11);
+      // A block above its dot takes the leader under its last line, so the line never crosses
+      // the block's own text (Get to Mars, TMI); a block below takes it over its name.
+      const lastLine = below + 12 + (lines.length - (stepText ? 0 : 1)) * 11;
+      ctx.lineTo(lx, ly < dy ? (lastLine + 3 < dy ? lastLine + 3 : ly + 2) : ly - 11);
       ctx.stroke();
       if (e.burn) glow(ctx, dx, dy, 11, GOLD_RGB, 0.85);
       ctx.fillStyle = `rgb(${rgb})`;
@@ -661,6 +689,7 @@
       draw(ctx, 1);
       return () => {};
     }
+    looping = true;
     let elapsed = 0;
     const dur = 3.0;
     const loop: AnimateLoop = createAnimateLoop({
@@ -668,11 +697,25 @@
         elapsed += dt;
         const p = Math.min(1, elapsed / dur);
         draw(ctx, p * p * (3 - 2 * p));
-        if (p >= 1) loop.stop();
+        if (p >= 1) {
+          loop.stop();
+          looping = false;
+        }
       },
     });
     loop.start();
-    return () => loop.cleanup();
+    return () => {
+      looping = false;
+      loop.cleanup();
+    };
+  });
+  // A silhouette decoded after the last frame: draw the finished map again.
+  $effect(() => {
+    if (iconsDecoded === 0 || looping) return;
+    const ctx = canvas?.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    draw(ctx, 1);
   });
 </script>
 

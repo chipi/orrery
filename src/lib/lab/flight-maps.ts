@@ -70,7 +70,14 @@ export type IconKind =
   | 'aeroshell';
 
 /** A faint heliocentric orbit ring (drawn around a shared centre, e.g. the Sun). */
-export type OrbitRing = { cx: number; cy: number; r: number; label?: Txt };
+/** `labelAt` moves the ring's label off its top, where a body on the ring would cover it. */
+export type OrbitRing = {
+  cx: number;
+  cy: number;
+  r: number;
+  label?: Txt;
+  labelAt?: [number, number];
+};
 
 /** A planetary limb — a large disc below the frame acts as the surface, with an atmosphere band
  *  (for ascent/entry profiles drawn against the horizon rather than a space trajectory). */
@@ -287,7 +294,8 @@ const getToMars: FlightMap = {
   ],
   orbits: [
     { cx: 250, cy: 250, r: 100, label: tx('lab.map.earth-orbit') },
-    { cx: 250, cy: 250, r: 165, label: tx('lab.map.mars-orbit') },
+    // Mars sits on the ring's top, so its label goes to the left side.
+    { cx: 250, cy: 250, r: 165, label: tx('lab.map.mars-orbit'), labelAt: [99, 303] },
   ],
   beziers: [
     [250, 350, 470, 345, 520, 250, 495, 150],
@@ -307,7 +315,8 @@ const getToMars: FlightMap = {
     {
       n: 2,
       dot: [330, 348],
-      at: [330, 330],
+      // Above and left of the path, which crossed the block at [330, 330].
+      at: [270, 296],
       name: tx('lab.map.trans-mars-injection'),
       met: raw('L+0'),
       step: 1,
@@ -343,7 +352,8 @@ const getToMars: FlightMap = {
     {
       n: 6,
       dot: [258, 78],
-      at: [70, 96],
+      // Below MARS's own label, which the detail line ran into at [70, 96].
+      at: [40, 128],
       name: tx('lab.map.orbit-insertion'),
       met: tx('lab.map.met-days', { d: num(M.tofDays, 0) }),
       physics: tx('lab.map.capture-areo-orbit'),

@@ -15,6 +15,7 @@ import {
   wallRowUtc,
   wallState,
   wallVisible,
+  beatCardDate,
 } from './capcom';
 import { mergeFlightEvents } from '$lib/mission-event-merge';
 import type { MissionEvent } from '$types/mission';
@@ -199,5 +200,21 @@ describe('every mission file', () => {
       }
       expect(wallState(merged, film, film).next, f).toBeNull();
     }
+  });
+});
+
+describe('beatCardDate — the UTC day of a beat, its MET counted from liftoff', () => {
+  it('adds the MET to the launch instant, not to the departure date at midnight', () => {
+    // Cassini lifted off 1997-10-15 08:43 UTC; Huygens left at MET 2627.7201, 02:00 UTC on
+    // 2004-12-25 (ESA). From midnight the card read 2004-12-24.
+    const liftoff = Date.parse('1997-10-15T08:43:00Z');
+    expect(beatCardDate('1997-10-15', liftoff, 2627.7201)).toBe('2004-12-25');
+  });
+  it('falls back to the departure date until the launch instant is known', () => {
+    expect(beatCardDate('1997-10-15', null, 1)).toBe('1997-10-16');
+  });
+  it('no date for a flight without one (the demo, a Plan pick)', () => {
+    expect(beatCardDate('ORRERY-1', null, 3)).toBe('');
+    expect(beatCardDate(undefined, null, 3)).toBe('');
   });
 });

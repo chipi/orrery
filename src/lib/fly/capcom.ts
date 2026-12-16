@@ -154,3 +154,15 @@ export function labGoalFor(kind: TrajectoryType, dest: string | undefined): stri
       return null;
   }
 }
+
+/** The UTC day a beat card prints: the launch instant plus the MET (beats count from liftoff).
+ *  Until the instant resolves, the departure date at midnight; none for a flight without a date. */
+export function beatCardDate(
+  depLabel: string | undefined,
+  launchUtcMs: number | null,
+  metDays: number,
+): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(depLabel ?? '')) return '';
+  const from = launchUtcMs ?? Date.parse(depLabel!);
+  return new Date(from + metDays * 86_400_000).toISOString().slice(0, 10);
+}

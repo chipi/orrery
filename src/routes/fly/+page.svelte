@@ -176,7 +176,14 @@
     type JourneyMarker,
   } from '$lib/fly/journey-markers';
   import { buildPlanBeats, descentPlanBeats } from '$lib/orbital/flight-plan-beats';
-  import { formatTMinus, labGoalFor, metStyle, wallState, wallVisible } from '$lib/fly/capcom';
+  import {
+    beatCardDate,
+    formatTMinus,
+    labGoalFor,
+    metStyle,
+    wallState,
+    wallVisible,
+  } from '$lib/fly/capcom';
   import { flightHasParams } from '$lib/data/flight-record';
   import type { WallMapInput } from '$lib/fly/capcom-wall-map';
   import { PLANET_SIZES } from '$lib/orbital/find-flyby-planet';
@@ -2078,11 +2085,9 @@
       : mission.arrival_days,
   );
   let met = $derived(Math.max(0, arcProgress * totalDays));
-  let beatDate = $derived(
-    /^\d{4}-\d{2}-\d{2}$/.test(mission.dep_label ?? '')
-      ? new Date(Date.parse(mission.dep_label) + met * 86_400_000).toISOString().slice(0, 10)
-      : '',
-  );
+  // The beat's MET counts from liftoff: from the departure date at midnight, Cassini's Huygens
+  // release (02:00 UTC, 25 Dec 2004) read the 24th.
+  let beatDate = $derived(beatCardDate(mission.dep_label, launchUtcMs, met));
 
   // Fire mission-complete once when the trajectory reaches arrival (by
   // playback or scrub). Completes the /fly load→complete funnel.

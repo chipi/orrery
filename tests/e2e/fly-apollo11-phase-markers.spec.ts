@@ -98,11 +98,15 @@ test.describe('/fly Apollo 11 — phase markers (GH #107 reference)', () => {
     // are the most reliably on-screen. Asserting "at least one" guards
     // against a projection regression where all markers flag onScreen
     // false; the exact count is camera-framing-dependent and not a
-    // useful pixel-level assertion.
-    const onScreenCount = await page
-      .locator('[data-testid="phase-markers-overlay"]')
-      .getAttribute('data-on-screen-count');
-    expect(Number(onScreenCount)).toBeGreaterThan(0);
+    // useful pixel-level assertion. Polled: the opening camera move can carry every marker off a
+    // landscape phone's short view for a moment (docker-e2e 7d603e7b3e0, landscape 4-of-6: a single
+    // read after load got 0, the retry passed); a projection regression never reaches 1.
+    const overlay = page.locator('[data-testid="phase-markers-overlay"]');
+    await expect
+      .poll(async () => Number(await overlay.getAttribute('data-on-screen-count')), {
+        timeout: 15_000,
+      })
+      .toBeGreaterThan(0);
   });
 
   test('all markers start in the ghosted state at sim-day = dep_day', async ({ page }) => {

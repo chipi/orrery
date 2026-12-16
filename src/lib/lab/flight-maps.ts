@@ -247,7 +247,8 @@ const apolloRoundTrip: FlightMap = {
     {
       n: 11,
       dot: [188, 338],
-      at: [70, 400],
+      // Right of LIFTOFF's block: at [70, 400] the leader crossed its lines.
+      at: [280, 430],
       name: tx('lab.map.splashdown'),
       met: raw('T+195:18'),
       physics: tx('lab.map.p-splashdown'),
@@ -415,7 +416,8 @@ const leaveSolarSystem: FlightMap = {
     {
       n: 1,
       dot: [152, 326],
-      at: [40, 360],
+      // Under Earth, clear of the Sun's label: at [40, 360] it read "LAUNCH SUN".
+      at: [200, 380],
       name: tx('lab.map.launch'),
       met: raw('L+0'),
       step: 1,
@@ -495,7 +497,8 @@ const planAMission: FlightMap = {
     {
       n: 1,
       dot: [152, 326],
-      at: [40, 360],
+      // Under Earth, clear of the Sun's label (the text was drawn over it) and of dot 2's leader.
+      at: [200, 380],
       name: tx('lab.map.launch-window'),
       met: tx('lab.map.step', { n: '1' }),
       physics: tx('lab.map.p-align'),
@@ -503,7 +506,8 @@ const planAMission: FlightMap = {
     {
       n: 2,
       dot: [226, 288],
-      at: [150, 322],
+      // Above the path: under it, the second line ran across dot 1.
+      at: [20, 240],
       name: tx('lab.map.oberth-departure'),
       met: tx('lab.map.step', { n: '3' }),
       physics: tx('lab.map.p-oberth'),

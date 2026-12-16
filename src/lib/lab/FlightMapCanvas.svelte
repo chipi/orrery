@@ -501,6 +501,10 @@
     lines: string[];
     stepText: string;
     right: boolean;
+    /** The block's left and right edges and its height from the name's cap height. */
+    x0: number;
+    x1: number;
+    h: number;
   };
 
   /**
@@ -511,7 +515,7 @@
    * spacing alone cannot keep every language apart.
    */
   function labelLayout(ctx: CanvasRenderingContext2D): PlacedLabel[] {
-    const out: (PlacedLabel & { x0: number; x1: number; h: number })[] = flight.events.map((e) => {
+    const out: PlacedLabel[] = flight.events.map((e) => {
       const [ax, ly] = e.at;
       const right = e.align === 'right';
       const stepText = e.step !== undefined ? translate('lab.map.lesson-step', { n: e.step }) : '';
@@ -610,7 +614,7 @@
       if (appear <= 0) return;
       ctx.globalAlpha = appear;
       const [dx, dy] = e.dot;
-      const { lx, ly, names, lines, stepText, right } = placed[idx];
+      const { lx, ly, names, lines, stepText, right, x0, x1, h } = placed[idx];
       const below = ly + (names.length - 1) * 13; // the baseline of the name's last line
       const rgb = e.burn ? GOLD_RGB : TEAL_RGB;
       ctx.strokeStyle = `rgba(${rgb},0.45)`;
@@ -620,7 +624,12 @@
       // A block above its dot takes the leader under its last line, so the line never crosses
       // the block's own text (Get to Mars, TMI); a block below takes it over its name.
       const lastLine = below + 12 + (lines.length - (stepText ? 0 : 1)) * 11;
-      ctx.lineTo(lx, ly < dy ? (lastLine + 3 < dy ? lastLine + 3 : ly + 2) : ly - 11);
+      // A block beside its dot and spanning its height takes a level leader to its near edge:
+      // to the name's baseline the line ran through the block's lines (Leave the solar
+      // system, INTERSTELLAR).
+      const level = ly - 10 < dy && dy < ly - 10 + h && (dx > x1 || dx < x0);
+      if (level) ctx.lineTo(dx > x1 ? x1 + 4 : x0 - 4, dy);
+      else ctx.lineTo(lx, ly < dy ? (lastLine + 3 < dy ? lastLine + 3 : ly + 2) : ly - 11);
       ctx.stroke();
       if (e.burn) glow(ctx, dx, dy, 11, GOLD_RGB, 0.85);
       ctx.fillStyle = `rgb(${rgb})`;

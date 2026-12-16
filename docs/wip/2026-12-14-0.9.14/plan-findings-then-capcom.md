@@ -202,6 +202,12 @@ Rules:
 
 Before code: one more mock round (the LED in 2x2 at the new sizes; the phone and landscape layouts),
 on the artifact page.
+**Round 5 done 2026-12-16** (https://claude.ai/artifact/H7GZXP2NEk7nJNA23ufyeq, script
+`mcc5-mock.mjs` in the session scratchpad). Decided there, operator to overturn: plan rows on two
+lines (number, MET, UTC; the label in full below: one-line rows cut labels to ~7 characters);
+desktop scrolls the plan only; phone one scroller with a sticky LED; landscape phone LED and plan
+side by side (stacked, two rows fit); a day-precision event prints its date and `T+Dn` with no
+clock (ADR-107), since Voyager 2's whole-day events otherwise all read the launch's 14:29.
 
 PRs: (1) steps 1-4 and 6, the pure functions (clock, reachable rule, numbering), the launch instant
 on mission apply; no visible change except the corrected pad light. (2) The desktop wall. (3) Phone,

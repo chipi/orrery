@@ -55,6 +55,29 @@ const has = (loc: string, src: string, out: string, re: RegExp) =>
   problems(loc, src, out, { ui: true }).some((p) => re.test(p));
 
 describe('problems — UI labels (ui: true)', () => {
+  it('flags a translated or dropped {placeholder}', () => {
+    const src = 'Flight map, {trajectory}. Next event {n}: {label}.';
+    expect(
+      has(
+        'fr',
+        src,
+        'Carte du vol, {trajectoire}. Événement suivant {n} : {label}.',
+        /^placeholders changed/,
+      ),
+    ).toBe(true);
+    expect(
+      has('nl', src, 'Vluchtkaart. Volgende gebeurtenis {n}: {label}.', /^placeholders changed/),
+    ).toBe(true);
+    expect(
+      has(
+        'fr',
+        src,
+        'Carte du vol, {trajectory}. Événement suivant {n} : {label}.',
+        /^placeholders changed/,
+      ),
+    ).toBe(false);
+  });
+
   it('flags an ordinary English word copied into a non-Latin label (ko "Vendor")', () => {
     expect(has('ko', 'Vendor · official', 'Vendor · 공식', /^English words left/)).toBe(true);
   });

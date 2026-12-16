@@ -168,8 +168,8 @@
   } from '$lib/fly/fly-clock';
   import { declutterMarkers, journeyMarkers, type JourneyMarker } from '$lib/fly/journey-markers';
   import { buildPlanBeats, descentPlanBeats } from '$lib/orbital/flight-plan-beats';
-  import { formatTMinus, metStyle, wallState, wallVisible } from '$lib/fly/capcom';
-  import { labGoalFor, type WallMapInput } from '$lib/fly/capcom-wall-map';
+  import { formatTMinus, labGoalFor, metStyle, wallState, wallVisible } from '$lib/fly/capcom';
+  import type { WallMapInput } from '$lib/fly/capcom-wall-map';
   import { PLANET_SIZES } from '$lib/orbital/find-flyby-planet';
 
   import {

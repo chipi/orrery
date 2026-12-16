@@ -5,7 +5,7 @@
 - **Decider**: the operator, through plan `docs/wip/2026-12-14-0.9.14/plan-findings-then-capcom.md` §7 and five mock rounds on the flight-map page (https://claude.ai/artifact/H7GZXP2NEk7nJNA23ufyeq). Decisions taken under the operator's "decide and tell me" rule are marked *(decided)*; the operator can overturn any.
 - **Supersedes**: [UXS-003](../UXS-003.md) §"CAPCOM panels" (the events ticker, the communications panel, the anomaly monitor)
 - **Amends**: [PRD-003](../../prd/PRD-003.md) (see its §amendment 0.9.14)
-- **Changes**: `src/lib/components/CapcomWall.svelte` (new, a lazy chunk), `src/lib/fly/capcom.ts` (rewritten), `src/lib/fly/capcom-map.ts`, `src/lib/fly/capcom-wall-map.ts` (new), `src/lib/fly/fly-2d-draw.ts` (`compact`, `marks`), `src/lib/launches/launch-instant.ts` (`utcMs`), `src/routes/fly/+page.svelte`; 13 keys added and 12 removed in 14 locales.
+- **Changes**: `src/lib/components/CapcomWall.svelte` (new, a lazy chunk), `src/lib/fly/capcom.ts` (rewritten), `src/lib/fly/capcom-map.ts` (the marks, in the first load with the plan view), `src/lib/fly/capcom-local-map.ts` and `src/lib/fly/capcom-wall-map.ts` (new, loaded with the wall), `src/lib/fly/fly-2d-draw.ts` (`compact`, `marks`), `src/lib/launches/launch-instant.ts` (`utcMs`), `src/routes/fly/+page.svelte`; 13 keys added and 12 removed in 14 locales.
 
 ## Decision
 

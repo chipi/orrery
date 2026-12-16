@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { drawLocalMap, drawMarks, groupMarks, markRadius, markText } from './capcom-map';
+import { drawMarks, groupMarks, markRadius, markText } from './capcom-map';
+import { drawLocalMap } from './capcom-local-map';
 
 function fakeCtx() {
   const calls: string[] = [];

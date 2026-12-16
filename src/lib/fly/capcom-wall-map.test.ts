@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { computeMissionApply } from '$lib/fly-mission-apply';
 import type { Mission } from '$types/mission';
 import { createPlan2dState } from './fly-2d-draw';
-import { drawWallMap, labGoalFor, type WallMapInput } from './capcom-wall-map';
+import { drawWallMap, type WallMapInput } from './capcom-wall-map';
+import { labGoalFor } from './capcom';
 import type { WallRow } from './capcom';
 
 function fakeCtx() {

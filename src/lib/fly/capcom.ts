@@ -1,5 +1,6 @@
 import type { MissionEvent } from '$types/mission';
 import type { FlyAct } from '$lib/fly/flight-phase-controller';
+import type { TrajectoryType } from '$lib/fly/trajectory-type';
 
 /** Flights shorter than this many days print MET as `hhh:mm`; longer ones as `Dn hh:mm`. */
 export const MET_DAY_STYLE_FROM_DAYS = 10;
@@ -104,4 +105,24 @@ export function pastEvents(events: readonly MissionEvent[], nowMet: number): Mis
     .filter((e) => e.met <= nowMet)
     .slice()
     .reverse();
+}
+
+/** The Lab map that teaches this kind of flight, or null. */
+export function labGoalFor(kind: TrajectoryType, dest: string | undefined): string | null {
+  switch (kind) {
+    case 'suborbital':
+    case 'earth-orbit':
+      return 'reach-orbit';
+    case 'cislunar-free-return':
+      return 'apollo-round-trip';
+    case 'cislunar':
+      return 'reach-the-moon';
+    case 'helio-flyby':
+      return 'leave-the-solar-system';
+    case 'helio-hohmann':
+    case 'helio-free-return':
+      return dest?.toLowerCase() === 'mars' ? 'get-to-mars' : 'plan-a-mission';
+    default:
+      return null;
+  }
 }

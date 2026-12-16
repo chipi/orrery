@@ -1,5 +1,5 @@
 import { drawPlanView, type Plan2dInput, type Plan2dState } from '$lib/fly/fly-2d-draw';
-import { drawLocalMap, type LocalMapKind } from '$lib/fly/capcom-map';
+import { drawLocalMap, type LocalMapKind } from '$lib/fly/capcom-local-map';
 import type { WallRow } from '$lib/fly/capcom';
 import type { TrajectoryType } from '$lib/fly/trajectory-type';
 
@@ -57,24 +57,4 @@ export function drawWallMap(
     state,
   );
   return drawn.dataset.marks2d ?? '';
-}
-
-/** The Lab map that teaches this kind of flight, or null. */
-export function labGoalFor(kind: TrajectoryType, dest: string | undefined): string | null {
-  switch (kind) {
-    case 'suborbital':
-    case 'earth-orbit':
-      return 'reach-orbit';
-    case 'cislunar-free-return':
-      return 'apollo-round-trip';
-    case 'cislunar':
-      return 'reach-the-moon';
-    case 'helio-flyby':
-      return 'leave-the-solar-system';
-    case 'helio-hohmann':
-    case 'helio-free-return':
-      return dest?.toLowerCase() === 'mars' ? 'get-to-mars' : 'plan-a-mission';
-    default:
-      return null;
-  }
 }

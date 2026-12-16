@@ -198,6 +198,29 @@ describe('flyby-shots — repeat passes vary the hero', () => {
     expect(f.fovDeg).toBeLessThan(30);
   });
 
+  it('a day-side pass frames the full disc whatever the repeat cycle picks (Rosetta, Earth #3)', () => {
+    const earth = (daySide: boolean) =>
+      heroShot({
+        planetId: 'earth',
+        planetPos: { x: 80, z: 0 },
+        planetRadius: 1,
+        shipPosAtMet: (met) => ({ x: 81.5, y: 0, z: (met - 100) * 0.4 }),
+        peakMet: 100,
+        met: 100,
+        repeatIndex: 2,
+        daySide,
+      })!;
+    const phase = (f: { position: V3 }) => {
+      const cx = f.position.x - 80;
+      const d = Math.hypot(cx, f.position.y, f.position.z);
+      return (Math.acos(-cx / d) * 180) / Math.PI;
+    };
+    // The third pass's cycle is the low Sun, most of the disc dark.
+    expect(phase(earth(false))).toBeGreaterThan(90);
+    // Full disc at 22°, raised off the plane until the ship clears the limb: 53° here, most of it lit.
+    expect(phase(earth(true))).toBeLessThan(60);
+  });
+
   it('BepiColombo-like: six Mercury passes read apart by sunlight or size, not only by position', () => {
     // Mercury 0.39 AU sunward of the origin Sun; the ship skims its day side at 1.4 R.
     const mercury = (repeatIndex: number) =>

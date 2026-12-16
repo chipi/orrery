@@ -1,5 +1,11 @@
 import * as THREE from 'three';
-import { beatInView, frameBeatAt, lensFovDeg, OVER_POLE_FOV_DEG } from '$lib/fly/flight-beats';
+import {
+  beatInView,
+  flybyBeatAt,
+  frameBeatAt,
+  lensFovDeg,
+  OVER_POLE_FOV_DEG,
+} from '$lib/fly/flight-beats';
 import { SCENE_NORTH } from '$lib/orbital/cislunar/cislunar-sun';
 import type { HelioSceneHandles } from '$lib/three/fly-helio-scene';
 import type { FlyUpdaters } from '$lib/three/fly-updaters';
@@ -680,6 +686,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
             met: deps.getSimDay() - deps.getArcTimeline().dep_day,
             heroComposition: arrivalComp?.composition,
             heroSeparationRadii: arrivalComp?.iconicSeparationRadii,
+            daySide: flybyBeatAt(deps.getMission().id ?? '', activeFlybyMet)?.daySide,
             // Earlier gravity-assist passes of this body: a repeat holds another hero angle.
             repeatIndex: isArrivalEvent
               ? 0
@@ -834,6 +841,11 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       const far = head?.visible && head.position.distanceTo(scScene) > scScene.length() * 0.2;
       cruiseShot = sideOnShot(scScene, camera.aspect, 50, far ? head.position : undefined);
     }
+    // A cruise milestone is the craft's moment: near the target the craft-led shot gives way to
+    // the arrival framing, where Rosetta waking 10 million km from 67P was a speck in the wide
+    // frame. The beat keeps the craft in the foreground, looking on to its target.
+    if (!cruiseShot && cometBeat?.view === 'milestone' && !cometBeat.sight)
+      cruiseShot = cruiseCraftShot(scScene, destScene, 0, camera.aspect);
     centerX = frame.centerX;
     centerZ = frame.centerZ;
     targetR = frame.targetR;

@@ -76,6 +76,9 @@ export interface FlightBeat {
   fullEarth?: boolean;
   view: BeatView;
   sight?: BeatSight;
+  /** A `flyby` beat whose source puts closest approach over the body's lit side: its hero frame
+   *  shows the full disc (flyby-shots `daySide`). */
+  daySide?: boolean;
   /** A `comet_tail` beat's comet: its track in static/data/fly-trajectories/<comet>.json, its ion
    *  tail drawn from it (comet-ion-tail.ts) and the shot taken side-on to the tail. */
   comet?: string;
@@ -771,8 +774,9 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       wallS: 0,
       event: 'flyby-5',
       eventMetDays: 2082,
+      daySide: true,
       source:
-        'NSSDCA (ESA release 2009-11-13): "at exactly 08:45:40 CET ... at an altitude of 2481 km".',
+        'NSSDCA (ESA release 2009-11-13): "at exactly 08:45:40 CET ... at an altitude of 2481 km". Day side: ESA (sci.esa.int 45841) "flying over a point just off the south coast of the Indonesian island of Java, at about 109°E and 8°S" at 07:45:40 UTC; the Sun then over about 60°E, 15:17 local solar time.',
     },
     {
       metS: 2321.3527 * 86_400,

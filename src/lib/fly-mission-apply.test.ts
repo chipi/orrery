@@ -951,6 +951,14 @@ describe('flyPathDays', () => {
     // The milestone holds 40 days, a third before its moment.
     expect(days).toBeCloseTo(4119.4243 + 80 / 3, 6);
   });
+  it('a Sun mission runs to its last event, a perihelion, not its first one', () => {
+    const days = flyPathDays({
+      id: 'parker-solar-probe',
+      transit_days: 85,
+      flight: { events: [ev(52, 'flyby'), ev(1835, 'flyby'), ev(2326, 'edl_or_oi')] },
+    } as never);
+    expect(days).toBe(2326);
+  });
   it("every run-on path's data reaches the day its film ends, so no path is stretched in time", async () => {
     // The ship runs the path's samples over flyPathDays: data that ends earlier is stretched over
     // the gap, and every flyby lands late (Giotto at Grigg-Skjellerup, 18 days).

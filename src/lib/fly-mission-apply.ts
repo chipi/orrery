@@ -397,12 +397,19 @@ const FLY_PATH_TO_LAST_FLYBY = new Set([
   'voyager-2',
 ]);
 
-/** The MET /fly's outbound path ends at: transit_days, or the last flyby or milestone for the
- *  missions above. A beat (flight-beats.ts) holds the end past it, so the closing fade does not
+/** Sun missions whose film runs to their last event, a perihelion (operator plan, 2026-12-16):
+ *  Parker to its 22nd (2024-12-24), Solar Orbiter to its first polar imaging (2026-02-18). Their
+ *  JPL Horizons paths run on to those dates (scripts/fly/horizons-fly-paths.ts RUN_ON_TO). */
+const FLY_PATH_TO_LAST_EVENT = new Set(['parker-solar-probe', 'solar-orbiter']);
+
+/** The MET /fly's outbound path ends at: transit_days, the last event for the Sun missions above,
+ *  or the last flyby or milestone for the missions above them. A beat (flight-beats.ts) holds the end past it, so the closing fade does not
  *  cut its shot: a flyby's slow passage (Pioneer 11 at Saturn), a milestone's span (Voyager 2 at
  *  the heliopause). */
 export function flyPathDays(m: Pick<Mission, 'id' | 'transit_days' | 'flight'>): number {
   const transit = m.transit_days ?? 0;
+  if (FLY_PATH_TO_LAST_EVENT.has(m.id))
+    return Math.max(transit, ...(m.flight?.events ?? []).map((e) => e.met_days ?? 0));
   if (!FLY_PATH_TO_LAST_FLYBY.has(m.id)) return transit;
   const flybys = (m.flight?.events ?? [])
     .filter((e) => (e.type === 'flyby' || e.type === 'milestone') && e.met_days != null)
@@ -416,7 +423,7 @@ export function flyPathDays(m: Pick<Mission, 'id' | 'transit_days' | 'flight'>):
 }
 
 /** The heliocentric body /fly flies a mission to, or null when /fly has no body for it
- *  (Parker and Solar Orbiter end at a perihelion): the scene then keeps Mars as
+ *  (Parker and Solar Orbiter fly to perihelia, not to a body): the scene then keeps Mars as
  *  a stand-in, and the HUD must not report a distance to it. */
 export function flyDestinationOf(m: Pick<Mission, 'id' | 'dest'>): DestinationId | null {
   return missionDestToHeliocentricDestinationId(m.dest) ?? FLY_TARGET[m.id] ?? null;

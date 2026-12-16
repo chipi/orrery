@@ -128,7 +128,12 @@ Still open to close it:
 1. The wall on touch screens during the coast act (desktop only today).
 2. The launch scene on a phone with the panels open: may overlap as the descent did. Not checked.
 3. The map looked at for 8 missions only; the rest not screenshotted.
-4. The Lab silhouettes: `probe`, `probe-burn`, `aeroshell` not drawn.
+4. The Lab silhouettes: the richer set (round 3, 11 Apollo kinds, SVG mock in the scratchpad) lacks
+   `probe`, `probe-burn`, `aeroshell`, and is not in the app: the filmstrip draws the older line
+   icons (all 14 kinds). The three new ones are drawn (round 6 on the artifact page); the canvas
+   port waits for the operator's pick.
+5. Found 2026-12-16, not changed: the Lab's Mars flight map has colliding labels (ORBIT INSERTION
+   runs into MARS and MARS ORBIT; TRANS-MARS INJECTION sits on the path).
 
 Found on the way, not fixed:
 - The 2D toggle did not respond for STS-1 and JWST: cause found 2026-12-16. On a desktop the
@@ -143,8 +148,11 @@ Found on the way, not fixed:
 - The flight computer (launch and descent scenes) and the CAPCOM wall (cruise and coast) are never
   on screen together: both follow `flyAct`, and no scene fades out after its act. Screenshots on
   the artifact page. Not shot: the descent.
-- Parker's fly trajectory ends at the first perihelion (`ends_at_perihelion_au`): later events
-  clamp to the end of the path (the wall marks them "after the film").
+- Done 2026-12-16: Parker and Solar Orbiter run on to their last event (Parker's P22, 2024-12-24;
+  Solar Orbiter's polar imaging, 2026-02-18): JPL Horizons paths fetched to those dates
+  (`RUN_ON_TO`), the film to the last event (`FLY_PATH_TO_LAST_EVENT`). Parker's wall: 0 of 8
+  events "after the film" (was 4). The HUD's ARRIVAL still reads the first perihelion
+  (2018-11-05) beside ETA DAY 2326. The two paths grew 8 -> 102 KB and 11 -> 187 KB.
 - 7 of the 68 Earth missions have two events or fewer (was 51 before the event audit).
 
 ## e2e trim (operator, 2026-12-15)

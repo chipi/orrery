@@ -83,6 +83,10 @@ export interface LoadedMission {
   dv_used: number | null;
   dep_label: string;
   arr_label: string;
+  /** Days from departure to `arr_label`, the HUD's ETA. The film can run past it (Cassini to its
+   *  Grand Finale, a Moon flight to splashdown), so it is not the timeline's length. Absent for an
+   *  authored scenario: the ETA falls back to the film's end. */
+  arrival_days?: number;
   timeline: MissionTimeline;
   isFromData: boolean;
   /** Real flight params from the mission JSON (ADR-027). Optional;
@@ -302,6 +306,7 @@ function buildMissionMeta(
     dv_used: null,
     dep_label: m.departure_date ?? defaults.depLabelFallback,
     arr_label: m.arrival_date ?? defaults.arrLabelFallback,
+    ...(m.transit_days != null ? { arrival_days: m.transit_days } : {}),
     timeline,
     isFromData: true,
     flight: m.flight,
@@ -946,6 +951,7 @@ export function computePlanApply(
       dv_used: null,
       dep_label: `Day ${depDay}`,
       arr_label: `Day ${depDay + arrOffset}`,
+      arrival_days: arrOffset,
       timeline,
       isFromData: true,
     },
@@ -1024,6 +1030,7 @@ export function computePlanApplyMoon(
       dv_used: null,
       dep_label: `Day ${depDay}`,
       arr_label: `Day ${depDay + tofDays}`,
+      arrival_days: tofDays,
       timeline,
       isFromData: true,
     },

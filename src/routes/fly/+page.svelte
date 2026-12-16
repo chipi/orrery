@@ -2070,6 +2070,13 @@
   // same-day one), and the timeline doubles it as a round trip or falls back to 250 days when it
   // is 0 (Vostok 1 read DAY 500), so these flights show their real time on orbit (plan A10).
   let etaDays = $derived(earthCoast ? earthCoast.coastDurationS / 86400 : totalDays);
+  // The HUD's ETA is the day of its ARRIVAL row; the film can run past it (Cassini 2004 to 2017,
+  // Parker to its 22nd perihelion, a Moon flight to splashdown), so it is not etaDays.
+  let hudEtaDays = $derived(
+    earthCoast || !(mission.arrival_days && mission.arrival_days > 0)
+      ? etaDays
+      : mission.arrival_days,
+  );
   let met = $derived(Math.max(0, arcProgress * totalDays));
   let beatDate = $derived(
     /^\d{4}-\d{2}-\d{2}$/.test(mission.dep_label ?? '')
@@ -5407,7 +5414,9 @@
       {/if}
       <div class="hud-row">
         <span class="hud-key">{m.fly_hud_eta()}</span>
-        <span class="hud-val">{m.fly_hud_eta_value({ day: Math.round(etaDays).toString() })}</span>
+        <span class="hud-val"
+          >{m.fly_hud_eta_value({ day: Math.round(hudEtaDays).toString() })}</span
+        >
       </div>
     </aside>
 

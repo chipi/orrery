@@ -78,6 +78,8 @@ describe('computeMissionApply', () => {
       expect(r.timeline.flyby_day - r.timeline.dep_day).toBe(100);
       expect(r.timeline.arr_day - r.timeline.dep_day).toBe(200);
       expect(r.isReturnTrip).toBe(true);
+      // The HUD's ETA is the arrival (its ARRIVAL row), not the film's end at the return.
+      expect(r.missionMeta.arrival_days).toBe(100);
     });
 
     it('round trips are read from the record, not the translated type', () => {
@@ -383,6 +385,7 @@ describe('computePlanApply', () => {
       const r = computePlanApply('mars', 'LANDING', 9000, 250, PLAN_DEFAULTS);
       expect(r.missionMeta.dep_label).toBe('Day 9000');
       expect(r.missionMeta.arr_label).toBe(`Day ${9000 + 250}`);
+      expect(r.missionMeta.arrival_days).toBe(250);
     });
   });
 

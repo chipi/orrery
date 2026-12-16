@@ -57,6 +57,12 @@ test('STS-1 after the climb: the Earth-orbit coast, not a cislunar transfer', as
     // the coast HUD (hidden on touch): the orbit from the mission record
     await expect(page.locator('body')).toContainText('307×307 km');
     await expect(page.locator('body')).toContainText('/ 37');
+    // The readouts' layer passes the drag to the camera; its (i) chips must still take the click
+    // (they did not before 0.9.14: the canvas got it). A trial click checks the hit target.
+    await page
+      .locator('[data-testid="coast-scene"] .hud a.chip')
+      .first()
+      .click({ trial: true, timeout: 5_000 });
   }
 });
 

@@ -568,6 +568,10 @@
     font-family: var(--font-mono, 'Space Mono', monospace);
     color: #cfe4ff;
   }
+  /* The readouts let the drag through to the camera; their (i) chips still take a click. */
+  .hud :global(a.chip) {
+    pointer-events: auto;
+  }
   .title {
     position: absolute;
     top: 1.1rem;

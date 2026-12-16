@@ -131,8 +131,18 @@ Still open to close it:
 4. The Lab silhouettes: `probe`, `probe-burn`, `aeroshell` not drawn.
 
 Found on the way, not fixed:
-- The 2D toggle did not respond for STS-1 and JWST in a scripted run (timeout on
-  `fly-view-toggle`); cause not looked at.
+- The 2D toggle did not respond for STS-1 and JWST: cause found 2026-12-16. On a desktop the
+  page's toggle row (HUD, CAP, 2D; z-index 35) is under the launch and coast films (fixed, z 200)
+  for the whole of both acts; the click hits the film's canvas, and keyboard focus still reaches
+  the hidden buttons. Phones lift their tabs over the coast (z 202); desktops lift only the wall,
+  so over a coast nothing closes the wall, hides the readouts or switches to 2D. Where the row
+  goes over the films is a layout choice: it joins the play-bar mockups (plan step 4).
+- Fixed 2026-12-16: the coast HUD's (i) chips took no click (its readout layer is
+  `pointer-events: none` and they inherited it; 4/4 dead on Gemini 6A, 4/4 live in the launch
+  scene). Guard in `fly-launch.spec.ts` (STS-1 coast).
+- The flight computer (launch and descent scenes) and the CAPCOM wall (cruise and coast) are never
+  on screen together: both follow `flyAct`, and no scene fades out after its act. Screenshots on
+  the artifact page. Not shot: the descent.
 - Parker's fly trajectory ends at the first perihelion (`ends_at_perihelion_au`): later events
   clamp to the end of the path (the wall marks them "after the film").
 - 7 of the 68 Earth missions have two events or fewer (was 51 before the event audit).

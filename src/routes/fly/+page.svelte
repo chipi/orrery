@@ -5631,26 +5631,48 @@
   <!-- Mobile (≤767 px): bottom tab accordion — one HUD panel open at a time
        so the 3D scene stays the hero. MISSION / EVENTS / PHASE fold in the
        free-floating panels; PHASE is lens-gated. -->
-  <div class="fly-mtabs" role="group" aria-label={m.fly_view_toggles_aria()}>
-    <button
-      type="button"
-      class="fly-mtab"
-      class:active={mobilePanel === 'mission'}
-      aria-pressed={mobilePanel === 'mission'}
-      onclick={() => setMobilePanel('mission')}
-    >
-      {m.fleet_mission_cta_label()}
-    </button>
+  <!-- Over the coast act (a full-frame film with its own HUD) a phone keeps HUD and CAPCOM, raised
+       above the scene on the right: MISSION and PHASE would cover the coast's readouts (UXD-059). -->
+  <div
+    class="fly-mtabs"
+    class:over-coast={showCoast}
+    role="group"
+    aria-label={m.fly_view_toggles_aria()}
+  >
+    {#if !showCoast}
+      <button
+        type="button"
+        class="fly-mtab"
+        class:active={mobilePanel === 'mission'}
+        aria-pressed={mobilePanel === 'mission'}
+        onclick={() => setMobilePanel('mission')}
+      >
+        {m.fleet_mission_cta_label()}
+      </button>
+    {:else}
+      <!-- The coast's HUD toggle sits beside CAPCOM, in the desktop's order (HUD, CAP). -->
+      <button
+        type="button"
+        class="fly-mtab"
+        class:active={!hudHidden}
+        aria-pressed={!hudHidden}
+        aria-label={hudHidden ? m.coast_show_hud() : m.coast_hide_hud()}
+        onclick={toggleHud}
+      >
+        HUD
+      </button>
+    {/if}
     <button
       type="button"
       class="fly-mtab"
       class:active={mobilePanel === 'events'}
       aria-pressed={mobilePanel === 'events'}
+      title={m.fly_toggle_capcom_title()}
       onclick={() => setMobilePanel('events')}
     >
-      {m.fly_tab_capcom()}
+      CAP
     </button>
-    {#if lensOnState}
+    {#if lensOnState && !showCoast}
       <button
         type="button"
         class="fly-mtab"
@@ -8022,7 +8044,14 @@
     z-index: 201;
   }
   :global(html[data-touch]) .capcom-panel.over-coast {
-    display: none;
+    z-index: 203;
+  }
+  :global(html[data-touch]) .fly-mtabs.over-coast {
+    z-index: 202;
+  }
+  /* HUD and CAPCOM sit together on the right, as on a desktop (operator 2026-12-16). */
+  :global(html[data-touch]:not([data-orientation='landscape'])) .fly-mtabs.over-coast {
+    left: auto;
   }
   /* ─── ≥ 768 px — capcom-panel becomes right-pinned 320 px column ─
      Mobile-first inversion: phone bottom-sheet is the base; desktop

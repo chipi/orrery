@@ -19,7 +19,7 @@ Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106
 - **/fly: the CAPCOM wall** (UXD-059) replaces the events ticker, the communications panel and
   the anomaly monitor: an LED clock (MET, UTC from the real launch time, the next event's number
   and countdown), a flight map with the events numbered on the path, and the whole numbered
-  flight plan. It shows over the cruise and the coast; on a phone the EVENTS tab is now CAPCOM.
+  flight plan. It shows over the cruise and the coast; on a phone the EVENTS tab is now CAP, as the desktop chip, and the coast act keeps HUD and CAP above the film.
   The HUD's NEXT row counts down (`T−003:07`) instead of `T+2d`.
 - **/fly: a quick SKIP holds the film until the cruise has linked its shaders**, so no program
   links in view after it.
@@ -36,6 +36,10 @@ Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106
 
 ### Fixed
 
+- **/fly launch on a phone:** scrubbed back from the cruise with a panel open, the launch showed
+  the desktop HUD (dossier, telemetry and flight plan on each other); a phone keeps the compact
+  frame.
+- **/fly coast:** the coast's HUD chip sat under the play bar and could not be pressed.
 - **/fly descent on a phone:** the touchdown caption no longer covers the readout strip, and a
   descent entered with the panels open keeps the compact layout (the title ran into the clock, the
   dossier over the RETRO chip).

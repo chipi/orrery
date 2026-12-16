@@ -29,6 +29,13 @@ async function scrubIntoCoast(page: Page): Promise<void> {
   });
 }
 
+async function skipToCruise(page: Page, mission: string): Promise<void> {
+  await page.goto(`/fly?mission=${mission}`);
+  const skip = page.locator('[data-testid="fly-opening-skip"]').first();
+  await expect(skip).toBeVisible({ timeout: 30_000 });
+  await skip.tap();
+}
+
 // Mobile coverage: the full HUD is decluttered on touch, so this asserts the
 // ascent scene mounts + its canvas is attached. Runs on every project.
 test('launch scene mounts with a live canvas', async ({ page }) => {
@@ -51,6 +58,77 @@ test('STS-1 after the climb: the Earth-orbit coast, not a cislunar transfer', as
     await expect(page.locator('body')).toContainText('307×307 km');
     await expect(page.locator('body')).toContainText('/ 37');
   }
+});
+
+// Over the full-frame coast a phone keeps two tabs above the scene, HUD and CAP, side by side on
+// the right as on a desktop (UXD-059). HUD toggles the coast's readouts; CAP opens the wall.
+test('a phone opens the CAPCOM wall over the coast (Vostok 1)', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'the tab bar is the touch layout');
+  test.setTimeout(90_000);
+  await skipToCruise(page, 'vostok-1');
+  // The play bar takes the seek once the cruise has mounted: repeat it until the coast shows.
+  await expect(async () => {
+    await scrubIntoCoast(page);
+    await expect(page.locator('[data-testid="coast-scene"]')).toBeVisible({ timeout: 3_000 });
+  }).toPass({ timeout: 45_000 });
+  const tabs = page.locator('.fly-mtab');
+  await expect(tabs).toHaveCount(2);
+  await expect(tabs.nth(0)).toHaveText('HUD');
+  await expect(tabs.nth(1)).toHaveText('CAP');
+  const bar = await page.locator('.scrubber').first().boundingBox();
+  const hud = await tabs.nth(0).boundingBox();
+  const cap = await tabs.nth(1).boundingBox();
+  if (!bar || !hud || !cap) throw new Error('no play bar or tabs');
+  // Above the play bar on a portrait phone, beside it in landscape: never over it.
+  const clear = (b: { x: number; y: number; width: number; height: number }) =>
+    b.y + b.height <= bar.y || b.x >= bar.x + bar.width;
+  expect(clear(hud) && clear(cap)).toBe(true);
+  expect(hud.x + hud.width).toBeLessThanOrEqual(cap.x);
+  expect(cap.x + cap.width).toBeGreaterThan((page.viewportSize()?.width ?? 0) * 0.8);
+  await expect(tabs.nth(0)).toHaveAttribute('aria-pressed', 'false');
+  await tabs.nth(0).tap();
+  await expect(tabs.nth(0)).toHaveAttribute('aria-pressed', 'true');
+  await tabs.nth(1).tap();
+  await expect(page.locator('[data-testid="capcom-wall"]')).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('[data-testid="capcom-met"]')).toHaveText(/^\d{3}:\d{2}$/);
+});
+
+// A phone that opens a panel in the cruise and scrubs back into the climb keeps the compact launch
+// frame (title, clock, speed and altitude): the full HUD is laid out for a desktop and stacked
+// the dossier, telemetry and flight plan on each other.
+test('a phone scrubbed back into the launch with a panel open keeps the compact frame', async ({
+  page,
+  isMobile,
+}, testInfo) => {
+  test.skip(!isMobile, 'the compact frame is the touch layout');
+  test.skip(
+    testInfo.project.name.includes('landscape'),
+    'a tap at the bar end is portrait geometry; landscape shares the same frame rule',
+  );
+  test.setTimeout(90_000);
+  await skipToCruise(page, 'apollo11');
+  await page.locator('.fly-mtab').first().tap();
+  // A tap at the bar's left end lands in the ascent slice, as a viewer's would.
+  const bar = await page.locator('input.scrub').boundingBox();
+  if (!bar) throw new Error('no play bar');
+  await page.touchscreen.tap(bar.x + bar.width * 0.02, bar.y + bar.height / 2);
+  const launch = page.locator('[data-testid="launch-scene"]');
+  await expect(launch).toBeVisible({ timeout: 30_000 });
+  await expect(launch).toHaveClass(/hud-hidden/);
+  // The compact frame fades the full HUD out (opacity 0), which Playwright still counts as visible.
+  for (const sel of ['.dossier', '.telemetry'])
+    await expect
+      .poll(() =>
+        launch
+          .locator(sel)
+          .first()
+          .evaluate((el) => {
+            const cs = getComputedStyle(el);
+            return cs.display === 'none' || Number(cs.opacity) < 0.05;
+          })
+          .catch(() => true),
+      )
+      .toBe(true);
 });
 
 // The craft in the coast is enlarged (a real orbiter is sub-pixel against the Earth) and marked in

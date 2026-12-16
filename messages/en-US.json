@@ -619,7 +619,6 @@
   "fly_canvas_aria_2d": "2D mission arc top-down view.",
   "fly_canvas_aria_3d": "3D mission arc. Drag to orbit, scroll or pinch to zoom.",
   "fly_capcom_panel_label": "CAPCOM monitoring",
-  "fly_tab_capcom": "CAPCOM",
   "fly_capcom_utc": "UTC",
   "fly_capcom_last": "LAST",
   "fly_capcom_legend_flown": "flown",

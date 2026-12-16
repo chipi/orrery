@@ -144,7 +144,7 @@ test.describe('/fly — the CAPCOM wall numbers the events on its map and plan',
     if (isMobile)
       await page
         .locator('.fly-mtab')
-        .filter({ hasText: /capcom/i })
+        .filter({ hasText: /^\s*CAP\s*$/ })
         .first()
         .click();
     const wall = page.getByTestId('capcom-wall');
@@ -152,12 +152,14 @@ test.describe('/fly — the CAPCOM wall numbers the events on its map and plan',
     await expect(rows.first()).toBeAttached({ timeout: 20_000 });
     const ns = await rows.evaluateAll((els) => els.map((e) => Number(e.getAttribute('data-n'))));
     expect(ns).toEqual(ns.map((_, i) => i + 1));
-    // The map's marks cover the numbers the film reaches, merged where they meet ("5–6").
-    await expect
-      .poll(async () => (await wall.getByTestId('capcom-map').getAttribute('data-marks')) ?? '', {
-        timeout: 15_000,
-      })
-      .toMatch(/^1/);
+    // The map's marks cover the numbers the film reaches, merged where they meet ("5–6"). A
+    // landscape phone shows the LED and the plan without the map (UXD-059 §6).
+    if (await wall.getByTestId('capcom-map').isVisible())
+      await expect
+        .poll(async () => (await wall.getByTestId('capcom-map').getAttribute('data-marks')) ?? '', {
+          timeout: 15_000,
+        })
+        .toMatch(/^1/);
     // Voyager 2 launched 1977-08-20 14:29 UTC (the launch dataset's minute-precision entry).
     await expect(wall.getByTestId('capcom-utc')).toHaveText(/^19\d\d-\d{2}-\d{2} \d{2}:\d{2}$/);
     await expect(rows.first()).toContainText('08-20 14:29');

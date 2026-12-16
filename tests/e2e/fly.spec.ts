@@ -216,7 +216,7 @@ test.describe('/fly — CAPCOM mode', () => {
     if (isMobile) {
       await page
         .locator('.fly-mtab')
-        .filter({ hasText: /capcom/i })
+        .filter({ hasText: /^\s*CAP\s*$/ })
         .first()
         .click();
       await page.waitForTimeout(250);
@@ -229,7 +229,8 @@ test.describe('/fly — CAPCOM mode', () => {
     );
     // The demo flight has no date: no launch instant, so no UTC — never a guessed one.
     await expect(wall.locator('[data-testid="capcom-utc"]')).toHaveText('—');
-    await expect(wall.getByRole('img', { name: /Flight map/i })).toBeAttached();
+    // By attribute: a landscape phone hides the map (UXD-059 §6), and a role query skips it.
+    await expect(wall.locator('[role="img"][aria-label^="Flight map"]')).toBeAttached();
     await expect(panel).toContainText(/FLIGHT PLAN/i);
   });
 
@@ -247,7 +248,7 @@ test.describe('/fly — CAPCOM mode', () => {
       await page.locator('input[type="range"][aria-label*="timeline" i]').fill('0.3');
       await page
         .locator('.fly-mtab')
-        .filter({ hasText: /capcom/i })
+        .filter({ hasText: /^\s*CAP\s*$/ })
         .first()
         .click();
       await page.waitForTimeout(250);

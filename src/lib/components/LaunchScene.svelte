@@ -12,6 +12,7 @@
 -->
 <script lang="ts">
   import { onMount, onDestroy, untrack } from 'svelte';
+  import { MediaQuery } from 'svelte/reactivity';
   import { base } from '$app/paths';
   import { streamedUrl } from '$lib/asset-url';
   import ScienceChip from '$lib/components/ScienceChip.svelte';
@@ -541,6 +542,11 @@
   const speedKmh = $derived(Math.round(hud.velKms * 3600));
   const dossierOpen = $derived(!warping); // keep the mission panel up through the whole launch
   /** The separation beat playing: a clean frame (flight-beats.ts). */
+  // A phone under /fly's shared clock has no HUD toggle here (.external hides it), and the full
+  // HUD is laid out for a desktop: entered with the page's panels open (scrubbed back from the
+  // cruise), it stacked the dossier, telemetry and flight plan on each other. It keeps the
+  // compact set, as the descent does.
+  const phone = new MediaQuery('(hover: none), (pointer: coarse), (max-width: 640px)', false);
   const sepBeatLive = $derived(
     !!separationCaption &&
       t >= separationCaption.atS &&
@@ -881,7 +887,7 @@
 
 <div
   class="launch"
-  class:hud-hidden={hudHidden || sepBeatLive || liftoffBeatLive}
+  class:hud-hidden={hudHidden || sepBeatLive || liftoffBeatLive || (externalClock && phone.current)}
   class:return-clean={returnOn}
   class:external={externalClock}
   data-testid="launch-scene"

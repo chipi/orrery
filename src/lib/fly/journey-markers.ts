@@ -138,3 +138,130 @@ export function declutterMarkers(
   }
   return out;
 }
+
+/** Where an event (ADR-107's one list) sits on the bar, 0..100. `coast`: an Earth-orbit flight,
+ *  whose cruise band is its time on orbit, from the orbit insertion (`insertDays` after launch) on;
+ *  an event before the insertion sits in the ascent slice (`ascentBar` maps act seconds to bar
+ *  seconds), one after the coast at its end. Without a coast the event sits in the cruise band as
+ *  the milestones did. A pre-launch event (negative MET) sits at the bar's start. */
+export function eventPct(
+  metDays: number,
+  i: {
+    timeline: JourneyTimeline | null;
+    arcTotalDays: number;
+    coast?: { insertDays: number; coastDays: number };
+    ascentBar?: (actS: number) => number;
+  },
+): number {
+  const tl = i.timeline;
+  if (metDays <= 0) return 0;
+  if (tl && i.coast) {
+    if (metDays <= i.coast.insertDays) {
+      const t = (i.ascentBar ?? ((s: number) => s))(metDays * 86_400);
+      return (
+        pointToScrubber(
+          { phase: 'ascent', ascentT: Math.min(t, tl.ascentDurationS), cruiseMetDays: 0 },
+          tl,
+        ) * 100
+      );
+    }
+    const inCoast = Math.min(i.coast.coastDays, metDays - i.coast.insertDays);
+    const frac = i.coast.coastDays > 0 ? inCoast / i.coast.coastDays : 0;
+    return (
+      pointToScrubber(
+        {
+          phase: 'cruise',
+          ascentT: tl.ascentDurationS,
+          cruiseMetDays: frac * tl.cruiseDurationDays,
+        },
+        tl,
+      ) * 100
+    );
+  }
+  const frac = i.arcTotalDays > 0 ? Math.min(1, metDays / i.arcTotalDays) : 0;
+  return tl
+    ? pointToScrubber(
+        {
+          phase: 'cruise',
+          ascentT: tl.ascentDurationS,
+          cruiseMetDays: frac * tl.cruiseDurationDays,
+        },
+        tl,
+      ) * 100
+    : frac * 100;
+}
+
+/** One numbered pip on the bar: the events (the wall's numbers) that sit too close to part. */
+export interface EventPip<E> {
+  key: string;
+  pct: number;
+  /** "4", or "5–7" for a group: the numbers the CAPCOM wall prints. */
+  label: string;
+  events: Array<E & { n: number }>;
+  past: boolean;
+  next: boolean;
+  /** Every event in it is a note (an editorial moment /fly does not stage): drawn hollow. */
+  note: boolean;
+}
+
+/** Pips closer than this many pixels share one pip and a range; a range needs about this room
+ *  for its number, so neighbouring numbers never touch. */
+export const EVENT_PIP_GAP_PX = 20;
+
+/**
+ * The bar's numbered event pips (operator 2026-12-16, round 6 option A): one per event of the
+ * wall's list, numbered as the wall numbers it, grouped where they sit closer than `minGapPx`.
+ * `pctOf` places an event; `nowMet` and `nextN` set the flown and NEXT states. An unmeasured bar
+ * (`widthPx` 0) groups nothing.
+ */
+export function eventPips<E extends { met: number; kind?: string; id?: string }>(
+  events: readonly E[],
+  pctOf: (metDays: number) => number,
+  widthPx: number,
+  nowMet: number,
+  nextN: number | null,
+  minGapPx = EVENT_PIP_GAP_PX,
+): Array<EventPip<E>> {
+  const groups: Array<{ pct: number; events: Array<E & { n: number }> }> = [];
+  events.forEach((e, k) => {
+    const pct = pctOf(e.met);
+    const head = groups[groups.length - 1];
+    const gapPx = head ? ((pct - head.pct) / 100) * widthPx : Infinity;
+    const roomPx = head ? Math.max(minGapPx, labelWidthPx(head.events.length > 1)) : 0;
+    if (head && widthPx > 0 && gapPx < roomPx) head.events.push({ ...e, n: k + 1 });
+    else groups.push({ pct, events: [{ ...e, n: k + 1 }] });
+  });
+  return groups.map((g) => {
+    const first = g.events[0];
+    const last = g.events[g.events.length - 1];
+    return {
+      key: `pip-${first.n}`,
+      pct: g.pct,
+      label: g.events.length === 1 ? `${first.n}` : `${first.n}–${last.n}`,
+      events: g.events,
+      past: last.met <= nowMet,
+      next: nextN != null && g.events.some((e) => e.n === nextN),
+      note: g.events.every((e) => e.kind === 'note'),
+    };
+  });
+}
+
+/** The room a pip's number takes: a range ("10–12") is wider than a single number. */
+function labelWidthPx(range: boolean): number {
+  return range ? 30 : EVENT_PIP_GAP_PX;
+}
+
+/** The last note the film passed between two frames' METs (`prev` excluded, `now` included),
+ *  numbered as the wall numbers it, or null. A backward step passes nothing. */
+export function notePassed<E extends { met: number; kind?: string }>(
+  events: readonly E[],
+  prev: number,
+  now: number,
+): (E & { n: number }) | null {
+  if (now <= prev) return null;
+  for (let k = events.length - 1; k >= 0; k--) {
+    const e = events[k];
+    if (e.kind === 'note' && e.met > prev && e.met <= now) return { ...e, n: k + 1 };
+  }
+  return null;
+}

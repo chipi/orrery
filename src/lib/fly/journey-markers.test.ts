@@ -3,7 +3,10 @@ import { makeTimeline } from '$lib/orbital/ascent-clock';
 import {
   MARKER_MIN_GAP_PX,
   declutterMarkers,
+  eventPct,
+  eventPips,
   journeyMarkers,
+  notePassed,
   type JourneyMarkerInput,
 } from './journey-markers';
 
@@ -134,5 +137,78 @@ describe('declutterMarkers — ticks closer than 10 px collapse', () => {
 
   it('does nothing before the bar has been measured', () => {
     expect(declutterMarkers(ms, 0)).toHaveLength(ms.length);
+  });
+});
+
+describe('eventPct — where an event of the one list sits on the bar', () => {
+  const tl = makeTimeline(580, 200); // ascent slice 0.15
+  it('puts a pre-launch event and the launch at the start', () => {
+    expect(eventPct(-2.9468, { timeline: tl, arcTotalDays: 200 })).toBe(0);
+    expect(eventPct(0, { timeline: tl, arcTotalDays: 200 })).toBe(0);
+  });
+  it('spreads cruise events over the cruise band, the end at its end', () => {
+    expect(eventPct(100, { timeline: tl, arcTotalDays: 200 })).toBeCloseTo(15 + 85 / 2, 6);
+    expect(eventPct(500, { timeline: tl, arcTotalDays: 200 })).toBeCloseTo(100, 6);
+    expect(eventPct(50, { timeline: null, arcTotalDays: 200 })).toBe(25);
+  });
+  it('places an Earth-orbit event in the ascent slice before the insertion, on orbit after it', () => {
+    const coast = { insertDays: 0.006, coastDays: 1 };
+    const orbit = makeTimeline(580, 1);
+    const during = eventPct(0.003, { timeline: orbit, arcTotalDays: 0, coast });
+    expect(during).toBeGreaterThan(0);
+    expect(during).toBeLessThan(15);
+    expect(eventPct(0.506, { timeline: orbit, arcTotalDays: 0, coast })).toBeCloseTo(
+      15 + 85 / 2,
+      6,
+    );
+    expect(eventPct(9, { timeline: orbit, arcTotalDays: 0, coast })).toBeCloseTo(100, 6);
+  });
+});
+
+describe("eventPips — numbered pips, the wall's numbers", () => {
+  const ev = (met: number, kind = 'flyby') => ({ met, kind, label: `e${met}` });
+  const pct = (m: number) => m; // 1 day = 1 %
+  it('numbers every event and groups those closer than 20 px into a range', () => {
+    // 1,000 px bar: 1 % = 10 px. Days 10 and 11 are 10 px apart; 40 stands alone.
+    const pips = eventPips([ev(10), ev(11), ev(40)], pct, 1000, 0, 1);
+    expect(pips.map((p) => p.label)).toEqual(['1–2', '3']);
+    expect(pips[0].events.map((e) => e.n)).toEqual([1, 2]);
+  });
+  it('gives a range more room than a single number, so "10–12" does not touch its neighbour', () => {
+    // 20 px groups a single; after a range the next number needs 30 px.
+    const pips = eventPips([ev(10), ev(11), ev(12.5), ev(20)], pct, 1000, 0, null);
+    expect(pips.map((p) => p.label)).toEqual(['1–3', '4']);
+  });
+  it('marks flown, NEXT and notes', () => {
+    const pips = eventPips([ev(10), ev(50, 'note'), ev(90)], pct, 1000, 20, 2);
+    expect(pips.map((p) => [p.past, p.next, p.note])).toEqual([
+      [true, false, false],
+      [false, true, true],
+      [false, false, false],
+    ]);
+  });
+  it('groups nothing on an unmeasured bar', () => {
+    expect(eventPips([ev(10), ev(10.1)], pct, 0, 0, null)).toHaveLength(2);
+  });
+});
+
+describe('notePassed — the note a playing film just passed', () => {
+  const evs = [
+    { met: 0, kind: 'launch' },
+    { met: 1, kind: 'note' },
+    { met: 2, kind: 'flyby' },
+    { met: 3, kind: 'note' },
+  ];
+  it('finds a note crossed in this frame, numbered as the wall numbers it', () => {
+    expect(notePassed(evs, 0.5, 1)?.n).toBe(2);
+    expect(notePassed(evs, 0.9, 1.1)?.n).toBe(2);
+  });
+  it('a frame that crosses two notes shows the later one', () => {
+    expect(notePassed(evs, 0.5, 3.5)?.n).toBe(4);
+  });
+  it('passes nothing: not a note, the frame starts on it, or the film steps back', () => {
+    expect(notePassed(evs, 1.5, 2.5)).toBeNull();
+    expect(notePassed(evs, 1, 1.5)).toBeNull();
+    expect(notePassed(evs, 3.5, 0.5)).toBeNull();
   });
 });

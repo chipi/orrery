@@ -166,7 +166,15 @@
     type JumpToMetContext,
     type MasterScrubTarget,
   } from '$lib/fly/fly-clock';
-  import { declutterMarkers, journeyMarkers, type JourneyMarker } from '$lib/fly/journey-markers';
+  import {
+    declutterMarkers,
+    eventPct,
+    eventPips,
+    journeyMarkers,
+    notePassed,
+    type EventPip,
+    type JourneyMarker,
+  } from '$lib/fly/journey-markers';
   import { buildPlanBeats, descentPlanBeats } from '$lib/orbital/flight-plan-beats';
   import { formatTMinus, labGoalFor, metStyle, wallState, wallVisible } from '$lib/fly/capcom';
   import { flightHasParams } from '$lib/data/flight-record';
@@ -2527,21 +2535,8 @@
               actT: b.t,
             }))
           : [],
-        milestones:
-          arcTotalDays > 0
-            ? (mission.flight?.events ?? []).flatMap((e, idx) =>
-                e.label && e.met_days != null
-                  ? [
-                      {
-                        id: `ms-${idx}-${e.met_days}`,
-                        label: e.label,
-                        metDays: e.met_days,
-                        description: e.description,
-                      },
-                    ]
-                  : [],
-              )
-            : [],
+        // The mission's events are the numbered pips below (eventRow), not journey markers.
+        milestones: [],
         stages:
           arcTotalDays > 0
             ? fdScrubberTicks.map((t) => ({ id: t.id, label: t.label, metDays: t.met_days }))
@@ -2550,11 +2545,72 @@
       trackWidthPx,
     ),
   );
+  // The bar's numbered event pips (round 6 option A, operator 2026-12-16): every event of the
+  // wall's one list, numbered as the wall numbers it, notes hollow. Beats and stages stay as
+  // faint ticks in journeyRow. An Earth-orbit flight places its events on its time on orbit.
+  let eventRow = $derived(
+    eventPips(
+      missionEvents,
+      (metDays) =>
+        eventPct(metDays, {
+          timeline: hasLaunchAct ? masterTimeline : null,
+          arcTotalDays,
+          ...(earthCoast
+            ? { coast: { insertDays: coastInsertMetS / 86_400, coastDays: coastDurationDays } }
+            : {}),
+          ascentBar: toAscentBar,
+        }),
+      trackWidthPx,
+      wallMet,
+      wallNow.next?.n ?? null,
+    ),
+  );
+  // A note (an editorial moment the scene does not stage) gets a caption card as the playing film
+  // passes it (round 6, operator 2026-12-16): its number, label and text, for NOTE_CAPTION_MS. A
+  // drag across notes while it plays shows the last one crossed; a pip click shows its own note.
+  const NOTE_CAPTION_MS = 6000;
+  let noteCaption = $state<{ n: number; label: string; note: string } | null>(null);
+  let noteCaptionPrevMet = 0;
+  let noteCaptionTimer: ReturnType<typeof setTimeout> | undefined;
+  function showNoteCaption(e: { n: number; label: string; note: string }) {
+    noteCaption = { n: e.n, label: e.label, note: e.note };
+    clearTimeout(noteCaptionTimer);
+    noteCaptionTimer = setTimeout(() => (noteCaption = null), NOTE_CAPTION_MS);
+  }
+  $effect(() => {
+    const now = wallMet;
+    const prev = noteCaptionPrevMet;
+    noteCaptionPrevMet = now;
+    if (!filmPlaying || now <= prev) return;
+    const passed = notePassed(
+      untrack(() => missionEvents),
+      prev,
+      now,
+    );
+    if (passed) showNoteCaption(passed);
+  });
+  $effect(() => () => clearTimeout(noteCaptionTimer));
+  function seekPip(pip: EventPip<MissionEvent>) {
+    const metDays = Math.max(0, pip.events[0].met);
+    // A seek lands on the note, so the film never passes it: a click on a note shows its caption.
+    const note = pip.events.find((e) => e.kind === 'note');
+    if (note) showNoteCaption(note);
+    seekMarker({
+      id: pip.key,
+      kind: 'milestone',
+      pct: pip.pct,
+      label: pip.events[0].label,
+      seek: { phase: 'cruise', metDays },
+    });
+  }
   /** A click on a marker seeks there. A cruise marker on the cruise-only bar (or in the cruise
    *  act) is the old milestone jump; everything else goes through the unified bar's own scrub,
    *  so a marker lands exactly where the same spot on the bar would. */
   function seekMarker(mk: JourneyMarker) {
-    if (mk.seek.phase === 'cruise' && (!hasLaunchAct || flyAct === 'cruise')) {
+    // A marker in the ascent slice (the launch, a stage at MET 0) seeks through the bar like a
+    // beat, into the launch act: a cruise MET of 0 would keep the cruise.
+    const inAscent = hasLaunchAct && mk.pct < masterTimeline.ascentScrubberFraction * 100;
+    if (mk.seek.phase === 'cruise' && !inAscent && (!hasLaunchAct || flyAct === 'cruise')) {
       jumpToMet(mk.seek.metDays);
       return;
     }
@@ -5424,8 +5480,35 @@
            mission's milestones (gold dots), the flight-director stages (gold diamonds) and the
            descent beats. A click seeks there; ticks closer than 10 px collapse into the first.
            The test id is the one the milestone specs already use. -->
-      {#if journeyRow.length > 0}
+      {#if journeyRow.length > 0 || eventRow.length > 0}
         <div class="milestone-track" data-testid="milestone-track">
+          {#each eventRow as pip (pip.key)}
+            <button
+              type="button"
+              class="milestone-tick-button event-pip"
+              class:past={pip.past}
+              class:next={pip.next}
+              class:note={pip.note}
+              class:edge-start={pip.pct < 12}
+              class:edge-end={pip.pct > 88}
+              style="left: {pip.pct}%;"
+              aria-label={pip.events
+                .map((e) => m.fly_milestone_aria({ label: `${e.n} · ${e.label}`, days: e.met }))
+                .join('; ')}
+              onclick={() => seekPip(pip)}
+              data-met-days={pip.events[0].met}
+              data-marker-kind="milestone"
+              data-event-n={pip.label}
+            >
+              <span class="pip-num" aria-hidden="true">{pip.label}</span>
+              <span class="milestone-tooltip">
+                {#each pip.events as e (e.n)}
+                  <span class="milestone-tooltip-label">{e.n} · {e.label}</span>
+                  {#if e.note}<span class="milestone-tooltip-desc">{e.note}</span>{/if}
+                {/each}
+              </span>
+            </button>
+          {/each}
           {#each journeyRow as mk (mk.id)}
             {@const past = mk.pct / 100 < scrubValue}
             {@const more = mk.more ?? 0}
@@ -5540,6 +5623,21 @@
         {/each}
       </ChipGroup>
     </div>
+    <!-- Desktop: HUD, CAP, 2D (and the lens row) live in the play bar, which out-stacks the launch
+         and coast films; at the top right they sat under both (round 6, operator 2026-12-16).
+         Touch screens use the tabs and hide this, as before. -->
+    <div class="fly-toggle-rows-desktop bar-toggles">
+      {@render flyToggles()}
+    </div>
+  </div>
+
+  <div class="note-caption-region" role="status" data-testid="fly-note-caption">
+    {#if noteCaption && !inCinematicHeldBeat}
+      <div class="note-caption">
+        <span class="note-caption-head">{noteCaption.n} · {noteCaption.label}</span>
+        {#if noteCaption.note}<span class="note-caption-body">{noteCaption.note}</span>{/if}
+      </div>
+    {/if}
   </div>
 
   <!-- Toggle controls shared between desktop inline and mobile drawer.
@@ -5617,11 +5715,6 @@
       </Chip>
     </div>
   {/snippet}
-
-  <!-- Desktop (≥768 px): inline fixed clusters, hidden on mobile via CSS. -->
-  <div class="fly-toggle-rows-desktop">
-    {@render flyToggles()}
-  </div>
 
   <!-- Mobile (≤767 px): the toggle drawer is replaced by the bottom tab
        accordion below (hidden on phones via CSS). -->
@@ -7509,29 +7602,23 @@
     align-items: center;
     justify-content: center;
   }
+  /* Beats and stages are faint ticks (round 6 option A): the numbered event pips carry the bar. */
   .fd-stage-tick-button::before {
     content: '';
-    width: 5px;
-    height: 5px;
-    background: #ffc850;
-    transform: rotate(45deg);
-    box-shadow: 0 0 4px rgba(255, 200, 80, 0.85);
+    width: 1px;
+    height: 6px;
+    background: rgba(255, 200, 80, 0.45);
     transition:
       transform 120ms,
-      box-shadow 120ms,
       background 120ms;
   }
   .fd-stage-tick-button.past::before {
-    background: rgba(255, 200, 80, 0.45);
-    box-shadow: 0 0 2px rgba(255, 200, 80, 0.3);
+    background: rgba(255, 200, 80, 0.25);
   }
   .fd-stage-tick-button:hover::before,
   .fd-stage-tick-button:focus-visible::before {
-    transform: rotate(45deg) scale(1.5);
+    transform: scaleY(1.8);
     background: #ffd766;
-    box-shadow:
-      0 0 10px rgba(255, 215, 102, 0.95),
-      0 0 2px rgba(255, 255, 255, 0.7);
   }
   .fd-stage-tick-button:focus-visible {
     outline: none;
@@ -7650,6 +7737,45 @@
     color: rgba(255, 200, 80, 0.85);
     letter-spacing: 0.05em;
   }
+  /* The numbered event pips (round 6 option A): the CAPCOM wall's numbers above each pip,
+     NEXT ringed, a note hollow, flown pips dimmed. */
+  /* Over the faint beat and stage ticks that share the track, so a tick at the launch (a stage
+     at MET 0) never takes the tap meant for the pip. */
+  .event-pip {
+    z-index: 1;
+  }
+  .event-pip.next::before {
+    width: 11px;
+    height: 11px;
+    box-shadow:
+      0 0 0 2px rgba(8, 10, 22, 0.9),
+      0 0 0 3.5px #ffc850;
+  }
+  .event-pip.note::before {
+    background: rgba(8, 10, 22, 0.9);
+    box-shadow: inset 0 0 0 1.5px #ffc850;
+  }
+  .event-pip.note.past::before {
+    box-shadow: inset 0 0 0 1.5px rgba(255, 200, 80, 0.55);
+  }
+  .pip-num {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: #ffc850;
+    pointer-events: none;
+  }
+  .event-pip.past .pip-num {
+    color: rgba(255, 200, 80, 0.55);
+  }
   .milestone-tooltip-desc {
     font-size: var(--size-meta);
     line-height: 1.4;
@@ -7676,16 +7802,15 @@
   }
   .journey-tick-button::before {
     content: '';
-    width: 2px;
-    height: 14px;
-    border-radius: 1px;
-    background: #889fe7;
+    width: 1px;
+    height: 6px;
+    background: rgba(136, 159, 231, 0.55);
     transition:
       transform 120ms,
       background 120ms;
   }
   .journey-tick-button.past::before {
-    background: rgba(136, 159, 231, 0.5);
+    background: rgba(136, 159, 231, 0.3);
   }
   .journey-tick-button:hover::before,
   .journey-tick-button:focus-visible::before {
@@ -7786,6 +7911,49 @@
      (FD/LYR/CON) sits to the LEFT of the blue always-visible cluster
      (HUD/CAP/2D), separated by a small gap. On narrow viewports they
      wrap onto a second line rather than overflowing. */
+  /* A note's caption (round 6): under the act's phase label, above the full-frame films. */
+  .note-caption-region {
+    position: fixed;
+    top: 132px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 260;
+    width: max-content;
+    max-width: min(520px, calc(100vw - 32px));
+    pointer-events: none;
+  }
+  .note-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 200, 80, 0.55);
+    border-radius: 6px;
+    background: rgba(7, 11, 20, 0.86);
+    backdrop-filter: blur(4px);
+  }
+  .note-caption-head {
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #ffc850;
+  }
+  .note-caption-body {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #dbe3ef;
+  }
+  /* In the play bar (desktop): the rows sit inline, after the speeds. */
+  .bar-toggles {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .bar-toggles .fly-toggle-row {
+    position: static;
+    flex-wrap: nowrap;
+  }
   .fly-toggle-row {
     position: fixed;
     top: calc(var(--nav-height) + 12px);

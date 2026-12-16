@@ -34,6 +34,7 @@ export function missionEventViews(
       label: t?.label ?? '',
       note: t?.note ?? t?.description ?? '',
       type: s.severity,
+      kind: s.kind,
       time_precision: s.time_precision,
       ...(s.source ? { source: s.source } : {}),
     });

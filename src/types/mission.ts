@@ -280,6 +280,9 @@ export interface MissionEvent {
   label: string;
   note: string;
   type: EventType;
+  /** ADR-107 kind; a `note` is an editorial moment /fly's scene does not stage. Absent on
+   *  hand-built events. */
+  kind?: EventKind;
   time_precision?: TimePrecision;
   source?: string;
 }

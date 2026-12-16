@@ -37,6 +37,7 @@ describe('missionEventViews (ADR-107)', () => {
       label: 'LOI',
       note: 'Behind the Moon.',
       type: 'nominal',
+      kind: 'loi',
       time_precision: 'minute',
       source: 'NASA',
     });

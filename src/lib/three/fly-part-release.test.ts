@@ -8,6 +8,7 @@ const beat: FlightBeat = {
   view: 'milestone',
   spanS: 300,
   wallS: 6,
+  event: 'milestone-1',
   releases: 'probe',
   source: 'test',
 };

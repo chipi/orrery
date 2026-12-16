@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { buildSaturnRings } from './fly-helio-rings';
-import type { PassMoon, PassPlanet, PassSmallBody } from '$lib/fly/flight-beats';
+import type { FlightBeat, PassMoon, PassPlanet, PassSmallBody } from '$lib/fly/flight-beats';
+import { applyReleases, createReleaseDrift } from './fly-part-release';
 import { rockGeometry } from './fly-rock';
 import { TEXTURE_2D } from './texture-canvas';
 
@@ -189,6 +190,7 @@ export function createMoonPassView() {
 
   const craftHolder = new THREE.Group();
   scene.add(craftHolder);
+  const releaseDrift = createReleaseDrift(scene);
   let craftSource: THREE.Object3D | null = null;
 
   /** Use a copy of the cruise's craft model (shared geometry), sized for this scene. */
@@ -214,7 +216,14 @@ export function createMoonPassView() {
       renderer: THREE.WebGLRenderer,
       aspect: number,
       f: number,
-      shot: { planet: PassPlanet | null; moon: PassMoon | PassSmallBody | null; plunge: boolean },
+      shot: {
+        planet: PassPlanet | null;
+        moon: PassMoon | PassSmallBody | null;
+        plunge: boolean;
+        /** The mission's beats and the flight time: a part they release leaves the craft. */
+        beats?: readonly FlightBeat[];
+        metS?: number;
+      },
     ): void {
       camera.position.set(0, 0, 0);
       camera.lookAt(0, 0, -1);
@@ -296,6 +305,9 @@ export function createMoonPassView() {
         rings.rotation.set(Math.PI / 2.15, 0, 0.1);
         craftHolder.position.set(2.2 - 4.4 * f, 0.6, -5);
       }
+      const release =
+        shot.beats && shot.metS != null ? applyReleases(craftHolder, shot.beats, shot.metS) : null;
+      releaseDrift.update(craftHolder, craftHolder.visible ? release : null);
       camera.aspect = aspect;
       camera.updateProjectionMatrix();
       renderer.render(scene, camera);

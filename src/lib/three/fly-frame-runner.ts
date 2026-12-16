@@ -3,6 +3,7 @@ import { createBalloonView } from './fly-balloon-view';
 import { createMoonPassView } from './fly-moon-pass-view';
 import { createCometTail } from './fly-comet-tail';
 import { createImpactFlashes } from './fly-impact-flashes';
+import { applyReleases, createReleaseDrift } from './fly-part-release';
 import {
   beatSpan,
   beatStep,
@@ -414,6 +415,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   let passView: ReturnType<typeof createMoonPassView> | null = null;
   let cometTail: ReturnType<typeof createCometTail> | null = null;
   let impactFlashes: ReturnType<typeof createImpactFlashes> | null = null;
+  let releaseDrift: ReturnType<typeof createReleaseDrift> | null = null;
   let sunStar: ReturnType<typeof createSunStar> | null = null;
   let sunLight: THREE.PointLight | null = null;
   let sunLightBase: number | null = null;
@@ -2320,6 +2322,18 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           camera,
         );
       } else impactFlashes?.hide();
+      // A part a beat releases (Galileo's probe): off the craft from then on, drifting away
+      // through the beat. A beat in its own scene draws its own copy (the pass view).
+      const releaseBeats = flightBeats(bridge.mission.id ?? '');
+      if (helioMission.scModel && releaseBeats.some((b) => b.releases)) {
+        const release = applyReleases(
+          helioMission.scModel,
+          releaseBeats,
+          (bridge.simDay - bridge.arcTimeline.dep_day) * 86400,
+        );
+        releaseDrift ??= createReleaseDrift(scene);
+        releaseDrift.update(helioMission.scModel, frameBeat?.sight ? null : release);
+      }
       const showDiagramLines =
         bridge.viewMode === 'cislunar' || !cleanFrame
           ? null
@@ -2386,6 +2400,8 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           planet: frameBeat.planet ?? null,
           moon: frameBeat.moon ?? null,
           plunge: frameBeat.sight === 'plunge',
+          beats: flightBeats(bridge.mission.id ?? ''),
+          metS,
         });
       } else if (narrowFov != null) {
         // The craft's narrow-angle camera (Voyager 1's Pale Blue Dot): its own layer, no bloom

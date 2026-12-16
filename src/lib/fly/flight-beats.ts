@@ -82,6 +82,10 @@ export interface FlightBeat {
   /** Fragments striking the destination planet during the beat (Shoemaker-Levy 9): their
    *  fireballs and scars are drawn on it (fly-impact-flashes.ts). */
   impacts?: number;
+  /** The craft model's named part released at the beat's moment (Galileo's 'probe', Cassini's
+   *  'huygens'): gone from the craft from then on, drifting off through the beat
+   *  (fly-part-release.ts). */
+  releases?: string;
   /** A `comet_tail` beat's comet: its track in static/data/fly-trajectories/<comet>.json, its ion
    *  tail drawn from it (comet-ion-tail.ts) and the shot taken side-on to the tail. */
   comet?: string;
@@ -435,6 +439,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       wallS: 6,
       event: 'arrival',
       eventMetDays: 2094,
+      releases: 'probe',
       source:
         'Galileo Jupiter Arrival press kit (JPL): "Probe release July 12, 1995 11:07 p.m. PDT", 06:07 UTC on 13 July as received on Earth.',
     },
@@ -544,6 +549,7 @@ export const FLIGHT_BEATS: Readonly<Record<string, readonly FlightBeat[]>> = {
       wallS: 6,
       event: 'milestone-1',
       eventMetDays: 2627.7201,
+      releases: 'huygens',
       source:
         'ESA (Huygens probe separation): "On 25 December 2004 at 02:00 UTC the Spin/Eject Device (SED) separated Huygens from Cassini".',
     },

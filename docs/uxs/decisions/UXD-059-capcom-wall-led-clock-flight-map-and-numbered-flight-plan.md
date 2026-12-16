@@ -23,7 +23,7 @@
 
 ## Not built
 
-- A day-precision event still prints the launch's clock time (Voyager 2's planet flybys all read 14:29): the per-event `time_precision` is [ADR-107](../../adr/ADR-107.md), Proposed.
+- ~~A day-precision event prints the launch's clock time~~: built 2026-12-16 with [ADR-107](../../adr/ADR-107.md)'s `time_precision` (the date alone for a day, `≈19:00` for an hour; a pre-launch event prints T−).
 - An "after the film" badge has not been seen on a real mission in a screenshot (the two mocked missions have none).
 
 ## Verification

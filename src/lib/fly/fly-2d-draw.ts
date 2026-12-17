@@ -30,6 +30,7 @@ import {
   referenceRings2d,
   ringLabelAngle,
   ringLabelBox,
+  wallExtentAu,
   type Box2d,
   type Radial2d,
 } from '$lib/fly/fly-2d-scale';
@@ -203,16 +204,19 @@ export function drawPlanView(
   if (!input.isMoonMission) {
     // Fit the destination's and flyby bodies' orbits or the trajectory, whichever reaches
     // farther (G-11a).
-    const extentAu = Math.max(
-      targets.bodyId ? destExtentAu(targets.bodyId) : 0,
-      ...targets.flybyIds.map(destExtentAu),
-      pointsExtentAu(input.outPts, input.retPts),
-    );
+    const destAu = targets.bodyId ? destExtentAu(targets.bodyId) : 0;
+    const flybyAu = targets.flybyIds.map(destExtentAu);
+    const pathAu = pointsExtentAu(input.outPts, input.retPts);
+    // The wall's map is framed to the flight (wallExtentAu); the plan view fits the orbits too.
+    const extentAu = input.compact
+      ? wallExtentAu(pathAu, flybyAu, destAu)
+      : Math.max(destAu, ...flybyAu, pathAu);
     const nowMs = input.nowMs;
     const dtS = state.fitLastMs ? Math.min((nowMs - state.fitLastMs) / 1000, 0.1) : 0;
     state.fitLastMs = nowMs;
     state.fitExtent = input.reducedMotion ? extentAu : easeScale2d(state.fitExtent, extentAu, dtS);
-    radial = radial2d(state.fitExtent, W, H);
+    // The ARRIVAL ring (11 px) and its stroke stay on the small wall map.
+    radial = radial2d(state.fitExtent, W, H, input.compact ? 14 : 0);
     // px per AU at the fit extent: the true scale, or the compressed view's at its edge.
     BASE_SCALE_2D = radial.fitPx / radial.extentAu;
     // What the canvas drew, for the e2e (fly-visuals.spec.ts); the canvas has no DOM text.

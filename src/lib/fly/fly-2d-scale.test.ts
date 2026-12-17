@@ -9,6 +9,7 @@ import {
   pointsExtentAu,
   project2d,
   radial2d,
+  wallExtentAu,
   radialPx,
   referenceRings2d,
   ringLabelAngle,
@@ -139,5 +140,31 @@ describe('ringLabelAngle', () => {
     const everywhere = Array.from({ length: 12 }, (_, k) => at(TOP + (k * Math.PI) / 6));
     const lessAtRight = everywhere.filter((_, k) => k !== 3).concat([at(0, 100, 10, 14)]);
     expect(ringLabelAngle(100, 40, 14, lessAtRight, null)).toBeCloseTo(0, 12);
+  });
+});
+
+describe('the CAPCOM wall map: framed to the flight, rings inside the canvas', () => {
+  it('keeps room for an anchor ring at the fit radius (Voyager 1: ARRIVAL cut by the top edge)', () => {
+    const r = radial2d(160, 264, 150, 14);
+    expect(r.fitPx).toBeLessThanOrEqual(150 / 2 - 14);
+    expect(radial2d(160, 264, 150).fitPx).toBeCloseTo(75 * FLY_2D_FIT_FRACTION);
+  });
+
+  it("leaves out a destination orbit far beyond the flight (Giotto's path ~0.9 AU, Halley's 35 AU)", () => {
+    expect(wallExtentAu(0.9, [], 35)).toBe(0.9);
+  });
+
+  it("keeps the destination's orbit within twice the path (Mars beyond an orbiter's arrival)", () => {
+    expect(wallExtentAu(1.45, [], 1.67)).toBe(1.67);
+    expect(wallExtentAu(5.3, [0.72], 5.7)).toBe(5.7);
+  });
+
+  it('keeps a flyby body near the flight, not a comet flown past (Vega: Venus, then Halley)', () => {
+    expect(wallExtentAu(0.9, [1.2], 35)).toBe(1.2);
+    expect(wallExtentAu(0.9, [35], 0.73)).toBe(0.9);
+  });
+
+  it('with no path yet, fits every orbit', () => {
+    expect(wallExtentAu(0, [1.2], 35)).toBe(35);
   });
 });

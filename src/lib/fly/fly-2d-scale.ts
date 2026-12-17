@@ -49,13 +49,28 @@ export interface Radial2d {
   exponent: number;
 }
 
-export function radial2d(extentAu: number, w: number, h: number): Radial2d {
+/** `marginPx` keeps that much room past the fit radius: on the small wall map 85 % left an anchor
+ *  ring at the fit radius past the canvas edge (Voyager 1's ARRIVAL). */
+export function radial2d(extentAu: number, w: number, h: number, marginPx = 0): Radial2d {
   const extent = Math.max(extentAu, FLY_2D_MIN_EXTENT_AU);
+  const half = Math.min(w, h) / 2;
   return {
     extentAu: extent,
-    fitPx: (Math.min(w, h) / 2) * FLY_2D_FIT_FRACTION,
+    fitPx: Math.min(half * FLY_2D_FIT_FRACTION, half - marginPx),
     exponent: extent > FLY_2D_COMPRESS_FROM_AU ? FLY_2D_COMPRESSED_EXPONENT : 1,
   };
+}
+
+/**
+ * The wall map's extent: the flight's own path, and a destination's or flyby body's orbit only
+ * within twice the path's reach. Fitting a comet's whole orbit put Giotto's and the Vegas' flights
+ * (Halley is their destination or a flyby), inside 1 AU, on the Sun at the centre of a map out to
+ * Halley's 35 AU (operator 2026-12-17); the orbit now runs off the map. No path yet: every orbit.
+ */
+export function wallExtentAu(pathAu: number, flybyAu: number[], destAu: number): number {
+  const bodies = [destAu, ...flybyAu];
+  if (!(pathAu > 0)) return Math.max(0, ...bodies);
+  return Math.max(pathAu, ...bodies.filter((au) => au <= 2 * pathAu));
 }
 
 /** Distance from the Sun on screen, in px, of a point `rAu` out. */

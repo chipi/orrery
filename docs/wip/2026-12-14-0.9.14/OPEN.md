@@ -119,9 +119,9 @@ Done from the 2026-12-14 list: the gallery and Mars phase-marker retries (`3a834
   - **Beat views linked with the cruise** (see ADR-106, not built): Vega 1's balloon and Voyager 1's
     narrow-angle camera, 2 links each in view before, 0 after. The moon pass no longer sets
     `needsUpdate` on every frame.
-- **Still open on act opens:** coast, deploy/docking, return and winged return unmeasured; the
-  moon-pass view on missions other than Dawn. The phone measurement in the FLY debug tab decides
-  between a persistent act renderer and the one-context refactor.
+- **Act opens, measured 2026-12-16 (SwiftShader):** every act and beat links 0 programs in view
+  (the moon-pass view since `e121ceb1e6d`). Open: a real phone, which decides between a persistent
+  act renderer and the one-context refactor.
 - **Test duration (docker-e2e on 72710de7345):** 43 min wall, each shard ~9.5 min setup (6.6 min of
   it `npm run build`, done by all 20 shards) plus 10.7-33.5 min of tests (393 test-minutes in all).
   Playwright shards contiguous test ranges by count in file order, so the `explore-*` specs bunch.
@@ -141,14 +141,9 @@ Done from the 2026-12-14 list: the gallery and Mars phase-marker retries (`3a834
   other iconic missions, to `~/Videos/orrery-flights/2026-12-12-v2/`, with
   `scripts/record-flights.mjs <outDir> --iconic`. Needs a working GPU: this machine's has no
   render node, and SwiftShader draws 3-4 fps at 1080p.
-- Iconic missions, seen on the boards and not fixed: Rosetta's wake-up frame has no craft; its
-  third Earth flyby is on the night side; the small bodies are stand-ins; the comet tail's sheath
-  reads as a dark band; Shoemaker-Levy 9, the Enceladus plume and Galileo's probe at release are
-  not drawn. The beat card's date drops the launch's time of day.
-- Mission-file disagreements, reported, not changed (catalogue data changes only on approval):
-  Hayabusa2's credit (three MINERVA-II hoppers; two flew); Dawn's Ceres insertion 2717.53 against
-  JPL's 12:39 UTC (2717.05); Galileo's probe 47.4 against 47.6; Dactyl 1.4 / 1.5; JUICE's flyby
-  distances; Juno's Europa time; the Roscosmos agency; Vega items.
+- Done 2026-12-16 (inventory items 3, 4, 7 above): the iconic-board findings, the beat card's
+  date and the mission-file disagreements. Open: Itokawa keeps the generic rock (its shape not
+  confirmed against a source).
 - Anniversaries on the site, not tuned: Mariner 2 (14 Dec), Galileo at Jupiter (7 Dec), Huygens
   (25 Dec), New Horizons at Arrokoth (1 Jan), Chang'e 4 (3 Jan).
 - `/fly`'s budgets (`check-route-budget.mjs --report`, 2026-12-16): first load 408 of 415 KB, lazy
@@ -177,8 +172,8 @@ Still open to close it:
 3. Done 2026-12-16: the map swept on 13 more missions (Cassini, Juno, New Horizons, Rosetta, Dawn,
    MESSENGER, Hayabusa2, Chandrayaan-3, Artemis I, Magellan, Ulysses, Hera, Psyche). Found and
    fixed (`fd5d91021ca`): discs that grew with their text, groups overlapping, marks off the edge.
-   Not swept: JWST and Skylab 2 (SKIP opens their launch film; the wall comes with the coast),
-   OSIRIS-REx (its SKIP did not show within 90 s on the dev server; not looked into).
+   2026-12-16/17: all 175 missions swept (inventory item 13); OSIRIS-REx's SKIP showed in 5 s on
+   the preview build.
 4. Done 2026-12-16 (operator: "I agree with recommendations: fix it all"): the Lab filmstrip draws
    the filled silhouettes, all 14 kinds (`src/lib/lab/filmstrip-icons.ts`, SVG images on the canvas,
    the line icon until one decodes). Get to Mars: ORBIT INSERTION below MARS, MARS ORBIT on the
@@ -203,13 +198,15 @@ Found on the way, not fixed:
   scene). Guard in `fly-launch.spec.ts` (STS-1 coast).
 - The flight computer (launch and descent scenes) and the CAPCOM wall (cruise and coast) are never
   on screen together: both follow `flyAct`, and no scene fades out after its act. Screenshots on
-  the artifact page. Not shot: the descent.
+  the artifact page. The descent shot 2026-12-16 (inventory item 14); CAP is disabled there now.
 - Done 2026-12-16: Parker and Solar Orbiter run on to their last event (Parker's P22, 2024-12-24;
   Solar Orbiter's polar imaging, 2026-02-18): JPL Horizons paths fetched to those dates
   (`RUN_ON_TO`), the film to the last event (`FLY_PATH_TO_LAST_EVENT`). Parker's wall: 0 of 8
-  events "after the film" (was 4). The HUD's ARRIVAL still reads the first perihelion
-  (2018-11-05) beside ETA DAY 2326. The two paths grew 8 -> 102 KB and 11 -> 187 KB.
-- 7 of the 68 Earth missions have two events or fewer (was 51 before the event audit).
+  events "after the film" (was 4). The HUD's ETA counts to ARRIVAL since `224fdf43baf`. The two
+  paths grew 8 -> 102 KB and 11 -> 187 KB.
+- 4 of the 68 Earth missions have two events or fewer (Vostok 4, Spectrum 1 and 2, Artemis III):
+  no source with times found, or not flown. Shenzhou 5, STS-1 and STS-51-L got theirs
+  (`6bb47009012`).
 
 ## e2e trim (operator, 2026-12-15)
 

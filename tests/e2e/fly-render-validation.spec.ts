@@ -76,6 +76,15 @@ interface RenderState {
   view: string;
 }
 
+/** Pause the cruise. The opening card holds the film (no Pause button) until its ~20 s timer
+ *  ends, which put these tests at 20 s of their 30 s limit (Mars 3 timed out on docker-e2e,
+ *  66ce9effd87); its Proceed starts the cruise at once. */
+async function pauseCruise(page: import('@playwright/test').Page): Promise<void> {
+  const proceed = page.getByRole('button', { name: 'Proceed to simulation' });
+  if (await proceed.isVisible().catch(() => false)) await proceed.click();
+  await page.getByRole('button', { name: /pause/i }).click();
+}
+
 async function readRenderState(page: import('@playwright/test').Page): Promise<RenderState> {
   const hook = page.locator('[data-testid="fly-render-state"]');
   await expect(hook).toBeAttached({ timeout: 10_000 });
@@ -247,7 +256,7 @@ test.describe('/fly render validation — Layer 3 (arc geometry)', () => {
       // leaves the attribute unset for >1 second after page load.
       await expect(hook).toHaveAttribute('data-sim-day', /\d/, { timeout: 10_000 });
       // Pause first so the play loop isn't fighting the scrubber value.
-      await page.getByRole('button', { name: /pause/i }).click();
+      await pauseCruise(page);
       const before = await readRenderState(page);
       // Move the scrubber to mid-mission.
       const scrub = page.locator('input[type="range"][aria-label*="timeline" i]');
@@ -290,7 +299,7 @@ test.describe('/fly render validation — Layer 4 (HUD matches arc)', () => {
       await expect(hook).toHaveAttribute('data-sim-day', /\d/, { timeout: 10_000 });
       // Pause + scrub to a known mid-mission point so values are
       // stable when read.
-      await page.getByRole('button', { name: /pause/i }).click();
+      await pauseCruise(page);
       // A Moon round trip plays to its recorded splashdown (plan A12: Apollo 17 12.6 d, not
       // 2 x 4), so 40 % is past its day-4 arrival; 20 % is mid-outbound for every Moon case.
       await page
@@ -392,7 +401,7 @@ test.describe('/fly render validation — Layer 5 (visual screenshot pass)', () 
       // rAF loop and the click sometimes didn't register.
       await viewToggle.click();
       await expect(hook).toHaveAttribute('data-view', '2d', { timeout: 5_000 });
-      await page.getByRole('button', { name: /pause/i }).click();
+      await pauseCruise(page);
       let prev = await readSimDay();
       await scrub.fill('0.5');
       await waitForScrubCommit(prev);

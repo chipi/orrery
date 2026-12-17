@@ -10,7 +10,7 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 
 ## [Unreleased]
 
-## [0.9.14] — not released
+## [0.9.14] — 2026-12-17
 
 Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106.
 
